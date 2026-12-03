@@ -475,7 +475,28 @@ def t_a_job_to_a_cell_alone_reaches_the_game_as_its_first_target():
         must(r.get("success") is False, "the fake game took a second target with no first: %s" % r)
 
 
-CHECKS = [t_a_job_to_a_cell_alone_reaches_the_game_as_its_first_target, t_moat_imports_only_scene, t_storeroom_imports_only_scene, t_wall_lamps_imports_only_scene,
+def t_a_wear_of_a_cut_apparel_is_refused():
+    """Every test tier loads Cherry Picker with the SHIP cut list, and Cherry Picker skips the Wear of a cut apparel with no log
+    line (live 2026-12-03, Ignition sc_breathing: the placed Apparel_GasMask was never worn; FlowWorks 2026-11-25,
+    Apparel_PackJump). A Wear order on a placed or staged thing of a cut def is refused CUT_APPAREL before the game is called;
+    a kept apparel and every other job go through."""
+    W = world()
+    s = scene.open("ArchSmall")
+    s.stage(cast={"wearer": dict(kind="Colonist", at=(4, 4))}, things={"mask": dict(thing="Apparel_GasMask", at=(5, 4))})
+    s.act.place("Apparel_ClothMask", (6, 4), bind="cloth")
+    s.act.place("Apparel_VacsuitHelmet", (7, 4), bind="helm")
+    sent = len([1 for t, _a in W.game.log if t == "jawa/act_batch"])
+    for alias, d in (("mask", "Apparel_GasMask"), ("cloth", "Apparel_ClothMask")):
+        e = refused("CUT_APPAREL", s.act.job, "wearer", "Wear", target=alias)
+        must(d in str(e) and "Apparel_VacsuitHelmet" in str(e), "the refusal names no def or no kept mask: %s" % e)
+    must(len([1 for t, _a in W.game.log if t == "jawa/act_batch"]) == sent, "a refused Wear reached the game")
+    s.act.job("wearer", "Wear", target="helm")
+    s.act.job("wearer", "Goto", target="mask")
+    must(len([1 for t, _a in W.game.log if t == "jawa/act_batch"]) == sent + 2, "a kept Wear or another job did not reach the game")
+    s.close()
+
+
+CHECKS = [t_a_wear_of_a_cut_apparel_is_refused, t_a_job_to_a_cell_alone_reaches_the_game_as_its_first_target, t_moat_imports_only_scene, t_storeroom_imports_only_scene, t_wall_lamps_imports_only_scene,
           t_moat_plays_to_its_end, t_storeroom_plays_to_its_end, t_wall_lamps_plays_to_its_end,
           t_contract_refuses_success_with_no_exposure, t_contract_refuses_kind_b_with_no_budget,
           t_contract_refuses_a_tap_that_is_not_built, t_contract_makes_no_bridge_call_and_is_checked_before_the_load,
@@ -592,7 +613,7 @@ def main(argv):
     finally:
         shutil.rmtree(TMP, ignore_errors=True)
     print("scene conversion: %d of %d checks passed" % (good, len(CHECKS)))
-    return 0 if good == len(CHECKS) == 19 else 1
+    return 0 if good == len(CHECKS) == 20 else 1
 
 
 if __name__ == "__main__":

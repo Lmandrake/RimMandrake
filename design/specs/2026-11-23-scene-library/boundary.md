@@ -141,6 +141,12 @@ mod does only through its own UI path (it goes through `s.raw`, and the run is E
 - **a-marked-run-counts-for-no-bar.** A run after a changing `s.raw`, or a planted run, counts for no bar; a clean accepted
   run counts (`t_a_run_after_a_changing_raw_call_does_not_count_for_a_bar`).
 - **a-trace-with-no-close-is-could-not-look.** (`t_a_trace_with_no_closing_record_is_could_not_look`)
+- **a-wear-of-a-cut-apparel-is-refused.** `s.act.job(pawn, "Wear", target=<alias>)`, where the alias was made by
+  `s.act.place` or `s.stage` things as a def that the SHIP Cherry Picker list cuts
+  (`infrastructure/state/cherrypicker/CherryPicker.SHIP.xml`), is refused `CUT_APPAREL` before the game is called. Every test
+  tier loads that list, and Cherry Picker skips the Wear with no log line. A kept apparel and every other job go through
+  (`t_a_wear_of_a_cut_apparel_is_refused`). Not survived: an alias bound by `s.raw`, or a cut list that cannot be read
+  here (then no Wear is refused).
 - **load-answers-the-known-load-windows-only.** At the end of the settle after a load, each window that
   `quiet_site.MODAL_HANDLERS` names gets its one approved answer (VEF's `Dialog_NewFactionSpawning`, which opens a few frames
   after the load returns: "Do nothing", the save's world unchanged), and the settle phase says what it answered. Any other window stays open, for the calm to refuse by name

@@ -68,6 +68,7 @@ the verdict ledger records it as TUNED, never as PASS. At close, each tuned valu
 | `REQUEST_CONFLICT` | a request id that the game has done comes again with other arguments | a bug in the caller: never reuse an id |
 | `RELOAD_IN_BATCH` | `reload` inside a batch | do the reload as its own act |
 | `UNKNOWN_ALIAS` | an alias is not bound | stage it or place it first |
+| `CUT_APPAREL` | a `job(pawn, "Wear", target=...)` whose target was placed or staged as a def that the SHIP Cherry Picker list cuts: every test tier loads that list, and Cherry Picker skips the Wear with no log line | stage an apparel the shipped game keeps (a sealed mask: `Apparel_VacsuitHelmet`) |
 | `TUNE_NOT_LIVE` | the target's write recipe says LOAD ONLY or NEVER LIVE, or the target is a `const` | use a build |
 | `TUNE_NO_RECIPE` | the target has no write recipe, so nobody knows when the game reads it (a mod may have copied it at startup) | add the recipe (`design/specs/2026-11-23-bridge-v2/04_live_tuning.md` §1), or pass `unverified=True`: the write is made and the receipt says UNVERIFIED |
 | `TUNE_CANONICAL_SAVE` | a canonical world save is loaded | use a fixture or a fresh map |

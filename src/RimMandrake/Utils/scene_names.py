@@ -27,6 +27,10 @@ OWED_ORDER = "RIMMANDRAKE_BUILD_CAST_ASSERTS_AND_ORDER_THROUGH_GIVER"
 OWED_RELOAD = "RIMMANDRAKE_BUILD_LOAD_CROSSING_ACT_REBINDS_ALIASES"
 STAGE_MAKE = "python3 src/RimMandrake/Utils/stage_map.py make <game> --kind settlement"
 DUMP = os.path.join("observed", "inventory", "DefDump_OFFICIAL")
+# Every test tier loads Cherry Picker with this cut list (modset_builder.CHERRY); Cherry Picker 1.6 skips the Wear of a cut
+# apparel with no log line (Patch_Wear on Pawn_ApparelTracker.Wear), so a Wear order on one is refused CUT_APPAREL
+CHERRY_SHIP = os.path.join("infrastructure", "state", "cherrypicker", "CherryPicker.SHIP.xml")
+KEPT_MASK = "Apparel_VacsuitHelmet"     # a sealed breathing mask the SHIP list keeps (immuneToToxGasExposure)
 ALIAS = re.compile(r"^[A-Za-z_]\w*$")
 MEMBER = re.compile(r"^([A-Za-z_]\w*)(?:\[(\d+)\])?$")
 NAMED = ("thing:", "def:", "static:")
@@ -106,9 +110,35 @@ def nodes(tree):
     return 0
 
 
+def _root():
+    return os.environ.get("CLAUDE_PROJECT_DIR") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+
+
+_CUT = []
+
+
+def _cut_defs():
+    """-> the defNames that the SHIP Cherry Picker list cuts, or None when it is not readable here (then no Wear is refused)."""
+    if not _CUT:
+        import xml.etree.ElementTree as ET
+        try:
+            keys = ET.parse(os.path.join(_root(), CHERRY_SHIP)).getroot().find("./ModSettings/keys")
+            _CUT.append(None if keys is None else
+                        frozenset(li.text.split("/", 1)[1] for li in keys.findall("li") if li.text and "/" in li.text))
+        except (OSError, ET.ParseError):
+            _CUT.append(None)
+    return _CUT[0]
+
+
+def _note_def(s, alias, d):
+    """Remember which def an alias was made of (s.act.place, s.stage things), for the Wear check of s.act.job."""
+    if alias and isinstance(d, str):
+        s.__dict__.setdefault("_alias_def", {})[alias] = d
+
+
 def _def_names():
     """-> the set of defNames of the frozen official dump, or None when it is not readable here."""
-    root = os.environ.get("CLAUDE_PROJECT_DIR") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+    root = _root()
     folder = os.path.join(root, DUMP)
     if not os.path.isdir(folder):
         return None
@@ -544,6 +574,8 @@ def stage(s, cast=None, things=None, terrain=None, station=None):
                 rec.could_not_look.append("can=%s of %s was not checked: the cast asserts are %s" % (d["can"], alias, OWED_ORDER))
         out[alias] = made if many else made[0]
         s._aliases[alias] = [m.id for m in made] if many else made[0].id
+        if what == "thing":
+            _note_def(s, alias, d.get("thing"))
     if request is not None:
         did += stage_breaches(s)
     if bad:
@@ -770,6 +802,12 @@ class Act(object):
             raise Refused("BAD_ARGS", "job is a JobDef defName, not %r" % (job,))
         # waitTicks 0: jawa/ordered_job waits inside its body otherwise, and the game refuses it in an act (NOT_ONE_HOP); an act
         # gives the order, and s.run waits for its result (live ArchBig 2026-11-25, scene_walk_under_cover)
+        cut = _cut_defs() if job == "Wear" and target is not None else None
+        worn = (getattr(self._s, "_alias_def", None) or {}).get(target) if cut else None
+        if worn in (cut or ()):
+            raise Refused("CUT_APPAREL", "%s is cut by the SHIP Cherry Picker list (%s), which every test tier loads, and Cherry "
+                          "Picker skips its Wear with no log line: stage an apparel the shipped game keeps (a sealed mask: %s)"
+                          % (worn, CHERRY_SHIP.replace(os.sep, "/"), KEPT_MASK))
         args = {"pawnId": self._thing(pawn)[6:], "jobDef": job, "waitTicks": 0}
         if target is not None:
             args["targetAId"] = self._thing(target)[6:]
@@ -790,6 +828,7 @@ class Act(object):
         if bind is not None and (not ALIAS.match(bind) or bind in self._s._aliases):
             raise Refused("ALIAS_TAKEN" if bind in self._s._aliases else "BAD_ARGS", "bind=%r: a new alias of letters, digits and _" % (bind,))
         args = {"ops": "%s:%d,%d%s" % (thing, at[0], at[1], ",%d" % rot if rot is not None else ""), "faction": "player", "wipeExisting": False}
+        _note_def(self._s, bind, thing)
         if stuff:
             args["stuff"] = stuff
         if style:
