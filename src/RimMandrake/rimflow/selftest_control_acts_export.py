@@ -366,6 +366,29 @@ def t_fetch_race_retries():
     check(code == 4 and len(other) == 1 and "fetch" in lines[-1],
           "any other fetch error is not tried again: exit 4 at once, naming the fetch", (code, len(other), lines))
 
+    with open(reading, "rb") as f:
+        prior = f.read()
+    mtime = os.stat(reading).st_mtime_ns
+    real_run = subprocess.run
+    timed_out = []
+
+    def stalled(cmd, **kw):
+        if cmd[:4] == ["git", "-C", work, "fetch"]:
+            timed_out.append(cmd)
+            raise subprocess.TimeoutExpired(cmd, kw["timeout"])
+        return real_run(cmd, **kw)
+
+    subprocess.run = stalled
+    try:
+        code, lines = run(store, work, reading)
+    finally:
+        subprocess.run = real_run
+    with open(reading, "rb") as f:
+        unchanged = f.read() == prior and os.stat(reading).st_mtime_ns == mtime
+    check(code == 4 and len(timed_out) == 1 and unchanged and "fetch" in lines[-1]
+          and "timed out" in lines[-1],
+          "a stalled fetch exits 4 after one attempt and leaves the reading alone", (code, lines, unchanged))
+
 
 def main():
     global X

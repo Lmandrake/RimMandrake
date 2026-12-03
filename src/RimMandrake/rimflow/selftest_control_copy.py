@@ -80,6 +80,12 @@ def t_refuses_a_copy_off_the_acts_revision():
     why = refused(snap, "\n".join(bad) + "\n")
     check(why is not None, "an acts file whose last line is not its own revision is refused", why)
 
+    bad = acts.rstrip("\n").split("\n")
+    bad[1] = json.dumps(dict(json.loads(bad[1]), rev=99))
+    why = refused(snap, "\n".join(bad) + "\n")
+    check(why is not None and "line 2" in why and "99" in why,
+          "an incorrect interior revision is refused even when the last line matches the copy", why)
+
 
 def t_refuses_a_malformed_copy():
     snap, acts = pair()

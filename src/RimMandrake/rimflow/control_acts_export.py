@@ -55,8 +55,11 @@ def default_reading():
 
 
 def _git(repo, *args, env=None, inp=None):
-    r = subprocess.run(["git", "-C", repo] + list(args), capture_output=True, text=True, input=inp, timeout=120,
-                       env=dict(os.environ, **(env or {})))
+    try:
+        r = subprocess.run(["git", "-C", repo] + list(args), capture_output=True, text=True, input=inp, timeout=120,
+                           env=dict(os.environ, **(env or {})))
+    except subprocess.TimeoutExpired as e:
+        raise GitFailed("git %s timed out after %s seconds" % (args[0], e.timeout)) from e
     if r.returncode:
         raise GitFailed("git %s exited %d: %s" % (args[0], r.returncode, (r.stderr or r.stdout).strip()[-300:]))  # cut-ok: exception message
     return r.stdout

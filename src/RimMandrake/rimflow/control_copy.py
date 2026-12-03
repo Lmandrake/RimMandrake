@@ -59,14 +59,16 @@ def _top_rev(acts_text):
         lines.pop()
     if not lines:
         raise CopyRefused("%s holds no act" % ACTS_REL)
-    try:
-        last = json.loads(lines[-1])
-    except ValueError as e:
-        raise CopyRefused("%s: its last line is not JSON: %s" % (ACTS_REL, e))
-    rev = last.get("rev") if isinstance(last, dict) else None
-    if type(rev) is not int or rev != len(lines) or last.get("id") != "ct_%06d" % len(lines):
-        raise CopyRefused("%s: line %d holds revision %r, id %r" % (ACTS_REL, len(lines), rev,
-                                                                   last.get("id") if isinstance(last, dict) else None))
+    for n, line in enumerate(lines, 1):
+        try:
+            act = json.loads(line)
+        except ValueError as e:
+            raise CopyRefused("%s: line %d is not JSON: %s" % (ACTS_REL, n, e))
+        rev = act.get("rev") if isinstance(act, dict) else None
+        if type(rev) is not int or rev != n:
+            raise CopyRefused("%s: line %d holds revision %r" % (ACTS_REL, n, rev))
+    if act.get("id") != "ct_%06d" % rev:
+        raise CopyRefused("%s: line %d holds id %r" % (ACTS_REL, rev, act.get("id")))
     return rev
 
 
