@@ -185,6 +185,11 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 - **a-passed-spend-line-reaches-a-live-run.**
   When the spend at a stage passes the stage ceiling while a run is live there, the tick writes one stop order for
   that run and one NEEDS CONDUCTOR line.
+- **a-mod-stop-reaches-only-a-run-that-works-the-mod.**
+  A `pipe off`, a passed spend line and a segment that ended unchanged stop only a live run whose launch recorded the
+  mod (RM_CONTROL_MOD: a builder, fixer, judge or in-game run of the pipeline). A run that only its item id places
+  on the mod (a hand-launched pipeline repair, such as the readiness repair that a `pipe off` waits for) gets no stop
+  order from them. His hold stops both. (The case: on 2026-12-02 three stop orders on Ignition reached repair runs.)
 - **a-run-that-does-not-take-the-order-is-cut.**
   A run that recorded two more acts after its stop order, and is still live, is cut from outside; the cut voids only
   the act in flight.

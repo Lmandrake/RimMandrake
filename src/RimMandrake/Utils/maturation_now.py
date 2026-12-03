@@ -853,12 +853,16 @@ def status_word(m, short=False):
     return "run live " + clip(what, 56)
 
 
+BY_LAUNCH, BY_ITEM_ID = "its launch", "its item id"     # what placed a run on its mod (runs_for_mods, r["by"])
+
+
 def runs_for_mods(folders, records, notes, journals, now, spend=read_spend, titles=None):
     """-> {folder: [run]}. titles: unused (a run is never placed by its item's title). A run is on the mod its launch
     recorded (env RM_CONTROL_MOD, every pipeline launch), else the one its item's id names (item_mod); a run that the
     ticket lane launched is on none (maturation_nonmod.lane_launched). A hand launch on a mod whose id and title
-    name none passes `--env RM_CONTROL_MOD=<Mod>`. A run is on the stage its launch recorded (RM_CONTROL_STAGE) and on
-    no other: prose places none (design/specs/2026-11-22-item-identity/boundary.md, a-run-is-on-its-recorded-stage)."""
+    name none passes `--env RM_CONTROL_MOD=<Mod>`. r["by"] says which placed it (BY_LAUNCH or BY_ITEM_ID). A run is on
+    the stage its launch recorded (RM_CONTROL_STAGE) and on no other: prose places none
+    (design/specs/2026-11-22-item-identity/boundary.md, a-run-is-on-its-recorded-stage)."""
     out = {f: [] for f in folders}
     notes = notes or []
     by_unit = {}
@@ -877,6 +881,7 @@ def runs_for_mods(folders, records, notes, journals, now, spend=read_spend, titl
         if not f:
             continue
         r = run_view(rec, now, spend)
+        r["by"] = BY_LAUNCH if said else BY_ITEM_ID
         col = RECORD_COL.get((rec.get("env") or {}).get("RM_CONTROL_STAGE"))
         hist = journals.get(f, {}).get("history") or []
         start = min((t.timestamp() for t, _ in hist), default=None)

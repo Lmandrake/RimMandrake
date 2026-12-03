@@ -18,7 +18,8 @@ What this file holds (the real code; the tick calls it, the selftest drives it w
   delta       checks_owed: a first version runs its applicable checks; a later reading carries the earlier evidence
               that nothing touched and runs what the change touches; a relation that cannot be read runs again.
   stop orders his hold, a `pipe off` and a passed spend line reach a live run as one stop order (the control store's
-              stop orders, which each run's own hook delivers at its next turn: control.order_runs, at_easy_spot). A
+              stop orders, which each run's own hook delivers at its next turn: control.order_runs, at_easy_spot). Only
+              his hold reaches a run that only its item id places on the mod (a pipeline repair, no RM_CONTROL_MOD). A
               run that recorded two more acts after its order and is still live is cut from outside; the cut voids only
               the act in flight.
   kill split  after a system kill (or the cut) only the tokens after the run's last recorded act go back to the stage
@@ -493,17 +494,22 @@ def observe(cfg, st, facts, rows, holds, now, rd, fx):
                              fx["ceiling"](mod) if units else None)
         if owner:
             causes.insert(0, ("hold", pipe["why"]))
+        # a run that only its item id places on the mod (no RM_CONTROL_MOD at launch) does not work the mod: a pipe
+        # off, a passed spend line or a segment never stops it, his hold still does
+        # (RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK: a pipe-off mod's readiness repair was stopped)
+        by_id = set(f.get("id_units") or ())
         for u in units:
             seen.add(u)
+            u_causes = [c for c in causes if c[0] == "hold"] if u in by_id else causes
             o = orders.get(u)
             active = fx["order_active"](o.get("act"), u) if o and "order_active" in fx else bool(o)
             if o and active is False and not o.get("cut"):
                 orders.pop(u, None)
                 (s.get("stop_ordered") or {}).pop(u, None)
                 o = None
-            if causes and not o:
-                why = "; ".join(w for _k, w in causes)
-                kinds = [k for k, _w in causes]
+            if u_causes and not o:
+                why = "; ".join(w for _k, w in u_causes)
+                kinds = [k for k, _w in u_causes]
                 # Isolate stop-order scope: pipe_off uses mod:<Mod>, hold/ceiling use hold:<Mod>/ceiling:<Mod>
                 # so `pipe on <Mod>` lifts a mod pipe_off without `pipe on all` clearing holds or spend stops.
                 order_scope = (scope if owner
@@ -537,7 +543,7 @@ def observe(cfg, st, facts, rows, holds, now, rd, fx):
             op = open_set(row)
             w = watch.get(u) or {}
             sid = fx["session"](u)
-            if w.get("session") and sid and sid != w["session"] and not o:
+            if w.get("session") and sid and sid != w["session"] and not o and u not in by_id:
                 stop, why = segment_reading({"open": w.get("seg_open") or [], "fp": w.get("seg_fp"),
                                              "fp_now": row.get("bar_fp")}, op, fx["progressed"])
                 if stop:

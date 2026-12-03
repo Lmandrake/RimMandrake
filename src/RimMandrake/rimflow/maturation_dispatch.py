@@ -339,6 +339,19 @@ def view_tokens(r):
     return 0
 
 
+def live_unit_facts(runs, beside=()):
+    """-> {"live_units", "lane_units", "id_units"} of a mod's placed runs (maturation_now.runs_for_mods). live_units: the
+    live runs placed on the mod, but a lane run beside its files. lane_units: those the ticket lane launched. id_units:
+    those that only their item id places on the mod (no RM_CONTROL_MOD at launch: a hand-launched pipeline repair), which
+    a stop order of the mod's report card does not reach, his hold aside
+    (RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK)."""
+    live = [r["unit"] for r in runs if r.get("live") and r["unit"] not in beside]
+    return {"live_units": live,
+            "lane_units": [r["unit"] for r in runs if r.get("live") and r.get("lane") == LIST_LANE
+                           and r["unit"] not in beside],
+            "id_units": [r["unit"] for r in runs if r["unit"] in live and r.get("by") == MN.BY_ITEM_ID]}
+
+
 def gather(root, cfg, live=True):
     """-> {mod: facts}: maturation.build_facts plus, from maturation_now's run placement, the live units, the last run's
     end and the weighted tokens the stage has spent (run_tokens)."""
@@ -367,9 +380,7 @@ def gather(root, cfg, live=True):
             # RIMMANDRAKE_FIND_WHY_ARCHSMALL_SITS_FREE_TWO_MODS_AT_IN_GAME)
             beside = [r["unit"] for r in runs if r.get("live") and r.get("lane") == LIST_LANE
                       and _beside(lane_on_mod_files(r["unit"], mod))]
-            f["live_units"] = [r["unit"] for r in runs if r.get("live") and r["unit"] not in beside]
-            f["lane_units"] = [r["unit"] for r in runs if r.get("live") and r.get("lane") == LIST_LANE
-                               and r["unit"] not in beside]
+            f.update(live_unit_facts(runs, beside))
             if beside:
                 f["lane_beside"] = beside
             ends = [r["end"] for r in runs if isinstance(r.get("end"), (int, float))]

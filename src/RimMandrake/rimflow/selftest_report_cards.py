@@ -596,6 +596,47 @@ def t_a_segment_is_judged_as_a_run_is_today():
               "(%s; %s; scopes=%s)" % (fx.orders, fx2.orders, scopes_seen))
 
 
+def _placed_live_facts(**kw):
+    """The facts of the real chain: maturation_now.runs_for_mods places a hand-launched repair run (no RM_CONTROL_MOD;
+    its item id names the mod) and a pipeline builder run (RM_CONTROL_MOD), and maturation_dispatch.live_unit_facts
+    turns the placement into the facts that report_cards.observe reads."""
+    import maturation_now as MN
+    recs = [{"unit": "rm-hand", "item": "RIMMANDRAKE_FIX_TESTMOD_READINESS_LIST", "at": NOW - 600,
+             "live_state": "running", "env": {"RM_CONTROL_WORK": "pipeline"}},
+            {"unit": "rm-b1", "item": "RIMMANDRAKE_BUILD_TESTMOD_VERSION", "at": NOW - 600, "live_state": "running",
+             "env": {"RM_CONTROL_MOD": MOD}}]
+    runs = MN.runs_for_mods([MOD], recs, [], {}, NOW, spend=lambda r: (0, None, False))[MOD]
+    f = offline_facts(**kw)
+    f.update(MD.live_unit_facts(runs, beside=()))
+    return {MOD: f}
+
+
+def t_a_mod_stop_reaches_only_a_run_that_works_the_mod():
+    facts = _placed_live_facts()
+    placed = sorted(facts[MOD]["live_units"])
+    got = {}
+    for kind, kw, holds in (("pipe_off", {"pipe": "off by hand"}, {}),
+                            ("ceiling", {"ceil": "30M spent, past the 20M ceiling"}, {}),
+                            ("hold", {}, {MOD: {"mod": MOD, "said": "hold it"}})):
+        st = {"mods": {MOD: {}}}
+        fx = Fx(acts_of={"rm-hand": [NOW - 100], "rm-b1": [NOW - 100]}, **kw)
+        observe(st, facts, [], fx, NOW, holds)
+        got[kind] = sorted(u for units, _w in fx.orders for u in units)
+    # a segment of the repair run that ends with the mod's open set unchanged is no stop either
+    rows = [{"mod": MOD, "stage": "offline_build", "refused_ids": ["B1"], "bar_fp": {"B1": "x"}}]
+    st = {"mods": {MOD: {}}}
+    fx = Fx(acts_of={"rm-hand": [NOW - 10], "rm-b1": [NOW - 10]}, session_of={"rm-hand": "s1", "rm-b1": "s1"})
+    observe(st, facts, rows, fx, NOW)
+    fx.session_of.update({"rm-hand": "s2", "rm-b1": "s2"})
+    observe(st, facts, rows, fx, NOW + 60)
+    got["segment"] = sorted(u for units, _w in fx.orders for u in units)
+    return ok(placed == ["rm-b1", "rm-hand"] and got["pipe_off"] == ["rm-b1"] and got["ceiling"] == ["rm-b1"]
+              and got["segment"] == ["rm-b1"] and got["hold"] == ["rm-b1", "rm-hand"],
+              "a-mod-stop-reaches-only-a-run-that-works-the-mod: a pipe off, a passed spend line and a segment stop "
+              "reach the run whose launch recorded the mod, never a run that only its item id places on the mod "
+              "(a pipeline repair); his hold reaches both (placed=%s; %s)" % (placed, got))
+
+
 # ------------------------------------------------------------------ the judge beside the run (ticket 2)
 def _make_mod_repo():
     root = temp_repo()
@@ -3312,6 +3353,7 @@ def main(argv=None):
              t_the_rows_of_a_killed_run_stand,
              t_a_live_run_is_read_each_hour_and_not_ended,
              t_a_segment_is_judged_as_a_run_is_today,
+             t_a_mod_stop_reaches_only_a_run_that_works_the_mod,
              t_the_room_holds_only_its_allowed_list,
              t_the_room_holds_the_shared_files_of_the_judged_commit,
              t_the_room_has_no_history,
