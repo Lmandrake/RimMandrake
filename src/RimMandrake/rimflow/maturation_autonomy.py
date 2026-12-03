@@ -1955,8 +1955,8 @@ def _redo_earlier_card(root, row, ver, f, s, fx_cards=None):
         return False
     try:
         states = (fx_cards or (lambda m: _earlier_states(root, m, stage)))(mod)
-    except Exception:       # noqa: BLE001  could not look: nothing is completed, the stage goes on
-        return False
+    except Exception as e:      # noqa: BLE001  could not look: every card reads COULD NOT LOOK, nothing completes
+        states = {c: (RC.CNL, "%s: %s" % (type(e).__name__, e)) for c in RC.CARDS}
     earlier = RC.CARDS[:RC.CARDS.index(stage)]
     redo = [c for c in earlier if (states.get(c) or (None,))[0] == RC.OPEN and (states.get("_met") or {}).get(c)]
     if not redo:
