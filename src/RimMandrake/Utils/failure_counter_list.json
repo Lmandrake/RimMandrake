@@ -29,6 +29,14 @@
    "n": 1,
    "why": "a wait after a failed catalog build, no count"
   },
+  "src/RimMandrake/Utils/door_reads_refresh.py::_fetch::for n in range(1, FETCH_TRIES + 1)": {
+   "n": 1,
+   "why": "git fetch ref-update races with a peer's fetch or push in the same clone; a timer run, no item or trial is charged, and the next tick runs again"
+  },
+  "src/RimMandrake/Utils/door_reads_refresh.py::_fetch::n < FETCH_TRIES": {
+   "n": 1,
+   "why": "the last-try test of the same fetch race loop; it charges nothing"
+  },
   "src/RimMandrake/Utils/game_watcher.py::_state::hb['frameFaultStreak'] > 1": {
    "n": 1,
    "why": "throwing frames of a running game; a broken reading refuses a scene start or is confirmed for a stop, and spends no outcome of the work"
