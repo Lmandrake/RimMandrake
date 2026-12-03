@@ -27,8 +27,10 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 TESTQ = os.path.join(HERE, "testq.py")
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "bridgetools"))
+sys.path.append(os.path.dirname(HERE))
 import schema as S  # noqa: E402
 import companion_identity as CI  # noqa: E402
+import time_budget  # noqa: E402
 
 FAILS = []
 FAKE_SSH = r'''
@@ -892,6 +894,11 @@ def main():
     os.environ["RM_UNDER_SELFTEST"] = "1"
     os.environ.pop("RM_CONTROL_SNAPSHOT", None)
     try:
+        t_worker_schema_refresh()
+        for test in (t_wait_returns_recorded_rows, t_wait_detects_a_stale_heartbeat,
+                     t_wait_keeps_waiting_through_a_late_first_heartbeat, t_wait_stops_on_unknown_or_cancelled,
+                     t_wait_distinguishes_unreadable_empty_and_zero, t_wait_prints_a_short_result):
+            test()
         return _run_main()
     finally:
         for k, v in saved_env.items():
@@ -903,11 +910,6 @@ def main():
 
 
 def _run_main():
-    t_worker_schema_refresh()
-    for test in (t_wait_returns_recorded_rows, t_wait_detects_a_stale_heartbeat, t_wait_keeps_waiting_through_a_late_first_heartbeat,
-                 t_wait_stops_on_unknown_or_cancelled,
-                 t_wait_distinguishes_unreadable_empty_and_zero, t_wait_prints_a_short_result):
-        test()
     for test in (t_forward_submit, t_running_heartbeat, t_bad_selection, t_driver_sizing, t_hang_guard_timeout,
                  t_cancel_acts_on_the_state_seen, t_sweep_split, t_fill_policy, t_fill_drops_unknown_chains,
                  t_fill_plan_drops_undeclared_chain_like_the_filler, t_fill_no_day_budget,
@@ -943,7 +945,7 @@ def _run_main():
 
         def tq(*args, **extra):
             r = subprocess.run([sys.executable, TESTQ] + list(args), env=dict(env, **extra), capture_output=True,
-                               text=True, timeout=120)
+                               text=True, timeout=time_budget.CALL_S)
             return r.returncode, r.stdout
 
         def read_job(jid):
@@ -1064,7 +1066,7 @@ def _run_main():
         # an orphan result in the outbox
         orphan = S.make_job("Mock", {"rows": ["r1"]}, "commission", "BENCH", sha)
         r = subprocess.run([sys.executable, os.path.join(REPO, "infrastructure", "stevedesktop", "worker.py"), "start"],
-                           input=json.dumps(orphan), env=env, capture_output=True, text=True, timeout=60)
+                           input=json.dumps(orphan), env=env, capture_output=True, text=True, timeout=time_budget.CALL_S)
         oa = json.loads(r.stdout.strip().splitlines()[-1])["attempt"]
         wait_worker(oa)
         tq("tick")
