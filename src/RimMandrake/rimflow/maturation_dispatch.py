@@ -688,6 +688,7 @@ def add_blind(root, mod, f, runs):
     f["cycle_decision"] = cycle_decision(M.load(root, mod) or {})
     try:        # how each card look of the tick ended (decide_blind reads a STOPPED look by its cause: look_end)
         f["look_ends"] = loop_events(root, mod, "blind_round")
+        f["look_rows"] = look_rows(root, mod, "blind_round")
     except OSError as e:     # could not look: the stop then says so, never "wrote no record"
         f["look_ends"] = None
         f["look_ends_error"] = "%s: %s" % (type(e).__name__, e)
@@ -2997,6 +2998,25 @@ def loop_events(root, mod, kind):
     return out
 
 
+def look_rows(root, mod, kind):
+    """-> the sealed look rows of `mod`'s `kind` looks in its verdicts file, oldest first. A look whose first verdict
+    starts no repair (a PASS, or a REFUSE from a brief that is not CALIBRATED) returns before the loop and writes no
+    judge_loop record: look_end reads it by this row."""
+    p = os.path.join(root, LOOK_RECORD % mod)
+    if not os.path.isfile(p):
+        return []
+    out = []
+    with open(p, encoding="utf-8", errors="replace") as fh:
+        for ln in fh:
+            try:
+                rec = json.loads(ln)
+            except ValueError:
+                continue
+            if isinstance(rec, dict) and rec.get("sealed") and rec.get("kind") == kind:
+                out.append(rec)
+    return out
+
+
 def look_end(f, x):
     """-> the judge_loop record that the tick's card look `x` (a blind_auto entry with program_look and unit) wrote when
     it ended, or None. A record that names a unit is matched by it; a record with no unit (all of them today: the loop
@@ -3010,7 +3030,21 @@ def look_end(f, x):
     t0 = x.get("at")
     if not ours and _num(t0):
         ours = [e for e in evs if not e.get("unit") and (_ts(e.get("at")) or 0) >= t0]
-    return ours[-1] if ours else None
+    if ours:
+        return ours[-1]
+    # no loop record: a look whose first verdict started no repair returned before the loop (its sealed row only)
+    rows = [r for r in f.get("look_rows") or [] if isinstance(r, dict) and _num(t0) and (_ts(r.get("at")) or 0) >= t0]
+    if not rows:
+        return None
+    r = rows[-1]
+    cal = r.get("calibration_status") or "-"
+    if r.get("verdict") == "REFUSE" and not r.get("starts_fix"):
+        why = ("look %s REFUSED with a %s judge brief, so its refusals start no repair and hold no card; the brief "
+               "is calibrated by a paid run: python3 src/RimMandrake/rimflow/refusal_contract.py calibrate --model "
+               "blind_round,live_game" % (r.get("look_id"), cal))
+        return {"cause": "uncalibrated_refusal", "why": why, "at": r.get("at")}
+    return {"cause": "look_%s" % str(r.get("verdict") or "-").lower(), "at": r.get("at"),
+            "why": "look %s ended %s (brief %s) and wrote no cycle record" % (r.get("look_id"), r.get("verdict"), cal)}
 
 
 def look_retriable(cfg, x, end, mod=None):

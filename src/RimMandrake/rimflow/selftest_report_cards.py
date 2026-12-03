@@ -283,12 +283,18 @@ def t_a_stopped_look_is_read_by_its_cause():
     unit = "rm-card-look-testmod-1-aaaaaaaaaaaa"
     at0 = NOW - 7200
 
-    def run(events, **entry):
+    def run(events, looks=(), **entry):
         x = dict({"cycle": 1, "visit_id": "0.3.0#1", "at": at0, "program_look": True, "unit": unit,
                   "cap_tokens": 1_000_000}, **entry)
         st = {"mods": {MOD: {"blind_auto": [x]}}}
-        rows, launches = MD.decide(cfg(), st, {MOD: blind_facts(live_units=[], look_ends=events)}, NOW)
+        rows, launches = MD.decide(cfg(), st, {MOD: blind_facts(live_units=[], look_ends=events,
+                                                                look_rows=list(looks))}, NOW)
         return rows[0], list(launches), x
+
+    def look_row(verdict, at=NOW - 3600, **kw):
+        return dict({"sealed": True, "kind": "blind_round", "verdict": verdict, "starts_fix": False,
+                     "calibration_status": "UNTESTED", "look_id": "LOOK-2",
+                     "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(at))}, **kw)
 
     def ev(cause, at=NOW - 3600, **kw):
         return dict({"kind": "judge_loop", "look_kind": "blind_round", "mod": MOD, "cause": cause,
@@ -304,6 +310,9 @@ def t_a_stopped_look_is_read_by_its_cause():
     loop_reading = run([ev("loop_reading", unit=unit)])
     spend = run([ev("spend_line", unit=unit, why="the blind_challenge card reached its spend line")])
     other = run([ev("real_stop", unit="rm-card-look-testmod-1-cccccccccccc", why="another look")])
+    untested = run([], looks=[look_row("REFUSE")])
+    old_look = run([], looks=[look_row("REFUSE", at=at0 - 60)])
+    loop_wins = run([ev("circle", unit=unit, needs_conductor=["stop 3"])], looks=[look_row("REFUSE")])
     entry = MD.card_look_entry({"cycle": 1, "visit_id": "0.3.0#1", "cap": 5,
                                 "retry_of": dict(real[2], stopped_before=["rm-x0"]), "retry_kind": "stopped"},
                                NOW, "rm-new")
@@ -318,9 +327,12 @@ def t_a_stopped_look_is_read_by_its_cause():
                  + json.dumps(ev("real_stop", why="w")) + "\n" + json.dumps(dict(ev("circle"), look_kind="live_game"))
                  + "\n")
     read = MD.loop_events(root, MOD, "blind_round")
+    read_looks = MD.look_rows(root, MOD, "blind_round")
     checks = [
         ("the reader takes only the kind's judge_loop records", [e.get("why") for e in read] == ["w"]
          and MD.loop_events(root, "NoSuchMod", "blind_round") == []),
+        ("the look reader takes only the kind's sealed look rows", [r.get("verdict") for r in read_looks] == ["REFUSE"]
+         and MD.look_rows(root, "NoSuchMod", "blind_round") == []),
         ("no record at all still reads 'wrote no record'", none[0]["decision"] == "stopped"
          and "wrote no record" in said(none) and not none[1]),
         ("a record older than the launch is not this look's", stale[0]["decision"] == "stopped"
@@ -342,6 +354,11 @@ def t_a_stopped_look_is_read_by_its_cause():
          and "spend line" in said(spend) and "wrote no record" not in said(spend) and not spend[1]),
         ("another unit's record is not this look's", other[0]["decision"] == "stopped"
          and "wrote no record" in said(other)),
+        ("a REFUSE from an UNTESTED brief (no loop: it starts no repair) stops naming the calibration",
+         untested[0]["decision"] == "stopped" and "wrote no record" not in said(untested)
+         and "UNTESTED" in said(untested) and "calibrate" in said(untested) and not untested[1]),
+        ("a look row older than the launch is not this look's", "wrote no record" in said(old_look)),
+        ("the loop record wins over the look row it began with", "circle" in said(loop_wins)),
         ("the relaunch's book entry carries the stops before it", entry.get("stopped_before") == ["rm-x0", unit]
          and entry.get("unit") == "rm-new" and not entry.get("killed_before")),
         ("the relaunch of a killed look carries its kills", entry_k.get("killed_before") == [unit]
