@@ -523,7 +523,7 @@
   <ThingDef ParentName="RM_IgnitionFixtureBase">
     <defName>RM_IgnitionFixture_SandCacheWhole</defName>
     <label>Ignition fixture: SandCacheWhole</label>
-    <description>Dev-only test fixture. on placement lays vanilla sand of depth 1.0 on the 3 x 3 rect centred on its own cell, registers that rect as a Moving Dunes sand field, and buries the loose stack on the cell directly north of it through Moving Dunes' public burial (one RM_Dunes_BuriedCache then holds that same stack); nothing after placement</description>
+    <description>Dev-only test fixture. on placement lays vanilla sand of depth 1.0 on the 3 x 3 rect centred on its own cell and buries the loose stack on the cell directly north of it through Moving Dunes' public burial (one RM_Dunes_BuriedCache then holds that same stack); nothing after placement</description>
     <comps>
       <li Class="RimMandrake.Ignition.CompProperties_IgnitionFixture">
         <kind>SandCache</kind>

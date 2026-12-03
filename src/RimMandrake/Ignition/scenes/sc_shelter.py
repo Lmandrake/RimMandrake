@@ -51,7 +51,7 @@ SHUT = ("D", "J")
 BANKED = ("E", "I", "J")
 VENT = {"G": "RM_Chimney", "H": "RM_SmokeHole"}
 TIMES = (("tE", 150), ("t1", 1200), ("t2", 3000))
-HOLD_EVERY, HOLD_WALK = 300, 30          # the keepers are walked back onto their doors every 300 ticks
+HOLD_EVERY, HOLD_WALK = 300, 90          # the keepers are walked back onto their doors every 300 ticks
 
 
 def _geo(r):
@@ -94,18 +94,27 @@ def contract():
     return K.standard_contract("roofed rooms keep, fill, clear and vent smoke by their real ports", ANCHORS, ticks=60)
 
 
+def _at_door(rd, r):
+    got = rd.pos("%s.hold_at" % r, r + "_keeper")
+    return got.get("state") == K.OK and tuple(got.get("v") or ()) == tuple(_geo(r)["door"])
+
+
 def _hold(s, rd, done, until):
-    """Play to `until`, walking every door keeper back onto its door cell and holding it there every HOLD_EVERY ticks
-    (repair 2026-12-03: keepers ordered once stood off their doors at +1200 -- C, E, G, I -- and those doors read shut).
-    -> the tick reached."""
+    """Play to `until`, walking every door keeper that stands off its door back onto it and holding it there with Wait,
+    every HOLD_EVERY ticks. -> the tick reached.
+    (repair 2026-12-03: keepers ordered once stood off their doors at +1200 -- C, E, G, I -- and those doors read shut;
+    repair 2026-12-03, b8: a Wait given 30 ticks after the Goto caught F, G and H one cell off their doors, still
+    waiting for the door to open, and held them there: now only a keeper ON its door is given the Wait.)"""
     while done < until:
         for r in OPEN:
-            s.act.job(r + "_keeper", "Goto", cell=rd.at(_geo(r)["door"]))
+            if not _at_door(rd, r):
+                s.act.job(r + "_keeper", "Goto", cell=rd.at(_geo(r)["door"]))
         step = min(HOLD_WALK, until - done)
         K.play(s, step)
         done += step
         for r in OPEN:
-            s.act.job(r + "_keeper", "Wait", cell=rd.at(_geo(r)["door"]))
+            if _at_door(rd, r):
+                s.act.job(r + "_keeper", "Wait", cell=rd.at(_geo(r)["door"]))
         step = min(HOLD_EVERY - HOLD_WALK, until - done)
         if step > 0:
             K.play(s, step)

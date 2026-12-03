@@ -52,7 +52,7 @@ STATION = dict(size=(30, 22), margin=4)
 # vanilla defs this scene stages, each read in the game's own Data/*/Defs XML on 2026-12-02 (RimSage was not available):
 # Wall, BlocksGranite, WoodLog (stuff and item), Campfire, ElectricStove, VanometricPowerCell, Hay, Colonist (PawnKind),
 # Wait (JobDef), Flame (DamageDef)
-VANILLA_VERIFIED = {"Fire", "Wall", "BlocksGranite", "WoodLog", "Campfire", "ElectricStove", "VanometricPowerCell", "Hay",
+VANILLA_VERIFIED = {"PowerConduit", "Fire", "Wall", "BlocksGranite", "WoodLog", "Campfire", "ElectricStove", "VanometricPowerCell", "Hay",
                     "Colonist", "Wait", "Flame"}
 # the 13 effect switches (Source/RM_IgnitionSettings.cs, all default true)
 SWITCHES = ("windEnabled", "movingFireEnabled", "fireWeatherEnabled", "fireOrdersEnabled", "hotWallsEnabled",
@@ -91,6 +91,8 @@ def collect(s, rd):
         "campfire": dict(thing="Campfire", at=CAMPFIRE),
         "stove": dict(thing="ElectricStove", at=STOVE),
         "cell": dict(thing="VanometricPowerCell", at=CELL),
+        # wired, not left to auto-connect (repair 2026-12-03, b8: the stove read unpowered at pre and early; it had in b5)
+        "wire": dict(thing="PowerConduit", at=(CELL[0] - 1, CELL[1])),   # the one free cell between stove and cell
         "hay": dict(thing="Hay", at=BLAST_HAY),
     }, cast={"watcher": dict(kind="Colonist", at=WATCHER)})
     s.act.job("watcher", "Wait", cell=rd.at(WATCHER))

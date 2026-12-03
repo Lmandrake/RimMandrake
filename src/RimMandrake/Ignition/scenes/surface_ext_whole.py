@@ -27,7 +27,7 @@ FIXTURES = {
     "RM_IgnitionFixture_RoofRoomWhole": "on placement roofs (RoofConstructed) the 7 x 7 rect centred on its own cell; it "
                                         "registers nothing in Ignition and does not block movement",
     "RM_IgnitionFixture_SandCacheWhole": "on placement lays vanilla sand of depth 1.0 on the 3 x 3 rect centred on its own "
-                                         "cell, registers that rect as a Moving Dunes sand field, and buries the loose "
+                                         "cell and buries the loose "
                                          "stack on the cell directly north of it through Moving Dunes' public burial (one "
                                          "RM_Dunes_BuriedCache then holds that same stack); nothing after placement",
     "RM_IgnitionFixture_WetFuelWhole": "soaks the fuel in the 5 x 3 rect centred on its own cell as a rain leaves it, "
