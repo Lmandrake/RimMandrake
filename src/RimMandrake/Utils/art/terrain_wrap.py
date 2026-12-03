@@ -16,9 +16,10 @@ interior pixel step. Donor textures: frame 0-2, wrap 1.0-1.2x.
     terrain_wrap.py census [--owed <json>]      every repeating ground the repo tracks (src/Rim*/*/Textures/Terrain/
                                                 **.png, decals skipped): exit 1 when one has a frame or a wrap step and
                                                 no owed row covers it; 2 when a picture or the owed file cannot be read.
-                                                An owed row {path, sha256, why, repair_store_sha} covers a file only
-                                                while its live bytes are the recorded bytes and it names its stored
-                                                repair (a stop that is not ours: his keep, a pipe off)
+                                                An owed row {path, sha256, why, item, repair_store_sha?} covers a
+                                                file only while its live bytes are the recorded bytes and it names the
+                                                stop that is not ours (his keep, a pipe off) and the ledger item that
+                                                holds the work
 
 A decal is a picture with real alpha (more than DECAL_ALPHA_SHARE of its pixels below full alpha): it is drawn once,
 never tiled, so a frame on it draws no grid. `install_refusal` is the seam guard that artledger.install runs on every
@@ -188,8 +189,7 @@ def census(root, paths=None, owed=None):
             out["clean"] += 1
             continue
         row = rows.get(rel)
-        if row and row.get("why") and row.get("repair_store_sha") \
-                and hashlib.sha256(data).hexdigest() == row.get("sha256"):
+        if row and row.get("why") and row.get("item") and hashlib.sha256(data).hexdigest() == row.get("sha256"):
             out["owed"].append(row)
         else:
             out["bad"].append({"path": rel, "problems": pr})
@@ -240,7 +240,7 @@ def main(argv):
         for b in r["bad"]:
             print("BAD   %s\n      %s" % (b["path"], "\n      ".join(b["problems"])))
         for o in r["owed"]:
-            print("OWED  %s  (%s; repair %s)" % (o["path"], o["why"], o["repair_store_sha"][:12]))
+            print("OWED  %s  (%s; held by %s)" % (o["path"], o["why"], o["item"]))
         print("census: %d bad, %d owed, %d clean, %d decals skipped" % (len(r["bad"]), len(r["owed"]), r["clean"],
                                                                          len(r["decals"])))
         return 1 if r["bad"] else 0

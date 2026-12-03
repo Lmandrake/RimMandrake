@@ -139,15 +139,16 @@ def t_census_skips_decals_and_owed_rows(d):
     ok(TW.is_decal(decal) and not TW.is_decal(clean), "census: real alpha marks a decal, an opaque ground is none")
     ok(sorted(b["path"] for b in bad["bad"]) == sorted([rel(framed), rel(framed2)]) and bad["decals"] == [rel(decal)],
        "census: both framed grounds fail, the framed decal is skipped: %s" % bad)
-    owed = [{"path": rel(framed2), "sha256": sha(framed2), "why": "owner-kept: his act", "repair_store_sha": "cd" * 32}]
+    owed = [{"path": rel(framed2), "sha256": sha(framed2), "why": "owner-kept: his act", "item": "RIMMANDRAKE_X_Y_Z"}]
     r = TW.census(root, paths, owed)
     ok([b["path"] for b in r["bad"]] == [rel(framed)] and [o["path"] for o in r["owed"]] == [rel(framed2)],
        "census: an owed row whose bytes are the recorded bytes is owed, not failed: %s" % r)
     stale = [dict(owed[0], sha256="0" * 64)]
     ok(sorted(b["path"] for b in TW.census(root, paths, stale)["bad"]) == sorted([rel(framed), rel(framed2)]),
        "census: an owed row whose bytes changed is measured again")
-    ok(sorted(b["path"] for b in TW.census(root, paths, [dict(owed[0], repair_store_sha="")])["bad"])
-       == sorted([rel(framed), rel(framed2)]), "census: an owed row with no stored repair is no excuse")
+    for k in ("why", "item"):
+        ok(sorted(b["path"] for b in TW.census(root, paths, [dict(owed[0], **{k: ""})])["bad"])
+           == sorted([rel(framed), rel(framed2)]), "census: an owed row with no %s is no excuse" % k)
     ok(TW.census(root, [rel(clean), rel(decal)])["bad"] == [], "census: clean grounds and decals pass")
     ok(TW.main(["census", "--owed", os.path.join(d, "none.json")]) == 2,
        "census: a missing owed file exits 2 (could not look), never a verdict")

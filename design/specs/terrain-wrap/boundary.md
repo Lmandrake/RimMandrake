@@ -12,8 +12,9 @@ which draws a thin grid line at every repeat. Items: RIMMANDRAKE_JUDGE_THIRTY_TW
 
 - A PNG at any size and in any mode Pillow opens. `check`, `heal` and `census` read the mean of R, G and B.
 - A manifest `{"rows": [{path, sha256, verdict, terrain, held?, repair_store_sha?}]}`, paths relative to the repo root.
-- An owed file `{"rows": [{path, sha256, why, repair_store_sha}]}` for `census --owed`: one row for each framed ground
-  that a stop outside this tool keeps in place (his keep on the picture, a `./pipe off` on its mod).
+- An owed file `{"rows": [{path, sha256, why, item, repair_store_sha?}]}` for `census --owed`: one row for each framed
+  ground that a stop outside this tool keeps in place (his keep on the picture, a `./pipe off` on its mod), with the
+  ledger item that holds the work.
 - A slim clone: a picture that is not on disk is read from the blob at HEAD.
 
 ## DOES NOT SURVIVE
@@ -36,9 +37,9 @@ which draws a thin grid line at every repeat. Items: RIMMANDRAKE_JUDGE_THIRTY_TW
   held row with no stored repair. It passes a held row that names its stored repair. A missing manifest exits 1; an
   unreadable picture exits 2.
 - **census-skips-decals-and-owed-rows.** `census` fails every opaque framed ground. It skips a decal (real alpha). An
-  owed row covers its file only while the live bytes are the recorded bytes and the row names its reason and its
-  stored repair; a stale row or a row with no stored repair excuses nothing. A missing owed file exits 2, never a
-  verdict.
+  owed row covers its file only while the live bytes are the recorded bytes and the row names its reason and the
+  ledger item that holds the work; a stale row, or a row with no reason or no item, excuses nothing. A missing owed
+  file exits 2, never a verdict.
 - **install-refuses-framed-repeating-terrain.** `artledger.install` refuses an opaque picture under
   `Textures/Terrain/` that `check` fails, under every authority his words included, and the refusal names the repair
   (`terrain_wrap.py heal`, a 2x2 look, install the healed file). The healed file installs. A framed decal under
