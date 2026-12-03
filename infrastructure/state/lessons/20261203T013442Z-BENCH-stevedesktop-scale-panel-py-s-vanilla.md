@@ -1,0 +1,3 @@
+On SteveDesktop, scale_panel.py's vanilla textures (VANILLA_TEX, observed/inventory/bundle_textures/ludeon.rimworld.core) are absent: the folder exists only on Archmagi. Copy the four colonist layers (Naked_Male_south, ShirtBasic_Male_south, Male_Average_Normal_south, Mop_south) with scp from mandrake@archmagi-wsl:/mnt/d/Luke/dev/RimMandrake/observed/inventory/bundle_textures/ludeon.rimworld.core/ and point scale_panel.VANILLA_TEX at the copy; without them an art judge has no true-scale human and must answer UNSURE on D1.
+item: TILEFEATURES_ART_REDRAW_BORROWED_SAGUAROS
+home: src/RimMandrake/Utils/art/scale_panel.py
