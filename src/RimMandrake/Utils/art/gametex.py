@@ -409,6 +409,8 @@ def ingest(defnames, dry: bool = False) -> dict:
                         continue
                     b = Path(path).read_bytes()
                     sha = L.sha256_bytes(b)
+                    if sha in BF._purged():          # he purged these bytes: they stay out of the store
+                        continue
                     L.store_put_bytes(b, sha)
                     rel = tp + ("" if facing == "single" else f"_{facing}") + ".png"
                     BF._variant(w, sha=sha, b=b, kind="donor", loc=f"loose:{path}", rel=rel, idkey=f"gametex|{path}|{tp}",
@@ -426,6 +428,8 @@ def ingest(defnames, dry: bool = False) -> dict:
                             continue
                         b = Path(vpath).read_bytes()
                         sha = L.sha256_bytes(b)
+                        if sha in BF._purged():
+                            continue
                         L.store_put_bytes(b, sha)
                         BF._variant(w, sha=sha, b=b, kind="donor", loc=f"loose:{vpath}", rel=tp + ".png",
                                     idkey=f"gametex|{vpath}|{tp}|rv",
@@ -442,6 +446,8 @@ def ingest(defnames, dry: bool = False) -> dict:
                     continue
                 b = p.read_bytes()
                 sha = L.sha256_bytes(b)
+                if sha in BF._purged():
+                    continue
                 L.store_put_bytes(b, sha)
                 rel = tp + ("" if bb["facing"] == "single" else f"_{bb['facing']}") + ".png"
                 BF._variant(w, sha=sha, b=b, kind="donor", loc=f"bundle:{bb['source']}/{p.name}", rel=rel,

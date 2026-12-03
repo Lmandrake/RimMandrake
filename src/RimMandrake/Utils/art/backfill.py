@@ -4,7 +4,7 @@ idempotent (deterministic event ids) and resumable under a time budget.
 
     disk     every PNG under src/**/Textures -> variant(kind=repo) + live(reason=backfill-observed)
     git      every blob ever committed at a src/**/Textures/*.png path -> variant(kind=git), bytes
-             not on disk today copied into the store. `--all --no-renames` sees every Add, so art
+             not on disk today copied into the store (a purged picture never, by any step). `--all --no-renames` sees every Add, so art
              added and later renamed away is still caught (GPT #9's concern with an M/D-only walk).
     artpipe  every _artsrc render (+ done/ manifest, collected.jsonl dest join) -> variant(kind=artpipe),
              bytes copied into the store (every shown candidate archived, design §2.5)
@@ -199,7 +199,8 @@ def step_git(budget=480):
         sha = L.sha256_bytes(b)
         occ = sorted(blobs[blob], key=lambda o: o[1])
         on_disk_now = any(disk_sha(o[3]) == sha for o in occ)
-        if not on_disk_now and not L.store_has(sha):
+        # history still holds a picture he purged: its bytes were deleted from the store and stay out of it
+        if not on_disk_now and sha not in _purged() and not L.store_has(sha):
             L.store_put_bytes(b, sha)
             stored += 1
         if not on_disk_now:
@@ -351,6 +352,8 @@ def step_donor(budget=480):
                     continue
                 b = p.read_bytes()
                 sha = L.sha256_bytes(b)
+                if sha in _purged():
+                    continue
                 L.store_put_bytes(b, sha)
                 _variant(w, sha=sha, b=b, kind="donor", loc=f"bundle:{pkg.name}/{r}", rel=ours[low],
                          extra={"donor_pkg": pkg.name, "how": "assetbundle-extract"})
@@ -366,6 +369,8 @@ def step_donor(budget=480):
             rel = pth.split("/Textures/", 1)[-1]
             b = Path(row["path"]).read_bytes()
             sha = L.sha256_bytes(b)
+            if sha in _purged():
+                continue
             L.store_put_bytes(b, sha)
             _variant(w, sha=sha, b=b, kind="donor", loc=f"loose:{pth}", rel=rel,
                      extra={"donor_pkg": pth.split("/294100/", 1)[-1].split("/", 1)[0], "how": "loose",
