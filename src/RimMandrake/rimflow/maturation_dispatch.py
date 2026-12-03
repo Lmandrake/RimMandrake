@@ -164,6 +164,7 @@ import maturation as M          # noqa: E402
 import judge_certificate as JC  # noqa: E402  the pre-judgement certificate, read before a judge or visit launch
 import maturation_now as MN     # noqa: E402
 import maturation_read_cache     # noqa: E402
+from enomem_read import read_json  # noqa: E402
 import maturation_autonomy as AUT   # noqa: E402
 import own_cgroup               # noqa: E402  landings outside the tick's memory limit
 import detached_helper as DH    # noqa: E402
@@ -269,8 +270,7 @@ def read_state(p):
     """-> state.json, {} when there is none. One that cannot be read raises: an empty state would drop every stop,
     retry count and spent release (RIMMANDRAKE_REFUSE_UNREADABLE_DISPATCH_STATE_RESET_STOPS)."""
     try:
-        with open(p, encoding="utf-8") as f:
-            st = json.load(f)
+        st = read_json(p)
     except FileNotFoundError:
         return {}
     except (OSError, ValueError) as e:

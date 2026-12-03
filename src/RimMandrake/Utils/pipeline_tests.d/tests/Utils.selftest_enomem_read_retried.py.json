@@ -1,0 +1,17 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_enomem_read_retried.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/rimflow/enomem_read.py",
+    "src/RimMandrake/rimflow/doorbell.py",
+    "src/RimMandrake/rimflow/dispatcher.py",
+    "src/RimMandrake/rimflow/designer_stage.py",
+    "src/RimMandrake/rimflow/role_launch.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/maturation*.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/Utils/ops_watch.py",
+    "src/RimMandrake/Utils/restart_reconcile.py"
+  ],
+  "_why": "One Windows drive ENOMEM incident rang the Designer alarm and lost the read."
+}

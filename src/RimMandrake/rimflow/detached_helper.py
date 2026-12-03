@@ -66,6 +66,7 @@ import fcntl
 import glob
 import json
 import maturation_read_cache
+from enomem_read import retry_read
 import os
 import re
 import shlex
@@ -476,7 +477,7 @@ def record_units(root=None, *, create=True):
     """-> the sorted units that have a record file in the folder (no other writer's file). An OSError when the folder
     cannot be listed: could not look is never "no records"."""
     d = runs_dir(root) if create else runs_dir(root, create=False)
-    return sorted(u for u in map(record_unit, os.listdir(d)) if u)
+    return sorted(u for u in map(record_unit, retry_read(os.listdir, d)) if u)
 
 
 def all_records(root=None, unreadable=None, *, create=True):

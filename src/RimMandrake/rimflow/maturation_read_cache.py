@@ -9,6 +9,7 @@ import stat
 import tempfile
 
 from doorbell import state_dir  # noqa: F401  also read by the phone image manifest
+from enomem_read import read_json as read_json_file
 
 
 _current = ContextVar("maturation_read_cache", default=None)
@@ -21,8 +22,7 @@ def fingerprint(s):
 
 def load(path):
     try:
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
+        data = read_json_file(path)
     except (OSError, ValueError):
         return {}
     return data if isinstance(data, dict) else {}
@@ -102,10 +102,5 @@ def read(path, parser, reader):
     return reader(path) if cache is None or not path else cache.read(path, parser, reader)
 
 
-def _json(path):
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
-
-
 def read_json(path):
-    return read(path, "json", _json)
+    return read(path, "json", read_json_file)

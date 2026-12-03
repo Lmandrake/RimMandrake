@@ -35,6 +35,8 @@ import os
 import sys
 import time
 
+from enomem_read import read_json
+
 DEFAULT_STATE = "/mnt/d/ClaudeWork/rimmandrake/dispatcher"
 POLL_S = 3.0
 
@@ -58,8 +60,7 @@ def _write_json_atomic(path, obj):
 
 def _read_json(path):
     try:
-        with open(path) as f:
-            return json.load(f)
+        return read_json(path, encoding=None)
     except (OSError, ValueError):
         return None
 

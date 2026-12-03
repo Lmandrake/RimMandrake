@@ -108,6 +108,7 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
         sys.path.insert(0, _p)
 
 import failure_class as FC  # noqa: E402
+from enomem_read import read_json  # noqa: E402
 from form_fault import FORM_HEAD  # noqa: E402
 import new_machinery_review as NMR  # noqa: E402
 from kind_bundles import ledger_stamp  # noqa: E402
@@ -173,8 +174,7 @@ def sdir(create=True):
 
 def _read(p, default):
     try:
-        with open(p, encoding="utf-8") as f:
-            return json.load(f)
+        return read_json(p)
     except (OSError, ValueError):
         return default
 
@@ -182,8 +182,7 @@ def _read(p, default):
 def saved_status(name="reading.json"):
     """Read a published lane status without creating its directory or hiding an I/O error."""
     path = os.path.join(sdir(create=False), name)
-    with open(path, encoding="utf-8") as f:
-        row = json.load(f)
+    row = read_json(path)
     if not isinstance(row, dict) or not row:
         raise ValueError("%s has no lane status object" % path)
     return row

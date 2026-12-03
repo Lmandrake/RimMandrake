@@ -52,6 +52,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 import concept_tree as CT  # noqa: E402
 import exam_retake as ER  # noqa: E402
+from enomem_read import read_json as read_json_file  # noqa: E402
 
 ROLES = os.path.join(HERE, "roles")
 MANIFEST = os.path.join(ROLES, "designer_manifest.json")
@@ -129,8 +130,7 @@ def sha_file(p):
 
 def read_json(p, default=None):
     try:
-        with open(p, encoding="utf-8") as f:
-            return json.load(f)
+        return read_json_file(p)
     except FileNotFoundError:
         return default
     except (OSError, ValueError) as e:
@@ -3646,8 +3646,7 @@ def designer_clone(schedule=SCHEDULE):
     that is not on disk (role_clones.py ensure makes it) is None too: concepts_root then reads this clone's own
     design/concepts, never an absent folder that would read as "no concepts"."""
     try:
-        with open(settings_path(schedule), encoding="utf-8") as f:
-            sch = json.load(f)
+        sch = read_json_file(settings_path(schedule))
     except (OSError, ValueError):
         return None
     for r in (sch.get("roles") if isinstance(sch, dict) else None) or []:

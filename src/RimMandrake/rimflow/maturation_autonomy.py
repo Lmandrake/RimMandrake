@@ -56,6 +56,7 @@ import maturation as M          # noqa: E402
 import pipeline_control as PC   # noqa: E402  the one control store (`pipe`)
 import role_launch as RL         # noqa: E402  a cap's one dollar edge: --budget-usd
 import report_cards as RC        # noqa: E402  a stage is a report card: a program completes it (autocard)
+from enomem_read import read_file  # noqa: E402
 
 UNM = "UNMEASURED"
 EXCLUDE_MARKER = ".maturation-exclude"      # a concept folder holding it is never discovered (test fixtures)
@@ -265,8 +266,7 @@ def designer_unit(mod, tail=600):
     design/concepts/<mod> in the Dispatcher's journal, if systemd says it is active."""
     try:
         import doorbell
-        with open(os.path.join(doorbell.state_dir(), "journal.jsonl"), encoding="utf-8") as f:
-            lines = f.readlines()[-tail:]
+        lines = read_file(os.path.join(doorbell.state_dir(), "journal.jsonl"), lambda stream: stream.readlines()[-tail:])
     except (OSError, ImportError):
         return None
     seen, other = set(), None

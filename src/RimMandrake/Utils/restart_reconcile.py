@@ -62,6 +62,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "rimflow"))
 import doorbell  # noqa: E402
+from enomem_read import read_file  # noqa: E402
 import goodbye_phrase as GP  # noqa: E402
 import metronome  # noqa: E402
 import ops_watch as OW  # noqa: E402
@@ -92,26 +93,29 @@ def limits(sch):
     return out
 
 
+def _restart_rows(stream):
+    rows = []
+    for line in stream:
+        if '"restart_' not in line:
+            continue
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if row.get("do") in ("restart_request", "restart_cancel", "restart_verified", "restart_hold", "restart_kill",
+                             "restart_relaunched"):
+            rows.append(row)
+    return rows
+
+
 def read_journal(root):
     """-> ([rows of restart_request, _cancel, _verified, _hold, _kill, _relaunched], None) | ([], why). A torn line is skipped: the
     Dispatcher may be mid-write. An unreadable file is not an empty one."""
     p = os.path.join(root, "journal.jsonl")
-    rows = []
     try:
-        with open(p, encoding="utf-8") as f:
-            for ln in f:
-                if '"restart_' not in ln:
-                    continue
-                try:
-                    r = json.loads(ln)
-                except ValueError:
-                    continue
-                if r.get("do") in ("restart_request", "restart_cancel", "restart_verified", "restart_hold", "restart_kill",
-                                    "restart_relaunched"):
-                    rows.append(r)
+        return read_file(p, _restart_rows), None
     except OSError as e:
         return [], "%s: %s" % (p, e)
-    return rows, None
 
 
 def _file_row(rec, source, seat=None):

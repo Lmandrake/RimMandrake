@@ -93,6 +93,7 @@ import uuid
 from fractions import Fraction
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from enomem_read import retry_read  # noqa: E402
 import run_tmp  # noqa: E402  (the run's own TMPDIR: TMP_SCRATCH_ENFORCE_MUTANTS_CLEAN_UP)
 import role_clones  # noqa: E402  (a role's own clone: RIMMANDRAKE_MOVE_SEAT_CLONE_WRITERS_INTO_OWN_POOL_CLONES)
 
@@ -3162,19 +3163,26 @@ def never_opened(st):
             and not any(isinstance(h, dict) and h.get("what") == "open" for h in st.get("history") or []))
 
 
+def _concept_names(root):
+    with os.scandir(root) as entries:
+        return sorted(entry.name for entry in entries if not entry.name.startswith("."))
+
+
 def stage_concepts(repo=None):
     """-> [(concept dir, stage.json, pending-since epoch or None)] over designer_stage.concepts_root(), pending as
     ops_watch's queues.designer reader counts it: ready -> the later of its last history row and its open run's start;
     waiting_owner -> his answer (designer_stage.owner_answered_at), None while he has not answered; else None. An
     unreadable dir, stage.json or OWNER shard raises (the sweep alarms; never a calm nothing)."""
-    import glob
     import designer_stage as DS
     root = DS.concepts_root()
-    if not os.path.isdir(root):
-        raise OSError("concepts dir missing: %s" % root)
     out = []
-    for f in sorted(glob.glob(os.path.join(root, "*", "stage.json"))):
-        d = os.path.dirname(f)
+    # glob hides directory read errors. A failed scan must reach chain_sweep as a blind tick.
+    for name in retry_read(_concept_names, root):
+        d = os.path.join(root, name)
+        try:
+            retry_read(os.lstat, DS.state_path(d))
+        except (FileNotFoundError, NotADirectoryError):
+            continue
         st = DS.load_state(d)
         run_at = DS.epoch((st.get("running") or {}).get("at")) if isinstance(st.get("running"), dict) else None
         since = None

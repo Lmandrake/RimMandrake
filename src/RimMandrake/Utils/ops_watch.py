@@ -85,6 +85,7 @@ from pathlib import Path
 _SETTINGS_MODULE = str(Path(__file__).resolve().parents[1] / "rimflow")
 if _SETTINGS_MODULE not in sys.path:
     sys.path.insert(0, _SETTINGS_MODULE)
+from enomem_read import retry_read  # noqa: E402
 from settings_source import settings_path  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -360,7 +361,7 @@ def U(why, unit=None):
 
 def read_json(p):
     try:
-        return json.loads(Path(p).read_text(encoding="utf-8"))
+        return json.loads(retry_read(Path(p).read_text, encoding="utf-8"))
     except (OSError, ValueError):
         return None
 
@@ -3124,10 +3125,9 @@ def tail_json_lines(p, chunk=1 << 21):
     A read refused with ENOMEM is tried again (deploy_index._read_retry): one such 9p read of the Dispatcher's
     journal.jsonl opened SEATS_BLIND on 2026-12-01T22:10Z (OPS_SEATS_READING_RESTORE_IMJA_SQKP)."""
     from deploy_index import _read_retry
-    with open(p, "rb", buffering=0) as f:      # unbuffered: a refused read moves nothing, so it can be read again
-        f.seek(0, 2)
-        size = f.tell()
-        f.seek(max(0, size - chunk))
+    with retry_read(open, p, "rb", buffering=0) as f:  # unbuffered: a refused read moves nothing
+        size = retry_read(f.seek, 0, 2)
+        retry_read(f.seek, max(0, size - chunk))
         parts = []
         while True:
             part = _read_retry(f)

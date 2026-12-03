@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-02-windows-drive-read-retries/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_enomem_read_retried.py"
+}
