@@ -490,16 +490,17 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
         run = (runs or {}).get(iid) or {}
         if runs is None or run.get("bundle") or run.get("live"):
             continue
+        # The provider order otherwise masks the ticket's own park in the Claude starter's reading.
+        if ordered_here(it) and it.get("verdict") != "holds" and (why := parked(it, now)):
+            out["take"].append(iid)
+            row(iid, "codex_parked", why)
+            continue
         r = recs.get(iid) or {}
         kind = kind_of(it)
         repair = None
         if needs_route(it, r) and r.get("state") != "landing":
             repair = repair_route(it, r, now)
             if repair is None:
-                # The Claude starter sees the provider order before the ticket's own block.
-                if why := parked(it, now):
-                    out["take"].append(iid)
-                    row(iid, "codex_parked", why)
                 continue
             if repair != "check_first":
                 out["take"].append(iid)

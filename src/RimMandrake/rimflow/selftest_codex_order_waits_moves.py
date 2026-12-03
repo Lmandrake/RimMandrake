@@ -125,6 +125,10 @@ class CheckFirst(unittest.TestCase):
         _, rows = self.step(ticket(waits_on=["OPEN_BLOCKER"]))
         self.assertEqual(rows[0]["decision"], "codex_parked", rows)
         self.assertIn("OPEN_BLOCKER", rows[0]["why"])
+        _, rows = self.step(ticket(needs="owner", verdict="unmeasured", blocked=True,
+                                   blocked_reason="interactive sudo requires its owner"))
+        self.assertEqual(rows[0]["decision"], "codex_parked", rows)
+        self.assertIn("interactive sudo", rows[0]["why"])
         self.assertFalse(self.sent)
         self.assertFalse(self.returned)
 
