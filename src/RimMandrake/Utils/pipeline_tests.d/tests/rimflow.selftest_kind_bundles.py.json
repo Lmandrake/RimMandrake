@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_kind_bundles.py",
+  "seconds": 2,
+  "inputs": [
+    "design/specs/2026-12-02-bundle-options/boundary.md",
+    "src/RimMandrake/rimflow/list_dispatch.json"
+  ]
+}

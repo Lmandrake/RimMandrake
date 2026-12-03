@@ -6,6 +6,7 @@ Item RIMMANDRAKE_FILL_BUNDLES_BY_HOME_HOLD_MEDIAN_ONE_TODAY; page design/specs/2
 
     python3 src/RimMandrake/rimflow/bundle_replay.py                    the replay at list_dispatch.json's hold
     python3 src/RimMandrake/rimflow/bundle_replay.py --sweep            the median per hold, 0 to 24 h
+    python3 src/RimMandrake/rimflow/bundle_replay.py --kind --day 2026-12-02   kinds at recorded launch opportunities
     python3 src/RimMandrake/rimflow/bundle_replay.py --parent           the parent's form: no hold, no reader home
 
 The arrivals are ARRIVALS: each ticket that a lane bundle took from 2026-11-23 to 27 (the Archmagi store, SteveDesktop's
@@ -399,6 +400,92 @@ def replay_live(fx, hold_s, full_n=5, rule="live", review=False, game=False, roo
     return {"bundles": out, "urgent": urg, "systems": systems, "held_s": held_s, "routes": routes}
 
 
+
+def kind_tick(tickets, events, cfg, now, facts=None, world=None):
+    """Run the real decision on ledger items, with the caller's clock and offline gate readings."""
+    import list_dispatch as LD
+    import model as LM
+    import start_check as SC
+
+    tickets = {it.id: it for it in tickets}
+    items = {}
+    for iid, it in tickets.items():
+        start = SC.facts(world or tickets, it, now) if hasattr(it, "state") else {}
+        start["state"] = getattr(it, "state", "open")
+        if hasattr(it, "lease") and LM.lease_status(it, now) == "live":
+            start["claimed"] = "its historical lease was live"
+        effect = getattr(it, "effect", None)
+        owner = None
+        for index in reversed(getattr(it, "history", ())):
+            event = events[index]
+            if event.get("event") == "shape" and isinstance(event.get("parts"), list):
+                break
+            if event.get("seat") == "OWNER":
+                owner = event.get("ts")
+                break
+        items[iid] = dict(start, **LD.kind_facts(it, LM.epoch(owner)), effect=effect, verdict="fails" if effect else None,
+                          home=it.home.get("home"), group=it.home.get("group"), needs=it.needs,
+                          title=getattr(it, "title", iid), filed=LM.epoch(getattr(it, "created_at", None)),
+                          kind=getattr(it, "kind", None))
+        items[iid].update((facts or {}).get(iid, {}))
+    items = {i: items[i] for i in LD.order_ids(items)}
+    rows, launches = LD.decide(cfg, {}, {"items": items, "runs": {}, "systems": {}, "load": 0}, now)
+    started = {row["item"]: row for row in rows if row["item"] in launches and row.get("bundle")}
+    return [dict(started[i]["bundle"], at=now) for i in launches if i in started]
+
+
+def replay_kind_day(day, cfg, records, events):
+    """At each recorded art or Tweak start, replay one slot and keep its planned membership.
+
+    The historical ledger supplies waits, blocks, leases and shapes. A recorded occupied slot and a
+    hypothetical run's elapsed time are different facts. Use the observed slot opportunities and remove
+    a ticket after the simulation admits it. Do not infer a new run duration or a live token saving.
+    """
+    import kind_bundles as KB
+    import model as LM
+    from list_home import is_art_work, is_tweak_work
+
+    relevant = {"art", "tweak"}
+    candidates = {e["id"] for e in events if e.get("event") == "home" and e.get("group") in relevant}
+    starts = [b for b in records if b.get("units") and _day(b["at"]) == day
+              and (b["system"].startswith("art:") or KB.run_kind(b["system"]))]
+    cfg = dict(cfg, enabled=True, claude_pause={"on": False}, hosts={}, max_live=1, load_line=None)
+    fixtures = []
+    used = set()
+    starts.sort(key=lambda b: b["at"])
+    seen, position, world = [], 0, None
+
+    def observe(_event, folded, _ok):
+        nonlocal world
+        world = folded.items
+
+    def launch_at(actual):
+        now = actual["at"]
+        busy = {i for b in starts if b["at"] < now < (b.get("outcomes_at") or b.get("at")) for i in b["members"]}
+        eligible = [it for i, it in (world or {}).items() if i in candidates and i not in used and i not in busy
+                    and it.state not in ("done", "dropped", "superseded")
+                    and (is_art_work(it.home) or is_tweak_work(it.home))]
+        plan = kind_tick(eligible, seen, cfg, now, world=world)
+        used.update(i for run in plan for i in run["members"])
+        fixtures.append({"at": now, "actual": {k: actual[k] for k in ("id", "system", "members")}, "planned": plan})
+
+    def clocked_events():
+        nonlocal position
+        for event in events:
+            stamp = LM.epoch(event.get("ts"))
+            while position < len(starts) and stamp is not None and stamp > starts[position]["at"]:
+                launch_at(starts[position])
+                position += 1
+            if position == len(starts):
+                break
+            seen.append(event)
+            yield event
+        for actual in starts[position:]:
+            launch_at(actual)
+
+    LM.replay(clocked_events(), observe=observe)
+    return fixtures
+
 def live_lane(day, lane_dir=None, review=False):
     """-> the live lane's own figures of one day: each launch of ticks.jsonl is one run, and its members are those of
     the lane bundle record that it led (else 1). review False leaves out the launches that a code review ticket led."""
@@ -444,11 +531,25 @@ def main(argv=None):
     ap.add_argument("--with-review", action="store_true", help="with --live: keep the code review tickets")
     ap.add_argument("--past-wait", action="store_true", help="with --live: replay the 24-hour wait before a ticket with "
                                                              "no check that the lane ran on 2026-11-23 to 27")
+    ap.add_argument("--kind", action="store_true", help="replay kind bundles at recorded starts on --day")
+    ap.add_argument("--bundle-dir", help="read bundle records from this folder for --kind")
     ap.add_argument("--lane", action="store_true", help="the live lane's own figures of --day (ticks.jsonl)")
     ap.add_argument("--build-live", action="store_true", help="write LIVE_ARRIVALS from the ledger (once; frozen)")
     a = ap.parse_args(argv)
     import list_dispatch as LD
     cfg = LD.load_cfg()
+    if a.kind:
+        import model as LM
+        import work_bundle as WB
+        from pathlib import Path
+
+        folder = Path(a.bundle_dir or WB.store_dir(create=False))
+        records = [json.loads(p.read_text(encoding="utf-8")) for p in folder.glob("*.json")]
+        comparisons = replay_kind_day(a.day, cfg, records, LM.read())
+        print(json.dumps(comparisons, indent=2))
+        if not comparisons:
+            print("UNMEASURED: no started art or Tweak bundles in %s for %s" % (folder, a.day), file=sys.stderr)
+        return 0 if comparisons else 2
     if a.build_live:
         print("wrote %d arrivals to %s" % (build_live(), LIVE_ARRIVALS))
         return 0

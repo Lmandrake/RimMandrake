@@ -55,6 +55,8 @@ def fields(home, group, flag, reason=None):
                       "(a name has no spaces)" % home)
     if not GROUP_RX.match(group):
         return None, "the group %r is not a lower-case slug (for example pipe-art)" % group
+    if group == "tweak" and kind != "mod":
+        return None, "a Tweak needs its mod:<folder> home"
     if flag not in FLAGS:
         return None, "the flag %r is not one of %s" % (flag, ", ".join(FLAGS))
     if flag == "LOOKS OVERTAKEN" and not reason:
@@ -95,6 +97,11 @@ def is_art_work(home):
     """The exact group on the ticket's own home record marks art work."""
     return isinstance(home, dict) and home.get("group") == "art"
 
+
+
+def is_tweak_work(home):
+    """A Tweak belongs to one mod and works in the Workshop Pipeline."""
+    return isinstance(home, dict) and home.get("group") == "tweak"
 
 
 # ---- homes by rule (the Conductor, 2026-11-26: design/specs/2026-11-26-testless-tickets/conductor_decisions.md, Q1) ----

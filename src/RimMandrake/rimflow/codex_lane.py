@@ -211,6 +211,8 @@ def eligible(it, rx, now):
     import fresh_reader as FR
     from list_home import is_art_work
 
+    if it.get("kind_bundle") and not ordered_here(it):
+        return False, "the Workshop Pipeline packs these tickets by kind"
     mw = it.get("mod_work") or {}
     mod_home = str(it.get("home") or "").startswith("mod:") and not is_art_work(it)
     if mw.get("mod") or mw.get("unreadable") or it.get("mod") or mod_home:

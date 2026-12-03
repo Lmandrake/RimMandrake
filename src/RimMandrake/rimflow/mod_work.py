@@ -93,10 +93,12 @@ def of(item, modset, prose=""):
         return {"mod": None, "why": "could not look: its prose could not be read",
                 "unreadable": "its prose could not be read"}
     if home is not None:
-        from list_home import is_art_work
+        from list_home import is_art_work, is_tweak_work
 
         if is_art_work(home):
             return {"mod": None, "why": "its ledger home group is art", "unreadable": None}
+        if kind == "mod" and is_tweak_work(home):
+            return {"mod": None, "names": [name], "why": "its ledger home group is tweak", "unreadable": None}
         if kind == "mod":
             return {"mod": name, "why": "its home is mod:%s" % name, "unreadable": None}
         if h != "unplaced":

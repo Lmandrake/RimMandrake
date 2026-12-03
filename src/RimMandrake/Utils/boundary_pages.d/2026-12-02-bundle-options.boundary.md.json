@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-02-bundle-options/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_kind_bundles.py"
+}

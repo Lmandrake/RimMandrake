@@ -10,6 +10,7 @@ selftest selftest_work_bundle.py.
     python3 src/RimMandrake/rimflow/work_bundle.py launch <home | Mod | ID...> --why "..."   (= ./pipe bundle ...) the
                                                   sort, then ONE bundle of the ready rest; one live bundle per system
     python3 src/RimMandrake/rimflow/work_bundle.py context            the worker's guard: GO ON | SAVE AND RESTART | UNMEASURED
+    python3 src/RimMandrake/rimflow/work_bundle.py samples           the kind bundles measured so far
     python3 src/RimMandrake/rimflow/work_bundle.py step <bundle> "<step>"   the worker's step, shown on the page
     python3 src/RimMandrake/rimflow/work_bundle.py end <bundle> --why "..."   the Conductor ends a bundle whose run cannot
     python3 src/RimMandrake/rimflow/work_bundle.py live <bundle> --for "<what>" -- CMD   CMD on the first free game
@@ -609,12 +610,25 @@ def brief(rec, items, tests, root=REPO):
         t = tests.get(i)
         rows.append("- `%s` %s\n  test: %s" % (i, _one(_g(items.get(i), "title"), 160),
                                               t or "no test (step 1: class it; write its test if it is real)"))
+    kind = rec.get("kind")
+    scope = ""
+    if kind:
+        scope = "The tickets form one %s bundle. Work through the tickets in the order listed.\n" % kind
+    if kind and kind.startswith("T"):
+        scope += ("Read design/specs/2026-12-01-tweak-process/one_page.md. Use ./tweak for each member on "
+                  "its own mod. Keep its edit, offline proof, receipt and close separate. Work offline. "
+                  "Leave deploys and game checks for separate work.\n")
+    if rec.get("sample_kind"):
+        scope += ("Work one ticket at a time. Before its first reading (including its mod's files), run "
+                  "`python3 src/RimMandrake/rimflow/work_bundle.py sample %s <ticket> start`. "
+                  "After its outcome and before reading the next ticket, run the same command with `end`. "
+                  "On restart, mark the start of the remaining work on the ticket.\n" % rec["id"])
     intake = ""
     if rec.get("pipeline") == "workshop":
         from list_shape import intake_text
 
         intake = "\n" + intake_text() + "\n"
-    return """You are the worker of work bundle {bid}: all the ready tickets of one system, {system}, in one run.
+    return """You are the worker of work bundle {bid} ({system}).
 
 Read your role first and follow it step by step: {role}, in the setting {setting}
 
@@ -623,13 +637,14 @@ The bundle id is {bid}. Its state file is {sf}: read it first if it exists (a re
 Your first ticket is `{lead}`: claim it before anything else
 (`python3 src/RimMandrake/rimflow/cli.py claim {lead} --seat BENCH --why "work bundle {bid}" --publish`).
 
+{scope}
 The members ({n}), each with its own test and its own close:
 {rows}
 
 Why this bundle: {why}
 {intake}{reads}{reviews}
 {polish}""".format(bid=rec["id"], system=rec["system"], role=ROLE, setting=SETTING, sf=rec["state_file"], lead=rec["lead"],
-                    n=len(rec["members"]), rows="\n".join(rows), why=rec["why"], polish=polish_text(rec["system"], root),
+                    n=len(rec["members"]), rows="\n".join(rows), why=rec["why"], scope=scope, polish=polish_text(rec["system"], root),
                     intake=intake, reads=read_fold_text(rec["members"], items), reviews=review_fold_text(rec["members"], items))
 
 
@@ -725,15 +740,30 @@ def launch_bundle(system, members, items, why, pipeline, now=None, launcher=None
         return 2, "%s has no ready member" % system
     lk = _lock()
     try:
-        live = live_bundles()
+        from kind_bundles import run_kind
+
+        kind = run_kind(system)
+        records = all_bundles() if kind else {}
+        live = live_bundles(records) if kind else live_bundles()
         if system in live:
             return 2, "%s already has a live bundle, %s; one live bundle per system" % (system, live[system])
-        held = run_holds(members)      # under the lock: a hand launch's record cannot land between this and the write
+        held = run_holds(members)      # a hand launch cannot land between this read and the write
+        for live_system, bid in live.items():
+            if kind or run_kind(live_system):
+                record = records.get(bid) or store_read(bid)
+                if record:
+                    for member in set(members).intersection(record["members"]):
+                        held[member] = "the live bundle %s holds it" % bid
         if held and len(held) == len(set(members)):
             return 2, "every member of %s is held by a live run: %s" % (system, "; ".join(
                 "%s: %s" % kv for kv in sorted(held.items())))
         rec = new_record(system, [m for m in members if m not in held], why, pipeline, now, launched_by,
                          onboard=onboard)
+        if kind:
+            rec["kind"] = kind
+            cohort = sample_kind(kind, records.values())
+            if cohort:
+                rec["sample_kind"] = cohort
         if held:
             rec["left_out"] = dict(held)
         _replace_gated(system, rec["id"])
@@ -863,7 +893,7 @@ def hold_systems(rows, ready_since, urgent, now, hold_s, full_n, until=None):
     out = {}
     for r in rows:
         b = r.get("bundle")
-        if not b or r.get("decision") != "launch":
+        if not b or b.get("kind") or r.get("decision") != "launch":
             continue
         mem = b["members"]
         if len(mem) >= int(full_n) or any(urgent.get(m) for m in mem):
@@ -1363,6 +1393,123 @@ def cmd_context(o):
     return 0 if r["verdict"] != "UNMEASURED" else 5
 
 
+def sample_kind(kind, records):
+    """Read the first three art bundles of each sampled kind, three Tweaks overall and three of each T2/T3."""
+    cohorts = ["TWEAK", kind] if kind in ("T2", "T3") else ["TWEAK"] if kind == "T1" else [kind]
+    if kind == "HEAVY":
+        return []
+    return [c for c in cohorts if sum(c in (b.get("sample_kind") or []) and b["state"] != "launch_failed"
+                                      for b in records) < 3]
+
+
+def sample_totals(lines):
+    """Main-thread model messages and spend so far. Repeated streamed rows count as one message."""
+    import role_launch as RL
+
+    turns = {}
+    for line in lines:
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(row, dict) or row.get("type") != "assistant" or row.get("isSidechain"):
+            continue
+        message = row.get("message") or {}
+        usage = message.get("usage")
+        if message.get("id") and isinstance(usage, dict) and message.get("model") != "<synthetic>":
+            turns[message["id"]] = message
+    if not turns:
+        return None
+    weighted = []
+    for message in turns.values():
+        try:
+            weighted.append(RL.run_tokens(message, message.get("model")))
+        except RL.UnknownModel:
+            weighted.append(None)
+    last = next(reversed(turns.values()))["usage"]
+    context = sum(last.get(key) or 0 for key in ("input_tokens", "cache_creation_input_tokens",
+                                                 "cache_read_input_tokens"))
+    return {"messages": len(turns), "context": context,
+            "weighted_tokens": None if None in weighted else sum(weighted)}
+
+
+def record_sample(rec, member, phase, unit, session, totals):
+    """Keep both boundaries per ticket and run. An interrupted segment stays visible."""
+    segment = rec.setdefault("member_samples", {}).setdefault(member, {}).setdefault(unit, {})
+    sample = dict(session=session, totals=totals)
+    if phase == "start" and (segment.get("start") or {}).get("totals") is not None:
+        return segment.get("reading")
+    segment[phase] = sample
+    if phase == "start":
+        return None
+    start = segment.get("start") or {}
+    prior = start.get("totals")
+    if prior is None or totals is None or session != start.get("session") or totals["messages"] < prior["messages"]:
+        reading = {"why": "UNMEASURED: need two readable boundaries in the same transcript"}
+    else:
+        weighted = (prior["weighted_tokens"], totals["weighted_tokens"])
+        reading = {"messages": totals["messages"] - prior["messages"],
+                   "context_growth": totals["context"] - prior["context"],
+                   "weighted_tokens": None if None in weighted else weighted[1] - weighted[0]}
+    segment["reading"] = reading
+    return reading
+
+
+def cmd_sample(o):
+    """The active worker records a boundary in its own bundle and session."""
+    import detached_helper as DH
+
+    unit = os.environ.get("RM_ROLE_UNIT")
+    if not unit or os.environ.get(ENV) != o.bundle:
+        print("UNMEASURED: need the active bundle worker's run environment")
+        return 2
+    rec = store_read(o.bundle)
+    if not rec or o.member not in rec["members"] or not rec.get("sample_kind"):
+        print("UNMEASURED: this ticket does not belong to a sampled bundle")
+        return 2
+    sid = os.environ.get("CLAUDE_CODE_SESSION_ID") or os.environ.get("CLAUDE_SESSION_ID")
+    projects = os.environ.get("CLAUDE_CONFIG_DIR")
+    if projects:
+        projects = os.path.join(projects, "projects")
+    if not sid:
+        sid, _, _ = DH.run_session(unit, projects=projects)
+    transcript = DH.find_transcript(sid, projects)
+    totals = None
+    if transcript:
+        try:
+            with open(transcript, encoding="utf-8", errors="replace") as stream:
+                totals = sample_totals(stream)
+        except (OSError, ValueError, TypeError):
+            pass
+    lock = _lock()
+    try:
+        rec = store_read(o.bundle)
+        if not rec or o.member not in rec["members"]:
+            return 2
+        reading = record_sample(rec, o.member, o.phase, unit, sid, totals)
+        store_write(rec)
+    finally:
+        lock.close()
+    print(json.dumps(reading) if reading else ("recorded " + o.phase if totals else "UNMEASURED: transcript unreadable"))
+    return 0
+
+
+def cmd_samples(_):
+    """Show boundaries recorded for each sampled bundle, including tickets with missing readings."""
+    rows = []
+    for rec in sorted(all_bundles().values(), key=lambda b: b["at"]):
+        if not rec.get("sample_kind") or rec["state"] == "launch_failed":
+            continue
+        samples = rec.get("member_samples", {})
+        members = {i: {unit: s.get("reading") or {"why": "UNMEASURED: missing end"}
+                       for unit, s in samples.get(i, {}).items()} or {"why": "UNMEASURED: missing start"}
+                   for i in rec["members"]}
+        rows.append({"id": rec["id"], "kind": rec["kind"], "cohorts": rec["sample_kind"], "members": members})
+    print(json.dumps(rows, indent=2))
+    return 0
+
+
+
 def cmd_step(o):
     """The worker writes its step on the record (the page shows it). A missing bundle is said, never made up."""
     lk = _lock()
@@ -1639,7 +1786,7 @@ def loc_plan(rec, facts, now, gates, base, gate_no):
     if no:
         return dict(out, act="none", why=no, bundle_plan=dict(q, act="gated", why=no))
     import left_open_continue as LOC
-    join = take_waiting(b, facts, now)      # a-live-bundle-takes-its-homes-new-tickets-at-restart
+    join = [] if b.get("kind") else take_waiting(b, facts, now)
     if join:
         out.update(open_lane=list(q["open"]) + join, bundle_join=join)
     return dict(out, act="continue", target=q["target"], capped=LOC.capped(rec), note=None, progress=[],
@@ -1729,6 +1876,10 @@ def live_pass(bid, what, cmd, query=game_query, runner=None, now=None, mach=None
     """Run `cmd` on the first free game of this machine (games_here), held by `game_lock.py run` for its life; or run nothing and record UNRUN with
     the exact command and each game's answer. -> the check's exit, or 4 for UNRUN."""
     import shlex
+    rec = store_read(bid)
+    if rec and str(rec.get("kind") or "").startswith("T"):
+        print("UNRUN %s: Tweak bundles work offline" % bid)
+        return 4
     now = time.time() if now is None else now
     runner = runner or run_held
     answers, game = {}, None
@@ -2261,6 +2412,11 @@ def parse(argv=None):
     s = sub.add_parser("step", help="the worker writes the step it is on, for the page")
     s.add_argument("bundle")
     s.add_argument("step")
+    s = sub.add_parser("sample", help="record the current ticket's transcript at a boundary")
+    s.add_argument("bundle")
+    s.add_argument("member")
+    s.add_argument("phase", choices=("start", "end"))
+    sub.add_parser("samples", help="read per-ticket samples")
     s = sub.add_parser("live", help="the live pass: one check on the first free game, or UNRUN with its command")
     s.add_argument("bundle")
     s.add_argument("--for", dest="what", required=True)
@@ -2279,7 +2435,7 @@ def parse(argv=None):
 def main(argv=None):
     o = parse(argv)
     return {"sort": cmd_sort, "launch": cmd_launch, "context": cmd_context, "step": cmd_step, "live": cmd_live,
-            "end": cmd_end}[o.verb](o)
+            "end": cmd_end, "sample": cmd_sample, "samples": cmd_samples}[o.verb](o)
 
 
 if __name__ == "__main__":

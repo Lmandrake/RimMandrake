@@ -630,7 +630,7 @@ def decide(cfg, st, facts, now, account=(True, "")):
                     r.get("why", ""), _one(yielded[s].replace("holds for", "held for", 1), 200))
     for r in rows:
         if r.get("decision") == "bundle_hold":
-            r["hold_until"] = until.get((facts.get("systems") or {}).get(r["item"]))     # lane_sweep: what ends it
+            r.setdefault("hold_until", until.get((facts.get("systems") or {}).get(r["item"])))     # lane_sweep: what ends it
     if items is not None:
         sti = st.setdefault("items", {})
         for r in rows:
@@ -694,6 +694,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
     # held a ticket at slots_full on "5 same-tick launches" with one run started, while free_room read Archmagi free)
     live0 = live_total
     placed = {}     # this tick's launches per host
+    kind_ready = {}  # ready kind tickets, before room and bundle packing
     led = set()     # the systems whose bundle a launch row of this tick leads (work_bundle.group)
     games_taken = set()     # the games this tick's judge launches took: a second judge never takes the same one
     paused, pool = facts.get("paused"), facts.get("pool")
@@ -726,6 +727,8 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 row["need"] = _need(iid, it, why, smallest)
                 row["told_fp"] = fp
 
+        kind = it.get("kind_bundle")
+        kind_intake = bool(kind and not it.get("effect"))
         if it.get("state") in CLOSED:
             put("closed", "the item is %s" % it.get("state"))
             continue
@@ -756,6 +759,10 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             continue
         if it.get("off"):
             put("off", it["off"])
+            continue
+        tweak_fault = tweak_offline_refusal(it)
+        if tweak_fault:
+            put("off", tweak_fault)
             continue
         from codex_lane import picture_product
 
@@ -820,7 +827,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             elif acc:
                 put("adopt", "no outcome check; its ## verify runs %s, attached as its check this tick" % acc)
                 row["accept"] = acc
-            elif it.get("shape_due"):
+            elif it.get("shape_due") or kind_intake:
                 shape = True
             else:
                 put("no_effect", "the item carries no outcome check and is not due for intake: %s"
@@ -1065,6 +1072,10 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 put("off", pause)
                 continue
             row["intake"] = True
+        if kind and not (judge or offer or game or repair or close_fix or take or ctake):
+            kind_ready[iid] = row
+            put("kind_ready", "ready for a kind bundle")
+            continue
         gated = dict(it, needs="archmagi (%s)" % only) if only else it
         if cfg.get("hosts"):
             row["host_no"] = host_refusals(cfg, gated)      # the page counts what SteveDesktop could take
@@ -1211,10 +1222,11 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
     if facts.get("systems") is not None:     # work_bundle.py: one bundle per system, the first launch row leads it
         import work_bundle as WB
         rows, launches = WB.group(rows, launches, facts["systems"], facts.get("bundles_live") or {}, facts.get("join"))
-    if facts.get("onboard") is not None:     # admit old tickets to work by home (onboard_step)
+    if kind_ready or facts.get("onboard") is not None:
+        # Both routes take a slot only once per bundle.
         room_st = {"live_total": live_total}
 
-        def room(home=None):
+        def room(home=None, *, local_only=False, clone_exists=False):
             """-> (host, None) | ("", None) for Archmagi | (None, why): the room a launch row takes, through its gates.
             A home of cfg archmagi_only_homes needs Archmagi's own tools, and a home with a member that needs more
             than offline (its `needs`: a deploy, the game, a harvest) needs Archmagi's games, so neither takes a host."""
@@ -1229,8 +1241,10 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             needs = (((facts.get("onboard") or {}).get("homes") or {}).get(home) or {}).get("needs") or {}
             if not only and needs:
                 only = "; ".join("%s needs %s" % kv for kv in sorted(needs.items()))
-            host, hwhy = host_first(cfg, facts.get("hosts"), placed,
-                                    {"home": home, "needs": "archmagi (%s)" % only if only else "offline"})
+            # The remote bundle door re-sorts by home and cannot carry a cross-home plan.
+            host, hwhy = (None, "the kind bundle runs on Archmagi") if local_only else host_first(
+                cfg, facts.get("hosts"), placed,
+                {"home": home, "needs": "archmagi (%s)" % only if only else "offline"})
             if host:
                 placed[host] = placed.get(host, 0) + 1
                 return host, None
@@ -1244,14 +1258,62 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                                    recent=0 if recent is None else recent.value if recent.ok else None)
             if not free:
                 return None, full + no_host
-            if pool:
+            if pool and not clone_exists:
                 return None, pool
             room_st["live_total"] += 1
             return "", None
-        rows, launches = onboard_step(cfg, rows, launches, facts["onboard"],
-                                      facts.get("bundles_live") or {}, room)
+        if kind_ready:
+            launch_kinds(cfg, sti, now, items, kind_ready, launches, room)
+        if facts.get("onboard") is not None:
+            rows, launches = onboard_step(cfg, rows, launches, facts["onboard"],
+                                          facts.get("bundles_live") or {}, room)
     return rows, launches
 
+
+
+
+def launch_kinds(cfg, state, now, items, ready, launches, room):
+    """Assign one local slot per capped bundle of tickets that passed the Work gates."""
+    import kind_bundles as KB
+
+    settings = cfg.get("kind_bundles")
+    if settings is None:
+        settings = _shipped()["kind_bundles"]
+    try:
+        packed = KB.pack([(iid, items[iid]["kind_bundle"]) for iid in ready], settings)
+        hold_s = KB.threshold(settings, "hold_hours") * 3600
+    except ValueError as e:
+        for row in ready.values():
+            row.update(decision="blind", why=str(e), could_not_look=str(e))
+        return
+    cap = cfg.get("opus_cap_usd", _shipped().get("opus_cap_usd"))
+    for kind, members in packed:
+        lead = members[0]
+        system = KB.system(kind, lead)
+        full = KB.threshold(settings, KB.LIMITS.get(kind, "N_T3"))
+        since = min((state.get(i) or {}).get("ready_at", now) for i in members)
+        wait = since + hold_s
+        if hold_s and len(members) < full and now < wait and not any(items[i].get("urgent") for i in members):
+            for iid in members:
+                ready[iid].update(decision="bundle_hold", hold_until=wait,
+                                  why="holds for more %s tickets until %s" % (kind, pac(wait)))
+            continue
+        if not (isinstance(cap, (int, float)) and not isinstance(cap, bool) and cap > 0):
+            for iid in members:
+                ready[iid].update(decision="no_cap", why="the Opus spend cap must be positive")
+            continue
+        host, why = room(local_only=True, clone_exists=items[lead].get("clone_exists"))
+        if host is None:
+            for iid in members:
+                ready[iid].update(decision="slots_full", why=why)
+            continue
+        ready[lead].update(decision="launch", model="opus", cap=cap, kind="work",
+                           bundle={"system": system, "members": members, "kind": kind,
+                                   "offline": kind.startswith("T")},
+                           why="%s bundle of %d ready ticket(s)" % (kind, len(members)))
+        launches.append(lead)
+        for iid in members[1:]:
+            ready[iid].update(decision="bundled", why="joins the %s bundle led by %s" % (kind, lead))
 
 
 
@@ -1934,6 +1996,7 @@ class Openings(object):
 
     def __init__(self):
         self.last, self.opened = {}, {k: [] for k in WINDOW_EVENTS}
+        self.owner_answer = {}  # newest OWNER event after the most recent split
         self.filed = {}     # {item: the role unit that filed it, None for a hand} (chain_depth)
         self.cause_events = {}      # {lane-cause ticket: its events, oldest first; a time that cannot be read stays as written}
         self.cause_order = []       # (ticket, event) of every lane-cause ticket, in ledger order (cause_record)
@@ -1974,7 +2037,12 @@ class Openings(object):
         if t is None:
             return
         if ev.get("id"):
-            self.last[ev["id"]] = t
+            iid = ev["id"]
+            self.last[iid] = t
+            if ev.get("event") == "shape" and isinstance(ev.get("parts"), list):
+                self.owner_answer.pop(iid, None)
+            elif ev.get("seat") == "OWNER":
+                self.owner_answer[iid] = t
         born = ev.get("id") or ev.get("name")     # an item's first event is its filing (a spawn names it in `name`)
         if born and born not in self.filed:
             self.filed[born] = ev.get("role_unit")
@@ -2293,7 +2361,7 @@ def onboard_facts(open_, now, cfg, systems, ordered, w, mw_mods, mw_cause, bundl
     import model as LM
     import mod_work as MW
     import work_bundle as WB
-    old = {i: x for i, x in open_.items() if WB.is_old(x)}
+    old = {i: x for i, x in open_.items() if not (ordered.get(i) or {}).get("kind_bundle") and WB.is_old(x)}
     evs = LM.read()
     ref = WB.refusals(evs)
     ended = WB.ended_runs(evs)
@@ -2353,7 +2421,7 @@ def runs_check(d, paused, cnl):
     RIMMANDRAKE_BURN_CODEX_LANE_FULL_RATE_IT_SAT_IDLE_SEVEN_HOURS: on 2026-12-01 23 such tickets read no verdict and the
     Codex lane sent nothing)."""
     mwd = d.get("mod_work") or {}
-    if (not (d.get("effect") or d.get("shape_due") or d.get("judge")) or paused or cnl
+    if (not (d.get("effect") or d.get("shape_due") or d.get("judge") or d.get("kind_bundle")) or paused or cnl
             or mwd.get("mod") or mwd.get("unreadable")):
         return False
     if d.get("off"):
@@ -2361,6 +2429,34 @@ def runs_check(d, paused, cnl):
         import fresh_reader as FR
         return bool(CL.review_pause(d) or FR.is_reader(d))
     return True
+
+
+def tweak_offline_refusal(it):
+    """A Tweak has one mod and an offline check, with no live promise or in-game judgement."""
+    kind = it.get("kind_bundle") or {}
+    if kind.get("kind") != "TWEAK":
+        return None
+    if (not kind["mod"] or (it.get("needs") or "offline") != "offline" or it.get("live_promise")
+            or (it.get("judge") or {}).get("live")):
+        return "a Tweak needs one mod home and offline work through the Tweak door"
+    return None
+
+
+
+def kind_facts(item, owner_at):
+    """Project the same class and active route for live dispatch and offline replay."""
+    import kind_bundles as KB
+    import list_shape as LS
+
+    kind = KB.ticket(item, owner_at)
+    shape = getattr(item, "shape", None)
+    parts = shape.get("parts") if isinstance(shape, dict) else None
+    if not isinstance(parts, list):
+        parts = []
+    if kind and kind["kind"] == "INSTALL":
+        parts = [p for p in parts if not (isinstance(p, dict) and KB.install_route(p.get("route")))]
+    return {"kind_bundle": kind, "route": LS.first_route(parts)}
+
 
 
 def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
@@ -2395,7 +2491,9 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
     ended = None    # the units whose end note is on the ledger (work_bundle.ended_runs), read at the first doing item
     for iid, x in open_.items():
         acc = None
+        kf = kind_facts(x, op.owner_answer.get(iid))
         sf = LS.facts(x)
+        sf["route"] = kf["route"]
         sdue, swhy = LS.due(sf, cfg, now)
         stale = None
         pk0 = SC.check(w.items, x, now)
@@ -2431,13 +2529,13 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         wact = bool(cwait and OW.window_act(x))
         cdue = LM.epoch(x.wait_until) if cwait and not wact else None
         tdue = cdue is not None and cdue <= now
-        if not listed(x.effect, acc, sdue, sf["route"], lane_cause, ww, take=tdue):
+        if not kf["kind_bundle"] and not listed(x.effect, acc, sdue, sf["route"], lane_cause, ww, take=tdue):
             continue
         if tdue:
             take_due.add(iid)
         d = dict(SC.facts(w.items, x, now))     # the park's facts (start_check): waits_on, blocked, wait_until, ...
-        d.update({"state": x.state,
-             "effect": x.effect, "events": len(x.history), "title": x.title, "kind": x.kind,
+        d.update(kf, state=x.state)
+        d.update({"effect": x.effect, "events": len(x.history), "title": x.title, "kind": x.kind,
              "filed": LM.epoch(x.created_at) if x.created_at else None, "blocks_others": iid in waited_on,
              "caused_by": x.caused_by, "needs": getattr(x, "needs", None), "home": (getattr(x, "home", None) or {}).get("home"), "mod_work": mw, "lane_cause": lane_cause, "shape_due": sdue, "shape_why": swhy, "route": sf["route"],
              "shape_size": sf["size"], "shape_at": sf["shape_at"], "shape_unit": sf["shape_unit"],
@@ -2506,7 +2604,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
             systems = {}
             for iid, d in ordered.items():
                 mwd = d.get("mod_work") or {}
-                if not (mwd.get("mod") or mwd.get("unreadable")):
+                if not (mwd.get("mod") or mwd.get("unreadable") or d.get("kind_bundle")):
                     systems[iid] = WB.system_of(w.items[iid], lambda it, m=mwd: m, w.items)
             try:        # a bundle another machine launched (SteveDesktop's own store) is live by its ledger acts
                 evs = LM.read()
@@ -2552,6 +2650,13 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         d["off"], cnl = _off(iid, d["mod"], work)
         if cnl:
             d["off_unreadable"] = cnl
+        if d.get("kind_bundle") and not (paused or cnl or d.get("off")):
+            try:
+                d["held"] = held_work(open_[iid], set(mods) | (mw_mods or set()), LM.ITEMS)
+            except Exception as e:  # noqa: BLE001
+                d["off_unreadable"] = "the owner's mod holds could not be read (%s: %s)" % (type(e).__name__, e)
+            if d.get("held") or d.get("off_unreadable") or tweak_offline_refusal(d):
+                continue
         if runs_check(d, paused, cnl):
             go.append(iid)
         else:
@@ -2568,7 +2673,8 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
     for iid in go + extra_gates:
         d = ordered[iid]
         try:
-            d["held"] = held_work(open_[iid], set(mods) | (mw_mods or set()), LM.ITEMS)
+            if "held" not in d:
+                d["held"] = held_work(open_[iid], set(mods) | (mw_mods or set()), LM.ITEMS)
         except Exception as e:  # noqa: BLE001
             d["off_unreadable"] = "the owner's mod holds could not be read (%s: %s)" % (type(e).__name__, e)
         if d.get("effect"):
