@@ -494,17 +494,26 @@ def old_rulings_section(repo, d, st):
     hits = [r for r in rows if (r.get("status") or "").strip() == "BARE" and ruling_matches(r, terms)]
     if not hits:
         return head + ["- none: no BARE row names the subject (%s)." % how]
-    cited = ""
+    def sources(value):
+        if isinstance(value, dict):
+            yield from (source for source in lst(value.get("source")) if isinstance(source, str))
+            for key, child in value.items():
+                if key != "source":
+                    yield from sources(child)
+        elif isinstance(value, list):
+            for child in value:
+                yield from sources(child)
+
+    cited = set()
     for name in ("record.json", "tree.json"):
         try:
-            with open(os.path.join(d or "", name), encoding="utf-8", errors="replace") as f:
-                cited += f.read()
-        except OSError:
+            cited.update(sources(read_json(os.path.join(d or "", name))))
+        except Refused:
             pass
 
     def ref(r):
         return "%s:%s" % (r["file"], (r.get("line") or "").strip())
-    done = [r for r in hits if re.search(r"(?<![A-Za-z0-9_./-])%s(?![0-9])" % re.escape(ref(r)), cited)]
+    done = [r for r in hits if ref(r) in cited]
     out = head + [
         "Matched by %s. These are his rulings from before the Maturation Pipeline that the census found in no current "
         "doc. The census quotes only enough words to find each one: read its source at <file>:<line>. Read each against the design of now (standing_rulings.md §Old work is filtered before any process takes "
@@ -3330,7 +3339,7 @@ def input_changes(d, key, repo, pinned, anchor=None):
         order = log.decode().split()
     import tempfile
     seen = []                       # (commit, hash after it)
-    with tempfile.TemporaryDirectory(prefix="repin-", dir=os.path.dirname(os.path.abspath(state_path(d)))) as t:
+    with tempfile.TemporaryDirectory(prefix="repin-") as t:
         for c in order:
             blob, err = _blob_at(repo, c, rel)
             if err:

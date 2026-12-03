@@ -66,6 +66,9 @@ def t_unread_ledger_is_said_in_the_packet():
         DS.done_items = lambda repo: None
         refs, notes = DS.built_evidence(TMP, "PlantedMod")
         check(any("ledger UNMEASURED" in n for n in notes), "the unread ledger is named in the notes", notes)
+        packet = DS.packet(TMP, {"stage": 0, "mod": "PlantedMod"}, {}, None, repo=TMP)
+        check("UNMEASURED: ledger UNMEASURED: done items not read" in packet,
+              "the packet prints the unread ledger note", packet)
         DS.done_items = lambda repo: {}
         refs, notes = DS.built_evidence(TMP, "PlantedMod")
         check(not any("ledger" in n for n in notes), "a read ledger with no done items says nothing of it", notes)

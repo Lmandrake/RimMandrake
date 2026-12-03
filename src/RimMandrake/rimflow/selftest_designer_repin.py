@@ -259,16 +259,17 @@ def late_approval_checks():
         srcs, rf = DS.repin_sources(d, repo=root)
         check("8 after the note on his late card's item, the auto re-pin cites that card", rf is None and srcs == [
             "OWNER:%s@%s" % (card, fix)], (srcs, rf))
-        made, real_makedirs = [], os.makedirs
+        made, real_mkdtemp = [], tempfile.mkdtemp
 
-        def spy(path, *a, **k):
+        def spy(*args, **kwargs):
+            path = real_mkdtemp(*args, **kwargs)
             made.append(os.path.abspath(path))
-            return real_makedirs(path, *a, **k)
-        os.makedirs = spy
+            return path
+        tempfile.mkdtemp = spy
         try:
             out = DS.repin(d, srcs, "selftest: the late card", repo=root, dry=True) if srcs else None
         finally:
-            os.makedirs = real_makedirs
+            tempfile.mkdtemp = real_mkdtemp
         check("8 the late card's source passes repin itself", bool(out), out)
         # polish (design/specs/2026-11-19-designer-stage-reads/polish.md): a dry re-pin writes nothing in the concept
         check("8 a dry repin makes no folder in the concept folder",

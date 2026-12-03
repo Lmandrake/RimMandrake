@@ -426,10 +426,16 @@ def t_idle_clone_levelled():
         ghost = os.path.join(RL.role_clones.ROOT, "Ghost")
         reading["diff"] = {"ModOne": ["g", "h"]}
         g = len(synced)
-        st3, acts3, opened = sweep_with(lambda rows: sweep_decide(rows, cfg_over={"clone": ghost}, now=T + 340), [], bad)
-        check(len(synced) == g and not any(a.get("kind") == "role:Arbiter:clone_level" for a in acts3),
-              "a role clone folder that does not exist is no clone yet (no sync, no alarm): synced %r, acts %r"
-              % (synced[g:], [a.get("kind") for a in acts3]))
+        compared = []
+
+        def compare(c):
+            compared.append(c)
+            return reading["diff"]
+        _, acts3, _ = sweep_with(lambda rows: sweep_decide(rows, cfg_over={"clone": ghost}, now=T + 340), [],
+                                  dict(bad, concepts_behind=compare))
+        check(not compared and len(synced) == g and not any(a.get("kind") == "role:Arbiter:clone_level" for a in acts3),
+              "a missing role clone is not compared or synced and raises no alarm: compared %r, synced %r, acts %r"
+              % (compared, synced[g:], [a.get("kind") for a in acts3]))
         reading["diff"] = {}
         n = len(synced)
         st, acts, opened = sweep_with(lambda rows: sweep_decide(rows, st["roles"], cfg_over=cfg, now=T + 360), [], extra)

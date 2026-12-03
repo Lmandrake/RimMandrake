@@ -159,6 +159,13 @@ def t_cited_rows_counted_not_listed():
     check("- design/Jawa/x.md:10 " not in sec and "- design/Jawa/x.md:11 " not in sec,
           "the cited rows 10 (record.json) and 11 (tree.json) are not listed in full", sec)
     check("2 of 3" in sec, "the section counts 2 of 3 cited", sec)
+    d = concept("Alpha", record={"decisions": [
+        {"text": "Still need to read design/Jawa/x.md:10", "source": "log.md#L1"},
+        {"source": ["log.md#L2", "design/Jawa/x.md:100"]},
+    ]}, tree={"leaves": [{"source": "design/Jawa/x.md:11"}]})
+    sec = section(d, st("Alpha"))
+    check("- design/Jawa/x.md:10 " in sec and "- design/Jawa/x.md:100 " not in sec and "2 of 3" in sec,
+          "a prose reminder leaves the ruling listed and an exact source in a list counts", sec)
 
 
 def t_unreadable_is_unmeasured():
@@ -192,11 +199,12 @@ def t_packet_carries_section():
     longer holds."""
     fixture([row(1, "the weir holds")], {"Alpha": {"terms": ["weir"]}})
     d = concept("Alpha")
-    for stage in (0, 3, 5):
+    for stage in DS.STAGES:
         p = DS.packet(d, st("Alpha", stage=stage, running={"run": "r"}), {}, None, repo=TMP)
         check(HEAD in p and "- design/Jawa/x.md:1 " in p, "stage %d: the packet carries the section" % stage, p[-700:])
-    check("home" in p and "no_longer_holds" in p and "old_rulings_reviewed" in p,
-          "the packet says to give each a home or say why it no longer holds", p[-900:])
+        sec = p.partition(HEAD)[2]
+        check("Give each one a home" in sec and "no_longer_holds" in sec and "old_rulings_reviewed" in sec,
+              "stage %d: the packet says to give each a home or say why it no longer holds" % stage, sec)
 
 
 def t_real_readers_are_wellformed():
