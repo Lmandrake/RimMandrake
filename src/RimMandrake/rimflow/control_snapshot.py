@@ -14,7 +14,6 @@ starts no new work. Never falls back to stale values or defaults.
 Deterministic Python only.
 """
 import argparse
-import base64
 from contextlib import closing, contextmanager
 import fcntl
 import hashlib
@@ -52,12 +51,12 @@ _REMOTE_WRITE_PY = (
     "dest = os.path.expanduser(sys.argv[1])\n"
     "os.makedirs(os.path.dirname(os.path.abspath(dest)), exist_ok=True)\n"
     "raw = sys.stdin.buffer.read()\n"
-    "doc = json.loads(raw.decode('utf-8'))\n"
-    "if not isinstance(doc, dict) or doc.get('schema') != 1 or 'rev' not in doc or 'sent_at' not in doc:\n"
-    "    raise ValueError('invalid snapshot payload')\n"
-    "fd, tmp = tempfile.mkstemp(prefix='.snapshot.', dir=os.path.dirname(os.path.abspath(dest)))\n"
+    'doc = json.loads(raw.decode("utf-8"))\n'
+    'if not isinstance(doc, dict) or doc.get("schema") != 1 or "rev" not in doc or "sent_at" not in doc:\n'
+    '    raise ValueError("invalid snapshot payload")\n'
+    'fd, tmp = tempfile.mkstemp(prefix=".snapshot.", dir=os.path.dirname(os.path.abspath(dest)))\n'
     "try:\n"
-    "    with os.fdopen(fd, 'wb') as f:\n"
+    '    with os.fdopen(fd, "wb") as f:\n'
     "        f.write(raw)\n"
     "        f.flush()\n"
     "        os.fsync(f.fileno())\n"
@@ -71,7 +70,7 @@ _REMOTE_WRITE_PY = (
     "    if os.path.exists(tmp):\n"
     "        os.unlink(tmp)\n"
     "    raise\n"
-    "print(json.dumps({'ok': True, 'bytes': len(raw), 'rev': doc['rev'], 'dest': dest}))\n"
+    'print(json.dumps({"ok": True, "bytes": len(raw), "rev": doc["rev"], "dest": dest}))\n'
 )
 
 
@@ -209,8 +208,7 @@ def push(p=None, *, host=REMOTE_HOST, remote_path=DEFAULT_REMOTE_PATH, runner=No
         started = time.monotonic()
         payload = build(p=p, now=now)
         raw = (json.dumps(payload, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
-        b64 = base64.b64encode(_REMOTE_WRITE_PY.encode("utf-8")).decode("ascii")
-        remote_cmd = f"python3 -c \"import base64, sys; exec(base64.b64decode('{b64}'))\" {shlex.quote(remote_path)}"
+        remote_cmd = f"python3 -c {shlex.quote(_REMOTE_WRITE_PY)} {shlex.quote(remote_path)}"
         cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", host, remote_cmd]
         run_fn = subprocess.run if runner is None else runner
         try:
