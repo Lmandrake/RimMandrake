@@ -1,8 +1,8 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":6956,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932} body_sha256=dfca616b0ff746a3892d10bc8766ce404c1fe6c4a163aa42ea7153b55b46965a -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":7637,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932} body_sha256=c254891f91ced767db5395be923f6c0de9864f9b9a57155f41e3f638fe5638c8 -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 120 events in 6 shards · reducer 1
+version 0.1.0 · stage in_game · 122 events in 6 shards · reducer 1
 holder lease run-1796419050, token 5, last active 2026-12-04T21:49:39Z
-holder session 09787bef-65d0-4dde-ba60-d1bbd4b008e9, context 277714 of ceiling 400000
+holder session 09787bef-65d0-4dde-ba60-d1bbd4b008e9, context 492582 of ceiling 400000 — ROTATE DUE
 
 ## Last checkpoint (HOLDER.run-1796419050, 2026-12-04T21:49:39Z)
 - done: red sky item closed at cc57935b: sky follows the pall cover, broad Overhead pall fixture, ground glow under a bank, sc_red_sun in the walk build; sc_red_sun UNRUN
@@ -99,6 +99,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 120 events (views/history.md; never read whole)
+- the full history: 122 events (views/history.md; never read whole)
 
-cursor: t=2026-12-04T21:49:39Z.1796420979245512724 (modledger.py since --mod Ignition t=2026-12-04T21:49:39Z.1796420979245512724 prints what changed after this packet)
+cursor: t=2026-12-04T21:51:59Z.1796421119502845806 (modledger.py since --mod Ignition t=2026-12-04T21:51:59Z.1796421119502845806 prints what changed after this packet)
