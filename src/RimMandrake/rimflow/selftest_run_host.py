@@ -763,6 +763,16 @@ def t_a_failed_host_clone_ends_launch_failed():
             rc = DH.launch_on_host(args, "fixture brief", {"RM_ATTEMPT_ID": "blindfail"}, blind, lambda *a: GOOD)
         assert rc == 5 and (DH.read_record("rm-attempt-blindfail") or {}).get("pending_receipt"), (rc, out.getvalue())
 
+        # A lost reply can come before the host writes its receipt, even when the first lookup answers.
+        empty = Fake([(r"detached_helper.py launch", (255, "connection lost")), (r"all_records", "null")])
+        args.item = "TEST_HOST_REPLY_LOST"
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = DH.launch_on_host(args, "fixture brief", {"RM_ATTEMPT_ID": "lostempty"}, empty, lambda *a: GOOD)
+        rec = DH.read_record("rm-attempt-lostempty") or {}
+        assert rc == 5 and rec.get("pending_receipt") and rec.get("status") == "launching", (rc, rec, out.getvalue())
+        assert DH.item_holders(args.item, runner=empty), "a lost reply and empty lookup must keep the item held"
+
 
 def main():
     tests = (t_refused_by_name, t_could_not_look_named, t_no_spend_stated, t_wsl_door, t_login_path, t_every_fact_reads,

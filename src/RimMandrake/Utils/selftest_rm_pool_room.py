@@ -7,14 +7,18 @@ is set relative to the real free space of that dir (a tmpfs), so ROOM and SHORT 
 import importlib.util
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REL = "infrastructure/stevedesktop/rm_ssd/rm_pool_room.py"
 SCRIPT = os.environ.get("RM_POOL_ROOM_UNDER_TEST") or os.path.join(HERE, "..", "..", "..", REL)
+SERVICE = os.path.join(HERE, "..", "..", "..", os.path.dirname(REL), "rm-pool-room.service")
 FAILS = []
 
 
@@ -24,7 +28,7 @@ def check(ok, what):
         FAILS.append(what)
 
 
-def run(base, floor, clones=None, slot_rules=None, slots=2, kept_root=None):
+def run(base, floor, clones=None, slot_rules=None, slots=2, kept_root=None, default_kept=False):
     # the machine's own settings never reach the fake pool: SteveDesktop's testcentre_env.sh sets RM_TREECHECK_SLOTS=1
     # (one check tree since 2026-11-30), and with it inherited 4 checks written for 2 slots read red there
     env = dict(os.environ, RM_TREECHECK_SLOTS=str(slots), RM_POOL_ROOM_DISK=base, RM_POOL_ROOM_CLONES=clones or os.path.join(base, "clones"),
@@ -36,6 +40,8 @@ def run(base, floor, clones=None, slot_rules=None, slots=2, kept_root=None):
     if kept_root is not None:       # the machine's own setting, as testcentre_env.sh exports it: no test override
         env.pop("RM_POOL_ROOM_KEPT")
         env["RM_TREECHECK_KEPT_ROOT"] = kept_root
+    if default_kept:
+        env.pop("RM_POOL_ROOM_KEPT")
     if floor is not None:
         env["RM_POOL_FLOOR_GB"] = str(floor)
     r = subprocess.run([sys.executable, SCRIPT], env=env, capture_output=True, text=True, timeout=600)
@@ -285,6 +291,58 @@ def t_the_kept_trees_are_read_where_publish_keeps_them():
         shutil.rmtree(old, True)
 
 
+def t_only_configured_slot_trees_count_toward_the_reserve():
+    """After a slot-count change, a leftover tree cannot stand in for a missing slot."""
+    base = S["base"]
+    stale = os.path.join(base, "kept", "rm-treecheck-kept-2")
+    os.makedirs(stale)
+    try:
+        _, rec, _ = run(base, round(S["free"] - 1.0, 3))
+        check(rec.get("kept_trees_owed_gb") == 0.03,
+              "slot 1 is still owed at 30 MB when stale slot 2 is present (%s)" % rec.get("why"))
+    finally:
+        shutil.rmtree(stale)
+
+
+def t_admission_uses_unrounded_free_space():
+    """Nine existing clones reach the target only if the next admission clears the floor."""
+    room = load(SCRIPT, "pool_room_threshold")
+    for free, verdict, more in ((12_999_000_000, "SHORT", 0), (13_001_000_000, "ROOM", 1)):
+        with patch.object(room, "read_floor", return_value=(12, "fixture")), \
+                patch.object(room.os, "statvfs", return_value=SimpleNamespace(f_bavail=free, f_frsize=1, f_blocks=80_000_000_000)), \
+                patch.object(room.os, "listdir", return_value=[str(n) for n in range(9)]), \
+                patch.object(room.os.path, "isdir", side_effect=lambda path: path.endswith("/.git")), \
+                patch.object(room, "du_bytes", return_value=1_000_000_000), \
+                patch.object(room, "is_slim", return_value=True), \
+                patch.object(room, "same_disk", return_value=False):
+            rec = room.measure()
+        check(rec.get("verdict") == verdict and rec.get("more_clones") == more,
+              "%d bytes free with a 12 GB floor and a 1 GB largest clone: %s, %d more (%s)"
+              % (free, verdict, more, rec.get("why")))
+
+
+def t_kept_root_defaults_to_the_disks_treecheck_kept():
+    base = S["base"]
+    trees = os.path.join(base, "treecheck-kept")
+    os.makedirs(os.path.join(trees, "rm-treecheck-kept-0"))
+    try:
+        _, rec, _ = run(base, round(S["free"] - 1.0, 3), slots=1, default_kept=True)
+        check(rec.get("kept_root") == trees and list(rec.get("kept_trees", {})) == ["rm-treecheck-kept-0"]
+              and rec.get("kept_trees_owed_gb") == 0,
+              "with both kept-root settings unset, read the slot tree under <disk>/treecheck-kept (%s)"
+              % rec.get("kept_root"))
+    finally:
+        shutil.rmtree(trees)
+
+
+def t_service_reads_with_the_runner_environment_and_script():
+    with open(SERVICE) as f:
+        starts = [shlex.split(line.removeprefix("ExecStart=")) for line in f if line.startswith("ExecStart=")]
+    runner = "%h/rm/runner/infrastructure/stevedesktop/"
+    want = ["/bin/bash", "-c", ". " + runner + "testcentre_env.sh && exec /usr/bin/python3 " + runner + "rm_ssd/rm_pool_room.py"]
+    check(starts == [want], "the timer sources the runner environment and executes the runner's room script (%s)" % starts)
+
+
 def t_no_size_to_count_by_is_could_not_look():
     """No store and no slim clone, or no pool folder: COULD NOT LOOK."""
     base, shm, home_cache, free = S["base"], S["shm"], S["home_cache"], S["free"]
@@ -310,6 +368,8 @@ def main():
     try:
         for t in (t_the_media_a_slim_clone_leaves_out_are_scratch_clones, setup_pool, t_the_floor_is_the_pools_floor,
                   t_the_room_is_read_on_the_pools_disk, t_a_new_clone_counts_at_a_slim_clones_size,
+                  t_only_configured_slot_trees_count_toward_the_reserve, t_admission_uses_unrounded_free_space,
+                  t_kept_root_defaults_to_the_disks_treecheck_kept, t_service_reads_with_the_runner_environment_and_script,
                   t_a_full_clone_never_sizes_a_new_clone, t_an_empty_pool_counts_by_the_stores_slim_checkout,
                   t_owed_check_trees_are_reserved_at_a_full_checkout, t_the_kept_trees_are_read_where_publish_keeps_them,
                   t_no_size_to_count_by_is_could_not_look):

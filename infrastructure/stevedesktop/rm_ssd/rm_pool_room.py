@@ -26,7 +26,6 @@ Env overrides (the selftest): RM_POOL_ROOM_DISK, RM_POOL_ROOM_CLONES, RM_POOL_RO
 RM_POOL_ROOM_STORE, RM_POOL_ROOM_SLOT_RULES.
 """
 import json
-import math
 import os
 import subprocess
 import sys
@@ -49,6 +48,7 @@ TARGET_RUNS = 10    # the owner's goal (2026-11-25): SteveDesktop's allocator al
 KEPT_TREES = int(os.environ.get("RM_TREECHECK_SLOTS") or 2)     # publish.py kept_n(): one per tree-check slot
 SLIM_HEAD = ["/*", "!*.png"]    # the first lines of scratch_clone.SLIM_PATTERNS, as a slim clone's sparse-checkout holds them
 SLIM_MEDIA = ("png", "jpg", "jpeg", "webp", "gif", "bmp", "tga", "dds", "psd", "wav", "ogg", "mp3", "mp4")  # scratch_clone's
+GB = 10**9
 BLOCK = 4096
 LS_TREE_TIMEOUT_S = 600  # budget: danger=a git that never returns holds the oneshot unit active, so no later run fires; evidence=none seen for git here, the same class as DU_TIMEOUT_S; longest=1.4s (ls-tree of store.git HEAD on SteveDesktop, 2026-11-26), so 600 s is far over 10 times it
 DU_TIMEOUT_S = 1800  # budget: danger=a du that never returns holds the timer's oneshot unit active, so no later run fires; evidence=Windows-side calls from SteveDesktop have hung (RUNBOOK); longest=1.2s (one measured run, du of a 1.45 GB slim clone on Archmagi, 2026-11-25); one du per clone, so 1800 s is far over 10 times any one
@@ -143,6 +143,10 @@ def measure():
     floor, why = read_floor()
     if floor is None:
         return dict(rec, verdict="COULD_NOT_LOOK", why=why)
+    try:
+        floor_bytes = int(floor * GB)
+    except (ValueError, OverflowError):
+        return dict(rec, verdict="COULD_NOT_LOOK", why="floor from %s is not a finite byte count: %s" % (why, floor))
     rec["floor_gb"], rec["floor_from"] = floor, why
     try:
         st = os.statvfs(CLONES)
@@ -150,50 +154,57 @@ def measure():
         return dict(rec, verdict="COULD_NOT_LOOK", why="statvfs %s: %s" % (CLONES, e))
     rec["pool_disk"] = CLONES
     rec["kept_root"] = KEPT
-    rec["free_gb"] = round(st.f_bavail * st.f_frsize / 1e9, 2)
-    rec["size_gb"] = round(st.f_blocks * st.f_frsize / 1e9, 2)
+    free = st.f_bavail * st.f_frsize
+    rec["free_gb"] = round(free / GB, 2)
+    rec["size_gb"] = round(st.f_blocks * st.f_frsize / GB, 2)
     try:
         names = sorted(n for n in os.listdir(CLONES) if os.path.isdir(os.path.join(CLONES, n, ".git")))
     except OSError as e:
         return dict(rec, verdict="COULD_NOT_LOOK", why="the pool %s cannot be listed: %s" % (CLONES, e))
     try:
         sizes = {n: du_bytes(os.path.join(CLONES, n)) for n in names}
-        kept = sorted(n for n in os.listdir(KEPT) if not n.endswith(".lock")) if os.path.isdir(KEPT) else []
-        rec["kept_trees"] = {n: round(du_bytes(os.path.join(KEPT, n)) / 1e9, 2) for n in kept}
+        kept = {}
+        for slot in range(KEPT_TREES):
+            name = "rm-treecheck-kept-%d" % slot
+            path = os.path.join(KEPT, name)
+            if os.path.isdir(path):
+                kept[name] = du_bytes(path)
+        rec["kept_trees"] = {n: round(b / GB, 2) for n, b in kept.items()}
     except (OSError, RuntimeError, subprocess.TimeoutExpired) as e:
         return dict(rec, verdict="COULD_NOT_LOOK", why="a size could not be read: %s: %s" % (type(e).__name__, e))
-    rec["clones"] = {n: round(b / 1e9, 2) for n, b in sizes.items()}
+    rec["clones"] = {n: round(b / GB, 2) for n, b in sizes.items()}
     rec["clones_now"] = len(names)
-    largest = max(sizes.values()) / 1e9 if sizes else 0.0
-    slim = [b / 1e9 for n, b in sizes.items() if is_slim(os.path.join(CLONES, n))]
+    largest = max(sizes.values(), default=0)
+    slim = [b for n, b in sizes.items() if is_slim(os.path.join(CLONES, n))]
     if slim:
         new, rec["new_clone_from"] = min(slim), "a slim clone"
     else:
         try:
-            new, rec["new_clone_from"] = checkout_bytes(STORE, slim=True) / 1e9, "store"
+            new, rec["new_clone_from"] = checkout_bytes(STORE, slim=True), "store"
         except (OSError, RuntimeError, subprocess.TimeoutExpired) as e:
             return dict(rec, verdict="COULD_NOT_LOOK", why="the pool holds no slim clone and the store's slim checkout "
                         "cannot be sized, so no clone size is known to count by: %s: %s" % (type(e).__name__, e))
-    owed_n = max(0, KEPT_TREES - len(rec["kept_trees"])) if same_disk(KEPT, CLONES) else 0
-    if rec["kept_trees"] or not owed_n:
-        tree = max(rec["kept_trees"].values()) if rec["kept_trees"] else 0.0
+    owed_n = max(0, KEPT_TREES - len(kept)) if same_disk(KEPT, CLONES) else 0
+    if kept or not owed_n:
+        tree = max(kept.values(), default=0)
     else:
         try:
-            tree = checkout_bytes(STORE, slim=False) / 1e9      # a kept check tree is a full checkout (publish.py)
+            tree = checkout_bytes(STORE, slim=False)      # a kept check tree is a full checkout (publish.py)
         except (OSError, RuntimeError, subprocess.TimeoutExpired) as e:
             return dict(rec, verdict="COULD_NOT_LOOK", why="no kept check tree is there to size the %d owed ones by, and "
                         "the store's full checkout cannot be sized: %s: %s" % (owed_n, type(e).__name__, e))
     owed = owed_n * tree
-    rec.update(largest_clone_gb=round(largest, 2), new_clone_gb=round(new, 2), kept_trees_owed_gb=round(owed, 2))
-    margin = rec["free_gb"] - rec["floor_gb"] - largest - owed
+    rec.update(largest_clone_gb=round(largest / GB, 2), new_clone_gb=round(new / GB, 2),
+               kept_trees_owed_gb=round(owed / GB, 2))
+    margin = free - floor_bytes - largest - owed
     if margin < 0:
         more = 0
     elif new <= 0:
         more = None     # a new clone sized at 0 bytes: the count is unknown, never infinite
     elif names:
-        more = int(math.floor(margin / new)) + 1
+        more = margin // new + 1
     else:   # the first clone is admitted at margin >= 0 and then is the largest, which each later admission subtracts
-        more = max(1, int(math.floor(margin / new)))
+        more = max(1, margin // new)
     if more is None:
         return dict(rec, verdict="COULD_NOT_LOOK", why="a new clone sizes at 0 bytes (from %s), so the count is unknown "
                     "(free %.1f GB, floor %.1f GB)" % (rec["new_clone_from"], rec["free_gb"], rec["floor_gb"]))
@@ -204,7 +215,7 @@ def measure():
     rec["why"] = ("%d clones now + %d more = %d runs %s %d: %.1f GB free, floor %.1f GB, largest clone %.2f GB, a new "
                   "clone %.2f GB (from %s), machine check trees still owed %.1f GB"
                   % (len(names), more, rec["runs_it_holds"], ">=" if ok else "<", TARGET_RUNS, rec["free_gb"],
-                     rec["floor_gb"], largest, new, rec["new_clone_from"], owed))
+                     rec["floor_gb"], largest / GB, new / GB, rec["new_clone_from"], owed / GB))
     return rec
 
 
