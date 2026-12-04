@@ -112,6 +112,12 @@ def t_a_hard_fable_run_starts_high():
     except Exception as e:      # noqa: BLE001
         got = repr(e)
     check("a hard run reads at least high on every model", got == ["high", "high", "high"], got)
+    check("a hard Fable run floors a valid explicit effort at high",
+          EF.level("claude-fable-5-2", "medium", hard=True) == "high")
+    r = subprocess.run([sys.executable, os.path.join(HERE, "effort.py"), "level", "--model", "claude-fable-5-2",
+                        "--hard", "--window", "messenger"], capture_output=True, text=True, timeout=time_budget.CALL_S)
+    check("a hard launch in the Messenger window starts at high",
+          (r.returncode, r.stdout.strip()) == (0, "high"), (r.returncode, r.stdout, r.stderr))
     rec = {"clone": TMP, "unit": "rm-detached-x", "seat": "BENCH", "item": "X", "model": "claude-fable-5-2",
            "max_s": None, "budget_usd": 0.0, "out": "/dev/null", "err": "/dev/null", "state": STATE}
     try:
@@ -336,11 +342,11 @@ PROG = ("PROGRESS: theory: the hold never unfogs | experiment: runner._hold_site
         "next: read src/RimMandrake/FlowWorks/runner.py")
 
 
-def go(rec, text, extra_notes=(), now=T0 + 700):
+def go(rec, text, extra_notes=(), now=T0 + 700, item_state="claimed", lane_states=None):
     del LAUNCHES[:]
     notes = [{"event": "note", "id": rec["item"], "ts": DH.iso(T0 + 300), "text": t} for t in extra_notes]
     notes.append({"event": "note", "id": rec["item"], "ts": DH.iso(T0 + 500), "text": text})
-    p = LOC.plan(rec, {"state": "claimed", "notes": notes}, {}, now=now, gates=gates())
+    p = LOC.plan(rec, {"state": item_state, "notes": notes}, lane_states or {}, now=now, gates=gates())
     if p["act"] == "continue":
         r = DH.read_record(rec["unit"])
         r["continue_plan"] = p
@@ -395,6 +401,16 @@ def t_a_stuck_worker_climbs_effort_first():
         L = LAUNCHES[-1] if LAUNCHES else {}
         check("%s does not climb: it continues as before" % name, p.get("act") == "continue" and not p.get("ladder")
               and not (L.get("extra") or {}).get("ladder_step"), (p.get("act"), p.get("ladder"), L.get("extra")))
+    rec = make_run()
+    next_item = "RIMMANDRAKE_LADDER_LANE_NEXT_OF_THE_SELFTEST"
+    with open(rec["brief_src"], "w", encoding="utf-8") as f:
+        f.write("# Lane effort selftest\n\n- `%s`\n- `%s`\n" % (rec["item"], next_item))
+    p, res = go(rec, STUCK, item_state="done", lane_states={next_item: "claimed"})
+    L = LAUNCHES[-1] if LAUNCHES else {}
+    x = L.get("extra") or {}
+    check("a lane hand-on continues on the next item at the same effort",
+          res.get("act") == "continued" and L.get("item") == next_item and L.get("model") == "opus"
+          and x.get("effort") == "high" and not x.get("ladder_step"), (p, res, L))
     check("stuck_why reads the words", LOC.stuck_why(STUCK)[0] and not LOC.stuck_why(OUTSIDE)[0]
           and not LOC.stuck_why("LEFT OPEN: waits for the owner's walk")[0]
           and not LOC.stuck_why("LEFT OPEN: part 1 holds at 6d96cd1d9d; part 2 is next")[0])

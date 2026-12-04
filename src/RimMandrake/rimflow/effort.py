@@ -103,16 +103,17 @@ def check_table(table=None, floors=None):
 
 
 def level(model=None, lvl=None, hard=False, window=None):
-    """-> the level a launch of `model` states: `lvl` when given (checked against the floor), else the named window's,
-    else the table's, raised to HARD for a run that is a hard problem by definition."""
+    """-> the checked explicit, window, or model level, raised to HARD for a hard run."""
     if lvl:
-        return checked(lvl, model, window)
-    if window is not None:
-        return checked(floor(model, window), model, window)
-    got = EFFORT.get(tier(model) or "default", EFFORT["default"])
+        got = lvl
+    elif window is not None:
+        got = floor(model, window)
+    else:
+        got = EFFORT.get(tier(model) or "default", EFFORT["default"])
+    got = checked(got, model, window)
     if hard and LEVELS.index(got) < LEVELS.index(HARD):
-        got = HARD
-    return checked(got, model)
+        return HARD
+    return got
 
 
 def effort_args(model=None, lvl=None, hard=False, window=None):
