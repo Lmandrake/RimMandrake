@@ -433,8 +433,11 @@ def main():
         os.environ.update({k: v for k, v in w.env.items() if k in ("RM_INSTANCES_ROOT",)})
         w.versions = os.path.join(tmp, "game_versions.json")      # this machine's exceptions are not the test's
         _write(w.versions, '{"games": {}}')
+        # The tests below name Archmagi's games (ArchBig, ArchSmall). A game's name comes from its letter on this machine
+        # (game_names.machine), so on SteveDesktop game a reads Steve1 and the kept-game test went red there
+        # (2026-12-03). RM_HOST pins the fake world to Archmagi's names on every machine.
         w.env.update(RM_GAME_VERSIONS_FILE=w.versions, RM_GAME_BACKUPS_ROOT=os.path.join(tmp, "no_storage"),
-                     RM_GAME_VERSION_CACHE=os.path.join(tmp, "ws_cache.json"))
+                     RM_GAME_VERSION_CACHE=os.path.join(tmp, "ws_cache.json"), RM_HOST="archmagi")
         try:
             for fn in (t_a_launch_of_a_game_of_another_version_is_refused, t_rw_game_up_refuses_game_a_of_another_version,
                        t_a_launch_of_a_game_of_the_expected_version_goes_on, t_a_game_may_be_kept_on_another_version):
