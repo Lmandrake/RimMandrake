@@ -806,9 +806,26 @@ def seed_site_saves(name=None, source=None, registry=SITE_REGISTRY):
     return done
 
 
+USERS_ROOT = "/mnt/c/Users"     # a test's own
+
+
 def a_config_dir():
-    """ArchBig's own Config folder (LocalLow), whatever game this shell names."""
+    """Game a's own Config folder (LocalLow), whatever game this shell names: RM_GAME_A_USERDATA's, else the default
+    user's (Archmagi's Mandrake), else the one Windows user's LocalLow that holds RimWorld's Config (SteveDesktop:
+    sjlewis). 2026-12-04: with every game expecting 1.7 the Workshop check read game a's list on SteveDesktop through
+    ssh with no test-centre environment, and the default user's path made the reading COULD NOT LOOK on every beat."""
     import game_paths
+    given = os.environ.get("RM_GAME_A_USERDATA", "").strip()
+    if given:
+        return os.path.join(given, "Config")
+    if os.path.isdir(game_paths._DEF_LOW_WSL) or not os.path.isdir(USERS_ROOT):
+        return game_paths.resolve(os.path.join(game_paths._DEF_LOW_WIN, "Config"),
+                                  os.path.join(game_paths._DEF_LOW_WSL, "Config"))
+    import glob
+    hits = glob.glob(os.path.join(USERS_ROOT, "*", "AppData", "LocalLow", "Ludeon Studios", "RimWorld by Ludeon Studios",
+                                  "Config"))
+    if len(hits) == 1:
+        return hits[0]
     return game_paths.resolve(os.path.join(game_paths._DEF_LOW_WIN, "Config"), os.path.join(game_paths._DEF_LOW_WSL, "Config"))
 
 

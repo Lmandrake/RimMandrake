@@ -75,6 +75,10 @@ ArchSmall stays on 1.6 in `game_versions.json` until Ignition's item closes (the
 - **a-game-may-be-kept-on-another-version.** A game named in `game_versions.json` launches on its named version and is
   refused on the project's; a copy for a game of the project's version from it is still refused, and the refusal names
   the game that expects the version.
+- **game-a-s-list-is-read-on-every-machine.** `game_instance.a_config_dir()`, the Config folder whose `ModsConfig.xml`
+  the Workshop check reads for game a, is `RM_GAME_A_USERDATA`'s when that is set, else the default user's LocalLow
+  (Archmagi's), else the one Windows user's LocalLow that holds RimWorld's Config (SteveDesktop's, read over ssh with no
+  test-centre environment). With two such users and no default it guesses none.
 - **a-workshop-mod-that-lost-the-version-rings.** `game_version.workshop_check` names each Workshop mod that a game
   expecting the project's version loads (its `ModsConfig.xml`, less the mods of the game's own `Mods` folder; each folder
   read by the mod's own `packageId`, never a dependency's that its `About.xml` names first) and whose

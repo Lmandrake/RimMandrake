@@ -278,6 +278,40 @@ def t_a_refresh_from_a_1_7_install_makes_a_whole_1_7_copy(tmp):
             os.environ["RM_RIMWORLD_VERSION_FILE"] = keep_env
 
 
+def t_game_a_s_list_is_read_on_every_machine(tmp):
+    """With every game expecting 1.7 (2026-12-04) the Workshop check reads game a's ModsConfig on SteveDesktop too, and
+    game_instance.a_config_dir() named user Mandrake's LocalLow there, which SteveDesktop (user sjlewis) does not have:
+    the standing reading of SteveDesktop went COULD NOT LOOK on every beat. Game a's Config is RM_GAME_A_USERDATA's,
+    else the default user's, else the one Windows user's LocalLow that holds RimWorld's Config."""
+    import game_paths as GP
+    users = os.path.join(tmp, "Users")
+    cfg = os.path.join(users, "sjlewis", "AppData", "LocalLow", "Ludeon Studios", "RimWorld by Ludeon Studios", "Config")
+    os.makedirs(cfg)
+    keep = (GP._DEF_LOW_WSL, getattr(G, "USERS_ROOT", None), os.environ.pop("RM_GAME_A_USERDATA", None))
+    GP._DEF_LOW_WSL = os.path.join(tmp, "Users", "Mandrake", "nowhere")
+    G.USERS_ROOT = users
+    try:
+        got = G.a_config_dir()
+        check(got == cfg, "no default user here: game a's Config is the one user's that holds RimWorld's (%s)" % got)
+        other = os.path.join(users, "someone", "AppData", "LocalLow", "Ludeon Studios", "RimWorld by Ludeon Studios", "Config")
+        os.makedirs(other)
+        got = G.a_config_dir()
+        check(got != cfg and got != other, "two users hold one: no guess between them (%s)" % got)
+        os.environ["RM_GAME_A_USERDATA"] = os.path.join(tmp, "given")
+        got = G.a_config_dir()
+        check(got == os.path.join(tmp, "given", "Config"), "RM_GAME_A_USERDATA names it (%s)" % got)
+    finally:
+        GP._DEF_LOW_WSL = keep[0]
+        if keep[1] is None:
+            if hasattr(G, "USERS_ROOT"):
+                del G.USERS_ROOT
+        else:
+            G.USERS_ROOT = keep[1]
+        os.environ.pop("RM_GAME_A_USERDATA", None)
+        if keep[2] is not None:
+            os.environ["RM_GAME_A_USERDATA"] = keep[2]
+
+
 def _install_case(tmp, src_ver, dst_has_exe, refresh, dst_has_appid=False):
     case = tempfile.mkdtemp(dir=tmp)
     src, dst = os.path.join(case, "a"), os.path.join(case, "b", "game")
@@ -790,6 +824,7 @@ def main():
                    t_no_copy_is_made_from_an_install_of_another_version,
                    t_a_kept_copy_takes_no_file_from_a_source_of_another_version,
                    t_a_refresh_from_a_1_7_install_makes_a_whole_1_7_copy,
+                   t_game_a_s_list_is_read_on_every_machine,
                    t_the_reading_counts_each_game_off_the_expected_version, t_the_standing_reading_rings_one_fixed_alarm,
                    t_the_build_reads_managed_assemblies_of_the_expected_version,
                    t_a_build_without_a_c_workshop_finds_the_workshop_mods_of_the_expected_version,
