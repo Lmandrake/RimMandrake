@@ -1108,8 +1108,33 @@ def list_line(name):
         return "list: COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)
 
 
+def _named_logs(name, d):
+    """-> the logs a named game may write: its -logfile (1.6), its own folder's Logs/Player.log, and the default 1.7 log of
+    game a's user. 1.7 ignores -logfile and writes the user's default Logs/Player.log, the one game a writes too
+    (Steve2, 2026-12-04), so a named game is known there only by its own port line."""
+    out = [log_path(name), os.path.join(d, "Logs", "Player.log")]
+    try:
+        out.append(os.path.join(os.path.dirname(a_config_dir()), "Logs", "Player.log"))
+    except Exception:  # noqa: BLE001 - no default log to read: the game's own logs still are
+        pass
+    return out
+
+
+def _fresh_text(paths, since):
+    """-> the text of each of `paths` written at or after `since` (epoch seconds), joined."""
+    parts = []
+    for p in paths:
+        try:
+            if os.path.getmtime(p) >= since:
+                parts.append(_read(p))
+        except OSError:
+            continue
+    return "\n".join(parts)
+
+
 def _launch_named(name, d, wait, wait_s, sleep, clock, front=None):
     log = log_path(name)
+    started = time.time()
     if os.path.exists(log):
         os.replace(log, log + ".prev")
     wd = win_path(d)
@@ -1134,9 +1159,10 @@ def _launch_named(name, d, wait, wait_s, sleep, clock, front=None):
         return 1, "no game %s process %d s after its start" % (name, LAUNCH_SEEN_S)
     if not wait:
         return 0, "started game %s, pid %d, port %d; %s" % (name, up, port(name), behind)
+    logs = _named_logs(name, d)
     while clock() - t0 < wait_s:
         text = _read(log)
-        if "%s %d" % (PORT_LINE, port(name)) in text:
+        if "%s %d" % (PORT_LINE, port(name)) in text + "\n" + _fresh_text(logs[1:], started - 2):
             return 0, "started game %s, pid %d, bridge on port %d after %d s; %s" % (name, up, port(name), clock() - t0,
                                                                                     behind)
         if "[RimBridge] Failed to start server" in text:

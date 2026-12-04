@@ -151,6 +151,21 @@ def t_rw_game_up_starts_a_1_7_game_a(w):
         _write(os.path.join(w.game_dir, "Version.txt"), OLD)
 
 
+def t_a_named_1_7_game_is_seen_up_by_its_own_port_line(w):
+    """1.7 ignores -logfile: Steve2's log went to the user's default Logs/Player.log (shared with Steve1's), and
+    game_instance's named launch waited for its port in <its folder>/Player.log, which was never written (2026-12-04).
+    The launch reads its own port line (5175 for b) in its own log, its folder's Logs/Player.log, or the default 1.7 log
+    of game a's user, written since the start."""
+    shared = os.path.join(w.tmp, "a_user")
+    os.makedirs(os.path.join(shared, "Config"), exist_ok=True)
+    w.gi("install", "b")
+    r = w.gi("launch", "b", "--wait", FAKE_IGNORE_LOGFILE=shared, RM_GAME_A_USERDATA=shared, timeout=120)
+    out = r.stdout + r.stderr
+    check(r.returncode == 0 and "bridge on port 5175" in out,
+          "a named game whose log went to the default 1.7 Logs/Player.log is seen up by its own port line (rc %s: %s)" % (
+              r.returncode, out.strip()[-300:]))
+
+
 def t_a_launch_of_a_game_of_the_expected_version_goes_on(w):
     _write(os.path.join(w.game_dir, "Version.txt"), OLD)
     r = w.gi("launch", "b")
@@ -942,7 +957,7 @@ def main():
                      RM_GAME_VERSION_CACHE=os.path.join(tmp, "ws_cache.json"), RM_HOST="archmagi")
         try:
             for fn in (t_a_launch_of_a_game_of_another_version_is_refused, t_rw_game_up_refuses_game_a_of_another_version,
-                       t_rw_game_up_starts_a_1_7_game_a,
+                       t_rw_game_up_starts_a_1_7_game_a, t_a_named_1_7_game_is_seen_up_by_its_own_port_line,
                        t_a_launch_of_a_game_of_the_expected_version_goes_on, t_a_game_may_be_kept_on_another_version,
                        t_a_companion_build_for_a_game_of_another_version_is_refused,
                        t_the_companion_targets_the_version_its_game_expects):

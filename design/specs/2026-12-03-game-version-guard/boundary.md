@@ -101,6 +101,10 @@ ArchSmall stays on 1.6 in `game_versions.json` until Ignition's item closes (the
   `Version.txt` that cannot be read refuses as well, with the reason.
 - **rw-game-up-refuses-game-a-of-another-version.** `rw_game.sh up` for game a exits 3 with the refusal before it
   starts Steam or the game.
+- **a-named-1-7-game-is-seen-up-by-its-own-port-line.** `game_instance.launch(<named game>, wait=True)` reads the
+  game's own port line (`[RimBridge] ... on port <its port>`) in its `-logfile`, in its folder's `Logs/Player.log`, or in
+  game a's user's default `Logs/Player.log` written since the start (1.7 ignores `-logfile`). Two 1.7 games of one
+  machine then write one default log; whether they disturb each other there is UNMEASURED.
 - **a-named-1-7-game-starts-past-the-driver-warning.** `game_instance.seed_def_settings` (run by `prepare`, before a
   named game starts) copies game a's `Config/DriverWarningDismissed.txt` into the named game's Config when it is absent
   or differs, so a 1.7 game does not stop at the outdated-driver dialog; a second seeding copies nothing.

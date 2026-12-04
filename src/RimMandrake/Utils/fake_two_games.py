@@ -30,7 +30,13 @@ if "--ignore-term" in a:
     signal.signal(signal.SIGTERM, signal.SIG_IGN)
 if "--linger" in a:              # a real game takes seconds to close after a graceful stop
     signal.signal(signal.SIGTERM, lambda *_: (time.sleep(1.5), sys.exit(0)))
-if "-logfile" in a:
+if "-logfile" in a and os.environ.get("FAKE_IGNORE_LOGFILE"):   # 1.7: -logfile is ignored, the log is the user's default
+    _d = os.path.join(os.environ["FAKE_IGNORE_LOGFILE"], "Logs")
+    os.makedirs(_d, exist_ok=True)
+    with open(os.path.join(_d, "Player.log"), "a") as f:
+        p = os.environ.get("FAKE_GAME_PORT") or os.environ.get("GABP_SERVER_PORT")
+        f.write("[RimBridge] %s\n" % (("GABP server connected to GABS on port %s" % p) if p else "Failed to start server"))
+elif "-logfile" in a:
     with open(a[a.index("-logfile") + 1].replace("\\", "/"), "w") as f:
         p = os.environ.get("FAKE_GAME_PORT") or os.environ.get("GABP_SERVER_PORT")
         f.write("[RimBridge] %s\n" % (("GABP server connected to GABS on port %s" % p) if p else "Failed to start server"))
