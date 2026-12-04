@@ -1329,6 +1329,10 @@ SCAN_KEEP_S = 1500
 SCAN_SEEN = {}           # (folders) -> (time, map)
 
 
+def _copy_scan_record(record):
+    return dict(record, deps=record["deps"].copy(), after=record["after"].copy(), before=record["before"].copy())
+
+
 def scan(local_mods=None, keep=False):
     """packageId -> record, across DLC, workshop and local mods (local_mods: another install's Mods folder).
     Raises AboutUnreadable when a file there stays unreadable for want of memory: never a quieter map. keep=True: a
@@ -1337,11 +1341,11 @@ def scan(local_mods=None, keep=False):
     key = (DATA, WORKSHOP, local_mods or LOCAL_MODS)
     kept = SCAN_SEEN.get(key)
     if keep and kept and time.time() - kept[0] < SCAN_KEEP_S:
-        return {k: dict(v) for k, v in kept[1].items()}
+        return {pid: _copy_scan_record(rec) for pid, rec in kept[1].items()}
     fails0 = PARSE_FAILS
     found = _scan(local_mods, keep=keep)
     if PARSE_FAILS == fails0:
-        SCAN_SEEN[key] = (time.time(), {k: dict(v) for k, v in found.items()})
+        SCAN_SEEN[key] = (time.time(), {pid: _copy_scan_record(rec) for pid, rec in found.items()})
     return found
 
 
@@ -1382,7 +1386,7 @@ def _scan(local_mods=None, keep=False):
     for base in (DATA, WORKSHOP, local_mods or LOCAL_MODS):
         for pid, rec in _scan_base(base, keep).items():
             if pid not in found:
-                found[pid] = dict(rec)
+                found[pid] = _copy_scan_record(rec)
     return found
 
 

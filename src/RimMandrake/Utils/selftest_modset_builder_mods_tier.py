@@ -165,10 +165,12 @@ def t_scan_shares_folders():
     root = tempfile.mkdtemp(prefix="mb_scan_share_")
     was = (MB.DATA, MB.WORKSHOP, MB.LOCAL_MODS, MB.read_about)
 
-    def put(base, d, pid, dep=None):
+    def put(base, d, pid, name=None):
         os.makedirs(os.path.join(root, base, d, "About"), exist_ok=True)
         with open(os.path.join(root, base, d, "About", "About.xml"), "w") as f:
-            f.write("<ModMetaData><packageId>%s</packageId><name>%s</name></ModMetaData>" % (pid, dep or pid))
+            f.write("<ModMetaData><packageId>%s</packageId><name>%s</name>%s</ModMetaData>" % (
+                pid, name or pid, "<modDependencies><li><packageId>t.core</packageId></li></modDependencies>"
+                if pid == "t.w1" else ""))
     try:
         put("data", "Core", "t.core")
         put("ws", "1", "t.w1")
@@ -184,7 +186,12 @@ def t_scan_shares_folders():
         MB.SCAN_BASE_SEEN.clear() if hasattr(MB, "SCAN_BASE_SEEN") else None
         a = MB.scan(keep=True)
         n1 = len(reads)
+        a["t.w1"]["deps"].clear()
+        ok(MB.scan(keep=True)["t.w1"]["deps"] == ["t.core"],
+           "scan-read-once-per-process: mutating returned dependencies leaves the kept scan intact")
         b = MB.scan(os.path.join(root, "small"), keep=True)
+        ok(b["t.w1"]["deps"] == ["t.core"],
+           "scan-shares-folders: mutating returned dependencies leaves the shared workshop scan intact")
         second = [os.path.relpath(p, root).split(os.sep)[0] for p in reads[n1:]]
         ok(n1 == 5 and second == ["small"],
            "scan-shares-folders: the second install's kept scan reads only its own Mods folder (read %s)" % second)

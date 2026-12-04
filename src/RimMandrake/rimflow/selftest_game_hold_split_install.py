@@ -231,7 +231,10 @@ def t_a_named_games_paths_are_its_own_install(X):
             "g.A_GAME_DIR]))")
     rb = json.loads(subprocess.run([sys.executable, "-c", code], cwd=UTILS, env=sub_env(X.top, "b"),
                                    capture_output=True, text=True, timeout=60).stdout or "null")
-    chk(lambda: all(under(p, X.b_dir) for p in rb[:3]), "paths: game b's GAME_DIR, Mods and Data are its own install")
+    install = Path(X.b_dir, "game")
+    expected = [install, install / "Mods", install / "Data"]
+    chk(lambda: [Path(p).resolve() for p in rb[:3]] == [p.resolve() for p in expected],
+        "paths: game b's GAME_DIR, Mods and Data are its own install (got %s)" % (rb[:3],))
     chk(lambda: under(rb[3], os.path.join(X.top, "steamapps", "workshop")), "paths: game b shares Steam's Workshop")
     chk(lambda: under(rb[4], X.a_dir), "paths: A_GAME_DIR stays Steam's in a b shell")
     ra = json.loads(subprocess.run([sys.executable, "-c", code], cwd=UTILS, env=sub_env(X.top),
