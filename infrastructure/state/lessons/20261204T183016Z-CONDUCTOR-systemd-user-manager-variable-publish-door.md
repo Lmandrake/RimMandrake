@@ -1,0 +1,2 @@
+A systemd user-manager variable (the publish door bypass RM_PUBLISH_SKIP_*) is inherited by every unit started while it is set, and by that process until it ends. Any unit that runs the door's selftests must unset it (UnsetEnvironment and a pop in main), or the tests go falsely red: rm-tip-check was fixed, rm-door-reads-refresh was missed and raised the publish incident on 2026-12-04. When one unit gets such a fix, check the other units that run the same tests.
+home: design/specs/2026-12-01-publish-door-delta/boundary.md
