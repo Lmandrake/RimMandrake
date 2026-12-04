@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-one-landing-command/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_finish.py"
+}

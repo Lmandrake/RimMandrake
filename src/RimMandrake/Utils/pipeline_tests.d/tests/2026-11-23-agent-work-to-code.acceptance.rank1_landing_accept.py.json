@@ -1,0 +1,9 @@
+{
+  "test": "design/specs/2026-11-23-agent-work-to-code/acceptance/rank1_landing_accept.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/finish.py",
+    "src/RimMandrake/Utils/selftest_finish.py",
+    "design/specs/2026-11-23-one-landing-command/boundary.md"
+  ]
+}

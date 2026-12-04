@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_finish.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/rimflow/list_effect.py",
+    "src/RimMandrake/rimflow/cli.py",
+    "design/specs/2026-11-23-one-landing-command/boundary.md"
+  ]
+}
