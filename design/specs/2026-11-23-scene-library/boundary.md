@@ -111,6 +111,12 @@ has a test of its name in `src/RimMandrake/Utils/selftest_scene_library.py`, aga
 - **a-mark-nobody-measured-is-left-out.** A run at another speed reads that speed as its arm and never `compared`; a companion
   with no deviation record gives no `overlay` or `tainted`; a wanted mod whose loaded code was not compared gives no
   `build_kind`; a save that no stage file names gives no `map_kind`. The ledger then counts the run for no bar.
+- **an-absent-stage-record-leaves-no-diagnostic.** A loaded fixture with no live stage record gives no `map_kind` and no
+  stage read diagnostic.
+- **an-unreadable-stage-record-is-reported.** After a fixture loads, a live stage record that cannot be read or decoded
+  gives no `map_kind`. The open and run receipts report the read failure in `could_not_look`. The session can still run.
+  This check covers the live record read after the load. Errors that prevent the fixture from loading or its stage record
+  from being installed can still stop the open.
 
 **LIVE PROOF** (2026-11-23, ArchSmall, companion `6ac9a7490885`, so every run was played by `jawa/scene_slice`):
 - `scene.py accept src/RimMandrake/bridgetools/scene_smoke_run.py` at commit 67e5c46ec0f4: 11 of 11 rows PASS, exit 0.

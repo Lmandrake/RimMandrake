@@ -205,6 +205,7 @@ class Session(object):
         self._deviation_supported = False
         self._release = None                    # True: every wanted mod's loaded code is its DLL committed at this commit
         self._map_kind = None                   # the kind its stage file names for the save that _load loaded
+        self._stage_kind_error = None
         self._lost_session_open = None
         self.fixture = None                     # {"name", "sha256"} of the save that _load loaded (scene_mutants.py: one fixture)
 
@@ -309,6 +310,8 @@ class Session(object):
             rec.stamps = sorted(set(rec.stamps) | marks)
         if speed is not None:
             rec.marks = self._marks(speed)
+            if self._stage_kind_error is not None:
+                rec.could_not_look.append(self._stage_kind_error)
         self.W.save(os.path.join(self.run_dir, "receipts.jsonl"), json.dumps(rec.as_dict(), sort_keys=True, default=str) + "\n", append=True)
         return rec
 
@@ -466,20 +469,23 @@ class Session(object):
             self.fixture = {"name": where, "sha256": sha} if sha else {"name": where, "sha256": None, "could_not_look": why}
         p["did"].append("loaded %s (the game's earlier map is gone)" % where)
         p["did"].append(self.W.stage_loaded(self.key, where))
-        self._map_kind = self._stage_kind() if not fresh else None
         if not fresh:
+            self._map_kind, self._stage_kind_error = self._stage_kind()
+            if self._stage_kind_error is not None:
+                rec.could_not_look.append(self._stage_kind_error)
             rec.could_not_look.append("whether %s was saved in a marked process: a save does not carry the mark yet" % where)
 
     def _stage_kind(self):
-        """-> the map kind (settlement, pocket, colony) that the stage file of the loaded save names (stage_map.py writes it
-        when it makes the save; the load made it the live one), or None: a save that no stage file names, or one that
-        cannot be read. Never read from the save's name."""
+        """Return (kind, read error) from the loaded save's live stage file. An absent file gives (None, None)."""
+        import scene_stations as ST
+
         try:
-            import scene_stations as ST
-            text = self.W.stage_state(self.key)
-            return ST.Stage.from_json(text).kind if text else None
-        except (Refused, ValueError, KeyError, TypeError, OSError):
-            return None
+            stage_text = self.W.stage_state(self.key)
+            if stage_text is None:
+                return None, None
+            return ST.Stage.from_json(stage_text).kind, None
+        except (Refused, ST.Refused, ValueError, KeyError, TypeError, AttributeError, OSError) as e:
+            return None, "the stage file for %s on %s could not be read: %s: %s" % (self._loaded, self.game, type(e).__name__, e)
 
     def _marks(self, speed):
         """-> the marks of one s.run receipt that the scene verdict ledger reads (scene_judge.MARKS), each from what this

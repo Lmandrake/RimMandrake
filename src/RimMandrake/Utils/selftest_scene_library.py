@@ -1327,6 +1327,27 @@ def t_a_mark_nobody_measured_is_left_out():
         line.get("tainted"), line["stamps"]))
 
 
+def t_an_absent_stage_record_leaves_no_diagnostic():
+    line, _ = marked_run(stage=None)
+    must("map_kind" not in line, "an absent stage record gave a map kind")
+    must(not any("stage file" in msg for msg in line["could_not_look"]),
+         "an absent stage record was reported unreadable")
+
+
+def t_an_unreadable_stage_record_is_reported():
+    for reading in (PermissionError("stage file access denied"), "", "null", '{"schema": -1}'):
+        effect = reading if isinstance(reading, PermissionError) else None
+        with patch.object(F.FakeWorld, "stage_state", side_effect=effect, return_value=reading):
+            line, _ = marked_run()
+        must("map_kind" not in line, "an unreadable stage record gave a map kind")
+        receipts = [json.loads(row) for path, data in scene.WORLD.files.items()
+                    if path.endswith("receipts.jsonl") for row in data.splitlines() if row.strip()]
+        opened = next(row for row in receipts if row["entry"]["name"] == "scene.open")
+        for row in (opened, line):
+            must(any("stage file" in msg and "could not be read" in msg for msg in row["could_not_look"]),
+                 "%s did not report the stage read failure for %r" % (row["entry"]["name"], reading))
+
+
 def main():
     ticket = [test_open_refuses_unknown_game, test_open_refuses_game_held, test_open_refuses_owner_hold, test_open_refuses_session_open,
               test_open_refuses_mod_not_loaded, test_open_refuses_wrong_build, test_open_refuses_canonical_save, test_open_refuses_fixture_missing,
@@ -1354,7 +1375,8 @@ def main():
             test_review_cleanup_continues_after_station_refusal, test_review_run_transport_fault_has_receipt,
             test_review_receipt_write_failure_releases_open_and_attach, test_review_end_session_recovers_unmarked_session_and_drains,
             t_a_thing_may_be_staged_unowned, t_a_station_leaves_the_roof_areas,
-            t_a_run_receipt_carries_the_marks_it_measured, t_a_mark_nobody_measured_is_left_out]
+            t_a_run_receipt_carries_the_marks_it_measured, t_a_mark_nobody_measured_is_left_out,
+            t_an_absent_stage_record_leaves_no_diagnostic, t_an_unreadable_stage_record_is_reported]
     a = run(ticket)
     print("scene library: %d of %d checks passed" % (a, len(ticket)))
     b = run(more)
