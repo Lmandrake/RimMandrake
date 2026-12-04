@@ -20,26 +20,37 @@
 
 | Trial | Result |
 | --- | --- |
-| Smaller msize | UNMEASURED. Archmagi's sudo requires interactive authentication. |
-| Timed manual compaction | UNMEASURED. Archmagi's sudo requires interactive authentication. `vm.compaction_proactiveness` was already 50 at baseline. |
+| Smaller msize | UNMEASURED. Awaiting an order-4 9p recurrence. |
+| Timed manual compaction | UNMEASURED. Awaiting an order-4 9p recurrence. |
+
+At 6:25:44 AM PST on 2026-12-04, Archmagi had been up since 4:30:50 AM PST.
+The readable kernel journal had zero order-4 allocation reports and zero
+`p9_fcall_init` matches since boot. The D: mount still had `trans=fd,msize=65536`
+and `vm.compaction_proactiveness` was 50. `sudo -n -l` listed the three approved
+helper actions. This was a readiness check. Neither trial ran in this window.
 
 The WSL source appends manual mount options after its default 9p msize. The Archmagi trial still
 needs to check the effective option. The kernel's `compact_memory` control requests compaction of
 all zones and can cause latency as pages move. [WSL DrvFs source](https://github.com/microsoft/WSL/blob/master/src/linux/init/drvfs.cpp),
 [Linux VM controls](https://docs.kernel.org/admin-guide/sysctl/vm.html#compact-memory).
 
-Use normal interactive sudo on Archmagi. Run the trials during a recurrence that can be measured.
+Run the trials on Archmagi during a recurrence. Use `journalctl -k -b` to
+confirm the order-4 allocation report and `p9_fcall_init` in the same stack.
+Record its timestamp and report excerpt before starting the comparison.
 
-1. On a fresh temporary mountpoint, use `sudo mount -t drvfs D: "$probe" -o ro,msize=16384`.
-   Verify `msize=16384` with `findmnt -M "$probe"` before counting reads. Interleave the same
-   requests against the current and trial mounts at the same cadence. Count ENOMEM and all
-   attempts for each mount. Save kernel reports for the same interval and unmount the trial with
-   `sudo umount "$probe"`. The normal drive mounts keep serving.
-2. Time a one-shot `sudo sh -c 'echo 1 > /proc/sys/vm/compact_memory'` on the current mounts.
-   Capture `/proc/buddyinfo` immediately before and after, then repeat the same workload and
-   compare to an equal pre-trial interval. Track order-4 reports with `p9_fcall_init` as well as
-   visible read errors. Check again for recurrence before considering recurring compaction.
+1. Verify that `/mnt/rm9pprobe` is unmounted. Run `sudo -n /usr/local/sbin/rm-9p-trial mount`.
+   Use `findmnt` to verify `msize=16384` and `ro` on that probe and record the live `/mnt/d`
+   options. Alternate identical unbuffered read attempts against both D: mounts in one window.
+   Use the same relative file names, read size and cadence. Count ENOMEM and all attempts per
+   mount. Count the kernel reports once for the shared window. Unmount the probe on exit with
+   `sudo -n /usr/local/sbin/rm-9p-trial umount`. The normal drive mounts keep serving.
+2. On the normal D: mount, sample a baseline window during a recurrence. Capture
+   `/proc/buddyinfo`, then time `sudo -n /usr/local/sbin/rm-9p-trial compact`. Capture
+   `/proc/buddyinfo` again as soon as the command returns. Repeat the same workload for an
+   equal interval. Record the effective msize and `vm.compaction_proactiveness` in both
+   windows. Count the order-4 reports with `p9_fcall_init` and raw ENOMEM in each window.
 
 Use an interval with observed baseline failures for an effectiveness claim. Record both time
 windows, operation counts and allocation failure counts. If both sides see zero failures,
-record that the comparison could not measure a reduction.
+record that the comparison could not measure a reduction. See the [trial boundary](archmagi-boundary.md)
+for the evidence format and runnable check.
