@@ -2887,7 +2887,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
 
         /// <summary>A strip right beside its supply can take a short captive lead straight under that supply's art.
         /// Null for device branches, socket connections, or a line that misses the supply.</summary>
-        private static List<V2> StripNub(CordGraph g, CordEdge e, BuildOptions opt)
+        internal static List<V2> StripNub(CordGraph g, CordEdge e, BuildOptions opt)
         {
             foreach (bool atA in new[] { true, false })
             {
@@ -2911,10 +2911,13 @@ namespace RimMandrake.GimmeSomeSlack.Core
                     if (reached >= 0 && t >= reached + StripNubUnder) break;
                 }
                 if (reached < 0) continue;
-                // still a cord, not a rod: a slight belly on what shows
-                int sgn = CordRng.Of(opt.Seed, "nub", nd.Cell.X, nd.Cell.Z).Sign();
-                for (int i = 0; i < line.Count; i++)
-                    line[i] = line[i] + sp.Side * (sgn * StripNubBelly * reached * Math.Sin(Math.PI * Math.Min(1, i * 0.05 / Math.Max(reached, 0.05))));
+                // At a switch the strip is posed on the stub's axis. Keep that short join straight.
+                if (SwitchBeside(g, e, v, nd, sp.LeadArm) == null)
+                {
+                    int sgn = CordRng.Of(opt.Seed, "nub", nd.Cell.X, nd.Cell.Z).Sign();
+                    for (int i = 0; i < line.Count; i++)
+                        line[i] = line[i] + sp.Side * (sgn * StripNubBelly * reached * Math.Sin(Math.PI * Math.Min(1, i * 0.05 / Math.Max(reached, 0.05))));
+                }
                 if (atA) return line;
                 line.Reverse();
                 return line;

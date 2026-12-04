@@ -112,8 +112,10 @@ def main(argv):
         # the stage holds no PNGs (winbuild.RSYNC_EXCLUDES): LookIconChecks / WallLampLookChecks read the clone's Textures/
         args += ["--textures", winbuild.win(os.path.join(REPO, "src", "RimMandrake", "GimmeSomeSlack", "Textures"))]
         for i, a in enumerate(argv):   # approach B fuzz knobs (GssFuzz.cs): --fuzz-scale F, --fuzz-only NAME, --fuzz-seed N
-            if a.startswith("--fuzz") and i + 1 < len(argv):
+            if a.startswith("--fuzz") and i + 1 < len(argv) and not argv[i + 1].startswith("--"):
                 args += [a, argv[i + 1]]
+            elif a == "--fuzz-only":
+                args.append(a)
         if "--scale-bench" in argv:   # CordScaleBench.cs: --scale-bench [K,K,...] (frame cost and per-frame allocation vs lattices)
             i = argv.index("--scale-bench")
             args += ["--scale-bench"] + [a for a in argv[i + 1:i + 2] if not a.startswith("--")]

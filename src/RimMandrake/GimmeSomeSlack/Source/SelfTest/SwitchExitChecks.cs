@@ -28,7 +28,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
 
         internal sealed class Read
         {
-            public int Scenes, Cords, Slant;
+            public int Scenes, Cords, JoinedStubs, Slant;
             public double WorstDeg;
             public readonly List<double> Degs = new List<double>();
             public readonly List<string> Bad = new List<string>();
@@ -43,6 +43,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             r.Scenes++;
             List<StubArt.Stub> stubs = StubArt.Of(w, ps, opt).Where(s => s.Kind == "switch" && s.T.X >= x0 && s.T.X <= x1 && s.T.Z >= z0 && s.T.Z <= z1).ToList();
             if (stubs.Count == 0) return;
+            var joined = new HashSet<StubArt.Stub>();
             foreach (LaidPiece p in ps)
                 foreach (CordStrand s in p.Strands)
                 {
@@ -53,6 +54,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                         StubArt.Stub st = StubJoins.StubFor(stubs, s.Pts, atStart, out V2 q, out V2 h);
                         if (st == null) continue;
                         double deg = Math.Acos(Math.Max(-1, Math.Min(1, h.X * st.U.X + h.Z * st.U.Z))) * 180 / Math.PI;
+                        if (joined.Add(st)) r.JoinedStubs++;
                         r.Cords++; r.Degs.Add(deg);
                         r.WorstDeg = Math.Max(r.WorstDeg, deg);
                         if (deg > MaxDeg)
@@ -76,11 +78,15 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             using (JsonDocument doc = JsonDocument.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(AppContext.BaseDirectory, "owner_look_20261116.json"))))
             {
                 CordWorld w = LabWorld.Read(doc.RootElement, out BuildOptions opt, out HashSet<Cell> live);
-                List<LaidPiece> ps = new CordBuilder().Build(w, opt, c => live.Contains(c));
+                var builder = new CordBuilder();
+                List<LaidPiece> ps = builder.Build(w, opt, c => live.Contains(c));
+                CheckSwitchNubs(builder.Graph, opt);
                 foreach (var st in Stations)
                 {
                     var r = new Read();
                     Take(r, w, ps, opt, st.name, st.x0, st.z0, st.x1, st.z1);
+                    Program.Check(r.JoinedStubs == 2,
+                        $"switch exit: {st.name}: found cord joins at {r.JoinedStubs} of 2 expected switch stubs");
                     each?.Invoke(st.name, r);
                     Merge(all, r);
                 }
@@ -105,6 +111,25 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             each?.Invoke("region round station 3 (" + worlds + " worlds)", region);
             Merge(all, region);
             return all;
+        }
+
+        private static void CheckSwitchNubs(CordGraph graph, BuildOptions opt)
+        {
+            int read = 0, bent = 0;
+            foreach (CordEdge edge in graph.CordEdges())
+            {
+                MachineInfo sw = graph.Nodes[edge.A].Machine ?? graph.Nodes[edge.B].Machine;
+                if (sw == null || !sw.SidePorts) continue;
+                var points = CordBuilder.StripNub(graph, edge, opt);
+                if (points == null) continue;
+                V2 chord = (points[points.Count - 1] - points[0]).Norm();
+                read++;
+                if (points.Zip(points.Skip(1), (a, b) => (b - a).Norm())
+                    .Any(dir => dir.X * chord.X + dir.Z * chord.Z < Math.Cos(MaxDeg * Math.PI / 180)))
+                    bent++;
+            }
+            Program.Check(read > 0 && bent == 0,
+                $"switch exit: short captive leads approach on their switch axis ({bent} bent of {read})");
         }
 
         private static void Merge(Read into, Read r)
