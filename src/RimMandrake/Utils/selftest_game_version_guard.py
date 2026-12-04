@@ -2,9 +2,12 @@
 """selftest_game_version_guard.py - the RimWorld version guard (design/specs/2026-12-03-game-version-guard/boundary.md).
 
 One section per promise of the page, named as the promise. Fake installs and fake games (fake_two_games.py); no game,
-no Steam. The MSBuild probe evaluates the real props with fake installs when dotnet is available.
+no Steam. The MSBuild probe evaluates the real props with fake installs; with no MSBuild that runs it says
+COULD NOT LOOK.
 """
+import contextlib
 import glob
+import io
 import json
 import os
 import re
@@ -20,6 +23,7 @@ import fake_two_games as F  # noqa: E402
 import game_instance as G  # noqa: E402
 
 FAILS = []
+UNREAD = []   # checks that could not take their reading: printed and counted, never a FAIL and never a silent pass
 OLD, NEW = "1.6.4871 rev590\n", "1.7.5028 rev893\n"
 
 
@@ -251,6 +255,16 @@ def msbuild_dotnet(candidates=None):
     return None
 
 
+def could_not_look(what, why):
+    line = "COULD NOT LOOK %s: %s" % (what, " ".join(why.split()))
+    print(line)
+    UNREAD.append(line)
+
+
+class ProbeUnread(Exception):
+    """The MSBuild probe's own apparatus failed: no reading of the props."""
+
+
 def t_the_build_reads_managed_assemblies_of_the_expected_version(tmp):
     text = open(os.path.join(F.REPO, "src", "Directory.Build.props"), encoding="utf-8").read()
     groups = re.findall(r"<PropertyGroup Condition=\"([^\"]*)\">\s*<RimWorldManaged>", text)
@@ -263,13 +277,24 @@ def t_the_build_reads_managed_assemblies_of_the_expected_version(tmp):
 
     dotnet = msbuild_dotnet()
     if not dotnet:
-        print("COULD NOT LOOK real MSBuild probe: no dotnet with an SDK")
+        could_not_look("real MSBuild probe", "no dotnet with an SDK")
         return
+    try:
+        _msbuild_probe(dotnet, tmp)
+    except ProbeUnread as e:
+        could_not_look("real MSBuild probe", str(e))
+
+
+def _msbuild_probe(dotnet, tmp):
+    """Evaluate the real props with fake installs. Raises ProbeUnread when MSBuild itself gives no reading."""
     use_wslpath = dotnet.endswith(".exe")
 
     def build_path(path):
         if use_wslpath:
-            return subprocess.check_output(["wslpath", "-w", path], text=True).strip()
+            try:
+                return subprocess.check_output(["wslpath", "-w", path], text=True).strip()
+            except (OSError, subprocess.CalledProcessError) as e:
+                raise ProbeUnread("wslpath: %s: %s" % (type(e).__name__, e)) from e
         return path
 
     probe = tempfile.mkdtemp(dir=tmp)
@@ -287,14 +312,28 @@ def t_the_build_reads_managed_assemblies_of_the_expected_version(tmp):
         _write(os.path.join(installs[key], "Version.txt"), version)
         _write(os.path.join(managed(key), "Assembly-CSharp.dll"), "")
 
+    def msbuild(target_project, *properties):
+        try:
+            return subprocess.run(
+                [dotnet, "msbuild", build_path(target_project), "-nologo", "-t:Probe", *properties],
+                capture_output=True, text=True, timeout=60,
+                # the per-user Linux SDK stops at once where no libicu is installed; the probe formats no culture
+                env={**os.environ, "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"},
+            )
+        except (OSError, subprocess.TimeoutExpired) as e:
+            raise ProbeUnread("%s: %s: %s" % (dotnet, type(e).__name__, e)) from e
+
+    # a project that imports nothing of ours: when it does not run, MSBuild is at fault, not the props
+    control = os.path.join(probe, "control.proj")
+    _write(control, '<Project><Target Name="Probe"><Message Importance="high" Text="CONTROL" /></Target></Project>')
+    r = msbuild(control)
+    if r.returncode or "CONTROL" not in r.stdout:
+        raise ProbeUnread("%s: msbuild did not run a trivial project (rc=%s): %s"
+                          % (dotnet, r.returncode, (r.stdout + r.stderr).strip()[:600]))
+
     def run(*properties):
-        return subprocess.run(
-            [dotnet, "msbuild", build_path(project), "-nologo", "-t:Probe",
-             *("-p:_RwInst%s=%s" % (key, build_path(path)) for key, path in installs.items()), *properties],
-            capture_output=True, text=True, timeout=60,
-            # the per-user Linux SDK stops at once where no libicu is installed; the probe formats no culture
-            env={**os.environ, "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"},
-        )
+        return msbuild(project, *("-p:_RwInst%s=%s" % (key, build_path(path)) for key, path in installs.items()),
+                       *properties)
 
     def selects(key, label):
         result = run()
@@ -388,6 +427,14 @@ def t_a_game_may_be_kept_on_another_version(w):
         r = w.run([sys.executable, os.path.join(HERE, "game_version.py"), "refuse", "a"])
         check(r.returncode == 3 and "1.7" in r.stderr and "game_versions.json" in r.stderr,
               "ArchBig kept on 1.7 but reading 1.6 refuses, naming its line (rc %s: %s)" % (r.returncode, r.stderr.strip()[-200:]))
+        r = w.gi("launch", "a")      # the launch itself reads the game's own line, not only `game_version.py refuse`
+        check(r.returncode == G.EX_REFUSED and "game_versions.json" in r.stderr and w.gi("pid", "a").stdout.strip() == "",
+              "launch a of ArchBig kept on 1.7 but reading 1.6 starts nothing (rc %s: %s)" % (r.returncode, r.stderr.strip()[-200:]))
+        _write(os.path.join(w.game_dir, "Version.txt"), NEW)
+        r = w.gi("launch", "a")
+        check(r.returncode == 0, "launch a of ArchBig kept on 1.7 reading 1.7 goes on (rc %s: %s %s)" % (
+            r.returncode, r.stdout.strip()[-200:], r.stderr.strip()[-200:]))
+        w.clear()
         _write(os.path.join(w.game_dir, "Version.txt"), NEW)
         r = w.gi("install", "b", "--refresh")
         check(r.returncode == G.EX_REFUSED and "ArchSmall expects 1.6" in r.stderr,
@@ -498,6 +545,53 @@ def t_the_msbuild_probe_takes_a_dotnet_with_an_sdk(tmp):
     check(msbuild_dotnet([None, absent, runtime, broken]) is None, "no dotnet with an SDK is could-not-look, never a red")
 
 
+def t_an_msbuild_probe_that_cannot_take_its_reading_is_not_a_fail(tmp):
+    """The probe's own apparatus can fail with the props untouched: msbuild does not load, or the call meets its
+    deadline. That is COULD NOT LOOK with the reason, never a FAIL. A wrong answer from an msbuild that runs stays a
+    FAIL."""
+    fakes = {
+        "unloadable": "echo 'The command could not be loaded, possibly because:'; exit 1",
+        "wrong": 'case "$2" in *control.proj) echo CONTROL; exit 0;; esac; echo no; exit 1',
+    }
+    for name, msbuild in fakes.items():
+        path = os.path.join(tmp, "probe_fakes", name)
+        _write(path, "#!/bin/sh\n%s\n" % msbuild)
+        os.chmod(path, 0o755)
+
+    def read(dotnet, run=subprocess.run):
+        keep = (globals()["msbuild_dotnet"], subprocess.run, FAILS[:], UNREAD[:])
+        out = io.StringIO()
+        globals()["msbuild_dotnet"], subprocess.run = (lambda: os.path.join(tmp, "probe_fakes", dotnet)), run
+        try:
+            with contextlib.redirect_stdout(out):
+                try:
+                    t_the_build_reads_managed_assemblies_of_the_expected_version(tmp)
+                except Exception as e:  # noqa: BLE001 - main() counts a crash as a FAIL; so does this reading
+                    check(False, "raised %s" % type(e).__name__)
+            return FAILS[len(keep[2]):], out.getvalue()
+        finally:
+            globals()["msbuild_dotnet"], subprocess.run = keep[0], keep[1]
+            FAILS[:], UNREAD[:] = keep[2], keep[3]
+
+    fails, out = read("unloadable")
+    check(not fails and "COULD NOT LOOK real MSBuild probe:" in out and "could not be loaded" in out,
+          "an msbuild that does not load is could-not-look with its reason (%d fails)" % len(fails))
+
+    real = subprocess.run
+
+    def hung(args, **kw):
+        if args[2].endswith("probe.proj"):
+            raise subprocess.TimeoutExpired(args, kw.get("timeout"))
+        return real(args, **kw)
+
+    fails, out = read("wrong", hung)
+    check(not fails and "COULD NOT LOOK real MSBuild probe:" in out and "TimeoutExpired" in out,
+          "an msbuild call that meets its deadline is could-not-look (%d fails)" % len(fails))
+    fails, out = read("wrong")
+    check(len(fails) == 3 and "COULD NOT LOOK" not in out,
+          "a wrong answer from an msbuild that runs stays a FAIL (%d fails)" % len(fails))
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="gv_guard_")
     os.environ.update(RM_GAME_VERSIONS_FILE=os.path.join(tmp, "game_versions.json"),
@@ -511,7 +605,8 @@ def main():
                    t_the_reading_counts_each_game_off_the_expected_version, t_the_standing_reading_rings_one_fixed_alarm,
                    t_the_build_reads_managed_assemblies_of_the_expected_version,
                    t_a_build_without_a_c_workshop_finds_the_workshop_mods_of_the_expected_version,
-                   t_the_msbuild_probe_takes_a_dotnet_with_an_sdk):
+                   t_the_msbuild_probe_takes_a_dotnet_with_an_sdk,
+                   t_an_msbuild_probe_that_cannot_take_its_reading_is_not_a_fail):
             print("-- " + fn.__name__)
             try:
                 fn(tmp)
@@ -539,7 +634,8 @@ def main():
             w.close()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    print("%s selftest_game_version_guard: %d failed" % ("FAIL" if FAILS else "PASS", len(FAILS)))
+    print("%s selftest_game_version_guard: %d failed, %d could not look"
+          % ("FAIL" if FAILS else "PASS", len(FAILS), len(UNREAD)))
     return 1 if FAILS else 0
 
 

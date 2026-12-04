@@ -103,6 +103,14 @@ testing only."* So the reading rings one fixed alarm item and starts nothing els
   game's own copy (`$(_RwInstB)\Mods`), which holds the Workshop mods by id. A machine that holds the C: Workshop
   folder, a csproj that sets `WorkshopRoot` before the props, and a `/p:WorkshopRoot=` keep their own folder.
 
+- **the-msbuild-probe-takes-a-dotnet-with-an-sdk.** The test of the promise above takes the first `dotnet` that lists
+  an SDK (PATH, then `~/.dotnet`, then the Windows ones): a runtime-only `dotnet` gives no reading of the props.
+- **an-msbuild-probe-that-cannot-take-its-reading-is-not-a-fail.** With no `dotnet` with an SDK, with an MSBuild that
+  cannot run a trivial project, or with an MSBuild call that meets its 60 s deadline, the probe prints
+  `COULD NOT LOOK` with the reason, records no FAIL, and the test's last line counts it. An MSBuild that runs and
+  answers wrongly is a FAIL. Evidence: on 2026-12-03 the tip verifier's unit reached a runtime-only `dotnet` and read
+  three FAILs on a sound main.
+
 ## LIMITS
 
 - The ssh reading of a host has the hang guard of the load reading (`LOAD_SSH_MAX_S`, 30 s): a hung host holds the beat.
