@@ -3489,6 +3489,15 @@ def _launch_on_host(args, brief, env, runner, reader):
                 return run_host.FAILED_LAUNCH[host_status]
             unit, account = recovered.value["unit"], recovered.value.get("account")
             out += "\nRecovered host receipt for " + attempt
+        elif recovered.kind == "empty" and r.returncode == run_host.FAILED_LAUNCH["launch_failed"]:
+            # the host's launcher exited 1 before it wrote a record (its pool refused the clone) and its records hold no
+            # such attempt: nothing runs there and nothing will. The marker ends now, or it held the item `launching`
+            # (7:16 AM PST 2026-12-04, RIMMANDRAKE_RESTORE_STEVEDESKTOP_CLONE_ROOM_POOL_REFUSES_NEW_RUNS). A lost ssh
+            # reply (255) is not this: its host may still be writing the record.
+            write_record(dict(marker, status="launch_failed", pending_receipt=True,
+                              why="the host's launcher exited 1 and recorded no run for attempt %s: %s" % (attempt, out)))
+            print("LAUNCH_FAILED on %s: %s" % (args.host, out))
+            return run_host.FAILED_LAUNCH["launch_failed"]
     if unit:
         rec = run_host.record(args.host, args.item, unit, args.model, args.budget_usd, seat=args.seat.upper(),
                               next_act_owner=args.next_act_owner, env=env, account=account, attempt=attempt)

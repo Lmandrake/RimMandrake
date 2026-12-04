@@ -411,3 +411,19 @@ Fixed: 0df1f0d9327
 - **Cost:** Six live passes of Ignition, each with SUCCESS scenarios, counted for no bar; the Stage 6 exit reads ZERO for every check.
 - **Act then:** Fixed 2026-12-04: `scene.py` writes on each `s.run` receipt the marks that it measured (9ab96d20ec5); the exit reads the scene that a check's command runs, and a settings check counts a run under the overlay that its spec names in `claim_overlay` (aed08857695); Ignition's dn_turn_north saves no early look again. Keep changing raw calls out of acceptance scenes, or run them last in a fresh game process; read `scene_verdicts.py show` before trusting a pass.
 - **Tools:** `src/RimMandrake/Utils/scene.py` (s.run receipt, raw), `src/RimMandrake/rimflow/scene_judge.py` (ledger_append), `src/RimMandrake/rimflow/scene_verdicts.py` (bar_refusal, exit_veto), `src/RimMandrake/Ignition/scenes/dense.py`.
+
+### A move of a working folder to another disk leaves the old copy, and the room reading still reads the old folder
+
+- **Form:** A setting moves a tool's working folder to another disk, nothing removes the old folder, and a reader that hard-codes the old path counts the stale copy and owes the moved one on the wrong disk.
+- **Seen:** 2026-12-04, 8:05 AM PST, SteveDesktop. `testcentre_env.sh` moved the kept check trees to `~/rm-trees` on 2026-12-03. A 5.4 GB tree stayed in `~/rm/treecheck-kept` on the 79 GB run disk, its HEAD unreadable. `rm_pool_room.py` read the old folder and owed a 5.8 GB tree there. Its unit ran a copy in `~/.local/bin` that lagged the repo. MEASURED with `du`, `df` and `pool_room.json`.
+- **Cost:** The pool refused new clones (17 GB free less a 6.19 GB clone, under the 12 GB floor). The room reading said SHORT for a false reason. A hand launch failed at 7:16 AM PST.
+- **Act then:** The stale tree was removed (17 to 23.9 GB free). `rm_pool_room.py` reads `RM_TREECHECK_KEPT_ROOT`, and its unit runs the runner's copy (`RIMMANDRAKE_RESTORE_STEVEDESKTOP_CLONE_ROOM_POOL_REFUSES_NEW_RUNS`, test `the-kept-trees-are-read-where-publish-keeps-them`).
+- **Tools:** `infrastructure/stevedesktop/testcentre_env.sh`, `publish.py kept_root`, `infrastructure/stevedesktop/rm_ssd/rm_pool_room.py`, `rm-pool-room.service`.
+
+### A launch that fails before the host writes a record keeps this machine's attempt `launching`
+
+- **Form:** A two-machine launch writes a pending marker on this machine. The far side fails before it writes its own record, and the near side reads that as "could not look", not as a failure. So the marker holds the item.
+- **Seen:** 2026-12-04, 7:16 AM PST, Archmagi to SteveDesktop. The host's pool refused the clone (exit 1, "clone failed: POOL REFUSED: disk floor"). The attempt lookup read empty, `_launch_on_host` printed "COULD NOT LOOK: awaiting host launch receipt", and `rm-attempt-5b025fabd1cf…` stayed `launching`. MEASURED from the record in the dispatcher's `detached/` folder.
+- **Cost:** The next launch on the item was refused until the Conductor killed the attempt by hand.
+- **Act then:** `_launch_on_host` now writes `launch_failed` with the host's line when the host exits 1 and its lookup reads empty (`RIMMANDRAKE_RESTORE_STEVEDESKTOP_CLONE_ROOM_POOL_REFUSES_NEW_RUNS`, test `t_a_failed_host_clone_ends_launch_failed`).
+- **Tools:** `src/RimMandrake/rimflow/detached_helper.py` (`_launch_on_host`), `src/RimMandrake/rimflow/run_host.py` (`lookup_attempt`, `remote_status`).

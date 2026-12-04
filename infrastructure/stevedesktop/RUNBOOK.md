@@ -540,12 +540,13 @@ RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds 
   every object a borrower may need). A helper's pool clone is slim, about 1.5 GB, with no media
   files, unless it is a mod run (`detached_helper.clone_full`). `testcentre_env.sh` sets `RM_POOL_FLOOR_GB=12` for the
   pool, because the global floor (210 GB) is larger than this whole disk; its danger is written beside it.
-- **Room check:** `rm-pool-room.timer` (systemd --user, hourly) runs `~/.local/bin/rm_pool_room.py`. It writes
+- **Room check:** `rm-pool-room.timer` (systemd --user, hourly) runs the runner's
+  `~/rm/runner/infrastructure/stevedesktop/rm_ssd/rm_pool_room.py`. It writes
   `~/.local/state/rm-ssd/pool_room.json` (ROOM, SHORT or COULD_NOT_LOOK: free space, floor, each clone's size, how many
   more clones the pool admits) every run, and `pool_room_ok.json` only on ROOM: 10 runs fit. It sizes a new clone by
   the smallest slim clone there, else by a slim checkout of `store.git`'s HEAD; a parked full warm spare never sizes it.
-  The installed copy does not follow `git pull`: after a change, `install -m 0755
-  ~/rm/runner/infrastructure/stevedesktop/rm_ssd/rm_pool_room.py ~/.local/bin/rm_pool_room.py`.
+  It reads the kept check trees where `RM_TREECHECK_KEPT_ROOT` puts them (`~/rm-trees`, on the 1 TB disk), so they take
+  none of the pool's disk. After a change to the unit file, rerun `rm_ssd/install.sh`.
 - **Scratch expiry:** `rm-scratch-reap.timer` runs hourly with up to five minutes of jitter. The WSL bootstrap
   installs it from the runner checkout. To reinstall with the user manager running, use
   `python3 ~/rm/runner/src/RimMandrake/Utils/ops_clocks.py install rm-scratch-reap --apply --enable`.

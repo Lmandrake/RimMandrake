@@ -22,7 +22,8 @@ promise on that file breaks as soon as the disk cannot hold the target number of
 - **a-clone-that-grows-after-the-reading.** The reading is one moment. A run that writes 7 GB of saves after it is not
   seen until the next hour.
 - **a-kept-tree-of-another-name.** Only the slot trees (`rm-treecheck-kept-<n>`, `RM_TREECHECK_SLOTS` of them) are
-  counted as owed. A text tree or another tree in `~/rm/treecheck-kept` is measured as used space only.
+  counted as owed. A text tree or another tree in the kept trees' folder is measured as used space only. A stale tree
+  left in a folder the trees moved out of is not read at all: it takes free space and nothing names it.
 
 ## PROMISES (each one is owed a test of the same name)
 
@@ -42,6 +43,10 @@ promise on that file breaks as soon as the disk cannot hold the target number of
   new clone was sized at 5.53 GB where a slim one is about 1.5 GB, and the pool read SHORT.
 - **an-empty-pool-counts-by-the-stores-slim-checkout.** An empty pool is ROOM or SHORT by the store's slim checkout,
   never COULD_NOT_LOOK; room for 9.5 clones counts 9.
+- **the-kept-trees-are-read-where-publish-keeps-them.** The kept trees' folder is `RM_TREECHECK_KEPT_ROOT` (as
+  `publish.py kept_root` reads it), else `<disk>/treecheck-kept`; the reading names it in `kept_root`. Measured
+  2026-12-04 on SteveDesktop: the trees moved to `~/rm-trees` on 2026-12-03, the reading still read
+  `~/rm/treecheck-kept`, counted a stale 5.8 GB tree there and owed one more on the pool's disk.
 - **owed-check-trees-are-reserved-at-a-full-checkout.** With no kept tree to size them by, each owed check tree is a
   full checkout of the store's HEAD.
 - **no-size-to-count-by-is-could-not-look.** No slim clone and no readable store, or no pool folder: COULD_NOT_LOOK,

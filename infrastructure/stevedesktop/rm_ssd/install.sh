@@ -12,7 +12,8 @@ sudo systemctl enable rm-ssd-mount.service
 install -D -m 0755 "$H/rm_ssd_check.py" "$HOME/.local/bin/rm_ssd_check.py"
 install -D -m 0644 "$H/rm-ssd-check.service" "$HOME/.config/systemd/user/rm-ssd-check.service"
 install -D -m 0644 "$H/rm-ssd-check.timer" "$HOME/.config/systemd/user/rm-ssd-check.timer"
-install -D -m 0755 "$H/rm_pool_room.py" "$HOME/.local/bin/rm_pool_room.py"
+# rm-pool-room.service runs the runner's own rm_pool_room.py; a copy in ~/.local/bin lagged the repo, so it is removed
+rm -f "$HOME/.local/bin/rm_pool_room.py"
 install -D -m 0644 "$H/rm-pool-room.service" "$HOME/.config/systemd/user/rm-pool-room.service"
 install -D -m 0644 "$H/rm-pool-room.timer" "$HOME/.config/systemd/user/rm-pool-room.timer"
 systemctl --user daemon-reload

@@ -24,7 +24,7 @@ def check(ok, what):
         FAILS.append(what)
 
 
-def run(base, floor, clones=None, slot_rules=None, slots=2):
+def run(base, floor, clones=None, slot_rules=None, slots=2, kept_root=None):
     # the machine's own settings never reach the fake pool: SteveDesktop's testcentre_env.sh sets RM_TREECHECK_SLOTS=1
     # (one check tree since 2026-11-30), and with it inherited 4 checks written for 2 slots read red there
     env = dict(os.environ, RM_TREECHECK_SLOTS=str(slots), RM_POOL_ROOM_DISK=base, RM_POOL_ROOM_CLONES=clones or os.path.join(base, "clones"),
@@ -32,6 +32,10 @@ def run(base, floor, clones=None, slot_rules=None, slots=2):
                RM_POOL_ROOM_STORE=os.path.join(base, "store.git"),
                RM_POOL_ROOM_SLOT_RULES=slot_rules or os.path.join(base, "no-slot-rules.json"))
     env.pop("RM_POOL_FLOOR_GB", None)
+    env.pop("RM_TREECHECK_KEPT_ROOT", None)
+    if kept_root is not None:       # the machine's own setting, as testcentre_env.sh exports it: no test override
+        env.pop("RM_POOL_ROOM_KEPT")
+        env["RM_TREECHECK_KEPT_ROOT"] = kept_root
     if floor is not None:
         env["RM_POOL_FLOOR_GB"] = str(floor)
     r = subprocess.run([sys.executable, SCRIPT], env=env, capture_output=True, text=True, timeout=600)
@@ -255,6 +259,32 @@ def t_owed_check_trees_are_reserved_at_a_full_checkout():
           "no kept tree and an empty pool: the 2 owed check trees reserved at a full checkout each (%s)" % rec.get("why"))
 
 
+def t_the_kept_trees_are_read_where_publish_keeps_them():
+    """RM_TREECHECK_KEPT_ROOT names the kept trees' folder: its trees are read, and a stale tree left in the old folder
+    (<disk>/treecheck-kept) is neither a kept tree nor a reason to owe one."""
+    base, free = S["base"], S["free"]
+    trees, old = os.path.join(base, "trees"), os.path.join(base, "treecheck-kept")
+    try:
+        for n in ("rm-treecheck-kept-0", "rm-treecheck-kept-1"):
+            os.makedirs(os.path.join(trees, n))
+            with open(os.path.join(trees, n, "blob"), "wb") as f:
+                f.write(os.urandom(10**6))
+        os.makedirs(os.path.join(old, "rm-treecheck-kept-0"))
+        with open(os.path.join(old, "rm-treecheck-kept-0", "blob"), "wb") as f:
+            f.write(os.urandom(30 * 10**6))
+        rc, rec, okf = run(base, round(free - 1.0, 3), slots=2, kept_root=trees)
+        check(sorted(rec.get("kept_trees", {})) == ["rm-treecheck-kept-0", "rm-treecheck-kept-1"]
+              and max(rec.get("kept_trees", {"x": 1}).values()) < 0.005 and rec.get("kept_trees_owed_gb") == 0
+              and rec.get("kept_root") == trees,
+              "RM_TREECHECK_KEPT_ROOT: its two trees are read, the stale 30 MB tree in the old folder is not, none owed "
+              "(kept_trees %s, owed %s, root %s)" % (rec.get("kept_trees"), rec.get("kept_trees_owed_gb"), rec.get("kept_root")))
+        if os.path.exists(okf):
+            os.remove(okf)
+    finally:
+        shutil.rmtree(trees, True)
+        shutil.rmtree(old, True)
+
+
 def t_no_size_to_count_by_is_could_not_look():
     """No store and no slim clone, or no pool folder: COULD NOT LOOK."""
     base, shm, home_cache, free = S["base"], S["shm"], S["home_cache"], S["free"]
@@ -281,7 +311,8 @@ def main():
         for t in (t_the_media_a_slim_clone_leaves_out_are_scratch_clones, setup_pool, t_the_floor_is_the_pools_floor,
                   t_the_room_is_read_on_the_pools_disk, t_a_new_clone_counts_at_a_slim_clones_size,
                   t_a_full_clone_never_sizes_a_new_clone, t_an_empty_pool_counts_by_the_stores_slim_checkout,
-                  t_owed_check_trees_are_reserved_at_a_full_checkout, t_no_size_to_count_by_is_could_not_look):
+                  t_owed_check_trees_are_reserved_at_a_full_checkout, t_the_kept_trees_are_read_where_publish_keeps_them,
+                  t_no_size_to_count_by_is_could_not_look):
             try:
                 t()
             except Exception as e:      # a crash of one step is a red of that promise, named (the later steps build on it)

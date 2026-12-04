@@ -34,7 +34,12 @@ import time
 
 DISK = os.environ.get("RM_POOL_ROOM_DISK", "/home/mandrake/rm")
 CLONES = os.environ.get("RM_POOL_ROOM_CLONES", os.path.join(DISK, "runs", "clones"))
-KEPT = os.environ.get("RM_POOL_ROOM_KEPT", os.path.join(DISK, "treecheck-kept"))
+# publish.py kept_root(): RM_TREECHECK_KEPT_ROOT (testcentre_env.sh), else <disk>/treecheck-kept. Read from the setting, not
+# the old folder: after the trees moved to ~/rm-trees (2026-12-03) this read the stale tree left in ~/rm/treecheck-kept and
+# owed a 5.8 GB tree on the pool's disk that lives on the other one
+# (RIMMANDRAKE_RESTORE_STEVEDESKTOP_CLONE_ROOM_POOL_REFUSES_NEW_RUNS).
+KEPT = (os.environ.get("RM_POOL_ROOM_KEPT") or os.environ.get("RM_TREECHECK_KEPT_ROOT")
+        or os.path.join(DISK, "treecheck-kept"))
 STORE = os.environ.get("RM_POOL_ROOM_STORE", os.path.join(DISK, "store.git"))
 STATE = os.environ.get("RM_POOL_ROOM_STATE", os.path.expanduser("~/.local/state/rm-ssd"))
 _DEFAULT_SLOT_RULES = os.path.join(DISK, "runner", "src", "RimMandrake", "Utils", "slot_rules.json")
@@ -144,6 +149,7 @@ def measure():
     except OSError as e:
         return dict(rec, verdict="COULD_NOT_LOOK", why="statvfs %s: %s" % (CLONES, e))
     rec["pool_disk"] = CLONES
+    rec["kept_root"] = KEPT
     rec["free_gb"] = round(st.f_bavail * st.f_frsize / 1e9, 2)
     rec["size_gb"] = round(st.f_blocks * st.f_frsize / 1e9, 2)
     try:

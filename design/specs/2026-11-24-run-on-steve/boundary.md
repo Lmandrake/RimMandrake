@@ -105,6 +105,11 @@ Tests: `src/RimMandrake/rimflow/selftest_run_host.py` (one test per promise, by 
 - **a refused remote launch leaves the item free.** A refusal from the host or its recovered receipt removes the pending
   record and returns the host's reason. A local launch on the same item can proceed. Test:
   `t_a_refused_remote_launch_leaves_the_item_free`.
+- **a failed host clone ends launch_failed.** When the host's launcher exits 1 and its records hold no run for the
+  attempt (its pool refused the clone before any record), this machine's attempt record reads `launch_failed` at once,
+  with the host's line in `why`, and holds the item no longer, inside the launch grace too. A lost ssh reply (exit 255)
+  or an unreadable lookup keeps the attempt pending. Measured 7:16 AM PST 2026-12-04: the record stayed `launching` and
+  refused the next launch on the item until the Conductor killed it. Test: `t_a_failed_host_clone_ends_launch_failed`.
 - **status reconciles an old attempt with no host receipt.** A pending attempt with a readable, empty host lookup
   becomes `launch_failed` after the launch grace period. The record stays terminal if the host later goes down. A
   young attempt or an unreadable lookup still holds the item. Status reports what was read on the host. Test:

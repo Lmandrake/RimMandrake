@@ -727,6 +727,43 @@ def t_status_reconciles_an_old_attempt_with_no_host_receipt():
 
 
 
+def t_a_failed_host_clone_ends_launch_failed():
+    """The host's launcher exits 1 before it writes any record (its pool refused the clone), and its attempt lookup reads
+    empty: this machine's attempt record reads launch_failed at once, with the host's line, and holds the item no longer,
+    inside the launch grace too. Seen 7:16 AM PST 2026-12-04: the record stayed `launching` and refused the next launch
+    on the item until the Conductor killed it (RIMMANDRAKE_RESTORE_STEVEDESKTOP_CLONE_ROOM_POOL_REFUSES_NEW_RUNS)."""
+    import argparse
+    import contextlib
+    import io
+    import tempfile
+    import detached_helper as DH
+
+    item = "TEST_HOST_CLONE_FAILED"
+    args = argparse.Namespace(host="SteveDesktop", item=item, model="sonnet", seat="BENCH",
+                              budget_usd=0, next_act_owner=None, effort=None)
+    why = ("clone failed: POOL REFUSED: disk floor: 14.86 GB free on the filesystem for /home/mandrake/rm/runs/clones, "
+           "less the largest clone (6.11 GB), is under the 12 GB floor")
+    host = Fake([(r"detached_helper.py launch", (1, why)), (r"all_records", "null")])
+    with tempfile.TemporaryDirectory() as root, patch.dict(os.environ, {
+            "RM_DISPATCHER_STATE": os.path.join(root, "state"), "RM_DETACHED_POOL": os.path.join(root, "pool")}):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = DH.launch_on_host(args, "fixture brief", {"RM_ATTEMPT_ID": "clonefail"}, host, lambda *a: GOOD)
+        rec = DH.read_record("rm-attempt-clonefail") or {}
+        assert rc == 1 and "LAUNCH_FAILED" in out.getvalue() and why in out.getvalue(), (rc, out.getvalue())
+        assert rec.get("status") == "launch_failed" and why in (rec.get("why") or ""), rec
+        assert not DH.item_holders(item, runner=host), "a launch whose host clone failed still holds the item"
+        shown = DH.status(show_all=True, runner=host)
+        assert "launching" not in shown and "launch_failed" in shown, shown
+
+        # a host that cannot be read after the failed launch says nothing of the attempt: COULD NOT LOOK, pending kept
+        blind = Fake([(r"detached_helper.py launch", (1, why)), (r"all_records", (255, ""))])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = DH.launch_on_host(args, "fixture brief", {"RM_ATTEMPT_ID": "blindfail"}, blind, lambda *a: GOOD)
+        assert rc == 5 and (DH.read_record("rm-attempt-blindfail") or {}).get("pending_receipt"), (rc, out.getvalue())
+
+
 def main():
     tests = (t_refused_by_name, t_could_not_look_named, t_no_spend_stated, t_wsl_door, t_login_path, t_every_fact_reads,
              t_launchers_bind_the_picked_account_and_stamp_the_run, t_a_lost_ssh_reply_is_reconciled_by_attempt, t_account_from_the_machine, t_launch_argv, t_record_names_host_unit_item, t_live_until_the_host_says_ended,
@@ -736,7 +773,7 @@ def main():
              t_both_remote_launchers_share_the_sync, t_host_ends_reach_the_conductor_log,
              t_host_end_wakes_the_conductor_here_once, t_one_item_one_live_run_across_machines,
              t_a_scope_stop_reaches_each_host_run, t_a_refused_remote_launch_leaves_the_item_free,
-             t_status_reconciles_an_old_attempt_with_no_host_receipt)
+             t_status_reconciles_an_old_attempt_with_no_host_receipt, t_a_failed_host_clone_ends_launch_failed)
     bad = 0
     for f in tests:
         try:
