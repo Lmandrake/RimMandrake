@@ -1068,6 +1068,235 @@ def t_the_checks_read_the_machine_line(tmp):
     finally:
         os.environ["RM_PUBLISH_LOAD_GATE"] = saved if saved is not None else "0"
 
+# ---- the machine's count and work already on main (RIMMANDRAKE_END_PUBLISH_WAIT_WHEN_WORK_ALREADY_ON_MAIN) -----------
+
+MACHINE_FILE_PARTS = ("runner", "infrastructure", "stevedesktop", "testcentre_env.sh")
+
+
+# budget: danger=a fixture that never reaches its state holds the test with no end; evidence=the fixtures of this
+# budget: file reach theirs in under 5 s (a publish queues after its fetch and replay, 1 to 3 s here); longest=5s
+def _wait_for(ready, what, budget_s=50.0):
+    deadline = time.monotonic() + budget_s
+    while not ready():
+        if time.monotonic() >= deadline:
+            raise AssertionError("fixture did not " + what)
+        time.sleep(0.05)
+
+
+def t_a_waiter_reads_the_machine_count_at_each_report(tmp):
+    """The machine's settings file and the waiter's environment say 1, and slot.0 is held. The file goes to 2 (the
+    owner's setting of 2026-12-03 8:25 PM PST on SteveDesktop): the waiter takes slot.1 at its next wait report, while
+    slot.0 is still held. A commented line in the file is not read."""
+    rm_root = os.path.join(tmp, "rm")
+    root, log = os.path.join(rm_root, P.TREECHECK_GATE), os.path.join(tmp, "count.log")
+    settings = os.path.join(rm_root, *MACHINE_FILE_PARTS)
+    os.makedirs(os.path.dirname(settings))
+
+    def set_n(n, tail=""):
+        with open(settings, "w") as f:
+            f.write("export OTHER=1\nexport RM_TREECHECK_SLOTS=%d\n%s" % (n, tail))
+    set_n(1)
+    holder = drive(root, 1, "H", 10.0, log)
+    got, old = {}, os.environ.get(TS.SLOTS_ENV)
+    os.environ[TS.SLOTS_ENV] = "1"
+    th = None
+    try:
+        _wait_for(lambda: any(k == "in" for _t, k, _n in events(log)), "start the holder")
+
+        def wait():
+            gt = TS.Gate(root, say_s=0.2, poll_s=0.05, out=io.StringIO())
+            gt.take("tree checks")
+            got["t"], got["slot"] = time.time(), os.path.basename(os.readlink("/proc/self/fd/%d" % gt.fd))
+            gt.drop()
+        th = threading.Thread(target=wait, daemon=True)
+        th.start()
+        time.sleep(0.6)
+        set_n(2)
+        # budget: danger=a waiter that never reads the new count (the code before) holds the test while the holder lives;
+        # budget: evidence=that code; longest=0.3s (one measured run: the take at the next report, say_s 0.2 s), 20x
+        th.join(timeout=6)
+        h_out = [t for t, k, n in events(log) if k == "out" and n == "H"]
+        check(got.get("slot") == "slot.1" and not h_out,
+              "a-waiter-reads-the-machine-count-at-each-report: the file went from 1 to 2 and the waiter took %s %s"
+              % (got.get("slot", "no slot"), "while slot.0 was still held" if not h_out else "only after slot.0 freed"))
+        set_n(1, "# Undo (the setting before):  export RM_TREECHECK_SLOTS=3\n")
+        n_now = TS.slots_n(rm_root)
+        check(n_now == 1, "a-waiter-reads-the-machine-count-at-each-report: a commented line is not read (%s)" % n_now)
+    finally:
+        os.environ.pop(TS.SLOTS_ENV) if old is None else os.environ.update({TS.SLOTS_ENV: old})
+        holder.kill()
+        holder.communicate()
+        if th is not None:
+            # budget: danger=a waiter thread left behind holds the next test's gate; evidence=the code before, whose
+            # budget: waiter takes slot.0 once the holder dies; longest=0.2s (one measured run: one poll after the kill)
+            th.join(timeout=5)
+
+
+TPROBE = r"""
+import os, subprocess, sys
+log = os.environ.get("TCSLOTS_PROBE_LOG")
+if log:
+    open(log, "a").write("tree %d 0\n" % os.getpid())
+land = os.environ.get("TCSLOTS_LAND_FROM")
+if land:        # another clone lands the same work while this publish holds its slot
+    subprocess.run([sys.executable, land], check=True, capture_output=True)
+print("tprobe green")
+"""
+PPROBE = r"""
+import os
+log = os.environ.get("TCSLOTS_PROBE_LOG")
+if log:
+    open(log, "a").write("pipe %d 0\n" % os.getpid())
+print("pprobe green")
+"""
+# the same content of pipe/a.py lands on origin through another clone, in one commit with an unrelated file, so `git
+# cherry` reads this publish's commit as not landed (2026-12-03, SteveDesktop: one context line of another file differed)
+LAND = r"""
+import subprocess, sys
+seed, text = %r, %r
+def g(*a):
+    subprocess.run(["git", *a], cwd=seed, check=True, capture_output=True)
+g("pull", "-q", "--rebase", "origin", "main")
+open(seed + "/pipe/a.py", "w").write(text)
+open(seed + "/other.txt", "a").write("another writer\n")
+g("add", "-A")
+g("commit", "-q", "-m", "landed through another machine")
+g("push", "-q", "origin", "HEAD:main")
+"""
+PUB = r"""
+import importlib.util, os, sys
+spec = importlib.util.spec_from_file_location("treecheck_slots", sys.argv[1]); m = importlib.util.module_from_spec(spec)
+sys.modules["treecheck_slots"] = m; spec.loader.exec_module(m)
+m.SAY_S = 0.3
+sys.path.insert(0, sys.argv[2])
+import publish as P
+os.chdir(sys.argv[3])
+sys.exit(P.main(sys.argv[4:]))
+"""
+
+
+def wide_clone(tmp):
+    """-> (work, seed, bare): a work clone whose door runs one tree probe and one pipeline probe for pipe/a.py (so a
+    change of it takes the wide slot), and a seed clone of the same origin (another machine's landing)."""
+    import shared_lists
+    bare, seed, work = (os.path.join(tmp, n) for n in ("origin.git", "seed", "work"))
+    g("init", "-q", "--bare", "-b", "main", bare, cwd=tmp)
+    g("clone", "-q", bare, seed, cwd=tmp)
+    real = json.load(open(os.path.join(HERE, "publish_tree_checks.json"), encoding="utf-8"))
+    os.makedirs(os.path.join(seed, os.path.dirname(P.TREE_CHECKS)))
+    json.dump({"timeout_s": 120, "skip_when_only": real["skip_when_only"], "checks": [{"test": "tprobe.py", "fix": "f"}]},
+              open(os.path.join(seed, P.TREE_CHECKS), "w"))
+    shared_lists.write_pipeline_tests(seed, {"timeout_s": 120, "pipeline_files": ["pipe/*.py"],
+                                             "tests": [{"test": "pprobe.py", "inputs": ["pipe/*.py"]}]})
+    open(os.path.join(seed, "tprobe.py"), "w").write(TPROBE)
+    open(os.path.join(seed, "pprobe.py"), "w").write(PPROBE)
+    os.makedirs(os.path.join(seed, "pipe"))
+    open(os.path.join(seed, "pipe", "a.py"), "w").write("x = 1\n")
+    open(os.path.join(seed, "other.txt"), "w").write("base\n")
+    for d in (os.path.join(tmp, "seed"),):
+        for k, v in (("user.name", "t"), ("user.email", "t@example.invalid"), ("core.hooksPath", "/dev/null")):
+            g("config", k, v, cwd=d)
+    g("add", "-A", cwd=seed)
+    g("commit", "-q", "-m", "base", cwd=seed)
+    g("push", "-q", "origin", "HEAD:main", cwd=seed)
+    g("clone", "-q", bare, work, cwd=tmp)
+    for k, v in (("user.name", "t"), ("user.email", "t@example.invalid"), ("core.hooksPath", "/dev/null")):
+        g("config", k, v, cwd=work)
+    return work, seed, bare
+
+
+def _land_script(tmp, seed, text):
+    p = os.path.join(tmp, "land-%d.py" % abs(hash(text)))
+    open(p, "w").write(LAND % (seed, text))
+    return p
+
+
+def _pub(work, env, *args):
+    return subprocess.Popen([sys.executable, "-c", PUB, UNDER, HERE, work, *args], env=env,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+
+def _rev(cwd, ref):
+    return subprocess.run(["git", "rev-parse", ref], cwd=cwd, capture_output=True, text=True).stdout.strip()
+
+
+def t_a_waiting_publish_whose_work_is_on_main_ends_clean(tmp):
+    """A publish waits behind a held slot. Its change lands on origin through another clone, in a commit that `git
+    cherry` does not match: the publish leaves the line at its next wait report, runs no check, prints PUBLISHED and
+    moves its branch to origin. A publish whose change origin does not hold keeps its place in the line."""
+    work, seed, bare = wide_clone(tmp)
+    rm_root = os.path.join(tmp, "rm")
+    root, hlog, plog = os.path.join(rm_root, P.TREECHECK_GATE), os.path.join(tmp, "held.log"), os.path.join(tmp, "p.log")
+    env = dict(os.environ, PUBLISH_RM_ROOT=rm_root, RM_TREECHECK_SLOTS="1", TCSLOTS_PROBE_LOG=plog)
+    for k in (TS.HELD_ENV, "TCSLOTS_LAND_FROM"):
+        env.pop(k, None)
+    holder = drive(root, 1, "H", 600, hlog)
+    p = p2 = None
+    queue = Path(root, "queue")
+    try:
+        _wait_for(lambda: any(k == "in" for _t, k, _n in events(hlog)), "start the holder")
+        open(os.path.join(work, "pipe", "a.py"), "w").write("x = 2\n")
+        p = _pub(work, env, "-m", "a to 2", "pipe/a.py")
+        _wait_for(lambda: any(queue.glob("[0-9]*-%d-*" % p.pid)), "queue the publish")
+        subprocess.run([sys.executable, _land_script(tmp, seed, "x = 2\n")], check=True, capture_output=True)
+        try:
+            # budget: danger=a publish that never leaves the line (the code before) holds the test while the holder
+            # budget: lives (600 s); evidence=that code; longest=1s (it leaves at its next report, 0.3 s here), 15x
+            out, rc = p.communicate(timeout=15)[0], p.returncode
+        except subprocess.TimeoutExpired:
+            p.kill()
+            out, rc = p.communicate()[0] + "\n(STILL WAITING after 15 s)", None
+        ran = open(plog).read() if os.path.exists(plog) else ""
+        check(rc == 0 and "PUBLISHED" in out and "work is already on" in out and not ran and holder.poll() is None,
+              "a-waiting-publish-whose-work-is-on-main-ends-clean: rc %s, checks run %r, holder %s (%r)"
+              % (rc, ran.split(), "alive" if holder.poll() is None else "gone", out.strip()[-400:]))
+        check(_rev(work, "HEAD") == _rev(bare, "main") and not list(queue.glob("[0-9]*")),
+              "a-waiting-publish-whose-work-is-on-main-ends-clean: the branch is at origin's tip and the line is empty")
+        # a change that origin does not hold: the publish keeps its place until the slot frees, then lands checked
+        open(os.path.join(work, "pipe", "a.py"), "w").write("x = 3\n")
+        p2 = _pub(work, env, "-m", "a to 3", "pipe/a.py")
+        _wait_for(lambda: any(queue.glob("[0-9]*-%d-*" % p2.pid)), "queue the second publish")
+        time.sleep(2.0)
+        check(p2.poll() is None, "a-waiting-publish-whose-work-is-on-main-ends-clean: a publish whose change is not on "
+              "origin keeps its place (it ended: %r)" % (p2.stdout.read()[-300:] if p2.poll() is not None else ""))
+        holder.kill()
+        holder.communicate()
+        out2 = p2.communicate(timeout=time_budget.CALL_S)[0]
+        ran = open(plog).read().split() if os.path.exists(plog) else []
+        check("PUBLISHED" in out2 and "work is already on" not in out2 and "tree" in ran and "pipe" in ran,
+              "a-waiting-publish-whose-work-is-on-main-ends-clean: once the slot freed, the other change landed checked "
+              "(%r, %r)" % (ran, out2.strip()[-300:]))
+    finally:
+        for proc in (holder, p, p2):
+            if proc is not None and proc.poll() is None:
+                proc.kill()
+                proc.communicate()
+
+
+def t_a_slot_holder_looks_before_each_check_batch(tmp):
+    """A publish holds the slot. During its tree checks its change lands on origin through another clone: it runs no
+    pipeline check, prints PUBLISHED and frees the slot."""
+    work, seed, bare = wide_clone(tmp)
+    rm_root = os.path.join(tmp, "rm")
+    plog = os.path.join(tmp, "p.log")
+    env = dict(os.environ, PUBLISH_RM_ROOT=rm_root, RM_TREECHECK_SLOTS="1", TCSLOTS_PROBE_LOG=plog,
+               TCSLOTS_LAND_FROM=_land_script(tmp, seed, "x = 2\n"))
+    env.pop(TS.HELD_ENV, None)
+    open(os.path.join(work, "pipe", "a.py"), "w").write("x = 2\n")
+    p = _pub(work, env, "-m", "a to 2", "pipe/a.py")
+    try:
+        out = p.communicate(timeout=time_budget.CALL_S)[0]
+    finally:
+        if p.poll() is None:
+            p.kill()
+            out = p.communicate()[0]
+    ran = open(plog).read().split() if os.path.exists(plog) else []
+    check(p.returncode == 0 and "PUBLISHED" in out and "work is already on" in out and "tree" in ran and "pipe" not in ran,
+          "a-slot-holder-looks-before-each-check-batch: rc %s, checks run %r (%r)" % (p.returncode, ran, out.strip()[-400:]))
+    free = TS._try_lock(os.path.join(rm_root, P.TREECHECK_GATE, "slot.0"), keep=False) == TS.FREE
+    check(free and _rev(work, "HEAD") == _rev(bare, "main"),
+          "a-slot-holder-looks-before-each-check-batch: the slot is free and the branch is at origin's tip")
+
 
 def main():
     for t in (t_at_most_the_limit_run_at_once, t_waiters_go_first_come_first_served,
@@ -1082,7 +1311,9 @@ def main():
               t_under_the_line_the_count_bound_alone_holds, t_a_load_that_cannot_be_read_is_said_and_the_checks_go_on,
               t_the_checks_read_the_machine_line, t_the_door_keeps_slots_of_its_own_while_the_processors_idle,
               t_at_the_alarm_line_the_door_takes_one_slot, t_busy_processors_leave_the_door_one_slot,
-              t_the_door_slots_read_idle_and_memory, t_live_idle_and_memory_reads_are_refused):
+              t_the_door_slots_read_idle_and_memory, t_live_idle_and_memory_reads_are_refused,
+              t_a_waiter_reads_the_machine_count_at_each_report, t_a_waiting_publish_whose_work_is_on_main_ends_clean,
+              t_a_slot_holder_looks_before_each_check_batch):
         tmp = tempfile.mkdtemp(prefix=t.__name__[2:20] + "-", dir=BASE)
         try:
             t(tmp)
@@ -1146,6 +1377,17 @@ PLANTS = [
      'int(round((g - MEM_RESERVE_GIB) / MEM_PER_CHECK_GIB, 6))', '99'),
     ("blind-idle-unbounded", "the-door-slots-read-idle-and-memory",
      '        return 1, "%s; the processor idle share could not be read', '        return 9, "%s; the processor idle share could not be read'),
+]
+PLANTS += [
+    ("count-not-reread", "a-waiter-reads-the-machine-count-at-each-report",
+     '                    self._reread_n(tfd)\n', '                    pass\n'),
+    ("count-from-environment", "a-waiter-reads-the-machine-count-at-each-report",
+     '    n, _why = read_machine_slots(rm_root)\n', '    n = None\n'),
+    ("commented-count-read", "a-waiter-reads-the-machine-count-at-each-report",
+     '_ASSIGN = re.compile(r"^\\s*(?:export', '_ASSIGN = re.compile(r"^.*?(?:export'),
+    ("on-main-look-ignored", "a-waiting-publish-whose-work-is-on-main-ends-clean",
+     '                    if answer:\n                        raise LeftTheLine(answer)\n',
+     '                    if False:\n                        raise LeftTheLine(answer)\n'),
 ]
 UNPLANT_DROP = ('            os.close(self.fd)                            # closing releases the flock\n',
                 '            os.close(self.fd)\n            os.unlink(self.mpath)\n')

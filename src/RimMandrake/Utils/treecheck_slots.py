@@ -28,7 +28,17 @@ own count. So when a machine's count rises (RM_TREECHECK_SLOTS 1 to 2), the publ
 slot.0 in their order, and a publish that began under the new count takes slot.1 past them (reach_of; page promise
 a-wider-waiter-takes-a-slot-no-earlier-waiter-can-take). An empty ticket (a waiter of the code before) reads its count from
 its process's environment; a count that cannot be read keeps every slot behind that waiter.
+
+The count has one source: the machine's settings file (machine_file: SteveDesktop's testcentre_env.sh in its runner
+clone, the file .bashrc and the units source), read at each call of slots_n and again at each wait report of a waiter,
+whose ticket then says the new count. A process's environment holds the count of its start, so a waiter that read it kept
+one slot after the setting went to two (SteveDesktop, 2026-12-03 8:25 PM PST: three waiters, slot 1 free). Only a machine
+with no such file (Archmagi) reads RM_TREECHECK_SLOTS from the environment, else SLOTS.
+
+Gate(look=...): a callable read at each wait report; a true answer ends the wait (LeftTheLine, the waiter's ticket
+removed): ./publish passes the look "is this publish's work already on origin/main" (landed_content.py).
 """
+import re
 import contextlib
 import fcntl
 import os
@@ -41,6 +51,10 @@ import time
 # budget: each at 2, 82 at 4, 133 at 6, 179 at 8: throughput flat from 2 up, so more only adds wait and load
 SLOTS = 2
 SLOTS_ENV = "RM_TREECHECK_SLOTS"
+MACHINE_FILE_ENV = "RM_MACHINE_SETTINGS_FILE"   # names the machine's settings file elsewhere (a test, another layout)
+MACHINE_FILE_REL = os.path.join("runner", "infrastructure", "stevedesktop", "testcentre_env.sh")   # under RM_ROOT
+MACHINE_RM_ROOT = "/home/mandrake/rm"
+_ASSIGN = re.compile(r"^\s*(?:export\s+)?%s=(.*)$" % SLOTS_ENV)
 HELD_ENV = "RM_TREECHECK_SLOT_HELD"     # set while a slot is held: a child of a holder passes the gate at once
 SAY_S = 30.0        # budget: ends no work: the waiting line repeats this often; the wait goes on
 POLL_S = 0.2        # budget: ends no work: how often a waiter looks at the line
@@ -177,7 +191,45 @@ def load_cap(read=None, idle=None, mem=None):
         why, round(i * 100), g, k, "" if k == 1 else "s")
 
 
-def slots_n():
+def machine_file(rm_root=None):
+    """-> the path of the machine's settings file: MACHINE_FILE_ENV, else <RM_ROOT>/MACHINE_FILE_REL (RM_ROOT: rm_root,
+    else PUBLISH_RM_ROOT, else MACHINE_RM_ROOT). The file may not exist (Archmagi has none)."""
+    named = os.environ.get(MACHINE_FILE_ENV, "").strip()
+    if named:
+        return named
+    return os.path.join(rm_root or os.environ.get("PUBLISH_RM_ROOT") or MACHINE_RM_ROOT, MACHINE_FILE_REL)
+
+
+def read_machine_slots(rm_root=None):
+    """-> (n, None) the count the machine's settings file sets (its last uncommented assignment of SLOTS_ENV, as the
+    shell reads it; SLOTS when the file sets none); (None, None) when the machine has no such file; (None, why) when the
+    file or its value cannot be read."""
+    path = machine_file(rm_root)
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            text = f.read()
+    except FileNotFoundError:
+        return None, None
+    except OSError as e:
+        return None, "%s cannot be read: %s" % (path, e)
+    val = None
+    for ln in text.splitlines():
+        m = _ASSIGN.match(ln)
+        if m:
+            val = m.group(1).split("#", 1)[0].strip().strip("'\"")
+    if val is None:
+        return SLOTS, None
+    if not val.isdigit() or int(val) < 1:
+        return None, "%s sets %s=%r, not a count" % (path, SLOTS_ENV, val)
+    return int(val), None
+
+
+def slots_n(rm_root=None):
+    """The machine's tree-check slot count, read now: the settings file's (read_machine_slots); with no file, or one
+    that cannot be read, this process's RM_TREECHECK_SLOTS, else SLOTS."""
+    n, _why = read_machine_slots(rm_root)
+    if n is not None:
+        return n
     v = os.environ.get(SLOTS_ENV, "").strip()
     try:
         return max(1, int(v)) if v else SLOTS
@@ -218,6 +270,10 @@ class Throttle:
 
 
 HELD, FREE = -2, -1      # _try_lock's two answers that are not a kept fd
+
+
+class LeftTheLine(Exception):
+    """A waiter's look (Gate(look=...)) answered true: the wait ended, the ticket is gone. args[0]: the look's answer."""
 
 
 def _try_lock(path, keep, create=True):
@@ -269,16 +325,21 @@ def reach_of(path, n_env=SLOTS_ENV, default=SLOTS):
 
 
 class Gate:
-    def __init__(self, root, n=None, say_s=SAY_S, poll_s=POLL_S, out=None, held_env=HELD_ENV, noun="tree-check slot",
-                 throttle=None, load=None, n_env=SLOTS_ENV):
+    def __init__(self, root, n=None, say_s=None, poll_s=POLL_S, out=None, held_env=HELD_ENV, noun="tree-check slot",
+                 throttle=None, load=None, n_env=SLOTS_ENV, look=None):
         """held_env: the variable a holder sets in its process (so its children pass at once), or None for a gate one
         thread of many holds (check_slot: the holder passes its children the variable itself). throttle: a Throttle
         shared by the gates of one publish, so they say one line between them. load: None, or a callable -> (over,
         why) (load_cap): over is False (no load bound), None (could not look: said once), True (1) or an int k: the
         gate takes no free slot while k slots are held. n_env: the variable that sets the count of a waiter of the code
-        before, whose ticket is empty (reach_of), or None (then such a waiter keeps every slot behind it)."""
-        self.root, self.n, self.n_env = root, n if n is not None else slots_n(), n_env
-        self.say_s, self.poll_s, self.out = say_s, poll_s, out or sys.stderr
+        before, whose ticket is empty (reach_of), or None (then such a waiter keeps every slot behind it). n None: the
+        machine's count (slots_n of the RM_ROOT that holds `root`), read again at each wait report. look: None, or a
+        callable read at each wait report; a true answer ends the wait with LeftTheLine(answer)."""
+        self.rm_root = os.path.dirname(os.path.abspath(root))
+        self.reread = n is None
+        self.root, self.n, self.n_env = root, n if n is not None else slots_n(self.rm_root), n_env
+        self.say_s, self.poll_s, self.out = SAY_S if say_s is None else say_s, poll_s, out or sys.stderr
+        self.look, self.look_said = look, False
         self.held_env, self.noun, self.throttle, self.load = held_env, noun, throttle, load
         self.fd, self.ours, self.blind_said = None, False, False
 
@@ -353,6 +414,36 @@ class Gate:
             return None, None
         return max(1, int(over)), why or "at or over the line"
 
+    def _reread_n(self, tfd):
+        """The machine's count, read again (a waiter of a gate with no fixed n): a new count is said, and the ticket
+        says it, so the waiters behind read this waiter's reach (reach_of). Written in place: never empty to a reader."""
+        if not self.reread:
+            return
+        n = slots_n(self.rm_root)
+        if n == self.n:
+            return
+        self.say("the machine's tree-check slot count is now %d (it was %d when this publish began to wait)" % (n, self.n))
+        self.n = n
+        try:
+            data = ("n=%d\n" % n).encode()
+            os.pwrite(tfd, data, 0)
+            os.ftruncate(tfd, len(data))
+        except OSError:
+            pass
+
+    def _looked(self):
+        """-> the look's answer, or None. A look that raises could not look: said once, and the wait goes on."""
+        if self.look is None:
+            return None
+        try:
+            return self.look()
+        except Exception as e:  # noqa: BLE001 - a look that broke leaves the publish in the line, as before the look
+            if not self.look_said:
+                self.look_said = True
+                print("publish: the look at origin/main did not look (%s: %s); this publish keeps its place"
+                      % (type(e).__name__, e), file=self.out, flush=True)
+            return None
+
     def take(self, what="tree checks"):
         if self.fd is not None or (self.held_env and os.environ.get(self.held_env)):
             return
@@ -401,6 +492,10 @@ class Gate:
                     break
                 now = time.monotonic() - began
                 if said is None or now >= said + self.say_s:
+                    self._reread_n(tfd)
+                    answer = self._looked()
+                    if answer:
+                        raise LeftTheLine(answer)
                     h = self._holders()
                     tail = ("; the machine's load is at or over its line (%s), so no %s is taken while %d %s "
                             "held" % (over, self.noun, cap, "is" if cap == 1 else "are")) if cap is not None else ""
@@ -427,6 +522,8 @@ class Gate:
 
     def drop(self):
         if self.fd is not None:
+            with contextlib.suppress(OSError):           # a slot's record names a live holder only: one left behind
+                os.ftruncate(self.fd, 0)                 # names a holder that died (publish_watchdog.py reads it)
             os.close(self.fd)                            # closing releases the flock
             self.fd = None
         if self.ours:

@@ -1,0 +1,12 @@
+# Each minute: the line changes in seconds (a waiter takes a free slot within 0.2 s), and a waiter that a free slot does
+# not take, or a publish whose work is on main, is acted on at its second look. A quiet tick is a few reads of a folder.
+[Unit]
+Description=Read the publish line each minute and act (publish_watchdog.py tick)
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=1min
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

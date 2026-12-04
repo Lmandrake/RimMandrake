@@ -1,0 +1,23 @@
+# The publish watchdog: an observer outside every run reads this machine's publish line each minute and acts
+# (publish_watchdog.py tick; page design/specs/2026-12-03-publish-watchdog/boundary.md; item
+# RIMMANDRAKE_END_PUBLISH_WAIT_WHEN_WORK_ALREADY_ON_MAIN). It clears a dead holder's slot record, removes a dead waiter's
+# ticket, says a waiter beside a free slot, and ends (SIGTERM) a publish whose work is already on origin/main. Each act
+# is one line in RM_ROOT/.publish-watchdog/outcomes.jsonl and, on Archmagi, in the Conductor log; Archmagi's tick also
+# relays SteveDesktop's lines. Both machines run this text, from /home/mandrake/rm/dispatch (fetched each tick for the
+# on-main looks; the tick does not move its branch).
+# Reading: /home/mandrake/rm/.publish-watchdog/reading.json
+# Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-publish-watchdog --apply --enable
+[Unit]
+Description=RimMandrake publish watchdog (publish_watchdog.py tick)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/mandrake/rm/dispatch
+Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/publish_watchdog.py tick --main-repo /home/mandrake/rm/dispatch
+Nice=5
+# budget: danger=a hung git or ssh call holds this unit, and systemd starts no second tick, so the line goes unread;
+# budget: each call has its own guard (60 s ssh, 120 s git); longest=a tick of one fetch, a few git reads per publish in
+# budget: the line and one ssh: under 60 s ESTIMATE (the first ticks measure it); 10x
+TimeoutStartSec=600

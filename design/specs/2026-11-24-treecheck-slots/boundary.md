@@ -2,7 +2,8 @@
 
 Code: `src/RimMandrake/Utils/treecheck_slots.py` (`Gate`, `check_slot`, `checks_n`), used by
 `src/RimMandrake/Utils/publish.py` (`_publish`, `tree_checks`, `pipeline_checks`, and `_run_tree_checks`, through which
-every door check runs). Item: `RIMMANDRAKE_THROTTLE_TREECHECKS_WHEN_DISK_SATURATES_HANG_GUARDS_FIRE`,
+every door check runs), and `src/RimMandrake/Utils/landed_content.py` (`on_main`, the look of a publish at origin/main).
+Item: `RIMMANDRAKE_THROTTLE_TREECHECKS_WHEN_DISK_SATURATES_HANG_GUARDS_FIRE`,
 written 2026-11-24. On SteveDesktop, 2026-11-24 5:49 PM to 9:41 PM PST, nine detached runs each ended with `./publish`.
 Up to six door checks ran at once on one disk: the disk read 100% busy, load reached 47, one publish was starved for
 148 minutes, and hang guards fired on healthy git calls. Each promise has a test of its name in
@@ -14,6 +15,14 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
   (`PUBLISH_RM_ROOT`, default `/home/mandrake/rm`). The gate lives in `RM_ROOT/.treecheck-slots/`. Two machines never
   share a gate.
 - **a-filesystem-with-flock.** The gate directory is on a local filesystem where `flock` works (ext4 here).
+- **one-settings-file-per-machine.** The machine's tree-check slot count has one source: the machine's settings file,
+  `<RM_ROOT>/runner/infrastructure/stevedesktop/testcentre_env.sh` (`treecheck_slots.machine_file`;
+  `RM_MACHINE_SETTINGS_FILE` names another path), the file that SteveDesktop's `.bashrc` and its units source. Its last
+  uncommented `RM_TREECHECK_SLOTS=<n>` line is the count; a file that sets none means `SLOTS`. Only a machine with no
+  such file (Archmagi) reads `RM_TREECHECK_SLOTS` from the process's environment, else `SLOTS`. The environment of a
+  process is not the source: it holds the count of the moment the process began, and a publish waits for hours. On
+  SteveDesktop, 2026-12-03, the setting went from 1 to 2 at 8:25 PM PST, and three waiting publishes kept 1 slot (their
+  environment) while slot 1 stood free (item `RIMMANDRAKE_END_PUBLISH_WAIT_WHEN_WORK_ALREADY_ON_MAIN`).
 
 ## DOES NOT SURVIVE (not promised)
 
@@ -37,6 +46,15 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
   publish for `IDLE_KEEP_S`. Checks that start inside that time do not see each other in it; they are bounded by the
   cap that the reading gave, never by more. Idle and memory are this VM's (WSL2) view: a live game on Windows is not
   in them, and only the load line and the alarm line see its effect on the VM.
+- **a-look-that-cannot-fetch.** A publish whose fetch of origin, or whose read of its own paths, fails at a wait report
+  keeps its place in the line (could not look is never "on main"); the next report looks again.
+- **a-path-changed-again-on-main.** "On main" is the content of the paths that the publish's own commits
+  change: each holds at origin/main the bytes and mode it holds at the publish's HEAD (an append-only union shard: every
+  line that HEAD added is there). A path that origin changed again after the same work landed reads as differing, and the
+  publish keeps its place: its landing would change that path.
+- **a-publish-of-the-code-before.** A publish that began under the code before these promises neither reads the count
+  again nor looks at origin/main. The publish watchdog (`design/specs/2026-12-03-publish-watchdog/boundary.md`) ends one
+  whose work is on main, and says one that waits beside a free slot.
 - **checks-outside-the-door.** `run_selftests.py` and a test that a helper runs by hand do not take a check slot.
 - **other-disk-load.** The gate counts only door checks. The pool monitor's `find` scans, builds and live games are
   not in it.
@@ -60,6 +78,25 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
   and the old slots stay theirs in their order. Old and new waiters count against the one gate: at most the largest
   count is held. An empty ticket (a waiter of the code before) reads its count from `/proc/<pid>/environ`
   (`RM_TREECHECK_SLOTS`, else the default); a count that cannot be read keeps every slot behind that waiter.
+- **a-waiter-reads-the-machine-count-at-each-report.** Item `RIMMANDRAKE_END_PUBLISH_WAIT_WHEN_WORK_ALREADY_ON_MAIN`.
+  A publish's gate (`Gate(root)`, no fixed count) reads the machine's count from the one source (ACCEPTS,
+  one-settings-file-per-machine) when it begins to wait and again at each wait report. A new count is said on the
+  waiting line, and the waiter's ticket says it (`n=<count>`, written in place, so the waiters behind read its reach).
+  So when the setting goes from 1 to 2 while a publish waits behind slot 0, it takes slot 1 at its next report, while
+  slot 0 is still held. A commented assignment (`# Undo: export RM_TREECHECK_SLOTS=1`) is not read. `slots_n` (and so
+  `publish.kept_n`, the number of kept trees) reads the same source.
+- **a-waiting-publish-whose-work-is-on-main-ends-clean.** Item `RIMMANDRAKE_END_PUBLISH_WAIT_WHEN_WORK_ALREADY_ON_MAIN`.
+  At each wait report a publish fetches origin and asks `landed_content.on_main` whether its work is already on
+  origin/main, by the content of the paths that its own commits change, not by `git cherry` alone (a commit that landed
+  through another clone beside an unrelated change reads `+` in `git cherry`). When it is: the publish leaves the line
+  (its ticket is removed), runs no check, moves its branch to origin's tip as a landing does (dirty files carried; a
+  branch that cannot move is said and loses nothing), and prints `PUBLISHED <sha>  (work already on origin/main)`, the
+  newest commit on main that touches its paths; exit 0. A publish whose change origin does not hold keeps its place.
+  Measured failure: SteveDesktop, 2026-12-03, three publishes each held the only check slot for over 60 min (from 7:18
+  PM and 8:43 PM PST) with their commit already on origin/main, and others waited up to 105 min with work on main.
+- **a-slot-holder-looks-before-each-check-batch.** A publish that holds a wide slot makes the same look after it takes
+  the slot (before its checkout and whole-tree checks) and again before its pipeline checks. Work that landed meanwhile
+  ends the door there: no further batch runs, the slot frees, and the publish ends as above.
 - **a-dead-holder-frees-its-slot.** A slot is a lock held by a live process, not a file. When a holder dies (killed,
   `SIGKILL` included), the next waiter takes the slot at once. A waiter that dies leaves the line, and the waiters
   behind it move up.
@@ -218,6 +255,9 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
 - **`IDLE_SAMPLE_S = 1`, `IDLE_KEEP_S = 5`.** Not limits: the window of one idle reading and how long it is reused. Nothing
   ends on them.
 - **`SAY_S = 30`**. Not a limit: the interval of the waiting line. The wait goes on.
+- **The look at origin/main** is made at each wait report (`SAY_S`) and before each check batch: one `git fetch`
+  of origin and a few local git calls (`landed_content.GIT_TIMEOUT_S`, a hang guard per call). Not a limit: nothing
+  ends on it but the wait it answers.
 - **The wait itself has no limit.** It is a guard on progress: the line moves while the holders live, and each holder's
   work is bounded by the limits named above.
 

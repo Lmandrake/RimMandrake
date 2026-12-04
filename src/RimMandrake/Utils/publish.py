@@ -1261,8 +1261,10 @@ def selection_tree(top, rev):
         yield room
 
 
-def door_checks(top, changed, *, landing=None, forms=None):
-    """Plan on the candidate, then take a wide slot only when pipeline tests will run."""
+def door_checks(top, changed, *, landing=None, forms=None, look=None):
+    """Plan on the candidate, then take a wide slot only when pipeline tests will run. look: None, or a callable (the
+    publish's work_on_main_look) read at each wait report of the wide slot and before each check batch under it; a true
+    answer ends the door with treecheck_slots.LeftTheLine (no further check runs)."""
     cfg = _committed(top, TREE_CHECKS)
     pcfg = pipeline_cfg(top)
     if not cfg and not pcfg:
@@ -1301,24 +1303,31 @@ def door_checks(top, changed, *, landing=None, forms=None):
         changed, cfg.get("skip_when_only", ()), pcfg.get("pipeline_files", ()) if pcfg else ())
     wide = takes_wide_slot(len(selected), bool(is_text))
     DT.note(lane="wide" if wide else "independent")
+    import treecheck_slots
     if wide:
-        import treecheck_slots
-        slot = treecheck_slots.Gate(os.path.join(RM_ROOT, TREECHECK_GATE))
+        slot = treecheck_slots.Gate(os.path.join(RM_ROOT, TREECHECK_GATE), look=look)
     else:
         slot = contextlib.nullcontext()
         print("door: %s, using the independent tree lane" % (
             "a text-only change" if is_text else "no pipeline test selected" if not selected else
             "%d pipeline test(s) selected, under the small-lane line of %d" % (len(selected), small_lane_max())),
             flush=True)
+    def batch_look():
+        # a holder of the wide slot looks before each check batch: work that landed meanwhile frees the slot now
+        answer = look() if (look is not None and wide) else None
+        if answer:
+            raise treecheck_slots.LeftTheLine(answer)
     with slot as gate:
         if gate is not None:
             t_slot = time.monotonic()
             gate.take("tree checks")
             DT.add("slot_wait_s", time.monotonic() - t_slot)
+            batch_look()
         checkout = full_head_tree(top, rev=rev, what=what, lands=True, lane=None if wide else TEXT_LANE)
         with checkout if clone else contextlib.nullcontext(top) as tree:
             _run_selected_tree(tree, changed, _committed(tree, TREE_CHECKS), base, committed=clone, forms=forms)
             if selected:
+                batch_look()
                 run_selected_pipeline(tree, selected, pcfg, base, committed=clone, forms=forms, changed=changed)
 
 
@@ -1980,7 +1989,7 @@ def kept_n():
         return int(v)
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import treecheck_slots
-    return treecheck_slots.slots_n()
+    return treecheck_slots.slots_n(RM_ROOT)
 
 
 def _objects_of(top):
@@ -2842,9 +2851,13 @@ def _publish(top, paths, msg, cwd=None, *, push_fence=None):
     landing = landing_rev(top, require_fetch=True)
     changed = _changed_since_origin(top)
     forms = {}
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import treecheck_slots
     try:
         polish_door_check(top)
-        door_checks(top, changed, landing=landing, forms=forms)
+        door_checks(top, changed, landing=landing, forms=forms, look=work_on_main_look(top, checked_head))
+    except treecheck_slots.LeftTheLine as e:
+        return _end_on_main(top, checked_head, e.args[0])
     except Refuse as e:
         _say_forms(forms, {}, None)
         if not made:
@@ -2894,6 +2907,53 @@ def _publish(top, paths, msg, cwd=None, *, push_fence=None):
     PROSE_RANGE[:] = [base, head, sha] if base else []
     print("PUBLISHED %s%s" % (sha, "" if label == BRANCH else "  (on %s)" % label))
     return sha
+
+
+class OnMain(collections.namedtuple("OnMain", "sha label why")):
+    """The answer of work_on_main_look: this publish's work is on origin/main at `sha`."""
+    def __str__(self):
+        return "this publish's work is already on %s at %s (%s)" % (self.label, self.sha[:12], self.why)
+
+
+def work_on_main_look(top, head):
+    """-> a callable that fetches origin and answers OnMain when every path that `head`'s own commits change holds the
+    same content at origin/main (landed_content.on_main: content, not `git cherry`), else None. A fetch or a read that
+    fails answers None: could not look keeps the publish in the line. Only on the branch (a submit ref is not main)."""
+    def look():
+        if out(top, "rev-parse", "HEAD") != head:
+            return None                                   # HEAD moved: _publish refuses that after the door
+        _, track, label = target_ref(top)
+        if label != BRANCH or run(top, "fetch", "-q", REMOTE, check=False).returncode or not ref_exists(top, track):
+            return None
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import landed_content
+        verdict, sha, why = landed_content.on_main(top, head, track)
+        return OnMain(sha, "%s/%s" % (REMOTE, BRANCH), why) if verdict is True else None
+    return look
+
+
+def _end_on_main(top, head, found):
+    """The clean end of a publish whose work is already on origin/main (found: OnMain): no check ran, its place in the
+    line is free. The branch moves to origin's tip as a landing moves it (seat_sync.reset_merging; the dirty files are
+    carried); a branch that cannot move is said, and loses nothing: its paths already hold origin's content."""
+    print("door: %s; no further door check runs, and this publish's place in the line is free" % str(found))
+    DT = _door_timing()
+    DT.note(on_main=found.sha)
+    _, track, _label = target_ref(top)
+    up = out(top, "rev-parse", track)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import seat_sync
+    try:
+        if out(top, "rev-parse", "HEAD") != head:
+            raise seat_sync.Refused("HEAD moved from %s while this publish waited" % head[:12])
+        note = seat_sync.reset_merging(seat_sync.Git(top), head, up)
+        if note:
+            print("moved the branch: %s" % note)
+    except (seat_sync.Refused, seat_sync.DirtyConflict) as e:
+        print("the branch was not moved to %s (%s); nothing is lost: the work is on %s, and ./sync levels this clone"
+              % (up[:12], e, found.label))
+    print("PUBLISHED %s  (work already on %s)" % (found.sha, found.label))
+    return found.sha
 
 
 def _carries_commit(top, made, base, sha, named=()):

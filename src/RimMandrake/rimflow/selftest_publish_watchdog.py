@@ -1,0 +1,351 @@
+#!/usr/bin/env python3
+"""Selftest of publish_watchdog.py. Page: design/specs/2026-12-03-publish-watchdog/boundary.md; one test per promise,
+named as the promise. Every gate, clone, log and state is under a temp folder: no real line, log or process is touched.
+
+    python3 selftest_publish_watchdog.py              the promises (exit 0 all green, 1 a red)
+    python3 selftest_publish_watchdog.py --mutants    plant each fault in a copy of publish_watchdog.py; each must go red
+PUBLISH_WATCHDOG_UNDER_TEST=<file> runs the promises against that copy (the --mutants harness sets it).
+"""
+import importlib.util
+import json
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UTILS = os.path.join(HERE, "..", "Utils")
+sys.path.insert(0, UTILS)
+sys.path.insert(0, HERE)
+sys.dont_write_bytecode = True
+UNDER = os.environ.get("PUBLISH_WATCHDOG_UNDER_TEST") or os.path.join(HERE, "publish_watchdog.py")
+for _k in ("RM_TREECHECK_SLOTS", "RM_MACHINE_SETTINGS_FILE", "RM_CONDUCTOR_LOG"):
+    os.environ.pop(_k, None)
+
+
+def load():
+    spec = importlib.util.spec_from_file_location("publish_watchdog", UNDER)
+    m = importlib.util.module_from_spec(spec)
+    sys.modules["publish_watchdog"] = m
+    spec.loader.exec_module(m)
+    return m
+
+
+W = load()
+BASE = tempfile.mkdtemp(prefix="pubwatch-", dir=os.path.expanduser("~/.cache"))
+__import__("atexit").register(shutil.rmtree, BASE, True)
+FAILS = []
+T0 = 1796400000.0           # a fixed clock: ticks are called with now=T0, T0+60, ...
+
+HOLD = r"""
+import fcntl, os, sys, time
+p, text = sys.argv[1], sys.argv[2]
+os.makedirs(os.path.dirname(p), exist_ok=True)
+fd = os.open(p, os.O_CREAT | os.O_RDWR, 0o644)
+fcntl.flock(fd, fcntl.LOCK_EX)
+if text:
+    os.ftruncate(fd, 0); os.write(fd, text.encode())
+print("held", flush=True)
+time.sleep(600)
+"""
+
+
+def check(ok, what):
+    print(("ok   " if ok else "FAIL ") + what, flush=True)
+    if not ok:
+        FAILS.append(what)
+
+
+def hold(path, text="", cwd=None, argv0="publish-probe"):
+    """A child that holds `path`'s flock (writing `text` into it) and names itself `argv0` (a publish, to the watchdog)."""
+    code = os.path.join(BASE, "hold-%s" % os.path.basename(argv0))
+    os.makedirs(code, exist_ok=True)
+    script = os.path.join(code, os.path.basename(argv0))
+    if not os.path.exists(script):
+        open(script, "w").write(HOLD)
+    p = subprocess.Popen([sys.executable, script, path, text], cwd=cwd, stdout=subprocess.PIPE, text=True)
+    p.stdout.readline()
+    return p
+
+
+def dead_pid():
+    p = subprocess.Popen([sys.executable, "-c", "pass"])
+    p.wait()
+    return p.pid
+
+
+def ticker(tmp, now, **kw):
+    log = os.path.join(tmp, "conductor", "log.md")
+    os.makedirs(os.path.dirname(log), exist_ok=True)
+    kw.setdefault("relay", False)
+    kw.setdefault("killer", lambda pid, sig: None)    # never a real signal from a test (a plant could aim one anywhere)
+    kw.setdefault("host", "Testhost")
+    return W.Ticker(os.path.join(tmp, "rm"), kw.pop("main_repo", tmp), log, now=now, **kw), log
+
+
+def log_lines(log):
+    return [ln for ln in open(log).read().splitlines() if W.HEAD in ln] if os.path.exists(log) else []
+
+
+def g(*a, cwd):
+    subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True)
+
+
+# ---- the promises ------------------------------------------------------------------------------------------------
+
+def t_a_dead_holders_record_is_cleared_and_said(tmp):
+    """slot.0's lock is free while its record names a pid that died: the record is cleared and one line says so."""
+    gate = os.path.join(tmp, "rm", ".treecheck-slots")
+    os.makedirs(gate)
+    pid = dead_pid()
+    open(os.path.join(gate, "slot.0"), "w").write("%d tree checks ./publish -m x\n" % pid)
+    t, log = ticker(tmp, T0)
+    t.tick()
+    lines = log_lines(log)
+    check(open(os.path.join(gate, "slot.0")).read() == "" and len(lines) == 1 and "slot.0" in lines[0]
+          and str(pid) in lines[0], "a-dead-holders-record-is-cleared-and-said: record %r, lines %r"
+          % (open(os.path.join(gate, "slot.0")).read(), lines))
+    t2, _ = ticker(tmp, T0 + 60)
+    t2.tick()
+    check(len(log_lines(log)) == 1, "a-dead-holders-record-is-cleared-and-said: a cleared record is not said again")
+
+
+def t_a_held_slot_whose_holder_is_dead_is_said(tmp):
+    """slot.0 is locked by a live process while its record names a dead pid (an inherited lock): said, nothing killed."""
+    gate = os.path.join(tmp, "rm", ".treecheck-slots")
+    pid = dead_pid()
+    h = hold(os.path.join(gate, "slot.0"), "%d tree checks\n" % pid)
+    kills = []
+    try:
+        t, log = ticker(tmp, T0, killer=lambda p, s: kills.append(p))
+        t.tick()
+        lines = log_lines(log)
+        check(len(lines) == 1 and "inherited lock" in lines[0] and not kills and h.poll() is None,
+              "a-held-slot-whose-holder-is-dead-is-said: lines %r, kills %r" % (lines, kills))
+    finally:
+        h.kill()
+        h.communicate()
+
+
+def t_a_dead_waiters_ticket_is_removed_and_said(tmp):
+    q = os.path.join(tmp, "rm", ".treecheck-slots", "queue")
+    os.makedirs(q)
+    name = "%020d-%d-1" % (int(T0 * 1e9), dead_pid())
+    open(os.path.join(q, name), "w").write("n=1\n")
+    t, log = ticker(tmp, T0)
+    t.tick()
+    lines = log_lines(log)
+    check(not os.path.exists(os.path.join(q, name)) and len(lines) == 1 and "dead waiter" in lines[0],
+          "a-dead-waiters-ticket-is-removed-and-said: ticket %s, lines %r"
+          % ("gone" if not os.path.exists(os.path.join(q, name)) else "left", lines))
+
+
+def t_a_waiter_stuck_beside_a_free_slot_is_said_once(tmp):
+    """A waiter of 11 min whose ticket says n=1 while the machine's count is 2, slot.0 held and slot.1 free: nothing at
+    the first look, one line at the second (naming its old count), none at the third. A waiter of 5 min: nothing."""
+    rm = os.path.join(tmp, "rm")
+    gate = os.path.join(rm, ".treecheck-slots")
+    settings = os.path.join(rm, "runner", "infrastructure", "stevedesktop", "testcentre_env.sh")
+    os.makedirs(os.path.dirname(settings))
+    open(settings, "w").write("export RM_TREECHECK_SLOTS=2\n")
+    procs = []
+    try:
+        procs.append(hold(os.path.join(gate, "slot.0"), "%d tree checks\n" % os.getpid()))
+        old = hold(os.path.join(gate, "queue", "%020d-%d-1" % (int((T0 - 660) * 1e9), 1)), "n=1\n", argv0="sleeper")
+        young = hold(os.path.join(gate, "queue", "%020d-%d-2" % (int((T0 - 300) * 1e9), 1)), "n=1\n", argv0="sleeper")
+        procs += [old, young]
+        said = []
+        for i in range(3):
+            t, log = ticker(tmp, T0 + 60 * i, main_repo=os.path.join(tmp, "no-repo"), fetch=lambda r: (True, None))
+            t.tick()
+            said.append(len(log_lines(log)))
+        lines = log_lines(log)
+        check(said == [0, 1, 1] and "slot.1" in lines[0] and "n=1" in lines[0] and "older count" in lines[0],
+              "a-waiter-stuck-beside-a-free-slot-is-said-once: lines after each look %s (%r)" % (said, lines))
+    finally:
+        for p in procs:
+            p.kill()
+            p.communicate()
+
+
+def origin_and_clones(tmp):
+    bare, seed, work, mainc = (os.path.join(tmp, n) for n in ("origin.git", "seed", "work", "main"))
+    g("init", "-q", "--bare", "-b", "main", bare, cwd=tmp)
+    g("clone", "-q", bare, seed, cwd=tmp)
+    for k, v in (("user.name", "t"), ("user.email", "t@example.invalid")):
+        g("config", k, v, cwd=seed)
+    open(os.path.join(seed, "a.py"), "w").write("x = 1\n")
+    open(os.path.join(seed, "other.txt"), "w").write("base\n")
+    g("add", "-A", cwd=seed)
+    g("commit", "-q", "-m", "base", cwd=seed)
+    g("push", "-q", "origin", "HEAD:main", cwd=seed)
+    for c in (work, mainc):
+        g("clone", "-q", bare, c, cwd=tmp)
+        for k, v in (("user.name", "t"), ("user.email", "t@example.invalid")):
+            g("config", k, v, cwd=c)
+    return bare, seed, work, mainc
+
+
+def t_a_publish_whose_work_is_on_main_is_ended_after_two_looks(tmp):
+    """A waiter whose clone's commit already landed on origin through another clone (beside an unrelated change, so
+    `git cherry` does not match it) gets SIGTERM at the second look, not the first; a waiter whose change origin does not
+    hold is left alone."""
+    bare, seed, work, mainc = origin_and_clones(tmp)
+    other = os.path.join(tmp, "other")
+    g("clone", "-q", bare, other, cwd=tmp)
+    for k, v in (("user.name", "t"), ("user.email", "t@example.invalid")):
+        g("config", k, v, cwd=other)
+    open(os.path.join(work, "a.py"), "w").write("x = 2\n")
+    g("commit", "-qam", "a to 2", cwd=work)
+    open(os.path.join(other, "a.py"), "w").write("x = 9\n")
+    g("commit", "-qam", "a to 9", cwd=other)
+    open(os.path.join(seed, "a.py"), "w").write("x = 2\n")
+    open(os.path.join(seed, "other.txt"), "a").write("more\n")
+    g("commit", "-qam", "landed elsewhere", cwd=seed)
+    g("push", "-q", "origin", "HEAD:main", cwd=seed)
+    q = os.path.join(tmp, "rm", ".treecheck-slots", "queue")
+    landed = hold(os.path.join(q, "%020d-%d-1" % (int(T0 * 1e9), 0)), "n=1\n", cwd=work, argv0="./publish")
+    stays = hold(os.path.join(q, "%020d-%d-2" % (int(T0 * 1e9), 0)), "n=1\n", cwd=other, argv0="./publish")
+    # the ticket names its waiter's pid: rename each to its holder's
+    for p, i in ((landed, 1), (stays, 2)):
+        os.rename(os.path.join(q, "%020d-%d-%d" % (int(T0 * 1e9), 0, i)), os.path.join(q, "%020d-%d-%d" % (int(T0 * 1e9), p.pid, i)))
+    kills, got = [], []
+    try:
+        for i in range(2):
+            t, log = ticker(tmp, T0 + 60 * i, main_repo=mainc, killer=lambda pid, s: kills.append((pid, s)))
+            t.tick()
+            got.append(list(kills))
+        lines = log_lines(log)
+        check(got[0] == [] and got[1] == [(landed.pid, signal.SIGTERM)] and len(lines) == 1
+              and "already on" in lines[0] and str(landed.pid) in lines[0],
+              "a-publish-whose-work-is-on-main-is-ended-after-two-looks: kills after each look %s, lines %r"
+              % (got, lines))
+    finally:
+        for p in (landed, stays):
+            p.kill()
+            p.communicate()
+
+
+def t_a_gate_that_cannot_be_read_reads_unknown(tmp):
+    gate = os.path.join(tmp, "rm", ".treecheck-slots")
+    os.makedirs(gate)
+    os.chmod(gate, 0)
+    try:
+        if os.access(gate, os.R_OK):            # root reads it anyway: this case cannot be staged here
+            check(True, "a-gate-that-cannot-be-read-reads-unknown: SKIPPED (this user reads a mode-0 folder)")
+            return
+        readings = []
+        for i in range(2):
+            t, log = ticker(tmp, T0 + 60 * i)
+            t.tick()
+            readings.append(json.load(open(os.path.join(tmp, "rm", W.HOME, "reading.json")))["gates"][W.WIDE])
+        lines = log_lines(log)
+        check(readings == ["unknown", "unknown"] and len(lines) == 1 and "unknown, not free" in lines[0],
+              "a-gate-that-cannot-be-read-reads-unknown: readings %s, lines %r" % (readings, lines))
+    finally:
+        os.chmod(gate, 0o755)
+    t, log = ticker(tmp, T0 + 120)
+    t.tick()
+    lines = log_lines(log)
+    check(len(lines) == 2 and "read again" in lines[1], "a-gate-that-cannot-be-read-reads-unknown: one line when it reads "
+          "again (%r)" % lines[1:])
+
+
+def t_the_relay_carries_each_host_line_once(tmp):
+    """Archmagi relays each new outcome line of the other machine once; a host that cannot be read reads unknown, said
+    once until it reads again."""
+    rec = {"at": W.iso(T0), "host": "SteveDesktop", "kind": "ended-on-main", "key": "k1", "text": "the publish pid 7 X"}
+    reading = {"at": W.iso(T0), "host": "SteveDesktop", "gates": {}}
+    answers = [(None, "ssh timed out"), (None, "ssh timed out"),
+               (json.dumps(rec) + "\n\nREADING\n" + json.dumps(reading), None),
+               (json.dumps(rec) + "\n\nREADING\n" + json.dumps(reading), None)]
+    counts = []
+    for i, ans in enumerate(answers):
+        t, log = ticker(tmp, T0 + 30 * i, relay=True, ssh=lambda target, cmd, a=ans: a)
+        t.tick()
+        counts.append(len(log_lines(log)))
+    lines = log_lines(log)
+    check(counts == [1, 1, 3, 3] and "unknown, not free" in lines[0] and "read again" in lines[1]
+          and "SteveDesktop (relayed): the publish pid 7 X" in lines[2],
+          "the-relay-carries-each-host-line-once: lines after each tick %s (%r)" % (counts, lines))
+
+
+def main():
+    for t in (t_a_dead_holders_record_is_cleared_and_said, t_a_held_slot_whose_holder_is_dead_is_said,
+              t_a_dead_waiters_ticket_is_removed_and_said, t_a_waiter_stuck_beside_a_free_slot_is_said_once,
+              t_a_publish_whose_work_is_on_main_is_ended_after_two_looks, t_a_gate_that_cannot_be_read_reads_unknown,
+              t_the_relay_carries_each_host_line_once):
+        tmp = tempfile.mkdtemp(prefix=t.__name__[2:20] + "-", dir=BASE)
+        try:
+            t(tmp)
+        except Exception as e:  # noqa: BLE001 - a crash of one test is a red of that promise, named
+            check(False, "%s crashed: %r" % (t.__name__[2:].replace("_", "-"), e))
+    print("%s: %d red" % ("RED" if FAILS else "GREEN", len(FAILS)))
+    return 1 if FAILS else 0
+
+
+PLANTS = [
+    ("record-not-cleared", "a-dead-holders-record-is-cleared-and-said",
+     "                os.ftruncate(fd, 0)               # under", "                pass  # os.ftruncate(fd, 0)  # under"),
+    ("inherited-lock-unsaid", "a-held-slot-whose-holder-is-dead-is-said",
+     '            elif state == "held" and pid and not s["alive"]:', '            elif False:'),
+    ("dead-ticket-kept", "a-dead-waiters-ticket-is-removed-and-said",
+     "                    if act:\n                        os.unlink(p)", "                    if False:\n                        os.unlink(p)"),
+    ("stuck-said-every-tick", "a-waiter-stuck-beside-a-free-slot-is-said-once",
+     "                if not self.confirmed(key):\n                    continue\n                cause",
+     "                self.confirmed(key)\n                cause"),
+    ("killed-at-first-look", "a-publish-whose-work-is-on-main-is-ended-after-two-looks",
+     "        return first is not None and self.now - first >= CONFIRM_S", "        return True"),
+    ("cherry-decides", "a-publish-whose-work-is-on-main-is-ended-after-two-looks",
+     "    v, sha, why = landed_content.on_main(clone, \"HEAD\", \"origin/main\", main_repo=main_repo)",
+     "    r = subprocess.run(['git', 'cherry', 'origin/main', 'HEAD'], cwd=clone, capture_output=True, text=True)\n"
+     "    v, sha, why = (not any(l.startswith('+') for l in r.stdout.splitlines())), 'x' * 12, 'cherry'"),
+    ("unknown-reads-free", "a-gate-that-cannot-be-read-reads-unknown",
+     '                reading["gates"][gate] = "unknown"\n', '                reading["gates"][gate] = "absent"\n                continue\n'),
+    ("relay-repeats", "the-relay-carries-each-host-line-once",
+     "            if stamp <= last:\n                continue\n", ""),
+]
+
+
+def mutants():
+    src = open(os.path.join(HERE, "publish_watchdog.py")).read()
+    tmp = tempfile.mkdtemp(prefix="pwmut-", dir=BASE)
+
+    def run_copy(text, label):
+        p = os.path.join(tmp, label, "publish_watchdog.py")
+        os.makedirs(os.path.dirname(p))
+        open(p, "w").write(text)
+        # budget: danger=a plant that hangs a case holds the harness with no end; evidence=the whole selftest runs in
+        # budget: under 10 s here (2026-12-03); longest=10s, 30x
+        try:
+            r = subprocess.run([sys.executable, os.path.abspath(__file__)],
+                               env=dict(os.environ, PUBLISH_WATCHDOG_UNDER_TEST=p), capture_output=True, text=True,
+                               timeout=300)
+        except subprocess.TimeoutExpired as e:      # a plant that hangs a case names no red: a MISS, said
+            o = e.stdout.decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
+            return None, o + "\n(the copy %s ran past 300 s and was ended)" % label
+        return r.returncode, r.stdout + r.stderr
+    rc, o = run_copy(src, "control")
+    if rc != 0:
+        print("HARNESS BROKEN: the unmutated copy is red:\n" + o)
+        return 2
+    print("ok   control: the unmutated copy is green")
+    missed = []
+    for name, promise, old, new in PLANTS:
+        if old not in src:
+            print("HARNESS BROKEN: plant %s no longer applies" % name)
+            return 2
+        rc, o = run_copy(src.replace(old, new, 1), name)
+        red = [ln for ln in o.splitlines() if ln.startswith("FAIL ") and promise in ln]
+        print(("ok   " if red else "MISS ") + "plant %s: %s" % (name, red[0] if red else "no red on " + promise))
+        if not red:
+            missed.append(name)
+    print("%s: %d of %d plants caught" % ("GREEN" if not missed else "RED", len(PLANTS) - len(missed), len(PLANTS)))
+    return 1 if missed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(mutants() if "--mutants" in sys.argv else main())
