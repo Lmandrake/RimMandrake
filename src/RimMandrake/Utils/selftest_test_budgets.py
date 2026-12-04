@@ -495,6 +495,31 @@ def t_runner_sync_is_one_command():
 
 # ---- the nightly -------------------------------------------------------------------------------------------------
 
+def t_runner_sync_reports_overlay_write_failure():
+    fresh_root()
+    _, _, runner, v1 = runner_fixture()
+    VP.write(v1, ROOT)
+    git(runner, "config", VP.MARK_KEY, "true")
+    import seat_sync
+    with mock.patch.object(VP, "_write_blob", side_effect=OSError("fixture disk full")):
+        rc, out = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc != 0 and "fixture disk full" in out and "SYNCED" not in out,
+       "a failed overlay write cannot report a successful runner sync: %s %s" % (rc, out))
+
+
+def t_nightly_ends_a_running_mod_test_at_the_deadline():
+    from pathlib import Path
+
+    with tempfile.TemporaryDirectory(dir=TMP) as d:
+        probe = Path(d, "selftest_slow.py")
+        probe.write_text("import time\ntime.sleep(1)\nprint('PASS')\n")
+        plan = {"deadline": time.monotonic() + 0.2}
+        with mock.patch.object(RS, "_NIGHTLY", [plan]), mock.patch.object(RS, "_HARNESS", None):
+            result = RS._run_one(probe)
+        ok(result[1] == "UNMEASURED" and result[2] < 0.9 and "deadline" in result[3],
+           "the nightly ends a running mod test at its deadline: %s" % (result[1:],))
+
+
 def t_nightly_fits_one_hour():
     rec = rec_of({"d_fast.py": (3, 0, 10.0), "m_huge.py": (3, 0, 4000.0), "m_mid.py": (3, 1, 1000.0)})
     dk, mk, dl, ml = TB.nightly_plan(["d_fast.py"], ["m_huge.py", "m_mid.py"], rec, budget_s=3600)  # budget: fixture
@@ -507,8 +532,6 @@ def t_nightly_fits_one_hour():
         doc, _ = TB.read_left_out(ROOT)
     ok("m_huge.py" in doc["mods"] and "src/RimMandrake/Utils/m_late.py" in doc["mods"],
        "a test the hour ended before joins the left-out list: %s" % doc)
-    src = read(os.path.join(HERE, "run_selftests.py"))
-    ok(src.count("_nightly_left(") >= 3, "each runner loop of the nightly ends at the hour")
 
 
 def t_left_out_goes_to_the_weekly_pass():
@@ -590,6 +613,7 @@ TESTS = [t_door_fits_its_budget, t_door_skips_red_on_main, t_door_never_waits_fo
          t_door_cuts_a_check_at_the_budget, t_a_red_at_the_door_still_refuses, t_budget_waits_for_the_pointer,
          t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer,
          t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code, t_runner_sync_is_one_command,
+         t_runner_sync_reports_overlay_write_failure, t_nightly_ends_a_running_mod_test_at_the_deadline,
          t_nightly_fits_one_hour, t_left_out_goes_to_the_weekly_pass, t_weekly_service_reports_failure,
          t_record_skips_malformed_tip_line, t_nightly_catch_requires_previous_night_pass, t_record_counts_catches_not_noise]
 

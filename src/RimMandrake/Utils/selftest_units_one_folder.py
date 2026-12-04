@@ -166,6 +166,8 @@ def t_stevedesktop_installs_the_shared_timer_and_its_own_service_settings():
         socket.gethostname = lambda: "SteveDesktop"
         try:
             rc = OC.install(["rm-scratch-reap"], apply=True, enable=True, dest=dest, sc=sc, out=lambda _: None)
+            problems = [p for p in OC.units_problems(inst_dir=dest) if p.startswith("rm-scratch-reap.")]
+            check(not problems, "the unit check accepts the installed SteveDesktop units", problems)
         finally:
             socket.gethostname = old_host
         drop = dest / "rm-scratch-reap.service.d/90-stevedesktop.conf"

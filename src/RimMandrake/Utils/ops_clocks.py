@@ -98,6 +98,16 @@ def folder_units(d=None):
     return {n: p.read_text(encoding="utf-8") for n, p in _units_in(d or UNIT_DIR).items()}
 
 
+def host_folder_units(folder_dir=None):
+    """The definitions applicable to this host, or the explicit fixture folder."""
+    folder = folder_units(folder_dir)
+    if folder_dir is None:
+        host_dir = HOST_UNIT_DIRS.get(socket.gethostname().lower())
+        if host_dir is not None:
+            folder.update(folder_units(host_dir))
+    return folder
+
+
 def installed_units(d=None, globs=INSTALL_GLOBS):
     """-> {name: text | MASK} of what is installed, in scope; None when the install dir cannot be read."""
     d = Path(d or install_dir())
@@ -172,7 +182,7 @@ def embedded_in_tree(root=None):
 
 def units_problems(folder_dir=None, inst_dir=None, src_root=None):
     d = Path(inst_dir or install_dir())
-    return (judge_units(folder_units(folder_dir), installed_units(d), str(d)) + embedded_in_tree(src_root))
+    return (judge_units(host_folder_units(folder_dir), installed_units(d), str(d)) + embedded_in_tree(src_root))
 
 
 def _unit_of(name):
@@ -195,11 +205,7 @@ def _expand(names, folder):
 def install(names=(), apply=False, enable=False, folder_dir=None, dest=None, sc=None, out=print):
     """Write folder files into the install dir. names: units or files (none = every file that differs). -> exit code."""
     sc = sc or (lambda *a: _sc(*a))
-    folder = folder_units(folder_dir)
-    if folder_dir is None:
-        host_dir = HOST_UNIT_DIRS.get(socket.gethostname().lower())
-        if host_dir is not None:
-            folder.update(folder_units(host_dir))
+    folder = host_folder_units(folder_dir)
     dest = Path(dest or install_dir())
     inst = installed_units(dest, globs=("*",)) or {}
     todo = _expand(names, folder) if names else sorted(n for n in folder if inst.get(n) != folder[n])
@@ -482,7 +488,7 @@ def main(argv=None):
         probs = units_problems()
         for p in probs:
             print("FAIL " + p)
-        print("%s: %d unit files in %s, %d problem(s)" % ("OK" if not probs else "FAIL", len(folder_units()),
+        print("%s: %d unit files in %s, %d problem(s)" % ("OK" if not probs else "FAIL", len(host_folder_units()),
                                                          UNIT_DIR.relative_to(REPO), len(probs)))
         return 1 if probs else 0
     if cmd == "install":

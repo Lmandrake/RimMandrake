@@ -974,8 +974,10 @@ def main(argv=None) -> int:
         except (ImportError, OSError, RuntimeError, subprocess.SubprocessError) as e:
             print("verified_pointer: the overlay could not be given back: %s" % e, file=sys.stderr)
             runner = None
+    success = []
+    overlay_error = None
     try:
-        return _sync(g, a, seat)
+        rc = _sync(g, a, seat, success.append)
     finally:
         if runner is not None:
             try:
@@ -983,16 +985,23 @@ def main(argv=None) -> int:
                 if why:
                     print("verified_pointer: %s" % why, file=sys.stderr)
             except (OSError, RuntimeError, subprocess.SubprocessError) as e:
-                print("verified_pointer: the overlay could not be laid: %s" % e, file=sys.stderr)
+                overlay_error = "verified_pointer: the overlay could not be laid: %s" % e
+                print(overlay_error, file=sys.stderr)
+    if rc == 0 and overlay_error:
+        print(f"REFUSED: {overlay_error}")
+        return 1
+    for line in success:
+        print(line)
+    return rc
 
 
-def _sync(g, a, seat):
+def _sync(g, a, seat, success=print):
     try:
         if not a.no_fetch:
             g.run("fetch", "-q", "origin")
         p = plan(g, tuple(a.superseded))
         if p["already"]:
-            print(f"IN SYNC {p['head'][:9]}")
+            success(f"IN SYNC {p['head'][:9]}")
             return 0
         for subj, how in p["local"]:
             print(f"  local {subj}  [{how}]")
@@ -1011,7 +1020,7 @@ def _sync(g, a, seat):
     except Refused as e:
         print(f"REFUSED: {e}")
         return 1
-    print(f"SYNCED {p['head'][:9]} -> {p['up'][:9]}" + (f"  ({note})" if note else ""))
+    success(f"SYNCED {p['head'][:9]} -> {p['up'][:9]}" + (f"  ({note})" if note else ""))
     return 0
 
 

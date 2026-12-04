@@ -528,12 +528,22 @@ def _run_capped(path: Path, timeout: int, cap: int = 0, est: int = 0, env=None):
     elif env is not None and env.get("RM_SELFTEST_ARM"):
         import known_results as K
         env = K.armed(env)
+    deadline = (_NIGHTLY[0] or {}).get("deadline")
+    if deadline is not None and time.monotonic() >= deadline:
+        raise subprocess.TimeoutExpired("nightly mod test (hour ended before launch)", 0)
     p = subprocess.Popen(argv, cwd=cwd, text=True, env=env,
                          stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                          start_new_session=True)
     _RUNNING[p.pid] = est
     try:
-        out, err = progress_guard.communicate(p, cap_s=timeout)
+        if deadline is None:
+            out, err = progress_guard.communicate(p, cap_s=timeout)
+        else:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise subprocess.TimeoutExpired("nightly mod test (hour ended at launch)", 0)
+            cap_s = min(timeout, remaining)
+            out, err = progress_guard.communicate(p, cap_s=cap_s, poll_s=min(0.25, cap_s))
     except subprocess.TimeoutExpired:
         cg = _cgroup_of(p.pid)
         if _HARNESS and _in_harness(cg):
@@ -711,6 +721,9 @@ def _run_one(path: Path, cap: int = 0, est: int = 0, env=None) -> tuple[Path, st
         finally:
             _drop_tmp(tdir)
         if r[1] == "PASS" or INTEROP_DROP not in r[3] or attempt == INTEROP_RERUNS:
+            return r
+        deadline = (_NIGHTLY[0] or {}).get("deadline")
+        if deadline is not None and time.monotonic() + INTEROP_WAIT_S >= deadline:
             return r
         _INTEROP_RERUN[_rel(path)] = attempt + 1
         time.sleep(INTEROP_WAIT_S)
@@ -1432,6 +1445,12 @@ def _suite(args) -> int:
     wall_start = time.monotonic()
     total = len(tests)
 
+    deferred = []
+
+    def _defer(paths):
+        _nightly_left(paths)
+        deferred.extend((t, "SKIPPED", 0.0, "nightly hour ended before launch") for t in paths)
+
     def _progress(r):
         # Live line per finished test (flushed) so a long run is never silent.
         results.append(r)
@@ -1452,10 +1471,11 @@ def _suite(args) -> int:
             inflight, lane = set(), {}
             while queue or inflight:
                 end = (_NIGHTLY[0] or {}).get("deadline")
-                if end is not None and queue and time.monotonic() >= end:     # the nightly's hour ended
-                    _nightly_left(queue)
-                    queue.clear()
                 while queue and len(inflight) < workers:
+                    if end is not None and time.monotonic() >= end:
+                        _defer(queue)
+                        queue.clear()
+                        break
                     busy = {lane[f] for f in inflight}
                     pick = next((t for t in queue
                                  if _lane_of(t) not in busy - {None}
@@ -1477,13 +1497,13 @@ def _suite(args) -> int:
         for i, t in enumerate(pooled):
             end = (_NIGHTLY[0] or {}).get("deadline")
             if end is not None and time.monotonic() >= end:     # the nightly's hour ended
-                _nightly_left(pooled[i:])
+                _defer(pooled[i:])
                 break
             _progress(run_one(t))
     for i, t in enumerate(isolated):
         end = (_NIGHTLY[0] or {}).get("deadline")
         if end is not None and time.monotonic() >= end:         # the nightly's hour ended
-            _nightly_left(isolated[i:])
+            _defer(isolated[i:])
             break
         _progress(run_one(t, cap_for(t, peaks, True) if _HARNESS else 0, estimate(t, peaks)))
     wall_elapsed = time.monotonic() - wall_start
@@ -1501,10 +1521,11 @@ def _suite(args) -> int:
         except OSError:
             pass
     skipped = [(path, "SKIPPED", 0.0, why) for path, why in excluded + off_tier + reused + (quick_skipped or [])]
+    skipped.extend(deferred)
     _evidence_summary(_EVID, reused, len(elig), args.full)
     print(f"cache: {len(cached_res)} CACHED PASS, {len(cache_keys) - len(cached_res)} declared test(s) ran")
     alarm = _known_summary(kn, known_res, len(tests), wall_elapsed) if kn else 0
-    rc = report(results + cached_res + known_res, skipped, len(tests) + len(cached_res) + len(known_res) + len(skipped),
+    rc = report(results + cached_res + known_res, skipped, len(tests) + len(cached_res) + len(known_res) + len(skipped) - len(deferred),
                 wall_elapsed, contain_note, ISOLATED, args.timings,
                 quick=None if quick_skipped is None else len(quick_skipped))
     return rc or alarm
