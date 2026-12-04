@@ -3780,6 +3780,14 @@ def _wake_helpers(rec):
         print("- %s%s: %s" % (hid, " (%s)" % desc if desc else "", os.path.join(base, "subagents", hid + ".jsonl")))
 
 
+def _wake_clone_rows(rec):
+    """The scratch work carried by this restart, including work still in progress."""
+    if rec.get("aborted"):
+        return
+    for path, risks in sorted((rec.get("clones") or {}).items()):
+        yield "%s: %s" % (path, ", ".join(risks))
+
+
 def _wake_receipts(seat, cfg, rec):
     """The dead windows' receipts (helper_receipts.py): helpers that died mid-work, reports nobody read, background
     commands with no reader. Nothing here may stop the wake reaching its last line."""
@@ -3981,6 +3989,8 @@ def _compact_conductor_wake(seat, cfg, rec, args):
         add(line, account_bytes)
     for row in _live_jobs():
         add(row, account_bytes)
+    for row in _wake_clone_rows(rec):
+        add("Scratch clone with unlanded work: " + row, account_bytes)
     if account:
         add(account)
     if omitted:
@@ -4055,10 +4065,10 @@ def cmd_wake(args):
                 % (type(e).__name__, e)]
     if lost:
         print("\n== helpers LOST at the old window's checkpoint (each item has a note): pick them up\n" + "\n".join(lost))
-    if rec.get("clones") and not rec.get("aborted"):
-        print("\n== scratch clone(s) the old window left with UNLANDED work (kept): land or hand off each first")
-        for path, risks in sorted(rec["clones"].items()):
-            print("- %s: %s" % (path, ", ".join(risks)))
+    clone_rows = list(_wake_clone_rows(rec))
+    if clone_rows:
+        print("\n== scratch clone(s) with UNLANDED work at the restart (kept)")
+        print("\n".join("- " + row for row in clone_rows))
     _wake_receipts(seat, cfg, rec)
     _wake_designer_turns()
     if conductor:

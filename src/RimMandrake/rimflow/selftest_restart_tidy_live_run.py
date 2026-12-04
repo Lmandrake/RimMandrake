@@ -4,11 +4,14 @@ design/specs/2026-12-03-restart-tidy-live-run/boundary.md, each named after it (
 
     python3 src/RimMandrake/rimflow/selftest_restart_tidy_live_run.py     exit 0 PASS, 1 FAILED
 """
+import contextlib
+import io
 import os
 import shutil
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -46,7 +49,7 @@ def tidy(clones, procs):
         SR.PROC_ROOT = proc
         rs, alarms = {}, []
         SR._clone_tidy("BENCH", rs, {"clones": SR.seat_clones}, lambda **a: alarms.append(a))
-        return {os.path.basename(k): v for k, v in rs["clones"].items()}, alarms
+        return rs, alarms
     finally:
         SC.scratch_root, SC.clone_unlanded, SR.PROC_ROOT = keep
         shutil.rmtree(tmp, ignore_errors=True)
@@ -56,9 +59,26 @@ WORK = ["1 commit(s) on no remote"]
 
 
 def t_live_detached_run_does_not_ring():
-    rec, alarms = tidy({"builder": WORK}, [("builder", DETACHED)])
+    rs, alarms = tidy({"builder": WORK}, [("builder", DETACHED)])
     check(alarms == [], "a clone that a live detached run holds does not ring", alarms)
-    check(rec == {"builder": WORK}, "the restart record still names it for the wake", rec)
+    check({os.path.basename(k): v for k, v in rs["clones"].items()} == {"builder": WORK},
+          "the restart record still names it for the wake", rs)
+    sch = {"seat_restart": {"enabled": True, "seats": {"BENCH": {"kind": "conductor"}}}}
+    action = {"pid": 42, "session_id": "old", "argv": []}
+    with tempfile.TemporaryDirectory(prefix="selftest_restart_wake_") as root:
+        with patch.dict(os.environ, RM_DISPATCHER_STATE=root), \
+                patch.object(SR, "_read_schedule", return_value=(sch, None)), \
+                patch.object(SR, "_wake_door"), patch.object(SR, "_wake_words", return_value=None), \
+                patch.object(SR, "hard_stop_reason", return_value=None), \
+                patch.object(SR.doorbell, "claude_ancestor", return_value=None), \
+                patch.object(SR, "_compact_owed", return_value=[]), patch.object(SR, "_live_jobs", return_value=[]):
+            SR.write_killed("BENCH", SR._kill_record("BENCH", action, sch, rs, 1, 100))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc = SR.main(["wake", "--seat", "BENCH"])
+    check(rc == 0 and all("%s: %s" % (path, ", ".join(risks)) in out.getvalue()
+                          for path, risks in rs["clones"].items()),
+          "the default BENCH wake prints the recorded clone path and risks", out.getvalue())
 
 
 def t_every_other_unlanded_clone_rings():
