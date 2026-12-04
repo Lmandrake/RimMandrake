@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "2673adac90692d4536f2cbaf282fb0f603fcaac8bcc7ebf831a54ff567d67729",
+  "body_sha256": "df6b301f4022f0903da71e6435e8094a6bfc0c90404413b223767d35f33d4364",
   "reducer": 1,
   "shards": {
    "BACKFILL": 52164,
-   "DISPATCH": 5580,
+   "DISPATCH": 6261,
    "HOLDER.run-1796262080": 2188,
    "HOLDER.run-1796403488": 3713,
    "HOLDER.run-1796416660": 2705
@@ -309,7 +309,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 112,
+  "events": 114,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -660,10 +660,10 @@
   "reducer": 1,
   "session": {
    "ceiling": 400000,
-   "context_tokens": 443144,
-   "rotate_due": true,
-   "session_id": "4e7ab0a1-51ed-439f-b6c0-2643cbd54ae0",
-   "ts": "2026-12-04T20:30:43Z"
+   "context_tokens": 277714,
+   "rotate_due": false,
+   "session_id": "09787bef-65d0-4dde-ba60-d1bbd4b008e9",
+   "ts": "2026-12-04T21:14:04Z"
   },
   "shards": [
    "BACKFILL",

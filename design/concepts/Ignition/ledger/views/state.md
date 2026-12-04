@@ -1,8 +1,8 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":5580,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705} body_sha256=1e4ef93de4b70d8fb8e494a160c76c18765e9781438b6bc7347e3d2575978fc4 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":6261,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705} body_sha256=0d87b6eac947f32793bccbf0e4ad29d17e0ae0a588994f0f0e926d1cd1afb4af -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 112 events in 5 shards · reducer 1
+version 0.1.0 · stage in_game · 114 events in 5 shards · reducer 1
 holder lease run-1796416660, token 4, last active 2026-12-04T21:09:27Z
-holder session 4e7ab0a1-51ed-439f-b6c0-2643cbd54ae0, context 443144 of ceiling 400000 — ROTATE DUE
+holder session 09787bef-65d0-4dde-ba60-d1bbd4b008e9, context 277714 of ceiling 400000
 
 ## Last checkpoint (HOLDER.run-1796416660, 2026-12-04T21:09:27Z)
 - done: visit-1 steward: fix reads 5a451250 sound, d762a805 sound, 0187fe65 fixed at b7f57b81 (reviews 9c7a32cc); advanced to in_game; pipeline: earlier-visit reader fixes stay owed (fb5a784a, fresh-read test gap closed 5860adaa)
@@ -98,6 +98,6 @@ spend recorded: USD 0.00, 0 tokens
 - finding:RIMMANDRAKE_WRITE_IGNITION_SCOPE_MENU_FLOOR_THEN_EVERY_IDEA verified 4592166d8055bedde64369b965f03876b5a47489
 
 ## Left out
-- the full history: 112 events (views/history.md; never read whole)
+- the full history: 114 events (views/history.md; never read whole)
 
-cursor: t=2026-12-04T21:09:27Z.1796418567118814920 (modledger.py since --mod Ignition t=2026-12-04T21:09:27Z.1796418567118814920 prints what changed after this packet)
+cursor: t=2026-12-04T21:14:04Z.1796418844416546891 (modledger.py since --mod Ignition t=2026-12-04T21:14:04Z.1796418844416546891 prints what changed after this packet)
