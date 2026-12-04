@@ -104,17 +104,17 @@ check("queues/testq: a pending job its door refuses now reads 0, not a stall", _
 (_td / "pending" / "J2.json").write_text(json.dumps({"id": "J2", "mod": "Free"}))
 os.utime(_td / "pending" / "J2.json", (_qn - 1800, _qn - 1800))
 check("queues/testq: a job beside it that the door lets through still stalls from its own start",
-      29 <= _ts()["v"] <= 31, _ts())
+      29 <= (_ts()["v"] or 0) <= 31, _ts())
 (_td / "pending" / "J2.json").unlink()
 def _door_down(jobs):
     raise OSError("control store unreadable")
 OW.TESTQ_DOOR = _door_down
 check("queues/testq: a door that cannot be asked counts every pending job (rings, never a calm 0)",
-      59 <= _ts()["v"] <= 61, _ts())
+      59 <= (_ts()["v"] or 0) <= 61, _ts())
 OW.TESTQ_DOOR = None
 _path0 = list(sys.path)
-check("queues/testq: the real door is testq.pending_refusals", getattr(OW.testq_door(), "__name__", "")
-      == "pending_refusals", OW.testq_door())
+_door = getattr(OW, "testq_door", lambda: None)()
+check("queues/testq: the real door is testq.pending_refusals", getattr(_door, "__name__", "") == "pending_refusals", _door)
 check("queues/testq: asking the real door leaves our import path first (testq's repeat_guard.py shadows no other)",
       sys.path[:len(_path0)] == _path0 and str(HERE / "testq") in sys.path, sys.path[:4])
 OW.TESTQ_DOOR = lambda jobs: {}     # no later fixture asks the live control store
