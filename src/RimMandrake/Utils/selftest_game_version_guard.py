@@ -350,8 +350,12 @@ def _msbuild_probe(dotnet, tmp):
     check(result.returncode != 0 and "RimWorld version guard:" in output and NEW.split()[0] in output
           and "target '1.6'" in output and "RimWorldExpectedVersion" in output,
           "MSBuild rejects the 1.7 override against the version in the props (%s)" % output.strip())
+    install("B", OLD)
+    selects("B", "MSBuild selects ArchSmall ahead of a matching backup")
+    install("D", OLD)
+    selects("D", "MSBuild selects Steam D: ahead of matching ArchSmall and backup installs")
     install("C", OLD)
-    selects("C", "MSBuild selects Steam C: ahead of a matching backup")
+    selects("C", "MSBuild selects Steam C: ahead of matching Steam D:, ArchSmall, and backup installs")
 
 
 def t_a_build_without_a_c_workshop_finds_the_workshop_mods_of_the_expected_version(tmp):
@@ -588,7 +592,7 @@ def t_an_msbuild_probe_that_cannot_take_its_reading_is_not_a_fail(tmp):
     check(not fails and "COULD NOT LOOK real MSBuild probe:" in out and "TimeoutExpired" in out,
           "an msbuild call that meets its deadline is could-not-look (%d fails)" % len(fails))
     fails, out = read("wrong")
-    check(len(fails) == 3 and "COULD NOT LOOK" not in out,
+    check(len(fails) == 5 and "COULD NOT LOOK" not in out,
           "a wrong answer from an msbuild that runs stays a FAIL (%d fails)" % len(fails))
 
 
