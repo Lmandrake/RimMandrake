@@ -1600,7 +1600,9 @@ def door_bypass(env_name, top):
         with open(DOOR_BYPASS_FILE) as f:
             line = f.readline().strip()
         return "host bypass file: %s" % (line or "no reason written")
-    except OSError:
+    except (OSError, UnicodeError) as exc:
+        if not isinstance(exc, FileNotFoundError):
+            print(f"WARNING: could not read publish bypass file {DOOR_BYPASS_FILE}: {exc}. Running checks.", file=sys.stderr)
         return ""
 
 

@@ -99,10 +99,8 @@ TIER_WHEN = {"deployed": "live-install check — run `run_selftests.py --tier de
 
 
 def _head(path: Path) -> str:
-    try:
-        return "".join(path.open(encoding="utf-8", errors="replace").readlines()[:40])
-    except OSError:
-        return ""
+    with path.open(encoding="utf-8", errors="replace") as header:
+        return "".join(itertools.islice(header, 40))
 
 
 def tier_of(path: Path) -> str:
@@ -111,10 +109,14 @@ def tier_of(path: Path) -> str:
 
 
 def select_tier(tests, tier: str):
-    """(to run, [(path, why skipped)]) for --tier default|deployed|all. An unknown tag is an error, never a skip."""
+    """(to run, [(path, why skipped)]) for --tier default|deployed|all. Unknown or unreadable tags are errors."""
     run, skipped, bad = [], [], []
     for t in tests:
-        tt = tier_of(t)
+        try:
+            tt = tier_of(t)
+        except OSError as exc:
+            bad.append(f"{t}: could not read selftest header: {exc}")
+            continue
         if tt not in TIERS:
             bad.append(f"{_rel(t) or t}: unknown selftest-tier {tt!r} (known: {', '.join(TIERS)})")
         elif tier == "all" or tt == tier:
@@ -404,7 +406,7 @@ def _harness_child(argv: list) -> int:
     rc = subprocess.call(argv, env=env) if argv else 0
     base = "/sys/fs/cgroup" + cg
     ev = _kv(base + "/memory.events")
-    rep = {"ok": True, "placement": cg, "oom_kill": ev.get("oom_kill", 0),
+    rep = {"ok": True, "placement": cg, "oom_kill": ev.get("oom_kill"),
            "max_events": ev.get("max", 0), "peak": _read_int(base + "/memory.peak"),
            "cap": _read_int(base + "/memory.max"), "rc": rc}
     print(_MARKER + json.dumps(rep), file=sys.stderr, flush=True)
@@ -479,10 +481,12 @@ def probe_harness():
     return {"slice_cg": slice_cg, "max": mx}, None
 
 
-def _slice_in_use() -> int:
+def _slice_in_use() -> int | None:
     """Live working set of the whole pen (ours AND any other runner's): memory.current
     minus inactive file cache, which the kernel reclaims before it OOM-kills."""
-    cur = _read_int(_HARNESS["slice_cg"] + "/memory.current") or 0
+    cur = _read_int(_HARNESS["slice_cg"] + "/memory.current")
+    if cur is None:
+        return None
     return max(0, cur - _kv(_HARNESS["slice_cg"] + "/memory.stat").get("inactive_file", 0))
 
 
@@ -504,12 +508,15 @@ def admit(est: int) -> bool:
     """Room for one more test of size est? Always yes when nothing of ours is running."""
     if not _RUNNING:
         return True
+    in_use = _slice_in_use()
+    if in_use is None:
+        return False
     pending = 0
     for pid, e in list(_RUNNING.items()):
         cg = _cgroup_of(pid)
         cur = _read_int(f"/sys/fs/cgroup{cg}/memory.current") if cg else None
         pending += max(0, e - (cur or 0))  # reserved but not yet touched
-    return _slice_in_use() + pending + est <= _HARNESS["max"] - HEADROOM
+    return in_use + pending + est <= _HARNESS["max"] - HEADROOM
 
 
 def _run_capped(path: Path, timeout: int, cap: int = 0, est: int = 0, env=None):
@@ -628,6 +635,8 @@ def classify(rc: int, out: str, rep=None, cap: int = 0) -> tuple[str, str]:
         # genuine failure in the same output.
         return "UNMEASURED", "printed the unmeasured phrase" + (" and exited 0" if rc == 0 else f" (rc {rc})")
     if rc == 0:
+        if rep is not None and rep.get("oom_kill", 0) is None:
+            return "CRASH", "harness error: could not read oom_kill from memory.events"
         return "PASS", ""
     tb = out.rfind("Traceback (most recent call last)")
     if tb >= 0:
@@ -1384,7 +1393,11 @@ def _suite(args) -> int:
     global _EVID
     import suite_evidence as E
     store = E.Store(REPO_ROOT, STATE_DIR)
-    elig = {t: why for t in tests if _rel(t) and (why := E.eligible(t, _head(t)))}
+    try:
+        elig = {t: why for t in tests if _rel(t) and (why := E.eligible(t, _head(t)))}
+    except OSError as exc:
+        print(f"selftest header error: {exc}", file=sys.stderr)
+        return 1
     _EVID = {"store": store, "eligible": elig, "recorded": [], "unrecorded": [], "mod": E}
     reused = []
     if not (args.full or args.no_cache):        # --no-cache ignores every stored answer, evidence records included

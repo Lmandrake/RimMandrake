@@ -1,0 +1,16 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_unreadable_fallbacks.py",
+  "seconds": 10,
+  "inputs": [
+    "src/RimMandrake/Utils/run_selftests.py",
+    "src/RimMandrake/Utils/publish.py",
+    "src/RimMandrake/Utils/could_not_look_lint.py",
+    "src/RimMandrake/Utils/could_not_look_allowlist.json",
+    "src/RimMandrake/Utils/scene.py",
+    "src/RimMandrake/Utils/seat_sync.py",
+    "src/RimMandrake/Utils/test_budget.py",
+    "src/RimMandrake/Utils/verified_pointer.py",
+    "design/specs/2026-12-04-runner-unreadable-fallbacks/boundary.md"
+  ],
+  "_why": "Cover the header, memory and bypass decisions and the caller review of the 20 lint findings"
+}
