@@ -339,6 +339,42 @@ def t_game_a_s_list_is_read_on_every_machine(tmp):
             os.environ["RM_GAME_A_USERDATA"] = keep[2]
 
 
+def t_a_composed_list_carries_the_version_of_its_game(tmp):
+    """Steve1 (1.7.5028), 8:50 AM PST 2026-12-04: modlist_swap.py --minimal copied the stored MINIMAL list, stamped
+    1.6.4871 rev590, over the live list; modcheck's compose_test_list appended the mods and kept that stamp; the game
+    logged "Mods config data is from version 1.6.4871 rev590 while we are running 1.7.5028 rev893. Resetting." and came up
+    on Core alone, with no bridge. A composed list carries the version of the game that reads it."""
+    sys.path.insert(0, os.path.join(HERE, "modcheck"))
+    import runner
+    import modset_builder
+
+    def compose(stamp, game, ids=("a.mod",)):
+        p = os.path.join(tempfile.mkdtemp(dir=tmp), "ModsConfig.xml")
+        _write(p, "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<ModsConfigData>\n%s  <activeMods>\n"
+                  "    <li>ludeon.rimworld</li>\n    <li>ray1203.simplecamerasetting</li>\n  </activeMods>\n"
+                  "</ModsConfigData>\n" % ("  <version>%s</version>\n" % stamp if stamp else ""))
+        keep = modset_builder.game_version
+        modset_builder.game_version = lambda: game
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                runner.compose_test_list(list(ids), config_path=p, zoom_installed=True)
+        finally:
+            modset_builder.game_version = keep
+        text = open(p, encoding="utf-8").read()
+        return re.findall(r"<version>([^<]*)</version>", text), text
+    got, text = compose("1.6.4871 rev590", "1.7.5028 rev893")
+    check(got == ["1.7.5028 rev893"] and "<li>a.mod</li>" in text,
+          "a composed list's 1.6 stamp is replaced by the 1.7 game's version, the mod still composed (%s)" % got)
+    got, _ = compose("1.7.4999 rev1", "1.7.5028 rev893")
+    check(got == ["1.7.4999 rev1"], "the same major.minor is kept as it is (%s)" % got)
+    got, _ = compose(None, "1.7.5028 rev893")
+    check(got == ["1.7.5028 rev893"], "a list with no stamp gains the game's (%s)" % got)
+    got, _ = compose("1.6.4871 rev590", None)
+    check(got == ["1.6.4871 rev590"], "a game version that cannot be read leaves the file's own stamp (%s)" % got)
+    got, _ = compose("1.6.4871 rev590", "1.7.5028 rev893", ids=("ray1203.simplecamerasetting",))
+    check(got == ["1.7.5028 rev893"], "the stamp is fixed even when no mod is added (%s)" % got)
+
+
 def _install_case(tmp, src_ver, dst_has_exe, refresh, dst_has_appid=False):
     case = tempfile.mkdtemp(dir=tmp)
     src, dst = os.path.join(case, "a"), os.path.join(case, "b", "game")
@@ -852,6 +888,7 @@ def main():
                    t_a_kept_copy_takes_no_file_from_a_source_of_another_version,
                    t_a_refresh_from_a_1_7_install_makes_a_whole_1_7_copy,
                    t_game_a_s_list_is_read_on_every_machine,
+                   t_a_composed_list_carries_the_version_of_its_game,
                    t_the_reading_counts_each_game_off_the_expected_version, t_the_standing_reading_rings_one_fixed_alarm,
                    t_the_build_reads_managed_assemblies_of_the_expected_version,
                    t_a_build_without_a_c_workshop_finds_the_workshop_mods_of_the_expected_version,

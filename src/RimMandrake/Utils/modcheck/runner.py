@@ -737,6 +737,25 @@ def deploy_args_for(mod_folder, root=None):
     return [a for n in ordinary for a in ("--mod", n)]
 
 
+def stamp_list_version(xml):
+    """-> xml whose <version> is the version of the game that reads the list (modset_builder.game_version) when its
+    major.minor differs, or is added when absent; unchanged when that version cannot be read. RimWorld resets a list of
+    another major.minor to Core alone: Steve1 (1.7.5028) at 8:50 AM PST 2026-12-04 read the MINIMAL list's 1.6.4871 stamp,
+    logged "Mods config data is from version 1.6.4871 rev590 while we are running 1.7.5028 rev893. Resetting." and came up
+    with no bridge (RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX)."""
+    import re
+    sys.path.insert(0, _UTILS)
+    import modset_builder as MB
+    have = MB.game_version()
+    if not have or MB._major_minor(have) is None:
+        return xml
+    m = re.search(r"<version>([^<]*)</version>", xml)
+    if m:
+        return xml if MB._major_minor(m.group(1)) == MB._major_minor(have) else xml[:m.start(1)] + have + xml[m.end(1):]
+    return re.sub(r"(\s*)<activeMods>", lambda g: "%s<version>%s</version>%s<activeMods>" % (g.group(1), have, g.group(1)),
+                  xml, count=1)
+
+
 def compose_test_list(package_ids, config_path=None, zoom_installed=None):
     """Append `package_ids` (the mods under test) to the live ModsConfig's
     <activeMods>, after `modlist_swap.py --minimal --apply` has made MINIMAL
@@ -778,7 +797,7 @@ def compose_test_list(package_ids, config_path=None, zoom_installed=None):
         else:
             print("modcheck: %s is not installed on this host; composing without a zoom mod" % zoom_guard.ZOOM,
                   flush=True)
-    fixed = zoom_guard.lower_text(xml)
+    fixed = stamp_list_version(zoom_guard.lower_text(xml))
     if add or fixed != xml:
         lis = "".join("    <li>%s</li>\n" % p for p in add)
         xml = fixed.replace("</activeMods>", lis + "  </activeMods>")

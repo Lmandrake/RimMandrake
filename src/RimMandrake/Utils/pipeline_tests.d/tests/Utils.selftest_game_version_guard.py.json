@@ -11,7 +11,10 @@
     "src/RimMandrake/Utils/ops_watch_rules.json",
     "src/Directory.Build.props",
     "infrastructure/stevedesktop/rw_game.sh",
-    "src/RimMandrake/bridgetools/build.py"
+    "src/RimMandrake/bridgetools/build.py",
+    "src/RimMandrake/Utils/modcheck/runner.py",
+    "src/RimMandrake/Utils/modset_builder.py",
+    "src/RimMandrake/bridgetools/closure_scan.py"
   ],
-  "_why": "the RimWorld version guard (RIMMANDRAKE_PROTECT_ONE_SIX_GAMES_STEAM_UPDATED_ARCHBIG)"
+  "_why": "the RimWorld version guard (RIMMANDRAKE_PROTECT_ONE_SIX_GAMES_STEAM_UPDATED_ARCHBIG); the move of the games to 1.7 (RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX)"
 }
