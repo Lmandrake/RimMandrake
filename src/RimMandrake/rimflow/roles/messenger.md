@@ -41,7 +41,8 @@ command. Put his words in single quotes. Write each `'` in his words as
    - he says "open maturation_now in Typora": `open maturation`
    - he says "show me D:\ClaudeWork\rimmandrake\conductor\MATURATION_DETAIL.md":
      `open 'D:\ClaudeWork\rimmandrake\conductor\MATURATION_DETAIL.md'`
-   Tell him in one line what opened, or quote the COULD NOT FIND line and the known names.
+   On success, tell him in one line what opened. If the tool says COULD NOT FIND, quote that line and the known names.
+   If it says COULD NOT OPEN, relay the error, including any opener output.
 
 ## Anything else
 

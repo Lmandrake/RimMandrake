@@ -160,7 +160,7 @@ def t_messenger_open_shows_it():
     os.environ["WSL_DISTRO_NAME"] = "Ubuntu"
     d = tempfile.mkdtemp(prefix="messenger_open_")
     os.makedirs(os.path.join(d, "a folder"))
-    for name in ("page one.md", "notes.txt", "view.html", "it's.md", "x'; Remove-Item C:\\ -Recurse; '.md"):
+    for name in ("page one.md", "notes.markdown", "notes.txt", "view.html", "it's.md", "x'; Remove-Item C:\\ -Recurse; '.md"):
         with open(os.path.join(d, name), "w") as f:
             f.write("x")
     before = sorted(os.listdir(d))
@@ -184,12 +184,14 @@ def t_messenger_open_shows_it():
     sc = _ps_script(calls[0]) if len(calls) == 1 else None
     check(rc == 0 and sc is not None and "D:\\ClaudeWork\\augur\\dashboard\\FLEET_NOW.md" in sc and M.TYPORA in sc,
           "messenger-open-shows-it (FLEET, any letter case, opens FLEET_NOW.md in Typora)", (rc, text, sc))
-    # a WSL path to a markdown file, with spaces
+    # WSL paths for both Markdown extensions, including a name with spaces
+    for name in ("page one.md", "notes.markdown"):
+        q = os.path.join(d, name)
+        rc, text, calls = one(q)
+        sc = _ps_script(calls[0]) if len(calls) == 1 else None
+        check(rc == 0 and sc is not None and _ps_quoted('"%s"' % unc(q)) in sc and M.TYPORA in sc,
+              "messenger-open-shows-it (%s opens in Typora)" % name, (rc, text, sc))
     p = os.path.join(d, "page one.md")
-    rc, text, calls = one(p)
-    sc = _ps_script(calls[0]) if len(calls) == 1 else None
-    check(rc == 0 and sc is not None and _ps_quoted('"%s"' % unc(p)) in sc and M.TYPORA in sc,
-          "messenger-open-shows-it (a WSL path to a markdown file opens in Typora)", (rc, text, sc))
     # a Windows path: read as its /mnt form, opened by its Windows form
     seen = []
     rc, text, calls = one("D:/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.md",
@@ -241,6 +243,10 @@ def t_messenger_open_shows_it():
     rc, text = M.open_target(p, run=r)
     check(rc == 1 and "cannot be run" in text and text.startswith("READ AT"),
           "messenger-open-shows-it (an opener that fails says so)", text)
+    with open(os.path.join(HERE, "roles", "messenger.md"), encoding="utf-8") as f:
+        open_role = f.read().split("**Open a file or page on his screen.**", 1)[-1].split("## Anything else", 1)[0]
+    check("COULD NOT OPEN" in open_role,
+          "messenger-open-shows-it (the role tells him about an opener failure)")
     # the command line
     r3 = subprocess.run([sys.executable, os.path.join(HERE, "messenger.py"), "open"],
                         capture_output=True, text=True, env=dict(os.environ), timeout=60)
@@ -476,6 +482,8 @@ def mutants():
         ("messenger.py", 'TYPORA = r"C:\\Program Files\\Typora\\Typora.exe"', 'TYPORA = r"C:\\Windows\\notepad.exe"',
          "markdown opens in another program"),
         ("messenger.py", "        if ext in MARKDOWN:", "        if False:", "markdown opens with show.sh"),
+        ("messenger.py", 'MARKDOWN = (".md", ".markdown")', 'MARKDOWN = (".md",)',
+         ".markdown opens with show.sh"),
         ("messenger.py", "s.replace(\"'\", \"''\")", "s", "a quote in his path ends the PowerShell string"),
         ("messenger.py", "Start-Process -FilePath chrome.exe -ArgumentList %s\" % _ps_str(target)",
          "Start-Process -FilePath msedge.exe -ArgumentList %s\" % _ps_str(target)", "a web address opens in Edge"),
