@@ -1,3 +1,5 @@
 A fix to code that a runner clone runs (ops_watch, the ticks in ~/rm/dispatch on Archmagi) is not live when ./publish lands it: the runner runs the code of the last-verified pointer (verified_pointer.py show), which moves only when the tip check passes the range. Read the pointer before you call an ops fix running, and shape the item with a check on the pointer, not on origin/main.
+
+The exception: the overlay (verified_pointer.lay) never overlays a path that the pointer lacks, so a NEW file runs at HEAD's bytes until the tip check passes it. A tool that a runner clone needs while the pointer is held on a red must be a new file; an edit to an existing file stays at the pointer's old bytes. Seen: pointer_pull.py ran on SteveDesktop while Archmagi's pointer was held at 71ef9bfad96d on four reds (2026-12-04).
 item: OPS_TESTQ_UNSTICK_ECPK_LZZW
 home: skills/using-rimflow/references/traps.md
