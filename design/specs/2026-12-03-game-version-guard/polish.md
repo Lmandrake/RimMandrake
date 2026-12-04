@@ -16,3 +16,6 @@ today. Each line names its risk. None is a ticket.
   guard. The variable is a deliberate override.
 - `src/RimMandrake/Utils/game_versions.json`: record: no test reads the shipped file; a test that pinned its lines would
   pin a ruling that the Conductor changes, so none is owed.
+- `src/RimMandrake/Utils/selftest_game_version_guard.py`: risk: a game kept on another version is tested only through
+  `game_version.py refuse`; `game_instance.launch` could ignore the per-game setting and the suite would stay green.
+  Repair: run both ArchBig exception cases through the fake world's launch (fresh read of 8f73028b00, test gap).
