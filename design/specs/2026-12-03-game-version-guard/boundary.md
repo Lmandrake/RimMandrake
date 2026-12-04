@@ -87,7 +87,8 @@ testing only."* So the reading rings one fixed alarm item and starts nothing els
 - **the-reading-counts-each-game-off-the-expected-version.** `game_version.check()` gives one row per game of this
   machine (`game_instance.instances()`): its folder, its `Version.txt`, `match` true or false, or `could_not_look`; for
   a Steam-managed install also the manifest's `buildid`, `TargetBuildID`, `BetaKey` and `AutoUpdateBehavior`, and
-  `steam_update_pending` when `TargetBuildID` differs from `buildid`.
+  `steam_update_pending` when both build IDs are present and `TargetBuildID` differs from `buildid`.
+  `TargetBuildID` `0` means no update is queued.
 - **the-standing-reading-rings-one-fixed-alarm.** `ops_watch.rimworld_version_reading` writes
   `disk.rimworld_version_off`: MEASURED, the count of games, here and on each ssh host, that read another `major.minor`
   or that Steam will update, with a cause that names each. When no game could be read it is UNMEASURED, never 0. The

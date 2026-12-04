@@ -1,4 +1,4 @@
-<Project>
+<Project TreatAsLocalProperty="RimWorldExpectedVersion">
   <!--
     HARMONY_PATH_REPAIR_CURRENT_WENT_MISSING: one place resolves the Harmony
     reference. Imported BEFORE each csproj body, so this HarmonyDll wins over the
@@ -32,7 +32,7 @@
   <PropertyGroup>
     <!-- THE ONE SETTING: the RimWorld major.minor our work expects. game_version.py reads this element too. Change it
          only when the owner moves the project to another RimWorld version. -->
-    <RimWorldExpectedVersion Condition="'$(RimWorldExpectedVersion)' == ''">1.6</RimWorldExpectedVersion>
+    <RimWorldExpectedVersion>1.6</RimWorldExpectedVersion>
     <_RwInstC>C:\Program Files (x86)\Steam\steamapps\common\RimWorld</_RwInstC>
     <_RwInstD>D:\SteamLibrary\steamapps\common\RimWorld</_RwInstD>
     <_RwInstB>D:\ClaudeWork\rimmandrake\instances\b\game</_RwInstB>

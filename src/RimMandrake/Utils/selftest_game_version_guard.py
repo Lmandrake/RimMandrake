@@ -2,13 +2,13 @@
 """selftest_game_version_guard.py - the RimWorld version guard (design/specs/2026-12-03-game-version-guard/boundary.md).
 
 One section per promise of the page, named as the promise. Fake installs and fake games (fake_two_games.py); no game,
-no Windows, no Steam. The MSBuild promise is read here from the props text; its real build was read red and green with
-dotnet on Archmagi (the commit names the logs).
+no Steam. The MSBuild probe evaluates the real props with fake installs when dotnet is available.
 """
 import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -239,6 +239,61 @@ def t_the_build_reads_managed_assemblies_of_the_expected_version(tmp):
           "a target before compile stops a build against another version")
 
 
+    dotnet = shutil.which("dotnet")
+    windows_dotnet = "/mnt/c/Program Files/dotnet/dotnet.exe"
+    use_wslpath = not dotnet and shutil.which("wslpath") and os.path.isfile(windows_dotnet)
+    if use_wslpath:
+        dotnet = windows_dotnet
+    if not dotnet:
+        print("skip real MSBuild probe: dotnet unavailable")
+        return
+
+    def build_path(path):
+        if use_wslpath:
+            return subprocess.check_output(["wslpath", "-w", path], text=True).strip()
+        return path
+
+    probe = tempfile.mkdtemp(dir=tmp)
+    project = os.path.join(probe, "probe.proj")
+    shutil.copyfile(os.path.join(F.REPO, "src", "Directory.Build.props"), os.path.join(probe, "guard.props"))
+    _write(project, '<Project><Import Project="guard.props" />'
+                    '<Target Name="Probe" DependsOnTargets="RimMandrakeRimWorldVersionWrong">'
+                    '<Message Importance="high" Text="MANAGED=$(RimWorldManaged)" /></Target></Project>')
+    installs = {key: os.path.join(probe, key) for key in "CDBK"}
+
+    def managed(key):
+        return os.path.join(installs[key], "RimWorldWin64_Data", "Managed")
+
+    def install(key, version):
+        _write(os.path.join(installs[key], "Version.txt"), version)
+        _write(os.path.join(managed(key), "Assembly-CSharp.dll"), "")
+
+    def run(*properties):
+        return subprocess.run(
+            [dotnet, "msbuild", build_path(project), "-nologo", "-t:Probe",
+             *("-p:_RwInst%s=%s" % (key, build_path(path)) for key, path in installs.items()), *properties],
+            capture_output=True, text=True, timeout=60,
+        )
+
+    def selects(key, label):
+        result = run()
+        expected = "MANAGED=" + build_path(managed(key))
+        lines = result.stdout.replace("\\", "/").splitlines()
+        check(result.returncode == 0 and expected.replace("\\", "/") in [line.strip() for line in lines],
+              "%s (%s)" % (label, (result.stdout + result.stderr).strip()))
+
+    install("C", NEW)
+    install("K", OLD)
+    selects("K", "MSBuild selects the backup when it is the only matching install")
+    result = run("-p:RimWorldExpectedVersion=1.7", "-p:RimWorldManaged=" + build_path(managed("C")))
+    output = result.stdout + result.stderr
+    check(result.returncode != 0 and "RimWorld version guard:" in output and NEW.split()[0] in output
+          and "target '1.6'" in output and "RimWorldExpectedVersion" in output,
+          "MSBuild rejects the 1.7 override against the version in the props (%s)" % output.strip())
+    install("C", OLD)
+    selects("C", "MSBuild selects Steam C: ahead of a matching backup")
+
+
 def t_a_build_without_a_c_workshop_finds_the_workshop_mods_of_the_expected_version(tmp):
     """SteveDesktop has no C: Steam library since 2026-11-11, so a csproj's C: WorkshopRoot default named no folder and
     WreckedMachines failed CS0246 on PipeSystem (probe 0 of the 1.7 move, 2026-12-03). The props fill WorkshopRoot from
@@ -258,7 +313,6 @@ def t_a_build_without_a_c_workshop_finds_the_workshop_mods_of_the_expected_versi
 
 def t_a_reader_of_game_data_gets_the_expected_version(tmp):
     """game_paths.GAME_DATA, read the way its readers read it (from game_paths import GAME_DATA), in a fresh process."""
-    import subprocess
     base = tempfile.mkdtemp(dir=tmp)
     steam = os.path.join(base, "steamapps")
     a = os.path.join(steam, "common", "RimWorld")
