@@ -1,7 +1,8 @@
 # BOUNDARY: the sweep of the ticket lane and the work bundles, Design Version 0.1.0
 
-Code: `src/RimMandrake/rimflow/lane_sweep.py` (`python3 lane_sweep.py [--regime NAME ...] [--plant NAME]`). Its
-selftest: `src/RimMandrake/rimflow/selftest_lane_sweep.py`. Item: `RIMMANDRAKE_BUILD_LANE_BUNDLE_SWEEP_FIVE_STUCK_STATES_SEEN`.
+Code: `src/RimMandrake/rimflow/lane_sweep.py` and `src/RimMandrake/rimflow/selftest_lane_sweep.py`.
+Run the sweep with `python3 lane_sweep.py [--regime NAME ...] [--plant NAME]`.
+Item: `RIMMANDRAKE_BUILD_LANE_BUNDLE_SWEEP_FIVE_STUCK_STATES_SEEN`.
 The code that it sweeps: `src/RimMandrake/rimflow/list_dispatch.py` (`tick`: gather, decide, execute; `main clear`),
 `src/RimMandrake/rimflow/work_bundle.py` (the bundle launch, overlay, `loc_plan`, `plan_restart`, `note_end`,
 `note_restart`, `READ_MEMBERS`), `src/RimMandrake/rimflow/left_open_continue.py` (`at_finish`, `run`) and
@@ -40,9 +41,11 @@ The stand-ins replace only what touches the world:
 | the worker | the model inside a run | the regime's act for that ticket's nth run, written at the run's end (40 min) |
 | helper launches | the lane's launch (`fx["launch"]`), `left_open_continue.run`'s `launch_fn` | a run record (`detached_helper.write_record`) and a scheduled end; `detached_helper.launch`, `left_open_continue.kick` and `work_bundle.launch_remote` raise |
 | the members' states | `work_bundle.read_members` (a git fetch and a script in the clone) | the real `READ_MEMBERS` script, run in this process over the sim ledger |
-| the outcome check | `list_effect.run` | fails while the ticket is open |
-| the machine | `load_now`, `os.cpu_count`, `host_facts`, `_games`, `_mods`, `_off`, `_paused`, `_held`, `_pool`, `_clone_exists` | 14 cores; the regime's outside load; no hosts, games, mods, switches or pool |
-| the account | `account_gate`, `left_open_continue.account_end_wait`, `GATES` | open |
+| the outcome check | `list_effect.run`, `RM_LIST_EFFECT_DIR` | fails while the ticket is open, with a cache in the temp folder |
+| the machine | `load_now`, `os.cpu_count`, `host_facts`, `_games`, `_mods`, `mod_work.mods`, `readiness_texts`, `_off`, `_paused`, `_held`, `_pool`, `_clone_exists` | 14 cores and the regime's outside load. No hosts, games, mods, switches or pool |
+| unit state | `role_launch.unit_state` | active while the simulated unit runs |
+| the accounts | `account_gate`, `left_open_continue.account_end_wait`, `GATES`, `codex_advice`, `codex_notice`, `gemini_available` | the Workshop account is open. Codex and Gemini have no accounts in the fixture |
+| lane settings | `list_dispatch._shipped` | one read of the seeded settings per regime |
 | the clock | `time.time` | from 2026-11-27T00:00Z |
 
 ## ACCEPTS
@@ -81,6 +84,11 @@ The stand-ins replace only what touches the world:
   the bundle in regime `home`; the shipped code shows none.
 - **shipped-code-sweeps-clean.** Over every regime, the shipped code shows no finding, every tick of every regime is
   read (at least 144 cases per regime), and the written range is swept.
+- **sweep-uses-fixture-readings.** An applied sweep with a simulated running unit makes zero calls to the host
+  account readers, mod inventory and readiness readers, or systemd unit reader. Its outcome-check cache stays in
+  the fixture directory. The lane settings are loaded once per regime. The fixture still launches and ends its
+  tickets through the Workshop tick. The selftest prints the call counts and the elapsed and CPU time of the full check.
+  Run `python3 src/RimMandrake/rimflow/selftest_lane_sweep.py`.
 
 ## LIMITS
 
@@ -95,4 +103,18 @@ The stand-ins replace only what touches the world:
 
 - **a sweep:** per regime a fresh temp folder; seed the tickets; 144 times: the due run ends and continuation steps,
   `list_dispatch.tick`, the checks, the Conductor stand-in; then the Conductor log's counts; the folder is deleted.
-- **at `./publish`:** `pipeline_tests.d` runs the selftest when a lane file changes (about 9 s).
+- **at `./publish`:** `pipeline_tests.d` runs the selftest when a lane file changes.
+
+## Publish timing
+
+The ledger item `RIMMANDRAKE_TRACE_LANE_SWEEP_PUBLISH_CHECK_TEN_MINUTES` records 622 s elapsed and
+474 s CPU while the sweep was still running on candidate `f26d45b6048d`. The publish timing record for that
+candidate has a green sweep at 645.0 s and a separate tree-check slot wait of 1,051.69 s.
+
+A 12 s profile on base `f7d75facb2` sampled eight ticks. Codex advice used 7.0 s, including 5.0 s to save
+the usage cache. Readiness used 2.5 s, mostly on Git history. After
+isolating the host reads, ten ticks still loaded the same lane settings 49 times. The check now requires one settings
+load per regime and zero host calls at the readers it measures.
+
+The full check took 19.79 s elapsed and 19.28 s CPU on Archmagi. The scoped selftest runner measured 21.2 s.
+All six plants produced their expected findings. The unplanted run read 4,555 cases across ten regimes with zero findings.

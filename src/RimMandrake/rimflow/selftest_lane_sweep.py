@@ -13,6 +13,7 @@ import os
 import tempfile
 import sys
 import time
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -122,10 +123,46 @@ def t_shipped_code_sweeps_clean():
                            "refuse", "wait"}, "shipped code: the written range is swept (%s)" % ", ".join(S.REGIMES))
 
 
+def t_sweep_uses_fixture_readings():
+    S = LS()
+    import codex_lane as CL
+    import list_dispatch as LD
+    import mod_work as MW
+    import role_launch as RL
+    import work_router as WR
+    from probe_result import empty
+
+    load_cfg = LD.load_cfg
+
+    def cfg_with_gemini():
+        cfg = load_cfg()
+        cfg["codex_lane"] = dict(cfg.get("codex_lane", {}), enabled=True, gemini=True)
+        return cfg
+
+    # Count the live calls on the old harness without performing them.
+    with (mock.patch.object(CL, "read_advice", return_value={"state": "LINE"}) as advice,
+          mock.patch.object(CL, "read_notice", return_value=None) as notice,
+          mock.patch.object(WR, "gemini_account", side_effect=empty) as gemini,
+          mock.patch.object(MW, "mods", return_value=set()) as mods,
+          mock.patch.object(LD, "readiness_texts", return_value={}) as readiness,
+          mock.patch.object(RL, "unit_state", return_value="active") as unit,
+          mock.patch.object(LD, "load_cfg", side_effect=cfg_with_gemini) as settings,
+          tempfile.TemporaryDirectory() as tmp):
+        caller_cache = os.path.join(tmp, "list_effect")
+        with mock.patch.dict(os.environ, RM_LIST_EFFECT_DIR=caller_cache):
+            sim, _ = S.run_regime("block", ticks=10)
+        isolated_cache = not os.path.exists(caller_cache)
+    for name, reader in (("Codex advice", advice), ("account notice", notice), ("Gemini sign-in", gemini),
+                         ("mod inventory", mods), ("mod readiness", readiness), ("systemd unit state", unit)):
+        chk(reader.call_count == 0, "sweep uses fixture readings: %s host calls = %d" % (name, reader.call_count))
+    chk(settings.call_count == 1, "sweep uses fixture readings: settings loads = %d (one regime)" % settings.call_count)
+    chk(isolated_cache, "sweep uses fixture readings: the caller's outcome-check cache was untouched")
+    chk(bool(sim.ran) and not sim.findings, "sweep uses fixture readings: simulated runs ended without findings")
+
+
 def main():
-    import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
-    _SM.own_world(tempfile.mkdtemp(prefix="lane_sweep_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
-    for fn in (t_block_on_a_finished_ticket_found, t_chain_limit_with_no_next_step_found,
+    started, cpu_started = time.perf_counter(), time.process_time()
+    for fn in (t_sweep_uses_fixture_readings, t_block_on_a_finished_ticket_found, t_chain_limit_with_no_next_step_found,
                t_load_line_hold_without_end_found, t_bundle_member_rightly_left_open_restarts_found,
                t_one_ticket_bundles_found, t_live_bundle_with_no_run_found,
                t_shipped_code_sweeps_clean):
@@ -136,6 +173,8 @@ def main():
             import traceback
             traceback.print_exc()
             chk(False, "%s raised %s: %s" % (fn.__name__, type(e).__name__, str(e)[:300]))
+    print("     full selftest: %.2f s elapsed, %.2f s CPU" % (
+        time.perf_counter() - started, time.process_time() - cpu_started))
     print("FAIL %d" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
 

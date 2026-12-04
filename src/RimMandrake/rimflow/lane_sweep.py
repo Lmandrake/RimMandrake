@@ -507,10 +507,13 @@ def world(sim):
     import left_open_continue as LOC
     import list_dispatch as LD
     import list_effect as LE
+    import mod_work as MW
     import model as LM
     import probe_result as PR
+    import role_launch as RL
     import work_bundle as WB
-    env = {"RM_UNDER_SELFTEST": "1", "RM_LIST_DISPATCH_DIR": os.path.join(sim.d, "ld"),
+    env = {"RM_UNDER_SELFTEST": "1", "RM_CONTROL_MODS": "", "RM_LIST_DISPATCH_DIR": os.path.join(sim.d, "ld"),
+           "RM_LIST_EFFECT_DIR": os.path.join(sim.d, "checks"),
            "RM_WORK_BUNDLE_DIR": os.path.join(sim.d, "wb"), "RM_DISPATCHER_STATE": os.path.join(sim.d, "state"),
            "RM_CONDUCTOR_LOG": os.path.join(sim.d, "conductor.log"), "RM_CONTROL_DB": os.path.join(sim.d, "control.db")}
 
@@ -522,18 +525,23 @@ def world(sim):
         import control_settings as CS_SET
         C.init(env["RM_CONTROL_DB"])
         CS_SET.seed_fixture_store(env["RM_CONTROL_DB"])
-        for k in ("RIMFLOW_LEDGER", "RIMFLOW_ITEMS"):
+        for k in ("RIMFLOW_LEDGER", "RIMFLOW_ITEMS", "RM_CONTROL_SNAPSHOT"):
             os.environ.pop(k, None)
+        # No act in a regime edits its seeded settings. Take one snapshot for the whole simulated day.
+        cfg = LD.load_cfg()
+        es.enter_context(mock.patch.object(LD, "_shipped", lambda: cfg))
         es.enter_context(mock.patch.object(time, "time", lambda: float(sim.now)))
         es.enter_context(mock.patch.object(os, "cpu_count", lambda: CORES))
         es.enter_context(mock.patch.object(LM, "read", lambda path=None: list(sim.evs)))
         es.enter_context(mock.patch.object(LM, "ITEMS", os.path.join(sim.d, "items")))
+        es.enter_context(mock.patch.object(MW, "mods", set))
         for name, val in (("_mods", []), ("_off", (None, None)), ("_paused", None), ("_held", None), ("_pool", None),
-                          ("_clone_exists", False), ("host_facts", {}), ("_games", [])):
+                          ("_clone_exists", False), ("host_facts", {}), ("_games", []), ("readiness_texts", {})):
             es.enter_context(mock.patch.object(LD, name, (lambda v: lambda *a, **k: v)(val)))
         es.enter_context(mock.patch.object(LD, "load_now", lambda: PR.value(sim.load())))
         es.enter_context(mock.patch.object(LD, "account_gate", lambda *a, **k: (True, "")))
         es.enter_context(mock.patch.object(DH, "live_status", lambda rec, *a, **k: rec.get("status")))
+        es.enter_context(mock.patch.object(RL, "unit_state", lambda unit, **k: "active" if unit in sim.running else "inactive"))
         es.enter_context(mock.patch.object(DH, "launch", refuse))
         es.enter_context(mock.patch.object(LE, "run", lambda *a, **k: ("fails", "sim: the outcome check fails")))
         es.enter_context(mock.patch.object(WB, "read_members", sim.read_members))
@@ -541,7 +549,7 @@ def world(sim):
         es.enter_context(mock.patch.dict(LOC.GATES, {k: (lambda *a, **kw: None) for k in LOC.GATES}))
         es.enter_context(mock.patch.object(LOC, "account_end_wait", lambda *a, **k: None))
         es.enter_context(mock.patch.object(LOC, "kick", refuse))
-        yield
+        yield cfg
 
 
 def run_regime(regime, plant=None, ticks=TICKS):
@@ -550,9 +558,11 @@ def run_regime(regime, plant=None, ticks=TICKS):
     root = tempfile.mkdtemp(prefix="lane_sweep_%s_" % regime)
     try:
         sim = Sim(regime, root)
-        with world(sim), planted(plant):
-            cfg = dict(LD.load_cfg(), hosts={})
-            fx = {"account": lambda: (True, ""), "launch": sim.launch_lane, "need": sim.need,
+        with world(sim) as shipped, planted(plant):
+            cfg = dict(shipped, hosts={})
+            fx = {"account": lambda: (True, ""), "codex_notice": lambda: None,
+                  "codex_advice": lambda: {"state": "LINE", "why": "sim: no Codex account"},
+                  "gemini_available": lambda: False, "launch": sim.launch_lane, "need": sim.need,
                   "close": lambda iid, text, why: (sim.add({"event": "close", "id": iid, "sha": "0000000",
                                                             "noCode": "sim: the lane's close"}) and 0),
                   "effect": lambda *a: (1, "sim: no effect writes"), "remote": lambda *a, **k: (1, "", "sim: no ssh"),

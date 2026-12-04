@@ -1,6 +1,6 @@
 {
   "test": "src/RimMandrake/rimflow/selftest_lane_sweep.py",
-  "seconds": 9,
+  "seconds": 22,
   "inputs": [
     "src/RimMandrake/rimflow/lane_sweep.py",
     "src/RimMandrake/rimflow/list_dispatch.py",
@@ -11,5 +11,5 @@
     "src/RimMandrake/rimflow/detached_helper.py",
     "design/specs/2026-11-27-lane-bundle-sweep/boundary.md"
   ],
-  "_why": "RIMMANDRAKE_BUILD_LANE_BUNDLE_SWEEP_FIVE_STUCK_STATES_SEEN: five stuck states measured live (evidence rank 2; WB-mod-FlowWorks-20261126-113858 logged 5 of at most 3 today); measured 8.9 s on 14 CPUs"
+  "_why": "RIMMANDRAKE_TRACE_LANE_SWEEP_PUBLISH_CHECK_TEN_MINUTES measured 21.2 s on Archmagi with fixture readings and one settings load per regime. The sweep keeps the original stuck-state checks and the live-bundle plant."
 }
