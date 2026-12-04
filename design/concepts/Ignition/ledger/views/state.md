@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":6956,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1188} body_sha256=e244869f5151dd67b5c3f085545db6e1b4c562810ea8e9dd3d67cdd19c687dd3 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":6956,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932} body_sha256=dfca616b0ff746a3892d10bc8766ce404c1fe6c4a163aa42ea7153b55b46965a -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 119 events in 6 shards · reducer 1
-holder lease run-1796419050, token 5, last active 2026-12-04T21:46:43Z
+version 0.1.0 · stage in_game · 120 events in 6 shards · reducer 1
+holder lease run-1796419050, token 5, last active 2026-12-04T21:49:39Z
 holder session 09787bef-65d0-4dde-ba60-d1bbd4b008e9, context 277714 of ceiling 400000
 
-## Last checkpoint (HOLDER.run-1796416660, 2026-12-04T21:09:27Z)
-- done: visit-1 steward: fix reads 5a451250 sound, d762a805 sound, 0187fe65 fixed at b7f57b81 (reviews 9c7a32cc); advanced to in_game; pipeline: earlier-visit reader fixes stay owed (fb5a784a, fresh-read test gap closed 5860adaa)
-- next: visit 2 deploys b7f57b81 and runs all 10 scenarios; a fresh validator that made neither fix reads b7f57b81
-- ruled out: pass-1 sc_ash MOD class: the staged home area was the cause (SITE)
+## Last checkpoint (HOLDER.run-1796419050, 2026-12-04T21:49:39Z)
+- done: red sky item closed at cc57935b: sky follows the pall cover, broad Overhead pall fixture, ground glow under a bank, sc_red_sun in the walk build; sc_red_sun UNRUN
+- next: narrow the live checks C# declarations (ct_000614 point 2; infrastructure/bundles/WB-mod-Ignition-20261204-211730.md), then the FlowWorks selftest ticket
+- ruled out: exercises.json alone cannot narrow while test-table reads names Source/ whole; no narrowing shrinks visit 2
 
 ## Open findings (11)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -99,6 +99,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 119 events (views/history.md; never read whole)
+- the full history: 120 events (views/history.md; never read whole)
 
-cursor: t=2026-12-04T21:46:43Z.1796420803224530360 (modledger.py since --mod Ignition t=2026-12-04T21:46:43Z.1796420803224530360 prints what changed after this packet)
+cursor: t=2026-12-04T21:49:39Z.1796420979245512724 (modledger.py since --mod Ignition t=2026-12-04T21:49:39Z.1796420979245512724 prints what changed after this packet)

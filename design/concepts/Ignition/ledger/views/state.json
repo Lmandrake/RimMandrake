@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "5dd11074ae8d73339432736e2b898542ab173180b435547a074f7a06cbc47289",
+  "body_sha256": "79f91801b53564b7bb03f630a5f147805978a1f04d9c70c0ea278ae26bef9176",
   "reducer": 1,
   "shards": {
    "BACKFILL": 52164,
@@ -8,7 +8,7 @@
    "HOLDER.run-1796262080": 2188,
    "HOLDER.run-1796403488": 3713,
    "HOLDER.run-1796416660": 2705,
-   "HOLDER.run-1796419050": 1188
+   "HOLDER.run-1796419050": 1932
   }
  },
  "state": {
@@ -214,11 +214,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1796416660",
-   "done": "visit-1 steward: fix reads 5a451250 sound, d762a805 sound, 0187fe65 fixed at b7f57b81 (reviews 9c7a32cc); advanced to in_game; pipeline: earlier-visit reader fixes stay owed (fb5a784a, fresh-read test gap closed 5860adaa)",
-   "next": "visit 2 deploys b7f57b81 and runs all 10 scenarios; a fresh validator that made neither fix reads b7f57b81",
-   "ruled_out": "pass-1 sc_ash MOD class: the staged home area was the cause (SITE)",
-   "ts": "2026-12-04T21:09:27Z"
+   "by": "HOLDER.run-1796419050",
+   "done": "red sky item closed at cc57935b: sky follows the pall cover, broad Overhead pall fixture, ground glow under a bank, sc_red_sun in the walk build; sc_red_sun UNRUN",
+   "next": "narrow the live checks C# declarations (ct_000614 point 2; infrastructure/bundles/WB-mod-Ignition-20261204-211730.md), then the FlowWorks selftest ticket",
+   "ruled_out": "exercises.json alone cannot narrow while test-table reads names Source/ whole; no narrowing shrinks visit 2",
+   "ts": "2026-12-04T21:49:39Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -310,7 +310,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 119,
+  "events": 120,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -651,7 +651,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-04T21:46:43Z",
+   "last": "2026-12-04T21:49:39Z",
    "lease": "run-1796419050",
    "released": false,
    "token": 5
