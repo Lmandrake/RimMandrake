@@ -150,7 +150,8 @@ class _Act(object):
 
 class FakeSession(object):
     """Records what collect() stages, reads and acts on; stages at map corner ORIGIN; every value read answers ok 0.0,
-    except a staged thing's positionInt (its map cell). Any map cell outside the staged station is a frame fault."""
+    except the settings stove power and a staged thing's positionInt (its map cell).
+    Any map cell outside the staged station is a frame fault."""
 
     def __init__(self):
         self.reads, self.defs, self.acts, self.runs, self.shots = [], set(), [], 0, 0
@@ -215,6 +216,8 @@ class FakeSession(object):
         self.reads.append((target, path))
         for m in CELL_STEP.finditer(str(path)):
             self.inside("read %s" % path, (int(m.group(1)), int(m.group(2))))
+        if (target, path) == ("stove", "comp<CompPowerTrader>.powerOnInt"):
+            return _V(True)
         if str(path) == "depthProvider":
             return _V(S.ASH_PROVIDER)
         if str(path) == "contentIds":
@@ -580,6 +583,28 @@ class DenseTests(unittest.TestCase):
         self.assertEqual(rd.r["pre.stove_on"]["v"], True, "pre.stove_on reads %r" % (rd.r["pre.stove_on"],))
         self.assertEqual(rd.r["pre.stove_wait"]["v"], 3 * sc_settings.POWER_STEP)
         self.assertFalse(seen["fire_before_power"], "a flame was placed before the stove read powered")
+
+    def test_settings_power_timeout_stops_before_ignition(self):
+        import sc_settings
+
+        class UnpoweredSession(FakeSession):
+            def _answer(self, target, path):
+                value = super()._answer(target, path)
+                if (target, path) == ("stove", "comp<CompPowerTrader>.powerOnInt"):
+                    value.v = False
+                return value
+
+        session = UnpoweredSession()
+        rd = K.Reader(session)
+        sc_settings.collect(session, rd)
+        for verb, args, kwargs in session.acts:
+            self.assertFalse(verb == "damage" and kwargs.get("kind") == "Flame",
+                             "applied Flame damage after the stove power wait timed out")
+            self.assertFalse(verb == "place" and args[0] == "Fire",
+                             "placed Fire after the stove power wait timed out")
+        self.assertEqual(rd.r["pre.stove_on"]["v"], False)
+        self.assertEqual(rd.r["pre.stove_wait"]["v"], sc_settings.POWER_WAIT)
+        self.assertEqual(K.verdict_of(sc_settings.decide(rd.r)), "INVALID")
 
     def test_no_scenario_saves_an_early_look_that_is_kept(self):
         """The early-look save is a changing raw call (rimworld/save_game): it stamps the game process EXPLORED, so that

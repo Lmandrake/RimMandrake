@@ -107,11 +107,15 @@ def collect(s, rd):
     waited = 0
     while True:
         on = rd.read("pre.stove_on", "stove", "comp<CompPowerTrader>.powerOnInt")
-        if (on["state"] == K.OK and on["v"] is True) or waited >= POWER_WAIT:
+        powered = on["state"] == K.OK and on["v"] is True
+        if powered or waited >= POWER_WAIT:
             break
         K.play(s, POWER_STEP)
         waited += POWER_STEP
     rd.r["pre.stove_wait"] = K.ok(waited)
+    if not powered:
+        K.final_run(s, contract())
+        return
     for f in OTHERS:
         rd.read("static." + f, "static:" + S.SETTINGS, f)
     rd.read("pre.campfire_fuel", "campfire", "comp<CompRefuelable>.fuel")
