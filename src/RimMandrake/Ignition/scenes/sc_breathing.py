@@ -132,6 +132,12 @@ def _lethal(rd):
             got = rd.read("tmp.%s.%s" % (p, f), p, _b(f))
             if got["state"] == "ok":
                 rd.put("%s.%s" % (p, f), got)
+                if f == "warnedTick":
+                    # the first warning stands: a recovery resets warnedTick and a later warning overwrites it (visit 1,
+                    # 2026-12-04: gu warned at 2220, collapsed at 7440, warned again at 9900)
+                    first = rd.r.get("%s.firstWarnedTick" % p)
+                    if first is None or (first.get("v") is not None and first["v"] < 0 <= got["v"]):
+                        rd.put("%s.firstWarnedTick" % p, got)
                 if f == "collapseTick" and got["v"] >= 0:
                     done = True
             elif "gone" in str(got.get("detail", "")):
@@ -389,7 +395,7 @@ def decide(readings):
     R.check("gas_warns", "harmful gas warns too (not a smoke-only warning)", lambda a: a >= 0, "gu.warnedTick")
     for p, kind in (("u", "smoke"), ("gu", "gas")):
         R.check("warn_before_collapse_" + kind, "the %s lethality arm was warned before it collapsed" % kind,
-                lambda w, c: 0 <= w < c, p + ".warnedTick", p + ".collapseTick")
+                lambda w, c: 0 <= w < c, p + ".firstWarnedTick", p + ".collapseTick")
     R.check("smoke_lethal", "sustained smoke reaches a death the map records as smoke", lambda d: d >= 1, "deaths.smoke")
     R.check("gas_lethal", "sustained harmful gas reaches a death the map records as gas", lambda d: d >= 1, "deaths.gas")
     R.check("retreat_dose_falls", "in the refuge r's dose falls", lambda a, b: b < a, "r.order.dose", "r.later.dose")
@@ -426,7 +432,7 @@ def _good():
               "refuge0.hazard": 0.0, "refuge0.held_hazard": 0.0, "refuge1.hazard": 0.0, "refuge2.hazard": 0.0, "bu.cell_blind": 0.6,
               "ou.cell_blind": 0.6, "u.cell_smoke": 0.7, "ou.cell_smoke": 0.7, "cu.cell_smoke": 0.0, "cu.cell_hazard": 0.0,
               "r.ordered": True, "u.dose": 0.6, "u.eye": 0.5, "u.stage": 2, "gu.dose": 0.5, "gu.stage": 2, "wu.dose": 0.3,
-              "r.warned1": 900, "u.warnedTick": 900, "gu.warnedTick": 1100, "u.collapseTick": 9000, "gu.collapseTick": 12000,
+              "r.warned1": 900, "u.warnedTick": 900, "gu.warnedTick": 1100, "u.firstWarnedTick": 900, "gu.firstWarnedTick": 1100, "u.collapseTick": 9000, "gu.collapseTick": 12000,
               "deaths.smoke": 1, "deaths.gas": 1, "r.order.dose": 0.4, "r.later.dose": 0.2, "r.order.stage": 3,
               "r.later.stage": 1, "r.recovered_open": False, "r.collapse": -1, "r.warned2": 15000, "m.dose": 0.15,
               "g.eye": 0.1, "g.dose": 0.55, "l.dose": 0.0, "l.end_dose": 0.0, "bu.dose": 0.0, "ou.dose": 0.62,
@@ -442,7 +448,7 @@ PLANTS = {
     # a smoke-only warning: harmful gas never warns
     "smoke_only_warning": {"gu.warnedTick": -1},
     # a late warning: the letter comes after collapse
-    "late_warning": {"u.warnedTick": 9500},
+    "late_warning": {"u.warnedTick": 9500, "u.firstWarnedTick": 9500},
     # generic mask-like immunity from eye-only goggles
     "goggles_seal_lungs": {"g.dose": 0.15},
     # a lungless pawn charged a breathing dose

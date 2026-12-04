@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/scenes/sc_breathing.py
++++ b/src/RimMandrake/Ignition/scenes/sc_breathing.py
+@@ -395,7 +395,7 @@
+     R.check("gas_warns", "harmful gas warns too (not a smoke-only warning)", lambda a: a >= 0, "gu.warnedTick")
+     for p, kind in (("u", "smoke"), ("gu", "gas")):
+         R.check("warn_before_collapse_" + kind, "the %s lethality arm was warned before it collapsed" % kind,
+-                lambda w, c: 0 <= w < c, p + ".firstWarnedTick", p + ".collapseTick")
++                lambda w, c: 0 <= w < c, p + ".warnedTick", p + ".collapseTick")
+     R.check("smoke_lethal", "sustained smoke reaches a death the map records as smoke", lambda d: d >= 1, "deaths.smoke")
+     R.check("gas_lethal", "sustained harmful gas reaches a death the map records as gas", lambda d: d >= 1, "deaths.gas")
+     R.check("retreat_dose_falls", "in the refuge r's dose falls", lambda a, b: b < a, "r.order.dose", "r.later.dose")

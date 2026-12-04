@@ -350,6 +350,40 @@ class ReadingRegressions(unittest.TestCase):
                 # Later diagnostics may also read r.dose.
                 self.assertEqual(session.retreat_reads[:2], [0, 1200])
 
+    def test_breathing_a_rewarning_after_collapse_keeps_the_first_warning(self):
+        """Ignition visit 1 (2026-12-04, ArchSmall): gu was warned at 2220, collapsed at 7440, recovered and was warned
+        again at 9900. warnedTick then read 9900, and warn_before_collapse_gas read FAIL on a warning that came first."""
+        import sc_breathing as breathing
+
+        def row(readings, rid):
+            return next(r["verdict"] for r in breathing.decide(readings) if r["id"] == rid)
+        rewarned = dict(breathing.GOOD, **{"gu.warnedTick": 9900, "gu.collapseTick": 7440, "gu.firstWarnedTick": 2220})
+        self.assertEqual(row(rewarned, "warn_before_collapse_gas"), "PASS")
+        late = dict(breathing.GOOD, **{"gu.warnedTick": 9900, "gu.collapseTick": 7440, "gu.firstWarnedTick": 9900})
+        self.assertEqual(row(late, "warn_before_collapse_gas"), "FAIL")
+
+        class Reader(object):
+            def __init__(self, seq):
+                self.seq, self.r = seq, {}
+
+            def read(self, key, target, path):
+                f = path.rsplit(".", 1)[-1]
+                vals = self.seq.get(target, {}).get(f)
+                got = {"state": "ok", "v": vals.pop(0) if vals else 0, "detail": ""}
+                self.r[key] = got
+                return got
+
+            def put(self, key, reading):
+                self.r[key] = reading
+                return reading
+        rd = Reader({"u": {"warnedTick": [-1, 900, -1], "collapseTick": [-1, -1, -1]},
+                     "gu": {"warnedTick": [2220, -1, 9900], "collapseTick": [-1, 7440, 7440]}})
+        for _ in range(3):
+            breathing._lethal(rd)
+        self.assertEqual(rd.r["gu.firstWarnedTick"]["v"], 2220)
+        self.assertEqual(rd.r["u.firstWarnedTick"]["v"], 900)
+        self.assertEqual(rd.r["gu.warnedTick"]["v"], 9900)
+
     def test_ash_a_refused_order_is_no_sweep(self):
         """Fresh read of 169c559a2d7 (2026-12-04): a refused K3 sweep order leaves the sweeper on his Wait, the first poll
         reads 'not RM_SweepAsh', and staged_sweep_ended_K3 read true, so the sand-only cache passed its sweep control with
