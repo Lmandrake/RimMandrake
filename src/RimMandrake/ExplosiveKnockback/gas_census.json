@@ -78,6 +78,12 @@
    "kind": "call_site",
    "tagged": false,
    "reason": "a vanilla GasType (g = GasTypeOf(Props.gas): ToxGas, RotStink, DeadlifeDust or BlindSmoke, chosen per fixture in XML): the base game's gas, not ours to tag; the chain is opt-in for our own flammable gases; Ignition's dev-only test fixture (Defs/Fixtures), placed by its scenes, never by play (GasHold)"
+  },
+  {
+   "id": "call:src/RimMandrake/Ignition/Source/Game/GasAndHazard.cs::g.Kind",
+   "kind": "call_site",
+   "tagged": false,
+   "reason": "a vanilla GasType (chosen by the caller of Ignition's GasSource contract, RegisterGasSource): the base game's gas, not ours to tag; the chain is opt-in for our own flammable gases; no mod of ours registers a source today"
   }
  ]
 }
