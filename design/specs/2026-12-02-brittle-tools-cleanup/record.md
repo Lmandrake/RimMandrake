@@ -435,3 +435,19 @@ Fixed: 0df1f0d9327
 - **Cost:** 1.4 GB of the 79 GB run disk for three days, while the pool refused clones.
 - **Act then:** Removed by hand in `RIMMANDRAKE_RESTORE_STEVEDESKTOP_CLONE_ROOM_POOL_REFUSES_NEW_RUNS`.
 - **Tools:** `src/RimMandrake/Utils/scratch_reap.py` (the ledger-names-it refusal).
+
+### The run peek counts the time of earlier scenes on a scene that has not started
+
+- **Form:** A monitor gives the time of a run to the check that it names as current. It names the check from text that lists the check as planned, so the time of other work is counted on a check that has not run.
+- **Seen:** 2026-12-04, 10:18 AM PST, Archmagi. `run_peek.py show` read "sc_settings 61 min" and the tick wrote `LONG ON ONE CHECK` for the Ignition in-game acceptance run. The run first started `sc_settings` at 10:18 AM; from 9:15 AM it ran nine `dn_*` scenarios, which the peek does not list. MEASURED from the log times in `D:\ClaudeWork\scratch\ign_v1\b1` and `b2` and from the process list. Why the peek named `sc_settings` is not read yet.
+- **Cost:** One false `LONG ON ONE CHECK` line and one Conductor look of about three minutes.
+- **Act then:** The Conductor recorded "the test stays" on the run's item. No fix was made.
+- **Tools:** `src/RimMandrake/rimflow/run_peek.py`.
+
+### A cut self-test leaves a temp folder that rings the scratch cleaner's end alarm
+
+- **Form:** A self-test makes a temp folder with a half-made git state and removes it only at a normal end. A cut run leaves the folder, and a cleaner that refuses unmerged git work counts the folder as a failure.
+- **Seen:** 2026-12-04, 9:41 AM PST, Archmagi. `rm-scratch-reap` ended with "gscensus_gi4tmfie: pipe/a.py is unmerged" for a 192 KB fixture that `selftest_gemini_scan_census.py` (`tempfile.mkdtemp(prefix="gscensus_")`) left in the Conductor's seat tmp on 2026-12-03. MEASURED from `sanity.json` and the folder.
+- **Cost:** The alarm `OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ` reopened, with two escalations to the Conductor.
+- **Act then:** The Conductor deleted the folder and closed the alarm item (afc6e5a1cbc0).
+- **Tools:** `src/RimMandrake/rimflow/selftest_gemini_scan_census.py`, `src/RimMandrake/Utils/scratch_reap.py`.
