@@ -302,6 +302,8 @@ OWNER_ONLY = {
     "src/RimMandrake/rimflow/game_lock.py": "reads his OWNER bridge hold as exit 3 and leaves its 45-min rule to "
                                             "host_guard (owner by card 2026-10-30); the Conductor's cut is cli.py's",
     "src/RimMandrake/Utils/fake_two_games.py": "a test fixture that plants an OWNER lock, authorizes nothing",
+    "src/RimMandrake/Utils/finish.py": "refuses OWNER as the seat that lands and closes: the command records an agent "
+                                       "seat; it gates no act of his or of the Conductor, who has its own seat key",
     "src/RimMandrake/rimflow/owner_interaction.py": "measures HIS activity clock, authorizes nothing",
     "src/RimMandrake/rimflow/incident.py": "routes a needs=owner alarm to the OWNER seat, authorizes nothing",
     "src/RimMandrake/rimflow/bundle_replay.py": "replays recorded OWNER-seat stamps (a --per-ruling act resolves seat "
