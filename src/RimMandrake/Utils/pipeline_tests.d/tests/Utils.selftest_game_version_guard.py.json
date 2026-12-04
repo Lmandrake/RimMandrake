@@ -10,7 +10,8 @@
     "src/RimMandrake/Utils/ops_watch.py",
     "src/RimMandrake/Utils/ops_watch_rules.json",
     "src/Directory.Build.props",
-    "infrastructure/stevedesktop/rw_game.sh"
+    "infrastructure/stevedesktop/rw_game.sh",
+    "src/RimMandrake/bridgetools/build.py"
   ],
   "_why": "the RimWorld version guard (RIMMANDRAKE_PROTECT_ONE_SIX_GAMES_STEAM_UPDATED_ARCHBIG)"
 }

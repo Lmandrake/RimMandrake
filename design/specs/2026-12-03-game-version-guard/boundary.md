@@ -3,7 +3,7 @@
 Code: `src/Directory.Build.props` (the one setting, `RimWorldExpectedVersion`, and the choice of `RimWorldManaged`),
 `src/RimMandrake/Utils/game_version.py`, `src/RimMandrake/Utils/game_versions.json` (the games kept on another
 version), `src/RimMandrake/Utils/game_paths.py` (`game_data`, `GAME_DATA`), `src/RimMandrake/Utils/stone_buildstats.py`,
-`src/RimMandrake/Utils/game_instance.py` (`launch`, `install`, `version_guard`), `infrastructure/stevedesktop/rw_game.sh` (`up` of game a), `src/RimMandrake/Utils/ops_watch.py` (`rimworld_version_reading`, the key
+`src/RimMandrake/Utils/game_instance.py` (`launch`, `install`, `version_guard`), `src/RimMandrake/bridgetools/build.py` (`version_refusal` and the `RimWorldDir` it passes), `infrastructure/stevedesktop/rw_game.sh` (`up` of game a), `src/RimMandrake/Utils/ops_watch.py` (`rimworld_version_reading`, the key
 `disk.rimworld_version_off`) and its target in `src/RimMandrake/Utils/ops_watch_rules.json`.
 Item: `RIMMANDRAKE_PROTECT_ONE_SIX_GAMES_STEAM_UPDATED_ARCHBIG`, written 2026-12-03. At 1:38 PM PST that day Steam
 replaced ArchBig's RimWorld 1.6 with 1.7.5028 rev893. Steam's public branch had moved to 1.7, and
@@ -39,7 +39,8 @@ testing only."* So the reading rings one fixed alarm item and starts nothing els
   `RimWorldWin64.exe` itself is not checked. `rw_game.sh up` reads the guard for game a (`game_version.py refuse a`)
   and starts a named game through `game_instance.launch`; `./game` starts nothing.
 - **a-csproj-that-sets-its-own-managed-folder.** `JawaBench.BridgeTools.csproj` reads `RimWorldManagedDir`, and a build
-  given `/p:RimWorldManaged=...` names its own folder: the props do not choose for them.
+  given `/p:RimWorldManaged=...` names its own folder: the props do not choose for them. `build.py` checks the
+  companion's install itself (the promise below); a `dotnet build` of that csproj by hand is not checked.
 - **a-workshop-mod-whose-1-6-files-go-in-another-way.** The Workshop check reads `supportedVersions` and the version
   folders (and `LoadFolders.xml`) of each loaded mod. A mod that keeps both but empties its 1.6 folder is not seen.
 - **a-mod-loaded-from-both-places.** A mod whose packageId is in the game's own `Mods` folder is read there, and its
@@ -93,6 +94,14 @@ testing only."* So the reading rings one fixed alarm item and starts nothing els
   `disk.rimworld_version_off`: MEASURED, the count of games, here and on each ssh host, that read another `major.minor`
   or that Steam will update, with a cause that names each. When no game could be read it is UNMEASURED, never 0. The
   rules' target on that key has `alarm` true and the fixed name `OPS_RIMWORLD_VERSION_OFF_RESTORE`.
+- **a-companion-build-for-a-game-of-another-version-is-refused.** `bridgetools/build.py` compiles the companion against
+  the install of the game that it names (`--instance`, else `RM_GAME_INSTANCE`, else game a), and passes that install
+  as `RimWorldDir` for game a too, so the csproj's default folder never decides. Before it writes, builds or deploys
+  anything, it reads that install's `Version.txt`. The companion targets the project's `major.minor`. On another one,
+  it exits non-zero with one error that names the game, both versions, the setting, and each game of this machine
+  whose install reads the project's version (`game_version.games_reading`), and builds nothing. A `Version.txt` that
+  cannot be read refuses too, with the reason. A game of the project's version builds as before. Whether a companion
+  for a game kept on 1.7 is owed, and whether the 1.6 companion loads on 1.7, is UNMEASURED (report, section 5, tool 7).
 - **the-build-reads-managed-assemblies-of-the-expected-version.** `src/Directory.Build.props` chooses
   `RimWorldManaged` from the first install, in order (Steam C:, Steam `D:\SteamLibrary`, ArchSmall's own copy, the
   1.6 backup copy under `D:\ClaudeWork\backups`), whose `Version.txt` starts with the expected `major.minor` and which

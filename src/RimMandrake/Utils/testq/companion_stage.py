@@ -12,7 +12,7 @@ jobs tripped the brake (J20261101T215632Z-85a7de, J20261103T093058Z-dcd4da, J202
 
 A pass hashes the companion sources at origin/main (companion_identity). Unchanged since the last staging: no ssh, no
 build. Changed: if SteveDesktop's inbox or game copy already embeds that hash nothing is sent; otherwise build.py --gm
-here (~14 s measured) and sync_test_mods.companion into the inbox, then read it back. A failed build is retried after
+--instance <the first game that reads the project's RimWorld version> here (~14 s measured) and sync_test_mods.companion into the inbox, then read it back. A failed build is retried after
 RETRY_S, not every tick. Reading: QHOME/companion_stage.json, rewritten every pass, state:
   staged       the wanted hash is on SteveDesktop (`how`: unchanged, present, built)
   unread       ssh could not read SteveDesktop: said, tried again next pass
@@ -39,6 +39,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO_ROOT, "infrastructure", "stevedesktop"))
+sys.path.append(os.path.dirname(HERE))      # Utils: game_version, game_instance (after testq's own modules)
 import schema as S  # noqa: E402
 import sync_test_mods as M  # noqa: E402  (imports companion_identity)
 import testq as T  # noqa: E402
@@ -93,10 +94,30 @@ def probe():
     return {"inbox": lines[0], "game": lines[1]}
 
 
+def compile_game():
+    """-> (the first game of this machine whose install reads the project's RimWorld major.minor, None) or (None, why
+    not). The companion is built for the project's version (SteveDesktop's lane runs Steve2 on it), never against the
+    csproj's default folder, which is game a's and may be another version: from 2026-12-03 1:38 PM PST ArchBig was 1.7
+    and every pass failed (RIMMANDRAKE_FIX_COMPANION_BUILD_FAILS_ON_ARCHBIG_ONE_SEVEN)."""
+    import game_version as GV
+    try:
+        hits, seen = GV.games_reading()
+        if hits:
+            return hits[0][0], None
+        return None, "no game of this machine reads RimWorld %s, the companion's version: %s" % (GV.expected(), seen)
+    except (GV.CouldNotLook, OSError, ValueError) as e:   # game_instance.InstanceError is a ValueError
+        return None, "the RimWorld versions of this machine's games could not be read: %s" % e
+
+
 def build():
-    """Build the companion in this clone -> None, or why not. TESTQ_COMPANION_BUILD replaces the command (selftests)."""
+    """Build the companion in this clone for compile_game() -> None, or why not. TESTQ_COMPANION_BUILD replaces the
+    build.py part of the command (selftests); the game is chosen either way."""
+    game, why = compile_game()
+    if not game:
+        return why
     cmd = os.environ.get("TESTQ_COMPANION_BUILD")
     argv = shlex.split(cmd) if cmd else [sys.executable, os.path.join(M.REPO, "src", "RimMandrake", "bridgetools", "build.py"), "--gm"]
+    argv += ["--instance", game]
     try:
         with open(T.q(LOG), "w") as f:
             r = subprocess.run(argv, stdout=f, stderr=subprocess.STDOUT, cwd=M.REPO, timeout=BUILD_TIMEOUT_S)

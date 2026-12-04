@@ -120,8 +120,9 @@ def foreign_checkout_status(B, tmp):
 def build_compiles_against_the_game_it_deploys_to(B, tmp):
     """A build for a named game compiles against that game's own install (its Assembly-CSharp), never Steam's: on
     2026-12-03 Steam replaced ArchBig's install with 1.7 and `build.py --apply --instance ArchSmall` failed with
-    "Assembly-CSharp.dll not found" in Steam's folder (RIMMANDRAKE_CLASSIFY_FLIGHT_FRAME_GAPS_OFF_CAMERA). Game a keeps
-    the csproj's default (Steam's install)."""
+    "Assembly-CSharp.dll not found" in Steam's folder (RIMMANDRAKE_CLASSIFY_FLIGHT_FRAME_GAPS_OFF_CAMERA). Game a too
+    names its own install (Steam's, RM_STEAMAPPS's when set), never the csproj's default: the test lane's game a build
+    failed on it the same way (RIMMANDRAKE_FIX_COMPANION_BUILD_FAILS_ON_ARCHBIG_ONE_SEVEN)."""
     W = getattr(B, "winbuild", None)
     if W is None or not B.STAGED:
         check(False, "build_compiles_against_the_game_it_deploys_to", "build.py is not on the staged route here (needs WSL)")
@@ -156,7 +157,7 @@ def build_compiles_against_the_game_it_deploys_to(B, tmp):
 
                 for route, args, expected_root in (("staged", staged_args, W.win(root)),
                                                     ("Windows", windows_args, root)):
-                    want = ["-p:RimWorldDir=%s" % expected_root] if game == "b" or configured else []
+                    want = ["-p:RimWorldDir=%s" % expected_root]
                     got = [arg for arg in args if arg.startswith("-p:RimWorldDir=")]
                     check(got == want, "compile target: %s, %s, RM_STEAMAPPS %s"
                           % (route, "ArchSmall" if game == "b" else "ArchBig", "set" if configured else "unset"),
@@ -234,12 +235,13 @@ def gm_tools_by_default(B):
     class Stop(Exception):
         pass
     seen = []
-    keep = B.build, B.source_dirty, B.aim
+    keep = B.build, B.source_dirty, B.aim, getattr(B, "version_refusal", None)
 
     def spy(clean, gm):
         seen.append(gm)
         raise Stop()
-    B.build, B.source_dirty, B.aim = spy, (lambda: []), (lambda *a, **k: None)
+    # the game's version is selftest_game_version_guard's (a-companion-build-for-a-game-of-another-version-is-refused)
+    B.build, B.source_dirty, B.aim, B.version_refusal = spy, (lambda: []), (lambda *a, **k: None), (lambda: None)
     try:
         for argv in ([], ["--gm"], ["--no-gm"]):
             try:
@@ -249,7 +251,7 @@ def gm_tools_by_default(B):
             except SystemExit as e:
                 seen.append("exit %s" % e.code)
     finally:
-        B.build, B.source_dirty, B.aim = keep
+        B.build, B.source_dirty, B.aim, B.version_refusal = keep
     check(seen == [True, True, False], "gm_tools_by_default", seen)
     proj = open(os.path.join(os.path.dirname(os.path.abspath(B.__file__)), "JawaBench.BridgeTools",
                              "JawaBench.BridgeTools.csproj"), encoding="utf-8").read()

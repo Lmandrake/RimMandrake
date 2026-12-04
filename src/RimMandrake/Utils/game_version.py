@@ -223,6 +223,19 @@ def check(games=None):
     return want, [row(*g[:2], want, *(g[2:3])) for g in games]
 
 
+def games_reading(want=None, games=None):
+    """-> (the games whose install reads `want` (default: the project's major.minor) as [(letter, name, install)], in
+    game_instance.instances() order, and the reading of every game as one line, for a refusal). A game kept on another
+    version is listed only by what its install reads, never by its exception. Raises CouldNotLook when the setting
+    cannot be read."""
+    project, rows = check(games)
+    want = want or project
+    hits = [(r["game"], r["name"], r["dir"]) for r in rows if r.get("major_minor") == want]
+    seen = "; ".join("%s %s" % (r["name"], ("reads %s" % r["version"]) if "version" in r else
+                                ("could not be read (%s)" % r["could_not_look"])) for r in rows)
+    return hits, seen
+
+
 # The Workshop danger that stays (the Conductor, ct_000594): a Workshop mod that drops its 1.6 files while a 1.6 game
 # still loads it. Each game that expects the project's version and reads it: every mod of its ModsConfig.xml that loads
 # from the Workshop (not from the game's own Mods folder) must still name the project's version in supportedVersions,

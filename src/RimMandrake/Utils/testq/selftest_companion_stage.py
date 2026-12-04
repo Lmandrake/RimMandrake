@@ -19,6 +19,8 @@ import os, sys
 sys.path.insert(0, os.environ["BT_DIR"])
 import companion_identity as CI
 open(os.environ["BT_COUNT"], "a").write("x")
+with open(os.environ["BT_ARGV"], "w") as f:
+    f.write(" ".join(sys.argv[1:]))
 if os.path.exists(os.environ["BT_FAIL"]):
     print("CS0103"); sys.exit(1)
 h = CI.srchash_worktree(os.environ["BT_REPO"])
@@ -155,6 +157,50 @@ def t_a_companion_hold_ages_from_the_stagers_last_pass(C, T, state_path, now):
         json.dump(st, f)
 
 
+OLD, NEW = "1.6.4871 rev590\n", "1.7.5028 rev893\n"
+
+
+def _version(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        f.write(text)
+
+
+def t_the_stage_builds_against_a_game_of_the_companions_version(e):
+    """RIMMANDRAKE_FIX_COMPANION_BUILD_FAILS_ON_ARCHBIG_ONE_SEVEN: from 2026-12-03 1:38 PM PST ArchBig was RimWorld 1.7,
+    and each pass built for game a against Steam's folder and failed ("Assembly-CSharp.dll not found"). Fake installs:
+    game a (Steam's) reads 1.7, game b's own copy reads 1.6, the project expects 1.6."""
+    with open(e.argv_file, "w") as f:
+        f.write("")
+    e.commit(e.tool, "class V16 {}\n")
+    n = e.count("count")
+    rec = e.C.run_pass()
+    with open(e.argv_file) as f:
+        argv = f.read().split()
+    at = argv[argv.index("--instance") + 1] if "--instance" in argv[:-1] else None
+    check(rec["state"] == "staged" and rec.get("how") == "built" and e.count("count") == n + 1 and at == "b",
+          "with game a on 1.7 and game b's copy on 1.6, the stage builds for game b: %s, build argv %s" % (
+              rec.get("state"), argv))
+    _version(e.b_version, NEW)
+    try:
+        e.commit(e.tool, "class V17 {}\n")
+        n = e.count("count")
+        rec = e.C.run_pass()
+        why = str(rec.get("reason"))
+        check(rec["state"] == "failed" and e.count("count") == n and "1.6" in why and why.count("1.7.5028") == 2,
+              "no game reads 1.6: failed, no build, the reason names each game and its version: %s %s" % (
+                  rec["state"], why[:300]))
+        _version(e.b_version, "not a version\n")
+        rec = e.C.run_pass(time.time() + e.C.RETRY_S + 1)
+        why = str(rec.get("reason"))
+        check(rec["state"] == "failed" and e.count("count") == n and "could not" in why,
+              "a version that cannot be read: failed, no build, said: %s" % why[:300])
+    finally:
+        _version(e.b_version, OLD)
+    rec = e.C.run_pass(time.time() + 2 * e.C.RETRY_S + 2)
+    check(rec["state"] == "staged" and e.count("count") == n + 1, "game b on 1.6 again: staged: %s" % rec.get("state"))
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="rf_cstage_")
     repo, art, steve, qh = (os.path.join(tmp, d) for d in ("repo", "art", "steve", "q"))
@@ -169,6 +215,19 @@ def main():
     for d in (os.path.dirname(led), items, pulse, art, qh):
         os.makedirs(d)
     open(led, "w").close()
+    # the games of a fake machine: game a (Steam's) on 1.7, game b's own copy on 1.6, the project on 1.6
+    steamapps, inst = os.path.join(tmp, "steamapps"), os.path.join(tmp, "instances")
+    b_version = os.path.join(inst, "b", "game", "Version.txt")
+    _version(os.path.join(steamapps, "common", "RimWorld", "Version.txt"), NEW)
+    _version(b_version, OLD)
+    _version(os.path.join(tmp, "expected.txt"), "1.6\n")
+    _version(os.path.join(tmp, "game_versions.json"), '{"games": {}}')
+    for k in ("RM_GAME_INSTANCE", "RM_GAME_INSTANCES"):
+        os.environ.pop(k, None)
+    os.environ.update(RM_STEAMAPPS=steamapps, RM_INSTANCES_ROOT=inst, RM_HOST="archmagi",
+                      RM_RIMWORLD_VERSION_FILE=os.path.join(tmp, "expected.txt"),
+                      RM_GAME_VERSIONS_FILE=os.path.join(tmp, "game_versions.json"),
+                      RM_GAME_BACKUPS_ROOT=os.path.join(tmp, "storage"), BT_ARGV=os.path.join(tmp, "argv"))
     os.environ.update(
         TESTQ_QUEUE=qh, STEVE_TESTQ_HOME=steve + "/testq", STEVE_GAME_WSL=steve + "/game", STEVE_WSL="fake",
         TESTQ_SSH="%s %s" % (sys.executable, ssh_py), FAKE_SSH_DOWN=flags["down"], FAKE_SSH_LOG=flags["sshlog"],
@@ -553,6 +612,9 @@ def main():
     check(not C.proof(time.time() + C.PROOF_MAX_AGE_S + 60)[0], "proof: a stager gone silent: FAIL")
     S.dump(dict(T.read_json(state_file()), state="failed"), state_file())
     check(not C.proof()[0], "proof: a failing stager: FAIL")
+
+    e.count, e.argv_file, e.b_version = count, os.environ["BT_ARGV"], b_version
+    t_the_stage_builds_against_a_game_of_the_companions_version(e)
 
     # ---------------------------------------------- the unit
     # the unit text lives in Utils/systemd/ since 76bd31f806 (testq.UNITS is gone), its clone path literal

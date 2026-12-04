@@ -117,6 +117,44 @@ def t_a_launch_of_a_game_of_the_expected_version_goes_on(w):
         F.wait_dead(int(b))
 
 
+_BUILD_STUB = ("import sys, build as B\n"
+               "B.regenerate_canonical_saves = lambda: print('WROTE canonical saves')\n"
+               "B.build = lambda clean, gm: sys.exit('REACHED THE BUILD against ' + B.GAME_ROOT)\n"
+               "sys.exit(B.main(sys.argv[1:]))\n")
+
+
+def _companion_build(w, game):
+    """build.py main for `game` in the fake world, its writes and its compile stubbed: (rc, stdout + stderr)."""
+    r = w.run([sys.executable, "-c", _BUILD_STUB, "--gm", "--instance", game],
+              cwd=os.path.join(F.REPO, "src", "RimMandrake", "bridgetools"))
+    return r.returncode, r.stdout + r.stderr
+
+
+def t_a_companion_build_for_a_game_of_another_version_is_refused(w):
+    """RIMMANDRAKE_FIX_COMPANION_BUILD_FAILS_ON_ARCHBIG_ONE_SEVEN: a build for ArchBig on 1.7 fell to the csproj's
+    default folder and failed with "Assembly-CSharp.dll not found", naming no version and no game."""
+    bgame = os.path.join(w.b_dir, "game")
+    _write(os.path.join(w.game_dir, "Version.txt"), NEW)
+    _write(os.path.join(bgame, "Version.txt"), OLD)
+    try:
+        rc, out = _companion_build(w, "a")
+        check(rc not in (0, None) and "REACHED THE BUILD" not in out and "WROTE" not in out and "ArchBig" in out
+              and "1.7.5028" in out and "1.6" in out and "RimWorldExpectedVersion" in out and "ArchSmall" in out,
+              "a companion build for ArchBig on 1.7 is refused before any write, naming the game, both versions, the "
+              "setting and the 1.6 game (rc %s: %s)" % (rc, out.strip()[-400:]))
+        _write(os.path.join(w.game_dir, "Version.txt"), "not a version\n")
+        rc, out = _companion_build(w, "a")
+        check(rc not in (0, None) and "REACHED THE BUILD" not in out and "could not be read" in out,
+              "a companion build whose install's version cannot be read is refused with the reason (rc %s: %s)" % (
+                  rc, out.strip()[-300:]))
+        rc, out = _companion_build(w, "b")
+        check("REACHED THE BUILD against " + bgame in out and "WROTE" in out,
+              "a companion build for ArchSmall on 1.6 goes on against its own install (rc %s: %s)" % (rc, out.strip()[-300:]))
+    finally:
+        _write(os.path.join(w.game_dir, "Version.txt"), OLD)
+        shutil.rmtree(bgame, ignore_errors=True)
+
+
 def _install_case(tmp, src_ver, dst_has_exe, refresh, dst_has_appid=False):
     case = tempfile.mkdtemp(dir=tmp)
     src, dst = os.path.join(case, "a"), os.path.join(case, "b", "game")
@@ -627,7 +665,8 @@ def main():
                      RM_GAME_VERSION_CACHE=os.path.join(tmp, "ws_cache.json"), RM_HOST="archmagi")
         try:
             for fn in (t_a_launch_of_a_game_of_another_version_is_refused, t_rw_game_up_refuses_game_a_of_another_version,
-                       t_a_launch_of_a_game_of_the_expected_version_goes_on, t_a_game_may_be_kept_on_another_version):
+                       t_a_launch_of_a_game_of_the_expected_version_goes_on, t_a_game_may_be_kept_on_another_version,
+                       t_a_companion_build_for_a_game_of_another_version_is_refused):
                 print("-- " + fn.__name__)
                 try:
                     fn(w)

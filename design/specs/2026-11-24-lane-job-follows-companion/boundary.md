@@ -1,6 +1,6 @@
 # Boundary for a lane job whose companion left origin/main
 
-Code: `follow_main`, the part of `admit` that calls it, and the `companion` verdict of `fill_plan` in `src/RimMandrake/Utils/testq/testq.py`; `hold_since` in `src/RimMandrake/Utils/testq/companion_stage.py`. Tests:
+Code: `follow_main`, the part of `admit` that calls it, and the `companion` verdict of `fill_plan` in `src/RimMandrake/Utils/testq/testq.py`; `hold_since`, `build` and `compile_game` in `src/RimMandrake/Utils/testq/companion_stage.py`. Tests:
 `src/RimMandrake/Utils/testq/selftest_companion_stage.py`.
 
 ## ACCEPTS
@@ -29,6 +29,13 @@ A pending testq job. Its `source_sha` is a commit that the run must include (`su
   `companion_stage.json`), because the sources changed after that pass. A hold that the stager has seen (it failed or is
   behind on those sources) keeps the record's `since`. The steward's `COMPANION_GRACE_S` runs from that `since`.
   Tested in `selftest_companion_stage.py`.
+
+- **The stage builds against a game of the companion's version.** A pass that builds runs `bridgetools/build.py --gm
+  --instance <game>` for the first game of this machine (`game_instance.instances()`, in order) whose install reads the
+  project's RimWorld `major.minor` (`game_version.games_reading`). The csproj's default folder never decides: on
+  2026-12-03 Steam made ArchBig RimWorld 1.7, and every pass failed for a day on Steam's folder
+  (RIMMANDRAKE_FIX_COMPANION_BUILD_FAILS_ON_ARCHBIG_ONE_SEVEN). When no game reads that version, or no version can be
+  read, the pass records `failed` with a reason that names each game and the version it reads, and runs no build.
 
 ## LIMITS
 
