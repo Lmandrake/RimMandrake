@@ -56,16 +56,17 @@ class Server:
         env = dict(os.environ, **{k: expand(v) for k, v in entry.get("env", {}).items()})
         try:
             self.p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                                      env=env, text=True, bufsize=1)
+                                      env=env)
         except OSError as e:
             raise CouldNotLook(f"could not start {cmd[0]}: {e}")
         self.n = 0
+        self.stdout_buffer = bytearray()
 
     def request(self, method, params):
         self.n += 1
         msg = {"jsonrpc": "2.0", "id": self.n, "method": method, "params": params}
         try:
-            self.p.stdin.write(json.dumps(msg) + "\n")
+            self.p.stdin.write((json.dumps(msg) + "\n").encode("utf-8"))
             self.p.stdin.flush()
         except (BrokenPipeError, OSError) as e:
             raise CouldNotLook(f"the server closed its input: {e}")
@@ -74,12 +75,18 @@ class Server:
             left = end - time.monotonic()
             if left <= 0:
                 raise CouldNotLook(f"no answer to {method} in {ANSWER_S} s")
-            ready, _, _ = select.select([self.p.stdout], [], [], left)
-            if not ready:
+            newline = self.stdout_buffer.find(b"\n")
+            if newline < 0:
+                ready, _, _ = select.select([self.p.stdout], [], [], left)
+                if not ready:
+                    continue
+                chunk = os.read(self.p.stdout.fileno(), 65536)
+                if not chunk:
+                    raise CouldNotLook(f"the server ended before it answered {method} (exit {self.p.poll()})")
+                self.stdout_buffer.extend(chunk)
                 continue
-            line = self.p.stdout.readline()
-            if not line:
-                raise CouldNotLook(f"the server ended before it answered {method} (exit {self.p.poll()})")
+            line = self.stdout_buffer[:newline]
+            del self.stdout_buffer[:newline + 1]
             try:
                 reply = json.loads(line)
             except ValueError:
@@ -90,7 +97,8 @@ class Server:
                 return reply["result"]
 
     def notify(self, method):
-        self.p.stdin.write(json.dumps({"jsonrpc": "2.0", "method": method}) + "\n")
+        msg = {"jsonrpc": "2.0", "method": method}
+        self.p.stdin.write((json.dumps(msg) + "\n").encode("utf-8"))
         self.p.stdin.flush()
 
     def call(self, tool, args):
