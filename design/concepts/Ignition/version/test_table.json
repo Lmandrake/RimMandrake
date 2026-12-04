@@ -619,11 +619,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 8.45,
+    "seconds": 6.99,
     "last": "IGNITION_SELFTEST: PASS (8/8 checks passed)",
-    "at": "2026-12-04T10:33:10Z",
+    "at": "2026-12-04T12:27:17Z",
     "result": "PASS",
-    "build": "013a021bacb85d3387ee",
+    "build": "e0b683de612e8c1009d4",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py",
     "margins": []
    }
@@ -645,11 +645,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.58,
+    "seconds": 1.37,
     "last": "SCENES: PASS (18 scenes read, 0 problems)",
-    "at": "2026-12-04T10:33:41Z",
+    "at": "2026-12-04T12:27:19Z",
     "result": "PASS",
-    "build": "547759a11ad6d06abbee",
+    "build": "37db54628db7806d94bd",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py",
     "margins": []
    }
@@ -689,7 +689,18 @@
     "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionContractsKernel.cs",
     "src/RimMandrake/Ignition/Source/SelfTest/BlackTests.cs"
    ],
-   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only black"
+   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only black",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 1.42,
+    "last": "PASS [csharp_kernels:black]: IGNITION_KERNELS (black): PASS (10/10 passed, 0 failed)",
+    "at": "2026-12-04T12:27:20Z",
+    "result": "PASS",
+    "build": "72553b25341e0e3c80ff",
+    "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only black",
+    "margins": []
+   }
   }
  },
  "bars": [
