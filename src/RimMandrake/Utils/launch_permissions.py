@@ -28,6 +28,7 @@ _RIMFLOW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimfl
 if _RIMFLOW not in sys.path:
     sys.path.append(_RIMFLOW)
 from settings_source import settings_path  # noqa: E402
+from job_title import faults as title_faults  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 FLAG = "--dangerously-skip-permissions"
@@ -71,6 +72,10 @@ STRING_RX = re.compile(r"(?<![\w-])" + PROG_RX)
 
 
 E_YES, E_NO = "EFFORT", "NO EFFORT"
+EFFORT_WORD = re.compile(r"--effort(=|$)")
+# the title reader (design/specs/2026-12-04-job-titles/boundary.md): a start's title comes from the one door, job_title.py
+T_YES, T_NO, T_WINDOW = "TITLED", "UNTITLED", "WINDOW"
+NAME_VALUE = re.compile(r"""--name[= ]+(?:"((?:[^"\\]|\\.)*)"|'([^']*)'|(\S+))""")
 
 
 def text_effort(t):
@@ -90,6 +95,34 @@ def text_verdict(t):
     if re.search(r"claude[\"']?\s+(--version|--help|auth|update)\b|(?<!\S)/usage\b", t):
         return NOSESSION
     return LACKS
+
+
+def text_title(t, door=False):
+    """A command line as text -> TITLED, UNTITLED, WINDOW (a named seat window: --remote-control) or None (auth, /usage
+    with no -p and the like start no job). TITLED: a `--name` built by job_title.py (`door`, or `$(... job_title.py ...)`
+    in its value), or a literal value that passes job_title.faults once its placeholders are taken out."""
+    if re.search(r"(?:^|[\s\"'])(?:--)?remote-control\b", t):
+        return T_WINDOW
+    if text_verdict(t) == NOSESSION and not re.search(r"(?<!\S)(?:-p|--print)(?!\S)", t):
+        return None
+    m = NAME_VALUE.search(t)
+    if not m:
+        return T_NO
+    val = next(g for g in m.groups() if g is not None)
+    if "job_title" in val or (door and re.fullmatch(r"%s|\{\w*\}", val.strip("'\""))):
+        return T_YES
+    plain = re.sub(r"\$\{?\w+\}?|%[sdr]|\{\w*\}|\$\([^)]*\)?", " ", val)
+    return T_NO if title_faults(plain) else T_YES
+
+
+def argv_title(cs, v, carried):
+    """An argv's constants, its permission verdict and whether it carries the door's title -> TITLED, UNTITLED, WINDOW or
+    None (not a job: auth, update, the version)."""
+    if cs & {"remote-control", "--remote-control"}:
+        return T_WINDOW
+    if v == NOSESSION and not cs & {"-p", "--print"}:
+        return None
+    return T_YES if carried else T_NO
 
 
 # ---------------------------------------------------------------- python
@@ -234,28 +267,40 @@ class Py:
         """True when an argv expression is sure to carry --effort (on every branch): the literal `--effort` or
         `--effort=L`, or the table's words (a call of effort.effort_args), followed through names, `+`, list() and the
         returns of a def in this file or an imported one, as verdict() follows the permission flag."""
+        return self.carries(e, scope, EFFORT_WORD, "effort_args", depth)
+
+    def title_in(self, e, scope, depth=0):
+        """True when an argv expression is sure to carry a title from the one door (a call of job_title.title_args), on
+        every branch. A literal `--name` does not count: it does not go through the door
+        (design/specs/2026-12-04-job-titles/boundary.md)."""
+        return self.carries(e, scope, None, "title_args", depth)
+
+    def carries(self, e, scope, word, call, depth=0):
+        """True when an argv expression is sure to carry a constant that `word` matches, or a call of a def named
+        `call`, followed through names, `+`, list() and the returns of a def in this file or an imported one."""
         if depth > 8 or e is None:
             return False
         if isinstance(e, ast.Constant):
-            return isinstance(e.value, str) and bool(re.match(r"--effort(=|$)", e.value))
+            return word is not None and isinstance(e.value, str) and bool(word.match(e.value))
         if isinstance(e, (ast.List, ast.Tuple)):
-            return any(self.effort_in(x.value if isinstance(x, ast.Starred) else x, scope, depth + 1) for x in e.elts)
+            return any(self.carries(x.value if isinstance(x, ast.Starred) else x, scope, word, call, depth + 1)
+                       for x in e.elts)
         if isinstance(e, ast.BinOp) and isinstance(e.op, ast.Add):
-            return self.effort_in(e.left, scope, depth + 1) or self.effort_in(e.right, scope, depth + 1)
+            return self.carries(e.left, scope, word, call, depth + 1) or self.carries(e.right, scope, word, call, depth + 1)
         if isinstance(e, ast.IfExp):
-            return self.effort_in(e.body, scope, depth + 1) and self.effort_in(e.orelse, scope, depth + 1)
+            return self.carries(e.body, scope, word, call, depth + 1) and self.carries(e.orelse, scope, word, call, depth + 1)
         if isinstance(e, ast.Name):
             vs = self.assigned(e.id, scope, self.line(e))
-            return bool(vs) and self.effort_in(vs[0], scope, depth + 1)
+            return bool(vs) and self.carries(vs[0], scope, word, call, depth + 1)
         if isinstance(e, ast.Subscript) and isinstance(e.slice, ast.Slice):
-            return self.effort_in(e.value, scope, depth + 1)
+            return self.carries(e.value, scope, word, call, depth + 1)
         if isinstance(e, ast.Call):
             f = e.func
             name = f.id if isinstance(f, ast.Name) else f.attr if isinstance(f, ast.Attribute) else None
-            if name == "effort_args":
+            if name == call:
                 return True
             if name in ("list", "tuple") and e.args:
-                return self.effort_in(e.args[0], scope, depth + 1)
+                return self.carries(e.args[0], scope, word, call, depth + 1)
             mod = self
             if isinstance(f, ast.Attribute) and isinstance(f.value, ast.Name) and f.value.id in self.imports:
                 mod = self.loader(self.imports[f.value.id], self.path) if self.loader else None
@@ -263,7 +308,7 @@ class Py:
             if not d:
                 return False
             rets = [r.value for r in ast.walk(d) if isinstance(r, ast.Return) and mod.scope(r) is d]
-            return bool(rets) and all(mod.effort_in(r, d, depth + 1) for r in rets)
+            return bool(rets) and all(mod.carries(r, d, word, call, depth + 1) for r in rets)
         return False
 
     def sites(self):
@@ -273,10 +318,15 @@ class Py:
     def effort_sites(self):
         """-> [(line, EFFORT | NO EFFORT)] for each launch that starts a session (not auth, /usage, the remote-control
         server)."""
-        return [(ln, E_YES if eff else E_NO) for ln, v, _w, eff in self._sites() if v != NOSESSION and eff is not None]
+        return [(ln, E_YES if eff else E_NO) for ln, v, _w, eff, _t in self._sites() if v != NOSESSION and eff is not None]
+
+    def title_sites(self):
+        """-> [(line, TITLED | UNTITLED | WINDOW)] for each start of a Claude job (not auth, the version, update)."""
+        return [(ln, t) for ln, _v, _w, _e, t in self._sites() if t is not None]
 
     def _sites(self):
-        """-> [(line, verdict, what, carries --effort: True | False | None where no flag applies)]"""
+        """-> [(line, verdict, what, carries --effort: True | False | None where no flag applies,
+        title: TITLED | UNTITLED | WINDOW | None where no job starts)]"""
         out = []
         for n in self.nodes:
             if not isinstance(n, ast.List) or not n.elts:
@@ -292,6 +342,7 @@ class Py:
                 continue
             v = self.verdict(whole, sc)
             eff = self.effort_in(whole, sc)
+            ttl = self.title_in(whole, sc)
             tgt = self.parent.get(whole)
             if isinstance(tgt, ast.Assign) and isinstance(tgt.targets[0], ast.Name):
                 for g in ast.walk(sc):      # an unconditional `cmd += ...` in the same block
@@ -299,7 +350,9 @@ class Py:
                             g.target.id == tgt.targets[0].id and self.parent.get(g) is self.parent.get(tgt):
                         v = self.best(v, self.verdict(g.value, sc))
                         eff = eff or self.effort_in(g.value, sc)
-            out.append((n.lineno, v or LACKS, "argv", None if "remote-control" in cs and "-p" not in cs else eff))
+                        ttl = ttl or self.title_in(g.value, sc)
+            out.append((n.lineno, v or LACKS, "argv", None if "remote-control" in cs and "-p" not in cs else eff,
+                        argv_title(cs, v, ttl)))
         for n in self.nodes:
             if not (isinstance(n, ast.Constant) and isinstance(n.value, str)) or n in self.docs:
                 continue
@@ -307,14 +360,18 @@ class Py:
             for m in STRING_RX.finditer(n.value):
                 if m.start() < upto:
                     continue
+                p = self.parent.get(n)
                 if m.group(0).lstrip().startswith("%s"):
-                    p = self.parent.get(n)
                     if not (isinstance(p, ast.BinOp) and isinstance(p.op, ast.Mod) and any(
                             isinstance(c, ast.Name) and self.is_claude(c, self.scope(n)) for c in ast.walk(p.right))):
                         continue
                 cmd = re.split(r"[`\n;]", n.value[m.start():])[0]
                 upto = m.start() + len(cmd)
-                out.append((n.lineno, text_verdict(cmd), "command text", text_effort(cmd)))
+                # a `%s` title filled from the door: `... --name %s ...` % (..., JT.title(...))
+                door = isinstance(p, ast.BinOp) and isinstance(p.op, ast.Mod) and any(
+                    isinstance(c, ast.Call) and (getattr(c.func, "attr", None) or getattr(c.func, "id", None))
+                    in ("title", "title_args") for c in ast.walk(p.right))
+                out.append((n.lineno, text_verdict(cmd), "command text", text_effort(cmd), text_title(cmd, door)))
         return out
 
 
@@ -324,7 +381,11 @@ def shell_sites(src, unit=False):
 
 
 def shell_effort_sites(src, unit=False):
-    return [(ln, E_YES if e else E_NO) for ln, v, _w, e in _shell_sites(src, unit) if v != NOSESSION and e is not None]
+    return [(ln, E_YES if e else E_NO) for ln, v, _w, e, _t in _shell_sites(src, unit) if v != NOSESSION and e is not None]
+
+
+def shell_title_sites(src, unit=False):
+    return [(ln, t) for ln, _v, _w, _e, t in _shell_sites(src, unit) if t is not None]
 
 
 def shell_command_spans(line):
@@ -362,7 +423,7 @@ def _shell_sites(src, unit=False):
         for start, end in shell_command_spans(ln):
             for m in rx.finditer(ln, start, end):
                 cmd = ln[m.start():end]
-                out.append((i, text_verdict(cmd), "command line", text_effort(cmd)))
+                out.append((i, text_verdict(cmd), "command line", text_effort(cmd), text_title(cmd)))
     return out
 
 
@@ -377,14 +438,17 @@ def _json_sites(src):
         if isinstance(x, list):
             if x and all(isinstance(y, str) for y in x) and PROGRAM.search(x[0]) and set(x) & START:
                 v = Py(repr(x), "json").verdict(ast.parse(repr(x), mode="eval").body, None)
-                out.append((0, v or LACKS, "argv", any(re.match(r"--effort(=|$)", y) for y in x)))
+                nm = x[x.index("--name") + 1] if "--name" in x[:-1] else None
+                out.append((0, v or LACKS, "argv", any(re.match(r"--effort(=|$)", y) for y in x),
+                            T_WINDOW if set(x) & {"remote-control", "--remote-control"} else
+                            T_NO if nm is None or title_faults(nm) else T_YES))
             for y in x:
                 walk(y)
         elif isinstance(x, dict):
             for y in x.values():
                 walk(y)
         elif isinstance(x, str) and re.match(r"\S*claude(_bounded\.sh)?\s+(-p\b|--|remote-control)", x):
-            out.append((0, text_verdict(x), "command text", text_effort(x)))
+            out.append((0, text_verdict(x), "command text", text_effort(x), text_title(x)))
     walk(json.loads(src))
     return out
 
@@ -394,7 +458,8 @@ def cs_sites(src):
 
 
 def _cs_sites(src):
-    return [(src[:m.start()].count("\n") + 1, text_verdict(m.group(0)), "C# argument text", text_effort(m.group(0)))
+    return [(src[:m.start()].count("\n") + 1, text_verdict(m.group(0)), "C# argument text", text_effort(m.group(0)),
+             text_title(m.group(0)))
             for m in re.finditer(r"\"-p --[^\"]*\"", src)]
 
 
@@ -444,14 +509,14 @@ def read_one(root, p, kind, loader=None):
 
 
 def read_one4(root, p, kind, loader=None):
-    """-> [(line, verdict, what, carries --effort or None)] for one file."""
+    """-> [(line, verdict, what, carries --effort or None, title or None)] for one file."""
     if not os.path.lexists(os.path.join(root, p)):
         return []       # deleted in this tree: no file, so no launch in it
     try:
         with open(settings_path(os.path.join(root, p)), encoding="utf-8", errors="strict") as f:
             src = f.read()
     except (OSError, UnicodeDecodeError) as e:
-        return [(0, BLIND, type(e).__name__, None)] if kind != "?" else []
+        return [(0, BLIND, type(e).__name__, None, None)] if kind != "?" else []
     if not any(w in src for w in MAYBE_WORDS) or not MAYBE.search(src) or not (TOKEN.search(src)
                                                                           or NAMES_PROGRAM.search(src)):
         return []
@@ -461,9 +526,9 @@ def read_one4(root, p, kind, loader=None):
     try:
         got = source_sites(p, src, kind, loader)
     except (SyntaxError, ValueError) as e:
-        return [(0, BLIND, "%s: %s" % (type(e).__name__, e), None)] if NAMES_PROGRAM.search(src) else []
+        return [(0, BLIND, "%s: %s" % (type(e).__name__, e), None, None)] if NAMES_PROGRAM.search(src) else []
     if not got and kind != ".json" and p not in NO_LAUNCH and NAMES_PROGRAM.search(code_lines(p, src)):
-        got = [(0, BLIND, "the file names the Claude program and no launch could be read in it", None)]
+        got = [(0, BLIND, "the file names the Claude program and no launch could be read in it", None, None)]
     return got
 
 
@@ -482,8 +547,8 @@ def source_sites(path, src, kind, loader=None):
             ".cs": lambda: _cs_sites(src), ".json": lambda: _json_sites(src)}[kind]()
 
 
-def scan(root=ROOT, paths=None):
-    """-> [(path, line, verdict, what)], every launch specification in the tree."""
+def module_loader(root):
+    """-> loader(module, from_path) -> Py of that module in this tree (cached), for following a call into a def."""
     cache = {}
 
     def loader(mod, frm):
@@ -497,6 +562,12 @@ def scan(root=ROOT, paths=None):
                     cache[p] = Py(h.read(), p, loader)
                 return cache[p]
         return None
+    return loader
+
+
+def scan(root=ROOT, paths=None):
+    """-> [(path, line, verdict, what)], every launch specification in the tree."""
+    loader = module_loader(root)
     rows, used = [], set()
     for p in (files(root) if paths is None else paths):
         kind = wanted(p)
@@ -526,25 +597,13 @@ def effort_scan(root=ROOT, paths=None):
     """-> [(path, line, EFFORT | NO EFFORT | EXCEPTION | COULD NOT LOOK, what)]: every launch that starts a session,
     and whether it states --effort (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM). Auth, /usage and
     the remote-control server start no session of their own and are not rows."""
-    cache = {}
-
-    def loader(mod, frm):
-        for d in (os.path.dirname(frm), "src/RimMandrake/rimflow", "src/RimMandrake/Utils"):
-            p = os.path.join(d, mod + ".py")
-            if p in cache:
-                return cache[p]
-            f = os.path.join(root, p)
-            if os.path.exists(f):
-                with open(f, encoding="utf-8") as h:
-                    cache[p] = Py(h.read(), p, loader)
-                return cache[p]
-        return None
+    loader = module_loader(root)
     rows, used = [], set()
     for p in (files(root) if paths is None else paths):
         kind = wanted(p)
         if not kind:
             continue
-        for line, v, what, eff in read_one4(root, p, kind, loader):
+        for line, v, what, eff, _t in read_one4(root, p, kind, loader):
             if v == BLIND:
                 ev = BLIND
             elif v == NOSESSION or eff is None:
@@ -563,6 +622,44 @@ def effort_scan(root=ROOT, paths=None):
 
 def effort_code(verdicts):
     return 1 if E_NO in verdicts else 3 if BLIND in verdicts else 0
+
+
+# A start whose title is set elsewhere, with the reason. An entry that no longer matches a start is itself a fault.
+TITLE_EXCEPTIONS = {
+    "src/RimMandrake/Oracle/Source/Kernel/OracleKernel.cs":
+        "the shipped game's own call on a player's machine: not a job of this repo",
+    "src/RimMandrake/Utils/claude_bounded.sh":
+        "passes its caller's arguments through: each caller carries the title",
+}
+
+
+def title_scan(root=ROOT, paths=None):
+    """-> [(path, line, TITLED | UNTITLED | WINDOW | EXCEPTION | COULD NOT LOOK, what)]: every start of a Claude job,
+    and whether its title comes from the one door (design/specs/2026-12-04-job-titles/boundary.md). Auth, the version
+    and update start no job and are not rows; a seat window (--remote-control) reads WINDOW."""
+    loader = module_loader(root)
+    rows, used = [], set()
+    for p in (files(root) if paths is None else paths):
+        kind = wanted(p)
+        if not kind:
+            continue
+        for line, v, what, _e, t in read_one4(root, p, kind, loader):
+            if v == BLIND:
+                t = BLIND
+            elif t is None:
+                continue
+            if t in (T_NO, BLIND) and p in TITLE_EXCEPTIONS:
+                t, what = EXCEPTION, TITLE_EXCEPTIONS[p]
+                used.add(p)
+            rows.append((p, line, t, what))
+    if paths is None:
+        for p in sorted(set(TITLE_EXCEPTIONS) - used):
+            rows.append((p, 0, T_NO, "a stale title exception: no start here needs it; take it off TITLE_EXCEPTIONS"))
+    return rows
+
+
+def title_code(verdicts):
+    return 1 if T_NO in verdicts else 3 if BLIND in verdicts else 0
 
 
 # ---------------------------------------------------------------- what is installed and running
@@ -674,7 +771,7 @@ def code(verdicts):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=("repo", "live", "effort"))
+    ap.add_argument("cmd", choices=("repo", "live", "effort", "titles"))
     ap.add_argument("--root", default=ROOT)
     ap.add_argument("--reading", default=None, help="live: write the reading here, only when every machine was looked at")
     ap.add_argument("--all", action="store_true", help="print the good rows too")
@@ -687,6 +784,16 @@ def main(argv=None):
                 print("%-14s %s:%s  (%s)" % (v, p, ln, w))
         rc = effort_code(vs)
         print("%s: %s" % ({0: "OK", 1: "NO EFFORT", 3: "COULD NOT LOOK"}[rc],
+                          ", ".join("%d %s" % (vs.count(v), v) for v in sorted(set(vs)))))
+        return rc
+    if a.cmd == "titles":       # every job's title comes from job_title.py (design/specs/2026-12-04-job-titles/boundary.md)
+        rows = title_scan(a.root)
+        vs = [r[2] for r in rows]
+        for p, ln, v, w in rows:
+            if a.all or v in (T_NO, BLIND):
+                print("%-14s %s:%s  (%s)" % (v, p, ln, w))
+        rc = title_code(vs)
+        print("%s: %s" % ({0: "OK", 1: "UNTITLED", 3: "COULD NOT LOOK"}[rc],
                           ", ".join("%d %s" % (vs.count(v), v) for v in sorted(set(vs)))))
         return rc
     rows = [("%s:%s" % (p, ln), "", v, w) for p, ln, v, w in scan(a.root)]

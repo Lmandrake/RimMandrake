@@ -62,6 +62,7 @@ What this cannot do, said plainly: a verdict of "covered" is one model's judgmen
 environment variable, so a writer who sets it by hand forges the ledger note too (an attributable line in git).
 """
 import effort as EF  # the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
+import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
 import argparse
 import json
 import os
@@ -1273,7 +1274,7 @@ READ_ONLY_DENY = "Edit,Write,NotebookEdit"
 def judge_tail(name, schema, may_fix=False):
     """-> the command-line tail a coverage judge or second reader starts with: its model, label, JSON answer and schema,
     and, unless may_fix (the judge, which fixes what it sees), the editing tools denied."""
-    return ["--model", MODEL, "--name", name, "--output-format", "json", "--json-schema",
+    return ["--model", MODEL, *JT.title_args(name), "--output-format", "json", "--json-schema",
             json.dumps(schema, separators=(",", ":"))] + ([] if may_fix else ["--disallowedTools", READ_ONLY_DENY]) + [
             "--dangerously-skip-permissions"] + EF.effort_args(MODEL)
 

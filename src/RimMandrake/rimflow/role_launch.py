@@ -78,6 +78,7 @@ Every launch, refusal, finish and stop is a dispatcher action: journaled, and no
 Names no host, account or model id.
 """
 import effort as EF  # the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
+import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
 import calendar
 import hashlib
 import json
@@ -3880,7 +3881,7 @@ def launch_argv(role, unit, msg, out, err, claude, session=None, tmpdir=None, pr
         raise ValueError("role %s: a %d-byte message cannot ride the command line (limit %d here, 131072 in the "
                          "kernel): pass prompt_file=" % (role.get("name"), len(msg.encode("utf-8")), ARGV_PROMPT_MAX))
     on_argv = [] if prompt_file else [msg]
-    cmd = [bounded, "-p"] + on_argv + ["--model", role["model"], "--name", "ROLE %s %s" % (role["name"], unit)] \
+    cmd = [bounded, "-p"] + on_argv + ["--model", role["model"], *JT.title_args("ROLE %s %s" % (role["name"], unit))] \
         + EF.effort_args(role["model"], role.get("effort")) + ["--settings", _control_settings(role)] \
         + list(role.get("launch_args") or []) + ["--output-format", "json", "--dangerously-skip-permissions"] \
         + (["--resume", role["resume_session"]] if role.get("resume_session")      # continues that session (resume_due)

@@ -251,7 +251,7 @@ def t_every_launch_specification_in_this_tree():
 def check_flag_removal(root, p):
     with open(os.path.join(root, p), encoding="utf-8") as f:
         mut = f.read().replace(F, "--verbose").replace("--permission-mode bypass", "--x bypass")
-    vs = [v for _l, v, _w, _e in LP.source_sites(p, mut, LP.wanted(p))]
+    vs = [r[1] for r in LP.source_sites(p, mut, LP.wanted(p))]
     check("with its flag taken out, %s is red" % p, S not in vs and L in vs, vs)
 
 

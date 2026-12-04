@@ -55,6 +55,7 @@ for _p in (HERE, UTILS):
         sys.path.insert(0, _p)
 
 import effort as EF           # noqa: E402
+import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
 import failure_class as FC    # noqa: E402
 import probe_result as PR     # noqa: E402
 import role_launch as RL      # noqa: E402
@@ -583,9 +584,10 @@ def clean_env(base_env=None, room=None, kind=None):
     return out
 
 
-def prepare_argv(session_id, reading_list, model="opus"):
-    """-> argv for launching a prepared judge session: Read tool ONLY, no session-search tools."""
-    return [
+def prepare_argv(session_id, reading_list, model="opus", about="the brief and the bars"):
+    """-> argv for launching a prepared judge session: Read tool ONLY, no session-search tools. `about`: its title's
+    detail (the mod and kind)."""
+    return JT.title_args("Judge preparation", about) + [
         "claude", "-p",
         "--model", RL.launch_model(model),
         "--session-id", session_id,
@@ -604,7 +606,7 @@ def judge_launch_spec(room, kind, model="opus", fork_session_id=None, base_env=N
         "--disallowedTools", ",".join(FORBIDDEN_JUDGE_TOOLS),
         "--dangerously-skip-permissions",
         "--output-format", "json",
-    ] + EF.effort_args(model)
+    ] + EF.effort_args(model) + JT.title_args("Judge beside the game", "%s, %s" % (os.path.basename(os.path.normpath(room)), kind))
     if fork_session_id:
         argv += ["--resume", fork_session_id, "--fork-session"]
         mode = "fork"
@@ -734,7 +736,7 @@ def check_look_transcript_in_room(transcript_path, room, reading_list=(), repo_r
 def prepare_session(mod, kind, room, reading_list, runner, model="opus", now=None, work_markers=(), repo_root=REPO):
     """Run a prepared judge session with Read-only tools on `reading_list`, verify blindness, and return its record."""
     sid = str(uuid.uuid4())
-    argv = prepare_argv(sid, reading_list, model=model)
+    argv = prepare_argv(sid, reading_list, model=model, about="%s %s" % (mod, kind))
     env = clean_env(room=room, kind=kind)
     res = runner(argv=argv, cwd=room, env=env, reading_list=list(reading_list), session_id=sid)
     tp = res.get("transcript")
@@ -1306,7 +1308,7 @@ def fixer_launch_spec(judge_session_id, room, fixer_clone, model="opus", base_en
         "--disallowedTools", ",".join(FORBIDDEN_JUDGE_TOOLS),
         "--dangerously-skip-permissions",
         "--output-format", "json",
-    ] + EF.effort_args(model)
+    ] + EF.effort_args(model) + JT.title_args("Judge's fix", os.path.basename(os.path.normpath(room)))
     return {"argv": argv, "env": clean_env(base_env, room, "fixer"), "cwd": room, "clone": fixer_clone, "mode": "fixer"}
 
 

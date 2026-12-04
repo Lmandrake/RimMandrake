@@ -41,6 +41,7 @@ for a design-only pass (mod_owner_hold.py allow-design). Nothing here launches a
 Selftest: selftest_designer_cleanse.py.
 """
 import effort as EF  # the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
+import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
 import argparse
 import concurrent.futures
 import contextlib
@@ -930,7 +931,8 @@ class Effects:
         bounded = os.path.join(cwd, "src", "RimMandrake", "Utils", "claude_bounded.sh")
         if not os.path.exists(bounded):
             bounded = os.path.join(UTILS, "claude_bounded.sh")
-        cmd = [bounded, "-p", "--model", model or "opus", "--output-format", "json"] + EF.effort_args(model or "opus")
+        cmd = [bounded, "-p", "--model", model or "opus", "--output-format", "json"] + EF.effort_args(model or "opus") \
+            + JT.title_args("Designer cleanse", os.path.basename(base))
         cmd += claude_tool_args(tools)
         env = dict(os.environ)
         env.setdefault("AGENT_SEAT", "BENCH")

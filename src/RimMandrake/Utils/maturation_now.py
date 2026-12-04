@@ -2270,12 +2270,27 @@ def summary_rows(d):
     return rows
 
 
+def run_words(unit):
+    """A detached run's unit name -> what the run does in plain words, read from the item in its name
+    (rm-detached-bench-rimmandrake-build-ignition-first-version-1796388077 -> "build ignition first version"), or None
+    when the name holds fewer than three words. The unit name is an id; the page leads with the words."""
+    x = re.match(r"rm-detached-[a-z0-9]+-(.+?)-\d{6,}(?:\.service)?$", unit)
+    parts = [p for p in (x.group(1).split("-") if x else []) if p]
+    if parts and parts[0] == "rimmandrake":
+        parts = parts[1:]
+    return " ".join(parts) if sum(p.isalpha() for p in parts) >= 3 else None
+
+
 def plain_wait(w):
-    """A "waits on" text with no unit name, command or quoted hold: what he reads. MATURATION_DETAIL has the whole text."""
+    """A "waits on" text with no unit name, command or quoted hold: what he reads. MATURATION_DETAIL has the whole text.
+    A live run leads with what it does in words (run_words), never with its unit name."""
     w = str(w)
-    x = re.match(r"waiting: rm-\S+ is live on it \((.*)\)\s*$", w, re.S)
+    x = re.match(r"waiting: (rm-\S+?(?:, rm-\S+?)*) is live on it \(([^)]*)\)(.*)$", w, re.S)
     if x:
-        return "a run is on it now (%s)" % x.group(1)
+        units = x.group(1).split(", ")
+        said = "; ".join(t for t in (run_words(u) for u in units) if t)
+        head = "a run is on it now" if len(units) == 1 else "%d runs are on it now" % len(units)
+        return "%s%s (%s)%s" % (head, (": " + said) if said else "", x.group(2), x.group(3).rstrip())
     x = re.match(r"held: HELD BY OWNER (\d{4})-(\d\d)-(\d\d)", w)
     if x:
         return "your hold, since %s %d" % (dt.date(*map(int, x.groups())).strftime("%b"), int(x.group(3)))

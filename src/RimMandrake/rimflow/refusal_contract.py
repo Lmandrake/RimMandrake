@@ -54,6 +54,7 @@ The rows live in RM_REFUSAL_DIR, default /mnt/d/ClaudeWork/rimmandrake/refusal_c
 not the repo). The told row goes through incident.signal when dispatcher_schedule.json has the incident ledger on.
 """
 import effort as EF  # the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
+import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
 import fcntl
 import hashlib
 import json
@@ -994,7 +995,8 @@ def default_fixer(prompt, timeout):
     claude = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
     p = subprocess.run([claude, "-p", prompt, "--model", "opus", "--output-format", "json",
                         "--json-schema", json.dumps(FIXER_SCHEMA, separators=(",", ":")),
-                        "--name", "CRITERIA FIXER", "--dangerously-skip-permissions"] + EF.effort_args("opus"),
+                        *JT.title_args("Criteria fixer", "rewrite refused criteria to the contract"),
+                        "--dangerously-skip-permissions"] + EF.effort_args("opus"),
                        capture_output=True, text=True, timeout=timeout)
     try:
         return json.loads(p.stdout or "null").get("structured_output")

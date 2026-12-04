@@ -692,8 +692,10 @@ def launch_wake(clone, brief_path, log_path, budget, max_s):
         "os.write(3, str(status).encode('ascii'))"
     )
     import effort as EF     # RIMFLOW_DIR is on the path (above): the one effort table
-    claude = "%s -p \"$(cat %s)\" --effort %s --dangerously-skip-permissions" % (
-        shlex.quote(exe), shlex.quote(brief_path), EF.level())
+    import job_title as JT  # the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
+    claude = "%s -p \"$(cat %s)\" --name %s --effort %s --dangerously-skip-permissions" % (
+        shlex.quote(exe), shlex.quote(brief_path),
+        shlex.quote(JT.title("Test queue steward", os.path.splitext(os.path.basename(brief_path))[0])), EF.level())
     cmd = 'status=$(%s%s 3>&1 > %s 2>&1); echo "${status:-$?}" > %s' % (
         spend_watchdog.wrap_shell(claude, budget, python="python3 -c " + shlex.quote(record_exit)),
         (" --model " + shlex.quote(os.environ["TESTQ_WAKE_MODEL"])) if os.environ.get("TESTQ_WAKE_MODEL") else "",

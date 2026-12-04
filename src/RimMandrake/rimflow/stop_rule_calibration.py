@@ -18,6 +18,7 @@ Run only by `refusal_contract.py calibrate --model <family>` (it spends: one mod
 `python3 stop_rule_calibration.py run <family>` is that command. Never edit a case to make a family pass.
 """
 import effort as EF  # the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
+import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
 import json
 import os
 import re
@@ -171,9 +172,10 @@ def prompt(brief, situation, question):
 
 def ask_model(model, text):
     """-> the model's answer text. One fresh call, no tools, no settings, an empty folder: it reads only the prompt."""
-    with tempfile.TemporaryDirectory(prefix="rm-stoprule-") as d:
+    with tempfile.TemporaryDirectory(prefix="stop-rule-calibration-") as d:
         r = subprocess.run([CLAUDE, "-p", "--model", model, "--tools", "", "--setting-sources", "", "--strict-mcp-config",
-                            "--no-session-persistence", "--output-format", "json"] + EF.effort_args(model),
+                            "--no-session-persistence", "--output-format", "json"] + EF.effort_args(model)
+                           + JT.title_args("Stop rule calibration", "one case on %s" % model),
                            input=text, capture_output=True, text=True, cwd=d, timeout=CALL_TIMEOUT_S)
     if r.returncode != 0:
         raise OSError("claude exit %s: %s" % (r.returncode, (r.stderr or r.stdout).strip()))

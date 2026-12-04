@@ -55,6 +55,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "rimflow"))  # rimflow/effort.py, appended: shadows nothing
 import effort as EF  # noqa: E402  the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
+import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _UTILS = os.path.dirname(_HERE)
@@ -229,7 +230,8 @@ def claude_runner(model, timeout):
             local = os.path.join(d, "shot" + (os.path.splitext(image)[1] or ".png"))
             shutil.copyfile(image, local)
             cmd = [CLAUDE, "-p", prompt_for(local), "--output-format", "json",
-                   "--model", model, "--dangerously-skip-permissions", "--allowed-tools", "Read"] + EF.effort_args(model)
+                   "--model", model, "--dangerously-skip-permissions", "--allowed-tools", "Read"] + EF.effort_args(model) \
+                + JT.title_args("North-star picture judge", os.path.basename(image))
             try:
                 r = harness_run.run(cmd, timeout, cwd=d)  # rm-harness.slice, not the seat
             except FileNotFoundError:

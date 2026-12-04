@@ -90,7 +90,7 @@ def run(ask=None):
     def one(c):
         cid, expect, term, path, text = c
         sents = G.sentences(text)
-        fs, _dropped, why = G.read_faults(path, text, sents, lex, ask)
+        fs, _dropped, why = G.read_faults(path, text, sents, lex, ask, door="calibration")
         if fs is None:
             return {"id": cid, "why": why}
         if expect == "refuse":

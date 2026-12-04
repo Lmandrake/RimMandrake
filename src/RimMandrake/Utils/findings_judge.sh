@@ -19,7 +19,11 @@ if [ "$(date +%u)" = 5 ] || [ "${FINDINGS_JUDGE_FRIDAY:-}" = 1 ]; then
   prompt="$prompt
 $(cat src/RimMandrake/Utils/findings_judge_friday.md)"
 fi
-src/RimMandrake/Utils/claude_bounded.sh -p "$prompt" --model "$MODEL" --name "FINDINGS JUDGE $started" \
+# the title from the one door (job_title.py): intention and detail in words, never a bare clock number
+what="daily findings of ${started%%T*}"
+$friday && what="Friday memory sweep and $what"
+src/RimMandrake/Utils/claude_bounded.sh -p "$prompt" --model "$MODEL" \
+  --name "$(python3 src/RimMandrake/rimflow/job_title.py name "Findings judge" "$what")" \
   --effort "$(python3 src/RimMandrake/rimflow/effort.py level --model "$MODEL")" \
   --output-format json --dangerously-skip-permissions >"$OUT/run.json" 2>"$OUT/run.err"
 rc=$?

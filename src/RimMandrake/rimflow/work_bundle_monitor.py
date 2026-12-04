@@ -14,6 +14,7 @@ Every number is a measured count, [] none found, `could not look` with its cause
 that cannot be read makes its numbers UNMEASURED, never 0; a run with no token figure is unpriced, never 0 tokens.
 """
 import effort as EF  # the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
+import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
 import argparse
 import datetime as dt
 import glob
@@ -1226,7 +1227,7 @@ def call_model(prompt, tier, timeout, name, runner=None):
     text or None, cause or None, weighted tokens or None, seconds)."""
     import role_launch as RL
     argv = [CLAUDE_BOUNDED, "-p", "--model", RL.launch_model(tier), "--output-format", "json", "--tools", "",
-            "--no-session-persistence", "--name", name] + EF.effort_args(tier)
+            "--no-session-persistence", *JT.title_args(name)] + EF.effort_args(tier)
     cwd = out_dir(create=True)
     t = time.time()
     try:
@@ -1276,7 +1277,7 @@ def judge_row(row, runs, roles, projects=PROJECTS, caller=None):
     if not brief:
         brief = brief_head((runs or {}).get(row.get("unit")) or {})
     prompt = judge_prompt(row, brief, acts, transcript="read" if path else why)
-    text, err, tok, sec = (caller or call_model)(prompt, "sonnet", JUDGE_TIMEOUT_S, "WBM JUDGE %s" % row.get("id"))
+    text, err, tok, sec = (caller or call_model)(prompt, "sonnet", JUDGE_TIMEOUT_S, "Work bundle judge: %s" % row.get("id"))
     out.update(tokens=tok, seconds=round(sec, 1))
     if err:
         return dict(out, verdict="COULD NOT JUDGE", evidence="", cause="the judge call failed: " + err)
@@ -1421,7 +1422,7 @@ def daily(now=None, caller=None, S=None, say=None):
     prev = ({"date": prev.get("date"), "set_downs": (prev.get("deferral") or {}).get("set_downs")}
             if prev.get("state") == "measured" and prev.get("date") != date else (prev.get("previous") or {}))
     text, err, tok, sec = (caller or call_model)(report_prompt(R, V, date), "opus", REPORT_TIMEOUT_S,
-                                                 "WBM REPORT %s" % date)
+                                                 "Work bundle report: the day of %s" % date)
     rp = os.path.join(od, "report_%s.md" % date)
     bad = err or (report_ok(text, R) and "the report lacks the section %r" % report_ok(text, R))
     if not bad:

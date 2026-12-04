@@ -60,6 +60,7 @@ Records: <RM_DISPATCHER_STATE>/detached/<unit>.json. Use it for anything expecte
 tool stays for short work (CONDUCTOR.md "Checkpoint, so a drain never freezes him").
 """
 import effort as EF  # the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
+import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
 import argparse
 import contextlib
 import fcntl
@@ -1574,7 +1575,7 @@ def launch_argv(rec, msg, claude):
         settings = json.dumps(dict(json.loads(settings), claudeMdExcludes=[os.path.join(clone, "CLAUDE.md")]))
     cmd = [bounded, "-p"] + ([] if via_file else [msg]) + [
            "--model", _RL().launch_model(rec["model"]), *EF.effort_args(rec["model"], effort_of(rec)),
-           "--name", "DETACHED %s %s" % (seat, rec["item"]),
+           *JT.title_args("DETACHED %s %s" % (seat, rec["item"])),
            "--output-format", "json", "--dangerously-skip-permissions",
            "--settings", settings]     # its PostToolUse hook: the stop channel (`pipe stop --write-now`)
     if rec.get("resume_session"):       # a mod's holder session (modledger.resume_plan), carried into this clone

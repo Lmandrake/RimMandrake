@@ -65,6 +65,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+sys.path.append(str(Path(__file__).resolve().parent.parent / "rimflow"))  # appended: shadows nothing
+import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
+
 SCHEMA = 1
 ACCOUNTS_DIR = Path(os.environ.get("RM_ACCOUNTS_DIR", Path.home() / ".claude-accounts"))
 DATA_DIR = Path(os.environ.get("RM_ACCOUNT_USAGE_DIR", "/mnt/d/ClaudeWork/rimmandrake/account_usage"))
@@ -228,7 +231,7 @@ def _env(config_dir: str | None) -> dict:
 
 
 def _run(argv, env, timeout=90) -> tuple[int, str]:
-    cwd = tempfile.mkdtemp(prefix="acct-usage-")
+    cwd = tempfile.mkdtemp(prefix="account-usage-reading-")     # a folder named in words: the session list may show it
     try:
         r = subprocess.run(argv, env=env, cwd=cwd, capture_output=True, text=True, timeout=timeout)
         return r.returncode, r.stdout
@@ -277,7 +280,8 @@ def probe_local(config_dir: str | None, want_email: str, now: float) -> tuple[di
     rc, auth = _run([CLAUDE, "auth", "status"], env, 30)
     if rc != 0:
         return None, "auth status failed"
-    rc, use = _run([CLAUDE, *USAGE_ARGS], env)
+    rc, use = _run([CLAUDE, *USAGE_ARGS, *JT.title_args("Account usage reading", "the login of %s"
+                                                          % (os.path.basename(config_dir) if config_dir else "this machine"))], env)
     if rc != 0:
         return None, f"/usage exited {rc}"
     rc, after = _run([CLAUDE, "auth", "status"], env, 30)
@@ -383,7 +387,8 @@ def remote_live(target: str) -> tuple[str | None, str | None]:
 def probe_remote(target: str, want_email: str, now: float) -> tuple[dict | None, str]:
     """The remote's live login, read with that machine's own environment (its sessions' config dir)."""
     script = (f'cd "$(mktemp -d)" && claude auth status; echo {SEP}; '
-              f'claude {" ".join(USAGE_ARGS)}; echo {SEP}; claude auth status; cd / ')
+              f'claude {" ".join(USAGE_ARGS)} --name {shlex.quote(JT.title("Account usage reading", "the login of " + target))}; '
+              f'echo {SEP}; claude auth status; cd / ')
     rc, out = _ssh(target, script)
     if out.count(SEP) != 2:
         return None, f"remote probe failed ({rc})"

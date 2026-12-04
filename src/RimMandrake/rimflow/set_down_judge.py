@@ -14,6 +14,7 @@ answer passes the set-down, and says so. The verdict binds only when the row `se
 registry reads CALIBRATED (refusal_contract.status).
 """
 import effort as EF  # the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
+import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
 import json
 import os
 import re
@@ -47,13 +48,14 @@ def judge_argv(env=None):
     env = os.environ if env is None else env
     model = (env.get(MODEL_ENV) or DEFAULT_MODEL).strip()
     return [CLAUDE, "-p", "--model", model, "--tools", "", "--setting-sources", "", "--strict-mcp-config",
-            "--no-session-persistence", "--output-format", "json"] + EF.effort_args(model) + ["--system-prompt",
+            "--no-session-persistence", "--output-format", "json"] + EF.effort_args(model) \
+        + JT.title_args("Set-down judge", "may %s set its work down" % (env.get("RM_ROLE_UNIT") or "a helper run")) + ["--system-prompt",
             "You judge whether a helper run may set work down. You answer with one JSON object."]
 
 
 def ask_model(prompt, timeout=JUDGE_TIMEOUT_S, env=None):
     """-> the model's answer text. One fresh call in an empty folder; raises OSError or TimeoutExpired."""
-    with tempfile.TemporaryDirectory(prefix="rm-setdown-judge-") as d:
+    with tempfile.TemporaryDirectory(prefix="set-down-judge-") as d:
         r = subprocess.run(judge_argv(env), input=prompt, capture_output=True, text=True, cwd=d, timeout=timeout,
                            stdin=None)
     if r.returncode != 0:

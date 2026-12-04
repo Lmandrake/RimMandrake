@@ -36,6 +36,7 @@ import tempfile
 import time
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow"))  # rimflow/effort.py, appended: shadows nothing
 import effort as EF  # noqa: E402  the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
+import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
 from concurrent.futures import ThreadPoolExecutor
 
 from rule_prose import is_rule_prose
@@ -423,11 +424,15 @@ def reader_prompt(path, text, sents, lex, whole=False):
             .replace("{BODY}", body)
 
 
-def ask_model(prompt):
-    """-> the model's answer text. One fresh call, no tools, no settings, an empty folder: it reads only the prompt."""
-    with tempfile.TemporaryDirectory(prefix="rm-gprose-") as d:
+def ask_model(prompt, about=None):
+    """-> the model's answer text. One fresh call, no tools, no settings, an empty folder: it reads only the prompt.
+    `about`: the file and door the call reads, the detail of the job's title ("Prose check: <about>"), which is what the
+    owner's list of sessions shows; the empty folder is named from the same words."""
+    about = about or "guiding prose sentences"
+    with tempfile.TemporaryDirectory(prefix=JT.folder_prefix("Prose check", about)) as d:
         r = subprocess.run([CLAUDE, "-p", "--model", READER_MODEL, "--tools", "", "--setting-sources", "", "--strict-mcp-config",
-                            "--no-session-persistence", "--output-format", "json"] + EF.effort_args(READER_MODEL) + ["--system-prompt",
+                            "--no-session-persistence", "--output-format", "json"] + EF.effort_args(READER_MODEL)
+                           + JT.title_args("Prose check", about) + ["--system-prompt",
                             "You check rule text for terms that a reader cannot resolve. You answer with one JSON object."],
                            input=prompt, capture_output=True, text=True, cwd=d, timeout=READER_TIMEOUT_S)
     if r.returncode != 0:
@@ -444,10 +449,14 @@ def reader_status():
     return RC.status(FAMILY)
 
 
-def read_faults(path, text, sents, lex, ask, whole=False):
-    """-> (faults, dropped, None) or (None, 0, why): what the model found on these sentences, bound to the line."""
+def read_faults(path, text, sents, lex, ask, whole=False, door=None):
+    """-> (faults, dropped, None) or (None, 0, why): what the model found on these sentences, bound to the line.
+    The real reader (ask_model) is told the file and the door, for its job's title."""
     try:
-        ans = ask(reader_prompt(path, text, sents, lex, whole))
+        prompt = reader_prompt(path, text, sents, lex, whole)
+        where = "/".join(path.replace("\\", "/").rstrip("/").split("/")[-2:])    # effort-low/SKILL.md: the folder tells
+        ans = ask_model(prompt, about="%s at the %s door" % (where, door or "check")) \
+            if ask is ask_model else ask(prompt)
         m = re.search(r"(?s)\{.*\}", ans or "")
         if not m:
             return None, 0, "the answer holds no JSON (%r)" % (ans or "")[:80]
@@ -500,7 +509,8 @@ def check_files(top, news, olds, door="publish", reader=None, status=None, sents
     if reader and jobs:
         rd["calibration"] = (status or reader_status)()
         with ThreadPoolExecutor(max_workers=4) as ex:
-            got = list(ex.map(lambda j: read_faults(j[0], j[1], j[2], lex, reader, whole=door in ("launch", "brief")), jobs))
+            got = list(ex.map(lambda j: read_faults(j[0], j[1], j[2], lex, reader, whole=door in ("launch", "brief"),
+                                                    door=door), jobs))
         bad = [why for f, _, why in got if f is None]
         rd["status"] = ("UNMEASURED: " + "; ".join(bad)) if bad else "read"
         rd["dropped"] = sum(d for _, d, _ in got)
@@ -736,7 +746,7 @@ PLANT = "# Planted\n\n- Give the item to the belt.\n"
 
 def _publish_door(env):
     """A real publish.py landing of a planted rule file in a throwaway remote. -> "ok" or the cause."""
-    with tempfile.TemporaryDirectory(prefix="rm-gprose-recheck-") as d:
+    with tempfile.TemporaryDirectory(prefix="prose-check-recheck-publish-door-") as d:
         c, rel = os.path.join(d, "c"), "design/RimMandrake/debug_process.md"
         for cmd in (["init", "-q", "--bare", "-b", "main", "o.git"], ["clone", "-q", "o.git", "c"]):
             git(d, *cmd)
@@ -793,7 +803,7 @@ def uncovered(top, since, rows):
 
 
 def recheck(write=True, coverage=True, env=None):
-    with tempfile.TemporaryDirectory(prefix="rm-gprose-rows-") as d:
+    with tempfile.TemporaryDirectory(prefix="prose-check-recheck-rows-") as d:
         e = dict(os.environ, RM_GUIDING_PROSE_DIR=d, RM_GUIDING_PROSE_READER="0", **(env or {}))
         e.pop("RM_PUBLISH_SKIP_TREE_CHECKS", None)
         res = {}

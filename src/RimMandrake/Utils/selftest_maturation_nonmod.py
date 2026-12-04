@@ -506,6 +506,15 @@ def t_trend_on_the_page():
 def t_plain_waits():
     need()
     assert M.plain_wait("waiting: rm-detached-x-1 is live on it (in-game visit 5)") == "a run is on it now (in-game visit 5)"
+    # RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES: two live units and a trailing share showed as raw ids
+    got = M.plain_wait("waiting: rm-detached-bench-rimmandrake-build-ignition-first-version-1796388077, "
+                       "rm-detached-bench-rimmandrake-fix-readiness-reader-misses-1796390973 is live on it (in-game visit 1); "
+                       "share: the visit has no open record yet (owed run)")
+    assert got == ("2 runs are on it now: build ignition first version; fix readiness reader misses (in-game visit 1); "
+                   "share: the visit has no open record yet (owed run)"), got
+    got = M.plain_wait("waiting: rm-detached-bench-rimmandrake-build-ignition-first-version-1796388077 is live on it "
+                       "(in-game visit 2)")
+    assert got == "a run is on it now: build ignition first version (in-game visit 2)", got
     assert M.plain_wait('held: HELD BY OWNER 2026-11-16: "And stop" (lift: python3 x)') == "your hold, since Nov 16"
     assert M.plain_wait("off: OFF by pipe (act ct_1 at 2026-11-20 12:00:12 PM PST): admitted; waits (on: pipe on X --why)") == \
         "switched off since Nov 20: admitted; waits"

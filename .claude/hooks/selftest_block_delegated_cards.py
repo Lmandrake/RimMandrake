@@ -239,7 +239,13 @@ BAR = CORPUS["bar"]   # numbers live in the corpus data with their _why
 
 
 def prompts_id():
-    return hashlib.sha1((" ".join(H.CLI) + H.PREFIX + H.JUDGE + H.VETO).encode("utf-8")).hexdigest()
+    """The measured text: the CLI, the prefix and both prompts. The job's title (`--name` and its value, which only the
+    owner's session list reads) is not part of it: a new title is no new measurement."""
+    cli = list(H.CLI)
+    if "--name" in cli[:-1]:
+        i = cli.index("--name")
+        del cli[i:i + 2]
+    return hashlib.sha1((" ".join(cli) + H.PREFIX + H.JUDGE + H.VETO).encode("utf-8")).hexdigest()
 
 
 def key(system, text):

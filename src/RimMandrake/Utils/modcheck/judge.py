@@ -36,6 +36,7 @@ if _UTILS not in sys.path:
     sys.path.insert(0, _UTILS)
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "rimflow"))  # rimflow/effort.py, appended: shadows nothing
 import effort as EF  # noqa: E402  the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
+import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
 import harness_run  # noqa: E402  (Utils/harness_run.py: runs claude -p in rm-harness.slice)
 
 CLAUDE = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")  # systemd's PATH lacks ~/.local/bin (OPS_TIMER_REPAIR_PRXC)
@@ -163,7 +164,8 @@ def _run_claude(prompt, cwd=None):
     hand-write the output a verifier would have produced)."""
     cmd = [CLAUDE, "-p", prompt,
            "--output-format", "json", "--dangerously-skip-permissions",
-           "--allowed-tools", "Read"] + EF.effort_args()
+           "--allowed-tools", "Read"] + EF.effort_args() \
+        + JT.title_args("Modcheck judge", os.path.basename(os.path.normpath(cwd)) if cwd else "one judgement")
     try:
         r = harness_run.run(cmd, CLAUDE_TIMEOUT_S, cwd=cwd)  # rm-harness.slice, not the seat
     except FileNotFoundError:
