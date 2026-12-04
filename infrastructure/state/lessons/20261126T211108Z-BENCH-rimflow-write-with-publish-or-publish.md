@@ -12,6 +12,8 @@ Sightings:
 Seen again 2026-12-03 on SteveDesktop: a publish of one design .md selected 39 pipeline tests and waited about 50 minutes in the wide line, while the run sat idle under a foreground Bash timeout.
 
 A plant harness that runs longer than 10 minutes, started as a background Bash command, is killed at the harness's background limit and loses all its output when Python buffers stdout to a file. Run it in the foreground under waitalive.py run with python3 -u, and attach again when waitalive reports STILL RUNNING.
+
+Seen again 2026-12-04 on SteveDesktop: a text-only publish under a bare 'timeout 900' was killed after its local commit and before its push, with about 38 publish processes queued; waitalive.py run landed it on the second try.
 item: CANON_DRAIN_1
 item: TREE_SHADE_BUILD_CROWNS_ON_STILTS
 item: RIMMANDRAKE_CONFIRM_FLOWWORKS_CYCLE_FIVE_EXIT_MET
