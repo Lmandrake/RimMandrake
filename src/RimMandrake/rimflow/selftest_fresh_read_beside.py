@@ -552,6 +552,41 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(list(receipts[0]["withdrawn"]), [code])
         self.assertIn("promises the opposite", receipts[0]["withdrawn"][code])
 
+    def test_a_partial_withdrawal_still_requires_the_remaining_fix_flag(self):
+        code, test = self.paths
+        session = "independent-session"
+        verdict = {code: {"decision": "FIX", "case": "a wrong result", "repair": "fix it"},
+                   test: {"decision": "TEST GAP", "case": "a gap", "repair": "cover it"}}
+        attempts = iter([False, True])
+
+        def resume(_, prompt, *, resume, name=None):
+            flagged = next(attempts)
+            fixed = "print('corrected and flagged')" if flagged else "print('corrected')"
+            (self.root / code).write_text(fixed)
+            paths = [code]
+            if flagged:
+                flag = "infrastructure/state/code_review/flags/BENCH.jsonl"
+                (self.root / flag).parent.mkdir(parents=True)
+                (self.root / flag).write_text(json.dumps({
+                    "path": code, "event": "flag", "sha256": hashlib.sha256(fixed.encode()).hexdigest(),
+                }) + "\n")
+                paths.append(flag)
+            self.git("add", *paths)
+            self.git("commit", "-qm", "Repair the remaining finding", "-m", f"Made-in-session: {resume}")
+            landed = self.git("rev-parse", "HEAD")
+            self.git("update-ref", "refs/remotes/origin/main", landed)
+            return resume, f"{landed}\nWITHDRAWN {test}: the page names no such case"
+
+        def repair(records):
+            return self.module.repair_with_codex(self.root, self.store, records)
+
+        with patch.object(self.module, "check_stops"), patch.object(self.module, "codex_call", side_effect=resume):
+            with self.assertRaisesRegex(self.module.CouldNotLook, "missing a changed file or its published flag"):
+                self.read(lambda _: (session, verdict), repair=repair)
+            self.assertFalse(self.module.completed(self.store, self.sha, self.paths))
+            self.read(lambda _: self.fail("the sealed finding was read again"), repair=repair)
+        self.assertTrue(self.module.completed(self.store, self.sha, self.paths))
+
     def test_every_finding_withdrawn_by_its_path_ends_the_read_without_a_repair(self):
         code, test = self.paths
         verdict = {code: {"decision": "FIX", "case": "a wrong result", "repair": "fix it"},
@@ -765,6 +800,7 @@ def t_a_withdrawn_finding_ends_the_read():
 def t_a_withdrawal_names_each_finding_it_drops_and_the_rest_are_repaired():
     return unittest.TestSuite((
         ReaderTests("test_a_withdrawal_names_each_finding_it_drops_and_the_rest_are_repaired"),
+        ReaderTests("test_a_partial_withdrawal_still_requires_the_remaining_fix_flag"),
         ReaderTests("test_every_finding_withdrawn_by_its_path_ends_the_read_without_a_repair"),
     ))
 
