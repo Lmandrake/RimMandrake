@@ -38,8 +38,8 @@ import control_settings as S
 
 # budget: danger=SteveDesktop acts on stale holds or switches after Archmagi stops pushing; ends no work: test lane stops new work until a fresh copy lands
 STALE_COPY_S = 180
-# budget: danger=hung ssh holds snapshot push; ends no work: send reads UNMEASURED and the next minute pushes again (at least 10x longest measured ssh 2.05 s)
-SEND_DEADLINE_S = 30
+# budget: danger=hung ssh holds snapshot push; ends no work: send reads UNMEASURED and the next minute pushes again (at least 10x longest measured ssh: 29.98 s on 2026-12-04, when 11 pushes also hit the old 30 s deadline with SteveDesktop at load 20)
+SEND_DEADLINE_S = 300
 SCHEMA_VERSION = 1
 REMOTE_HOST = "stevedesktop-wsl"
 DEFAULT_SNAPSHOT_PATH = os.path.expanduser("~/.local/state/rimmandrake/control/snapshot.json")
