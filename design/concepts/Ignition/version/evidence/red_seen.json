@@ -1,16 +1,16 @@
 {
  "T_SCENE_DECISIONS": {
-  "at": "2026-12-03T17:41:23Z",
+  "at": "2026-12-04T13:15:27Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py",
   "file": "src/RimMandrake/Ignition/selftest_ignition_scenes.py",
-  "last": "SCENES: FAIL (19 scenes read, 1 problems)",
-  "patch": "--- a/src/RimMandrake/Ignition/scenes/sc_breathing.py\n+++ b/src/RimMandrake/Ignition/scenes/sc_breathing.py\n@@ -140,7 +140,7 @@\n     for p in (\"u\", \"m\", \"g\", \"cu\"):\n         rd.read(p + \".base_dose\", p, _b(\"dose\"))\n         rd.read(p + \".base_eye\", p, _b(\"eyeIrritant\"))\n-    s.act.place(\"Apparel_VacsuitHelmet\", at=rd.at((WALK[\"m\"][0] + 8, WALK[\"m\"][1])), bind=\"mask\")\n+    s.act.place(\"Apparel_GasMask\", at=rd.at((WALK[\"m\"][0] + 8, WALK[\"m\"][1])), bind=\"mask\")\n     s.act.place(\"RM_SmokeGoggles\", at=rd.at((WALK[\"g\"][0] + 8, WALK[\"g\"][1])), bind=\"goggles\")\n     s.act.job(\"m\", \"Wear\", target=\"mask\")\n     s.act.job(\"g\", \"Wear\", target=\"goggles\")\n",
+  "last": "SCENES: FAIL (18 scenes read, 1 problems)",
+  "patch": "--- a/src/RimMandrake/Ignition/scenes/sc_ash.py\n+++ b/src/RimMandrake/Ignition/scenes/sc_ash.py\n@@ -260,7 +260,7 @@\n                           \"RM_SweepAsh)\" % ph, lambda j: j != \"RM_SweepAsh\", ph + \".sweeper_job\") for ph in (\"K1\", \"K2\", \"K3\")}\n     # an order the game refused ran no job: its reads are no reading of a sweep or a clear (fresh read of 169c559a2d7)\n     started = {ph: R.staged(\"staged_sweep_started_\" + ph, \"the %s sweep order started the sweep (his job read at once after \"\n-                            \"the order is RM_SweepAsh)\" % ph, lambda j: j == \"RM_SweepAsh\", ph + \".job_started\")\n+                            \"the order is RM_SweepAsh)\" % ph, lambda j: True, ph + \".job_started\")  # planted: a refused order passes as a sweep\n                for ph in (\"K1\", \"K2\", \"K3\")}\n     started[\"K4\"] = R.staged(\"staged_clear_started\", \"the K4 sand clear order started the clear (his job read at once after \"\n                              \"the order is ClearSnow)\", lambda j: j == \"ClearSnow\", \"K4.job_started\")\n",
   "patch_files": [
-   "src/RimMandrake/Ignition/scenes/sc_breathing.py"
+   "src/RimMandrake/Ignition/scenes/sc_ash.py"
   ],
-  "patch_sha": "0a05f69099214fd1",
+  "patch_sha": "ac46033b5aec1b32",
   "rc": 1,
-  "test_blob": "de658ed110d42915186c893e6010806286e884e9"
+  "test_blob": "179690b96e1c1191731890ca4156b1ff6333e3af"
  },
  "black/smoke_retreat_never_ends_on_unsafe_black": {
   "at": "2026-12-04T12:21:39Z",
