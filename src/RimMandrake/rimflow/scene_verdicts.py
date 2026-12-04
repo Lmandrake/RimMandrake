@@ -36,6 +36,7 @@ ACCEPTED_MAPS = ("settlement",)  # the map kinds a bar accepts when its test nam
 # the stamps and the taint mark that an overlay entry sets by construction (JawaBenchDeviationCore.cs: an entry of kind
 # overlay sets Tainted and SaveDirty): on a run under the overlay that its check claims, they are the claim's own input
 OVERLAY_STAMPS = ("TUNED", "SAVE_DIRTY")
+OVERLAY_STAMP = re.compile(r"^(\S+) [0-9a-f]{12}$")
 ACCEPT_SCRIPT = re.compile(r"scene\.py\s+accept\s+(\S+?\.py)(?:\s|$)")
 HUNT_PARTS = ("what", "why_it_matters", "next_step", "cost")    # hunt_open.py's FIELDS (standing_rulings.md §Live tests, 5)
 # the four answers a summary gives besides a verdict; each has its own exit code
@@ -153,7 +154,7 @@ def bar_refusal(line, spec=None):
     run under exactly that overlay, whose own TUNED and SAVE_DIRTY stamps and taint mark do not refuse it."""
     claimed = str((spec or {}).get("claim_overlay") or "").strip()
     ov = line.get("overlay")
-    own = bool(claimed) and isinstance(ov, str) and ov.strip() == claimed
+    own = bool(claimed) and isinstance(ov, str) and claimed in (ov.strip(), overlay_name(ov))
     stamps = line.get("stamps")
     if isinstance(stamps, list) and stamps:   # a red run (PLANTED <mutant>), an explored or tuned run: shown, never counted
         planted = [s for s in stamps if str(s).startswith("PLANTED ")]
@@ -183,6 +184,13 @@ def bar_refusal(line, spec=None):
     if line.get("map_kind") not in maps:
         return "NOT COUNTED: map kind %s, the bar accepts %s" % (line.get("map_kind"), ", ".join(maps))
     return None
+
+
+def overlay_name(stamp):
+    """-> the name part of an overlay stamp: the companion stamps an overlay "<name> <12 hex of its entries>"
+    (JawaBenchDeviationCore.OverlayStamp); a stamp of another form is its own name."""
+    m = OVERLAY_STAMP.match(str(stamp or "").strip())
+    return m.group(1) if m else str(stamp or "").strip()
 
 
 def ledger_scene(test, spec=None):

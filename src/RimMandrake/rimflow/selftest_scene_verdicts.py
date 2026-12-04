@@ -303,16 +303,22 @@ def t_a_claimed_overlay_counts_for_its_own_check():
     switch off) counts a run under exactly that overlay, whose own TUNED and SAVE_DIRTY stamps and taint mark the overlay
     sets by construction (JawaBenchDeviationCore.cs). Any other stamp, another overlay, no overlay, or a check that claims
     none still counts for nothing."""
+    # the companion stamps an overlay "<name> <12 hex of its entries>" (JawaBenchDeviationCore.OverlayStamp; Ignition
+    # sc_settings, 2026-12-04: "ignition_all_off 6d59941dfce9"); the spec names the overlay, the stamp's name part is read
     spec = dict(A, claim_overlay="all_off")
     marks = dict(tainted=True, stamps=["SAVE_DIRTY", "TUNED"])
-    own = v(spec, run(LK.SUCCESS, overlay="all_off", **marks))
-    other = v(spec, run(LK.SUCCESS, overlay="all_off_but_wind", **marks))
-    unclaimed = v(A, run(LK.SUCCESS, overlay="all_off", **marks))
-    explored = v(spec, run(LK.SUCCESS, overlay="all_off", tainted=True, stamps=["EXPLORED", "SAVE_DIRTY", "TUNED"]))
-    planted = v(spec, run(LK.SUCCESS, overlay="all_off", tainted=True, stamps=["PLANTED x", "SAVE_DIRTY", "TUNED"]))
+    own = v(spec, run(LK.SUCCESS, overlay="all_off 6d59941dfce9", **marks))
+    named = v(dict(A, claim_overlay="all_off 6d59941dfce9"), run(LK.SUCCESS, overlay="all_off 6d59941dfce9", **marks))
+    other = v(spec, run(LK.SUCCESS, overlay="all_off_but_wind 0a1b2c3d4e5f", **marks))
+    prefix = v(spec, run(LK.SUCCESS, overlay="all_off_extra 0a1b2c3d4e5f", **marks))
+    rehashed = v(dict(A, claim_overlay="all_off 6d59941dfce9"), run(LK.SUCCESS, overlay="all_off 0a1b2c3d4e5f", **marks))
+    unclaimed = v(A, run(LK.SUCCESS, overlay="all_off 6d59941dfce9", **marks))
+    explored = v(spec, run(LK.SUCCESS, overlay="all_off 6d59941dfce9", tainted=True, stamps=["EXPLORED", "SAVE_DIRTY", "TUNED"]))
+    planted = v(spec, run(LK.SUCCESS, overlay="all_off 6d59941dfce9", tainted=True, stamps=["PLANTED x", "SAVE_DIRTY", "TUNED"]))
     plain = v(spec, run(LK.SUCCESS))
-    return (own["verdict"] == "PASS" and all(x["state"] == SV.ZERO for x in (other, unclaimed, explored, planted, plain))
-            and "claims overlay all_off" in plain["runs"][0]["reads"]), (own, other, unclaimed, explored, planted, plain)
+    refused = (other, prefix, rehashed, unclaimed, explored, planted, plain)
+    return (own["verdict"] == "PASS" and named["verdict"] == "PASS" and all(x["state"] == SV.ZERO for x in refused)
+            and "claims overlay all_off" in plain["runs"][0]["reads"]), (own, named) + refused
 
 
 
@@ -380,6 +386,8 @@ def _mutants():
         return result
 
     yield "the exit falls back to stale check runs if the commanded scene has no runs", SV, "summary", stale_if_no_dense_run
+    yield "a claimed overlay is compared with the whole stamp", SV, "overlay_name", lambda stamp: str(stamp or "").strip()
+    yield "a claimed overlay matches any stamp that starts with its name", SV, "overlay_name", lambda stamp: str(stamp or "").strip()[:7]
     yield "a claimed overlay is not read", SV, "bar_refusal", lambda line, spec=None: br(line, dict(spec or {}, claim_overlay=None))
     yield "a claimed overlay lets every overlay count", SV, "bar_refusal", lambda line, spec=None: br(
         dict(line, overlay=(spec or {}).get("claim_overlay") or line.get("overlay")), spec)

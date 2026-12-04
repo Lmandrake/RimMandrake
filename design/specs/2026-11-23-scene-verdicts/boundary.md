@@ -86,7 +86,8 @@ receipt is not seen before. A **cluster** is a set of side-by-side copies with o
   `scene.py accept` script reads under its id. The relation of an earlier build is asked about the check's id. Measured
   2026-12-04: every Ignition check read its old solo `sc_*` lines and never its dense runs.
 - **a-claimed-overlay-counts-for-its-own-check.** A check whose spec names `claim_overlay` counts a run under exactly that
-  overlay: the TUNED and SAVE_DIRTY stamps and the taint mark that an overlay entry sets by construction
+  overlay. The companion stamps an overlay `<name> <12 hex of its entries>`; `claim_overlay` names the overlay (its stamp's
+  name part matches), or gives the whole stamp to pin the entries. The TUNED and SAVE_DIRTY stamps and the taint mark that an overlay entry sets by construction
   (`JawaBenchDeviationCore.cs`) do not refuse it. Any other stamp, another overlay, no overlay, or the same run on a check
   that claims no overlay counts for nothing. Before it, a settings bar's live run (every switch off by its session
   overlay) could never count.
