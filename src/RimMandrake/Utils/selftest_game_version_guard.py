@@ -319,15 +319,41 @@ def t_a_workshop_mod_that_lost_the_version_rings(tmp):
     mod("4", "a.loadfolders", ["1.6", "1.7"], ["1.7"], "<loadFolders><v1.6><li>/</li></v1.6></loadFolders>")
     mod("5", "brrainz.harmony", ["1.5"])            # loaded from the game's own Mods, not this Workshop copy
     mod("6", "nobody.loads", ["1.7"])
+    # a mod whose About names a dependency first is that mod, not its dependency (87 Archmagi folders read as Harmony)
+    _write(os.path.join(ws, "7", "About", "About.xml"), "<ModMetaData><modDependencies><li><packageId>a.dropped"
+           "</packageId></li></modDependencies><packageId>b.depends</packageId><supportedVersions><li>1.6</li>"
+           "</supportedVersions></ModMetaData>")
     cfg = os.path.join(base, "ModsConfig.xml")
     _write(cfg, "<ModsConfigData><activeMods>%s</activeMods></ModsConfigData>" % "".join(
         "<li>%s</li>" % p for p in ("a.keeps", "a.dropped", "a.foldergone", "a.loadfolders", "brrainz.harmony")))
     rows = [{"game": "b", "name": "ArchSmall", "dir": game, "expected": "1.6", "match": True}]
     got = GV.workshop_check(rows, "1.6", workshop=ws, configs={"ArchSmall": cfg})
     lost = sorted(x["packageId"] for x in got.get("lost", []))
-    check(lost == ["a.dropped", "a.foldergone"] and got.get("checked") == 4,
+    check(lost == ["a.dropped", "a.foldergone"] and got.get("checked") == 4 and [x["wsid"] for x in got["lost"]
+                                                                                if x["packageId"] == "a.dropped"] == ["2"],
           "a Workshop mod that a 1.6 game loads and that dropped 1.6 (its supportedVersions, or its 1.6 folder) is named; "
           "a local copy and an unloaded mod are not (%s)" % got)
+    # the cache keys each folder on its manifest id in appworkshop_294100.acf: same id, same reading; a new id, a re-read
+    acf = os.path.join(steam, "workshop", "appworkshop_294100.acf")
+
+    def acf_with(man1):
+        _write(acf, '"AppWorkshop"\n{\n\t"WorkshopItemsInstalled"\n\t{\n' + "".join(
+            '\t\t"%s"\n\t\t{\n\t\t\t"size"\t\t"1"\n\t\t\t"timeupdated"\t\t"1"\n\t\t\t"manifest"\t\t"%s"\n\t\t}\n'
+            % (w, man1 if w == "1" else "9") for w in "1234567") + "\t}\n}\n")
+    os.environ["RM_GAME_VERSION_CACHE"] = os.path.join(base, "cache.json")
+    try:
+        acf_with("100")
+        GV.workshop_check(rows, "1.6", workshop=ws, configs={"ArchSmall": cfg})
+        mod("1", "a.keeps", ["1.7"], ["1.5", "1.6"])         # Steam replaced the files; the manifest id moves with them
+        got = GV.workshop_check(rows, "1.6", workshop=ws, configs={"ArchSmall": cfg})
+        check("a.keeps" not in [x["packageId"] for x in got["lost"]], "same manifest id: the cached reading stands (%s)" % got)
+        acf_with("101")
+        got = GV.workshop_check(rows, "1.6", workshop=ws, configs={"ArchSmall": cfg})
+        check("a.keeps" in [x["packageId"] for x in got["lost"]], "a new manifest id: the folder is read again (%s)" % got)
+        mod("1", "a.keeps", ["1.5", "1.6"], ["1.5", "1.6"])
+        acf_with("102")
+    finally:
+        os.environ.pop("RM_GAME_VERSION_CACHE", None)
     rows17 = [{"game": "a", "name": "ArchBig", "dir": game, "expected": "1.7", "match": True}]
     got = GV.workshop_check(rows17, "1.6", workshop=ws, configs={"ArchBig": cfg})
     check(got == {"games": [], "checked": 0, "lost": []}, "a game kept on 1.7 loads no 1.6 list (%s)" % got)

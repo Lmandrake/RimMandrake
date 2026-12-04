@@ -252,8 +252,12 @@ def _about(folder):
             continue
     else:
         return None
-    m = re.search(r"<packageId>\s*([^<]+?)\s*</packageId>", raw, re.I)
-    sv = re.search(r"<supportedVersions>(.*?)</supportedVersions>", raw, re.I | re.S)
+    # the mod's own packageId is the root's child; a dependency's (modDependencies, loadAfter) comes first in many
+    # About.xml files (87 of Archmagi's Workshop folders named brrainz.harmony first, 2026-12-03)
+    own = re.sub(r"<(modDependencies\w*|loadAfter\w*|loadBefore\w*|incompatibleWith\w*)\b.*?</\1>", "", raw,
+                 flags=re.I | re.S)
+    m = re.search(r"<packageId>\s*([^<]+?)\s*</packageId>", own, re.I)
+    sv = re.search(r"<supportedVersions>(.*?)</supportedVersions>", own, re.I | re.S)
     vers = [v.strip() for v in re.findall(r"<li>\s*([^<]+?)\s*</li>", sv.group(1))] if sv else []
     try:
         top = os.listdir(folder)
@@ -289,33 +293,33 @@ def _cache_path():
     return p or os.path.join(storage_root(), "scratch", "game_version", "workshop_check.json")
 
 
-WARM_LOCK_S = 600   # a rebuild lock older than this is a dead rebuild's (a cold rebuild took 10.4 s, 2026-12-03)
+_ACF_ITEM = re.compile(r'"(\d+)"\s*\{[^{}]*?"manifest"\s+"(\d+)"', re.S)
 
 
-def _warm_in_background(cache):
-    """Start `game_version.py check` detached (it rebuilds the cache), unless a rebuild holds the lock. -> what happened."""
-    import subprocess
-    import time
-    lock = cache + ".warming"
-    try:
-        if os.path.exists(lock) and time.time() - os.path.getmtime(lock) < WARM_LOCK_S:
-            said = "a rebuild runs"
-        else:
-            os.makedirs(os.path.dirname(cache), exist_ok=True)
-            with open(lock, "w") as f:
-                f.write(str(os.getpid()))
-            subprocess.Popen([sys.executable, os.path.abspath(__file__), "check", "--unlock", lock],
-                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                             start_new_session=True, env=dict(os.environ))
-            said = "started now"
-    except OSError as e:
-        said = "the rebuild could not start: %s" % e
-    return said
+def _workshop_items(acf):
+    """{wsid: manifest} of appworkshop_294100.acf's installed items, or {} when it lists none (every folder is read)."""
+    with open(acf, encoding="utf-8", errors="replace") as f:
+        text = f.read()
+    i = text.find('"WorkshopItemsInstalled"')
+    return dict(_ACF_ITEM.findall(text[i:])) if i >= 0 else {}
 
 
-def workshop_check(rows, project, workshop=None, configs=None, defer=False):
-    """{"games": [names], "checked": n, "lost": [{game(s), packageId, wsid, why}]} for the Workshop mods that each game
-    expecting `project` (and reading it) loads; {"could_not_look": why} when the Workshop or a list cannot be read."""
+def _load_cache(path):
+    """The cache's dict; {} when there is none to keep (no path, or another layout). Raises OSError/ValueError when the
+    file cannot be read: the caller then reads every folder again."""
+    if not path or not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        got = json.load(f)
+    return got if isinstance(got, dict) and got.get("v") == 2 else {}
+
+
+def workshop_check(rows, project, workshop=None, configs=None):
+    """{"games": [names], "checked": n, "lost": [{games, packageId, wsid, why}]} for the Workshop mods that each game
+    expecting `project` (and reading it) loads; {"could_not_look": why} when the Workshop or a list cannot be read.
+    Each Workshop folder's reading is cached by the manifest id that appworkshop_294100.acf gives it, and each game's own
+    Mods folder by its folder names, so a pass re-reads only what Steam or a deploy changed (a cold read of Archmagi's
+    1268 folders took 10.4 s, and their stats alone 5.8 s, 2026-12-03)."""
     games = [r for r in rows if r.get("match") and r.get("expected") == project]
     if not games:
         return {"games": [], "checked": 0, "lost": []}
@@ -327,60 +331,69 @@ def workshop_check(rows, project, workshop=None, configs=None, defer=False):
         if configs is None:
             import game_instance as G
             configs = {r["name"]: G.mods_config(r["game"]) for r in games}
-        key = [os.path.getmtime(acf)] + [os.path.getmtime(configs[r["name"]]) for r in games]
+        items = _workshop_items(acf) or {d: None for d in os.listdir(workshop)}
     except (OSError, KeyError, ImportError) as e:
         return {"could_not_look": "Workshop or list not readable: %s" % e}
     try:
-        cache = _cache_path()
-    except CouldNotLook as e:
-        cache, nocache = None, str(e)
-    if cache is None and defer:
-        return {"could_not_look": "no cache for the Workshop reading (%s), and this pass may not read it cold" % nocache}
-    if cache:
-        try:
-            with open(cache, encoding="utf-8") as f:
-                got = json.load(f)
-            if got.get("key") == key and got.get("workshop") == workshop and got.get("project") == project:
-                return got["result"]
-        except (OSError, ValueError, AttributeError):
-            pass
-        if defer:   # a beat with a short deadline: rebuild beside it, read it next beat
-            return {"could_not_look": "the Workshop reading is being rebuilt (Steam or a list changed since the last; %s); "
-                                      "the next pass reads it" % _warm_in_background(cache)}
+        cache_file = _cache_path()
+    except CouldNotLook:
+        cache_file = None       # no storage root: every folder is read, nothing is kept
+    try:
+        cache = _load_cache(cache_file)
+    except (OSError, ValueError) as e:
+        print("game_version: the Workshop cache %s cannot be read (%s): every folder is read again" % (cache_file, e),
+              file=sys.stderr)
+        cache = {}
+    folders, locals_ = cache.get("folders") or {}, cache.get("local") or {}
+    changed = False
     try:
         want = {}
         for r in games:
-            local = set()
             mods = os.path.join(r["dir"], "Mods")
-            for d in (os.listdir(mods) if os.path.isdir(mods) else []):
-                a = _about(os.path.join(mods, d))
-                if a and a[0]:
-                    local.add(a[0])
+            seen = locals_.get(mods) or {}
+            names = os.listdir(mods) if os.path.isdir(mods) else []
+            now = {}
+            for d in names:
+                if d not in seen:
+                    a = _about(os.path.join(mods, d))
+                    seen[d], changed = (a[0] if a else ""), True
+                now[d] = seen[d]
+            if set(now) != set(locals_.get(mods) or {}):
+                changed = True
+            locals_[mods] = now
+            local = {pid for pid in now.values() if pid}
             for pid in _active_ids(configs[r["name"]]):
                 if pid not in local:
                     want.setdefault(pid, []).append(r["name"])
         lost, checked = [], 0
-        for d in sorted(os.listdir(workshop)):
-            a = _about(os.path.join(workshop, d))
+        for d, man in sorted(items.items()):
+            got = folders.get(d)
+            if man is None or not got or got.get("m") != man:
+                a = _about(os.path.join(workshop, d))
+                got, changed = {"m": man, "a": list(a) if a else None}, True
+                folders[d] = got
+            a = got.get("a")
             if not a or a[0] not in want:
                 continue
             checked += 1
             why = lacks(project, a)
             if why:
                 lost.append({"games": want[a[0]], "packageId": a[0], "wsid": d, "why": why})
+        for d in [d for d in folders if d not in items]:
+            del folders[d]
+            changed = True
     except (OSError, ValueError, SyntaxError) as e:     # ET.ParseError is a SyntaxError
         return {"could_not_look": "Workshop or list not readable: %s: %s" % (type(e).__name__, e)}
-    result = {"games": [r["name"] for r in games], "checked": checked, "lost": lost}
-    if cache:
+    if cache_file and changed:
         try:
-            os.makedirs(os.path.dirname(cache), exist_ok=True)
-            tmp = cache + ".tmp%d" % os.getpid()
+            os.makedirs(os.path.dirname(cache_file), exist_ok=True)
+            tmp = cache_file + ".tmp%d" % os.getpid()
             with open(tmp, "w", encoding="utf-8") as f:
-                json.dump({"key": key, "workshop": workshop, "project": project, "result": result}, f)
-            os.replace(tmp, cache)
-        except OSError:
-            pass
-    return result
+                json.dump({"v": 2, "folders": folders, "local": locals_}, f)
+            os.replace(tmp, cache_file)
+        except OSError as e:
+            print("game_version: the Workshop cache %s was not written: %s" % (cache_file, e), file=sys.stderr)
+    return {"games": [r["name"] for r in games], "checked": checked, "lost": lost}
 
 
 def off(r):
@@ -411,8 +424,7 @@ def main(argv=None):
     sub.add_parser("expected")
     s = sub.add_parser("check")
     s.add_argument("--json", action="store_true")
-    s.add_argument("--defer", action="store_true", help="a stale Workshop reading is rebuilt in the background, not now")
-    s.add_argument("--unlock", default=None, help=argparse.SUPPRESS)   # the background rebuild's own lock, removed at end
+    s.add_argument("--defer", action="store_true", help=argparse.SUPPRESS)   # accepted from an older ops_watch; no effect
     s = sub.add_parser("refuse")
     s.add_argument("game", nargs="?")
     a = ap.parse_args(argv)
@@ -432,14 +444,7 @@ def main(argv=None):
     except CouldNotLook as e:
         print("COULD NOT LOOK: %s" % e, file=sys.stderr)
         return EX_BLIND
-    try:
-        ws = workshop_check(rows, want, defer=a.defer)
-    finally:
-        if a.unlock:
-            try:
-                os.remove(a.unlock)
-            except OSError:
-                pass
+    ws = workshop_check(rows, want)
     if a.json:
         print(json.dumps({"expected": want, "games": rows, "workshop": ws}))
     else:

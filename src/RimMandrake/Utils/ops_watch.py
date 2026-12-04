@@ -2223,7 +2223,7 @@ def load_reading(now):
 # host's games are read by its own clone's game_version.py, through the load reading's door and hang guard.
 # RM_OPS_GAMEVER (a JSON {key: check --json text}) stands in for every machine (a test).
 GAMEVER_KEY = "disk.rimworld_version_off"
-GAMEVER_REMOTE = "cd ~/rm/bench && python3 src/RimMandrake/Utils/game_version.py check --json --defer"
+GAMEVER_REMOTE = "cd ~/rm/bench && python3 src/RimMandrake/Utils/game_version.py check --json"
 
 
 def gamever_json(key, target, budget_s):
@@ -2241,7 +2241,7 @@ def gamever_json(key, target, budget_s):
         try:
             import game_version as GV
             want, rows = GV.check()
-            return {"expected": want, "games": rows, "workshop": GV.workshop_check(rows, want, defer=True)}, None
+            return {"expected": want, "games": rows, "workshop": GV.workshop_check(rows, want)}, None
         except Exception as e:  # noqa: BLE001 - could not look is said, never read as a match
             return None, "game_version.check: %s: %s" % (type(e).__name__, e)
     elif not target:

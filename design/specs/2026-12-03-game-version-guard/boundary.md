@@ -61,7 +61,8 @@ testing only."* So the reading rings one fixed alarm item and starts nothing els
   refused on the project's; a copy for a game of the project's version from it is still refused, and the refusal names
   the game that expects the version.
 - **a-workshop-mod-that-lost-the-version-rings.** `game_version.workshop_check` names each Workshop mod that a game
-  expecting the project's version loads (its `ModsConfig.xml`, less the mods of the game's own `Mods` folder) and whose
+  expecting the project's version loads (its `ModsConfig.xml`, less the mods of the game's own `Mods` folder; each folder
+  read by the mod's own `packageId`, never a dependency's that its `About.xml` names first) and whose
   `supportedVersions` lacks that version, or which has a newer version folder and none of that version (no
   `LoadFolders.xml` entry either). A Workshop or list that cannot be read is could-not-look. The standing reading counts
   each such mod by name.
@@ -100,11 +101,11 @@ testing only."* So the reading rings one fixed alarm item and starts nothing els
 ## LIMITS
 
 - The ssh reading of a host has the hang guard of the load reading (`LOAD_SSH_MAX_S`, 30 s): a hung host holds the beat.
-- The Workshop check is cached by the mtimes of `appworkshop_294100.acf` and of each list. A cold check took 10.4 s on
-  Archmagi (2026-12-03), within the ops sense phase's 15 s kill, so the standing reading rebuilds a stale cache in a
-  detached `game_version.py check` (`--defer`) and reads it the next pass. A rebuild lock older than `WARM_LOCK_S`
-  (600 s, over 50 times the cold check) is a dead rebuild's: the danger is a lock left by a killed rebuild that would
-  stop every later rebuild.
+- The Workshop check keeps each Workshop folder's reading by the manifest id that `appworkshop_294100.acf` gives it,
+  and each game's own `Mods` folder by its folder names, so a pass re-reads only the folders that Steam or a deploy
+  changed. A cold read of Archmagi's 1268 folders took 10.4 s (their stats alone 5.8 s), against the ops sense phase's
+  15 s kill, on 2026-12-03; it is paid once per machine, then a pass reads one manifest file. A background rebuild was
+  tried first and dropped: its child died with the ops beat's systemd unit.
 
 ## Offline simulation: yes
 
