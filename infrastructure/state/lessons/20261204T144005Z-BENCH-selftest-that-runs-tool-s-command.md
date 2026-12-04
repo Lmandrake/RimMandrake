@@ -1,0 +1,3 @@
+A selftest that runs a tool's command line in a subprocess bypasses every fake runner of the in-process checks. --mutants runs that command line under each planted fault, and so does the red run of a new check. When the tool has a live effect on the owner's screen (opening Typora, Explorer, Chrome), the tool itself must swap in a recorder under test_process.under_test(), and the selftest must check that swap first and stop if it fails. Seen 2026-12-04: messenger.py open opened Typora windows named x.md on his desktop twice, from a mutant and from a red run.
+item: RIMMANDRAKE_ADD_MESSENGER_OPEN_VERB_HE_OPENS_FILES_THERE
+home: skills/mutate-your-checker
