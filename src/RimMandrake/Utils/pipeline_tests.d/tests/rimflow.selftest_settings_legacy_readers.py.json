@@ -2,9 +2,10 @@
   "test": "src/RimMandrake/rimflow/selftest_settings_legacy_readers.py",
   "seconds": 64,
   "inputs": [
+    "design/specs/2026-11-29-one-control-store/boundary.md",
     "src/RimMandrake/rimflow/control_settings.py",
-    "design/specs/2026-11-29-one-control-store/boundary.md"
+    "src/RimMandrake/rimflow/selftest_control_settings.py"
   ],
-  "_why": "the census of this real tree for a-migrated-key-leaves-its-file-in-the-same-commit, moved out of selftest_control_settings.py (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)",
-  "background": "the harm: a landed module reads a migrated setting from its old JSON file, where the key is gone, so it crashes or takes a default at its next launch decision. The census reads every tracked .py (64 s and 1 GB in one process, 2026-12-04), so at the door every added or changed module selected it; a red at the tip names the reader, and the repair is a one-file change to setting(). The census code stays tested at the door on fixtures (selftest_control_settings.py)"
+  "_why": "the census of this real tree for a-migrated-key-leaves-its-file-in-the-same-commit, every-act-is-a-program and no-reader-falls-back-to-a-default, moved out of selftest_control_settings.py (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)",
+  "background": "the harm: a landed module reads a migrated setting from its old JSON file, where the key is gone, so it crashes or takes a default at its next launch decision. The census reads every tracked .py (64 s and 1 GB in one process, 2026-12-04), so at the door every added or changed module selected it; a red at the tip names the reader, and the repair is a one-file change to setting(). The census code stays tested at the door on fixtures (selftest_control_settings.py); the reader checks (2026-12-04): a landed reader that calls a model or falls back to a default on a missing setting is named at the tip, and the repair is one reader; at the door the scan of every tracked .py for setting readers made every publish select selftest_control_settings.py (35 of 35 pinned publishes, 25 without it)"
 }

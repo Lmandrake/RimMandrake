@@ -105,17 +105,6 @@ def accesses(path):
     return ast.walk(ast.parse(path.read_text(encoding="utf-8"), filename=str(path)))
 
 
-_TREE_READERS = []
-
-
-def tree_readers():
-    """-> S.setting_readers(ROOT), scanned once for this run: two promises read the same tracked tree (item
-    RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)."""
-    if not _TREE_READERS:
-        _TREE_READERS.extend(S.setting_readers(ROOT))
-    return list(_TREE_READERS)
-
-
 def deterministic(nodes):
     blocked = {"claude", "codex", "gpt_consult", "openai", "anthropic", "claude_cli", "codex_cli", "model_client"}
     for node in nodes:
@@ -158,10 +147,7 @@ def t_every_act_is_a_program(tmp):
     for node in accesses(Path(C.__file__)):
         if isinstance(node, ast.FunctionDef) and node.name in {"admit", "_admit", "condition", "_act", "export_acts"}:
             deterministic(ast.walk(node))
-    readers = tree_readers()
-    assert readers, "expected at least one migrated setting reader"
-    for path in readers:
-        deterministic(reader_nodes(ROOT / path))
+    # every reader of this tree: the background row selftest_settings_legacy_readers.py (reader_checks), at the tip
     for source in ("subprocess.run(['codex'])", "from openai import OpenAI", "Path('policy.md').read_text()",
                    "def read_it():\n    setting('x')\n    subprocess.run(['codex'])\n"):
         refused(AssertionError, lambda s=source: deterministic(ast.walk(ast.parse(s))))
@@ -385,8 +371,7 @@ def no_fallback(nodes):
 
 def t_no_reader_falls_back_to_a_default(tmp):
     assert "default" not in S.Declaration.__dataclass_fields__
-    for path in tree_readers():
-        no_fallback(accesses(ROOT / path))
+    # every reader of this tree: the background row selftest_settings_legacy_readers.py (reader_checks), at the tip
     for fallback in ("return True", "value = True", "pass"):
         refused(AssertionError, lambda: no_fallback(ast.walk(ast.parse(
             f"try:\n    setting('lane.enabled')\nexcept SettingMissing:\n    {fallback}\n"))))

@@ -90,6 +90,9 @@ Deterministic Python (his requirement):
   No model reads, writes, checks or decides a setting. The test reads the source of the store's modules and of every
   reader that the census lists, and is red on a call of `claude`, `codex`, `gpt_consult` or a model client, and on a
   rule that the code reads from prose (a `.md` file).
+  The read of every reader that the census lists runs in the background row
+  `selftest_settings_legacy_readers.py` at the tip; the door test runs the same checks on the store's modules and on
+  planted sources.
 - **a-setting-is-declared-in-code.** Each setting has one declaration in Python, beside the code that reads it: name,
   type, allowed range, group, the danger that it guards, the evidence of the danger. A declaration with a part missing
   is refused at import. Two declarations of one name are refused at import.
@@ -116,6 +119,7 @@ Deterministic Python (his requirement):
   name and the command of the migration step that writes its first row. No reader falls back to a default.
 - **no-reader-falls-back-to-a-default.** The census test is red on a reader that catches `SettingUnreadable` or
   `SettingMissing` and goes on with a value, and on a declaration that carries a default.
+  The census half (every reader of this tree) runs in the background row `selftest_settings_legacy_readers.py`.
 - **only-a-migration-step-writes-a-first-row.** A first row of a setting is written only by `control_settings.py
   migrate <step>`, as an act of kind `import` that names the step and the file that the values came from. `./pipe set`
   on a setting with no row is refused and names the step.
