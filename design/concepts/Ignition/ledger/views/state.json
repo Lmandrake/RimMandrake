@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "82e466823f8da1ed1e4e5384cdc8bd70d0449a0fd7ad8c01013b783a4e99af71",
+  "body_sha256": "ff706a4551bc7c3a140795e426a90594c3decc09378384708e6fffc63ed4c94b",
   "reducer": 1,
   "shards": {
    "BACKFILL": 52164,
-   "DISPATCH": 2648,
+   "DISPATCH": 3329,
    "HOLDER.run-1796262080": 2188,
    "HOLDER.run-1796403488": 3713
   }
@@ -308,7 +308,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 98,
+  "events": 100,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -657,7 +657,13 @@
   "notes": [],
   "questions": {},
   "reducer": 1,
-  "session": null,
+  "session": {
+   "ceiling": 400000,
+   "context_tokens": 443144,
+   "rotate_due": true,
+   "session_id": "4e7ab0a1-51ed-439f-b6c0-2643cbd54ae0",
+   "ts": "2026-12-04T20:30:43Z"
+  },
   "shards": [
    "BACKFILL",
    "DISPATCH",

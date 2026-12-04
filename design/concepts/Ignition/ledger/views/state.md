@@ -1,7 +1,8 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":2648,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713} body_sha256=18d77afa51074af8eeb8c859d3394c30af1c4b893dc21cf024986e12bb8771f9 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":3329,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713} body_sha256=495f3415c3e4a87dd8d36ac2a13e7c7884262811b2233ed24060d5094a26b8ac -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 98 events in 4 shards · reducer 1
+version 0.1.0 · stage in_game · 100 events in 4 shards · reducer 1
 holder lease run-1796403488, token 2, last active 2026-12-04T20:28:53Z
+holder session 4e7ab0a1-51ed-439f-b6c0-2643cbd54ae0, context 443144 of ceiling 400000 — ROTATE DUE
 
 ## Last checkpoint (HOLDER.run-1796403488, 2026-12-04T20:28:53Z)
 - done: visit 1 on ArchSmall: 17 stage-6 checks + whole_fire SUCCESS, build match passes; walk save IGNITION_0.1.0_WALK_LABELLED; record visit_1/SUMMARY.md
@@ -96,6 +97,6 @@ spend recorded: USD 0.00, 0 tokens
 - finding:RIMMANDRAKE_WRITE_IGNITION_SCOPE_MENU_FLOOR_THEN_EVERY_IDEA verified 4592166d8055bedde64369b965f03876b5a47489
 
 ## Left out
-- the full history: 98 events (views/history.md; never read whole)
+- the full history: 100 events (views/history.md; never read whole)
 
-cursor: t=2026-12-04T20:28:53Z.1796416133056097848 (modledger.py since --mod Ignition t=2026-12-04T20:28:53Z.1796416133056097848 prints what changed after this packet)
+cursor: t=2026-12-04T20:30:43Z.1796416243989897738 (modledger.py since --mod Ignition t=2026-12-04T20:30:43Z.1796416243989897738 prints what changed after this packet)

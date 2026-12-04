@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":2648,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713} body_sha256=768f25f5144e9f6c1e10a2dbf8ac41c4b837c29218314f4b28ea72ae3007217d -->
-# Ignition — mod ledger history (98 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":3329,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713} body_sha256=df85a0f8e4187a3b8beb7234845144fe6e0ec9eb6634f2414a2e88ff56bf2a8f -->
+# Ignition — mod ledger history (100 events, merged across shards)
 
 - 2026-12-02T20:23:40Z BACKFILL#1 version.open version v0.1.0: Design Version 0.1.0, locked on 2026-12-01 by pipeline; UNMEASURED of 18 bars met at the lock
 - 2026-12-02T20:23:40Z BACKFILL#2 spend spend v0.1.0: 
@@ -99,3 +99,5 @@
 - 2026-12-04T20:04:22Z HOLDER.run-1796403488#10 lease.renew lease v0.1.0: 
 - 2026-12-04T20:24:26Z HOLDER.run-1796403488#11 lease.renew lease v0.1.0: 
 - 2026-12-04T20:28:53Z HOLDER.run-1796403488#12 session.checkpoint session v0.1.0: 
+- 2026-12-04T20:30:43Z DISPATCH#9 run.end run v0.1.0: 
+- 2026-12-04T20:30:43Z DISPATCH#10 session.id session v0.1.0: 
