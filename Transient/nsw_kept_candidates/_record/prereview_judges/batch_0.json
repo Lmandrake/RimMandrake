@@ -1,0 +1,599 @@
+[
+ {
+  "row": "RM_AbyssalColo",
+  "label": "Abyssal colo",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_AbyssalColo.png",
+  "prefill": "widen",
+  "context": "AbyssalColo: N:S width 1.36; offered south x1.22",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A deep-trench morph of the colo, spotted in rows of blue bioluminescence that it can dim to nothing. It hunts in full dark below the silt line, where a lamp is not a tool but an invitation."
+ },
+ {
+  "row": "RM_BedBug",
+  "label": "Bedbug",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_BedBug.png",
+  "prefill": "widen",
+  "context": "RM_BedBugV_E: N:S width 0.69; offered north x1.23 | RM_BedBugV_D: N:S width 0.79; offered north x1.07",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: replace applied to every row.",
+   "Redo based on (b) render, make much more alien (six eyes that glow red) with a wicked-looking stabbing proboscis",
+   "Redo based on (b) render, make much more alien (six eyes that glow red) with a wicked-looking stabbing proboscis",
+   "",
+   "",
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "An oversized insect with glowing red eyes and a long stabbing proboscis. Its bite delivers a paralysing toxin capable of bringing down prey much larger than itself. Usually a nuisance, a maddened bedbug is dangerous to a lone hunter."
+ },
+ {
+  "row": "RSW_Blixus",
+  "label": "Blixus",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Blixus.png",
+  "prefill": "redraw",
+  "context": "Blixus: N:S width 0.41; needs a redraw of the north (enlarging x2.09 > 1.25 loses detail; height/model after widening 1.72 outside vanilla 0.74-1.36 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "No new art!",
+   "No new art!",
+   "No new art!",
+   "No new art!"
+  ],
+  "canon": "",
+  "description": "Blixus were rare, half-shelled crustapod creatures native to the planet Sljee. These semi-aquatic predators were known to be deadly in the swamps and lagoons they inhabit. They were known to periodically shed their exoskeleton if broken or damaged which could be harvested for useful chitin. It is be"
+ },
+ {
+  "row": "RSW_Borcatu",
+  "label": "Borcatu",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Borcatu.png",
+  "prefill": "redraw",
+  "context": "Borcatu: N:S width 1.76; needs a redraw of the south (enlarging x1.57 > 1.25 loses detail; height/model after widening 1.75 outside vanilla 0.64-1.35 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "Appears to be a very rare creature reference image-wise. Mix #1 and #2 together to regenerate our own. #3 is HORRIBLE, ignore.",
+   "Owner blanket ruling 2026-09-20: replace applied to every row.",
+   "Add short quills along their flanks."
+  ],
+  "canon": "",
+  "description": "Borcatu were small, bad-tempered scavengers originally found on the planet of Escabar. Borcatu had a scaly, thick hide which may have evolved to help resist sandstorms. They also have sharp teeth, claws and quills to defend themselves. They had a vicious temperament, biting anyone who came near them"
+ },
+ {
+  "row": "RM_CathedralRoach",
+  "label": "Cathedral roach",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_CathedralRoach.png",
+  "prefill": "widen",
+  "context": "RM_CathedralRoach: N:S width 0.69; offered north x1.23",
+  "rulings": [
+   "smaller than a rat"
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A small mechanoid, roach-shaped down to the twitch of its antennae, that patrols the deck plate in and near the Rust Cathedral clearing filth and scrap-waste from the ground nothing else tends. It looks fragile. It is not: strip its plating and it keeps walking, keeps cleaning, patient past any reas"
+ },
+ {
+  "row": "RM_Chorn",
+  "label": "Chorn",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Chorn.png",
+  "prefill": "redraw",
+  "context": "RM_Sollak: N:S width 0.74; needs a redraw of the north (height/model after widening 1.30 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error); rescaled silhouette would leave the canv)",
+  "rulings": [
+   "Make this thing 5 cells wide please, regenerate but keep roughly the same otherwise. Regenerate description.",
+   "Make this thing 5 cells wide please, regenerate but keep roughly the same otherwise. Regenerate description."
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A towering, long-legged grazer with a slab-flat back, a raised shoulder hump and a hooked beak on a thick neck. Its cracked ochre and rust hide resembles sun-baked stone. Chorn cross wide gaps slowly, enduring the heat; a standing herd makes its own shelter, each animal shading the next."
+ },
+ {
+  "row": "RSW_Corinathoth",
+  "label": "Corinathoth",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Corinathoth.png",
+  "prefill": "redraw",
+  "context": "Corinathoth: N:S width 0.71; needs a redraw of the north (height/model after widening 1.41 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "different animals in different faces",
+   "Look closley at canon image and donor art, then regenerate more reliastically. Plentiful body spines. Strange blotchy coloration.",
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "A massive, slow-moving herbivore from Maridun, with mottled orange hide and a horned head frill. Its fearsome look is misleading: it is usually harmless unless provoked. It is hunted by the Amanin."
+ },
+ {
+  "row": "RM_Dakkra",
+  "label": "Dakkra",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Dakkra.png",
+  "prefill": "redraw",
+  "context": "RM_Dakkra: N:S width 0.64; needs a redraw of the north (enlarging x1.33 > 1.25 loses detail; height/model after widening 1.41 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "Add multiple \"fins\" on its back that can be extended. When it's at rest they flare up in the shade to radiate heat. When they are running and in the heat, they're down. I know you can have different graphics for active vs. inactive. Give a ",
+   "Good! Now make North and South versions of C"
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A low ambusher that waits in shade, then makes a short, fast rush at exposed prey. The burst quickly overheats it, forcing it to reach shelter before its speed fails. It spreads a row of dorsal fins and a smaller tail fan to shed heat in shade, folding both flat when it runs."
+ },
+ {
+  "row": "RM_Durrok",
+  "label": "Durrok",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Durrok.png",
+  "prefill": "widen_redraw",
+  "context": "RM_DurrokV_B: N:S width 0.75; offered north x1.13 | RM_Durrok: N:S width 0.67; needs a redraw of the north (enlarging x1.27 > 1.25 loses detail; height/model after widening 1.34 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "Change the description to match the image, get inspired.",
+   "Change the description to match the image, get inspired.",
+   "Change the description to match the image, get inspired.",
+   "",
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A low, barrel-bodied quadruped on four short legs, its head and neck buried beneath pale, wet-looking ropes of hair and mats of grey-green lichen. Every few weeks it sheds clumps of spores that produce young needing no parental care. Hunting one is risky; the fungus beneath its hide can be eaten raw"
+ },
+ {
+  "row": "RM_Excretor",
+  "label": "Excretor",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Excretor.png",
+  "prefill": "redraw",
+  "context": "RM_Excretor: N:S width 0.78; needs a redraw of the north (height/model after widening 1.22 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error); rescaled silhouette would leave the canv)",
+  "rulings": [
+   "Keep E, but N and S MUST have the three horns present in the image. Try again.",
+   "Keep E, but N and S MUST have the three horns present in the image. Try again."
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A heavy-set, three-horned grazer that browses the ruined ground everything else avoids, its body slowly concentrating the metals and salts it can't excrete any other way. Left to its own rhythm it sheds the concentrate as dense, layered pellets every few weeks \u2014 which makes a kept herd less a herd a"
+ },
+ {
+  "row": "RM_FeverSwarm",
+  "label": "Fever swarm",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_FeverSwarm.png",
+  "prefill": "redraw",
+  "context": "RM_FeverSwarm: N:S width 0.66; needs a redraw of the north (enlarging x1.29 > 1.25 loses detail; height/model after widening 1.73 outside vanilla 0.74-1.36 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "Individually a fingernail-length, wet-winged thing, gold-dusted and easy to miss. The fever swarm is never seen alone \u2014 only as a slow-drifting haze of them, thickest over flowering mangals at the heat of the day. That haze is the green-gold breath the Miasma is named for, seen up close: the same sw"
+ },
+ {
+  "row": "RM_Gnashling",
+  "label": "Gnashling",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Gnashling.png",
+  "prefill": "redraw",
+  "context": "RM_Gnashling: N:S width 0.65; needs a redraw of the north (enlarging x1.32 > 1.25 loses detail; height/model after widening 1.25 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "make this bodysize 1"
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A fist of teeth with legs \u2014 mostly mouth, the rest an afterthought. Travels in numbers, strips what the doublemaw opens."
+ },
+ {
+  "row": "RSW_Diggerpede",
+  "label": "Gristle",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Diggerpede.png",
+  "prefill": "widen",
+  "context": "Diggerpede: N:S width 0.78; offered north x1.09",
+  "rulings": [
+   "Rename the Gristle, make it realistic",
+   "Rename the Gristle, make it realistic",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "canon": "invented creature \u2014 searched Wookieepedia + SWTOR wiki, no canon source exists; judge on its own",
+  "description": "A long, flat-plated burrower the length of a man, every segment carrying a pair of short digging legs and the head armoured in a heavy, shovel-edged shield. A gristle travels under the soil faster than most things can run above it, and hunts by feel: it rises under whatever it hears walking, seizes "
+ },
+ {
+  "row": "RM_Gulveth",
+  "label": "Gulveth",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Gulveth.png",
+  "prefill": "widen",
+  "context": "RM_Gulveth: N:S width 0.78; offered north x1.10",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A sofa-sized, tar-slick grazer that wades the shallows like a barge, its low glossy black back half-sunk, skimming the black with a wide, squared dredge-mouth. It is the only big living thing you will ever see touching the pools \u2014 placid unless provoked, unbothered by a liquid that kills anything el"
+ },
+ {
+  "row": "RSW_Hawkbat",
+  "label": "Hawk-bat",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Hawkbat.png",
+  "prefill": "widen_redraw",
+  "context": "Hawkbat: N:S width 0.76; offered north x1.12 | Hawkbat_j: N:S width 0.55; needs a redraw of the north (enlarging x1.55 > 1.25 loses detail; height/model after widening 1.41 outside vanilla 0.82-1.17 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "Original donor mod isn't that bad, #3 is canon. Notable hooks on end of wings and \"feet\"",
+   "Owner blanket ruling 2026-09-20: replace applied to every row.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer.",
+   "Get rid of all this crappy art and follow the purple and tan canon art very closely. NOT a bird. Flyer."
+  ],
+  "canon": "",
+  "description": "Hawk-bats were predatory reptavians with a curved beak and leathery wings that could be found on urbanized worlds like Coruscant and Taris. To get on a hawk-bat's bad side could be very dangerous. As a result, very few lived in captivity. Though they favored granite slugs, hawk-bats would feed on al"
+ },
+ {
+  "row": "RM_Iliss",
+  "label": "Iliss",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Iliss.png",
+  "prefill": "redraw",
+  "context": "RM_Iliss: N:S width 3.46; needs a redraw of the south (enlarging x3.09 > 1.25 loses detail; height/model after widening 4.40 outside vanilla 0.64-1.52 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "Ok, generate other facings as well",
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A wire-thin eel the length of a forearm, black, with a spine of conductive mineral that the auroral ground currents run through \u2014 it lives along the bed of the lake where the electrojet's currents cross, and on a reconnection night the whole floor of a bay hums with them. It hunts nothing; it feeds "
+ },
+ {
+  "row": "RSW_Iriaz",
+  "label": "Iriaz",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Iriaz.png",
+  "prefill": "redraw",
+  "context": "Iriaz: N:S width 0.49; needs a redraw of the north (enlarging x1.74 > 1.25 loses detail; height/model after widening 1.77 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "Looks cartoonish, south isn't south, north isn't north",
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "",
+   "Use canon imagery. Four legs, two horns, greenish. Try again. B is almost good except for one horn.",
+   "Clawed feet, green, yellow dapples. two long black horns. Thin whip-like tail. Follow canon closely.  Three fear-facing body thorns on back, black, matching horns on head.",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "A greenish herd grazer from Dantooine, with a long neck, two backward-sweeping horns and yellow-orange spots across its shoulders and back. Usually docile, iriaz can charge when provoked and flee in short, exhausting bursts."
+ },
+ {
+  "row": "RM_JuggernautBeetle",
+  "label": "Juggernaut beetle",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_JuggernautBeetle.png",
+  "prefill": "widen",
+  "context": "RM_JuggernautBeetle: N:S width 0.76; offered north x1.11",
+  "rulings": [
+   "Redo description"
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A heavy, domed beetle in dull slate-black armour, its back one great crown of overlapping plates and its head swept back into a long curved horn. Pale blue light glows in the joints of its limbs and around its jaws, and one oversized hooked forelimb is held ready in front of it. It walks slowly, bec"
+ },
+ {
+  "row": "RM_Krissek",
+  "label": "Krissek",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Krissek.png",
+  "prefill": "widen",
+  "context": "RM_Krissek: N:S width 0.73; offered north x1.16",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "Low, long, all haunch and jaw, running in a colour you only see at the edge of a welding arc. Standing still it is a grey thing on grey ice; the moment it runs or fights, blue fire stands off its whole body like a coat. They do not live long and they do not seem to mind. When one is hurt past a cert"
+ },
+ {
+  "row": "RSW_Lothcat",
+  "label": "Loth-cat",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Lothcat.png",
+  "prefill": "redraw",
+  "context": "Lothcat_m: N:S width 1.94; needs a redraw of the south (enlarging x1.73 > 1.25 loses detail; height/model after widening 2.04 outside vanilla 0.64-1.35 (the narrow view is a different drawing, not a scale error); res) | Lothcat_f: N:S width 0.77; needs a redraw of the north (rescaled silhouette would leave the canvas)",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "Look up online, unify, less cartoonish",
+   "Redo to Canon please",
+   "Redo to Canon please",
+   "Now just north and south. Less cartoonish please",
+   "Now just north and south. Less cartoonish please",
+   "Now just north and south. Less cartoonish please",
+   "Now just north and south. Less cartoonish please",
+   "Needs other facings (directional) for male and female variants",
+   "Needs other facings (directional) for male and female variants"
+  ],
+  "canon": "",
+  "description": "A small feline from Lothal, with a plump, fluffy body, tall pointed ears and thin, clawed legs. A temperamental hunter of loth-rats and other small animals, it is often kept as a pet."
+ },
+ {
+  "row": "RSW_Mastmot",
+  "label": "Mastmot",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Mastmot.png",
+  "prefill": "widen",
+  "context": "Mastmot_m: N:S width 0.79; offered north x1.08",
+  "rulings": [
+   "",
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "Mastmots (sometimes called 'motmots') were massive, thick-furred, quadrupedal ungulates. Being herd-dwelling herbivores, they lived on the harsh, frigid world of Toola. The indigenous Whiphid people hunted the mastmots, using the body parts for food, clothing, shelter, and tools. It is from this tha"
+ },
+ {
+  "row": "RM_Metallovore",
+  "label": "Metallovore",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Metallovore.png",
+  "prefill": "redraw",
+  "context": "RM_Metallovore: N:S width 0.60; needs a redraw of the north (enlarging x1.42 > 1.25 loses detail; height/model after widening 1.88 outside vanilla 0.53-1.40 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: replace applied to every row."
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "Metallovores are repulsive creatures genetically modified to fill a very specific niche: eating metals. The writhing tentacles in the animal's mouth secrete an organic substance that is capable of quickly rusting and dissolving most common metals, turning them into small flakes that serve as sustena"
+ },
+ {
+  "row": "RM_Murrelith",
+  "label": "Murrelith",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Murrelith.png",
+  "prefill": "redraw",
+  "context": "RM_MurrelithV_H: N:S width 0.78; needs a redraw of the north (rescaled silhouette would leave the canvas) | RM_MurrelithV_G: N:S width 0.80; needs a redraw of the north (rescaled silhouette would leave the canvas)",
+  "rulings": [
+   "Very close. Please regenerate but make those streamers beautifully translucent rainbow colors, regally.",
+   "Very close. Please regenerate but make those streamers beautifully translucent rainbow colors, regally.",
+   "Very close. Please regenerate but make those streamers beautifully translucent rainbow colors, regally.",
+   "B, C, D, E , F, G, H are all beautiful and wonderful."
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "Long-tailed, with flat translucent ribbons trailing where vaned quills should be \u2014 they hang and twist rather than spread. Those ribbons are worth real money, and that is exactly the temptation the crown sets against itself: sell the plumage and you have sold part of your own early warning."
+ },
+ {
+  "row": "RM_Nevarithia",
+  "label": "Nevarithia",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Nevarithia.png",
+  "prefill": "redraw",
+  "context": "RM_Nevarithia: N:S width 0.75; needs a redraw of the north (height/model after widening 1.33 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "Regenerate description to match image."
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A great hunched beast on four heavy, hook-clawed legs, its charcoal hide split by veins of sickly yellow-green light and its back, shoulders and long jaw grown through with curved black spikes that are not bone. It carries a knot of the Dark with it wherever it walks, a moving patch no lamp can reac"
+ },
+ {
+  "row": "RM_Oomal",
+  "label": "Oomal",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Oomal.png",
+  "prefill": "redraw",
+  "context": "RM_Oomal: N:S width 0.56; needs a redraw of the north (enlarging x1.53 > 1.25 loses detail; width/E after rescale 0.16 outside vanilla 0.28-1.08; height/model after widening 1.53 outside vanilla 0.53-1.40 (the narro)",
+  "rulings": [
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A blind, arm-long brine-eel the colour of boiled paper, translucent enough that the swallowed salt-crust shows as a grey line down the middle of it. It lives in the silt at the pillar feet and does not come up. Every one of them carries lesions where the salt has got in; they are always sick, and th"
+ },
+ {
+  "row": "RSW_SandLeaper",
+  "label": "Qetta",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_SandLeaper.png",
+  "prefill": "redraw",
+  "context": "SandLeaper: N:S width 1.52; needs a redraw of the south (enlarging x1.36 > 1.25 loses detail; height/model after widening 1.48 outside vanilla 0.74-1.37 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "Alien, chitenous, rodentia, prehensile tail, no arms. Thoroughly strange and flexible. New description. New name.",
+   "Alien, chitenous, rodentia, prehensile tail, no arms. Thoroughly strange and flexible. New description. New name."
+  ],
+  "canon": "invented creature \u2014 searched Wookieepedia + SWTOR wiki, no canon source exists; judge on its own",
+  "description": "Something like a rodent, if a rodent had been assembled from the wrong parts. A qetta has no forelimbs at all: it bounds on two long, many-jointed hind legs, its body sheathed in overlapping plates of glossy chitin that slide over one another as it bends, coils and doubles back on itself in ways no "
+ },
+ {
+  "row": "RSW_Runyip",
+  "label": "Runyip",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Runyip.png",
+  "prefill": "widen",
+  "context": "Runyip_j: N:S width 0.75; offered north x1.13",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "",
+   "Note canon's wide mouth and characteristic stripes. Follow canon imagery closely.",
+   "Note canon's wide mouth and characteristic stripes. Follow canon imagery closely.",
+   "Note canon's wide mouth and characteristic stripes. Follow canon imagery closely.",
+   "Note canon's wide mouth and characteristic stripes. Follow canon imagery closely.",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "A squat forest herbivore from Yavin 4 with branching antlers and a flexible snout. Dark brown stripes cross its pale coat, and its front toes bear claws."
+ },
+ {
+  "row": "RM_Thuum",
+  "label": "Shimmer eel",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Thuum.png",
+  "prefill": "widen",
+  "context": "RM_Thuum: N:S width 0.76; offered north x1.12",
+  "rulings": [
+   "I like the dull rainbows along its body length. Make its head armored. Make all three directions look like the same creature. Rename it to a Shimmer Eel."
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "An eel that never leaves the underside of the crowncarpet \u2014 it lives in the thin hot film between the mat and the rock, where the mat is thickest, and takes the pigment into its skin there, so a shimmer eel carries dull rainbows down its whole length in the mat's own colours. Its head is armored in "
+ },
+ {
+  "row": "RM_Shivven",
+  "label": "Shivven",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Shivven.png",
+  "prefill": "redraw",
+  "context": "RM_Shivven: N:S width 0.68; needs a redraw of the north (height/model after widening 1.31 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A blind tunneler the size of a dog: hairless pink-grey hide hanging in deep folds, white rime caught in every wrinkle and crusted along the spine, a row of dead eye-pits, long ivory-yellow incisors and broad digging claws. Shivven feel heat from a long way off and travel toward it inside the ice in "
+ },
+ {
+  "row": "RSW_Sketto",
+  "label": "Sketto",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Sketto.png",
+  "prefill": "redraw",
+  "context": "Sketto: N:S width 1.42; needs a redraw of the south (enlarging x1.26 > 1.25 loses detail; rescaled silhouette would leave the canvas)",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "just look like little dragons. Look up canon imagery in the database.",
+   "Follow canon image closely.",
+   "Yes, now do North and South",
+   "Please follow canon closely and regenerate N and S",
+   "Please follow canon closely and regenerate N and S",
+   "Please follow canon closely and regenerate N and S",
+   "Please follow canon closely and regenerate N and S",
+   "Yes, now do North and South",
+   "Yes, now do North and South",
+   "Yes, now do North and South",
+   "Yes, now do North and South"
+  ],
+  "canon": "",
+  "description": "A lean flying reptile up to a metre long, with four narrow wings, fanged jaws and a long, prehensile tail. Skettos shelter in caves by day and emerge at night to catch small flying animals and suck blood from larger sleeping ones."
+ },
+ {
+  "row": "RM_Sytheclaw",
+  "label": "Sytheclaw",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Sytheclaw.png",
+  "prefill": "redraw",
+  "context": "Dessicated_Sytheclaw: N:S width 0.75; needs a redraw of the north (height/model after widening 1.23 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "This should not be in this biome",
+   "This should not be in this biome",
+   "This should not be in this biome",
+   "not in this biome",
+   "not in this biome",
+   "not in this biome",
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A low-slung pack predator with dry gold plates, a furnace-red underside and serrated forelimb blades. It follows fire fronts through tall, dry grass, taking animals driven from cover by smoke."
+ },
+ {
+  "row": "RM_TheUnfinished",
+  "label": "The unfinished",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_TheUnfinished.png",
+  "prefill": "widen",
+  "context": "RM_TheUnfinished: N:S width 0.79; offered north x1.08",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A chimera budded by the Contagion's red goo, one part finished and the rest abandoned mid-thought \u2014 three good legs and a stump, maybe a wing that never had anywhere to go, a jaw on a thing that cannot eat. It will not last the week. Most of them are nuisances. A few, wrongly, are not."
+ },
+ {
+  "row": "RSW_Tooke",
+  "label": "Tooke",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Tooke.png",
+  "prefill": "redraw",
+  "context": "Tooke: N:S width 0.52; needs a redraw of the north (enlarging x1.65 > 1.25 loses detail; height/model after widening 1.58 outside vanilla 0.64-1.23 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   ""
+  ],
+  "canon": "",
+  "description": "Tooke were small, hopping rodents native to the planet Naboo. They were nocturnal by nature and like all rodents, the tooke had a high reproductive rate and they generally fed on nuts and berries. They were a common pest animal that spread readily to many worlds including Stoga, where predators like"
+ },
+ {
+  "row": "RSW_Tukata",
+  "label": "Tuk'ata",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Tukata.png",
+  "prefill": "redraw",
+  "context": "TukataB: N:S width 0.76; needs a redraw of the north (rescaled silhouette would leave the canvas)",
+  "rulings": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "The tuk'ata (or 'Sith hounds'), were used for thousands of years to guard the tombs of the Dark Lords of the Sith on the planet Korriban. Tuk'ata were unusually intelligent and were even rumoured to communicate with one another through means unknown. It was claimed that originally the species were n"
+ },
+ {
+  "row": "RSW_Varactyl",
+  "label": "Varactyl",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Varactyl.png",
+  "prefill": "redraw",
+  "context": "VaractylV_F: N:S width 0.70; needs a redraw of the north (height/model after widening 1.29 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "Check lore, each face looks different",
+   "Color variations welcome. Follow the canon closely. Long, sinewous ridable beast. Not terrestrial. Keep vibrant coloration.",
+   "Color variations welcome. Follow the canon closely. Long, sinewous ridable beast. Not terrestrial. Keep vibrant coloration.",
+   "",
+   "",
+   "",
+   "",
+   "Should be 6 cells long when facing east.",
+   "Should be 6 cells long when facing east.",
+   "Should be 6 cells long when facing east.",
+   "Should be 6 cells long when facing east."
+  ],
+  "canon": "",
+  "description": "A giant reptavian herbivore from Utapau, with a beaked head, feathered mane and long, powerful tail. Fine gripping structures on its feet let it climb steep rock faces, even while carrying a rider."
+ },
+ {
+  "row": "RM_Vhaulk",
+  "label": "Vhaulk",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Vhaulk.png",
+  "prefill": "redraw",
+  "context": "RM_Vhaulk: N:S width 0.69; needs a redraw of the north (height/model after widening 1.40 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error); rescaled silhouette would leave the canv)",
+  "rulings": [
+   "The east face should be frost-covered like the north and south are, with similar legs.",
+   "I see only A and C, no B. The creature shown in S and N are the same, E is unrelated. Please regenerate E to look like N and S.",
+   "Use S & N in option A, and E from option D. Put them together. Purge everything else.",
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "From the ridge it reads as a hill that was not there last season. Six legs like quarry pillars, a back like a buried tank, and it eats a floss field the way weather eats a footprint -- whole, slowly, without noticing you. The crews call it the mountain and steer wide. The old warnings say do not sti"
+ },
+ {
+  "row": "RSW_TunnelSnake",
+  "label": "Yanker",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_TunnelSnake.png",
+  "prefill": "redraw",
+  "context": "RSW_TunnelSnake: N:S width 0.56; needs a redraw of the north (enlarging x1.51 > 1.25 loses detail; height/model after widening 1.64 outside vanilla 0.74-1.36 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "RimMandrake tier",
+   "RimMandrake tier"
+  ],
+  "canon": "invented creature \u2014 searched Wookieepedia + SWTOR wiki, no canon source exists; judge on its own",
+  "description": "A long, low predator built for a corridor - it lies dormant coiled in the one gap a venomvine thicket or a runway tunnel offers, and wakes only when something worth eating gets close enough to touch. It preys on the scrap-nest birds and their eggs, and on anything else that fits the same crossing it"
+ },
+ {
+  "row": "RM_Zhiil",
+  "label": "Zhiil",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Zhiil.png",
+  "prefill": "redraw",
+  "context": "RM_Zhiil: N:S width 0.70; needs a redraw of the north (blind judge refused the widened candidate: RM_Zhiil RM_Zhiil__RM_Zhiil: REFUSED: C2 \"If one facing looks huge or small, that is REDO\". In the current, north is )",
+  "rulings": [
+   "No eyes. No obvious face. Just some teeth-like nastiness on one side. More yellow hues from the hydrocarbon. Teeth-like spines can be black. Not a fish.",
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A hand-long, black, ridged fry, a body built of the same propane-native chemistry as the thing that makes the V-wake and already agitated by anything that moves in the fuel. It thrashes along the lake floor in short furious darts, spines raised, and bites whatever comes near. Its parent is not far."
+ },
+ {
+  "row": "RM_GreentideAnt",
+  "label": "Rm_greentideant",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_GreentideAnt.png",
+  "prefill": "widen",
+  "context": "RM_GreentideAnt: N:S width 0.70; offered north x1.21",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": ""
+ }
+]

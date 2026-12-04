@@ -1,0 +1,123 @@
+{
+ "RM_CathedralRoach": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/RustCathedral/Things/Pawn/Animal/RM_CathedralRoach/RM_CathedralRoach_north.png"
+ ],
+ "RSW_FrilledGorg": [
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/FrilledGorg/FrilledGorg_j_north.png"
+ ],
+ "RM_BedBug": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/Cauldron/Things/Pawn/Animal/RM_BedBug/RM_BedBugV_E_north.png",
+  "Transient/nsw_kept_candidates/src/RimMandrake/Cauldron/Things/Pawn/Animal/RM_BedBug/RM_BedBugV_D_north.png"
+ ],
+ "RM_GreentideAnt": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/Greentide/Things/Pawn/Animal/RM_GreentideAnt/RM_GreentideAnt_north.png"
+ ],
+ "RSW_HarvesterBeetle": [
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/HarvesterBeetle/HarvesterBeetle_j_north.png"
+ ],
+ "RM_IllothLarvae": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/TheRot/RM_TheRot/Fauna/BMT_PollutedLands/Things/Animal/SmogMoth/Smogapillar_north.png"
+ ],
+ "RSW_Maguana": [
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/BiomesTeam/BMT_Caverns/Things/Animal/Maguana/Maguana_north.png"
+ ],
+ "SWPotF_ysalamir": [
+  "Transient/nsw_kept_candidates/src/RimStarWars/Armoury/ysalamiri/ysalamiri_north.png"
+ ],
+ "RM_Grusk": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Grusk/RM_Grusk_north.png",
+  "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Grusk/RM_Grusk_east.png",
+  "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Grusk/RM_Grusk_south.png"
+ ],
+ "RSW_Shiro": [
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/RimStarWars/SWBestiary/Shiro/ShiroB_north.png"
+ ],
+ "RM_Krissek": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/BlueDesert/Things/Pawn/Animal/RM_Krissek/RM_Krissek_north.png"
+ ],
+ "RM_Ikee": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/Stillsand/Things/Pawn/Animal/RM_Ikee/RM_Ikee_north.png"
+ ],
+ "RM_Megapleura": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/LanternDeeps/RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Megapleura/Megapleura_north.png"
+ ],
+ "RSW_CorellianHound": [
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/CorellianHound/CorellianHound_north.png"
+ ],
+ "RSW_Runyip": [
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Runyip/Runyip_j_north.png",
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Runyip/Runyip_j_east.png",
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Runyip/Runyip_j_south.png"
+ ],
+ "RM_Durrok": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/LeaningScrub/Things/Pawn/Animal/RM_Durrok/RM_DurrokV_B_north.png"
+ ],
+ "RSW_FeralNerf": [
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/FeralNerf/FeralNerf_north.png"
+ ],
+ "RSW_Hawkbat": [
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/RimStarWars/SWBestiary/Hawkbat/Hawkbat_north.png",
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/RimStarWars/SWBestiary/Hawkbat/Hawkbat_east.png",
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/RimStarWars/SWBestiary/Hawkbat/Hawkbat_south.png"
+ ],
+ "RSW_Bantha": [
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Bantha/BanthaV_H_north.png",
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Bantha/BanthaR_north.png",
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Bantha/BanthaR_east.png",
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Bantha/BanthaR_south.png"
+ ],
+ "RM_Thuum": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Thuum/RM_Thuum_north.png"
+ ],
+ "RM_AbyssalColo": [
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo_south.png"
+ ],
+ "RM_JuggernautBeetle": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/Scarlands/Things/Pawn/Animal/RM_JuggernautBeetle/RM_JuggernautBeetle_north.png"
+ ],
+ "RM_Sallik": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Sallik/RM_Sallik_north.png"
+ ],
+ "RSW_Gorg": [
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Gorg/GorgV_N_south.png"
+ ],
+ "RM_Kroffa": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/Wastes/Things/Pawn/Animal/RM_Kroffa/RM_Kroffa_north.png"
+ ],
+ "RM_Gulveth": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/TheSump/Things/Pawn/Animal/RM_Gulveth/RM_Gulveth_north.png"
+ ],
+ "RM_Wuum": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/GelatinousSlime/Things/Pawn/Animal/RM_Wuum/RM_Wuum_north.png"
+ ],
+ "RSW_Diggerpede": [
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/BiomesTeam/BMT_Caverns/Things/Animal/Diggerpede/Diggerpede_north.png"
+ ],
+ "RM_Gawpsack": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/Contagion/Things/Pawn/Animal/RM_Gawpsack/RM_Gawpsack_south.png",
+  "Transient/nsw_kept_candidates/src/RimMandrake/Contagion/Things/Pawn/Animal/RM_Gawpsack/RM_Gawpsack_east.png",
+  "Transient/nsw_kept_candidates/src/RimMandrake/Contagion/Things/Pawn/Animal/RM_Gawpsack/RM_Gawpsack_north.png"
+ ],
+ "RSW_Klorslug": [
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Klorslug/Klorslug_north.png"
+ ],
+ "RM_Immu": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Immu/RM_Immu_north.png",
+  "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Immu/RM_Immu_east.png",
+  "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Immu/RM_Immu_south.png"
+ ],
+ "RM_Ysvaltha": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/Abyss/RM_Abyss/Things/Pawn/Animal/RM_Ysvaltha/RM_Ysvaltha_north.png"
+ ],
+ "RM_TheUnfinished": [
+  "Transient/nsw_kept_candidates/src/RimMandrake/Contagion/Things/Pawn/Animal/RM_TheUnfinished/RM_TheUnfinished_north.png"
+ ],
+ "RSW_Mastmot": [
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Mastmot/Mastmot_m_north.png",
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Mastmot/Mastmot_m_east.png",
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Mastmot/Mastmot_m_south.png"
+ ],
+ "RSW_Behemoth": [
+  "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Behemoth/JawaBehemoth_f_north.png"
+ ]
+}

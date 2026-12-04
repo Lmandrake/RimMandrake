@@ -1,0 +1,589 @@
+[
+ {
+  "row": "RSW_Anooba",
+  "label": "Anooba",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Anooba.png",
+  "prefill": "redraw",
+  "context": "Anooba_f: N:S width 0.72; needs a redraw of the north (height/model after widening 1.24 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "North is HUGE compared to east, and South isn't south.",
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "",
+   "Look at the canon art closely. Yes, the stripes and huge ears are there, but there's also a bizarre upward single tusk in the lower jaw, a bat-like face, and three clawed toes. Rather alien.",
+   "Look at the canon art closely. Yes, the stripes and huge ears are there, but there's also a bizarre upward single tusk in the lower jaw, a bat-like face, and three clawed toes. Rather alien.",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "Drop the Adult Male and make both use the current female art. This is true for all Anooba in the game.",
+   "Drop the Adult Male and make both use the current female art. This is true for all Anooba in the game."
+  ],
+  "canon": "",
+  "description": "A wolflike pack predator with heavy forequarters, a bare, wrinkled muzzle and a coarse ridge of pale mane. Anoobas hunt and scavenge, readily attacking animals smaller than themselves."
+ },
+ {
+  "row": "RSW_Behemoth",
+  "label": "Behemoth",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Behemoth.png",
+  "prefill": "widen",
+  "context": "JawaBehemoth_f: N:S width 0.79; offered north x1.07",
+  "rulings": [
+   "Might be interesting for the nightside beasts. "
+  ],
+  "canon": "",
+  "description": "The Behemoths (or 'Sith war behemoths') were beasts of war used by the Sith that originated from the frozen planet Khar Dhelba. Wild war behemoths tended to travel in small groups of two to four and spent most of their existence searching for food. They were omnivorous in the sense that they ate any"
+ },
+ {
+  "row": "RSW_BloodletterPetrel",
+  "label": "Bloodletter petrel",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_BloodletterPetrel.png",
+  "prefill": "redraw",
+  "context": "BloodletterPetrel: N:S width 0.69; needs a redraw of the north (height/model after widening 1.29 outside vanilla 0.82-1.17 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "More alien, filthy and disturbing avian-like, swollen bloody sack beneath neck with sucker-like appendiges upon that part.",
+   "More alien, filthy and disturbing avian-like, swollen bloody sack beneath neck with sucker-like appendiges upon that part.",
+   "More alien, filthy and disturbing avian-like, swollen bloody sack beneath neck with sucker-like appendiges upon that part.",
+   ""
+  ],
+  "canon": "invented creature \u2014 searched Wookieepedia + SWTOR wiki, no canon source exists; judge on its own",
+  "description": "Uniquely adapted amongst the other wild creatures in polluted environments. Rather than feeding off potentially toxic flesh or plant matter, it instead prefers to feed off the blood of its prey."
+ },
+ {
+  "row": "RM_Burrak",
+  "label": "Burra burra",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Burrak.png",
+  "prefill": "redraw",
+  "context": "RM_Burrak: N:S width 0.69; needs a redraw of the north (height/model after widening 1.65 outside vanilla 0.53-1.40 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "Rename to Burra Burra"
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A bear-sized wallower that digs catch-basins that outlive it \u2014 abandoned burra burra digs are how new micro-oases start. A working oasis tolerates its one huge elder, worn claw-combs and all, the way a town tolerates its engineer. The name is the sound of it at work, a doubled grunt with every heave"
+ },
+ {
+  "row": "RM_Chellow",
+  "label": "Chellow",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Chellow.png",
+  "prefill": "redraw",
+  "context": "RM_Chellow: N:S width 0.58; needs a redraw of the north (enlarging x1.46 > 1.25 loses detail; height/model after widening 1.57 outside vanilla 0.82-1.17 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "Add the East facing, and do not use a beak. More like a lipless whistling flap of skin for a mouth."
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "Squat and round, with no feathers on its head at all \u2014 bare wrinkled skin, no beak, and in place of a mouth a lipless flap of skin that it vibrates to whistle. Below it hangs a translucent throat-fan it inflates to carry the call, veined and lit faintly from behind. Easy to win over and easy to keep"
+ },
+ {
+  "row": "RM_CoolantEel",
+  "label": "Coolant eel",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_CoolantEel.png",
+  "prefill": "redraw",
+  "context": "RM_CoolantEel: N:S width 0.64; needs a redraw of the north (enlarging x1.33 > 1.25 loses detail; width/E after rescale 0.26 outside vanilla 0.28-1.08)",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A pale, eyeless eel as long as a forearm, circling slowly in the canal water. It does not seem to notice anything at all."
+ },
+ {
+  "row": "RM_CrimsonOpee",
+  "label": "Crimson opee",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_CrimsonOpee.png",
+  "prefill": "redraw",
+  "context": "CrimsonOpee: N:S width 0.56; needs a redraw of the north (enlarging x1.53 > 1.25 loses detail; height/model after widening 1.65 outside vanilla 0.74-1.36 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A warm-shallows morph of the opee, barnacled and rust-red, that hunts with its tongue already out. Where the brown opee waits, the crimson one provokes \u2014 it will strike at a lamp, a splash, a shadow. The reef-cut shallows belong to it."
+ },
+ {
+  "row": "RM_Dhokkur",
+  "label": "Dhokkur",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Dhokkur.png",
+  "prefill": "redraw",
+  "context": "RM_Dhokkur: N:S width 0.72; needs a redraw of the north (height/model after widening 1.38 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error); rescaled silhouette would leave the canv)",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "Half the outcrops on the skirts are stone. The other half are waiting for rain. A dormant dhokkur sits out the still heat as a hill of banked obsidian plates, ash drifted into its seams, and the survey crews learn the difference the day the sky opens: the hill stands up. It walks its own path -- the"
+ },
+ {
+  "row": "RM_Dwommo",
+  "label": "Dwommo",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Dwommo.png",
+  "prefill": "redraw",
+  "context": "RM_Dwommo: N:S width 0.69; needs a redraw of the north (height/model after widening 1.24 outside vanilla 0.82-1.17 (the narrow view is a different drawing, not a scale error); rescaled silhouette would leave the canv)",
+  "rulings": [
+   "floater",
+   "floater"
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A translucent amber bladder the size of a barrel, filled with a lighter-than-air gas that glows faintly from within, trailing long feeding fronds that comb the surface of the Slime for drifting lobes. It does not walk or wade; it floats over the body and settles, when it must, only on slime that has"
+ },
+ {
+  "row": "RSW_FeralNerf",
+  "label": "Feral nerf",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_FeralNerf.png",
+  "prefill": "widen",
+  "context": "FeralNerf: N:S width 0.75; offered north x1.13",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "Not a Nerf from Star wars...",
+   "Follow the canon explicitly and thoroughly",
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "A stocky, antlered grazer with a low, shaggy head and coarse brown fur. Nerfs adapt easily to harsh conditions, and feral herds are found across the galaxy."
+ },
+ {
+  "row": "RSW_FrilledGorg",
+  "label": "Frilled gorg",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_FrilledGorg.png",
+  "prefill": "widen_redraw",
+  "context": "FrilledGorg_j: N:S width 0.69; offered north x1.23 | FrilledGorgV_G: N:S width 0.63; needs a redraw of the north (enlarging x1.36 > 1.25 loses detail; rescaled silhouette would leave the canvas)",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "Canon: https://scontent-sjc6-1.xx.fbcdn.net/v/t39.30808-6/488643223_8870778289690875_6837776979564677378_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1080&ctp=s1920x1080&_nc_cat=111&ccb=1-7&_nc_sid=aa7b47&_nc_ohc=_ZWWTqW1xvUQ7kNvwHHR8kY&_nc_oc=AdqppDR",
+   "Canon: https://scontent-sjc6-1.xx.fbcdn.net/v/t39.30808-6/488643223_8870778289690875_6837776979564677378_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1080&ctp=s1920x1080&_nc_cat=111&ccb=1-7&_nc_sid=aa7b47&_nc_ohc=_ZWWTqW1xvUQ7kNvwHHR8kY&_nc_oc=AdqppDR",
+   "Canon: https://scontent-sjc6-1.xx.fbcdn.net/v/t39.30808-6/488643223_8870778289690875_6837776979564677378_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1080&ctp=s1920x1080&_nc_cat=111&ccb=1-7&_nc_sid=aa7b47&_nc_ohc=_ZWWTqW1xvUQ7kNvwHHR8kY&_nc_oc=AdqppDR",
+   "Canon: https://scontent-sjc6-1.xx.fbcdn.net/v/t39.30808-6/488643223_8870778289690875_6837776979564677378_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1080&ctp=s1920x1080&_nc_cat=111&ccb=1-7&_nc_sid=aa7b47&_nc_ohc=_ZWWTqW1xvUQ7kNvwHHR8kY&_nc_oc=AdqppDR",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "Good! Make sure all the variants have N, E, S",
+   "Good! Make sure all the variants have N, E, S",
+   "Good! Make sure all the variants have N, E, S",
+   "Good! Make sure all the variants have N, E, S",
+   "Good! Make sure all the variants have N, E, S",
+   "Good! Make sure all the variants have N, E, S",
+   "Good! Make sure all the variants have N, E, S",
+   "Good! Make sure all the variants have N, E, S",
+   "Good! Make sure all the variants have N, E, S",
+   "Good! Make sure all the variants have N, E, S"
+  ],
+  "canon": "canon not yet checked",
+  "description": "A small amphibian with frills along its back and tail and a more aggressive disposition than other gorgs. Transported as eggs or live food, it has established populations on several worlds."
+ },
+ {
+  "row": "RSW_Gorg",
+  "label": "Gorg",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Gorg.png",
+  "prefill": "widen_redraw",
+  "context": "GorgV_N: N:S width 1.35; offered south x1.20 | GorgV_I: N:S width 0.63; needs a redraw of the north (enlarging x1.34 > 1.25 loses detail; height/model after widening 1.39 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "This is absolutely not a Gorg. Look it up. Not frog like. ",
+   "Canon: https://scontent-sjc6-1.xx.fbcdn.net/v/t39.30808-6/488643223_8870778289690875_6837776979564677378_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1080&ctp=s1920x1080&_nc_cat=111&ccb=1-7&_nc_sid=aa7b47&_nc_ohc=_ZWWTqW1xvUQ7kNvwHHR8kY&_nc_oc=AdqppDR",
+   "Canon: https://scontent-sjc6-1.xx.fbcdn.net/v/t39.30808-6/488643223_8870778289690875_6837776979564677378_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1080&ctp=s1920x1080&_nc_cat=111&ccb=1-7&_nc_sid=aa7b47&_nc_ohc=_ZWWTqW1xvUQ7kNvwHHR8kY&_nc_oc=AdqppDR",
+   "Canon: https://scontent-sjc6-1.xx.fbcdn.net/v/t39.30808-6/488643223_8870778289690875_6837776979564677378_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1080&ctp=s1920x1080&_nc_cat=111&ccb=1-7&_nc_sid=aa7b47&_nc_ohc=_ZWWTqW1xvUQ7kNvwHHR8kY&_nc_oc=AdqppDR",
+   "Canon: https://scontent-sjc6-1.xx.fbcdn.net/v/t39.30808-6/488643223_8870778289690875_6837776979564677378_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1080&ctp=s1920x1080&_nc_cat=111&ccb=1-7&_nc_sid=aa7b47&_nc_ohc=_ZWWTqW1xvUQ7kNvwHHR8kY&_nc_oc=AdqppDR",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "Good! Make sure all variants have N, E, S",
+   "Good! Make sure all variants have N, E, S",
+   "Good! Make sure all variants have N, E, S",
+   "Good! Make sure all variants have N, E, S",
+   "Good! Make sure all variants have N, E, S",
+   "Good! Make sure all variants have N, E, S",
+   "Good! Make sure all variants have N, E, S",
+   "Good! Make sure all variants have N, E, S",
+   "Good! Make sure all variants have N, E, S",
+   "Good! Make sure all variants have N, E, S",
+   "",
+   "",
+   "",
+   "",
+   "But Gorg's should only be 0.5 cell",
+   "But Gorg's should only be 0.5 cell",
+   "But Gorg's should only be 0.5 cell",
+   "But Gorg's should only be 0.5 cell",
+   "But Gorg's should only be 0.5 cell",
+   "But Gorg's should only be 0.5 cell",
+   "But Gorg's should only be 0.5 cell",
+   "But Gorg's should only be 0.5 cell"
+  ],
+  "canon": "",
+  "description": "Gorgs are small amphibians, known as chubas in Huttese and used as food by many species. The name covers several species with different body shapes and colours."
+ },
+ {
+  "row": "RM_Grusk",
+  "label": "Grusk",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Grusk.png",
+  "prefill": "widen",
+  "context": "RM_Grusk: N:S width 0.72; offered north x1.18",
+  "rulings": [
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A wedge of blue-black shell cemented to the side of a pillar by a mineral foot it grows and cannot ungrow, filtering the water that runs past the column. Where there is one there are usually a dozen along the same face, all pointing the same way into the current, none of them within reach of another"
+ },
+ {
+  "row": "RSW_Gutkurr",
+  "label": "Gutkurr",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Gutkurr.png",
+  "prefill": "redraw",
+  "context": "Gutkurr: N:S width 0.67; needs a redraw of the north (enlarging x1.27 > 1.25 loses detail; height/model after widening 1.45 outside vanilla 0.74-1.36 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "Assess canon. Powerful hind legs. Insectoid. Smaller grabbing arms. Bipedal. Top-side shell.",
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "A large insectile predator from Ryloth, with powerful hind legs, short hooked forearms and a spiked, blaster-resistant shell. Gutkurrs hunt in packs and can surround careless prey."
+ },
+ {
+  "row": "RSW_Hrumph",
+  "label": "Hrumph",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Hrumph.png",
+  "prefill": "redraw",
+  "context": "Hrumph: N:S width 0.48; needs a redraw of the north (enlarging x1.76 > 1.25 loses detail; height/model after widening 1.76 outside vanilla 0.64-1.23 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "Follow canon closely. Four distinctive horns in unusual pattern. Unusual coloration. Chest is much thicker than hind quarters.",
+   "Follow canon closely. Four distinctive horns in unusual pattern. Unusual coloration. Chest is much thicker than hind quarters.",
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "A broad-backed herbivore from Naboo, with a heavy chest, lightly tanned hide dotted with purple and four long horns sheltering sensitive ears. Its loud, deep, guttural call gave it its name."
+ },
+ {
+  "row": "RM_IllothLarvae",
+  "label": "Illoth larva",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_IllothLarvae.png",
+  "prefill": "widen",
+  "context": "Smogapillar: N:S width 0.71; offered north x1.19",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "The larval form of the illoth. To deter predators it wears the toxic colours of the fungus it hosts."
+ },
+ {
+  "row": "RSW_IridonianReek",
+  "label": "Iridonian reek",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_IridonianReek.png",
+  "prefill": "redraw",
+  "context": "Reek_j: N:S width 0.71; needs a redraw of the north (height/model after widening 1.26 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "",
+   "Three VERY large facial horns: one up-thrusting over face, two forward-facing on either side of face. Follow canon images closely. Warty red hide on neck and above torso, grey elsewhere . Extremely thick hide. Angry expression.",
+   "Three VERY large facial horns: one up-thrusting over face, two forward-facing on either side of face. Follow canon images closely. Warty red hide on neck and above torso, grey elsewhere . Extremely thick hide. Angry expression.",
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "A massive, territorial herbivore with thick, knobbly brown hide, a tall central horn and two forward-curving cheek horns. The red head and shoulders mark the meat-fed form associated with arena stock, whose handlers deliberately encouraged aggression."
+ },
+ {
+  "row": "RSW_Klorslug",
+  "label": "K'lor'slug",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Klorslug.png",
+  "prefill": "widen",
+  "context": "Klorslug: N:S width 0.78; offered north x1.09",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: replace applied to every row.",
+   "Follow the canon art precisely, the red and white one",
+   "Follow the canon art precisely, the red and white one",
+   "Follow the canon art precisely, the red and white one",
+   "Follow the canon art precisely, the red and white one",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "K'lor'slugs were poisonous vermiforms native to the swamps of planet Noe'ha'on, but could be found in sizable populations on other worlds (including Korriban and Taris). They were known to invade the darkest spots on unsanitary space vehicles and breed (aiding in their spread to new planets). Becaus"
+ },
+ {
+  "row": "RM_Kroffa",
+  "label": "Kroffa",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Kroffa.png",
+  "prefill": "widen",
+  "context": "RM_Kroffa: N:S width 0.77; offered north x1.10",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A squat, heavy grazer armoured in overlapping plates of hide, each one thick enough to turn a knife. Its blunt face ends in a pair of hooked mouthparts that strip the tough, bitter scrub of the Wastes, and two thick horns curl back over its neck. Kroffa can eat what poisons other grazers and stand w"
+ },
+ {
+  "row": "RSW_LothWolf",
+  "label": "Loth-wolf",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_LothWolf.png",
+  "prefill": "redraw",
+  "context": "LothWolf_f: N:S width 0.71; needs a redraw of the north (height/model after widening 1.24 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error); rescaled silhouette would leave the canv) | LothWolf_m: N:S width 0.78; needs a redraw of the north (rescaled silhouette would leave the canvas)",
+  "rulings": [
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "Loth-wolves were a predatory canidae species from the planet Lothal with a strong historical connection to the \"light side of the force\". Due to their intelligence and ability to co-ordinate as a pack there is specualtion as to how \"sentient\" these creatures truly are. They were believed extinct by "
+ },
+ {
+  "row": "RSW_MegaphoridLarva",
+  "label": "Megaphorid maggot",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_MegaphoridLarva.png",
+  "prefill": "redraw",
+  "context": "MegaphoridLarva: N:S width 0.68; needs a redraw of the north (blind judge refused the widened candidate: RSW_MegaphoridLarva RSW_MegaphoridLarva__MegaphoridLarva: REFUSED: C2 \"If one facing looks huge or small, that is RED)",
+  "rulings": [
+   ""
+  ],
+  "canon": "invented creature \u2014 searched Wookieepedia + SWTOR wiki, no canon source exists; judge on its own",
+  "description": "The larval form of the megaphorid fly. It is extremely ravenous and not very dangerous on its own, but they are rarely if ever found as such. They are most often found having burst out of an infected animal."
+ },
+ {
+  "row": "RSW_Mudhorn",
+  "label": "Mudhorn",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Mudhorn.png",
+  "prefill": "redraw",
+  "context": "Mudhorn: N:S width 0.78; needs a redraw of the north (height/model after widening 1.21 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "This is very good except that it needs to have shaggy hide.",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "A large, low-slung quadruped from Arvala-7, covered in matted brown fur and armed with a single pale horn. It lays one large, woolly-shelled egg per clutch, prized as a delicacy by Jawas."
+ },
+ {
+  "row": "RM_Murrol",
+  "label": "Murrol",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Murrol.png",
+  "prefill": "redraw",
+  "context": "RM_Murrol: N:S width 0.55; needs a redraw of the north (enlarging x1.55 > 1.25 loses detail; height/model after widening 2.02 outside vanilla 0.53-1.40 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A thick, blunt, near-blind eel that rides the invisible current along the channel banks, mouth open, fat on the nutrient-fed silt, so slow that bank-harvesters pick them up by hand. Nothing about it is difficult."
+ },
+ {
+  "row": "RM_Noolim",
+  "label": "Noolim",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Noolim.png",
+  "prefill": "redraw",
+  "context": "RM_Noolim: N:S width 0.65; needs a redraw of the north (enlarging x1.32 > 1.25 loses detail; height/model after widening 1.42 outside vanilla 0.53-1.40 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A darting cloud of dull silver slivers, the dark shoal of the Twilight floor: it works the green murk between the light columns, where the waveglass lets nothing through, and leaves the lit columns to the niim. Seen as a shoal, never as an individual."
+ },
+ {
+  "row": "RSW_OpeeSeaKiller",
+  "label": "Opee sea killer",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_OpeeSeaKiller.png",
+  "prefill": "redraw",
+  "context": "OpeeSeaKiller: N:S width 0.61; needs a redraw of the north (enlarging x1.39 > 1.25 loses detail; height/model after widening 1.67 outside vanilla 0.74-1.36 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "It should be 10 cells wide. SEE CANON. Follow closely.",
+   ""
+  ],
+  "canon": "",
+  "description": "A brown-armored ambusher of the Naboo core-seas, part crab, part angler. It buries itself in the silt with only its lure stalks showing, then takes prey on an adhesive tongue faster than a diver can turn. Twenty metres of patience; it has never needed to chase anything."
+ },
+ {
+  "row": "RSW_Raxshir",
+  "label": "Raxshir",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Raxshir.png",
+  "prefill": "redraw",
+  "context": "Raxshir: N:S width 0.66; needs a redraw of the north (enlarging x1.28 > 1.25 loses detail; height/model after widening 1.28 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [],
+  "canon": "",
+  "description": "Raxshir (also referred to as 'sabertooths') were a large predatory felines with bony cranial crests that were native to the pine forests of the planet Shili. It's striped fur help camouflage it when stalking prey and it was a natural predator to the agile kybuck. Their significance within Togrutan c"
+ },
+ {
+  "row": "RM_Sallik",
+  "label": "Sallik",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Sallik.png",
+  "prefill": "widen",
+  "context": "RM_Sallik: N:S width 0.77; offered north x1.11",
+  "rulings": [
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A thumb-sized crab-thing wearing the salt it could not keep out of itself, layer on layer, until it is a walking lump of the sea's own mineral with legs underneath. Disturb the water and every sallik in reach folds its legs in and becomes a pebble, and stays a pebble for as long as it takes. No two "
+ },
+ {
+  "row": "RSW_Shiro",
+  "label": "Shiro",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Shiro.png",
+  "prefill": "widen",
+  "context": "ShiroB: N:S width 0.73; offered north x1.17",
+  "rulings": [
+   "There is donor art for this too. There is also Shiro-Trap that looks like (#3, symbiotic pairing) that could be its own creature (and was in the donor mod)",
+   "Owner blanket ruling 2026-09-20: replace applied to every row.",
+   ""
+  ],
+  "canon": "",
+  "description": "Shiros were hard-shelled, benign, slow-moving reptiles native to the planet of Naboo. A Shiro's main defense was to retract its head, legs and tail into its spiny shell. The Shiro's low metabolism meant it could be transported over long journeys and understandably the species was spread to many worl"
+ },
+ {
+  "row": "RM_Sillik",
+  "label": "Sillik",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Sillik.png",
+  "prefill": "redraw",
+  "context": "RM_Sillik: N:S width 0.45; needs a redraw of the north (enlarging x1.90 > 1.25 loses detail; height/model after widening 2.12 outside vanilla 0.54-1.42 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A palm-sized silver-grey licker that lives ON the vertical weep-faces themselves, spread flat against the rock, its whisker-comb fanned around the muzzle to comb the thin water film off the stone. Whole faces stipple with them wherever the rock runs wet. It harvests the thinnest water in the biome a"
+ },
+ {
+  "row": "RM_Skiralim",
+  "label": "Ski'ra'lim",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Skiralim.png",
+  "prefill": "redraw",
+  "context": "RM_Skarrok: N:S width 0.59; needs a redraw of the north (enlarging x1.43 > 1.25 loses detail; height/model after widening 1.50 outside vanilla 0.82-1.17 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "write new descriptionm based on image"
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A lean, plated raptor-lizard with a hooked beak, a golden eye and a flaring crest of orange spines. Slate-blue wings with coral-edged vanes fold over its back, and a long banded tail ends in a fan of coloured feathers. It roosts on the shaded face of standing rock, then drops onto whatever surfaces "
+ },
+ {
+  "row": "RSW_Tach",
+  "label": "Tach",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Tach.png",
+  "prefill": "redraw",
+  "context": "Tach: N:S width 0.79; needs a redraw of the north (height/model after widening 1.49 outside vanilla 0.53-1.40 (the narrow view is a different drawing, not a scale error); rescaled silhouette would leave the canv)",
+  "rulings": [
+   ""
+  ],
+  "canon": "",
+  "description": "The tach were a species tree-dwelling primates native to the planet Kashyyyk. A friendly creature, the tach could often be found on the ground searching for overripe fruits. They were exported to various worlds by unscrupulous business enterprises harvest their brain glands for use in the production"
+ },
+ {
+  "row": "RM_Thornbug",
+  "label": "Thornbug",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Thornbug.png",
+  "prefill": "redraw",
+  "context": "RM_Thornbug: N:S width 0.57; needs a redraw of the north (enlarging x1.50 > 1.25 loses detail; height/model after widening 1.51 outside vanilla 0.74-1.36 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "Good concept, but make it three cells wide",
+   "Good concept, but make it three cells wide"
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A great thorn-shaped insect clamped flush to the bark, secreting sweet, nourishing nectar in exchange for safety. The mechanic is the deal: it yields only while it feels safe, and a frightened herd dries up for days. Every raid on the crown costs nectar before it costs blood."
+ },
+ {
+  "row": "RSW_Torton",
+  "label": "Torton",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Torton.png",
+  "prefill": "redraw",
+  "context": "Torton: N:S width 0.71; needs a redraw of the north (rescaled silhouette would leave the canvas)",
+  "rulings": [
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "Tortons were huge predatory estudines that were believed to have originated on Naboo's moon of Rori, but identical such specimens existed on other worlds such as the Tortur from the planet Talus. Their tough shells made them formidable foes in angered, however their bulk made them slow and cumbersom"
+ },
+ {
+  "row": "RM_Ulgga",
+  "label": "Ulgga",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Ulgga.png",
+  "prefill": "redraw",
+  "context": "RM_Ulgga: N:S width 0.54; needs a redraw of the north (enlarging x1.58 > 1.25 loses detail; height/model after widening 1.89 outside vanilla 0.53-1.40 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "Good, but make it twice as big. Move to our custom extreme desert biome. RimMandrake level."
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "An extremely large, genetically engineered worm, armored and tusked but strangely peaceful for its size. Old records suggest it was once the worker caste of an artificial ecosystem, now running wild and self-sustaining out on the open sand."
+ },
+ {
+  "row": "RM_Vaulm",
+  "label": "Vaulm",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Vaulm.png",
+  "prefill": "redraw",
+  "context": "RM_Vaulm: N:S width 0.75; needs a redraw of the north (rescaled silhouette would leave the canvas)",
+  "rulings": [
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A smooth swollen bead of amber on the bark, no limbs visible. Bothered, it floods its own shell and sets \u2014 armour, not flesh \u2014 and must be cracked open before anything more can be done to it. Killing and cracking it open yields a usable lacquer."
+ },
+ {
+  "row": "RM_Vurra",
+  "label": "Vurra",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Vurra.png",
+  "prefill": "redraw",
+  "context": "RM_Vurra: N:S width 0.64; needs a redraw of the north (enlarging x1.33 > 1.25 loses detail; height/model after widening 1.42 outside vanilla 0.53-1.40 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "An armoured alien worm large enough to threaten a lone traveler. It moves slowly, is not especially aggressive, and is often found trailing larger creatures on the hunt."
+ },
+ {
+  "row": "RM_Ysvaltha",
+  "label": "Ysvaltha",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Ysvaltha.png",
+  "prefill": "widen",
+  "context": "RM_Ysvaltha: N:S width 0.79; offered north x1.08",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "Something bred for killing rather than born to it: a long, low, sinuous body in near-black hide, a whip of a tail fringed with crimson barbs, and a narrow, needle-pointed head set with four glowing yellow eyes. Along its shoulders it carries curved, crimson-edged blades folded back like swept wings;"
+ },
+ {
+  "row": "RM_Zhissa",
+  "label": "Zhissa",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Zhissa.png",
+  "prefill": "redraw",
+  "context": "RM_Zhissa: N:S width 0.73; needs a redraw of the north (rescaled silhouette would leave the canvas)",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A pale-eyed grazer of the ice sheets, its body running with static it can discharge in a crackling pale-blue burst when threatened. Six eyes see nothing on the nightside \u2014 the zhissa reads the world entirely by heat instead. Farmed where it can be kept, for the milk it still gives."
+ },
+ {
+  "row": "SWPotF_ysalamir",
+  "label": "Swpotf_ysalamir",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/SWPotF_ysalamir.png",
+  "prefill": "widen",
+  "context": "ysalamiri: N:S width 0.72; offered north x1.18",
+  "rulings": [],
+  "canon": "",
+  "description": ""
+ }
+]

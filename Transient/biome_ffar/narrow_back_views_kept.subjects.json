@@ -1,0 +1,5071 @@
+{
+ "schema": 1,
+ "generated": "2026-12-03T15:27:53-0800",
+ "git_head": null,
+ "biome_order": [
+  "SUBJECTS_narrow_back_views_kept"
+ ],
+ "biomes": {
+  "SUBJECTS_narrow_back_views_kept": {
+   "label": "Kept creatures whose back or front view is drawn narrower",
+   "slug": "narrow_back_views_kept",
+   "subjects": true,
+   "ground_terrain": "Soil",
+   "title": "Kept creatures whose back or front view is drawn narrower \u2014 game art",
+   "lead_html": "<p>Each creature here has one facing drawn narrower than the other: the front (south) and back (north) of one body should be about the same width, so the creature shrinks when it turns. These are pictures you KEPT, so replacing them is your call. Where a uniform enlargement fixes it, the widened view is shown beside the row at true scale (a blind judge checked each one). Where it cannot (the narrow view is a different drawing), the choice is a redraw from canon and your kept pictures, or keeping them as they are. An untouched row means the agent prefill stands.</p>",
+   "rows": [
+    {
+     "key": "RM_AbyssalColo",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "abyssal colo",
+     "defNames": [
+      "RM_AbyssalColo"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_AbyssalColo"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_AbyssalColo found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo_south.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_BedBug",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "bedbug",
+     "defNames": [
+      "RM_BedBug"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_BedBug/RM_BedBug",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_BedBug"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_BedBug found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/Cauldron/Things/Pawn/Animal/RM_BedBug/RM_BedBugV_E_north.png",
+      "Transient/nsw_kept_candidates/src/RimMandrake/Cauldron/Things/Pawn/Animal/RM_BedBug/RM_BedBugV_D_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_Bloodlurk",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "bloodlurk",
+     "defNames": [
+      "RM_Bloodlurk"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Bloodlurk/RM_Bloodlurk",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Bloodlurk"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Bloodlurk found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Burrak",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "burra burra",
+     "defNames": [
+      "RM_Burrak"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Burrak/RM_Burrak",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Burrak"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Burrak found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_CathedralRoach",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "cathedral roach",
+     "defNames": [
+      "RM_CathedralRoach"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_CathedralRoach/RM_CathedralRoach",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_CathedralRoach"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_CathedralRoach found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/RustCathedral/Things/Pawn/Animal/RM_CathedralRoach/RM_CathedralRoach_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_Chellow",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "chellow",
+     "defNames": [
+      "RM_Chellow"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_FeverWoodBirds/RM_Chellow",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Chellow"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Chellow found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Chikka",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "chikka",
+     "defNames": [
+      "RM_Chikka"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Chikka/RM_Chikka",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Chikka"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Chikka found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Chorn",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "chorn",
+     "defNames": [
+      "RM_Chorn"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Sollak/RM_Sollak",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Chorn"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Chorn found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_CoolantEel",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "coolant eel",
+     "defNames": [
+      "RM_CoolantEel"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_CoolantEel/RM_CoolantEel",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_CoolantEel"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_CoolantEel found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_CrimsonOpee",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "crimson opee",
+     "defNames": [
+      "RM_CrimsonOpee"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_CrimsonOpee"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_CrimsonOpee found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Dakkra",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "dakkra",
+     "defNames": [
+      "RM_Dakkra"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Dakkra/RM_Dakkra",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Dakkra"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Dakkra found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Dhokkur",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "dhokkur",
+     "defNames": [
+      "RM_Dhokkur"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Dhokkur/RM_Dhokkur",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Dhokkur"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Dhokkur found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Doss",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "doss",
+     "defNames": [
+      "RM_Doss"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Doss/RM_Doss",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Doss"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Doss found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Drokattak",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "ombrathia",
+     "defNames": [
+      "RM_Drokattak"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RM_Abyss/Things/Pawn/Animal/RM_Drokattak/RM_Drokattak",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Drokattak"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Drokattak found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Durrok",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "durrok",
+     "defNames": [
+      "RM_Durrok"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Durrok/RM_Durrok",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Durrok"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Durrok found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/LeaningScrub/Things/Pawn/Animal/RM_Durrok/RM_DurrokV_B_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_Dwommo",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "dwommo",
+     "defNames": [
+      "RM_Dwommo"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/Dwommo/RM_Dwommo",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Dwommo"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Dwommo found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Essarn",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "essarn",
+     "defNames": [
+      "RM_Essarn"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Essarn/RM_Essarn",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Essarn"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Essarn found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Excretor",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "excretor",
+     "defNames": [
+      "RM_Excretor"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Excretor/RM_Excretor",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Excretor"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Excretor found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Fessk",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "fessk",
+     "defNames": [
+      "RM_Fessk"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Fessk/RM_Fessk",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Fessk"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Fessk found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_FeverSwarm",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "fever swarm",
+     "defNames": [
+      "RM_FeverSwarm"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_FeverSwarm/RM_FeverSwarm",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_FeverSwarm"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_FeverSwarm found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Gawpsack",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "gawpsack",
+     "defNames": [
+      "RM_Gawpsack"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Gawpsack/RM_Gawpsack",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Gawpsack"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Gawpsack found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/Contagion/Things/Pawn/Animal/RM_Gawpsack/RM_Gawpsack_south.png",
+      "Transient/nsw_kept_candidates/src/RimMandrake/Contagion/Things/Pawn/Animal/RM_Gawpsack/RM_Gawpsack_east.png",
+      "Transient/nsw_kept_candidates/src/RimMandrake/Contagion/Things/Pawn/Animal/RM_Gawpsack/RM_Gawpsack_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_Gnashling",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "gnashling",
+     "defNames": [
+      "RM_Gnashling"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Gnashling/RM_Gnashling",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Gnashling"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Gnashling found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_GreentideAnt",
+     "kind": "other",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "RM_GreentideAnt",
+     "defNames": [
+      "RM_GreentideAnt"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_GreentideAnt/RM_GreentideAnt",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_GreentideAnt"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_GreentideAnt found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/Greentide/Things/Pawn/Animal/RM_GreentideAnt/RM_GreentideAnt_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_Grusk",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "grusk",
+     "defNames": [
+      "RM_Grusk"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Grusk/RM_Grusk",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Grusk"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Grusk found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Grusk/RM_Grusk_north.png",
+      "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Grusk/RM_Grusk_east.png",
+      "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Grusk/RM_Grusk_south.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_Gulveth",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "gulveth",
+     "defNames": [
+      "RM_Gulveth"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Gulveth/RM_Gulveth",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Gulveth"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Gulveth found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/TheSump/Things/Pawn/Animal/RM_Gulveth/RM_Gulveth_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_Ikee",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "ikee",
+     "defNames": [
+      "RM_Ikee"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Ikee/RM_Ikee",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Ikee"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Ikee found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/Stillsand/Things/Pawn/Animal/RM_Ikee/RM_Ikee_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_Iliss",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "iliss",
+     "defNames": [
+      "RM_Iliss"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Iliss/RM_Iliss",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Iliss"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Iliss found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_IllothLarvae",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "illoth larva",
+     "defNames": [
+      "RM_IllothLarvae"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RM_TheRot/Fauna/BMT_PollutedLands/Things/Animal/SmogMoth/Smogapillar",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_IllothLarvae"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_IllothLarvae found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/TheRot/RM_TheRot/Fauna/BMT_PollutedLands/Things/Animal/SmogMoth/Smogapillar_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_Immu",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "immu",
+     "defNames": [
+      "RM_Immu"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Immu/RM_Immu",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Immu"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Immu found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Immu/RM_Immu_north.png",
+      "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Immu/RM_Immu_east.png",
+      "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Immu/RM_Immu_south.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_JuggernautBeetle",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "juggernaut beetle",
+     "defNames": [
+      "RM_JuggernautBeetle"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_JuggernautBeetle/RM_JuggernautBeetle",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_JuggernautBeetle"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_JuggernautBeetle found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/Scarlands/Things/Pawn/Animal/RM_JuggernautBeetle/RM_JuggernautBeetle_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_Kasselith",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "kasselith",
+     "defNames": [
+      "RM_Kasselith"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Kasselith/RM_Kasselith",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Kasselith"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Kasselith found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Krissek",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "krissek",
+     "defNames": [
+      "RM_Krissek"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Krissek/RM_Krissek",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Krissek"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Krissek found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/BlueDesert/Things/Pawn/Animal/RM_Krissek/RM_Krissek_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_Kroffa",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "kroffa",
+     "defNames": [
+      "RM_Kroffa"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Kroffa/RM_Kroffa",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Kroffa"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Kroffa found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/Wastes/Things/Pawn/Animal/RM_Kroffa/RM_Kroffa_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_Lirrith",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "lirrith",
+     "defNames": [
+      "RM_Lirrith"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RM_Abyss/Things/Pawn/Animal/RM_Lirrith/RM_Lirrith",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Lirrith"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Lirrith found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Megapleura",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "megapleura",
+     "defNames": [
+      "RM_Megapleura"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Megapleura/Megapleura",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Megapleura"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Megapleura found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/LanternDeeps/RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Megapleura/Megapleura_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_Metallovore",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "metallovore",
+     "defNames": [
+      "RM_Metallovore"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Metallovore/RM_Metallovore",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Metallovore"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Metallovore found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Murrek",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "murrek",
+     "defNames": [
+      "RM_Murrek"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Murrek/RM_Murrek",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Murrek"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Murrek found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Murrelith",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "murrelith",
+     "defNames": [
+      "RM_Murrelith"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_FeverWoodBirds/RM_Murrelith",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Murrelith"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Murrelith found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Murrol",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "murrol",
+     "defNames": [
+      "RM_Murrol"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Murrol/RM_Murrol",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Murrol"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Murrol found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Nevarithia",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "nevarithia",
+     "defNames": [
+      "RM_Nevarithia"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RM_Abyss/Things/Pawn/Animal/RM_Nevarithia/RM_Nevarithia",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Nevarithia"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Nevarithia found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Noolim",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "noolim",
+     "defNames": [
+      "RM_Noolim"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Noolim/RM_Noolim",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Noolim"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Noolim found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Oomal",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "oomal",
+     "defNames": [
+      "RM_Oomal"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Oomal/RM_Oomal",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Oomal"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Oomal found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Radyak",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "ossrith",
+     "defNames": [
+      "RM_Radyak"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Radyak/RM_Radyak",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Radyak"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Radyak found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Ribbonwhip",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "ribbonwhip",
+     "defNames": [
+      "RM_Ribbonwhip"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Ribbonwhip/RM_Ribbonwhip",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Ribbonwhip"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Ribbonwhip found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Sallik",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "sallik",
+     "defNames": [
+      "RM_Sallik"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Sallik/RM_Sallik",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Sallik"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Sallik found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Sallik/RM_Sallik_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_Shirrel",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "shirrel",
+     "defNames": [
+      "RM_Shirrel"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Shirrel/RM_Shirrel",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Shirrel"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Shirrel found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Shivven",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "shivven",
+     "defNames": [
+      "RM_Shivven"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RM_SleepingIce/Fauna/Shivven/RM_Shivven",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Shivven"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Shivven found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Sillik",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "sillik",
+     "defNames": [
+      "RM_Sillik"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Sillik/RM_Sillik",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Sillik"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Sillik found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Skellick",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "skellick",
+     "defNames": [
+      "RM_Skellick"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_FeverWoodBirds/RM_Skellick",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Skellick"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Skellick found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Skiralim",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "ski'ra'lim",
+     "defNames": [
+      "RM_Skiralim"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Skarrok/RM_Skarrok",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Skiralim"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Skiralim found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_SumpMouse",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "sump-mouse",
+     "defNames": [
+      "RM_SumpMouse"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_SumpMouse/RM_SumpMouse",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_SumpMouse"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_SumpMouse found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_TheUnfinished",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "the Unfinished",
+     "defNames": [
+      "RM_TheUnfinished"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_TheUnfinished/RM_TheUnfinished",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_TheUnfinished"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_TheUnfinished found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/Contagion/Things/Pawn/Animal/RM_TheUnfinished/RM_TheUnfinished_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_Thornbug",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "thornbug",
+     "defNames": [
+      "RM_Thornbug"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Thornbug/RM_Thornbug",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Thornbug"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Thornbug found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Thozzik",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "thozzik",
+     "defNames": [
+      "RM_Thozzik"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RM_TheRot/Fauna/Redrawn/Thozzik/Thozzik",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Thozzik"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Thozzik found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Thuum",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "shimmer eel",
+     "defNames": [
+      "RM_Thuum"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Thuum/RM_Thuum",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Thuum"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Thuum found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Thuum/RM_Thuum_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_TruffleMole",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "truffle mole",
+     "defNames": [
+      "RM_TruffleMole"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/BiomesTeam/BMT_Caverns/Things/Animal/TruffleMole/TruffleMole",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_TruffleMole"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_TruffleMole found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Ulgga",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "ulgga",
+     "defNames": [
+      "RM_Ulgga"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Ulgga/RM_Ulgga",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Ulgga"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Ulgga found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Vaulm",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "vaulm",
+     "defNames": [
+      "RM_Vaulm"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Vaulm/RM_Vaulm",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Vaulm"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Vaulm found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Vennick",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "vennick",
+     "defNames": [
+      "RM_Vennick"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Vennick/RM_Vennick",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Vennick"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Vennick found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Vhaulk",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "vhaulk",
+     "defNames": [
+      "RM_Vhaulk"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Vhaulk/RM_Vhaulk",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Vhaulk"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Vhaulk found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Vurra",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "vurra",
+     "defNames": [
+      "RM_Vurra"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Vurra/RM_Vurra",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Vurra"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Vurra found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Wuum",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "wuum",
+     "defNames": [
+      "RM_Wuum"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Wuum/RM_Wuum",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Wuum"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Wuum found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/GelatinousSlime/Things/Pawn/Animal/RM_Wuum/RM_Wuum_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_Ysvaltha",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "ysvaltha",
+     "defNames": [
+      "RM_Ysvaltha"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RM_Abyss/Things/Pawn/Animal/RM_Ysvaltha/RM_Ysvaltha",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Ysvaltha"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Ysvaltha found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimMandrake/Abyss/RM_Abyss/Things/Pawn/Animal/RM_Ysvaltha/RM_Ysvaltha_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_Zhiil",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "zhiil",
+     "defNames": [
+      "RM_Zhiil"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Zhiil/RM_Zhiil",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Zhiil"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Zhiil found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Zhissa",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "zhissa",
+     "defNames": [
+      "RM_Zhissa"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Zhissa/RM_Zhissa",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Zhissa"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Zhissa found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RM_Zrrik",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "zrrik",
+     "defNames": [
+      "RM_Zrrik"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RM_Zrrik/RM_Zrrik",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Zrrik"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Zrrik found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Anooba",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "anooba",
+     "defNames": [
+      "RSW_Anooba"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/anooba",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimStarWars/SWBestiary/Anooba/Anooba_f",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Anooba"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Anooba found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Bantha",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "bantha",
+     "defNames": [
+      "RSW_Bantha"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/bantha",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Bantha/BanthaR",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Bantha"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Bantha found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Bantha/BanthaV_H_north.png",
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Bantha/BanthaR_north.png",
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Bantha/BanthaR_east.png",
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Bantha/BanthaR_south.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RSW_Behemoth",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "behemoth",
+     "defNames": [
+      "RSW_Behemoth"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/behemoth",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Behemoth/JawaBehemoth_m",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Behemoth"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Behemoth found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Behemoth/JawaBehemoth_f_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RSW_Blarth",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "blarth",
+     "defNames": [
+      "RSW_Blarth"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/blarth",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Blarth/Blarth",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Blarth"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Blarth found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Blixus",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "blixus",
+     "defNames": [
+      "RSW_Blixus"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/blixus",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Blixus/Blixus",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Blixus"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Blixus found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_BloodletterPetrel",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "bloodletter petrel",
+     "defNames": [
+      "RSW_BloodletterPetrel"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/BiomesTeam/BMT_PollutedLands/Things/Animal/BloodletterPetrel/BloodletterPetrel",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_BloodletterPetrel"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_BloodletterPetrel found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Borcatu",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "Borcatu",
+     "defNames": [
+      "RSW_Borcatu"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/borcatu",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Borcatu/Borcatu",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Borcatu"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Borcatu found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Bursa",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "bursa",
+     "defNames": [
+      "RSW_Bursa"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/bursa",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Bursa/Bursa",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Bursa"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Bursa found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_CorellianHound",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "corellian hound",
+     "defNames": [
+      "RSW_CorellianHound"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/corellianhound",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/CorellianHound/CorellianHound",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_CorellianHound"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_CorellianHound found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/CorellianHound/CorellianHound_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RSW_Corinathoth",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "corinathoth",
+     "defNames": [
+      "RSW_Corinathoth"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/corinathoth",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Corinathoth/Corinathoth",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Corinathoth"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Corinathoth found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Dactillion",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "dactillion",
+     "defNames": [
+      "RSW_Dactillion"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/dactillion",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Dactillion/Dactillion",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Dactillion"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Dactillion found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Diggerpede",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "gristle",
+     "defNames": [
+      "RSW_Diggerpede"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/BiomesTeam/BMT_Caverns/Things/Animal/Diggerpede/Diggerpede",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Diggerpede"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Diggerpede found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/BiomesTeam/BMT_Caverns/Things/Animal/Diggerpede/Diggerpede_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RSW_FeralNerf",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "feral nerf",
+     "defNames": [
+      "RSW_FeralNerf"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/FeralNerf/FeralNerf",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_FeralNerf"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_FeralNerf found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/FeralNerf/FeralNerf_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RSW_FrilledGorg",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "frilled gorg",
+     "defNames": [
+      "RSW_FrilledGorg"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/FrilledGorg/FrilledGorg",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_FrilledGorg"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_FrilledGorg found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/FrilledGorg/FrilledGorg_j_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RSW_Gorg",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "gorg",
+     "defNames": [
+      "RSW_Gorg"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/gorg",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Gorg/Gorg",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Gorg"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Gorg found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Gorg/GorgV_N_south.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RSW_GraniteSlug",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "granite slug",
+     "defNames": [
+      "RSW_GraniteSlug"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/graniteslug",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/GraniteSlug/GraniteSlug",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_GraniteSlug"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_GraniteSlug found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Gualaar",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "gualaar",
+     "defNames": [
+      "RSW_Gualaar"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/gualaar",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimStarWars/SWBestiary/Gualaar/Gualaar",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Gualaar"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Gualaar found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Gutkurr",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "gutkurr",
+     "defNames": [
+      "RSW_Gutkurr"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/gutkurr",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Gutkurr/Gutkurr",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Gutkurr"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Gutkurr found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_HarvesterBeetle",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "harvester beetle",
+     "defNames": [
+      "RSW_HarvesterBeetle"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/harvesterbeetle",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/HarvesterBeetle/HarvesterBeetle",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_HarvesterBeetle"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_HarvesterBeetle found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/HarvesterBeetle/HarvesterBeetle_j_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RSW_Hawkbat",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "hawk-bat",
+     "defNames": [
+      "RSW_Hawkbat"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/hawkbat",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimStarWars/SWBestiary/Hawkbat/Hawkbat",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Hawkbat"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Hawkbat found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/RimStarWars/SWBestiary/Hawkbat/Hawkbat_north.png",
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/RimStarWars/SWBestiary/Hawkbat/Hawkbat_east.png",
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/RimStarWars/SWBestiary/Hawkbat/Hawkbat_south.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RSW_Hrumph",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "hrumph",
+     "defNames": [
+      "RSW_Hrumph"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/hrumph",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Hrumph/Hrumph",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Hrumph"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Hrumph found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Iriaz",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "iriaz",
+     "defNames": [
+      "RSW_Iriaz"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/iriaz",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Iriaz/Iriaz",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Iriaz"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Iriaz found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_IridonianReek",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "iridonian reek",
+     "defNames": [
+      "RSW_IridonianReek"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/iridonianreek",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/IridonianReek/IridonianReek",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_IridonianReek"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_IridonianReek found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Jamel",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "Jamel",
+     "defNames": [
+      "RSW_Jamel"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/jamel",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Jamel/Jamel",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Jamel"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Jamel found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Klorslug",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "k'lor'slug",
+     "defNames": [
+      "RSW_Klorslug"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/klorslug",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Klorslug/Klorslug",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Klorslug"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Klorslug found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Klorslug/Klorslug_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RSW_LothWolf",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "loth-wolf",
+     "defNames": [
+      "RSW_LothWolf"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/lothwolf",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/LothWolf/LothWolf_m",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_LothWolf"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_LothWolf found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Lothcat",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "loth-cat",
+     "defNames": [
+      "RSW_Lothcat"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/lothcat",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Lothcat/Lothcat_m",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Lothcat"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Lothcat found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Maguana",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "maguana",
+     "defNames": [
+      "RSW_Maguana"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/BiomesTeam/BMT_Caverns/Things/Animal/Maguana/Maguana",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Maguana"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Maguana found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/BiomesTeam/BMT_Caverns/Things/Animal/Maguana/Maguana_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RSW_Mastmot",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "mastmot",
+     "defNames": [
+      "RSW_Mastmot"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/mastmot",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Mastmot/Mastmot_m",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Mastmot"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Mastmot found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Mastmot/Mastmot_m_north.png",
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Mastmot/Mastmot_m_east.png",
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Mastmot/Mastmot_m_south.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RSW_MegaphoridLarva",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "megaphorid maggot",
+     "defNames": [
+      "RSW_MegaphoridLarva"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/BiomesTeam/BMT_PollutedLands/Things/Animal/Megaphorid/MegaphoridLarva",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_MegaphoridLarva"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_MegaphoridLarva found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Mudhorn",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "mudhorn",
+     "defNames": [
+      "RSW_Mudhorn"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/mudhorn",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Mudhorn/Mudhorn",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Mudhorn"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Mudhorn found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Nerf",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "nerf",
+     "defNames": [
+      "RSW_Nerf"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/nerf",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Nerf/Nerf_m",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Nerf"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Nerf found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_OpeeSeaKiller",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "opee sea killer",
+     "defNames": [
+      "RSW_OpeeSeaKiller"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/opeeseakiller",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/SeaBeasts/OpeeSeaKiller/OpeeSeaKiller",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_OpeeSeaKiller"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_OpeeSeaKiller found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Raxshir",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "raxshir",
+     "defNames": [
+      "RSW_Raxshir"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/raxshir",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Raxshir/Raxshir",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Raxshir"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Raxshir found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Runyip",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "runyip",
+     "defNames": [
+      "RSW_Runyip"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/runyip",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Runyip/Runyip",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Runyip"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Runyip found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Runyip/Runyip_j_north.png",
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Runyip/Runyip_j_east.png",
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Runyip/Runyip_j_south.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RSW_SandLeaper",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "qetta",
+     "defNames": [
+      "RSW_SandLeaper"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/BiomesTeam/BMT_Caverns/Things/Animal/SandLeaper/SandLeaper",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_SandLeaper"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_SandLeaper found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Scurrier",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "scurrier",
+     "defNames": [
+      "RSW_Scurrier"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/scurrier",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Scurrier/Scurrier_m",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Scurrier"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Scurrier found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Shiro",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "shiro",
+     "defNames": [
+      "RSW_Shiro"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/shiro",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimStarWars/SWBestiary/Shiro/Shiro",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Shiro"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Shiro found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/RimStarWars/SWBestiary/Shiro/ShiroB_north.png"
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RSW_Sketto",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "sketto",
+     "defNames": [
+      "RSW_Sketto"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/sketto",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Sketto/Sketto",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Sketto"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Sketto found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Tach",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "tach",
+     "defNames": [
+      "RSW_Tach"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/tach",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Tach/Tach",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Tach"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Tach found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_TeeMuss",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "tee muss",
+     "defNames": [
+      "RSW_TeeMuss"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/teemuss",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/TeeMuss/TeeMuss",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_TeeMuss"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_TeeMuss found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Tooke",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "tooke",
+     "defNames": [
+      "RSW_Tooke"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/tooke",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Tooke/Tooke",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Tooke"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Tooke found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Torton",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "torton",
+     "defNames": [
+      "RSW_Torton"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/torton",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Torton/Torton",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Torton"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Torton found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Tukata",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "tuk'ata",
+     "defNames": [
+      "RSW_Tukata"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/tukata",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Tukata/Tukata",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Tukata"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Tukata found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_TunnelSnake",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "yanker",
+     "defNames": [
+      "RSW_TunnelSnake"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Pawn/Animal/RSW_TunnelSnake/RSW_TunnelSnake",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_TunnelSnake"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_TunnelSnake found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Varactyl",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "varactyl",
+     "defNames": [
+      "RSW_Varactyl"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/varactyl",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Varactyl/Varactyl_f",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Varactyl"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Varactyl found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "RSW_Zeer",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "zeer",
+     "defNames": [
+      "RSW_Zeer"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/zeer",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimStarWars/SWBestiary/Zeer/Zeer",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Zeer"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Zeer found"
+     },
+     "reopen": true
+    },
+    {
+     "key": "SWPotF_ysalamir",
+     "kind": "other",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "SWPotF_ysalamir",
+     "defNames": [
+      "SWPotF_ysalamir"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/ysalamir",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "ysalamiri/ysalamiri",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "SWPotF_ysalamir"
+        ]
+       }
+      ],
+      "searched": "live def dump: SWPotF_ysalamir found"
+     },
+     "reference_textures": [
+      "Transient/nsw_kept_candidates/src/RimStarWars/Armoury/ysalamiri/ysalamiri_north.png"
+     ],
+     "reopen": true
+    }
+   ],
+   "question": {
+    "key": "narrow_view",
+    "label": "One facing is drawn narrower than the other (it shrinks when the creature turns)",
+    "explain": "The front (south) and back (north) views of one body should be about as wide. Vanilla's narrowest is 0.80 of the other. These are your KEPT pictures, so nothing changes without your answer.",
+    "options": [
+     [
+      "widen",
+      "Take the widened view shown beside the row (the same picture enlarged about its feet; a blind judge passed it)"
+     ],
+     [
+      "redraw",
+      "Redraw the narrow view at the other's size, from canon and my kept pictures"
+     ],
+     [
+      "widen_redraw",
+      "Take the widened views shown; redraw the others"
+     ],
+     [
+      "keep",
+      "Keep my pictures as they are (stop flagging this creature)"
+     ]
+    ],
+    "rows": {
+     "RSW_MegaphoridLarva": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "MegaphoridLarva: N:S width 0.68; needs a redraw of the north: a blind judge refused the widened copy"
+     },
+     "RM_CathedralRoach": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "RM_CathedralRoach: N:S width 0.69; offered north x1.23"
+     },
+     "RSW_FrilledGorg": {
+      "prefill": "widen_redraw",
+      "why": "some textures take a judged enlargement; the others need a redraw",
+      "context": "FrilledGorg_j: N:S width 0.69; offered north x1.23 | FrilledGorgV_G: N:S width 0.63; needs a redraw of the north: an enlargement this large loses detail; the enlarged view would not fit its canvas"
+     },
+     "RM_BedBug": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "RM_BedBugV_E: N:S width 0.69; offered north x1.23 | RM_BedBugV_D: N:S width 0.79; offered north x1.07"
+     },
+     "RM_GreentideAnt": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "RM_GreentideAnt: N:S width 0.70; offered north x1.21"
+     },
+     "RSW_HarvesterBeetle": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "HarvesterBeetle_j: N:S width 0.71; offered north x1.20"
+     },
+     "RM_IllothLarvae": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "Smogapillar: N:S width 0.71; offered north x1.19"
+     },
+     "RSW_Maguana": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "Maguana: N:S width 0.71; offered north x1.19"
+     },
+     "SWPotF_ysalamir": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "ysalamiri: N:S width 0.72; offered north x1.18"
+     },
+     "RM_Grusk": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "RM_Grusk: N:S width 0.72; offered north x1.18; its east and south views shown beside it are the same pictures, not enlarged, moved onto the widened view's ground line"
+     },
+     "RSW_Shiro": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "ShiroB: N:S width 0.73; offered north x1.17"
+     },
+     "RM_Krissek": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "RM_Krissek: N:S width 0.73; offered north x1.16"
+     },
+     "RM_Ikee": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "RM_Ikee: N:S width 0.74; offered north x1.15"
+     },
+     "RM_Megapleura": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "Megapleura: N:S width 0.75; offered north x1.14"
+     },
+     "RSW_CorellianHound": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "CorellianHound: N:S width 0.75; offered north x1.14"
+     },
+     "RSW_Runyip": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "Runyip_j: N:S width 0.75; offered north x1.13; its east and south views shown beside it are the same pictures, not enlarged, moved onto the widened view's ground line"
+     },
+     "RM_Durrok": {
+      "prefill": "widen_redraw",
+      "why": "some textures take a judged enlargement; the others need a redraw",
+      "context": "RM_DurrokV_B: N:S width 0.75; offered north x1.13 | RM_Durrok: N:S width 0.67; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RSW_FeralNerf": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "FeralNerf: N:S width 0.75; offered north x1.13"
+     },
+     "RSW_Hawkbat": {
+      "prefill": "widen_redraw",
+      "why": "some textures take a judged enlargement; the others need a redraw",
+      "context": "Hawkbat: N:S width 0.76; offered north x1.12 | Hawkbat_j: N:S width 0.55; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail; the east and south views shown beside the widened one are the same pictures, not enlarged, moved onto its ground line"
+     },
+     "RSW_Bantha": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "BanthaV_H: N:S width 0.76; offered north x1.12 | BanthaR: N:S width 0.77; offered north x1.10; its east and south views shown beside it are the same pictures, not enlarged, moved onto the widened view's ground line"
+     },
+     "RM_Thuum": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "RM_Thuum: N:S width 0.76; offered north x1.12"
+     },
+     "RM_AbyssalColo": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "AbyssalColo: N:S width 1.36; offered south x1.22"
+     },
+     "RM_JuggernautBeetle": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "RM_JuggernautBeetle: N:S width 0.76; offered north x1.11"
+     },
+     "RM_Sallik": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "RM_Sallik: N:S width 0.77; offered north x1.11"
+     },
+     "RSW_Gorg": {
+      "prefill": "widen_redraw",
+      "why": "some textures take a judged enlargement; the others need a redraw",
+      "context": "GorgV_N: N:S width 1.35; offered south x1.20 | GorgV_I: N:S width 0.63; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Kroffa": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "RM_Kroffa: N:S width 0.77; offered north x1.10"
+     },
+     "RM_Gulveth": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "RM_Gulveth: N:S width 0.78; offered north x1.10"
+     },
+     "RM_Wuum": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "RM_Wuum: N:S width 0.78; offered north x1.09"
+     },
+     "RSW_Diggerpede": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "Diggerpede: N:S width 0.78; offered north x1.09"
+     },
+     "RM_Gawpsack": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "RM_Gawpsack: N:S width 1.32; offered south x1.18; its east and north views shown beside it are the same pictures, not enlarged, moved onto the widened view's ground line"
+     },
+     "RSW_Klorslug": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "Klorslug: N:S width 0.78; offered north x1.09"
+     },
+     "RM_Immu": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "RM_Immu: N:S width 0.78; offered north x1.08; its east and south views shown beside it are the same pictures, not enlarged, moved onto the widened view's ground line"
+     },
+     "RM_Ysvaltha": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "RM_Ysvaltha: N:S width 0.79; offered north x1.08"
+     },
+     "RM_TheUnfinished": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "RM_TheUnfinished: N:S width 0.79; offered north x1.08"
+     },
+     "RSW_Mastmot": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "Mastmot_m: N:S width 0.79; offered north x1.08; its east and south views shown beside it are the same pictures, not enlarged, moved onto the widened view's ground line"
+     },
+     "RSW_Behemoth": {
+      "prefill": "widen",
+      "why": "a uniform enlargement fixes it and a blind judge passed the result",
+      "context": "JawaBehemoth_f: N:S width 0.79; offered north x1.07"
+     },
+     "RSW_Scurrier": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Scurrier_m: N:S width 0.27; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Iliss": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Iliss: N:S width 3.46; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RSW_Blixus": {
+      "prefill": "keep",
+      "why": "you ruled 'No new art!' on this creature",
+      "context": "Blixus: N:S width 0.41; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Sillik": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Sillik: N:S width 0.45; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RSW_Blarth": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "BlarthV_C: N:S width 0.45; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail | Blarth: N:S width 0.59; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Shirrel": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Shirrel: N:S width 0.46; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RSW_Hrumph": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Hrumph: N:S width 0.48; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail; your answer also covers its HrumphVariant north, which is narrow the same way (not drawn on this sheet)"
+     },
+     "RM_Fessk": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Fessk: N:S width 0.49; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RSW_Iriaz": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Iriaz: N:S width 0.49; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Kasselith": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Kasselith: N:S width 0.51; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RSW_Tooke": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Tooke: N:S width 0.52; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Doss": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Doss: N:S width 0.52; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail; your answer also covers its RM_DossVariant north, which is narrow the same way (not drawn on this sheet)"
+     },
+     "RSW_Lothcat": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Lothcat_m: N:S width 1.94; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail | Lothcat_f: N:S width 0.77; needs a redraw of the north: the enlarged view would not fit its canvas"
+     },
+     "RM_Ulgga": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Ulgga: N:S width 0.54; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Murrol": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Murrol: N:S width 0.55; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Oomal": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Oomal: N:S width 0.56; needs a redraw of the north: an enlargement this large loses detail"
+     },
+     "RM_CrimsonOpee": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "CrimsonOpee: N:S width 0.56; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RSW_TunnelSnake": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RSW_TunnelSnake: N:S width 0.56; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Thornbug": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Thornbug: N:S width 0.57; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Skellick": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Skellick: N:S width 0.57; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RSW_Nerf": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Nerf_f: N:S width 0.58; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Chellow": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Chellow: N:S width 0.58; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RSW_Borcatu": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Borcatu: N:S width 1.76; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Skiralim": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Skarrok: N:S width 0.59; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Metallovore": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Metallovore: N:S width 0.60; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RSW_Gualaar": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Gualaar: N:S width 0.60; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RSW_OpeeSeaKiller": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "OpeeSeaKiller: N:S width 0.61; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Zrrik": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Zrrik: N:S width 0.62; needs a redraw of the north: an enlargement this large loses detail"
+     },
+     "RSW_TeeMuss": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "TeeMuss: N:S width 0.62; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Thozzik": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Thozzik: N:S width 0.63; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_CoolantEel": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_CoolantEel: N:S width 0.64; needs a redraw of the north: an enlargement this large loses detail"
+     },
+     "RM_Dakkra": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Dakkra: N:S width 0.64; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Ribbonwhip": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Ribbonwhip: N:S width 1.62; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Vurra": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Vurra: N:S width 0.64; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Gnashling": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Gnashling: N:S width 0.65; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Noolim": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Noolim: N:S width 0.65; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Essarn": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Essarn: N:S width 0.66; needs a redraw of the north: an enlargement this large loses detail"
+     },
+     "RM_FeverSwarm": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_FeverSwarm: N:S width 0.66; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RSW_Raxshir": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Raxshir: N:S width 0.66; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RSW_Gutkurr": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Gutkurr: N:S width 0.67; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail; your answer also covers its GutkurrVariant north, which is narrow the same way (not drawn on this sheet)"
+     },
+     "RSW_SandLeaper": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "SandLeaper: N:S width 1.52; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RM_Shivven": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Shivven: N:S width 0.68; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+     },
+     "RM_Burrak": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Burrak: N:S width 0.69; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+     },
+     "RM_Vhaulk": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Vhaulk: N:S width 0.69; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas"
+     },
+     "RSW_BloodletterPetrel": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "BloodletterPetrel: N:S width 0.69; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+     },
+     "RM_Dwommo": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Dwommo: N:S width 0.69; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas"
+     },
+     "RM_Radyak": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Radyak: N:S width 0.69; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas"
+     },
+     "RSW_Varactyl": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "VaractylV_F: N:S width 0.70; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+     },
+     "RSW_Torton": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Torton: N:S width 0.71; needs a redraw of the north: the enlarged view would not fit its canvas"
+     },
+     "RM_Vennick": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Vennick: N:S width 1.46; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RSW_Corinathoth": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Corinathoth: N:S width 0.71; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+     },
+     "RSW_Dactillion": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Dactillion: N:S width 1.46; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RSW_LothWolf": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "LothWolf_f: N:S width 0.71; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas | LothWolf_m: N:S width 0.78; needs a redraw of the north: the enlarged view would not fit its canvas"
+     },
+     "RSW_IridonianReek": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Reek_j: N:S width 0.71; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+     },
+     "RM_SumpMouse": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_SumpMouse: N:S width 1.44; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RSW_GraniteSlug": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "GraniteSlug: N:S width 0.72; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+     },
+     "RM_Dhokkur": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Dhokkur: N:S width 0.72; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas"
+     },
+     "RSW_Anooba": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Anooba_f: N:S width 0.72; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+     },
+     "RM_Zhissa": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Zhissa: N:S width 0.73; needs a redraw of the north: the enlarged view would not fit its canvas"
+     },
+     "RSW_Zeer": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Zeer: N:S width 0.73; needs a redraw of the north: the enlarged view would not fit its canvas"
+     },
+     "RSW_Sketto": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Sketto: N:S width 1.42; needs a redraw of the south: an enlargement this large loses detail; the enlarged view would not fit its canvas"
+     },
+     "RM_Chorn": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Sollak: N:S width 0.74; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas"
+     },
+     "RM_TruffleMole": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "TruffleMole: N:S width 1.40; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+     },
+     "RSW_Jamel": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Jamel: N:S width 0.74; needs a redraw of the north: the narrow view is a different drawing, not a scale error; your answer also covers its JamelVariant north, which is narrow the same way (not drawn on this sheet)"
+     },
+     "RM_Vaulm": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Vaulm: N:S width 0.75; needs a redraw of the north: the enlarged view would not fit its canvas"
+     },
+     "RM_Nevarithia": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Nevarithia: N:S width 0.75; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+     },
+     "RM_Bloodlurk": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_BloodlurkV_B: N:S width 0.75; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+     },
+     "RSW_Tukata": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "TukataB: N:S width 0.76; needs a redraw of the north: the enlarged view would not fit its canvas"
+     },
+     "RM_Lirrith": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Lirrith: N:S width 0.77; needs a redraw of the north: width/E after rescale 0.25 outside vanilla 0.28-1.08"
+     },
+     "RM_Drokattak": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Drokattak: N:S width 0.77; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas"
+     },
+     "RM_Murrelith": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_MurrelithV_H: N:S width 0.78; needs a redraw of the north: the enlarged view would not fit its canvas | RM_MurrelithV_G: N:S width 0.80; needs a redraw of the north: the enlarged view would not fit its canvas"
+     },
+     "RSW_Mudhorn": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Mudhorn: N:S width 0.78; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+     },
+     "RM_Excretor": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Excretor: N:S width 0.78; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas"
+     },
+     "RM_Chikka": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Chikka: N:S width 0.78; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+     },
+     "RSW_Bursa": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Bursa: N:S width 0.79; needs a redraw of the north: the enlarged view would not fit its canvas"
+     },
+     "RM_Murrek": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Murrek: N:S width 0.79; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+     },
+     "RSW_Tach": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "Tach: N:S width 0.79; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas"
+     },
+     "RM_Zhiil": {
+      "prefill": "redraw",
+      "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+      "context": "RM_Zhiil: N:S width 0.70; needs a redraw of the north: a blind judge refused the widened copy"
+     }
+    }
+   },
+   "hide_sets": [
+    "_Meat_"
+   ]
+  }
+ }
+}

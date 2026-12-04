@@ -1,0 +1,161 @@
+{
+ "looked_by": "judge:claude-opus",
+ "rows": {
+  "RM_AbyssalColo": {
+   "verdict": "OK",
+   "note": "Live set A renders; offered south x1.22 is the same blue-spotted colo, grounded, unclipped."
+  },
+  "RM_BedBug": {
+   "verdict": "OK",
+   "note": "Both offered north panels (V_E, V_D) match their live sets, unclipped. Minor: set K (bedbug_egg) shows four empty cells."
+  },
+  "RSW_Blixus": {
+   "verdict": "FLAG",
+   "note": "Live N is an old blue squid drawing, so redraw makes sense, but the owner's rulings say 'No new art!' (x4) and the prefill redraw goes against that."
+  },
+  "RSW_Borcatu": {
+   "verdict": "FLAG",
+   "note": "N:S 1.76 seems to come from the tail sticking out sideways in the live N view. The S and N bodies look about the same width, so the 'south narrower' premise is doubtful."
+  },
+  "RM_CathedralRoach": {
+   "verdict": "OK",
+   "note": "Offered north x1.23 is the same mech roach, tiny beside the human (fits the 'smaller than a rat' ruling), unclipped."
+  },
+  "RM_Chorn": {
+   "verdict": "OK",
+   "note": "Live RM_Sollak N is visibly narrower than S. Redraw is sensible and the 5-cell-wide ruling does not settle it."
+  },
+  "RSW_Corinathoth": {
+   "verdict": "OK",
+   "note": "Live N is the narrow back of the same spiny orange beast. The redraw question stands."
+  },
+  "RM_Dakkra": {
+   "verdict": "OK",
+   "note": "Live N (fin back) is narrower than S. Redraw with no offer is correct."
+  },
+  "RM_Durrok": {
+   "verdict": "OK",
+   "note": "Offered V_B north x1.13 is the same mossy shaggy dome, grounded, unclipped. RM_Durrok needs a redraw."
+  },
+  "RM_Excretor": {
+   "verdict": "FLAG",
+   "note": "The row also shows FeralNerf (bison) sets E-H, whose N is also narrow, but the context covers only RM_Excretor. Unclear whether the answer applies to FeralNerf too."
+  },
+  "RM_FeverSwarm": {
+   "verdict": "OK",
+   "note": "Live N is a narrow cone against a wide S diamond. Redraw is sensible."
+  },
+  "RM_Gnashling": {
+   "verdict": "OK",
+   "note": "Live N back is narrower than the toothy S. Redraw, no offer."
+  },
+  "RSW_Diggerpede": {
+   "verdict": "OK",
+   "note": "Offered north x1.09 is the same tan segmented burrower, unclipped and grounded."
+  },
+  "RM_Gulveth": {
+   "verdict": "OK",
+   "note": "Offered north x1.10 is the same black hippo-like beast, grounded, unclipped."
+  },
+  "RSW_Hawkbat": {
+   "verdict": "FLAG",
+   "note": "The context offers only north x1.12, yet the row shows three 'OFFERED WIDENED' panels (north, east, south). Unclear which views are actually offered. All three show the same purple/tan hawkbat. Hawkbat_j needs a redraw."
+  },
+  "RM_Iliss": {
+   "verdict": "FLAG",
+   "note": "Live S is a thin top-down serpent that matches E. The odd view is the bulky armoured N blob (older renders had a thin N). A 'redraw of the south' seems to target the wrong facing. Set D is empty."
+  },
+  "RSW_Iriaz": {
+   "verdict": "OK",
+   "note": "Live N back of the green dappled horned grazer is narrow. Redraw, no offer."
+  },
+  "RM_JuggernautBeetle": {
+   "verdict": "OK",
+   "note": "Offered north x1.11 is the same armoured beetle with blue joints, grounded, unclipped."
+  },
+  "RM_Krissek": {
+   "verdict": "OK",
+   "note": "Offered north x1.16 is the same blue-flame Krissek as live A, grounded, unclipped."
+  },
+  "RSW_Lothcat": {
+   "verdict": "OK",
+   "note": "Lothcat_m S is narrow against a splayed N; Lothcat_f N is narrow. Redraw for both. The open 'other facings' ruling does not settle this."
+  },
+  "RSW_Mastmot": {
+   "verdict": "FLAG",
+   "note": "The context offers only north x1.08, yet the row shows north, east and south panels all labelled 'OFFERED WIDENED'. Unclear what is offered. All three are the same white mastmot, unclipped."
+  },
+  "RM_Metallovore": {
+   "verdict": "OK",
+   "note": "Live N back is narrower than the wide tentacle-mouthed S. Redraw, no offer."
+  },
+  "RM_Murrelith": {
+   "verdict": "OK",
+   "note": "V_G and V_H N views are slimmer than S, so redraw. History set E is grey placeholder squares (history only)."
+  },
+  "RM_Nevarithia": {
+   "verdict": "OK",
+   "note": "Live N of the black, yellow-veined spiked beast is narrower than S. Redraw."
+  },
+  "RM_Oomal": {
+   "verdict": "OK",
+   "note": "Live S and N are both tiny next to the long E worm, and N is the smaller. Redraw is the right kind of answer. History set E is empty."
+  },
+  "RSW_SandLeaper": {
+   "verdict": "OK",
+   "note": "Live S (tail up) is narrower than N. Redraw of the south. The open rename/new-look ruling does not settle it."
+  },
+  "RSW_Runyip": {
+   "verdict": "FLAG",
+   "note": "The context offers only Runyip_j north x1.13, yet three panels (north, east, south) are labelled 'OFFERED WIDENED'. Unclear what is offered. The panels match live H (Runyip_j). History B's E cell is a gear bag, not the creature."
+  },
+  "RM_Thuum": {
+   "verdict": "OK",
+   "note": "Offered north x1.12 is the same armoured rainbow eel seen head-on, tiny beside the human as live, grounded, unclipped."
+  },
+  "RM_Shivven": {
+   "verdict": "OK",
+   "note": "Live N back of the pink tusked burrower is narrower than S. Redraw."
+  },
+  "RSW_Sketto": {
+   "verdict": "OK",
+   "note": "Live Sketto S wingspan is narrower than N. Redraw of the south fits the open 'regenerate N and S' rulings. The many history sets render."
+  },
+  "RM_Sytheclaw": {
+   "verdict": "FLAG",
+   "note": "The context measures Dessicated_Sytheclaw but the row shows only Sytheclaw sets (live A in Pyrelands). The owner ruled 'not in this biome' (x6), so a north redraw of this biome's copy may be moot."
+  },
+  "RM_TheUnfinished": {
+   "verdict": "OK",
+   "note": "Offered north x1.08 is the same red-flesh skeletal creature, grounded, unclipped."
+  },
+  "RSW_Tooke": {
+   "verdict": "OK",
+   "note": "Live N back of the big-eared hopper is much narrower than S. Redraw."
+  },
+  "RSW_Tukata": {
+   "verdict": "OK",
+   "note": "Live TukataB N (tail curl, narrow body) is narrower than S. Redraw. Other Tukata variants render."
+  },
+  "RM_Vhaulk": {
+   "verdict": "OK",
+   "note": "Live N of the frost-segmented beast is narrower than S. Redraw. Note: the owner chose these S and N himself ('Use S & N in option A'), so keep is plausible."
+  },
+  "RSW_Varactyl": {
+   "verdict": "OK",
+   "note": "Live VaractylV_F (red crest) N is narrower than S. Redraw. Several Varactyl variants render. History P shows an odd tiny tan render (history only)."
+  },
+  "RSW_TunnelSnake": {
+   "verdict": "OK",
+   "note": "Live RSW_TunnelSnake N is a small head-on bump against a wide S coil. Redraw is sensible."
+  },
+  "RM_Zhiil": {
+   "verdict": "OK",
+   "note": "Live N of the yellow/black segmented grub is narrower than S. Redraw after a refused widen. Sets B and C are empty."
+  },
+  "RM_GreentideAnt": {
+   "verdict": "OK",
+   "note": "Offered north x1.21 is the same bronze ant, grounded, unclipped. Sets B and C are empty. The label 'Rm_greentideant' looks raw."
+  }
+ }
+}

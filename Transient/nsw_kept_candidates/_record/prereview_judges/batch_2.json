@@ -1,0 +1,541 @@
+[
+ {
+  "row": "RSW_Bantha",
+  "label": "Bantha",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Bantha.png",
+  "prefill": "widen",
+  "context": "BanthaV_H: N:S width 0.76; offered north x1.12 | BanthaR: N:S width 0.77; offered north x1.10",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "",
+   "Look at the canon library and regen to modern standards. Criteria: it MUST have that very wide-slit mouth as shown in the canon imagery.",
+   "Female short-horn version of above",
+   "Focus on the canon imagery, the very wide slit mouth, the extremely long shaggy hair, that reaches to the ground, and the enormous curled horns. Variants of various colors are welcome.",
+   "Focus on the canon imagery, the very wide slit mouth, the extremely long shaggy hair, that reaches to the ground, and the enormous curled horns. Variants of various colors are welcome.",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "Nice!",
+   "Nice!",
+   "Nice!",
+   "Nice!",
+   "Nice!",
+   "Nice!",
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "A huge, shaggy herd animal with pale spiral horns and a broad, slit-like mouth. Native to Tatooine and bred on many worlds, banthas provide meat, milk and wool. Tusken Raiders keep them as mounts and companions."
+ },
+ {
+  "row": "RSW_Blarth",
+  "label": "Blarth",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Blarth.png",
+  "prefill": "redraw",
+  "context": "BlarthV_C: N:S width 0.45; needs a redraw of the north (enlarging x1.89 > 1.25 loses detail; height/model after widening 1.99 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error); res) | Blarth: N:S width 0.59; needs a redraw of the north (enlarging x1.44 > 1.25 loses detail; height/model after widening 1.52 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "There's no new art!",
+   "There's no new art!",
+   "There's no new art!",
+   "There's no new art!",
+   "C & D are valid random variants",
+   "",
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "Blarths were medium-sized predators native to the planet Naboo named for the low burping sound that it made. Amiable and easily tamed, they were kept as a household pet and watch animal by Gungans since prehistoric times. More recently the animals had made their way to off-world pet shops on worlds "
+ },
+ {
+  "row": "RM_Bloodlurk",
+  "label": "Bloodlurk",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Bloodlurk.png",
+  "prefill": "redraw",
+  "context": "RM_BloodlurkV_B: N:S width 0.75; needs a redraw of the north (height/model after widening 1.41 outside vanilla 0.53-1.40 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "1205 px/cell?! Why?!",
+   "1205 px/cell?! Why?!"
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A jointed shadow at the red waterline, all forelimb and siphon, that holds still better than anything alive should \u2014 until something warm comes to drink."
+ },
+ {
+  "row": "RSW_Bursa",
+  "label": "Bursa",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Bursa.png",
+  "prefill": "redraw",
+  "context": "Bursa: N:S width 0.79; needs a redraw of the north (rescaled silhouette would leave the canvas)",
+  "rulings": [
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "Bursas were a species of ursidae creatures native to planet of Naboo. They had tusked snouts and feathery tufts of brown hair on their thick-skinned bodies. They were popular as circus animals due to their intelligence, but more often than not this resulted in them escaping and forming wild populati"
+ },
+ {
+  "row": "RM_Chikka",
+  "label": "Chikka",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Chikka.png",
+  "prefill": "redraw",
+  "context": "RM_Chikka: N:S width 0.78; needs a redraw of the north (height/model after widening 1.23 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "Make it a reverse teardrop-shape with a small angry-looking pair of eyes at the tip, covered in odd quills like a pale green porcupine. Tiny feet protrude to force it forward though the sand. Alien. Change description.",
+   "Make it a reverse teardrop-shape with a small angry-looking pair of eyes at the tip, covered in odd quills like a pale green porcupine. Tiny feet protrude to force it forward though the sand. Alien. Change description.",
+   "",
+   "What's with the HUGE resolution on the 10-24 version? The original one was fine. This is NOT a star wars creature BTW."
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A rat-sized, rounded thing, broad as a ball behind and narrowing to a blunt face, with a small, furious pair of eyes at the front. Pale green quills stand over every inch of it, long and ridged along the back, like a porcupine's, and a few tiny feet shove it nose-first through the loose sand. Its qu"
+ },
+ {
+  "row": "RSW_CorellianHound",
+  "label": "Corellian hound",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_CorellianHound.png",
+  "prefill": "widen",
+  "context": "CorellianHound: N:S width 0.75; offered north x1.14",
+  "rulings": [],
+  "canon": "",
+  "description": "Corellian hounds, also known as 'Sibian hounds' or 'Snarlers', were a type of stout canidae from the planet Corellia. They were quick and nimble canines used by locals for a number of tasks although they were often used for hunting and tracking. They had a vicious bark and bite, which meant they cou"
+ },
+ {
+  "row": "RSW_Dactillion",
+  "label": "Dactillion",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Dactillion.png",
+  "prefill": "redraw",
+  "context": "Dactillion: N:S width 1.46; needs a redraw of the south (enlarging x1.30 > 1.25 loses detail; height/model after widening 1.47 outside vanilla 0.74-1.37 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: replace applied to every row.",
+   "Old Flyer art must be removed (remove F)",
+   "Old Flyer art must be removed (remove F)",
+   "Old Flyer art must be removed (remove F)"
+  ],
+  "canon": "",
+  "description": "The dactillions were a reptavian native to the sinkhole world of Utapau. Dactillions shared both avian and lizard traits, with long, thin wings and thick, scaled hides. A dactillion's pair of wings allowed it to ride the thermal updrafts in a Utapau sinkhole, and its prominent limbs allowed it to sc"
+ },
+ {
+  "row": "RM_Doss",
+  "label": "Doss",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Doss.png",
+  "prefill": "redraw",
+  "context": "RM_Doss: N:S width 0.52; needs a redraw of the north (enlarging x1.64 > 1.25 loses detail; height/model after widening 2.01 outside vanilla 0.53-1.40 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "Too cartoonish, try again",
+   "Too cartoonish, try again"
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A finger-length, hunch-backed shrimp-thing, pink from birth as though it had already been cooked, picking over whatever settles onto the mats before the iridai reach it. Where the eesh work the dung-fall from above, the doss work it from beneath. They cover the warm margins in numbers nobody has eve"
+ },
+ {
+  "row": "RM_Essarn",
+  "label": "Essarn",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Essarn.png",
+  "prefill": "redraw",
+  "context": "RM_Essarn: N:S width 0.66; needs a redraw of the north (enlarging x1.30 > 1.25 loses detail; width/E after rescale 0.11 outside vanilla 0.28-1.08)",
+  "rulings": [
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A finless, bone-white ribbon of a swimmer, eyeless and dusted with salt-rime, cruising the density interface above the Grey Sea's brine pools. The one lineage in this sea that osmoregulates in the open murk rather than clinging to a pillar or a pool margin."
+ },
+ {
+  "row": "RM_Fessk",
+  "label": "Fessk",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Fessk.png",
+  "prefill": "redraw",
+  "context": "RM_Fessk: N:S width 0.49; needs a redraw of the north (enlarging x1.75 > 1.25 loses detail; height/model after widening 2.01 outside vanilla 0.53-1.40 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A man-sized, bone-white picker that works the freshly dead before the Grey Sea's minerals can jacket them, all long forelimbs and no bulk, watching from half behind a salt pillar. It has never been seen to attack anything, and it has never been tamed \u2014 the moment it is noticed, it is already leaving"
+ },
+ {
+  "row": "RM_Gawpsack",
+  "label": "Gawpsack",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Gawpsack.png",
+  "prefill": "widen",
+  "context": "RM_Gawpsack: N:S width 1.32; offered south x1.18",
+  "rulings": [
+   "stop tinting it pink, I like the original art as shown on left.",
+   "stop tinting it pink, I like the original art as shown on left.",
+   "",
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A drifting translucent bag stuffed with mismatched eyes, all of them open, all of them looking up. It reads the cloud from canopy height and sinks, all at once, seconds before the sky tears."
+ },
+ {
+  "row": "RSW_GraniteSlug",
+  "label": "Granite slug",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_GraniteSlug.png",
+  "prefill": "redraw",
+  "context": "GraniteSlug: N:S width 0.72; needs a redraw of the north (height/model after widening 1.43 outside vanilla 0.53-1.40 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "follow canon closely",
+   "Try again. That wasn't supposed to be a whirled mouth on its tail... look closer. It's just a frilled fail that's curling in a small spiral. Then your different facings went crazy with putting your hallucinated mouth on its front and back. "
+  ],
+  "canon": "",
+  "description": "A small mineral-feeding slug from Coruscant, with orange-and-teal spotted skin, fleshy dorsal fronds and an upcurled tail. Its acidic saliva softens mineral surfaces, and two mouths consume the resulting slime, leaving scarred trails in duracrete."
+ },
+ {
+  "row": "RSW_Gualaar",
+  "label": "Gualaar",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Gualaar.png",
+  "prefill": "redraw",
+  "context": "Gualaar: N:S width 0.60; needs a redraw of the north (enlarging x1.41 > 1.25 loses detail; height/model after widening 1.41 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "Look closely at the canon art. They have this huge bone structure on thier head. Make sure tyou do too.",
+   ""
+  ],
+  "canon": "",
+  "description": "The Gualaar was an ungulate species indigenous to the mountains and hills of the planet Naboo. These creatures though tricky to domesticate had both the build and strength to make them perfect beasts of burden. The Royal House of Naboo kept a herd of Gualaar that were used to carry state officials. "
+ },
+ {
+  "row": "RSW_HarvesterBeetle",
+  "label": "Harvester beetle",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_HarvesterBeetle.png",
+  "prefill": "widen",
+  "context": "HarvesterBeetle_j: N:S width 0.71; offered north x1.20",
+  "rulings": [
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "The harvester beetle were a large domesticated insectoid native to the planet Neimoidia, but were transplanted to all the Neimoidian purse worlds (as well as potential) worlds. They were large, herbivorous and were able to carry heavy loads on their swept backs. In the absence of their 'hive queens'"
+ },
+ {
+  "row": "RM_Ikee",
+  "label": "Ikee",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Ikee.png",
+  "prefill": "widen",
+  "context": "RM_Ikee: N:S width 0.74; offered north x1.15",
+  "rulings": [
+   "ERROR! We liked the Ikee from before! Keep the little crawling single eye with tentacles as before. The Jawa consider it cute. This thing is hideous. Just a single eyeball with just enough flesh and a few small tentacles to pull itself arou",
+   "duplicate, remove",
+   "duplicate, remove",
+   "Not again! Where's the ikee art I had before? I liked it! Why do you keep changing the ikee art?",
+   "",
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A single great eye walking on soft tentacles, warm to the touch and blind to nothing. The clans keep them because an ikee sees the glint of buried metal long before a Jawa does - and because a people known across the desert by their own glowing eyes cannot help but read one as a good omen. It eats w"
+ },
+ {
+  "row": "RM_Immu",
+  "label": "Immu",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Immu.png",
+  "prefill": "widen",
+  "context": "RM_Immu: N:S width 0.78; offered north x1.08",
+  "rulings": [
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A finger-long, soft, eyeless thing that never grew any armour of its own and borrows the sea's: lift a dead hessal shell and it is in there, curled, and it will not come out. It is the most timid animal in the Grey Sea and the only one with any colour at all \u2014 a faint sick pink under the skin, which"
+ },
+ {
+  "row": "RSW_Jamel",
+  "label": "Jamel",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Jamel.png",
+  "prefill": "redraw",
+  "context": "Jamel: N:S width 0.74; needs a redraw of the north (height/model after widening 1.22 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "",
+   "Must be dull yellow. Almost avian head with huge red hard bill. Follow canon images closely. Short sail along back. Almost tadpole-like tail fins top and bottom. Camel-like bodyplan, very thick in the middle, spindly legs.",
+   ""
+  ],
+  "canon": "",
+  "description": "A yellow-skinned reptomammal from Utapau, with a high hump, spindly legs and a long face ending in a red bill. Slow but resilient, jamels are widely used as beasts of burden."
+ },
+ {
+  "row": "RM_Kasselith",
+  "label": "Kasselith",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Kasselith.png",
+  "prefill": "redraw",
+  "context": "RM_Kasselith: N:S width 0.51; needs a redraw of the north (enlarging x1.65 > 1.25 loses detail; height/model after widening 1.67 outside vanilla 0.74-1.36 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A narrow, hard-shelled insect the length of a forearm, built in plates like a folded blade, that works the Fever Wood's rotten trunks in endless files. Kasselith are hive workers, bred long ago for war: their mandibles shear through bark and armour alike. A kasselith cannot breed on its own \u2014 it bel"
+ },
+ {
+  "row": "RM_Lirrith",
+  "label": "Lirrith",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Lirrith.png",
+  "prefill": "redraw",
+  "context": "RM_Lirrith: N:S width 0.77; needs a redraw of the north (width/E after rescale 0.25 outside vanilla 0.28-1.08)",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A small, quick, thin-legged scavenger with dark skin drawn tight over its ribs and a long hooked tail carried curled over its back. A fluted crest of pale green ridges runs up its snout, and below it four eyes glow yellow. It hums to its kin through that crest, too low for human ears, and a pack can"
+ },
+ {
+  "row": "RSW_Maguana",
+  "label": "Maguana",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Maguana.png",
+  "prefill": "widen",
+  "context": "Maguana: N:S width 0.71; offered north x1.19",
+  "rulings": [],
+  "canon": "invented creature \u2014 searched Wookieepedia + SWTOR wiki, no canon source exists; judge on its own",
+  "description": "The patterning on the skin of this relative of the surface iguana resembles both cooled and hot magma, seemingly to blend in with the volatile environment within the cavern systems. They are naturally immune to fire due to the special composition of their flesh."
+ },
+ {
+  "row": "RM_Megapleura",
+  "label": "Megapleura",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Megapleura.png",
+  "prefill": "widen",
+  "context": "Megapleura: N:S width 0.75; offered north x1.14",
+  "rulings": [
+   "Same body plan, but Make it the glowing pale blue with yellow internal liquids of hydrocarbon-based life",
+   "I like but remove eyes, Mandrake tier",
+   "cut dont need"
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A relative of the trilobite beetle, the megapleura has grown to massive proportions while living deep within the Rim's crust. While odd in appearance, it is largely harmless."
+ },
+ {
+  "row": "RM_Murrek",
+  "label": "Murrek",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Murrek.png",
+  "prefill": "redraw",
+  "context": "RM_Murrek: N:S width 0.79; needs a redraw of the north (height/model after widening 1.29 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "Give it a yellower hue due to the hydrocarbon blood",
+   "Give it a yellower hue due to the hydrocarbon blood",
+   "Give it a yellower hue due to the hydrocarbon blood"
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "Flat as a dropped tarp and about as easy to see, once the sand has settled over it. It does not chase and it does not need to: it lies where the wind builds the drifts, and the drifts are everywhere the wind was. The crews walk the swept ice after a storm and probe the leaning sand with poles, and t"
+ },
+ {
+  "row": "RSW_Nerf",
+  "label": "Nerf",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Nerf.png",
+  "prefill": "redraw",
+  "context": "Nerf_f: N:S width 0.58; needs a redraw of the north (enlarging x1.48 > 1.25 loses detail; height/model after widening 1.71 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "",
+   "Must have two short forward-facing horns and two enormous downward-curving forward horns. Follow canon closely.",
+   "Must have two short forward-facing horns and two enormous downward-curving forward horns. Follow canon closely.",
+   "Must have two short forward-facing horns and two enormous downward-curving forward horns. Follow canon closely.",
+   "Good! Now do N and S too",
+   "Good! Now do N and S too",
+   "Good! Now do N and S too"
+  ],
+  "canon": "",
+  "description": "Nerfs were a species of furry, non-sentient animals raised for their milk, meat, and hide. They could be found on a variety of planets across the galaxy, from Alderaan to Lothal. Despite their usefulness, nerfs were often regarded as disgusting because of their strong body odor."
+ },
+ {
+  "row": "RM_Drokattak",
+  "label": "Ombrathia",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Drokattak.png",
+  "prefill": "redraw",
+  "context": "RM_Drokattak: N:S width 0.77; needs a redraw of the north (height/model after widening 1.24 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error); rescaled silhouette would leave the canv)",
+  "rulings": [
+   "Should be dark black, purples, numerous eyes. Nice description though.",
+   "Regenerate description based on image"
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A heavy, low-slung night hunter, bear-broad through the forequarters, on thick legs ending in long hooked claws. Its hide is black mottled with bruise-purple, and its short, fanged muzzle carries a tight cluster of small eyes that glow a pale violet. Its back is a great crown of long sensory quills,"
+ },
+ {
+  "row": "RM_Radyak",
+  "label": "Ossrith",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Radyak.png",
+  "prefill": "redraw",
+  "context": "RM_Radyak: N:S width 0.69; needs a redraw of the north (height/model after widening 1.27 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error); rescaled silhouette would leave the canv)",
+  "rulings": [
+   "Good start, more alien please. Rename and regen description.",
+   "Good start, more alien please. Rename and regen description.",
+   "Good start, more alien please. Rename and regen description.",
+   "Good start, more alien please. Rename and regen description."
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A placid herd grazer with long legs, bone-white armour and a bare skull-like face. Green crystals grow through its spinal plates as it expels metals taken from the Cauldron's vegetation. The crystals can be harvested periodically and refined into uranium at a biofuel refinery."
+ },
+ {
+  "row": "RM_Ribbonwhip",
+  "label": "Ribbonwhip",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Ribbonwhip.png",
+  "prefill": "redraw",
+  "context": "RM_Ribbonwhip: N:S width 1.62; needs a redraw of the south (enlarging x1.45 > 1.25 loses detail; height/model after widening 1.59 outside vanilla 0.64-1.52 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "The thinnest predator on the plain never touches the ground: a ribbon the width of a stem, riding the top of the canopy, moving when the wind moves so nothing reads it."
+ },
+ {
+  "row": "RSW_Scurrier",
+  "label": "Scurrier",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Scurrier.png",
+  "prefill": "redraw",
+  "context": "Scurrier_m: N:S width 0.27; needs a redraw of the north (enlarging x3.11 > 1.25 loses detail; height/model after widening 3.16 outside vanilla 0.54-1.42 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "more alien",
+   "",
+   "",
+   "",
+   "follow canon art closely",
+   "follow canon art closely",
+   "follow canon art closely",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "A small, hairless rodent from Tatooine, with long tubular ears, a flat pink nose and a long thin tail. Curious omnivores and prolific breeders, scurriers readily become pests and spread aboard docked freighters. Some have horns, thicker and more curved in males."
+ },
+ {
+  "row": "RM_Shirrel",
+  "label": "Shirrel",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Shirrel.png",
+  "prefill": "redraw",
+  "context": "RM_Shirrel: N:S width 0.46; needs a redraw of the north (enlarging x1.85 > 1.25 loses detail; height/model after widening 1.94 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A lean, long-tailed climber with broad membranes folded along its flanks. During a gale it launches from sweetline trees and spreads those membranes into a kite, crossing in an afternoon what would take a season on foot."
+ },
+ {
+  "row": "RM_Skellick",
+  "label": "Skellick",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Skellick.png",
+  "prefill": "redraw",
+  "context": "RM_Skellick: N:S width 0.57; needs a redraw of the north (enlarging x1.49 > 1.25 loses detail; height/model after widening 1.45 outside vanilla 0.82-1.17 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "This creature is a thief."
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A thief, and nothing else about it matters as much. Small and long-limbed, its plumes crumpled and unequal and sticking out at wrong angles as if damaged on purpose, it is the untidiest silhouette in the crown and somehow the hardest to notice. Skellick drop out of the boughs to take small unattende"
+ },
+ {
+  "row": "RM_SumpMouse",
+  "label": "Sump-mouse",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_SumpMouse.png",
+  "prefill": "redraw",
+  "context": "RM_SumpMouse: N:S width 1.44; needs a redraw of the south (enlarging x1.29 > 1.25 loses detail; height/model after widening 1.44 outside vanilla 0.64-1.35 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "Great idea and I love the huge paws, but make it less mouse-like and more alien please. Can still call it a sump mouse."
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A palm-sized silver-grey mouse on absurdly broad, splayed snowshoe feet, its coat beaded with shed oil. A sump-mouse is never alone and never wandering \u2014 they move in lines, and the lines are the map: a stretch of black no line crosses is something's back, an unbroken pale crust no line touches is a"
+ },
+ {
+  "row": "RSW_TeeMuss",
+  "label": "Tee muss",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_TeeMuss.png",
+  "prefill": "redraw",
+  "context": "TeeMuss: N:S width 0.62; needs a redraw of the north (enlarging x1.36 > 1.25 loses detail; height/model after widening 1.63 outside vanilla 0.63-1.20 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "Look in canon examples",
+   "Eyes wide out on side of head but looking forward, with ears extending just beyond that to the back. Two upward-facing tusks protruding from mouth. Flared nostrils. Follow canon closely.",
+   "Good! Now make North and South and the proper resolutions.",
+   "Good! Now make North and South and the proper resolutions.",
+   "",
+   ""
+  ],
+  "canon": "",
+  "description": "A long-legged, mottled tan ungulate native to Onderon, with a shaggy mane, a short proboscis and lower-jaw tusks. Tee-muss are kept as farm animals and mounts on several worlds."
+ },
+ {
+  "row": "RM_Thozzik",
+  "label": "Thozzik",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Thozzik.png",
+  "prefill": "redraw",
+  "context": "Thozzik: N:S width 0.63; needs a redraw of the north (enlarging x1.35 > 1.25 loses detail; height/model after widening 1.52 outside vanilla 0.74-1.36 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "An armoured hive insect whose toxin sacs are the fruiting bodies of an internal fungus. Wounding or killing it releases a spore cloud, and its sting carries a potent neurotoxin. It breeds only within its hive and yields little meat or chitin."
+ },
+ {
+  "row": "RM_TruffleMole",
+  "label": "Truffle mole",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_TruffleMole.png",
+  "prefill": "redraw",
+  "context": "TruffleMole: N:S width 1.40; needs a redraw of the south (enlarging x1.25 > 1.25 loses detail; height/model after widening 1.63 outside vanilla 0.64-1.35 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "Move this to the biome with all the Fuzz (Leaning?), Rim Mandrake level.",
+   "see above",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A squat burrower with broad digging claws and a sensitive, fleshy snout. It locates rare fungi by smell and digs them out of the soil."
+ },
+ {
+  "row": "RUT_EmperorVulture",
+  "label": "Ulvassk",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RUT_EmperorVulture.png",
+  "prefill": "redraw",
+  "context": "RUT_EmperorVulture: N:S width 0.65; needs a redraw of the north (enlarging x1.30 > 1.25 loses detail; height/model after widening 1.27 outside vanilla 0.82-1.17 (the narrow view is a different drawing, not a scale error); res)",
+  "rulings": [
+   "Absolutely not, this fails the Terran check. Redo massicaly alien.",
+   "Absolutely not, this fails the Terran check. Redo massicaly alien."
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "Nothing about an ulvassk is a bird. Its body is a long, flat, translucent-skinned sac slung between two pairs of membrane vanes, ribbed like a kite and stretched on hollow spars of bone, and it rides the thermals off the cracked flats by inflating that sac with heated air and drifting for hours with"
+ },
+ {
+  "row": "RM_Vennick",
+  "label": "Vennick",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Vennick.png",
+  "prefill": "redraw",
+  "context": "RM_Vennick: N:S width 1.46; needs a redraw of the south (enlarging x1.31 > 1.25 loses detail; height/model after widening 1.35 outside vanilla 0.69-1.20 (the narrow view is a different drawing, not a scale error))",
+  "rulings": [
+   "Regenerate to focus as a line of little creatures as you have in the North facing. But make them mite-orange."
+  ],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A fist-sized silk-runner, pale grey with a bone-white back that catches the gloom, never alone: vennick read as a current, not as animals. They run the high lines in numbers, hunting one thing \u2014 a clutch of eggs, wherever it is hidden. Harmless to anything that walks on two legs."
+ },
+ {
+  "row": "RM_Wuum",
+  "label": "Wuum",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Wuum.png",
+  "prefill": "widen",
+  "context": "RM_Wuum: N:S width 0.78; offered north x1.09",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "Countless small bodies that all belong to one vast, spreading thing \u2014 every wuum you see is a cell of the same superorganism, working toward the same single purpose: grow, and keep growing.\n\nA wuum buds off a copy of itself every few days and needs almost nothing to eat. It bursts when it dies, and "
+ },
+ {
+  "row": "RSW_Zeer",
+  "label": "Zeer",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RSW_Zeer.png",
+  "prefill": "redraw",
+  "context": "Zeer: N:S width 0.73; needs a redraw of the north (rescaled silhouette would leave the canvas)",
+  "rulings": [
+   "Owner blanket ruling 2026-09-20: keep the creature, replace with our own def and our own art.",
+   "",
+   "Make it less girrafe like by bulking out the body and slanting it sharply upwards. Follow canon closely. Make it 50% bigger.",
+   ""
+  ],
+  "canon": "",
+  "description": "A tall herd browser from Naboo, with a long neck, a tan coat crossed by dark rust-brown bands and two pale horns hooked back from the head. Generally calm, zeer browse leaves from the very tops of tall trees."
+ },
+ {
+  "row": "RM_Zrrik",
+  "label": "Zrrik",
+  "image": "/mnt/d/ClaudeWork/scratch/nsw/prereview_rows/RM_Zrrik.png",
+  "prefill": "redraw",
+  "context": "RM_Zrrik: N:S width 0.62; needs a redraw of the north (enlarging x1.38 > 1.25 loses detail)",
+  "rulings": [],
+  "canon": "no canon-library entry for this subject \u2014 judge on its own",
+  "description": "A small, fast, red-shelled and stalk-eyed predator of the shallow pools, quicker than its larger kin though it lacks their steady regeneration. It has an odd one of its own instead: every stab of a zrrik's mouthparts drinks blood, and the blood it drinks knits its own wounds shut while it fights, so"
+ }
+]

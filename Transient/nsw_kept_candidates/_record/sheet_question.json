@@ -1,0 +1,595 @@
+{
+ "key": "narrow_view",
+ "label": "One facing is drawn narrower than the other (it shrinks when the creature turns)",
+ "explain": "The front (south) and back (north) views of one body should be about as wide. Vanilla's narrowest is 0.80 of the other. These are your KEPT pictures, so nothing changes without your answer.",
+ "options": [
+  [
+   "widen",
+   "Take the widened view shown beside the row (the same picture enlarged about its feet; a blind judge passed it)"
+  ],
+  [
+   "redraw",
+   "Redraw the narrow view at the other's size, from canon and my kept pictures"
+  ],
+  [
+   "widen_redraw",
+   "Take the widened views shown; redraw the others"
+  ],
+  [
+   "keep",
+   "Keep my pictures as they are (stop flagging this creature)"
+  ]
+ ],
+ "rows": {
+  "RSW_MegaphoridLarva": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "MegaphoridLarva: N:S width 0.68; needs a redraw of the north: a blind judge refused the widened copy"
+  },
+  "RM_CathedralRoach": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "RM_CathedralRoach: N:S width 0.69; offered north x1.23"
+  },
+  "RSW_FrilledGorg": {
+   "prefill": "widen_redraw",
+   "why": "some textures take a judged enlargement; the others need a redraw",
+   "context": "FrilledGorg_j: N:S width 0.69; offered north x1.23 | FrilledGorgV_G: N:S width 0.63; needs a redraw of the north: an enlargement this large loses detail; the enlarged view would not fit its canvas"
+  },
+  "RM_BedBug": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "RM_BedBugV_E: N:S width 0.69; offered north x1.23 | RM_BedBugV_D: N:S width 0.79; offered north x1.07"
+  },
+  "RM_GreentideAnt": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "RM_GreentideAnt: N:S width 0.70; offered north x1.21"
+  },
+  "RSW_HarvesterBeetle": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "HarvesterBeetle_j: N:S width 0.71; offered north x1.20"
+  },
+  "RM_IllothLarvae": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "Smogapillar: N:S width 0.71; offered north x1.19"
+  },
+  "RSW_Maguana": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "Maguana: N:S width 0.71; offered north x1.19"
+  },
+  "SWPotF_ysalamir": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "ysalamiri: N:S width 0.72; offered north x1.18"
+  },
+  "RM_Grusk": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "RM_Grusk: N:S width 0.72; offered north x1.18; its east and south views shown beside it are the same pictures, not enlarged, moved onto the widened view's ground line"
+  },
+  "RSW_Shiro": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "ShiroB: N:S width 0.73; offered north x1.17"
+  },
+  "RM_Krissek": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "RM_Krissek: N:S width 0.73; offered north x1.16"
+  },
+  "RM_Ikee": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "RM_Ikee: N:S width 0.74; offered north x1.15"
+  },
+  "RM_Megapleura": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "Megapleura: N:S width 0.75; offered north x1.14"
+  },
+  "RSW_CorellianHound": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "CorellianHound: N:S width 0.75; offered north x1.14"
+  },
+  "RSW_Runyip": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "Runyip_j: N:S width 0.75; offered north x1.13; its east and south views shown beside it are the same pictures, not enlarged, moved onto the widened view's ground line"
+  },
+  "RM_Durrok": {
+   "prefill": "widen_redraw",
+   "why": "some textures take a judged enlargement; the others need a redraw",
+   "context": "RM_DurrokV_B: N:S width 0.75; offered north x1.13 | RM_Durrok: N:S width 0.67; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RSW_FeralNerf": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "FeralNerf: N:S width 0.75; offered north x1.13"
+  },
+  "RSW_Hawkbat": {
+   "prefill": "widen_redraw",
+   "why": "some textures take a judged enlargement; the others need a redraw",
+   "context": "Hawkbat: N:S width 0.76; offered north x1.12 | Hawkbat_j: N:S width 0.55; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail; the east and south views shown beside the widened one are the same pictures, not enlarged, moved onto its ground line"
+  },
+  "RSW_Bantha": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "BanthaV_H: N:S width 0.76; offered north x1.12 | BanthaR: N:S width 0.77; offered north x1.10; its east and south views shown beside it are the same pictures, not enlarged, moved onto the widened view's ground line"
+  },
+  "RM_Thuum": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "RM_Thuum: N:S width 0.76; offered north x1.12"
+  },
+  "RM_AbyssalColo": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "AbyssalColo: N:S width 1.36; offered south x1.22"
+  },
+  "RM_JuggernautBeetle": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "RM_JuggernautBeetle: N:S width 0.76; offered north x1.11"
+  },
+  "RM_Sallik": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "RM_Sallik: N:S width 0.77; offered north x1.11"
+  },
+  "RSW_Gorg": {
+   "prefill": "widen_redraw",
+   "why": "some textures take a judged enlargement; the others need a redraw",
+   "context": "GorgV_N: N:S width 1.35; offered south x1.20 | GorgV_I: N:S width 0.63; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Kroffa": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "RM_Kroffa: N:S width 0.77; offered north x1.10"
+  },
+  "RM_Gulveth": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "RM_Gulveth: N:S width 0.78; offered north x1.10"
+  },
+  "RM_Wuum": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "RM_Wuum: N:S width 0.78; offered north x1.09"
+  },
+  "RSW_Diggerpede": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "Diggerpede: N:S width 0.78; offered north x1.09"
+  },
+  "RM_Gawpsack": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "RM_Gawpsack: N:S width 1.32; offered south x1.18; its east and north views shown beside it are the same pictures, not enlarged, moved onto the widened view's ground line"
+  },
+  "RSW_Klorslug": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "Klorslug: N:S width 0.78; offered north x1.09"
+  },
+  "RM_Immu": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "RM_Immu: N:S width 0.78; offered north x1.08; its east and south views shown beside it are the same pictures, not enlarged, moved onto the widened view's ground line"
+  },
+  "RM_Ysvaltha": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "RM_Ysvaltha: N:S width 0.79; offered north x1.08"
+  },
+  "RM_TheUnfinished": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "RM_TheUnfinished: N:S width 0.79; offered north x1.08"
+  },
+  "RSW_Mastmot": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "Mastmot_m: N:S width 0.79; offered north x1.08; its east and south views shown beside it are the same pictures, not enlarged, moved onto the widened view's ground line"
+  },
+  "RSW_Behemoth": {
+   "prefill": "widen",
+   "why": "a uniform enlargement fixes it and a blind judge passed the result",
+   "context": "JawaBehemoth_f: N:S width 0.79; offered north x1.07"
+  },
+  "RSW_Scurrier": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Scurrier_m: N:S width 0.27; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Iliss": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Iliss: N:S width 3.46; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RSW_Blixus": {
+   "prefill": "keep",
+   "why": "you ruled 'No new art!' on this creature",
+   "context": "Blixus: N:S width 0.41; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Sillik": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Sillik: N:S width 0.45; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RSW_Blarth": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "BlarthV_C: N:S width 0.45; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail | Blarth: N:S width 0.59; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Shirrel": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Shirrel: N:S width 0.46; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RSW_Hrumph": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Hrumph: N:S width 0.48; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail; your answer also covers its HrumphVariant north, which is narrow the same way (not drawn on this sheet)"
+  },
+  "RM_Fessk": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Fessk: N:S width 0.49; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RSW_Iriaz": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Iriaz: N:S width 0.49; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Kasselith": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Kasselith: N:S width 0.51; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RSW_Tooke": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Tooke: N:S width 0.52; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Doss": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Doss: N:S width 0.52; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail; your answer also covers its RM_DossVariant north, which is narrow the same way (not drawn on this sheet)"
+  },
+  "RSW_Lothcat": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Lothcat_m: N:S width 1.94; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail | Lothcat_f: N:S width 0.77; needs a redraw of the north: the enlarged view would not fit its canvas"
+  },
+  "RM_Ulgga": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Ulgga: N:S width 0.54; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Murrol": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Murrol: N:S width 0.55; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Oomal": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Oomal: N:S width 0.56; needs a redraw of the north: an enlargement this large loses detail"
+  },
+  "RM_CrimsonOpee": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "CrimsonOpee: N:S width 0.56; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RSW_TunnelSnake": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RSW_TunnelSnake: N:S width 0.56; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Thornbug": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Thornbug: N:S width 0.57; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Skellick": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Skellick: N:S width 0.57; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RSW_Nerf": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Nerf_f: N:S width 0.58; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Chellow": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Chellow: N:S width 0.58; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RSW_Borcatu": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Borcatu: N:S width 1.76; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Skiralim": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Skarrok: N:S width 0.59; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Metallovore": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Metallovore: N:S width 0.60; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RSW_Gualaar": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Gualaar: N:S width 0.60; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RSW_OpeeSeaKiller": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "OpeeSeaKiller: N:S width 0.61; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Zrrik": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Zrrik: N:S width 0.62; needs a redraw of the north: an enlargement this large loses detail"
+  },
+  "RSW_TeeMuss": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "TeeMuss: N:S width 0.62; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Thozzik": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Thozzik: N:S width 0.63; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_CoolantEel": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_CoolantEel: N:S width 0.64; needs a redraw of the north: an enlargement this large loses detail"
+  },
+  "RM_Dakkra": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Dakkra: N:S width 0.64; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Ribbonwhip": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Ribbonwhip: N:S width 1.62; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Vurra": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Vurra: N:S width 0.64; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Gnashling": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Gnashling: N:S width 0.65; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Noolim": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Noolim: N:S width 0.65; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Essarn": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Essarn: N:S width 0.66; needs a redraw of the north: an enlargement this large loses detail"
+  },
+  "RM_FeverSwarm": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_FeverSwarm: N:S width 0.66; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RSW_Raxshir": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Raxshir: N:S width 0.66; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RSW_Gutkurr": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Gutkurr: N:S width 0.67; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail; your answer also covers its GutkurrVariant north, which is narrow the same way (not drawn on this sheet)"
+  },
+  "RSW_SandLeaper": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "SandLeaper: N:S width 1.52; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RM_Shivven": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Shivven: N:S width 0.68; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+  },
+  "RM_Burrak": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Burrak: N:S width 0.69; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+  },
+  "RM_Vhaulk": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Vhaulk: N:S width 0.69; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas"
+  },
+  "RSW_BloodletterPetrel": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "BloodletterPetrel: N:S width 0.69; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+  },
+  "RM_Dwommo": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Dwommo: N:S width 0.69; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas"
+  },
+  "RM_Radyak": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Radyak: N:S width 0.69; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas"
+  },
+  "RSW_Varactyl": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "VaractylV_F: N:S width 0.70; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+  },
+  "RSW_Torton": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Torton: N:S width 0.71; needs a redraw of the north: the enlarged view would not fit its canvas"
+  },
+  "RM_Vennick": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Vennick: N:S width 1.46; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RSW_Corinathoth": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Corinathoth: N:S width 0.71; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+  },
+  "RSW_Dactillion": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Dactillion: N:S width 1.46; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RSW_LothWolf": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "LothWolf_f: N:S width 0.71; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas | LothWolf_m: N:S width 0.78; needs a redraw of the north: the enlarged view would not fit its canvas"
+  },
+  "RSW_IridonianReek": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Reek_j: N:S width 0.71; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+  },
+  "RM_SumpMouse": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_SumpMouse: N:S width 1.44; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RSW_GraniteSlug": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "GraniteSlug: N:S width 0.72; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+  },
+  "RM_Dhokkur": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Dhokkur: N:S width 0.72; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas"
+  },
+  "RSW_Anooba": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Anooba_f: N:S width 0.72; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+  },
+  "RM_Zhissa": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Zhissa: N:S width 0.73; needs a redraw of the north: the enlarged view would not fit its canvas"
+  },
+  "RSW_Zeer": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Zeer: N:S width 0.73; needs a redraw of the north: the enlarged view would not fit its canvas"
+  },
+  "RSW_Sketto": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Sketto: N:S width 1.42; needs a redraw of the south: an enlargement this large loses detail; the enlarged view would not fit its canvas"
+  },
+  "RM_Chorn": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Sollak: N:S width 0.74; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas"
+  },
+  "RM_TruffleMole": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "TruffleMole: N:S width 1.40; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+  },
+  "RSW_Jamel": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Jamel: N:S width 0.74; needs a redraw of the north: the narrow view is a different drawing, not a scale error; your answer also covers its JamelVariant north, which is narrow the same way (not drawn on this sheet)"
+  },
+  "RM_Vaulm": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Vaulm: N:S width 0.75; needs a redraw of the north: the enlarged view would not fit its canvas"
+  },
+  "RM_Nevarithia": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Nevarithia: N:S width 0.75; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+  },
+  "RM_Bloodlurk": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_BloodlurkV_B: N:S width 0.75; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+  },
+  "RSW_Tukata": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "TukataB: N:S width 0.76; needs a redraw of the north: the enlarged view would not fit its canvas"
+  },
+  "RM_Lirrith": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Lirrith: N:S width 0.77; needs a redraw of the north: width/E after rescale 0.25 outside vanilla 0.28-1.08"
+  },
+  "RM_Drokattak": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Drokattak: N:S width 0.77; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas"
+  },
+  "RM_Murrelith": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_MurrelithV_H: N:S width 0.78; needs a redraw of the north: the enlarged view would not fit its canvas | RM_MurrelithV_G: N:S width 0.80; needs a redraw of the north: the enlarged view would not fit its canvas"
+  },
+  "RSW_Mudhorn": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Mudhorn: N:S width 0.78; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+  },
+  "RM_Excretor": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Excretor: N:S width 0.78; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas"
+  },
+  "RM_Chikka": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Chikka: N:S width 0.78; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+  },
+  "RSW_Bursa": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Bursa: N:S width 0.79; needs a redraw of the north: the enlarged view would not fit its canvas"
+  },
+  "RM_Murrek": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Murrek: N:S width 0.79; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+  },
+  "RSW_Tach": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "Tach: N:S width 0.79; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas"
+  },
+  "RM_Zhiil": {
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
+   "context": "RM_Zhiil: N:S width 0.70; needs a redraw of the north: a blind judge refused the widened copy"
+  }
+ }
+}

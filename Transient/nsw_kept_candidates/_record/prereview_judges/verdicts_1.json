@@ -1,0 +1,161 @@
+{
+ "looked_by": "judge:claude-opus",
+ "rows": {
+  "RSW_Anooba": {
+   "verdict": "OK",
+   "note": "Renders; striped big-eared anooba in all sets; N visibly narrower than S; redraw, no offer, correct."
+  },
+  "RSW_Behemoth": {
+   "verdict": "OK",
+   "note": "Offered widened N matches live _f north (same plated back, colours), grounded, human beside; only the tool's 18x4 crop inset trims the bottom."
+  },
+  "RSW_BloodletterPetrel": {
+   "verdict": "OK",
+   "note": "Live set renders, recognisable petrel with blood sac; sets D (Flying_) and E show no pictures at all, just empty boxes (noise, not a blocker)."
+  },
+  "RM_Burrak": {
+   "verdict": "OK",
+   "note": "Renders; clawed bear-like wallower, N narrower; redraw prefill, no offer."
+  },
+  "RM_Chellow": {
+   "verdict": "OK",
+   "note": "Live set renders, beakless bird with throat-fan; history sets D and E-east are flat tan placeholder squares (noise only)."
+  },
+  "RM_CoolantEel": {
+   "verdict": "OK",
+   "note": "Renders; pale eel; live N narrow; redraw prefill."
+  },
+  "RM_CrimsonOpee": {
+   "verdict": "OK",
+   "note": "Renders; rust-red angler-crab with tongue in all sets; N narrow; redraw."
+  },
+  "RM_Dhokkur": {
+   "verdict": "OK",
+   "note": "Renders; obsidian-plated hill beast; redraw prefill."
+  },
+  "RM_Dwommo": {
+   "verdict": "OK",
+   "note": "Renders; amber floating bladder with fronds; redraw prefill; ruling 'floater' does not touch the width question."
+  },
+  "RM_Grusk": {
+   "verdict": "OK",
+   "note": "Offered N matches live grusk (blue-black shell, mineral foot), x1.18, grounded; E and S also offered as a pure ~13px downward foot-line shift (context says north only); N shell tip touches canvas top edge (a pixel at most)."
+  },
+  "RSW_FrilledGorg": {
+   "verdict": "OK",
+   "note": "Offered FrilledGorg_j north matches live _j (pale pink, green stripe), grounded, unclipped; FrilledGorgV_G redraw part correct; many history sets make the row long."
+  },
+  "RSW_Gorg": {
+   "verdict": "FLAG",
+   "note": "Offered GorgV_N south matches live set; but live GorgV_O and GorgV_G2 norths are much narrower (alpha>128 N:S about 0.56; GorgV_I is 0.63) and the question leaves them out; live GorgV_B east is a different purple creature from its orange S/N."
+  },
+  "RSW_Gutkurr": {
+   "verdict": "OK",
+   "note": "Renders; orange shelled insectoid biped; N narrower; redraw prefill."
+  },
+  "RSW_Hrumph": {
+   "verdict": "OK",
+   "note": "Renders; four-horned lavender-spotted herbivore; N much narrower (0.48); redraw prefill fits."
+  },
+  "RM_IllothLarvae": {
+   "verdict": "OK",
+   "note": "Offered Smogapillar north matches live A (dark horned grub, yellow spots), x1.19, grounded and unclipped."
+  },
+  "RSW_IridonianReek": {
+   "verdict": "OK",
+   "note": "Renders; red-warted horned reek (adult, female, juvenile sets); redraw prefill, no offer."
+  },
+  "RSW_Klorslug": {
+   "verdict": "OK",
+   "note": "Offered N matches live red-white coiled slug, grounded, unclipped; side note: live Klorslug_j mixes flat tan donor S/N with a red-white E."
+  },
+  "RM_Kroffa": {
+   "verdict": "OK",
+   "note": "Offered N matches live A (horned plated grazer), x1.10, grounded, unclipped."
+  },
+  "RSW_LothWolf": {
+   "verdict": "OK",
+   "note": "Renders; white wolf _m and _f sets; N narrow; redraw prefill."
+  },
+  "RSW_MegaphoridLarva": {
+   "verdict": "OK",
+   "note": "Renders; pale segmented maggot; redraw prefill (earlier widened candidate refused), no offer shown."
+  },
+  "RSW_Mudhorn": {
+   "verdict": "OK",
+   "note": "Renders; shaggy single-horned quadruped; N slightly narrower; redraw prefill."
+  },
+  "RM_Murrol": {
+   "verdict": "OK",
+   "note": "Renders; blunt olive eel; N narrow top-down body; redraw prefill."
+  },
+  "RM_Noolim": {
+   "verdict": "OK",
+   "note": "Renders; silver sliver shoal; N narrower; redraw prefill."
+  },
+  "RSW_OpeeSeaKiller": {
+   "verdict": "OK",
+   "note": "Renders; brown angler-crab with lures in all sets; N narrow; redraw prefill."
+  },
+  "RSW_Raxshir": {
+   "verdict": "OK",
+   "note": "Renders; yellow-striped sabertooth; live S/N tiny vs E; redraw prefill."
+  },
+  "RM_Sallik": {
+   "verdict": "OK",
+   "note": "Offered N matches live salt-crusted crab lump, x1.11, grounded, no edge touch."
+  },
+  "RSW_Shiro": {
+   "verdict": "OK",
+   "note": "Offered ShiroB north matches live H ShiroB (olive spiked shell from behind), x1.17, grounded, unclipped."
+  },
+  "RM_Sillik": {
+   "verdict": "OK",
+   "note": "Renders; speckled wall-licker lizard; N top-down very narrow (0.45); redraw prefill fits."
+  },
+  "RM_Skiralim": {
+   "verdict": "OK",
+   "note": "Renders; plated orange-crested raptor-lizard (def RM_Skarrok); single live set; redraw prefill."
+  },
+  "RSW_Tach": {
+   "verdict": "OK",
+   "note": "Live set renders, grey white-maned primate; history set B north is a wooden crate texture (wrong image, history only)."
+  },
+  "RM_Thornbug": {
+   "verdict": "OK",
+   "note": "Renders; gold-veined thorn-shaped insect; N narrow; redraw prefill; size ruling does not settle the facing question."
+  },
+  "RSW_Torton": {
+   "verdict": "OK",
+   "note": "Renders; brown shelled tortoise, Torton and Torton_f sets; redraw prefill."
+  },
+  "RM_Ulgga": {
+   "verdict": "OK",
+   "note": "Renders; tusked armoured sand worm; N narrow (0.54); redraw prefill."
+  },
+  "RM_Vaulm": {
+   "verdict": "OK",
+   "note": "Live set renders, amber bead on bark; history sets B and D are empty boxes (noise only)."
+  },
+  "RM_Vurra": {
+   "verdict": "OK",
+   "note": "Renders; armoured grey-violet worm; N narrow; redraw prefill."
+  },
+  "RM_Ysvaltha": {
+   "verdict": "OK",
+   "note": "Offered N matches live A (black, crimson-barbed sinuous killer), x1.08, grounded, unclipped."
+  },
+  "RM_Zhissa": {
+   "verdict": "OK",
+   "note": "Renders; pale static-veined ice grazer, adult and young; redraw prefill."
+  },
+  "SWPotF_ysalamir": {
+   "verdict": "OK",
+   "note": "Offered N matches live A (orange lizard), x1.18, grounded, unclipped; label is the raw def name and the description is empty."
+  },
+  "RSW_FeralNerf": {
+   "verdict": "OK",
+   "note": "Offered N matches live A (shaggy brown bison back, grey horns), x1.13, grounded, unclipped."
+  }
+ }
+}

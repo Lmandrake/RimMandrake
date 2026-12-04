@@ -1549,6 +1549,10 @@
 !/biome_ffar/modern_style_redraw.subjects.json
 !/biome_ffar/modern_style_redraw_sheet_2026-10-23.html
 !/biome_ffar/modern_style_redraw_sheet_2026-10-23.prereview.json
+!/biome_ffar/narrow_back_views_kept.subjects.json
+!/biome_ffar/narrow_back_views_kept_sheet_2026-12-03.decisions.json
+!/biome_ffar/narrow_back_views_kept_sheet_2026-12-03.html
+!/biome_ffar/narrow_back_views_kept_sheet_2026-12-03.prereview.json
 !/biome_ffar/picks1_redo.subjects.json
 !/biome_ffar/picks1_redo_sheet_2026-10-22.html
 !/biome_ffar/picks_dessicated.subjects.json
@@ -2038,6 +2042,7 @@
 !/modern_style_20261023/specs_r3/RM_UniversalPipe_Modern_scale.png
 !/night_20261013/fw_live/dugbed_3.json
 !/northstar/**
+!/nsw_kept_candidates/**
 !/off_body_ports_20261023/**
 !/offline_stage_close/selftest_bridge_args.txt
 !/offline_stage_close/selftest_explosiveknockback_barrage_p99.txt
