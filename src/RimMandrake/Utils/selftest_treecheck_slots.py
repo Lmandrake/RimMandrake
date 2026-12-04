@@ -616,7 +616,7 @@ def t_a_one_tree_machine_checks_text_in_its_slot(tmp):
     # a gate of this test's own: a holder that a plant leaves behind never reaches the next test (2026-11-30: under
     # dead-holder-never-freed the close test's killed holders held BASE's slots, and the one-tree publish waited 30 min)
     root, log = os.path.join(tmp, P.TREECHECK_GATE), os.path.join(tmp, "held.log")
-    holder = drive(root, 1, "H1", 6, log)
+    holder = drive(root, 1, "H1", 600, log)   # held until the publish says it waits, then killed
     env = dict(os.environ, PUBLISH_RM_ROOT=tmp, RM_TREECHECK_SLOTS="1", PUBLISH_TEXT_IN_SLOT="1", PUBLISH_INLINE="1",
                PUBLISH_KEPT_ROOT=kept)
     env.pop(TS.HELD_ENV, None)
@@ -628,14 +628,29 @@ def t_a_one_tree_machine_checks_text_in_its_slot(tmp):
         check(any(k == "in" for _t, k, _n in events(log)),
               "a-one-tree-machine-checks-text-in-its-slot: sanity: the planted holder holds the one slot")
         open(rules, "a").write("- A new rule.\n")
-        t0 = time.time()
-        r = subprocess.run([sys.executable, os.path.join(HERE, "publish.py"), "-m", "rule text", rules], cwd=work,
-                           env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                           timeout=time_budget.CALL_S)
-        s, out = time.time() - t0, r.stdout
-        ends = [t for t, k, _n in events(log) if k == "out"]
-        check("for a tree-check slot" in out and "PUBLISHED" in out and "tree checks: 1 green" in out
-              and ends and time.time() >= ends[0],
+        t0, path = time.time(), os.path.join(tmp, "one-tree.out")
+
+        def said():
+            with open(path) as f:
+                return f.read()
+        with open(path, "w") as f:
+            p = subprocess.Popen([sys.executable, os.path.join(HERE, "publish.py"), "-m", "rule text", rules], cwd=work,
+                                 env=env, stdout=f, stderr=subprocess.STDOUT, text=True)
+        # the slot stays held until the publish says it waits: a slow start is not a red (a 6 s hold was too short in
+        # the niced verifier slice, 2026-12-04)
+        deadline = time.time() + time_budget.CALL_S
+        while p.poll() is None and "for a tree-check slot" not in said() and time.time() < deadline:
+            time.sleep(0.05)
+        waited = p.poll() is None and "for a tree-check slot" in said() and "PUBLISHED" not in said()
+        holder.kill()
+        holder.wait()
+        try:
+            p.wait(timeout=time_budget.CALL_S)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            p.wait()
+        out, s = said(), time.time() - t0
+        check(waited and "PUBLISHED" in out and "tree checks: 1 green" in out,
               "a-one-tree-machine-checks-text-in-its-slot: a text publish waited for the one slot, then landed in %.1f s "
               "with its text check green (%r)" % (s, out.strip()[-400:]))
         trees = sorted(os.listdir(kept)) if os.path.isdir(kept) else []
