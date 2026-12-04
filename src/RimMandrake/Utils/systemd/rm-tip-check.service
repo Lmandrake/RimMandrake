@@ -18,6 +18,10 @@ WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 Environment=RM_PUBLISH_CHECK_SLOT_HELD=rm-verifier.slice
+# The owner's door bypass (2026-12-04 8:13 AM PST) sets these in the user manager: they bypass the door, not the tip
+# check, and a selftest of the door that the tip check runs reads them and goes falsely red (tip_check.main pops them
+# too, but the code here is the pointer's, which can be older than that line)
+UnsetEnvironment=RM_PUBLISH_SKIP_TREE_CHECKS RM_PUBLISH_SKIP_PIPELINE_CHECKS
 ExecStartPre=-/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/verified_pointer.py sync /home/mandrake/rm/dispatch
 ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/tip_check.py run
 Nice=10
