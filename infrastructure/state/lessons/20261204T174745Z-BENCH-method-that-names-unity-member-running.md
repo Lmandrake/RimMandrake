@@ -1,0 +1,3 @@
+A method that names a Unity member the running engine lacks (RimWorld 1.7's UnityStubs: Profiler.GetAllocatedMemoryForGraphicsDriver) does not compile at all: Mono throws MissingMethodException at its CALLER when it first runs, so a try/catch inside that method never runs. Guard such a call in its own [MethodImpl(NoInlining)] wrapper called inside a try, or compile against the newer engine (JAWA_RW17) so the compiler refuses it. Measured 2026-12-04 on Steve1: 5 such refs in the 1.6-built companion.
+item: RIMMANDRAKE_OPEN_JAWABENCH_TEST_TOOLS_ON_ONE_SEVEN_SAVES
+home: skills/rimbridge-companion/SKILL.md
