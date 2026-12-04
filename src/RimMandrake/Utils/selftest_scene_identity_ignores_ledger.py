@@ -206,9 +206,28 @@ class SceneIdentity(unittest.TestCase):
                 self.assertEqual(arms, [start])
                 self.assertEqual(records, 0)
 
+    def test_unpublished_start_is_refused(self):
+        published = self.git("rev-parse", "HEAD")
+        self.change(CONVERSATION, commit=True)
+        local = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/remotes/origin/main", published)
+        output = StringIO()
+        with redirect_stdout(output):
+            code = scene.main(["accept", str(self.root / SCRIPT)])
+        self.assertEqual(code, 3, output.getvalue())
+        self.assertIn("UNPUBLISHED", output.getvalue())
+        self.assertNotIn("SCENE RAN", output.getvalue())
+        self.git("update-ref", "refs/remotes/origin/main", local)
+        code, output = self.accept_during(LEDGER, commit=False)
+        self.assertEqual(code, 0, output)
+
 
 def t_unrelated_changes_keep_identity():
     return SceneIdentity("test_unrelated_changes_keep_identity")
+
+
+def t_unpublished_start_is_refused():
+    return SceneIdentity("test_unpublished_start_is_refused")
 
 
 def t_input_changes_lose_identity():
@@ -239,6 +258,7 @@ def main():
         t_input_changes_lose_identity(),
         t_both_ways_keeps_one_identity_after_a_note(),
         t_both_ways_stops_when_the_build_changes(),
+        t_unpublished_start_is_refused(),
     ])
     return int(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())
 

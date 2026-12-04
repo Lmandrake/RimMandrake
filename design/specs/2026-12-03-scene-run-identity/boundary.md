@@ -20,6 +20,9 @@ verdict or ledger line can carry bar credit. A run with changed inputs remains p
 - **both-ways-stops-when-the-build-changes.** A change to a build input during the first arm stops the comparison.
 - **changed-inputs-never-credit-a-kept-run.** When the inputs change, neither the script's judgement nor a later
   judgement of the kept run can award bar credit.
+- **unpublished-start-is-refused.** When the clone knows origin/main and the starting commit is not on it, accept
+  refuses UNPUBLISHED before the script runs. A landing replays a local commit under a new hash, and a run that names
+  the old hash counts for no bar. A clone with no origin/main ref is not checked.
 - **unchanged-inputs-credit-a-kept-run-at-completion.** A provisionally judged run with unchanged inputs can
   earn bar credit after the input comparison.
 

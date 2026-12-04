@@ -1422,6 +1422,17 @@ def prepare_accept(script, repo, git, both_ways=False):
     commit = _git_read(git, "rev-parse", "HEAD").strip()
     if not commit:
         raise Fault("COULD_NOT_LOOK", detail="git rev-parse HEAD gave no commit")
+    # A run records its starting commit as its build. A commit that origin/main does not hold can be replaced by a
+    # landing's replay, and then no reader can resolve the build: the run counts for no bar (Ignition, 2026-12-04: a
+    # whole live pass read ZERO). A clone with no origin/main ref (a test tree) is not checked.
+    rc, out = git("rev-parse", "--verify", "-q", "refs/remotes/origin/main")
+    if rc == 0 and out.strip():
+        rc, out = git("merge-base", "--is-ancestor", commit, "refs/remotes/origin/main")
+        if rc == 1:
+            raise Refused("UNPUBLISHED", "the starting commit %s is not on origin/main, so the run's build could not be "
+                          "read later. Land it (./publish), level the clone (./sync), then accept" % commit[:12])
+        if rc != 0:
+            raise Fault("COULD_NOT_LOOK", detail="git could not tell whether %s is on origin/main: %s" % (commit[:12], out.strip()))
     # Read the script only after checking its own path, so a dirty script with broken syntax is still a dirty-input refusal.
     out = _accept_changes(git, commit, (":(top,literal)" + rel,))
     if out:
