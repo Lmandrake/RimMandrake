@@ -1,16 +1,16 @@
 {
  "T_SCENE_DECISIONS": {
-  "at": "2026-12-04T16:46:29Z",
+  "at": "2026-12-04T20:02:39Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py",
   "file": "src/RimMandrake/Ignition/selftest_ignition_scenes.py",
   "last": "SCENES: FAIL (18 scenes read, 1 problems)",
-  "patch": "diff --git a/src/RimMandrake/Ignition/scenes/sc_settings.py b/src/RimMandrake/Ignition/scenes/sc_settings.py\nindex b5a34b7666c..e1d7686536c 100644\n--- a/src/RimMandrake/Ignition/scenes/sc_settings.py\n+++ b/src/RimMandrake/Ignition/scenes/sc_settings.py\n@@ -108,7 +108,7 @@ def collect(s, rd):\n     while True:\n         on = rd.read(\"pre.stove_on\", \"stove\", \"comp<CompPowerTrader>.powerOnInt\")\n         powered = on[\"state\"] == K.OK and on[\"v\"] is True\n-        if powered or waited >= POWER_WAIT:\n+        if True:  # PLANTED: the stove's power is read once, at +60, with no wait\n             break\n         K.play(s, POWER_STEP)\n         waited += POWER_STEP\n",
+  "patch": "--- a/src/RimMandrake/Ignition/scenes/sc_breathing.py\n+++ b/src/RimMandrake/Ignition/scenes/sc_breathing.py\n@@ -395,7 +395,7 @@\n     R.check(\"gas_warns\", \"harmful gas warns too (not a smoke-only warning)\", lambda a: a >= 0, \"gu.warnedTick\")\n     for p, kind in ((\"u\", \"smoke\"), (\"gu\", \"gas\")):\n         R.check(\"warn_before_collapse_\" + kind, \"the %s lethality arm was warned before it collapsed\" % kind,\n-                lambda w, c: 0 <= w < c, p + \".firstWarnedTick\", p + \".collapseTick\")\n+                lambda w, c: 0 <= w < c, p + \".warnedTick\", p + \".collapseTick\")\n     R.check(\"smoke_lethal\", \"sustained smoke reaches a death the map records as smoke\", lambda d: d >= 1, \"deaths.smoke\")\n     R.check(\"gas_lethal\", \"sustained harmful gas reaches a death the map records as gas\", lambda d: d >= 1, \"deaths.gas\")\n     R.check(\"retreat_dose_falls\", \"in the refuge r's dose falls\", lambda a, b: b < a, \"r.order.dose\", \"r.later.dose\")\n",
   "patch_files": [
-   "src/RimMandrake/Ignition/scenes/sc_settings.py"
+   "src/RimMandrake/Ignition/scenes/sc_breathing.py"
   ],
-  "patch_sha": "898cf8bde4c4d33f",
+  "patch_sha": "338ca170c95546a4",
   "rc": 1,
-  "test_blob": "273e4278f393c19076d35d41d14523c1a31ef1f9"
+  "test_blob": "f9d4d0d142be01ca992df847777d2fa6d32a504d"
  },
  "black/smoke_retreat_never_ends_on_unsafe_black": {
   "at": "2026-12-04T12:21:39Z",
