@@ -101,6 +101,9 @@ ArchSmall stays on 1.6 in `game_versions.json` until Ignition's item closes (the
   `Version.txt` that cannot be read refuses as well, with the reason.
 - **rw-game-up-refuses-game-a-of-another-version.** `rw_game.sh up` for game a exits 3 with the refusal before it
   starts Steam or the game.
+- **a-named-1-7-game-starts-past-the-driver-warning.** `game_instance.seed_def_settings` (run by `prepare`, before a
+  named game starts) copies game a's `Config/DriverWarningDismissed.txt` into the named game's Config when it is absent
+  or differs, so a 1.7 game does not stop at the outdated-driver dialog; a second seeding copies nothing.
 - **a-composed-list-carries-the-version-of-its-game.** `modcheck/runner.compose_test_list` writes `<version>` as the
   version of the game that reads the list (`modset_builder.game_version`) when the file's major.minor differs, and adds
   it when absent; the same major.minor is kept, and a game version that cannot be read leaves the file's own stamp.

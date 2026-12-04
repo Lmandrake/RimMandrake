@@ -137,6 +137,10 @@ SITE_REGISTRY = os.path.join(REPO, "src", "RimMandrake", "Utils", "modcheck", "t
 # campaign's removal list: ArchSmall had none, so its saves kept 66 research projects ArchBig removes and loaded on ArchBig
 # with 132 errors (2026-11-27, RIMMANDRAKE_CLASS_SUN_SAVE_LOAD_ERRORS_DLC_WAS_LOADED).
 DEF_SHAPING_SETTINGS = ("Mod_3521312241_Mod_CherryPicker.xml",)
+# RimWorld 1.7 stops at a modal "Your graphics driver ... is outdated ... Show this warning again next time?" until a hand
+# answers it; the answer is Config/DriverWarningDismissed.txt (Steve2, 2026-12-04: 48 minutes at that dialog while Steve1,
+# whose Config held the file, went on). A named game gets game a's copy with the def-shaping settings.
+SEEDED_CONFIG = DEF_SHAPING_SETTINGS + ("DriverWarningDismissed.txt",)
 INSTALL_SUB = "game"                # <root>/<letter>/game: a named game's own install
 # What a named game's install copies from game a's (MEASURED 2026-11-20 on Archmagi: about 2.5 GB with Mods). Anything
 # else in game a's folder (ModsRetired, _ModsAside, Source, Transient, crash dumps) is not the game's to load.
@@ -830,7 +834,7 @@ def a_config_dir():
 
 
 def seed_def_settings(name=None, source=None):
-    """-> the names copied. Each DEF_SHAPING_SETTINGS file of ArchBig's Config goes into the named game's Config when the
+    """-> the names copied. Each SEEDED_CONFIG file of ArchBig's Config goes into the named game's Config when the
     named game lacks it or holds a different one: ArchBig's is the curated copy. Never copies a file ArchBig lacks, never
     deletes, never writes ArchBig's folder; every other mod setting stays the named game's own."""
     name = check_name(name or current())
@@ -839,7 +843,7 @@ def seed_def_settings(name=None, source=None):
     src, dst = source or a_config_dir(), os.path.join(data_dir(name), "Config")
     os.makedirs(dst, exist_ok=True)
     done = []
-    for n in DEF_SHAPING_SETTINGS:
+    for n in SEEDED_CONFIG:
         s, d = os.path.join(src, n), os.path.join(dst, n)
         if not os.path.isfile(s):
             continue

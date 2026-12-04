@@ -375,6 +375,29 @@ def t_a_composed_list_carries_the_version_of_its_game(tmp):
     check(got == ["1.7.5028 rev893"], "the stamp is fixed even when no mod is added (%s)" % got)
 
 
+def t_a_named_1_7_game_starts_past_the_driver_warning(tmp):
+    """Steve2 on 1.7.5028, 10:27 AM PST 2026-12-04: the game stopped after its graphics start-up, 48 minutes, at a modal
+    "Your graphics driver (NVIDIA 560.94) is outdated ... Show this warning again next time?" (screenshot of
+    SteveDesktop, 11:39 AM). Steve1 passed it: its Config holds DriverWarningDismissed.txt; Steve2's own Config did not.
+    A named game's Config gets game a's DriverWarningDismissed.txt, as it gets the def-shaping settings."""
+    src = os.path.join(tmp, "a_config")
+    _write(os.path.join(src, "DriverWarningDismissed.txt"), "NVIDIA 560.94")
+    root = os.path.join(tmp, "instances_dw")
+    keep = os.environ.get("RM_INSTANCES_ROOT")
+    os.environ["RM_INSTANCES_ROOT"] = root
+    try:
+        done = G.seed_def_settings("b", source=src)
+        got = os.path.join(root, "b", "Config", "DriverWarningDismissed.txt")
+        check(os.path.isfile(got) and open(got).read() == "NVIDIA 560.94" and "DriverWarningDismissed.txt" in done,
+              "game a's dismissal of the driver warning is copied into the named game's Config (%s)" % done)
+        check(G.seed_def_settings("b", source=src) == [], "a second seeding copies nothing")
+    finally:
+        if keep is None:
+            os.environ.pop("RM_INSTANCES_ROOT", None)
+        else:
+            os.environ["RM_INSTANCES_ROOT"] = keep
+
+
 def _install_case(tmp, src_ver, dst_has_exe, refresh, dst_has_appid=False):
     case = tempfile.mkdtemp(dir=tmp)
     src, dst = os.path.join(case, "a"), os.path.join(case, "b", "game")
@@ -897,6 +920,7 @@ def main():
                    t_a_refresh_from_a_1_7_install_makes_a_whole_1_7_copy,
                    t_game_a_s_list_is_read_on_every_machine,
                    t_a_composed_list_carries_the_version_of_its_game,
+                   t_a_named_1_7_game_starts_past_the_driver_warning,
                    t_the_reading_counts_each_game_off_the_expected_version, t_the_standing_reading_rings_one_fixed_alarm,
                    t_the_build_reads_managed_assemblies_of_the_expected_version,
                    t_a_build_without_a_c_workshop_finds_the_workshop_mods_of_the_expected_version,
