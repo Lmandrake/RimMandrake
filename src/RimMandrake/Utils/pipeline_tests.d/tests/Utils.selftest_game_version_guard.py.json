@@ -1,0 +1,16 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_game_version_guard.py",
+  "seconds": 120,
+  "inputs": [
+    "src/RimMandrake/Utils/game_version.py",
+    "src/RimMandrake/Utils/game_versions.json",
+    "src/RimMandrake/Utils/game_paths.py",
+    "src/RimMandrake/Utils/game_instance.py",
+    "src/RimMandrake/Utils/fake_two_games.py",
+    "src/RimMandrake/Utils/ops_watch.py",
+    "src/RimMandrake/Utils/ops_watch_rules.json",
+    "src/Directory.Build.props",
+    "infrastructure/stevedesktop/rw_game.sh"
+  ],
+  "_why": "the RimWorld version guard (RIMMANDRAKE_PROTECT_ONE_SIX_GAMES_STEAM_UPDATED_ARCHBIG)"
+}

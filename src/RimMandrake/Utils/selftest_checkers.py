@@ -291,6 +291,9 @@ def test_declarations(tmp):
     fake_data = os.path.join(fake_steam, "common", "RimWorld", "Data")
     for d in (fake_ws, fake_mods, fake_data):
         os.makedirs(d, exist_ok=True)
+    # game_paths gives Data only of the RimWorld version our work expects (game_version.py): the fake install reads it
+    with open(os.path.join(fake_steam, "common", "RimWorld", "Version.txt"), "w") as f:
+        f.write("1.6.4871 rev590\n")
     env = dict(os.environ, RM_STEAMAPPS=fake_steam)
     env.pop("RM_GAME_INSTANCE", None)
     probe = (

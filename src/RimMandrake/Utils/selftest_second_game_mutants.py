@@ -39,7 +39,8 @@ COPY = ["src/RimMandrake/FlowWorks/northstar/*.py", "src/RimMandrake/Utils/*.py"
         "src/RimMandrake/Utils/loadsweep/*.sh", "src/RimMandrake/Utils/rimbench/*.sh", "src/RimMandrake/rimflow/*.py",
         "src/RimMandrake/rimflow/*.json", "src/RimMandrake/bridgetools/*.py", "src/RimMandrake/Utils/modcheck/*.py",
         "src/RimMandrake/Utils/modcheck/live_queue/*.py", "src/RimMandrake/Utils/testq/*.py", "src/RimMandrake/Utils/art/enact.py",
-        "infrastructure/stevedesktop/*", "infrastructure/state/modlists/ModsConfig.MINIMAL.xml"]
+        "infrastructure/stevedesktop/*", "infrastructure/state/modlists/ModsConfig.MINIMAL.xml",
+        "src/Directory.Build.props"]    # game_version.py reads the expected RimWorld version there
 BY_NAME = 'taskkill.exe /F /IM RimWorldWin64.exe >/dev/null 2>&1'
 
 # (name, file, text, replacement, selftest, GI_ONLY sections)

@@ -1,0 +1,7 @@
+{
+  "_doc": "Games that run another RimWorld major.minor than the project's (RimWorldExpectedVersion in src/Directory.Build.props). Read by game_version.py (expected_for). A game not named here expects the project's version. Keys are game names (ArchBig, ArchSmall, Steve1, Steve2). 2026-12-03, the Conductor's act ct_000594 (3:19 PM PST): ArchBig and Steve1 stay on 1.7 while the owner explores 1.7; ArchSmall and Steve2 stay on 1.6. Readers of game DATA for our work always get the project's version (game_paths.game_data). Page: design/specs/2026-12-03-game-version-guard/boundary.md",
+  "games": {
+    "ArchBig": "1.7",
+    "Steve1": "1.7"
+  }
+}

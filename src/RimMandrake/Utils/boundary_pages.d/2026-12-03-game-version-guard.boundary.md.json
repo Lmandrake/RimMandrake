@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-03-game-version-guard/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_game_version_guard.py"
+}

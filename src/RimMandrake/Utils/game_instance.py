@@ -274,6 +274,18 @@ def install(name=None, refresh=False, copier=None, source=None):
         raise Refused("%s's install %s and %s's %s overlap: a write for one would land in the other" % (
             _n(name), dst, _n(DEFAULT), src))
     copier = copier or _copy_tree
+    # never a copy from an install of another RimWorld version (2026-12-03: Steam moved game a to 1.7 while every mod,
+    # the bridge and the dump are 1.6; design/specs/2026-12-03-game-version-guard/boundary.md)
+    import game_version
+    try:    # the source must read the version the TARGET game expects (ArchBig may run 1.7 while ArchSmall stays 1.6)
+        want = game_version.expected_for(_n(name))
+    except game_version.CouldNotLook as e:
+        want, why = None, str(e)
+    off = game_version.refusal(_n(DEFAULT), src, act="copy from", want=want, expecter=_n(name)) if want else (
+        "%s: will not copy from it: the version %s expects could not be read (%s)" % (_n(DEFAULT), _n(name), why))
+    kept = os.path.exists(os.path.join(dst, GAME_EXE)) and not refresh
+    if off and not kept:
+        raise Refused(off)
     # a kept copy is checked before game a: Steam can replace game a's install (2026-12-03 13:38 PST, RimWorld 1.7.5028
     # left no RimWorldWin64.exe there) while the named game's own copy is whole and is what it runs
     if not os.path.exists(os.path.join(src, GAME_EXE)) and not (os.path.exists(os.path.join(dst, GAME_EXE)) and not refresh):
@@ -281,8 +293,8 @@ def install(name=None, refresh=False, copier=None, source=None):
     if os.path.exists(os.path.join(dst, GAME_EXE)) and not refresh:
         # kept as it is (a deploy into it stays), but a top-level file game a has gained since is copied: a
         # steam_appid.txt written after the copy must reach b too, or b starts with no Steam and no Workshop
-        gained = [f for f in INSTALL_FILES if os.path.exists(os.path.join(src, f))
-                  and not os.path.exists(os.path.join(dst, f))]
+        gained = [] if off else [f for f in INSTALL_FILES if os.path.exists(os.path.join(src, f))
+                                 and not os.path.exists(os.path.join(dst, f))]
         if gained:
             copier(src, dst, gained)
         return dst, gained
@@ -982,10 +994,21 @@ def _launch_a(wait, wait_s, sleep, clock, front=None):
     return 1, "no port line in %s after %d s; game a pid %d (%s) is left running" % (log, wait_s, up, how)
 
 
+def version_guard(name):
+    """Raise Refused when the game's install does not read the RimWorld version our work expects (src/RimWorldVersion.txt),
+    or its version cannot be read. A named game is read after prepare, which makes its copy (from an install of the
+    expected version only)."""
+    import game_version
+    off = game_version.refusal(_n(name), game_dir(name))
+    if off:
+        raise Refused(off)
+
+
 @_named
 def launch(name=None, wait=False, wait_s=WAIT_S, sleep=time.sleep, clock=time.time, despite=None, front=None):
     """Start a game -> (exit code, text). Game a through Steam, or directly when Steam will not (fire_a); a named game
-    directly. Raises Refused for no Steam, or a direct start with no steam_appid.txt; a game already up is ok, with its
+    directly. Raises Refused for no Steam, a direct start with no steam_appid.txt, or a game whose Version.txt does not
+    read the expected RimWorld version (version_guard); a game already up is ok, with its
     pid. wait: until this run's log has the port line. Every start opens behind his windows and takes no focus
     (launch_behind.guarded); front="<reason>" (an owner sitting) lets it come to the front."""
     name = check_name(name or current())
@@ -998,10 +1021,12 @@ def launch(name=None, wait=False, wait_s=WAIT_S, sleep=time.sleep, clock=time.ti
     if not _steam_running():
         raise Refused("Steam is not running, and a game started now would have no Workshop mods (rw_game.sh up starts it)")
     if name == DEFAULT:
+        version_guard(name)
         line = list_line(name)
         rc, text = _launch_a(wait, wait_s, sleep, clock, front)
         return rc, "%s; %s" % (text, line)
     d = prepare(name)
+    version_guard(name)
     _need_appid("game %s" % name, name)
     line = list_line(name)
     rc, text = _launch_named(name, d, wait, wait_s, sleep, clock, front)

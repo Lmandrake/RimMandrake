@@ -2217,14 +2217,104 @@ def load_reading(now):
     return out
 
 
+# The RimWorld version guard's standing reading (RIMMANDRAKE_PROTECT_ONE_SIX_GAMES_STEAM_UPDATED_ARCHBIG; page
+# design/specs/2026-12-03-game-version-guard/boundary.md): each game here and on each ssh host either reads the version
+# our work expects (RimWorldExpectedVersion in src/Directory.Build.props) or is counted, and so is a Steam-managed game that Steam will update. A
+# host's games are read by its own clone's game_version.py, through the load reading's door and hang guard.
+# RM_OPS_GAMEVER (a JSON {key: check --json text}) stands in for every machine (a test).
+GAMEVER_KEY = "disk.rimworld_version_off"
+GAMEVER_REMOTE = "cd ~/rm/bench && python3 src/RimMandrake/Utils/game_version.py check --json --defer"
+
+
+def gamever_json(key, target, budget_s):
+    """-> ({expected, games: [row]}, None) or (None, why not)."""
+    canned = os.environ.get("RM_OPS_GAMEVER")
+    if canned:
+        try:
+            d = json.loads(canned)
+        except ValueError as e:
+            return None, "RM_OPS_GAMEVER is not JSON: %s" % e
+        text = d.get(key) if isinstance(d, dict) else None
+        if not isinstance(text, str):
+            return None, "RM_OPS_GAMEVER has no reading of %s" % key
+    elif target is None and key == "here":
+        try:
+            import game_version as GV
+            want, rows = GV.check()
+            return {"expected": want, "games": rows, "workshop": GV.workshop_check(rows, want, defer=True)}, None
+        except Exception as e:  # noqa: BLE001 - could not look is said, never read as a match
+            return None, "game_version.check: %s: %s" % (type(e).__name__, e)
+    elif not target:
+        return None, "no ssh door for %s (rimflow/run_host.py HOSTS)" % key
+    elif not live_store():
+        return None, "a pass on %s, not the live store: no ssh to %s" % (ops_dir(), key)
+    elif budget_s < LOAD_SSH_MIN_S:
+        return None, "the beat left %.1f s, under the %.0f s an ssh reading needs" % (budget_s, LOAD_SSH_MIN_S)
+    else:
+        try:
+            r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=%d" % max(1, min(10, int(budget_s))),
+                                target, GAMEVER_REMOTE], capture_output=True, text=True, timeout=budget_s,
+                               stdin=subprocess.DEVNULL)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            return None, "ssh %s: %s" % (target, e)
+        text = r.stdout
+        if r.returncode not in (0, 3):     # 3: a game is off, and the JSON says which
+            return None, "ssh %s exit %d: %s" % (target, r.returncode, ((r.stderr or "") + (r.stdout or "")).strip()[-300:])  # cut-ok: the tail of a remote error
+    try:
+        d = json.loads(text)
+        if not isinstance(d, dict) or not isinstance(d.get("games"), list):
+            raise ValueError("no games list")
+        return d, None
+    except ValueError as e:
+        return None, "%s: the reading is not check --json output: %s" % (key, e)
+
+
+def rimworld_version_reading(now):
+    """GAMEVER_KEY: MEASURED, how many games read another major.minor or will be updated by Steam, with a cause naming
+    each; UNMEASURED when no game could be read (never 0). Games that could not be read are named under `unread`."""
+    import game_version as GV
+    dl = beat_deadline()
+    budget = LOAD_SSH_MAX_S if dl is None else min(LOAD_SSH_MAX_S, dl - time.time() - LOAD_SSH_RESERVE_S)
+    off, unread, read = [], [], 0
+    for key, name, target in load_hosts():
+        d, why = gamever_json(key, target, budget)
+        if d is None:
+            unread.append("%s (%s)" % (name, why))
+            continue
+        for r in d["games"]:
+            o = GV.off(r) if isinstance(r, dict) and "name" in r else None
+            if o is None:
+                unread.append("%s %s (%s)" % (name, r.get("name", "?") if isinstance(r, dict) else "?",
+                                              r.get("could_not_look", "no reading") if isinstance(r, dict) else "no row"))
+                continue
+            read += 1
+            if o:
+                off.append("%s on %s: %s" % (r["name"], name, "RimWorld %s, expects %s" % (r["version"], r["expected"])
+                                             if not r["match"] else "Steam will update it (buildid %s, target %s)" % (
+                                                 (r.get("steam") or {}).get("buildid"), (r.get("steam") or {}).get("TargetBuildID"))))
+        ws = d.get("workshop") if isinstance(d.get("workshop"), dict) else {"could_not_look": "no Workshop reading"}
+        if "could_not_look" in ws:
+            unread.append("%s Workshop (%s)" % (name, ws["could_not_look"]))
+        for x in ws.get("lost") or []:
+            off.append("Workshop mod %s (%s) on %s, loaded by %s, lost RimWorld %s: %s" % (
+                x.get("packageId"), x.get("wsid"), name, ",".join(x.get("games") or []), d.get("expected"), x.get("why")))
+    if not read:
+        return {GAMEVER_KEY: U("no game's RimWorld version could be read: %s" % "; ".join(unread), "games")}
+    cause = ("games off the expected RimWorld version: " + "; ".join(off)) if off else "every game read reads the expected RimWorld version"
+    return {GAMEVER_KEY: M(len(off), "games off their RimWorld version, about to be updated by Steam, or loading a Workshop "
+                                     "mod that lost that version", off=off,
+                           unread=unread, cause=cause + ("; not read: " + "; ".join(unread) if unread else ""))}
+
+
 def c_disk(now, rules, ctx):
     # The three slow reads wait on subprocesses (find over the pool, git over the scratch clones and the seat and role
     # clones). They start first and overlap the rest: in series they took 21-29 s at load 45 on 2026-11-22, past the
     # sense phase's 15 s kill (RIMMANDRAKE_UNBLIND_OPS_DISK_FAMILY_TWENTY_OVERRUNS_STRAIGHT).
     from concurrent.futures import ThreadPoolExecutor
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    ex = ThreadPoolExecutor(max_workers=4)
+    ex = ThreadPoolExecutor(max_workers=5)
     f_load = ex.submit(load_reading, now)       # an ssh to each host: overlaps the slow reads below
+    f_ver = ex.submit(rimworld_version_reading, now)     # the same door, the same overlap
     try:
         import scratch_clone
         try:
@@ -2243,6 +2333,10 @@ def c_disk(now, rules, ctx):
             out.update(f_load.result())
         except Exception as e:  # noqa: BLE001 - this reading failing never costs the family's other points
             out[LOAD_KEY] = U("%s: %s" % (type(e).__name__, e), "machines")
+        try:
+            out.update(f_ver.result())
+        except Exception as e:  # noqa: BLE001 - this reading failing never costs the family's other points
+            out[GAMEVER_KEY] = U("%s: %s" % (type(e).__name__, e), "games")
         return out
     finally:
         ex.shutdown(wait=True)
@@ -5377,7 +5471,7 @@ disk.c_free_gb disk.c_used_gb disk.d_free_gb disk.d_used_gb disk.root_free_gb di
 disk.scratch_dirty_end disk.scratch_dirty_start disk.scratch_ok_age_h disk.scratch_outside_blind disk.scratch_outside_cap
 disk.scratch_outside_distressed disk.scratch_refused_gb disk.scratch_total_gb
 disk.pool_breach disk.pool_clones disk.pool_gb disk.pool_oldest_h disk.seat_dirt
-disk.whea_blind disk.whea_corrected_24h disk.whea_severe_24h
+disk.whea_blind disk.whea_corrected_24h disk.whea_severe_24h disk.rimworld_version_off
 disk.load_over_line disk.load5_here disk.load5_stevedesktop
 flow.closes_24h flow.lapsed_leases flow.untriaged_findings flow.verify_pass_24h
 process.share_24h process.share_7d

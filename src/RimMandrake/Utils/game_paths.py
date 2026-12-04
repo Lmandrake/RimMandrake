@@ -38,7 +38,7 @@ import os
 import re
 
 __all__ = ["MODS_CONFIG", "DEF_DUMP", "DUMP_ROOT", "CAPTURES", "PLAYER_LOG",
-           "PREV_LOG", "IDEOS", "SAVES", "WORKSHOP", "LOCAL_MODS", "GAME_DATA",
+           "PREV_LOG", "IDEOS", "SAVES", "WORKSHOP", "LOCAL_MODS", "GAME_DATA", "game_data", "WrongRimWorldData",
            "LOCALLOW", "STEAM", "GAME_DIR", "A_GAME_DIR", "resolve", "win_to_wsl", "wsl_to_win", "describe", "captures",
            "newest_capture", "KEEP_MARKER"]
 
@@ -205,18 +205,100 @@ SAVES = resolve(os.path.join(_LOW_WIN, "Saves"),
 WORKSHOP = resolve(os.path.join(_STEAM_WIN, r"workshop\content\294100"),
                    os.path.join(_STEAM_WSL, "workshop/content/294100"))
 LOCAL_MODS = resolve(os.path.join(_GAME_WIN, "Mods"), os.path.join(_GAME_WSL, "Mods"))
-GAME_DATA = resolve(os.path.join(_GAME_WIN, "Data"), os.path.join(_GAME_WSL, "Data"))
+_OWN_DATA = resolve(os.path.join(_GAME_WIN, "Data"), os.path.join(_GAME_WSL, "Data"))
+
+
+class WrongRimWorldData(RuntimeError):
+    """No install on this machine has a Data folder of the RimWorld version our work expects."""
+
+
+_DATA_SEEN = []
+
+
+def game_data():
+    """The Data folder (Core and DLC defs) of the RimWorld version our work expects (game_version.py; the one setting is
+    RimWorldExpectedVersion in src/Directory.Build.props): this game's own install when it reads that version, else
+    game a's (Steam's), else a named game's own copy (ArchSmall, Steve2), else a copy of that version under
+    <agent storage root>/backups. Raises
+    WrongRimWorldData, naming each install and its version, when none does: a reader never gets another version's defs.
+    2026-12-03 1:38 PM PST: Steam moved ArchBig to 1.7.5028 and every reader of GAME_DATA read 1.7 defs for 1.6 work
+    (design/specs/2026-12-03-game-version-guard/boundary.md). Read once per process."""
+    if _DATA_SEEN:
+        return _DATA_SEEN[0]
+    import sys
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import game_version as GV
+    try:
+        want = GV.expected()
+    except GV.CouldNotLook as e:
+        raise WrongRimWorldData("no RimWorld Data folder is given: %s" % e)
+    tried, seen = [], set()
+
+    def cands():
+        yield os.path.dirname(_OWN_DATA)
+        yield A_GAME_DIR
+        try:
+            import game_instance as GI
+            for n in GI.instances():
+                if n != GI.DEFAULT:
+                    yield GI.game_dir(n)
+        except Exception as e:  # noqa: BLE001 - a named game that cannot be listed is named in the refusal
+            tried.append("the named games' copies (%s: %s)" % (type(e).__name__, e))
+        try:
+            for d in GV.backups(want):
+                yield d
+        except GV.CouldNotLook as e:
+            tried.append("the %s copies under backups (%s)" % (want, e))
+    other = False
+    for d in cands():
+        key = os.path.normcase(os.path.realpath(d.replace("\\", "/")))
+        if key in seen:
+            continue
+        seen.add(key)
+        try:
+            line, mm = GV.installed(d)
+        except GV.CouldNotLook as e:
+            tried.append("%s (%s)" % (d, e))
+            continue
+        if mm == want:
+            _DATA_SEEN.append(os.path.join(d, "Data"))
+            return _DATA_SEEN[0]
+        other = True
+        tried.append("%s reads %s" % (d, line))
+    if not other:
+        # no install's version could be read at all (a fake install in a test, a machine with no game): no evidence of
+        # another version, so this game's own path, as before the guard
+        _DATA_SEEN.append(_OWN_DATA)
+        return _DATA_SEEN[0]
+    raise WrongRimWorldData("no RimWorld %s Data folder on this machine, so no def is read from another version: %s. "
+                            "Put a %s install back (Steam > RimWorld > Properties > Betas > version-%s) or copy one "
+                            "under <agent storage root>/backups/rimworld-%s*/RimWorld" % (
+                                want, "; ".join(tried) or "no install found", want, want, want))
+
+
+def __getattr__(name):
+    """GAME_DATA is read when a reader asks for it (`from game_paths import GAME_DATA` or game_paths.GAME_DATA), so a tool
+    that reads no game data never meets a refusal."""
+    if name == "GAME_DATA":
+        return game_data()
+    raise AttributeError("module %r has no attribute %r" % (__name__, name))
 
 
 def describe():
     """Print what resolved to what, and flag anything missing. Run this first
     when a script says a game file does not exist."""
+    try:
+        data = game_data()
+    except WrongRimWorldData as e:
+        data = "REFUSED: %s" % e
     rows = [("ModsConfig.xml", MODS_CONFIG), ("DefDump root", DUMP_ROOT),
             ("current capture", DEF_DUMP),
             ("Player.log", PLAYER_LOG), ("Ideos/", IDEOS),
             ("Saves/", SAVES),
             ("workshop/294100", WORKSHOP), ("Mods/", LOCAL_MODS),
-            ("Data/", GAME_DATA), ("game dir", GAME_DIR)]
+            ("Data/", data), ("game dir", GAME_DIR)]
     width = max(len(n) for n, _ in rows)
     for name, path in rows:
         print("  %-*s  %-7s %s" % (width, name,

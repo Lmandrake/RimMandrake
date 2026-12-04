@@ -78,13 +78,15 @@ def fake_install(top):
         os.makedirs(os.path.join(a, d), exist_ok=True)
     for f in ("RimWorldWin64.exe", "UnityPlayer.dll", "Version.txt", "steam_appid.txt", "Mods/SomeLib/About/About.xml"):
         with open(os.path.join(a, f), "w") as fh:
-            fh.write("x")
+            fh.write("1.6.4871 rev590\n" if f == "Version.txt" else "x")   # game_paths gives Data of the expected version
     os.makedirs(os.path.join(top, "steamapps", "workshop", "content", "294100"), exist_ok=True)
     b = os.path.join(top, "instances", "b")
     for d in ("Config", "game/Mods", "game/Data", "game/BridgeTools/JawaBench"):
         os.makedirs(os.path.join(b, d), exist_ok=True)
     with open(os.path.join(b, "game", "RimWorldWin64.exe"), "w") as fh:
         fh.write("x")
+    with open(os.path.join(b, "game", "Version.txt"), "w") as fh:
+        fh.write("1.6.4871 rev590\n")
     with open(os.path.join(b, "Config", "ModsConfig.xml"), "w") as fh:
         fh.write("<ModsConfigData><version>1.6</version><activeMods><li>ludeon.rimworld</li></activeMods>"
                  "</ModsConfigData>")
@@ -99,6 +101,7 @@ def sub_env(top, game=None, **extra):
         env.pop(k, None)
     env.update(RM_STEAMAPPS=os.path.join(top, "steamapps"), RM_INSTANCES_ROOT=os.path.join(top, "instances"),
                RM_GAME_USERDATA=os.path.join(top, "low"), RM_GAME_LOGDIR=os.path.join(top, "low"),
+               RM_GAME_BACKUPS_ROOT=os.path.join(top, "storage"),   # never this machine's 1.6 backups
                PYTHONDONTWRITEBYTECODE="1")
     if game:
         env["RM_GAME_INSTANCE"] = game

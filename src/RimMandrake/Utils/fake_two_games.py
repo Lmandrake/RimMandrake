@@ -248,7 +248,8 @@ class World:
         os.makedirs(os.path.join(self.game_dir, "BridgeTools", "JawaBench"))
         for rel in ("RimWorldWin64.exe", "Version.txt", os.path.join("Mods", "SomeLib", "About.xml")):
             with open(os.path.join(self.game_dir, rel), "w") as f:
-                f.write("fake")
+                # Version.txt reads the version our work expects: launch and install read it (game_version.py)
+                f.write("1.6.4871 rev590\n" if rel == "Version.txt" else "fake")
         self.env = {k: v for k, v in os.environ.items()
                     if not k.startswith(("GABP_", "RM_GAME_", "RIMFLOW_", "RM_HOST", "WSLENV"))}
         self.env.update(PATH=self.bin + os.pathsep + os.environ["PATH"], RM_INSTANCES_ROOT=self.root,
@@ -256,6 +257,10 @@ class World:
                         FAKE_GAME_SCRIPT=self.game_script, FAKE_KILL_LOG=self.kill_log, PYTHONDONTWRITEBYTECODE="1",
                         FAKE_A_LOGDIR=self.a_dir,
                         RM_DATA_ROOT=os.path.join(self.tmp, "data"),
+                        # the version guard (game_version.py) reads no exception, backup or cache of this machine
+                        RM_GAME_VERSIONS_FILE=os.path.join(self.tmp, "game_versions.json"),
+                        RM_GAME_BACKUPS_ROOT=os.path.join(self.tmp, "storage"),
+                        RM_GAME_VERSION_CACHE=os.path.join(self.tmp, "workshop_check.json"),
                         # a fake machine has no audio devices: rw_game.sh's audio route step (game_audio_route.ps1) is off;
                         # selftest_rw_game_audio_route.py tests that step
                         RW_GAME_AUDIO_TO="")

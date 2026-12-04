@@ -1,0 +1,465 @@
+#!/usr/bin/env python3
+r"""game_version.py - does each game of this machine read the RimWorld version that our work expects?
+
+Page: design/specs/2026-12-03-game-version-guard/boundary.md (RIMMANDRAKE_PROTECT_ONE_SIX_GAMES_STEAM_UPDATED_ARCHBIG).
+On 2026-12-03 at 1:38 PM PST Steam replaced ArchBig's RimWorld 1.6 with 1.7.5028 rev893 (the public branch moved to
+1.7; AutoUpdateBehavior 0). Every mod, the bridge, the def dump and the canonical save are 1.6, and nothing read a
+version before it launched or copied a game.
+
+The one setting is the element RimWorldExpectedVersion in src/Directory.Build.props (a major.minor): MSBuild chooses the
+assemblies the mods build against by it, and this module reads the same element. Every tool that stages a build already
+carries that file. To move the project to another version, change that element (the owner's decision).
+
+    python3 src/RimMandrake/Utils/game_version.py expected          the major.minor our work expects
+    python3 src/RimMandrake/Utils/game_version.py check [--json]    one line per game of this machine
+    python3 src/RimMandrake/Utils/game_version.py refuse [<game>]   nothing and exit 0 when the game may start;
+                                                                     else the refusal and exit 3
+
+Exit: 0 every game reads the expected version (check) / may start (refuse); 3 a game reads another version or Steam
+will update it; 2 could not look.
+"""
+import argparse
+import glob
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+VERSION_FILE = os.path.join(REPO, "src", "Directory.Build.props")
+SETTING = "RimWorldExpectedVersion in src/Directory.Build.props"
+FILE_ENV = "RM_RIMWORLD_VERSION_FILE"       # a test's own props file (or one line, major.minor); never a second setting
+GAMES_FILE = os.path.join(HERE, "game_versions.json")   # per-game exceptions to the project's version
+GAMES_ENV = "RM_GAME_VERSIONS_FILE"                     # a test's own exceptions file
+_ELEM = re.compile(r"<RimWorldExpectedVersion\b[^>]*>([^<]*)</RimWorldExpectedVersion>")
+APPMANIFEST = "appmanifest_294100.acf"
+BACKUP_GLOB = "rimworld-%s*"                # the copies under <agent storage root>/backups (2026-12-03)
+EX_OK, EX_BLIND, EX_OFF = 0, 2, 3
+_MM = re.compile(r"^\s*(\d+)\.(\d+)\s*$")
+_VER = re.compile(r"^\s*(\d+)\.(\d+)\.(\d+)")
+
+
+class CouldNotLook(RuntimeError):
+    pass
+
+
+def setting_path():
+    return os.environ.get(FILE_ENV, "").strip() or VERSION_FILE
+
+
+def expected(path=None):
+    """The major.minor of the setting (the RimWorldExpectedVersion element of a props file, else the file's first line).
+    Raises CouldNotLook for an absent file, a missing element or a malformed value: never a default."""
+    p = path or setting_path()
+    try:
+        with open(p, encoding="utf-8-sig") as f:
+            text = f.read()
+    except OSError as e:
+        raise CouldNotLook("the expected RimWorld version %s cannot be read: %s" % (p, e))
+    el = _ELEM.findall(text)
+    if "<Project" in text and len(el) != 1:
+        raise CouldNotLook("%s holds %d RimWorldExpectedVersion elements, not one" % (p, len(el)))
+    val = el[0] if el else (text.strip().splitlines()[0] if text.strip() else "")
+    m = _MM.match(val)
+    if not m:
+        raise CouldNotLook("the expected RimWorld version %s holds %r, not one major.minor such as 1.6" % (p, val[:40]))
+    return "%s.%s" % (m.group(1), m.group(2))
+
+
+def exceptions(path=None):
+    """{game name: major.minor} of the games that run another version than the project's. Raises CouldNotLook for a
+    file that cannot be read or holds a value that is not a major.minor (an absent file: no exceptions)."""
+    p = path or os.environ.get(GAMES_ENV, "").strip() or GAMES_FILE
+    if not os.path.exists(p):
+        return {}
+    try:
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f).get("games") or {}
+    except (OSError, ValueError, AttributeError) as e:
+        raise CouldNotLook("%s cannot be read: %s" % (p, e))
+    bad = {k: v for k, v in d.items() if not isinstance(v, str) or not _MM.match(v)}
+    if bad:
+        raise CouldNotLook("%s holds values that are not a major.minor: %s" % (p, bad))
+    return {k.lower(): v.strip() for k, v in d.items()}
+
+
+def expected_for(label):
+    """The major.minor game `label` (its name, e.g. ArchBig) expects: its exception, else the project's."""
+    return exceptions().get((label or "").lower()) or expected()
+
+
+def installed(install_dir):
+    """-> (Version.txt's first line, its major.minor). Raises CouldNotLook when the file is absent or unparsable."""
+    p = os.path.join(install_dir, "Version.txt")
+    try:
+        with open(p, encoding="utf-8-sig", errors="replace") as f:
+            line = f.readline().strip()
+    except OSError as e:
+        raise CouldNotLook("%s cannot be read: %s" % (p, e))
+    m = _VER.match(line)
+    if not m:
+        raise CouldNotLook("%s holds %r, not a RimWorld version" % (p, line[:40]))
+    return line, "%s.%s" % (m.group(1), m.group(2))
+
+
+def _game_name(name):
+    import game_instance as G
+    return G._n(name)
+
+
+def storage_root():
+    """The agent storage root: RM_GAME_BACKUPS_ROOT (a test's own), else Lodestar's helper. Raises CouldNotLook."""
+    root = os.environ.get("RM_GAME_BACKUPS_ROOT", "").strip()
+    if root:
+        return root
+    import subprocess
+    try:
+        r = subprocess.run([sys.executable, os.path.expanduser("~/dev/Lodestar/bin/lib/agent_storage.py")],
+                           capture_output=True, text=True,
+                           timeout=30)  # budget: danger=a hung helper holds a launch refusal or a beat; evidence=it prints one line from a config read; longest=1s (one measured run, 2026-12-03)
+    except (OSError, subprocess.SubprocessError) as e:
+        raise CouldNotLook("the agent storage root cannot be read: %s" % e)
+    if r.returncode != 0 or not r.stdout.strip():
+        raise CouldNotLook("the agent storage root cannot be read: agent_storage.py exit %d: %s" % (
+            r.returncode, (r.stderr or "").strip()[-200:]))   # cut-ok: the tail of a helper's error
+    return r.stdout.strip()
+
+
+def backups(want):
+    """Each install copy of `want` under <agent storage root>/backups (holds a Version.txt that reads it). Raises
+    CouldNotLook when the storage root cannot be read."""
+    out = []
+    for d in sorted(glob.glob(os.path.join(storage_root(), "backups", BACKUP_GLOB % want, "RimWorld"))):
+        try:
+            if installed(d)[1] == want:
+                out.append(d)
+        except CouldNotLook:
+            continue        # a copy whose version cannot be read is not offered
+    return out
+
+
+def refusal(label, install_dir, act="start", want=None, copies=None, expecter=None):
+    """None when install_dir reads the expected major.minor; else the refusal text: the game, both versions and the ways
+    through. expecter: the game whose expectation `want` is (a copy's target), else `label`. A version that cannot be
+    read (either one) is a refusal too, with its reason."""
+    expecter = expecter or label
+    try:
+        want = want or expected_for(expecter)
+    except CouldNotLook as e:
+        return "%s: will not %s %s: %s" % (label, act, install_dir, e)
+    try:
+        line, mm = installed(install_dir)
+    except CouldNotLook as e:
+        return "%s: will not %s it: its RimWorld version could not be read (%s); %s expects %s" % (label, act, e, expecter, want)
+    if mm == want:
+        return None
+    unlisted = ""
+    if copies is None:
+        try:
+            copies = backups(want)
+        except CouldNotLook as e:
+            copies, unlisted = [], " (the %s copies could not be listed: %s)" % (want, e)
+    return ("%s: will not %s it: its install %s reads RimWorld %s, and %s expects %s (%s, or its line in %s). "
+            "To go on: use a game that reads %s (`python3 src/RimMandrake/Utils/game_version.py check`)%s; or, once the "
+            "owner decides that %s runs %s, change its line in %s" % (
+                label, act, install_dir, line, expecter, want, SETTING, os.path.basename(GAMES_FILE), want,
+                (", or the %s copy %s" % (want, " or ".join(copies)) if copies else "") + unlisted, expecter, mm,
+                os.path.relpath(GAMES_FILE, REPO)))
+
+
+def steam_manifest(install_dir):
+    """The appmanifest beside a Steam-managed install (<steamapps>/common/RimWorld), as a dict of its fields, or None
+    when the install is not under a steamapps folder. Raises CouldNotLook when the manifest should be there and is not."""
+    common = os.path.dirname(os.path.normpath(install_dir))
+    if os.path.basename(common).lower() != "common":
+        return None
+    p = os.path.join(os.path.dirname(common), APPMANIFEST)
+    try:
+        with open(p, encoding="utf-8", errors="replace") as f:
+            text = f.read()
+    except OSError as e:
+        raise CouldNotLook("%s cannot be read: %s" % (p, e))
+    fields = {}
+    for k in ("buildid", "TargetBuildID", "AutoUpdateBehavior", "StateFlags", "ScheduledAutoUpdate", "BetaKey"):
+        m = re.search(r'"%s"\s+"([^"]*)"' % k, text, re.I)
+        fields[k] = m.group(1) if m else None
+    return fields
+
+
+def row(name, install_dir, project, label=None):
+    """One game's reading: {game, name, dir, expected, version, major_minor, match, steam?, steam_update_pending?} or
+    {..., could_not_look}. A pending Steam update counts only on a game that expects the project's version: a game kept
+    on another version (ArchBig on 1.7) may take that version's updates."""
+    label = label or _game_name(name)
+    want = exceptions().get(label.lower()) or project
+    r = {"game": name, "name": label, "dir": install_dir, "expected": want}
+    try:
+        r["version"], r["major_minor"] = installed(install_dir)
+        r["match"] = r["major_minor"] == want
+    except CouldNotLook as e:
+        r["could_not_look"] = str(e)
+        return r
+    try:
+        m = steam_manifest(install_dir)
+    except CouldNotLook as e:
+        r["steam"] = {"could_not_look": str(e)}
+        return r
+    if m is not None:
+        r["steam"] = m
+        tgt, have = m.get("TargetBuildID"), m.get("buildid")
+        r["steam_update_pending"] = bool(tgt and have and tgt not in ("0", have)) and want == project
+    return r
+
+
+def check(games=None):
+    """-> (the project's major.minor, [row]) for each game of this machine (game_instance.instances()), or the given
+    [(name, install_dir)] or [(name, install_dir, label)]. Raises CouldNotLook when the setting cannot be read."""
+    want = expected()
+    if games is None:
+        import game_instance as G
+        games = [(n, G.game_dir(n)) for n in G.instances()]
+    return want, [row(*g[:2], want, *(g[2:3])) for g in games]
+
+
+# The Workshop danger that stays (the Conductor, ct_000594): a Workshop mod that drops its 1.6 files while a 1.6 game
+# still loads it. Each game that expects the project's version and reads it: every mod of its ModsConfig.xml that loads
+# from the Workshop (not from the game's own Mods folder) must still name the project's version in supportedVersions,
+# and must not have version folders of a newer version with none of the project's. Cached by the mtimes of the
+# Workshop's appworkshop_294100.acf and of each list, so a beat reads three files unless Steam or a list changed.
+_VDIR = re.compile(r"^v?(\d+)\.(\d+)$", re.I)
+CACHE_ENV = "RM_GAME_VERSION_CACHE"
+
+
+def _active_ids(path):
+    import xml.etree.ElementTree as ET
+    root = ET.parse(path).getroot()
+    act = root.find("activeMods")
+    return [(li.text or "").strip().lower() for li in (act.findall("li") if act is not None else []) if (li.text or "").strip()]
+
+
+def _about(folder):
+    """(packageId, [supportedVersions], [version folder names], LoadFolders text or '') of a mod folder, or None."""
+    for c in ("About/About.xml", "About/about.xml", "about/About.xml", "about/about.xml"):
+        p = os.path.join(folder, c)
+        try:
+            with open(p, encoding="utf-8-sig", errors="replace") as f:
+                raw = f.read()
+            break
+        except OSError:
+            continue
+    else:
+        return None
+    m = re.search(r"<packageId>\s*([^<]+?)\s*</packageId>", raw, re.I)
+    sv = re.search(r"<supportedVersions>(.*?)</supportedVersions>", raw, re.I | re.S)
+    vers = [v.strip() for v in re.findall(r"<li>\s*([^<]+?)\s*</li>", sv.group(1))] if sv else []
+    try:
+        top = os.listdir(folder)
+    except OSError:
+        top = []
+    lf = ""
+    for x in top:
+        if x.lower() == "loadfolders.xml":
+            try:
+                with open(os.path.join(folder, x), encoding="utf-8-sig", errors="replace") as f:
+                    lf = f.read()
+            except OSError:
+                pass
+    return ((m.group(1).strip().lower() if m else ""), vers, [x for x in top if _VDIR.match(x)], lf)
+
+
+def lacks(want, about):
+    """The reason a mod folder holds no files for `want`, or None."""
+    _pid, vers, vdirs, lf = about
+    if want not in vers:
+        return "supportedVersions %s lacks %s" % (",".join(vers) or "(none)", want)
+    wt = tuple(int(x) for x in want.split("."))
+    have = {tuple(int(g) for g in _VDIR.match(d).groups()) for d in vdirs}
+    newer = [v for v in have if v > wt]
+    if newer and wt not in have and not re.search(r"<v%s>" % re.escape(want), lf or "", re.I):
+        return "version folders %s, none for %s" % (",".join(sorted(vdirs)), want)
+    return None
+
+
+def _cache_path():
+    """The Workshop check's cache file. Raises CouldNotLook when the storage root cannot be read."""
+    p = os.environ.get(CACHE_ENV, "").strip()
+    return p or os.path.join(storage_root(), "scratch", "game_version", "workshop_check.json")
+
+
+WARM_LOCK_S = 600   # a rebuild lock older than this is a dead rebuild's (a cold rebuild took 10.4 s, 2026-12-03)
+
+
+def _warm_in_background(cache):
+    """Start `game_version.py check` detached (it rebuilds the cache), unless a rebuild holds the lock. -> what happened."""
+    import subprocess
+    import time
+    lock = cache + ".warming"
+    try:
+        if os.path.exists(lock) and time.time() - os.path.getmtime(lock) < WARM_LOCK_S:
+            said = "a rebuild runs"
+        else:
+            os.makedirs(os.path.dirname(cache), exist_ok=True)
+            with open(lock, "w") as f:
+                f.write(str(os.getpid()))
+            subprocess.Popen([sys.executable, os.path.abspath(__file__), "check", "--unlock", lock],
+                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                             start_new_session=True, env=dict(os.environ))
+            said = "started now"
+    except OSError as e:
+        said = "the rebuild could not start: %s" % e
+    return said
+
+
+def workshop_check(rows, project, workshop=None, configs=None, defer=False):
+    """{"games": [names], "checked": n, "lost": [{game(s), packageId, wsid, why}]} for the Workshop mods that each game
+    expecting `project` (and reading it) loads; {"could_not_look": why} when the Workshop or a list cannot be read."""
+    games = [r for r in rows if r.get("match") and r.get("expected") == project]
+    if not games:
+        return {"games": [], "checked": 0, "lost": []}
+    try:
+        if workshop is None:
+            import game_paths
+            workshop = game_paths.WORKSHOP
+        acf = os.path.join(os.path.dirname(os.path.dirname(os.path.normpath(workshop))), "appworkshop_294100.acf")
+        if configs is None:
+            import game_instance as G
+            configs = {r["name"]: G.mods_config(r["game"]) for r in games}
+        key = [os.path.getmtime(acf)] + [os.path.getmtime(configs[r["name"]]) for r in games]
+    except (OSError, KeyError, ImportError) as e:
+        return {"could_not_look": "Workshop or list not readable: %s" % e}
+    try:
+        cache = _cache_path()
+    except CouldNotLook as e:
+        cache, nocache = None, str(e)
+    if cache is None and defer:
+        return {"could_not_look": "no cache for the Workshop reading (%s), and this pass may not read it cold" % nocache}
+    if cache:
+        try:
+            with open(cache, encoding="utf-8") as f:
+                got = json.load(f)
+            if got.get("key") == key and got.get("workshop") == workshop and got.get("project") == project:
+                return got["result"]
+        except (OSError, ValueError, AttributeError):
+            pass
+        if defer:   # a beat with a short deadline: rebuild beside it, read it next beat
+            return {"could_not_look": "the Workshop reading is being rebuilt (Steam or a list changed since the last; %s); "
+                                      "the next pass reads it" % _warm_in_background(cache)}
+    try:
+        want = {}
+        for r in games:
+            local = set()
+            mods = os.path.join(r["dir"], "Mods")
+            for d in (os.listdir(mods) if os.path.isdir(mods) else []):
+                a = _about(os.path.join(mods, d))
+                if a and a[0]:
+                    local.add(a[0])
+            for pid in _active_ids(configs[r["name"]]):
+                if pid not in local:
+                    want.setdefault(pid, []).append(r["name"])
+        lost, checked = [], 0
+        for d in sorted(os.listdir(workshop)):
+            a = _about(os.path.join(workshop, d))
+            if not a or a[0] not in want:
+                continue
+            checked += 1
+            why = lacks(project, a)
+            if why:
+                lost.append({"games": want[a[0]], "packageId": a[0], "wsid": d, "why": why})
+    except (OSError, ValueError, SyntaxError) as e:     # ET.ParseError is a SyntaxError
+        return {"could_not_look": "Workshop or list not readable: %s: %s" % (type(e).__name__, e)}
+    result = {"games": [r["name"] for r in games], "checked": checked, "lost": lost}
+    if cache:
+        try:
+            os.makedirs(os.path.dirname(cache), exist_ok=True)
+            tmp = cache + ".tmp%d" % os.getpid()
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump({"key": key, "workshop": workshop, "project": project, "result": result}, f)
+            os.replace(tmp, cache)
+        except OSError:
+            pass
+    return result
+
+
+def off(r):
+    """True when a row reads another version or Steam will update it; None when it could not be read."""
+    if "could_not_look" in r:
+        return None
+    return (not r["match"]) or bool(r.get("steam_update_pending"))
+
+
+def line(r):
+    if "could_not_look" in r:
+        return "%-9s COULD NOT LOOK: %s" % (r["name"], r["could_not_look"])
+    s = "%-9s %-18s %s  %s" % (r["name"], r["version"], "ok" if r["match"] else "OFF (expects %s)" % r["expected"], r["dir"])
+    st = r.get("steam")
+    if st:
+        if "could_not_look" in st:
+            s += "  | Steam manifest: COULD NOT LOOK (%s)" % st["could_not_look"]
+        else:
+            s += "  | Steam buildid %s target %s AutoUpdateBehavior %s BetaKey %r%s" % (
+                st.get("buildid"), st.get("TargetBuildID"), st.get("AutoUpdateBehavior"), st.get("BetaKey") or "",
+                "  STEAM WILL UPDATE IT" if r.get("steam_update_pending") else "")
+    return s
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="game_version.py", description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("expected")
+    s = sub.add_parser("check")
+    s.add_argument("--json", action="store_true")
+    s.add_argument("--defer", action="store_true", help="a stale Workshop reading is rebuilt in the background, not now")
+    s.add_argument("--unlock", default=None, help=argparse.SUPPRESS)   # the background rebuild's own lock, removed at end
+    s = sub.add_parser("refuse")
+    s.add_argument("game", nargs="?")
+    a = ap.parse_args(argv)
+    try:
+        if a.cmd == "expected":
+            print(expected())
+            return EX_OK
+        if a.cmd == "refuse":
+            import game_instance as G
+            name = G.check_name(a.game or G.current())
+            why = refusal(_game_name(name), G.game_dir(name))
+            if why:
+                print("REFUSED: %s" % why, file=sys.stderr)
+                return EX_OFF
+            return EX_OK
+        want, rows = check()
+    except CouldNotLook as e:
+        print("COULD NOT LOOK: %s" % e, file=sys.stderr)
+        return EX_BLIND
+    try:
+        ws = workshop_check(rows, want, defer=a.defer)
+    finally:
+        if a.unlock:
+            try:
+                os.remove(a.unlock)
+            except OSError:
+                pass
+    if a.json:
+        print(json.dumps({"expected": want, "games": rows, "workshop": ws}))
+    else:
+        print("expected RimWorld %s (%s)" % (want, SETTING))
+        for r in rows:
+            print(line(r))
+        if "could_not_look" in ws:
+            print("Workshop: COULD NOT LOOK: %s" % ws["could_not_look"])
+        else:
+            print("Workshop: %d mod(s) that %s load(s) checked for %s; %d lost it%s" % (
+                ws["checked"], ", ".join(ws["games"]) or "no %s game" % want, want, len(ws["lost"]),
+                "".join("\n  LOST %s (%s) for %s: %s" % (x["packageId"], x["wsid"], ",".join(x["games"]), x["why"])
+                        for x in ws["lost"])))
+    offs = [off(r) for r in rows]
+    if any(o for o in offs) or ws.get("lost"):
+        return EX_OFF
+    if "could_not_look" in ws:
+        return EX_BLIND
+    return EX_BLIND if any(o is None for o in offs) else EX_OK
+
+
+if __name__ == "__main__":
+    sys.exit(main())

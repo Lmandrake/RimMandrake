@@ -612,6 +612,9 @@ def kept_copy_outlives_a():
     os.makedirs(src)
     os.makedirs(dst)
     open(os.path.join(dst, G.GAME_EXE), "w").close()
+    for d in (src, dst):    # both read the expected version (a whole copy has its Version.txt): this test is about the exe
+        with open(os.path.join(d, "Version.txt"), "w") as f:
+            f.write("1.6.4871 rev590\n")
     keep = G.game_dir
     G.game_dir = lambda name=None: dst
     try:

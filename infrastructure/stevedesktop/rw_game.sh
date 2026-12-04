@@ -28,6 +28,7 @@ set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 [ -n "${RM_STEAMAPPS:-}" ] || . "$HERE/testcentre_env.sh"
 GI="$HERE/../../src/RimMandrake/Utils/game_instance.py"
+GV="$HERE/../../src/RimMandrake/Utils/game_version.py"
 NAMED=
 case "${RM_GAME_INSTANCE:-a}" in
     a|A) ;;
@@ -131,6 +132,9 @@ wait_for_pid() {
 up() {
     local pid; pid=$(pid_of) || { echo "REFUSED: the game list could not be read; not starting a game on a guess"; return 2; }
     if [ -n "$pid" ]; then echo "already running (pid $pid)"; status; return 0; fi
+    # game a reads the RimWorld version our work expects, or starts not at all (a named game: game_instance.launch reads
+    # it); design/specs/2026-12-03-game-version-guard/boundary.md
+    if [ -z "$NAMED" ]; then python3 "$GV" refuse a || return 3; fi
     steam_up || return 2
     local armed=1
     if [ -n "$NAMED" ]; then

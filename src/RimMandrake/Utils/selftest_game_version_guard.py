@@ -1,0 +1,393 @@
+#!/usr/bin/env python3
+"""selftest_game_version_guard.py - the RimWorld version guard (design/specs/2026-12-03-game-version-guard/boundary.md).
+
+One section per promise of the page, named as the promise. Fake installs and fake games (fake_two_games.py); no game,
+no Windows, no Steam. The MSBuild promise is read here from the props text; its real build was read red and green with
+dotnet on Archmagi (the commit names the logs).
+"""
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.dont_write_bytecode = True
+import fake_two_games as F  # noqa: E402
+import game_instance as G  # noqa: E402
+
+FAILS = []
+OLD, NEW = "1.6.4871 rev590\n", "1.7.5028 rev893\n"
+
+
+def check(ok, msg):
+    print(("ok   " if ok else "FAIL ") + msg)
+    if not ok:
+        FAILS.append(msg)
+
+
+def _gv():
+    try:
+        import game_version
+        return game_version
+    except ImportError as e:
+        check(False, "game_version.py imports (%s)" % e)
+        return None
+
+
+def _write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        f.write(text)
+
+
+def t_the_expected_version_is_one_setting(tmp):
+    GV = _gv()
+    if not GV:
+        return
+    real = GV.expected(os.path.join(F.REPO, "src", "Directory.Build.props"))
+    check(re.match(r"^\d+\.\d+$", real or "") is not None, "the repo's props name one major.minor: %r" % real)
+    props = os.path.join(tmp, "p.props")
+    _write(props, "<Project><PropertyGroup><RimWorldExpectedVersion Condition=\"x\">1.6</RimWorldExpectedVersion>"
+                  "</PropertyGroup></Project>")
+    check(GV.expected(props) == "1.6", "a props file's element is read")
+    for name, text in (("absent", None), ("empty", ""), ("words", "one point six\n"),
+                       ("no element", "<Project></Project>"),
+                       ("two elements", "<Project><RimWorldExpectedVersion>1.6</RimWorldExpectedVersion>"
+                                        "<RimWorldExpectedVersion>1.7</RimWorldExpectedVersion></Project>")):
+        p = os.path.join(tmp, "bad_" + name.replace(" ", "_"))
+        if text is not None:
+            _write(p, text)
+        try:
+            got = GV.expected(p)
+            check(False, "a setting %s is could-not-look, never a default (got %r)" % (name, got))
+        except GV.CouldNotLook:
+            check(True, "a setting %s is could-not-look, never a default" % name)
+
+
+def t_a_launch_of_a_game_of_another_version_is_refused(w):
+    _write(os.path.join(w.game_dir, "Version.txt"), NEW)
+    r = w.gi("launch", "a")
+    check(r.returncode == G.EX_REFUSED and "1.7.5028" in r.stderr and "1.6" in r.stderr and "RimWorldExpectedVersion" in r.stderr,
+          "launch a of a 1.7 install refuses, naming both versions and the setting (rc %s: %s)" % (r.returncode, r.stderr.strip()[-300:]))
+    check(w.gi("pid", "a").stdout.strip() == "" and w.log_lines("cmd") == [], "the refused launch of a started nothing")
+    # the named game: its own copy reads 1.7 (game a's stays 1.6)
+    _write(os.path.join(w.game_dir, "Version.txt"), OLD)
+    bgame = os.path.join(w.b_dir, "game")
+    r = w.gi("install", "b")
+    _write(os.path.join(bgame, "Version.txt"), NEW)
+    r = w.gi("launch", "b")
+    check(r.returncode == G.EX_REFUSED and "1.7.5028" in r.stderr and w.gi("pid", "b").stdout.strip() == "",
+          "launch b of its own 1.7 copy refuses and starts nothing (rc %s: %s)" % (r.returncode, r.stderr.strip()[-200:]))
+    _write(os.path.join(bgame, "Version.txt"), "not a version\n")   # a deleted one is copied again from game a's 1.6
+    r = w.gi("launch", "b")
+    check(r.returncode == G.EX_REFUSED and "could not be read" in r.stderr and w.gi("pid", "b").stdout.strip() == "",
+          "launch b whose Version.txt cannot be read refuses with the reason (rc %s: %s)" % (r.returncode, r.stderr.strip()[-200:]))
+    _write(os.path.join(bgame, "Version.txt"), OLD)
+
+
+def t_rw_game_up_refuses_game_a_of_another_version(w):
+    sh = os.path.join(w.repo, "infrastructure/stevedesktop/rw_game.sh")
+    _write(os.path.join(w.game_dir, "Version.txt"), NEW)
+    r = w.run([sh, "up"], RW_GAME_GUARDED="1", FAKE_NO_STEAM="1")
+    check(r.returncode == 3 and "1.7.5028" in (r.stdout + r.stderr) and w.gi("pid", "a").stdout.strip() == ""
+          and "Steam not running" not in r.stdout,
+          "rw_game.sh up of a 1.7 game a exits 3 before Steam or the game (rc %s: %s %s)" % (
+              r.returncode, r.stdout.strip()[-200:], r.stderr.strip()[-200:]))
+    _write(os.path.join(w.game_dir, "Version.txt"), OLD)
+
+
+def t_a_launch_of_a_game_of_the_expected_version_goes_on(w):
+    _write(os.path.join(w.game_dir, "Version.txt"), OLD)
+    r = w.gi("launch", "b")
+    b = w.gi("pid", "b").stdout.strip()
+    check(r.returncode == 0 and b.isdigit(), "launch b of a 1.6 copy starts it (rc %s: %s %s)" % (
+        r.returncode, r.stdout.strip()[-200:], r.stderr.strip()[-200:]))
+    if b.isdigit():
+        w.gi("stop", b, "--instance", "b")
+        F.wait_dead(int(b))
+
+
+def _install_case(tmp, src_ver, dst_has_exe, refresh, dst_has_appid=False):
+    case = tempfile.mkdtemp(dir=tmp)
+    src, dst = os.path.join(case, "a"), os.path.join(case, "b", "game")
+    os.makedirs(src)
+    os.makedirs(dst)
+    for f in (G.GAME_EXE, "steam_appid.txt"):
+        _write(os.path.join(src, f), "x")
+    if src_ver is not None:
+        _write(os.path.join(src, "Version.txt"), src_ver)
+    if dst_has_exe:
+        _write(os.path.join(dst, G.GAME_EXE), "x")
+        _write(os.path.join(dst, "Version.txt"), OLD)
+    if dst_has_appid:
+        _write(os.path.join(dst, "steam_appid.txt"), "294100")
+    calls = []
+    keep = G.game_dir
+    G.game_dir = lambda name=None: dst
+    try:
+        try:
+            def copier(s_, d_, files=None):
+                calls.append((s_, d_, files))
+                for f in files or []:
+                    shutil.copy(os.path.join(s_, f), os.path.join(d_, f))
+            got = G.install("b", refresh=refresh, source=src, copier=copier)
+            return got, None, calls, dst
+        except Exception as e:  # noqa: BLE001
+            return None, e, calls, dst
+    finally:
+        G.game_dir = keep
+
+
+def t_no_copy_is_made_from_an_install_of_another_version(tmp):
+    for label, ver, has, ref in (("a first copy", NEW, False, False), ("a refresh", NEW, True, True),
+                                 ("a first copy from an unreadable version", None, False, False)):
+        got, err, calls, _ = _install_case(tmp, ver, has, ref)
+        check(isinstance(err, (G.Refused, G.InstanceError)) and calls == [] and "1.6" in str(err),
+              "%s from a %s source is refused and copies nothing (%r, %d copies)" % (label, ver and ver.strip(), err, len(calls)))
+    got, err, calls, _ = _install_case(tmp, OLD, False, False)
+    check(err is None and calls, "a first copy from a 1.6 source goes on (%r)" % err)
+
+
+def t_a_kept_copy_takes_no_file_from_a_source_of_another_version(tmp):
+    got, err, calls, dst = _install_case(tmp, NEW, True, False)
+    check(err is None and got == (dst, []) and calls == [],
+          "a kept copy takes nothing from a 1.7 source, though it lacks steam_appid.txt (%r, %r, %d copies)" % (got, err, len(calls)))
+    got, err, calls, dst = _install_case(tmp, OLD, True, False)
+    check(err is None and got == (dst, ["steam_appid.txt"]) and len(calls) == 1,
+          "a kept copy still gains a missing top-level file from a 1.6 source (%r, %r)" % (got, err))
+
+
+def t_the_reading_counts_each_game_off_the_expected_version(tmp):
+    GV = _gv()
+    if not GV:
+        return
+    steam = os.path.join(tmp, "steamapps")
+    a = os.path.join(steam, "common", "RimWorld")
+    b = os.path.join(tmp, "inst", "b", "game")
+    _write(os.path.join(a, "Version.txt"), OLD)
+    _write(os.path.join(b, "Version.txt"), NEW)
+    _write(os.path.join(steam, "appmanifest_294100.acf"),
+           '"AppState"\n{\n\t"buildid"\t\t"23969874"\n\t"TargetBuildID"\t\t"27117547"\n\t"AutoUpdateBehavior"\t\t"0"\n'
+           '\t"UserConfig"\n\t{\n\t\t"BetaKey"\t\t""\n\t}\n}\n')
+    want, rows = GV.check([("a", a), ("b", b), ("c", os.path.join(tmp, "nowhere"))])
+    by = {r["game"]: r for r in rows}
+    check(want == GV.expected() and by["a"]["match"] is True and by["a"]["steam_update_pending"] is True
+          and by["a"]["steam"]["buildid"] == "23969874", "a 1.6 Steam game with a queued update: match, pending (%s)" % by["a"])
+    check(by["b"]["match"] is False and "steam" not in by["b"], "a 1.7 own copy: off, no Steam fields (%s)" % by["b"])
+    check("could_not_look" in by["c"] and GV.off(by["c"]) is None, "a game with no Version.txt: could not look, never ok")
+    check(GV.off(by["a"]) is True and GV.off(by["b"]) is True, "both the pending and the 1.7 game count as off")
+    _write(os.path.join(steam, "appmanifest_294100.acf"), '"AppState"\n{\n\t"buildid"\t\t"23969874"\n\t"TargetBuildID"\t\t"0"\n}\n')
+    _, rows = GV.check([("a", a)])
+    check(GV.off(rows[0]) is False, "TargetBuildID 0 (no update queued) on a 1.6 game is not off")
+
+
+def t_the_standing_reading_rings_one_fixed_alarm(tmp):
+    import ops_watch as O
+    rules = json.load(open(os.path.join(HERE, "..", "rimflow", "fixtures", "settings", "Utils", "ops_watch_rules.json")))
+    tg = [t for t in rules["targets"] if t.get("key") == getattr(O, "GAMEVER_KEY", None)]
+    check(len(tg) == 1 and tg[0].get("alarm") is True and tg[0].get("name") == "OPS_RIMWORLD_VERSION_OFF_RESTORE"
+          and tg[0].get("op") == ">" and tg[0].get("value") == 0, "one alarm target with the fixed name on the key: %s" % tg)
+    if not hasattr(O, "rimworld_version_reading"):
+        check(False, "ops_watch has rimworld_version_reading")
+        return
+    ok16 = {"name": "ArchSmall", "game": "b", "version": "1.6.4871 rev590", "major_minor": "1.6", "match": True, "expected": "1.6"}
+    off17 = {"name": "ArchBig", "game": "a", "version": "1.7.5028 rev893", "major_minor": "1.7", "match": False, "expected": "1.6"}
+    pend = {"name": "Steve1", "game": "a", "version": "1.6.4871 rev590", "major_minor": "1.6", "match": True, "expected": "1.6",
+            "steam": {"buildid": "23969874", "TargetBuildID": "27117547"}, "steam_update_pending": True}
+    keep = O.load_hosts
+    O.load_hosts = lambda: [("here", "Archmagi", None), ("stevedesktop", "SteveDesktop", "x")]
+    try:
+        os.environ["RM_OPS_GAMEVER"] = json.dumps({"here": json.dumps({"expected": "1.6", "games": [off17, ok16]}),
+                                                   "stevedesktop": json.dumps({"expected": "1.6", "games": [pend]})})
+        p = O.rimworld_version_reading(0)[O.GAMEVER_KEY]
+        check(p["m"] == "MEASURED" and p["v"] == 2 and "ArchBig" in p["x"]["cause"] and "Steve1" in p["x"]["cause"],
+              "a 1.7 game and a pending Steam update count 2, each named: %s" % p)
+        os.environ["RM_OPS_GAMEVER"] = json.dumps({"here": json.dumps({"expected": "1.6", "games": [ok16]})})
+        p = O.rimworld_version_reading(0)[O.GAMEVER_KEY]
+        check(p["m"] == "MEASURED" and p["v"] == 0 and "SteveDesktop" in str(p["x"]["unread"]),
+              "every game read on 1.6: 0, and the unread host is named: %s" % p)
+        os.environ["RM_OPS_GAMEVER"] = json.dumps({})
+        p = O.rimworld_version_reading(0)[O.GAMEVER_KEY]
+        check(p["m"] == "UNMEASURED" and p["v"] is None, "no game read: UNMEASURED, never 0: %s" % p)
+    finally:
+        O.load_hosts = keep
+        os.environ.pop("RM_OPS_GAMEVER", None)
+
+
+def t_the_build_reads_managed_assemblies_of_the_expected_version(tmp):
+    text = open(os.path.join(F.REPO, "src", "Directory.Build.props"), encoding="utf-8").read()
+    groups = re.findall(r"<PropertyGroup Condition=\"([^\"]*)\">\s*<RimWorldManaged>", text)
+    check(groups and all("StartsWith" in g and "RimWorldExpectedVersion" in g for g in groups),
+          "every RimWorldManaged choice in the props reads its install's version (%d choices)" % len(groups))
+    check(re.search(r"<Target Name=\"RimMandrakeRimWorldVersionWrong\"[^>]*BeforeTargets=\"[^\"]*CoreCompile", text) is not None
+          and "<Error" in text.split("RimMandrakeRimWorldVersionWrong", 1)[-1],
+          "a target before compile stops a build against another version")
+
+
+def t_a_reader_of_game_data_gets_the_expected_version(tmp):
+    """game_paths.GAME_DATA, read the way its readers read it (from game_paths import GAME_DATA), in a fresh process."""
+    import subprocess
+    base = tempfile.mkdtemp(dir=tmp)
+    steam = os.path.join(base, "steamapps")
+    a = os.path.join(steam, "common", "RimWorld")
+    root = os.path.join(base, "instances")
+    b = os.path.join(root, "b", "game")
+    spare = os.path.join(base, "storage", "backups", "rimworld-1.6.4871-rev590-x", "RimWorld")
+    for d in (a, b, spare):
+        os.makedirs(os.path.join(d, "Data", "Core"))
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("RM_GAME_", "GABP_"))}
+    env.update(RM_STEAMAPPS=steam, RM_INSTANCES_ROOT=root, RM_GAME_BACKUPS_ROOT=os.path.join(base, "storage"),
+               PYTHONDONTWRITEBYTECODE="1")
+
+    def read():
+        r = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, %r)\n"
+                            "try:\n    from game_paths import GAME_DATA; print('DATA', GAME_DATA)\n"
+                            "except Exception as e:\n    print('RAISED', type(e).__name__, e)" % HERE],
+                           env=env, capture_output=True, text=True, timeout=120)
+        return (r.stdout + r.stderr).strip()
+    got = read()
+    check(got == "DATA " + os.path.join(a, "Data"), "no install's version readable at all: this game's own Data, as "
+          "before the guard, never a refusal on no evidence (%s)" % got)
+    _write(os.path.join(a, "Version.txt"), OLD)
+    _write(os.path.join(b, "Version.txt"), OLD)
+    _write(os.path.join(spare, "Version.txt"), OLD)
+    got = read()
+    check(got == "DATA " + os.path.join(a, "Data"), "game a on 1.6: its own Data, as before (%s)" % got)
+    _write(os.path.join(a, "Version.txt"), NEW)
+    got = read()
+    check(got == "DATA " + os.path.join(b, "Data"), "game a on 1.7: ArchSmall's own 1.6 Data, never a's 1.7 (%s)" % got)
+    _write(os.path.join(b, "Version.txt"), NEW)
+    got = read()
+    check(got == "DATA " + os.path.join(spare, "Data"), "a and b on 1.7: the 1.6 backup's Data (%s)" % got)
+    _write(os.path.join(spare, "Version.txt"), NEW)
+    got = read()
+    check(got.startswith("RAISED") and "1.6" in got and "1.7.5028" in got and a in got and b in got,
+          "no 1.6 install at all: a reader of game data refuses by name, naming each install and its version (%s)" % got[-400:])
+    r = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, %r); import game_paths; "
+                        "print('SAVES', bool(game_paths.SAVES))" % HERE], env=env, capture_output=True, text=True, timeout=120)
+    check(r.returncode == 0 and "SAVES True" in r.stdout, "a tool that reads no game data still imports game_paths (%s)" % (
+        r.stdout + r.stderr).strip()[-200:])
+
+
+def t_a_game_may_be_kept_on_another_version(w):
+    """game_versions.json names a game kept on another version (ArchBig on 1.7): its launch passes on that version and
+    refuses on the project's; a copy for a 1.6 game from it is still refused; GAME_DATA readers still get 1.6."""
+    _write(w.versions, '{"games": {"ArchBig": "1.7"}}')
+    try:
+        _write(os.path.join(w.game_dir, "Version.txt"), NEW)
+        r = w.run([sys.executable, os.path.join(HERE, "game_version.py"), "refuse", "a"])
+        check(r.returncode == 0, "ArchBig kept on 1.7 reading 1.7 may start (rc %s: %s)" % (r.returncode, r.stderr.strip()[-200:]))
+        _write(os.path.join(w.game_dir, "Version.txt"), OLD)
+        r = w.run([sys.executable, os.path.join(HERE, "game_version.py"), "refuse", "a"])
+        check(r.returncode == 3 and "1.7" in r.stderr and "game_versions.json" in r.stderr,
+              "ArchBig kept on 1.7 but reading 1.6 refuses, naming its line (rc %s: %s)" % (r.returncode, r.stderr.strip()[-200:]))
+        _write(os.path.join(w.game_dir, "Version.txt"), NEW)
+        r = w.gi("install", "b", "--refresh")
+        check(r.returncode == G.EX_REFUSED and "ArchSmall expects 1.6" in r.stderr,
+              "a refresh of ArchSmall (1.6) from ArchBig kept on 1.7 is refused (rc %s: %s)" % (r.returncode, r.stderr.strip()[-200:]))
+    finally:
+        _write(w.versions, '{"games": {}}')
+        _write(os.path.join(w.game_dir, "Version.txt"), OLD)
+
+
+def t_a_workshop_mod_that_lost_the_version_rings(tmp):
+    GV = _gv()
+    if not GV:
+        return
+    base = tempfile.mkdtemp(dir=tmp)
+    steam = os.path.join(base, "steamapps")
+    ws = os.path.join(steam, "workshop", "content", "294100")
+    _write(os.path.join(steam, "workshop", "appworkshop_294100.acf"), "x")
+    game = os.path.join(base, "b", "game")
+    _write(os.path.join(game, "Version.txt"), OLD)
+    _write(os.path.join(game, "Mods", "LocalHarmony", "About", "About.xml"),
+           "<ModMetaData><packageId>brrainz.harmony</packageId></ModMetaData>")
+
+    def mod(wsid, pid, vers, dirs=(), lf=""):
+        _write(os.path.join(ws, wsid, "About", "About.xml"), "<ModMetaData><packageId>%s</packageId><supportedVersions>%s"
+               "</supportedVersions></ModMetaData>" % (pid, "".join("<li>%s</li>" % v for v in vers)))
+        for d in dirs:
+            os.makedirs(os.path.join(ws, wsid, d), exist_ok=True)
+        if lf:
+            _write(os.path.join(ws, wsid, "LoadFolders.xml"), lf)
+    mod("1", "a.keeps", ["1.5", "1.6"], ["1.5", "1.6"])
+    mod("2", "a.dropped", ["1.7"], ["1.7"])
+    mod("3", "a.foldergone", ["1.6", "1.7"], ["1.5", "1.7"])
+    mod("4", "a.loadfolders", ["1.6", "1.7"], ["1.7"], "<loadFolders><v1.6><li>/</li></v1.6></loadFolders>")
+    mod("5", "brrainz.harmony", ["1.5"])            # loaded from the game's own Mods, not this Workshop copy
+    mod("6", "nobody.loads", ["1.7"])
+    cfg = os.path.join(base, "ModsConfig.xml")
+    _write(cfg, "<ModsConfigData><activeMods>%s</activeMods></ModsConfigData>" % "".join(
+        "<li>%s</li>" % p for p in ("a.keeps", "a.dropped", "a.foldergone", "a.loadfolders", "brrainz.harmony")))
+    rows = [{"game": "b", "name": "ArchSmall", "dir": game, "expected": "1.6", "match": True}]
+    got = GV.workshop_check(rows, "1.6", workshop=ws, configs={"ArchSmall": cfg})
+    lost = sorted(x["packageId"] for x in got.get("lost", []))
+    check(lost == ["a.dropped", "a.foldergone"] and got.get("checked") == 4,
+          "a Workshop mod that a 1.6 game loads and that dropped 1.6 (its supportedVersions, or its 1.6 folder) is named; "
+          "a local copy and an unloaded mod are not (%s)" % got)
+    rows17 = [{"game": "a", "name": "ArchBig", "dir": game, "expected": "1.7", "match": True}]
+    got = GV.workshop_check(rows17, "1.6", workshop=ws, configs={"ArchBig": cfg})
+    check(got == {"games": [], "checked": 0, "lost": []}, "a game kept on 1.7 loads no 1.6 list (%s)" % got)
+    got = GV.workshop_check(rows, "1.6", workshop=os.path.join(base, "nowhere"), configs={"ArchSmall": cfg})
+    check("could_not_look" in got, "a Workshop that cannot be read is could-not-look, never 0 lost (%s)" % got)
+    import ops_watch as O
+    keep = O.load_hosts
+    O.load_hosts = lambda: [("here", "Archmagi", None)]
+    try:
+        os.environ["RM_OPS_GAMEVER"] = json.dumps({"here": json.dumps({"expected": "1.6", "games": [
+            {"name": "ArchSmall", "game": "b", "version": "1.6.4871 rev590", "major_minor": "1.6", "match": True,
+             "expected": "1.6"}], "workshop": {"games": ["ArchSmall"], "checked": 4, "lost": [
+                 {"games": ["ArchSmall"], "packageId": "a.dropped", "wsid": "2", "why": "supportedVersions 1.7 lacks 1.6"}]}})})
+        p = O.rimworld_version_reading(0)[O.GAMEVER_KEY]
+        check(p["m"] == "MEASURED" and p["v"] == 1 and "a.dropped" in p["x"]["cause"],
+              "the standing reading counts the lost Workshop mod by name: %s" % p)
+    finally:
+        O.load_hosts = keep
+        os.environ.pop("RM_OPS_GAMEVER", None)
+
+
+def main():
+    tmp = tempfile.mkdtemp(prefix="gv_guard_")
+    os.environ.update(RM_GAME_VERSIONS_FILE=os.path.join(tmp, "game_versions.json"),
+                      RM_GAME_VERSION_CACHE=os.path.join(tmp, "ws_cache.json"))
+    _write(os.environ["RM_GAME_VERSIONS_FILE"], '{"games": {}}')
+    try:
+        for fn in (t_the_expected_version_is_one_setting, t_a_reader_of_game_data_gets_the_expected_version,
+                   t_a_workshop_mod_that_lost_the_version_rings,
+                   t_no_copy_is_made_from_an_install_of_another_version,
+                   t_a_kept_copy_takes_no_file_from_a_source_of_another_version,
+                   t_the_reading_counts_each_game_off_the_expected_version, t_the_standing_reading_rings_one_fixed_alarm,
+                   t_the_build_reads_managed_assemblies_of_the_expected_version):
+            print("-- " + fn.__name__)
+            try:
+                fn(tmp)
+            except Exception as e:  # noqa: BLE001 - a crash in one promise's test is its FAIL, the others still run
+                check(False, "%s raised %s: %s" % (fn.__name__, type(e).__name__, e))
+        w = F.World(F.REPO)
+        os.environ.update({k: v for k, v in w.env.items() if k in ("RM_INSTANCES_ROOT",)})
+        w.versions = os.path.join(tmp, "game_versions.json")      # this machine's exceptions are not the test's
+        _write(w.versions, '{"games": {}}')
+        w.env.update(RM_GAME_VERSIONS_FILE=w.versions, RM_GAME_BACKUPS_ROOT=os.path.join(tmp, "no_storage"),
+                     RM_GAME_VERSION_CACHE=os.path.join(tmp, "ws_cache.json"))
+        try:
+            for fn in (t_a_launch_of_a_game_of_another_version_is_refused, t_rw_game_up_refuses_game_a_of_another_version,
+                       t_a_launch_of_a_game_of_the_expected_version_goes_on, t_a_game_may_be_kept_on_another_version):
+                print("-- " + fn.__name__)
+                try:
+                    fn(w)
+                except Exception as e:  # noqa: BLE001
+                    check(False, "%s raised %s: %s" % (fn.__name__, type(e).__name__, e))
+                w.clear()
+        finally:
+            w.close()
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    print("%s selftest_game_version_guard: %d failed" % ("FAIL" if FAILS else "PASS", len(FAILS)))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
