@@ -1545,6 +1545,27 @@ def t_a_run_that_ended_its_own_work_starts_no_continuation():
               now=capped["at"] + 700)
     check("%s: an interrupted run still gets its continuation" % name, p["act"] == "continue" and len(LAUNCHES) == 1,
           str(p)[:300])
+    # work that is still the run's own: another open lane ticket, a reload it asked for, a refused set-down it left
+    clear_continuations()
+    lane = make_run(item=HANDED_ITEM + "_LANE", brief=LANE_BRIEF, at=at + 52000)
+    p, _ = go(lane, {"state": "doing", "notes": [run_note(lane, hand, lane["at"] + 500)]},
+              states=states_for("doing", {LANE[1]: "proposed"}), now=lane["at"] + 700)
+    check("%s: a run with another open lane ticket is still continued" % name, p["act"] == "continue"
+          and p.get("open_lane") == [LANE[1]] and len(LAUNCHES) == 1, str(p)[:300])
+    clear_continuations()
+    reload = make_run(item=HANDED_ITEM + "_RELOAD", at=at + 54000,
+                      out={"result": "PROGRESS: state saved, restart me", "usage": {}})
+    p, _ = go(reload, {"state": "doing", "notes": [run_note(reload, hand, reload["at"] + 500)]},
+              now=reload["at"] + 700)
+    check("%s: a run that asked for a context reload is still continued" % name, p["act"] == "continue"
+          and p.get("kind") == "reload" and len(LAUNCHES) == 1, str(p)[:300])
+    clear_continuations()
+    refused = make_run(item=HANDED_ITEM + "_REFUSED", at=at + 56000)
+    with patch.object(LOC, "refused_why", lambda r: (True, "test: a refused set-down left open")):
+        p, _ = go(refused, {"state": "doing", "notes": [run_note(refused, hand, refused["at"] + 500)]},
+                  now=refused["at"] + 700)
+    check("%s: a run with an unresolved filing refusal is still continued" % name, p["act"] == "continue"
+          and len(LAUNCHES) == 1, str(p)[:300])
     # an owed continuation that ends by handing over said what is left: no alarm
     clear_continuations()
     again = make_run(item=HANDED_ITEM + "_OWED", at=at + 60000, continued_from="u-first", continue_kind="owed",
