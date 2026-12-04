@@ -4,6 +4,7 @@
   "inputs": [
     "design/specs/2026-11-23-owner-one-view/boundary.md",
     "src/RimMandrake/Utils/owner_queue.py",
-    "src/RimMandrake/Utils/maturation_now.py"
+    "src/RimMandrake/Utils/maturation_now.py",
+    "src/RimMandrake/Utils/selftest_owner_queue.py"
   ]
 }

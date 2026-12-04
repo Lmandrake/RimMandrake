@@ -370,6 +370,43 @@ def t_the_flight_tag_is_for_a_flight_test():
     assert M.act_of("Walk the Pyrelands") == "walk it"
 
 
+# The five promises added on 2026-12-04 are checked in selftest_owner_queue.py, each check named "<promise>: ...". That
+# file runs at module level and exits, so it runs once as its own process; a promise passes only with a PASS check of its
+# name and no FAIL one (no line at all is a FAIL: a crash or a renamed check never reads as green).
+_QUEUE_LINES = []
+
+
+def queue_promise(name):
+    if not _QUEUE_LINES:
+        r = subprocess.run([sys.executable, os.path.join(HERE, "selftest_owner_queue.py")], capture_output=True, text=True,
+                           timeout=300)  # hang guard: the file runs in about 3 s
+        _QUEUE_LINES.extend((r.stdout + r.stderr).splitlines())
+    mine = [x for x in _QUEUE_LINES if x.startswith(("PASS %s:" % name, "FAIL %s:" % name))]
+    assert mine, "selftest_owner_queue.py printed no check named %s: %s" % (name, " | ".join(_QUEUE_LINES[-3:]))
+    bad = [x for x in mine if x.startswith("FAIL")]
+    assert not bad, " | ".join(bad)
+
+
+def t_an_owner_block_on_his_word_is_a_wait():
+    queue_promise("an-owner-block-on-his-word-is-a-wait")
+
+
+def t_ours_never_holds_a_wait_of_his():
+    queue_promise("ours-never-holds-a-wait-of-his")
+
+
+def t_ours_never_holds_a_sitting_of_his():
+    queue_promise("ours-never-holds-a-sitting-of-his")
+
+
+def t_minutes_in_words():
+    queue_promise("minutes-in-words")
+
+
+def t_the_waits_name_each_wait_on_his_word():
+    queue_promise("the-waits-name-each-wait-on-his-word")
+
+
 def main():
     tests = [t_count_sums_the_readable_sources, t_no_readable_source_is_none_never_zero, t_an_unanswered_card_is_a_need,
              t_an_ended_run_with_no_later_act_is_a_need, t_the_reading_is_shared_and_cached,
@@ -377,7 +414,9 @@ def main():
              t_one_view_shows_his_ours_and_the_count, t_not_his_before_its_turn, t_the_page_builds_from_one_view,
              t_the_live_promise_follows_the_shared_view_file, t_each_limit_names_its_danger,
              t_lane_route_is_his, t_asks_oldest_first_with_age, t_active_lane_ask_takes_precedence, t_lane_ask_filter,
-             t_a_wait_on_a_mod_hold_is_not_his, t_the_flight_tag_is_for_a_flight_test]
+             t_a_wait_on_a_mod_hold_is_not_his, t_the_flight_tag_is_for_a_flight_test,
+             t_an_owner_block_on_his_word_is_a_wait, t_ours_never_holds_a_wait_of_his, t_ours_never_holds_a_sitting_of_his,
+             t_minutes_in_words, t_the_waits_name_each_wait_on_his_word]
     failed = 0
     os.makedirs(TMP, exist_ok=True)
     os.environ["RM_OWNER_VIEW_DIR"] = TMP

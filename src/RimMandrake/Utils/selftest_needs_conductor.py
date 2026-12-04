@@ -196,10 +196,33 @@ def t_live_run_covers_the_visit():
     assert "in-game visit 1 owed" in joined(co2), "an owed visit with nothing live is not a need: " + joined(co2)
 
 
+t_a_live_run_covers_the_visit = t_live_run_covers_the_visit
+
+
+def t_an_owed_close_of_a_waiting_item_is_not_a_need():
+    """detached_helper.owed_lines: a run ended success with its item open gives a line, unless the item waits (blocked, or
+    a dated wait ahead). A dated wait that has ended gives the line again."""
+    import time
+    from types import SimpleNamespace as NS
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "rimflow"))
+    import detached_helper as DH
+    rec = {"unit": "u-owed", "item": "RIMMANDRAKE_FOO_OPEN", "at": NOW, "result": "success (exited 0)",
+           "owed_close": "flagged at finish"}
+
+    def lines(blocked=False, wait_until=None):
+        return DH.owed_lines([rec], {rec["item"]: NS(state="doing", blocked=blocked, wait_until=wait_until)}, [])
+
+    assert len(lines()) == 1, "an open item that does not wait has no owed line: %s" % lines()
+    assert lines(blocked=True) == [], "a blocked item is a need: %s" % lines(blocked=True)
+    ahead = DH.iso(time.time() + 6 * 24 * H)
+    assert lines(wait_until=ahead) == [], "an item with a dated wait ahead is a need: %s" % lines(wait_until=ahead)
+    assert len(lines(wait_until=DH.iso(time.time() - 24 * H))) == 1, "a dated wait that has ended hides the line"
+
+
 def main():
     tests = [t_answered_journal_question_is_not_a_need, t_ended_run_superseded_is_history, t_open_need_stays, t_spend_and_void_lines_are_records,
              t_held_mod_lines_wait, t_hand_acts_one_line, t_unreadable_intervention_is_a_page_defect, t_repeats_collapse,
-             t_live_run_covers_the_visit]
+             t_live_run_covers_the_visit, t_an_owed_close_of_a_waiting_item_is_not_a_need]
     failed = 0
     for t in tests:
         try:
