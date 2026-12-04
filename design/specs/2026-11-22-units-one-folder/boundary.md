@@ -61,6 +61,9 @@ was installed, so nothing could see drift.
   refuses a name that is masked or not in the folder; `--enable` enables and starts only the named triggers.
 - **every-folder-clock-runs-from-the-deploy.** Each clock's folder `.service` passes the deploy judgment of `check`
   against the deploy in `ops_clocks.json`.
+- **a-sync-at-start-outlasts-its-git-guard.** A folder `.service` whose `ExecStartPre` runs `./sync` (`seat_sync.py`)
+  has a start limit (`TimeoutStartSec`, systemd's default 90 s when unset) longer than the git guard of that sync
+  (`SEAT_SYNC_GIT_TIMEOUT`, default 300 s), so seat_sync's own guard, not systemd, ends a slow fetch.
 - **test-throwaway-units-are-not-judged.** Names a selftest creates and removes in the real install dir
   (`testq-selftestthrow-*`, `rm-probe-*`) are skipped, so a test that runs during a pass does not alarm.
 - **deadman-rechecks-units-every-pass.** `deadman_check.py run` runs the units clause as arm `units` on every pass: a

@@ -7,6 +7,7 @@ here reads or writes ~/.config/systemd/user or calls systemctl.
     python3 src/RimMandrake/Utils/selftest_units_one_folder.py
 """
 import os
+import re
 import socket
 import sys
 import tempfile
@@ -195,6 +196,41 @@ def t_refresh_survives_a_test_oom_kill():
           "the refresh stays running when the slice OOM-kills a test", policy or "systemd default")
 
 
+def _span_s(v):
+    """A systemd time span ("90", "15min", "2h 30min", "infinity") -> seconds; None for one this does not parse."""
+    v = v.strip().lower()
+    if v == "infinity":
+        return float("inf")
+    mult = {"": 1, "s": 1, "sec": 1, "min": 60, "m": 60, "h": 3600, "hr": 3600}
+    total = 0.0
+    for num, unit in re.findall(r"(\d+(?:\.\d+)?)\s*([a-z]*)", v):
+        if unit not in mult:
+            return None
+        total += float(num) * mult[unit]
+    return total if total or v == "0" else None
+
+
+def t_a_sync_at_start_outlasts_its_git_guard():
+    """rm-artpiped (2026-12-04): systemd's 90 s start default killed `./sync` in its git fetch 27 times in a row (a
+    10-day catch-up fetch measured 243 s), leaving 22 GB of tmp packs, while seat_sync's own per-call guard waits
+    longer. A unit whose start runs the sync must let seat_sync's guard decide."""
+    folder = OC.folder_units()
+    seen = []
+    for name in sorted(n for n in folder if n.endswith(".service")):
+        drops = "".join(folder[k] for k in sorted(folder) if k.startswith(name + ".d/"))
+        eff = OC.effective(folder[name] + drops)
+        pre = " ".join(eff.get("ExecStartPre", []))
+        if "./sync" not in pre and "seat_sync.py" not in pre:
+            continue
+        seen.append(name)
+        start = _span_s((eff.get("TimeoutStartSec") or ["90"])[-1])
+        env = dict(e.split("=", 1) for v in eff.get("Environment", []) for e in v.split() if "=" in e)
+        guard = float(env.get("SEAT_SYNC_GIT_TIMEOUT", "300"))
+        check(start is not None and start > guard,
+              "%s: its start limit outlasts seat_sync's git guard" % name, (start, guard))
+    check("rm-artpiped.service" in seen, "the census finds the art daemon's sync at start", seen)
+
+
 def t_test_throwaway_units_are_not_judged():
     inst = dict(same(), **{"testq-selftestthrow-123.timer": TIMER, "rm-probe-r1-.service.d/50-p.conf": DROPIN})
     check(verdict(same(), inst) == [], "a selftest's throwaway unit and drop-in are not judged", verdict(same(), inst))
@@ -235,6 +271,7 @@ def main():
     t_every_folder_clock_runs_from_the_deploy()
     t_stevedesktop_installs_the_shared_timer_and_its_own_service_settings()
     t_refresh_survives_a_test_oom_kill()
+    t_a_sync_at_start_outlasts_its_git_guard()
     t_test_throwaway_units_are_not_judged()
     t_deadman_rechecks_units_every_pass()
     print("%d failure(s)" % len(FAILS))

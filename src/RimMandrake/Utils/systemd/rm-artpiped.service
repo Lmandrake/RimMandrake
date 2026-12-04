@@ -12,6 +12,12 @@ Environment=RM_DATA_ROOT=/mnt/d/ClaudeWork/rimmandrake
 Environment=PYTHONUNBUFFERED=1
 # A login shell, so the Linux codex in ~/.local/bin is on PATH.
 ExecStartPre=/bin/bash -lc './sync'
+# The sync fetches only here, at a start, so a daemon that ran for days fetches days of commits: 243 s measured for 10
+# days (2026-12-04). systemd's 90 s start default killed that fetch 27 times in a row and left 22 GB of tmp packs
+# (LIVE_RESTORE_RM_ARTPIPED). Hang guard: seat_sync's own limit on each git call, at about 10 times that fetch; the
+# start itself has no second limit (selftest_units_one_folder.py t_a_sync_at_start_outlasts_its_git_guard).
+Environment=SEAT_SYNC_GIT_TIMEOUT=2700
+TimeoutStartSec=infinity
 ExecStart=/bin/bash -lc 'exec python3 src/RimMandrake/Utils/artpipe/artpiped.py'
 # what it leaves in its clone is published from there however it stops (role_clones.py land)
 ExecStopPost=-/usr/bin/python3 /home/mandrake/rm/roles/artpiped/src/RimMandrake/rimflow/role_clones.py land --clone /home/mandrake/rm/roles/artpiped --seat BENCH
