@@ -180,11 +180,33 @@ def t_the_tree():
     check(not reds, "the-tree: green (%d red)" % len(reds))
 
 
+def t_the_scope_is_the_globs():
+    """scope_files matches the pipeline globs through one compiled pattern: it keeps exactly the files that fnmatch keeps,
+    glob by glob, on a sample of the tracked tree and on paths at the edge of a glob."""
+    import fnmatch
+    import subprocess
+    import shared_lists
+    files = [f for f in subprocess.run(["git", "-C", L.REPO, "ls-files", "-z"], capture_output=True, text=True,
+                                       timeout=T.CALL_S).stdout.split("\0") if f][::40]
+    files += ["src/RimMandrake/rimflow/x.py", "src/RimMandrake/rimflow/x.pyc", "src/RimMandrake/rimflow/x.py/y",
+              "xsrc/RimMandrake/rimflow/x.py", "src/RimMandrake/Utils/a b.sh", "src/RimMandrake/rimflow/sub/x.py",
+              "design/specs/2026-11-24-time-budgets/x.md.bak", "design/specs/2026-11-23-agent-work-to-code/census/window.pyc"]
+    globs = tuple(shared_lists.need_pipeline_tests(L.REPO)["pipeline_files"]) + L.ALSO
+    want = [f for f in files if any(fnmatch.fnmatch(f, g) for g in globs)
+            and not f.startswith(("src/RimMandrake/Utils/scene_contracts/", "infrastructure/state/",
+                                  "src/RimMandrake/rimflow/fixtures/settings/"))
+            and f != "src/RimMandrake/Utils/time_budgets.json"]
+    got = L.scope_files(files=files)
+    check(got == want and len(want) > 50, "the-scope-is-the-globs: %d of %d sampled files kept, as fnmatch keeps them "
+          "(only in scope_files: %s; only in fnmatch: %s)" % (len(got or ()), len(files), sorted(set(got or ()) - set(want))[:3],
+                                                              sorted(set(want) - set(got or ()))[:3]))
+
+
 def main():
     for t in (t_no_danger_is_refused, t_tight_is_refused, t_one_constant, t_stays_green,
               t_known_stands, t_lowered_is_refused, t_added_is_refused,
               t_known_is_held_to_the_factor, t_no_class_is_refused, t_a_class_with_no_record_is_green,
-              t_a_test_budget_is_read, t_blind, t_the_tree):
+              t_a_test_budget_is_read, t_blind, t_the_scope_is_the_globs, t_the_tree):
         t()
     print("RESULT: %s" % ("FAIL %d" % len(BAD) if BAD else "PASS"))
     return 1 if BAD else 0

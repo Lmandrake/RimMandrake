@@ -989,6 +989,10 @@ def row_scenes_without_checks(paths):
         try:
             with open(path, encoding="utf-8") as f:
                 text = f.read()
+            # a file that cannot match is not parsed: the lint needs a judge call and printed rows (every tracked .py
+            # parsed was 26 s; item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
+            if "judge" not in text or not ("failing row" in text or re.search(r"\bdef\s+row\b", text)):
+                continue
             tree = ast.parse(text)
         except (OSError, SyntaxError, UnicodeDecodeError, ValueError):
             continue

@@ -118,6 +118,17 @@ def t_a_held_companion_is_queued_not_dropped():
     json.dump({"at": __import__("time").time(), "facts": dict(F, mods=["brrainz.rimbridgeserver", "brrainz.harmony", "owlchemist.cherrypicker"])},
               open(os.path.join(home, "host_facts.json"), "w"))
     real, T.cmd_submit = T.cmd_submit, lambda a: sent.append(a) or 0
+    # stage6_checks.deploys widens the tier by this host's installed mods (modset_builder.scan: every About.xml under the
+    # game's Mods folders, about 4,100 files on the Windows drive, 3 times: 35 s of a 36 s run) and keeps the tier's own
+    # names where the host has none. The case reads the queued deploy, so it takes the host-without-mods path, the same on
+    # every machine (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
+    sys.path.append(os.path.dirname(HERE))
+    import modset_builder as MB
+    real_scan = MB.scan
+
+    def no_mods(*_a, **_k):
+        raise OSError("selftest: this case reads no installed mods")
+    MB.scan = no_mods
     try:
         said = io.StringIO()
         with contextlib.redirect_stdout(said):      # the facts hold companion h1 and HEAD wants another: cmd_ask must ask for HEAD's
@@ -128,6 +139,7 @@ def t_a_held_companion_is_queued_not_dropped():
         blind = T.main(["ask", "RIMMANDRAKE_FIX_BRIDGE_STEPPED_PAWNS_DRAWN_ON_OLD_SQUARE", "--purpose", "fix", "--sha", "HEAD"])
     finally:
         T.cmd_submit = real
+        MB.scan = real_scan
     check((rc, dry, no, blind) == (0, 0, 3, 4) and len(sent) == 1 and sent[0].profile == "tier:flowworks" and "FlowWorks" in sent[0].deploy,
           "a held companion is queued, not dropped; exits %s, sent %d" % ((rc, dry, no, blind), len(sent)))
     check(said.getvalue().startswith("HOLD ") and "is not staged yet" in said.getvalue(),

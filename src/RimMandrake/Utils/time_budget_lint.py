@@ -260,6 +260,13 @@ def budgets_in_sh(rel, text):
     return out
 
 
+def scope_rx(globs):
+    """-> one compiled pattern that matches a path exactly when fnmatch.fnmatch(path, g) holds for a glob g (the path is
+    os.path.normcase'd by the caller, as fnmatch does). Every tracked file against every glob, one fnmatch call each, was
+    27 million calls and 34 s of the tree scan (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)."""
+    return re.compile("|".join(fnmatch.translate(os.path.normcase(g)) for g in globs))
+
+
 def scope_files(repo=REPO, files=None):
     """-> the tracked files in scope, or None when git could not be read. COULD NOT LOOK is not an empty scope."""
     if files is None:
@@ -268,7 +275,8 @@ def scope_files(repo=REPO, files=None):
             return None
         files = [f for f in r.stdout.split("\0") if f]
     globs = tuple(shared_lists.need_pipeline_tests(repo)["pipeline_files"]) + ALSO
-    return [f for f in files if any(fnmatch.fnmatch(f, g) for g in globs)
+    rx = scope_rx(globs)
+    return [f for f in files if rx.match(os.path.normcase(f))
             and not f.startswith(("src/RimMandrake/Utils/scene_contracts/", "infrastructure/state/",
                                   "src/RimMandrake/rimflow/fixtures/settings/"))
             and f != "src/RimMandrake/Utils/time_budgets.json"]

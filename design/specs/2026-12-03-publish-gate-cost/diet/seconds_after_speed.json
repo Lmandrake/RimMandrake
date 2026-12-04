@@ -23,5 +23,8 @@
  "src/RimMandrake/Utils/selftest_publish_delta.py": 18.1,
  "src/RimMandrake/rimflow/selftest_work_starters_census.py": 18.1,
  "src/RimMandrake/Utils/selftest_account_plan_sweep.py": 20.8,
- "src/RimMandrake/rimflow/selftest_control.py": 45.5
+ "src/RimMandrake/rimflow/selftest_control.py": 45.5,
+ "src/RimMandrake/Utils/selftest_scene_library.py": 3.6,
+ "src/RimMandrake/Utils/selftest_time_budget_lint.py": 4.4,
+ "src/RimMandrake/Utils/testq/selftest_ask_lane.py": 0.6
 }
