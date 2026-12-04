@@ -20,3 +20,8 @@ record: live rows dropped after live pass 1 (2026-12-03) because no locked bar n
   `python3 src/RimMandrake/Ignition/validation.py --scene <id>`. WSL python3 cannot reach the bridge, so sc_settings'
   table command fails at its first act (visit 1, 2026-12-04). The command that runs is
   `python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/<id>.py --game <free game>`.
+- `design/concepts/Ignition/version/test_table.json` (each live check's `exercises`): every stage-6 check names
+  `Source/Game/HeatAshSky.cs` and `Source/Game/DunesAdapter.cs` whole, so `rerun_relation.py` reads an ash-burial-only
+  change (b7f57b81, `BuryAt` and `RM_DunesAdapter.IsCandidate`) as touching all 17 checks. Name parts where a check
+  reaches only some members (`F.cs::Type,member`, `version/exercises.json`), so that a later ash change reruns only the
+  ash checks.
