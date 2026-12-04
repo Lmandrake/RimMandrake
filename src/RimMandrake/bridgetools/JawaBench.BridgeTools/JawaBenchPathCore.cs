@@ -254,6 +254,15 @@ namespace JawaBench.BridgeTools
             return new List<string>(set);
         }
 
+        // Using IList alone would run a mod's Count or indexer. Exact types also exclude subclasses that reimplement IList.
+        static IList ReviewedList(object o)
+        {
+            var t = o.GetType();
+            if (t.IsArray || t == typeof(ArrayList) || (t.IsGenericType && t.GetGenericTypeDefinition() == typeof(List<>)))
+                return (IList)o;
+            return null;
+        }
+
         /// <summary>One reading. Never throws.</summary>
         internal static PathValue Read(IPathHost h, string of, string path)
         {
@@ -298,7 +307,7 @@ namespace JawaBench.BridgeTools
                     }
                     else
                     {
-                        var l = o as IList;
+                        var l = ReviewedList(o);
                         PropertyInfo item = null, length = null;
                         if (l == null && !ReviewedIndexer(o.GetType(), out item, out length))
                             return PathValue.Bad("error", "step '" + s + "': " + o.GetType().FullName + " has no index");
@@ -341,7 +350,7 @@ namespace JawaBench.BridgeTools
             bool known;
             var x = h.Leaf(v, out known);
             if (known) return x;
-            var l = v as IList;
+            var l = ReviewedList(v);
             if (l != null && depth == 0)
             {
                 var outl = new List<object>();

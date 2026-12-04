@@ -30,6 +30,17 @@ namespace JawaBench.BridgeTools
     // an indexer that no person reviewed: a walk never calls it
     internal sealed class Unreviewed { public static int Touched; public int this[int i] { get { Touched++; return i; } } public int Length { get { return 3; } } }
 
+    internal sealed class SideEffectList : System.Collections.CollectionBase, System.Collections.IList
+    {
+        public static int Touched;
+        public SideEffectList() { InnerList.Add(42); }
+        object System.Collections.IList.this[int index]
+        {
+            get { Touched++; return InnerList[index]; }
+            set { InnerList[index] = value; }
+        }
+    }
+
     internal struct Cell3 { public int x, z; public Cell3(int a, int b) { x = a; z = b; } }
     internal sealed class HeldComp { private bool held; private int heldTicks; public void Set(bool h, int t) { held = h; heldTicks = t; } public string Sum() { return held + "/" + heldTicks; } }
     internal enum Mood { Calm, Angry }
@@ -51,6 +62,7 @@ namespace JawaBench.BridgeTools
         public string jobDef;
         public HeldComp Held = new HeldComp();
         public Unity.Collections.NativeArray<float> Sand = new Unity.Collections.NativeArray<float>(Enumerable.Range(0, 100).Select(i => i / 100f).ToArray());
+        public SideEffectList Items = new SideEffectList();
         public Unreviewed Odd = new Unreviewed();
         public bool Gone;
         public string Digest() { return positionInt.x + "," + positionInt.z + "," + hp + "," + curLevelInt + "," + Held.Sum() + "," + string.Join(";", Wounds) + "," + Touched + "," + Gone; }
@@ -228,7 +240,7 @@ namespace JawaBench.BridgeTools
     {
         static int _n, _bad;
 
-        static void Check(string name, Action f)
+        internal static void Check(string name, Action f)
         {
             _n++;
             string w = null;
@@ -400,6 +412,17 @@ namespace JawaBench.BridgeTools
                 Eq(r.State, "error", "an indexer that no person reviewed");
                 True(r.Detail.Contains("has no index"), r.Detail);
                 Eq(Unreviewed.Touched, 0, "the unreviewed indexer was never called");
+            });
+            Check("an_unreviewed_list_is_never_read", () =>
+            {
+                var w = New("P");
+                Bind(w, "{\"p\":\"P\"}");
+                SideEffectList.Touched = 0;
+                var indexed = P.Read(w, "p", "Items[0]");
+                var whole = P.Read(w, "p", "Items");
+                Eq(SideEffectList.Touched, 0, "an unreviewed list indexer ran");
+                Eq(indexed.State, "error", "indexed read");
+                Eq(whole.State, "error", "whole-list read");
             });
             Check("a_wrong_field_is_an_error_with_the_fields", () =>
             {

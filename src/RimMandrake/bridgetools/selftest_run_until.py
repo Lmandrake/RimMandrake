@@ -21,7 +21,7 @@ CS = os.path.join(HERE, "JawaBench.BridgeTools")
 CORES = ["JawaBenchCondCore.cs", "JawaBenchSceneTickCore.cs", "JawaBenchPathCore.cs", "JawaBenchHandsCore.cs"]
 HANDS = os.path.join(CS, "JawaBenchHands.cs")
 PROJ = os.path.join(HERE, "RunUntilSelfTest", "RunUntilSelfTest.csproj")
-N_UNITS = 21                    # fewer printed = the harness did not run whole
+N_UNITS = 24                    # fewer printed = the harness did not run whole
 
 
 class Unmeasured(Exception):
@@ -33,6 +33,87 @@ def read(path):
         return f.read()
 
 
+def host_wiring(hands):
+    """Compile the production alias branch and reader against a small fake game."""
+    alias = re.search(
+        r"else if \(of\.IndexOf\(':'\).*?\n                else\s*\{(.*?)\n                }",
+        hands, re.S,
+    )
+    reader = re.search(r"public bool Reader\(object owner,.*?\n            }", hands, re.S)
+    if not alias or not reader:
+        raise Unmeasured("could not extract the production alias branch and reader")
+    return """
+namespace JawaBench.BridgeTools
+{
+    using P = JawaBenchPathCore;
+
+    internal sealed class HostWiring : IPathHost
+    {
+        private sealed class Thing { public int hp = 100; }
+        private sealed class Picture { public string path = "Things/Building/P"; }
+        private static class Drawn
+        {
+            public static object Of(Thing t, out string why) { why = null; return new Picture(); }
+        }
+
+        private readonly World world = new World();
+        private JawaBenchHandsCore.Hands Core => world.Hands;
+        private readonly Dictionary<string, Thing[]> _bound =
+            new Dictionary<string, Thing[]> { { "p", new[] { new Thing() } } };
+
+        private static void Live(Thing t, out object root, out PathValue bad)
+        {
+            root = t;
+            bad = default;
+        }
+
+        public bool Root(string of, out object root, out Type staticOf, out PathValue bad)
+        {
+            staticOf = null;
+            root = null;
+            bad = default;
+            if (of == "thing:P") root = _bound["p"][0];
+            else
+            {
+""" + alias[1] + """
+            }
+            return root != null;
+        }
+
+""" + reader[0] + """
+
+        public string ReaderNames(object owner) => "drawn";
+        public object Comp(object owner, string cls, out string why) { why = ""; return null; }
+        public object Leaf(object v, out bool known) { known = false; return null; }
+        public int CellIndex(int x, int z, int length, out string why) { why = ""; return -1; }
+
+        [System.Runtime.CompilerServices.ModuleInitializer]
+        internal static void CheckHost()
+        {
+            Program.Check("an_alias_with_no_session_is_unbound", () =>
+            {
+                var h = new HostWiring();
+                h.Core.Open("drv", 600);
+                if (P.Read(h, "p", "hp").State != "ok")
+                    throw new Exception("the active alias did not resolve");
+                h.Core.Finish("drv", false);
+                h.world.Play(5);
+                if (h.Core.Busy) throw new Exception("the session did not close");
+                var r = P.Read(h, "p", "hp");
+                if (r.State != "unbound") throw new Exception("closed alias read " + r.State);
+            });
+            Program.Check("the_production_host_reads_drawn", () =>
+            {
+                var r = P.Read(new HostWiring(), "thing:P", "drawn.path");
+                if (r.State != "ok" || !Equals(r.V, "Things/Building/P"))
+                    throw new Exception("drawn.path returned " + r.State + " (" + r.Detail + ")");
+            });
+        }
+    }
+}
+"""
+
+
 def units(texts):
     """Build the harness with these core texts, run it -> {unit: "ok" | "FAIL why"}."""
     import winbuild
@@ -42,6 +123,8 @@ def units(texts):
         for n in CORES:
             with open(os.path.join(d, n), "w", encoding="utf-8") as f:
                 f.write(texts[n])
+                if n == "JawaBenchPathCore.cs":
+                    f.write(host_wiring(texts.get("JawaBenchHands.cs") or read(HANDS)))
         with open(log, "w") as lf:
             sys.stdout.flush()
             saved = os.dup(1)
@@ -143,7 +226,8 @@ def t_a_wrong_field_is_an_error_with_the_fields():
 
 
 def t_a_host_reader_is_read_where_no_member_is():
-    return wired("public bool Reader(object owner, string name, out object v, out PathValue bad)", "Drawn.Of(") or unit("a_host_reader_is_read_where_no_member_is")
+    result = unit("a_host_reader_is_read_where_no_member_is")
+    return unit("the_production_host_reads_drawn") if result == "ok" else result
 
 
 def t_an_unreviewed_method_is_refused_by_name():
@@ -202,6 +286,14 @@ def t_a_thrown_act_keeps_the_acts_before_it():
     return unit("a_thrown_act_keeps_the_acts_before_it")
 
 
+def t_an_alias_with_no_session_is_unbound():
+    return unit("an_alias_with_no_session_is_unbound")
+
+
+def t_an_unreviewed_list_is_never_read():
+    return unit("an_unreviewed_list_is_never_read")
+
+
 # ------------------------------------------------------------------------------------------------ added by experiment A
 def t_an_act_at_zero_shares_the_hop_that_starts_the_clock():
     return unit("an_act_at_zero_shares_the_hop_that_starts_the_clock")
@@ -213,6 +305,10 @@ def t_an_act_on_a_tick_is_any_tool_call():
 
 SC, PC, HC, CC = "JawaBenchSceneTickCore.cs", "JawaBenchPathCore.cs", "JawaBenchHandsCore.cs", "JawaBenchCondCore.cs"
 PLANTS = [
+    ("every IList can be read", "an_unreviewed_list_is_never_read", PC,
+     [("return null;\n        }\n\n        /// <summary>One reading.", "return o as IList;\n        }\n\n        /// <summary>One reading.")]),
+    ("the production host uses the wrong reader name", "the_production_host_reads_drawn", "JawaBenchHands.cs",
+     [('name != "drawn"', 'name != "picture"')]),
     ("the host's reader is never asked", "a_host_reader_is_read_where_no_member_is", PC,
      [("if (o != null && h.Reader(o, s.Name, out rv, out bad))", "if (o == null && h.Reader(o, s.Name, out rv, out bad))")]),
     ("the host's reader is asked before the members", "a_host_reader_is_read_where_no_member_is", PC,
@@ -287,6 +383,7 @@ PLANTS = [
 def plants():
     good = True
     src = {n: read(os.path.join(CS, n)) for n in CORES}
+    src["JawaBenchHands.cs"] = read(HANDS)
     for name, must, file, subs in PLANTS:
         texts = dict(src)
         for old, new in subs:
@@ -310,9 +407,10 @@ def main(argv):
             t_a_thrown_act_keeps_the_acts_before_it]
     added = [t_an_act_at_zero_shares_the_hop_that_starts_the_clock, t_an_act_on_a_tick_is_any_tool_call]
     readers = [t_a_host_reader_is_read_where_no_member_is, t_a_native_array_is_read_by_cell_through_its_reviewed_indexer]
+    regressions = [t_an_alias_with_no_session_is_unbound, t_an_unreviewed_list_is_never_read]
     bad = {}
     try:
-        for t in item + added + readers:
+        for t in item + added + readers + regressions:
             v = t()
             bad[t] = v != "ok"
             print("%s %s%s" % ("ok  " if v == "ok" else "FAIL", t.__name__[2:], "" if v == "ok" else ": " + v), flush=True)
@@ -320,8 +418,9 @@ def main(argv):
     except Unmeasured as e:
         print("FAIL run until UNMEASURED: %s" % e)
         return 1
-    print("run until: %d of %d checks passed; acts inside a run: %d of %d; host readers: %d of %d%s" % (
+    print("run until: %d of %d checks passed; acts inside a run: %d of %d; host readers: %d of %d; regressions: %d of %d%s" % (
         sum(not bad[t] for t in item), len(item), sum(not bad[t] for t in added), len(added), sum(not bad[t] for t in readers), len(readers),
+        sum(not bad[t] for t in regressions), len(regressions),
         "" if "--no-plants" in argv else "; plants %s" % ("all red" if good else "NOT all red")))
     return 0 if not any(bad.values()) and good else 1
 

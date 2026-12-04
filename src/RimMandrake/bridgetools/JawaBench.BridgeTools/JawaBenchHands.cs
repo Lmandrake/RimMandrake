@@ -444,6 +444,7 @@ namespace JawaBench.BridgeTools
                 else if (of.IndexOf(':') >= 0) bad = PathValue.No(P.BadPath, "target '" + of + "' is of no known kind");
                 else
                 {
+                    if (!Core.Busy) { bad = PathValue.Bad("unbound", "'" + of + "' is bound to nothing"); return false; }
                     int i = of.IndexOf('[');
                     string alias = i < 0 ? of : of.Substring(0, i);
                     int n = 0;
