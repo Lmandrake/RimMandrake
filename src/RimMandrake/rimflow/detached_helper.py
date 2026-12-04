@@ -3059,6 +3059,70 @@ def killed(rec, runner=subprocess.run, now=None):
     return ""
 
 
+# budget: danger=a run that another cause killed minutes before an unrelated stop reads as a restart kill; ends no work:
+# budget: a reading window, not a limit (systemd waits at most 90 s per unit at a stop, DefaultTimeoutStopSec)
+SHUTDOWN_S = 300        # a finish this long or less before the previous boot's last journal entry ran at the stop
+
+
+def boot_facts(proc="/proc", runner=subprocess.run):
+    """-> {"boot": this machine's boot time (btime in /proc/stat) or None, "prev_end": the last journal entry of the boot
+    before it or None, "why": what could not be read, or ""}. Cheap (measured 0.14 s on Archmagi, 2026-12-04)."""
+    out, why = {"boot": _RL()._boot_time(proc), "prev_end": None}, []
+    if out["boot"] is None:
+        why.append("the boot time could not be read (%s/stat has no btime line)" % proc)
+    try:
+        r = runner(["journalctl", "--list-boots", "-o", "json", "--no-pager"], capture_output=True, text=True,
+                   # budget: class=call (measured 0.14 s)
+                   timeout=30, stdin=subprocess.DEVNULL)
+        boots = json.loads(r.stdout) if r.returncode == 0 and (r.stdout or "").strip() else None
+        prev = [b for b in boots or [] if isinstance(b, dict) and b.get("index") == -1]
+        if prev and isinstance(prev[0].get("last_entry"), (int, float)):
+            out["prev_end"] = prev[0]["last_entry"] / 1e6
+        else:
+            why.append("the journal holds no previous boot (journalctl exit %d)" % r.returncode)
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
+        why.append("the journal could not be read (%s: %s)" % (type(e).__name__, str(e)[-80:]))
+    out["why"] = "; ".join(why)
+    return out
+
+
+def restart_kill(rec, boot=None):
+    """-> (why the run was killed by this machine's restart, or "", why not when the boot could not be read, or "").
+    A restart kill: a run on this machine (no `host`), with no result JSON, not killed by `pipe stop --kill` (its result
+    names the stop), launched before this machine's boot, whose finish had not run before the boot: the record still
+    reads launching or running, or its end lies after the boot, or within SHUTDOWN_S before the previous boot's last
+    journal entry (a finish that ran during the machine's stop). Such a run's process died with the machine; it did not
+    end (RIMMANDRAKE_CONTINUE_RUNS_KILLED_BY_MACHINE_RESTART_NOT_LEFT_DEAD). boot: boot_facts' dict (read when None)."""
+    if not isinstance(rec, dict) or rec.get("host"):
+        return "", ""
+    res = str(rec.get("result") or "")
+    unfinished = rec.get("status") in ("launching", "running")
+    if not (unfinished or res.startswith("killed")) or "pipe stop" in res:
+        return "", ""
+    if isinstance(_RL().read_result({"out": rec.get("out") or "", "err": rec.get("err") or ""}), dict):
+        return "", ""       # it wrote a result (a cap stop, an end): it ended
+    at = rec.get("at")
+    if not isinstance(at, (int, float)):
+        return "", ""
+    b = boot if isinstance(boot, dict) else boot_facts()
+    bt = b.get("boot")
+    if not isinstance(bt, (int, float)):
+        return "", b.get("why") or "the boot time could not be read"
+    if at >= bt:
+        return "", ""
+    ended = rec.get("ended")
+    head = "launched %s, before this machine's boot at %s: its process died with the machine" % (
+        time.strftime("%I:%M %p %Z", time.localtime(at)), time.strftime("%Y-%m-%d %I:%M:%S %p %Z", time.localtime(bt)))
+    if unfinished or not isinstance(ended, (int, float)) or ended >= bt:
+        return head + ", and its finish ran only after the boot", ""
+    pe = b.get("prev_end")
+    if isinstance(pe, (int, float)) and pe - SHUTDOWN_S <= ended <= pe + 1:
+        return head + ", its finish ran at the machine's stop", ""
+    if not isinstance(pe, (int, float)):
+        return "", "its finish ran before the boot, and %s" % (b.get("why") or "the previous boot's end is unknown")
+    return "", ""
+
+
 def mark_killed(unit, why, now=None, root=None):
     """`pipe stop --kill` killed this run's whole cgroup, its own ExecStopPost steps included (measured 2026-11-18: the
     cgroup SIGKILL also kills the stop-post finish, so the record stayed `running` and the clone held). Record it
@@ -3077,9 +3141,11 @@ def mark_killed(unit, why, now=None, root=None):
 
 
 def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_reader=None, waker=None, continuer=None,
-           states_reader=None):
+           states_reader=None, plan_gates=None):
     """The unit's ExecStopPost. -> (exit code, text). Once per run: a second call changes nothing. A run `pipe stop
-    --kill` marked killed (mark_killed) gets its owed note and log line here, its result kept."""
+    --kill` marked killed (mark_killed) gets its owed note and log line here, its result kept. A run that a machine
+    restart killed (restart_kill) has its item read and its continuation planned, as a run that ended success.
+    plan_gates: a test's fakes for left_open_continue.plan (its gates, "boot" a boot_facts stand-in)."""
     now = now or time.time()
     env = os.environ if env is None else env
     rec = read_record(unit)
@@ -3087,6 +3153,8 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
         return 2, "no record for %s" % unit
     if rec.get("status") == "finished" and not rec.get("finish_owed"):
         return 0, "already finished %s" % unit
+    boot = (plan_gates or {}).get("boot")
+    restart = restart_kill(rec, boot() if boot else None)[0]      # read before the record changes: it still runs
     ended = now
     st, tokens, tail = outcome(rec, env)
     if rec.get("finish_owed"):
@@ -3113,6 +3181,8 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
     import spend_talk       # the run's own words may state its spend ("$21.6 of the $30 budget", 2026-11-15)
     text = ("DETACHED run %s ended %s after %d s (model %s). Result: %s. Clone %s."
             % (unit, st, took, rec["model"], INTERRUPTED if capped else (spend_talk.strip(tail) or "-"), rec["clone"]))
+    if restart:
+        text += " Killed by a machine restart: %s." % restart
     clone, seat, item = rec["clone"], rec["seat"], rec["item"]
     cli = os.path.join(clone, "src", "RimMandrake", "rimflow", "cli.py")
     steps = [stop_scope(seat, unit, runner)]     # first: the unit is gone but claude is not
@@ -3139,7 +3209,7 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
         steps.append("clone gone: no note on the item, nothing published")
     else:
         cap_opt = int(rec.get("continue_on_cap") or 0) > int(rec.get("cap_continues_used") or 0)
-        if st.startswith("success (") or (cap_opt and not st.startswith("killed")):
+        if st.startswith("success (") or (cap_opt and not st.startswith("killed")) or restart:
             # its item still open with nothing said: one plain line, everywhere; and what a continuation would carry on
             got = (item_reader or read_item)(clone, item)
             if isinstance(got, dict) and st.startswith("success ("):
@@ -3154,7 +3224,7 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
                 if left:
                     steps.append(left)
                     text += " " + left[0].upper() + left[1:] + "."
-            else:
+            elif not isinstance(got, dict):
                 steps.append("item state UNMEASURED (its clone's ledger could not be read)")
         if owed:
             text += " OWED: " + owed + "."
@@ -3189,6 +3259,8 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
         quiet = wake_skip(rec, said)
         steps.append(quiet or wake_conductor(unit, st, rec["out"], item, seat, waker, said))
     rec.pop("finish_owed", None)
+    if restart:
+        rec["restart_kill"] = restart
     rec.update(status="finished", ended=ended, result=st, tokens=tokens, token_unit=RL.TOKEN_UNIT, steps=steps,
                cost_usd=usd if usd is not None else "UNMEASURED", cost_how=how, owed_close=owed,
                filing_refusals=refused, **split)
@@ -3196,7 +3268,8 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
     if isinstance(got, dict):   # work left: ONE continuation, its own unit (RIMMANDRAKE_CONTINUE_LEFT_OPEN_RUNS_WITHOUT_A_HAND_RELAUNCH)
         try:
             import left_open_continue as LOC
-            _, line = LOC.at_finish(read_record(unit) or rec, got, clone, now, runner, continuer, states_reader)
+            _, line = LOC.at_finish(read_record(unit) or rec, got, clone, now, runner, continuer, states_reader,
+                                    gates=plan_gates)
         except Exception as e:  # noqa: BLE001  the run is finished; a continuation that cannot be planned is said
             line = "continue FAILED: %s: %s" % (type(e).__name__, e)
         steps.append(line)

@@ -1307,6 +1307,163 @@ def t_a_bundle_that_asked_for_a_fresh_context_restarts_fresh():
               % name, b["state_file"] in brief and "---- the previous run's brief" in brief
               and all(t in brief for t in (m[1], m[2], joined)), brief[:600])
 
+# ---- a run that a machine restart killed (RIMMANDRAKE_CONTINUE_RUNS_KILLED_BY_MACHINE_RESTART_NOT_LEFT_DEAD: Archmagi's
+# WSL stopped at 4:29 AM PST 2026-12-04 and killed the Ignition builder; `plan --again` answered "killed runs are never
+# continued", and the Conductor relaunched it by hand at 4:41 AM PST)
+BOOT_AT = T0 + 90000        # the fake machine's boot
+RESTART_BRIEF = "Build the fire step of the version."
+
+
+def booted(boot=BOOT_AT, prev_end=BOOT_AT - 90, why=""):
+    return lambda: {"boot": boot, "prev_end": prev_end, "why": why}
+
+
+def restart_run(item, at=BOOT_AT - 2000, ended=BOOT_AT + 400, result="killed: unknown (- -)", out_text="", **kw):
+    """A run record as finish leaves a run that a restart killed: no result JSON (an empty out file)."""
+    rec = make_run(item=item, at=at, result=result, ended=ended, brief=RESTART_BRIEF, **kw)
+    with open(rec["out"], "w", encoding="utf-8") as f:
+        f.write(out_text)
+    return rec
+
+
+def restart_gates(**kw):
+    return dict(landing_gates(), boot=booted(**kw))
+
+
+def t_a_run_a_machine_restart_killed_is_continued_fresh():
+    item = "RIMMANDRAKE_RESTART_TEST_KILLED_MID_BUILD"
+    rec = restart_run(item, session=SID)
+    plant_session(context=100000)       # a resumable session: a restart kill starts fresh all the same
+    land(BOOT_AT - 1500, "%s: step one of the build" % item)
+    shas = LOC.landed(rec, BOOT_AT, repo=LANDING_REPO, fetch=False)[2]
+    got = {"state": "claimed", "notes": [dict(note("PROGRESS: step one landed; step two next", BOOT_AT - 1400), id=item)]}
+    g = restart_gates()
+    p = LOC.plan(rec, got, {}, now=BOOT_AT + 500, gates=g)
+    check("a-run-a-machine-restart-killed-is-continued-fresh: plan continues it, kind restart",
+          p.get("act") == "continue" and p.get("kind") == "restart" and p.get("target") == item, str(p))
+    if p.get("act") != "continue":
+        return
+    rec = DH.read_record(rec["unit"])
+    rec["continue_plan"] = p
+    DH.write_record(rec)
+    clear_continuations()
+    del LAUNCHES[:]
+    r = LOC.run(rec["unit"], now=BOOT_AT + 530, launch_fn=fake_launch, gates=g, reader=open_reader(), projects=PROJECTS)
+    L = LAUNCHES[0] if LAUNCHES else {}
+    b = L.get("brief") or ""
+    check("a-run-a-machine-restart-killed-is-continued-fresh: one launch, fresh (no resumed session)",
+          len(LAUNCHES) == 1 and not L.get("resume_session") and r.get("act") == "continued", "%s %s" % (r, L.get("resume_session")))
+    check("a-run-a-machine-restart-killed-is-continued-fresh: the brief says a machine restart killed the run",
+          "machine restart" in b and rec["unit"] in b, b[:500])
+    check("a-run-a-machine-restart-killed-is-continued-fresh: the brief lists the commits the run landed",
+          bool(shas) and all(s in b for s in shas), "%s %s" % (shas, b[:600]))
+    check("a-run-a-machine-restart-killed-is-continued-fresh: the brief keeps the progress record and the first brief",
+          "step two next" in b and RESTART_BRIEF in b, b[:800])
+    check("a-run-a-machine-restart-killed-is-continued-fresh: the new record carries continue_kind restart",
+          (L.get("extra") or {}).get("continue_kind") == "restart", str(L.get("extra")))
+    # its finish ran at the machine's stop: its end lies before the boot, inside the stop window
+    rec2 = restart_run(item + "_AT_STOP", ended=BOOT_AT - 120, result="killed: signal (killed TERM)")
+    p2 = LOC.plan(rec2, {"state": "claimed", "notes": []}, {}, now=BOOT_AT + 500, gates=restart_gates())
+    check("a-run-a-machine-restart-killed-is-continued-fresh: a finish that ran at the machine's stop counts",
+          p2.get("act") == "continue" and p2.get("kind") == "restart", str(p2))
+    # a continuation that a restart killed before it landed anything is not the landed alarm: it did not end
+    first = restart_run(item + "_CHAIN", at=BOOT_AT - 9000, ended=BOOT_AT - 8000, result="success (exited 0)")
+    rec3 = restart_run(item + "_CHAIN", continued_from=first["unit"], continue_root=first["unit"],
+                       continue_root_item=item + "_CHAIN", continue_n=2)
+    p3 = LOC.plan(rec3, {"state": "claimed", "notes": []}, {}, now=BOOT_AT + 500, gates=restart_gates())
+    check("a-run-a-machine-restart-killed-is-continued-fresh: a killed continuation that landed nothing is continued",
+          p3.get("act") == "continue" and p3.get("kind") == "restart" and "landed none" in LOC.header(rec3, p3, BOOT_AT + 500),
+          "%s %s" % (p3, p3.get("act") == "continue" and LOC.header(rec3, p3, BOOT_AT + 500)[:400]))
+
+
+def t_a_kill_that_was_not_a_restart_plans_none():
+    item = "RIMMANDRAKE_RESTART_TEST_OTHER_KILLS"
+    got = {"state": "claimed", "notes": [dict(note(LEFT, BOOT_AT - 1000), id=item)]}
+    cases = [
+        ("pipe stop --kill", restart_run(item, result="killed: killed by pipe stop --kill (ct_000001): drain"), Gates()),
+        ("the spend watchdog", restart_run(item, result="killed: signal (killed TERM)", out_text=json.dumps(
+            {"stopped_by": "spend_watchdog", "result": "", "usage": {}})), Gates()),
+        ("a void", restart_run(item), "void"),
+        ("a kill in the same boot as its launch", restart_run(item, at=BOOT_AT + 100, ended=BOOT_AT + 400), Gates()),
+        ("a kill long before the machine's stop", restart_run(item, ended=BOOT_AT - 1500), Gates()),
+    ]
+    for what, rec, gates in cases:
+        g = Gates(voided=[rec["unit"]]) if gates == "void" else gates
+        p = LOC.plan(rec, got, {}, now=BOOT_AT + 500, gates=dict(g.as_dict(), boot=booted()))
+        check("a-kill-that-was-not-a-restart-plans-none: %s" % what, p.get("act") == "none", str(p))
+
+
+def t_a_restart_killed_run_whose_item_closed_plans_none():
+    rec = restart_run("RIMMANDRAKE_RESTART_TEST_ITEM_CLOSED")
+    for st in ("done", "dropped", "superseded"):
+        p = LOC.plan(rec, {"state": st, "notes": []}, {}, now=BOOT_AT + 500, gates=restart_gates())
+        check("a-restart-killed-run-whose-item-closed-plans-none: %s" % st, p.get("act") == "none", str(p))
+
+
+def t_an_unreadable_boot_is_a_named_no():
+    rec = restart_run("RIMMANDRAKE_RESTART_TEST_BOOT_UNREAD")
+    g = dict(Gates().as_dict(), boot=booted(boot=None, prev_end=None, why="/proc/stat has no btime line"))
+    p = LOC.plan(rec, {"state": "claimed", "notes": []}, {}, now=BOOT_AT + 500, gates=g)
+    check("an-unreadable-boot-is-a-named-no", p.get("act") == "none" and "/proc/stat has no btime line" in p.get("why", ""),
+          str(p))
+
+
+def t_finish_continues_a_restart_killed_run():
+    calls = []
+
+    class R(object):
+        returncode, stdout, stderr = 0, "PUBLISHED abcdef1234567", ""
+
+    def runner(argv, **kw):
+        calls.append(list(argv))
+        return R()
+    clone = os.path.join(TMP, "clones", "restartclone")
+    os.makedirs(clone, exist_ok=True)
+    rec = restart_run("RIMMANDRAKE_RESTART_TEST_FINISH_AFTER_BOOT", status="running", clone=clone)
+    rec.pop("result")
+    rec.pop("ended")
+    DH.write_record(rec)
+    kicked = []
+    DH.finish(rec["unit"], now=BOOT_AT + 400, env={}, runner=runner,
+              item_reader=lambda c, i: {"state": "claimed", "notes": []}, waker=lambda *a: None,
+              continuer=lambda r, p: kicked.append((r["unit"], p.get("act"), p.get("kind"))) or "continue kicked",
+              plan_gates=restart_gates())
+    after = DH.read_record(rec["unit"])
+    notes = [a[a.index("--text") + 1] for a in calls if "note" in a and "--text" in a]
+    check("finish-continues-a-restart-killed-run: it plans and kicks the continuation",
+          kicked == [(rec["unit"], "continue", "restart")]
+          and (after.get("continue_plan") or {}).get("kind") == "restart", "%s %s" % (kicked, after.get("continue_plan")))
+    check("finish-continues-a-restart-killed-run: the item note says a machine restart killed it",
+          bool(notes) and "machine restart" in notes[0], str(notes)[:400])
+
+
+def t_the_tick_finishes_a_restart_killed_run_at_once():
+    import maturation_dispatch as MD
+    before = restart_run("RIMMANDRAKE_RESTART_TEST_TICK_BEFORE_BOOT", status="running")
+    after = restart_run("RIMMANDRAKE_RESTART_TEST_TICK_AFTER_BOOT", at=BOOT_AT + 100, status="running")
+    now = BOOT_AT + 300
+    reaped = []
+    said = MD.reap_dead({before["unit"]: now - 5, after["unit"]: now - 5}, now, reap=lambda u: reaped.append(u) or u,
+                        boot=booted())
+    check("the-tick-finishes-a-restart-killed-run-at-once: reap_dead skips DEAD_WAIT_S for a run launched before the boot",
+          reaped == [before["unit"]], "%s %s" % (reaped, said))
+    del reaped[:]
+    MD.reap_dead({after["unit"]: now - MD.DEAD_WAIT_S - 1}, now, reap=lambda u: reaped.append(u) or u, boot=booted())
+    check("the-tick-finishes-a-restart-killed-run-at-once: a run of this boot still waits DEAD_WAIT_S, then is reaped",
+          reaped == [after["unit"]], str(reaped))
+    del reaped[:]
+    st = {"chores": {"at": now - 60}}       # the last chore pass is younger than CHORES_S
+    facts = {"Ignition": {"dead_unfinished": [before["unit"], after["unit"]]}}
+    out = MD.slow_chores(st, facts, now, fx={"reap": lambda u: reaped.append(u) or u, "backfill": lambda: "backfill",
+                                             "boot": booted()})
+    check("the-tick-finishes-a-restart-killed-run-at-once: slow_chores reaps it between its CHORES_S passes",
+          reaped == [before["unit"]] and out, "%s %s" % (reaped, out))
+    del reaped[:]
+    MD.reap_dead({before["unit"]: now - 5}, now, reap=lambda u: reaped.append(u) or u,
+                 boot=booted(boot=None, prev_end=None, why="unreadable"))
+    check("the-tick-finishes-a-restart-killed-run-at-once: an unreadable boot keeps the DEAD_WAIT_S wait",
+          reaped == [], str(reaped))
+
 
 def main():
     for t in (test_open_with_note, test_closed, test_lane, t_a_continuation_that_landed_is_continued_without_a_count,
@@ -1330,7 +1487,10 @@ def main():
               t_a_bundle_restart_line_claims_no_daily_limit,
               t_a_context_reload_continues_fresh_without_owed_or_daily_limit,
               t_a_bundle_restart_resumes_its_session, t_a_resumed_bundle_reads_its_members_from_the_restart,
-              t_a_bundle_that_asked_for_a_fresh_context_restarts_fresh):
+              t_a_bundle_that_asked_for_a_fresh_context_restarts_fresh,
+              t_a_run_a_machine_restart_killed_is_continued_fresh, t_a_kill_that_was_not_a_restart_plans_none,
+              t_a_restart_killed_run_whose_item_closed_plans_none, t_an_unreadable_boot_is_a_named_no,
+              t_finish_continues_a_restart_killed_run, t_the_tick_finishes_a_restart_killed_run_at_once):
         try:
             t()
         except Exception as e:  # noqa: BLE001

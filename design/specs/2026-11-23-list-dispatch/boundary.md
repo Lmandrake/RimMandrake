@@ -478,7 +478,8 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
 - **a-dead-lane-run-is-finished-and-its-clone-returned.** Each applied full tick runs `reap_dead_lane_runs` after its
   launches. A run record of this lane (`next_act_owner` list_dispatch) that reads `launching` past `LAUNCH_GRACE_S`, or
   `running`, and whose unit is inactive, failed or not found (`detached_helper.unit_reading` "dead") gets a dead clock
-  in `state.json` (`reap.seen`). Once it has been dead `maturation_dispatch.DEAD_WAIT_S`, `maturation_dispatch.reap_dead`
+  in `state.json` (`reap.seen`). Once it has been dead `maturation_dispatch.DEAD_WAIT_S` (a run launched before this
+  machine's boot at once: its own finish died with the machine), `maturation_dispatch.reap_dead`
   finishes it and starts its return (`reap_run`), the same rule as the Maturation tick's `slow_chores`; the next tick
   then offers its ticket again. A record of another owner, a run on another host (it is not judged from this machine,
   even when its record holds the host's own `dead`, copied by `remote_live_status`) and a finished record (`pipe stop --kill` records its kill as finished, which keeps its own path) are not touched.

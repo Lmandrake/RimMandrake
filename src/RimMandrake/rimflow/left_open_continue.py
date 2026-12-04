@@ -32,8 +32,13 @@ kicks it after `pipe on`), and the account gate takes it as a NEW run, so a drai
 with --end, a kill or a hand void stays void (RIMMANDRAKE_CONTINUE_A_RUN_THE_CONDUCTOR_STOPPED_VOIDED_MEANS_NO_CARRY_ON:
 2026-11-24, two runs stopped for the account switch wrote LEFT OPEN notes, read "the run is voided", and the Conductor
 relaunched both by hand).
+A run that a machine restart killed (detached_helper.restart_kill: launched before this machine's boot, no result JSON,
+its finish run only after the boot or at the machine's stop) is continued once on its open item, FRESH, kind `restart`:
+its header names the restart and the work commits the run landed; the gates still bind, and the landed guard does not
+apply, since the run did not end (RIMMANDRAKE_CONTINUE_RUNS_KILLED_BY_MACHINE_RESTART_NOT_LEFT_DEAD: 2026-12-04, WSL stopped
+at 4:29 AM PST and killed the Ignition builder, and the Conductor relaunched it by hand).
 Boundary: design/specs/2026-11-19-run-end-continue/boundary.md. Never continued:
-a killed, voided (but see above) or failed run, a closed item (a lane with every ticket closed), an owner-held mod, a paused pipeline,
+any other killed run, a voided (but see above) or failed run, a closed item (a lane with every ticket closed), an owner-held mod, a paused pipeline,
 a `pipe off` switch on its scope; a gate that cannot be read is a named no. A continuation that landed no work commit
 on origin/main (`landed`: a commit in its own time that names its item and touches more than the ledger) is not
 continued again: the next one is the alarm ALARM_ID in the Conductor log and no launch. A continuation that landed one
@@ -479,7 +484,12 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
     if rec.get("next_act_owner"):     # list_dispatch counts its own runs (design/specs/2026-11-23-list-dispatch)
         return dict(base, act="none", why="its next act belongs to %s, which launched it" % rec["next_act_owner"])
     if res.startswith("killed"):
-        return dict(base, act="none", why="killed runs are never continued (%s)" % res)
+        boot = (gates or {}).get("boot")
+        restart, unread = DH.restart_kill(rec, boot() if boot else None)
+        if not restart:
+            return dict(base, act="none", why="killed runs are never continued (%s)%s" % (
+                res, "; whether a machine restart killed it could not be read: %s" % unread if unread else ""))
+        return restart_plan(rec, got, now, gates, root, base, restart)
     cap = capped(rec)
     opt = int(rec.get("continue_on_cap") or 0)
     used = int(rec.get("cap_continues_used") or 0)
@@ -571,6 +581,34 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
                     "ended success with its item open and nothing said (OWED)" if kind == "owed" else
                     ("LEFT OPEN note" + (" in its result" if said else "") if noted and target == item
                      else "%d lane ticket(s) open" % len(open_lane)))
+
+
+def restart_plan(rec, got, now, gates, root, base, restart):
+    """plan's answer for a run that a machine restart killed: one FRESH continuation on its open item, kind restart,
+    with the work commits it landed for its header. A closed item, a park, a void or another gate is a no."""
+    item = rec.get("item")
+    if not isinstance(got, dict):
+        return dict(base, act="none", why="its item's state could not be read from the run's clone")
+    state = got.get("state")
+    if not state or state in TERMINAL:
+        return dict(base, act="none", why="killed by a machine restart, but %s is %s" % (item, state or "absent from the ledger"))
+    waits = waiting(got, now)
+    if waits:
+        return dict(base, act="none", why=waits)
+    switch = continuation_switch(rec, item, gates)
+    no = gate_no(rec, item, gates)
+    if no and not switch:
+        return dict(base, act="none", why=no)
+    n, lwhy, shas = ((gates or {}).get("landed") or landed)(rec, now)
+    noted = last_left_open(got.get("notes"), item, rec.get("at") or 0)
+    progress = progress_record(got.get("notes"), [x for x in (item, rec.get("continue_root_item")) if x],
+                               chain_start(rec, root))
+    return dict(base, act="continue", target=item, open_lane=[], capped=False, kind="restart", progress=progress,
+                ladder=None, stopped=None, waits_on=None, restart=restart,
+                landed={"n": n, "why": lwhy, "shas": shas},
+                **({"switch_hold": switch} if switch else {}),
+                note={"ts": noted.get("ts"), "text": noted.get("text")} if noted else None,
+                n=int(rec.get("continue_n") or 0) + 1, why="killed by a machine restart (%s)" % restart)
 
 
 def blind_role(rec, target=None):
@@ -685,6 +723,9 @@ def resume_choice(rec, p, now, projects=None):
         return bundle_resume_choice(rec, p, projects)
     if p.get("kind") == "reload":
         return None, "context reload ('state saved, restart me'): starting fresh from saved state and progress record", None
+    if p.get("kind") == "restart":
+        return None, ("a machine restart killed the run mid-turn: it starts fresh from its progress record and the "
+                      "commits it landed"), None
     role = blind_role(rec, p.get("target"))
     if role:
         return None, "a blind role (%s) always starts fresh, never in a session that holds earlier context" % role, None
@@ -772,7 +813,18 @@ def header(rec, p, now):
     lines = ["CONTINUED BY ITSELF (left_open_continue.py, %s): continuation %d for %s. Publish your work as you go: "
              "a continuation that lands no work commit is not continued again." % (
                  local(now), p["n"], rec.get("continue_root_item") or rec["item"])]
-    if p.get("capped") or (p.get("stopped") and p.get("kind") != "owed"):
+    if p.get("kind") == "restart":
+        lines.append("Your previous run %s on %s was killed by a machine restart (%s). It wrote no result, and what it "
+                     "had not published is lost." % (rec["unit"], rec["item"], p.get("restart") or "-"))
+        got = p.get("landed") or {}
+        if got.get("shas"):
+            lines.append("Work commits it landed on origin/main: %s (%s)." % (", ".join(got["shas"]), got.get("why")))
+        elif got.get("n") == 0:
+            lines.append("It landed none: no work commit naming its item reached origin/main in its time (%s)."
+                         % got.get("why"))
+        else:
+            lines.append("Its landed commits could not be read (%s): read `git log` for them." % got.get("why"))
+    elif p.get("capped") or (p.get("stopped") and p.get("kind") != "owed"):
         lines.append("Your previous run %s on %s was interrupted before it finished." % (rec["unit"], rec["item"]))
     elif p.get("kind") == "owed":
         lines.append("Your previous run %s on %s ended success but left the item open and said nothing: no close, no "
@@ -892,6 +944,9 @@ def continued_line(unit, rec, p, new, lad, sid, fresh_why):
         return "%s on %s ended with work left (%s); continued as %s on %s, %s (restart %d of work bundle %s; a bundle " \
                "has no daily limit, its guard is progress)" % (unit, rec["item"], p.get("why"), new, p["target"], how,
                                                                p["n"], p["bundle"])
+    if p.get("kind") == "restart":
+        return "%s on %s was killed by a machine restart (%s); continued as %s on %s, %s (continuation %d)" % (
+            unit, rec["item"], p.get("restart") or "-", new, p["target"], how, p["n"])
     if p.get("kind") == "reload":
         return "%s on %s requested a context reload (%s); continued as %s on %s, %s (reload %d; a reload spends no " \
                "daily continuation slot)" % (unit, rec["item"], p.get("why"), new, p["target"], how, p["n"])
@@ -1064,8 +1119,8 @@ def account_end_wait(now, plan_dir=None, carried=True):
 
 
 def needs_new_account_gate(p):
-    """A stopped or checkpointed run has yielded its slot, so a drain holds its successor."""
-    return bool(p.get("stopped") or p.get("note"))
+    """A stopped, checkpointed or restart-killed run has yielded its slot, so a drain holds its successor."""
+    return bool(p.get("stopped") or p.get("note") or p.get("kind") == "restart")
 
 
 def kick_waiting(now=None, root=None, runner=subprocess.run, plan_dir=None, gates=None):
@@ -1154,8 +1209,8 @@ def kick_started(line):
     return "kicked" in t and not t.startswith(("continue NOT kicked", "continue refused"))
 
 
-def at_finish(rec, got, clone, now, runner=subprocess.run, continuer=None, states_reader=None):
-    """finish's whole step: plan, then alarm or kick. -> (plan, step line)."""
+def at_finish(rec, got, clone, now, runner=subprocess.run, continuer=None, states_reader=None, gates=None):
+    """finish's whole step: plan, then alarm or kick. -> (plan, step line). gates: a test's fakes for plan."""
     bundle = (rec.get("env") or {}).get("RM_WORK_BUNDLE")
     try:
         if bundle:      # a work bundle's members, as the run's clone folds them (work_bundle.read_members)
@@ -1173,7 +1228,7 @@ def at_finish(rec, got, clone, now, runner=subprocess.run, continuer=None, state
             return p, "continue: ALARM %s (%s)" % (ALARM_ID, p["why"])
         return {"act": "none", "why": "lane tickets unreadable: %s" % e}, "continue: lane tickets UNMEASURED (%s)" % e
     try:
-        p = plan(rec, got, states, now=now)
+        p = plan(rec, got, states, now=now, gates=gates)
     except Exception as e:  # noqa: BLE001
         return {"act": "none", "why": "plan failed: %s" % e}, "continue: plan FAILED (%s: %s)" % (type(e).__name__, e)
     fresh = DH.read_record(rec["unit"]) or rec

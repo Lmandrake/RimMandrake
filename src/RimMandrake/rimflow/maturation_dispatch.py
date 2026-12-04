@@ -5113,25 +5113,57 @@ def slow_chores(st, facts, now, fx=None):
     seen = c.get("dead") or {}
     c["dead"] = {u: seen.get(u, now) for u in dead}
     if now - float(c.get("at") or 0) < CHORES_S:
-        return None
+        # between passes, only a run that a machine restart killed: its own finish died with the machine, so nothing
+        # is gained by waiting, and its mod's work waits on it (RIMMANDRAKE_CONTINUE_RUNS_KILLED_BY_MACHINE_RESTART_NOT_LEFT_DEAD)
+        early = launched_before_boot(c["dead"], fx.get("boot"), fx.get("record")) if c["dead"] else []
+        if not early:
+            return None
+        said = reap_dead({u: c["dead"][u] for u in early}, now, fx.get("reap"), boot=fx.get("boot"),
+                         record=fx.get("record"))
+        c["said"] = (list(c.get("said") or []) + said)[-8:]
+        return said
     c["at"] = now
     said = []
     try:
         said.append(str((fx.get("backfill") or (lambda: DH.backfill_cost(apply=True)[1].splitlines()[0]))()))
     except Exception as e:      # noqa: BLE001
         said.append("backfill-cost failed: %s: %s" % (e.__class__.__name__, str(e)))
-    said += reap_dead(c["dead"], now, fx.get("reap"))
+    said += reap_dead(c["dead"], now, fx.get("reap"), boot=fx.get("boot"), record=fx.get("record"))
     c["said"] = said[-8:]
     return said
 
 
-def reap_dead(seen, now, reap=None):
+def launched_before_boot(units, boot=None, record=None):
+    """-> the units of `units` whose run record was launched before this machine's boot (DH.boot_facts; `boot` a test's
+    stand-in): their own finish died with the machine, so none can still be running. An unreadable boot or record names
+    none."""
+    if not units:
+        return []
+    b = (boot or DH.boot_facts)()
+    bt = b.get("boot") if isinstance(b, dict) else None
+    if not isinstance(bt, (int, float)):
+        return []
+    out = []
+    for u in sorted(units):
+        try:
+            rec = (record or DH.read_record)(u)
+        except Exception:  # noqa: BLE001 - a record that cannot be read waits as before
+            rec = None
+        if isinstance(rec, dict) and isinstance(rec.get("at"), (int, float)) and rec["at"] < bt:
+            out.append(u)
+    return out
+
+
+def reap_dead(seen, now, reap=None, boot=None, record=None):
     """The one rule that ends a dead run, for this tick and the ticket lane's (list_dispatch.reap_dead_lane_runs):
     each unit of `seen` ({unit: when first seen dead}) dead for DEAD_WAIT_S or more is finished and returned
-    (reap_run). -> the lines said. One reap that raises is a line, never the caller's crash."""
+    (reap_run). A unit launched before this machine's boot is finished at once (launched_before_boot: its own finish
+    died with the machine). -> the lines said. One reap that raises is a line, never the caller's crash."""
     said = []
+    young = [u for u, since in seen.items() if now - since < DEAD_WAIT_S]
+    early = set(launched_before_boot(young, boot, record)) if young else set()
     for u, since in sorted(seen.items()):
-        if now - since < DEAD_WAIT_S:
+        if now - since < DEAD_WAIT_S and u not in early:
             continue
         try:
             said.append(str((reap or reap_run)(u)))

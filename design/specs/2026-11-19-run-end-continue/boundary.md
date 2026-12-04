@@ -1,7 +1,9 @@
 # BOUNDARY: what a detached run's end does with an item it left open, Design Version 0.1.0
 
 Code: `src/RimMandrake/rimflow/left_open_continue.py` (`plan`, `recheck`, `run`, `alarm`, `landed`, `read_states`) and
-`detached_helper.owed_close` / `detached_helper.finish` (`src/RimMandrake/rimflow/detached_helper.py`).
+`detached_helper.owed_close` / `detached_helper.finish` / `detached_helper.restart_kill` / `detached_helper.boot_facts`
+(`src/RimMandrake/rimflow/detached_helper.py`), and `maturation_dispatch.reap_dead` / `maturation_dispatch.slow_chores`
+for a run that a machine restart killed.
 Items: `RIMMANDRAKE_CLOSE_DETACHED_ITEM_AT_RUN_END` (its twin `RIMMANDRAKE_CLOSE_UNCLOSED_DETACHED_RUNS_THREE_IN_TWO_MINUTES`
 is superseded into it) and `RIMMANDRAKE_REPAIR_CONTINUE_STEP_FLAWS_CODEX_FOUND_SEVEN`, written 2026-11-19.
 
@@ -18,6 +20,8 @@ The continuation's shared switch promise and test are on the [report-card bounda
 - **a-finished-run-record.** A record in the detached run dir with `status` finished, `result`, `item`, `at`, `seat`,
   `model`, `out` (claude's result JSON) and, for a continuation, `continued_from` / `continue_kind`.
 - **an-item-read.** `read_item`'s `{state, wait_until, notes}` from the run's clone, or None when it cannot be read.
+- **a-boot-reading.** `detached_helper.boot_facts`: this machine's boot time (`btime` in `/proc/stat`) and the last
+  journal entry of the boot before it (`journalctl --list-boots`), each None with its reason when it cannot be read.
 - **lane-reads.** `read_states` per lane ticket: `{id: {"state", "wait_until"}}`; a bare state string is read as a
   state with no wait (records planned before this page).
 
@@ -37,6 +41,11 @@ The continuation's shared switch promise and test are on the [report-card bounda
 
 - **a-work-bundle-run-that-a-stop-ended.** A work bundle's restart (work_bundle.loc_plan) reads every void as a no,
   a stop's void included: a bundle that a stop order ended is restarted by hand.
+- **a-restart-on-another-host.** A run on another host (its record holds `host`, as SteveDesktop's do) that its
+  machine's restart killed is not read as a restart kill here: this machine's boot says nothing of that host.
+- **a-stop-finish-with-no-journal.** A run whose own finish ran during the machine's stop (its end lies before the
+  boot) is a restart kill only when the journal holds the previous boot's last entry; with no such entry it plans none,
+  and the why names the missing reading.
 - **a-switch-wait-older-than-the-lookback.** A run that waits for its stop's switch is read by the timed pass only
   while its record is inside stop_resume's lookback (`LAUNCH_LOOKBACK_S`); a switch left on longer leaves the run
   waiting, and nothing starts it.
@@ -115,6 +124,31 @@ The continuation's shared switch promise and test are on the [report-card bounda
   names the role. (Owner, 2026-11-20: "blind judges and others don't inherit the builder's context, or anywhere else
   the whole point was NOT to inherit the context.")
 
+- **a-run-a-machine-restart-killed-is-continued-fresh.** A run with no result JSON, launched before this machine's
+  boot, whose finish ran only after the boot (or at the machine's stop: its end lies at most `SHUTDOWN_S` before the
+  last journal entry of the previous boot) and whose item is still open, is continued ONCE on its item, FRESH: its
+  header says that a machine restart killed the run, and lists the work commits that the run landed (`landed`), or
+  says that it landed none, or that the look failed. The gates (void, hold, pause, `pipe off`, a dated wait or block on
+  the item) still bind. Its record carries `continue_kind` `restart`. A continuation that a restart killed is not held
+  to the landed guard: it did not end, it was ended. Measured 2026-12-04: Archmagi's WSL stopped at 4:29 AM PST and
+  killed the Ignition builder; `plan --again` answered "killed runs are never continued", and the Conductor relaunched
+  by hand at 4:41 AM PST (RIMMANDRAKE_CONTINUE_RUNS_KILLED_BY_MACHINE_RESTART_NOT_LEFT_DEAD).
+- **a-kill-that-was-not-a-restart-plans-none.** A run killed by `pipe stop --kill` (its result names the stop), by the
+  spend watchdog (its result JSON is a cap stop, and its launch did not opt in), a voided run, and a run killed in the
+  same boot as its launch, plan none.
+- **a-restart-killed-run-whose-item-closed-plans-none.** A run that a restart killed, whose item is now done, dropped
+  or superseded, plans none.
+- **an-unreadable-boot-is-a-named-no.** When the boot time cannot be read, a killed run plans none, and the why names
+  the boot reading that failed.
+- **finish-continues-a-restart-killed-run.** `finish` of a run launched before the boot, whose unit died with its
+  finish never run, reads the item from the run's clone, writes the restart into the item note, and plans and kicks
+  the continuation (`at_finish`).
+- **the-tick-finishes-a-restart-killed-run-at-once.** A dead run launched before the boot cannot have its own finish
+  still running (that finish died with the machine). So `maturation_dispatch.reap_dead` finishes it without the
+  `DEAD_WAIT_S` wait, and `slow_chores` finishes it at the first tick that sees it dead, not at the next `CHORES_S`
+  pass. Measured 2026-12-04: boot 4:30:50 AM PST, first tick 4:34:04 AM PST; the chore pass that would have finished
+  the Ignition builder ran at 4:47:10 AM PST, 16 min 20 s after the boot.
+
 ## LIMITS
 
 - No count of continuations. The count of three a day (`MAX_PER_DAY`) is removed: in all its life it fired twice,
@@ -127,6 +161,13 @@ The continuation's shared switch promise and test are on the [report-card bounda
   landed no work commit naming their item, and two chains (`ATTRIBUTE_MANUAL_SWITCH`, `REDRAW_STEPPED_PIT`) ran two
   such continuations in a row. Under this guard the second of each would not have started.
 - The two git calls of `landed` (fetch, log) have a deadline of 120 s each: a hang guard (class call), not a speed bar.
+
+- `SHUTDOWN_S` (300 s) is a reading window, not a limit that ends work: a finish that ran at most this long before the
+  previous boot's last journal entry ran during the machine's stop. Danger it guards: a run killed by another cause
+  minutes before an unrelated stop would read as a restart kill. A systemd stop waits at most 90 s per unit
+  (`DefaultTimeoutStopSec`), so a finish during the stop lies well inside the window.
+- `boot_facts`' journal read has a deadline of 30 s: a hang guard (class call), not a speed bar; measured 0.14 s on
+  Archmagi, 2026-12-04.
 
 - The resume threshold `RESUME_WHOLE_MAX_TOKENS`: `design/specs/2026-11-21-live-sitting-context-burn/boundary.md` LIMITS.
 
