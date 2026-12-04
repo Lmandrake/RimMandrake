@@ -185,6 +185,9 @@ def t_the_tree():
     check(not reds, "the-tree: green (%d red)" % len(reds))
 
 
+SCOPE_FLOOR = 10        # measured: a blind tree read keeps 0 (the edge paths alone); 46-56 kept on a real tree
+
+
 def t_the_scope_is_the_globs():
     """scope_files matches the pipeline globs through one compiled pattern: it keeps exactly the files that fnmatch keeps,
     glob by glob, on a sample of the tracked tree and on paths at the edge of a glob."""
@@ -202,7 +205,9 @@ def t_the_scope_is_the_globs():
                                   "src/RimMandrake/rimflow/fixtures/settings/"))
             and f != "src/RimMandrake/Utils/time_budgets.json"]
     got = L.scope_files(files=files)
-    check(got == want and len(want) > 50, "the-scope-is-the-globs: %d of %d sampled files kept, as fnmatch keeps them "
+    # a floor, not a count: the sample is every 40th tracked file, so how many it keeps moves with the tree (56 in a seat
+    # clone, 46 in the publish checkout of 2026-12-04, both lists empty); 10 still refuses a blind read or empty globs
+    check(got == want and len(want) >= SCOPE_FLOOR, "the-scope-is-the-globs: %d of %d sampled files kept, as fnmatch keeps them "
           "(only in scope_files: %s; only in fnmatch: %s)" % (len(got or ()), len(files), sorted(set(got or ()) - set(want))[:3],
                                                               sorted(set(want) - set(got or ()))[:3]))
 
