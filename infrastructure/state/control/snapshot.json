@@ -1,9 +1,10 @@
 {
  "advancing": [
-  "Ignition"
+  "Ignition",
+  "GimmeSomeSlack"
  ],
  "all_switches": [],
- "last_act_at": 1796385390.5721104,
+ "last_act_at": 1796392936.904309,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000258",
@@ -29,14 +30,6 @@
    "date": "2026-11-30",
    "mod": "FlowWorks",
    "said": "his word: FlowWorks 0.2.0 is locked in but does not start until the Gimme Some Slack 0.3.0 increment is done; the Designer run that opens the version is design text and runs by hand; owed item RIMMANDRAKE_START_FLOWWORKS_ZERO_TWO_WHEN_SLACK_ZERO_THREE_IS_DONE"
-  },
-  "GimmeSomeSlack": {
-   "act": "ct_000412",
-   "at_pacific": "2026-12-01 07:26:52 AM PST",
-   "control": true,
-   "date": "2026-12-01",
-   "mod": "GimmeSomeSlack",
-   "said": "his order of 7:27 AM PST 2026-12-01 (Make me that gss walk asap): the walk of 0.3.0 is built by a hand-launched run as the trial of the sitting lane; the tick starts no blind round and no other run on the mod meanwhile; lift after his walk verdict"
   },
   "MachineLooks": {
    "act": "ct_000259",
@@ -137,10 +130,10 @@
    "store": true
   }
  },
- "rev": 600,
+ "rev": 603,
  "schema": 1,
- "sent_at": 1796386119.5448427,
- "sent_at_utc": "2026-12-04T12:08:39Z",
+ "sent_at": 1796393165.9552882,
+ "sent_at_utc": "2026-12-04T14:06:05Z",
  "settings": {
   "account_plan.accounts": {
    "codex": {
@@ -316,7 +309,8 @@
   ],
   "host_work_switch.switches": [],
   "mod_pipeline.advancing": [
-   "Ignition"
+   "Ignition",
+   "GimmeSomeSlack"
   ],
   "mod_pipeline.blind_auto_cycles_per_visit": 1,
   "mod_pipeline.blind_cap_tokens": 50000000,
@@ -742,16 +736,6 @@
    "scope": "mod:GelatinousSlime",
    "until": null,
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
-  },
-  {
-   "act": "ct_000412",
-   "at_pacific": "2026-12-01 07:26:52 AM PST",
-   "date": "2026-12-01",
-   "layer": "control",
-   "said": null,
-   "scope": "mod:GimmeSomeSlack",
-   "until": null,
-   "why": "his order of 7:27 AM PST 2026-12-01 (Make me that gss walk asap): the walk of 0.3.0 is built by a hand-launched run as the trial of the sitting lane; the tick starts no blind round and no other run on the mod meanwhile; lift after his walk verdict"
   },
   {
    "act": "ct_000005",
