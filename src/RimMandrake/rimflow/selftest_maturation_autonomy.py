@@ -859,6 +859,8 @@ def rearrival_checks(root):
 
 
 def main():
+    import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
+    _SM.own_world(tempfile.mkdtemp(prefix="maturation_autonomy_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
     if os.environ.get("MAT_AUT_BASE_DIR"):
         print("against the base dispatcher in %s" % os.path.dirname(MD.__file__))
     tmp = tempfile.mkdtemp(prefix="mat_aut_")

@@ -73,6 +73,22 @@ def isolate(root):
     return was
 
 
+def own_world(tmp):
+    """Point the ledger reader and the run records at `tmp`'s empty folders, for the rest of the process. The ticks read
+    the whole ledger (model.read(): about 100,000 events, canonically ordered, each tick) and every detached run record
+    of the machine (about 2,300 files on the Windows drive): 190 s of a 330 s run of selftest_maturation_dispatch.py,
+    measured 2026-12-04, and live state that no case sets up (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_
+    UNSCOPED). A case that needs a ledger or a record writes its own. -> the saved RM_DISPATCHER_STATE."""
+    import model as _model
+    sys.path.insert(0, os.path.dirname(HERE))
+    from rimflow import model as _rmodel
+    for m in {id(_model): _model, id(_rmodel): _rmodel}.values():
+        m.EVENTS = os.path.join(tmp, "ledger", "events.jsonl")
+    was = os.environ.get("RM_DISPATCHER_STATE")
+    os.environ["RM_DISPATCHER_STATE"] = os.path.join(tmp, "dispatcher")
+    return was
+
+
 def restore(was):
     for k, v in was.items():
         if v is None:

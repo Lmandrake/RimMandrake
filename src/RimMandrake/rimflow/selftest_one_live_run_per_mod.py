@@ -350,6 +350,8 @@ def t_an_unreadable_reading_stays_unreadable():
 
 
 def main():
+    import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
+    _SM.own_world(tempfile.mkdtemp(prefix="one_live_run_per_mod_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
     tests = [t_a_live_holder_gets_no_second_run, t_a_holder_launch_records_its_mod,
              t_a_live_run_that_placement_missed_is_live, t_a_live_run_holds_the_mod_at_every_stage, t_an_ended_holder_frees_the_mod,
              t_an_unreadable_record_is_not_an_end, t_an_unreadable_reading_stays_unreadable]

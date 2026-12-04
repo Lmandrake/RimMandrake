@@ -4,14 +4,15 @@
 real tree). The census code itself is tested on fixtures in selftest_control_settings.py.
 
 A background row of pipeline_tests.d (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED): the census
-reads every tracked .py (77 s), so at the door each added or changed module selected it. The refresh at the tip runs
-it and rings on a red.
+reads every tracked .py (about 80 s), so at the door each added or changed module selected it. The refresh at the tip
+runs it and rings on a red. One process: a pool of seven broke under six parallel copies (a worker killed, 2026-12-04),
+and the refresh runs in a slice with a memory limit.
 
     python3 src/RimMandrake/rimflow/selftest_settings_legacy_readers.py      exit 0: no legacy reader; 1: names each
 """
 import os
+from pathlib import Path
 import sys
-from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ["RM_CONTROL_UNSEEDED"] = "1"
@@ -27,16 +28,14 @@ def step_readers(step, root, tracked):
 
 
 def main():
-    root = C.REPO
-    from pathlib import Path
-    root = Path(root)
+    root = Path(C.REPO)
     tracked = S._tracked(root)
     bad = 0
-    with ProcessPoolExecutor(max_workers=min(len(STEPS), os.cpu_count() or 1)) as ex:
-        for step, legacy in ex.map(step_readers, STEPS, [root] * len(STEPS), [tracked] * len(STEPS)):
-            print("%s %s: %d legacy readers%s" % ("ok  " if not legacy else "FAIL", step, len(legacy),
-                                                  "".join("\n      " + str(x) for x in legacy)))
-            bad += bool(legacy)
+    for step in STEPS:
+        _step, legacy = step_readers(step, root, tracked)
+        print("%s %s: %d legacy readers%s" % ("ok  " if not legacy else "FAIL", step, len(legacy),
+                                              "".join("\n      " + str(x) for x in legacy)))
+        bad += bool(legacy)
     print("PASS" if not bad else "FAILED %d steps" % bad)
     return 1 if bad else 0
 

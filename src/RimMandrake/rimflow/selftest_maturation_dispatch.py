@@ -2820,9 +2820,12 @@ def fixture_holds(holds=()):
 
 
 if __name__ == "__main__":
-    _saved = {key: os.environ.get(key) for key in ("RM_OWNER_HOLD_FILE", "RM_CONTROL_DB", "RM_CONTROL_SNAPSHOT")}
+    from selftest_maturation import own_world as SM_own_world
+    _saved = {key: os.environ.get(key) for key in ("RM_OWNER_HOLD_FILE", "RM_CONTROL_DB", "RM_CONTROL_SNAPSHOT",
+                                                   "RM_DISPATCHER_STATE")}
     _hold_file = fixture_holds()
     try:
+        SM_own_world(os.path.dirname(_hold_file))
         os.environ.pop("RM_CONTROL_SNAPSHOT", None)
         os.environ["RM_CONTROL_DB"] = C.init(os.path.join(os.path.dirname(_hold_file), "control.db"),
                                            seed_settings=True)
