@@ -25,6 +25,8 @@ from unittest.mock import patch
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
+# Use each fixture's machine root to find its settings file.
+os.environ.pop("RM_MACHINE_SETTINGS_FILE", None)
 UNDER = os.environ.get("TREECHECK_SLOTS_UNDER_TEST") or os.path.join(HERE, "treecheck_slots.py")
 
 
