@@ -7,7 +7,7 @@
 # messenger's Stop hook left restart.flag in the home (its context passed messenger.RESTART_TOKENS), the loop removes
 # the flag and starts a fresh window in this tile. Any other exit ends the loop: 143 (the fleet stop) closes the tab,
 # any other status drops to a login shell. Three quick restarts in a row (under 20 s each) stop the loop.
-# Page: design/specs/2026-12-03-owner-message-door/boundary.md.
+# Page: design/specs/2026-12-03-owner-messenger-window/boundary.md.
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 messenger="$here/../rimflow/messenger.py"
 flag="${MESSENGER_HOME:-$PWD}/restart.flag"

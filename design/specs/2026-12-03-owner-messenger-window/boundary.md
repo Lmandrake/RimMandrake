@@ -3,8 +3,8 @@
 Item: `RIMMANDRAKE_BUILD_OWNER_MESSAGE_DOOR_CONDUCTOR_BUSY_OR_OVER_CONTEXT`, part 2. A small Sonnet window that the owner
 can type to at any time, from the desk or the phone (its own tile and Remote Control session). It answers simple status
 questions from program output, writes his words through the owner door
-(`design/specs/2026-12-03-owner-message-door/boundary.md`), and runs his urgent stops from a fixed list. It decides
-nothing; the Conductor stays the only voice to him for decisions, design and reports.
+(`design/specs/2026-12-03-owner-message-door/boundary.md`), runs his urgent stops from a fixed list, and opens a file
+or a named page on his screen (item `RIMMANDRAKE_ADD_MESSENGER_OPEN_VERB_HE_OPENS_FILES_THERE`). It decides nothing; the Conductor stays the only voice to him for decisions, design and reports.
 
 Code: `src/RimMandrake/rimflow/messenger.py` (its one tool, `install-home`, and its two hooks: `hook-guard`, PreToolUse;
 `hook-stop`, Stop), `src/RimMandrake/rimflow/roles/messenger.md` (the role, written into the window's home as its
@@ -26,6 +26,10 @@ session. That is the first live session, which the Conductor opens after it show
 - **a-tool-call.** `python3 <messenger.py> <verb> <args> [--said '<his words>']`, from the window or a shell.
 - **a-hook-input.** Claude Code's PreToolUse and Stop hook JSON on stdin (`tool_name`, `tool_input.command`;
   `transcript_path`, `stop_hook_active`).
+- **a-target.** The argument of `open`: a page name of `messenger.PAGES` (any letter case), a Windows path (`D:\...`
+  or `D:/...`), a WSL path (`/...`), a path relative to the clone of the running `messenger.py` (the Conductor's clone,
+  `/home/mandrake/rm/bench`), or an `http://` or `https://` address. Several arguments are joined with one space, so a
+  path with spaces typed without quotes still reads as one path.
 - **a-home.** `MESSENGER_HOME`, else `<agent storage root>/rimmandrake/messenger`, outside the repo.
 
 ## DOES NOT SURVIVE (not promised)
@@ -35,6 +39,12 @@ session. That is the first live session, which the Conductor opens after it show
   refused call is said to the window, which then writes them that way.
 - **a-window-that-ignores-its-role.** The guard holds the tools; it cannot make the window answer well. A wrong
   answer from the window is a role fault for the Conductor to see in the first live session.
+- **a-target-that-starts-with-a-dash.** Refused, so no word of his can reach an opener as an option.
+- **an-opener-that-is-not-there.** `messenger.TYPORA` missing, or no `chrome.exe` that Windows can find: the opener's
+  exit and error are printed under the reading time. Exit 0 of `Start-Process` means Windows took the start; it does
+  not prove that the window shows.
+- **a-linux-path-with-no-distro-name.** A path outside `/mnt/<drive>` needs `WSL_DISTRO_NAME`, else `wslpath -w`; when
+  both fail, the answer is COULD NOT OPEN with the path.
 - **a-phone-on-the-old-session.** After a restart the phone still shows the old session. The last line of the old
   window tells him to open the new MESSENGER session.
 
@@ -48,13 +58,28 @@ session. That is the first live session, which the Conductor opens after it show
   his words, when given with `--said`, go through the door.
 - **messenger-guard-allows-only-its-tool.** In the messenger window, the guard hook allows only `messenger.py` calls.
   It refuses every other tool and command, and names the door command in its reason.
+- **messenger-open-shows-it.** `messenger.py open <name or path>` opens one thing on his screen and changes nothing
+  (no file written, no door line, no ledger event). A markdown file (`.md`, `.markdown`) opens in Typora
+  (`messenger.TYPORA`) through `powershell.exe Start-Process`; an `.html` file or a web address opens in `chrome.exe`
+  by name, never in Edge; any other file or a folder opens with `src/RimMandrake/Utils/show.sh`. Each opener gets the
+  path as data only (PowerShell by `-EncodedCommand`, the path inside a single-quoted string). It runs no program but
+  `date`, `wslpath` (only for a path outside `/mnt/<drive>` with no `WSL_DISTRO_NAME`) and that one opener. The answer
+  starts with `READ AT <time>`, as the status verbs do, and names the Windows path that it opened.
+- **messenger-open-names-from-their-owners.** Each page name reads its path from the code that owns it: `maturation`,
+  `fleet` and the other pages of `pages_index.KEPT` from that list; `digest` the newest
+  `delegated_digest_<date>.md` in `delegated_digest.OUT_DIR` (the `Transient/` of the Conductor's clone); `log` from
+  `detached_helper.conductor_log_path()`. No path of a name is written in `messenger.py`.
+- **messenger-open-could-not-find.** A path that does not exist, or a name with no file, answers `READ AT <time>`, the
+  path, COULD NOT FIND, and the list of known names, with exit 1. No opener runs.
 - **messenger-restarts-small.** When a turn ends past `messenger.RESTART_TOKENS`, the messenger's Stop hook asks for
   one last line to him and sets the restart flag; at the next Stop it ends the window, and the loop starts a fresh
   window in the same tile (three quick restarts in a row stop the loop). When the home cannot be written and holds no
   guard hook yet, no window starts.
 - **messenger-tile-is-small.** The tile starts in the messenger's own home outside the repo (so the project's
   `CLAUDE.md` is not loaded), on Sonnet, with `--remote-control 'MESSENGER'`. Its first launch makes that home; Windows
-  Terminal starts the tile in BENCH's clone, a folder that exists.
+  Terminal starts the tile in BENCH's clone, a folder that exists. `install-home` marks the home trusted in Claude
+  Code's config (`hasTrustDialogAccepted`, written only when missing, every other key kept), so the first window of a
+  new home does not wait at the trust dialog unseen. With no config to read, it writes nothing.
 
 ## LIMITS
 

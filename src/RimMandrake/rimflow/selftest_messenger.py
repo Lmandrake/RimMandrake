@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """selftest_messenger.py: the owner's messenger window (RIMMANDRAKE_BUILD_OWNER_MESSAGE_DOOR_CONDUCTOR_BUSY_OR_OVER_CONTEXT;
-page design/specs/2026-12-03-owner-message-door/boundary.md, the messenger promises).
+page design/specs/2026-12-03-owner-messenger-window/boundary.md; the open verb:
+RIMMANDRAKE_ADD_MESSENGER_OPEN_VERB_HE_OPENS_FILES_THERE).
 
-No check runs a real status or stop command: each one gets a fake runner, and its state folders are temporary.
+No check runs a real status, stop or open command: each one gets a fake runner, and its state folders are temporary.
 
     selftest_messenger.py             the checks. Exit 0 pass, 1 fail
     selftest_messenger.py --mutants   each planted fault must turn the checks red; the unmutated overlay must pass
@@ -139,6 +140,169 @@ def t_messenger_refuses_and_doors():
 
 
 
+def _ps_script(argv):
+    """-> the PowerShell script of an opener call (its -EncodedCommand decoded), or None."""
+    import base64
+    if not argv or not os.path.basename(argv[0]).lower().startswith("powershell") or "-EncodedCommand" not in argv:
+        return None
+    return base64.b64decode(argv[argv.index("-EncodedCommand") + 1]).decode("utf-16-le")
+
+
+def _ps_quoted(s):
+    return "'" + s.replace("'", "''") + "'"
+
+
+def t_messenger_open_shows_it():
+    import messenger as M
+    import owner_door as OD
+    # messenger-open-shows-it
+    fresh()
+    os.environ["WSL_DISTRO_NAME"] = "Ubuntu"
+    d = tempfile.mkdtemp(prefix="messenger_open_")
+    os.makedirs(os.path.join(d, "a folder"))
+    for name in ("page one.md", "notes.txt", "view.html", "it's.md", "x'; Remove-Item C:\\ -Recurse; '.md"):
+        with open(os.path.join(d, name), "w") as f:
+            f.write("x")
+    before = sorted(os.listdir(d))
+    n_door = len(OD.lines()[0])
+    unc = lambda p: "\\\\wsl.localhost\\Ubuntu" + p.replace("/", "\\")
+
+    def one(target, **kw):
+        r = Runner()
+        rc, text = M.open_target(target, run=r, **kw)
+        return rc, text, r.calls
+
+    # a known page name, from the code that owns its path; any letter case
+    rc, text, calls = one("maturation", exists=lambda p: True)
+    sc = _ps_script(calls[0]) if len(calls) == 1 else None
+    win = "D:\\ClaudeWork\\rimmandrake\\conductor\\MATURATION_NOW.md"
+    check(rc == 0 and sc is not None and _ps_quoted("C:\\Program Files\\Typora\\Typora.exe") in sc
+          and _ps_quoted('"%s"' % win) in sc
+          and "Start-Process" in sc and text.startswith("READ AT 2026-12-03 10:15:00 PST") and win in text,
+          "messenger-open-shows-it (maturation opens MATURATION_NOW.md in Typora)", (rc, text, sc))
+    rc, text, calls = one("FLEET", exists=lambda p: True)
+    sc = _ps_script(calls[0]) if len(calls) == 1 else None
+    check(rc == 0 and sc is not None and "D:\\ClaudeWork\\augur\\dashboard\\FLEET_NOW.md" in sc and M.TYPORA in sc,
+          "messenger-open-shows-it (FLEET, any letter case, opens FLEET_NOW.md in Typora)", (rc, text, sc))
+    # a WSL path to a markdown file, with spaces
+    p = os.path.join(d, "page one.md")
+    rc, text, calls = one(p)
+    sc = _ps_script(calls[0]) if len(calls) == 1 else None
+    check(rc == 0 and sc is not None and _ps_quoted('"%s"' % unc(p)) in sc and M.TYPORA in sc,
+          "messenger-open-shows-it (a WSL path to a markdown file opens in Typora)", (rc, text, sc))
+    # a Windows path: read as its /mnt form, opened by its Windows form
+    seen = []
+    rc, text, calls = one("D:/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.md",
+                          exists=lambda q: seen.append(q) or True)
+    sc = _ps_script(calls[0]) if len(calls) == 1 else None
+    check(rc == 0 and seen and seen[0] == "/mnt/d/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.md"
+          and sc is not None and win in sc,
+          "messenger-open-shows-it (a Windows path)", (seen, sc))
+    # a path relative to the clone of messenger.py
+    rel = "design/specs/2026-12-03-owner-messenger-window/boundary.md"
+    rc, text, calls = one(rel)
+    sc = _ps_script(calls[0]) if len(calls) == 1 else None
+    check(rc == 0 and sc is not None and unc(os.path.join(REPO, rel)) in sc,
+          "messenger-open-shows-it (a path relative to the clone)", (rc, text, sc))
+    # any other file, and a folder: show.sh with the path as its one argument
+    for q in (os.path.join(d, "notes.txt"), os.path.join(d, "a folder")):
+        rc, text, calls = one(q)
+        check(rc == 0 and calls == [[M.SHOW, q]] and text.startswith("READ AT"),
+              "messenger-open-shows-it (%s opens with show.sh)" % os.path.basename(q), (rc, text, calls))
+    # an .html file and a web address: chrome.exe by name, never Edge
+    rc, text, calls = one(os.path.join(d, "view.html"))
+    sc = _ps_script(calls[0]) if len(calls) == 1 else None
+    check(rc == 0 and sc is not None and "chrome.exe" in sc and "msedge" not in sc.lower()
+          and unc(os.path.join(d, "view.html")) in sc,
+          "messenger-open-shows-it (an .html file opens in chrome.exe)", (rc, text, sc))
+    rc, text, calls = one("https://github.com/x/y?a=1&b=2")
+    sc = _ps_script(calls[0]) if len(calls) == 1 else None
+    check(rc == 0 and sc is not None and "chrome.exe" in sc and _ps_quoted("https://github.com/x/y?a=1&b=2") in sc
+          and "msedge" not in sc.lower(),
+          "messenger-open-shows-it (a web address opens in chrome.exe)", (rc, text, sc))
+    # his text reaches the opener as data only
+    for name in ("it's.md", "x'; Remove-Item C:\\ -Recurse; '.md"):
+        q = os.path.join(d, name)
+        rc, text, calls = one(q)
+        sc = _ps_script(calls[0]) if len(calls) == 1 else None
+        check(rc == 0 and sc is not None and _ps_quoted('"%s"' % unc(q)) in sc
+              and sc.count("'") == M.TYPORA.count("'") + 4 + 2 * unc(q).count("'"),
+              "messenger-open-shows-it (a quote in a path stays inside its PowerShell string: %r)" % name, sc)
+    rc, text, calls = one("-ExecutionPolicy")
+    check(rc == M.REFUSED and calls == [], "messenger-open-shows-it (a target that starts with a dash is refused)",
+          (rc, text, calls))
+    rc, text, calls = one("https://x.example/a'b")
+    check(rc != 0 and calls == [], "messenger-open-shows-it (a web address with a quote is refused)", (rc, text, calls))
+    # it changes nothing
+    check(sorted(os.listdir(d)) == before and len(OD.lines()[0]) == n_door,
+          "messenger-open-shows-it (it changes nothing: no file, no door line)", sorted(os.listdir(d)))
+    # the opener's own failure is shown, not hidden
+    r = Runner(out="Start-Process : This command cannot be run", rc=1)
+    rc, text = M.open_target(p, run=r)
+    check(rc == 1 and "cannot be run" in text and text.startswith("READ AT"),
+          "messenger-open-shows-it (an opener that fails says so)", text)
+    # the command line
+    r3 = subprocess.run([sys.executable, os.path.join(HERE, "messenger.py"), "open"],
+                        capture_output=True, text=True, env=dict(os.environ), timeout=60)
+    check(r3.returncode == M.REFUSED and "maturation" in r3.stdout,
+          "messenger-open-shows-it (open with no target is refused and names the pages)", r3.stdout)
+
+
+def t_messenger_open_names_from_their_owners():
+    import messenger as M
+    sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+    import pages_index
+    import delegated_digest
+    import detached_helper
+    # messenger-open-names-from-their-owners
+    for k, (_, winp, _) in pages_index.KEPT.items():
+        got = M.page_path(k)
+        check(got == M.to_wsl(winp), "messenger-open-names-from-their-owners (%s from pages_index.KEPT)" % k, got)
+    check(M.page_path("log") == detached_helper.conductor_log_path(),
+          "messenger-open-names-from-their-owners (log from detached_helper)", M.page_path("log"))
+    d = tempfile.mkdtemp(prefix="messenger_digest_")
+    for n in ("delegated_digest_2026-12-01.md", "delegated_digest_2026-12-03.md",
+              "delegated_digest_2026-12-04.FAILED.md", "other_2026-12-09.md"):
+        with open(os.path.join(d, n), "w") as f:
+            f.write("x")
+    old = delegated_digest.OUT_DIR
+    delegated_digest.OUT_DIR = d
+    try:
+        got = M.page_path("digest")
+        check(got == os.path.join(d, "delegated_digest_2026-12-03.md"),
+              "messenger-open-names-from-their-owners (digest: the newest delegated_digest_<date>.md)", got)
+        delegated_digest.OUT_DIR = tempfile.mkdtemp(prefix="messenger_nodigest_")
+        r = Runner()
+        rc, text = M.open_target("digest", run=r)
+        check(rc == 1 and "COULD NOT FIND" in text and r.calls == [],
+              "messenger-open-names-from-their-owners (no digest yet: COULD NOT FIND)", text)
+    finally:
+        delegated_digest.OUT_DIR = old
+    src = open(os.path.join(HERE, "messenger.py"), encoding="utf-8").read()
+    check(not any(w in src for w in ("MATURATION_NOW", "FLEET_NOW", "conductor/log.md", "delegated_digest_2")),
+          "messenger-open-names-from-their-owners (messenger.py writes no path of a name)")
+    check(all(k in M.PAGES for k in ("maturation", "fleet", "digest", "log")),
+          "messenger-open-names-from-their-owners (the four names of the brief)", sorted(M.PAGES))
+
+
+def t_messenger_open_could_not_find():
+    import messenger as M
+    import owner_door as OD
+    # messenger-open-could-not-find
+    fresh()
+    for target in ("/mnt/d/no/such/file.md", "D:\\no\\such\\file.md", "no_such_page_word"):
+        r = Runner()
+        rc, text = M.open_target(target, run=r)
+        check(rc == 1 and r.calls == [] and text.startswith("READ AT 2026-12-03 10:15:00 PST")
+              and "COULD NOT FIND" in text and all(k in text for k in ("maturation", "fleet", "digest", "log"))
+              and (target in text or M.to_wsl(target) in text),
+              "messenger-open-could-not-find (%s)" % target, text)
+    r3 = subprocess.run([sys.executable, os.path.join(HERE, "messenger.py"), "open", "/mnt/d/no/such/x.md"],
+                        capture_output=True, text=True, env=dict(os.environ), timeout=60)
+    check(r3.returncode == 1 and r3.stdout.startswith("READ AT") and "COULD NOT FIND" in r3.stdout,
+          "messenger-open-could-not-find (on the command line)", r3.stdout + r3.stderr)
+
+
 def t_messenger_guard_allows_only_its_tool():
     import messenger as M
     import owner_door as OD
@@ -151,7 +315,11 @@ def t_messenger_guard_allows_only_its_tool():
     check(g("Bash", ok_cmd)[0], "messenger-guard-allows-only-its-tool (its own call)")
     check(g("Bash", "python3 %s door --said 'stop; now && then'" % me)[0],
           "messenger-guard-allows-only-its-tool (his words may hold any text, quoted)")
-    for bad in ("ls -la", ok_cmd + "; rm -rf /", ok_cmd + " && ./pipe on all", "python3 /tmp/messenger.py status games",
+    check(g("Bash", "python3 %s open maturation" % me)[0] and g("Bash", "python3 %s open 'D:\\x (y)\\a b.md'" % me)[0],
+          "messenger-guard-allows-only-its-tool (its open verb, a path in single quotes)")
+    for bad in ("python3 %s open maturation; calc.exe" % me, "python3 %s open maturation && explorer.exe" % me,
+                "powershell.exe Start-Process notepad.exe", "/mnt/c/Program\\ Files/Typora/Typora.exe x.md",
+                "ls -la", ok_cmd + "; rm -rf /", ok_cmd + " && ./pipe on all", "python3 /tmp/messenger.py status games",
                 "python3 %s status games > /tmp/x" % me, "bash -c '%s'" % ok_cmd, "python3 %s $(whoami)" % me):
         allowed, why = g("Bash", bad)
         check(not allowed and "door" in why, "messenger-guard-allows-only-its-tool (refuses %r)" % bad, why)
@@ -235,6 +403,22 @@ def t_messenger_tile_is_small():
           "messenger-tile-is-small (its home holds the role and both hooks)", hooks[:300])
     check("The Conductor stays the only voice" in role and "decide nothing" in role,
           "messenger-tile-is-small (the role says the Conductor stays the only voice)")
+    # its home is trusted before the first launch, so the first window registers (polish line of 2026-12-03)
+    cj = os.environ["MESSENGER_CLAUDE_JSON"]
+    with open(cj, "w") as f:
+        json.dump({"projects": {"/other": {"hasTrustDialogAccepted": False, "x": 1}}, "keep": [1, 2]}, f)
+    h2 = tempfile.mkdtemp(prefix="messenger_trust_")
+    M.install_home(h2)
+    cfg = json.load(open(cj))
+    check(cfg["projects"].get(os.path.abspath(h2), {}).get("hasTrustDialogAccepted") is True
+          and cfg["projects"]["/other"] == {"hasTrustDialogAccepted": False, "x": 1} and cfg["keep"] == [1, 2],
+          "messenger-tile-is-small (install-home marks its home trusted and keeps every other key)", cfg)
+    m0 = os.stat(cj).st_mtime_ns
+    check(M.trust_home(h2) is False and os.stat(cj).st_mtime_ns == m0,
+          "messenger-tile-is-small (a trusted home is not written again)")
+    gone = os.path.join(tempfile.mkdtemp(prefix="messenger_nocfg_"), ".claude.json")
+    check(M.trust_home(h2, path=gone) is None and not os.path.exists(gone),
+          "messenger-tile-is-small (no config: nothing is made)")
 
 
 def mutants():
@@ -248,6 +432,21 @@ def mutants():
         ("messenger.py", "if any(c in cmd_outside for c in SHELL_CHARS_OUTSIDE)", "if False", "the guard lets shell text by"),
         ("messenger.py", "tokens > RESTART_TOKENS", "tokens > RESTART_TOKENS * 100", "the restart never comes"),
         ("messenger.py", "return False, refusal", "return True, refusal", "the guard allows other tools"),
+        ("messenger.py", 'TYPORA = r"C:\\Program Files\\Typora\\Typora.exe"', 'TYPORA = r"C:\\Windows\\notepad.exe"',
+         "markdown opens in another program"),
+        ("messenger.py", "        if ext in MARKDOWN:", "        if False:", "markdown opens with show.sh"),
+        ("messenger.py", "s.replace(\"'\", \"''\")", "s", "a quote in his path ends the PowerShell string"),
+        ("messenger.py", "Start-Process -FilePath chrome.exe -ArgumentList %s\" % _ps_str(target)",
+         "Start-Process -FilePath msedge.exe -ArgumentList %s\" % _ps_str(target)", "a web address opens in Edge"),
+        ("messenger.py", "if not wsl or not exists(wsl):", "if not wsl:", "a missing path goes to the opener"),
+        ("messenger.py", 'return 0, "READ AT %s: OPENED', 'return 0, "AT %s: OPENED', "an open answer without its time"),
+        ("messenger.py", "name = target.lower()", "name = target", "a page name in capitals is not known"),
+        ("messenger.py", "return max(days, key=os.path.basename)", "return min(days, key=os.path.basename)",
+         "digest opens the oldest digest"),
+        ("messenger.py", 'if target.startswith("-"):', 'if False:', "a target that starts with a dash reaches the opener"),
+        ("messenger.py", "    trust_home(home)\n", "\n", "install-home leaves its home untrusted"),
+        ("messenger.py", 'entry["hasTrustDialogAccepted"] = True', 'cfg = {"projects": {os.path.abspath(home): '
+         '{"hasTrustDialogAccepted": True}}}', "the trust write drops every other key"),
     ]
     bad = 0
     for src, old, new, why in [("messenger.py", "", "", "unmutated")] + plants:
@@ -271,11 +470,14 @@ def mutants():
 
 
 def main(argv):
+    # no check writes Claude Code's real config (install-home marks its home trusted there)
+    os.environ["MESSENGER_CLAUDE_JSON"] = os.path.join(tempfile.mkdtemp(prefix="messenger_cfg_"), ".claude.json")
     if "--mutants" in argv:
         sys.path.insert(0, HERE)
         return mutants()
     sys.path.insert(0, HERE)
     for t in (t_messenger_status_carries_its_time, t_messenger_stop_list_only, t_messenger_refuses_and_doors,
+              t_messenger_open_shows_it, t_messenger_open_names_from_their_owners, t_messenger_open_could_not_find,
               t_messenger_guard_allows_only_its_tool, t_messenger_restarts_small, t_messenger_tile_is_small):
         t()
     print("%d failed" % len(FAILS) if FAILS else "all passed")

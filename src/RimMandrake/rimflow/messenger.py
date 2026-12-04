@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """messenger.py: the only tool of the owner's messenger window, and its two hooks.
 
-Item RIMMANDRAKE_BUILD_OWNER_MESSAGE_DOOR_CONDUCTOR_BUSY_OR_OVER_CONTEXT; page
-design/specs/2026-12-03-owner-message-door/boundary.md; role roles/messenger.md; checks selftest_messenger.py.
+Item RIMMANDRAKE_BUILD_OWNER_MESSAGE_DOOR_CONDUCTOR_BUSY_OR_OVER_CONTEXT (the open verb:
+RIMMANDRAKE_ADD_MESSENGER_OPEN_VERB_HE_OPENS_FILES_THERE); page design/specs/2026-12-03-owner-messenger-window/boundary.md;
+role roles/messenger.md; checks selftest_messenger.py.
 The messenger is a small Sonnet window that he can type to at any time (its own tile and Remote Control session). It
-does three things and nothing else, and decides nothing. The Conductor stays the only voice to him for decisions.
+does four things and nothing else, and decides nothing. The Conductor stays the only voice to him for decisions.
 
     messenger.py status <name> [arg]      run one status program now; print its output whole under its reading time
                                           names: pipe-show [Mod], pipe-why <Mod>, acct, games, show <ID>,
@@ -14,16 +15,23 @@ does three things and nothing else, and decides nothing. The Conductor stays the
                                           order: --per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM --why "<text>"):
                                           pipe-off <target>, pipe-stop <target> [--at-easy-spot|--kill|--write-now],
                                           game <up|down|loading|deploying|going-down>, bridge <conductor|free>
+    messenger.py open <name or path>      open one file, folder or web page on his screen; changes nothing
+                                          names: PAGES (maturation, fleet, digest, log, and the pages_index pages);
+                                          a path: Windows, WSL, or relative to this clone; or an http(s) address
     messenger.py <anything else> --said "<words>"        refused; his words go through the door
-    messenger.py install-home [--home DIR]               write the window's home: CLAUDE.md (the role) and its hooks
+    messenger.py install-home [--home DIR]               write the window's home: CLAUDE.md (the role) and its hooks,
+                                                         and mark the home trusted in Claude Code's config
     messenger.py hook-guard | hook-stop                  the window's PreToolUse and Stop hooks (read stdin JSON)
 
 Exit 0 done; 1 the program failed or could not look; 3 refused (outside the list).
 """
+import base64
+import glob
 import json
 import os
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 
@@ -69,6 +77,14 @@ GAME_STATES = ("up", "down", "loading", "deploying", "going-down")
 BRIDGE_TO = ("conductor", "free")
 WHY = "messenger.py: his urgent stop, relayed with his words whole"
 RULING = "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM"     # the Conductor's order carries his authority
+# The open verb's openers (boundary promise messenger-open-shows-it). Markdown opens in Typora, an .html file or a web
+# address in chrome.exe by name (never Edge), anything else with show.sh (Explorer, the file selected).
+TYPORA = r"C:\Program Files\Typora\Typora.exe"
+POWERSHELL = shutil.which("powershell.exe") or "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
+SHOW = os.path.join(REPO, "src", "RimMandrake", "Utils", "show.sh")
+MARKDOWN = (".md", ".markdown")
+HTML = (".html", ".htm")
+URL = r"https?://[^\s'\"`<>]+"
 SHELL_CHARS_OUTSIDE = ";&|<>()$`\n\r"   # what bash acts on outside quotes
 SHELL_CHARS_DOUBLE = "$`\\"             # what bash acts on inside double quotes
 
@@ -188,6 +204,127 @@ def other(said, what="this act", run=None):
     return _refuse_and_door(what, said)
 
 
+# ---------------------------------------------------------------- open: a file or a named page on his screen
+
+def _kept_page(key):
+    def path():
+        sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+        import pages_index
+        return to_wsl(pages_index.KEPT[key][1])
+    return path
+
+
+def _digest_page():
+    """The newest delegated_digest_<YYYY-MM-DD>.md that delegated_digest.py wrote (its OUT_DIR), or None."""
+    import delegated_digest
+    days = [p for p in glob.glob(os.path.join(delegated_digest.OUT_DIR, "delegated_digest_*.md"))
+            if re.fullmatch(r"delegated_digest_\d{4}-\d{2}-\d{2}\.md", os.path.basename(p))]
+    return max(days, key=os.path.basename) if days else None
+
+
+def _log_page():
+    import detached_helper
+    return detached_helper.conductor_log_path()
+
+
+def _pages():
+    """name -> a function that returns the page's path, read from the code that owns it."""
+    sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+    import pages_index
+    pages = {k: _kept_page(k) for k in pages_index.KEPT}
+    pages.update(digest=_digest_page, log=_log_page)
+    return pages
+
+
+PAGES = _pages()
+
+
+def page_path(name):
+    """-> the WSL path of a page name (None: the page has no file yet)."""
+    return PAGES[name.lower()]()
+
+
+def to_wsl(p):
+    """A Windows path (D:\\x or D:/x) -> /mnt/d/x; a WSL path stays; any other path is relative to this clone."""
+    m = re.fullmatch(r"([A-Za-z]):[\\/](.*)", p, re.S)
+    if m:
+        return "/mnt/%s/%s" % (m.group(1).lower(), m.group(2).replace("\\", "/"))
+    if p.startswith("/"):
+        return p
+    return os.path.join(REPO, p)
+
+
+def to_windows(p, run=None):
+    """A WSL path -> the Windows path that Windows programs open, or None."""
+    m = re.fullmatch(r"/mnt/([a-zA-Z])(/.*)?", p, re.S)
+    if m:
+        return "%s:%s" % (m.group(1).upper(), (m.group(2) or "/").replace("/", "\\"))
+    distro = os.environ.get("WSL_DISTRO_NAME")
+    if distro:
+        return "\\\\wsl.localhost\\%s%s" % (distro, p.replace("/", "\\"))
+    rc, out = _run(["wslpath", "-w", p], run or subprocess.run)
+    return out.strip() if rc == 0 and out.strip() else None
+
+
+def _ps(script):
+    """-> the argv of one PowerShell script, passed as -EncodedCommand so no text of his is parsed by a shell. The
+    progress stream is off: with output redirected, PowerShell writes it as a CLIXML record into the answer."""
+    script = "$ProgressPreference = [System.Management.Automation.ActionPreference]::SilentlyContinue; " + script
+    return [POWERSHELL, "-NoProfile", "-NonInteractive", "-EncodedCommand",
+            base64.b64encode(script.encode("utf-16-le")).decode("ascii")]
+
+
+def _ps_str(s):
+    return "'" + s.replace("'", "''") + "'"
+
+
+def _names():
+    return ", ".join(sorted(PAGES))
+
+
+def open_target(target, run=None, exists=os.path.exists):
+    """Open one thing on his screen; change nothing. -> (0, opened), (1, COULD NOT FIND / could not open), or
+    (REFUSED, why). The answer starts with READ AT <time>, as the status verbs do."""
+    run = run or subprocess.run
+    target = (target or "").strip()
+    if not target:
+        return REFUSED, "REFUSED: open needs a page name or a path. Names: %s" % _names()
+    if target.startswith("-"):
+        return REFUSED, "REFUSED: an open target never starts with a dash: %r" % target
+    at = OD.now_text(date=run)
+    if re.match(r"https?:", target, re.I):
+        if not re.fullmatch(URL, target):
+            return REFUSED, "REFUSED at %s: %r is not a plain web address (no space or quote in it)" % (at, target)
+        argv, how, shown = _ps("Start-Process -FilePath chrome.exe -ArgumentList %s" % _ps_str(target)), \
+            "chrome.exe", target
+    else:
+        name = target.lower()
+        wsl = page_path(name) if name in PAGES else to_wsl(target)
+        if not wsl or not exists(wsl):
+            return 1, "READ AT %s: COULD NOT FIND %s%s. Known names: %s" % (
+                at, ("the page %r (%s)" % (name, wsl or "no file yet")) if name in PAGES else wsl,
+                "" if (name in PAGES or wsl == target) else " (from %r)" % target, _names())
+        win = to_windows(wsl, run)
+        ext = os.path.splitext(wsl)[1].lower()
+        if ext in MARKDOWN + HTML and (not win or '"' in win):
+            return 1, "READ AT %s: COULD NOT OPEN %s: no Windows path for it" % (at, wsl)
+        if ext in MARKDOWN:
+            argv, how = _ps("Start-Process -FilePath %s -ArgumentList %s" % (_ps_str(TYPORA), _ps_str('"%s"' % win))), \
+                "Typora"
+        elif ext in HTML:
+            argv, how = _ps("Start-Process -FilePath chrome.exe -ArgumentList %s" % _ps_str('"%s"' % win)), \
+                "chrome.exe"
+        else:
+            argv, how = [SHOW, wsl], "Explorer (show.sh)"
+        shown = win or wsl
+    rc, out = _run(argv, run)
+    if rc is None:
+        return 1, "READ AT %s: COULD NOT OPEN %s in %s: %s" % (at, shown, how, out)
+    if rc != 0:
+        return 1, "READ AT %s: COULD NOT OPEN %s in %s (exit %d):\n%s" % (at, shown, how, rc, out)
+    return 0, "READ AT %s: OPENED %s in %s%s" % (at, shown, how, ("\n" + out) if out else "")
+
+
 # ---------------------------------------------------------------- the window's hooks
 
 def _bash_reads(cmd):
@@ -215,8 +352,8 @@ def _bash_reads(cmd):
 def guard(hook):
     """PreToolUse: -> (allowed, why). Only `python3 <this file> <verb> ...` with no shell text runs."""
     refusal = ("REFUSED by the messenger's guard: this window runs only %s. For a status: status <name>; for his "
-               "words: %s; for a stop: stop <name> <arg> --said '<his words>'. Anything else is the Conductor's: write "
-               "his words through the door." % (ME, _door_cmd()))
+               "words: %s; for a stop: stop <name> <arg> --said '<his words>'; to open a file or page: open <name or "
+               "'<path>'>. Anything else is the Conductor's: write his words through the door." % (ME, _door_cmd()))
     if (hook or {}).get("tool_name") != "Bash":
         return False, refusal
     cmd = str(((hook or {}).get("tool_input") or {}).get("command") or "")
@@ -286,7 +423,41 @@ def install_home(home=None):
     }}
     with open(os.path.join(home, ".claude", "settings.json"), "w", encoding="utf-8") as f:
         json.dump(settings, f, indent=2)
+    trust_home(home)
     return home
+
+
+def claude_json():
+    """Claude Code's user config (MESSENGER_CLAUDE_JSON for a test, else <CLAUDE_CONFIG_DIR or ~>/.claude.json)."""
+    return os.environ.get("MESSENGER_CLAUDE_JSON") or os.path.join(
+        os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~"), ".claude.json")
+
+
+def trust_home(home, path=None):
+    """Mark the home trusted in Claude Code's config, so the first window of a new home does not wait at the folder trust
+    dialog and never register with Remote Control (seen live 2026-12-03). -> True written, False already trusted, None
+    the config could not be read (nothing written: Claude Code makes the file, never this tool). It writes only when the
+    entry is missing, so a running window's own write is rarely raced."""
+    path = path or claude_json()
+    try:
+        with open(path, encoding="utf-8") as f:
+            cfg = json.load(f)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(cfg, dict) or not isinstance(cfg.get("projects", {}), dict):
+        return None
+    entry = cfg.setdefault("projects", {}).setdefault(os.path.abspath(home), {})
+    if not isinstance(entry, dict):
+        return None
+    if entry.get("hasTrustDialogAccepted") is True:
+        return False
+    entry["hasTrustDialogAccepted"] = True
+    tmp = "%s.messenger-%d.tmp" % (path, os.getpid())
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(cfg, f, indent=2)
+    shutil.copymode(path, tmp)
+    os.replace(tmp, path)
+    return True
 
 
 def _flag(argv, name):
@@ -337,6 +508,8 @@ def main(argv=None):
                                                                ", ".join(STATUS))
         elif verb == "door":
             rc, text = door(said)
+        elif verb == "open":
+            rc, text = open_target(" ".join(rest))
         elif verb == "stop":
             rc, text = stop(rest[0], rest[1:], said, per_ruling=per_ruling, why=why) if rest else (REFUSED, "REFUSED: stop needs a name: %s" %
                                                                    ", ".join(STOPS))
