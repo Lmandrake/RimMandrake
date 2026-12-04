@@ -395,3 +395,11 @@ Fixed: 0df1f0d9327
 - **Cost:** The run-end wake listed a finished run under "not a success"; one diagnosis by the Conductor.
 - **Act then:** None; the work was on main.
 - **Tools:** `src/RimMandrake/Utils/claude_bounded.sh`, `detached_helper.py` (the unit runs the wrapper from the run's own clone).
+
+### `make_test_table.py --help` writes the test table instead of printing help
+
+- **Form:** A tool with no argument parser treats every argument as absent and does its write, so a call that asks for help changes a tracked file.
+- **Seen:** 2026-12-04, Archmagi, Ignition builder run. `python3 src/RimMandrake/Ignition/make_test_table.py --help` printed "wrote design/concepts/Ignition/version/test_table.json". The file was current, so nothing changed this time.
+- **Cost:** A tracked file can change under a run that only asked how to use the tool.
+- **Act then:** None; the table was current. The fix is an argument parser that refuses an unknown flag.
+- **Tools:** `src/RimMandrake/Ignition/make_test_table.py`.
