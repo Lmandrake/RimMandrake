@@ -3,7 +3,7 @@
   "Ignition"
  ],
  "all_switches": [],
- "last_act_at": 1796406168.4952216,
+ "last_act_at": 1796414733.597108,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000258",
@@ -129,10 +129,10 @@
    "store": true
   }
  },
- "rev": 612,
+ "rev": 613,
  "schema": 1,
- "sent_at": 1796406668.089035,
- "sent_at_utc": "2026-12-04T17:51:08Z",
+ "sent_at": 1796414769.4446917,
+ "sent_at_utc": "2026-12-04T20:06:09Z",
  "settings": {
   "account_plan.accounts": {
    "codex": {
@@ -646,14 +646,14 @@
  "source_host": "Archmagi",
  "switches": [
   {
-   "act": "ct_000588",
-   "at_pacific": "2026-12-03 02:03:31 PM PST",
-   "date": "2026-12-03",
+   "act": "ct_000613",
+   "at_pacific": "2026-12-04 12:05:33 PM PST",
+   "date": "2026-12-04",
    "layer": "control",
    "said": null,
    "scope": "game:a",
    "until": null,
-   "why": "Steam replaced ArchBig's install with RimWorld 1.7.5028 at 1:38 PM PST 2026-12-03; every mod and tool of ours is made for 1.6, so no run starts on, deploys to or launches ArchBig until the owner decides 1.6 or 1.7 for it; in-game work goes to ArchSmall (1.6.4871); item RIMMANDRAKE_PROTECT_ONE_SIX_GAMES_STEAM_UPDATED_ARCHBIG"
+   "why": "ArchBig runs RimWorld 1.7 and his Gimme Some Slack re-look is staged on it (walk save loaded, paused, station 1; fixes 5d1919f666d8 and 60660505ce07); the 1.6-or-1.7 question is answered (his words 2026-12-04: no 1.6 games kept); the hold now guards only that look and lifts when he has looked"
   },
   {
    "act": "ct_000571",
