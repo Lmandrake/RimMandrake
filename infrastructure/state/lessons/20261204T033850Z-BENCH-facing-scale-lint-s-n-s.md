@@ -1,0 +1,2 @@
+facing_scale_lint's N:S width (nsw) counts every opaque column, so a tail or limb swept sideways in one view makes that view 'wide'. A redrawn opposite view, conformed to the east view's height, then cannot reach the 0.80 band (RM_Huldu 2026-12-03: a good Codex rear view scored 0.40, worse than the live 0.54). Before a redraw, look at which view is wrong: the wide view's appendage, not the narrow body, may be the fault.
+item: RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT
