@@ -28,3 +28,10 @@ Lines written after that change:
   **Taken into 0.3.0 (2026-11-30) as art work that adds no bar**, with the gauge window above (one art pass on the battery).
 - record: At station 47 the cord to pump (39,98) loops to the far corner even though the conduit at (39,97) is nearer.
 - record: At station 48 restoring one span takes down the other cut span through the rejoin rule.
+- **Span wire on RimWorld 1.7 (2026-12-04, item RIMMANDRAKE_FIX_GIMMESOMESLACK_GROUND_CORDS_FLAT_ON_ONE_SEVEN)**: the overhead span ribbon
+  (`Aerial/RM_MapComponent_Aerial.cs` Ribbon, `Aerial/AerialMaterials.cs` Tiled) still runs u past 1 under wrapMode Repeat; 1.7's Map/Transparent
+  clamps `_MainTex`, so on 1.7 a span shows its picture's last column. The span wire's grain is faint and the owner saw the spans as right on
+  1.7. risk: a span or fallen-wire picture with bands would read flat on 1.7; cut that ribbon with Core/UvRun as the cords are.
+- **Modern live cut end (2026-12-04, same sitting)**: a live cut end of a non-orange Modern cord draws the orange `Styles/ExtCord/EndFrayed_Live`
+  (no `Styles/ExtCord/<Colour>/EndFrayed_Live` picture, and `CordMaterials.cs` ColourSlots leaves FrayLive out); the same on 1.6, and his 0.3.0
+  walk passed with it. Seen at station 3: a blue cord ending in an orange fray.

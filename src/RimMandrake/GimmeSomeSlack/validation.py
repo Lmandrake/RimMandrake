@@ -95,7 +95,21 @@ LEARNED (seed; each line is a check below, not prose only):
     The settings round trip (ST4) writes the real Config/Mod_GimmeSomeSlack_GimmeSomeSlackMod.xml; when that file did not
     exist before a session, delete it afterwards. At ~26 px/cell Star Wars reads as Jawa and Cybertek as dull grey-green
     (look, README), which no state row can catch.
-RULED OUT: (none yet)
+  * RimWorld 1.7 sitting (2026-12-04, ArchBig 1.7.5028, item RIMMANDRAKE_FIX_GIMMESOMESLACK_GROUND_CORDS_FLAT_ON_ONE_SEVEN): the cords
+    drew flat because 1.7's ShaderDef Transparent declares `_MainTex` wrap Clamp, which overrides a texture's wrapMode (1.7 UnityStubs
+    Material.CurrentShaderDeclaresWrap): every strand sampled its picture's last column. Checks: C# T_RIBBON_NEVER_WRAPS_OFFLINE,
+    live_probes/cord_texture_capture.py (red on the old build, green on the fix). The holes and the Modern outlets were gone because the
+    Patches mod's South-draws-front (on the joint sitting list, not on the 1.6 walk list) prints walls up to BuildingOnTop + 0.30, over
+    the face pieces at BuildingOnTop - 0.02. Checks: C# T_WALL_FACE_OVER_LIFTED_WALL_OFFLINE, live_probes/wall_face_over_wall_live.py.
+    Wiring of both: selftest_gss_cords_draw_on_one_seven.py. Live traps met: 1.7 does not render while its window is minimized, so every
+    bridge capture times out (restore the window with ShowWindowAsync SW_SHOWNOACTIVATE: no focus taken); rootSize 0 keeps the current
+    camera zoom (a loaded save starts far out, 23 px a cell, where no cord band can be seen); 1.7 has no TPS sampler in JawaBench, so the
+    companion cannot name the loaded save and refuses every test-only tool (the GimmeSomeSlackProbe mailbox included); plain field reads
+    (jawa/mod_settings_field get, list) and jawa/cell_draw_census still answer; the census prints y to 4 decimals, too coarse for the
+    LayerTie (4e-5) steps of South-draws-front.
+RULED OUT (2026-12-04 1.7 sitting): a changed render queue on 1.7 (CordMaterials reads 2899/2900/2901/2903 as on 1.6); the far-zoom LOD
+    strand (Steve1, lod off, still flat); the v axis landing on a flat row (the flat cord kept its shading across its width); the station 3
+    cord angle off the switch stump as a 1.7 fault (the 1.6 walk capture shows the same cord path; it is inside the bar's 12 degrees).
 """
 import glob
 import json

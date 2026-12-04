@@ -9792,6 +9792,85 @@
     "PostDeSpawn removes the span record and marks a surviving fallen cord -1, with toward set to the dead cell. Counting only link records hid both Unlink controls. The old new-link cleanup matched only the destination cell.",
     "The surprising Up span after loading came from rmAerialAutoLinkPending=True on the replacement built while paused. Auto-link left both orphans as designed. The faint base-to-base line stayed after cleanup. Its source was not established."
    ]
+  },
+  "T_RIBBON_NEVER_WRAPS_OFFLINE": {
+   "id": "T_RIBBON_NEVER_WRAPS_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/UvRunChecks.cs",
+   "observes": "a cord ribbon is cut where u crosses a whole number (Core/UvRun.cs): every vertex u in [0,1], each sampling the texel Repeat would, every point kept, runs joined in place; 12000 random cords over tiles 0.32/0.52/2.56; planted: the uncut ribbon goes red. Why: RimWorld 1.7's Map/Transparent clamps _MainTex, and an uncut strand drew its picture's last column (his walk of 2026-12-04 on 1.7: flat cords)",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/UvRun.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/UvRunChecks.cs"
+   ],
+   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --uvrun-only",
+   "item": "RIMMANDRAKE_FIX_GIMMESOMESLACK_GROUND_CORDS_FLAT_ON_ONE_SEVEN"
+  },
+  "T_WALL_FACE_OVER_LIFTED_WALL_OFFLINE": {
+   "id": "T_WALL_FACE_OVER_LIFTED_WALL_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/FaceAltitudeChecks.cs",
+   "observes": "with the Patches mod's South-draws-front lifting walls, every wall-face piece (plate, outlet, lead, seated plug, hanging tail) prints over its wall and the row's BuildingBelowTop slot and under the row's BuildingOnTop things, by 4+ depth steps, at every row of maps 25..1000 deep; unlifted it prints where it always did; planted: the old altitude goes red (his walk of 2026-12-04: the holes and the Modern outlets gone)",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/FaceAltitude.cs",
+    "src/RimMandrake/MandrakePatches/Source/SouthDrawsFront/SouthDrawsFrontKernel.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/FaceAltitudeChecks.cs"
+   ],
+   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --faceheight-only",
+   "item": "RIMMANDRAKE_FIX_GIMMESOMESLACK_GROUND_CORDS_FLAT_ON_ONE_SEVEN"
+  },
+  "T_CORD_DRAW_WIRING_OFFLINE": {
+   "id": "T_CORD_DRAW_WIRING_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gss_cords_draw_on_one_seven.py",
+   "observes": "Ribbon and RibbonInto print through the cut (s.U, no summed u); every wall-face print site takes FaceAltitude.Of over WallFaceLift; the Patches names WallFaceLift binds by reflection still exist with their types; the new files are compiled. Red on the source before the fix (26 faults); a planted rename of SouthDrawsFrontKernel.BuildingAltitude goes red",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/SectionLayer_RM_MessyCords.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/WallFaceLift.cs",
+    "src/RimMandrake/MandrakePatches/Source/CaiFogOff/RM_PatchesMod.cs",
+    "src/RimMandrake/MandrakePatches/Source/SouthDrawsFront/SouthDrawsFrontKernel.cs",
+    "src/RimMandrake/MandrakePatches/Source/SouthDrawsFront/SouthDrawsFrontPatches.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/RimMandrake_GimmeSomeSlack.csproj",
+    "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/RimMandrakeGimmeSomeSlack.SelfTest.csproj"
+   ],
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_cords_draw_on_one_seven.py",
+   "item": "RIMMANDRAKE_FIX_GIMMESOMESLACK_GROUND_CORDS_FLAT_ON_ONE_SEVEN"
+  },
+  "live_cord_texture_station1": {
+   "id": "live_cord_texture_station1",
+   "kind": "live_probe",
+   "scene_kind": "A",
+   "stage": "6",
+   "file": "src/RimMandrake/GimmeSomeSlack/live_probes/cord_texture_capture.py",
+   "observes": "the Scrapper cords of walk station 1 show their strip picture's bands (light-independent band share over six strand-only areas, at the owner's zoom rootSize 8.44). Readings: ArchBig 1.7.5028, the build before the fix: 0 band pixels, FAIL; the fix: share 0.0146, 278 band pixels in 6/6 areas, SUCCESS",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/SectionLayer_RM_MessyCords.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/UvRun.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/CordMaterials.cs"
+   ],
+   "command": "python.exe src/RimMandrake/GimmeSomeSlack/live_probes/cord_texture_capture.py --capture <Windows folder>",
+   "why_game": "which wrap a game's shader applies to the strip is a fact of that game's renderer (1.7 clamps, 1.6 repeats); only a capture shows it",
+   "needs": "the 0.3.0 walk save GSS_030_WALK_REBUILT_20261201_074844 loaded; the game window not minimized (1.7 does not render while minimized)",
+   "item": "RIMMANDRAKE_FIX_GIMMESOMESLACK_GROUND_CORDS_FLAT_ON_ONE_SEVEN"
+  },
+  "live_wall_faces_station1_3": {
+   "id": "live_wall_faces_station1_3",
+   "kind": "live_probe",
+   "scene_kind": "A",
+   "stage": "6",
+   "file": "src/RimMandrake/GimmeSomeSlack/live_probes/wall_face_over_wall_live.py",
+   "observes": "the hole plates (station 1) and the Modern wall outlets with seated plugs (station 3) show on their wall where the cord enters (the plate band against a plain band of the same wall). Readings on the 22-mod sitting list with mandrake.rm.patches: before the fix 0.53 / 0.53, FAIL; the fix 7.18 / 16.32, SUCCESS",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/SectionLayer_RM_MessyCords.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/WallFaceLift.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/FaceAltitude.cs"
+   ],
+   "command": "python.exe src/RimMandrake/GimmeSomeSlack/live_probes/wall_face_over_wall_live.py --capture <Windows folder>",
+   "why_game": "which of two depth-writing prints wins is decided by the game's renderer with the Patches mod's print patch loaded",
+   "needs": "the 0.3.0 walk save loaded on a list that holds mandrake.rm.patches (South-draws-front on) to read the lifted case; the game window not minimized",
+   "item": "RIMMANDRAKE_FIX_GIMMESOMESLACK_GROUND_CORDS_FLAT_ON_ONE_SEVEN"
   }
  },
  "bars": [
@@ -10242,7 +10321,10 @@
     "P_S12c_D5_multilink_one_frame",
     "P_S12e_batched_links_merge",
     "P_S7_save_load_styles",
-    "P_S12d_D4_pending_queue_save"
+    "P_S12d_D4_pending_queue_save",
+    "T_RIBBON_NEVER_WRAPS_OFFLINE",
+    "T_CORD_DRAW_WIRING_OFFLINE",
+    "live_cord_texture_station1"
    ],
    "held": [],
    "offline_decides": [
@@ -11136,7 +11218,10 @@
     "P_M1e_machine_on_inwall_run_draws_a_cord",
     "P_M11_dive_through_setting",
     "P_SC_cord_end_one_kind",
-    "P_M1h_cords_drawn_into_holes"
+    "P_M1h_cords_drawn_into_holes",
+    "T_WALL_FACE_OVER_LIFTED_WALL_OFFLINE",
+    "T_CORD_DRAW_WIRING_OFFLINE",
+    "live_wall_faces_station1_3"
    ],
    "held": [],
    "offline_decides": [
