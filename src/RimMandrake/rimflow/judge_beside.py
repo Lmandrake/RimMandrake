@@ -2687,6 +2687,22 @@ def live_look(root, mod, commit, model, runner, game, scene, *, take=None):
         bridge.close()
 
 
+BUILT_LOOKS = ("blind_round", "live_game")     # looks that judge the mod's behaviour start only on a built mod
+
+
+def built_or_refuse(root, mod, commit):
+    """A blind or live look starts only when mod_built.py reads the mod BUILT at the look's commit (owner, 2026-12-03:
+    "there was no deterministic check that a MOD EXISTS before it went into testing?!"; page
+    design/specs/2026-12-03-mod-built-check/boundary.md). Raises Refused with the path to pass, or CouldNotLook."""
+    import mod_built as MB
+    mb = MB.read(root, mod, commit)
+    if mb.get("state") == MB.BUILT:
+        return mb
+    if mb.get("state") == MB.NOT_BUILT:
+        raise Refused("%s; path to pass: %s" % (MB.summary(mb, mod), MB.path_to_pass(mb, mod)))
+    raise CouldNotLook(MB.summary(mb, mod))
+
+
 def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -2720,6 +2736,8 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
             if _is_blind(head):
                 raise CouldNotLook(head.cause)
             commit = published_commit(root, head.decode().strip())
+            if a.cmd == "look" and a.kind in BUILT_LOOKS:
+                built_or_refuse(root, a.mod, commit)
             if a.cmd == "look" and a.cycle:
                 if a.kind != "blind_round" or a.cap_tokens is None or not math.isfinite(a.cap_tokens) or a.cap_tokens <= 0:
                     raise Refused("a blind stage look needs its cycle and spend line")

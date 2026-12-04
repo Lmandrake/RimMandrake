@@ -158,6 +158,7 @@ def git_status():
 
 def main():
     import selftest_maturation as SM
+    SM.stub_built()
     before = git_status()
     root = tempfile.mkdtemp(prefix="maturation_dispatch_")
     keys = ("MATURATION_DETACHED_HELPER", "FAKE_DH_LOG", "MATURATION_BRIEF_DIR", "MATURATION_CLOCK",

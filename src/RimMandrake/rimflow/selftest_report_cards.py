@@ -3432,6 +3432,8 @@ def t_only_rejects_unknown_test_names():
 
 
 def main(argv=None):
+    import selftest_maturation as SM
+    SM.stub_built()     # the cards' fixtures stand for a built mod; the mod-built cases: selftest_mod_built.py
     tests = [t_only_rejects_unknown_test_names,
              t_launchers_wait_for_the_report_card_switch,
              t_a_report_card_stop_spends_no_red_trial,

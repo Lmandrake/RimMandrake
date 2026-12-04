@@ -224,6 +224,8 @@ def t_card_reread():
 
 
 def main():
+    import selftest_maturation as SM
+    SM.stub_built()     # the game-side build is what these cases read; the mod-built cases: selftest_mod_built.py
     for name, fn in (("T_GAME_BUILD_READING", t_game_build_reading), ("T_EXIT_REFUSES", t_exit_refuses),
                      ("T_OWED_IS_BUILD", t_owed_is_build), ("T_BRIEF_BUILDS_THE_MOD", t_brief_builds_the_mod),
                      ("T_CARD_REREAD", t_card_reread)):

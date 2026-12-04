@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-03-mod-built-check/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_mod_built.py"
+}

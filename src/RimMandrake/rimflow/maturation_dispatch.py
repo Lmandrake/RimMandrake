@@ -2319,6 +2319,10 @@ def launch_card_look(root, mod, model, cycle, cap, now, runner=None):
     sha = RC.git_head(root)
     if not isinstance(sha, str):
         return 2, "The commit for the blind look could not be read", None
+    try:    # a blind look starts only on a built mod (design/specs/2026-12-03-mod-built-check/boundary.md)
+        JB.built_or_refuse(root, mod, sha)
+    except (JB.Refused, JB.CouldNotLook) as exc:
+        return 2, "The blind look of %s did not start: %s" % (mod, exc), None
     unit = "rm-card-look-%s-%d-%s" % (mod.lower(), cycle, sha[:12])
     store = JB.look_store()
     os.makedirs(store, exist_ok=True)

@@ -1,0 +1,464 @@
+#!/usr/bin/env python3
+"""selftest_mod_built.py: the promises of design/specs/2026-12-03-mod-built-check/boundary.md, one test of each name
+(item RIMMANDRAKE_GATE_LOOKS_AND_LIVE_ON_MOD_BUILT_CARD_PASSED_UNBUILT).
+
+The real code (mod_built.py; report_cards.reread_met, read_states, live_gate; maturation's Stage 3 exit and build_facts;
+judge_beside.main; maturation_dispatch.launch_card_look) against a throwaway git repository that holds one small built
+mod (FixMod) and one other mod. Each fault is planted as a commit on top of the built one and read at that commit; the
+built commit reads BUILT. Offline: no game, bridge, model or landing.
+
+    python3 src/RimMandrake/rimflow/selftest_mod_built.py      exit 0 all pass, 1 a failure
+"""
+import contextlib
+import hashlib
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import traceback
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")     # control.db_path: a store of its own, never the live one
+_TMP = tempfile.mkdtemp(prefix="selftest_mod_built_")
+os.environ["RM_CONTROL_DB"] = os.path.join(_TMP, "control.sqlite")
+os.environ["RM_DISPATCHER_STATE"] = os.path.join(_TMP, "dispatcher_state")
+os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(_TMP, "maturation_dispatch")
+os.environ["RM_CARDS_LOOK_STORE"] = os.path.join(_TMP, "looks")
+os.environ["RM_REFUSAL_DIR"] = os.path.join(_TMP, "refusals")
+os.environ["RM_OPS_WATCH_DIR"] = os.path.join(_TMP, "ops")
+os.environ["RM_STAGE_LAND"] = "0"
+for _k in ("RM_MODLEDGER_WRITER", "RM_MODLEDGER_TOKEN", "RM_ROLE_UNIT"):
+    os.environ.pop(_k, None)
+
+import control as _CONTROL           # noqa: E402
+_CONTROL.init(os.environ["RM_CONTROL_DB"])
+import mod_built as MB               # noqa: E402
+import report_cards as RC            # noqa: E402
+_REAL_READ = MB.read                 # selftest_maturation.stub_built replaces it in other selftests' processes
+
+MOD = "FixMod"
+SRC = "src/RimMandrake/FixMod"
+CON = "design/concepts/FixMod"
+FIRE_CS = "class RM_Fire { void TickFire() {} void WetCell() {} int fieldA; }\n"
+CSPROJ = '<Project Sdk="Microsoft.NET.Sdk"></Project>\n'
+DLL = b"MZ fixture dll"
+PAGE_ROWS = [
+    ("bar_fire", "bar Fire spreads", "fire spreads", "built", "Game/Fire.cs:TickFire,WetCell"),
+    ("r2", "bar Smoke rises", "smoke rises", "built (look UNREAD: a live view)", "RM_Fire in Game/Fire.cs"),
+    ("c_wind", "contract Wind", "wind read", "partial: no gust bound", "RM_OtherThing (the other mod)"),
+    ("p1", "plan Scope", "a staged look", "UNREAD: needs the game", "scenes/sc_fire.py"),
+]
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def page(rows=None, head="| row id | source | effect | state | where |"):
+    L = ["# FixMod 0.1.0: build state", "", "Prose for people.", "", head, "|---|---|---|---|---|"]
+    L += ["| %s |" % " | ".join(r) for r in (PAGE_ROWS if rows is None else rows)]
+    return "\n".join(L) + "\n"
+
+
+def stamp(fire_cs=FIRE_CS, dll=DLL):
+    return "# project: RimMandrake/FixMod/Source/FixMod.csproj\n# dll: %s\n%s Game/Fire.cs\n" % (
+        sha(dll), sha(fire_cs.encode()))
+
+
+BASE = {
+    SRC + "/About/About.xml": "<ModMetaData><packageId>mandrake.rm.fixmod</packageId></ModMetaData>\n",
+    SRC + "/Source/FixMod.csproj": CSPROJ,
+    SRC + "/Source/Game/Fire.cs": FIRE_CS,
+    SRC + "/Assemblies/FixMod.dll": DLL,
+    SRC + "/Assemblies/FixMod.dll.srchash": stamp(),
+    SRC + "/Defs/Things.xml": "<Defs><ThingDef><defName>RM_FixThing</defName></ThingDef></Defs>\n",
+    SRC + "/validation.py": "def sc_fire():\n    pass\n",
+    SRC + "/scenes/sc_fire.py": "# scene\n",
+    "src/RimMandrake/OtherMod/Source/X.cs": "class RM_OtherThing {}\n",
+    CON + "/contracts.md": "# contracts\n\n| Contract | read |\n| --- | --- |\n| **Wind** | read the wind |\n",
+    CON + "/version/locked_bars.json": json.dumps({"mod": MOD, "version": "0.1.0", "ids": ["fire", "smoke"]}),
+    CON + "/version/test_table.json": json.dumps({"mod": MOD, "version": "0.1.0", "bars": [
+        {"id": "fire", "name": "Fire spreads", "decides": ["sc_fire"]},
+        {"id": "smoke", "name": "Smoke rises", "decides": ["T_K", "LOOK8"]}], "tests": {
+        "sc_fire": {"id": "sc_fire", "kind": "live_minimal", "stage": "6", "file": SRC + "/validation.py",
+                    "command": "python3 %s/scenes/sc_fire.py --game <free game>" % SRC},
+        "T_K": {"id": "T_K", "kind": "offline", "stage": "2", "file": SRC + "/validation.py"},
+        "LOOK8": {"id": "LOOK8", "kind": "look", "stage": "8", "file": "(his walk)"}}}),
+    CON + "/version/runtime_surface.md": "# surface\n\n## `RimMandrake.FixMod.RM_Fire` (a comp)\n\n| field | meaning |\n"
+                                         "|---|---|\n| `fieldA` | an int |\n",
+}
+
+
+def git(root, *args):
+    p = subprocess.run(["git", "-C", root] + list(args), capture_output=True, text=True, timeout=120)
+    if p.returncode != 0:
+        raise RuntimeError("git %s: %s" % (" ".join(args), p.stderr))
+    return p.stdout.strip()
+
+
+class Repo:
+    """A git repository with FixMod built: its code in one commit, its build state page in the next."""
+
+    def __init__(self, name):
+        self.root = os.path.join(_TMP, name)
+        os.makedirs(self.root)
+        git(self.root, "init", "-q", "-b", "main")
+        git(self.root, "config", "user.email", "selftest@example.invalid")
+        git(self.root, "config", "user.name", "selftest")
+        self.put({k: v for k, v in BASE.items()})
+        self.code = self.commit("the code")
+        self.put({CON + "/version/build_state.md": page()})
+        self.built = self.commit("the census")
+        git(self.root, "update-ref", "refs/remotes/origin/main", self.built)
+
+    def put(self, files):
+        for rel, data in files.items():
+            p = os.path.join(self.root, rel)
+            if data is None:
+                if os.path.exists(p):
+                    os.remove(p)
+                continue
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "wb") as f:
+                f.write(data if isinstance(data, bytes) else data.encode())
+
+    def commit(self, msg):
+        git(self.root, "add", "-A")
+        git(self.root, "commit", "-q", "--allow-empty", "-m", msg)
+        return git(self.root, "rev-parse", "HEAD")
+
+    def plant(self, files, msg="planted fault"):
+        """-> the reading at a new commit on top of the built one with files changed (None: removed); the work tree
+        returns to the built commit."""
+        git(self.root, "checkout", "-q", "--detach", self.built)
+        self.put(files)
+        c = self.commit(msg)
+        r = MB.read(self.root, MOD, c)
+        git(self.root, "checkout", "-q", "--detach", self.built)
+        return r
+
+    def read(self, rev=None):
+        return MB.read(self.root, MOD, rev or self.built)
+
+
+_REPO = []
+
+
+def repo():
+    if not _REPO:
+        _REPO.append(Repo("fix"))
+    return _REPO[0]
+
+
+def faults(r):
+    return " || ".join(w for w, _p in r.get("faults") or [])
+
+
+def has(r, *words):
+    f = faults(r)
+    return r["state"] == MB.NOT_BUILT and all(w in f for w in words)
+
+
+def cli(argv):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rc = MB.main(argv)
+    return rc, out.getvalue()
+
+
+# ------------------------------------------------------------------ the tests, one per promise
+def t_check_exits_by_state():
+    R = repo()
+    good = R.read()
+    rc0, out0 = cli(["check", MOD, "--root", R.root, "--rev", R.built])
+    bad = R.plant({CON + "/version/build_state.md": page(PAGE_ROWS + [("x9", "plan Scope", "x", "not built", "-")])})
+    rc1, out1 = cli(["check", MOD, "--root", R.root, "--rev", bad["rev"]])
+    rc2, out2 = cli(["check", "NoSuchMod", "--root", R.root])
+    rc3, _ = cli(["check", MOD, "--root", R.root, "--rev", "deadbeefdeadbeef"])
+    rc4, _ = cli(["check", MOD, "--root", _TMP])        # not a git repository
+    rc5, _ = cli(["check", "../etc", "--root", R.root])
+    ok = (good["state"] == MB.BUILT and rc0 == 0 and out0.startswith("BUILT") and rc1 == 1
+          and "FAULT row x9" in out1 and "| path to pass: " in out1 and rc2 == 2 and "COULD NOT LOOK" in out2
+          and rc3 == 2 and rc4 == 2 and rc5 == 2)
+    return ok, (good, rc0, out0[:300], rc1, out1[:300], rc2, out2[:200], rc3, rc4, rc5)
+
+
+def t_a_page_is_owed():
+    R = repo()
+    gone = R.plant({CON + "/version/build_state.md": None})
+    prose = R.plant({CON + "/version/build_state.md": "# build state\n\nEverything is built.\n"})
+    return (has(gone, "build_state.md is absent") and has(prose, "holds no table"),
+            (faults(gone), faults(prose)))
+
+
+def t_a_page_older_than_the_code_is_stale():
+    R = repo()
+    git(R.root, "checkout", "-q", "--detach", R.built)
+    R.put({SRC + "/Defs/Things.xml": "<Defs><ThingDef><defName>RM_FixThing</defName></ThingDef><ThingDef>"
+                                     "<defName>RM_Two</defName></ThingDef></Defs>\n"})
+    later = R.commit("a def after the census")
+    stale = MB.read(R.root, MOD, later)
+    R.put({CON + "/version/build_state.md": page() + "\nRead again after the new def.\n"})
+    fresh = MB.read(R.root, MOD, R.commit("the census again"))
+    git(R.root, "checkout", "-q", "--detach", R.built)
+    before = MB.read(R.root, MOD, R.code)       # the code commit alone: no page yet
+    return (has(stale, "is older than the change %s" % later[:10]) and len(stale["faults"]) == 1
+            and fresh["state"] == MB.BUILT and has(before, "is absent"), (faults(stale), faults(fresh), faults(before)))
+
+
+def t_a_not_built_row_is_red():
+    R = repo()
+    nb = R.plant({CON + "/version/build_state.md": page(PAGE_ROWS + [("ash", "plan Ash", "ash buries", "not built",
+                                                                       "Game/Ash.cs")])})
+    bare = R.plant({CON + "/version/build_state.md": page(PAGE_ROWS + [("q", "plan Ash", "x", "partial", "-")])})
+    odd = R.plant({CON + "/version/build_state.md": page(PAGE_ROWS + [("z", "plan Ash", "x", "maybe", "-")])})
+    return (has(nb, "row ash", "is not built") and "Ash.cs" not in faults(nb)
+            and has(bare, "row q is partial and does not name what is missing") and has(odd, "row z: the state 'maybe'"),
+            (faults(nb), faults(bare), faults(odd)))
+
+
+def t_every_locked_bar_has_a_row():
+    R = repo()
+    miss = R.plant({CON + "/version/build_state.md": page([r for r in PAGE_ROWS if r[0] != "r2"])})
+    by_id = R.plant({CON + "/version/build_state.md": page([("smoke", "plan Smoke", "s", "built", "Game/Fire.cs")]
+                                                           + [r for r in PAGE_ROWS if r[0] != "r2"])})
+    return (has(miss, "locked bar smoke (Smoke rises) has no row") and "fire" not in faults(miss)
+            and by_id["state"] == MB.BUILT, (faults(miss), faults(by_id)))
+
+
+def t_every_contract_has_a_row():
+    R = repo()
+    miss = R.plant({CON + "/version/build_state.md": page([r for r in PAGE_ROWS if r[0] != "c_wind"])})
+    return has(miss, "contract Wind of contracts.md has no row") and len(miss["faults"]) == 1, faults(miss)
+
+
+def t_a_where_resolves():
+    R = repo()
+
+    def where(w):
+        rows = [r if r[0] != "bar_fire" else r[:4] + (w,) for r in PAGE_ROWS]
+        return R.plant({CON + "/version/build_state.md": page(rows)})
+    nofile = where("Game/Nope.cs:TickFire")
+    nosym = where("Game/Fire.cs:TickFire,Ghost")
+    elsewhere = where("Game/Fire.cs:RM_FixThing")        # a def name: in the mod's Defs, not in that file
+    norm = where("RM_Nowhere and Game/Fire.cs")
+    other = where("RM_OtherThing, RM_FixThing, scenes/sc_fire.py, Fire.cs, contracts.md")
+    ok = (has(nofile, "row bar_fire: its where names Game/Nope.cs") and has(nosym, "Ghost is not a word in")
+          and "TickFire" not in faults(nosym) and elsewhere["state"] == MB.BUILT
+          and any("RM_FixThing is not in" in n for n in elsewhere["notes"])
+          and has(norm, "RM_Nowhere is in no C# or XML file") and other["state"] == MB.BUILT)
+    return ok, (faults(nofile), faults(nosym), elsewhere["notes"], faults(norm), faults(other))
+
+
+def t_about_and_package_id():
+    R = repo()
+    nopid = R.plant({SRC + "/About/About.xml": "<ModMetaData><name>x</name></ModMetaData>\n"})
+    gone = R.plant({SRC + "/About/About.xml": None})
+    broken = R.plant({SRC + "/About/About.xml": "<ModMetaData><packageId>x</ModMetaData>\n"})
+    return (has(nopid, "has no packageId") and has(gone, "About.xml is absent") and has(broken, "does not parse"),
+            (faults(nopid), faults(gone), faults(broken)))
+
+
+def t_the_dll_matches_its_source():
+    R = repo()
+    src = R.plant({SRC + "/Source/Game/Fire.cs": FIRE_CS + "// changed without a rebuild\n"})
+    nodll = R.plant({SRC + "/Assemblies/FixMod.dll": None, SRC + "/Assemblies/FixMod.dll.srchash": None})
+    nostamp = R.plant({SRC + "/Assemblies/FixMod.dll.srchash": None})
+    swapped = R.plant({SRC + "/Assemblies/FixMod.dll": b"MZ other bytes"})
+    return (has(src, "FixMod.dll does not match its source (MISMATCH", "Game/Fire.cs")
+            and has(nodll, "has no DLL under Assemblies/") and has(nostamp, "has no .srchash beside it")
+            and has(swapped, "does not match its source"), (faults(src), faults(nodll), faults(nostamp), faults(swapped)))
+
+
+def t_defs_parse():
+    R = repo()
+    bad = R.plant({SRC + "/Defs/Things.xml": "<Defs><ThingDef><defName>RM_FixThing</defName></Defs>\n"})
+    return has(bad, "Defs/Things.xml does not parse"), faults(bad)
+
+
+def t_each_bar_has_a_runnable_test_row():
+    R = repo()
+    tt = json.loads(BASE[CON + "/version/test_table.json"])
+    t1 = json.loads(json.dumps(tt))
+    t1["tests"]["sc_fire"]["file"] = SRC + "/gone.py"
+    t2 = json.loads(json.dumps(tt))
+    t2["tests"]["sc_fire"]["command"] = "python3 %s/scenes/sc_gone.py" % SRC
+    t3 = json.loads(json.dumps(tt))
+    t3["bars"][0]["decides"] = []
+    t4 = json.loads(json.dumps(tt))
+    t4["bars"][0]["decides"] = ["sc_ghost"]
+    rs = [R.plant({CON + "/version/test_table.json": json.dumps(t)}) for t in (t1, t2, t3, t4)]
+    return (has(rs[0], "the file", "gone.py", "of its test sc_fire is absent")
+            and has(rs[1], "the command of sc_fire names", "sc_gone.py") and has(rs[2], "bar fire has no deciding test")
+            and has(rs[3], "sc_ghost has no row") and "LOOK8" not in " ".join(faults(r) for r in rs),
+            [faults(r) for r in rs])
+
+
+def t_the_runtime_surface_is_present():
+    R = repo()
+    rs = BASE[CON + "/version/runtime_surface.md"]
+    field = R.plant({CON + "/version/runtime_surface.md": rs + "| `fieldB` | a float |\n"})
+    cls = R.plant({CON + "/version/runtime_surface.md": rs + "\n## `RimMandrake.FixMod.RM_CompGone` (a comp)\n"})
+    gone = R.plant({CON + "/version/runtime_surface.md": None})
+    return (has(field, "promises fieldB") and len(field["faults"]) == 1 and has(cls, "promises RM_CompGone")
+            and gone["state"] == MB.BUILT, (faults(field), faults(cls), faults(gone)))
+
+
+def t_form_faults_are_repaired_with_a_note():
+    R = repo()
+    rows = [("bar_fire", "bar Fire spreads", "fire spreads", "Built", "Game/Fire.cs:TickFire"),
+            ("r2", "bar Smoke rises", "smoke", "unread: a live view", "RM_Fire")] + PAGE_ROWS[2:]
+    text = page(rows, head="| Row ID | Source | Effect | State | Where |")
+    r = R.plant({CON + "/version/build_state.md": text})
+    nb = R.plant({CON + "/version/build_state.md": page(PAGE_ROWS + [("u", "plan Ash", "x", "NOT_BUILT: later",
+                                                                      "-")])})
+    # repair writes the canonical words into the working file and leaves every other byte
+    work = os.path.join(_TMP, "repair")
+    p = os.path.join(work, "design", "concepts", MOD, MB.PAGE)
+    os.makedirs(os.path.dirname(p))
+    with open(p, "w") as f:
+        f.write(text)
+    rc1, out1 = cli(["repair", MOD, "--root", work])
+    with open(p) as f:
+        new = f.read()
+    rc2, out2 = cli(["repair", MOD, "--root", work])
+    want = text.replace("| Row ID | Source | Effect | State | Where |", "| row id | source | effect | state | where |")
+    want = want.replace("| Built |", "| built |").replace("| unread: a live view |", "| UNREAD: a live view |")
+    ok = (r["state"] == MB.BUILT and any("header cell" in n for n in r["notes"])
+          and any("'Built' read as 'built'" in n for n in r["notes"]) and has(nb, "row u", "is not built")
+          and rc1 == 0 and new == want and rc2 == 0 and "NOTHING TO REPAIR" in out2)
+    return ok, (r["state"], r["notes"], faults(nb), rc1, out1, new[-400:], rc2, out2)
+
+
+def _planted(state):
+    return {"state": state, "faults": [("planted fault", "planted path")] if state == MB.NOT_BUILT else [],
+            "notes": [], "why": "planted %s" % state}
+
+
+def t_the_offline_build_exit_reads_it():
+    import maturation as M
+    a = RC.reread_met(_TMP, MOD, "offline_build", built=_planted(MB.NOT_BUILT))
+    b = RC.reread_met(_TMP, MOD, "offline_build", built=_planted(MB.CNL))
+    ok = a["met"] is False and "planted path" in a["why"] and b["met"] is None
+    # the Stage 3 exit and build_facts, on the fixture of selftest_stage_three_needs_runtime (a mod with its DLL)
+    import selftest_stage_three_needs_runtime as S3
+    root = S3.concept_root()
+    try:
+        S3.code_mod(root)
+        S3.write(root, "src/RimMandrake/%s/Assemblies/RM_X.dll" % S3.MOD, "MZ")
+        MB.read = lambda *_a, **_k: _planted(MB.NOT_BUILT)
+        f = M.build_facts(root, S3.MOD)
+        res = M.evaluate(root, S3.MOD, "blind_challenge", by="selftest", why="mod built")
+        cl = [x for x in res["verdict"]["refusals"] if x["clause"] == "mod_built"]
+        text, _f = M.brief_text(root, S3.MOD)
+        MB.read = lambda *_a, **_k: _planted(MB.BUILT)
+        f2 = M.build_facts(root, S3.MOD)
+        ok = ok and (cl and "planted path" in cl[0]["smallest_fix"]["what"] and f.get("owed") == "build"
+                     and "mod_built" in (f.get("build_refusals") or []) and "mod_built" in (M.refused_ids(f) or [])
+                     and "The census beside the build" in text and "mod_built" not in (f2.get("build_refusals") or []))
+        return ok, (a, b, cl[:1], f.get("owed"), f.get("build_refusals"), f2.get("build_refusals"))
+    finally:
+        MB.read = _REAL_READ
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def t_show_names_the_reading_on_the_offline_card():
+    rec = {"version": "0.1.0", "stage": "blind_challenge", "cards": {"offline_build": {
+        "card": "offline_build", "by": "program", "commit": "a" * 40, "at": "x", "version": "0.1.0"}}}
+    tt = {"tests": {}}
+    real = RC.git_head
+    try:
+        RC.git_head = lambda _root: "a" * 40
+        good = RC.read_states(_TMP, MOD, rec=rec, tt=tt, built=_planted(MB.BUILT))
+        bad = RC.read_states(_TMP, MOD, rec=rec, tt=tt, built=_planted(MB.NOT_BUILT))
+        blind = RC.read_states(_TMP, MOD, rec=rec, tt=tt, built=_planted(MB.CNL))
+    finally:
+        RC.git_head = real
+    ob = lambda s: s["offline_build"]     # noqa: E731
+    ok = (ob(good)[0] == RC.COMPLETE and "mod-built BUILT" in ob(good)[1] and ob(bad)[0] == RC.OPEN
+          and "mod-built NOT BUILT" in ob(bad)[1] and "planted path" in ob(bad)[1] and ob(blind)[0] == RC.CNL
+          and "mod-built COULD NOT LOOK" in ob(blind)[1] and bad["blind_challenge"] == good["blind_challenge"])
+    return ok, (ob(good), ob(bad), ob(blind))
+
+
+def t_the_live_gate_refuses_an_unbuilt_mod():
+    open_states = {c: (RC.COMPLETE, "planted") for c in RC.CARDS}
+    open_states["_met"] = {}
+    plan = lambda _m: {"state": "OK", "runs": {"sc_fire": "front"}}     # noqa: E731
+    g_ok = RC.live_gate(_TMP, MOD, fast_add=False, check="sc_fire", fx_states=lambda _m: open_states, fx_plan=plan,
+                        fx_built=lambda _m: _planted(MB.BUILT))
+    g_no = RC.live_gate(_TMP, MOD, fast_add=False, check="sc_fire", fx_states=lambda _m: open_states, fx_plan=plan,
+                        fx_built=lambda _m: _planted(MB.NOT_BUILT))
+    g_cnl = RC.live_gate(_TMP, MOD, fast_add=False, check="sc_fire", fx_states=lambda _m: open_states, fx_plan=plan,
+                         fx_built=lambda _m: _planted(MB.CNL))
+    asked = []
+    g_fa = RC.live_gate(_TMP, MOD, fast_add=True, check="sc_fire", fx_plan=plan,
+                        fx_built=lambda _m: asked.append(1) or _planted(MB.NOT_BUILT))
+    ok = (g_ok["state"] == RC.GATE_OPEN and g_no["state"] == RC.GATE_REFUSED and "planted path" in g_no["path"]
+          and "mod_built.py check %s" % MOD in g_no["path"] and "mod-built NOT BUILT" in g_no["why"][0]
+          and g_cnl["state"] == RC.CNL and g_fa["state"] == RC.GATE_OPEN and not asked)
+    return ok, (g_ok, g_no, g_cnl, g_fa)
+
+
+def t_a_look_starts_only_on_a_built_mod():
+    import judge_beside as JB
+    import maturation_dispatch as MD
+    R = repo()
+    calls = []
+
+    def runner(*a, **k):
+        calls.append(a)
+        raise OSError("RUNNER CALLED")
+    git(R.root, "checkout", "-q", "--detach", R.built)
+    R.put({CON + "/version/build_state.md": page(PAGE_ROWS + [("x9", "plan Scope", "x", "not built", "-")])})
+    bad = R.commit("an unbuilt row")
+    git(R.root, "update-ref", "refs/remotes/origin/main", bad)
+    blocked = _CONTROL.blocked
+    _CONTROL.blocked = lambda *_a, **_k: None      # the advancing list and holds are not what this test reads
+    try:
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            rc_bad = JB.main(["look", MOD, "blind_round", "--sha", bad], root=R.root, runner=runner)
+            rc_live = JB.main(["look", MOD, "live_game", "--sha", bad], root=R.root, runner=runner)
+        text = err.getvalue()
+        n_after_refusals = len(calls)
+        rc_l, why_l, unit_l = MD.launch_card_look(R.root, MOD, "opus", 1, 1000.0, 0.0, runner=runner)
+        git(R.root, "checkout", "-q", "--detach", R.built)
+        git(R.root, "update-ref", "refs/remotes/origin/main", R.built)
+        err2 = io.StringIO()
+        with contextlib.redirect_stderr(err2):
+            JB.main(["look", MOD, "blind_round", "--sha", R.built], root=R.root, runner=runner)
+    finally:
+        _CONTROL.blocked = blocked
+    ok = (rc_bad == 2 and rc_live == 2 and text.count("mod-built NOT BUILT") == 2 and "path to pass" in text
+          and n_after_refusals == 0 and rc_l == 2 and unit_l is None and "mod-built NOT BUILT" in why_l
+          and "mod-built" not in err2.getvalue() and "Look could not finish" in err2.getvalue())
+    return ok, (rc_bad, rc_live, text[:600], n_after_refusals, rc_l, why_l[:300], err2.getvalue()[:300])
+
+
+def main():
+    tests = (t_check_exits_by_state, t_a_page_is_owed, t_a_page_older_than_the_code_is_stale, t_a_not_built_row_is_red,
+             t_every_locked_bar_has_a_row, t_every_contract_has_a_row, t_a_where_resolves, t_about_and_package_id,
+             t_the_dll_matches_its_source, t_defs_parse, t_each_bar_has_a_runnable_test_row,
+             t_the_runtime_surface_is_present, t_form_faults_are_repaired_with_a_note,
+             t_the_offline_build_exit_reads_it, t_show_names_the_reading_on_the_offline_card,
+             t_the_live_gate_refuses_an_unbuilt_mod, t_a_look_starts_only_on_a_built_mod)
+    failed = 0
+    for t in tests:
+        try:
+            ok, detail = t()
+        except Exception:     # noqa: BLE001  a crash is this test's FAIL
+            ok, detail = False, traceback.format_exc()[-1500:]
+        print("%-6s %s%s" % ("ok" if ok else "FAIL", t.__name__, "" if ok else "  " + str(detail)[:1500]))
+        failed += 0 if ok else 1
+    print("%d of %d tests failed" % (failed, len(tests)))
+    shutil.rmtree(_TMP, ignore_errors=True)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

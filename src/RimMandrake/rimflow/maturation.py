@@ -1249,6 +1249,24 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
                        "in-game checks on a free game" % mod, cost="new instrument",
                    why_sound="spec §4 Stage 3: its outputs are code, defs and art with each bar's checks; an in-game "
                              "check of a mod no game can load decides nothing")
+            # the mod is built to its plan, read by a program (RIMMANDRAKE_GATE_LOOKS_AND_LIVE_ON_MOD_BUILT_CARD_PASSED_UNBUILT;
+            # design/specs/2026-12-03-mod-built-check/boundary.md): Ignition 0.1.0 left Stage 3 on simulated state
+            import mod_built as MBUILT
+            try:
+                mb = MBUILT.read(root, mod)
+            except Exception as e:      # noqa: BLE001  could not look is never built
+                mb = {"state": MBUILT.CNL, "faults": [], "why": "%s: %s" % (type(e).__name__, e)}
+            clause("mod_built", "a program reads the mod built: its build_state.md (a census by a run that did not "
+                   "write the code) is newer than its Source and Defs, holds no row that is not built and a row for each "
+                   "locked bar and contract, each where resolves; About.xml, the DLL with its matching .srchash, Defs "
+                   "that parse, each bar's test files and the runtime surface's names exist",
+                   mb.get("state") == MBUILT.BUILT, [tref, rel(mod, MBUILT.PAGE)],
+                   observed=MBUILT.summary(mb, mod), would_pass="`python3 src/RimMandrake/rimflow/mod_built.py check "
+                   "%s` reads BUILT (exit 0)" % mod,
+                   fix=MBUILT.path_to_pass(mb, mod) if mb.get("state") == MBUILT.NOT_BUILT else
+                   "read again when the cause clears: %s" % mb.get("why"), cost="new instrument",
+                   why_sound="owner, 2026-12-03: 'there was no deterministic check that a MOD EXISTS before it went "
+                             "into testing?!'")
             clause("table_version", "the test table is for this Design Version",
                    tt is not None and str(tt.get("version")) == str(rec.get("version")), [tref],
                    observed="test_table.json version %s" % ((tt or {}).get("version") or terr),
@@ -2842,8 +2860,8 @@ STANDING_DEFAULT = ("No Conductor decisions are written for this run, so the sta
                     "Design Version or the stage. A bar that cannot get a check offline gets a live check: take a free "
                     "game (`python3 src/RimMandrake/rimflow/game_lock.py query all`) and build it there, never guessed "
                     "around (CLAUDE.md §The bridge is passed through one file).")
-BUILD_CLAUSES = ("every_bar_has_a_check_that_runs", "table_version", "game_side_build")    # a builder works these off
-NON_BAR_REFUSALS = ("table_version", "game_side_build")     # build work in refused_ids that names no bar
+BUILD_CLAUSES = ("every_bar_has_a_check_that_runs", "table_version", "game_side_build", "mod_built")    # a builder works these off
+NON_BAR_REFUSALS = ("table_version", "game_side_build", "mod_built")     # build work in refused_ids that names no bar
 
 
 def build_facts(root, mod):
@@ -2989,6 +3007,13 @@ def brief_text(root, mod, cap_usd=None, bars=None):
               "`maturation.py live-row` (the standing rules below)." % (mod, mod),
               "- Keep the decision logic offline-testable (the offline model, below). The exit test `game_side_build` "
               "passes when the source folder holds the DLL each C# project builds, or Defs or Patches XML."]
+    if "mod_built" in (f.get("build_refusals") or []):
+        L += ["", "## A program does not yet read the mod built", "",
+              "The exit test `mod_built` (`python3 src/RimMandrake/rimflow/mod_built.py check %s`) reads the census "
+              "page `design/concepts/%s/version/build_state.md` and the mod's existence facts; each FAULT line names "
+              "its path to pass. You do not write the census: start it beside your run as `src/RimMandrake/rimflow/"
+              "roles/builder.md` says (the block \"The census beside the build\"), then build each row it reads not "
+              "built, test first." % (mod, mod)]
     ids = f.get("refused_bars") if isinstance(f.get("refused_bars"), list) else []
     mine = [b for b in ids if b in set(bars)] if bars else list(ids)
     if len(mine) < len(ids):

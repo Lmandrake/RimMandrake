@@ -1,0 +1,15 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_mod_built.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/rimflow/mod_built.py",
+    "src/RimMandrake/rimflow/report_cards.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/Utils/dll_source_stamp.py",
+    "src/RimMandrake/rimflow/selftest_stage_three_needs_runtime.py",
+    "design/specs/2026-12-03-mod-built-check/boundary.md"
+  ],
+  "_why": "a mod is built before its Offline build card, a blind or live look, or a live run (owner 2026-12-03)"
+}

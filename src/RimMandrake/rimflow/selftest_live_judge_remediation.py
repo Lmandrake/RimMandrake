@@ -234,6 +234,8 @@ def simulate(case, kind="live_game"):
 
 
 def main():
+    import selftest_maturation as SM
+    SM.stub_built()     # the look's fixture stands for a built mod; the mod-built door's cases: selftest_mod_built.py
     try:
         for case, kind in [("pass", "live_game"), ("circle", "live_game"), ("form", "live_game"),
                            ("corrected_refusal", "live_game"), ("scene_scope", "live_game"), ("advisory", "live_game"),

@@ -120,6 +120,15 @@ def stub_build(root, mod):
             f.write(text)
 
 
+def stub_built():
+    """The fixtures stand for a mod that a program reads built: mod_built.read reads BUILT in this process, so a test of
+    another clause or card is not refused by the mod-built reading (a fixture root is no git repository); the check's
+    own cases are selftest_mod_built.py (RIMMANDRAKE_GATE_LOOKS_AND_LIVE_ON_MOD_BUILT_CARD_PASSED_UNBUILT)."""
+    import mod_built as MBUILT
+    MBUILT.read = lambda *_a, **_k: {"state": MBUILT.BUILT, "faults": [], "notes": [], "rev": None, "counts": {},
+                                     "why": "selftest fixture: read as built"}
+
+
 def certify_fixture(root, mods=None):
     """Stamp each fixture mod's offline bar deciders as run green on the fixture's build (a stub file where the scratch
     root has none, the command kept, known_red cleared), so a test of another clause is not refused by the
@@ -2370,5 +2379,6 @@ def every_mode():
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    stub_built()        # every mode: the fixtures stand for a built mod (the mod-built cases: selftest_mod_built.py)
     sys.exit(launch_main() if "--launch" in a else blind_main() if "--blind" in a else ingame_main() if "--ingame" in a
              else submit_main() if "--submit" in a else main() if "--default" in a else every_mode())

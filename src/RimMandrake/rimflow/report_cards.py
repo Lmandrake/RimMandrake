@@ -297,6 +297,32 @@ def live_card_gate(states, plan, mod="<Mod>", fast_add=False, check=None):
             "path": ""}
 
 
+# ------------------------------------------------------------------ the mod-built reading (owner, 2026-12-03)
+# "there was no deterministic check that a MOD EXISTS before it went into testing?!" The Offline build card completes,
+# a blind or live look starts and the live card opens only when mod_built.py reads the mod BUILT. Page:
+# design/specs/2026-12-03-mod-built-check/boundary.md.
+def mod_built(root, mod):
+    """-> mod_built.read(root, mod) on the clone's HEAD; COULD NOT LOOK (never BUILT) when the reader itself fails."""
+    try:
+        import mod_built as MB
+        return MB.read(root, mod)
+    except Exception as e:      # noqa: BLE001  could not look is never built
+        return {"state": "COULD NOT LOOK", "faults": [], "notes": [], "why": "%s: %s" % (type(e).__name__, e)}
+
+
+def built_on_card(st, why, built, mod):
+    """-> (state, why) of the Offline build card with the mod-built reading: its why names the reading; a complete
+    card reads OPEN while the mod reads NOT BUILT and COULD NOT LOOK while the reading cannot be made."""
+    import mod_built as MB
+    line = MB.summary(built or {}, mod)
+    s = (built or {}).get("state")
+    if s == MB.BUILT:
+        return st, "%s; %s" % (why, line)
+    if s == MB.NOT_BUILT:
+        return (OPEN if st == COMPLETE else st), "%s; %s; path to pass: %s" % (why, line, MB.path_to_pass(built, mod))
+    return (CNL if st == COMPLETE else st), "%s; %s" % (why, line)
+
+
 def fast_add_check(root, mod, check):
     """-> True when the check's test-table row carries `fast_add` (a fast add's live scene), else False."""
     import live_plan as LP
@@ -305,23 +331,37 @@ def fast_add_check(root, mod, check):
     return bool(isinstance(row, dict) and row.get("fast_add"))
 
 
-def live_gate(root, mod, fast_add=None, check=None, fx_states=None, fx_plan=None):
+def live_gate(root, mod, fast_add=None, check=None, fx_states=None, fx_plan=None, fx_built=None):
     """The gate read on the clone now (impure; fx_* are a test's planted readers). fast_add None: read from the check's
-    test-table row."""
+    test-table row. A mod that does not read BUILT (mod_built.py) refuses the gate before the cards, except a fast
+    add's row, which waits for neither."""
     import live_plan as LP
+    import mod_built as MB
     if fast_add is None:
         fast_add = fast_add_check(root, mod, check)
-    states = None
+    states, built = None, None
     if not fast_add:
+        built = (fx_built or (lambda m: mod_built(root, m)))(mod)
         try:
-            states = (fx_states or (lambda m: states_with_rereads(root, m)))(mod)
+            states = (fx_states or (lambda m: states_with_rereads(root, m, built=built)))(mod)
         except Exception as e:      # noqa: BLE001  could not look is never complete
             states = {c: (CNL, "%s: %s" % (type(e).__name__, e)) for c in CARDS}
     try:
         plan = (fx_plan or (lambda m: LP.read(root, m)))(mod)
     except Exception as e:          # noqa: BLE001
         plan = {"state": CNL, "why": ["%s: %s" % (type(e).__name__, e)]}
-    return live_card_gate(states, plan, mod, fast_add, check)
+    g = live_card_gate(states, plan, mod, fast_add, check)
+    if built is None or built.get("state") == MB.BUILT:
+        return g
+    line = MB.summary(built, mod)
+    if built.get("state") == MB.NOT_BUILT:
+        rest = [w for w in g["why"] if g["state"] != GATE_OPEN and not w.startswith(CARD_NAME["offline_build"] + " ")]
+        return {"state": GATE_REFUSED, "why": [line] + rest,
+                "path": "; then ".join(x for x in (MB.path_to_pass(built, mod), g["path"]) if x)}
+    if g["state"] == GATE_REFUSED:
+        return {"state": GATE_REFUSED, "why": g["why"] + [line], "path": g["path"]}
+    return {"state": CNL, "why": [line] + ([w for w in g["why"]] if g["state"] == CNL else []),
+            "path": "read again when the cause clears"}
 
 
 # ------------------------------------------------------------------ stops, the cut, the kill (pure)
@@ -679,8 +719,9 @@ def git_touched(root, paths):
     return touched
 
 
-def read_states(root, mod, rec=None, tt=None, red=None):
-    """-> {card: (state, why)} for every card before his walk, read against the clone's HEAD."""
+def read_states(root, mod, rec=None, tt=None, red=None, built=None):
+    """-> {card: (state, why)} for every card before his walk, read against the clone's HEAD. built: the mod-built
+    reading (mod_built.read; None: read here), which the Offline build card names and which opens it when not BUILT."""
     import maturation as M
     rec = rec if rec is not None else M.load(root, mod)
     if rec is None:
@@ -698,16 +739,25 @@ def read_states(root, mod, rec=None, tt=None, red=None):
                 out[c] = (CNL, "test_table.json unreadable (%s): cannot check delta since %s" % (tt_err, comp["commit"][:12]))
                 continue
         out[c] = card_state(rec, c, head, git_touched(root, exit_reads(tt, c, mod)), reds.get(c, ()))
+    st, why = out["offline_build"]
+    out["offline_build"] = built_on_card(st, why, built if built is not None else mod_built(root, mod), mod)
     return out
 
 
-def reread_met(root, mod, card, rec=None):
+def reread_met(root, mod, card, rec=None, built=None):
     """-> {"met": True | False | None, "why"}: the card's exit read again on the mod as it is now, by the same program
     readers that the tick uses at the card's own stage (the certificate for the offline build, the cycle's and the
-    visit's exit readers). None: it could not be read (COULD NOT LOOK), never met."""
+    visit's exit readers). None: it could not be read (COULD NOT LOOK), never met. The offline build's exit also needs
+    the mod-built reading BUILT (built: that reading; None: read here)."""
     import maturation as M
     try:
         if card == "offline_build":
+            import mod_built as MB
+            b = built if built is not None else mod_built(root, mod)
+            if b.get("state") != MB.BUILT:
+                return {"met": False if b.get("state") == MB.NOT_BUILT else None,
+                        "why": "%s%s" % (MB.summary(b, mod), "; path to pass: %s" % MB.path_to_pass(b, mod)
+                                         if b.get("state") == MB.NOT_BUILT else "")}
             # checks alone are no Stage 3 exit: the mod must load in a game (RIMMANDRAKE_FIX_STAGE_THREE_EXIT_PASSES_WITH_NO_RUNTIME)
             gb = M.game_build(root, mod)
             if gb["state"] != "built":
@@ -735,13 +785,15 @@ def reread_met(root, mod, card, rec=None):
             "why": "%s: %s" % (st, "; ".join(str(x) for x in (ex.get("why") or [])[:2]))}
 
 
-def states_with_rereads(root, mod, rec=None):
+def states_with_rereads(root, mod, rec=None, built=None):
     """-> read_states plus "_met": {card: True} for each open card before the walk brief whose exit reads met on the mod
-    now (the tick then completes it again; no stage record moves back)."""
-    states = read_states(root, mod, rec)
+    now (the tick then completes it again; no stage record moves back). built: the mod-built reading (None: read once
+    here, for both)."""
+    built = built if built is not None else mod_built(root, mod)
+    states = read_states(root, mod, rec, built=built)
     met = {}
     for c in CARDS[:-1]:
-        if states[c][0] == OPEN and reread_met(root, mod, c, rec).get("met") is True:
+        if states[c][0] == OPEN and reread_met(root, mod, c, rec, built=built).get("met") is True:
             met[c] = True
     states["_met"] = met
     return states
