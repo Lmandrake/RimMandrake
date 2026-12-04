@@ -385,3 +385,13 @@ Fixed: 0df1f0d9327
 - **Cost:** One watcher event and one diagnosis by the Conductor, about four minutes.
 - **Act then:** None on the ticket. The reading clears when the two runs return their clones.
 - **Tools:** `src/RimMandrake/rimflow/list_dispatch.py`, the promise check of `rm-deadman`.
+
+### A run that edits its own launch wrapper ends with a false failure
+
+- **Form:** A shell wrapper is still running when the run rewrites the wrapper's file, so the shell reads the new bytes at the old offset and fails.
+- **Seen:** 2026-12-03, 8:39 PM PST, SteveDesktop. The effort-low run changed a comment in `claude_bounded.sh` in its own clone.
+  The run's work was whole and its item closed at `274b0db660`, but the unit ended `exited 2`:
+  `claude_bounded.sh: line 288: unexpected EOF while looking for matching` a quote.
+- **Cost:** The run-end wake listed a finished run under "not a success"; one diagnosis by the Conductor.
+- **Act then:** None; the work was on main.
+- **Tools:** `src/RimMandrake/Utils/claude_bounded.sh`, `detached_helper.py` (the unit runs the wrapper from the run's own clone).
