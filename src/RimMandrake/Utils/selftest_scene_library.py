@@ -1336,8 +1336,12 @@ def t_an_absent_stage_record_leaves_no_diagnostic():
 
 def t_an_unreadable_stage_record_is_reported():
     for reading in (PermissionError("stage file access denied"), "", "null", '{"schema": -1}'):
+        reader = scene_world.RealWorld()
         effect = reading if isinstance(reading, PermissionError) else None
-        with patch.object(F.FakeWorld, "stage_state", side_effect=effect, return_value=reading):
+        contents = None if effect is not None else io.StringIO(reading)
+        with patch.object(F.FakeWorld, "stage_state", reader.stage_state), \
+                patch.object(reader, "_stage_path", return_value="live-stage.json"), \
+                patch.object(scene_world, "open", create=True, side_effect=effect, return_value=contents):
             line, _ = marked_run()
         must("map_kind" not in line, "an unreadable stage record gave a map kind")
         receipts = [json.loads(row) for path, data in scene.WORLD.files.items()
