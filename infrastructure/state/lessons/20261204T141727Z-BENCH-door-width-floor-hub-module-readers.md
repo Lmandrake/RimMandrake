@@ -1,0 +1,3 @@
+A publish-door selection that runs every recorded reader of a changed path cannot be narrow when the change touches module-level code of a rimflow hub module: role_launch.py, control.py, detached_helper.py, brief_text.py and refusal_contract.py are each read by 190 to 231 of 370 pipeline tests (SteveDesktop store, 2026-12-04). Before you set a width target for door selection, measure the readers of the files that wide publishes change (design/specs/2026-12-01-publish-door-delta/function_level_floor.py). Function-level selection does not remove this floor.
+item: RIMMANDRAKE_CHARGE_PUBLISH_ONLY_ITS_OWN_CHANGE_STALE_RECORDS_REFRESH_AT_TIP
+home: design/specs/2026-12-01-publish-door-delta/boundary.md
