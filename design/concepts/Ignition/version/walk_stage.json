@@ -1,7 +1,7 @@
 {
   "mod": "Ignition",
-  "why": "Proposed stations for the builder keeper. Rectangles are staging assignments to pin from the first actual site.",
-  "save": "IGNITION_0.1.0_WALK",
+  "why": "Pinned 2026-12-04 (visit 1) to the walk save IGNITION_0.1.0_WALK: the stations of dn_turn_north on the dense stage map (200 x 200), kept at +600 by src/RimMandrake/Ignition/northstar/walk_turn_north.py. The walk bar is whole_fire; the other bars are decided at Stage 6.",
+  "save": "IGNITION_0.1.0_WALK_LABELLED",
   "rebuild": {
     "steps": [
       {
@@ -18,106 +18,44 @@
   },
   "stations": [
     {
-      "name": "Turning fire and wind",
+      "name": "Whole fire",
       "rect": [
-        18,
-        18,
-        36,
+        113,
+        1,
+        40,
         30
       ],
       "bars": [
-        "turning_wind",
-        "fire_edge",
-        "embers",
-        "fire_weather",
-        "black"
+        "whole_fire"
       ],
-      "look": "From a campfire and wind readers to the upwind Burn lane, break crossing, large column and black retreat."
+      "look": "A grass bank (x 117..131) lit at (121, 12) burns east toward a gravel break (x 132..133); the wind turns north about 900 ticks after this save. Watch the front turn, pull the crew waiting at (123, 26) and (125, 26) into a refuge (A: open entry; B: shut entry, door on the far side), and sweep the ash mound over the marked steel stack after the fall ends."
     },
     {
-      "name": "Hearths and breathing",
+      "name": "Plumes",
       "rect": [
-        60,
-        18,
-        36,
-        30
+        1,
+        1,
+        40,
+        32
       ],
       "bars": [
         "plumes",
-        "shelter",
-        "breathing",
-        "cover"
+        "shelter"
       ],
-      "look": "Follow the grass and tar banks to a shut room, a door-vented hearth and a chimney. Compare masks, eyes, letter timing and the shot line."
+      "look": "A campfire plume at (6, 6); tar smoke at (21, 6) and a lit grass patch at (21, 13) at matched distance; weather banks at (21, 28) and (21, 20) in front of an open and a shut room. Tell thin grass smoke from the dense tar bank and follow the smoke as the wind turns."
     },
     {
-      "name": "Gas corridor and blast",
+      "name": "Ash",
       "rect": [
-        102,
-        18,
-        36,
-        30
-      ],
-      "bars": [
-        "fan",
-        "blast"
-      ],
-      "look": "Turn or depower the fan, compare open and sealed ends, then see the openings and hot-fuel aftermath of a typed blast."
-    },
-    {
-      "name": "Ignition orders and hot wall",
-      "rect": [
-        18,
-        58,
-        36,
-        30
-      ],
-      "bars": [
-        "fire_orders",
-        "hot_wall"
-      ],
-      "look": "Light dry ground, throw to a declared spill and compare the heated wall faces and closed air paths."
-    },
-    {
-      "name": "Ash court",
-      "rect": [
-        60,
-        58,
-        36,
-        30
+        65,
+        1,
+        24,
+        26
       ],
       "bars": [
         "ash"
       ],
-      "look": "Read different depths, compare grass and seedlings, walk a deep drift and sweep the mound back to the original supplies."
-    },
-    {
-      "name": "Sun and shimmer court",
-      "rect": [
-        102,
-        58,
-        36,
-        30
-      ],
-      "bars": [
-        "red_sun",
-        "shimmer"
-      ],
-      "look": "Look from smoke-tinted water to hot/shaded outdoor tiles and working and idle indoor sources at play zoom."
-    },
-    {
-      "name": "Settings and reload",
-      "rect": [
-        18,
-        98,
-        36,
-        30
-      ],
-      "bars": [
-        "settings",
-        "whole_fire"
-      ],
-      "look": "Save with a live hazard, then reload and complete the route and recovery in a different order. Compare independent and all-off settings."
+      "look": "A point ash fall drifts east, then north after the turn; a roofed lane beside an exposed one; marked stacks under the fall, grass and a seedling. Let it settle, then sweep to recover the stacks."
     }
   ]
 }

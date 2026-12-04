@@ -1,0 +1,18 @@
+{
+ "cells": {
+  "W1": {
+   "hash": "a7ea9f70224af100a8887859dbdfde7fac96ad4781ec234341b29afc389db5d4",
+   "name": "Whole fire"
+  },
+  "W2": {
+   "hash": "7ef98385fcf01a0b0f30f3ed71d99cacada0b621201ccd69ae8d4901fb15f8ad",
+   "name": "Plumes"
+  },
+  "W3": {
+   "hash": "0061d0dd5720ba3d112bc6f01307e5551c4e4016385f05ac54e3380141f77b82",
+   "name": "Ash"
+  }
+ },
+ "save": "IGNITION_0.1.0_WALK_LABELLED",
+ "staged_at": "2026-12-04T10:52:08-08:00"
+}

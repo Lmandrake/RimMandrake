@@ -210,3 +210,10 @@ Pyrelands, Explosive Knockback, FlowWorks and MandrakePatches move their shipped
 their own scoped handoff, with the corresponding bars and tests. The held biomes, gears, weather sources and
 other emitters remain accountable by row in the census in contracts.md. Scope the pipe/tank trial on FlowWorks:
 one new fluid type through the current transport, then stop the trial if it needs new transport.
+
+## From his early look of 2026-12-04
+
+- A hover word for smoke. When the cursor is over a smoke-filled cell, the inspect text names it ("smoky", or a word
+  that says how thick it is). The player then knows what the haze is. His words: "We likely want 'smokey' or some
+  other identifier to appear when the cursor hovers over a smoke-filled area, to help the player know what that is
+  too." Size: small (one inspect-string patch, no new art). Recommendation: next version.
