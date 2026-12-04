@@ -12,6 +12,19 @@
   "rc": 1,
   "test_blob": "de658ed110d42915186c893e6010806286e884e9"
  },
+ "black/smoke_retreat_never_ends_on_unsafe_black": {
+  "at": "2026-12-04T12:21:39Z",
+  "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only black",
+  "file": "src/RimMandrake/Ignition/Source/SelfTest/BlackTests.cs",
+  "last": "IGNITION_KERNELS (black): FAIL (9/10 passed, 1 failed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionContractsKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionContractsKernel.cs\n@@ -338,7 +338,7 @@\n             return FirstRefuge(count, i =>\n             {\n                 RefugeCell c = cell(i);\n-                return c.InBounds && c.Standable && !(skipBurned && c.Burned) && c.Air <= cleanAir && reach(i);\n+                return c.InBounds && c.Standable && c.Air <= cleanAir && reach(i);   // planted: the fallback takes burned ground\n             });\n         }\n     }\n",
+  "patch_files": [
+   "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionContractsKernel.cs"
+  ],
+  "patch_sha": "46e712ec9b44aa5e",
+  "rc": 1,
+  "test_blob": "4a25758ece8c6d182982fe29d5f8c4876a83d3e3"
+ },
  "embers/broad_fire_throws_farther_in_held_gale": {
   "at": "2026-12-04T10:33:30Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only embers",
