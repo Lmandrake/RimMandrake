@@ -8,14 +8,17 @@ UNMEASURED), hourly bucketing, the 45-min stale rule, the tail reader on a large
 and the panel itself: an UNMEASURED value draws hollow with its reason and never as 0.
 """
 import atexit
+import io
 import json
 import os
 import shutil
 import sys
 import tempfile
 import time
+from contextlib import redirect_stdout
 from pathlib import Path
 from types import SimpleNamespace as NS
+from unittest.mock import patch
 
 tempfile.tempdir = os.environ["TMPDIR"] = tempfile.mkdtemp(prefix="st_streams_")
 atexit.register(shutil.rmtree, tempfile.tempdir, True)
@@ -226,6 +229,25 @@ check("pacing(): carries the accounts with % left and hours to reset", any(a["na
       and a["pct_left"] == 40.0 for a in pc_.get("accounts") or []), pc_.get("accounts"))
 check("collect() records pacing every 15 min", "pacing" in S.collect.__code__.co_names or "pacing(" in
       Path(S.__file__).read_text().split("def collect")[1].split("def series_path")[0])
+
+# ---- CLI preview computes pacing without publishing the allocation used by the spawn hook
+allocation = SA.streams_dir() / "allocation.json"
+allocation.unlink()
+series_before = S.series_path().read_bytes()
+output = io.StringIO()
+with patch.object(S.pc, "read_ledger", return_value=[]), \
+     patch.object(T, "load_testq", return_value={"why": "fixture"}), \
+     patch.object(S, "offline_measures", return_value={}), \
+     patch.object(S, "modcheck_today", return_value={}), \
+     patch.object(S, "art_queue", return_value={}), \
+     patch.object(S, "art_rates", return_value={}), \
+     patch.object(S, "archmagi", return_value=({}, {"state": "UNKNOWN"})), redirect_stdout(output):
+    rc = S.main(["collect", "--no-write", "--print"])
+preview, _ = json.JSONDecoder().raw_decode(output.getvalue())
+check("collect --no-write: prints the computed pacing", rc == 0 and preview["pacing"].get("seats") == pc_["seats"],
+      preview["pacing"])
+check("collect --no-write: leaves the series unchanged", S.series_path().read_bytes() == series_before)
+check("collect --no-write: leaves allocation unpublished", not allocation.exists(), allocation)
 
 # ---- game state and budget come from live readers, each with its age (WIRE_STREAMS_GAME_STATE_OFF_A_FROZEN_SNAPSHOT)
 gr = lambda implies, at=NOW - 30, **kw: S.game_reading({"implies": implies, "evidence": "probe says " + str(implies), "at": at}, **kw)  # noqa: E731

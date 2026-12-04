@@ -607,7 +607,7 @@ def pacing(now, write=True):
         return {"m": "UNMEASURED", "why": f"slot_allocator crashed: {type(e).__name__}: {e}"}
 
 
-def collect(now=None, events=None):
+def collect(now=None, events=None, *, write=True):
     t0 = time.time()
     now = now if now is not None else time.time()
     events = events if events is not None else pc.read_ledger()
@@ -646,7 +646,7 @@ def collect(now=None, events=None):
     rec = {"schema": SCHEMA, "at": iso(now), "t": now, "measures": ms, "badges": badges, "needed": needed,
            "steve": steve, "archmagi": arch, "modcheck": mx.get("fold"),
            "slots": alloc.get("slots") if isinstance(alloc, dict) else None,
-           "brief": brief_line(ms, steve, arch), "pacing": pacing(now), "run_s": None}
+           "brief": brief_line(ms, steve, arch), "pacing": pacing(now, write=write), "run_s": None}
     rec["run_s"] = round(time.time() - t0, 1)
     return rec
 
@@ -774,7 +774,7 @@ def main(argv=None):
     sub.add_parser("show")
     a = ap.parse_args(argv)
     if a.cmd == "collect":
-        rec = collect()
+        rec = collect(write=not a.no_write)
         if not a.no_write:
             append(rec)
         if a.print:
