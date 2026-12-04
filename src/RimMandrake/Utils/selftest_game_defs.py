@@ -377,12 +377,27 @@ def t_our_source_reads_past_the_windows_path_limit():
     got = {k: G.long_path(k, nt=True) for k in want}
     check(got == want and G.long_path("/home/x/src", nt=False) == "/home/x/src",
           "our-source-reads-past-the-windows-path-limit: long_path gave %s" % got)
-    seen = []
-    real = G.long_path
-    with patch.object(G, "long_path", lambda p, nt=None: seen.append(p) or real(p, nt=False)):
-        g = planted(ROWS, [], ["core"])
-        G.read_ours(g.src)
-    check(seen == [g.src], "our-source-reads-past-the-windows-path-limit: read_ours did not walk through long_path (%s)" % seen)
+    temp_root = tempfile.gettempdir()
+    with tempfile.TemporaryDirectory(dir=G.long_path(temp_root)) as d:
+        src = os.path.join(temp_root, os.path.basename(d), "src")
+        fixture_src = os.path.join(d, "src")
+        if os.name != "nt":
+            # Simulate a path conversion with a distinct destination on POSIX.
+            os.makedirs(src)
+            fixture_src = os.path.join(d, "extended-src")
+        mod = os.path.join(fixture_src, "RimMandrake", "Ours")
+        write(os.path.join(mod, "About", "About.xml"),
+              "<ModMetaData><packageId>our.mod</packageId></ModMetaData>")
+        xml = write(os.path.join(mod, "Defs", "a" * 125, "b" * 125, "long.xml"),
+                    "<Defs><ThingDef><defName>RM_LongPath</defName></ThingDef></Defs>")
+        if os.name == "nt":
+            defs, _ = G.read_ours(src)
+        else:
+            with patch.object(G, "long_path", return_value=fixture_src):
+                defs, _ = G.read_ours(src)
+        check(len(os.path.relpath(xml, fixture_src)) + len(src) + 1 > 260
+              and ("ThingDef", "RimMandrake/Ours") in defs.get("RM_LongPath", []),
+              "our-source-reads-past-the-windows-path-limit: found the def in a long path (%s)" % defs)
 
 
 def main():
