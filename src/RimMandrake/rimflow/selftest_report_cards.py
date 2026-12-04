@@ -512,6 +512,39 @@ def t_an_earlier_card_met_again_completes_in_a_later_stage():
                                      row3.get("aut")))
 
 
+def t_a_card_opened_again_after_its_completion_gets_a_new_try():
+    # Ignition 0.1.0, 2026-12-04: the program completed the Blind challenge card on d291fc9020bd (PUBLISHED 06cc4c973d9);
+    # later commits changed Ignition's source and opened it again. The redo's act key held only the constant "its exit
+    # reads met on the mod now", so the new completion read as the same act tried before and the tick paused the mod
+    # ("was tried and the record still reads it open"). A card opened again against a new completion is a new state.
+    done = {c: (RC.COMPLETE, "") for c in RC.CARDS}
+    args = (lambda m: {}, lambda m: True, lambda ids, **k: [])
+    kw = dict(fx_signed=lambda m: True, fx_ticket_runs=lambda i: [], fx_cannot_start=lambda *a, **k: None,
+              fx_walk_prep=lambda *a, **k: [])
+
+    def key(opened_why, stage="in_game"):
+        row = {"mod": MOD, "stage": stage, "decision": "exit_not_met", "why": "", "refused_ids": []}
+        st = dict(done, blind_challenge=(RC.OPEN, opened_why), in_game=(RC.OPEN, "In-game acceptance has no completion"),
+                  pre_human=(RC.OPEN, "Walk brief has no completion"), _met={"blind_challenge": True})
+        AUT._route(_TMP, cfg(), {}, {"stage": stage}, row, "0.1.0", *args, fx_cards=lambda m: st, **kw)
+        return row.get("aut"), row.get("card"), row.get("steward_key")
+    first = key("completed on ae5e668ed5b2, and a change since touches what its exit reads")
+    again = key("completed on d291fc9020bd, and a change since touches what its exit reads")
+    same = key("completed on d291fc9020bd, and a change since touches what its exit reads")
+    # the walk-brief stage's redo (_cards_wait) keys the same way
+    def wkey(opened_why):
+        row = {"mod": MOD, "stage": "pre_human", "decision": "not_offline"}
+        st = dict(done, in_game=(RC.OPEN, opened_why), _met={"in_game": True})
+        AUT._cards_wait(_TMP, row, "0.1.0", lambda m: st)
+        return row.get("aut"), row.get("steward_key")
+    w1, w2 = wkey("completed on aaaa11112222, and a change since"), wkey("completed on bbbb11112222, and a change since")
+    return ok(first[:2] == ("autocard", "blind_challenge") and again[:2] == first[:2] and first[2] != again[2]
+              and again[2] == same[2] and w1[0] == w2[0] == "autocard" and w1[1] != w2[1],
+              "a-card-opened-again-after-its-completion-gets-a-new-try: a card that a later change opened again after "
+              "a landed completion is a new act (new key); the same open reading keeps its key, so a completion that "
+              "did not stick still pauses (%s; %s; %s; %s; %s)" % (first, again, same, w1, w2))
+
+
 def live_facts(unit="rm-b1", **kw):
     f = offline_facts(live_units=[unit], **kw)
     return {MOD: f}
@@ -3473,6 +3506,7 @@ def main(argv=None):
              t_a_failed_line_item_opens_its_cards,
              t_the_walk_brief_waits_for_the_other_cards,
              t_an_earlier_card_met_again_completes_in_a_later_stage,
+             t_a_card_opened_again_after_its_completion_gets_a_new_try,
              t_a_hand_launched_builder_gets_its_judge_beside,
              t_a_refused_card_look_whose_loop_passed_is_looked_again,
              t_a_hold_reaches_a_live_run,

@@ -1918,11 +1918,15 @@ def _live_plan_owed(root, row, fx_plan=None):
     return True
 
 
-def _autocard(row, ver, stage, card, to, why):
+def _autocard(row, ver, stage, card, to, why, opened=None):
     """The row becomes the act `autocard`: the program completes `card` (and moves the record from `stage` to `to`, or
-    nothing when `to` is None: a card read again after its stage). One try per state, as every act."""
+    nothing when `to` is None: a card read again after its stage). One try per state, as every act. opened: the reading
+    that says why the card is open now (card_state's why, which names the completion a later change opened): a card
+    opened again after a landed completion is a new state, so its completion is a new act, not the same act tried
+    again (Ignition 0.1.0, 2026-12-04: the tick paused it as "tried and the record still reads it open")."""
+    parts = [why, row.get("refused_ids")] + ([opened] if opened else [])
     row.update(aut="autocard", decision="autocard", card=card, card_to=to, card_why=str(why or "-"), need=None,
-               steward_key="%s|%s|autocard|%s|%s" % (ver, stage, card, _h([why, row.get("refused_ids")])),
+               steward_key="%s|%s|autocard|%s|%s" % (ver, stage, card, _h(parts)),
                why="%s: its exit reading is met (%s); the program completes the card%s" % (
                    RC.CARD_NAME.get(card, card), str(why or "-"), " and moves the record to %s" % M.label(to) if to
                    else ""))
@@ -1961,7 +1965,7 @@ def _redo_earlier_card(root, row, ver, f, s, fx_cards=None):
     redo = [c for c in earlier if (states.get(c) or (None,))[0] == RC.OPEN and (states.get("_met") or {}).get(c)]
     if not redo:
         return False
-    _autocard(row, ver, stage, redo[0], None, "its exit reads met on the mod now")
+    _autocard(row, ver, stage, redo[0], None, "its exit reads met on the mod now", (states.get(redo[0]) or (None, None))[1])
     return True
 
 
@@ -1977,7 +1981,8 @@ def _cards_wait(root, row, ver, fx_cards=None):
         return False
     redo = [c for c in RC.CARDS if (states.get(c) or (None,))[0] == RC.OPEN and (states.get("_met") or {}).get(c)]
     if redo:
-        _autocard(row, ver, "pre_human", redo[0], None, "its exit reads met on the mod now")
+        _autocard(row, ver, "pre_human", redo[0], None, "its exit reads met on the mod now",
+                  (states.get(redo[0]) or (None, None))[1])
         return True
     row.update(decision="cards_open", why=why, need="%s: %s; the builder run repairs it (no stage record moves back)"
                % (mod, why))
