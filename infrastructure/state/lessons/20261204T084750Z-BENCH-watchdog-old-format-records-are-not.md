@@ -1,0 +1,3 @@
+A watchdog that reads records written by running processes must tell a death from a record that code before a format change left at an ordinary exit: the first real tick of publish_watchdog.py said four .check-slots records as holder deaths, which were ordinary drops of old-code publishes (their drop did not empty the record). Mark the new format ([drops]) and say a line only for a marked record; old records are cleared quietly and counted. Run a new observer once against the live machine before trusting its lines.
+item: RIMMANDRAKE_END_PUBLISH_WAIT_WHEN_WORK_ALREADY_ON_MAIN
+home: design/specs/2026-12-03-publish-watchdog/boundary.md
