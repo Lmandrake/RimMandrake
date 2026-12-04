@@ -679,6 +679,168 @@ open(P+'C_owner_ledger_2.md','w').write('# Part C, source 1 (continued): his wor
 print(len(open(P+'C_owner_ledger.md').read()), len(open(P+'C_owner_ledger_2.md').read()))
 ```
 
+## write_D.py
+
+```python
+import sys, json, re, collections, datetime as dt
+sys.path.insert(0,'/mnt/d/ClaudeWork/scratch/conductor_review')
+import win_summary as ws
+S='/mnt/d/ClaudeWork/scratch/conductor_review/'
+REPO=sys.argv[1]; P=REPO+'/design/specs/2026-12-04-conductor-review/packet/'
+exec(open(S+'classes.py').read())
+M=json.load(open(S+'owner_msgs.json'))
+PST=dt.timezone(dt.timedelta(hours=-8))
+W={w['sid'][:8]:w for w in ws.load()}
+def t(s): return ws.ts(s)
+def hm(s): return t(s).astimezone(PST).strftime('%-I:%M:%S %p')
+def dur(a,b):
+    x=(t(b)-t(a)).total_seconds()
+    return '%d s'%x if x<120 else ('%.1f min'%(x/60) if x<7200 else '%.1f h'%(x/3600))
+# choose windows
+cnt=collections.Counter(m['sid'] for m in M if 'not-his' not in C[m['id']])
+comp=collections.Counter(m['sid'] for m in M if 'complaint' in C[m['id']])
+best={}
+for sid,w in W.items():
+    d=t(w['start']).astimezone(PST).strftime('%Y-%m-%d')
+    key=(cnt.get(sid,0), comp.get(sid,0))
+    if d not in best or key>best[d][0]: best[d]=(key,sid)
+top=sorted(best.items(), key=lambda kv:kv[1][0], reverse=True)[:5]
+chosen=sorted([v[1] for d,v in top], key=lambda s:W[s]['start'])
+def bash_kind(cmd):
+    c=re.sub(r'^\s*(cd [^;&]+[;&]+\s*)+','',cmd.strip())
+    c=re.sub(r'^(set -o pipefail;|date[^;]*;|echo [^;]*;|[A-Z_]+=\S+;?\s*)+','',c).strip()
+    m=re.match(r'(?:timeout \d+ )?python3 (?:-\S+ )*(\S+)', c)
+    if m: return 'python3 '+m.group(1).split('/')[-1]
+    m=re.match(r'(\./\w+|\S+)', c); return m.group(1).split('/')[-1] if m else '?'
+def cls(e):
+    tx=e['text'].lstrip()
+    if e['human']: return 'his message'
+    if 'HIS WORDS THROUGH THE DOOR' in tx: return 'his words through the door'
+    if tx.startswith('[RimFlow seat restart]') or tx.startswith('wake. Fresh'): return 'the wake prompt'
+    if 'run_end_wake.py' in tx: return 'a run-end wake'
+    if '<summary>Monitor event' in tx: return 'its own Monitor event'
+    if '<task-notification>' in tx: return 'a background command or subagent ended'
+    return 'other machine input'
+o=['# Part D: what the Conductor did with its turns\n']
+o.append('Five windows, chosen by one rule: for each Pacific day, the window that received the most typed messages of his (a tie goes to the window with more of his complaints); then the five days whose window has the most. The rule picked: %s. Source: the same transcript extraction as Part B (`extract.py`); script `write_D.py` in `gather_scripts.md`. Every number is MEASURED from the transcript records.\n' % ', '.join('%s (%s, %d messages of his)' % (s, t(W[s]['start']).astimezone(PST).strftime('%m-%d'), cnt[s]) for s in chosen))
+o.append('Definitions. A **turn** starts at an input that is not delivered into a running turn, and ends at the assistant record whose stop reason is `end_turn`. A message of his typed while a turn ran is delivered into that turn (Claude Code records it as a queued command); it starts no turn of its own. The **reply** to a message is the text of the first `end_turn` record after it: that is the text he reads as the answer. A **command** is one tool call.\n')
+summary=[]
+for sid in chosen:
+    w=W[sid]; ev=w['ev']
+    o.append('## Window %s: %s to %s PST, %s\n' % (sid, t(w['start']).astimezone(PST).strftime('%Y-%m-%d %-I:%M %p'), t(w['end']).astimezone(PST).strftime('%Y-%m-%d %-I:%M %p'), w['kind']))
+    tools=[e for e in ev if e['k']=='tool']
+    tc=collections.Counter(e['name'] for e in tools)
+    bc=collections.Counter(bash_kind(e['cmd']) for e in tools if e['name']=='Bash')
+    o.append('**Tool calls by kind** (%d in all): %s.\n' % (len(tools), ', '.join('%s %d'%kv for kv in tc.most_common())))
+    o.append('**Bash calls by the program they start** (the first program after `cd`; top 15): %s.\n' % ', '.join('`%s` %d'%kv for kv in bc.most_common(15)))
+    ag=[e for e in tools if e['name']=='Agent']
+    if ag: o.append('**Subagents started in the window**: %d (%s).\n' % (len(ag), ', '.join('%s/%s%s'%(e.get('sub') or '-', e.get('model') or '-', ' bg' if e.get('bg') else '') for e in ag)))
+    # turns
+    turns=[]; cur=None
+    for e in ev:
+        if e['k']=='input':
+            if e.get('queued'):
+                if cur is not None: cur['queued'].append(e)
+                continue
+            if cur is None or cur.get('ended'):
+                cur=dict(start=e, kind=cls(e), tools=0, queued=[], ended=None); turns.append(cur)
+            else:
+                cur['queued'].append(e)
+        elif e['k']=='tool' and cur is not None: cur['tools']+=1
+        elif e['k']=='end' and cur is not None and not cur.get('ended'): cur['ended']=e
+    tk=collections.Counter(x['kind'] for x in turns)
+    hisq=sum(1 for x in turns for q in x['queued'] if q.get('human'))
+    o.append('**Turns**: %d. Started by %s. His messages delivered into a running turn: %d. Share of turns that his message started: %.0f%%; share started by a wake, a run end, a Monitor event or another program: %.0f%%.\n' % (len(turns), ', '.join('%s %d'%kv for kv in tk.most_common()), hisq, 100.0*tk.get('his message',0)/len(turns), 100.0*(len(turns)-tk.get('his message',0))/len(turns)))
+    first=turns[0]
+    ft=[e for e in ev if e['k']=='text']
+    end0=first.get('ended')
+    o.append('**At the wake**: the first turn ran %d commands before its reply (the first `end_turn`), %s after the wake prompt, at %s tokens of context. The first text block of any size came after %d commands.\n' % (first['tools'], dur(first['start']['ts'], end0['ts']) if end0 else 'UNMEASURED (no end)', format(end0['ctx'],',') if end0 else '?', sum(1 for e in ev if e['k']=='tool' and ft and e['ts']<=ft[0]['ts'])))
+    # his messages: latency
+    o.append('**Time from each of his messages to the reply** (the next `end_turn` after his message; commands = tool calls in between):\n')
+    o.append('| id | his message at | via | reply at | time to reply | commands before the reply | classes |'); o.append('|---|---|---|---|---|---|---|')
+    mine=[m for m in M if m['sid']==sid and 'not-his' not in C[m['id']]]
+    lat=[]
+    for m in mine:
+        nxt=next((e for e in ev if e['k']=='end' and e['ts']>m['ts']), None)
+        ncmd=sum(1 for e in ev if e['k']=='tool' and m['ts']<e['ts']<=(nxt['ts'] if nxt else '9')) 
+        if nxt: lat.append((t(nxt['ts'])-t(m['ts'])).total_seconds())
+        o.append('| %s | %s | %s | %s | %s | %d | %s |' % (m['id'], hm(m['ts']), 'during a turn' if m['via'].startswith('typed (') else m['via'], hm(nxt['ts']) if nxt else 'none in the window', dur(m['ts'],nxt['ts']) if nxt else 'UNMEASURED', ncmd, ', '.join(C[m['id']])))
+    if lat:
+        sl=sorted(lat); o.append('\nMedian time to reply %s; longest %s; replies over 10 minutes: %d of %d.\n' % (dur('2026-01-01T00:00:00Z',(dt.datetime(2026,1,1,tzinfo=dt.timezone.utc)+dt.timedelta(seconds=sl[len(sl)//2])).isoformat()), dur('2026-01-01T00:00:00Z',(dt.datetime(2026,1,1,tzinfo=dt.timezone.utc)+dt.timedelta(seconds=sl[-1])).isoformat()), sum(1 for x in lat if x>600), len(lat)))
+    summary.append((sid, len(tools), len(turns), tk.get('his message',0), hisq, first['tools'], end0['ctx'] if end0 else None, sorted(lat)[len(lat)//2] if lat else None))
+    # complaints with the reply before
+    cm=[m for m in mine if 'complaint' in C[m['id']]]
+    o.append('**Replies that he then corrected or complained about** (%d): his complaint (class `complaint` in Part C), and the Conductor\'s reply that he had last read, the last `end_turn` text before his message, both word for word.\n' % len(cm))
+    for m in cm:
+        prev=[e for e in ev if e['k']=='text' and e.get('stop')=='end_turn' and e['ts']<m['ts']]
+        o.append('### %s at %s\n' % (m['id'], hm(m['ts'])))
+        if prev: o.append('The reply he had last read (%s):\n\n```\n%s\n```\n' % (hm(prev[-1]['ts']), prev[-1]['text'].strip()))
+        else: o.append('No reply of this window came before it (his message was the first input of his in the window).\n')
+        o.append('His next message:\n\n```\n%s\n```\n' % m['text'].replace('the.mandrake.system','<an account name, left out>').strip())
+o.append('## The five windows side by side\n')
+o.append('| window | tool calls | turns | turns his message started | his messages delivered into a running turn | commands before the first reply at the wake | context at the first reply | median time to reply |'); o.append('|---|---|---|---|---|---|---|---|')
+for s in summary:
+    o.append('| %s | %d | %d | %d | %d | %d | %s | %s |' % (s[0], s[1], s[2], s[3], s[4], s[5], format(s[6],',') if s[6] else '?', ('%.1f min'%(s[7]/60)) if s[7] is not None else '?'))
+o.append('\nFor comparison, the fresh window of 2026-12-04 (ec631506, Part A) ran 54 commands in 35 minutes before its first reply, at 249,578 tokens.\n')
+txt='\n'.join(o); print(len(txt))
+open(P+'D_conductor_acts.md','w').write(txt)
+```
+
+## write_E.py
+
+```python
+import sys, json, re, datetime as dt
+S='/mnt/d/ClaudeWork/scratch/conductor_review/'
+REPO=sys.argv[1]; P=REPO+'/design/specs/2026-12-04-conductor-review/packet/'
+M={m['id']:m for m in json.load(open(S+'owner_msgs.json'))}
+PST=dt.timezone(dt.timedelta(hours=-8))
+def pt(ts): return dt.datetime.fromisoformat(ts.replace('Z','+00:00')).astimezone(PST).strftime('%m-%d %-I:%M %p')
+items=[l.split(' | ') for l in open(S+'E_items.txt')]
+title={p[1]:p[4].strip() for p in items if len(p)>=5}
+o=['# Part E: known faults named in the week\n']
+o.append('Every item, lesson and owner complaint of 2026-11-27 4:00 AM PST to this gathering that names a fault of the Conductor window, its wake, its restart, its context size or its role text. One line each, with the id or path, then the words of the source (cut at about 300 characters where long). No opinion. Items: ledger `file` events in the week whose id or title names the Conductor window, its wake, restart, context, close-out, handoff, Messenger or door (40 found by that filter; the ones listed are those whose title names a fault, not a task). Lessons: files added to `infrastructure/state/lessons/` in the week (423) that name the Conductor, a wake, a restart, the context or the role file (31 found; the ones listed name a fault of the window). Complaints: messages of Part C classed `complaint` whose words are about the Conductor window itself (the rest are about the pipeline; all 78 are in `C_owner_words.md`).\n')
+o.append('## Items\n')
+IT=['RIMMANDRAKE_FIND_WHY_WAKES_GET_460_HAND_READS_FIRST','RIMMANDRAKE_BUILD_NOW_SCREEN_935_POLLS_IN_A_WEEK','RIMMANDRAKE_CHECK_LARGE_BUNDLES_REPORT_RELAYED_TO_HIM_UNREAD','RIMMANDRAKE_SETTLE_FLIGHT_MAINTAIN_PROOF_PASSED_OR_STILL_OWED','RIMMANDRAKE_TAKE_CONDUCTOR_WAITS_BY_RUN_NOT_PARK_ON_ONE_WINDOW','RIMMANDRAKE_WAKE_CONDUCTOR_ON_STEVEDESKTOP_RUN_END_FOUR_UNSEEN','RIMMANDRAKE_DEFER_HARD_RESTART_ON_HELPER_NOTICE_NOT_CANCEL','RIMMANDRAKE_LET_CONDUCTOR_LAUNCH_PAST_ALL_OFF_LANE_LEAKED_TWO','RIMMANDRAKE_READ_INHERITED_DOING_ITEMS_GIVE_EACH_A_NEXT','RIMMANDRAKE_AUDIT_CONDUCTOR_WORDS_AGAINST_OUTCOMES_ADVERSARIAL','RIMMANDRAKE_ACT_ON_WORK_DESKTOP_AUDIT_OF_CONDUCTOR_FINDINGS','RIMMANDRAKE_BUILD_OWNER_MESSAGE_DOOR_CONDUCTOR_BUSY_OR_OVER_CONTEXT','RIMMANDRAKE_ENACT_FABLE_EFFORT_LOW_BY_DEFAULT_RAISES_ITSELF','RIMMANDRAKE_SHOW_MESSENGER_WINDOW_OWNER_BEFORE_FIRST_SESSION','RIMMANDRAKE_FIX_RESTART_HOLD_COUNTS_MCP_SERVERS_AS_COMMANDS','RIMMANDRAKE_ADD_MESSENGER_TO_FLEET_LAUNCH_BOOT_LEFT_IT_OUT','RIMMANDRAKE_SWEEP_DETAIL_PAGE_STALE_ASKS_HE_SAYS_NEED_CONDUCTOR']
+for i in IT:
+    t=title.get(i,'(title not found)')
+    o.append('- `%s`: %s' % (i, (t[:300]+' [...]') if len(t)>300 else t))
+o.append('- `infrastructure/agents/outside_review/conductor_audit/00_audit.md` and `01_unblock_plan.md`: "Adversarial Audit of the Conductor (`2026-11-25` to `2026-12-02 11:30 PST`)", by the Work Desktop Gemini slot (ticket RIMMANDRAKE_AUDIT_CONDUCTOR_WORDS_AGAINST_OUTCOMES_ADVERSARIAL), landed 2026-12-02 11:46 AM PST.')
+o.append('\n## Lessons\n')
+LS=['20261127T135421Z-BENCH-conductor-s-log-watcher-must-name.md','20261127T151757Z-BENCH-watcher-pipeline-that-ends-cut-or.md','20261127T200808Z-BENCH-check-that-event-happened-must-scan.md','20261128T060836Z-BENCH-rimflow-wait-that-names-conductor-none.md','20261128T181110Z-BENCH-card-that-asks-owner-judge-creature.md','20261129T110458Z-BENCH-selftest-that-drives-cli-py-next.md','20261129T191110Z-BENCH-question-card-blocks-conductor-window-until.md','20261130T043606Z-BENCH-brief-that-names-chatgpt-consult-skill.md','20261130T073851Z-BENCH-look-at-full-page-picture-served.md','20261130T121547Z-BENCH-when-conductor-hand-launch-held-by.md','20261202T102230Z-BENCH-watcher-that-lists-job-units-over.md','20261202T211535Z-BENCH-read-clock-time-from-date-every.md','20261204T060515Z-BENCH-helper-s-work-ticket-that-conductor.md']
+for f in LS:
+    p=REPO+'/infrastructure/state/lessons/'+f
+    try:
+        body=[l for l in open(p).read().split('\n') if l.strip() and not l.startswith(('---','seat:','item:','home:','date:','slug:','#'))]
+        t=body[0] if body else ''
+    except Exception as e: t='(could not read: %s)' % e
+    o.append('- `infrastructure/state/lessons/%s`: %s' % (f, (t[:300]+' [...]') if len(t)>300 else t))
+o.append('\n## Owner complaints about the Conductor window\n')
+CM=['M018','M026','M049','M064','M065','M069','M071','M076','M147','M199','M218','M227','M231','M272','M277','M322','M330','M347','M349','M352','M372','M397','M399','M400','M404','M411','M417','M418','M426','M429']
+def q(t):
+    t=t.replace('\n',' ').strip()
+    return (t[:420]+' [...]') if len(t)>420 else t
+for i in CM:
+    m=M[i]; o.append('- %s (%s PST, window %s): "%s"' % (i, pt(m['ts']), m['sid'], q(m['text'])))
+o.append('\n## Faults seen while gathering this packet\n')
+F=[
+ '`src/RimMandrake/rimflow/seat_restart.py` `_is_human_input` counts the fresh-launch prompt WAKE_PROMPT["BENCH"] (which says "nobody typed this") as a message typed by a person: `RESTART_PROMPT_RE` is built from the seat_restart relaunch prompts only. MEASURED: 8 such records in the week\'s 64 windows (Part C removed them by hand).',
+ '`src/RimMandrake/rimflow/roles/conductor.md` (825 lines, 65,681 characters) is longer than the Read tool reads in one call: the Read stops at line 694 (25,283 tokens), so each window reads it in two calls. MEASURED: 81 Read/cat calls of the file in 64 windows; window ec631506 received the truncation notice.',
+ 'The Conductor log carries 69 `DISPATCHER ESCALATION (restart:BENCH:held_first)` entries in the week; each quotes, as what holds the restart, a background command of the Conductor window (in the samples read, the window\'s own log watcher). MEASURED: `logparse2.py`.',
+ 'Window 9ecc6950 stood over the 400,000-token hard line for 14,476 s before the restart:BENCH:hard_stuck escalation (log 2026-12-04 4:22 AM PST); item RIMMANDRAKE_FIX_RESTART_HOLD_COUNTS_MCP_SERVERS_AS_COMMANDS names MCP server processes counted as background commands.',
+ 'Context at a window\'s last record exceeded the reading that triggered its restart in 37 of the 54 windows that ended at the hard limit, up to 485,117 tokens (window 1d37be48, restarted on a reading of 415,837). MEASURED: Part B section 4 table, `ctx_end` against the relaunch prompt\'s reading.',
+ 'A fresh window (ec631506, 2026-12-04) gave its first reply after 54 tool calls and 35 minutes, at 249,578 tokens; WAKE_PROMPT ends "report in a few lines what is open, what needs the owner and what the last quick check found, and wait for the owner". MEASURED: Part A.',
+ 'The full wake (`seat_restart.py wake --seat BENCH --full`) printed 29.3 KB in window a6982f28 (2026-12-03): Claude Code put it in a file and gave the window a 2 KB preview. MEASURED: the persisted-output record.',
+ 'The OWED line (conductor_goodbye.py) is printed on every prompt submit of the window, his messages and machine-started turns alike: 1,677 readings in the week against 430 messages of his. MEASURED: Part B section 10.',
+ 'A builder\'s test line reached the Conductor window as "HIS WORDS THROUGH THE DOOR" (2026-12-03 11:58 AM PST, window a48f770c, M401): "a test line from its detached builder, written from a second shell".',
+ 'The newest BENCH handoff that `handoff.py --wake` and `--check` read (`infrastructure/state/handoffs/BENCH_REBOOT_HANDOFF_202611300736.md`) has NEXT pointer lines that cite the closed item RIMMANDRAKE_READ_INHERITED_DOING_ITEMS_GIVE_EACH_A_NEXT; `handoff.py --check` run 2026-12-04 printed NOT READY for it. MEASURED: guiding/samples_closeout_handoff_quickcheck.md.',
+ '28 of the 75 quick-check launches of the week (all of them work_belt run-nows on 2026-11-29) were held at launch by the control store (`held_control`) and wrote no report; their prompt files exist. MEASURED: Part B section 6.',
+ 'The WAKE_PROMPT comment in `install_wt_seat_profiles.py` says the word "wake" fires the handoff skill; the week\'s 64 windows made 0 Skill calls named handoff. MEASURED: Part A.',
+ 'At this packet\'s landing (429e912c989f, text files only) `./publish` printed two FORM lines: `src/RimMandrake/rimflow/selftest_retired_era_gone.py: FAIL: 0 retired-era remnant(s), 0 retired-role remnant(s) ...` and `src/RimMandrake/Utils/selftest_time_budget_lint.py: FAIL the-scope-is-the-globs: 48 of 1700 sampled files kept ...`. Neither names a file of this packet.',
+]
+for f in F: o.append('- '+f)
+txt='\n'.join(o); open(P+'E_known_faults.md','w').write(txt); print(len(txt))
+```
+
 ## hooks_writer.py
 
 ```python
