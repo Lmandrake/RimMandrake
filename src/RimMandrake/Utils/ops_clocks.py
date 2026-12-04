@@ -328,12 +328,25 @@ def transient_services(bases):
     return parse_transient(r.stdout) if r.returncode == 0 else None
 
 
+def overlay_lines(dep, lines):
+    """`git status --porcelain` lines of the deploy, less the paths that hold the last-verified pointer's code (the
+    runner clone's overlay, verified_pointer.laid_paths; design/specs/2026-12-04-test-time-budgets/boundary.md
+    runner_clone_runs_verified_code): those bytes are committed on main, not a local edit."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import verified_pointer
+        laid = verified_pointer.laid_paths(str(dep))
+    except (ImportError, OSError, RuntimeError, subprocess.SubprocessError):
+        laid = set()
+    return [ln for ln in lines if ln[3:].strip() not in laid]
+
+
 def deploy_dirty(dep):
     r = subprocess.run(["git", "-C", dep, "status", "--porcelain", "--", "src"], capture_output=True, text=True,
                        timeout=60)
     if r.returncode:
         return ["git status in the deploy failed: %s" % (r.stderr.strip())]
-    return ["local edit in the deploy: %s" % ln for ln in r.stdout.splitlines()]
+    return ["local edit in the deploy: %s" % ln for ln in overlay_lines(dep, r.stdout.splitlines())]
 
 
 def snapshot_path():
@@ -355,7 +368,7 @@ def take_snapshot(dep, out=None):
             "src_tree": _git(dep, "rev-parse", "HEAD:src").stdout.strip(),
             # provenance measured HERE, where the history is: no commit of the deploy's own that origin/main lacks
             "head_on_origin": _git(dep, "merge-base", "--is-ancestor", "HEAD", "origin/main").returncode == 0,
-            "porcelain_src": st.stdout.splitlines(), "uid": os.getuid(), "taken": int(time.time()),
+            "porcelain_src": overlay_lines(dep, st.stdout.splitlines()), "uid": os.getuid(), "taken": int(time.time()),
             "taken_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     p = Path(out) if out else snapshot_path()
     p.parent.mkdir(parents=True, exist_ok=True)

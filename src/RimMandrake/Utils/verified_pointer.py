@@ -185,6 +185,17 @@ def _record_runner(repo, root, **kw):
     _write_json(path, doc)
 
 
+def laid_paths(repo):
+    """-> the paths of a runner clone that hold the overlay's bytes now (the pointer's code), from its overlay record; an
+    empty set when no overlay is laid. A reader of "local edits" (ops_clocks deploy_dirty) leaves these out: they are the
+    pointer's committed bytes, not an edit."""
+    try:
+        doc, _why = _read_json(_overlay_path(repo))
+    except (OSError, RuntimeError, subprocess.SubprocessError):
+        return set()
+    return {p for p, e in (doc.get("paths") or {}).items() if isinstance(e, dict) and _file_blob(repo, p) == e.get("p")}
+
+
 def give_back(repo, say=print):
     """Give each overlaid path back to HEAD's bytes, where its bytes are still the pointer's. -> list of paths a hand
     edited (left as they are)."""

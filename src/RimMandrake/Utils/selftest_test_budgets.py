@@ -403,6 +403,11 @@ def t_runner_clone_runs_verified_code():
     ok(read(os.path.join(runner, "src/old.py")) == "old\n", "code HEAD deleted is written back")
     ok(read(os.path.join(runner, "infrastructure/state/data.txt")) == "d2\n", "data stays the newest")
     ok(os.path.isfile(os.path.join(runner, "src/new.py")), "code the pointer lacks stays (nothing imports it there)")
+    import ops_clocks
+    ok(ops_clocks.deploy_dirty(runner) == [], "the overlay is not a local edit of the deploy: %s" % ops_clocks.deploy_dirty(runner))
+    write(os.path.join(runner, "src/new.py"), "hand\n")
+    ok(len(ops_clocks.deploy_dirty(runner)) == 1, "a hand edit beside the overlay is still a local edit")
+    git(runner, "checkout", "-q", "--", "src/new.py")
     kept = quiet(VP.give_back, runner)[0]
     ok(kept == [] and read(os.path.join(runner, "src/tool.py")) == "v2\n" and not os.path.exists(
         os.path.join(runner, "src/old.py")), "give_back returns HEAD's bytes")
