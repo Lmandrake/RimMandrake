@@ -109,6 +109,9 @@ def t_github_main_past_a_lagging_mirror_is_landed(work: Path, scr: Path, plant) 
     check("1 commit(s) on no remote" in sc.clone_unlanded(scr / "lagged")[0],
           f"GitHub unreachable: the commit is held, never cleared: {sc.clone_unlanded(scr / 'lagged')}")
     sh("git", "-C", str(BASE / "mirror.git"), "remote", "set-url", "origin", str(gh))
+    fetch_head = BASE / "mirror.git" / "FETCH_HEAD"
+    previous_fetch = f"{mirror_tip}\t\tprevious fetch\n".encode()
+    fetch_head.write_bytes(previous_fetch)
     sr._TRUE_TIP.clear()
     check(sc.clone_unlanded(scr / "lagged")[0] == [],
           f"a commit on GitHub's main past the lagging mirror is landed: {sc.clone_unlanded(scr / 'lagged')}")
@@ -119,6 +122,8 @@ def t_github_main_past_a_lagging_mirror_is_landed(work: Path, scr: Path, plant) 
           f"the clone's own tracking ref at its tip still proves nothing: {sc.clone_unlanded(scr / 'lagnot')}")
     check(sh("git", "-C", str(BASE / "mirror.git"), "rev-parse", "refs/remotes/origin/main") == mirror_tip,
           "asking GitHub moves no ref of the mirror (mirror.py owns its sync)")
+    check(fetch_head.is_file() and fetch_head.read_bytes() == previous_fetch,
+          "asking GitHub leaves the mirror's FETCH_HEAD unchanged")
 
 
 def main() -> int:
