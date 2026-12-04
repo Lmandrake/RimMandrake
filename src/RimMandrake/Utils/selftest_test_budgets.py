@@ -609,19 +609,17 @@ def t_record_counts_catches_not_noise():
     ok(rec2.sources[os.path.join(d, "absent.jsonl")] == "none yet", "a missing log reads as no record, not zero")
 
 
-TESTS = [t_door_fits_its_budget, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
-         t_door_cuts_a_check_at_the_budget, t_a_red_at_the_door_still_refuses, t_budget_waits_for_the_pointer,
-         t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer,
-         t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code, t_runner_sync_is_one_command,
-         t_runner_sync_reports_overlay_write_failure, t_nightly_ends_a_running_mod_test_at_the_deadline,
-         t_nightly_fits_one_hour, t_left_out_goes_to_the_weekly_pass, t_weekly_service_reports_failure,
-         t_record_skips_malformed_tip_line, t_nightly_catch_requires_previous_night_pass, t_record_counts_catches_not_noise]
-
-
 def main():
+    tests = [t_door_fits_its_budget, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
+             t_door_cuts_a_check_at_the_budget, t_a_red_at_the_door_still_refuses, t_budget_waits_for_the_pointer,
+             t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer,
+             t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code, t_runner_sync_is_one_command,
+             t_runner_sync_reports_overlay_write_failure, t_nightly_ends_a_running_mod_test_at_the_deadline,
+             t_nightly_fits_one_hour, t_left_out_goes_to_the_weekly_pass, t_weekly_service_reports_failure,
+             t_record_skips_malformed_tip_line, t_nightly_catch_requires_previous_night_pass, t_record_counts_catches_not_noise]
     names = set(sys.argv[1:])           # optional: run only the named tests (a mutation pass names one)
     try:
-        for t in [t for t in TESTS if not names or t.__name__ in names]:
+        for t in [t for t in tests if not names or t.__name__ in names]:
             before = len(FAILS)
             try:
                 t()
