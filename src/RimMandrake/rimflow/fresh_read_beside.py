@@ -317,9 +317,13 @@ def normalize_verdict(paths, session, result):
     for path, decision in result.items():
         if not isinstance(decision, dict) or decision.get("decision") not in ("PASS", "FIX", "TEST GAP"):
             raise CouldNotLook("reader did not decide " + path)
-        if decision["decision"] != "PASS" and not all(isinstance(decision.get(key), str) and decision[key].strip()
-                                                     for key in ("case", "repair")):
-            raise CouldNotLook("reader did not give a concrete case and repair for " + path)
+        if decision["decision"] != "PASS":
+            for key in ("case", "repair"):
+                text = decision.get(key)
+                if isinstance(text, list) and text and all(isinstance(t, str) and t.strip() for t in text):
+                    decision[key] = text = "; ".join(t.strip() for t in text)   # a fault of form, joined
+                if not (isinstance(text, str) and text.strip()):
+                    raise CouldNotLook("reader did not give a concrete case and repair for " + path)
     return result
 
 

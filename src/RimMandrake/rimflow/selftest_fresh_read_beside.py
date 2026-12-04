@@ -178,6 +178,18 @@ class ReaderTests(unittest.TestCase):
         record.write_text(json.dumps(amended))
         self.assertFalse(self.module.completed(self.store, self.sha, self.paths))
 
+    def test_a_case_and_repair_given_as_lists_are_read_as_one_text(self):
+        """A reader that answers a case or a repair as a list of sentences is a fault of form: the gate joins the
+        list and seals the finding. An empty list or a list with an empty or non-text item stays CouldNotLook."""
+        verdict = self.module.normalize_verdict(["code.py"], "new-reader", {"code.py": {
+            "decision": "FIX", "case": ["input a gives b", "input c gives d"], "repair": ["Use e"]}})
+        self.assertEqual(verdict["code.py"]["case"], "input a gives b; input c gives d")
+        self.assertEqual(verdict["code.py"]["repair"], "Use e")
+        for bad in ([], [""], ["x", 3], None, "  "):
+            with self.assertRaises(self.module.CouldNotLook):
+                self.module.normalize_verdict(["code.py"], "new-reader", {"code.py": {
+                    "decision": "TEST GAP", "case": bad, "repair": "Use e"}})
+
     def test_a_second_fix_ends_the_read(self):
         decisions = {
             "code.py": {"decision": "FIX", "case": "This input gives the wrong result", "repair": "Use the right value"},
@@ -661,6 +673,10 @@ def t_a_repair_keeps_the_callers_branch_and_unpublished_commit():
     return ReaderTests("test_a_repair_keeps_the_callers_branch_and_unpublished_commit")
 
 
+def t_a_case_and_repair_given_as_lists_are_read_as_one_text():
+    return ReaderTests("test_a_case_and_repair_given_as_lists_are_read_as_one_text")
+
+
 def t_a_second_fix_ends_the_read():
     return ReaderTests("test_a_second_fix_ends_the_read")
 
@@ -709,6 +725,7 @@ def main():
         ReaderTests("test_check_stops_and_completed_normalize_dot_slash_and_abs_paths"),
         ReaderTests("test_mod_concept_checks_receive_version_inputs_in_packet"),
         ReaderTests("test_flag_kind_respects_supplied_root"),
+        t_a_case_and_repair_given_as_lists_are_read_as_one_text(),
         ReaderTests("test_stop_guard_deduplicates_session_commits_and_skips_deleted_files"),
     ))
     return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1

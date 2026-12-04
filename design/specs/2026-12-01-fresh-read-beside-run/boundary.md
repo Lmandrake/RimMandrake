@@ -26,6 +26,10 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
 - **the-command-reads-beside-any-provider.** The command waits for its independent reader and files no ticket. The session never starts from the fixing run or a session that has judged work.
 - **flagged-files-are-skipped.** A flag on the current bytes or on older bytes excludes the path from the synchronous read. The command keeps reading eligible paths in a mixed request. A request with no eligible paths succeeds without starting a reader.
 - **only-a-sealed-decision-counts.** The atomic JSON decision holds the commit, paths, packet hash and independent session id. A program checks its SHA-256 seal. An unavailable or incomplete reading is visible and cannot clear the debt.
+- **a-case-and-repair-given-as-lists-are-read-as-one-text.** A FIX or TEST GAP whose `case` or `repair` is a list of
+  non-empty texts is a fault of form: the gate joins the list with `; ` and seals the finding. An empty list, an empty
+  item or an item that is not text stays COULD NOT LOOK. Found 2026-12-03: a Codex reader of 6cbef8d0bf answered both
+  as lists and its four findings were refused.
 - **a-second-fix-ends-the-read.** Once the decision is sealed, the same session gains tools to repair, test first, and publish. The separate completion record binds the original decision and the published repair. A significant repair flags its changed file. A test gap keeps the file clean and shows red on a planted fault. Either completed outcome clears the debt. The completion receipt covers changed paths in the reader's own repair and stops a third read.
 
 - **an-answer-without-the-stamp-takes-the-stamped-published-repair.** When the sha that the reader answers lacks its maker stamp, the repair is the one commit after the read sha on origin/main that carries that stamp. No such commit, or more than one, stays COULD NOT LOOK. Found 2026-12-02: a cut ./publish printed another run's head on its rerun.
