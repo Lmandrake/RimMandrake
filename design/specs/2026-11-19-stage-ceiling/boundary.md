@@ -1,6 +1,6 @@
 # BOUNDARY: the stage ceiling's spend count, Design Version 0.1.0
 
-Code: `src/RimMandrake/rimflow/maturation_dispatch.py`, `arrivals`, `_off_ceiling`, `stage_spent` and `offline_tokens`
+Code: `src/RimMandrake/rimflow/maturation_dispatch.py`, `view_tokens`, `arrivals`, `_off_ceiling`, `stage_spent` and `offline_tokens`
 (what the tick compares with `stage_ceiling_tokens` before a launch), plus `src/RimMandrake/rimflow/report_cards.py`
 (`split_spend_by_cards`, `book_launch_spend`, `sum_card_spend`, `check_card_ceilings`) for runs that cross report cards.
 Item: `RIMMANDRAKE_TRACE_SLACK_STAGE_SIX_SPEND_BEFORE_FIRST_VISIT`; card-level spend booking added by
@@ -20,7 +20,9 @@ card.
 
 - **the-status-page-boxes.** The runs `maturation_now.py` placed in the stage's box, each with its unit, start time
   (`runs_seen`) and its weighted_v2 tokens (else its measured list dollars converted once by
-  `role_launch.list_usd_to_weighted`, else its cap), as `gather` reads them. Figures moved to weighted tokens
+  `role_launch.list_usd_to_weighted`, else its cap; a run that never started is a measured 0), as `gather` reads
+  them. A run that started and ended with no measured tokens or dollars still counts its cap: the count reads its
+  reservation, as for a live run. Figures moved to weighted tokens
   2026-11-26 at 250,000 per list dollar (`RIMMANDRAKE_KEEP_STAGE_CEILING_IN_TOKENS_NOT_LIST_DOLLARS`).
 - **the-stage-record.** The mod's `version/stage_record.json`: its `moves` (from, to, at) and its `since`.
 
@@ -46,6 +48,15 @@ card.
   `cost_usd`: a Fable 5.2 run the CLI priced at Opus rates (costBasis "unknown") counts its whole weight. A run with no
   tokens counts its list dollars at the one rate in `role_launch`, and a legacy `read_usd`/`release_usd` release lifts
   the ceiling through the same rate. Its test runs `selftest_stage_ceiling_tokens.py`.
+- **a-run-that-never-started-spends-nothing.** A run whose record says it never started (status `refused`: control
+  refused it; `launch_failed`: systemd-run started no unit) counts 0, never its launch cap, in the stage's box and in
+  `run_tokens`. On 2026-12-04 at 22:35Z the refused Ignition visit 2 driver's 963.85 cap read Ignition's in-game stage
+  as spent at 250,000,045 of 250,000,000, when its three runs had spent 9,037,545, and ArchSmall sat free with 17
+  checks owed (`RIMMANDRAKE_FIX_STAGE_CEILING_READS_SPENT_AT_NINE_MILLION_REAL`). Its test runs
+  `selftest_stage_ceiling_never_started.py`, on Ignition's four real run records of that hour.
+- **a-stage-past-the-ceiling-still-stops.** A stage whose counted runs spent past the ceiling, or whose live run with
+  no tokens yet holds its cap past it, still stops the next run and names its release. Its test runs
+  `selftest_stage_ceiling_never_started.py`.
 
 ## LIMITS
 

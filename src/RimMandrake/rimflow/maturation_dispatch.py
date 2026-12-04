@@ -328,7 +328,12 @@ def view_tokens(r):
     `tokens` when they are weighted_v2; else its measured list cost_usd through the one legacy rate
     (role_launch.list_usd_to_weighted: a record from before tokens were weighed); else its launch cap (budget_usd,
     list dollars) the same way; else 0. Never a cost_usd beside v2 tokens: the CLI priced Fable 5.2 at Opus rates
-    (costBasis "unknown"), half its weight (RIMMANDRAKE_KEEP_STAGE_CEILING_IN_TOKENS_NOT_LIST_DOLLARS)."""
+    (costBasis "unknown"), half its weight (RIMMANDRAKE_KEEP_STAGE_CEILING_IN_TOKENS_NOT_LIST_DOLLARS). A run that never
+    started (ran(r) False: control refused it, or systemd-run started no unit) spent a measured 0, never its cap: the
+    refused Ignition visit 2 driver's 963.85 cap read the stage as spent at 250.0M of 250.0M on 2026-12-04
+    (RIMMANDRAKE_FIX_STAGE_CEILING_READS_SPENT_AT_NINE_MILLION_REAL)."""
+    if not ran(r):
+        return 0
     tok = r.get("tokens")
     if r.get("token_unit") == RL.TOKEN_UNIT and isinstance(tok, int) and not isinstance(tok, bool) and tok >= 0:
         return tok

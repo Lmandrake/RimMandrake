@@ -109,6 +109,26 @@ def t_counts_weighted_tokens_not_list_dollars():
           "selftest_stage_ceiling_tokens.py passes (rc %s, %s)" % (r.returncode, " / ".join(tail) or r.stderr[-300:]))
 
 
+def _never_started(promise):
+    # Ignition's real in-game run records of 2026-12-04 22:35Z through run_view, gather, stage_spent and ceiling_gate:
+    # its own file, as above (RIMMANDRAKE_FIX_STAGE_CEILING_READS_SPENT_AT_NINE_MILLION_REAL)
+    import subprocess
+    t = "t_" + promise.replace("-", "_")
+    r = subprocess.run([sys.executable, os.path.join(HERE, "selftest_stage_ceiling_never_started.py"), "--only", t],
+                       capture_output=True, text=True, timeout=300)
+    tail = (r.stdout or "").strip().splitlines()[-2:]
+    check(r.returncode == 0 and "ALL PASS" in (r.stdout or ""), "%s: selftest_stage_ceiling_never_started.py %s passes "
+          "(rc %s, %s)" % (promise, t, r.returncode, " / ".join(tail) or r.stderr[-300:]))
+
+
+def t_a_run_that_never_started_spends_nothing():
+    _never_started("a-run-that-never-started-spends-nothing")
+
+
+def t_a_stage_past_the_ceiling_still_stops():
+    _never_started("a-stage-past-the-ceiling-still-stops")
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     only = set(argv[argv.index("--only") + 1:]) if "--only" in argv else None
@@ -116,7 +136,8 @@ def main(argv=None):
           % len(MD.RV.active()))
     for t in (t_counts_only_since_arrival, t_a_move_within_the_stage_is_not_an_arrival,
               t_unknown_arrival_counts_every_run, t_void_runs_spend_nothing, t_this_steps_launches_count,
-              t_counts_weighted_tokens_not_list_dollars):
+              t_counts_weighted_tokens_not_list_dollars, t_a_run_that_never_started_spends_nothing,
+              t_a_stage_past_the_ceiling_still_stops):
         if only is not None and t.__name__ not in only:
             continue
         print("== %s" % t.__name__)
