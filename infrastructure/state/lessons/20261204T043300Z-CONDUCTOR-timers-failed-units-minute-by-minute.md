@@ -1,0 +1,2 @@
+timers.failed_units: a minute-by-minute oneshot (rm-control-snapshot) rings on its third missed run in 24 h (BLIP_DAY_FAILS=3) even when every miss is repaired by the next minute; read the unit's own success spacing before treating the ring as an outage, and read awaiting_retry/units in series/timers.jsonl to name the unit (systemctl --failed is already empty by then).
+home: skills/rimflow-operations
