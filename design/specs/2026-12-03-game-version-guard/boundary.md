@@ -97,6 +97,10 @@ testing only."* So the reading rings one fixed alarm item and starts nothing els
   1.6 backup copy under `D:\ClaudeWork\backups`), whose `Version.txt` starts with the expected `major.minor` and which
   holds `Assembly-CSharp.dll`. When the chosen folder's install does not read the expected version, the build stops
   with one error that names both versions and the setting.
+- **a-build-without-a-c-workshop-finds-the-workshop-mods-of-the-expected-version.** On a machine with no Steam C:
+  Workshop folder (SteveDesktop), `src/Directory.Build.props` sets `WorkshopRoot` to the `Mods` folder of the 1.6
+  game's own copy (`$(_RwInstB)\Mods`), which holds the Workshop mods by id. A machine that holds the C: Workshop
+  folder, a csproj that sets `WorkshopRoot` before the props, and a `/p:WorkshopRoot=` keep their own folder.
 
 ## LIMITS
 

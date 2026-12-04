@@ -38,6 +38,16 @@
     <_RwInstB>D:\ClaudeWork\rimmandrake\instances\b\game</_RwInstB>
     <_RwInstK>D:\ClaudeWork\backups\rimworld-1.6.4871-rev590-archsmall-2026-12-03\RimWorld</_RwInstK>
   </PropertyGroup>
+  <!--
+    WORKSHOP_ROOT_WITHOUT_C_STEAM: a csproj that names a Workshop mod's DLL reads $(WorkshopRoot) and defaults it to
+    Steam's C: Workshop folder. SteveDesktop has no C: Steam library (since 2026-11-11), and its D: Workshop folder does
+    not hold every mod our builds name, so WreckedMachines failed CS0246 on PipeSystem there (probe 0 of the 1.7 move,
+    2026-12-03). With no C: Workshop folder, WorkshopRoot is the Mods folder of the 1.6 game's own copy, which holds
+    the Workshop mods by id. A WorkshopRoot set by a csproj before this file, or by /p:, still wins.
+  -->
+  <PropertyGroup Condition="'$(WorkshopRoot)' == '' and !Exists('C:\Program Files (x86)\Steam\steamapps\workshop\content\294100') and Exists('$(_RwInstB)\Mods')">
+    <WorkshopRoot>$(_RwInstB)\Mods</WorkshopRoot>
+  </PropertyGroup>
   <PropertyGroup>
     <_RwVerC Condition="Exists('$(_RwInstC)\Version.txt')">$([System.IO.File]::ReadAllText('$(_RwInstC)\Version.txt').Trim())</_RwVerC>
     <_RwVerD Condition="Exists('$(_RwInstD)\Version.txt')">$([System.IO.File]::ReadAllText('$(_RwInstD)\Version.txt').Trim())</_RwVerD>

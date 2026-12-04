@@ -239,6 +239,23 @@ def t_the_build_reads_managed_assemblies_of_the_expected_version(tmp):
           "a target before compile stops a build against another version")
 
 
+def t_a_build_without_a_c_workshop_finds_the_workshop_mods_of_the_expected_version(tmp):
+    """SteveDesktop has no C: Steam library since 2026-11-11, so a csproj's C: WorkshopRoot default named no folder and
+    WreckedMachines failed CS0246 on PipeSystem (probe 0 of the 1.7 move, 2026-12-03). The props fill WorkshopRoot from
+    the 1.6 game's own Mods folder only when the C: Workshop folder is absent."""
+    text = open(os.path.join(F.REPO, "src", "Directory.Build.props"), encoding="utf-8").read()
+    groups = re.findall(r"<PropertyGroup Condition=\"([^\"]*)\">\s*<WorkshopRoot>([^<]*)</WorkshopRoot>", text)
+    check(len(groups) == 1, "the props fill WorkshopRoot in one place (%d)" % len(groups))
+    if groups:
+        cond, val = groups[0]
+        check("'$(WorkshopRoot)' == ''" in cond, "a WorkshopRoot that a csproj or /p: set wins: %s" % cond)
+        check("!Exists('C:\\Program Files (x86)\\Steam\\steamapps\\workshop\\content\\294100')" in cond,
+              "a machine that holds the C: Workshop folder keeps it: %s" % cond)
+        check(val.strip() == r"$(_RwInstB)\Mods" and "Exists('$(_RwInstB)\\Mods')" in cond,
+              "the fill is the Mods folder of the 1.6 game's own copy: %s" % val)
+        check(text.index("<WorkshopRoot>") > text.index("<_RwInstB>"), "the fill comes after _RwInstB is set")
+
+
 def t_a_reader_of_game_data_gets_the_expected_version(tmp):
     """game_paths.GAME_DATA, read the way its readers read it (from game_paths import GAME_DATA), in a fresh process."""
     import subprocess
@@ -405,7 +422,8 @@ def main():
                    t_no_copy_is_made_from_an_install_of_another_version,
                    t_a_kept_copy_takes_no_file_from_a_source_of_another_version,
                    t_the_reading_counts_each_game_off_the_expected_version, t_the_standing_reading_rings_one_fixed_alarm,
-                   t_the_build_reads_managed_assemblies_of_the_expected_version):
+                   t_the_build_reads_managed_assemblies_of_the_expected_version,
+                   t_a_build_without_a_c_workshop_finds_the_workshop_mods_of_the_expected_version):
             print("-- " + fn.__name__)
             try:
                 fn(tmp)
