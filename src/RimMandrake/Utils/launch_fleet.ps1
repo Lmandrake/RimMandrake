@@ -14,11 +14,10 @@ Redesign #4, 2026-08-27: the four-seat fleet (DECIDE/CHECK/BUILD/REP quadrants) 
 retired, the status board stays removed, and the queue publisher loop is gone too —
 rimflow renders the queue views on every write, so nothing needs a background loop.
 
-Third window added 2026-09-03: HESTIA joined the fleet. Its placement is not a
-formula split like BENCH/FOUNDRY below — it is hardcoded to the exact rect the
-owner had it at by hand (top-left, not a clean quadrant: there's an 8px gap above
-BENCH/FOUNDRY and empty screen to its right for other apps). If the owner resizes
-it again and wants that new size kept, re-measure and update $place by hand —
+Third window added 2026-09-03: HESTIA joined the fleet. Its rect is the one the
+owner set by hand (top-left, not a clean quadrant: there's an 8px gap above
+BENCH and empty screen to its right for other apps). If the owner resizes it
+again and wants that new size kept, re-measure and update $place by hand —
 there is no "capture current layout" mode in this script.
 
 WHY THE WINDOWS ARE MOVED RATHER THAN SIZED AT LAUNCH
@@ -202,7 +201,7 @@ $work = New-Object Fleet+RECT
 $X = $work.L; $Y = $work.T
 $W = $work.R - $work.L; $H = $work.B - $work.T
 
-# All four rects below are literal — the exact DWM extended-frame-bounds
+# Every rect below is literal — the exact DWM extended-frame-bounds
 # measured on 2026-09-05 on the 3840x2160 @200% display, per the owner's
 # instruction to open at their CURRENT sizes rather than a recomputed split.
 # None of them scale with the work area. If the owner reshapes any of these
