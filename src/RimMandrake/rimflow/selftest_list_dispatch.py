@@ -3136,6 +3136,33 @@ def t_an_advancing_mod_path_ticket_starts_at_the_load_line():
                      systems={"PATH": "pipeline:x"}, bundles_live={"pipeline:x": "WB-live"})
     chk(lambda: rows["PATH"]["decision"] == "bundle_live",
         "a path ticket of a real home with a live bundle still waits for it: one live bundle per home")
+    # gather marks the ticket: a real parent whose paths lie in an advancing mod's folder puts its child on the path
+    import contextlib
+    import control
+    import list_effect as LE
+    import model as LM
+    ld, _ids, _cfg, pats = _lag_world()
+    par, kid, other = "LD_BUILD_IGNITION_PARENT_ITEM", "LD_PIPELINE_FIX_CAUSED_BY_BUILD", "LD_PLAIN_LIST_TICKET_NO_TIE"
+    evs = [{"seat": "BENCH", "ts": "2026-12-03T00:00:00Z", "tsn": 1, "event": "file", "id": par, "kind": "task",
+            "for": "BENCH", "title": "build src/RimMandrake/Ignition/Source/x.cs"},
+           {"seat": "BENCH", "ts": "2026-12-03T00:00:00Z", "tsn": 2, "event": "file", "id": kid, "kind": "task",
+            "for": "BENCH", "title": "a lane fix", "effect": "cmd:false", "caused_by": par},
+           {"seat": "BENCH", "ts": "2026-12-03T00:00:00Z", "tsn": 3, "event": "file", "id": other, "kind": "task",
+            "for": "BENCH", "title": "a list fix", "effect": "cmd:false"}]
+    for adv, want in ((["Ignition"], True), ([], False)):
+        with tempfile.TemporaryDirectory(prefix="ld_path_") as d, patch.dict(os.environ, RM_DISPATCHER_STATE=d), \
+                contextlib.ExitStack() as es:
+            for p in pats[1:]:
+                es.enter_context(p)
+            es.enter_context(patch.object(LE, "_world", lambda observe=None: LM.replay(evs, observe=observe)))
+            es.enter_context(patch.object(control, "known_mods",
+                                          lambda advancing_only=False, adv=adv: list(adv) if advancing_only else ["Ignition"]))
+            g = ld.gather({}, NOW, load_lag_s=90)["items"]
+        chk(lambda g=g, want=want: bool("Ignition" in str(g[kid].get("mod_path")) and g[kid].get("urgent")) == want
+            and not g[other].get("mod_path"),
+            "gather: a ticket caused by Ignition's work reads on its path %s when Ignition %s (got %r, %r)" % (
+                "and urgent" if want else "not", "advances" if want else "does not advance",
+                g[kid].get("mod_path"), g[other].get("mod_path")))
 
 
 def main():
