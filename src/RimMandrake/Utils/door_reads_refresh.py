@@ -20,10 +20,11 @@ pass covered (oldest_uncovered_s, oldest_uncovered); with no finished pass yet, 
 as every door check does. A test red in its batch and red again alone raises the publish incident
 (publish.tree_red_alarm, `publish:tree_red:<test>`) with the commit range of origin/main since the last finished
 refresh, and keeps no record. Reading: <RM_ROOT>/door-reads-refresh/reading.json.
-Exit: 0 finished (or another refresh holds the lock), 1 a red raised the alarm, 3 could not look (the fetch, the
-checkout or the test list failed), 4 stopped at the load line.
+Exit: 0 finished, with or without a red (the red has its own incident), or another refresh holds the lock; 1 a red
+whose incident could not be recorded; 3 could not look (the fetch, the checkout or the test list failed), 4 stopped at
+the load line.
 Page: design/specs/2026-12-01-publish-door-delta/boundary.md (refresh_keeps_records_fresh,
-refresh_red_raises_the_door_alarm).
+refresh_red_raises_the_door_alarm, refresh_red_is_not_a_failed_unit).
 """
 import argparse
 from contextlib import ExitStack
@@ -134,7 +135,7 @@ def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=pri
     t0 = time.monotonic()
     reading = {"at": _now(), "sha": None, "prev_sha": None, "tests": 0, "fresh_before": 0, "stale_before": 0,
                "none_before": 0, "blind": 0, "ran": [], "made_fresh": 0, "red": [], "flaky": [], "stopped": None,
-               "unmeasured": [], "could_not_look": None, "bounded": bounded_run, "newest": None, "last_pass": None,
+               "unmeasured": [], "unrecorded": [], "could_not_look": None, "bounded": bounded_run, "newest": None, "last_pass": None,
                "oldest_uncovered_s": None, "oldest_uncovered": None}
     lock = os.open(os.path.join(state_dir, "refresh.lock"), os.O_CREAT | os.O_RDWR, 0o644)
     try:
@@ -299,7 +300,8 @@ def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bou
                 output = again[test].replace(tree.rstrip("/") + "/", "")
                 reds[test] = output
                 fails = P.red_reading(output) or ["no FAIL line"]
-                alarm(top, test, "red in the read-record refresh on %s: %s" % (span, " | ".join(fails)))
+                if alarm(top, test, "red in the read-record refresh on %s: %s" % (span, " | ".join(fails))) is False:
+                    reading["unrecorded"].append(test)
             done.update(c["test"] for c in part)
             state["done"] = sorted(done)
             _write_json(state_path, state)
@@ -326,7 +328,7 @@ def main(argv=None):
     except (P.Refuse, OSError) as e:
         print("door_reads_refresh: COULD NOT LOOK: %s" % e)
         return 3
-    if reading["red"]:
+    if reading["unrecorded"]:
         return 1
     if reading["could_not_look"]:
         return 3

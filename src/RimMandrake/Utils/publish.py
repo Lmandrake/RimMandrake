@@ -2382,7 +2382,8 @@ def holds_the_door(top):
 
 
 def tree_red_alarm(top, test, reason):
-    """Use the existing publish incident route for a confirmed red on the real tree."""
+    """Use the existing publish incident route for a confirmed red on the real tree.
+    -> False when the incident could not be recorded; None otherwise."""
     # kept_root alone passes a fixture repo that sets PUBLISH_RM_ROOT or PUBLISH_KEPT_ROOT (incidents 2026-12-02, 12-03)
     if kept_root(top) is None or os.environ.get("RM_UNDER_SELFTEST") or not holds_the_door(top):
         return
@@ -2392,6 +2393,7 @@ def tree_red_alarm(top, test, reason):
         incident.signal({"incident": {"enabled": True}}, "publish:tree_red:" + test, reason, time.time())
     except (OSError, RuntimeError, ValueError) as exc:
         print(f"WARNING: could not record the publish incident for {test}: {exc}")
+        return False
 
 
 def changed_red_input(top, c, output, changed):

@@ -348,6 +348,34 @@ def t_refresh_red_raises_the_alarm_with_its_range():
         assert states["t_a.py"] == "stale", states
 
 
+def t_refresh_red_is_not_a_failed_unit():
+    """A finished pass that found a red did its work: the red has its own incident, so main() exits 0 and the unit does
+    not read as a dead timer. A red whose incident could not be recorded has no other voice: it exits 1."""
+    import door_reads_refresh as RR
+
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, seed, work = refresh_origin(tmp)
+        run_refresh(tmp, work)
+        push_change(seed, "lib_a.py", "raise SystemExit('FAIL lib_a.py broken')\n", "plant a red")
+        for recorded, want in ((True, 0), (False, 1)):
+            alarms = []
+
+            def alarm(top, test, reason):
+                alarms.append(test)
+                return recorded
+
+            state = os.path.join(tmp, RR.STATE)
+            if os.path.isfile(os.path.join(state, "state.json")):
+                doc, _why = RR._read_json(os.path.join(state, "state.json"))
+                doc.pop("done", None)
+                doc.pop("tip", None)
+                RR._write_json(os.path.join(state, "state.json"), doc)
+            with refresh_env(tmp), patch.object(P, "RM_ROOT", tmp), patch.object(P, "tree_red_alarm", alarm), \
+                    patch.object(P, "install_term_handlers", lambda: None):
+                code = RR.main(["run", "--top", work])
+            assert alarms == ["t_a.py"] and code == want, (recorded, alarms, code)
+
+
 def t_refresh_runs_only_under_the_load_line():
     with tempfile.TemporaryDirectory() as tmp:
         _bare, _seed, work = refresh_origin(tmp)
@@ -555,7 +583,7 @@ TESTS = (t_small_publish_passes_held_slots, t_many_tests_take_the_wide_slot, t_o
          t_extra_independent_trees_are_removed, t_door_keeps_a_timing_record,
          t_a_refused_publish_is_recorded, t_record_failure_never_stops_a_publish, t_no_record_from_a_fixture_by_default, t_record_warning_failure_never_escapes,
          t_refresh_makes_stale_records_fresh, t_refresh_red_raises_the_alarm_with_its_range,
-         t_refresh_runs_only_under_the_load_line, t_refresh_rechecks_load_between_batches,
+         t_refresh_red_is_not_a_failed_unit, t_refresh_runs_only_under_the_load_line, t_refresh_rechecks_load_between_batches,
          t_refresh_records_checkout_failure, t_refresh_takes_no_tree_check_slot, t_refresh_retries_a_lost_fetch_race,
          t_footer_lands_pipeline_code_once)
 

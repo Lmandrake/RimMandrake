@@ -69,6 +69,9 @@ selection replay measures which checks run and takes no reading of their wall ti
   publish incident (`publish:tree_red:<test>`, the alarm of a red whole-tree check on origin), with the test and the
   commit range of origin/main since the last refresh, and keeps no record. A planted red in a repo that holds the door,
   under the machine's `RM_ROOT`, writes the incident through the real route (`tree_red_alarm`, `incident.signal`).
+- **refresh_red_is_not_a_failed_unit.** A refresh that found a red and recorded its incident exits 0, so the unit does
+  not read as a dead timer (`timers.failed_units`). It exits 1 only for a red whose incident could not be recorded.
+  Evidence: on 2026-12-03 each finished pass with one red left the unit failed and rang the timer alarm again.
 - **refresh_resumes_each_tip_once.** A completed attempt is checkpointed at its exact origin tip. A later run
   resumes an interrupted tip without repeating the completed attempts. The next tip rechecks outstanding reds.
 - **publish_refuses_a_known_red_on_its_cause.** The door selects a refresh red when the delta touches a path

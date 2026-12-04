@@ -4,6 +4,7 @@
 One section per promise of the page, named as the promise. Fake installs and fake games (fake_two_games.py); no game,
 no Steam. The MSBuild probe evaluates the real props with fake installs when dotnet is available.
 """
+import glob
 import json
 import os
 import re
@@ -229,6 +230,27 @@ def t_the_standing_reading_rings_one_fixed_alarm(tmp):
         os.environ.pop("RM_OPS_GAMEVER", None)
 
 
+WINDOWS_DOTNETS = ("/mnt/c/Users/*/.dotnet/dotnet.exe", "/mnt/c/Program Files/dotnet/dotnet.exe")
+
+
+def msbuild_dotnet(candidates=None):
+    """-> the first dotnet that lists an SDK, or None. PATH first, then the per-user SDK (a systemd unit's PATH holds
+    neither), then the Windows ones."""
+    if candidates is None:
+        windows = [p for g in WINDOWS_DOTNETS for p in sorted(glob.glob(g))] if shutil.which("wslpath") else []
+        candidates = [shutil.which("dotnet"), os.path.expanduser("~/.dotnet/dotnet"), *windows]
+    for c in candidates:
+        if not c or not os.path.isfile(c):
+            continue
+        try:
+            r = subprocess.run([c, "--list-sdks"], capture_output=True, text=True, timeout=60)
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        if r.returncode == 0 and r.stdout.strip():
+            return c
+    return None
+
+
 def t_the_build_reads_managed_assemblies_of_the_expected_version(tmp):
     text = open(os.path.join(F.REPO, "src", "Directory.Build.props"), encoding="utf-8").read()
     groups = re.findall(r"<PropertyGroup Condition=\"([^\"]*)\">\s*<RimWorldManaged>", text)
@@ -239,14 +261,11 @@ def t_the_build_reads_managed_assemblies_of_the_expected_version(tmp):
           "a target before compile stops a build against another version")
 
 
-    dotnet = shutil.which("dotnet")
-    windows_dotnet = "/mnt/c/Program Files/dotnet/dotnet.exe"
-    use_wslpath = not dotnet and shutil.which("wslpath") and os.path.isfile(windows_dotnet)
-    if use_wslpath:
-        dotnet = windows_dotnet
+    dotnet = msbuild_dotnet()
     if not dotnet:
-        print("skip real MSBuild probe: dotnet unavailable")
+        print("COULD NOT LOOK real MSBuild probe: no dotnet with an SDK")
         return
+    use_wslpath = dotnet.endswith(".exe")
 
     def build_path(path):
         if use_wslpath:
@@ -273,6 +292,8 @@ def t_the_build_reads_managed_assemblies_of_the_expected_version(tmp):
             [dotnet, "msbuild", build_path(project), "-nologo", "-t:Probe",
              *("-p:_RwInst%s=%s" % (key, build_path(path)) for key, path in installs.items()), *properties],
             capture_output=True, text=True, timeout=60,
+            # the per-user Linux SDK stops at once where no libicu is installed; the probe formats no culture
+            env={**os.environ, "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"},
         )
 
     def selects(key, label):
@@ -465,6 +486,18 @@ def t_a_workshop_mod_that_lost_the_version_rings(tmp):
         os.environ.pop("RM_OPS_GAMEVER", None)
 
 
+def t_the_msbuild_probe_takes_a_dotnet_with_an_sdk(tmp):
+    """A runtime-only dotnet answers `msbuild` with "No .NET SDKs were found": that is no reading of the props (the tip
+    verifier's unit PATH, 2026-12-03). The probe takes the first dotnet that lists an SDK, else it could not look."""
+    runtime, sdk, broken = (os.path.join(tmp, "dn", n) for n in ("runtime", "sdk", "broken"))
+    for path, body in ((runtime, "exit 0"), (sdk, "echo '10.0.404 [/x/sdk]'"), (broken, "echo no; exit 1")):
+        _write(path, "#!/bin/sh\n%s\n" % body)
+        os.chmod(path, 0o755)
+    absent = os.path.join(tmp, "dn", "absent")
+    check(msbuild_dotnet([None, absent, runtime, broken, sdk]) == sdk, "a dotnet with no SDK is passed over")
+    check(msbuild_dotnet([None, absent, runtime, broken]) is None, "no dotnet with an SDK is could-not-look, never a red")
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="gv_guard_")
     os.environ.update(RM_GAME_VERSIONS_FILE=os.path.join(tmp, "game_versions.json"),
@@ -477,7 +510,8 @@ def main():
                    t_a_kept_copy_takes_no_file_from_a_source_of_another_version,
                    t_the_reading_counts_each_game_off_the_expected_version, t_the_standing_reading_rings_one_fixed_alarm,
                    t_the_build_reads_managed_assemblies_of_the_expected_version,
-                   t_a_build_without_a_c_workshop_finds_the_workshop_mods_of_the_expected_version):
+                   t_a_build_without_a_c_workshop_finds_the_workshop_mods_of_the_expected_version,
+                   t_the_msbuild_probe_takes_a_dotnet_with_an_sdk):
             print("-- " + fn.__name__)
             try:
                 fn(tmp)

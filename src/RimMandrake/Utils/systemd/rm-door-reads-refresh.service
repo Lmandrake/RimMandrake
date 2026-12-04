@@ -6,7 +6,7 @@
 # next, and its reading names the age of the oldest landing that no finished pass covered.
 # Item RIMMANDRAKE_OPEN_GATE_CAPACITY_AND_TIP_VERIFIER_TONIGHT: it runs in rm-verifier.slice (CPUQuota, MemoryMax) in
 # place of the load-line stop (RM_REFRESH_BOUNDED=1), and its tests take no check slot of the publishes
-# (RM_PUBLISH_CHECK_SLOT_HELD): the slice bounds them. Exit 1: a red raised the publish incident.
+# (RM_PUBLISH_CHECK_SLOT_HELD): the slice bounds them. Exit 1: a red whose publish incident could not be recorded.
 # Both machines run this text. /home/mandrake/rm/dispatch is the clone it runs from and fast-forwards (on SteveDesktop a
 # slim clone made for it, 2026-12-03). SteveDesktop's own settings (its kept trees on the 1 TB disk,
 # RM_TREECHECK_KEPT_ROOT) come from testcentre_env.sh in its runner clone; Archmagi has no such file.
