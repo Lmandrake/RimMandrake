@@ -1,13 +1,13 @@
 {
  "_view": {
-  "body_sha256": "447f0321ce558eba36fc938e9d5702367716ddb0c9ba8b270b3c87f9da12f5c7",
+  "body_sha256": "2673adac90692d4536f2cbaf282fb0f603fcaac8bcc7ebf831a54ff567d67729",
   "reducer": 1,
   "shards": {
    "BACKFILL": 52164,
    "DISPATCH": 5580,
    "HOLDER.run-1796262080": 2188,
    "HOLDER.run-1796403488": 3713,
-   "HOLDER.run-1796416660": 1711
+   "HOLDER.run-1796416660": 2705
   }
  },
  "state": {
@@ -214,10 +214,10 @@
   "causes": {},
   "checkpoint": {
    "by": "HOLDER.run-1796416660",
-   "done": "steward of visit 1: fresh reads of 5a451250 (sound), d762a805 (sound), 0187fe65 (fixed at b7f57b81: ash keeps Moving Dunes sand eligibility per plan.md; sc_ash OutsideHome); reviews 9c7a32cc; advanced to in_game (next visit)",
-   "next": "a new fresh reader validates b7f57b81; the next visit deploys b7f57b81 to its game and runs all 10 scenarios (build_match reads 17 to run)",
-   "ruled_out": "0187fe65 MOD class of pass-1 sc_ash rows: the cause was the staged home area (SITE)",
-   "ts": "2026-12-04T20:54:52Z"
+   "done": "visit-1 steward: fix reads 5a451250 sound, d762a805 sound, 0187fe65 fixed at b7f57b81 (reviews 9c7a32cc); advanced to in_game; pipeline: earlier-visit reader fixes stay owed (fb5a784a, fresh-read test gap closed 5860adaa)",
+   "next": "visit 2 deploys b7f57b81 and runs all 10 scenarios; a fresh validator that made neither fix reads b7f57b81",
+   "ruled_out": "pass-1 sc_ash MOD class: the staged home area was the cause (SITE)",
+   "ts": "2026-12-04T21:09:27Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -309,7 +309,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 110,
+  "events": 112,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -650,7 +650,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-04T20:57:49Z",
+   "last": "2026-12-04T21:09:27Z",
    "lease": "run-1796416660",
    "released": false,
    "token": 4

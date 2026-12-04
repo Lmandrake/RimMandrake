@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":5580,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":1711} body_sha256=f15be1b6637e37b6b9998ffc7ce39866feecb426dd1910fcbb9995ff40c3164d -->
-# Ignition — mod ledger history (110 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":5580,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705} body_sha256=d9d9e66c30a93468b6a2c74f27f309556ed3c575bada22fa10cf062764aa69d4 -->
+# Ignition — mod ledger history (112 events, merged across shards)
 
 - 2026-12-02T20:23:40Z BACKFILL#1 version.open version v0.1.0: Design Version 0.1.0, locked on 2026-12-01 by pipeline; UNMEASURED of 18 bars met at the lock
 - 2026-12-02T20:23:40Z BACKFILL#2 spend spend v0.1.0: 
@@ -111,3 +111,5 @@
 - 2026-12-04T20:54:37Z DISPATCH#17 stage.accepted stage v0.1.0: 
 - 2026-12-04T20:54:52Z HOLDER.run-1796416660#2 session.checkpoint session v0.1.0: 
 - 2026-12-04T20:57:49Z HOLDER.run-1796416660#3 trap.noted trap:ash-burial-keeps-sand-eligibility v0.1.0: Ash keeps Moving Dunes' sand eligibility (plan.md §Scope): nothing in the home area, storage, forbidden or reserved is buried. An ash scene stages its stacks out of the home area (OutsideHome fixture); 'nothing buried' on a staged home area is SITE, never MOD (0187fe65 vs b7f57b81).
+- 2026-12-04T21:04:25Z HOLDER.run-1796416660#4 lease.renew lease v0.1.0: 
+- 2026-12-04T21:09:27Z HOLDER.run-1796416660#5 session.checkpoint session v0.1.0: 

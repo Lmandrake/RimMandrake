@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":5580,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":1711} body_sha256=935e250d428a15daaf167b7bee476b2ccd01bd13a92b279d9b30e8261d1c805d -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":5580,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705} body_sha256=1e4ef93de4b70d8fb8e494a160c76c18765e9781438b6bc7347e3d2575978fc4 -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 110 events in 5 shards · reducer 1
-holder lease run-1796416660, token 4, last active 2026-12-04T20:57:49Z
+version 0.1.0 · stage in_game · 112 events in 5 shards · reducer 1
+holder lease run-1796416660, token 4, last active 2026-12-04T21:09:27Z
 holder session 4e7ab0a1-51ed-439f-b6c0-2643cbd54ae0, context 443144 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1796416660, 2026-12-04T20:54:52Z)
-- done: steward of visit 1: fresh reads of 5a451250 (sound), d762a805 (sound), 0187fe65 (fixed at b7f57b81: ash keeps Moving Dunes sand eligibility per plan.md; sc_ash OutsideHome); reviews 9c7a32cc; advanced to in_game (next visit)
-- next: a new fresh reader validates b7f57b81; the next visit deploys b7f57b81 to its game and runs all 10 scenarios (build_match reads 17 to run)
-- ruled out: 0187fe65 MOD class of pass-1 sc_ash rows: the cause was the staged home area (SITE)
+## Last checkpoint (HOLDER.run-1796416660, 2026-12-04T21:09:27Z)
+- done: visit-1 steward: fix reads 5a451250 sound, d762a805 sound, 0187fe65 fixed at b7f57b81 (reviews 9c7a32cc); advanced to in_game; pipeline: earlier-visit reader fixes stay owed (fb5a784a, fresh-read test gap closed 5860adaa)
+- next: visit 2 deploys b7f57b81 and runs all 10 scenarios; a fresh validator that made neither fix reads b7f57b81
+- ruled out: pass-1 sc_ash MOD class: the staged home area was the cause (SITE)
 
 ## Open findings (11)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -98,6 +98,6 @@ spend recorded: USD 0.00, 0 tokens
 - finding:RIMMANDRAKE_WRITE_IGNITION_SCOPE_MENU_FLOOR_THEN_EVERY_IDEA verified 4592166d8055bedde64369b965f03876b5a47489
 
 ## Left out
-- the full history: 110 events (views/history.md; never read whole)
+- the full history: 112 events (views/history.md; never read whole)
 
-cursor: t=2026-12-04T20:57:49Z.1796417869888750735 (modledger.py since --mod Ignition t=2026-12-04T20:57:49Z.1796417869888750735 prints what changed after this packet)
+cursor: t=2026-12-04T21:09:27Z.1796418567118814920 (modledger.py since --mod Ignition t=2026-12-04T21:09:27Z.1796418567118814920 prints what changed after this packet)
