@@ -45,7 +45,9 @@ planted index files, cut lists and source trees, and on the committed index and 
 - **the-cut-list.** `infrastructure/state/cherrypicker/CherryPicker.SHIP.xml`, through `cherrypicker.load("ship")`.
 - **the-full-list.** `infrastructure/state/modlists/ModsConfig.FULL.LATEST.xml`.
 - **our-source.** The `Defs` and `Patches` XML of each mod under `src/<tier>/<Mod>/`. Our defs change every day, so the
-  accessor reads them at the call, not from the index.
+  accessor reads them at the call, not from the index. A caller whose asks are one operation passes `reuse_source` and
+  reads them once: the scene library in one scene process (one read walks every mod folder, about 25 s from Windows
+  python.exe over the WSL share).
 
 ## DOES NOT SURVIVE (not handled)
 
@@ -66,6 +68,9 @@ planted index files, cut lists and source trees, and on the committed index and 
 - **the-answer-is-typed.** A `ResearchProjectDef` and a `ThingDef` of one name read apart: one CUT and one IN_GAME.
 - **a-def-of-a-retired-mod-is-not-in-the-game.** A def that only a mod off the full list defines reads RETIRED.
 - **a-def-that-no-mod-defines-is-absent.** It reads ABSENT, never IN_GAME.
+- **one-scene-process-reads-our-source-once.** The scene library's asks in one process read our source once; two plain
+  public calls still read it twice. A re-read per ask held Ignition's dn_calm_air in its first staging for 64 min with
+  the game paused (live pass 3, 2026-12-03).
 - **a-def-of-our-source-is-in-the-game.** A def in our source and in no capture reads IN_GAME.
 - **an-unreadable-index-is-unmeasured.** A missing or unreadable index, or cut list, reads UNMEASURED with the cause,
   never ABSENT or IN_GAME.

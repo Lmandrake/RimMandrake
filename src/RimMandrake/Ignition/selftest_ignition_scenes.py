@@ -558,6 +558,41 @@ class DenseTests(unittest.TestCase):
             dense.Clock.__init__ = orig
 
 
+    def test_p5_a_member_that_neither_asks_nor_ends_stops_the_clock_with_its_name(self):
+        """Live pass 3 (2026-12-03): dn_calm_air's first member stayed inside its staging for 64 min, the game paused, and
+        the clock waited with no end and no line. A member that neither asks for ticks nor ends within the clock's stall
+        limit stops the drive with an error that names it; a member that asks in time is never stopped."""
+        dense, _ = self._dense()
+        import threading
+        import time
+        clock = dense.Clock(lambda gap: None, threading.RLock())
+        clock.stall_s = 0.3
+        clock.join("stuck")
+        clock.join("quick")
+        hold = threading.Event()
+
+        def quick():
+            clock.ask("quick", 10)
+            clock.leave("quick")
+        threading.Thread(target=quick, daemon=True).start()
+        threading.Thread(target=lambda: hold.wait(10), daemon=True).start()   # "stuck" never asks nor leaves
+        got = {}
+
+        def drive():
+            try:
+                clock.drive()
+            except Exception as e:
+                got["e"] = e
+        t = threading.Thread(target=drive, daemon=True)
+        t0 = time.monotonic()
+        t.start()
+        t.join(5)
+        hold.set()
+        self.assertFalse(t.is_alive(), "P5: the clock waited on a stuck member with no end")
+        self.assertIn("stuck", str(got.get("e")), "P5: the stop names the member that did not move")
+        self.assertNotIn("quick", str(got.get("e")).split("did not")[0], "P5: a member that asked in time is not named")
+        self.assertLess(time.monotonic() - t0, 5)
+
 class SoundDefTests(unittest.TestCase):
     """The fire's crackle-to-roar mix (Defs/SoundDefs/RM_Ignition_Sounds.xml; fresh read of 9f5cb473: a test gap)."""
 

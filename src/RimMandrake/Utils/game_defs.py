@@ -236,8 +236,10 @@ class GameDefs(object):
         return "ABSENT", "no mod of the full list and no source of ours defines %s %s%s" % (
             def_type, def_name, " (it exists as %s)" % ", ".join(other) if other else "")
 
-    def ask(self, def_type, def_name):
-        """-> Answer: is `def_type` `def_name` in the game, after Cherry Picker."""
+    def ask(self, def_type, def_name, reuse_source=False):
+        """-> Answer: is `def_type` `def_name` in the game, after Cherry Picker. Our source is read again at each call, except
+        when `reuse_source`: the caller's asks are one operation (the scene library in one scene process), which reads our
+        source once (one read walks every mod folder: about 25 s from Windows python.exe over the WSL share)."""
         if not def_type or not def_name:
             return Answer("UNMEASURED", "a def is asked by its type and its defName, not %r/%r" % (def_type, def_name))
         cuts = self.cuts()
@@ -246,7 +248,8 @@ class GameDefs(object):
         if cuts.cut(def_type, def_name):
             return Answer("CUT", "the SHIP Cherry Picker list cuts %s/%s, and every mod list loads it: the game does not "
                                  "have it" % (def_type, def_name))
-        self._ours = None
+        if not reuse_source:
+            self._ours = None
         return Answer(*self.defined(def_type, def_name))
 
     def census(self):
@@ -281,9 +284,9 @@ def default():
     return _DEFAULT[0]
 
 
-def in_game(def_type, def_name):
-    """-> Answer for `def_type` `def_name`, after Cherry Picker, from the default accessor."""
-    return default().ask(def_type, def_name)
+def in_game(def_type, def_name, reuse_source=False):
+    """-> Answer for `def_type` `def_name`, after Cherry Picker, from the default accessor (`reuse_source`: GameDefs.ask)."""
+    return default().ask(def_type, def_name, reuse_source=reuse_source)
 
 
 def main(argv=None):

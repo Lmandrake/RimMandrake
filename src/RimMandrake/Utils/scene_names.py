@@ -114,9 +114,10 @@ def nodes(tree):
 
 
 def _ask(dtype, name):
-    """-> game_defs' Answer for `dtype` `name` (the accessor reads its files once per process)."""
+    """-> game_defs' Answer for `dtype` `name`. The asks of one scene process are one operation: our source is read once
+    (each read costs about 25 s from python.exe; a re-read per ask held a staging for an hour, Ignition live pass 3)."""
     import game_defs
-    return game_defs.in_game(dtype, name)
+    return game_defs.in_game(dtype, name, reuse_source=True)
 
 
 def _refuse_cut(dtype, name, where):

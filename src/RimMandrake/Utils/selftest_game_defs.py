@@ -330,6 +330,36 @@ def t_the_lint_passes_the_tree():
     check(not bad, "the-lint-passes-the-tree (%d: %s)" % (len(bad), [b[0] for b in bad][:4]))
 
 
+def t_one_scene_process_reads_our_source_once():
+    """The scene library asks the accessor once per staged def. Each read of our source walks every mod folder under src,
+    about 25 s from the Windows python.exe that runs scenes over the WSL share (2026-12-03: three asks in one process took
+    24.6, 25.4 and 26.6 s), so a re-read per ask held Ignition's dn_calm_air in its first staging for 64 min with the game
+    paused (live pass 3). The scene library's asks are one operation: they read our source once per process. A plain
+    public call still reads it again (source-is-read-again-on-the-next-call)."""
+    import scene_names as SN
+    g = planted(ROWS, ["ThingDef/Hat"], ["core"])
+    calls = []
+    real = G.read_ours
+
+    def counted(src):
+        calls.append(src)
+        return real(src)
+    old = G._DEFAULT[:]
+    G._DEFAULT[:] = [g]
+    try:
+        with patch.object(G, "read_ours", counted):
+            for name in ("Dino", "Corpse_Hat", "Nothing_Here"):
+                SN._refuse_cut("ThingDef", name, "place")
+            staged = len(calls)
+            G.in_game("ThingDef", "Dino")
+            G.in_game("ThingDef", "Dino")
+            public = len(calls) - staged
+    finally:
+        G._DEFAULT[:] = old
+    check(staged == 1 and public == 2, "one-scene-process-reads-our-source-once: three staging asks read our source %d "
+          "time(s) (want 1); two public calls read it %d time(s) (want 2)" % (staged, public))
+
+
 def main():
     for t in [t_a_cut_def_is_not_in_the_game, t_a_kept_def_is_in_the_game, t_the_answer_is_typed,
               t_a_def_of_a_retired_mod_is_not_in_the_game, t_a_def_that_no_mod_defines_is_absent, t_a_def_of_our_source_is_in_the_game,
@@ -338,6 +368,7 @@ def main():
               t_an_unreadable_index_is_unmeasured, t_a_mod_the_index_has_not_seen_makes_absence_unmeasured,
               t_the_census_reads_zero_orphans, t_the_census_counts_a_planted_orphan, t_the_three_sources_agree,
               t_every_tier_loads_cherry_picker, t_a_small_list_without_cherry_picker_fails, t_small_list_entry_points_refuse_missing_cherry, t_the_scene_library_asks_the_accessor,
+              t_one_scene_process_reads_our_source_once,
               t_validate_patch_names_a_cut_target, t_the_lint_refuses_a_new_direct_lookup, t_the_lint_passes_the_tree]:
         try:
             t()

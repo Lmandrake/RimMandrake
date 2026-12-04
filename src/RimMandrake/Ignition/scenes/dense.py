@@ -31,6 +31,7 @@ import json
 import os
 import sys
 import threading
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -39,6 +40,10 @@ import common as K  # noqa: E402
 
 SETTLE_TICKS = 1   # the settle run before the judged run: it takes the corpse links of pawns that died in the last step
 MAX_GAP = 120000   # hang guard of one clock step (ticks): 4 x the longest member timeline (sc_hot_wall's 30000)
+STALL_S = 1800     # hang guard (wall s) of members that neither ask for ticks nor end: live pass 3 (2026-12-03) held a
+                   # staging 64 min with the game paused; measured in pass 2: longest wait between two clock runs 12.7 s
+                   # (dn_calm_air), staging and finish about 80 s, plus one 25 s def read: well under a tenth of this
+PROGRESS = False   # True in a live run (run()): one flushed line per member step, so a stall shows in minutes
 
 
 DENSE_SIZE = 200  # the dense stage map's side: room for four stations of up to 56 x 96 cells with margin 8 between them
@@ -59,6 +64,11 @@ def tag_of(member):
     return member.SCENE[3:] if member.SCENE.startswith("sc_") else member.SCENE
 
 
+def _say(line):
+    if PROGRESS:
+        print(line, flush=True)
+
+
 class Clock(object):
     """The one game clock of the session. Members ask for ticks; the clock plays the real game to the earliest ask."""
 
@@ -69,10 +79,13 @@ class Clock(object):
         self.now = 0
         self.state = {}        # tag -> "running" | ("waiting", target) | "done"
         self.log = []          # (now, tag, what): the order of the session, for the tests and the run folder
+        self.stall_s = STALL_S
+        self.moved = time.monotonic()   # the last time a member asked, ended or was resumed
 
     def join(self, tag):
         with self.cv:
             self.state[tag] = "running"
+            self.moved = time.monotonic()
 
     def ask(self, tag, ticks):
         """A member plays `ticks` ticks of its own timeline: block until the game has reached its target."""
@@ -80,6 +93,7 @@ class Clock(object):
         with self.cv:
             target = self.now + max(0, ticks)
             self.state[tag] = ("waiting", target)
+            self.moved = time.monotonic()
             self.cv.notify_all()
             while not (self.state[tag] == "running"):
                 self.cv.wait(5)
@@ -88,14 +102,21 @@ class Clock(object):
     def leave(self, tag):
         with self.cv:
             self.state[tag] = "done"
+            self.moved = time.monotonic()
             self.cv.notify_all()
+        _say("MEMBER %s done at clock %d" % (tag, self.now))
 
     def drive(self):
         """The coordinator loop (the main thread). Returns when every member is done."""
         while True:
             with self.cv:
                 while any(v == "running" for v in self.state.values()):
-                    self.cv.wait(5)
+                    self.cv.wait(min(5.0, self.stall_s))
+                    idle = time.monotonic() - self.moved
+                    stuck = sorted(t for t, v in self.state.items() if v == "running")
+                    if stuck and idle > self.stall_s:
+                        raise RuntimeError("STALLED: member(s) %s did not ask for ticks or end in %.0f s at clock %d; the "
+                                           "game did not advance (STALL_S hang guard)" % (", ".join(stuck), idle, self.now))
                 waiting = {t: v[1] for t, v in self.state.items() if isinstance(v, tuple)}
                 if not waiting:
                     return
@@ -115,7 +136,9 @@ class Clock(object):
                     if target == nxt:
                         self.state[t] = "running"
                         self.log.append((nxt, t, "resume"))
+                self.moved = time.monotonic()
                 self.cv.notify_all()
+            _say("CLOCK %d (+%d) resumes %s" % (nxt, gap, ",".join(sorted(t for t, v in waiting.items() if v == nxt))))
 
 
 class _Batch(object):
@@ -207,10 +230,12 @@ class MemberSession(object):
             station = dict(station, margin=max(int(station.get("margin", 0)), int(self.margin)))
         if self.before is not None:      # the members stage in MEMBERS order: the allocator places them first-fit, row by
             self.before.wait()           # row from the map's low corner, so the first member is the most upwind (+x wind)
+        _say("STAGING %s" % self.tag)
         try:
                 got = self.locked(lambda: self.real.stage(station=station, cast=cast2, things=things2, terrain=terrain2))
         finally:
             self.staged.set()
+        _say("STAGED %s" % self.tag)
         back = K_dict(got)
         out = {}
         for a in self.own:
@@ -334,6 +359,8 @@ def finish(s, con):
 def run(module):
     """`scene.py accept src/RimMandrake/Ignition/scenes/dn_<name>.py [--plant F_off] [--game G]`."""
     import scene
+    global PROGRESS
+    PROGRESS = True
     members = member_modules(module)
     planted = scene.plant()
     game = scene.LAUNCH.get("game") or getattr(module, "GAME", K.GAME)
