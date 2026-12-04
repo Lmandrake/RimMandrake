@@ -78,9 +78,18 @@ def bounded():
     return os.environ.get(BOUNDED_ENV, "").strip() not in ("", "0")
 
 
-def _load_stop():
-    """-> None while the machine is under its load line or the run is bounded, else why the refresh stops now."""
-    if bounded():
+def take_bounded():
+    """-> bounded(), and BOUNDED_ENV taken out of this process's environment: the flag bounds this run, not the tests it
+    runs (a refresh fixture under the unit read a bounded run, SteveDesktop 2026-12-03 8:37 PM PST)."""
+    b = bounded()
+    os.environ.pop(BOUNDED_ENV, None)
+    return b
+
+
+def _load_stop(bounded_run=None):
+    """-> None while the machine is under its load line or the run is bounded, else why the refresh stops now.
+    bounded_run: the run's flag (take_bounded); None reads the environment."""
+    if bounded() if bounded_run is None else bounded_run:
         return None
     over, why = treecheck_slots.load_over()
     if over is False:
@@ -114,15 +123,18 @@ def _run(tree, checks, timeout_s):
         return {t: e.outputs.get(t, str(e)) for t in e.reds}, unmeasured
 
 
-def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=print):
-    """One refresh of the read records of `top`'s origin/main. -> the reading (also written to reading.json)."""
+def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=print, bounded_run=None):
+    """One refresh of the read records of `top`'s origin/main. -> the reading (also written to reading.json).
+    bounded_run: the run's flag from take_bounded (main); None reads the environment."""
+    if bounded_run is None:
+        bounded_run = bounded()
     state_dir = state_dir or os.path.join(P.RM_ROOT, STATE)
     os.makedirs(state_dir, exist_ok=True)
     alarm = alarm or P.tree_red_alarm
     t0 = time.monotonic()
     reading = {"at": _now(), "sha": None, "prev_sha": None, "tests": 0, "fresh_before": 0, "stale_before": 0,
                "none_before": 0, "blind": 0, "ran": [], "made_fresh": 0, "red": [], "flaky": [], "stopped": None,
-               "unmeasured": [], "could_not_look": None, "bounded": bounded(), "newest": None, "last_pass": None,
+               "unmeasured": [], "could_not_look": None, "bounded": bounded_run, "newest": None, "last_pass": None,
                "oldest_uncovered_s": None, "oldest_uncovered": None}
     lock = os.open(os.path.join(state_dir, "refresh.lock"), os.O_CREAT | os.O_RDWR, 0o644)
     try:
@@ -136,13 +148,13 @@ def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=pri
         state, _why = _read_json(state_path)
         state.setdefault("since", reading["at"])
         reading["prev_sha"] = state.get("sha")
-        stop = _load_stop()
+        stop = _load_stop(bounded_run)
         if stop:
             reading["stopped"] = stop
             if fetch and _fetch(top).returncode:      # the coverage reading reads origin/main as it is now
                 reading["could_not_look"] = "git fetch failed: the oldest uncovered landing is read on the last fetch"
         else:
-            _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path)
+            _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bounded_run)
         if reading["sha"] and not reading["stopped"] and not reading["could_not_look"]:
             state.update(sha=reading["sha"], at=reading["at"], finished=True,
                          last_pass={"sha": reading["sha"], "at": reading["at"]})
@@ -207,7 +219,7 @@ def _pass_tip(top, state, newest, legacy):
     return newest
 
 
-def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path):
+def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bounded_run=None):
     if fetch:
         r = _fetch(top)
         if r.returncode:
@@ -258,7 +270,7 @@ def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path):
         span = ("origin/main %s..%s" % (prev[:12], sha[:12])) if prev else \
             "origin/main up to %s (no earlier finished refresh)" % sha[:12]
         for i in range(0, len(todo), batch):
-            stop = _load_stop()
+            stop = _load_stop(bounded_run)
             if stop:
                 reading["stopped"] = stop
                 break
@@ -310,7 +322,7 @@ def main(argv=None):
     P.install_term_handlers()
     top = a.top or P.toplevel(os.path.dirname(os.path.abspath(__file__)))
     try:
-        reading = refresh(top)
+        reading = refresh(top, bounded_run=take_bounded())
     except (P.Refuse, OSError) as e:
         print("door_reads_refresh: COULD NOT LOOK: %s" % e)
         return 3

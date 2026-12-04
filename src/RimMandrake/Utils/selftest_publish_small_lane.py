@@ -441,6 +441,28 @@ def t_refresh_red_opens_the_publish_incident():
         assert reading["red"] == ["t_a.py"] and "publish:tree_red:t_a.py" in told, (reading, told)
 
 
+def t_a_bounded_run_keeps_its_flag_from_its_tests():
+    """The unit's RM_REFRESH_BOUNDED=1 bounds the refresh, not the tests it runs: on SteveDesktop 2026-12-03 8:37 PM PST
+    the flag reached selftest_publish_small_lane and selftest_publish_delta under the refresh, their load-line cases read
+    a bounded run, and the refresh raised two false publish incidents."""
+    import door_reads_refresh as RR
+
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, seed, work = refresh_origin(tmp)
+        push_change(seed, "t_a.py", "import os, sys\nimport lib_a\n"
+                    "sys.exit('FAIL the refresh flag reached the test' if os.environ.get('RM_REFRESH_BOUNDED') else 0)\n",
+                    "a test that reads the flag")
+        with refresh_env(tmp), patch.object(P, "RM_ROOT", tmp), \
+                patch.object(slots, "load_over", lambda read=None: (True, "planted: over the line")), \
+                patch.dict(os.environ, {"RM_REFRESH_BOUNDED": "1"}), patch.object(P, "install_term_handlers", lambda: None):
+            rc = RR.main(["run", "--top", work])
+            left = os.environ.get("RM_REFRESH_BOUNDED")
+        reading = json.loads(Path(tmp, RR.STATE, "reading.json").read_text())
+        assert rc == 0 and reading["bounded"] and not reading["red"] and sorted(reading["ran"]) == ["t_a.py", "t_b.py"], \
+            (rc, reading)
+        assert left is None, left
+
+
 def t_refresh_rechecks_load_between_batches():
     import door_reads_refresh as RR
 
@@ -569,7 +591,7 @@ def mutants():
         (t_no_record_from_a_fixture_by_default, patch.object(door_timing, "_holds_the_door", lambda top: True)),
         (t_refresh_makes_stale_records_fresh, patch.object(RR.DR, "freshness", lambda *a: ("fresh", None))),
         (t_refresh_red_raises_the_alarm_with_its_range, patch.object(RR, "_run", lambda *a: ({}, set()))),
-        (t_refresh_runs_only_under_the_load_line, patch.object(RR, "_load_stop", lambda: None)),
+        (t_refresh_runs_only_under_the_load_line, patch.object(RR, "_load_stop", lambda bounded_run=None: None)),
         (t_refresh_takes_no_tree_check_slot, patch.object(RR.P, "full_head_tree", tree_in_a_slot)),
         (t_refresh_retries_a_lost_fetch_race, patch.object(RR, "FETCH_TRIES", 1)),
         (t_footer_lands_pipeline_code_once, patch.object(DH, "FOOTER", DH.FOOTER.replace("Land pipeline code once",

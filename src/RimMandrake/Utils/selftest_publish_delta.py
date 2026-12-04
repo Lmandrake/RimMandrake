@@ -259,6 +259,7 @@ def t_refresh_reads_its_oldest_uncovered_landing():
 def t_a_bounded_refresh_runs_past_the_load_line():
     import selftest_publish_small_lane as SL
     SL.t_a_bounded_refresh_runs_past_the_load_line()
+    SL.t_a_bounded_run_keeps_its_flag_from_its_tests()
 
 
 def t_publish_charges_its_own_delta():
