@@ -10,6 +10,7 @@ import importlib.util
 import json
 import os
 import shutil
+import shlex
 import signal
 import subprocess
 import sys
@@ -233,6 +234,31 @@ def t_a_publish_whose_work_is_on_main_is_ended_after_two_looks(tmp):
             p.communicate()
 
 
+def t_on_main_uses_the_fetched_merge_base(tmp):
+    import landed_content
+
+    _bare, seed, work, mainc = origin_and_clones(tmp)
+    config = "other.txt"
+    with open(os.path.join(seed, config), "w") as f:
+        f.write("inherited config\n")
+    g("commit", "-qam", "change config", cwd=seed)
+    g("push", "-q", "origin", "HEAD:main", cwd=seed)
+    g("fetch", "-q", "origin", "main:refs/heads/publish-base", cwd=work)
+    g("switch", "-q", "publish-base", cwd=work)
+    g("update-ref", "refs/remotes/origin/main", "HEAD^", cwd=work)
+    for clone in (work, seed):
+        with open(os.path.join(clone, "a.py"), "w") as f:
+            f.write("x = 2\n")
+        if clone == seed:
+            with open(os.path.join(clone, config), "w") as f:
+                f.write("new config on main\n")
+        g("commit", "-qam", "change task", cwd=clone)
+    g("push", "-q", "origin", "HEAD:main", cwd=seed)
+    g("fetch", "-q", "origin", cwd=mainc)
+    verdict, _, why = landed_content.on_main(work, main_repo=mainc)
+    check(verdict is True, "on-main-uses-the-fetched-merge-base: %s" % why)
+
+
 def t_a_gate_that_cannot_be_read_reads_unknown(tmp):
     gate = os.path.join(tmp, "rm", ".treecheck-slots")
     os.makedirs(gate)
@@ -277,11 +303,47 @@ def t_the_relay_carries_each_host_line_once(tmp):
           "the-relay-carries-each-host-line-once: lines after each tick %s (%r)" % (counts, lines))
 
 
+def t_a_stale_relay_reading_is_unknown(tmp):
+    name = "SteveDesktop"
+    rec = {"at": W.iso(T0), "key": "k1", "text": "a remote act"}
+    stale = {"at": W.iso(T0 - 660)}
+    fresh = {"at": W.iso(T0 + 120)}
+    readings = []
+    for i, reading in enumerate((stale, stale, fresh)):
+        reply = json.dumps(rec) + "\n\nREADING\n" + json.dumps(reading)
+        t, log = ticker(tmp, T0 + 60 * i, relay=True, ssh=lambda target, cmd: (reply, None))
+        t.tick()
+        with open(os.path.join(t.home, "reading.json")) as f:
+            readings.append(json.load(f)["relayed"][name])
+    lines = log_lines(log)
+    check(readings == ["unknown", "unknown", "0 new line(s)"] and len(lines) == 3
+          and "reads unknown" in lines[0] and "a remote act" in lines[1] and "reads again" in lines[2],
+          "a-stale-relay-reading-is-unknown: readings %r, lines %r" % (readings, lines))
+
+
+SERVICE = os.path.join(UTILS, "systemd", "rm-publish-watchdog.service")
+
+
+def check_service_command(unit):
+    commands = [shlex.split(line.split("=", 1)[1]) for line in unit.splitlines()
+                if line.startswith("ExecStart=")]
+    dispatch = "/home/mandrake/rm/dispatch"
+    check(len(commands) == 1 and commands[0][1:] == [
+        dispatch + "/src/RimMandrake/rimflow/publish_watchdog.py", "tick", "--main-repo", dispatch,
+    ], "the-service-runs-a-watchdog-tick: ExecStart is %r" % commands)
+
+
+def t_the_service_runs_a_watchdog_tick(tmp):
+    with open(SERVICE) as f:
+        check_service_command(f.read())
+
+
 def main():
     for t in (t_a_dead_holders_record_is_cleared_and_said, t_a_held_slot_whose_holder_is_dead_is_said,
               t_a_dead_waiters_ticket_is_removed_and_said, t_a_waiter_stuck_beside_a_free_slot_is_said_once,
               t_a_publish_whose_work_is_on_main_is_ended_after_two_looks, t_a_gate_that_cannot_be_read_reads_unknown,
-              t_the_relay_carries_each_host_line_once):
+              t_the_relay_carries_each_host_line_once, t_on_main_uses_the_fetched_merge_base,
+              t_a_stale_relay_reading_is_unknown, t_the_service_runs_a_watchdog_tick):
         tmp = tempfile.mkdtemp(prefix=t.__name__[2:20] + "-", dir=BASE)
         try:
             t(tmp)

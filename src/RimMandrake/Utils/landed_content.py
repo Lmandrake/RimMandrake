@@ -32,17 +32,23 @@ class Unseen(Exception):
     """A git call that failed or did not end: could not look."""
 
 
-def _run(repo, *args):
+def _run(repo, *args, alternate=None):
     """-> the CompletedProcess of one git call; a call that cannot start or does not end raises Unseen."""
+    env = dict(os.environ, GIT_LITERAL_PATHSPECS="1")
+    if alternate is not None:
+        key = "GIT_ALTERNATE_OBJECT_DIRECTORIES"
+        # Git accepts C-style quoting for a directory containing its list separator.
+        quoted = '"' + alternate.replace("\\", "\\\\").replace('"', '\\"') + '"'
+        env[key] = os.pathsep.join(filter(None, (quoted, env.get(key))))
     try:
         return subprocess.run(["git", *args], cwd=repo, capture_output=True, timeout=GIT_TIMEOUT_S,
-                              stdin=subprocess.DEVNULL, env=dict(os.environ, GIT_LITERAL_PATHSPECS="1"))
+                              stdin=subprocess.DEVNULL, env=env)
     except (OSError, subprocess.TimeoutExpired) as e:
         raise Unseen("git %s in %s: %s" % (" ".join(args[:2]), repo, e)) from e
 
 
-def _git(repo, *args, data=False):
-    r = _run(repo, *args)
+def _git(repo, *args, data=False, alternate=None):
+    r = _run(repo, *args, alternate=alternate)
     if r.returncode:
         raise Unseen("git %s in %s exited %d: %s" % (" ".join(args[:2]), repo, r.returncode,
                                                      r.stderr.decode(errors="replace").strip()[:200]))  # cut-ok: a reason line
@@ -87,9 +93,10 @@ def on_main(work, head="HEAD", main="origin/main", main_repo=None):
         main_sha = _git(main_repo, "rev-parse", "--verify", main + "^{commit}").strip()
         if main_repo == work and _run(work, "merge-base", "--is-ancestor", head_sha, main_sha).returncode == 0:
             return True, head_sha, "%s is an ancestor of %s" % (head_sha[:12], main)
-        # the base is read in the work clone, against its own copy of `main` (possibly older): the diff then names more
-        # paths, never fewer, so the verdict can only grow stricter
-        base = _git(work, "merge-base", head_sha, main if main_repo == work else _work_main(work, main)).strip()
+        alternate = None
+        if main_repo != work:
+            alternate = _git(main_repo, "rev-parse", "--path-format=absolute", "--git-path", "objects").removesuffix("\n")
+        base = _git(work, "merge-base", head_sha, main_sha, alternate=alternate).strip()
         changed = [p for p in _git(work, "diff", "--name-only", "--no-renames", "-z", base, head_sha).split("\0") if p]
         if not changed:
             return True, main_sha, "%s changes no path over its base %s" % (head_sha[:12], base[:12])
@@ -111,15 +118,6 @@ def on_main(work, head="HEAD", main="origin/main", main_repo=None):
             len(changed), head_sha[:12], main)
     except Unseen as e:
         return None, None, "could not look: %s" % e
-
-
-def _work_main(work, main):
-    """The work clone's own ref for `main` when it has one, else `main` itself (resolved there or failing as unseen)."""
-    for ref in (main, "refs/remotes/" + main):
-        r = _run(work, "rev-parse", "--verify", "-q", ref + "^{commit}")
-        if r.returncode == 0:
-            return r.stdout.decode().strip()
-    raise Unseen("%s has no %s to read a base against" % (work, main))
 
 
 def _union_paths(repo, paths):

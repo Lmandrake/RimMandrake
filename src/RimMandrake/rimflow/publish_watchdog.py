@@ -429,7 +429,8 @@ class Ticker:
         except (TypeError, ValueError):
             age = None
         stale = "stale:host:%s" % name
-        if age is None or age > 10 * 60:
+        reading_unknown = age is None or age > 10 * 60
+        if reading_unknown:
             self.outcome("unknown", stale, "%s's publish watchdog has no reading %s: its line reads unknown, not free"
                          % (name, "since %s" % at if at else "at all"))
         else:
@@ -449,7 +450,7 @@ class Ticker:
             write_line("%s (relayed): %s" % (name, rec.get("text", "")), self.now, self.log_path)
             newest, n = max(newest, stamp), n + 1
         self.state["relayed"][name] = newest
-        return "%d new line(s)" % n
+        return "unknown" if reading_unknown else "%d new line(s)" % n
 
 
 def _ssh_read(target, cmd):
