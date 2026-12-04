@@ -1,13 +1,14 @@
 {
  "_view": {
-  "body_sha256": "de2796eaf0eedb5538ab75671afdae70e8d6ef94f8853550fec72f775355cc40",
+  "body_sha256": "5dd11074ae8d73339432736e2b898542ab173180b435547a074f7a06cbc47289",
   "reducer": 1,
   "shards": {
    "BACKFILL": 52164,
    "DISPATCH": 6956,
    "HOLDER.run-1796262080": 2188,
    "HOLDER.run-1796403488": 3713,
-   "HOLDER.run-1796416660": 2705
+   "HOLDER.run-1796416660": 2705,
+   "HOLDER.run-1796419050": 1188
   }
  },
  "state": {
@@ -309,7 +310,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 116,
+  "events": 119,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -650,12 +651,19 @@
    }
   },
   "lease": {
-   "last": "2026-12-04T21:18:06Z",
+   "last": "2026-12-04T21:46:43Z",
    "lease": "run-1796419050",
    "released": false,
    "token": 5
   },
-  "notes": [],
+  "notes": [
+   {
+    "by": "HOLDER.run-1796419050",
+    "subject": "bar:plumes",
+    "text": "For the next builder: his early look (2026-12-04) said a plume froze then 'slowly reduce like a reducing circle' and should 'diffuse out and sparsify'. The red-sky fix (c98c4c4f, cc57935b) does not change the plume decay look; his walk judges it at the plumes station.",
+    "ts": "2026-12-04T21:46:43Z"
+   }
+  ],
   "questions": {},
   "reducer": 1,
   "session": {
@@ -670,7 +678,8 @@
    "DISPATCH",
    "HOLDER.run-1796262080",
    "HOLDER.run-1796403488",
-   "HOLDER.run-1796416660"
+   "HOLDER.run-1796416660",
+   "HOLDER.run-1796419050"
   ],
   "spend_tokens": 0,
   "spend_usd": 0.0,

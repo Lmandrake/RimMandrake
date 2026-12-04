@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":6956,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705} body_sha256=1f8133e11afdc75d2323ad39c50d657553913b669db73e72081053097931dd23 -->
-# Ignition — mod ledger history (116 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":6956,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1188} body_sha256=7a440cb529984bfe51ce3f73851d0970e6d826e4622284d05173732b53b5927e -->
+# Ignition — mod ledger history (119 events, merged across shards)
 
 - 2026-12-02T20:23:40Z BACKFILL#1 version.open version v0.1.0: Design Version 0.1.0, locked on 2026-12-01 by pipeline; UNMEASURED of 18 bars met at the lock
 - 2026-12-02T20:23:40Z BACKFILL#2 spend spend v0.1.0: 
@@ -117,3 +117,6 @@
 - 2026-12-04T21:14:04Z DISPATCH#19 session.id session v0.1.0: 
 - 2026-12-04T21:18:06Z DISPATCH#20 lease.grant lease v0.1.0: 
 - 2026-12-04T21:18:06Z DISPATCH#21 run.start run v0.1.0: 
+- 2026-12-04T21:19:25Z HOLDER.run-1796419050#1 lease.renew lease v0.1.0: 
+- 2026-12-04T21:39:26Z HOLDER.run-1796419050#2 lease.renew lease v0.1.0: 
+- 2026-12-04T21:46:43Z HOLDER.run-1796419050#3 note bar:plumes v0.1.0: For the next builder: his early look (2026-12-04) said a plume froze then 'slowly reduce like a reducing circle' and should 'diffuse out and sparsify'. The red-sky fix (c98c4c4f, cc57935b) does not change the plume decay look; his walk judges it at the plumes station.
