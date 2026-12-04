@@ -397,7 +397,7 @@ gradient. That's too easy. This is a creative project."*
     named UNRUN. Record it UNRUN only under "The live pass": when no game can take it, with the holder of each game.
 
 **The effort and model ladder** (owner, by card 2026-11-25, "Effort up, then model up"; page
-`design/specs/2026-11-25-effort-ladder/boundary.md`). A Work Bundle, a Rescue and a Sitting never start under high
+`design/specs/2026-11-25-effort-ladder/boundary.md`). A Work Bundle, a Rescue and a Test Pilot never start under high
 effort. A Fable builder run on other work starts at low, invokes the skill `effort-high` for a hard part and
 `effort-low` after it (owner, 2026-12-03; `src/RimMandrake/rimflow/roles/conductor.md` §Effort).
 - A run that ends stuck at high is resumed in the same session at xhigh. Then you hold your whole context: go straight

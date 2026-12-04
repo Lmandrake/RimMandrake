@@ -752,8 +752,9 @@ Low after complex results are done."
   figures that disagree across the ledger, the status page and a run's result.
 - Three examples of routine work: a status reading (`./pipe show`, `rimflow next`, `game_lock.py query all`); a launch
   of a helper from a brief that is already written; a ledger note, a close or a commit of text that you already wrote.
-- A helper that you launch for a hard problem starts at high by itself only when it is a ladder step, a Test Pilot
-  sitting or a Rescue. For a Fable Rescue, pass `detached_helper.py launch --effort high`. Any other Fable helper starts
+- Three Fable launches start at high by themselves. The first is the stuck-worker ladder's fresh Fable 5.2 run after
+  an Opus run ended stuck at xhigh (`left_open_continue.py`). The second is a Test Pilot sitting, and the third is a
+  Rescue. For a Fable Rescue, pass `detached_helper.py launch --effort high`. Any other Fable helper starts
   at low and raises itself, as you do. An Opus or Sonnet helper starts at high.
 - How the raise works, and its measurement: `design/specs/2026-11-25-effort-ladder/boundary.md` §How a window raises and
   lowers its own effort.

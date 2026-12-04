@@ -93,8 +93,8 @@ to pass relevant debug skills to the subagents we assign to do related work, yes
 
 ## Thinking effort (Fable 5.2 runs only)
 - `skills/effort-high/SKILL.md`, `skills/effort-medium/SKILL.md`, `skills/effort-low/SKILL.md`: a Fable 5.2 run starts at
-  low effort. It raises its own effort for a hard problem with `effort-high` (or `effort-medium`) and goes back with
-  `effort-low`. Rules: `src/RimMandrake/rimflow/roles/conductor.md` §Effort.
+  low effort. The Fable 5.2 run raises its own effort for a hard problem with `effort-high` (or `effort-medium`) and goes
+  back with `effort-low`. Rules: `src/RimMandrake/rimflow/roles/conductor.md` §Effort.
 
 ## Landing commits
 - `skills/clone-landing-commits/SKILL.md`: `./publish`, `./sync`, and a clone that reads both ahead and behind.
