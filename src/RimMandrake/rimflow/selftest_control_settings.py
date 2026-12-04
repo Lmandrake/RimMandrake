@@ -355,6 +355,14 @@ def t_a_missing_row_is_a_stop(tmp):
     assert C.run_state("run_missing-setting", p=db) is None and acts(db) == (0, [])
 
 
+def refuses_start(node):
+    return (
+        isinstance(node, ast.Return) and isinstance(node.value, ast.Dict)
+        and any(isinstance(k, ast.Constant) and k.value == "ok" and isinstance(v, ast.Constant)
+                and v.value is False for k, v in zip(node.value.keys, node.value.values))
+    )
+
+
 def no_fallback(nodes):
     for node in nodes:
         if isinstance(node, ast.ExceptHandler) and node.type:
@@ -362,19 +370,24 @@ def no_fallback(nodes):
                      if isinstance(n, (ast.Name, ast.Attribute))}
             if names & {"SettingMissing", "SettingUnreadable"}:
                 last = node.body[-1]
-                stops = isinstance(last, ast.Raise) or (
-                    isinstance(last, ast.Return) and isinstance(last.value, ast.Dict)
-                    and any(isinstance(k, ast.Constant) and k.value == "ok" and isinstance(v, ast.Constant)
-                            and v.value is False for k, v in zip(last.value.keys, last.value.values)))
-                assert stops, ast.unparse(node)
+                assert isinstance(last, ast.Raise) or refuses_start(last), ast.unparse(node)
+                pending = list(node.body)
+                while pending:
+                    stmt = pending.pop()
+                    if isinstance(stmt, ast.Return):
+                        assert refuses_start(stmt), ast.unparse(stmt)
+                    elif not isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                        pending.extend(ast.iter_child_nodes(stmt))
 
 
 def t_no_reader_falls_back_to_a_default(tmp):
     assert "default" not in S.Declaration.__dataclass_fields__
     # every reader of this tree: the background row selftest_settings_legacy_readers.py (reader_checks), at the tip
-    for fallback in ("return True", "value = True", "pass"):
+    for fallback in ("return True", "value = True", "pass",
+                     "if name == 'lane.enabled':\n            return True\n        raise"):
         refused(AssertionError, lambda: no_fallback(ast.walk(ast.parse(
-            f"try:\n    setting('lane.enabled')\nexcept SettingMissing:\n    {fallback}\n"))))
+            f"def read(name):\n    try:\n        return setting(name)\n"
+            f"    except SettingMissing:\n        {fallback}\n"))))
     db = start(tmp, migrate=False, legacy=True)
     refused(S.SettingMissing, lambda: S.setting(ENABLED), ENABLED, STEP)
     with closing(C.connect(db)) as c:
