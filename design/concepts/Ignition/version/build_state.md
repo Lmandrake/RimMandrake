@@ -51,7 +51,7 @@ Counts: UNREAD 6, built 107, partial 5.
 | wind_shared_vector | plan Wind | One measured cell vector feeds campfire plume, sock, vane, turbine facing, edge and local readers (fountain spray). | built | one vector at a cell for every reader; turbine pointer drawn; plume painted |
 | turbine_power_law | plan Wind | Turbine orientation does not rewrite its power law. | built | no patch on the turbine power comp |
 | slack_sock_plume | plan Wind | Show a slack sock and an unforced plume in a lull. | built | slack sock in calm; the plume is painted |
-| edge_feed | plan Moving edge | Feed vanilla fires into a sparse scheduled front that spends heat credit and fuel and favours downwind. | built | Game/Fire.cs:TickFire; Kernel/RM_FireEdgeKernel.cs |
+| edge_feed | plan Moving edge | Feed vanilla fires into a sparse scheduled front that spends heat credit and fuel and favours downwind. | built | Game/Fire.cs:TickFire; Kernel/RM_FireEdgeKernel.cs (Step reports each heat-link lighting with its source cell through onSpread; Fire.cs records spreadLitTick and spreadSourceX, the x of the burning cell that lit it, saved as fireSpreadSourceX) |
 | edge_links_on_shift | plan Moving edge | Update link directions when the wind shifts. | built | Kernel/RM_FireEdgeKernel.cs |
 | edge_safe_ignition | plan Moving edge | Safe ignition query for the Pyrelands clock; no safe site leaves the incident waiting; calm takes the first edge. | built (entry; fixture-only caller) | Game/Fire.cs:TrySelectSafeIgnition |
 | edge_game_fires | plan Moving edge | Keep real game Fires where pawns fight and readers expect Fire. | built | Game/Fire.cs:OnKernelIgnited |
