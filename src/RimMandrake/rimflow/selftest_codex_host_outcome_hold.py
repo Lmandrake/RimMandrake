@@ -19,7 +19,7 @@ HOST = "SteveDesktop"
 EFFECT = "path-has:first-unit.md::landed"
 
 
-def tick_with_host_unit(alive):
+def tick_with_host_unit(alive, *, publish=False):
     with tempfile.TemporaryDirectory(prefix="codex_host_outcome_") as directory:
         root = Path(directory)
         (root / "first-unit.md").write_text("landed\n", encoding="utf-8")
@@ -64,14 +64,15 @@ def tick_with_host_unit(alive):
                  patch.object(DH, "all_records", return_value=[]), \
                  patch.object(codex_host, "read", side_effect=read_host), \
                  patch.object(CL, "unit_alive", side_effect=probe_unit):
-                row = LE.tick(apply=True, publish=False, root=directory, fx=fx)["items"][ITEM]
+                row = LE.tick(apply=True, publish=publish, root=directory, fx=fx)["items"][ITEM]
     assert row["verdict"] == "holds", row
     return row, closes
 
 
 def t_a_live_codex_host_job_holds_the_close():
-    row, closes = tick_with_host_unit(True)
-    assert row["decision"] == "run_live" and UNIT in row["why"] and not closes, (row, closes)
+    for publish in (False, True):
+        row, closes = tick_with_host_unit(True, publish=publish)
+        assert row["decision"] == "run_live" and UNIT in row["why"] and not closes, (publish, row, closes)
 
 
 def t_an_ended_host_receipt_releases_the_run_hold():
