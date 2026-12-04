@@ -13,7 +13,8 @@ FACES    every wall-face print site of Regenerate (a strand hanging over a face,
 CONTRACT the names WallFaceLift reads by reflection still exist in the Patches mod with the types it binds (a rename there would turn the fix off
          in silence): RM_PatchesSettings.southDrawsFront (public static bool), SouthDrawsFrontKernel.Orders(bool, int) -> bool,
          .BuildingAltitude(int, int, int) -> float, .LayerTie (const float); and its print patch adds one lift to every quad and prints them flat
-         (`center.y += printingLift`, `topVerticesAltitudeBias = 0f`), the wall print the GSS rule assumes. Every new file is compiled by its project.
+         (`center.y += printingLift`, `topVerticesAltitudeBias = 0f`), the wall print the GSS rule assumes. Every new file is compiled by its project. The face-height C# suite also exercises
+         the adapter with its fixture wall and the reflected setting on and off.
 
     python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_cords_draw_on_one_seven.py [--root <a tree holding src/>]
 exit 0 PASS, 1 FAIL. --root reads another tree (the parent's files exported there, to see the checks red).
@@ -103,7 +104,8 @@ def main(argv):
         if '<Compile Include="%s" />' % f not in proj:
             fails.append("the mod's project does not compile " + f)
     st = read(os.path.join(gss, "SelfTest", "RimMandrakeGimmeSomeSlack.SelfTest.csproj"))
-    for f in ("..\\Core\\UvRun.cs", "UvRunChecks.cs", "..\\Core\\FaceAltitude.cs", "FaceAltitudeChecks.cs", "SouthDrawsFrontKernel.cs"):
+    for f in ("..\\Core\\UvRun.cs", "UvRunChecks.cs", "..\\Core\\FaceAltitude.cs", "FaceAltitudeChecks.cs", "..\\WallFaceLift.cs",
+              "WallFaceLiftChecks.cs", "SouthDrawsFrontKernel.cs"):
         if f not in st:
             fails.append("the SelfTest project does not compile " + f)
     for f in fails:

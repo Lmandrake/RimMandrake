@@ -35,6 +35,7 @@ exit 0 SUCCESS, 1 FAIL, 2 UNRESOLVED, 3 COULD NOT LOOK.
 import json
 import os
 import sys
+from uuid import uuid4
 
 STATIONS = {1: (141, 41, 18, 9), 3: (189, 41, 18, 9)}
 WALLS = {1: 149, 3: 197}          # the wall column of each station (cells z 43..48); the cord enters at row 45
@@ -100,6 +101,7 @@ def main(argv):
     elif "--capture" in argv:
         outdir = argv[argv.index("--capture") + 1]
         name = argv[argv.index("--name") + 1] if "--name" in argv else "gss_wall_faces"
+        name = f"{name}_{uuid4().hex}"
         utils = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "Utils")
         sys.path.insert(0, utils)
         from rimbridge_client import RimBridge, resolve_endpoint

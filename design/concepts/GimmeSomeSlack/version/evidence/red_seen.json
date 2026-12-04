@@ -246,6 +246,19 @@
   "rc": 1,
   "test_blob": "7b42dfa8cdc2796b235d2111ca79ae559a7d2e10"
  },
+ "T_STATICS_CENSUS": {
+  "at": "2026-12-04T14:59:37Z",
+  "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_statics_census.py",
+  "file": "src/RimMandrake/GimmeSomeSlack/selftest_gss_statics_census.py",
+  "last": "FAIL",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/WallFaceLift.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/WallFaceLift.cs\n@@ -17,6 +17,7 @@\n     internal static class WallFaceLift\n     {\n         private static bool resolved;\n+        private static Func<Map> plantedMap;\n         private static FieldInfo setting;\n         private static Func<bool, int, bool> orders;\n         private static Func<int, int, int, float> buildingAltitude;\n",
+  "patch_files": [
+   "src/RimMandrake/GimmeSomeSlack/Source/WallFaceLift.cs"
+  ],
+  "patch_sha": "03d89f35e425fe04",
+  "rc": 1,
+  "test_blob": "0eab07894734c7150a979e667953ae5aa6618631"
+ },
  "T_STUB_ART_CENSUS": {
   "at": "2026-11-24T05:07:36Z",
   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_stub_art_census.py",
@@ -299,17 +312,17 @@
   "test_blob": "dbff180e81fa0b0d9b38923ff827322a96db85b3"
  },
  "T_WALL_LAMP_LOOKS_OFFLINE": {
-  "at": "2026-11-24T18:53:46Z",
+  "at": "2026-12-04T14:59:36Z",
   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --looks-only",
   "file": "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/WallLampLookChecks.cs",
-  "last": "67/68 checks passed (look icons + wall lamp looks only)",
-  "patch": "diff --git a/src/RimMandrake/GimmeSomeSlack/Source/Core/WallLampFacing.cs b/src/RimMandrake/GimmeSomeSlack/Source/Core/WallLampFacing.cs\nindex d40c4a4edf..cba36e4506 100644\n--- a/src/RimMandrake/GimmeSomeSlack/Source/Core/WallLampFacing.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Core/WallLampFacing.cs\n@@ -8,6 +8,6 @@ namespace RimMandrake.GimmeSomeSlack.Core\n     public static class WallLampFacing\n     {\n         /// <summary>The facing (0 N, 1 E, 2 S, 3 W) whose picture a lamp with its wall at <paramref name=\"rot\"/> draws: the way it points.</summary>\n-        public static int PictureRot(int rot) => (rot + 2) % 4;\n+        public static int PictureRot(int rot) => rot;\n     }\n }\n",
+  "last": "71/72 checks passed (look icons + wall lamp looks only)",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Defs/Aerial/RM_ConduitStyles.xml\n+++ b/src/RimMandrake/GimmeSomeSlack/Defs/Aerial/RM_ConduitStyles.xml\n@@ -225,6 +225,7 @@\n     <defName>WallLamp_Modern</defName>\n     <label>modern</label>\n     <graphicData>\n+      <drawSize>(0.1,0.1)</drawSize>\n       <texPath>RimMandrake/GimmeSomeSlack/Styles/Modern/WallLamp</texPath>\n       <graphicClass>RimMandrake.GimmeSomeSlack.Aerial.Graphic_WallLampLook</graphicClass>\n       <damageData>\n",
   "patch_files": [
-   "src/RimMandrake/GimmeSomeSlack/Source/Core/WallLampFacing.cs"
+   "src/RimMandrake/GimmeSomeSlack/Defs/Aerial/RM_ConduitStyles.xml"
   ],
-  "patch_sha": "bfdda6afce0b07c6",
+  "patch_sha": "a8045e2447fa84cc",
   "rc": 1,
-  "test_blob": "787223df6bfe4d412ba77ef808d686e0861ebc72"
+  "test_blob": "6cf642fa4b936e980d8920c032088aa13ecabb04"
  },
  "T_WALL_PLUG_STRAIGHT_OFFLINE": {
   "at": "2026-11-24T05:09:19Z",

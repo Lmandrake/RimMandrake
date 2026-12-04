@@ -51,7 +51,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
 
         internal struct Drawn { public string Picture; public bool Flipped; public double BaseAlong, HeadAlong, MidAlong; public string BaseSide; public string Fault; }
 
-        /// <summary>A look's lamp as the engine draws it at <paramref name="rot"/> (0 N, 1 E, 2 S, 3 W): the Graphic_Multi picture and flip, the def's offset, a 1x1 quad.
+        /// <summary>A look's lamp as the engine draws it at <paramref name="rot"/> (0 N, 1 E, 2 S, 3 W): the Graphic_Multi picture and flip, the def's offset and draw size.
         /// Distances are cells past the wall's face line, negative = out over the open floor.</summary>
         internal static Drawn DrawnAt(XElement g, string tex, int rot, Func<string, bool> exists)
         {
@@ -82,7 +82,13 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             // the box in cells about the lamp's cell centre (north up), flipped as drawn
             double l = x0 / (double)p.W - 0.5, r = (x1 + 1) / (double)p.W - 0.5, t = 0.5 - y0 / (double)p.H, b = 0.5 - (y1 + 1) / (double)p.H;
             if (flip) { (l, r) = (-r, -l); bs = bs == "left" ? "right" : bs == "right" ? "left" : bs; }
-            l += o[0]; r += o[0]; t += o[2]; b += o[2];
+            string drawSize = (string)g.Element("drawSize") ?? "(1,1)";
+            double[] size = drawSize.Trim('(', ')', ' ').Split(',')
+                .Select(x => double.Parse(x.Trim(), System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+            l = l * size[0] + o[0];
+            r = r * size[0] + o[0];
+            t = t * size[1] + o[2];
+            b = b * size[1] + o[2];
             d.BaseSide = bs;
             string wall = new[] { "top", "right", "bottom", "left" }[rot];
             double wallEdge = rot == 0 ? t : rot == 1 ? r : rot == 2 ? -b : -l, farEdge = rot == 0 ? b : rot == 1 ? l : rot == 2 ? -t : -r;
@@ -105,6 +111,11 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
 
         private static void PointsOut(string root, string tex)
         {
+            XElement small = new XElement(GraphicOf(root, "Modern"));
+            small.SetElementValue("drawSize", "(0.1,0.1)");
+            Check(Enumerable.Range(0, 4).All(rot => DrawnAt(small, tex, rot, File.Exists).Fault != null),
+                "can fail: a Modern wall lamp shrunk to a tenth of its size fails at every facing");
+
             int bad = 0, read = 0;
             foreach (string look in AerialStyles.Looks)
                 for (int rot = 0; rot < 4; rot++)

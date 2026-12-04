@@ -39,6 +39,7 @@ exit 0 SUCCESS, 1 FAIL, 2 UNRESOLVED, 3 COULD NOT LOOK.
 import json
 import os
 import sys
+from uuid import uuid4
 
 STATION = (141, 41, 18, 9)      # walk station 1 (design/concepts/GimmeSomeSlack/version/walk_stage.json)
 PAD = 1
@@ -118,6 +119,7 @@ def measure(png):
 
 
 def capture(outdir, name):
+    name = f"{name}_{uuid4().hex}"
     utils = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "Utils")
     sys.path.insert(0, utils)
     from rimbridge_client import RimBridge, resolve_endpoint

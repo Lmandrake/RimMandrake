@@ -44,6 +44,8 @@ RESET = {
 }
 # field -> why it is safe across games
 LISTED = {
+    "WallFaceLift.cs::orders": "bound to the static SouthDrawsFrontKernel.Orders method; captures no game object",
+    "WallFaceLift.cs::buildingAltitude": "bound to the static SouthDrawsFrontKernel.BuildingAltitude method; captures no game object",
     "Aerial/AerialMath.cs::FallenPolish": "a delegate to the static FallenUnkink.Polish, bound once by reflection at class load: holds no game object",
     "Aerial/AerialLineProfiles.cs::pipeSag": "FlowWorks registers its pipe-pole readers once at mod load: process-wide by design",
     "Aerial/AerialLineProfiles.cs::pipeMaxSpan": "FlowWorks' pipe-pole reader, registered at mod load",

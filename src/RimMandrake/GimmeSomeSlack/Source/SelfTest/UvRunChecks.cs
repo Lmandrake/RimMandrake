@@ -31,6 +31,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             for (int k = 0; k < st.Count; k++)
             {
                 UvRun.Station s = st[k];
+                if (!double.IsFinite(s.U) || !double.IsFinite(s.T)) return "station " + k + " has non-finite coordinates";
                 if (s.U < -Tol || s.U > 1 + Tol) return "station " + k + " u " + s.U + " is outside [0, 1]";
                 double g = GlobalU(u, s), frac = g - s.U;
                 if (Math.Abs(frac - Math.Round(frac)) > 1e-6) return "station " + k + " samples u " + s.U + " where the cord's u is " + g + " (not a whole number apart)";
@@ -109,6 +110,14 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             var u = new List<double> { 0.3, 1.2, 2.9 };
             var old = new List<UvRun.Station>();
             for (int i = 0; i < u.Count; i++) old.Add(new UvRun.Station { I = i, T = 1, U = u[i], Opens = i == 0 });
+            var nonFinite = new List<UvRun.Station>();
+            var shortRun = new List<double> { 0.2, 0.7 };
+            UvRun.Stations(shortRun, nonFinite);
+            UvRun.Station bad = nonFinite[1];
+            bad.U = double.NaN;
+            nonFinite[1] = bad;
+            Program.Check(Faults(shortRun, nonFinite) != null, "T_RIBBON_NEVER_WRAPS_OFFLINE plant: a NaN U is refused");
+
             string f = Faults(u, old);
             Program.Check(f != null && f.Contains("outside [0, 1]"), "T_RIBBON_NEVER_WRAPS_OFFLINE plant: the uncut ribbon is named (" + (f ?? "NOT CAUGHT") + ")");
         }
