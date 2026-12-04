@@ -52,6 +52,7 @@ namespace RimMandrake.Ignition.SelfTest
         /// read at the scene's four samples (+600 clear, +2100 mid, +4500 thick, +9000 dispersed) on the dense stage
         /// save's 200 x 200 map in an ordinary wind. Returns the sky redness at each sample.</summary>
         internal const int PallSide = 61;
+        internal const int PallLowStart = 900, PallHighStart = 2400, PallEnd = 4800;
         internal const double PallLowAmount = 40.0, PallHighAmount = 150.0;
         internal static double[] StagedPallRedness(double low, double high, int side, out double[] cover, double windStrength = 8.0)
         {
@@ -62,7 +63,7 @@ namespace RimMandrake.Ignition.SelfTest
             Func<int, List<SmokeEmission>> emit = st =>
             {
                 int rel = st * IgnitionMath.AirStepTicks;
-                double a = rel < 900 ? 0.0 : rel < 2400 ? low : rel < 4800 ? high : 0.0;
+                double a = rel < PallLowStart ? 0.0 : rel < PallHighStart ? low : rel < PallEnd ? high : 0.0;
                 return RectEmission(x0, z0, side, side, a, SmokeMaterialKind.Tar);
             };
             int[] at = { 600, 2100, 4500, 9000 };
@@ -121,19 +122,19 @@ namespace RimMandrake.Ignition.SelfTest
                 double big = LocalBankRedness(20, 20, 23, out double bigCover);
                 Console.WriteLine($"  local_bank 20x20 after 23 steps: cover {bigCover:G3}, redness {big:F3} (must exceed the 10x8 bank's)");
                 TestRunner.AssertTrue(big > LocalBankRedness(10, 8, 23, out _), "a bigger fire's smoke warms the sky more");
-                double[] red = null;
-                double[] cover = null;
+                double minThickRedness = double.PositiveInfinity;
                 string pallLine = "";
                 foreach (double ws in new[] { 2.0, 8.0, 18.0 })
                 {
                     double[] rw = StagedPallRedness(PallLowAmount, PallHighAmount, PallSide, out double[] cw, ws);
                     Console.WriteLine($"  staged_pall {PallSide}x{PallSide} wind {ws} low {PallLowAmount} high {PallHighAmount}: redness clear {rw[0]:F3} mid {rw[1]:F3} thick {rw[2]:F3} dispersed {rw[3]:F3} (cover {cw[2]:G3} thick)");
-                    if (red == null || rw[2] < red[2]) { red = rw; cover = cw; pallLine = $"wind {ws}"; }
+                    TestRunner.AssertTrue(rw[0] < rw[1] && rw[1] < rw[2] && rw[3] < rw[2],
+                        $"wind {ws}: the sky warms clear < mid < thick and clears after ({rw[0]:F3}, {rw[1]:F3}, {rw[2]:F3}, {rw[3]:F3})");
+                    if (rw[2] < minThickRedness) { minThickRedness = rw[2]; pallLine = $"wind {ws}"; }
                 }
-                Console.WriteLine($"  worst local bank {worstLine}: redness {worstLocal:F3} (limit {readable}); staged thick {red[2]:F3} at {pallLine} (limit {warm}); cases 24 banks + 1 big + 3 winds x 4 samples");
+                Console.WriteLine($"  worst local bank {worstLine}: redness {worstLocal:F3} (limit {readable}); staged thick {minThickRedness:F3} at {pallLine} (limit {warm}); cases 24 banks + 1 big + 3 winds x 4 samples");
                 TestRunner.AssertTrue(worstLocal < readable, $"a grass fire's own bank must leave the map readable: {worstLine} reads {worstLocal:F3} (limit {readable})");
-                TestRunner.AssertTrue(red[2] >= warm, $"the staged broad pall must read warm at its thick sample: {red[2]:F3} (limit {warm})");
-                TestRunner.AssertTrue(red[0] < red[1] && red[1] < red[2] && red[3] < red[2], $"the sky warms clear < mid < thick and clears after ({red[0]:F3}, {red[1]:F3}, {red[2]:F3}, {red[3]:F3})");
+                TestRunner.AssertTrue(minThickRedness >= warm, $"the staged broad pall must read warm at its thick sample: {minThickRedness:F3} (limit {warm})");
             });
             t.RunCase("sky/shimmer_from_a_hot_wall_face", () =>
             {

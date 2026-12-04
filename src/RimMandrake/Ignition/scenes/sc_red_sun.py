@@ -16,12 +16,12 @@ Rows (each a clause of the scene's expect or control):
   density_follows     the optical density on the light path grows with the actual smoke and falls with it
   sky_warms           the sky's redness grows clear < mid < thick
   sky_tracks_density  across the four samples the redness orders exactly as the optical density does
-  sky_clears          the dispersed sky is less red than the thick sky
+  sky_clears          the dispersed sky returns within one tenth of the thick sample's rise above clear
   trigger_alone_clear with the weather trigger held and no pall (the clear sample) the sky's redness is below one tenth
                       of the thick sample's (a scene choice: an order of magnitude below the effect)
   water_warms         the lit water's tint above the shaded reference grows clear < mid < thick
   water_tracks        the lit water's tint orders exactly as the optical density does
-  water_returns       the lit water's tint above the reference at the dispersed sample is less than at the thick one
+  water_returns       the lit water's tint above the reference returns within one tenth of its rise above clear
   water_not_uniform   at the thick sample the lit water is warmer than the shaded reference (no uniform recolour)
 Not a row: "solar output and plant growth unchanged" -- both follow the sky glow, which the time of day moves between
 samples, so a live comparison has no fixed reference; left to the offline kernel suites (red sun writes a tint, never glow).
@@ -84,6 +84,10 @@ def _same_order(a, b):
     return all((b[i] < b[j]) == (a[i] < a[j]) for i in range(n) for j in range(n) if a[i] != a[j])
 
 
+def _returns_to_clear(clear, thick, dispersed):
+    return abs(dispersed - clear) <= 0.1 * (thick - clear)
+
+
 def decide(readings):
     R = K.Rows(readings)
     k = lambda f: ["%s.%s" % (p, f) for p in ORDER]
@@ -97,8 +101,8 @@ def decide(readings):
             "clear.redness", "mid.redness", "thick.redness")
     R.check("sky_tracks_density", "across the four samples the redness orders as the optical density does",
             lambda *v: _same_order(v[:4], v[4:]), *(k("density") + k("redness")))
-    R.check("sky_clears", "the dispersed sky is less red than the thick sky", lambda d, t: d < t,
-            "dispersed.redness", "thick.redness")
+    R.check("sky_clears", "the dispersed sky returns within one tenth of its rise above clear", _returns_to_clear,
+            "clear.redness", "thick.redness", "dispersed.redness")
     R.check("trigger_alone_clear", "with the weather trigger held and no pall the redness is below one tenth of the thick",
             lambda c, t: c < t / 10.0, "clear.redness", "thick.redness")
     rel = lambda p: ["%s.lit" % p, "%s.shaded" % p]
@@ -106,8 +110,9 @@ def decide(readings):
             lambda cl, cs, ml, ms, tl, ts: cl - cs < ml - ms < tl - ts, *(rel("clear") + rel("mid") + rel("thick")))
     R.check("water_tracks", "the lit water's tint orders as the optical density does",
             lambda *v: _same_order(v[:4], v[4:]), *(k("density") + k("lit")))
-    R.check("water_returns", "the lit water's tint above the reference is lower dispersed than thick",
-            lambda dl, ds, tl, ts: dl - ds < tl - ts, *(rel("dispersed") + rel("thick")))
+    R.check("water_returns", "the lit water's tint above the reference returns within one tenth of its rise above clear",
+            lambda cl, cs, tl, ts, dl, ds: _returns_to_clear(cl - cs, tl - ts, dl - ds),
+            *(rel("clear") + rel("thick") + rel("dispersed")))
     R.check("water_not_uniform", "at the thick sample the lit water is warmer than the shaded reference",
             lambda l, s: l > s, "thick.lit", "thick.shaded")
     return R.rows
@@ -133,6 +138,9 @@ PLANTS = {
     "no_water": {p + ".lit": 0.0 for p in ORDER},
     # no recovery: the sky stays at its thick redness after the pall disperses
     "no_recovery": {"dispersed.redness": 0.7},
+    # Ordering holds but almost all of the thick tint remains, independently for sky and water.
+    "sky_stays_red": {"mid.redness": 0.695, "dispersed.redness": 0.69},
+    "water_stays_tinted": {"mid.lit": 0.595, "mid.shaded": 0.05, "dispersed.lit": 0.54},
     # contrast on a clock, not on density: the redness climbs through every sample
     "redness_on_clock": {"clear.redness": 0.1, "mid.redness": 0.3, "thick.redness": 0.5, "dispersed.redness": 0.7},
 }

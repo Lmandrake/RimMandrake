@@ -325,7 +325,7 @@ namespace RimMandrake.MovingDunes
 
 def check_staged_pall_matches_sky_test() -> bool:
     """sc_red_sun's staged pall (RM_IgnitionFixture_PallScript in make_fixture_defs.py) is the pall that SkyTests reads
-    through the real plume and sky kernels (PallSide, PallLowAmount, PallHighAmount): the offline case that shows the pall
+    through the real plume and sky kernels (PallSide and the full emission schedule): the offline case that shows the pall
     reads warm stands for the live scene only while the two agree."""
     import re
     sys.path.insert(0, str(HERE))
@@ -334,14 +334,17 @@ def check_staged_pall_matches_sky_test() -> bool:
     cs = (HERE / "Source" / "SelfTest" / "SkyTests.cs").read_text(encoding="utf-8")
     side = re.search(r"const int PallSide = (\d+);", cs)
     amt = re.search(r"const double PallLowAmount = ([\d.]+), PallHighAmount = ([\d.]+);", cs)
-    if fx is None or not side or not amt:
+    bounds = re.search(r"const int PallLowStart = (\d+), PallHighStart = (\d+), PallEnd = (\d+);", cs)
+    if fx is None or not side or not amt or not bounds:
         print("UNMEASURED [staged_pall_matches_sky_test]: the fixture or the SkyTests constants were not found")
         return False
-    sched = {(a, b): v for a, b, v in fx.get("schedule", [])}
-    want = (int(side.group(1)), int(side.group(1)), "Overhead", float(amt.group(1)), float(amt.group(2)))
-    got = (fx.get("w"), fx.get("h"), fx.get("layer"), sched.get((900, 2400)), sched.get((2400, 4800)))
+    low_start, high_start, end = map(int, bounds.groups())
+    low, high = map(float, amt.groups())
+    schedule = [(0, low_start, 0.0), (low_start, high_start, low), (high_start, end, high), (end, -1, 0.0)]
+    want = (int(side.group(1)), int(side.group(1)), "Overhead", schedule)
+    got = (fx.get("w"), fx.get("h"), fx.get("layer"), fx.get("schedule"))
     ok = got == want
-    print("%s [staged_pall_matches_sky_test]: fixture (w, h, layer, low, high) %s, SkyTests %s" % (
+    print("%s [staged_pall_matches_sky_test]: fixture (w, h, layer, schedule) %s, SkyTests %s" % (
         "PASS" if ok else "FAIL", got, want))
     return ok
 
