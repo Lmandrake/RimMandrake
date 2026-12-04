@@ -63,7 +63,9 @@ check, and does the run count for Stage 6?
   each missing field and the command that prints the identity fields. A refused row writes nothing.
 - **a-live-row-belongs-to-the-next-visit.** An accepted row is stamped with `item`, `by`, `at` and `before_visit`: the
   number of the next visit to open, or the open visit's number while the mod is in in-game acceptance and that visit's
-  driver has written nothing (no folder, or only the test lane's rows and the early look's grid key).
+  driver has written nothing (no folder, or only the test lane's rows, the early look's grid key and a fresh reader's
+  `fix_reviews.jsonl`). The exit of builder rows tells the reader of a mod fix to write that file in the visit folder, so
+  it is no driver's record either; the exit then still reads the visit's builder rows (Ignition visit 1, 2026-12-04).
 - **an-early-row-counts-as-a-row-of-its-visit.** `carried_rows` and `check_runs` read each early row as a row of the
   visit that it precedes, before that visit's own rows. The Stage 6 exit of visit N reads the early rows of visit N as
   its own rows. `ingame_to_run` counts an early PASS whose check the change since its commit does not touch, so visit N

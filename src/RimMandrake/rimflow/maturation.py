@@ -5872,11 +5872,13 @@ EARLY_LOOK_KEY = "early_look_grid_key.md"
 
 def lane_rows_only(d):
     """True when a visit folder holds no driver's record: nothing but the test lane's rows, the early look's grid key
-    (EARLY_LOOK_KEY), or both. An empty folder is False. The lane may write its rows before any driver opens the
-    visit, so the folder is no driver's record (FlowWorks visit 10, 2026-11-24: 3 rows from Steve1 read as a visit that
-    ended without its exit block, and no driver launched). A row of another writer, a torn row, another file: False."""
+    (EARLY_LOOK_KEY), a fresh reader's FIX_REVIEWS, or some of them. An empty folder is False. The lane may write its
+    rows before any driver opens the visit, so the folder is no driver's record (FlowWorks visit 10, 2026-11-24: 3 rows
+    from Steve1 read as a visit that ended without its exit block, and no driver launched). The reader of a mod fix on a
+    builder's early row writes FIX_REVIEWS here because the exit tells it to (Ignition visit 1, 2026-12-04). A row of
+    another writer, a torn row, another file: False."""
     names = os.listdir(d)
-    rest = [x for x in names if x != EARLY_LOOK_KEY]
+    rest = [x for x in names if x not in (EARLY_LOOK_KEY, FIX_REVIEWS)]
     if rest != ["rows.jsonl"]:
         return bool(names) and not rest
     rows = _jsonl(os.path.join(d, "rows.jsonl"))

@@ -54,8 +54,8 @@ Each promise has a test of its name in `src/RimMandrake/Utils/testq/selftest_sta
 - **a-lane-row-never-opens-a-visit.** A visit folder that holds only the lane's rows reads as no visit: its live driver
   is still owed (`maturation.lane_rows_only`). Measured 2026-11-24: 3 rows of Steve1 in FlowWorks `visit_10` read as a
   visit that ended without its exit block, so the Dispatch step paused FlowWorks. A row of another writer, a torn row or
-  another file beside them is a record, as before. The early look's grid key (`early_look_grid_key.md`) is no driver's
-  record: the folder reads the same with it or without it.
+  another file beside them is a record, as before. The early look's grid key (`early_look_grid_key.md`) and a fresh
+  reader's `fix_reviews.jsonl` are no driver's record: the folder reads the same with them or without them.
 - **could-not-look-never-replaces-a-row.** An UNMEASURED row, a job that did not end DONE, and a row with no readable
   identity read COULD NOT LOOK. So does a row whose mod list is not its tier's list on an Archmagi install: the feed then
   sends the check again after its wait. A FAIL reads UNRESOLVED until someone classes it.

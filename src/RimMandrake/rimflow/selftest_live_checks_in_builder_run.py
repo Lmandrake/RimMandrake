@@ -214,17 +214,32 @@ def t_a_live_row_belongs_to_the_next_visit():
     got["open, grid key and lane rows"] = tr.early("sc_a", tr.c0)
     tr.visit_rows({"sc_b": tr.c0})
     got["open, grid key and driver rows"] = tr.early("sc_a", tr.c0)
+    # a fresh reader's fix_reviews.jsonl is no driver's record either: the exit of builder rows tells the reader of a
+    # mod fix to write it in visit_1/, and the write read the visit as one that ended without its exit block and sent
+    # every later live row to visit 2 (Ignition visit 1, 2026-12-04, before the steward's read of 5a451250 and 0187fe65)
+    review = json.dumps({"fix": "0" * 40, "reader": "rm-steward-1", "verdict": "sound", "why": "read once"}) + "\n"
+    rv = Tree(stage="in_game", moves=[IN_GAME_MOVE])
+    rv.early("sc_b", rv.c0)
+    rv.put(rv.c("version/in_game/visit_1/early_look_grid_key.md"), "1 A: cells 1,1\n")
+    rv.put(rv.c("version/in_game/visit_1/fix_reviews.jsonl"), review)
+    got["open, grid key and fix reviews"] = rv.early("sc_a", rv.c0)
+    rv_exit = M.read_ingame_exit(rv.root, MOD, 1, {"tests": rv.tests})
+    rv2 = Tree(stage="in_game", moves=[IN_GAME_MOVE])
+    rv2.put(rv2.c("version/in_game/visit_1/fix_reviews.jsonl"), review)
+    got["open, fix reviews only"] = rv2.early("sc_a", rv2.c0)
     want = {"none yet": 1, "road back": 2, "open, no driver": 1, "open, lane rows only": 1, "open, driver wrote": 2,
-            "open, grid key only": 1, "open, grid key and lane rows": 1, "open, grid key and driver rows": 2}
+            "open, grid key only": 1, "open, grid key and lane rows": 1, "open, grid key and driver rows": 2,
+            "open, grid key and fix reviews": 1, "open, fix reviews only": 1}
     seen = {k: r.get("before_visit") for k, r in got.items()}
     stamped = all(r.get("item") == ITEM and r.get("by") == "BENCH" and r.get("at") for r in got.values())
     on_disk = len(M._jsonl(os.path.join(tr.root, tr.c(EARLY)))) == 3
     # the grid key alone, before any row: the driver is still owed
     bare = Tree(stage="in_game", moves=[IN_GAME_MOVE])
     bare.put(bare.c("version/in_game/visit_1/early_look_grid_key.md"), "1 A: cells 1,1\n")
-    state = {"grid key, no row yet": M.read_ingame_exit(bare.root, MOD, 1)["state"]}
-    return seen == want and stamped and on_disk and state == {"grid key, no row yet": "absent"}, (seen, stamped,
-                                                                                                  on_disk, state)
+    state = {"grid key, no row yet": M.read_ingame_exit(bare.root, MOD, 1)["state"],
+             "fix reviews beside builder rows": (rv_exit["state"], bool(rv_exit.get("builder_rows")))}
+    want_state = {"grid key, no row yet": "absent", "fix reviews beside builder rows": ("not_met", True)}
+    return seen == want and stamped and on_disk and state == want_state, (seen, stamped, on_disk, state)
 
 
 def t_an_early_row_counts_as_a_row_of_its_visit():
