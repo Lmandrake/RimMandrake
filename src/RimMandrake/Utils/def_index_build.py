@@ -158,17 +158,13 @@ def xml_rows(folder):
 
 def file_defs(path):
     """-> {(element, name)} of one XML file: each element (not an <li>) with a <defName> child. A file that does not
-    parse gives its names with the type "?" (a name-only match), never nothing."""
+    parse gives its names with the type "?" (a name-only match), never nothing. A file that cannot be read raises
+    OSError: the build stops and names it, because an index that silently lacks a mod's defs reads ABSENT for them."""
     try:
         root = ET.parse(path).getroot()
     except ET.ParseError:
-        try:
-            text = open(path, encoding="utf-8-sig", errors="replace").read()
-        except OSError:
-            return set()
-        return {("?", n) for n in NAME.findall(text)}
-    except OSError:
-        return set()
+        with open(path, encoding="utf-8-sig", errors="replace") as fh:
+            return {("?", n) for n in NAME.findall(fh.read())}
     out = set()
     for e in root.iter():
         if not isinstance(e.tag, str) or e.tag == "li":

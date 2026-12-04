@@ -350,7 +350,8 @@
   "src/RimMandrake/rimflow/owner_door.py::spawn_ledger_if_owed::except-returns-empty": 1,
   "src/RimMandrake/rimflow/run_end_wake.py::_door_waiting::except-returns-empty": 1,
   "src/RimMandrake/rimflow/run_end_wake.py::_door_take::except-returns-empty": 1,
-  "src/RimMandrake/rimflow/seat_restart.py::_wake_door::or-empty": 1
+  "src/RimMandrake/rimflow/seat_restart.py::_wake_door::or-empty": 1,
+  "src/RimMandrake/Utils/def_index_build.py::file_defs::or-empty": 1
  },
  "reasons": {
   "src/RimMandrake/rimflow/control_acts_export.py::_copy_rev::except-returns-empty": [
@@ -1465,6 +1466,9 @@
   ],
   "src/RimMandrake/rimflow/seat_restart.py::_wake_door::or-empty": [
    "NOT A COLLAPSE: a session file that cannot be read gives no session id, and the wake marks its lines shown to a key no Stop holds, so the window's next Stop shows them again: a repeat, never a loss (design/specs/2026-12-03-owner-message-door/boundary.md a-wake-with-no-session)"
+  ],
+  "src/RimMandrake/Utils/def_index_build.py::file_defs::or-empty": [
+   "NOT A COLLAPSE: an XML element with no <defName> child is not a def, so it adds no row; a file that cannot be read raises OSError and the build stops naming it (def_index_build.file_defs)."
   ]
  }
 }

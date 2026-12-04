@@ -93,7 +93,7 @@ def read_index(path):
                 continue
             parts = line.split("\t")
             if len(parts) != 4:
-                raise ValueError("%s: a row is not type, defName, packageId, sources: %r" % (path, line[:120]))
+                raise ValueError("%s: a row is not type, defName, packageId, sources: %r" % (path, line))
             by_name.setdefault(parts[1], []).append((parts[0], _norm(parts[2]), parts[3]))
     if not by_name or "full_list" not in head:
         raise ValueError("%s holds no rows or no full_list line" % path)
