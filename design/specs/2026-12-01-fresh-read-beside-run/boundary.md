@@ -39,10 +39,18 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   tree) leaves the clone where the repair left it and prints where the caller's branch was. Found 2026-12-03: the
   reader checked out `sealed-*` from origin, ./publish reset it, and the caller's polish commit fell out of HEAD.
 - **a-withdrawn-finding-ends-the-read.** In its repair session the reader may answer `WITHDRAWN: <reason>` for a sealed
-  finding it no longer holds after reading the rules (it reverses a promise a page states). The seal stays as written;
-  the completion record carries the withdrawal and its reason, and no repair or flag follows. A withdrawal with no
-  reason clears nothing. On 2026-12-02 (e798ca85703) a reader withdrew a sealed TEST GAP twice and the command asked
-  it again each time.
+  finding it no longer holds after reading the rules (it reverses a promise a page states), when the read sealed only
+  that one finding. The seal stays as written; the completion record carries the withdrawal and its reason, and no
+  repair or flag follows. A withdrawal with no reason clears nothing. On 2026-12-02 (e798ca85703) a reader withdrew a
+  sealed TEST GAP twice and the command asked it again each time.
+- **a-withdrawal-names-each-finding-it-drops-and-the-rest-are-repaired.** When a read sealed two or more findings, a
+  withdrawal drops only the findings that it names, one line each (`WITHDRAWN <path>: <reason>`); every other finding is
+  repaired and published, and the answer gives the repair's sha. The completion record carries the repair and the
+  withdrawn paths with their reasons; flags are checked only for the findings that were repaired. A bare
+  `WITHDRAWN: <reason>` beside two or more findings, or a withdrawal of some findings with no published repair of the
+  rest, completes nothing and asks the reader again. Every finding withdrawn by its path ends the read with no repair.
+  On 2026-12-04 (the read of 169c559a2d7) a reader sealed six findings and answered `WITHDRAWN:` with a reason about
+  one of them; the read ended with two FIX and three TEST GAP findings unrepaired and counted complete.
 - **the-stop-guard-reports-only-unread-fixes-made-here.** Stop names the beside command for this session’s published
   fixes that still owe a read, including executable tests in design folders. A built DLL and its stamp
   travel with the fix and the reader sees the source. A flag, a Tweak receipt or an existing sealed read clears the debt.

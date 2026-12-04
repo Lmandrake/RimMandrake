@@ -366,7 +366,8 @@ def read_fix(root, store, sha, paths, reader, repair=None):
                 write_record(path.with_suffix(".repair.json"), {"decision_seal": record["seal_sha256"],
                                                                 "withdrawn": answer.reason, "at": judge.iso()})
                 continue
-            repair_sha = published_sha(root, answer)
+            withdrawn = getattr(answer, "withdrawn", None) or {}
+            repair_sha = published_sha(root, str(answer))
             git(root, "merge-base", "--is-ancestor", sha, repair_sha)
             if repair_sha == sha:
                 raise CouldNotLook("the reader has not published its repair")
@@ -375,6 +376,8 @@ def read_fix(root, store, sha, paths, reader, repair=None):
             from work_bundle import is_code
             receipt = {"decision_seal": record["seal_sha256"], "repair_commit": repair_sha,
                        "paths": [rel for rel in changed if is_code(rel)], "at": judge.iso()}
+            if withdrawn:
+                receipt["withdrawn"] = withdrawn
             write_record(store / repair_sha / ("covered-" + record["seal_sha256"] + ".json"), receipt)
             write_record(path.with_suffix(".repair.json"), receipt)
     return directory
@@ -506,6 +509,52 @@ class Withdrawn:
         self.reason = reason
 
 
+class Repaired(str):
+    """A published repair sha, with the findings that the reader withdrew by path beside it ({path: reason})."""
+
+    def __new__(cls, sha, withdrawn=None):
+        made = super().__new__(cls, sha)
+        made.withdrawn = dict(withdrawn or {})
+        return made
+
+
+WITHDRAWN_PATH = re.compile(r"WITHDRAWN\s+(\S+?):\s*(.*)\Z")
+
+
+def read_answer(answer, findings):
+    """The reader's repair answer -> Withdrawn (every sealed finding dropped) or (sha or None, {path: reason}, words).
+    A finding is dropped only by its own line `WITHDRAWN <path>: <why>`; the bare `WITHDRAWN: <why>` drops the record only
+    when it holds one finding (2026-12-04: one reason about one of six findings ended the whole read unrepaired)."""
+    text = answer.strip()
+    if text.startswith("WITHDRAWN:"):
+        reason = text[len("WITHDRAWN:"):].strip()
+        if not reason:
+            raise CouldNotLook("the reader withdrew its sealed finding and names no reason: run the same command again")
+        if len(findings) > 1:
+            raise CouldNotLook("the reader withdrew with one reason while %d sealed findings stand; a withdrawal names each "
+                               "finding it drops (`WITHDRAWN <path>: <why>`), and the rest are repaired -- run the same "
+                               "command again: it resumes this reader session" % len(findings))
+        return Withdrawn(reason)
+    sha, withdrawn, words = None, {}, []
+    for line in (raw.strip() for raw in text.splitlines()):
+        m = WITHDRAWN_PATH.fullmatch(line)
+        if m:
+            path, why = m.group(1), m.group(2).strip()
+            if path not in findings:
+                raise CouldNotLook("the reader withdrew %s, which is no sealed finding of this read: run the same command "
+                                   "again" % path)
+            if not why:
+                raise CouldNotLook("the reader withdrew %s and names no reason: run the same command again" % path)
+            withdrawn[path] = why
+        elif sha is None and SHA.fullmatch(line):
+            sha = line
+        elif line:
+            words.append(line)
+    if withdrawn and set(withdrawn) == set(findings) and sha is None and not words:
+        return Withdrawn("; ".join("%s: %s" % kv for kv in withdrawn.items()))
+    return sha, withdrawn, words
+
+
 def repair_with_codex(root, store, records):
     record, = records
     findings = {p: d for p, d in record["decisions"].items() if d["decision"] != "PASS"}
@@ -523,9 +572,12 @@ its flags in one commit with ./publish and explicit paths.
 ./publish can wait a long time for a tree-check slot. Wait for it to print PUBLISHED or a refusal;
 never end your turn while ./publish is still running. Do not start or file another reader. Respect owner
 holds and pipe stops.
-Return only the full published sha of your repair after tests pass.
+Return the full published sha of your repair after tests pass, with no other words than the lines below.
 If, after reading the rules and pages, you no longer hold a sealed finding (it reverses a promise that a page states),
-change nothing and return only `WITHDRAWN: <the promise and why the finding was wrong>`.
+change nothing for that finding and name it on its own line: `WITHDRAWN <path>: <the promise and why the finding was
+wrong>`. Each finding that you still hold is repaired and published: then return the full published sha on the first
+line and a `WITHDRAWN <path>:` line for each finding that you dropped. When you drop every finding, return only those
+lines. A withdrawal never covers a finding that it does not name.
 Sealed findings: {json.dumps(findings)}
 """
     branch, head = git(root, "rev-parse", "--abbrev-ref", "HEAD"), git(root, "rev-parse", "HEAD")
@@ -533,15 +585,14 @@ Sealed findings: {json.dumps(findings)}
                                  name=job_name("Fresh read repair", findings, sha))
     if session != record["session"]:
         raise CouldNotLook("repair did not continue the sealed reader session")
-    if answer.strip().startswith("WITHDRAWN:"):
-        reason = answer.strip()[len("WITHDRAWN:"):].strip()
-        if not reason:
-            raise CouldNotLook("the reader withdrew its sealed finding and names no reason: run the same command again")
-        return Withdrawn(reason)
-    if not SHA.fullmatch(answer.strip()):
+    read = read_answer(answer, findings)
+    if isinstance(read, Withdrawn):
+        return read
+    said, withdrawn, words = read
+    if said is None or words:
         raise CouldNotLook("the reader's repair has no published sha yet. The reader said: %s -- run the same command "
                            "again: it resumes this reader session to finish and publish its repair" % answer.strip())
-    landed = published_sha(root, answer.strip())
+    landed = published_sha(root, said)
     from review_identity import parse_makers
     stamps = git(root, "log", "-1", "--format=%(trailers:only,unfold)", landed)
     if session not in parse_makers(stamps)["session"]:
@@ -551,11 +602,11 @@ Sealed findings: {json.dumps(findings)}
         if landed is None:
             raise CouldNotLook("the published repair is missing the reader's maker stamp")
     git(root, "merge-base", "--is-ancestor", sha, landed)
-    fixed = [p for p, d in findings.items() if d["decision"] == "FIX"]
-    gaps = [p for p, d in findings.items() if d["decision"] == "TEST GAP"]
+    fixed = [p for p, d in findings.items() if d["decision"] == "FIX" and p not in withdrawn]
+    gaps = [p for p, d in findings.items() if d["decision"] == "TEST GAP" and p not in withdrawn]
     verify_published_flags(root, landed, fixed, gaps)
     keep_caller(root, branch, head, landed)
-    return landed
+    return Repaired(landed, withdrawn)
 
 
 def keep_caller(root, branch, head, landed):

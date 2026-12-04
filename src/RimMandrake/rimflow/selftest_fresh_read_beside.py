@@ -482,7 +482,9 @@ class ReaderTests(unittest.TestCase):
     def test_a_withdrawn_finding_ends_the_read_without_a_repair(self):
         # 2026-12-02 (e798ca85703): the reader sealed a TEST GAP, then in its repair session found that the finding
         # reversed a promise its page states; it published nothing, and "run the same command again" repeated forever
-        verdict = {p: {"decision": "TEST GAP", "case": "case", "repair": "make the case refuse"} for p in self.paths}
+        # one sealed finding: the bare `WITHDRAWN: <why>` names it (two or more findings: each by its path, test below)
+        verdict = {self.paths[0]: {"decision": "TEST GAP", "case": "case", "repair": "make the case refuse"},
+                   self.paths[1]: {"decision": "PASS"}}
         prompts, answers = [], iter(["WITHDRAWN:", "WITHDRAWN: boundary.md promises the opposite of the sealed repair"])
 
         def resume(_, prompt, *, resume, name=None):
@@ -497,12 +499,76 @@ class ReaderTests(unittest.TestCase):
                 self.read(lambda _: ("independent-session", verdict), repair=repair)
             self.assertFalse(self.module.completed(self.store, self.sha, self.paths))
             self.read(lambda _: self.fail("the sealed finding was read again"), repair=repair)
-        self.assertIn("WITHDRAWN:", prompts[0])
+        self.assertIn("WITHDRAWN <path>:", prompts[0])
         self.assertTrue(self.module.completed(self.store, self.sha, self.paths))
         receipts = [json.loads(p.read_text()) for p in (self.store / self.sha).glob("*.repair.json")]
         self.assertEqual(len(receipts), 1)
         self.assertIn("promises the opposite", receipts[0]["withdrawn"])
         self.assertNotIn("repair_commit", receipts[0])
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.sha)
+
+    def test_a_withdrawal_names_each_finding_it_drops_and_the_rest_are_repaired(self):
+        # 2026-12-04 (fresh read of 169c559a2d7): the reader sealed six findings, then answered `WITHDRAWN: <why>` for
+        # the one in Black.cs; read_fix took that answer for the whole record, so two FIX and three TEST GAP findings
+        # ended the read with no repair and the read counted as complete
+        code, test = self.paths
+        verdict = {code: {"decision": "FIX", "case": "a wrong result", "repair": "fix it"},
+                   test: {"decision": "TEST GAP", "case": "a gap", "repair": "cover it"}}
+        prompts = []
+        answers = iter(["WITHDRAWN: code.py reverses a promise that boundary.md states",
+                        "WITHDRAWN selftest_example.py: no sealed case remains"])
+        repaired = []
+
+        def resume(_, prompt, *, resume, name=None):
+            prompts.append(prompt)
+            if repaired:
+                (self.root / test).write_text("assert True, 'the gap is covered'\n")
+                self.git("add", test)
+                self.git("commit", "-qm", "Cover the gap", "-m", f"Made-in-session: {resume}")
+                landed = self.git("rev-parse", "HEAD")
+                self.git("update-ref", "refs/remotes/origin/main", landed)
+                return resume, "%s\nWITHDRAWN code.py: boundary.md promises the opposite of the sealed repair" % landed
+            return resume, next(answers)
+
+        def repair(records):
+            return self.module.repair_with_codex(self.root, self.store, records)
+
+        with patch.object(self.module, "check_stops"), patch.object(self.module, "codex_call", side_effect=resume):
+            # one reason for two findings: nothing is withdrawn, nothing completes, the reader is asked again
+            with self.assertRaisesRegex(self.module.CouldNotLook, "names each finding"):
+                self.read(lambda _: ("independent-session", verdict), repair=repair)
+            self.assertFalse(self.module.completed(self.store, self.sha, self.paths))
+            # a withdrawal of one finding by its path, and no published repair of the other: still not complete
+            with self.assertRaisesRegex(self.module.CouldNotLook, "no published sha"):
+                self.read(lambda _: self.fail("the sealed finding was read again"), repair=repair)
+            self.assertFalse(self.module.completed(self.store, self.sha, self.paths))
+            repaired.append(True)
+            self.read(lambda _: self.fail("the sealed finding was read again"), repair=repair)
+        self.assertIn("WITHDRAWN <path>:", " ".join(prompts[0].split()))
+        self.assertTrue(self.module.completed(self.store, self.sha, self.paths))
+        receipts = [json.loads(p.read_text()) for p in (self.store / self.sha).glob("*.repair.json")]
+        self.assertEqual(len(receipts), 1)
+        self.assertEqual(receipts[0]["repair_commit"], self.git("rev-parse", "HEAD"))
+        self.assertEqual(list(receipts[0]["withdrawn"]), [code])
+        self.assertIn("promises the opposite", receipts[0]["withdrawn"][code])
+
+    def test_every_finding_withdrawn_by_its_path_ends_the_read_without_a_repair(self):
+        code, test = self.paths
+        verdict = {code: {"decision": "FIX", "case": "a wrong result", "repair": "fix it"},
+                   test: {"decision": "TEST GAP", "case": "a gap", "repair": "cover it"}}
+
+        def resume(_, prompt, *, resume, name=None):
+            return resume, ("WITHDRAWN code.py: boundary.md promises the opposite\n"
+                            "WITHDRAWN selftest_example.py: the page names no such case")
+
+        with patch.object(self.module, "check_stops"), patch.object(self.module, "codex_call", side_effect=resume):
+            self.read(lambda _: ("independent-session", verdict),
+                      repair=lambda records: self.module.repair_with_codex(self.root, self.store, records))
+        self.assertTrue(self.module.completed(self.store, self.sha, self.paths))
+        receipt, = [json.loads(p.read_text()) for p in (self.store / self.sha).glob("*.repair.json")]
+        self.assertNotIn("repair_commit", receipt)
+        self.assertIn("promises the opposite", receipt["withdrawn"])
+        self.assertIn("names no such case", receipt["withdrawn"])
         self.assertEqual(self.git("rev-parse", "HEAD"), self.sha)
 
     def test_blind_provider_refuses_a_tool_result(self):
@@ -696,6 +762,13 @@ def t_a_withdrawn_finding_ends_the_read():
     return ReaderTests("test_a_withdrawn_finding_ends_the_read_without_a_repair")
 
 
+def t_a_withdrawal_names_each_finding_it_drops_and_the_rest_are_repaired():
+    return unittest.TestSuite((
+        ReaderTests("test_a_withdrawal_names_each_finding_it_drops_and_the_rest_are_repaired"),
+        ReaderTests("test_every_finding_withdrawn_by_its_path_ends_the_read_without_a_repair"),
+    ))
+
+
 def t_every_codex_call_carries_a_name_in_words_for_the_fleet_page():
     return ReaderTests("test_every_codex_call_carries_a_name_in_words_for_the_fleet_page")
 
@@ -728,6 +801,7 @@ def main():
         ReaderTests("test_an_unstamped_answer_with_two_stamped_repairs_stays_unfinished"),
         t_the_stop_guard_reports_only_unread_fixes_made_here(),
         t_a_withdrawn_finding_ends_the_read(),
+        t_a_withdrawal_names_each_finding_it_drops_and_the_rest_are_repaired(),
         t_every_codex_call_carries_a_name_in_words_for_the_fleet_page(),
         ReaderTests("test_check_stops_and_completed_normalize_dot_slash_and_abs_paths"),
         ReaderTests("test_mod_concept_checks_receive_version_inputs_in_packet"),
