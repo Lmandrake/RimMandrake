@@ -54,6 +54,11 @@ judge and can see the problem... friggin fix it! You're about to fail the mod an
   with `fix_chain_ended`, no `fix_reader_owed`, and a reason that carries `FIX_CHAIN_ENDED`.
 - **the-visit-exit-reads-the-chain.** The same for a visit's mod fix made in the sitting: `fix_readers_owed`, met
   after a validator's `sound`, and `fix_chain_ended` after a second fix.
+- **a-visit-readers-fix-follows-the-mod-into-the-next-visit.** A reader's `fixed` row in an earlier visit's
+  `fix_reviews.jsonl` (the steward fixed a mod fix, then sent the mod to a new visit, whose rows carry no MOD line that
+  names it) keeps its validator owed in each later visit's exit: `fix_readers_owed` names the first fix, read on the
+  reviews of every visit up to that one; a row by the reader itself is not counted; a validator's `sound` in any of
+  those visits reads met; its second fix reads `fix_chain_ended`.
 - **the-tick-sends-an-ended-chain-to-the-conductor.** An exit not met whose reasons carry `FIX_CHAIN_ENDED` gets the
   decision `fix_chain_ended` and no steward run (a steward would be the third reader); an exit not met without it gets
   its steward as before.

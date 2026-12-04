@@ -6169,6 +6169,37 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
             why.append("in-game check %s: its row names no mod_sha (the build it ran)" % t)
         elif not SHA_RE.match(str(r.get("mod_sha"))):
             why.append("in-game check %s: its mod_sha %r is not a commit hash (7 to 40 hex)" % (t, r.get("mod_sha")))
+    # a reader's fix in an earlier visit owes its validator here: the steward that fixed a mod fix sends the mod to a new
+    # visit, whose rows carry no MOD line that names the fix (Ignition visits 1 and 2, 2026-12-04: b7f57b81). Its chain
+    # reads on the reviews of every visit up to this one (review_state).
+    try:
+        done = [str(o.get("fix")) for o in owed] + [str(c) for c in sound] + list(out.get("fix_chain_ended") or [])
+        ks = visit_numbers(root, mod)
+        allrev = [x for k in ks if k <= n for x in fix_reviews(os.path.join(
+            mod_dir(root, mod), INGAME_DIR, "visit_%d" % k, FIX_REVIEWS))]
+        for k in ks:
+            if k >= n:
+                continue
+            for x in fix_reviews(os.path.join(mod_dir(root, mod), INGAME_DIR, "visit_%d" % k, FIX_REVIEWS)):
+                key = str(x.get("fix") or "").strip() if isinstance(x, dict) else ""
+                if str(x.get("verdict", "")).lower() != READER_FIXED or not key or any(
+                        _names({"fix": d}, key) for d in done):
+                    continue
+                done.append(key)
+                rs = review_state(allrev, key, "the run that made %s" % key)
+                if rs["state"] == "sound":
+                    sound.append(key)
+                elif rs["state"] == "ended":
+                    out.setdefault("fix_chain_ended", []).append(key)
+                    why.append(rs["why"])
+                else:
+                    owed.append({"check": None, "fix": key, "why": rs["why"]})
+                    why.append("the mod fix %s was fixed by its reader in visit %d and owes one fresh validator (%s): a "
+                               "run that made neither fix reads only that commit, once, and writes %s/%s" % (
+                                   key, k, rs["why"], rel(mod, base), FIX_REVIEWS))
+    except (OSError, ValueError) as e:
+        why.append("the fix reviews of the earlier visits could not be read (%s): whether a validator is owed is "
+                   "unknown" % e)
     # a check not counted sends nothing back unless its bar is left undecided: no other in-game check of that bar reads
     # a counted PASS or a MOD FAIL (a FAIL decides its bar too)
     undecided = {}

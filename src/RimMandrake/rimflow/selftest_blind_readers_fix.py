@@ -107,6 +107,30 @@ def t_the_visit_exit_reads_the_chain():
             and any(M.FIX_CHAIN_ENDED in w for w in ended["why"])), (owed["why"], good["why"], ended["why"])
 
 
+def t_a_visit_readers_fix_follows_the_mod_into_the_next_visit():
+    # Ignition, 2026-12-04: the steward of visit 1 fixed a mod fix (b7f57b81) and sent the mod to visit 2; visit 2 ran
+    # every check again, so no row there carries the MOD line that would name the fix, and its validator was never owed
+    fx = W.MOD_FIX["commit"]
+    root = W.visit("vn_carry", W.mod_fixed(), reviews=[fixed(W.READER, fx, S1)])
+    v2 = "design/concepts/%s/version/in_game/visit_2/" % W.MOD
+    W.put(root, v2 + "rows.jsonl", W.lines(W.ALL_PASS))
+    W.put(root, v2 + "strange.jsonl", "")
+    W.put(root, v2 + "SUMMARY.md", "# visit 2\n\n## Exit\n```\ningame_rows: {c1: pass, c2: pass, c3: pass}\n"
+          "strange_open: 0\nsavegame: %s\nexit_met: true\n```\n" % os.path.join(root, "saves", "w.rws"))
+    owed = M.read_ingame_exit(root, W.MOD, 2)
+    W.put(root, v2 + "fix_reviews.jsonl", W.lines([said(W.READER, S1)]))     # the reader itself: not counted
+    own = M.read_ingame_exit(root, W.MOD, 2)
+    W.put(root, v2 + "fix_reviews.jsonl", W.lines([said(R2, S1)]))
+    good = M.read_ingame_exit(root, W.MOD, 2)
+    W.put(root, v2 + "fix_reviews.jsonl", W.lines([fixed(R2, S1, S2)]))
+    ended = M.read_ingame_exit(root, W.MOD, 2)
+    return (owed["state"] == "not_met" and [o["fix"] for o in owed.get("fix_readers_owed") or []] == [fx]
+            and any(S1 in w for w in owed["why"]) and own["state"] == "not_met"
+            and good["state"] == "met" and fx in (good.get("fix_readers_sound") or [])
+            and ended["state"] == "not_met" and ended.get("fix_chain_ended") == [fx]
+            and not ended.get("fix_readers_owed")), (owed["why"], own["why"], good["why"], ended["why"])
+
+
 def t_the_tick_sends_an_ended_chain_to_the_conductor():
     why = M.FIX_CHAIN_ENDED + "reader a fixed this fix at x, and its validator b fixed again at y"
     row = {"mod": W.MOD, "decision": "exit_not_met", "stage": "in_game", "visit": 1, "why": why}
@@ -327,6 +351,7 @@ def _mutants():
             ("the chain never ends", M, "review_state", no_chain_end),
             ("a continuation of the fixer may validate", M, "review_state", no_lineage),
             ("the tick never sees an ended chain", MA, "_fix_chain_ended", lambda f: None),
+            ("a later visit forgets an earlier visit's reader fix", M, "visit_numbers", lambda root, mod: []),
             ("the judge's fix not read", CJ, "judge_fix", judge_passes),
             ("the coverage chain never ends", CJ, "judge_fix", no_cov_chain),
             ("the judge is read-only again", CJ, "judge_tail", lambda name, schema, may_fix=False: real_tail(name, schema)),
@@ -351,7 +376,7 @@ def missed_mutants(tests):
 def main():
     tests = [t_a_readers_fix_is_no_pass_and_owes_one_fresh_validator, t_the_validator_starts_fresh_and_made_no_fix,
              t_the_chain_ends_at_the_second_fix, t_the_blind_exit_reads_the_chain, t_the_visit_exit_reads_the_chain,
-             t_the_tick_sends_an_ended_chain_to_the_conductor, t_the_steward_brief_lets_the_reader_fix,
+             t_a_visit_readers_fix_follows_the_mod_into_the_next_visit, t_the_tick_sends_an_ended_chain_to_the_conductor, t_the_steward_brief_lets_the_reader_fix,
              t_the_coverage_judge_may_fix_and_its_second_reader_reads_only, t_the_coverage_prompts_carry_the_fix_rule,
              t_a_judges_fix_is_no_pass_and_no_refusal, t_a_judges_fix_outside_scenes_is_no_fix,
              t_the_coverage_chain_ends_at_the_second_fix]
