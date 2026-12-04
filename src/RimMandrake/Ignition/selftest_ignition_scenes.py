@@ -276,14 +276,15 @@ class ReadingRegressions(unittest.TestCase):
                 super().__init__()
                 self.tick, self.walk, self.retreat = 0, None, None
                 self.warning = warning
+                self.walk_orders = []
                 self.comparisons, self.retreat_reads = [], []
                 record_job = self.act.job
 
                 def job(pawn, order, **kwargs):
-                    # the walk-in order is u's first Goto (sc_breathing._hold sends a pawn again when an idle wander took it
-                    # off its way; repair 2026-12-04)
-                    if (pawn, order) == ("u", "Goto") and self.walk is None:
-                        self.walk = self.tick
+                    if (pawn, order) == ("u", "Goto"):
+                        self.walk_orders.append(kwargs["cell"])
+                        if self.walk is None:
+                            self.walk = self.tick
                     if (pawn, order) == ("r", "Goto") and self.walk is not None and self.retreat is None:
                         if kwargs["cell"] == (ORIGIN[0] + breathing.REFUGE_X, ORIGIN[1] + breathing.WALK["r"][1]):
                             self.retreat = self.tick
@@ -298,6 +299,13 @@ class ReadingRegressions(unittest.TestCase):
 
             def _answer(self, target, path):
                 value = super()._answer(target, path)
+                if target == "u" and self.walk_orders:
+                    x, z = self.walk_orders[0]
+                    if path == "positionInt":
+                        # An idle wander takes u off its cell until a corrective Goto arrives.
+                        value.v = "%d,0,%d" % (x + (len(self.walk_orders) == 1), z)
+                    if path == "jobs.curJob.def.defName" and len(self.walk_orders) == 1:
+                        value.v = "GotoWander"
                 if (target, path) == ("r", S.comp(S.BREATH, "warnedTick")):
                     tick = self.tick - self.walk
                     value.v = self.warning if tick >= self.warning else -1
@@ -314,6 +322,9 @@ class ReadingRegressions(unittest.TestCase):
             with self.subTest(warning=warning):
                 session = Session(warning)
                 breathing.collect(session, K.Reader(session))
+                x, z = breathing.WALK["u"]
+                walk_cell = (ORIGIN[0] + x, ORIGIN[1] + z)
+                self.assertIn(walk_cell, session.walk_orders[1:], "u needs a corrective Goto after wandering")
                 self.assertEqual(session.comparisons, [1500])
                 self.assertEqual(session.retreat - session.walk, warning)
                 # Later diagnostics may also read r.dose.
