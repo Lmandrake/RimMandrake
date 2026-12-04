@@ -54,7 +54,7 @@ DEFAULT_RX = r"^cmd:.*(selftest_|_accept\.py)"
 REVIEW_CHECK = "cmd:python3 src/RimMandrake/rimflow/new_machinery_review.py holds "
 RECEIPT_RX = re.compile(r"\[consult\] receipt job (\S+)")
 # Hang guard (the class of call_deadline_lint.py) for one `systemctl --user is-active` read.
-SYSTEMCTL_TIMEOUT_S = 60  # budget: class=hang
+SYSTEMCTL_TIMEOUT_S = 60  # budget: class=call
 # budget: danger=a probe that cures nothing (Codex down, or its rollout shape changed) would be sent again on every
 # budget: 10-min tick, 144 Codex calls a day that spend his share for no reading; evidence: concrete case, the probe
 # budget: raises on any Codex failure (agent_runner.codex_probe). A probe that cures the reading keeps it fresh for the
@@ -62,7 +62,7 @@ SYSTEMCTL_TIMEOUT_S = 60  # budget: class=hang
 # budget: probes at once (a stale reading costs at most one tick).
 PROBE_SPACING_S = 3600
 # Hang guard for the scratch clone and the diff (a git call on a 4 GB tree under load).
-GIT_TIMEOUT_S = 3600  # budget: class=hang
+GIT_TIMEOUT_S = 3600  # budget: class=call
 
 
 def _one(s, n):

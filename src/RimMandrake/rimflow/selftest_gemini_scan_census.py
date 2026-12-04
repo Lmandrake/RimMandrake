@@ -15,7 +15,7 @@ PROG = os.path.join(HERE, "gemini_scan_census.py")
 ROWS = "src/RimMandrake/Utils/pipeline_tests.d/pipeline_files"
 RECS = "infrastructure/state/code_review"
 FAILS = []
-CALL_S = 600  # hang guard on one census run of a tiny tree (measured well under 1 s); a hung run is the danger
+CALL_S = 600  # budget: class=call (one census run of a tiny tree; a hung run is the danger)
 
 
 def check(ok, what, got=None):
