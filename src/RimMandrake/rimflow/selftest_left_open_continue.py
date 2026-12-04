@@ -299,6 +299,7 @@ def t_a_continuation_that_landed_nothing_is_an_alarm():
                    continue_root_item=item, continue_n=1)
     land(base + 200, "ledger: %s note" % item, path="infrastructure/state/ledger/events/BENCH.jsonl")
     land(base + 250, "RIMMANDRAKE_SOME_OTHER_ITEM_ENTIRELY: its own work")
+    land(base + 650, "%s: work another run published after this one ended (ended %d)" % (item, base + 600))
     open(LOG, "w").close()
     p, res = go(rec, {"state": "claimed", "notes": [dict(note(CLAIMS_PROGRESS, base + 500), id=item)]},
                 gates=landing_gates(), now=base + 700)
@@ -468,10 +469,14 @@ def test_launch_records_opt_in():
     import subprocess
     orig = role_launch.unit_state
     role_launch.unit_state = lambda unit, runner=subprocess.run: "not-found"
+    import run_host
+    bind = run_host.bind_account
     try:
-        rc, text = DH.launch("BENCH", ITEM, "Build it.", "opus", None, 5, now=T0 + 5000, runner=runner, known={ITEM},
-                             clone=clone, events_dir=os.path.join(TMP, "events"),
-                             skip_launch_checks="selftest", extra={"continue_on_cap": 2})
+        # the login at launch is the test's own reading: ./publish refuses a check that reads the live account
+        with patch.object(run_host, "bind_account", side_effect=lambda picked: bind(picked, lambda: "system")):
+            rc, text = DH.launch("BENCH", ITEM, "Build it.", "opus", None, 5, now=T0 + 5000, runner=runner,
+                                 known={ITEM}, clone=clone, events_dir=os.path.join(TMP, "events"),
+                                 skip_launch_checks="selftest", extra={"continue_on_cap": 2})
     finally:
         role_launch.unit_state = orig
     m = re.match(r"DETACHED (\S+)", text or "")
