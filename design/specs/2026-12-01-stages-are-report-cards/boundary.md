@@ -179,6 +179,9 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   record moves back and no run ends for it.
 - **the-walk-brief-waits-for-the-other-cards.**
   The walk-brief reader is started only when every other card before his walk is complete.
+- **a-hand-launched-builder-gets-its-judge-beside.**
+  A live run on the mod whose item's verb is BUILD is the version's builder, whether the tick or the Conductor
+  launched it: the blind card's judge is started beside it. Any other live run on the mod still holds the judge.
 - **an-earlier-card-met-again-completes-in-a-later-stage.**
   In Stages 4 and 5 and in the in-game stage, an earlier card that a later change opened, and whose exit reads met on
   the mod now, is completed again by the program with no move. The stage's own card completes only by its own exit.

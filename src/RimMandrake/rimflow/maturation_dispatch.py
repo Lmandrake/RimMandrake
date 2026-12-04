@@ -339,6 +339,14 @@ def view_tokens(r):
     return 0
 
 
+def is_build_item(item):
+    """A run whose item's verb (slot 2 of PROJECT_VERB_INTENTION_TWIST) is BUILD builds the mod it is placed on: the
+    version's builder, whether the tick or the Conductor launched it (Ignition 0.1.0, 2026-12-03: a hand-launched builder
+    read as a foreign writer, and the blind card's judge never started beside it)."""
+    parts = str(item or "").split("_")
+    return len(parts) > 2 and parts[1] == "BUILD"
+
+
 def live_unit_facts(runs, beside=()):
     """-> {"live_units", "lane_units", "id_units"} of a mod's placed runs (maturation_now.runs_for_mods). live_units: the
     live runs placed on the mod, but a lane run beside its files. lane_units: those the ticket lane launched. id_units:
@@ -347,6 +355,7 @@ def live_unit_facts(runs, beside=()):
     (RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK)."""
     live = [r["unit"] for r in runs if r.get("live") and r["unit"] not in beside]
     return {"live_units": live,
+            "build_units": [r["unit"] for r in runs if r["unit"] in live and is_build_item(r.get("item"))],
             "lane_units": [r["unit"] for r in runs if r.get("live") and r.get("lane") == LIST_LANE
                            and r["unit"] not in beside],
             "id_units": [r["unit"] for r in runs if r["unit"] in live and r.get("by") == MN.BY_ITEM_ID]}
@@ -2873,7 +2882,7 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None):
         put("blind", "the detached-run records could not be read; nothing launches on a blind reading",
             "the run records are unreadable, so the Dispatch step launches nothing on it")
         return False
-    builders = [u for u in live if u in builder_units(s)]
+    builders = [u for u in live if u in builder_units(s) or u in (f.get("build_units") or [])]
     cv = f.get("certificate")
     if [u for u in live if u not in builders] or (builders and isinstance(cv, dict) and not cv.get("ok", True)):
         # a red certificate with the builder live: the builder repairs it, so no judge and no second builder start

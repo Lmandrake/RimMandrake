@@ -278,6 +278,26 @@ def t_a_judge_owed_and_not_asked_is_started():
               "live starts nothing (%s; %s; %s; %s)" % (beside, judge, fence, red_cert))
 
 
+def t_a_hand_launched_builder_gets_its_judge_beside():
+    # Ignition 0.1.0, 2026-12-03 4:21 PM PST: the Conductor launched the version's builder by hand (detached_helper, item
+    # RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR); the tick knew only its own launches as builders, so it read
+    # the run as a foreign writer and waited ("live (wait) for 95 min ... (blind cycle 1)"): the blind card's judge never
+    # started beside it and the live gate could not open while the builder lived
+    unit = "rm-detached-bench-rimmandrake-build-ignition-first-version-1"
+    runs = [{"unit": unit, "live": True, "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR"},
+            {"unit": "rm-fix-1", "live": True, "item": "RIMMANDRAKE_FIX_IGNITION_SMOKE_PAINT_ORDINAL"}]
+    lf = MD.live_unit_facts(runs[:1])
+    rows, launches = MD.decide(cfg(), {"mods": {MOD: {}}}, {MOD: blind_facts(**lf)}, NOW)
+    hand = (rows[0]["decision"], rows[0].get("beside"), list(launches))
+    rows, launches = MD.decide(cfg(), {"mods": {MOD: {}}}, {MOD: blind_facts(**MD.live_unit_facts(runs))}, NOW)
+    fixer = (rows[0]["decision"], list(launches))
+    return ok(lf.get("build_units") == [unit] and hand[0] in ("launch", "cert_rerun") and hand[1] == [unit]
+              and MOD in hand[2] and fixer == ("live", []),
+              "a-hand-launched-builder-gets-its-judge-beside: a live run on the mod whose item's verb is BUILD (the "
+              "version's builder, launched by the tick or by hand) gets the blind card's judge beside it; another live "
+              "run on the mod (a fix) still holds the judge (%s; %s)" % (hand, fixer))
+
+
 def t_a_stopped_look_is_read_by_its_cause():
     """The tick's look launched cycle 1 and ended STOPPED: its judge_loop record says why. Ignition 2026-12-03 read
     'ended and wrote no record' on a real_stop (the fixer found the refused fault already repaired) and paused."""
@@ -3409,6 +3429,7 @@ def main(argv=None):
              t_a_failed_line_item_opens_its_cards,
              t_the_walk_brief_waits_for_the_other_cards,
              t_an_earlier_card_met_again_completes_in_a_later_stage,
+             t_a_hand_launched_builder_gets_its_judge_beside,
              t_a_hold_reaches_a_live_run,
              t_a_passed_spend_line_reaches_a_live_run,
              t_a_live_builders_launch_cap_is_not_its_spend,
