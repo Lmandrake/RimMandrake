@@ -7,6 +7,8 @@ launch_fleet.ps1 — open the fleet's windows, each Windows Terminal window plac
                                 launched FIRST so it is up before any seat, and independent of all)
     TOP-RIGHT    EMERGENCY     (small floating window, D:\Luke\dev)
     BOTTOM-LEFT  CONDUCTOR     (green — with the owner)
+    BOTTOM-RIGHT MESSENGER     (cyan — the owner's small Sonnet window: status, the door, his stops;
+                                the retired FOUNDRY seat's tile)
 
 Redesign #4, 2026-08-27: the four-seat fleet (DECIDE/CHECK/BUILD/REP quadrants) is
 retired, the status board stays removed, and the queue publisher loop is gone too —
@@ -86,7 +88,7 @@ Normally invoked by the Desktop shortcut written by install_fleet_shortcut.py.
 #>
 param(
     [int]$Gap = 0,
-    [string[]]$Seats = @('SERVER', 'HESTIA', 'ARTIST', 'EMERGENCY', 'BENCH'),
+    [string[]]$Seats = @('SERVER', 'HESTIA', 'ARTIST', 'EMERGENCY', 'MESSENGER', 'BENCH'),
     [int]$TimeoutSec = 30,
     [int]$DelaySec = 0,
     [switch]$Test,
@@ -219,7 +221,7 @@ $place = [ordered]@{
     SERVER    = @(($X + 1899), ($Y + 465), 1000, 374)
     EMERGENCY = @(($X + 2909), ($Y + 465),  923, 374)
     BENCH     = @(($X + 24),   ($Y + 900), 1835, 1151)
-    FOUNDRY   = @(($X + 1899), ($Y + 901), 1930, 1151)
+    MESSENGER = @(($X + 1899), ($Y + 901), 1930, 1151)   # the retired FOUNDRY seat's tile
 }
 
 # The wt profile name IS the live window title (no --title override on a real
@@ -232,6 +234,7 @@ $titleFor = [ordered]@{
     ARTIST    = 'Artist'
     SERVER    = 'Server'
     EMERGENCY = 'EMERGENCY'
+    MESSENGER = 'MESSENGER'
     BENCH     = 'CONDUCTOR'      # seat BENCH's tile is named CONDUCTOR (install_wt_seat_profiles.py TILE_NAME)
     FOUNDRY   = 'AGENT FOUNDRY'
 }
