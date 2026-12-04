@@ -20,8 +20,121 @@ namespace RimMandrake.Ignition.SelfTest
             return col;
         }
 
+        /// <summary>The smoke column on a map after `steps` air steps of the real plume kernel (Game/Air.cs TickAir: one
+        /// RM_PlumeKernel per layer, stepped every AirStepTicks with the weather wind; the column is the kernel's
+        /// OutdoorDensity per cell, as Air.cs WriteAirFields reads it). emit(step) gives that step's emissions.</summary>
+        internal static double[] PlumeColumn(int w, int h, Func<int, List<SmokeEmission>> emit, int fromStep, int toStep,
+            WindSample wind, RM_PlumeKernel k)
+        {
+            for (int s = fromStep; s <= toStep; s++)
+                k.Step(s * IgnitionMath.AirStepTicks, wind, emit(s));
+            var col = new double[w * h];
+            for (int z = 0; z < h; z++)
+                for (int x = 0; x < w; x++)
+                    col[z * w + x] = k.OutdoorDensity(new Cell2(x, z));
+            return col;
+        }
+
+        /// <summary>Emissions of `perStep` in total spread evenly over a rect (Game/Air.cs: a declared source's amount is
+        /// shared by its cells).</summary>
+        internal static List<SmokeEmission> RectEmission(int x0, int z0, int w, int h, double perStep, SmokeMaterialKind m)
+        {
+            var list = new List<SmokeEmission>(w * h);
+            if (perStep <= 0) return list;
+            double each = perStep / (w * h);
+            for (int z = z0; z < z0 + h; z++)
+                for (int x = x0; x < x0 + w; x++) list.Add(new SmokeEmission(new Cell2(x, z), each, m));
+            return list;
+        }
+
+        /// <summary>The staged pall of sc_red_sun (Defs/Fixtures RM_IgnitionFixture_PallScript: a declared Overhead
+        /// SmokeSource over PallSide x PallSide cells, none +0..+900, low +900..+2400, high +2400..+4800, none after),
+        /// read at the scene's four samples (+600 clear, +2100 mid, +4500 thick, +9000 dispersed) on the dense stage
+        /// save's 200 x 200 map in an ordinary wind. Returns the sky redness at each sample.</summary>
+        internal const int PallSide = 61;
+        internal const double PallLowAmount = 40.0, PallHighAmount = 150.0;
+        internal static double[] StagedPallRedness(double low, double high, int side, out double[] cover, double windStrength = 8.0)
+        {
+            const int M = 200;
+            var k = new RM_PlumeKernel();
+            var wind = new WindSample(windStrength, 90.0);
+            int x0 = 100 - side / 2, z0 = 100 - side / 2;
+            Func<int, List<SmokeEmission>> emit = st =>
+            {
+                int rel = st * IgnitionMath.AirStepTicks;
+                double a = rel < 900 ? 0.0 : rel < 2400 ? low : rel < 4800 ? high : 0.0;
+                return RectEmission(x0, z0, side, side, a, SmokeMaterialKind.Tar);
+            };
+            int[] at = { 600, 2100, 4500, 9000 };
+            var red = new double[at.Length];
+            cover = new double[at.Length];
+            int done = 0;
+            var s = new RM_IgnitionSettingsData();
+            for (int i = 0; i < at.Length; i++)
+            {
+                int to = at[i] / IgnitionMath.AirStepTicks;
+                double[] col = PlumeColumn(M, M, emit, done + 1, to, wind, k);
+                done = to;
+                cover[i] = RM_SkyKernel.PallCover(col, M, M);
+                red[i] = RM_SkyKernel.MapRedness(col, M, M, s);
+            }
+            return red;
+        }
+
+        /// <summary>A grass fire's local bank (Game/Air.cs CollectFireEmissions: each burning dry-grass cell emits
+        /// FuelCatalog Dry smoke 0.28 per air step at head height) after `steps` air steps on a 200 x 200 map.</summary>
+        internal static double LocalBankRedness(int fw, int fh, int steps, out double cover, double windStrength = 8.0)
+        {
+            const int M = 200;
+            var k = new RM_PlumeKernel();
+            FuelCatalog.TryGetProfile(FuelKind.Dry, out FuelProfile dry);
+            Func<int, List<SmokeEmission>> emit = st => RectEmission(60, 100, fw, fh, dry.Smoke * fw * fh, SmokeMaterialKind.Grass);
+            double[] col = PlumeColumn(M, M, emit, 1, steps, new WindSample(windStrength, 90.0), k);
+            cover = RM_SkyKernel.PallCover(col, M, M);
+            return RM_SkyKernel.MapRedness(col, M, M, new RM_IgnitionSettingsData());
+        }
+
         public static void Run(TestRunner t)
         {
+            // bar red_sun: "A player sees the sky and light on water warm toward red as smoke thickens and clear as the pall
+            // disperses"; plan.md §Red sun: "Sample optical density of the pall along the light path ... Keep map
+            // readability". The game has one sky colour per map, so the sky follows the share of the map's sky that the
+            // pall covers. A grass fire's own bank leaves the map readable (his early look, 2026-12-04, measured on 1.6: a
+            // local bank turned the whole map's sky 98% red and hid the grey smoke in the tint); the staged broad pall of
+            // sc_red_sun reads amber-to-red at its thick sample and clears after. Real plume kernel, real sky kernel.
+            t.RunCase("sky/a_fire_bank_leaves_the_sky_readable_a_broad_pall_reddens_it", () =>
+            {
+                const double readable = 0.25;   // Tint: a = 2 x redness, so under 0.25 the light moves less than half the way to amber
+                const double warm = 0.50;       // Tint: at 0.5 the light has gone the whole way to amber (red follows)
+                double worstLocal = 0.0;
+                string worstLine = "";
+                // winds: near calm, ordinary, a gale (RM_WindKernel strengths; the sky reads the whole plume however far it runs)
+                foreach (double ws in new[] { 2.0, 8.0, 18.0 })
+                    foreach ((int fw, int fh) in new[] { (3, 3), (10, 8) })
+                        foreach (int steps in new[] { 13, 23, 40, 90 })   // 90 air steps: past RM_PlumeKernel.LifetimeSteps twice, the steady bank
+                        {
+                            double r = LocalBankRedness(fw, fh, steps, out double cv, ws);
+                            Console.WriteLine($"  local_bank {fw}x{fh} wind {ws} after {steps} steps: cover {cv:G3}, redness {r:F3}");
+                            if (r > worstLocal) { worstLocal = r; worstLine = $"{fw}x{fh} wind {ws} at {steps} steps"; }
+                        }
+                // a bigger fire warms the sky more (a grass fire of 400 cells: the smoke thickens, the sky follows)
+                double big = LocalBankRedness(20, 20, 23, out double bigCover);
+                Console.WriteLine($"  local_bank 20x20 after 23 steps: cover {bigCover:G3}, redness {big:F3} (must exceed the 10x8 bank's)");
+                TestRunner.AssertTrue(big > LocalBankRedness(10, 8, 23, out _), "a bigger fire's smoke warms the sky more");
+                double[] red = null;
+                double[] cover = null;
+                string pallLine = "";
+                foreach (double ws in new[] { 2.0, 8.0, 18.0 })
+                {
+                    double[] rw = StagedPallRedness(PallLowAmount, PallHighAmount, PallSide, out double[] cw, ws);
+                    Console.WriteLine($"  staged_pall {PallSide}x{PallSide} wind {ws} low {PallLowAmount} high {PallHighAmount}: redness clear {rw[0]:F3} mid {rw[1]:F3} thick {rw[2]:F3} dispersed {rw[3]:F3} (cover {cw[2]:G3} thick)");
+                    if (red == null || rw[2] < red[2]) { red = rw; cover = cw; pallLine = $"wind {ws}"; }
+                }
+                Console.WriteLine($"  worst local bank {worstLine}: redness {worstLocal:F3} (limit {readable}); staged thick {red[2]:F3} at {pallLine} (limit {warm}); cases 24 banks + 1 big + 3 winds x 4 samples");
+                TestRunner.AssertTrue(worstLocal < readable, $"a grass fire's own bank must leave the map readable: {worstLine} reads {worstLocal:F3} (limit {readable})");
+                TestRunner.AssertTrue(red[2] >= warm, $"the staged broad pall must read warm at its thick sample: {red[2]:F3} (limit {warm})");
+                TestRunner.AssertTrue(red[0] < red[1] && red[1] < red[2] && red[3] < red[2], $"the sky warms clear < mid < thick and clears after ({red[0]:F3}, {red[1]:F3}, {red[2]:F3}, {red[3]:F3})");
+            });
             t.RunCase("sky/shimmer_from_a_hot_wall_face", () =>
             {
                 // plan.md §Hot walls: "Show a local heat cue with the shimmer on"; §Heat shimmer: "A hot wall radiates from
@@ -37,27 +150,30 @@ namespace RimMandrake.Ignition.SelfTest
                 var half = new RM_IgnitionSettingsData { ShimmerStrength = 0.5f };
                 TestRunner.AssertNear(0.5 * RM_ShimmerKernel.WallFace(100.0, on), RM_ShimmerKernel.WallFace(100.0, half), 1e-9, "the strength control scales it");
             });
-            t.RunCase("sky/thickest_disc_can_have_clear_centre", () =>
+            t.RunCase("sky/one_opaque_cell_covers_only_its_own_share", () =>
             {
                 var column = new double[24 * 24];
-                column[8 * 24 + 2] = column[8 * 24 + 14] = 1.0;
-                TestRunner.AssertNear(2.0 / 113, RM_SkyKernel.PallDensity(column, 24, 24), 1e-12, "disc includes both smoke columns");
+                column[8 * 24 + 2] = 100.0;
+                double one = RM_SkyKernel.PallCover(column, 24, 24);
+                TestRunner.AssertTrue(one > 0.0 && one <= 1.0 / (24 * 24) + 1e-12, $"an opaque cell covers at most its own share ({one:G3})");
+                column[8 * 24 + 14] = 100.0;
+                TestRunner.AssertNear(2.0 * one, RM_SkyKernel.PallCover(column, 24, 24), 1e-12, "two cells cover twice the share");
             });
             t.RunCase("sky/density_grows_with_the_pall_and_falls_after", () =>
             {
-                double clear = RM_SkyKernel.PallDensity(new double[W * H], W, H);
-                double thin = RM_SkyKernel.PallDensity(Pall(20, 20, 0.05, 4), W, H);
-                double thick = RM_SkyKernel.PallDensity(Pall(20, 20, 0.6, 6), W, H);
-                double gone = RM_SkyKernel.PallDensity(Pall(20, 20, 0.01, 2), W, H);
-                TestRunner.AssertEqual(0.0, clear, "clear air has no density");
-                TestRunner.AssertTrue(clear < thin && thin < thick && gone < thick, $"density orders with the pall ({thin:G3}, {thick:G3}, {gone:G3})");
+                double clear = RM_SkyKernel.PallCover(new double[W * H], W, H);
+                double thin = RM_SkyKernel.PallCover(Pall(20, 20, 0.05, 4), W, H);
+                double thick = RM_SkyKernel.PallCover(Pall(20, 20, 0.6, 6), W, H);
+                double gone = RM_SkyKernel.PallCover(Pall(20, 20, 0.01, 2), W, H);
+                TestRunner.AssertEqual(0.0, clear, "clear air has no cover");
+                TestRunner.AssertTrue(clear < thin && thin < thick && gone < thick, $"cover orders with the pall ({thin:G3}, {thick:G3}, {gone:G3})");
             });
             t.RunCase("sky/one_wisp_is_not_a_pall", () =>
             {
                 var wisp = new double[W * H];
                 wisp[20 * W + 20] = 0.6;
-                double one = RM_SkyKernel.PallDensity(wisp, W, H);
-                double pall = RM_SkyKernel.PallDensity(Pall(20, 20, 0.6, 6), W, H);
+                double one = RM_SkyKernel.PallCover(wisp, W, H);
+                double pall = RM_SkyKernel.PallCover(Pall(20, 20, 0.6, 6), W, H);
                 TestRunner.AssertTrue(one < pall / 10.0, $"a single smoky cell barely reddens the sky ({one:G3} vs {pall:G3})");
             });
             t.RunCase("sky/redness_follows_density_and_clears", () =>

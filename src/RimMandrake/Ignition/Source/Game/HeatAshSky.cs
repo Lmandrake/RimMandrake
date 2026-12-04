@@ -440,7 +440,7 @@ namespace RimMandrake.Ignition
                 // the light path crosses the outdoor head layer and everything passing overhead
                 skyColumn[i] = (roofed ? 0.0 : smokeHead[i]) + smokeOverhead[i];
             }
-            palDensity = (float)RM_SkyKernel.PallDensity(skyColumn, Width, Height);
+            palDensity = (float)RM_SkyKernel.PallCover(skyColumn, Width, Height);   // the pall's cover of the map's sky
             skyRedness = (float)RM_SkyKernel.Redness(palDensity, S);
             for (int i = 0; i < N; i++)
             {

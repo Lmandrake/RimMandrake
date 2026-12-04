@@ -1,16 +1,16 @@
 {
  "T_KERNEL_AND_CENSUS": {
-  "at": "2026-12-04T20:47:58Z",
+  "at": "2026-12-04T21:28:35Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py",
   "file": "src/RimMandrake/Ignition/selftest_ignition.py",
-  "last": "IGNITION_SELFTEST: FAIL (8/9 checks passed)",
-  "patch": "--- a/src/RimMandrake/Ignition/Source/Game/HeatAshSky.cs\t2026-12-04 12:47:19.578864900 -0800\n+++ b/src/RimMandrake/Ignition/Source/Game/HeatAshSky.cs\t2026-12-04 12:47:19.593440100 -0800\n@@ -293,8 +293,7 @@\n             {\n                 Thing th = list[k];\n                 if (RM_AshKernel.IsBurialCandidate(th.Spawned, th.def.category == ThingCategory.Item, th.def.EverHaulable,\n-                        th.def.destroyOnDrop, map.reservationManager.IsReservedByAnyoneOf(th, Faction.OfPlayer), false)\n-                    && RM_DunesAdapter.IsCandidate(th, map))\n+                        th.def.destroyOnDrop, map.reservationManager.IsReservedByAnyoneOf(th, Faction.OfPlayer), false))\n                     buried.Add(th);\n             }\n             if (buried.Count > 0) RM_DunesAdapter.BuryAsh(c, map, buried);\n",
+  "last": "IGNITION_SELFTEST: FAIL (9/10 checks passed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SkyKernel.cs\t2026-12-04 13:28:13.795551300 -0800\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SkyKernel.cs\t2026-12-04 13:28:13.805646300 -0800\n@@ -37,8 +37,8 @@\n             if (column == null || column.Length == 0) return 0.0;\n             if (column.Length != width * height) throw new ArgumentException(\"column is not width x height\");\n             double sum = 0.0;\n-            for (int i = 0; i < column.Length; i++) sum += CellCover(column[i]);\n-            return sum / column.Length;\n+            for (int i = 0; i < column.Length; i++) sum = Math.Max(sum, CellCover(column[i]));\n+            return sum;\n         }\n \n         /// <summary>The sky's redness, 0 clear .. 1 full red, from the pall's cover of the map's sky. Red sun off: 0.</summary>\n",
   "patch_files": [
-   "src/RimMandrake/Ignition/Source/Game/HeatAshSky.cs"
+   "src/RimMandrake/Ignition/Source/Kernel/RM_SkyKernel.cs"
   ],
-  "patch_sha": "f79901759a588252",
+  "patch_sha": "7aacc83abff854a5",
   "rc": 1,
-  "test_blob": "adb2e4acac063781a6ecbc0203cd92cf43e932a2"
+  "test_blob": "550b76a3ea77c339f7d88aacde4bfc99d52b03c7"
  },
  "T_SCENE_DECISIONS": {
   "at": "2026-12-04T20:02:39Z",

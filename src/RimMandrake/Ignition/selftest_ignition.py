@@ -323,6 +323,29 @@ namespace RimMandrake.MovingDunes
         return ok, proc.stdout + proc.stderr
 
 
+def check_staged_pall_matches_sky_test() -> bool:
+    """sc_red_sun's staged pall (RM_IgnitionFixture_PallScript in make_fixture_defs.py) is the pall that SkyTests reads
+    through the real plume and sky kernels (PallSide, PallLowAmount, PallHighAmount): the offline case that shows the pall
+    reads warm stands for the live scene only while the two agree."""
+    import re
+    sys.path.insert(0, str(HERE))
+    import make_fixture_defs as MF  # noqa: E402
+    fx = MF.F.get("RM_IgnitionFixture_PallScript")
+    cs = (HERE / "Source" / "SelfTest" / "SkyTests.cs").read_text(encoding="utf-8")
+    side = re.search(r"const int PallSide = (\d+);", cs)
+    amt = re.search(r"const double PallLowAmount = ([\d.]+), PallHighAmount = ([\d.]+);", cs)
+    if fx is None or not side or not amt:
+        print("UNMEASURED [staged_pall_matches_sky_test]: the fixture or the SkyTests constants were not found")
+        return False
+    sched = {(a, b): v for a, b, v in fx.get("schedule", [])}
+    want = (int(side.group(1)), int(side.group(1)), "Overhead", float(amt.group(1)), float(amt.group(2)))
+    got = (fx.get("w"), fx.get("h"), fx.get("layer"), sched.get((900, 2400)), sched.get((2400, 4800)))
+    ok = got == want
+    print("%s [staged_pall_matches_sky_test]: fixture (w, h, layer, low, high) %s, SkyTests %s" % (
+        "PASS" if ok else "FAIL", got, want))
+    return ok
+
+
 def check_ash_burial_keeps_sand_eligibility(src: Path) -> bool:
     """plan.md §Scope: "Keep the existing sand eligibility rules. Ash buries eligible loose, exposed supplies". The game
     side's BuryAt builds only against the game, so this is a source read: every thing that ash buries passes
@@ -398,6 +421,8 @@ def main(argv: list[str] | None = None) -> int:
     ok_ash, _ = check_ash_depth_provider(dotnet, HERE / "Source" / "Game" / "DunesAdapter.cs")
     results.append(("ash_depth_provider", ok_ash))
     results.append(("ash_keeps_sand_eligibility", check_ash_burial_keeps_sand_eligibility(HERE / "Source" / "Game" / "HeatAshSky.cs")))
+
+    results.append(("staged_pall_matches_sky_test", check_staged_pall_matches_sky_test()))
 
     # 7. the game-side build keeps the runtime surface: every promised name present, generated files current
     ok_s, _ = run_step("surface", [sys.executable, str(HERE / "selftest_ignition_surface.py")], cwd=REPO)

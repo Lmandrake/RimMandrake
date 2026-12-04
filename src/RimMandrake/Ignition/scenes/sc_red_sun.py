@@ -3,8 +3,11 @@ clear as the pall disperses."
 
 Staged (by daylight: the staged rows read Direct Sun, so a night start is INVALID): fixed geometry -- a sunlit shallow-water
 patch (the lit highlight) and a matched water patch under RM_IgnitionFixture_ShadeCanopy (the shaded reference); a real
-pall from RM_IgnitionFixture_PallScript (surface: none to +900, low to +2400, high to +4800, none after) on the light
-path; and the control's nominal smoky-weather trigger RM_IgnitionFixture_SmokyWeatherHeld, held for the WHOLE session
+pall from RM_IgnitionFixture_PallScript (a broad pall aloft, 61 x 61 cells of the Overhead layer: none to +900, low to
++2400, high to +4800, none after) on the light path; the sky follows the pall's cover of the map's sky
+(RM_SkyKernel.PallCover; SkyTests sky/a_fire_bank_leaves_the_sky_readable_a_broad_pall_reddens_it reads this pall offline:
+thick 0.64 to 0.73 over three winds); and the control's nominal smoky-weather trigger RM_IgnitionFixture_SmokyWeatherHeld,
+held for the WHOLE session
 (so the clear sample and the dispersed sample both have the trigger on and no pall). Four samples: clear (+600), mid
 (+2100), thick (+4500) and dispersed (+9000).
 Rows (each a clause of the scene's expect or control):
@@ -70,7 +73,7 @@ def collect(s, rd):
         rd.map_field(phase + ".shaded", "waterTint", SHADED)
         rd.map_field(phase + ".sun_lit", "directSun", LIT)
         rd.map_field(phase + ".sun_shaded", "directSun", SHADED)
-        rd.cells(phase + ".smoke", "smokeHead", PALL_RING)
+        rd.cells(phase + ".smoke", "smokeOverhead", PALL_RING)   # the pall is aloft (the Overhead layer)
         rd.shot("shot." + phase, (0, 0, 30, 20), "red_sun_" + phase)
     K.final_run(s, contract())
 

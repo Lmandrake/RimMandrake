@@ -52,7 +52,7 @@ namespace RimMandrake.Ignition
         public float gasMassOnMap;
         /// <summary>0 clear sky .. 1 full red, the tint the sky and lit water are drawn with now</summary>
         public float skyRedness;
-        /// <summary>the optical density of the pall on the light path now</summary>
+        /// <summary>the pall's cover of the map's sky on the light path now, 0 clear .. 1 a sky-wide opaque pall</summary>
         public float palDensity;
         /// <summary>deduplicated hot-blast notices handled since load (cumulative)</summary>
         public int blastNotices;

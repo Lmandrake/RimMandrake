@@ -42,7 +42,7 @@ Conventions:
 | `gasHead` | float[] map-sized: transported vanilla gas (all kinds) at head height, read through the native adapter |
 | `gasMassOnMap` | float: the total transported gas mass on the map (a sealed outlet cannot make it vanish) |
 | `skyRedness` | float: 0 clear sky .. 1 full red, the tint the sky and lit water are drawn with now |
-| `palDensity` | float: the optical density of the pall on the light path now |
+| `palDensity` | float: the pall's cover of the map's sky on the light path now, 0 clear .. 1 a sky-wide opaque pall |
 | `blastNotices` | int: deduplicated hot-blast notices handled since load (cumulative) |
 | `blastLitTick` | int[] map-sized: the tick a blast's hot air lit this cell, -1 never |
 | `sootDepth` | float[] map-sized: soot laid on the cell |

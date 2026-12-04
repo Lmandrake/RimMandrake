@@ -8,11 +8,13 @@ namespace RimMandrake.Ignition
 {
     public static class RM_SkyKernel
     {
-        /// <summary>Radius in cells of the patch of sky a pall must fill to read as a pall: a player looking at the map
-        /// sees a sky tinted by a broad smoke cover, not by one smoky cell. Display constant (guess), not a bar.</summary>
-        public const int PallRadius = 6;
-        /// <summary>The optical density at which the sky has gone 63% of the way to full red. Display constant (guess).</summary>
+        /// <summary>The optical density at which one cell's patch of sky is 63% covered (its cover is 1 - exp(-column /
+        /// RednessScale)). Display constant (guess), not a bar.</summary>
         public const double RednessScale = 0.25;
+        /// <summary>The share of the map's sky the pall must cover for the sky to go 63% of the way to full red. Display
+        /// constant (guess), not a bar: with it a staged pall over a tenth of the dense stage map reads amber-to-red, and a
+        /// grass fire's own bank (a few hundred smoky cells of 40 000) leaves the light readable (SkyTests).</summary>
+        public const double CoverScale = 0.10;
         /// <summary>Amber, then red: the colours the sunlight is pulled toward (r, g, b).</summary>
         public static readonly double[] Amber = { 1.0, 0.62, 0.28 };
         public static readonly double[] Red = { 0.92, 0.28, 0.16 };
@@ -22,43 +24,33 @@ namespace RimMandrake.Ignition
         public static double DirectSun(double sunGlow, bool roofed, bool shaded) =>
             roofed || shaded ? 0.0 : Math.Max(0.0, Math.Min(1.0, sunGlow));
 
-        /// <summary>The optical density of the pall on the light path: the smoke column (per cell, every layer the sunlight
-        /// crosses) averaged over the thickest PallRadius disc on the map. column: map-sized, y * width + x.</summary>
-        public static double PallDensity(double[] column, int width, int height, int radius = PallRadius)
-        {
-            var hot = new List<int>();
-            for (int i = 0; i < column.Length; i++) if (column[i] > 0) hot.Add(i);
-            if (hot.Count == 0) return 0.0;
-            int r2 = radius * radius;
-            var offsets = new List<(int X, int Z)>();
-            for (int dz = -radius; dz <= radius; dz++)
-                for (int dx = -radius; dx <= radius; dx++)
-                    if (dx * dx + dz * dz <= r2) offsets.Add((dx, dz));
+        /// <summary>One cell's share of sky cover: 1 - exp(-column / RednessScale), 0 clear .. 1 opaque. Bounded: an
+        /// opaque column covers its own patch of sky and no more.</summary>
+        public static double CellCover(double column) => column <= 0 ? 0.0 : 1.0 - Math.Exp(-column / RednessScale);
 
-            // Each smoky cell contributes to every disc that contains it, including discs with clear centres.
-            var sums = new double[column.Length];
-            double best = 0.0;
-            foreach (int c in hot)
-            {
-                int cx = c % width, cz = c / width;
-                foreach ((int dx, int dz) in offsets)
-                {
-                    int x = cx + dx, z = cz + dz;
-                    if (x < 0 || x >= width || z < 0 || z >= height) continue;
-                    int i = z * width + x;
-                    sums[i] += column[c];
-                    best = Math.Max(best, sums[i]);
-                }
-            }
-            return best / offsets.Count;
+        /// <summary>The pall's cover of the map's sky: the mean CellCover over every cell (0 clear .. 1 a sky-wide opaque
+        /// pall). The game has one sky colour per map, so the light path that colours it is the whole map's sky: one
+        /// smoky bank covers its own share, never the map (his early look, 2026-12-04: a local bank read as a 98% red
+        /// map under the thickest-disc rule). column: map-sized, y * width + x, every layer the sunlight crosses.</summary>
+        public static double PallCover(double[] column, int width, int height)
+        {
+            if (column == null || column.Length == 0) return 0.0;
+            if (column.Length != width * height) throw new ArgumentException("column is not width x height");
+            double sum = 0.0;
+            for (int i = 0; i < column.Length; i++) sum += CellCover(column[i]);
+            return sum / column.Length;
         }
 
-        /// <summary>The sky's redness, 0 clear .. 1 full red, from the pall's optical density. Red sun off: 0.</summary>
-        public static double Redness(double density, RM_IgnitionSettingsData settings)
+        /// <summary>The sky's redness, 0 clear .. 1 full red, from the pall's cover of the map's sky. Red sun off: 0.</summary>
+        public static double Redness(double cover, RM_IgnitionSettingsData settings)
         {
             if (settings != null && !settings.RedSunEnabled) return 0.0;
-            return density <= 0 ? 0.0 : 1.0 - Math.Exp(-density / RednessScale);
+            return cover <= 0 ? 0.0 : 1.0 - Math.Exp(-cover / CoverScale);
         }
+
+        /// <summary>The map's sky redness from its smoke column: Redness(PallCover(column)).</summary>
+        public static double MapRedness(double[] column, int width, int height, RM_IgnitionSettingsData settings) =>
+            Redness(PallCover(column, width, height), settings);
 
         /// <summary>Pull a light colour toward amber (the first half of the redness) then red, keeping its brightness so
         /// the map stays readable (the glow, which drives plants and solar power, is never touched).</summary>

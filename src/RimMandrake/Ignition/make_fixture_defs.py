@@ -66,8 +66,10 @@ F = {
     "RM_IgnitionFixture_UnderDeckSmoke": smoke(1, 1, 0.4, layer="UnderDeck"),
     "RM_IgnitionFixture_WeatherBank": smoke(5, 1, 0.8, "Weather", heat=0.0),
     "RM_IgnitionFixture_CoolSmoke": smoke(8, 12, 1.6, heat=0.0),
-    "RM_IgnitionFixture_PallScript": dict(smoke(1, 1, 0.0, "Tar"), schedule=[(0, 900, 0.0), (900, 2400, 0.8), (2400, 4800, 3.0),
-                                                                           (4800, -1, 0.0)]),
+    # a broad pall aloft (sc_red_sun): its rect and amounts are SkyTests' PallSide, PallLowAmount and PallHighAmount, which
+    # read it through the real plume and sky kernels (selftest_ignition.py staged_pall_matches_sky_test checks the match)
+    "RM_IgnitionFixture_PallScript": dict(smoke(61, 61, 0.0, "Tar", layer="Overhead"),
+                                          schedule=[(0, 900, 0.0), (900, 2400, 40.0), (2400, 4800, 150.0), (4800, -1, 0.0)]),
     "RM_IgnitionFixture_SmokyWeatherHeld": {"kind": "SmokyWeather"},
     "RM_IgnitionFixture_HotBlast": {"kind": "Blast", "heat": 1.0, "radius": 4},
     "RM_IgnitionFixture_HotBlastRadiusSix": {"kind": "Blast", "heat": 1.0, "radius": 6},

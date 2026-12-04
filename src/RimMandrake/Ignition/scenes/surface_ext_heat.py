@@ -53,8 +53,9 @@ FIXTURES = {
     "RM_IgnitionFixture_HotGround": "a declared HeatSource (IgnitionLaw) of kind surface that makes the 3x3 ground centred "
                                     "on its cell a hot surface while it stands; no flame, no light, no smoke",
     "RM_IgnitionFixture_HeatPulse": "a foreign declared HeatSource (IgnitionLaw) hot from placement to +2400, cold after",
-    "RM_IgnitionFixture_PallScript": "a declared SmokeSource of material Tar on its cell: no output +0..+900, low output "
-                                     "+900..+2400, high output +2400..+4800, no output from +4800 (the pall disperses)",
+    "RM_IgnitionFixture_PallScript": "a declared Overhead SmokeSource of material Tar over 61 x 61 cells (centred), a broad "
+                                     "pall aloft: no output +0..+900, low output +900..+2400, high output +2400..+4800, no "
+                                     "output from +4800 (the pall disperses)",
     "RM_IgnitionFixture_SmokyWeatherHeld": "registers the nominal smoky-weather trigger through the Fire Weather contract "
                                            "from placement and holds it while it stands; it lays no smoke",
 }

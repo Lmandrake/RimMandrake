@@ -437,20 +437,20 @@
   <ThingDef ParentName="RM_IgnitionFixtureBase">
     <defName>RM_IgnitionFixture_PallScript</defName>
     <label>Ignition fixture: PallScript</label>
-    <description>Dev-only test fixture. a declared SmokeSource of material Tar on its cell: no output +0..+900, low output +900..+2400, high output +2400..+4800, no output from +4800 (the pall disperses)</description>
+    <description>Dev-only test fixture. a declared Overhead SmokeSource of material Tar over 61 x 61 cells (centred), a broad pall aloft: no output +0..+900, low output +900..+2400, high output +2400..+4800, no output from +4800 (the pall disperses)</description>
     <comps>
       <li Class="RimMandrake.Ignition.CompProperties_IgnitionFixture">
         <kind>SmokeSource</kind>
-        <w>1</w>
-        <h>1</h>
+        <w>61</w>
+        <h>61</h>
         <amount>0.0</amount>
         <material>Tar</material>
-        <layer>Head</layer>
+        <layer>Overhead</layer>
         <heat>1.0</heat>
         <schedule>
           <li><from>0</from><to>900</to><amount>0.0</amount></li>
-          <li><from>900</from><to>2400</to><amount>0.8</amount></li>
-          <li><from>2400</from><to>4800</to><amount>3.0</amount></li>
+          <li><from>900</from><to>2400</to><amount>40.0</amount></li>
+          <li><from>2400</from><to>4800</to><amount>150.0</amount></li>
           <li><from>4800</from><to>-1</to><amount>0.0</amount></li>
         </schedule>
       </li>
