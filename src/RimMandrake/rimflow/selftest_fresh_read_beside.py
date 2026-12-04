@@ -336,6 +336,9 @@ class ReaderTests(unittest.TestCase):
         (self.root / "notes.txt").write_text("caller polish")
         self.git("add", "notes.txt")
         self.git("commit", "-qm", "polish: the caller's own unpublished commit")
+        (self.root / "followup.txt").write_text("caller follow-up")
+        self.git("add", "followup.txt")
+        self.git("commit", "-qm", "polish: caller follow-up")
         mine = self.git("rev-parse", "HEAD")
         session = "independent-session"
         verdict = {code: {"decision": "TEST GAP", "case": "A wrong printed value passes",
@@ -356,8 +359,12 @@ class ReaderTests(unittest.TestCase):
         landed = self.git("rev-parse", "refs/remotes/origin/main")
         self.assertEqual(self.git("rev-parse", "--abbrev-ref", "HEAD"), branch)
         self.assertEqual((self.root / "notes.txt").read_text(), "caller polish")
-        self.assertEqual(self.git("rev-parse", "HEAD^"), landed)
-        self.assertEqual(self.git("log", "-1", "--format=%s"), "polish: the caller's own unpublished commit")
+        self.assertEqual((self.root / "followup.txt").read_text(), "caller follow-up")
+        self.assertEqual(self.git("rev-parse", "HEAD~2"), landed)
+        self.assertEqual(self.git("log", "--reverse", "--format=%s", f"{landed}..HEAD").splitlines(), [
+            "polish: the caller's own unpublished commit",
+            "polish: caller follow-up",
+        ])
         self.assertNotEqual(self.git("rev-parse", "HEAD"), mine)      # replayed on the repair, not left behind it
 
     def test_a_conflicting_replay_restores_the_callers_old_head(self):
