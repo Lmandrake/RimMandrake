@@ -1,0 +1,1 @@
+- risk: a set-aside `.halfcheckout-` clone in the pool is never removed (`detached_helper.move_half_made_aside`), so each one keeps one of the 16 slots of the count line; enough of them refuse a new clone.

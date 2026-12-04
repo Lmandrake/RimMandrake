@@ -684,6 +684,19 @@ def commits_at_risk(c: Path, shas: list[str], strict: bool) -> bool:
     return any(x not in cherry and not commit_content_on_origin(c, x) for x in rest)
 
 
+def set_aside_with_no_files(c: Path) -> bool:
+    """A checkout that died partway and was set aside (detached_helper.move_half_made_aside names it `.halfcheckout-`),
+    with nothing but `.git` in it and every status entry a deletion: HEAD holds each file, so its status is not work.
+    Only the name makes this safe to say: a clone still checking out reads the same. Unreadable raises (fails closed)."""
+    if ".halfcheckout-" not in c.name or any(p.name != ".git" for p in c.iterdir()):
+        return False
+    r = subprocess.run(["git", "--no-optional-locks", "status", "--porcelain", "-z", "--untracked-files=all"], cwd=c,
+                       capture_output=True, text=True, timeout=300)
+    if r.returncode != 0:
+        raise RuntimeError("git status: " + (r.stderr or r.stdout).strip())
+    return all(e[:3] in ("D  ", " D ", "DD ") for e in r.stdout.split("\0") if e)
+
+
 def clone_unpushed(c: Path, strict: bool = False) -> list[str]:
     """What this clone holds that no remote ref does and origin/main does not hold under another hash: commits, a stash,
     dirty or untracked files. Empty = nothing at risk. Fails closed: a clone git cannot read reports itself unreadable."""
@@ -696,7 +709,8 @@ def clone_unpushed(c: Path, strict: bool = False) -> list[str]:
             out.append("commits")
         if git("stash", "list", cwd=c, timeout=60):
             out.append("stash")
-        if dirty_beyond_origin(c):
+        # strict (a reuse) still passes a set-aside checkout over: its checkout would carry the deletions to the next run
+        if (strict or not set_aside_with_no_files(c)) and dirty_beyond_origin(c):
             out.append("dirty")
     except Exception as e:
         out.append("unreadable: " + str(e)[:80])

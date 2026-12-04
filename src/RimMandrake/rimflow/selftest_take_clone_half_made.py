@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -206,6 +207,27 @@ def t_a_half_made_clone_holding_work_is_never_destroyed(w):
     case_half_with_untracked_file(w)
 
 
+def t_a_set_aside_half_checkout_with_no_work_is_not_stranded(w):
+    # the failure that happened (2026-12-04T15:36Z): two set-aside checkouts, every file "D ", rang disk.pool_breach = 2
+    sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+    import scratch_clone as SC
+    d = w.dest("J_ASIDE")
+    git(w.pool, "clone", "-q", "--no-checkout", w.origin, d)
+    w.take("J_ASIDE")
+    clones = os.path.join(w.pool, "clones")
+    side = [Path(clones, n) for n in w.aside(clones, "J_ASIDE.det.")]
+    check(len(side) == 1 and SC.clone_unpushed(side[0]) == [],
+          "set-aside checkout holding no work: nothing is at risk (%s)" % [SC.clone_unpushed(c) for c in side])
+    check(len(side) == 1 and SC.clone_unpushed(side[0], strict=True) == ["dirty"],
+          "set-aside checkout: a reuse still passes it over (a reset would keep its deletions)")
+    with open(side[0] / "notes.md", "w") as fh:
+        fh.write("not committed\n")
+    check(SC.clone_unpushed(side[0]) == ["dirty"], "set-aside checkout that gained a file: dirty")
+    d = w.dest("K_INFLIGHT")
+    git(w.pool, "clone", "-q", "--no-checkout", w.origin, d)
+    check(SC.clone_unpushed(Path(d)) == ["dirty"], "a clone not set aside with every file deleted: still dirty")
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="half_made_clone_") as tmp:
         w = World(tmp)
@@ -214,8 +236,9 @@ def main():
         t_a_half_made_clone_holding_work_is_never_destroyed(w)
         t_a_directory_with_no_git_is_moved_aside_and_replaced(w)
         t_a_stale_lock_file_never_blocks_a_launch(w)
+        t_a_set_aside_half_checkout_with_no_work_is_not_stranded(w)
     print("%s: %d failure(s) of %d checks read (cases: complete, half-made no work, all files deleted, local commit, "
-          "changed file, untracked file, no .git (full and empty), stale lock)"
+          "changed file, untracked file, no .git (full and empty), stale lock, set-aside reading)"
           % ("FAIL" if FAILS else "PASS", len(FAILS), CASES[0]))
     return 1 if FAILS else 0
 

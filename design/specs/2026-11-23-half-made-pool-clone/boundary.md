@@ -1,6 +1,7 @@
 # BOUNDARY: a launch never fails because a pool clone's checkout is incomplete, Design Version 0.1.0
 
-Code: `src/RimMandrake/rimflow/detached_helper.py` (`take_clone`, `move_half_made_aside`, `clone_holds_work`). Item
+Code: `src/RimMandrake/rimflow/detached_helper.py` (`take_clone`, `move_half_made_aside`, `clone_holds_work`) and
+`src/RimMandrake/Utils/scratch_clone.py` (`set_aside_with_no_files`, `clone_unpushed`). Item
 `RIMMANDRAKE_REPLACE_HALF_MADE_POOL_CLONE_LAUNCH_FAILED_THRICE`, written 2026-11-23. Each promise has a test of its name in
 `src/RimMandrake/rimflow/selftest_take_clone_half_made.py` (real git, real ./sync; only scratch_clone is faked).
 
@@ -34,3 +35,6 @@ take_clone reused any pool directory that had a `.git`. A hand moved the clone a
   empty one is taken away; a fresh clone is made. Red on the base: scratch_clone refused "already exists".
 - **a-stale-lock-file-never-blocks-a-launch.** A `.det.lock` file left by a dead holder never blocks (flock dies with its
   holder); the launch proceeds at once.
+- **a-set-aside-half-checkout-with-no-work-is-not-stranded.** A `.halfcheckout-` clone that holds only `.git`, with every
+  status entry a deletion, reads nothing unpushed, so `disk.pool_breach` does not count it. A reuse still passes it over.
+  A set-aside clone that holds a file, and any other clone with deleted files, reads dirty.
