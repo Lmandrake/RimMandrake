@@ -5,5 +5,10 @@
  "save": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves\\EarlyLook_Ignition_0.1.0.rws",
  "grid_key": "design/concepts/Ignition/version/in_game/visit_1/early_look_grid_key.md",
  "at": "2026-12-03T19:54:00Z",
- "unit": "rm-detached-bench-rimmandrake-build-ignition-first-version-1796320147"
+ "unit": "rm-detached-bench-rimmandrake-build-ignition-first-version-1796320147",
+ "looked": {
+  "at": "2026-12-04T13:42:05Z",
+  "by": "CONDUCTOR",
+  "said": "I don't see any smoke at all. The whole fire look is different, I can't tell if that was 1.7 or what you're building here. Everything is quite red, brilliantly glowing. Of course it's also 6am (dawn) too, so that's a complexity that's likely not good for testing purposes. I see little sparks shooting out of fires, very faintly, likely those are the embers you're developing. Honestly it's quite beautiful, very unfinished as you say. OH! I can see the smoke now! It's very pale and difficult to see. Then I watched it stop pluming north and freeze, then slowly reduce like a reducing circle. It should likely \"diffuse out and sparsify\" rather than just \"shrink into a circle\" as I observed. We likely want \"smokey\" or some other identifier to appear when the cursor hovers over a smoke-filled area, to help the player know what that is too. Ok, walk done unless you have something else for me to look at."
+ }
 }
