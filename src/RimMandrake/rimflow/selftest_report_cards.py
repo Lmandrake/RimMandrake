@@ -298,6 +298,41 @@ def t_a_hand_launched_builder_gets_its_judge_beside():
               "run on the mod (a fix) still holds the judge (%s; %s)" % (hand, fixer))
 
 
+def t_a_refused_card_look_whose_loop_passed_is_looked_again():
+    """Ignition 2026-12-03 4:57 PM PST: the tick's card look of cycle 1 REFUSED (CALIBRATED: a repair starts); the judge
+    loop repaired and its validation look (code_fix) PASSED on the new head, but that look is not the card's cycle look
+    and writes no cycle record. The tick read only the card look's REFUSE and paused for the Conductor. The loop passed,
+    so a fresh card look on HEAD is owed (it writes the cycle record), as after a real stop with tries left."""
+    unit = "rm-card-look-testmod-1-aaaaaaaaaaaa"
+    at0 = NOW - 7200
+    stamp = lambda t: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))      # noqa: E731
+
+    def run(fixes):
+        x = {"cycle": 1, "visit_id": "0.3.0#1", "at": at0, "program_look": True, "unit": unit, "cap_tokens": 1_000_000}
+        st = {"mods": {MOD: {"blind_auto": [x]}}}
+        refused = {"sealed": True, "kind": "blind_round", "verdict": "REFUSE", "starts_fix": True,
+                   "calibration_status": "CALIBRATED", "look_id": "LOOK-1", "at": stamp(NOW - 5400)}
+        rows, launches = MD.decide(cfg(), st, {MOD: blind_facts(live_units=[], look_ends=[], look_rows=[refused],
+                                                                fix_look_rows=fixes)}, NOW)
+        return rows[0], list(launches)
+
+    def fix(verdict, at):
+        return {"sealed": True, "kind": "code_fix", "verdict": verdict, "look_id": "LOOK-F", "at": stamp(at),
+                "calibration_status": "CALIBRATED"}
+
+    passed = run([fix("REFUSE", NOW - 3600), fix("PASS", NOW - 600)])
+    still = run([fix("PASS", NOW - 3600), fix("REFUSE", NOW - 600)])
+    before = run([fix("PASS", NOW - 6000)])
+    return ok(passed[0]["decision"] in ("launch", "cert_rerun") and MOD in passed[1]
+              and still[0]["decision"] == "stopped" and not still[1]
+              and before[0]["decision"] == "stopped" and not before[1],
+              "a-refused-card-look-whose-loop-passed-is-looked-again: a card look that REFUSED and whose judge loop's "
+              "newest validation look after it PASSED gets a fresh card look on HEAD; a loop whose newest look refused, "
+              "or a PASS older than the refusal, still stops (%s; %s; %s)" % (
+                  (passed[0]["decision"], passed[1]), (still[0]["decision"], still[1]),
+                  (before[0]["decision"], before[1])))
+
+
 def t_a_stopped_look_is_read_by_its_cause():
     """The tick's look launched cycle 1 and ended STOPPED: its judge_loop record says why. Ignition 2026-12-03 read
     'ended and wrote no record' on a real_stop (the fixer found the refused fault already repaired) and paused."""
@@ -3430,6 +3465,7 @@ def main(argv=None):
              t_the_walk_brief_waits_for_the_other_cards,
              t_an_earlier_card_met_again_completes_in_a_later_stage,
              t_a_hand_launched_builder_gets_its_judge_beside,
+             t_a_refused_card_look_whose_loop_passed_is_looked_again,
              t_a_hold_reaches_a_live_run,
              t_a_passed_spend_line_reaches_a_live_run,
              t_a_live_builders_launch_cap_is_not_its_spend,

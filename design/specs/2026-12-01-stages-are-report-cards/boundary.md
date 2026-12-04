@@ -182,6 +182,10 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 - **a-hand-launched-builder-gets-its-judge-beside.**
   A live run on the mod whose item's verb is BUILD is the version's builder, whether the tick or the Conductor
   launched it: the blind card's judge is started beside it. Any other live run on the mod still holds the judge.
+- **a-refused-card-look-whose-loop-passed-is-looked-again.**
+  A card look that refused under a CALIBRATED brief starts the judge loop. When the loop's newest validation look after
+  that refusal passed, the tick starts a fresh card look on HEAD, which writes the cycle record. A loop whose newest
+  look refused, or a pass older than the refusal, still stops.
 - **an-earlier-card-met-again-completes-in-a-later-stage.**
   In Stages 4 and 5 and in the in-game stage, an earlier card that a later change opened, and whose exit reads met on
   the mod now, is completed again by the program with no move. The stage's own card completes only by its own exit.

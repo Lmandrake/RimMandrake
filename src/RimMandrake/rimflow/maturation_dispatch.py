@@ -709,6 +709,7 @@ def add_blind(root, mod, f, runs):
     try:        # how each card look of the tick ended (decide_blind reads a STOPPED look by its cause: look_end)
         f["look_ends"] = loop_events(root, mod, "blind_round")
         f["look_rows"] = look_rows(root, mod, "blind_round")
+        f["fix_look_rows"] = look_rows(root, mod, "code_fix")      # the judge loop's validation looks (loop_passed)
     except OSError as e:     # could not look: the stop then says so, never "wrote no record"
         f["look_ends"] = None
         f["look_ends_error"] = "%s: %s" % (type(e).__name__, e)
@@ -2924,6 +2925,8 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None):
         retry, retry_kind = last, ("killed" if last.get("unit") else None)
     elif last and look_retriable(cfg, last, end, mod):
         retry, retry_kind = last, "stopped"     # the card look ended on a real stop: a fresh look, on HEAD
+    elif last and loop_passed(f, end):
+        retry, retry_kind = last, "stopped"     # its judge loop repaired and a validation look passed: a fresh look, on HEAD
     resume = retry_kind == "killed"     # a killed judge's half-written cycle is resumed, not unfinished
     if owed == "no exit block" and not resume:
         put("cycle_unfinished", "nothing is live and %s has no exit block" % summ,
@@ -3078,6 +3081,19 @@ def look_end(f, x):
         return {"cause": "uncalibrated_refusal", "why": why, "at": r.get("at")}
     return {"cause": "look_%s" % str(r.get("verdict") or "-").lower(), "at": r.get("at"),
             "why": "look %s ended %s (brief %s) and wrote no cycle record" % (r.get("look_id"), r.get("verdict"), cal)}
+
+
+def loop_passed(f, end):
+    """-> True when the tick's card look ended with a CALIBRATED refusal (cause look_refuse: a repair starts) and the
+    judge loop's newest validation look (code_fix) after that refusal PASSED. The validation look writes no cycle record,
+    so the card owes a fresh card look on HEAD, which writes it (Ignition 2026-12-03: the loop passed at
+    LOOK-Ignition-code_fix-1-3b5634 and the tick still paused on the card look's REFUSE)."""
+    if not (end and end.get("cause") == "look_refuse"):
+        return False
+    t0 = _ts(end.get("at")) or 0
+    later = sorted((r for r in f.get("fix_look_rows") or [] if isinstance(r, dict) and (_ts(r.get("at")) or 0) > t0),
+                   key=lambda r: _ts(r.get("at")) or 0)
+    return bool(later) and later[-1].get("verdict") == "PASS"
 
 
 def look_retriable(cfg, x, end, mod=None):
