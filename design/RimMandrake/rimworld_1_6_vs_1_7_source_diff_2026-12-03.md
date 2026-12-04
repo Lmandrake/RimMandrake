@@ -94,6 +94,11 @@ fields and base type. None of the removed members is one that our code calls.
   `empty`, `stub-logs-returns-default` or `implemented-with-stub-warning`. A call that a stub forwards into
   Waylith is not followed.
 - Reproduce: `src/RimMandrake/Utils/source_index/README.md`.
+- Why not pardeike's DecompilerServer: its README (read on 2026-12-03, https://github.com/pardeike/DecompilerServer)
+  describes an MCP server that lets an agent browse and compare assemblies one question at a time. This page needed a
+  census of every target in 77 DLLs against two builds, with a body comparison for each target. A batch tool gives
+  that in one run of about 10 seconds, and its `report.json` stays as the evidence. DecompilerServer was not
+  installed. It can still serve an agent that ports one mod.
 
 ### What the tool could not read, and why that does not hide a game target
 
