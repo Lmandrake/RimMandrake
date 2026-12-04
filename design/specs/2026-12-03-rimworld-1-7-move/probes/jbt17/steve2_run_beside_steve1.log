@@ -1,0 +1,45 @@
+Steve2: held for `bash /home/mandrake/jbt17/run17.sh b JBT17_probe_b` (gen 884)
+== b at 46dd735705 RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX: a named 1.7 game is seen up by its own port line in 1.7's default log 2026-12-04T20:13:22Z
+install: /mnt/d/ClaudeWork/rimmandrake/instances/b/game  1.7.5028 rev893
+host_guard: RUNNER holds stevedesktop.b gen 884 (inherited)
+already stopped
+down rc=0
+companion installed rc=0 sha256=e89567698e377566
+COMPOSED: 2 mods: brrainz.harmony,mandrake.rm.gimmesomeslack
+compose rc=0
+host_guard: RUNNER holds stevedesktop.b gen 884 (inherited)
+audio route: off (RW_GAME_AUDIO_TO is empty)
+started Steve2, pid 22988, bridge on port 5175 after 45 s; behind his windows, guard pid 33900, log D:\ClaudeWork\scratch\launch_behind\guard_20261204T121331_3370640.jsonl; LIST CHANGED since modset_builder's last write (tier fw_gss_sitting, md5 3c5ae9a1, by clone runner_b at 07:37 PST): Steve2 loads md5 b7a4be46 (29 mods, mtime 2026-12-04 12:13:27 PST), not written by modset_builder; no copy with the same bytes and mtime found
+up rc=0
+HANDSHAKE[before] {"companionSha": "d9c372db7803a702eadcca72206c5fc694f417ea", "compileProfile": "gm", "runtimeProfile": "test", "effectiveProfile": "test", "profileWhy": "no save was loaded, so no canonical save to guard: test", "programState": "Entry", "save": null, "hasCurrentGame": null, "ticksGame": -1}
+HANDSHAKE[quicktest] {"companionSha": "d9c372db7803a702eadcca72206c5fc694f417ea", "compileProfile": "gm", "runtimeProfile": "test", "effectiveProfile": "test", "profileWhy": "no save was loaded, so no canonical save to guard: test", "programState": "Playing", "save": null, "hasCurrentGame": null, "ticksGame": 1}
+TICKS[quicktest] {"success": true, "status": "completed", "requestedTicks": 600, "completedTicks": 600, "remainingTicks": 0, "path": "jawa/safe_advance", "wallS": 1.326}
+HANDSHAKE[quicktest+600] {"companionSha": "d9c372db7803a702eadcca72206c5fc694f417ea", "compileProfile": "gm", "runtimeProfile": "test", "effectiveProfile": "test", "profileWhy": "no save was loaded, so no canonical save to guard: test", "programState": "Playing", "save": null, "hasCurrentGame": null, "ticksGame": 601}
+LOG[quicktest+600] C:\Users\sjlewis\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs\Player.log bytes 12467 new; exception lines 0; sampler/companion lines 0
+SETFIELD[quicktest] reply {"success": true, "typeName": "RimMandrake.GimmeSomeSlack.GimmeSomeSlackProbe", "values": {"serial": "0"}, "kinds": {"serial": "static"}, "missing": {}, "set": {"field": "request", "fieldKind": "static", "valueAfter": "colonists", "mailbox": true}, "typeIdentity": {"resolvedVia": "GenTypes", "copiesInAppDomain": 1, "assembly": "RimMandrakeGimmeSomeSlack"}, "ticksGame": 601, "operation": {"OperationId": "op_271658d1c7584df5a87f9c9defa89b92", "Status": "Completed", "Success": true, "DurationMs": 48}, "state": {"programState": "Playing", "hasCurrentGame": true, "paused": true, "timeSpeed": "Paused", "tick": 601}}
+SERVED[quicktest] set=True answered=True result={"success":true,"cmd":"colonists","pawns":[{"id":864,"name":"Red","pos":[127,109],"drafted":false,"downed":false,"job":"GotoWander"},{"id":867,"name":"Bill","pos":[116,116],"drafted":false,"downed":false,"job":"Wait_Wander"},{"id":870,"name":"Tank","pos":[114,107],"drafted":false,"downed":false,"job
+SAVE {"success": true, "saveName": "JBT17_probe_b", "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves\\JBT17_probe_b.rws", "exists": true, "sizeBytes": 22007034, "operation": {"OperationId": "op_05eabffe851b4afd88b11c41111f10cc", "Status": "Completed", "Success": true, "DurationMs": 1086}, "state
+LOAD {"success": true, "saveName": "JBT17_probe_b", "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves\\JBT17_probe_b.rws", "message": "RimWorld map data is available.", "compatibilityCheckIgnored": false, "compatibility": {"status": "compatible", "compatible": true, "metadataStatus": "readable", 
+HANDSHAKE[loaded-save] {"companionSha": "d9c372db7803a702eadcca72206c5fc694f417ea", "compileProfile": "gm", "runtimeProfile": "test", "effectiveProfile": "test", "profileWhy": "profile file says test, and the loaded save is not a listed canonical save", "programState": "Playing", "save": "JBT17_probe_b", "hasCurrentGame": null, "ticksGame": 602}
+TICKS[loaded] {"success": true, "status": "completed", "requestedTicks": 600, "completedTicks": 600, "remainingTicks": 0, "path": "jawa/safe_advance", "wallS": 0.886}
+HANDSHAKE[loaded+600] {"companionSha": "d9c372db7803a702eadcca72206c5fc694f417ea", "compileProfile": "gm", "runtimeProfile": "test", "effectiveProfile": "test", "profileWhy": "profile file says test, and the loaded save is not a listed canonical save", "programState": "Playing", "save": "JBT17_probe_b", "hasCurrentGame": null, "ticksGame": 1202}
+LOG[loaded+600] C:\Users\sjlewis\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs\Player.log bytes 6626 new; exception lines 0; sampler/companion lines 0
+SETFIELD[loaded-save] reply {"success": true, "typeName": "RimMandrake.GimmeSomeSlack.GimmeSomeSlackProbe", "values": {"serial": "1"}, "kinds": {"serial": "sta[bridge split] 28.1 s wall: load 7.5 / ticks 2.3 / reads 1.3 / other 0.4 / outside calls 16.7 s
+tic"}, "missing": {}, "set": {"field": "request", "fieldKind": "static", "valueAfter": "colonists", "mailbox": true}, "typeIdentity": {"resolvedVia": "GenTypes(cached)", "copiesInAppDomain": 1, "assembly": "RimMandrakeGimmeSomeSlack"}, "ticksGame": 1202, "operation": {"OperationId": "op_bdc19e1bf37e4ed29b86bd4e849614fd", "Status": "Completed", "Success": true, "DurationMs": 49}, "state": {"programState": "Playing", "hasCurrentGame": true, "paused": true, "timeSpeed": "Paused", "tick": 1202}}
+SERVED[loaded-save] set=True answered=True result={"success":true,"cmd":"colonists","pawns":[{"id":864,"name":"Red","pos":[122,117],"drafted":false,"downed":false,"job":"Wait_Wander"},{"id":867,"name":"Bill","pos":[120,111],"drafted":false,"downed":false,"job":"Wait_Wander"},{"id":870,"name":"Tank","pos":[122,110],"drafted":false,"downed":false,"jo
+VERDICT PASS: quicktest served=True, loaded-save served=True, sampler lines 0/0, loaded effectiveProfile=test save='JBT17_probe_b'
+PROBE rc=0
+== after-steve2 2026-12-04T20:14:48Z
+absent  /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Player.log
+2026-12-04 20:14:45 200179 /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs/Player.log ports=[5175 ] savedata=[savedatafolder=D:\ClaudeWork\rimmandrake\instances\b] JBT17=[JBT17_probe_b ]
+absent  /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs/Player-prev.log
+absent  /mnt/d/ClaudeWork/rimmandrake/instances/b/Player.log
+absent  /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs/Player.log
+absent  /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs/Player-prev.log
+saves A: JBT17_probe.rws 
+saves B: JBT17_probe_b.rws 
+running pid=3912 session=1 started=2026-12-04 12:11:39 age_s=189
+  cmdline: "D:\SteamLibrary\steamapps\common\RimWorld\RimWorld.exe" 
+running pid=22988 session=1 started=2026-12-04 12:13:33 age_s=77
+  cmdline: "D:\ClaudeWork\rimmandrake\instances\b\game\RimWorld.exe" -savedatafolder=D:\ClaudeWork\rimmandrake\instances\b -logfile D:\ClaudeWork\rimmandrake\instances\b\Player.log -screen-fullscreen 0 -screen-width 1280 -screen-height 720
+DONE_RC=0
