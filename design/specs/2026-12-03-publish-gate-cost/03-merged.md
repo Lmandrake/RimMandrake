@@ -120,4 +120,9 @@ admission instead of piling up silent waits.
 
 ## Rulings
 
-(none yet)
+- Decisions 2 and 3, the owner, 2026-12-03 5:52 PM PST: "Use the cheap approach for now, immediately. No publish
+  train." B1 stays on for every pipeline file, launch, spend, restore and migration code included. The full selection
+  for those files is not built. Part 5, step 1, last sentence ("keep the old full selection for the hazardous files")
+  does not apply. No train (C1) is built.
+- Decision 1 was acted on before his answer, on his words of 5:42 PM PST ("It's not even CPU bound"): the two-slot
+  trial, item `RIMMANDRAKE_OPEN_GATE_CAPACITY_AND_TIP_VERIFIER_TONIGHT`.
