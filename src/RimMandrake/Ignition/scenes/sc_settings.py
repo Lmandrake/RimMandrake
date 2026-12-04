@@ -15,7 +15,7 @@ south of the fire held by a player-order Wait job; after the late sample a hot b
 from the fire with hay beside it. Samples: pre (+60), early (+60 after the flame hits), late (+2400), blast (+120).
 Rows (each a clause of the scene's expect or control):
   staged_overlay      the 8 switches no live plant leaves on read False (static:RimMandrake.Ignition.RM_IgnitionSettings)
-  staged_campfire     the campfire has fuel;  staged_stove  the stove's power cell is beside it (it is powered at pre)
+  staged_campfire     the campfire has fuel;  staged_stove  the stove's power cell is beside it (powered before anything is lit; the scene waits for the net)
   vanilla_fire_burns  the flame-lit wooden wall keeps losing hit points (vanilla fire burns in all-off)
   campfire_burns      the campfire's fuel falls (vanilla refuelable fire)
   orders_work         the colonist runs the player-ordered Wait job at each sample (ordinary controls)
@@ -77,6 +77,11 @@ def overlay(left_on=None):
                                       for f in SWITCHES if f != left_on]}
 
 
+# the wait for the stove's power before the flame. POWER_WAIT is a hang guard: a stove that never connects would hold the
+# scene; 10 x the longest connection measured (within 2520 ticks of staging, live pass 7: late read powered)
+POWER_STEP, POWER_WAIT = 60, 25200
+
+
 def contract():
     return K.standard_contract("all Ignition effects off: vanilla fire, orders and equipment keep working, no effect shows",
                                ["stone[0]", "stone[6]"])
@@ -97,10 +102,19 @@ def collect(s, rd):
     }, cast={"watcher": dict(kind="Colonist", at=WATCHER)})
     s.act.job("watcher", "Wait", cell=rd.at(WATCHER))
     K.play(s, 60)
+    # the stove's power, before anything is lit: in a freshly loaded game the net connected later than +60 and +120
+    # (live pass 7, 2026-12-04: pre and early read unpowered, late powered), so wait for it in steps, and keep the wait
+    waited = 0
+    while True:
+        on = rd.read("pre.stove_on", "stove", "comp<CompPowerTrader>.powerOnInt")
+        if (on["state"] == K.OK and on["v"] is True) or waited >= POWER_WAIT:
+            break
+        K.play(s, POWER_STEP)
+        waited += POWER_STEP
+    rd.r["pre.stove_wait"] = K.ok(waited)
     for f in OTHERS:
         rd.read("static." + f, "static:" + S.SETTINGS, f)
     rd.read("pre.campfire_fuel", "campfire", "comp<CompRefuelable>.fuel")
-    rd.read("pre.stove_on", "stove", "comp<CompPowerTrader>.powerOnInt")
     rd.read("pre.job", "watcher", "jobs.curJob.def.defName")
     rd.map_field("pre.embers", "emberLaunched")
     for target in ("woodwall", "logs[0]", "logs[1]"):
@@ -112,7 +126,6 @@ def collect(s, rd):
         s.act.place("Fire", rd.at(cell))
     K.play(s, 60)
     rd.read("early.wall_hp", "woodwall", "HitPoints")
-    rd.read("early.stove_on", "stove", "comp<CompPowerTrader>.powerOnInt")
     rd.read("early.job", "watcher", "jobs.curJob.def.defName")
     K.play(s, 2400)
     rd.read("late.wall_hp", "woodwall", "HitPoints")
@@ -144,8 +157,9 @@ def decide(readings):
     R.staged("staged_overlay", "the switches no live plant leaves on read off",
              lambda *v: all(x is False for x in v), *["static." + f for f in OTHERS])
     R.staged("staged_campfire", "the campfire has fuel", lambda f: f > 0, "pre.campfire_fuel")
-    R.staged("staged_stove", "the stove is powered by the cell beside it (at pre or at early: the net connects within a few "
-             "ticks of staging)", lambda a, b: a is True or b is True, "pre.stove_on", "early.stove_on")
+    R.staged("staged_stove", "the stove is powered by the cell beside it before anything is lit (the scene waits for the "
+             "net, up to %d ticks; the second reading is the wait)" % POWER_WAIT, lambda on, waited: on is True,
+             "pre.stove_on", "pre.stove_wait")
     R.check("vanilla_fire_burns", "the flame-lit wooden wall keeps losing hit points", lambda e, l: l < e,
             "early.wall_hp", "late.wall_hp")
     R.check("campfire_burns", "the campfire's fuel falls", lambda a, b: b < a, "pre.campfire_fuel", "late.campfire_fuel")
@@ -171,8 +185,8 @@ def decide(readings):
 
 # ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)
 GOOD = dict({"static." + f: False for f in OTHERS}, **{
-    "pre.campfire_fuel": 20.0, "pre.stove_on": True, "pre.job": "Wait", "pre.embers": 21429,
-    "early.wall_hp": 180, "early.job": "Wait", "early.stove_on": True,
+    "pre.campfire_fuel": 20.0, "pre.stove_on": True, "pre.stove_wait": 60, "pre.job": "Wait", "pre.embers": 21429,
+    "early.wall_hp": 180, "early.job": "Wait",
     "late.wall_hp": 120, "late.campfire_fuel": 19.6, "late.stove_on": True, "late.job": "Wait",
     "late.embers": 21429, "late.column": 0.0, "late.far_heat": 0.0, "late.smoke": [0.0] * len(AROUND),
     "late.dose": 0.0, "late.sight": 1.0, "late.shimmer": [0.0, 0.0], "late.ash": [0.0, 0.0],

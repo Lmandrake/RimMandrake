@@ -552,6 +552,35 @@ class DenseTests(unittest.TestCase):
         self.assertEqual(seen["needs"].get("map"), K.stage_save(seen["game"]),
                          "sc_settings asks for map %r, not its game's stage save" % (seen["needs"].get("map"),))
 
+    def test_the_settings_scene_waits_for_the_stove_before_the_flame(self):
+        """In a freshly loaded game the stove's power net connected later than +60 and +120 (live pass 7, 2026-12-04:
+        staged_stove read [false, false], late read true), so the staging row read INVALID. The scene waits for the
+        stove's power, in steps, before it lights anything, and keeps how long it waited."""
+        import sc_settings
+        fs = FakeSession()
+        seen = {"n": 0, "fire_before_power": False}
+        plain = fs._answer
+
+        def answer(target, path):
+            if target == "stove" and "powerOnInt" in str(path):
+                seen["n"] += 1
+                fs.reads.append((target, path))
+                return _V(seen["n"] > 3)
+            return plain(target, path)
+        fs._answer = answer
+        place = fs.act.place
+
+        def placed(thing, *a, **k):
+            if thing == "Fire" and seen["n"] <= 3:
+                seen["fire_before_power"] = True
+            return place(thing, *a, **k)
+        fs.act.place = placed
+        rd = K.Reader(fs)
+        sc_settings.collect(fs, rd)
+        self.assertEqual(rd.r["pre.stove_on"]["v"], True, "pre.stove_on reads %r" % (rd.r["pre.stove_on"],))
+        self.assertEqual(rd.r["pre.stove_wait"]["v"], 3 * sc_settings.POWER_STEP)
+        self.assertFalse(seen["fire_before_power"], "a flame was placed before the stove read powered")
+
     def test_no_scenario_saves_an_early_look_that_is_kept(self):
         """The early-look save is a changing raw call (rimworld/save_game): it stamps the game process EXPLORED, so that
         scenario and every later run in the process count for no bar (scene_verdicts.bar_refusal; live passes 1-6, every
