@@ -244,14 +244,16 @@ def t_a_where_resolves():
         return R.plant({CON + "/version/build_state.md": page(rows)})
     nofile = where("Game/Nope.cs:TickFire")
     nosym = where("Game/Fire.cs:TickFire,Ghost")
+    spaced = where("Game/Fire.cs:TickFire, WetCell, Ghost2")
     elsewhere = where("Game/Fire.cs:RM_FixThing")        # a def name: in the mod's Defs, not in that file
     norm = where("RM_Nowhere and Game/Fire.cs")
     other = where("RM_OtherThing, RM_FixThing, scenes/sc_fire.py, Fire.cs, contracts.md")
     ok = (has(nofile, "row bar_fire: its where names Game/Nope.cs") and has(nosym, "Ghost is not a word in")
-          and "TickFire" not in faults(nosym) and elsewhere["state"] == MB.BUILT
+          and "TickFire" not in faults(nosym) and has(spaced, "Ghost2 is not a word in") and "WetCell" not in faults(spaced)
+          and elsewhere["state"] == MB.BUILT
           and any("RM_FixThing is not in" in n for n in elsewhere["notes"])
           and has(norm, "RM_Nowhere is in no C# or XML file") and other["state"] == MB.BUILT)
-    return ok, (faults(nofile), faults(nosym), elsewhere["notes"], faults(norm), faults(other))
+    return ok, (faults(nofile), faults(nosym), faults(spaced), elsewhere["notes"], faults(norm), faults(other))
 
 
 def t_about_and_package_id():
@@ -277,7 +279,9 @@ def t_the_dll_matches_its_source():
 def t_defs_parse():
     R = repo()
     bad = R.plant({SRC + "/Defs/Things.xml": "<Defs><ThingDef><defName>RM_FixThing</defName></Defs>\n"})
-    return has(bad, "Defs/Things.xml does not parse"), faults(bad)
+    patch = R.plant({SRC + "/Patches/Things.xml": "<Patch><Operation>\n"})
+    return (has(bad, "Defs/Things.xml does not parse") and has(patch, "Patches/Things.xml does not parse"),
+            (faults(bad), faults(patch)))
 
 
 def t_each_bar_has_a_runnable_test_row():
@@ -304,8 +308,11 @@ def t_the_runtime_surface_is_present():
     field = R.plant({CON + "/version/runtime_surface.md": rs + "| `fieldB` | a float |\n"})
     cls = R.plant({CON + "/version/runtime_surface.md": rs + "\n## `RimMandrake.FixMod.RM_CompGone` (a comp)\n"})
     gone = R.plant({CON + "/version/runtime_surface.md": None})
+    in_patch = R.plant({CON + "/version/runtime_surface.md": rs + "| `GhostField` | a float |\n",
+                        SRC + "/Patches/Things.xml": "<Patch><!-- GhostField --><GhostField/></Patch>\n"})
     return (has(field, "promises fieldB") and len(field["faults"]) == 1 and has(cls, "promises RM_CompGone")
-            and gone["state"] == MB.BUILT, (faults(field), faults(cls), faults(gone)))
+            and gone["state"] == MB.BUILT and has(in_patch, "promises GhostField"),
+            (faults(field), faults(cls), faults(gone), faults(in_patch)))
 
 
 def t_form_faults_are_repaired_with_a_note():
@@ -326,11 +333,20 @@ def t_form_faults_are_repaired_with_a_note():
     with open(p) as f:
         new = f.read()
     rc2, out2 = cli(["repair", MOD, "--root", work])
+    crlf = text.replace("\n", "\r\n").replace("| Row ID |", "|  Row ID  |")
+    with open(p, "w", newline="") as f:
+        f.write(crlf)
+    cli(["repair", MOD, "--root", work])
+    with open(p, newline="") as f:
+        new_crlf = f.read()
+    want_crlf = crlf.replace("|  Row ID  | Source | Effect | State | Where |",
+                             "|  row id  | source | effect | state | where |")
+    want_crlf = want_crlf.replace("| Built |", "| built |").replace("| unread: a live view |", "| UNREAD: a live view |")
     want = text.replace("| Row ID | Source | Effect | State | Where |", "| row id | source | effect | state | where |")
     want = want.replace("| Built |", "| built |").replace("| unread: a live view |", "| UNREAD: a live view |")
     ok = (r["state"] == MB.BUILT and any("header cell" in n for n in r["notes"])
           and any("'Built' read as 'built'" in n for n in r["notes"]) and has(nb, "row u", "is not built")
-          and rc1 == 0 and new == want and rc2 == 0 and "NOTHING TO REPAIR" in out2)
+          and rc1 == 0 and new == want and rc2 == 0 and "NOTHING TO REPAIR" in out2 and new_crlf == want_crlf)
     return ok, (r["state"], r["notes"], faults(nb), rc1, out1, new[-400:], rc2, out2)
 
 

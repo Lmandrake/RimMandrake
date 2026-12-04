@@ -3,27 +3,27 @@ ok    Ignition at 88a1be1b80 (card completed)      NOT BUILT at 88a1be1b80: 178 
         - runtime_surface.md promises RM_IgnitionMapComponent (heading 'The map component `RimMandrake.Ignition.RM_IgnitionMapComponent` (read as `map` '); it is not in the mod's Source or Defs
         - runtime_surface.md promises windBearingDeg (section 'The map component `RimMandrake.Ignition.RM_IgnitionMapComponent` (read as `map` '); it is not in the mod's Source or Defs
         - runtime_surface.md promises windCalm (section 'The map component `RimMandrake.Ignition.RM_IgnitionMapComponent` (read as `map` '); it is not in the mod's Source or Defs
-      Ignition at HEAD 9c97599c28 as it is: NOT BUILT (3 fault(s): version/build_state.md (last changed in 0187fe656e) is older than the change eb9f78f753 under src/RimMandrake/Ignition/Source or Defs; row ember_legible_edge: Ember is not a word in src/RimMandrake/Ignition/Source/Game/Comps.cs or anywhere in the mod's Source or Defs; row blast_air: Tran)
-ok    HEAD + the census brought up to date         BUILT at e17e0fb1ac: 0 fault(s)
-ok    planted: a not built row                     NOT BUILT at 4f14364387: 1 fault(s)
+      Ignition at HEAD 526f148d85 as it is: NOT BUILT (3 fault(s): version/build_state.md (last changed in 0187fe656e) is older than the change aa666b93b4 under src/RimMandrake/Ignition/Source or Defs; row ember_legible_edge: Ember is not a word in src/RimMandrake/Ignition/Source/Game/Comps.cs or anywhere in the mod's Source or Defs; row blast_air: Tran)
+ok    HEAD + the census brought up to date         BUILT at 0f8b607ce3: 0 fault(s)
+ok    planted: a not built row                     NOT BUILT at d91a31f45a: 1 fault(s)
         - row bar_fire_edge (Hold a grass fire at a wet or bare break; see the flank become the head when the) is not built
-ok    planted: a locked bar with no row            NOT BUILT at 29aec615cb: 1 fault(s)
+ok    planted: a locked bar with no row            NOT BUILT at b20df41a4e: 1 fault(s)
         - locked bar turning_wind (Turning wind) has no row
-ok    planted: Source changed after the census     NOT BUILT at 658fd03f22: 2 fault(s)
+ok    planted: Source changed after the census     NOT BUILT at ed9cdae3ec: 2 fault(s)
         - src/RimMandrake/Ignition/Assemblies/RimMandrakeIgnition.dll does not match its source (MISMATCH: Game/Fire.cs: hash in stamp does not match committed source)
-        - version/build_state.md (last changed in e17e0fb1ac) is older than the change 658fd03f22 under src/RimMandrake/Ignition/Source or Defs
-ok    planted: a DLL that is not its source's build NOT BUILT at b76178ea8a: 1 fault(s)
+        - version/build_state.md (last changed in 0f8b607ce3) is older than the change ed9cdae3ec under src/RimMandrake/Ignition/Source or Defs
+ok    planted: a DLL that is not its source's build NOT BUILT at 7a9c558333: 1 fault(s)
         - src/RimMandrake/Ignition/Assemblies/RimMandrakeIgnition.dll does not match its source (MISMATCH: dll: hash in stamp does not match the committed DLL's own bytes (changed without a real rebuild?))
-ok    planted: Defs that do not parse              NOT BUILT at fa2c77533a: 64 fault(s)
+ok    planted: Defs that do not parse              NOT BUILT at 58dd336943: 63 fault(s)
         - src/RimMandrake/Ignition/Defs/Fixtures/RM_IgnitionFixtures.xml does not parse: no element found: line 2, column 0
         - runtime_surface.md promises RM_IgnitionFixture_SprayReader (section 'Test fixtures (dev-only buildables, `Defs/Fixtures/`)'); it is not in the mod's Source or Defs
         - runtime_surface.md promises RM_IgnitionFixture_WindScript_Steady (section 'Test fixtures (dev-only buildables, `Defs/Fixtures/`)'); it is not in the mod's Source or Defs
         - runtime_surface.md promises RM_IgnitionFixture_WindScript_Gale (section 'Test fixtures (dev-only buildables, `Defs/Fixtures/`)'); it is not in the mod's Source or Defs
-ok    planted: About.xml without packageId         NOT BUILT at 188c114023: 1 fault(s)
+ok    planted: About.xml without packageId         NOT BUILT at 30fac087f2: 1 fault(s)
         - src/RimMandrake/Ignition/About/About.xml has no packageId
-ok    planted: a scene file the test table names, gone NOT BUILT at 044771ae61: 2 fault(s)
+ok    planted: a scene file the test table names, gone NOT BUILT at 5f334ea962: 2 fault(s)
         - bar plumes: the command of sc_plumes names src/RimMandrake/Ignition/scenes/dn_turn_north.py, which is absent
         - bar ash: the command of sc_ash names src/RimMandrake/Ignition/scenes/dn_turn_north.py, which is absent
-ok    planted: a where symbol that exists nowhere  NOT BUILT at 292d434980: 1 fault(s)
+ok    planted: a where symbol that exists nowhere  NOT BUILT at 5dd09f451a: 1 fault(s)
         - row bar_fire_edge: CanIgniteGhost is not a word in src/RimMandrake/Ignition/Source/Game/Fire.cs or anywhere in the mod's Source or Defs
 ACCEPTANCE HOLDS

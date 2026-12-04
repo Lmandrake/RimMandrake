@@ -44,7 +44,8 @@ FORM = "design/specs/2026-12-03-mod-built-check/boundary.md"
 STATES = ("built", "partial", "not built", "UNREAD")
 NEED_COLS = ("row id", "state", "where")
 _STATE_RX = re.compile(r"^\s*(not[\s_-]*built|unbuilt|missing|built|partial|unread)(?![\w-])(.*)$", re.I | re.S)
-_PATH_RX = re.compile(r"(?<![\w/.-])((?:[\w.-]+/)*[\w-][\w.-]*\.(?:cs|py|xml|json|md))(?::([A-Za-z_][\w.,]*))?")
+_PATH_RX = re.compile(r"(?<![\w/.-])((?:[\w.-]+/)*[\w-][\w.-]*\.(?:cs|py|xml|json|md))"
+                      r"(?::([A-Za-z_][\w.]*(?:\s*,\s*[A-Za-z_][\w.]*)*))?")
 _RM_RX = re.compile(r"(?<![\w.])RM_\w+")
 _WORD_RX = re.compile(r"[A-Za-z_]\w*")
 _CMD_PATH_RX = re.compile(r"(?<![\w/.-])((?:src|design|infrastructure|skills)/[\w./-]+)")
@@ -229,11 +230,14 @@ def repaired_text(text):
         return None
     lines = (text or "").split("\n")
     i, last = p["table"]
-    head = lines[i]
-    cells = _cells(head)
-    lead = head[:len(head) - len(head.lstrip())]
-    lines[i] = lead + "| " + " | ".join(_norm_head(c) for c in cells) + " |"
-    k = [_norm_head(c) for c in cells].index("state")
+    k = [_norm_head(c) for c in _cells(lines[i])].index("state")
+    parts = re.split(r"(?<!\\)(\|)", lines[i])
+    for idx in range(2, len(parts) - 1, 2):     # the cells between pipes; the text after the last pipe stays
+        cell = parts[idx]
+        if cell.strip():
+            pad_l, pad_r = cell[:len(cell) - len(cell.lstrip())], cell[len(cell.rstrip()):]
+            parts[idx] = pad_l + _norm_head(cell) + pad_r
+    lines[i] = "".join(parts)
     for j in range(i + 2, last + 1):
         parts = re.split(r"(?<!\\)(\|)", lines[j])
         # parts: text, '|', cell0, '|', cell1, ... ; cell k is parts[2 + 2k]
@@ -321,8 +325,8 @@ def _read(tree, mod):
     sfiles = tree.files(src)
     page_path = "%s/%s" % (concept, PAGE)
 
-    # -- words of the mod's code: Source .cs and Defs/Patches .xml
-    code = [p for p in sfiles if p.endswith(".cs") or (p.endswith(".xml") and re.search(r"/(Defs|Patches)/", p))]
+    # -- words of the mod's code: Source .cs and Defs .xml (Patches XML is parsed below, never read as a definition)
+    code = [p for p in sfiles if p.endswith(".cs") or (p.endswith(".xml") and "/Defs/" in p)]
     words, file_words = set(), {}
 
     def words_of(p):
@@ -508,7 +512,7 @@ def _read(tree, mod):
                       "correct the where of row %s to the file that does the effect, or build it" % r["id"])
                 continue
             for s in (syms or "").split(","):
-                for part in [x for x in s.split(".") if x]:
+                for part in [x for x in s.strip().split(".") if x]:
                     fw = words_of(real)
                     if fw is None or part in fw:
                         continue
