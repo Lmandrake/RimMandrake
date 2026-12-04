@@ -69,6 +69,11 @@ session. That is the first live session, which the Conductor opens after it show
   `fleet` and the other pages of `pages_index.KEPT` from that list; `digest` the newest
   `delegated_digest_<date>.md` in `delegated_digest.OUT_DIR` (the `Transient/` of the Conductor's clone); `log` from
   `detached_helper.conductor_log_path()`. No path of a name is written in `messenger.py`.
+- **messenger-open-never-opens-under-test.** In a test process (`test_process.under_test`), an `open` with no fake
+  opener given never starts the real opener: it appends the opener's argv to the file in `MESSENGER_FAKE_OPENER`, or,
+  with no file named, answers COULD NOT OPEN. The selftest names that file for every check and every command line it
+  starts, and checks first that the opener in a test is not the real one (2026-12-04: a planted fault of the selftest
+  opened a Typora window named x.md on his desktop).
 - **messenger-open-could-not-find.** A path that does not exist, or a name with no file, answers `READ AT <time>`, the
   path, COULD NOT FIND, and the list of known names, with exit 1. No opener runs.
 - **messenger-restarts-small.** When a turn ends past `messenger.RESTART_TOKENS`, the messenger's Stop hook asks for

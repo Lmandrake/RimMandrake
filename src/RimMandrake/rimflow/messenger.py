@@ -282,9 +282,30 @@ def _names():
     return ", ".join(sorted(PAGES))
 
 
+def _opener():
+    """The real opener; in a test process (test_process.under_test) a recorder instead: no test ever opens a window on
+    his screen (a Typora window named x.md opened on his desktop on 2026-12-04 from a planted fault of the selftest).
+    The recorder appends each call to the file in MESSENGER_FAKE_OPENER, or refuses when no file is named."""
+    import test_process
+    if not test_process.under_test():
+        return subprocess.run
+    fake = os.environ.get("MESSENGER_FAKE_OPENER")
+
+    def record(argv, **kw):
+        if not fake:
+            raise test_process.TestLiveEffect("a test process never opens a window on his screen; name a file in "
+                                              "MESSENGER_FAKE_OPENER to record the call (%s)" % argv[0])
+        with open(fake, "a", encoding="utf-8") as f:
+            f.write(json.dumps(argv) + "\n")
+        return subprocess.CompletedProcess(argv, 0, stdout="", stderr="")
+    return record
+
+
 def open_target(target, run=None, exists=os.path.exists):
     """Open one thing on his screen; change nothing. -> (0, opened), (1, COULD NOT FIND / could not open), or
-    (REFUSED, why). The answer starts with READ AT <time>, as the status verbs do."""
+    (REFUSED, why). The answer starts with READ AT <time>, as the status verbs do. run: a fake for `date`, `wslpath`
+    and the opener; with none, the opener is _opener() (never the real one in a test process)."""
+    opener = run or _opener()
     run = run or subprocess.run
     target = (target or "").strip()
     if not target:
@@ -317,7 +338,7 @@ def open_target(target, run=None, exists=os.path.exists):
         else:
             argv, how = [SHOW, wsl], "Explorer (show.sh)"
         shown = win or wsl
-    rc, out = _run(argv, run)
+    rc, out = _run(argv, opener)
     if rc is None:
         return 1, "READ AT %s: COULD NOT OPEN %s in %s: %s" % (at, shown, how, out)
     if rc != 0:

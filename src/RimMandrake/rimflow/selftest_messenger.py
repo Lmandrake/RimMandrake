@@ -303,6 +303,40 @@ def t_messenger_open_could_not_find():
           "messenger-open-could-not-find (on the command line)", r3.stdout + r3.stderr)
 
 
+def t_messenger_open_never_opens_under_test():
+    import messenger as M
+    import test_process
+    # messenger-open-never-opens-under-test
+    fresh()
+    d = tempfile.mkdtemp(prefix="messenger_noopen_")
+    md = os.path.join(d, "x.md")
+    with open(md, "w") as f:
+        f.write("x")
+    real = M.subprocess.run
+    started = []
+
+    def spy(argv, **kw):
+        if argv and argv[0] != "date":
+            started.append(argv)
+        return real(argv, **kw) if argv and argv[0] == "date" else subprocess.CompletedProcess(argv, 0, "", "")
+    fake = os.environ.pop("MESSENGER_FAKE_OPENER")
+    M.subprocess.run = spy
+    try:
+        rc, text = M.open_target(md)                    # no fake opener given, none named: refused, nothing starts
+    finally:
+        M.subprocess.run = real
+        os.environ["MESSENGER_FAKE_OPENER"] = fake
+    check(test_process.under_test() and rc == 1 and started == [] and "test process" in text,
+          "messenger-open-never-opens-under-test (in a test, with no fake opener, nothing starts)", (rc, text, started))
+    n0 = len(open(fake).read().splitlines()) if os.path.exists(fake) else 0
+    r = subprocess.run([sys.executable, os.path.join(HERE, "messenger.py"), "open", md],
+                       capture_output=True, text=True, env=dict(os.environ), timeout=60)
+    got = open(fake).read().splitlines()[n0:] if os.path.exists(fake) else []
+    check(r.returncode == 0 and len(got) == 1 and json.loads(got[0])[0] == M.POWERSHELL,
+          "messenger-open-never-opens-under-test (the command line in a test records its opener, never runs it)",
+          (r.returncode, r.stdout, got))
+
+
 def t_messenger_guard_allows_only_its_tool():
     import messenger as M
     import owner_door as OD
@@ -452,6 +486,7 @@ def mutants():
          "digest opens the oldest digest"),
         ("messenger.py", 'if target.startswith("-"):', 'if False:', "a target that starts with a dash reaches the opener"),
         ("messenger.py", "    trust_home(home)\n", "\n", "install-home leaves its home untrusted"),
+        ("messenger.py", "    if not test_process.under_test():", "    if True:", "a test reaches the real opener"),
         ("messenger.py", 'entry["hasTrustDialogAccepted"] = True', 'cfg = {"projects": {os.path.abspath(home): '
          '{"hasTrustDialogAccepted": True}}}', "the trust write drops every other key"),
     ]
@@ -479,12 +514,22 @@ def mutants():
 def main(argv):
     # no check writes Claude Code's real config (install-home marks its home trusted there)
     os.environ["MESSENGER_CLAUDE_JSON"] = os.path.join(tempfile.mkdtemp(prefix="messenger_cfg_"), ".claude.json")
+    # no check, and no command line that a check starts, opens a window on his screen (a Typora window named x.md
+    # opened on his desktop on 2026-12-04 from a planted fault of this selftest): every opener call is recorded here
+    os.environ["MESSENGER_FAKE_OPENER"] = os.path.join(tempfile.mkdtemp(prefix="messenger_opener_"), "calls.jsonl")
     if "--mutants" in argv:
         sys.path.insert(0, HERE)
         return mutants()
     sys.path.insert(0, HERE)
+    import messenger as M
+    # messenger-open-never-opens-under-test: first, before any check can start a command line that opens
+    if M._opener() is subprocess.run:
+        check(False, "messenger-open-never-opens-under-test (the opener in a test is the real one: no check runs, "
+                     "so none opens a window on his screen)")
+        return 1
     for t in (t_messenger_status_carries_its_time, t_messenger_stop_list_only, t_messenger_refuses_and_doors,
               t_messenger_open_shows_it, t_messenger_open_names_from_their_owners, t_messenger_open_could_not_find,
+              t_messenger_open_never_opens_under_test,
               t_messenger_guard_allows_only_its_tool, t_messenger_restarts_small, t_messenger_tile_is_small):
         t()
     print("%d failed" % len(FAILS) if FAILS else "all passed")
