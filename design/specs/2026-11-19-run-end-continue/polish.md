@@ -6,3 +6,8 @@
   origin/main's shards would see a close published minutes before.
 - selftest_run_seconds.py: no boundary page names the model_seconds/tool_seconds promises, and `seconds_why` is never
   asserted.
+- `detached_helper.owed_close` reads only `LEFT OPEN:`, so a run whose note is `LEFT FOR THE CONDUCTOR:` is still
+  flagged OWED on its item, the Conductor log and the status page; risk: the Conductor is told that a run said nothing
+  when it said what is left. It can read `left_open_continue.HANDOFF_RX`.
+- `detached_helper`'s launch footer says that a `LEFT OPEN:` note relaunches the brief and does not name the hand-off
+  forms; risk: a run words its hand-off another way and is relaunched.

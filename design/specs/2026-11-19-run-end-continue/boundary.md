@@ -20,6 +20,7 @@ The continuation's shared switch promise and test are on the [report-card bounda
 - **a-finished-run-record.** A record in the detached run dir with `status` finished, `result`, `item`, `at`, `seat`,
   `model`, `out` (claude's result JSON) and, for a continuation, `continued_from` / `continue_kind`.
 - **an-item-read.** `read_item`'s `{state, wait_until, notes}` from the run's clone, or None when it cannot be read.
+  A note that a run wrote holds that run's unit in `role_unit`.
 - **a-boot-reading.** `detached_helper.boot_facts`: this machine's boot time (`btime` in `/proc/stat`) and the last
   journal entry of the boot before it (`journalctl --list-boots`), each None with its reason when it cannot be read.
 - **lane-reads.** `read_states` per lane ticket: `{id: {"state", "wait_until"}}`; a bare state string is read as a
@@ -50,10 +51,31 @@ The continuation's shared switch promise and test are on the [report-card bounda
   while its record is inside stop_resume's lookback (`LAUNCH_LOOKBACK_S`); a switch left on longer leaves the run
   waiting, and nothing starts it.
 
+- **a-hand-off-said-in-other-words.** Only a note that opens with one of the forms of `HANDOFF_RX` hands the rest
+  over. A note that says so in other words, later in its text, or only in the run's result text is read as before, and
+  the run can be continued.
+- **a-hand-off-on-a-work-bundle-run.** A work bundle's run follows the bundle's rule, which reads no hand-off note.
+- **a-hand-off-on-a-host-with-no-conductor-log.** On a host with no Conductor log (SteveDesktop) no run starts and the
+  line that says why is not written; the run's finish step says that the line was not written.
+
 ## PROMISES (each one is owed a check of the same name)
 
+- **a-run-that-ended-its-own-work-starts-no-continuation.** A run that ended success, its item open, whose last note on
+  the item opens by handing the rest to the Conductor or the owner, starts no continuation, and no alarm. The Conductor
+  log gets one line that says why no run started. The forms (`HANDOFF_RX`): `LEFT FOR THE CONDUCTOR` or `LEFT FOR THE
+  OWNER` (also `LEFT OPEN FOR`), and `LEFT OPEN:` followed at once by words such as "only the Conductor's close is
+  left", "the rest is the owner's", "the one part is the Conductor's act" or "waits for the owner's act". The run's last
+  note is the newest note that holds its unit, written since it began; the program's own run-end note is not counted.
+  A run that did not end success (it was interrupted), a run with another open lane ticket, a context reload and a
+  refused set-down that the run did not resolve are continued as before.
+  Measured 2026-12-04: runs `...1796390058` and `...1796394895` wrote `LEFT FOR THE CONDUCTOR:` and exited 0, and both
+  were continued as `owed`.
+- **the-first-line-of-a-relaunch-brief-says-what-the-record-shows.** The first line of every relaunch brief, a blind
+  role's included, says what the record of the previous run shows: was interrupted, was stopped, ended with work left,
+  or ended with its item still open and nothing said. A run that exited 0 is never called interrupted. The line never
+  says why a run was stopped.
 - **an-owed-run-is-continued-to-close-or-say.** A run that ended success, its item open, no `LEFT OPEN:` note since it
-  began and no open lane ticket, gets ONE continuation on its item. Its header says the item was left open with
+  began, no hand-off (above) and no open lane ticket, gets ONE continuation on its item. Its header says the item was left open with
   nothing said, and asks for a close on the published sha or a `LEFT OPEN:` note. The record of the new run carries
   `continue_kind` `owed`.
 - **an-owed-continuation-that-ends-owed-again-is-an-alarm.** A continuation of kind `owed` that itself ends owed is
@@ -102,7 +124,7 @@ The continuation's shared switch promise and test are on the [report-card bounda
 - **a-run-stopped-at-an-easy-spot-with-a-left-open-note-is-continued.** A run that a writing stop order
   (`pipe stop --at-easy-spot` or `--write-now`) ended, its item open with a `LEFT OPEN:` note, is planned a
   continuation: the stop's void spends its trial and does not bar the carry-on (control.carry_stop). Its header says
-  only that the run was interrupted.
+  only that the run was stopped, never why.
 - **a-stop-that-ends-the-work-is-never-continued.** A stop with `--end` (control.stop `then="end"`) leaves the run
   void: nothing is planned. An unknown `then` is refused.
 - **a-hand-void-beside-a-stop-still-bars-the-carry-on.** A run that also carries a void that is not a writing stop's

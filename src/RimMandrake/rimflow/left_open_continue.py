@@ -37,6 +37,12 @@ its finish run only after the boot or at the machine's stop) is continued once o
 its header names the restart and the work commits the run landed; the gates still bind, and the landed guard does not
 apply, since the run did not end (RIMMANDRAKE_CONTINUE_RUNS_KILLED_BY_MACHINE_RESTART_NOT_LEFT_DEAD: 2026-12-04, WSL stopped
 at 4:29 AM PST and killed the Ignition builder, and the Conductor relaunched it by hand).
+A run that ended its own work is not continued: it ended success and the last note it wrote on its open item opens by
+handing the rest to the Conductor or the owner (HANDOFF_RX: "LEFT FOR THE CONDUCTOR: ...", "LEFT OPEN: only the
+Conductor's close is left"). The Conductor log gets one line saying so
+(RIMMANDRAKE_FIX_LEFT_OPEN_CONTINUE_RELAUNCHES_FINISHED_RUN_AS_INTERRUPTED: 2026-12-04, a gather run and a review run
+wrote that note, were continued as owed, and the reviewer's brief began "An earlier attempt was interrupted"). The
+first line of every relaunch brief says what the record shows (record_says).
 Boundary: design/specs/2026-11-19-run-end-continue/boundary.md. Never continued:
 any other killed run, a voided (but see above) or failed run, a closed item (a lane with every ticket closed), an owner-held mod, a paused pipeline,
 a `pipe off` switch on its scope; a gate that cannot be read is a named no. A continuation that landed no work commit
@@ -72,6 +78,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import detached_helper as DH  # noqa: E402
+import fulltext  # noqa: E402
 
 ALARM_ID = "DETACHED_CONTINUE_LIMIT_REACHED"
 HEAD = "LEFT OPEN CONTINUE"
@@ -91,6 +98,19 @@ RESUME_WHOLE_MAX_TOKENS = 150000
 CHECKPOINT_RESUME_MAX_TOKENS = 350000
 PROGRESS_HEADS = ("PROGRESS:", "LEFT OPEN:")
 RELOAD_PHRASE = "state saved, restart me"
+# The opening words of a note that hands the rest to the Conductor or the owner. Opening words and these forms only: a
+# note that merely names one of them (an order he gave, "the Conductor's log parser") is work left, and is continued.
+_WHO = r"(?:the )?(?:Conductor|owner)"
+_THEIRS = r"(?:" + _WHO + r"'s|his)"
+_ACT = r"(?:act|close|pick|call|word|lift|talk|decision|ruling|answer|look|walk|pass|yes)\b"
+HANDOFF_RX = re.compile(
+    r"[*_ ]*(?:LEFT (?:OPEN )?FOR (?:THE )?(?:CONDUCTOR|OWNER)\b(?!-)"
+    r"|LEFT OPEN:[*_ ]*(?:"
+    r"(?:only|just) " + _THEIRS + r" [^.;:]{0,40}?\b(?:is|are) left\b"
+    r"|(?:the rest|what is left|all that is left|the (?:one|only) (?:part|thing|act)(?: left)?) is (?:only )?"
+    r"(?:for " + _WHO + r"\b(?!-)|" + _THEIRS + r"(?: " + _ACT + r"|\s*(?=[.,;:(]|$)))"
+    r"|waits for " + _THEIRS + " " + _ACT +
+    r"))", re.I)
 CONDUCTOR_PROJECTS = None      # the transcripts' projects dir for conductor_resume (None: detached_helper's default)
 BLIND_VERBS = ("JUDGE", "CHALLENGE", "PILOT", "EXAMINE")     # maturation_dispatch.JUDGE_VERBS, and the exam's
 ROLE_RX = re.compile(r"\byou are (?:a|an|the)\s+(?:[\w-]+\s+){0,2}?(judge|reviewer|reader|examiner|challenger)\b", re.I)
@@ -192,6 +212,24 @@ def last_left_open(notes, item, since):
             if best is None or t >= best[0]:
                 best = (t, e)
     return best[1] if best else None
+
+
+def handed_over(notes, item, rec):
+    """-> the run's last note on `item` when its opening words hand the rest to the Conductor or the owner (HANDOFF_RX),
+    else None. The run's own notes only: stamped with its unit and written since it began. Its run-end note, which the
+    program writes under the same unit, is not one of them."""
+    since, unit = rec.get("at") or 0, rec.get("unit")
+    mine = []
+    for e in notes or []:
+        t = DH._epoch(e.get("ts")) if isinstance(e, dict) else None
+        if (t is not None and t >= since and e.get("id") == item and e.get("event") == "note"
+                and unit and e.get("role_unit") == unit
+                and not str(e.get("text") or "").startswith("DETACHED run %s " % unit)):
+            mine.append((t, e))
+    if not mine:
+        return None
+    last = sorted(mine, key=lambda x: x[0])[-1][1]      # stable: of two in one second, the later in the ledger
+    return last if HANDOFF_RX.match(str(last.get("text") or "").strip()) else None
 
 
 def last_reload_note(notes, item, since):
@@ -513,6 +551,11 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
     if reload_said:
         reloaded = {"ts": "its result text", "text": reload_said}
     item_open = bool(state) and state not in TERMINAL
+    over = handed_over(got.get("notes"), item, rec) if item_open and not cap else None
+    # still its own work: another open lane ticket, a context reload it asked for, a set-down the filer refused
+    if over and not [t for t in open_lane if t != item] and not result_reload(rec) and not refused_why(rec)[0]:
+        return dict(base, act="none", handed_over=str(over.get("text")), why="the run ended its own work: its last note "
+                    "on %s hands the rest to the Conductor or the owner" % item)
     kind = None
     newer_reload = reloaded and (not noted or (noted.get("ts") != "its result text" and
                                               DH._epoch(reloaded.get("ts")) >= DH._epoch(noted.get("ts"))))
@@ -774,33 +817,48 @@ def conductor_resume(session, item, brief, projects=None, reader=None, env=None)
             "extra": {"continue_how": "fresh", "continue_fresh_why": why, "resume_converted_from": session}}
 
 
+def record_says(rec, p):
+    """-> what the record shows of the previous run, for the first line of its relaunch brief. It never says why a run
+    was stopped, and never "interrupted" for a run that exited 0."""
+    if p.get("stopped"):
+        return "was stopped"
+    if not str(rec.get("result") or "").endswith("(exited 0)"):
+        return "was interrupted"
+    if p.get("capped"):
+        return "was stopped"
+    if p.get("kind") == "owed":
+        return "ended with its item still open and said nothing about what is left"
+    return "ended with work left"
+
+
 def header(rec, p, now):
-    """The continuation's brief header. Never a word on spend, its cap, what is left of one or why a run was stopped:
-    a stopped run is "interrupted", nothing more (RIMMANDRAKE_HIDE_CAP_STOP_FROM_RESUMED_RUN_READER_TRIMMED)."""
+    """The continuation's brief header. Its first line says what the record shows (record_says). Never a word on spend,
+    its cap, what is left of one or why a run was stopped (RIMMANDRAKE_HIDE_CAP_STOP_FROM_RESUMED_RUN_READER_TRIMMED)."""
     joined = ("Joined at this restart, new ready tickets of the bundle's home (read each with `python3 "
               "src/RimMandrake/rimflow/cli.py show <ID>`): %s. Each one is a member now, with its own test and its own "
               "outcome.\n" % ", ".join("`%s`" % t for t in p["bundle_join"])) if p.get("bundle_join") else ""
     if p.get("bundle") and p.get("resumed"):
-        return ("WORK BUNDLE RESTART (left_open_continue.py, %s): restart %d of work bundle %s, in the same session, "
-                "resumed: everything above is your own earlier work.\n"
+        return ("WORK BUNDLE RESTART (left_open_continue.py, %s): restart %d of work bundle %s (the previous run %s), "
+                "in the same session, resumed: everything above is your own earlier work.\n"
                 "Members still open now: %s. This list replaces the member list of your brief: a member that it leaves "
                 "out has its outcome already. Work `%s` first.\n%s"
                 "Your clone is a new one on origin/main: what you had not published is not in it. Read `git log "
                 "--oneline -15`, and the bundle's state file %s where it differs from what you remember; do not redo "
                 "published work. Carry on, and write the state file after each group as before.\n" % (
-                    local(now), p["n"], p["bundle"], ", ".join("`%s`" % t for t in p.get("open_lane") or []),
+                    local(now), p["n"], p["bundle"], record_says(rec, p), ", ".join("`%s`" % t for t in p.get("open_lane") or []),
                     p["target"], joined, p.get("state_file") or "-"))
     if p.get("bundle"):
-        return ("WORK BUNDLE RESTART (left_open_continue.py, %s): restart %d of work bundle %s, in a fresh context.\n"
+        return ("WORK BUNDLE RESTART (left_open_continue.py, %s): restart %d of work bundle %s (the previous run %s), in "
+                "a fresh context.\n"
                 "Members still open: %s. Work `%s` first.\n%s"
                 "This is a fresh session with no memory of the previous one. Your clone stands on origin/main. First read "
                 "the bundle's state file %s, then `git log --oneline -15`; do not redo work that is already published. "
                 "Then carry on from the state file's Next.\n" % (
-                    local(now), p["n"], p["bundle"], ", ".join("`%s`" % t for t in p.get("open_lane") or []),
+                    local(now), p["n"], p["bundle"], record_says(rec, p), ", ".join("`%s`" % t for t in p.get("open_lane") or []),
                     p["target"], joined, p.get("state_file") or "-"))
     if p.get("kind") == "reload":
-        lines = ["CONTEXT RELOAD (left_open_continue.py, %s): segment %d for %s." % (
-            local(now), p["n"] + 1, rec.get("continue_root_item") or rec["item"])]
+        lines = ["CONTEXT RELOAD (left_open_continue.py, %s): segment %d for %s (the previous segment %s)." % (
+            local(now), p["n"] + 1, rec.get("continue_root_item") or rec["item"], record_says(rec, p))]
         lines.append("Your previous segment %s on %s saved state and requested a fresh context reload ('state saved, "
                      "restart me'). Reconcile first: check the clone (`git log --oneline -15`, uncommitted state) and, "
                      "if working at a live game, confirm the live game matches your `session.checkpoint` (staging again "
@@ -810,9 +868,9 @@ def header(rec, p, now):
             lines.append("Its reload note (%s), verbatim:" % (p["note"].get("ts") or "?"))
             lines += ["> " + ln for ln in str(p["note"].get("text") or "").splitlines() or [""]]
         return "\n".join(lines) + "\n" + ("\n" + progress_block(p.get("progress")) if p.get("progress") else "")
-    lines = ["CONTINUED BY ITSELF (left_open_continue.py, %s): continuation %d for %s. Publish your work as you go: "
-             "a continuation that lands no work commit is not continued again." % (
-                 local(now), p["n"], rec.get("continue_root_item") or rec["item"])]
+    lines = ["CONTINUED BY ITSELF (left_open_continue.py, %s): continuation %d for %s (the previous run %s). Publish "
+             "your work as you go: a continuation that lands no work commit is not continued again." % (
+                 local(now), p["n"], rec.get("continue_root_item") or rec["item"], record_says(rec, p))]
     if p.get("kind") == "restart":
         lines.append("Your previous run %s on %s was killed by a machine restart (%s). It wrote no result, and what it "
                      "had not published is lost." % (rec["unit"], rec["item"], p.get("restart") or "-"))
@@ -825,7 +883,8 @@ def header(rec, p, now):
         else:
             lines.append("Its landed commits could not be read (%s): read `git log` for them." % got.get("why"))
     elif p.get("capped") or (p.get("stopped") and p.get("kind") != "owed"):
-        lines.append("Your previous run %s on %s was interrupted before it finished." % (rec["unit"], rec["item"]))
+        lines.append("Your previous run %s on %s %s before it finished." % (rec["unit"], rec["item"],
+                                                                             record_says(rec, p)))
     elif p.get("kind") == "owed":
         lines.append("Your previous run %s on %s ended success but left the item open and said nothing: no close, no "
                      "LEFT OPEN: note. Your one job is to settle that. If its work is done and published, close the item "
@@ -1023,8 +1082,8 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
     def written(resumed):
         orig = brief_of(rec)
         if role:
-            return ("An earlier attempt was interrupted. Carry on with the original assignment in a fresh session.\n\n"
-                    + orig) if orig.strip() else orig
+            return ("An earlier attempt %s. Carry on with the original assignment in a fresh session.\n\n%s"
+                    % (record_says(rec, p), orig)) if orig.strip() else orig
         text = header(rec, dict(p, resumed=resumed), now)
         if orig.strip() and not resumed:
             text += "\n---- the previous run's brief ----\n" + orig.rstrip() + "\n"
@@ -1209,6 +1268,19 @@ def kick_started(line):
     return "kicked" in t and not t.startswith(("continue NOT kicked", "continue refused"))
 
 
+def say_handed_over(rec, p, now):
+    """The Conductor's one line for a run that ended its own work: why no run started. -> "" or what went unwritten."""
+    journal({"at": DH.iso(now), "unit": rec["unit"], "item": rec["item"], "act": "handed_over", "why": p["why"]})
+    note = " ".join(p["handed_over"].split())
+    try:
+        DH.conductor_line("%s on %s: no continuation started, because %s. Its note: %s" % (
+            rec["unit"], rec["item"], p["why"], fulltext.clip(note, 300, "rimflow show %s" % rec["item"])),
+            now, head=HEAD)
+    except Exception as e:  # noqa: BLE001  the finish goes on; the step line says the log line is missing
+        return "; conductor log NOT written (%s: %s)" % (type(e).__name__, e)
+    return ""
+
+
 def at_finish(rec, got, clone, now, runner=subprocess.run, continuer=None, states_reader=None, gates=None):
     """finish's whole step: plan, then alarm or kick. -> (plan, step line). gates: a test's fakes for plan."""
     bundle = (rec.get("env") or {}).get("RM_WORK_BUNDLE")
@@ -1243,6 +1315,8 @@ def at_finish(rec, got, clone, now, runner=subprocess.run, continuer=None, state
     if p["act"] == "alarm":
         alarm(fresh, p, now)
         return p, "continue: ALARM %s (%s)" % (ALARM_ID, p["why"])
+    if p.get("handed_over"):
+        return p, "continue: none (%s)%s" % (p["why"], say_handed_over(rec, p, now))
     if p["act"] == "raise":
         r = raise_first(fresh, p, now)
         return p, "continue: RAISE FIRST, the effort ladder's end (%s; %s)" % (p["why"], r.get("act"))

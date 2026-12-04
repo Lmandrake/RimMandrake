@@ -993,8 +993,9 @@ def t_a_run_stopped_at_an_easy_spot_with_a_left_open_note_is_continued():
         p, res = go(rec, got, gates=STOP_GATES, now=rec["at"] + 700)
         check("a-run-stopped-at-an-easy-spot-with-a-left-open-note-is-continued: %s plans a continuation" % mode,
               p["act"] == "continue" and (p.get("stopped") or {}).get("mode") == mode, str(p))
-        check("a-run-stopped-at-an-easy-spot-with-a-left-open-note-is-continued: %s launches once, interrupted" % mode,
-              len(LAUNCHES) == 1 and "interrupted" in LAUNCHES[0]["brief"]
+        check("a-run-stopped-at-an-easy-spot-with-a-left-open-note-is-continued: %s launches once, stopped" % mode,
+              len(LAUNCHES) == 1 and "was stopped" in LAUNCHES[0]["brief"]
+              and "interrupted" not in LAUNCHES[0]["brief"].split("---- the previous run's brief ----")[0]
               and not SPEND.search(LAUNCHES[0]["brief"].split("---- the previous run's brief ----")[0]),
               str(res))
 
@@ -1470,6 +1471,132 @@ def t_the_tick_finishes_a_restart_killed_run_at_once():
           reaped == [], str(reaped))
 
 
+# ---------------------------------------------------------------- a run that ended its own work
+# RIMMANDRAKE_FIX_LEFT_OPEN_CONTINUE_RELAUNCHES_FINISHED_RUN_AS_INTERRUPTED (2026-12-04): the gather run ...1796390058
+# and the review run ...1796394895 each wrote "LEFT FOR THE CONDUCTOR: ... the item stays open" and exited 0. Both were
+# relaunched as owed, and the reviewer's relaunch brief began "An earlier attempt was interrupted."
+HANDED_ITEM = "RIMMANDRAKE_HANDED_OVER_TEST_ITEM_STAYS_OPEN"
+
+
+def run_note(rec, text, at, unit=None):
+    """A note as the ledger holds a run's own: stamped with the unit that wrote it."""
+    return {"event": "note", "id": rec["item"], "ts": DH.iso(at), "text": text, "role_unit": unit or rec["unit"]}
+
+
+def t_a_run_that_ended_its_own_work_starts_no_continuation():
+    name = "a-run-that-ended-its-own-work-starts-no-continuation"
+    handed = (
+        "LEFT FOR THE CONDUCTOR: steps 2 and 3 are done; the item stays open for you (read both pages).",
+        "**LEFT FOR THE OWNER:** the page is landed; the pick on it is next.",
+        "LEFT OPEN for the Conductor to close (10:15 PM PST).",
+        "LEFT OPEN: only the Conductor's close is left. The probe work is done.",
+        "LEFT OPEN: the one part is the Conductor's act, the lift of the Graffiti owner hold.",
+        "LEFT OPEN: the rest is the owner's.",
+        "LEFT OPEN: what is left is for the Conductor: the talk with him.",
+        "LEFT OPEN: waits for the owner's act 2 (replace a kept picture).",
+        "LEFT OPEN: only his yes is left.",
+    )
+    at = T0 + 90000
+    for i, text in enumerate(handed):
+        clear_continuations()
+        rec = make_run(item=HANDED_ITEM, at=at + i * 1000)
+        open(LOG, "w").close()
+        own = run_note(rec, text, rec["at"] + 500)
+        # the program's own run-end note carries the run's unit too (written after the run's last note)
+        end = run_note(rec, "DETACHED run %s ended success (exited 0) after 600 s." % rec["unit"], rec["at"] + 600)
+        del LAUNCHES[:]
+        p, line = LOC.at_finish(DH.read_record(rec["unit"]), {"state": "doing", "notes": [own, end]}, rec["clone"],
+                                rec["at"] + 700, continuer=lambda r, q: "continue kicked", gates=Gates().as_dict())
+        check("%s: none planned (%r)" % (name, text[:50]), p["act"] == "none" and "kicked" not in line, str((p, line))[:400])
+        logged = [ln for ln in log_text().splitlines() if ln.strip()]
+        check("%s: one Conductor log line says why (%r)" % (name, text[:50]), len(logged) == 1 and rec["unit"] in
+              logged[0] and HANDED_ITEM in logged[0] and "no continuation" in logged[0], str(logged)[:400])
+    # work left, a note that only mentions the Conductor, or another's hand-off: the run is still continued
+    carried = (
+        "LEFT OPEN: steps 2-5 are not done; the Conductor ordered them in this order.",
+        "LEFT OPEN: only the owner-hold test still fails.",
+        "LEFT OPEN: what is left is the Conductor's log parser, not yet fixed.",
+        "LEFT OPEN: the one part is the Conductor tick, which still fails.",
+        "PROGRESS: Part A done | next: Part B for the Conductor",
+    )
+    for i, text in enumerate(carried):
+        clear_continuations()
+        rec = make_run(item=HANDED_ITEM + "_CARRIED", at=at + 20000 + i * 1000)
+        p, _ = go(rec, {"state": "doing", "notes": [run_note(rec, text, rec["at"] + 500)]}, now=rec["at"] + 700)
+        check("%s: work left is continued (%r)" % (name, text[:50]), p["act"] == "continue" and len(LAUNCHES) == 1,
+              str(p)[:300])
+    hand = handed[0]
+    for what, notes in (
+            ("a later note of the run says work is left", lambda r: [run_note(r, hand, r["at"] + 400),
+                                                                    run_note(r, LEFT, r["at"] + 500)]),
+            ("another writer's hand-off", lambda r: [run_note(r, hand, r["at"] + 500, unit="another-unit")]),
+            ("an earlier run's hand-off", lambda r: [run_note(r, hand, r["at"] - 500)])):
+        clear_continuations()
+        N[0] += 1
+        rec = make_run(item=HANDED_ITEM + "_%d" % N[0], at=at + 40000)
+        p, _ = go(rec, {"state": "doing", "notes": notes(rec)}, now=rec["at"] + 700)
+        check("%s: %s is no end of this run's work" % (name, what), p["act"] == "continue" and len(LAUNCHES) == 1,
+              str(p)[:300])
+    # a run that did not end success was really interrupted, whatever it wrote first
+    clear_continuations()
+    capped = make_run(item=HANDED_ITEM + "_CAPPED", result="exit-code/claude-error (exited 1)", out=capped_out(),
+                      continue_on_cap=1, at=at + 50000)
+    p, _ = go(capped, {"state": "doing", "notes": [run_note(capped, hand, capped["at"] + 500)]},
+              now=capped["at"] + 700)
+    check("%s: an interrupted run still gets its continuation" % name, p["act"] == "continue" and len(LAUNCHES) == 1,
+          str(p)[:300])
+    # an owed continuation that ends by handing over said what is left: no alarm
+    clear_continuations()
+    again = make_run(item=HANDED_ITEM + "_OWED", at=at + 60000, continued_from="u-first", continue_kind="owed",
+                     continue_n=1)
+    open(LOG, "w").close()
+    p, _ = go(again, {"state": "doing", "notes": [run_note(again, hand, again["at"] + 500)]}, now=again["at"] + 700)
+    check("%s: an owed continuation that hands over is no alarm" % name, p["act"] == "none" and not LAUNCHES
+          and LOC.ALARM_ID not in log_text(), str(p)[:300])
+
+
+def t_the_first_line_of_a_relaunch_brief_says_what_the_record_shows():
+    name = "the-first-line-of-a-relaunch-brief-says-what-the-record-shows"
+    now = T0 + 100000
+
+    def first_line(rec, **p):
+        clear_continuations()
+        del LAUNCHES[:]
+        plan = dict({"act": "continue", "target": rec["item"], "open_lane": [], "n": 1, "kind": None, "note": None,
+                     "progress": [], "capped": False, "stopped": None, "why": "test"}, **p)
+        r = DH.read_record(rec["unit"])
+        r["continue_plan"] = plan
+        DH.write_record(r)
+        LOC.run(rec["unit"], now=now, launch_fn=fake_launch, gates=Gates().as_dict(), reader=open_reader("doing"),
+                projects=os.path.join(TMP, "no_projects"), plan_dir=_plan_dir("plan_line", {"state": "none",
+                                                                                          "at": DH.iso(now)}))
+        return (LAUNCHES[-1]["brief"].splitlines() or [""])[0] if LAUNCHES else "(no launch)"
+
+    ok, died = "success (exited 0)", "killed: unknown (- -)"
+    stop = {"act": "ct_000001", "mode": "write_now"}
+    cases = (("work left", ok, {}, "ended with work left"),
+             ("owed", ok, {"kind": "owed"}, "ended with its item still open"),
+             ("stopped", ok, {"stopped": stop}, "was stopped"),
+             ("stopped, nothing said", ok, {"stopped": stop, "kind": "owed"}, "was stopped"),
+             ("context reload", ok, {"kind": "reload"}, "ended with work left"),
+             ("a claude error that exited 0", "success/claude-error (exited 0)", {"bundle": "WB-x"},
+              "ended with work left"),
+             ("spend stop", "exit-code/claude-error (exited 1)", {"capped": True}, "was interrupted"),
+             ("machine restart", died, {"kind": "restart"}, "was interrupted"),
+             ("bundle after a death", died, {"bundle": "WB-x"}, "was interrupted"))
+    briefs = (("a builder", "# Fix the probe\n\nRepair the code."),
+              ("a blind role", "# Review\n\nYou are a reviewer. Write the review page."))
+    for who, brief in briefs:
+        for i, (what, result, extra, want) in enumerate(cases):
+            if who == "a blind role" and "bundle" in extra:     # a bundle's restart takes no blind role
+                continue
+            N[0] += 1
+            rec = make_run(item="RIMMANDRAKE_FIRST_LINE_CASE_%d" % N[0], brief=brief, result=result, at=T0 + 99000)
+            line = first_line(rec, **extra)
+            check("%s: %s, %s" % (name, who, what), want in line and ("interrupted" in line) == (want ==
+                  "was interrupted") and not SPEND.search(line), repr(line))
+
+
 def main():
     for t in (test_open_with_note, test_closed, test_lane, t_a_continuation_that_landed_is_continued_without_a_count,
               t_a_continuation_that_landed_nothing_is_an_alarm, test_capped, test_killed_voided, test_gates,
@@ -1495,7 +1622,9 @@ def main():
               t_a_bundle_that_asked_for_a_fresh_context_restarts_fresh,
               t_a_run_a_machine_restart_killed_is_continued_fresh, t_a_kill_that_was_not_a_restart_plans_none,
               t_a_restart_killed_run_whose_item_closed_plans_none, t_an_unreadable_boot_is_a_named_no,
-              t_finish_continues_a_restart_killed_run, t_the_tick_finishes_a_restart_killed_run_at_once):
+              t_finish_continues_a_restart_killed_run, t_the_tick_finishes_a_restart_killed_run_at_once,
+              t_a_run_that_ended_its_own_work_starts_no_continuation,
+              t_the_first_line_of_a_relaunch_brief_says_what_the_record_shows):
         try:
             t()
         except Exception as e:  # noqa: BLE001
