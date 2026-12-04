@@ -18,6 +18,8 @@ Description=RimMandrake door read-record refresh on origin/main (door_reads_refr
 [Service]
 Type=oneshot
 Slice=rm-verifier.slice
+# Keep the verifier alive to record a killed test as UNMEASURED.
+OOMPolicy=continue
 WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1

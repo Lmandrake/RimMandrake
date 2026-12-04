@@ -186,6 +186,15 @@ def t_stevedesktop_installs_the_shared_timer_and_its_own_service_settings():
               "the shared timer text is installed and only that timer starts", sc.calls)
 
 
+def t_refresh_survives_a_test_oom_kill():
+    name = "rm-door-reads-refresh.service"
+    folder = OC.folder_units()
+    drops = "".join(folder[k] for k in sorted(folder) if k.startswith(name + ".d/"))
+    policy = OC.effective(folder[name] + drops).get("OOMPolicy", [])[-1:]
+    check(policy == ["continue"],
+          "the refresh stays running when the slice OOM-kills a test", policy or "systemd default")
+
+
 def t_test_throwaway_units_are_not_judged():
     inst = dict(same(), **{"testq-selftestthrow-123.timer": TIMER, "rm-probe-r1-.service.d/50-p.conf": DROPIN})
     check(verdict(same(), inst) == [], "a selftest's throwaway unit and drop-in are not judged", verdict(same(), inst))
@@ -225,6 +234,7 @@ def main():
     t_install_writes_only_what_differs_and_never_over_a_mask()
     t_every_folder_clock_runs_from_the_deploy()
     t_stevedesktop_installs_the_shared_timer_and_its_own_service_settings()
+    t_refresh_survives_a_test_oom_kill()
     t_test_throwaway_units_are_not_judged()
     t_deadman_rechecks_units_every_pass()
     print("%d failure(s)" % len(FAILS))
