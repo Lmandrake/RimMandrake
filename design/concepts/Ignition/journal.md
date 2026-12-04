@@ -2,12 +2,12 @@
 
 ## The mod as it stands
 
-- **Stage now:** Stage 6, in-game acceptance, since 2026-12-03 6:01 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 6, in-game acceptance, since 2026-12-04 12:54 PM PST (`version/stage_record.json`).
 - **Version:** 0.1.0, first version under Evidence-for-Ask.
 - **Bars:** See [the player sheet](sheet.md) and [the test table](version/test_table.md).
 - **Open questions for him:** None. The December scope is his ruling. The record names the delegated root,
   flagship, ash implementation, local fire weather and the black-ground retreat decision.
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-03 6:01 PM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-04 12:54 PM PST).
 
 ## History
 
@@ -91,4 +91,13 @@ gate signed the unchanged tree and sheet, and the launcher accepted Lock.
 - Card commit: ae5e668ed5b2713d8d59f50c3b4e7eea5fdc9c23
 - Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-02 6:37 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-02 6:37 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-04 12:54 PM PST, stage change: In-game acceptance (Stage 6) to In-game acceptance (Stage 6) (by BENCH)
+
+- Why: steward of visit 1: the fresh read of 0187fe656ed found it broke plan.md §Scope (ash dropped Moving Dunes' sand eligibility) and fixed it at b7f57b81 (mod + sc_ash staging, test first); 5a451250d20 and d762a805314 read sound (9c7a32cc). The build changed, so build_match reads all 17 checks to run again on b7f57b81: game-only work, the next visit. No mod-wrong line is left unfixed; no bar is undecided offline. A new fresh reader validates b7f57b81.
+- Checks passed: order, by, version, hold.
+- Steward confirms: read visit_1/SUMMARY.md, rows.jsonl and the three mod fixes: 17/17 checks PASS on 1894db0e/0cff8e86; fixes 5a451250 and d762a805 sound (red at parent, green at fix); 0187fe65 unsound against the locked plan, fixed by this run at b7f57b81 (selftest_ignition 9/9, scenes 18/18, red-seen T_KERNEL_AND_CENSUS); judge-the-judge: the not-met reasons were RECORD GAP (fix readers owed), now written
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-03 6:01 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-03 6:01 PM PST).
 - Record: `version/stage_record.json`.

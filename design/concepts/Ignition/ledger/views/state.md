@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":5248,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713} body_sha256=8c57f65ed6c06a8984a41652cf64abd20bc10c9677c62b307bf54129d15f6a91 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":5580,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":1046} body_sha256=bde2894969e6a5adda937ad986b7d6a54c8f752ba3cef59f8cdedc788c7dea61 -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 106 events in 4 shards · reducer 1
-holder lease run-1796416660, token 4, last active 2026-12-04T20:38:37Z
+version 0.1.0 · stage in_game · 109 events in 5 shards · reducer 1
+holder lease run-1796416660, token 4, last active 2026-12-04T20:54:52Z
 holder session 4e7ab0a1-51ed-439f-b6c0-2643cbd54ae0, context 443144 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1796403488, 2026-12-04T20:28:53Z)
-- done: visit 1 on ArchSmall: 17 stage-6 checks + whole_fire SUCCESS, build match passes; walk save IGNITION_0.1.0_WALK_LABELLED; record visit_1/SUMMARY.md
-- next: Steward: fresh-read builder fixes 5a451250, d762a805, 0187fe65 into visit_1/fix_reviews.jsonl
-- ruled out: sc_breathing gas-arm FAIL was the check, not the mod (warned 2220, collapsed 7440)
+## Last checkpoint (HOLDER.run-1796416660, 2026-12-04T20:54:52Z)
+- done: steward of visit 1: fresh reads of 5a451250 (sound), d762a805 (sound), 0187fe65 (fixed at b7f57b81: ash keeps Moving Dunes sand eligibility per plan.md; sc_ash OutsideHome); reviews 9c7a32cc; advanced to in_game (next visit)
+- next: a new fresh reader validates b7f57b81; the next visit deploys b7f57b81 to its game and runs all 10 scenarios (build_match reads 17 to run)
+- ruled out: 0187fe65 MOD class of pass-1 sc_ash rows: the cause was the staged home area (SITE)
 
 ## Open findings (11)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -97,6 +97,6 @@ spend recorded: USD 0.00, 0 tokens
 - finding:RIMMANDRAKE_WRITE_IGNITION_SCOPE_MENU_FLOOR_THEN_EVERY_IDEA verified 4592166d8055bedde64369b965f03876b5a47489
 
 ## Left out
-- the full history: 106 events (views/history.md; never read whole)
+- the full history: 109 events (views/history.md; never read whole)
 
-cursor: t=2026-12-04T20:38:37Z.1796416717101664259 (modledger.py since --mod Ignition t=2026-12-04T20:38:37Z.1796416717101664259 prints what changed after this packet)
+cursor: t=2026-12-04T20:54:52Z.1796417692132870978 (modledger.py since --mod Ignition t=2026-12-04T20:54:52Z.1796417692132870978 prints what changed after this packet)

@@ -1,12 +1,13 @@
 {
  "_view": {
-  "body_sha256": "f117eb338c07aca4e05631629912e1f434f0651af1453d4fd63326b52ae80207",
+  "body_sha256": "b3d1b7e9fe4cec5ed696472bf7c5bdedde62d02c7a8d971f4acae40307a232e7",
   "reducer": 1,
   "shards": {
    "BACKFILL": 52164,
-   "DISPATCH": 5248,
+   "DISPATCH": 5580,
    "HOLDER.run-1796262080": 2188,
-   "HOLDER.run-1796403488": 3713
+   "HOLDER.run-1796403488": 3713,
+   "HOLDER.run-1796416660": 1046
   }
  },
  "state": {
@@ -212,11 +213,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1796403488",
-   "done": "visit 1 on ArchSmall: 17 stage-6 checks + whole_fire SUCCESS, build match passes; walk save IGNITION_0.1.0_WALK_LABELLED; record visit_1/SUMMARY.md",
-   "next": "Steward: fresh-read builder fixes 5a451250, d762a805, 0187fe65 into visit_1/fix_reviews.jsonl",
-   "ruled_out": "sc_breathing gas-arm FAIL was the check, not the mod (warned 2220, collapsed 7440)",
-   "ts": "2026-12-04T20:28:53Z"
+   "by": "HOLDER.run-1796416660",
+   "done": "steward of visit 1: fresh reads of 5a451250 (sound), d762a805 (sound), 0187fe65 (fixed at b7f57b81: ash keeps Moving Dunes sand eligibility per plan.md; sc_ash OutsideHome); reviews 9c7a32cc; advanced to in_game (next visit)",
+   "next": "a new fresh reader validates b7f57b81; the next visit deploys b7f57b81 to its game and runs all 10 scenarios (build_match reads 17 to run)",
+   "ruled_out": "0187fe65 MOD class of pass-1 sc_ash rows: the cause was the staged home area (SITE)",
+   "ts": "2026-12-04T20:54:52Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -308,7 +309,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 106,
+  "events": 109,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -649,7 +650,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-04T20:38:37Z",
+   "last": "2026-12-04T20:54:52Z",
    "lease": "run-1796416660",
    "released": false,
    "token": 4
@@ -668,7 +669,8 @@
    "BACKFILL",
    "DISPATCH",
    "HOLDER.run-1796262080",
-   "HOLDER.run-1796403488"
+   "HOLDER.run-1796403488",
+   "HOLDER.run-1796416660"
   ],
   "spend_tokens": 0,
   "spend_usd": 0.0,

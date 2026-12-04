@@ -4,8 +4,8 @@
   "version": "0.1.0",
   "stage": "in_game",
   "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-12-03T18:01:31-08:00",
-  "since_from": "advance by RUNNER",
+  "since": "2026-12-04T12:54:37-08:00",
+  "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
     "at": "2026-12-01T23:56:28-08:00",
@@ -98,6 +98,24 @@
         "steward_confirms",
         "exit_met",
         "judge_certificate"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "in_game",
+      "at": "2026-12-04T12:54:37-08:00",
+      "by": "BENCH",
+      "why": "steward of visit 1: the fresh read of 0187fe656ed found it broke plan.md §Scope (ash dropped Moving Dunes' sand eligibility) and fixed it at b7f57b81 (mod + sc_ash staging, test first); 5a451250d20 and d762a805314 read sound (9c7a32cc). The build changed, so build_match reads all 17 checks to run again on b7f57b81: game-only work, the next visit. No mod-wrong line is left unfixed; no bar is undecided offline. A new fresh reader validates b7f57b81.",
+      "unit": "rm-detached-bench-rimmandrake-route-ignition-visit-one-fai-1796416726",
+      "item": "RIMMANDRAKE_ROUTE_IGNITION_VISIT_ONE_FAILURES_BACK",
+      "confirmed": {
+        "steward_confirms": "read visit_1/SUMMARY.md, rows.jsonl and the three mod fixes: 17/17 checks PASS on 1894db0e/0cff8e86; fixes 5a451250 and d762a805 sound (red at parent, green at fix); 0187fe65 unsound against the locked plan, fixed by this run at b7f57b81 (selftest_ignition 9/9, scenes 18/18, red-seen T_KERNEL_AND_CENSUS); judge-the-judge: the not-met reasons were RECORD GAP (fix readers owed), now written"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
       ]
     }
   ],
