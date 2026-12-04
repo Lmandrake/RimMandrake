@@ -43,10 +43,12 @@ def load_baseline(path=BASELINE):
 
 
 def asks_accessor(source):
+    """-> True when the code calls the accessor, False when it does not, None when it does not parse (so whether it
+    asks cannot be read; lint() refuses it for that, never for asking nothing)."""
     try:
         nodes = list(ast.walk(ast.parse(source)))
     except SyntaxError:
-        return False
+        return None
     imports_module = any(isinstance(node, ast.Import) and any(alias.name == "game_defs" for alias in node.names)
                          for node in nodes)
     imports_from = [node for node in nodes if isinstance(node, ast.ImportFrom) and node.module == "game_defs"]
@@ -74,10 +76,8 @@ def readers(root):
                 if not f.endswith(".py"):
                     continue
                 p = os.path.join(dp, f)
-                try:
-                    text = open(p, encoding="utf-8", errors="replace").read()
-                except OSError:
-                    continue
+                with open(p, encoding="utf-8", errors="replace") as fh:     # unreadable: OSError, main() exit 2
+                    text = fh.read()
                 if READS.search(text):
                     out.append((os.path.relpath(p, root).replace(os.sep, "/"), asks_accessor(text)))
     return out
@@ -89,6 +89,10 @@ def lint(root=REPO, baseline=BASELINE):
     bad = []
     for rel, asks in readers(root):
         if rel in base or rel in OWN or asks:
+            continue
+        if asks is None:
+            bad.append((rel, "reads the def dump, and does not parse, so whether it asks game_defs cannot be read: "
+                             "make it parse"))
             continue
         bad.append((rel, "reads the def dump directly, and the dump holds a def that Cherry Picker cuts. To ask whether "
                          "a def is in the game, call game_defs.in_game(<Type>, <defName>) (import game_defs). If the file "

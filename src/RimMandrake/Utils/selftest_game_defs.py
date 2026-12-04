@@ -313,10 +313,15 @@ def t_the_lint_refuses_a_new_direct_lookup():
           "print(any(d['defName'] == 'Hat' for d in iter_live_defs('ThingDef.json')))\n")
     write(os.path.join(d, "src", "RimMandrake", "Utils", "old.py"), "x = 'defs.sqlite'\n")
     write(os.path.join(d, "src", "RimMandrake", "Utils", "plain.py"), "print('no dump here')\n")
+    write(os.path.join(d, "src", "RimMandrake", "Utils", "broken.py"), "import game_defs\nDEF_DUMP = (\n")
     bl = write(os.path.join(d, "baseline.json"), json.dumps({"files": {"src/RimMandrake/Utils/old.py": "reads fields"}}))
     bad = L.lint(d, baseline=bl)
-    check([b[0] for b in bad] == ["src/RimMandrake/Utils/new_lookup.py", "src/RimMandrake/Utils/unused.py"] and "game_defs" in bad[0][1],
-          "the-lint-refuses-a-new-direct-lookup, with the repair (%s)" % bad)
+    got = dict(bad)
+    check(sorted(got) == ["src/RimMandrake/Utils/broken.py", "src/RimMandrake/Utils/new_lookup.py",
+                          "src/RimMandrake/Utils/unused.py"]
+          and "game_defs" in got["src/RimMandrake/Utils/new_lookup.py"]
+          and "does not parse" in got["src/RimMandrake/Utils/broken.py"],
+          "the-lint-refuses-a-new-direct-lookup, with the repair; a file that does not parse is refused for that (%s)" % bad)
 
 
 def t_the_lint_passes_the_tree():
