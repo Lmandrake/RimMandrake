@@ -499,6 +499,26 @@ namespace RimMandrake.Ignition.SelfTest
                 }
             });
 
+            t.RunCase("embers/reload_keeps_non_default_drift", () =>
+            {
+                var map = new FakeMap(120, FuelKind.Bare, 1.0);
+                var edge = new RM_FireEdgeKernel();
+                var original = new RM_EmberKernel(driftScale: 2.0);
+                var flight = new EmberFlight { Serial = 1, Source = new Cell2(50, 50), LandsTick = 60 };
+                original.AddFlight(flight);
+                var reloaded = new RM_EmberKernel();
+                reloaded.LoadState(original.SaveState());
+                var east = new WindSample(24.0, 0.0);
+                var landings = new List<EmberLanding>();
+                for (int tick = IgnitionMath.StepTicks; tick <= flight.LandsTick; tick += IgnitionMath.StepTicks)
+                {
+                    original.Step(map, edge, tick, east, east, onLanding: landings.Add);
+                    reloaded.Step(map, edge, tick, east, east, onLanding: landings.Add);
+                }
+                TestRunner.AssertEqual(2, landings.Count, "both flights land once");
+                TestRunner.AssertEqual(landings[0].Target, landings[1].Target, "reload keeps the touchdown cell");
+            });
+
             t.RunCase("embers/flight_coordinates_remaining_heat_and_projection", () =>
             {
                 JsonElement fs = root.GetProperty("flight_sample");
@@ -1317,8 +1337,18 @@ namespace RimMandrake.Ignition.SelfTest
                 var sim = new FakeSimulation(map, edge, embers, plumes, rooms, _ => new WindSample(14.0, 0.0), allOff);
                 sim.Light(new Cell2(20, 20), 1.35);
                 int ignitedBefore = edge.Ignited.Count;
-                sim.AdvanceTo(1200);
+                var target = new Cell2(40, 40);
+                map.SetFuel(target, FuelKind.Dry);
+                embers.AddFlight(new EmberFlight
+                {
+                    Serial = 1, Source = target, LandsTick = IgnitionMath.StepTicks, Heat = 1.0,
+                });
+                var landings = new List<EmberLanding>();
+                sim.AdvanceTo(1200, onLanding: landings.Add, ignitionChanceOverride: (_, __) => 1.0);
 
+                TestRunner.AssertEqual(1, landings.Count, "AllOff clears the existing flight once");
+                TestRunner.AssertEqual(target, landings[0].Target, "flight touches down on the dry fuel");
+                TestRunner.AssertTrue(!landings[0].Lit, "AllOff touchdown cannot ignite");
                 TestRunner.AssertEqual(ignitedBefore, edge.Ignited.Count, "AllOff must not advance custom moving edge");
                 TestRunner.AssertEqual(0, embers.Flights.Count, "AllOff must launch zero new embers");
                 TestRunner.AssertEqual(0, embers.Spots.Count, "AllOff must ignite zero ember spots");

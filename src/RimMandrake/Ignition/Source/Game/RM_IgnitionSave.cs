@@ -83,7 +83,10 @@ namespace RimMandrake.Ignition
             if (Scribe.mode == LoadSaveMode.Saving)
             {
                 EmberSnapshot snap = c.embers.SaveState();
-                head = string.Join(";", D(snap.WindX), D(snap.WindY), snap.NextSerial, snap.RngState.ToString(Inv));
+                WindSample wind = c.lastFireWind;
+                head = string.Join(";", D(snap.WindX), D(snap.WindY), snap.NextSerial, snap.RngState.ToString(Inv),
+                    D(snap.DriftScale), c.hasLastFireWind ? 1 : 0,
+                    D(wind.Strength), D(wind.BearingDegrees), D(wind.Vx), D(wind.Vy), wind.IsCalm ? 1 : 0);
                 flights = new List<string>();
                 foreach (EmberFlight f in snap.Flights)
                     flights.Add(string.Join(";", f.Serial, f.Source.X, f.Source.Y, f.LaunchedTick, f.LandsTick, D(f.Heat), D(f.ScatterX), D(f.ScatterY), D(f.WindXAtLaunch), D(f.WindYAtLaunch), D(f.Roll), Esc(f.Cause), Esc(f.ActorId), D(f.LocalX), D(f.LocalY), D(f.Loft)));
@@ -96,8 +99,13 @@ namespace RimMandrake.Ignition
             Scribe_Collections.Look(ref sources, "emberSources", LookMode.Value);
             if (Scribe.mode != LoadSaveMode.LoadingVars || head == null) return;
             string[] h = head.Split(';');
+            c.hasLastFireWind = h.Length > 10 && h[5] == "1";
+            c.lastFireWind = c.hasLastFireWind
+                ? new WindSample(P(h[6]), P(h[7]), P(h[8]), P(h[9]), h[10] == "1")
+                : default(WindSample);
             var snap2 = new EmberSnapshot
             {
+                DriftScale = h.Length > 4 ? P(h[4]) : 1.0,
                 WindX = P(h[0]),
                 WindY = P(h[1]),
                 NextSerial = long.Parse(h[2], Inv),

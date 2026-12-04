@@ -88,6 +88,24 @@ def def_index():
     return idx
 
 
+def ember_integration_findings():
+    """Check the game adapter paths that the pure kernel harness cannot call."""
+    game = os.path.join(SOURCE, "Game")
+    with open(os.path.join(game, "Fire.cs"), encoding="utf-8") as f:
+        fire = strip_comments(f.read()).split("private void TickFire(int t)", 1)[1]
+    with open(os.path.join(game, "RM_IgnitionSave.cs"), encoding="utf-8") as f:
+        save = strip_comments(f.read()).split("public static void LookEmbers(", 1)[1]
+
+    off = re.search(r"if \(!S\.MovingFireEnabled\)\s*\{([^{}]*)\}", fire)
+    if off is None or not re.search(r"\bTickEmbers\s*\([^;]+\);", off[1].split("return;", 1)[0]):
+        yield "moving fire off must step airborne embers before returning, so an overdue flight cannot light on re-enable"
+
+    before, after = save.split('Scribe_Values.Look(ref head, "emberHead");', 1)
+    if not all(f"c.{field}" in before and re.search(rf"c\.{field}\s*=", after)
+               for field in ("lastFireWind", "hasLastFireWind")):
+        yield "ember save must write and restore the prior fire-step wind, so a mid-turn reload keeps the lofted drift"
+
+
 def main():
     paths = glob.glob(os.path.join(SOURCE, "**", "*.cs"), recursive=True)
     paths = [p for p in paths if os.sep + "SelfTest" + os.sep not in p]
@@ -95,7 +113,7 @@ def main():
         print("IGNITION_SURFACE: COULD NOT LOOK (no C# under %s)" % SOURCE)
         return 2
     src = strip_comments("\n".join(open(p, encoding="utf-8").read() for p in paths))
-    bad = []
+    bad = list(ember_integration_findings())
 
     comp_bodies = class_bodies(src, "RM_IgnitionMapComponent")
     if not comp_bodies:

@@ -602,6 +602,18 @@ def test_run_true_at_start_plays_no_tick():
         must(r.hit and r.tick == r.tick_from == 1, "%r from %s" % (r, r.tick_from))
 
 
+def test_fake_run_limit_before_first_track_sample():
+    game = F.FakeGame(run_until=True)
+    game.script = {"state": "done", "ticks": 20, "tracks": {"game.tick": [(20, "ok", 21)]}}
+    result = game.call("jawa/run_until", {
+        "action": "start", "request": "short", "limit": 10,
+        "record": json.dumps([{"of": "game", "path": "tick"}]),
+    })
+    last = [r for r in game.rows if r["rec"] == "track" and r["phase"] == "last"]
+    must(result["tick"] == 11 and len(last) == 1, "the short run must close with one final track sample")
+    must(last[0]["st"] == "error" and last[0]["v"] is None, "the final sample must report the missing reading")
+
+
 def test_run_limit_is_not_a_hit():
     W, s = opened()
     W.game.script = {"state": "done", "ticks": 0, "tracks": {}}
@@ -1261,7 +1273,7 @@ def main():
               test_help_prints_ten_names_and_each_built_page_matches_its_signature]
     more = [t_wsl_calls_pass_no_shell, t_a_refusal_changes_nothing, t_accept_game_names_the_free_game, t_accept_ignores_the_mod_ledger, test_open_refuses_owner_hold_under_an_inherited_take,
             test_run_unreadable_thing_target_stops_as_unknown, test_run_lost_reply_passes_the_pending_guard,
-            test_run_true_at_start_plays_no_tick, test_run_limit_is_not_a_hit, test_run_dead_member_stays_in_group_as_gone,
+            test_run_true_at_start_plays_no_tick, test_run_limit_is_not_a_hit, test_fake_run_limit_before_first_track_sample, test_run_dead_member_stays_in_group_as_gone,
             test_run_stalled_clock_is_cancelled, test_run_bind_refusal_is_by_name, test_raw_refuses_unknown_tool, test_raw_refuses_bad_args,
             test_raw_refuses_session_closed, test_raw_refuses_life_cycle_tool, test_raw_changing_call_stamps_explored,
             test_raw_undeclared_tool_is_treated_as_changing, test_raw_call_is_in_the_trace, test_raw_batch_arguments_are_in_the_trace,

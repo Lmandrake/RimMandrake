@@ -20,8 +20,8 @@ namespace RimMandrake.Ignition
         private Dictionary<int, string> burnCause = new Dictionary<int, string>();
         private Dictionary<int, string> burnActor = new Dictionary<int, string>();
         private long lastEmberSerialSeen = -1;
-        private WindSample lastFireWind;
-        private bool hasLastFireWind;
+        internal WindSample lastFireWind;
+        internal bool hasLastFireWind;
         // declared ground fuel (a liquid fuel spill) and declared submersion, by cell
         private readonly HashSet<int> declaredGroundFuel = new HashSet<int>();
         private readonly HashSet<int> declaredSubmerged = new HashSet<int>();
@@ -193,9 +193,15 @@ namespace RimMandrake.Ignition
                     fireEdge.Light(gameMap, C2(pos), t, WeatherWind, 0.1, "vanilla", "unknown", OnKernelIgnited);
             }
 
+            WindSample wind = WeatherWind;
+            WindSample before = hasLastFireWind ? lastFireWind : wind;
+            lastFireWind = wind;
+            hasLastFireWind = true;
+
             if (!S.MovingFireEnabled)
             {
                 frontCellCount = 0;
+                TickEmbers(t, before, wind);
                 TickFireWeather(t);
                 return;
             }
@@ -218,8 +224,6 @@ namespace RimMandrake.Ignition
             }
             putOut.Clear();
 
-            WindSample wind = WeatherWind;
-            WindSample before = hasLastFireWind ? lastFireWind : wind;
             fireEdge.Step(gameMap, t, wind, S, (cell, burn) =>
             {
                 int si = Idx(cell.X, cell.Y);
@@ -229,8 +233,6 @@ namespace RimMandrake.Ignition
             EmitHearths(t);
             TickEmbers(t, before, wind);
             TickFireWeather(t);
-            lastFireWind = wind;
-            hasLastFireWind = true;
             frontCellCount = fireEdge.Fires.Count;
         }
 

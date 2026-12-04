@@ -69,6 +69,7 @@ namespace RimMandrake.Ignition.SelfTest
                         + $"refuge_worst={r.RefugeWorst:F4} at tick {r.RefugeWorstTick} (limit {AvoidHarm}) worst_mass_gain={r.WorstGain:G3} (limit 1e-9) "
                         + $"bank_u_6_2 at 1200={r.BankAt1200:F4} worst={r.BankWorst:F3}");
                     TestRunner.AssertTrue(r.WorstGain <= 1e-9, $"lane smoke not conserved: a step added {r.WorstGain:G6} beyond its sources");
+                    TestRunner.AssertTrue(r.BankWorst > 0.001, "the active field must produce measurable smoke at the bank");
                     TestRunner.AssertTrue(r.RefugeWorst < AvoidHarm, $"refuge head {r.RefugeWorst:F4} at tick {r.RefugeWorstTick} >= {AvoidHarm}");
                 });
             }

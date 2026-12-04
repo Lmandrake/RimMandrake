@@ -82,7 +82,7 @@ namespace RimMandrake.Ignition
     {
         public const int EmissionIntervalTicks = IgnitionMath.TicksPerSecond;
 
-        public double DriftScale { get; }
+        public double DriftScale { get; private set; }
         public double WindX { get; set; }
         public double WindY { get; set; }
         public DeterministicRng Rng { get; private set; }
@@ -383,18 +383,19 @@ namespace RimMandrake.Ignition
             while (_sources.Count > 0 && _sources.Peek().WhenTick <= currentTick)
             {
                 EmberSourceSchedule sched = _sources.Pop();
-                if (!enabled)
-                    continue;
                 if (!fireEdge.Fires.TryGetValue(sched.Cell, out BurnRecord burn) || burn.Born != sched.BornTick)
                     continue;
 
-                double heat = SourceHeat(burn, map.DrynessAt(sched.Cell), sched.WhenTick);
-                double stop = Math.Exp(-EmberRate(heat, windNow.Strength) * EmissionIntervalTicks / IgnitionMath.TicksPerSecond);
-                double draw = Rng.NextDouble();
-                while (draw > stop)
+                if (enabled)
                 {
-                    Launch(currentTick, sched.Cell, heat, burn.Cause, burn.ActorId, loftAt != null ? loftAt(sched.Cell) : 0.0);
-                    draw *= Rng.NextDouble();
+                    double heat = SourceHeat(burn, map.DrynessAt(sched.Cell), sched.WhenTick);
+                    double stop = Math.Exp(-EmberRate(heat, windNow.Strength) * EmissionIntervalTicks / IgnitionMath.TicksPerSecond);
+                    double draw = Rng.NextDouble();
+                    while (draw > stop)
+                    {
+                        Launch(currentTick, sched.Cell, heat, burn.Cause, burn.ActorId, loftAt != null ? loftAt(sched.Cell) : 0.0);
+                        draw *= Rng.NextDouble();
+                    }
                 }
 
                 if (sched.WhenTick + EmissionIntervalTicks < burn.Ends)
@@ -427,6 +428,7 @@ namespace RimMandrake.Ignition
 
         public void LoadState(EmberSnapshot snap)
         {
+            DriftScale = snap.DriftScale;
             WindX = snap.WindX;
             WindY = snap.WindY;
             _nextSerial = snap.NextSerial;

@@ -304,7 +304,8 @@ class FakeGame(object):
             last[name] = (st, v)
         add(end, "end_of_tick", "end", complete=s["state"] in ("hit", "done"), state=s["state"], hitTick=end if s["state"] == "hit" else None, executed=n, why=None)
         for name in names:
-            add(end, "last", "track", name=name, st=last[name][0], v=last[name][1])
+            st, v = last.get(name, ("error", None))
+            add(end, "last", "track", name=name, st=st, v=v)
         if s.get("fault"):
             add(end, "last", "fault", what=s["fault"], detail="planted")
         add(end, "last", "close", actsNotDone=[], rows=len(rows), dropped=s.get("dropped", 0), drained=s.get("drained", True), paused=s.get("paused", True),
