@@ -1,0 +1,3 @@
+A pipeline test that drives a tick or a launcher reads live state through production readers unless it says otherwise: the whole real ledger (model.read(), about 2 s each, on every tick), every detached run record on the Windows drive, and SteveDesktop over ssh. Nine tests spent 70 to 99% of their seconds there (selftest_list_dispatch 253 s -> 12 s). Start such a test with selftest_maturation.own_world(tmp); 66 tests still read the live ledger (design/specs/2026-12-03-publish-gate-cost/diet/tests_that_read_the_live_ledger.txt).
+item: RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED
+home: skills/live-debugging-proof-harness or the pipeline test-writing guide
