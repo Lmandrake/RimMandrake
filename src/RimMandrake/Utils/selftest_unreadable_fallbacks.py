@@ -88,10 +88,11 @@ def t_unreadable_bypass_runs_checks_with_a_diagnostic():
             assert stderr.getvalue() == "", stderr.getvalue()
             path.write_text("owner reason\n", encoding="utf-8")
             assert publish.door_bypass(env, top) == "host bypass file: owner reason"
-            path.unlink()
-            path.mkdir()
-            assert publish.door_bypass(env, top) == ""
-            assert str(path) in stderr.getvalue() and "could not read" in stderr.getvalue(), stderr.getvalue()
+            error = IsADirectoryError("fixture bypass read failed because the path is a directory")
+            with mock.patch.object(publish, "open", side_effect=error, create=True):
+                assert publish.door_bypass(env, top) == ""
+            diagnostic = stderr.getvalue()
+            assert str(path) in diagnostic and str(error) in diagnostic, diagnostic
 
 
 def t_the_review_covers_the_historical_findings():
