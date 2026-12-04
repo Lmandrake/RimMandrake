@@ -46,4 +46,10 @@ other's. From SteveDesktop to Archmagi (the other way round, swap `archmagi-wsl`
 
 ## Exercised
 
-(filled in by the exercise below)
+- Route 2, 2026-12-03 8:28 PM to 8:51 PM PST: this page's first version, from the SteveDesktop clone of this item to
+  Archmagi, while four publishes waited in SteveDesktop's line (each about 20 to 30 minutes of checks). Scratch clone 11 s;
+  fetch over ssh and cherry-pick 4 s; `./publish` on Archmagi 1338 s, of which 736 s waiting for Archmagi's own slot (it
+  was busy too) and 418 s of 39 pipeline checks. Landed `7b2b98d244`. Total 1355 s. Route 2 is only as free as the
+  other machine's line.
+- Route 1, 2026-12-03 from 8:53 PM PST: this page's second version landed by it; its times are in `trial_two_slots.md`,
+  part "After".
