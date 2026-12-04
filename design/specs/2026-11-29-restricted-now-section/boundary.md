@@ -44,7 +44,8 @@ the real readers and the real builder against a fixed clock.
 - **the-dispatcher-pause.** The Dispatcher's `PAUSE` file, through `dispatcher.paused_now()`.
 - **the-stage-switches.** `maturation_dispatch.json` `enabled`, `blind_enabled`, `ingame_enabled`, `steward_enabled`
   and `red_dispatch.json` `enabled`.
-- **the-readiness-lists.** `list_dispatch.readiness_texts()` (each advancing mod that he does not hold),
+- **the-readiness-lists.** `list_dispatch.readiness_texts()` (each advancing mod that he does not hold: the text of its
+  newest readiness list in any of its three forms, `pipe_off_end.newest_readiness`),
   `work_bundle.readiness_blocks` (the BLOCKS tickets) and each mod's `version/stage_record.json` `stage` (a mod at
   `passed` rests and gets no readiness line).
 - **the-ledger-titles.** The items of the page's ledger read (`lf["_items"]`), for the title of a switched-off ticket;
@@ -94,3 +95,8 @@ the real readers and the real builder against a fixed clock.
   was off, keeps `since` when the pause was already on, and drops it when it turns the pause off; `raid_pause.py pause`
   and `lift` do the same in `raid_pause.json`. Tested by
   `t_a_pause_switched_on_stamps_since`.
+- **every-readiness-list-form-is-read.** A mod whose readiness list is `version/readiness.md` (or
+  `version/readiness_*.md`) gets the same line as one whose list is `version/in_game/readiness_*.md`: no line when it
+  reads READY, its BLOCKS count when it does not, and the newest list of the forms decides. The no-list line shows only
+  when no form exists. Item RIMMANDRAKE_FIX_READINESS_READER_MISSES_IGNITION_LIST_PAGE_SAYS_NONE (the page said Ignition
+  had no list). Tested by `t_every_readiness_list_form_is_read`.

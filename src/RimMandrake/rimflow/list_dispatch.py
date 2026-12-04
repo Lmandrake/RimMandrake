@@ -1553,9 +1553,8 @@ def held_work(item, mods, items_dir):
 
 def readiness_texts(root=None):
     """-> {mod: the text of its newest readiness list} for each advancing mod (maturation_dispatch.json `advancing`) that
-    the owner does not hold. Raises when a list cannot be read (work_bundle.urgent_why then reads none: the ticket waits
-    at most the hold time)."""
-    import glob
+    the owner does not hold, in any of its forms (pipe_off_end.newest_readiness, the one owner of a mod's list). Raises
+    when a list cannot be read (work_bundle.urgent_why then reads none: the ticket waits at most the hold time)."""
     import control as C
     import pipe_off_end as POE
     root = root or POE.CONCEPTS
@@ -1563,9 +1562,8 @@ def readiness_texts(root=None):
     for mod in C.known_mods(advancing_only=True):
         if _held(mod):
             continue
-        files = glob.glob(os.path.join(root, mod, "version", "in_game", "readiness_*.md"))
-        if files:
-            newest = max(files, key=lambda p: (int((POE.VISIT_RX.search(p) or [0, 0])[1]), os.path.basename(p)))
+        newest = POE.newest_readiness(mod, root)
+        if newest:
             with open(newest, encoding="utf-8") as f:
                 out[mod] = f.read()
     return out

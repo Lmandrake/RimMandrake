@@ -460,11 +460,45 @@ def t_a_pause_switched_on_stamps_since():
         shutil.rmtree(d, ignore_errors=True)
 
 
+def t_every_readiness_list_form_is_read():
+    """Item RIMMANDRAKE_FIX_READINESS_READER_MISSES_IGNITION_LIST_PAGE_SAYS_NONE: the page said Ignition had no readiness
+    list; its READY list is version/readiness.md, and the reader globbed only version/in_game/readiness_*.md."""
+    need()
+    w = World()
+    try:
+        os.remove(os.path.join(w.concepts, "Alpha", "version", "in_game", "readiness_1_x.md"))
+        p = write(os.path.join(w.concepts, "Alpha", "version", "readiness.md"), "## Verdict\n\n**READY** (2026-12-02).\n")
+        lines = R.read_readiness(w.ctx())
+        chk(lambda: lines == [], "a READY version/readiness.md alone: no readiness line (got %r)" % lines)
+        write(p, "## Verdict\n\nNOT READY\n- RIMMANDRAKE_FIX_THE_BROKEN_GATE_NOW BLOCKS\n")
+        lines = R.read_readiness(w.ctx())
+        chk(lambda: len(lines) == 1 and "does not read READY (1 BLOCKS ticket)" in lines[0]["what"],
+            "a version/readiness.md that is not READY prints its BLOCKS line (got %r)" % lines)
+        old = write(os.path.join(w.concepts, "Alpha", "version", "in_game", "readiness_visit_9_20261124.md"),
+                    "**READY** an older list\n")
+        os.utime(old, (NOW - 86400, NOW - 86400))
+        os.utime(p, (NOW, NOW))
+        lines = R.read_readiness(w.ctx())
+        chk(lambda: len(lines) == 1 and "BLOCKS" in lines[0]["what"], "the newer version/readiness.md decides over an "
+            "older in_game list (got %r)" % lines)
+        os.utime(old, (NOW + 60, NOW + 60))
+        lines = R.read_readiness(w.ctx())
+        chk(lambda: lines == [], "a newer READY in_game list decides over an older version/readiness.md (got %r)" % lines)
+        os.remove(old)
+        os.remove(p)
+        lines = R.read_readiness(w.ctx())
+        chk(lambda: len(lines) == 1 and "has no readiness list" in lines[0]["what"], "no list in any form: the no-list "
+            "line stays (got %r)" % lines)
+    finally:
+        w.close()
+
+
 def main():
     tests = [t_a_planted_restriction_of_each_source_is_one_line, t_each_line_holds_five_parts_in_order,
              t_his_words_are_quoted, t_an_unreadable_source_reads_could_not_look, t_a_failed_reader_reads_failed,
              t_nothing_restricted_says_so, t_more_than_five_items_of_one_kind_are_one_count_line, t_ordered_by_reach,
-             t_first_section_on_both_pages, t_token_blind, t_reads_only, t_a_pause_switched_on_stamps_since]
+             t_first_section_on_both_pages, t_token_blind, t_reads_only, t_a_pause_switched_on_stamps_since,
+             t_every_readiness_list_form_is_read]
     saved = copy.deepcopy(dict(os.environ))
     for t in tests:
         print(t.__name__)

@@ -174,11 +174,100 @@ def t_each_limit_names_its_danger():
     assert m and "danger=" in m.group(0), "CMD_DEADLINE_S has no danger line above it"
 
 
+def _list(root, mod, rel, text, mtime=None):
+    p = os.path.join(root, mod, "version", *rel.split("/"))
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(text)
+    if mtime is not None:
+        os.utime(p, (mtime, mtime))
+    return p
+
+
+def _git(cwd, *args, when=None):
+    import subprocess
+    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+    if when is not None:
+        env["GIT_AUTHOR_DATE"] = env["GIT_COMMITTER_DATE"] = "@%d +0000" % when
+    subprocess.run(["git", *args], cwd=cwd, env=env, check=True, capture_output=True, timeout=60)
+
+
+def t_the_newest_readiness_list_decides():
+    """Item RIMMANDRAKE_FIX_READINESS_READER_MISSES_IGNITION_LIST_PAGE_SAYS_NONE: Ignition's READY list is
+    version/readiness.md, and the readers globbed only version/in_game/readiness_*.md."""
+    e = E()
+    ready, notready = "# readiness\n\n## Verdict\n\n**READY** (2026-12-02).\n", "# readiness\n\nNOT READY. X BLOCKS.\n"
+    # only version/readiness.md, reading READY: the one function finds it, and the end condition reads it true
+    root = tempfile.mkdtemp(prefix="poe_rl_", dir=TMP)
+    p = _list(root, "Ignition", "readiness.md", ready)
+    assert e.newest_readiness("Ignition", root) == p, e.newest_readiness("Ignition", root)
+    ok, reading = e.check({"kind": "ready", "mod": "Ignition"}, root=root)
+    assert ok is True and "readiness.md reads READY" in reading, (ok, reading)
+    assert e.newest_readiness("Absent", root) is None
+    # the third form on main (GimmeSomeSlack 0.3.0): version/readiness_<version>_<step>_<date>.md
+    g = _list(root, "GSS", "readiness_0_3_0_preflight_to_build_20261130.md", ready)
+    assert e.newest_readiness("GSS", root) == g
+    # both forms: the newest decides, either way round (a temp root outside git: the file time decides)
+    for older, newer, want in ((notready, ready, True), (ready, notready, False)):
+        root = tempfile.mkdtemp(prefix="poe_rl_", dir=TMP)
+        _list(root, "M", "in_game/readiness_visit_12_20261124.md", older, mtime=NOW - 3600)
+        n = _list(root, "M", "readiness.md", newer, mtime=NOW)
+        assert e.newest_readiness("M", root) == n, (e.newest_readiness("M", root), n)
+        assert e.check({"kind": "ready", "mod": "M"}, root=root)[0] is want
+        root = tempfile.mkdtemp(prefix="poe_rl_", dir=TMP)
+        n = _list(root, "M", "in_game/readiness_visit_12_20261124.md", newer, mtime=NOW)
+        _list(root, "M", "readiness.md", older, mtime=NOW - 3600)
+        assert e.newest_readiness("M", root) == n
+        assert e.check({"kind": "ready", "mod": "M"}, root=root)[0] is want
+    # Pyrelands on main: the 2026-11-28 list is newer than visit 9's, though it carries no visit number
+    root = tempfile.mkdtemp(prefix="poe_rl_", dir=TMP)
+    _list(root, "P", "in_game/readiness_visit_9_20261124.md", ready, mtime=NOW - 86400)
+    n = _list(root, "P", "in_game/readiness_0_2_0_blind_to_in_game_20261128.md", notready, mtime=NOW)
+    assert e.newest_readiness("P", root) == n
+    # in a git checkout every file has the checkout's time: the last commit of a clean file decides, and an
+    # uncommitted edit (dirty or untracked) is newer than its commit, so its file time decides
+    repo = tempfile.mkdtemp(prefix="poe_git_", dir=TMP)
+    _git(repo, "init", "-q")
+    root = os.path.join(repo, "concepts")
+    a = _list(root, "M", "in_game/readiness_visit_12_20261124.md", notready)
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-qm", "a", when=int(NOW - 7200))
+    b = _list(root, "M", "readiness.md", ready)
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-qm", "b", when=int(NOW - 3600))
+    os.utime(a, (NOW + 999, NOW + 999))      # a fresh checkout's times say nothing
+    os.utime(b, (NOW - 99999, NOW - 99999))
+    assert e.newest_readiness("M", root) == b, e.newest_readiness("M", root)
+    with open(a, "a", encoding="utf-8") as f:   # a dirty edit to the older list: it is the newest word now
+        f.write("edited\n")
+    os.utime(a, (NOW + 999, NOW + 999))
+    assert e.newest_readiness("M", root) == a, e.newest_readiness("M", root)
+    # list_dispatch.readiness_texts reads through the same function
+    import list_dispatch as LD
+    hold = os.path.join(TMP, "hold_empty.json")
+    with open(hold, "w") as f:
+        json.dump({"holds": []}, f)
+    saved = {k: os.environ.get(k) for k in ("RM_CONTROL_MODS", "RM_OWNER_HOLD_FILE")}
+    os.environ.update(RM_CONTROL_MODS="Ignition", RM_OWNER_HOLD_FILE=hold)
+    try:
+        fresh()
+        root = tempfile.mkdtemp(prefix="poe_rl_", dir=TMP)
+        _list(root, "Ignition", "readiness.md", ready)
+        texts = LD.readiness_texts(root)
+        assert texts.get("Ignition") == ready, texts
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
 def main():
     failed = 0
     tests = [t_an_end_is_parsed_or_refused, t_a_true_end_lifts_the_off, t_an_unread_end_lifts_nothing,
              t_his_holds_are_never_touched, t_every_off_shows_its_reason_age_and_end, t_the_tick_and_the_page_read_it,
-             t_each_limit_names_its_danger]
+             t_each_limit_names_its_danger, t_the_newest_readiness_list_decides]
     for t in tests:
         try:
             t()

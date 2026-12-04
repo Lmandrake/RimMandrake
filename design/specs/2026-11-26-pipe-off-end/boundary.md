@@ -10,13 +10,19 @@ Code: `src/RimMandrake/rimflow/pipe_off_end.py` (all of it), `src/RimMandrake/ri
 ## ACCEPTS
 
 - **an-end-text.** `pipe off <target> --why "..." --end "<condition>"`. A condition is one of:
-  `closed:<ITEM>` (the ledger item is done, dropped or superseded), `ready:<Mod>` (the newest
-  `design/concepts/<Mod>/version/in_game/readiness_*.md` has a line that starts `READY`), or `cmd:<command>` (exit 0
-  true, exit 1 false, any other exit or a hang: could not look).
+  `closed:<ITEM>` (the ledger item is done, dropped or superseded), `ready:<Mod>` (the mod's newest readiness list,
+  `newest_readiness`, has a line that starts `READY`), or `cmd:<command>` (exit 0 true, exit 1 false, any other exit
+  or a hang: could not look).
+- **a-readiness-list.** No program writes a readiness list: the Conductor or a helper writes it by hand. Three forms are
+  on main: `design/concepts/<Mod>/version/readiness.md` (Ignition, from 2026-12-01),
+  `version/readiness_*.md` (GimmeSomeSlack, 2026-11-30) and `version/in_game/readiness_*.md` (FlowWorks and Pyrelands,
+  2026-11-19 to 2026-11-28).
 - **the-switch-rows.** `control.switches()`: the live rows; a row's `extra` JSON holds `{"end": <parsed condition>}`.
 
 ## DOES NOT SURVIVE
 
+- **a-readiness-list-in-a-fourth-place.** A list written under another name or folder is not read; the mod reads as
+  having no list (the page says so, and `ready:<Mod>` reads could not look).
 - **a-condition-that-lies.** A condition that reads true too early lifts the off too early. The Conductor writes the
   condition; the program only reads it.
 
@@ -36,6 +42,15 @@ Code: `src/RimMandrake/rimflow/pipe_off_end.py` (all of it), `src/RimMandrake/ri
 - **the-tick-and-the-page-read-it.** `maturation_dispatch._tick` sweeps before it reads the holds (an applied tick, or a
   caller that stands in `pipe_off_end`); `maturation_now.offs_md` prints `## Switched off (n)` with each row.
 - **each-limit-names-its-danger.** `CMD_DEADLINE_S` names its danger.
+- **the-newest-readiness-list-decides.** `newest_readiness(mod, root)` is the one owner of "the readiness list of a
+  mod": it reads all three forms and returns the newest path, or None when the mod has none. Newest is the time of the
+  file's last commit; a file with an uncommitted edit, an untracked file, or a root outside git uses its file time (a
+  checkout gives every file the same time, so the file time alone cannot order a clean checkout). A tie falls to the
+  visit number, then the name. When git cannot be read it raises `OSError`: the end condition then reads `could not
+  look`. `check` (`ready:<Mod>`) and `list_dispatch.readiness_texts` (the Maturation page's readiness line and the
+  ticket lane's BLOCKS urgency) read through it. Item RIMMANDRAKE_FIX_READINESS_READER_MISSES_IGNITION_LIST_PAGE_SAYS_NONE:
+  the page said Ignition had no readiness list, because both readers globbed only `version/in_game/readiness_*.md`;
+  and the old key (visit number, then name) chose Pyrelands' visit 9 list of 2026-11-24 over its list of 2026-11-28.
 
 ## LIFE CYCLES
 

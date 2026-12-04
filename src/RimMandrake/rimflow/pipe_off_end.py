@@ -38,8 +38,51 @@ import time_budget  # noqa: E402
 CMD_DEADLINE_S = time_budget.CALL_S
 
 
+# the three forms of a readiness list on main (the page's a-readiness-list): no program writes one, so each is a name
+# a hand used; version/readiness.md is Ignition's (2026-12-01), the in_game form the oldest (2026-11-19)
+LIST_GLOBS = (("version", "readiness.md"), ("version", "readiness_*.md"), ("version", "in_game", "readiness_*.md"))
+
+
 class Refused(Exception):
     pass
+
+
+def _git_time(path):
+    """-> the commit time of `path`'s last commit when it is tracked and clean, else None (an uncommitted edit, an
+    untracked file, or a root outside git: the file time is the newest word). Raises OSError when git cannot be read."""
+    d, name = os.path.dirname(path), os.path.basename(path)
+    try:
+        st = subprocess.run(["git", "status", "--porcelain", "--", name], cwd=d, capture_output=True, text=True,
+                            timeout=CMD_DEADLINE_S)
+        if st.returncode != 0:
+            if "not a git repository" in st.stderr:
+                return None
+            raise OSError("git status exited %d: %s" % (st.returncode, st.stderr.strip()[:200]))
+        if st.stdout.strip():
+            return None
+        lg = subprocess.run(["git", "log", "-1", "--format=%ct", "--", name], cwd=d, capture_output=True, text=True,
+                            timeout=CMD_DEADLINE_S)
+    except subprocess.TimeoutExpired:
+        raise OSError("git did not answer inside %d s for %s" % (CMD_DEADLINE_S, name))
+    if lg.returncode != 0:
+        raise OSError("git log exited %d: %s" % (lg.returncode, lg.stderr.strip()[:200]))
+    return int(lg.stdout.strip()) if lg.stdout.strip() else None
+
+
+def newest_readiness(mod, root=CONCEPTS):
+    """-> the path of `mod`'s newest readiness list in any of its three forms (LIST_GLOBS), or None when it has none.
+    The one owner of "the readiness list of a mod" (page: the-newest-readiness-list-decides). Newest: the last commit
+    of a clean tracked file, else the file time; a tie falls to the visit number, then the name. Raises OSError when
+    the lists cannot be ordered."""
+    files = sorted({p for g in LIST_GLOBS for p in glob.glob(os.path.join(root, mod, *g))})
+    if len(files) < 2:
+        return files[0] if files else None
+
+    def key(p):
+        t = _git_time(p)
+        return (t if t is not None else os.path.getmtime(p),
+                int((VISIT_RX.search(p) or [0, 0])[1]), os.path.basename(p))
+    return max(files, key=key)
 
 
 def parse(text):
@@ -73,10 +116,12 @@ def check(end, root=CONCEPTS, items=None, runner=None):
         st = getattr(it, "state", None)
         return (st in CLOSED), "%s: %s is %s" % ("true" if st in CLOSED else "false", end["item"], st)
     if k == "ready":
-        files = glob.glob(os.path.join(root, end["mod"], "version", "in_game", "readiness_*.md"))
-        if not files:
+        try:
+            newest = newest_readiness(end["mod"], root)
+        except OSError as e:
+            return None, "could not look: the readiness lists of %s cannot be ordered (%s)" % (end["mod"], e)
+        if newest is None:
             return None, "could not look: no readiness list for %s" % end["mod"]
-        newest = max(files, key=lambda p: (int((VISIT_RX.search(p) or [0, 0])[1]), os.path.basename(p)))
         try:
             with open(newest, encoding="utf-8") as f:
                 ok = bool(READY_RX.search(f.read()))
