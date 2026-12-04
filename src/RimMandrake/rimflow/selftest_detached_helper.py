@@ -1671,6 +1671,9 @@ def t_a_run_carries_its_machines_settings():
         for k in DH.MACHINE_ENV:
             os.environ.pop(k, None)
         os.environ["RM_TREECHECK_SLOTS"], os.environ["PUBLISH_TEXT_IN_SLOT"] = "1", "1"
+        # the machine's kept-tree folder (SteveDesktop's 1 TB disk, 2026-12-03): without it a unit's publish made its
+        # check trees on the 80 GB volume again
+        os.environ["RM_TREECHECK_KEPT_ROOT"] = "/home/mandrake/rm-trees/treecheck-kept"
         rc, _text = DH.launch("BENCH", "SOME_ITEM_TO_BUILD", "Short brief.", "sonnet", 600, 5, now=T0 + 953,
                               runner=run, known=KNOWN, clone=CLONE)
     finally:
@@ -1682,15 +1685,18 @@ def t_a_run_carries_its_machines_settings():
     argv = next((c[0] for c in calls if c[0][0].endswith("systemd-run")), [])
     env = [argv[i + 1] for i, a in enumerate(argv[:-1]) if a == "--setenv"]
     check(rc == 0 and "RM_TREECHECK_SLOTS=1" in env and "PUBLISH_TEXT_IN_SLOT=1" in env
+          and "RM_TREECHECK_KEPT_ROOT=/home/mandrake/rm-trees/treecheck-kept" in env
           and not any(e.startswith("RM_POOL_FLOOR_GB=") for e in env),
           "a-run-carries-its-machines-settings: the unit gets the machine settings the launcher has, and none it lacks "
           "(rc %s, %s)" % (rc, [e for e in env if e.split("=")[0] in ("RM_TREECHECK_SLOTS", "PUBLISH_TEXT_IN_SLOT",
-                                                                       "RM_POOL_FLOOR_GB", "RM_PUBLISH_CHECK_SLOTS")]))
+                                                                       "RM_POOL_FLOOR_GB", "RM_PUBLISH_CHECK_SLOTS",
+                                                                       "RM_TREECHECK_KEPT_ROOT")]))
     import shlex
     ret_post = next((a for a in argv if a.startswith("ExecStopPost=") and "return --unit" in a), "")
     ret_toks = shlex.split(ret_post.split("=", 1)[1]) if ret_post else []
     ret_env = [ret_toks[i + 1] for i, a in enumerate(ret_toks[:-1]) if a == "--setenv"]
     check("RM_TREECHECK_SLOTS=1" in ret_env and "PUBLISH_TEXT_IN_SLOT=1" in ret_env
+          and "RM_TREECHECK_KEPT_ROOT=/home/mandrake/rm-trees/treecheck-kept" in ret_env
           and not any(e.startswith("RM_POOL_FLOOR_GB=") for e in ret_env),
           "a-run-carries-its-machines-settings: the return unit gets the machine settings the launcher has, and none it lacks (%s)"
           % [e for e in ret_env if e.split("=")[0] in ("RM_TREECHECK_SLOTS", "PUBLISH_TEXT_IN_SLOT",

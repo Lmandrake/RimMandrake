@@ -1841,7 +1841,12 @@ TEXT_TREES = 4
 # budget: up held 190+ tests and 18-49 min; none selected 12-189 (measurement 1). A publish with fewer is small.
 SMALL_LANE_MAX = 20
 SMALL_LANE_ENV = "PUBLISH_SMALL_LANE_MAX"
-KEPT_ROOT_ENV = "PUBLISH_KEPT_ROOT"          # the machine's kept trees (default <RM_ROOT>/treecheck-kept)
+KEPT_ROOT_ENV = "PUBLISH_KEPT_ROOT"          # the kept trees of every repo of this process (tests set it for a fixture)
+# The machine's kept trees, for its clones under RM_ROOT only (default <RM_ROOT>/treecheck-kept). SteveDesktop's
+# testcentre_env.sh sets it to its 1 TB disk (item RIMMANDRAKE_OPEN_GATE_CAPACITY_AND_TIP_VERIFIER_TONIGHT). It is a
+# name of its own because a machine setting is carried into every door check: through PUBLISH_KEPT_ROOT a check's
+# fixture repo made its trees in the machine's kept root (SteveDesktop, 2026-12-03 6:50 PM PST).
+MACHINE_KEPT_ROOT_ENV = "RM_TREECHECK_KEPT_ROOT"
 KEPT_N_ENV = "PUBLISH_KEPT_TREES"            # how many (default treecheck_slots.slots_n(): one per slot)
 KEPT_TOP = "rm-kept-top"                     # in a kept tree's .git: the clone it was last made exact for
 PRISTINE_CONFIG = "rm-pristine-config"       # in the kept tree's .git: its config as a fresh clone made it
@@ -1913,12 +1918,30 @@ def _sync_kept_refs(top, tree):
 
 def kept_root(top):
     """-> the folder of the machine's kept trees that serve `top`, or None for a repo outside RM_ROOT (a selftest's temp
-    repo), which keeps its one tree in its own git dir, the layout before, and takes it away with it."""
+    repo), which keeps its one tree in its own git dir, the layout before, and takes it away with it. KEPT_ROOT_ENV names
+    the folder for any repo; MACHINE_KEPT_ROOT_ENV names it for a clone under the machine's own RM_ROOT only (not while
+    PUBLISH_RM_ROOT names a fixture root)."""
     if os.environ.get(KEPT_ROOT_ENV):
         return os.environ[KEPT_ROOT_ENV]
     if os.path.realpath(top).startswith(os.path.realpath(RM_ROOT).rstrip(os.sep) + os.sep):
+        machine = os.environ.get(MACHINE_KEPT_ROOT_ENV, "").strip()
+        if machine and not os.environ.get("PUBLISH_RM_ROOT"):
+            return machine
         return os.path.join(RM_ROOT, "treecheck-kept")
     return None
+
+
+def _machine_fresh_dir(top):
+    """-> the folder for a fresh tree of `top` when the machine keeps its trees on another disk (MACHINE_KEPT_ROOT_ENV
+    serves `top`): <that root>/fresh, made here; else None (the fresh tree goes in the clone's git dir, as before).
+    A fresh tree is a full checkout (5.7 GB, 2026-12-03); in the git dir it lands on the small volume the setting moved
+    the trees off."""
+    machine = os.environ.get(MACHINE_KEPT_ROOT_ENV, "").strip()
+    if not machine or os.path.basename(os.path.realpath(top)).startswith(CHECKTREE_PREFIX) or kept_root(top) != machine:
+        return None
+    d = os.path.join(machine, "fresh")
+    os.makedirs(d, exist_ok=True)
+    return d
 
 
 def text_in_slot():
@@ -2187,12 +2210,14 @@ def full_head_tree(top, rev="HEAD", what="HEAD", lands=None, lane=None):
     are removed first. Page: design/specs/2026-11-25-treecheck-kept-tree/boundary.md. lane: the machine's one kept tree
     of that lane (_take_lane, TEXT_LANE), waited for, in place of a slot's tree."""
     gitdir = out(top, "rev-parse", "--absolute-git-dir")
-    for n in os.listdir(gitdir):
-        p = os.path.join(gitdir, n)
-        if n.startswith(CHECKTREE_PREFIX) and n not in (CHECKTREE_KEPT, CHECKTREE_KEPT_LOCK) \
-                and not is_text_lane_name(n) \
-                and time.time() - os.path.getmtime(p) > CHECKTREE_STALE_S:
-            shutil.rmtree(p, ignore_errors=True)
+    fresh_dir = _machine_fresh_dir(top) or gitdir
+    for d in sorted({gitdir, fresh_dir}):
+        for n in os.listdir(d):
+            p = os.path.join(d, n)
+            if n.startswith(CHECKTREE_PREFIX) and n not in (CHECKTREE_KEPT, CHECKTREE_KEPT_LOCK) \
+                    and not is_text_lane_name(n) \
+                    and time.time() - os.path.getmtime(p) > CHECKTREE_STALE_S:
+                shutil.rmtree(p, ignore_errors=True)
     dropped = _drop_clone_kept(gitdir) if kept_root(top) is not None else None
     if dropped:
         print("tree checks: " + dropped, flush=True)
@@ -2230,7 +2255,7 @@ def full_head_tree(top, rev="HEAD", what="HEAD", lands=None, lane=None):
                         raise
                     how = "the kept tree %s, made fresh (%s)" % (os.path.basename(kept), why)
         if tree is None:
-            tree = tempfile.mkdtemp(prefix=CHECKTREE_PREFIX, dir=gitdir)
+            tree = tempfile.mkdtemp(prefix=CHECKTREE_PREFIX, dir=fresh_dir)
             _fresh_tree(top, tree, head, what)
             how = "a fresh tree of its own (%s)" % busy
         # lands: the checkout is the tree as it lands, so its origin/main is that commit. The clone's own origin/main

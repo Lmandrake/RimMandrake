@@ -50,7 +50,7 @@ os.environ.pop(CHECK_HELD, None)
 # cases: each case that needs one sets it. On SteveDesktop the inherited PUBLISH_TEXT_IN_SLOT=1 made the cases of a
 # text publish past held slots red there, and only there (2026-11-30, RIMMANDRAKE_FILE_TICKET_WITH_ITS_BLOCK_LANE_TOOK_THREE_EARLY)
 for _k in ("PUBLISH_TEXT_IN_SLOT", "RM_TREECHECK_SLOTS", "RM_PUBLISH_CHECK_SLOTS",
-           "RM_PUBLISH_SKIP_PIPELINE_CHECKS", "RM_PUBLISH_SKIP_TREE_CHECKS", "PUBLISH_KEPT_ROOT"):
+           "RM_PUBLISH_SKIP_PIPELINE_CHECKS", "RM_PUBLISH_SKIP_TREE_CHECKS", "PUBLISH_KEPT_ROOT", "RM_TREECHECK_KEPT_ROOT"):
     os.environ.pop(_k, None)
 # these cases stand one pipeline test for a wide publish: since the small lane (SMALL_LANE_MAX, page
 # design/specs/2026-12-01-publish-door-delta/boundary.md) one test alone passes the slots, so the line sits at 1 here
@@ -200,6 +200,57 @@ def t_waiters_go_first_come_first_served(tmp):
     order = [n for _t, k, n in events(log) if k == "in"]
     check(order == ["H", "W1", "W2", "W3", "W4"], "waiters-go-first-come-first-served: order %s" % order)
     check(max_overlap(events(log)) == 1, "waiters-go-first-come-first-served: one at a time with the limit at 1")
+
+
+# an old waiter's ticket: an empty file under the line, flocked by a process whose environment holds its slot count (the
+# layout of every ticket before reach_of; such a waiter tries slot.0 .. slot.<n-1> only)
+OLD_TICKET = r"""
+import fcntl, os, sys, time
+qdir, hold = sys.argv[1], float(sys.argv[2])
+os.makedirs(qdir, exist_ok=True)
+p = os.path.join(qdir, "%020d-%d-%d" % (time.time_ns(), os.getpid(), 1))
+fd = os.open(p, os.O_CREAT | os.O_RDWR, 0o644)
+fcntl.flock(fd, fcntl.LOCK_EX)
+print("queued", flush=True)
+time.sleep(hold)
+"""
+
+
+def t_a_wider_waiter_takes_a_slot_no_earlier_waiter_can_take(tmp):
+    """The slot count went from 1 to 2 while publishes started under 1 still wait (their environment says 1): a publish
+    started under 2 takes slot.1 at once, which none of them can take, and slot.0 stays theirs in their order. A waiter
+    ahead whose environment says 2 keeps its turn: the wider waiter waits behind it."""
+    for old_n, want_early in (("1", True), ("2", False)):
+        root, log = os.path.join(tmp, "gate-" + old_n), os.path.join(tmp, "wide-%s.log" % old_n)
+        holder = drive(root, 1, "H", 3.0, log)
+        old = None
+        try:
+            # budget: danger=a holder that never starts leaves setup waiting forever; evidence=the holder of
+            # budget: a-dead-holder-frees-its-slot took its slot in 4.5 s at most (2026-12-02); longest=4.5s
+            deadline = time.monotonic() + 50
+            while not any(k == "in" for _t, k, _n in events(log)):
+                if time.monotonic() >= deadline:
+                    raise AssertionError("the holder took no slot")
+                time.sleep(0.05)
+            old = subprocess.Popen([sys.executable, "-c", OLD_TICKET, os.path.join(root, "queue"), "6.0"],
+                                   env=dict(os.environ, RM_TREECHECK_SLOTS=old_n), stdout=subprocess.PIPE, text=True)
+            old.stdout.readline()
+            w = drive(root, 2, "W", 0.1, log)
+            w.communicate(timeout=time_budget.CALL_S)
+            holder.communicate(timeout=time_budget.CALL_S)
+        finally:
+            for proc in (holder, old):
+                if proc is not None and proc.poll() is None:
+                    proc.kill()
+                    proc.communicate()
+        evs = events(log)
+        w_in = [t for t, k, n in evs if k == "in" and n == "W"]
+        h_out = [t for t, k, n in evs if k == "out" and n == "H"]
+        early = bool(w_in and h_out and w_in[0] < h_out[0])
+        check(early == want_early,
+              "a-wider-waiter-takes-a-slot-no-earlier-waiter-can-take: a 2-slot waiter behind a waiter whose environment "
+              "says %s took a slot %s the holder of slot.0 left (want %s)"
+              % (old_n, "before" if early else "after", "before" if want_early else "after"))
 
 
 def t_a_dead_holder_frees_its_slot(tmp):
@@ -1019,7 +1070,8 @@ def t_the_checks_read_the_machine_line(tmp):
 
 
 def main():
-    for t in (t_at_most_the_limit_run_at_once, t_waiters_go_first_come_first_served, t_a_dead_holder_frees_its_slot,
+    for t in (t_at_most_the_limit_run_at_once, t_waiters_go_first_come_first_served,
+              t_a_wider_waiter_takes_a_slot_no_earlier_waiter_can_take, t_a_dead_holder_frees_its_slot,
               t_a_waiter_shows_progress, t_one_publish_holds_one_slot_across_both_checks,
               t_a_check_under_a_held_slot_never_waits_again, t_a_publish_with_no_door_checks_takes_no_slot,
               t_a_close_publish_passes_held_slots, t_a_text_publish_passes_held_slots,
@@ -1044,6 +1096,14 @@ def main():
 # ---- the plants (--mutants) --------------------------------------------------------------------------------------
 
 PLANTS = [
+    ("reach-ignored", "a-wider-waiter-takes-a-slot-no-earlier-waiter-can-take",
+     '                    first_open = 0 if not reach else (self.n if None in reach else max(reach))\n',
+     '                    first_open = 0 if not reach else self.n\n'),
+    ("reach-unread-opens-all", "a-wider-waiter-takes-a-slot-no-earlier-waiter-can-take",
+     '        return default\n    try:\n        return max(1, int(v))', '        return 1\n    try:\n        return 1'),
+    ("line-order-ignored", "waiters-go-first-come-first-served",
+     '                    first_open = 0 if not reach else (self.n if None in reach else max(reach))\n',
+     '                    first_open = 0\n'),
     ("gate-ignored", "at-most-the-limit-run-at-once",
      '        if self.fd is not None or (self.held_env and os.environ.get(self.held_env)):\n            return\n',
      '        return\n'),
@@ -1065,12 +1125,12 @@ PLANTS = [
     ("bound-not-from-cores", "the-bound-is-sized-from-the-cores",
      '    dflt = max(2, (os.cpu_count() or 4) // 2)', '    dflt = 32'),
     ("load-ignored", "checks-wait-while-the-machine-is-over-its-line",
-     '                    if ahead == 0 and (cap is None or len(self._holders()) < cap):', '                    if ahead == 0:'),
+     '                    if first_open < self.n and (cap is None or len(self._holders()) < cap):', '                    if first_open < self.n:'),
     ("load-holds-alone", "a-publish-always-moves-over-the-line",
-     '                    if ahead == 0 and (cap is None or len(self._holders()) < cap):', '                    if ahead == 0 and cap is None:'),
+     '                    if first_open < self.n and (cap is None or len(self._holders()) < cap):', '                    if first_open < self.n and cap is None:'),
     ("load-holds-under-the-line", "under-the-line-the-count-bound-alone-holds",
-     '                    if ahead == 0 and (cap is None or len(self._holders()) < cap):',
-     '                    if ahead == 0 and not self._holders():'),
+     '                    if first_open < self.n and (cap is None or len(self._holders()) < cap):',
+     '                    if first_open < self.n and not self._holders():'),
     ("blind-said-per-check", "a-load-that-cannot-be-read-is-said-and-the-checks-go-on",
      '            first = self.throttle.first_blind() if self.throttle is not None else not self.blind_said',
      '            first = True'),

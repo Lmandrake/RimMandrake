@@ -10,7 +10,13 @@ PUBLISH_LEGACY_PIPELINE_SELECTION=1 the refresh skips blind records as before.
 
 It takes no tree-check slot. It starts a batch of BATCH tests only while the machine's load is under its line
 (treecheck_slots.load_over: machine_load_per_core in list_dispatch.json); over the line, or with the load unreadable,
-it stops and says why, and the next run goes on. Each test also waits for a check slot (treecheck_slots.check_slot),
+it stops and says why, and the next run goes on. With RM_REFRESH_BOUNDED=1 (the unit runs it in rm-door-reads-refresh.slice,
+whose CPUQuota and MemoryMax bound it) the load line does not stop it.
+
+A pass is one tip's todo run to its end. A run stays on the tip of an unfinished pass while that tip is still on
+origin/main, so churn on main cannot keep a pass from finishing; a finished pass moves the next run to the newest tip.
+The reading names the last finished pass (last_pass) and the age of the oldest landing on origin/main that no finished
+pass covered (oldest_uncovered_s, oldest_uncovered); with no finished pass yet, the time since the first run. Each test also waits for a check slot (treecheck_slots.check_slot),
 as every door check does. A test red in its batch and red again alone raises the publish incident
 (publish.tree_red_alarm, `publish:tree_red:<test>`) with the commit range of origin/main since the last finished
 refresh, and keeps no record. Reading: <RM_ROOT>/door-reads-refresh/reading.json.
@@ -38,6 +44,7 @@ STATE = os.path.dirname(P.DOOR_REFRESH_STATE)
 # budget: danger=a refresh that goes on after the load crosses the line adds its checks to a busy machine; the line is
 # budget: read before each batch; 6 is the door's own pool (_run_tree_checks), so a batch is one pass of it
 BATCH = 6
+BOUNDED_ENV = "RM_REFRESH_BOUNDED"   # "1": the unit's slice bounds this run; the load line does not stop it
 # a peer's fetch or push in the same clone won the ref update (the ops deploy is shared by many timers; rm-door-reads-
 # refresh exit 3 on 2026-12-03 14:13 PST). As land.sh: three losses in a row are a real fetch fault.
 FETCH_RACE_WORDS = ("incorrect old value provided", "cannot lock ref")
@@ -66,8 +73,15 @@ def _read_json(path):
         return {}, "unreadable: %s" % e
 
 
+def bounded():
+    """True when the unit's slice bounds this run (BOUNDED_ENV)."""
+    return os.environ.get(BOUNDED_ENV, "").strip() not in ("", "0")
+
+
 def _load_stop():
-    """-> None while the machine is under its load line, else why the refresh stops now."""
+    """-> None while the machine is under its load line or the run is bounded, else why the refresh stops now."""
+    if bounded():
+        return None
     over, why = treecheck_slots.load_over()
     if over is False:
         return None
@@ -108,7 +122,8 @@ def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=pri
     t0 = time.monotonic()
     reading = {"at": _now(), "sha": None, "prev_sha": None, "tests": 0, "fresh_before": 0, "stale_before": 0,
                "none_before": 0, "blind": 0, "ran": [], "made_fresh": 0, "red": [], "flaky": [], "stopped": None,
-               "unmeasured": [], "could_not_look": None}
+               "unmeasured": [], "could_not_look": None, "bounded": bounded(), "newest": None, "last_pass": None,
+               "oldest_uncovered_s": None, "oldest_uncovered": None}
     lock = os.open(os.path.join(state_dir, "refresh.lock"), os.O_CREAT | os.O_RDWR, 0o644)
     try:
         try:
@@ -119,28 +134,76 @@ def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=pri
             return reading
         state_path = os.path.join(state_dir, "state.json")
         state, _why = _read_json(state_path)
+        state.setdefault("since", reading["at"])
         reading["prev_sha"] = state.get("sha")
         stop = _load_stop()
         if stop:
             reading["stopped"] = stop
+            if fetch and _fetch(top).returncode:      # the coverage reading reads origin/main as it is now
+                reading["could_not_look"] = "git fetch failed: the oldest uncovered landing is read on the last fetch"
         else:
             _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path)
         if reading["sha"] and not reading["stopped"] and not reading["could_not_look"]:
-            state.update(sha=reading["sha"], at=reading["at"])
-            _write_json(state_path, state)
+            state.update(sha=reading["sha"], at=reading["at"], finished=True,
+                         last_pass={"sha": reading["sha"], "at": reading["at"]})
+        _write_json(state_path, state)
+        _coverage(top, state, reading)
         reading["seconds"] = round(time.monotonic() - t0, 1)
         _write_json(os.path.join(state_dir, "reading.json"), reading)
         say("door_reads_refresh: %d tests at origin/main %s: %d fresh, %d stale, %d with no record, %d blind before; "
-            "ran %d, made %d fresh, %d red, %d flaky%s in %.0f s"
+            "ran %d, made %d fresh, %d red, %d flaky; oldest uncovered %s%s in %.0f s"
             % (reading["tests"], (reading["sha"] or "?")[:12], reading["fresh_before"], reading["stale_before"]
                - reading["none_before"], reading["none_before"], reading["blind"], len(reading["ran"]),
                reading["made_fresh"], len(reading["red"]), len(reading["flaky"]),
+               "%s s (%s)" % (reading["oldest_uncovered_s"], reading["oldest_uncovered"]),
                "; STOPPED: %s" % reading["stopped"] if reading["stopped"] else
                "; COULD NOT LOOK: %s" % reading["could_not_look"] if reading["could_not_look"] else "",
                reading["seconds"]))
         return reading
     finally:
         os.close(lock)
+
+
+def _coverage(top, state, reading):
+    """Write the last finished pass and the age of the oldest landing no finished pass covered into the reading."""
+    now = time.time()
+    last = state.get("last_pass")
+    reading["last_pass"] = last
+    newest = reading["newest"] or (P.run(top, "rev-parse", "--verify", "refs/remotes/%s/%s" % (P.REMOTE, P.BRANCH),
+                                         check=False).stdout or "").strip() or None
+    if not last:
+        since = state.get("since") or reading["at"]
+        age = now - datetime.datetime.fromisoformat(since).timestamp()
+        reading["oldest_uncovered_s"] = max(0, int(age))
+        reading["oldest_uncovered"] = "no finished pass since the first run at %s" % since
+        return
+    if not newest:
+        reading["oldest_uncovered"] = "could not look: no %s/%s" % (P.REMOTE, P.BRANCH)
+        return
+    r = P.run(top, "log", "--reverse", "--format=%H %ct", "%s..%s" % (last["sha"], newest), check=False)
+    lines = (r.stdout or "").split("\n") if not r.returncode else None
+    if lines is None:
+        reading["oldest_uncovered"] = "could not look: git log %s..%s: %s" % (last["sha"][:12], newest[:12],
+                                                                             (r.stderr or "").strip())
+        return
+    first = next((ln.split() for ln in lines if ln.strip()), None)
+    if not first:
+        reading["oldest_uncovered_s"] = 0
+        reading["oldest_uncovered"] = "none: the last finished pass is at the tip %s" % newest[:12]
+        return
+    reading["oldest_uncovered_s"] = max(0, int(now - int(first[1])))
+    reading["oldest_uncovered"] = "%s, the first landing after the last finished pass at %s" % (first[0][:12],
+                                                                                              last["sha"][:12])
+
+
+def _pass_tip(top, state, newest, legacy):
+    """-> the tip this run works: an unfinished pass keeps its tip while that tip is still on origin/main (a pass on one
+    fixed commit), else the newest."""
+    pinned = state.get("tip")
+    if pinned and pinned != newest and not state.get("finished", True) and state.get("legacy", False) == legacy and \
+            P.run(top, "merge-base", "--is-ancestor", pinned, newest, check=False).returncode == 0:
+        return pinned
+    return newest
 
 
 def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path):
@@ -154,10 +217,13 @@ def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path):
     if r.returncode or not sha:
         reading["could_not_look"] = "no %s/%s in %s" % (P.REMOTE, P.BRANCH, top)
         return
-    reading["sha"] = sha
+    reading["newest"] = sha
     legacy = P.legacy_pipeline_selection()
+    sha = _pass_tip(top, state, sha, legacy)
+    reading["sha"] = sha
     if state.get("tip") != sha or state.get("legacy", False) != legacy:
         state.update(tip=sha, done=[], legacy=legacy)
+    state["finished"] = False
     done = set(state.get("done", ()))
     reds = state.setdefault("reds", {})
     store = os.path.join(P.RM_ROOT, P.DOOR_READS)

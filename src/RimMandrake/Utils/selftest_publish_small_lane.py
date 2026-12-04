@@ -359,6 +359,88 @@ def t_refresh_runs_only_under_the_load_line():
         assert reading["ran"] == [] and reading["stopped"], reading
 
 
+def t_refresh_finishes_a_pass_on_one_tip():
+    """GPT's counterexample to the verifier (02-gpt.md, B1 verifier): continuous churn while an older verification is
+    unfinished. A pass stopped part way stays on its tip when origin/main moves; the next run finishes that tip, and only
+    then does a run take the newest tip."""
+    import door_reads_refresh as RR
+
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, seed, work = refresh_origin(tmp)
+        run_refresh(tmp, work)
+        fixtures.script(seed, "lib_a.py", "A = 2\n")
+        fixtures.script(seed, "lib_b.py", "B = 2\n")
+        fixtures.g("commit", "-q", "-am", "both stale", cwd=seed)
+        fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
+        pinned = fixtures.head_of(seed)
+        with patch.object(RR, "_load_stop", side_effect=[None, None, "planted stop"]):
+            part, _ = run_refresh(tmp, work, batch=1)
+        assert part["sha"] == pinned and part["ran"] == ["t_a.py"] and part["stopped"], part
+        newest = push_change(seed, "lib_a.py", "A = 3\n", "origin moves on")
+        rest, _ = run_refresh(tmp, work)
+        assert rest["sha"] == pinned and rest["ran"] == ["t_b.py"] and rest["newest"] == newest, rest
+        assert rest["last_pass"]["sha"] == pinned, rest
+        nxt, _ = run_refresh(tmp, work)
+        assert nxt["sha"] == newest and nxt["ran"] == ["t_a.py"] and nxt["last_pass"]["sha"] == newest, nxt
+
+
+def t_refresh_reads_its_oldest_uncovered_landing():
+    """The reading names the last finished pass and the age of the oldest landing on origin/main that no finished pass
+    covered: 0 when the last pass is at the tip; the landing's age while it waits; the time since the first run while no
+    pass has finished."""
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, seed, work = refresh_origin(tmp)
+        with patch.object(slots, "load_over", lambda read=None: (True, "planted: over the line")):
+            blind, _ = run_refresh(tmp, work)
+        assert blind["last_pass"] is None and blind["oldest_uncovered_s"] is not None \
+            and "no finished pass" in blind["oldest_uncovered"], blind
+        done, _ = run_refresh(tmp, work)
+        assert done["last_pass"]["sha"] == done["sha"] and done["oldest_uncovered_s"] == 0, done
+        hour_ago = "%d +0000" % (time.time() - 3600)
+        with patch.dict(os.environ, {"GIT_COMMITTER_DATE": hour_ago, "GIT_AUTHOR_DATE": hour_ago}):
+            first = push_change(seed, "lib_a.py", "A = 2\n", "an hour old")
+        push_change(seed, "lib_b.py", "B = 2\n", "new")
+        with patch.object(slots, "load_over", lambda read=None: (True, "planted: over the line")):
+            waiting, _ = run_refresh(tmp, work)
+        assert waiting["stopped"] and waiting["oldest_uncovered"].startswith(first[:12]) \
+            and 3500 <= waiting["oldest_uncovered_s"] <= 4000, waiting
+
+
+def t_a_bounded_refresh_runs_past_the_load_line():
+    """In the unit, the slice bounds the refresh (CPUQuota, MemoryMax) and RM_REFRESH_BOUNDED=1 says so: the load line
+    stops it no more (on 2026-12-03 the load line stopped it on most runs on both machines, with processors idle)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, _seed, work = refresh_origin(tmp)
+        with patch.object(slots, "load_over", lambda read=None: (True, "planted: the load is over its line")), \
+                patch.dict(os.environ, {"RM_REFRESH_BOUNDED": "1"}):
+            reading, _ = run_refresh(tmp, work)
+        assert sorted(reading["ran"]) == ["t_a.py", "t_b.py"] and not reading["stopped"] and reading["bounded"], reading
+
+
+def t_refresh_red_opens_the_publish_incident():
+    """A red at the tip opens the publish incident through the real route (publish.tree_red_alarm, incident.signal):
+    a planted red in a repo that holds the door, under the machine's RM_ROOT, writes publish:tree_red:<test>."""
+    import door_reads_refresh as RR
+
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, seed, work = refresh_origin(tmp)
+        fixtures.script(seed, "src/RimMandrake/Utils/publish.py", "")
+        fixtures.g("add", "-A", cwd=seed)
+        fixtures.g("commit", "-q", "-m", "holds the door", cwd=seed)
+        fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
+        fixtures.g("pull", "-q", cwd=work)
+        ops = Path(tmp, "ops")
+        ops.mkdir()
+        run_refresh(tmp, work)
+        push_change(seed, "lib_a.py", "raise SystemExit('FAIL lib_a is broken')\n", "plant a red")
+        with refresh_env(tmp), patch.object(P, "RM_ROOT", tmp), \
+                patch.dict(os.environ, {"RM_OPS_WATCH_DIR": str(ops)}):
+            os.environ.pop("RM_UNDER_SELFTEST", None)
+            reading = RR.refresh(work)
+        told = (ops / "told.jsonl").read_text() if (ops / "told.jsonl").exists() else ""
+        assert reading["red"] == ["t_a.py"] and "publish:tree_red:t_a.py" in told, (reading, told)
+
+
 def t_refresh_rechecks_load_between_batches():
     import door_reads_refresh as RR
 

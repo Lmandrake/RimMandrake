@@ -50,12 +50,25 @@ selection replay measures which checks run and takes no reading of their wall ti
   origin/main, each pipeline test with a stale, missing or blind record and keeps a fresh
   record of each green run, so the next wide publish leaves out the tests whose fresh record reads no changed path.
   The refresh takes no tree-check
-  slot. It starts a batch of tests only while the machine's load is under its line (`machine_load_per_core` in
+  slot. Run by hand, it starts a batch of tests only while the machine's load is under its line (`machine_load_per_core` in
   `list_dispatch.json`); over the line, or with the load unreadable, it stops and says why. Its reading is
   `<RM_ROOT>/door-reads-refresh/reading.json`.
+- **a_bounded_refresh_runs_past_the_load_line.** Item `RIMMANDRAKE_OPEN_GATE_CAPACITY_AND_TIP_VERIFIER_TONIGHT`. The unit
+  runs the refresh in `rm-verifier.slice` (`CPUQuota`, `MemoryMax`) with `RM_REFRESH_BOUNDED=1`: the load line does not
+  stop it, and its tests take no check slot of the publishes (`RM_PUBLISH_CHECK_SLOT_HELD`). Evidence: on 2026-12-03 the
+  load line ended most runs on both machines while processors stood idle (SteveDesktop: six tests, then load 23.6 on
+  18 cores).
+- **refresh_finishes_a_pass_on_one_tip.** A pass is one tip's todo run to its end. A run stays on the tip of an unfinished
+  pass while that tip is on origin/main, so churn on main cannot keep a pass from finishing. A finished pass moves the
+  next run to the newest tip.
+- **refresh_reads_its_oldest_uncovered_landing.** The reading names the last finished pass (`last_pass`) and the age of
+  the oldest landing on origin/main that no finished pass covered (`oldest_uncovered_s`, `oldest_uncovered`): 0 when the
+  last pass is at the tip; with no finished pass yet, the time since the first run. A run stopped at the load line
+  fetches first, so the age reads origin as it is.
 - **refresh_red_raises_the_door_alarm.** A test red twice in the refresh (once in its batch, once alone) raises the
   publish incident (`publish:tree_red:<test>`, the alarm of a red whole-tree check on origin), with the test and the
-  commit range of origin/main since the last refresh, and keeps no record.
+  commit range of origin/main since the last refresh, and keeps no record. A planted red in a repo that holds the door,
+  under the machine's `RM_ROOT`, writes the incident through the real route (`tree_red_alarm`, `incident.signal`).
 - **refresh_resumes_each_tip_once.** A completed attempt is checkpointed at its exact origin tip. A later run
   resumes an interrupted tip without repeating the completed attempts. The next tip rechecks outstanding reds.
 - **publish_refuses_a_known_red_on_its_cause.** The door selects a refresh red when the delta touches a path
@@ -83,4 +96,6 @@ selection replay measures which checks run and takes no reading of their wall ti
 - **The refresh's batch is 6 tests**, the door's own pool (`_run_tree_checks`), and the load line is read before each
   batch. Danger: a refresh that keeps running after the load crosses the line adds its checks to a busy machine and
   slows the publishes. Each check also waits for a check slot (`treecheck_slots.check_slot`).
+- **`rm-verifier.slice`: `CPUQuota=400%`, `MemoryMax=8G`.** Danger: the verifier takes the processors or memory that
+  the publishes' checks need. Evidence and arithmetic: beside the numbers in `src/RimMandrake/Utils/systemd/rm-verifier.slice`.
 - **The refresh tree is one more kept tree** (`rm-treecheck-refresh`, 5.4 GB on Archmagi). Danger: disk, as above.

@@ -47,5 +47,13 @@ export RM_POOL_FLOOR_GB=12
 # door checks (treecheck_slots.py), on one kept tree (publish.py kept_n). PUBLISH_TEXT_IN_SLOT=1: a text-only publish takes
 # that slot and tree too, so no text tree is made (design/specs/2026-11-24-treecheck-slots/boundary.md,
 # a-one-tree-machine-checks-text-in-its-slot). Cost he accepted: publishes here check one at a time.
-export RM_TREECHECK_SLOTS=1
+# RIMMANDRAKE_OPEN_GATE_CAPACITY_AND_TIP_VERIFIER_TONIGHT (the Conductor's order of 2026-12-03 on the owner's words "this
+# must never happen again. It's not even CPU bound"): six publishes waited at the one slot for up to 2 hours while the
+# processors stood mostly idle. The check trees move to the 1 TB disk at / (921 GB free; dd 1.1 GB/s write against the
+# 80 GB volume's 320 MB/s), so the disk that set one tree no longer bounds the count: two slots, as a controlled trial
+# (design/specs/2026-12-03-publish-gate-cost/trial_two_slots.md). Each tree is about 5.5 GB; two slot trees, the text tree,
+# the verifier's tree and a red re-run's fresh tree are under 30 GB there.
+# Undo (the setting before):  export RM_TREECHECK_SLOTS=1, and delete the RM_TREECHECK_KEPT_ROOT line.
+export RM_TREECHECK_SLOTS=2
 export PUBLISH_TEXT_IN_SLOT=1
+export RM_TREECHECK_KEPT_ROOT=/home/mandrake/rm-trees/treecheck-kept

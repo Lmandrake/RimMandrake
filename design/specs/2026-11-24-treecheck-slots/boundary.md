@@ -52,6 +52,14 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
   the limit run their full checkout and checks at the same time. The rest wait, and every one of them finishes.
 - **waiters-go-first-come-first-served.** Publishes that wait take the free slots in the order in which they began to
   wait.
+- **a-wider-waiter-takes-a-slot-no-earlier-waiter-can-take.** Item
+  `RIMMANDRAKE_OPEN_GATE_CAPACITY_AND_TIP_VERIFIER_TONIGHT`. A waiter tries `slot.0` to `slot.<n-1>`, its own count, and
+  its ticket says `n=<count>`. A waiter takes `slot.<i>` only while no live waiter ahead of it can take `slot.<i>`. So when
+  a machine's count rises while publishes that began under the old count still wait (SteveDesktop, 2026-12-03: 1 to 2,
+  with six waiters whose environment said 1), a publish that began under the new count takes the new slot past them,
+  and the old slots stay theirs in their order. Old and new waiters count against the one gate: at most the largest
+  count is held. An empty ticket (a waiter of the code before) reads its count from `/proc/<pid>/environ`
+  (`RM_TREECHECK_SLOTS`, else the default); a count that cannot be read keeps every slot behind that waiter.
 - **a-dead-holder-frees-its-slot.** A slot is a lock held by a live process, not a file. When a holder dies (killed,
   `SIGKILL` included), the next waiter takes the slot at once. A waiter that dies leaves the line, and the waiters
   behind it move up.

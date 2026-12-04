@@ -572,6 +572,88 @@ def t_a_repo_outside_rm_root_keeps_its_tree_in_its_own_git_dir():
           "it; a clone under RM_ROOT uses the machine's (%s; %s; %s)" % (t, t3, why3))
 
 
+def t_the_machine_kept_root_serves_only_its_clones():
+    """RM_TREECHECK_KEPT_ROOT (the machine's setting, carried into every run) puts the kept trees of the clones under
+    RM_ROOT on another disk. A fixture repo outside RM_ROOT, or any repo while PUBLISH_RM_ROOT names a fixture root,
+    never reaches it: on SteveDesktop 2026-12-03 a door check's fixture made 256 KB trees named rm-treecheck-text and
+    rm-treecheck-refresh in the machine's kept root, because the explicit PUBLISH_KEPT_ROOT had carried the machine's
+    setting into the check."""
+    mroot = os.path.join(BASE, "machine-kept")
+    os.makedirs(mroot, exist_ok=True)
+    saved = {k: os.environ.get(k) for k in (KROOT_ENV, "RM_TREECHECK_KEPT_ROOT", "PUBLISH_RM_ROOT")}
+    fake_rm = os.path.join(BASE, "fake-rm-machine")
+    os.makedirs(fake_rm, exist_ok=True)
+    was = P.RM_ROOT
+    try:
+        top, _a, _b = repo("machineroot")          # repo() gives it a machine of its own: taken away next
+        os.environ.pop(KROOT_ENV, None)
+        os.environ.pop("PUBLISH_RM_ROOT", None)
+        os.environ["RM_TREECHECK_KEPT_ROOT"] = mroot
+        inside = os.path.join(fake_rm, "clone")
+        if not os.path.isdir(inside):
+            g(BASE, "clone", "-q", top, inside)
+        P.RM_ROOT = fake_rm
+        clone_root, fixture_root = P.kept_root(inside), P.kept_root(top)
+        os.environ["PUBLISH_RM_ROOT"] = fake_rm
+        under_fixture = P.kept_root(inside)
+    finally:
+        P.RM_ROOT = was
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    check(clone_root == mroot and fixture_root is None
+          and under_fixture == os.path.join(fake_rm, "treecheck-kept"),
+          "the-machine-kept-root-serves-only-its-clones: a clone under RM_ROOT -> %s (want %s); a repo outside -> %s "
+          "(want None); a clone while PUBLISH_RM_ROOT names a fixture root -> %s (want its own treecheck-kept)"
+          % (clone_root, mroot, fixture_root, under_fixture))
+
+
+def t_a_fresh_tree_goes_to_the_machine_kept_root():
+    """With the machine's kept trees on another disk (RM_TREECHECK_KEPT_ROOT; SteveDesktop's 1 TB disk), a fresh tree
+    made because every kept tree is held (a red re-run's base, a second user) is made under that folder too, not in the
+    clone's git dir on the small volume, and is removed after."""
+    mroot = os.path.join(BASE, "machine-fresh-kept")
+    os.makedirs(mroot, exist_ok=True)
+    saved = {k: os.environ.get(k) for k in (KROOT_ENV, KN_ENV, "RM_TREECHECK_KEPT_ROOT", "PUBLISH_RM_ROOT")}
+    fake_rm = os.path.join(BASE, "fake-rm-fresh")
+    os.makedirs(fake_rm, exist_ok=True)
+    was = P.RM_ROOT
+    h = None
+    seen = {}
+    try:
+        src, _a, b = repo("freshroot")
+        inside = os.path.join(fake_rm, "clone")
+        g(BASE, "clone", "-q", src, inside)
+        for k in (KROOT_ENV, "PUBLISH_RM_ROOT"):
+            os.environ.pop(k, None)
+        os.environ["RM_TREECHECK_KEPT_ROOT"], os.environ[KN_ENV] = mroot, "1"
+        P.RM_ROOT = fake_rm
+        flag = os.path.join(BASE, "fresh-held.flag")
+        h = subprocess.Popen([sys.executable, "-c", HOLDER, kept_at(mroot) + ".lock", flag])
+        for _ in range(200):
+            if os.path.exists(flag):
+                break
+            time.sleep(0.05)
+        t, why, _o = tree_at(inside, keep=lambda t: (seen.setdefault("exists", os.path.isdir(t)), exact(inside, t, b))[1])
+    finally:
+        if h is not None:
+            h.kill()
+            h.wait()
+        P.RM_ROOT = was
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    real = os.path.realpath(t)
+    check(real.startswith(os.path.realpath(mroot) + os.sep) and seen.get("exists") and why is None
+          and not os.path.exists(t),
+          "a-fresh-tree-goes-to-the-machine-kept-root: with the one kept tree held, the call's own tree was %s (want "
+          "under %s), exact: %s, removed after: %s" % (t, mroot, why, not os.path.exists(t)))
+
+
 def t_a_clone_keeps_no_kept_tree_of_its_own():
     top, a, b = repo("legacy")
     old = os.path.join(top, ".git", KEPT)
@@ -614,6 +696,9 @@ MUTANTS = [
     ("SIGTERM skips clean-up", "    raise SystemExit(128 + signum)", "    os._exit(128 + signum)"),
     ("alternates not repointed", '            f.write(_objects_of(top) + "\\n")', "            pass"),
     ("origin stays the last clone's", '    r = _treegit(tree, "config", "remote.origin.url", top)', '    r = _treegit(tree, "config", "core.bare")'),
+    ("a fresh tree in the git dir again", "    fresh_dir = _machine_fresh_dir(top) or gitdir\n", "    fresh_dir = gitdir\n"),
+    ("the machine root reaches a fixture root", '        if machine and not os.environ.get("PUBLISH_RM_ROOT"):',
+     "        if machine:"),
     ("one kept tree per clone again", "    root = kept_root(top)\n    if root is None:", '    root = None\n    if root is None:'),
     ("the old per-clone tree stays", "    dropped = _drop_clone_kept(gitdir) if", "    dropped = None if"),
     ("a temp repo writes the machine's trees", '        return os.path.join(RM_ROOT, "treecheck-kept")\n    return None',
@@ -629,12 +714,12 @@ MUTANTS = [
     ("a red re-run checks out HEAD's commit again", "    if committed:\n        src = _kept_top_of(top)",
      "    if False:\n        src = _kept_top_of(top)"),
     ("a red re-run in the checks' tree as the door left it",
-     '        why = _reuse_kept(src, top, out(top, "rev-parse", "HEAD")) if src else "it names no clone"',
+     '        why = _reuse_kept(src, top, head) if src else "it names no clone"',
      "        why = None"),
     ("a red re-run in a checks' tree that names no clone, as the door left it",
      'if src else "it names no clone"', "if src else None"),
     ("a red re-run in a checks' tree that cannot be made exact, as the door left it",
-     '        if why is None:\n            print("tree checks: a red test re-run', '        if True:\n            print("tree checks: a red test re-run'),
+     '        if why is None:\n            if lands:\n                run(top, "update-ref"', '        if True:\n            if lands:\n                run(top, "update-ref"'),
 ]
 
 
@@ -694,7 +779,8 @@ def main():
              t_a_check_tree_keeps_no_tree_of_its_own, t_a_red_re_run_of_the_commit_takes_the_checks_own_tree,
              t_a_killed_publish_leaves_no_random_tree, t_darwin_ends_only_its_own_check_groups,
              t_one_kept_tree_serves_every_clone_of_the_machine, t_a_clone_keeps_no_kept_tree_of_its_own,
-             t_a_repo_outside_rm_root_keeps_its_tree_in_its_own_git_dir]
+             t_a_repo_outside_rm_root_keeps_its_tree_in_its_own_git_dir,
+             t_the_machine_kept_root_serves_only_its_clones, t_a_fresh_tree_goes_to_the_machine_kept_root]
     for t in tests:
         try:
             t()

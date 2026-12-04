@@ -243,6 +243,22 @@ def t_refresh_keeps_records_fresh():
 def t_refresh_red_raises_the_door_alarm():
     import selftest_publish_small_lane as SL
     SL.t_refresh_red_raises_the_alarm_with_its_range()
+    SL.t_refresh_red_opens_the_publish_incident()
+
+
+def t_refresh_finishes_a_pass_on_one_tip():
+    import selftest_publish_small_lane as SL
+    SL.t_refresh_finishes_a_pass_on_one_tip()
+
+
+def t_refresh_reads_its_oldest_uncovered_landing():
+    import selftest_publish_small_lane as SL
+    SL.t_refresh_reads_its_oldest_uncovered_landing()
+
+
+def t_a_bounded_refresh_runs_past_the_load_line():
+    import selftest_publish_small_lane as SL
+    SL.t_a_bounded_refresh_runs_past_the_load_line()
 
 
 def t_publish_charges_its_own_delta():
@@ -367,6 +383,7 @@ def t_footer_lands_pipeline_code_once():
 
 
 def mutants():
+    import door_reads_refresh as RR
     relation, tree_selection, records = DR.relation, P.tree_selection, DR.records
 
     def select_without_restore(*args, **kwargs):
@@ -389,6 +406,9 @@ def mutants():
         (t_a_fixture_red_stays_off_the_alarm_ledger, patch.object(P, "holds_the_door", return_value=True)),
         (t_publish_charges_its_own_delta, patch.object(DR, "records", side_effect=lambda store, test:
             [] if test == "stale.py" else records(store, test))),
+        (t_refresh_finishes_a_pass_on_one_tip, patch.object(RR, "_pass_tip", side_effect=lambda t, s, newest, l: newest)),
+        (t_refresh_reads_its_oldest_uncovered_landing, patch.object(RR, "_coverage", side_effect=lambda *a: None)),
+        (t_a_bounded_refresh_runs_past_the_load_line, patch.object(RR, "bounded", return_value=False)),
     ):
         with plant:
             try:
@@ -409,6 +429,8 @@ def main():
         t_refresh_red_raises_the_door_alarm, t_refresh_retries_a_lost_fetch_race, t_footer_lands_pipeline_code_once,
         t_publish_charges_its_own_delta, t_legacy_pipeline_selection_can_be_restored,
         t_refresh_resumes_each_tip_once, t_publish_refuses_a_known_red_on_its_cause,
+        t_refresh_finishes_a_pass_on_one_tip, t_refresh_reads_its_oldest_uncovered_landing,
+        t_a_bounded_refresh_runs_past_the_load_line,
     ):
         test()
         print("PASS", test.__name__, flush=True)

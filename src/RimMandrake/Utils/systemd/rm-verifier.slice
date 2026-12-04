@@ -1,0 +1,21 @@
+# The tip verifier's bounded share of the machine (rm-door-reads-refresh.service, door_reads_refresh.py with
+# RM_REFRESH_BOUNDED=1). Item RIMMANDRAKE_OPEN_GATE_CAPACITY_AND_TIP_VERIFIER_TONIGHT, plan
+# design/specs/2026-12-03-publish-gate-cost/03-merged.md A4 and B1v: the operating system bounds the verifier in place of
+# the load-average stop, which ended most runs on both machines while processors stood idle (Archmagi and SteveDesktop,
+# 2026-12-03: SteveDesktop's hand run stopped after six tests at load 23.6 on 18 cores).
+# Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-verifier.slice --apply
+[Unit]
+Description=RimMandrake tip verifier (bounded: CPUQuota and MemoryMax)
+
+[Slice]
+# budget: danger=the verifier takes the processors that the publishes' door checks need (the checks of one wide publish and
+# budget: a batch of six refresh tests drove SteveDesktop's load to 23.6 on 18 cores, 2026-12-03 5:25 PM PST);
+# budget: evidence=a batch is 6 tests (BATCH), mostly one process each: 4 cores is 22% of SteveDesktop's 18 and 29% of
+# budget: Archmagi's 14, and the door keeps half the cores (checks_n) for its own checks
+CPUQuota=400%
+# budget: danger=a test that leaks memory takes the games' and runs' memory (2026-11-29: ENOMEM on Archmagi under load);
+# budget: evidence=the largest of 33 selftest processes held 275 MiB (Archmagi 2026-12-02 5:48 PM PST); six tests with
+# budget: their children at 8 GiB is about 4x that per test; a test past it is killed and reads UNMEASURED, not red
+MemoryAccounting=yes
+MemoryMax=8G
+MemorySwapMax=1G

@@ -124,6 +124,15 @@ refused a fifth run at its disk floor.
   the output says so; while an older publish holds its lock, it stays and the checks still run.
 - **a-repo-outside-rm-root-keeps-its-tree-in-its-own-git-dir.** A repo outside `RM_ROOT` keeps one tree in its own
   `.git` and reuses it; a clone under `RM_ROOT` uses the machine's.
+- **the-machine-kept-root-serves-only-its-clones.** Item `RIMMANDRAKE_OPEN_GATE_CAPACITY_AND_TIP_VERIFIER_TONIGHT`.
+  `RM_TREECHECK_KEPT_ROOT` (a machine setting: SteveDesktop's 1 TB disk) holds the kept trees of the clones under the
+  machine's `RM_ROOT`. A repo outside `RM_ROOT`, or any repo while `PUBLISH_RM_ROOT` names a fixture root, never reaches
+  it. `PUBLISH_KEPT_ROOT` stays the override of one process (tests). Evidence: with `PUBLISH_KEPT_ROOT` as the machine
+  setting, a door check's fixture made trees named `rm-treecheck-text` and `rm-treecheck-refresh` in the machine's kept
+  root (SteveDesktop, 2026-12-03 6:50 PM PST).
+- **a-fresh-tree-goes-to-the-machine-kept-root.** With `RM_TREECHECK_KEPT_ROOT` serving the clone, a fresh tree (every
+  kept tree held: a red re-run's base, a second user) is made in `<that root>/fresh`, not in the clone's git dir on the
+  small volume, and is removed after. A leftover there older than `CHECKTREE_STALE_S` is removed as in the git dir.
 
 ## LIMITS
 

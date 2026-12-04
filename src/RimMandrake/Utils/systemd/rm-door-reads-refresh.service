@@ -1,19 +1,30 @@
 # The publish door's read records kept fresh on origin/main (door_reads_refresh.py; page
 # design/specs/2026-12-01-publish-door-delta/boundary.md, refresh_keeps_records_fresh; item
 # RIMMANDRAKE_CUT_PUBLISH_WAIT_SMALL_PUBLISHES_SKIP_SLOT_RECORDS_FRESH). Each run runs the pipeline tests whose records
-# cannot decide at origin/main, while the machine's load is under its line, so the next wide publish runs fewer tests.
-# Exit 4 (stopped at the load line) is an ordinary end. Exit 1: a red raised the publish incident.
+# cannot decide at origin/main, so the next wide publish runs fewer tests. It is the tip verifier of the plan
+# design/specs/2026-12-03-publish-gate-cost/03-merged.md (B1v): it finishes a pass on one tip of main before it takes the
+# next, and its reading names the age of the oldest landing that no finished pass covered.
+# Item RIMMANDRAKE_OPEN_GATE_CAPACITY_AND_TIP_VERIFIER_TONIGHT: it runs in rm-verifier.slice (CPUQuota, MemoryMax) in
+# place of the load-line stop (RM_REFRESH_BOUNDED=1), and its tests take no check slot of the publishes
+# (RM_PUBLISH_CHECK_SLOT_HELD): the slice bounds them. Exit 1: a red raised the publish incident.
+# Both machines run this text. /home/mandrake/rm/dispatch is the clone it runs from and fast-forwards (on SteveDesktop a
+# slim clone made for it, 2026-12-03). SteveDesktop's own settings (its kept trees on the 1 TB disk,
+# RM_TREECHECK_KEPT_ROOT) come from testcentre_env.sh in its runner clone; Archmagi has no such file.
 # Reading: /home/mandrake/rm/door-reads-refresh/reading.json
-# Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-door-reads-refresh --apply --enable
+# Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-verifier.slice rm-door-reads-refresh --apply --enable
 [Unit]
 Description=RimMandrake door read-record refresh on origin/main (door_reads_refresh.py run)
 
 [Service]
 Type=oneshot
+Slice=rm-verifier.slice
 WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/door_reads_refresh.py run
+Environment=RM_REFRESH_BOUNDED=1
+Environment=RM_PUBLISH_CHECK_SLOT_HELD=rm-verifier.slice
+ExecStartPre=-/usr/bin/git -C /home/mandrake/rm/dispatch pull -q --ff-only origin main
+ExecStart=/bin/bash -c 'f=%h/rm/runner/infrastructure/stevedesktop/testcentre_env.sh; [ -f "$$f" ] && . "$$f"; exec /usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/door_reads_refresh.py run'
 SuccessExitStatus=4
 Nice=15
 IOSchedulingClass=idle

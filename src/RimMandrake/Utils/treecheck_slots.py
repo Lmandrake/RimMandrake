@@ -20,8 +20,14 @@ turns the load reading off for one machine.
 
 Page: design/specs/2026-11-24-treecheck-slots/boundary.md (LIMITS names the danger and the measurement of SLOTS and of
 checks_n).
-Layout of `root`: slot.<i> (flocked by its holder; holds "pid argv"), queue/<time_ns>-<pid> (a waiter's ticket,
-flocked by the waiter; one with no lock is a dead waiter's and is removed).
+Layout of `root`: slot.<i> (flocked by its holder; holds "pid argv"), queue/<time_ns>-<pid>-<thread> (a waiter's ticket,
+flocked by the waiter, holding "n=<its slot count>"; one with no lock is a dead waiter's and is removed).
+
+A waiter takes slot.<i> only while no live waiter ahead of it can take slot.<i>: a waiter tries slot.0 .. slot.<n-1>, its
+own count. So when a machine's count rises (RM_TREECHECK_SLOTS 1 to 2), the publishes that began under the old count keep
+slot.0 in their order, and a publish that began under the new count takes slot.1 past them (reach_of; page promise
+a-wider-waiter-takes-a-slot-no-earlier-waiter-can-take). An empty ticket (a waiter of the code before) reads its count from
+its process's environment; a count that cannot be read keeps every slot behind that waiter.
 """
 import contextlib
 import fcntl
@@ -230,15 +236,48 @@ def _try_lock(path, keep, create=True):
     return FREE
 
 
+def reach_of(path, n_env=SLOTS_ENV, default=SLOTS):
+    """-> how many slots the waiter of the ticket at `path` tries (it tries slot.0 .. slot.<k-1>), or None when that
+    cannot be read (then no slot may be taken past it). A ticket holds "n=<k>". An empty ticket is a waiter of the code
+    before: its process's environment names its count (n_env), and an environment without it means the default; n_env
+    None (a gate whose count the environment does not set alone) reads None."""
+    try:
+        with open(path) as f:
+            text = f.read().strip()
+    except OSError:
+        return None
+    if text.startswith("n="):
+        v = text[2:].split()[0] if text[2:].split() else ""
+        return int(v) if v.isdigit() and int(v) >= 1 else None
+    if text or n_env is None:
+        return None
+    parts = os.path.basename(path).split("-")
+    if len(parts) < 2 or not parts[1].isdigit():
+        return None
+    try:
+        with open("/proc/%s/environ" % parts[1], "rb") as f:
+            env = dict(kv.split(b"=", 1) for kv in f.read().split(b"\0") if b"=" in kv)
+    except OSError:
+        return None
+    v = env.get(n_env.encode(), b"").decode(errors="replace").strip()
+    if not v:
+        return default
+    try:
+        return max(1, int(v))
+    except ValueError:
+        return default          # slots_n() of that process read the same text and took the default
+
+
 class Gate:
     def __init__(self, root, n=None, say_s=SAY_S, poll_s=POLL_S, out=None, held_env=HELD_ENV, noun="tree-check slot",
-                 throttle=None, load=None):
+                 throttle=None, load=None, n_env=SLOTS_ENV):
         """held_env: the variable a holder sets in its process (so its children pass at once), or None for a gate one
         thread of many holds (check_slot: the holder passes its children the variable itself). throttle: a Throttle
         shared by the gates of one publish, so they say one line between them. load: None, or a callable -> (over,
         why) (load_cap): over is False (no load bound), None (could not look: said once), True (1) or an int k: the
-        gate takes no free slot while k slots are held."""
-        self.root, self.n = root, n if n is not None else slots_n()
+        gate takes no free slot while k slots are held. n_env: the variable that sets the count of a waiter of the code
+        before, whose ticket is empty (reach_of), or None (then such a waiter keeps every slot behind it)."""
+        self.root, self.n, self.n_env = root, n if n is not None else slots_n(), n_env
         self.say_s, self.poll_s, self.out = say_s, poll_s, out or sys.stderr
         self.held_env, self.noun, self.throttle, self.load = held_env, noun, throttle, load
         self.fd, self.ours, self.blind_said = None, False, False
@@ -324,6 +363,7 @@ class Gate:
             tmp = os.path.join(qdir, ".new-%d-%d-%d" % (os.getpid(), threading.get_ident(), time.time_ns()))
             tfd = os.open(tmp, os.O_CREAT | os.O_RDWR, 0o644)
             fcntl.flock(tfd, fcntl.LOCK_EX)              # locked before it is visible, so no live ticket reads as dead
+            os.write(tfd, ("n=%d\n" % self.n).encode())  # before it is visible: the waiters behind read its reach
             with self._admission_lock():
                 mine = "%020d-%d-%d" % (time.time_ns(), os.getpid(), threading.get_ident())
                 os.rename(tmp, os.path.join(qdir, mine))
@@ -341,9 +381,13 @@ class Gate:
                 with self._admission_lock():
                     live = self._live_tickets(qdir, mine)
                     ahead = live.index(mine) if mine in live else 0
+                    # a slot that a live waiter ahead can take is that waiter's turn: only the slots past the reach of
+                    # every waiter ahead are open to this one (all of them when it is first)
+                    reach = [reach_of(os.path.join(qdir, t), self.n_env) for t in live[:ahead]]
+                    first_open = 0 if not reach else (self.n if None in reach else max(reach))
                     # over the machine's load line, a free slot is taken only while fewer than cap slots are held
-                    if ahead == 0 and (cap is None or len(self._holders()) < cap):
-                        for p in self._slot_paths():
+                    if first_open < self.n and (cap is None or len(self._holders()) < cap):
+                        for p in self._slot_paths()[first_open:]:
                             fd = _try_lock(p, keep=True)
                             if fd != HELD:
                                 self.fd = fd
@@ -407,7 +451,7 @@ def check_slot(root, what, throttle=None, load=None):
         yield
         return
     g = Gate(root, n=checks_n(), held_env=None, noun="check slot", throttle=throttle,
-             load=load if load is not None else load_cap)
+             load=load if load is not None else load_cap, n_env=None)
     try:
         g.take("checks of this publish (next: %s)" % what)
         yield

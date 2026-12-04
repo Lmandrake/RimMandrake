@@ -921,7 +921,9 @@ def stop_candidates(rec, name, run_clone_last=False):
 # folder, an unrelated install on SteveDesktop with no Data or workshop folder, so every tier read "missing" and a Stage 6
 # brief built there owed 21 Gimme Some Slack checks a rerun (RIMMANDRAKE_RESOLVE_MOD_LISTS_ON_STEVEDESKTOP_TWENTY_ONE_CHECKS_RERUN,
 # measured 2026-12-01). WSLENV carries the /p forms of those paths into a python.exe child.
+# RM_TREECHECK_KEPT_ROOT: the folder of the machine's check trees (SteveDesktop: its 1 TB disk, 2026-12-03).
 MACHINE_ENV = ("RM_POOL_FLOOR_GB", "RM_TREECHECK_SLOTS", "PUBLISH_TEXT_IN_SLOT", "RM_PUBLISH_CHECK_SLOTS",
+               "RM_TREECHECK_KEPT_ROOT",
                "RM_STEAMAPPS", "RM_GAME_USERDATA", "RM_GAME_LOGDIR", "RM_DATA_ROOT", "RM_INSTANCES_ROOT", "WSLENV")
 
 
