@@ -19,14 +19,16 @@ Exit 0 done; 1 CMD failed; 2 could not look; 3 refused (the repair named).
 """
 import argparse
 import contextlib
+import errno
 import json
 import os
 import re
-import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 import time
+import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -172,8 +174,13 @@ def convert(root):
         _rename(link, a_dir)
         return
     for f in os.listdir(link):
-        _rename(os.path.join(link, f), os.path.join(a_dir, f + ".moved") if os.path.isdir(os.path.join(a_dir, f))
-                else os.path.join(a_dir, f))
+        src, dst = os.path.join(link, f), os.path.join(a_dir, f)
+        if os.path.isdir(dst):
+            _rename(src, dst + ".moved")
+        elif os.path.isfile(dst):
+            os.replace(src, dst)
+        else:
+            _rename(src, dst)
     os.rmdir(link)
 
 
@@ -216,45 +223,91 @@ def restore():
 
 # --- the lock --------------------------------------------------------------------------------------------------------------
 
-@contextlib.contextmanager
-def _lock(purpose, sleep=time.sleep, clock=time.time):
-    """One start window per machine. Waits for another window to end; breaks a lock older than LOCK_STALE_S (a killed
-    start) -> yields the note of a break ('' when none)."""
-    path = os.path.join(shared_root(), LOCK)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    t0, note = clock(), ""
-    while True:
-        try:
-            os.mkdir(path)
-            break
-        except FileExistsError:
-            try:
-                age = time.time() - os.path.getmtime(path)
-            except OSError:
-                continue            # released between the two looks
-            dead = _dead_owner(path)
-            if age > LOCK_STALE_S or dead:
-                note = "broke a start-window lock %d s old%s (%s)" % (age, ", its start process gone" if dead else "",
-                                                                      _owner(path))
-                shutil.rmtree(path, ignore_errors=True)
-                continue
-            if clock() - t0 > LOCK_STALE_S:
-                raise Refused("another start holds the Player.log route of this machine (%s); not starting" % _owner(path))
-            sleep(1)
+def _lock_owner(path):
+    """Return this generation's owner file, including the fixed name used by older starters."""
     try:
-        with open(os.path.join(path, "owner.json"), "w", encoding="utf-8") as f:
+        entries = os.listdir(path)
+    except FileNotFoundError:
+        return None
+    for name in entries:
+        if name == "owner.json" or (name.startswith("owner-") and name.endswith(".json")):
+            return os.path.join(path, name)
+    return None
+
+
+def _remove_lock(path, owner):
+    """Only the caller that unlinks this owner can remove its directory."""
+    if owner is not None:
+        try:
+            os.unlink(owner)
+        except FileNotFoundError:
+            return False
+    try:
+        os.rmdir(path)
+    except FileNotFoundError:
+        pass
+    except OSError as e:
+        if e.errno not in (errno.ENOTEMPTY, errno.EEXIST):
+            raise
+        # A new owner can already have replaced the empty directory.
+        return False
+    return True
+
+
+def _try_lock(path, purpose, owner_name):
+    # Publish the owner and the lock directory as one operation. Even where rename
+    # can replace an empty directory, it cannot replace a directory with an owner.
+    with tempfile.TemporaryDirectory(prefix=LOCK + ".", dir=os.path.dirname(path)) as pending:
+        with open(os.path.join(pending, owner_name), "w", encoding="utf-8") as f:
             json.dump({"pid": os.getpid(), "host": socket.gethostname(), "kind": os.name, "for": purpose,
                        "since": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, f)
+        try:
+            os.rename(pending, path)
+        except OSError as e:
+            if e.errno not in (errno.ENOTEMPTY, errno.EEXIST):
+                raise
+            return False
+    return True
+
+
+@contextlib.contextmanager
+def _lock(purpose, sleep=time.sleep, clock=time.time):
+    """One start window per machine. Waits for another window to end and reports a stale-lock break."""
+    path = os.path.join(shared_root(), LOCK)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    owner_name = "owner-%s.json" % uuid.uuid4().hex
+    t0, note = clock(), ""
+    while True:
+        if not os.path.lexists(path) and _try_lock(path, purpose, owner_name):
+            break
+        owner = _lock_owner(path)
+        try:
+            age = time.time() - os.path.getmtime(path)
+        except FileNotFoundError:
+            continue
+        dead = _dead_owner(owner)
+        if age > LOCK_STALE_S or dead:
+            description = _read_owner(owner)
+            if _remove_lock(path, owner):
+                note = "broke a start-window lock %d s old%s (%s)" % (age, ", its start process gone" if dead else "",
+                                                                      description)
+            continue
+        if clock() - t0 > LOCK_STALE_S:
+            raise Refused("another start holds the Player.log route of this machine (%s); not starting" % _owner(path))
+        sleep(1)
+    try:
         yield note
     finally:
-        shutil.rmtree(path, ignore_errors=True)
+        _remove_lock(path, os.path.join(path, owner_name))
 
 
-def _dead_owner(path):
+def _dead_owner(owner):
     """True when the lock's owner is a process of this interpreter's kind on this host that is gone (a killed start):
     then nothing waits LOCK_STALE_S for it. Another host or kind (WSL python against Windows python) is never judged."""
+    if owner is None:
+        return False
     try:
-        with open(os.path.join(path, "owner.json"), encoding="utf-8") as f:
+        with open(owner, encoding="utf-8") as f:
             o = json.load(f)
         if o.get("host") != socket.gethostname() or o.get("kind") != os.name or os.name == "nt":
             return False
@@ -267,8 +320,14 @@ def _dead_owner(path):
 
 
 def _owner(path):
+    return _read_owner(_lock_owner(path))
+
+
+def _read_owner(owner):
+    if owner is None:
+        return "owner unreadable"
     try:
-        with open(os.path.join(path, "owner.json"), encoding="utf-8") as f:
+        with open(owner, encoding="utf-8") as f:
             return json.dumps(json.load(f))
     except (OSError, ValueError):
         return "owner unreadable"
@@ -276,10 +335,19 @@ def _owner(path):
 
 # --- the window ------------------------------------------------------------------------------------------------------------
 
+def _log_signature(path):
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    return st.st_dev, st.st_ino, st.st_mtime_ns, st.st_size
+
+
 class Window:
     def __init__(self, name, routed, note, log=None):
         self.name, self.routed, self.note, self.log = name, routed, note, log
         self.t0 = time.time()
+        self.before = _log_signature(log) if routed else None
         self.ended = ""
 
     def wait_open(self, pid_fn, sleep=time.sleep, clock=time.time, seen_s=SEEN_S, bound=OPEN_BOUND_S):
@@ -290,12 +358,10 @@ class Window:
             return self.ended
         start, seen = clock(), False
         while True:
-            try:
-                if os.path.getmtime(self.log) >= self.t0 - SKEW_S:
-                    self.ended = "its log opened after %d s" % (clock() - start)
-                    return self.ended
-            except OSError:
-                pass
+            current = _log_signature(self.log)
+            if current is not None and current != self.before and current[2] >= (self.t0 - SKEW_S) * 1e9:
+                self.ended = "its log opened after %d s" % (clock() - start)
+                return self.ended
             try:
                 up = pid_fn()
             except Exception as e:  # noqa: BLE001 - a process list that cannot be read is no evidence of death

@@ -10,6 +10,9 @@ import os
 import subprocess
 import sys
 import tempfile
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -121,6 +124,29 @@ def t_route_converts_a_real_logs_folder_once():
           "route-converts-a-real-logs-folder-once: beside Logs.a, a real Logs's files move into it (%s)" % R.status())
 
 
+def t_convert_with_windows_rename_collision():
+    reset({"Player.log": "newer a\n"})
+    os.makedirs(A_DIR)
+    with open(os.path.join(A_DIR, "Player.log"), "w") as f:
+        f.write("older a\n")
+
+    def windows_rename(src, dst):
+        if os.path.exists(dst):
+            raise FileExistsError(dst)
+        os.rename(src, dst)
+
+    with patch.object(R, "_rename", windows_rename):
+        try:
+            with R.window("b", "selftest"):
+                pass
+        except R.Refused as e:
+            check(False, "route-converts-a-real-logs-folder-once: Windows refused a stopped game's conversion (%s)" % e)
+            return
+    with open(os.path.join(A_DIR, "Player.log")) as f:
+        check(R.is_link(LINK) and f.read() == "newer a\n",
+              "route-converts-a-real-logs-folder-once: Windows conversion replaces the older destination log")
+
+
 def t_named_start_refuses_while_the_shared_folder_is_held():
     reset({"Player.log": "a lives\n"})
     real = R._rename
@@ -177,7 +203,7 @@ def t_one_window_at_a_time():
             import shutil
             shutil.rmtree(lock)              # the other window ends
     with R.window("b", "selftest", sleep=sleep, clock=lambda: clock[0]):
-        mine = json.load(open(os.path.join(lock, "owner.json")))
+        mine = json.loads(R._owner(lock))
     check(len(waits) == 3 and mine.get("pid") == os.getpid(),
           "one-window-at-a-time: b's start waited for the other window, then held the lock (%d waits)" % len(waits))
     os.makedirs(lock)
@@ -208,6 +234,74 @@ def t_one_window_at_a_time():
               "and is refused, naming the holder (%s)" % str(e)[:120])
     import shutil
     shutil.rmtree(lock, ignore_errors=True)
+
+
+def t_two_stale_lock_reclaimers():
+    reset()
+    lock = os.path.join(SHARED, R.LOCK)
+    os.mkdir(lock)
+    with open(os.path.join(lock, "owner.json"), "w") as f:
+        json.dump({"host": "stale host"}, f)
+    old = os.path.getmtime(lock) - R.LOCK_STALE_S - 10
+    os.utime(lock, (old, old))
+
+    observed, resume, decided, released = (threading.Event() for _ in range(4))
+    overlapped = []
+    dead_owner = R._dead_owner
+    main = threading.current_thread()
+
+    def pause_first_reader(*args):
+        dead = dead_owner(*args)
+        if threading.current_thread() is not main and not observed.is_set():
+            observed.set()
+            if not resume.wait(5):
+                raise TimeoutError("second starter did not acquire the lock")
+        return dead
+
+    def wait_for_release(_):
+        decided.set()
+        if not released.wait(5):
+            raise TimeoutError("second starter did not release the lock")
+
+    def contend():
+        with R._lock("first reclaimer", sleep=wait_for_release):
+            overlapped.append(not released.is_set())
+            decided.set()
+
+    with patch.object(R, "_dead_owner", pause_first_reader), ThreadPoolExecutor(1) as pool:
+        first = pool.submit(contend)
+        try:
+            if not observed.wait(5):
+                raise TimeoutError("first starter did not observe the stale lock")
+            with R._lock("second reclaimer"):
+                resume.set()
+                if not decided.wait(5):
+                    raise TimeoutError("first starter did not recheck the lock")
+        finally:
+            resume.set()
+            released.set()
+        first.result()
+    check(overlapped == [False], "one-window-at-a-time: a delayed stale-lock reclaimer waits for the replacement owner")
+
+
+def t_recent_old_log_does_not_end_window():
+    reset()
+    os.makedirs(B_DIR)
+    with open(R.own_log("b"), "w") as f:
+        f.write("old b\n")
+    game = FakeGame("b")
+    with R.window("b", "selftest") as w:
+        saw_route = []
+
+        def delayed_start(_):
+            saw_route.append(R.target(LINK))
+            game.start()
+
+        ended = w.wait_open(lambda: 7, sleep=delayed_start)
+        check(saw_route == [os.path.realpath(B_DIR)] and ended.startswith("its log opened"),
+              "window-ends-when-the-log-opens-or-the-game-is-gone: recent old log cannot end b's window before its open")
+    if game.f is not None:
+        game.stop()
 
 
 def t_window_ends_when_the_log_opens_or_the_game_is_gone():
@@ -323,9 +417,10 @@ def t_readers_read_each_games_own_log():
 
 def main():
     for t in (t_route_points_the_link_at_the_starting_game, t_route_converts_a_real_logs_folder_once,
-              t_named_start_refuses_while_the_shared_folder_is_held, t_no_route_where_no_named_game_runs_1_7,
-              t_one_window_at_a_time, t_window_ends_when_the_log_opens_or_the_game_is_gone, t_two_games_two_logs,
-              t_readers_read_each_games_own_log):
+              t_convert_with_windows_rename_collision, t_named_start_refuses_while_the_shared_folder_is_held,
+              t_no_route_where_no_named_game_runs_1_7, t_one_window_at_a_time, t_two_stale_lock_reclaimers,
+              t_window_ends_when_the_log_opens_or_the_game_is_gone, t_recent_old_log_does_not_end_window,
+              t_two_games_two_logs, t_readers_read_each_games_own_log):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a test that raises is a failed test, named
