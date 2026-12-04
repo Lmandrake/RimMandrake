@@ -25,6 +25,7 @@ An entry there with no reason leaves nothing out. "scene_check": "off: <why>" in
 rerunning a check (a table whose names nobody has judged yet); this command still prints them.
 """
 import argparse
+import ast
 import json
 import os
 import re
@@ -113,10 +114,9 @@ class Evidence:
                 if "[" in y:
                     swept[(p, y.split("[")[0])] = swept.get((p, y.split("[")[0]), 0) + 1
             names, fields = {}, {}
-            for p, y in sorted(self.reach[t] or ()):
+            for (p, y), (dump, _, strs) in sorted((self.reach[t] or {}).items()):
                 if count[(p, y)] > self.limit or ("[" in y and swept[(p, y.split("[")[0])] >= ROSTER):
                     continue
-                dump, _, strs = rel._syms(self.sha, p)[y]
                 if not dump.startswith(("FunctionDef", "AsyncFunctionDef", "ClassDef")) and len(strs) >= ROSTER:
                     continue
                 reads_def = any(DEF_SPEC.match(s) for s in strs)
@@ -132,7 +132,7 @@ class Evidence:
         self._idx = {}
 
     def _scene(self, tid):
-        """{(file, symbol)} that the check's id and entry reach; None when no Python of the mod anchors them."""
+        """Symbols that the check's id and entry reach, keyed by (file, symbol), or None."""
         rel, sha, spec = self.rel, self.sha, self.rel.tests[tid] or {}
         paths, _ = rel._paths(tid, spec)
         pys = [p for p in paths if p.endswith(".py")]
@@ -151,14 +151,34 @@ class Evidence:
         got = read(files)
         # a module named after the check (Ignition's scenes/<id>.py, run by a shared runner that calls it by path) is the
         # scene whole: no symbol in it is named after the check (Ignition 2026-12-04: 0 of 493 dropped C# paths named)
-        got |= {(p, y) for p in pys if os.path.splitext(os.path.basename(p))[0] in seeds for y in symbols(p) if y != "<module>"}
-        if not got and not entry:       # no entry: the file is the scene
+        whole = {}
+        for p in pys:
+            if os.path.splitext(os.path.basename(p))[0] in seeds:
+                tab = symbols(p)
+                got.update((p, y) for y in tab if y != "<module>")
+                whole.update(self._module_statements(p, tab))
+        if not got and not whole and not entry:       # no entry: the file is the scene
             got = {(p, y) for p in pys for y in symbols(p) if y != "<module>"}
-        if not got:                                 # a chain in a file loaded by its path (firehawk_rewards_live.py)
+        if not got and not whole:                   # a chain in a file loaded by its path (firehawk_rewards_live.py)
             more = [f for fs in rel._mod_py(sha).values() for f in fs if not os.path.basename(f).startswith("selftest_")]
             more = {f for f in more if any(y in seeds or v[2] & seeds for y, v in symbols(f).items())}
             got = read(sorted(more | rel.py_closure(more, sha)))
-        return got or None
+        return ({(p, y): symbols(p)[y] for p, y in got} | whole) or None
+
+    def _module_statements(self, path, tab):
+        """Read the statements that the relation groups under <module>, one at a time for roster filtering."""
+        module_dump = tab.get("<module>", ("",))[0]
+        if not module_dump:
+            return {}
+        dumps = set(module_dump.splitlines())
+        tree = ast.parse(self.rel.git.show(self.sha, path))
+        out = {}
+        for st in tree.body:
+            dump = ast.dump(st)
+            if dump in dumps:
+                symbol = "<module>:%d:%d" % (st.lineno, st.col_offset)
+                out[(path, symbol)] = (dump, set(), RR._strings(st))
+        return out
 
     def _index(self, sha, files=None):
         """What the mod's C# and XML hold at a commit: {types, methods, uses, switches} and {def: types its XML names}.

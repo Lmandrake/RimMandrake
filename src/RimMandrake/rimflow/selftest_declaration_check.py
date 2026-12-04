@@ -107,6 +107,13 @@ def t_left_out_csharp_is_named():
     ok(name + ": that scene module's entry that holds the C# is not named", res == {}, res)
 
 
+def t_named_module_reads_top_level_statements():
+    res, _ = planted("pass", [CS + "Other.cs"], module=True, module_setup="K.seen('RM_Ember')\n")
+    ok("left-out-csharp-is-named: a name used only at scene module scope is read",
+       bool(res) and any(f == CS + "Fire.cs" and why.startswith("def RM_Ember,")
+                         for (f, _), why in res.items()), res)
+
+
 def t_true_declaration_is_not_named():
     name = "true-declaration-is-not-named"
     for sha in (TODAY, FIX):
@@ -221,7 +228,7 @@ class Soot { public static string ProbeTwice() { return "b"; } }
 """
 
 
-def planted(scene, entry, others=0, head="", left_out=None, edit=None, off="", tid="sc_t", module=False, **kw):
+def planted(scene, entry, others=0, head="", left_out=None, edit=None, off="", tid="sc_t", module=False, module_setup="", **kw):
     """One check `tid` of a throwaway mod, its scene `scene` and its C# list `entry`; `others` more checks run the same
     call. module: the scene is its own module scenes/<tid>.py, run by a shared runner (scenes/common.py) that names no
     check, and the check's entry is its id (Ignition). -> (what it leaves out, its state after `edit`)."""
@@ -238,11 +245,11 @@ def planted(scene, entry, others=0, head="", left_out=None, edit=None, off="", t
         if module:
             for t in ids:
                 mod = "src/RimMandrake/Planted/scenes/%s.py" % t
-                tr.write(mod, "import common as K\n\nSCENE = %r\n\n\ndef stage(t):\n    %s\n\n\ndef run():\n"
-                              "    return K.run(SCENE, stage)\n" % (t, scene))
+                tr.write(mod, "import common as K\n\n%sSCENE = %r\n\n\ndef stage(t):\n    %s\n\n\ndef run():\n"
+                              "    return K.run(SCENE, stage)\n" % (module_setup, t, scene))
                 tests[t].update(entry=t, file="src/RimMandrake/Planted/validation.py",
                                 reads=[mod, "src/RimMandrake/Planted/scenes/common.py"])
-            tr.write("src/RimMandrake/Planted/scenes/common.py", "def run(scene, stage):\n    return stage(scene)\n")
+            tr.write("src/RimMandrake/Planted/scenes/common.py", "def run(scene, stage):\n    return stage(scene)\n\ndef seen(name):\n    return name\n")
         for f, txt in (("Fire.cs", FIRE_CS), ("Other.cs", "class Other { int o = 1; }\n"), ("Far.cs", "class Far { int far = 1; }\n"),
                        ("Settings.cs", "class Settings { public static bool emberOn = true; void Draw() { Settings.emberOn = true; } }\n")):
             tr.write(CS + f, txt)
@@ -280,6 +287,7 @@ def main():
     if "--mutate" in sys.argv:
         _mutate(sys.argv[sys.argv.index("--mutate") + 1])
     t_left_out_csharp_is_named()
+    t_named_module_reads_top_level_statements()
     t_true_declaration_is_not_named()
     t_staging_names_nothing()
     t_left_out_with_a_reason_is_not_named()
