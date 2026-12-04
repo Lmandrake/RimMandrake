@@ -13489,3 +13489,5 @@
 {"seat":"RUNNER","event":"note","id":"OPS_TIMER_REPAIR_PRXC_XKGA","text":"ops_watch: cleared at 2026-12-04T19:20:49Z (timers.failed_units now 0)","ts":"2026-12-04T19:21:18Z","tsn":1796412078711798984}
 {"seat":"RUNNER","event":"note","id":"OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ","text":"ops_watch: cleared at 2026-12-04T19:31:36Z (disk.scratch_dirty_end now 0)","ts":"2026-12-04T19:31:45Z","tsn":1796412705298587169}
 {"seat":"RUNNER","event":"live","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","result":"kept","detail":"sweep: running again","ts":"2026-12-04T19:33:18Z","tsn":1796412798356279834}
+{"seat":"RUNNER","event":"live","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","result":"broken","detail":"Ops alarm CLONE_POOL_BREACH: disk.pool_breach = 1 pool breaches: over count, under the disk floor, stranded unpushed clones (MEASURED), line > 0","ts":"2026-12-04T19:53:40Z","tsn":1796414020273532833}
+{"seat":"RUNNER","event":"raise","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-04T19:53:51Z","tsn":1796414031816110834}
