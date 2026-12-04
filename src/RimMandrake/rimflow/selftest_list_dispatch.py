@@ -606,6 +606,21 @@ def t_the_reading_says_each_machines_room():
     """reading.json carries `machines`: Archmagi's own live lane runs, slots and load, and each host's facts with its
     max_live and leave line, so the page draws each machine's room as the tick measured it; a host that could not be
     read keeps its None (could not look), never 0."""
+    # host_facts counts every live run the host itself reports, not only the lane's own records (polish line of
+    # 2026-12-04: a plant that kept the lane's count stayed green)
+    import run_host
+    import probe_result as PR
+    ld = LD()
+    hc = {"hosts": {"SteveDesktop": {"max_live": 6}}}
+    for there, want, what in ((5, 5, "the host reports 5 runs against the lane's 1: it reads 5"),
+                              (0, 1, "the host reports 0 runs against the lane's 1: it keeps the lane's 1"),
+                              (None, None, "the host's count cannot be read: no count, never the lane's 1")):
+        with patch.object(run_host, "live_units", return_value=there), \
+                patch.object(ld, "pool_room", return_value=PR.value({"more": 3, "why": "x"})), \
+                patch.object(run_host, "read_facts", return_value={}), \
+                patch.object(run_host, "host_gate", return_value=(True, "ok")):
+            got = ld.host_facts(hc, {"SteveDesktop": 1})["SteveDesktop"]["live"]
+        chk(lambda got=got, want=want: got == want, "host_facts: %s (%r)" % (what, got))
     hcfg = dict(CFG, hosts={"SteveDesktop": {"max_live": 6, "min_left_pct": 5}}, load_line=28)
     facts = {"items": {"A": it(), "B": it()}, "runs": {"A": {"live": ["u1"], "ended": []}}, "load": 6.6, "cores": 14,
              "hosts": {"SteveDesktop": {"live": None, "left": None, "left_why": "no ssh", "pool_more": None}}}
