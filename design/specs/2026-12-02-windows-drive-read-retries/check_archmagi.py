@@ -53,8 +53,11 @@ def effective_msize(mount, target, mode):
 def recurrence(trial, start):
     trigger = trial["recurrence"]
     require(timestamp(trigger["timestamp"]) <= start, "recurrence must precede the trial")
-    require("page allocation failure: order:4," in trigger["report"]
-            and "p9_fcall_init" in trigger["report"], "missing order-4 9p recurrence evidence")
+    reports = re.split(r"page allocation failure: order:(\d+),", trigger["report"])
+    frame = r"^(?:.*?kernel:)?[ \t]*(?:\?[ \t]+)?p9_fcall_init\+0x[0-9a-f]+/0x[0-9a-f]+\b"
+    require(any(order == "4" and re.search(frame, body, re.MULTILINE)
+                for order, body in zip(reports[1::2], reports[2::2])),
+            "missing order-4 9p recurrence evidence")
     require(trial["workload"].strip(), "missing shared read workload")
 
 
