@@ -1,0 +1,1 @@
+On RimWorld 1.7 rimworld/start_debug_game_ready runs past the rimbridge client's 30 s call limit: the client raises a timeout while the quicktest map still starts. Read rimworld/get_camera_state (programState Playing) before you call it a failure (Steve1, 2026-12-03).

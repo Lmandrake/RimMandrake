@@ -1,0 +1,63 @@
+{
+  "success": true,
+  "defName": "Apparel_GasMask",
+  "defType": "ThingDef",
+  "label": "gas mask",
+  "description": "A flexible mask worn over the face with an embedded air filter. It dramatically reduces exposure to pollution through the lungs, but does not protect the skin on the rest of the body.\n\nIt prevents tox gas irritants from entering through the eyes and mouth.",
+  "modName": "Biotech",
+  "packageId": "ludeon.rimworld.biotech",
+  "statBases": {
+    "MaxHitPoints": 80.0,
+    "Flammability": 1.0,
+    "DeteriorationRate": 2.0,
+    "Beauty": -3.0,
+    "WorkToMake": 6000.0,
+    "Mass": 0.4,
+    "ArmorRating_Sharp": 0.18,
+    "ArmorRating_Blunt": 0.3,
+    "Insulation_Cold": 1.5,
+    "EquipDelay": 0.8,
+    "MarketValue": 0.0
+  },
+  "comps": [
+    {
+      "class": "CompProperties_Styleable",
+      "compClass": "CompStyleable",
+      "fields": {}
+    },
+    {
+      "class": "CompProperties_Deepfire",
+      "compClass": "CompDeepfire",
+      "fields": {}
+    }
+  ],
+  "extra": {
+    "category": "Item",
+    "tickerType": "Never",
+    "thingClass": "Apparel",
+    "madeFromStuff": false,
+    "isPlant": false,
+    "tradeability": "None",
+    "thingCategories": [],
+    "thingCategoryCount": 0,
+    "tradeTags": [
+      "Clothing"
+    ]
+  },
+  "extraModelled": true,
+  "ticksGame": 18871,
+  "operation": {
+    "OperationId": "op_e08ac6a9ea664691a090ce82d91104b1",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 55
+  },
+  "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 18871
+  }
+}
+[bridge split] 0.3 s wall: load 0.0 / ticks 0.0 / reads 0.1 / other 0.0 / outside calls 0.2 s

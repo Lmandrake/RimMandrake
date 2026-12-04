@@ -1,0 +1,85 @@
+{
+  "success": true,
+  "defName": "Apparel_VacsuitHelmet",
+  "defType": "ThingDef",
+  "label": "vacsuit helmet",
+  "description": "A helmet that efficiently recycles the user's oxygen, allowing them to breathe in the vacuum of space for hours at a time. The process isn't perfectly efficient, so the user must periodically return to a pressurized environment.",
+  "modName": "Odyssey",
+  "packageId": "ludeon.rimworld.odyssey",
+  "statBases": {
+    "MaxHitPoints": 120.0,
+    "Flammability": 0.4,
+    "DeteriorationRate": 2.0,
+    "Beauty": -3.0,
+    "WorkToMake": 15000.0,
+    "Mass": 1.5,
+    "ArmorRating_Sharp": 0.52,
+    "ArmorRating_Blunt": 0.24,
+    "ArmorRating_Heat": 0.66,
+    "Insulation_Cold": 6.0,
+    "Insulation_Heat": 4.0,
+    "EquipDelay": 4.0
+  },
+  "comps": [
+    {
+      "class": "CompProperties_Forbiddable",
+      "compClass": "CompForbiddable",
+      "fields": {
+        "allowNonPlayer": false,
+        "forbidOnMake": false
+      }
+    },
+    {
+      "class": "CompProperties",
+      "compClass": "CompColorable",
+      "fields": {}
+    },
+    {
+      "class": "CompProperties",
+      "compClass": "CompQuality",
+      "fields": {}
+    },
+    {
+      "class": "CompProperties_Styleable",
+      "compClass": "CompStyleable",
+      "fields": {}
+    },
+    {
+      "class": "CompProperties_Deepfire",
+      "compClass": "CompDeepfire",
+      "fields": {}
+    }
+  ],
+  "extra": {
+    "category": "Item",
+    "tickerType": "Never",
+    "thingClass": "Apparel",
+    "madeFromStuff": false,
+    "isPlant": false,
+    "tradeability": "All",
+    "thingCategories": [
+      "ArmorHeadgear"
+    ],
+    "thingCategoryCount": 1,
+    "tradeTags": [
+      "HiTechArmor",
+      "Armor"
+    ]
+  },
+  "extraModelled": true,
+  "ticksGame": 18871,
+  "operation": {
+    "OperationId": "op_e999a50b039a44ebac2b8a44219a2db7",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 38
+  },
+  "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 18871
+  }
+}
+[bridge split] 0.2 s wall: load 0.0 / ticks 0.0 / reads 0.0 / other 0.0 / outside calls 0.2 s

@@ -1,0 +1,1 @@
+RimWorld 1.7 multiplies Prefs uiScale by the Windows display scale (Prefs scaleRelativeToSystem, default True): on Archmagi (200%) uiScale 0.75 draws every UI text, review signs included, 1.5x as large as on a 96 DPI machine (179 vs 118 px for one sign line, measured 2026-12-03). A capture compared across machines or versions must name both scales.

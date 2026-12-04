@@ -1,0 +1,346 @@
+[
+ {
+  "k": "ek_Launches",
+  "v": {
+   "success": true,
+   "action": "get",
+   "field": "Launches",
+   "fieldKind": "static",
+   "value": "1",
+   "typeIdentity": {
+    "resolvedVia": "GenTypes",
+    "copiesInAppDomain": 1,
+    "assembly": "RimMandrakeExplosiveKnockback"
+   },
+   "ticksGame": 181,
+   "operation": {
+    "OperationId": "op_d90d49ae66d24fe1b822f12ec319dc9b",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 53
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 181
+   }
+  }
+ },
+ {
+  "k": "ek_ItemMoves",
+  "v": {
+   "success": true,
+   "action": "get",
+   "field": "ItemMoves",
+   "fieldKind": "static",
+   "value": "2",
+   "typeIdentity": {
+    "resolvedVia": "GenTypes(cached)",
+    "copiesInAppDomain": 1,
+    "assembly": "RimMandrakeExplosiveKnockback"
+   },
+   "ticksGame": 181,
+   "operation": {
+    "OperationId": "op_309110a6d9604e4ba8ebc448fd03e20a",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 47
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 181
+   }
+  }
+ },
+ {
+  "k": "ek_pawn",
+  "v": {
+   "success": true,
+   "count": 1,
+   "pawns": [
+    {
+     "thingId": "Human42997",
+     "thingIdNumber": 42997,
+     "name": "Jaehwan 'Jay' Kim",
+     "nameShort": "Jay",
+     "title": "builder",
+     "kindDef": "Colonist",
+     "faction": "PlayerColony",
+     "factionName": "New Arrivals",
+     "gender": "Male",
+     "ageBiologicalYears": 62,
+     "ageChronologicalYears": 722,
+     "developmentalStage": "Adult",
+     "xenotype": "Baseliner",
+     "ideo": "Lootism",
+     "childhood": "IndustrialOrphan13",
+     "adulthood": "Builder96",
+     "headType": "Male_NarrowWide",
+     "bodyType": "Hulk",
+     "hair": "Henry",
+     "beard": "NoBeard",
+     "position": {
+      "x": 125,
+      "z": 104
+     },
+     "traits": [
+      {
+       "def": "Kind",
+       "degree": 0,
+       "label": "Kind",
+       "forced": false
+      }
+     ],
+     "skills": [
+      {
+       "skill": "Shooting",
+       "levelRaw": 1,
+       "levelEffective": 1,
+       "passion": "None",
+       "xpSinceLastLevel": 0.0,
+       "disabled": false
+      },
+      {
+       "skill": "Melee",
+       "levelRaw": 0,
+       "levelEffective": 0,
+       "passion": "None",
+       "xpSinceLastLevel": 0.0,
+       "disabled": false
+      },
+      {
+       "skill": "Construction",
+       "levelRaw": 17,
+       "levelEffective": 17,
+       "passion": "Major",
+       "xpSinceLastLevel": 0.0,
+       "disabled": false
+      },
+      {
+       "skill": "Mining",
+       "levelRaw": 7,
+       "levelEffective": 7,
+       "passion": "Major",
+       "xpSinceLastLevel": 0.0,
+       "disabled": false
+      },
+      {
+       "skill": "Cooking",
+       "levelRaw": 3,
+       "levelEffective": 3,
+       "passion": "None",
+       "xpSinceLastLevel": 0.0,
+       "disabled": false
+      },
+      {
+       "skill": "Plants",
+       "levelRaw": 1,
+       "levelEffective": 1,
+       "passion": "None",
+       "xpSinceLastLevel": 0.0,
+       "disabled": false
+      },
+      {
+       "skill": "Animals",
+       "levelRaw": 3,
+       "levelEffective": 3,
+       "passion": "None",
+       "xpSinceLastLevel": 0.0,
+       "disabled": false
+      },
+      {
+       "skill": "Crafting",
+       "levelRaw": 6,
+       "levelEffective": 6,
+       "passion": "Minor",
+       "xpSinceLastLevel": 0.0,
+       "disabled": false
+      },
+      {
+       "skill": "Artistic",
+       "levelRaw": 6,
+       "levelEffective": 6,
+       "passion": "None",
+       "xpSinceLastLevel": 0.0,
+       "disabled": false
+      },
+      {
+       "skill": "Medicine",
+       "levelRaw": 4,
+       "levelEffective": 4,
+       "passion": "None",
+       "xpSinceLastLevel": 0.0,
+       "disabled": false
+      },
+      {
+       "skill": "Social",
+       "levelRaw": 0,
+       "levelEffective": 0,
+       "passion": "None",
+       "xpSinceLastLevel": 0.0,
+       "disabled": false
+      },
+      {
+       "skill": "Intellectual",
+       "levelRaw": 2,
+       "levelEffective": 2,
+       "passion": "None",
+       "xpSinceLastLevel": 0.0,
+       "disabled": false
+      }
+     ],
+     "apparel": [
+      {
+       "def": "Apparel_Pants",
+       "defName": "Apparel_Pants",
+       "stuff": "Synthread",
+       "hp": 130
+      },
+      {
+       "def": "Apparel_BasicShirt",
+       "defName": "Apparel_BasicShirt",
+       "stuff": "Synthread",
+       "hp": 123
+      }
+     ],
+     "equipment": [],
+     "hediffs": [
+      {
+       "def": "Bite",
+       "part": "Leg",
+       "severity": 4.0
+      },
+      {
+       "def": "Bite",
+       "part": "Leg",
+       "severity": 4.0
+      },
+      {
+       "def": "Stab",
+       "part": "Arm",
+       "severity": 6.0
+      },
+      {
+       "def": "Scarification",
+       "part": "Leg",
+       "severity": 0.5
+      },
+      {
+       "def": "Scarification",
+       "part": "Arm",
+       "severity": 0.5
+      },
+      {
+       "def": "Scarification",
+       "part": "Leg",
+       "severity": 0.5
+      },
+      {
+       "def": "Scarification",
+       "part": "Leg",
+       "severity": 0.5
+      },
+      {
+       "def": "Scarification",
+       "part": "Arm",
+       "severity": 0.5
+      },
+      {
+       "def": "RM_KnockbackSoot",
+       "severity": 0.5
+      },
+      {
+       "def": "Crush",
+       "part": "Liver",
+       "severity": 12.0
+      },
+      {
+       "def": "Bruise",
+       "part": "Torso",
+       "severity": 12.0
+      },
+      {
+       "def": "Shredded",
+       "part": "Arm",
+       "severity": 22.0
+      },
+      {
+       "def": "BloodLoss",
+       "severity": 0.0043200003
+      }
+     ],
+     "needs": [
+      {
+       "need": "Mood",
+       "level": 0.5072,
+       "pct": 0.5072
+      },
+      {
+       "need": "Food",
+       "level": 0.796,
+       "pct": 0.796
+      },
+      {
+       "need": "Rest",
+       "level": 0.98919547,
+       "pct": 0.98919547
+      },
+      {
+       "need": "Joy",
+       "level": 0.5801721,
+       "pct": 0.5801721
+      },
+      {
+       "need": "Beauty",
+       "level": 0.4952,
+       "pct": 0.4952
+      },
+      {
+       "need": "Outdoors",
+       "level": 1.0,
+       "pct": 1.0
+      },
+      {
+       "need": "DrugDesire",
+       "level": 0.5,
+       "pct": 0.5
+      },
+      {
+       "need": "RoomSize",
+       "level": 0.554,
+       "pct": 0.554
+      },
+      {
+       "need": "RM_Thirst",
+       "level": 0.79800004,
+       "pct": 0.79800004
+      }
+     ]
+    }
+   ],
+   "ticksGame": 181,
+   "operation": {
+    "OperationId": "op_225c5c80d5c34db99d4ccf6efcf69e8c",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 43
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 181
+   }
+  }
+ },
+ {
+  "k": "shot",
+  "v": "D:\\ClaudeWork\\scratch\\rm17probes\\load2\\pyre_plants__cell_rect.png"
+ }
+]

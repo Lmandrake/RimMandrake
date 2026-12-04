@@ -1,0 +1,148 @@
+{
+ "success": true,
+ "ticksGame": 18871,
+ "pawn": {
+  "thingId": "Human39858",
+  "x": 13,
+  "z": 5
+ },
+ "framesSinceDraw": 1,
+ "cameraRootSize": 8.0,
+ "drawPath": "nodes",
+ "bodyPos": [
+  13.5,
+  8.4278,
+  5.5
+ ],
+ "requests": [
+  {
+   "node": "Body",
+   "tag": "Body",
+   "worker": "PawnRenderNodeWorker_Body",
+   "material": "CutoutSkin_Naked_Male_north",
+   "materialId": -43012,
+   "shader": "CutoutSkin",
+   "renderQueue": 2900,
+   "drawn": [
+    13.5,
+    8.4278,
+    5.5
+   ]
+  },
+  {
+   "node": "Wounds - pre apparel",
+   "worker": "PawnRenderNodeWorker_OverlayWounds",
+   "materialId": 0,
+   "renderQueue": -1,
+   "drawn": [
+    13.5,
+    8.4308,
+    5.5
+   ]
+  },
+  {
+   "node": "Apparel_BasicShirt",
+   "worker": "PawnRenderNodeWorker_Apparel_Body",
+   "material": "Cutout_ShirtBasic_Male_north",
+   "materialId": -42416,
+   "shader": "Cutout",
+   "renderQueue": 2900,
+   "drawn": [
+    13.5,
+    8.4351,
+    5.5
+   ]
+  },
+  {
+   "node": "Wounds - post apparel",
+   "worker": "PawnRenderNodeWorker_OverlayWounds",
+   "materialId": 0,
+   "renderQueue": -1,
+   "drawn": [
+    13.5,
+    8.4388,
+    5.5
+   ]
+  },
+  {
+   "node": "Head",
+   "tag": "Head",
+   "worker": "PawnRenderNodeWorker_Head",
+   "material": "CutoutSkin_Male_Average_Pointy_north",
+   "materialId": -43027,
+   "shader": "CutoutSkin",
+   "renderQueue": 2900,
+   "drawn": [
+    13.5,
+    8.4461,
+    5.84
+   ]
+  },
+  {
+   "node": "Hair",
+   "worker": "PawnRenderNodeWorker_FlipWhenCrawling",
+   "material": "CutoutHair_Wavy_north",
+   "materialId": -43036,
+   "shader": "CutoutHair",
+   "renderQueue": 2900,
+   "drawn": [
+    13.5,
+    8.4505,
+    5.84
+   ]
+  },
+  {
+   "node": "Head wounds",
+   "worker": "PawnRenderNodeWorker_OverlayWounds",
+   "materialId": 0,
+   "renderQueue": -1,
+   "drawn": [
+    13.5,
+    8.4516,
+    5.84
+   ]
+  },
+  {
+   "node": "Status overlay",
+   "worker": "PawnRenderNodeWorker_OverlayStatus",
+   "materialId": 0,
+   "renderQueue": -1,
+   "drawn": [
+    13.5,
+    8.4644,
+    5.84
+   ]
+  },
+  {
+   "node": "Weapon/carried thing",
+   "worker": "PawnRenderNodeWorker_Carried",
+   "materialId": 0,
+   "renderQueue": -1,
+   "drawn": [
+    13.5,
+    8.4205,
+    5.5
+   ]
+  }
+ ],
+ "requestsRead": true,
+ "nodesY": {
+  "n": 4,
+  "min": 8.4278,
+  "max": 8.4505,
+  "centre": 8.4392
+ },
+ "operation": {
+  "OperationId": "op_46f22d43739645e4a6ac82e96c369541",
+  "Status": "Completed",
+  "Success": true,
+  "DurationMs": 34
+ },
+ "state": {
+  "programState": "Playing",
+  "hasCurrentGame": true,
+  "paused": true,
+  "timeSpeed": "Paused",
+  "tick": 18871
+ }
+}

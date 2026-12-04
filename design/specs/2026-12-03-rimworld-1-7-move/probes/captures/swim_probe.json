@@ -1,0 +1,159 @@
+[
+ {
+  "k": "terrain_before",
+  "v": {
+   "success": true,
+   "message": "Read 1 cell(s) as 1 distinct terrain(s) in 1 run(s).",
+   "layer": "top",
+   "ops": "RM_TheRotGrass:3,3,1,1",
+   "cellsRequested": 1,
+   "cellsRead": 1,
+   "cellsOutOfBounds": 0,
+   "cellsNullTerrain": 0,
+   "distinctTerrains": [
+    "RM_TheRotGrass"
+   ],
+   "mapSize": {
+    "x": 250,
+    "z": 250
+   },
+   "mapId": 0,
+   "ticksGame": 18871,
+   "operation": {
+    "OperationId": "op_cee7031ed9c0432aaa45dea32a2c9808",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 35
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 18871
+   }
+  }
+ },
+ {
+  "k": "before_FullBuilds",
+  "v": "1"
+ },
+ {
+  "k": "before_PatchBuilds",
+  "v": "0"
+ },
+ {
+  "k": "before_PatchCells",
+  "v": "0"
+ },
+ {
+  "k": "before_NamedBumps",
+  "v": "0"
+ },
+ {
+  "k": "deep_count_1",
+  "v": {
+   "success": true,
+   "method": "Int32 DeepCount(Verse.Map)",
+   "result": "0",
+   "thingArgs": [],
+   "ticksGame": 18871,
+   "operation": {
+    "OperationId": "op_0795d8654ab146f6a33be72bc02c8dc8",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 32
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 18871
+   }
+  }
+ },
+ {
+  "k": "full_after_1",
+  "v": "1"
+ },
+ {
+  "k": "set_deep",
+  "v": {
+   "success": true,
+   "message": "Set terrain to WaterDeep on 1 cell(s).",
+   "terrainDef": "WaterDeep",
+   "terrainLabel": "deep water",
+   "layer": "top",
+   "cellsRequested": 1,
+   "cellsChanged": 1,
+   "cellsAlreadyCorrect": 0,
+   "cellsOutOfBounds": 0,
+   "cellsFailedVerify": 0,
+   "refreshed": true,
+   "samples": [
+    {
+     "x": 3,
+     "z": 3,
+     "before": "RM_TheRotGrass",
+     "after": "WaterDeep",
+     "applied": true
+    }
+   ],
+   "mapSize": {
+    "x": 250,
+    "z": 250
+   },
+   "ticksGame": 18871,
+   "operation": {
+    "OperationId": "op_17d16492e2514996a88fd79d141209a8",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 45
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 18871
+   }
+  }
+ },
+ {
+  "k": "named_bumps",
+  "v": "1"
+ },
+ {
+  "k": "deep_count_2",
+  "v": {
+   "success": false,
+   "message": "Invoke threw MissingMethodException: Method not found: 'Void Unity.Collections.NativeArray`1..ctor(Unity.Collections.NativeArray`1<!0>, Unity.Collections.Allocator)'. | at [Ref FDBC3362] <- at MonoMod.Core.Interop.CoreCLR.V60.InvokeCompileMethod(IntPtr functionPtr, IntPtr thisPtr, IntPtr corJitInfo, CORINFO_METHOD_INFO* methodInfo, UInt32 flags, Byte** nativeEntry, UInt32* nativeSizeOfCode) in 0Harmony:token 0x6001f32+0x17 <- at MonoMod.Core.Platforms.Runtimes.Core60Runtime.JitHookDelegateHolder.CompileMethodHook(IntPtr jit, IntPtr corJitInfo, CORINFO_METHOD_INFO* methodInfo, UInt32 flags, Byte** nativeEntry, UInt32* nativeSizeOfCode) in 0Harmony:token 0x6001e14+0x12f <- at RimMandrake.FlowWorks.Swimming.RM_SwimPathing.Patch(Map map, MapGrids g, List`1 patch, UInt16 avoidNow, Int32 now) in RimMandrakeFlowWorks.dll:token 0x6001761+0x0 <- at RimMandrake.FlowWorks.Swimming.RM_SwimPathing.Patch(Map map, MapGrids g, List`1 patch, UInt16 avoidNow, Int32 now) in RimMandrakeFlowWorks.dll:token 0x6001761+0x0 <- at RimMandrake.FlowWorks.Swimming.RM_SwimPathing.For(Map map) in RimMandrakeFlowWorks.dll:token 0x600175f+0xd5",
+   "operation": {
+    "OperationId": "op_590638794be64683aee9de2efa7e611c",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 76
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 18871
+   }
+  }
+ },
+ {
+  "k": "after_FullBuilds",
+  "v": "1"
+ },
+ {
+  "k": "after_PatchBuilds",
+  "v": "0"
+ },
+ {
+  "k": "after_PatchCells",
+  "v": "0"
+ }
+]

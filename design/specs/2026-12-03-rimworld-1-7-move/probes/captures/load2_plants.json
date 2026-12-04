@@ -1,0 +1,7155 @@
+[
+ {
+  "k": "clear",
+  "v": {
+   "success": true,
+   "dryRun": false,
+   "rect": {
+    "x": 55,
+    "z": 55,
+    "w": 40,
+    "h": 40
+   },
+   "roofedCellsBefore": 0,
+   "destroyedCount": 1153,
+   "destroyed": [
+    {
+     "thingId": "RM_HugeTrunkBlocker37085",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37086",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37087",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux9914",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37088",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37089",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux25784",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42314",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux26438",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42315",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42781",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Sagecrust29218",
+     "def": "RM_Sagecrust",
+     "label": "Tavvik crust",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap6820",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux29654",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42938",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux29603",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42939",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux29233",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool13203",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap29419",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Dewshrooms29754",
+     "def": "RM_Dewshrooms",
+     "label": "Sikkra lure",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool12692",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux18719",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux16488",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores43027",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_ChokingSpores43012",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38196",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43013",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_GiantAgarilux10685",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38197",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43062",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux10336",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux18513",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37090",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37091",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37092",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_DribblingCap12559",
+     "def": "RM_DribblingCap",
+     "label": "Amber weeper",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42782",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42316",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ArbuscularMycorrhiza29493",
+     "def": "RM_ArbuscularMycorrhiza",
+     "label": "Madruka",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42904",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42905",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux13749",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux29639",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux22717",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42940",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41349",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Ullumbra",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Ullumbra22572",
+     "def": "RM_Ullumbra",
+     "label": "Ullumbra",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux7394",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Vellugra29656",
+     "def": "RM_Vellugra",
+     "label": "Vellugra",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux29374",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux13410",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux23602",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39313",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43033",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_GiantAgarilux14409",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39314",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux20898",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores43007",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38198",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43023",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_Bryolux13788",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux19233",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores43076",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "ChunkSandstone31563",
+     "def": "ChunkSandstone",
+     "label": "Sandstone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37093",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37094",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37095",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38903",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38904",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38905",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38906",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42906",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42907",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42908",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42909",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux28562",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_Water43359",
+     "def": "Filth_Water",
+     "label": "Water puddle x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux27655",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool11819",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux26862",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap28733",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool29558",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_WitchesOyster29072",
+     "def": "RM_WitchesOyster",
+     "label": "Tumrata's shelf",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap12316",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores43089",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_ChokingSpores43069",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_Bryolux20152",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores43058",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_ChokingSpores43041",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_TollukCap15532",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39315",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43019",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_Glowstool27144",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool27107",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_AgariluxPrime24586",
+     "def": "RM_AgariluxPrime",
+     "label": "Grath elder",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool23062",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores43008",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_ChokingSpores43010",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_Ruskara11937",
+     "def": "RM_Ruskara",
+     "label": "Ruskara",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores43016",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_ChokingSpores43030",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_ChokingSpores43044",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_Glowstool25881",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap15646",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "ChunkSandstone31562",
+     "def": "ChunkSandstone",
+     "label": "Sandstone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31570",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39841",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux16411",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31567",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39842",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "Filth_RubbleRock31578",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38907",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38908",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38909",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38910",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42910",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42911",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux5044",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_Water43473",
+     "def": "Filth_Water",
+     "label": "Water puddle x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux13307",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Brightbell24091",
+     "def": "RM_Brightbell",
+     "label": "Tinnik bell",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap5839",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool29099",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux10647",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_WitchesOyster7090",
+     "def": "RM_WitchesOyster",
+     "label": "Tumrata's shelf",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42853",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux29197",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42854",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_MortalMorelPlant29737",
+     "def": "RM_MortalMorelPlant",
+     "label": "Yullcomb",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux7667",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores43034",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_ChokingSpores43022",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_Glowstool13862",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_FruitingBodies25617",
+     "def": "RM_FruitingBodies",
+     "label": "Pimmik mold",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores43009",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_GiantAgarilux9050",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores43060",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_ChokingSpores43072",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "Filth_RubbleRock31566",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkSandstone31565",
+     "def": "ChunkSandstone",
+     "label": "Sandstone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31571",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkSandstone31572",
+     "def": "ChunkSandstone",
+     "label": "Sandstone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31574",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkSandstone31575",
+     "def": "ChunkSandstone",
+     "label": "Sandstone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "RM_Glowstool19933",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31577",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux23968",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42912",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42913",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42914",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux5452",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux4930",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_Water43368",
+     "def": "Filth_Water",
+     "label": "Water puddle x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux29593",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux28147",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux20643",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap29463",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux28909",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux26353",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42855",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_SlimyPholiota28839",
+     "def": "RM_SlimyPholiota",
+     "label": "Sweetsnare",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux13735",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores43063",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_ChokingSpores43049",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_GiantAgarilux17007",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37617",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43015",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_GiantAgarilux8542",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37618",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43011",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41899",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41900",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43014",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_Bryolux6993",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores43038",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_Bryolux11695",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool22017",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31569",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux26506",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_RecurvedStropharia19879",
+     "def": "RM_RecurvedStropharia",
+     "label": "Orrusk crook",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31568",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkSandstone31580",
+     "def": "ChunkSandstone",
+     "label": "Sandstone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "RM_Glowstool21315",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31579",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_GiantAgarilux14214",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux20815",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31618",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock31619",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux25133",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Dewshrooms14083",
+     "def": "RM_Dewshrooms",
+     "label": "Sikkra lure",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux15489",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool29629",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool25514",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41740",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41741",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ArbuscularMycorrhiza24023",
+     "def": "RM_ArbuscularMycorrhiza",
+     "label": "Madruka",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41742",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41901",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41902",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41903",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41904",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41905",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43042",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41906",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43036",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41907",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43025",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37619",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43020",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41908",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43018",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41909",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41910",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43024",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41911",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43035",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41912",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41913",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43054",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41914",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41915",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux7950",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Vellugra11487",
+     "def": "RM_Vellugra",
+     "label": "Vellugra",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux27385",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31581",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock31603",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkLimestone31617",
+     "def": "ChunkLimestone",
+     "label": "Limestone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31620",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_FruitingBodies19329",
+     "def": "RM_FruitingBodies",
+     "label": "Pimmik mold",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux21360",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41443",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux22976",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41444",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux12080",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool29564",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_FruitingBodies29411",
+     "def": "RM_FruitingBodies",
+     "label": "Pimmik mold",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41743",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41744",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41745",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41746",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41747",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux23915",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41916",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41917",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43078",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41918",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41919",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43052",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41920",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43045",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_GiantAgarilux7466",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores43039",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41921",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41922",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43028",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41923",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41924",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41925",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43040",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41926",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41927",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43064",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41928",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41929",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux9668",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31604",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkLimestone31601",
+     "def": "ChunkLimestone",
+     "label": "Limestone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31605",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkLimestone31615",
+     "def": "ChunkLimestone",
+     "label": "Limestone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31616",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Dewshrooms19232",
+     "def": "RM_Dewshrooms",
+     "label": "Sikkra lure",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_WitchesOyster21120",
+     "def": "RM_WitchesOyster",
+     "label": "Tumrata's shelf",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41445",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux25172",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux5045",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_Water43474",
+     "def": "Filth_Water",
+     "label": "Water puddle x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Ullumbra12064",
+     "def": "RM_Ullumbra",
+     "label": "Ullumbra",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38720",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Ullumbra",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GreyLady21093",
+     "def": "RM_GreyLady",
+     "label": "Sylla lace",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41748",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41749",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41750",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41207",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41208",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ArbuscularMycorrhiza22461",
+     "def": "RM_ArbuscularMycorrhiza",
+     "label": "Madruka",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41209",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41930",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41931",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41932",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41933",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43050",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41934",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41935",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41936",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43046",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41937",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41938",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41939",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41940",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43074",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41941",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41942",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux11105",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41108",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux22030",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41109",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "ChunkLimestone31606",
+     "def": "ChunkLimestone",
+     "label": "Limestone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31611",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkLimestone31609",
+     "def": "ChunkLimestone",
+     "label": "Limestone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31614",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock31610",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_TollukCap17276",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux11458",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap8666",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_FruitingBodies23129",
+     "def": "RM_FruitingBodies",
+     "label": "Pimmik mold",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41210",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41211",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41212",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41213",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux13604",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41214",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43088",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41215",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43081",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41943",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41944",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43061",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41945",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41946",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43057",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41947",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41948",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41949",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41950",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43077",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41951",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41952",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker36662",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker36663",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux13458",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux18524",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41110",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41350",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux22586",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41351",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux21544",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool7918",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux18161",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool19645",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool24762",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_FruitingBodies9924",
+     "def": "RM_FruitingBodies",
+     "label": "Pimmik mold",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux12033",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux21085",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41216",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41217",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41218",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41953",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41954",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41955",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43086",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41956",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41957",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43073",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41958",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43070",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41959",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43075",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41960",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores43083",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41961",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41962",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41963",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41964",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker36666",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker36667",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux23970",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_VioletWimple24074",
+     "def": "RM_VioletWimple",
+     "label": "Pursk hood",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux9375",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_WitchesOyster12491",
+     "def": "RM_WitchesOyster",
+     "label": "Tumrata's shelf",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41352",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38716",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Ullumbra",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Ullumbra12051",
+     "def": "RM_Ullumbra",
+     "label": "Ullumbra",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux14373",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux5450",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux11512",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41219",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41220",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41221",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41965",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41966",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41967",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41968",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41969",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41970",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41971",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41972",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41973",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41974",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41975",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41976",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41977",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker36670",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_TollukCap13373",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool26445",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux11944",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap23988",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux21118",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux6669",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap9282",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux23221",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux11313",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux10961",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_LilacBeacon13501",
+     "def": "RM_LilacBeacon",
+     "label": "Quessa spire",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_BleedingTooth18299",
+     "def": "RM_BleedingTooth",
+     "label": "Rhukk tooth",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux26755",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41978",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41979",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41980",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41981",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41982",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41983",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41984",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41985",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41986",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41987",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux26358",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41988",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41989",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41990",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41991",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41992",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41993",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Grath elder",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Ullumbra10258",
+     "def": "RM_Ullumbra",
+     "label": "Ullumbra",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38123",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Ullumbra",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux22213",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Ruskara20090",
+     "def": "RM_Ruskara",
+     "label": "Ruskara",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Ruskara10602",
+     "def": "RM_Ruskara",
+     "label": "Ruskara",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41242",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux22496",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41243",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux7807",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool14462",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux7932",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "ChunkLimestone31732",
+     "def": "ChunkLimestone",
+     "label": "Limestone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "ChunkLimestone31718",
+     "def": "ChunkLimestone",
+     "label": "Limestone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "ChunkLimestone31707",
+     "def": "ChunkLimestone",
+     "label": "Limestone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31713",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkLimestone31714",
+     "def": "ChunkLimestone",
+     "label": "Limestone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31717",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkLimestone31720",
+     "def": "ChunkLimestone",
+     "label": "Limestone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "ChunkLimestone31725",
+     "def": "ChunkLimestone",
+     "label": "Limestone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "ChunkLimestone31729",
+     "def": "ChunkLimestone",
+     "label": "Limestone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "RM_Glowstool25872",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31936",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock31659",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite31657",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "ChunkGranite31664",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31670",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite31660",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "RM_Glowstool8260",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38124",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Ullumbra",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Glowstool9988",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux14029",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41244",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux16749",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux16369",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux19508",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool24469",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux12991",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_AmbrosyxFungus21320",
+     "def": "RM_AmbrosyxFungus",
+     "label": "Ambrosyx",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux19045",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux27120",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_AmbrosyxFungus25388",
+     "def": "RM_AmbrosyxFungus",
+     "label": "Ambrosyx",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_LilacBeacon4835",
+     "def": "RM_LilacBeacon",
+     "label": "Quessa spire",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31708",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_LilacBeacon24579",
+     "def": "RM_LilacBeacon",
+     "label": "Quessa spire",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31715",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux13348",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux13390",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31934",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkSandstone31933",
+     "def": "ChunkSandstone",
+     "label": "Sandstone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31937",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkSandstone31938",
+     "def": "ChunkSandstone",
+     "label": "Sandstone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31939",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite31671",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31682",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite31674",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31677",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux15929",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux21621",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GreyLady22127",
+     "def": "RM_GreyLady",
+     "label": "Sylla lace",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux5322",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux20364",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Ruskara13125",
+     "def": "RM_Ruskara",
+     "label": "Ruskara",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40135",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux17662",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40136",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux12171",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool28583",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_RegenerantVeil18188",
+     "def": "RM_RegenerantVeil",
+     "label": "Mirrash veil",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap25941",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux26536",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux24771",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_SlimyPholiota23608",
+     "def": "RM_SlimyPholiota",
+     "label": "Sweetsnare",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31935",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkSandstone31930",
+     "def": "ChunkSandstone",
+     "label": "Sandstone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31932",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock31679",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite31678",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31683",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux24478",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_RecurvedStropharia8257",
+     "def": "RM_RecurvedStropharia",
+     "label": "Orrusk crook",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux24374",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux7007",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux26559",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux27073",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Dewshrooms24513",
+     "def": "RM_Dewshrooms",
+     "label": "Sikkra lure",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap21466",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_VioletWimple25699",
+     "def": "RM_VioletWimple",
+     "label": "Pursk hood",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40137",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_LilacBeacon14664",
+     "def": "RM_LilacBeacon",
+     "label": "Quessa spire",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool18081",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux26778",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_FalseFruit21105",
+     "def": "RM_FalseFruit",
+     "label": "Pekk fruit",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux24495",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux26171",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux6568",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux11804",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31926",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkSandstone31928",
+     "def": "ChunkSandstone",
+     "label": "Sandstone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31929",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux20623",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31690",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Glowstool19731",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux24178",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_DribblingCap20426",
+     "def": "RM_DribblingCap",
+     "label": "Amber weeper",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40571",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux19355",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40572",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_CrimsonCap21829",
+     "def": "RM_CrimsonCap",
+     "label": "Redsong",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_RegenerantVeil16875",
+     "def": "RM_RegenerantVeil",
+     "label": "Mirrash veil",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux25087",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool9043",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux19004",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "MealSurvivalPack4714",
+     "def": "MealSurvivalPack",
+     "label": "Packaged survival meal",
+     "category": "Item"
+    },
+    {
+     "thingId": "RM_GiantAgarilux10898",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31821",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock31823",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_TollukCap9879",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux23383",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux14331",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap20716",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux15305",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux9230",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool23959",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "ChunkSandstone31924",
+     "def": "ChunkSandstone",
+     "label": "Sandstone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31927",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock31923",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_TollukCap6533",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux13839",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39284",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ArbuscularMycorrhiza14201",
+     "def": "RM_ArbuscularMycorrhiza",
+     "label": "Madruka",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39285",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39286",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40573",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "Filth_RubbleRock31822",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkLimestone31819",
+     "def": "ChunkLimestone",
+     "label": "Limestone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31825",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock31820",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux21047",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap12580",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux9504",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap16325",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux25391",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31919",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkSandstone31921",
+     "def": "ChunkSandstone",
+     "label": "Sandstone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31925",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Dewshrooms5333",
+     "def": "RM_Dewshrooms",
+     "label": "Sikkra lure",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31917",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_Water43691",
+     "def": "Filth_Water",
+     "label": "Water puddle x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_FruitingBodies14964",
+     "def": "RM_FruitingBodies",
+     "label": "Pimmik mold",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39289",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39290",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39291",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39292",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39293",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux9318",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool21289",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux17012",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_FruitingBodies21328",
+     "def": "RM_FruitingBodies",
+     "label": "Pimmik mold",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool27530",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31824",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkLimestone31815",
+     "def": "ChunkLimestone",
+     "label": "Limestone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31818",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux8841",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux11025",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux12607",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool10794",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap7188",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_MortalMorelPlant18115",
+     "def": "RM_MortalMorelPlant",
+     "label": "Yullcomb",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_LilacBeacon24602",
+     "def": "RM_LilacBeacon",
+     "label": "Quessa spire",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_LilacBeacon6931",
+     "def": "RM_LilacBeacon",
+     "label": "Quessa spire",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap21583",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_WitchesOyster13389",
+     "def": "RM_WitchesOyster",
+     "label": "Tumrata's shelf",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_BleedingTooth17960",
+     "def": "RM_BleedingTooth",
+     "label": "Rhukk tooth",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31908",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Glowstool13045",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31904",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock31906",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkSandstone31915",
+     "def": "ChunkSandstone",
+     "label": "Sandstone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31920",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42503",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux27274",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42504",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39294",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39295",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39296",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux25725",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool24517",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux7071",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux22029",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux6976",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux14516",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap21520",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux16256",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux10966",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_LilacBeacon12514",
+     "def": "RM_LilacBeacon",
+     "label": "Quessa spire",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31817",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_GiantAgarilux16427",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux4926",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_Water43365",
+     "def": "Filth_Water",
+     "label": "Water puddle x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Glowstool24445",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux17375",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31905",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkSandstone31901",
+     "def": "ChunkSandstone",
+     "label": "Sandstone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "ChunkSandstone31909",
+     "def": "ChunkSandstone",
+     "label": "Sandstone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31912",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkSandstone31913",
+     "def": "ChunkSandstone",
+     "label": "Sandstone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock31918",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39297",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39298",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39299",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_RecurvedStropharia23244",
+     "def": "RM_RecurvedStropharia",
+     "label": "Orrusk crook",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux23889",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux6452",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "MealSurvivalPack4713",
+     "def": "MealSurvivalPack",
+     "label": "Packaged survival meal",
+     "category": "Item"
+    },
+    {
+     "thingId": "RM_Bryolux14618",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux24201",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux18263",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap5478",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool27573",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38842",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux12323",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux23376",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_WitchesOyster10216",
+     "def": "RM_WitchesOyster",
+     "label": "Tumrata's shelf",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux11902",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux7893",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31907",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux11281",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31902",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux23066",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock31910",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock31914",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Glowstool18551",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux13414",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Ullumbra17786",
+     "def": "RM_Ullumbra",
+     "label": "Ullumbra",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux20178",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux17171",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool22788",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap18365",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Shinecap17724",
+     "def": "RM_Shinecap",
+     "label": "Dremmik cap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux8772",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux18430",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool25380",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "MealSurvivalPack4715",
+     "def": "MealSurvivalPack",
+     "label": "Packaged survival meal",
+     "category": "Item"
+    },
+    {
+     "thingId": "RM_Bryolux7670",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux15917",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_SlimyPholiota7657",
+     "def": "RM_SlimyPholiota",
+     "label": "Sweetsnare",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool23626",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39310",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux14294",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39311",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux13988",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux10755",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux11443",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool8216",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40175",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Ullumbra",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41823",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux24161",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41824",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Glowstool22176",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux27356",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GreyLady20925",
+     "def": "RM_GreyLady",
+     "label": "Sylla lace",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux5502",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_Water43815",
+     "def": "Filth_Water",
+     "label": "Water puddle x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux23056",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "MealSurvivalPack4716",
+     "def": "MealSurvivalPack",
+     "label": "Packaged survival meal",
+     "category": "Item"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux9299",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_FruitingBodies25037",
+     "def": "RM_FruitingBodies",
+     "label": "Pimmik mold",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool12541",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux21513",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool7690",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux18375",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux22290",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39312",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_DribblingCap7146",
+     "def": "RM_DribblingCap",
+     "label": "Amber weeper",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux27164",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux5764",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_Water44008",
+     "def": "Filth_Water",
+     "label": "Water puddle x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41825",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37177",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux6936",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37178",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_LilacBeacon19036",
+     "def": "RM_LilacBeacon",
+     "label": "Quessa spire",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux9814",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap17374",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap19900",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool14463",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux12063",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux13456",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_MortalMorelPlant26244",
+     "def": "RM_MortalMorelPlant",
+     "label": "Yullcomb",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool6461",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux11409",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux23469",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_VioletWimple27071",
+     "def": "RM_VioletWimple",
+     "label": "Pursk hood",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap22624",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux19891",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux12168",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool7834",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux21529",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux19989",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux26637",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux15212",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux5968",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37179",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_FruitingBodies14887",
+     "def": "RM_FruitingBodies",
+     "label": "Pimmik mold",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux16055",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux11813",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool22978",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux20838",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap10284",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux6690",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Vellugra26728",
+     "def": "RM_Vellugra",
+     "label": "Vellugra",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37101",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Ullumbra",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Ullumbra6661",
+     "def": "RM_Ullumbra",
+     "label": "Ullumbra",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_Water44785",
+     "def": "Filth_Water",
+     "label": "Water puddle x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux5372",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux16317",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux20975",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_AgaricusDomeCap12769",
+     "def": "RM_AgaricusDomeCap",
+     "label": "Skarrowdome",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux23765",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_LilacBeacon15790",
+     "def": "RM_LilacBeacon",
+     "label": "Quessa spire",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux20654",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool27651",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ArbuscularMycorrhiza21211",
+     "def": "RM_ArbuscularMycorrhiza",
+     "label": "Madruka",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux25701",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32154",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux16733",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37763",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ArbuscularMycorrhiza9044",
+     "def": "RM_ArbuscularMycorrhiza",
+     "label": "Madruka",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37764",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37765",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux11851",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux27090",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41718",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Ullumbra",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Ullumbra23822",
+     "def": "RM_Ullumbra",
+     "label": "Ullumbra",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37102",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Ullumbra",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux15311",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Brightbell25043",
+     "def": "RM_Brightbell",
+     "label": "Tinnik bell",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_FruitingBodies21288",
+     "def": "RM_FruitingBodies",
+     "label": "Pimmik mold",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_LilacBeacon7825",
+     "def": "RM_LilacBeacon",
+     "label": "Quessa spire",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux21269",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux23139",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux17636",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_WitchesOyster20620",
+     "def": "RM_WitchesOyster",
+     "label": "Tumrata's shelf",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux27275",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux12113",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux16208",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32152",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkLimestone32153",
+     "def": "ChunkLimestone",
+     "label": "Limestone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux27911",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32144",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock32146",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37766",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37767",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37768",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Ullumbra24573",
+     "def": "RM_Ullumbra",
+     "label": "Ullumbra",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37769",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37770",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Ullumbra16999",
+     "def": "RM_Ullumbra",
+     "label": "Ullumbra",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool10641",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux9300",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41719",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Ullumbra",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_TollukCap18072",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux19996",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_WitchesOyster16345",
+     "def": "RM_WitchesOyster",
+     "label": "Tumrata's shelf",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap17344",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool9255",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool10737",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux15743",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux21969",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap14138",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Vellugra24481",
+     "def": "RM_Vellugra",
+     "label": "Vellugra",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_LilacBeacon17660",
+     "def": "RM_LilacBeacon",
+     "label": "Quessa spire",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32205",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkLimestone32203",
+     "def": "ChunkLimestone",
+     "label": "Limestone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32207",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkLimestone32151",
+     "def": "ChunkLimestone",
+     "label": "Limestone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32204",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkLimestone32142",
+     "def": "ChunkLimestone",
+     "label": "Limestone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32150",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_MortalMorelPlant26042",
+     "def": "RM_MortalMorelPlant",
+     "label": "Yullcomb",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32253",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_Water43680",
+     "def": "Filth_Water",
+     "label": "Water puddle x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux21497",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32254",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37771",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37772",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37773",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "ChunkGranite32208",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32216",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_LilacBeacon18608",
+     "def": "RM_LilacBeacon",
+     "label": "Quessa spire",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32218",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock32238",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_WitchesOyster6278",
+     "def": "RM_WitchesOyster",
+     "label": "Tumrata's shelf",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32237",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker36838",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Ullumbra",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Ullumbra5800",
+     "def": "RM_Ullumbra",
+     "label": "Ullumbra",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Dewshrooms26941",
+     "def": "RM_Dewshrooms",
+     "label": "Sikkra lure",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Pusmelon13730",
+     "def": "RM_Pusmelon",
+     "label": "Gubbra gourd",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux18704",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux8101",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux14383",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux5961",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_Water44176",
+     "def": "Filth_Water",
+     "label": "Water puddle x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_LilacBeacon20333",
+     "def": "RM_LilacBeacon",
+     "label": "Quessa spire",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool10476",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux16994",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32206",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite32248",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32250",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite32251",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32255",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Glowstool16576",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32252",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37774",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37775",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37776",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "ChunkGranite32212",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32217",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite32214",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32220",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock32225",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_TollukCap18290",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32227",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite32236",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "RM_Glowstool13724",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux13633",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool8628",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux9747",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux19609",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux18085",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap21555",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap28014",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_DribblingCap11839",
+     "def": "RM_DribblingCap",
+     "label": "Amber weeper",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux16367",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux5343",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_Water43728",
+     "def": "Filth_Water",
+     "label": "Water puddle x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_LilacBeacon13016",
+     "def": "RM_LilacBeacon",
+     "label": "Quessa spire",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux13868",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "ChunkGranite32311",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32313",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite32314",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32315",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite32256",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32258",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite32259",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32260",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_FruitingBodies21690",
+     "def": "RM_FruitingBodies",
+     "label": "Pimmik mold",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32262",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite32221",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32226",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite32223",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32231",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite32230",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "ChunkGranite32233",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "RM_Glowstool21902",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32234",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux11574",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap6670",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GreyLady24491",
+     "def": "RM_GreyLady",
+     "label": "Sylla lace",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool19980",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux23249",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux9463",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38673",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38674",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38675",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38676",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38677",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_LilacBeacon25405",
+     "def": "RM_LilacBeacon",
+     "label": "Quessa spire",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_VioletWimple22421",
+     "def": "RM_VioletWimple",
+     "label": "Pursk hood",
+     "category": "Plant"
+    },
+    {
+     "thingId": "ChunkGranite32308",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32310",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite32270",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32312",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite32265",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32269",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite32261",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32264",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux15164",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_LilacBeacon7575",
+     "def": "RM_LilacBeacon",
+     "label": "Quessa spire",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_DribblingCap12084",
+     "def": "RM_DribblingCap",
+     "label": "Amber weeper",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32229",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_SlimyPholiota9018",
+     "def": "RM_SlimyPholiota",
+     "label": "Sweetsnare",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32222",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock32228",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Glowstool22549",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32235",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux23515",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux23262",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux25555",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux12436",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37684",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux8743",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker36810",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ArbuscularMycorrhiza5716",
+     "def": "RM_ArbuscularMycorrhiza",
+     "label": "Madruka",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Dewshrooms20774",
+     "def": "RM_Dewshrooms",
+     "label": "Sikkra lure",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool11618",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38678",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38679",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38680",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38681",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Vellugra5793",
+     "def": "RM_Vellugra",
+     "label": "Vellugra",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_CrimsonCap22051",
+     "def": "RM_CrimsonCap",
+     "label": "Redsong",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux25865",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32272",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_TollukCap25297",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32263",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock32266",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux10664",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38721",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38722",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38723",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38724",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux25558",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker42207",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Glowstool27174",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap4815",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux26609",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool10252",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker36813",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker36814",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker36815",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores44307",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker36816",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "Filth_RubbleRock32340",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite32338",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "ChunkGranite32344",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38682",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38683",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38684",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_FruitingBodies18874",
+     "def": "RM_FruitingBodies",
+     "label": "Pimmik mold",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool27512",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool5321",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Dewshrooms13723",
+     "def": "RM_Dewshrooms",
+     "label": "Sikkra lure",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux5775",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool15283",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38725",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38726",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38727",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38728",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux12490",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux13150",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux21014",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38653",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux11742",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38654",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_FalseFruit17955",
+     "def": "RM_FalseFruit",
+     "label": "Pekk fruit",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker36819",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker36820",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux9925",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool8940",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool26277",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32346",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock32342",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_TollukCap27587",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap16377",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux23445",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap5883",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41488",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux23279",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41489",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_WitchesOyster7027",
+     "def": "RM_WitchesOyster",
+     "label": "Tumrata's shelf",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Dewshrooms27102",
+     "def": "RM_Dewshrooms",
+     "label": "Sikkra lure",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux9810",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_LilacBeacon19427",
+     "def": "RM_LilacBeacon",
+     "label": "Quessa spire",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux20100",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38729",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38730",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker38731",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Amber weeper",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_TollukCap24893",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux5247",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_VioletWimple18585",
+     "def": "RM_VioletWimple",
+     "label": "Pursk hood",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux16022",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores44303",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_Glowstool20378",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker36822",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker36823",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_RecurvedStropharia8271",
+     "def": "RM_RecurvedStropharia",
+     "label": "Orrusk crook",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux10562",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker41490",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux9231",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap14286",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux27461",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool24288",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_BleedingTooth26062",
+     "def": "RM_BleedingTooth",
+     "label": "Rhukk tooth",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux9704",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux5936",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_Water44137",
+     "def": "Filth_Water",
+     "label": "Water puddle x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_ChokingSpores44308",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39139",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores44305",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_GiantAgarilux13951",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39140",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores44296",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_Skulltop27245",
+     "def": "RM_Skulltop",
+     "label": "Vekkra choker",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_WitchesOyster24816",
+     "def": "RM_WitchesOyster",
+     "label": "Tumrata's shelf",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Pusmelon28034",
+     "def": "RM_Pusmelon",
+     "label": "Gubbra gourd",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux24663",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux24850",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux7845",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37483",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux8093",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37484",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux11056",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool7318",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_AmbrosyxFungus16750",
+     "def": "RM_AmbrosyxFungus",
+     "label": "Ambrosyx",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux16686",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40490",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux18980",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40491",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux21774",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32702",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock32703",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_ChokingSpores44306",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker39141",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_EuphoricCrown21468",
+     "def": "RM_EuphoricCrown",
+     "label": "Lussa crown",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores44298",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_ChokingSpores44297",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_ChokingSpores44299",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_Vellugra15437",
+     "def": "RM_Vellugra",
+     "label": "Vellugra",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores44304",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_Bryolux14116",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Sagecrust24521",
+     "def": "RM_Sagecrust",
+     "label": "Tavvik crust",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux23489",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux20506",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker37485",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Bryolux10781",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_LilacBeacon17270",
+     "def": "RM_LilacBeacon",
+     "label": "Quessa spire",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool27788",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux13623",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux11211",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40492",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Vokkun pillar",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_Glowstool5696",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux9613",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32707",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite32706",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32710",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite32701",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32705",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_TollukCap6363",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux17932",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores44300",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_GiantAgarilux18180",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores44301",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_Bryolux13911",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux11232",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux8465",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux21167",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux23584",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux27615",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Dewshrooms23132",
+     "def": "RM_Dewshrooms",
+     "label": "Sikkra lure",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux22799",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Sagecrust27959",
+     "def": "RM_Sagecrust",
+     "label": "Tavvik crust",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap25776",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap12923",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux24051",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32709",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_GiantAgarilux7655",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32704",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "ChunkGranite32698",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "RM_FruitingBodies13542",
+     "def": "RM_FruitingBodies",
+     "label": "Pimmik mold",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32694",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Ruskara6347",
+     "def": "RM_Ruskara",
+     "label": "Ruskara",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool21316",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_ChokingSpores44302",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_Bryolux15387",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32659",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock32663",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Glowstool10806",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux19962",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux20529",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux26815",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_Water44717",
+     "def": "Filth_Water",
+     "label": "Water puddle x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux7274",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool27040",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool28093",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_Water43733",
+     "def": "Filth_Water",
+     "label": "Water puddle x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Glowstool21648",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_TollukCap19080",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux9587",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux10746",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux8962",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux26754",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool10734",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "ChunkGranite32691",
+     "def": "ChunkGranite",
+     "label": "Granite chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "RM_TollukCap6182",
+     "def": "RM_TollukCap",
+     "label": "Aumbri",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32693",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_FruitingBodies27556",
+     "def": "RM_FruitingBodies",
+     "label": "Pimmik mold",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40869",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40870",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ArbuscularMycorrhiza21052",
+     "def": "RM_ArbuscularMycorrhiza",
+     "label": "Madruka",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40871",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_MortalMorelPlant16997",
+     "def": "RM_MortalMorelPlant",
+     "label": "Yullcomb",
+     "category": "Plant"
+    },
+    {
+     "thingId": "ChunkSandstone32662",
+     "def": "ChunkSandstone",
+     "label": "Sandstone chunk",
+     "category": "Item"
+    },
+    {
+     "thingId": "Filth_RubbleRock32666",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Pusmelon22996",
+     "def": "RM_Pusmelon",
+     "label": "Gubbra gourd",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32667",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Pusmelon26721",
+     "def": "RM_Pusmelon",
+     "label": "Gubbra gourd",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux20798",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GiantAgarilux21345",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool16642",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux10120",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_SlimyPholiota24292",
+     "def": "RM_SlimyPholiota",
+     "label": "Sweetsnare",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_WitchesOyster11947",
+     "def": "RM_WitchesOyster",
+     "label": "Tumrata's shelf",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_FruitingBodies27617",
+     "def": "RM_FruitingBodies",
+     "label": "Pimmik mold",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux13295",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Bryolux23232",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_Glowstool27548",
+     "def": "RM_Glowstool",
+     "label": "Nubbik",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32696",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "Filth_RubbleRock32692",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_Bryolux21136",
+     "def": "RM_Bryolux",
+     "label": "Hessuk moss",
+     "category": "Plant"
+    },
+    {
+     "thingId": "Filth_RubbleRock32695",
+     "def": "Filth_RubbleRock",
+     "label": "Rock rubble x1",
+     "category": "Filth"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40872",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GiantAgarilux24257",
+     "def": "RM_GiantAgarilux",
+     "label": "Vokkun pillar",
+     "category": "Plant"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40873",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40874",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40875",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_ChokingSpores44309",
+     "def": "RM_ChokingSpores",
+     "label": "Choking spores",
+     "category": "Gas"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40876",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_HugeTrunkBlocker40877",
+     "def": "RM_HugeTrunkBlocker",
+     "label": "Madruka",
+     "category": "Building"
+    },
+    {
+     "thingId": "RM_GlowingAgarilux18596",
+     "def": "RM_GlowingAgarilux",
+     "label": "Ithrani glowcap",
+     "category": "Plant"
+    }
+   ],
+   "ticksGame": 181,
+   "operation": {
+    "OperationId": "op_75de3f167a9c4acc9255c15fb19b23f5",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 597
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 181
+   }
+  }
+ },
+ {
+  "k": "ground",
+  "v": {
+   "success": true,
+   "message": "Set terrain to Soil on 140 cell(s).",
+   "terrainDef": "Soil",
+   "terrainLabel": "soil",
+   "layer": "top",
+   "cellsRequested": 140,
+   "cellsChanged": 140,
+   "cellsAlreadyCorrect": 0,
+   "cellsOutOfBounds": 0,
+   "cellsFailedVerify": 0,
+   "refreshed": true,
+   "samples": [
+    {
+     "x": 68,
+     "z": 70,
+     "before": "RM_TheRotGrass",
+     "after": "Soil",
+     "applied": true
+    },
+    {
+     "x": 68,
+     "z": 71,
+     "before": "RM_TheRotGrass",
+     "after": "Soil",
+     "applied": true
+    },
+    {
+     "x": 68,
+     "z": 72,
+     "before": "RM_TheRotGrass",
+     "after": "Soil",
+     "applied": true
+    },
+    {
+     "x": 68,
+     "z": 73,
+     "before": "RM_TheRotGrass",
+     "after": "Soil",
+     "applied": true
+    },
+    {
+     "x": 68,
+     "z": 74,
+     "before": "RM_TheRotGrass",
+     "after": "Soil",
+     "applied": true
+    },
+    {
+     "x": 68,
+     "z": 75,
+     "before": "RM_TheRotGrass",
+     "after": "Soil",
+     "applied": true
+    },
+    {
+     "x": 68,
+     "z": 76,
+     "before": "RM_TheRotGrass",
+     "after": "Soil",
+     "applied": true
+    },
+    {
+     "x": 68,
+     "z": 77,
+     "before": "RM_TheRotGrass",
+     "after": "Soil",
+     "applied": true
+    }
+   ],
+   "mapSize": {
+    "x": 250,
+    "z": 250
+   },
+   "ticksGame": 181,
+   "operation": {
+    "OperationId": "op_5dda969c05c342c9a4e9b2d2397d545f",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 52
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 181
+   }
+  }
+ },
+ {
+  "k": "plant_RM_FE_Plant_EmberGrass",
+  "v": {
+   "success": true,
+   "thingId": "Thing_RM_FE_Plant_EmberGrass44826",
+   "defName": "RM_FE_Plant_EmberGrass",
+   "label": "Ember grass",
+   "stackCount": 1,
+   "cell": {
+    "x": 71,
+    "z": 74
+   },
+   "operation": {
+    "OperationId": "op_b889334abec74fcf967f67904ef78e9b",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 12
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 181
+   }
+  }
+ },
+ {
+  "k": "plant_RM_FE_Plant_ScorchFruit",
+  "v": {
+   "success": true,
+   "thingId": "Thing_RM_FE_Plant_ScorchFruit44827",
+   "defName": "RM_FE_Plant_ScorchFruit",
+   "label": "Scorch-fruit pod",
+   "stackCount": 1,
+   "cell": {
+    "x": 73,
+    "z": 74
+   },
+   "operation": {
+    "OperationId": "op_b9645434493144fb8bce7237d6d917c0",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 14
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 181
+   }
+  }
+ },
+ {
+  "k": "plant_RM_FE_DeadGrass",
+  "v": {
+   "success": true,
+   "thingId": "Thing_RM_FE_DeadGrass44828",
+   "defName": "RM_FE_DeadGrass",
+   "label": "Dead ember grass",
+   "stackCount": 1,
+   "cell": {
+    "x": 75,
+    "z": 74
+   },
+   "operation": {
+    "OperationId": "op_0a7eada7f5784834b22d36557ac15c1a",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 0
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 181
+   }
+  }
+ },
+ {
+  "k": "plant_Plant_Grass",
+  "v": {
+   "success": true,
+   "thingId": "Thing_Plant_Grass44829",
+   "defName": "Plant_Grass",
+   "label": "Grass",
+   "stackCount": 1,
+   "cell": {
+    "x": 77,
+    "z": 74
+   },
+   "operation": {
+    "OperationId": "op_04feb702af48461da9bf7ceaff9adf63",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 3
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 181
+   }
+  }
+ },
+ {
+  "k": "shot",
+  "v": "D:\\ClaudeWork\\scratch\\rm17probes\\load2\\pyre_plants2__cell_rect.png"
+ }
+]

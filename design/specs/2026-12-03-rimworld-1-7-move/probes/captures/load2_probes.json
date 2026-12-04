@@ -1,0 +1,543 @@
+[
+ {
+  "k": "ground",
+  "v": {
+   "success": true,
+   "message": "Set terrain to Soil on 360 cell(s).",
+   "terrainDef": "Soil",
+   "terrainLabel": "soil",
+   "layer": "top",
+   "cellsRequested": 360,
+   "cellsChanged": 360,
+   "cellsAlreadyCorrect": 0,
+   "cellsOutOfBounds": 0,
+   "cellsFailedVerify": 0,
+   "refreshed": true,
+   "samples": [
+    {
+     "x": 100,
+     "z": 100,
+     "before": "RM_TheRotGrass",
+     "after": "Soil",
+     "applied": true
+    },
+    {
+     "x": 100,
+     "z": 101,
+     "before": "RM_TheRotGrass",
+     "after": "Soil",
+     "applied": true
+    },
+    {
+     "x": 100,
+     "z": 102,
+     "before": "RM_TheRotGrass",
+     "after": "Soil",
+     "applied": true
+    },
+    {
+     "x": 100,
+     "z": 103,
+     "before": "RM_TheRotGrass",
+     "after": "Soil",
+     "applied": true
+    },
+    {
+     "x": 100,
+     "z": 104,
+     "before": "RM_TheRotGrass",
+     "after": "Soil",
+     "applied": true
+    },
+    {
+     "x": 100,
+     "z": 105,
+     "before": "RM_TheRotGrass",
+     "after": "Soil",
+     "applied": true
+    },
+    {
+     "x": 100,
+     "z": 106,
+     "before": "RM_TheRotGrass",
+     "after": "Soil",
+     "applied": true
+    },
+    {
+     "x": 100,
+     "z": 107,
+     "before": "RM_TheRotGrass",
+     "after": "Soil",
+     "applied": true
+    }
+   ],
+   "mapSize": {
+    "x": 250,
+    "z": 250
+   },
+   "ticksGame": 1,
+   "operation": {
+    "OperationId": "op_a07f36122cd14be084fd0afcddb71dab",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 58
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 1
+   }
+  }
+ },
+ {
+  "k": "plant_RM_FE_Plant_EmberGrass",
+  "v": {
+   "success": true,
+   "thingId": "Thing_RM_FE_Plant_EmberGrass42992",
+   "defName": "RM_FE_Plant_EmberGrass",
+   "label": "Ember grass",
+   "stackCount": 1,
+   "cell": {
+    "x": 101,
+    "z": 101
+   },
+   "operation": {
+    "OperationId": "op_326df82ca95d43dd99aebfb2d04ace0e",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 14
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 1
+   }
+  }
+ },
+ {
+  "k": "plant_RM_FE_Plant_ScorchFruit",
+  "v": {
+   "success": true,
+   "thingId": "Thing_RM_FE_Plant_ScorchFruit42993",
+   "defName": "RM_FE_Plant_ScorchFruit",
+   "label": "Scorch-fruit pod",
+   "stackCount": 1,
+   "cell": {
+    "x": 103,
+    "z": 101
+   },
+   "operation": {
+    "OperationId": "op_42028f5078884eb8beda2911b955b82f",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 4
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 1
+   }
+  }
+ },
+ {
+  "k": "plant_RM_FE_DeadGrass",
+  "v": {
+   "success": true,
+   "thingId": "Thing_RM_FE_DeadGrass42994",
+   "defName": "RM_FE_DeadGrass",
+   "label": "Dead ember grass",
+   "stackCount": 1,
+   "cell": {
+    "x": 105,
+    "z": 101
+   },
+   "operation": {
+    "OperationId": "op_7af729370c114a478ebddbdfc50055b5",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 4
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 1
+   }
+  }
+ },
+ {
+  "k": "label_sites",
+  "v": {
+   "success": true,
+   "action": "get",
+   "field": "LabelSitesPatched",
+   "fieldKind": "static",
+   "value": "3",
+   "typeIdentity": {
+    "resolvedVia": "GenTypes",
+    "copiesInAppDomain": 1,
+    "assembly": "FireEcologyHook"
+   },
+   "ticksGame": 1,
+   "operation": {
+    "OperationId": "op_a8c34c0471d240c68befa65dc129c9c0",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 44
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 1
+   }
+  }
+ },
+ {
+  "k": "wreck_RM_WM_Autofarmer_Wrecked",
+  "v": {
+   "success": true,
+   "thingId": "Thing_RM_WM_Autofarmer_Wrecked42995",
+   "defName": "RM_WM_Autofarmer_Wrecked",
+   "label": "Wrecked autofarmer",
+   "stackCount": 1,
+   "cell": {
+    "x": 110,
+    "z": 102
+   },
+   "operation": {
+    "OperationId": "op_8aeab2da80fa4d18b2c555a19b42d4c4",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 36
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 1
+   }
+  }
+ },
+ {
+  "k": "wreck_RM_WM_AutomatedSmelter_Wrecked",
+  "v": {
+   "success": true,
+   "thingId": "Thing_RM_WM_AutomatedSmelter_Wrecked42996",
+   "defName": "RM_WM_AutomatedSmelter_Wrecked",
+   "label": "Wrecked automated smelter",
+   "stackCount": 1,
+   "cell": {
+    "x": 115,
+    "z": 102
+   },
+   "operation": {
+    "OperationId": "op_7c348342071948ec83ed5265e0ae55eb",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 40
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 1
+   }
+  }
+ },
+ {
+  "k": "ek_pawn",
+  "v": {
+   "success": true,
+   "message": "Spawned 1/1 Colonist in faction PlayerColony.",
+   "spawnedCount": 1,
+   "failedCount": 0,
+   "substitutedCount": 0,
+   "pawns": [
+    {
+     "ok": true,
+     "id": "Human42997",
+     "name": "Jay",
+     "kindRequested": "Colonist",
+     "kindActual": "Colonist",
+     "kindSubstituted": false,
+     "faction": "PlayerColony",
+     "hostile": false,
+     "x": 124,
+     "z": 104,
+     "spawned": true,
+     "xenotype": "Baseliner",
+     "xenotypeApplied": true
+    }
+   ],
+   "readBack": {
+    "ok": true,
+    "tool": "jawa/spawn_pawn",
+    "faults": [],
+    "frameOpen": 8032,
+    "frameReply": 8032,
+    "sameFrame": true,
+    "rows": 1,
+    "rowsWrong": 0,
+    "wrong": [],
+    "made": [
+     {
+      "op": "pawn",
+      "id": "Human42997",
+      "x": 124,
+      "z": 104,
+      "got": {
+       "cell": "124,104",
+       "faction": "PlayerColony",
+       "kind": "Colonist",
+       "spawned": "True",
+       "xenotype": "Baseliner"
+      }
+     }
+    ],
+    "leftBlocking": 0,
+    "leftKept": 0,
+    "left": [],
+    "digest": "f7ff564602f64a21"
+   },
+   "ticksGame": 1,
+   "operation": {
+    "OperationId": "op_fb44e4d5ba1943f593b1d894708cdba8",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 66
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 1
+   }
+  }
+ },
+ {
+  "k": "ek_before",
+  "v": {
+   "success": true,
+   "ticksGame": 1,
+   "paused": true,
+   "autoSettle": {
+    "installed": true,
+    "on": true,
+    "resets": 21,
+    "faults": 0
+   },
+   "pawns": [
+    {
+     "thingId": "Human42997",
+     "x": 124,
+     "z": 104,
+     "drawnX": 124.5,
+     "drawnZ": 104.5,
+     "offsetCells": 0.0,
+     "moving": false,
+     "framesSinceDraw": 1
+    }
+   ],
+   "notFound": [],
+   "operation": {
+    "OperationId": "op_130ca933b0f047679987baacd32b175d",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 46
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 1
+   }
+  }
+ },
+ {
+  "k": "ek_blast",
+  "v": {
+   "success": true,
+   "center": {
+    "x": 122,
+    "z": 104
+   },
+   "damType": "Bomb",
+   "radius": 2.9,
+   "damage": "def default (50)",
+   "explosiveDamageDefs": [
+    {
+     "def": "Flame",
+     "defaultDamage": 10,
+     "isExplosive": false
+    },
+    {
+     "def": "Burn",
+     "defaultDamage": 10,
+     "isExplosive": false
+    },
+    {
+     "def": "Extinguish",
+     "defaultDamage": 999999,
+     "isExplosive": false
+    },
+    {
+     "def": "Bomb",
+     "defaultDamage": 50,
+     "isExplosive": true
+    },
+    {
+     "def": "BombSuper",
+     "defaultDamage": 550,
+     "isExplosive": true
+    },
+    {
+     "def": "Smoke",
+     "defaultDamage": 0,
+     "isExplosive": false
+    },
+    {
+     "def": "Thump",
+     "defaultDamage": 5,
+     "isExplosive": true
+    },
+    {
+     "def": "Vaporize",
+     "defaultDamage": 800,
+     "isExplosive": false
+    },
+    {
+     "def": "AcidBurn",
+     "defaultDamage": 10,
+     "isExplosive": false
+    },
+    {
+     "def": "Stun",
+     "defaultDamage": 20,
+     "isExplosive": false
+    },
+    {
+     "def": "EMP",
+     "defaultDamage": 50,
+     "isExplosive": false
+    },
+    {
+     "def": "ToxGas",
+     "defaultDamage": 0,
+     "isExplosive": false
+    },
+    {
+     "def": "MechBandShockwave",
+     "defaultDamage": 50,
+     "isExplosive": false
+    },
+    {
+     "def": "ElectricalBurn",
+     "defaultDamage": 10,
+     "isExplosive": false
+    },
+    {
+     "def": "DeadlifeDust",
+     "defaultDamage": 0,
+     "isExplosive": false
+    },
+    {
+     "def": "NociosphereVaporize",
+     "defaultDamage": 800,
+     "isExplosive": false
+    },
+    {
+     "def": "MiningBomb",
+     "defaultDamage": 50,
+     "isExplosive": true
+    }
+   ],
+   "ticksGame": 1,
+   "operation": {
+    "OperationId": "op_3aed6e177d9546bcab35ddb11034cd21",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 115
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 1
+   }
+  }
+ },
+ {
+  "k": "step",
+  "v": {
+   "success": true,
+   "status": "completed",
+   "requestedTicks": 180,
+   "completedTicks": 180,
+   "remainingTicks": 0,
+   "path": "jawa/safe_advance",
+   "wallS": 3.636
+  }
+ },
+ {
+  "k": "ek_after",
+  "v": {
+   "success": true,
+   "ticksGame": 181,
+   "paused": true,
+   "autoSettle": {
+    "installed": true,
+    "on": true,
+    "resets": 89,
+    "faults": 0
+   },
+   "pawns": [
+    {
+     "thingId": "Human42997",
+     "x": 125,
+     "z": 104,
+     "drawnX": 125.5,
+     "drawnZ": 104.5,
+     "offsetCells": 0.0,
+     "moving": false,
+     "framesSinceDraw": 1
+    }
+   ],
+   "notFound": [],
+   "operation": {
+    "OperationId": "op_aaaef9a0c8f9466ca2c30b28082c68e3",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 61
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 181
+   }
+  }
+ },
+ {
+  "k": "ek_pawn_after",
+  "v": null
+ },
+ {
+  "k": "shot_all",
+  "v": "D:\\ClaudeWork\\scratch\\rm17probes\\load2\\load2_all__cell_rect.png"
+ }
+]

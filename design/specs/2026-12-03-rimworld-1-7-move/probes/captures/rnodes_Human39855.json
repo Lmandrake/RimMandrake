@@ -1,0 +1,99 @@
+{
+ "success": true,
+ "ticksGame": 18871,
+ "pawn": {
+  "thingId": "Human39855",
+  "x": 5,
+  "z": 5
+ },
+ "framesSinceDraw": 1,
+ "cameraRootSize": 8.0,
+ "drawPath": "nodes",
+ "bodyPos": [
+  5.5,
+  8.4389,
+  5.5
+ ],
+ "requests": [
+  {
+   "node": "Head",
+   "tag": "Head",
+   "worker": "PawnRenderNodeWorker_Head",
+   "material": "CutoutSkin_Male_Narrow_Wide_north",
+   "materialId": -42994,
+   "shader": "CutoutSkin",
+   "renderQueue": 2900,
+   "drawn": [
+    5.5,
+    8.4572,
+    5.34
+   ]
+  },
+  {
+   "node": "Hair",
+   "worker": "PawnRenderNodeWorker_FlipWhenCrawling",
+   "material": "CutoutHair_Mess_north",
+   "materialId": -43003,
+   "shader": "CutoutHair",
+   "renderQueue": 2900,
+   "drawn": [
+    5.5,
+    8.4616,
+    5.34
+   ]
+  },
+  {
+   "node": "Head wounds",
+   "worker": "PawnRenderNodeWorker_OverlayWounds",
+   "materialId": 0,
+   "renderQueue": -1,
+   "drawn": [
+    5.5,
+    8.4627,
+    5.34
+   ]
+  },
+  {
+   "node": "Status overlay",
+   "worker": "PawnRenderNodeWorker_OverlayStatus",
+   "materialId": 0,
+   "renderQueue": -1,
+   "drawn": [
+    5.5,
+    8.4755,
+    5.34
+   ]
+  },
+  {
+   "node": "Weapon/carried thing",
+   "worker": "PawnRenderNodeWorker_Carried",
+   "materialId": 0,
+   "renderQueue": -1,
+   "drawn": [
+    5.5,
+    8.4316,
+    5.5
+   ]
+  }
+ ],
+ "requestsRead": true,
+ "nodesY": {
+  "n": 2,
+  "min": 8.4572,
+  "max": 8.4616,
+  "centre": 8.4594
+ },
+ "operation": {
+  "OperationId": "op_fd77cb0628d847d79793059ad91863b5",
+  "Status": "Completed",
+  "Success": true,
+  "DurationMs": 52
+ },
+ "state": {
+  "programState": "Playing",
+  "hasCurrentGame": true,
+  "paused": true,
+  "timeSpeed": "Paused",
+  "tick": 18871
+ }
+}
