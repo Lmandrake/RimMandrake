@@ -191,10 +191,10 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
                      P.run(top, "merge-base", "--is-ancestor", pinned, newest, check=False).returncode == 0) else newest
     reading["tip"] = tip
     if pointer == tip:
-        state.update(tip=tip, finished=True, done=[])
+        state.update(tip=tip, finished=True, done=[], deadline_cut=[])
         return
     if state.get("tip") != tip:
-        state.update(tip=tip, done=[], new_reds={})
+        state.update(tip=tip, done=[], new_reds={}, deadline_cut=[])
     state["finished"] = False
     done = set(state.get("done", ()))
     on_main = state.setdefault("reds_on_main", {})
@@ -226,11 +226,19 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
         reading["selected"] = len(rows)
         todo = [t for t in rows if t not in done]
         rec = TB.record(top, root)
-        left_s = max(0.0, deadline - time.monotonic())
-        kept, left = TB.fit(todo, rec, left_s, first=[t for t in todo if t in set(changed or ())])
-        alone = False
-        if not kept and todo:       # nothing fits what is left: the first check runs alone past the budget, so a check
-            kept, left, alone = todo[:1], todo[1:], True    # longer than the budget cannot hold the pass for good
+        first = [t for t in todo if t in set(changed or ())]
+        retry = set(state.get("deadline_cut", ())) & set(todo)
+        if retry:
+            # The estimate admitted these checks, but the deadline cut them. Give one a full attempt.
+            kept = TB.order(retry, rec, first)[:1]
+            left = [t for t in todo if t not in kept]
+            alone = True
+        else:
+            left_s = max(0.0, deadline - time.monotonic())
+            kept, left = TB.fit(todo, rec, left_s, first=first)
+            alone = not kept and bool(todo)
+            if alone:
+                kept, left = todo[:1], todo[1:]
         reading["left"] = len(left)
         timings, fails, unmeasured = [], {}, set()
         for what in ("tree check", "pipeline check"):
@@ -242,6 +250,10 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
             fails.update(reds)
             unmeasured |= um
             timings += tm
+        retry.difference_update(kept)
+        if not alone and time.monotonic() >= deadline:
+            retry.update(unmeasured)
+        state["deadline_cut"] = sorted(retry)
         reading["ran"] = [t for t in kept if t not in unmeasured]
         reading["unmeasured"] = sorted(unmeasured)
         new = []

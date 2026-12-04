@@ -104,13 +104,19 @@ def guarding(root=None, now=None):
     if not p:
         return False, "no last-verified pointer (%s): today's full door" % why
     reading, rwhy = _read_json(os.path.join(root, READING_REL))
+    if reading.get("could_not_look"):
+        return False, "the tip check could not look (%s): today's full door" % reading["could_not_look"]
     age = _age_s(reading.get("at"), now)
     if age is None or age > TB.POINTER_FRESH_S:
         return False, "the tip check's last reading is %s: today's full door" % (
             "missing (%s)" % rwhy if age is None else "%d s old (over %d s)" % (age, TB.POINTER_FRESH_S))
     runners, _ = _read_json(os.path.join(root, RUNNERS_REL))
-    fresh = [r for r, v in runners.items() if isinstance(v, dict) and v.get("synced_at")
-             and (_age_s(v["synced_at"], now) or 1e18) <= TB.POINTER_FRESH_S and v.get("ok")]
+    fresh = []
+    for runner, sync in runners.items():
+        if isinstance(sync, dict) and sync.get("ok") and sync.get("pointer") == p["sha"]:
+            sync_age = _age_s(sync.get("synced_at"), now)
+            if sync_age is not None and sync_age <= TB.POINTER_FRESH_S:
+                fresh.append(runner)
     if not fresh:
         return False, "no runner clone synced to the pointer within %d s: today's full door" % TB.POINTER_FRESH_S
     return True, "the pointer %s guards (tip check read %d s ago; runner %s)" % (p["sha"][:12], age, fresh[0])

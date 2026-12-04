@@ -8,6 +8,7 @@ import contextlib
 import io
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -79,7 +80,7 @@ def make_guarding(root=ROOT, runner="/runner", age=0):
     at = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(time.time() - age))
     VP._write_json(os.path.join(root, VP.POINTER_REL), {"sha": "a" * 40, "at": at})
     VP._write_json(os.path.join(root, VP.READING_REL), {"at": at})
-    VP._write_json(os.path.join(root, VP.RUNNERS_REL), {runner: {"synced_at": at, "ok": True}})
+    VP._write_json(os.path.join(root, VP.RUNNERS_REL), {runner: {"synced_at": at, "ok": True, "pointer": "a" * 40}})
 
 
 def check_script(tree, name, body):
@@ -233,7 +234,7 @@ def t_budget_waits_for_the_pointer():
     VP._write_json(os.path.join(ROOT, VP.READING_REL), {"at": stale})
     ok(not VP.guarding(ROOT)[0], "a stale tip reading (the runner fresh): no guard")
     make_guarding(age=0)
-    VP._write_json(os.path.join(ROOT, VP.RUNNERS_REL), {"/runner": {"synced_at": stale, "ok": True}})
+    VP._write_json(os.path.join(ROOT, VP.RUNNERS_REL), {"/runner": {"synced_at": stale, "ok": True, "pointer": "a" * 40}})
     ok(not VP.guarding(ROOT)[0], "a stale runner sync (the reading fresh): no guard")
     make_guarding(age=0)
     ok(VP.guarding(ROOT)[0], "a fresh pointer, reading and runner: the pointer guards (%s)" % (VP.guarding(ROOT),))
@@ -248,6 +249,17 @@ def t_budget_waits_for_the_pointer():
     with mock.patch.object(P, "RM_ROOT", ROOT):
         b, out = quiet(P.door_budget, TMP)
     ok(b is None and "today's full checks" in out, "with no pointer the door runs today's full checks: %r" % out)
+
+
+def t_guard_requires_current_runner_and_successful_reading():
+    fresh_root()
+    make_guarding()
+    VP.write("b" * 40, ROOT)
+    ok(not VP.guarding(ROOT)[0], "a runner synced to the previous pointer cannot guard the current pointer")
+    make_guarding()
+    VP._write_json(os.path.join(ROOT, VP.READING_REL),
+                   {"at": VP._now_iso(), "could_not_look": "git fetch: offline"})
+    ok(not VP.guarding(ROOT)[0], "a failed tip reading cannot guard the pointer")
 
 
 def t_one_setting_restores_today():
@@ -296,10 +308,10 @@ def land(clone, text, msg):
     return git(clone, "rev-parse", "HEAD")
 
 
-def run_tip(clone, alarms):
+def run_tip(clone, alarms, **kwargs):
     with mock.patch.object(P, "full_head_tree", side_effect=lambda top, rev, **k: _checkout(top, rev)), \
             mock.patch.object(P, "RM_ROOT", ROOT), mock.patch.object(P, "refresh_reds", return_value={}):
-        reading, out = quiet(TC.check, clone, root=ROOT, alarm_fn=lambda top, t, why, rev: alarms.append((t, why, rev)))
+        reading, out = quiet(TC.check, clone, root=ROOT, alarm_fn=lambda top, t, why, rev: alarms.append((t, why, rev)), **kwargs)
     return reading, out
 
 
@@ -335,12 +347,54 @@ def t_tip_check_moves_the_pointer_on_green():
     ok(reading["ran"] == ["check_a.py"], "the range's check ran: %s" % reading["ran"])
     with open(os.path.join(ROOT, TB.TIP_RECORD_REL)) as f:
         ok(any("check_a.py" in ln for ln in f), "the run is in the tip check's record")
-    # a cut pass goes on at the next run, on the same tip
+    # If the first check is estimated to be too long, it still runs alone.
     fresh_root()
     VP.write(first, ROOT)
     with mock.patch.object(TC.TB, "fit", side_effect=lambda todo, rec, s, first=(): ([], list(todo))):
         r1, _ = run_tip(clone, alarms)
     ok(r1["moved"] and r1["ran"] == ["check_a.py"], "nothing fits: one check still runs alone: %s" % r1["ran"])
+
+
+def t_tip_check_resumes_pinned_pass():
+    fresh_root()
+    _, clone = tip_fixture()
+    first = git(clone, "rev-parse", "HEAD")
+    VP.write(first, ROOT)
+    write(os.path.join(clone, "check_b.py"), "print('ok')\n")
+    write(os.path.join(clone, P.TREE_CHECKS), json.dumps(
+        {"checks": [{"test": t, "inputs": ["a.txt"]} for t in ("check_a.py", "check_b.py")]}))
+    git(clone, "add", "-A")
+    git(clone, "commit", "-qm", "add second check")
+    pinned = land(clone, "still good", "change both checks' input")
+    with mock.patch.object(TC.TB, "fit", side_effect=lambda todo, *a, **k: (sorted(todo)[:1], sorted(todo)[1:])):
+        r1, _ = run_tip(clone, [])
+        newest = land(clone, "also good", "advance main during the pass")
+        r2, _ = run_tip(clone, [])
+    ok(r1["ran"] == ["check_a.py"] and not r1["moved"], "the first run cuts the pass after one check")
+    ok(r2["tip"] == pinned and r2["newest"] == newest and r2["ran"] == ["check_b.py"] and VP.sha(ROOT) == pinned,
+       "the next run finishes the pinned pass without repeating a completed check: %s" % r2)
+
+
+def t_tip_check_retries_deadline_cut_alone():
+    fresh_root()
+    _, clone = tip_fixture()
+    first = git(clone, "rev-parse", "HEAD")
+    VP.write(first, ROOT)
+    tip = land(clone, "still good", "check takes longer than its record")
+    clock = types.SimpleNamespace(monotonic=lambda: clock.now, now=0.0)
+
+    def run_check(tree, checks, what, timeout_s, deadline):
+        if deadline is not None:
+            clock.now = deadline
+            return {}, {"check_a.py"}, []
+        return {}, set(), []
+
+    with mock.patch.object(TC, "time", clock), mock.patch.object(TC, "_run", side_effect=run_check):
+        r1, _ = run_tip(clone, [])
+        r2, _ = run_tip(clone, [])
+    ok(r1["unmeasured"] == ["check_a.py"] and not r1["moved"], "the underestimated check is cut at the deadline")
+    ok(r2["green"] == ["check_a.py"] and VP.sha(ROOT) == tip,
+       "the deadline-cut check next runs alone and can finish the pass: %s" % r2)
 
 
 def t_tip_check_red_holds_the_pointer():
@@ -469,6 +523,38 @@ def t_left_out_goes_to_the_weekly_pass():
     ok("--nightly --remainder" in unit, "the weekly unit runs the remainder pass")
 
 
+def t_weekly_service_reports_failure():
+    unit = read(os.path.join(HERE, "systemd", "rm-selftests-weekly.service"))
+    exec_start = next(line.split("=", 1)[1] for line in unit.splitlines() if line.startswith("ExecStart="))
+    command = shlex.split(exec_start.replace("%%", "%"))
+    with tempfile.TemporaryDirectory(dir=TMP) as work:
+        write(os.path.join(work, "python3"), "#!/bin/sh\nexit 1\n", mode=0o755)
+        result = subprocess.run(command, cwd=work, env=dict(os.environ, PATH=work + os.pathsep + os.environ["PATH"]),
+                                capture_output=True, text=True)
+        log = read(os.path.join(work, "Transient", "selftests_weekly.log"))
+    ok("exit 1" in log and result.returncode == 1,
+       "the weekly wrapper logs and returns the failed run's status: %s" % result.returncode)
+
+
+def t_record_skips_malformed_tip_line():
+    fresh_root()
+    path = os.path.join(ROOT, TB.TIP_RECORD_REL)
+    write(path, '{"checks":42}\n{"checks":[{"test":"good.py","rc":0,"s":2}]}\n')
+    rec = TB.Record()
+    TB.read_tip(path, rec)
+    ok(rec.skipped == 1 and rec.runs == {"good.py": 1}, "a malformed tip line is skipped and counted")
+
+
+def t_nightly_catch_requires_previous_night_pass():
+    fresh_root()
+    path = os.path.join(ROOT, TB.NIGHTLY_RECORD_REL)
+    write(path, '{"tests":{"deferred.py":["PASS",1]}}\n{"tests":{"other.py":["PASS",1]}}\n'
+                '{"tests":{"deferred.py":["FAIL",1],"other.py":["FAIL",1]}}\n')
+    rec = TB.Record()
+    TB.read_nightly(path, rec)
+    ok(rec.catches == {"deferred.py": 0, "other.py": 1}, "only a pass in the immediately preceding night earns a catch")
+
+
 def t_record_counts_catches_not_noise():
     d = os.path.join(TMP, "logs")
     os.makedirs(d, exist_ok=True)
@@ -502,9 +588,10 @@ def t_record_counts_catches_not_noise():
 
 TESTS = [t_door_fits_its_budget, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
          t_door_cuts_a_check_at_the_budget, t_a_red_at_the_door_still_refuses, t_budget_waits_for_the_pointer,
-         t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer,
-         t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code, t_runner_sync_is_one_command,
-         t_nightly_fits_one_hour, t_left_out_goes_to_the_weekly_pass, t_record_counts_catches_not_noise]
+         t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer,
+         t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code, t_runner_sync_is_one_command,
+         t_nightly_fits_one_hour, t_left_out_goes_to_the_weekly_pass, t_weekly_service_reports_failure,
+         t_record_skips_malformed_tip_line, t_nightly_catch_requires_previous_night_pass, t_record_counts_catches_not_noise]
 
 
 def main():

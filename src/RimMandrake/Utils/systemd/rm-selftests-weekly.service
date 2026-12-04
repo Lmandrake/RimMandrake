@@ -11,4 +11,4 @@ Description=RimMandrake weekly remainder pass of the nightly (run_selftests.py -
 Type=oneshot
 WorkingDirectory=/home/mandrake/rm/bench
 Nice=15
-ExecStart=/bin/sh -c 'mkdir -p Transient && LOG=Transient/selftests_weekly.log; printf "\n=== %%s weekly remainder\n" "$(date -u +%%Y-%%m-%%dT%%H:%%M:%%SZ)" >>"$LOG"; python3 src/RimMandrake/Utils/run_selftests.py --nightly --remainder >Transient/selftests_weekly.last 2>&1; rc=$?; tail -40 Transient/selftests_weekly.last >>"$LOG"; printf "exit %%s\n" "$rc" >>"$LOG";'
+ExecStart=/bin/sh -c 'mkdir -p Transient && LOG=Transient/selftests_weekly.log; printf "\n=== %%s weekly remainder\n" "$(date -u +%%Y-%%m-%%dT%%H:%%M:%%SZ)" >>"$LOG"; python3 src/RimMandrake/Utils/run_selftests.py --nightly --remainder >Transient/selftests_weekly.last 2>&1; rc=$?; tail -40 Transient/selftests_weekly.last >>"$LOG"; printf "exit %%s\n" "$rc" >>"$LOG"; exit "$rc";'

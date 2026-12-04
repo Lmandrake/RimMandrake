@@ -161,11 +161,16 @@ def read_door(path, rec):
 def read_tip(path, rec):
     """The tip check's record: each check run; a confirmed new red is a catch."""
     for doc in _lines(path, rec):
-        new = set(doc.get("new_reds") or ())
-        for c in doc.get("checks") or ():
-            if isinstance(c, dict) and isinstance(c.get("test"), str):
-                s = c.get("s")
-                rec.add_run(c["test"], s if isinstance(s, (int, float)) else None, 1.0 if c["test"] in new else 0.0)
+        checks, new_reds = doc.get("checks"), doc.get("new_reds", [])
+        if (not isinstance(checks, list) or not isinstance(new_reds, list)
+                or any(not isinstance(t, str) for t in new_reds)
+                or any(not isinstance(c, dict) or not isinstance(c.get("test"), str) for c in checks)):
+            rec.skipped += 1
+            continue
+        new = set(new_reds)
+        for c in checks:
+            s = c.get("s")
+            rec.add_run(c["test"], s if isinstance(s, (int, float)) else None, 1.0 if c["test"] in new else 0.0)
 
 
 def read_nightly(path, rec):
@@ -177,6 +182,7 @@ def read_nightly(path, rec):
         if not isinstance(tests, dict):
             rec.skipped += 1
             continue
+        this_night = {}
         for t, row in tests.items():
             if not (isinstance(row, list) and len(row) == 2):
                 rec.skipped += 1
@@ -184,7 +190,8 @@ def read_nightly(path, rec):
             state, s = row
             catch = 1.0 if (state == "FAIL" and last.get(t) == "PASS") else 0.0
             rec.add_run(t, s if isinstance(s, (int, float)) else None, catch)
-            last[t] = state
+            this_night[t] = state
+        last = this_night
 
 
 def door_log_path(top):
