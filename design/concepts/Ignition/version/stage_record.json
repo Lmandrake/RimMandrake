@@ -105,9 +105,9 @@
     "offline_build": {
       "card": "offline_build",
       "by": "program",
-      "commit": "88a1be1b80279d4c09fec2a3a9e5be6a54202ad9",
-      "at": "2026-12-03T02:36:16Z",
-      "why": "every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-ignition-eighteen-1796262163, which goes on",
+      "commit": "ed16e2c12379d9f6fd3a20558e6fd16860af909d",
+      "at": "2026-12-04T20:32:57Z",
+      "why": "its exit reads met on the mod now",
       "version": "0.1.0"
     },
     "blind_challenge": {
