@@ -368,6 +368,103 @@ def t_a_run_whose_finish_never_ran_is_swept():
           and "OnUnitInactiveSec=1h" in tmr and "rm-clone-return.timer" in ins, "%s | %s | %s" % (ex, tmr[-60:], ins[-80:]))
 
 
+def t_a_borrowed_clones_transcripts_land_and_the_clone_stays():
+    """RIMMANDRAKE_LAND_TRANSCRIPTS_OF_BORROWED_CLONE_RUNS_AT_END (2026-12-04): the Ignition builder ran in a clone the
+    Conductor gave with --clone; return_clone left it alone before conversations_land.py, six transcripts stayed
+    untracked, and disk.pool_breach rang for a stranded clone after an idle hour. Real git: a bare origin, a borrowed
+    clone outside the pool with one untracked transcript, a tracked edit and an untracked file of another run. The return
+    lands the transcript on origin/main and moves nothing in the clone: HEAD, index, status, no stash; the clone is not
+    returned, bundled or deleted. A borrowed clone that a process works in gets no step at all."""
+    utils = os.path.join(os.path.dirname(HERE), "Utils")
+    base = os.path.join(TMP, "borrowed")
+    os.makedirs(base)
+
+    def git(c, *a):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=c, check=True,
+                              capture_output=True, text=True).stdout
+    origin = os.path.join(base, "o.git")
+    git(base, "init", "-q", "--bare", "-b", "main", origin)
+    seed = os.path.join(base, "seed")
+    git(base, "clone", "-q", origin, seed)
+    os.makedirs(os.path.join(seed, "src", "RimMandrake", "Utils"))
+    for f in ("conversations_land.py", "land.sh", "seat_sync.py"):     # seat_sync: what LAND_SYNC=0 must keep from running
+        shutil.copy2(os.path.join(utils, f), os.path.join(seed, "src", "RimMandrake", "Utils", f))
+    with open(os.path.join(seed, "work.txt"), "w") as f:
+        f.write("base\n")
+    git(seed, "add", "-A")
+    git(seed, "commit", "-qm", "base")
+    git(seed, "push", "-q", "origin", "HEAD:main")
+    rel = "conversations/2026-12-04-borrowed-run.md"
+
+    def borrowed(name, busy_too=False):
+        N[0] += 1
+        item = ITEM % N[0]
+        c = os.path.join(base, "scratch", "BENCH", name)
+        git(base, "clone", "-q", origin, c)
+        git(c, "config", "user.name", "t")
+        git(c, "config", "user.email", "t@t")
+        os.makedirs(os.path.join(c, "conversations"), exist_ok=True)
+        with open(os.path.join(c, rel), "w") as f:
+            f.write("# a transcript of %s\n" % name)
+        with open(os.path.join(c, "work.txt"), "a") as f:
+            f.write("another run's edit, not committed\n")
+        with open(os.path.join(c, "other_run.txt"), "w") as f:
+            f.write("another run's new file\n")
+        now = time.time()
+        unit = DH.unit_name("BENCH", item, now)
+        DH.write_record({"unit": unit, "seat": "BENCH", "item": item, "clone": c, "clone_how": "given " + c,
+                         "model": "opus", "at": now - 30, "state": os.environ["RM_DISPATCHER_STATE"],
+                         "status": "finished", "result": "success (exited 0)", "ended": now,
+                         "out": os.path.join(TMP, unit + ".out.json"), "err": os.path.join(TMP, unit + ".err")})
+        return unit, c
+
+    def shape(c):
+        return (git(c, "rev-parse", "HEAD"), git(c, "status", "--porcelain=v1", "--untracked-files=all"),
+                git(c, "stash", "list"), git(c, "ls-files", "-s"))     # the index's content: a stat refresh is no move
+
+    def on_origin():
+        r = subprocess.run(["git", "--git-dir", origin, "show", "main:" + rel], capture_output=True, text=True)
+        return r.stdout if r.returncode == 0 else None
+
+    calls, seen = [], []
+
+    def rec_runner(argv, **kw):
+        calls.append(list(argv))
+        return subprocess.run(argv, **kw)
+
+    def rec_evictor(item, clone, before=None):
+        seen.append(clone)
+        return evictor(item, clone, before)
+
+    def quiet_scan(unit, since=None):
+        return [], None
+    held = os.environ.pop("RM_ROLE_UNIT", None)     # the return unit carries no run marker (return_argv)
+    try:
+        unit, c = borrowed("busy_clone")
+        before = shape(c)
+        rc, text = DH.return_clone(unit, runner=rec_runner, evictor=rec_evictor, busy=lambda x: True, scan=quiet_scan)
+        check("a-borrowed-clones-transcripts-land-and-the-clone-stays: a borrowed clone a process works in gets no step",
+              calls == [] and seen == [] and on_origin() is None and shape(c) == before and os.path.isdir(c),
+              "%s | %s" % (text, calls))
+        shutil.rmtree(c)
+
+        unit, c = borrowed("free_clone")
+        before = shape(c)
+        rc, text = DH.return_clone(unit, runner=rec_runner, evictor=rec_evictor, busy=lambda x: False, scan=quiet_scan)
+        rec = DH.read_record(unit) or {}
+        check("a-borrowed-clones-transcripts-land-and-the-clone-stays: the transcript is on origin/main",
+              rc == 0 and on_origin() == "# a transcript of free_clone\n", "%s | %s" % (text, rec.get("return_steps")))
+        check("a-borrowed-clones-transcripts-land-and-the-clone-stays: the clone's HEAD, index, status and stash are as they were",
+              shape(c) == before, "%s | %s" % (before[1], shape(c)[1]))
+        check("a-borrowed-clones-transcripts-land-and-the-clone-stays: the clone is not returned, bundled or deleted",
+              os.path.isdir(c) and seen == [] and not rec.get("returned") and not rec.get("bundle"), text)
+        check("a-borrowed-clones-transcripts-land-and-the-clone-stays: the conversations step is the only step",
+              [os.path.basename(a[1]) if a[0] == "python3" else a[0] for a in calls] == ["conversations_land.py"], calls)
+    finally:
+        if held is not None:
+            os.environ["RM_ROLE_UNIT"] = held
+
+
 def main():
     try:
         for t in (t_a_leftover_child_is_ended_and_the_clone_returned, t_the_runs_own_stop_step_is_waited_for_never_killed,
@@ -375,7 +472,8 @@ def main():
                   t_another_units_marker_is_not_this_runs, t_a_blind_scan_kills_nothing,
                   t_a_child_of_another_users_process_does_not_blind_the_scan,
                   t_a_reused_det_clone_takes_the_seat_identity, t_role_launch_scan_rules_out_zombies,
-                  t_a_return_that_never_ran_is_swept, t_a_run_whose_finish_never_ran_is_swept):
+                  t_a_return_that_never_ran_is_swept, t_a_run_whose_finish_never_ran_is_swept,
+                  t_a_borrowed_clones_transcripts_land_and_the_clone_stays):
             try:
                 t()
             except Exception as e:  # noqa: BLE001

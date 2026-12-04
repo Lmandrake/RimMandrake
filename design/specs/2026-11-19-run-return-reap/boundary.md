@@ -1,6 +1,7 @@
 # BOUNDARY: a run's clone at its return and its reuse, Design Version 0.1.0
 
-Code: `detached_helper.reap_leftovers` and its call in `detached_helper.return_clone`
+Code: `detached_helper.reap_leftovers` and its call in `detached_helper.return_clone`, and
+`detached_helper.land_borrowed_transcripts`
 (`src/RimMandrake/rimflow/detached_helper.py`); the marker scan is `role_launch.scan_marked`; the hourly clock is
 `src/RimMandrake/Utils/systemd/rm-clone-return.service` and `src/RimMandrake/Utils/systemd/rm-clone-return.timer`; SteveDesktop's own copy of the hourly clock is
 `infrastructure/stevedesktop/clone_return/install.sh`, `infrastructure/stevedesktop/clone_return/rm-clone-return.service`
@@ -19,6 +20,8 @@ command still running when the run ends is killed. Each promise has a test of it
 - **a-finished-run-record.** A record with `status` finished, `unit`, `at` and a pool clone it owns (`owns_clone`).
 - **a-dead-run-record.** A record with `status` launching or running, `unit` and `at`, whose unit this machine reads
   inactive, failed or not found (`detached_helper.unit_reading` "dead"), and a pool clone it owns.
+- **a-finished-run-in-a-borrowed-clone.** A record with `status` finished whose clone the helper does not own (given with
+  `--clone`, or any other path): `owns_clone` is false.
 - **marked-processes.** Processes of this uid whose environ holds `RM_ROLE_UNIT=<unit>` exactly.
 
 ## DOES NOT SURVIVE (not promised)
@@ -60,6 +63,15 @@ command still running when the run ends is killed. Each promise has a test of it
   (measured 2026-11-27: errno 13; it blinded 11 of 90 scans, and 7 publishes went red on
   `a-leftover-child-is-ended-and-the-clone-returned`). A same-uid parent, or one that cannot be read, still makes the
   scan blind.
+
+- **a-borrowed-clones-transcripts-land-and-the-clone-stays.** For a-finished-run-in-a-borrowed-clone, the return step
+  lands the clone's new or changed `conversations/*.md` on origin/main with `conversations_land.py --apply` and
+  `LAND_SYNC=0`: land.sh builds the commit in a temporary index from origin/main and does not run seat_sync, so the
+  clone's HEAD, index, files and stash stay as they are for any other run that works in it. The clone is not returned,
+  bundled or deleted, and no other step runs (no shard publish, no `./sync`). A borrowed clone that a process works in,
+  or that another live run holds, gets no step at all. Seen 2026-12-04: six transcripts of the Ignition builder stayed
+  untracked in a clone given with `--clone`, and disk.pool_breach rang for a stranded clone after an idle hour
+  (RIMMANDRAKE_LAND_TRANSCRIPTS_OF_BORROWED_CLONE_RUNS_AT_END).
 
 - **a-reused-det-clone-takes-the-seat-identity.** `take_clone` on a standing `<ITEM>.det` clone gives it the seat clone's
   repo-local `user.email` (`scratch_clone.set_identity`), as a newly made clone gets

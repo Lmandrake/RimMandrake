@@ -1174,6 +1174,37 @@ def kept_why(rec, reason, root=None):
     return "kept %s: %s" % (rec["clone"], reason)
 
 
+def land_borrowed_transcripts(rec, runner=subprocess.run, busy=None, root=None, scan=None, cgroup_of=None):
+    """A finished run in a clone the helper does not own (given with --clone, or any other path): its session transcripts
+    reach origin/main, and nothing else happens to the clone. conversations_land.py --apply lands them through land.sh -m,
+    which builds the commit in a temporary index from origin/main; LAND_SYNC=0 skips land.sh's seat_sync, so the clone's
+    HEAD, index, files and stash stay as they are for any other run that works in it. The clone is never returned, bundled
+    or deleted. A run not finished, another live run on the clone, or a process working in it: no step (as before).
+    RIMMANDRAKE_LAND_TRANSCRIPTS_OF_BORROWED_CLONE_RUNS_AT_END. -> (exit code, text)."""
+    clone = rec["clone"]
+    left = "left alone: %s is not a pool clone this helper made (%s)" % (clone, rec.get("clone_how", "-"))
+    land = os.path.join(clone, "src", "RimMandrake", "Utils", "conversations_land.py")
+    if rec.get("status") != "finished" or not os.path.exists(land):
+        return 0, left
+    if other_users(rec, root, runner):
+        return 0, left + "; another live run holds it: its transcripts wait"
+    reaped = reap_leftovers(rec, scan, cgroup_of=cgroup_of)      # the run's own leftovers: they are not "a process working in it"
+    if (busy or clone_busy)(clone):
+        return 0, left + "; a process is working in it: its transcripts wait%s" % ("; " + reaped if reaped else "")
+    steps = [reaped] if reaped else []
+    # budget: danger=a hung landing holds the return unit; the same bound as return_clone's own conversations step
+    r = runner(["python3", land, "--apply"], cwd=clone, capture_output=True, text=True, timeout=3000,
+               stdin=subprocess.DEVNULL, env=dict(os.environ, LAND_SYNC="0"))
+    steps.append("conversations exit %d" % r.returncode)
+    if r.returncode:
+        steps.append("conversations: " + _tail(r))
+    latest = read_record(rec["unit"], root)
+    if latest is not None:
+        latest["return_steps"] = steps
+        write_record(latest, root)
+    return 0, left + "; its transcripts: " + "; ".join(steps)     # as return_clone: a failed landing is said in the steps
+
+
 def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None, publish_ledger=True, root=None, log_path=None,
                  scan=None, cgroup_of=None):
     """The run's last step. -> (exit code, text). Gives the pool clone back after landing what can land and bundling the
@@ -1186,7 +1217,7 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
         return 0, "already returned %s" % unit
     clone, seat, item = rec["clone"], rec["seat"], rec["item"]
     if not owns_clone(rec):
-        return 0, "left alone: %s is not a pool clone this helper made (%s)" % (clone, rec.get("clone_how", "-"))
+        return land_borrowed_transcripts(rec, runner, busy, root, scan, cgroup_of)
     if rec.get("status") != "finished":
         return 0, "kept %s: the run is %s, not finished (its finish step has not recorded it)" % (clone, rec.get("status"))
     mates = other_users(rec, root, runner)

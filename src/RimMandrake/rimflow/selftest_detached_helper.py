@@ -489,9 +489,11 @@ def _test_return():
     unit, clone = det_clone("GIVEN_CLONE", how="given /somewhere")
     calls, run = sh_runner()
     seen, ev = fake_evictor()
-    rc, text = DH.return_clone(unit, now=T0, runner=run, evictor=ev, busy=not_busy)
-    check(rc == 0 and "left alone" in text and seen == [] and calls == [] and os.path.isdir(clone),
-          "return: a clone the caller gave with --clone is left alone")
+    rc, text = DH.return_clone(unit, now=T0, runner=run, evictor=ev, busy=not_busy, scan=lambda u, since=None: ([], None))
+    names = [os.path.basename(c[1]) if c[0] == "python3" else c[0] for c in calls]
+    check(rc == 0 and "left alone" in text and seen == [] and names == ["conversations_land.py"] and os.path.isdir(clone)
+          and not DH.read_record(unit).get("returned"),
+          "return: a clone the caller gave with --clone is left alone but for its transcripts (%s)" % names)
     unit, clone = det_clone("ELSEWHERE", path=os.path.join(TMP, "not_the_pool", "ELSEWHERE.det"))
     seen, ev = fake_evictor()
     rc, text = DH.return_clone(unit, now=T0, runner=run, evictor=ev, busy=not_busy)
