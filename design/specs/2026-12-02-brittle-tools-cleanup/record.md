@@ -427,3 +427,11 @@ Fixed: 0df1f0d9327
 - **Cost:** The next launch on the item was refused until the Conductor killed the attempt by hand.
 - **Act then:** `_launch_on_host` now writes `launch_failed` with the host's line when the host exits 1 and its lookup reads empty (`RIMMANDRAKE_RESTORE_STEVEDESKTOP_CLONE_ROOM_POOL_REFUSES_NEW_RUNS`, test `t_a_failed_host_clone_ends_launch_failed`).
 - **Tools:** `src/RimMandrake/rimflow/detached_helper.py` (`_launch_on_host`), `src/RimMandrake/rimflow/run_host.py` (`lookup_attempt`, `remote_status`).
+
+### The scratch reaper keeps a clone forever because the note of a done item names its path
+
+- **Form:** A reaper treats any ledger line that names a path as a live claim on the path. It does not ask whether the item that wrote the line is still open, so an old note keeps a dead clone forever.
+- **Seen:** 2026-12-04, 8:04 AM PST, SteveDesktop. `scratch_reap.py` logged `REFUSE clone 1.4 GB` for `scratch/BENCH/cx-rimmandrake-feed-designer-bare-1796149974` (idle since 2026-12-01) because a PROGRESS note on `RIMMANDRAKE_GROW_STEVEDESKTOP_WORK_DISK_POOL_REFUSES_NEW_CLONES` (done) named it. The clone held no unlanded work: its HEAD was on main, and its 39 intent-to-add files equalled main byte for byte. MEASURED with `git hash-object` against the runner's HEAD.
+- **Cost:** 1.4 GB of the 79 GB run disk for three days, while the pool refused clones.
+- **Act then:** Removed by hand in `RIMMANDRAKE_RESTORE_STEVEDESKTOP_CLONE_ROOM_POOL_REFUSES_NEW_RUNS`.
+- **Tools:** `src/RimMandrake/Utils/scratch_reap.py` (the ledger-names-it refusal).
