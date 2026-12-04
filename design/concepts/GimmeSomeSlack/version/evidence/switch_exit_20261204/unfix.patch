@@ -1,0 +1,18 @@
+--- a/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs
++++ b/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs
+@@ -4220,7 +4220,6 @@
+             double skew = r.Range(-StripSkew, StripSkew);
+             // a strip whose lead goes into the power switch beside it lies square, its lead on the switch stub's axis (OnSwitchAxis)
+             MachineInfo sw = upstream != null ? SwitchBeside(g, upstream, v, nd, lead) : null;
+-            if (sw != null) skew = 0;
+             V2 along = CordAudit.Rot(AsV2(lead), skew), side = CordAudit.Rot(AsV2(faces), skew);
+             // the plugs stand out on the sockets' side: the strip sits back a little, so strip and plugs centre on the node
+             // one plugged into the wall stands back from it a little, so its lead is a short cord and not its nub pressed on the outlet
+@@ -4230,7 +4229,6 @@
+                 CordNode far = g.Nodes[upstream.A == v ? upstream.B : upstream.A];
+                 if (far.Type == NodeType.StubWall) centre = OnWallLeadArc(centre, along, side, far);
+             }
+-            if (sw != null) centre = OnSwitchAxis(centre, along, side, sw);
+             return new StripPose
+             {
+                 Centre = centre,

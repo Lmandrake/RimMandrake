@@ -4218,6 +4218,9 @@ namespace RimMandrake.GimmeSomeSlack.Core
             Cell free = new Cell(-lead.X, -lead.Z), back = new Cell(-faces.X, -faces.Z);
             bool hasBack = arms.Contains(back), hasFree = arms.Contains(free), hasFace = arms.Contains(faces);
             double skew = r.Range(-StripSkew, StripSkew);
+            // a strip whose lead goes into the power switch beside it lies square, its lead on the switch stub's axis (OnSwitchAxis)
+            MachineInfo sw = upstream != null ? SwitchBeside(g, upstream, v, nd, lead) : null;
+            if (sw != null) skew = 0;
             V2 along = CordAudit.Rot(AsV2(lead), skew), side = CordAudit.Rot(AsV2(faces), skew);
             // the plugs stand out on the sockets' side: the strip sits back a little, so strip and plugs centre on the node
             // one plugged into the wall stands back from it a little, so its lead is a short cord and not its nub pressed on the outlet
@@ -4227,6 +4230,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 CordNode far = g.Nodes[upstream.A == v ? upstream.B : upstream.A];
                 if (far.Type == NodeType.StubWall) centre = OnWallLeadArc(centre, along, side, far);
             }
+            if (sw != null) centre = OnSwitchAxis(centre, along, side, sw);
             return new StripPose
             {
                 Centre = centre,
@@ -4236,6 +4240,28 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 SocketOfFreeArm = hasFree ? (hasBack ? 1 : 0) : -1,
                 SocketOfSocketArm = hasFace ? 2 : -1,
             };
+        }
+
+        /// <summary>The power switch (a side-port machine) in the cell the strip's lead arm points at, when the strip's lead edge goes to it; else null.</summary>
+        private static MachineInfo SwitchBeside(CordGraph g, CordEdge upstream, VId v, CordNode nd, Cell lead)
+        {
+            CordNode far = g.Nodes[upstream.A == v ? upstream.B : upstream.A];
+            MachineInfo m = far.IsMachine ? far.Machine : null;
+            if (m == null || !m.SidePorts) return null;
+            return m.Contains(new Cell(nd.Cell.X + lead.X, nd.Cell.Z + lead.Z)) ? m : null;
+        }
+
+        /// <summary>RIMMANDRAKE_STRAIGHTEN_SLACK_SWITCH_CORD_EXIT_HIS_STATION_THREE (the owner, ArchBig, 2026-12-04, walk station 3: "cord angle emerges misaligned
+        /// with a cord stump in the art"). A strip beside a power switch feeds it by its nub, straight along the strip (StripNub): a skewed strip, or one set back
+        /// across its axis, sent the cord into the switch's stub up to StripSkew off the stub's line (5.9 degrees at station 3), and a cord shorter than a quarter
+        /// cell cannot turn back onto the stub without a kink. So the strip lies square (skew 0) and slides sideways, at most <see cref="StripArcSlide"/>, until its
+        /// lead tip lies on the switch stub's axis: the strip's lead, the nub and the stub are one line.</summary>
+        private static V2 OnSwitchAxis(V2 centre, V2 along, V2 side, MachineInfo sw)
+        {
+            V2 c = new V2(sw.X0 + 0.5, sw.Z0 + 0.5);
+            V2 tip = centre + along * (StripLeadX * JunctionStripScale) + side * (StripLeadZ * JunctionStripScale);
+            double off = Dot(tip - c, side);
+            return centre - side * Math.Max(-StripArcSlide, Math.Min(StripArcSlide, off));
         }
 
         /// <summary>How far (cells) a strip plugged into the wall beside it may slide sideways to put its lead on one arc.</summary>

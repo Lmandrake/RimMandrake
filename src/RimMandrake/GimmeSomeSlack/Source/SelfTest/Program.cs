@@ -85,6 +85,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 Console.WriteLine("switch lamp pixels written to " + args[sld + 1]);
                 return 0;
             }
+            if (args.Contains("--switchexit-only")) { SwitchExitChecks.Run(6); Console.WriteLine($"{checks - fails}/{checks} checks passed (switch exit only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--kinks-only")) { KinkChecks.Run(6); KinkChecks.Plant(); Console.WriteLine($"{checks - fails}/{checks} checks passed (no kink only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--slack-ties-only")) { SlackTieChecks.Plant(); SlackTieChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (slack ties only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--unbend-ties-only")) { UnbendTieChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (unbend ties only)"); return fails == 0 ? 0 : 1; }
@@ -191,6 +192,7 @@ TexPathChecks.Run();           // RIMMANDRAKE_TRACE_GSS_ILLEGAL_PATH_ONLY_ON_FIR
             SlackTieChecks.Run();          // T_SLACK_TIES_STAY_ON_THE_CORD (quiet scan of CordSlacken.cs): SlackTieChecks.cs
             UnbendTieChecks.Run();         // T_UNBEND_TIES_STAY_WITH_THE_LAY (quiet scan of CordSlacken.cs): UnbendTieChecks.cs
             KinkChecks.Run();              // T_NO_KINK_OFFLINE (his walk 2026-11-22, station 3): no ground cord kinks where nothing forces it: KinkChecks.cs
+            SwitchExitChecks.Run();        // T_SWITCH_EXIT_STRAIGHT_OFFLINE (his walk 2026-12-04, station 3): a cord leaves a switch stub straight: SwitchExitChecks.cs
             StubJoinChecks.Run();          // RIMMANDRAKE_BIND_SLACK_STUB_ANGLE_RULE_FOURTH_ASK (owner 2026-11-16): position AND slope at every stub
             HoleEntryChecks.Run();         // the walk of 2026-11-24, stations 33 and 12: a cord is drawn into the black of its hole
             FaceAltitudeChecks.Run(); FaceAltitudeChecks.Plant();   // the Patches mod lifts walls: a wall-face piece follows its wall (FaceAltitudeChecks.cs)

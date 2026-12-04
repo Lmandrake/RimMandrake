@@ -1,0 +1,24 @@
+sliced rebuild callers: ok
+probe read wiring: ok
+staging src/RimMandrake/GimmeSomeSlack/Source/SelfTest/RimMandrakeGimmeSomeSlack.SelfTest.csproj -> D:\RimTest\data\build\GimmeSomeSlackSelfTest
+  RimMandrakeGimmeSomeSlack.SelfTest -> D:\RimTest\data\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\bin\Release\net8.0\RimMandrakeGimmeSomeSlack.SelfTest.dll
+
+Build succeeded.
+
+    10 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.19
+switch exit: station 1 (Scrapper): 2 cords at switch stubs, 0 over 3 deg (median 0.8, p90 0.0, worst 0.8 deg)
+switch exit: station 2 (Industrial): 2 cords at switch stubs, 0 over 3 deg (median 0.8, p90 0.0, worst 0.8 deg)
+switch exit: station 3 (Modern, his walk 2026-12-04): 2 cords at switch stubs, 1 over 3 deg (median 5.9, p90 0.0, worst 5.9 deg)
+  station 3 (Modern, his walk 2026-12-04) switch@(199.5,45.5) stub (1,0) cord junction:200,45|transmitter:200,45: leaves 5.9 deg off the stub's axis (lay nub, 0.50 cells)
+FAIL switch exit: station 3 (Modern, his walk 2026-12-04): 1 of 2 cords leave a switch stub more than 3 deg off its axis: station 3 (Modern, his walk 2026-12-04) switch@(199.5,45.5) stub (1,0) cord junction:200,45|transmitter:200,45: leaves 5.9 deg off the stub's axis (lay nub, 0.50 cells)
+switch exit: station 4 (Futuristic): 2 cords at switch stubs, 0 over 3 deg (median 0.8, p90 0.0, worst 0.8 deg)
+switch exit: region round station 3 (384 worlds): 768 cords at switch stubs, 152 over 3 deg (median 0.8, p90 6.9, worst 100.5 deg)
+  s1_t3x3_b1_l30_w1_strips switch@(12.5,7.5) stub (0,1) cord junction:13,7|transmitter:13,7: leaves 99.5 deg off the stub's axis (lay nub, 0.55 cells)
+  s1_t3x3_b1_l30_w0_strips switch@(12.5,7.5) stub (0,1) cord junction:13,7|transmitter:13,7: leaves 99.5 deg off the stub's axis (lay nub, 0.55 cells)
+  s1_t3x3_b1_l22_w1_strips switch@(12.5,7.5) stub (0,1) cord junction:13,7|transmitter:13,7: leaves 99.5 deg off the stub's axis (lay nub, 0.55 cells)
+  s1_t3x3_b1_l22_w0_strips switch@(12.5,7.5) stub (0,1) cord junction:13,7|transmitter:13,7: leaves 99.5 deg off the stub's axis (lay nub, 0.55 cells)
+FAIL switch exit: region round station 3 (384 worlds): 152 of 768 cords leave a switch stub more than 3 deg off its axis: s1_t3x3_b1_l30_w1_strips switch@(12.5,7.5) stub (0,1) cord junction:13,7|transmitter:13,7: leaves 99.5 deg off the stub's axis (lay nub, 0.55 cells)
+5/7 checks passed (switch exit only)

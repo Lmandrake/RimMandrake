@@ -285,6 +285,19 @@
   "rc": 1,
   "test_blob": "3a50c0cdf340cbbd4985b7dafa6e157c6ef241c4"
  },
+ "T_SWITCH_EXIT_STRAIGHT_OFFLINE": {
+  "at": "2026-12-04T16:37:22Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --switchexit-only",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/SwitchExitChecks.cs",
+  "last": "5/7 checks passed (switch exit only)",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs\n@@ -4220,7 +4220,6 @@\n             double skew = r.Range(-StripSkew, StripSkew);\n             // a strip whose lead goes into the power switch beside it lies square, its lead on the switch stub's axis (OnSwitchAxis)\n             MachineInfo sw = upstream != null ? SwitchBeside(g, upstream, v, nd, lead) : null;\n-            if (sw != null) skew = 0;\n             V2 along = CordAudit.Rot(AsV2(lead), skew), side = CordAudit.Rot(AsV2(faces), skew);\n             // the plugs stand out on the sockets' side: the strip sits back a little, so strip and plugs centre on the node\n             // one plugged into the wall stands back from it a little, so its lead is a short cord and not its nub pressed on the outlet\n@@ -4230,7 +4229,6 @@\n                 CordNode far = g.Nodes[upstream.A == v ? upstream.B : upstream.A];\n                 if (far.Type == NodeType.StubWall) centre = OnWallLeadArc(centre, along, side, far);\n             }\n-            if (sw != null) centre = OnSwitchAxis(centre, along, side, sw);\n             return new StripPose\n             {\n                 Centre = centre,\n",
+  "patch_files": [
+   "src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs"
+  ],
+  "patch_sha": "479aef2954276fb2",
+  "rc": 1,
+  "test_blob": "4c4d6f2461556cea571f891ca41d4e2f6f72de17"
+ },
  "T_SWITCH_LIGHT_OFFLINE": {
   "at": "2026-11-23T14:49:27Z",
   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --switchlight-only",

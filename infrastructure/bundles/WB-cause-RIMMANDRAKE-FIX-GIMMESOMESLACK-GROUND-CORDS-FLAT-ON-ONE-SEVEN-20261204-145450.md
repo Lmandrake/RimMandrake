@@ -9,8 +9,8 @@ Worker: detached BENCH run, clone RIMMANDRAKE_REDRAW_POWER_POLE_BASES_AS_REAL_MO
   (gusseted base plate), Modern AerialLampMast (gusseted bolt collar, the reference of intent), Futuristic both
   (buttressed plinth), the unstyled default AerialMast and AerialLampMast (dirt mound). Overview:
   /mnt/d/ClaudeWork/scratch/polebase/all_masts_before.png. No pole picture carries a keep mark (art.py status).
-- RIMMANDRAKE_STRAIGHTEN_SLACK_SWITCH_CORD_EXIT_HIS_STATION_THREE: to class.
-- RIMMANDRAKE_OPEN_JAWABENCH_TEST_TOOLS_ON_ONE_SEVEN_SAVES: to class.
+- RIMMANDRAKE_STRAIGHTEN_SLACK_SWITCH_CORD_EXIT_HIS_STATION_THREE: REAL. Cause: StripNub runs along a skewed, set-back strip into the switch stub.
+- RIMMANDRAKE_OPEN_JAWABENCH_TEST_TOOLS_ON_ONE_SEVEN_SAVES: fixed in code by 5212e572cc (the cutover run, live, holds the companion files and owns the live read): REFUSED BY BUNDLE note, blocked on RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX.
 
 ## Groups done
 
@@ -18,3 +18,7 @@ Worker: detached BENCH run, clone RIMMANDRAKE_REDRAW_POWER_POLE_BASES_AS_REAL_MO
   /mnt/d/ClaudeWork/scratch/polebase/tools/graft.py), validate_sprite.py PASS, blind judge PASS on all three and STAYS
   on the seven others (design/concepts/GimmeSomeSlack/owner_captures/pole_base_redraw_judge_verdict_20261204.md),
   installed by art.py install. Owed: his sheet look (old beside new) and a deploy to the walk game.
+- Switch exit: new check T_SWITCH_EXIT_STRAIGHT_OFFLINE (SwitchExitChecks.cs, --switchexit-only), red on the parent (station 3
+  5.9 deg, region 152/768), fix PoseStrip square + OnSwitchAxis, green 7/7; full T_CORE 6079/6080 (the one red: SliceGateChecks
+  frame p95 8.8 ms at load 15.7, green alone 7.15 ms: --perdig-only 162/162); red_seen recorded. Evidence:
+  design/concepts/GimmeSomeSlack/version/evidence/switch_exit_20261204/. Owed: fresh reader, then close.

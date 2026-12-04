@@ -9871,6 +9871,60 @@
    "why_game": "which of two depth-writing prints wins is decided by the game's renderer with the Patches mod's print patch loaded",
    "needs": "the 0.3.0 walk save loaded on a list that holds mandrake.rm.patches (South-draws-front on) to read the lifted case; the game window not minimized",
    "item": "RIMMANDRAKE_FIX_GIMMESOMESLACK_GROUND_CORDS_FLAT_ON_ONE_SEVEN"
+  },
+  "T_SWITCH_EXIT_STRAIGHT_OFFLINE": {
+   "id": "T_SWITCH_EXIT_STRAIGHT_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/SwitchExitChecks.cs",
+   "observes": "the production builder on his review map's ground-cord stations 1-4 (owner_look_20261116.json: each look's in-line switch) and on 384 generated station-3 builds (KinkChecks.StationWorld: seeds, pile size, battery lead, lamp place, wall on or off, strips or boxes): every cord at a power switch's stub leaves it within 3 degrees of the stub's axis, read over SlopeChord past the stub's tip (the wall plug's figure; his station-3 cord left at 5.9). RIMMANDRAKE_STRAIGHTEN_SLACK_SWITCH_CORD_EXIT_HIS_STATION_THREE (bar cords_join_stubs_on_position_and_slope)",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/ConduitPlacementGate.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/ConduitTargets.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordAudit.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordEndAudit.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordLiveEnd.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordMotion.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordPlugExit.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordReach.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordShape.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordShapeAudit.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/HookupPick.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/LegacyName.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/ProbeRead.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/RebuildGate.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/RebuildTail.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/SettingsPrint.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/SliceWindow.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/SnapshotBlock.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/SnapshotPool.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/StubJoinAudit.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/SwitchLampArt.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/SwitchLight.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/SwitchNode.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/TexPath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/WallMount.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/KinkChecks.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/SwitchExitChecks.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/owner_look_20261116.json"
+   ],
+   "new": true,
+   "built_in_stage": "3",
+   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --switchexit-only",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "last": "7/7 checks passed (switch exit only)",
+    "at": "2026-12-04T16:35:47Z",
+    "result": "PASS",
+    "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --switchexit-only",
+    "margins": [
+     "station 3: 0.0 deg (was 5.9); region: 0 of 768 over 3, worst 0.8 (was 152 of 768, worst 100.5)"
+    ]
+   }
   }
  },
  "bars": [
@@ -10701,7 +10755,8 @@
     "T_STUB_JOINS",
     "T_STUB_ART_CENSUS",
     "T_WALL_PLUG_STRAIGHT_OFFLINE",
-    "sc_stub_joins"
+    "sc_stub_joins",
+    "T_SWITCH_EXIT_STRAIGHT_OFFLINE"
    ],
    "supports": [],
    "held": [
@@ -10710,7 +10765,8 @@
    "offline_decides": [
     "T_STUB_JOINS",
     "T_STUB_ART_CENSUS",
-    "T_WALL_PLUG_STRAIGHT_OFFLINE"
+    "T_WALL_PLUG_STRAIGHT_OFFLINE",
+    "T_SWITCH_EXIT_STRAIGHT_OFFLINE"
    ],
    "offline_green_today": true,
    "every_decider_runnable_today": true,

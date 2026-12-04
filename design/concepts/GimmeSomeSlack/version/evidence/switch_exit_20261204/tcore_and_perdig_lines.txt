@@ -1,0 +1,4 @@
+/mnt/d/ClaudeWork/scratch/gss_switchexit/tcore_fix.txt:| 6079/6080 checks passed
+/mnt/d/ClaudeWork/scratch/gss_switchexit/perdig_fix.txt:graph worker: spawn over 178 Builds, 28 waited, 19 jobs, 1 adopted
+/mnt/d/ClaudeWork/scratch/gss_switchexit/perdig_fix.txt:graph worker gate: 1 attempt(s), caller work 0; spawn frame Build worst (GC-excluded) / p95: beside 0 lattices 4.56 / 1.00 ms, beside 8 (E=1984) 8.09 / 7.15 ms
+/mnt/d/ClaudeWork/scratch/gss_switchexit/perdig_fix.txt:162/162 checks passed (rebuild-per-dig only)

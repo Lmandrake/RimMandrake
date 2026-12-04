@@ -1,0 +1,17 @@
+sliced rebuild callers: ok
+probe read wiring: ok
+staging src/RimMandrake/GimmeSomeSlack/Source/SelfTest/RimMandrakeGimmeSomeSlack.SelfTest.csproj -> D:\RimTest\data\build\GimmeSomeSlackSelfTest
+  RimMandrakeGimmeSomeSlack.SelfTest -> D:\RimTest\data\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\bin\Release\net8.0\RimMandrakeGimmeSomeSlack.SelfTest.dll
+
+Build succeeded.
+
+    10 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.47
+switch exit: station 1 (Scrapper): 2 cords at switch stubs, 0 over 3 deg (median 0.8, p90 0.8, worst 0.8 deg)
+switch exit: station 2 (Industrial): 2 cords at switch stubs, 0 over 3 deg (median 0.8, p90 0.8, worst 0.8 deg)
+switch exit: station 3 (Modern, his walk 2026-12-04): 2 cords at switch stubs, 0 over 3 deg (median 0.0, p90 0.0, worst 0.0 deg)
+switch exit: station 4 (Futuristic): 2 cords at switch stubs, 0 over 3 deg (median 0.8, p90 0.8, worst 0.8 deg)
+switch exit: region round station 3 (384 worlds): 768 cords at switch stubs, 0 over 3 deg (median 0.0, p90 0.8, worst 0.8 deg)
+7/7 checks passed (switch exit only)

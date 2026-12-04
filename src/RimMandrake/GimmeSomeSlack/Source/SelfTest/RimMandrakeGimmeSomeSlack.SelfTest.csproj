@@ -58,6 +58,7 @@
     <Compile Include="SwitchOffChecks.cs" />
     <Compile Include="SwitchLightChecks.cs" />
     <Compile Include="KinkChecks.cs" />
+    <Compile Include="SwitchExitChecks.cs" />
     <Compile Include="UnbendTieChecks.cs" />
     <Compile Include="SlackTieChecks.cs" />
     <Compile Include="CordShapeChecks.cs" />
