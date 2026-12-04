@@ -185,6 +185,7 @@ def t_door_keeps_a_timing_record():
         log_file = Path(tmp) / "timing" / "door.jsonl"
         with patch.dict(os.environ, dict(QUIET, PUBLISH_TIMING_LOG=str(log_file), RM_ROLE_UNIT="rm-detached-probe")):
             work, _marker, paths = pipeline_repo(tmp, "timed")
+            base = fixtures.head_of(str(Path(tmp) / "timed.git"), "main")
             error, log = fixtures.publish_call(work, paths)
         assert not error, (error, log)
         recs = read_record(log_file)
@@ -195,6 +196,12 @@ def t_door_keeps_a_timing_record():
             assert key in r, "the record lacks %s: %s" % (key, r)
         assert r["run"].startswith("rm-detached-probe"), r["run"]
         assert r["lane"] == "independent", r
+        assert r.get("base") == base, r
+        assert r.get("changed_paths") == sorted(paths), r
+        candidate = r.get("candidate")
+        assert candidate and fixtures.head_of(work, candidate) == candidate, r
+        assert fixtures.head_of(work, candidate + "^") == base, r
+        assert fixtures.head_of(work, candidate + "^{tree}") == fixtures.head_of(work, "HEAD^{tree}"), r
         assert r["result"].startswith("PUBLISHED "), r["result"]
         kinds = {(c["kind"], c["test"]) for c in r["checks"]}
         assert ("pipeline check", "pipeline_probe.py") in kinds and ("tree check", "ledger_check.py") in kinds, kinds

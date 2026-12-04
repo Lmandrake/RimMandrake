@@ -349,6 +349,11 @@ def t_the_door_runs_only_the_tests_a_change_touches(tmp):
         check(ran == ["t_b.py"] and "1 left out" in out,
               "the-door-runs-only-the-tests-a-change-touches: a leaf_b change runs t_b only (%s; %r)"
               % (ran, out.strip()[-200:]))
+        with patch.dict(cfg["tests"][0], {"inputs": ["pipe/leaf_*.py"]}):
+            ran, out = door(["pipe/leaf_b.py"])
+        check(ran == ["t_a.py", "t_b.py"],
+              "the-door-runs-only-the-tests-a-change-touches: an explicit inputs glob keeps t_a despite its reads (%s)"
+              % ran)
         ran, out = door(["pipe/hub.py"])
         check(ran == ["t_a.py", "t_b.py"], "the-door-runs-only-the-tests-a-change-touches: a hub change runs both (%s)"
               % ran)

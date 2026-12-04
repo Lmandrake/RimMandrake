@@ -140,7 +140,8 @@ def t_no_pipeline_checks_need_no_wide_slot():
     with tempfile.TemporaryDirectory() as tmp:
         work, _ = fixtures.landing_repo(tmp, "small")
         real = slots.Gate.take
-        with patch.object(slots.Gate, "take", autospec=True) as take:
+        with patch.object(slots.Gate, "take", autospec=True) as take, \
+             patch.object(P, "full_head_tree", wraps=P.full_head_tree) as checkout:
             # Only the tree-check gate is blocked. Per-check machine pacing remains active.
             def block_wide(gate, *args, **kwargs):
                 if gate.root.endswith(P.TREECHECK_GATE):
@@ -149,6 +150,8 @@ def t_no_pipeline_checks_need_no_wide_slot():
             take.side_effect = block_wide
             error, log = fixtures.publish_call(work, ["src/other.txt"])
             assert not error and "1 green" in log and "PUBLISHED " in log, (error, log)
+            assert "independent tree lane" in log, log
+            assert checkout.call_args.kwargs.get("lane") == P.TEXT_LANE, checkout.call_args
 
 
 def t_wide_publish_waits_for_a_tree_check_slot():

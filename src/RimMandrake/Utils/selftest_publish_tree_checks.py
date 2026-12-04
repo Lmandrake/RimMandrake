@@ -447,7 +447,13 @@ def t_the_landing_tree_sees_origin_main_as_landed(tmp):
     cfg = json.load(open(cfg_p))
     cfg["checks"] = [{"test": "cite_check.py", "fix": "fix-cite"}]
     json.dump(cfg, open(cfg_p, "w"))
-    script(seed, "cite_check.py", CITE_CHECK)
+    landing_ref_check = (
+        "import subprocess\n"
+        "head, origin = subprocess.check_output(['git', 'rev-parse', 'HEAD', 'origin/main']).split()\n"
+        "if head != origin:\n"
+        "    raise SystemExit('FAIL origin/main does not name the landing commit')\n"
+    )
+    script(seed, "cite_check.py", landing_ref_check + CITE_CHECK)
     script(seed, os.path.join("data", "cites.txt"), "")
     g("add", "-A", cwd=seed)
     g("commit", "-q", "-m", "a landed fix", cwd=seed)
