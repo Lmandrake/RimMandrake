@@ -1,0 +1,3 @@
+The agent-work census (design/specs/2026-11-23-agent-work-to-code/census/window.py) reads only the transcripts of the machine it runs on. Since 2026-11-24 the detached runs are split: Archmagi holds the Conductor window and its runs, SteveDesktop its own detached runs. A reading on one machine is a part reading (SteveDesktop alone saw 2 of 1,907 baseline runs; 470 of 2,960 runs in the week after). Run window.py on both (ssh mandrake@archmagi-wsl 'cd ~/rm/bench && python3 -' < script for a script on the local D:, since the D: drives differ) and sum turns, weighted and runs before per-100-run rates.
+item: RIMMANDRAKE_READ_SMALL_ITEM_MEASUREMENTS_THEN_PICK_OF_FIVE
+home: design/specs/2026-11-23-agent-work-to-code/census/README.md

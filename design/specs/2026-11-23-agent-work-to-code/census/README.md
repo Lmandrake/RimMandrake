@@ -7,7 +7,9 @@ They write to the scratch folder `D:\ClaudeWork\rimmandrake\scratch\a2c` (their 
 gone.
 
 For any other week, run `window.py --end <ISO time with zone> --days 7 --out <new folder>`. It reads the transcripts
-itself, writes `rates.json`, and refuses a folder that holds another reading. Its rules are those of `p3.py`, `p5.py`, `p6.py`,
+itself, writes `rates.json`, and refuses a folder that holds another reading. It reads only the transcripts of the machine it runs on. Since
+2026-11-24 the runs are on Archmagi and SteveDesktop: run it on both and sum turns, weighted and runs before the per-100-run
+rates (`../small_items_measured.md` §How it was read). Its rules are those of `p3.py`, `p5.py`, `p6.py`,
 `cond.py`, `pure.py` and `pure2.py`; over the baseline's `scan3.pkl` it gives the same 18 counts.
 Test: `../acceptance/census_window_accept.py`.
 
