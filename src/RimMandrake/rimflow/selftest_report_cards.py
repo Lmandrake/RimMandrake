@@ -323,14 +323,21 @@ def t_a_refused_card_look_whose_loop_passed_is_looked_again():
     passed = run([fix("REFUSE", NOW - 3600), fix("PASS", NOW - 600)])
     still = run([fix("PASS", NOW - 3600), fix("REFUSE", NOW - 600)])
     before = run([fix("PASS", NOW - 6000)])
+    # a time that cannot be read cannot be placed after the refusal: no fresh look on a blind read (could_not_look_lint)
+    blind_end = MD.loop_passed({"fix_look_rows": [fix("PASS", NOW - 600)]},
+                               {"cause": "look_refuse", "at": "not a time"})
+    blind_row = MD.loop_passed({"fix_look_rows": [fix("PASS", NOW - 600), dict(fix("REFUSE", 0), at="not a time")]},
+                               {"cause": "look_refuse", "at": stamp(NOW - 5400)})
     return ok(passed[0]["decision"] in ("launch", "cert_rerun") and MOD in passed[1]
               and still[0]["decision"] == "stopped" and not still[1]
-              and before[0]["decision"] == "stopped" and not before[1],
+              and before[0]["decision"] == "stopped" and not before[1]
+              and blind_end is False and blind_row is True,
               "a-refused-card-look-whose-loop-passed-is-looked-again: a card look that REFUSED and whose judge loop's "
               "newest validation look after it PASSED gets a fresh card look on HEAD; a loop whose newest look refused, "
-              "or a PASS older than the refusal, still stops (%s; %s; %s)" % (
+              "or a PASS older than the refusal, or a refusal whose time cannot be read, still stops; a loop row whose "
+              "time cannot be read is not placed after the refusal (%s; %s; %s; blind end %s; blind row %s)" % (
                   (passed[0]["decision"], passed[1]), (still[0]["decision"], still[1]),
-                  (before[0]["decision"], before[1])))
+                  (before[0]["decision"], before[1]), blind_end, blind_row))
 
 
 def t_a_stopped_look_is_read_by_its_cause():
