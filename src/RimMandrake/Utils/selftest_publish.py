@@ -1823,6 +1823,25 @@ def t_a_ledger_landing_that_cannot_read_origins_shard_takes_the_ordinary_route(a
     assert landed is None and "peer" in show(a, LSHARD), (landed, show(a, LSHARD))
 
 
+def t_a_held_clone_is_not_warned_of_owner_lines_already_on_origin(a, b):
+    # polish of warn_owner_shard: in a held clone land_ledger does not level the branch, so git status still shows the
+    # OWNER lines it landed, and the next ledger landing warned of rulings that were already on origin
+    seed_ledger(a, b)
+    write(a, P.OWNER_SHARD, "{}\n")
+    P_quiet_publish(a, [P.OWNER_SHARD], "seed owner shard")
+    append(a, P.OWNER_SHARD, '{"ruling": 1}\n')
+    with P.clone_lock(a):
+        ledger(a, [P.OWNER_SHARD])
+        assert "ruling" in show(a, P.OWNER_SHARD)
+        append(a, LSHARD, "mine\n")
+        _sha, log = ledger(a, [LSHARD])
+    assert "WARNING" not in log, log
+    append(a, P.OWNER_SHARD, '{"ruling": 2}\n')                  # a line origin lacks still warns
+    write(a, "f.txt", LINES.replace("line 4", "LINE 4"))
+    _, log = quiet(P.publish, a, ["f.txt"], "mine")
+    assert "WARNING" in log and P.OWNER_SHARD in log, log
+
+
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("t_")]
 
 

@@ -6,7 +6,6 @@
 - `selftest_no_bare_cuts.py` is red on origin/main with 154 bare cuts in other files (none in this component).
 - `maturation.py`'s steward section says "commit and publish it [OWNER.jsonl] too". True; pointing it at `--publish` changes
   the calibrated `maturation_advance` brief hash, so it waits for that brief's next calibration.
-- `publish.py` `warn_owner_shard`: in a held clone, the WARNING can name OWNER.jsonl lines that are already on origin.
 - `cli.py` `cmd_implemented`: the refusal of an unpublished sha still prints `git pull --rebase`; `./publish` is the command.
 - `cli.py` `_bridge_other_host_locked`: the refusal prints the taker's own `--for` as the holder's.
 - `cli.py` `cmd_close --evidence`: a dead path in the evidence gets no warning, as `verify` gives.

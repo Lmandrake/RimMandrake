@@ -1108,9 +1108,21 @@ def _publish_once(top, paths, msg, cwd=None, ledger=False, *, push_fence=None):
 
 def warn_owner_shard(top, named):
     """`--owner-said`, `--by-card`, `ack` and an OWNER-seat `file` write OWNER.jsonl, not the seat's shard, so a landing that names
-    only the seat's shard ends green with his ruling still unpublished. Loud, not refused: a helper may rightly not own those lines."""
-    if OWNER_SHARD not in named and run(top, "status", "--porcelain", "--", OWNER_SHARD).stdout.strip():
-        print("WARNING: %s has unpublished events and you did not name it. His rulings stay on this clone until it lands: name it." % OWNER_SHARD)
+    only the seat's shard ends green with his ruling still unpublished. Loud, not refused: a helper may rightly not own those lines.
+    Silent when origin/main holds every line of the clone's copy: in a held clone land_ledger lands them without moving
+    the branch, so `git status` still shows them."""
+    if OWNER_SHARD in named or not run(top, "status", "--porcelain", "--", OWNER_SHARD).stdout.strip():
+        return
+    _, track, _ = target_ref(top)
+    try:
+        with open(os.path.join(top, OWNER_SHARD), "rb") as f:
+            ours = f.read()
+    except OSError:
+        ours = None
+    theirs = _blob(top, track, OWNER_SHARD) if ours is not None and ref_exists(top, track) else None
+    if theirs is not None and _owed_lines(ours, b"", theirs) == b"":
+        return
+    print("WARNING: %s has unpublished events and you did not name it. His rulings stay on this clone until it lands: name it." % OWNER_SHARD)
 
 
 TREE_CHECKS = os.path.join("src", "RimMandrake", "Utils", "publish_tree_checks.json")
