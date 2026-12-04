@@ -152,6 +152,12 @@ mod does only through its own UI path (it goes through `s.raw`, and the run is E
   `quiet_site.MODAL_HANDLERS` names gets its one approved answer (VEF's `Dialog_NewFactionSpawning`, which opens a few frames
   after the load returns: "Do nothing", the save's world unchanged), and the settle phase says what it answered. Any other window stays open, for the calm to refuse by name
   (`test_load_answers_the_known_load_windows_only`).
+- **a-thing-may-be-staged-unowned.** A thing spec takes `faction`: `player` is the default, `none` stages it with no
+  faction (`JawaBenchMapInfoTools.ResolveFactionAliasOrDef`), and a value that is not a name is `BAD_ARGS`. A wall the player
+  owns is a roof holder that vanilla's auto-roof marks a closed room by (live pass 3 dn_calm_air, 2026-12-03: a lane of
+  `sc_breathing` became one sealed room). The companion's read-back wants no faction back for `none`, so `s.stage` reads it:
+  a thing asked unowned that comes back owned is `STAGING_FAULT`. On both station forms (`t_a_thing_may_be_staged_unowned`, in
+  `src/RimMandrake/Utils/selftest_scene_library.py`).
 
 
 ## STATIONS (`s.stage(station=dict(...))`)
@@ -175,6 +181,12 @@ now. It does not survive (not promised): a map loaded on the game by a tool that
   (`jawa/set_roof_batch`, every cell read back). The clean destroys the rock under a mountain roof, and that roof would
   collapse on the first tick and crush the stage. A roof that stays is `NO_CLEAN_STATION`
   (`a_station_loses_its_roof_before_anything_is_staged`).
+- **a-cleaned-station-is-out-of-the-roof-areas.** After the roof comes off and before anything is staged, every station cell
+  leaves the map's BuildRoof and NoRoof areas (`jawa/paint_area` `roof` and `noroof`, `value=false`, every cell read back). A
+  cell left in BuildRoof sends the scene's own colonists to roof the station mid-run (live pass 3 dn_calm_air, 2026-12-03:
+  `sc_breathing`'s colonists took BuildRoof jobs on its station from tick 4); a NoRoof cell sends them to take a roof off.
+  Fewer cells read back than the station holds is `NO_CLEAN_STATION`. On both station forms
+  (`t_a_station_leaves_the_roof_areas`, in `src/RimMandrake/Utils/selftest_scene_library.py`).
 - **a-dirty-station-is-retired.** A station whose clean leaves a thing that blocks is retired with the thing named, and the
   allocator gives another (`a_station_whose_clean_leaves_a_thing_is_retired_and_another_is_given`).
 - **a-refused-request-changes-nothing.** A request that the stage cannot serve (`POCKET_CANNOT_SERVE`, `NO_ROOM`), or a plan

@@ -43,6 +43,7 @@ sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 import common as K  # noqa: E402
 import surface as S  # noqa: E402
 import whole_reads as W  # noqa: E402
+import scene_names as NAMES  # noqa: E402  the stage's own spec keys, so this fake refuses what the library refuses
 
 # vanilla and DLC defs a scene stages (a scene adds its own in VANILLA_VERIFIED). Add a def only after reading it in RimSage (mcp__rimsage__search_defs or
 # get_def_details); never from memory. Verified 2026-12-02.
@@ -156,6 +157,7 @@ class FakeSession(object):
         self.act = _Act(self)
         self.run_dir = None
         self.rect, self.where, self.faults = None, {}, []
+        self.specs = {}                 # alias -> (group, spec) of every thing, pawn and terrain staged
 
     def inside(self, what, cell):
         if self.rect is None or cell is None:
@@ -176,6 +178,16 @@ class FakeSession(object):
         else:
             o = (0, 0)
         got = {}
+        for gname, group, keys in (("cast", cast, NAMES.CAST_KEYS), ("things", things, NAMES.THING_KEYS),
+                                   ("terrain", terrain, NAMES.TERRAIN_KEYS)):
+            for alias, spec in (group or {}).items():
+                self.specs[alias] = (gname, dict(spec))
+                odd = sorted(set(spec) - keys)
+                if odd:
+                    self.faults.append("%s.%s takes no %s: the stage refuses it BAD_ARGS (scene_names.%s_KEYS)" % (
+                        gname, alias, ", ".join(odd), "CAST" if gname == "cast" else gname.upper()))
+                if gname == "things" and "faction" in spec and not (isinstance(spec["faction"], str) and spec["faction"]):
+                    self.faults.append("things.%s faction %r: the stage refuses it BAD_ARGS" % (alias, spec["faction"]))
         for group in (cast or {}, things or {}, terrain or {}):
             for alias, spec in group.items():
                 if not ALIAS.match(alias):
@@ -268,7 +280,9 @@ class ReadingRegressions(unittest.TestCase):
                 record_job = self.act.job
 
                 def job(pawn, order, **kwargs):
-                    if (pawn, order) == ("u", "Goto"):
+                    # the walk-in order is u's first Goto (sc_breathing._hold sends a pawn again when an idle wander took it
+                    # off its way; repair 2026-12-04)
+                    if (pawn, order) == ("u", "Goto") and self.walk is None:
                         self.walk = self.tick
                     if (pawn, order) == ("r", "Goto") and self.walk is not None and self.retreat is None:
                         if kwargs["cell"] == (ORIGIN[0] + breathing.REFUGE_X, ORIGIN[1] + breathing.WALK["r"][1]):
@@ -288,7 +302,9 @@ class ReadingRegressions(unittest.TestCase):
                     tick = self.tick - self.walk
                     value.v = self.warning if tick >= self.warning else -1
                 if path == S.comp(S.BREATH, "dose") and self.walk is not None:
-                    if target == "gu":
+                    # cu's dose is read after the walk-in only by the comparison (gu's is also read by the lethality
+                    # polls for gas_distress since 2026-12-04)
+                    if target == "cu":
                         self.comparisons.append(self.tick - self.walk)
                     if target == "r":
                         self.retreat_reads.append(self.tick - self.retreat)
@@ -302,6 +318,30 @@ class ReadingRegressions(unittest.TestCase):
                 self.assertEqual(session.retreat - session.walk, warning)
                 # Later diagnostics may also read r.dose.
                 self.assertEqual(session.retreat_reads[:2], [0, 1200])
+
+    def test_breathing_lane_walls_are_staged_unowned(self):
+        """A lane wall the player owns is a roof holder: vanilla's AutoBuildRoofAreaSetter marks the closed room it bounds for
+        roofing and free colonists roof it (live pass 3 dn_calm_air, 2026-12-03: lane 0 became one sealed room near +2820 and
+        its refuge read harm 8.6). Every Granite wall sc_breathing stages is unowned (faction "none")."""
+        import sc_breathing as breathing
+        session = FakeSession()
+        breathing.collect(session, K.Reader(session))
+        walls = {a: sp for a, (g, sp) in session.specs.items() if g == "things" and sp.get("thing") == "Granite"}
+        owned = sorted(a for a, sp in walls.items() if sp.get("faction") != "none")
+        self.assertGreater(len(walls), 0, "sc_breathing staged no Granite wall")
+        self.assertEqual(owned, [], "%d of %d lane walls staged owned (limit 0), first %s" % (len(owned), len(walls), owned[:3]))
+        self.assertEqual(session.faults, [])
+
+    def test_the_fake_stage_refuses_what_the_library_refuses(self):
+        """This fake stands in for scene_names.stage, so a spec key the library refuses BAD_ARGS is a fault here too."""
+        session = FakeSession()
+        session.stage(station=dict(size=(5, 5)), things={"a": dict(thing="Granite", at=(1, 1), faction="none"),
+                                                         "b": dict(thing="Granite", at=(2, 1), owner="none"),
+                                                         "c": dict(thing="Granite", at=(3, 1), faction=None)},
+                      cast={"p": dict(kind="Colonist", at=(1, 2), faction="player")})
+        self.assertEqual(len(session.faults), 2, session.faults)
+        self.assertTrue(any("things.b takes no owner" in f for f in session.faults), session.faults)
+        self.assertTrue(any("things.c faction None" in f for f in session.faults), session.faults)
 
     def test_uncollected_decision_key_is_a_wiring_failure(self):
         import types

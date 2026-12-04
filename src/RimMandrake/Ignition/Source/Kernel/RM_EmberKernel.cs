@@ -26,6 +26,10 @@ namespace RimMandrake.Ignition
         /// (fire inflow, a fan) added. 0 when the flight met no local flow.</summary>
         public double LocalX;
         public double LocalY;
+        /// <summary>The fire weather column's loft over the source at launch (0 none). The column carries the ember above
+        /// the surface flow for the lofted part of its flight (Launch: aloft (1 + Loft) times as long), so only the plain
+        /// hop's share of the flight, 1 / (1 + Loft), meets the surface flow (the column's own inflow, a fan).</summary>
+        public double Loft;
 
         public double RemainingHeat => Heat * Math.Exp(-(LandsTick - LaunchedTick) / (120.0 + 60.0 * Heat));
     }
@@ -183,12 +187,22 @@ namespace RimMandrake.Ignition
             return Coordinates(flight, tick, WindX, WindY);
         }
 
+        /// <summary>The share of a flight that meets the surface flow: 1 / (1 + Loft) (1 for a flight no column lofted).</summary>
+        public static double SurfaceShare(EmberFlight flight) => 1.0 / (1.0 + Math.Max(0.0, flight.Loft));
+
         /// <summary>The flight's ground velocity (cells per tick) in the wind that blows over it: the wind drift the
-        /// kernel adds each step plus the flight's own scatter.</summary>
-        public Vec2 VelocityOf(EmberFlight flight, double tick, WindSample windOver)
+        /// kernel adds each step plus the flight's own scatter. weather: the shared weather wind of the step; with it, a
+        /// lofted flight takes the surface flow over it at its SurfaceShare, as Step moves it.</summary>
+        public Vec2 VelocityOf(EmberFlight flight, double tick, WindSample windOver, WindSample? weather = null)
         {
             double span = flight.LandsTick - flight.LaunchedTick;
             Vec2 d = DriftStep(windOver);
+            if (weather.HasValue && flight.Loft > 0.0)
+            {
+                Vec2 w = DriftStep(weather.Value);
+                double share = SurfaceShare(flight);
+                d = new Vec2(w.X + share * (d.X - w.X), w.Y + share * (d.Y - w.Y));
+            }
             double sx = span > 0.0 ? flight.ScatterX / span : 0.0;
             double sy = span > 0.0 ? flight.ScatterY / span : 0.0;
             return new Vec2(d.X * DriftScale / IgnitionMath.StepTicks + sx, d.Y * DriftScale / IgnitionMath.StepTicks + sy);
@@ -240,6 +254,7 @@ namespace RimMandrake.Ignition
                 Roll = Rng.NextDouble(),
                 Cause = string.IsNullOrEmpty(cause) ? "ember" : cause,
                 ActorId = string.IsNullOrEmpty(actorId) ? "unknown" : actorId,
+                Loft = Math.Max(0.0, loft),
             };
             Flights[serial] = flight;
             _arrivals.Push(new ArrivalEntry { LandsTick = flight.LandsTick, Serial = serial });
@@ -310,7 +325,8 @@ namespace RimMandrake.Ignition
             WindY += driftDelta.Y * DriftScale;
 
             // plan.md fire weather: the local flow (inflow, a fan) bends the flights over it. Each flight adds the
-            // difference between the drift of the wind over it and the shared weather drift.
+            // difference between the drift of the wind over it and the shared weather drift, for the share of its flight
+            // that meets the surface flow (a flight the column lofted rides above it for the rest: sc_embers heat_changes_reach).
             if (localWind != null && Flights.Count > 0)
             {
                 var serials = new List<long>(Flights.Keys);
@@ -319,8 +335,9 @@ namespace RimMandrake.Ignition
                     EmberFlight f = Flights[serial];
                     EmberPosition at = PositionOf(f, currentTick);
                     Vec2 own = DriftStep(localWind(at.X, at.Y));
-                    f.LocalX += (own.X - driftDelta.X) * DriftScale;
-                    f.LocalY += (own.Y - driftDelta.Y) * DriftScale;
+                    double share = SurfaceShare(f);
+                    f.LocalX += share * (own.X - driftDelta.X) * DriftScale;
+                    f.LocalY += share * (own.Y - driftDelta.Y) * DriftScale;
                     Flights[serial] = f;
                 }
             }

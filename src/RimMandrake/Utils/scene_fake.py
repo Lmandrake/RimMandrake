@@ -57,6 +57,9 @@ class FakeGame(object):
         self.rect_values = []           # what a rect read gives: [{of, path, state, v}]
         self.kind_made = {}             # kindDef -> the kind the game makes instead (a replaced pawn kind)
         self.style_made = {}            # ThingStyleDef -> the style the game stores instead (None: none stored)
+        self.faction_made = {}          # build_batch faction= -> the FactionDef the game gives instead (None: unowned)
+        self.painted = []               # every jawa/paint_area write: (area, ops, value)
+        self.area_stuck = {}            # planted: area -> cells of each write that read back unchanged (failedVerify)
         self.overlay_ignored = False    # planted: a session overlay that is reported but not applied
         self.echo = False               # planted: a staging tool whose block echoes the request (no readBack)
         self.serial_id, self.acts_done, self.bound, self.pictures = 20000, {}, {}, {}
@@ -158,7 +161,7 @@ class FakeGame(object):
         if tool == "jawa/new_allowed_area":
             return {"success": True, "label": a.get("label")}
         if tool == "jawa/paint_area":
-            return {"success": True, "failedVerify": 0, "outOfBounds": 0}
+            return self._paint_area(a)
         if tool == "jawa/set_player_settings":
             self.areas = getattr(self, "areas", {})
             if "area" in a:
@@ -222,6 +225,17 @@ class FakeGame(object):
             rows.append(row)
         return {"success": True, "acts": rows}
 
+    def _paint_area(self, a):
+        """jawa/paint_area (JawaBenchJobTools.PaintArea): ops "x,z,w,h;..." (w, h default 1), every cell read back after the write."""
+        self.painted.append((a.get("area"), a.get("ops"), a.get("value", True)))
+        requested = 0
+        for op in str(a.get("ops") or "").split(";"):
+            n = [int(v) for v in op.split(",")] + [1, 1]
+            requested += n[2] * n[3]
+        stuck = min(requested, self.area_stuck.get(a.get("area"), 0))
+        return {"success": stuck == 0, "areaLabel": a.get("area"), "value": a.get("value", True), "requested": requested,
+                "setCount": requested - stuck, "failedVerify": stuck, "outOfBounds": 0, "clearedCells": 0}
+
     def _stage(self, tool, a):
         made, wrong = [], []
         if tool == "jawa/spawn_pawn":
@@ -239,6 +253,13 @@ class FakeGame(object):
                 self.serial_id += 1
                 row = {"op": "thing", "id": "%s%d" % (d, self.serial_id), "x": int(xz[0]), "z": int(xz[1]),
                        "got": {"def": d, "cell": "%s,%s" % (xz[0], xz[1]), "rot": xz[2] if len(xz) > 2 else "0"}}
+                # JawaBenchMapTools build_batch: faction "none" sets none, "player" is the colony; the row reads
+                # Faction.def.defName back (null for an unowned thing) and wants it only when a faction was set
+                asked = a.get("faction")
+                want = None if asked in (None, "", "none") else ("PlayerColony" if asked in ("player", "PlayerColony") else asked)
+                row["got"]["faction"] = self.faction_made.get(asked, want)
+                if want is not None and row["got"]["faction"] != want:
+                    wrong.append(dict(row, wrong=[{"key": "faction", "want": want, "got": row["got"]["faction"]}]))
                 if a.get("style"):          # jawa/build_batch style=: wanted, and read back from CompStyleable.styleDef
                     row["got"]["style"] = self.style_made.get(a["style"], a["style"])
                     if row["got"]["style"] != a["style"]:

@@ -18,6 +18,14 @@ from scene_core import NOT_APPLICABLE, CallFailed, Fault, Receipt, Refused, Repl
 READ_PATHS, ACT_BATCH, CAPTURE = "jawa/read_paths", "jawa/act_batch", "jawa/artboard_capture"
 SPAWN, BUILD, TERRAIN, CLEAN = "jawa/spawn_pawn", "jawa/build_batch", "jawa/set_terrain_batch", "jawa/destroy_batch"
 ROOF = "jawa/set_roof_batch"
+PAINT_AREA = "jawa/paint_area"
+# jawa/paint_area's names (JawaBenchJobTools.PaintArea) for the map's Area_BuildRoof and Area_NoRoof: a cell left in either sends
+# the scene's own colonists to roof the station or to take a roof off it mid-run
+ROOF_AREAS = ("roof", "noroof")
+# the keys that a stage spec takes (scene_contracts/stage.md); a fake session of a scene reads these to refuse what the stage refuses
+CAST_KEYS = frozenset({"kind", "at", "faction", "can"})
+THING_KEYS = frozenset({"thing", "at", "stuff", "rot", "style", "faction"})
+TERRAIN_KEYS = frozenset({"terrain", "rect"})
 SESSION = "jawa/session"
 LIST_PAWNS, VANISH = "jawa/list_pawns", "jawa/pawn_force_incapacitate"
 KINDS = ("A", "B", "C")
@@ -421,7 +429,7 @@ def _plan_stage(s, cast, things, terrain, station):
                         and all(isinstance(n, int) and not isinstance(n, bool) for n in r)
                         and r[2] > 0 and r[3] > 0):
                     raise Refused("BAD_ARGS", "terrain.%s rect is (x, z, w, h) with positive width and height" % alias)
-                odd = set(d) - {"terrain", "rect"}
+                odd = set(d) - TERRAIN_KEYS
                 if odd:
                     raise Refused("BAD_ARGS", "terrain.%s takes no %s (`help stage`)" % (alias, ", ".join(sorted(odd))))
                 corners = [place((r[0], r[1])), place((r[0] + r[2] - 1, r[1] + r[3] - 1))]
@@ -433,9 +441,12 @@ def _plan_stage(s, cast, things, terrain, station):
                 _refuse_cut("ThingDef", d["thing"], "things.%s thing" % alias)
                 _refuse_cut("ThingDef", d.get("stuff"), "things.%s stuff" % alias)
             cells, many = _cells(d.get("at"))
-            odd = set(d) - ({"kind", "at", "faction", "can"} if group == "cast" else {"thing", "at", "stuff", "rot", "style"})
+            odd = set(d) - (CAST_KEYS if group == "cast" else THING_KEYS)
             if odd:
                 raise Refused("BAD_ARGS", "%s.%s takes no %s (`help stage`)" % (group, alias, ", ".join(sorted(odd))))
+            if group == "things" and "faction" in d and not (isinstance(d["faction"], str) and d["faction"]):
+                raise Refused("BAD_ARGS", "things.%s faction is a name: 'player' (the default), 'none' (unowned) or a FactionDef "
+                              "(`help stage`), not %r" % (alias, d["faction"]))
             plan.append(("pawn" if group == "cast" else "thing", alias, many, [place(c) for c in cells], d))
     if not plan:
         raise Refused("BAD_ARGS", "nothing to stage: give cast=, things= or terrain=")
@@ -457,13 +468,26 @@ def _unroof(s, station, did):
     """Take the roof off a cleaned station, before anything is staged on it. The clean destroys the rock under a mountain
     roof and leaves that roof unsupported: on the first tick it collapses, kills every thing under it and crushes what the
     scene staged (RIMMANDRAKE_FIND_KNOCKBACK_IED_SCAR_MISSING_ONE_RUN_IN_THREE: 24 staged IEDs went off at once and each
-    blast's scar died under the rock). The tool reads every cell back; a roof that stays stops the stage by name."""
+    blast's scar died under the rock). The tool reads every cell back; a roof that stays stops the stage by name.
+    Then every station cell leaves the map's BuildRoof and NoRoof areas: a cell an earlier staging or vanilla's auto-roof left
+    in BuildRoof sends the scene's own colonists to roof the station mid-run (live pass 3 dn_calm_air, 2026-12-03: sc_breathing's
+    colonists took BuildRoof jobs on its station from tick 4), and a NoRoof cell sends them to take a roof off. jawa/paint_area
+    reads every cell back."""
     rect = "%d,%d,%d,%d" % tuple(station)
     r = s._call(ROOF, ops="None:" + rect)
     if not (isinstance(r, dict) and r.get("success") is True and not r.get("cellsFailedVerify")):
         raise Fault("NO_CLEAN_STATION", done=did, detail="the roof over the station %s did not come off: %s" % (
             rect, (r or {}).get("message") if isinstance(r, dict) else r))
     did.append("took the roof off the station %s (%s cell(s) were roofed)" % (rect, r.get("cellsChanged", "unknown")))
+    n = station[2] * station[3]
+    for area in ROOF_AREAS:
+        r = s._call(PAINT_AREA, area=area, ops=rect, value=False)
+        if not (isinstance(r, dict) and r.get("success") is True and r.get("requested") == n and r.get("setCount") == n
+                and not r.get("failedVerify") and not r.get("outOfBounds")):
+            raise Fault("NO_CLEAN_STATION", done=did, detail="the station %s did not come out of the %s area: %s" % (
+                rect, area, {k: r.get(k) for k in ("message", "requested", "setCount", "failedVerify", "outOfBounds")}
+                if isinstance(r, dict) else r))
+        did.append("took the station %s out of the %s area (read back: %d of %d cells)" % (rect, area, r["setCount"], n))
 
 
 def stage(s, cast=None, things=None, terrain=None, station=None):
@@ -526,7 +550,7 @@ def stage(s, cast=None, things=None, terrain=None, station=None):
             for at in range(0, len(cells), ROWS_LISTED):    # a readBack block lists at most 50 rows (StageReadBack.ListedWrong)
                 part = cells[at:at + ROWS_LISTED]
                 ops = ";".join("%s:%d,%d%s" % (d["thing"], x, z, ",%d" % d["rot"] if d.get("rot") is not None else "") for x, z in part)
-                args = {"ops": ops, "faction": "player", "wipeExisting": False}
+                args = {"ops": ops, "faction": d.get("faction", "player"), "wipeExisting": False}
                 if d.get("stuff"):
                     args["stuff"] = d["stuff"]
                 if d.get("style"):          # a ThingStyleDef: the look that the build menu's pick gives (read back as `style`)
@@ -545,6 +569,9 @@ def stage(s, cast=None, things=None, terrain=None, station=None):
                 made.append(Made(alias, row["id"], got.get("def"), _cell(got.get("cell"))))
                 if (x, z) in wrong:
                     bad.append("%s at %d,%d: made as %s" % (alias, x, z, wrong[(x, z)].get("wrong")))
+                if d.get("faction") == "none" and got.get("faction") is not None:
+                    # the companion wants a faction back only when it set one, so an owned thing is read here
+                    bad.append("%s at %d,%d: owned by %s, not unowned" % (alias, x, z, got.get("faction")))
             did.append("built %s: %d %s" % (alias, len([m for m in made if m.id]), d["thing"]))
         else:
             for x, z in cells:

@@ -380,6 +380,76 @@ namespace RimMandrake.Ignition.SelfTest
             });
         }
 
+        /// <summary>One ember touch-down of the composed heat lane: its source patch, tick, reach and downwind run.</summary>
+        internal struct LaneLanding { public int Patch; public Cell2 Source; public int Tick; public double Reach; public double Dx; }
+
+        /// <summary>The game's composition of a burning lane offline (Game/Fire.cs TickFire: the front step, then the ember
+        /// step with the local wind and the column loft; Game/FireWeather.cs every 60 ticks: the columns' loft per cell and
+        /// their inflow as local wind sources; Game/Wind.cs: the weather plus the local sources at each cell). Each patch
+        /// (x0, z0, w, h) is dry fuel on bare ground, every cell lit on `litTick` as a placed fire is adopted (start size
+        /// 0.1). Returns every touch-down.</summary>
+        internal static List<LaneLanding> ComposedHeatLane(ulong seed, double windStrength, int[][] patches, int litTick,
+            int endTick)
+        {
+            var map = new FakeMap(64, FuelKind.Bare, 1.0);
+            var patchOf = new Dictionary<Cell2, int>();
+            for (int p = 0; p < patches.Length; p++)
+            {
+                int[] r = patches[p];
+                map.Fill(r[0], r[1], r[0] + r[2], r[1] + r[3], FuelKind.Dry);
+                for (int z = r[1]; z < r[1] + r[3]; z++) for (int x = r[0]; x < r[0] + r[2]; x++) patchOf[new Cell2(x, z)] = p;
+            }
+            var edge = new RM_FireEdgeKernel();
+            var emb = new RM_EmberKernel(seed, 1.0);
+            var wk = new RM_WindKernel();
+            var weather = new WindSample(windStrength, 0.0);
+            var loftAt = new Dictionary<Cell2, double>();
+            var landings = new List<LaneLanding>();
+            int t = litTick;
+            foreach (Cell2 c in patchOf.Keys)
+                edge.Light(map, c, t, weather, 0.1, "vanilla", "unknown", (cell, burn) => emb.RegisterFireSource(t, cell, burn));
+            for (t = litTick + IgnitionMath.StepTicks; t <= endTick; t += IgnitionMath.StepTicks)
+            {
+                int now = t;
+                edge.Step(map, now, weather, null, (cell, burn) => emb.RegisterFireSource(now, cell, burn));
+                emb.Step(map, edge, now, weather, weather, null, onLanding: l =>
+                {
+                    double dx = l.Target.X - l.Flight.Source.X, dz = l.Target.Y - l.Flight.Source.Y;
+                    landings.Add(new LaneLanding
+                    {
+                        Patch = patchOf.TryGetValue(l.Flight.Source, out int pi) ? pi : -1, Source = l.Flight.Source, Tick = now,
+                        Reach = Math.Sqrt(dx * dx + dz * dz), Dx = dx,
+                    });
+                }, localWind: (lx, lz) => wk.SampleAt(new Cell2((int)Math.Round(lx), (int)Math.Round(lz)), windStrength, 0.0,
+                    default(PrevailingWindSpec), null, true),
+                loftAt: c => loftAt.TryGetValue(c, out double v) ? v : 0.0);
+                if (now % 60 != 0) continue;
+                loftAt.Clear();
+                wk.ClearLocalSources();
+                var cells = new List<FireWeatherCell>();
+                foreach (KeyValuePair<Cell2, BurnRecord> kv in edge.Fires)
+                    cells.Add(new FireWeatherCell(kv.Key, RM_EmberKernel.SourceHeat(kv.Value, map.DrynessAt(kv.Key), now), false));
+                List<FireWeatherColumn> cols = RM_FireWeatherRule.Columns(cells);
+                for (int k = 0; k < cols.Count; k++)
+                {
+                    foreach (Cell2 c in cols[k].Cells)
+                        loftAt[c] = RM_FireWeatherRule.LoftOf(cells.Find(fc => fc.Cell == c).Heat, false, cols[k]);
+                    wk.RegisterLocalSource(RM_FireWeatherRule.InflowSource("fireweather/" + k, cols[k]));
+                }
+            }
+            return landings;
+        }
+
+        /// <summary>The mean distance from source to touch-down over a lane's landings from its patches.</summary>
+        internal static double MeanLaneReach(List<LaneLanding> landings)
+        {
+            double sum = 0.0;
+            int n = 0;
+            foreach (LaneLanding l in landings)
+                if (l.Patch >= 0) { sum += l.Reach; n++; }
+            return n > 0 ? sum / n : 0.0;
+        }
+
         // =====================================================================
         // 3. CONTINUOUS EMBER FLIGHT & LANDING KERNEL
         // =====================================================================
@@ -574,6 +644,38 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertEqual(u.LandsTick, r.LandsTick, "no loft: the flight is the plain port's");
             });
 
+            // bar embers: "real glowing embers arc downwind and light suitable fuel across a break as the fire strengthens";
+            // plan.md fire weather: a broad hot front feeds a lofting column that draws surface air in; embers: heat drives the
+            // time aloft. In the game's composition (ComposedHeatLane) a broad patch's embers land farther from their sources
+            // than a small patch's at the same per-cell heat, in the gale and the storm (sc_embers heat_changes_reach). Each
+            // patch burns alone, on the same seeds (paired), so no other column's inflow bends its flights. Below a wind of
+            // about 12 the touch-downs are the scatter alone (measured at 6: mean reach 0.75 both, max 1.41): no arc to lengthen.
+            t.RunCase("embers/broad_fire_throws_farther_in_held_gale", () =>
+            {
+                int[] small = { 4, 32, 2, 2 }, big = { 4, 36, 6, 6 };   // sc_embers SMALL and BIG
+                const int lit = 5400, seeds = 30;
+                const double limit = 3.0;   // the paired gap must exceed three standard errors of its own seed noise
+                double worst = double.MaxValue;
+                string worstLine = "";
+                foreach (double ws in new[] { 12.0, 17.93, 24.0 })
+                {
+                    double sum = 0, sum2 = 0, ms = 0, mb = 0;
+                    for (ulong seed = 1; seed <= seeds; seed++)
+                    {
+                        double a = MeanLaneReach(ComposedHeatLane(seed * 7919UL + 3UL, ws, new[] { small }, lit, lit + 1200));
+                        double b = MeanLaneReach(ComposedHeatLane(seed * 7919UL + 3UL, ws, new[] { big }, lit, lit + 1200));
+                        ms += a; mb += b; sum += b - a; sum2 += (b - a) * (b - a);
+                    }
+                    double gap = sum / seeds, sd = Math.Sqrt(Math.Max(0.0, (sum2 - seeds * gap * gap) / (seeds - 1)));
+                    double z = sd > 0.0 ? gap / (sd / Math.Sqrt(seeds)) : (gap > 0.0 ? double.MaxValue : 0.0);
+                    string line = $"wind {ws:F2}: mean reach small {ms / seeds:F2} big {mb / seeds:F2}, gap {gap:F3} = {z:F1} SE";
+                    Console.WriteLine("  heat_lane " + line);
+                    if (z < worst) { worst = z; worstLine = line; }
+                }
+                TestRunner.AssertTrue(worst > limit, "a broad fire's embers must land farther than a small fire's at the same " +
+                    $"per-cell heat: worst {worstLine}; limit {limit} SE; cases 3 winds x {seeds} paired seeds");
+            });
+
             // plan.md fire weather: "bends nearby plumes and embers in that local flow"; surface emberDriftX/Z is the
             // flights' ground velocity, wind drift included (sc_embers drift_*, sc_fire_weather ember_follows_flow).
             t.RunCase("embers/velocity_carries_wind_drift_and_flights_ride_local_flow", () =>
@@ -617,6 +719,49 @@ namespace RimMandrake.Ignition.SelfTest
                 EmberPosition rp = re.PositionOf(re.Flights[1], 100);
                 TestRunner.AssertNear(lp.X, rp.X, 1e-12, "reload keeps the local offset x");
                 TestRunner.AssertNear(lp.Y, rp.Y, 1e-12, "reload keeps the local offset y");
+            });
+
+            // a flight the column lofted rides above the surface flow for the lofted part of its flight (Launch: aloft
+            // 1 + loft times as long): the local flow bends it for 1 / (1 + loft) of what it bends a plain hop, and the
+            // drift readout says the same (sc_embers heat_changes_reach; sc_fire_weather ember_follows_flow).
+            t.RunCase("embers/lofted_flight_rides_above_surface_flow", () =>
+            {
+                var plainF = new EmberFlight
+                {
+                    Serial = 1, Source = new Cell2(50, 50), LaunchedTick = 0, LandsTick = 240, Heat = 1.0,
+                    ScatterX = 0.0, ScatterY = 0.0, Roll = 0.99, Cause = "test", ActorId = "",
+                };
+                EmberFlight lofted = plainF;
+                lofted.Loft = 1.0;
+                var east = new WindSample(18.0, 0.0);
+                var north = new WindSample(18.0, 90.0);
+                var map = new FakeMap(120, FuelKind.Bare, 1.0);
+                var edge = new RM_FireEdgeKernel();
+                var a = new RM_EmberKernel(7UL, 1.0);
+                var b = new RM_EmberKernel(7UL, 1.0);
+                a.LoadState(new EmberSnapshot { DriftScale = 1.0, Flights = new List<EmberFlight> { plainF }, Sources = new List<EmberSourceSchedule>() });
+                b.LoadState(new EmberSnapshot { DriftScale = 1.0, Flights = new List<EmberFlight> { lofted }, Sources = new List<EmberSourceSchedule>() });
+                for (int tk = 10; tk <= 100; tk += 10)
+                {
+                    a.Step(map, edge, tk, east, east, localWind: (x, y) => north);
+                    b.Step(map, edge, tk, east, east, localWind: (x, y) => north);
+                }
+                double pl = a.Flights[1].LocalY, ll = b.Flights[1].LocalY;
+                Console.WriteLine($"  lofted_share: plain local offset {pl:F3}, lofted (loft 1) {ll:F3}, ratio {ll / pl:F3} (limit 0.5 +- 1e-9)");
+                TestRunner.AssertTrue(pl > 3.0, "a plain hop is bent by the local flow");
+                TestRunner.AssertNear(0.5 * pl, ll, 1e-9, "loft 1: the local flow bends the flight for half of it");
+                Vec2 vp = a.VelocityOf(a.Flights[1], 100, north, east);
+                Vec2 vl = b.VelocityOf(b.Flights[1], 100, north, east);
+                Vec2 dE = RM_EmberKernel.DriftStep(east), dN = RM_EmberKernel.DriftStep(north);
+                TestRunner.AssertNear(dN.Y / IgnitionMath.StepTicks, vp.Y, 1e-9, "a plain hop's readout drifts with the local flow");
+                TestRunner.AssertNear(0.5 * (dE.X + dN.X) / IgnitionMath.StepTicks, vl.X, 1e-9, "the lofted readout keeps half the weather drift x");
+                TestRunner.AssertNear(0.5 * (dE.Y + dN.Y) / IgnitionMath.StepTicks, vl.Y, 1e-9, "the lofted readout takes half the local drift y");
+                var re = new RM_EmberKernel(7UL, 1.0);
+                re.LoadState(b.SaveState());
+                TestRunner.AssertNear(1.0, re.Flights[1].Loft, 1e-12, "reload keeps the flight's loft");
+                var c = new RM_EmberKernel(9UL, 1.0);
+                TestRunner.AssertNear(0.6, c.Launch(0, new Cell2(10, 10), 0.8, loft: 0.6).Loft, 1e-12, "Launch records the column's loft");
+                TestRunner.AssertNear(0.0, c.Launch(0, new Cell2(10, 10), 0.8).Loft, 1e-12, "a plain launch has no loft");
             });
         }
 

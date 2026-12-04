@@ -171,6 +171,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `staged_none_before`: no turret had found a target before the crossing order
 - `staged_start_on_line`: every crosser stood on its start cell on its line at the crossing order
 - `staged_on_crossing`: every smoke-covered crosser stood on its crossing cell at +1200
+- `staged_power`: every turret was unpowered before the crossing order and powered after it
 - `staged_turrets_search`: every turret searched gas-blockably after the crossing order
 - `staged_reports`: every turret's shot report was made after the crossing order
 - `staged_smoke_on_line`: head-height smoke stands on the line in the ignition, overlap and shift lanes
@@ -451,33 +452,36 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 
 - `staged_black_spent`: every arm's black is spent ground at T_FLEE (burnedTick >= 0 on every cell)
 - `staged_black_left`: every black keeps at least one cell with no plant regrown on it (a regrown cell is not black: Fire.cs FuelRegrown), at T_FLEE and the hot black again when cool
-- `staged_worker_flees`: each worker stands at its start (12, 13) and coughs (breathing lastStage >= 1) when let go, and its own AI then starts the smoke retreat (lastAvoidTick at or after the release tick), in every arm
-- `staged_worker_route_clean`: the clear worker's walk north to the black is breathable when it is let go (hazardHead < 0.18 over x 12..14, z 14..20)
-- `staged_animal_flees`: the animal runs a flee job in some sample in every arm (the real trigger)
+- `staged_animal_held`: each animal waits (a player Wait) at its start (12, 10) when the field is lit, every cell of its black under 12.59 cells away (vanilla's flee never lands nearer) in every arm
+- `staged_animal_flees`: each animal's first job after the field is lit is the fire flee (Flee), in every arm
 - `staged_hot_still_hot`: the hot black's flame left it under 900 ticks before T_FLEE (still hot, not burning)
-- `staged_route_smoke`: harmful smoke (hazardHead >= 0.18) lies on the approach, none on that arm's black
+- `staged_route_smoke`: the smoky_route black qualifies (some cell) and is clean (hazardHead < 0.18), and harmful smoke lies on every cell where a shortest walk to it crosses row 13
 - `staged_dest_smoke`: harmful smoke (hazardHead >= 0.18) lies over the smoky_dest black
+- `staged_worker_flees`: each worker stands in the plume at its start (12, 8) and coughs (breathing lastStage >= 1) when let go, and its own AI starts the smoke retreat at the first breath sample after (0 < lastAvoidTick - release <= 60), in every arm
+- `staged_worker_route_clean`: the clear worker's walk north to the black is breathable when it is let go (hazardHead < 0.18 over x 12..14, z 9..14)
 - `safe_clear`: the shared read: every cell of the clear black that is still spent (no plant regrown on it) qualifies (cool, breathable, connected)
 - `unsafe_disconnected`: no cell of the walled-off black qualifies
 - `unsafe_hot`: no cell of the still-hot black qualifies
 - `unsafe_smoky`: no cell of the smoky_dest black under harmful smoke (hazardHead >= 0.18) qualifies
 - `hot_requalifies`: every still-spent cell of the hot black qualifies once cool (T_FLEE + 4000)
-- `clear_worker_uses_black`: the retreating worker's own retreat goes onto the clear black
-- `disconnected_worker_avoids`: the retreating worker's own retreat never goes onto the disconnected black
-- `hot_worker_avoids`: the retreating worker's own retreat never goes onto the hot black
-- `smoky_route_worker_avoids`: the retreating worker's own retreat never goes onto the smoky_route black
-- `smoky_dest_worker_avoids`: the retreating worker's own retreat never goes onto a cell of the smoky_dest black that does not qualify (under its harmful plume)
-- `clear_animal_uses_black`: the fleeing animal steps onto the clear black
-- `disconnected_animal_avoids`: the fleeing animal never stands on the disconnected black
-- `hot_animal_avoids`: the fleeing animal never stands on the hot black
-- `smoky_route_animal_avoids`: the fleeing animal never stands on the smoky_route black
-- `smoky_dest_animal_avoids`: the fleeing animal never stands on the smoky_dest black
+- `clear_animal_uses_black`: the fleeing animal's flee destination is a cell of the clear black that qualified at T_FLEE
+- `disconnected_animal_avoids`: the fleeing animal's flee destination is not on the disconnected black
+- `hot_animal_avoids`: the fleeing animal's flee destination is not on the hot black
+- `smoky_route_animal_avoids`: the fleeing animal's flee destination is not on the smoky_route black
+- `smoky_dest_animal_avoids`: the fleeing animal's flee destination is no cell of the smoky_dest black that does not qualify (under its harmful plume)
+- `clear_worker_uses_black`: the retreating worker's own retreat goes onto a cell of the clear black that qualifies when it starts
+- `disconnected_worker_avoids`: the retreating worker's own retreat never goes onto the walled-off black
+- `hot_worker_avoids`: the retreating worker's own retreat never goes onto the still-hot black
+- `smoky_route_worker_avoids`: the retreating worker's own retreat never goes onto the smoky_route black across its harmful approach
+- `smoky_dest_worker_avoids`: the retreating worker's own retreat never goes onto a cell of the smoky_dest black under harmful smoke (hazardHead >= 0.18 when it starts)
 - `fire_live`: the clear arm's field still burns at the window's end
-- `retreat_breathable`: the clear worker ends the retreat clean (breathing lastStage 0)
+- `retreat_breathable`: the clear worker breathes clean on its retreat destination (breathing lastStage 0 one sample after it is first seen there)
 
-Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `black_only_sole_exit`, `dead_fire`, `disconnected_selected`, `harmful_smoke_qualifies`, `never_requalifies`, `retreat_into_smoke`, `scar_always_safe`, `scripted_escape`, `smoke_ignored`, `moving_fire_off`, `spent_cell_left_out`, `worker_ignores_black`, `worker_through_smoke`.
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `black_only_sole_exit`, `dead_fire`, `disconnected_selected`, `harmful_smoke_qualifies`, `hot_black_chosen`, `moving_fire_off`, `never_requalifies`, `retreat_into_smoke`, `route_smoke_ignored`, `scar_always_safe`, `scripted_escape`, `smoke_ignored`, `spent_cell_left_out`, `worker_ignores_black`
 
 Repaired after live pass 1 (2026-12-03; the pass-1 readings are in run dir `20261203T114408_dn_steady_front_ArchSmall_48264`): SITE: every colonist ran BeatFire (the station lay in the auto home area) and the tame muffalo never fled (vanilla: only a wild animal flees fire, at 60 fires within 10 cells): now `RM_IgnitionFixture_OutsideHome` over the station, a wild muffalo, the whole field lit at once, 9 rows clear of the blacks. SITE: the hot black was still burning at T_FLEE (lit 600 ticks before; a grass cell took about 2200 ticks to burn out) and the field's plume lay on it at T_FLEE + 4000: now every hot cell is lit 2500 ticks before T_FLEE. HARNESS: `unsafe_smoky` and the smoke staging rows read any trace of smoke as smoke cover; they now read the harm line that blackSafe itself reads. MOD: a walled-off black read connected because a cell that burned and grew back counted as open ground (fixed in `RM_BlackSafetyKernel.OpenGroundCell`, offline test `black/regrowth_inside_a_walled_black_does_not_open_it`).
+
+Repaired after live pass 3 (2026-12-04; the pass-3 readings are in run dir `20261203T230401_dn_steady_front_ArchSmall_56176`): SITE: `staged_worker_flees` read INVALID because the held workers stood at (12, 13), where the air read 0 when they were let go (lastStage 0 in every arm). The field's plume reached only z 8 to 9: at z 8 it read clear 0.0427, disconnected 0.0514, hot 0.0480, smoky_route 0.0655, smoky_dest 0.0552; at z 9 at most 0.035. A cough (lastStage 1) starts when the eye reading, which moves toward the air at 0.35 per second, reaches 0.05, so air under 0.05 never gives one. Each worker now starts at (12, 8) in that plume, held with a player Wait, and is let go at its first cough or at sample 14 (RELEASE_BY, counting from 0). The clear worker's walk north (x 12..14, z 9..14) read 0 to 0.035 against 0.18, so `staged_worker_route_clean` holds. If an arm's worker does not cough (pass 3 read the clear and hot starts under 0.05), `staged_worker_flees` reads INVALID and that arm's worker row reads INVALID through its own staging gate, never FAIL. HARNESS: pass 3's worker clause accepted any retreat at or after the release, so a retreat begun later from elsewhere counted (the smoky_route worker's roof-building walk, lastAvoidTick 7140, retreated to the hot arm's black). Now the retreat must start at the first breath sample after the release (0 < lastAvoidTick - release <= 60), while the worker stands at its start, and the rows read the retreat job's own destination (targetA), not where the worker stood. `hot_worker_avoids` is gated on the retreat starting under 900 ticks after the hot black burned (5720 in pass 3, so before 6620); a worker let go at the deadline misses that, so the row may read INVALID. Its offline test is the BlackTests kernel cases (IsSafeBlackCell with heat, ResidualHeat), and `hot_animal_avoids` decides live the same still-hot filter of BlackRefugeFor. SITE + HARNESS: `hot_animal_avoids` read FAIL because the hot animal's vanilla flee (no safe black within 18 cells, so Ignition kept vanilla's target) ended on the hot black about 13 cells out, and the row read where the animal stood, which cannot tell vanilla's walk from Ignition's choice. Now each animal waits 5.1 to 10.8 cells from every cell of its black, nearer than vanilla's animal flee ever lands (24 - 10 - 1.41 cells), and the rows read the first flee job's own destination (targetA, which Ignition's postfix sets), so only Ignition's choice can put an animal's destination on a black. The route smoke now lies on row 13 from tar upwind of every crossing (x 9..11), and the smoky_route black must qualify, so `smoky_route_animal_avoids` reads the route-air test alone.
 
 ## 4. dn_fire_weather
 
@@ -577,6 +581,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `staged_sand`: each sand fixture buried its meal in one Moving Dunes cache (P2)
 - `staged_overlap`: ash really lies over S2's sand cache (P2)
 - `staged_shovel_in_pack`: the sweeper carries a shovel in his pack (P1), so FlowWorks' shovel rule lets him clear sand
+- `staged_clear_ended`: the sweeper's sand clear of S2 had ended (his job no longer ClearSnow) when K4 read it; a FAIL or UNMEASURED of `sand_reveals_S2` reads INVALID when it is INVALID
 - `staged_matched_plants`: grass and seedling lie under matched ash (depths within one eighth of each other, P3)
 - `drift_east`: before the turn ash lands downwind: the east ring's mean beats the west's and the north's
 - `drift_turns`: after the turn the north ring gains more than the south ring and more than the east ring
@@ -773,7 +778,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `wet_unlit`: no cell of the wet bank lit
 - `inert_unlit`: no fire stood on the bare inert band
 - `heat_more_activity`: in the held gale the big patch launches more flights than the small one
-- `heat_changes_reach`: in the held gale the big patch's farthest latest reach exceeds the small one's
+- `heat_changes_reach` (dropped 2026-12-04: a ~6% big-vs-small reach gap that one live max-vs-max read cannot separate; decided offline by `embers/broad_fire_throws_farther_in_held_gale`)
 
 Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `calm_far`, `divorced_ignition`, `drift_against_wind`, `heat_no_effect`, `switch_spotting`, `toggle_fails_ordinary`, `wet_lights`. Dropped rows (no bar needs them; `polish.md` record): `quench_flight_survives`, `quench_no_new_launch`, `staged_quench_aloft`, `staged_quench_out`.
 

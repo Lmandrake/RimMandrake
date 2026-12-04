@@ -80,6 +80,8 @@ SAND = {"S2": ((6, 23), (6, 22)), "S1": ((14, 3), (14, 2))}   # payload cell, it
 CLEAN = (2, 3)                                      # upwind of both winds, no ash
 SWEEPER = (16, 20)
 EIGHTH = 1.0 / 8.0
+CLEAR_POLL = 60     # one game second: the grain of the K4 wait (a reading choice)
+CLEAR_CAP = 2400    # twice the 1216 ticks that S2's sand clear took in pass 3 (walk and work, 20261203T231055)
 
 
 def contract():
@@ -177,7 +179,19 @@ def collect(s, rd):
     rd.put("diag.K4.order", K.ok({"accepted": getattr(eff, "accepted", None), "state": obs.get("state"),
                                   "reply": obs.get("reply"), "tick": getattr(eff, "tick", None)}))
     rd.read("diag.K4.job_after", "sweeper", "jobs.curJob.def.defName")
-    K.play(s, 1200)
+    # repair 2026-12-04 (pass 3, dn_turn_north 20261203T231055: the clear ran from tick 9602 and ended Succeeded at 10818,
+    # 16 ticks after a fixed +1200 read; the clear's work motes, Mote_ClearSnow and Mote_ProgressBar, which vanilla keeps
+    # only while the job runs, stood on S2's cells, and the cell reads came back unbound): K4 reads once the clear has
+    # ended, polled every CLEAR_POLL ticks up to CLEAR_CAP; staged_clear_ended records it
+    waited = 0
+    while waited < CLEAR_CAP:
+        K.play(s, CLEAR_POLL)
+        waited += CLEAR_POLL
+        job = rd.read("diag.K4.job_poll", "sweeper", "jobs.curJob.def.defName")
+        if job["state"] == K.OK and job["v"] != "ClearSnow":
+            break
+    rd.put("diag.K4.waited", K.ok(waited))
+    rd.read("K4.sweeper_job", "sweeper", "jobs.curJob.def.defName")
     sand("K4", "S2")
     s.act.place("RM_IgnitionFixture_RainWhole", rd.at((1, 1)))
     K.play(s, 4500)
@@ -220,6 +234,8 @@ def decide(readings):
     pack = R.staged("staged_shovel_in_pack", "the sweeper carries a shovel in his pack (P1), so FlowWorks' shovel rule lets "
                     "him clear sand", lambda a: a is True, "P1.pack")
     R.staged("staged_overlap", "ash really lies over S2's sand cache (P2)", lambda d: d > 0, "P2.S2.depth")
+    ended = R.staged("staged_clear_ended", "the sweeper's sand clear of S2 had ended when K4 read it (his job is no longer "
+                     "ClearSnow)", lambda j: j != "ClearSnow", "K4.sweeper_job")
     R.staged("staged_matched_plants", "grass and seedling lie under matched ash (depths within one eighth of each other, P3)",
              lambda g, sd: g > 0 and sd > 0 and abs(g - sd) <= EIGHTH * max(g, sd), "P3.grass.depth", "P3.seedling.depth")
     R.check("drift_east", "before the turn ash lands downwind: the east ring's mean beats the west's and the north's",
@@ -267,6 +283,8 @@ def decide(readings):
     reveal = R.rows[-1]
     if reveal["verdict"] == "FAIL" and pack["verdict"] == "INVALID":
         reveal["verdict"], reveal["text"] = "INVALID", reveal["text"] + " -- no shovel in the pack: the clear was refused"
+    elif reveal["verdict"] in ("FAIL", "UNMEASURED") and ended["verdict"] == "INVALID":
+        reveal["verdict"], reveal["text"] = "INVALID", reveal["text"] + " -- the clear had not ended when K4 read it"
     for ph, what in (("K3", "sweeping ash"), ("K5", "rain")):
         R.check("no_sand_payload_%s" % ph, "%s does not open, copy or consume the sand-only cache S1, nor make a mound" % what,
                 lambda c, n, loose: len(c) == 1 and len(n) == 0 and loose == [],
@@ -318,6 +336,7 @@ def _good():
         site(ph, k, cache == 1)
         g["%s.%s.mounds" % (ph, k)], g["%s.%s.payload" % (ph, k)] = [], []
     g["P1.pack"] = True
+    g["K4.sweeper_job"] = "Wait_MaintainPosture"   # pass 3: the job the act tool gave him after the clear's end
     g.update({"P3.A.path": 12, "P3.clean.path": 0, "K1.A.path": 0, "K5.B.path": 0, "K2.S2.depth": 0.0})
     for k in ("shot.P1", "shot.P3", "shot.K1", "shot.K5"):
         g[k] = "fake.png"

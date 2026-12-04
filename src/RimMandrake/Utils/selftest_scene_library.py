@@ -1057,6 +1057,81 @@ def t_with_owner_passes_the_pipe_hold():
     must(r.returncode == 0, "selftest_scene_lock_with_owner.py: %s" % (r.stdout[-900:] + r.stderr[-300:]))
 
 
+STAGE_SAVE = "RM_Stage_quicktest"
+
+
+def _station_worlds():
+    """-> (world, station, needs) for both forms a station takes: a rect on any map, and a request to a made stage's allocator
+    (the form the Ignition scenes use)."""
+    import scene_stations as ST
+    W = world()
+    yield W, (5, 5, 8, 8), None
+    scene.LAUNCH.update(mode="script", commit=None, script=None, plant=None)
+    g = F.FakeGame(run_until=True)
+    g.saves.append(STAGE_SAVE)
+    g.map_size = (60, 60)
+    W = F.FakeWorld(g)
+    W.stage_made(STAGE_SAVE, ST.Stage(STAGE_SAVE, "settlement", (60, 60)).to_json())
+    scene.WORLD = W
+    yield W, dict(size=(10, 8)), {"map": STAGE_SAVE}
+
+
+def t_a_thing_may_be_staged_unowned():
+    """A thing spec may carry faction= ("player" stays the default; "none" stages it unowned; the companion's grammar,
+    JawaBenchMapInfoTools.ResolveFactionAliasOrDef). A wall the player owns is a roof holder: vanilla's AutoBuildRoofAreaSetter
+    marks the closed room it bounds for roofing and free colonists roof it (live pass 3 dn_calm_air, 2026-12-03: lane 0 of
+    sc_breathing became one sealed room near +2820 and its refuge read harm 8.6). The companion wants no faction back for "none",
+    so the library reads the made row itself: an unowned thing that comes back owned is a STAGING_FAULT."""
+    for W, station, needs in _station_worlds():
+        with scene.open("ArchSmall", needs=needs) as s:
+            n = len(W.game.log)
+            got = s.stage(things={"rock": dict(thing="Granite", at=(1, 1), faction="none"), "wall": dict(thing="Granite", at=(2, 1))},
+                          station=station)
+            sent = sorted((a["ops"], a.get("faction")) for t, a in W.game.log[n:] if t == "jawa/build_batch")
+            must([f for _o, f in sent] == ["none", "player"], "the build calls carried %s, want one 'none' and one 'player'" % sent)
+            must(got.rock.id and got.wall.id, "a thing was not made: %s" % dict(got))
+    W = world()
+    with scene.open("ArchSmall") as s:
+        for bad in (3, "", None):
+            refused("BAD_ARGS", s.stage, things={"rock": dict(thing="Granite", at=(1, 1), faction=bad)}, station=(5, 5, 8, 8))
+    W = world()
+    W.game.faction_made = {"none": "PlayerColony"}          # planted: a game that makes the rock the player's anyway
+    with scene.open("ArchSmall") as s:
+        e = faulted("STAGING_FAULT", s.stage, things={"rock": dict(thing="Granite", at=(1, 1), faction="none")}, station=(5, 5, 8, 8))
+        must("PlayerColony" in e.detail and "rock" in e.detail, "the fault does not name the owner it read: %s" % e)
+
+
+def t_a_station_leaves_the_roof_areas():
+    """After the clean and before anything is staged, s.stage takes every station cell out of the map's BuildRoof and NoRoof
+    areas (jawa/paint_area area=roof / noroof, value=false); the tool reads every cell back, and fewer cleared cells than the
+    station holds is NO_CLEAN_STATION. A BuildRoof cell that an earlier staging or vanilla's auto-roof left sends the scene's own
+    colonists to roof the station mid-run (live pass 3 dn_calm_air, 2026-12-03: sc_breathing's colonists took BuildRoof jobs on
+    its station from tick 4); a NoRoof cell sends them to take a roof off."""
+    for W, station, needs in _station_worlds():
+        with scene.open("ArchSmall", needs=needs) as s:
+            n = len(W.game.log)
+            got = s.stage(cast={"d": dict(kind="Colonist", at=(1, 1))}, station=station)
+            log = W.game.log[n:]
+            tools = [t for t, _a in log]
+            roof = next(a for t, a in log if t == "jawa/set_roof_batch")
+            rect = roof["ops"].split(":", 1)[1]
+            for area in ("roof", "noroof"):
+                must(("jawa/paint_area", {"area": area, "ops": rect, "value": False}) in log,
+                     "the station %s stayed in the %s area: %s" % (rect, area, [x for x in log if x[0] == "jawa/paint_area"]))
+            last = max(i for i, t in enumerate(tools) if t == "jawa/paint_area")
+            must(tools.index("jawa/destroy_batch") < tools.index("jawa/paint_area") and last < tools.index("jawa/spawn_pawn"),
+                 "the areas were cleared out of order: %s" % tools)
+            did = " ".join(got.receipt.did)
+            must(all("out of the %s area" % a in did for a in ("roof", "noroof")), "the receipt does not say both areas were cleared: %s" % did)
+    for plant in ({"roof": 3}, {"noroof": 1}):
+        W = world()
+        W.game.area_stuck = plant                           # planted: cells that stay in the area after the clear
+        with scene.open("ArchSmall") as s:
+            e = faulted("NO_CLEAN_STATION", s.stage, cast={"d": dict(kind="Colonist", at=(1, 1))}, station=(5, 5, 8, 8))
+            must("the %s area" % list(plant)[0] in e.detail, "the fault does not name the area: %s" % e)
+            must("jawa/spawn_pawn" not in [t for t, _a in W.game.log], "a pawn was staged over a station still in the area")
+
+
 def run(tests):
     good = 0
     for t in tests:
@@ -1196,7 +1271,8 @@ def main():
             test_accept_keeps_its_identity_when_the_judge_appends_the_scene_ledger, test_row_scenes_hand_their_rows_to_the_judge,
             t_with_owner_passes_the_pipe_hold, test_review_scene_open_lost_reply_keeps_cleanup,
             test_review_cleanup_continues_after_station_refusal, test_review_run_transport_fault_has_receipt,
-            test_review_receipt_write_failure_releases_open_and_attach, test_review_end_session_recovers_unmarked_session_and_drains]
+            test_review_receipt_write_failure_releases_open_and_attach, test_review_end_session_recovers_unmarked_session_and_drains,
+            t_a_thing_may_be_staged_unowned, t_a_station_leaves_the_roof_areas]
     a = run(ticket)
     print("scene library: %d of %d checks passed" % (a, len(ticket)))
     b = run(more)

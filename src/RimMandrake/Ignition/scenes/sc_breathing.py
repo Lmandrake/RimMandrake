@@ -5,9 +5,11 @@ while eye-only goggles change the eyes without the mask's breath benefit; a lung
 adds no lung harm and an overlap does not double-charge; an uncommanded worker leaves the plume while a clear-air worker
 keeps working; a new episode can warn after true recovery.
 
-Staged: true calm (RM_IgnitionFixture_WindScript_Calm). Six open-air lanes walled with natural granite rock (inside x 1..29,
-z0+1..z0+5, pitch 6; rock owned by nobody, so vanilla never auto-roofs a lane),
-each with a breathable refuge at x 28. L0 smoke: RM_IgnitionFixture_SmokeField (7 x 5) centred (8,3). L1 harmful gas:
+Staged: true calm (RM_IgnitionFixture_WindScript_Calm). Six open-air lanes walled with granite rock (inside x 1..29,
+z0+1..z0+5, pitch 6), each with a breathable refuge at x 28. The rock is staged unowned (faction "none"): a player-owned
+wall is a roof holder, vanilla marks the room it closes for roofing and free colonists roof it (live pass 3: lane 0 became one
+sealed room near +2820 and its refuge read harm 8.6); the stage also takes the station out of the BuildRoof and NoRoof areas.
+A lane that is roofed all the same reads INVALID through the staged rows below, not FAIL. L0 smoke: RM_IgnitionFixture_SmokeField (7 x 5) centred (8,3). L1 harmful gas:
 RM_IgnitionFixture_GasHold_ToxGas at (8,9), gu on it. L2 weather smoke: RM_IgnitionFixture_WeatherBank at (8,15). L3 native
 BlindSmoke only: RM_IgnitionFixture_GasHold_BlindSmoke under bu (20,20). L4 overlap: a SmokeField centred (8,27) and a GasHold
 BlindSmoke under ou (6,26). L5 clear air. Colonists start 8 cells east of their exposure cell (clean), the mask wearer and the
@@ -67,6 +69,13 @@ MID = {0: 3, 1: 9, 2: 15}
 # step, so its collapse tick was never read: the arms are now read every 60 ticks
 POLL, WARN_LIMIT, RECOVER_LIMIT, LETHAL_STEP, LETHAL_LIMIT = 150, 20000, 30000, 60, 60000
 WALK_IN_TICKS = 300
+# A held pawn is held the poll it arrives (repair 2026-12-04, live pass 3 dn_calm_air: u's walk-in Goto ended at 743 and
+# its idle GotoWander began on the same tick; the Wait came at the fixed +300, about 190 ticks later, so u, m and g were
+# held off their cells -- u's eye read m's exactly and u's cell read 0.0199 while u's dose stayed 0). A colonist crosses
+# a cell in about 13 ticks (MoveSpeed 4.6 cells/s at 60 ticks/s), so a 10-tick poll sees it on its cell before it leaves.
+# The 8-cell walk-in took 113 ticks live (pass 3, u), so WALK_IN_TICKS (2.7 times that) stays the walk-in limit; the
+# 22-cell walks to and from lane 0's refuge get REFUGE_WALK_TICKS (22 x 13 = 286 ticks, about 3 times that).
+HOLD_STEP, REFUGE_WALK_TICKS = 10, 900
 TC = 1500   # the matched comparison: ticks after the walk-in order
 # The smoke sources of the held lanes are placed after the holds (repair 2026-12-03, live pass 2 dn_calm_air): staged at
 # the start, the walkers arrived in harm, read stage 1 between the end of the walk-in Goto and the Wait 300 ticks later, and
@@ -89,12 +98,12 @@ def _stage():
           "blind_o": dict(thing="RM_IgnitionFixture_GasHold_BlindSmoke", at=WALK["ou"])}
     for x in range(0, 31):
         for z in range(0, 37):
-            # the lanes are walled with natural granite rock, owned by nobody: vanilla auto-roofs a small room only
-            # when a player-owned wall bounds it (AutoBuildRoofAreaSetter), and a roofed lane held one sealed smoke
-            # store from the field to the refuge (repair 2026-12-03, b3: refuge0 read the field's 0.99). An open east
-            # end (b4-b6) let the uncommanded workers wander into the smoke lanes.
+            # the lanes are walled with granite rock, staged unowned: a player-owned wall is a roof holder (JawaBench
+            # build_batch sets the faction it is given), vanilla can mark a lane for roofing, and a roofed lane holds one
+            # sealed smoke store from the field to the refuge (b3: refuge0 read the field's 0.99; live pass 3: 8.6).
+            # An open east end (b4-b6) let the uncommanded workers wander into the lanes.
             if x in (0, 30) or z % 6 == 0:
-                th["w_%d_%d" % (x, z)] = dict(thing="Granite", at=(x, z))
+                th["w_%d_%d" % (x, z)] = dict(thing="Granite", at=(x, z), faction="none")
     cast = {p: dict(kind="Colonist", at=(c[0] + 8, c[1]), faction="player") for p, c in WALK.items()}
     cast["l"] = dict(kind="Mech_Militor", at=(9, 2), faction="player")
     cast["w"] = dict(kind="Colonist", at=(11, 5), faction="player")
@@ -128,12 +137,45 @@ def _lethal(rd):
             elif "gone" in str(got.get("detail", "")):
                 done = True
         out[p] = done
+    # the gas arm's distress is read the first poll gu shows a symptom stage (repair 2026-12-04, live pass 3: held on its
+    # ToxGas hold gu warned at 10260, a dose rate near 0.0013/s, so at the comparison +1200 its dose 0.010 to 0.026 was
+    # under the 0.05 of stage 1 for a correct mod; pass 2 read 0.025 and stage 0). Until then the latest read stands.
+    st = rd.r.get("gu.distress.stage") or {}
+    if not (st.get("state") == "ok" and st.get("v") is not None and st["v"] >= 1):
+        d, st = rd.read("tmp.gu.distress.dose", "gu", _b("dose")), rd.read("tmp.gu.distress.stage", "gu", _b("lastStage"))
+        if d["state"] == st["state"] == "ok":
+            rd.put("gu.distress.dose", d)
+            rd.put("gu.distress.stage", st)
     return out
+
+
+def _hold(s, rd, cells, limit):
+    """Walk each pawn to its station cell and hold it there (Wait) on the poll it stands on that cell; a pawn off its
+    cell whose Goto has ended (an idle wander took it on) is sent again. A pawn not there by `limit` ticks is held where
+    it stands (the staged rows then read it off its cell). -> ticks played."""
+    for p, c in cells.items():
+        s.act.job(p, "Goto", cell=rd.at(c))
+    left, played = dict(cells), 0
+    while left and played < limit:
+        K.play(s, HOLD_STEP)
+        played += HOLD_STEP
+        if played % LETHAL_STEP == 0:
+            _lethal(rd)
+        for p in sorted(left):
+            got = rd.pos("diag.hold.%s" % p, p)
+            if got.get("state") == K.OK and tuple(got["v"]) == tuple(left[p]):
+                s.act.job(p, "Wait", cell=rd.at(left.pop(p)))
+            elif rd.read("diag.hold.%s.job" % p, p, "jobs.curJob.def.defName").get("v") != "Goto":
+                s.act.job(p, "Goto", cell=rd.at(left[p]))
+    for p, c in sorted(left.items()):
+        s.act.job(p, "Wait", cell=rd.at(c))
+    return played
 
 
 def _until(s, rd, key, alias, path, pred, step, limit):
     """Play `step` ticks at a time until the read satisfies pred or `limit` ticks pass; the last ok read is the reading.
-    Each step also keeps the lethality arms' ticks (_lethal)."""
+    Each step also keeps the lethality arms' ticks (_lethal). A pawn that reads "gone" ends the wait (repair 2026-12-04,
+    live pass 3: r died at 9060 and the wait ran on to its 30000 limit, so lane 0's refuge was read near 37000)."""
     last, waited = None, 0
     while waited < limit:
         K.play(s, step)
@@ -144,6 +186,8 @@ def _until(s, rd, key, alias, path, pred, step, limit):
             last = got
             if pred(got["v"]):
                 break
+        elif "gone" in str(got.get("detail", "")):
+            break
     if last is not None:
         rd.put(key, last)
     return last
@@ -154,6 +198,8 @@ def _compare(s, rd):
         rd.read(p + ".dose", p, _b("dose"))
         rd.read(p + ".eye", p, _b("eyeIrritant"))
         rd.read(p + ".stage", p, _b("lastStage"))
+        rd.pos(p + ".at", p)   # staged_held / staged_gas: the pawn stands on its exposure cell (repair 2026-12-04)
+    rd.map_field("gu.cell_hazard", "hazardHead", WALK["gu"])
     rd.read("l.dose", "l", _b("dose"))
     rd.read("cu.warned", "cu", _b("warnedTick"))
     rd.map_field("diag.wu.cell_smoke", "smokeHead", WALK["wu"])   # diagnostic, no row (b8: wu's dose read 0)
@@ -192,11 +238,9 @@ def collect(s, rd):
         rd.read(p + ".bp", p, _b("breathProtection"))
         rd.read(p + ".ep", p, _b("eyeProtection"))
     rd.read("l.lungless", "l", _b("lungless"))
-    for p, c in WALK.items():
-        s.act.job(p, "Goto", cell=rd.at(c))
-    K.play(s, WALK_IN_TICKS)
-    for p in HELD:
-        s.act.job(p, "Wait", cell=rd.at(WALK[p]))
+    played = _hold(s, rd, {p: WALK[p] for p in HELD}, WALK_IN_TICKS)
+    if played < WALK_IN_TICKS:   # the sources still go down at +300, the clock of the earlier passes' readings
+        K.play(s, WALK_IN_TICKS - played)
     for spec in DEFERRED.values():
         s.act.place(spec["thing"], at=rd.at(spec["at"]))
     # The comparison is fixed to the walk-in clock. Retreat starts at the first warning poll.
@@ -231,11 +275,16 @@ def collect(s, rd):
         elapsed = TC
         _lethal(rd)
         _compare(s, rd)
+    # r is held in the refuge the poll it arrives (repair 2026-12-04: an idle r is free to wander or work back into the
+    # lane), and where it stands and the air there are read with its later dose (staged_retreat_held)
+    elapsed += _hold(s, rd, {"r": refuge}, min(REFUGE_WALK_TICKS, retreat_sample - elapsed))
     if elapsed < retreat_sample:
         K.play(s, retreat_sample - elapsed)
         _lethal(rd)
     rd.read("r.later.dose", "r", _b("dose"))
     rd.read("r.later.stage", "r", _b("lastStage"))
+    rd.pos("r.later.at", "r")
+    rd.map_field("r.later.air", "hazardHead", refuge)
     # true recovery, then a new episode
     _until(s, rd, "r.recovered_open", "r", _b("episodeOpen"), lambda v: v is False, 600, RECOVER_LIMIT)
     # r's retreat and w's avoidance are read here, before r's re-entry and the lethality wait (repair 2026-12-03, live
@@ -248,13 +297,8 @@ def collect(s, rd):
     rd.map_field("refuge0.held_hazard", "hazardHead", (REFUGE_X, MID[0]))
     # walk r back in and hold it the poll it arrives (b6: held only at +300, r waited wherever it stood then and never
     # warned again; repair 2026-12-03)
-    s.act.job("r", "Goto", cell=rd.at(WALK["r"]))
-    for _ in range(20):
-        K.play(s, 30)
-        got = rd.pos("diag.r.back_at", "r")
-        if got.get("state") == K.OK and tuple(got["v"]) == tuple(WALK["r"]):
-            break
-    s.act.job("r", "Wait", cell=rd.at(WALK["r"]))
+    _hold(s, rd, {"r": WALK["r"]}, REFUGE_WALK_TICKS)
+    rd.pos("diag.r.back_at", "r")
     first = w1["v"] if w1 is not None else None
     _until(s, rd, "r.warned2", "r", _b("warnedTick"), lambda v: first is not None and v is not None and v > first, POLL,
            WARN_LIMIT)
@@ -286,6 +330,29 @@ def collect(s, rd):
     K.final_run(s, contract())
 
 
+SMOKE_COMPARED = ("u", "m", "g", "ou")   # the pawns of the matched smoke comparison
+
+
+def _on(at, p, cell=None):
+    """Whether a read station cell is pawn p's exposure cell (or the given cell)."""
+    try:
+        return tuple(int(v) for v in at) == tuple(cell if cell is not None else WALK[p])
+    except (TypeError, ValueError):
+        return False
+
+
+def _gate(rows, staged, checks):
+    """A check that FAILs while a staged row it rests on did not PASS reads INVALID: the scene failed to stage it, not the
+    mod (as sc_plumes gates its sealed room on the door row). A PASS, an UNMEASURED check and a field the mod does not
+    store ("behaviour missing", the mod's fault however staged) are left as they read."""
+    by = dict((r["id"], r) for r in rows)
+    out = [k for k in staged if by.get(k, {}).get("verdict") != "PASS"]
+    for c in checks if out else ():
+        row = by.get(c)
+        if row is not None and row["verdict"] == "FAIL" and "behaviour missing" not in row["text"]:
+            row["verdict"], row["text"] = "INVALID", row["text"] + " -- staged out: %s did not hold" % ", ".join(out)
+
+
 def decide(readings):
     R = K.Rows(readings)
     R.staged("staged_gear", "the mask stops lung dose, the goggles stop eye irritant and no lung dose, u wears nothing",
@@ -297,8 +364,16 @@ def decide(readings):
              lambda *h: all(x < AVOID_HARM for x in h), "refuge0.hazard", "refuge1.hazard", "refuge2.hazard")
     R.staged("staged_blind", "native BlindSmoke stands at bu and at ou", lambda a, b: a > 0 and b > 0, "bu.cell_blind",
              "ou.cell_blind")
-    R.staged("staged_field", "the smoke field stands at u and at ou", lambda a, b: a > 0 and b > 0, "u.cell_smoke",
-             "ou.cell_smoke")
+    # harmful smoke: at or over the avoid level, the level under which the lungs clear (live pass 3: u's cell read 0.0199,
+    # a correct mod cleared u's dose to 0, and the old > 0 passed it; repair 2026-12-04)
+    R.staged("staged_field", "harmful smoke (at or over the avoid level) stands at u and at ou",
+             lambda a, b: a >= AVOID_HARM and b >= AVOID_HARM, "u.cell_smoke", "ou.cell_smoke")
+    R.staged("staged_held", "u, m, g and ou stand on their exposure cells at the comparison",
+             lambda *at: all(_on(a, p) for a, p in zip(at, SMOKE_COMPARED)), *[p + ".at" for p in SMOKE_COMPARED])
+    R.staged("staged_gas", "gu stands on its ToxGas hold at the comparison and the hold's air is harmful",
+             lambda at, h: _on(at, "gu") and h >= AVOID_HARM, "gu.at", "gu.cell_hazard")
+    R.staged("staged_retreat_held", "r stands in lane 0's refuge in breathable air when its later dose is read",
+             lambda at, h: _on(at, None, (REFUGE_X, WALK["r"][1])) and h < AVOID_HARM, "r.later.at", "r.later.air")
     R.staged("staged_clear", "the clear lane reads no smoke and no hazard at cu", lambda a, b: a == 0 and b == 0,
              "cu.cell_smoke", "cu.cell_hazard")
     R.staged("staged_refuge_held", "lane 0's refuge is still breathable when r's recovery and w's avoidance are read",
@@ -306,8 +381,8 @@ def decide(readings):
     R.staged("staged_retreat_ordered", "r was warned and the retreat order was issued", lambda v: v is True, "r.ordered")
     R.check("smoke_distress", "harmful smoke: u has a lung dose, eye irritant and a symptom stage",
             lambda d, e, st: d > 0 and e > 0 and st >= 1, "u.dose", "u.eye", "u.stage")
-    R.check("gas_distress", "harmful gas: gu has a lung dose and a symptom stage", lambda d, st: d > 0 and st >= 1,
-            "gu.dose", "gu.stage")
+    R.check("gas_distress", "harmful gas: gu has a lung dose and a symptom stage (read the first poll it shows one)",
+            lambda d, st: d > 0 and st >= 1, "gu.distress.dose", "gu.distress.stage")
     R.check("weather_distress", "weather smoke: wu has a lung dose", lambda d: d > 0, "wu.dose")
     R.check("smoke_warns", "smoke warns: r and u each have a warning letter", lambda a, b: a >= 0 and b >= 0,
             "r.warned1", "u.warnedTick")
@@ -333,6 +408,11 @@ def decide(readings):
             "1.5 x u's (halfway to double)", lambda o, u: 0 < o < 1.5 * u, "ou.dose", "u.dose")
     R.check("worker_avoids", "the uncommanded worker's own AI left the plume and it never collapsed",
             lambda a, c: a >= 0 and c == -1, "w.avoid", "w.collapse")
+    _gate(R.rows, ("staged_field", "staged_held"),
+          ("smoke_distress", "mask_window", "goggles_eyes", "goggles_not_mask", "overlap_no_double"))
+    _gate(R.rows, ("staged_gas",), ("gas_distress",))
+    _gate(R.rows, ("staged_retreat_held",), ("retreat_dose_falls", "retreat_eases"))
+    _gate(R.rows, ("staged_refuge_held",), ("retreat_recovers", "new_episode_warns", "worker_avoids"))
     R.check("clear_worker_keeps", "the clear-air worker had no smoke-induced job change", lambda a: a == -1, "cw.avoid")
     R.check("clean_air_clean", "clean air: cu has no dose, no eye irritant, stage 0 and no warning",
             lambda d, e, st, w: d == 0 and e == 0 and st == 0 and w == -1, "cu.dose", "cu.eye", "cu.stage", "cu.warned")
@@ -351,7 +431,9 @@ def _good():
               "r.later.stage": 1, "r.recovered_open": False, "r.collapse": -1, "r.warned2": 15000, "m.dose": 0.15,
               "g.eye": 0.1, "g.dose": 0.55, "l.dose": 0.0, "l.end_dose": 0.0, "bu.dose": 0.0, "ou.dose": 0.62,
               "w.avoid": 700, "w.collapse": -1, "cw.avoid": -1, "cu.dose": 0.0, "cu.eye": 0.0, "cu.stage": 0,
-              "cu.warned": -1})
+              "cu.warned": -1, "gu.cell_hazard": 0.13, "gu.distress.dose": 0.06, "gu.distress.stage": 1,
+              "r.later.at": (REFUGE_X, WALK["r"][1]), "r.later.air": 0.0})
+    g.update({p + ".at": WALK[p] for p in ("u", "m", "g", "gu", "wu", "bu", "ou", "cu")})
     return g
 
 
@@ -379,6 +461,8 @@ PLANTS = {
     "retreat_collapsed": {"r.collapse": 9000},
     # the uncommanded worker stays in the plume until it collapses
     "worker_collapsed": {"w.avoid": -1, "w.collapse": 8800},
+    # harmful gas gives a dose but never a symptom stage (gu held on its hold, read the first poll it should show one)
+    "gas_no_stage": {"gu.distress.stage": 0},
 }
 
 if __name__ == "__main__":

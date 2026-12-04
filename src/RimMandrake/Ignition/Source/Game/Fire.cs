@@ -295,7 +295,7 @@ namespace RimMandrake.Ignition
                 int ci = Idx(x, z);
                 if (emberOver[ci] == 0) emberOverCells.Add(ci);
                 int n = ++emberOver[ci];
-                Vec2 v = embers.VelocityOf(fl, t, WindAt(new IntVec3(x, 0, z)));
+                Vec2 v = embers.VelocityOf(fl, t, WindAt(new IntVec3(x, 0, z)), before);
                 float vx = (float)v.X, vz = (float)v.Y;
                 emberDriftX[ci] += (vx - emberDriftX[ci]) / n;
                 emberDriftZ[ci] += (vz - emberDriftZ[ci]) / n;

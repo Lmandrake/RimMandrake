@@ -266,7 +266,7 @@ def _keys(ps, name):
 
 
 # Rows no locked bar needs (live_plan.md, 2026-12-03; recorded on version/polish.md, "record:"): decided but not reported.
-DROPPED = frozenset(['quench_flight_survives', 'quench_no_new_launch', 'staged_quench_aloft', 'staged_quench_out'])
+DROPPED = frozenset(['heat_changes_reach', 'quench_flight_survives', 'quench_no_new_launch', 'staged_quench_aloft', 'staged_quench_out'])
 
 
 def decide(readings):
