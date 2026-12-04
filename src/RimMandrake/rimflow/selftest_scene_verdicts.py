@@ -282,15 +282,19 @@ def t_exit_reads_the_scene_its_command_runs():
             ("posix", "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/WMod/scenes/dn_two.py --game <free game>", LK.SUCCESS),
             ("windows", "python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\WMod\\scenes\\dn_two.py", LK.SUCCESS),
             ("failed", "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/WMod/scenes/dn_two.py", LK.MOD_FAILURE),
+            ("no dense run", "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/WMod/scenes/dn_two.py", None),
             ("own runner", "python3 src/RimMandrake/WMod/validation.py --scene c1", LK.SUCCESS)):
         r = root()
         os.makedirs(os.path.dirname(SV.path(r, MOD)))
-        lines = [run(LK.SUCCESS, scene="c1", overlay=None), run(dense_word, scene="dn_two", build="b2")]
+        lines = [run(LK.SUCCESS, scene="c1", overlay=None)]
+        if dense_word is not None:
+            lines.append(run(dense_word, scene="dn_two", build="b2"))
         with open(SV.path(r, MOD), "w", encoding="utf-8") as f:
             f.write("".join(json.dumps(x) + "\n" for x in lines))
         out[name] = SV.exit_veto(r, MOD, [("c1", dict(A, command=cmd))], {"c1": "pass"}, builds={"c1": "b9"},
                                  relation=rel)[0]
-    return (out["posix"] == {} and out["windows"] == {} and out["failed"].get("c1", ("",))[0] == "mod"
+    return (out["posix"] == out["windows"] == out["no dense run"] == {}
+            and out["failed"].get("c1", ("",))[0] == "mod"
             and out["own runner"].get("c1", ("",))[0] == "spoiled" and seen and set(seen) == {"c1"}), (out, seen)
 
 
@@ -367,6 +371,15 @@ def _mutants():
     yield "zero reads as none", SV, "ZERO", SV.NONE
     yield "the exit does not read the ledger", SV, "exit_veto", lambda *a, **k: ({}, [])
     yield "the exit reads a check's ledger under its own id", SV, "ledger_scene", lambda test, spec=None: test
+    real_summary = SV.summary
+
+    def stale_if_no_dense_run(spec, lines, scene, claim=None, build=None, relation=None, check=None):
+        result = real_summary(spec, lines, scene, claim, build, relation, check)
+        if result["state"] == SV.NONE and check is not None and scene != check:
+            return real_summary(spec, lines, check, claim, build, relation, check)
+        return result
+
+    yield "the exit falls back to stale check runs if the commanded scene has no runs", SV, "summary", stale_if_no_dense_run
     yield "a claimed overlay is not read", SV, "bar_refusal", lambda line, spec=None: br(line, dict(spec or {}, claim_overlay=None))
     yield "a claimed overlay lets every overlay count", SV, "bar_refusal", lambda line, spec=None: br(
         dict(line, overlay=(spec or {}).get("claim_overlay") or line.get("overlay")), spec)
