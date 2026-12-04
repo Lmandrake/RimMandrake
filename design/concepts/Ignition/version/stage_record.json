@@ -113,9 +113,9 @@
     "blind_challenge": {
       "card": "blind_challenge",
       "by": "program",
-      "commit": "ae5e668ed5b2713d8d59f50c3b4e7eea5fdc9c23",
-      "at": "2026-12-04T02:00:55Z",
-      "why": "blind cycle 1: exit met (the block says exit_met true and every file check agrees (0 offline bars, 0 deciders rerun PASS); lane-1 not_kernel UNSETTLED row(s) deferred to Stage 6, owed there: cover)",
+      "commit": "d291fc9020bd91dba4a3c5781facb0e344cc67d8",
+      "at": "2026-12-04T20:34:00Z",
+      "why": "its exit reads met on the mod now",
       "version": "0.1.0"
     }
   }
