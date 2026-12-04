@@ -200,6 +200,20 @@ def t_the_stage_builds_against_a_game_of_the_companions_version(e):
     rec = e.C.run_pass(time.time() + 2 * e.C.RETRY_S + 2)
     check(rec["state"] == "staged" and e.count("count") == n + 1, "game b on 1.6 again: staged: %s" % rec.get("state"))
 
+    _version(e.a_version, OLD)
+    try:
+        e.commit(e.tool, "class BothV16 {}\n")
+        n = e.count("count")
+        rec = e.C.run_pass()
+        with open(e.argv_file) as f:
+            argv = f.read().split()
+        at = argv[argv.index("--instance") + 1] if "--instance" in argv[:-1] else None
+        check(rec["state"] == "staged" and e.count("count") == n + 1 and at == "a",
+              "with ArchBig and ArchSmall both on 1.6, the stage builds for ArchBig: %s, build argv %s" %
+              (rec["state"], argv))
+    finally:
+        _version(e.a_version, NEW)
+
 
 def main():
     tmp = tempfile.mkdtemp(prefix="rf_cstage_")
@@ -218,7 +232,8 @@ def main():
     # the games of a fake machine: game a (Steam's) on 1.7, game b's own copy on 1.6, the project on 1.6
     steamapps, inst = os.path.join(tmp, "steamapps"), os.path.join(tmp, "instances")
     b_version = os.path.join(inst, "b", "game", "Version.txt")
-    _version(os.path.join(steamapps, "common", "RimWorld", "Version.txt"), NEW)
+    a_version = os.path.join(steamapps, "common", "RimWorld", "Version.txt")
+    _version(a_version, NEW)
     _version(b_version, OLD)
     _version(os.path.join(tmp, "expected.txt"), "1.6\n")
     _version(os.path.join(tmp, "game_versions.json"), '{"games": {}}')
@@ -613,7 +628,8 @@ def main():
     S.dump(dict(T.read_json(state_file()), state="failed"), state_file())
     check(not C.proof()[0], "proof: a failing stager: FAIL")
 
-    e.count, e.argv_file, e.b_version = count, os.environ["BT_ARGV"], b_version
+    e.count, e.argv_file = count, os.environ["BT_ARGV"]
+    e.a_version, e.b_version = a_version, b_version
     t_the_stage_builds_against_a_game_of_the_companions_version(e)
 
     # ---------------------------------------------- the unit
