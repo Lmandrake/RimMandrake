@@ -16,10 +16,12 @@ the testing burden."
 | parts 2 to 5: five more fast tests, two more background rows | 52 | 688 | 29,017 |
 | part 2, batch 3: seven more tests read a ledger of their own | 52 | 647 | 27,101 |
 | part 2, batch 4: nine tests drop work no case needs; `control.call_sites` prefilter | 51 | 437 (515) | 19,513 (21,496) |
-| part 2, batch 5: ask_lane, time-budget lint scope, scene row lint | **51** | **386 (453)** | **18,253 (20,173)** |
+| part 2, batch 5: ask_lane, time-budget lint scope, scene row lint | 51 | 386 (453) | 18,253 (20,173) |
+| part 2, batch 6: the launch reader's word filter | 51 | 373 (440) | 17,808 (19,731) |
+| part 5, batch 7: the settings reader checks join their background row | **51** | **373 (430)** | **17,465 (19,212)** |
 
-All rows are ESTIMATE: a replay of the selection, costed by measured seconds. The cut is 30% of the tests and 80% of
-the pipeline-test seconds of a median wide publish (77% by the conservative figures in brackets). A figure in brackets
+All rows are ESTIMATE: a replay of the selection, costed by measured seconds. The cut is 30% of the tests and 81% of
+the pipeline-test seconds of a median wide publish (78% by the conservative figures in brackets). A figure in brackets
 keeps each test of that batch at its door median, scaled by its own after/before ratio measured alone; the figure
 before it uses seconds measured under the read hook, six tests in parallel (`diet/seconds_after_speed.json`). For scale (MEASURED, door records of the same 35 publishes): the
 whole-tree checks took a median of 140 s, and the pipeline tests as they ran took a median of 2,280 s.
@@ -92,7 +94,7 @@ folder of its own. A case that needs a ledger or a record writes its own.
 
 ### Part 2, continuation (2026-12-04, batches 3 to 5; each test red on one planted fault, then restored)
 
-Commits on main: `26e566132c6` (batch 3), `133023a5a54` (batch 4), `2165a2efdb8` (batch 5). Seconds MEASURED alone,
+Commits on main: `26e566132c6` (batch 3), `133023a5a54` (batch 4), `2165a2efdb8` (batch 5), `86d0f1f3ffc` (batch 6). Seconds MEASURED alone,
 the HEAD copy and the change run side by side in one parallel batch; same verdicts and case counts.
 
 | test | before | after | where the seconds went | the planted fault that turns it red |
@@ -116,12 +118,17 @@ the HEAD copy and the change run side by side in one parallel batch; same verdic
 | `testq/selftest_ask_lane.py` | 33.5 s | 0.5 s | `modset_builder.scan`: about 4,100 `About.xml` on the Windows drive, 3 times | `ask.py` never says HOLD |
 | `selftest_time_budget_lint.py` (+ `time_budget_lint.scope_files`) | 10.5 s | 3.5 s | 27 million fnmatch calls; now one compiled pattern (new case: equal to fnmatch on a sample) | the patterns lose their end anchor |
 | `selftest_scene_library.py` | 12.3 s | 1.9 s | the row lint parsed every tracked .py | a planted scene with `def row` and a bare `scene.judge` is found |
+| `selftest_launch_permissions.py` (+ `launch_permissions.read_one4`) | 16.6 s | 6.0 s | the MAYBE regex on about 8,100 files; now a substring test first (new case: every MAYBE form holds a word); a second tree scan in the live case | BOUNDED left out of the words; a failed look moves the reading |
+| `selftest_effort_ladder.py` (no change) | 10.1 s | 7.2 s | its census reads through the same launch reader | (unchanged test) |
 
 `selftest_maturation.py` reads no ledger (its 16 s are its four mode children); it stays on the list of ledger readers
 only because no case was changed. The fresh read of the three batches (sealed 2026-12-04 2:26 AM PST, commit
 `e4c2915cae6`) passed 5 files and closed 9 test gaps and 1 test fault in the read files. `control.py`,
 `time_budget_lint.py` and `selftest_control.py` carry older FLAGGED marks, so no second read was made of them; their
 weekly examination reads them (`code_review_status.py list --flagged`).
+A second fresh read (batches 6 and 7, sealed 2026-12-04) passed `selftest_settings_legacy_readers.py` and closed
+one test gap in `selftest_control_settings.py` (a conditional fallback before a final raise; `40d15eb35d1`).
+`launch_permissions.py` and its selftest carry older FLAGGED marks.
 
 ### Part 3, merge
 
@@ -154,6 +161,7 @@ tip like every row and raises the door alarm on a red. Promise `a_background_row
 | `rimflow/selftest_settings_legacy_readers.py` (new; the real-tree census of the settings test) | 64 | a module reads a migrated setting from its old file; the repair is one change to `setting()` |
 | `Utils/selftest_scene_library_no_litter.py` | 14 | litter that slows the scratch reap builds over a day of runs |
 | `rimflow/selftest_conductor_authority.py` | 42 | a gate refuses the Conductor's act, or a rule file drops the ruling; the first act shows it |
+| the reader checks of `selftest_control_settings.py` (into `selftest_settings_legacy_readers.py`, `2fa45521570`) | about 3 at the door, and the test's selection: 35 -> 25 of 35 publishes | a landed setting reader calls a model or goes on with a value after `SettingMissing`; the repair is one reader |
 
 ## For the Conductor
 
@@ -161,17 +169,18 @@ tip like every row and raises the door alarm on a red. Promise `a_background_row
   `CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`. What a late red can let through: a few hours in which a newly landed gate
   refuses a Conductor act. To undo: delete its `background` key
   (`src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_conductor_authority.py.json`).
-- **What is left above the stop line** (1% of a median wide publish, 6.9 s; door seconds, scaled where changed, times
-  the selections in the 35 publishes, divided by 35; an upper bound, since a change saves part of a test):
-  `selftest_control_settings.py` 52 (its two migration-time cases are 16 s alone, next bullet),
-  `selftest_control.py` 37 (67 `pipe` CLI children and `wait_for`), `selftest_publish_delta.py` 37 (fixture publishes
-  in real git repos), `selftest_account_plan_sweep.py` 23 (the simulated week is the subject),
-  `selftest_maturation_dispatch.py` 22 (spread over many cases), `selftest_launch_permissions.py` 16 and
-  `selftest_effort_ladder.py` 10.5 (each mostly a census of every launch in the tree, selected by every publish: a
-  candidate background row, with its harm named), `selftest_work_starters_census.py` 13, `selftest_treecheck_slots.py`
-  12, `selftest_lane_sweep.py` 10 (102 `detached_helper.py finish` children: the reap that the sweep simulates; a cut
-  changes what it simulates). `selftest_door_reads.py` (door median 129 s) runs in 2 s alone: its door seconds are
-  contention, not its own work.
+- **Your veto: the reader checks of the settings page left the door** (`2fa45521570`). What a late red can let
+  through: a few hours in which a landed setting reader calls a model or falls back to a default. To undo: revert that
+  commit.
+- **Where part 2 stopped, and why.** What is left above the stop line (1% of a median wide publish, 6.9 s; door
+  seconds, scaled where changed, times the selections in the 35 publishes, divided by 35) spends its seconds on its
+  subject or waits for your call: `selftest_control_settings.py` 37 (its two migration-time cases, next bullet),
+  `selftest_control.py` 37 (real systemd units of the control plane start and end), `selftest_publish_delta.py` 37 (real
+  fixture publishes in git), `selftest_account_plan_sweep.py` 23 and `selftest_lane_sweep.py` 10 (the simulation is the
+  subject; the reap children are the behaviour that the lane sweep simulates), `selftest_maturation_dispatch.py` 22
+  (spread over many cases, none over 2 s), `selftest_work_starters_census.py` 13 (the census is the subject),
+  `selftest_treecheck_slots.py` 12 (real publishes that hold slots; shorter holds risk a test that flakes).
+  `selftest_door_reads.py` (door median 129 s) runs in 2 s alone: its door seconds are contention.
 - **59 tests still read the live ledger** through production readers (`diet/tests_that_read_the_live_ledger.txt`).
   Each costs about 2 s for each ledger read, and its result depends on live state. The repair is the call to
   `own_world` at the start of each test, then one planted fault per test; it paid on 16 tests and on none of
