@@ -22,6 +22,13 @@ sparse clone on SteveDesktop (`setup_clone.sh 5b476464e3b5`). Each phase ran und
 
 VERDICT: PASS. Both games were served through their whole lives, and neither log holds the other game's lines.
 
+## Again after the fresh reader's repair (`run3_after_reader_repair.log`, code at c3815dcf198)
+
+The fresh reader of 5b476464e3b5 repaired `log_route.py`: a window now ends only on a change of the log's identity
+(device, inode, mtime, size) since the start, and the lock is taken by an atomic rename of an owner folder. The same
+four phases: every phase served; Steve1's log kept its 218558 bytes across Steve2's start; the readings at the end:
+Steve1's log 5174=1, token=1, 5175=0, instances_b=0; Steve2's log 5175=1, 5174=0, token=0. VERDICT: PASS.
+
 ## The first run (`run1_one_game_by_mistake.log`)
 
 The first script nested both locks; `game_lock.py run Steve2` aims the environment at Steve2 (RM_GAME_INSTANCE=b), so

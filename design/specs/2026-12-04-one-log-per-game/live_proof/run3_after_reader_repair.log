@@ -1,0 +1,93 @@
+Steve1: held for `bash /mnt/d/ClaudeWork/scratch/logs17/steve/logs17_phase.sh p1` (gen 3097)
+== p1-start game=a 2026-12-04T21:56:41Z
+{"shared": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios", "Logs": "junction", "target": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a", "Logs.a": true, "lock": null}
+2026-12-04 21:42:23 202920 /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a/Player.log ports=[5174 ] tokenlines=1 instances_b=0 lines=2105
+2026-12-04 20:17:27 377542 /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a/Player-prev.log ports=[5175 ] tokenlines=0 instances_b=5 lines=4312
+2026-12-04 21:43:44 246079 /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs/Player.log ports=[5175 ] tokenlines=0 instances_b=5 lines=2491
+2026-12-04 21:42:30 315037 /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs/Player-prev.log ports=[5175 ] tokenlines=0 instances_b=5 lines=3550
+host_guard: RUNNER holds stevedesktop gen 3097 (inherited)
+stopped (graceful)
+down rc=0
+audio route: off (RW_GAME_AUDIO_TO is empty)
+log route: Logs -> /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a; its log opened after 1 s
+started pid 21608
+bridge up on port 5174 after 38 s
+up rc=0
+== p1-up game=a 2026-12-04T21:57:31Z
+{"shared": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios", "Logs": "junction", "target": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a", "Logs.a": true, "lock": null}
+2026-12-04 21:57:31 181644 /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a/Player.log ports=[5174 ] tokenlines=1 instances_b=0 lines=1866
+2026-12-04 21:56:44 302472 /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a/Player-prev.log ports=[5174 ] tokenlines=1 instances_b=0 lines=3350
+2026-12-04 21:43:44 246079 /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs/Player.log ports=[5175 ] tokenlines=0 instances_b=5 lines=2491
+2026-12-04 21:42:30 315037 /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs/Player-prev.log ports=[5175 ] tokenlines=0 instances_b=5 lines=3550
+PROOF[p1-a] endpoint port=5174 token=yes log=C:\Users\sjlewis\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs.a\Player.log
+PROOF[p1-a] state before: Entry
+PROOF[p1-a] state: Playing
+PROOF[p1-a] ticks: {"success": true, "stepId": "step_089f5c5400474eafaa6aa07823914098", "status": "completed", "requestedTicks": 60, "completedTicks": 60, "remainingTicks": 0, "startTicksGame": 1, "endTicksGame": 61, "advancedTicks": 60, "initialFrame": 1546, "lastFrame": 1605, "advancedFrames": 60, "initialTimeSpeed"
+PROOF[p1-a] RESULT SERVED
+== p1-map game=a 2026-12-04T21:57:50Z
+{"shared": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios", "Logs": "junction", "target": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a", "Logs.a": true, "lock": null}
+2026-12-04 21:57:49 218558 /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a/Player.log ports=[5174 ] tokenlines=1 instances_b=0 lines=2265
+2026-12-04 21:56:44 302472 /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a/Player-prev.log ports=[5174 ] tokenlines=1 instances_b=0 lines=3350
+2026-12-04 21:43:44 246079 /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs/Player.log ports=[5175 ] tokenlines=0 instances_b=5 lines=2491
+2026-12-04 21:42:30 315037 /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs/Player-prev.log ports=[5175 ] tokenlines=0 instances_b=5 lines=3550
+PHASE p1 EXIT 0
+Steve2: held for `bash /mnt/d/ClaudeWork/scratch/logs17/steve/logs17_phase.sh p2` (gen 892)
+== p2-start game=b 2026-12-04T21:57:52Z
+{"shared": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios", "Logs": "junction", "target": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a", "Logs.a": true, "lock": null}
+2026-12-04 21:57:49 218558 /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a/Player.log ports=[5174 ] tokenlines=1 instances_b=0 lines=2265
+2026-12-04 21:56:44 302472 /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a/Player-prev.log ports=[5174 ] tokenlines=1 instances_b=0 lines=3350
+2026-12-04 21:43:44 246079 /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs/Player.log ports=[5175 ] tokenlines=0 instances_b=5 lines=2491
+2026-12-04 21:42:30 315037 /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs/Player-prev.log ports=[5175 ] tokenlines=0 instances_b=5 lines=3550
+host_guard: RUNNER holds stevedesktop.b gen 892 (inherited)
+stopped (graceful)
+down rc=0
+host_guard: RUNNER holds stevedesktop.b gen 892 (inherited)
+audio route: off (RW_GAME_AUDIO_TO is empty)
+started Steve2, pid 38928, bridge on port 5175 after 45 s; behind his windows, guard pid 5800, log D:\ClaudeWork\scratch\launch_behind\guard_20261204T135809_3741574.jsonl; log route: Logs -> /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs; Logs -> /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a again; its log opened after 1 s; LIST CHANGED since modset_builder's last write (tier fw_gss_sitting, md5 3c5ae9a1, by clone runner_b at 07:37 PST): Steve2 loads md5 b7a4be46 (29 mods, mtime 2026-12-04 12:13:27 PST), not written by modset_builder; no copy with the same bytes and mtime found
+up rc=0
+== p2-up game=b 2026-12-04T21:58:59Z
+{"shared": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios", "Logs": "junction", "target": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a", "Logs.a": true, "lock": null}
+2026-12-04 21:57:49 218558 /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a/Player.log ports=[5174 ] tokenlines=1 instances_b=0 lines=2265
+2026-12-04 21:56:44 302472 /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a/Player-prev.log ports=[5174 ] tokenlines=1 instances_b=0 lines=3350
+2026-12-04 21:58:57 179826 /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs/Player.log ports=[5175 ] tokenlines=0 instances_b=5 lines=1861
+2026-12-04 21:57:56 359689 /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs/Player-prev.log ports=[5175 ] tokenlines=0 instances_b=5 lines=3912
+PROOF[p2-b] endpoint port=5175 token=yes log=D:\ClaudeWork\rimmandrake\instances\b\Logs\Player.log
+PROOF[p2-b] state before: Entry
+PROOF[p2-b] state: Playing
+PROOF[p2-b] ticks: {"success": true, "stepId": "step_c1653a92993d4ce78848265202d90a89", "status": "completed", "requestedTicks": 60, "completedTicks": 60, "remainingTicks": 0, "startTicksGame": 1, "endTicksGame": 61, "advancedTicks": 60, "initialFrame": 1803, "lastFrame": 1862, "advancedFrames": 60, "initialTimeSpeed"
+PROOF[p2-b] RESULT SERVED
+== p2-map game=b 2026-12-04T21:59:18Z
+{"shared": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios", "Logs": "junction", "target": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a", "Logs.a": true, "lock": null}
+2026-12-04 21:57:49 218558 /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a/Player.log ports=[5174 ] tokenlines=1 instances_b=0 lines=2265
+2026-12-04 21:56:44 302472 /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a/Player-prev.log ports=[5174 ] tokenlines=1 instances_b=0 lines=3350
+2026-12-04 21:59:16 252317 /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs/Player.log ports=[5175 ] tokenlines=0 instances_b=5 lines=2612
+2026-12-04 21:57:56 359689 /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs/Player-prev.log ports=[5175 ] tokenlines=0 instances_b=5 lines=3912
+PHASE p2 EXIT 0
+Steve1: held for `bash /mnt/d/ClaudeWork/scratch/logs17/steve/logs17_phase.sh p3` (gen 3098)
+PROOF[p3-a] endpoint port=5174 token=yes log=C:\Users\sjlewis\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs.a\Player.log
+PROOF[p3-a] state before: Playing
+PROOF[p3-a] state: Playing
+PROOF[p3-a] ticks: {"success": true, "stepId": "step_36037f0f4e304d49a09005367afb504c", "status": "completed", "requestedTicks": 60, "completedTicks": 60, "remainingTicks": 0, "startTicksGame": 61, "endTicksGame": 121, "advancedTicks": 60, "initialFrame": 7001, "lastFrame": 7060, "advancedFrames": 60, "initialTimeSpee
+PROOF[p3-a] RESULT SERVED
+== p3-end game=a 2026-12-04T21:59:21Z
+{"shared": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios", "Logs": "junction", "target": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a", "Logs.a": true, "lock": null}
+2026-12-04 21:57:49 218558 /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a/Player.log ports=[5174 ] tokenlines=1 instances_b=0 lines=2265
+2026-12-04 21:56:44 302472 /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a/Player-prev.log ports=[5174 ] tokenlines=1 instances_b=0 lines=3350
+2026-12-04 21:59:16 252317 /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs/Player.log ports=[5175 ] tokenlines=0 instances_b=5 lines=2612
+2026-12-04 21:57:56 359689 /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs/Player-prev.log ports=[5175 ] tokenlines=0 instances_b=5 lines=3912
+READINGS Steve1 log: 5174=1 token=1 5175=0 instances_b=0 | Steve2 log: 5175=1 5174=0 token=0
+PHASE p3 EXIT 0
+Steve2: held for `bash /mnt/d/ClaudeWork/scratch/logs17/steve/logs17_phase.sh p4` (gen 893)
+PROOF[p4-b] endpoint port=5175 token=yes log=D:\ClaudeWork\rimmandrake\instances\b\Logs\Player.log
+PROOF[p4-b] state before: Playing
+PROOF[p4-b] state: Playing
+PROOF[p4-b] ticks: {"success": true, "stepId": "step_31064ad5067f4b88851ae06fa99df911", "status": "completed", "requestedTicks": 60, "completedTicks": 60, "remainingTicks": 0, "startTicksGame": 61, "endTicksGame": 121, "advancedTicks": 60, "initialFrame": 2197, "lastFrame": 2256, "advancedFrames": 60, "initialTimeSpee
+PROOF[p4-b] RESULT SERVED
+== p4-end game=b 2026-12-04T21:59:25Z
+{"shared": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios", "Logs": "junction", "target": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a", "Logs.a": true, "lock": null}
+2026-12-04 21:57:49 218558 /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a/Player.log ports=[5174 ] tokenlines=1 instances_b=0 lines=2265
+2026-12-04 21:56:44 302472 /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a/Player-prev.log ports=[5174 ] tokenlines=1 instances_b=0 lines=3350
+2026-12-04 21:59:16 252317 /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs/Player.log ports=[5175 ] tokenlines=0 instances_b=5 lines=2612
+2026-12-04 21:57:56 359689 /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs/Player-prev.log ports=[5175 ] tokenlines=0 instances_b=5 lines=3912
+READINGS Steve1 log: 5174=1 token=1 5175=0 instances_b=0 | Steve2 log: 5175=1 5174=0 token=0
+PHASE p4 EXIT 0
