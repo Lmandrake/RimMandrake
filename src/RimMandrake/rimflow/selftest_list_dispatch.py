@@ -3066,6 +3066,63 @@ def t_the_claude_pause_holds_starts_on_both_hosts():
                 dict(settings, claude_pause=dict(pause, on=False)), "pause claude off changes only the Claude setting")
 
 
+def t_an_advancing_mod_path_ticket_starts_at_the_load_line():
+    # item RIMMANDRAKE_PASS_ADVANCING_MOD_BLOCKERS_OVER_LOAD_LINE_LIST_WORK_FILLED_IT: on 2026-12-03 a ticket that
+    # blocked Ignition's breathing scene read machine_load from 1:59 to 8:51 AM PST (load 18.9, line 17.5) while list
+    # tickets had taken the room; and a live bundle of its cause made a second fix of the same cause wait behind it
+    P = LD().advancing_path_why
+    adv = ["Ignition"]
+    chk(lambda: "Ignition" in (P("A", {"mod": None}, {"mod": "Ignition"}, "BUILD_X", adv, {}) or ""),
+        "a ticket caused by the work of an advancing mod is on its path")
+    chk(lambda: P("A", {"mod": None}, {"mod": "Other"}, "BUILD_X", adv, {}) is None,
+        "a ticket caused by the work of a mod that does not advance is not")
+    chk(lambda: P("A", {"mod": None}, None, None, adv, {}) is None, "a ticket with no mod tie is not")
+    chk(lambda: "BLOCKS" in (P("A", {"mod": None}, None, None, adv, {"A": "Ignition"}) or ""),
+        "a ticket that an advancing mod's readiness list marks BLOCKS is on its path")
+    chk(lambda: "Ignition" in (P("A", {"mod": None, "heading": ["Ignition"]}, None, None, adv, {}) or ""),
+        "a ticket whose title heading names an advancing mod is on its path")
+    chk(lambda: "Ignition" in (P("A", {"mod": None, "parent": {"id": "B", "home": "mod:Ignition", "mods": ["Ignition"]}},
+                                 None, None, adv, {}) or ""),
+        "a ticket whose parent's home is an advancing mod is on its path")
+    chk(lambda: P("A", {"mod": None}, {"mod": "Ignition"}, "BUILD_X", None, {}) is None,
+        "an advancing list that could not be read puts no ticket on a path (it waits the line, as before)")
+    path = "it was caused by BUILD_X, the work of the advancing mod Ignition"
+    ml = dict(CFG, machine_load_per_core=1, alarm_load_per_core=2)
+    items = {"LIST": it(filed=1.0), "PATH": it(filed=9.0, mod_path=path, urgent=path)}
+    rows, l, _ = run(dict(items), cfg=ml, load=18.9, cores=14)
+    chk(lambda: rows["PATH"]["decision"] == "launch" and "PATH" in l,
+        "at the machine line (load 18.9 on 14 cores) the advancing mod path ticket starts (%s)" % rows["PATH"])
+    chk(lambda: rows["LIST"]["decision"] == "machine_load" and "LIST" not in l,
+        "and the list ticket does not (%s)" % rows["LIST"].get("decision"))
+    chk(lambda: "advancing" in rows["PATH"]["why"] and "18.9" in rows["PATH"]["why"],
+        "the path row says why it passed the machine line (%s)" % rows["PATH"]["why"])
+    rows, l, _ = run(dict(items), cfg=ml, load=28.0, cores=14)
+    chk(lambda: rows["PATH"]["decision"] == "machine_load" and not l,
+        "at the alarm line (load 28 on 14 cores) the path ticket waits too: the line of ENOMEM holds every launch")
+    rows, l, _ = run(dict(items), cfg=dict(ml, max_live=0), load=18.9, cores=14)
+    chk(lambda: rows["PATH"]["decision"] == "machine_load" and not l,
+        "over the machine line the path ticket takes only the lane's own slots, none past them")
+    rows, l, _ = run(dict(items), cfg=dict(CFG, machine_load_per_core=1), load=18.9, cores=14)
+    chk(lambda: rows["PATH"]["decision"] == "machine_load" and not l,
+        "with no alarm line the path ticket holds at the machine line, as before")
+    two = {"LIST": it(filed=1.0), "PATH": it(filed=9.0, mod_path=path, urgent=path)}
+    rows, l, _ = run(two, cfg=dict(CFG, max_live=1), load=1.0, cores=14)
+    chk(lambda: l == ["PATH"] and rows["LIST"]["decision"] == "slots_full",
+        "one free slot goes to the path ticket before older list work (%s)" % l)
+    # one live bundle of its cause does not make a path ticket wait behind an unrelated fix of the same cause
+    sysf = {"PATH": "cause:BUILD_X", "LIST": "cause:BUILD_X"}
+    rows, l, _ = run({"LIST": it(filed=1.0), "PATH": it(filed=9.0, mod_path=path, urgent=path)}, cfg=CFG, load=1.0,
+                     cores=14, systems=dict(sysf), bundles_live={"cause:BUILD_X": "WB-live"})
+    chk(lambda: "PATH" in l and (rows["PATH"].get("bundle") or {}).get("system") == "item:PATH",
+        "a path ticket whose cause has a live bundle leads its own bundle (%s)" % rows["PATH"])
+    chk(lambda: rows["LIST"]["decision"] == "bundle_live",
+        "and a list ticket of that cause still waits for the live bundle (%s)" % rows["LIST"].get("decision"))
+    rows, l, _ = run({"PATH": it(filed=9.0, mod_path=path, urgent=path)}, cfg=CFG, load=1.0, cores=14,
+                     systems={"PATH": "pipeline:x"}, bundles_live={"pipeline:x": "WB-live"})
+    chk(lambda: rows["PATH"]["decision"] == "bundle_live",
+        "a path ticket of a real home with a live bundle still waits for it: one live bundle per home")
+
+
 def main():
     import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
     _SM.own_world(tempfile.mkdtemp(prefix="list_dispatch_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
@@ -3100,6 +3157,7 @@ def main():
               t_a_gate_held_on_could_not_look_is_told, t_idle_room_beside_startable_work_is_told,
               t_idle_room_counts_only_a_host_that_takes_the_ticket,
               t_a_raised_item_goes_first,
+              t_an_advancing_mod_path_ticket_starts_at_the_load_line,
               t_a_lane_run_on_a_mod_takes_no_mod_slot,
               t_a_lane_run_holds_its_mod_only_on_its_files,
               t_a_passed_wait_gets_one_second_look,

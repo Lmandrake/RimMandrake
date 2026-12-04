@@ -199,8 +199,24 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   control store that cannot be read) also stop its closes and its adoptions, and the tick runs no check under the pause.
   When the larger of the 1 and 5 minute load averages is at or over `machine_load_per_core` times the machine's cores, a
   ready item reads `machine_load` and nothing launches on this machine, own slots included; a host of `hosts` with room
-  still takes the run. A load or core count that cannot be read is never read as 0: the row says so
-  (`load_could_not_look`, and "could not look" in its why) and the launch goes on.
+  still takes the run, and a ticket on an advancing mod's path takes an own slot (next promise). A load or core count
+  that cannot be read is never read as 0: the row says so (`load_could_not_look`, and "could not look" in its why) and
+  the launch goes on.
+- **an-advancing-mod-path-ticket-starts-at-the-load-line.** A Workshop ticket is on the path of an advancing mod
+  (`mod_pipeline.advancing`) when the readiness list of that mod marks it BLOCKS, its title heading names that mod, its
+  nearest homed ancestor's home is that mod's, or its parent (`caused_by`) is that mod's work by `mod_work`
+  (`advancing_path_why`). Such a ticket reads urgent: its row goes first, so a free slot goes to it before older list
+  work, and the hold never holds it. When the machine line holds every other launch on Archmagi, it takes one of the
+  lane's own `max_live` slots while the load is under the alarm line (`alarm_load_per_core` times the cores,
+  `path_room`); at the alarm line, with the own slots taken, or with no alarm line, it reads `machine_load` and says why.
+  Its system, when that is a cause (`cause:<parent>`) with a live bundle, reads `item:<id>`, so it leads its own bundle
+  and does not wait behind an unrelated fix of the same cause; a real home keeps one live bundle. An advancing list that
+  cannot be read puts no ticket on a path (said on stderr): each waits the line, as before. Measured 2026-12-03: a ticket
+  that blocked Ignition's breathing scene read `machine_load` from 1:59 to 8:51 AM PST (load 18.9, line 17.5) while
+  list tickets filled the room, and the Conductor launched it by hand (item
+  RIMMANDRAKE_PASS_ADVANCING_MOD_BLOCKERS_OVER_LOAD_LINE_LIST_WORK_FILLED_IT). Danger the alarm line guards: load 37 to
+  50 on 14 cores and ENOMEM on 2026-11-29. Cost: between the two lines, path work can push timing tests toward false
+  reds. Test: `t_an_advancing_mod_path_ticket_starts_at_the_load_line`.
 - **the-lane-has-its-own-slots-and-chain-rule.** The lane keeps `max_live` slots for lane items below the machine line
   (`machine_load`, above). Past them it
   launches only while the larger of the 1 and 5 minute load averages, plus `load_per_run` for each run that the same

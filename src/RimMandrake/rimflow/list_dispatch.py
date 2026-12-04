@@ -64,7 +64,9 @@ oldest item that another waits on, then oldest filing, one decision:
   disabled | pipeline_paused | account_hold | chain_stop | machine_load | slots_full | pool_full   the gates
                   machine_load: the larger of the 1 and 5 minute load averages is at or over machine_load_per_core times
                   the cores: nothing launches on this machine, own slots included (a host with room still takes it); a
-                  load or core count that cannot be read is said on the row (load_could_not_look) and the launch goes on
+                  load or core count that cannot be read is said on the row (load_could_not_look) and the launch goes on.
+                  A ticket on an advancing mod's path (advancing_path_why: BLOCKS, heading, parent or cause) goes first
+                  and takes one of the own slots over that line, under the alarm line (alarm_load_per_core; path_room)
                   slots_full: the own slots are full and load plus recent and same-tick launches leaves no spare room
   launch          one detached helper (detached_helper.py launch --next-act-owner list_dispatch), sonnet when the check
                   runs a selftest or acceptance script, else opus. A host of cfg["hosts"] (SteveDesktop) with room takes
@@ -379,6 +381,54 @@ def machine_load(cfg, load, cores):
     return False, None, None
 
 
+def advancing_path_why(iid, mw, parent_mw, parent_id, advancing, blocks):
+    """-> why a Workshop ticket is on the path of an advancing mod (mod_pipeline.advancing), or None. On the path: the
+    readiness list of an advancing mod marks it BLOCKS (work_bundle.readiness_blocks); its title heading names an
+    advancing mod (mod_work "heading"); its nearest homed ancestor's home is an advancing mod's (mod_work "parent"); or
+    its parent (caused_by) is the work of an advancing mod by mod_work's own reading (parent_mw). advancing None (the
+    list could not be read) puts no ticket on a path: each waits the machine line, as before. Pure. Item
+    RIMMANDRAKE_PASS_ADVANCING_MOD_BLOCKERS_OVER_LOAD_LINE_LIST_WORK_FILLED_IT (boundary
+    design/specs/2026-11-23-list-dispatch/boundary.md, an-advancing-mod-path-ticket-starts-at-the-load-line)."""
+    if advancing is None:
+        return None
+    adv = set(advancing)
+    mw = mw if isinstance(mw, dict) else {}
+    if (blocks or {}).get(iid) in adv:
+        return "the readiness list of the advancing mod %s marks it BLOCKS" % blocks[iid]
+    for m in mw.get("heading") or []:
+        if m in adv:
+            return "its title heading names the advancing mod %s" % m
+    par = mw.get("parent") or {}
+    for m in par.get("mods") or []:
+        if m in adv:
+            return "its parent %s has the home %s, an advancing mod's" % (par.get("id"), par.get("home"))
+    pm = (parent_mw or {}).get("mod") if isinstance(parent_mw, dict) else None
+    if pm in adv and not (parent_mw or {}).get("unreadable"):
+        return "it was caused by %s, the work of the advancing mod %s" % (parent_id, pm)
+    return None
+
+
+def path_room(cfg, load, cores, live_total):
+    """-> (ok, why) for a ticket on an advancing mod's path when the machine line holds every other launch here: it
+    takes one of the lane's own max_live slots while the load is under the alarm line (alarm_load_per_core times the
+    cores, at or over machine_load_per_core; the line of the ENOMEM of 2026-11-29). No alarm line, a load or a core
+    count that cannot be read, or no free own slot: not ok, with why. Pure."""
+    per, alarm = cfg.get("machine_load_per_core"), cfg.get("alarm_load_per_core")
+    if not (isinstance(alarm, (int, float)) and not isinstance(alarm, bool) and per and float(alarm) >= float(per)):
+        return False, "no alarm_load_per_core at or over machine_load_per_core, so the advancing mod path waits the line too"
+    if load is None or not cores:
+        return False, "the load or the core count could not be read"
+    line = float(alarm) * int(cores)
+    if float(load) >= line:
+        return False, "load average %.1f is at or over the alarm line of %g, which holds the advancing mod path too" % (
+            float(load), line)
+    most = int(cfg.get("max_live", 2))
+    if live_total >= most:
+        return False, "the lane's own %d slots are taken, and an advancing mod path takes no room past them" % most
+    return True, ("load average %.1f is over the machine's line but under the alarm line of %g: on the path of an "
+                  "advancing mod, it takes one of the lane's own %d slots" % (float(load), line, most))
+
+
 def switch_refuses(host, it):
     """-> why HOST takes no room for ticket IT, or None. A host on pipeline work only (rimflow/host_work_switch.py)
     takes no mod work: a ticket that mod_work reads as a mod's, one whose mod reading could not be made, or one that
@@ -637,6 +687,7 @@ def decide(cfg, st, facts, now, account=(True, "")):
         if urgent:
             facts = dict(facts, items=dict([(i, items[i]) for i in items if i in urgent]
                                            + [(i, items[i]) for i in items if i not in urgent]))
+        facts = own_path_systems(facts)
     hold, until, yielded = {}, {}, {}
     if items is not None and facts.get("systems") is not None:
         import work_bundle as WB
@@ -673,6 +724,18 @@ def decide(cfg, st, facts, now, account=(True, "")):
             elif s and "ready_at" in s:
                 s.pop("ready_at")
     return rows, launches
+
+
+def own_path_systems(facts):
+    """-> facts, where each ticket on an advancing mod's path (mod_path) whose system is a cause (cause:<parent>, a
+    grouping by parent, not by files) with a live bundle reads its own system item:<id>: it leads its own bundle
+    instead of waiting behind an unrelated fix of the same cause. A real home keeps one live bundle. Pure (a copy)."""
+    systems, live = (facts or {}).get("systems"), (facts or {}).get("bundles_live") or {}
+    if not systems or not live:
+        return facts
+    moved = {i: "item:%s" % i for i, d in (facts.get("items") or {}).items()
+             if (d or {}).get("mod_path") and str(systems.get(i) or "").startswith("cause:") and systems.get(i) in live}
+    return dict(facts, systems=dict(systems, **moved)) if moved else facts
 
 
 def yield_to_room(cfg, st, facts, now, account, hold, until):
@@ -1137,8 +1200,17 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         over, owhy, ocnl = machine_load(cfg, facts.get("load"), facts.get("cores"))
         if ocnl:
             row["load_could_not_look"] = ocnl
+        path_pass = None    # an-advancing-mod-path-ticket-starts-at-the-load-line: its own slots, under the alarm line
+        if over and not host and it.get("mod_path"):
+            pok, pwhy = path_room(cfg, facts.get("load"), facts.get("cores"), live_total)
+            if pok:
+                over, path_pass = False, "%s (%s)" % (pwhy, _one(it["mod_path"], 160))
+            else:
+                owhy = "%s; on the path of an advancing mod (%s), but %s" % (owhy, _one(it["mod_path"], 160), pwhy)
         # a host with room first (boundary a-ready-ticket-goes-to-a-host-with-room-first); Archmagi takes the rest
         if host:
+            free, full = True, None
+        elif path_pass:
             free, full = True, None
         elif over:
             free, full = False, owhy
@@ -1256,6 +1328,9 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             row["why"] = "%s; on Archmagi: %s" % (row.get("why", ""), hwhy)
         if ocnl:
             row["why"] = "%s; machine load: could not look (%s)" % (row.get("why", ""), ocnl)
+        if path_pass:
+            row["path_pass"] = path_pass
+            row["why"] = "%s; %s" % (row.get("why", ""), path_pass)
         launches.append(iid)
     if facts.get("systems") is not None:     # work_bundle.py: one bundle per system, the first launch row leads it
         import work_bundle as WB
@@ -2649,8 +2724,30 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         print("readiness lists: could not look (%s: %s); no ticket reads urgent by BLOCKS" % (type(e).__name__, e),
               file=sys.stderr)
         blocks = {}
+    try:        # an-advancing-mod-path-ticket-starts-at-the-load-line: the mods whose path goes first
+        import control as C
+        advancing = list(C.known_mods(advancing_only=True))
+    except Exception as e:  # noqa: BLE001 - could not look: no ticket reads on a path; each waits the line, as before
+        print("advancing mods: could not look (%s: %s); no ticket reads on an advancing mod's path" % (
+            type(e).__name__, e), file=sys.stderr)
+        advancing = None
+    parent_mw = {}
+
+    def parent_reading(pid):
+        if pid not in parent_mw:
+            px = w.items.get(pid) if pid else None
+            parent_mw[pid] = (None if px is None else {"mod": None, "unreadable": mw_cause} if mw_mods is None
+                              else MW.reading(px, mw_mods, LM.ITEMS))
+        return parent_mw[pid]
     for iid, d in ordered.items():
         d["urgent"] = WB.urgent_why(iid, getattr(open_[iid], "live_broken", None), blocks)
+        mwd = d.get("mod_work") or {}
+        if advancing and not mwd.get("mod") and not mwd.get("unreadable"):
+            pid = open_[iid].caused_by
+            path = advancing_path_why(iid, mwd, parent_reading(pid) if pid else None, pid, advancing, blocks)
+            if path:
+                d["mod_path"] = path
+                d["urgent"] = d["urgent"] or path
     on_hosts, unread_old = {}, []
     runs, recent = _runs_kept(set(ordered), now, cfg["load_lag_s"] if load_lag_s is None else load_lag_s, on_hosts,
                               unread_old, keep=keep)
