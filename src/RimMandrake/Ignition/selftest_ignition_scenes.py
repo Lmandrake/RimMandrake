@@ -527,6 +527,31 @@ class DenseTests(unittest.TestCase):
                 for p in sorted(glob.glob(os.path.join(SCENES_DIR, "dn_*.py")))]
         return dense, mods
 
+    def test_the_settings_scene_asks_for_the_stage_save(self):
+        """sc_settings opens its own session (its multi-entry overlay), not through common.run. In its own fresh game
+        process the game stands at the menu, so a scene that names no map faults NO_MAP before any run (live pass 7,
+        2026-12-04: sc_settings rc 1 in 8 s; earlier passes ran it on whatever map the scenario before it left). It asks
+        for the game's stage save, as common.run does."""
+        import scene
+        import sc_settings
+
+        class Opened(Exception):
+            pass
+        seen = {}
+
+        def fake_open(game, contract=None, needs=None, **k):
+            seen.update(game=scene.LAUNCH.get("game") or game, needs=dict(needs or {}))
+            raise Opened()
+        orig = scene.open
+        scene.open = fake_open
+        try:
+            with self.assertRaises(Opened):
+                sc_settings.run()
+        finally:
+            scene.open = orig
+        self.assertEqual(seen["needs"].get("map"), K.stage_save(seen["game"]),
+                         "sc_settings asks for map %r, not its game's stage save" % (seen["needs"].get("map"),))
+
     def test_no_scenario_saves_an_early_look_that_is_kept(self):
         """The early-look save is a changing raw call (rimworld/save_game): it stamps the game process EXPLORED, so that
         scenario and every later run in the process count for no bar (scene_verdicts.bar_refusal; live passes 1-6, every

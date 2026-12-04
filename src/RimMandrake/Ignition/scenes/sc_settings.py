@@ -209,9 +209,11 @@ def run():
         if not planted.startswith("all_off_but_") or planted[len("all_off_but_"):] not in LIVE_PLANTS:
             raise scene.Refused("BAD_ARGS", "this scene plants only all_off_but_<one of %s>" % ", ".join(LIVE_PLANTS))
         left_on = planted[len("all_off_but_"):]
-    needs = {"mods": [S.MOD], "map": K.MAP, "calm": "standard", "overlay": overlay(left_on)}
+    game = scene.LAUNCH.get("game") or K.GAME
+    # the game's stage save, as common.run asks: in its own fresh process the game stands at the menu (live pass 7)
+    needs = {"mods": [S.MOD], "map": K.MAP or K.stage_save(game), "calm": "standard", "overlay": overlay(left_on)}
     con = contract()
-    with scene.open(K.GAME, contract=con, needs=needs) as s:
+    with scene.open(game, contract=con, needs=needs) as s:
         rd = K.Reader(s)
         collect(s, rd)
         folder = s.run_dir
