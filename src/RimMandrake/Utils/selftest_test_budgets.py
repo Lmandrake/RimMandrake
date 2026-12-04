@@ -21,6 +21,9 @@ TMP = tempfile.mkdtemp(prefix="selftest_test_budgets_")
 os.environ["PUBLISH_RM_ROOT"] = os.path.join(TMP, "rm")
 os.environ["RM_UNDER_SELFTEST"] = "1"
 os.environ.pop("PUBLISH_TIMING_LOG", None)
+# a check slot held by the caller (the door sets it for each check it runs; rm-tip-check's unit sets it) passes every
+# check_slot at once, so the slot tests would read no wait: this test holds no slot of its caller's
+os.environ.pop("RM_PUBLISH_CHECK_SLOT_HELD", None)
 os.makedirs(os.environ["PUBLISH_RM_ROOT"], exist_ok=True)
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
