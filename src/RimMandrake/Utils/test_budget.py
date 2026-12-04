@@ -19,17 +19,14 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-# budget: danger=a publish that waits (median wide publish 616 s, worst 2,008 s on 2026-12-04; 309 of 385 checks never
-# budget: red in 17,534 runs, 54 h); the owner's number of 2026-12-04 (design/specs/2026-12-04-test-time-budgets/boundary.md)
+# The page: design/specs/2026-12-04-test-time-budgets/boundary.md, Limits. A check past a budget is deferred, never lost.
+# budget: danger=a publish that waits (309 of 385 checks never red, 54 h); longest=2008s (worst wide publish, door record 2026-12-04); stays=the owner's limit of 2026-12-04
 DOOR_BUDGET_S = 120
-# budget: danger=a tip check that runs for hours, so the pointer lags main and the runner clone runs old code; the refresh
-# budget: took 1,393.5 s for 72 tests (analysis_codex.md §1); the Conductor's advice that the owner heard, 2026-12-04
+# budget: danger=the pointer lags main for hours and the runner clone runs old code; longest=1394s (the refresh, 72 tests, analysis_codex.md); stays=the Conductor's advice the owner heard 2026-12-04
 TIP_BUDGET_S = 600
-# budget: danger=a nightly that never ends and holds the machine into the day; the mod sweep alone took 3,902.9 s on
-# budget: 2026-11-30; the owner's number of 2026-12-04
+# budget: danger=a nightly that never ends and holds the machine into the day; longest=3903s (mod sweep 2026-11-30); stays=the owner's limit of 2026-12-04
 NIGHTLY_BUDGET_S = 3600
-# budget: danger=a dead tip check or runner sync lets landed work go unchecked; the door then gives back its full checks;
-# budget: the tip check runs at most 600 s and starts again 120 s after it ends: an hour is four missed runs
+# budget: danger=a dead tip check or runner sync lets landed work go unchecked; ends no work: past it the door gives back its full checks
 POINTER_FRESH_S = 3600
 WORKERS = 6           # the door's own pool (_run_tree_checks): an estimate of the fit, not a limit
 

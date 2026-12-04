@@ -438,7 +438,7 @@ def t_runner_sync_is_one_command():
 
 def t_nightly_fits_one_hour():
     rec = rec_of({"d_fast.py": (3, 0, 10.0), "m_huge.py": (3, 0, 4000.0), "m_mid.py": (3, 1, 1000.0)})
-    dk, mk, dl, ml = TB.nightly_plan(["d_fast.py"], ["m_huge.py", "m_mid.py"], rec, budget_s=3600)
+    dk, mk, dl, ml = TB.nightly_plan(["d_fast.py"], ["m_huge.py", "m_mid.py"], rec, budget_s=3600)  # budget: fixture
     ok(dk == ["d_fast.py"] and mk == ["m_mid.py"] and ml == ["m_huge.py"], "the hour keeps what fits: %s" %
        ((dk, mk, dl, ml),))
     fresh_root()
