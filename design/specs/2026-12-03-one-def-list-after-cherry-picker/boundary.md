@@ -71,6 +71,9 @@ planted index files, cut lists and source trees, and on the committed index and 
 - **one-scene-process-reads-our-source-once.** The scene library's asks in one process read our source once; two plain
   public calls still read it twice. A re-read per ask held Ignition's dn_calm_air in its first staging for 64 min with
   the game paused (live pass 3, 2026-12-03).
+- **our-source-reads-past-the-windows-path-limit.** Under Windows, `read_ours` walks our source through an
+  extended-length path (`long_path`), so a def file past 260 characters is read. A clone with a longer name raised
+  FileNotFoundError in every Ignition scene's def lookup (visit 1, 2026-12-04).
 - **a-def-of-our-source-is-in-the-game.** A def in our source and in no capture reads IN_GAME.
 - **an-unreadable-index-is-unmeasured.** A missing or unreadable index, or cut list, reads UNMEASURED with the cause,
   never ABSENT or IN_GAME.

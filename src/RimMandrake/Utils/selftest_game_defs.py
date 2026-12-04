@@ -371,6 +371,20 @@ def t_one_scene_process_reads_our_source_once():
           "time(s) (want 1); two public calls read it %d time(s) (want 2)" % (staged, public))
 
 
+def t_our_source_reads_past_the_windows_path_limit():
+    want = {r"\\wsl.localhost\Ubuntu\src": r"\\?\UNC\wsl.localhost\Ubuntu\src", r"D:\a\src": r"\\?\D:\a\src",
+            r"\\?\D:\a\src": r"\\?\D:\a\src"}
+    got = {k: G.long_path(k, nt=True) for k in want}
+    check(got == want and G.long_path("/home/x/src", nt=False) == "/home/x/src",
+          "our-source-reads-past-the-windows-path-limit: long_path gave %s" % got)
+    seen = []
+    real = G.long_path
+    with patch.object(G, "long_path", lambda p, nt=None: seen.append(p) or real(p, nt=False)):
+        g = planted(ROWS, [], ["core"])
+        G.read_ours(g.src)
+    check(seen == [g.src], "our-source-reads-past-the-windows-path-limit: read_ours did not walk through long_path (%s)" % seen)
+
+
 def main():
     for t in [t_a_cut_def_is_not_in_the_game, t_a_kept_def_is_in_the_game, t_the_answer_is_typed,
               t_a_def_of_a_retired_mod_is_not_in_the_game, t_a_def_that_no_mod_defines_is_absent, t_a_def_of_our_source_is_in_the_game,
@@ -379,7 +393,7 @@ def main():
               t_an_unreadable_index_is_unmeasured, t_a_mod_the_index_has_not_seen_makes_absence_unmeasured,
               t_the_census_reads_zero_orphans, t_the_census_counts_a_planted_orphan, t_the_three_sources_agree,
               t_every_tier_loads_cherry_picker, t_a_small_list_without_cherry_picker_fails, t_small_list_entry_points_refuse_missing_cherry, t_the_scene_library_asks_the_accessor,
-              t_one_scene_process_reads_our_source_once,
+              t_one_scene_process_reads_our_source_once, t_our_source_reads_past_the_windows_path_limit,
               t_validate_patch_names_a_cut_target, t_the_lint_refuses_a_new_direct_lookup, t_the_lint_passes_the_tree]:
         try:
             t()

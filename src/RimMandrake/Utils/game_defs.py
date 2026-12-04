@@ -108,10 +108,20 @@ def read_full_list(path):
     return ids
 
 
+def long_path(p, nt=None):
+    """-> p as a Windows extended-length path (\\\\?\\ or \\\\?\\UNC\\) when nt (default: this is Windows), else p. Under
+    python.exe a clone reached as \\\\wsl.localhost\\... passes the 260-character limit on a deep def file (Ignition visit
+    1, 2026-12-04: a RimStarWars Armoury def at 268 characters made every scene's def lookup raise FileNotFoundError)."""
+    if not (os.name == "nt" if nt is None else nt) or p.startswith("\\\\?\\"):
+        return p
+    return "\\\\?\\UNC\\" + p[2:] if p.startswith("\\\\") else "\\\\?\\" + p
+
+
 def read_ours(src):
     """-> ({defName: [(element, mod folder)]}, {packageId}) for every mod under src/<tier>/<Mod>/ (Defs and Patches XML)."""
     import def_index_build as B
     by_name, pids = {}, set()
+    src = long_path(src)
     for tier in sorted(os.listdir(src)):
         tdir = os.path.join(src, tier)
         if not os.path.isdir(tdir):
