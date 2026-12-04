@@ -340,7 +340,7 @@ class ReadingRegressions(unittest.TestCase):
     def test_ash_shallow_sand_only_excuses_a_normal_reveal(self):
         import sc_ash as ash
 
-        for phase in ("K3", "K5"):
+        for phase in ("K3",):   # K5's rain row was removed after live pass 5 (polish.md record)
             prefix = phase + ".S1."
             revealed = dict(ash.GOOD)
             revealed.update({prefix + "cache": [], prefix + "sand": 0.20,

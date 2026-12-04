@@ -39,7 +39,7 @@ Rows (each a clause of the expect or the control):
   once_A                        A is still there exactly once after the rain (no duplicate)
   sand_keeps_S2 / sand_reveals_S2   sweeping ash over S2 leaves its sand cache hidden; clearing the sand gives the same
                                 meal exactly once
-  ash_sweep_no_sand_S1 / rain_no_sand_S1   sweeping ash and rain neither open, copy nor consume the sand-only cache
+  no_sand_payload_K3            sweeping ash neither opens, copies nor consumes the sand-only cache
 Left out: the save/load payload identity (the reload verb is not built: RIMMANDRAKE_BUILD_LOAD_CROSSING_ACT_REBINDS_ALIASES);
 the visible look of mound, grass and seedling (the pictures, for the fresh judge). Needs Moving Dunes (mandrake.rm.movingdunes, composed into
 mandrake.rm.biomes): NEEDS_MODS below, read by common.run into needs["mods"].
@@ -318,7 +318,9 @@ def decide(readings):
     elif reveal["verdict"] == "FAIL" and _sand(R, "K4.S2.sand") is not None and _sand(R, "K4.S2.sand") > SAND_REVEAL:
         reveal["verdict"], reveal["text"] = "INVALID", reveal["text"] + " -- the clear left S2's sand at %.3f, above the reveal " \
             "depth %.2f" % (_sand(R, "K4.S2.sand"), SAND_REVEAL)
-    for ph, what in (("K3", "sweeping ash"), ("K5", "rain")):
+    # no_sand_payload_K5 (rain) removed after live pass 5 (polish.md record): no bar needs it, and twice the staged sand
+    # pile eroded under the reveal depth in the rain window by a process outside Ignition; K5's S1 reads stay as diagnostics
+    for ph, what in (("K3", "sweeping ash"),):
         R.check("no_sand_payload_%s" % ph, "%s does not open, copy or consume the sand-only cache S1, nor make a mound" % what,
                 lambda c, n, loose: len(c) == 1 and len(n) == 0 and loose == [],
                 "%s.S1.cache" % ph, "%s.S1.mounds" % ph, "%s.S1.loose" % ph)
@@ -436,8 +438,6 @@ PLANTS = {
     "no_slowdown": {"P3.A.path": 0},
     # pass 2 (dn_turn_north): the sand clear, with a shovel in the pack, leaves the cache shut and the meal buried
     "sand_clear_refused": {"K4.S2.cache": ["thing:RM_Dunes_BuriedCache906"], "K4.S2.loose": []},
-    # the rain opens the sand-only cache while its sand stays (sand state confused with ash): FAIL, not re-classed
-    "rain_opens_sand": {"K5.S1.cache": [], "K5.S1.loose": ["thing:MealSurvivalPack105"], "K5.S1.sand": 0.95},
 }
 
 if __name__ == "__main__":
