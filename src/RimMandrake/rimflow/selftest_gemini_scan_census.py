@@ -3,9 +3,11 @@
 
 Each test builds a throwaway git tree (its pipeline_files rows, files, review records and flags) and runs the real
 gemini_scan_census.py on it as a subprocess, with CODE_REVIEW_STATUS_ROOT on that tree. Exit 0 when every check passes."""
+import atexit
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -16,6 +18,20 @@ ROWS = "src/RimMandrake/Utils/pipeline_tests.d/pipeline_files"
 RECS = "infrastructure/state/code_review"
 FAILS = []
 CALL_S = 600  # budget: class=call (one census run of a tiny tree; a hung run is the danger)
+TMP = []
+
+
+def tmpdir(prefix):
+    """-> a temp folder that this run removes at its end (a left folder with unmerged git work fails rm-scratch-reap)."""
+    root = tempfile.mkdtemp(prefix=prefix)
+    TMP.append(root)
+    return root
+
+
+@atexit.register
+def _remove_tmp():
+    for root in TMP:
+        shutil.rmtree(root, ignore_errors=True)
 
 
 def check(ok, what, got=None):
@@ -37,7 +53,7 @@ def write(root, rel, data):
 
 def tree(files, globs=("pipe/*",), records=(), flags=(), untracked=()):
     """-> a temp git tree. files: {rel: bytes} (tracked); records: review record dicts; flags: flag record dicts."""
-    root = tempfile.mkdtemp(prefix="gscensus_")
+    root = tmpdir("gscensus_")
     subprocess.run(["git", "init", "-q", root], check=True, timeout=CALL_S)
     for i, g in enumerate(globs):
         write(root, "%s/row%d.json" % (ROWS, i), json.dumps({"glob": g}))
@@ -158,7 +174,7 @@ def t_could_not_look_is_exit_two():
     rc, out, err = run(root)
     check(rc == 2 and "COULD NOT LOOK:" in out + err, "could-not-look-is-exit-two: no globs folder", (rc, out, err))
     # not a git tree
-    root = tempfile.mkdtemp(prefix="gscensus_nogit_")
+    root = tmpdir("gscensus_nogit_")
     write(root, ROWS + "/row0.json", json.dumps({"glob": "pipe/*"}))
     rc, out, err = run(root)
     check(rc == 2 and "COULD NOT LOOK:" in out + err, "could-not-look-is-exit-two: git cannot list", (rc, out, err))
