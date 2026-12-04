@@ -1,0 +1,11 @@
+# Every 5 minutes after the last run ends: the tip check on Archmagi moves the pointer every few minutes, and the guard
+# on SteveDesktop needs a copy and a sync under POINTER_FRESH_S (3600 s) old, so a missed run or ten cost nothing.
+[Unit]
+Description=RimMandrake last-verified pointer on SteveDesktop, five minutes after the last run ends
+
+[Timer]
+OnBootSec=3min
+OnUnitInactiveSec=5min
+
+[Install]
+WantedBy=timers.target

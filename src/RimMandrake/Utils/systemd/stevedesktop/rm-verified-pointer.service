@@ -1,0 +1,25 @@
+# SteveDesktop's copy of the project's last-verified pointer (pointer_pull.py run; page
+# design/specs/2026-12-04-test-time-budgets/boundary.md, pointer_pull_copies_the_project_pointer; item
+# RIMMANDRAKE_INSTALL_TEST_BUDGETS_ON_STEVEDESKTOP_DOOR_STILL_FULL). One tip check runs for the project, on Archmagi
+# (rm-tip-check). This unit copies its pointer, reading, red record and catch log from archmagi-wsl into
+# /home/mandrake/rm/tip-check, then syncs the marked runner clone /home/mandrake/rm/dispatch (verified_pointer.py sync:
+# give back the overlay, seat_sync.py, lay the pointer's code again). The door of SteveDesktop runs its 120 s budget only
+# while both readings are under POINTER_FRESH_S old; a dead unit gives back the full door by itself.
+# Readings: /home/mandrake/rm/tip-check/pulled.json (the last good copy), runners.json (the last sync).
+# Exit 3: the copy failed (the sync still ran). SteveDesktop only.
+# Install (on SteveDesktop):  python3 src/RimMandrake/Utils/ops_clocks.py install rm-verified-pointer --apply --enable
+#                             python3 src/RimMandrake/Utils/verified_pointer.py mark /home/mandrake/rm/dispatch
+[Unit]
+Description=RimMandrake last-verified pointer: copy Archmagi's tip check, sync the runner clone (pointer_pull.py run)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/mandrake/rm/dispatch
+Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/pointer_pull.py run --from archmagi-wsl --runner /home/mandrake/rm/dispatch
+Nice=10
+# budget: danger=a hung ssh or git holds this unit, and systemd starts no second run, so the pointer and the runner go
+# budget: stale and the door gives back its full checks after POINTER_FRESH_S; longest=1.3 s of ssh measured (four
+# budget: reads, 2026-12-04) and 2.5 s of seat_sync (2026-11-26); the inner bounds are 4 x 60 s of ssh and 600 s of sync; over both
+TimeoutStartSec=1800

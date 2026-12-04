@@ -641,6 +641,78 @@ def t_record_counts_catches_not_noise():
     ok(rec2.sources[os.path.join(d, "absent.jsonl")] == "none yet", "a missing log reads as no record, not zero")
 
 
+def t_pointer_pull_copies_the_project_pointer():
+    """One tip check for the project: another machine copies its pointer, its reading, its red record and its catch log
+    over ssh, never its runners; a source it cannot read, or a pointer or reading that does not parse, copies nothing."""
+    import pointer_pull as PP
+    fresh_root()
+    src = os.path.join(TMP, "source-rm")
+    shutil.rmtree(src, ignore_errors=True)
+    at = VP._now_iso()
+    VP._write_json(os.path.join(src, VP.POINTER_REL), {"sha": "c" * 40, "at": at})
+    VP._write_json(os.path.join(src, VP.READING_REL), {"at": at, "could_not_look": None})
+    VP._write_json(os.path.join(src, "tip-check", "state.json"), {"reds_on_main": {"x.py": "red"}})
+    write(os.path.join(src, "tip-check", "record.jsonl"), '{"test": "x.py", "seconds": 1}\n')
+    VP._write_json(os.path.join(src, VP.RUNNERS_REL), {"/source-runner": {"ok": True}})
+    calls = []
+
+    def over_ssh(argv, **kw):            # the source machine: `ssh <host> cat -- <path>` reads its file
+        calls.append(argv)
+        try:
+            with open(argv[-1], "rb") as f:
+                return subprocess.CompletedProcess(argv, 0, f.read(), b"")
+        except FileNotFoundError:
+            return subprocess.CompletedProcess(argv, 1, b"", b"cat: No such file or directory")
+
+    (copied, why), out = quiet(PP.pull, "archmagi-wsl", root=ROOT, remote_root=src, runner=over_ssh)
+    ok(why is None and sorted(copied) == sorted(PP.REQUIRED + PP.OPTIONAL), "pull copies the four files: %r %r" % (copied, why))
+    ok(VP.sha(ROOT) == "c" * 40, "the copied pointer is this machine's pointer")
+    ok("x.py" in TB.tip_reds(ROOT), "the tip check's red record is copied, so the door skips a red on main")
+    ok(not os.path.exists(os.path.join(ROOT, VP.RUNNERS_REL)), "the source's runners are never copied")
+    ok(calls and all(c[0] == "ssh" and "BatchMode=yes" in c and "archmagi-wsl" in c for c in calls),
+       "each read is one batch-mode ssh to the source: %r" % calls[:1])
+    ok(os.path.exists(os.path.join(ROOT, PP.PULLED_REL)), "a good pull writes its stamp")
+    VP._write_json(os.path.join(ROOT, VP.RUNNERS_REL), {"/local": {"synced_at": at, "ok": True, "pointer": "c" * 40}})
+    ok(VP.guarding(ROOT)[0], "the copied pointer guards with this machine's own runner synced to it")
+
+    VP._write_json(os.path.join(src, VP.POINTER_REL), {"sha": "d" * 40, "at": at})
+    os.remove(os.path.join(ROOT, PP.PULLED_REL))
+
+    def down(argv, **kw):
+        return subprocess.CompletedProcess(argv, 255, b"", b"ssh: connect to host archmagi-wsl: timed out")
+
+    def hung(argv, **kw):
+        raise subprocess.TimeoutExpired(argv, kw.get("timeout"))
+
+    for name, fake in (("unreachable", down), ("hung", hung)):
+        (copied, why), out = quiet(PP.pull, "archmagi-wsl", root=ROOT, remote_root=src, runner=fake)
+        ok(why and not copied and VP.sha(ROOT) == "c" * 40, "a %s source copies nothing: %r" % (name, why))
+    ok(not os.path.exists(os.path.join(ROOT, PP.PULLED_REL)), "a failed pull writes no stamp")
+    VP._write_json(os.path.join(src, VP.POINTER_REL), {"at": at})
+    (copied, why), _ = quiet(PP.pull, "archmagi-wsl", root=ROOT, remote_root=src, runner=over_ssh)
+    ok(why and not copied and VP.sha(ROOT) == "c" * 40, "a pointer with no sha copies nothing: %r" % why)
+    VP._write_json(os.path.join(src, VP.POINTER_REL), {"sha": "d" * 40, "at": at})
+    os.remove(os.path.join(src, VP.READING_REL))
+    (copied, why), _ = quiet(PP.pull, "archmagi-wsl", root=ROOT, remote_root=src, runner=over_ssh)
+    ok(why and not copied and VP.sha(ROOT) == "c" * 40, "a missing reading copies nothing, the pointer included: %r" % why)
+    stale = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(time.time() - TB.POINTER_FRESH_S - 100))
+    VP._write_json(os.path.join(src, VP.READING_REL), {"at": stale})
+    os.remove(os.path.join(src, "tip-check", "state.json"))
+    (copied, why), _ = quiet(PP.pull, "archmagi-wsl", root=ROOT, remote_root=src, runner=over_ssh)
+    ok(why is None and "state.json" not in copied and VP.sha(ROOT) == "d" * 40,
+       "an absent optional file is skipped, the rest copied: %r %r" % (copied, why))
+    ok(not VP.guarding(ROOT)[0], "a stale source reading, copied as it is, does not guard: today's full door")
+
+    order = []
+    rc, _ = quiet(PP.run, "archmagi-wsl", "/clone", root=ROOT, remote_root=src, runner=down,
+                  sync=lambda repo, root=None, say=print: (order.append(("sync", repo)) or (0, "synced")))
+    ok(rc == 3 and order == [("sync", "/clone")], "run syncs the runner even when the pull fails, and says 3: %r %r" % (rc, order))
+    order.clear()
+    rc, _ = quiet(PP.run, "archmagi-wsl", "/clone", root=ROOT, remote_root=src, runner=over_ssh,
+                  sync=lambda repo, root=None, say=print: (order.append(("sync", repo)) or (1, "refused")))
+    ok(rc == 1 and order == [("sync", "/clone")], "run gives the sync's failure: %r" % rc)
+
+
 def main():
     tests = [t_door_fits_its_budget, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
              t_door_cuts_a_check_at_the_budget, t_a_red_at_the_door_still_refuses, t_budget_waits_for_the_pointer,
@@ -648,7 +720,8 @@ def main():
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code, t_runner_sync_is_one_command,
              t_runner_sync_reports_overlay_write_failure, t_nightly_ends_a_running_mod_test_at_the_deadline,
              t_nightly_fits_one_hour, t_left_out_goes_to_the_weekly_pass, t_weekly_service_reports_failure,
-             t_record_skips_malformed_tip_line, t_nightly_catch_requires_previous_night_pass, t_record_counts_catches_not_noise]
+             t_record_skips_malformed_tip_line, t_nightly_catch_requires_previous_night_pass, t_record_counts_catches_not_noise,
+             t_pointer_pull_copies_the_project_pointer]
     names = set(sys.argv[1:])           # optional: run only the named tests (a mutation pass names one)
     try:
         for t in [t for t in tests if not names or t.__name__ in names]:

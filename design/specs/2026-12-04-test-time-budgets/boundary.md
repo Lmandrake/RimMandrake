@@ -7,10 +7,12 @@ that don't earn their keep. So that one should max at 1 hour." His card of the s
 land?": Land first, pointer guards.
 
 Code: `src/RimMandrake/Utils/test_budget.py` (the record, the fit, the setting), `src/RimMandrake/Utils/verified_pointer.py`
-(the last-verified pointer and the runner clone), `src/RimMandrake/Utils/tip_check.py` (the tip check), the budget parts
+(the last-verified pointer and the runner clone), `src/RimMandrake/Utils/pointer_pull.py` (another machine's copy of the
+pointer), `src/RimMandrake/Utils/tip_check.py` (the tip check), the budget parts
 of `src/RimMandrake/Utils/publish.py` (`door_checks`, `_run_tree_checks`, `_take_lane`), `src/RimMandrake/Utils/treecheck_slots.py`
 (`Gate.take` deadline), `src/RimMandrake/Utils/run_selftests.py` (the nightly), `src/RimMandrake/Utils/seat_sync.py` (the
-runner clone's sync), and the units `rm-tip-check.{service,timer}` and `rm-selftests-weekly.{service,timer}`.
+runner clone's sync), and the units `rm-tip-check.{service,timer}`, `rm-selftests-weekly.{service,timer}` and, on SteveDesktop,
+`stevedesktop/rm-verified-pointer.{service,timer}`.
 Tests: `src/RimMandrake/Utils/selftest_test_budgets.py`.
 
 ## What each part accepts
@@ -93,6 +95,14 @@ A check holds a place inside a budget by its record: real catches per second of 
 - **runner_sync_is_one_command.** `verified_pointer.py sync <clone>` gives back the overlay, runs `seat_sync.py`, and lays
   the overlay again. `seat_sync.py` does the same for a marked clone, so `land.sh` and the tick keep the overlay. The
   units that pulled the runner clone with `git pull --ff-only` run this command instead.
+- **pointer_pull_copies_the_project_pointer.** One tip check runs for the project, on Archmagi. Another machine
+  (SteveDesktop) reads its pointer: `pointer_pull.py run --from archmagi-wsl --runner <clone>` (unit
+  `rm-verified-pointer`, SteveDesktop only, every 5 minutes) copies `pointer.json`, `reading.json`, `state.json` and
+  `record.jsonl` from the source's `<RM_ROOT>/tip-check/` over batch-mode ssh, never `runners.json`: each machine records
+  its own runner clone, and the guard needs one of its own synced to the pointer. A source that cannot be read, a
+  missing or unparsable pointer or reading copies nothing; an absent `state.json` or `record.jsonl` is skipped. A good
+  copy writes `<RM_ROOT>/tip-check/pulled.json`. The sync of the runner clone runs after the copy, whether or not the copy
+  worked. So a dead source or a dead unit lets the copy age, and the door of that machine gives back its full checks.
 - **nightly_fits_one_hour.** While the one setting is on (the nightly does not wait for the pointer), the nightly runs the checks that the fit keeps inside
   `NIGHTLY_BUDGET_S`, door checks and mod tests in one order. A test not started when the hour ends is left out. The
   left-out list is written to `<RM_ROOT>/test-budgets/nightly_left_out.json`.
@@ -119,6 +129,9 @@ A check holds a place inside a budget by its record: real catches per second of 
   the runner clone at each applying tick (minutes).
 - **The tip check's tree is one more kept tree** (`rm-treecheck-tip`, about 5.4 GB on Archmagi, as the refresh's tree).
   Danger: disk, under the disk floor (`slot_allocator.ops.disk_brake_free_gb`).
+- **pointer_pull.SSH_S = 60** per read. Danger: a hung ssh (the source asleep, a half-open link) holds the unit, so the
+  runner clone is not synced. Evidence: a read took 0.27 s to 0.33 s from SteveDesktop (four reads, 2026-12-04). It ends only that copy: the
+  local copy ages, and the guard falls back by itself.
 - **The six workers of the fit** are the door's own pool (`_run_tree_checks`, `max_workers=6`). They are an estimate,
   not a limit: the deadline is what ends work.
 
@@ -133,8 +146,9 @@ A check holds a place inside a budget by its record: real catches per second of 
 - `ops_watch.rerun_at_main` reruns a red group in the runner clone only when its working tree is origin/main's code.
   While an overlay is laid it reads unmeasured, and the group files as before.
 - A run of a fixture repo, or a door run inside a selftest (`RM_UNDER_SELFTEST`), never reads the machine's budget.
-- SteveDesktop keeps today's door until a tip check runs there and its runner clone is marked: the pointer is read on
-  the machine's own `RM_ROOT`.
+- SteveDesktop has no tip check of its own. It reads Archmagi's through `rm-verified-pointer`
+  (pointer_pull_copies_the_project_pointer), and its marked runner clone is `/home/mandrake/rm/dispatch`. While
+  Archmagi is down or unreachable for over `POINTER_FRESH_S`, SteveDesktop's door runs today's full checks.
 
 ## Offline simulation: yes
 
