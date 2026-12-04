@@ -29,6 +29,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 [ -n "${RM_STEAMAPPS:-}" ] || . "$HERE/testcentre_env.sh"
 GI="$HERE/../../src/RimMandrake/Utils/game_instance.py"
 GV="$HERE/../../src/RimMandrake/Utils/game_version.py"
+LR="$HERE/../../src/RimMandrake/Utils/log_route.py"
 NAMED=
 case "${RM_GAME_INSTANCE:-a}" in
     a|A) ;;
@@ -50,10 +51,13 @@ ps_q() { "$PS" -NoProfile -NonInteractive -Command "\$ProgressPreference='Silent
 pid_of() { python3 "$GI" pid; }   # this game's pid, nothing when it is down, non-zero when the list could not be read
 gone() { local p; p=$(pid_of) && [ -z "$p" ]; }
 # 1.7 writes Player.log under Logs\ in the log folder; 1.6 in the folder itself. newest_log [since]: the newer of the two
-# that exists (and was written at or after the UTC timestamp `since`), else nothing.
+# that exists (and was written at or after the UTC timestamp `since`), else nothing. Where log_route.py made Logs.a (game
+# a's own folder beside the Logs junction, two 1.7 games on one Windows user), Logs.a is read and the junction never is
+# (design/specs/2026-12-04-one-log-per-game/boundary.md).
 newest_log() {
-    local best="" bt="" f t LC_ALL=C
-    for f in "$RM_GAME_LOGDIR/Player.log" "$RM_GAME_LOGDIR/Logs/Player.log"; do
+    local best="" bt="" f t sub=Logs LC_ALL=C
+    [ -d "$RM_GAME_LOGDIR/Logs.a" ] && sub=Logs.a
+    for f in "$RM_GAME_LOGDIR/Player.log" "$RM_GAME_LOGDIR/$sub/Player.log"; do
         [ -f "$f" ] || continue
         t=$(TZ=UTC0 stat -c %y "$f") || continue
         [[ -n "${1:-}" && "$t" < "$1" ]] && continue
@@ -162,7 +166,15 @@ up() {
     local t0 launch_time
     t0=$(date +%s)
     launch_time=$(date -u '+%Y-%m-%d %H:%M:%S.%N %z')
-    ps_q "Start-Process -FilePath '$EXE_WIN' -WorkingDirectory '$DIR_WIN'"
+    # the start of game a in its Player.log start window (log_route.py): on 1.7 with a named game of this user, Logs points
+    # at game a's own folder until its log opens, and no other start runs meanwhile
+    local route
+    route=$(python3 "$LR" window a --for "rw_game.sh up" -- "$PS" -NoProfile -NonInteractive -Command \
+            "\$ProgressPreference='SilentlyContinue'; Start-Process -FilePath '$EXE_WIN' -WorkingDirectory '$DIR_WIN'" 2>&1)
+    local lr=$?
+    echo "$route" | tail -1
+    [ "$lr" -ne 3 ] || { echo "REFUSED: the Player.log route: $route"; return 3; }
+    [ "$lr" -ne 2 ] || { echo "FAILED: the Player.log route could not look: $route"; return 2; }
     pid=$(wait_for_pid); local rc=$?
     [ "$rc" -ne 2 ] || { echo "FAILED: the game list could not be read after Start-Process"; return 2; }
     [ "$rc" -eq 0 ] || { echo "FAILED: no $EXE_NAME process ${RW_START_WAIT_S:-60} s after Start-Process (polled every ${RW_START_POLL_S:-2} s)"; return 1; }

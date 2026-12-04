@@ -40,7 +40,7 @@ import re
 __all__ = ["MODS_CONFIG", "DEF_DUMP", "DUMP_ROOT", "CAPTURES", "PLAYER_LOG",
            "PREV_LOG", "IDEOS", "SAVES", "WORKSHOP", "LOCAL_MODS", "GAME_DATA", "game_data", "WrongRimWorldData",
            "LOCALLOW", "STEAM", "GAME_DIR", "A_GAME_DIR", "resolve", "win_to_wsl", "wsl_to_win", "describe", "captures",
-           "newest_capture", "KEEP_MARKER"]
+           "newest_capture", "KEEP_MARKER", "player_log_in", "A_LOG_SUB"]
 
 
 def resolve(win, wsl):
@@ -172,20 +172,44 @@ def newest_capture(root=None):
 # captures sees a directory of directories where it expects `defs/`, and the
 # failure is a confusing empty result rather than an error.
 DEF_DUMP = newest_capture() or DUMP_ROOT
+
+
+#: Game a's own log folder once two 1.7 games share the Windows user (log_route.py): `Logs` is then a junction that points
+#: at the starting game's folder during each start, and Logs.a is where game a's log really is. A reader never reads it
+#: through the junction (design/specs/2026-12-04-one-log-per-game/boundary.md, readers-read-each-games-own-log).
+A_LOG_SUB = "Logs.a"
+
+
+def _log_sub(win, wsl):
+    """The subfolder of a log dir that holds 1.7's Player.log: Logs.a when log_route made it, else Logs."""
+    return A_LOG_SUB if os.path.isdir(resolve(os.path.join(win, A_LOG_SUB), os.path.join(wsl, A_LOG_SUB))) else "Logs"
+
+
 def _log_folder(win, wsl):
     """(win, wsl) of the folder that holds this game's Player.log. RimWorld 1.7 (Waylith) writes Player.log and
     Player-prev.log in a Logs folder under the log dir (ArchBig, 1.7.5028, 2026-12-03); 1.6 writes them in the log dir.
-    The newer Player.log wins, so a game that goes back to 1.6 is read right too."""
+    The newer Player.log wins, so a game that goes back to 1.6 is read right too. Where log_route made Logs.a (game a's
+    own folder beside the Logs junction), Logs.a is read and Logs never is."""
     def mtime(p):
         try:
             return os.path.getmtime(p)
         except OSError:
             return None
+    sub = _log_sub(win, wsl)
     root = mtime(resolve(os.path.join(win, "Player.log"), os.path.join(wsl, "Player.log")))
-    logs = mtime(resolve(os.path.join(win, "Logs", "Player.log"), os.path.join(wsl, "Logs", "Player.log")))
+    logs = mtime(resolve(os.path.join(win, sub, "Player.log"), os.path.join(wsl, sub, "Player.log")))
     if logs is not None and (root is None or logs > root):
-        return os.path.join(win, "Logs"), os.path.join(wsl, "Logs")
+        return os.path.join(win, sub), os.path.join(wsl, sub)
     return win, wsl
+
+
+def player_log_in(base):
+    """The Player.log of the game whose log dir is `base` (either form): the rule of PLAYER_LOG, for a reader that is
+    given its folder at call time (rimbridge_client, game_instance.a_player_log, the SteveDesktop worker), in the form
+    `base` was given in."""
+    win, wsl = _forms(str(base))
+    lw, lx = _log_folder(win, wsl)
+    return os.path.join(lx if str(base).startswith("/") else lw, "Player.log")   # in the form the caller gave
 
 
 _LOG_WIN, _LOG_WSL = _log_folder(_LOG_WIN, _LOG_WSL)

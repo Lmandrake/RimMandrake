@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-04-one-log-per-game/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_log_route.py"
+}

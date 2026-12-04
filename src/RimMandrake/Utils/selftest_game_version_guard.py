@@ -154,16 +154,38 @@ def t_rw_game_up_starts_a_1_7_game_a(w):
 def t_a_named_1_7_game_is_seen_up_by_its_own_port_line(w):
     """1.7 ignores -logfile: Steve2's log went to the user's default Logs/Player.log (shared with Steve1's), and
     game_instance's named launch waited for its port in <its folder>/Player.log, which was never written (2026-12-04).
-    The launch reads its own port line (5175 for b) in its own log, its folder's Logs/Player.log, or the default 1.7 log
-    of game a's user, written since the start."""
+    log_route.py points the user's Logs at the named game's own folder during its start, so the launch reads its own
+    port line (5175 for b) in its folder's Logs/Player.log, and the default log of game a's user stays game a's."""
     shared = os.path.join(w.tmp, "a_user")
     os.makedirs(os.path.join(shared, "Config"), exist_ok=True)
-    w.gi("install", "b")
-    r = w.gi("launch", "b", "--wait", FAKE_IGNORE_LOGFILE=shared, RM_GAME_A_USERDATA=shared, timeout=120)
-    out = r.stdout + r.stderr
-    check(r.returncode == 0 and "bridge on port 5175" in out,
-          "a named game whose log went to the default 1.7 Logs/Player.log is seen up by its own port line (rc %s: %s)" % (
-              r.returncode, out.strip()[-300:]))
+    setting = os.path.join(w.tmp, "games_17_named.props")
+    _write(setting, "<Project><RimWorldExpectedVersion>1.7</RimWorldExpectedVersion>"
+                    "<RimWorldReferenceVersion>1.6</RimWorldReferenceVersion></Project>")
+    _write(os.path.join(w.game_dir, "Version.txt"), NEW)
+    try:
+        w.gi("install", "b", RM_RIMWORLD_VERSION_FILE=setting)
+        _write(os.path.join(w.b_dir, "game", "Version.txt"), NEW)
+        r = w.gi("launch", "b", "--wait", FAKE_IGNORE_LOGFILE=shared, RM_GAME_A_USERDATA=shared,
+                 RM_RIMWORLD_VERSION_FILE=setting, timeout=120)
+        out = r.stdout + r.stderr
+        own = os.path.join(w.b_dir, "Logs", "Player.log")
+        own_text = open(own).read() if os.path.exists(own) else ""
+        check(r.returncode == 0 and "bridge on port 5175" in out and "port 5175" in own_text,
+              "a named game whose log went to the default 1.7 Logs/Player.log is seen up by its own port line, in its "
+              "own folder (rc %s: %s)" % (r.returncode, out.strip()[-300:]))
+        a_dir = os.path.join(shared, "Logs.a")
+        check(os.path.islink(os.path.join(shared, "Logs"))
+              and os.path.realpath(os.path.join(shared, "Logs")) == os.path.realpath(a_dir)
+              and not os.path.exists(os.path.join(a_dir, "Player.log")),
+              "the user's default Logs points at game a's own folder again, and no line of b is in it")
+    finally:
+        _write(os.path.join(w.game_dir, "Version.txt"), OLD)
+        if os.path.isdir(os.path.join(w.b_dir, "game")):
+            _write(os.path.join(w.b_dir, "game", "Version.txt"), OLD)
+        b = w.gi("pid", "b").stdout.strip()
+        if b.isdigit():
+            w.gi("stop", b, "--instance", "b")
+            F.wait_dead(int(b))
 
 
 def t_a_launch_of_a_game_of_the_expected_version_goes_on(w):

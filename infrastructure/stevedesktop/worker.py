@@ -236,8 +236,20 @@ def read_json(path):
 
 
 def game_log_path(name="Player.log"):
-    """The running game's log, as the host exports it (RM_GAME_LOGDIR, else the user data dir)."""
-    return os.path.join(os.environ.get("RM_GAME_LOGDIR") or os.environ.get("RM_GAME_USERDATA", ""), name)
+    """The running game's log (or `name` beside it, e.g. Player-prev.log), in the folder the host exports (RM_GAME_LOGDIR,
+    else the user data dir), by game_paths' rule: RimWorld 1.7 writes Logs/Player.log (1.6 the folder's own), and once
+    two 1.7 games share the Windows user game a's own log is Logs.a, never the Logs junction
+    (design/specs/2026-12-04-one-log-per-game/boundary.md)."""
+    base = os.environ.get("RM_GAME_LOGDIR") or os.environ.get("RM_GAME_USERDATA", "")
+    utils = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                         "src", "RimMandrake", "Utils")
+    if utils not in sys.path:
+        sys.path.append(utils)
+    try:
+        import game_paths
+        return os.path.join(os.path.dirname(game_paths.player_log_in(base)), name)
+    except Exception:  # noqa: BLE001 - game_paths unloadable here: the folder's own file, which its reader names if absent
+        return os.path.join(base, name)
 
 
 def game_log_wound(text):
@@ -1973,7 +1985,7 @@ class Attempt:
         under its own `name` so two stops in one attempt do not overwrite each other. A game that died keeps its log
         too (RIMMANDRAKE_DIAGNOSE_HAR_CTOR_TOKEN_ZERO: four 11-14 deaths lost theirs to the retry's cold start); when
         another game already runs, the dead one's is RimWorld's rotated Player-prev.log (`src_name`)."""
-        src = os.path.join(os.environ.get("RM_GAME_LOGDIR") or os.environ.get("RM_GAME_USERDATA", ""), src_name)
+        src = game_log_path(src_name)
         dst = os.path.join(self.d, name)
         try:
             shutil.copyfile(src, dst)

@@ -1,0 +1,15 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_log_route.py",
+  "seconds": 20,
+  "inputs": [
+    "src/RimMandrake/Utils/log_route.py",
+    "src/RimMandrake/Utils/game_paths.py",
+    "src/RimMandrake/Utils/game_instance.py",
+    "src/RimMandrake/Utils/rimbridge_client.py",
+    "infrastructure/stevedesktop/worker.py",
+    "infrastructure/stevedesktop/rw_game.sh",
+    "src/RimMandrake/Utils/game_version.py",
+    "src/RimMandrake/rimflow/game_names.py"
+  ],
+  "_why": "one Player.log per game on RimWorld 1.7 (RIMMANDRAKE_RESTORE_SECOND_STEVE_GAME_ON_ONE_SEVEN_LOGS_COLLIDE)"
+}

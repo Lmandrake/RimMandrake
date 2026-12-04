@@ -166,10 +166,10 @@ def _no_other_starter():
 
 def _planted_paths_red():
     src = _src()
-    a = src.replace("launch_behind.guarded(lambda: _ps(script), log, front)", "(_ps(script), 'unguarded')")
+    a = src.replace("launch_behind.guarded(lambda: _ps(script), w.log or log, front)", "(_ps(script), 'unguarded')")
     check("planted_named_start_unguarded", a != src and bool(unguarded_starts(a)),
           "%s" % (unguarded_starts(a) if a != src else "the plant did not apply"))
-    for what, old in (("named", "launch_behind.guarded(lambda: _ps(script), log, front)"),
+    for what, old in (("named", "launch_behind.guarded(lambda: _ps(script), w.log or log, front)"),
                       ("steam", "launch_behind.guarded(lambda: _fire_a(sleep, clock, front), a_player_log(), front)")):
         e = src.replace(old, old.replace("guarded(lambda: ", "guarded(", 1))     # the launch runs before guarded is called
         check("planted_%s_start_eager" % what, e != src and bool(unguarded_starts(e)),

@@ -67,6 +67,7 @@ Selftest: selftest_game_instance.py (two fake games, real processes, no Windows)
 selftest_second_game_mutants.py.
 """
 import argparse
+import contextlib
 import json
 import os
 import re
@@ -983,8 +984,26 @@ def fire_a(sleep=time.sleep, clock=time.time, front=None):
     else; the caller waits for the process (launch, launch_ready). Both starts run inside launch_behind.guarded: the
     game opens behind his windows and takes no focus, unless front names a reason."""
     import launch_behind
-    (route, text), note = launch_behind.guarded(lambda: _fire_a(sleep, clock, front), a_player_log(), front)
-    return route, "%s; %s" % (text, note)
+    with _log_window(DEFAULT, "the start of %s" % _n(DEFAULT), sleep, clock) as w:
+        (route, text), note = launch_behind.guarded(lambda: _fire_a(sleep, clock, front), a_player_log(), front)
+        w.wait_open(lambda: pid(DEFAULT), sleep=sleep, clock=clock)
+    return route, "; ".join(x for x in (text, note, w.text()) if x)
+
+
+@contextlib.contextmanager
+def _log_window(name, purpose, sleep=time.sleep, clock=time.time):
+    """log_route.window for a start of game `name`, its refusals and failures as Refused: on RimWorld 1.7 a start with no
+    route of its own truncates the live Player.log of the machine's other game (log_route.py,
+    design/specs/2026-12-04-one-log-per-game/boundary.md)."""
+    import log_route
+    try:
+        with log_route.window(name, purpose, sleep, clock) as w:
+            yield w
+    except log_route.Refused as e:
+        raise Refused(str(e))
+    except OSError as e:
+        raise Refused("the Player.log route of %s failed (%s: %s); not starting it, as its start could truncate the "
+                      "other game's live log (log_route.py status)" % (_n(name), type(e).__name__, e))
 
 
 def _fire_a(sleep, clock, front=None):
@@ -1004,17 +1023,18 @@ def _fire_a(sleep, clock, front=None):
 
 def a_player_log():
     """Game a's Player.log from any shell: a b-shell's RM_GAME_LOGDIR is b's folder (env), so RM_GAME_A_LOGDIR, which
-    env() keeps when it replaces one, then game_paths' own reading in a shell on game a, then its default LocalLow."""
+    env() keeps when it replaces one, then game_paths' own reading in a shell on game a, then its default LocalLow. Each
+    folder is read by game_paths.player_log_in (Logs, or Logs.a once log_route made it; never the Logs junction)."""
     import game_paths
     keep = os.environ.get("RM_GAME_A_LOGDIR", "").strip()
     if keep:
-        return os.path.join(_native(keep), "Player.log")
+        return game_paths.player_log_in(_native(keep))
     if current() == DEFAULT:
         return game_paths.PLAYER_LOG
     have = os.environ.get("RM_GAME_LOGDIR", "").strip()
     if have and not _under_root(have):
-        return os.path.join(_native(have), "Player.log")
-    return os.path.join(game_paths.resolve(game_paths._DEF_LOW_WIN, game_paths._DEF_LOW_WSL), "Player.log")
+        return game_paths.player_log_in(_native(have))
+    return game_paths.player_log_in(game_paths.resolve(game_paths._DEF_LOW_WIN, game_paths._DEF_LOW_WSL))
 
 
 def _launch_a(wait, wait_s, sleep, clock, front=None):
@@ -1109,15 +1129,10 @@ def list_line(name):
 
 
 def _named_logs(name, d):
-    """-> the logs a named game may write: its -logfile (1.6), its own folder's Logs/Player.log, and the default 1.7 log of
-    game a's user. 1.7 ignores -logfile and writes the user's default Logs/Player.log, the one game a writes too
-    (Steve2, 2026-12-04), so a named game is known there only by its own port line."""
-    out = [log_path(name), os.path.join(d, "Logs", "Player.log")]
-    try:
-        out.append(os.path.join(os.path.dirname(a_config_dir()), "Logs", "Player.log"))
-    except Exception:  # noqa: BLE001 - no default log to read: the game's own logs still are
-        pass
-    return out
+    """-> the logs a named game may write: its -logfile (1.6) and its own folder's Logs/Player.log (1.7, where log_route
+    points the user's Logs junction during the named game's start). No log of another game: the default 1.7 log of game
+    a's user holds game a's lines (design/specs/2026-12-04-one-log-per-game/boundary.md)."""
+    return [log_path(name), os.path.join(d, "Logs", "Player.log")]
 
 
 def _fresh_text(paths, since):
@@ -1146,7 +1161,11 @@ def _launch_named(name, d, wait, wait_s, sleep, clock, front=None):
     script = launch_behind.start_script("%s\\%s" % (gdir, exe_in(game_dir(name))), gdir, args,
                                         env_set=(("GABP_SERVER_PORT", port(name)), ("GABP_TOKEN", ensure_token(name))),
                                         front=front)
-    r, behind = launch_behind.guarded(lambda: _ps(script), log, front)
+    with _log_window(name, "the start of %s" % _n(name), sleep, clock) as w:
+        r, behind = launch_behind.guarded(lambda: _ps(script), w.log or log, front)   # 1.7: its own Logs\Player.log
+        if r.returncode == 0:
+            w.wait_open(lambda: pid(name), sleep=sleep, clock=clock)
+    behind = "; ".join(x for x in (behind, w.text()) if x)
     if r.returncode != 0:
         return 1, "the start of %s failed (exit %d): %s" % (GAME_EXE, r.returncode, (r.stderr or ""))
     t0 = clock()

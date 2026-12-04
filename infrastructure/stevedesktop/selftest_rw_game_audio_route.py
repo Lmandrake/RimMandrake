@@ -36,7 +36,7 @@ ps_q() {{
        case "{watcher}" in ok|noresult) echo "T READY exe" >> $AUDIO_LOG ;; error) echo "T RESULT ERROR boom" >> $AUDIO_LOG ;; esac ;;
     *Start-Process*RimWorldWin64*) game_started ;;
   esac; }}
-python3() {{ [ "$2" = launch ] && game_started; return 0; }}
+python3() {{ case "$2" in launch) game_started ;; window) case "$*" in *Start-Process*RimWorldWin64*) game_started ;; esac ;; esac; return 0; }}   # game a starts in its log_route window
 pid_of() {{ echo ""; }}
 wait_for_pid() {{ echo 777; }}
 steam_up() {{ return 0; }}

@@ -123,9 +123,12 @@ NAMED_GAME = os.environ.get("RM_GAME_INSTANCE", "").strip().lower() not in ("", 
 LOGDIR_FROM_ENV = NAMED_GAME or bool(os.environ.get("RM_GAME_LOGDIR", "").strip())
 def newer_player_log(base):
     """The newer of base/Player.log and base/Logs/Player.log: RimWorld 1.7 (Waylith) writes its log in a Logs folder
-    (ArchBig, 1.7.5028, 2026-12-03), 1.6 in base itself; a missing one never wins."""
+    (ArchBig, 1.7.5028, 2026-12-03), 1.6 in base itself; a missing one never wins. Where log_route made Logs.a (game a's
+    own folder beside a Logs junction), Logs.a is read and the junction never is: during another game's start the
+    junction points at that game's log (design/specs/2026-12-04-one-log-per-game/boundary.md)."""
     best, when = os.path.join(base, "Player.log"), None
-    for p in (os.path.join(base, "Player.log"), os.path.join(base, "Logs", "Player.log")):
+    sub = "Logs.a" if os.path.isdir(os.path.join(base, "Logs.a")) else "Logs"
+    for p in (os.path.join(base, "Player.log"), os.path.join(base, sub, "Player.log")):
         try:
             t = os.path.getmtime(p)
         except OSError:

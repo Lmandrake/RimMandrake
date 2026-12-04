@@ -414,8 +414,6 @@ def seams(w, plant=None):
     T.ensure_dirs()
     if w.reg.get("steve2", {}).get("off") is not True:
         open(T.q("steve2.on"), "w").close()
-    # the swept world's two games keep their logs apart (1.6); on 1.7 they share one and steve2.on drives nothing
-    put(T, "steve_games_share_a_log", lambda: False)
     put(time, "time", lambda: w.t)
     put(S, "utcnow", lambda: stamp(w.t))
     put(S, "new_job_id", w.new_job_id)
