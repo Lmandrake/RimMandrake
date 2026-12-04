@@ -861,6 +861,18 @@ namespace RimMandrake.Ignition.SelfTest
                     "chimney roof vent must keep dirty two-hearth room below harm threshold");
             });
 
+            t.RunCase("rooms/one_cell_roof_port_does_not_overshoot", () =>
+            {
+                var rooms = new RM_RoomExchangeKernel();
+                var room = new RoomDescriptor { RoomId = 1, Area = 1 };
+                room.OpenPorts.Add(new RoomPort(new Cell2(1, 0), 1.0, exchangesFromRoof: true));
+
+                rooms.ExchangeRoom(room, 0.0, _ => 1.0, (_, requested) => requested);
+
+                TestRunner.AssertNear(0.20 * 0.9996, rooms.GetOrCreateStore(1).Roof, 1e-9,
+                    "roof density reaches the outside target before decay");
+            });
+
             // Calm-air pocket lane (live pass 2 dn_calm_air, sc_breathing lane 0: four colonists in and beside the smoke
             // bank died at a harm far above the bank's own ~0.4-0.9 while colonists roofed cells around it; lane 4, same bank
             // and no roofs, stayed alive). Air.BuildPockets makes each connected roofed component of an outdoor

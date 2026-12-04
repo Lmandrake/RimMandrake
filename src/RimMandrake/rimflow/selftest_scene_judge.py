@@ -453,6 +453,7 @@ def t_a_link_at_the_open_carries_an_earlier_death():
     expect(run(dict(first, phase="in_tick", tick=3)), "COULD NOT LOOK", 3, "unproved link")
     seen = dict(rec="kill", tick="start", phase="first", alias="pawn", thing=11, ord=1, culprit="x")
     expect(run(seen, first), "COULD NOT LOOK", 3, "unproved link")
+    expect(run(dict(seen, thing=36520), first), "COULD NOT LOOK", 3, "unproved link")
 
 
 def exit_case(code):

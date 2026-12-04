@@ -76,26 +76,108 @@ def check_naming_lint() -> bool:
     return True
 
 
-def check_edifice_fuel_reads_stuff() -> bool:
-    """The front classes a wall or door as fuel by its STUFFED flammability. ThingDef.BaseFlammability is read with no stuff
-    (Verse/ThingDef.cs), so a granite or plasteel wall (stuff factor 0) read 1.0 and the front relit fires inside stone
-    walls forever (live pass 2, 2026-12-03: dn_steady_works granite wall cells relit about 40 times each; pass 1 dn_fire_edge's
-    granite pen 39-80 times). The Game adapter builds only against the game, so this is a source read of FuelAt."""
-    src = HERE / "Source" / "Game" / "RM_GameIgnitionMap.cs"
-    text = src.read_text(encoding="utf-8")
-    if "public FuelKind FuelAt(" not in text:
-        print("UNMEASURED [edifice_fuel]: FuelAt not found in " + str(src.relative_to(REPO)))
-        return False
-    body = text[text.index("public FuelKind FuelAt("):]
-    body = body[:body.index("\n        }\n")]
-    code = [line.split("//")[0] for line in body.splitlines()]
-    bad = [line.strip() for line in code if "ed.def.BaseFlammability" in line]
-    stuffed = any("ed.GetStatValue(StatDefOf.Flammability)" in line for line in code)
-    if bad or not stuffed:
-        print("FAIL [edifice_fuel]: FuelAt reads the unstuffed flammability of an edifice: " + "; ".join(bad or ["no stuffed read"]))
-        return False
-    print("PASS [edifice_fuel]: FuelAt reads an edifice's stuffed flammability")
-    return True
+def check_edifice_fuel_reads_stuff(dotnet: str, adapter: Path) -> bool:
+    """Exercise FuelAt with wall and door definitions whose material changes their flammability."""
+    stage = None
+    if dotnet.endswith(".exe"):
+        sys.path.insert(0, str(UTILS_DIR))
+        from rmpaths import rm_str
+        stage = Path(os.environ.get("WINBUILD_ROOT", rm_str("build")))
+        stage.mkdir(parents=True, exist_ok=True)
+
+    with tempfile.TemporaryDirectory(prefix="ignition-edifice-", dir=stage) as tmp:
+        folder = Path(tmp)
+        project = folder / "EdificeFuel.csproj"
+        project.write_text(
+            '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
+            '<TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>',
+            encoding="utf-8",
+        )
+        shutil.copyfile(adapter, folder / adapter.name)
+        (folder / "Program.cs").write_text(EDIFICE_FUEL_PROGRAM, encoding="utf-8")
+        project_arg = _wsl_to_win(project) if stage is not None else str(project)
+        ok, _ = run_step("edifice_fuel", [dotnet, "run", "--project", project_arg, "-c", "Release"], cwd=REPO)
+        return ok
+
+
+EDIFICE_FUEL_PROGRAM = """using System;
+using System.Collections.Generic;
+using RimMandrake.Ignition;
+using RimWorld;
+using Verse;
+
+var component = new RM_IgnitionMapComponent();
+var adapter = new RM_GameIgnitionMap(component);
+foreach (var (edifice, expected) in new (Building, FuelKind)[]
+{
+    (new Building { StuffedFlammability = 0f }, FuelKind.Stone),
+    (new Building { StuffedFlammability = 1f }, FuelKind.Wood),
+    (new Building_Door { StuffedFlammability = 0f }, FuelKind.Stone),
+    (new Building_Door { StuffedFlammability = 1f }, FuelKind.Door),
+})
+{
+    component.map.Edifice = edifice;
+    var actual = adapter.FuelAt(new Cell2());
+    if (actual != expected)
+        throw new Exception($"{edifice.GetType().Name}, flammability {edifice.StuffedFlammability}: expected {expected}, got {actual}");
+}
+Console.WriteLine("stone and flammable walls and doors classified by their material");
+
+namespace Verse
+{
+    public enum FillCategory { Full }
+    public class PlantProperties { public bool IsTree, Sowable; public string harvestTag; public (float min, float max) visualSizeRange; }
+    public class ThingDef { public float BaseFlammability = 1f; public FillCategory Fillage; public PlantProperties plant; }
+    public class Thing { public ThingDef def = new ThingDef(); }
+    public class Building : Thing { public float StuffedFlammability; }
+    public class Plant : Thing { public float Growth; }
+    public class TerrainDef { public bool IsWater; }
+    public class WeatherManager { public float RainRate, SnowRate; }
+    public class Map { public WeatherManager weatherManager = new WeatherManager(); public Building Edifice; }
+    public struct IntVec3
+    {
+        public TerrainDef GetTerrain(Map map) => null;
+        public Building GetEdifice(Map map) => map.Edifice;
+        public Plant GetPlant(Map map) => null;
+        public List<Thing> GetThingList(Map map) => new List<Thing>();
+    }
+}
+
+namespace RimWorld
+{
+    public class Building_Door : Building { public bool Open; }
+    public static class StatDefOf { public static readonly object Flammability = new object(); }
+    public static class ThingDefOf { public static readonly ThingDef Filth_FireFoam = new ThingDef(); }
+    public static class Stats
+    {
+        public static float GetStatValue(this Building edifice, object stat) => edifice.StuffedFlammability;
+    }
+}
+
+namespace RimMandrake.Ignition
+{
+    public enum FuelKind { Bare, Burned, Dry, Wet, Water, Door, Stone, Wood, Green, Brush }
+    public struct Cell2 { public int X, Y; }
+    public interface IIgnitionMap { }
+    public static class IgnitionMath { public static double Clamp(double value, double min, double max) => Math.Clamp(value, min, max); }
+    public class RM_IgnitionMapComponent
+    {
+        public Map map = new Map();
+        public int Width => 1;
+        public int Height => 1;
+        public int[] burnedTick = { -1 };
+        public double[] wetness = { 0.0 };
+        public const double WetFuelThreshold = 0.5;
+        public int Idx(int x, int y) => 0;
+        public static IntVec3 IV(Cell2 cell) => new IntVec3();
+        public bool FuelRegrown(int index) => false;
+        public bool IsFloatingSpill(int index) => false;
+        public bool IsDeclaredSubmerged(int index) => false;
+        public bool HasDeclaredGroundFuel(int index) => false;
+        public void MarkBurned(int index) { }
+    }
+}
+"""
 
 
 def _wsl_to_win(path: Path) -> str:
@@ -280,7 +362,8 @@ def main(argv: list[str] | None = None) -> int:
     ok_lint = check_naming_lint()
     results.append(("naming_lint", ok_lint))
 
-    results.append(("edifice_fuel", check_edifice_fuel_reads_stuff()))
+    ok_fuel = check_edifice_fuel_reads_stuff(dotnet, HERE / "Source" / "Game" / "RM_GameIgnitionMap.cs")
+    results.append(("edifice_fuel", ok_fuel))
 
     ok_ash, _ = check_ash_depth_provider(dotnet, HERE / "Source" / "Game" / "DunesAdapter.cs")
     results.append(("ash_depth_provider", ok_ash))

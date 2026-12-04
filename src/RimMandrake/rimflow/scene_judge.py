@@ -186,7 +186,9 @@ class Trace:
             raise NoReading("an alias link does not name its alias")
         if row["rec"] == "link":
             old, new = row.get("old", row.get("from")), row.get("new", row.get("to"))   # the cast's link: from, to
-            if at_open and alias not in aliases and old and new:
+            if at_open:
+                if alias in aliases:
+                    raise NoReading("alias %s has an unproved link" % alias)
                 aliases[alias] = old   # the cast is built again at each open: a pawn dead in an earlier run links here first
             if not old or not new or aliases.get(alias) != old:
                 raise NoReading("alias %s has an unproved link" % alias)
