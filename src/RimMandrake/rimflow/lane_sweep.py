@@ -176,6 +176,7 @@ class Sim(object):
         self.clears = {}
         self.outside = HIGH_LOAD if self.spec.get("load") in ("held", "burst") else 0.0
         self.findings, self.cases = [], 0
+        self.ticks_checked = 0
         self.holds = {}             # (kind, key) -> first t its ender was missing
         self.worst = (0, TICK_S, None)
         self.units = 0
@@ -573,6 +574,7 @@ def run_regime(regime, plant=None, ticks=TICKS):
                 sim.due(t)
                 rd = LD.tick(cfg, True, fx, now=t)
                 told = check(sim, rd)
+                sim.ticks_checked += 1
                 sim.conduct(rd, told)
             sim.due(T0 + ticks * TICK_S)
             counts(sim)
@@ -586,9 +588,11 @@ _MEMO = {}
 
 
 def sweep(regimes, plant=None, ticks=TICKS):
-    """-> {"findings", "cases", "worst", "limit", "worst_at", "bundles": {regime: [bundle records]}}. Each (regime,
-    plant) is run once per process: the sweep is deterministic."""
-    out = {"findings": [], "cases": 0, "worst": 0, "limit": TICK_S, "worst_at": None, "bundles": {}}
+    """Return findings, case totals, worst values, and bundle records and checked tick counts by regime.
+
+    The sweep is deterministic and caches each run by regime, plant, and requested ticks.
+    """
+    out = {"findings": [], "cases": 0, "worst": 0, "limit": TICK_S, "worst_at": None, "bundles": {}, "ticks_checked": {}}
     for r in regimes:
         key = (r, plant, ticks)
         if key not in _MEMO:
@@ -596,6 +600,7 @@ def sweep(regimes, plant=None, ticks=TICKS):
         sim, bundles = _MEMO[key]
         out["findings"] += sim.findings
         out["cases"] += sim.cases
+        out["ticks_checked"][r] = sim.ticks_checked
         out["bundles"][r] = bundles
         if sim.worst[0] / float(sim.worst[1]) > out["worst"] / float(out["limit"]):
             out["worst"], out["limit"], out["worst_at"] = sim.worst

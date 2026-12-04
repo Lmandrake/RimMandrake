@@ -118,8 +118,9 @@ def t_shipped_code_sweeps_clean():
         print("       %s" % S.line(f))
     chk(not res["findings"], "shipped code: no ticket or bundle stays in a state that nothing ends (%d finding(s))"
         % len(res["findings"]))
-    chk(res["cases"] >= 144 * len(S.REGIMES), "shipped code: every tick of every regime was read (%d cases)"
-        % res["cases"])
+    for regime in S.REGIMES:
+        count = res["ticks_checked"].get(regime, 0)
+        chk(count == 144, "shipped code: %s checked %d of 144 ticks" % (regime, count))
     chk(set(S.REGIMES) >= {"idle", "block", "chain", "load_held", "load_burst", "bundle_left_open", "home", "death",
                            "refuse", "wait"}, "shipped code: the written range is swept (%s)" % ", ".join(S.REGIMES))
 
