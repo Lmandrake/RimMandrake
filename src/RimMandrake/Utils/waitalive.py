@@ -163,12 +163,14 @@ def tree_cpu(job, extra=()):
 
 
 def argv_of(pid):
-    """-> the argument list of pid; [] when it is gone or cannot be read (an argv is a hint, never a verdict)."""
+    """-> the argument list of pid; [] when it is gone. Any other error is COULD NOT LOOK."""
     try:
         with open("/proc/%d/cmdline" % pid, "rb") as f:
             return [a.decode("utf-8", "replace") for a in f.read().split(b"\0") if a]
-    except OSError:     # could-not-look-ok: the argv only names a progress source; no source is the old reading
+    except (FileNotFoundError, ProcessLookupError):     # the process is gone; any other error is not an answer
         return []
+    except OSError as e:
+        raise CouldNotLook("/proc/%d/cmdline cannot be read (%s: %s)" % (pid, type(e).__name__, e))
 
 
 def is_windows(pid):
