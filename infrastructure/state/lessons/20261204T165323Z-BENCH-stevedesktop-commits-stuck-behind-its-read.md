@@ -1,0 +1,2 @@
+SteveDesktop commits stuck behind its read-only deploy keys land from Archmagi: git bundle the commits, scp the bundle to mandrake@archmagi-wsl, and merge (not rebase) in a private scratch clone there, so the commit shas that an is-ancestor outcome check names stay on origin. Resolve the conflicts on SteveDesktop's own clone first: git on Archmagi's drvfs takes minutes per clone.
+item: RIMMANDRAKE_LAND_FLEET_NAMES_STUCK_ON_READONLY_KEY
