@@ -4,7 +4,7 @@
   "GimmeSomeSlack"
  ],
  "all_switches": [],
- "last_act_at": 1796396319.7993257,
+ "last_act_at": 1796397083.7029016,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000258",
@@ -130,10 +130,10 @@
    "store": true
   }
  },
- "rev": 606,
+ "rev": 607,
  "schema": 1,
- "sent_at": 1796396766.244484,
- "sent_at_utc": "2026-12-04T15:06:06Z",
+ "sent_at": 1796397666.9610598,
+ "sent_at_utc": "2026-12-04T15:21:06Z",
  "settings": {
   "account_plan.accounts": {
    "codex": {
