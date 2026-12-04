@@ -4,8 +4,9 @@
 Item RIMMANDRAKE_BUILD_LANE_BUNDLE_SWEEP_FIVE_STUCK_STATES_SEEN; page design/specs/2026-11-27-lane-bundle-sweep/boundary.md
 (each t_ function is one promise of it, by name). Each *_found test plants one stuck state that was measured live
 (design/specs/2026-11-26-simulation-census/evidence.md, rank 2, and the FlowWorks bundle WB-mod-FlowWorks-20261126-113858)
-and asserts that the sweep reports it; t_shipped_code_sweeps_clean asserts that the shipped code reports nothing. Every
-test prints its worst value, its limit and how many cases it read. Offline: a fake clock, a scratch ledger and stores;
+and asserts that the sweep reports it; t_shipped_code_sweeps_clean asserts that the shipped code reports nothing.
+The sweep tests print their worst value, its limit and how many cases they read. The fixture reading test prints its
+call counts. Offline: a fake clock, a scratch ledger and stores;
 nothing launches, closes or publishes. Written before lane_sweep.py, and seen failing on a sweep that cannot see each
 fault before it passed.
 """

@@ -26,7 +26,8 @@ load over the machine's line that only an act ends); `load_burst` (an outside lo
 minutes); `bundle_left_open` (six members of one home, one closes per run, the sixth is rightly LEFT OPEN every run);
 `home` (a ticket with a home and two children without one); `death` (the first run is killed); `refuse` (every run
 refuses); `wait` (a 3 h dated wait, then a close). Left out, and why (`LEFT_OUT`): ssh hosts (a launch there is an
-ssh call); onboarding of old tickets; `mod_work` rows (the maturation lane's); a block whose ender is a person; the
+ssh call); old tickets due for testless intake; tickets routed to a judge or a game;
+`mod_work` rows (the maturation lane's); a block whose ender is a person; the
 account gate held (`account_plan_sweep.py` sweeps it).
 
 The Conductor stand-in acts on what it is told (a row of `conductor_stops.rows`, or a Conductor need line since the
@@ -116,5 +117,6 @@ the usage cache. Readiness used 2.5 s, mostly on Git history. After
 isolating the host reads, ten ticks still loaded the same lane settings 49 times. The check now requires one settings
 load per regime and zero host calls at the readers it measures.
 
-The full check took 19.79 s elapsed and 19.28 s CPU on Archmagi. The scoped selftest runner measured 21.2 s.
+The full check took 19.79 s elapsed and 19.28 s CPU on Archmagi. The scoped selftest runner measured 21.2 s,
+and the publish door measured 17.5 s on fixed candidate `92ebe35ce2de`.
 All six plants produced their expected findings. The unplanted run read 4,555 cases across ten regimes with zero findings.

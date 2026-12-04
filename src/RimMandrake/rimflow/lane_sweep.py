@@ -97,7 +97,7 @@ REGIMES_SPEC = {
 }
 REGIMES = list(REGIMES_SPEC)
 LEFT_OUT = ("ssh hosts (SteveDesktop): a launch there is an ssh call, the world",
-            "onboarding runs of old tickets with no check, judge and game routes, Shape: other units' rows",
+            "old tickets due for testless intake, and tickets routed to a judge or a game",
             "mod work (mod_work rows): the maturation lane's, another sweep's",
             "a block with no predecessor (owner, judge, live, external): its ender is a person, out of the lane",
             "the account gate held: account_plan_sweep.py sweeps it")
