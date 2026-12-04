@@ -1,7 +1,7 @@
 {
- "sheetId": "narrow_back_views_kept_sheet_2026-12-03",
+ "sheetId": "narrow_back_views_kept_sheet_2026-12-04",
  "posture": "pick-one",
- "snapshot": "infrastructure/state/art/sheets/narrow_back_views_kept_sheet_2026-12-03.snapshot.json",
+ "snapshot": "infrastructure/state/art/sheets/narrow_back_views_kept_sheet_2026-12-04.snapshot.json",
  "snapshotId": "9094c48b2df5bfce",
  "criterion": "Rows: fauna, flora, fish, alphabetical; related rows banded together. Columns: what the game shows now first, then shadowed copies, renders newest first, history oldest first, donor last. The order ranks RECENCY and RUNTIME, never quality or worth.",
  "biome": "SUBJECTS_narrow_back_views_kept",

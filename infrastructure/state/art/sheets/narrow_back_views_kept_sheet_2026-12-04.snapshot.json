@@ -1,6 +1,6 @@
 {
  "biome": "SUBJECTS_narrow_back_views_kept",
- "built": "2026-12-03T15:33:56-0800",
+ "built": "2026-12-04T07:46:01-0800",
  "census": "Transient/biome_ffar/narrow_back_views_kept.subjects.json",
  "census_git_head": null,
  "droppedAllRuled": [],
@@ -8195,6 +8195,6 @@
    "subject_key": "swpotf_ysalamir"
   }
  },
- "sheetId": "narrow_back_views_kept_sheet_2026-12-03",
+ "sheetId": "narrow_back_views_kept_sheet_2026-12-04",
  "snapshotId": "9094c48b2df5bfce"
 }

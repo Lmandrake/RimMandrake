@@ -1,0 +1,20 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RSW_Falumpaset__Falumpaset__nsw_redraw",
+  "question": "does the new rear read as the same individual as its south and east, from the same low camera, whole, sharp, on one feet row, at one size on turning",
+  "verdicts": [
+    {
+      "picture_sha256": "9bc74ceec01155c7d055f6948b4f450d5d2dcdefdf2734e8555117aa0e764abb",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "rear view redrawn with an image model from [south, east], fitted to the south's height and feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "verdict_b.md: Falumpaset (RSW_Falumpaset): PASS. The heavy spotted rump on four legs with darker lower legs matches the south. A thin tail hangs centre, and only the ears and crown of the low head show behind. bbox 237x394 vs south 250x394 on the same 512 canvas, feet row 440 = 440."
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_REDRAW_NARROW_BACK_VIEWS_OF_UNKEPT_CREATURES",
+  "bundle": "WB-cause-RIMMANDRAKE-WIDEN-BACK-VIEWS-DRAWN-NARROWER-THAN-FRONT-20261204-143157"
+}

@@ -1,0 +1,20 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RSW_TaozinGrub__RSW_TaozinGrub__nsw_redraw",
+  "question": "does the new rear read as the same individual as its south and east, from the same low camera, whole, sharp, on one feet row, at one size on turning",
+  "verdicts": [
+    {
+      "picture_sha256": "f71b381d99a20c0b26ceadb061761ebb5e5062d08b151d7b0894c317d1db6458",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "rear view redrawn with an image model from [south, east], fitted to the south's height and feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "verdict_b.md: RSW_TaozinGrub (RSW_TaozinGrub): PASS. It is a closed rear dome with the cream collar, dark legs clustered at the front, and one pale tail from the rump that sweeps right, the mirror of the south's left sweep. Feet row 242 = south 242, the body width matches the south, and the camera is low."
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_REDRAW_NARROW_BACK_VIEWS_OF_UNKEPT_CREATURES",
+  "bundle": "WB-cause-RIMMANDRAKE-WIDEN-BACK-VIEWS-DRAWN-NARROWER-THAN-FRONT-20261204-143157"
+}

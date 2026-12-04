@@ -1,0 +1,20 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RSW_Gutkurr__GutkurrVariant__nsw_redraw",
+  "question": "does the new rear read as the same individual as its south and east, from the same low camera, whole, sharp, on one feet row, at one size on turning",
+  "verdicts": [
+    {
+      "picture_sha256": "cbf2b76ede314646ed17b9641c63770153cfaa918ee21c0347cc77c65dd40cf5",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "rear view redrawn with an image model from [south, east], fitted to the south's height and feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "verdict_c.md: RSW_Gutkurr: PASS. The new north is the same creature from behind at a low camera: the spiked, scute-plated, skirt-flared shell with the cream thorn rows, the yellow-orange thighs, two maroon segmented hind legs with hooked talons, the two forearm hooks showing between them, and one segmented, tapering tail with a hook tip that hangs under the shell rear (as in the east view). It has no face and its palette matches. Its bbox of 200x227 px is the same as the south's 198x229. Canon (body plan, carapace, colour layout, realistic rendering) holds."
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_REDRAW_NARROW_BACK_VIEWS_OF_UNKEPT_CREATURES",
+  "bundle": "WB-cause-RIMMANDRAKE-WIDEN-BACK-VIEWS-DRAWN-NARROWER-THAN-FRONT-20261204-143157"
+}

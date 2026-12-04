@@ -1,0 +1,20 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RM_Knocker__Knocker__nsw_redraw",
+  "question": "does the new rear read as the same individual as its south and east, from the same low camera, whole, sharp, on one feet row, at one size on turning",
+  "verdicts": [
+    {
+      "picture_sha256": "78216c4971cd2556a7134e988886d0683799b8351d70841f1cc7ebe44708779d",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "rear view redrawn with an image model from [south, east], fitted to the south's height and feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "verdict_c.md: RM_Knocker: PASS. The new north is the same blind tripod from behind at the same low camera: a pale-blue domed body with no face, exactly three stilt legs (the rear leg now nearest the viewer, in the centre), and the yellow translucent hammer-head seen through the legs. Its palette and painterly style match the south and east. Its alpha bbox (44,33)-(212,228) on 256 px matches the south's (44,32)-(212,229), so it does not shrink or grow, and it stands on the same feet row."
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_REDRAW_NARROW_BACK_VIEWS_OF_UNKEPT_CREATURES",
+  "bundle": "WB-cause-RIMMANDRAKE-WIDEN-BACK-VIEWS-DRAWN-NARROWER-THAN-FRONT-20261204-143157"
+}

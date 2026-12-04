@@ -1,0 +1,20 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RSW_Jamel__JamelVariant__nsw_redraw",
+  "question": "does the new rear read as the same individual as its south and east, from the same low camera, whole, sharp, on one feet row, at one size on turning",
+  "verdicts": [
+    {
+      "picture_sha256": "a4cee1e609dea905672fdc52c02cfd13999a17d14daf3fcc862b5d88390ef383",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "rear view redrawn with an image model from [south, east], fitted to the south's height and feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "verdict_b.md: JamelVariant (RSW_Jamel): PASS. It shows the rear of the same ochre jamel with dark stripes and green-mottled hump: four spindly legs with red-brown split feet, no face, and the finned tail sweeping right, the mirror of the south. bbox 121x219 vs south 132x221, feet row 221 vs 222."
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_REDRAW_NARROW_BACK_VIEWS_OF_UNKEPT_CREATURES",
+  "bundle": "WB-cause-RIMMANDRAKE-WIDEN-BACK-VIEWS-DRAWN-NARROWER-THAN-FRONT-20261204-143157"
+}

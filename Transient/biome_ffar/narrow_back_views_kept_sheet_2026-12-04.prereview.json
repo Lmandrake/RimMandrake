@@ -1,8 +1,8 @@
 {
- "sheet": "narrow_back_views_kept_sheet_2026-12-03.html",
+ "sheet": "narrow_back_views_kept_sheet_2026-12-04.html",
  "looked_by": "judge:claude-opus-5-5",
  "when": "2026-12-03T15:34:53-0800",
- "caught": "Dropped 2 rows (Ulvassk: the live picture is the vulture he refused; Sytheclaw: the flagged picture is its corpse graphic, which the sheet cannot show). Blixus prefill is now keep (his 'No new art!'). Row texts fixed: 83 reasons were cut mid-sentence; widen rows now say their east/south are moved, not enlarged; 4 rows say the answer covers an undrawn *Variant north.",
+ "caught": "Dropped 2 rows (Ulvassk: the live picture is the vulture he refused; Sytheclaw: the flagged picture is its corpse graphic, which the sheet cannot show). Blixus prefill is now keep (his 'No new art!'). Row texts fixed: 83 reasons were cut mid-sentence; widen rows now say their east/south are moved, not enlarged. 2026-12-04: the 4 *Variant norths that rows once said his answer covered were redrawn and installed, and that clause is gone.",
  "criteria": [
   "renders, and is recognisable as the named thing",
   "every candidate in a question depicts the same object",
@@ -128,7 +128,7 @@
   "RM_Doss": {
    "fp": "6702c177619f4b53",
    "verdict": "OK",
-   "note": "Renders; pink shrimp. The live A north is a narrow top-down body against a wide front. Redraw, so nothing is offered. | row text now says the answer also covers its *Variant north (narrow too, not drawn here)"
+   "note": "Renders; pink shrimp. The live A north is a narrow top-down body against a wide front. Redraw, so nothing is offered. | 2026-12-04: the *Variant north clause was removed from the row text: that Variant north was redrawn and installed (item RIMMANDRAKE_REDRAW_NARROW_BACK_VIEWS_OF_UNKEPT_CREATURES)"
   },
   "RM_Durrok": {
    "fp": "f078433ea7e740ef",
@@ -213,7 +213,7 @@
   "RSW_Gutkurr": {
    "fp": "8ab8b6565c37ecdb",
    "verdict": "OK",
-   "note": "Renders; orange shelled insectoid biped; N narrower; redraw prefill. | row text now says the answer also covers its *Variant north (narrow too, not drawn here)"
+   "note": "Renders; orange shelled insectoid biped; N narrower; redraw prefill. | 2026-12-04: the *Variant north clause was removed from the row text: that Variant north was redrawn and installed (item RIMMANDRAKE_REDRAW_NARROW_BACK_VIEWS_OF_UNKEPT_CREATURES)"
   },
   "RSW_HarvesterBeetle": {
    "fp": "e03ac78ad1a61b21",
@@ -228,7 +228,7 @@
   "RSW_Hrumph": {
    "fp": "e0ee0fe595ca82ab",
    "verdict": "OK",
-   "note": "Renders; four-horned lavender-spotted herbivore; N much narrower (0.48); redraw prefill fits. | row text now says the answer also covers its *Variant north (narrow too, not drawn here)"
+   "note": "Renders; four-horned lavender-spotted herbivore; N much narrower (0.48); redraw prefill fits. | 2026-12-04: the *Variant north clause was removed from the row text: that Variant north was redrawn and installed (item RIMMANDRAKE_REDRAW_NARROW_BACK_VIEWS_OF_UNKEPT_CREATURES)"
   },
   "RM_Ikee": {
    "fp": "15dbd97455c40ced",
@@ -263,7 +263,7 @@
   "RSW_Jamel": {
    "fp": "b1260378c2bcda6a",
    "verdict": "OK",
-   "note": "Renders; yellow jamel with a red bill. The live A north is narrower. Redraw, so nothing is offered. | row text now says the answer also covers its *Variant north (narrow too, not drawn here)"
+   "note": "Renders; yellow jamel with a red bill. The live A north is narrower. Redraw, so nothing is offered. | 2026-12-04: the *Variant north clause was removed from the row text: that Variant north was redrawn and installed (item RIMMANDRAKE_REDRAW_NARROW_BACK_VIEWS_OF_UNKEPT_CREATURES)"
   },
   "RM_JuggernautBeetle": {
    "fp": "f85375c3661fa71c",

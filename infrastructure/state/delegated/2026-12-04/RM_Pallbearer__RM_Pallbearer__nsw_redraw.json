@@ -1,0 +1,20 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RM_Pallbearer__RM_Pallbearer__nsw_redraw",
+  "question": "does the new rear read as the same individual as its south and east, from the same low camera, whole, sharp, on one feet row, at one size on turning",
+  "verdicts": [
+    {
+      "picture_sha256": "bbd610936d35685364fc66e9d58da862dc104b2bd500012e5d3cdc489bb27226",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "rear view redrawn with an image model from [south, east], fitted to the south's height and feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "verdict_a.md: RM_Pallbearer: PASS. The new north is the armoured scavenger seen from behind, at a low camera: tiled rust-brown plates, four clawed feet, and a short armoured tail, with no bony face plate. The feet row is y=186 against 187 and the bbox is 110x136 against the south's 127x150. The south's extra width is a protrusion on its right flank. Mean luminance is 65 against the south's 56 and the east's 61, the same palette."
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_REDRAW_NARROW_BACK_VIEWS_OF_UNKEPT_CREATURES",
+  "bundle": "WB-cause-RIMMANDRAKE-WIDEN-BACK-VIEWS-DRAWN-NARROWER-THAN-FRONT-20261204-143157"
+}

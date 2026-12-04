@@ -1,0 +1,20 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RSW_TaozinGrub__Dessicated_RSW_TaozinGrub__nsw_redraw",
+  "question": "does the new rear read as the same individual as its south and east, from the same low camera, whole, sharp, on one feet row, at one size on turning",
+  "verdicts": [
+    {
+      "picture_sha256": "dedc1f43a6b6604f2cad0ceb79c3059d051800e81aea239bf6c755c11d00309f",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "rear view redrawn with an image model from [south, east], fitted to the south's height and feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "verdict_c.md: RSW_TaozinGrub: PASS. The new north of the set Dessicated_RSW_TaozinGrub is the rear of the same grub at the south's low camera: a ringed, wrinkled hump with no head and no eye, the cream banded collar, and the short dark leg clusters showing on both sides under the front. The long tapering whip-tail curls toward the viewer's right, the mirror of the south's sweep. Canon Must-show lines visible from the rear hold (legs under the front only, a cream collar, a long legless tail, the dessicated tan palette as in its own south). The height of 184 px and the bottom row 237 match the south exactly, and the hump is the same width as the south's (the bbox is narrower only because the tail sweep differs)."
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_REDRAW_NARROW_BACK_VIEWS_OF_UNKEPT_CREATURES",
+  "bundle": "WB-cause-RIMMANDRAKE-WIDEN-BACK-VIEWS-DRAWN-NARROWER-THAN-FRONT-20261204-143157"
+}

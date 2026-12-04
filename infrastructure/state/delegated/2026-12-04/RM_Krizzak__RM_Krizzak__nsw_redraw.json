@@ -1,0 +1,20 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RM_Krizzak__RM_Krizzak__nsw_redraw",
+  "question": "does the new rear read as the same individual as its south and east, from the same low camera, whole, sharp, on one feet row, at one size on turning",
+  "verdicts": [
+    {
+      "picture_sha256": "07212633ad131f88045e235273a5f79ee93ac0005899b4dad229a5b54ea6aa82",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "rear view redrawn with an image model from [south, east], fitted to the south's height and feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "verdict_a.md: RM_Krizzak: PASS. The new north is the moth's back, seen from the south's low camera: the same feathered antennae, the same wine-red veined wings spread as in the south, a furred thorax, six clawed legs, and no eyes. The bbox is 191x234 against the south's 196x236, and the feet row is y=238 against 239. Mean luminance is 54 against the south's 52."
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_REDRAW_NARROW_BACK_VIEWS_OF_UNKEPT_CREATURES",
+  "bundle": "WB-cause-RIMMANDRAKE-WIDEN-BACK-VIEWS-DRAWN-NARROWER-THAN-FRONT-20261204-143157"
+}

@@ -1,7 +1,7 @@
 # Kept narrow-view sheet, 2026-12-03 (item RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT)
 
 - `sheet_defs.txt`, `sheet_question.json`, `sheet_refs.json`: the inputs of the gated sheet
-  `narrow_back_views_kept_sheet_2026-12-03` (in `Transient/biome_ffar/`). Rebuild on any clone with `art_sheet.py
+  `narrow_back_views_kept_sheet_2026-12-04` (in `Transient/biome_ffar/`; rebuilt 2026-12-04 when the four *Variant norths its rows named were redrawn, item RIMMANDRAKE_REDRAW_NARROW_BACK_VIEWS_OF_UNKEPT_CREATURES). Rebuild on any clone with `art_sheet.py
   --subjects $(cat sheet_defs.txt) --reopen $(cat sheet_defs.txt) --references sheet_refs.json --question
   sheet_question.json --hide-sets _Meat_ --name narrow_back_views_kept --label "Kept creatures whose back or front view
   is drawn narrower" --lead "<p>…</p>"` (the exact command, lead included, is `build_sheet.sh`; the sheet's img/ files are not in git, so another machine rebuilds before it serves). On a machine without Archmagi's paths set RM_GAME_USERDATA, RM_VANILLA_TEX and

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-03T15:27:53-0800",
+ "generated": "2026-12-04T07:13:57-0800",
  "git_head": null,
  "biome_order": [
   "SUBJECTS_narrow_back_views_kept"
@@ -4704,7 +4704,7 @@
      "RSW_Hrumph": {
       "prefill": "redraw",
       "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
-      "context": "Hrumph: N:S width 0.48; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail; your answer also covers its HrumphVariant north, which is narrow the same way (not drawn on this sheet)"
+      "context": "Hrumph: N:S width 0.48; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
      },
      "RM_Fessk": {
       "prefill": "redraw",
@@ -4729,7 +4729,7 @@
      "RM_Doss": {
       "prefill": "redraw",
       "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
-      "context": "RM_Doss: N:S width 0.52; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail; your answer also covers its RM_DossVariant north, which is narrow the same way (not drawn on this sheet)"
+      "context": "RM_Doss: N:S width 0.52; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
      },
      "RSW_Lothcat": {
       "prefill": "redraw",
@@ -4869,7 +4869,7 @@
      "RSW_Gutkurr": {
       "prefill": "redraw",
       "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
-      "context": "Gutkurr: N:S width 0.67; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail; your answer also covers its GutkurrVariant north, which is narrow the same way (not drawn on this sheet)"
+      "context": "Gutkurr: N:S width 0.67; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
      },
      "RSW_SandLeaper": {
       "prefill": "redraw",
@@ -4989,7 +4989,7 @@
      "RSW_Jamel": {
       "prefill": "redraw",
       "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
-      "context": "Jamel: N:S width 0.74; needs a redraw of the north: the narrow view is a different drawing, not a scale error; your answer also covers its JamelVariant north, which is narrow the same way (not drawn on this sheet)"
+      "context": "Jamel: N:S width 0.74; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
      },
      "RM_Vaulm": {
       "prefill": "redraw",
