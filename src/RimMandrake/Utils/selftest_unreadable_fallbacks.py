@@ -42,6 +42,8 @@ def t_unreadable_slice_refuses_a_second_worker():
         with mock.patch.multiple(runner, _HARNESS={"slice_cg": tmp, "max": 8 * runner.GiB},
                                  _RUNNING={1: runner.GiB}), mock.patch.object(runner, "_cgroup_of", return_value=""):
             assert not runner.admit(runner.GiB), "admitted another worker without a slice memory reading"
+            with mock.patch.object(runner, "_RUNNING", {}):
+                assert runner.admit(runner.GiB), "refused the first worker without a slice memory reading"
             path.rmdir()
             path.write_text(str(runner.GiB), encoding="utf-8")
             assert runner.admit(runner.GiB), "known headroom should still admit another worker"
