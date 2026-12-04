@@ -322,9 +322,12 @@ def judge(budgets, known):
         e = known.get(b.key)
         fit = [v for v in left.get(b.key, ()) if v <= b.value]
         if not e or not fit:
-            reds.append("%s is a %s and names no danger: use time_budget.CALL_S, or add `# budget: danger=...; "
+            bad = re.search(r"\bclass=([a-z_]+)", b.tag or "")
+            reds.append("%s is a %s and names no danger: %suse time_budget.CALL_S, or add `# budget: danger=...; "
                         "evidence=...; longest=<N>s (<record>, or one measured run)`%s"
                         % (where, "lowered budget" if e and left.get(b.key) else "new budget",
+                           "class=%s is not a class of time_budget.CLASSES (%s); " % (
+                               bad.group(1), ", ".join(sorted(time_budget.CLASSES))) if bad else "",
                            "; a number that the test feeds to the code under test: `# budget: fixture`" if is_test(b.rel) else ""))
             continue
         left[b.key].remove(fit[-1])

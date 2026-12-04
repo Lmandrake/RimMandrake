@@ -47,7 +47,9 @@ def t_no_danger_is_refused():
     check(len(L.judge(L.budgets_in_sh("a.sh", "timeout 70 x.exe\n"), {})) == 1, "no-danger-is-refused: a shell timeout")
     check(len(py(CALL % ("30", "  # budget: danger=none; longest=1s"))) == 1, "no-danger-is-refused: `danger=none` is no danger")
     check(len(py(CALL % ("30", "  # budget: danger=a hang"))) == 1, "no-danger-is-refused: a tag with no longest run")
-    check(len(py(CALL % ("30", "  # budget: class=nosuch"))) == 1, "no-danger-is-refused: an unknown class")
+    r = py(CALL % ("30", "  # budget: class=nosuch"))
+    check(len(r) == 1 and "class=nosuch is not a class" in r[0],
+          "no-danger-is-refused: an unknown class, named in the red line (codex_lane.py's class=hang stood red, 2026-12-03) (%s)" % r)
 
 
 def t_tight_is_refused():
