@@ -63,3 +63,9 @@ LIVE_RESTORE_* tickets in 30 minutes. One timer stopped under 45 fixes reopened 
   `steve_both_busy.json` (max_age 6 h, last written 02:44 AM PST) read kept in every sweep for about 14 h, so no ticket
   reopened (RIMMANDRAKE_GRILL_OPERATIONS_SEVEN_DAYS_MISSES_AND_FALSE_ALARMS). This promise also covers `just_restarted`,
   which is outside the filing part named at the top of this page.
+- **a-timer-awaiting-its-first-firing-after-boot-waits.** A boot wipes the last firing of a timer that is not
+  Persistent. For a promise with no reading whose timer has no last firing, `just_restarted` excuses the promise only
+  while the timer started within one max_age of now. A timer that started longer ago and never fired is broken, and a
+  start that cannot be read or is dated in the future excuses nothing. Why: on 2026-12-04 Archmagi booted at 04:30 AM
+  PST, and the 04:48 sweep read `rm-clone-return.timer` (OnBootSec=25min) as "has no last firing" and reopened
+  RIMMANDRAKE_SWEEP_DEAD_RUN_CLONES_FINISH_NEVER_RAN, 8 min before the timer's first firing.

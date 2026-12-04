@@ -473,6 +473,11 @@ def just_restarted(line, runner=subprocess.run):
         if p["kind"] != "unit" or not p["unit"].endswith(".timer") or p["max_age_s"] is None:
             return False
         began = float(live_line._systemctl_show(p["unit"], "ActiveEnterTimestamp", runner))
+        if not p["reading"] and live_line._timer_last(p["unit"], runner) is None:
+            # a boot wipes a timer's last firing (not Persistent): its first firing since that start waits one max_age
+            # (a-timer-awaiting-its-first-firing-after-boot-waits, 2026-12-04 rm-clone-return.timer, OnBootSec=25min)
+            now = time.time()
+            return finite(began) and began <= now + 300 and now - began <= p["max_age_s"]
         return (finite(began) and live_line.not_yet(live_line.check(line, not_before=began, runner=runner))
                 and live_line.check(line, now=began, runner=runner) is None)
     except Exception:  # noqa: BLE001   could not ask: an outage stays an outage

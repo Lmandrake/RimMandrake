@@ -382,6 +382,42 @@ def t_a_stale_reading_is_no_restart_wait():
           "a-stale-reading-is-no-restart-wait: the sweep's checker excuses that wait (must stay green)")
 
 
+def t_a_timer_awaiting_its_first_firing_after_boot_waits():
+    """2026-12-04: Archmagi booted 04:30:50 AM PST; rm-clone-return.timer (OnBootSec=25min, not Persistent) had no
+    LastTriggerUSec until 04:56, and the 04:48 sweep read 'rm-clone-return.timer has no last firing' and reopened
+    RIMMANDRAKE_SWEEP_DEAD_RUN_CLONES_FINISH_NEVER_RAN. A boot wipes a timer's last firing: a timer that started
+    within one max_age and has not fired yet waits; one started longer ago that never fired is broken."""
+    import subprocess as SP
+    import time as T
+    now = T.time()
+
+    def timer(started, last=""):
+        def run(argv, **kw):
+            if "show" in argv:
+                prop = argv[argv.index("-P") + 1]
+                return SP.CompletedProcess(argv, 0, {"ActiveEnterTimestamp": "@%d\n" % started,
+                                                     "LastTriggerUSec": last}.get(prop, ""), "")
+            return SP.CompletedProcess(argv, 0, {"is-enabled": "enabled", "is-active": "active"}.get(argv[2], ""), "")
+        return run
+
+    line = "unit=rm-clone-return.timer max_age=3h"
+    booted = timer(now - 18 * 60)                       # the instance: started at boot 18 min before the sweep
+    check(DM.just_restarted(line, booted) is True,
+          "a-timer-awaiting-its-first-firing-after-boot-waits: no firing 18 min after boot waits one max_age")
+    check(DM.real_check(line, booted) == DM.EXCUSED,
+          "a-timer-awaiting-its-first-firing-after-boot-waits: the sweep's checker excuses that wait")
+    never = timer(now - 4 * 3600)                       # started 4 h ago, max_age 3 h, never fired: dead
+    check(DM.just_restarted(line, never) is False and DM.real_check(line, never) not in (None, DM.EXCUSED),
+          "a-timer-awaiting-its-first-firing-after-boot-waits: a timer up longer than max_age that never fired is broken")
+    future = timer(now + 3600)
+    check(DM.real_check(line, future) not in (None, DM.EXCUSED),
+          "a-timer-awaiting-its-first-firing-after-boot-waits: a start dated in the future buys nothing")
+    blind = lambda argv, **kw: SP.CompletedProcess(argv, 0, "" if "show" in argv else
+                                                   {"is-enabled": "enabled", "is-active": "active"}.get(argv[2], ""), "")
+    check(DM.real_check(line, blind) not in (None, DM.EXCUSED),
+          "a-timer-awaiting-its-first-firing-after-boot-waits: an unreadable start excuses nothing")
+
+
 def t_cause_ids_are_item_names():
     import importlib
     sys.path.insert(0, str(HERE.parent / "rimflow"))
@@ -666,6 +702,7 @@ def main():
               t_a_lone_fault_keeps_its_own_ticket, t_members_file_no_ticket_of_their_own,
               t_the_cause_ticket_is_put_back_when_the_cause_clears, t_a_retired_cause_ticket_gets_a_successor,
               t_cause_ids_are_item_names, t_no_filing_lands_on_a_retired_item, t_a_stale_reading_is_no_restart_wait,
+              t_a_timer_awaiting_its_first_firing_after_boot_waits,
               t_remote_stevedesktop_deployment_is_read_from_runner,
               t_reopen_needs_two_failures_on_the_same_deployed_fix, t_pending_members_do_not_clear_a_shared_outage):
         try:
