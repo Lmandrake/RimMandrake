@@ -145,7 +145,9 @@ def build_compiles_against_the_game_it_deploys_to(B, tmp):
             else:
                 os.environ.pop("RM_STEAMAPPS", None)
             for game, root in (("b", root_b), ("a", root_a)):
-                with patch.multiple(B, GAME=game, GAME_ROOT=root, src_hash_prop=lambda: "-p:JawaSrcHash=selftest"):
+                # TARGET: what version_refusal sets before a build; these fake installs are 1.6's layout
+                with patch.multiple(B, GAME=game, GAME_ROOT=root, TARGET="1.6",
+                                    src_hash_prop=lambda: "-p:JawaSrcHash=selftest"):
                     with patch.object(W, "stage_build", return_value=(0, {"stage": tmp})) as stage:
                         B.build_staged(False, False)
                     staged_args = stage.call_args.args[2]

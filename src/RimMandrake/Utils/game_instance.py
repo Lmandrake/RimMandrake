@@ -141,6 +141,12 @@ INSTALL_SUB = "game"                # <root>/<letter>/game: a named game's own i
 # What a named game's install copies from game a's (MEASURED 2026-11-20 on Archmagi: about 2.5 GB with Mods). Anything
 # else in game a's folder (ModsRetired, _ModsAside, Source, Transient, crash dumps) is not the game's to load.
 INSTALL_DIRS = ("Data", "MonoBleedingEdge", "RimWorldWin64_Data", "BridgeTools", "Mods")
+# RimWorld 1.7 (Waylith, RimWorld.exe): the engine is the top-level files (about 290: the exe, its DLLs, Assets.zip,
+# RimWorld.runtimeconfig.json) and a vulkan folder; every top-level file is copied. A refresh from a 1.7 install over a
+# 1.6 copy deletes the 1.6 engine, or exe_in() would still start RimWorldWin64.exe on 1.7 Data
+# (RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX, 2026-12-04).
+INSTALL_DIRS_17 = ("Data", "vulkan", "BridgeTools", "Mods")
+ENGINE_16 = ("RimWorldWin64.exe", "UnityPlayer.dll", "UnityCrashHandler64.exe", "RimWorldWin64_Data", "MonoBleedingEdge")
 INSTALL_FILES = (GAME_EXE, "UnityPlayer.dll", "UnityCrashHandler64.exe", "Version.txt", "steam_appid.txt", "EULA.txt",
                  "Licenses.txt", "SteamInputDefaultConfiguration.vdf")
 COPY_TIMEOUT_S = 1800   # danger: a copy that never ends holds the run (robocopy's retry defaults held BENCH 3.6 h on
@@ -261,11 +267,32 @@ def _copy_tree(src, dst, files=None):
     return r.returncode
 
 
-def install(name=None, refresh=False, copier=None, source=None):
+def _has_game(d):
+    return any(os.path.exists(os.path.join(d, x)) for x in GAME_EXES)
+
+
+def _remove_engine_16(dst):
+    """Delete the 1.6 engine left in dst -> [what was deleted]."""
+    gone = []
+    for x in ENGINE_16:
+        p = os.path.join(dst, x)
+        if os.path.isdir(p):
+            shutil.rmtree(p)
+        elif os.path.exists(p):
+            os.remove(p)
+        else:
+            continue
+        gone.append(x)
+    return gone
+
+
+def install(name=None, refresh=False, copier=None, source=None, remover=None):
     """Copy game a's install into game `name`'s own folder (game_dir) -> (folder, [what was copied]). Reads game a's
     folder only; refuses a target inside it (or the reverse), so no route writes under game a. Without refresh an
     install that already has its exe is left as it is, so a deploy into it is not undone; refresh copies again over
-    it (Mods included: /E adds and updates, never deletes)."""
+    it (Mods included: /E adds and updates, never deletes). A 1.7 source (RimWorld.exe) gives every top-level file and
+    INSTALL_DIRS_17, and a refresh from it deletes the 1.6 engine (ENGINE_16) left in the copy: each deletion is named in
+    the list as "-<name>"."""
     name = check_name(name or current())
     if name == DEFAULT:
         raise InstanceError("%s is Steam's own install; only a named game gets a copy" % _n(DEFAULT))
@@ -274,6 +301,7 @@ def install(name=None, refresh=False, copier=None, source=None):
         raise Refused("%s's install %s and %s's %s overlap: a write for one would land in the other" % (
             _n(name), dst, _n(DEFAULT), src))
     copier = copier or _copy_tree
+    remover = remover or _remove_engine_16
     # never a copy from an install of another RimWorld version (2026-12-03: Steam moved game a to 1.7 while every mod,
     # the bridge and the dump are 1.6; design/specs/2026-12-03-game-version-guard/boundary.md)
     import game_version
@@ -283,14 +311,15 @@ def install(name=None, refresh=False, copier=None, source=None):
         want, why = None, str(e)
     off = game_version.refusal(_n(DEFAULT), src, act="copy from", want=want, expecter=_n(name)) if want else (
         "%s: will not copy from it: the version %s expects could not be read (%s)" % (_n(DEFAULT), _n(name), why))
-    kept = os.path.exists(os.path.join(dst, GAME_EXE)) and not refresh
+    kept = _has_game(dst) and not refresh
     if off and not kept:
         raise Refused(off)
     # a kept copy is checked before game a: Steam can replace game a's install (2026-12-03 13:38 PST, RimWorld 1.7.5028
     # left no RimWorldWin64.exe there) while the named game's own copy is whole and is what it runs
-    if not os.path.exists(os.path.join(src, GAME_EXE)) and not (os.path.exists(os.path.join(dst, GAME_EXE)) and not refresh):
-        raise InstanceError("%s's install %s holds no %s" % (_n(DEFAULT), src, GAME_EXE))
-    if os.path.exists(os.path.join(dst, GAME_EXE)) and not refresh:
+    if not _has_game(src) and not kept:
+        raise InstanceError("%s's install %s holds no %s" % (_n(DEFAULT), src, " or ".join(GAME_EXES)))
+    waylith = not os.path.exists(os.path.join(src, GAME_EXE)) and os.path.exists(os.path.join(src, GAME_EXES[1]))
+    if kept:
         # kept as it is (a deploy into it stays), but a top-level file game a has gained since is copied: a
         # steam_appid.txt written after the copy must reach b too, or b starts with no Steam and no Workshop
         gained = [] if off else [f for f in INSTALL_FILES if os.path.exists(os.path.join(src, f))
@@ -300,15 +329,22 @@ def install(name=None, refresh=False, copier=None, source=None):
         return dst, gained
     os.makedirs(dst, exist_ok=True)
     done = []
-    files = [f for f in INSTALL_FILES if os.path.exists(os.path.join(src, f))]
+    if waylith:
+        files = sorted(f for f in os.listdir(src) if os.path.isfile(os.path.join(src, f)))
+        dirs = INSTALL_DIRS_17
+    else:
+        files = [f for f in INSTALL_FILES if os.path.exists(os.path.join(src, f))]
+        dirs = INSTALL_DIRS
     copier(src, dst, files)
     done += files
-    for d in INSTALL_DIRS:
+    for d in dirs:
         if os.path.isdir(os.path.join(src, d)):
             copier(os.path.join(src, d), os.path.join(dst, d), None)
             done.append(d + "/")
-    if not os.path.exists(os.path.join(dst, GAME_EXE)):
-        raise InstanceError("the copy into %s left no %s" % (dst, GAME_EXE))
+    if waylith:
+        done += ["-" + x for x in remover(dst)]
+    if not os.path.exists(os.path.join(dst, exe_in(src))):
+        raise InstanceError("the copy into %s left no %s" % (dst, exe_in(src)))
     return dst, done
 
 
@@ -390,8 +426,8 @@ def owner(cmdline):
     install (<root>/<letter>/game/RimWorldWin64.exe) with no -savedatafolder is that game too."""
     m = _SAVE_RE.search(cmdline or "")
     if not m:
-        e = re.search(r"[\\/]instances[\\/]([a-z])[\\/]%s[\\/]%s" % (INSTALL_SUB, re.escape(GAME_EXE.lower())),
-                      (cmdline or "").lower())
+        e = re.search(r"[\\/]instances[\\/]([a-z])[\\/]%s[\\/](?:%s)" % (
+            INSTALL_SUB, "|".join(re.escape(x.lower()) for x in GAME_EXES)), (cmdline or "").lower())
         return e.group(1) if e else DEFAULT
     parts = next(g for g in m.groups() if g is not None).replace("\\", "/").rstrip("/").lower().split("/")
     if len(parts) >= 2 and parts[-2] == "instances" and re.fullmatch("[a-z]", parts[-1]):
@@ -719,7 +755,7 @@ def _seeded_prefs(path):
 def _unseeded(name, d):
     """-> what prepare would still have to write into game NAME's folder D besides its companion profile, [] when it is
     seeded already. A running game rewrites Prefs.xml from memory on exit, so a seed written under it is lost."""
-    gaps = [] if os.path.exists(os.path.join(game_dir(name), GAME_EXE)) else ["its install"]
+    gaps = [] if _has_game(game_dir(name)) else ["its install"]
     gaps += [] if read_token(name) else ["its bridge token"]
     gaps += [] if os.path.exists(os.path.join(d, "Config", "ModsConfig.xml")) else ["Config/ModsConfig.xml"]
     return gaps + ([] if _seeded_prefs(os.path.join(d, "Config", "Prefs.xml")) is None else ["Config/Prefs.xml"])
@@ -1061,7 +1097,7 @@ def _launch_named(name, d, wait, wait_s, sleep, clock, front=None):
             "-screen-width", str(WINDOW[0]), "-screen-height", str(WINDOW[1])]
     args += inherited_flags()
     import launch_behind
-    script = launch_behind.start_script("%s\\%s" % (gdir, GAME_EXE), gdir, args,
+    script = launch_behind.start_script("%s\\%s" % (gdir, exe_in(game_dir(name))), gdir, args,
                                         env_set=(("GABP_SERVER_PORT", port(name)), ("GABP_TOKEN", ensure_token(name))),
                                         front=front)
     r, behind = launch_behind.guarded(lambda: _ps(script), log, front)

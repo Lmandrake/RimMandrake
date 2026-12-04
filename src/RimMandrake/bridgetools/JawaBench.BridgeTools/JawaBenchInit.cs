@@ -53,6 +53,7 @@ using System.Reflection;
 using RimBridgeServer.Sdk;
 using Verse;
 
+#if !JAWA_RW17   // .NET 10 (RimWorld 1.7) ships ModuleInitializerAttribute; a second one is CS0436
 namespace System.Runtime.CompilerServices
 {
     /// <summary>
@@ -65,6 +66,7 @@ namespace System.Runtime.CompilerServices
     {
     }
 }
+#endif
 
 namespace JawaBench.BridgeTools
 {

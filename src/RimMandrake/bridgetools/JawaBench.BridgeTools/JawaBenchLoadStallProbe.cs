@@ -161,10 +161,15 @@ namespace JawaBench.BridgeTools
                 string stack = null, stackErr = null;
                 try
                 {
+#if JAWA_RW17
+                    // .NET 10 has no StackTrace(Thread, bool): another thread's stack cannot be read
+                    stackErr = "UNMEASURED: .NET 10 cannot read another thread's stack";
+#else
 #pragma warning disable CS0618 // deliberate: best-effort diagnostic on a possibly-stuck thread
                     var st = new System.Diagnostics.StackTrace(t, false);
 #pragma warning restore CS0618
                     stack = st.ToString();
+#endif
                 }
                 catch (Exception ex) { stackErr = ex.GetType().Name + ": " + ex.Message; }
                 return (object)new

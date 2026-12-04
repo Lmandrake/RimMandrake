@@ -6,9 +6,14 @@ On 2026-12-03 at 1:38 PM PST Steam replaced ArchBig's RimWorld 1.6 with 1.7.5028
 1.7; AutoUpdateBehavior 0). Every mod, the bridge, the def dump and the canonical save are 1.6, and nothing read a
 version before it launched or copied a game.
 
-The one setting is the element RimWorldExpectedVersion in src/Directory.Build.props (a major.minor): MSBuild chooses the
-assemblies the mods build against by it, and this module reads the same element. Every tool that stages a build already
-carries that file. To move the project to another version, change that element (the owner's decision).
+The one setting of the games is the element RimWorldExpectedVersion in src/Directory.Build.props (a major.minor): the
+RimWorld every game runs, and the version the bridge companion targets. Every tool that stages a build already carries
+that file. To move the games to another version, change that element (the owner's decision). Since 2026-12-04 it reads
+1.7 (RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX).
+
+The element RimWorldReferenceVersion in the same file is the RimWorld whose assemblies and Data our net472 mods are built
+and checked against (reference()): MSBuild chooses RimWorldManaged by it, and game_paths.GAME_DATA reads its Data. Our
+1.6 DLLs load on 1.7 unchanged (design/specs/2026-12-03-rimworld-1-7-move/strategy.md §1, §6: one build for both).
 
     python3 src/RimMandrake/Utils/game_version.py expected          the major.minor our work expects
     python3 src/RimMandrake/Utils/game_version.py check [--json]    one line per game of this machine
@@ -31,10 +36,12 @@ if HERE not in sys.path:
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 VERSION_FILE = os.path.join(REPO, "src", "Directory.Build.props")
 SETTING = "RimWorldExpectedVersion in src/Directory.Build.props"
+REFERENCE_SETTING = "RimWorldReferenceVersion in src/Directory.Build.props"
 FILE_ENV = "RM_RIMWORLD_VERSION_FILE"       # a test's own props file (or one line, major.minor); never a second setting
 GAMES_FILE = os.path.join(HERE, "game_versions.json")   # per-game exceptions to the project's version
 GAMES_ENV = "RM_GAME_VERSIONS_FILE"                     # a test's own exceptions file
 _ELEM = re.compile(r"<RimWorldExpectedVersion\b[^>]*>([^<]*)</RimWorldExpectedVersion>")
+_REF_ELEM = re.compile(r"<RimWorldReferenceVersion\b[^>]*>([^<]*)</RimWorldReferenceVersion>")
 APPMANIFEST = "appmanifest_294100.acf"
 BACKUP_GLOB = "rimworld-%s*"                # the copies under <agent storage root>/backups (2026-12-03)
 EX_OK, EX_BLIND, EX_OFF = 0, 2, 3
@@ -50,23 +57,33 @@ def setting_path():
     return os.environ.get(FILE_ENV, "").strip() or VERSION_FILE
 
 
-def expected(path=None):
-    """The major.minor of the setting (the RimWorldExpectedVersion element of a props file, else the file's first line).
-    Raises CouldNotLook for an absent file, a missing element or a malformed value: never a default."""
+def _setting(path, elem, name, what):
     p = path or setting_path()
     try:
         with open(p, encoding="utf-8-sig") as f:
             text = f.read()
     except OSError as e:
-        raise CouldNotLook("the expected RimWorld version %s cannot be read: %s" % (p, e))
-    el = _ELEM.findall(text)
+        raise CouldNotLook("the %s RimWorld version %s cannot be read: %s" % (what, p, e))
+    el = elem.findall(text)
     if "<Project" in text and len(el) != 1:
-        raise CouldNotLook("%s holds %d RimWorldExpectedVersion elements, not one" % (p, len(el)))
+        raise CouldNotLook("%s holds %d %s elements, not one" % (p, len(el), name))
     val = el[0] if el else (text.strip().splitlines()[0] if text.strip() else "")
     m = _MM.match(val)
     if not m:
-        raise CouldNotLook("the expected RimWorld version %s holds %r, not one major.minor such as 1.6" % (p, val[:40]))
+        raise CouldNotLook("the %s RimWorld version %s holds %r, not one major.minor such as 1.7" % (what, p, val[:40]))
     return "%s.%s" % (m.group(1), m.group(2))
+
+
+def expected(path=None):
+    """The major.minor every game runs (the RimWorldExpectedVersion element of a props file, else the file's first
+    line). Raises CouldNotLook for an absent file, a missing element or a malformed value: never a default."""
+    return _setting(path, _ELEM, "RimWorldExpectedVersion", "expected")
+
+
+def reference(path=None):
+    """The major.minor our mods are built and their defs checked against (the RimWorldReferenceVersion element of a
+    props file, else the file's first line). Raises CouldNotLook as expected() does."""
+    return _setting(path, _REF_ELEM, "RimWorldReferenceVersion", "reference")
 
 
 def exceptions(path=None):

@@ -62,8 +62,19 @@ namespace JawaBench.BridgeTools
             public readonly List<TexRow> rows = new List<TexRow>();
         }
 
+        // RimWorld 1.7 (Waylith) has no GraphicsFormatUtility, RenderTexture.depthStencilFormat or CubemapArray: no GPU
+        // size is computed there, and every gpuBytes reads null (GpuBlind), never 0.
+#if JAWA_RW17
+        internal const bool GpuBlind = true;
+#else
+        internal const bool GpuBlind = false;
+#endif
+
         internal static long TexMipChainBytes(int w, int h, int d, int mips, GraphicsFormat f, bool is3D)
         {
+#if JAWA_RW17
+            return 0;
+#else
             long total = 0;
             for (int m = 0; m < Math.Max(1, mips); m++)
             {
@@ -71,6 +82,7 @@ namespace JawaBench.BridgeTools
                 total += (long)GraphicsFormatUtility.ComputeMipmapSize(mw, mh, md, f);
             }
             return total;
+#endif
         }
 
         private static TexRow MeasureTexture(Texture t)
@@ -85,7 +97,11 @@ namespace JawaBench.BridgeTools
             {
                 case UnityEngine.Rendering.TextureDimension.Cube: r.layers = 6; break;
                 case UnityEngine.Rendering.TextureDimension.CubeArray:
+#if JAWA_RW17
+                    r.layers = 6 * Math.Max(1, (t as RenderTexture)?.volumeDepth ?? 1); break;
+#else
                     r.layers = 6 * Math.Max(1, (t as CubemapArray)?.cubemapCount ?? (t as RenderTexture)?.volumeDepth ?? 1); break;
+#endif
                 case UnityEngine.Rendering.TextureDimension.Tex2DArray:
                     r.layers = Math.Max(1, (t as Texture2DArray)?.depth ?? (t as RenderTexture)?.volumeDepth ?? 1); break;
                 case UnityEngine.Rendering.TextureDimension.Tex3D:
@@ -97,8 +113,10 @@ namespace JawaBench.BridgeTools
                 if (!rt.IsCreated()) { r.how = "rt-not-created"; return r; }
                 long colour = f == GraphicsFormat.None ? 0 : TexMipChainBytes(r.w, r.h, depth, r.mips, f, is3D) * (is3D ? 1 : r.layers);
                 long ds = 0;
+#if !JAWA_RW17
                 if (rt.depthStencilFormat != GraphicsFormat.None)
                     ds = (long)GraphicsFormatUtility.ComputeMipmapSize(r.w, r.h, rt.depthStencilFormat) * (is3D ? depth : r.layers);
+#endif
                 r.gpu = (colour + ds) * Math.Max(1, rt.antiAliasing);
                 r.how = "rt";
             }
@@ -212,7 +230,7 @@ namespace JawaBench.BridgeTools
                 Func<TexRow, object> rowObj = r => new
                 {
                     name = r.name, kind = r.kind, w = r.w, h = r.h, mips = r.mips, layers = r.layers, format = r.format,
-                    gpuBytes = r.gpu, cpuBytes = r.cpu, profilerBytes = profilerBlind ? (long?)null : r.profiler,
+                    gpuBytes = GpuBlind ? (long?)null : r.gpu, cpuBytes = r.cpu, profilerBytes = profilerBlind ? (long?)null : r.profiler,
                     readable = r.readable, how = r.how, owner = r.mod
                 };
 
@@ -229,7 +247,7 @@ namespace JawaBench.BridgeTools
                     mods.Add(new
                     {
                         packageId = (m.PackageIdPlayerFacing ?? m.PackageId ?? "").ToLowerInvariant(), name = m.Name,
-                        count = mt.count, gpuBytes = mt.gpu, cpuBytes = mt.cpu,
+                        count = mt.count, gpuBytes = GpuBlind ? (long?)null : mt.gpu, cpuBytes = mt.cpu,
                         profilerBytes = profilerBlind ? (long?)null : mt.profiler,
                         readable = mt.readable, bundleAssets = ba,
                         fromContent = mt.rows.Count(r => r.mod == "content"), fromBundle = mt.rows.Count(r => r.mod == "bundle"),
@@ -249,7 +267,7 @@ namespace JawaBench.BridgeTools
                     programState = Current.ProgramState.ToString(),
                     upS = Time.realtimeSinceStartup,
                     textures = seen, measureErrors,
-                    totals = new { gpuBytes = totGpu, cpuBytes = totCpu, profilerBytes = profilerBlind ? (long?)null : totProf },
+                    totals = new { gpuBytes = GpuBlind ? (long?)null : totGpu, cpuBytes = totCpu, profilerBytes = profilerBlind ? (long?)null : totProf },
                     buckets = bucketGpu,
                     mods, missing,
                     other = others.OrderByDescending(r => r.gpu).Take(limit).Select(rowObj).ToList(),

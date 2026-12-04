@@ -31,7 +31,9 @@ SHARED_CLASS = "JawaBenchTerrainTools"
 # references is an optional mod and must not appear in the shared class's field types.
 CORE_ASSEMBLIES = {"mscorlib", "netstandard", "System", "System.Core", "System.Xml", "System.Xml.Linq",
                    "System.Data", "System.Runtime", "System.Numerics", "System.Drawing",
-                   "Assembly-CSharp", "0Harmony", "RimBridgeServer.Sdk", "NAudio", "Unity.TextMeshPro"}
+                   "Assembly-CSharp", "0Harmony", "RimBridgeServer.Sdk", "NAudio", "Unity.TextMeshPro",
+                   # RimWorld 1.7 (Waylith): every UnityEngine type is in UnityStubs (2026-12-04)
+                   "UnityStubs", "Waylith.UnityCompat"}
 
 
 def is_core(asm):

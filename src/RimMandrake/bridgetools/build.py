@@ -82,6 +82,13 @@ GAME_ROOT = ("/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld" if STA
 BRIDGETOOLS_ROOT = os.path.join(GAME_ROOT, "BridgeTools")
 DEPLOY_DIR = os.path.join(BRIDGETOOLS_ROOT, "JawaBench")
 GAME = "a"      # the game the deploy is for: a is Steam's install above; b has its own (aim)
+# The RimWorld major.minor this build targets: the version its game expects (version_refusal sets it). 1.7 is the main
+# target since 2026-12-04: net10.0 against the 1.7 install's own assemblies (Assembly-CSharp.dll at the install root,
+# UnityStubs.dll) and RimBridgeServer's and Harmony's 1.7 folders, with the .NET 10 SDK (dotnet_for). 1.6 (net472) is
+# built only for a game that game_versions.json keeps on 1.6 (ArchSmall until Ignition's item closes, ct_000606)
+# (RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX).
+TARGET = None
+TARGETS = ("1.6", "1.7")
 
 
 def _game_name():
@@ -115,39 +122,77 @@ def aim(name=None):
 
 
 def version_refusal():
-    """None when GAME_ROOT, the install this build compiles against, reads the RimWorld major.minor that the companion
-    targets (the project's: RimWorldExpectedVersion in src/Directory.Build.props); else the refusal, which names the
-    game, both versions, the setting and each game of this machine whose install reads the project's version
-    (design/specs/2026-12-03-game-version-guard/boundary.md, a-companion-build-for-a-game-of-another-version-is-refused).
-    2026-12-03: Steam made ArchBig 1.7, and its build failed for a day on "Assembly-CSharp.dll not found", naming no
-    version (RIMMANDRAKE_FIX_COMPANION_BUILD_FAILS_ON_ARCHBIG_ONE_SEVEN)."""
+    """None when GAME_ROOT, the install this build compiles against, reads the RimWorld major.minor that its game
+    expects (game_version.expected_for: the project's RimWorldExpectedVersion in src/Directory.Build.props, or the game's
+    line in game_versions.json), and sets TARGET to it; else the refusal, which names the game, both versions, the setting
+    and each game of this machine whose install reads the expected version
+    (design/specs/2026-12-03-game-version-guard/boundary.md, a-companion-build-for-a-game-of-another-version-is-refused,
+    the-companion-targets-the-version-its-game-expects). 2026-12-03: Steam made ArchBig 1.7, and its build failed for a
+    day on "Assembly-CSharp.dll not found", naming no version (RIMMANDRAKE_FIX_COMPANION_BUILD_FAILS_ON_ARCHBIG_ONE_SEVEN)."""
+    global TARGET
     _gi()
     import game_version as gv
     name = _game_name()
     try:
-        want = gv.expected()
+        want = gv.expected_for(name)
     except gv.CouldNotLook as e:
         return "%s: will not build the companion: %s" % (name, e)
     try:
         line, mm = gv.installed(GAME_ROOT)
     except gv.CouldNotLook as e:
         return ("%s: will not build the companion against %s: its RimWorld version could not be read (%s); the companion "
-                "targets RimWorld %s (%s)" % (name, GAME_ROOT, e, want, gv.SETTING))
-    if mm == want:
+                "for %s targets RimWorld %s (%s)" % (name, GAME_ROOT, e, name, want, gv.SETTING))
+    if mm == want and want in TARGETS:
+        TARGET = want
         return None
+    if mm == want:
+        return ("%s: will not build the companion: its install reads RimWorld %s, and the companion builds only for %s" % (
+            name, line, " and ".join(TARGETS)))
     try:
         hits, _ = gv.games_reading(want)
         other = ("build for a game that reads %s: %s" % (want, ", ".join("--instance %s" % n for _, n, _ in hits))
                  if hits else "no game of this machine reads %s" % want)
     except gv.CouldNotLook as e:
         other = "the games of %s could not be listed: %s" % (want, e)
-    return ("%s: will not build the companion against its install %s: it reads RimWorld %s, and the companion targets "
-            "RimWorld %s (%s). %s." % (name, GAME_ROOT, line, want, gv.SETTING, other[:1].upper() + other[1:]))
+    return ("%s: will not build the companion against its install %s: it reads RimWorld %s, and the companion for %s "
+            "targets RimWorld %s (%s, or its line in game_versions.json). %s." % (
+                name, GAME_ROOT, line, name, want, gv.SETTING, other[:1].upper() + other[1:]))
+
+
+DOTNET10_ENV = "RM_DOTNET10"     # a dotnet.exe with the .NET 10 SDK (a /mnt path under WSL)
+
+
+def dotnet_for(target):
+    """The dotnet.exe that builds `target`: None for 1.6 (each route's own default, SDK 8); for 1.7 RM_DOTNET10, else
+    <user>/.dotnet10/dotnet.exe. The SDK 10 is kept out of the shared <user>/.dotnet so every other build keeps SDK 8
+    (2026-12-04). Exits naming both places when none is there."""
+    if target != "1.7":
+        return None
+    env = os.environ.get(DOTNET10_ENV, "").strip()
+    if env:
+        if not os.path.isfile(env):
+            sys.exit("%s=%s is not a file" % (DOTNET10_ENV, env))
+        return env
+    import glob
+    cands = ([os.path.join(os.path.expanduser("~"), ".dotnet10", "dotnet.exe")] if not WSL or not STAGED else
+             sorted(glob.glob("/mnt/c/Users/*/.dotnet10/dotnet.exe")))
+    for c in cands:
+        if os.path.isfile(c):
+            return c
+    sys.exit("BUILD REFUSED: the companion for RimWorld 1.7 builds with the .NET 10 SDK, and none was found (%s, or %s). "
+             "Install it per user: dotnet-install.ps1 -Channel 10.0 -InstallDir <user>\\.dotnet10" % (
+                 DOTNET10_ENV, ", ".join(cands) or "<user>/.dotnet10/dotnet.exe"))
+
+
+def _managed_ok(root):
+    """The install at root holds the assemblies the TARGET build compiles against."""
+    rel = ("Assembly-CSharp.dll",) if TARGET == "1.7" else ("RimWorldWin64_Data", "Managed", "Assembly-CSharp.dll")
+    return os.path.isfile(os.path.join(root, *rel))
 
 
 # Anything in this list appearing in the output folder is a build error, not a
 # warning: each one is a duplicate of a type the host has already loaded.
-FORBIDDEN = ("rimbridgeserver.sdk.dll", "assembly-csharp.dll",
+FORBIDDEN = ("rimbridgeserver.sdk.dll", "assembly-csharp.dll", "unitystubs.dll", "waylith.unitycompat.dll",
              "rimbridgeserver.dll", "rimbridgeserver.contracts.dll",
              "rimbridgeserver.core.dll", "newtonsoft.json.dll",
              "lib.gab.dll", "gabp.runtime.dll")
@@ -209,18 +254,22 @@ def build_staged(clean, gm):
         with winbuild.clone_outputs_lock():
             if os.path.isdir(ARTIFACT_DIR):
                 shutil.rmtree(ARTIFACT_DIR)
-    extra = ["--no-incremental", "-p:JawaGmTools=%s" % ("true" if gm else "false"), src_hash_prop()]
+    extra = ["--no-incremental", "-p:JawaGmTools=%s" % ("true" if gm else "false"), src_hash_prop(),
+             "-p:JawaRimWorld=%s" % TARGET]
     extra_dirs, late = [], []
+    dn = dotnet_for(TARGET)
+    if dn:
+        os.environ["WINBUILD_DOTNET"] = dn      # winbuild.dotnet_exe() takes it
     # SteveDesktop's install is not the csproj's default (C:\Program Files (x86)\Steam): testcentre_env.sh sets RM_STEAMAPPS.
     sa = os.environ.get("RM_STEAMAPPS")
     # every game compiles against its own install, the game it deploys to (game a's is Steam's, RM_STEAMAPPS's on
     # SteveDesktop), never the csproj's default folder: 2026-12-03, Steam made ArchBig 1.7, and first the ArchSmall
     # build, then the test lane's game a build, failed on Steam's folder (version_refusal reads the install first)
     extra.append("-p:RimWorldDir=%s" % winbuild.win(GAME_ROOT))
-    if sa and os.path.isfile(os.path.join(sa, "common", "RimWorld", "RimWorldWin64_Data", "Managed", "Assembly-CSharp.dll")):
+    if sa and _managed_ok(os.path.join(sa, "common", "RimWorld")):
         # its Workshop folder, or the copy in Mods/<id> (sync_test_mods.py copies, it does not subscribe)
-        for prop, rel, dll in (("RimBridgeSdkDir", "3727949765/1.6/Assemblies", "RimBridgeServer.Sdk.dll"),
-                               ("HarmonyDir", "2009463077/1.6/Assemblies", "0Harmony.dll")):
+        for prop, rel, dll in (("RimBridgeSdkDir", "3727949765/%s/Assemblies" % TARGET, "RimBridgeServer.Sdk.dll"),
+                               ("HarmonyDir", "2009463077/%s/Assemblies" % TARGET, "0Harmony.dll")):
             ws, copy = os.path.join(sa, "workshop", "content", "294100", rel), os.path.join(sa, "common", "RimWorld", "Mods", rel)
             for d in (ws, copy):
                 if os.path.isfile(os.path.join(d, dll)):
@@ -258,6 +307,8 @@ def build_staged(clean, gm):
 
 
 def build(clean, gm):
+    if TARGET not in TARGETS:
+        sys.exit("BUILD REFUSED: no RimWorld version is targeted (%r); version_refusal() sets it" % (TARGET,))
     if STAGED:
         return build_staged(clean, gm)
     if WSL:
@@ -267,8 +318,9 @@ def build(clean, gm):
             "    cd /mnt/d/Luke/dev/RimMandrake && python.exe src/RimMandrake/bridgetools/build.py\n"
             "dotnet.exe cannot accept a /mnt/... project path, and every deploy\n"
             "path in this script is Windows-native.")
-    if not os.path.exists(DOTNET):
-        sys.exit("dotnet not found at %s (it is not on PATH by design)" % DOTNET)
+    dotnet = dotnet_for(TARGET) or DOTNET
+    if not os.path.exists(dotnet):
+        sys.exit("dotnet not found at %s (it is not on PATH by design)" % dotnet)
     if clean and os.path.isdir(ARTIFACT_DIR):
         shutil.rmtree(ARTIFACT_DIR)
 
@@ -276,8 +328,9 @@ def build(clean, gm):
     # incremental build keys off timestamps, not properties. Skipping it would
     # let a --gm run hand back the previous --no-gm DLL (or the reverse).
     # The whole build is under a second, so there is nothing to save here.
-    cmd = [DOTNET, "build", PROJECT, "-c", "Release", "--nologo",
-           "--no-incremental", "-p:JawaGmTools=%s" % ("true" if gm else "false"), src_hash_prop()]
+    cmd = [dotnet, "build", PROJECT, "-c", "Release", "--nologo",
+           "--no-incremental", "-p:JawaGmTools=%s" % ("true" if gm else "false"), src_hash_prop(),
+           "-p:JawaRimWorld=%s" % TARGET]
     steamapps = os.environ.get("RM_STEAMAPPS")
     cmd.append("-p:RimWorldDir=%s" % GAME_ROOT)               # every game compiles against its own install (build_staged)
     if steamapps:
@@ -285,7 +338,7 @@ def build(clean, gm):
                                ("HarmonyDir", "2009463077", "0Harmony.dll")):
             for root in (os.path.join(steamapps, "workshop", "content", "294100"),
                          os.path.join(steamapps, "common", "RimWorld", "Mods")):
-                d = os.path.join(root, mod, "1.6", "Assemblies")
+                d = os.path.join(root, mod, TARGET, "Assemblies")
                 if os.path.isfile(os.path.join(d, dll)):
                     cmd.append("-p:%s=%s" % (prop, d))
                     break

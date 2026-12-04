@@ -1,4 +1,4 @@
-<Project TreatAsLocalProperty="RimWorldExpectedVersion">
+<Project TreatAsLocalProperty="RimWorldExpectedVersion;RimWorldReferenceVersion">
   <!--
     HARMONY_PATH_REPAIR_CURRENT_WENT_MISSING: one place resolves the Harmony
     reference. Imported BEFORE each csproj body, so this HarmonyDll wins over the
@@ -20,30 +20,39 @@
     <_HarmonyRoot>D:\SteamLibrary\steamapps\workshop\content\294100\2009463077</_HarmonyRoot>
   </PropertyGroup>
   <!--
-    RIMWORLD_VERSION_GUARD (design/specs/2026-12-03-game-version-guard/boundary.md): the mods target the RimWorld version
-    named by RimWorldExpectedVersion below (the one setting; game_version.py reads the same element). On 2026-12-03 about 13:38
+    RIMWORLD_VERSION_GUARD (design/specs/2026-12-03-game-version-guard/boundary.md): the mods compile against the RimWorld
+    version named by RimWorldReferenceVersion below (game_version.py reference() reads the same element); the games run
+    RimWorldExpectedVersion. Our net472 DLLs built against 1.6 load on 1.7 unchanged (strategy §1, §6 of
+    design/specs/2026-12-03-rimworld-1-7-move/strategy.md: one build for both). On 2026-12-03 about 13:38
     PST Steam replaced Archmagi's C: RimWorld 1.6 with 1.7.5028 rev893 and every C# build failed (660 CS errors on
     Ignition). RimWorldManaged is taken from the first install, in this order, that holds Assembly-CSharp.dll and whose
-    Version.txt starts with that version: Steam's C: folder; Steam's D:\SteamLibrary (SteveDesktop since 2026-11-11);
-    ArchSmall's own copy (game_instance.py's install of game b); the 1.6 backup of ArchSmall's copy made 2026-12-03.
+    Version.txt starts with the reference version: Steam's C: folder; Steam's D:\SteamLibrary (SteveDesktop since 2026-11-11);
+    ArchSmall's own copy (game_instance.py's install of game b); the 1.6 backup of ArchSmall's copy made 2026-12-03; the
+    1.6 backup of Steve1's install made the same day (SteveDesktop, whose two games run 1.7 since 2026-12-04).
     Each is read only when it exists, so a machine with a matching Steam install is unchanged. The target below stops a
     build whose RimWorldManaged (chosen here, by a csproj default or by /p:) is of another version.
   -->
   <PropertyGroup>
-    <!-- THE ONE SETTING: the RimWorld major.minor our work expects. game_version.py reads this element too. Change it
-         only when the owner moves the project to another RimWorld version. -->
-    <RimWorldExpectedVersion>1.6</RimWorldExpectedVersion>
+    <!-- THE GAMES' SETTING: the RimWorld major.minor every game runs and the bridge companion targets
+         (game_version.py expected()). 1.7 since 2026-12-04, the owner's words "I don't think we need to keep any 1.6
+         Rimworld instances around anymore" (RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX).
+         A game kept on another version is named in src/RimMandrake/Utils/game_versions.json. -->
+    <RimWorldExpectedVersion>1.7</RimWorldExpectedVersion>
+    <!-- THE BUILD'S SETTING: the RimWorld major.minor whose assemblies our net472 mods compile against and whose Data the
+         def readers read (game_version.py reference(), game_paths.GAME_DATA). -->
+    <RimWorldReferenceVersion>1.6</RimWorldReferenceVersion>
     <_RwInstC>C:\Program Files (x86)\Steam\steamapps\common\RimWorld</_RwInstC>
     <_RwInstD>D:\SteamLibrary\steamapps\common\RimWorld</_RwInstD>
     <_RwInstB>D:\ClaudeWork\rimmandrake\instances\b\game</_RwInstB>
     <_RwInstK>D:\ClaudeWork\backups\rimworld-1.6.4871-rev590-archsmall-2026-12-03\RimWorld</_RwInstK>
+    <_RwInstS>D:\ClaudeWork\backups\rimworld-1.6.4871-rev590-steve1-2026-12-03\RimWorld</_RwInstS>
   </PropertyGroup>
   <!--
     WORKSHOP_ROOT_WITHOUT_C_STEAM: a csproj that names a Workshop mod's DLL reads $(WorkshopRoot) and defaults it to
     Steam's C: Workshop folder. SteveDesktop has no C: Steam library (since 2026-11-11), and its D: Workshop folder does
     not hold every mod our builds name, so WreckedMachines failed CS0246 on PipeSystem there (probe 0 of the 1.7 move,
-    2026-12-03). With no C: Workshop folder, WorkshopRoot is the Mods folder of the 1.6 game's own copy, which holds
-    the Workshop mods by id. A WorkshopRoot set by a csproj before this file, or by /p:, still wins.
+    2026-12-03). With no C: Workshop folder, WorkshopRoot is the Mods folder of the second game's own copy (Steve2), which
+    holds the Workshop mods by id. A WorkshopRoot set by a csproj before this file, or by /p:, still wins.
   -->
   <PropertyGroup Condition="'$(WorkshopRoot)' == '' and !Exists('C:\Program Files (x86)\Steam\steamapps\workshop\content\294100') and Exists('$(_RwInstB)\Mods')">
     <WorkshopRoot>$(_RwInstB)\Mods</WorkshopRoot>
@@ -53,26 +62,30 @@
     <_RwVerD Condition="Exists('$(_RwInstD)\Version.txt')">$([System.IO.File]::ReadAllText('$(_RwInstD)\Version.txt').Trim())</_RwVerD>
     <_RwVerB Condition="Exists('$(_RwInstB)\Version.txt')">$([System.IO.File]::ReadAllText('$(_RwInstB)\Version.txt').Trim())</_RwVerB>
     <_RwVerK Condition="Exists('$(_RwInstK)\Version.txt')">$([System.IO.File]::ReadAllText('$(_RwInstK)\Version.txt').Trim())</_RwVerK>
+    <_RwVerS Condition="Exists('$(_RwInstS)\Version.txt')">$([System.IO.File]::ReadAllText('$(_RwInstS)\Version.txt').Trim())</_RwVerS>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(RimWorldManaged)' == '' and '$(RimWorldExpectedVersion)' != '' and Exists('$(_RwInstC)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll') and '$(_RwVerC.StartsWith(&quot;$(RimWorldExpectedVersion).&quot;))' == 'True'">
+  <PropertyGroup Condition="'$(RimWorldManaged)' == '' and '$(RimWorldReferenceVersion)' != '' and Exists('$(_RwInstC)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll') and '$(_RwVerC.StartsWith(&quot;$(RimWorldReferenceVersion).&quot;))' == 'True'">
     <RimWorldManaged>$(_RwInstC)\RimWorldWin64_Data\Managed</RimWorldManaged>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(RimWorldManaged)' == '' and '$(RimWorldExpectedVersion)' != '' and Exists('$(_RwInstD)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll') and '$(_RwVerD.StartsWith(&quot;$(RimWorldExpectedVersion).&quot;))' == 'True'">
+  <PropertyGroup Condition="'$(RimWorldManaged)' == '' and '$(RimWorldReferenceVersion)' != '' and Exists('$(_RwInstD)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll') and '$(_RwVerD.StartsWith(&quot;$(RimWorldReferenceVersion).&quot;))' == 'True'">
     <RimWorldManaged>$(_RwInstD)\RimWorldWin64_Data\Managed</RimWorldManaged>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(RimWorldManaged)' == '' and '$(RimWorldExpectedVersion)' != '' and Exists('$(_RwInstB)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll') and '$(_RwVerB.StartsWith(&quot;$(RimWorldExpectedVersion).&quot;))' == 'True'">
+  <PropertyGroup Condition="'$(RimWorldManaged)' == '' and '$(RimWorldReferenceVersion)' != '' and Exists('$(_RwInstB)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll') and '$(_RwVerB.StartsWith(&quot;$(RimWorldReferenceVersion).&quot;))' == 'True'">
     <RimWorldManaged>$(_RwInstB)\RimWorldWin64_Data\Managed</RimWorldManaged>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(RimWorldManaged)' == '' and '$(RimWorldExpectedVersion)' != '' and Exists('$(_RwInstK)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll') and '$(_RwVerK.StartsWith(&quot;$(RimWorldExpectedVersion).&quot;))' == 'True'">
+  <PropertyGroup Condition="'$(RimWorldManaged)' == '' and '$(RimWorldReferenceVersion)' != '' and Exists('$(_RwInstK)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll') and '$(_RwVerK.StartsWith(&quot;$(RimWorldReferenceVersion).&quot;))' == 'True'">
     <RimWorldManaged>$(_RwInstK)\RimWorldWin64_Data\Managed</RimWorldManaged>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RimWorldManaged)' == '' and '$(RimWorldReferenceVersion)' != '' and Exists('$(_RwInstS)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll') and '$(_RwVerS.StartsWith(&quot;$(RimWorldReferenceVersion).&quot;))' == 'True'">
+    <RimWorldManaged>$(_RwInstS)\RimWorldWin64_Data\Managed</RimWorldManaged>
   </PropertyGroup>
   <Target Name="RimMandrakeRimWorldVersionWrong" BeforeTargets="ResolveAssemblyReferences;CoreCompile" Condition="'$(RimWorldManaged)' != ''">
     <PropertyGroup>
       <_RwChosenTxt>$([System.IO.Path]::GetFullPath('$(RimWorldManaged)\..\..\Version.txt'))</_RwChosenTxt>
       <_RwChosenVer Condition="Exists('$(_RwChosenTxt)')">$([System.IO.File]::ReadAllText('$(_RwChosenTxt)').Trim())</_RwChosenVer>
     </PropertyGroup>
-    <Error Condition="'$(RimWorldExpectedVersion)' == '' or '$(_RwChosenVer.StartsWith(&quot;$(RimWorldExpectedVersion).&quot;))' != 'True'"
-           Text="RimWorld version guard: RimWorldManaged=$(RimWorldManaged) belongs to an install that reads RimWorld '$(_RwChosenVer)' ($(_RwChosenTxt)), and the mods target '$(RimWorldExpectedVersion)' (RimWorldExpectedVersion in src/Directory.Build.props). No install of that version was found among Steam C:, D:\SteamLibrary, ArchSmall's copy and its 2026-12-03 backup. Restore a $(RimWorldExpectedVersion) install, pass /p:RimWorldManaged=&lt;Managed folder of a $(RimWorldExpectedVersion) install&gt;, or, once the owner moves the project, change RimWorldExpectedVersion in src/Directory.Build.props." />
+    <Error Condition="'$(RimWorldReferenceVersion)' == '' or '$(_RwChosenVer.StartsWith(&quot;$(RimWorldReferenceVersion).&quot;))' != 'True'"
+           Text="RimWorld version guard: RimWorldManaged=$(RimWorldManaged) belongs to an install that reads RimWorld '$(_RwChosenVer)' ($(_RwChosenTxt)), and the mods target '$(RimWorldReferenceVersion)' (RimWorldReferenceVersion in src/Directory.Build.props). No install of that version was found among Steam C:, D:\SteamLibrary, ArchSmall's copy and the 2026-12-03 backups. Restore a $(RimWorldReferenceVersion) install, pass /p:RimWorldManaged=&lt;Managed folder of a $(RimWorldReferenceVersion) install&gt;, or, once the owner moves the project, change RimWorldReferenceVersion in src/Directory.Build.props." />
   </Target>
   <PropertyGroup Condition="'$(HarmonyDll)' == '' and Exists('$(_HarmonyRoot)\1.6\Assemblies\0Harmony.dll')">
     <HarmonyDll>$(_HarmonyRoot)\1.6\Assemblies\0Harmony.dll</HarmonyDll>

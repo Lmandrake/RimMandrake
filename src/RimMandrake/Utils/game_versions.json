@@ -1,7 +1,6 @@
 {
-  "_doc": "Games that run another RimWorld major.minor than the project's (RimWorldExpectedVersion in src/Directory.Build.props). Read by game_version.py (expected_for). A game not named here expects the project's version. Keys are game names (ArchBig, ArchSmall, Steve1, Steve2). 2026-12-03, the Conductor's act ct_000594 (3:19 PM PST): ArchBig and Steve1 stay on 1.7 while the owner explores 1.7; ArchSmall and Steve2 stay on 1.6. Readers of game DATA for our work always get the project's version (game_paths.game_data). Page: design/specs/2026-12-03-game-version-guard/boundary.md",
+  "_doc": "Games that run another RimWorld major.minor than the project's games (RimWorldExpectedVersion in src/Directory.Build.props, 1.7 since 2026-12-04). Read by game_version.py (expected_for). A game not named here expects the project's version. Keys are game names (ArchBig, ArchSmall, Steve1, Steve2). ArchSmall stays on 1.6 only until item RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR closes (the Conductor's act ct_000606, 2026-12-04 06:58 AM PST: Ignition's live passes run there on 1.6); then it moves to 1.7 and its line is deleted (RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX). Page: design/specs/2026-12-03-game-version-guard/boundary.md",
   "games": {
-    "ArchBig": "1.7",
-    "Steve1": "1.7"
+    "ArchSmall": "1.6"
   }
 }

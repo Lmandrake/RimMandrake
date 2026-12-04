@@ -40,7 +40,8 @@ D_INSTALL = "/mnt/d/SteamLibrary/steamapps/common/RimWorld"
 
 
 def managed_folder():
-    """RIMWORLD_MANAGED, else the Managed folder of an install that reads the RimWorld version our work expects: the one
+    """RIMWORLD_MANAGED, else the Managed folder of an install that reads the RimWorld version our mods compile against
+    (game_version.reference(), apart from the 1.7 the games run since 2026-12-04): the one
     game_paths.GAME_DATA picks (own install, Steam, a named game's copy, a backup), then SteveDesktop's D: library. None
     when no such install is here: the witness never asks another version's game."""
     given = os.environ.get("RIMWORLD_MANAGED", "")
@@ -50,7 +51,7 @@ def managed_folder():
         install = os.path.dirname(os.path.dirname(os.path.realpath(given)))
         try:
             actual, major_minor = game_version.installed(install)
-            expected = game_version.expected()
+            expected = game_version.reference()
         except game_version.CouldNotLook as e:
             print("RIMWORLD_MANAGED: %s" % e)
             return None
@@ -64,7 +65,7 @@ def managed_folder():
     except game_paths.WrongRimWorldData as e:
         print(e)
     try:
-        if game_version.installed(D_INSTALL)[1] == game_version.expected():
+        if game_version.installed(D_INSTALL)[1] == game_version.reference():
             installs.append(D_INSTALL)
     except game_version.CouldNotLook:
         pass

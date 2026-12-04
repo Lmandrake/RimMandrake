@@ -36,6 +36,8 @@ check("szarray of class", cs.field_type_tokens(bytes([0x06, 0x1D, 0x12, (3 << 2)
 two_byte = (300 << 2) | 1                       # compressed 2-byte token
 check("2-byte compressed token", cs.field_type_tokens(bytes([0x06, 0x12, 0x80 | (two_byte >> 8), two_byte & 0xFF])) == [(1, 300)])
 check("core assemblies are core", cs.is_core("UnityEngine.CoreModule") and cs.is_core("Assembly-CSharp") and cs.is_core("mscorlib"))
+check("RimWorld 1.7's engine assemblies are core (a 1.7 build names UnityEngine types from UnityStubs, 2026-12-04)",
+      cs.is_core("UnityStubs") and cs.is_core("Waylith.UnityCompat") and cs.is_core("RimBridgeServer.Sdk"))
 check("mod assemblies are optional", not cs.is_core("RimMandrakeGimmeSomeSlack") and not cs.is_core("RimMandrakeFlowWorks"))
 
 if not os.path.exists(DLL):

@@ -250,6 +250,10 @@ class World:
             with open(os.path.join(self.game_dir, rel), "w") as f:
                 # Version.txt reads the version our work expects: launch and install read it (game_version.py)
                 f.write("1.6.4871 rev590\n" if rel == "Version.txt" else "fake")
+        self.version_setting = os.path.join(self.tmp, "version_setting.props")
+        with open(self.version_setting, "w") as f:
+            f.write("<Project><PropertyGroup><RimWorldExpectedVersion>1.6</RimWorldExpectedVersion>"
+                    "<RimWorldReferenceVersion>1.6</RimWorldReferenceVersion></PropertyGroup></Project>\n")
         self.env = {k: v for k, v in os.environ.items()
                     if not k.startswith(("GABP_", "RM_GAME_", "RIMFLOW_", "RM_HOST", "WSLENV"))}
         self.env.update(PATH=self.bin + os.pathsep + os.environ["PATH"], RM_INSTANCES_ROOT=self.root,
@@ -259,6 +263,9 @@ class World:
                         RM_DATA_ROOT=os.path.join(self.tmp, "data"),
                         # the version guard (game_version.py) reads no exception, backup or cache of this machine
                         RM_GAME_VERSIONS_FILE=os.path.join(self.tmp, "game_versions.json"),
+                        # the fake installs are 1.6 (RimWorldWin64.exe, Version.txt above): the fake machine's own
+                        # setting says so, whatever the repo's games run (1.7 since 2026-12-04)
+                        RM_RIMWORLD_VERSION_FILE=self.version_setting,
                         RM_GAME_BACKUPS_ROOT=os.path.join(self.tmp, "storage"),
                         RM_GAME_VERSION_CACHE=os.path.join(self.tmp, "workshop_check.json"),
                         # a fake machine has no audio devices: rw_game.sh's audio route step (game_audio_route.ps1) is off;

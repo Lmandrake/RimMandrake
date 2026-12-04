@@ -269,7 +269,7 @@ def t_a_direct_start_shows_the_window_without_activating_it():
     bad = direct_start_faults(src)
     check("direct_starts_use_start_script", not bad, "; ".join(bad) or "%s build their start with start_script(front=front)"
           % " and ".join(DIRECT_STARTS))
-    ps = ('script = launch_behind.start_script("%s\\\\%s" % (gdir, GAME_EXE), gdir, args,',
+    ps = ('script = launch_behind.start_script("%s\\\\%s" % (gdir, exe_in(game_dir(name))), gdir, args,',
           'script = _ps_text("Start-Process -FilePath \'%s\\\\%s\'" % (gdir, GAME_EXE), gdir, args,')
     for what, old, new in (("start_process", ps[0], ps[1]),
                            ("front_dropped", "env_remove=(\"GABP_SERVER_PORT\", \"GABP_TOKEN\"), front=front)",

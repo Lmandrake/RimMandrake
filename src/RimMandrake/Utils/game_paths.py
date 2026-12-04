@@ -216,8 +216,9 @@ _DATA_SEEN = []
 
 
 def game_data():
-    """The Data folder (Core and DLC defs) of the RimWorld version our work expects (game_version.py; the one setting is
-    RimWorldExpectedVersion in src/Directory.Build.props): this game's own install when it reads that version, else
+    """The Data folder (Core and DLC defs) of the RimWorld version our mods are built and checked against (game_version.py
+    reference(); the setting is RimWorldReferenceVersion in src/Directory.Build.props, apart from the version the games
+    run since 2026-12-04): this game's own install when it reads that version, else
     game a's (Steam's), else a named game's own copy (ArchSmall, Steve2), else a copy of that version under
     <agent storage root>/backups. Raises
     WrongRimWorldData, naming each install and its version, when none does: a reader never gets another version's defs.
@@ -231,7 +232,7 @@ def game_data():
         sys.path.insert(0, here)
     import game_version as GV
     try:
-        want = GV.expected()
+        want = GV.reference()
     except GV.CouldNotLook as e:
         raise WrongRimWorldData("no RimWorld Data folder is given: %s" % e)
     tried, seen = [], set()

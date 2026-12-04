@@ -52,11 +52,29 @@ def t_the_expected_version_is_one_setting(tmp):
     GV = _gv()
     if not GV:
         return
+    _write(os.path.join(tmp, "p.props"), "<Project><PropertyGroup><RimWorldExpectedVersion Condition=\"x\">1.6"
+                                         "</RimWorldExpectedVersion></PropertyGroup></Project>")
     real = GV.expected(os.path.join(F.REPO, "src", "Directory.Build.props"))
     check(re.match(r"^\d+\.\d+$", real or "") is not None, "the repo's props name one major.minor: %r" % real)
+    check(real == "1.7", "the games run 1.7 since 2026-12-04 (RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_"
+                         "NO_NEED_FOR_ONE_SIX): %r" % real)
+    ref = getattr(GV, "reference", None)
+    try:
+        got = ref(os.path.join(F.REPO, "src", "Directory.Build.props")) if ref else None
+    except GV.CouldNotLook as e:
+        got = "could not look: %s" % e
+    check(got == "1.6", "the mods still compile against 1.6, a setting apart from the games' (strategy §6): %r" % got)
+    if ref:
+        both = os.path.join(tmp, "both.props")
+        _write(both, "<Project><RimWorldExpectedVersion>1.7</RimWorldExpectedVersion>"
+                     "<RimWorldReferenceVersion>1.6</RimWorldReferenceVersion></Project>")
+        check(GV.expected(both) == "1.7" and ref(both) == "1.6", "each element is read apart")
+        try:
+            r = ref(os.path.join(tmp, "p.props"))
+            check(False, "a props file with no RimWorldReferenceVersion is could-not-look, never a default (got %r)" % r)
+        except GV.CouldNotLook:
+            check(True, "a props file with no RimWorldReferenceVersion is could-not-look, never a default")
     props = os.path.join(tmp, "p.props")
-    _write(props, "<Project><PropertyGroup><RimWorldExpectedVersion Condition=\"x\">1.6</RimWorldExpectedVersion>"
-                  "</PropertyGroup></Project>")
     check(GV.expected(props) == "1.6", "a props file's element is read")
     for name, text in (("absent", None), ("empty", ""), ("words", "one point six\n"),
                        ("no element", "<Project></Project>"),
@@ -153,6 +171,111 @@ def t_a_companion_build_for_a_game_of_another_version_is_refused(w):
     finally:
         _write(os.path.join(w.game_dir, "Version.txt"), OLD)
         shutil.rmtree(bgame, ignore_errors=True)
+
+
+_TARGET_STUB = ("import sys, build as B\n"
+                "B.regenerate_canonical_saves = lambda: None\n"
+                "B.build = lambda clean, gm: sys.exit('REACHED THE BUILD against %s for RimWorld %s' % (\n"
+                "    B.GAME_ROOT, getattr(B, 'TARGET', '<no target>')))\n"
+                "sys.exit(B.main(sys.argv[1:]))\n")
+
+
+def t_the_companion_targets_the_version_its_game_expects(w):
+    """RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX: the games run 1.7 and the companion's
+    main target is 1.7; ArchSmall, kept on 1.6 by game_versions.json until Ignition's item closes, still gets a 1.6
+    build. The build targets the version its own game expects, never the project's alone."""
+    setting = os.path.join(w.tmp, "games_17.props")
+    _write(setting, "<Project><RimWorldExpectedVersion>1.7</RimWorldExpectedVersion>"
+                    "<RimWorldReferenceVersion>1.6</RimWorldReferenceVersion></Project>")
+    keep = w.env.get("RM_RIMWORLD_VERSION_FILE")
+    w.env["RM_RIMWORLD_VERSION_FILE"] = setting
+    _write(w.versions, '{"games": {"ArchSmall": "1.6"}}')
+    bgame = os.path.join(w.b_dir, "game")
+    _write(os.path.join(w.game_dir, "Version.txt"), NEW)
+    _write(os.path.join(bgame, "Version.txt"), OLD)
+
+    def build(game):
+        r = w.run([sys.executable, "-c", _TARGET_STUB, "--gm", "--instance", game],
+                  cwd=os.path.join(F.REPO, "src", "RimMandrake", "bridgetools"))
+        return r.returncode, r.stdout + r.stderr
+    try:
+        rc, out = build("a")
+        check("REACHED THE BUILD against %s for RimWorld 1.7" % w.game_dir in out,
+              "a companion build for ArchBig on 1.7 goes on, targeting 1.7 (rc %s: %s)" % (rc, out.strip()[-300:]))
+        rc, out = build("b")
+        check("REACHED THE BUILD against %s for RimWorld 1.6" % bgame in out,
+              "a companion build for ArchSmall kept on 1.6 goes on, targeting 1.6 (rc %s: %s)" % (rc, out.strip()[-300:]))
+        _write(os.path.join(w.game_dir, "Version.txt"), OLD)
+        rc, out = build("a")
+        check(rc not in (0, None) and "REACHED THE BUILD" not in out and "ArchBig" in out and "1.7" in out,
+              "a companion build for ArchBig reading 1.6 while it expects 1.7 is refused (rc %s: %s)" % (rc, out.strip()[-300:]))
+    finally:
+        if keep is None:
+            w.env.pop("RM_RIMWORLD_VERSION_FILE", None)
+        else:
+            w.env["RM_RIMWORLD_VERSION_FILE"] = keep
+        _write(w.versions, '{"games": {}}')
+        _write(os.path.join(w.game_dir, "Version.txt"), OLD)
+        shutil.rmtree(bgame, ignore_errors=True)
+
+
+def t_a_refresh_from_a_1_7_install_makes_a_whole_1_7_copy(tmp):
+    """Steve2's move to 1.7 (2026-12-04) goes through `game_instance.py install b --refresh` from Steve1's 1.7 install.
+    1.7 runs RimWorld.exe with about 290 top-level files and no RimWorldWin64_Data; the copy took only 1.6's file list
+    and refused a source with no RimWorldWin64.exe. A refresh over a 1.6 copy must also delete the 1.6 engine, or
+    exe_in() still starts RimWorldWin64.exe on 1.7 Data. Mods and BridgeTools in the copy stay."""
+    case = tempfile.mkdtemp(dir=tmp)
+    src, dst = os.path.join(case, "a"), os.path.join(case, "b", "game")
+    for rel in ("RimWorld.exe", "Assembly-CSharp.dll", "UnityStubs.dll", "Assets.zip", "RimWorld.runtimeconfig.json",
+                "steam_appid.txt", os.path.join("Data", "Core", "x.xml"), os.path.join("vulkan", "vulkan-1.dll"),
+                os.path.join("ModsRetired", "junk")):
+        _write(os.path.join(src, rel), "x")
+    _write(os.path.join(src, "Version.txt"), NEW)
+    for rel in ("RimWorldWin64.exe", "UnityPlayer.dll", "UnityCrashHandler64.exe",
+                os.path.join("RimWorldWin64_Data", "Managed", "Assembly-CSharp.dll"),
+                os.path.join("MonoBleedingEdge", "x.dll"), os.path.join("Mods", "OurMod", "About.xml"),
+                os.path.join("BridgeTools", "JawaBench", "JawaBench.BridgeTools.dll")):
+        _write(os.path.join(dst, rel), "old")
+    _write(os.path.join(dst, "Version.txt"), OLD)
+    setting = os.path.join(case, "games_17.props")
+    _write(setting, "<Project><RimWorldExpectedVersion>1.7</RimWorldExpectedVersion>"
+                    "<RimWorldReferenceVersion>1.6</RimWorldReferenceVersion></Project>")
+    keep_env, keep_dir = os.environ.get("RM_RIMWORLD_VERSION_FILE"), G.game_dir
+    os.environ["RM_RIMWORLD_VERSION_FILE"] = setting
+    G.game_dir = lambda name=None: dst
+
+    def copier(s_, d_, files=None):
+        if files is None:
+            shutil.copytree(s_, d_, dirs_exist_ok=True)
+            return
+        os.makedirs(d_, exist_ok=True)
+        for f in files:
+            shutil.copy(os.path.join(s_, f), os.path.join(d_, f))
+    try:
+        try:
+            got, err = G.install("b", refresh=True, source=src, copier=copier), None
+        except Exception as e:  # noqa: BLE001
+            got, err = None, e
+        have = lambda *rel: os.path.exists(os.path.join(dst, *rel))  # noqa: E731
+        check(err is None, "a refresh of a 1.6 copy from a 1.7 install goes on when the game expects 1.7 (%r)" % err)
+        check(all(have(f) for f in ("RimWorld.exe", "Assembly-CSharp.dll", "UnityStubs.dll", "Assets.zip",
+                                    "RimWorld.runtimeconfig.json")) and have("Data", "Core", "x.xml")
+              and have("vulkan", "vulkan-1.dll"), "every top-level file of the 1.7 install, Data and vulkan are copied")
+        check(open(os.path.join(dst, "Version.txt")).read() == NEW, "the copy reads 1.7")
+        check(not any(have(x) for x in ("RimWorldWin64.exe", "UnityPlayer.dll", "UnityCrashHandler64.exe",
+                                        "RimWorldWin64_Data", "MonoBleedingEdge")),
+              "the 1.6 engine is gone from the copy: %s" % sorted(os.listdir(dst)))
+        check(have("Mods", "OurMod", "About.xml") and have("BridgeTools", "JawaBench", "JawaBench.BridgeTools.dll"),
+              "the copy's own Mods and BridgeTools stay")
+        check(not have("ModsRetired"), "a folder the game does not run is not copied")
+        check(G.exe_in(dst) == "RimWorld.exe", "the copy starts RimWorld.exe (%s)" % G.exe_in(dst))
+        check(got is not None and "-RimWorldWin64_Data" in got[1], "each deletion is named in the result (%r)" % (got,))
+    finally:
+        G.game_dir = keep_dir
+        if keep_env is None:
+            os.environ.pop("RM_RIMWORLD_VERSION_FILE", None)
+        else:
+            os.environ["RM_RIMWORLD_VERSION_FILE"] = keep_env
 
 
 def _install_case(tmp, src_ver, dst_has_exe, refresh, dst_has_appid=False):
@@ -306,8 +429,9 @@ class ProbeUnread(Exception):
 def t_the_build_reads_managed_assemblies_of_the_expected_version(tmp):
     text = open(os.path.join(F.REPO, "src", "Directory.Build.props"), encoding="utf-8").read()
     groups = re.findall(r"<PropertyGroup Condition=\"([^\"]*)\">\s*<RimWorldManaged>", text)
-    check(groups and all("StartsWith" in g and "RimWorldExpectedVersion" in g for g in groups),
-          "every RimWorldManaged choice in the props reads its install's version (%d choices)" % len(groups))
+    check(groups and all("StartsWith" in g and "RimWorldReferenceVersion" in g for g in groups),
+          "every RimWorldManaged choice in the props reads its install's version against the reference version, not "
+          "the games' (%d choices)" % len(groups))
     check(re.search(r"<Target Name=\"RimMandrakeRimWorldVersionWrong\"[^>]*BeforeTargets=\"[^\"]*CoreCompile", text) is not None
           and "<Error" in text.split("RimMandrakeRimWorldVersionWrong", 1)[-1],
           "a target before compile stops a build against another version")
@@ -341,7 +465,7 @@ def _msbuild_probe(dotnet, tmp):
     _write(project, '<Project><Import Project="guard.props" />'
                     '<Target Name="Probe" DependsOnTargets="RimMandrakeRimWorldVersionWrong">'
                     '<Message Importance="high" Text="MANAGED=$(RimWorldManaged)" /></Target></Project>')
-    installs = {key: os.path.join(probe, key) for key in "CDBK"}
+    installs = {key: os.path.join(probe, key) for key in "CDBKS"}
 
     def managed(key):
         return os.path.join(installs[key], "RimWorldWin64_Data", "Managed")
@@ -381,12 +505,14 @@ def _msbuild_probe(dotnet, tmp):
               "%s (%s)" % (label, (result.stdout + result.stderr).strip()))
 
     install("C", NEW)
+    install("S", OLD)
+    selects("S", "MSBuild selects Steve1's 1.6 backup when it is the only matching install (SteveDesktop, both games 1.7)")
     install("K", OLD)
     selects("K", "MSBuild selects the backup when it is the only matching install")
-    result = run("-p:RimWorldExpectedVersion=1.7", "-p:RimWorldManaged=" + build_path(managed("C")))
+    result = run("-p:RimWorldReferenceVersion=1.7", "-p:RimWorldManaged=" + build_path(managed("C")))
     output = result.stdout + result.stderr
     check(result.returncode != 0 and "RimWorld version guard:" in output and NEW.split()[0] in output
-          and "target '1.6'" in output and "RimWorldExpectedVersion" in output,
+          and "target '1.6'" in output and "RimWorldReferenceVersion" in output,
           "MSBuild rejects the 1.7 override against the version in the props (%s)" % output.strip())
     install("B", OLD)
     selects("B", "MSBuild selects ArchSmall ahead of a matching backup")
@@ -424,8 +550,12 @@ def t_a_reader_of_game_data_gets_the_expected_version(tmp):
     for d in (a, b, spare):
         os.makedirs(os.path.join(d, "Data", "Core"))
     env = {k: v for k, v in os.environ.items() if not k.startswith(("RM_GAME_", "GABP_"))}
+    # the games run 1.7 and the mods compile against 1.6: the def readers read 1.6 (2026-12-04)
+    setting = os.path.join(base, "setting.props")
+    _write(setting, "<Project><RimWorldExpectedVersion>1.7</RimWorldExpectedVersion>"
+                    "<RimWorldReferenceVersion>1.6</RimWorldReferenceVersion></Project>")
     env.update(RM_STEAMAPPS=steam, RM_INSTANCES_ROOT=root, RM_GAME_BACKUPS_ROOT=os.path.join(base, "storage"),
-               PYTHONDONTWRITEBYTECODE="1")
+               PYTHONDONTWRITEBYTECODE="1", RM_RIMWORLD_VERSION_FILE=setting)
 
     def read():
         r = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, %r)\n"
@@ -630,20 +760,24 @@ def t_an_msbuild_probe_that_cannot_take_its_reading_is_not_a_fail(tmp):
     check(not fails and "COULD NOT LOOK real MSBuild probe:" in out and "TimeoutExpired" in out,
           "an msbuild call that meets its deadline is could-not-look (%d fails)" % len(fails))
     fails, out = read("wrong")
-    check(len(fails) == 5 and "COULD NOT LOOK" not in out,
+    check(len(fails) == 6 and "COULD NOT LOOK" not in out,   # one per probe reading of the props
           "a wrong answer from an msbuild that runs stays a FAIL (%d fails)" % len(fails))
 
 
 def main():
     tmp = tempfile.mkdtemp(prefix="gv_guard_")
+    setting = os.path.join(tmp, "setting_16.props")   # these tests' installs read 1.6 as the expected version
+    _write(setting, "<Project><RimWorldExpectedVersion>1.6</RimWorldExpectedVersion>"
+                    "<RimWorldReferenceVersion>1.6</RimWorldReferenceVersion></Project>")
     os.environ.update(RM_GAME_VERSIONS_FILE=os.path.join(tmp, "game_versions.json"),
-                      RM_GAME_VERSION_CACHE=os.path.join(tmp, "ws_cache.json"))
+                      RM_GAME_VERSION_CACHE=os.path.join(tmp, "ws_cache.json"), RM_RIMWORLD_VERSION_FILE=setting)
     _write(os.environ["RM_GAME_VERSIONS_FILE"], '{"games": {}}')
     try:
         for fn in (t_the_expected_version_is_one_setting, t_a_reader_of_game_data_gets_the_expected_version,
                    t_a_workshop_mod_that_lost_the_version_rings,
                    t_no_copy_is_made_from_an_install_of_another_version,
                    t_a_kept_copy_takes_no_file_from_a_source_of_another_version,
+                   t_a_refresh_from_a_1_7_install_makes_a_whole_1_7_copy,
                    t_the_reading_counts_each_game_off_the_expected_version, t_the_standing_reading_rings_one_fixed_alarm,
                    t_the_build_reads_managed_assemblies_of_the_expected_version,
                    t_a_build_without_a_c_workshop_finds_the_workshop_mods_of_the_expected_version,
@@ -666,7 +800,8 @@ def main():
         try:
             for fn in (t_a_launch_of_a_game_of_another_version_is_refused, t_rw_game_up_refuses_game_a_of_another_version,
                        t_a_launch_of_a_game_of_the_expected_version_goes_on, t_a_game_may_be_kept_on_another_version,
-                       t_a_companion_build_for_a_game_of_another_version_is_refused):
+                       t_a_companion_build_for_a_game_of_another_version_is_refused,
+                       t_the_companion_targets_the_version_its_game_expects):
                 print("-- " + fn.__name__)
                 try:
                     fn(w)
