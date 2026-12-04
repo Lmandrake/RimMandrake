@@ -1,0 +1,11 @@
+{"test": "csharp_kernels (T_KERNEL_AND_CENSUS step 3)", "command": "DOTNET_ROLL_FORWARD=Major DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 dotnet run --project src/RimMandrake/Ignition/Source/SelfTest/RimMandrakeIgnition.SelfTest.csproj -c Release -- --cases src/RimMandrake/Ignition/Source/SelfTest/CaseTables", "rc": 0, "result": "PASS"}
+{"test": "validation_static", "command": "python3 -I src/RimMandrake/Ignition/validation.py", "rc": 0, "result": "PASS"}
+{"test": "validation_mock", "command": "python3 -I src/RimMandrake/Ignition/validation.py --mock", "rc": 0, "result": "PASS"}
+{"test": "surface", "command": "python3 -I src/RimMandrake/Ignition/selftest_ignition_surface.py", "rc": 0, "result": "PASS"}
+{"test": "surface_fields_current", "command": "python3 -I src/RimMandrake/Ignition/make_surface_fields.py --check", "rc": 0, "result": "PASS"}
+{"test": "fixture_defs_current", "command": "python3 -I src/RimMandrake/Ignition/make_fixture_defs.py --check", "rc": 0, "result": "PASS"}
+{"test": "ash_depth_provider", "command": "python3 -I /tmp/judge2/tools/run_ash_provider.py src/RimMandrake/Ignition/selftest_ignition.py src/RimMandrake/Ignition/Source/Game/DunesAdapter.cs", "rc": 0, "result": "PASS"}
+{"test": "case_tables (could not run: sim/model.py is not in the room)", "command": "python3 -I src/RimMandrake/Ignition/generate_case_tables.py --check", "rc": 1, "result": "FAIL"}
+{"test": "python_sim T_CONTINUOUS_PHYSICS (could not run: sim/model.py is not in the room)", "command": "python3 -I -m unittest discover -s design/specs/2026-12-01-ignition-engine-proof/sim -q", "rc": 1, "result": "FAIL"}
+{"test": "T_SCENE_DECISIONS (could not run: the Utils 'scene' library and CherryPicker.SHIP.xml are not in the room; run with the cut list stubbed)", "command": "python3 -I /tmp/judge2/tools/run_scenes.py src/RimMandrake/Ignition/selftest_ignition_scenes.py", "rc": 1, "result": "FAIL"}
+{"test": "test_table_current (could not run: the room's test_table.json has no 'bars' key)", "command": "python3 -I src/RimMandrake/Ignition/make_test_table.py --check", "rc": 1, "result": "FAIL"}
