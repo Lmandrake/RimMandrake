@@ -11,5 +11,18 @@
   "patch_sha": "0a05f69099214fd1",
   "rc": 1,
   "test_blob": "de658ed110d42915186c893e6010806286e884e9"
+ },
+ "embers/broad_fire_throws_farther_in_held_gale": {
+  "at": "2026-12-04T10:33:30Z",
+  "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only embers",
+  "file": "src/RimMandrake/Ignition/Source/SelfTest/KernelTests.cs",
+  "last": "IGNITION_KERNELS (embers): FAIL (6/8 passed, 2 failed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_EmberKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_EmberKernel.cs\n@@ -188,7 +188,7 @@\n         }\n \n         /// <summary>The share of a flight that meets the surface flow: 1 / (1 + Loft) (1 for a flight no column lofted).</summary>\n-        public static double SurfaceShare(EmberFlight flight) => 1.0 / (1.0 + Math.Max(0.0, flight.Loft));\n+        public static double SurfaceShare(EmberFlight flight) => 1.0; // PLANTED: a lofted flight meets the surface flow for its whole flight\n \n         /// <summary>The flight's ground velocity (cells per tick) in the wind that blows over it: the wind drift the\n         /// kernel adds each step plus the flight's own scatter. weather: the shared weather wind of the step; with it, a\n",
+  "patch_files": [
+   "src/RimMandrake/Ignition/Source/Kernel/RM_EmberKernel.cs"
+  ],
+  "patch_sha": "be3bd714475b05ff",
+  "rc": 1,
+  "test_blob": "277fe804b7627a96317e88b96ee43985ea01a5f7"
  }
 }
