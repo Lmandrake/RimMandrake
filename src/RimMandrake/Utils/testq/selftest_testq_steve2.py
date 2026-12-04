@@ -213,6 +213,11 @@ def t_steve2_off_while_the_games_share_a_log(r):
                   label, [(r.where(x), r.rec(x).get("host")) for x in (a, b)]))
         got = r.py("import testq; print(json.dumps(testq.steve2_on()))", RM_GAME_VERSIONS_FILE=vfile)
         check(got is False, "steve2-off-while-the-games-share-a-log: %s -> steve2_on() is False (%s)" % (label, got))
+        reading = r.py("import testq; print(json.dumps(testq.read_json(testq.q('steve_games.json'))))")
+        steve2 = (reading.get("games") or {}).get("Steve2", {}) if isinstance(reading, dict) else {}
+        check(steve2.get("state") == "off" and "Player.log" in (steve2.get("why") or ""),
+              "steve2-off-while-the-games-share-a-log: %s -> reading names Steve2 off and explains why (%s)" %
+              (label, steve2))
         r.drain()
         r.reset()
     got = r.py("import testq; print(json.dumps(testq.steve2_on()))")

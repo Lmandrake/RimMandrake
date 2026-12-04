@@ -106,7 +106,10 @@ def t_each_check_sees_its_fault():
         print("  mutant %-13s -> %s: %d found" % (name, want, len(hits)))
         if not hits:
             bad.append(name)
-    check("t_each_check_sees_its_fault", not bad, "%d mutant(s), not seen: %s" % (len(W.MUTANTS), bad or "none"))
+    guarded_hits = found(OUT["mut:no_reconcile_during_guard"], "JOB_STUCK")
+    if not any(v["detail"]["game"] == "Steve1" and v["detail"]["state"] == "running" for v in guarded_hits):
+        bad.append("no_reconcile_during_guard")
+    check("t_each_check_sees_its_fault", not bad, "%d mutant(s), not seen: %s" % (len(W.MUTANTS) + 1, bad or "none"))
 
 
 def t_shipped_lane_sweeps_clean():
@@ -135,6 +138,9 @@ def main():
     cases += [("ctrl:" + k, dict(reg, hours=min(reg["hours"], 11)), None) for k, (reg, _p, _c) in W.PLANTED.items()]
     cases += [("mut:" + k, reg, plant) for k, (reg, plant, _c) in W.MUTANTS.items()]
     cases += [("gate", None, False), ("gate_plant", None, True)]
+    cases.append(("mut:no_reconcile_during_guard",
+                  W.base(hours=0.5, steve1={"dur_min": [10, 10], "guard": [[0.1, 1]]}, steve2={"off": True}),
+                  "no_reconcile"))
     cases += W.regions(QUICK)
     OUT.update(W.sweep_all(cases))
     for t in (t_pause_with_no_end_found, t_one_refusal_repeated_found, t_account_gate_refusing_every_launch_found,

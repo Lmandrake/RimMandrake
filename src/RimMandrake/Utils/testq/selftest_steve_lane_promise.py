@@ -142,6 +142,13 @@ def t_the_promise_reading_goes_stale_only_for_a_free_game_beside_work():
     pend("J_G1", owner_gate="his look")
     at = stamp()
     check(fresh(at), "%s: only an owner-gated job pending, both idle -> rewritten (%s)" % (name, at))
+    clean()
+    pend("J_D1", not_before=until())
+    at = stamp()
+    with open(p("steve_games.json")) as f:
+        waiting = json.load(f).get("waiting")
+    check(fresh(at) and waiting == 0,
+          "%s: only a deferred job pending -> rewritten with no ready jobs (%s, waiting %s)" % (name, at, waiting))
     # Steve1 under its lane stop (lane_stop.on_finish: two equal endings in a row), Steve2 off, a job waits: Steve1 is
     # idle, but steve_lanes lists it not, so it may not take the job and is not free
     clean()

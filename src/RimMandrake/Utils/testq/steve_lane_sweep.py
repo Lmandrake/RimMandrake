@@ -369,7 +369,9 @@ class Checks:
             g = w.games[host]
             a = g.att.get(rec.get("attempt") or "")
             ended = a is None or a["lost"] or a["end"] <= w.t
-            held = g.win("unread") or g.win("guard")      # a result it cannot read, a guard a driver holds: they end
+            guard_retry_held = (a and not a["lost"] and a["outcome"] == "REFUSED" and a["cause"] == "GUARD_HELD"
+                                and not rec.get("cancel") and g.win("guard"))
+            held = g.win("unread") or guard_retry_held
             jid = rec["job"]["id"]
             key = (jid, rec.get("attempt"))     # a fresh attempt each pass (a worker that loses them) is not stuck
             self.stale[key] = self.stale.get(key, 0) + 1 if ended and not held else 0
