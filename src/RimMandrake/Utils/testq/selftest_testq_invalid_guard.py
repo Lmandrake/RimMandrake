@@ -204,6 +204,17 @@ def ops_checks():
     check(OW.invalid_share(d[:4]).get("m") == "ESTIMATE", "4 jobs are too few for a MEASURED share")
     check(OW.invalid_share([]).get("m") == "UNMEASURED", "no job is UNMEASURED, never 0")
     rules = json.load(open(str(FIXTURE_ROOT / "Utils/ops_watch_rules.json"), encoding="utf-8"))
+    # incident ops_watch-20261204122255: a lane with no finished job (the game work pause) read as a blind instrument.
+    # The instrument is not blind: steve.jobs_24h MEASURED 0 says why, so the silent rule must not ring on the share.
+    now = 1796388000.0
+    def silent_flags(pts):
+        return [f for f in OW.andon(pts, {}, {"steve.invalid_share_24h": now - 75 * 3600}, rules, now)
+                if f.get("rule") == "silent" and f.get("key") == "steve.invalid_share_24h"]
+    check(not silent_flags({"steve.invalid_share_24h": OW.invalid_share([]),
+                            "steve.jobs_24h": OW.M(0, "jobs finished, 24 h")}),
+          "an idle lane (jobs_24h MEASURED 0) is not a silent share")
+    check(len(silent_flags({"steve.invalid_share_24h": OW.invalid_share([])})) == 1,
+          "with no jobs_24h reading the share's silence still rings")
     tg = [t for t in rules["targets"] if t["key"] == "steve.invalid_share_24h"]
     check(len(tg) == 1 and tg[0].get("alarm") is True and tg[0]["op"] == ">=" and tg[0]["value"] <= 0.15,
           "the share has an alarm line at 15 %% or tighter: %s" % (tg[0] if tg else None))

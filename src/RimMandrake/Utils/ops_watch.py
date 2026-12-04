@@ -924,7 +924,9 @@ def invalid_share(d24):
         return U("testq/invalid_class.py would not load: %s" % e)
     s = IC.share(d24)
     if not s["jobs"]:
-        return U("no Steve-lane job finished in 24 h")
+        # an idle lane is not a blind instrument: steve.jobs_24h (MEASURED 0) carries the reading, and an idle lane
+        # that should work rings steve.idle_with_takeable_min (incident ops_watch-20261204122255: 75 h of "silent")
+        return dict(U("no Steve-lane job finished in 24 h"), judged_by="steve.jobs_24h")
     x = dict(jobs=s["jobs"], invalid=s["invalid"], **{k.lower(): v for k, v in sorted(s["by_class"].items())})
     if s["jobs"] < INVALID_SHARE_MIN_JOBS:
         return E(s["share"], "only %d job(s) in 24 h (< %d): too few for a share" % (s["jobs"], INVALID_SHARE_MIN_JOBS),
