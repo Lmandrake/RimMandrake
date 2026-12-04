@@ -13,10 +13,15 @@ the testing burden."
 | part 1, scope: preflight and builder.md reads | 60 | 1,653 | 58,782 |
 | part 1, scope: the read hook aims git children right; first background row | 54 | 1,254 | 47,259 |
 | part 2, speed: tests stop reading live state; two whole-tree runs leave the settings test | 54 | 771 | 33,183 |
-| parts 2 to 5: five more fast tests, two more background rows | **52** | **688** | **29,017** |
+| parts 2 to 5: five more fast tests, two more background rows | 52 | 688 | 29,017 |
+| part 2, batch 3: seven more tests read a ledger of their own | 52 | 647 | 27,101 |
+| part 2, batch 4: nine tests drop work no case needs; `control.call_sites` prefilter | 51 | 437 (515) | 19,513 (21,496) |
+| part 2, batch 5: ask_lane, time-budget lint scope, scene row lint | **51** | **386 (453)** | **18,253 (20,173)** |
 
-All rows are ESTIMATE: a replay of the selection, costed by measured seconds. The cut is 29% of the tests and 64% of
-the pipeline-test seconds of a median wide publish. For scale (MEASURED, door records of the same 35 publishes): the
+All rows are ESTIMATE: a replay of the selection, costed by measured seconds. The cut is 30% of the tests and 80% of
+the pipeline-test seconds of a median wide publish (77% by the conservative figures in brackets). A figure in brackets
+keeps each test of that batch at its door median, scaled by its own after/before ratio measured alone; the figure
+before it uses seconds measured under the read hook, six tests in parallel (`diet/seconds_after_speed.json`). For scale (MEASURED, door records of the same 35 publishes): the
 whole-tree checks took a median of 140 s, and the pipeline tests as they ran took a median of 2,280 s.
 
 ### How the replay measures
@@ -85,6 +90,39 @@ and repaired two things in `061131db2cb`: the read hook now also counts a Python
 The common repair is `selftest_maturation.own_world(tmp)`: the process reads an empty ledger and an empty run-record
 folder of its own. A case that needs a ledger or a record writes its own.
 
+### Part 2, continuation (2026-12-04, batches 3 to 5; each test red on one planted fault, then restored)
+
+Commits on main: `26e566132c6` (batch 3), `133023a5a54` (batch 4), `2165a2efdb8` (batch 5). Seconds MEASURED alone,
+the HEAD copy and the change run side by side in one parallel batch; same verdicts and case counts.
+
+| test | before | after | where the seconds went | the planted fault that turns it red |
+|---|---:|---:|---|---|
+| `selftest_guiding_prose.py` | 54 s | 19 s | the live ledger (`detached_helper.order_hold`) | `check_text` finds no faults |
+| `selftest_one_mod_rule.py` | 16 s | 2.4 s | the live ledger and run records | `one_mod_gate` admits every mod |
+| `selftest_offline_stage_road_back.py` | 21 s | 0.8 s | the same; a HEAD copy also went red once on the live `pipe off game:ArchBig` | `game_takeable` true at Stage 3 |
+| `selftest_game_deploy_unit.py` | 17 s | 10 s | the live ledger | the deploy unit renamed |
+| `selftest_pipeline_control.py` | 14.8 s | 12.2 s | the live ledger (the rest: two tree censuses) | "=>" printed for "->" |
+| `selftest_effort_ladder.py` | 11.1 s | 11.6 s | no change: a tree census, not the ledger | Opus table effort xhigh |
+| `selftest_spend_blind_agents.py` | 14.4 s | 2.4 s | the live Pyrelands in-game brief: 81 git calls; now the fixture mods | an in-game brief line "Spend what is left." |
+| `selftest_new_machinery_review.py` | 35 s | 0.7 s | `git log -1 origin/main -- <path>` for fixture paths that never existed: a walk of the whole history, 8 times | `holds` returns 0 |
+| `selftest_fresh_reader.py` | 40 s | 0.6 s | the lane brief ran `list_effect.py`'s real tests, twice | the lane's reader block empty |
+| `selftest_boundary_check.py` | 22 s | 2.4 s | the legacy import-closure selector over all 370 rows; now `publish.pipeline_delta` on an empty read store | the row without its `boundary.md` input |
+| `selftest_publish_delta.py` | 24 s | 16.5 s | the import closure of each tree check, built again for each of 8 cases | `tree_selection` ignores the import graph |
+| `selftest_work_starters_census.py` | 28 s | 18 s | `start_calls` of every file, again in each of 7 censuses | `start_calls` finds nothing |
+| `selftest_account_plan_sweep.py` | 30 s | 18 s | two plant runs swept every region; the check reads one | the sweep never flags FALSE_PENDING |
+| `selftest_control.py` (+ `control.call_sites`) | 53 s | 42 s | `call_sites` parsed every .py; now only text that holds "systemd" (new case: a split literal) | the filter on "systemd-run" |
+| `selftest_control_settings.py` | 45 s | 30 s | `setting_readers(ROOT)` scanned twice; a 10 h stale-copy simulation (now 4 h) | `setting_readers` yields nothing |
+| `selftest_maturation_dispatch.py` | 29 s | 17 s | `ops_watch.c_maturation` read the live user journal (journalctl) 5 times | the idle reading 0 |
+| `testq/selftest_ask_lane.py` | 33.5 s | 0.5 s | `modset_builder.scan`: about 4,100 `About.xml` on the Windows drive, 3 times | `ask.py` never says HOLD |
+| `selftest_time_budget_lint.py` (+ `time_budget_lint.scope_files`) | 10.5 s | 3.5 s | 27 million fnmatch calls; now one compiled pattern (new case: equal to fnmatch on a sample) | the patterns lose their end anchor |
+| `selftest_scene_library.py` | 12.3 s | 1.9 s | the row lint parsed every tracked .py | a planted scene with `def row` and a bare `scene.judge` is found |
+
+`selftest_maturation.py` reads no ledger (its 16 s are its four mode children); it stays on the list of ledger readers
+only because no case was changed. The fresh read of the three batches (sealed 2026-12-04 2:26 AM PST, commit
+`e4c2915cae6`) passed 5 files and closed 9 test gaps and 1 test fault in the read files. `control.py`,
+`time_budget_lint.py` and `selftest_control.py` carry older FLAGGED marks, so no second read was made of them; their
+weekly examination reads them (`code_review_status.py list --flagged`).
+
 ### Part 3, merge
 
 - `selftest_control_settings.py` ran `selftest_work_starters_census.py` whole inside its own promise test. That file
@@ -123,18 +161,28 @@ tip like every row and raises the door alarm on a red. Promise `a_background_row
   `CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`. What a late red can let through: a few hours in which a newly landed gate
   refuses a Conductor act. To undo: delete its `background` key
   (`src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_conductor_authority.py.json`).
-- **The next speed lever, not done here: 66 more tests read the live ledger** through production readers
-  (`diet/tests_that_read_the_live_ledger.txt`). Each one costs about 2 s for each ledger read, and its result depends on
-  live state. The repair is the call to `own_world` at the start of each test, then one planted fault per test. The 9
-  tests done here kept every case. The largest left: `selftest_seat_restart.py` (32 s), `selftest_detached_helper.py`
-  (32 s), `wake_his_words_accept.py` (30 s), `selftest_offline_stage_road_back.py` (29 s), `selftest_one_mod_rule.py`
-  (29 s). A next run can take the list whole. A door-wide default (the door runs every pipeline test on an empty ledger
-  unless the row asks for the real one) would cover them all, but it changes the code path of every test at once.
+- **What is left above the stop line** (1% of a median wide publish, 6.9 s; door seconds, scaled where changed, times
+  the selections in the 35 publishes, divided by 35; an upper bound, since a change saves part of a test):
+  `selftest_control_settings.py` 52 (its two migration-time cases are 16 s alone, next bullet),
+  `selftest_control.py` 37 (67 `pipe` CLI children and `wait_for`), `selftest_publish_delta.py` 37 (fixture publishes
+  in real git repos), `selftest_account_plan_sweep.py` 23 (the simulated week is the subject),
+  `selftest_maturation_dispatch.py` 22 (spread over many cases), `selftest_launch_permissions.py` 16 and
+  `selftest_effort_ladder.py` 10.5 (each mostly a census of every launch in the tree, selected by every publish: a
+  candidate background row, with its harm named), `selftest_work_starters_census.py` 13, `selftest_treecheck_slots.py`
+  12, `selftest_lane_sweep.py` 10 (102 `detached_helper.py finish` children: the reap that the sweep simulates; a cut
+  changes what it simulates). `selftest_door_reads.py` (door median 129 s) runs in 2 s alone: its door seconds are
+  contention, not its own work.
+- **59 tests still read the live ledger** through production readers (`diet/tests_that_read_the_live_ledger.txt`).
+  Each costs about 2 s for each ledger read, and its result depends on live state. The repair is the call to
+  `own_world` at the start of each test, then one planted fault per test; it paid on 16 tests and on none of
+  `selftest_effort_ladder.py` (its cost is a census). A door-wide default (every pipeline test on an empty ledger
+  unless its row asks for the real one) would cover them all, but it changes the code path of every test at once.
 - **Records of older code still select.** `door_reads.observed_input` reads up to 16 records of a test, of any code
   version. Reading only the newest record cut the replay by 4% (1,927 to 1,846 test-seconds, ESTIMATE). The newest
   record can come from a candidate that never landed, so this is a selection-safety call, not taken here.
 - **Promise tests of a finished migration.** `selftest_control_settings.py` keeps the migration-time promises of
-  group 3 (`t_each_group_3_step_shows_equal_decisions_before_it_lands`, 10 s; `..._has_a_tested_undo`) on
+  group 3 (`t_each_group_3_step_shows_equal_decisions_before_it_lands`, 6 s alone; `..._has_a_tested_undo`) and
+  `t_each_migration_step_keeps_every_launch_decision` (10 s alone, two lane sweeps of old file against store) on
   `2026-11-29-one-control-store/boundary.md`. All seven steps have landed. Retiring those promises is a change to the
   page. It is not done here.
 - **A test gap, not filed:** in `list_dispatch.host_facts`, the host's own count of live runs (`run_host.live_units`)
