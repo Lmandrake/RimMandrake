@@ -48,6 +48,8 @@
     <Compile Include="PngAlpha.cs" />
     <Compile Include="..\Core\WallLampFacing.cs" />
     <Compile Include="..\Core\HoleEntry.cs" />
+    <Compile Include="..\Core\UvRun.cs" />
+    <Compile Include="UvRunChecks.cs" />
     <Compile Include="SwitchOffChecks.cs" />
     <Compile Include="SwitchLightChecks.cs" />
     <Compile Include="KinkChecks.cs" />

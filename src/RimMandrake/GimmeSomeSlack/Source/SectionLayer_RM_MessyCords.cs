@@ -195,24 +195,59 @@ namespace RimMandrake.GimmeSomeSlack
             if (!bounds.Contains(c)) bounds = bounds.Encapsulate(c);
         }
 
+        // Per ribbon scratch (main thread: section regeneration and the component's per-frame meshes), so a cut ribbon allocates nothing.
+        [ThreadStatic] private static List<double> uScratch;
+        [ThreadStatic] private static List<UvRun.Station> stScratch;
+        [ThreadStatic] private static List<Vector3> lScratch, rScratch;
+        [ThreadStatic] private static List<byte> aScratch;
+
+        /// <summary>u along the cord at each point: S0 quarter repeats, then one repeat every `tile` cells. The ribbon is cut where u crosses a
+        /// whole number (Core/UvRun), so no quad asks the sampler to wrap: 1.7's Map/Transparent clamps `_MainTex`, and a u past 1 drew the
+        /// picture's last column along the whole cord (RIMMANDRAKE_FIX_GIMMESOMESLACK_GROUND_CORDS_FLAT_ON_ONE_SEVEN).</summary>
+        private static List<UvRun.Station> CutStations(List<V2> pts, double s0, double tile)
+        {
+            List<double> u = uScratch ?? (uScratch = new List<double>());
+            List<UvRun.Station> st = stScratch ?? (stScratch = new List<UvRun.Station>());
+            u.Clear();
+            double cur = s0 * 4.0;
+            for (int i = 0; i < pts.Count; i++)
+            {
+                if (i > 0) cur += V2.Dist(pts[i - 1], pts[i]) / tile;
+                u.Add(cur);
+            }
+            UvRun.Stations(u, st);
+            return st;
+        }
+
+        private static Vector3 At(List<Vector3> side, UvRun.Station s) =>
+            s.I == 0 ? side[0] : Vector3.LerpUnclamped(side[s.I - 1], side[s.I], (float)s.T);
+
         /// <summary>The same ribbon as Ribbon, written into plain lists (the component's per-frame meshes use it).</summary>
         internal static void RibbonInto(List<Vector3> verts, List<Vector2> uvs, List<int> tris, List<V2> pts, float width, float y, double s0, double aspect = 4.0)
         {
             if (pts.Count < 2) return;
             int start = verts.Count;
             float hw = width / 2f;
-            double tile = width * aspect, u = s0 * 4.0;   // one texture repeat spans `aspect` widths (CordMaterials.Aspect)
+            double tile = width * aspect;   // one texture repeat spans `aspect` widths (CordMaterials.Aspect)
+            List<Vector3> ls = lScratch ?? (lScratch = new List<Vector3>()), rs = rScratch ?? (rScratch = new List<Vector3>());
+            ls.Clear(); rs.Clear();
             for (int i = 0; i < pts.Count; i++)
             {
                 Geo.TanNorm(pts, i, out V2 t, out V2 n);
-                if (i > 0) u += V2.Dist(pts[i - 1], pts[i]) / tile;
                 V2 l = pts[i] + n * hw, r = pts[i] - n * hw;
-                verts.Add(new Vector3((float)l.X, y, (float)l.Z));
-                verts.Add(new Vector3((float)r.X, y, (float)r.Z));
-                uvs.Add(new Vector2((float)u, 1f));
-                uvs.Add(new Vector2((float)u, 0f));
-                if (i == 0) continue;
-                int a = start + 2 * (i - 1);
+                ls.Add(new Vector3((float)l.X, y, (float)l.Z));
+                rs.Add(new Vector3((float)r.X, y, (float)r.Z));
+            }
+            List<UvRun.Station> st = CutStations(pts, s0, tile);
+            for (int k = 0; k < st.Count; k++)
+            {
+                UvRun.Station s = st[k];
+                verts.Add(At(ls, s));
+                verts.Add(At(rs, s));
+                uvs.Add(new Vector2((float)s.U, 1f));
+                uvs.Add(new Vector2((float)s.U, 0f));
+                if (s.Opens) continue;
+                int a = start + 2 * (k - 1);
                 tris.Add(a); tris.Add(a + 2); tris.Add(a + 3);
                 tris.Add(a); tris.Add(a + 3); tris.Add(a + 1);
             }
@@ -313,34 +348,43 @@ namespace RimMandrake.GimmeSomeSlack
             if (pts.Count < 2) return 0;
             LayerSubMesh sm = GetSubMesh(mat);
             int start = sm.verts.Count;
-            if (start + 2 * pts.Count > MaxMeshVerts) { OverflowDrops++; return 0; }   // 16-bit index mesh: drop, never corrupt (counted: GPT review #15)
             float hw = width / 2f;
             double tile = width * CordMaterials.Aspect(mat);   // one texture repeat spans the texture's own width over height, in strand widths
-            double u = s0 * 4.0;
+            List<UvRun.Station> st = CutStations(pts, s0, tile);
+            if (start + 2 * st.Count > MaxMeshVerts) { OverflowDrops++; return 0; }   // 16-bit index mesh: drop, never corrupt (counted: GPT review #15)
+            List<Vector3> ls = lScratch ?? (lScratch = new List<Vector3>()), rs = rScratch ?? (rScratch = new List<Vector3>());
+            List<byte> al = aScratch ?? (aScratch = new List<byte>());
+            ls.Clear(); rs.Clear(); al.Clear();
             for (int i = 0; i < pts.Count; i++)
             {
                 Geo.TanNorm(pts, i, out V2 t, out V2 n);
-                if (i > 0) u += V2.Dist(pts[i - 1], pts[i]) / tile;
                 // a shadow grows out from under its strand where the strand leaves a fitting (ShadowGrow)
                 float g = grow != null && i < grow.Length ? grow[i] : 1f;
                 double hwi = grow == null ? hw : (StrandWidth + (width - StrandWidth) * g) / 2f;
                 float ox = offset.x * g, oz = offset.y * g;
                 V2 l = pts[i] + n * hwi, r = pts[i] - n * hwi;
-                sm.verts.Add(new Vector3((float)l.X + ox, y, (float)l.Z + oz));
-                sm.verts.Add(new Vector3((float)r.X + ox, y, (float)r.Z + oz));
-                sm.uvs.Add(new Vector3((float)u, 1f, uvz));
-                sm.uvs.Add(new Vector3((float)u, 0f, uvz));
-                byte al = alpha != null && i < alpha.Length ? alpha[i] : (byte)255;
-                sm.colors.Add(new Color32(255, 255, 255, al));
-                sm.colors.Add(new Color32(255, 255, 255, al));
+                ls.Add(new Vector3((float)l.X + ox, y, (float)l.Z + oz));
+                rs.Add(new Vector3((float)r.X + ox, y, (float)r.Z + oz));
+                al.Add(alpha != null && i < alpha.Length ? alpha[i] : (byte)255);
                 Grow(pts[i].X, pts[i].Z);
-                if (i == 0) continue;
-                int a = start + 2 * (i - 1);
+            }
+            for (int k = 0; k < st.Count; k++)
+            {
+                UvRun.Station s = st[k];
+                sm.verts.Add(At(ls, s));
+                sm.verts.Add(At(rs, s));
+                sm.uvs.Add(new Vector3((float)s.U, 1f, uvz));
+                sm.uvs.Add(new Vector3((float)s.U, 0f, uvz));
+                byte a8 = s.I == 0 ? al[0] : (byte)Math.Round(al[s.I - 1] + (al[s.I] - al[s.I - 1]) * s.T);
+                sm.colors.Add(new Color32(255, 255, 255, a8));
+                sm.colors.Add(new Color32(255, 255, 255, a8));
+                if (s.Opens) continue;
+                int a = start + 2 * (k - 1);
                 // previous-left, current-left, current-right, previous-right
                 sm.tris.Add(a); sm.tris.Add(a + 2); sm.tris.Add(a + 3);
                 sm.tris.Add(a); sm.tris.Add(a + 3); sm.tris.Add(a + 1);
             }
-            return 2 * pts.Count;
+            return 2 * st.Count;
         }
 
         /// <summary>A decal quad centred on p, its +X (the art's long axis) turned to angle (radians, CCW).</summary>

@@ -39,6 +39,7 @@
     <Compile Include="TipSparks.cs" />
     <Compile Include="SwitchLightDraw.cs" />
     <Compile Include="Core\HoleEntry.cs" />
+    <Compile Include="Core\UvRun.cs" />
     <Compile Include="Core\WallLampFacing.cs" />
     <Compile Include="Aerial\Graphic_WallLampLook.cs" />
     <Compile Include="Core\SwitchLight.cs" />

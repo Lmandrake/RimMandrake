@@ -96,6 +96,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             if (args.Contains("--line-restyle-only")) { LineRestyleChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (line restyle only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--reach-only")) { StyleStage2Checks.Run(); StyleReachChecks.Run(); BatchedLinkStyleMergeChecks.Run(); LineRestyleChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (style reach only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--wallplugs-only")) { int wpd = Array.IndexOf(args, "--wallplug-dump"); int wps = Array.IndexOf(args, "--wallplug-seeds"); WallPlugChecks.Run(wpd >= 0 ? args[wpd + 1] : null, wps >= 0 ? int.Parse(args[wps + 1]) : 2, wps >= 0 ? 101 : 71); Console.WriteLine($"{checks - fails}/{checks} checks passed (wall plugs only)"); return fails == 0 ? 0 : 1; }
+            if (args.Contains("--uvrun-only")) { UvRunChecks.Run(); UvRunChecks.Plant(); Console.WriteLine($"{checks - fails}/{checks} checks passed (ribbon never wraps only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--holes-only")) { HoleEntryChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (cord enters hole only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--joins-only")) { StubJoinChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (stub joins only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--endkind-only")) { CordEndKindChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (end kind + slope only)"); return fails == 0 ? 0 : 1; }
@@ -191,6 +192,7 @@ TexPathChecks.Run();           // RIMMANDRAKE_TRACE_GSS_ILLEGAL_PATH_ONLY_ON_FIR
             KinkChecks.Run();              // T_NO_KINK_OFFLINE (his walk 2026-11-22, station 3): no ground cord kinks where nothing forces it: KinkChecks.cs
             StubJoinChecks.Run();          // RIMMANDRAKE_BIND_SLACK_STUB_ANGLE_RULE_FOURTH_ASK (owner 2026-11-16): position AND slope at every stub
             HoleEntryChecks.Run();         // the walk of 2026-11-24, stations 33 and 12: a cord is drawn into the black of its hole
+            UvRunChecks.Run(); UvRunChecks.Plant();   // RimWorld 1.7 clamps Map/Transparent: a cord ribbon is cut so its u never passes 1 (UvRunChecks.cs)
             WallPlugChecks.Run();          // RIMMANDRAKE_STRAIGHTEN_SLACK_CORD_WHERE_IT_LEAVES_WALL_PLUG_HE_SAW_IT_LIVE (owner 2026-11-23): straight out of every wall plug
             LiveEndSweepChecks.Run();      // RIMMANDRAKE_INVENT_SLACK_LIVE_END_GREEN_BY_THIN_MARGIN: every live cut end the game can lay, by the three bars, with margin
             CordEndKindChecks.Run(scenes); // RIMMANDRAKE_FIX_SLACK_CORD_ENDS_OWNER_CAUGHT_TWO (owner look 2026-11-16): CordEndKindChecks.cs
