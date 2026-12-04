@@ -163,6 +163,12 @@ def t_a_read_the_hook_cannot_see_is_unknown(tmp):
     cases = {
         "a Python child without the hook": "import subprocess, sys\nsubprocess.run([sys.executable, '-c', '1'], env={'PATH': '/usr/bin'})\n",
         "a Python child that skips it (-I)": "import subprocess, sys\nsubprocess.run([sys.executable, '-I', '-c', '1'])\n",
+        "a Python child without the read root": "import os, subprocess, sys\n"
+        "env = dict(os.environ)\ndel env['RM_DOOR_READS_ROOT']\n"
+        "subprocess.run([sys.executable, '-c', \"open('a.txt').read()\"], env=env, check=True)\n",
+        "a Python child with a different read root": "import os, subprocess, sys\n"
+        "env = dict(os.environ, RM_DOOR_READS_ROOT='/dev')\n"
+        "subprocess.run([sys.executable, '-c', \"open('a.txt').read()\"], env=env, check=True)\n",
         # -s prints each file's blob: a listing of the contents, not of the names
         "git ls-files -s in the tree": "import subprocess\nsubprocess.run(['git', 'ls-files', '-s'], capture_output=True)\n",
         "git ls-files --others in the tree": "import subprocess\nsubprocess.run(['git', 'ls-files', '--others'], "

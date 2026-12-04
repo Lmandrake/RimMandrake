@@ -1022,6 +1022,8 @@ def t_archmagi_sends_one_whole_copy(tmp):
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan"):
             S.migrate(step, root=stage, p=db)
         t0 = 1800000000.0
+        scope, until = "item:SELFTEST_TIMED_OFF", t0 + 600
+        switched = C.switch(scope, True, "snapshot timed switch", until=until, p=db, now=t0 - 1)
         payload = SNAP.build(p=db, now=t0)
         assert payload["schema"] == SNAP.SCHEMA_VERSION and payload["sent_at"] == t0
         assert payload["rev"] == C.rev(C.read(db))
@@ -1054,6 +1056,9 @@ def t_archmagi_sends_one_whole_copy(tmp):
         assert dest.is_file() and not [f for f in dest.parent.iterdir() if f.name.startswith(".snapshot.")]
         written = json.loads(dest.read_text(encoding="utf-8"))
         assert written == payload
+        live_switch = next((row for row in written.get("switches", []) if row["scope"] == scope), None)
+        assert live_switch and live_switch["until"] == until, live_switch
+        assert written.get("last_act_at") == switched["act"]["ts"], written.get("last_act_at")
         assert json.loads(reading.read_text(encoding="utf-8"))["verdict"] == "pushed"
         # Truncated SSH payload must fail non-zero and leave the previous good snapshot intact.
         trunc_cmd = shlex.quote(sys.executable) + seen_cmds[0][0][-1][len("python3"):]

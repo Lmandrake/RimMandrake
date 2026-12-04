@@ -21,6 +21,7 @@ def _install():
     out, root = os.environ.get("RM_DOOR_READS"), os.environ.get("RM_DOOR_READS_ROOT")
     if not out or not root:
         return
+    configured_root = root
     root = os.path.realpath(root)
     pre = root.rstrip(os.sep) + os.sep
     try:
@@ -74,7 +75,8 @@ def _install():
         if is_py(exe):
             e = env if env is not None else os.environ
             try:
-                hooked = e.get("RM_DOOR_READS") == out and HERE in (e.get("PYTHONPATH") or "").split(os.pathsep)
+                hooked = (e.get("RM_DOOR_READS") == out and e.get("RM_DOOR_READS_ROOT") == configured_root
+                          and HERE in (e.get("PYTHONPATH") or "").split(os.pathsep))
             except AttributeError:
                 hooked = False
             if not hooked:
