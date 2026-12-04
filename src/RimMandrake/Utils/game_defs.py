@@ -140,8 +140,8 @@ def read_ours(src):
 
 
 class GameDefs(object):
-    """The accessor over one cut list, one def index, one full list and one source tree. Each is read once, when first
-    needed; a part that cannot be read makes every answer that needs it UNMEASURED."""
+    """The accessor over one cut list, one def index, one full list and one source tree. The index, full list and cuts are read once.
+    Post-cut lookups and censuses read our source once per operation."""
 
     def __init__(self, index=INDEX, cuts=None, full_list=FULL, src=SRC):
         self.index_path, self.full_path, self.src = index, full_list, src
@@ -246,6 +246,7 @@ class GameDefs(object):
         if cuts.cut(def_type, def_name):
             return Answer("CUT", "the SHIP Cherry Picker list cuts %s/%s, and every mod list loads it: the game does not "
                                  "have it" % (def_type, def_name))
+        self._ours = None
         return Answer(*self.defined(def_type, def_name))
 
     def census(self):
@@ -254,6 +255,7 @@ class GameDefs(object):
         cuts = self.cuts()
         if cuts is None:
             raise IOError(self._cuts_err)
+        self._ours = None
         orphans, unmeasured, by_pkg, not_frozen = [], [], collections.Counter(), 0
         for key in sorted(cuts.keys):
             t, n = key.split("/", 1)

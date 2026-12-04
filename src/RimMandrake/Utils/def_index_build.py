@@ -181,10 +181,7 @@ def build(frozen, full_capture, full_list_path, roots):
     rows = {}
 
     def add(t, n, pid, src):
-        r = rows.setdefault((t, n), [pid, set()])
-        if not r[0] and pid:
-            r[0] = pid
-        r[1].add(src)
+        rows.setdefault((t, n, pid), set()).add(src)
     for (t, n), pid in capture_rows(frozen).items():
         add(t, n, pid, "F")
     for (t, n), pid in capture_rows(full_capture).items():
@@ -207,7 +204,7 @@ def build(frozen, full_capture, full_list_path, roots):
         "rows": str(len(rows)),
     }
     lines = ["# %s: %s" % kv for kv in head.items()]
-    lines += ["%s\t%s\t%s\t%s" % (t, n, pid or "", "".join(sorted(src))) for (t, n), (pid, src) in sorted(rows.items())]
+    lines += ["%s\t%s\t%s\t%s" % (t, n, pid or "", "".join(sorted(src))) for (t, n, pid), src in sorted(rows.items())]
     return "\n".join(lines) + "\n", head
 
 

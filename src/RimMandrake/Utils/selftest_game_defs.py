@@ -13,6 +13,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -110,6 +111,56 @@ def t_a_def_of_our_source_is_in_the_game():
     check(a.verdict == "IN_GAME" and "Ours" in a.why, "a-def-of-our-source-is-in-the-game (%s)" % (a,))
 
 
+def t_source_is_read_again_on_the_next_call():
+    g = planted(ROWS, [], ["core"])
+    with patch.object(G, "_DEFAULT", [g]):
+        before = G.in_game("ThingDef", "RM_New")
+        mod = os.path.join(g.src, "RimMandrake", "Ours")
+        write(os.path.join(mod, "About", "About.xml"), "<ModMetaData><packageId>our.mod</packageId></ModMetaData>")
+        write(os.path.join(mod, "Defs", "new.xml"), "<Defs><ThingDef><defName>RM_New</defName></ThingDef></Defs>")
+        after = G.in_game("ThingDef", "RM_New")
+    check(before.verdict == "ABSENT" and after.yes, "source refreshed between public calls (%s -> %s)" % (before, after))
+
+
+def t_index_keeps_capture_package_ids():
+    import def_index_build as B
+    with tempfile.TemporaryDirectory() as d:
+        for cap, pid in (("frozen", "old.mod"), ("current", "new.mod")):
+            write(os.path.join(d, cap, "defs", "ThingDef.json"),
+                  json.dumps({"defs": [{"defName": "Hat", "packageId": pid}]}))
+            write(os.path.join(d, cap, "manifest.json"), json.dumps({"mods": [{"packageId": pid}]}))
+        full = write(os.path.join(d, "full.xml"), modsconfig(["new.mod"]))
+        rows, _head = B.build(os.path.join(d, "frozen"), os.path.join(d, "current"), full, [d])
+        index = write(os.path.join(d, "index.gz"), rows, gz=True)
+        got = G.GameDefs(index=index, cuts=CP.Cuts([], None, "planted"), full_list=full, src=d).ask("ThingDef", "Hat")
+        check(got.yes and "new.mod" in got.why, "current capture keeps its package attribution (%s)" % (got,))
+
+
+def t_malformed_ship_is_unmeasured():
+    g = planted(ROWS, [], ["core"])
+    ship_path = write(os.path.join(g.src, "SHIP.xml"), ship(["ThingDef/Hat"]).replace("</SettingsBlock>", ""))
+    with patch.object(CP, "SHIP", ship_path):
+        g._cuts = None
+        got = g.ask("ThingDef", "Hat")
+    check(got.verdict == "UNMEASURED" and "could not be read" in got.why, "malformed SHIP XML (%s)" % (got,))
+
+
+def t_sweep_refuses_unmeasured_decisions():
+    import cherrypick_build as CB
+    g = planted(ROWS, ["ThingDef/Hat"], ["core", "new.mod"], seen=["core"])
+    with tempfile.TemporaryDirectory() as d:
+        config = ship(["ThingDef/Hat"])
+        anchor = write(os.path.join(d, "ship.xml"), config)
+        freeze = write(os.path.join(d, "freeze.xml"), config)
+        raw = json.dumps({"category": "items", "cut": ["NewHat"]})
+        decisions = write(os.path.join(d, "decisions_items.json"), raw)
+        with patch.multiple(CB, RATIFIED=anchor, FREEZE_COPY=freeze, DECISIONS=decisions):
+            rc = CB.sweep(apply=True, g=g)
+        with open(decisions, encoding="utf-8") as f:
+            unchanged = f.read() == raw
+        check(rc == 2 and unchanged, "sweep preserves unmeasured decisions (exit %s, unchanged %s)" % (rc, unchanged))
+
+
 def t_an_unreadable_index_is_unmeasured():
     g = planted(ROWS, [], ["core"])
     g.index_path = os.path.join(tempfile.mkdtemp(), "missing.tsv.gz")
@@ -185,6 +236,23 @@ def t_a_small_list_without_cherry_picker_fails():
     check(not SL.judge({}, None, base + ["owlchemist.cherrypicker"], {}, set(), frozenset())[0], "...and with it, passes")
 
 
+def t_small_list_entry_points_refuse_missing_cherry():
+    import small_list as SL
+    base = ["ludeon.rimworld", *SL.DLC, SL.ZOOMS[0], SL.CHARACTER_EDITOR]
+    with tempfile.TemporaryDirectory() as root:
+        for mod in ("A", "B"):
+            write(SL.spec_path(root, mod), json.dumps({"tier": mod.lower()}))
+            write(os.path.join(root, "src", "RimMandrake", mod, "About", "About.xml"), "<ModMetaData/>")
+        with patch.multiple(SL, resolve=lambda *_: (base, []), scan=lambda: {},
+                            folded=lambda *_: set(), full_list=lambda *_: set(), REPO=root,
+                            with_our_names=lambda *_: {}), patch.object(SL, "joint_tier", return_value="joint__a__b"):
+            for args in (["check", "--mod", "A"], ["check-joint", "A", "B"]):
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    rc = SL.main(args)
+                check(rc == 1 and SL.CHERRY in out.getvalue() and "want" in out.getvalue(),
+                      "%s refuses a list without Cherry Picker (exit %s)" % (args[0], rc))
+
+
 # ------------------------------------------------------------------ the callers
 def t_the_scene_library_asks_the_accessor():
     import scene_names as SN
@@ -238,12 +306,16 @@ def t_the_lint_refuses_a_new_direct_lookup():
     d = tempfile.mkdtemp(prefix="lint_de_")
     write(os.path.join(d, "src", "RimMandrake", "Utils", "new_lookup.py"),
           "from game_paths import DEF_DUMP\nimport os\nprint('Hat' in os.listdir(DEF_DUMP))\n")
-    write(os.path.join(d, "src", "RimMandrake", "Utils", "asks.py"), "import game_defs\nfrom game_paths import DEF_DUMP\n")
+    write(os.path.join(d, "src", "RimMandrake", "Utils", "asks.py"), "import game_defs\nfrom game_paths import DEF_DUMP\n"
+          "print(game_defs.in_game('ThingDef', 'Hat').yes)\n")
+    write(os.path.join(d, "src", "RimMandrake", "Utils", "unused.py"),
+          "import game_defs\nfrom def_diff import iter_live_defs\n"
+          "print(any(d['defName'] == 'Hat' for d in iter_live_defs('ThingDef.json')))\n")
     write(os.path.join(d, "src", "RimMandrake", "Utils", "old.py"), "x = 'defs.sqlite'\n")
     write(os.path.join(d, "src", "RimMandrake", "Utils", "plain.py"), "print('no dump here')\n")
     bl = write(os.path.join(d, "baseline.json"), json.dumps({"files": {"src/RimMandrake/Utils/old.py": "reads fields"}}))
     bad = L.lint(d, baseline=bl)
-    check([b[0] for b in bad] == ["src/RimMandrake/Utils/new_lookup.py"] and "game_defs" in bad[0][1],
+    check([b[0] for b in bad] == ["src/RimMandrake/Utils/new_lookup.py", "src/RimMandrake/Utils/unused.py"] and "game_defs" in bad[0][1],
           "the-lint-refuses-a-new-direct-lookup, with the repair (%s)" % bad)
 
 
@@ -256,9 +328,11 @@ def t_the_lint_passes_the_tree():
 def main():
     for t in [t_a_cut_def_is_not_in_the_game, t_a_kept_def_is_in_the_game, t_the_answer_is_typed,
               t_a_def_of_a_retired_mod_is_not_in_the_game, t_a_def_that_no_mod_defines_is_absent, t_a_def_of_our_source_is_in_the_game,
+              t_source_is_read_again_on_the_next_call, t_index_keeps_capture_package_ids,
+              t_malformed_ship_is_unmeasured, t_sweep_refuses_unmeasured_decisions,
               t_an_unreadable_index_is_unmeasured, t_a_mod_the_index_has_not_seen_makes_absence_unmeasured,
               t_the_census_reads_zero_orphans, t_the_census_counts_a_planted_orphan, t_the_three_sources_agree,
-              t_every_tier_loads_cherry_picker, t_a_small_list_without_cherry_picker_fails, t_the_scene_library_asks_the_accessor,
+              t_every_tier_loads_cherry_picker, t_a_small_list_without_cherry_picker_fails, t_small_list_entry_points_refuse_missing_cherry, t_the_scene_library_asks_the_accessor,
               t_validate_patch_names_a_cut_target, t_the_lint_refuses_a_new_direct_lookup, t_the_lint_passes_the_tree]:
         try:
             t()

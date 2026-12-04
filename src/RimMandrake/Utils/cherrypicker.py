@@ -62,6 +62,7 @@ do. `load()` says which one it used, in `provenance()`.
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -78,7 +79,7 @@ SHIP = os.path.join(REPO, "infrastructure", "state", "cherrypicker", "CherryPick
 RATIFIED = os.path.join(REPO, "deployed", "config", "v1_freeze",
                         "Mod_3521312241_Mod_CherryPicker.xml")
 
-_KEY = re.compile(r"<li>\s*([^<>/\s]+)\s*/\s*([^<>\s]+?)\s*</li>")
+_KEY = re.compile(r"\s*([^<>/\s]+)\s*/\s*([^<>\s]+?)\s*")
 # Cherry Picker's own report lines: "	 - ThingDef/Cat," one per removal.
 # ⚠️ The type charset must stay as wide as `_KEY`'s. It is a C# class name, and
 # modded def types carry underscores and digits (`ThingDef_AlienRace`). A type
@@ -162,8 +163,12 @@ class Cuts(object):
 
 
 def _parse_settings(path):
-    with open(path, encoding="utf-8") as fh:
-        return set("%s/%s" % m for m in _KEY.findall(fh.read()))
+    root = ET.parse(path).getroot()
+    keys = root.find("ModSettings/keys")
+    if keys is None:
+        raise ET.ParseError("missing ModSettings/keys")
+    return {"%s/%s" % match.groups() for li in keys.findall("li")
+            for match in [_KEY.fullmatch(li.text or "")] if match}
 
 
 def load(source="auto"):
@@ -182,7 +187,7 @@ def load(source="auto"):
     for path, label in tries:
         try:
             return Cuts(_parse_settings(path), path, label)
-        except OSError as exc:
+        except (OSError, ET.ParseError) as exc:
             problems.append("%s: %s" % (path, exc))
     raise IOError(
         "no Cherry Picker list readable, so nothing can be said about what the game "

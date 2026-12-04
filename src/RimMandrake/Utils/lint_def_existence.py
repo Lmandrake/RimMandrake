@@ -8,12 +8,13 @@ Page: design/specs/2026-12-03-one-def-list-after-cherry-picker/boundary.md.
 
 A file READS THE DUMP when its text names one of READS (the dump's path constants, its sqlite file, its folder, its
 stream reader, defindex). Such a file passes when it is in the baseline (lint_def_existence.baseline.json: each file
-that read the dump on 2026-12-03, with why), or when it imports game_defs (it asks the accessor; it may still read the
+that read the dump on 2026-12-03, with why), or when it imports game_defs and calls the accessor (it may still read the
 dump's fields). Any other such file is refused, with the repair.
 
     python3 lint_def_existence.py [--root DIR]      one line per refused file; exit 0 none, 1 refused, 2 could not look
 """
 import argparse
+import ast
 import json
 import os
 import re
@@ -26,7 +27,7 @@ SCAN = ("src", "skills")
 SKIP_DIRS = {".git", "__pycache__", "bin", "obj", "Transient", "node_modules"}
 READS = re.compile(r"\bDEF_DUMP\b|\bDUMP_ROOT\b|defs\.sqlite|DefDump|\biter_live_defs\b|\bimport defindex\b|"
                    r"\bfrom defindex\b")
-ASKS = re.compile(r"^\s*(?:import game_defs\b|from game_defs import\b)|\bimport game_defs as\b", re.M)
+ACCESSOR_METHODS = {"in_game", "ask", "defined", "census"}
 # The accessor, its builder and this lint name the dump on purpose.
 OWN = {"src/RimMandrake/Utils/game_defs.py", "src/RimMandrake/Utils/def_index_build.py",
        "src/RimMandrake/Utils/lint_def_existence.py", "src/RimMandrake/Utils/selftest_game_defs.py"}
@@ -39,6 +40,28 @@ def load_baseline(path=BASELINE):
     if not isinstance(files, dict):
         raise ValueError("%s holds no 'files' map" % path)
     return files
+
+
+def asks_accessor(source):
+    try:
+        nodes = list(ast.walk(ast.parse(source)))
+    except SyntaxError:
+        return False
+    imports_module = any(isinstance(node, ast.Import) and any(alias.name == "game_defs" for alias in node.names)
+                         for node in nodes)
+    imports_from = [node for node in nodes if isinstance(node, ast.ImportFrom) and node.module == "game_defs"]
+    imported_calls = {alias.asname or alias.name for node in imports_from for alias in node.names
+                      if alias.name in ACCESSOR_METHODS}
+    for node in nodes:
+        if not isinstance(node, ast.Call):
+            continue
+        func = node.func
+        if isinstance(func, ast.Name) and func.id in imported_calls:
+            return True
+        # Existing callers can get the module or an accessor instance from a helper.
+        if (imports_module or imports_from) and isinstance(func, ast.Attribute) and func.attr in ACCESSOR_METHODS:
+            return True
+    return False
 
 
 def readers(root):
@@ -56,7 +79,7 @@ def readers(root):
                 except OSError:
                     continue
                 if READS.search(text):
-                    out.append((os.path.relpath(p, root).replace(os.sep, "/"), bool(ASKS.search(text))))
+                    out.append((os.path.relpath(p, root).replace(os.sep, "/"), asks_accessor(text)))
     return out
 
 

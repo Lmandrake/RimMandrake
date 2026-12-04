@@ -275,9 +275,18 @@ SHIP_KEEPS = {
 
 
 def decision_defined(g, name, category):
-    """-> True when a full-list mod, or ours, defines `name` as the category's type, a ThingDef or a PawnKindDef."""
+    """-> verdict and explanation across the category's candidate types."""
     types = {CATEGORY_TYPE.get(category, "ThingDef"), "ThingDef", "PawnKindDef"}
-    return any(g.defined(t, name)[0] == "IN_GAME" for t in types)
+    unmeasured = None
+    for dtype in sorted(types):
+        verdict, why = g.defined(dtype, name)
+        if verdict == "IN_GAME":
+            return verdict, why
+        if verdict == "UNMEASURED":
+            unmeasured = why
+    if unmeasured is not None:
+        return "UNMEASURED", unmeasured
+    return "ABSENT", "no candidate type is defined"
 
 
 def sweep(apply=False, g=None):
@@ -312,7 +321,14 @@ def sweep(apply=False, g=None):
         gone = []
         for e in data.get("cut") or []:
             name = e if isinstance(e, str) else (e.get("key") or e.get("defName"))
-            if not name or name.startswith("<") or not decision_defined(g, name, cat):
+            if not name or name.startswith("<"):
+                gone.append(e)
+                continue
+            verdict, why = decision_defined(g, name, cat)
+            if verdict == "UNMEASURED":
+                print("COULD NOT LOOK: %s: %s: %s" % (path, name, why))
+                return 2
+            if verdict != "IN_GAME":
                 gone.append(e)
         if gone:
             second = raw.split("\n", 2)[1] if raw.count("\n") > 1 else ""
