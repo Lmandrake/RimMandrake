@@ -505,6 +505,32 @@ def t_runner_clone_runs_verified_code():
        "a hand edit is never overwritten: %s" % kept)
 
 
+def t_runner_clone_holds_rules_with_their_code():
+    fresh_root()
+    origin, work, runner, _ = runner_fixture()
+    code, rules = "src/RimMandrake/Utils/ops_watch.py", "src/RimMandrake/Utils/ops_watch_rules.json"
+
+    def land(files, msg):
+        for rel, text in files.items():
+            write(os.path.join(work, rel), text)
+        git(work, "add", "-A"), git(work, "commit", "-qm", msg), git(work, "push", "-q", "origin", "main")
+        git(runner, "pull", "-q", "--ff-only", "origin", "main")
+        return git(work, "rev-parse", "HEAD")
+
+    verified = land({code: "code1\n", rules: "rules1\n"}, "pair")
+    VP.write(verified, ROOT)
+    land({rules: "rules2\n"}, "rules only")
+    quiet(VP.lay, runner, ROOT)
+    ok(read(os.path.join(runner, rules)) == "rules2\n", "a rules change with no held code stays the newest")
+    quiet(VP.give_back, runner)
+    land({code: "code2\n", rules: "rules3\n"}, "code and its rules")
+    quiet(VP.lay, runner, ROOT)
+    ok(read(os.path.join(runner, code)) == "code1\n", "the code is the pointer's")
+    ok(read(os.path.join(runner, rules)) == "rules1\n", "the rules of held-back code are the pointer's too")
+    ok(quiet(VP.give_back, runner)[0] == [] and git(runner, "status", "--porcelain") == "",
+       "give_back returns the pair and leaves the clone clean")
+
+
 def t_runner_sync_is_one_command():
     fresh_root()
     origin, work, runner, v1 = runner_fixture()
@@ -722,7 +748,8 @@ def main():
     tests = [t_door_fits_its_budget, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
              t_door_cuts_a_check_at_the_budget, t_a_red_at_the_door_still_refuses, t_budget_waits_for_the_pointer,
              t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer, t_tip_check_runs_under_the_door_bypass, t_tip_check_clears_its_alarm_on_green,
-             t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code, t_runner_sync_is_one_command,
+             t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code,
+             t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,
              t_runner_sync_reports_overlay_write_failure, t_nightly_ends_a_running_mod_test_at_the_deadline,
              t_nightly_fits_one_hour, t_left_out_goes_to_the_weekly_pass, t_weekly_service_reports_failure,
              t_record_skips_malformed_tip_line, t_nightly_catch_requires_previous_night_pass, t_record_counts_catches_not_noise,

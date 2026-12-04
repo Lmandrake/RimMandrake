@@ -92,6 +92,9 @@ A check holds a place inside a budget by its record: real catches per second of 
   sync, each such path is given back to HEAD's bytes. A path whose bytes are neither the pointer's nor HEAD's was edited
   by a hand: it is never overwritten, and the sync says so. `ops_clocks.py check` does not count a path that holds the
   overlay's bytes as a local edit of the deploy (`verified_pointer.laid_paths`); a hand edit still counts.
+- **runner_clone_holds_rules_with_their_code.** A rules file named in `verified_pointer.RULES_OF` (today
+  `ops_watch_rules.json`, read by `ops_watch.py`) takes the pointer's bytes while its code is held back, so old code
+  never reads new rules. A change of the rules alone stays the newest. Such a file holds no pause and no hold.
 - **runner_sync_is_one_command.** `verified_pointer.py sync <clone>` gives back the overlay, runs `seat_sync.py`, and lays
   the overlay again. `seat_sync.py` does the same for a marked clone, so `land.sh` and the tick keep the overlay. The
   units that pulled the runner clone with `git pull --ff-only` run this command instead.

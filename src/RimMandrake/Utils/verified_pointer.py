@@ -38,6 +38,8 @@ OVERLAY_FILE = "rm-verified-overlay.json"           # in the runner clone's git 
 MARK_KEY = "rm.runsVerified"
 CODE_DIRS = ("src/", ".claude/", "infrastructure/githooks/")
 CODE_SUFFIXES = (".py", ".sh")
+# A rules file that its code cannot run without, by name: held with that code, never alone. No pause or hold file goes here.
+RULES_OF = {"src/RimMandrake/Utils/ops_watch_rules.json": "src/RimMandrake/Utils/ops_watch.py"}
 # budget: danger=a hung git call holds a tick's sync; ends no work: the call fails and the sync says so; longest=2.5 s
 # budget: (seat_sync in the dispatch clone, fetch included, 2026-11-26)
 GIT_S = 300
@@ -255,20 +257,27 @@ def lay(repo, root=None, say=print):
     r = _git(repo, "diff", "--name-status", "--no-renames", "-z", p, head)
     parts = [x for x in r.stdout.split("\0") if x]
     entries, hand = {}, []
-    for st, path in zip(parts[0::2], parts[1::2]):
-        if st[0] == "A" or not is_code(path):
-            continue
+    changed = [path for st, path in zip(parts[0::2], parts[1::2]) if st[0] != "A"]
+
+    def hold(path):
         pmode, pblob = _tree_entry(repo, p, path)
         hmode, hblob = _tree_entry(repo, head, path)
         if pblob is None:
-            continue
+            return
         now = _file_blob(repo, path)
         if now not in (hblob, pblob):
             hand.append(path)
-            continue
+            return
         if now != pblob:
             _write_blob(repo, path, pblob, pmode)
         entries[path] = {"p": pblob, "h": hblob}
+
+    for path in changed:
+        if is_code(path):
+            hold(path)
+    for path in changed:
+        if RULES_OF.get(path) in entries:
+            hold(path)
     _write_json(_overlay_path(repo), {"pointer": p, "head": head, "at": _now_iso(), "paths": entries})
     _record_runner(repo, root, synced_at=_now_iso(), ok=True, pointer=p, head=head, overlaid=len(entries),
                    hand=hand[:20])
