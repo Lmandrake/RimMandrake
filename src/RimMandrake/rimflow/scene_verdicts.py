@@ -20,6 +20,7 @@ except ImportError:
     fcntl = None
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,6 +33,10 @@ FILE = "version/scene_runs.jsonl"
 IDENTITY = ("run", "scene", "claim", "build", "outcome", "receipt")     # a line without these is refused at add
 REFERENCE = "reference"         # the arm (speed 1, camera on the station) that needs no comparison
 ACCEPTED_MAPS = ("settlement",)  # the map kinds a bar accepts when its test names none (05_build_design.md: by default)
+# the stamps and the taint mark that an overlay entry sets by construction (JawaBenchDeviationCore.cs: an entry of kind
+# overlay sets Tainted and SaveDirty): on a run under the overlay that its check claims, they are the claim's own input
+OVERLAY_STAMPS = ("TUNED", "SAVE_DIRTY")
+ACCEPT_SCRIPT = re.compile(r"scene\.py\s+accept\s+(\S+?\.py)(?:\s|$)")
 HUNT_PARTS = ("what", "why_it_matters", "next_step", "cost")    # hunt_open.py's FIELDS (standing_rulings.md §Live tests, 5)
 # the four answers a summary gives besides a verdict; each has its own exit code
 READ, ZERO, NONE, NO_LOOK, FAILED = "READ", "ZERO", "NONE", "COULD NOT LOOK", "FAILED"
@@ -143,19 +148,27 @@ def add_class(root, mod, run, outcome, why, by, rejudged=False, spoiled_by=None)
 
 def bar_refusal(line, spec=None):
     """-> None when the run may count for a bar, else why it counts for nothing (it reads TUNED when the receipt is
-    stamped or tainted). A mark that the receipt does not establish counts for nothing: unknown is never clean."""
+    stamped or tainted). A mark that the receipt does not establish counts for nothing: unknown is never clean.
+    A check whose test spec names `claim_overlay` (its claim is about that settings overlay: a settings bar) counts only a
+    run under exactly that overlay, whose own TUNED and SAVE_DIRTY stamps and taint mark do not refuse it."""
+    claimed = str((spec or {}).get("claim_overlay") or "").strip()
+    ov = line.get("overlay")
+    own = bool(claimed) and isinstance(ov, str) and ov.strip() == claimed
     stamps = line.get("stamps")
     if isinstance(stamps, list) and stamps:   # a red run (PLANTED <mutant>), an explored or tuned run: shown, never counted
         planted = [s for s in stamps if str(s).startswith("PLANTED ")]
         if planted:
             return "NOT COUNTED: a red run (%s)" % ", ".join(planted)
-        return ("TUNED: stamped %s" if "TUNED" in stamps else "NOT COUNTED: stamped %s") % ", ".join(map(str, stamps))
-    ov = line.get("overlay")
+        rest = [s for s in stamps if not (own and s in OVERLAY_STAMPS)]
+        if rest:
+            return ("TUNED: stamped %s" if "TUNED" in rest else "NOT COUNTED: stamped %s") % ", ".join(map(str, stamps))
     if not isinstance(ov, str) or not ov.strip():
         return "NOT COUNTED: the receipt does not establish its overlay stamp"
-    if ov.strip().lower() != "none":
+    if claimed and not own:
+        return "NOT COUNTED: the check claims overlay %s; this run's overlay stamp is %s" % (claimed, ov)
+    if not own and ov.strip().lower() != "none":
         return "TUNED: overlay stamp %s" % ov
-    if line.get("tainted") is not False:
+    if not isinstance(line.get("tainted"), bool) or (line.get("tainted") is True and not own):
         return "TUNED: taint mark %s (an overlay was written in this process before the run)" % (
             "set" if line.get("tainted") is True else "not established")
     arm = line.get("arm")
@@ -170,6 +183,14 @@ def bar_refusal(line, spec=None):
     if line.get("map_kind") not in maps:
         return "NOT COUNTED: map kind %s, the bar accepts %s" % (line.get("map_kind"), ", ".join(maps))
     return None
+
+
+def ledger_scene(test, spec=None):
+    """-> the scene under which the ledger holds the runs of check `test`: the stem of the script that its command runs
+    through `scene.py accept` (scene_judge.ledger_append names a run line by its script; a dense scenario such as
+    dn_turn_north runs several checks), else the test id."""
+    m = ACCEPT_SCRIPT.search(str((spec or {}).get("command") or ""))
+    return os.path.splitext(re.split(r"[\\/]", m.group(1))[-1])[0] if m else test
 
 
 def history(lines):
@@ -240,10 +261,11 @@ def hunts(runs):
     return out
 
 
-def summary(spec, lines, scene, claim=None, build=None, relation=None):
+def summary(spec, lines, scene, claim=None, build=None, relation=None, check=None):
     """The scene's verdict from the ledger's lines. claim, build None: the scene's latest run's. relation(scene, old
     build, new build) -> True when the change does not touch what the scene reads, False when it does, None unknown: a
-    run on an earlier build counts only on True. -> {state, verdict, why, runs, counted, hunts, claim, build}."""
+    run on an earlier build counts only on True; it is asked about `check` (the test id) when given, else about scene.
+    -> {state, verdict, why, runs, counted, hunts, claim, build}."""
     spec = spec or {}
     hist = history(lines)
     mine = [h for h in hist.values() if h["line"].get("scene") == scene]
@@ -277,7 +299,7 @@ def summary(spec, lines, scene, claim=None, build=None, relation=None):
             row["reads"] = refusal
             continue
         if line.get("build") != build:
-            rel = relation(scene, line.get("build"), build) if relation else None
+            rel = relation(check or scene, line.get("build"), build) if relation else None
             if rel is not True:
                 row["reads"] = "OTHER BUILD %s: the change to %s %s" % (line.get("build"), build, "touches what the "
                                                                         "scene reads" if rel is False else
@@ -339,7 +361,8 @@ EXIT_COUNT = {"FAIL": "mod", "HELD": "unresolved", "INCONCLUSIVE": "inconclusive
 def exit_veto(root, mod, checks, counts, builds=None, relation=None):
     """The Stage 6 exit's reading of the ledger. checks: [(test id, spec)]; counts: {test id: the exit's count}. -> ({test
     id: (count, why)} for a check that the exit counts `pass` and whose scene's ledger does not read PASS, [hunt notice]).
-    A check whose scene has no line in the ledger is not touched: the ledger never turns any line into a pass."""
+    A check's scene is the one its command runs (ledger_scene). A check whose scene has no line in the ledger is not
+    touched: the ledger never turns any line into a pass."""
     try:
         lines, there = read(root, mod)
     except Unreadable as e:
@@ -349,7 +372,7 @@ def exit_veto(root, mod, checks, counts, builds=None, relation=None):
         return {}, []
     out, notices = {}, []
     for t, spec in checks:
-        s = summary(spec, lines, t, build=(builds or {}).get(t), relation=relation)
+        s = summary(spec, lines, ledger_scene(t, spec), build=(builds or {}).get(t), relation=relation, check=t)
         notices.extend(s["hunts"])
         if s["state"] == NONE or counts.get(t) != "pass" or s["verdict"] == "PASS":
             continue

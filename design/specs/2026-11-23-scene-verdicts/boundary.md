@@ -22,13 +22,19 @@ receipt is not seen before. A **cluster** is a set of side-by-side copies with o
   `next_step`, `cost`).
 - **a-class-line.** `rec: class`, with `run`, `outcome`, `why` (six words at least), `by`, `how` (`classed` or
   `rejudged`), and `spoiled_by` for an ENVIRONMENT FAULT.
-- **a-test.** The test table's spec of the check: `test_kind`, `tag_evidence`, `budget`, `x_of_y`, and `map_kinds` (the
-  map kinds that the bar accepts; absent is `settlement`).
+- **a-test.** The test table's spec of the check: `test_kind`, `tag_evidence`, `budget`, `x_of_y`, `map_kinds` (the
+  map kinds that the bar accepts; absent is `settlement`), `claim_overlay` (the name of the settings overlay that the
+  check's claim is about, for a settings bar; absent: none), and `command` (a `scene.py accept <script>` command names the
+  scene whose runs the ledger holds for the check).
 
 ## DOES NOT SURVIVE (not promised)
 
 - A ledger edited by hand in place: the history is what the file holds.
 - Two writers that append the same run id at the same moment: `flock` orders them, and the second is not refused.
+- **An earlier overlay in the process of a claimed-overlay run.** The run's own overlay sets the taint mark, so an
+  overlay written earlier in the same game process is not told apart from it: run a settings check in a fresh process.
+- **One member of a dense scenario.** A run line is one run of a script; a dense scenario runs several checks, and one
+  member's failure holds the check of every member of that run.
 - **A run line whose receipt lacks a mark.** `scene_judge.ledger_append` copies the marks from the `s.run` receipt, which
   `scene.py` writes from what the session measured (`design/specs/2026-11-23-scene-library/boundary.md`,
   a-run-receipt-carries-the-marks-it-measured). A mark that nothing measured stays absent and the line counts for no bar;
@@ -74,6 +80,16 @@ receipt is not seen before. A **cluster** is a set of side-by-side copies with o
 - **a-planted-run-counts-for-nothing.** A run line whose stamps are not empty counts for no bar: a red run of `scene.py
   both-ways` (stamp `PLANTED <mutant>`) reads "NOT COUNTED: a red run", a TUNED stamp reads TUNED, any other stamp (EXPLORED)
   reads NOT COUNTED (`scene_mutants.py`, `design/specs/2026-11-23-bridge-v2/boundary.md` §MUTANTS AND SHOWN BOTH WAYS).
+- **exit-reads-the-scene-its-command-runs.** The exit reads a check's runs under the scene that its command runs through
+  `scene.py accept` (the script's stem, as `scene_judge.ledger_append` names the line; a dense scenario such as
+  `dn_turn_north` holds several checks), never stale lines under the check's own id; a check whose command runs no
+  `scene.py accept` script reads under its id. The relation of an earlier build is asked about the check's id. Measured
+  2026-12-04: every Ignition check read its old solo `sc_*` lines and never its dense runs.
+- **a-claimed-overlay-counts-for-its-own-check.** A check whose spec names `claim_overlay` counts a run under exactly that
+  overlay: the TUNED and SAVE_DIRTY stamps and the taint mark that an overlay entry sets by construction
+  (`JawaBenchDeviationCore.cs`) do not refuse it. Any other stamp, another overlay, no overlay, or the same run on a check
+  that claims no overlay counts for nothing. Before it, a settings bar's live run (every switch off by its session
+  overlay) could never count.
 - **exit-holds-a-pass-the-ledger-refuses.** The Stage 6 exit keeps a check's `pass` only when the ledger has no line for
   its scene or reads PASS. A tuned or tainted run gives `spoiled`, an UNRESOLVED run `unresolved`, and the exit is not
   met. A check with no ledger line is not touched.

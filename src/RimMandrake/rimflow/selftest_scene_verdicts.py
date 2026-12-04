@@ -268,6 +268,49 @@ def t_exit_holds_a_pass_the_ledger_refuses():
 
 
 
+def t_exit_reads_the_scene_its_command_runs():
+    """A check whose command runs a dense scenario (scene.py accept .../dn_two.py) has its runs in the ledger under dn_two:
+    the exit reads them there, never the stale solo runs under the check's own id (Ignition 0.1.0, 2026-12-04: every
+    check read its old sc_* lines and the dense runs were never read). The relation stays keyed by the check's id."""
+    seen = []
+
+    def rel(scene, old, new):
+        seen.append(scene)
+        return True
+    out = {}
+    for name, cmd, dense_word in (
+            ("posix", "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/WMod/scenes/dn_two.py --game <free game>", LK.SUCCESS),
+            ("windows", "python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\WMod\\scenes\\dn_two.py", LK.SUCCESS),
+            ("failed", "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/WMod/scenes/dn_two.py", LK.MOD_FAILURE),
+            ("own runner", "python3 src/RimMandrake/WMod/validation.py --scene c1", LK.SUCCESS)):
+        r = root()
+        os.makedirs(os.path.dirname(SV.path(r, MOD)))
+        lines = [run(LK.SUCCESS, scene="c1", overlay=None), run(dense_word, scene="dn_two", build="b2")]
+        with open(SV.path(r, MOD), "w", encoding="utf-8") as f:
+            f.write("".join(json.dumps(x) + "\n" for x in lines))
+        out[name] = SV.exit_veto(r, MOD, [("c1", dict(A, command=cmd))], {"c1": "pass"}, builds={"c1": "b9"},
+                                 relation=rel)[0]
+    return (out["posix"] == {} and out["windows"] == {} and out["failed"].get("c1", ("",))[0] == "mod"
+            and out["own runner"].get("c1", ("",))[0] == "spoiled" and seen and set(seen) == {"c1"}), (out, seen)
+
+
+def t_a_claimed_overlay_counts_for_its_own_check():
+    """A check whose claim is about a settings overlay (its test spec names it in claim_overlay: a settings bar, every
+    switch off) counts a run under exactly that overlay, whose own TUNED and SAVE_DIRTY stamps and taint mark the overlay
+    sets by construction (JawaBenchDeviationCore.cs). Any other stamp, another overlay, no overlay, or a check that claims
+    none still counts for nothing."""
+    spec = dict(A, claim_overlay="all_off")
+    marks = dict(tainted=True, stamps=["SAVE_DIRTY", "TUNED"])
+    own = v(spec, run(LK.SUCCESS, overlay="all_off", **marks))
+    other = v(spec, run(LK.SUCCESS, overlay="all_off_but_wind", **marks))
+    unclaimed = v(A, run(LK.SUCCESS, overlay="all_off", **marks))
+    explored = v(spec, run(LK.SUCCESS, overlay="all_off", tainted=True, stamps=["EXPLORED", "SAVE_DIRTY", "TUNED"]))
+    planted = v(spec, run(LK.SUCCESS, overlay="all_off", tainted=True, stamps=["PLANTED x", "SAVE_DIRTY", "TUNED"]))
+    plain = v(spec, run(LK.SUCCESS))
+    return (own["verdict"] == "PASS" and all(x["state"] == SV.ZERO for x in (other, unclaimed, explored, planted, plain))
+            and "claims overlay all_off" in plain["runs"][0]["reads"]), (own, other, unclaimed, explored, planted, plain)
+
+
 
 def check(tests, quiet=False):
     fails = []
@@ -323,6 +366,10 @@ def _mutants():
                                                                        for h in runs if h["now"] == LK.UNRESOLVED]
     yield "zero reads as none", SV, "ZERO", SV.NONE
     yield "the exit does not read the ledger", SV, "exit_veto", lambda *a, **k: ({}, [])
+    yield "the exit reads a check's ledger under its own id", SV, "ledger_scene", lambda test, spec=None: test
+    yield "a claimed overlay is not read", SV, "bar_refusal", lambda line, spec=None: br(line, dict(spec or {}, claim_overlay=None))
+    yield "a claimed overlay lets every overlay count", SV, "bar_refusal", lambda line, spec=None: br(
+        dict(line, overlay=(spec or {}).get("claim_overlay") or line.get("overlay")), spec)
 
 
 def missed_mutants(tests):
@@ -346,7 +393,8 @@ def main(argv):
              t_the_taint_mark_counts_for_nothing, t_an_uncompared_arm_counts_for_nothing,
              t_a_proof_build_or_a_map_the_bar_refuses_counts_for_nothing, t_an_untouched_change_keeps_the_verdict,
              t_a_serious_unresolved_opens_a_hunt_notice, t_zero_none_could_not_look_and_failed_are_four_answers,
-             t_a_rejudged_run_shows_both_outcomes, t_a_line_without_identity_is_refused, t_exit_holds_a_pass_the_ledger_refuses]
+             t_a_rejudged_run_shows_both_outcomes, t_a_line_without_identity_is_refused, t_exit_holds_a_pass_the_ledger_refuses,
+             t_exit_reads_the_scene_its_command_runs, t_a_claimed_overlay_counts_for_its_own_check]
     names = {a.replace("-", "_") for a in argv}
     tests = [t for t in TESTS if not names or t.__name__[2:] in names]
     if names and len(tests) != len(names):
