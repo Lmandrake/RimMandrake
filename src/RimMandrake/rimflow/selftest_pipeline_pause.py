@@ -59,6 +59,8 @@ def ok(cond, what):
 
 
 def main():
+    import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
+    _SM.own_world(tempfile.mkdtemp(prefix="pipeline_pause_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
     try:
         import pipeline_pause as PP
         import maturation_dispatch as MD

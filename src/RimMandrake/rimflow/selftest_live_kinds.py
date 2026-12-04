@@ -718,6 +718,8 @@ def missed_mutants(tests):
 
 
 def main():
+    import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
+    _SM.own_world(tempfile.mkdtemp(prefix="live_kinds_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
     tests = [t_old_rows_read_as_today, t_absent_tag_is_kind_a, t_unknown_outcome_refused,
              t_success_needs_a_pass, t_spoiled_run_speaks_for_nobody, t_voided_run_speaks_for_nobody,
              t_last_run_spoiled_runs_again,

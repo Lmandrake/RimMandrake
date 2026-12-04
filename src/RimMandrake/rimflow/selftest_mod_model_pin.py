@@ -698,6 +698,8 @@ def t_other_runs_keep_their_helper_rules():
 
 
 def main():
+    import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
+    _SM.own_world(tempfile.mkdtemp(prefix="mod_model_pin_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
     tests = (t_a_pin_is_set_and_lifted_in_the_store, t_an_unknown_pin_is_refused_by_name, t_no_pin_reads_empty_not_unreadable,
              t_pinned_offline_build_launches_on_the_pin, t_unpinned_mod_keeps_the_global_model,
              t_judges_and_live_driver_keep_their_models, t_every_builder_kind_launches_on_the_pin,

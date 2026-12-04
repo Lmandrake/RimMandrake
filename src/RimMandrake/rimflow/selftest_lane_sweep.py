@@ -10,6 +10,7 @@ nothing launches, closes or publishes. Written before lane_sweep.py, and seen fa
 fault before it passed.
 """
 import os
+import tempfile
 import sys
 import time
 
@@ -122,6 +123,8 @@ def t_shipped_code_sweeps_clean():
 
 
 def main():
+    import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
+    _SM.own_world(tempfile.mkdtemp(prefix="lane_sweep_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
     for fn in (t_block_on_a_finished_ticket_found, t_chain_limit_with_no_next_step_found,
                t_load_line_hold_without_end_found, t_bundle_member_rightly_left_open_restarts_found,
                t_one_ticket_bundles_found, t_live_bundle_with_no_run_found,

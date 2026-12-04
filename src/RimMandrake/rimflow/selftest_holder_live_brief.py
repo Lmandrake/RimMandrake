@@ -23,6 +23,8 @@ import maturation_autonomy as A     # noqa: E402
 import maturation as M              # noqa: E402
 import maturation_dispatch as D     # noqa: E402
 import modledger as L               # noqa: E402
+import selftest_maturation as SM     # noqa: E402
+SM.own_world(SDIR)      # the ledger and run records of its own: no live state (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
 
 res = []
 
