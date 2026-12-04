@@ -1183,7 +1183,7 @@ def _tree_selected(top, changed, cfg, base, *, committed):
     """-> the whole-tree checks the change selects ([] when none or skipped; the reason is printed)."""
     if not cfg or changed == [] or (changed and runs_no_tree_check(top, changed, cfg.get("skip_when_only", ()))):
         return []
-    skip = os.environ.get("RM_PUBLISH_SKIP_TREE_CHECKS", "").strip()
+    skip = door_bypass("RM_PUBLISH_SKIP_TREE_CHECKS", top)
     if skip:
         print("tree checks SKIPPED by RM_PUBLISH_SKIP_TREE_CHECKS: %s" % skip)
         return []
@@ -1318,7 +1318,7 @@ def door_checks(top, changed, *, landing=None, forms=None, look=None):
             changed = sorted(paths.union(changed) if legacy else paths)
     DT = _door_timing()
     DT.note(candidate=rev, base=base[0], changed_paths=changed)
-    skip_pipe = os.environ.get("RM_PUBLISH_SKIP_PIPELINE_CHECKS", "").strip()
+    skip_pipe = door_bypass("RM_PUBLISH_SKIP_PIPELINE_CHECKS", top)
     if cfg and changed and runs_no_tree_check(top, changed, cfg.get("skip_when_only", ())):
         if not pipeline_scope(changed, pcfg) and (not clone or
                 run(top, "diff", "--quiet", rev, "--", TREE_CHECKS, PIPELINE_TESTS, check=False).returncode == 0):
@@ -1553,7 +1553,7 @@ def pipeline_checks(top, changed, gate=None):
     it touches and refuses on a red. -> seconds added (0.0 when nothing ran), or raises Refuse."""
     if not os.path.isdir(os.path.join(top, PIPELINE_TESTS)) or changed == []:
         return 0.0
-    skip = os.environ.get("RM_PUBLISH_SKIP_PIPELINE_CHECKS", "").strip()
+    skip = door_bypass("RM_PUBLISH_SKIP_PIPELINE_CHECKS", top)
     if skip:
         print("pipeline checks SKIPPED by RM_PUBLISH_SKIP_PIPELINE_CHECKS: %s" % skip)
         return 0.0
@@ -1574,6 +1574,28 @@ def pipeline_checks(top, changed, gate=None):
 
 DOOR_READS = "door-reads"     # under RM_ROOT: each pipeline test's records of its last green runs, one per tree (door_reads.py)
 DOOR_REFRESH_STATE = os.path.join("door-reads-refresh", "state.json")
+DOOR_BYPASS_FILE = os.path.expanduser("~/.local/state/rimmandrake/publish_bypass")
+
+
+def door_bypass(env_name, top):
+    """-> the reason the door's tests are skipped, or "". The variable `env_name` names one, as before. So does the host
+    file DOOR_BYPASS_FILE (its first line is the reason): the owner's order of 2026-12-04 8:13 AM PST, "Bypass all publish
+    tests until the budget code passes and a smaller set of tests are selected and in place." Delete the file to end the
+    bypass. The file is not read for a tree under the temp folder, so the door's own selftests still see their checks."""
+    skip = os.environ.get(env_name, "").strip()
+    if skip:
+        return skip
+    tmp = os.path.realpath(tempfile.gettempdir()) + os.sep
+    if os.path.realpath(top or ".").startswith(tmp):
+        return ""
+    try:
+        with open(DOOR_BYPASS_FILE) as f:
+            line = f.readline().strip()
+        return "host bypass file: %s" % (line or "no reason written")
+    except OSError:
+        return ""
+
+
 LEGACY_PIPELINE_SELECTION = "PUBLISH_LEGACY_PIPELINE_SELECTION"
 
 
