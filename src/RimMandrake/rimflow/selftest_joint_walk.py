@@ -128,6 +128,19 @@ def t_joint_list_passes_the_small_list_check(tmp):
           {"single": single, "joint": faults})
 
 
+def t_a_list_without_cherry_picker_is_refused(tmp):
+    # owner 2026-12-03: every list loads Cherry Picker (one def list). Through the entry points, not judge() alone.
+    with fake_tiers():
+        root = list_root(tmp)
+        inst = installed()
+        del inst[MB.CHERRY]                       # only Cherry Picker is missing: the list resolves without it
+        single = {m: SL.check(root, m, inst, full(), set())[0] for m in (A, B)}
+        joint = SL.check_joint(root, [A, B], inst, full(), set())
+    said = lambda fs: any("no Cherry Picker" in f and SL.REPAIR in f for f in fs)  # noqa: E731
+    check(said(single[A]) and said(single[B]) and said(joint), "a-list-without-cherry-picker-is-refused",
+          {"single": single, "joint": joint})
+
+
 def t_joint_list_names_a_dropped_need(tmp):
     with fake_tiers():
         root = list_root(tmp)
@@ -368,7 +381,8 @@ def t_a_walk_of_one_mod_is_unchanged(tmp):
 
 
 def main():
-    TESTS = [t_joint_list_is_the_union, t_joint_list_passes_the_small_list_check, t_joint_list_names_a_dropped_need,
+    TESTS = [t_joint_list_is_the_union, t_joint_list_passes_the_small_list_check, t_a_list_without_cherry_picker_is_refused,
+             t_joint_list_names_a_dropped_need,
              t_joint_tier_refuses_an_unknown_part, t_joint_tier_takes_a_mods_tier_part, t_joint_walk_records_each_verdict, t_a_fail_of_one_mod_leaves_the_other,
              t_a_pending_verdict_moves_nothing, t_each_mod_keeps_its_build_check, t_joint_cli_reports_an_untagged_pass,
              t_grid_key_names_each_mod,

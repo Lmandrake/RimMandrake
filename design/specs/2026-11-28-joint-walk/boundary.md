@@ -39,6 +39,8 @@ mods at `his_walk`. The live part (deploy, load, captures) is the code of the on
   with each mod once, nothing missing and nothing refused.
 - **joint-list-passes-the-small-list-check.** `check_joint` judges the joint list against the needs of each walked mod
   with the same judge as `small_list.py check`, and finds no fault where each mod's own list has none.
+- **a-list-without-cherry-picker-is-refused.** A list that lacks only Cherry Picker fails `small_list.py check` for
+  each mod and `check_joint`, and each line names the repair (owner 2026-12-03: every list loads Cherry Picker).
 - **joint-list-names-a-dropped-need.** A joint list that lacks a mod that one walked mod needs fails `check_joint`, and
   the line names that mod.
 - **joint-tier-refuses-an-unknown-part.** A `joint__` name with a part that is no tier, or with fewer than two parts, is
