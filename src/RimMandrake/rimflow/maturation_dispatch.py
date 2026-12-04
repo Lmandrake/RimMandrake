@@ -3093,10 +3093,12 @@ def loop_passed(f, end):
     rows = f.get("fix_look_rows")
     if not isinstance(rows, list):      # the look records could not be read (look_ends_error): no fresh look on a blind read
         return False
-    t0 = _ts(end.get("at")) or 0
-    later = sorted((r for r in rows if isinstance(r, dict) and (_ts(r.get("at")) or 0) > t0),
-                   key=lambda r: _ts(r.get("at")) or 0)
-    return bool(later) and later[-1].get("verdict") == "PASS"
+    t0 = _ts(end.get("at"))
+    if t0 is None:      # the refusal's time cannot be read: no look can be shown to follow it
+        return False
+    timed = [(_ts(r.get("at")), r) for r in rows if isinstance(r, dict)]
+    later = sorted(((t, r) for t, r in timed if t is not None and t > t0), key=lambda tr: tr[0])
+    return bool(later) and later[-1][1].get("verdict") == "PASS"
 
 
 def look_retriable(cfg, x, end, mod=None):
