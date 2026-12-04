@@ -554,6 +554,16 @@ RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds 
   that work into `/mnt/d/ClaudeWork/backups/leftovers`, and it writes its receipts there.
   `~/.local/state/rm-scratch-reap/last_ok_run.json` records the work disk's free GB before and after a successful apply
   run. Archmagi's `rm-deadman.timer` checks that reading with a three-hour freshness limit.
+- **The last-verified pointer:** `rm-verified-pointer.timer` (systemd --user, five minutes after the last run ends)
+  runs `pointer_pull.py run --from archmagi-wsl --runner ~/rm/dispatch`. It copies the one tip check's pointer files
+  from Archmagi's `~/rm/tip-check/` into SteveDesktop's (never `runners.json`), then syncs the marked runner clone
+  `~/rm/dispatch` to the pointer's code (`verified_pointer.py sync`). SteveDesktop has no tip check of its own. The
+  door's 120 s budget is on here only while the copy and the sync are both under an hour old:
+  `python3 src/RimMandrake/Utils/test_budget.py show` then reads `budget now: ON`. Otherwise the door runs its full
+  checks. Readings: `~/rm/tip-check/pulled.json` (the last good copy), `~/rm/tip-check/runners.json` (the last sync).
+  Install: `python3 ~/rm/dispatch/src/RimMandrake/Utils/ops_clocks.py install rm-verified-pointer --apply --enable`,
+  then once `python3 ~/rm/dispatch/src/RimMandrake/Utils/verified_pointer.py mark ~/rm/dispatch`. Page:
+  `design/specs/2026-12-04-test-time-budgets/boundary.md`.
 - **Screenshots cleaner:** the lane's games write screenshots that nothing pruned (Steve1's
   `C:\Users\sjlewis\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Screenshots` held 15.4 GB on
   2026-11-25; the lane wrote up to 4.6 GB in one day). `rm-family-clean.timer` (systemd --user, every 6 h) runs
