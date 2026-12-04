@@ -218,7 +218,8 @@ _DATA_SEEN = []
 def game_data():
     """The Data folder (Core and DLC defs) of the RimWorld version our mods are built and checked against (game_version.py
     reference(); the setting is RimWorldReferenceVersion in src/Directory.Build.props, apart from the version the games
-    run since 2026-12-04): this game's own install when it reads that version, else
+    run since 2026-12-04), and, when no install here reads it, of the version the games run (expected(); SteveDesktop
+    from 2026-12-04, whose games are both 1.7): this game's own install when it reads that version, else
     game a's (Steam's), else a named game's own copy (ArchSmall, Steve2), else a copy of that version under
     <agent storage root>/backups. Raises
     WrongRimWorldData, naming each install and its version, when none does: a reader never gets another version's defs.
@@ -232,51 +233,61 @@ def game_data():
         sys.path.insert(0, here)
     import game_version as GV
     try:
-        want = GV.reference()
+        wants = [GV.reference()]
+        try:
+            games = GV.expected()
+        except GV.CouldNotLook:
+            games = None
+        if games and games not in wants:
+            wants.append(games)     # no reference install here (SteveDesktop from 2026-12-04): the games' own version
     except GV.CouldNotLook as e:
         raise WrongRimWorldData("no RimWorld Data folder is given: %s" % e)
-    tried, seen = [], set()
+    tried, other_any = [], False
+    for want in wants:
+        seen = set()
 
-    def cands():
-        yield os.path.dirname(_OWN_DATA)
-        yield A_GAME_DIR
-        try:
-            import game_instance as GI
-            for n in GI.instances():
-                if n != GI.DEFAULT:
-                    yield GI.game_dir(n)
-        except Exception as e:  # noqa: BLE001 - a named game that cannot be listed is named in the refusal
-            tried.append("the named games' copies (%s: %s)" % (type(e).__name__, e))
-        try:
-            for d in GV.backups(want):
-                yield d
-        except GV.CouldNotLook as e:
-            tried.append("the %s copies under backups (%s)" % (want, e))
-    other = False
-    for d in cands():
-        key = os.path.normcase(os.path.realpath(d.replace("\\", "/")))
-        if key in seen:
-            continue
-        seen.add(key)
-        try:
-            line, mm = GV.installed(d)
-        except GV.CouldNotLook as e:
-            tried.append("%s (%s)" % (d, e))
-            continue
-        if mm == want:
-            _DATA_SEEN.append(os.path.join(d, "Data"))
-            return _DATA_SEEN[0]
-        other = True
-        tried.append("%s reads %s" % (d, line))
-    if not other:
+        def cands():
+            yield os.path.dirname(_OWN_DATA)
+            yield A_GAME_DIR
+            try:
+                import game_instance as GI
+                for n in GI.instances():
+                    if n != GI.DEFAULT:
+                        yield GI.game_dir(n)
+            except Exception as e:  # noqa: BLE001 - a named game that cannot be listed is named in the refusal
+                tried.append("the named games' copies (%s: %s)" % (type(e).__name__, e))
+            try:
+                for d in GV.backups(want):
+                    yield d
+            except GV.CouldNotLook as e:
+                tried.append("the %s copies under backups (%s)" % (want, e))
+        for d in cands():
+            key = os.path.normcase(os.path.realpath(d.replace("\\", "/")))
+            if key in seen:
+                continue
+            seen.add(key)
+            try:
+                line, mm = GV.installed(d)
+            except GV.CouldNotLook as e:
+                if want == wants[0]:
+                    tried.append("%s (%s)" % (d, e))
+                continue
+            if mm == want:
+                _DATA_SEEN.append(os.path.join(d, "Data"))
+                return _DATA_SEEN[0]
+            other_any = True
+            if want == wants[0]:
+                tried.append("%s reads %s" % (d, line))
+    if not other_any:
         # no install's version could be read at all (a fake install in a test, a machine with no game): no evidence of
         # another version, so this game's own path, as before the guard
         _DATA_SEEN.append(_OWN_DATA)
         return _DATA_SEEN[0]
+    want = " or ".join(wants)
     raise WrongRimWorldData("no RimWorld %s Data folder on this machine, so no def is read from another version: %s. "
                             "Put a %s install back (Steam > RimWorld > Properties > Betas > version-%s) or copy one "
                             "under <agent storage root>/backups/rimworld-%s*/RimWorld" % (
-                                want, "; ".join(tried) or "no install found", want, want, want))
+                                want, "; ".join(tried) or "no install found", wants[0], wants[0], wants[0]))
 
 
 def __getattr__(name):

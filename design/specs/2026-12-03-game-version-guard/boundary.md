@@ -68,9 +68,10 @@ ArchSmall stays on 1.6 in `game_versions.json` until Ignition's item closes (the
 
 - **a-reader-of-game-data-gets-the-expected-version.** `game_paths.GAME_DATA` (read lazily, `from game_paths import
   GAME_DATA` included) is the `Data` folder of the first install that reads the reference `major.minor`
-  (`RimWorldReferenceVersion`, not the games' version): the caller's own
+  (`RimWorldReferenceVersion`, not the games' version), and, when no install here reads it, of the first that reads the
+  games' version (SteveDesktop from 2026-12-04, both games 1.7, no 1.6 install its Windows python can reach): the caller's own
   install, then game a's (Steam's), then each named game's own copy, then a copy under `<agent storage root>/backups`
-  (`RM_GAME_BACKUPS_ROOT` in a test). When an install reads another version and none reads the project's, the read
+  (`RM_GAME_BACKUPS_ROOT` in a test). When an install reads another version and none reads either, the read
   raises `WrongRimWorldData`, naming each install and its version. When no install's version can be read at all, it is
   the caller's own path, as before. A tool that reads no game data imports `game_paths` as before.
 - **a-game-may-be-kept-on-another-version.** A game named in `game_versions.json` launches on its named version and is

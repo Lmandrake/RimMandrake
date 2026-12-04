@@ -676,8 +676,16 @@ def t_a_reader_of_game_data_gets_the_expected_version(tmp):
     check(got == "DATA " + os.path.join(spare, "Data"), "a and b on 1.7: the 1.6 backup's Data (%s)" % got)
     _write(os.path.join(spare, "Version.txt"), NEW)
     got = read()
-    check(got.startswith("RAISED") and "1.6" in got and "1.7.5028" in got and a in got and b in got,
-          "no 1.6 install at all: a reader of game data refuses by name, naming each install and its version (%s)" % got[-400:])
+    # SteveDesktop from 2026-12-04: both games 1.7 and no 1.6 install its Windows python can reach; modcheck compose
+    # refused every list there ("no RimWorld 1.6 Data folder on this machine"). The games' own 1.7 Data is read then.
+    check(got == "DATA " + os.path.join(a, "Data"),
+          "no 1.6 install at all: the Data of the version the games run (1.7), game a's own (%s)" % got[-300:])
+    for d in (a, b, spare):
+        _write(os.path.join(d, "Version.txt"), "1.5.4409 rev1182\n")
+    got = read()
+    check(got.startswith("RAISED") and "1.6" in got and "1.7" in got and "1.5.4409" in got and a in got and b in got,
+          "neither the reference version nor the games' at all: a reader of game data refuses by name, naming each "
+          "install and its version (%s)" % got[-400:])
     r = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, %r); import game_paths; "
                         "print('SAVES', bool(game_paths.SAVES))" % HERE], env=env, capture_output=True, text=True, timeout=120)
     check(r.returncode == 0 and "SAVES True" in r.stdout, "a tool that reads no game data still imports game_paths (%s)" % (
