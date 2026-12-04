@@ -1,3 +1,5 @@
+> HISTORY: retired era, see design/RimMandrake/retired_eras_index_2026-11-18.md. This file's mentions of Relentless, Artisan, Whittle, FOUNDRY, RimPulse or rimflow v3 are history (that machinery no longer runs); the rest is as current as its own status says.
+
 # Part C: the owner's typed messages, 2026-11-27 to 2026-11-30 (file 1 of 2)
 
 Every message that he typed into a Conductor window, in order, word for word, with its Pacific time and window (the first 8 characters of the session id). Nothing in his words is fixed. One thing is left out: in M001 an account name of the form of an e-mail address is replaced by `<an account name, left out>`. "Via" says how the message arrived: typed, typed while a turn ran (queued), or relayed by the Messenger door (the Stop hook text, quoted whole). Images that he attached appear only as `[Image #n]`; the pictures are not in this packet.

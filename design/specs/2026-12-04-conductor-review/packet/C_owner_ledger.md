@@ -1,3 +1,5 @@
+> HISTORY: retired era, see design/RimMandrake/retired_eras_index_2026-11-18.md. This file's mentions of Relentless, Artisan, Whittle, FOUNDRY, RimPulse or rimflow v3 are history (that machinery no longer runs); the rest is as current as its own status says.
+
 # Part C, source 1: his words and card answers on the ledger (OWNER shard)
 
 Source: `infrastructure/state/ledger/events/OWNER.jsonl` at origin/main of 2026-12-04 5:15 AM PST, events with `ts` in the week. MEASURED: 1124 events in the week; 412 carry `ownerSaid` (349 distinct texts); 127 carry `byCard` (46 distinct texts). An event in this shard is written by an agent with his authority; `ranBy` names the writer (BENCH = the Conductor window or a run of seat BENCH; AGENT = the Messenger door; none = a program). The same words often sit on several events (one per item they ruled on); each distinct text is listed once, with its first time, the number of events and the items.

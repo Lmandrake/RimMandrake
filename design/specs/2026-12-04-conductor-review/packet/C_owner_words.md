@@ -1,3 +1,5 @@
+> HISTORY: retired era, see design/RimMandrake/retired_eras_index_2026-11-18.md. This file's mentions of Relentless, Artisan, Whittle, FOUNDRY, RimPulse or rimflow v3 are history (that machinery no longer runs); the rest is as current as its own status says.
+
 # Part C: what the owner really asked
 
 Files: `C_owner_words_1.md` (2026-11-27 to 11-30) and `C_owner_words_2.md` (12-01 to 12-04) quote every typed message of his, word for word. `C_owner_ledger.md` lists his words and card answers as the ledger recorded them. This file classes each message.

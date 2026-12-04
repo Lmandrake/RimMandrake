@@ -1,3 +1,5 @@
+> HISTORY: retired era, see design/RimMandrake/retired_eras_index_2026-11-18.md. This file's mentions of Relentless, Artisan, Whittle, FOUNDRY, RimPulse or rimflow v3 are history (that machinery no longer runs); the rest is as current as its own status says.
+
 # Part D: what the Conductor did with its turns
 
 Five windows, chosen by one rule: for each Pacific day, the window that received the most typed messages of his (a tie goes to the window with more of his complaints); then the five days whose window has the most. The rule picked: 08b26d36 (11-29, 21 messages of his), b5d3d4d9 (11-30, 17 messages of his), d30db942 (12-01, 16 messages of his), 0543dad0 (12-02, 10 messages of his), 9ecc6950 (12-03, 13 messages of his). Source: the same transcript extraction as Part B (`extract.py`); script `write_D.py` in `gather_scripts.md`. Every number is MEASURED from the transcript records.
