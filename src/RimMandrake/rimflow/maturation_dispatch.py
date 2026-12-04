@@ -3090,8 +3090,11 @@ def loop_passed(f, end):
     LOOK-Ignition-code_fix-1-3b5634 and the tick still paused on the card look's REFUSE)."""
     if not (end and end.get("cause") == "look_refuse"):
         return False
+    rows = f.get("fix_look_rows")
+    if not isinstance(rows, list):      # the look records could not be read (look_ends_error): no fresh look on a blind read
+        return False
     t0 = _ts(end.get("at")) or 0
-    later = sorted((r for r in f.get("fix_look_rows") or [] if isinstance(r, dict) and (_ts(r.get("at")) or 0) > t0),
+    later = sorted((r for r in rows if isinstance(r, dict) and (_ts(r.get("at")) or 0) > t0),
                    key=lambda r: _ts(r.get("at")) or 0)
     return bool(later) and later[-1].get("verdict") == "PASS"
 
