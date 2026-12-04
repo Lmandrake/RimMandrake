@@ -402,15 +402,18 @@ def t_cold_close_fix_starts_only_after_closing_run_ended():
 def t_work_briefs_instruct_same_run_close_repair():
     it = make_item()
     work_brief = LD.brief_text("A", it, {"run_n": 1})
+    chk("finish.py A" in work_brief, "Work brief uses the checked landing command")
     chk("refuses" in work_brief and "same run" in work_brief and "close" in work_brief.lower()
         and ("do NOT end" in work_brief or "do not end" in work_brief.lower()),
         "Work brief instructs repairing a refused close in the same run rather than ending")
 
     take_brief = LD.take_brief_text("A", it, {"run_n": 1, "take": "check decision"})
+    chk("finish.py A" in take_brief, "Take brief uses the checked landing command")
     chk("refuses" in take_brief and "same run" in take_brief,
         "take_brief_text instructs same-run repair of a refused close")
 
     lc_brief = LD.lane_cause_brief_text("A", it, {"run_n": 1, "lane_cause": []})
+    chk("finish.py A" in lc_brief, "Lane-cause brief uses the checked landing command")
     chk("refuses" in lc_brief and "same run" in lc_brief,
         "lane_cause_brief_text instructs same-run repair of a refused close")
 

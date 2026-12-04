@@ -125,7 +125,7 @@ From `3. Where the week went`:
 python3 design/specs/2026-11-23-agent-work-to-code/acceptance/rank1_landing_accept.py
 ```
 
-Expected today: FAIL. Seen failing on 2026-11-23 on base `9d89f50304`: `FAIL 0/18`, exit 1. Expected on a correct build:
+Seen failing on 2026-11-23 on base `9d89f50304`: `FAIL 0/18`, exit 1. Expected on a correct build:
 `PASS 18/18`, exit 0. The script's head holds the contract: the module, the functions, the arguments and the return values.
 The test was also run against a throwaway stub outside the repo: every check passed except the checks that need the page,
 the listed selftest and the wiring, so the contract can be met `[measured]`. Do not edit the script to pass it. If one of
@@ -135,6 +135,9 @@ both readings on this item. Do not move the script: the outcome check of this it
 It covers: landed, empty input, missing path, hung publish, hung check, unmeasured check, failing check, race, endless race,
 red check, conflict, hook, refused close, a close written and not landed. Live part (a real push from a real clone): the
 builder lands this item's own last change with the command and puts the printed line in the close.
+
+On 2026-12-04 the check failed 0/18 on `f05107a40a` because the module and boundary page were absent. The build passes
+18/18. The Work, Take, and lane-cause brief checks each failed before their brief named `finish.py`, then passed with it.
 
 ## How we know it is written well
 
@@ -184,8 +187,10 @@ Read `rates.json`. A week differs from another week in size, so compare turns **
 - Must fall: `pure_landing` (4,408 turns, 74.6M; 231 turns per 100 runs) and `publish_refused` (420 cases, 34.4M; 22 per
   100 runs). Guess: about 35M less a week, a third of the two pools together `[guess ~60%]`.
 - Must not get worse: **wrong closes**, the items that were closed and then reopened (a `verify` fail on a closed sha, a
-  broken promise) per 100 closes. Baseline UNMEASURED: the builder counts the reopens of the baseline week from the ledger
-  before the change lands, and puts the count here.
+  broken promise) per 100 closes. The baseline ledger week contains 1,383 transitions into `done` and 18 transitions
+  from `done` into an open state (16 broken live promises and 2 failed verifies), or 1.30 reopens per 100 closes.
+  `rimflow.model.replay(observe=...)` counted accepted transitions between 2026-11-16 7:56 PM PST and
+  2026-11-23 7:56 PM PST. The next reading belongs to `RIMMANDRAKE_READ_LANDING_COMMAND_WEEK_THEN_PICK_OF_THREE`.
 
 ## How it keeps improving
 

@@ -2915,8 +2915,8 @@ Steps:
    while the need stays unmet is wrong, and you say so in a note instead of passing it.
 3. Run the check in your clone until it reads holds:
    python3 src/RimMandrake/rimflow/list_effect.py check {check_q}
-4. Land with ./publish -m "{item}: <what>" <explicit paths>, then close:
-   python3 src/RimMandrake/rimflow/cli.py close {item} --sha <published sha> --seat BENCH --why "Workshop Pipeline: the check holds at <sha>" --publish
+4. Land and close with the checked landing command:
+   python3 src/RimMandrake/Utils/finish.py {item} -m "{item}: <what>" --evidence "<what ran and its result>" --seat BENCH -- <explicit paths>
    (an operational item also takes its --live promise).
    If `cli.py close` refuses, do NOT end this run: read the refusal's path to pass / `REPAIR:` line (missing or
    failing --live line, a class guard with `cli.py guard`, an owed criterion, card work, or an unbuilt remainder),
@@ -2993,11 +2993,10 @@ Steps:
    then the lane's own record of those times: steward.jsonl, tick.log and
    infrastructure/stevedesktop/RUNBOOK.md. Find what the incidents have in common, and whether the alarm was true or a
    fault of the alarm's own timing or reading.
-2. Fix the cause where you find it, in this run, test first (CLAUDE.md, Touching code has a cost). Land with
-   ./publish -m "{item}: <what>" <explicit paths>.
+2. Fix the cause where you find it, in this run, test first (CLAUDE.md, Touching code has a cost).
 3. End with exactly one of these on the item:
-   - `python3 src/RimMandrake/rimflow/cli.py close {item} --sha <published sha> --evidence "<what ran>" --seat BENCH --why
-     "<why the cause is gone>" --publish`, when you fixed the cause and the fix is running (an operational fix closes
+   - `python3 src/RimMandrake/Utils/finish.py {item} -m "{item}: <what>" --evidence "<what shows the cause is gone>"
+     --seat BENCH -- <explicit paths>`, when you fixed the cause and the fix is running (an operational fix closes
      with its --live promise). If `cli.py close` refuses, do NOT end this run: repair what the refusal's path to pass
      names in this same run and run `cli.py close` again.
    - a note whose text starts `LEFT OPEN:` with what you found and the ONE next act, when the cause is known and not
@@ -3182,8 +3181,8 @@ Steps:
    - the thing has not happened yet and only another party or a later date can make it happen: put a new dated wait
      whose reason names who acts next and on what. Name the Conductor in it only for a window act;
    - what is left is a window act: the `WINDOW ACT:` note and its dated wait (above).
-3. Land with ./publish -m "{item}: <what>" <explicit paths>, then close (an operational item also takes its --live promise):
-   python3 src/RimMandrake/rimflow/cli.py close {item} --sha <published sha> --seat BENCH --why "Workshop Pipeline take run" --publish
+3. Land and close (an operational item also takes its --live promise):
+   python3 src/RimMandrake/Utils/finish.py {item} -m "{item}: <what>" --evidence "<what ran and its result>" --seat BENCH -- <explicit paths>
    If `cli.py close` refuses, do NOT end this run: repair what the refusal's path to pass names in this same run and
    run `cli.py close` again.
 4. If you cannot finish, end with a note whose text starts `LEFT OPEN:` and names the ONE next act. Do not file a new item

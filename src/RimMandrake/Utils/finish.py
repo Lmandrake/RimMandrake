@@ -25,6 +25,7 @@ EFFECT = "src/RimMandrake/rimflow/list_effect.py"
 MAIN = "refs/remotes/origin/main"
 SHA = r"[0-9a-f]{40}"
 RECEIPT = re.compile(rf"^PUBLISHED ({SHA})(?:\s+\([^\n]*\))?$", re.M)
+REFUSAL = re.compile(r"^REFUSED(?: \([^\n]*\))?:", re.M)
 RACE = re.compile(r"^REFUSED: (?:origin kept moving: .*non-fast-forward|"
                   r"origin did not move: could not land after .*non-fast-forward)", re.M | re.I)
 PUBLISH_TRIES = 3
@@ -118,15 +119,19 @@ def prove_commit(run, subject, paths, published=None):
 
 
 def land(run, subject, paths):
+    git(run, "fetch", "-q", "origin", "main")
     if git(run, "merge-base", "--is-ancestor", "HEAD", MAIN, allowed=(0, 1))[0]:
         raise Refused("this clone has unpublished commits. Land them separately with ./publish before finishing this item")
     for _ in range(PUBLISH_TRIES):
-        rc, out = run(["./publish", "-m", subject, "--", *paths])
+        rc, out = run(["./publish", *option("-m", subject), "--", *paths])
         if rc is None:
             raise NoReading(f"publish: {out or 'no exit reading'}")
         if rc == 0:
             published = receipt(out)
             return prove_commit(run, subject, paths, published), published
+        cause = REFUSAL.search(out)
+        if cause:
+            out = out[cause.start():]
         if "REFUSED: nothing to publish: HEAD is already on origin/main" in out.splitlines():
             sha = prove_commit(run, subject, paths)
             return sha, sha
@@ -263,7 +268,7 @@ def main(argv=None):
     except ValueError as error:
         parser.error(str(error))
     print(finished["line"])
-    return {"closed": 0, "stopped": 1, "landed_open": 1, "could_not_look": 2, "close_unlanded": 4}[finished["status"]]
+    return {"closed": 0, "stopped": 1, "landed_open": 1, "could_not_look": 3, "close_unlanded": 4}[finished["status"]]
 
 
 if __name__ == "__main__":

@@ -4,6 +4,8 @@ Code: `src/RimMandrake/Utils/finish.py` and `src/RimMandrake/Utils/selftest_fini
 
 Item: `RIMMANDRAKE_BUILD_ONE_LANDING_COMMAND_215_FORM_REFUSALS`.
 
+The Workshop Pipeline Work, Take, and lane-cause briefs offer the command. Pass an operational item's `--live` promise before `--` and list its files after `--`.
+
 Offline simulation: **yes**. The selftest runs the real orchestration with fake command results and tests Git evidence in a temporary repository. The rank 1 acceptance covers the same command boundary. A private publication checks the live path.
 
 ## ACCEPTS
@@ -29,3 +31,5 @@ Offline simulation: **yes**. The selftest runs the real orchestration with fake 
 - **a-red-check-stops.** A red publish check, content conflict, or hook stops at once and keeps the door's words. Only a confirmed origin race gets a publish retry.
 - **could-not-look-never-closes.** A hung or unreadable step, or a publish without a receipt, cannot earn a close. The result distinguishes measured refusal from an unreadable step.
 - **the-ledger-close-must-land.** `finish` writes the evidence note and calls the ordinary rimflow close gate with the landed SHA and live promise. If the close event was written and its first publication failed, it retries publishing the written paths without writing another close. Success requires publication of the close. The report is one line.
+
+The CLI exits 0 when closed, 1 on a measured refusal, 2 for invalid input, 3 when it could not look, and 4 when the close was written locally and still needs publication.

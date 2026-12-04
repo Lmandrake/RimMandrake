@@ -3,6 +3,8 @@
 import subprocess
 import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
@@ -58,6 +60,11 @@ def t_explicit_paths_only():
     run.result(paths=["./src/a.py", "src/a.py", "-named.py"])
     publish_call = next(call for call in run.calls if call[0] == "./publish")
     check.assertEqual(publish_call, ["./publish", "-m", "change", "--", "src/a.py", "-named.py"])
+    odd = Runner()
+    odd.result(subject="-change")
+    publish_call = next(call for call in odd.calls if call[0] == "./publish")
+    check.assertEqual(publish_call, ["./publish", "-m=-change", "--", "src/a.py"])
+
 
 def t_literal_publish_staging():
     with tempfile.TemporaryDirectory() as directory:
@@ -72,6 +79,27 @@ def t_literal_publish_staging():
         tracked = subprocess.check_output(["git", "-C", str(top), "ls-files"], text=True)
         check.assertEqual((staged, tracked), ("", "a[b].txt\n"))
 
+
+def t_already_on_main_names_the_work():
+    with tempfile.TemporaryDirectory() as directory:
+        top = Path(directory)
+        subprocess.run(["git", "init", "-q", str(top)], check=True)
+        for key, value in [("user.email", "test@example.invalid"), ("user.name", "test")]:
+            subprocess.run(["git", "-C", str(top), "config", key, value], check=True)
+        (top / "named.txt").write_text("work\n")
+        sha = publish.commit(str(top), ["named.txt"], "Land [a] (fix)")
+        (top / "other.txt").write_text("peer\n")
+        peer = publish.commit(str(top), ["other.txt"], "A later unrelated change")
+        subprocess.run(["git", "-C", str(top), "update-ref", finish.MAIN, peer], check=True)
+
+        def git(argv):
+            return finish.command(argv, top)
+
+        check.assertEqual(finish.prove_commit(git, "Land [a] (fix)", ["named.txt"]), sha)
+        (top / "named.txt").write_text("different work\n")
+        with check.assertRaisesRegex(finish.NoReading, "differ from origin/main"):
+            finish.prove_commit(git, "Land [a] (fix)", ["named.txt"])
+
 def t_the_landed_sha_is_proven():
     run = Runner(commit="")
     check.assertEqual(run.result()["status"], "could_not_look")
@@ -80,6 +108,8 @@ def t_the_landed_sha_is_proven():
     check.assertEqual(run.result()["sha"], SHA)
     check.assertIn(SHA, run.ledger("close")[0])
     check.assertNotIn(OTHER, run.ledger("close")[0])
+    actions = [argv[2] for argv in run.calls if argv[0] == "git"]
+    check.assertLess(actions.index("fetch"), actions.index("merge-base"))
 
 def t_the_outcome_check_stands_in_the_path():
     run = Runner(outcome=(1, "fails\nmissing evidence"))
@@ -92,7 +122,9 @@ def t_the_outcome_check_stands_in_the_path():
 
 def t_a_red_check_stops():
     run = Runner(published=(2, "origin moved (attempt 1)\nREFUSED: tree check red: non-fast-forward.py"))
-    check.assertEqual(run.result()["status"], "stopped")
+    result = run.result()
+    check.assertEqual(result["status"], "stopped")
+    check.assertEqual(result["why"], "REFUSED: tree check red: non-fast-forward.py")
     check.assertEqual(sum(call[0] == "./publish" for call in run.calls), 1)
     check.assertEqual(run.ledger("close"), [])
 
@@ -102,6 +134,12 @@ def t_could_not_look_never_closes():
         with check.subTest(published=run.published, outcome=run.outcome):
             check.assertEqual(run.result()["status"], "could_not_look")
             check.assertEqual(run.ledger("close"), [])
+    with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+        with check.assertRaises(SystemExit) as empty:
+            finish.main([])
+        with patch.object(finish, "finish", return_value=finish.result(ITEM, "could_not_look", why="no reading")):
+            unreadable = finish.main([ITEM, "-m", "change", "--evidence", "test PASS", "src/a.py"])
+    check.assertNotEqual(unreadable, empty.exception.code)
 
 def t_the_ledger_close_must_land():
     refused = Runner(close=(1, "refused: owed criterion"))
@@ -130,7 +168,7 @@ def t_real_runner():
 
 
 def main():
-    cases = (t_explicit_paths_only, t_literal_publish_staging, t_the_landed_sha_is_proven,
+    cases = (t_explicit_paths_only, t_literal_publish_staging, t_already_on_main_names_the_work, t_the_landed_sha_is_proven,
              t_the_outcome_check_stands_in_the_path, t_a_red_check_stops, t_could_not_look_never_closes,
              t_the_ledger_close_must_land, t_real_runner)
     for case in cases:
