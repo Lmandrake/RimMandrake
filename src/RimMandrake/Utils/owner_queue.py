@@ -535,7 +535,7 @@ def one_view(his, ours_rows, home, fmt="md", phase=None):
     hl = home_line(home)
     if fmt == "html":
         e = H.escape
-        rows = "".join("<div>• %s <span style=\"color:#98a1af;font-size:11px\">%s%s</span>%s</div>" % (e(x["q"][:130]), e(x["item"]), e((", asked %s ago" % x["age"]) if x.get("age") and x["age"] != UNM else ""), e(minutes_note(x["q"])))  # cut-ok: compact dashboard display of the saved question
+        rows = "".join("<div>• %s <span style=\"color:#98a1af;font-size:11px\">%s%s</span>%s</div>" % (e(" ".join(str(x["q"]).split())[:130]), e(x["item"]), e((", asked %s ago" % x["age"]) if x.get("age") and x["age"] != UNM else ""), e(minutes_note(x["q"])))  # cut-ok: compact dashboard display of the saved question
                        for x in his) or "<div>Nothing waits on you.</div>"
         tail = ""
         if ours_rows:
