@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_launch_fleet_tiles.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/launch_fleet.ps1",
+    "src/RimMandrake/Utils/install_wt_seat_profiles.py"
+  ],
+  "_why": "RIMMANDRAKE_ADD_MESSENGER_TO_FLEET_LAUNCH_BOOT_LEFT_IT_OUT: every profile tile is opened by the fleet launch"
+}
