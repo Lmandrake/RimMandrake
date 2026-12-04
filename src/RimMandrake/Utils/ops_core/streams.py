@@ -428,6 +428,10 @@ def live_measures(src, ledger, now, harness_mods=None):
         out["G6"] = M(round((f + c) / bh, 2), asof, findings=f, closes=c, busy_h=round(bh, 2), unit="per busy hour, 24 h")
     else:
         out["G6"] = U("under 30 busy minutes in the last 24 h")
+        if (d.get("busy_pct") or {}).get("v") is not None:
+            # the lane was read and is quiet: not a blind instrument. steve.jobs_24h carries the reading, and an idle
+            # lane that should work rings steve.idle_with_takeable_min (incident ops_watch-20261204122255)
+            out["G6"]["judged_by"] = "steve.jobs_24h"
     out["G7"] = M(d["waste_pct"]["v"], asof, why=d.get("waste_why"), unit="% wasted attempts, 24 h") \
         if d.get("waste_pct", {}).get("m") == "MEASURED" else U((d.get("waste_pct") or {}).get("why") or "no attempts")
     out["G8"] = U("no allocator yet measures useful-queue demand over capacity; SLOT_ALLOCATOR_BUILD_RULES_FILE")

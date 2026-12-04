@@ -218,6 +218,23 @@ def ops_checks():
     check(len(silent_flags({"steve.invalid_share_24h": OW.U("invalid share unavailable"),
                             "steve.jobs_24h": OW.M(1, "jobs finished, 24 h")})) == 1,
           "with a finished job and no share reading the share's silence still rings")
+    # the same incident, next shape: a lane with 1 to 7 finished jobs reads ESTIMATE (too few), still not a blind instrument
+    check(not silent_flags({"steve.invalid_share_24h": OW.invalid_share(d[:2]),
+                            "steve.jobs_24h": OW.M(2, "jobs finished, 24 h")}),
+          "a lane with too few jobs for a share (jobs_24h MEASURED 2) is not a silent share")
+    check(len(silent_flags({"steve.invalid_share_24h": OW.invalid_share(d[:2])})) == 1,
+          "with too few jobs and no jobs_24h reading the share's silence still rings")
+    # production.G6 under its busy floor: the streams record says who judges it, and soft_point must keep that word
+    g6 = OW.soft_point(dict(OW.U("under 30 busy minutes in the last 24 h"), judged_by="steve.jobs_24h"))
+    def g6_flags(pts):
+        return [f for f in OW.andon(pts, {}, {"production.G6": now - 80 * 3600}, rules, now)
+                if f.get("rule") == "silent" and f.get("key") == "production.G6"]
+    check(not g6_flags({"production.G6": g6, "steve.jobs_24h": OW.M(2, "jobs finished, 24 h")}),
+          "a quiet lane's G6 (under its busy floor) is not a silent instrument")
+    check(len(g6_flags({"production.G6": g6})) == 1, "with no jobs_24h reading G6's silence still rings")
+    check(len(g6_flags({"production.G6": OW.soft_point(OW.U("testq records unreadable")),
+                        "steve.jobs_24h": OW.M(2, "jobs finished, 24 h")})) == 1,
+          "a G6 that could not look still rings")
     tg = [t for t in rules["targets"] if t["key"] == "steve.invalid_share_24h"]
     check(len(tg) == 1 and tg[0].get("alarm") is True and tg[0]["op"] == ">=" and tg[0]["value"] <= 0.15,
           "the share has an alarm line at 15 %% or tighter: %s" % (tg[0] if tg else None))

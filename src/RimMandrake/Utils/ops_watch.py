@@ -929,8 +929,9 @@ def invalid_share(d24):
         return dict(U("no Steve-lane job finished in 24 h"), judged_by="steve.jobs_24h")
     x = dict(jobs=s["jobs"], invalid=s["invalid"], **{k.lower(): v for k, v in sorted(s["by_class"].items())})
     if s["jobs"] < INVALID_SHARE_MIN_JOBS:
-        return E(s["share"], "only %d job(s) in 24 h (< %d): too few for a share" % (s["jobs"], INVALID_SHARE_MIN_JOBS),
-                 "share of jobs INVALID, 24 h", **x)
+        return dict(E(s["share"], "only %d job(s) in 24 h (< %d): too few for a share"
+                      % (s["jobs"], INVALID_SHARE_MIN_JOBS), "share of jobs INVALID, 24 h", **x),
+                    judged_by="steve.jobs_24h")
     return M(s["share"], "share of jobs INVALID, 24 h", **x)
 
 
@@ -3016,8 +3017,11 @@ def streams_series() -> Path:
 def soft_point(p):
     """A streams measure that is not MEASURED, held to the three marks: an unknown mark is UNMEASURED with no value."""
     m = p.get("m") if p.get("m") in ("ESTIMATE", "UNMEASURED") else "UNMEASURED"
-    return {"v": p.get("v") if m == "ESTIMATE" else None, "m": m,
-            "why": ("streams mark %r: " % p.get("m") if m != p.get("m") else "") + str(p.get("why") or "")}
+    out = {"v": p.get("v") if m == "ESTIMATE" else None, "m": m,
+           "why": ("streams mark %r: " % p.get("m") if m != p.get("m") else "") + str(p.get("why") or "")}
+    if isinstance(p.get("judged_by"), str):     # a quiet instrument's judge: the silent rule defers to it
+        out["judged_by"] = p["judged_by"]
+    return out
 
 
 def c_production(now, rules, ctx):

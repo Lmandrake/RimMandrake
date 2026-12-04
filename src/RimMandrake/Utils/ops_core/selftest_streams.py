@@ -170,6 +170,14 @@ def rec(t, **kw):
                  "archmagi": {}, "brief": "b"}, **kw)
 
 
+# ---- G6 under its busy floor is a quiet lane, not a blind one (incident ops_watch-20261204122255)
+quiet = S.live_measures({"why": None, "commissioned": NOW - 30 * 86400, "attempts": [], "running": [], "pending": [],
+                         "probe": {}, "root": Path(tempfile.mkdtemp())}, [], NOW, harness_mods=0)["G6"]
+check("G6 on a quiet lane is UNMEASURED and names the reading that judges it",
+      quiet.get("m") == "UNMEASURED" and quiet.get("judged_by") == "steve.jobs_24h", quiet)
+blind = S.live_measures({"why": "unreadable", "attempts": [], "running": [], "pending": []}, [], NOW)["G6"]
+check("G6 on a lane that cannot be read names no judge", not blind.get("judged_by"), blind)
+
 # ---- write, tail-read, backfill order, routes
 sfile = Path(os.environ["RM_STREAMS_DIR"]) / "series.jsonl"
 pad = "x" * 4000
