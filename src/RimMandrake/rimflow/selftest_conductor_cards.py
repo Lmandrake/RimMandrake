@@ -14,7 +14,7 @@ Covered, on files only (nothing launched, nothing written):
   index      roles/conductor.md is under 6,000 characters and names each card
   commands   each command that the identity or a card names (a `python3 <path>`, a `./<tool>`, a `rimflow` verb)
              resolves to a file in the repo
-  quick      the headless quick check's instructions are the scheduled-check card (real and fixture schedule)
+  quick      the headless quick check's instructions are the scheduled-check card (the schedule fixture)
   probes     each check goes red on a planted fault (a long text, a missing card, a dead command)
 """
 import json
@@ -30,8 +30,9 @@ INDEX = os.path.join(ROLES, "conductor.md")
 CARDS = os.path.join(ROLES, "conductor_cards")
 CARD_DIR_REL = "src/RimMandrake/rimflow/roles/conductor_cards/"
 QUICK_CARD = CARD_DIR_REL + "scheduled_check.md"
-SCHEDULES = (os.path.join(HERE, "dispatcher_schedule.json"),
-             os.path.join(HERE, "fixtures", "settings", "rimflow", "dispatcher_schedule.json"))
+# A test reads the frozen settings fixture, never the live schedule (selftest_tests_read_no_live_settings.py); the
+# fixture carries the same Conductor row.
+SCHEDULES = (os.path.join(HERE, "fixtures", "settings", "rimflow", "dispatcher_schedule.json"),)
 IDENTITY_MAX = 4000
 CARD_MAX = 4000
 INDEX_MAX = 6000
@@ -60,7 +61,7 @@ def named_cards(text):
 
 SPAN = re.compile(r"`([^`]+)`")          # a span may wrap onto the next line of a list item
 FENCE = re.compile(r"^\s*```.*?^\s*```", re.S | re.M)
-TOOL = re.compile(r"^\./([A-Za-z0-9_\-]+)\b")
+TOOL = re.compile(r"^\./([^\s|&;()<>]+)")
 PY = re.compile(r"^python3\s+(\S+\.py)\b")
 
 
@@ -153,6 +154,8 @@ def test_probes():
           "probe: a dead python3 command is caught")
     check(dead_commands("run `./nope_gone show`") == [("./nope_gone show", "nope_gone")],
           "probe: a dead ./tool is caught")
+    check(dead_commands("run `./pipe.missing show`") == [("./pipe.missing show", "pipe.missing")],
+          "probe: a dead ./tool with a live filename prefix is caught")
     check(not dead_commands("run `./pipe show` and `rimflow note X` and `python3 src/RimMandrake/rimflow/cli.py`"),
           "probe: live commands pass")
     check(not commands("`--per-ruling X` and `CLAUDE.md` and `effort-high`"), "probe: a flag or a file name is no command")
