@@ -1,6 +1,6 @@
 {
   "mod": "Ignition",
-  "why": "Pinned 2026-12-04 (visit 1) to the walk save IGNITION_0.1.0_WALK: the stations of dn_turn_north on the dense stage map (200 x 200), kept at +600 by src/RimMandrake/Ignition/northstar/walk_turn_north.py. The walk bar is whole_fire; the other bars are decided at Stage 6.",
+  "why": "Pinned 2026-12-04 (visit 1) to the walk save IGNITION_0.1.0_WALK: the stations of dn_turn_north on the dense stage map (200 x 200), kept at +600 by src/RimMandrake/Ignition/northstar/walk_turn_north.py. The walk bar is whole_fire; the other bars are decided at Stage 6. From the next rebuild the walk also stages sc_red_sun's broad pall aloft (Conductor act ct_000614, 2026-12-04: how red the whole sky goes is his decision at the walk). The map has one sky, so the pall warms the sky over every station from about 300 ticks after the save loads and clears after +4800. The rebuild adds the station 'Red sky' (bar red_sun) with the rect that its grid key reports; it is not listed here before a build places it.",
   "save": "IGNITION_0.1.0_WALK_LABELLED",
   "rebuild": {
     "steps": [

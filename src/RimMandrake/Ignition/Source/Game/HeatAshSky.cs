@@ -403,9 +403,12 @@ namespace RimMandrake.Ignition
         private readonly HashSet<int> shadedCells = new HashSet<int>();
         private readonly List<int> shimmerCells = new List<int>();
         private readonly List<int> litWaterCells = new List<int>();
+        private readonly List<int> litGroundCells = new List<int>();
         private double[] skyColumn, shimmerWork;
+        private float[] groundTint;
         private static FleckDef heatDistortion;
         private static readonly Material[] waterMats = new Material[16];
+        private static readonly Material[] groundMats = new Material[16];
 
         /// <summary>A declared shade (a canopy, a parasol): no Direct Sun reaches these cells.</summary>
         public void RegisterShade(string id, List<IntVec3> cells)
@@ -430,9 +433,11 @@ namespace RimMandrake.Ignition
         private void TickSky(int t)
         {
             if (t % SkyStepTicks != 0) return;
-            if (skyColumn == null || skyColumn.Length != N) { skyColumn = new double[N]; shimmerWork = new double[N]; }
+            if (skyColumn == null || skyColumn.Length != N) { skyColumn = new double[N]; shimmerWork = new double[N]; groundTint = new float[N]; }
             double glow = GenCelestial.CurCelestialSunGlow(map);
             litWaterCells.Clear();
+            for (int k = 0; k < litGroundCells.Count; k++) groundTint[litGroundCells[k]] = 0f;
+            litGroundCells.Clear();
             for (int i = 0; i < N; i++)
             {
                 bool roofed = map.roofGrid.Roofed(i);
@@ -445,8 +450,15 @@ namespace RimMandrake.Ignition
             for (int i = 0; i < N; i++)
             {
                 TerrainDef ter = map.terrainGrid.TerrainAt(i);
-                waterTint[i] = (float)RM_SkyKernel.WaterTint(skyRedness, ter != null && ter.IsWater, directSun[i]);
+                bool water = ter != null && ter.IsWater;
+                waterTint[i] = (float)RM_SkyKernel.WaterTint(skyRedness, water, directSun[i]);
                 if (waterTint[i] > 0f) litWaterCells.Add(i);
+                // the sunlight through the smoke over this cell: red under a thick local bank (the glow near a fire)
+                if (!water && skyColumn[i] > 0)
+                {
+                    groundTint[i] = (float)RM_SkyKernel.GroundTint(skyColumn[i], directSun[i], S);
+                    if (groundTint[i] > 0f) litGroundCells.Add(i);
+                }
             }
             TickShimmer(t);
         }
@@ -513,12 +525,26 @@ namespace RimMandrake.Ignition
             }
         }
 
-        /// <summary>The warm highlight of the red sun on sunlit water.</summary>
+        /// <summary>The warm highlight of the red sun on sunlit water, and the sunlight reddened by the smoke over each
+        /// cell (under the smoke's own draw, AltitudeLayer.Gas, so the smoke itself keeps its grey).</summary>
         private void UpdateSky()
         {
-            if (litWaterCells.Count == 0) return;
+            if (litWaterCells.Count == 0 && litGroundCells.Count == 0) return;
             CellRect view = Find.CameraDriver.CurrentViewRect;
             float y = AltitudeLayer.MoteLow.AltitudeFor();
+            foreach (int i in litGroundCells)
+            {
+                IntVec3 c = CellOf(i);
+                if (!view.Contains(c)) continue;
+                int bucket = Math.Min(15, (int)(groundTint[i] * 16f));
+                if (bucket <= 0) continue;
+                if (groundMats[bucket] == null)
+                {
+                    RM_SkyKernel.Tint(0.9, 0.9, 0.9, bucket / 15.0, out double gr, out double gg, out double gb);
+                    groundMats[bucket] = SolidColorMaterials.SimpleSolidColorMaterial(new Color((float)gr, (float)gg, (float)gb, 0.22f * bucket / 15f));
+                }
+                Graphics.DrawMesh(MeshPool.plane10, new Vector3(c.x + 0.5f, y, c.z + 0.5f), Quaternion.identity, groundMats[bucket], 0);
+            }
             foreach (int i in litWaterCells)
             {
                 IntVec3 c = CellOf(i);

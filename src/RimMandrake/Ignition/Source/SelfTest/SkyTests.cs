@@ -136,6 +136,31 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(worstLocal < readable, $"a grass fire's own bank must leave the map readable: {worstLine} reads {worstLocal:F3} (limit {readable})");
                 TestRunner.AssertTrue(minThickRedness >= warm, $"the staged broad pall must read warm at its thick sample: {minThickRedness:F3} (limit {warm})");
             });
+            // plan.md §Red sun: "Move sunlight ... toward amber then red with density" along the light path; the Conductor's
+            // reading of his early look (act ct_000614, 2026-12-04): make the smoke readable and keep a red glow near the
+            // fire. The sunlight on the ground under a thick local bank goes amber-to-red; clear ground keeps its colour;
+            // no sunlight (roof, shade, night), no tint; red sun off, no tint. Real plume kernel for the bank.
+            t.RunCase("sky/sunlight_under_a_thick_bank_glows_red_clear_ground_does_not", () =>
+            {
+                var on = new RM_IgnitionSettingsData();
+                TestRunner.AssertEqual(0.0, RM_SkyKernel.GroundTint(0.0, 0.9, on), "clear air: no tint");
+                TestRunner.AssertEqual(0.0, RM_SkyKernel.GroundTint(2.0, 0.0, on), "no sunlight (roof, shade, night): no tint");
+                TestRunner.AssertEqual(0.0, RM_SkyKernel.GroundTint(2.0, 0.9, new RM_IgnitionSettingsData { RedSunEnabled = false }), "red sun off: no tint");
+                TestRunner.AssertTrue(RM_SkyKernel.GroundTint(0.1, 0.9, on) < RM_SkyKernel.GroundTint(0.6, 0.9, on) &&
+                                      RM_SkyKernel.GroundTint(0.6, 0.9, on) <= 1.0, "thicker smoke, redder light, bounded");
+                const int M = 200;
+                var k = new RM_PlumeKernel();
+                FuelCatalog.TryGetProfile(FuelKind.Dry, out FuelProfile dry);
+                double[] col = PlumeColumn(M, M, st => RectEmission(60, 100, 10, 8, dry.Smoke * 80, SmokeMaterialKind.Grass), 1, 40,
+                    new WindSample(8.0, 90.0), k);
+                double atFire = 0.0;
+                for (int z = 100; z < 108; z++) for (int x = 60; x < 70; x++) atFire = Math.Max(atFire, RM_SkyKernel.GroundTint(col[z * M + x], 0.9, on));
+                double upwind = RM_SkyKernel.GroundTint(col[104 * M + 30], 0.9, on), far = RM_SkyKernel.GroundTint(col[20 * M + 180], 0.9, on);
+                Console.WriteLine($"  ground_tint 10x8 bank: at the fire {atFire:F3} (limit >= 0.5), 30 cells off it {upwind:F3}, far {far:F3} (limit 0)");
+                TestRunner.AssertTrue(atFire >= 0.5, $"the light under the fire's own bank glows amber-to-red ({atFire:F3}, limit 0.5)");
+                TestRunner.AssertEqual(0.0, far, "ground far from any smoke keeps its colour");
+                TestRunner.AssertTrue(upwind < 0.05, $"ground well off the bank keeps its colour ({upwind:F3})");
+            });
             t.RunCase("sky/shimmer_from_a_hot_wall_face", () =>
             {
                 // plan.md §Hot walls: "Show a local heat cue with the shimmer on"; §Heat shimmer: "A hot wall radiates from

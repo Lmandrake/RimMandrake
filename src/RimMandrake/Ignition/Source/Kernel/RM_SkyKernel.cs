@@ -66,6 +66,12 @@ namespace RimMandrake.Ignition
             bo = b + (tb * lum - b) * a;
         }
 
+        /// <summary>The sunlight on one cell's ground, pulled toward amber then red by the smoke over that cell (its own
+        /// CellCover, 0 clear .. 1 opaque): under a thick local bank the light goes red, the clear ground beside it keeps its
+        /// colour (plan.md §Red sun, "along the light path"). No sunlight (roofed, shaded, night): none. Red sun off: none.</summary>
+        public static double GroundTint(double column, double directSun, RM_IgnitionSettingsData settings) =>
+            (settings != null && !settings.RedSunEnabled) || directSun <= 0 ? 0.0 : CellCover(column);
+
         /// <summary>The warm highlight on a water cell: the sky's redness where the sun lights the water, none in shade
         /// (no uniform recolour of every water cell).</summary>
         public static double WaterTint(double redness, bool water, double directSun) =>

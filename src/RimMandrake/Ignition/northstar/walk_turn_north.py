@@ -1,5 +1,5 @@
-"""Ignition 0.1.0 walk save: the stations of dn_turn_north (plumes, ash, whole fire) staged on the dense stage map, kept as
-the save IGNITION_0.1.0_WALK at +600 (the fire lit and running east, the crew waiting, the wind turn to come at +1500).
+"""Ignition 0.1.0 walk save: the stations of dn_turn_north (plumes, ash, whole fire) and the red sky (sc_red_sun) staged
+on the dense stage map, kept as the save IGNITION_0.1.0_WALK at +600 (the fire lit and running east, the crew waiting, the wind turn to come at +1500).
 
 The walk bar is whole_fire ("A player can read a turning fire, pull a crew into clean air and reclaim supplies after the
 ash settles"): he plays it forward himself, so the save is a start state, not an aftermath (walk_twins.py). The run goes on
@@ -16,7 +16,9 @@ import dense  # noqa: E402
 import dn_turn_north as D  # noqa: E402
 
 SCENARIO = "walk_turn_north"
-MEMBERS = D.MEMBERS
+# the red sky joins his walk (Conductor act ct_000614, 2026-12-04: how red the whole sky goes is his call at the walk):
+# sc_red_sun's broad pall aloft warms the walk map's one sky from +900 and clears after +4800 (its fixture schedule)
+MEMBERS = D.MEMBERS + ("sc_red_sun",)
 BIG_MAP = True
 MARGIN = D.MARGIN
 EARLY_LOOK = {"tick": 600, "save": "IGNITION_0.1.0_WALK"}
