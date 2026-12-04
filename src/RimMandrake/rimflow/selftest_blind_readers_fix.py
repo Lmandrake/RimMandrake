@@ -118,6 +118,10 @@ def t_a_visit_readers_fix_follows_the_mod_into_the_next_visit():
     W.put(root, v2 + "SUMMARY.md", "# visit 2\n\n## Exit\n```\ningame_rows: {c1: pass, c2: pass, c3: pass}\n"
           "strange_open: 0\nsavegame: %s\nexit_met: true\n```\n" % os.path.join(root, "saves", "w.rws"))
     owed = M.read_ingame_exit(root, W.MOD, 2)
+    v1_reviews = "design/concepts/%s/version/in_game/visit_1/fix_reviews.jsonl" % W.MOD
+    W.put(root, v1_reviews, W.lines([fixed(W.READER, fx, S1), said(R2, S1)]))
+    prior_sound = M.read_ingame_exit(root, W.MOD, 2)
+    W.put(root, v1_reviews, W.lines([fixed(W.READER, fx, S1)]))
     W.put(root, v2 + "fix_reviews.jsonl", W.lines([said(W.READER, S1)]))     # the reader itself: not counted
     own = M.read_ingame_exit(root, W.MOD, 2)
     W.put(root, v2 + "fix_reviews.jsonl", W.lines([said(R2, S1)]))
@@ -126,9 +130,11 @@ def t_a_visit_readers_fix_follows_the_mod_into_the_next_visit():
     ended = M.read_ingame_exit(root, W.MOD, 2)
     return (owed["state"] == "not_met" and [o["fix"] for o in owed.get("fix_readers_owed") or []] == [fx]
             and any(S1 in w for w in owed["why"]) and own["state"] == "not_met"
+            and prior_sound["state"] == "met" and fx in (prior_sound.get("fix_readers_sound") or [])
             and good["state"] == "met" and fx in (good.get("fix_readers_sound") or [])
             and ended["state"] == "not_met" and ended.get("fix_chain_ended") == [fx]
-            and not ended.get("fix_readers_owed")), (owed["why"], own["why"], good["why"], ended["why"])
+            and not ended.get("fix_readers_owed")), (
+        owed["why"], prior_sound["why"], own["why"], good["why"], ended["why"])
 
 
 def t_the_tick_sends_an_ended_chain_to_the_conductor():
