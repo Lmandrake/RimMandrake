@@ -933,9 +933,14 @@ def land_ledger(top, named, msg):
     dest, track, _ = target_ref(top)
 
     def blob(rev, p):
+        """-> the shard's bytes at rev, b"" where rev has no such path, None when it is there and cannot be read."""
         r = subprocess.run(["git", "cat-file", "blob", "%s:%s" % (rev, p)], cwd=top, capture_output=True,
                            timeout=GIT_TIMEOUT_S)
-        return r.stdout if not r.returncode else b""
+        if not r.returncode:
+            return r.stdout
+        there = subprocess.run(["git", "rev-parse", "-q", "--verify", "%s:%s" % (rev, p)], cwd=top, capture_output=True,
+                               timeout=GIT_TIMEOUT_S)
+        return None if not there.returncode else b""
 
     def one(attempt):
         """One try, under the push lock: fetch, replay the lines, push. -> ("landed"|"held", sha), ("race", None) or
@@ -959,7 +964,7 @@ def land_ledger(top, named, msg):
             changed, taken_out = False, False
             for p in named:
                 ours, theirs, was = seat_sync._read_shard(g, p), blob(up, p), blob(base, p)
-                new = None if ours is None else _owed_lines(ours, was, theirs)
+                new = None if None in (ours, theirs, was) else _owed_lines(ours, was, theirs)
                 if new is None:
                     return "route", None
                 taken_out |= bool(collections.Counter(was.splitlines(True)) - collections.Counter(ours.splitlines(True)))

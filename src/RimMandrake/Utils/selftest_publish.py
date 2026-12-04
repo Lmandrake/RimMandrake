@@ -1803,6 +1803,26 @@ def t_a_ledger_landing_refused_by_the_hook_says_so_and_lands_nothing(a, b):
     assert show(a, LSHARD) == "seed\n"
 
 
+def t_a_ledger_landing_that_cannot_read_origins_shard_takes_the_ordinary_route(a, b):
+    # polish of land_ledger's blob(): a `git cat-file` that failed on a shard origin holds read as an empty shard, and the
+    # landing would replace origin's lines with this clone's (here: origin's "peer" line lost)
+    seed_ledger(a, b)
+    peer_push(b, LSHARD, "seed\npeer\n")
+    append(a, LSHARD, "mine\n")
+    real = subprocess.run
+
+    def blind(argv, *k, **kw):
+        if list(argv[:3]) == ["git", "cat-file", "blob"]:
+            return subprocess.CompletedProcess(argv, 128, b"", b"fatal: unable to read object")
+        return real(argv, *k, **kw)
+    subprocess.run = blind
+    try:
+        landed = P.land_ledger(a, [LSHARD], "x\n")
+    finally:
+        subprocess.run = real
+    assert landed is None and "peer" in show(a, LSHARD), (landed, show(a, LSHARD))
+
+
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("t_")]
 
 
