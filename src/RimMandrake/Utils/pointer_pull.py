@@ -23,6 +23,7 @@ import argparse
 import datetime
 import json
 import os
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -50,7 +51,7 @@ def _now_iso():
 
 def _fetch(host, path, runner):
     """-> (bytes, None), (None, 'absent'), or (None, why)."""
-    argv = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", host, "cat", "--", path]
+    argv = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", host, "cat", "--", shlex.quote(path)]
     try:
         r = runner(argv, capture_output=True, timeout=SSH_S, stdin=subprocess.DEVNULL)
     except subprocess.TimeoutExpired:

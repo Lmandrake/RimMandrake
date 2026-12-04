@@ -646,7 +646,7 @@ def t_pointer_pull_copies_the_project_pointer():
     over ssh, never its runners; a source it cannot read, or a pointer or reading that does not parse, copies nothing."""
     import pointer_pull as PP
     fresh_root()
-    src = os.path.join(TMP, "source-rm")
+    src = os.path.join(TMP, "source rm")
     shutil.rmtree(src, ignore_errors=True)
     at = VP._now_iso()
     VP._write_json(os.path.join(src, VP.POINTER_REL), {"sha": "c" * 40, "at": at})
@@ -656,10 +656,14 @@ def t_pointer_pull_copies_the_project_pointer():
     VP._write_json(os.path.join(src, VP.RUNNERS_REL), {"/source-runner": {"ok": True}})
     calls = []
 
-    def over_ssh(argv, **kw):            # the source machine: `ssh <host> cat -- <path>` reads its file
+    def over_ssh(argv, **kw):
         calls.append(argv)
+        # SSH joins command arguments before the remote shell parses them.
+        command = shlex.split(" ".join(argv[argv.index("archmagi-wsl") + 1:]))
+        if len(command) != 3 or command[:2] != ["cat", "--"]:
+            return subprocess.CompletedProcess(argv, 1, b"", b"cat: No such file or directory")
         try:
-            with open(argv[-1], "rb") as f:
+            with open(command[2], "rb") as f:
                 return subprocess.CompletedProcess(argv, 0, f.read(), b"")
         except FileNotFoundError:
             return subprocess.CompletedProcess(argv, 1, b"", b"cat: No such file or directory")
@@ -682,6 +686,7 @@ def t_pointer_pull_copies_the_project_pointer():
         return subprocess.CompletedProcess(argv, 255, b"", b"ssh: connect to host archmagi-wsl: timed out")
 
     def hung(argv, **kw):
+        ok(kw.get("timeout") == 60, "each SSH read has a 60-second timeout")
         raise subprocess.TimeoutExpired(argv, kw.get("timeout"))
 
     for name, fake in (("unreachable", down), ("hung", hung)):

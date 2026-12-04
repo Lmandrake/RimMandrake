@@ -125,8 +125,8 @@ A check holds a place inside a budget by its record: real catches per second of 
   2026-12-04 (03:00 to 03:48 PST, `Transient/selftests_nightly.log` in the seat clone).
 - **POINTER_FRESH_S = 3600.** Danger: the tip check or the runner sync died, so landed work is never checked, or the
   runners run code that no check passed for a long time; the door then gives back its full checks. Evidence: the tip
-  check runs at most 600 s and starts again 120 s after it ends, so an hour is at least four missed runs; the tick syncs
-  the runner clone at each applying tick (minutes).
+  check normally has a 600 s budget and starts again 120 s after it ends. An hour allows several runs at that pace, but
+  fewer if a check runs alone past the budget. The tick syncs the runner clone at each applying tick (minutes).
 - **The tip check's tree is one more kept tree** (`rm-treecheck-tip`, about 5.4 GB on Archmagi, as the refresh's tree).
   Danger: disk, under the disk floor (`slot_allocator.ops.disk_brake_free_gb`).
 - **pointer_pull.SSH_S = 60** per read. Danger: a hung ssh (the source asleep, a half-open link) holds the unit, so the
