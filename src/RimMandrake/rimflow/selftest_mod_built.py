@@ -310,8 +310,11 @@ def t_the_runtime_surface_is_present():
     gone = R.plant({CON + "/version/runtime_surface.md": None})
     in_patch = R.plant({CON + "/version/runtime_surface.md": rs + "| `GhostField` | a float |\n",
                         SRC + "/Patches/Things.xml": "<Patch><!-- GhostField --><GhostField/></Patch>\n"})
+    outside_source = R.plant({CON + "/version/runtime_surface.md": rs + "| `GhostField` | a float |\n",
+                              SRC + "/Scratch.cs": "class Scratch { float GhostField; }\n"})
     return (has(field, "promises fieldB") and len(field["faults"]) == 1 and has(cls, "promises RM_CompGone")
-            and gone["state"] == MB.BUILT and has(in_patch, "promises GhostField"),
+            and gone["state"] == MB.BUILT and has(in_patch, "promises GhostField")
+            and has(outside_source, "promises GhostField"),
             (faults(field), faults(cls), faults(gone), faults(in_patch)))
 
 

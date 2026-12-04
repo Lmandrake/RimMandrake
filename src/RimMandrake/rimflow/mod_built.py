@@ -326,7 +326,8 @@ def _read(tree, mod):
     page_path = "%s/%s" % (concept, PAGE)
 
     # -- words of the mod's code: Source .cs and Defs .xml (Patches XML is parsed below, never read as a definition)
-    code = [p for p in sfiles if p.endswith(".cs") or (p.endswith(".xml") and "/Defs/" in p)]
+    code = [p for p in sfiles if (p.startswith(src + "/Source/") and p.endswith(".cs"))
+            or (p.startswith(src + "/Defs/") and p.endswith(".xml"))]
     words, file_words = set(), {}
 
     def words_of(p):
