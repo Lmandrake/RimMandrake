@@ -215,6 +215,9 @@ def ops_checks():
           "an idle lane (jobs_24h MEASURED 0) is not a silent share")
     check(len(silent_flags({"steve.invalid_share_24h": OW.invalid_share([])})) == 1,
           "with no jobs_24h reading the share's silence still rings")
+    check(len(silent_flags({"steve.invalid_share_24h": OW.U("invalid share unavailable"),
+                            "steve.jobs_24h": OW.M(1, "jobs finished, 24 h")})) == 1,
+          "with a finished job and no share reading the share's silence still rings")
     tg = [t for t in rules["targets"] if t["key"] == "steve.invalid_share_24h"]
     check(len(tg) == 1 and tg[0].get("alarm") is True and tg[0]["op"] == ">=" and tg[0]["value"] <= 0.15,
           "the share has an alarm line at 15 %% or tighter: %s" % (tg[0] if tg else None))
