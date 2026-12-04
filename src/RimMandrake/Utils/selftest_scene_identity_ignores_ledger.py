@@ -161,7 +161,7 @@ class SceneIdentity(unittest.TestCase):
         self.assertEqual(len(lines), 1)
         self.assertIsNone(scene_verdicts.bar_refusal(lines[0]))
 
-    def run_both_ways(self, changed_path):
+    def run_both_ways(self, changed_path, *, change_on_arm=1):
         start = self.git("rev-parse", "HEAD")
         execute = runpy.run_path
         arms = []
@@ -169,7 +169,7 @@ class SceneIdentity(unittest.TestCase):
         def change():
             arms.append(scene.LAUNCH["commit"])
             scene.LAUNCH["run_dirs"].append("fake kept run folder")
-            if len(arms) == 1:
+            if len(arms) == change_on_arm:
                 self.change(changed_path, commit=True)
 
         def run_script(*args, **kwargs):
@@ -205,6 +205,13 @@ class SceneIdentity(unittest.TestCase):
                 self.assertIn("has no identity", output)
                 self.assertEqual(arms, [start])
                 self.assertEqual(records, 0)
+
+    def test_both_ways_refuses_a_comparison_after_second_arm_changes(self):
+        start, arms, code, output, records = self.run_both_ways(SOURCE, change_on_arm=2)
+        self.assertEqual(arms, [start, start])
+        self.assertEqual(records, 0, output)
+        self.assertEqual(code, 1, output)
+        self.assertIn("has no identity", output)
 
     def test_unpublished_start_is_refused(self):
         published = self.git("rev-parse", "HEAD")
@@ -258,6 +265,7 @@ def main():
         t_input_changes_lose_identity(),
         t_both_ways_keeps_one_identity_after_a_note(),
         t_both_ways_stops_when_the_build_changes(),
+        SceneIdentity("test_both_ways_refuses_a_comparison_after_second_arm_changes"),
         t_unpublished_start_is_refused(),
     ])
     return int(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())
