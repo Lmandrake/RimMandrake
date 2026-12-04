@@ -21,6 +21,8 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import selftest_maturation as _SM  # noqa: E402  # the ledger and run records of its own: no live state (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
+_SM.own_world(tempfile.mkdtemp(prefix="offline_rb_world_"))
 SDIR = tempfile.mkdtemp(prefix="offline_rb_sd_")
 os.environ["RM_MATURATION_DISPATCH_DIR"] = SDIR       # never the live dispatcher's state
 os.environ["RM_STAGE_LAND"] = "0"

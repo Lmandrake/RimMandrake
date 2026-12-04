@@ -24,6 +24,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 FAILS = []
+import selftest_maturation as _SM  # noqa: E402  # the ledger and run records of its own: no live state (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
+_SM.own_world(tempfile.mkdtemp(prefix="spendblind_world_"))
 
 
 def check(ok, what):
@@ -114,9 +116,14 @@ check("Spend bound" not in mtsrc and "see your spend" not in mtsrc, "A maturatio
 # RIMMANDRAKE_HIDE_SPEND_IN_PROMPTS_COST_LINE_SURVIVED: a built brief neither asks the agent to report its spend nor
 # frames its work as spending a budget ("spend what is left"); a file path such as run_spend.jsonl is not a mention
 BRIEF_SPEND_RX = re.compile(r"(?i)\bspend\b|cost so far|high cost|what is left")
+# the briefs are built on selftest_maturation's fixture mods (their files at FIXTURE_SHA), not on the live Pyrelands
+# folder: the live in-game brief resolved every UNRUN row's commits with git (81 calls, 14 s of a 17 s run) and read
+# whatever stage the mod stood at that day (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
+BRIEF_ROOT = tempfile.mkdtemp(prefix="spendblind_briefs_")
+_SM.copy_mods(BRIEF_ROOT)
 for name in ("brief_text", "blind_brief_text", "ingame_brief_text"):
     try:
-        bt = getattr(MT, name)(REPO, "Pyrelands")[0]
+        bt = getattr(MT, name)(BRIEF_ROOT, "Pyrelands")[0]
     except Exception as e:      # a brief that cannot be built is not a brief that hides spend
         check(False, "A maturation %s builds for Pyrelands (%s: %s)" % (name, type(e).__name__, e))
         continue

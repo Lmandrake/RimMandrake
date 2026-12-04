@@ -29,6 +29,8 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import selftest_maturation as _SM  # noqa: E402  # the ledger and run records of its own: no live state (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
+_SM.own_world(tempfile.mkdtemp(prefix="pipe_ctl_world_"))
 FAILS = []
 
 

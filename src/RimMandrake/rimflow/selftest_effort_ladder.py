@@ -28,6 +28,9 @@ os.environ["RM_SWITCH_PLAN_DIR"] = os.path.join(TMP, "switching_plan")
 os.environ.setdefault("RM_UNDER_SELFTEST", "1")
 sys.path.insert(0, HERE)
 sys.path.insert(1, UTILS)
+import selftest_maturation as _SM  # noqa: E402  # the ledger and run records of its own: no live state (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
+_SM.own_world(tempfile.mkdtemp(prefix="effort_ladder_world_"))
+os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")   # this test's own state folder, as before
 import effort as EF  # noqa: E402
 import launch_permissions as LP  # noqa: E402
 import detached_helper as DH  # noqa: E402

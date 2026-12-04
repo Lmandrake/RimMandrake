@@ -1,7 +1,6 @@
 design/specs/2026-11-23-agent-work-to-code/acceptance/rank3_filled_commands_accept.py
 design/specs/2026-11-23-agent-work-to-code/acceptance/rank6_item_packet_accept.py
 src/RimMandrake/Utils/selftest_account_end.py
-src/RimMandrake/Utils/selftest_guiding_prose.py
 src/RimMandrake/Utils/selftest_maturation_convergence.py
 src/RimMandrake/Utils/testq/selftest_fill_game_work_pause.py
 src/RimMandrake/Utils/testq/selftest_testq_host_switch.py
@@ -26,9 +25,7 @@ src/RimMandrake/rimflow/selftest_detached_load_hold.py
 src/RimMandrake/rimflow/selftest_dispatch_pilot_holder.py
 src/RimMandrake/rimflow/selftest_dispatch_road_back_hold.py
 src/RimMandrake/rimflow/selftest_dispatch_two_games.py
-src/RimMandrake/rimflow/selftest_effort_ladder.py
 src/RimMandrake/rimflow/selftest_footer_prose.py
-src/RimMandrake/rimflow/selftest_game_deploy_unit.py
 src/RimMandrake/rimflow/selftest_his_word_build_match.py
 src/RimMandrake/rimflow/selftest_holder_resume.py
 src/RimMandrake/rimflow/selftest_item_packet.py
@@ -42,19 +39,15 @@ src/RimMandrake/rimflow/selftest_mod_owner_hold.py
 src/RimMandrake/rimflow/selftest_modledger.py
 src/RimMandrake/rimflow/selftest_modledger_round4.py
 src/RimMandrake/rimflow/selftest_never_refuse_conductor.py
-src/RimMandrake/rimflow/selftest_offline_stage_road_back.py
-src/RimMandrake/rimflow/selftest_one_mod_rule.py
 src/RimMandrake/rimflow/selftest_own_cgroup.py
 src/RimMandrake/rimflow/selftest_owner_words_not_refused.py
 src/RimMandrake/rimflow/selftest_pilot_stage_runs.py
-src/RimMandrake/rimflow/selftest_pipeline_control.py
 src/RimMandrake/rimflow/selftest_report_cards.py
 src/RimMandrake/rimflow/selftest_rerun_relation.py
 src/RimMandrake/rimflow/selftest_road_back_holder_first.py
 src/RimMandrake/rimflow/selftest_ruling_fast.py
 src/RimMandrake/rimflow/selftest_seat_restart.py
 src/RimMandrake/rimflow/selftest_seat_restart_held.py
-src/RimMandrake/rimflow/selftest_spend_blind_agents.py
 src/RimMandrake/rimflow/selftest_stage5_program.py
 src/RimMandrake/rimflow/selftest_stage_host.py
 src/RimMandrake/rimflow/selftest_tick_game_only_exit.py

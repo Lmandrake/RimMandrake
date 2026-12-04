@@ -22,6 +22,8 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
 
 import selftest_maturation_autonomy as SMA  # noqa: E402  the fixture world of the real tick (fake launchers)
+import selftest_maturation as _SM  # noqa: E402  # the ledger and run records of its own: no live state (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
+_SM.own_world(tempfile.mkdtemp(prefix="one_mod_rule_world_"))
 
 FAILS = []
 

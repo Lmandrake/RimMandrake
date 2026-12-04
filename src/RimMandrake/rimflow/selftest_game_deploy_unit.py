@@ -25,6 +25,7 @@ import selftest_maturation_dispatch as SD       # noqa: E402
 import maturation as M                          # noqa: E402
 import maturation_autonomy as AUT               # noqa: E402
 import maturation_dispatch as MD                # noqa: E402
+SM.own_world(tempfile.mkdtemp(prefix="game_deploy_unit_world_"))  # the ledger and run records of its own: no live state (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
 
 FAILS, P, F = [], "Pyrelands", "FlowWorks"
 SLOW = 60       # the stand-in deploy's seconds (the item's acceptance test)
