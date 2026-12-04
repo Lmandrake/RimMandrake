@@ -122,6 +122,7 @@ namespace RimMandrake.Ignition.SelfTest
                 double big = LocalBankRedness(20, 20, 23, out double bigCover);
                 Console.WriteLine($"  local_bank 20x20 after 23 steps: cover {bigCover:G3}, redness {big:F3} (must exceed the 10x8 bank's)");
                 TestRunner.AssertTrue(big > LocalBankRedness(10, 8, 23, out _), "a bigger fire's smoke warms the sky more");
+                const double clearTolerance = 0.025; // The tint moves at most 5% of the way to amber.
                 double minThickRedness = double.PositiveInfinity;
                 string pallLine = "";
                 foreach (double ws in new[] { 2.0, 8.0, 18.0 })
@@ -130,6 +131,8 @@ namespace RimMandrake.Ignition.SelfTest
                     Console.WriteLine($"  staged_pall {PallSide}x{PallSide} wind {ws} low {PallLowAmount} high {PallHighAmount}: redness clear {rw[0]:F3} mid {rw[1]:F3} thick {rw[2]:F3} dispersed {rw[3]:F3} (cover {cw[2]:G3} thick)");
                     TestRunner.AssertTrue(rw[0] < rw[1] && rw[1] < rw[2] && rw[3] < rw[2],
                         $"wind {ws}: the sky warms clear < mid < thick and clears after ({rw[0]:F3}, {rw[1]:F3}, {rw[2]:F3}, {rw[3]:F3})");
+                    TestRunner.AssertNear(rw[0], rw[3], clearTolerance,
+                        $"wind {ws}: the dispersed sky returns to its clear colour");
                     if (rw[2] < minThickRedness) { minThickRedness = rw[2]; pallLine = $"wind {ws}"; }
                 }
                 Console.WriteLine($"  worst local bank {worstLine}: redness {worstLocal:F3} (limit {readable}); staged thick {minThickRedness:F3} at {pallLine} (limit {warm}); cases 24 banks + 1 big + 3 winds x 4 samples");
