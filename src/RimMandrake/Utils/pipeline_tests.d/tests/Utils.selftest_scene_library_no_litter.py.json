@@ -4,5 +4,6 @@
     "src/RimMandrake/Utils/selftest_scene_library.py",
     "src/RimMandrake/Utils/selftest_own_dirs.py"
   ],
-  "seconds": 2
+  "seconds": 2,
+  "background": "the harm: runs of selftest_scene_library.py leave fixture repos in the temp folder, and a day of them slows the scratch reap to hours (2026-11-27: 1,093 repos, a 2 h 58 min reap). The harm builds over many runs, so a red found at the tip by the refresh comes long before it costs a reap. It reruns selftest_scene_library.py whole as a child (14 s), which the door already runs on each change to the library; at the door it doubled that cost in 35 of 35 replayed wide publishes (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)"
 }
