@@ -112,10 +112,27 @@ def t_purged_or_banned_never_put_in(tmp, L):
 
 def t_heal_live_store_dry_run_writes_nothing(tmp, L, sha_b, sha_p):
     sha_c = installed(L, "Things/Item/Heal_C.png", 5)
-    by = {r["sha"]: r for r in L.heal_live_store(apply=False)}
-    check(set(by) == {sha_b, sha_p, sha_c}, f"the pass lists every live slot whose bytes the store lacks ({sorted(s[:8] for s in by)})")
-    check(by.get(sha_c, {}).get("status") == "would heal" and not L.store_has(sha_c), "a dry run writes nothing")
-    check(by.get(sha_b, {}).get("status") == "disk differs", "a slot whose file is other bytes reads 'disk differs'")
+    sha_purged = installed(L, "Things/Item/Heal_Purged.png", 7)
+    sha_banned = installed(L, "Things/Item/Heal_Banned.png", 8)
+    expected = {
+        sha_b: "disk differs",
+        sha_p: "would heal",
+        sha_c: "would heal",
+        sha_purged: "purged",
+        sha_banned: "banned",
+    }
+    idx = L.cached_index()
+    real_is_banned = L.is_banned
+    idx.purged[sha_purged] = {"type": "purge", "sha": sha_purged, "id": "fixture"}
+    L.is_banned = lambda _i, sha: sha == sha_banned
+    try:
+        by = {r["sha"]: r["status"] for r in L.heal_live_store(apply=False, idx=idx)}
+    finally:
+        L.is_banned = real_is_banned
+        del idx.purged[sha_purged]
+    check(by == expected, f"the dry run reports all missing pictures with their statuses ({by})")
+    written = [sha for sha in expected if L.store_has(sha)]
+    check(not written, f"the dry run leaves every missing sha absent ({written})")
     rows = {r["sha"]: r for r in L.heal_live_store(apply=True)}
     check(L.store_has(sha_c) and rows[sha_c]["status"] == "healed", "apply puts the bytes in")
 
