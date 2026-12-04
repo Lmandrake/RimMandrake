@@ -1173,10 +1173,12 @@ def conductor_needs(mods, rd, now, owed=(), closed=None, stale=()):
             vh = m.get("visit_head") if c == "6" and m.get("column") == "6" else None
             say = co.append if runnable else (lambda t: rec(name, t))
             if isinstance(vh, dict):
-                # the in-game stage's headline is the visit, never a count of launches (visit_first.py, line 6)
-                say("%s: Stage 6, %s; %s" % (L, visit_words(vh), launches_line(x["runs"], name)))
                 live = [r for r in (m.get("runs") if isinstance(m.get("runs"), list) else [])
                         if r.get("live") and not r.get("read_only")]
+                # the in-game stage's headline is the visit, never a count of launches (visit_first.py, line 6); a live
+                # run on the mod (a hand-launched builder holds its version to the end) covers it: the card keeps it
+                (say if not live else (lambda t: rec(name, t)))(
+                    "%s: Stage 6, %s; %s" % (L, visit_words(vh), launches_line(x["runs"], name)))
                 if vh["state"] == "owed" and not live:
                     h = (now - vh["since_t"]) / 3600.0 if isinstance(vh.get("since_t"), (int, float)) else None
                     say("%s: %s (%s) and nothing that changes %s is live: the visit goes first, so the Dispatch step "
@@ -1990,12 +1992,13 @@ def act_of(q):
 
 def his_rows(d):
     """-> [(plain line, act, minutes as the line says them or "", id)]: what waits on him."""
+    import owner_queue  # noqa: E402  the one minutes rule (digits or words)
     v = d.get("view")
     rows = []
     for x in (v["his"] if v else []):
         q = " ".join(str(x["q"]).split())
-        mi = re.search(r"(?i)\b(\d{1,3}(?:-\d{1,3})?) ?min(?:ute)?s?\b", q)
-        rows.append((MNM.plain(q, 110), act_of(q), mi.group(1) + " min" if mi else "", x["item"]))
+        mi = owner_queue.MIN_RX.search(q)
+        rows.append((MNM.plain(q, 110), act_of(q), mi.group(0) if mi else "", x["item"]))
     for t in (d["needs"].get("journal") or []) if v else d["needs"].get("mandrake") or []:
         rows.append((MNM.plain(t, 110), act_of(t), "", ""))
     return rows

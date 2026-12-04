@@ -1,6 +1,7 @@
 # BOUNDARY: the "Needs Conductor" list on MATURATION_NOW, Design Version 0.1.0
 
-Code: `src/RimMandrake/Utils/maturation_now.py` (the function `conductor_needs` and its two readers `parse_interventions` and `run_line`). Tests: `src/RimMandrake/Utils/selftest_needs_conductor.py`.
+Code: `src/RimMandrake/Utils/maturation_now.py` (the function `conductor_needs` and its two readers `parse_interventions` and `run_line`), and
+`src/RimMandrake/rimflow/detached_helper.py` (`owed_lines`, the owed-close lines it reads). Tests: `src/RimMandrake/Utils/selftest_needs_conductor.py`.
 Item: `RIMMANDRAKE_PRUNE_NEEDS_CONDUCTOR_LIST_EIGHTY_TWO_MOSTLY_HISTORY`. Written 2026-11-22. Why it exists: the owner,
 2026-11-22 about 11:55 AM PST: *"MATURATION_NOW shows 82 items "need conductor" What is all that alert spam, and why is
 it in the status page?"* Of the 82 lines on the page at 11:56 AM PST, most were records of runs that had ended up to six
@@ -52,6 +53,15 @@ card (its stage box, the "Runs on no stage" row, or the "Records (not needs)" ro
 - **repeats-collapse.** Ended runs of one stage give one line: the newest run's (each earlier one is history, by
   ended-run-superseded-is-history). One hold on several stages is one line. Two equal lines collapse to one with
   "(×N)". Tested by `t_repeats_collapse`.
+- **a-live-run-covers-the-visit.** On a mod at the in-game stage with a live run (a hand-launched builder holds its
+  version to the end), the Stage 6 headline ("in-game visit N owed ...") is not a need: it goes on the mod's records row.
+  With nothing live it stays a need. Why: on 2026-12-04 Ignition's owed visit stood under Needs Conductor while its
+  hand-launched builder ran. Tested by `t_live_run_covers_the_visit`.
+- **an-owed-close-of-a-waiting-item-is-not-a-need.** `detached_helper.owed_lines` gives no line for an item that waits:
+  blocked, or with a dated wait ahead (the end of its run has a home, as `no_home.ended_runs` reads it). A dated wait that
+  has ended gives the line again. Why: on 2026-12-04 three of four owed-close lines named items that the runs themselves
+  had parked to 2026-12-10. Tested in `src/RimMandrake/rimflow/selftest_detached_helper.py` (checks "owed: ... has a
+  home").
 - **answered-journal-question-is-not-a-need.** A journal question whose item carries its own answer is not listed under
   "Needs Mandrake" or "Needs Conductor". The answer forms read: "answers question N" elsewhere in the journal, a
   struck-through title followed by "answered", and a line "**Answered DATE by WHO:** text" with text after it. An

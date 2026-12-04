@@ -179,9 +179,27 @@ def t_answered_journal_question_is_not_a_need():
     assert J.main() == 0, "selftest_journal_answered failed: %s" % J.BAD
 
 
+def t_live_run_covers_the_visit():
+    """RIMMANDRAKE_SWEEP_DETAIL_PAGE_STALE_ASKS_HE_SAYS_NEED_CONDUCTOR (page of 5:50 AM PST 2026-12-04): "Ignition: Stage 6,
+    in-game visit 1 owed ...; 0 helper launches" stood under Needs Conductor while the hand-launched builder of the
+    version was live on Ignition. A live run on the mod covers the visit: the headline goes on the mod's card."""
+    vh = {"n": 1, "state": "owed", "since": "Thu 6:01 PM PST", "since_t": NOW - 36 * H, "driver": None}
+    live = run("u-builder", NOW - 69 * 60, None, live=True, item="RIMMANDRAKE_BUILD_FOO_FIRST_VERSION")
+    m = mod("FooMod", "6", [live])
+    m["visit_head"] = vh
+    co, rec, _ = needs([m], reading(klass={"FooMod": "wait"}))
+    assert "in-game visit 1 owed" not in joined(co), "a visit that a live run covers is a need: " + joined(co)
+    assert any("in-game visit 1 owed" in x for x in rec.get("FooMod", [])), "the visit line is not on the card: %s" % rec
+    bare = mod("FooMod", "6", [])
+    bare["visit_head"] = vh
+    co2, _, _ = needs([bare], reading(klass={"FooMod": "wait"}))
+    assert "in-game visit 1 owed" in joined(co2), "an owed visit with nothing live is not a need: " + joined(co2)
+
+
 def main():
     tests = [t_answered_journal_question_is_not_a_need, t_ended_run_superseded_is_history, t_open_need_stays, t_spend_and_void_lines_are_records,
-             t_held_mod_lines_wait, t_hand_acts_one_line, t_unreadable_intervention_is_a_page_defect, t_repeats_collapse]
+             t_held_mod_lines_wait, t_hand_acts_one_line, t_unreadable_intervention_is_a_page_defect, t_repeats_collapse,
+             t_live_run_covers_the_visit]
     failed = 0
     for t in tests:
         try:

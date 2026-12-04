@@ -1331,6 +1331,21 @@ def test_owed_close():
     check(DH.owed_lines([rec], {"SOME_ITEM_TO_BUILD": It("claimed")}, [
         {"event": "note", "id": "SOME_ITEM_TO_BUILD", "ts": DH.iso(T0 + 2000), "text": "LEFT OPEN: the live half"}]) == [],
         "owed: the status page line goes once a LEFT OPEN note names what is left")
+    # RIMMANDRAKE_SWEEP_DETAIL_PAGE_STALE_ASKS_HE_SAYS_NEED_CONDUCTOR: on 2026-12-04 three of four owed-close lines under
+    # "Needs Conductor" named items that wait (a dated wait to 2026-12-10, set by the run itself); the no-home count calls
+    # such a run's end homed (no_home.ended_runs), so the page asked the Conductor for an act already done.
+    waiting = It("doing")
+    waiting.wait_until = DH.iso(time.time() + 6 * 86400)
+    check(DH.owed_lines([rec], {"SOME_ITEM_TO_BUILD": waiting}, []) == [],
+          "owed: an item with a dated wait ahead has a home: no owed line")
+    parked = It("proposed")
+    parked.blocked = True
+    check(DH.owed_lines([rec], {"SOME_ITEM_TO_BUILD": parked}, []) == [],
+          "owed: a blocked item has a home: no owed line")
+    lapsed = It("doing")
+    lapsed.wait_until = DH.iso(time.time() - 86400)
+    check(len(DH.owed_lines([rec], {"SOME_ITEM_TO_BUILD": lapsed}, [])) == 1,
+          "owed: a dated wait that has ended is no home: the line stands")
 
 
 def t_a_run_that_gives_its_item_to_a_mod_leaves_it_parked_on_the_mod():

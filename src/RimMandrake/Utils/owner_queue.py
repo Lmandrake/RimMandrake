@@ -78,7 +78,8 @@ def hold_of(rs):
 # showed 2, because routed() read only needs=owner and an owner block). "review" is his review.
 HIS_ROUTES = ("owner", "review")
 # One of his five acts (CLAUDE.md §Only five acts stay his), said in the ask: a program can tell the ask is his.
-FIVE_ACTS_RX = re.compile(r"\b(?:his|owner|your) act [1-5]\b|\bflight (?:test|session)\b|\bone you kept\b|"
+FIVE_ACTS_RX = re.compile(r"\b(?:his|owner|your) act [1-5]\b|\bflight (?:test|session)\b|\bfl(?:y|i)er (?:test|session)\b|"
+                          r"\bone you kept\b|"
                           r"\byour kept\b|\bPROTECTED\b|\bhis walk\b|\byour walk\b|\bmoney\b|\bpurchase\b|"
                           r"\bpublish(?:ed|ing)? outside\b|\bat the desk\b|\bphysical act\b|\bblind quiz\b", re.I)
 # The Conductor's read of a lane ask against now (CLAUDE.md §Old work is filtered): a note that starts "ASK HIS:".
@@ -159,6 +160,52 @@ def phase_wait(it):
     mod hold to lift (`hold_wait`): it waits for that, not for him."""
     return bool(getattr(it, "blocked", False) and getattr(it, "blocked_kind", None) == "owner"
                 and PHASE_RX.search(str(getattr(it, "blocked_reason", None) or ""))) or hold_wait(it)
+
+
+# An owner block parks a ticket on his word: a hold, a pause, a not-for-now, "CANNOT SUCCEED NOW until he says so". It is an
+# ask only when it names one of his five acts (CLAUDE.md §Only five acts stay his) or the Conductor read it as his
+# (an `ASK HIS:` note after the block, as for a lane ask). Danger: on 2026-12-04 8 of the 12 lines under "Needs Mandrake"
+# were such parks, and the owner read them as stale asks (RIMMANDRAKE_SWEEP_DETAIL_PAGE_STALE_ASKS_HE_SAYS_NEED_CONDUCTOR).
+def word_wait(it, evs=None):
+    """True when the item is blocked kind owner, the lane routes no vetted ask to him (`vetted`: an unvetted lane ask is
+    not his either; RIMMANDRAKE_STRIP_HELD_BIOMES_LEGACY_SUN_FIELDS_AT_LIFT's route asked "Lift your hold?" and said no
+    evidence asks for it), its block reason names none of his five acts, and no `ASK HIS:` note follows the last owner
+    block: it waits for his word or his hold, not for an act today. evs None: no note can be read, so the reason alone
+    decides, and a lane ask counts as vetted (as in is_his)."""
+    if not (getattr(it, "blocked", False) and getattr(it, "blocked_kind", None) == "owner"):
+        return False
+    if lane_route(it) is not None and (evs is None or vetted(it, evs)):
+        return False
+    if FIVE_ACTS_RX.search(str(getattr(it, "blocked_reason", None) or "")):
+        return False
+    for i in reversed(getattr(it, "history", None) or []):
+        e = (evs[i] if evs and 0 <= i < len(evs) else {}) or {}
+        if e.get("event") == "block" and e.get("kind") == "owner":
+            return True
+        if e.get("event") == "note" and VET_RX.search(str(e.get("text") or "")):
+            return False
+    return True
+
+
+def waits_on_him(it, evs=None):
+    """A phase, a mod hold or his word (phase_wait or word_wait): no act of his today clears it."""
+    return phase_wait(it) or word_wait(it, evs)
+
+
+# The acts of his that only a sitting does: a live flight test of a flyer (act 1) and a physical act at the desk. A note
+# cannot do one, so a note never answers one. Danger: WEEPINGSTONES_NET_FLEEING_FLIER_1 sat 61 days under "You answered; the
+# next move is ours" after his card picked the joint flyer test, which was never run (2026-12-04). A word does his other
+# acts (a keep, a pass, a spend), so a note still answers those.
+SITTING_RX = re.compile(r"\bflight (?:test|session)\b|\bfl(?:y|i)er (?:test|session)\b|\bat the desk\b|\bphysical act\b", re.I)
+
+
+def sitting_ask(it, questions=None):
+    """True when the item's own ask (its question line, title, owner block reason and lane ask) is a sitting of his
+    (SITTING_RX): such an ask stays his after a note (`is_his`), never ours."""
+    q = (load_questions() if questions is None else questions).get(getattr(it, "id", None) or "", "")
+    text = " ".join(str(x or "") for x in (q, getattr(it, "title", None), getattr(it, "blocked_reason", None),
+                                            (lane_route(it) or {}).get("ask")))
+    return bool(SITTING_RX.search(text))
 
 
 def tooling_hold(rs):
@@ -357,16 +404,17 @@ def later(it, items=None, now=None):
             or priority.block_holds(SimpleNamespace(items=items), it, time.time() if now is None else now))
 
 
-def is_his(it, rs, evs=None, turns=None, passes=None, certs=None, items=None, now=None):
+def is_his(it, rs, evs=None, turns=None, passes=None, certs=None, items=None, now=None, questions=None):
     """evs: the ledger's events, when the caller has them: without them `answered` cannot be told and stays on the list.
     turns: designer_turns(); an item whose Designer turn waits on him is his whatever the ledger routes.
-    passes: designer_passes(), read here when not given (only for a first-touch row); certs: certified_ids(), likewise."""
+    passes: designer_passes(), read here when not given (only for a first-touch row); certs: certified_ids(), likewise.
+    questions: the owner questions file (read here when not given, only for an answered item: `sitting_ask`)."""
     if turns and getattr(it, "id", None) in turns:
         return True
     lane = lane_route(it) is not None   # the lane routes before any wait (list_dispatch.decide): a helper's wait hides nothing
-    return routed(it) and tooling_hold(rs) is None and not answered(it, evs) and not awaiting_designer(it, passes) \
-        and not certified(it, certs) and (lane or not later(it, items, now)) and not phase_wait(it) \
-        and (evs is None or vetted(it, evs))
+    return routed(it) and tooling_hold(rs) is None and (not answered(it, evs) or sitting_ask(it, questions)) \
+        and not awaiting_designer(it, passes) and not certified(it, certs) and (lane or not later(it, items, now)) \
+        and not waits_on_him(it, evs) and (evs is None or vetted(it, evs))
 
 
 def needs_you(items, rel, questions=None, evs=None, turns=None, passes=None, certs=None, now=None):
@@ -387,23 +435,27 @@ def needs_you(items, rel, questions=None, evs=None, turns=None, passes=None, cer
         x["since"], x["age"] = t, _days(t, t_now)
         return x
     lines = [aged(iid, it) for iid, it in sorted(items.items()) if is_his(it, rel.get(iid), evs, passes=passes,
-             certs=certs, items=items, now=now) or iid in turns]
+             certs=certs, items=items, now=now, questions=questions) or iid in turns]
     lines += [{"item": iid, "q": q, "since": None, "age": UNM} for iid, q in sorted(turns.items()) if iid not in items]
     lines.sort(key=lambda x: (x["since"] if isinstance(x.get("since"), (int, float)) else 9e18, x["item"]))
     unvetted = [aged(iid, it) for iid, it in sorted(items.items()) if iid not in turns and lane_route(it) is not None
                 and routed(it) and tooling_hold(rel.get(iid)) is None and not answered(it, evs)
                 and evs is not None and not vetted(it, evs)]
+    # ours: he answered, and what is left is neither a wait on him (waits_on_him: under phase) nor a sitting of his (sitting_ask)
     gone = [line(iid, it) for iid, it in sorted(items.items()) if iid not in turns and routed(it)
-            and tooling_hold(rel.get(iid)) is None and answered(it, evs)]
+            and tooling_hold(rel.get(iid)) is None and answered(it, evs) and not waits_on_him(it, evs)
+            and not sitting_ask(it, questions)]
     waiting = [line(iid, it) for iid, it in sorted(items.items()) if iid not in turns and routed(it)
                and tooling_hold(rel.get(iid)) is None and not answered(it, evs) and awaiting_designer(it, passes)]
     sealed = [line(iid, it) for iid, it in sorted(items.items()) if iid not in turns and routed(it)
               and tooling_hold(rel.get(iid)) is None and not answered(it, evs) and not awaiting_designer(it, passes)
               and certified(it, certs)]
     ahead = [line(iid, it) for iid, it in sorted(items.items()) if iid not in turns and later(it, items, now)
-             and is_his(it, rel.get(iid), evs, passes=passes, certs=certs, items={}, now=float("inf"))]
-    phased = [line(iid, it) for iid, it in sorted(items.items()) if iid not in turns and routed(it)
-              and tooling_hold(rel.get(iid)) is None and not answered(it, evs) and phase_wait(it)]
+             and is_his(it, rel.get(iid), evs, passes=passes, certs=certs, items={}, now=float("inf"), questions=questions)]
+    # every wait on him, answered or not (a note does not end a wait on his phase, hold or word): kind "phase" for a phase
+    # or a mod hold, "word" for an owner block on his word, so the page can name each wait on his word
+    phased = [dict(line(iid, it), kind="phase" if phase_wait(it) else "word") for iid, it in sorted(items.items())
+              if iid not in turns and routed(it) and tooling_hold(rel.get(iid)) is None and waits_on_him(it, evs)]
     text = "" if not lines else "%d %s: %s" % (len(lines), "thing" if len(lines) == 1 else "things",
                                                " · ".join(x["q"] for x in lines))
     return {"count": len(lines), "lines": lines, "text": text, "topics": fold(lines), "answered": gone,
@@ -461,8 +513,11 @@ def home_line(home):
     return "not filed anywhere: %s%s" % (UNM if n is None else n, (" (%s)" % tail) if tail else "")
 
 
-PHASE_TITLE = "Waits for a phase or a hold he lifts (integration, faction work, held mods)"
-MIN_RX = re.compile(r"\b\d{1,3}(?:-\d{1,3})? ?min(?:ute)?s?\b", re.I)
+PHASE_TITLE = "Waits for a phase, a hold he lifts or his word (integration, faction work, held mods, his not-for-now)"
+# Minutes in digits or in words: "about ten minutes of his hands" (DDRIVE_NVME_REPAIR_RESEAT_NEXT_SITTING) said its minutes
+# and the page printed "minutes: not stated" (2026-12-04).
+NUM_WORDS = r"(?:one|two|three|four|five|ten|fifteen|twenty|thirty|forty|forty-five|sixty|ninety)"
+MIN_RX = re.compile(r"\b(?:\d{1,3}(?:-\d{1,3})?|%s) ?min(?:ute)?s?\b" % NUM_WORDS, re.I)
 
 
 def minutes_note(q):
@@ -497,6 +552,10 @@ def one_view(his, ours_rows, home, fmt="md", phase=None):
             for x in his] or ["- Nothing waits on you."]
     if pn is not None:
         out += ["", "**%s (%d)**: no act of yours clears these today" % (PHASE_TITLE, pn)]
+        word = [x for x in phase if isinstance(x, dict) and x.get("kind") == "word"]
+        out += [""] * bool(word) + ["- %s (`%s`)" % (_clip(x.get("q"), 160), x.get("item")) for x in word]
+        if word and pn > len(word):
+            out += ["- %d more wait for the integration phase, faction work or a held mod" % (pn - len(word))]
     if ours_rows:
         out += ["", "**You answered; the next move is ours (%d, oldest first)**" % len(ours_rows), ""]
         out += ["- %s (`%s`), %s" % (_clip(x["q"], 160), x["item"], x.get("age") or UNM)

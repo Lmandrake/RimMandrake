@@ -2756,12 +2756,20 @@ def park_to_mod(rec, got, runner, reader, now):
 
 
 def owed_lines(records, items, evs):
-    """The status page's lines: every finished run finish flagged (record `owed_close`) whose item is still open
-    and has no LEFT OPEN: note since, read against today's ledger (`items` {id: item with .state})."""
+    """The status page's lines: every finished run finish flagged (record `owed_close`) whose item is still open, does not
+    wait (no block, no dated wait ahead) and has no LEFT OPEN: note since, read against today's ledger (`items` {id: item
+    with .state})."""
     out = []
+    now = time.time()
     for rec in records or []:
+        it = items.get(rec.get("item"))
+        # an item that waits (a dated wait ahead, or a block) gave the run's end a home, as no_home.ended_runs reads it:
+        # on 2026-12-04 three of four such lines asked the Conductor for an act the runs had already done
+        wu = _epoch(getattr(it, "wait_until", None)) if getattr(it, "wait_until", None) else None
+        if getattr(it, "blocked", False) or (wu is not None and wu > now):
+            continue
         if rec.get("owed_close"):
-            line = owed_close(rec, getattr(items.get(rec.get("item")), "state", None), evs)
+            line = owed_close(rec, getattr(it, "state", None), evs)
             if line:
                 out.append(line)
     return out
