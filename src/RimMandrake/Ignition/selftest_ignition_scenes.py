@@ -268,6 +268,23 @@ class FixtureKindTests(unittest.TestCase):
 
 
 class ReadingRegressions(unittest.TestCase):
+    def test_only_refuses_unknown_scene_ids(self):
+        from contextlib import redirect_stderr, redirect_stdout
+        from io import StringIO
+        from unittest.mock import patch
+
+        unknown = "sc_turning_wid"
+        for selection in (unknown, "sc_turning_wind," + unknown):
+            with self.subTest(selection=selection):
+                stdout, stderr = StringIO(), StringIO()
+                with redirect_stdout(stdout), redirect_stderr(stderr):
+                    # Skip shared checks because they include this regression.
+                    with patch.object(unittest.TextTestRunner, "run", return_value=unittest.TestResult()):
+                        with self.assertRaises(SystemExit) as stopped:
+                            main(["--only", selection])
+                self.assertNotEqual(stopped.exception.code, 0)
+                self.assertIn(unknown, stderr.getvalue())
+
     def test_breathing_comparison_and_retreat_have_separate_clocks(self):
         import sc_breathing as breathing
 
@@ -879,8 +896,12 @@ def main(argv=None):
     a = ap.parse_args(argv)
     spec = json.load(open(SCENES_JSON, encoding="utf-8"))
     want = [s["id"] for s in spec["scenes"]]
-    if a.only:
-        want = [w for w in want if w in a.only.split(",")]
+    if a.only is not None:
+        selected = set(a.only.split(","))
+        unknown = sorted(selected - set(want))
+        if unknown:
+            ap.error("unknown scene IDs: %s" % ", ".join(repr(sid) for sid in unknown))
+        want = [w for w in want if w in selected]
     problems, out = [], []
     if not a.only:
         with open(TEST_TABLE, encoding="utf-8") as f:
