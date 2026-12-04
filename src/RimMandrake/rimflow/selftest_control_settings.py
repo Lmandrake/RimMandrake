@@ -1062,7 +1062,7 @@ def t_archmagi_sends_one_whole_copy(tmp):
         rec = SNAP.push(p=db, host="stevedesktop-wsl", remote_path=str(dest), runner=fake_ssh,
                         now=t0, reading_path=reading)
         assert rec["verdict"] == "pushed" and rec["rev"] == payload["rev"], rec
-        assert seen_cmds and seen_cmds[0][1] == SNAP.SEND_DEADLINE_S and SNAP.SEND_DEADLINE_S == 30
+        assert seen_cmds and seen_cmds[0][1] == SNAP.SEND_DEADLINE_S and SNAP.SEND_DEADLINE_S == 300
         assert dest.is_file() and not [f for f in dest.parent.iterdir() if f.name.startswith(".snapshot.")]
         written = json.loads(dest.read_text(encoding="utf-8"))
         assert written == payload
