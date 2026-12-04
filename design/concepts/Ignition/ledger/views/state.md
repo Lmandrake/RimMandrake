@@ -1,7 +1,7 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":2003,"HOLDER.run-1796262080":2188} body_sha256=aa47ec944d389e5ade85f0110ecf2f5f77bb8bb6f944a497cfffa6ea0fe3a16d -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":2648,"HOLDER.run-1796262080":2188} body_sha256=86295d0a2dfe14b32f4871dda086f59b7fe4b660e83fbc72c14efc83530f4269 -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 84 events in 3 shards · reducer 1
-holder lease run-1796262080, token 1, last active 2026-12-03T03:28:12Z
+version 0.1.0 · stage in_game · 86 events in 3 shards · reducer 1
+holder lease run-1796403488, token 2, last active 2026-12-04T16:58:52Z
 
 ## Last checkpoint (HOLDER.run-1796262080, 2026-12-03T03:28:12Z)
 - done: 19 scene modules in src/RimMandrake/Ignition/scenes/, runtime_surface.md, T_SCENE_DECISIONS proof (469 rows, 149 plants, red seen); bars not runnable 18 -> 0; 19 scenes UNRUN (no game-side build to load); fresh reader repairs at e7e2f4cb6f
@@ -96,6 +96,6 @@ spend recorded: USD 0.00, 0 tokens
 - finding:RIMMANDRAKE_WRITE_IGNITION_SCOPE_MENU_FLOOR_THEN_EVERY_IDEA verified 4592166d8055bedde64369b965f03876b5a47489
 
 ## Left out
-- the full history: 84 events (views/history.md; never read whole)
+- the full history: 86 events (views/history.md; never read whole)
 
-cursor: t=2026-12-04T02:01:31Z.1796349691166160214 (modledger.py since --mod Ignition t=2026-12-04T02:01:31Z.1796349691166160214 prints what changed after this packet)
+cursor: t=2026-12-04T16:58:52Z.1796403532669681964 (modledger.py since --mod Ignition t=2026-12-04T16:58:52Z.1796403532669681964 prints what changed after this packet)
