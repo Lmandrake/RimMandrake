@@ -1,0 +1,27 @@
+# The tip check (tip_check.py; page design/specs/2026-12-04-test-time-budgets/boundary.md; item
+# RIMMANDRAKE_BUILD_TEST_TIME_BUDGETS_DOOR_120_SECONDS_NIGHTLY_ONE_HOUR). It runs the checks of the range from the
+# last-verified pointer to origin/main inside test_budget.TIP_BUDGET_S (600 s), moves the pointer on a green pass, and
+# on a new red raises tip:red:<test>, files or notes the one fix ticket, and offers the revert.
+# It runs from the runner clone /home/mandrake/rm/dispatch, so its own code is the pointer's (verified_pointer.py); the
+# ExecStartPre syncs that clone with the overlay (runner_sync_is_one_command). It shares rm-verifier.slice with the
+# refresh and takes no check slot of the publishes (RM_PUBLISH_CHECK_SLOT_HELD): the slice bounds it.
+# Reading: /home/mandrake/rm/tip-check/reading.json. Exit 1: a new red whose alarm could not be recorded; 3 could not look.
+# Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-tip-check --apply --enable
+[Unit]
+Description=RimMandrake tip check: the last-verified pointer of origin/main (tip_check.py run)
+
+[Service]
+Type=oneshot
+Slice=rm-verifier.slice
+OOMPolicy=continue
+WorkingDirectory=/home/mandrake/rm/dispatch
+Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+Environment=RM_PUBLISH_CHECK_SLOT_HELD=rm-verifier.slice
+ExecStartPre=-/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/verified_pointer.py sync /home/mandrake/rm/dispatch
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/tip_check.py run
+Nice=10
+# budget: danger=a hung check holds this unit, and systemd starts no second run, so the pointer never moves and the door
+# budget: gives back its full checks after POINTER_FRESH_S; longest=600 s by its own deadline (TIP_BUDGET_S), plus a
+# budget: red's rerun alone (a check's own cap is 6000 s, publish.CHECK_CAP_S); 10x the budget, and over one cap
+TimeoutStartSec=7200

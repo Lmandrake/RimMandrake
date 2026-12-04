@@ -277,6 +277,11 @@ class LeftTheLine(Exception):
     """A waiter's look (Gate(look=...)) answered true: the wait ended, the ticket is gone. args[0]: the look's answer."""
 
 
+class PastDeadline(Exception):
+    """A wait for a slot reached its caller's deadline (a test time budget, design/specs/2026-12-04-test-time-budgets/
+    boundary.md door_never_waits_for_a_slot): the work that waited is deferred, never run late."""
+
+
 def _try_lock(path, keep, create=True):
     """-> an fd holding path's flock (keep=True), FREE (keep=False: it was free; probed and released at once), or HELD
     (a live process holds it). An OSError (the file or its folder cannot be opened) is raised: could not look.
@@ -343,6 +348,7 @@ class Gate:
         self.look, self.look_said = look, False
         self.held_env, self.noun, self.throttle, self.load = held_env, noun, throttle, load
         self.fd, self.ours, self.blind_said = None, False, False
+        self.deadline = None            # time.monotonic() past which take() raises PastDeadline (a test time budget)
 
     def say(self, text):
         if self.throttle is None or self.throttle.ok():
@@ -491,6 +497,8 @@ class Gate:
                                 break
                 if self.fd is not None:
                     break
+                if self.deadline is not None and time.monotonic() >= self.deadline:
+                    raise PastDeadline("no %s within the budget (waited %d s)" % (self.noun, time.monotonic() - began))
                 now = time.monotonic() - began
                 if said is None or now >= said + self.say_s:
                     self._reread_n(tfd)
@@ -540,7 +548,7 @@ class Gate:
 
 
 @contextlib.contextmanager
-def check_slot(root, what, throttle=None, load=None):
+def check_slot(root, what, throttle=None, load=None, deadline=None):
     """Hold one of the machine's checks_n() check slots under `root` for the with block (one door check). Waits first
     come first served, with no time limit; passes at once inside a held check slot (CHECK_HELD_ENV set: a check's own
     fixture publish). While the machine's load is at or over its line (load, default load_cap), it takes a free slot
@@ -550,6 +558,7 @@ def check_slot(root, what, throttle=None, load=None):
         return
     g = Gate(root, n=checks_n(), held_env=None, noun="check slot", throttle=throttle,
              load=load if load is not None else load_cap, n_env=None)
+    g.deadline = deadline          # time.monotonic() past which the wait ends with PastDeadline (None: no end)
     try:
         g.take("checks of this publish (next: %s)" % what)
         yield

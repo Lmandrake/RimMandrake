@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_test_budgets.py",
+  "seconds": 60,
+  "inputs": [
+    "design/specs/2026-12-04-test-time-budgets/boundary.md",
+    "src/RimMandrake/Utils/systemd/rm-selftests-weekly.service"
+  ],
+  "_why": "the test time budgets: door, tip check, nightly, pointer (RIMMANDRAKE_BUILD_TEST_TIME_BUDGETS_DOOR_120_SECONDS_NIGHTLY_ONE_HOUR)"
+}

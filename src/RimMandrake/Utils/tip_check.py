@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""The tip check: the checks of the range from the last-verified pointer to origin/main, run after landing, inside a
+budget of TIP_BUDGET_S; a green pass moves the pointer; a new red holds it, raises the alarm, files the one fix ticket
+and offers the revert.
+
+Page: design/specs/2026-12-04-test-time-budgets/boundary.md (tip_check_moves_the_pointer_on_green,
+tip_check_red_holds_the_pointer, tip_check_starts_the_pointer). Item
+RIMMANDRAKE_BUILD_TEST_TIME_BUDGETS_DOOR_120_SECONDS_NIGHTLY_ONE_HOUR. Unit: rm-tip-check.{service,timer}.
+
+    tip_check.py run [--top DIR]     one run (the timer runs it from the runner clone)
+    tip_check.py show                the last reading
+
+A pass is one tip: its checks are the door's own selection of the range pointer..tip, in record order (test_budget.py).
+A run takes what fits the budget; a pass that the budget cuts goes on at the next run on the same tip, while that tip is
+on origin/main. A check red on the tip is run again alone; red again, it is a red of main. A red that was not red on main
+before (tip check state `reds_on_main`, or the refresh's reds) is NEW: the pointer stays, and the alarm, the ticket and
+the revert offer follow. A red already red on main does not hold the pointer. With no pointer yet, the first finished
+pass sets it, and its reds are recorded as red on main.
+Reading: <RM_ROOT>/tip-check/reading.json; record: <RM_ROOT>/tip-check/record.jsonl; state: <RM_ROOT>/tip-check/state.json.
+Exit: 0 a run that looked (green, cut by the budget, or red with its alarm recorded); 1 a new red whose alarm could not
+be recorded; 3 could not look.
+"""
+import argparse
+from contextlib import ExitStack
+import datetime
+import fcntl
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import door_reads_refresh as DRR   # noqa: E402
+import publish as P                # noqa: E402
+import test_budget as TB           # noqa: E402
+import verified_pointer as VP      # noqa: E402
+
+STATE_REL = "tip-check"
+TIP_LANE = P.CHECKTREE_PREFIX + "tip"
+FIX_PREFIX = "RIMMANDRAKE_FIX_TIP_CHECK_RED_"
+
+
+def _now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+
+
+def fix_item(test):
+    """The one fix ticket of a check: a fixed name per check, so a repeat red notes the same item."""
+    return FIX_PREFIX + hashlib.sha1(test.encode()).hexdigest()[:8].upper()
+
+
+def revert_offer(tree, base, tip, row, changed):
+    """-> (the commits of base..tip that touch the check, its imports or its declared input globs, newest first, as one
+    `git revert` line, or None; the touched paths). When no changed path is the check's, every commit of the range is
+    a suspect and is offered."""
+    import fnmatch
+    test = row["test"]
+    try:
+        inputs = P.door_inputs(tree, test) | {test}
+    except (OSError, SyntaxError, ValueError):
+        inputs = {test}
+    globs = [g for g in (row.get("inputs") or ()) if isinstance(g, str)]
+    touched = sorted(p for p in (changed or ()) if p in inputs or any(fnmatch.fnmatchcase(p, g) for g in globs))
+    rng = "%s..%s" % (base, tip) if base else tip
+    r = P.run(tree, "log", "--format=%H", rng, *(["--"] + touched if touched else []), check=False)
+    shas = [x for x in (r.stdout or "").split() if x]
+    if not shas:
+        return None, touched or ["(the whole range)"]
+    return "git revert --no-edit " + " ".join(s[:12] for s in shas), touched or ["(the whole range)"]
+
+
+def alarm(top, test, why, revert, say=print):
+    """incident.signal tip:red:<test>, then the one fix ticket (spawn, or a note on it when it exists). -> why the
+    alarm could not be recorded, or None."""
+    if os.environ.get("RM_UNDER_SELFTEST") or not P.holds_the_door(top) or P.kept_root(top) is None:
+        return None
+    sys.path.insert(0, os.path.join(HERE, "..", "rimflow"))
+    import incident
+    text = "%s; offered revert: %s" % (why, revert or "none found (no commit of the range touches the check)")
+    try:
+        incident.signal({"incident": {"enabled": True}}, "tip:red:" + test, text, time.time())
+    except (OSError, RuntimeError, ValueError) as e:
+        return "could not record the tip check incident for %s: %s" % (test, e)
+    item = fix_item(test)
+    cli = os.path.join(top, "src", "RimMandrake", "rimflow", "cli.py")
+    env = dict(os.environ, RIMFLOW_SEAT="RUNNER", RM_FILING_PROGRAM="tip_check")
+    try:
+        with open(os.path.join(top, "src", "RimMandrake", "Utils", "ops_watch_rules.json")) as fh:
+            parent = json.load(fh)["alarm"]["parent"]
+        r = subprocess.run([sys.executable, cli, "spawn", "--from", parent, "--name", item, "--for", "BENCH",
+                            "--kind", "alarm", "--needs", "offline", "--title", "Tip check red on main: %s" % test,
+                            "--why", text[:1500], "--publish"],                  # cut-ok: the alarm's reason line
+                           cwd=top, env=env, capture_output=True, text=True, timeout=P.GIT_TIMEOUT_S)
+        out = r.stdout + r.stderr
+        if r.returncode and ("already" in out or "exists" in out):
+            note = "red again on the tip check: " + text[:1500]     # cut-ok: the alarm's reason line
+            r = subprocess.run([sys.executable, cli, "note", item, "--text", note, "--publish"], cwd=top, env=env,
+                               capture_output=True, text=True, timeout=P.GIT_TIMEOUT_S)
+            out = r.stdout + r.stderr
+        say("tip_check: ticket %s: %s" % (item, (out.strip().splitlines() or ["(no output)"])[-1]))
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError) as e:
+        say("tip_check: the ticket %s could not be filed: %s (the incident is recorded)" % (item, e))
+    return None
+
+
+def _run(tree, checks, what, timeout_s, deadline):
+    """-> (reds {test: output}, unmeasured set, timings [{test, s, rc}])."""
+    import door_timing as DT
+    rec = DT.begin(tree)
+    unmeasured = set()
+    reds = {}
+    try:
+        P._run_tree_checks(tree, {"checks": checks, "timeout_s": timeout_s}, what=what, base=None, committed=True,
+                           unmeasured=unmeasured, deadline=deadline)
+    except P.Refuse as e:
+        if e.reds is None:
+            raise
+        reds = {t: e.outputs.get(t, str(e)) for t in e.reds}
+    finally:
+        if rec in DT._STACK:
+            DT._STACK.remove(rec)
+    return reds, unmeasured, [{"test": c["test"], "s": c["s"], "rc": c["rc"]} for c in rec["checks"]]
+
+
+def _append_record(root, line):
+    path = os.path.join(root, TB.TIP_RECORD_REL)
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(line, sort_keys=True) + "\n")
+    except OSError as e:
+        print("WARNING: the tip check record was not written (%s)" % e)
+
+
+def check(top, *, root=None, fetch=True, budget_s=None, say=print, alarm_fn=None):
+    """One run. -> the reading (also written to reading.json)."""
+    root = root or P.RM_ROOT
+    state_dir = os.path.join(root, STATE_REL)
+    os.makedirs(state_dir, exist_ok=True)
+    alarm_fn = alarm_fn or alarm
+    budget_s = TB.TIP_BUDGET_S if budget_s is None else budget_s
+    t0 = time.monotonic()
+    deadline = t0 + budget_s
+    reading = {"at": _now(), "tip": None, "pointer": VP.sha(root), "newest": None, "selected": 0, "ran": [],
+               "green": [], "red_on_main": [], "new_reds": [], "unmeasured": [], "left": 0, "moved": False,
+               "could_not_look": None, "stopped": None, "revert": {}, "unrecorded": []}
+    lock = os.open(os.path.join(state_dir, "tip.lock"), os.O_CREAT | os.O_RDWR, 0o644)
+    try:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            reading["stopped"] = "another tip check holds the lock"
+            say("tip_check: another tip check holds the lock; nothing done")
+            return reading
+        state_path = os.path.join(state_dir, "state.json")
+        state, _why = DRR._read_json(state_path)
+        _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
+        DRR._write_json(state_path, state)
+        reading["seconds"] = round(time.monotonic() - t0, 1)
+        DRR._write_json(os.path.join(state_dir, "reading.json"), reading)
+        say("tip_check: tip %s, pointer %s: %d selected, ran %d, %d green, %d red on main, %d NEW red, %d unmeasured, "
+            "%d left for the next run; pointer %s%s in %.0f s"
+            % ((reading["tip"] or "?")[:12], (reading["pointer"] or "none")[:12], reading["selected"],
+               len(reading["ran"]), len(reading["green"]), len(reading["red_on_main"]), len(reading["new_reds"]),
+               len(reading["unmeasured"]), reading["left"], "MOVED" if reading["moved"] else "stays",
+               "; COULD NOT LOOK: %s" % reading["could_not_look"] if reading["could_not_look"] else "",
+               reading["seconds"]))
+        return reading
+    finally:
+        os.close(lock)
+
+
+def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn):
+    if fetch:
+        r = DRR._fetch(top)
+        if r.returncode:
+            reading["could_not_look"] = "git fetch: %s" % (r.stderr or "").strip()
+            return
+    r = P.run(top, "rev-parse", "--verify", "refs/remotes/%s/%s" % (P.REMOTE, P.BRANCH), check=False)
+    newest = (r.stdout or "").strip()
+    if r.returncode or not newest:
+        reading["could_not_look"] = "no %s/%s in %s" % (P.REMOTE, P.BRANCH, top)
+        return
+    reading["newest"] = newest
+    pointer = VP.sha(root)
+    pinned = state.get("tip")
+    tip = pinned if (pinned and pinned != newest and not state.get("finished", True) and
+                     P.run(top, "merge-base", "--is-ancestor", pinned, newest, check=False).returncode == 0) else newest
+    reading["tip"] = tip
+    if pointer == tip:
+        state.update(tip=tip, finished=True, done=[])
+        return
+    if state.get("tip") != tip:
+        state.update(tip=tip, done=[], new_reds={})
+    state["finished"] = False
+    done = set(state.get("done", ()))
+    on_main = state.setdefault("reds_on_main", {})
+    base = pointer
+    if not base:
+        pr = P.run(top, "rev-parse", "--verify", tip + "~1", check=False)
+        base = (pr.stdout or "").strip() if pr.returncode == 0 else None
+    d = P.run(top, "diff", "--name-only", "--no-renames", "-z", base, tip, check=False) if base else None
+    changed = None if (d is None or d.returncode) else sorted(x for x in d.stdout.split("\0") if x)
+    known = set(on_main)
+    try:
+        known |= set(P.refresh_reds())
+    except P.Refuse:
+        pass        # the refresh's reds could not be read: only the tip check's own count as red on main
+    with ExitStack() as stack:
+        try:
+            tree = stack.enter_context(P.full_head_tree(top, rev=tip, what="origin/main", lands=True, lane=TIP_LANE))
+        except (P.Refuse, OSError) as e:
+            reading["could_not_look"] = "origin/main checkout: %s" % e
+            return
+        cfg, pcfg = P._committed(tree, P.TREE_CHECKS), P.pipeline_cfg(tree)
+        tree_sel = P._tree_selected(tree, changed, cfg, (base, None), committed=True) if cfg else []
+        pipe_sel = P.selected_pipeline(tree, changed, pcfg, (base, None), "HEAD") if pcfg else []
+        rows = {}
+        for c in tree_sel:
+            rows.setdefault(c["test"], ("tree check", c))
+        for c in pipe_sel:
+            rows.setdefault(c["test"], ("pipeline check", c))
+        reading["selected"] = len(rows)
+        todo = [t for t in rows if t not in done]
+        rec = TB.record(top, root)
+        left_s = max(0.0, deadline - time.monotonic())
+        kept, left = TB.fit(todo, rec, left_s, first=[t for t in todo if t in set(changed or ())])
+        alone = False
+        if not kept and todo:       # nothing fits what is left: the first check runs alone past the budget, so a check
+            kept, left, alone = todo[:1], todo[1:], True    # longer than the budget cannot hold the pass for good
+        reading["left"] = len(left)
+        timings, fails, unmeasured = [], {}, set()
+        for what in ("tree check", "pipeline check"):
+            part = [rows[t][1] for t in kept if rows[t][0] == what]
+            if not part:
+                continue
+            timeout_s = (cfg if what == "tree check" else pcfg).get("timeout_s", P.CHECK_CAP_S)
+            reds, um, tm = _run(tree, part, what, timeout_s, None if alone else deadline)
+            fails.update(reds)
+            unmeasured |= um
+            timings += tm
+        reading["ran"] = [t for t in kept if t not in unmeasured]
+        reading["unmeasured"] = sorted(unmeasured)
+        new = []
+        for t in kept:
+            if t in unmeasured:
+                continue
+            if t not in fails:
+                done.add(t)
+                on_main.pop(t, None)
+                (state.get("new_reds") or {}).pop(t, None)
+                reading["green"].append(t)
+                continue
+            again, um, tm = _run(tree, [rows[t][1]], rows[t][0], P.CHECK_CAP_S, None)
+            timings += tm
+            if t in um:
+                reading["unmeasured"].append(t)
+                continue
+            if t not in again:
+                done.add(t)
+                reading["green"].append(t)
+                say("tip_check: FLAKY %s: red with the others, green alone" % t)
+                continue
+            out = again[t].replace(tree.rstrip("/") + "/", "")
+            done.add(t)
+            if t in known or not pointer:
+                on_main[t] = out
+                reading["red_on_main"].append(t)
+                continue
+            new.append(t)
+            state.setdefault("new_reds", {})[t] = out
+            revert, touched = revert_offer(tree, base, tip, rows[t][1], changed)
+            reading["revert"][t] = revert
+            fails_line = " | ".join(P.red_reading(out) or ["no FAIL line"])
+            why = alarm_fn(top, t, "red on the tip check at origin/main %s (range %s..%s, inputs %s): %s"
+                           % (tip[:12], (base or "")[:12], tip[:12], ", ".join(touched[:4]), fails_line), revert)
+            if why:
+                reading["unrecorded"].append(t)
+        reading["new_reds"] = new
+        state["done"] = sorted(done)
+        _append_record(root, {"at": reading["at"], "tip": tip, "checks": timings, "new_reds": new})
+        if all(t in done for t in rows) and not state.get("new_reds"):
+            VP.write(tip, root, why="tip check: every selected check of %s..%s green or red on main before"
+                     % ((base or "")[:12], tip[:12]))
+            reading["moved"] = True
+            reading["pointer"] = tip
+            state.update(finished=True)
+        elif all(t in done for t in rows):
+            state.update(finished=True)          # a finished pass with a new red: the next run takes the newest tip
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("--top", default=None)
+    sub.add_parser("show")
+    a = ap.parse_args(argv)
+    sys.stdout.reconfigure(line_buffering=True)
+    if a.cmd == "show":
+        doc, why = DRR._read_json(os.path.join(P.RM_ROOT, STATE_REL, "reading.json"))
+        print(json.dumps(doc, indent=1, sort_keys=True) if doc else "no reading: %s" % why)
+        return 0 if doc else 3
+    P.install_term_handlers()
+    on, why = TB.setting()
+    if not on:
+        print("tip_check: the test budgets are off (%s); the tip check still runs and keeps the pointer" % why)
+    top = a.top or P.toplevel(HERE)
+    try:
+        reading = check(top)
+    except (P.Refuse, OSError, RuntimeError) as e:
+        print("tip_check: COULD NOT LOOK: %s" % e)
+        return 3
+    if reading["unrecorded"]:
+        return 1
+    return 3 if reading["could_not_look"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

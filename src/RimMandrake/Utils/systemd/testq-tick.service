@@ -5,7 +5,7 @@ Description=testq dispatch tick (TESTQ_DISPATCHER_BUILD_SSH_NO_LLM)
 Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=gc.autoDetach GIT_CONFIG_VALUE_0=false GIT_CONFIG_KEY_1=maintenance.autoDetach GIT_CONFIG_VALUE_1=false
-ExecStartPre=-/usr/bin/git -C /home/mandrake/rm/dispatch pull -q --ff-only origin main
+ExecStartPre=-/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/verified_pointer.py sync /home/mandrake/rm/dispatch
 ExecStart=-/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/companion_stage.py run
 ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/testq.py tick
 ExecStart=-/bin/bash -c 'for m in $(/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/coverage.py wired); do /usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/testq/testq.py fill "$m"; done'

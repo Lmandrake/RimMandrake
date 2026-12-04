@@ -25,7 +25,7 @@ Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 Environment=RM_REFRESH_BOUNDED=1
 Environment=RM_PUBLISH_CHECK_SLOT_HELD=rm-verifier.slice
-ExecStartPre=-/usr/bin/git -C /home/mandrake/rm/dispatch pull -q --ff-only origin main
+ExecStartPre=-/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/verified_pointer.py sync /home/mandrake/rm/dispatch
 ExecStart=/bin/bash -c 'f=%h/rm/runner/infrastructure/stevedesktop/testcentre_env.sh; [ -f "$$f" ] && . "$$f"; exec /usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/door_reads_refresh.py run'
 SuccessExitStatus=4
 Nice=15

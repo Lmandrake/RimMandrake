@@ -1182,7 +1182,10 @@ def _run_main():
         for un in ("testq-tick.service",):
             body = open(os.path.join(units_dir, un), encoding="utf-8").read().splitlines()
             envl = [l for l in body if l.startswith("Environment=GIT_CONFIG_COUNT=")]
-            pre = [i for i, l in enumerate(body) if l.startswith("ExecStartPre=") and " pull " in l]
+            # a runner clone's pull is verified_pointer.py sync (seat_sync with the last-verified overlay; design/specs/
+            # 2026-12-04-test-time-budgets/boundary.md runner_sync_is_one_command)
+            pre = [i for i, l in enumerate(body) if l.startswith("ExecStartPre=")
+                   and (" pull " in l or "verified_pointer.py sync" in l)]
             check(envl and pre and body.index(envl[0]) < pre[0], "%s sets the git env before its pull: %s" % (un, body[:8]))
         genv = dict(os.environ)
         git_env = [l for l in open(os.path.join(units_dir, "testq-tick.service"), encoding="utf-8").read().splitlines()

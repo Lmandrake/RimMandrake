@@ -1,0 +1,525 @@
+#!/usr/bin/env python3
+"""Selftest of the test time budgets: one test per promise of design/specs/2026-12-04-test-time-budgets/boundary.md.
+
+Fixtures only: a temporary RM root, local Git repos with a bare origin, fake checks that sleep or fail. No live state is
+read. Run: python3 src/RimMandrake/Utils/selftest_test_budgets.py
+"""
+import contextlib
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import types
+from unittest import mock
+
+TMP = tempfile.mkdtemp(prefix="selftest_test_budgets_")
+os.environ["PUBLISH_RM_ROOT"] = os.path.join(TMP, "rm")
+os.environ["RM_UNDER_SELFTEST"] = "1"
+os.environ.pop("PUBLISH_TIMING_LOG", None)
+os.makedirs(os.environ["PUBLISH_RM_ROOT"], exist_ok=True)
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import publish as P              # noqa: E402
+import test_budget as TB         # noqa: E402
+import tip_check as TC           # noqa: E402
+import treecheck_slots as TS     # noqa: E402
+import verified_pointer as VP    # noqa: E402
+import run_selftests as RS       # noqa: E402
+
+ROOT = os.environ["PUBLISH_RM_ROOT"]
+FAILS = []
+
+
+def ok(cond, what):
+    if not cond:
+        FAILS.append(what)
+        print("FAIL " + what)
+
+
+def git(cwd, *a):
+    r = subprocess.run(["git", "-C", cwd, *a], capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError("git %s: %s" % (" ".join(a), r.stderr))
+    return r.stdout.strip()
+
+
+def write(path, text, mode=0o644):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        f.write(text)
+    os.chmod(path, mode)
+
+
+def fresh_root():
+    shutil.rmtree(ROOT, ignore_errors=True)
+    os.makedirs(ROOT)
+
+
+def rec_of(rows):
+    """rows: {test: (runs, catches, seconds)} -> a Record."""
+    r = TB.Record()
+    for t, (runs, catches, s) in rows.items():
+        for i in range(runs):
+            r.add_run(t, s, catches / runs if runs else 0)
+    return r
+
+
+def quiet(fn, *a, **k):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+        out = fn(*a, **k)
+    return out, buf.getvalue()
+
+
+def make_guarding(root=ROOT, runner="/runner", age=0):
+    at = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(time.time() - age))
+    VP._write_json(os.path.join(root, VP.POINTER_REL), {"sha": "a" * 40, "at": at})
+    VP._write_json(os.path.join(root, VP.READING_REL), {"at": at})
+    VP._write_json(os.path.join(root, VP.RUNNERS_REL), {runner: {"synced_at": at, "ok": True}})
+
+
+def check_script(tree, name, body):
+    write(os.path.join(tree, name), "import sys, time, os\n" + body + "\n")
+    return {"test": name}
+
+
+# ---- the fit and the record --------------------------------------------------------------------------------------
+
+def t_door_fits_its_budget():
+    rec = rec_of({"slow.py": (10, 0, 100.0), "cheap.py": (10, 0, 5.0), "catcher.py": (10, 3, 50.0),
+                  "edited.py": (10, 0, 90.0)})
+    kept, left = TB.fit(["slow.py", "cheap.py", "catcher.py", "new.py", "edited.py"], rec, 120, first=["edited.py"],
+                        workers=1)
+    ok(kept[0] == "edited.py", "a check the change edits goes first: %s" % kept)
+    ranked = TB.order(["slow.py", "cheap.py", "catcher.py", "new.py"], rec)
+    ok(ranked.index("new.py") < ranked.index("catcher.py") < ranked.index("slow.py"),
+       "a check with no record gets a trial place above checks with long green records: %s" % ranked)
+    ok("slow.py" in left, "a slow check with no catch is left out: %s / %s" % (kept, left))
+    total = sum(rec.median_s(t, rec.typical_s()) for t in kept)
+    ok(total <= 120, "the kept set fits the budget on one worker: %.1f s" % total)
+    kept6, _ = TB.fit(["slow.py", "cheap.py", "catcher.py", "edited.py"], rec, 120, workers=6)
+    ok(set(kept6) == {"slow.py", "cheap.py", "catcher.py", "edited.py"}, "six workers fit all four: %s" % kept6)
+    ok(TB.fit(["b", "a"], TB.Record(), 1000)[0] == ["a", "b"], "the order is the same on every run (by name on ties)")
+    # the door keeps only the fit, and writes the left-out checks to its record
+    ran = {}
+    budget = {"deadline": time.monotonic() + 120, "rec": rec, "red": set()}
+    tree_rows = [{"test": t} for t in ("slow.py", "cheap.py")]
+    pipe_rows = [{"test": t} for t in ("catcher.py", "edited.py")]
+    import door_timing as DT
+    drec = DT.begin(TMP)
+    try:
+        with mock.patch.object(P, "_committed", return_value={"checks": tree_rows}), \
+                mock.patch.object(P, "_tree_selected", return_value=tree_rows), \
+                mock.patch.object(P, "_run_selected_tree", side_effect=lambda *a, **k: ran.update(tree=k["selected"])), \
+                mock.patch.object(P, "run_selected_pipeline", side_effect=lambda t, sel, *a, **k: ran.update(pipe=sel)), \
+                mock.patch.object(TB, "fit", side_effect=_fit1):
+            quiet(P._budgeted_checks, TMP, ["edited.py"], (None, None), pipe_rows, {}, budget, committed=True)
+    finally:
+        DT._STACK.remove(drec)
+    ran_names = {c["test"] for c in ran.get("tree", [])} | {c["test"] for c in ran.get("pipe", [])}
+    ok("slow.py" not in ran_names and "edited.py" in ran_names, "the door runs the fit only: %s" % sorted(ran_names))
+    ok("slow.py" in (drec.get("deferred") or []), "the door's record names the deferred check: %s" % drec.get("deferred"))
+
+
+_REAL_FIT = TB.fit
+
+
+def _fit1(tests, rec, budget_s, first=()):
+    return _REAL_FIT(tests, rec, budget_s, first, workers=1)
+
+
+def t_door_skips_red_on_main():
+    ran = {}
+    rec = rec_of({"red.py": (5, 5, 1.0), "green.py": (5, 0, 1.0)})
+    budget = {"deadline": time.monotonic() + 120, "rec": rec, "red": {"red.py"}}
+    rows = [{"test": "red.py"}, {"test": "green.py"}]
+    with mock.patch.object(P, "_committed", return_value={"checks": rows}), \
+            mock.patch.object(P, "_tree_selected", return_value=rows), \
+            mock.patch.object(P, "_run_selected_tree", side_effect=lambda *a, **k: ran.update(tree=k["selected"])), \
+            mock.patch.object(P, "run_selected_pipeline", side_effect=lambda *a, **k: None):
+        _, out = quiet(P._budgeted_checks, TMP, ["x"], (None, None), [], {}, budget, committed=True)
+    names = [c["test"] for c in ran.get("tree", [])]
+    ok(names == ["green.py"], "a check red on main does not run at the door: %s" % names)
+    ok("red on main" in out, "the door says which checks are red on main: %r" % out[-300:])
+
+
+def t_door_never_waits_for_a_slot():
+    fresh_root()
+    # (a) every independent tree held: the wait ends at the deadline, not later
+    kroot = os.path.join(TMP, "kept-a")
+    os.makedirs(kroot, exist_ok=True)
+    held = []
+    import fcntl
+    for i in range(P.text_n()):
+        fd = os.open(os.path.join(kroot, P.text_lane_name(i) + ".lock"), os.O_CREAT | os.O_RDWR)
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        held.append(fd)
+    P._LANE_DEADLINE[0] = time.monotonic() + 0.5
+    t0 = time.monotonic()
+    raised = False
+    try:
+        with mock.patch.object(P, "kept_root", return_value=kroot):
+            quiet(P._take_lane, TMP, kroot, P.TEXT_LANE)
+    except P.NoTreeInBudget:
+        raised = True
+    finally:
+        P._LANE_DEADLINE[0] = None
+        for fd in held:
+            os.close(fd)
+    ok(raised and time.monotonic() - t0 < 10, "a held tree ends the wait at the budget (%.1f s)" % (time.monotonic() - t0))
+    # (b) every check slot held: the check is deferred at the deadline, no refusal
+    tree = os.path.join(TMP, "slots")
+    os.makedirs(tree, exist_ok=True)
+    c = check_script(tree, "c.py", "sys.exit(1)")
+    with mock.patch.object(TS, "checks_n", return_value=1):
+        gate = TS.Gate(os.path.join(ROOT, P.CHECK_GATE), n=1, held_env=None, noun="check slot", n_env=None)
+        quiet(gate.take, "holder")
+        um = set()
+        t0 = time.monotonic()
+        try:
+            _, out = quiet(P._run_tree_checks, tree, {"checks": [c]}, unmeasured=um, deadline=time.monotonic() + 1.5)
+            refused = False
+        except P.Refuse:
+            refused = True
+        finally:
+            gate.drop()
+    ok(not refused and "c.py" in um, "a check slot held past the budget defers the check, no refusal (%s)" % um)
+    ok(time.monotonic() - t0 < 15, "the slot wait ends near the budget (%.1f s)" % (time.monotonic() - t0))
+    # (c) the budget never takes the wide slot: the door's lane rule
+    src = open(os.path.join(HERE, "publish.py")).read()
+    ok("takes_wide_slot(len(selected), bool(is_text)) and budget is None" in src,
+       "door_checks takes the wide slot only with no budget")
+
+
+def t_door_cuts_a_check_at_the_budget():
+    fresh_root()
+    tree = os.path.join(TMP, "cut")
+    os.makedirs(tree, exist_ok=True)
+    c = check_script(tree, "sleeper.py", "time.sleep(60)")
+    um = set()
+    t0 = time.monotonic()
+    try:
+        _, out = quiet(P._run_tree_checks, tree, {"checks": [c]}, unmeasured=um, deadline=time.monotonic() + 2)
+        refused = False
+    except P.Refuse:
+        refused = True
+    took = time.monotonic() - t0
+    ok(not refused and "sleeper.py" in um, "a check running at the budget's end reads UNMEASURED, not refused")
+    ok(took < 30, "the check is ended near the budget, not at its own cap (%.1f s)" % took)
+
+
+def t_a_red_at_the_door_still_refuses():
+    fresh_root()
+    tree = os.path.join(TMP, "red")
+    os.makedirs(tree, exist_ok=True)
+    c = check_script(tree, "red.py", "print('FAIL planted'); sys.exit(1)")
+    try:
+        quiet(P._run_tree_checks, tree, {"checks": [c]}, deadline=time.monotonic() + 60)
+        refused = False
+    except P.Refuse:
+        refused = True
+    ok(refused, "a red check inside the budget still refuses")
+
+
+def t_budget_waits_for_the_pointer():
+    fresh_root()
+    ok(not VP.guarding(ROOT)[0], "no pointer: no guard")
+    make_guarding(age=0)
+    stale = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(time.time() - TB.POINTER_FRESH_S - 100))
+    VP._write_json(os.path.join(ROOT, VP.READING_REL), {"at": stale})
+    ok(not VP.guarding(ROOT)[0], "a stale tip reading (the runner fresh): no guard")
+    make_guarding(age=0)
+    VP._write_json(os.path.join(ROOT, VP.RUNNERS_REL), {"/runner": {"synced_at": stale, "ok": True}})
+    ok(not VP.guarding(ROOT)[0], "a stale runner sync (the reading fresh): no guard")
+    make_guarding(age=0)
+    ok(VP.guarding(ROOT)[0], "a fresh pointer, reading and runner: the pointer guards (%s)" % (VP.guarding(ROOT),))
+    VP._write_json(os.path.join(ROOT, VP.RUNNERS_REL), {})
+    ok(not VP.guarding(ROOT)[0], "no runner clone synced: no guard")
+    make_guarding(age=0)
+    ok(TB.budget_on(ROOT)[0], "the setting absent and the pointer guarding: the budget is on")
+    with mock.patch.object(P, "RM_ROOT", ROOT), mock.patch.object(P, "refresh_reds", return_value={}):
+        b, _ = quiet(P.door_budget, TMP)
+    ok(b is not None and b["deadline"] - time.monotonic() <= TB.DOOR_BUDGET_S, "door_budget gives the deadline")
+    fresh_root()
+    with mock.patch.object(P, "RM_ROOT", ROOT):
+        b, out = quiet(P.door_budget, TMP)
+    ok(b is None and "today's full checks" in out, "with no pointer the door runs today's full checks: %r" % out)
+
+
+def t_one_setting_restores_today():
+    fresh_root()
+    make_guarding()
+    ok(TB.budget_on(ROOT)[0], "on before the setting")
+    TB.write_setting(False, "selftest", ROOT)
+    ok(not TB.setting(ROOT)[0] and not TB.budget_on(ROOT)[0], "the setting off turns the budget off")
+    with mock.patch.object(P, "RM_ROOT", ROOT):
+        b, _ = quiet(P.door_budget, TMP)
+    ok(b is None, "the setting off gives the door's full checks")
+    args = types.SimpleNamespace(remainder=False)
+    with mock.patch.dict(os.environ, {"PUBLISH_RM_ROOT": ROOT}):
+        plan, _ = quiet(RS.nightly_plan, RS.REPO_ROOT, args)
+    ok(plan is None, "the setting off gives today's nightly")
+    write(os.path.join(ROOT, TB.SETTING_REL), "{not json")
+    ok(not TB.setting(ROOT)[0], "an unreadable setting reads as off")
+    TB.write_setting(True, "selftest", ROOT)
+    ok(TB.budget_on(ROOT)[0], "on again")
+
+
+# ---- the tip check on a Git fixture ------------------------------------------------------------------------------
+
+CHECK_BODY = "v = open('a.txt').read().strip()\nprint('FAIL a is bad' if v == 'bad' else 'ok')\nsys.exit(1 if v == 'bad' else 0)"
+
+
+def tip_fixture():
+    """-> (origin, clone): a bare origin and a clone; the clone's tree has a.txt and a whole-tree check that reads it."""
+    base = tempfile.mkdtemp(dir=TMP, prefix="tip_")
+    origin, clone = os.path.join(base, "origin.git"), os.path.join(base, "clone")
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", origin], check=True)
+    subprocess.run(["git", "clone", "-q", origin, clone], check=True, capture_output=True)
+    git(clone, "config", "user.email", "t@t"), git(clone, "config", "user.name", "t")
+    git(clone, "checkout", "-q", "-b", "main")
+    write(os.path.join(clone, "a.txt"), "good\n")
+    write(os.path.join(clone, "check_a.py"), "import sys\n" + CHECK_BODY + "\n")
+    write(os.path.join(clone, P.TREE_CHECKS), json.dumps({"checks": [{"test": "check_a.py", "inputs": ["a.txt"]}]}))
+    git(clone, "add", "-A"), git(clone, "commit", "-qm", "one"), git(clone, "push", "-q", "origin", "main")
+    return origin, clone
+
+
+def land(clone, text, msg):
+    write(os.path.join(clone, "a.txt"), text + "\n")
+    git(clone, "commit", "-qam", msg)
+    git(clone, "push", "-q", "origin", "main")
+    return git(clone, "rev-parse", "HEAD")
+
+
+def run_tip(clone, alarms):
+    with mock.patch.object(P, "full_head_tree", side_effect=lambda top, rev, **k: _checkout(top, rev)), \
+            mock.patch.object(P, "RM_ROOT", ROOT), mock.patch.object(P, "refresh_reds", return_value={}):
+        reading, out = quiet(TC.check, clone, root=ROOT, alarm_fn=lambda top, t, why, rev: alarms.append((t, why, rev)))
+    return reading, out
+
+
+@contextlib.contextmanager
+def _checkout(top, rev):
+    d = tempfile.mkdtemp(dir=TMP, prefix="tree_")
+    git(top, "worktree", "add", "-q", "--detach", d, rev)
+    try:
+        yield d
+    finally:
+        git(top, "worktree", "remove", "--force", d)
+
+
+def t_tip_check_starts_the_pointer():
+    fresh_root()
+    origin, clone = tip_fixture()
+    tip = land(clone, "bad", "a standing red before the pointer")
+    alarms = []
+    reading, out = run_tip(clone, alarms)
+    ok(VP.sha(ROOT) == tip, "the first pass sets the pointer to its tip: %s %s" % (VP.sha(ROOT), out[-400:]))
+    ok("check_a.py" in TB.tip_reds(ROOT) and not alarms, "a red of the first pass is red on main, no alarm")
+
+
+def t_tip_check_moves_the_pointer_on_green():
+    fresh_root()
+    origin, clone = tip_fixture()
+    first = git(clone, "rev-parse", "HEAD")
+    VP.write(first, ROOT)
+    tip = land(clone, "good again", "a green change")
+    alarms = []
+    reading, out = run_tip(clone, alarms)
+    ok(reading["moved"] and VP.sha(ROOT) == tip, "a green pass moves the pointer: %s" % out[-400:])
+    ok(reading["ran"] == ["check_a.py"], "the range's check ran: %s" % reading["ran"])
+    with open(os.path.join(ROOT, TB.TIP_RECORD_REL)) as f:
+        ok(any("check_a.py" in ln for ln in f), "the run is in the tip check's record")
+    # a cut pass goes on at the next run, on the same tip
+    fresh_root()
+    VP.write(first, ROOT)
+    with mock.patch.object(TC.TB, "fit", side_effect=lambda todo, rec, s, first=(): ([], list(todo))):
+        r1, _ = run_tip(clone, alarms)
+    ok(r1["moved"] and r1["ran"] == ["check_a.py"], "nothing fits: one check still runs alone: %s" % r1["ran"])
+
+
+def t_tip_check_red_holds_the_pointer():
+    fresh_root()
+    origin, clone = tip_fixture()
+    first = git(clone, "rev-parse", "HEAD")
+    VP.write(first, ROOT)
+    bad = land(clone, "bad", "a change that breaks the check")
+    alarms = []
+    reading, out = run_tip(clone, alarms)
+    ok(VP.sha(ROOT) == first and not reading["moved"], "a new red holds the pointer: %s" % out[-300:])
+    ok(alarms and alarms[0][0] == "check_a.py", "the alarm names the check: %s" % alarms)
+    ok(alarms and alarms[0][2] and bad[:12] in alarms[0][2], "the revert offer names the bad commit: %s" % alarms)
+    ok(TC.fix_item("check_a.py") == TC.fix_item("check_a.py") and TC.fix_item("check_a.py").startswith(TC.FIX_PREFIX),
+       "the fix ticket has one fixed name per check")
+    land(clone, "good", "the fix")
+    reading, out = run_tip(clone, alarms)
+    ok(reading["moved"], "the fix lets the pointer move: %s" % out[-300:])
+
+
+# ---- the runner clone --------------------------------------------------------------------------------------------
+
+def runner_fixture():
+    base = tempfile.mkdtemp(dir=TMP, prefix="runner_")
+    origin, work, runner = (os.path.join(base, n) for n in ("origin.git", "work", "runner"))
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", origin], check=True)
+    subprocess.run(["git", "clone", "-q", origin, work], check=True, capture_output=True)
+    for d in (work,):
+        git(d, "config", "user.email", "t@t"), git(d, "config", "user.name", "t")
+    git(work, "checkout", "-q", "-b", "main")
+    write(os.path.join(work, "src/tool.py"), "v1\n", 0o755)
+    write(os.path.join(work, "src/old.py"), "old\n")
+    write(os.path.join(work, "infrastructure/state/data.txt"), "d1\n")
+    git(work, "add", "-A"), git(work, "commit", "-qm", "v1"), git(work, "push", "-q", "origin", "main")
+    v1 = git(work, "rev-parse", "HEAD")
+    subprocess.run(["git", "clone", "-q", origin, runner], check=True, capture_output=True)
+    git(runner, "config", "user.email", "t@t"), git(runner, "config", "user.name", "t")
+    write(os.path.join(work, "src/tool.py"), "v2\n", 0o755)
+    os.remove(os.path.join(work, "src/old.py"))
+    write(os.path.join(work, "src/new.py"), "new\n")
+    write(os.path.join(work, "infrastructure/state/data.txt"), "d2\n")
+    git(work, "add", "-A"), git(work, "commit", "-qm", "v2"), git(work, "push", "-q", "origin", "main")
+    return origin, work, runner, v1
+
+
+def read(path):
+    with open(path) as f:
+        return f.read()
+
+
+def t_runner_clone_runs_verified_code():
+    fresh_root()
+    origin, work, runner, v1 = runner_fixture()
+    VP.write(v1, ROOT)
+    git(runner, "pull", "-q", "--ff-only", "origin", "main")
+    n, why = quiet(VP.lay, runner, ROOT)[0]
+    ok(why is None and n == 2, "two code paths overlaid (changed and deleted): %s %s" % (n, why))
+    ok(read(os.path.join(runner, "src/tool.py")) == "v1\n", "the changed code holds the pointer's bytes")
+    ok(os.access(os.path.join(runner, "src/tool.py"), os.X_OK), "the pointer's mode is kept")
+    ok(read(os.path.join(runner, "src/old.py")) == "old\n", "code HEAD deleted is written back")
+    ok(read(os.path.join(runner, "infrastructure/state/data.txt")) == "d2\n", "data stays the newest")
+    ok(os.path.isfile(os.path.join(runner, "src/new.py")), "code the pointer lacks stays (nothing imports it there)")
+    kept = quiet(VP.give_back, runner)[0]
+    ok(kept == [] and read(os.path.join(runner, "src/tool.py")) == "v2\n" and not os.path.exists(
+        os.path.join(runner, "src/old.py")), "give_back returns HEAD's bytes")
+    ok(git(runner, "status", "--porcelain") == "", "after give_back the clone is clean: %r" % git(runner, "status", "--porcelain"))
+    quiet(VP.lay, runner, ROOT)
+    write(os.path.join(runner, "src/tool.py"), "hand\n")
+    kept = quiet(VP.give_back, runner)[0]
+    ok(kept == ["src/tool.py"] and read(os.path.join(runner, "src/tool.py")) == "hand\n",
+       "a hand edit is never overwritten: %s" % kept)
+
+
+def t_runner_sync_is_one_command():
+    fresh_root()
+    origin, work, runner, v1 = runner_fixture()
+    VP.write(v1, ROOT)
+    git(runner, "config", VP.MARK_KEY, "true")
+    import seat_sync
+    rc, out = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc == 0 and git(runner, "rev-parse", "HEAD") == git(work, "rev-parse", "HEAD"), "seat_sync moved the runner: %s" % out)
+    ok(read(os.path.join(runner, "src/tool.py")) == "v1\n", "seat_sync laid the overlay after the sync")
+    write(os.path.join(work, "src/tool.py"), "v3\n", 0o755)
+    write(os.path.join(work, "infrastructure/state/data.txt"), "d3\n")
+    git(work, "commit", "-qam", "v3"), git(work, "push", "-q", "origin", "main")
+    rc, out = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc == 0 and "SYNCED" in out, "a second sync passes over the overlay: %s" % out[-400:])
+    ok(read(os.path.join(runner, "infrastructure/state/data.txt")) == "d3\n", "the data moved to v3")
+    ok(read(os.path.join(runner, "src/tool.py")) == "v1\n", "the code stays the pointer's")
+    rec, _ = VP._read_json(os.path.join(ROOT, VP.RUNNERS_REL))
+    ok(any(v.get("ok") for v in rec.values()), "the sync is recorded for the guard: %s" % rec)
+
+
+# ---- the nightly -------------------------------------------------------------------------------------------------
+
+def t_nightly_fits_one_hour():
+    rec = rec_of({"d_fast.py": (3, 0, 10.0), "m_huge.py": (3, 0, 4000.0), "m_mid.py": (3, 1, 1000.0)})
+    dk, mk, dl, ml = TB.nightly_plan(["d_fast.py"], ["m_huge.py", "m_mid.py"], rec, budget_s=3600)
+    ok(dk == ["d_fast.py"] and mk == ["m_mid.py"] and ml == ["m_huge.py"], "the hour keeps what fits: %s" %
+       ((dk, mk, dl, ml),))
+    fresh_root()
+    TB.write_left_out(dl, ml, "selftest", ROOT)
+    with mock.patch.object(TB, "rm_root", return_value=ROOT):
+        quiet(RS._nightly_left, [RS.REPO_ROOT / "src/RimMandrake/Utils/m_late.py"])
+        doc, _ = TB.read_left_out(ROOT)
+    ok("m_huge.py" in doc["mods"] and "src/RimMandrake/Utils/m_late.py" in doc["mods"],
+       "a test the hour ended before joins the left-out list: %s" % doc)
+    src = read(os.path.join(HERE, "run_selftests.py"))
+    ok(src.count("_nightly_left(") >= 3, "each runner loop of the nightly ends at the hour")
+
+
+def t_left_out_goes_to_the_weekly_pass():
+    fresh_root()
+    TB.write_left_out(["d1.py"], ["m1.py"], "selftest", ROOT)
+    args = types.SimpleNamespace(remainder=True)
+    with mock.patch.object(TB, "rm_root", return_value=ROOT):
+        plan, _ = quiet(RS.nightly_plan, RS.REPO_ROOT, args)
+    ok(plan and plan["door"] == {"d1.py"} and plan["mods"] == {"m1.py"} and plan["deadline"] is None,
+       "the weekly pass runs only the left-out list, with no budget: %s" % plan)
+    unit = read(os.path.join(HERE, "systemd", "rm-selftests-weekly.service"))
+    ok("--nightly --remainder" in unit, "the weekly unit runs the remainder pass")
+
+
+def t_record_counts_catches_not_noise():
+    d = os.path.join(TMP, "logs")
+    os.makedirs(d, exist_ok=True)
+    door = os.path.join(d, "door.jsonl")
+    with open(door, "w") as f:
+        f.write(json.dumps({"result": "PUBLISHED abc", "checks": [{"test": "noisy.py", "rc": 1, "s": 2}]}) + "\n")
+        f.write(json.dumps({"result": "REFUSED: 1 red", "checks": [{"test": "catcher.py", "rc": 1, "s": 3},
+                                                                  {"test": "catcher.py", "rc": 0, "s": 3},
+                                                                  {"test": "quiet.py", "rc": 0, "s": 1}]}) + "\n")
+        f.write("not json\n")
+    rec = TB.Record()
+    TB.read_door(door, rec)
+    ok(rec.catches["noisy.py"] == 0 and rec.runs["noisy.py"] == 1, "a red in a landed publish is no catch")
+    ok(rec.catches["catcher.py"] == 1 and rec.runs["catcher.py"] == 1, "a red of a refused publish is one catch")
+    ok(rec.catches["quiet.py"] == 0 and rec.skipped == 1, "a green is no catch; a bad line is counted")
+    tip = os.path.join(d, "tip.jsonl")
+    with open(tip, "w") as f:
+        f.write(json.dumps({"checks": [{"test": "t.py", "rc": 1, "s": 1}], "new_reds": ["t.py"]}) + "\n")
+    TB.read_tip(tip, rec)
+    ok(rec.catches["t.py"] == 1, "a new red at the tip is a catch")
+    nightly = os.path.join(d, "nightly.jsonl")
+    with open(nightly, "w") as f:
+        f.write(json.dumps({"tests": {"n.py": ["PASS", 1], "s.py": ["FAIL", 1]}}) + "\n")
+        f.write(json.dumps({"tests": {"n.py": ["FAIL", 1], "s.py": ["FAIL", 1]}}) + "\n")
+    TB.read_nightly(nightly, rec)
+    ok(rec.catches["n.py"] == 1 and rec.catches["s.py"] == 0, "a FAIL after a PASS is a catch; a standing FAIL is not")
+    rec2 = TB.Record()
+    TB.read_door(os.path.join(d, "absent.jsonl"), rec2)
+    ok(rec2.sources[os.path.join(d, "absent.jsonl")] == "none yet", "a missing log reads as no record, not zero")
+
+
+TESTS = [t_door_fits_its_budget, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
+         t_door_cuts_a_check_at_the_budget, t_a_red_at_the_door_still_refuses, t_budget_waits_for_the_pointer,
+         t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer,
+         t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code, t_runner_sync_is_one_command,
+         t_nightly_fits_one_hour, t_left_out_goes_to_the_weekly_pass, t_record_counts_catches_not_noise]
+
+
+def main():
+    names = set(sys.argv[1:])           # optional: run only the named tests (a mutation pass names one)
+    try:
+        for t in [t for t in TESTS if not names or t.__name__ in names]:
+            before = len(FAILS)
+            try:
+                t()
+            except Exception as e:  # noqa: BLE001 - a crash of one test is that test's FAIL
+                import traceback
+                traceback.print_exc()
+                FAILS.append("%s crashed: %s: %s" % (t.__name__, type(e).__name__, e))
+                print("FAIL %s crashed: %s" % (t.__name__, e))
+            print("%s %s" % ("PASS" if len(FAILS) == before else "FAIL", t.__name__))
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
+    print("%s: %d failure(s)" % ("FAILED" if FAILS else "OK", len(FAILS)))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

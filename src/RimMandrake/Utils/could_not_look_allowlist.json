@@ -9,7 +9,7 @@
   "src/RimMandrake/rimflow/control_acts_export.py::_copy_rev::except-returns-empty": 1,
   "src/RimMandrake/rimflow/gemini_worker.py::_pending_door_messages::except-returns-empty": 1,
   "src/RimMandrake/rimflow/gemini_worker.py::run_slots_pass.acquire_next_work::except-returns-empty": 1,
-  "src/RimMandrake/Utils/publish.py::nightly_door_checks::or-empty": 2,
+  "src/RimMandrake/Utils/publish.py::nightly_door_list::or-empty": 2,
   "src/RimMandrake/rimflow/game_lock.py::_data_root::except-returns-empty": 1,
   "src/RimMandrake/rimflow/early_look.py::_read::except-returns-empty": 1,
   "src/RimMandrake/rimflow/maturation.py::round_scope::or-empty": 1,
@@ -380,7 +380,7 @@
   "src/RimMandrake/rimflow/gemini_worker.py::run_slots_pass.acquire_next_work::except-returns-empty": [
    "NOT A COLLAPSE: an unreadable control replica writes its cause to STATUS.md under Waiting for Conductor, records the slot error and takes no ticket (fail closed); None means 'take nothing', never 'nothing to take'."
   ],
-  "src/RimMandrake/Utils/publish.py::nightly_door_checks::or-empty": [
+  "src/RimMandrake/Utils/publish.py::nightly_door_list::or-empty": [
    "NOT A COLLAPSE: an absent whole-tree manifest contributes zero whole-tree entries. A file that cannot be parsed raises.",
    "NOT A COLLAPSE: an absent pipeline manifest contributes zero pipeline entries. A row that cannot be read raises."
   ],

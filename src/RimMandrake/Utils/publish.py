@@ -1179,21 +1179,29 @@ def changed_modes(top, base):
     return modes
 
 
-def _run_selected_tree(top, changed, cfg, base, *, committed, forms=None):
+def _tree_selected(top, changed, cfg, base, *, committed):
+    """-> the whole-tree checks the change selects ([] when none or skipped; the reason is printed)."""
     if not cfg or changed == [] or (changed and runs_no_tree_check(top, changed, cfg.get("skip_when_only", ()))):
-        return
+        return []
     skip = os.environ.get("RM_PUBLISH_SKIP_TREE_CHECKS", "").strip()
     if skip:
         print("tree checks SKIPPED by RM_PUBLISH_SKIP_TREE_CHECKS: %s" % skip)
-        return
+        return []
     listed = _gained_or_lost(top, base[0]) if base[0] and committed else None
     missing = {p for p in listed or () if p.endswith(".py") and not os.path.exists(os.path.join(top, p))}
     modes = changed_modes(top, base[0]) if base[0] and committed else None
     selected = tree_selection(top, changed, cfg, missing=missing, modes=modes)
-    if selected:
-        _run_tree_checks(top, dict(cfg, checks=selected), base=base, committed=committed, changed=changed, forms=forms)
-    else:
+    if not selected:
         print("tree checks: no check reads a changed path")
+    return selected
+
+
+def _run_selected_tree(top, changed, cfg, base, *, committed, forms=None, selected=None, deadline=None):
+    if selected is None:
+        selected = _tree_selected(top, changed, cfg, base, committed=committed)
+    if selected:
+        _run_tree_checks(top, dict(cfg, checks=selected), base=base, committed=committed, changed=changed, forms=forms,
+                         deadline=deadline)
 
 
 def tree_checks(top, changed, gate=None, *, landing=None):
@@ -1329,7 +1337,11 @@ def door_checks(top, changed, *, landing=None, forms=None, look=None):
         selected = selected_pipeline(tree, changed, pcfg, base, rev) if in_pipeline and not skip_pipe else []
     is_text = (legacy or not selected) and cfg and text_only(
         changed, cfg.get("skip_when_only", ()), pcfg.get("pipeline_files", ()) if pcfg else ())
-    wide = takes_wide_slot(len(selected), bool(is_text))
+    # a fixture repo, or a door run inside a selftest, never reads the machine's budget (a machine setting reaches every
+    # door check the process starts: lesson 20261204T060515Z machine-setting-environment-reaches-every-door)
+    budget = door_budget(top) if (clone and not legacy and changed is not None and holds_the_door(top)
+                                  and not os.environ.get("RM_UNDER_SELFTEST")) else None
+    wide = takes_wide_slot(len(selected), bool(is_text)) and budget is None   # door_never_waits_for_a_slot
     DT.note(lane="wide" if wide else "independent")
     import treecheck_slots
     if wide:
@@ -1352,11 +1364,88 @@ def door_checks(top, changed, *, landing=None, forms=None, look=None):
             DT.add("slot_wait_s", time.monotonic() - t_slot)
             batch_look()
         checkout = full_head_tree(top, rev=rev, what=what, lands=True, lane=None if wide else TEXT_LANE)
+        if budget is not None:
+            _LANE_DEADLINE[0] = budget["deadline"]
+            try:
+                with checkout as tree:
+                    _LANE_DEADLINE[0] = None
+                    _budgeted_checks(tree, changed, base, selected, pcfg, budget, committed=clone, forms=forms)
+            except NoTreeInBudget as e:
+                names = sorted({c["test"] for c in selected})
+                print("door budget: %s; the tree checks and %d pipeline test(s) are DEFERRED to the tip check, and the "
+                      "publish lands" % (e, len(names)))
+                DT.note(deferred=names + ["(every selected tree check)"])
+            finally:
+                _LANE_DEADLINE[0] = None
+            return
         with checkout if clone else contextlib.nullcontext(top) as tree:
             _run_selected_tree(tree, changed, _committed(tree, TREE_CHECKS), base, committed=clone, forms=forms)
             if selected:
                 batch_look()
                 run_selected_pipeline(tree, selected, pcfg, base, committed=clone, forms=forms, changed=changed)
+
+
+class NoTreeInBudget(Exception):
+    """No independent check tree freed within the door's budget (door_never_waits_for_a_slot)."""
+
+
+_LANE_DEADLINE = [None]     # the door budget's end while _take_lane waits for a tree (None: no end)
+
+
+def _test_budget():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import test_budget
+    return test_budget
+
+
+def door_budget(top):
+    """-> None (today's full door), or the door's budget: {deadline, rec, red}. On only while the one setting is on and
+    the last-verified pointer guards (budget_waits_for_the_pointer; design/specs/2026-12-04-test-time-budgets/
+    boundary.md). Says which, in one line."""
+    TB = _test_budget()
+    try:
+        on, why = TB.budget_on(RM_ROOT)
+    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as e:
+        on, why = False, "the budget could not be read (%s)" % e
+    if not on:
+        print("door budget: off, today's full checks (%s)" % why, flush=True)
+        _door_timing().note(budget="off: " + why)
+        return None
+    t0 = time.monotonic()
+    red = set(refresh_reds()) | set(TB.tip_reds(RM_ROOT))
+    rec = TB.record(top)
+    print("door budget: on, %d s of checks (%s)" % (TB.DOOR_BUDGET_S, why), flush=True)
+    _door_timing().note(budget="on: %d s" % TB.DOOR_BUDGET_S)
+    return {"deadline": t0 + TB.DOOR_BUDGET_S, "rec": rec, "red": red, "t0": t0}
+
+
+def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, forms=None):
+    """door_fits_its_budget, door_skips_red_on_main: the selected tree checks and pipeline tests, less the checks red on
+    main, in record order, kept while they fit the rest of the budget; the others are deferred to the tip check."""
+    TB = _test_budget()
+    cfg = _committed(tree, TREE_CHECKS)
+    tree_sel = _tree_selected(tree, changed, cfg, base, committed=committed)
+    names = list(dict.fromkeys([c["test"] for c in tree_sel] + [c["test"] for c in selected]))
+    red = [t for t in names if t in budget["red"]]
+    rest = [t for t in names if t not in budget["red"]]
+    left_s = max(0.0, budget["deadline"] - time.monotonic())
+    kept, left = TB.fit(rest, budget["rec"], left_s, first=[t for t in rest if t in set(changed or ())])
+    keep = set(kept)
+    if red:
+        print("door budget: %d check(s) red on main do not run at the door (the tip check runs them): %s"
+              % (len(red), ", ".join(red)))
+    if left:
+        print("door budget: %d check(s) do not fit the %d s left, DEFERRED to the tip check: %s"
+              % (len(left), left_s, ", ".join(left)))
+    if red or left:
+        _door_timing().note(deferred=sorted(red + left))
+    print("door budget: %d of %d selected check(s) run now" % (len(kept), len(names)), flush=True)
+    _run_selected_tree(tree, changed, cfg, base, committed=committed, forms=forms,
+                       selected=[c for c in tree_sel if c["test"] in keep], deadline=budget["deadline"])
+    pipe = [c for c in selected if c["test"] in keep]
+    if pipe:
+        run_selected_pipeline(tree, pipe, pcfg, base, committed=committed, forms=forms, changed=changed,
+                              deadline=budget["deadline"])
 
 
 def takes_wide_slot(n_selected, is_text):
@@ -1622,9 +1711,10 @@ def selected_pipeline(top, changed, cfg, base, rev="HEAD"):
     return selected
 
 
-def run_selected_pipeline(top, selected, cfg, base, *, committed, forms=None, changed=None):
+def run_selected_pipeline(top, selected, cfg, base, *, committed, forms=None, changed=None, deadline=None):
     return _run_tree_checks(top, {"checks": selected, "timeout_s": cfg.get("timeout_s", CHECK_CAP_S)},
-                            what="pipeline check", base=base, committed=committed, forms=forms, changed=changed)
+                            what="pipeline check", base=base, committed=committed, forms=forms, changed=changed,
+                            deadline=deadline)
 
 
 def _run_pipeline_checks(top, changed, cfg, base=(None, "not asked"), committed=False):
@@ -2237,6 +2327,9 @@ def _take_lane(top, gitdir, lane):
             opened += why.startswith("another")
         if not opened:
             return None, None, "the %s trees' locks could not be opened: %s" % (lane, why)
+        if _LANE_DEADLINE[0] is not None and time.monotonic() >= _LANE_DEADLINE[0]:
+            _door_timing().add("tree_wait_s", time.monotonic() - t0)
+            raise NoTreeInBudget("no %s tree freed within the budget (waited %d s)" % (lane, time.monotonic() - t0))
         if said is None or time.monotonic() - said >= PUSH_LOCK_SAY_S:
             said = time.monotonic()
             print("publish: waiting %d s for one of the %d %s trees (other small publishes hold them)"
@@ -2503,8 +2596,21 @@ def nightly_red_alarm(top, sha, red, env):
         print("Nightly door could not file its alarm on main %s: %s" % (sha, exc), flush=True)
 
 
-def nightly_door_checks(top):
-    """Run all configured door checks once on the clean main checkout. Return the alarm to file after the mod sweep."""
+def nightly_door_list(top):
+    """-> every door check the nightly runs, keyed by (test, args): the pipeline tests but the live-excluded, and the
+    whole-tree checks."""
+    tree = _committed(top, TREE_CHECKS) or {}
+    pipeline = pipeline_cfg(top) or {}
+    checks = {(c["test"], tuple(c.get("args") or ())): dict(c, nightly_pipeline=True)
+              for c in pipeline.get("tests", ()) if c["test"] not in pipeline.get("live_excluded", ())}
+    checks.update(((c["test"], tuple(c.get("args") or ())), c) for c in tree.get("checks", ()))
+    return checks
+
+
+def nightly_door_checks(top, only=None, deadline=None, results=None):
+    """Run all configured door checks once on the clean main checkout. Return the alarm to file after the mod sweep.
+    only: None, or the set of check names the nightly's budget keeps (nightly_fits_one_hour); deadline: the
+    time.monotonic() at which the nightly's hour ends. results: a dict that gets {test: (state, seconds)}."""
     sha = out(top, "rev-parse", "HEAD")
     if not ref_exists(top, "refs/remotes/origin/main") or sha != out(top, "rev-parse", "refs/remotes/origin/main"):
         print("Nightly door needs a checkout of origin/main.", flush=True)
@@ -2512,23 +2618,36 @@ def nightly_door_checks(top):
     if run(top, "diff", "--quiet", "HEAD", "--", check=False).returncode:
         print("Nightly door needs a clean checkout of origin/main.", flush=True)
         return 1, None
-    tree = _committed(top, TREE_CHECKS) or {}
-    pipeline = pipeline_cfg(top) or {}
-    checks = {(c["test"], tuple(c.get("args") or ())): dict(c, nightly_pipeline=True)
-              for c in pipeline.get("tests", ()) if c["test"] not in pipeline.get("live_excluded", ())}
-    checks.update(((c["test"], tuple(c.get("args") or ())), c) for c in tree.get("checks", ()))
+    checks = nightly_door_list(top)
+    if only is not None:
+        checks = {k: c for k, c in checks.items() if c["test"] in only}
     print("Nightly door on main %s: %d checks" % (sha, len(checks)), flush=True)
+    DT = _door_timing()
+    rec = DT.begin(top)
+    unmeasured = set()
     try:
-        _run_tree_checks(top, {"checks": list(checks.values())}, what="nightly door check", nightly=True)
+        _run_tree_checks(top, {"checks": list(checks.values())}, what="nightly door check", nightly=True,
+                         deadline=deadline, unmeasured=unmeasured)
     except Refuse as error:
-        print(str(error), flush=True)
-        return 1, (sha, error.reds or ())
+        reds = [t for t in (error.reds or ()) if t not in unmeasured]
+        if reds:
+            print(str(error), flush=True)
+            return 1, (sha, reds)
+    finally:
+        if rec in DT._STACK:
+            DT._STACK.remove(rec)
+        if results is not None:
+            for c in rec["checks"]:
+                results[c["test"]] = ("PASS" if c["rc"] == 0 else "FAIL", c["s"])
     return 0, None
 
 
 def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, changed=None, *, forms=None,
-                     nightly=False, unmeasured=None):
-    """Run a set of checks and distinguish comparable reds on the origin commit."""
+                     nightly=False, unmeasured=None, deadline=None):
+    """Run a set of checks and distinguish comparable reds on the origin commit. deadline: None, or the time.monotonic()
+    at which a test time budget ends (design/specs/2026-12-04-test-time-budgets/boundary.md): a check that has not
+    started by then, or waits for a check slot past it, is deferred; one still running then is ended (UNMEASURED). The
+    comparison of a red on the base commit runs past it (a_red_at_the_door_still_refuses)."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import progress_guard       # a hung check ends on no progress; a slow one on a loaded machine does not
     import treecheck_slots      # each check holds one of the machine's check slots while it runs, across all publishes
@@ -2551,17 +2670,27 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
 
     check_gate, say_once = os.path.join(RM_ROOT, CHECK_GATE), treecheck_slots.Throttle()
 
-    def one(c, tree=top):
+    deferred = set()                    # the checks a deadline left for the tip check (never run late)
+
+    def one(c, tree=top, budgeted=True):
         # RIMMANDRAKE_BOUND_PUBLISH_CHECKS_ACROSS_RUNS_LOAD_NEAR_FIFTY: the six at a time of each publish wait here for a
         # machine-wide check slot (treecheck_slots.checks_n()), so three publishes no longer run 18 checks at once
+        end = deadline if budgeted else None
         t_wait = time.monotonic()
-        with treecheck_slots.check_slot(check_gate, c["test"], say_once):
-            waited = time.monotonic() - t_wait
-            got = _one(c, tree)
+        if end is not None and t_wait >= end:
+            deferred.add(c["test"])
+            return c, None, "deferred: the budget ended before it started", 0.0
+        try:
+            with treecheck_slots.check_slot(check_gate, c["test"], say_once, deadline=end):
+                waited = time.monotonic() - t_wait
+                got = _one(c, tree, end)
+        except treecheck_slots.PastDeadline:
+            deferred.add(c["test"])
+            return c, None, "deferred: no check slot within the budget", 0.0
         _door_timing().check(what, c["test"], got[3], waited, got[1])
         return got
 
-    def _one(c, tree):
+    def _one(c, tree, end=None):
         t0 = time.monotonic()
         # a TMPDIR of the check's own, gone after: every publish ran selftest_alpha_biomes_census.py in ours, and its
         # five git repos a run were 2,236 of the scratch cleaner's 3,836 waiting clones (2026-11-18). It carries this
@@ -2577,7 +2706,8 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
                                     or os.path.basename(c["test"]).startswith("selftest")):
                     settings_report = os.path.join(tdir, "live_settings_reads")
                     e["RM_UNDER_SELFTEST"] = "1"
-                r = progress_guard.run(argv, cwd=tree, cap_s=limit,
+                cap = limit if end is None else max(1.0, min(limit, end - time.monotonic()))
+                r = progress_guard.run(argv, cwd=tree, cap_s=cap,
                                        env=_door_reads().hook_env(e, tree, rec, settings_report))
                 if settings_report and os.path.isfile(settings_report):
                     with open(settings_report, encoding="utf-8") as report:
@@ -2595,9 +2725,15 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
             print("%s %s died on out of memory (it measured nothing): ran again, alone" % (what, c["test"]))
             res[i] = one(c)
     wall = time.monotonic() - t0
-    slow = [(c["test"], o) for c, rc, o, _t in res if rc is None]
+    if deferred:
+        print("%ss DEFERRED to the tip check (the budget ended): %s" % (what, ", ".join(sorted(deferred))))
+        rec = _door_timing().current()      # None: no publish record is open (a nightly, a tip check): nothing to note
+        if rec is not None:
+            _door_timing().note(deferred=sorted(set(rec.get("deferred", ())) | deferred))
+    slow = [(c["test"], o) for c, rc, o, _t in res if rc is None and c["test"] not in deferred]
     if unmeasured is not None:
         unmeasured.update(t for t, _ in slow)
+        unmeasured.update(deferred)
     for c, _rc, o, _t in res:   # a shadow check is shown, never refused
         if c.get("shadow") and not nightly:
             print("shadow %s %s: %s" % (what, c["test"], (o.strip().splitlines() or ["(no output)"])[-1]))
@@ -2627,7 +2763,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
         red = []
         if other_red:
             def compare_one(c, tree):
-                row, rc, output, elapsed = one(c, tree)
+                row, rc, output, elapsed = one(c, tree, budgeted=False)
                 return row, rc, substantive_output(c, output), elapsed
 
             red, pre = split_pre_existing(top, base, other_red, compare_one, committed=committed, flaky=flaky,
@@ -2672,7 +2808,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
                      % (len(red), "whole-tree check" if what == "tree check" else what,
                         "" if nightly else " after your commit", "\n".join(lines)),
                      reds=[c["test"] for c, _o in red], outputs={c["test"]: o for c, o in red})
-    print("%ss: %d green%s%s%s in %.1f s" % (what, len(res) - len(slow) - len(pre) - len(flaky) - form_count,
+    print("%ss: %d green%s%s%s in %.1f s" % (what, len(res) - len(slow) - len(deferred) - len(pre) - len(flaky) - form_count,
                                            ", %d form" % form_count if form_count else "",
                                            ", %d PRE-EXISTING red (not refused)" % len(pre) if pre else "",
                                            ", %d FLAKY (not refused)" % len(flaky) if flaky else "", wall))

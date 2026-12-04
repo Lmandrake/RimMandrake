@@ -1,0 +1,338 @@
+#!/usr/bin/env python3
+"""Test time budgets: the record of each check, the fit of checks into a budget, and the one setting.
+
+Page: design/specs/2026-12-04-test-time-budgets/boundary.md. Item RIMMANDRAKE_BUILD_TEST_TIME_BUDGETS_DOOR_120_SECONDS_NIGHTLY_ONE_HOUR.
+A check holds a place inside a budget by its record: real catches per second of cost.
+
+    test_budget.py show            the setting, whether the budget is on now and why, and the record's size
+    test_budget.py on | off        write the one setting (off: the door, the tip check's guard and the nightly as before)
+    test_budget.py rank [N]        the record, best score first (N rows, default 30)
+"""
+import argparse
+import json
+import os
+import statistics
+import sys
+import tempfile
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+# budget: danger=a publish that waits (median wide publish 616 s, worst 2,008 s on 2026-12-04; 309 of 385 checks never
+# budget: red in 17,534 runs, 54 h); the owner's number of 2026-12-04 (design/specs/2026-12-04-test-time-budgets/boundary.md)
+DOOR_BUDGET_S = 120
+# budget: danger=a tip check that runs for hours, so the pointer lags main and the runner clone runs old code; the refresh
+# budget: took 1,393.5 s for 72 tests (analysis_codex.md §1); the Conductor's advice that the owner heard, 2026-12-04
+TIP_BUDGET_S = 600
+# budget: danger=a nightly that never ends and holds the machine into the day; the mod sweep alone took 3,902.9 s on
+# budget: 2026-11-30; the owner's number of 2026-12-04
+NIGHTLY_BUDGET_S = 3600
+# budget: danger=a dead tip check or runner sync lets landed work go unchecked; the door then gives back its full checks;
+# budget: the tip check runs at most 600 s and starts again 120 s after it ends: an hour is four missed runs
+POINTER_FRESH_S = 3600
+WORKERS = 6           # the door's own pool (_run_tree_checks): an estimate of the fit, not a limit
+
+SETTING_REL = os.path.join("test-budgets", "setting.json")
+NIGHTLY_RECORD_REL = os.path.join("test-budgets", "nightly_record.jsonl")
+NIGHTLY_LEFT_OUT_REL = os.path.join("test-budgets", "nightly_left_out.json")
+TIP_RECORD_REL = os.path.join("tip-check", "record.jsonl")
+
+
+def rm_root():
+    """The machine's RimMandrake root, as the door reads it (PUBLISH_RM_ROOT, else /home/mandrake/rm)."""
+    return os.environ.get("PUBLISH_RM_ROOT", "/home/mandrake/rm")
+
+
+def _write_json(path, doc):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=".tmp-", dir=os.path.dirname(path))
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump(doc, f, indent=1, sort_keys=True)
+    os.replace(tmp, path)
+
+
+# ---- the one setting ----------------------------------------------------------------------------------------------
+
+def setting(root=None):
+    """-> (on, why). Absent: on (the page's behaviour). Unreadable: off (today's behaviour), with the cause."""
+    path = os.path.join(root or rm_root(), SETTING_REL)
+    try:
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+    except FileNotFoundError:
+        return True, "no setting written: on"
+    except (OSError, ValueError) as e:
+        return False, "the setting %s could not be read (%s): off, as before the budgets" % (path, e)
+    if not isinstance(doc, dict) or not isinstance(doc.get("on"), bool):
+        return False, "the setting %s holds no true/false `on`: off, as before the budgets" % path
+    return doc["on"], "the setting says %s (%s)" % ("on" if doc["on"] else "off", doc.get("why") or "no reason given")
+
+
+def write_setting(on, why, root=None):
+    _write_json(os.path.join(root or rm_root(), SETTING_REL),
+                {"on": bool(on), "why": why, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+
+
+def budget_on(root=None, now=None):
+    """-> (on, why): the setting is on AND the pointer guards (budget_waits_for_the_pointer)."""
+    on, why = setting(root)
+    if not on:
+        return False, why
+    import verified_pointer as VP
+    guards, gwhy = VP.guarding(root or rm_root(), now=now)
+    return guards, gwhy
+
+
+# ---- the record ---------------------------------------------------------------------------------------------------
+
+class Record:
+    """Per check: runs, catches, seconds. `skipped` counts lines that could not be parsed; `sources` names each log and
+    whether it was read ('read', 'none yet' or the error)."""
+
+    def __init__(self):
+        self.runs, self.catches, self.seconds = {}, {}, {}
+        self.skipped, self.sources = 0, {}
+
+    def add_run(self, test, seconds, catch=0.0):
+        self.runs[test] = self.runs.get(test, 0) + 1
+        self.catches[test] = self.catches.get(test, 0.0) + catch
+        if seconds is not None and seconds >= 0:
+            self.seconds.setdefault(test, []).append(float(seconds))
+
+    def median_s(self, test, default=None):
+        s = self.seconds.get(test)
+        return statistics.median(s) if s else default
+
+    def typical_s(self):
+        """The median over all checks' medians: the estimate of a check with no record."""
+        meds = [statistics.median(v) for v in self.seconds.values() if v]
+        return statistics.median(meds) if meds else 30.0
+
+    def score(self, test, typical=None):
+        cost = self.median_s(test, typical if typical is not None else self.typical_s())
+        return (self.catches.get(test, 0.0) + 1.0) / (self.runs.get(test, 0) + 1.0) / max(cost, 0.1)
+
+
+def _lines(path, rec):
+    try:
+        with open(path, encoding="utf-8") as f:
+            rec.sources[path] = "read"
+            for ln in f:
+                ln = ln.strip()
+                if not ln:
+                    continue
+                try:
+                    doc = json.loads(ln)
+                except ValueError:
+                    rec.skipped += 1
+                    continue
+                if isinstance(doc, dict):
+                    yield doc
+                else:
+                    rec.skipped += 1
+    except FileNotFoundError:
+        rec.sources[path] = "none yet"
+    except OSError as e:
+        rec.sources[path] = "could not read: %s" % e
+
+
+def _red(rc):
+    return rc not in (0, None)
+
+
+def read_door(path, rec):
+    """The door's timing record: a red check of a REFUSED publish is a catch (split among its reds); a red in a publish
+    that landed is a run and no catch."""
+    for doc in _lines(path, rec):
+        checks = doc.get("checks")
+        if not isinstance(checks, list):
+            rec.skipped += 1
+            continue
+        refused = str(doc.get("result") or "").startswith("REFUSED")
+        first = {}
+        for c in checks:                    # a test's first run in the publish is the candidate's (later: compare, rerun)
+            if isinstance(c, dict) and isinstance(c.get("test"), str) and c["test"] not in first:
+                first[c["test"]] = c
+        reds = [t for t, c in first.items() if _red(c.get("rc"))]
+        share = (1.0 / len(reds)) if (refused and reds) else 0.0
+        for t, c in first.items():
+            s = c.get("s")
+            rec.add_run(t, s if isinstance(s, (int, float)) else None, share if t in reds else 0.0)
+
+
+def read_tip(path, rec):
+    """The tip check's record: each check run; a confirmed new red is a catch."""
+    for doc in _lines(path, rec):
+        new = set(doc.get("new_reds") or ())
+        for c in doc.get("checks") or ():
+            if isinstance(c, dict) and isinstance(c.get("test"), str):
+                s = c.get("s")
+                rec.add_run(c["test"], s if isinstance(s, (int, float)) else None, 1.0 if c["test"] in new else 0.0)
+
+
+def read_nightly(path, rec):
+    """The nightly's record, one line a night ({"at", "tests": {test: [state, seconds]}}): a FAIL after a PASS the night
+    before is a catch."""
+    last = {}
+    for doc in _lines(path, rec):
+        tests = doc.get("tests")
+        if not isinstance(tests, dict):
+            rec.skipped += 1
+            continue
+        for t, row in tests.items():
+            if not (isinstance(row, list) and len(row) == 2):
+                rec.skipped += 1
+                continue
+            state, s = row
+            catch = 1.0 if (state == "FAIL" and last.get(t) == "PASS") else 0.0
+            rec.add_run(t, s if isinstance(s, (int, float)) else None, catch)
+            last[t] = state
+
+
+def door_log_path(top):
+    """The door's timing record for `top` (door_timing.log_path), or None."""
+    import door_timing
+    try:
+        return door_timing.log_path(top)
+    except OSError:
+        return None
+
+
+def record(top=None, root=None, door_log=None):
+    """-> Record from the door's, the tip check's and the nightly's logs."""
+    root = root or rm_root()
+    rec = Record()
+    dl = door_log if door_log is not None else (door_log_path(top) if top else None)
+    if dl:
+        read_door(dl, rec)
+    read_tip(os.path.join(root, TIP_RECORD_REL), rec)
+    read_nightly(os.path.join(root, NIGHTLY_RECORD_REL), rec)
+    return rec
+
+
+# ---- the fit ------------------------------------------------------------------------------------------------------
+
+def order(tests, rec, first=()):
+    """-> `tests` in record order: the ones in `first` (the change edits them) first, then by score, highest first; ties
+    by name, so the order is the same on every run."""
+    typical = rec.typical_s()
+    first = set(first)
+    return sorted(tests, key=lambda t: (t not in first, -rec.score(t, typical), t))
+
+
+def fit(tests, rec, budget_s, first=(), workers=WORKERS):
+    """-> (kept, left_out): `tests` (names) in record order, kept while the estimated wall time of the kept set fits
+    `budget_s` on `workers` workers (each check on the least-loaded worker, by its median seconds). A check that does not
+    fit is left out and the fit goes on with the next."""
+    typical = rec.typical_s()
+    load = [0.0] * max(1, workers)
+    kept, left = [], []
+    for t in order(tests, rec, first):
+        s = rec.median_s(t, typical)
+        i = min(range(len(load)), key=load.__getitem__)
+        if load[i] + s <= budget_s:
+            load[i] += s
+            kept.append(t)
+        else:
+            left.append(t)
+    return kept, left
+
+
+def tip_reds(root=None):
+    """-> {test: output} the tip check recorded as red on main (tip_check state `reds_on_main` and `reds`)."""
+    path = os.path.join(root or rm_root(), "tip-check", "state.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            st = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for key in ("reds_on_main", "reds"):
+        v = st.get(key)
+        if isinstance(v, dict):
+            out.update({k: str(x) for k, x in v.items()})
+    return out
+
+
+# ---- the nightly ----------------------------------------------------------------------------------------------------
+
+def write_nightly_record(results, root=None):
+    """Append one night: results is {test: (state, seconds)}. Never raises for a record that cannot be written."""
+    path = os.path.join(root or rm_root(), NIGHTLY_RECORD_REL)
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                "tests": {t: [st, round(float(s), 2)] for t, (st, s) in results.items()}},
+                               sort_keys=True) + "\n")
+        return None
+    except (OSError, ValueError, TypeError) as e:
+        print("WARNING: the nightly record was not written (%s)" % e, flush=True)
+        return str(e)
+
+
+def write_left_out(door, mods, why, root=None):
+    _write_json(os.path.join(root or rm_root(), NIGHTLY_LEFT_OUT_REL),
+                {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "door": sorted(door), "mods": sorted(mods),
+                 "why": why})
+
+
+def read_left_out(root=None):
+    """-> (doc, None) or ({}, why)."""
+    path = os.path.join(root or rm_root(), NIGHTLY_LEFT_OUT_REL)
+    try:
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+        if not isinstance(doc, dict):
+            return {}, "unreadable: not an object"
+        return doc, None
+    except FileNotFoundError:
+        return {}, "none yet"
+    except (OSError, ValueError) as e:
+        return {}, "unreadable: %s" % e
+
+
+def nightly_plan(door_tests, mod_tests, rec, budget_s=NIGHTLY_BUDGET_S):
+    """-> (door_kept, mod_kept, door_left, mod_left): one order over both kinds, fit into the nightly's hour."""
+    kept, left = fit(list(door_tests) + list(mod_tests), rec, budget_s)
+    d, m = set(door_tests), set(mod_tests)
+    return ([t for t in kept if t in d], [t for t in kept if t in m and t not in d],
+            [t for t in left if t in d], [t for t in left if t in m and t not in d])
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ("on", "off"):
+        p = sub.add_parser(name)
+        p.add_argument("--why", default="", help="why (recorded beside the setting)")
+    sub.add_parser("show")
+    r = sub.add_parser("rank")
+    r.add_argument("n", nargs="?", type=int, default=30)
+    a = ap.parse_args(argv)
+    if a.cmd in ("on", "off"):
+        write_setting(a.cmd == "on", a.why)
+        print("test budgets %s (%s)" % (a.cmd, os.path.join(rm_root(), SETTING_REL)))
+        return 0
+    top = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+    if a.cmd == "show":
+        on, why = setting()
+        live, lwhy = budget_on()
+        rec = record(top)
+        print("setting: %s (%s)" % ("on" if on else "off", why))
+        print("budget now: %s (%s)" % ("ON" if live else "OFF: today's full checks", lwhy))
+        print("budgets: door %d s, tip check %d s, nightly %d s" % (DOOR_BUDGET_S, TIP_BUDGET_S, NIGHTLY_BUDGET_S))
+        print("record: %d checks, %d lines skipped; sources: %s" % (len(rec.runs), rec.skipped, rec.sources))
+        return 0
+    rec = record(top)
+    typical = rec.typical_s()
+    print("%-70s %6s %7s %8s %10s" % ("check", "runs", "catches", "median_s", "score"))
+    for t in order(list(rec.runs), rec)[:a.n]:
+        print("%-70s %6d %7.2f %8.1f %10.5f" % (t[-70:], rec.runs[t], rec.catches.get(t, 0.0),
+                                               rec.median_s(t, typical), rec.score(t, typical)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

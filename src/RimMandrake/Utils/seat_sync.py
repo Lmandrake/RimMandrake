@@ -960,6 +960,33 @@ def main(argv=None) -> int:
         return 1
     g = Git(r.stdout.strip())
     seat = os.path.basename(g.repo)
+    # runner_sync_is_one_command (design/specs/2026-12-04-test-time-budgets/boundary.md): a runner clone gives its
+    # overlay of the last-verified pointer's code back before the sync and lays it again after, so the sync sees a clean
+    # tree and the timers keep running the pointer's code. Its lines go to stderr: callers read stdout's last line.
+    runner = None
+    if not a.dry_run:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        try:
+            import verified_pointer as VP
+            if VP.is_runner(g.repo):
+                runner = VP
+                VP.give_back(g.repo, say=lambda s: print(s, file=sys.stderr))
+        except (ImportError, OSError, RuntimeError, subprocess.SubprocessError) as e:
+            print("verified_pointer: the overlay could not be given back: %s" % e, file=sys.stderr)
+            runner = None
+    try:
+        return _sync(g, a, seat)
+    finally:
+        if runner is not None:
+            try:
+                _n, why = runner.lay(g.repo, say=lambda s: print(s, file=sys.stderr))
+                if why:
+                    print("verified_pointer: %s" % why, file=sys.stderr)
+            except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+                print("verified_pointer: the overlay could not be laid: %s" % e, file=sys.stderr)
+
+
+def _sync(g, a, seat):
     try:
         if not a.no_fetch:
             g.run("fetch", "-q", "origin")

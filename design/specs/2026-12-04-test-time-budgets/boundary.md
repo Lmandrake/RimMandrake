@@ -1,0 +1,136 @@
+# Test time budgets: the door, the tip check and the nightly
+
+Item `RIMMANDRAKE_BUILD_TEST_TIME_BUDGETS_DOOR_120_SECONDS_NIGHTLY_ONE_HOUR`. The evidence and the five-step proposal:
+`design/specs/2026-12-04-publish-testing-review/analysis.md` §5 and §6. The owner's words of 2026-12-04: "120 second
+limit on door testing, I believe you call it, yes. But there should be a limit to the nightly testing too. No checks
+that don't earn their keep. So that one should max at 1 hour." His card of the same day, "How should pipeline code
+land?": Land first, pointer guards.
+
+Code: `src/RimMandrake/Utils/test_budget.py` (the record, the fit, the setting), `src/RimMandrake/Utils/verified_pointer.py`
+(the last-verified pointer and the runner clone), `src/RimMandrake/Utils/tip_check.py` (the tip check), the budget parts
+of `src/RimMandrake/Utils/publish.py` (`door_checks`, `_run_tree_checks`, `_take_lane`), `src/RimMandrake/Utils/treecheck_slots.py`
+(`Gate.take` deadline), `src/RimMandrake/Utils/run_selftests.py` (the nightly), `src/RimMandrake/Utils/seat_sync.py` (the
+runner clone's sync), and the units `rm-tip-check.{service,timer}` and `rm-selftests-weekly.{service,timer}`.
+Tests: `src/RimMandrake/Utils/selftest_test_budgets.py`.
+
+## What each part accepts
+
+- **The door** accepts a publish, as today: a candidate commit and its changed paths. It selects its checks as today
+  (`tree_selection`, `selected_pipeline`). The budget then decides which of the selected checks run now.
+- **The tip check** accepts origin/main. Its input is the range from the last-verified pointer to the newest tip.
+- **The nightly** accepts the tests that `nightly_scope.tests_for` names and every door check (`nightly_door_checks`), as
+  today. The budget then decides which run tonight.
+- **The record** accepts three logs: the door's timing record (`door_timing.log_path`), the tip check's record
+  (`<RM_ROOT>/tip-check/record.jsonl`) and the nightly's record (`<RM_ROOT>/test-budgets/nightly_record.jsonl`). A line
+  that cannot be parsed is skipped and counted. A missing log reads as no record, never as zero catches.
+
+## The record rule
+
+A check holds a place inside a budget by its record: real catches per second of cost.
+
+- **A catch** is a red that stopped or turned back work:
+  - at the door, a red check of a publish whose result is REFUSED. When a refused publish has several red checks, each
+    gets an equal share of one catch. A red in a publish that landed is noise (a standing or chance red), not a catch;
+  - at the tip check, a confirmed new red (red again alone, and not red on main before);
+  - at the nightly, a FAIL of a test that passed on the night before.
+- **The cost** of a check is its median seconds over its recorded runs.
+- **The score** is `(catches + 1) / (runs + 1) / median_seconds`. The `+ 1` gives a check with no record a trial place
+  near the top, so a new check is not starved. A check with many green runs sinks.
+- **The order**: a check whose own file the change edits goes first. Then the rest by score, highest first.
+- **The fit**: checks are taken in order while the estimated wall time still fits the budget. The estimate places each
+  check on the least-loaded of the six workers of the door's pool (`_run_tree_checks`), by its median seconds. A check
+  with no record uses the median of all recorded checks. A check that does not fit is left out, and the fit goes on to
+  smaller checks.
+
+## Promises
+
+- **door_fits_its_budget.** While the budget is on, the door runs only the selected checks that the fit keeps inside
+  `DOOR_BUDGET_S` of wall time. Every left-out check is printed and written to the door's timing record
+  (`deferred`). The tip check reads the same range after landing.
+- **door_skips_red_on_main.** While the budget is on, a check that is red on main (a refresh red, or a red that the tip
+  check recorded) does not run at the door. It runs on the tip check.
+- **door_never_waits_for_a_slot.** While the budget is on, a publish never takes the wide tree-check slot. A wait for an
+  independent tree or for a check slot that reaches the end of the budget ends: the checks that did not start are
+  deferred, and the publish lands.
+- **door_cuts_a_check_at_the_budget.** While the budget is on, a check still running at the end of the budget is ended. It
+  reads UNMEASURED, not refused (as an ended check reads today), and the tip check runs it.
+- **a_red_at_the_door_still_refuses.** A check that ran inside the budget and is red after the change still refuses the
+  publish, as today (the comparison on the base commit runs past the budget: a red is rare, 777 of 25,518 runs).
+- **budget_waits_for_the_pointer.** The budget is on only while the pointer guards: the tip check wrote a reading
+  within `POINTER_FRESH_S` and a marked runner clone synced to the pointer within `POINTER_FRESH_S`. Otherwise the door
+  runs today's full checks. So a dead tip check or a dead runner sync gives back today's door by itself.
+- **one_setting_restores_today.** `python3 src/RimMandrake/Utils/test_budget.py off` writes the one setting
+  (`<RM_ROOT>/test-budgets/setting.json`, `{"on": false}`). Then the door, the tip check's pointer guard and the nightly
+  behave as before this page. `on` and `show` do the rest. A setting that cannot be read reads as off.
+- **tip_check_moves_the_pointer_on_green.** The tip check selects, on the newest tip, the checks that the range
+  from the pointer to that tip touches (the door's own selection). It runs them in record order inside
+  `TIP_BUDGET_S`. When no check fits what is left of the budget, the first check runs alone past it, so a check
+  longer than the budget cannot hold the pass for good. When every selected check of the pass has run green, or red only where it was already red on main,
+  the pointer moves to that tip. A pass that the budget cuts goes on at the next run, on the same tip, while that tip is
+  on origin/main.
+- **tip_check_red_holds_the_pointer.** A check red on the tip, red again alone, and not red on main before, holds the
+  pointer where it is. The tip check then raises the alarm (`tip:red:<test>` through `incident.signal`), files or notes
+  the one fix ticket of that check (a fixed name per check, `RIMMANDRAKE_FIX_TIP_CHECK_RED_<hash>`), and offers the
+  revert: the commits of the range that touch the check or its inputs, as one `git revert --no-edit <sha>...` line in
+  the alarm, the ticket and the reading. The tip check never reverts by itself.
+- **tip_check_starts_the_pointer.** With no pointer yet, the first finished pass sets it to its tip, and every red of
+  that pass is recorded as red on main (no baseline exists to call it new).
+- **runner_clone_runs_verified_code.** A runner clone (one marked by `verified_pointer.py mark <clone>`, the clone that
+  the timers and the launchers run from) holds the newest data and the pointer's code. After each sync, every `.py` and
+  `.sh` path under `src/`, `.claude/` and `infrastructure/githooks/` that differs between the pointer and HEAD takes the
+  pointer's bytes in the working tree; a path that HEAD deleted and the pointer holds is written back. Before each
+  sync, each such path is given back to HEAD's bytes. A path whose bytes are neither the pointer's nor HEAD's was edited
+  by a hand: it is never overwritten, and the sync says so.
+- **runner_sync_is_one_command.** `verified_pointer.py sync <clone>` gives back the overlay, runs `seat_sync.py`, and lays
+  the overlay again. `seat_sync.py` does the same for a marked clone, so `land.sh` and the tick keep the overlay. The
+  units that pulled the runner clone with `git pull --ff-only` run this command instead.
+- **nightly_fits_one_hour.** While the one setting is on (the nightly does not wait for the pointer), the nightly runs the checks that the fit keeps inside
+  `NIGHTLY_BUDGET_S`, door checks and mod tests in one order. A test not started when the hour ends is left out. The
+  left-out list is written to `<RM_ROOT>/test-budgets/nightly_left_out.json`.
+- **left_out_goes_to_the_weekly_pass.** The weekly remainder pass (`run_selftests.py --nightly --remainder`, unit
+  `rm-selftests-weekly`, Sunday 05:00) runs only the latest left-out list. No check is retired by this page: a
+  retirement is a decision on one check, with its evidence.
+- **record_counts_catches_not_noise.** A red in a publish that landed adds a run and no catch. A red of a refused
+  publish adds a catch. A confirmed new red at the tip adds a catch. A nightly FAIL after a PASS adds a catch.
+
+## Limits
+
+- **DOOR_BUDGET_S = 120** (the owner's number, 2026-12-04). Danger: a publish that waits. Evidence: the wide publishes of
+  2026-12-04 took a median of 616 s and up to 2,008 s; the median slot wait was 94 s and the worst 1,683 s; 309 of 385
+  checks never went red in 17,534 runs and used 54 hours (analysis.md §2, §3).
+- **TIP_BUDGET_S = 600** (the Conductor's advice that the owner heard with the nightly ruling). Danger: a tip check that
+  runs for hours, so the pointer lags main for hours and the runner clone runs old code. Evidence: the refresh, the tip
+  verifier before this page, took 1,393.5 s for 72 tests (analysis_codex.md §1).
+- **NIGHTLY_BUDGET_S = 3600** (the owner's number). Danger: a nightly that never ends, and holds the machine into the
+  working day. Evidence: the mod sweep alone took 3,902.9 s on 2026-11-30; the whole nightly took about 48 minutes on
+  2026-12-04 (03:00 to 03:48 PST, `Transient/selftests_nightly.log` in the seat clone).
+- **POINTER_FRESH_S = 3600.** Danger: the tip check or the runner sync died, so landed work is never checked, or the
+  runners run code that no check passed for a long time; the door then gives back its full checks. Evidence: the tip
+  check runs at most 600 s and starts again 120 s after it ends, so an hour is at least four missed runs; the tick syncs
+  the runner clone at each applying tick (minutes).
+- **The tip check's tree is one more kept tree** (`rm-treecheck-tip`, about 5.4 GB on Archmagi, as the refresh's tree).
+  Danger: disk, under the disk floor (`slot_allocator.ops.disk_brake_free_gb`).
+- **The six workers of the fit** are the door's own pool (`_run_tree_checks`, `max_workers=6`). They are an estimate,
+  not a limit: the deadline is what ends work.
+
+## What this page does not survive
+
+- A check whose real seconds are far above its record overruns its place. The deadline ends it, and it reads
+  UNMEASURED; the tip check runs it.
+- A bad change sits on main until the tip check reads it (the card's cost). The runner clone keeps its code off it.
+- A helper's own clone starts from the newest main, not from the pointer: a run builds on main, and its landing replays
+  on the newest tip. The code that starts runs and counts spend is the runner clone's.
+- A hand edit in a runner clone of an overlaid path is not given back and not overlaid; the sync says so each time.
+- `ops_watch.rerun_at_main` reruns a red group in the runner clone only when its working tree is origin/main's code.
+  While an overlay is laid it reads unmeasured, and the group files as before.
+- A run of a fixture repo, or a door run inside a selftest (`RM_UNDER_SELFTEST`), never reads the machine's budget.
+- SteveDesktop keeps today's door until a tip check runs there and its runner clone is marked: the pointer is read on
+  the machine's own `RM_ROOT`.
+
+## Offline simulation: yes
+
+The fit, the record and the setting are pure functions of their logs, tested on fixture logs. The door budget is
+tested with the door's real code on local Git fixtures, with fake checks that sleep, and a deadline of a few seconds.
+The tip check and the runner overlay are tested on local Git fixtures with a fake origin, real `git`, and the real
+`seat_sync.py`. The nightly fit is tested on a fixture list with recorded seconds. What the simulation does not cover:
+the real seconds of real checks on a loaded machine, which only the door's timing record measures.

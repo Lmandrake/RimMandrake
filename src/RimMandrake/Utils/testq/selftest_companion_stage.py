@@ -636,7 +636,8 @@ def main():
     # the unit text lives in Utils/systemd/ since 76bd31f806 (testq.UNITS is gone), its clone path literal
     unit = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "systemd",
                              "testq-tick.service")).read()
-    pos = [unit.find(x) for x in ("pull -q", "companion_stage.py run", "testq.py tick", "testq.py fill")]
+    pull = "verified_pointer.py sync" if "verified_pointer.py sync" in unit else "pull -q"   # the runner clone's sync
+    pos = [unit.find(x) for x in (pull, "companion_stage.py run", "testq.py tick", "testq.py fill")]
     check(min(pos) >= 0 and pos == sorted(pos), "the tick unit stages after its pull, before admit and fill")
     check(re.search(r"ExecStart=-/usr/bin/python3 \S+/src/RimMandrake/Utils/testq/companion_stage\.py", unit),
           "a stager crash does not stop the tick")

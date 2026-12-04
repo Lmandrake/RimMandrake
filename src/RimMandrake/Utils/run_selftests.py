@@ -778,6 +778,9 @@ def _parser():
                          "(known_results.AUDIT_RATE) that runs for real; a PASS that comes back anything else is a "
                          "false hit: an alarm and a red run. Runs the full publish door on the clean main checkout, "
                          "then the tests of mods with a passed Design Version (nightly_scope.py).")
+    ap.add_argument("--remainder", action="store_true",
+                    help="with --nightly: the weekly remainder pass, only the checks the last nightly left out "
+                         "(test_budget.py; design/specs/2026-12-04-test-time-budgets/boundary.md)")
     ap.add_argument("--quick", action="store_true",
                     help="leave out slow tests (last run > $RM_SELFTEST_QUICK_S s, default 20) ONLY when their "
                          "last run PASSED and their source/dependency hash is unchanged since; each is printed "
@@ -1019,12 +1022,70 @@ class run_cache:
 _OUTER = [None]   # False inside a nested runner (or a fixture): it must not overwrite the outer run's records
 
 
+# nightly_fits_one_hour (design/specs/2026-12-04-test-time-budgets/boundary.md): the plan of this nightly, set by
+# nightly_plan(): None (no budget: today's nightly), or {"deadline", "door", "mods", "results"}.
+_NIGHTLY = [None]
+
+
+def nightly_plan(root, args):
+    """Fit the nightly's door checks and mod tests into its hour (test_budget.NIGHTLY_BUDGET_S), in record order, and
+    write the left-out list. --remainder runs only the last left-out list, with no budget. Off (the one setting):
+    None, today's nightly."""
+    import publish
+    import test_budget as TB
+    import nightly_scope
+    if getattr(args, "remainder", False):
+        doc, why = TB.read_left_out()
+        if not doc:
+            print("weekly remainder pass: no left-out list (%s): nothing to run" % why)
+            return {"deadline": None, "door": set(), "mods": set(), "results": {}}
+        print("weekly remainder pass: %d door check(s), %d mod test(s) the nightly left out at %s"
+              % (len(doc.get("door") or ()), len(doc.get("mods") or ()), doc.get("at")))
+        return {"deadline": None, "door": set(doc.get("door") or ()), "mods": set(doc.get("mods") or ()),
+                "results": {}}
+    on, why = TB.setting()
+    if not on:
+        print("nightly budget: off (%s): every check runs" % why)
+        return None
+    door = sorted({c["test"] for c in publish.nightly_door_list(str(root)).values()}) \
+        if (root / publish.TREE_CHECKS).is_file() else []
+    mods = list(nightly_scope.tests_for(str(root))["tests"])
+    rec = TB.record(str(root))
+    dk, mk, dl, ml = TB.nightly_plan(door, mods, rec)
+    TB.write_left_out(dl, ml, "did not fit the nightly's %d s by the record rule" % TB.NIGHTLY_BUDGET_S)
+    print("nightly budget: %d s; runs %d of %d door checks and %d of %d mod tests; left out for the weekly remainder "
+          "pass: %d door, %d mod" % (TB.NIGHTLY_BUDGET_S, len(dk), len(door), len(mk), len(mods), len(dl), len(ml)))
+    return {"deadline": time.monotonic() + TB.NIGHTLY_BUDGET_S, "door": set(dk), "mods": set(mk), "results": {}}
+
+
 def nightly_publish_door(root):
     """The nightly wrapper already refreshed this clone to main before invoking the runner."""
     import publish
     if not (root / publish.TREE_CHECKS).is_file():
         return 0, None
-    return publish.nightly_door_checks(str(root))
+    plan = _NIGHTLY[0]
+    if plan is None:
+        return publish.nightly_door_checks(str(root))
+    got = publish.nightly_door_checks(str(root), only=plan["door"], deadline=plan["deadline"],
+                                      results=plan["results"])
+    late = set(plan["door"]) - set(plan["results"])
+    if late and plan["deadline"] is not None:      # the hour ended before these started: the weekly pass takes them
+        import test_budget as TB
+        doc, _why = TB.read_left_out()
+        TB.write_left_out(set(doc.get("door") or ()) | late, doc.get("mods") or (),
+                          "did not fit the nightly's hour, or the hour ended first")
+        print("nightly budget: %d door check(s) not started in the hour go to the weekly remainder pass" % len(late))
+    return got
+
+
+def _nightly_left(queue):
+    """The tests the nightly's hour ended before: added to the left-out list for the weekly remainder pass."""
+    import test_budget as TB
+    doc, _why = TB.read_left_out()
+    mods = sorted(set(doc.get("mods") or ()) | {_rel(t) for t in queue})
+    TB.write_left_out(doc.get("door") or (), mods, "did not fit the nightly's hour, or the hour ended first")
+    print("nightly budget: the hour ended; %d test(s) not started go to the weekly remainder pass" % len(queue),
+          file=sys.stderr, flush=True)
 
 
 def nightly_publish_alarm(root, reading, env):
@@ -1049,6 +1110,7 @@ def main(argv=None) -> int:
     lock = contextlib.nullcontext() if (args.only or nested) else suite_lock()
     with lock:
         # Run the full door before the mod RESULT line that the catch-up treats as completion.
+        _NIGHTLY[0] = nightly_plan(REPO_ROOT, args) if args.nightly and not nested else None
         door_rc, door_alarm = nightly_publish_door(REPO_ROOT) if args.nightly and not nested else (0, None)
         nightly_env = dict(os.environ) if door_alarm is not None else None
         os.environ["RM_UNDER_SELFTEST"] = "1"      # rimflow/test_process.py: every mod test child is a test process
@@ -1252,6 +1314,9 @@ def _suite(args) -> int:
         if not want:
             print(nightly_scope.nothing_line())
             return 0
+        if _NIGHTLY[0] is not None:     # nightly_fits_one_hour: only the mod tests the hour keeps
+            keep = {(REPO_ROOT / t).resolve() for t in _NIGHTLY[0]["mods"]}
+            want = {w for w in want if w in keep}
         tests = [t for t in tests if t.resolve() in want]
         excluded = [(p, why) for p, why in excluded if p.resolve() in want]
     _evidence_start(tests)
@@ -1386,6 +1451,10 @@ def _suite(args) -> int:
         with ThreadPoolExecutor(max_workers=workers) as pool:
             inflight, lane = set(), {}
             while queue or inflight:
+                end = (_NIGHTLY[0] or {}).get("deadline")
+                if end is not None and queue and time.monotonic() >= end:     # the nightly's hour ended
+                    _nightly_left(queue)
+                    queue.clear()
                 while queue and len(inflight) < workers:
                     busy = {lane[f] for f in inflight}
                     pick = next((t for t in queue
@@ -1405,13 +1474,26 @@ def _suite(args) -> int:
                 for fut in done:
                     _progress(fut.result())
     else:
-        for t in pooled:
+        for i, t in enumerate(pooled):
+            end = (_NIGHTLY[0] or {}).get("deadline")
+            if end is not None and time.monotonic() >= end:     # the nightly's hour ended
+                _nightly_left(pooled[i:])
+                break
             _progress(run_one(t))
-    for t in isolated:
+    for i, t in enumerate(isolated):
+        end = (_NIGHTLY[0] or {}).get("deadline")
+        if end is not None and time.monotonic() >= end:         # the nightly's hour ended
+            _nightly_left(isolated[i:])
+            break
         _progress(run_one(t, cap_for(t, peaks, True) if _HARNESS else 0, estimate(t, peaks)))
     wall_elapsed = time.monotonic() - wall_start
 
     save_timings(results)
+    if _NIGHTLY[0] is not None:
+        import test_budget as TB
+        rows = dict(_NIGHTLY[0]["results"])
+        rows.update({_rel(r[0]): (r[1], r[2]) for r in results if r[1] in ("PASS", "FAIL")})
+        TB.write_nightly_record(rows)
     save_quick(results, run_hashes)
     if _PEAK_SEEN:
         try:
