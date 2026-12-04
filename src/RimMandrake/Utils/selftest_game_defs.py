@@ -256,16 +256,27 @@ def t_small_list_entry_points_refuse_missing_cherry():
 # ------------------------------------------------------------------ the callers
 def t_the_scene_library_asks_the_accessor():
     import scene_names as SN
+    from scene import Session
     from scene_core import Refused
     g = planted(ROWS, ["ThingDef/Hat"], ["core"])
     old = G._DEFAULT[:]
     G._DEFAULT[:] = [g]
     try:
-        try:
-            SN._refuse_cut("ThingDef", "Hat", "place")
-            check(False, "the-scene-library-asks-the-accessor: a CUT def was staged")
-        except Refused as e:
-            check(e.name == "CUT_DEF" and "Hat" in str(e), "the-scene-library-asks-the-accessor: staging a CUT def is CUT_DEF")
+        session = Session(None, "offline", None, None)
+        attempts = {
+            "s.stage": lambda: session.stage(things={"hat": {"thing": "Hat", "at": (1, 1)}}),
+            "s.act.place": lambda: session.act.place("Hat", (1, 1)),
+        }
+        reached_game = Refused("UNEXPECTED_GAME_CALL", "the cut def reached the game operation")
+        with patch.object(session, "_begin", side_effect=reached_game), patch.object(SN.Act, "_do", side_effect=reached_game):
+            for entry, attempt in attempts.items():
+                try:
+                    attempt()
+                except Refused as e:
+                    check(e.name == "CUT_DEF" and "Hat" in str(e),
+                          "the-scene-library-asks-the-accessor: %s refuses CUT_DEF (%s)" % (entry, e))
+                else:
+                    check(False, "the-scene-library-asks-the-accessor: %s accepted a cut Hat" % entry)
         SN._refuse_cut("ResearchProjectDef", "Hat", "place")
         SN._refuse_cut("ThingDef", "Nothing_Here", "place")
         check(True, "...a kept def, and a def it cannot place, are not refused at staging")

@@ -31,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCENES_DIR = os.path.join(HERE, "scenes")
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 SCENES_JSON = os.path.join(REPO, "design", "concepts", "Ignition", "scenes.json")
+TEST_TABLE = os.path.join(os.path.dirname(SCENES_JSON), "version", "test_table.json")
 PAGE = os.path.join(REPO, "design", "concepts", "Ignition", "version", "runtime_surface.md")
 # Every test tier loads Cherry Picker with the SHIP cut list (modset_builder.CHERRY). Cherry Picker 1.6 patches
 # Pawn_ApparelTracker.Wear (Patch_Wear) and skips the Wear of a cut apparel, with no log line: a scene that orders a cut
@@ -747,6 +748,11 @@ def main(argv=None):
     if a.only:
         want = [w for w in want if w in a.only.split(",")]
     problems, out = [], []
+    if not a.only:
+        with open(TEST_TABLE, encoding="utf-8") as f:
+            table = json.load(f)
+        live = {row["id"] for row in table["tests"].values() if row["kind"] == "live_minimal"}
+        problems.extend("%s: live test in test_table.json has no scenes.json entry" % sid for sid in sorted(live - set(want)))
     checks = unittest.TestSuite([unittest.defaultTestLoader.loadTestsFromTestCase(FixtureKindTests),
                                  unittest.defaultTestLoader.loadTestsFromTestCase(ReadingRegressions),
                                  unittest.defaultTestLoader.loadTestsFromTestCase(DenseTests),
