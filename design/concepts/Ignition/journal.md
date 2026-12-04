@@ -2,12 +2,12 @@
 
 ## The mod as it stands
 
-- **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-02 6:37 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 6, in-game acceptance, since 2026-12-03 6:01 PM PST (`version/stage_record.json`).
 - **Version:** 0.1.0, first version under Evidence-for-Ask.
 - **Bars:** See [the player sheet](sheet.md) and [the test table](version/test_table.md).
 - **Open questions for him:** None. The December scope is his ruling. The record names the delegated root,
   flagship, ash implementation, local fire weather and the black-ground retreat decision.
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-02 6:37 PM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-03 6:01 PM PST).
 
 ## History
 
@@ -80,3 +80,15 @@ gate signed the unchanged tree and sheet, and the launcher accepted Lock.
 - In-game: all 19 scenes UNRUN (`version/in_game/unrun.jsonl`). Steve1 and Steve2 were free, but no game can load Ignition:
   the mod has no game-side build yet (no DLL, none of the runtime surface), so `scene.open` would refuse MOD_NOT_LOADED. The
   runtime is item RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR; each scene runs, red first, once that build loads.
+
+### 2026-12-03 6:01 PM PST, stage change: Blind challenge, tests first (Stages 4 and 5) to In-game acceptance (Stage 6) (by RUNNER)
+
+- Why: Blind challenge complete: blind cycle 1: exit met (the block says exit_met true and every file check agrees (0 offline bars, 0 deciders rerun PASS); lane-1 not_kernel UNSETTLED row(s) deferred to Stage 6, owed there: cover)
+- Checks passed: order, by, version, hold, steward_confirms, exit_met, judge_certificate.
+- Steward confirms: the program's reading of the exit on ae5e668ed5b2: blind cycle 1: exit met (the block says exit_met true and every file check agrees (0 offline bars, 0 deciders rerun PASS); lane-1 not_kernel UNSETTLED row(s) deferred to Stage 6, owed there: cover)
+- Card: blind_challenge
+- Card by: program
+- Card commit: ae5e668ed5b2713d8d59f50c3b4e7eea5fdc9c23
+- Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-02 6:37 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-02 6:37 PM PST).
+- Record: `version/stage_record.json`.
