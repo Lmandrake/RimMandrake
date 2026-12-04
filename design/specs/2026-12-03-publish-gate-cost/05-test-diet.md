@@ -51,8 +51,11 @@ whole-tree checks took a median of 140 s, and the pipeline tests as they ran too
 
 ## What changed, by part
 
-Commits (each also says what ran): 5fb987c39b7, b6621981611, 742f5dd9c4d, 4dc24212795, 9c22584418e, 5db0f6dcacb (local
-shas before `./publish`; the published shas are in the item's close).
+Commits on main (each says what ran): `d161ba2d5d4` scope, `2b7a2a30452` hook and background rows, `c7204e0a362`
+settings test, `47890ef16d7` and `460cf330d91` speed, `9f11e3ba23d` moves, `9a531c558a7` this page. The fresh read of
+the landed code (sealed, 2026-12-04 1:00 AM PST) passed `selftest_maturation.py` and `selftest_settings_legacy_readers.py`
+and repaired two things in `061131db2cb`: the read hook now also counts a Python child that drops
+`RM_DOOR_READS_ROOT` as unhooked, and the settings test gained a timed-switch case in its snapshot test.
 
 ### Part 1, scope (no row changed; fresh records of 174 and then 29 tests whose records held these reads)
 
