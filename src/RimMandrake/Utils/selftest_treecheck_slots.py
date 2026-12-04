@@ -520,6 +520,28 @@ def t_a_text_publish_passes_held_slots(tmp):
         except subprocess.TimeoutExpired:
             p.kill()
             return p.communicate()[0] + "\n(STILL WAITING after %d s)" % wait_s, time.time() - t0
+    def queued(args, stays_s=3):
+        """A publish that must wait: read its output until it says it waits, then see it stay in the line. A slow start
+        is not a red (3 s to the line was too short in the niced verifier slice, 2026-12-04)."""
+        path = os.path.join(tmp, "queued.out")
+
+        def said():
+            with open(path) as f:
+                return f.read()
+        with open(path, "w") as f:
+            p = subprocess.Popen([sys.executable, os.path.join(HERE, "publish.py")] + args, cwd=work, env=env,
+                                 stdout=f, stderr=subprocess.STDOUT, text=True)
+        # budget: danger=a publish that never says it waits and never ends holds the test as long as the planted holders
+        # budget: hold (600 s); evidence=the code before this promise; longest=over 3s (the verifier slice, 2026-12-04), 40x
+        deadline = time.time() + 120
+        while p.poll() is None and "for a tree-check slot" not in said() and time.time() < deadline:
+            time.sleep(0.05)
+        try:
+            p.wait(timeout=stays_s)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            p.wait()
+        return said()
     rules, code = os.path.join(work, "design", "rules.md"), os.path.join(work, "src", "x.py")
     try:
         deadline = time.time() + 20
@@ -543,11 +565,11 @@ def t_a_text_publish_passes_held_slots(tmp):
               "tree (%r)" % out.strip()[-400:])
         g("checkout", "--", "design/rules.md", cwd=work)
         open(code, "a").write("y = 2\n")
-        out, s = pub(["-m", "code", code], 3)
+        out = queued(["-m", "code", code])
         check("waiting 0 s for a tree-check slot" in out and "PUBLISHED" not in out,
               "a-text-publish-passes-held-slots: a code publish still waits for a slot (%r)" % out.strip()[-300:])
         open(rules, "a").write("- Another rule.\n")
-        out, s = pub(["-m", "code and text", code, rules], 3)
+        out = queued(["-m", "code and text", code, rules])
         check("waiting 0 s for a tree-check slot" in out and "PUBLISHED" not in out,
               "a-text-publish-passes-held-slots: a publish of code and text together still waits for a slot (%r)"
               % out.strip()[-300:])
