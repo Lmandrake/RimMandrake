@@ -39,6 +39,7 @@ import os
 import re
 import subprocess
 import sys
+from bisect import bisect_right
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -301,6 +302,12 @@ def load_known(path=KNOWN):
         return json.load(fh)["budgets"]
 
 
+def take_known(values, value):
+    """Consume the largest remaining baseline value that the live budget meets."""
+    index = bisect_right(values, value)
+    return values.pop(index - 1) if index else None
+
+
 def judge(budgets, known):
     """-> red messages. A budget is matched to a known entry by its key; values are matched as a multiset."""
     reds = []
@@ -320,8 +327,7 @@ def judge(budgets, known):
                                                      time_budget.FACTOR * t["longest"]))
             continue
         e = known.get(b.key)
-        fit = [v for v in left.get(b.key, ()) if v <= b.value]
-        if not e or not fit:
+        if not e or take_known(left[b.key], b.value) is None:
             bad = re.search(r"\bclass=([a-z_]+)", b.tag or "")
             reds.append("%s is a %s and names no danger: %suse time_budget.CALL_S, or add `# budget: danger=...; "
                         "evidence=...; longest=<N>s (<record>, or one measured run)`%s"
@@ -330,7 +336,6 @@ def judge(budgets, known):
                                bad.group(1), ", ".join(sorted(time_budget.CLASSES))) if bad else "",
                            "; a number that the test feeds to the code under test: `# budget: fixture`" if is_test(b.rel) else ""))
             continue
-        left[b.key].remove(fit[-1])
         longest = e.get("longest_s")
         if not longest and not (e.get("in_test") and is_test(b.rel)):
             reds.append("%s has no class: its entry in time_budgets.json holds no longest_s. Name its danger in a `# budget:` "
@@ -344,16 +349,16 @@ def judge(budgets, known):
 
 
 def prune(budgets, known):
-    """-> the entries cut to the values that are still there and untagged."""
-    have = {}
-    for b in budgets:
-        if not parse_tag(b.tag) and not (is_test(b.rel) and FIXTURE.match(b.tag)):
-            have.setdefault(b.key, []).append(b.value)
-    out = {}
-    for k, e in known.items():
-        if k in have:
-            out[k] = dict(e, values=sorted(have[k]))
-    return out
+    """Keep the original baseline values matched by surviving untagged budgets."""
+    left = {k: sorted(e["values"]) for k, e in known.items()}
+    matched = {}
+    for b in sorted(budgets, key=lambda b: (b.key, b.value)):
+        if b.key not in left or parse_tag(b.tag) or (is_test(b.rel) and FIXTURE.match(b.tag)):
+            continue
+        value = take_known(left[b.key], b.value)
+        if value is not None:
+            matched.setdefault(b.key, []).append(value)
+    return {k: dict(known[k], values=sorted(values)) for k, values in matched.items()}
 
 
 def classes(budgets, known):

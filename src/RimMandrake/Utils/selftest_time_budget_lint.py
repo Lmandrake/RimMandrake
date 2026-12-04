@@ -3,8 +3,11 @@
 
 Page: design/specs/2026-11-24-time-budgets/boundary.md. exit 0 all pass, 1 a promise is broken.
 """
+import io
 import os
 import sys
+from contextlib import redirect_stdout
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import time_budget as T  # noqa: E402
@@ -88,16 +91,24 @@ def t_stays_green():
 def t_known_stands():
     check(py(CALL % ("30", ""), KNOWN) == [], "known-stands: at its value")
     check(py(CALL % ("60", ""), KNOWN) == [], "known-stands: raised")
+    budgets = L.budgets_in_py("src/x.py", CALL % ("60", ""))
+    check(L.prune(budgets, KNOWN) == KNOWN, "known-stands: pruning a raised budget preserves its baseline")
 
 
 def t_lowered_is_refused():
     r = py(CALL % ("20", ""), KNOWN)
     check(len(r) == 1 and "lowered" in r[0], "lowered-is-refused: 30 s to 20 s")
+    budgets = L.budgets_in_py("src/x.py", CALL % ("20", ""))
+    check(len(L.judge(budgets, L.prune(budgets, KNOWN))) == 1,
+          "lowered-is-refused: pruning cannot accept a lower value")
 
 
 def t_added_is_refused():
     two = CALL % ("30", "") + "    subprocess.run(['git', 'y'], timeout=30)\n"
     check(len(py(two, KNOWN)) == 1, "added-is-refused: a second call in the same function")
+    budgets = L.budgets_in_py("src/x.py", two)
+    check(len(L.judge(budgets, L.prune(budgets, KNOWN))) == 1,
+          "added-is-refused: pruning cannot accept another call")
 
 
 def t_known_is_held_to_the_factor():
@@ -147,7 +158,12 @@ def t_a_test_budget_is_read():
 
 
 def t_blind():
-    check(L.scan(files=["nothing.txt"])[0] == [], "blind: no file in scope finds nothing, which main() reads as UNMEASURED")
+    empty = L.scan(files=["nothing.txt"])
+    check(empty == ([], []), "blind: no file in scope finds nothing")
+    out = io.StringIO()
+    with patch.object(L, "scan", return_value=empty), redirect_stdout(out):
+        status = L.main([])
+    check(status == 2 and "UNMEASURED" in out.getvalue(), "blind: an empty scan reports UNMEASURED and exits 2")
 
 
 def t_the_tree():
