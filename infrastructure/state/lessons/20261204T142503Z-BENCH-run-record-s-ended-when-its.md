@@ -1,0 +1,3 @@
+A run record's 'ended' is when its finish ran, not when its process died: a run that a machine restart killed and that a reaper finished after the boot reads ended after the boot. To tell a restart kill, compare the record's launch time 'at' with the boot time (/proc/stat btime), and read a finish during the stop against the previous boot's last journal entry (journalctl --list-boots -o json). A check whose floor is a count over a strided sample of the tree (every 40th tracked file) moves with the tree: 56 kept in a seat clone, 46 in the publish checkout; set the floor far under the measured count.
+item: RIMMANDRAKE_CONTINUE_RUNS_KILLED_BY_MACHINE_RESTART_NOT_LEFT_DEAD
+home: skills/using-rimflow
