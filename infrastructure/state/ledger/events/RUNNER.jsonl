@@ -13386,3 +13386,4 @@
 {"seat":"RUNNER","event":"raise","id":"LIVE_RESTORE_RM_ARTPIPED","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-04T12:49:04Z","tsn":1796388544757300909}
 {"seat":"RUNNER","event":"live","id":"RIMMANDRAKE_SWEEP_DEAD_RUN_CLONES_FINISH_NEVER_RAN","result":"broken","detail":"rm-clone-return.timer has no last firing","ts":"2026-12-04T12:49:13Z","tsn":1796388553931111152}
 {"seat":"RUNNER","event":"raise","id":"RIMMANDRAKE_SWEEP_DEAD_RUN_CLONES_FINISH_NEVER_RAN","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-04T12:49:23Z","tsn":1796388563336580669}
+{"seat":"RUNNER","event":"live","id":"RIMMANDRAKE_SWEEP_DEAD_RUN_CLONES_FINISH_NEVER_RAN","result":"kept","detail":"sweep: running again","ts":"2026-12-04T13:03:21Z","tsn":1796389401460028114}
