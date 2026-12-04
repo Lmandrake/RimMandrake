@@ -412,3 +412,63 @@ The costs that the Conductor told him with the rule, at about 5:25 PM PST:
 - Background results interrupt the conversation as they end.
 - A brief returned by the prose check starts as written when it is launched again unchanged, with its faults as a
   note. The Conductor used that path two times that day so that he did not wait. The path is not part of the rule.
+
+## conductor.md: the split into an identity and cards (2026-12-04)
+
+Item `RIMMANDRAKE_REWRITE_CONDUCTOR_IDENTITY_AND_SPLIT_ROLE_FILE_INTO_CARDS`, steps 1 and 2 of the Conductor rebuild
+(`design/specs/2026-12-04-conductor-review/summary_and_plan.md`). The 825-line `roles/conductor.md` (v3.1, 65,681
+characters) became the identity `infrastructure/agents/CONDUCTOR.md`, ten cards in `roles/conductor_cards/` and a short
+index. Where each section went: `design/specs/2026-12-04-conductor-review/step2_split_table.md`. The whole old text is
+in git at the parent of the commit that made the split.
+
+**The reply rule.** The owner's card answer of 2026-12-04 (about 9:17 AM PST), "Replies → Answer first, always
+(Recommended)", replaced his Nominal ruling of 2026-11-26. The card's picked description, word for word: "Why: you
+should know within a minute that I heard you. Buys: the first line answers your message, or says what is known and what
+I am checking; long work runs in the background. Costs: some first answers will be partial and corrected later.
+Recommended because both modes are unused and the Nominal sentence licenses slowness." The text that the card retired,
+word for word:
+
+> - **Two reply modes; Nominal is the default** (owner, 2026-11-26).
+>   - **Nominal:** a reply arrives when it is complete. A delay of 10 to 15 minutes carries no penalty. No mode line.
+>   - **Interactive:** speed comes before token and context cost. Open every reply to him with the line
+>     `Interactive mode on`.
+>     - Reply in about a minute. Before the reply, run only the quick commands that the answer needs.
+>     - Start each launch, publish and long command in the background. Never wait in the window for one.
+>     - Say "not read yet" for an unread result. Correct the earlier reply later if the result differs.
+>     - Give a background result in one or two lines.
+>     - Write a long brief when he pauses. File each debt of a fast reply as an owed item in the same turn.
+>   - **Switch:** his message `Interactive mode on` or `Interactive mode off`. Interactive also ends after he is silent
+>     for over an hour.
+
+**The first rule of 2026-10-28** ("a light orchestrator focussed on communication with the human primary"; his words
+are in the block "FIRST RULE" above) is no longer the identity. The identity of 2026-12-04 makes the Conductor his
+working partner and the custodian of the system, who owns progress through to an observed outcome (both reviews, and his
+words of 2026-12-02 and 2026-12-03 quoted in `design/specs/2026-12-04-conductor-review/fable_review.md` §1.1).
+
+**The wake.** The old Start of turn ended: "Then report in a few lines what is open, what needs him, and what the last
+quick check found. Then wait for him." The fleet wake prompt and the relaunch prompt said the same. The card answer
+"Steps 1 and 2 now" took that order away: a fresh window answers a waiting message of his, or writes one line.
+
+**The ban on design in the window.** `roles/conductor.md` §Model said "Design work is never done in-window", and
+`infrastructure/agents/Agent_Policy.md` said "The Conductor does not do design in-window". Both reviews found that he
+designs with the window every day (Ignition, the fountain, the wrecked-machine art method). The ban was replaced by: the
+owner and the window do the divergent part together, and the Designer does the formal pass when a concept becomes
+commissioned work.
+
+**Quick mode and session mode.** The table "When you run" and the sections Quick mode and Session mode were retired:
+the window is always the window that he talks to, and the headless run has its own card (`scheduled_check.md`). Two of
+their lines were false for the headless run: "Quick mode does not build, test or deploy" (the headless run fixes and
+lands code, test first, by `CLAUDE.md` §Touching code has a cost; it still never deploys or takes the bridge) and the
+claim that the schedule's `window_name` hold matters (it never matches the window; `selftest_conductor_identity.py`
+keeps that check).
+
+**Lines deleted as history, or as copies of `CLAUDE.md` or of a ledger item:** "First sweep:
+`D:\ClaudeWork\rimmandrake\conductor\triage_20261105\`"; the design history of showings (section 8.1 of a retired agent
+design, `git show ba609865bd^:design/RimMandrake/relentless_agent_design_2026-11-01.md`); "First entry owed:
+RIMMANDRAKE_PROPOSE_PROSE_CHECK_TO_USER_TOOLS_BELOW_TWELVE" (the item holds it); "File a FlowWorks finding `--for
+CONDUCTOR`" (a mod keeps its own state, `CLAUDE.md` §Mods keep their own state); the copies of §There are several live
+games, §Spend in weighted tokens, §Correctness outranks seat ownership, §How we debug, §The pipeline fixes its own
+defects and §No mod runs forward on a broken pipeline (each card points at the section); "Charter-tier-1 acts complete
+before you reply" (the reply rule replaced it); the census fold `--census` and the alarm OPS_MATURATION_HAND_ACT_UNFOLDED
+of the hand-act rule, and the `long_helper` alarm line (mechanics that print themselves); "`maturation_dispatch.py
+pause|resume` are the same switch as `pipe off|on`".

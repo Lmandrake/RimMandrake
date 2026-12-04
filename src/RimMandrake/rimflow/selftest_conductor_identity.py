@@ -9,8 +9,10 @@ src/RimMandrake/rimflow/roles/conductor.md. Tonight's path (delegated, v3 build)
 (owner 2026-10-29: "So it's called bench again instead of conductor.") its session is launched and shown as CONDUCTOR,
 and every matcher also accepts the pre-rename "AGENT BENCH" (dispatcher_schedule seats.BENCH.session_aliases).
 Covered, all on files and in memory (nothing launched, nothing written):
-  identity    infrastructure/agents/CONDUCTOR.md exists and states the v3 role: absorbs Bench, quick vs session
-              mode, helpers in session only, the single voice to him, the goals file, numbers never from memory
+  identity    infrastructure/agents/CONDUCTOR.md exists and is the whole identity (item
+              RIMMANDRAKE_REWRITE_CONDUCTOR_IDENTITY_AND_SPLIT_ROLE_FILE_INTO_CARDS): the single voice to him, reply
+              first, progress to an observed outcome, design with him, his five acts and holds, the three kinds of
+              record, numbers never from memory, the cards; the goals file and the log live in their cards
   folded      the workshop identity file (agents/BENCH.md) is gone, folded into CONDUCTOR.md (SEAT_BENCH_RENAME_WORD_OUTLIVED_ITS_WORKSHOP)
   ready       `rimflow seat ready` as BENCH says "CONDUCTOR is ready [seat BENCH]", both write seat CONDUCTOR on disk (key BENCH),
               and handoff.py reads the seat KEY back out of either form (CONDUCTOR_NAME_RENAME_BENCH_STEPS_ASIDE)
@@ -19,8 +21,8 @@ Covered, all on files and in memory (nothing launched, nothing written):
               no doctrine delta at SessionStart, and its start does not advance the seat's whats_new marker; the
               Conductor window (no RM_ROLE_UNIT) still gets CONDUCTOR.md (RIMMANDRAKE_STRIP_CONDUCTOR_IDENTITY_HELPERS_TOLD_DELEGATE)
   tile        the WT tile is named CONDUCTOR (profile + tabTitle + launch_fleet.ps1), --name/--remote-control CONDUCTOR
-  wake        the BENCH tile's first prompt reads CONDUCTOR.md, still runs handoff --wake + seat ready, is shell-safe
-  report      a headless quick check has one place to report: conductor.md names the Conductor log
+  wake        the BENCH tile's first prompt runs seat_restart.py wake once, orders no status report, is shell-safe
+  report      a headless quick check has one place to report: the scheduled-check card names the Conductor log
   window      the Dispatcher's BENCH names are CONDUCTOR + alias AGENT BENCH; the role hold matches neither
 """
 import importlib.util
@@ -41,6 +43,7 @@ FAILS = []
 CONDUCTOR = os.path.join(ROOT, "infrastructure", "agents", "CONDUCTOR.md")
 BENCH = os.path.join(ROOT, "infrastructure", "agents", "BENCH.md")
 ROLE = os.path.join(ROOT, "src", "RimMandrake", "rimflow", "roles", "conductor.md")
+CARDS = os.path.join(ROOT, "src", "RimMandrake", "rimflow", "roles", "conductor_cards")
 SCHED = os.path.join(HERE, "fixtures/settings/rimflow/dispatcher_schedule.json")
 SAFE = re.compile(r"[A-Za-z0-9 .,:/_\-]+")
 LOG = r"D:\ClaudeWork\rimmandrake\conductor\log.md"
@@ -64,19 +67,24 @@ ROLE = os.path.join(ROOT, "src", "RimMandrake", "rimflow", "roles", "conductor.m
 
 
 def test_identity():
-    t = read(CONDUCTOR) + "\n" + read(ROLE)   # CONDUCTOR.md is a pointer; the role file is the one source (owner card 2026-11-07)
+    # CONDUCTOR.md is the whole identity; the role file is an index of the cards (owner's card 2026-12-04)
     check(bool(read(CONDUCTOR)), "CONDUCTOR.md exists")
-    low = " ".join(t.lower().split())             # prose wraps: match across line breaks
-    for needle, what in (("you absorb the old workshop seat", "absorbs the old workshop seat"),
-                         ("quick mode", "quick mode"),
-                         ("session mode", "session mode"),
-                         ("runs no helper", "helpers in session mode only"),
-                         ("the only voice to him", "the single voice to him"),
-                         ("infrastructure/state/conductor_goals.md", "the goals file"),
-                         ("never answer from memory", "numbers never from memory"),
-                         ("src/rimmandrake/rimflow/roles/conductor.md", "the role file"),
-                         (LOG.lower(), "the Conductor log")):
+    low = " ".join(read(CONDUCTOR).lower().split())   # prose wraps: match across line breaks
+    for needle, what in (("the only voice to him", "the single voice to him"),
+                         ("the first line of each reply answers his message", "the reply-first rule"),
+                         ("progress through to an observed outcome", "progress to an observed outcome"),
+                         ("the divergent part of design together", "design with him"),
+                         ("his five acts", "his five acts"),
+                         ("every hold and stop of his", "his holds and stops"),
+                         ("his current instruction, before any general authority", "his current instruction first"),
+                         ("with no `--per-ruling`", "a delegated call takes no ruling flag"),
+                         ("never a number from memory", "numbers never from memory"),
+                         ("src/rimmandrake/rimflow/roles/conductor_cards/", "the cards")):
         check(needle in low, "CONDUCTOR.md states %s" % what)
+    for bad in ("report and wait", "wait for him", "nominal", "interactive mode", "v3", "never done in-window"):
+        check(bad not in low, "CONDUCTOR.md no longer says %r" % bad)
+    goals = " ".join(read(os.path.join(CARDS, "pipeline.md")).lower().split())
+    check("infrastructure/state/conductor_goals.md" in goals, "the pipeline card names the goals file")
 
 
 def test_pointer():
@@ -86,14 +94,16 @@ def test_pointer():
 def test_wake():
     p = W.WAKE_PROMPT.get("BENCH", "")
     check(p.lower().startswith("wake"), "BENCH wake prompt opens with wake")
-    check("infrastructure/agents/CONDUCTOR.md" in p, "BENCH wake prompt reads CONDUCTOR.md")
-    check("handoff.py --wake" in p and "seat ready" in p, "BENCH wake prompt keeps handoff --wake + seat ready")
+    check("seat_restart.py wake --seat CONDUCTOR once" in p, "BENCH wake prompt runs the wake of seat_restart.py once")
+    check("Write no status report" in p and "report in a few lines" not in p and "v3" not in p,
+          "BENCH wake prompt orders no status report")
     check("next --seat" not in p, "BENCH wake prompt does not pull the queue")
     check(SAFE.fullmatch(p) is not None, "BENCH wake prompt is shell/JSON-safe")
 
 
 def test_report():
-    check(LOG in read(ROLE), "conductor.md names the Conductor log as the quick check's report")
+    check(LOG in read(os.path.join(CARDS, "scheduled_check.md")),
+          "the scheduled-check card names the Conductor log as the quick check's report")
 
 
 def test_window():
@@ -122,7 +132,8 @@ def test_window():
     # token_aware since the owner's 2026-10-31 ruling ("Conductor accesses everything"), so its launch reads a reading
     reading = {"runway": 3.0, "runway_m": "MEASURED", "week_left": 40.0, "week_left_m": "MEASURED", "at": "t"}
     m = RL.prompt(role, "quick", "20:00", reading, 0, 0, 0, "u")
-    check("then stop" in m and role["instructions"] in m, "a headless quick launch runs conductor.md and stops")
+    check("then stop" in m and role["instructions"] in m and role["instructions"].endswith("conductor_cards/scheduled_check.md"),
+          "a headless quick launch reads the scheduled-check card and stops")
 
 
 CLI = os.path.join(HERE, "cli.py")

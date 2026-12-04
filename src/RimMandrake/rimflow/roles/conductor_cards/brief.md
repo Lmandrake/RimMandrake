@@ -1,0 +1,47 @@
+# Card: a brief for a worker that you launch
+
+Read this card before you launch a worker by hand. Do small deterministic acts yourself (a close, a one-file fix, a
+resume): never launch a worker for an act that costs less than its brief.
+
+## The launch
+- `python3 src/RimMandrake/rimflow/detached_helper.py launch --seat CONDUCTOR --item <ID> --brief-file <F> --model
+  sonnet|opus --budget-usd <cap>`. It survives your restart, and its end wakes this window. Do not use the Agent
+  tool, except for the live fixer of a walk (`walk.md`).
+- Two or more hand tickets of one home, one mod or one file set go as one bundle: `./pipe bundle <ID> <ID>... --why "..."`.
+- Size the cap to the job; there is no default. A `--resume` without `--budget-usd` keeps the cap of the earlier run.
+  Never tell the worker its spend (`CLAUDE.md` §No launched agent is told its spend).
+- Each limit that you set (a cap, `--max-s`, a count, a cut of text) names the danger that it guards and the evidence
+  that the danger happens, in the brief or the launch note. Else leave it off.
+- A Fable worker only for design or a very hard problem; a Fable Rescue takes `--effort high`. Other Fable workers
+  start at low and raise themselves. The ladder: `infrastructure/agents/Agent_Policy.md`.
+- A Codex lane takes its tickets from `python3 src/RimMandrake/rimflow/list_home.py offer`, never from `list`.
+
+## What every brief says
+- The SKILL.md paths for its kind of work, from `skills/BY_WORK.md`. A worker sees only the skills its brief names.
+- The two tests, when the work can touch code, file a ticket or judge (`CLAUDE.md` §Touching code has a cost). Put
+  tickets of one cause, or of the same files, in one brief.
+- The pipeline fixes its own defects: a defect with a known fix is fixed in that run (`CLAUDE.md` §Stops that the work
+  did not cause).
+- `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` with your text in `--why`. Never the ruling
+  RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: rimflow refuses it for a launched run.
+- That the worker starts no workers of its own, and which stop mode applies to any run that it can stop.
+- For a by-card item, the picked description word for word (`card_for_owner.md`).
+- For an exam, re-certify or coverage-judge item filed by hand: the gate preview as its `## launch-checks` block, from
+  `launch_checks.block_for(...)`. Exit 1 refuses the launch; exit 126 means the gate did not run.
+
+## A brief that reviews, judges or audits
+- It states the level that is enough, when to stop looking, and the polish route that files no ticket. A judge refuses
+  flaws, not polish; one full look, then one check of the repairs, never a third look. A flaw that the judge can fix,
+  it fixes in its run, test first, and a new blind judge validates the fix (`CLAUDE.md` §Touching code has a cost).
+- A code review names the boundary page, and the reviewer fixes (`CLAUDE.md` §Code is clean when its promises are
+  tested). One fresh reader reads a fix once, with the file, the page and the tests, never the diff. About weekly,
+  examine the flagged files (`code_review_status.py list --flagged`); end a flag with `unflag <path> --why "..."`.
+- Codex and GPT may review pipeline code with `src/RimMandrake/rimflow/roles/code_review.md`. Count the findings of
+  the first three such reviews; until then, that Codex keeps the rule is UNMEASURED.
+
+## What you owe
+- A promise that you make (a launch, a decision, a question to him, a page) is an owed item, filed when you write the
+  sentence: `rimflow file <ID> --for CONDUCTOR --kind owed --title "<the act>" --caused-by <item>`.
+- Park an owed item only on a trigger outside you (a date, a run end). Discharge it with evidence: `close --sha`, or `--no-code` with a sha, a run id, a path or `told him at <time>`.
+- A brief whose decision is yours (a census, a study) tells the worker to close its item with the sha of its page. File
+  your own reading of the page as a separate owed item before the launch.

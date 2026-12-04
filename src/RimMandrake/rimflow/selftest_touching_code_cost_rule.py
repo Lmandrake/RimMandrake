@@ -41,8 +41,9 @@ PRESENT = {
                                    "a new judge that did not make the fix validates it"],
     "src/RimMandrake/rimflow/roles/operations.md": ["**When an alarm run is enough:**", "`not worth the touch: <why>`",
                                                     "Test 2: if yes, you make the fix in this run, test first."],
-    "src/RimMandrake/rimflow/roles/conductor.md": ["carries the two tests", "NOT WORTH THE TOUCH",
-                                                   "**Every judging brief that you write states its stopping level**"],
+    "src/RimMandrake/rimflow/roles/conductor_cards/brief.md": ["- The two tests, when the work can touch code",
+                                                               "It states the level that is enough, when to stop looking"],
+    "src/RimMandrake/rimflow/roles/conductor_cards/pipeline.md": ["NOT WORTH THE TOUCH"],
     "src/RimMandrake/rimflow/roles/designer.md": ["§Touching code has a cost; if you see it, do it. File a repair ticket only"
                                                   " when it passes test 1",
                                                   "Only `his_words` is his alone"],

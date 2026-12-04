@@ -7,7 +7,8 @@ boot via the fleet shortcut, `claude-account use` relaunch, seat_loop.sh's first
 the seat begins work without anyone typing. Covered, on build() only (nothing is read or written outside memory):
   plain path     seat_restart off: the commandline is LAUNCH + one single-quoted first prompt, then `exec $SHELL -l`
   wrapped path   seat_restart on: seat_loop.sh's FIRST launch carries a first prompt that runs `seat_restart.py wake`
-  wording        BENCH's prompt runs handoff.py --wake + seat ready and reports
+  wording        BENCH's prompt runs seat_restart.py wake --seat CONDUCTOR once, answers first and orders no status
+                 report (the owner's card of 2026-12-04)
   quoting        the prompt sits inside `bash -lc "..."` in a JSON string: no quote, $, backtick, backslash or !
   untouched      HESTIA, EMERGENCY, SERVER and ARTIST get no first prompt; LAUNCH itself is unchanged (seat_restart
                  and the dispatcher's recover argv compare against it)
@@ -73,17 +74,18 @@ def test_plain_path_has_first_prompt():
         check(len(argv) == rc + 3, f"{seat} plain: exactly one positional first prompt after the label ({argv[rc:]})")
         prompt = argv[-1]
         check(prompt.lower().startswith("wake"), f"{seat} plain: the prompt opens with the word wake ({prompt[:40]})")
-        check("handoff.py --wake" in prompt and "seat ready" in prompt,
-              f"{seat} plain: the prompt runs handoff.py --wake and rimflow seat ready")
-        ident = "CONDUCTOR" if seat == "BENCH" else seat      # v3: the BENCH tile wakes as the Conductor
-        check(f"infrastructure/agents/{ident}.md" in prompt, f"{seat} plain: the prompt points at its Start of turn")
+        check("seat_restart.py wake --seat CONDUCTOR once" in prompt,
+              f"{seat} plain: the prompt runs the wake of seat_restart.py once")
+        check("answer that message first" in prompt and "end the turn" in prompt,
+              f"{seat} plain: the prompt answers a waiting message first, else ends the turn")
         check(SAFE.fullmatch(prompt) is not None, f"{seat} plain: the prompt is shell/JSON-safe ({prompt!r})")
         check(argv[:-1] == shlex.split(W.LAUNCH.format(script=W.BOUNDED.format(home=W.SEAT_CLONES[seat][0]),
                                                         label=want, model=W.seat_model(seat),
                                                         effort=W.seat_effort(seat))),
               f"{seat} plain: the argv is LAUNCH unchanged + the prompt")
     b = launch_argv(inner_of(build_with((), "BENCH")), False)[-1]
-    check("next --seat" not in b and "report" in b.lower(), "BENCH plain: wakes and reports, does not pull the queue")
+    check("next --seat" not in b and "Write no status report" in b and "v3" not in b,
+          "BENCH plain: wakes and orders no status report, does not pull the queue")
 
 
 def test_wrapped_path_has_first_prompt():

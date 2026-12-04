@@ -124,20 +124,26 @@ PROMPT = ("[RimFlow seat restart] You are a FRESH {seat} window: the last one wa
           "({why}). Run `python3 src/RimMandrake/rimflow/seat_restart.py wake --seat {seat}{gen}`, read what it prints, "
           "then end your turn: the Dispatcher hands you your next ticket through the doorbell.")
 # kind "conductor" (CONDUCTOR_GOODBYE_DESIGN_FRESH_EACH_TIME): the BENCH window is the owner's Conductor. It has no
-# doorbell (doorbell.py is FOUNDRY's Stop hook only) and no ticket to wait for: it wakes as the Conductor, answers any
-# message he sent the old window after its close-out, and waits for him.
-CONDUCTOR_PROMPT = ("[RimFlow seat restart] You are a FRESH Conductor window (session CONDUCTOR, seat key {seat}): the "
-                    "last one closed out ({why}) and the Dispatcher restarted it; nobody typed this. Do the Start of "
-                    "turn in infrastructure/agents/CONDUCTOR.md, and run `python3 src/RimMandrake/rimflow/seat_restart.py "
-                    "wake --seat {seat}{gen}`: answer FIRST any owner message it lists as sent to the old window after the "
-                    "close-out. Then report in a few lines what is open and what needs him, and wait for him.")
+# doorbell (doorbell.py is FOUNDRY's Stop hook only) and no ticket to wait for. The fresh window reads the wake once,
+# answers a message of his that has no answer, else writes one line and ends the turn: it writes no status report
+# (the owner's card of 2026-12-04, item RIMMANDRAKE_REWRITE_CONDUCTOR_IDENTITY_AND_SPLIT_ROLE_FILE_INTO_CARDS). {seat}
+# stays a field of the template (relaunch_argv fills it) though the text names the window CONDUCTOR.
+CONDUCTOR_PROMPT = ("[RimFlow seat restart] You are a FRESH Conductor window, seat {seat}: the last one closed out "
+                    "({why}) and the Dispatcher restarted it; nobody typed this. Run `python3 "
+                    "src/RimMandrake/rimflow/seat_restart.py wake --seat CONDUCTOR{gen}` once and read what it prints. "
+                    "If it shows a message of the owner with no answer, answer that message first. If it shows none, "
+                    "write one line and end the turn. Write no status report.")
 CONDUCTOR_STOP_PROMPT = CONDUCTOR_PROMPT.replace(
-    "last one closed out ({why}) and the Dispatcher restarted it", "prior window was stopped ({why})")
+    "the last one closed out ({why}) and the Dispatcher restarted it", "the prior window was stopped ({why})")
 PROMPTS = {"doorbell": PROMPT, "conductor": CONDUCTOR_PROMPT, "conductor_stop": CONDUCTOR_STOP_PROMPT}
+# The first prompt of a fleet launch (install_wt_seat_profiles) lands as typed too, and nobody typed it either (8 such
+# records were read as his in 64 windows, review of 2026-12-04 Part E). The installer holds those texts.
+import install_wt_seat_profiles as _W  # noqa: E402
+FIRST_PROMPTS = list(PROMPTS.values()) + list(_W.WAKE_PROMPT.values()) + [_W.RESTART_WAKE_PROMPT]
 # The whole text of a first prompt, built from the templates so it cannot drift; a person quoting one among his own words
 # does not match. Claude Code stamps an argv prompt exactly as it stamps typing, so structure cannot tell them apart.
 RESTART_PROMPT_RE = re.compile("|".join(
-    ".*?".join(re.escape(x) for x in re.split(r"\{(?:seat|why|gen)\}", t)) for t in PROMPTS.values()), re.S)
+    ".*?".join(re.escape(x) for x in re.split(r"\{(?:seat|why|gen)\}", t)) for t in FIRST_PROMPTS), re.S)
 TELL = ("[RimFlow context] This window is at {ctx} tokens, over the {soft} line (backstop_ctx_tokens). Reach a stopping "
         "point, write your handoff, commit by explicit path, then run `python3 src/RimMandrake/rimflow/seat_restart.py "
         "request --seat {seat} --ticket <ticket> --fresh --note \"<3-5 lines: what is done, what is open>\"` and end your "

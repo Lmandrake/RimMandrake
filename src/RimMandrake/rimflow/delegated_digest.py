@@ -5,7 +5,7 @@ No AI. Once a day, as the Conductor's pre-step (dispatcher_schedule.json `pre_la
 `Transient/delegated_digest_<YYYY-MM-DD>.md`: every delegated call not yet in a digest, grouped by class, newest
 first, with counts MEASURED from the records; and every open OWNER-seat item at the cut, oldest first, with its age and
 how many open items wait on it, directly and through a chain of blocks (OWNER_ASKS_MEASURE_AGE_IN_DIGEST, D4(a):
-visibility only, no default is applied or recommended). The Conductor delivers it (conductor.md, scheduled check (d)); it never
+visibility only, no default is applied or recommended). The Conductor delivers it (roles/conductor_cards/card_for_owner.md); it never
 assembles one by hand. Items DELEGATED_DIGEST_FIX_NEVER_WRITTEN, DIGEST_BLIND_HARDEN_REASONS_SLIP_THROUGH.
 
 🔴 TOKEN-BLIND BY CONSTRUCTION (the page goes to the owner; the Conductor is not limited to it, owner 2026-10-31).

@@ -20,7 +20,7 @@ THE CONTRACT
   commit sha (7+ hex), a run id (`rm-detached-…`), a path (contains / or \\) or `told him at <time>`; a bare
   `--no-code "done"` is refused, naming the four shapes.
   Wakes print the view: src/RimMandrake/rimflow/seat_restart.py and src/RimMandrake/Utils/handoff.py both call it, and
-  the role file's Start of turn reads `queue CONDUCTOR --owed` before anything else from the queue.
+  the restart card's wake section (roles/conductor_cards/restart.md) reads `queue CONDUCTOR --owed`.
   Seeds: the real ledger holds a `kind: owed` item (open or closed) caused by each of the two debts measured open at
   filing: RIMMANDRAKE_REALIGN_FLOWWORKS_PROOFS_AFTER_UNDER_LIQUID_LAW and RIMMANDRAKE_HARDEN_PIPELINE_WHERE_HANDS_CLEANED_UP.
 """
@@ -113,15 +113,16 @@ def main():
     # call sites and role file
     src = {p: open(os.path.join(REPO, p), encoding="utf-8").read() for p in (
         "src/RimMandrake/rimflow/seat_restart.py", "src/RimMandrake/Utils/handoff.py",
-        "src/RimMandrake/rimflow/roles/conductor.md")}
+        "src/RimMandrake/rimflow/roles/conductor_cards/restart.md")}
     check("--owed" in src["src/RimMandrake/rimflow/seat_restart.py"]
           or re.search(r"owed\.(view|banner)", src["src/RimMandrake/rimflow/seat_restart.py"]),
           "seat_restart.py's wake prints the owed view")
     check("--owed" in src["src/RimMandrake/Utils/handoff.py"]
           or re.search(r"owed\.(view|banner)", src["src/RimMandrake/Utils/handoff.py"]),
           "handoff.py --wake prints the owed view")
-    sot = src["src/RimMandrake/rimflow/roles/conductor.md"].split("## Start of turn", 1)[-1][:1500]
-    check("queue CONDUCTOR --owed" in sot, "the role file's Start of turn reads queue CONDUCTOR --owed")
+    sot = src["src/RimMandrake/rimflow/roles/conductor_cards/restart.md"].split("## The wake of a fresh window", 1)
+    check(len(sot) == 2 and "queue CONDUCTOR --owed" in sot[1][:1500],
+          "the restart card's wake section reads queue CONDUCTOR --owed")
     # seeds, on the real ledger
     env_real = {k: v for k, v in os.environ.items() if not k.startswith("RIMFLOW_")}
     probe = ("import sys; sys.path.insert(0, %r); import model\n"

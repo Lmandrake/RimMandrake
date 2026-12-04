@@ -62,7 +62,8 @@ def bad_lines(text):
 
 def prose_files():
     out = [os.path.join(ROOT, "CLAUDE.md")]
-    for d in (("infrastructure", "agents"), ("src", "RimMandrake", "rimflow", "roles")):
+    for d in (("infrastructure", "agents"), ("src", "RimMandrake", "rimflow", "roles"),
+              ("src", "RimMandrake", "rimflow", "roles", "conductor_cards")):
         p = os.path.join(ROOT, *d)
         out += sorted(os.path.join(p, f) for f in os.listdir(p) if f.endswith(".md") and f not in LOGS)
     return out
@@ -110,8 +111,9 @@ def test_prose():
         else:
             check(not bad, "%s: BENCH only where allowed%s" % (rel, (" — " + bad[0][:120]) if bad else ""))
     names = {os.path.basename(f) for f in files}
-    check(not names & set(LOGS) and "CONDUCTOR.md" in names and "outside_reviewer.md" in names,
-          "an agent's log is not read as prose; the identity file and the role page still are")
+    check(not names & set(LOGS) and "CONDUCTOR.md" in names and "outside_reviewer.md" in names
+          and "scheduled_check.md" in names,
+          "an agent's log is not read as prose; the identity file, the role pages and the Conductor's cards still are")
     # sanity probes: the matcher catches a bad line and passes the allowed kinds
     check(bad_lines("Today's BENCH: design work.") == ["Today's BENCH: design work."], "probe: a bare BENCH line is caught")
     check(bad_lines("the Bench lane") != [], "probe: a capitalised Bench is caught")

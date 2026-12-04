@@ -408,7 +408,10 @@ def test_window_that_died_without_a_record():
     """The full wake after a boot, crash or account switch reads real files in a fake Claude home."""
     import install_wt_seat_profiles as W
     prompt = W.WAKE_PROMPT["BENCH"]
-    check("src/RimMandrake/Utils/handoff.py --wake" in prompt, "the first-launch wake prompt runs handoff.py --wake")
+    # handoff.py --wake on seat BENCH ran this same compact wake (handoff.wake -> seat_restart.cmd_wake); since the card
+    # answer of 2026-12-04 the prompt runs it directly, once
+    check("src/RimMandrake/rimflow/seat_restart.py wake --seat CONDUCTOR" in prompt,
+          "the first-launch wake prompt runs the wake of seat_restart.py")
     check("BENCH" in W.OWN_WAKE, "and that is the Conductor tile's first launch")
     clone, home, state, env = wake_world()
     sid = "cccccccc-dead"

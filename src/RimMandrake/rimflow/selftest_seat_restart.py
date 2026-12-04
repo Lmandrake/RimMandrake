@@ -1489,6 +1489,20 @@ def test_w2_human_origin_beats_text_markers():
               "W2 no structural origin -> text markers decide; a machine field anywhere wins (%d)" % i)
 
 
+def test_w3_fleet_wake_prompt_is_not_human():
+    """The first prompt of a fleet launch (install_wt_seat_profiles.WAKE_PROMPT, RESTART_WAKE_PROMPT) lands as a typed
+    prompt, as a relaunch prompt does; nobody typed it. MEASURED in the review of 2026-12-04 (Part E): 8 such records in
+    64 Conductor windows were read as his messages. A person who quotes the prompt among his own words stays human."""
+    import install_wt_seat_profiles as W
+    names = ["CONDUCTOR", "AGENT BENCH", "AGENT FOUNDRY"]
+    for i, text in enumerate([W.WAKE_PROMPT["BENCH"], W.RESTART_WAKE_PROMPT.format(seat="FOUNDRY")]):
+        r = _u("2026-12-04T10:00:00Z", text, origin={"kind": "human"}, promptSource="typed", turnOrigin="human")
+        check(not SR._is_human_input(r, names), "W3 a fleet wake prompt is not his input (%d)" % i)
+    r = _u("2026-12-04T10:00:00Z", "why did you say: " + W.WAKE_PROMPT["BENCH"], origin={"kind": "human"},
+           promptSource="typed", turnOrigin="human")
+    check(SR._is_human_input(r, names), "W3 control: his message that quotes the wake prompt is human")
+
+
 # ---- CONDUCTOR_GOODBYE_DESIGN_FRESH_EACH_TIME: the Conductor (seat BENCH) restarts after his goodbye. BENCH has no
 # doorbell (its Stop hook is FOUNDRY-only), so it verifies by the new window ending its first turn, and its relaunch
 # prompt is the Conductor's wake, not the doorbell ritual.
@@ -1535,8 +1549,9 @@ def test_g1_bench_relaunch_argv_is_the_conductor_wake():
     launch = [x.strip("'") for x in launch.split()]
     check(argv[:-1] == launch, "G1 BENCH relaunch argv is the WT profile's own LAUNCH line (%s vs %s)" % (argv[:-1], launch))
     p = argv[-1]
-    check("Conductor" in p and "wake --seat BENCH" in p and "CONDUCTOR.md" in p and "doorbell" not in p,
-          "G1 the BENCH first prompt is the Conductor wake, not the doorbell ritual (%r)" % p)
+    check("Conductor" in p and "seat_restart.py wake --seat CONDUCTOR" in p and "doorbell" not in p
+          and "status report" in p and "v3" not in p,
+          "G1 the BENCH first prompt is the Conductor wake, not the doorbell ritual, and orders no status report (%r)" % p)
     f = SR.relaunch_argv("FOUNDRY", SR.config(sched())["FOUNDRY"])[-1]
     check("doorbell" in f and "Conductor" not in f, "G1 control: FOUNDRY keeps its doorbell prompt (%r)" % f[:80])
 
@@ -2308,7 +2323,7 @@ def test_j6_wake_is_bound_to_one_restart():
     check("UNMEASURED" in o and not after.get("woken_at"), "J6 an UNMEASURED read is not marked woken")
     cfg = SR.config(bsched())["BENCH"]
     argv = SR.relaunch_argv("BENCH", cfg, "goodbye", gen="abc123")
-    check("wake --seat BENCH --gen abc123" in argv[-1], "J6 the relaunch prompt carries the generation (%r)" % argv[-1])
+    check("wake --seat CONDUCTOR --gen abc123" in argv[-1], "J6 the relaunch prompt carries the generation (%r)" % argv[-1])
 
 
 def test_j7_fence_scans_then_status_last():

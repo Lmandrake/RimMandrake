@@ -160,18 +160,18 @@ LAUNCH = ("{script} "
 # as the first turn; /mnt/d/ClaudeWork/rimmandrake/wake_fix/probe_pty.txt). LAUNCH itself stays prompt-less:
 # seat_restart.relaunch_argv and the dispatcher's recover argv are compared against it by their selftests.
 # The text sits single-quoted inside `bash -lc "…"` inside a JSON string, so it may use only [A-Za-z0-9 .,:/_-]
-# (selftest_install_wt_seat_profiles.py enforces it). It opens with the word "wake", which fires the handoff skill.
+# (selftest_install_wt_seat_profiles.py enforces it). It opens with the word "wake".
 # HESTIA, EMERGENCY, SERVER and ARTIST get none: they are not seats of this project's queue.
 WAKE_PROMPT = {
-    # v3 (V3_ROLES_BUILD_EIGHT_CHAIRS_ONE_TABLE, 2026-10-28): the BENCH tile wakes as the Conductor. Still seat KEY
-    # BENCH; since CONDUCTOR_NAME_RENAME_BENCH_STEPS_ASIDE the tile, the prompt and the identity SAY Conductor, and
-    # since CONDUCTOR_RCNAME_RENAME_DISPATCHER_ALIAS the session --name and --remote-control name are CONDUCTOR too.
-    "BENCH": ("wake. Fresh CONDUCTOR window, session name CONDUCTOR, seat key BENCH, from a fleet launch, boot or "
-              "account switch: nobody "
-              "typed this. You are the v3 Conductor. Do the Start of turn in infrastructure/agents/CONDUCTOR.md: python3 "
-              "src/RimMandrake/Utils/handoff.py --wake, which prints the owed list and the Conductor log tail: read them "
-              "there, once. Then python3 src/RimMandrake/rimflow/cli.py seat ready. Then report in a few lines what is open, what needs "
-              "the owner and what the last quick check found, and wait for the owner."),
+    # The BENCH tile wakes as the Conductor (seat KEY BENCH; the tile, the session name and the prompt say CONDUCTOR).
+    # The fresh window reads the wake once, answers a message of his that has no answer, else writes one line and ends
+    # the turn. It orders no status report (the owner's card of 2026-12-04, item
+    # RIMMANDRAKE_REWRITE_CONDUCTOR_IDENTITY_AND_SPLIT_ROLE_FILE_INTO_CARDS). seat_restart.RESTART_PROMPT_RE reads this
+    # text as a machine prompt, never as his words.
+    "BENCH": ("wake. Fresh CONDUCTOR window from a fleet launch, boot or account switch: nobody typed this. Run python3 "
+              "src/RimMandrake/rimflow/seat_restart.py wake --seat CONDUCTOR once and read what it prints. If it shows "
+              "a message of the owner with no answer, answer that message first. If it shows none, write one line and "
+              "end the turn. Write no status report."),
 }
 # With seat_restart on, seat_loop.sh's FIRST launch follows the fresh-window ritual (FOUNDRY.md, "A fresh window per
 # ticket"): the wake read, then end the turn so the Stop hook arms the doorbell and the Dispatcher hands the ticket.

@@ -13,5 +13,5 @@ Your effort is high from now to the end of this turn. Do the hard part now.
 - A hard problem: a fault whose cause you do not know after a first look; a design choice with real cost either way;
   a fix to a check or a gate that many runs read; a report whose figures you must reconcile across sources.
 - Routine work: a status reading, a launch from a written brief, a ledger note, a file move, a known one-line fix.
-- The rules: `src/RimMandrake/rimflow/roles/conductor.md` §Effort; the page
+- The rules: `infrastructure/agents/CONDUCTOR.md` §Effort; the page
   `design/specs/2026-11-25-effort-ladder/boundary.md`.

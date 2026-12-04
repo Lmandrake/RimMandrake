@@ -11,4 +11,4 @@ Your effort is medium from now to the end of this turn.
 - When that part is done and you go on with routine work in this same turn, invoke `effort-low`.
 - For a hard problem, invoke `effort-high` instead.
 - The next turn starts at your session's own level again (low for Fable 5.2).
-- The rules: `src/RimMandrake/rimflow/roles/conductor.md` §Effort.
+- The rules: `infrastructure/agents/CONDUCTOR.md` §Effort.

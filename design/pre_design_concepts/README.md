@@ -26,8 +26,7 @@ About once a week, the line `PRE-DESIGN CONCEPTS: card due` goes to the Conducto
 `rm-crystallize.timer` writes it once per ISO week (`pre_design_concepts.py sweep --apply`). The Conductor reads each
 due concept and offers the owner one question card: each option is one concept to flesh out with the Conductor, and one
 option lets all of them sleep. After his answer, the Conductor runs `pre_design_concepts.py offered <name> --answer
-"<his answer>"` for each concept on the card (`D:\Luke\dev\RimMandrake\src\RimMandrake\rimflow\roles\conductor.md`,
-Quick mode step 3).
+"<his answer>"` for each concept on the card (`D:\Luke\dev\RimMandrake\src\RimMandrake\rimflow\roles\conductor_cards\design_talk.md`).
 
 ## The form of one concept file
 

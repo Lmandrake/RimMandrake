@@ -6,7 +6,7 @@ to pass relevant debug skills to the subagents we assign to do related work, yes
 - Most project skills are no longer registered (`skills/README.md`, table "Not registered (read by path)"). So a helper
   never sees their descriptions. A helper reads such a skill only when its brief names the skill's path.
 - **Every brief names the SKILL.md paths for its kind of work, taken from this page**
-  (`src/RimMandrake/rimflow/roles/conductor.md`).
+  (`src/RimMandrake/rimflow/roles/conductor_cards/brief.md`).
 - `detached_helper.py launch` prints a WARNING for a brief that names none.
 - Read a skill when you are about to do the work, not before.
 - Paths in this repo are relative to the clone root (on the mirror: `D:\Luke\dev\RimMandrake\skills\...`).
@@ -94,7 +94,8 @@ to pass relevant debug skills to the subagents we assign to do related work, yes
 ## Thinking effort (Fable 5.2 runs only)
 - `skills/effort-high/SKILL.md`, `skills/effort-medium/SKILL.md`, `skills/effort-low/SKILL.md`: a Fable 5.2 run starts at
   low effort. The Fable 5.2 run raises its own effort for a hard problem with `effort-high` (or `effort-medium`) and goes
-  back with `effort-low`. Rules: `src/RimMandrake/rimflow/roles/conductor.md` §Effort.
+  back with `effort-low`. Rules: `infrastructure/agents/CONDUCTOR.md` §Effort, and
+  `src/RimMandrake/rimflow/roles/conductor_cards/brief.md` for the effort of a worker.
 
 ## Landing commits
 - `skills/clone-landing-commits/SKILL.md`: `./publish`, `./sync`, and a clone that reads both ahead and behind.

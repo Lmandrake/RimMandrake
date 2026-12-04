@@ -183,7 +183,7 @@ def t_the_quick_run_carries_them():
     st = fresh_state()
     a = OD.say(WORDS, date=fake_date, spawn=False)
     import role_launch as RL
-    role = {"name": "Conductor", "instructions": "src/RimMandrake/rimflow/roles/conductor.md", "seat": "BENCH",
+    role = {"name": "Conductor", "instructions": "src/RimMandrake/rimflow/roles/conductor_cards/scheduled_check.md", "seat": "BENCH",
             "clone": st}
     msg = RL.prompt(role, "quick", "08:00 quick check", {}, None, None, None, "rm-role-conductor-1")
     check(WORDS in msg and ("owner_door.py ack --ids %s --by rm-role-conductor-1 --log" % a["id"]) in msg,

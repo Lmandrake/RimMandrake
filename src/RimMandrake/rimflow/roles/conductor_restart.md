@@ -1,6 +1,6 @@
 # Conductor window restarts: goodbye, reset switch, context backstop, handoff, checkpoint
 
-This file holds the mechanics behind `conductor.md` "When you run". This file says how the code carries out each rule, the settings that it reads, and the rulings behind it.
+This file holds the mechanics behind the restart card, `src/RimMandrake/rimflow/roles/conductor_cards/restart.md`. The card says what the window does. This file says how the code carries out each rule, the settings that it reads, and the rulings behind it.
 
 One goodbye ruling replaced another. He first asked for a 30-second countdown (2026-11-01). The countdown is now
 `goodbye_quiet_s` 0, instant (owner 2026-11-01).
@@ -63,7 +63,7 @@ window (owner 2026-10-27/28: *"Goodbye should be the trigger."*, *"Yes I like yo
 The restart is the shared one in `src/RimMandrake/rimflow/seat_restart.py` (`seat_restart.seats.BENCH`, kind
 `conductor`). The Conductor design: `design/RimMandrake/conductor_briefing_2026-10-28.md` Part B.
 
-The Dispatcher rules: `src/RimMandrake/rimflow/roles/conductor.md` §When you run. The details that it lacks:
+The Dispatcher rules of the headless run: `src/RimMandrake/rimflow/roles/conductor_cards/scheduled_check.md`. The details that it lacks:
 
 - The Dispatcher can refuse to start a quick run, or stop one that has gone on too long. It journals what it refused
   or stopped.
@@ -95,7 +95,7 @@ A helper cannot outlive this window. So a drain with long helpers has four steps
 4. Run `seat_restart.py request --seat CONDUCTOR --ticket GOODBYE --reason goodbye --fresh --now --note "<3-5 lines>"`.
    The command publishes the window's ledger shard (`infrastructure/state/ledger/events/BENCH.jsonl`).
 
-Work expected to run over ~20 min goes to a detached helper: `src/RimMandrake/rimflow/roles/conductor.md` §When you run.
+Work expected to run over ~20 min goes to a detached helper: `src/RimMandrake/rimflow/roles/conductor_cards/brief.md`.
 - The command runs the work in its own unit (pool clone, bounded time and spend).
 - The detached run survives your restart. It ends with a note on the item and a line in this log.
 - `detached_helper.py status` lists runs.
@@ -115,7 +115,7 @@ The request can print REFUSED. The causes that the request names:
 - a shard that it could not publish, or one that git cannot read, with no helper alive;
 - his last message is no longer the goodbye: answer him.
 
-Every refusal names the blocker and the smallest fix. What to do then: `conductor.md` "When you run".
+Every refusal names the blocker and the smallest fix. What to do then: the restart card, §His goodbye.
 
 ## Held or refused: the shard publishes itself, and the hold is seen
 

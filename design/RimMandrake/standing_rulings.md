@@ -739,7 +739,7 @@ The rule:
   - Else write the finding as one line on `polish.md` beside its page. Where no page exists, write one line in your
     report.
   - An open ticket that fails test 1 is dropped with the reason `not worth the touch: <why>`.
-  - Such a drop does not trim work. §You do not trim work (`roles/conductor.md`) forbids a cut of worthy work to
+  - Such a drop does not trim work. §Goals and cuts (`roles/conductor_cards/pipeline.md`) forbids a cut of worthy work to
     save spend. This rule says that the unworthy touch is itself the cost.
 - **Test 2, if you see it, do it.** You are the fixer. When you find a fault, fix it in this run, test first. A later
   run knows less. Hand it on only with test-2 evidence. The fixer writes the test, sees the test fail, fixes, sees the
@@ -1464,7 +1464,7 @@ Crystallize pass of 2026 week 47) adopted the rule below as its one change (dele
   outside your tools, hand the defect off with the evidence.
 - **Where limits are born:** a boundary page lists each limit that the component enforces under LIMITS (§A boundary page
   before pipeline code). A helper brief that sets a limit says what the limit guards
-  (`src/RimMandrake/rimflow/roles/conductor.md`, helper launches).
+  (`src/RimMandrake/rimflow/roles/conductor_cards/brief.md`).
 
 **What this does not lift.** His own rulings already name their danger by his word. Those rulings change only by his
 act, or by the Conductor's mindful act in their own sections. The rulings are:
@@ -2979,8 +2979,7 @@ there on 2026-11-26. `design/V2_DREAMS.md` took any idea, but no page showed it.
 - **The weekly card.** The daily tick of `rm-crystallize.timer` writes `PRE-DESIGN CONCEPTS: card due` and the due
   concepts to the Conductor log once per ISO week. The Conductor reads each due concept and offers him one question card:
   one option per concept to flesh out with the Conductor, and one option that lets them all sleep. After his answer, the
-  Conductor runs `pre_design_concepts.py offered` for each concept on the card (`src/RimMandrake/rimflow/roles/conductor.md`,
-  Quick mode step 3).
+  Conductor runs `pre_design_concepts.py offered` for each concept on the card (`src/RimMandrake/rimflow/roles/conductor_cards/design_talk.md`).
 - **A ticket that only holds such an idea ends** when the store takes it (`rimflow close <ID> --no-code`, naming the
   concept's file). A second run scans the old tickets for such ideas
   (`RIMMANDRAKE_MOVE_IDEA_TICKETS_TO_PRE_DESIGN_CONCEPTS_HE_SUSPECTS_MANY`).

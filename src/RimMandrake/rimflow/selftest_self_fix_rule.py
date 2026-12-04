@@ -48,7 +48,7 @@ for fn in (M.brief_text, M.blind_brief_text, M.ingame_brief_text):
 check(rule and rule in MA.STEWARD_RULES, "steward brief rules do not carry SELF_FIX_RULE")
 check(rule and rule in MA.fixer_brief("RIMMANDRAKE_X_Y_Z", "Mod", 5), "fixer brief does not carry SELF_FIX_RULE")
 
-for role in ("conductor.md", "designer.md"):     # designer.md is injected into every Designer stage packet
+for role in ("conductor_cards/brief.md", "designer.md"):   # the Conductor's brief card; designer.md is in every Designer packet
     check(HEAD in read("src/RimMandrake/rimflow/roles/" + role), "role %s does not point at the rule" % role)
 
 if fails:

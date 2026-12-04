@@ -1421,11 +1421,11 @@ def test_review_q():
     here = os.path.dirname(os.path.abspath(__file__))
     real = {r["name"]: r for r in json.load(open(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"))["roles"]}
     ops_md = open(os.path.join(here, "roles", "operations.md"), encoding="utf-8").read()
-    con_md = open(os.path.join(here, "roles", "conductor.md"), encoding="utf-8").read()
+    con_md = open(os.path.join(here, "roles", "conductor_cards", "scheduled_check.md"), encoding="utf-8").read()
     check("07:30 and 19:30 local" not in ops_md and "skips this whole run" not in ops_md,
           "Q6 operations.md: no band skips the 07:30 run (the bands are retired)")
     check(real["Conductor"].get("after_role") == "Operations" and "after_role" in con_md,
-          "Q7 Conductor runs after Operations (schedule + conductor.md)")
+          "Q7 Conductor runs after Operations (schedule + the scheduled-check card)")
     rc = dict(real["Conductor"], **CON_CAPS_PINNED, enabled=True, clone=os.path.join(TMP, "clone"),
               off_file=os.path.join(TMP, "CQ_OFF"))
     ro = dict(real["Operations"], **OPS_CAPS_PINNED, caps_advisory=False, enabled=True, clone=os.path.join(TMP, "clone"), off_file=os.path.join(TMP, "OQ_OFF"))

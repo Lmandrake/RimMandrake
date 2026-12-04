@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_conductor_cards.py",
+  "seconds": 1,
+  "inputs": [
+    "infrastructure/agents/CONDUCTOR.md",
+    "src/RimMandrake/rimflow/roles/conductor.md",
+    "src/RimMandrake/rimflow/roles/conductor_cards/*.md",
+    "src/RimMandrake/rimflow/dispatcher_schedule.json",
+    "src/RimMandrake/rimflow/fixtures/settings/rimflow/dispatcher_schedule.json"
+  ],
+  "_why": "the Conductor's identity and cards stay short and name only live cards and commands (RIMMANDRAKE_REWRITE_CONDUCTOR_IDENTITY_AND_SPLIT_ROLE_FILE_INTO_CARDS); red on its parent: the role file was 65,681 characters and no card existed"
+}

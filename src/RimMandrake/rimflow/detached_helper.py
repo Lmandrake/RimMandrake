@@ -57,7 +57,7 @@ kept are refused at once. A run whose unit is gone reads "dead", never "running"
 directory is "-"-prefixed, so its ExecStopPost steps still run (in /) once the clone is gone; they used to fail
 200/CHDIR, finish never ran, and the stale "running" record kept later runs' clones.
 Records: <RM_DISPATCHER_STATE>/detached/<unit>.json. Use it for anything expected to run over ~20 min; the Agent
-tool stays for short work (CONDUCTOR.md "Checkpoint, so a drain never freezes him").
+tool stays for short work (roles/conductor_restart.md "Checkpoint, so a drain never freezes him").
 """
 import effort as EF  # the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
 import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)

@@ -19,7 +19,7 @@ What one run does, in the clone it is run in (the timer runs it in the dispatch 
 
 The open set of contradictions is carried between runs (a commits run replaces only its own files' entries), written
 to OUT/latest.json and OUT/findings.md, and every contradiction not yet reported is appended once to the Conductor log,
-whose scheduled check (roles/conductor.md step 3b) fixes the doc to canon. A finding that clears and comes back is
+whose scheduled check (roles/conductor_cards/scheduled_check.md, step b) fixes the doc to canon. A finding that clears and comes back is
 reported again. A contradiction is keyed by (path, rule, value found), not line number, so an edit above it does not
 re-ring it.
 

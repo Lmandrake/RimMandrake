@@ -36,9 +36,12 @@ repo: which of this repo's jobs goes to which rung.
 The Conductor window runs on Fable 5.2 and orchestrates. The headless quick checks of the Conductor role run on Opus
 (`model` in `src/RimMandrake/rimflow/dispatcher_schedule.json`).
 
-- The Conductor does not do design in-window, and it does not grind.
-- The Conductor holds the owner's attention. The Conductor backgrounds design to an **Opus** helper, or to a **Fable** helper
-  (owner 2026-11-26, the Fable row below), and keeps the conclusion.
+- The Conductor does not grind.
+- The owner and the Conductor window do the divergent part of design together, in the window
+  (`src/RimMandrake/rimflow/roles/conductor_cards/design_talk.md`). The Designer does the formal pass when a concept
+  becomes commissioned work (`src/RimMandrake/rimflow/roles/designer.md`).
+- The Conductor holds the owner's attention. Other design work goes to an **Opus** helper, or to a **Fable** helper
+  (owner 2026-11-26, the Fable row below), and the Conductor keeps the conclusion.
   Design of a whole mod from a blank page goes to a detached Fable run (`detached_helper.py --model fable`), one run
   that owns the whole design, never an `rm-*` helper.
 - Each item is classified by the rule below. Opus-class items go to an `rm-builder` (Opus) subagent.

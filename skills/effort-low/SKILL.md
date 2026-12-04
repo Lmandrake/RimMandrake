@@ -10,4 +10,4 @@ Your effort is low again from now to the end of this turn. The owner, 2026-12-03
 routine work, raises its effort for a hard problem, and switches back to low after.
 
 - A headless run (`claude -p`) is one long turn: it stays at the raised level until it invokes this skill.
-- The rules: `src/RimMandrake/rimflow/roles/conductor.md` §Effort.
+- The rules: `infrastructure/agents/CONDUCTOR.md` §Effort.
