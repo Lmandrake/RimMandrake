@@ -1,4 +1,4 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":8282,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932} body_sha256=fb60308c08f3f86492b4d2b096d67094717674c3ef29881b2b4202ee522df00a -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":8919,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932} body_sha256=fb60308c08f3f86492b4d2b096d67094717674c3ef29881b2b4202ee522df00a -->
 # Ignition — closed in Design Version 0.1.0 (9)
 
 - finding:RIMMANDRAKE_CARRY_FIVE_IGNITION_FORK_RULINGS_INTO_EVERY_HOME verified 0398ae24dce363e7c28c76cc3ad8bc2ab986acf5 (2026-12-02T20:23:40Z)
