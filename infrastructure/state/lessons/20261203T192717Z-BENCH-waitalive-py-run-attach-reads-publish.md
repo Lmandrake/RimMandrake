@@ -1,2 +1,4 @@
 waitalive.py run/attach reads ./publish as HUNG ('no output, no progress and ~3 s of CPU in 10m') while publish runs its pipeline checks: the checks run as other processes and print nothing until they end, so waitalive's CPU and output signs miss them. The publish was alive and landed (2026-12-03, 256 checks in 1462 s). Wait on the publish pid with 'tail --pid=<pid> -f /dev/null', or read .git/publish-jobs/<job>/out.log, before you call it hung.
+
+Measured again 2026-12-03 (RIMMANDRAKE_ENACT_FABLE_EFFORT_LOW_BY_DEFAULT_RAISES_ITSELF): attach with --progress .git/publish-jobs/<id>-<follower pid>/out.log to see the checks move. A follower killed by a Bash background limit does not stop the detached publish job: the job still lands and writes PUBLISHED into that out.log.
 item: RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK
