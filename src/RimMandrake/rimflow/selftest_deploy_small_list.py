@@ -328,6 +328,30 @@ def t_a_row_records_each_list_mod():
         t.close()
 
 
+def t_explicit_tier_records_also_only_mod():
+    t = Tree()
+    try:
+        src = os.path.join(t.root, "src", "RimMandrake", "Extra")
+        dep = os.path.join(t.mods, "Extra")
+        put(os.path.join(src, "About", "About.xml"), about("test.extra"))
+        put(os.path.join(src, "Assemblies", "Extra.dll"), b"MZ new")
+        put(os.path.join(src, "Assemblies", "Extra.dll.srchash"), "new")
+        shutil.copytree(src, dep)
+        put(os.path.join(dep, "Assemblies", "Extra.dll"), b"MZ old")
+        put(os.path.join(t.root, "design", "concepts", "FlowWorks", "version", "small_list.json"),
+            json.dumps({"tier": "flowworks_list", "also": {"test.extra": "the scene reads it"}}))
+        config = os.path.join(t.game, "ModsConfig.xml")
+        with open(config) as f:
+            active = f.read()
+        put(config, active.replace("</activeMods>", "<li>test.extra</li></activeMods>"))
+        row = BM.identity(t.root, "FlowWorks", tier="flowworks_list", mods_dir=t.mods,
+                          config=config, version_txt=os.path.join(t.game, "Version.txt"), host="selftest", mod_sha="abc1234")
+        extra = row["list_builds"].get("Extra", {})
+        return extra.get("current") is False and extra.get("deployed_folder") == dep and "Extra" in row["list_stale"]
+    finally:
+        t.close()
+
+
 def t_a_row_on_a_stale_list_mod_does_not_count():
     am = ["ludeon.rimworld", "mandrake.rm.flowworks", "mandrake.rm.biomes"]
     walk = {"game_build": "1.6.4871 rev590", "mod_hash": "sha256:" + "0" * 64, "active_mods": am}
@@ -408,12 +432,13 @@ def main():
     safe(t_an_unwritten_file_never_reads_done, "an-unwritten-file-never-reads-done")
     safe(t_a_list_mod_change_makes_the_deploy_stale, "a-list-mod-change-makes-the-deploy-stale")
     safe(t_a_row_records_each_list_mod, "a-row-records-each-list-mod")
+    safe(t_explicit_tier_records_also_only_mod, "explicit-tier-records-also-only-mod")
     safe(t_a_row_on_a_stale_list_mod_does_not_count, "a-row-on-a-stale-list-mod-does-not-count")
     safe(t_a_stale_list_mate_the_check_does_not_read_keeps_the_row,
          "a-stale-list-mate-the-check-does-not-read-keeps-the-row")
     safe(t_the_name_search_is_one_pass, "the-name-search-is-one-pass")
     safe(t_the_brief_deploys_the_list, "the-brief-deploys-the-list")
-    print("%d of 10 checks pass" % (10 - len(FAILS)))
+    print("%d of 11 checks pass" % (11 - len(FAILS)))
     return 1 if FAILS else 0
 
 

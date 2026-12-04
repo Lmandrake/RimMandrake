@@ -14,10 +14,12 @@ Ignition's real files under design/concepts/Ignition/:
    so list_builds() locates its deployed .srchash inside Biomes instead of reporting
    `no deployed folder of mandrake.rm.movingdunes`.
 """
+import json
 import os
 import shutil
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -31,16 +33,27 @@ import maturation as M  # noqa: E402
 import walk_stage as WS  # noqa: E402
 
 
-def t_ignition_walk_stage_config_loads():
+def check_ignition_walk_stage_config():
     cfg = WS.load_config("Ignition", root=REPO)
-    # the save name moves with the mod's walk (visit 1 labelled it IGNITION_0.1.0_WALK_LABELLED): the brief must name it
-    assert cfg["save"].startswith("IGNITION_0.1.0_WALK"), cfg
     assert cfg["rebuild"]["save_as"].strip(), cfg["rebuild"]
     why = M.walk_stage_why(REPO, "Ignition")
     assert why is None, f"expected None from walk_stage_why, got: {why!r}"
     brief = M.render_walk_brief(REPO, "Ignition")
     assert "could not be read" not in brief, brief[:400]
     assert "Open save `%s`." % cfg["save"] in brief, brief[:400]
+    return cfg
+
+
+def t_ignition_walk_stage_config_loads():
+    cfg = check_ignition_walk_stage_config()
+    renamed = dict(cfg, save="IGNITION_0.2.0_WALK_LABELLED")
+    load = WS.load_config
+    with tempfile.TemporaryDirectory(prefix="ignition_walk_config_") as tmp:
+        spec = os.path.join(tmp, "walk_stage.json")
+        with open(spec, "w", encoding="utf-8") as f:
+            json.dump(renamed, f)
+        with patch.object(WS, "load_config", side_effect=lambda mod, **kw: load(mod, **dict(kw, path=spec))):
+            check_ignition_walk_stage_config()
     print("PASS  t_ignition_walk_stage_config_loads")
 
 

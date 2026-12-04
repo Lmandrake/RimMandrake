@@ -449,11 +449,13 @@ def list_repo_mods(root, mod, tier=None, own=False):
     A mod with no small_list.json and no tier is a list of one. own: the small list is not read, so the list is the mods
     that `mod` needs by its About.xml alone. Raises ListUnreadable when a part cannot be read."""
     spec, also = os.path.join(root, "design", "concepts", mod, "version", "small_list.json"), []
-    if tier is None and not own and os.path.isfile(spec):
+    if not own and os.path.isfile(spec):
         try:
             with open(spec, encoding="utf-8") as f:
                 d = json.load(f)
-            tier = d["tier"].strip() if isinstance(d.get("tier"), str) and d["tier"].strip() else None
+            if tier is None:
+                configured = d.get("tier")
+                tier = configured.strip() if isinstance(configured, str) else None
             also = list(d["also"]) if isinstance(d.get("also"), dict) else []      # no `also` key: none declared
         except (OSError, ValueError, AttributeError) as e:
             raise ListUnreadable("%s: %s" % (spec, e))
