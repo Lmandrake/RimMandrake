@@ -1524,7 +1524,8 @@
    "NOT A COLLAPSE: an XML element with no <defName> child is not a def, so it adds no row; a file that cannot be read raises OSError and the build stops naming it (def_index_build.file_defs)."
   ],
   "src/RimMandrake/Utils/treecheck_slots.py::reach_of::except-returns-empty": [
-   "NOT A COLLAPSE: reach_of's None is its could-not-look answer (a ticket or a waiter's /proc environ that cannot be read), and the one caller, Gate.take, reads None as 'this waiter may reach every slot': no slot is taken past it, the line order before reach_of. It is never read as a count (design/specs/2026-11-24-treecheck-slots/boundary.md, a-wider-waiter-takes-a-slot-no-earlier-waiter-can-take)."
+   "NOT A COLLAPSE: an unreadable ticket returns None. Gate.take treats the waiter as able to reach every slot and takes no slot past it (design/specs/2026-11-24-treecheck-slots/boundary.md, a-wider-waiter-takes-a-slot-no-earlier-waiter-can-take).",
+   "NOT A COLLAPSE: an unreadable /proc environment for a waiter with an old empty ticket returns None. Gate.take treats the waiter as able to reach every slot and takes no slot past it (design/specs/2026-11-24-treecheck-slots/boundary.md, a-wider-waiter-takes-a-slot-no-earlier-waiter-can-take)."
   ],
   "src/RimMandrake/Utils/lint_def_existence.py::asks_accessor::except-returns-empty": [
    "NOT A COLLAPSE: None means 'does not parse, so whether it asks game_defs cannot be read'; lint() refuses such a file and names that cause (test the-lint-refuses-a-new-direct-lookup, broken.py)."
