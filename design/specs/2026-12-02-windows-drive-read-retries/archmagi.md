@@ -20,14 +20,97 @@
 
 | Trial | Result |
 | --- | --- |
-| Smaller msize | UNMEASURED. Awaiting an order-4 9p recurrence. |
-| Timed manual compaction | UNMEASURED. Awaiting an order-4 9p recurrence. |
+| Smaller msize | MEASURED. 0/720 raw ENOMEM at 65,536 bytes and 0/720 at 16,384 bytes. Zero shared order-4 reports with `p9_fcall_init`. Reduction inconclusive. |
+| Timed manual compaction | MEASURED. 0/720 raw ENOMEM before, 0/720 after. Zero order-4 reports with `p9_fcall_init` in each window. Reduction inconclusive. |
 
 At 6:25:44 AM PST on 2026-12-04, Archmagi had been up since 4:30:50 AM PST.
 The readable kernel journal had zero order-4 allocation reports and zero
 `p9_fcall_init` matches since boot. The D: mount still had `trans=fd,msize=65536`
 and `vm.compaction_proactiveness` was 50. `sudo -n -l` listed the three approved
 helper actions. This was a readiness check. Neither trial ran in this window.
+
+At 6:39:20.784 AM PST on 2026-12-04, Archmagi logged an order-4 failure in
+`p9_fcall_init` during a directory read. The interleaved trial ran from
+6:44:33 to 6:45:33 AM PST. It alternated reads and directory listings on the
+65,536-byte D: mount and the read-only 16,384-byte probe. The helper unmounted
+the probe before the compaction comparison.
+
+The compaction baseline window was 6:45:32.763508 to 6:46:32.763508 AM PST.
+It includes all baseline attempts, which started at 6:45:33 AM PST and
+finished before compaction. The helper call ran from 6:46:32.763508 to
+6:46:32.789267 AM PST, about 26 ms. The after window was 6:46:33 to 6:47:33 AM
+PST. Both phases used the normal D: mount with `msize=65536` and
+`vm.compaction_proactiveness=50`. The before and after snapshots contained
+7,526 and 7,553 free order-4 blocks across the two zones.
+
+The recurrence preceded the read windows by about five minutes. The trial
+readers returned no ENOMEM in any window and the kernel journal contained
+no matching order-4 reports in those windows. These samples cannot tell
+whether either intervention lowers the failure rate.
+
+### 2026-12-04 readings
+
+```json
+{
+  "host": "Archmagi",
+  "msize": {
+    "start": "2026-12-04T06:44:33-08:00",
+    "end": "2026-12-04T06:45:33-08:00",
+    "recurrence": {
+      "timestamp": "2026-12-04T06:39:20.784301-08:00",
+      "report": "python3: page allocation failure: order:4, mode:0x40c40(GFP_NOFS|__GFP_COMP), nodemask=(null),cpuset=/,mems_allowed=0\n ? p9_fcall_init+0x33/0x80\n p9_fcall_init+0x33/0x80\n ? p9_fcall_init+0x33/0x80"
+    },
+    "workload": "Each 250 ms round reopens dispatcher/state.json and dispatcher/journal.jsonl and reads at most 65536 bytes unbuffered from each. It also enumerates the same dispatcher directory once. No retry. D: base is /ClaudeWork/rimmandrake/dispatcher.",
+    "control": {
+      "attempts": 720,
+      "enomem": 0,
+      "findmnt": "/mnt/d D:\\ 9p rw,noatime,aname=drvfs;path=D:\\;uid=1000;gid=1000;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6"
+    },
+    "probe": {
+      "attempts": 720,
+      "enomem": 0,
+      "findmnt": "/mnt/rm9pprobe D: 9p ro,relatime,aname=drvfs;path=D:;symlinkroot=/mnt/,cache=0x5,access=client,msize=16384,trans=fd,rfd=3,wfd=3"
+    },
+    "order4_p9": 0,
+    "kernel_reports": []
+  },
+  "compaction": {
+    "workload": "Each 250 ms round reopens dispatcher/state.json and dispatcher/journal.jsonl and reads at most 65536 bytes unbuffered from each. It also enumerates the same dispatcher directory once. No retry. D: base is /ClaudeWork/rimmandrake/dispatcher.",
+    "recurrence": {
+      "timestamp": "2026-12-04T06:39:20.784301-08:00",
+      "report": "python3: page allocation failure: order:4, mode:0x40c40(GFP_NOFS|__GFP_COMP), nodemask=(null),cpuset=/,mems_allowed=0\n ? p9_fcall_init+0x33/0x80\n p9_fcall_init+0x33/0x80\n ? p9_fcall_init+0x33/0x80"
+    },
+    "compaction": {
+      "start": "2026-12-04T06:46:32.763508-08:00",
+      "end": "2026-12-04T06:46:32.789267-08:00",
+      "elapsed_seconds": 0.02575581000019156
+    },
+    "before": {
+      "findmnt": "/mnt/d D:\\ 9p rw,noatime,aname=drvfs;path=D:\\;uid=1000;gid=1000;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6",
+      "compaction_proactiveness": 50,
+      "start": "2026-12-04T06:45:32.763508-08:00",
+      "end": "2026-12-04T06:46:32.763508-08:00",
+      "attempts": 720,
+      "enomem": 0,
+      "order4_p9": 0,
+      "kernel_reports": [],
+      "buddyinfo": "Node 0, zone    DMA32   8416   7177   5294   3662   2103    696    143     19      2      2     16 \nNode 0, zone   Normal  30810  12020   2557   8748   5423   1813   1284    287     23      9      0 \n",
+      "scheduled_start": "2026-12-04T06:45:33-08:00"
+    },
+    "after": {
+      "buddyinfo": "Node 0, zone    DMA32   8958   6923   5197   3656   2130    695    146     18      2      2     16 \nNode 0, zone   Normal  30092  11906   2551   8709   5423   1813   1284    287     23      9      0 \n",
+      "findmnt": "/mnt/d D:\\ 9p rw,noatime,aname=drvfs;path=D:\\;uid=1000;gid=1000;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6",
+      "compaction_proactiveness": 50,
+      "start": "2026-12-04T06:46:33-08:00",
+      "end": "2026-12-04T06:47:33-08:00",
+      "attempts": 720,
+      "enomem": 0,
+      "order4_p9": 0,
+      "kernel_reports": []
+    }
+  }
+}
+```
 
 The WSL source appends manual mount options after its default 9p msize. The Archmagi trial still
 needs to check the effective option. The kernel's `compact_memory` control requests compaction of
