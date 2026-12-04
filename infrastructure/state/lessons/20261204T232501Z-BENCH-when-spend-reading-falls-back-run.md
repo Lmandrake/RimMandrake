@@ -1,0 +1,3 @@
+When a spend reading falls back to a run's launch cap for a missing measurement, it must first check that the run started: a launch that control refused (status refused) or systemd never started (launch_failed) spent a measured 0. maturation_dispatch.view_tokens counted the refused Ignition visit 2 driver's 963.85 cap, so the in-game stage read 250.0M of 250.0M when its runs had spent 9.0M, and ArchSmall sat free until a hand release. To find such a false sum, list each box run's view_tokens with its record state (maturation_now.gather), not the run_spend.jsonl rows, which hold only runs that ran.
+item: RIMMANDRAKE_FIX_STAGE_CEILING_READS_SPENT_AT_NINE_MILLION_REAL
+home: design/specs/2026-11-19-stage-ceiling/boundary.md
