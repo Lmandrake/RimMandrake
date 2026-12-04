@@ -387,6 +387,21 @@ def t_refresh_runs_only_under_the_load_line():
         assert reading["ran"] == [] and reading["stopped"], reading
 
 
+def t_refresh_runs_under_the_door_bypass():
+    import door_reads_refresh as RR
+    seen = {}
+
+    def spy(top, **kwargs):
+        seen.update({k: os.environ.get(k) for k in P.SKIP_VARS})
+        return {"unrecorded": [], "could_not_look": None, "stopped": None}
+
+    with patch.dict(os.environ, {k: "the owner's bypass" for k in P.SKIP_VARS}), \
+            patch.object(RR, "refresh", spy), patch.object(P, "install_term_handlers", lambda: None), \
+            patch.object(sys.stdout, "reconfigure", lambda **kwargs: None, create=True):
+        assert RR.main(["run", "--top", "unused"]) == 0
+    assert seen == {k: None for k in P.SKIP_VARS}, "the refresh's tests read the door's bypass: %s" % seen
+
+
 def t_refresh_finishes_a_pass_on_one_tip():
     """GPT's counterexample to the verifier (02-gpt.md, B1 verifier): continuous churn while an older verification is
     unfinished. A pass stopped part way stays on its tip when origin/main moves; the next run finishes that tip, and only
@@ -585,7 +600,7 @@ TESTS = (t_small_publish_passes_held_slots, t_many_tests_take_the_wide_slot, t_o
          t_refresh_makes_stale_records_fresh, t_refresh_red_raises_the_alarm_with_its_range,
          t_refresh_red_is_not_a_failed_unit, t_refresh_runs_only_under_the_load_line, t_refresh_rechecks_load_between_batches,
          t_refresh_records_checkout_failure, t_refresh_takes_no_tree_check_slot, t_refresh_retries_a_lost_fetch_race,
-         t_footer_lands_pipeline_code_once)
+         t_refresh_runs_under_the_door_bypass, t_footer_lands_pipeline_code_once)
 
 
 def mutants():

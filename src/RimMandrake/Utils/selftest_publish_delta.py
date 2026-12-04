@@ -432,6 +432,11 @@ def t_refresh_red_is_not_a_failed_unit():
     SL.t_refresh_red_is_not_a_failed_unit()
 
 
+def t_refresh_runs_under_the_door_bypass():
+    import selftest_publish_small_lane as SL
+    SL.t_refresh_runs_under_the_door_bypass()
+
+
 def t_footer_lands_pipeline_code_once():
     import selftest_publish_small_lane as SL
     SL.t_footer_lands_pipeline_code_once()
@@ -487,7 +492,7 @@ def main():
         t_refresh_resumes_each_tip_once, t_publish_refuses_a_known_red_on_its_cause,
         t_refresh_finishes_a_pass_on_one_tip, t_refresh_reads_its_oldest_uncovered_landing,
         t_a_bounded_refresh_runs_past_the_load_line,
-        t_refresh_red_is_not_a_failed_unit,
+        t_refresh_red_is_not_a_failed_unit, t_refresh_runs_under_the_door_bypass,
     ):
         test()
         print("PASS", test.__name__, flush=True)

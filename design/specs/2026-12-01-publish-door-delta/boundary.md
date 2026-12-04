@@ -77,6 +77,10 @@ selection replay measures which checks run and takes no reading of their wall ti
 - **refresh_red_is_not_a_failed_unit.** A refresh that found a red and recorded its incident exits 0, so the unit does
   not read as a dead timer (`timers.failed_units`). It exits 1 only for a red whose incident could not be recorded.
   Evidence: on 2026-12-03 each finished pass with one red left the unit failed and rang the timer alarm again.
+- **refresh_runs_under_the_door_bypass.** The door's bypass variables (`publish.SKIP_VARS`) skip the door's checks
+  only. The refresh drops them before it runs a test, so a test of the door does not read them. Evidence: the pass that
+  began on 2026-12-04 at 8:53 AM PST ran under the owner's bypass and raised the publish incident; four of its reds pass
+  without the variables.
 - **refresh_resumes_each_tip_once.** A completed attempt is checkpointed at its exact origin tip. A later run
   resumes an interrupted tip without repeating the completed attempts. The next tip rechecks outstanding reds.
 - **publish_refuses_a_known_red_on_its_cause.** The door selects a refresh red when the delta touches a path

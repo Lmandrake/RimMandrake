@@ -25,6 +25,9 @@ Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 Environment=RM_REFRESH_BOUNDED=1
 Environment=RM_PUBLISH_CHECK_SLOT_HELD=rm-verifier.slice
+# The door's bypass variables in the user manager skip the door, not these tests (door_reads_refresh.main pops them too,
+# but the code here is the pointer's, which can be older than that line; as rm-tip-check.service)
+UnsetEnvironment=RM_PUBLISH_SKIP_TREE_CHECKS RM_PUBLISH_SKIP_PIPELINE_CHECKS
 ExecStartPre=-/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/verified_pointer.py sync /home/mandrake/rm/dispatch
 ExecStart=/bin/bash -c 'f=%h/rm/runner/infrastructure/stevedesktop/testcentre_env.sh; [ -f "$$f" ] && . "$$f"; exec /usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/door_reads_refresh.py run'
 SuccessExitStatus=4

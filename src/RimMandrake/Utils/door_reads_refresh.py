@@ -327,6 +327,8 @@ def main(argv=None):
         print(json.dumps(doc, indent=1, sort_keys=True) if doc else "no reading: %s" % why)
         return 0 if doc else 3
     P.install_term_handlers()
+    for k in P.SKIP_VARS:       # the door's bypass is the door's: a test of the door that reads it goes falsely red
+        os.environ.pop(k, None)
     top = a.top or P.toplevel(os.path.dirname(os.path.abspath(__file__)))
     try:
         reading = refresh(top, bounded_run=take_bounded())
