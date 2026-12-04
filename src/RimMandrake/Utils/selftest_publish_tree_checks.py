@@ -392,6 +392,85 @@ def t_a_red_origin_already_repaired_does_not_refuse(tmp):
           "repaired it (%r)" % (err or out)[-400:])
 
 
+def _main_call(work, *argv):
+    """-> (exit code, stdout and stderr) of publish.main run in `work`, as ./publish runs it inline."""
+    out = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")        # main() line-buffers stdout: a StringIO cannot
+    here = os.getcwd()
+    os.chdir(work)
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            rc = P.main(list(argv))
+    finally:
+        os.chdir(here)
+    out.flush()
+    return rc, out.buffer.getvalue().decode("utf-8")
+
+
+def _land_elsewhere_then_later(work, seed, later_path, later_text, then=None):
+    """A door_checks that runs the real door, then lands the run's commit through another clone (`seed`: same message,
+    another sha), then another writer's later commit; `then(top)` runs last (the look). -> (the patched door, a dict
+    that will hold the sha of the run's commit as it landed and of the later commit)."""
+    real, seen = P.door_checks, {}
+
+    def door(top, changed, **kw):
+        real(top, changed, **kw)
+        g("pull", "-q", "--rebase", cwd=seed)
+        g("fetch", "-q", work, "HEAD", cwd=seed)                 # after the pull: a pull rewrites FETCH_HEAD
+        g("cherry-pick", "FETCH_HEAD", cwd=seed)
+        g("push", "-q", "origin", "HEAD:main", cwd=seed)
+        seen["run"] = head_of(seed)
+        script(seed, later_path, later_text)
+        g("add", later_path, cwd=seed)
+        g("commit", "-q", "-m", "ledger: another writer's close", cwd=seed)
+        g("push", "-q", "origin", "HEAD:main", cwd=seed)
+        seen["later"] = head_of(seed)
+        if then:
+            then(top, kw.get("look"))
+    return door, seen
+
+
+def t_the_published_line_names_the_runs_own_commit(tmp):
+    """RIMMANDRAKE_PRINT_PUBLISHED_SHA_OF_RUN_NOT_LATER_TIP: a run's commit landed through another writer's batch while
+    its publish waited at the door, and origin then took another run's ledger close. ./publish printed that close's sha
+    (2026-12-03 6:41 PM PST), and `rimflow close` on it was refused: it touches nothing but the ledger."""
+    # land(): the replay drops the run's commit as already upstream, nothing is left to push
+    work, _up = landing_repo(tmp, "own")
+    seed = os.path.join(tmp, "own_seed")
+    door, seen = _land_elsewhere_then_later(work, seed, os.path.join("data", "close.jsonl"), "close\n")
+    with patch.object(P, "door_checks", door):
+        rc, out = _main_call(work, "-m", "the run's change", "src/other.txt")
+    want = seen.get("run", "?")
+    check(rc == 0 and "PUBLISHED %s" % want in out and "--sha %s" % want[:12] in out and seen.get("later", "?") not in out,
+          "the-published-line-names-the-runs-own-commit: a commit that landed through another writer before land() "
+          "returned is named, not origin's later tip %s (want %s: %r)" % (seen.get("later", "?")[:12], want[:12],
+                                                                         out.strip()[-400:]))
+    # the look at the door (work already on main): a later commit appended to a union shard the run's commit changed
+    work, _up = landing_repo(tmp, "look")
+    seed = os.path.join(tmp, "look_seed")
+    script(seed, ".gitattributes", "data/*.jsonl merge=union\n")
+    script(seed, os.path.join("data", "s.jsonl"), "seed\n")
+    g("add", ".gitattributes", os.path.join("data", "s.jsonl"), cwd=seed)
+    g("commit", "-q", "-m", "a union shard", cwd=seed)
+    g("push", "-q", "origin", "HEAD:main", cwd=seed)
+    g("pull", "-q", "--rebase", cwd=work)
+    with open(os.path.join(work, "data", "s.jsonl"), "a") as f:
+        f.write("mine\n")
+
+    def look(_top, look):
+        found = look() if look else None
+        if found:
+            raise __import__("treecheck_slots").LeftTheLine(found)
+    door, seen = _land_elsewhere_then_later(work, seed, os.path.join("data", "s.jsonl"), "seed\nmine\nlater\n", look)
+    with patch.object(P, "door_checks", door):
+        rc, out = _main_call(work, "-m", "the run's change", "src/other.txt", os.path.join("data", "s.jsonl"))
+    want = seen.get("run", "?")
+    check(rc == 0 and "work already on" in out and "PUBLISHED %s" % want in out and "--sha %s" % want[:12] in out
+          and seen.get("later", "?") not in out,
+          "the-published-line-names-the-runs-own-commit: a publish whose work is already on main names the commit that "
+          "carried it, not a later commit to its paths %s (want %s: %r)" % (seen.get("later", "?")[:12], want[:12],
+                                                                            out.strip()[-400:]))
+
+
 def t_a_red_the_commit_makes_is_refused_on_the_landing_tree(tmp):
     for behind in (True, False):
         name = "plant_behind" if behind else "plant_level"
@@ -532,7 +611,7 @@ def main():
     for t in (t_the_door_judges_the_tree_that_lands, t_a_red_origin_already_repaired_does_not_refuse,
               t_the_landing_tree_sees_origin_main_as_landed,
               t_a_red_the_commit_makes_is_refused_on_the_landing_tree, t_a_red_origin_has_not_repaired_warns,
-              t_a_flaky_red_warning_carries_its_reason):
+              t_a_flaky_red_warning_carries_its_reason, t_the_published_line_names_the_runs_own_commit):
         with tempfile.TemporaryDirectory() as tmp:
             t(tmp)
     with tempfile.TemporaryDirectory() as tmp:

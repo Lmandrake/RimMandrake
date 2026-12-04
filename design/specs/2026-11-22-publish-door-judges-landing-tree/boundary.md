@@ -48,6 +48,14 @@ checks, and publish printed PUBLISHED with origin's sha for a commit that never 
   traceback measured nothing: it runs once more, alone, and the output says so. The second reading stands, so a red
   one, or a second out of memory, is refused. A check's own FAIL text that names the words is a red and runs once
   (`RIMMANDRAKE_RERUN_DOOR_CHECK_DEAD_ON_ENOMEM_NOT_RED`, a sound landing refused 2026-11-23).
+- **the-published-line-names-the-runs-own-commit.** The `PUBLISHED <sha>` line and the `close with` line name the
+  commit that landed this run's own commit. When the run's push landed it, that is the pushed replay. When origin held it
+  already (another writer's batch landed it while this publish waited, and the replay dropped it), it is the commit in
+  the landed range with its message and author, or the upstream twin that replay dropped it for, never origin's later
+  tip. Measured failure: 2026-12-03 6:41 PM PST, a run whose commit landed as 0635b6ae77 in a batch was told
+  `PUBLISHED a1aea42a60`, another run's ledger close, and `rimflow close` on that sha was refused
+  (`RIMMANDRAKE_PRINT_PUBLISHED_SHA_OF_RUN_NOT_LATER_TIP`). Only when the run's commit is proven landed by its blobs
+  alone, with no one commit to name, does the line name origin's tip.
 - **a-flaky-red-warning-carries-its-reason.** The door's FLAKY, PRE-EXISTING RED and refusal lines name each FAIL line of a
   check's output (the first three) with the lines under it that are indented deeper (at most two, 300 characters each), so
   a red that is green on its re-run leaves its reason to read. `selftest_lease.py` prints `FAIL <case>` and the assertion's

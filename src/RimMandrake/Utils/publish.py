@@ -804,10 +804,21 @@ def _carry_landed_repair(top, unrepaired, landed):
     return None
 
 
+class Landed(str):
+    """The sha land() returns. `pushed` is False when nothing of this clone was left to push (origin already held it, so
+    the sha is origin's tip, which may be another writer's later commit), else True: the sha is the replay this try
+    pushed."""
+    def __new__(cls, sha, pushed):
+        self = super().__new__(cls, sha)
+        self.pushed = pushed
+        return self
+
+
 def land(top, *, push_fence=None, prepare=None):
     """Replay onto origin and push, retried while origin moves under it. Each try's fetch, replay and push hold the
     machine-wide push lock (push_lock); the classification and the pause between tries do not. A retry repeats only
-    what the moved origin can change. A repair is prepared on the replay each time outside the machine lock."""
+    what the moved origin can change. A repair is prepared on the replay each time outside the machine lock.
+    -> a Landed sha."""
     dest, track, label = target_ref(top)
     guard_retried, fails, unconfirmed = False, 0, 0
     for attempt in itertools.count():
@@ -851,7 +862,7 @@ def land(top, *, push_fence=None, prepare=None):
             if not stranded and head != unrepaired:
                 stranded = _carry_landed_repair(top, unrepaired, head)
             warn_stranded(stranded)
-            return head
+            return Landed(head, landed != "nothing local left to push")
         if moved and label == BRANCH:
             fails, unconfirmed = 0, 0
             print("origin moved (attempt %d); rebasing and retrying" % (attempt + 1))
@@ -2908,7 +2919,8 @@ def _publish(top, paths, msg, cwd=None, *, push_fence=None):
         sha = land(top, **options)
     finally:
         _say_forms(forms, repair_results.get(sha, {}), sha)
-    if made and base and not _carries_commit(top, made, base, sha, named):
+    carrier = _carrier(top, made, base, sha, named) if made and base else ""
+    if carrier is None:
         # 2026-12-02: another writer switched this clone's branch while the checks waited; land() pushed nothing of
         # this run and the line said PUBLISHED with origin's sha
         raise Refuse("this run's commit %s is not in what landed (%s..%s): HEAD moved during this publish (another "
@@ -2916,6 +2928,11 @@ def _publish(top, paths, msg, cwd=None, *, push_fence=None):
                      "branch, `git cherry-pick %s` if it is gone from it, and run ./publish again."
                      % (made[:12], base[:12], str(sha)[:12], made[:12]))
     PROSE_RANGE[:] = [base, head, sha] if base else []
+    if not getattr(sha, "pushed", True):           # a stand-in land() of a selftest returns a plain sha
+        # origin held the run's commit already, so `sha` is origin's tip, maybe another writer's later commit: the line
+        # names the run's own landed commit (RIMMANDRAKE_PRINT_PUBLISHED_SHA_OF_RUN_NOT_LATER_TIP)
+        sha = carrier or sha
+    sha = str(sha)
     print("PUBLISHED %s%s" % (sha, "" if label == BRANCH else "  (on %s)" % label))
     return sha
 
@@ -2963,29 +2980,46 @@ def _end_on_main(top, head, found):
     except (seat_sync.Refused, seat_sync.DirtyConflict) as e:
         print("the branch was not moved to %s (%s); nothing is lost: the work is on %s, and ./sync levels this clone"
               % (up[:12], e, found.label))
-    print("PUBLISHED %s  (work already on %s)" % (found.sha, found.label))
-    return found.sha
+    # found.sha is the newest commit to its paths, which may be a later writer's: name the commit that carried the work
+    base = run(top, "merge-base", head, up, check=False).stdout.strip()
+    sha = (_carrier(top, head, base, up) if base else None) or found.sha
+    print("PUBLISHED %s  (work already on %s)" % (sha, found.label))
+    return sha
 
 
-def _carries_commit(top, made, base, sha, named=()):
-    """-> True when a commit in base..sha carries `made`'s whole message (land() replays a commit with its message and
-    maker trailers, so its sha may change and its message does not), when replay() dropped `made` as already upstream
-    (same blob, landed_twin, or union-shard lines all present at `sha`), or when a DLL-only replay rebuilt it."""
+def _carrier(top, made, base, sha, named=()):
+    """-> the landed commit that carries `made`, "" when `made` is proven landed and no one commit can be named, or None
+    when it is not in base..sha. The commit is the one in base..sha with `made`'s whole message and author (land() and a
+    batch landing in another clone replay a commit with both, so its sha may change and they do not), the newest when
+    several match; a DLL-only replay's rebuild commit; or the upstream twin that replay() dropped it for. "" covers
+    `made` dropped for the same blobs or for union-shard lines all present at `sha`. A later writer's commit is never
+    named (RIMMANDRAKE_PRINT_PUBLISHED_SHA_OF_RUN_NOT_LATER_TIP: ./publish printed origin's later ledger close)."""
     if not sha:
-        return False
-    want = out(top, "log", "-1", "--format=%B", made).strip()
-    have = run(top, "log", "--format=%B%x00", "%s..%s" % (base, sha), check=False).stdout.split("\0")
-    if any(m.strip() == want for m in have):
-        return True
-    if named and all(is_dll_pair_path(p) for p in named) and any(
-            m.lstrip().startswith("Rebuild ") and "from committed source at landing" in m for m in have):
-        return True
+        return None
+    if made == sha or is_ancestor(top, made, sha):
+        return made
+    who = "%an%x00%ae%x00%ad%x00"
+    want = out(top, "log", "-1", "--format=" + who + "%B", made).strip()
+    have = [c.strip("\n").split("\0", 1) for c in run(
+        top, "log", "--format=%H%x00" + who + "%B%x1e", "%s..%s" % (base, sha), check=False).stdout.split("\x1e")]
+    have = [(h, m.strip()) for h, m in (c for c in have if len(c) == 2)]
+    body = want.split("\0")[-1]
+    for exact in (True, False):                      # a replay that kept no author still carries the message
+        hit = next((h for h, m in have if (m == want if exact else m.split("\0")[-1] == body)), None)
+        if hit:
+            return hit
+    if named and all(is_dll_pair_path(p) for p in named):
+        hit = next((h for h, m in have if m.split("\0")[-1].lstrip().startswith("Rebuild ")
+                    and "from committed source at landing" in m), None)
+        if hit:
+            return hit
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import seat_sync
     sg = seat_sync.Git(top)
     try:
-        if seat_sync.landed_twin(sg, sha, made, base) is not None:
-            return True
+        twin = seat_sync.landed_twin(sg, sha, made, base)
+        if twin is not None:
+            return twin
     except seat_sync.Refused:
         pass
     unions = set(seat_sync.union_paths(sg, named)) if named else set()
@@ -3001,7 +3035,7 @@ def _carries_commit(top, made, base, sha, named=()):
             if ours is not None and theirs is not None and _owed_lines(ours, was, theirs) == b"":
                 return True
         return False
-    return bool(named) and all(path_landed(p) for p in named)
+    return "" if named and all(path_landed(p) for p in named) else None
 
 
 def build_parser():

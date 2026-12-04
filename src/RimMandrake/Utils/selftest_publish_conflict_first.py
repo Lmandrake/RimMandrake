@@ -195,7 +195,8 @@ def t_head_moved_during_checks_refuses_before_land(root):
 
 def t_already_upstream_with_later_edit_is_not_falsely_refused(root):
     """When our commit is already on origin under another message and a later origin commit edits the same file (or
-    appends to a merge=union shard), replay() drops ours as already upstream and _carries_commit must not refuse."""
+    appends to a merge=union shard), replay() drops ours as already upstream and _carrier must not refuse. The line
+    names the twin that carried ours, not the later edit (RIMMANDRAKE_PRINT_PUBLISHED_SHA_OF_RUN_NOT_LATER_TIP)."""
     work, _log, base, _local, _upstream = histories(root, "design/rules.md", whole_tree=False, conflict=False)
     origin = root / "origin"
     write(origin, ".gitattributes", "shard.jsonl merge=union\n")
@@ -227,7 +228,7 @@ def t_already_upstream_with_later_edit_is_not_falsely_refused(root):
     output2 = io.StringIO()
     with contextlib.redirect_stdout(output2):
         sha2 = P.publish(str(work), ["design/rules.md"], "our edit to line1")
-    assert sha2 == u2 and "PUBLISHED " + u2 in output2.getvalue(), output2.getvalue()
+    assert sha2 == twin and "PUBLISHED " + twin in output2.getvalue(), (twin, u2, output2.getvalue())
 
 
 def main():

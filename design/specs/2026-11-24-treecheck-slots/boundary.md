@@ -90,8 +90,11 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
   origin/main, by the content of the paths that its own commits change, not by `git cherry` alone (a commit that landed
   through another clone beside an unrelated change reads `+` in `git cherry`). When it is: the publish leaves the line
   (its ticket is removed), runs no check, moves its branch to origin's tip as a landing does (dirty files carried; a
-  branch that cannot move is said and loses nothing), and prints `PUBLISHED <sha>  (work already on origin/main)`, the
-  newest commit on main that touches its paths; exit 0. A publish whose change origin does not hold keeps its place.
+  branch that cannot move is said and loses nothing), and prints `PUBLISHED <sha>  (work already on origin/main)`; exit 0.
+  The sha is the commit on main that carried its newest commit (the same message and author), else the newest commit
+  on main that touches its paths: a later writer's commit to the same paths is never named while the carrier is
+  readable (`RIMMANDRAKE_PRINT_PUBLISHED_SHA_OF_RUN_NOT_LATER_TIP`; test `t_the_published_line_names_the_runs_own_commit`
+  in `src/RimMandrake/Utils/selftest_publish_tree_checks.py`). A publish whose change origin does not hold keeps its place.
   Measured failure: SteveDesktop, 2026-12-03, three publishes each held the only check slot for over 60 min (from 7:18
   PM and 8:43 PM PST) with their commit already on origin/main, and others waited up to 105 min with work on main.
 - **a-slot-holder-looks-before-each-check-batch.** A publish that holds a wide slot makes the same look after it takes
