@@ -281,10 +281,9 @@ namespace RimMandrake.Ignition
 
         /// <summary>The cell's ash just reached burial depth: its loose exposed supplies go under one ash cache of Moving
         /// Dunes (the same burial service and cache as sand). Eligible: an item a pawn can haul, exposed to the sky, not
-        /// reserved; never a plant, a building or a pawn (plan.md: "Ash buries eligible loose, exposed supplies and never
-        /// plants as items, built things or pawns"). Moving Dunes' home-area and storage exemptions are a dune's rule, not
-        /// ash's: live pass 1 (2026-12-03) read no burial at all on the stage map with them, and the flagship's colony
-        /// finds its supplies under the ash.</summary>
+        /// reserved, never a plant, a building or a pawn, and eligible by Moving Dunes' own sand rules (not stored, not in
+        /// the home area, not forbidden): plan.md §Scope "Keep the existing sand eligibility rules. Ash buries eligible
+        /// loose, exposed supplies and never plants as items, built things or pawns".</summary>
         private void BuryAt(IntVec3 c)
         {
             if (map.roofGrid.Roofed(c) || !RM_DunesAdapter.AshAvailable) return;
@@ -294,7 +293,8 @@ namespace RimMandrake.Ignition
             {
                 Thing th = list[k];
                 if (RM_AshKernel.IsBurialCandidate(th.Spawned, th.def.category == ThingCategory.Item, th.def.EverHaulable,
-                        th.def.destroyOnDrop, map.reservationManager.IsReservedByAnyoneOf(th, Faction.OfPlayer), false))
+                        th.def.destroyOnDrop, map.reservationManager.IsReservedByAnyoneOf(th, Faction.OfPlayer), false)
+                    && RM_DunesAdapter.IsCandidate(th, map))
                     buried.Add(th);
             }
             if (buried.Count > 0) RM_DunesAdapter.BuryAsh(c, map, buried);

@@ -231,7 +231,10 @@ def _run_csharp_harness(dotnet: str, only: str | None) -> tuple[bool, str]:
 
 
 def check_ash_depth_provider(dotnet: str, adapter: Path) -> tuple[bool, str]:
-    """Compile the game adapter with stand-ins for Verse and the Moving Dunes service."""
+    """Compile the game adapter with stand-ins for Verse and the Moving Dunes service. It also reads the adapter's burial
+    eligibility: plan.md §Scope "Keep the existing sand eligibility rules. Ash buries eligible loose, exposed supplies", so
+    RM_DunesAdapter.IsCandidate answers with Moving Dunes' own DuneBurialUtility.IsBurialCandidate (its home-area, storage,
+    forbidden and reserved exemptions), and ash is unavailable without it."""
     stage = None
     if dotnet.endswith(".exe"):
         sys.path.insert(0, str(UTILS_DIR))
@@ -260,12 +263,14 @@ RM_DunesAdapter.RegisterAsh();
 Console.WriteLine($"covered={DuneBurialUtility.Depth(map, cell):R}");
 map.AshDepth = 0f;
 Console.WriteLine($"cleared={DuneBurialUtility.Depth(map, cell):R}");
+Console.WriteLine($"eligible={RM_DunesAdapter.IsCandidate(new Thing { DunesEligible = true }, map)}");
+Console.WriteLine($"exempt={RM_DunesAdapter.IsCandidate(new Thing { DunesEligible = false }, map)}");
 
 namespace Verse
 {
     public struct IntVec3 { }
     public class Map { public float AshDepth; }
-    public class Thing { }
+    public class Thing { public bool DunesEligible; }
     public static class Log { public static void Warning(string text) { } }
     public static class GenTypes
     {
@@ -297,6 +302,8 @@ namespace RimMandrake.MovingDunes
         public static Thing BuryThingsAt(IntVec3 cell, Map map, IEnumerable<Thing> things, float depth) => null;
         public static Thing BuryThingsAt(IntVec3 cell, Map map, IEnumerable<Thing> things, float depth, string provider) => null;
         public static Thing CacheAt(IntVec3 cell, Map map, string provider) => null;
+        // the sand eligibility rules (MovingDunes/Source/DuneBurialUtility.cs): this stand-in answers the thing's own mark
+        public static bool IsBurialCandidate(Thing t, Map map, float minMarketValue) => t.DunesEligible;
     }
 }
 """, encoding="utf-8")
@@ -306,12 +313,35 @@ namespace RimMandrake.MovingDunes
             cwd=REPO, capture_output=True, text=True,
             env={**os.environ, "DOTNET_CLI_UI_LANGUAGE": "en-US", "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"},
         )
-        readings = [line for line in proc.stdout.splitlines() if line.startswith(("covered=", "cleared="))]
-        ok = proc.returncode == 0 and readings == ["covered=1.5", "cleared=0"]
-        print(f"{'PASS' if ok else 'FAIL'} [ash_depth_provider]: expected covered=1.5 and cleared=0, got {readings}")
+        readings = [line for line in proc.stdout.splitlines()
+                    if line.startswith(("covered=", "cleared=", "eligible=", "exempt="))]
+        want = ["covered=1.5", "cleared=0", "eligible=True", "exempt=False"]
+        ok = proc.returncode == 0 and readings == want
+        print(f"{'PASS' if ok else 'FAIL'} [ash_depth_provider]: expected {' '.join(want)}, got {readings}")
         if proc.returncode:
             print(proc.stdout + proc.stderr)
         return ok, proc.stdout + proc.stderr
+
+
+def check_ash_burial_keeps_sand_eligibility(src: Path) -> bool:
+    """plan.md §Scope: "Keep the existing sand eligibility rules. Ash buries eligible loose, exposed supplies". The game
+    side's BuryAt builds only against the game, so this is a source read: every thing that ash buries passes
+    RM_DunesAdapter.IsCandidate (Moving Dunes' home-area, storage, forbidden and reserved exemptions; compiled and exercised
+    in ash_depth_provider). Fresh read of 0187fe656ed (2026-12-04): BuryAt had dropped it, so ash buried the colony's
+    stockpiles in its home area."""
+    text = src.read_text(encoding="utf-8")
+    head = "private void BuryAt(IntVec3 c)"
+    if head not in text:
+        print("UNMEASURED [ash_keeps_sand_eligibility]: BuryAt not found in " + str(src))
+        return False
+    body = text[text.index(head):]
+    body = body[:body.index("\n        }\n")]
+    code = "\n".join(line.split("//")[0] for line in body.splitlines())
+    if "RM_DunesAdapter.IsCandidate(" not in code:
+        print("FAIL [ash_keeps_sand_eligibility]: BuryAt buries without Moving Dunes' eligibility (RM_DunesAdapter.IsCandidate)")
+        return False
+    print("PASS [ash_keeps_sand_eligibility]: BuryAt buries only what Moving Dunes' eligibility allows")
+    return True
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -367,6 +397,7 @@ def main(argv: list[str] | None = None) -> int:
 
     ok_ash, _ = check_ash_depth_provider(dotnet, HERE / "Source" / "Game" / "DunesAdapter.cs")
     results.append(("ash_depth_provider", ok_ash))
+    results.append(("ash_keeps_sand_eligibility", check_ash_burial_keeps_sand_eligibility(HERE / "Source" / "Game" / "HeatAshSky.cs")))
 
     # 7. the game-side build keeps the runtime surface: every promised name present, generated files current
     ok_s, _ = run_step("surface", [sys.executable, str(HERE / "selftest_ignition_surface.py")], cwd=REPO)

@@ -9,7 +9,10 @@ the roof; common grass and a fresh potato seedling side by side at matched depth
 Moving Dunes caches through RM_IgnitionFixture_SandCacheWhole: S2 (a survival meal) where ash also falls, S1 (a
 survival meal) where none does; one colonist who sweeps (RM_SweepAsh) and clears sand (vanilla ClearSnow, whose driver
 clears snow and sand) with a shovel in his pack (FlowWorks' rule: no sand dug bare-handed); then rain
-(RM_IgnitionFixture_RainWhole). Samples: P1 +1400 (before the turn), P2 +4500, P3 +6600
+(RM_IgnitionFixture_RainWhole). RM_IgnitionFixture_OutsideHome over the station keeps A, B and C out of the home area:
+ash keeps Moving Dunes' sand eligibility (plan.md §Scope), which buries no item in the home area or in storage (repair
+2026-12-04, the fresh read of 0187fe656ed: pass 1 read no burial because the staged walls grew the home area over the
+stacks; the mod change that dropped the eligibility instead is undone). Samples: P1 +1400 (before the turn), P2 +4500, P3 +6600
 (the fall ended at +6000), K1 after sweeping A, K2 after sweeping S2, K3 after sweeping S1, K4 after clearing S2's sand,
 K5 after the rain. The sweeper is held (a forced Wait) from the start and after each order, and K1-K4 read once the ordered
 job has ended (K4 a cache's rare tick later); staged_sweep_ended_K1..K3 and staged_clear_ended record it, and
@@ -81,6 +84,7 @@ PAY = {"A": ("Steel", (6, 13)), "B": ("WoodLog", (6, 15)), "C": ("ComponentIndus
 GRASS, SEED, BUSH = (5, 19), (7, 19), (6, 14)
 SAND = {"S2": ((6, 23), (6, 22)), "S1": ((14, 3), (14, 2))}   # payload cell, its fixture (directly south)
 CLEAN = (2, 3)                                      # upwind of both winds, no ash
+HOME_CLEAR = (12, 13)   # OutsideHome (41 x 41 centred, the fixture def): x -8..32, z -7..33 holds the 24 x 26 station whole
 SWEEPER = (16, 20)
 EIGHTH = 1.0 / 8.0
 JOB_POLL = 60       # one game second: the grain of the wait for an ordered job's end (a reading choice)
@@ -105,6 +109,7 @@ def collect(s, rd):
         "roof": dict(thing="RM_IgnitionFixture_RoofLaneWhole", at=ROOF),
         "grass": dict(thing="Plant_Grass", at=GRASS), "seedling": dict(thing="Plant_Potato", at=SEED),
         "bush": dict(thing="Plant_Bush", at=BUSH),
+        "home_clear": dict(thing="RM_IgnitionFixture_OutsideHome", at=HOME_CLEAR),
     })
     for k, (d, c) in PAY.items():
         things["p" + k] = dict(thing=d, at=c)

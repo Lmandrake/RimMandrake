@@ -1,4 +1,17 @@
 {
+ "T_KERNEL_AND_CENSUS": {
+  "at": "2026-12-04T20:47:58Z",
+  "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py",
+  "file": "src/RimMandrake/Ignition/selftest_ignition.py",
+  "last": "IGNITION_SELFTEST: FAIL (8/9 checks passed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Game/HeatAshSky.cs\t2026-12-04 12:47:19.578864900 -0800\n+++ b/src/RimMandrake/Ignition/Source/Game/HeatAshSky.cs\t2026-12-04 12:47:19.593440100 -0800\n@@ -293,8 +293,7 @@\n             {\n                 Thing th = list[k];\n                 if (RM_AshKernel.IsBurialCandidate(th.Spawned, th.def.category == ThingCategory.Item, th.def.EverHaulable,\n-                        th.def.destroyOnDrop, map.reservationManager.IsReservedByAnyoneOf(th, Faction.OfPlayer), false)\n-                    && RM_DunesAdapter.IsCandidate(th, map))\n+                        th.def.destroyOnDrop, map.reservationManager.IsReservedByAnyoneOf(th, Faction.OfPlayer), false))\n                     buried.Add(th);\n             }\n             if (buried.Count > 0) RM_DunesAdapter.BuryAsh(c, map, buried);\n",
+  "patch_files": [
+   "src/RimMandrake/Ignition/Source/Game/HeatAshSky.cs"
+  ],
+  "patch_sha": "f79901759a588252",
+  "rc": 1,
+  "test_blob": "adb2e4acac063781a6ecbc0203cd92cf43e932a2"
+ },
  "T_SCENE_DECISIONS": {
   "at": "2026-12-04T20:02:39Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py",

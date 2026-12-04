@@ -4,6 +4,7 @@
 // mandrake.rm.biomes; Ignition holds no compile-time reference to it, so its public entries are found by name once:
 //   DuneBurialUtility.BuryThingsAt(IntVec3, Map, IEnumerable<Thing>, float [, string depthProvider])
 //   DuneBurialUtility.RegisterDepthProvider(string, Func<Map, IntVec3, float>, float)
+//   DuneBurialUtility.IsBurialCandidate(Thing, Map, float)      (the existing sand eligibility rules, kept for ash: plan.md)
 //   DuneBurialUtility.CacheAt(IntVec3, Map, string)             (the cache of one covering on a cell)
 // Absent (the mod not loaded): nothing is buried and the first call says so once.
 using System;
@@ -18,7 +19,7 @@ namespace RimMandrake.Ignition
         /// <summary>Ignition's ash as a Moving Dunes depth provider: the id each ash cache saves.</summary>
         public const string AshProvider = "mandrake.rm.ignition/ash";
 
-        private static MethodInfo bury, buryUnder, register, cacheAt;
+        private static MethodInfo bury, buryUnder, register, candidate, cacheAt;
         private static bool looked, registered;
 
         public static bool Available
@@ -35,17 +36,18 @@ namespace RimMandrake.Ignition
                         bury = t.GetMethod("BuryThingsAt", F, null, new[] { typeof(IntVec3), typeof(Map), typeof(IEnumerable<Thing>), typeof(float) }, null);
                         buryUnder = t.GetMethod("BuryThingsAt", F, null, new[] { typeof(IntVec3), typeof(Map), typeof(IEnumerable<Thing>), typeof(float), typeof(string) }, null);
                         register = t.GetMethod("RegisterDepthProvider", F);
+                        candidate = t.GetMethod("IsBurialCandidate", F, null, new[] { typeof(Thing), typeof(Map), typeof(float) }, null);
                         cacheAt = t.GetMethod("CacheAt", F, null, new[] { typeof(IntVec3), typeof(Map), typeof(string) }, null);
                     }
                     if (bury == null) Log.Warning("[Ignition] Moving Dunes' burial service is not loaded: sand caches are not made");
-                    if (buryUnder == null || register == null || cacheAt == null)
+                    if (buryUnder == null || register == null || candidate == null || cacheAt == null)
                         Log.Warning("[Ignition] Moving Dunes has no depth-provider burial: ash buries nothing");
                 }
                 return bury != null;
             }
         }
 
-        public static bool AshAvailable => Available && buryUnder != null && register != null && cacheAt != null;
+        public static bool AshAvailable => Available && buryUnder != null && register != null && candidate != null && cacheAt != null;
 
         /// <summary>Bury `things` at `cell` in one Moving Dunes SAND cache with `depth` of sand forced on the cell.</summary>
         public static bool Bury(IntVec3 cell, Map map, List<Thing> things, float depth)
@@ -63,6 +65,11 @@ namespace RimMandrake.Ignition
             Func<Map, IntVec3, float> depth = (m, c) => RM_IgnitionMapComponent.Of(m)?.AshDepthAt(c) ?? 0f;
             register.Invoke(null, new object[] { AshProvider, depth, (float)RM_AshKernel.RevealDepth });
         }
+
+        /// <summary>Moving Dunes' eligibility, kept for ash (plan.md §Scope: "Keep the existing sand eligibility rules"): a
+        /// loose, wild, unclaimed item: not stored, not in the home area, not forbidden or reserved by the player.</summary>
+        public static bool IsCandidate(Thing t, Map map) =>
+            AshAvailable && (bool)candidate.Invoke(null, new object[] { t, map, 0f });
 
         /// <summary>Bury `things` under ash at `cell`: an ash cache (merging with one already there), the sand grid untouched.</summary>
         public static bool BuryAsh(IntVec3 cell, Map map, List<Thing> things)
