@@ -4,7 +4,7 @@
   `narrow_back_views_kept_sheet_2026-12-03` (in `Transient/biome_ffar/`). Rebuild on any clone with `art_sheet.py
   --subjects $(cat sheet_defs.txt) --reopen $(cat sheet_defs.txt) --references sheet_refs.json --question
   sheet_question.json --hide-sets _Meat_ --name narrow_back_views_kept --label "Kept creatures whose back or front view
-  is drawn narrower" --lead "<p>…</p>"`. On a machine without Archmagi's paths set RM_GAME_USERDATA, RM_VANILLA_TEX and
+  is drawn narrower" --lead "<p>…</p>"` (the exact command, lead included, is `build_sheet.sh`; the sheet's img/ files are not in git, so another machine rebuilds before it serves). On a machine without Archmagi's paths set RM_GAME_USERDATA, RM_VANILLA_TEX and
   ARTPIPE_STATE_DIR first.
 - `../src/...`: the widened candidates that the sheet offers. They widen owner-kept pictures, so they are not installed:
   replacing a kept picture is his act 2.
