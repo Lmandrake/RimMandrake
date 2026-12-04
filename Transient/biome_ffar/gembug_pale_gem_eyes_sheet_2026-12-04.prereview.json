@@ -1,0 +1,20 @@
+{
+ "sheet": "gembug_pale_gem_eyes_sheet_2026-12-04.html",
+ "looked_by": "judge:claude-opus-5-5",
+ "when": "2026-12-04T07:06:02-0800",
+ "caught": "nothing: the pale-gem render (column E) passed a naive Opus judge in all three facings; the row's other columns are the shipped green/red/yellow sets and history, picked per colour set",
+ "criteria": [
+  "renders, and is recognisable as the named thing",
+  "every candidate in a question depicts the same object",
+  "coupled states are offered as sets",
+  "does not repeat a ruling he already made"
+ ],
+ "rows": {
+  "RM_Gembug": {
+   "fp": "1b33dd1efce88c81",
+   "verdict": "OK",
+   "note": "naive Opus judge (rm-judge, did not make the art), 2026-12-04: render deeps_gembug_eyes_v1 shows the same creature as the kept blue set in east, north and south, eyes changed to pale blue gems, no smears, limb or size drift; north shows no eyes in either; verdict OFFER. Polish only: the render's tint is slightly cooler. No canon in the library for this invented creature. One creature; picks are per colour set (Blue, Green, Red, Yellow), each column depicts the Gembug."
+  }
+ },
+ "dropped": []
+}

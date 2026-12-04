@@ -175,6 +175,14 @@
   ],
   "source": "Soil -> Terrain/Surfaces/Soil (Soil.png, mean of 1048576 opaque px)"
  },
+ "SUBJECTS_gembug_pale_gem_eyes": {
+  "rgb": [
+   93,
+   76,
+   62
+  ],
+  "source": "Soil -> Terrain/Surfaces/Soil (Soil.png, mean of 1048576 opaque px)"
+ },
  "SUBJECTS_narrow_back_views_kept": {
   "rgb": [
    93,

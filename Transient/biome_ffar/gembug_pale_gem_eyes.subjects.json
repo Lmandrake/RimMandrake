@@ -1,0 +1,65 @@
+{
+ "schema": 1,
+ "generated": "2026-12-04T07:01:46-0800",
+ "git_head": null,
+ "biome_order": [
+  "SUBJECTS_gembug_pale_gem_eyes"
+ ],
+ "biomes": {
+  "SUBJECTS_gembug_pale_gem_eyes": {
+   "label": "Gembug: pale blue gem eyes",
+   "slug": "gembug_pale_gem_eyes",
+   "subjects": true,
+   "ground_terrain": "Soil",
+   "title": "Gembug: pale blue gem eyes \u2014 game art",
+   "lead_html": "<p>On the Lantern Deeps sheet of 2026-10-05 you kept the blue Gembug and wrote: <i>I like it but the eyes are too warm-blood-style. Make them more like pale blue gems.</i> The render <b>deeps_gembug_eyes_v1</b> changes only the eyes. Your keep protects the live picture, so only your pick installs the render. Pick its column to install it; leave the row as it is to keep the eyes that ship now. After a pick, the green, red and yellow Gembugs get the same eyes from the picked blue.</p>",
+   "rows": [
+    {
+     "key": "RM_Gembug",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "gembug",
+     "defNames": [
+      "RM_Gembug"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [
+      "deeps_gembug_eyes_v1_east",
+      "deeps_gembug_eyes_v1_north",
+      "deeps_gembug_eyes_v1_south"
+     ],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Blue/Jewelbug",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Gembug"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Gembug found"
+     },
+     "reopen": true
+    }
+   ],
+   "recommend": {
+    "deeps_gembug_eyes_v1": "your sheet note of 2026-10-05 on this picture: \"I like it but the eyes are too warm-blood-style. Make them more like pale blue gems.\" This render changes only the eyes."
+   }
+  }
+ }
+}

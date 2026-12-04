@@ -1,0 +1,144 @@
+{
+ "biome": "SUBJECTS_gembug_pale_gem_eyes",
+ "built": "2026-12-04T07:05:11-0800",
+ "census": "Transient/biome_ffar/gembug_pale_gem_eyes.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 22 mods \u2014 a test list): 315 active",
+ "noncanonOptions": {},
+ "rows": {
+  "RM_Gembug": {
+   "columns": {
+    "A": {
+     "east": "09ea2845f712e69ccf7f38057b46b860fe35823657fb576fa5b7577df1cdaf4f",
+     "north": "3c7321a5331cef1a509327b1c1c8d0fbe82f64005f15192566d0843df660a334",
+     "south": "b0aa5261295e3fcbd7b61395b7521502927b6ca32cd5d9961a11d980242af58c"
+    },
+    "B": {
+     "east": "09ea2845f712e69ccf7f38057b46b860fe35823657fb576fa5b7577df1cdaf4f",
+     "north": "4fe4f2b1eb78fddec42f0f0f33f6acd1f2b72fd09318b966a857de0b4e3e1dc4",
+     "south": "86c21cd513be958bc8ba859d8a594427979a2674abfeedc96769cd0e18cbdee1"
+    },
+    "C": {
+     "east": "09ea2845f712e69ccf7f38057b46b860fe35823657fb576fa5b7577df1cdaf4f",
+     "north": "4fe4f2b1eb78fddec42f0f0f33f6acd1f2b72fd09318b966a857de0b4e3e1dc4",
+     "south": "d76493927509020f2639ea6c904db24e97fdb716fa8fa6135efc99bbbbc10e8a"
+    },
+    "D": {
+     "east": "09ea2845f712e69ccf7f38057b46b860fe35823657fb576fa5b7577df1cdaf4f",
+     "north": "4fe4f2b1eb78fddec42f0f0f33f6acd1f2b72fd09318b966a857de0b4e3e1dc4",
+     "south": "b0aa5261295e3fcbd7b61395b7521502927b6ca32cd5d9961a11d980242af58c"
+    },
+    "E": {
+     "east": "e7df7f4ca206018ccfcdee85bbd00502a95596ffa84c6933bf7f8ab325c57def",
+     "north": "e6db323954bee911a9d16c426c212cd20e9c152a3427721cbc210188f8c3c691",
+     "south": "5ba8d22e8c76ceb56169084303e9836f9d2292acae23ab514f9c3306802ec0e6"
+    },
+    "F": {
+     "east": "c49d8ab958ad33770b02ac17c6d03796fc1f04fd5e8af151a208e98e8b63b19f",
+     "north": "32ad3b9cd333f7e2f5a4bb1be9feef0b3e11827cd7258c60fd5c7d463bf554c9",
+     "south": "01a1f1812d5d6832d2a91777d89a448c5cc60d8861a216fa62b4bc205bdd9a93"
+    },
+    "G": {
+     "east": "42184c653334cdbdaaf356cddc15d8c15d7b0b0ee485d679a2fa50196d6737dd",
+     "north": "11d62aa0ead3784c1834eccc7a46ac30e108b880c6a808b65478ef5f4a820c9d",
+     "south": "d1a4cc2b5da5bdcea1bfc0e9d4b02fc7839f3b129420dd1bc3e51056ed74d7f3"
+    },
+    "H": {
+     "east": "42184c653334cdbdaaf356cddc15d8c15d7b0b0ee485d679a2fa50196d6737dd",
+     "north": "fb9c3dec3d7fdba503419418f3c82df44e1d288c323b29b6d3d2b0f10fbbd580",
+     "south": "858704b6081e8e46408a4edc7571187cc694be3a15a3ff0f3f7c01cfe50522ca"
+    },
+    "I": {
+     "east": "e042bd7e2e244bed045c6735637365f111950a73afb6c24ac353d63def096d5e",
+     "north": "09212e5595c82431a2f2c82ea6a65a2d0375ddc7939a52eebe2b5571baeb2a98",
+     "south": "9c3b1c50b68d5bddd9c3447a54eb2d20838102ba5410d13f39f1352fb969f3c1"
+    },
+    "J": {
+     "east": "d526d9652abdcd7b2beef5397065ec0d9320e35fad08f72faaa8a04b858f0c46",
+     "north": "3c8d0707a7b5012dc24a6a5e4d44bc95eb5a9a0822a5cb8745c4f15d24e5ca2e",
+     "south": "78778a7045f1fa0794975af2100eab71e9f6d41d5496445b755a1747999b0559"
+    },
+    "K": {
+     "east": "d526d9652abdcd7b2beef5397065ec0d9320e35fad08f72faaa8a04b858f0c46",
+     "north": "70d9604d24ad454677a6f4dcd2ee9617bb828d8c1d192a0c593905dc1cf81dc3",
+     "south": "dc09c4df2fd6a84ad2d81d022507fa78221ff08c82cfe88dba021ae27bc7684b"
+    },
+    "L": {
+     "east": "775277ddc032928c0f30978f2b3f18b0a94851b682b4fc5e2f0f243c7a5142d9",
+     "north": "4df690cf66b4e20227b757c8d8bd827e6711814beecb6190502a7e2c4191f7a2",
+     "south": "c231a0721516b7cf1016df8f9bbb192fb62612d19a33943cc02804a427d407a9"
+    },
+    "M": {
+     "east": "a1f6138ad5cac49fea48ae3c7f8bba0e719b9e13a383b5e44b0a70ee2ed1aa89",
+     "north": "4df690cf66b4e20227b757c8d8bd827e6711814beecb6190502a7e2c4191f7a2",
+     "south": "c231a0721516b7cf1016df8f9bbb192fb62612d19a33943cc02804a427d407a9"
+    },
+    "N": {
+     "east": "a1f6138ad5cac49fea48ae3c7f8bba0e719b9e13a383b5e44b0a70ee2ed1aa89",
+     "north": "39ec8477dc89734a688534004bc8b0f81e2cee42b709c985a82685773a4eb1be",
+     "south": "87aba9f44e887916ed8b812b59a7bfa58190c2ca3d46cff6784b6121e52a9672"
+    }
+   },
+   "graphic_of": {
+    "A": "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Blue/Jewelbug",
+    "B": "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Blue/Jewelbug",
+    "C": "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Blue/Jewelbug",
+    "D": "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Blue/Jewelbug",
+    "E": "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Blue/Jewelbug",
+    "F": "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Red/Jewelbug",
+    "G": "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Red/Jewelbug",
+    "H": "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Red/Jewelbug",
+    "I": "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Green/Jewelbug",
+    "J": "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Green/Jewelbug",
+    "K": "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Green/Jewelbug",
+    "L": "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Yellow/Jewelbug",
+    "M": "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Yellow/Jewelbug",
+    "N": "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Yellow/Jewelbug"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 LanternDeeps",
+    "B": "history LanternDeeps 2026-10-03",
+    "C": "history LanternDeeps 2026-10-16",
+    "D": "history LanternDeeps 2026-10-16",
+    "E": "render deeps_gembug_eyes_v1",
+    "F": "IN GAME \u2014 LanternDeeps",
+    "G": "render standtall_b1_jewelbug",
+    "H": "history LanternDeeps 2026-10-03",
+    "I": "IN GAME \u2014 LanternDeeps",
+    "J": "render standtall_b1_jewelbug_e043a793",
+    "K": "history LanternDeeps 2026-10-03",
+    "L": "IN GAME \u2014 LanternDeeps",
+    "M": "render standtall_b1_jewelbug_8a15a50e",
+    "N": "history LanternDeeps 2026-10-03"
+   },
+   "pools": [
+    "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Blue/Jewelbug",
+    "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Green/Jewelbug",
+    "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Red/Jewelbug",
+    "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Yellow/Jewelbug"
+   ],
+   "res": "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Gembug/Blue/Jewelbug",
+   "reserved": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "shownBase": [],
+   "subject_key": "gembug"
+  }
+ },
+ "sheetId": "gembug_pale_gem_eyes_sheet_2026-12-04",
+ "snapshotId": "fd719da853d6782c"
+}
