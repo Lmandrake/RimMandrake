@@ -1,0 +1,4 @@
+While a mod's open in-game visit holds only a builder's early rows, put no file of your own in version/in_game/visit_<N>/: any file there other than the test lane's rows, the early look's grid key and a fresh reader's fix_reviews.jsonl reads the visit as driven, so maturation.py live-row sends every later row to visit N+1 and the exit reads no_exit_block. Measured on Ignition 2026-12-04: an evidence folder in visit_1/ sent 19 live rows to visit 2 (undone before commit); 13 rows of 2026-12-03 still sit in visit 2 from the early-look key. Keep evidence in version/evidence/.
+distinct: that lesson is the order in which rows are read; this one is which visit a row joins when a file sits in the visit folder
+item: RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR
+home: skills/live-debugging-proof-harness/SKILL.md
