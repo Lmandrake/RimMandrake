@@ -1,0 +1,18 @@
+# Targets that our mods find at run time, named by hand (README.md). Type|Method, or Type|* for every method of the
+# type and of its nested (compiler-made) types.
+Verse.SectionLayer_SunShadows|Regenerate
+RimWorld.OverlayDrawer|*
+Verse.DrawBatch|*
+Verse.RegionMaker|*
+RimWorld.JobDriver_PlantWork|*
+RimWorld.JobGiver_OptimizeApparel|ApparelScoreRaw
+RimWorld.Plant|Print
+Verse.Pawn_DrawTracker|get_DrawPos
+RimWorld.CompBandNode|PostDraw
+Verse.MouseoverReadout|MouseoverReadoutOnGUI
+Verse.CellInspectorDrawer|DrawMapInspector
+Verse.CompHeatPusher|get_ShouldPushHeatNow
+RimWorld.CompPowerPlant|UpdateDesiredPowerOutput
+RimWorld.CompRefuelable|CompTick
+RimWorld.WorkGiver_Warden_Feed|JobOnThing
+RimWorld.WorkGiver_Warden_DeliverFood|JobOnThing

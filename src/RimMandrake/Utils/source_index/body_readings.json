@@ -1,0 +1,12 @@
+{
+  "_doc": "One agent's reading of each game method body that GameVersionDiff marked 'changed' (decompiled C# differs between 1.6.4871 and 1.7.5028), read side by side on 2026-12-03. diff_tables.py prints the verdict beside the row. A method that is not here and reads 'changed' prints UNREAD.",
+  "RimWorld.CompRottable::CompInspectStringExtra": {"verdict": "compiler noise", "why": "string.Format became an interpolated string"},
+  "RimWorld.CompLowPowerInSpace::CompInspectStringExtra": {"verdict": "compiler noise", "why": "string.Format became an interpolated string"},
+  "RimWorld.CompRefuelable::CompInspectStringExtra": {"verdict": "compiler noise", "why": "a local renamed (arg to value)"},
+  "Verse.Graphic_Flicker::DrawWorker": {"verdict": "compiler noise", "why": "a local renamed; a Vector3 joined to a string without an explicit ToString()"},
+  "Verse.Pawn::GetInspectString": {"verdict": "compiler noise", "why": "string.Format became an interpolated string"},
+  "Verse.AI.Pawn_JobTracker::StartJob": {"verdict": "compiler noise", "why": "a string concatenation became an interpolated string; a local renamed"},
+  "Verse.GlobalTextureAtlasManager::BakeStaticAtlases": {"verdict": "REAL CHANGE", "why": "1.7 sorts the build queue, pads each texture by 8 pixels, loads atlases from a cache, and then evicts the source textures of the static atlases (EvictAtlasSourceTextures, Waylith.Rendering.Texture2D.EndDeferredLoading)"},
+  "Verse.DrawBatch/BatchKey::.ctor": {"verdict": "compiler noise", "why": "(renderInstanced ? 1 : 0) << 8 became an unsigned shift with a cast"},
+  "RimWorld.JobDriver_PlantWork/<MakeNewToils>d__11::System.IDisposable.Dispose": {"verdict": "compiler noise", "why": "the iterator's Dispose now clears its captured fields and state"}
+}
