@@ -1,0 +1,3 @@
+An image-model rear redraw of a creature adds limbs or tails that the lint cannot see: 5 of 20 first drawings on 2026-12-04 had 6 legs for 4 (Harrok), 4 legs on a tripod (Knocker), two tails (Dessicated TaozinGrub, WoolamanderYoung) or an extra limb pair (GutkurrVariant). Blind judges caught each one by counting legs and tails. State the exact limb and tail count in the prompt. When a second redraw still adds a tail, give the model its own drawing and ask it to remove only that part; a fresh redraw repeated the fault twice.
+item: RIMMANDRAKE_REDRAW_NARROW_BACK_VIEWS_OF_UNKEPT_CREATURES
+home: skills/generating-rimworld-sprites
