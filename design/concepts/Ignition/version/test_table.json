@@ -648,6 +648,30 @@
         "result": "PASS",
         "last": "SCENES: PASS (18 scenes read, 0 problems)"
       }
+    },
+    "embers/broad_fire_throws_farther_in_held_gale": {
+      "id": "embers/broad_fire_throws_farther_in_held_gale",
+      "kind": "offline",
+      "stage": "3",
+      "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
+      "file": "src/RimMandrake/Ignition/Source/SelfTest/KernelTests.cs",
+      "observes": "The embers bar's 'arc ... as the fire strengthens': in the same held gale (winds 12, 17.93, 24), embers of a broad fire land farther than those of a small fire over 30 paired seeds (the live max-vs-max read cannot separate this; sc_embers DROPPED heat_changes_reach, polish.md record).",
+      "reads": [
+        "src/RimMandrake/Ignition/Source/Kernel/RM_EmberKernel.cs",
+        "src/RimMandrake/Ignition/Source/SelfTest/KernelTests.cs"
+      ],
+      "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only embers",
+      "runs_today": {
+        "ran": true,
+        "rc": 0,
+        "seconds": 3.13,
+        "last": "PASS [csharp_kernels:embers]: IGNITION_KERNELS (embers): PASS (8/8 passed, 0 failed)",
+        "at": "2026-12-04T10:27:20Z",
+        "result": "PASS",
+        "build": "a578ad6f7ec0201816ef",
+        "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only embers",
+        "margins": []
+      }
     }
   },
   "bars": [
