@@ -70,11 +70,12 @@ B_EAST, C_EAST = _block(BURN["B"], 2), _block(BURN["C"], 2)
 
 
 def _beyond(lane):
-    if lane == "foam":
-        return [(x, 60) for x in range(43, 47)]
+    """The cells beyond a lane's break: both rows of a two-wide lane, so a crossing confined to its second row is read
+    (fresh read of 169c559a2d7, 2026-12-04: the bare lane's z11 was never probed)."""
     if lane in LANES1:
         return [(x, LANES1[lane]) for x in range(33, 37)]
-    return [(x, LANES2[lane]) for x in range(34, 38)]
+    xs = range(43, 47) if lane == "foam" else range(34, 38)
+    return [(x, z) for z in (LANES2[lane], LANES2[lane] + 1) for x in xs]
 
 
 BEYOND = ("foil", "wet", "bare", "spent", "foam", "crewwet", "crewbare", "twin")
@@ -335,10 +336,14 @@ def _good():
 
 
 GOOD = _good()
-_RUN = [T + 3500 + 50 * k for k in range(4)]
+_N2 = len(_beyond("bare"))                            # the cells beyond a two-wide break: both rows
+_RUN = [T + 3500 + 50 * k for k in range(_N2)]
+_ROW2 = [-1] * (_N2 // 2) + [T + 4000] + [-1] * (_N2 // 2 - 1)   # one cell of the second row only
 PLANTS = {
     # a dead source makes every break look effective: the foil never crosses
-    "dead_source": {"break.foil.spread": [-1, -1], "beyond.foil.spread": [-1] * 4, "beyond.foil.lit": [-1] * 4},
+    "dead_source": {"break.foil.spread": [-1, -1], "beyond.foil.spread": [-1] * _N2, "beyond.foil.lit": [-1] * _N2},
+    # direct spread crosses the bare break on its second row only (the row the scene once left unread)
+    "bare_crosses_second_row": {"beyond.bare.spread": _ROW2, "beyond.bare.lit": _ROW2},
     # wetness as the only brake: the bare and the spent lanes carry the front straight on
     "wetness_only_brake": {"beyond.bare.spread": _RUN, "beyond.bare.lit": _RUN,
                            "beyond.spent.spread": _RUN, "beyond.spent.lit": _RUN},
@@ -355,8 +360,8 @@ PLANTS = {
     # native sources ignore the eligibility law: the free fire lights the wet cell
     "native_bypass": {"native": [T + 40, T + 90]},
     # ember lighting booked as direct spread: a beyond cell carries both records
-    "ember_as_spread": {"beyond.bare.spread": [T + 4000, -1, -1, -1], "beyond.bare.ember": [T + 4000, -1, -1, -1],
-                        "beyond.bare.lit": [T + 4000, -1, -1, -1]},
+    "ember_as_spread": {"beyond.bare.spread": [T + 4000] + [-1] * (_N2 - 1), "beyond.bare.ember": [T + 4000] + [-1] * (_N2 - 1),
+                        "beyond.bare.lit": [T + 4000] + [-1] * (_N2 - 1)},
     # a calm fire with a head: one side runs four times as fast
     "calm_head": {"calm.e": T + 400, "calm.w": T + 1500},
 }

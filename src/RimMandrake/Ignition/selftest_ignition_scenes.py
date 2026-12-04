@@ -319,6 +319,32 @@ class ReadingRegressions(unittest.TestCase):
                 # Later diagnostics may also read r.dose.
                 self.assertEqual(session.retreat_reads[:2], [0, 1200])
 
+    def test_ash_a_refused_order_is_no_sweep(self):
+        """Fresh read of 169c559a2d7 (2026-12-04): a refused K3 sweep order leaves the sweeper on his Wait, the first poll
+        reads 'not RM_SweepAsh', and staged_sweep_ended_K3 read true, so the sand-only cache passed its sweep control with
+        no sweep. Each order's job is read at once after the order (TryTakeOrderedJob starts an ordered job on an
+        interruptible pawn in the same call); a job that is not the order makes its staged row INVALID, never a PASS."""
+        import sc_ash as ash
+        self.assertEqual(K.verdict_of(ash.decide(dict(ash.GOOD))), "PASS")
+        for ph, staged in (("K1", "staged_sweep_started_K1"), ("K2", "staged_sweep_started_K2"),
+                           ("K3", "staged_sweep_started_K3"), ("K4", "staged_clear_started")):
+            with self.subTest(order=ph):
+                r = dict(ash.GOOD)
+                r[ph + ".job_started"] = "Wait_MaintainPosture"
+                rows = ash.decide(r)
+                row = next((x for x in rows if x["id"].split(":")[-1] == staged), None)
+                self.assertIsNotNone(row, "no staged row %s: a refused %s order reads as a sweep that ran" % (staged, ph))
+                self.assertEqual(row["verdict"], "INVALID")
+                self.assertNotEqual(K.verdict_of(rows), "PASS")
+
+    def test_fire_edge_each_two_wide_break_is_probed_on_both_rows(self):
+        """Fresh read of 169c559a2d7 (2026-12-04): direct spread confined to the second row of a two-wide break (the bare
+        lane's z11) passed bare_holds and spread_ember_apart, whose cells beyond the break lay on the first row only."""
+        import sc_fire_edge as fe
+        for lane, z in fe.LANES2.items():
+            with self.subTest(lane=lane):
+                self.assertEqual({c[1] for c in fe._beyond(lane)}, {z, z + 1})
+
     def test_breathing_lane_walls_are_staged_unowned(self):
         """A lane wall the player owns is a roof holder: vanilla's AutoBuildRoofAreaSetter marks the closed room it bounds for
         roofing and free colonists roof it (live pass 3 dn_calm_air, 2026-12-03: lane 0 became one sealed room near +2820 and

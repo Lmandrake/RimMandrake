@@ -12,7 +12,8 @@ clears snow and sand) with a shovel in his pack (FlowWorks' rule: no sand dug ba
 (RM_IgnitionFixture_RainWhole). Samples: P1 +1400 (before the turn), P2 +4500, P3 +6600
 (the fall ended at +6000), K1 after sweeping A, K2 after sweeping S2, K3 after sweeping S1, K4 after clearing S2's sand,
 K5 after the rain. The sweeper is held (a forced Wait) from the start and after each order, and K1-K4 read once the ordered
-job has ended (K4 a cache's rare tick later); staged_sweep_ended_K1..K3 and staged_clear_ended record it. Vanilla's sand
+job has ended (K4 a cache's rare tick later); staged_sweep_ended_K1..K3 and staged_clear_ended record it, and
+staged_sweep_started_K1..K3 and staged_clear_started record that each order started its job (read at once). Vanilla's sand
 depth on S1 and S2 (map.sandGrid.depthGrid) is read beside each sand read: it only re-classes a FAIL whose cause it names. The rain (Fixtures.cs case Rain, added 2026-12-03; pass 1 had no case, so no rain fell) holds
 vanilla Rain at full rate from placement to +4000 and K5 reads at +4500: about 67 air steps of 0.012 wash about 0.8
 (RM_AshKernel.RainClearPerStep), while B needs at most 0.63 (its pass-1 path cost 8 is vanilla Medium, under 0.75, down
@@ -158,6 +159,11 @@ def collect(s, rd):
     def order(ph, job, cell):
         """the sweeper's ordered job, waited for until it ends (JOB_POLL up to JOB_CAP), then he is held where he stands"""
         s.act.job("sweeper", job, cell=rd.at(cell))
+        # repair 2026-12-04 (fresh read of 169c559a2d7): a refused order leaves him on his Wait, the first poll reads "not
+        # the order", and the read went on as if the job had run (K3: the sand-only cache passed its sweep control with no
+        # sweep). TryTakeOrderedJob starts an ordered job on an interruptible pawn in the same call (EnqueueFirst, then
+        # EndJobWith InterruptForced), so the job read at once names it; staged_sweep_started_* / staged_clear_started
+        rd.read("%s.job_started" % ph, "sweeper", "jobs.curJob.def.defName")
         waited = 0
         while waited < JOB_CAP:
             K.play(s, JOB_POLL)
@@ -252,6 +258,12 @@ def decide(readings):
                      "ClearSnow)", lambda j: j != "ClearSnow", "K4.sweeper_job")
     swept = {ph: R.staged("staged_sweep_ended_" + ph, "the sweeper's ash sweep had ended when %s read it (his job is no longer "
                           "RM_SweepAsh)" % ph, lambda j: j != "RM_SweepAsh", ph + ".sweeper_job") for ph in ("K1", "K2", "K3")}
+    # an order the game refused ran no job: its reads are no reading of a sweep or a clear (fresh read of 169c559a2d7)
+    started = {ph: R.staged("staged_sweep_started_" + ph, "the %s sweep order started the sweep (his job read at once after "
+                            "the order is RM_SweepAsh)" % ph, lambda j: j == "RM_SweepAsh", ph + ".job_started")
+               for ph in ("K1", "K2", "K3")}
+    started["K4"] = R.staged("staged_clear_started", "the K4 sand clear order started the clear (his job read at once after "
+                             "the order is ClearSnow)", lambda j: j == "ClearSnow", "K4.job_started")
     R.staged("staged_matched_plants", "grass and seedling lie under matched ash (depths within one eighth of each other, P3)",
              lambda g, sd: g > 0 and sd > 0 and abs(g - sd) <= EIGHTH * max(g, sd), "P3.grass.depth", "P3.seedling.depth")
     R.check("drift_east", "before the turn ash lands downwind: the east ring's mean beats the west's and the north's",
@@ -299,6 +311,8 @@ def decide(readings):
     reveal = R.rows[-1]
     if reveal["verdict"] == "FAIL" and pack["verdict"] == "INVALID":
         reveal["verdict"], reveal["text"] = "INVALID", reveal["text"] + " -- no shovel in the pack: the clear was refused"
+    elif reveal["verdict"] in ("FAIL", "UNMEASURED") and started["K4"]["verdict"] == "INVALID":
+        reveal["verdict"], reveal["text"] = "INVALID", reveal["text"] + " -- the clear order started no clear"
     elif reveal["verdict"] in ("FAIL", "UNMEASURED") and ended["verdict"] == "INVALID":
         reveal["verdict"], reveal["text"] = "INVALID", reveal["text"] + " -- the clear had not ended when K4 read it"
     elif reveal["verdict"] == "FAIL" and _sand(R, "K4.S2.sand") is not None and _sand(R, "K4.S2.sand") > SAND_REVEAL:
@@ -315,7 +329,9 @@ def decide(readings):
     # the K1-K3 rows read on a sweep that ended; a sweep still running makes them INVALID, never FAIL (pass 4)
     for row in R.rows:
         ph = next((p for p in ("K1", "K2", "K3") if row["id"].split(":")[-1] in _READS_AT[p]), None)
-        if ph and row["verdict"] in ("FAIL", "UNMEASURED") and swept[ph]["verdict"] == "INVALID":
+        if ph and row["verdict"] in ("FAIL", "UNMEASURED") and started[ph]["verdict"] == "INVALID":
+            row["verdict"], row["text"] = "INVALID", row["text"] + " -- the %s sweep order started no sweep" % ph
+        elif ph and row["verdict"] in ("FAIL", "UNMEASURED") and swept[ph]["verdict"] == "INVALID":
             row["verdict"], row["text"] = "INVALID", row["text"] + " -- the %s sweep had not ended when it was read" % ph
     return R.rows
 
@@ -378,6 +394,8 @@ def _good():
     g["K4.sweeper_job"] = "Wait_MaintainPosture"   # pass 3: the job the act tool gave him after the clear's end
     g.update({"K1.sweeper_job": "Wait_MaintainPosture", "K2.sweeper_job": "Wait_MaintainPosture",
               "K3.sweeper_job": "Wait_MaintainPosture"})
+    g.update({"K1.job_started": "RM_SweepAsh", "K2.job_started": "RM_SweepAsh", "K3.job_started": "RM_SweepAsh",
+              "K4.job_started": "ClearSnow"})
     g.update({"K4.S2.sand": 0.0, "K3.S1.sand": 1.0, "K5.S1.sand": 0.95, "P2.S2.sand": 1.0, "P2.S1.sand": 1.0, "K2.S2.sand": 1.0})
     g.update({"P3.A.path": 12, "P3.clean.path": 0, "K1.A.path": 0, "K5.B.path": 0, "K2.S2.depth": 0.0})
     for k in ("shot.P1", "shot.P3", "shot.K1", "shot.K5"):
