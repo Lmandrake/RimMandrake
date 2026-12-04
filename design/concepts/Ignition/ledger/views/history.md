@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":2648,"HOLDER.run-1796262080":2188} body_sha256=dd55948eefe832b10e2269119623702ad505932743e869130aafa25c07c7f060 -->
-# Ignition — mod ledger history (86 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":2648,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713} body_sha256=768f25f5144e9f6c1e10a2dbf8ac41c4b837c29218314f4b28ea72ae3007217d -->
+# Ignition — mod ledger history (98 events, merged across shards)
 
 - 2026-12-02T20:23:40Z BACKFILL#1 version.open version v0.1.0: Design Version 0.1.0, locked on 2026-12-01 by pipeline; UNMEASURED of 18 bars met at the lock
 - 2026-12-02T20:23:40Z BACKFILL#2 spend spend v0.1.0: 
@@ -87,3 +87,15 @@
 - 2026-12-04T02:01:31Z DISPATCH#6 stage.accepted stage v0.1.0: 
 - 2026-12-04T16:58:52Z DISPATCH#7 lease.grant lease v0.1.0: 
 - 2026-12-04T16:58:52Z DISPATCH#8 run.start run v0.1.0: 
+- 2026-12-04T17:04:16Z HOLDER.run-1796403488#1 lease.renew lease v0.1.0: 
+- 2026-12-04T17:24:17Z HOLDER.run-1796403488#2 lease.renew lease v0.1.0: 
+- 2026-12-04T17:44:21Z HOLDER.run-1796403488#3 lease.renew lease v0.1.0: 
+- 2026-12-04T18:04:26Z HOLDER.run-1796403488#4 lease.renew lease v0.1.0: 
+- 2026-12-04T18:24:21Z HOLDER.run-1796403488#5 lease.renew lease v0.1.0: 
+- 2026-12-04T18:44:20Z HOLDER.run-1796403488#6 lease.renew lease v0.1.0: 
+- 2026-12-04T19:04:19Z HOLDER.run-1796403488#7 lease.renew lease v0.1.0: 
+- 2026-12-04T19:24:23Z HOLDER.run-1796403488#8 lease.renew lease v0.1.0: 
+- 2026-12-04T19:44:21Z HOLDER.run-1796403488#9 lease.renew lease v0.1.0: 
+- 2026-12-04T20:04:22Z HOLDER.run-1796403488#10 lease.renew lease v0.1.0: 
+- 2026-12-04T20:24:26Z HOLDER.run-1796403488#11 lease.renew lease v0.1.0: 
+- 2026-12-04T20:28:53Z HOLDER.run-1796403488#12 session.checkpoint session v0.1.0: 

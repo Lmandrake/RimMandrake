@@ -1,11 +1,12 @@
 {
  "_view": {
-  "body_sha256": "94693ef1e97d1745c4798314ac344262d797fc355111b7f35717af13b7f4f295",
+  "body_sha256": "82e466823f8da1ed1e4e5384cdc8bd70d0449a0fd7ad8c01013b783a4e99af71",
   "reducer": 1,
   "shards": {
    "BACKFILL": 52164,
    "DISPATCH": 2648,
-   "HOLDER.run-1796262080": 2188
+   "HOLDER.run-1796262080": 2188,
+   "HOLDER.run-1796403488": 3713
   }
  },
  "state": {
@@ -211,11 +212,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1796262080",
-   "done": "19 scene modules in src/RimMandrake/Ignition/scenes/, runtime_surface.md, T_SCENE_DECISIONS proof (469 rows, 149 plants, red seen); bars not runnable 18 -> 0; 19 scenes UNRUN (no game-side build to load); fresh reader repairs at e7e2f4cb6f",
-   "next": "Build the runtime to runtime_surface.md (RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR), deploy, run each scene red-first",
-   "ruled_out": "small_list tier refusal for mandrake_rm_ignition is machine state (deployed on no game), not a defect",
-   "ts": "2026-12-03T03:28:12Z"
+   "by": "HOLDER.run-1796403488",
+   "done": "visit 1 on ArchSmall: 17 stage-6 checks + whole_fire SUCCESS, build match passes; walk save IGNITION_0.1.0_WALK_LABELLED; record visit_1/SUMMARY.md",
+   "next": "Steward: fresh-read builder fixes 5a451250, d762a805, 0187fe65 into visit_1/fix_reviews.jsonl",
+   "ruled_out": "sc_breathing gas-arm FAIL was the check, not the mod (warned 2220, collapsed 7440)",
+   "ts": "2026-12-04T20:28:53Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -307,7 +308,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 86,
+  "events": 98,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -648,7 +649,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-04T16:58:52Z",
+   "last": "2026-12-04T20:28:53Z",
    "lease": "run-1796403488",
    "released": false,
    "token": 2
@@ -660,7 +661,8 @@
   "shards": [
    "BACKFILL",
    "DISPATCH",
-   "HOLDER.run-1796262080"
+   "HOLDER.run-1796262080",
+   "HOLDER.run-1796403488"
   ],
   "spend_tokens": 0,
   "spend_usd": 0.0,
