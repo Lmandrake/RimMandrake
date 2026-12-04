@@ -12,7 +12,6 @@
    "observes": "Capture wind and visible motion at each reader in ordinary wind, a strong gust, calm and the settled turn. Compare weather samples with the declared prevailing bearing enabled and absent under the same repeatable forcing. Stage two non-compass bearings within the same ordinary sector at matched strength, then hold a bearing through a gust and lull. Capture wind-facing readers, the plume and a declared fountain spray at each state. Pass: Gust strength lifts the sock and strengthens plume and spray lean. True calm leaves the sock slack and the plume and spray without forced lateral drift. In the settled turn the vane and turbine face into the measured flow while smoke and spray trail away. The declared prevailing input biases ordinary wind without preventing a real turn. The local vector, plume and spray move differently at the two off-axis bearings, and wind-facing readers distinguish their correspondingly different facing. The strength-only foil changes lean with the bearing held. Control: Strength changes alone alter visible vigor without rotating the readers to a false bearing. With the bearing held the vane, turbine, plume and spray do not report a turn. Calm removes forced lean without shutting off the flame or the spray.",
    "reads": [
     "src/RimMandrake/Ignition/validation.py",
-    "src/RimMandrake/Ignition/Source/",
     "design/concepts/Ignition/scenes.json",
     "src/RimMandrake/Ignition/scenes/sc_turning_wind.py",
     "src/RimMandrake/Ignition/scenes/common.py",
@@ -44,7 +43,6 @@
    "observes": "Observe a crew prepare a bare strip by ordinary work and hold wet or bare ground while the foil continues to burn. Compare native front advance and the crew window in calm, ordinary wind, and a strong dry gust, then turn the wind and track the former flank. Record direct spread separately from ember touch-down. Exercise vanilla foam and the Burn contract under each prepared edge condition. Stage a matched strip pair and let the actual crew use the supported water action after the front starts advancing. Observe the status and effect of the water order, not a pre-painted wet map. Pass: Active grass advances fastest downwind and the former flank becomes the head after the shift. Wet, bare and spent lanes stop the direct edge while the dry foil burns, with a real crew able to hold the manageable fire. Strong dry wind visibly cuts the window and calm moderates advance. Native fire sources use the same eligible-fuel checks and foam brakes exposed grass. The Burn selects eligible upwind grass, waits with that edge blocked, and can start on alternate fuel in calm. The wet action takes effect while the front is still active and the protected strip holds in a manageable wind. The same emerging edge continues across an identical untreated strip. Control: The same flank does not become head on unchanged wind. The dry foil advances while each ineligible strip stops direct spread. Burn waits when the upwind entry is absent and no calm fallback applies.",
    "reads": [
     "src/RimMandrake/Ignition/validation.py",
-    "src/RimMandrake/Ignition/Source/",
     "design/concepts/Ignition/scenes.json",
     "src/RimMandrake/Ignition/scenes/sc_fire_edge.py",
     "src/RimMandrake/Ignition/scenes/common.py",
@@ -76,7 +74,6 @@
    "observes": "Compare flight appearance as wind varies across calm, ordinary breeze and gale with the same fire, and as source heat changes with wind held. Capture the actual arc and touchdown. Extinguish a source with a traceable flight airborne, save and reload, then shift wind and follow that flight to touchdown. Ramp wind gradually at fixed source heat, then change heat gradually at fixed wind. Trace real flight identities through the intermediate ranges at normal zoom. Record emission and distance trends over comparable windows using named seeds. Pass: Visible sparks rise and settle near a calm hearth and can ignite nearby dry fuel. They remain visible as breeze builds and stronger fires in hard wind send longer glowing arcs. Extinction does not remove an already visible flight. After reload it remains the same flight, responds to local wind and resolves once where it lands. A hot visible touchdown can light eligible dry fuel across the bare break. The flight itself shows the threat without an ember letter. In an ordinary wind, the attached Fire also shows actual sparks. Physical flight drift changes smoothly at fixed source heat during the wind ramp. With wind held, growing heat visibly raises or prolongs true flight activity and changes reach. Comparable windows can vary stochastically and no switch turns spotting on abruptly. Control: Cold, wet, nonfuel and short landings leave the dry bank and nearby ineligible fuel unlit. A real eligible touchdown lights only the actual landed cell once.",
    "reads": [
     "src/RimMandrake/Ignition/validation.py",
-    "src/RimMandrake/Ignition/Source/",
     "design/concepts/Ignition/scenes.json",
     "src/RimMandrake/Ignition/scenes/sc_embers.py",
     "src/RimMandrake/Ignition/scenes/common.py",
@@ -108,7 +105,6 @@
    "observes": "Track loft, near and far airflow, and the movement of the nearby smoke and ember as the open front heats and cools. Repeat the observations in the small and roof-obstructed cases. Pass: The broad hot front produces a coherent lofting column. Nearby low smoke and a real airborne ember bend with measured flow toward active heat. The far reader keeps the background wind. As the front cools, the draw weakens and nearby readings return toward background wind. Control: The smaller fire produces a smaller local effect, and the roof blocks or dampens the corresponding outdoor column and draw. The cool source does not create heat-driven inflow. The far reader follows background wind.",
    "reads": [
     "src/RimMandrake/Ignition/validation.py",
-    "src/RimMandrake/Ignition/Source/",
     "design/concepts/Ignition/scenes.json",
     "src/RimMandrake/Ignition/scenes/sc_fire_weather.py",
     "src/RimMandrake/Ignition/scenes/common.py",
@@ -141,7 +137,6 @@
    "observes": "Order a direct light and a toss, read the queue, refusal, flight and touchdown, and compare the actual fire cell and depth under the solid and grated decks. Exercise the declared source and compare water on exposed native grass with the declared spill policy. Use separate dry, wet-but-unsubmerged and genuinely submerged landings with a real toss. Give the direct order on the reachable wet target as its own foil. Use the actual direct-light order on both dry direct targets with the same pawn and reachability. Pass: The direct order shows immediately, the real pawn lights from the reachable safe side, and the unreachable order gives a visible refusal. A rag and trail reach the actual eligible spill at depth, leaving the aim unlit. A valid declared source can ignite eligible fuel through the same public law. Native exposed grass is suppressed by the water case while eligible liquid behavior follows its declaration. Control: Ineligible and blocked landings light neither the aim nor untouched neighboring fuel. The absent or inert declaration emits no fake ignition and the unreachable job completes with visible refusal. The wet but surface-exposed landing and the submerged landing each fail; the dry matched target lights. No unsuitable impact lights the aim point. A reachable yet wet direct target receives a visible refusal and stays unlit. The dry nonfuel direct target refuses visibly and produces no ignition or failed queued job. The eligible dry twin actually lights.",
    "reads": [
     "src/RimMandrake/Ignition/validation.py",
-    "src/RimMandrake/Ignition/Source/",
     "design/concepts/Ignition/scenes.json",
     "src/RimMandrake/Ignition/scenes/sc_fire_orders.py",
     "src/RimMandrake/Ignition/scenes/common.py",
@@ -173,7 +168,6 @@
    "observes": "Heat each wall from the near side, record far-face heat and local shimmer, visible pawn exposure, and eligible contact ignition. Follow the wall and smoke boundary through cooling. Pass: Both stone and metal show a local hot-face cue and sustained heat begins to distress the nearby pawn and can light touching fuel. Heat and cue recede on cooling. The wall stays intact and the room remains clear. The nearby pawn acquires wall heat while the distant foil stays safe in the same room. Once the face cools a fresh near-face reading shows no new wall-caused stress on the restored lane. Control: Mild heat and distant fuel do not reproduce the danger or ignition. No air or flame reaches the protected side through the wall.",
    "reads": [
     "src/RimMandrake/Ignition/validation.py",
-    "src/RimMandrake/Ignition/Source/",
     "design/concepts/Ignition/scenes.json",
     "src/RimMandrake/Ignition/scenes/sc_hot_wall.py",
     "src/RimMandrake/Ignition/scenes/common.py",
@@ -205,7 +199,6 @@
    "observes": "Capture visible drift and thinning, compare grass and tar at matched distance and view, and follow the weather bank to the doorway. Read draw and hazard at the same time and height over both decks and around a moving plume. Pass: The ordinary campfire makes a small, thinning, downwind plume, grass reads visibly thinner than tar, and the declared weather bank travels along the measured heading to the doorway. Smoke above the grate and its breathing-height hazard agree, while the solid deck blocks that vertical path. Where the outside plume intersects the open door, the visible interior and breathing-height smoke rise along the connected air path. The shut comparison remains clean. Control: Smoke shifts and disperses with its real hazard footprint. Smoke and harm can reach the matched upper sample through the grate and do not appear above the solid deck through that blocked path.",
    "reads": [
     "src/RimMandrake/Ignition/validation.py",
-    "src/RimMandrake/Ignition/Source/",
     "design/concepts/Ignition/scenes.json",
     "src/RimMandrake/Ignition/scenes/sc_plumes.py",
     "src/RimMandrake/Ignition/scenes/common.py",
@@ -237,7 +230,6 @@
    "observes": "Record roof-to-head accumulation and the clean room while the exterior plume passes. Open the ordinary door onto clean air and repeat under a denser bank. Compare each dirtier room with only its door, then with its chimney or its smoke hole working while the fire stays active. Run outside-to-inside transfer on a room initially clean and with no emitter inside, opening the door into the same real outside source used in the closed foil. Pass: A roofed clean closed room remains clear and the closed source room fills roof-first. A clean exterior door clears an ordinary hearth at head height. A denser plume at that doorway prevents the same clearing or enters. A dirtier hearth that cannot clear with the door alone vents through a functioning chimney and through a functioning smoke hole. The open door admits the outside plume with a matching indoor visible front and positive breathing-height read. The same clean interior with the door closed stays clear. Control: Head-height smoke remains trapped with the only port shut. A clean sealed room remains clear. A doorway into denser exterior air does not act like the matched clean-air outlet.",
    "reads": [
     "src/RimMandrake/Ignition/validation.py",
-    "src/RimMandrake/Ignition/Source/",
     "design/concepts/Ignition/scenes.json",
     "src/RimMandrake/Ignition/scenes/sc_shelter.py",
     "src/RimMandrake/Ignition/scenes/common.py",
@@ -269,7 +261,6 @@
    "observes": "Follow symptoms, respiratory progression, autonomous avoidance, and the first warning. On warning issue the actual retreat order and follow the pawn to breathable air while the hazard stays. Hold a matched exposure to observe severe progression. Save and reload during a warned exposure, clear it in clean air, and re-enter after recovery. Leave an ordinary working pawn uncommanded on the matched severe-smoke approach and observe its actual job change with a clean route available. Run separate sustained harmful-smoke and harmful-gas lethality arms with no other lethal cause. Pass: Real harmful smoke and harmful gas show eye and breathing distress and warning before the player can no longer retreat. A player-issued order reaches breathable refuge and symptoms ease. Sustained exposure can progress to collapse or death. A mask improves the breathing window, while eye-only protection changes eyes without matching the mask’s breath benefit. A lungless pawn takes no new lung dose. A continued warned episode survives reload without a second warning and an independent new episode can warn after true recovery. The uncommanded worker avoids or abandons the severe plume before collapse and uses the reachable safe route. In both sustained arms death is possible and the deliberately maintained exposure actually reaches a lethal outcome after a recorded warning. The separate warning-and-retreat arm still recovers in time. Control: Clean air eases the correct effects. Native harmless BlindSmoke adds no lung harm, lungless pawns have no added breathing dose, and overlapping carriers do not double-charge the same exposure. The matched clear-air worker keeps working or walking, with no smoke-induced job change. Read the native Sight and derived aim from the irritated pawn on the same clear line. Compare eye-covered and unprotected pawns, then their recovered Sight and aim in clean air.",
    "reads": [
     "src/RimMandrake/Ignition/validation.py",
-    "src/RimMandrake/Ignition/Source/",
     "design/concepts/Ignition/scenes.json",
     "src/RimMandrake/Ignition/scenes/sc_breathing.py",
     "src/RimMandrake/Ignition/scenes/common.py",
@@ -301,7 +292,6 @@
    "observes": "Order the crossing while the plume intersects the line and repeat with the plume off the line. At the same positions read the game shot report and actual target acquisition with clear, native, Ignition and overlapping smoke, then observe reacquisition as the plume moves away. Hold the visible horizontal plume footprint and shot geometry while moving the smoke between the shot height and a separate vertical room or deck layer. Pass: The moving pawn can use the bank as cover. The existing preview worsens for an eligible shot through the bank and gas-blockable targeting fails only while the obscuring bank intersects the firing line. Existing targeting returns as the line clears. Equivalent native or Ignition smoke each produce one existing smoke response. Control: The off-line cloud leaves the clear shot and targeting baseline. Overlap applies no second smoke factor, and exempt weapons and searches keep the same eligibility or preview their vanilla exemption preserves. Smoke visibly passing above or below a clear firing lane leaves the shot read and flagged acquisition at their clear baselines. The geometrically intersecting twin triggers the same effect as vanilla BlindSmoke.",
    "reads": [
     "src/RimMandrake/Ignition/validation.py",
-    "src/RimMandrake/Ignition/Source/",
     "design/concepts/Ignition/scenes.json",
     "src/RimMandrake/Ignition/scenes/sc_cover.py",
     "src/RimMandrake/Ignition/scenes/common.py",
@@ -333,7 +323,6 @@
    "observes": "Track the native identities and each kind’s movement along the corridor and through the exhaust. Compare fan facing, then cut power without changing the corridor or background wind. Repeat with the outlet shut. Pass: Both BlindSmoke and ToxGas retain their native identities and each moves toward and through the open exhaust under powered airflow. Changing facing changes local gas drift. Outside the fan’s influence the weather still governs movement. A paired power-off corridor reaches usable clear air later, with the actual exhaust accounting for the powered case. Advance each supported native carrier through the same probed path and preserve its native identity and effect. The off foil still permits ambient movement. Control: The closed outlet has no exterior transfer or extra sink and the trapped gases still redistribute and decay normally. Cutting power removes the local forced flow, leaving ordinary background drift and native decay.",
    "reads": [
     "src/RimMandrake/Ignition/validation.py",
-    "src/RimMandrake/Ignition/Source/",
     "design/concepts/Ignition/scenes.json",
     "src/RimMandrake/Ignition/scenes/sc_fan.py",
     "src/RimMandrake/Ignition/scenes/common.py",
@@ -365,7 +354,6 @@
    "observes": "Stage the native events and use the public flash paths. Read attenuated reach, visible drift and lingering smoke with its actual hazard, soot and ignition cells, and the existing push. Save after a received hot wake, reload, redeliver its identity, then send a newly identified valid event. Sample the initial deposits and first breathing-height smoke separately from later drift, at reached nonfuel surfaces and behind closed boundaries. Send each valid gas or liquid flash to an observing public consumer fixture. Pass: Hot native reach leaves visible lingering smoke that moves downwind, soot where enabled and new fire on exposed eligible fuel. The open doorway admits an attenuated reach while closed boundaries shelter. Eligible liquid and gas notices leave their corresponding wakes. The ordinary push belongs to Explosive Knockback and produces no second push from Ignition. The first smoke/soot samples are present at reached points including the nonfuel foil, and absent behind the shielded boundary. Later smoke drifts. The public push consumer receives one event per actual valid flash, with the real group, cells, strength and attenuation, and can exercise its own push once. Replaying either flash produces no additional handoff. Control: Shielded and inert fuel stay unlit. Harmless and ineligible gas cases do not produce an invented hot wake. With soot absent, the ordinary push still works and no new soot appears. Reload replay produces no extra smoke, soot, ignitions or push, while a fresh valid event is still serviced.",
    "reads": [
     "src/RimMandrake/Ignition/validation.py",
-    "src/RimMandrake/Ignition/Source/",
     "design/concepts/Ignition/scenes.json",
     "src/RimMandrake/Ignition/scenes/sc_blast.py",
     "src/RimMandrake/Ignition/scenes/common.py",
@@ -397,7 +385,6 @@
    "observes": "Watch actual ash drift and pile where it lands. Observe shallow and deep depth, plant cover, the visible marked mound and the loss of the ordinary stack draw. Reload after burial, then clear matching mounds separately by sweeping and rain and traverse the reopened paths. Place separate native sand and ash payloads at matched overlap sites and record each covering material. Clear the other material first, then the covering material, in both directions. In each overlap comparison, capture the cache and normal ground-level item draw with a fixed play camera while the covering layer remains and again after it clears. Pass: Airborne ash follows the changed wind onto exposed ground and leaves the roofed lane clear. A visible mound marks the actual buried stack. Ash depth slows the path. Ordinary ash leaves common grass visible, can cover a very small seedling, and deeper ash can hide a low plant that remains alive and reappears on clearing. Both clear methods recover the same recorded payload and restore travel. Overlapping sand keeps its own state. The original cache stays visible and its payload unavailable when only the other deposit is cleared. Clearing its covering material recovers that payload exactly once while the independent deposit retains its own state. Control: No weather mound accumulates on the covered path, the untouched marked payload remains buried and visible as a mound, and clearing ash does not invent, duplicate or consume a sand payload. While only the other layer has cleared, the cache mound is visible and the ordinary item sprite, label and availability remain hidden. Clearing the covering layer removes the mound and returns the exact ordinary stack sprite, label and availability once.",
    "reads": [
     "src/RimMandrake/Ignition/validation.py",
-    "src/RimMandrake/Ignition/Source/",
     "design/concepts/Ignition/scenes.json",
     "src/RimMandrake/Ignition/scenes/sc_ash.py",
     "src/RimMandrake/Ignition/scenes/common.py",
@@ -429,7 +416,6 @@
    "observes": "Observe the real flee job and its route for a worker and an animal. When the visible fire or smoke turns, follow the worker’s retreat away from the advancing fire to the breathable side, reading air along the route and at its exit. Repeat the same escape with each independent black-route hazard. Follow and capture the actual burnt ground as it cools before routing through it. Independently contaminate only the route into a clean refuge and only the destination on a clear approach, with ordinary refuge available. Pass: The game can choose nearby cooled spent ground for a fleeing worker and fleeing animal while the ordinary route remains available. During the flagship the advancing fire stays live and the retreat actually reaches breathable air. When the black route is blocked, too hot or smoke-invaded, the fleeing pawn or animal takes the available safe ordinary route. The escape crosses visibly spent ground at play zoom. It avoids the burnt lane in each separate dangerous-route and dangerous-destination arm and recovers its preference when both are clear. Control: Cooled but disconnected ground is never selected. Accessible black ground is avoided while its path or destination is hot or smoky, and qualifies again when cool, reachable and breathable. The ordinary safe route stays available.",
    "reads": [
     "src/RimMandrake/Ignition/validation.py",
-    "src/RimMandrake/Ignition/Source/",
     "design/concepts/Ignition/scenes.json",
     "src/RimMandrake/Ignition/scenes/sc_black.py",
     "src/RimMandrake/Ignition/scenes/common.py",
@@ -461,7 +447,6 @@
    "observes": "Record the sky, sun, lit water and shaded reference across the actual clearing and thickening of the plume at the same camera and light geometry. Pass: Sky and sun warm as optical density grows and clear as the smoke disperses. The lit water highlight warms in step with the pall relative to the shaded reference and returns to its clear appearance. Control: Clear air keeps or restores clear sky and lit water even with the same nominal trigger. The smoky contrast tracks actual density in the sky and lit water highlight.",
    "reads": [
     "src/RimMandrake/Ignition/validation.py",
-    "src/RimMandrake/Ignition/Source/",
     "design/concepts/Ignition/scenes.json",
     "src/RimMandrake/Ignition/scenes/sc_red_sun.py",
     "src/RimMandrake/Ignition/scenes/common.py",
@@ -493,7 +478,6 @@
    "observes": "Observe each outdoor and indoor source as it heats and cools at play and close zoom with both fixed and moving camera. Toggle shimmer independently while actual heat and smoke stay fixed. Pass: Only the hot sunny surface shows the outdoor patch ripple. An actual hot indoor fire, stove, smelter and declared hot object each show narrow local wavering that fades as they cool. The nearby smoke, pawn silhouette, selection and labels stay readable at play zoom and while the camera moves. Control: The cool and shaded test patches and idle indoor sources stay sharp. With the visual switch off the same real heat and smoke remain, and the shimmer alone disappears.",
    "reads": [
     "src/RimMandrake/Ignition/validation.py",
-    "src/RimMandrake/Ignition/Source/",
     "design/concepts/Ignition/scenes.json",
     "src/RimMandrake/Ignition/scenes/sc_shimmer.py",
     "src/RimMandrake/Ignition/scenes/common.py",
@@ -526,7 +510,6 @@
    "observes": "Open the actual settings UI. In good active cases compare each major switch independently with the same active sources and another related effect left on, including the shared moving-fire/embers toggle, and measure the documented vanilla path or visible safe clearance of any residual. Reload an all-off copy, then restore the defaults and repeat corresponding actions. On the same copied prior save, first leave defaults enabled and observe real effects on an already loaded vanilla fire. Open the menu, turn the fire and smoke features off, and back on in that same save. Pass: The intended effects are visible with their defaults. Each switch disables its documented visible and behavioral effect while independent enabled features still work. Reducing or disabling shimmer leaves the working stove alone. All-off and the copied older save retain vanilla fire, gas, aiming and ordinary controls while equipment remains usable and the same buried goods are recoverable. Restored settings show the intended effects again without duplicating them. The earlier vanilla fire emits the expected visible cue and smoke exactly once under defaults. Switching off and re-enabling restores the appropriate behavior through the same game route without orphaning it or doubling its source. Control: Vanilla behavior agrees in all-off, disabling only the renderer cannot stand in for disabling harmful air, and changing one setting does not switch off the independent enabled effect.",
    "reads": [
     "src/RimMandrake/Ignition/validation.py",
-    "src/RimMandrake/Ignition/Source/",
     "design/concepts/Ignition/scenes.json",
     "src/RimMandrake/Ignition/scenes/sc_settings.py",
     "src/RimMandrake/Ignition/scenes/common.py",
@@ -555,7 +538,6 @@
    "observes": "Read and compare the changing fire and air cues. Use the break, give the real retreat order and follow the crew into clean air while the hazardous plume remains. Save and load at the asserted active checkpoint and continue the same events. Walk the keeper with the alternate order that opens shelter first, then lights a controlled fire and sweeps. After reload read the front, spent footprint, plume and inside/outside hazard before new emissions or ignition can restage them. Compare the same continuation without a reload. Pass: The crew uses the break, responds to the real wind-driven turn and reaches breathable shelter before collapse. The same loaded ember, warned episode and queued action continue once without a duplicated landing, warning or order. The marked buried payload stays visible as a real mound until the crew recovers the same contents. The alternate order uses the same mechanics and achieves a corresponding playable sequence. The consumed footprint remains spent as the same front continues. Real exposure still follows the existing plume, while saved clean shelter stays genuinely clear. Equivalent outcomes across reload are required, without exact visual or random-particle identity for unrelated appearance. Control: A shut entry prevents the same clean retreat destination from being reached through that door, requiring a real alternate route. The equivalent ember landing does not light the wetted bank. An absent declaration contributes no invented ignition or smoke and the native gameplay loop still works.",
    "reads": [
     "src/RimMandrake/Ignition/validation.py",
-    "src/RimMandrake/Ignition/Source/",
     "design/concepts/Ignition/scenes.json",
     "src/RimMandrake/Ignition/scenes/sc_whole_fire.py",
     "src/RimMandrake/Ignition/scenes/common.py",

@@ -149,6 +149,9 @@ class Evidence:
         def read(fs):
             return scene_reach({p: symbols(p) for p in fs}, seeds)
         got = read(files)
+        # a module named after the check (Ignition's scenes/<id>.py, run by a shared runner that calls it by path) is the
+        # scene whole: no symbol in it is named after the check (Ignition 2026-12-04: 0 of 493 dropped C# paths named)
+        got |= {(p, y) for p in pys if os.path.splitext(os.path.basename(p))[0] in seeds for y in symbols(p) if y != "<module>"}
         if not got and not entry:       # no entry: the file is the scene
             got = {(p, y) for p in pys for y in symbols(p) if y != "<module>"}
         if not got:                                 # a chain in a file loaded by its path (firehawk_rewards_live.py)

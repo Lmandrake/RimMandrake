@@ -3,7 +3,8 @@
 
 The table's tests, bars, observations and wording come from the design lock and are never changed here. This maker writes
 only what the tree shows today:
-- each live scene test (kind live_*): `entry` (its validation.py entry point), the scene module in `reads`, and
+- each live scene test (kind live_*): `entry` (its validation.py entry point), the scene module in `reads` (never the
+  whole Source/ folder: the C# it exercises is in version/exercises.json), and
   `runs_today`: runnable when its module exists in src/RimMandrake/Ignition/scenes/ and selftest_ignition_scenes.py
   proves its decision (green on a good game, red on the absent runtime and each plant, nothing decided blind). A live
   scene has not RUN until a game runs it: `ran` stays false and the command is kept (UNRUN, Stage 3 accepts it).
@@ -24,6 +25,7 @@ TABLE = os.path.join(REPO, "design", "concepts", "Ignition", "version", "test_ta
 REL = "src/RimMandrake/Ignition/"
 SELFTEST = REL + "selftest_ignition_scenes.py"
 SCENE_TEST = "T_SCENE_DECISIONS"
+SOURCE = REL + "Source"         # a live scene's C# is in version/exercises.json, never this whole folder
 MADE_BY = REL + "make_test_table.py (no model); the tests and bars come from the design lock"
 
 
@@ -75,8 +77,11 @@ def make(tt, per, glob_, rc, last):
             t["scenario"] = dense_of[tid]
             t["command"] = "python.exe src/RimMandrake/Utils/scene.py accept %sscenes/%s.py --game <free game>" % (REL, dense_of[tid])
             extra = (REL + "scenes/dense.py", REL + "scenes/%s.py" % dense_of[tid])
+        # the C# a live scene exercises is declared beside the table (version/exercises.json, by file and by part): a
+        # whole Source/ in its reads would relate every C# change, a comment's included, to every live check
+        t["reads"] = [r for r in t.setdefault("reads", []) if r.rstrip("/") != SOURCE]
         for r in (mod, REL + "scenes/common.py", REL + "scenes/surface.py") + extra:
-            if r not in t.setdefault("reads", []):
+            if r not in t["reads"]:
                 t["reads"].append(r)
         t["runs_today"] = {"command": t.get("command"), "ran": False, "entry_exists": exists,
                            "offline_decision": "PASS" if ok else "FAIL",

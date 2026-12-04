@@ -98,6 +98,13 @@ def t_left_out_csharp_is_named():
         res, _ = planted(scene, [CS + "Other.cs"])
         ok("%s: kind %s alone names the file" % (name, kind), set(x.split(" ")[0] for x in res.values()) == {kind} and
            {f for f, _ in res} == {CS + "Fire.cs"}, res)
+    # Ignition's shape: the scene is its own module scenes/<id>.py, run by a shared runner that calls it by path, so no
+    # symbol is named after the check (Ignition 2026-12-04: 0 of 493 single dropped C# paths named before this was read)
+    res, _ = planted("t.seen('RM_Ember')", [CS + "Other.cs"], module=True)
+    ok(name + ": a scene module named after its check is the scene (scenes/<id>.py, a shared runner)",
+       bool(res) and {f for f, _ in res} == {CS + "Fire.cs"}, res)
+    res, _ = planted("t.seen('RM_Ember')", [CS + "Fire.cs"], module=True)
+    ok(name + ": that scene module's entry that holds the C# is not named", res == {}, res)
 
 
 def t_true_declaration_is_not_named():
@@ -214,9 +221,10 @@ class Soot { public static string ProbeTwice() { return "b"; } }
 """
 
 
-def planted(scene, entry, others=0, head="", left_out=None, edit=None, off="", tid="sc_t", **kw):
+def planted(scene, entry, others=0, head="", left_out=None, edit=None, off="", tid="sc_t", module=False, **kw):
     """One check `tid` of a throwaway mod, its scene `scene` and its C# list `entry`; `others` more checks run the same
-    call. -> (what it leaves out, its state after `edit`)."""
+    call. module: the scene is its own module scenes/<tid>.py, run by a shared runner (scenes/common.py) that names no
+    check, and the check's entry is its id (Ignition). -> (what it leaves out, its state after `edit`)."""
     tr = T.Tree()
     try:
         ids = [tid] + ["sc_o%d" % i for i in range(others)]
@@ -227,6 +235,14 @@ def planted(scene, entry, others=0, head="", left_out=None, edit=None, off="", t
         tr.write("src/RimMandrake/Planted/scene.py", head + "\n".join("def run_%s(t):\n    %s\n%s" % (
             "t_here" if t == tid and "start" in kw else t, scene, "    %s\n" % kw["mine"] if t == tid and "mine" in kw else "")
             for t in ids))
+        if module:
+            for t in ids:
+                mod = "src/RimMandrake/Planted/scenes/%s.py" % t
+                tr.write(mod, "import common as K\n\nSCENE = %r\n\n\ndef stage(t):\n    %s\n\n\ndef run():\n"
+                              "    return K.run(SCENE, stage)\n" % (t, scene))
+                tests[t].update(entry=t, file="src/RimMandrake/Planted/validation.py",
+                                reads=[mod, "src/RimMandrake/Planted/scenes/common.py"])
+            tr.write("src/RimMandrake/Planted/scenes/common.py", "def run(scene, stage):\n    return stage(scene)\n")
         for f, txt in (("Fire.cs", FIRE_CS), ("Other.cs", "class Other { int o = 1; }\n"), ("Far.cs", "class Far { int far = 1; }\n"),
                        ("Settings.cs", "class Settings { public static bool emberOn = true; void Draw() { Settings.emberOn = true; } }\n")):
             tr.write(CS + f, txt)
