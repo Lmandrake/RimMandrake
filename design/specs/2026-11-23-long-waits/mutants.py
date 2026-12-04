@@ -105,6 +105,9 @@ def main():
     bad = 0
     if sys.argv[1:]:        # only the faults whose name holds this text
         M[:] = [m for m in M if sys.argv[1] in m[0]]
+        if not M:
+            print("No cases match %r" % sys.argv[1], file=sys.stderr)
+            return 2
     with ThreadPoolExecutor(3) as ex:
         for name, rc, text in ex.map(one, M):
             ok = rc == 0 if name == "as built" else rc == 1
