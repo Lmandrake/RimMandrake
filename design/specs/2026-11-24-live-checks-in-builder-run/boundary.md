@@ -28,7 +28,7 @@ check, and does the run count for Stage 6?
 - **a-game-on-steve-desktop.** `record_unrun` reads the games of this machine only (ArchBig, ArchSmall). The test lane
   for Steve1 and Steve2 is not read; the row says so.
 - **a-pipeline-defect-fixer.** The fixer of a pipeline defect (`fix_for` `blocked`) changes pipeline machinery, which
-  has no in-game check of a mod. Its brief keeps its game ban.
+  has no in-game check of a mod. Its brief allows a free game for a live check of its fix.
 
 ## UNCHANGED
 

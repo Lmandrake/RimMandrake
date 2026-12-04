@@ -108,7 +108,8 @@ def flat(text):
 # the words that make the rule (owner, 2026-12-03: build, then offline tests, then a landed live plan, then one live
 # pass), read by the builder brief and every fixer brief below
 RULE_PINS = ("game_lock.py query all", "maturation.py live-row", "small_list.py", "touch", "live_plan.md",
-             "report_cards.py live-gate", "one pass", "UNRUN", "no game could take", "held each game")
+             "report_cards.py live-gate", "one pass", "UNRUN", "no game could take", "held each game",
+             "the mod does not change inside the pass", "After the pass, make all the repairs offline as one batch")
 FIXER_PINS = ("Run no live test in this run", "live_plan.md", "report_cards.py live-gate", "touch", "UNRUN",
               "maturation.py unrun")
 BIND_PINS = ("OWNER hold", "./pipe off game:", "fullscreen", "raid pause")
