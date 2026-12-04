@@ -111,6 +111,8 @@ def t_a_run_that_never_started_spends_nothing():
     f2 = stand_in(failed)
     got = ((f2.get("box_runs") or {}).get(M.COL["in_game"]) or {}).get(REFUSED)
     check(got == 0, "a-run-that-never-started-spends-nothing: a launch_failed run counts 0", got, 0)
+    got = (f2.get("run_tokens") or {}).get(REFUSED)
+    check(got == 0, "a-run-that-never-started-spends-nothing: a launch_failed run has 0 in run_tokens", got, 0)
 
 
 def t_a_stage_past_the_ceiling_still_stops():
@@ -132,7 +134,8 @@ def t_a_stage_past_the_ceiling_still_stops():
     check(got == 240_962_500, "a-stage-past-the-ceiling-still-stops: a started run with no tokens yet counts its cap",
           got, 240_962_500)
     spent, over, rid = gate(f)
-    check(bool(over), "a-stage-past-the-ceiling-still-stops: that reservation still stops the next run", over, "a stop")
+    check(bool(over) and rid is None and "release it" in (over or ""), "a-stage-past-the-ceiling-still-stops: "
+          "that reservation stops the next run and names its release", over, "a stop with its release")
 
 
 ONLY = set(sys.argv[sys.argv.index("--only") + 1:]) if "--only" in sys.argv else None

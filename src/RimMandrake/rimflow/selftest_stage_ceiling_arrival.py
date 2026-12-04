@@ -9,6 +9,7 @@ nine of them started before the mod arrived at Stage 6 (2026-11-16 11:25:09Z), s
 """
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -61,6 +62,11 @@ def t_counts_only_since_arrival():
     f["arrived"]["offline_build"] = 2e9
     got = MD.offline_tokens(f, {})
     check(got == 4 * T, "counts-only-since-arrival: the offline build drops a run from before its arrival (got %s)" % got)
+
+    f["box_runs"][MD.M.COL["blind_challenge"]] = {"old": 50 * T, "new": 4 * T}
+    f["arrived"]["blind_challenge"] = 2e9
+    got = MD.stage_spent(f, "blind_challenge", [], {})
+    check(got == 4 * T, "counts-only-since-arrival: blind challenge drops a run from before its arrival (got %s)" % got)
 
 
 def t_a_move_within_the_stage_is_not_an_arrival():
@@ -117,7 +123,9 @@ def _never_started(promise):
     r = subprocess.run([sys.executable, os.path.join(HERE, "selftest_stage_ceiling_never_started.py"), "--only", t],
                        capture_output=True, text=True, timeout=300)
     tail = (r.stdout or "").strip().splitlines()[-2:]
-    check(r.returncode == 0 and "ALL PASS" in (r.stdout or ""), "%s: selftest_stage_ceiling_never_started.py %s passes "
+    ran_checks = re.search(r"^[1-9][0-9]* case\(s\) read, 0 failed$", r.stdout, re.MULTILINE)
+    check(r.returncode == 0 and ran_checks and "ALL PASS" in r.stdout,
+          "%s: selftest_stage_ceiling_never_started.py %s passes "
           "(rc %s, %s)" % (promise, t, r.returncode, " / ".join(tail) or r.stderr[-300:]))
 
 
