@@ -12,6 +12,7 @@
   },
   {
    "name": "testq",
+   "reader": "testq",
    "pending": "/mnt/d/ClaudeWork/rimmandrake/testq/pending",
    "active": "/mnt/d/ClaudeWork/rimmandrake/testq/running",
    "progress": [
@@ -109,7 +110,7 @@
    "owner": "Operations",
    "ack_within_min": 30,
    "max_age_min": 30,
-   "why": "QUEUE_ORPHAN_WEDGE_1: testq pending with nothing running or finishing for 20 min (a paused.json reads 0).",
+   "why": "QUEUE_ORPHAN_WEDGE_1: testq pending with nothing running or finishing for 20 min (a paused.json reads 0; a job its queueing door refuses now waits by design and is not counted, OPS_TESTQ_UNSTICK_ECPK_LZZW).",
    "classes": {
     "sane": {
      "at_least": 0
@@ -441,7 +442,7 @@
    "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
    "why": "DDRIVE_PCIE_MONITOR_CORRECTED_FOR_NOW: a WHEA-Logger 18 or 20 (fatal), a Level Critical/Error WHEA event, or a 19 (a corrected machine check: the CPU, not the drive, so new trouble) in the last 24 h. An uncorrected error on the D: NVMe link can lose writes to every repo and ClaudeWork: back up D: before anything else"},
   {"key": "disk.rimworld_version_off", "op": ">", "value": 0, "alarm": true, "tag": "RIMWORLD_VERSION_OFF", "name": "OPS_RIMWORLD_VERSION_OFF_RESTORE", "marks": ["MEASURED"], "title_field": "cause",
-   "why": "RIMMANDRAKE_PROTECT_ONE_SIX_GAMES_STEAM_UPDATED_ARCHBIG. A game we use (ArchBig, ArchSmall, Steve1, Steve2) reads a RimWorld major.minor other than RimWorldExpectedVersion in src/Directory.Build.props, or Steam will update it (appmanifest TargetBuildID differs from buildid). On 2026-12-03 at 1:38 PM PST Steam moved ArchBig to 1.7.5028 while every mod, the bridge, the def dump and the canonical save are 1.6; launches and copies of that game are refused (game_version.py). The owner decides whether the project moves to a new version. Until then: Steam > RimWorld > Properties > Betas > version-1.6 puts a game back on 1.6 and holds it there; the 1.6 copies are under D:\\ClaudeWork\\backups. Page: design/specs/2026-12-03-game-version-guard/boundary.md"},
+   "why": "RIMMANDRAKE_PROTECT_ONE_SIX_GAMES_STEAM_UPDATED_ARCHBIG. A game we use (ArchBig, ArchSmall, Steve1, Steve2) reads a RimWorld major.minor other than the one it expects (RimWorldExpectedVersion in src/Directory.Build.props, 1.7 since 2026-12-04, or its line in src/RimMandrake/Utils/game_versions.json), or Steam will update it (appmanifest TargetBuildID differs from buildid), or it loads a Workshop mod whose supportedVersions or version folders lack that version and that no measurement proved working on it (game_versions.json workshop_measured). Launches and copies of a game off its version are refused (game_version.py). Repair: put the game back on its version (Steam > RimWorld > Properties > Betas), or measure the Workshop mod working on that version and record it in workshop_measured. Page: design/specs/2026-12-03-game-version-guard/boundary.md"},
   {"key": "disk.whea_blind", "op": ">", "value": 0, "alarm": true, "tag": "WHEA_BLIND", "name": "OPS_WHEA_COUNT_RESTORE_LOG_DARK", "marks": ["MEASURED"], "title_field": "cause",
    "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
    "why": "DDRIVE_PCIE_MONITOR_CORRECTED_FOR_NOW: the System event log query (powershell.exe Get-WinEvent, WHEA-Logger, 8 days) failed, timed out or returned an unreadable answer: nothing would see the D: NVMe errors rise. The cause names which"},

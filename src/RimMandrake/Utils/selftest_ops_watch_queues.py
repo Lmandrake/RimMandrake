@@ -83,6 +83,44 @@ check("queues: a switched-off queue (armed_file absent) reads 0 even when its di
       _qoff["queues.blind"]["v"] == 0 and _qoff["queues.q.stalled_min"]["v"] == 0.0
       and _qoff["queues.q.stalled_min"]["m"] == "MEASURED", _qoff)
 _qr["queues"][0].pop("armed_file")
+# a testq job that its queueing door refuses now (his hold, the one-mod rule, the host switch) waits by design in
+# pending and is never a stall (OPS_TESTQ_UNSTICK_ECPK_LZZW, 2026-12-04: a Gimme Some Slack guard job queued 2 s before
+# the mod left the advancing list rang QUEUE_STALLED at 23 min). The fixture door stands in for testq.pending_refusals.
+_td = _TMP / "tq"
+for _x in ("pending", "running", "done"):
+    (_td / _x).mkdir(parents=True)
+_tr = {"queues": [{"name": "t", "reader": "testq", "pending": str(_td / "pending"), "active": str(_td / "running"),
+                   "progress": [str(_td / "done")]}]}
+def _ts(): return OW.c_queues(_qn, _tr, {})["queues.t.stalled_min"]
+(_td / "pending" / "J1.json").write_text(json.dumps({"id": "J1", "mod": "Held"}))
+os.utime(_td / "pending" / "J1.json", (_qn - 3600, _qn - 3600))
+for _x in ("running", "done"):
+    os.utime(_td / _x, (_qn - 7200, _qn - 7200))
+_asked = []
+OW.TESTQ_DOOR = lambda jobs: (_asked.append(sorted(j["id"] for j in jobs))
+                              or {j["id"]: "not advancing" for j in jobs if j.get("mod") == "Held"})
+check("queues/testq: a pending job its door refuses now reads 0, not a stall", _ts()["v"] == 0.0
+      and _ts()["m"] == "MEASURED" and _asked and _asked[-1] == ["J1"], (_ts(), _asked))
+(_td / "pending" / "J2.json").write_text(json.dumps({"id": "J2", "mod": "Free"}))
+os.utime(_td / "pending" / "J2.json", (_qn - 1800, _qn - 1800))
+check("queues/testq: a job beside it that the door lets through still stalls from its own start",
+      29 <= _ts()["v"] <= 31, _ts())
+(_td / "pending" / "J2.json").unlink()
+def _door_down(jobs):
+    raise OSError("control store unreadable")
+OW.TESTQ_DOOR = _door_down
+check("queues/testq: a door that cannot be asked counts every pending job (rings, never a calm 0)",
+      59 <= _ts()["v"] <= 61, _ts())
+OW.TESTQ_DOOR = None
+_path0 = list(sys.path)
+check("queues/testq: the real door is testq.pending_refusals", getattr(OW.testq_door(), "__name__", "")
+      == "pending_refusals", OW.testq_door())
+check("queues/testq: asking the real door leaves our import path first (testq's repeat_guard.py shadows no other)",
+      sys.path[:len(_path0)] == _path0 and str(HERE / "testq") in sys.path, sys.path[:4])
+OW.TESTQ_DOOR = lambda jobs: {}     # no later fixture asks the live control store
+_live_q = json.loads((HERE / "ops_watch_rules.json").read_text(encoding="utf-8"))["queues"]   # the file, not the fixture
+check("queues/testq: the live testq queue is read by the door-aware reader",
+      [q.get("reader") for q in _live_q if q["name"] == "testq"] == ["testq"], [q for q in _live_q if q["name"] == "testq"])
 _rl = OW.load_rules()
 check("queues: artpipe is wired with one fixed alarm id", any(t["key"] == "queues.artpipe.stalled_min" and t["alarm"]
       and t["name"] == "OPS_ARTPIPE_UNSTICK" for t in _rl["targets"]))

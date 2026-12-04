@@ -3430,17 +3430,18 @@ def c_seats(now, rules, ctx):
 QUEUE_STALL_MIN = 20.0
 
 
-def _mtimes(d, pattern, skip_worker_msg=False):
-    """mtimes of the files still there: one moved between the listing and the stat (a claim or a finish) is skipped.
-    A directory that is absent holds nothing; one that cannot be listed raises, so the queue reads UNMEASURED, never
-    a calm 0 (Path.glob swallows a PermissionError into an empty listing)."""
+def _mtimes(d, pattern, skip_worker_msg=False, skip=()):
+    """mtimes of the files still there: one moved between the listing and the stat (a claim or a finish) is skipped,
+    and so is each name in `skip`. A directory that is absent holds nothing; one that cannot be listed raises, so the
+    queue reads UNMEASURED, never a calm 0 (Path.glob swallows a PermissionError into an empty listing)."""
     try:
         names = os.listdir(d)
     except FileNotFoundError:
         return []
     ts = []
     for name in names:
-        if not fnmatch.fnmatchcase(name, pattern) or (skip_worker_msg and name.endswith(".worker_last_message.json")):
+        if (not fnmatch.fnmatchcase(name, pattern) or name in skip
+                or (skip_worker_msg and name.endswith(".worker_last_message.json"))):
             continue
         try:
             ts.append(os.stat(os.path.join(d, name)).st_mtime)
@@ -3655,7 +3656,55 @@ def _q_designer(q, now, pcache, cpath):
     return plist, alist, marks
 
 
-QUEUE_READERS = {"dirs": _q_dirs, "designer_stage": _q_designer}
+TESTQ_DOOR = None      # a selftest's stand-in for testq.pending_refusals; None asks the real door
+
+
+def testq_door():
+    """-> the testq queueing door asked of pending jobs: testq.pending_refusals ({job id: why} for each job it refuses
+    now), or the selftest's TESTQ_DOOR."""
+    if TESTQ_DOOR is not None:
+        return TESTQ_DOOR
+    before = list(sys.path)
+    tq = str(HERE / "testq")
+    if tq not in sys.path:
+        sys.path.append(tq)
+    try:
+        import testq
+    finally:    # testq puts its folder first; behind ours, its repeat_guard.py cannot shadow rimflow's
+        sys.path[:] = before + [x for x in sys.path if x not in before]
+    return testq.pending_refusals
+
+
+def _q_testq(q, now, pcache, cpath):
+    """The testq lane: the directory form (_q_dirs), less each pending job that its queueing door refuses now
+    (testq.pending_refusals: his hold, the one-mod rule, the host switch). Such a job waits in pending by design and is
+    admitted once the door lets it through, so its wait is no stall (OPS_TESTQ_UNSTICK_ECPK_LZZW, 2026-12-04: a Gimme
+    Some Slack guard job queued 2 s before the mod left the advancing list rang QUEUE_STALLED at 23 min). A job file
+    that does not parse stays counted, and a door that cannot be asked leaves every pending job counted: it rings,
+    never a calm 0."""
+    plist, alist, marks = _q_dirs(q, now, pcache, cpath)
+    if not plist:
+        return plist, alist, marks
+    pend, jobs = q["pending"], {}
+    for name in os.listdir(pend):
+        if not name.endswith(".json"):
+            continue
+        try:
+            with open(os.path.join(pend, name), encoding="utf-8") as f:
+                job = json.load(f)
+        except (OSError, ValueError):     # claimed meanwhile, or unreadable: it stays counted
+            continue
+        if isinstance(job, dict) and job.get("id"):
+            jobs[name] = job
+    try:
+        refused = testq_door()(list(jobs.values())) or {}
+    except Exception:  # noqa: BLE001 - a door that cannot be asked refuses nothing here: every job counts
+        refused = {}
+    held = {name for name, job in jobs.items() if job["id"] in refused}
+    return (_mtimes(pend, "*.json", skip=held) if held else plist), alist, marks
+
+
+QUEUE_READERS = {"dirs": _q_dirs, "designer_stage": _q_designer, "testq": _q_testq}
 
 
 def c_queues(now, rules, ctx):
