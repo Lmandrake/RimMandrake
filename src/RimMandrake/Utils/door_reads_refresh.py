@@ -300,8 +300,8 @@ def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bou
                 output = again[test].replace(tree.rstrip("/") + "/", "")
                 reds[test] = output
                 fails = P.red_reading(output) or ["no FAIL line"]
-                if alarm(top, test, "red in the read-record refresh on %s: %s" % (span, " | ".join(fails))) is False:
-                    reading["unrecorded"].append(test)
+                if alarm(top, test, "red in the read-record refresh on %s: %s" % (span, " | ".join(fails))):
+                    reading["unrecorded"].append(test)      # the alarm answered why it could not record
             done.update(c["test"] for c in part)
             state["done"] = sorted(done)
             _write_json(state_path, state)

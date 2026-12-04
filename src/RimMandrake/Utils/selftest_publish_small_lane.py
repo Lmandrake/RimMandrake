@@ -357,12 +357,12 @@ def t_refresh_red_is_not_a_failed_unit():
         _bare, seed, work = refresh_origin(tmp)
         run_refresh(tmp, work)
         push_change(seed, "lib_a.py", "raise SystemExit('FAIL lib_a.py broken')\n", "plant a red")
-        for recorded, want in ((True, 0), (False, 1)):
+        for unrecorded, want in ((None, 0), ("planted: no store", 1)):
             alarms = []
 
             def alarm(top, test, reason):
                 alarms.append(test)
-                return recorded
+                return unrecorded
 
             state = os.path.join(tmp, RR.STATE)
             if os.path.isfile(os.path.join(state, "state.json")):
@@ -373,7 +373,7 @@ def t_refresh_red_is_not_a_failed_unit():
             with refresh_env(tmp), patch.object(P, "RM_ROOT", tmp), patch.object(P, "tree_red_alarm", alarm), \
                     patch.object(P, "install_term_handlers", lambda: None):
                 code = RR.main(["run", "--top", work])
-            assert alarms == ["t_a.py"] and code == want, (recorded, alarms, code)
+            assert alarms == ["t_a.py"] and code == want, (unrecorded, alarms, code)
 
 
 def t_refresh_runs_only_under_the_load_line():
