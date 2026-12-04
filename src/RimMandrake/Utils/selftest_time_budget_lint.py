@@ -81,6 +81,9 @@ def t_one_constant():
     try:
         T.FACTOR = 3
         check(py(CALL % ("30", TAG % "10s")) == [], "one-constant: FACTOR alone moves the line")
+        T.FACTOR = 12
+        check(len(py(CALL % ("100", TAG % "10s"))) == 1, "one-constant: FACTOR can raise the line above 10")
+        check(py(CALL % ("120", TAG % "10s")) == [], "one-constant: the raised line is inclusive")
     finally:
         T.FACTOR = keep
 

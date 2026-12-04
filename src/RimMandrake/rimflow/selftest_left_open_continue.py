@@ -1284,7 +1284,12 @@ def t_a_resumed_bundle_reads_its_members_from_the_restart():
           all(t in head for t in (m[1], m[2], joined)) and m[0] not in head.split("Members still open")[-1].split("\n")[0],
           head)
     check("a-resumed-bundle-reads-its-members-from-the-restart: the list replaces the brief's member list",
-          "replaces" in head and "same session" in head.lower() and "show" in head, head)
+          "replaces" in head and "same session" in head.lower(), head)
+    check("a-resumed-bundle-reads-its-members-from-the-restart: the state file is named",
+          b["state_file"] in head, head)
+    check("a-resumed-bundle-reads-its-members-from-the-restart: the show command is given for the joined ticket",
+          any("src/RimMandrake/rimflow/cli.py show <ID>" in line and joined in line for line in head.splitlines()),
+          head)
     check("a-resumed-bundle-reads-its-members-from-the-restart: the joined ticket is a member",
           joined in b.get("members", []), str(b.get("members")))
     check("a-resumed-bundle-reads-its-members-from-the-restart: no previous brief rides on a resume",
