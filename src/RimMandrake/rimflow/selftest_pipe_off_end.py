@@ -242,6 +242,17 @@ def t_the_newest_readiness_list_decides():
         f.write("edited\n")
     os.utime(a, (NOW + 999, NOW + 999))
     assert e.newest_readiness("M", root) == a, e.newest_readiness("M", root)
+    # a second read of unchanged lists asks git nothing (a git log walks history: the tick simulations read the lists
+    # many times, and a publish's checks ran for minutes without this)
+    import subprocess
+    real, calls = subprocess.run, []
+    subprocess.run = lambda *a, **k: (calls.append(a), real(*a, **k))[1]
+    try:
+        e.newest_readiness("M", root)
+        e.newest_readiness("M", root)
+    finally:
+        subprocess.run = real
+    assert not calls, "an unchanged list asked git again: %r" % calls
     # list_dispatch.readiness_texts reads through the same function
     import list_dispatch as LD
     hold = os.path.join(TMP, "hold_empty.json")

@@ -47,9 +47,22 @@ class Refused(Exception):
     pass
 
 
+_GIT_TIMES = {}      # (path, mtime_ns, size) -> _git_time: a `git log -1` walks history (0.66 s measured on main,
+#                     2026-12-04) and the tick simulations read the lists many times in one process; an edit or a pull
+#                     rewrites the file, so its time and size change and the key misses
+
+
 def _git_time(path):
     """-> the commit time of `path`'s last commit when it is tracked and clean, else None (an uncommitted edit, an
     untracked file, or a root outside git: the file time is the newest word). Raises OSError when git cannot be read."""
+    st = os.stat(path)
+    k = (path, st.st_mtime_ns, st.st_size)
+    if k not in _GIT_TIMES:
+        _GIT_TIMES[k] = _git_time_read(path)
+    return _GIT_TIMES[k]
+
+
+def _git_time_read(path):
     d, name = os.path.dirname(path), os.path.basename(path)
     try:
         st = subprocess.run(["git", "status", "--porcelain", "--", name], cwd=d, capture_output=True, text=True,
