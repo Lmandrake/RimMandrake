@@ -84,9 +84,11 @@ Each line names the log line or the capture that shows it.
 - 1.7 moved the log: `Log file:  C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs\Player.log`.
   The first start also removed the root `Player.log` and `Player-prev.log`. The bridge client said
   `No bridge token found (CLI, env GABP_TOKEN, or Player.log)` while the bridge ran. Fixed at `f79779bc` in
-  `game_paths` and `rimbridge_client`. Tools that still name the root file or `RimWorldWin64` and are not on the
-  sitting path: `rimflow/wrapup.py` (`PREV_LOG_*`), `belt_watchdog.py`, `coldstart_crashes.py`, `focus_probe.py`,
-  `game_focus.py`.
+  `game_paths` and `rimbridge_client`. Many more tools still name the root file, `RimWorldWin64` or
+  `RimWorldWin64_Data` and are not on the sitting path, among them `rimflow/wrapup.py` (`PREV_LOG_*`),
+  `belt_watchdog.py`, `coldstart_crashes.py`, `focus_probe.py` and `game_focus.py`. The census of all of them (54
+  files outside the selftests, and 87 C# build files that name the old reference folder) is in
+  `design/specs/2026-12-03-rimworld-1-7-move/strategy.md` §4.
 - The log has a new format: `2026-12-03 15:36:17.594  INFO [Verse] text`, and a stack under every line, warnings
   included. A count of error lines must count only the timestamped head lines.
 - A list stamped 1.6 is thrown away: `Mods config data is from version 1.6.4871 rev591 while we are running
