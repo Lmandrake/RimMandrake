@@ -150,7 +150,7 @@ def t_a_dead_waiters_ticket_is_removed_and_said(tmp):
 
 def t_a_waiter_stuck_beside_a_free_slot_is_said_once(tmp):
     """A waiter of 11 min whose ticket says n=1 while the machine's count is 2, slot.0 held and slot.1 free: nothing at
-    the first look, one line at the second (naming its old count), none at the third. A waiter of 5 min: nothing."""
+    the first or an early look, one line at confirmation (naming its old count), no repeat. A waiter of 5 min: nothing."""
     rm = os.path.join(tmp, "rm")
     gate = os.path.join(rm, ".treecheck-slots")
     settings = os.path.join(rm, "runner", "infrastructure", "stevedesktop", "testcentre_env.sh")
@@ -163,12 +163,12 @@ def t_a_waiter_stuck_beside_a_free_slot_is_said_once(tmp):
         young = hold(os.path.join(gate, "queue", "%020d-%d-2" % (int((T0 - 300) * 1e9), 1)), "n=1\n", argv0="sleeper")
         procs += [old, young]
         said = []
-        for i in range(3):
-            t, log = ticker(tmp, T0 + 60 * i, main_repo=os.path.join(tmp, "no-repo"), fetch=lambda r: (True, None))
+        for offset in (0, 1, 50, 110):
+            t, log = ticker(tmp, T0 + offset, main_repo=os.path.join(tmp, "no-repo"), fetch=lambda r: (True, None))
             t.tick()
             said.append(len(log_lines(log)))
         lines = log_lines(log)
-        check(said == [0, 1, 1] and "slot.1" in lines[0] and "n=1" in lines[0] and "older count" in lines[0],
+        check(said == [0, 0, 1, 1] and "slot.1" in lines[0] and "n=1" in lines[0] and "older count" in lines[0],
               "a-waiter-stuck-beside-a-free-slot-is-said-once: lines after each look %s (%r)" % (said, lines))
     finally:
         for p in procs:
@@ -195,9 +195,7 @@ def origin_and_clones(tmp):
 
 
 def t_a_publish_whose_work_is_on_main_is_ended_after_two_looks(tmp):
-    """A waiter whose clone's commit already landed on origin through another clone (beside an unrelated change, so
-    `git cherry` does not match it) gets SIGTERM at the second look, not the first; a waiter whose change origin does not
-    hold is left alone."""
+    """A holder and waiter whose work landed beside an unrelated change get SIGTERM after confirmed fresh looks."""
     bare, seed, work, mainc = origin_and_clones(tmp)
     other = os.path.join(tmp, "other")
     g("clone", "-q", bare, other, cwd=tmp)
@@ -217,19 +215,38 @@ def t_a_publish_whose_work_is_on_main_is_ended_after_two_looks(tmp):
     # the ticket names its waiter's pid: rename each to its holder's
     for p, i in ((landed, 1), (stays, 2)):
         os.rename(os.path.join(q, "%020d-%d-%d" % (int(T0 * 1e9), 0, i)), os.path.join(q, "%020d-%d-%d" % (int(T0 * 1e9), p.pid, i)))
-    kills, got = [], []
+    kills = []
+    procs = [landed, stays]
     try:
-        for i in range(2):
-            t, log = ticker(tmp, T0 + 60 * i, main_repo=mainc, killer=lambda pid, s: kills.append((pid, s)))
+        slot = os.path.join(os.path.dirname(q), "slot.0")
+        holder = hold(slot, cwd=work, argv0="./publish")
+        procs.append(holder)
+        with open(slot, "w") as record:
+            record.write("%d tree checks ./publish [drops]\n" % holder.pid)
+        main_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=seed, text=True).strip()[:12]
+        got = []
+        for offset in (0, 1, 50, 51, 60, 110):
+            fetch = (lambda repo: (False, "fetch failed")) if offset in (50, 51) else None
+            t, log = ticker(tmp, T0 + offset, main_repo=mainc,
+                            killer=lambda pid, sig: kills.append((pid, sig)), fetch=fetch)
             t.tick()
             got.append(list(kills))
         lines = log_lines(log)
-        check(got[0] == [] and got[1] == [(landed.pid, signal.SIGTERM)] and len(lines) == 1
-              and "already on" in lines[0] and str(landed.pid) in lines[0],
-              "a-publish-whose-work-is-on-main-is-ended-after-two-looks: kills after each look %s, lines %r"
-              % (got, lines))
+        expected = sorted([(landed.pid, signal.SIGTERM), (holder.pid, signal.SIGTERM)])
+        promise = "a-publish-whose-work-is-on-main-is-ended-after-two-looks"
+        check(got[:5] == [[], [], [], [], []] and sorted(got[5]) == expected,
+              "%s: signals after each look %r" % (promise, got))
+        ended = [line for line in lines if "already on" in line]
+        check(len(ended) == 2 and all(
+            any(all(part in line for part in ("pid %d (" % pid, role, work, main_sha, "sent SIGTERM")) for line in ended)
+            for pid, role in ((landed.pid, "waiter"), (holder.pid, "holder of slot.0"))
+        ), "%s: termination lines %r" % (promise, ended))
+        fetch_lines = [line for line in lines if "origin/main cannot be read" in line or "origin/main can be read again" in line]
+        check(len(fetch_lines) == 2 and "cannot be read" in fetch_lines[0] and "can be read again" in fetch_lines[1]
+              and not got[2] and not got[3],
+              "a-gate-that-cannot-be-read-reads-unknown: failed fetch signals %r, lines %r" % (got[2:4], fetch_lines))
     finally:
-        for p in (landed, stays):
+        for p in procs:
             p.kill()
             p.communicate()
 
@@ -306,7 +323,7 @@ def t_the_relay_carries_each_host_line_once(tmp):
 def t_a_stale_relay_reading_is_unknown(tmp):
     name = "SteveDesktop"
     rec = {"at": W.iso(T0), "key": "k1", "text": "a remote act"}
-    stale = {"at": W.iso(T0 - 660)}
+    stale = {"at": W.iso(T0 - 601)}
     fresh = {"at": W.iso(T0 + 120)}
     readings = []
     for i, reading in enumerate((stale, stale, fresh)):
@@ -368,6 +385,24 @@ PLANTS = [
      "                self.confirmed(key)\n                cause"),
     ("killed-at-first-look", "a-publish-whose-work-is-on-main-is-ended-after-two-looks",
      "        return first is not None and self.now - first >= CONFIRM_S", "        return True"),
+    ("one-second-confirms-publish", "a-publish-whose-work-is-on-main-is-ended-after-two-looks",
+     "self.now - first >= CONFIRM_S", "self.now - first >= 1"),
+    ("one-second-confirms-stuck", "a-waiter-stuck-beside-a-free-slot-is-said-once",
+     "self.now - first >= CONFIRM_S", "self.now - first >= 1"),
+    ("landed-holder-ignored", "a-publish-whose-work-is-on-main-is-ended-after-two-looks",
+     'if s["state"] == "held" and s["pid"] and s["alive"]]', "if False]"),
+    ("termination-role-missing", "a-publish-whose-work-is-on-main-is-ended-after-two-looks",
+     "(pid, role, clone, (sha", '(pid, "?", clone, (sha'),
+    ("termination-clone-missing", "a-publish-whose-work-is-on-main-is-ended-after-two-looks",
+     "(pid, role, clone, (sha", '(pid, role, "?", (sha'),
+    ("termination-commit-missing", "a-publish-whose-work-is-on-main-is-ended-after-two-looks",
+     '(sha or "?")[:12]', '"?"'),
+    ("termination-act-missing", "a-publish-whose-work-is-on-main-is-ended-after-two-looks",
+     "[:12], why, did)", '[:12], why, "?")'),
+    ("failed-fetch-uses-stale-main", "a-gate-that-cannot-be-read-reads-unknown",
+     "            if not main_ok:\n                continue", "            if main_ok is None:\n                continue"),
+    ("stale-relay-reads-healthy", "a-stale-relay-reading-is-unknown",
+     "reading_unknown = age is None or age > 10 * 60", "reading_unknown = age is None"),
     ("cherry-decides", "a-publish-whose-work-is-on-main-is-ended-after-two-looks",
      "    v, sha, why = landed_content.on_main(clone, \"HEAD\", \"origin/main\", main_repo=main_repo)",
      "    r = subprocess.run(['git', 'cherry', 'origin/main', 'HEAD'], cwd=clone, capture_output=True, text=True)\n"
