@@ -3,7 +3,7 @@
   "Ignition"
  ],
  "all_switches": [],
- "last_act_at": 1796421609.3619454,
+ "last_act_at": 1796423409.1598547,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000258",
@@ -29,14 +29,6 @@
    "date": "2026-11-30",
    "mod": "FlowWorks",
    "said": "his word: FlowWorks 0.2.0 is locked in but does not start until the Gimme Some Slack 0.3.0 increment is done; the Designer run that opens the version is design text and runs by hand; owed item RIMMANDRAKE_START_FLOWWORKS_ZERO_TWO_WHEN_SLACK_ZERO_THREE_IS_DONE"
-  },
-  "Ignition": {
-   "act": "ct_000615",
-   "at_pacific": "2026-12-04 02:00:09 PM PST",
-   "control": true,
-   "date": "2026-12-04",
-   "mod": "Ignition",
-   "said": "hold of new Ignition starts for about an hour, the Conductor's act: the narrowing of what each Ignition live check declares it reads (ticket RIMMANDRAKE_NARROW_IGNITION_LIVE_READS_BEFORE_VISIT_TWO_PASS) changes a run key and so sends all 17 live checks back once; landed before the visit 2 pass it costs nothing, landed after it costs one more full pass on ArchSmall (measured by the builder run 1796419094, note of 2026-12-04T21:44:50Z). Lift: pipe on Ignition when the narrowing is on origin/main"
   },
   "MachineLooks": {
    "act": "ct_000259",
@@ -137,10 +129,10 @@
    "store": true
   }
  },
- "rev": 615,
+ "rev": 616,
  "schema": 1,
- "sent_at": 1796421971.4851727,
- "sent_at_utc": "2026-12-04T22:06:11Z",
+ "sent_at": 1796423771.676707,
+ "sent_at_utc": "2026-12-04T22:36:11Z",
  "settings": {
   "account_plan.accounts": {
    "codex": {
@@ -752,16 +744,6 @@
    "scope": "mod:Graffiti",
    "until": null,
    "why": "his hold (mod_owner_hold.json): Stop that Graffiti work. Unauthorized item until the token reset."
-  },
-  {
-   "act": "ct_000615",
-   "at_pacific": "2026-12-04 02:00:09 PM PST",
-   "date": "2026-12-04",
-   "layer": "control",
-   "said": null,
-   "scope": "mod:Ignition",
-   "until": null,
-   "why": "hold of new Ignition starts for about an hour, the Conductor's act: the narrowing of what each Ignition live check declares it reads (ticket RIMMANDRAKE_NARROW_IGNITION_LIVE_READS_BEFORE_VISIT_TWO_PASS) changes a run key and so sends all 17 live checks back once; landed before the visit 2 pass it costs nothing, landed after it costs one more full pass on ArchSmall (measured by the builder run 1796419094, note of 2026-12-04T21:44:50Z). Lift: pipe on Ignition when the narrowing is on origin/main"
   },
   {
    "act": "ct_000006",
