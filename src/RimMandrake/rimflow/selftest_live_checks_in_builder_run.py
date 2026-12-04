@@ -134,8 +134,10 @@ def t_the_builder_brief_runs_the_live_pass_after_a_landed_plan():
     b = builder_brief()
     lacks = [p for p in RULE_PINS if p not in b]
     stale = [s for s in OLD_WORDS if s in b]
+    open_gate = ("the live pass, only when `python3 src/RimMandrake/rimflow/report_cards.py "
+                 "live-gate %s` reads OPEN" % MOD)
     order = [b.find(x) for x in ("the build of every bar is complete", "every offline test is green",
-                                 "the live plan is landed", "the live pass, only when")]
+                                 "the live plan is landed", open_gate)]
     return not lacks and not stale and -1 not in order and order == sorted(order), {
         "lacks": lacks, "stale": stale, "order": order}
 
