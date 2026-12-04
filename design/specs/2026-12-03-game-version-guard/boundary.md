@@ -4,7 +4,7 @@ Code: `src/Directory.Build.props` (the games' setting `RimWorldExpectedVersion`,
 `RimWorldReferenceVersion`, and the choice of `RimWorldManaged`),
 `src/RimMandrake/Utils/game_version.py`, `src/RimMandrake/Utils/game_versions.json` (the games kept on another
 version), `src/RimMandrake/Utils/game_paths.py` (`game_data`, `GAME_DATA`), `src/RimMandrake/Utils/stone_buildstats.py`,
-`src/RimMandrake/Utils/game_instance.py` (`launch`, `install`, `version_guard`), `src/RimMandrake/bridgetools/build.py` (`version_refusal` and the `RimWorldDir` it passes), `infrastructure/stevedesktop/rw_game.sh` (`up` of game a), `src/RimMandrake/Utils/ops_watch.py` (`rimworld_version_reading`, the key
+`src/RimMandrake/Utils/game_instance.py` (`launch`, `install`, `version_guard`, `a_config_dir`), `src/RimMandrake/bridgetools/build.py` (`version_refusal` and the `RimWorldDir` it passes), `infrastructure/stevedesktop/rw_game.sh` (`up` of game a, its exe and its log), `src/RimMandrake/Utils/ops_watch.py` (`rimworld_version_reading`, the key
 `disk.rimworld_version_off`) and its target in `src/RimMandrake/Utils/ops_watch_rules.json`, and since 2026-12-04
 `src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBench.BridgeTools.csproj` (`JawaRimWorld`) and
 `src/RimMandrake/bridgetools/closure_scan.py` (`CORE_ASSEMBLIES`).
@@ -99,6 +99,9 @@ ArchSmall stays on 1.6 in `game_versions.json` until Ignition's item closes (the
   `Version.txt` that cannot be read refuses as well, with the reason.
 - **rw-game-up-refuses-game-a-of-another-version.** `rw_game.sh up` for game a exits 3 with the refusal before it
   starts Steam or the game.
+- **rw-game-up-starts-a-1-7-game-a.** `rw_game.sh up` starts the exe that game a's folder holds (`RimWorldWin64.exe`,
+  else 1.7's `RimWorld.exe`), and `up --wait` reads the bridge port from the newer of `<logdir>/Player.log` and
+  `<logdir>/Logs/Player.log` (1.7's place) written since the start.
 - **a-launch-of-a-game-of-the-expected-version-goes-on.** A game whose `Version.txt` reads the expected
   `major.minor` launches as before.
 - **no-copy-is-made-from-an-install-of-another-version.** `game_instance.install(<game>)` refuses a first copy and a

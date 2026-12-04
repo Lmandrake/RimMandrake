@@ -124,6 +124,33 @@ def t_rw_game_up_refuses_game_a_of_another_version(w):
     _write(os.path.join(w.game_dir, "Version.txt"), OLD)
 
 
+def t_rw_game_up_starts_a_1_7_game_a(w):
+    """2026-12-04, Steve1 on 1.7.5028: `rw_game.sh up --wait` started RimWorldWin64.exe by its fixed name, which 1.7's
+    folder lacks (it runs RimWorld.exe), then read the bridge port from <logdir>/Player.log, and 1.7 writes
+    <logdir>/Logs/Player.log: "FAILED: no RimWorldWin64 process 60 s after Start-Process". Game a on 1.7 starts the exe
+    its folder holds, and up --wait finds the port in the fresh 1.7 log."""
+    sh = os.path.join(w.repo, "infrastructure/stevedesktop/rw_game.sh")
+    setting = os.path.join(w.tmp, "games_17_rw.props")
+    _write(setting, "<Project><RimWorldExpectedVersion>1.7</RimWorldExpectedVersion>"
+                    "<RimWorldReferenceVersion>1.6</RimWorldReferenceVersion></Project>")
+    old_exe, new_exe = os.path.join(w.game_dir, "RimWorldWin64.exe"), os.path.join(w.game_dir, "RimWorld.exe")
+    os.replace(old_exe, new_exe)
+    _write(os.path.join(w.game_dir, "Version.txt"), NEW)
+    try:
+        r = w.run([sh, "up", "--wait"], RW_GAME_GUARDED="1", RM_RIMWORLD_VERSION_FILE=setting, FAKE_A_LOG_SUB="Logs",
+                  RW_UP_WAIT_S="40", timeout=120)
+        out = r.stdout + r.stderr
+        starts = [ln for ln in w.log_lines("START") if "steam://" not in ln]
+        check(r.returncode == 0 and "bridge up on port 5174" in out,
+              "rw_game.sh up --wait of a 1.7 game a finds the port in Logs/Player.log (rc %s: %s)" % (r.returncode, out.strip()[-300:]))
+        check(starts and "RimWorld.exe" in starts[-1] and "RimWorldWin64.exe" not in starts[-1],
+              "it starts the RimWorld.exe its folder holds (%s)" % (starts[-1][-200:] if starts else "no start"))
+    finally:
+        if os.path.exists(new_exe):
+            os.replace(new_exe, old_exe)
+        _write(os.path.join(w.game_dir, "Version.txt"), OLD)
+
+
 def t_a_launch_of_a_game_of_the_expected_version_goes_on(w):
     _write(os.path.join(w.game_dir, "Version.txt"), OLD)
     r = w.gi("launch", "b")
@@ -846,6 +873,7 @@ def main():
                      RM_GAME_VERSION_CACHE=os.path.join(tmp, "ws_cache.json"), RM_HOST="archmagi")
         try:
             for fn in (t_a_launch_of_a_game_of_another_version_is_refused, t_rw_game_up_refuses_game_a_of_another_version,
+                       t_rw_game_up_starts_a_1_7_game_a,
                        t_a_launch_of_a_game_of_the_expected_version_goes_on, t_a_game_may_be_kept_on_another_version,
                        t_a_companion_build_for_a_game_of_another_version_is_refused,
                        t_the_companion_targets_the_version_its_game_expects):

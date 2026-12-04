@@ -37,7 +37,10 @@ esac
 PS=$(command -v powershell.exe || echo /mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe)
 winpath() { echo "$1" | sed -E 's#^/mnt/([a-z])/#\U\1:/#; s#/#\\#g'; }
 GAME_WSL="$RM_STEAMAPPS/common/RimWorld"
-EXE_WIN=$(winpath "$GAME_WSL/RimWorldWin64.exe")
+# 1.6 runs RimWorldWin64.exe; 1.7 (Waylith) runs RimWorld.exe and its folder holds no RimWorldWin64.exe (Steve1, 1.7.5028,
+# 2026-12-04: `up` started a name that was not there). The exe the folder holds is started.
+EXE_NAME=RimWorldWin64.exe; [ -f "$GAME_WSL/$EXE_NAME" ] || { [ -f "$GAME_WSL/RimWorld.exe" ] && EXE_NAME=RimWorld.exe; }
+EXE_WIN=$(winpath "$GAME_WSL/$EXE_NAME")
 DIR_WIN=$(winpath "$GAME_WSL")
 DATA_WIN=$(winpath "$RM_GAME_USERDATA")
 STEAM_EXE_WIN=$(winpath "$(dirname "$RM_STEAMAPPS")")\\steam.exe
@@ -46,7 +49,18 @@ LOG="$RM_GAME_LOGDIR/Player.log"
 ps_q() { "$PS" -NoProfile -NonInteractive -Command "\$ProgressPreference='SilentlyContinue'; $1" 2>/dev/null | tr -d '\r'; }
 pid_of() { python3 "$GI" pid; }   # this game's pid, nothing when it is down, non-zero when the list could not be read
 gone() { local p; p=$(pid_of) && [ -z "$p" ]; }
-port_in_log() { [ -f "$LOG" ] && grep -a -o '\[RimBridge\].*on port *[0-9]*' "$LOG" | tail -1 | grep -o '[0-9]*$'; }
+# 1.7 writes Player.log under Logs\ in the log folder; 1.6 in the folder itself. newest_log [since]: the newer of the two
+# that exists (and was written at or after `since`, epoch seconds), else nothing.
+newest_log() {
+    local best="" bt=-1 f t
+    for f in "$RM_GAME_LOGDIR/Player.log" "$RM_GAME_LOGDIR/Logs/Player.log"; do
+        [ -f "$f" ] || continue
+        t=$(stat -c %Y "$f"); [ -n "${1:-}" ] && [ "$t" -lt "$1" ] && continue
+        [ "$t" -gt "$bt" ] && { best=$f; bt=$t; }
+    done
+    [ -n "$best" ] && echo "$best"
+}
+port_in_log() { local f=${1:-$(newest_log)}; [ -n "$f" ] && [ -f "$f" ] && grep -a -o '\[RimBridge\].*on port *[0-9]*' "$f" | tail -1 | grep -o '[0-9]*$'; }
 
 status() {
     local pid; pid=$(pid_of) || return 2
@@ -148,7 +162,7 @@ up() {
     ps_q "Start-Process -FilePath '$EXE_WIN' -WorkingDirectory '$DIR_WIN'"
     pid=$(wait_for_pid); local rc=$?
     [ "$rc" -ne 2 ] || { echo "FAILED: the game list could not be read after Start-Process"; return 2; }
-    [ "$rc" -eq 0 ] || { echo "FAILED: no RimWorldWin64 process ${RW_START_WAIT_S:-60} s after Start-Process (polled every ${RW_START_POLL_S:-2} s)"; return 1; }
+    [ "$rc" -eq 0 ] || { echo "FAILED: no $EXE_NAME process ${RW_START_WAIT_S:-60} s after Start-Process (polled every ${RW_START_POLL_S:-2} s)"; return 1; }
     echo "started pid $pid"
     [ "$armed" -eq 0 ] && audio_report
     [ "${1:-}" = --wait ] || return 0
@@ -157,10 +171,11 @@ up() {
     # and the lane moves on. Measured 2026-11-21: DONE cold loads took 473-574 s; one at the old 600 s cap timed out with
     # the game still loading on a clean machine (J20261121T205538Z-b4095c). The default is over 10 times the longest.
     while [ $(( $(date +%s) - t0 )) -lt "${RW_UP_WAIT_S:-6100}" ]; do
-        if [ -f "$LOG" ] && [ "$(stat -c %Y "$LOG")" -ge "$t0" ] && port_in_log >/dev/null; then
-            echo "bridge up on port $(port_in_log) after $(( $(date +%s) - t0 )) s"; return 0
+        local fresh; fresh=$(newest_log "$t0")
+        if [ -n "$fresh" ] && port_in_log "$fresh" >/dev/null; then
+            echo "bridge up on port $(port_in_log "$fresh") after $(( $(date +%s) - t0 )) s"; return 0
         fi
-        [ -n "$(pid_of)" ] || { echo "FAILED: game exited during load; tail of Player.log:"; tail -n 15 "$LOG"; return 1; }
+        [ -n "$(pid_of)" ] || { echo "FAILED: game exited during load; tail of Player.log:"; tail -n 15 "${fresh:-$LOG}"; return 1; }
         sleep 5
     done
     echo "TIMEOUT: no bridge port in a fresh Player.log after ${RW_UP_WAIT_S:-6100} s (RW_UP_WAIT_S)"; return 1

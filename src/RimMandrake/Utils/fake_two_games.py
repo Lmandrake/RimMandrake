@@ -41,7 +41,8 @@ for x in a:
 # game a (no -savedatafolder, no -logfile): Unity's own log in LocalLow, rotated to Player-prev.log, the standalone port
 # line and a token unless a GABP pair leaked into its environment; what it saw goes to a_saw.json beside the log
 if not any(x.startswith("-savedatafolder=") for x in a) and "-logfile" not in a and os.environ.get("FAKE_A_LOGDIR"):
-    d = os.environ["FAKE_A_LOGDIR"]
+    d = os.path.join(os.environ["FAKE_A_LOGDIR"], os.environ.get("FAKE_A_LOG_SUB", ""))   # 1.7 writes Logs\Player.log
+    os.makedirs(d, exist_ok=True)
     log = os.path.join(d, "Player.log")
     if os.path.exists(log):
         os.replace(log, os.path.join(d, "Player-prev.log"))
