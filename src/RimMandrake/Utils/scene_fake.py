@@ -61,6 +61,8 @@ class FakeGame(object):
         self.painted = []               # every jawa/paint_area write: (area, ops, value)
         self.area_stuck = {}            # planted: area -> cells of each write that read back unchanged (failedVerify)
         self.overlay_ignored = False    # planted: a session overlay that is reported but not applied
+        self.companion_deviation = None # the deviation record a session with no overlay gives at open and state, as the real
+                                        # companion does (overlay "none", tainted, ...); None: a companion that gives none
         self.echo = False               # planted: a staging tool whose block echoes the request (no readBack)
         self.serial_id, self.acts_done, self.bound, self.pictures = 20000, {}, {}, {}
         self.map_size = (250, 250)
@@ -345,7 +347,10 @@ class FakeGame(object):
             self.session = {"session": "g1", "driver": a["driver"], "stage": "open"}
             ov = a.get("overlay")
             if ov is None:
-                return {"success": True, "session": "g1", "state": "open"}
+                if self.companion_deviation is None:
+                    return {"success": True, "session": "g1", "state": "open"}
+                self.session["deviation"] = dict(self.companion_deviation)
+                return {"success": True, "session": "g1", "state": "open", "deviation": dict(self.companion_deviation)}
             ov = json.loads(ov) if isinstance(ov, str) else ov       # a settings overlay: its static fields read the set value
             for e in ov.get("entries") or []:
                 if not self.overlay_ignored:

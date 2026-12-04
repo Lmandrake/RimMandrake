@@ -64,6 +64,14 @@ PLANTS = [
      "        if False:", "test_end_session_ends_a_dead_driver_only"),
     ("another session's process is used", "scene.py", '            if (d["session"] or {}).get("id") != self.id:\n                raise Fault("SESSION_LOST"',
      '            if False:\n                raise Fault("SESSION_LOST"', "test_session_of_another_is_lost_not_used"),
+    ("every arm is the reference", "scene.py", 'out = {"arm": "reference" if speed == "Normal" else str(speed).lower()}', 'out = {"arm": "reference"}',
+     "t_a_mark_nobody_measured_is_left_out"),
+    ("a mod whose code was not compared is a release build", "scene.py", '                release = None\n                continue\n            if not dlls:',
+     '                continue\n            if not dlls:', "t_a_mark_nobody_measured_is_left_out"),
+    ("the map kind is read from the save's name", "scene.py", "            return ST.Stage.from_json(text).kind if text else None",
+     '            return ST.Stage.from_json(text).kind if text else self._loaded.rsplit("_", 1)[-1]', "t_a_mark_nobody_measured_is_left_out"),
+    ("a run receipt carries no mark", "scene.py", "        if speed is not None:\n            rec.marks = self._marks(speed)", "        if False:\n            rec.marks = self._marks(speed)",
+     "t_a_run_receipt_carries_the_marks_it_measured"),
 ]
 
 

@@ -1262,6 +1262,71 @@ def test_review_end_session_recovers_unmarked_session_and_drains():
          "an unmarked companion session was not drained")
 
 
+# ------------------------------------------------------------------ the marks the scene verdict ledger reads (scene_judge.MARKS)
+# a green run's deviation record as the real companion wrote it on every s.run receipt (Ignition pass 6, 2026-12-04,
+# run 20261204T063151_dn_turn_north_ArchSmall_32152): before the marks, every accept run of every mod read NOT COUNTED
+GREEN_RECORD = {"clean": True, "differsFromDefault": [], "entries": [], "overlay": "none", "processDirty": False,
+                "saveDirty": False, "spoiled": False, "stationDirty": False, "tainted": False}
+STAGE_SAVE = "RM_Stage_ArchSmall_settlement"
+
+
+def marked_run(speed="Normal", record=GREEN_RECORD, stage="settlement", dlls=True):
+    """-> (the s.run receipt as saved in receipts.jsonl, its Receipt) of one run on a fake game whose companion gives `record`,
+    on the save STAGE_SAVE made by stage_map.py as a `stage` map (None: a save that no stage file names)."""
+    import scene_stations as ST
+    W = world(run_until=True)
+    W.game.companion_deviation = None if record is None else dict(record)
+    W.game.saves.append(STAGE_SAVE)
+    if stage:
+        W.stage_made(STAGE_SAVE, ST.Stage(STAGE_SAVE, stage, (250, 250)).to_json())
+    if not dlls:        # the mod's source folder gave no readable DLL list: its loaded code was not compared
+        W.wanted_rows["FlowWorks"] = ("FlowWorks", "mandrake.rm.flowworks", None, None)
+    s = scene.open("ArchSmall", needs={"mods": ["FlowWorks"], "map": STAGE_SAVE})
+    rec = s.run(until=20, limit=200, speed=speed).receipt
+    saved = [json.loads(x) for p, t in W.files.items() if p.endswith("receipts.jsonl") for x in t.splitlines() if x.strip()]
+    runs = [x for x in saved if x["entry"]["name"] == "s.run"]
+    must(len(runs) == 1, "one s.run receipt is saved, not %d" % len(runs))
+    return runs[0], rec
+
+
+def _verdicts():
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "rimflow"))
+    import scene_verdicts
+    return scene_verdicts
+
+
+def t_a_run_receipt_carries_the_marks_it_measured():
+    line, rec = marked_run()
+    want = {"overlay": "none", "tainted": False, "arm": "reference", "build_kind": "RELEASE", "map_kind": "settlement"}
+    for k, v in want.items():
+        must(line.get(k) == v, "the saved s.run receipt reads %s=%r, want %r: %s" % (k, line.get(k), v, sorted(line)))
+        must(rec.as_dict().get(k) == v, "the returned receipt reads %s=%r, want %r" % (k, rec.as_dict().get(k), v))
+    must("compared" not in line, "a run that no comparison read carries compared=%r" % line.get("compared"))
+    SV = _verdicts()
+    # what scene_judge.ledger_append copies onto the ledger line: the marks at the receipt's top level, and its stamps
+    copied = dict({k: line[k] for k in ("overlay", "tainted", "arm", "compared", "build_kind", "map_kind") if k in line},
+                  stamps=line["stamps"])
+    must(SV.bar_refusal(copied) is None, "a clean green run's marks are refused: %s" % SV.bar_refusal(copied))
+
+
+def t_a_mark_nobody_measured_is_left_out():
+    SV = _verdicts()
+    line, _ = marked_run(speed="Fast")
+    must(line.get("arm") == "fast", "a Fast run's arm reads %r" % line.get("arm"))
+    must(str(SV.bar_refusal(dict(line, stamps=[]))).startswith("NOT COUNTED: arm fast"), "an uncompared Fast run counts")
+    line, _ = marked_run(record=None)
+    must("overlay" not in line and "tainted" not in line, "a companion with no record still gave overlay/tainted: %s" % sorted(line))
+    line, _ = marked_run(dlls=False)
+    must("build_kind" not in line, "a run whose loaded code was not compared reads build_kind %r" % line.get("build_kind"))
+    line, _ = marked_run(stage=None)
+    must("map_kind" not in line, "a save that no stage file names reads map_kind %r" % line.get("map_kind"))
+    line, _ = marked_run(stage="pocket")
+    must(line.get("map_kind") == "pocket", "a pocket stage reads map_kind %r" % line.get("map_kind"))
+    line, _ = marked_run(record=dict(GREEN_RECORD, tainted=True, clean=False))
+    must(line.get("tainted") is True and "TUNED" in line["stamps"], "a tainted record reads tainted=%r stamps %s" % (
+        line.get("tainted"), line["stamps"]))
+
+
 def main():
     ticket = [test_open_refuses_unknown_game, test_open_refuses_game_held, test_open_refuses_owner_hold, test_open_refuses_session_open,
               test_open_refuses_mod_not_loaded, test_open_refuses_wrong_build, test_open_refuses_canonical_save, test_open_refuses_fixture_missing,
@@ -1288,7 +1353,8 @@ def main():
             t_with_owner_passes_the_pipe_hold, test_review_scene_open_lost_reply_keeps_cleanup,
             test_review_cleanup_continues_after_station_refusal, test_review_run_transport_fault_has_receipt,
             test_review_receipt_write_failure_releases_open_and_attach, test_review_end_session_recovers_unmarked_session_and_drains,
-            t_a_thing_may_be_staged_unowned, t_a_station_leaves_the_roof_areas]
+            t_a_thing_may_be_staged_unowned, t_a_station_leaves_the_roof_areas,
+            t_a_run_receipt_carries_the_marks_it_measured, t_a_mark_nobody_measured_is_left_out]
     a = run(ticket)
     print("scene library: %d of %d checks passed" % (a, len(ticket)))
     b = run(more)

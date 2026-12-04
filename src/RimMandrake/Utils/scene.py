@@ -203,6 +203,8 @@ class Session(object):
         self._stations = []                     # the ids of the stage stations that s.stage took (scene_stations.py)
         self._deviation = None
         self._deviation_supported = False
+        self._release = None                    # True: every wanted mod's loaded code is its DLL committed at this commit
+        self._map_kind = None                   # the kind its stage file names for the save that _load loaded
         self._lost_session_open = None
         self.fixture = None                     # {"name", "sha256"} of the save that _load loaded (scene_mutants.py: one fixture)
 
@@ -281,7 +283,8 @@ class Session(object):
         self._deviation = reply.get("deviation")
         self._deviation_supported |= isinstance(self._deviation, dict)
 
-    def _finish(self, rec, did=()):
+    def _finish(self, rec, did=(), speed=None):
+        """Close a receipt and save it. speed: the speed of an s.run (its receipt then carries the marks, _marks)."""
         rec.did += list(did)
         rec.build = self.build
         if self._deviation_supported:
@@ -304,6 +307,8 @@ class Session(object):
                 stamp for field, stamp in (("tainted", "TUNED"), ("spoiled", "SPOILED"), ("processDirty", "PROCESS_DIRTY"),
                                            ("saveDirty", "SAVE_DIRTY"), ("stationDirty", "STATION_DIRTY")) if row.get(field) is True}
             rec.stamps = sorted(set(rec.stamps) | marks)
+        if speed is not None:
+            rec.marks = self._marks(speed)
         self.W.save(os.path.join(self.run_dir, "receipts.jsonl"), json.dumps(rec.as_dict(), sort_keys=True, default=str) + "\n", append=True)
         return rec
 
@@ -380,6 +385,7 @@ class Session(object):
             self.build["companion"]["is_source_at_this_commit"] = src == comp["srcHash"]
         low = [str(i).lower().replace("_steam", "") for i in ids]
         absent = [(n, pid) for n, pid, _part, _d in wanted if pid not in low]
+        release = True     # the build kind mark: RELEASE only when every wanted DLL was compared and matched (_marks)
         if absent:
             raise Refused("MOD_NOT_LOADED", "not in the loaded list of %s: %s. Set the list with the game down (python3 "
                           "src/RimMandrake/Utils/modlist_swap.py --enable %s --apply, in that game's environment: game_instance.py env %s), then "
@@ -388,18 +394,21 @@ class Session(object):
         for n, pid, part, dlls in wanted:
             if dlls is None:
                 rec.could_not_look.append("%s: its source folder has no readable DLL list, so its loaded code was not compared" % n)
+                release = None
                 continue
             if not dlls:
                 rec.could_not_look.append("%s ships no DLL: its loaded code cannot be identified" % n)
-                continue
+                continue        # no code, so no PROOF build of it either
             j = self.W.judge_loaded(r, pid, dlls, self.key, part)
             if j["verdict"] in ("WRONG_BUILD", "NOT_LOADED", "FOREIGN_COPY"):
                 raise Refused("WRONG_BUILD", "%s: %s. Deploy it and restart the game: python3 src/RimMandrake/Utils/deploy_custom_mods.py --mod %s "
                               "--instance %s --apply" % (n, "; ".join(str(w) for w in j["why"]), n, self.game))
             if j["verdict"] == "NO_ASSEMBLY":
                 rec.could_not_look.append("%s ships no DLL: its loaded code cannot be identified" % n)
+                release = None
             elif j["verdict"] != "MATCH":
                 raise Fault("COULD_NOT_LOOK", detail="the loaded build of %s: %s %s" % (n, j["verdict"], j["why"]))
+        self._release = release
         d = self._get_state()
         self.stamps = d["stamps"]
         open_s = d["session"]
@@ -457,8 +466,40 @@ class Session(object):
             self.fixture = {"name": where, "sha256": sha} if sha else {"name": where, "sha256": None, "could_not_look": why}
         p["did"].append("loaded %s (the game's earlier map is gone)" % where)
         p["did"].append(self.W.stage_loaded(self.key, where))
+        self._map_kind = self._stage_kind() if not fresh else None
         if not fresh:
             rec.could_not_look.append("whether %s was saved in a marked process: a save does not carry the mark yet" % where)
+
+    def _stage_kind(self):
+        """-> the map kind (settlement, pocket, colony) that the stage file of the loaded save names (stage_map.py writes it
+        when it makes the save; the load made it the live one), or None: a save that no stage file names, or one that
+        cannot be read. Never read from the save's name."""
+        try:
+            import scene_stations as ST
+            text = self.W.stage_state(self.key)
+            return ST.Stage.from_json(text).kind if text else None
+        except (Refused, ValueError, KeyError, TypeError, OSError):
+            return None
+
+    def _marks(self, speed):
+        """-> the marks of one s.run receipt that the scene verdict ledger reads (scene_judge.MARKS), each from what this
+        session measured. A mark that nothing measured is left out, so the ledger counts the run for no bar:
+        overlay, tainted: the companion's deviation record of this run (absent: a companion that gives none);
+        arm: `reference` for PLAY at speed Normal, else the speed in lower case (`compared` is a comparison's, never set here);
+        build_kind: RELEASE when every wanted mod's loaded DLL matched its DLL committed at this commit (the committed DLL is
+        the mod's release build; a PROOF build is deployed beside it, never committed), absent when one was not compared;
+        map_kind: the kind that the loaded save's stage file names."""
+        out = {"arm": "reference" if speed == "Normal" else str(speed).lower()}
+        dev = self._deviation if isinstance(self._deviation, dict) else {}
+        if isinstance(dev.get("overlay"), str) and dev["overlay"].strip():
+            out["overlay"] = dev["overlay"]
+        if isinstance(dev.get("tainted"), bool):
+            out["tainted"] = dev["tainted"]
+        if self._release is True:
+            out["build_kind"] = "RELEASE"
+        if self._map_kind:
+            out["map_kind"] = self._map_kind
+        return out
 
     def _answer_load_windows(self, p):
         """A save made before a mod's factions existed opens VEF's Dialog_NewFactionSpawning, one per missing faction (live on
@@ -928,7 +969,8 @@ class Session(object):
         res = RunResult(request, why, int(t1) if t1 is not None else None, t2, values, path, detail)
         res.replayed = bool(row.get("replayed"))
         self._run.update(why=why)
-        res.receipt = self._finish(rec, did=["played ticks %s to %s at speed %s; paused on %s" % (res.tick_from, t2, speed, t2)])
+        res.receipt = self._finish(rec, did=["played ticks %s to %s at speed %s; paused on %s" % (res.tick_from, t2, speed, t2)],
+                                   speed=speed)
         return res
 
     def _start(self, request, plan, limit, speed, rand=None):

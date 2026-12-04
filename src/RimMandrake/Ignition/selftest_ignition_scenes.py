@@ -510,6 +510,16 @@ class DenseTests(unittest.TestCase):
                 for p in sorted(glob.glob(os.path.join(SCENES_DIR, "dn_*.py")))]
         return dense, mods
 
+    def test_no_scenario_saves_an_early_look_that_is_kept(self):
+        """The early-look save is a changing raw call (rimworld/save_game): it stamps the game process EXPLORED, so that
+        scenario and every later run in the process count for no bar (scene_verdicts.bar_refusal; live passes 1-6, every
+        dn_turn_north run and its successors). Once version/early_look.json holds the keeper save, no scenario saves it again."""
+        with open(os.path.join(REPO, "design", "concepts", "Ignition", "version", "early_look.json"), encoding="utf-8") as f:
+            kept = json.load(f).get("save")
+        _, mods = self._dense()
+        again = [m.SCENARIO for m in mods if getattr(m, "EARLY_LOOK", None)]
+        self.assertFalse(kept and again, "the early look %s is kept, and %s save it again" % (kept, again))
+
     def test_every_scenario_passes_the_accept_import_check(self):
         """A scene imports scene only (scene.prepare_accept, IMPORTS_OLD_LAYER): live pass 2 was refused in 2 s on every
         scenario because dense.py imported scene_names, which reaches clockgate through conds_dsl."""

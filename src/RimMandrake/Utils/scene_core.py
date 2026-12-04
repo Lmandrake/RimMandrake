@@ -55,6 +55,7 @@ class Receipt(object):
         row = {f: getattr(self, f) for f in self.FIELDS}
         if hasattr(self, "deviation"):
             row["deviation"] = self.deviation
+        row.update(getattr(self, "marks", None) or {})     # an s.run receipt's marks (Session._marks), at the top level
         return row
 
     def __repr__(self):

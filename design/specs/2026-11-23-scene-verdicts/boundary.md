@@ -29,9 +29,10 @@ receipt is not seen before. A **cluster** is a set of side-by-side copies with o
 
 - A ledger edited by hand in place: the history is what the file holds.
 - Two writers that append the same run id at the same moment: `flock` orders them, and the second is not refused.
-- **No producer writes a run line yet.** `scene.py accept` does not append to the ledger, because the receipt has no taint
-  mark, arm or build kind yet (the overlay and deviation-record tickets add them). Until then only `scene_verdicts.py add`
-  writes a line, and the exit reads no line for a mod whose ledger is absent.
+- **A run line whose receipt lacks a mark.** `scene_judge.ledger_append` copies the marks from the `s.run` receipt, which
+  `scene.py` writes from what the session measured (`design/specs/2026-11-23-scene-library/boundary.md`,
+  a-run-receipt-carries-the-marks-it-measured). A mark that nothing measured stays absent and the line counts for no bar;
+  `compared` is written only by a comparison. Lines written before the marks (to 2026-12-04) carry none.
 
 ## PROMISES (each one is owed a test of the same name)
 

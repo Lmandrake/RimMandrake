@@ -12,9 +12,8 @@ SCENARIO = "dn_turn_north"
 MEMBERS = ("sc_plumes", "sc_ash", "sc_whole_fire")
 BIG_MAP = True             # True: the dense stage save (dense.dense_save, 200 x 200); False: the game's ordinary stage save
 MARGIN = 12              # cells kept clear around every station (the members' own margin when larger)
-# the early-look keeper save (plan.md line 12): the turning grass fire with its embers and the ash drift and burial on
-# the map at once, +3000 after staging (the turn came at +1500; the whole fire burns and the ash falls)
-EARLY_LOOK = {"tick": 3000, "save": "EarlyLook_Ignition_0.1.0"}
+# no EARLY_LOOK: the keeper save EarlyLook_Ignition_0.1.0 was made in live pass 1 and looked at (version/early_look.json);
+# saving it again is a changing raw call that stamps the game process EXPLORED, so no run in it would count for a bar
 
 if __name__ == "__main__":
     dense.run(sys.modules[__name__])

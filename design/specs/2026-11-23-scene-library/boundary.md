@@ -50,6 +50,10 @@ has a test of its name in `src/RimMandrake/Utils/selftest_scene_library.py`, aga
 - **a-hand-that-wants-to-cheat.** A raw `jawa/static_call` can write the text of the mark.
 - **a-campaign-game.** `jawa/static_call` is refused there, so the mark cannot be read. The name that needs it says so.
 - **a-driver-that-died.** Its session stays open. `scene.attach` takes it over, to read it and end it; `scene.py end-session <game>` ends it.
+- **a-camera-off-the-stations.** No track records the camera (`05_build_design.md` §The camera is not built), so the
+  `reference` arm mark reads the speed only: a run at speed Normal whose camera left its stations still reads `reference`.
+- **a-proof-dll-committed-as-the-mod's.** The `build_kind` mark reads RELEASE from the match of each wanted mod's loaded DLL
+  with its DLL committed at this commit; a PROOF build committed in place of the release DLL would read RELEASE.
 
 ## PROMISES (each one is owed a test of the same name)
 
@@ -98,6 +102,15 @@ has a test of its name in `src/RimMandrake/Utils/selftest_scene_library.py`, aga
 - **a-name-not-built-says-so.** All ten names are built (0.3.0). A verb or piece that is not built yet refuses
   `NOT_BUILT` by name, with what builds it.
 - **help-equals-the-code.** Help prints the ten names; each built page takes the arguments that the function takes.
+- **a-run-receipt-carries-the-marks-it-measured.** The receipt of each played `s.run` carries, at its top level, the marks
+  that the scene verdict ledger copies (`scene_judge.MARKS`), each from what the session measured: `overlay` and `tainted`
+  from the companion's deviation record of the run, `arm` `reference` for PLAY at speed Normal, `build_kind` RELEASE when
+  every wanted mod's loaded DLL matched its committed DLL, `map_kind` from the loaded save's stage file. A clean green run
+  with these marks is not refused by `scene_verdicts.bar_refusal`. Measured 2026-12-04: before the marks, no accept run of
+  any mod could count for a bar (the ledgers of Ignition, FlowWorks, ExplosiveKnockback, GimmeSomeSlack held no mark).
+- **a-mark-nobody-measured-is-left-out.** A run at another speed reads that speed as its arm and never `compared`; a companion
+  with no deviation record gives no `overlay` or `tainted`; a wanted mod whose loaded code was not compared gives no
+  `build_kind`; a save that no stage file names gives no `map_kind`. The ledger then counts the run for no bar.
 
 **LIVE PROOF** (2026-11-23, ArchSmall, companion `6ac9a7490885`, so every run was played by `jawa/scene_slice`):
 - `scene.py accept src/RimMandrake/bridgetools/scene_smoke_run.py` at commit 67e5c46ec0f4: 11 of 11 rows PASS, exit 0.
