@@ -204,11 +204,26 @@ def t_a_live_row_belongs_to_the_next_visit():
     got["open, lane rows only"] = tr.early("sc_a", tr.c0)
     tr.visit_rows({"sc_b": tr.c0})                                  # its driver has written: the next visit counts it
     got["open, driver wrote"] = tr.early("sc_a", tr.c0)
-    want = {"none yet": 1, "road back": 2, "open, no driver": 1, "open, lane rows only": 1, "open, driver wrote": 2}
+    # the early-look grid key is no driver's record (Ignition visit 1, 2026-12-03: one written before the visit opened
+    # sent 13 live rows to visit 2 and read the visit as one that ended without its exit block)
+    tr = Tree(stage="in_game", moves=[IN_GAME_MOVE])
+    tr.put(tr.c("version/in_game/visit_1/early_look_grid_key.md"), "1 A: cells 1,1\n")
+    got["open, grid key only"] = tr.early("sc_a", tr.c0)
+    tr.put(tr.c("version/in_game/visit_1/rows.jsonl"), json.dumps({"test": "sc_b", "by": M.LANE_ROWS_BY}) + "\n")
+    got["open, grid key and lane rows"] = tr.early("sc_a", tr.c0)
+    tr.visit_rows({"sc_b": tr.c0})
+    got["open, grid key and driver rows"] = tr.early("sc_a", tr.c0)
+    want = {"none yet": 1, "road back": 2, "open, no driver": 1, "open, lane rows only": 1, "open, driver wrote": 2,
+            "open, grid key only": 1, "open, grid key and lane rows": 1, "open, grid key and driver rows": 2}
     seen = {k: r.get("before_visit") for k, r in got.items()}
     stamped = all(r.get("item") == ITEM and r.get("by") == "BENCH" and r.get("at") for r in got.values())
     on_disk = len(M._jsonl(os.path.join(tr.root, tr.c(EARLY)))) == 3
-    return seen == want and stamped and on_disk, (seen, stamped, on_disk)
+    # the grid key alone, before any row: the driver is still owed
+    bare = Tree(stage="in_game", moves=[IN_GAME_MOVE])
+    bare.put(bare.c("version/in_game/visit_1/early_look_grid_key.md"), "1 A: cells 1,1\n")
+    state = {"grid key, no row yet": M.read_ingame_exit(bare.root, MOD, 1)["state"]}
+    return seen == want and stamped and on_disk and state == {"grid key, no row yet": "absent"}, (seen, stamped,
+                                                                                                  on_disk, state)
 
 
 def t_an_early_row_counts_as_a_row_of_its_visit():

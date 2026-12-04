@@ -5857,12 +5857,20 @@ def _not_counted_why(r):
 LANE_ROWS_BY = "testq/visit_rows.py"    # the `by` that the test lane writes on its rows (Utils/testq/visit_rows.py)
 
 
+# the early look's grid key (early_look.save_lines puts it in the visit folder): a note for him, never a driver's record.
+# One written before visit 1 opened read the visit as driven (Ignition, 2026-12-03: 13 live rows went to visit 2).
+EARLY_LOOK_KEY = "early_look_grid_key.md"
+
+
 def lane_rows_only(d):
-    """True when a visit folder holds nothing but the test lane's rows: the lane may write them before any driver opens the
+    """True when a visit folder holds no driver's record: nothing but the test lane's rows, the early look's grid key
+    (EARLY_LOOK_KEY), or both. An empty folder is False. The lane may write its rows before any driver opens the
     visit, so the folder is no driver's record (FlowWorks visit 10, 2026-11-24: 3 rows from Steve1 read as a visit that
     ended without its exit block, and no driver launched). A row of another writer, a torn row, another file: False."""
-    if os.listdir(d) != ["rows.jsonl"]:
-        return False
+    names = os.listdir(d)
+    rest = [x for x in names if x != EARLY_LOOK_KEY]
+    if rest != ["rows.jsonl"]:
+        return bool(names) and not rest
     rows = _jsonl(os.path.join(d, "rows.jsonl"))
     return bool(rows) and all(isinstance(r, dict) and r.get("by") == LANE_ROWS_BY for r in rows)
 
