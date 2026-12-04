@@ -162,9 +162,11 @@ def t_the_taint_mark_counts_for_nothing():
 def t_a_planted_run_counts_for_nothing():
     red = v(A, run(LK.SUCCESS, stamps=["PLANTED light_limit_5"]))      # a red run of scene.py both-ways, every other mark clean
     explored = v(A, run(LK.SUCCESS, stamps=["EXPLORED"]))
+    tuned = v(A, run(LK.SUCCESS, stamps=["TUNED"]))
     clean = v(A, run(LK.SUCCESS, stamps=[]))
     return (red["state"] == SV.ZERO and red["runs"][0]["reads"].startswith("NOT COUNTED: a red run") and explored["state"] == SV.ZERO
-            and clean["verdict"] == "PASS"), (red, explored, clean)
+            and tuned["state"] == SV.ZERO and tuned["runs"][0]["reads"].startswith("TUNED")
+            and clean["verdict"] == "PASS"), (red, explored, tuned, clean)
 
 
 def t_an_uncompared_arm_counts_for_nothing():
