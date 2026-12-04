@@ -164,10 +164,10 @@ def refusal(label, install_dir, act="start", want=None, copies=None, expecter=No
             copies, unlisted = [], " (the %s copies could not be listed: %s)" % (want, e)
     return ("%s: will not %s it: its install %s reads RimWorld %s, and %s expects %s (%s, or its line in %s). "
             "To go on: use a game that reads %s (`python3 src/RimMandrake/Utils/game_version.py check`)%s; or, once the "
-            "owner decides that %s runs %s, change its line in %s" % (
+            "owner decides that %s runs %s, change its line in %s. If the owner moves the project to %s, change %s." % (
                 label, act, install_dir, line, expecter, want, SETTING, os.path.basename(GAMES_FILE), want,
                 (", or the %s copy %s" % (want, " or ".join(copies)) if copies else "") + unlisted, expecter, mm,
-                os.path.relpath(GAMES_FILE, REPO)))
+                os.path.relpath(GAMES_FILE, REPO), mm, SETTING))
 
 
 def steam_manifest(install_dir):
@@ -191,8 +191,7 @@ def steam_manifest(install_dir):
 
 def row(name, install_dir, project, label=None):
     """One game's reading: {game, name, dir, expected, version, major_minor, match, steam?, steam_update_pending?} or
-    {..., could_not_look}. A pending Steam update counts only on a game that expects the project's version: a game kept
-    on another version (ArchBig on 1.7) may take that version's updates."""
+    {..., could_not_look}."""
     label = label or _game_name(name)
     want = exceptions().get(label.lower()) or project
     r = {"game": name, "name": label, "dir": install_dir, "expected": want}
@@ -210,7 +209,7 @@ def row(name, install_dir, project, label=None):
     if m is not None:
         r["steam"] = m
         tgt, have = m.get("TargetBuildID"), m.get("buildid")
-        r["steam_update_pending"] = bool(tgt and have and tgt not in ("0", have)) and want == project
+        r["steam_update_pending"] = bool(tgt and have and tgt not in ("0", have))
     return r
 
 
@@ -331,7 +330,13 @@ def workshop_check(rows, project, workshop=None, configs=None):
         if configs is None:
             import game_instance as G
             configs = {r["name"]: G.mods_config(r["game"]) for r in games}
-        items = _workshop_items(acf) or {d: None for d in os.listdir(workshop)}
+        items = _workshop_items(acf)
+        # The manifest and cache can outlive the content directory.
+        with os.scandir(workshop) as entries:
+            if items:
+                next(entries, None)
+            else:
+                items = {entry.name: None for entry in entries}
     except (OSError, KeyError, ImportError) as e:
         return {"could_not_look": "Workshop or list not readable: %s" % e}
     try:

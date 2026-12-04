@@ -72,6 +72,8 @@ def t_a_launch_of_a_game_of_another_version_is_refused(w):
     r = w.gi("launch", "a")
     check(r.returncode == G.EX_REFUSED and "1.7.5028" in r.stderr and "1.6" in r.stderr and "RimWorldExpectedVersion" in r.stderr,
           "launch a of a 1.7 install refuses, naming both versions and the setting (rc %s: %s)" % (r.returncode, r.stderr.strip()[-300:]))
+    check("change RimWorldExpectedVersion in src/Directory.Build.props" in r.stderr,
+          "launch refusal offers changing the project version setting")
     check(w.gi("pid", "a").stdout.strip() == "" and w.log_lines("cmd") == [], "the refused launch of a started nothing")
     # the named game: its own copy reads 1.7 (game a's stays 1.6)
     _write(os.path.join(w.game_dir, "Version.txt"), OLD)
@@ -179,6 +181,16 @@ def t_the_reading_counts_each_game_off_the_expected_version(tmp):
     check(by["b"]["match"] is False and "steam" not in by["b"], "a 1.7 own copy: off, no Steam fields (%s)" % by["b"])
     check("could_not_look" in by["c"] and GV.off(by["c"]) is None, "a game with no Version.txt: could not look, never ok")
     check(GV.off(by["a"]) is True and GV.off(by["b"]) is True, "both the pending and the 1.7 game count as off")
+    label = GV._game_name("a")
+    _write(os.environ[GV.GAMES_ENV], json.dumps({"games": {label: "1.7"}}))
+    _write(os.path.join(a, "Version.txt"), NEW)
+    try:
+        _, rows = GV.check([("a", a)])
+        check(rows[0]["match"] and rows[0]["steam_update_pending"] and GV.off(rows[0]) is True,
+              "a matching Steam game with a version exception still reports a queued update")
+    finally:
+        _write(os.environ[GV.GAMES_ENV], '{"games": {}}')
+        _write(os.path.join(a, "Version.txt"), OLD)
     _write(os.path.join(steam, "appmanifest_294100.acf"), '"AppState"\n{\n\t"buildid"\t\t"23969874"\n\t"TargetBuildID"\t\t"0"\n}\n')
     _, rows = GV.check([("a", a)])
     check(GV.off(rows[0]) is False, "TargetBuildID 0 (no update queued) on a 1.6 game is not off")
@@ -352,6 +364,13 @@ def t_a_workshop_mod_that_lost_the_version_rings(tmp):
         check("a.keeps" in [x["packageId"] for x in got["lost"]], "a new manifest id: the folder is read again (%s)" % got)
         mod("1", "a.keeps", ["1.5", "1.6"], ["1.5", "1.6"])
         acf_with("102")
+        GV.workshop_check(rows, "1.6", workshop=ws, configs={"ArchSmall": cfg})
+        os.rename(ws, ws + ".moved")
+        try:
+            got = GV.workshop_check(rows, "1.6", workshop=ws, configs={"ArchSmall": cfg})
+            check("could_not_look" in got, "a missing Workshop with an intact manifest and warm cache is unreadable (%s)" % got)
+        finally:
+            os.rename(ws + ".moved", ws)
     finally:
         os.environ.pop("RM_GAME_VERSION_CACHE", None)
     rows17 = [{"game": "a", "name": "ArchBig", "dir": game, "expected": "1.7", "match": True}]
