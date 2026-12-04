@@ -63,7 +63,7 @@ namespace JawaBench.BridgeTools
         }
 
         // RimWorld 1.7 (Waylith) has no GraphicsFormatUtility, RenderTexture.depthStencilFormat or CubemapArray: no GPU
-        // size is computed there, and every gpuBytes reads null (GpuBlind), never 0.
+        // size or derived CPU copy size is computed there. Both are reported as null, including GPU buckets.
 #if JAWA_RW17
         internal const bool GpuBlind = true;
 #else
@@ -139,7 +139,7 @@ namespace JawaBench.BridgeTools
             "jawa/texture_memory",
             Description =
                 "Real memory of every Texture the running game holds, attributed to mods: GPU bytes computed from each " +
-                "live object's format, size, mips and layers; a readable texture's CPU copy; Unity's per-object " +
+                "live object's format, size, mips and layers; a readable texture's CPU copy (both unknown on 1.7); Unity's per-object " +
                 "profiler figure (null = UNKNOWN when a release player reads 0 for all). Owner: a mod's loose-file " +
                 "contentList, else a name match to ONE mod's loaded AssetBundle assets, else an atlas page, else other " +
                 "(vanilla, DLC, runtime-made). Read only; works at the main menu. A bundle texture not yet asked for " +
@@ -230,7 +230,7 @@ namespace JawaBench.BridgeTools
                 Func<TexRow, object> rowObj = r => new
                 {
                     name = r.name, kind = r.kind, w = r.w, h = r.h, mips = r.mips, layers = r.layers, format = r.format,
-                    gpuBytes = GpuBlind ? (long?)null : r.gpu, cpuBytes = r.cpu, profilerBytes = profilerBlind ? (long?)null : r.profiler,
+                    gpuBytes = GpuBlind ? (long?)null : r.gpu, cpuBytes = GpuBlind ? (long?)null : r.cpu, profilerBytes = profilerBlind ? (long?)null : r.profiler,
                     readable = r.readable, how = r.how, owner = r.mod
                 };
 
@@ -247,7 +247,7 @@ namespace JawaBench.BridgeTools
                     mods.Add(new
                     {
                         packageId = (m.PackageIdPlayerFacing ?? m.PackageId ?? "").ToLowerInvariant(), name = m.Name,
-                        count = mt.count, gpuBytes = GpuBlind ? (long?)null : mt.gpu, cpuBytes = mt.cpu,
+                        count = mt.count, gpuBytes = GpuBlind ? (long?)null : mt.gpu, cpuBytes = GpuBlind ? (long?)null : mt.cpu,
                         profilerBytes = profilerBlind ? (long?)null : mt.profiler,
                         readable = mt.readable, bundleAssets = ba,
                         fromContent = mt.rows.Count(r => r.mod == "content"), fromBundle = mt.rows.Count(r => r.mod == "bundle"),
@@ -267,8 +267,8 @@ namespace JawaBench.BridgeTools
                     programState = Current.ProgramState.ToString(),
                     upS = Time.realtimeSinceStartup,
                     textures = seen, measureErrors,
-                    totals = new { gpuBytes = GpuBlind ? (long?)null : totGpu, cpuBytes = totCpu, profilerBytes = profilerBlind ? (long?)null : totProf },
-                    buckets = bucketGpu,
+                    totals = new { gpuBytes = GpuBlind ? (long?)null : totGpu, cpuBytes = GpuBlind ? (long?)null : totCpu, profilerBytes = profilerBlind ? (long?)null : totProf },
+                    buckets = bucketGpu.ToDictionary(kv => kv.Key, kv => GpuBlind ? (long?)null : kv.Value),
                     mods, missing,
                     other = others.OrderByDescending(r => r.gpu).Take(limit).Select(rowObj).ToList(),
                     textureCompression = Prefs.TextureCompression,

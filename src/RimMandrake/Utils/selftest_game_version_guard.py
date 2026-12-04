@@ -533,6 +533,103 @@ def t_the_standing_reading_rings_one_fixed_alarm(tmp):
 WINDOWS_DOTNETS = ("/mnt/c/Users/*/.dotnet/dotnet.exe", "/mnt/c/Program Files/dotnet/dotnet.exe")
 
 
+def t_rw_game_log_freshness_keeps_subseconds(tmp):
+    sh = os.path.join(F.REPO, "infrastructure/stevedesktop/rw_game.sh")
+    logdir = os.path.join(tmp, "freshness")
+    root, nested = (os.path.join(logdir, rel) for rel in ("Player.log", "Logs/Player.log"))
+    for path, port, nanos in ((root, 5174, 100_000_000), (nested, 5175, 300_000_000)):
+        _write(path, "[RimBridge] on port %s\n" % port)
+        timestamp = 1_700_000_000_000_000_000 + nanos
+        os.utime(path, ns=(timestamp, timestamp))
+    with open(sh, encoding="utf-8") as f:
+        functions = f.read().split("# One driver per game", 1)[0]
+    result = subprocess.run(
+        ["bash", "-c", functions + '\nprintf "%s\\n" "$(newest_log)" "$(newest_log "$1")" "$(newest_log "$2")"',
+         sh, "2023-11-14 22:13:20.200000000 +0000", "2023-11-14 22:13:20.400000000 +0000"],
+        env={**os.environ, "RM_GAME_INSTANCE": "a", "RM_STEAMAPPS": tmp, "RM_GAME_USERDATA": logdir,
+             "RM_GAME_LOGDIR": logdir}, capture_output=True, text=True, timeout=10,
+    )
+    check(result.returncode == 0 and result.stdout.splitlines() == [nested, nested, ""],
+          "same-second logs are ordered by subsecond time and stale bridge ports are rejected (%r)" % result.stdout)
+
+
+def t_the_companion_project_uses_its_target_layout(tmp):
+    dotnet = msbuild_dotnet()
+    if not dotnet:
+        could_not_look("companion project layout", "no dotnet with an SDK")
+        return
+    bridge = os.path.join(F.REPO, "src", "RimMandrake", "bridgetools", "JawaBench.BridgeTools")
+    project = os.path.join(bridge, "JawaBench.BridgeTools.csproj")
+    if dotnet.endswith(".exe"):
+        project = subprocess.check_output(["wslpath", "-w", project], text=True).strip()
+    for version, framework, managed in (
+        ("1.6", "net472", "GAME/RimWorldWin64_Data/Managed"),
+        ("1.7", "net10.0", "GAME"),
+    ):
+        result = subprocess.run(
+            [dotnet, "msbuild", project, "-nologo", "-p:RimWorldDir=GAME", "-p:JawaRimWorld=" + version,
+             "-getProperty:TargetFramework,RimWorldManagedDir,DefineConstants"],
+            capture_output=True, text=True, timeout=60,
+            env={**os.environ, "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"},
+        )
+        props = json.loads(result.stdout)["Properties"] if result.returncode == 0 else {}
+        check(props.get("TargetFramework") == framework
+              and props.get("RimWorldManagedDir", "").replace(chr(92), "/") == managed
+              and ("JAWA_RW17" in props.get("DefineConstants", "").split(";")) == (version == "1.7"),
+              "the real companion project has the RimWorld %s framework, assembly layout and symbol (%s)" %
+              (version, props or (result.stdout + result.stderr).strip()))
+
+
+def t_the_companion_scanner_accepts_waylith_types(tmp):
+    bridge = os.path.join(F.REPO, "src", "RimMandrake", "bridgetools")
+    sys.path.insert(0, bridge)
+    try:
+        import closure_scan as scan
+    finally:
+        sys.path.remove(bridge)
+    # FIELD GENERICINST CLASS TypeRef(1) arity 1 CLASS TypeRef(2): Func<Texture>.
+    tokens = scan.field_type_tokens(bytes.fromhex("06 15 12 05 01 12 09"))
+    meta = scan.Meta.__new__(scan.Meta)
+    for assembly, expected in (("UnityStubs", []), ("OptionalMod", [("OptionalMod", "UnityEngine.Texture")])):
+        refs = {1: ("System.Core", "System.Func"), 2: (assembly, "UnityEngine.Texture")}
+        meta.typeref_assembly = refs.__getitem__
+        check(meta.optional_refs(tokens) == expected,
+              "shared Unity texture delegate field is classified by its assembly (%s)" % assembly)
+
+
+def t_companion_probes_report_only_measured_values(tmp):
+    dotnet = msbuild_dotnet()
+    if not dotnet:
+        could_not_look("companion probe fixture", "no dotnet with an SDK")
+        return
+    from xml.sax.saxutils import quoteattr
+
+    bridge = os.path.join(F.REPO, "src", "RimMandrake", "bridgetools")
+
+    def build_path(path):
+        return (subprocess.check_output(["wslpath", "-w", path], text=True).strip()
+                if dotnet.endswith(".exe") else path)
+
+    sources = ["BridgeProbeSelfTest/Program.cs", "JawaBench.BridgeTools/JawaBenchTextureMemoryTools.cs",
+               "JawaBench.BridgeTools/JawaBenchLoadStallProbe.cs"]
+    items = "".join("<Compile Include=%s%s />" % (
+        quoteattr(build_path(os.path.join(bridge, f))),
+        " Condition=\"'$(DefineConstants)' == 'JAWA_RW17'\"" if f.endswith("JawaBenchLoadStallProbe.cs") else "",
+    ) for f in sources)
+    project = os.path.join(tmp, "bridge_probe_fixture", "probe.csproj")
+    _write(project, '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
+                    '<TargetFramework>net10.0</TargetFramework></PropertyGroup>'
+                    '<ItemGroup>%s</ItemGroup></Project>' % items)
+    for version, constants in (("1.7", "JAWA_RW17"), ("1.6", "")):
+        result = subprocess.run(
+            [dotnet, "run", "--project", build_path(project), "-p:DefineConstants=" + constants],
+            capture_output=True, text=True, timeout=60,
+            env={**os.environ, "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"},
+        )
+        check(result.returncode == 0, "RimWorld %s probe fixture (%s)" %
+              (version, (result.stdout + result.stderr).strip()))
+
+
 def msbuild_dotnet(candidates=None):
     """-> the first dotnet that lists an SDK, or None. PATH first, then the per-user SDK (a systemd unit's PATH holds
     neither), then the Windows ones."""
@@ -692,11 +789,11 @@ def t_a_reader_of_game_data_gets_the_expected_version(tmp):
     env.update(RM_STEAMAPPS=steam, RM_INSTANCES_ROOT=root, RM_GAME_BACKUPS_ROOT=os.path.join(base, "storage"),
                PYTHONDONTWRITEBYTECODE="1", RM_RIMWORLD_VERSION_FILE=setting)
 
-    def read():
+    def read(**overrides):
         r = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, %r)\n"
                             "try:\n    from game_paths import GAME_DATA; print('DATA', GAME_DATA)\n"
                             "except Exception as e:\n    print('RAISED', type(e).__name__, e)" % HERE],
-                           env=env, capture_output=True, text=True, timeout=120)
+                           env={**env, **overrides}, capture_output=True, text=True, timeout=120)
         return (r.stdout + r.stderr).strip()
     got = read()
     check(got == "DATA " + os.path.join(a, "Data"), "no install's version readable at all: this game's own Data, as "
@@ -706,6 +803,11 @@ def t_a_reader_of_game_data_gets_the_expected_version(tmp):
     _write(os.path.join(spare, "Version.txt"), OLD)
     got = read()
     check(got == "DATA " + os.path.join(a, "Data"), "game a on 1.6: its own Data, as before (%s)" % got)
+    shutil.rmtree(os.path.join(b, "Data"))
+    got = read(RM_GAME_INSTANCE="b")
+    check(got == "DATA " + os.path.join(a, "Data"),
+          "a readable version without Data is skipped in favor of a complete install (%s)" % got)
+    os.makedirs(os.path.join(b, "Data", "Core"))
     _write(os.path.join(a, "Version.txt"), NEW)
     got = read()
     check(got == "DATA " + os.path.join(b, "Data"), "game a on 1.7: ArchSmall's own 1.6 Data, never a's 1.7 (%s)" % got)
@@ -929,6 +1031,10 @@ def main():
     _write(os.environ["RM_GAME_VERSIONS_FILE"], '{"games": {}}')
     try:
         for fn in (t_the_expected_version_is_one_setting, t_a_reader_of_game_data_gets_the_expected_version,
+                   t_rw_game_log_freshness_keeps_subseconds,
+                   t_the_companion_project_uses_its_target_layout,
+                   t_the_companion_scanner_accepts_waylith_types,
+                   t_companion_probes_report_only_measured_values,
                    t_a_workshop_mod_that_lost_the_version_rings,
                    t_no_copy_is_made_from_an_install_of_another_version,
                    t_a_kept_copy_takes_no_file_from_a_source_of_another_version,

@@ -48,7 +48,7 @@ namespace JawaBench.BridgeTools
                 "coreStaticAssetsLoaded - TRUE means every [StaticConstructorOnStartup] ctor " +
                 "completed and the stall is later (FloatMenuMakerMap.Init, atlas baking, or the " +
                 "GC/asset-unload step); FALSE during a stall means a static ctor is the suspect. " +
-                "Also lists this process's top-CPU native threads; call TWICE ~30s apart and " +
+                "Also lists native threads with readable CPU counters; call TWICE ~30s apart and " +
                 "diff cpuSeconds to see which thread is spinning. ⚠️ Values are a racy snapshot " +
                 "read off-thread while loading mutates them - a fieldError entry means that one " +
                 "read failed, not that the tool is broken; call again.",
@@ -60,7 +60,7 @@ namespace JawaBench.BridgeTools
                 "queuedEventCount (-1 if the field is gone), executingToExecuteWhenFinished, " +
                 "toExecuteWhenFinished[] of {declaringType, method, assembly}, eventThread" +
                 "{alive, state, managedId, stackTrace|stackTraceError}, topThreads[] of " +
-                "{id, cpuSeconds, state: null, waitReason: null} from Windows native CPU counters, fieldErrors[].")]
+                "{id, cpuSeconds, state: null, waitReason: null} for every thread with a readable Windows native CPU counter, fieldErrors[].")]
         public static async Task<object> LoadStallProbe(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
@@ -187,7 +187,7 @@ namespace JawaBench.BridgeTools
             object topThreads = Grab("topThreads", () =>
             {
                 var rows = JawaBenchStallDump.NativeThreads().Where(t => !double.IsNaN(t.Value))
-                    .OrderByDescending(t => t.Value).Take(8)
+                    .OrderByDescending(t => t.Value)
                     .Select(t => new { id = t.Key, cpuSeconds = Math.Round(t.Value, 2), state = (string)null, waitReason = (string)null })
                     .ToList();
                 if (rows.Count == 0) throw new InvalidOperationException("No native CPU counter could be read.");

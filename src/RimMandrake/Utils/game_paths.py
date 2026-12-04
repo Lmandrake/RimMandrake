@@ -242,12 +242,12 @@ def game_data():
             wants.append(games)     # no reference install here (SteveDesktop from 2026-12-04): the games' own version
     except GV.CouldNotLook as e:
         raise WrongRimWorldData("no RimWorld Data folder is given: %s" % e)
-    tried, other_any = [], False
+    tried, version_read = [], False
     for want in wants:
         seen = set()
 
         def cands():
-            yield os.path.dirname(_OWN_DATA)
+            yield GAME_DIR
             yield A_GAME_DIR
             try:
                 import game_instance as GI
@@ -272,13 +272,17 @@ def game_data():
                 if want == wants[0]:
                     tried.append("%s (%s)" % (d, e))
                 continue
+            version_read = True
             if mm == want:
-                _DATA_SEEN.append(os.path.join(d, "Data"))
-                return _DATA_SEEN[0]
-            other_any = True
+                data = os.path.join(d, "Data")
+                if os.path.isdir(data):
+                    _DATA_SEEN.append(data)
+                    return _DATA_SEEN[0]
+                tried.append("%s reads %s but has no Data directory" % (d, line))
+                continue
             if want == wants[0]:
                 tried.append("%s reads %s" % (d, line))
-    if not other_any:
+    if not version_read:
         # no install's version could be read at all (a fake install in a test, a machine with no game): no evidence of
         # another version, so this game's own path, as before the guard
         _DATA_SEEN.append(_OWN_DATA)

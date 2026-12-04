@@ -50,13 +50,14 @@ ps_q() { "$PS" -NoProfile -NonInteractive -Command "\$ProgressPreference='Silent
 pid_of() { python3 "$GI" pid; }   # this game's pid, nothing when it is down, non-zero when the list could not be read
 gone() { local p; p=$(pid_of) && [ -z "$p" ]; }
 # 1.7 writes Player.log under Logs\ in the log folder; 1.6 in the folder itself. newest_log [since]: the newer of the two
-# that exists (and was written at or after `since`, epoch seconds), else nothing.
+# that exists (and was written at or after the UTC timestamp `since`), else nothing.
 newest_log() {
-    local best="" bt=-1 f t
+    local best="" bt="" f t LC_ALL=C
     for f in "$RM_GAME_LOGDIR/Player.log" "$RM_GAME_LOGDIR/Logs/Player.log"; do
         [ -f "$f" ] || continue
-        t=$(stat -c %Y "$f"); [ -n "${1:-}" ] && [ "$t" -lt "$1" ] && continue
-        [ "$t" -gt "$bt" ] && { best=$f; bt=$t; }
+        t=$(TZ=UTC0 stat -c %y "$f") || continue
+        [[ -n "${1:-}" && "$t" < "$1" ]] && continue
+        [[ "$t" > "$bt" ]] && { best=$f; bt=$t; }
     done
     [ -n "$best" ] && echo "$best"
 }
@@ -158,7 +159,9 @@ up() {
         return $lrc
     fi
     audio_arm "$EXE_WIN" && armed=0
-    local t0; t0=$(date +%s)
+    local t0 launch_time
+    t0=$(date +%s)
+    launch_time=$(date -u '+%Y-%m-%d %H:%M:%S.%N %z')
     ps_q "Start-Process -FilePath '$EXE_WIN' -WorkingDirectory '$DIR_WIN'"
     pid=$(wait_for_pid); local rc=$?
     [ "$rc" -ne 2 ] || { echo "FAILED: the game list could not be read after Start-Process"; return 2; }
@@ -171,7 +174,7 @@ up() {
     # and the lane moves on. Measured 2026-11-21: DONE cold loads took 473-574 s; one at the old 600 s cap timed out with
     # the game still loading on a clean machine (J20261121T205538Z-b4095c). The default is over 10 times the longest.
     while [ $(( $(date +%s) - t0 )) -lt "${RW_UP_WAIT_S:-6100}" ]; do
-        local fresh; fresh=$(newest_log "$t0")
+        local fresh; fresh=$(newest_log "$launch_time")
         if [ -n "$fresh" ] && port_in_log "$fresh" >/dev/null; then
             echo "bridge up on port $(port_in_log "$fresh") after $(( $(date +%s) - t0 )) s"; return 0
         fi
