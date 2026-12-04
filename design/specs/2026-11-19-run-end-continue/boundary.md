@@ -166,8 +166,8 @@ The continuation's shared switch promise and test are on the [report-card bounda
   previous boot's last journal entry ran during the machine's stop. Danger it guards: a run killed by another cause
   minutes before an unrelated stop would read as a restart kill. A systemd stop waits at most 90 s per unit
   (`DefaultTimeoutStopSec`), so a finish during the stop lies well inside the window.
-- `boot_facts`' journal read has a deadline of 30 s: a hang guard (class call), not a speed bar; measured 0.14 s on
-  Archmagi, 2026-12-04.
+- `boot_facts`' journal read has a deadline of 40 s: a hang guard (class call), not a speed bar; 10 times the fleet's
+  longest real call run of 4 s (`time_budget_lint.py`); measured 0.14 s on Archmagi, 2026-12-04.
 
 - The resume threshold `RESUME_WHOLE_MAX_TOKENS`: `design/specs/2026-11-21-live-sitting-context-burn/boundary.md` LIMITS.
 

@@ -3072,8 +3072,8 @@ def boot_facts(proc="/proc", runner=subprocess.run):
         why.append("the boot time could not be read (%s/stat has no btime line)" % proc)
     try:
         r = runner(["journalctl", "--list-boots", "-o", "json", "--no-pager"], capture_output=True, text=True,
-                   # budget: class=call (measured 0.14 s)
-                   timeout=30, stdin=subprocess.DEVNULL)
+                   # budget: class=call (measured 0.14 s; the fleet's call budget reads 4 s as its longest real run)
+                   timeout=40, stdin=subprocess.DEVNULL)
         boots = json.loads(r.stdout) if r.returncode == 0 and (r.stdout or "").strip() else None
         prev = [b for b in boots or [] if isinstance(b, dict) and b.get("index") == -1]
         if prev and isinstance(prev[0].get("last_entry"), (int, float)):
