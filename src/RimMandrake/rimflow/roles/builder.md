@@ -134,16 +134,19 @@ road-back fixer's briefs (item RIMMANDRAKE_TEACH_OFFLINE_MODEL_FIRST_BUILD; self
 
 ## The census beside the build
 
-The Offline build card does not complete, no blind or live look starts and no live row counts until `python3
-src/RimMandrake/rimflow/mod_built.py check <Mod>` reads BUILT (owner, 2026-12-03: "there was no deterministic check that
-a MOD EXISTS before it went into testing?!"). The check reads `design/concepts/<Mod>/version/build_state.md` and the
+Three acts wait until `python3 src/RimMandrake/rimflow/mod_built.py check <Mod>` reads BUILT (owner, 2026-12-03: "there
+was no deterministic check that a MOD EXISTS before it went into testing?!"). The program does not mark the Offline
+build stage of the stage record complete (`report_cards.py show <Mod>`, its first line). `judge_beside.py look <Mod>
+blind_round` and `judge_beside.py look <Mod> live_game` (a judge's look at the mod's behaviour) do not start.
+`maturation.py live-row` counts no live run. The check reads `design/concepts/<Mod>/version/build_state.md` and the
 existence facts of the mod (About.xml, the DLL and its `.srchash`, Defs that parse, the test table's files, the names of
 `runtime_surface.md`). Its form: `design/specs/2026-12-03-mod-built-check/boundary.md`.
 - You do not write the page. When your build is complete (step 3), start one fresh subagent (Agent tool, model opus)
-  that did not write the code. Its brief: read the mod's `plan.md`, `contracts.md` and `version/locked_bars.json`
-  against its Source and Defs; write `version/build_state.md` in the form of the boundary page, one row for each locked
-  bar, each effect of `plan.md` and each contract, with `built`, `partial: <what is missing>`, `not built` or `UNREAD:
-  <why only the game decides>`, and the file and symbol that do each effect; change no code; commit the page.
+  that did not write the code. Its brief has four orders. Read the mod's `plan.md`, `contracts.md` and
+  `version/locked_bars.json` against its Source and Defs. Write `version/build_state.md` in the form of the boundary
+  page: one row for each locked bar, each effect of `plan.md` and each contract, with `built`, `partial: <what is
+  missing>`, `not built` or `UNREAD: <why only the game decides>`, and the file and symbol that do each effect. Change
+  no code. Commit the page.
 - Build each `not built` row and each `partial` row whose missing part is code, test first. After those fixes (and after
   each later repair batch) the page is older than the code: a fresh census subagent reads the change since the page
   (`git diff <page commit> HEAD -- <Source> <Defs>`) against the rows and brings the page up to date.
