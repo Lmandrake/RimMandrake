@@ -52,6 +52,12 @@ FETCH_RACE_WORDS = ("incorrect old value provided", "cannot lock ref")
 FETCH_TRIES = 3
 
 
+def tests_of(cfg):
+    """-> the rows the refresh runs: every pipeline test but the live_excluded, the door's background rows included."""
+    live = set(cfg.get("live_excluded", {}))
+    return [c for c in cfg.get("tests", ()) if c["test"] not in live]
+
+
 def _now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
 
@@ -253,8 +259,7 @@ def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bou
         if not cfg:
             reading["could_not_look"] = "origin/main %s holds no pipeline test list" % sha[:12]
             return
-        live = set(cfg.get("live_excluded", {}))
-        tests = [c for c in cfg.get("tests", ()) if c["test"] not in live]
+        tests = tests_of(cfg)
         blobs = DR.tree_blobs(lambda *a: P.run(tree, *a, check=False), "HEAD")
         before = _states(store, tests, blobs)
         stale = [c for c in tests if before[c["test"]] in ("stale", "none")]

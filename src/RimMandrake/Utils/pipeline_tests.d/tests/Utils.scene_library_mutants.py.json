@@ -1,8 +1,9 @@
 {
   "test": "src/RimMandrake/Utils/scene_library_mutants.py",
-  "seconds": 11,
+  "seconds": 127,
   "inputs": [
     "src/RimMandrake/Utils/scene*",
     "src/RimMandrake/Utils/scene_contracts/*.md"
-  ]
+  ],
+  "background": "the harm: selftest_scene_library.py loses its power to see one of 45 planted faults in scene*.py. The door still runs selftest_scene_library.py on each change to the scene library, so a weaker test is the only thing a late red lets through, and nothing breaks before the refresh at the tip runs this harness and rings. Cost at the door: 127 s median (Archmagi, 2026-12-03/04 door record), selected by 35 of 35 wide publishes through its listing of Utils/ (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)"
 }

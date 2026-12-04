@@ -85,9 +85,31 @@ def _install():
             return
         aim = os.fsdecode(cwd) if cwd is not None else os.getcwd()
         if os.path.basename(argv[0] if argv else "") == "git":     # git -C moves it: the folder it reads is the last -C
-            for i, a in enumerate(argv[1:-1], 1):
-                if a == "-C":
-                    aim = os.path.join(aim, argv[i + 1])
+            tree = gitdir = None    # --work-tree, else --git-dir, aims it; a clone reads its source, not the folder
+            i = 1
+            while i < len(argv) and argv[i].startswith("-"):
+                a = argv[i]
+                if a in ("-C", "--work-tree", "--git-dir", "-c", "--namespace") and i + 1 < len(argv):
+                    if a == "-C":
+                        aim = os.path.join(aim, argv[i + 1])
+                    elif a == "--work-tree":
+                        tree = argv[i + 1]
+                    elif a == "--git-dir":
+                        gitdir = argv[i + 1]
+                    i += 2
+                    continue
+                if a.startswith("--work-tree="):
+                    tree = a.split("=", 1)[1]
+                elif a.startswith("--git-dir="):
+                    gitdir = a.split("=", 1)[1]
+                i += 1
+            sub = argv[i] if i < len(argv) else ""
+            if tree or gitdir:
+                aim = os.path.join(aim, tree or gitdir)
+            if sub == "clone":      # aimed away only when no argument of it (an option's value too) is in the tree
+                args = [os.path.join(aim, x) for x in argv[i + 1:] if not x.startswith("-")]
+                if args and all(inside(x) is None for x in args):
+                    aim = args[0]
         if inside(aim) is not None or any(inside(a) is not None for a in argv[1:] if os.path.isabs(a)):
             put("C", json.dumps({"cwd": inside(aim), "argv": [exe if not argv else argv[0]] + argv[1:]}))
 

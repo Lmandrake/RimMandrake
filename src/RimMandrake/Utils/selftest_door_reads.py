@@ -451,6 +451,29 @@ def t_a_listing_is_touched_only_by_a_path_it_gains_or_loses(tmp):
     DR.keep(store, "reader.py", rrec, blobs)
     ans, why = DR.relation(store, "reader.py", {"b.txt"}, blobs, listed={"a.txt", "b.txt"})
     check(ans == "touched", "%s: a test that read a.txt, a rename of a.txt to b.txt -> %s (%s)" % (name, ans, why))
+    # a git child that this tree's folder starts but `--git-dir`/`--work-tree` or a clone's source aim at another repo
+    # lists nothing here (2026-12-04: the publish selftests' fixture doors ran `git --git-dir <fixture> --work-tree
+    # <fixture> ls-files -v` from the repo's folder, and their records listed the whole tree: 4 tests, each selected
+    # by every added file; item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
+    other = os.path.join(tmp, "other")
+    os.makedirs(other)
+    g("init", "-q", other, cwd=tmp)
+    write(other, "o.txt", "o\n")
+    g("add", "o.txt", cwd=other)
+    g("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "o", cwd=other)
+    write(r, "elsewhere.py", "import subprocess, tempfile\nO = %r\n"
+          "subprocess.run(['git', '--git-dir', O + '/.git', '--work-tree', O, 'ls-files', '-v'], capture_output=True)\n"
+          "subprocess.run(['git', '--work-tree=' + O, '--git-dir=' + O + '/.git', 'ls-files'], capture_output=True)\n"
+          "subprocess.run(['git', 'clone', '-q', O, tempfile.mkdtemp() + '/c'], capture_output=True)\n" % other)
+    commit(r, "elsewhere")
+    blobs = DR.tree_blobs(lambda *a: subprocess.run(["git", "-C", r, *a], capture_output=True, text=True), "HEAD")
+    erec = os.path.join(tmp, "erec")
+    p = hooked(r, "elsewhere.py", erec)
+    DR.keep(store, "elsewhere.py", erec, blobs)
+    ans, why = DR.relation(store, "elsewhere.py", {"new.txt"}, blobs, listed={"new.txt"})
+    check(p.returncode == 0 and ans == "not touched",
+          "%s: a git child aimed at another repo (--git-dir, --work-tree, a clone of it), a change that adds new.txt "
+          "-> %s (%s)" % (name, ans, why))
 
 
 def main():

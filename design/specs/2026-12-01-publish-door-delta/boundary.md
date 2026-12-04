@@ -29,6 +29,11 @@ selection replay measures which checks run and takes no reading of their wall ti
   intersect the delta, even when an earlier landing made a record stale. The test's own path, its recorded imports,
   and declared input globs also select it. Blind records still supply the reads they captured. An unseen input
   needs a declaration to select its test at the door. The refresh covers blind and missing records.
+- **a_background_row_leaves_the_door.** A pipeline test row with `background` (its text names the harm that the test
+  guards and why a red found at the tip is cheap) is not selected by its recorded reads or its `inputs` globs. An edit
+  of the test or of its row selects it, and so does a refresh red on a path that the change touches. The refresh runs
+  it at the tip like every other row and raises the door alarm on a red. Item
+  `RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED`.
 - **legacy_pipeline_selection_can_be_restored.** Set `PUBLISH_LEGACY_PIPELINE_SELECTION=1` for the previous
   pipeline selection and refusal policy. With an unknown candidate delta the door runs the pipeline suite.
 - **a_fixture_red_stays_off_the_alarm_ledger.** A pre-existing red in a repo that does not hold the door's code

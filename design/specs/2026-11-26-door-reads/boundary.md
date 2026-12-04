@@ -67,7 +67,9 @@ most pipeline files, so the time falls less than the count.
 - **a-listing-is-touched-only-by-a-path-it-gains-or-loses.** A `git ls-files` aimed at the tree with only the options
   that print names (`-z`, `-c`, `--cached`, `--full-name`, `--deduplicate`, `-t`, `-v`, `--error-unmatch`) records
   the listing of its pathspec (none or `.` is its folder; a path after `--` or bare; a glob by its literal head), not
-  "unknown". A change touches that listing only when it adds or deletes a path under it; a rename is both. The door
+  "unknown". A git child whose `--work-tree` or `--git-dir` aims at a folder outside the tree, or a `clone` whose
+  arguments all lie outside the tree, lists and reads nothing of the tree, wherever it starts. A change touches that
+  listing only when it adds or deletes a path under it; a rename is both. The door
   hands `relation` the added and deleted paths (`git diff --no-renames --name-status` against the base), and `relation`
   counts them as changed for every read too, so a test that read the old path of a rename runs (the door's change set,
   `git diff --name-only`, names only the new path). A caller that cannot tell counts every changed path as added. A record of format

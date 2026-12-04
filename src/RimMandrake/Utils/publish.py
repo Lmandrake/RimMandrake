@@ -1532,6 +1532,12 @@ def pipeline_scope(changed, cfg):
                 for p in changed for g in cfg.get("pipeline_files", ())) or _any_change_hit(changed, cfg)))
 
 
+# A row with "background": "<the harm it guards; why a red found at the tip is cheap>" leaves the door: only an edit of
+# the test or its row, or a refresh red on a path the change touches, selects it. door_reads_refresh runs it at the tip
+# like every row and rings on a red (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED).
+BACKGROUND = "background"
+
+
 def pipeline_delta(store, tests, changed, listed, reds=None, top=""):
     """Yield (check, reason) for each test with evidence that the candidate delta touches an input."""
     from shared_lists import row_name
@@ -1545,10 +1551,12 @@ def pipeline_delta(store, tests, changed, listed, reds=None, top=""):
         row = os.path.join(PIPELINE_TESTS, "tests", row_name(test))
         if test in paths or row in paths:
             yield c, "the change edits the test or its registration"
-        elif any(fnmatch.fnmatchcase(p, g) for g in c.get("inputs", ()) for p in paths):
-            yield c, "an inputs glob of its row names a changed path"
         elif test in reds and reported_red_input(top, reds[test], paths):
             yield c, "the change touches a path reported by the refresh red"
+        elif c.get(BACKGROUND):
+            continue        # the refresh at the tip runs it and rings on a red; the row names the harm (BACKGROUND)
+        elif any(fnmatch.fnmatchcase(p, g) for g in c.get("inputs", ()) for p in paths):
+            yield c, "an inputs glob of its row names a changed path"
         else:
             why = DR.observed_input(store, test, paths, names)
             if why:

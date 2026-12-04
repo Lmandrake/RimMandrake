@@ -301,6 +301,39 @@ def t_publish_charges_its_own_delta():
         assert {c["test"] for c in selected} == expected, selected
 
 
+def t_a_background_row_leaves_the_door():
+    """A row with `background` is not selected by its reads or inputs globs; an edit of the test or of its row, and a
+    refresh red on a touched path, still select it. The refresh runs it like any other row."""
+    from selftest_door_reads import repo, write, commit
+    import door_reads_refresh as RR
+
+    with tempfile.TemporaryDirectory() as tmp, patch.object(P, "RM_ROOT", tmp):
+        tree = repo(tmp)
+        for path in ("data/X.txt", "bg.py", "fg.py"):
+            write(tree, path, "initial\n")
+        commit(tree, "inputs")
+        base = P.out(tree, "rev-parse", "HEAD")
+        blobs = DR.tree_blobs(lambda *a: P.run(tree, *a, check=False), base)
+        store = os.path.join(tmp, P.DOOR_READS)
+        trace = Path(tmp, "trace")
+        trace.write_text("R data/X.txt\n")
+        why = "a slow guard of a rare harm; a red at the tip is cheap"
+        cfg = {"pipeline_files": ["*.py"], "tests": [{"test": "bg.py", "inputs": ["data/*"], "background": why},
+                                                     {"test": "fg.py", "inputs": []}]}
+        for test in ("bg.py", "fg.py"):
+            DR.keep(store, test, trace, blobs)
+        write(tree, "data/X.txt", "this publish\n")
+        commit(tree, "change X")
+        picked = {c["test"] for c in P.selected_pipeline(tree, ["data/X.txt"], cfg, (base, None))}
+        assert picked == {"fg.py"}, picked
+        picked = {c["test"] for c in P.selected_pipeline(tree, ["data/X.txt", "bg.py"], cfg, (base, None))}
+        assert picked == {"fg.py", "bg.py"}, picked
+        with patch.object(P, "refresh_reds", return_value={"bg.py": "FAIL data/X.txt"}):
+            picked = {c["test"] for c in P.selected_pipeline(tree, ["data/X.txt"], cfg, (base, None))}
+        assert picked == {"fg.py", "bg.py"}, picked
+        assert [c["test"] for c in RR.tests_of(cfg)] == ["bg.py", "fg.py"]
+
+
 def t_legacy_pipeline_selection_can_be_restored():
     from selftest_door_reads import repo, write, commit
 
@@ -412,6 +445,7 @@ def mutants():
         (t_a_fixture_red_stays_off_the_alarm_ledger, patch.object(P, "holds_the_door", return_value=True)),
         (t_publish_charges_its_own_delta, patch.object(DR, "records", side_effect=lambda store, test:
             [] if test == "stale.py" else records(store, test))),
+        (t_a_background_row_leaves_the_door, patch.object(P, "BACKGROUND", "no-such-key")),
         (t_refresh_finishes_a_pass_on_one_tip, patch.object(RR, "_pass_tip", side_effect=lambda t, s, newest, l: newest)),
         (t_refresh_reads_its_oldest_uncovered_landing, patch.object(RR, "_coverage", side_effect=lambda *a: None)),
         (t_a_bounded_refresh_runs_past_the_load_line, patch.object(RR, "bounded", return_value=False)),
@@ -433,7 +467,7 @@ def main():
         t_a_fixture_red_stays_off_the_alarm_ledger, t_small_publish_passes_held_slots,
         t_independent_trees_never_shared, t_door_keeps_a_timing_record, t_refresh_keeps_records_fresh,
         t_refresh_red_raises_the_door_alarm, t_refresh_retries_a_lost_fetch_race, t_footer_lands_pipeline_code_once,
-        t_publish_charges_its_own_delta, t_legacy_pipeline_selection_can_be_restored,
+        t_publish_charges_its_own_delta, t_a_background_row_leaves_the_door, t_legacy_pipeline_selection_can_be_restored,
         t_refresh_resumes_each_tip_once, t_publish_refuses_a_known_red_on_its_cause,
         t_refresh_finishes_a_pass_on_one_tip, t_refresh_reads_its_oldest_uncovered_landing,
         t_a_bounded_refresh_runs_past_the_load_line,
