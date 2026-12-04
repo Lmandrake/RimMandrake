@@ -619,11 +619,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 6.99,
+    "seconds": 10.24,
     "last": "IGNITION_SELFTEST: PASS (8/8 checks passed)",
-    "at": "2026-12-04T12:27:17Z",
+    "at": "2026-12-04T13:27:56Z",
     "result": "PASS",
-    "build": "e0b683de612e8c1009d4",
+    "build": "10fc7efb4dda714bb080",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py",
     "margins": []
    }
@@ -645,11 +645,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.37,
+    "seconds": 1.78,
     "last": "SCENES: PASS (18 scenes read, 0 problems)",
-    "at": "2026-12-04T12:27:19Z",
+    "at": "2026-12-04T13:27:58Z",
     "result": "PASS",
-    "build": "37db54628db7806d94bd",
+    "build": "df8fcfacbf83b0f319a0",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py",
     "margins": []
    }
