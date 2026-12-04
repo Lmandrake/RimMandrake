@@ -3,6 +3,22 @@
     "rimsage": {
       "type": "http",
       "url": "https://mcp.rimsage.com/mcp"
+    },
+    "rimsage16": {
+      "type": "stdio",
+      "command": "${HOME}/.bun/bin/bun",
+      "args": [
+        "run",
+        "${HOME}/checkout/RimSage16/src/stdio.ts"
+      ]
+    },
+    "rimsage17": {
+      "type": "stdio",
+      "command": "${HOME}/.bun/bin/bun",
+      "args": [
+        "run",
+        "${HOME}/checkout/RimSage17/src/stdio.ts"
+      ]
     }
   }
 }

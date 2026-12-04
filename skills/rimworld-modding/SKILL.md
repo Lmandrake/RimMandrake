@@ -76,6 +76,29 @@ Pick the source by the QUESTION, not by habit:
   - A static helper can be in `Verse` and not in `Verse.Sound`. Write the output under `D:\ClaudeWork`.
 - The study of `rimsage`: `research\RimMandrake\reference\rimsage_rimcp_source_index_mcp.md`. The provenance of the decompile: `research\RimMandrake\reference\rimworld_decompiled_source.md`.
 
+### 1c. Which game build: `rimsage16` or `rimsage17`
+
+The repo's `.mcp.json` names three RimSage servers. Each one has the same six tools.
+
+| server | indexes | use it when |
+|---|---|---|
+| `rimsage16` (ours, local) | 1.6.4871 rev590: its defs and its decompiled `Assembly-CSharp` | the game that you work on reads `1.6` in its `Version.txt` (ArchSmall on 2026-12-03), or the question is what our committed 1.6 DLLs meet |
+| `rimsage17` (ours, local) | 1.7.5028 rev893: its defs and its decompiled `Assembly-CSharp` | the game reads `1.7` (ArchBig since 2026-12-03), the code is new in 1.7 (`MaterialDef`, `ShaderDef`, Waylith), or a patch must work on 1.7 |
+| `rimsage` (hosted) | the author's index: 1.6 on 2026-12-03 | neither local server answers. It can move to 1.7 with no notice: `list_directory Defs/Core/MaterialDefs` answers only on 1.7 |
+
+- Read the build from the game's `Version.txt`. Do not take it from a page. Steam moved ArchBig to 1.7 on 2026-12-03.
+- For a patch target of a mod that ships on both builds, ask both servers. For many targets at once, run
+  GameVersionDiff (`src/RimMandrake/Utils/source_index/README.md`). Its page for our mods is
+  `design/RimMandrake/rimworld_1_6_vs_1_7_source_diff_2026-12-03.md`.
+- The local servers index `Assembly-CSharp` only. For Unity's API on 1.7 (`UnityStubs`) or the engine (`Waylith`),
+  read the decompiled folders under `D:\ClaudeWork\build\rimworld-source\1.7.5028\`.
+  To search the full text, use the same folders: `1.6.4871\Assembly-CSharp` and `1.7.5028\Assembly-CSharp`.
+- `ilspycmd` 8.2 throws on the 1.7 assembly. The WSL tool `~/.dotnet/tools/ilspycmd` (11.2) reads both builds.
+- The local servers run only on Archmagi: they need `~/.bun/bin/bun` and the clones `~/checkout/RimSage16` and
+  `~/checkout/RimSage17`. If the session has no `mcp__rimsage16__*` tools, run
+  `python3 src/RimMandrake/Utils/selftest_own_source_index.py`. Then rebuild with
+  `src/RimMandrake/Utils/source_index/build_servers.sh`.
+
 **One negative observation is not a mechanism: read the consuming code before filing the fix.**
 
 - A write can report success while nothing changes, or an expected thing can be absent. Then read the mechanism next. Do not write the finding yet.
