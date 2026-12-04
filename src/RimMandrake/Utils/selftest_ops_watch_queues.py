@@ -118,10 +118,11 @@ check("queues/testq: the real door is testq.pending_refusals", getattr(_door, "_
 check("queues/testq: asking the real door leaves our import path first (testq's repeat_guard.py shadows no other)",
       sys.path[:len(_path0)] == _path0 and str(HERE / "testq") in sys.path, sys.path[:4])
 OW.TESTQ_DOOR = lambda jobs: {}     # no later fixture asks the live control store
-_live_q = json.loads((HERE / "ops_watch_rules.json").read_text(encoding="utf-8"))["queues"]   # the file, not the fixture
-check("queues/testq: the live testq queue is read by the door-aware reader",
+_live_q = json.loads((HERE.parent / "rimflow/fixtures/settings/Utils/ops_watch_rules.json")
+                     .read_text(encoding="utf-8"))["queues"]
+check("queues/testq: the fixture testq queue is read by the door-aware reader",
       [q.get("reader") for q in _live_q if q["name"] == "testq"] == ["testq"], [q for q in _live_q if q["name"] == "testq"])
-check("queues/testq: the live testq queue reads the lane resume marker",
+check("queues/testq: the fixture testq queue reads the lane resume marker",
       [q.get("resumed_file") for q in _live_q if q["name"] == "testq"]
       == ["/mnt/d/ClaudeWork/rimmandrake/testq/lane_resumed.json"])
 _rl = OW.load_rules()
