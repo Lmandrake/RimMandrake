@@ -80,7 +80,8 @@ A check holds a place inside a budget by its record: real catches per second of 
   `.sh` path under `src/`, `.claude/` and `infrastructure/githooks/` that differs between the pointer and HEAD takes the
   pointer's bytes in the working tree; a path that HEAD deleted and the pointer holds is written back. Before each
   sync, each such path is given back to HEAD's bytes. A path whose bytes are neither the pointer's nor HEAD's was edited
-  by a hand: it is never overwritten, and the sync says so.
+  by a hand: it is never overwritten, and the sync says so. `ops_clocks.py check` does not count a path that holds the
+  overlay's bytes as a local edit of the deploy (`verified_pointer.laid_paths`); a hand edit still counts.
 - **runner_sync_is_one_command.** `verified_pointer.py sync <clone>` gives back the overlay, runs `seat_sync.py`, and lays
   the overlay again. `seat_sync.py` does the same for a marked clone, so `land.sh` and the tick keep the overlay. The
   units that pulled the runner clone with `git pull --ff-only` run this command instead.
