@@ -600,7 +600,9 @@ TESTS = (t_small_publish_passes_held_slots, t_many_tests_take_the_wide_slot, t_o
          t_refresh_makes_stale_records_fresh, t_refresh_red_raises_the_alarm_with_its_range,
          t_refresh_red_is_not_a_failed_unit, t_refresh_runs_only_under_the_load_line, t_refresh_rechecks_load_between_batches,
          t_refresh_records_checkout_failure, t_refresh_takes_no_tree_check_slot, t_refresh_retries_a_lost_fetch_race,
-         t_refresh_runs_under_the_door_bypass, t_footer_lands_pipeline_code_once)
+         t_refresh_runs_under_the_door_bypass, t_refresh_finishes_a_pass_on_one_tip,
+         t_refresh_reads_its_oldest_uncovered_landing, t_a_bounded_refresh_runs_past_the_load_line,
+         t_a_bounded_run_keeps_its_flag_from_its_tests, t_footer_lands_pipeline_code_once)
 
 
 def mutants():

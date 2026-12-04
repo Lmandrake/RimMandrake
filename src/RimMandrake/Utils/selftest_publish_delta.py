@@ -268,8 +268,21 @@ def t_refresh_reads_its_oldest_uncovered_landing():
 
 def t_a_bounded_refresh_runs_past_the_load_line():
     import selftest_publish_small_lane as SL
-    SL.t_a_bounded_refresh_runs_past_the_load_line()
-    SL.t_a_bounded_run_keeps_its_flag_from_its_tests()
+    real_take = slots.Gate.take
+    asked = []
+
+    def watch_check_slot(gate, *args, **kwargs):
+        if os.path.basename(gate.root) == P.CHECK_GATE:
+            asked.append(gate.root)
+            return
+        return real_take(gate, *args, **kwargs)
+
+    # Use the unit's environment so the tests exercise the same check-slot bypass.
+    with patch.dict(os.environ, {"RM_PUBLISH_CHECK_SLOT_HELD": "rm-verifier.slice"}), \
+            patch.object(slots.Gate, "take", watch_check_slot):
+        SL.t_a_bounded_refresh_runs_past_the_load_line()
+        SL.t_a_bounded_run_keeps_its_flag_from_its_tests()
+    assert not asked, f"bounded refresh asked for publish check slots: {asked}"
 
 
 def t_publish_charges_its_own_delta():
