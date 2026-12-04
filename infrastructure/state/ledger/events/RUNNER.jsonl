@@ -13380,3 +13380,4 @@
 {"seat":"RUNNER","event":"note","id":"SELFTEST_FIX_EXPLOSIVEKNOCKBACK_GAS_CENSUS_YHOY","text":"ops_watch: cleared at 2026-12-04T12:35:05Z (testing.red_aihsmk now 0)","ts":"2026-12-04T12:35:24Z","tsn":1796387724991177202}
 {"seat":"RUNNER","event":"note","id":"SELFTEST_FIX_EXTENSIONS_TQTM","text":"ops_watch: cleared at 2026-12-04T12:35:05Z (testing.red_vsnbkp now 0)","ts":"2026-12-04T12:35:33Z","tsn":1796387733085903865}
 {"seat":"RUNNER","event":"note","id":"SELFTEST_FIX_FLOWWORKS_PIT_DRAW_CENSUS_KFMH","text":"ops_watch: cleared at 2026-12-04T12:35:05Z (testing.red_wtxrcc now 0)","ts":"2026-12-04T12:35:40Z","tsn":1796387740852685808}
+{"seat":"RUNNER","event":"note","id":"OPS_RESTART_UNSTICK_BENCH_YCVY","text":"restart_reconcile: closed at 2026-12-04T12:36:15Z, the seat verified a restart or the request aged out","ts":"2026-12-04T12:36:21Z","tsn":1796387781757784129}
