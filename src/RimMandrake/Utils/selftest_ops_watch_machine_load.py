@@ -93,7 +93,10 @@ def t_a_load_that_stays_over_the_line_rings_one_alarm():
     pt = k.get(KEY) or {}
     check("over: disk.load_over_line reads 1, MEASURED", pt.get("m") == "MEASURED" and pt.get("v") == 1, pt)
     cause = str((pt.get("x") or {}).get("cause"))
-    check("over: the cause names the loads and the line", ("%.1f" % (line + 6)) in cause and ("%g" % line) in cause, cause)
+    check("over: the cause names the machine, its loads and the line",
+          (socket.gethostname() or "this machine") in cause
+          and all("%d min %.1f" % (minutes, line + offset) in cause for minutes, offset in ((1, 9), (5, 6), (15, 2)))
+          and ("alarm line of %g" % line) in cause, cause)
     check("over: the alarms file holds the alarm", len(alarms_for(al)) == 1, al)
 
 

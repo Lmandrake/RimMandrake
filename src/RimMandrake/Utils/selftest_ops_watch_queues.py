@@ -62,18 +62,29 @@ check("queues: the end of a pause is movement, the paused span is no stall (OPS_
 os.utime(_qd / "lane_resumed.json", (_qn - 1800, _qn - 1800))
 check("queues: a queue still not moving after its pause ended is a stall from then", 29 <= _qs()["v"] <= 31, _qs())
 (_qd / "lane_resumed.json").unlink()
-_qglob = Path.glob  # OPS_QUEUES_READING_RESTORE_HQXV: a pending job claimed between glob and stat is movement
-def _ghost_glob(self, pat):
-    yield from _qglob(self, pat)
-    if self == _qd / "pending":
-        yield self / "claimed_meanwhile.json"
-Path.glob = _ghost_glob
+# OPS_QUEUES_READING_RESTORE_HQXV: claim a job after listing pending but before its stat.
+_claimed = _qd / "pending" / "claimed_meanwhile.json"
+_claimed.write_text("{}")
+_q_listdir = os.listdir
+
+
+def _listdir_then_claim(path):
+    names = _q_listdir(path)
+    if path == _claimed.parent and _claimed.name in names:
+        active = _claimed.rename(_qd / "active" / _claimed.name)
+        os.utime(active, (_qn, _qn))
+    return names
+
+
+os.listdir = _listdir_then_claim
 try:
     _qv = OW.c_queues(_qn, _qr, {})
 finally:
-    Path.glob = _qglob
-check("queues: a job claimed between glob and stat is not a blind queue", _qv["queues.blind"]["v"] == 0
-      and _qv["queues.q.pending"]["v"] == 1 and _qv["queues.q.stalled_min"]["m"] == "MEASURED", _qv)
+    os.listdir = _q_listdir
+_stall = _qv["queues.q.stalled_min"]
+check("queues: a job claimed between listing and stat is movement and the queue stays measured",
+      _qv["queues.blind"]["v"] == 0 and _qv["queues.q.pending"]["v"] == 1
+      and _stall["m"] == "MEASURED" and _stall["v"] < OW.QUEUE_STALL_MIN, _qv)
 _qr["queues"][0]["pending"] = str(_qd / "nope")
 check("queues: an unlistable queue is blind, not 0", OW.c_queues(_qn, _qr, {})["queues.blind"]["v"] == 1
       and OW.c_queues(_qn, _qr, {})["queues.q.stalled_min"]["m"] == "UNMEASURED")
