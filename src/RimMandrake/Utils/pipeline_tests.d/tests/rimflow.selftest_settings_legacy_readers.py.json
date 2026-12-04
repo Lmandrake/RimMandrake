@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_settings_legacy_readers.py",
+  "seconds": 20,
+  "inputs": [
+    "src/RimMandrake/rimflow/control_settings.py",
+    "design/specs/2026-11-29-one-control-store/boundary.md"
+  ],
+  "_why": "the census of this real tree for a-migrated-key-leaves-its-file-in-the-same-commit, moved out of selftest_control_settings.py (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)",
+  "background": "the harm: a landed module reads a migrated setting from its old JSON file, where the key is gone, so it crashes or takes a default at its next launch decision. The census reads every tracked .py (20 s on 7 processes), so at the door every added or changed module selected it; a red at the tip names the reader, and the repair is a one-file change to setting(). The census code stays tested at the door on fixtures (selftest_control_settings.py)"
+}

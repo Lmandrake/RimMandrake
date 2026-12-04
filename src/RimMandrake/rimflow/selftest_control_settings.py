@@ -3,6 +3,7 @@
 import ast
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, redirect_stderr, redirect_stdout
+import fnmatch
 import io
 import json
 import os
@@ -755,10 +756,18 @@ def t_a_test_never_reads_a_live_value(tmp):
 def t_each_starter_of_work_reads_what_binds_it(tmp):
     """The census of the starters of work (rimflow/work_starters.py) is green on this tree and red on each planted fault:
     its own tests, run whole (selftest_work_starters_census.py)."""
-    path = Path(__file__).resolve().parent / "selftest_work_starters_census.py"
-    # budget: danger=a census that hangs holds the settings test; evidence=a hang guard, no hang seen; longest=56s (one measured run, 2026-11-30)
-    run = subprocess.run([sys.executable, str(path)], capture_output=True, text=True, timeout=900)
-    assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-2000:]
+    # The census's own test is a pipeline test row whose inputs are every rimflow/ and Utils/ module, so the door runs
+    # it whenever this promise could break. Run here too, it cost 33 s of each run of this file (item
+    # RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED). Red when the row is gone or no longer covers them.
+    import shared_lists
+    test = "src/RimMandrake/rimflow/selftest_work_starters_census.py"
+    rows = [c for c in shared_lists.need_pipeline_tests(ROOT)["tests"] if c["test"] == test]
+    assert (ROOT / test).is_file() and len(rows) == 1, rows
+    inputs = rows[0].get("inputs") or ()
+    assert not rows[0].get("background"), rows[0]
+    for probe in ("src/RimMandrake/rimflow/work_starters.py", "src/RimMandrake/Utils/a/new_starter.py",
+                  "src/RimMandrake/rimflow/new_starter.py"):
+        assert any(fnmatch.fnmatch(probe, g) for g in inputs), (probe, inputs)
 
 
 def t_each_migration_step_keeps_every_launch_decision(tmp):
@@ -945,14 +954,11 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
 
 
 def t_a_migrated_key_leaves_its_file_in_the_same_commit(tmp):
-    """Census reports no legacy readers on the real repo's Python sources for all migrated steps, and catches planted
-    unmoved keys and legacy readers on a fixture repo while ignoring unrelated dicts and unmigrated sibling keys."""
+    """Census catches planted unmoved keys and legacy readers on a fixture repo while ignoring unrelated dicts and
+    unmigrated sibling keys. The real tree's census is selftest_settings_legacy_readers.py."""
+    # The census of this real tree (77 s, every tracked .py) is selftest_settings_legacy_readers.py, a background row:
+    # the refresh runs it at the tip (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED).
     with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True):
-        for step_name in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
-                          "caps-and-limits", "slot-allocator", "role-schedule", "account-plan"):
-            step_decls = [d for d in PRODUCTION_DECLARATIONS.values() if d.step == step_name]
-            legacy = list(S._legacy_readers(ROOT, S._tracked(ROOT), step_decls))
-            assert not legacy, (step_name, legacy)
         # Build a scratch git repo mimicking post-move list_dispatch.json and test clean + planted faults.
         repo = tmp / "repo"
         (repo / "src/RimMandrake/rimflow").mkdir(parents=True)
