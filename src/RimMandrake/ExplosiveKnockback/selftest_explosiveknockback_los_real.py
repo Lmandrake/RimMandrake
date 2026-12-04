@@ -12,8 +12,8 @@ map asks: the enumerated lanes, the spared cases, the seeded rooms, the fixed ca
   4. two planted faults in the staged copy (the tie rule dropped, a closed door left out) must each be counted by the sweep:
      a witness that stays at 0 over a broken copy is blind.
 
-Needs Windows dotnet and a RimWorld install's Managed folder (RIMWORLD_MANAGED, else the known installs). Without them it prints
-UNMEASURED and exits 1.
+Needs Windows dotnet and the Managed folder of a RimWorld install of the version our work expects (RIMWORLD_MANAGED, else
+managed_folder()). Without them it prints UNMEASURED and exits 1.
 
     python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_los_real.py
 """
@@ -21,6 +21,8 @@ UNMEASURED and exits 1.
 import sys as _rm_sys, pathlib as _rm_pl  # noqa: E401
 _rm_sys.path.insert(0, str(_rm_pl.Path(__file__).resolve().parents[3] / "src" / "RimMandrake" / "Utils"))
 from winbuild import run_interop_captured, win  # noqa: E402  (WSL lost-launch retry and paths)
+import game_paths  # noqa: E402
+import game_version  # noqa: E402
 import fcntl
 import os
 import re
@@ -34,9 +36,30 @@ import selftest_explosiveknockback_map as M  # noqa: E402  (its staging of the m
 
 M.STAGE = os.path.join(M.STAGE_ROOT, "ExplosiveKnockbackLosRealSelfTest")
 LOSREAL = ("LosRealWitness.cs", "RimMandrakeExplosiveKnockback.LosReal.csproj")
-MANAGED = [os.environ.get("RIMWORLD_MANAGED", ""),
-           "/mnt/d/SteamLibrary/steamapps/common/RimWorld/RimWorldWin64_Data/Managed",
-           "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/RimWorldWin64_Data/Managed"]
+D_INSTALL = "/mnt/d/SteamLibrary/steamapps/common/RimWorld"
+
+
+def managed_folder():
+    """RIMWORLD_MANAGED, else the Managed folder of an install that reads the RimWorld version our work expects: the one
+    game_paths.GAME_DATA picks (own install, Steam, a named game's copy, a backup), then SteveDesktop's D: library. None
+    when no such install is here: the witness never asks another version's game."""
+    given = os.environ.get("RIMWORLD_MANAGED", "")
+    if given:
+        return given if os.path.isfile(os.path.join(given, "Assembly-CSharp.dll")) else None
+    installs = []
+    try:
+        installs.append(os.path.dirname(game_paths.GAME_DATA))
+    except game_paths.WrongRimWorldData as e:
+        print(e)
+    try:
+        if game_version.installed(D_INSTALL)[1] == game_version.expected():
+            installs.append(D_INSTALL)
+    except game_version.CouldNotLook:
+        pass
+    found = (os.path.join(i, "RimWorldWin64_Data", "Managed") for i in installs)
+    return next((d for d in found if os.path.isfile(os.path.join(d, "Assembly-CSharp.dll"))), None)
+
+
 # each breaks the copied line one way; the sweep must count differences on each. (Over the map's own situations alone, the tie
 # rule dropped changes 2 of ~1e6 lines and the door left out 14: the map seldom puts either on a sight line.)
 FAULTS = [
@@ -79,7 +102,7 @@ def counted(pattern, out):
 
 def main(argv):
     dotnet = next((d for d in M.DOTNET if os.path.isfile(d)), None)
-    managed = next((d for d in MANAGED if d and os.path.isfile(os.path.join(d, "Assembly-CSharp.dll"))), None)
+    managed = managed_folder()
     if dotnet is None or managed is None or not os.path.isdir(os.path.dirname(M.STAGE)):
         print("UNMEASURED: no Windows dotnet.exe, RimWorld Managed folder or staging root on this machine")
         return 1
