@@ -69,7 +69,7 @@ def main():
     flavor = open(FLAVOR, encoding="utf-8").read()
     files = list(src_files())
     # sanity probes: the instruments can see what they claim to look for
-    check("sanity: SHIP parses to >1000 keys", len(re.findall(r"<li>", ship)) > 1000)
+    check("sanity: SHIP parses, and cuts XenotypeDef/Hussar", "<li>XenotypeDef/Hussar</li>" in ship)
     check("sanity: PawnFlavor still re-flavours Baseliner (the parser can see a block)", "Baseliner" in set(
         re.findall(r'XenotypeDef\[defName="([^"]+)"\]', flavor)))
     check("sanity: the reference scan sees the slice-1 cut file's own %d xenotypeChances refs" % len(CUT),

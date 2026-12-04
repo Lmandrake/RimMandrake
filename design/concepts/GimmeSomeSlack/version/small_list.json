@@ -20,8 +20,9 @@
   },
   "not_on_the_list": {
     "mandrake.rm.flowworks": "optional (reflection only: CordUnderLiquid, pipe-pole spans); the 0.2.0 walk stations hold no FlowWorks item",
-    "mandrake.rm.patches": "in the test tier gimmesomeslack; Gimme Some Slack neither requires nor patches through it",
-    "owlchemist.cherrypicker": "added to every test tier to keep the full list's cut creatures cut; Gimme Some Slack does not need it"
+    "mandrake.rm.patches": "in the test tier gimmesomeslack; Gimme Some Slack neither requires nor patches through it"
   },
-  "character_editor": "void.charactereditor"
+  "character_editor": "void.charactereditor",
+  "cherry_picker": "owlchemist.cherrypicker",
+  "cherry_picker_why": "every mod list loads Cherry Picker with the SHIP cut list (owner 2026-12-03: one def list; this replaces the walk small list without it of 2026-11-24)"
 }

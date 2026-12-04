@@ -176,6 +176,10 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   - Stop a broken game at once, on any game, and report the stop. A test may remove things on any save that is not
     canonical.
   - Full text: `design/RimMandrake/standing_rulings.md` §Nobody plays during development.
+- Ask "is this def in the game" through `game_defs.in_game(<Type>, <defName>)` (`src/RimMandrake/Utils/game_defs.py`),
+  never the def dump: the dump holds defs that Cherry Picker cuts, and every mod list loads Cherry Picker with
+  `CherryPicker.SHIP.xml`. `lint_def_existence.py` refuses a new direct lookup. Detail:
+  `infrastructure/state/facts/dump-is-pre-cherrypicker.md`.
 - Do not guess a defName, field or namespace. Read it from RimSage (`mcp__rimsage__*`, Windows Desktop only), the def,
   the About.xml or `measure`.
 - Get a number about a large artifact from `measure`, never from a scan (`block_blind_scan.py` refuses a scan). `0`

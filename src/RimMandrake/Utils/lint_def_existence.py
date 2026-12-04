@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""lint_def_existence.py - refuse a new Python file that reads the def dump directly. No AI.
+
+Owner, 2026-12-03: "whenever we search for ThingDef, it should be done through an ACCESSOR that takes CherryPicker into
+account so that nobody gets confused again." The dump holds a cut ThingDef (infrastructure/state/facts/
+dump-is-pre-cherrypicker.md), so a lookup against it answers "is it in the game" wrong. The accessor is game_defs.py.
+Page: design/specs/2026-12-03-one-def-list-after-cherry-picker/boundary.md.
+
+A file READS THE DUMP when its text names one of READS (the dump's path constants, its sqlite file, its folder, its
+stream reader, defindex). Such a file passes when it is in the baseline (lint_def_existence.baseline.json: each file
+that read the dump on 2026-12-03, with why), or when it imports game_defs (it asks the accessor; it may still read the
+dump's fields). Any other such file is refused, with the repair.
+
+    python3 lint_def_existence.py [--root DIR]      one line per refused file; exit 0 none, 1 refused, 2 could not look
+"""
+import argparse
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+BASELINE = os.path.join(HERE, "lint_def_existence.baseline.json")
+SCAN = ("src", "skills")
+SKIP_DIRS = {".git", "__pycache__", "bin", "obj", "Transient", "node_modules"}
+READS = re.compile(r"\bDEF_DUMP\b|\bDUMP_ROOT\b|defs\.sqlite|DefDump|\biter_live_defs\b|\bimport defindex\b|"
+                   r"\bfrom defindex\b")
+ASKS = re.compile(r"^\s*(?:import game_defs\b|from game_defs import\b)|\bimport game_defs as\b", re.M)
+# The accessor, its builder and this lint name the dump on purpose.
+OWN = {"src/RimMandrake/Utils/game_defs.py", "src/RimMandrake/Utils/def_index_build.py",
+       "src/RimMandrake/Utils/lint_def_existence.py", "src/RimMandrake/Utils/selftest_game_defs.py"}
+
+
+def load_baseline(path=BASELINE):
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    files = d.get("files") if isinstance(d, dict) else None
+    if not isinstance(files, dict):
+        raise ValueError("%s holds no 'files' map" % path)
+    return files
+
+
+def readers(root):
+    """-> sorted repo-relative paths of the .py files under SCAN that read the dump, each with whether it asks game_defs."""
+    out = []
+    for top in SCAN:
+        for dp, dn, fn in os.walk(os.path.join(root, top)):
+            dn[:] = sorted(d for d in dn if d not in SKIP_DIRS)
+            for f in sorted(fn):
+                if not f.endswith(".py"):
+                    continue
+                p = os.path.join(dp, f)
+                try:
+                    text = open(p, encoding="utf-8", errors="replace").read()
+                except OSError:
+                    continue
+                if READS.search(text):
+                    out.append((os.path.relpath(p, root).replace(os.sep, "/"), bool(ASKS.search(text))))
+    return out
+
+
+def lint(root=REPO, baseline=BASELINE):
+    """-> [(path, why and repair)] of each refused file."""
+    base = load_baseline(baseline)
+    bad = []
+    for rel, asks in readers(root):
+        if rel in base or rel in OWN or asks:
+            continue
+        bad.append((rel, "reads the def dump directly, and the dump holds a def that Cherry Picker cuts. To ask whether "
+                         "a def is in the game, call game_defs.in_game(<Type>, <defName>) (import game_defs). If the file "
+                         "reads the dump's fields and asks no existence question, add it to %s with the reason"
+                    % os.path.relpath(baseline, root).replace(os.sep, "/")))
+    return bad
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--root", default=REPO)
+    ap.add_argument("--baseline", default=BASELINE)
+    a = ap.parse_args(argv)
+    try:
+        bad = lint(a.root, a.baseline)
+    except (OSError, ValueError) as e:
+        print("COULD NOT LOOK: %s" % e)
+        return 2
+    for rel, why in bad:
+        print("REFUSED  %s: %s" % (rel, why))
+    print("def dump lint: %d file(s) refused" % len(bad))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

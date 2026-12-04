@@ -160,6 +160,7 @@ def t_blocker2_movingdunes_folded_into_biomes_tier_and_list():
                                       deps=["mandrake.rm.biomes"]),
         "ray1203.simplecamerasetting": rec("ray1203.simplecamerasetting", "SimpleCameraSetting"),
         "void.charactereditor": rec("void.charactereditor", "Character Editor"),
+        "owlchemist.cherrypicker": rec("owlchemist.cherrypicker", "Cherry Picker"),   # every list loads it (2026-12-03)
     }
     ordered, missing, refusals = MB.resolve_tier(sl["tier"], installed)
     assert missing == [], f"resolve_tier missing: {missing}"

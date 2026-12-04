@@ -7,11 +7,12 @@ His walk uses only the mods the mod really needs, all five expansions and the ad
 one named place, design/concepts/GimmeSomeSlack/version/small_list.json, and the modset_builder tier
 `gimmesomeslack_walk` writes it. What must hold, offline, on a fake installed map that also holds Cherry Picker,
 MandrakePatches and FlowWorks:
-  - the tier resolves to exactly: the mod, every mod its About.xml requires, all five DLC, Harmony, the zoom mod and the
-    bridge (harness); never Cherry Picker, MandrakePatches or FlowWorks; nothing missing or refused;
+  - the tier resolves to exactly: the mod, every mod its About.xml requires, all five DLC, Harmony, the zoom mod, Cherry
+    Picker (on every list, owner 2026-12-03) and the bridge (harness); never MandrakePatches or FlowWorks; nothing missing
+    or refused;
   - small_list.json names every modDependency of the mod's About.xml, every PatchOperationFindMod target in its Patches
     (a patch that matches nothing logs nothing), and the zoom mod; and the tier list holds each of them;
-  - a tier without `no_cherry` still gets Cherry Picker (the test-tier policy is untouched).
+  - the other tier of the mod gets Cherry Picker too.
 """
 import glob
 import json
@@ -66,10 +67,10 @@ def findmod_targets():
 t = MB.TIERS.get(TIER)
 ok(t is not None, "tier %s exists" % TIER)
 pids, missing, refusals = (MB.resolve_tier(TIER, installed()) if t else ([], ["no tier"], []))
-want = {MB.CORE, MB.HARMONY, MB.BRIDGE, MB.ZOOM, MB.CHARACTER_EDITOR, GSS} | set(MB.DLC_IDS)
-ok(set(pids) == want, "tier resolves to exactly the mod, its needs, 5 DLC, zoom, Character Editor and bridge (extra %s, short %s)"
-   % (sorted(set(pids) - want), sorted(want - set(pids))))
-ok(MB.CHERRY not in pids, "no Cherry Picker on the walk list")
+want = {MB.CORE, MB.HARMONY, MB.BRIDGE, MB.ZOOM, MB.CHARACTER_EDITOR, MB.CHERRY, GSS} | set(MB.DLC_IDS)
+ok(set(pids) == want, "tier resolves to exactly the mod, its needs, 5 DLC, zoom, Character Editor, Cherry Picker and bridge "
+   "(extra %s, short %s)" % (sorted(set(pids) - want), sorted(want - set(pids))))
+ok(MB.CHERRY in pids, "Cherry Picker on the walk list")
 ok(not missing and not refusals, "nothing missing or refused (%s, %s)" % (missing, refusals))
 
 small = json.load(open(SMALL, encoding="utf-8")) if os.path.exists(SMALL) else {}
@@ -87,7 +88,7 @@ for d in MB.DLC_IDS:
     ok(d in listed, "small_list.json names expansion %s" % d)
 
 p_other, _, _ = MB.resolve_tier("gimmesomeslack", installed())
-ok(MB.CHERRY in p_other, "a tier without no_cherry still gets Cherry Picker")
+ok(MB.CHERRY in p_other, "the other tier gets Cherry Picker too")
 
 print("\n%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
 sys.exit(1 if FAILS else 0)

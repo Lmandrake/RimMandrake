@@ -26,11 +26,10 @@ OWED_TUNE = "RIMMANDRAKE_BUILD_DEVIATION_RECORD_SETTINGS_FIELD_JOINS_FIRST"
 OWED_ORDER = "RIMMANDRAKE_BUILD_CAST_ASSERTS_AND_ORDER_THROUGH_GIVER"
 OWED_RELOAD = "RIMMANDRAKE_BUILD_LOAD_CROSSING_ACT_REBINDS_ALIASES"
 STAGE_MAKE = "python3 src/RimMandrake/Utils/stage_map.py make <game> --kind settlement"
-DUMP = os.path.join("observed", "inventory", "DefDump_OFFICIAL")
-# Every test tier loads Cherry Picker with this cut list (modset_builder.CHERRY): a cut def is a thing no player has, and
-# Cherry Picker 1.6 can drop its behaviour with no log line (it skips the Wear of a cut apparel: Patch_Wear on
-# Pawn_ApparelTracker.Wear), so s.stage and s.act.place refuse a cut def CUT_DEF
-CHERRY_SHIP = os.path.join("infrastructure", "state", "cherrypicker", "CherryPicker.SHIP.xml")
+# "Is this def in the game" is asked of game_defs.in_game (owner 2026-12-03: one accessor, the answer after Cherry
+# Picker). Every mod list loads Cherry Picker with the SHIP cut list (modset_builder.CHERRY): a cut def is a thing no
+# player has, and Cherry Picker 1.6 can drop its behaviour with no log line (it skips the Wear of a cut apparel:
+# Patch_Wear on Pawn_ApparelTracker.Wear), so s.stage and s.act.place refuse a cut def CUT_DEF.
 ALIAS = re.compile(r"^[A-Za-z_]\w*$")
 MEMBER = re.compile(r"^([A-Za-z_]\w*)(?:\[(\d+)\])?$")
 NAMED = ("thing:", "def:", "static:")
@@ -110,52 +109,42 @@ def nodes(tree):
     return 0
 
 
-def _root():
-    return os.environ.get("CLAUDE_PROJECT_DIR") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 
 
 
 
-_CUT_KEYS = []
-
-
-def _cut_keys():
-    """-> the "<DefType>/<defName>" keys that the SHIP Cherry Picker list cuts, or None when it is not readable here."""
-    if not _CUT_KEYS:
-        import xml.etree.ElementTree as ET
-        try:
-            keys = ET.parse(os.path.join(_root(), CHERRY_SHIP)).getroot().find("./ModSettings/keys")
-            _CUT_KEYS.append(None if keys is None else frozenset(li.text for li in keys.findall("li") if li.text and "/" in li.text))
-        except (OSError, ET.ParseError):
-            _CUT_KEYS.append(None)
-    return _CUT_KEYS[0]
+def _ask(dtype, name):
+    """-> game_defs' Answer for `dtype` `name` (the accessor reads its files once per process)."""
+    import game_defs
+    return game_defs.in_game(dtype, name)
 
 
 def _refuse_cut(dtype, name, where):
-    """Refuse CUT_DEF when the SHIP Cherry Picker list cuts `dtype`/`name`: every test tier loads that list, so a cut def is
-    a thing no player has, and Cherry Picker can drop its behaviour with no log line (2026-12-03: sc_cover staged the cut
-    Turret_MiniTurret and Gun_Revolver; sc_breathing's cut gas mask was never worn)."""
-    cut = _cut_keys()
-    if cut and isinstance(name, str) and "%s/%s" % (dtype, name) in cut:
-        raise Refused("CUT_DEF", "%s %s is cut by the SHIP Cherry Picker list (%s), which every test tier loads: the shipped "
-                      "game has no %s. Stage a def the list keeps" % (where, name, CHERRY_SHIP.replace(os.sep, "/"), name))
+    """Refuse CUT_DEF when the accessor reads `dtype`/`name` CUT: every mod list loads the SHIP Cherry Picker list, so a
+    cut def is a thing no player has, and Cherry Picker can drop its behaviour with no log line (2026-12-03: sc_cover
+    staged the cut Turret_MiniTurret and Gun_Revolver; sc_breathing's cut gas mask was never worn). Any other answer
+    stages: the game itself refuses a def it lacks."""
+    if not isinstance(name, str) or not name:
+        return
+    a = _ask(dtype, name)
+    if a.verdict == "CUT":
+        raise Refused("CUT_DEF", "%s %s: %s. Stage a def the list keeps" % (where, name, a.why))
 
 
-def _def_names():
-    """-> the set of defNames of the frozen official dump, or None when it is not readable here."""
-    root = _root()
-    folder = os.path.join(root, DUMP)
-    if not os.path.isdir(folder):
-        return None
-    names = set()
-    for f in os.listdir(folder):
-        if f.endswith(".json"):
-            try:
-                with open(os.path.join(folder, f), encoding="utf-8") as fh:
-                    names |= set(re.findall(r'"defName"\s*:\s*"([^"]+)"', fh.read()))
-            except OSError:
-                return None
-    return names or None
+def _check_def_target(of, looked):
+    """A `def:<Type>/<name>` target of a contract: refused CUT_DEF when the accessor reads it CUT, UNKNOWN_DEF when it
+    reads ABSENT or RETIRED; an UNMEASURED answer is written in `looked` and refuses nothing."""
+    body = of[len("def:"):]
+    dtype, _, name = body.partition("/")
+    if not name:
+        dtype, name = "", body
+    a = _ask(dtype, name)
+    if a.verdict == "CUT":
+        raise Refused("CUT_DEF", "%s: %s. Read a def the list keeps" % (of, a.why))
+    if a.verdict in ("ABSENT", "RETIRED"):
+        raise Refused("UNKNOWN_DEF", "%s: %s" % (of, a.why))
+    if a.verdict == "UNMEASURED":
+        looked.append("the def %s was not checked: %s" % (of, a.why))
 
 
 def contract(claim, kind, exposure, success, forbidden, end, limit, budget=None):
@@ -193,7 +182,7 @@ def contract(claim, kind, exposure, success, forbidden, end, limit, budget=None)
         if nodes(tree) > conds.MAX_NODES:
             raise Refused("CONDITION_TOO_LARGE", "%s has %d nodes and the judge reads at most %d in one condition: name fewer "
                           "members, or put one part in exposure or forbidden" % (role, nodes(tree), conds.MAX_NODES))
-    looked, defs = [], _def_names()
+    looked = []
     for role, tree in trees.items():
         for p, opt in cond.walk(tree):
             kind_ = p.get("p")
@@ -211,13 +200,7 @@ def contract(claim, kind, exposure, success, forbidden, end, limit, budget=None)
                     raise Refused("UNRECORDED_VALUE", "%s: %s (`help cond`)" % (role, why))
             of = p.get("of") or ""
             if of.startswith("def:"):
-                name = of.split("/", 1)[-1]
-                if defs is None:
-                    looked.append("the def %s was not checked: the frozen dump %s is not readable here" % (name, DUMP))
-                elif name not in defs:
-                    import difflib
-                    raise Refused("UNKNOWN_DEF", "%s is not in the frozen dump; near names: %s" % (
-                        name, ", ".join(difflib.get_close_matches(name, defs, 5)) or "none"))
+                _check_def_target(of, looked)
     looked.append("whether a success condition is already true before the first act: the judge decides that on the first sample")
     return Contract(claim, kind, trees, end, limit, budget, looked)
 

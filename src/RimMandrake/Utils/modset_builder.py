@@ -93,7 +93,10 @@ FULL_BACKUP = os.path.join(ROOT, "infrastructure", "state", "modlists",
 
 CORE = "ludeon.rimworld"
 HARMONY = "brrainz.harmony"
-CHERRY = "owlchemist.cherrypicker"       # every test tier loads it: the full list's cut beasts stay cut (RIMMANDRAKE_KEEP_CUT_BEASTS_OFF_TEST_TIERS)
+# Every mod list loads Cherry Picker, with no exception (owner 2026-12-03: "include it in ALL mods from now on, so that
+# there is in fact only a single thingdef list again. We never load without it."). His ruling replaces the walk small
+# list without it of 2026-11-24 (the `no_cherry` option is gone). The cut list is the SHIP list (cherrypicker.SHIP).
+CHERRY = "owlchemist.cherrypicker"
 BRIDGE = "brrainz.rimbridgeserver"
 
 # Owner policy 2026-10-04: EVERY debug set carries the extra camera-zoom mod so he can zoom in
@@ -268,10 +271,10 @@ TIERS = {
         "why": "His walk of Gimme Some Slack on the small list (owner 2026-11-24, 'go': walks use only the mods a mod "
                "really needs, all five DLC and the advanced-zoom mod; never the full list). The list is written in "
                "design/concepts/GimmeSomeSlack/version/small_list.json; the bridge is the staging harness. No "
-               "MandrakePatches, no Cherry Picker (no_cherry). selftest_modset_walk_small_list.py.",
+               "MandrakePatches. Cherry Picker comes in as on every list (owner 2026-12-03). "
+               "selftest_modset_walk_small_list.py.",
         "want": [BRIDGE, CHARACTER_EDITOR, "mandrake.rm.gimmesomeslack"],
         "forbid": ["glitchgoblin.invisibleconduitcont"],
-        "no_cherry": True,
         "dlc": True,
     },
     "builds_biomes": {
@@ -1143,7 +1146,7 @@ def mods_token(pid):
 # `joint__<tier>__<tier>...`: one walk of several mods (owner 2026-11-28, "You may use more than one mod at a time to do
 # a human walk."; design/specs/2026-11-28-joint-walk/boundary.md). Each part is a TIERS key; the joint tier wants the
 # union of their wants, so it resolves to the union of their lists (the dependency closure of a union is the union of
-# the closures). Cherry Picker and the zoom mod come in when any part would take them.
+# the closures). Cherry Picker comes in as on every tier; the zoom mod comes in when any part would take it.
 JOINT_TIER_PREFIX = "joint__"
 
 
@@ -1183,9 +1186,8 @@ def _joint_def(parts, installed=None):
         v = list(dict.fromkeys(x for t in ts for x in t.get(k) or []))
         if v:
             out[k] = v
-    for k in ("no_cherry", "no_zoom"):
-        if all(t.get(k) for t in ts):
-            out[k] = True
+    if all(t.get("no_zoom") for t in ts):
+        out["no_zoom"] = True
     return out
 
 
@@ -1237,8 +1239,8 @@ def resolve_tier(name, installed):
     else:
         want += [CORE]
     want += [HARMONY]
-    # not installed: tier_cut_creature_check.py reads the tier red. `no_cherry`: a walk's small list (owner 2026-11-24)
-    if CHERRY in installed and CHERRY not in want and not t.get("no_cherry"):
+    # every tier (owner 2026-12-03); not installed: small_list.py check and tier_cut_creature_check.py read the list red
+    if CHERRY in installed and CHERRY not in want:
         want.append(CHERRY)
     # a tier that wants Camera+, or pulls it in as a dependency, never gets the rival zoom mod, whether or not it says
     # no_zoom (Codex cd905b re-review): the zoom mod is added only after the closure is known to hold no Camera+

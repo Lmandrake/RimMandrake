@@ -57,8 +57,8 @@ def installed():
 
 
 TIERS = {
-    TA: {"why": "selftest", "want": [MB.BRIDGE, MB.CHARACTER_EDITOR, PA], "dlc": True, "no_cherry": True},
-    TB: {"why": "selftest", "want": [MB.BRIDGE, MB.CHARACTER_EDITOR, PB, FINDB], "dlc": True, "no_cherry": True},
+    TA: {"why": "selftest", "want": [MB.BRIDGE, MB.CHARACTER_EDITOR, PA], "dlc": True},
+    TB: {"why": "selftest", "want": [MB.BRIDGE, MB.CHARACTER_EDITOR, PB, FINDB], "dlc": True},
 }
 
 

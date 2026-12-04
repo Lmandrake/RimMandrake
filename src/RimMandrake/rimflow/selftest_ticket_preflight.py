@@ -35,6 +35,18 @@ check(st("def: RM_On\ntier: small", "C2", "RM_On")[0] == ["PASS"], "C2 good: def
 check(st("def: RM_Off\ntier: small", "C2", "RM_Off")[0] == ["FAIL"], "C2 bad: def off the list")
 check(st("def: RM_Gone\ntier: small", "B4", "RM_Gone")[0] == ["FAIL"], "B4 bad: def known nowhere")
 check(st("def: RM_Gone\ntier: wide", "B4", "RM_Gone")[0] == ["UNMEASURED"], "C10 bad: undumped mod makes 'missing' UNMEASURED")
+
+
+class _Cut(object):          # the accessor's answer, planted: RM_Off is in the dump and cut by Cherry Picker
+    def ask(self, t, n):
+        return ("CUT", "cut by Cherry Picker") if n == "RM_Off" else ("IN_GAME", "")
+
+
+TP._GAME[:] = [_Cut()]
+check(st("def: ThingDef/RM_Off\ntier: small", "B4", "RM_Off")[0] == ["FAIL"],
+      "B4 bad: a def in the dump that Cherry Picker cuts is not in the game (game_defs)")
+check(st("def: ThingDef/RM_On\ntier: small", "B4", "RM_On")[0] == ["PASS"], "B4 good: a kept def in the dump passes")
+TP._GAME[:] = []
 _s10, _r10 = st("tier: wide", "C10", None)
 check(_s10 == ["FAIL"] and any(c["id"] == "C10" and c["origin"] == "instrument" for c in _r10["checks"]),
       "C10 reports a stale instrument when the declared tier itself may be right")

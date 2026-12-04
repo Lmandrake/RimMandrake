@@ -14,7 +14,8 @@ joint walk of several mods, on the union of their tiers (`joint__<tier>__<tier>`
 The check. A patch that matches nothing logs nothing, so a list that lacks the patched mod passes every test and proves nothing.
 A mod NEEDS: the modDependencies of its About.xml, each PatchOperationFindMod <mods> name, each MayRequire / MayRequireAnyOf
 packageId (one of an AnyOf is enough), each `also`. A needed mod that Baroque Biomes folds in is held by mandrake.rm.biomes.
-  FAIL  a needed mod is absent from the list; a DLC, the zoom mod or Character Editor is absent; the tier is refused
+  FAIL  a needed mod is absent from the list; a DLC, the zoom mod, Character Editor or Cherry Picker is absent; the tier is
+        refused
   ok    ... unless the needed mod is NOT on the whole list he plays (ModsConfig.FULL.LATEST.xml): no game of ours loads it,
         so the line reads OFF LIST with its name and is no fault
   FAIL  a FindMod name that no mod, installed or ours, has: the patch can never match
@@ -45,6 +46,9 @@ ZOOMS = ("ray1203.simplecamerasetting", "brrainz.cameraplus")
 # owner 2026-11-25, his FlowWorks walk: "Please add Character Editor to all smallmod lists, beside the Zoom requirement."
 # (packageId read from its About.xml, workshop 1874644848)
 CHARACTER_EDITOR = "void.charactereditor"
+# owner 2026-12-03: "include it in ALL mods from now on, so that there is in fact only a single thingdef list again. We
+# never load without it." (modset_builder.resolve_tier adds it to every tier when it is installed)
+CHERRY = "owlchemist.cherrypicker"
 REPAIR = ("add it to the `want` of the tier in src/RimMandrake/Utils/modset_builder.py that small_list.json names "
           "(design/RimMandrake/standing_rulings.md §Mod development runs on small lists)")
 
@@ -228,6 +232,9 @@ def judge(need, also, tier_list, installed, full, fold):
         faults.append("no advanced-zoom mod (%s): a sitting keeps it" % " or ".join(ZOOMS))
     if CHARACTER_EDITOR not in have:
         faults.append("no Character Editor (%s): a sitting keeps it beside the zoom mod; %s" % (CHARACTER_EDITOR, REPAIR))
+    if CHERRY not in have:
+        faults.append("no Cherry Picker (%s): every list loads it, so there is one def list; install it on this machine, "
+                      "or %s" % (CHERRY, REPAIR))
     return faults, off
 
 

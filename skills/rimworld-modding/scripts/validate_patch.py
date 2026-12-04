@@ -2484,6 +2484,7 @@ def validate_file(path: str, docs, scanner: PatchScanner | None,
 
     check_dict_keyed_fields(root, f)
     to_evaluate = check_structure(root, f)
+    check_cut_targets(to_evaluate, f)
 
     if have_defs:
         if docs:
@@ -2513,6 +2514,45 @@ def validate_file(path: str, docs, scanner: PatchScanner | None,
 
 
 _RUN: dict = {}      # filled by main() once a validation run starts; read by _record_evidence
+
+# /Defs/ThingDef[defName="X"]/...: the step before the predicate is the def's type.
+_XPATH_TYPED_RE = re.compile(r"""/(\w+)\[\s*defName\s*=\s*(?:"([^"]+)"|'([^']+)')\s*\]""")
+_GAME_DEFS: list = []
+
+
+def _game_defs():
+    """RimMandrake's accessor (src/RimMandrake/Utils/game_defs.py), or None where this skill runs outside the repo."""
+    if not _GAME_DEFS:
+        here = os.path.dirname(os.path.realpath(__file__))
+        utils = os.path.normpath(os.path.join(here, "..", "..", "..", "src", "RimMandrake", "Utils"))
+        try:
+            if os.path.isfile(os.path.join(utils, "game_defs.py")):
+                sys.path.insert(0, utils)
+                import game_defs
+                _GAME_DEFS.append(game_defs)
+            else:
+                _GAME_DEFS.append(None)
+        except Exception:                  # a broken accessor must not stop the validator; the run says so below
+            _GAME_DEFS.append(None)
+    return _GAME_DEFS[0]
+
+
+def check_cut_targets(to_evaluate, f: "Findings") -> None:
+    """WARN for a patch whose xpath names a def that Cherry Picker cuts: every RimMandrake mod list loads the SHIP cut
+    list, so the patch works on a def that is not in the game (owner 2026-12-03, one def list; game_defs.in_game)."""
+    gd = None
+    for op, op_path, xp, _guarded in to_evaluate:
+        m = _XPATH_TYPED_RE.search(xp or "")
+        if not m:
+            continue
+        gd = gd or _game_defs()
+        if gd is None:
+            return
+        name = m.group(2) or m.group(3)
+        a = gd.in_game(m.group(1), name)
+        if a.verdict == "CUT":
+            f.warn(f"{op_path} ({short(op.get('Class', ''))}): '{name}' is not in the game: {a.why} (Cherry Picker). "
+                   f"Patch a def the list keeps, or drop this operation.\n              {xp}")
 
 
 def _ce():

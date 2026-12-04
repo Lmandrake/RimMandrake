@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_game_defs.py",
+  "seconds": 15,
+  "inputs": [
+    "infrastructure/state/dumps/def_index/full_list_defs.tsv.gz",
+    "infrastructure/state/cherrypicker/CherryPicker.SHIP.xml",
+    "infrastructure/state/modlists/ModsConfig.FULL.LATEST.xml",
+    "observed/inventory/decisions_*.json",
+    "src/RimMandrake/Utils/lint_def_existence.baseline.json",
+    "design/specs/2026-12-03-one-def-list-after-cherry-picker/boundary.md"
+  ],
+  "_why": "the one def accessor after Cherry Picker, its census, the sweep and the dump lint"
+}

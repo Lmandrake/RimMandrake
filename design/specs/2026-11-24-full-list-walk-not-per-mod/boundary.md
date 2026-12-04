@@ -35,6 +35,8 @@ exit still reads its own walk savegame against its own small list.
 - **a-folded-mod-is-held-by-baroque-biomes.**
 - **every-list-holds-all-five-expansions.**
 - **every-list-holds-the-zoom-mod.**
+- **every-list-holds-cherry-picker.** Every mod list loads Cherry Picker with the SHIP cut list (owner 2026-12-03, one
+  def list; it replaces the walk list without Cherry Picker of 2026-11-24).
 - **a-mod-the-code-reaches-is-needed-when-declared.**
 - **an-unreadable-patch-is-could-not-look.** Never "not installed".
 - **an-about-that-fails-once-is-read-again.**

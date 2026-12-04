@@ -364,6 +364,18 @@ def _implicit():
     return {MB.CORE} | set(MB.DLC_IDS) | set(MB.MODS_TIER_ALWAYS)
 
 
+_GAME = []   # the accessor game_defs.default(), made on first use; a selftest plants its own
+
+
+def _game():
+    """The one answer to "is this def in the game", after Cherry Picker (owner 2026-12-03). The dump holds a cut def."""
+    if not _GAME:
+        sys.path.insert(0, UTILS)
+        import game_defs
+        _GAME.append(game_defs.default())
+    return _GAME[0]
+
+
 def _def_checks(obs, defdecls, kinddecls, known_lists, pkgs, tier_map, defs, src, state, implicit=frozenset()):
     raw = None
     undumped = []
@@ -429,6 +441,13 @@ def _def_checks(obs, defdecls, kinddecls, known_lists, pkgs, tier_map, defs, src
             obs("C2", name, "UNMEASURED", "def not known anywhere", t0=t, origin=org)
             continue
         if in_dump:
+            types = [t_decl] if t_decl else sorted({r[0] for r in ix.by_name[name]})
+            cut = [a for a in (_game().ask(tt, name) for tt in types) if a[0] == "CUT"]
+            if len(cut) == len(types):
+                obs("B4", name, "FAIL", "`%s` is in the dump, but Cherry Picker cuts it: not in the game (%s)"
+                    % (name, cut[0][1]), "name a def the game keeps (game_defs.in_game)", t0=t, origin=org)
+                obs("C2", name, "UNMEASURED", "def not in the game", t0=t, origin=org)
+                continue
             obs("B4", name, "PASS", "in the dump (%s)" % ", ".join(sorted({r[0] for r in ix.by_name[name]})), t0=t, origin=org)
         else:
             obs("B4", name, "PASS", "defined in src/", t0=t, origin=org)

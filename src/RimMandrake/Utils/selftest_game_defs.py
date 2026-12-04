@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""selftest_game_defs.py - one def list after Cherry Picker: the accessor, the swept cut list, Cherry Picker on every
+list, and the lint. Each test has the name of a promise of design/specs/2026-12-03-one-def-list-after-cherry-picker/
+boundary.md. Offline: planted files in a temp folder, and the committed index and SHIP list where a promise names them.
+
+    python3 src/RimMandrake/Utils/selftest_game_defs.py        exit 0 all pass, 1 a failure
+"""
+import contextlib
+import gzip
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+sys.path.insert(0, HERE)
+import cherrypicker as CP  # noqa: E402
+import game_defs as G  # noqa: E402
+
+BAD, N = [], [0]
+
+
+def check(ok, name):
+    N[0] += 1
+    if not ok:
+        BAD.append(name)
+    print("%s  %s" % ("ok   " if ok else "FAIL ", name))
+
+
+def write(path, text, gz=False):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with (gzip.open(path, "wt", encoding="utf-8") if gz else open(path, "w", encoding="utf-8")) as f:
+        f.write(text)
+    return path
+
+
+def ship(keys):
+    return ('<?xml version="1.0" encoding="utf-8"?>\n<SettingsBlock>\n\t<ModSettings Class="CherryPicker.ModSettings_CherryPicker">'
+            "\n\t\t<keys>\n%s\t\t</keys>\n\t</ModSettings>\n</SettingsBlock>\n" % "".join("\t\t\t<li>%s</li>\n" % k for k in keys))
+
+
+def modsconfig(ids):
+    return "<ModsConfigData><activeMods>%s</activeMods></ModsConfigData>" % "".join("<li>%s</li>" % i for i in ids)
+
+
+def planted(rows, cuts, full, seen=None, ours=None):
+    """-> a GameDefs over planted files: rows [(type, name, pid, sources)], cut keys, the full list, the mods the index saw,
+    and our source {relpath: xml}."""
+    d = tempfile.mkdtemp(prefix="game_defs_")
+    seen = full if seen is None else seen
+    write(os.path.join(d, "idx.tsv.gz"), "# full_list: %s\n" % ",".join(sorted(seen)) +
+          "".join("%s\t%s\t%s\t%s\n" % r for r in rows), gz=True)
+    write(os.path.join(d, "SHIP.xml"), ship(cuts))
+    write(os.path.join(d, "full.xml"), modsconfig(full))
+    for rel, txt in (ours or {}).items():
+        write(os.path.join(d, "src", rel), txt)
+    os.makedirs(os.path.join(d, "src"), exist_ok=True)
+    return G.GameDefs(index=os.path.join(d, "idx.tsv.gz"), cuts=CP.Cuts(cuts, os.path.join(d, "SHIP.xml"), "planted"),
+                      full_list=os.path.join(d, "full.xml"), src=os.path.join(d, "src"))
+
+
+ROWS = [("ThingDef", "Hat", "core", "FCX"), ("ResearchProjectDef", "Hat", "core", "FX"), ("ThingDef", "Dino", "gone.mod", "F"),
+        ("ThingDef", "Corpse_Hat", "", "C"), ("AbilityDef", "OldGen", "", "F")]
+
+
+# ------------------------------------------------------------------ the accessor
+def t_a_cut_def_is_not_in_the_game():
+    a = G.in_game("ThingDef", "Apparel_GasMask")
+    check(a.verdict == "CUT" and not a.yes, "a-cut-def-is-not-in-the-game (real: %s)" % (a,))
+    check(planted(ROWS, ["ThingDef/Hat"], ["core"]).ask("ThingDef", "Hat").verdict == "CUT", "...and planted")
+
+
+def t_a_kept_def_is_in_the_game():
+    a = G.in_game("ThingDef", "Apparel_VacsuitHelmet")
+    check(a.verdict == "IN_GAME" and a.yes, "a-kept-def-is-in-the-game (real: %s)" % (a,))
+    g = planted(ROWS, [], ["core"])
+    check(g.ask("ThingDef", "Hat").yes and g.ask("ThingDef", "Corpse_Hat").yes, "...and planted, a C#-made def of the full load too")
+
+
+def t_the_answer_is_typed():
+    r, t = G.in_game("ResearchProjectDef", "Harp"), G.in_game("ThingDef", "Harp")
+    check(r.verdict == "CUT" and t.verdict == "IN_GAME", "the-answer-is-typed (real Harp: %s | %s)" % (r.verdict, t.verdict))
+    g = planted(ROWS, ["ResearchProjectDef/Hat"], ["core"])
+    check(g.ask("ResearchProjectDef", "Hat").verdict == "CUT" and g.ask("ThingDef", "Hat").yes, "...and planted")
+    check(g.ask("HediffDef", "Hat").verdict == "ABSENT" and "exists as" in g.ask("HediffDef", "Hat").why,
+          "...a type that does not define the name reads ABSENT and names the types that do")
+
+
+def t_a_def_of_a_retired_mod_is_not_in_the_game():
+    g = planted(ROWS, [], ["core"])
+    a = g.ask("ThingDef", "Dino")
+    check(a.verdict == "RETIRED" and "gone.mod" in a.why, "a-def-of-a-retired-mod-is-not-in-the-game (%s)" % (a,))
+    check(g.ask("AbilityDef", "OldGen").verdict == "RETIRED", "...and a C#-made def of the frozen load only")
+
+
+def t_a_def_that_no_mod_defines_is_absent():
+    a = planted(ROWS, [], ["core"]).ask("ThingDef", "Nothing_Here")
+    check(a.verdict == "ABSENT" and not a.yes, "a-def-that-no-mod-defines-is-absent (%s)" % (a,))
+
+
+def t_a_def_of_our_source_is_in_the_game():
+    g = planted(ROWS, [], ["core"], ours={"RimMandrake/Ours/About/About.xml": "<ModMetaData><packageId>mandrake.rm.ours"
+                                          "</packageId></ModMetaData>",
+                                          "RimMandrake/Ours/Defs/x.xml": "<Defs><ThingDef><defName>RM_New</defName>"
+                                          "</ThingDef></Defs>"})
+    a = g.ask("ThingDef", "RM_New")
+    check(a.verdict == "IN_GAME" and "Ours" in a.why, "a-def-of-our-source-is-in-the-game (%s)" % (a,))
+
+
+def t_an_unreadable_index_is_unmeasured():
+    g = planted(ROWS, [], ["core"])
+    g.index_path = os.path.join(tempfile.mkdtemp(), "missing.tsv.gz")
+    a = g.ask("ThingDef", "Hat")
+    check(a.verdict == "UNMEASURED" and "could not be read" in a.why, "an-unreadable-index-is-unmeasured (%s)" % (a,))
+    g2 = G.GameDefs(index=g.index_path)
+    g2._cuts_err = "planted: the SHIP list could not be read"
+    g2._cuts = None
+    check(g2.ask("ThingDef", "Hat").verdict == "UNMEASURED", "...and an unreadable cut list")
+
+
+def t_a_mod_the_index_has_not_seen_makes_absence_unmeasured():
+    g = planted(ROWS, [], ["core", "new.mod"], seen=["core"])
+    a = g.ask("ThingDef", "Nothing_Here")
+    check(a.verdict == "UNMEASURED" and "new.mod" in a.why, "a-mod-the-index-has-not-seen-makes-absence-unmeasured (%s)" % (a,))
+    check(g.ask("ThingDef", "Hat").yes, "...and a def that it holds is still answered")
+
+
+# ------------------------------------------------------------------ the sweep
+def t_the_census_reads_zero_orphans():
+    c = G.GameDefs().census()
+    check(not c["orphans"] and not c["unmeasured"], "the-census-reads-zero-orphans (MEASURED %d keys, %d orphans, %d unmeasured)"
+          % (c["keys"], len(c["orphans"]), len(c["unmeasured"])))
+
+
+def t_the_census_counts_a_planted_orphan():
+    c = planted(ROWS, ["ThingDef/Hat", "ThingDef/Dino", "ThingDef/Never"], ["core"]).census()
+    check(sorted(c["orphans"]) == ["ThingDef/Dino", "ThingDef/Never"], "the-census-counts-a-planted-orphan (%s)" % c["orphans"])
+
+
+def t_the_three_sources_agree():
+    import cherrypick_build as CB
+    shipped = CP.load("ship")
+    check(os.path.samefile(CB.RATIFIED, CP.SHIP), "the-three-sources-agree: cherrypick_build anchors on the SHIP list")
+    frozen = set(CP._parse_settings(CP.RATIFIED))
+    check(frozen == set(shipped.keys), "...the v1_freeze copy holds the SHIP keys (%d extra, %d short)"
+          % (len(frozen - shipped.keys), len(shipped.keys - frozen)))
+    stray = [k for k in CB.KEYS if k not in shipped.keys and k.split("/", 1)[1] not in CB.OWNER_EXCLUDE]
+    check(not stray, "...KEYS names no key outside the SHIP list (%s)" % stray[:4])
+    g = G.GameDefs()
+    dec = CB.load_decisions()
+    gone = sorted(n for n in dec if not any(g.defined(t, n)[0] == "IN_GAME" for t in
+                                             {CB.CATEGORY_TYPE.get(dec[n]["category"], "ThingDef"), "ThingDef", "PawnKindDef"}))
+    check(not gone, "...the decisions files name no def that no full-list mod defines (%d: %s)" % (len(gone), gone[:4]))
+    names = {k.split("/", 1)[1] for k in shipped.keys}
+    off = sorted(n for n in dec if n not in names and n not in CB.OWNER_EXCLUDE and n not in CB.SHIP_KEEPS)
+    check(not off, "...each cut of the decisions files is on the SHIP list, held back, or named kept (%d: %s)" % (len(off), off[:4]))
+
+
+# ------------------------------------------------------------------ every list
+def t_every_tier_loads_cherry_picker():
+    import modset_builder as MB
+    inst = {p: {"packageId": p, "name": p, "deps": [], "after": [], "before": [], "dir": "/x/" + p}
+            for p in [MB.CORE, MB.HARMONY, MB.BRIDGE, MB.ZOOM, MB.CHARACTER_EDITOR, MB.CHERRY, "mandrake.rm.gimmesomeslack"]
+            + list(MB.DLC_IDS)}
+    flagged = sorted(n for n, t in MB.TIERS.items() if any(k.startswith("no_cherry") for k in t))
+    check(not flagged, "every-tier-loads-cherry-picker: no tier carries no_cherry (%s)" % flagged)
+    pids = MB.resolve_tier("gimmesomeslack_walk", inst)[0]
+    check(MB.CHERRY in pids, "...the walk tier of Gimme Some Slack resolves with Cherry Picker")
+    MB.TIERS["_selftest_nc"] = {"why": "selftest", "want": [MB.BRIDGE], "dlc": True, "no_cherry": True}
+    try:
+        check(MB.CHERRY in MB.resolve_tier("_selftest_nc", inst)[0], "...a tier that still says no_cherry gets it anyway")
+    finally:
+        MB.TIERS.pop("_selftest_nc", None)
+
+
+def t_a_small_list_without_cherry_picker_fails():
+    import small_list as SL
+    base = ["ludeon.rimworld", *SL.DLC, "ray1203.simplecamerasetting", SL.CHARACTER_EDITOR, "our.mod"]
+    f, _o = SL.judge({}, None, base, {}, set(), frozenset())
+    check(len(f) == 1 and "owlchemist.cherrypicker" in f[0] and "want" in f[0],
+          "a-small-list-without-cherry-picker-fails, with the repair (%s)" % f)
+    check(not SL.judge({}, None, base + ["owlchemist.cherrypicker"], {}, set(), frozenset())[0], "...and with it, passes")
+
+
+# ------------------------------------------------------------------ the callers
+def t_the_scene_library_asks_the_accessor():
+    import scene_names as SN
+    from scene_core import Refused
+    g = planted(ROWS, ["ThingDef/Hat"], ["core"])
+    old = G._DEFAULT[:]
+    G._DEFAULT[:] = [g]
+    try:
+        try:
+            SN._refuse_cut("ThingDef", "Hat", "place")
+            check(False, "the-scene-library-asks-the-accessor: a CUT def was staged")
+        except Refused as e:
+            check(e.name == "CUT_DEF" and "Hat" in str(e), "the-scene-library-asks-the-accessor: staging a CUT def is CUT_DEF")
+        SN._refuse_cut("ResearchProjectDef", "Hat", "place")
+        SN._refuse_cut("ThingDef", "Nothing_Here", "place")
+        check(True, "...a kept def, and a def it cannot place, are not refused at staging")
+        looked = []
+        for of, want in (("def:ThingDef/Hat", "CUT_DEF"), ("def:ThingDef/Dino", "UNKNOWN_DEF"), ("def:ThingDef/Nope", "UNKNOWN_DEF")):
+            try:
+                SN._check_def_target(of, looked)
+                check(False, "...a contract that reads %s is refused %s" % (of, want))
+            except Refused as e:
+                check(e.name == want, "...a contract that reads %s is refused %s (%s)" % (of, want, e.name))
+        SN._check_def_target("def:ResearchProjectDef/Hat", looked)
+        g.index_path = os.path.join(tempfile.mkdtemp(), "missing.gz")
+        g._index = g._index_err = None
+        SN._check_def_target("def:ThingDef/Other", looked)
+        check(any("UNMEASURED" in x or "could not" in x for x in looked), "...an UNMEASURED answer is written in looked (%s)" % looked)
+    finally:
+        G._DEFAULT[:] = old
+
+
+def t_validate_patch_names_a_cut_target():
+    d = tempfile.mkdtemp(prefix="vp_cut_")
+    p = write(os.path.join(d, "Patches", "p.xml"), '<?xml version="1.0" encoding="utf-8"?>\n<Patch>\n'
+              '  <Operation Class="PatchOperationReplace">\n    <xpath>/Defs/ThingDef[defName="Apparel_GasMask"]/label</xpath>\n'
+              '    <value><label>mask</label></value>\n  </Operation>\n'
+              '  <Operation Class="PatchOperationReplace">\n    <xpath>/Defs/ThingDef[defName="Apparel_VacsuitHelmet"]/label</xpath>\n'
+              '    <value><label>helmet</label></value>\n  </Operation>\n</Patch>\n')
+    vp = os.path.join(REPO, "skills", "rimworld-modding", "scripts", "validate_patch.py")
+    r = subprocess.run([sys.executable, vp, p], capture_output=True, text=True, timeout=600)
+    out = r.stdout + r.stderr
+    hit = [ln for ln in out.splitlines() if "WARN" in ln and "Apparel_GasMask" in ln and "Cherry Picker" in ln]
+    check(len(hit) == 1, "validate-patch-names-a-cut-target (%s)" % (hit or out[-400:]))
+    check("Apparel_VacsuitHelmet" not in " ".join(ln for ln in out.splitlines() if "Cherry Picker" in ln),
+          "...and names no kept def")
+
+
+def t_the_lint_refuses_a_new_direct_lookup():
+    import lint_def_existence as L
+    d = tempfile.mkdtemp(prefix="lint_de_")
+    write(os.path.join(d, "src", "RimMandrake", "Utils", "new_lookup.py"),
+          "from game_paths import DEF_DUMP\nimport os\nprint('Hat' in os.listdir(DEF_DUMP))\n")
+    write(os.path.join(d, "src", "RimMandrake", "Utils", "asks.py"), "import game_defs\nfrom game_paths import DEF_DUMP\n")
+    write(os.path.join(d, "src", "RimMandrake", "Utils", "old.py"), "x = 'defs.sqlite'\n")
+    write(os.path.join(d, "src", "RimMandrake", "Utils", "plain.py"), "print('no dump here')\n")
+    bl = write(os.path.join(d, "baseline.json"), json.dumps({"files": {"src/RimMandrake/Utils/old.py": "reads fields"}}))
+    bad = L.lint(d, baseline=bl)
+    check([b[0] for b in bad] == ["src/RimMandrake/Utils/new_lookup.py"] and "game_defs" in bad[0][1],
+          "the-lint-refuses-a-new-direct-lookup, with the repair (%s)" % bad)
+
+
+def t_the_lint_passes_the_tree():
+    import lint_def_existence as L
+    bad = L.lint(REPO)
+    check(not bad, "the-lint-passes-the-tree (%d: %s)" % (len(bad), [b[0] for b in bad][:4]))
+
+
+def main():
+    for t in [t_a_cut_def_is_not_in_the_game, t_a_kept_def_is_in_the_game, t_the_answer_is_typed,
+              t_a_def_of_a_retired_mod_is_not_in_the_game, t_a_def_that_no_mod_defines_is_absent, t_a_def_of_our_source_is_in_the_game,
+              t_an_unreadable_index_is_unmeasured, t_a_mod_the_index_has_not_seen_makes_absence_unmeasured,
+              t_the_census_reads_zero_orphans, t_the_census_counts_a_planted_orphan, t_the_three_sources_agree,
+              t_every_tier_loads_cherry_picker, t_a_small_list_without_cherry_picker_fails, t_the_scene_library_asks_the_accessor,
+              t_validate_patch_names_a_cut_target, t_the_lint_refuses_a_new_direct_lookup, t_the_lint_passes_the_tree]:
+        try:
+            t()
+        except Exception as e:                    # a test that raises is a failure with its cause, never a silent skip
+            check(False, "%s raised %s: %s" % (t.__name__, type(e).__name__, e))
+    print("\n%s: %d check(s), %d failure(s)" % ("FAIL" if BAD else "PASS", N[0], len(BAD)))
+    return 1 if BAD else 0
+
+
+if __name__ == "__main__":
+    with contextlib.suppress(BrokenPipeError):
+        sys.exit(main())

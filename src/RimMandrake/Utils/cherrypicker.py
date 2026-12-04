@@ -69,9 +69,12 @@ import game_paths as GP                       # noqa: E402
 
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 SETTINGS = os.path.join(GP.LOCALLOW, "Config", "Mod_3521312241_Mod_CherryPicker.xml")
-# The owner's RATIFIED list, tracked in git. `cherrypick_build.py` treats it as the
-# anchor it never drops a key from; here it is the fallback for a machine with no
-# LocalLow — a checkout on another disk still gets a real answer.
+# 🔑 THE ONE LIST (owner 2026-12-03: one def list, Cherry Picker on every mod list). The SHIP profile, tracked in
+# git, is what every game loads (cherrypicker_swap.py --ship --apply writes it into a game's Config); `cherrypick_build.py`
+# anchors on it and game_defs.py answers "is it in the game" from it. A machine's own settings file may lag it.
+SHIP = os.path.join(REPO, "infrastructure", "state", "cherrypicker", "CherryPicker.SHIP.xml")
+# The v1 freeze copy, kept equal to SHIP (selftest_game_defs.py t_the_three_sources_agree). Until 2026-12-03 it was the
+# fallback here and had drifted to 2,132 keys against SHIP's 1,744, so a machine with no LocalLow read another list.
 RATIFIED = os.path.join(REPO, "deployed", "config", "v1_freeze",
                         "Mod_3521312241_Mod_CherryPicker.xml")
 
@@ -164,15 +167,16 @@ def _parse_settings(path):
 
 
 def load(source="auto"):
-    """-> Cuts. `source` is "auto" | "live" | "ratified".
+    """-> Cuts. `source` is "auto" | "live" | "ship" | "ratified".
 
-    "auto" prefers the live settings file and falls back to the ratified repo
-    copy. ⚠️ It NEVER silently returns an empty set: a machine with neither file
+    "ship" is the one list (SHIP above): ask it for "is it cut in the game". "auto" prefers this machine's live settings
+    file (what its next load will do) and falls back to the SHIP list. ⚠️ It NEVER silently returns an empty set: a machine with neither file
     raises, because "nothing is cut" and "I could not look" must not read alike —
     that equivalence is exactly the bug this module exists to kill.
     """
-    tries = {"auto": ((SETTINGS, "live settings"), (RATIFIED, "ratified repo copy")),
+    tries = {"auto": ((SETTINGS, "live settings"), (SHIP, "SHIP list")),
              "live": ((SETTINGS, "live settings"),),
+             "ship": ((SHIP, "SHIP list"),),
              "ratified": ((RATIFIED, "ratified repo copy"),)}[source]
     problems = []
     for path, label in tries:
@@ -183,7 +187,7 @@ def load(source="auto"):
     raise IOError(
         "no Cherry Picker list readable, so nothing can be said about what the game "
         "actually has.\n  " + "\n  ".join(problems) +
-        "\n  Pass source='ratified' for the git copy, or run cherrypick_build.py.")
+        "\n  Pass source='ship' for the git copy, or run cherrypick_build.py.")
 
 
 def from_log(path=None):
@@ -217,7 +221,7 @@ def main(argv=None):
     # [1], not [2]: the docstring opens with a newline, so [0] is empty and the
     # title line is [1] — [2] printed the sentence's second half as the summary.
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
-    ap.add_argument("--source", choices=("auto", "live", "ratified", "log"),
+    ap.add_argument("--source", choices=("auto", "live", "ship", "ratified", "log"),
                     default="auto")
     ap.add_argument("--type", default="", help="list the cut names of one def type")
     ap.add_argument("--is-cut", default="", metavar="Type/Name")

@@ -1,0 +1,2 @@
+A def that C# makes at load (an Outland ascension GeneDef, a Make_X RecipeDef) carries its generator mod's packageId in the dump, even when the xenotype or thing it is made from left with a retired mod. So 'its packageId is on the full list' does not prove the def is in the game. game_defs.py counts a def with no XML source as made in C#, and decides it by its sibling def (GENERATED_SIBLINGS).
+item: RIMMANDRAKE_ENACT_CHERRY_PICKER_ON_EVERY_LIST_ONE_DEF_ACCESSOR_SWEEP_RETIRED

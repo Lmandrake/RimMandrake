@@ -142,8 +142,9 @@ mod does only through its own UI path (it goes through `s.raw`, and the run is E
   run counts (`t_a_run_after_a_changing_raw_call_does_not_count_for_a_bar`).
 - **a-trace-with-no-close-is-could-not-look.** (`t_a_trace_with_no_closing_record_is_could_not_look`)
 - **a-cut-def-is-refused-by-every-staging-verb.** `s.stage` (a thing, its stuff, a cast kind) and `s.act.place` (a thing,
-  its stuff) refuse `CUT_DEF`, before the game is called, a def that the SHIP Cherry Picker list cuts
-  (`infrastructure/state/cherrypicker/CherryPicker.SHIP.xml`). Every test tier loads that list, so the shipped game has no
+  its stuff) refuse `CUT_DEF`, before the game is called, a def that the accessor `game_defs.in_game` reads CUT, because
+  the SHIP Cherry Picker list (`infrastructure/state/cherrypicker/CherryPicker.SHIP.xml`) cuts it
+  (`design/specs/2026-12-03-one-def-list-after-cherry-picker/boundary.md`). Every mod list loads that list, so the game has no
   such thing, and Cherry Picker can drop its behaviour with no log line (it skips the Wear of a cut apparel). Kept defs go
   through, and a Wear of a kept apparel reaches the game (`t_every_staging_verb_refuses_a_cut_def`). Not survived: a thing
   made by `s.raw` or taken by `take=`, a terrain def, or a cut list that cannot be read here (then nothing is refused).

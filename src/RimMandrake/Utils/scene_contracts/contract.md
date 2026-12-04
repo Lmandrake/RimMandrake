@@ -44,7 +44,8 @@ None. The game is not touched. No file is written.
 | `NO_EXPOSURE` | a success with no exposure condition | add the condition that shows the opportunity happened |
 | `KIND_B_NO_BUDGET` | kind B with no budget | write the budget before the first run |
 | `KIND_A_ALLOWED_MISS` | kind A with an allowed miss or an X of Y | make it kind B, or remove the miss |
-| `UNKNOWN_DEF` | a `def:<Type>/<name>` target that is not in the frozen dump | read the name from the def; the message lists near names. Where the dump is not readable (a helper clone), the name is not checked and `could_not_look` says so |
+| `UNKNOWN_DEF` | a `def:<Type>/<name>` target that the accessor (`game_defs.in_game`) reads ABSENT or RETIRED: no mod of the full list, and no source of ours, defines it | read the name and the type from the def; `python3 src/RimMandrake/Utils/game_defs.py <Type>/<name>` says why. Where the accessor reads UNMEASURED, the name is not checked and `looked` says so |
+| `CUT_DEF` | a `def:<Type>/<name>` target that the accessor reads CUT: the SHIP Cherry Picker list cuts it, and every mod list loads that list | read a def the list keeps |
 | `UNRECORDED_VALUE` | a condition on a value that no track or tap can record | name a recordable path (`help cond`), or file a hands ticket |
 | `NO_END` | no end condition or no limit | add both |
 

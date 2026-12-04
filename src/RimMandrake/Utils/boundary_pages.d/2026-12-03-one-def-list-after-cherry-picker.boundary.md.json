@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-03-one-def-list-after-cherry-picker/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_game_defs.py"
+}

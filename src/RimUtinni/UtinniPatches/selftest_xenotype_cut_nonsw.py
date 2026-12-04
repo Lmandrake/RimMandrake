@@ -7,10 +7,10 @@ Reds if:
     op is not Conditional>Remove with matching xpaths;
   * the def dump holds a xenotypeSet reference to one of the 31 on a path the patch does not reach — and, when
     the dump is post-patch (PirateWaster no longer names DV_Buzzer), ANY remaining reference (a live leak);
-  * CherryPicker.SHIP.xml lacks a typed `XenotypeDef/<X>` key for one of the 26 cut defs, carries one for the
-    five assembly-bound defs that stay (VRE_Archon/Fungoid/Phytokin 3), carries a bare type-agnostic key
-    (a xenotype defName can also be a HediffDef), or lacks a companion key (Outland ascension/implanter,
-    meta/retromorphosis) or one of the three cut scenarios;
+  * after the SHIP Cherry Picker list, one of the cut defs, a companion (Outland ascension/implanter,
+    meta/retromorphosis) or the cut scenario is still in the game (game_defs.py: a def is out of the game when
+    the list cuts it or when no mod of the full list defines it any more); or the list carries a key for one of
+    the five assembly-bound defs, or a bare type-agnostic key (a xenotype defName can also be a HediffDef);
   * any src .xml/.cs names one of the 31 in a race/xenotype position outside the cut file.
 UNMEASURED (exit 2) without a readable dump. Sanity probes and mutants must go red.
 """
@@ -64,22 +64,25 @@ def patch_findings(xml_text):
     return probs + ["no Remove for %s" % x for x in ALL if x not in covered]
 
 
-# Donors retired from the list by the 2026-10-19/20 waves (karew.orcclan left in Wave 4, 4c96e58c5); the SHIP legitimately
-# drops their cut keys with them -- the xenotype and scenario no longer load, so there is nothing to cut.
-RETIRED_WITH_DONOR = {"BX_Beliar", "DV_Avaloi", "DV_Brawnum", "DV_Buzzer", "HBX_Highborn", "KAR_Orc", "XylTitan", "BX_BeliarStart"}
-
-
 def ship_findings(text):
+    """The game after Cherry Picker (game_defs.py, owner 2026-12-03: one def list): a def whose mod left the full list
+    is out of the game without a key; the sweep of 2026-12-03 dropped those keys."""
+    import cherrypicker as CP
+    import game_defs as G
     keys = set(re.findall(r"<li>([^<]+)</li>", text))
-    out = ["missing XenotypeDef/%s" % x for x in CUT_DEF if "XenotypeDef/%s" % x not in keys and x not in RETIRED_WITH_DONOR]
+    g = G.GameDefs(cuts=CP.Cuts({k for k in keys if "/" in k}, "SHIP text", "selftest"))
+
+    def live(t, n):
+        a = g.ask(t, n)
+        return ["in the game: %s/%s (%s)" % (t, n, a.why)] if a.verdict in ("IN_GAME", "UNMEASURED") else []
+    out = [f for x in CUT_DEF for f in live("XenotypeDef", x)]
     out += ["kept def cut: XenotypeDef/%s" % x for x in KEPT if "XenotypeDef/%s" % x in keys]
     out += ["bare key %s" % x for x in ALL if x in keys]
     for x in ALL:
         for k in ("GeneDef/Outland_XenotypeAscension_%s", "AbilityDef/Outland_XenotypeImplanter_%s",
                   "GeneDef/Outland_XenotypeImplanter_%s", "GeneDef/%s_Metamorphosis", "GeneDef/%s_Retromorphosis"):
-            if k % x not in keys:
-                out.append("missing companion " + k % x)
-    out += ["missing ScenarioDef/%s" % s for s in SCENARIOS if "ScenarioDef/%s" % s not in keys and s not in RETIRED_WITH_DONOR]
+            out += live(*(k % x).split("/"))
+    out += [f for s in SCENARIOS for f in live("ScenarioDef", s)]
     return out
 
 
@@ -124,7 +127,7 @@ def src_files():
 def main():
     ptext, ship = PATCH.read_text(), SHIP.read_text()
     files = list(src_files())
-    check("sanity: SHIP parses to >1000 keys", len(re.findall(r"<li>", ship)) > 1000)
+    check("sanity: SHIP parses, and cuts XenotypeDef/DV_Keshig", "<li>XenotypeDef/DV_Keshig</li>" in ship)
     check("sanity: >1000 src files scanned", len(files) > 1000, len(files))
     check("sanity: the reference scan sees the cut file's own refs",
           len(ref_findings([("x.xml", ptext)])) >= len(ALL))
@@ -159,7 +162,7 @@ def main():
                                                                  ptext)) != [])
     check("mutant: Remove swapped for Add reds", patch_findings(
         ptext.replace('<match Class="PatchOperationRemove">', '<match Class="PatchOperationAdd">', 1)) != [])
-    check("mutant: a dropped typed key reds", ship_findings(ship.replace("<li>XenotypeDef/DV_Bogleg</li>", "")) != [])
+    check("mutant: a dropped typed key reds", ship_findings(ship.replace("<li>XenotypeDef/DV_Keshig</li>", "")) != [])
     check("mutant: cutting a kept def reds", ship_findings(ship + "<li>XenotypeDef/VRE_Fungoid</li>") != [])
     check("mutant: a bare DV_Buzzer key reds", ship_findings(ship + "<li>DV_Buzzer</li>") != [])
     check("mutant: a CharacterDef race of KAR_Orc reds", ref_findings([("a.xml", "<race>KAR_Orc</race>")]) != [])
