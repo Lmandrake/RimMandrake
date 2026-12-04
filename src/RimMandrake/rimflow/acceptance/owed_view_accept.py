@@ -49,7 +49,10 @@ def main():
     tmp = tempfile.mkdtemp(prefix="owed_view_")
     items = os.path.join(tmp, "items")
     os.makedirs(items)
-    base = {k: v for k, v in os.environ.items() if not k.startswith("RIMFLOW_")}
+    # RM_ROLE_UNIT dropped: inside a helper run the filing gate refused the sandbox's task filing under the helper's unit,
+    # wrote the refusal into the live dispatcher state (it held the helper's stop) and left the sandbox without its task
+    # (filing_gate.filing_unit knows selftest*.py as a test, not acceptance/*_accept.py)
+    base = {k: v for k, v in os.environ.items() if not k.startswith("RIMFLOW_") and k != "RM_ROLE_UNIT"}
     base.update(RIMFLOW_LEDGER=os.path.join(tmp, "events.jsonl"), RIMFLOW_ITEMS=items, RIMFLOW_SEAT="BENCH",
                 RIMFLOW_PROBE="no-reading", PYTHONDONTWRITEBYTECODE="1")
 
@@ -98,10 +101,16 @@ def main():
     lines = out.strip().splitlines()
     check(len(lines) <= 40 and re.search(r"more: rimflow queue CONDUCTOR --owed --all", lines[-1] if lines else ""),
           "past 40 lines the view ends with the --all line")
-    # discharge needs evidence
-    r = cli("close", c, "--no-code", "done")
+    # discharge needs evidence: from a launched run (a unit of its own, a state folder of its own). The Conductor window
+    # (no unit) closes free text with a form NOTE instead: a fault of form never refuses the Conductor's act.
+    helper = dict(base, RM_ROLE_UNIT="owed-view-accept-sandbox", RM_DISPATCHER_STATE=os.path.join(tmp, "state"))
+
+    def hcli(*a):
+        return subprocess.run([sys.executable, CLI] + list(a) + ["--why", "acceptance sandbox"], cwd=REPO, env=helper,
+                              capture_output=True, text=True, timeout=120)
+    r = hcli("close", c, "--no-code", "done")
     check(r.returncode != 0, "close of an owed item with --no-code \"done\" is refused")
-    r = cli("close", c, "--no-code", "told him at 4:56 PM PST: the summary is at D:\\ClaudeWork\\x.md")
+    r = hcli("close", c, "--no-code", "told him at 4:56 PM PST: the summary is at D:\\ClaudeWork\\x.md")
     check(r.returncode == 0, "close with evidence (told him at …, a path) succeeds")
     rc, out = view("--all")
     check(c not in out, "a closed owed item is no longer listed")
