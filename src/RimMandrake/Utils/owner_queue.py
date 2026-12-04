@@ -423,18 +423,18 @@ def needs_you(items, rel, questions=None, evs=None, turns=None, passes=None, cer
     item's own question, and a turn whose item the ledger does not hold is its own line."""
     questions = load_questions() if questions is None else questions
     turns = turns or {}
-    def line(iid, it):      # his own plain line, else the owner block's reason (the act it waits for), else the title
+    def line(iid, it, active=False):
         why = str(getattr(it, "blocked_reason", None) or "") if getattr(it, "blocked_kind", None) == "owner" else ""
         ask = str((lane_route(it) or {}).get("ask") or "")      # the lane's own question to him
-        return {"item": iid, "q": (turns.get(iid) or questions.get(iid) or why or ask or it.title or iid).strip()}
+        return {"item": iid, "q": (turns.get(iid) or (ask if active else "") or questions.get(iid) or why or ask or it.title or iid).strip()}
     t_now = time.time() if now is None else now
 
-    def aged(iid, it):      # oldest ask first, with the age of the ask (part 1 of the stuck-items repairs)
-        x = line(iid, it)
+    def aged(iid, it, active=False):      # oldest ask first, with the age of the ask (part 1 of the stuck-items repairs)
+        x = line(iid, it, active=active)
         t = ask_since(it, evs)
         x["since"], x["age"] = t, _days(t, t_now)
         return x
-    lines = [aged(iid, it) for iid, it in sorted(items.items()) if is_his(it, rel.get(iid), evs, passes=passes,
+    lines = [aged(iid, it, active=True) for iid, it in sorted(items.items()) if is_his(it, rel.get(iid), evs, passes=passes,
              certs=certs, items=items, now=now, questions=questions) or iid in turns]
     lines += [{"item": iid, "q": q, "since": None, "age": UNM} for iid, q in sorted(turns.items()) if iid not in items]
     lines.sort(key=lambda x: (x["since"] if isinstance(x.get("since"), (int, float)) else 9e18, x["item"]))

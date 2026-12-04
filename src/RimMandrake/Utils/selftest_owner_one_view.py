@@ -303,6 +303,26 @@ def t_asks_oldest_first_with_age():
     assert "asked 16d ago" in OQ.one_view(n["lines"], [], None, fmt="html")
 
 
+
+def t_active_lane_ask_takes_precedence():
+    import model as D
+
+    iid = "LANE_FLIGHT"
+    ask = "Sit for a live flight test, 20 min"
+    evs = _shaped(iid, ask=ask)
+    evs.append(_ev("block", ts="2026-11-21T12:00:00Z", id=iid, kind="owner", reason="Paused until he says so"))
+    w = D.replay(evs, strict=True)
+    item = w.items[iid]
+    assert item.blocked_kind == "owner" and item.blocked_reason == "Paused until he says so", item
+
+    for questions in ({}, {iid: "Old question"}):
+        n = OQ.needs_you(w.items, {}, questions, evs, now=NOW)
+        assert [x["q"] for x in n["lines"]] == [ask], n["lines"]
+        assert "minutes: not stated" not in OQ.one_view(n["lines"], [], None)
+    n = OQ.needs_you(w.items, {}, {}, evs, turns={iid: "Read the Designer turn"}, now=NOW)
+    assert [x["q"] for x in n["lines"]] == ["Read the Designer turn"], n["lines"]
+
+
 def t_lane_ask_filter():
     evs = _lane_evs()
     n = _lane_needs(evs)
@@ -356,7 +376,7 @@ def main():
              t_a_test_never_writes_the_shared_files,
              t_one_view_shows_his_ours_and_the_count, t_not_his_before_its_turn, t_the_page_builds_from_one_view,
              t_the_live_promise_follows_the_shared_view_file, t_each_limit_names_its_danger,
-             t_lane_route_is_his, t_asks_oldest_first_with_age, t_lane_ask_filter,
+             t_lane_route_is_his, t_asks_oldest_first_with_age, t_active_lane_ask_takes_precedence, t_lane_ask_filter,
              t_a_wait_on_a_mod_hold_is_not_his, t_the_flight_tag_is_for_a_flight_test]
     failed = 0
     os.makedirs(TMP, exist_ok=True)
