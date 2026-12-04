@@ -46,6 +46,11 @@ def t_no_danger_is_refused():
           "no-danger-is-refused: a unit")
     check(len(L.judge(L.budgets_in_unit("a.service", "ExecStart=x --max-seconds 1800\n"), {})) == 1,
           "no-danger-is-refused: --max-seconds in a unit")
+    for directive in ("WatchdogSec", "RuntimeMaxSec"):
+        text = "[Service]\n%s=30\n" % directive
+        reds = L.judge(L.budgets_in_unit("a.service", text), {})
+        check(len(reds) == 1 and "a.service:2" in reds[0] and "names no danger" in reds[0],
+              "no-danger-is-refused: %s (%s)" % (directive, reds))
     check(len(L.judge(L.budgets_in_json("a.json", '{"p": {"run_max_s": 60}}'), {})) == 1, "no-danger-is-refused: a json key")
     check(len(L.judge(L.budgets_in_sh("a.sh", "timeout 70 x.exe\n"), {})) == 1, "no-danger-is-refused: a shell timeout")
     check(len(py(CALL % ("30", "  # budget: danger=none; longest=1s"))) == 1, "no-danger-is-refused: `danger=none` is no danger")

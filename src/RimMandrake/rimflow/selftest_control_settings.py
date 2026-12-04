@@ -3,7 +3,6 @@
 import ast
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, redirect_stderr, redirect_stdout
-import fnmatch
 import io
 import json
 import os
@@ -774,11 +773,13 @@ def t_each_starter_of_work_reads_what_binds_it(tmp):
     test = "src/RimMandrake/rimflow/selftest_work_starters_census.py"
     rows = [c for c in shared_lists.need_pipeline_tests(ROOT)["tests"] if c["test"] == test]
     assert (ROOT / test).is_file() and len(rows) == 1, rows
-    inputs = rows[0].get("inputs") or ()
-    assert not rows[0].get("background"), rows[0]
-    for probe in ("src/RimMandrake/rimflow/work_starters.py", "src/RimMandrake/Utils/a/new_starter.py",
-                  "src/RimMandrake/rimflow/new_starter.py"):
-        assert any(fnmatch.fnmatch(probe, g) for g in inputs), (probe, inputs)
+    from publish import pipeline_delta
+    for probe, added in (("src/RimMandrake/rimflow/work_starters.py", False),
+                         ("src/RimMandrake/Utils/a/new_starter.py", True),
+                         ("src/RimMandrake/rimflow/new_starter.py", True),
+                         ("src/RimMandrake/rimflow/sub/new_starter.py", True)):
+        selected = list(pipeline_delta(str(tmp), rows, [probe], {probe} if added else set(), {}, str(ROOT)))
+        assert [c["test"] for c, _ in selected] == [test], (probe, rows[0])
 
 
 def t_each_migration_step_keeps_every_launch_decision(tmp):

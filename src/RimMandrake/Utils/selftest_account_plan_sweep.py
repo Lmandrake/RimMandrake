@@ -68,7 +68,7 @@ def quick_in_copy(plants, only=None):
                            + (["--only", only] if only else []),
                            capture_output=True, text=True, timeout=900,   # budget: class=call (a hang guard)
                            env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=""))
-        if not out.exists():
+        if (not plants and r.returncode != 0) or not out.exists():
             return None, r.stdout[-1500:] + r.stderr[-1500:]
         res = json.loads(out.read_text())
         return {x["name"]: {c: (v["count"], v["detail"]) for c, v in x["violations"].items()} for x in res}, r.stdout
@@ -132,8 +132,9 @@ def _refuses_live():
 def t_the_quick_part_is_green_on_this_code():
     n = "the_quick_part_is_green_on_this_code"
     got, out = quick_in_copy([])
-    check(n + ": the quick part reads no VIOLATES on the published code", got is not None and not any(got.values()),
-          got if got is not None else out)
+    expected = {name for name, _ in S.QUICK}
+    check(n + ": every quick region reports and none violates", got is not None and set(got) == expected
+          and not any(got.values()), got if got is not None else out)
 
 
 def t_the_sweep_finds_the_fault_of_391283b692():

@@ -341,6 +341,12 @@ def t_a_background_row_leaves_the_door():
         with patch.object(P, "refresh_reds", return_value={"bg.py": "FAIL data/X.txt"}):
             picked = {c["test"] for c in P.selected_pipeline(tree, ["data/X.txt"], cfg, (base, None))}
         assert picked == {"fg.py", "bg.py"}, picked
+        import shared_lists
+        shared_lists.write_pipeline_tests(tree, cfg)
+        row = f"{P.PIPELINE_TESTS}/tests/{shared_lists.row_name('bg.py')}"
+        assert Path(tree, row).is_file()
+        selected = P.pipeline_delta(store, P.pipeline_selection(tree, None, P.pipeline_cfg(tree)), [row], set(), {}, tree)
+        assert [c["test"] for c, _ in selected] == ["bg.py"]
         assert [c["test"] for c in RR.tests_of(cfg)] == ["bg.py", "fg.py"]
 
 

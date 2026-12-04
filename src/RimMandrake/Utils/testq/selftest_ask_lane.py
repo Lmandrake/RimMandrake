@@ -135,6 +135,10 @@ def t_a_held_companion_is_queued_not_dropped():
             rc = T.main(["ask", "RIMMANDRAKE_FIX_BRIDGE_STEPPED_PAWNS_DRAWN_ON_OLD_SQUARE", "--purpose", "fix", "--sha", "HEAD"])
         dry = T.main(["ask", "RIMMANDRAKE_FIX_BRIDGE_STEPPED_PAWNS_DRAWN_ON_OLD_SQUARE", "--purpose", "fix", "--sha", "HEAD", "--dry"])
         no = T.main(["ask", "NO_SUCH_ITEM_HAS_A_PROOF", "--purpose", "fix", "--sha", "HEAD"])
+        T.cmd_submit = lambda a: refused.append(a) or 2
+        refused = []
+        refused_rc = T.main(["ask", "RIMMANDRAKE_FIX_BRIDGE_STEPPED_PAWNS_DRAWN_ON_OLD_SQUARE",
+                             "--purpose", "fix", "--sha", "HEAD"])
         os.remove(os.path.join(home, "host_facts.json"))
         blind = T.main(["ask", "RIMMANDRAKE_FIX_BRIDGE_STEPPED_PAWNS_DRAWN_ON_OLD_SQUARE", "--purpose", "fix", "--sha", "HEAD"])
     finally:
@@ -142,6 +146,8 @@ def t_a_held_companion_is_queued_not_dropped():
         MB.scan = real_scan
     check((rc, dry, no, blind) == (0, 0, 3, 4) and len(sent) == 1 and sent[0].profile == "tier:flowworks" and "FlowWorks" in sent[0].deploy,
           "a held companion is queued, not dropped; exits %s, sent %d" % ((rc, dry, no, blind), len(sent)))
+    check(refused_rc == 2 and len(refused) == 1,
+          "a refused submit returns exit 2 (read %s, submits %s)" % (refused_rc, len(refused)))
     check(said.getvalue().startswith("HOLD ") and "is not staged yet" in said.getvalue(),
           "a held companion is queued, not dropped: cmd_ask asked for the companion (%s)" % said.getvalue()[:90].strip())
 

@@ -481,6 +481,14 @@ def t_the_control_read_refuses_game_work_of_a_waiting_mod():
                 "mod": "LeaningScrub", "stage": "offline_build"}
         adm = C.admit(spec, p=db)
         ok(not adm["ok"] and "LeaningScrub" in str(adm["why"]), "admit refuses it (read %r)" % (adm.get("why"),))
+        S.set_values({"mod_pipeline.advancing": ["Ignition", "LeaningScrub"]}, "fixture: allow admission", p=db)
+        pending = C.admit(dict(spec, unit="rm-detached-bench-start-check-1"), p=db)
+        ok(pending["ok"], "admit LeaningScrub while it advances (read %r)" % pending)
+        if pending["ok"]:
+            S.set_values({"mod_pipeline.advancing": ["Ignition"]}, "fixture: remove before start", p=db)
+            rc, why = C.condition(pending["run"], p=db)
+            ok(rc == 1 and "LeaningScrub" in why and "pipe set mod_pipeline.advancing" in why,
+               "the start check refuses LeaningScrub after removal (read %s: %s)" % (rc, why))
         fake = _FakeRun()
         r = C.launch_unit(["--user", "--", "true"], dict(spec, unit="rm-detached-bench-waiting-2"), runner=fake, p=db)
         ok(getattr(r, "refused", False) and not fake.calls,

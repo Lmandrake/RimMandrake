@@ -273,7 +273,8 @@ def t_the_one_launcher_adds_a_forgotten_effort():
                                timeout=time_budget.CALL_S, stdin=subprocess.DEVNULL,
                                env=dict(os.environ, PATH=d + ":" + os.environ["PATH"], HOME=d, SEAT_TMP_ROOT=d + "/t",
                                         XDG_CONFIG_HOME=d + "/c"))
-            return r.stdout.split("\n")[:-1]
+            check("claude_bounded forwards %r successfully" % (a,), r.returncode == 0, (r.returncode, r.stderr))
+            return r.stdout.splitlines()
         a = bounded("-p", "go now")
         check("claude_bounded adds the table's effort when the caller gave none", a[-4:] == ["--effort", "high", "-p", "go now"]
               or ("--effort" in a and a[a.index("--effort") + 1] == "high"), a)
@@ -283,7 +284,12 @@ def t_the_one_launcher_adds_a_forgotten_effort():
         check("the --effort=L form counts as given", "--effort" not in c and "--effort=xhigh" in c, c)
         for args in (("auth", "status"), ("remote-control", "--name", "S"), ("-p", "/usage"), ("update",)):
             got = bounded(*args)
-            check("claude_bounded adds no effort to %s" % " ".join(args), "--effort" not in got, got)
+            expected = list(args)
+            if args[0] == "remote-control":
+                expected[1:1] = ["--permission-mode", "bypassPermissions"]
+            elif args[0] == "-p":
+                expected.insert(0, "--dangerously-skip-permissions")
+            check("claude_bounded forwards %s without effort" % " ".join(args), got == expected, got)
 
 
 # ---------------------------------------------------------------- Part 2: the ladder

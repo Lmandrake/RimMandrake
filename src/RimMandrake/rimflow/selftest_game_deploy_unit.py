@@ -8,6 +8,7 @@ Fixtures only: a fake deploy plan, a fake detached_helper, stand-in units; no re
     python3 src/RimMandrake/rimflow/selftest_game_deploy_unit.py      exit 0: every check passes
 """
 import json
+from functools import partial
 import os
 import re
 import shutil
@@ -366,21 +367,35 @@ def t_the_lock_covers_the_plan_too(w):
     reads = [{"state": "drift", "why": "w", "args": [], "fix": "x"}]
     g.log = log
 
+    def apply(argv, **kw):
+        log.append("apply")
+        reads[0] = {"state": "current", "why": "matches"}
+        return subprocess.CompletedProcess(argv, 0, "", "")
+
     class Lock(LW.Lock):
-        pass
+        def __call__(self, game, purpose, seat):
+            state, why, release = super().__call__(game, purpose, seat)
+
+            def observe_release():
+                log.append(("up at release", g.running(game)))
+                release()
+
+            return state, why, observe_release
+
     try:
         M.deploy_state = lambda root, mod, game="a", **k: (log.append("plan") or reads[0])
-        M._deploy_repair_held = lambda *a, **k: (log.append("repair") or ("ok", "done"))
+        M._deploy_repair_held = partial(real[1], runner=apply)
         comp = lambda game="a": (True, "fresh")     # noqa: E731
         r = M.game_repair(w.root, P, "a", "visit", "p", game_ops=g, companion=comp, lock=Lock(g))
         order = [x[0] if isinstance(x, tuple) else x for x in log]
-        check(r["state"] == "ok" and order == ["claim", "plan", "repair", "release"] and r["generation"] == 7 and r["sha"]
+        check(r["state"] == "ok" and order == ["claim", "plan", "stop", "apply", "launch", "plan", "up at release", "release"]
+              and ("up at release", True) in log and r["generation"] == 7 and r["sha"]
               and any("Pyrelands" in x or "Biomes" in x for x in r["paths"]),
-              "the-lock-covers-the-plan-too: claim, plan, repair, release (%s, generation %s)" % (order, r["generation"]))
+              "the-lock-covers-the-plan-too: claim, plan, apply, restart and release (%s, generation %s)" % (order, r["generation"]))
         del log[:]
         reads[0] = {"state": "current", "why": "matches"}
         r = M.game_repair(w.root, P, "a", "visit", "p", game_ops=g, companion=comp, lock=Lock(g))
-        check(r["state"] == "ok" and "repair" not in log, "...a copy already current needs no repair (%s)" % r["state"])
+        check(r["state"] == "ok" and "apply" not in log, "...a copy already current needs no repair (%s)" % r["state"])
         reads[0] = {"state": "stuck", "why": "game-only def X"}
         r = M.game_repair(w.root, P, "a", "visit", "p", game_ops=g, companion=comp, lock=Lock(g))
         check(r["state"] == "fail" and "game-only def X" in r["text"], "...a stuck copy is a fault named (%s)" % r["text"])

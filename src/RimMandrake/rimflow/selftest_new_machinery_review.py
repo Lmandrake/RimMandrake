@@ -188,6 +188,29 @@ def t_the_ticket_check_holds_on_a_review_record():
         _, it = ticket([first, second], root)
     words = shlex.split(it["effect"].removeprefix("cmd:"))
     assert words == ["python3", FLOW + "new_machinery_review.py", "holds", OTHER, SCRIPT], words
+
+    with history() as (root, first, _, _, _):
+        root = Path(root)
+        git = lambda *args: FR.beside.git(root, *args)
+        store = root / "read-records"
+        git("checkout", "--detach", "origin/main")
+        FR.beside.write_record(store / first / "decision.json", {
+            "commit": first, "decisions": {SCRIPT: {"decision": "PASS"}},
+        })
+        with patch.object(FR.beside, "record_store", return_value=store), redirect_stdout(StringIO()):
+            assert NR.main(["holds", SCRIPT], root=root) == 0
+            (root / SCRIPT).write_text("changed\n", encoding="utf-8")
+            git("add", SCRIPT)
+            git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                "-c", "commit.gpgSign=false", "commit", "-qm", "change the reviewed script")
+            tip = git("rev-parse", "HEAD")
+            git("update-ref", "refs/remotes/origin/main", tip)
+            assert NR.main(["holds", SCRIPT], root=root) != 0
+            FR.beside.write_record(store / tip / "decision.json", {
+                "commit": tip, "decisions": {SCRIPT: {"decision": "PASS"}},
+            })
+            assert NR.main(["holds", SCRIPT], root=root) == 0
+
     holds = FR.holds
     records = {OTHER: "READ-CLEAN", SCRIPT: "DIRTY"}
     flagged = set()
