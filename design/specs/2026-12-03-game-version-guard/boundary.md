@@ -80,7 +80,9 @@ ArchSmall stays on 1.6 in `game_versions.json` until Ignition's item closes (the
   read by the mod's own `packageId`, never a dependency's that its `About.xml` names first) and whose
   `supportedVersions` lacks that version, or which has a newer version folder and none of that version (no
   `LoadFolders.xml` entry either). A Workshop or list that cannot be read is could-not-look. The standing reading counts
-  each such mod by name.
+  each such mod by name. A mod named under `workshop_measured` -> `<major.minor>` in `game_versions.json`, with the
+  evidence that it works on that version though it does not declare it (Cherry Picker on 1.7: probe 3 of the 1.7 move),
+  is returned under `known` with that evidence and is not counted.
 
 - **the-expected-version-is-one-setting.** `game_version.expected()` returns the `major.minor` of the one
   `RimWorldExpectedVersion` element of `src/Directory.Build.props` (1.7), and `game_version.reference()` that of the one

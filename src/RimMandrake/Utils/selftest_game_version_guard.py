@@ -656,6 +656,18 @@ def t_a_workshop_mod_that_lost_the_version_rings(tmp):
                                                                                 if x["packageId"] == "a.dropped"] == ["2"],
           "a Workshop mod that a 1.6 game loads and that dropped 1.6 (its supportedVersions, or its 1.6 folder) is named; "
           "a local copy and an unloaded mod are not (%s)" % got)
+    # a mod measured working on the version though it does not declare it (Cherry Picker on 1.7, probe 3 of the 1.7 move,
+    # Steve1, 2026-12-03) is named apart, with its evidence, and does not ring (2026-12-04: the games moved to 1.7)
+    _write(os.environ[GV.GAMES_ENV], json.dumps({"games": {}, "workshop_measured": {
+        "1.6": {"a.dropped": "probe 9 PASS on a 1.6 game"}}}))
+    try:
+        got = GV.workshop_check(rows, "1.6", workshop=ws, configs={"ArchSmall": cfg})
+    finally:
+        _write(os.environ[GV.GAMES_ENV], '{"games": {}}')
+    check(sorted(x["packageId"] for x in got.get("lost", [])) == ["a.foldergone"]
+          and [(x.get("packageId"), x.get("measured")) for x in got.get("known", [])]
+          == [("a.dropped", "probe 9 PASS on a 1.6 game")],
+          "a mod measured working on the version without declaring it is known, with its evidence, never lost (%s)" % got)
     # the cache keys each folder on its manifest id in appworkshop_294100.acf: same id, same reading; a new id, a re-read
     acf = os.path.join(steam, "workshop", "appworkshop_294100.acf")
 

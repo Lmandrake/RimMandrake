@@ -103,6 +103,21 @@ def exceptions(path=None):
     return {k.lower(): v.strip() for k, v in d.items()}
 
 
+def measured(project, path=None):
+    """{packageId: evidence} of the Workshop mods measured working on `project` though they do not declare it
+    (game_versions.json, "workshop_measured" -> major.minor -> packageId -> evidence). Raises CouldNotLook as
+    exceptions() does."""
+    p = path or os.environ.get(GAMES_ENV, "").strip() or GAMES_FILE
+    if not os.path.exists(p):
+        return {}
+    try:
+        with open(p, encoding="utf-8") as f:
+            d = (json.load(f).get("workshop_measured") or {}).get(project) or {}
+    except (OSError, ValueError, AttributeError) as e:
+        raise CouldNotLook("%s cannot be read: %s" % (p, e))
+    return {str(k).lower(): str(v) for k, v in d.items()}
+
+
 def expected_for(label):
     """The major.minor game `label` (its name, e.g. ArchBig) expects: its exception, else the project's."""
     return exceptions().get((label or "").lower()) or expected()
@@ -400,7 +415,11 @@ def workshop_check(rows, project, workshop=None, configs=None):
             for pid in _active_ids(configs[r["name"]]):
                 if pid not in local:
                     want.setdefault(pid, []).append(r["name"])
-        lost, checked = [], 0
+        lost, known, checked = [], [], 0
+        try:
+            proven = measured(project)
+        except CouldNotLook as e:
+            return {"could_not_look": str(e)}
         for d, man in sorted(items.items()):
             got = folders.get(d)
             if man is None or not got or got.get("m") != man:
@@ -412,7 +431,10 @@ def workshop_check(rows, project, workshop=None, configs=None):
                 continue
             checked += 1
             why = lacks(project, a)
-            if why:
+            if why and a[0].lower() in proven:
+                known.append({"games": want[a[0]], "packageId": a[0], "wsid": d, "why": why,
+                              "measured": proven[a[0].lower()]})
+            elif why:
                 lost.append({"games": want[a[0]], "packageId": a[0], "wsid": d, "why": why})
         for d in [d for d in folders if d not in items]:
             del folders[d]
@@ -428,7 +450,10 @@ def workshop_check(rows, project, workshop=None, configs=None):
             os.replace(tmp, cache_file)
         except OSError as e:
             print("game_version: the Workshop cache %s was not written: %s" % (cache_file, e), file=sys.stderr)
-    return {"games": [r["name"] for r in games], "checked": checked, "lost": lost}
+    out = {"games": [r["name"] for r in games], "checked": checked, "lost": lost}
+    if known:
+        out["known"] = known
+    return out
 
 
 def off(r):
@@ -492,7 +517,9 @@ def main(argv=None):
             print("Workshop: %d mod(s) that %s load(s) checked for %s; %d lost it%s" % (
                 ws["checked"], ", ".join(ws["games"]) or "no %s game" % want, want, len(ws["lost"]),
                 "".join("\n  LOST %s (%s) for %s: %s" % (x["packageId"], x["wsid"], ",".join(x["games"]), x["why"])
-                        for x in ws["lost"])))
+                        for x in ws["lost"])
+                + "".join("\n  KNOWN %s (%s) for %s: %s; measured working: %s" % (
+                    x["packageId"], x["wsid"], ",".join(x["games"]), x["why"], x["measured"]) for x in ws.get("known", []))))
     offs = [off(r) for r in rows]
     if any(o for o in offs) or ws.get("lost"):
         return EX_OFF
