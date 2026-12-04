@@ -2941,9 +2941,13 @@ def call_sites(root=None):
             path = os.path.join(d, f)
             rel = os.path.relpath(path, root).replace(os.sep, "/")
             try:
-                with open(path, encoding="utf-8") as fh, warnings.catch_warnings():
+                with open(path, encoding="utf-8") as fh:
+                    text = fh.read()
+                if "systemd" not in text:   # no literal can name systemd-run: not parsed (8.3 s -> under 1 s for the
+                    continue                # tree; "systemd" also meets a literal split as "systemd-" "run")
+                with warnings.catch_warnings():
                     warnings.simplefilter("ignore")
-                    tree = ast.parse(fh.read())
+                    tree = ast.parse(text)
             except (OSError, SyntaxError, ValueError):
                 continue
 

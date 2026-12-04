@@ -197,8 +197,12 @@ def t_the_ticket_check_holds_on_a_review_record():
         value = records[p]
         return subprocess.CompletedProcess(argv, int(value != "READ-CLEAN"), f"{value} {p}" if value else "")
 
+    # the fixture's paths never existed in this repo, so no sealed read covers them: current_completed reads False.
+    # Asked of the real repo, each `git log -1 origin/main -- <path>` walked the whole history to say so (8 calls,
+    # 83 s of an 84 s run; item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
     with patch.object(FR, "holds", side_effect=lambda sha, paths: holds(
-            sha, paths, runner=review_status, flagged=lambda p: "older" if p in flagged else None)):
+            sha, paths, runner=review_status, flagged=lambda p: "older" if p in flagged else None)), \
+            patch.object(FR, "current_completed", return_value=False):
         with redirect_stdout(StringIO()):
             assert NR.main(words[2:]) == 1
             records[SCRIPT] = ""

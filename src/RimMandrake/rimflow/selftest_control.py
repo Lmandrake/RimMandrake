@@ -848,6 +848,12 @@ def t_sites():
           "claim r2-8: every systemd-run literal outside control.py is unrouted, the one handed to launch_unit too",
           {k: (v["routed"], v["why"]) for k, v in m.items()})
     os.unlink(os.path.join(root, "mixed.py"))
+    # the census reads only files whose text holds "systemd": a literal split by implicit concatenation is still seen
+    with open(os.path.join(root, "split.py"), "w") as f:
+        f.write("import subprocess\n\ndef go4():\n    subprocess.run(['systemd-' 'run', '--user', 'x'])\n")
+    m = [s for s in C.call_sites(os.path.dirname(root)) if s["file"] == "rimflow/split.py"]
+    check(len(m) == 1 and not m[0]["routed"], "a systemd-run literal split as 'systemd-' 'run' is unrouted", m)
+    os.unlink(os.path.join(root, "split.py"))
     with open(os.path.join(root, "detached_helper.py"), "w") as f:
         f.write("def launch_argv(rec):\n    return ['systemd-run', '--user', 'x']\n\n"
                 "def bad(runner):\n    runner(launch_argv({}))\n")

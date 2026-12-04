@@ -106,6 +106,17 @@ def accesses(path):
     return ast.walk(ast.parse(path.read_text(encoding="utf-8"), filename=str(path)))
 
 
+_TREE_READERS = []
+
+
+def tree_readers():
+    """-> S.setting_readers(ROOT), scanned once for this run: two promises read the same tracked tree (item
+    RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)."""
+    if not _TREE_READERS:
+        _TREE_READERS.extend(S.setting_readers(ROOT))
+    return list(_TREE_READERS)
+
+
 def deterministic(nodes):
     blocked = {"claude", "codex", "gpt_consult", "openai", "anthropic", "claude_cli", "codex_cli", "model_client"}
     for node in nodes:
@@ -148,7 +159,7 @@ def t_every_act_is_a_program(tmp):
     for node in accesses(Path(C.__file__)):
         if isinstance(node, ast.FunctionDef) and node.name in {"admit", "_admit", "condition", "_act", "export_acts"}:
             deterministic(ast.walk(node))
-    readers = list(S.setting_readers(ROOT))
+    readers = tree_readers()
     assert readers, "expected at least one migrated setting reader"
     for path in readers:
         deterministic(reader_nodes(ROOT / path))
@@ -375,7 +386,7 @@ def no_fallback(nodes):
 
 def t_no_reader_falls_back_to_a_default(tmp):
     assert "default" not in S.Declaration.__dataclass_fields__
-    for path in S.setting_readers(ROOT):
+    for path in tree_readers():
         no_fallback(accesses(ROOT / path))
     for fallback in ("return True", "value = True", "pass"):
         refused(AssertionError, lambda: no_fallback(ast.walk(ast.parse(
@@ -1143,10 +1154,12 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
             snap_file.unlink()
             refused(S.SettingUnreadable, lambda: S.setting("ticket_lane.enabled"), "missing")
         # Offline steve_lane_sweep stale-snapshot regime: 0 violations normally, STALE_COPY_ADMITTED with mutant.
+        # 4 h with 1.5 h stale: the jobs queued in the stale hours still finish after it (10 h took 5.3 s, 4 h 2.1 s;
+        # item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
         sweep_probe = (
             "import sys; sys.path.insert(0, sys.argv[1])\n"
             "import steve_lane_sweep as SLS\n"
-            "reg = SLS.base(hours=10, stale_snapshot=[[2, 5]], events=[{'kind': 'jobs', 'at_h': 2.5, 'n': 4}])\n"
+            "reg = SLS.base(hours=4, stale_snapshot=[[2, 3.5]], events=[{'kind': 'jobs', 'at_h': 2.5, 'n': 4}])\n"
             "clean = SLS.run_regime(reg)\n"
             "assert not clean['violations'], clean['violations']\n"
             "assert clean['measures']['jobs_done'] > 0, clean['measures']\n"

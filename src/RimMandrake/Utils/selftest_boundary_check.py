@@ -31,6 +31,19 @@ def run(*a):
     return r.returncode, r.stdout + r.stderr
 
 
+def door_selects(top, changed, listed=()):
+    """-> the pipeline tests that ./publish's own selector (publish.pipeline_delta, every publish since B1) picks for
+    this change, read on an empty read store: the rows' `inputs` alone decide, never a recorded read of this machine.
+    The import-closure selector (publish.pipeline_selection with a change list, the legacy door) built the import
+    closure of every row: 55 s of a 59 s run (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)."""
+    import tempfile
+    import publish as P
+    cfg = P.pipeline_cfg(top)
+    with tempfile.TemporaryDirectory() as store:
+        return sorted(c["test"] for c, _ in P.pipeline_delta(store, P.pipeline_selection(top, None, cfg), changed,
+                                                             set(listed), {}, top))
+
+
 def page_only_change(td, write):
     """Hole 1: a commit that touches only a boundary page selects boundary_check at ./publish, and the tool refuses the
     page when a promise added to it has no test; a page nobody registered is not passed by silence."""
@@ -38,11 +51,9 @@ def page_only_change(td, write):
     here = os.path.dirname(os.path.abspath(__file__))
     sys.path.insert(0, here)
     import boundary_check as B
-    import publish as P
     top = B.TOP
     rel = sorted(B.PAGES)[0]
-    cfg = P.pipeline_cfg(top)
-    sel = [c["test"] for c in P.pipeline_selection(top, [rel], cfg)]
+    sel = door_selects(top, [rel])
     check("src/RimMandrake/Utils/boundary_check.py" in sel, "a change to %s alone selects boundary_check at ./publish"
           % rel, sel)
     spec = os.path.join(td, "spec")
@@ -110,10 +121,8 @@ def pages_live_in_data_file(td, write):
     check(B.PAGES_UNREADABLE is None and B.PAGES == B.load_pages() and len(B.PAGES) > 0,
           "PAGES is the folder's rows, read at import", (B.PAGES_UNREADABLE, len(B.PAGES)))
     check(CRS.PAGES is B.PAGES, "code_review_status check reads the same rows", type(CRS.PAGES))
-    import publish as P
-    cfg = P.pipeline_cfg(B.TOP)
     row = SL.PAGES_DIR + "/" + SL.row_name("design/specs/2099-01-01-x/boundary.md")
-    sel = sorted(c["test"] for c in P.pipeline_selection(B.TOP, [row], cfg))
+    sel = door_selects(B.TOP, [row], [row])      # an added row: the door also reads it as a listing
     check(sel == ["src/RimMandrake/Utils/boundary_check.py", "src/RimMandrake/Utils/selftest_boundary_check.py",
                   "src/RimMandrake/Utils/selftest_shared_lists.py"],
           "a new page row alone selects the tests that read the page list at ./publish, not every importer", sel)

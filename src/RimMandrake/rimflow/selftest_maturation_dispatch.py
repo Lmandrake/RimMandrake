@@ -689,6 +689,10 @@ def main():
         cur.update({k: idle[k] for k in ("idle_owed_max_min", "idle_owed_mods", "idle_alarm_min")})
         json.dump(cur, open(rp, "w"))
         import ops_watch as OW
+        # the tick-peak half of c_maturation reads the live user journal (journalctl, about 1 s a call) and may write
+        # the live holds file; these cases read only the idle and clone readings (item
+        # RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
+        OW.tick_peak_reading = lambda now, read=None: OW.U("the tick journal: not read by this test", "MB")
         got = OW.c_maturation(CLOCK + 60, {}, {})["maturation.idle_owed_max_min"]
         ok(got.get("v") == 120 and got.get("m") == "MEASURED", "ops_watch's maturation family reads it (%s)" % got)
         got = OW.c_maturation(CLOCK + 3 * 3600, {}, {})["maturation.idle_owed_max_min"]

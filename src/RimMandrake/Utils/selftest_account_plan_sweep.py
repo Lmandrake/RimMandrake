@@ -138,7 +138,8 @@ def t_the_quick_part_is_green_on_this_code():
 
 def t_the_sweep_finds_the_fault_of_391283b692():
     n = "the_sweep_finds_the_fault_of_391283b692"
-    got, out = quick_in_copy(UNREAD)
+    got, out = quick_in_copy(UNREAD, only="reset passes with no level read")   # the one region that the check reads (item
+    # RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED: the whole quick part took 6 s for each plant)
     hit = (got or {}).get("quick: the live account's reset passes with no level read for 20-60 min", {})
     check(n + ": with the unread mark gone, FALSE_PENDING in the region of a reset passed with no level",
           "FALSE_PENDING" in hit, got if got is not None else out)
@@ -146,7 +147,7 @@ def t_the_sweep_finds_the_fault_of_391283b692():
 
 def t_the_sweep_finds_the_fault_of_d469f03d9d():
     n = "the_sweep_finds_the_fault_of_d469f03d9d"
-    got, out = quick_in_copy(NO_STEP)
+    got, out = quick_in_copy(NO_STEP, only="on an account that no step uses")   # the one region that the check reads
     hit = (got or {}).get("quick: SteveDesktop on an account that no step uses", {})
     check(n + ": with the machine switched only at its line, STUCK on SteveDesktop in that region",
           "STUCK" in hit and hit["STUCK"][1].get("machine") == S.STEVE, got if got is not None else out)

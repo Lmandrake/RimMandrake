@@ -76,8 +76,14 @@ def t_the_lane_offers_the_reader_ticket():
     assert row["decision"] == "launch" and launches, row
     fake = lambda paths: [("CLEAN", p, "design/specs/2026-11-22-list-outcome-checks/boundary.md: promises covered 18 "
                                         "of 18, src/RimMandrake/rimflow/selftest_list_effect.py passes") for p in paths]
-    b = LD.brief_text("R", it, row) + FR().brief_block(it, runner=fake)
-    assert "FRESH READER" in LD.brief_text("R", it, row), "the lane's brief has no reader part"
+    # the lane's own brief reads the pages through the fake too: the real code_review_status.page_states ran
+    # list_effect.py's tests, twice (6 child runs, 42 s of a 43 s run; item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
+    real_pages = FR().pages
+    from unittest.mock import patch
+    with patch.object(FR(), "pages", lambda paths, runner=None: real_pages(paths, runner or fake)):
+        lane = LD.brief_text("R", it, row)
+    b = lane + FR().brief_block(it, runner=fake)
+    assert "FRESH READER" in lane, "the lane's brief has no reader part"
     assert "design/specs/2026-11-22-list-outcome-checks/boundary.md" in b and "selftest_list_effect.py" in b, b
     assert "Do NOT read the diff" in b and "You are not %s" % MAKER in b, b
     # a window has no unit: `file` then names the maker "a window" (its default), and the brief still names the files

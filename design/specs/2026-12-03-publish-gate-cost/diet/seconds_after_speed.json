@@ -1,6 +1,6 @@
 {
- "src/RimMandrake/rimflow/selftest_control_settings.py": 76.4,
- "src/RimMandrake/rimflow/selftest_maturation_dispatch.py": 43.3,
+ "src/RimMandrake/rimflow/selftest_control_settings.py": 34.3,
+ "src/RimMandrake/rimflow/selftest_maturation_dispatch.py": 18.3,
  "src/RimMandrake/rimflow/selftest_list_dispatch.py": 41.2,
  "src/RimMandrake/rimflow/selftest_maturation_autonomy.py": 2.4,
  "src/RimMandrake/rimflow/selftest_one_live_run_per_mod.py": 1.5,
@@ -16,5 +16,12 @@
  "src/RimMandrake/rimflow/selftest_effort_ladder.py": 10.5,
  "src/RimMandrake/rimflow/selftest_pipeline_control.py": 8.9,
  "src/RimMandrake/rimflow/selftest_offline_stage_road_back.py": 0.5,
- "src/RimMandrake/rimflow/selftest_game_deploy_unit.py": 7.2
+ "src/RimMandrake/rimflow/selftest_game_deploy_unit.py": 7.2,
+ "src/RimMandrake/rimflow/selftest_new_machinery_review.py": 1.3,
+ "src/RimMandrake/rimflow/selftest_fresh_reader.py": 0.8,
+ "src/RimMandrake/Utils/selftest_boundary_check.py": 6.3,
+ "src/RimMandrake/Utils/selftest_publish_delta.py": 18.1,
+ "src/RimMandrake/rimflow/selftest_work_starters_census.py": 18.1,
+ "src/RimMandrake/Utils/selftest_account_plan_sweep.py": 20.8,
+ "src/RimMandrake/rimflow/selftest_control.py": 45.5
 }

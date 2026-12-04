@@ -47,9 +47,19 @@ def t_historical_catches_keep_their_check():
     cfg = json.loads((ROOT / P.TREE_CHECKS).read_text())
     cases = json.loads((PAGE / "refusal_paths.json").read_text())
     assert len(cases) == 8
-    for case in cases:
-        selected = P.tree_selection(str(ROOT), case["paths"], cfg)
-        assert case["test"] in {Path(c["test"]).name for c in selected}, case
+    # one import closure per check for all eight cases: the tree does not change between them, and the closure of each
+    # check, built again for each case, was 21 s of a 35 s run (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
+    memo, real = {}, P.door_inputs
+
+    def door_inputs(top, test, missing=(), *, strict=False):
+        key = (top, test, tuple(missing), strict)
+        if key not in memo:
+            memo[key] = real(top, test, missing, strict=strict)
+        return memo[key]
+    with patch.object(P, "door_inputs", door_inputs):
+        for case in cases:
+            selected = P.tree_selection(str(ROOT), case["paths"], cfg)
+            assert case["test"] in {Path(c["test"]).name for c in selected}, case
 
 
 def t_unrelated_existing_red_warns_once():

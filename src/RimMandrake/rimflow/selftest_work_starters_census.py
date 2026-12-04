@@ -25,6 +25,24 @@ import work_starters as W  # noqa: E402
 
 FAILS = []
 G = W.Graph(W.SRC)          # one graph of this tree; each plant shares its parsed modules
+STARTS = {}
+REAL_START_CALLS = W.start_calls
+
+
+def start_calls(g, rel):
+    """W.start_calls, once per file text for all censuses of this run: a file that the plant overlays, or whose text
+    names an overlaid module, is read again (the rule of Graph(share=)). Each census found the start calls of every
+    file again: 46 s of a 64 s run (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)."""
+    text = g.text(rel)
+    names = {os.path.basename(r)[:-3] for r in g.overlay}
+    if rel in g.overlay or text is None or any(n in text for n in names):
+        return REAL_START_CALLS(g, rel)
+    if (rel, text) not in STARTS:
+        STARTS[(rel, text)] = REAL_START_CALLS(g, rel)
+    return list(STARTS[(rel, text)])
+
+
+W.start_calls = start_calls
 
 
 def census(starters=None, not_starters=None, overlay=None):
