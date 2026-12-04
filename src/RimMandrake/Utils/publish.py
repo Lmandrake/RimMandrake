@@ -1351,6 +1351,7 @@ def door_checks(top, changed, *, landing=None, forms=None, look=None):
         slot = contextlib.nullcontext()
         print("door: %s, using the independent tree lane" % (
             "a text-only change" if is_text else "no pipeline test selected" if not selected else
+            "%d pipeline test(s) selected; the budget takes no wide slot" % len(selected) if budget is not None else
             "%d pipeline test(s) selected, under the small-lane line of %d" % (len(selected), small_lane_max())),
             flush=True)
     def batch_look():
