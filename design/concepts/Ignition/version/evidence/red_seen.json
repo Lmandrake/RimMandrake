@@ -1,16 +1,16 @@
 {
  "T_SCENE_DECISIONS": {
-  "at": "2026-12-04T14:44:43Z",
+  "at": "2026-12-04T16:46:29Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py",
   "file": "src/RimMandrake/Ignition/selftest_ignition_scenes.py",
   "last": "SCENES: FAIL (18 scenes read, 1 problems)",
-  "patch": "--- a/src/RimMandrake/Ignition/scenes/sc_ash.py\n+++ b/src/RimMandrake/Ignition/scenes/sc_ash.py\n@@ -260,7 +260,7 @@\n                           \"RM_SweepAsh)\" % ph, lambda j: j != \"RM_SweepAsh\", ph + \".sweeper_job\") for ph in (\"K1\", \"K2\", \"K3\")}\n     # an order the game refused ran no job: its reads are no reading of a sweep or a clear (fresh read of 169c559a2d7)\n     started = {ph: R.staged(\"staged_sweep_started_\" + ph, \"the %s sweep order started the sweep (his job read at once after \"\n-                            \"the order is RM_SweepAsh)\" % ph, lambda j: j == \"RM_SweepAsh\", ph + \".job_started\")\n+                            \"the order is RM_SweepAsh)\" % ph, lambda j: True, ph + \".job_started\")  # planted: a refused order passes as a sweep\n                for ph in (\"K1\", \"K2\", \"K3\")}\n     started[\"K4\"] = R.staged(\"staged_clear_started\", \"the K4 sand clear order started the clear (his job read at once after \"\n                              \"the order is ClearSnow)\", lambda j: j == \"ClearSnow\", \"K4.job_started\")\n",
+  "patch": "diff --git a/src/RimMandrake/Ignition/scenes/sc_settings.py b/src/RimMandrake/Ignition/scenes/sc_settings.py\nindex b5a34b7666c..e1d7686536c 100644\n--- a/src/RimMandrake/Ignition/scenes/sc_settings.py\n+++ b/src/RimMandrake/Ignition/scenes/sc_settings.py\n@@ -108,7 +108,7 @@ def collect(s, rd):\n     while True:\n         on = rd.read(\"pre.stove_on\", \"stove\", \"comp<CompPowerTrader>.powerOnInt\")\n         powered = on[\"state\"] == K.OK and on[\"v\"] is True\n-        if powered or waited >= POWER_WAIT:\n+        if True:  # PLANTED: the stove's power is read once, at +60, with no wait\n             break\n         K.play(s, POWER_STEP)\n         waited += POWER_STEP\n",
   "patch_files": [
-   "src/RimMandrake/Ignition/scenes/sc_ash.py"
+   "src/RimMandrake/Ignition/scenes/sc_settings.py"
   ],
-  "patch_sha": "ac46033b5aec1b32",
+  "patch_sha": "898cf8bde4c4d33f",
   "rc": 1,
-  "test_blob": "673c825d5593f6cb8182415c95085d83394e00f4"
+  "test_blob": "273e4278f393c19076d35d41d14523c1a31ef1f9"
  },
  "black/smoke_retreat_never_ends_on_unsafe_black": {
   "at": "2026-12-04T12:21:39Z",
