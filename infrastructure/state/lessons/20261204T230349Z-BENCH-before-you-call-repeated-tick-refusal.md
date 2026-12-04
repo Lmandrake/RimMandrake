@@ -1,0 +1,2 @@
+Before you call a repeated tick refusal a code fault, check which code the tick ran: the dispatch clone's working files can trail its HEAD (on 2026-12-04, maturation_autonomy.py was written at 14:55:03 PST, though HEAD held the fix from 14:44). The tick's last-verified pointer decides when a fix goes live. Compare the act key with the old and new code (_h of the parts) before you change the code.
+item: RIMMANDRAKE_REPAIR_IGNITION_FORM_REFUSAL_AT_THE_RUN_TWO
