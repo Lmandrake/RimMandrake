@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace as NS
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -21,6 +22,8 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils"), os.path.join
     if _p not in sys.path:
         sys.path.insert(0, _p)
 sys.dont_write_bytecode = True
+import time_budget
+
 os.environ["RM_UNDER_SELFTEST"] = "1"
 TMP = tempfile.mkdtemp(prefix="selftest_pipe_off_end_")
 atexit.register(shutil.rmtree, TMP, True)
@@ -139,6 +142,23 @@ def t_undecodable_readiness_does_not_stop_the_sweep():
     assert [r["scope"] for r in C.switches()] == ["mod:GSS"], by
 
 
+def t_git_failures_keep_their_diagnostics():
+    e = E()
+    root = tempfile.mkdtemp(dir=TMP)
+    _list(root, "GSS", "readiness.md", "READY\n")
+    _list(root, "GSS", "in_game/readiness_visit_1.md", "READY\n")
+    diagnostic = "fatal: " + "long path/" * 25 + "\nCheck the repository permissions."
+    failure = NS(returncode=128, stderr=diagnostic + "\n")
+    clean = NS(returncode=0, stdout="")
+    end = e.parse("ready:GSS")
+
+    for command, results in (("status", [failure]), ("log", [clean, failure])):
+        with patch.object(e.subprocess, "run", side_effect=results):
+            ok, reading = e.check(end, root=root)
+        assert ok is None and reading.startswith("could not look:"), reading
+        assert f"git {command} exited 128: {diagnostic}" in reading, reading
+
+
 def t_undo_preserves_literal_shell_arguments():
     C, _ = fresh()
     e = E()
@@ -220,8 +240,7 @@ def _git(cwd, *args, when=None):
     env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
     if when is not None:
         env["GIT_AUTHOR_DATE"] = env["GIT_COMMITTER_DATE"] = "@%d +0000" % when
-    # budget: class=call
-    subprocess.run(["git", *args], cwd=cwd, env=env, check=True, capture_output=True, timeout=60)
+    subprocess.run(["git", *args], cwd=cwd, env=env, check=True, capture_output=True, timeout=time_budget.CALL_S)
 
 
 def t_the_newest_readiness_list_decides():
@@ -308,7 +327,8 @@ def t_the_newest_readiness_list_decides():
 def main():
     failed = 0
     tests = [t_an_end_is_parsed_or_refused, t_a_true_end_lifts_the_off, t_an_unread_end_lifts_nothing,
-             t_undecodable_readiness_does_not_stop_the_sweep, t_undo_preserves_literal_shell_arguments,
+             t_undecodable_readiness_does_not_stop_the_sweep, t_git_failures_keep_their_diagnostics,
+             t_undo_preserves_literal_shell_arguments,
              t_his_holds_are_never_touched, t_every_off_shows_its_reason_age_and_end, t_the_tick_and_the_page_read_it,
              t_each_limit_names_its_danger, t_the_newest_readiness_list_decides]
     for t in tests:

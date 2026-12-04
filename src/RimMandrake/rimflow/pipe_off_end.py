@@ -71,7 +71,7 @@ def _git_time_read(path):
         if st.returncode != 0:
             if "not a git repository" in st.stderr:
                 return None
-            raise OSError("git status exited %d: %s" % (st.returncode, st.stderr.strip()[:200]))
+            raise OSError("git status exited %d: %s" % (st.returncode, st.stderr.strip()))
         if st.stdout.strip():
             return None
         lg = subprocess.run(["git", "log", "-1", "--format=%ct", "--", name], cwd=d, capture_output=True, text=True,
@@ -79,7 +79,7 @@ def _git_time_read(path):
     except subprocess.TimeoutExpired:
         raise OSError("git did not answer inside %d s for %s" % (CMD_DEADLINE_S, name))
     if lg.returncode != 0:
-        raise OSError("git log exited %d: %s" % (lg.returncode, lg.stderr.strip()[:200]))
+        raise OSError("git log exited %d: %s" % (lg.returncode, lg.stderr.strip()))
     return int(lg.stdout.strip()) if lg.stdout.strip() else None
 
 

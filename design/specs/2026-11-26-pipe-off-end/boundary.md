@@ -34,6 +34,8 @@ Code: `src/RimMandrake/rimflow/pipe_off_end.py` (all of it), `src/RimMandrake/ri
   act (`--per-ruling` the card), with the reading in its why and the undo line in its result.
 - **an-unread-end-lifts-nothing.** A condition that cannot be read (no file, an exit 2, a hang, an unreadable ledger)
   lifts nothing; the row reads `could not look: <cause>`.
+- **git-failures-keep-their-diagnostics.** If a `git status` or `git log` error prevents ordering readiness lists, the
+  condition's `could not look` reading includes the failed command, its exit status and the full stderr diagnostic.
 - **his-holds-are-never-touched.** An owner-layer row (his hold) and a control row that carries his words
   (`said`, from `--owner-said`) are never lifted, whatever their condition. If a switch changes during a check,
   the reading cannot lift the replacement.
