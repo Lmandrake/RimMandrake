@@ -18,6 +18,8 @@ measure the slice. A contained run with an unreadable OOM count and an otherwise
 - **unreadable-header-refuses-tier-selection.** A directory at a test path raises a read error from `tier_of`.
   `select_tier` reports the path and refuses the selection. A readable, untagged file still selects `default`.
 - **unreadable-slice-refuses-a-second-worker.** Admission waits when another test runs and `memory.current` is unreadable.
+- **admission-reads-slice-after-worker-reservations.** If a worker allocates memory while admission reads its
+  reservation, the slice reading includes that allocation before admission decides.
 - **unreadable-events-cannot-pass.** The wrapper's unreadable `memory.events` cannot support a contained PASS.
 - **unreadable-bypass-runs-checks-with-a-diagnostic.** The publish door runs checks when the host bypass file is
   absent or unreadable. It reports the path and error only for the unreadable file. A readable reason still bypasses.

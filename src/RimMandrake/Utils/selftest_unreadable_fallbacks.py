@@ -49,6 +49,21 @@ def t_unreadable_slice_refuses_a_second_worker():
             assert runner.admit(runner.GiB), "known headroom should still admit another worker"
 
 
+def t_admission_reads_slice_after_worker_reservations():
+    gib = runner.GiB
+    counters = {"/fixture/memory.current": gib, "/sys/fs/cgroup/worker/memory.current": gib}
+
+    def read_counter(path):
+        if path == "/sys/fs/cgroup/worker/memory.current":
+            counters["/fixture/memory.current"] = 7 * gib
+        return counters.get(path)
+
+    with mock.patch.multiple(runner, _HARNESS={"slice_cg": "/fixture", "max": 8 * gib}, _RUNNING={1: gib}), \
+         mock.patch.object(runner, "_cgroup_of", return_value="/worker"), \
+         mock.patch.object(runner, "_read_int", side_effect=read_counter):
+        assert not runner.admit(gib), "admitted from slice usage sampled before the worker allocation"
+
+
 def t_unreadable_events_cannot_pass():
     stderr = io.StringIO()
     with mock.patch.object(runner, "_cgroup_of", return_value=f"/{runner.HARNESS_SLICE}/fixture.scope"), \
@@ -112,7 +127,8 @@ def t_the_review_covers_the_historical_findings():
 def main():
     failures = 0
     for test in (t_unreadable_header_refuses_tier_selection, t_unreadable_slice_refuses_a_second_worker,
-                 t_unreadable_events_cannot_pass, t_unreadable_bypass_runs_checks_with_a_diagnostic,
+                 t_admission_reads_slice_after_worker_reservations, t_unreadable_events_cannot_pass,
+                 t_unreadable_bypass_runs_checks_with_a_diagnostic,
                  t_the_review_covers_the_historical_findings):
         try:
             test()

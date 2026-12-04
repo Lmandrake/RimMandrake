@@ -508,15 +508,14 @@ def admit(est: int) -> bool:
     """Room for one more test of size est? Always yes when nothing of ours is running."""
     if not _RUNNING:
         return True
-    in_use = _slice_in_use()
-    if in_use is None:
-        return False
     pending = 0
     for pid, e in list(_RUNNING.items()):
         cg = _cgroup_of(pid)
         cur = _read_int(f"/sys/fs/cgroup{cg}/memory.current") if cg else None
         pending += max(0, e - (cur or 0))  # reserved but not yet touched
-    return in_use + pending + est <= _HARNESS["max"] - HEADROOM
+    # Take the slice reading after reservations so it includes memory used while we read them.
+    in_use = _slice_in_use()
+    return in_use is not None and in_use + pending + est <= _HARNESS["max"] - HEADROOM
 
 
 def _run_capped(path: Path, timeout: int, cap: int = 0, est: int = 0, env=None):
