@@ -525,11 +525,31 @@ def refusal_cause(why):
 
 
 def live_runs_on(iid):
-    """-> the units of the detached runs launching or running on the item ([] = looked, none is live). Raises when the
-    run records cannot be read: the caller rings, as before."""
+    """Return live detached and Workshop worker units on the item. An unreadable run state raises."""
     import detached_helper as DH
-    return [rec["unit"] for rec in DH.all_records() if rec.get("item") == iid
-            and rec.get("status") in ("launching", "running") and DH.live_status(rec) in ("launching", "running")]
+    units = [rec["unit"] for rec in DH.all_records() if rec.get("item") == iid
+             and rec.get("status") in ("launching", "running") and DH.live_status(rec) in ("launching", "running")]
+    if units:
+        return units
+
+    import codex_lane as CL
+    try:
+        lane = CL.saved_status()
+    except FileNotFoundError:
+        return []
+    rec = lane.get("items", {}).get(iid)
+    if not rec or rec.get("state") != "sent":
+        return []
+    # The lane records a remote attempt before sending it. Read the current receipt, even if
+    # Workshop has yet to record the end (or the launch acknowledgement) in its saved state.
+    CL.sync_host_results({"items": {iid: rec}})
+    alive = CL.sent_alive(rec)
+    if alive is False:
+        return []
+    if alive is True and rec.get("unit"):
+        return [rec["unit"]]
+    raise RuntimeError("Workshop cannot confirm unit state for %s on %s" %
+                       (rec.get("unit") or rec.get("attempt"), rec.get("host") or "this host"))
 
 
 def live_bundle_of(iid):

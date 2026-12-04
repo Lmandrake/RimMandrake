@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-04-codex-host-outcome-hold/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_codex_host_outcome_hold.py"
+}

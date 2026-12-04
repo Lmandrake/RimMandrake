@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_codex_host_outcome_hold.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/rimflow/list_effect.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/codex_host.py"
+  ]
+}

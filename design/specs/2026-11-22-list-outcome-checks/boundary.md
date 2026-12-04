@@ -110,6 +110,8 @@ Item: `RIMMANDRAKE_BUILD_LIST_OUTCOME_CHECKS_SEVEN_DONE_NEVER_CLOSED`, step 1 of
   beat too. The first beat after that run ends closes it. When the beat cannot look whether a run holds the item, it
   sends no close and reads `blind`. Item RIMMANDRAKE_HOLD_EFFECT_CLOSE_WHILE_RUN_LIVE_TWO_MISFIRES (two closes under a
   live run on 2026-12-01; one filed a remainder item from the run's stale note, and a run was spent on it).
+  A sent Workshop attempt follows the same hold via its current unit state
+  (`design/specs/2026-12-04-codex-host-outcome-hold/boundary.md`).
 - **a-refused-close-says-its-own-cause.** A refused `close_item` returns `close refused (<cause>): <the close's own
   words>; repair: <repair>` (`refusal_line`, `CLOSE_CAUSES`: an owed criterion, a card's unaccounted work, a missing
   live line, a guard, else "a cause this tool does not know"). The publish wrapper's "nothing to publish" line is
