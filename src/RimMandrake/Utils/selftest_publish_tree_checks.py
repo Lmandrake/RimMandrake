@@ -317,6 +317,13 @@ if os.path.isfile(other) and "BAD" in open(other).read():
 print("ok ledger whole")
 '''
 
+# Add continuation lines only to the fixtures that assert the rendered diagnostics.
+LEDGER_CHECK_WITH_DETAILS = LEDGER_CHECK.replace(
+    'deleted from data/ledger.txt"', r'deleted from data/ledger.txt\n    ledger detail: expected two lines"'
+).replace(
+    'fault in src/other.txt"', r'fault in src/other.txt\n    planted detail: found the BAD marker"'
+)
+
 
 def landing_repo(tmp, name, origin_repairs=True, commit_body="ok\n", checker_source=LEDGER_CHECK):
     """-> (work clone, origin sha after the last origin commit). Origin goes red (line2 deleted), the work clone branches
@@ -474,12 +481,13 @@ def t_the_published_line_names_the_runs_own_commit(tmp):
 def t_a_red_the_commit_makes_is_refused_on_the_landing_tree(tmp):
     for behind in (True, False):
         name = "plant_behind" if behind else "plant_level"
-        work, up = landing_repo(tmp, name, commit_body="BAD\n")
+        work, up = landing_repo(tmp, name, commit_body="BAD\n", checker_source=LEDGER_CHECK_WITH_DETAILS)
         if not behind:
             g("pull", "-q", "--rebase", cwd=work)
         before = head_of(work)
         err, out = publish_call(work, ["src/other.txt"])
         check(bool(err) and "planted fault in src/other.txt" in err and "fix-ledger" in err
+              and "planted detail: found the BAD marker" in err
               and "line2 deleted" not in err and head_of(work) == before
               and head_of(os.path.join(tmp, name + ".git"), "main") == up,
               "a-red-the-commit-makes-is-refused-on-the-landing-tree (%s origin): refused naming the commit's fault only, "
@@ -499,9 +507,11 @@ def t_a_flaky_red_warning_carries_its_reason(tmp):
 
 
 def t_a_red_origin_has_not_repaired_warns(tmp):
-    work, up = landing_repo(tmp, "unrepaired", origin_repairs=False)
+    work, up = landing_repo(tmp, "unrepaired", origin_repairs=False,
+                            checker_source=LEDGER_CHECK_WITH_DETAILS)
     err, out = publish_call(work, ["src/other.txt"])
     check(err is None and "line2 deleted" in out and "PRE-EXISTING RED" in out
+          and "ledger detail: expected two lines" in out
           and head_of(os.path.join(tmp, "unrepaired.git"), "main") != up,
           "a-red-origin-has-not-repaired-warns: origin's own red warns and the unrelated change lands (%r)"
           % (err or out)[-400:])

@@ -69,8 +69,11 @@ def histories(root, path, *, whole_tree=True, conflict=True):
     return work, log, base, local, upstream
 
 
-def t_a_conflict_is_refused_before_checks(root, path, *, whole_tree=True, named=False):
-    work, log, base, local, upstream = histories(root, path, whole_tree=whole_tree)
+def t_a_conflict_is_refused_before_checks(root, path, *, whole_tree=True, named=False, merge=False):
+    work, log, base, local, upstream = histories(root, path, whole_tree=whole_tree, conflict=not merge)
+    if merge:
+        side = git(work, "commit-tree", base + "^{tree}", "-p", base, "-m", "side")
+        local = snapshot(work, "local merge", local, side)
 
     def install_local(top, paths, message):
         # The fixture already has the object and index that committing the named edit would create.
@@ -98,7 +101,9 @@ def t_a_conflict_is_refused_before_checks(root, path, *, whole_tree=True, named=
             reason = str(error)
         else:
             raise AssertionError("the conflicting publish passed")
-    assert "stopped on a conflict in: " + path in reason, reason
+    expected = ("local commit " + local[:12] + " is a merge" if merge
+                else "stopped on a conflict in: " + path)
+    assert expected in reason, reason
     assert not log.exists(), f"{path}: checks ran before refusal: {log.read_text()}"
     polish.assert_not_called()
     checkout.assert_not_called()
@@ -248,6 +253,7 @@ def main():
             ("boundary-pages", lambda case: t_a_conflict_is_refused_before_checks(
                 case, BOUNDARY_PAGES, whole_tree=False)),
             ("text", lambda case: t_a_conflict_is_refused_before_checks(case, "design/rules.md")),
+            ("merge", lambda case: t_a_conflict_is_refused_before_checks(case, "design/rules.md", merge=True)),
             ("clean", t_a_clean_replay_still_runs_checks),
             ("lost", lambda case: t_a_commit_that_did_not_land_is_refused(case, lands=False)),
             ("landed", lambda case: t_a_commit_that_did_not_land_is_refused(case, lands=True)),
