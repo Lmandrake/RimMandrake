@@ -18,7 +18,12 @@ Pipeline repairs made first:
 
 ## Progress
 
-(in progress)
+- `game_defs.read_ours` raised FileNotFoundError under python.exe from this clone (a def path of 268 characters): the
+  first dn_turning_wind run read COULD NOT LOOK (APPARATUS FAULT, class HARNESS). Fixed at ee6c8e11 (long_path), test
+  red then green.
+- On be21f0e4 (ArchSmall, RimWorld 1.6, Ignition small list): dn_turning_wind SUCCESS 33/33; dn_fire_edge 28/28;
+  dn_embers 19/19; dn_fire_weather 25/25; dn_red_sun 11/11; dn_steady_works 97/97 (hot_wall, fan, fire_orders, blast).
+- Next: dn_steady_front, dn_turn_north, dn_calm_air, sc_settings.
 
 ## Owed cases
 

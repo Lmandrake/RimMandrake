@@ -5,12 +5,12 @@
   "rebuild": {
     "steps": [
       {
-        "run": "src/RimMandrake/Ignition/validation.py",
+        "run": "src/RimMandrake/Utils/scene.py",
         "args": [
-          "--scene",
-          "sc_whole_fire",
-          "--save",
-          "IGNITION_0.1.0_WALK"
+          "accept",
+          "src/RimMandrake/Ignition/northstar/walk_turn_north.py",
+          "--game",
+          "ArchSmall"
         ]
       }
     ],
