@@ -157,18 +157,25 @@ namespace RimMandrake.Ignition
             for (int k = 1; k < n; k++)
             {
                 IntVec3 c = p.Position + GenRadial.RadialPattern[k];
-                if (!c.InBounds(map) || !blackSafe[Idx(c)]) continue;
-                if (cleanAirOnly && hazardHead[Idx(c)] > RM_BreathingRule.CleanAir) continue;
-                cands.Add(c);
+                if (c.InBounds(map) && blackSafe[Idx(c)]) cands.Add(c);
             }
             // nearest first; the cheap reads first, and a path is found only for a reachable cell with no flame beside it
-            int pick = RM_BlackSafetyKernel.FirstRefuge(cands.Count, i =>
-            {
-                bool flame = FlameNear(cands[i]);
-                bool reach = !flame && p.CanReach(cands[i], PathEndMode.OnCell, Danger.Some);
-                return RM_BlackSafetyKernel.IsRefuge(true, reach, reach && WalkedRouteAirSafe(p, cands[i]), flame);
-            });
+            int pick = RM_BlackSafetyKernel.RefugePick(cands.Count, i => RefugeCellAt(cands[i]),
+                cleanAirOnly ? RM_BreathingRule.CleanAir : double.MaxValue,
+                i => p.CanReach(cands[i], PathEndMode.OnCell, Danger.Some), i => WalkedRouteAirSafe(p, cands[i]));
             return pick >= 0 ? cands[pick] : IntVec3.Invalid;
+        }
+
+        /// <summary>The kernel's cheap reads of one cell (RM_BlackSafetyKernel.RefugeCell).</summary>
+        public RefugeCell RefugeCellAt(IntVec3 c)
+        {
+            if (!c.InBounds(map)) return new RefugeCell();
+            int i = Idx(c);
+            return new RefugeCell
+            {
+                InBounds = true, Standable = c.Standable(map), Burned = !RM_BlackSafetyKernel.OpenGroundCell(burnedTick[i], false),
+                BlackSafe = blackSafe[i], FlameNear = blackSafe[i] && FlameNear(c), Air = hazardHead[i],
+            };
         }
     }
 

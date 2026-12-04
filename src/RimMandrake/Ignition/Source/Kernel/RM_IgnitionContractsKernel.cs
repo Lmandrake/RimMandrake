@@ -301,5 +301,53 @@ namespace RimMandrake.Ignition
             for (int i = 0; i < count; i++) if (isRefuge(i)) return i;
             return -1;
         }
+
+        /// <summary>The nearest black refuge among `count` cells in radial order (nearest first), or -1: a cell of a black that
+        /// qualifies (blackSafe), its air at most `maxAir`, no flame beside it, reachable, and its walked route breathable
+        /// (IsRefuge). Reaching it and its route (path finds) are asked only of a cell that passes the cheap reads. The fire
+        /// flee asks with no air limit (blackSafe already holds the harm line); the smoke retreat asks for clean air.</summary>
+        public static int RefugePick(int count, Func<int, RefugeCell> cell, double maxAir, Func<int, bool> reach,
+            Func<int, bool> routeSafe)
+        {
+            return FirstRefuge(count, i =>
+            {
+                RefugeCell c = cell(i);
+                if (!c.InBounds || !c.BlackSafe || c.Air > maxAir) return false;
+                bool reachable = !c.FlameNear && reach(i);
+                return IsRefuge(true, reachable, reachable && routeSafe(i), c.FlameNear);
+            });
+        }
+
+        /// <summary>The smoke retreat's destination (Breathing.CleanAirNear) among `count` cells in radial order (nearest
+        /// first), or -1: with the black refuge on (blacksOn, the moving fire's switch), the nearest black refuge in clean air
+        /// (RefugePick); else, or when there is none, the nearest RetreatGround cell. With blacks on, burned ground is a
+        /// destination only through the refuge test (bar black: "when the route and air there are safe"), so the retreat
+        /// never ends on a hot, walled-off or smoky black, nor on one whose walked route is smoky (offline
+        /// black/smoke_retreat_never_ends_on_unsafe_black: the ground fallback took the still-hot black before this).</summary>
+        public static int SmokeRetreat(int count, Func<int, RefugeCell> cell, double cleanAir, bool blacksOn, Func<int, bool> reach,
+            Func<int, bool> routeSafe)
+        {
+            int refuge = blacksOn ? RefugePick(count, cell, cleanAir, reach, routeSafe) : -1;
+            return refuge >= 0 ? refuge : RetreatGround(count, cell, cleanAir, reach, blacksOn);
+        }
+
+        /// <summary>The smoke retreat's ground when no black refuge in clean air is near: the nearest of `count` cells in
+        /// radial order that is in bounds, standable, in clean air, never burned when `skipBurned`, and reachable, or -1.</summary>
+        public static int RetreatGround(int count, Func<int, RefugeCell> cell, double cleanAir, Func<int, bool> reach, bool skipBurned)
+        {
+            return FirstRefuge(count, i =>
+            {
+                RefugeCell c = cell(i);
+                return c.InBounds && c.Standable && !(skipBurned && c.Burned) && c.Air <= cleanAir && reach(i);
+            });
+        }
+    }
+
+    /// <summary>What the game reads of one cell near a pawn that flees a fire or retreats from smoke (the cheap reads; reaching
+    /// it and its walked route are asked lazily). Burned: the cell ever burned (not open ground, OpenGroundCell).</summary>
+    public struct RefugeCell
+    {
+        public bool InBounds, Standable, Burned, BlackSafe, FlameNear;
+        public double Air;
     }
 }

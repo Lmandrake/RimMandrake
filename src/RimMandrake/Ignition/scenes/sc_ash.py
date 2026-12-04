@@ -11,7 +11,9 @@ survival meal) where none does; one colonist who sweeps (RM_SweepAsh) and clears
 clears snow and sand) with a shovel in his pack (FlowWorks' rule: no sand dug bare-handed); then rain
 (RM_IgnitionFixture_RainWhole). Samples: P1 +1400 (before the turn), P2 +4500, P3 +6600
 (the fall ended at +6000), K1 after sweeping A, K2 after sweeping S2, K3 after sweeping S1, K4 after clearing S2's sand,
-K5 after the rain. The rain (Fixtures.cs case Rain, added 2026-12-03; pass 1 had no case, so no rain fell) holds
+K5 after the rain. The sweeper is held (a forced Wait) from the start and after each order, and K1-K4 read once the ordered
+job has ended (K4 a cache's rare tick later); staged_sweep_ended_K1..K3 and staged_clear_ended record it. Vanilla's sand
+depth on S1 and S2 (map.sandGrid.depthGrid) is read beside each sand read: it only re-classes a FAIL whose cause it names. The rain (Fixtures.cs case Rain, added 2026-12-03; pass 1 had no case, so no rain fell) holds
 vanilla Rain at full rate from placement to +4000 and K5 reads at +4500: about 67 air steps of 0.012 wash about 0.8
 (RM_AshKernel.RainClearPerStep), while B needs at most 0.63 (its pass-1 path cost 8 is vanilla Medium, under 0.75, down
 to RevealDepth 0.12) and the bush 0.245 (0.795 at P3 down to its show-through 0.55): about 3200 and 1250 ticks. The K4
@@ -80,8 +82,13 @@ SAND = {"S2": ((6, 23), (6, 22)), "S1": ((14, 3), (14, 2))}   # payload cell, it
 CLEAN = (2, 3)                                      # upwind of both winds, no ash
 SWEEPER = (16, 20)
 EIGHTH = 1.0 / 8.0
-CLEAR_POLL = 60     # one game second: the grain of the K4 wait (a reading choice)
-CLEAR_CAP = 2400    # twice the 1216 ticks that S2's sand clear took in pass 3 (walk and work, 20261203T231055)
+JOB_POLL = 60       # one game second: the grain of the wait for an ordered job's end (a reading choice)
+# the wait for an ordered job's end stops here and the read goes on, its staged row INVALID: it guards a job that never ends
+# (a pawn stuck on a path), which would hold the dense clock; twice the 1216 ticks of S2's sand clear in pass 3 (walk and work,
+# 20261203T231055), the longest order measured with the sweeper held near the station
+JOB_CAP = 2400
+REVEAL_WAIT = 300   # a sand cache opens on its own rare tick (Thing_BuriedCache.TickRare, every 250 ticks) once the sand is gone
+SAND_REVEAL = 0.25  # Moving Dunes' reveal depth of a sand cache off a dune field (RM_CacheKernel.VanillaRevealDepth)
 
 
 def contract():
@@ -108,6 +115,11 @@ def collect(s, rd):
     things["pack"] = dict(thing="RM_IgnitionFixture_PackItemsHere", at=SWEEPER)
     K.stage(s, rd, station=STATION, things=things, cast={"sweeper": dict(kind="Colonist", at=SWEEPER)},
                    terrain={"soil": dict(rect=(0, 0, 24, 26), terrain="Soil")})
+    # repair 2026-12-04 (pass 4, dn_turn_north 20261204T024301): idle, the sweeper wandered (vanilla JobGiver_WanderColony) to
+    # map (5, 8), 66 cells off the station, so A's sweep was still walking and working at the fixed +1200 K1 read (A's cell
+    # 12.0 path cost, a Mote_ProgressBar on A and C); the next order cut it, so A was never recovered (once_A). He is held
+    # (a forced Wait) from the start and after every order, and each read waits for the ordered job's end (_order).
+    s.act.job("sweeper", "Wait", cell=rd.at(SWEEPER))
     for k in list(PAY) + list(SAND):
         rd.read("t0.%s.id" % k, "p" + k, "thingIDNumber")
         rd.read("t0.%s.count" % k, "p" + k, "stackCount")
@@ -138,6 +150,24 @@ def collect(s, rd):
     def sand(ph, k):
         W.caches(s, rd, "%s.%s.cache" % (ph, k), SAND[k][0], None, 1)
         site(ph, k)
+        # vanilla's own sand depth on the payload cell (Verse.SandGrid.depthGrid, a Unity NativeArray): Ignition writes no sand
+        # after staging, so a cache that opens on its sand names the cause outside the mod (repair 2026-12-04, pass 4: S1 open
+        # at K5 with no reading that could name why)
+        rd.read("%s.%s.sand" % (ph, k), "map", "sandGrid.depthGrid[%d,%d]" % tuple(rd.at(SAND[k][0])))
+
+    def order(ph, job, cell):
+        """the sweeper's ordered job, waited for until it ends (JOB_POLL up to JOB_CAP), then he is held where he stands"""
+        s.act.job("sweeper", job, cell=rd.at(cell))
+        waited = 0
+        while waited < JOB_CAP:
+            K.play(s, JOB_POLL)
+            waited += JOB_POLL
+            j = rd.read("diag.%s.job_poll" % ph, "sweeper", "jobs.curJob.def.defName")
+            if j["state"] == K.OK and j["v"] != job:
+                break
+        rd.put("diag.%s.waited" % ph, K.ok(waited))
+        rd.read("%s.sweeper_job" % ph, "sweeper", "jobs.curJob.def.defName")
+        s.act.job("sweeper", "Wait", cell=rd.at(SWEEPER))
 
     K.play(s, 1400)
     rd.read("P1.pack", "pack", K.S.comp("RM_CompAirFixture", "applied"))
@@ -156,42 +186,26 @@ def collect(s, rd):
     rd.map_field("P3.A.path", "ashPathCost", PAY["A"][1])
     rd.map_field("P3.clean.path", "ashPathCost", CLEAN)
     rd.shot("shot.P3", (0, 8, 16, 18), "ash_P3_mounds_and_plants")
-    # the sweep of A, then of S2 (ash over sand), then of S1 (sand only), then S2's sand
-    s.act.job("sweeper", "RM_SweepAsh", cell=rd.at(PAY["A"][1]))
-    K.play(s, 1200)
+    # the sweep of A, then of S2 (ash over sand), then of S1 (sand only), then S2's sand; a sweep opens the ash cache at once
+    # (RM_IgnitionMapComponent.OnAshCleared), so K1-K3 read on the sweep's end
+    order("K1", "RM_SweepAsh", PAY["A"][1])
     for k in ("A", "B", "C"):
         site("K1", k)
     rd.map_field("K1.A.path", "ashPathCost", PAY["A"][1])
     rd.shot("shot.K1", (2, 12, 8, 8), "ash_K1_swept")
-    s.act.job("sweeper", "RM_SweepAsh", cell=rd.at(SAND["S2"][0]))
-    K.play(s, 900)
+    order("K2", "RM_SweepAsh", SAND["S2"][0])
     sand("K2", "S2")
     rd.map_field("K2.S2.depth", "ashDepth", SAND["S2"][0])
-    s.act.job("sweeper", "RM_SweepAsh", cell=rd.at(SAND["S1"][0]))
-    K.play(s, 900)
+    order("K3", "RM_SweepAsh", SAND["S1"][0])
     sand("K3", "S1")
     # pass 1 (2026-12-03): this order answered success false and its reason was not kept; keep the reply and the
     # sweeper's job either side of it (diagnostics, never a row)
     rd.read("diag.K4.job_before", "sweeper", "jobs.curJob.def.defName")
-    eff = s.act.job("sweeper", "ClearSnow", cell=rd.at(SAND["S2"][0]))
-    obs = getattr(eff, "observed", None)
-    obs = obs if isinstance(obs, dict) else {}
-    rd.put("diag.K4.order", K.ok({"accepted": getattr(eff, "accepted", None), "state": obs.get("state"),
-                                  "reply": obs.get("reply"), "tick": getattr(eff, "tick", None)}))
-    rd.read("diag.K4.job_after", "sweeper", "jobs.curJob.def.defName")
-    # repair 2026-12-04 (pass 3, dn_turn_north 20261203T231055: the clear ran from tick 9602 and ended Succeeded at 10818,
-    # 16 ticks after a fixed +1200 read; the clear's work motes, Mote_ClearSnow and Mote_ProgressBar, which vanilla keeps
-    # only while the job runs, stood on S2's cells, and the cell reads came back unbound): K4 reads once the clear has
-    # ended, polled every CLEAR_POLL ticks up to CLEAR_CAP; staged_clear_ended records it
-    waited = 0
-    while waited < CLEAR_CAP:
-        K.play(s, CLEAR_POLL)
-        waited += CLEAR_POLL
-        job = rd.read("diag.K4.job_poll", "sweeper", "jobs.curJob.def.defName")
-        if job["state"] == K.OK and job["v"] != "ClearSnow":
-            break
-    rd.put("diag.K4.waited", K.ok(waited))
-    rd.read("K4.sweeper_job", "sweeper", "jobs.curJob.def.defName")
+    # repair 2026-12-04 (pass 3, dn_turn_north 20261203T231055: the clear ended Succeeded 16 ticks after a fixed +1200 read,
+    # its work motes on S2's cells; pass 4, 20261204T024301: K4 read 3 ticks after the clear's end, before the cache's rare
+    # tick, and found it shut): K4 reads REVEAL_WAIT after the clear has ended; staged_clear_ended records the end
+    order("K4", "ClearSnow", SAND["S2"][0])
+    K.play(s, REVEAL_WAIT)
     sand("K4", "S2")
     s.act.place("RM_IgnitionFixture_RainWhole", rd.at((1, 1)))
     K.play(s, 4500)
@@ -236,6 +250,8 @@ def decide(readings):
     R.staged("staged_overlap", "ash really lies over S2's sand cache (P2)", lambda d: d > 0, "P2.S2.depth")
     ended = R.staged("staged_clear_ended", "the sweeper's sand clear of S2 had ended when K4 read it (his job is no longer "
                      "ClearSnow)", lambda j: j != "ClearSnow", "K4.sweeper_job")
+    swept = {ph: R.staged("staged_sweep_ended_" + ph, "the sweeper's ash sweep had ended when %s read it (his job is no longer "
+                          "RM_SweepAsh)" % ph, lambda j: j != "RM_SweepAsh", ph + ".sweeper_job") for ph in ("K1", "K2", "K3")}
     R.staged("staged_matched_plants", "grass and seedling lie under matched ash (depths within one eighth of each other, P3)",
              lambda g, sd: g > 0 and sd > 0 and abs(g - sd) <= EIGHTH * max(g, sd), "P3.grass.depth", "P3.seedling.depth")
     R.check("drift_east", "before the turn ash lands downwind: the east ring's mean beats the west's and the north's",
@@ -285,11 +301,34 @@ def decide(readings):
         reveal["verdict"], reveal["text"] = "INVALID", reveal["text"] + " -- no shovel in the pack: the clear was refused"
     elif reveal["verdict"] in ("FAIL", "UNMEASURED") and ended["verdict"] == "INVALID":
         reveal["verdict"], reveal["text"] = "INVALID", reveal["text"] + " -- the clear had not ended when K4 read it"
+    elif reveal["verdict"] == "FAIL" and _sand(R, "K4.S2.sand") is not None and _sand(R, "K4.S2.sand") > SAND_REVEAL:
+        reveal["verdict"], reveal["text"] = "INVALID", reveal["text"] + " -- the clear left S2's sand at %.3f, above the reveal " \
+            "depth %.2f" % (_sand(R, "K4.S2.sand"), SAND_REVEAL)
     for ph, what in (("K3", "sweeping ash"), ("K5", "rain")):
         R.check("no_sand_payload_%s" % ph, "%s does not open, copy or consume the sand-only cache S1, nor make a mound" % what,
                 lambda c, n, loose: len(c) == 1 and len(n) == 0 and loose == [],
                 "%s.S1.cache" % ph, "%s.S1.mounds" % ph, "%s.S1.loose" % ph)
+        row, d = R.rows[-1], _sand(R, ph + ".S1.sand")
+        if row["verdict"] == "FAIL" and d is not None and d <= SAND_REVEAL:
+            row["verdict"], row["text"] = "INVALID", row["text"] + (" -- S1's vanilla sand fell to %.3f (reveal depth %.2f), and "
+                                                                    "Ignition writes no sand after staging" % (d, SAND_REVEAL))
+    # the K1-K3 rows read on a sweep that ended; a sweep still running makes them INVALID, never FAIL (pass 4)
+    for row in R.rows:
+        ph = next((p for p in ("K1", "K2", "K3") if row["id"].split(":")[-1] in _READS_AT[p]), None)
+        if ph and row["verdict"] in ("FAIL", "UNMEASURED") and swept[ph]["verdict"] == "INVALID":
+            row["verdict"], row["text"] = "INVALID", row["text"] + " -- the %s sweep had not ended when it was read" % ph
     return R.rows
+
+
+def _sand(R, key):
+    """a vanilla sand depth read (a diagnostic that only re-classes a FAIL): its value, or None when it was not read"""
+    g = R.r.get(key)
+    return g["v"] if g and g.get("state") == K.OK and isinstance(g.get("v"), (int, float)) else None
+
+
+# the rows that read at K1, K2 and K3 (each read waits for its sweep's end)
+_READS_AT = {"K1": ("sweep_recovers_A", "sweep_restores_travel", "dry_control_C", "B_waits_for_rain"),
+             "K2": ("sand_keeps_S2",), "K3": ("no_sand_payload_K3",)}
 
 
 # ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)
@@ -337,6 +376,9 @@ def _good():
         g["%s.%s.mounds" % (ph, k)], g["%s.%s.payload" % (ph, k)] = [], []
     g["P1.pack"] = True
     g["K4.sweeper_job"] = "Wait_MaintainPosture"   # pass 3: the job the act tool gave him after the clear's end
+    g.update({"K1.sweeper_job": "Wait_MaintainPosture", "K2.sweeper_job": "Wait_MaintainPosture",
+              "K3.sweeper_job": "Wait_MaintainPosture"})
+    g.update({"K4.S2.sand": 0.0, "K3.S1.sand": 1.0, "K5.S1.sand": 0.95, "P2.S2.sand": 1.0, "P2.S1.sand": 1.0, "K2.S2.sand": 1.0})
     g.update({"P3.A.path": 12, "P3.clean.path": 0, "K1.A.path": 0, "K5.B.path": 0, "K2.S2.depth": 0.0})
     for k in ("shot.P1", "shot.P3", "shot.K1", "shot.K5"):
         g[k] = "fake.png"
@@ -368,6 +410,8 @@ PLANTS = {
     "no_slowdown": {"P3.A.path": 0},
     # pass 2 (dn_turn_north): the sand clear, with a shovel in the pack, leaves the cache shut and the meal buried
     "sand_clear_refused": {"K4.S2.cache": ["thing:RM_Dunes_BuriedCache906"], "K4.S2.loose": []},
+    # the rain opens the sand-only cache while its sand stays (sand state confused with ash): FAIL, not re-classed
+    "rain_opens_sand": {"K5.S1.cache": [], "K5.S1.loose": ["thing:MealSurvivalPack105"], "K5.S1.sand": 0.95},
 }
 
 if __name__ == "__main__":

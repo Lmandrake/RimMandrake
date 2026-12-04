@@ -15,6 +15,12 @@ Fire with a dry and a wet neighbour (the attached source, a fire on a penned muf
 attached fire spreads only above size 1, ~1550 ticks of growth on a muffalo, which beats its own fire out within a few
 hundred ticks, so it never reached its neighbour in ordinary play; its pass-1 pass came from the burning granite pen). The turn
 field (x0-18, z40-63) is lit at (3,44) at +8000; the wind turns north at +9600.
+Four RM_IgnitionFixture_OutsideHome (41 x 41 each, HOME_CLEAR) keep the whole station out of the home area, so no
+colonist fights the fire on its own: the crew act only on their orders (repair 2026-12-04, live pass 4 dn_fire_edge
+20261204T030213: crew_w ran vanilla BeatFire from JobGiver_Work at map (37,5)-(40,4) beside the foil lane's far cells
+from 3680 to 4760; foil cell (36, 2), lit by direct spread at 4280, was beaten out with its grass unburned and an ember lit
+it again at 4660, so spread_ember_apart read two true lightings of one cell; vanilla fights fires only in the home area,
+which grows round the player's staged buildings).
 Rows: the breaks hold (no DIRECT spread beyond them unless an ember seeded the far side first), the foil and the twin
 cross, the crew's water order runs and wets the strip while the front is still burning upstream, ember lighting stays
 apart from direct spread, the gale cuts the ordinary 10-cell time, calm is slower than ordinary and has no head, native
@@ -50,6 +56,9 @@ NORTH_P = [(8, TURN_IGN[1] + k) for k in range(1, 15)]
 D3 = [(6, 44), (0, 44), (3, 47), (3, 41)]                                # east, west, north, south of the ignition
 BURN = {"A": (7, 6), "B": (7, 16), "C": (7, 26)}
 STUBS = {"stub_a": (16, 0), "stub_b": (63, 0)}
+# OutsideHome centres: x -7..33 / 34..74 by z -8..32 / 32..72 covers the 64 x 64 station; each centre stands off every
+# lane, Burn block, native source and the turn field
+HOME_CLEAR = [(13, 12), (54, 12), (20, 52), (54, 52)]
 
 
 def _block(c, dx0):
@@ -110,6 +119,7 @@ def collect(s, rd):
         "freefire": dict(thing="Fire", at=(4, 36)),
         "soak_free": dict(thing="RM_IgnitionFixture_SoakCell", at=(5, 38)),
         "script": dict(thing="RM_IgnitionFixture_WindScript_EdgeDay", at=(18, 1)),
+        "home_clear": dict(thing="RM_IgnitionFixture_OutsideHome", at=HOME_CLEAR),
     }, cast={
         "crew_w": dict(kind="Colonist", at=(30, 20)),
         "crew_b": dict(kind="Colonist", at=(30, 24)),

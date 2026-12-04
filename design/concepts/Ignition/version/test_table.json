@@ -439,7 +439,7 @@
    ],
    "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
    "tier_reason": "Game and Ignition with required dependencies, on the written small list.",
-   "cheaper_why": "Only the game runs the actual escape job and pathing for pawn and animal.",
+   "cheaper_why": "Only the game runs vanilla's animal flee (the think tree's JobGiver_AnimalFlee) whose destination Ignition's postfix sets; the worker's smoke retreat, which has no such vanilla half, is decided offline by black/smoke_retreat_never_ends_on_unsafe_black (three live stagings of a worker's cough read INVALID).",
    "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_steady_front.py --game <free game>",
    "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
    "runs_today": {
@@ -677,6 +677,19 @@
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only embers",
     "margins": []
    }
+  },
+  "black/smoke_retreat_never_ends_on_unsafe_black": {
+   "id": "black/smoke_retreat_never_ends_on_unsafe_black",
+   "kind": "offline",
+   "stage": "3",
+   "item": "RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
+   "file": "src/RimMandrake/Ignition/Source/SelfTest/BlackTests.cs",
+   "observes": "The black bar's worker clause ('A fleeing pawn ... can retreat into cooled black ground when the route and air there are safe'): the smoke retreat's choice (RM_BlackSafetyKernel.SmokeRetreat, the shipped choice of Breathing.CleanAirNear) goes onto black ground only through the refuge test, one case per arm of sc_black: a qualifying black in clean air beats nearer ordinary ground (clear); the walled-off, still-hot and smoky blacks, and a qualifying black whose walked route is smoky, are never the retreat. The live worker staging read INVALID in passes 2, 3 and 4 (sc_black's worker rows removed, polish.md record).",
+   "reads": [
+    "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionContractsKernel.cs",
+    "src/RimMandrake/Ignition/Source/SelfTest/BlackTests.cs"
+   ],
+   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only black"
   }
  },
  "bars": [
@@ -954,7 +967,8 @@
    "kind": "experience",
    "proves_at": "6",
    "decides": [
-    "sc_black"
+    "sc_black",
+    "black/smoke_retreat_never_ends_on_unsafe_black"
    ],
    "supports": [
     "T_KERNEL_AND_CENSUS",
@@ -963,7 +977,9 @@
    "held": [],
    "every_decider_runnable_today": true,
    "any_test_runnable_today": true,
-   "offline_decides": [],
+   "offline_decides": [
+    "black/smoke_retreat_never_ends_on_unsafe_black"
+   ],
    "offline_green_today": false,
    "any_decider_runnable_today": true
   },

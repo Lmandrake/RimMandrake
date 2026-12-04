@@ -109,6 +109,39 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(!RM_BlackSafetyKernel.IsRefuge(true, true, false, false), "the route crosses harmful air or flame");
                 TestRunner.AssertTrue(!RM_BlackSafetyKernel.IsRefuge(true, true, true, true), "a flame burns next to it");
             });
+            t.RunCase("black/smoke_retreat_never_ends_on_unsafe_black", () =>
+            {
+                // bar black's worker clause, decided offline (live passes 2-4 could not stage a worker's cough in sc_black: three
+                // INVALID stagings, the Conductor's order of 2026-12-04): the smoke retreat (Breathing.CleanAirNear ->
+                // RM_BlackSafetyKernel.SmokeRetreat) goes onto black ground only through the refuge test, so it never ends on a
+                // hot, walled-off or smoky black, or on a black whose walked route is smoky; it prefers a qualifying black in
+                // clean air to nearer ordinary ground. One case per arm of sc_black, cells in radial order (nearest first).
+                double clean = RM_BreathingRule.CleanAir;
+                RefugeCell Ground(double air = 0) => new RefugeCell { InBounds = true, Standable = true, Air = air };
+                RefugeCell Black(bool safe, double air = 0) => new RefugeCell { InBounds = true, Standable = true, Burned = true, BlackSafe = safe, Air = air };
+                int Pick(RefugeCell[] cells, bool on = true, Func<int, bool> reach = null, Func<int, bool> route = null) =>
+                    RM_BlackSafetyKernel.SmokeRetreat(cells.Length, i => cells[i], clean, on, reach ?? (i => true), route ?? (i => true));
+
+                var clear = new[] { Ground(), Black(true), Black(true), Ground() };
+                TestRunner.AssertEqual(1, Pick(clear), "clear: a qualifying black in clean air beats nearer ordinary ground");
+                var hot = new[] { Black(false), Black(false), Black(false), Ground() };
+                TestRunner.AssertEqual(3, Pick(hot), "hot: the still-hot black (clean air above it) is never the retreat");
+                var disconnected = new[] { Black(false), Black(false), Ground() };
+                TestRunner.AssertEqual(2, Pick(disconnected, reach: i => i == 2), "disconnected: the walled-off black is never the retreat");
+                var smokyRoute = new[] { Black(true), Black(true), Ground() };
+                TestRunner.AssertEqual(2, Pick(smokyRoute, route: i => false),
+                    "smoky_route: a qualifying black whose walked route is smoky is never the retreat");
+                var smokyDest = new[] { Black(false, 0.3), Black(false, 0.3), Ground() };
+                TestRunner.AssertEqual(2, Pick(smokyDest), "smoky_dest: a black under harmful smoke is never the retreat");
+                var hazy = new[] { Black(true, clean * 4), Ground() };
+                TestRunner.AssertEqual(1, Pick(hazy), "a qualifying black in air above clean is passed for clean ordinary ground");
+                var flame = new[] { new RefugeCell { InBounds = true, Standable = true, Burned = true, BlackSafe = true, FlameNear = true }, Ground() };
+                TestRunner.AssertEqual(1, Pick(flame), "a qualifying black with a flame beside it is never the retreat");
+                var onlyUnsafe = new[] { Black(false), Black(true) };
+                TestRunner.AssertEqual(-1, Pick(onlyUnsafe, route: i => false), "only unsafe black in reach: no retreat onto it (-1)");
+                TestRunner.AssertEqual(0, Pick(new[] { Black(false), Ground() }, on: false),
+                    "moving fire off: no black rules, the nearest clean cell");
+            });
             t.RunCase("black/nearest_refuge_wins_over_the_vanilla_flee", () =>
             {
                 // radial order (nearest first): unburned grass, smoky-route black, black by a flame, clean black, far clean black

@@ -3,6 +3,7 @@
 // lethal severity, and an uncommanded pawn's own move out of harmful air. Off (breathingAndEyesEnabled): doses clear and
 // the entries go; nothing warns.
 using System;
+using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -34,17 +35,14 @@ namespace RimMandrake.Ignition
         /// standable cell with clean head-height air, or Invalid.</summary>
         public IntVec3 CleanAirNear(Pawn p)
         {
-            IntVec3 black = BlackRefugeFor(p, true);
-            if (black.IsValid) return black;
-            int n = GenRadial.NumCellsInRadius(AvoidSearchRadius);
-            for (int k = 1; k < n; k++)
-            {
-                IntVec3 c = p.Position + GenRadial.RadialPattern[k];
-                if (!c.InBounds(map) || !c.Standable(map)) continue;
-                if (hazardHead[Idx(c)] > RM_BreathingRule.CleanAir) continue;
-                if (p.CanReach(c, PathEndMode.OnCell, Danger.Some)) return c;
-            }
-            return IntVec3.Invalid;
+            if (p == null || p.Map != map) return IntVec3.Invalid;
+            int n = GenRadial.NumCellsInRadius(AvoidSearchRadius);   // = RefugeSearchRadius
+            var cells = new List<IntVec3>(n);
+            for (int k = 1; k < n; k++) cells.Add(p.Position + GenRadial.RadialPattern[k]);
+            int pick = RM_BlackSafetyKernel.SmokeRetreat(cells.Count, i => RefugeCellAt(cells[i]), RM_BreathingRule.CleanAir,
+                S.MovingFireEnabled && blackSafeCells.Count > 0, i => p.CanReach(cells[i], PathEndMode.OnCell, Danger.Some),
+                i => WalkedRouteAirSafe(p, cells[i]));
+            return pick >= 0 ? cells[pick] : IntVec3.Invalid;
         }
     }
 
