@@ -385,9 +385,12 @@ First remote run GREEN: `JawaIonWeapons --chains def_wiring`, driven from Archma
 while a holder drives the game), and the next job's load starts it again. Before each modcheck job the worker runs
 `modcheck compose <Mod>`, so the game starts on the job's list instead of restarting after a stale load.
 
-**Steve2 takes lane jobs beside Steve1 (since 2026-11-23).** The testq tick drives Steve2 while
+**Steve2 takes lane jobs beside Steve1 (since 2026-11-23), but not on RimWorld 1.7.** The testq tick drives Steve2 while
 `D:\ClaudeWork\rimmandrake\testq\steve2.on` exists and `steve2.stop` does not (create `steve2.stop` to stop new jobs on
-Steve2; its running job still finishes). Steve2 has its own install (`D:\ClaudeWork\rimmandrake\instances\b\game`, from
+Steve2; its running job still finishes), and while Steve2 expects a RimWorld before 1.7. On 1.7 both games write one
+Player.log in sjlewis's LocalLow, and nothing moves it. A second game's start truncates the first game's live log, so
+Steve2 is not driven (`testq.steve_games_share_a_log`; measured 2026-12-04,
+`design/specs/2026-12-03-rimworld-1-7-move/probes/jbt17/README.md`). Steve2 has its own install (`D:\ClaudeWork\rimmandrake\instances\b\game`, from
 `game_instance.py install b`), its own runner clone `~/rm/runner_b` and its own worker home `/mnt/d/RimTest/testq.b`; it
 reads its staged companion from Steve1's inbox. The machine's pause (`paused.json`) and fault windows cover both games;
 Steve2's own red canary pauses Steve2 only (`testq.py resume --lane stevedesktop.b`). Reading: `steve_games.json` (each

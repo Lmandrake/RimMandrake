@@ -39,6 +39,11 @@ host `stevedesktop.b`); the map is `src/RimMandrake/rimflow/game_names.py`.
 - **steve2-respects-the-machine-pause-and-its-own.** Steve2 admits nothing while `paused.json` (the machine's pause:
   a fault window, a reboot, a hand pause) stands, or while its own `stevedesktop.b_paused.json` stands. Steve2's own
   pause does not stop Steve1. `testq.py resume --lane stevedesktop.b` lifts Steve2's own pause.
+- **steve2-off-while-the-games-share-a-log.** `steve2.on` drives Steve2 only while Steve2 expects a RimWorld before
+  1.7 (`game_version.expected_for("Steve2")`). From 1.7 on, both games write one Player.log in the Windows user's
+  LocalLow, and the second game's start truncates the first game's live log (measured 2026-12-04,
+  `design/specs/2026-12-03-rimworld-1-7-move/probes/jbt17/README.md`). A version that cannot be read also keeps
+  Steve2 off. The games reading then names Steve2 `off`, with the reason in `why`.
 - **steve2-stop-file-wins.** `steve2.stop` beside `steve2.on` stops new admissions to Steve2; a running Steve2 job
   is still reconciled to `done/`.
 - **steve2-command-carries-its-game.** The remote command for Steve2 runs in `runner_b`, evaluates

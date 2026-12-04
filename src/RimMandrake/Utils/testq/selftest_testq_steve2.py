@@ -59,6 +59,10 @@ class Rig:
         open(p("fake_ssh.py"), "w").write(FAKE_SSH)
         open(p("mock.py"), "w").write(MOCK)
         open(p("ledger", "events.jsonl"), "w").close()
+        # Steve2 on a version with its own Player.log (1.6), so the two-game promises below model a machine whose two
+        # games keep their logs apart; t_steve2_off_while_the_games_share_a_log points this at a 1.7 file of its own
+        json.dump({"games": {"Steve2": "1.6"}}, open(p("versions_own_logs.json"), "w"))
+        json.dump({"games": {"Steve2": "1.7"}}, open(p("versions_shared_log.json"), "w"))
         self.env = {k: v for k, v in os.environ.items()
                     if k not in ("RM_HOST_GUARD_GEN", "RIMFLOW_SEAT", "TESTQ_UNIT", "RM_GAME_INSTANCE")
                     and not k.startswith(("TESTQ_", "GABP_"))}
@@ -73,7 +77,7 @@ class Rig:
             TESTQ_CMD_STATUS="echo 'running pid=4242'", TESTQ_CMD_PROBE="true", TESTQ_CMD_MAPS="true",
             TESTQ_CMD_RESETREPAIR="true", TESTQ_CMD_BRIDGE="true",
             RIMFLOW_LEDGER=p("ledger", "events.jsonl"), RM_HOST="archmagi", RM_GAME_USERDATA=self.tmp,
-            TESTQ_LEDGER_EVENTS=p("ledger"), MOCK_SLEEP="4")
+            TESTQ_LEDGER_EVENTS=p("ledger"), MOCK_SLEEP="4", RM_GAME_VERSIONS_FILE=p("versions_own_logs.json"))
         sha = subprocess.run(["git", "-C", REPO, "merge-base", "HEAD", "origin/main"], capture_output=True,
                              text=True).stdout.strip()
         self.sha = sha
@@ -189,6 +193,33 @@ def t_two_jobs_run_at_once_one_per_game(r):
     check(dh == ["stevedesktop", "stevedesktop.b"] and rh == ["stevedesktop", "stevedesktop.b"],
           "two-jobs-run-at-once-one-per-game: each result lands in done/ with its own host (record %s, result %s)" % (
               dh, rh))
+    r.reset()
+
+
+def t_steve2_off_while_the_games_share_a_log(r):
+    """RimWorld 1.7 writes one Player.log per Windows user and the second game's start truncates the first's (measured
+    on SteveDesktop 2026-12-04, design/specs/2026-12-03-rimworld-1-7-move/probes/jbt17/README.md): steve2.on does not
+    drive Steve2 while Steve2 expects 1.7 or later, and a version that cannot be read keeps Steve2 off too."""
+    for label, vfile in (("Steve2 expects 1.7", r.p("versions_shared_log.json")),
+                         ("the version file is unreadable", r.p("no_such_versions.json"))):
+        if vfile.endswith("no_such_versions.json"):
+            open(vfile, "w").write("{not json")
+        open(r.p("queue", "steve2.on"), "w").close()
+        a, b = r.job(), r.job()
+        r.tq("tick", RM_GAME_VERSIONS_FILE=vfile)
+        run = [x for x in (a, b) if r.where(x) == "running"]
+        check(len(run) == 1 and (r.rec(run[0]).get("host") or "stevedesktop") == "stevedesktop",
+              "steve2-off-while-the-games-share-a-log: %s -> one job admitted, to Steve1 (%s)" % (
+                  label, [(r.where(x), r.rec(x).get("host")) for x in (a, b)]))
+        got = r.py("import testq; print(json.dumps(testq.steve2_on()))", RM_GAME_VERSIONS_FILE=vfile)
+        check(got is False, "steve2-off-while-the-games-share-a-log: %s -> steve2_on() is False (%s)" % (label, got))
+        r.drain()
+        r.reset()
+    got = r.py("import testq; print(json.dumps(testq.steve2_on()))")
+    check(got is False, "steve2-off-while-the-games-share-a-log: with no steve2.on Steve2 stays off (%s)" % got)
+    open(r.p("queue", "steve2.on"), "w").close()
+    got = r.py("import testq; print(json.dumps(testq.steve2_on()))")
+    check(got is True, "steve2-off-while-the-games-share-a-log: Steve2 on 1.6 (own log) with steve2.on is driven (%s)" % got)
     r.reset()
 
 
@@ -538,7 +569,7 @@ def main():
     for t in (t_a_test_worker_never_writes_this_machines_real_list, t_steve2_reads_its_own_install, t_site_saves_reach_steve2,
               t_steve_games_load_archbigs_def_set, t_steve2_command_carries_its_game, t_steve2_worker_is_a_steve_lane, t_steve2_results_are_steve_results,
               t_fault_drain_waits_for_both_workers, t_filler_fills_an_idle_game, t_visit_feed_one_mod_per_game,
-              t_steve2_off_by_default, t_two_jobs_run_at_once_one_per_game,
+              t_steve2_off_by_default, t_two_jobs_run_at_once_one_per_game, t_steve2_off_while_the_games_share_a_log,
               t_steve2_respects_the_machine_pause_and_its_own, t_steve2_stop_file_wins,
               t_a_tick_with_both_games_busy_writes_the_reading, t_a_proof_that_crashes_is_unmeasured_not_fail,
               t_the_promise_reading_goes_stale_only_for_a_free_game_beside_work):

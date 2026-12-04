@@ -25,6 +25,12 @@ QUEUE = os.path.join(TMP, "queue")
 os.environ["TESTQ_QUEUE"] = QUEUE
 for k in ("RM_HOST_SWITCH_FILE", "TESTQ_UNIT"):
     os.environ.pop(k, None)
+# Steve2 on a version with its own Player.log (1.6): on 1.7 the two games share one log and steve2.on drives nothing
+# (testq.steve_games_share_a_log), and this page's promise is about two games that can both work
+os.makedirs(TMP, exist_ok=True)
+with open(os.path.join(TMP, "versions_own_logs.json"), "w") as _f:
+    json.dump({"games": {"Steve2": "1.6"}}, _f)
+os.environ["RM_GAME_VERSIONS_FILE"] = os.path.join(TMP, "versions_own_logs.json")
 sys.path.insert(0, HERE)
 import testq as T  # noqa: E402
 

@@ -153,8 +153,31 @@ def on_steve(host):
     return (host or STEVE) in STEVE_HOSTS
 
 
+# RimWorld 1.7 writes Player.log under the Windows user's LocalLow and nothing moves it (Bootstrap.ResolveLogDataRoot;
+# -logfile and -savedatafolder do not), and a second game's start truncates the first game's live log (Waylith
+# FileLog.StartLocked). Both Steve games run as one Windows user, so from 1.7 on they share one log: Steve1's verdict
+# evidence and its bridge token (game a finds it only in that log) are wiped by Steve2's start. Measured on SteveDesktop
+# 2026-12-04: design/specs/2026-12-03-rimworld-1-7-move/probes/jbt17/README.md.
+SHARED_LOG_FROM = (1, 7)
+
+
+def steve_games_share_a_log():
+    """True when Steve2 expects RimWorld SHARED_LOG_FROM or later (game_version.expected_for), so the two Steve games
+    write one Player.log. A version that cannot be read is True: two games on one log void each other's evidence."""
+    try:
+        if os.path.dirname(HERE) not in sys.path:
+            sys.path.append(os.path.dirname(HERE))      # src/RimMandrake/Utils, game_version's home
+        import game_version
+        major, minor = (int(x) for x in game_version.expected_for(GAME_NAMES[STEVE2]).split("."))
+    except Exception:  # noqa: BLE001 - CouldNotLook, an import or a malformed value: fail closed, Steve2 stays off
+        return True
+    return (major, minor) >= SHARED_LOG_FROM
+
+
 def steve2_on():
-    return os.path.exists(q("steve2.on")) and not os.path.exists(q("steve2.stop"))
+    """Steve2 is driven while QHOME/steve2.on exists, steve2.stop does not, and the two games keep their logs apart."""
+    return (os.path.exists(q("steve2.on")) and not os.path.exists(q("steve2.stop"))
+            and not steve_games_share_a_log())
 
 
 def steve_lanes():
@@ -827,6 +850,9 @@ def games_reading():
                                            "sent": run[0].get("sent")}
             elif host == STEVE2 and not steve2_on():
                 games[GAME_NAMES[host]] = {"state": "off"}
+                if os.path.exists(q("steve2.on")) and not os.path.exists(q("steve2.stop")):
+                    games[GAME_NAMES[host]]["why"] = ("the Steve games share one Player.log on RimWorld %d.%d or later "
+                                                      "(testq.steve_games_share_a_log)" % SHARED_LOG_FROM)
             elif paused() or paused(host):
                 games[GAME_NAMES[host]] = {"state": "paused"}
             else:
