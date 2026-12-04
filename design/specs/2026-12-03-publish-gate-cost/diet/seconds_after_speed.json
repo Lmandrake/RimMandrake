@@ -1,0 +1,13 @@
+{
+ "src/RimMandrake/rimflow/selftest_control_settings.py": 76.4,
+ "src/RimMandrake/rimflow/selftest_maturation_dispatch.py": 43.3,
+ "src/RimMandrake/rimflow/selftest_list_dispatch.py": 41.2,
+ "src/RimMandrake/rimflow/selftest_maturation_autonomy.py": 2.4,
+ "src/RimMandrake/rimflow/selftest_one_live_run_per_mod.py": 1.5,
+ "src/RimMandrake/rimflow/selftest_settings_legacy_readers.py": 83.9,
+ "src/RimMandrake/rimflow/selftest_holder_live_brief.py": 1.0,
+ "src/RimMandrake/rimflow/selftest_pipeline_pause.py": 12.0,
+ "src/RimMandrake/rimflow/selftest_mod_model_pin.py": 21.0,
+ "src/RimMandrake/rimflow/selftest_live_kinds.py": 35.0,
+ "src/RimMandrake/rimflow/selftest_lane_sweep.py": 50.0
+}

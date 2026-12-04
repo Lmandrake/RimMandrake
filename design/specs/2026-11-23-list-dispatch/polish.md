@@ -1,1 +1,2 @@
 # polish: the Workshop Pipeline's Waiting, Ready and Work stages (list_dispatch.py)
+- `src/RimMandrake/rimflow/list_dispatch.py` `host_facts`: no case reads the host's own count of live runs (`run_host.live_units`); a plant that kept the lane's count stayed green (2026-12-04, item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED). A case with a runner that reports more runs than the lane recorded.
