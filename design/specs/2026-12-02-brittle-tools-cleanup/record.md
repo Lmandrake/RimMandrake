@@ -375,3 +375,13 @@ Fixed: 0df1f0d9327
 - **Cost:** A live pass waited; the builder run repaired the tool before it could launch.
 - **Act then:** The Ignition builder repaired `install()` test first (`selftest_game_instance` case `kept_copy_outlives_a`); the version guard is item `RIMMANDRAKE_PROTECT_ONE_SIX_GAMES_STEAM_UPDATED_ARCHBIG`.
 - **Tools:** `src/RimMandrake/Utils/game_instance.py launch`.
+
+### The ticket lane rings for a ticket that is already done
+
+- **Form:** A monitor reads the outcome check of a closed ticket and reports the ticket as work that no program can close.
+- **Seen:** 2026-12-03, 8:19 PM PST, Archmagi. `list_dispatch` wrote `NEEDS CONDUCTOR ... LIVE_RESTORE_RM_POOL_ROOM: no program
+  can close it`. The ticket read `done` (closed at `82f94ab304`), and `rimflow wait` refused it for that reason. SteveDesktop's
+  pool read SHORT by one run again (9 of 10, 20.3 GB free against a 12 GB floor) because two live runs held full clones.
+- **Cost:** One watcher event and one diagnosis by the Conductor, about four minutes.
+- **Act then:** None on the ticket. The reading clears when the two runs return their clones.
+- **Tools:** `src/RimMandrake/rimflow/list_dispatch.py`, the promise check of `rm-deadman`.
