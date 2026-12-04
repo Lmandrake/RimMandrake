@@ -63,7 +63,7 @@ def _fetch(host, path, runner):
     err = (r.stderr or b"").decode(errors="replace").strip()
     if r.returncode == 1 and "No such file" in err:
         return None, "absent"
-    return None, "ssh %s exited %d: %s" % (host, r.returncode, err[:200])
+    return None, "ssh %s exited %d: %s" % (host, r.returncode, err)
 
 
 def _object(data, name):
