@@ -73,6 +73,10 @@ A check holds a place inside a budget by its record: real catches per second of 
   the one fix ticket of that check (a fixed name per check, `RIMMANDRAKE_FIX_TIP_CHECK_RED_<hash>`), and offers the
   revert: the commits of the range that touch the check or its inputs, as one `git revert --no-edit <sha>...` line in
   the alarm, the ticket and the reading. The tip check never reverts by itself.
+- **tip_check_runs_under_the_door_bypass.** The door's bypass (`publish.door_bypass`: the `RM_PUBLISH_SKIP_*`
+  variables or the host file, on the owner's order of 2026-12-04 8:13 AM PST) skips the door's checks only. The tip
+  check selects and runs the range's checks under it. `RM_PUBLISH_MEASURE_PAST_BYPASS=<reason>` makes one publish run
+  its checks past the bypass, to measure the door; it only ever runs more checks, never fewer.
 - **tip_check_starts_the_pointer.** With no pointer yet, the first finished pass sets it to its tip, and every red of
   that pass is recorded as red on main (no baseline exists to call it new).
 - **runner_clone_runs_verified_code.** A runner clone (one marked by `verified_pointer.py mark <clone>`, the clone that

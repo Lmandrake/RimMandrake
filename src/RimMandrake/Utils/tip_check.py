@@ -216,7 +216,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
             reading["could_not_look"] = "origin/main checkout: %s" % e
             return
         cfg, pcfg = P._committed(tree, P.TREE_CHECKS), P.pipeline_cfg(tree)
-        tree_sel = P._tree_selected(tree, changed, cfg, (base, None), committed=True) if cfg else []
+        tree_sel = P._tree_selected(tree, changed, cfg, (base, None), committed=True, bypass=False) if cfg else []
         pipe_sel = P.selected_pipeline(tree, changed, pcfg, (base, None), "HEAD") if pcfg else []
         rows = {}
         for c in tree_sel:
@@ -317,6 +317,8 @@ def main(argv=None):
         print(json.dumps(doc, indent=1, sort_keys=True) if doc else "no reading: %s" % why)
         return 0 if doc else 3
     P.install_term_handlers()
+    for k in P.SKIP_VARS:       # the door's bypass is the door's: the tip check runs what the door skipped
+        os.environ.pop(k, None)
     on, why = TB.setting()
     if not on:
         print("tip_check: the test budgets are off (%s); the tip check still runs and keeps the pointer" % why)

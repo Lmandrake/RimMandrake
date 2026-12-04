@@ -1179,11 +1179,12 @@ def changed_modes(top, base):
     return modes
 
 
-def _tree_selected(top, changed, cfg, base, *, committed):
-    """-> the whole-tree checks the change selects ([] when none or skipped; the reason is printed)."""
+def _tree_selected(top, changed, cfg, base, *, committed, bypass=True):
+    """-> the whole-tree checks the change selects ([] when none or skipped; the reason is printed). bypass=False: the
+    door's bypass does not apply (the tip check runs what the door skipped: tip_check_runs_under_the_door_bypass)."""
     if not cfg or changed == [] or (changed and runs_no_tree_check(top, changed, cfg.get("skip_when_only", ()))):
         return []
-    skip = door_bypass("RM_PUBLISH_SKIP_TREE_CHECKS", top)
+    skip = door_bypass("RM_PUBLISH_SKIP_TREE_CHECKS", top) if bypass else ""
     if skip:
         print("tree checks SKIPPED by RM_PUBLISH_SKIP_TREE_CHECKS: %s" % skip)
         return []
@@ -1575,6 +1576,10 @@ def pipeline_checks(top, changed, gate=None):
 DOOR_READS = "door-reads"     # under RM_ROOT: each pipeline test's records of its last green runs, one per tree (door_reads.py)
 DOOR_REFRESH_STATE = os.path.join("door-reads-refresh", "state.json")
 DOOR_BYPASS_FILE = os.path.expanduser("~/.local/state/rimmandrake/publish_bypass")
+# its reason: one publish runs its checks past the bypass, to measure the door (the Conductor's act ct_000610 of
+# 2026-12-04: "Measure your three real publishes with RM_PUBLISH_SKIP unset and with a tree outside the bypass"). It
+# only ever runs more checks than the bypass, never fewer.
+MEASURE_PAST_BYPASS = "RM_PUBLISH_MEASURE_PAST_BYPASS"
 
 
 def door_bypass(env_name, top):
@@ -1582,6 +1587,8 @@ def door_bypass(env_name, top):
     file DOOR_BYPASS_FILE (its first line is the reason): the owner's order of 2026-12-04 8:13 AM PST, "Bypass all publish
     tests until the budget code passes and a smaller set of tests are selected and in place." Delete the file to end the
     bypass. The file is not read for a tree under the temp folder, so the door's own selftests still see their checks."""
+    if os.environ.get(MEASURE_PAST_BYPASS, "").strip():    # one measured publish runs its checks (never fewer)
+        return ""
     skip = os.environ.get(env_name, "").strip()
     if skip:
         return skip

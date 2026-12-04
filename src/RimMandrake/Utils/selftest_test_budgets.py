@@ -400,6 +400,18 @@ def t_tip_check_retries_deadline_cut_alone():
        "the deadline-cut check next runs alone and can finish the pass: %s" % r2)
 
 
+def t_tip_check_runs_under_the_door_bypass():
+    fresh_root()
+    origin, clone = tip_fixture()
+    VP.write(git(clone, "rev-parse", "HEAD"), ROOT)
+    tip = land(clone, "good again", "a change the door skipped")
+    with mock.patch.dict(os.environ, {"RM_PUBLISH_SKIP_TREE_CHECKS": "the owner's bypass",
+                                      "RM_PUBLISH_SKIP_PIPELINE_CHECKS": "the owner's bypass"}):
+        reading, out = run_tip(clone, [])
+    ok(reading["ran"] == ["check_a.py"] and reading["moved"], "the door's bypass does not empty the tip check: %s %s"
+       % (reading["ran"], out[-300:]))
+
+
 def t_tip_check_red_holds_the_pointer():
     fresh_root()
     origin, clone = tip_fixture()
@@ -615,7 +627,7 @@ def t_record_counts_catches_not_noise():
 def main():
     tests = [t_door_fits_its_budget, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
              t_door_cuts_a_check_at_the_budget, t_a_red_at_the_door_still_refuses, t_budget_waits_for_the_pointer,
-             t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer,
+             t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer, t_tip_check_runs_under_the_door_bypass,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code, t_runner_sync_is_one_command,
              t_runner_sync_reports_overlay_write_failure, t_nightly_ends_a_running_mod_test_at_the_deadline,
              t_nightly_fits_one_hour, t_left_out_goes_to_the_weekly_pass, t_weekly_service_reports_failure,
