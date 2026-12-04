@@ -1,13 +1,13 @@
 {
  "_view": {
-  "body_sha256": "b3d1b7e9fe4cec5ed696472bf7c5bdedde62d02c7a8d971f4acae40307a232e7",
+  "body_sha256": "447f0321ce558eba36fc938e9d5702367716ddb0c9ba8b270b3c87f9da12f5c7",
   "reducer": 1,
   "shards": {
    "BACKFILL": 52164,
    "DISPATCH": 5580,
    "HOLDER.run-1796262080": 2188,
    "HOLDER.run-1796403488": 3713,
-   "HOLDER.run-1796416660": 1046
+   "HOLDER.run-1796416660": 1711
   }
  },
  "state": {
@@ -309,7 +309,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 109,
+  "events": 110,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -650,7 +650,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-04T20:54:52Z",
+   "last": "2026-12-04T20:57:49Z",
    "lease": "run-1796416660",
    "released": false,
    "token": 4
@@ -677,7 +677,16 @@
   "stage": "in_game",
   "superseded": [],
   "tests": [],
-  "traps": {},
+  "traps": {
+   "trap:ash-burial-keeps-sand-eligibility": {
+    "by": "HOLDER.run-1796416660",
+    "status": "noted",
+    "text": "Ash keeps Moving Dunes' sand eligibility (plan.md §Scope): nothing in the home area, storage, forbidden or reserved is buried. An ash scene stages its stacks out of the home area (OutsideHome fixture); 'nothing buried' on a staged home area is SITE, never MOD (0187fe65 vs b7f57b81).",
+    "ts": "2026-12-04T20:57:49Z",
+    "version": "0.1.0",
+    "where": "Source/Game/HeatAshSky.cs BuryAt; scenes/sc_ash.py"
+   }
+  },
   "version": "0.1.0"
  }
 }

@@ -1,7 +1,7 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":5580,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":1046} body_sha256=bde2894969e6a5adda937ad986b7d6a54c8f752ba3cef59f8cdedc788c7dea61 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":5580,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":1711} body_sha256=935e250d428a15daaf167b7bee476b2ccd01bd13a92b279d9b30e8261d1c805d -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 109 events in 5 shards · reducer 1
-holder lease run-1796416660, token 4, last active 2026-12-04T20:54:52Z
+version 0.1.0 · stage in_game · 110 events in 5 shards · reducer 1
+holder lease run-1796416660, token 4, last active 2026-12-04T20:57:49Z
 holder session 4e7ab0a1-51ed-439f-b6c0-2643cbd54ae0, context 443144 of ceiling 400000 — ROTATE DUE
 
 ## Last checkpoint (HOLDER.run-1796416660, 2026-12-04T20:54:52Z)
@@ -44,7 +44,8 @@ holder session 4e7ab0a1-51ed-439f-b6c0-2643cbd54ae0, context 443144 of ceiling 4
   accept: none, an owed design text
   holder: 'FlowWorks: Earth & Water' and 'Ignition: Fire & Air' (adc34f981189)
 
-## Traps (0) — what a reader would otherwise get wrong
+## Traps (1) — what a reader would otherwise get wrong
+- trap:ash-burial-keeps-sand-eligibility (Source/Game/HeatAshSky.cs BuryAt; scenes/sc_ash.py): Ash keeps Moving Dunes' sand eligibility (plan.md §Scope): nothing in the home area, storage, forbidden or reserved is buried. An ash scene stages its stacks out of the home area (OutsideHome fixture); 'nothing buried' on a staged home area is SITE, never MOD (0187fe65 vs b7f57b81).
 
 ## Causes refuted (0) — do not chase these again
 
@@ -97,6 +98,6 @@ spend recorded: USD 0.00, 0 tokens
 - finding:RIMMANDRAKE_WRITE_IGNITION_SCOPE_MENU_FLOOR_THEN_EVERY_IDEA verified 4592166d8055bedde64369b965f03876b5a47489
 
 ## Left out
-- the full history: 109 events (views/history.md; never read whole)
+- the full history: 110 events (views/history.md; never read whole)
 
-cursor: t=2026-12-04T20:54:52Z.1796417692132870978 (modledger.py since --mod Ignition t=2026-12-04T20:54:52Z.1796417692132870978 prints what changed after this packet)
+cursor: t=2026-12-04T20:57:49Z.1796417869888750735 (modledger.py since --mod Ignition t=2026-12-04T20:57:49Z.1796417869888750735 prints what changed after this packet)
