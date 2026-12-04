@@ -122,9 +122,14 @@ def case_half_files_deleted_no_work(w):
     for n in os.listdir(d):
         if n != ".git":
             os.remove(os.path.join(d, n))
+    ino = os.stat(d).st_ino
     got, line = w.take("C_DELETED")
     check(got == d and w.usable(got) and not w.aside(w.retired, "C_DELETED"),
           "half-made (every file deleted): usable clone, nothing sent to retired-trees (%s)" % line[:120])
+    clones = Path(w.pool, "clones")
+    side = [clones / name for name in w.aside(clones, "C_DELETED.det.halfcheckout-")]
+    check(len(side) == 1 and side[0].stat().st_ino == ino and (side[0] / ".git").is_dir(),
+          "half-made (every file deleted): original clone moved intact beside the pool (%s)" % side)
 
 
 def case_half_with_commit(w):
