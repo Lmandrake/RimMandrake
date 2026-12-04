@@ -19,6 +19,8 @@ folder, and drive `Ticker` with a fixed clock, a recording killer and a fake ssh
   (`/home/mandrake/rm`: `.treecheck-slots`, `.check-slots`, as `publish.py` lays them out).
 - **a-main-repo-that-fetches.** The on-main looks read `origin/main` of one clone of the repo (the unit: the machine's
   `/home/mandrake/rm/dispatch`), fetched once per tick, and the publish's own clone (the git top of `/proc/<pid>/cwd`).
+  The merge base of the publish's HEAD is read against that freshly fetched main, not the publish clone's own
+  `origin/main`, which may be older (fresh read of `b50587ee5656`, repaired in `26d3893877f`).
 - **one-conductor-log.** Lines go to the Conductor log of the machine that has one (Archmagi,
   `detached_helper.conductor_log_path`). A machine with no Conductor log (SteveDesktop) keeps its lines in
   `RM_ROOT/.publish-watchdog/outcomes.jsonl`, and Archmagi's tick relays them by ssh (`RELAY_HOSTS`, run_host's door).
@@ -64,6 +66,12 @@ folder, and drive `Ticker` with a fixed clock, a recording killer and a fake ssh
   outcome lines and its `reading.json` by ssh, and writes each line it has not relayed once (head `PUBLISH WATCHDOG`,
   `<host> (relayed): ...`). A host that cannot be read, or whose reading is older than 10 minutes, reads unknown: said
   once when it turns unknown, and once when it reads again.
+
+- **a-stale-relay-reading-is-unknown.** A host whose `reading.json` is missing, cannot be parsed, or is older than 10
+  minutes reads `unknown` in this machine's `reading.json` (`relayed.<host>`), while the outcome lines it holds are
+  still relayed. Found by the fresh read of `b50587ee5656` (it read "0 new line(s)"); repaired in `26d3893877f`.
+- **the-service-runs-a-watchdog-tick.** The shipped `rm-publish-watchdog.service` runs `publish_watchdog.py tick` with
+  the machine's `dispatch` clone as `--main-repo`. A unit that ran `show` would exit 0 and read nothing.
 
 ## LIMITS
 
