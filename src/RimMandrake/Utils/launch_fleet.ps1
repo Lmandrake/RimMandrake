@@ -248,7 +248,7 @@ $wt = "$env:LOCALAPPDATA\Microsoft\WindowsApps\wt.exe"
 # Sweep every fleet title, retired ones included, whatever -Seats names: a dead
 # window is dead. -Survey reports and stops; a real launch closes the dead.
 if (-not $Test) {
-    $freshTitles = if ($Fresh) { @($Seats | Where-Object { $titleFor.Contains($_) } | ForEach-Object { $titleFor[$_] }) } else { @() }
+    $freshTitles = if ($Fresh) { @($Seats | Where-Object { $place.Contains($_) } | ForEach-Object { $titleFor[$_] }) } else { @() }
     $closed = @()
     foreach ($name in $titleFor.Values) {
         foreach ($h in (Find-Fleet $name)) {

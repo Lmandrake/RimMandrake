@@ -36,7 +36,11 @@ def block(text, name):
 def parse(text):
     """-> (default seats list, titleFor dict, place key set), each None when its shape is not found."""
     m = re.search(r"\[string\[\]\]\$Seats\s*=\s*@\(([^)]*)\)", text)
-    seats = re.findall(r"'([^']+)'", m.group(1)) if m else None
+    # Match comments and quoted names in order so a comment cannot supply a seat.
+    seats = None
+    if m:
+        tokens = re.findall(r"#[^\r\n]*|'((?:''|[^'])*)'", m.group(1))
+        seats = [name.replace("''", "'") for name in tokens if name]
     tb = block(text, "titleFor")
     titles = dict(re.findall(r"^\s*([A-Z]+)\s*=\s*'([^']*)'", tb, re.M)) if tb is not None else None
     pb = block(text, "place")
@@ -63,6 +67,11 @@ def main():
         check(titles.get(t) == prof.tile_name_for(t),
               "%s's titleFor is the profile name %r (launcher has %r)" % (t, prof.tile_name_for(t), titles.get(t)))
         check(t in place, "%s has a placement rect in $place" % t)
+    commented = text.replace("'MESSENGER', 'BENCH'", "# 'MESSENGER',\n        'BENCH'")
+    commented_seats, _, _ = parse(commented)
+    check(commented != text and commented_seats is not None
+          and "MESSENGER" not in commented_seats and "BENCH" in commented_seats,
+          "a commented-out MESSENGER is absent from Seats")
     # the parser itself must see a planted fault: drop MESSENGER from each of the three in turn
     for what, bad in (("Seats", text.replace("'EMERGENCY', 'MESSENGER'", "'EMERGENCY'")),
                       ("titleFor", re.sub(r"^\s*MESSENGER\s*=\s*'MESSENGER'\s*$", "", text, flags=re.M)),
