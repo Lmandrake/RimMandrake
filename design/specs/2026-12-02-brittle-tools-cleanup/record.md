@@ -404,3 +404,10 @@ Fixed: 0df1f0d9327
 - **Cost:** A tracked file can change under a run that only asked how to use the tool.
 - **Act then:** None; the table was current. The fix is an argument parser that refuses an unknown flag.
 - **Tools:** `src/RimMandrake/Ignition/make_test_table.py`.
+
+### A green scene run with no overlay in its needs counts for no bar, and nothing says so until Stage 6
+
+- **Seen:** 2026-12-04, Archmagi, Ignition builder run. Every Ignition scene and dense scenario run since 2026-12-03 reads "NOT COUNTED" in the scene verdict ledger. `scene.open` sends the session overlay only when `needs` names one; Ignition's runners (`scenes/common.py` run, `scenes/dense.py` run) leave it out on a green run, so no `s.run` receipt holds `overlay`, and `scene_verdicts.bar_refusal` reads "the receipt does not establish its overlay stamp". Separately, one changing `s.raw` call (the dense runner's early-look `rimworld/save_game`) stamps the game process EXPLORED for its life, so every later run in that process is NOT COUNTED. The accept run, its judge (SUCCESS) and its live row all read as passes.
+- **Cost:** Six live passes of Ignition, each with SUCCESS scenarios, counted for no bar; the Stage 6 exit reads ZERO for every check.
+- **Act then:** Pass `needs["overlay"] = "none"` on every green run; keep changing raw calls out of acceptance scenes, or run them last in a fresh game process; read `scene_verdicts.py` before trusting a pass. The fix is `scene.open` refusing (or defaulting) a green accept run with no overlay in its needs, and the accept summary printing the ledger's reading beside the judge's.
+- **Tools:** `src/RimMandrake/Utils/scene.py` (open, raw), `src/RimMandrake/rimflow/scene_verdicts.py`, `src/RimMandrake/Ignition/scenes/common.py`, `src/RimMandrake/Ignition/scenes/dense.py`.
