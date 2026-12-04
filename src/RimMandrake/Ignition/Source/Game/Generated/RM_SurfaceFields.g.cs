@@ -88,6 +88,8 @@ namespace RimMandrake.Ignition
         public int[] litTick;
         /// <summary>the tick the moving front's DIRECT spread from a neighbouring burning cell lit this cell, -1 never (an ember landing is emberLitTick, never this)</summary>
         public int[] spreadLitTick;
+        /// <summary>the map x coordinate of the burning cell that supplied spreadLitTick, -1 unknown</summary>
+        public int[] spreadSourceX;
         /// <summary>a fire stands on the cell now (a vanilla Fire, or a declared fire Ignition runs at any height of the cell)</summary>
         public bool[] fireNow;
         /// <summary>the fuel wetness the IgnitionLaw eligibility reads at the cell now, 0 dry .. 1 soaked</summary>
@@ -168,6 +170,7 @@ namespace RimMandrake.Ignition
             if (gasDeadlifeDust == null || gasDeadlifeDust.Length != n) gasDeadlifeDust = new float[n];
             if (litTick == null || litTick.Length != n) litTick = new int[n];
             if (spreadLitTick == null || spreadLitTick.Length != n) spreadLitTick = new int[n];
+            if (spreadSourceX == null || spreadSourceX.Length != n) spreadSourceX = new int[n];
             if (fireNow == null || fireNow.Length != n) fireNow = new bool[n];
             if (wetness == null || wetness.Length != n) wetness = new float[n];
             if (loft == null || loft.Length != n) loft = new float[n];
@@ -200,6 +203,7 @@ namespace RimMandrake.Ignition
             for (int i = 0; i < n; i++) portShare[i] = -1;
             for (int i = 0; i < n; i++) litTick[i] = -1;
             for (int i = 0; i < n; i++) spreadLitTick[i] = -1;
+            for (int i = 0; i < n; i++) spreadSourceX[i] = -1;
             for (int i = 0; i < n; i++) emberLandTick[i] = -1;
             for (int i = 0; i < n; i++) refusedTick[i] = -1;
             for (int i = 0; i < n; i++) refusedReason[i] = -1;
@@ -235,6 +239,7 @@ namespace RimMandrake.Ignition
             System.Array.Clear(gasDeadlifeDust, 0, gasDeadlifeDust.Length);
             System.Array.Clear(litTick, 0, litTick.Length);
             System.Array.Clear(spreadLitTick, 0, spreadLitTick.Length);
+            System.Array.Clear(spreadSourceX, 0, spreadSourceX.Length);
             System.Array.Clear(fireNow, 0, fireNow.Length);
             System.Array.Clear(wetness, 0, wetness.Length);
             System.Array.Clear(loft, 0, loft.Length);
@@ -267,6 +272,7 @@ namespace RimMandrake.Ignition
             for (int i = 0; i < portShare.Length; i++) portShare[i] = -1;
             for (int i = 0; i < litTick.Length; i++) litTick[i] = -1;
             for (int i = 0; i < spreadLitTick.Length; i++) spreadLitTick[i] = -1;
+            for (int i = 0; i < spreadSourceX.Length; i++) spreadSourceX[i] = -1;
             for (int i = 0; i < emberLandTick.Length; i++) emberLandTick[i] = -1;
             for (int i = 0; i < refusedTick.Length; i++) refusedTick[i] = -1;
             for (int i = 0; i < refusedReason.Length; i++) refusedReason[i] = -1;

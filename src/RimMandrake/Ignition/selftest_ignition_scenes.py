@@ -337,13 +337,60 @@ class ReadingRegressions(unittest.TestCase):
                 self.assertEqual(row["verdict"], "INVALID")
                 self.assertNotEqual(K.verdict_of(rows), "PASS")
 
-    def test_fire_edge_each_two_wide_break_is_probed_on_both_rows(self):
-        """Fresh read of 169c559a2d7 (2026-12-04): direct spread confined to the second row of a two-wide break (the bare
-        lane's z11) passed bare_holds and spread_ember_apart, whose cells beyond the break lay on the first row only."""
+    def test_ash_shallow_sand_only_excuses_a_normal_reveal(self):
+        import sc_ash as ash
+
+        for phase in ("K3", "K5"):
+            prefix = phase + ".S1."
+            revealed = dict(ash.GOOD)
+            revealed.update({prefix + "cache": [], prefix + "sand": 0.20,
+                             prefix + "loose": ["thing:MealSurvivalPack105"]})
+            for overrides, expected in (
+                ({}, "INVALID"),
+                ({prefix + "cache": ash.GOOD[prefix + "cache"],
+                  prefix + "loose": ["thing:MealSurvivalPack777"]}, "FAIL"),
+                ({prefix + "loose": []}, "FAIL"),
+                ({prefix + "loose": ["thing:MealSurvivalPack777"]}, "FAIL"),
+                ({prefix + "count": 1}, "FAIL"),
+            ):
+                with self.subTest(phase=phase, overrides=overrides):
+                    rows = ash.decide(dict(revealed, **overrides))
+                    row = next(r for r in rows if r["id"] == "no_sand_payload_" + phase)
+                    self.assertEqual(row["verdict"], expected)
+
+    def test_fire_edge_ember_does_not_excuse_spread_across_the_bare_break(self):
         import sc_fire_edge as fe
+
+        readings = dict(fe.GOOD)
+        spread = [-1] * 4 + [4010] + [-1] * 3
+        ember = [-1] * 3 + [4000] + [-1] * 4
+        readings.update({"beyond.bare.spread": spread, "beyond.bare.ember": ember,
+                         "beyond.bare.lit": [max(a, b) for a, b in zip(spread, ember)],
+                         "beyond.bare.source_x": [-1] * 4 + [ORIGIN[0] + 31] + [-1] * 3,
+                         "station.origin_x": ORIGIN[0]})
+
+        def verdict():
+            return next(r["verdict"] for r in fe.decide(readings) if r["id"] == "bare_holds")
+
+        self.assertEqual(verdict(), "FAIL")
+        # A local spread from the ember-seeded far bank is allowed.
+        readings["beyond.bare.source_x"][4] = ORIGIN[0] + 35
+        self.assertEqual(verdict(), "PASS")
+
+    def test_fire_edge_each_two_wide_break_is_probed_on_both_rows(self):
+        import sc_fire_edge as fe
+
+        session = FakeSession()
+        fe.collect(session, K.Reader(session))
+        reads = set(session.reads)
         for lane, z in fe.LANES2.items():
-            with self.subTest(lane=lane):
-                self.assertEqual({c[1] for c in fe._beyond(lane)}, {z, z + 1})
+            first_x = 43 if lane == "foam" else 34
+            for field in ("spreadLitTick", "emberLitTick", "litTick"):
+                with self.subTest(lane=lane, field=field):
+                    for row in (z, z + 1):
+                        for x in range(first_x, first_x + 4):
+                            cell = (ORIGIN[0] + x, ORIGIN[1] + row)
+                            self.assertTrue(("map", S.mp(field, cell)) in reads, "missing %s at %s" % (field, cell))
 
     def test_breathing_lane_walls_are_staged_unowned(self):
         """A lane wall the player owns is a roof holder: vanilla's AutoBuildRoofAreaSetter marks the closed room it bounds for

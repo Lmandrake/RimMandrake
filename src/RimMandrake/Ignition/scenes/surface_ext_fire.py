@@ -11,6 +11,7 @@ MAP_FIELDS = {
                "declared source, a placed vanilla Fire), -1 never",
     "spreadLitTick": "int[] map-sized: the tick the moving front's DIRECT spread from a neighbouring burning cell lit this "
                      "cell, -1 never (an ember landing is emberLitTick, never this)",
+    "spreadSourceX": "int[] map-sized: the map x coordinate of the burning cell that supplied spreadLitTick, -1 unknown",
     "fireNow": "bool[] map-sized: a fire stands on the cell now (a vanilla Fire, or a declared fire Ignition runs at any "
                "height of the cell)",
     "wetness": "float[] map-sized: the fuel wetness the IgnitionLaw eligibility reads at the cell now, 0 dry .. 1 soaked",

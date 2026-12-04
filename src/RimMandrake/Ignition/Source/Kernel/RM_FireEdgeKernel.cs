@@ -299,7 +299,8 @@ namespace RimMandrake.Ignition
             double currentTick,
             WindSample wind,
             RM_IgnitionSettingsData settings = null,
-            Action<Cell2, BurnRecord> onIgnited = null)
+            Action<Cell2, BurnRecord> onIgnited = null,
+            Action<Cell2, Cell2> onSpread = null)
         {
             // When moving fire is switched OFF, do not advance the custom moving edge (vanilla fire takes over).
             if (settings != null && !settings.MovingFireEnabled)
@@ -332,7 +333,9 @@ namespace RimMandrake.Ignition
                         if (IsAvailable(map, ev.Target))
                         {
                             bool lit = Light(map, ev.Target, ev.When, _wind, 0.1, sourceBurn.Cause, sourceBurn.ActorId, onIgnited);
-                            if (!lit)
+                            if (lit)
+                                onSpread?.Invoke(ev.Source, ev.Target);
+                            else
                                 Plan(map, ev.Source, ev.Target, ev.When, _wind, 0.0);
                         }
                     }

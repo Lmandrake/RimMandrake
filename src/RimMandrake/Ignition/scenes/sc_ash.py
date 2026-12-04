@@ -323,7 +323,15 @@ def decide(readings):
                 lambda c, n, loose: len(c) == 1 and len(n) == 0 and loose == [],
                 "%s.S1.cache" % ph, "%s.S1.mounds" % ph, "%s.S1.loose" % ph)
         row, d = R.rows[-1], _sand(R, ph + ".S1.sand")
-        if row["verdict"] == "FAIL" and d is not None and d <= SAND_REVEAL:
+        prefix = ph + ".S1."
+        reveal_reads = [R.r.get(key, K.unread("never read")) for key in
+                        (prefix + "cache", prefix + "mounds", prefix + "loose", prefix + "count",
+                         _tid("S1"), "t0.S1.count")]
+        if (row["verdict"] == "FAIL" and d is not None and d <= SAND_REVEAL
+                and all(g["state"] == K.OK for g in reveal_reads)):
+            cache, mounds, loose, count, tid, original_count = (g["v"] for g in reveal_reads)
+            if cache or not _recovered(mounds, loose, count, tid, original_count):
+                continue
             row["verdict"], row["text"] = "INVALID", row["text"] + (" -- S1's vanilla sand fell to %.3f (reveal depth %.2f), and "
                                                                     "Ignition writes no sand after staging" % (d, SAND_REVEAL))
     # the K1-K3 rows read on a sweep that ended; a sweep still running makes them INVALID, never FAIL (pass 4)

@@ -79,6 +79,7 @@ def _beyond(lane):
 
 
 BEYOND = ("foil", "wet", "bare", "spent", "foam", "crewwet", "crewbare", "twin")
+BREAK_LANES = ("wet", "bare", "spent", "foam", "crewwet", "crewbare")
 WET_BREAK = [(32, 6), (33, 6), (32, 7), (33, 7)]
 SPENT_GAPS = [(x, z) for x in (30, 31, 34, 35) for z in (14, 15)]
 IGN_MAIN = [(X0, z) for z in list(LANES2.values()) + list(LANES1.values())]
@@ -159,9 +160,12 @@ def collect(s, rd):
     rd.cells("crew.fire", "fireNow", [(x, LANES1["crewwet"]) for x in range(X0, BRK)])
     K.play(s, 3200)                                                     # +5900: the breaks, before the gale
     rd.cells("ign.main", "litTick", IGN_MAIN)
+    rd.put("station.origin_x", K.ok(rd.at((0, 0))[0]))
     for lane in BEYOND:
         for f, key in (("spreadLitTick", "spread"), ("emberLitTick", "ember"), ("litTick", "lit")):
             rd.cells("beyond.%s.%s" % (lane, key), f, _beyond(lane))
+        if lane in BREAK_LANES:
+            rd.cells("beyond.%s.source_x" % lane, "spreadSourceX", _beyond(lane))
     rd.cells("break.wet.lit", "litTick", WET_BREAK)
     rd.cells("break.foil.spread", "spreadLitTick", [(32, 2), (33, 2)])
     rd.map_field("break.twin.spread", "spreadLitTick", (BRK, LANES1["twin"]))
@@ -207,8 +211,12 @@ def collect(s, rd):
 
 
 # ---------------------------------------------------------------- the pure half
-def _holds(spread, ember):
-    """No direct spread beyond the break, unless an ember lit the far side first (then the edge there is new)."""
+def _holds(spread, ember, source_x, far_x):
+    """Far-side direct spread must originate on that side, after an ember seeded it."""
+    if len(spread) != len(source_x):
+        return False
+    if any(t >= 0 and x < far_x for t, x in zip(spread, source_x)):
+        return False
     sp = [t for t in spread if t >= 0]
     if not sp:
         return True
@@ -235,7 +243,11 @@ def _apart(*a):
 
 
 def _bk(lane):
-    return "beyond.%s.spread" % lane, "beyond.%s.ember" % lane
+    return (*("beyond.%s.%s" % (lane, key) for key in ("spread", "ember", "source_x")), "station.origin_x")
+
+
+def _break_holds(lane, spread, ember, source_x, origin_x):
+    return _holds(spread, ember, source_x, origin_x + _beyond(lane)[0][0])
 
 
 # Rows no locked bar needs (live_plan.md, 2026-12-03; recorded on version/polish.md, "record:"): decided but not reported.
@@ -262,17 +274,17 @@ def decide(readings):
     R.check("foil_crosses", "the dry foil carries the front through x32-33 and beyond (not a dead source)",
             lambda b, lit: all(t >= 0 for t in b) and all(t >= 0 for t in lit), "break.foil.spread", "beyond.foil.lit")
     R.check("wet_holds", "the wet break does not burn and no direct spread passes it",
-            lambda bl, sp, em: all(t < 0 for t in bl) and _holds(sp, em), "break.wet.lit", *_bk("wet"))
-    R.check("bare_holds", "the bare break stops direct spread", _holds, *_bk("bare"))
-    R.check("spent_holds", "the spent (burned) band stops direct spread", _holds, *_bk("spent"))
-    R.check("foam_holds", "vanilla foam brakes the exposed grass: no direct spread past the foam", _holds, *_bk("foam"))
+            lambda bl, *reads: all(t < 0 for t in bl) and _break_holds("wet", *reads), "break.wet.lit", *_bk("wet"))
+    R.check("bare_holds", "the bare break stops direct spread", lambda *reads: _break_holds("bare", *reads), *_bk("bare"))
+    R.check("spent_holds", "the spent (burned) band stops direct spread", lambda *reads: _break_holds("spent", *reads), *_bk("spent"))
+    R.check("foam_holds", "vanilla foam brakes the exposed grass: no direct spread past the foam", lambda *reads: _break_holds("foam", *reads), *_bk("foam"))
     R.check("crew_water_job", "the crew's water order runs as the supported job (curJob RM_WetGround)",
             lambda j: j == "RM_WetGround", "crew.job")
     R.check("crew_wet_while_active", "the water took effect (wetness > 0) while the lane still burned upstream of it",
             lambda w, f: w > 0 and any(bool(x) for x in f), "crew.wet", "crew.fire")
     R.check("crew_wet_holds", "the crew-wetted strip does not burn and holds the front",
-            lambda bl, sp, em: bl < 0 and _holds(sp, em), "break.crewwet.lit", *_bk("crewwet"))
-    R.check("crew_bare_holds", "the crew-cut strip holds the front", _holds, *_bk("crewbare"))
+            lambda bl, *reads: bl < 0 and _break_holds("crewwet", *reads), "break.crewwet.lit", *_bk("crewwet"))
+    R.check("crew_bare_holds", "the crew-cut strip holds the front", lambda *reads: _break_holds("crewbare", *reads), *_bk("crewbare"))
     R.check("twin_crosses", "the same edge continues across the identical untreated strip",
             lambda b, lit: b >= 0 and all(t >= 0 for t in lit), "break.twin.spread", "beyond.twin.lit")
     R.check("spread_ember_apart", "every lit cell beyond a break records exactly one of direct spread and ember lighting",
@@ -332,6 +344,9 @@ def _good():
         else:
             g.update({"beyond.%s.spread" % lane: [-1] * n, "beyond.%s.ember" % lane: [-1] * n,
                       "beyond.%s.lit" % lane: [-1] * n})
+    for lane in BREAK_LANES:
+        g["beyond.%s.source_x" % lane] = [-1] * len(_beyond(lane))
+    g["station.origin_x"] = 100
     return g
 
 

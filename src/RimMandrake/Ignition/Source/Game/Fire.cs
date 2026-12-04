@@ -224,11 +224,14 @@ namespace RimMandrake.Ignition
             }
             putOut.Clear();
 
-            fireEdge.Step(gameMap, t, wind, S, (cell, burn) =>
+            fireEdge.Step(gameMap, t, wind, S, OnKernelIgnited, onSpread: (source, cell) =>
             {
                 int si = Idx(cell.X, cell.Y);
-                if (spreadLitTick[si] < 0 || burnedTick[si] >= 0 && spreadLitTick[si] < burnedTick[si]) spreadLitTick[si] = Now;
-                OnKernelIgnited(cell, burn);
+                if (spreadLitTick[si] < 0 || burnedTick[si] >= 0 && spreadLitTick[si] < burnedTick[si])
+                {
+                    spreadLitTick[si] = Now;
+                    spreadSourceX[si] = source.X;
+                }
             });
             EmitHearths(t);
             TickEmbers(t, before, wind);
@@ -363,6 +366,7 @@ namespace RimMandrake.Ignition
             LookInts(ref burnedTick, "fireBurnedTick", N, -1);
             LookInts(ref litTick, "fireLitTick", N, -1);
             LookInts(ref spreadLitTick, "fireSpreadLitTick", N, -1);
+            LookInts(ref spreadSourceX, "fireSpreadSourceX", N, -1);
             LookInts(ref emberLitTick, "fireEmberLitTick", N, -1);
             LookInts(ref emberLitSource, "fireEmberLitSource", N, -1);
             LookFloats(ref wetness, "fireWetness", N);
