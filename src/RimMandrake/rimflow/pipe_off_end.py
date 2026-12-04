@@ -16,6 +16,7 @@ import glob
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 import time
@@ -138,7 +139,7 @@ def check(end, root=CONCEPTS, items=None, runner=None):
         try:
             with open(newest, encoding="utf-8") as f:
                 ok = bool(READY_RX.search(f.read()))
-        except OSError as e:
+        except (OSError, UnicodeError) as e:
             return None, "could not look: %s (%s)" % (os.path.basename(newest), type(e).__name__)
         return ok, "%s: %s %s" % ("true" if ok else "false", os.path.basename(newest), "reads READY" if ok else
                                   "does not read READY")
@@ -221,8 +222,9 @@ def sweep(apply, now=None, root=CONCEPTS, items=None, runner=None):
                     out.append(r)
                     continue
                 r["lifted"] = True
-                r["undo"] = "undo: pipe off %s --why %s --end %s" % (s["scope"], json.dumps(s["why"]),
-                                                                     json.dumps(text_of(end)))
+                r["undo"] = "undo: " + shlex.join(
+                    ["pipe", "off", s["scope"], "--why", s["why"], "--end", text_of(end)]
+                )
         out.append(r)
     return out
 

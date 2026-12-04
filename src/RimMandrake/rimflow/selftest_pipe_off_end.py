@@ -10,6 +10,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace as NS
@@ -122,6 +123,37 @@ def t_an_unread_end_lifts_nothing():
     assert all(r["reading"].startswith("could not look") for r in out if r["end"] and r["end"]["kind"] == "closed")
 
 
+def t_undecodable_readiness_does_not_stop_the_sweep():
+    C, _ = fresh()
+    e = E()
+    root = tempfile.mkdtemp(dir=TMP)
+    path = _list(root, "GSS", "readiness.md", "READY\n")
+    with open(path, "ab") as f:
+        f.write(b"\x93")
+    C.switch("mod:GSS", True, "wait for readiness", extra={"end": e.parse("ready:GSS")})
+    C.switch("stage:6", True, "wait for A", extra={"end": e.parse("closed:A")})
+
+    by = {r["scope"]: r for r in e.sweep(apply=True, root=root, items=items(A="done"))}
+    assert by["mod:GSS"]["reading"].startswith("could not look:"), by
+    assert by["stage:6"].get("lifted"), by
+    assert [r["scope"] for r in C.switches()] == ["mod:GSS"], by
+
+
+def t_undo_preserves_literal_shell_arguments():
+    C, _ = fresh()
+    e = E()
+    why = "Waiting for $BUILD_ID"
+    end = 'cmd:test "$BUILD_ID" = nightly'
+    C.switch("stage:6", True, why, extra={"end": e.parse(end)})
+
+    row = e.sweep(apply=True, runner=lambda _cmd: 0)[0]
+    undo = row["undo"].removeprefix("undo: ")
+    # Capture the arguments without calling the live pipe.
+    shell = "pipe() { printf '%s\\n' \"$@\"; }\nBUILD_ID=nightly\n" + undo
+    args = subprocess.check_output(["sh", "-c", shell], text=True).splitlines()
+    assert args == ["off", "stage:6", "--why", why, "--end", end], args
+
+
 def t_his_holds_are_never_touched():
     C, _ = fresh()
     C.switch("mod:GSS", True, "his hold: x", layer="owner", said="hold it", extra={"end": {"kind": "cmd", "cmd": "true"}})
@@ -185,7 +217,6 @@ def _list(root, mod, rel, text, mtime=None):
 
 
 def _git(cwd, *args, when=None):
-    import subprocess
     env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
     if when is not None:
         env["GIT_AUTHOR_DATE"] = env["GIT_COMMITTER_DATE"] = "@%d +0000" % when
@@ -244,7 +275,6 @@ def t_the_newest_readiness_list_decides():
     assert e.newest_readiness("M", root) == a, e.newest_readiness("M", root)
     # a second read of unchanged lists asks git nothing (a git log walks history: the tick simulations read the lists
     # many times, and a publish's checks ran for minutes without this)
-    import subprocess
     real, calls = subprocess.run, []
     subprocess.run = lambda *a, **k: (calls.append(a), real(*a, **k))[1]
     try:
@@ -277,6 +307,7 @@ def t_the_newest_readiness_list_decides():
 def main():
     failed = 0
     tests = [t_an_end_is_parsed_or_refused, t_a_true_end_lifts_the_off, t_an_unread_end_lifts_nothing,
+             t_undecodable_readiness_does_not_stop_the_sweep, t_undo_preserves_literal_shell_arguments,
              t_his_holds_are_never_touched, t_every_off_shows_its_reason_age_and_end, t_the_tick_and_the_page_read_it,
              t_each_limit_names_its_danger, t_the_newest_readiness_list_decides]
     for t in tests:
