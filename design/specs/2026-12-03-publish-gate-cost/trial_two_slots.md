@@ -57,6 +57,8 @@ Item `RIMMANDRAKE_OPEN_GATE_CAPACITY_AND_TIP_VERIFIER_TONIGHT` (plan `03-merged.
 - Old trees on the 80 GB volume: `rm-treecheck-text` is gone. `/home/mandrake/rm/treecheck-kept/rm-treecheck-kept-0`
   (5.4 GB) is still held by a publish that started with one slot (pid 2908216, `lslocks`). It is removed when that publish
   lets go of its lock (below). Free at 9:34 PM PST: `/` 904 GB; `/home/mandrake/rm` 21 GB.
-- The removal waits in the transient unit `rm-old-kept0-remove.service` on SteveDesktop: `flock` on
-  `rm-treecheck-kept-0.lock`, then `rm -rf` of that tree. A publish that later starts with an old shell (no
-  `RM_TREECHECK_KEPT_ROOT`) can make the tree there again; `ls /home/mandrake/rm/treecheck-kept` shows it.
+- The first removal (9:43 PM PST) was undone at 9:47 PM PST: a helper run launched before the change still starts its
+  publishes with `RM_TREECHECK_SLOTS=1` and no `RM_TREECHECK_KEPT_ROOT` (its unit's environment), and such a publish
+  makes the tree there again. At 10:08 PM PST four runs carried the old settings. So the transient unit
+  `rm-old-trees-remove.service` on SteveDesktop waits until no process with the old settings is alive, then removes each
+  `rm-treecheck-*` tree in `/home/mandrake/rm/treecheck-kept` under its lock (`journalctl --user -u rm-old-trees-remove`).
