@@ -41,3 +41,14 @@ Cuisine/ColdStorage. Admission does not move it past intake.
   battery north REDO three times and owed (RIMMANDRAKE_REDO_MODERN_BATTERY_NORTH_VIEW_FAILED_JUDGE_THRICE); 4 look
   icons KEEP; 13 cold-storage renders of 2026-10-26 in the art store, never judged. Nothing installed in any mod.
   Detail: `kept_art.md`, `admission_proposal.md` §What exists.
+
+### 2026-12-04 6:25 AM PST, his finding at the Gimme Some Slack look on RimWorld 1.7: the battery's charge indicator (by BENCH)
+
+- His words: "Ugh. The new battery art we generated is beautiful, but the battery indicator itself is horrible from the
+  vanilla game. We will need to re-think battery indicators, but that is not part of this mod. That goes with the total
+  vanilla tech reskin project... whichever mod that landed in."
+- What he saw: the vanilla charge bar (a flat yellow rectangle in a grey frame) draws over the new Scrapper battery
+  picture and hides most of it. Capture: `design/concepts/MachineLooks/battery_indicator_his_capture_20261204.png`.
+- Home: this mod, Machine Looks, holds the reskin of vanilla electrical objects, and the battery leads it. The Designer's
+  first touch (RIMMANDRAKE_DESIGN_MACHINE_LOOKS_FIRST_TOUCH_BATTERY_LEADS) takes this as an input: each battery look
+  needs a charge indicator of its own that fits the picture. Not Gimme Some Slack work.
