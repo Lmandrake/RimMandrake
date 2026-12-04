@@ -107,7 +107,23 @@ def due_matches_verdict(call, retries):
     return wait >= 60 and abs(wait - want) <= 5 and abs(due - at - wait) <= 5
 
 
+def test_relative_output():
+    with tempfile.TemporaryDirectory(prefix="fjr_relative_") as d:
+        root = os.path.join(d, "repo")
+        tree(root, GOOD, 0)
+        script = os.path.join(root, "src", "RimMandrake", "Utils", "findings_judge.sh")
+        env = dict(os.environ, FINDINGS_JUDGE_OUT="judge-output", FINDINGS_JUDGE_RETRY="1")
+        p = subprocess.run(["bash", script], cwd=d, env=env, capture_output=True, text=True, timeout=120)
+        last = os.path.join(d, "judge-output", "last.json")
+        recorded = False
+        if os.path.isfile(last):
+            with open(last, encoding="utf-8") as f:
+                recorded = json.load(f)["ok"]
+        check("relative output is written under the caller's working directory", p.returncode == 0 and recorded)
+
+
 def test_script():
+    test_relative_output()
     rc, calls, retries, last = run(OUTAGE, 1)
     check("an account death schedules exactly one retry", len(calls) == 1 and len(retries) == 1)
     c = calls[0] if calls else ""

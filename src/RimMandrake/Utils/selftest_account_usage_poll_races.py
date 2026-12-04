@@ -263,5 +263,15 @@ outs[:] = [json.dumps({"loggedIn": True, "email": "a@x.test"}) + "\n" + SEP + "\
 fig, why = real_probe_remote("r1", "a@x.test", NOW)
 check("switch(c) control: a remote on the same login before and after reads", fig is not None, why)
 
+# Complete two overlapping polls in reverse start order.
+(au.DATA_DIR / "latest.json").unlink(missing_ok=True)
+older = au.record("one", NOW, "MEASURED", "older poll", "here", FIG, au.iso(NOW))
+newer = au.record("one", NOW + 60, "MEASURED", "newer poll", "here", FIG, au.iso(NOW + 60))
+au.write({"one": newer}, NOW + 60)
+au.write({"one": older}, NOW)
+check("a late older poll leaves the newer reading in latest.json", au.read_latest()["accounts"]["one"] == newer)
+series = [json.loads(line) for line in (au.DATA_DIR / "series.jsonl").read_text().splitlines()]
+check("both overlapping polls are appended to the series", series[-2:] == [newer, older])
+
 print(f"\n{len(FAILS)} failure(s)" if FAILS else "\nall passed")
 sys.exit(1 if FAILS else 0)

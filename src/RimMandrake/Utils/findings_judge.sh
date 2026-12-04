@@ -7,7 +7,8 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 OUT="${FINDINGS_JUDGE_OUT:-/mnt/d/ClaudeWork/rimmandrake/findings_judge}"
 MODEL="${FINDINGS_JUDGE_MODEL:-opus}"
-mkdir -p "$OUT"
+mkdir -p -- "$OUT" || exit 2
+OUT="$(CDPATH= cd -- "$OUT" && pwd)" || exit 2
 cd "$ROOT" || exit 2
 export AGENT_SEAT=BENCH RIMFLOW_SEAT=BENCH
 started="$(date -u +%Y-%m-%dT%H:%M:%SZ)"

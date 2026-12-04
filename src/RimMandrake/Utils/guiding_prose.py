@@ -395,7 +395,7 @@ def program_faults(path, text, sents, tree, lex, door="publish"):
                 closed = q.replace("state/items/", "state/items/closed/")
                 add(s, "dead-path", span, "the path does not exist; write %s" % (
                     "`%s`" % closed if closed != q and tree.path(closed) else "the path that does, or say that the file is gone"))
-        for i in ITEM_ID.findall(raw):
+        for i in ITEM_ID.findall(QUOTE.sub(" ", raw)):
             if tree.item(i) is False:
                 add(s, "dead-item", i, "the ledger holds no such item; write the id that it holds, or file it first")
     return out

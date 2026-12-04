@@ -95,8 +95,8 @@ def t_folders_are_named_in_words():
     got, _ = quiet(JT.folder_prefix, "Prose check", "design/RimMandrake/debug_process.md")
     check("a folder prefix is lower-case words and hyphens ending in -",
           got.startswith("prose-check-design-rimmandrake-debug-process-md") and re.fullmatch(r"[a-z0-9-]+-", got), got)
-    got, _ = quiet(JT.folder_prefix, "Prose check", "x" * 400)
-    check("a folder prefix holds at most %d characters and a dash" % JT.FOLDER_MAX, len(got) <= JT.FOLDER_MAX + 1, len(got))
+    got, _ = quiet(JT.folder_prefix, "Prose check", "analysis" * 10)
+    check("a folder prefix holds at most 60 characters including the dash", len(got) <= 60 and got.endswith("-"), got)
 
 
 def t_the_shell_door():

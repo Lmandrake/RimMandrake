@@ -94,7 +94,7 @@ def folder_prefix(intention, detail=None):
     """-> a tempfile prefix in lower-case words and hyphens, from the checked title, ending in `-`."""
     t = title(intention, detail, _depth=3)
     slug = "-".join(w.lower() for w in _TOKEN.findall(t))
-    return slug[:FOLDER_MAX].rstrip("-") + "-"
+    return slug[:FOLDER_MAX - 1].rstrip("-") + "-"
 
 
 def main(argv=None):

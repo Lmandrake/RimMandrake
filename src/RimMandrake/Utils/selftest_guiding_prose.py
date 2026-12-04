@@ -169,6 +169,8 @@ BAD = ("It should be run by then, see above, and this is currently in progress o
        "anyone about since the belt started")
 EXEMPT = [
     ("a one-line owner quote", 'The owner, 2026-11-23: *"%s."*\n' % BAD),
+    ("a missing item id inside a quote",
+     'The owner said "Read the item RIMMANDRAKE_PLANT_NO_SUCH_ITEM_EVER_FILED."\n'),
     ("a plain quote", 'He said "%s."\n' % BAD),
     ("a quote over lines", 'The owner: *"It should be run,\nsee above, and this is currently in progress\non the belt."*\n'),
     ("a quote with a quote inside", 'The owner: *"It should run "now" on the belt. It is in progress."*\n'),

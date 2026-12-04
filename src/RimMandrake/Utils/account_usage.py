@@ -587,9 +587,16 @@ def write(recs: dict, now: float) -> None:
     with open(DATA_DIR / "series.jsonl", "a") as fh:
         for r in recs.values():
             fh.write(json.dumps(r, sort_keys=True) + "\n")
-    tmp = DATA_DIR / f"latest.json.{os.getpid()}.tmp"
-    tmp.write_text(json.dumps({"schema": SCHEMA, "updated": iso(now), "accounts": recs}, indent=1, sort_keys=True))
-    tmp.replace(DATA_DIR / "latest.json")
+    updated = iso(now)
+    with (DATA_DIR / ".latest.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        latest = (read_latest() or {}).get("updated")
+        latest_at = epoch(latest)
+        if latest_at is not None and latest_at > epoch(updated):
+            return
+        tmp = DATA_DIR / f"latest.json.{os.getpid()}.tmp"
+        tmp.write_text(json.dumps({"schema": SCHEMA, "updated": updated, "accounts": recs}, indent=1, sort_keys=True))
+        tmp.replace(DATA_DIR / "latest.json")
 
 
 def read_latest() -> dict | None:

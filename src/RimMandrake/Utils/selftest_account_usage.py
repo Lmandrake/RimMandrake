@@ -201,6 +201,8 @@ check("carry: after the week resets it is UNMEASURED, not the old percent", r3["
 lines = (ROOT / "data" / "series.jsonl").read_text().splitlines()
 check("series: one line per account per poll", len(lines) == 4 * 5, len(lines))
 check("series: every line parses with schema 1", all(json.loads(x)["schema"] == 1 for x in lines))
+# The reader fixture returns to NOW after the poll cases advanced the clock.
+(au.DATA_DIR / "latest.json").unlink()
 au.write({"one": au.record("one", NOW, "MEASURED", "m", "here", FIG, au.iso(NOW))}, NOW)
 st = au.read_now(NOW + 3600)
 d = st["accounts"]["one"]
