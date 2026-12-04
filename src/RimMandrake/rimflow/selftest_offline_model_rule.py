@@ -16,6 +16,7 @@ Each check prints what it read.
 """
 import glob
 import os
+import subprocess
 import re
 import shutil
 import sys
@@ -40,6 +41,15 @@ def check(ok, what):
 
 with open(RESCUE, encoding="utf-8") as fh:
     rescue = fh.read()
+# the import reads no builder.md: read at import, the role text tied every test that imports maturation to every edit of
+# builder.md at the publish door (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
+_probe = ("import sys\nsys.path.insert(0, %r)\nopened = []\n"
+          "sys.addaudithook(lambda e, a: opened.append(a[0]) if e == 'open' and isinstance(a[0], str) and "
+          "a[0].endswith('builder.md') else None)\nimport maturation, maturation_autonomy\nprint(len(opened))\n" % HERE)
+_r = subprocess.run([sys.executable, "-c", _probe], capture_output=True, text=True)
+check(_r.returncode == 0 and _r.stdout.strip() == "0",
+      "importing maturation and maturation_autonomy reads no builder.md (rc %d, opens %r)" % (_r.returncode,
+                                                                                            _r.stdout.strip()))
 block = getattr(M, "OFFLINE_MODEL", "")
 check(bool(block), "maturation.OFFLINE_MODEL exists (%d chars)" % len(block))
 check(bool(block) and block in rescue, "the builder role builder.md carries the block in place")

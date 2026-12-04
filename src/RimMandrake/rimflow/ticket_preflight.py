@@ -293,8 +293,10 @@ def _child(decls, bad, live_tiers, live_mods, paths, defs, src, tiers, ctx, emit
                 "keep `def:` if it exists today, `new-def:` if this ticket creates it", origin=guess(o, o2))
 
     t0 = time.perf_counter()
-    tracked, why = _load("paths", paths, _git_paths)
-    tracked, tracked_dirs = _path_sets(tracked) if tracked is not None else (None, None)
+    tracked, tracked_dirs, why = None, None, None
+    if any(k in ("file", "new") for k, *_ in decls):    # only B1 reads the list: a ticket with no path lists nothing
+        tracked, why = _load("paths", paths, _git_paths)
+        tracked, tracked_dirs = _path_sets(tracked) if tracked is not None else (None, None)
     for k, v, _n, org, _r in decls:
         if k not in ("file", "new"):
             continue

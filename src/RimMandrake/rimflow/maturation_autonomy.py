@@ -2485,15 +2485,24 @@ def live_rules(purpose, mod, seat="BENCH"):
 # the offline half of a road-back item (RIMMANDRAKE_CLOSE_OFFLINE_STAGE_ITEMS_OFFLINE_GAME_WAS_DEMANDED; spec Stage 3 exit and
 # Stage 6 road back): it closes on an offline test; it runs no live test, and records its in-game check UNRUN for the
 # next live pass (owner, 2026-12-03; M.FIXER_LIVE_RULE)
-OFFLINE_CLOSE = (
-    "The item closes on its OFFLINE acceptance test (an offline test that fails on the old code, written first, run "
-    "and seen passing on the fix). Its in-game check (the test table's stage-6 id) is not run here: record it UNRUN for "
-    "the next live pass with its exact command, `python3 "
-    "src/RimMandrake/rimflow/maturation.py unrun %(mod)s --item %(item)s --check <the test table's stage-6 id> --command "
-    "\"<its exact live command>\" --offline \"<the offline test>\" --sha <the sha it is green at>`. Land "
-    "`design/concepts/%(mod)s/version/in_game/unrun.jsonl` with the fix, then close the item. If "
-    "no offline test can show the fault, say why in a note starting LEFT OPEN: and set `rimflow needs %(item)s --to "
-    "game-up`: it is Stage 6 work, and the record goes back there.\n") + M.FIXER_LIVE_RULE + "\n\n" + M.FRESH_JUDGE.replace("%", "%%")
+def offline_close():
+    """The offline-close text, built on first use: it carries M.FRESH_JUDGE, which reads builder.md (item
+    RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED: no read of builder.md at import)."""
+    return (
+        "The item closes on its OFFLINE acceptance test (an offline test that fails on the old code, written first, run "
+        "and seen passing on the fix). Its in-game check (the test table's stage-6 id) is not run here: record it UNRUN for "
+        "the next live pass with its exact command, `python3 "
+        "src/RimMandrake/rimflow/maturation.py unrun %(mod)s --item %(item)s --check <the test table's stage-6 id> --command "
+        "\"<its exact live command>\" --offline \"<the offline test>\" --sha <the sha it is green at>`. Land "
+        "`design/concepts/%(mod)s/version/in_game/unrun.jsonl` with the fix, then close the item. If "
+        "no offline test can show the fault, say why in a note starting LEFT OPEN: and set `rimflow needs %(item)s --to "
+        "game-up`: it is Stage 6 work, and the record goes back there.\n") + M.FIXER_LIVE_RULE + "\n\n" + M.FRESH_JUDGE.replace("%", "%%")
+
+
+def __getattr__(name):
+    if name == "OFFLINE_CLOSE":
+        return offline_close()
+    raise AttributeError("module %r has no attribute %r" % (__name__, name))
 
 
 def fixer_brief(item, mod, cap, fix_for=None, live=False, walk_result=None, group=None):
@@ -2513,7 +2522,7 @@ def fixer_brief(item, mod, cap, fix_for=None, live=False, walk_result=None, grou
                     ("It shares one cause or the same files with %s: fix them in this run and close each one. " %
                      ", ".join(others)) if others else "",
                     ("Its acceptance test needs a game: use it as the section below says." if live else
-                     OFFLINE_CLOSE % {"mod": mod, "item": item}), M.SELF_FIX_RULE, M.OFFLINE_MODEL)
+                     offline_close() % {"mod": mod, "item": item}), M.SELF_FIX_RULE, M.OFFLINE_MODEL)
                 + (live_rules("%s walk fix on %s" % (mod, item), mod) if live else ""))
     if fix_for == "blocked":
         return ("# Pipeline-defect fix: %s (%s)\n\nItem: %s. Seat BENCH.\n\nRead `python3 "
@@ -2538,7 +2547,7 @@ def fixer_brief(item, mod, cap, fix_for=None, live=False, walk_result=None, grou
                 "the published sha. If what it owes is his pick or his look, do every part that "
                 "is yours, then write a note starting LEFT OPEN: that says what landed and what is owed, and by whom. "
                 "Drop nothing: it is his Problem, not a check to judge.\n%s\n\n%s\n\n"
-                "%s\n\n%s\n" % (item, mod, item, item, mod, OFFLINE_CLOSE % {"mod": mod, "item": item},
+                "%s\n\n%s\n" % (item, mod, item, item, mod, offline_close() % {"mod": mod, "item": item},
                                 M.SELF_FIX_RULE, M.HOW_A_BAR_HOLDS, M.OFFLINE_MODEL))
     return ("# Road-back fix: %s (%s)\n\nItem: %s. Seat BENCH.\n\nRead `python3 "
             "src/RimMandrake/rimflow/cli.py show %s` to its end: it is one failed line of %s's in-game visit or blind "
@@ -2554,7 +2563,7 @@ def fixer_brief(item, mod, cap, fix_for=None, live=False, walk_result=None, grou
             "offline, or the fix needs a looser bar (the Conductor's act) or another of his five acts, write that in a note and drop "
             "nothing. %s\n%s\n\n%s\n\n%s\n\n%s\n" % (item, mod, item, item, mod, "Its acceptance test needs a game: use it "
                                                "as the section below says, and write a note starting LEFT OPEN: on "
-                                               "what still fails." if live else OFFLINE_CLOSE % {"mod": mod, "item": item},
+                                               "what still fails." if live else offline_close() % {"mod": mod, "item": item},
                                                M.WRONG_CHECK_RULE, M.SELF_FIX_RULE, M.HOW_A_BAR_HOLDS, M.OFFLINE_MODEL)
             + (live_rules("%s holder run on %s" % (mod, item), mod) if live else ""))
 

@@ -2819,7 +2819,6 @@ def read_offline_model(path=OFFLINE_MODEL_SOURCE):
                 "\"The offline model\") before any fix or tuning.")
 
 
-OFFLINE_MODEL = read_offline_model()
 # The fresh judge beside the live game (owner, 2026-12-01: "That's perfectly valid so long as the new judge doesn't
 # consort with the builder until after his decision."). One source: the marked block in roles/builder.md; the Stage 3
 # builder (brief_text), the fixers (maturation_autonomy OFFLINE_CLOSE and live_rules), the in-game driver
@@ -2840,7 +2839,16 @@ def read_fresh_judge(path=OFFLINE_MODEL_SOURCE):
                 "\"The fresh judge beside the game\") before you release a game with a scene staged.")
 
 
-FRESH_JUDGE = read_fresh_judge()
+
+def __getattr__(name):
+    """OFFLINE_MODEL and FRESH_JUDGE, read from builder.md on first use and kept. Read at import, they tied every test
+    that imports this module to every edit of builder.md at the publish door (150 tests; item
+    RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED). Code in this module calls the readers."""
+    readers = {"OFFLINE_MODEL": read_offline_model, "FRESH_JUDGE": read_fresh_judge}
+    if name not in readers:
+        raise AttributeError("module %r has no attribute %r" % (__name__, name))
+    value = globals()[name] = readers[name]()
+    return value
 # The night of 2026-11-14 three judges' records read "not met" for format alone (a missing file, a key spelled another
 # way, a placeholder command) and each cost a reconcile run (one measured 3.0M tokens). The run that wrote the record
 # reads it with the pipeline's own reader before it stops. In the blind judge's and the in-game driver's briefs.
@@ -3064,7 +3072,7 @@ def brief_text(root, mod, cap_usd=None, bars=None):
           "- One dated line in the journal's history for what you built. Every file you touch stays DIRTY until "
           "`code_review_status.py check` says CLEAN.",
           "- Never guess a defName, field or namespace (RimSage, the def, or `measure`).",
-          SELF_FIX_RULE, "", HOW_A_BAR_HOLDS, "", RED_SEEN_RULE, "", OFFLINE_MODEL, "", FRESH_JUDGE]
+          SELF_FIX_RULE, "", HOW_A_BAR_HOLDS, "", RED_SEEN_RULE, "", read_offline_model(), "", read_fresh_judge()]
     import report_cards     # one source: a stage is a report card, and the run goes on across the cards
     L += ["", report_cards.CARDS_RULE.replace("<Mod>", mod)]
     return "\n".join(L) + "\n", f
@@ -7646,7 +7654,7 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
           "", "## A FAIL is diagnosed and classed in the sitting", "",
           "A FAIL or UNMEASURED is not a verdict to carry home bare: diagnose it by experiment while the game is up "
           "(change one thing, watch the row), and class it.", "", FIX_IN_SITTING_RULE, "", WRONG_CHECK_RULE,
-          FREE_GAME_RULE, SHARE_SKIP_RULE, "", "## The fresh judge beside the game", "", FRESH_JUDGE, "",
+          FREE_GAME_RULE, SHARE_SKIP_RULE, "", "## The fresh judge beside the game", "", read_fresh_judge(), "",
           "What each class does here (`read_ingame_exit` reads these row fields):",
           "- **Mod wrong, and you can fix it** (`class: \"MOD\"` on the failed row): fix it in the sitting, after the "
           "pass, in one batch with the other fixes. Write the before/after test first and see it red on the parent, fix the mod, see it green, commit, redeploy, and re-run "

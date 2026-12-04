@@ -53,6 +53,20 @@ check(_s10 == ["FAIL"] and any(c["id"] == "C10" and c["origin"] == "instrument" 
 check(st("def: RM_Ours\ntier: small", "B5", "RM_Ours", src={"RM_Ours": [["ThingDef", "pkg.a"]]})[0] == ["PASS"], "B5 src-only def is ours")
 check(st("def: RM_Off", "C2", "RM_Off", proof="live-mods: pkg.a\n")[0] == ["FAIL"], "proof file live-mods is read")
 check(st("this is prose", "P0", "line 2")[0] == ["FAIL"], "a malformed refs line is reported")
+_LISTED = os.path.join(os.path.dirname(RUNS), "listed")
+
+
+def _listing():              # the tracked-path list, planted: it leaves a mark when the run asks for it (the child forks)
+    open(_LISTED, "a").close()
+    return ["src/x.py"]
+
+
+st("def: RM_On\ntier: small", "C2", "RM_On", paths=_listing)
+check(not os.path.exists(_LISTED), "B1 asks for the tracked paths only when a `file:` or `new:` line names one (a `git "
+      "ls-files` of the whole tree ties every test that files a ticket to every added file; item "
+      "RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)")
+check(st("file: src/x.py", "B1", "src/x.py", paths=_listing)[0] == ["PASS"] and os.path.exists(_LISTED),
+      "B1 still lists the tracked paths for a `file:` line")
 r = TP.run_text("## spec\nsrc/gone.py RM_Gone tier: nosuch\n", **KW)
 _ITS = {"OLD_A": {"state": "superseded", "successor": "MERGED_X"}, "OLD_B": {"state": "superseded", "successor": "OTHER_Y"}}
 check(st("item: OLD_A", "B10", "OLD_A", items=_ITS, item_id="MERGED_X")[0] == ["PASS"],
