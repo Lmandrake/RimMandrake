@@ -451,3 +451,19 @@ Fixed: 0df1f0d9327
 - **Cost:** The alarm `OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ` reopened, with two escalations to the Conductor.
 - **Act then:** The Conductor deleted the folder and closed the alarm item (afc6e5a1cbc0).
 - **Tools:** `src/RimMandrake/rimflow/selftest_gemini_scan_census.py`, `src/RimMandrake/Utils/scratch_reap.py`.
+
+### A line for the Conductor says "its outcome check still fails" when the check passes
+
+- **Form:** A reporter builds its line from a template that names one cause. It does not read which gate stopped the act, so the line states a cause that is false and puts the true cause after it.
+- **Seen:** 2026-12-04, 10:00 AM, 10:50 AM and 1:00 PM PST, Archmagi. `list_dispatch.py` `_need()` wrote `NEEDS CONDUCTOR ... its outcome check <cmd> still fails (<output>)` for `OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ` and `OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL`. Each check exited 0 when the Conductor ran it (`selftest_scratch_reap_preserve_enomem.py --at origin/main`: PASS; `killed_unit_clone_freed_accept.py`: HOLDS). The quoted output in each line was the check's own pass lines. The real stop in each case was the guard at `rimflow close` (a class guard owed after repeated returns). MEASURED from the log lines and the two exit codes.
+- **Cost:** The window of the morning wrote "outcome check still fails" as a fact in its state note. Three Conductor looks ran a passing check before they read the true stop.
+- **Act then:** The Conductor read the full line each time and closed each item on its real cause. Ticket `RIMMANDRAKE_FIX_NEEDS_CONDUCTOR_LINE_SAYS_CHECK_FAILS_WHEN_IT_PASSES`.
+- **Tools:** `src/RimMandrake/rimflow/list_dispatch.py` (`_need`).
+
+### The end of a run in a borrowed clone leaves its transcripts untracked, and the pool alarm reads the clone as stranded
+
+- **Form:** A clean-up step skips a thing that it does not own. A second duty (landing the run's records) sits behind the same skip, so the duty is never done for that thing, and a later monitor reads the leftovers as lost work.
+- **Seen:** 2026-12-04, about 12:04 PM to 1:09 PM PST, Archmagi. `detached_helper.return_clone` exits at `if not owns_clone(rec)` before `conversations_land.py --apply`. Six transcripts of the Ignition builder stayed untracked in `/home/mandrake/rm/scratch/BENCH/ignition_builder_three_steps` (given with `--clone`), and `disk.pool_breach` read 1 (stranded). MEASURED from `disk.jsonl`, the clone's `git status` and the code.
+- **Cost:** The alarm `OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL` rang about every 11 minutes for an hour, with one incident (work_belt-20261204153840). The morning window could not name the breach.
+- **Act then:** The Conductor landed the six files (8a0b2ce5ac41) and deleted the clone. Ticket `RIMMANDRAKE_LAND_TRANSCRIPTS_OF_BORROWED_CLONE_RUNS_AT_END`, launched on SteveDesktop.
+- **Tools:** `src/RimMandrake/rimflow/detached_helper.py` (`return_clone`, `owns_clone`), `src/RimMandrake/Utils/scratch_clone.py` (`scratch_stranded`).
