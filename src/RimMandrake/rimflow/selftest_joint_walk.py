@@ -146,6 +146,26 @@ def t_joint_tier_refuses_an_unknown_part(tmp):
           {"bad": bad, "good": bool(good)})
 
 
+def t_joint_tier_takes_a_mods_tier_part(tmp):
+    """A part may be a mods__ tier: Ignition's small list names `mods__mandrake_rm_ignition__...`, and
+    `small_list.py check-joint Ignition GimmeSomeSlack` was refused 'modset_builder has no tier joint__mods__...'
+    (2026-12-03, RIMMANDRAKE_READY_ARCHBIG_ONE_SEVEN_FOR_HIS_SITTING_TONIGHT)."""
+    mods_b = MB.MODS_TIER_PREFIX + MB.mods_token(PB)
+    with fake_tiers():
+        inst = installed()
+        inst.update({p: rec(p) for p in MB.MODS_TIER_ALWAYS if p not in inst})   # a mods__ tier always wants these
+        one = {t: MB.resolve_tier(t, inst) for t in (TA, mods_b)}
+        name = MB.joint_tier_name([TA, mods_b])
+        got, missing, refusals = MB.resolve_tier(name, inst)
+        rev = MB.tier_def(MB.joint_tier_name([mods_b, TA]), inst)
+        bad = MB.tier_def(MB.joint_tier_name([TA, MB.MODS_TIER_PREFIX + "Bad.Token"]), inst)
+    union = set(one[TA][0]) | set(one[mods_b][0])
+    check(PB in set(got) and set(got) == union and not missing and not refusals and rev is not None and bad is None,
+          "joint-tier-takes-a-mods-tier-part", {"name": name, "extra": sorted(set(got) - union),
+                                                "short": sorted(union - set(got)), "missing": missing,
+                                                "rev": bool(rev), "bad": bad})
+
+
 # --- the verdicts --------------------------------------------------------------------------------------------------
 def shard(root, seat):
     return os.path.join(root, "infrastructure", "state", "ledger", "events", "%s.jsonl" % seat)
@@ -349,7 +369,7 @@ def t_a_walk_of_one_mod_is_unchanged(tmp):
 
 def main():
     TESTS = [t_joint_list_is_the_union, t_joint_list_passes_the_small_list_check, t_joint_list_names_a_dropped_need,
-             t_joint_tier_refuses_an_unknown_part, t_joint_walk_records_each_verdict, t_a_fail_of_one_mod_leaves_the_other,
+             t_joint_tier_refuses_an_unknown_part, t_joint_tier_takes_a_mods_tier_part, t_joint_walk_records_each_verdict, t_a_fail_of_one_mod_leaves_the_other,
              t_a_pending_verdict_moves_nothing, t_each_mod_keeps_its_build_check, t_joint_cli_reports_an_untagged_pass,
              t_grid_key_names_each_mod,
              t_station_numbers_do_not_change, t_joint_config_refuses_overlap, t_joint_walk_is_offered_only_at_two,

@@ -1,0 +1,2 @@
+A window capture (PrintWindow) of a 1.7 game behind his windows returns only the top-left part of the frame at the DPI scale, so the main menu looked missing; rimworld/take_screenshot through the bridge showed the whole menu. Judge a 1.7 screen by the bridge's screenshot, not a window capture. Also: a colour judgment of a fire or sky mod compares captures at the same game tick; at tick 3743 (06:30) Ignition's map was deep red with no wall shadows, at tick 6702 it matched the 1.6 capture of that tick.
+item: RIMMANDRAKE_READY_ARCHBIG_ONE_SEVEN_FOR_HIS_SITTING_TONIGHT

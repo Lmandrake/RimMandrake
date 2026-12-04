@@ -1153,17 +1153,29 @@ def joint_tier_name(tiers):
 
 
 def joint_parts(name):
-    """`joint__a__b` -> ["a", "b"] when each part is a TIERS key and there are two or more; else None."""
+    """`joint__a__b` -> ["a", "b"] when there are two or more parts, each once, each a TIERS key or a mods__ tier; else
+    None. A mods__ part runs from its `mods` word up to the next TIERS key or `mods` word (Ignition's small list names a
+    mods__ tier; its joint with Gimme Some Slack was refused, 2026-12-03)."""
     if not str(name or "").startswith(JOINT_TIER_PREFIX) or len(name) > MODS_TIER_MAX:
         return None
-    parts = name[len(JOINT_TIER_PREFIX):].split("__")
-    if len(parts) < 2 or len(set(parts)) != len(parts) or not all(p in TIERS for p in parts):
+    parts, words = [], name[len(JOINT_TIER_PREFIX):].split("__")
+    base = MODS_TIER_PREFIX.rstrip("_")
+    for w in words:
+        if w in TIERS or w == base:
+            parts.append(w)
+        elif parts and parts[-1].startswith(base) and parts[-1] not in TIERS:
+            parts[-1] += "__" + w
+        else:
+            return None
+    if len(parts) < 2 or len(set(parts)) != len(parts):
+        return None
+    if not all(p in TIERS or mods_tier_tokens(p) for p in parts):
         return None
     return parts
 
 
-def _joint_def(parts):
-    ts = [TIERS[p] for p in parts]
+def _joint_def(parts, installed=None):
+    ts = [TIERS[p] if p in TIERS else tier_def(p, installed) for p in parts]
     want = list(dict.fromkeys(w for t in ts for w in t.get("want") or []))
     out = {"why": "a joint walk of the tiers %s (design/RimMandrake/standing_rulings.md §One walk may cover several mods)"
                   % ", ".join(parts), "want": want, "dlc": any(t.get("dlc") for t in ts)}
@@ -1186,7 +1198,7 @@ def tier_def(name, installed=None):
         return TIERS[name]
     if str(name or "").startswith(JOINT_TIER_PREFIX):
         parts = joint_parts(name)
-        return _joint_def(parts) if parts else None
+        return _joint_def(parts, installed) if parts else None
     toks = mods_tier_tokens(name)
     if toks is None:
         return None
