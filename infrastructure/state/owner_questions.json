@@ -6,12 +6,14 @@
  "DRAWBRIDGE_BUILD_MOAT_WITH_MANNERS": "Look at the drawbridges in game: do they look and work right?",
  "DRAWBRIDGE_BUTTON_FIX_CLICK_SEEMS_DEAD": "The drawbridge button works but barely shows it (Test Pilot measured it): what should a click show?",
  "FLIER_AFTERNOON_EXPERIMENT_PROVE_STILL_TORSO": "Uvak south, frames v2, offline preview: does the motion read as lifting, not sideways paddling?",
- "FLYERFRAMES_PROVE_JOINT_SESSION": "Sit with an agent at ArchBig for the live flight test of a flyer (takeoff and flap), about 20 min.",
+ "FLYERFRAMES_PROVE_JOINT_SESSION": "Sit with an agent for the live flight test of a flyer (takeoff and flap), on a free game that the Conductor stages (ArchBig is switched off since its 1.7 update), about 20 min.",
  "FLYER_STABLE_BODY_GATE_1": "Look at the flyer line overlays: may the held flyer flip-book sets be rebuilt?",
  "GRAFFITI_PUNK_ART_REVIEW_1": "In game (keeper save): look at the punk set, the 27 meme glyphs and the sigil frame. Right?",
  "HOSE_RULINGS_BUILD_THREE_REVERSALS_ONE_CARD": "Look at the pipe looks and hose behaviour in game: are the three reversals what you wanted?",
  "PIT_ACCESS_BUILD_LADDERS_CLIMBING_JUMPS": "Look at the pit ladders and climbing gear on the FlowWorks walkthrough: right?",
+ "RIMMANDRAKE_ASK_CAULDRON_SOIL_SEAM_REPAIR_OVER_HIS_KEEP": "Look at your two kept Cauldron soils beside their judged seam repairs (each kept picture has a 1-px dark frame that draws a grid line at every repeat) and say replace or keep; the Conductor opens the four pictures for you, about 3 min.",
  "RIMMANDRAKE_HEAR_DROID_NIGHT_QUIZ_THEN_AUDITION_CLAUDE_IS_DEAF": "Listen to the droid sounds: do the blind intent quiz, then the audition page, and save both exported files, about 30 min.",
+ "RIMMANDRAKE_SHOW_HIM_FOUR_DIAGONAL_FRONT_BACK_PICK_SHEETS": "Open the four pick sheets in D:\\ClaudeWork\\rimmandrake\\showings\\diagonal_front_back_20261203 (Iliss, CrimsonOpee back, swimming Blarth, Klorslug_j) and for each keep your views or take the judged diagonal pair, about 5 min.",
  "RIMPULSE_DIGEST_REBUILD_THREE_QUESTIONS": "Read one RimPulse digest: can you tell what to look at, what to rule and what broke?",
  "RIMPULSE_REFRESH_BUILD_EIGHT_WERE_ANSWERED": "On the RimPulse widget: do the refresh button and the to-rule / to-look split work for you?",
  "RIMPULSE_SOURCES_FIX_SILENCE_READS_HEALTHY": "On the collapsed RimPulse widget: can you see when a source has gone silent?",
@@ -27,5 +29,5 @@
  "WARLAB_GATES_DECIDE_BAN_EIGHT_ONE_READ": "Does hard ban #8 (lab guardians are mechanoid or ancient) bind the war lab site, or only the biome map?",
  "WARLAB_ROUTE6_ASK_DOES_LAKE_LIGHT_FUSE": "Does blowing the lake light Route 6 as a third fuse, or only bring heat and a garrison?",
  "WARLAB_STRIKE_DECIDE_JUDGES_SPLIT_TWO_ONE": "Does the Cradle strike skip the war lab breakout?",
- "WEEPINGSTONES_NET_FLEEING_FLIER_1": "Sit with an agent for a live flyer test: can the NET job catch a wild skarrin before it flies off?"
+ "WEEPINGSTONES_NET_FLEEING_FLIER_1": "Sit with an agent for a live flyer test on a free game that the Conductor stages: can the NET job catch a wild skarrin before it flies off? About 15 min; it can ride in the same sitting as the flight test."
 }
