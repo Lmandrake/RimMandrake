@@ -11,3 +11,8 @@
   when it said what is left. It can read `left_open_continue.HANDOFF_RX`.
 - `detached_helper`'s launch footer says that a `LEFT OPEN:` note relaunches the brief and does not name the hand-off
   forms; risk: a run words its hand-off another way and is relaunched.
+- `selftest_left_open_continue.py` has no case for three exceptions of the hand-off promise (another open lane ticket, a
+  context reload asked in the report, an unresolved filing refusal); each was seen to continue once by hand on
+  2026-12-04; risk: a change drops one and a run with work left is not continued.
+- A lane run whose own item is handed over while a lane ticket is open is continued on the handed-over item
+  (an-open-lane-item-is-its-own-target); risk: that continuation redoes work that was left for the Conductor.
