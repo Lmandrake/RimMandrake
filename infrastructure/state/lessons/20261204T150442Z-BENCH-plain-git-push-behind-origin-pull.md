@@ -1,0 +1,4 @@
+A plain git push from a helper clone is refused before it starts when the clone is behind origin: the PreToolUse hook runs ledger_lint on HEAD at the start of the Bash call and reads the missing ledger lines of other seats as NOT_APPEND. Run git pull --rebase in its own Bash call first. Then run one call that loops git pull --rebase and git push origin main until the push passes: origin/main moved between a pull and a push three times in a row at 6:50 AM PST 2026-12-04, and the loop landed on its first try in 9 s. Proof of landing is git merge-base --is-ancestor <sha> origin/main.
+distinct: that lesson is about a push of another repo; this one gives the route for a helper's own plain push to origin/main when ./publish is not used: pull in its own call, then a pull-and-push loop
+item: RIMMANDRAKE_REVIEW_CONDUCTOR_ROLE_AND_WAKE_PROMPT_SINCE_VERSION_THREE
+home: skills/clone-landing-commits/SKILL.md

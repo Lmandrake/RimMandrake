@@ -1,0 +1,3 @@
+gpt_consult.py refuses an input over 1,048,576 characters (Codex turn/start input_too_large; the call ends NO_ANSWER_UNCLASSIFIED, exit 1, in 2 s, with the limit and the actual size in its error line). The count is the prompt plus every -f file plus about 5 percent of wrapping: 30 files of 1,116,636 characters counted 1,177,100. Total the -f files with wc -m before the call and split a larger packet into consults of whole files, each with the page under review and the index; two consults of 667k and 709k characters each answered in 6 to 10 minutes at effort high on 2026-12-04.
+item: RIMMANDRAKE_REVIEW_CONDUCTOR_ROLE_AND_WAKE_PROMPT_SINCE_VERSION_THREE
+home: skills/README.md
