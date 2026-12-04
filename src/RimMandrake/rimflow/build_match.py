@@ -440,15 +440,16 @@ def _read_deps(about):
     return pid, deps
 
 
-def list_repo_mods(root, mod, tier=None):
+def list_repo_mods(root, mod, tier=None, own=False):
     """-> [{pid, mod, composed}]: every repo mod of `mod`'s small list (design/specs/2026-11-29-deploy-small-list-mods),
     `mod` included (a composed member carries `dest`, its path inside the Biomes folder: biomes_compose.dest_rel; the
     shell's is ""). The list: `tier` (the tier a row loaded), else small_list.json's; its `want`, the file's `also` and
     `mod`, closed over the modDependencies of our About.xml files. `mod` is a source folder name; a member of Baroque
     Biomes is composed (it deploys inside that folder), and Baroque Biomes stands for every member and its shell.
-    A mod with no small_list.json and no tier is a list of one. Raises ListUnreadable when a part cannot be read."""
+    A mod with no small_list.json and no tier is a list of one. own: the small list is not read, so the list is the mods
+    that `mod` needs by its About.xml alone. Raises ListUnreadable when a part cannot be read."""
     spec, also = os.path.join(root, "design", "concepts", mod, "version", "small_list.json"), []
-    if tier is None and os.path.isfile(spec):
+    if tier is None and not own and os.path.isfile(spec):
         try:
             with open(spec, encoding="utf-8") as f:
                 d = json.load(f)
@@ -1006,13 +1007,16 @@ def judge_row(test, spec, r, walk, tiers, relation=None, deploy=None):
         if not r.get(f):
             return False, "the row records no %s (run `build_match.py identity` and merge it into the row)" % f
     stale = {n: b for n, b in (r.get("list_builds") or {}).items() if not isinstance(b, dict) or b.get("current") is not True}
-    if stale:
-        return False, "the row ran on a build of %s that was not the source of its commit (%s): deploy the small list " \
-            "(`maturation.py game-repair`) and run it again" % (", ".join(sorted(n or "its small list" for n in stale)),
-                                                                 "; ".join("%s: %s" % (n or "list", (b or {}).get("why") if
-                                                                                      isinstance(b, dict) else b)
-                                                                           for n, b in sorted(stale.items())[:3]))
-    carried = ""
+    read = stale_list_mates_read(test, stale, (relation or {}).get("list_mates"))
+    if read:
+        return False, "the row ran on a build of %s that was not the source of its commit (%s; %s): deploy the small " \
+            "list (`maturation.py game-repair`) and run it again" % (
+                ", ".join(sorted(n or "its small list" for n in read)),
+                "; ".join("%s: %s" % (n or "list", (b or {}).get("why") if isinstance(b, dict) else b)
+                          for n, b in sorted((n, stale[n]) for n in read)[:3]),
+                "; ".join("%s: %s" % (n or "list", w) for n, w in sorted(read.items())[:3]))
+    carried = "; it ran beside an older build of %s, of which the check reads nothing" % ", ".join(sorted(stale)) \
+        if stale else ""
     if r.get("game_build") != walk.get("game_build"):
         return False, "the game build differs: the row ran on %s, he walks %s" % (r.get("game_build"),
                                                                                   walk.get("game_build"))
@@ -1071,6 +1075,67 @@ def judge_row(test, spec, r, walk, tiers, relation=None, deploy=None):
                 r.get("active_mods"), ref), said)
     return True, "game build and tier %s's list (%d mods)%s%s" % (
         tier, len(ref), "" if spec.get("tier") else "; tier named by the row, the test table names none", carried)
+
+
+def list_mate_relation(root, mod, tests):
+    """What a stale list-mate is read against (item RIMMANDRAKE_FIX_STALE_LIST_MATE_VOIDS_ALL_LIVE_ROWS: Ignition visit 1,
+    2026-12-04, sent all 10 passed rows back for a GimmeSomeSlack change that the list carries for the bridge alone).
+    -> {root, needs: the source folders of the mods `mod` needs by its About.xml (None: could not be read), needs_why,
+    decl: {check id: (declared paths, whole)} with exercises.json's declarations (None: could not be read), decl_why}.
+    Never raises: a part that cannot be read is None, and then every stale list-mate relates."""
+    out = {"root": root, "needs": None, "needs_why": "", "decl": None, "decl_why": ""}
+    try:
+        out["needs"] = {m["mod"] for m in list_repo_mods(root, mod, own=True)}
+    except Exception as e:      # noqa: BLE001  could not look: each stale list-mate relates
+        out["needs_why"] = "%s: %s" % (type(e).__name__, e)
+    try:
+        extra = RR.declarations(root, mod)
+        out["decl"] = {t: RR.declared(dict(spec or {}, exercises=RR._aslist((spec or {}).get("exercises"))
+                                           + extra.get(t, [])), mod) for t, spec in tests}
+    except Exception as e:      # noqa: BLE001  a declaration that cannot be read is never read as none
+        out["decl_why"] = "%s: %s" % (type(e).__name__, e)
+    return out
+
+
+def stale_list_mates_read(test, stale, lm):
+    """-> {list-mate: why the check may read it} for the stale list-mates of `stale` ({name: list_builds entry}) that
+    the check reads, or whose relation cannot be read; {} when the check reads none of them, so its row still counts
+    (CLAUDE.md §After a change, only the checks that the change touches run again). A list-mate relates when: no
+    relation was read (lm None), its build could not be read, the mod under test needs it (its About.xml's
+    modDependencies, closed), or the check declares nothing readable or a path in or above its source folder."""
+    out = {}
+    decl = ((lm or {}).get("decl") or {}).get(test)
+    for n, b in stale.items():
+        if not lm:
+            out[n] = "no list-mate relation was read"
+        elif not n or not isinstance(b, dict) or b.get("current") is None:
+            out[n] = "its build could not be read"
+        elif lm.get("needs") is None:
+            out[n] = "which mods the mod under test needs could not be read (%s)" % lm.get("needs_why")
+        elif n in lm["needs"]:
+            out[n] = "the mod under test depends on it"
+        elif not decl or (not decl[1] and not any(RR.in_repo(p) for p in decl[0])):
+            out[n] = "the check declares no path in the repository that it reads (%s)" % (
+                lm.get("decl_why") or "no exercises, reads or file there")
+        else:
+            src = os.path.relpath(_src_dir(lm["root"], n), lm["root"]).replace(os.sep, "/")
+            hit = [p for p in decl[0] if RR.in_repo(p) and (RR.covers(p, src) or RR.covers(src, p))]
+            if hit:
+                out[n] = "the check reads %s" % hit[0]
+    return out
+
+
+def visit_relation(root, mod, tests, last, runner=None):
+    """The relation a visit's rows are judged through: rerun_relation's, the mod-list relation and the list-mate
+    relation. tests: [(id, spec)]; last: {id: row}."""
+    kw = {"runner": runner} if runner else {}
+    try:
+        rel = RR.relate(root, mod, dict(tests), {t: r for t, r in last.items() if t}, compare_mod_lists=True, **kw)
+    except Exception as e:      # a relation that cannot be read relates nothing: each changed row runs again
+        rel = {"rows": {}, "undeclared": [], "unreadable": [], "error": "%s: %s" % (type(e).__name__, e)}
+    rel["mod_lists"] = mod_list_relation(root, mod)
+    rel["list_mates"] = list_mate_relation(root, mod, tests)
+    return rel
 
 
 def compare(tests, last_rows, walk, tiers, relation=None, deploy=None):
@@ -1376,12 +1441,7 @@ def check_visit(root, mod, n, tt, savegame, cache_dir=CACHE_DIR, runner=None, *,
     walk = walk_build(root, mod, savegame, cache_dir=cache_dir, deploy_stamp=deploy_stamp)
     tests = M.ingame_tests(tt)
     deploy, _ = walk_source(root, mod, walk) if not walk.get("why") else (None, None)
-    kw = {"runner": runner} if runner else {}
-    try:
-        rel = RR.relate(root, mod, dict(tests), {t: r for t, r in last.items() if t}, compare_mod_lists=True, **kw)
-    except Exception as e:      # a relation that cannot be read relates nothing: each changed row runs again
-        rel = {"rows": {}, "undeclared": [], "unreadable": [], "error": "%s: %s" % (type(e).__name__, e)}
-    rel["mod_lists"] = mod_list_relation(root, mod)
+    rel = visit_relation(root, mod, tests, last, runner)
     return compare(tests, last, walk, tier_lister(walk, cache_dir), relation=rel, deploy=deploy)
 
 

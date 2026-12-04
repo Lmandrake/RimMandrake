@@ -35,6 +35,9 @@ a deploy stale. The last ArchBig deploy was at 5:43 PM PST, before the fix. The 
 - **an-xml-drift-in-another-list-mod-after-the-deploy.** The row's record of another list mod compares its deployed
   `.srchash` stamps and DLLs with the source of the row's commit. A def or patch changed in the game folder by hand,
   after the deploy, with the same DLL, is not seen in the row. The deploy before each visit reads every loaded file.
+- **a-list-mate-the-check-reads-without-declaring-it.** A check that runs code of a list-mate that the mod under test
+  does not depend on (the bridge's tools, say), and that declares no path of it, keeps its row when that list-mate
+  changes. Declare the path in `exercises.json`.
 - **a-row-written-before-this-record.** A row with no `list_builds` is judged as before: what other mods it ran on is
   unknown, and it is not sent back for that alone.
 
@@ -58,7 +61,16 @@ a deploy stale. The last ArchBig deploy was at 5:43 PM PST, before the fix. The 
   test, its packageId, its deployed folder, and `current` (true when each deployed `.srchash` and the DLL beside it
   equal the source of the row's commit, false when one differs, null when it could not be read), with `why`.
 - **a-row-on-a-stale-list-mod-does-not-count.** `judge_row` does not count a row whose `list_builds` names a mod that
-  was not current, or could not be read: the check runs again, and the reason names the mod.
+  was not current, or could not be read, when no list-mate relation was read: the check runs again, and the reason
+  names the mod.
+- **a-stale-list-mate-the-check-does-not-read-keeps-the-row.** With the list-mate relation (`list_mate_relation`, set
+  by `visit_relation` for the Stage 6 exit), a row whose stale list-mate the check reads nothing of still counts. A
+  stale list-mate sends the row back when its build could not be read, when the mod under test needs it (its
+  About.xml's `modDependencies`, closed; `list_repo_mods(own=True)`), when the check declares no path in the repository
+  (in the table or in `exercises.json`, or the declarations cannot be read), or when a declared path lies in or above
+  the list-mate's source folder. Item `RIMMANDRAKE_FIX_STALE_LIST_MATE_VOIDS_ALL_LIVE_ROWS`: Ignition visit 1 on
+  2026-12-04 sent all its passed rows back for a GimmeSomeSlack change. GimmeSomeSlack is on Ignition's list only
+  because the bridge's companion tools need it, and no Ignition check reads it.
 - **the-name-search-is-one-pass.** The search for repo files that name a game-only texture (`_named_in_repo`) runs one
   `git grep` whatever the number of names, and gives the same names as the search of one pattern per name. Baroque
   Biomes is now on the FlowWorks path, and on SteveDesktop its copy held thousands of game-only textures: one pattern per

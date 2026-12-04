@@ -344,6 +344,41 @@ def t_a_row_on_a_stale_list_mod_does_not_count():
     return good and not bad and "Pyrelands" in why and not blind_counts and old_counts
 
 
+def t_a_stale_list_mate_the_check_does_not_read_keeps_the_row():
+    """Ignition visit 1, 2026-12-04: a GimmeSomeSlack change (on Ignition's list for the bridge, read by no Ignition check)
+    sent all 10 passed rows back. In the Tree, FlowWorks depends on GimmeSomeSlack and not on Pyrelands."""
+    am = ["ludeon.rimworld", "mandrake.rm.flowworks", "mandrake.rm.biomes"]
+    walk = {"game_build": "1.6.4871 rev590", "mod_hash": "sha256:" + "0" * 64, "active_mods": am}
+    tiers = lambda t: (am, None)       # noqa: E731
+    pyre_old = {"Pyrelands": {"current": False, "why": "its deployed .srchash differs"}}
+    row = {"mod_hash": walk["mod_hash"], "game_build": walk["game_build"], "active_mods": am, "tier": "flowworks_list"}
+    own = {"tier": "flowworks_list", "reads": ["src/RimMandrake/FlowWorks/Defs/a.xml"]}
+    tests = {"sc_own": own, "sc_pyre": dict(own, reads=own["reads"] + ["src/RimMandrake/Pyrelands/Patches/x.xml"]),
+             "sc_beside": dict(own), "sc_blank": {"tier": "flowworks_list"}}
+    t = Tree()
+    try:
+        put(os.path.join(t.root, "design", "concepts", "FlowWorks", "version", "exercises.json"),
+            json.dumps({"checks": {"sc_beside": ["src/RimMandrake/Pyrelands/"]}}))
+        reader = getattr(BM, "visit_relation", None)        # the parent has none: its rows are judged as before
+        rel = reader(t.root, "FlowWorks", list(tests.items()), {}) if reader else {}
+
+        def counts(test, builds, relation=rel):
+            return BM.judge_row(test, tests[test], dict(row, list_builds=builds), walk, tiers, relation)
+        kept, why = counts("sc_own", pyre_old)
+        reads_it = not counts("sc_pyre", pyre_old)[0]                   # the check reads the list-mate
+        beside = not counts("sc_beside", pyre_old)[0]                   # declared beside the table
+        blank = not counts("sc_blank", pyre_old)[0]                     # declares nothing: no readable relation
+        needed = not counts("sc_own", {"GimmeSomeSlack": {"current": False, "why": "differs"}})[0]   # FlowWorks needs it
+        blind = not counts("sc_own", {"Pyrelands": {"current": None, "why": "could not be read"}})[0]
+        unread = not counts("sc_own", pyre_old, None)[0]                 # no relation read at all
+        put(os.path.join(t.root, "design", "concepts", "FlowWorks", "version", "exercises.json"), "{not json")
+        bad_decl = not counts("sc_own", pyre_old, reader(t.root, "FlowWorks", list(tests.items()), {}) if reader
+                              else {})[0]
+        return kept and "Pyrelands" in why and reads_it and beside and blank and needed and blind and unread and bad_decl
+    finally:
+        t.close()
+
+
 def t_the_name_search_is_one_pass():
     calls = []
 
@@ -374,9 +409,11 @@ def main():
     safe(t_a_list_mod_change_makes_the_deploy_stale, "a-list-mod-change-makes-the-deploy-stale")
     safe(t_a_row_records_each_list_mod, "a-row-records-each-list-mod")
     safe(t_a_row_on_a_stale_list_mod_does_not_count, "a-row-on-a-stale-list-mod-does-not-count")
+    safe(t_a_stale_list_mate_the_check_does_not_read_keeps_the_row,
+         "a-stale-list-mate-the-check-does-not-read-keeps-the-row")
     safe(t_the_name_search_is_one_pass, "the-name-search-is-one-pass")
     safe(t_the_brief_deploys_the_list, "the-brief-deploys-the-list")
-    print("%d of 9 checks pass" % (9 - len(FAILS)))
+    print("%d of 10 checks pass" % (10 - len(FAILS)))
     return 1 if FAILS else 0
 
 

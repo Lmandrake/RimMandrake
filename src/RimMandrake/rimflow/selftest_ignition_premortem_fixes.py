@@ -33,13 +33,14 @@ import walk_stage as WS  # noqa: E402
 
 def t_ignition_walk_stage_config_loads():
     cfg = WS.load_config("Ignition", root=REPO)
-    assert cfg["save"] == "IGNITION_0.1.0_WALK", cfg
+    # the save name moves with the mod's walk (visit 1 labelled it IGNITION_0.1.0_WALK_LABELLED): the brief must name it
+    assert cfg["save"].startswith("IGNITION_0.1.0_WALK"), cfg
     assert cfg["rebuild"]["save_as"].strip(), cfg["rebuild"]
     why = M.walk_stage_why(REPO, "Ignition")
     assert why is None, f"expected None from walk_stage_why, got: {why!r}"
     brief = M.render_walk_brief(REPO, "Ignition")
     assert "could not be read" not in brief, brief[:400]
-    assert "Open save `IGNITION_0.1.0_WALK`." in brief, brief[:400]
+    assert "Open save `%s`." % cfg["save"] in brief, brief[:400]
     print("PASS  t_ignition_walk_stage_config_loads")
 
 
