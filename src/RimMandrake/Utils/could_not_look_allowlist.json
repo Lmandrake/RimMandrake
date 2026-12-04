@@ -351,7 +351,8 @@
   "src/RimMandrake/rimflow/run_end_wake.py::_door_waiting::except-returns-empty": 1,
   "src/RimMandrake/rimflow/run_end_wake.py::_door_take::except-returns-empty": 1,
   "src/RimMandrake/rimflow/seat_restart.py::_wake_door::or-empty": 1,
-  "src/RimMandrake/Utils/def_index_build.py::file_defs::or-empty": 1
+  "src/RimMandrake/Utils/def_index_build.py::file_defs::or-empty": 1,
+  "src/RimMandrake/Utils/treecheck_slots.py::reach_of::except-returns-empty": 2
  },
  "reasons": {
   "src/RimMandrake/rimflow/control_acts_export.py::_copy_rev::except-returns-empty": [
@@ -1469,6 +1470,9 @@
   ],
   "src/RimMandrake/Utils/def_index_build.py::file_defs::or-empty": [
    "NOT A COLLAPSE: an XML element with no <defName> child is not a def, so it adds no row; a file that cannot be read raises OSError and the build stops naming it (def_index_build.file_defs)."
+  ],
+  "src/RimMandrake/Utils/treecheck_slots.py::reach_of::except-returns-empty": [
+   "NOT A COLLAPSE: reach_of's None is its could-not-look answer (a ticket or a waiter's /proc environ that cannot be read), and the one caller, Gate.take, reads None as 'this waiter may reach every slot': no slot is taken past it, the line order before reach_of. It is never read as a count (design/specs/2026-11-24-treecheck-slots/boundary.md, a-wider-waiter-takes-a-slot-no-earlier-waiter-can-take)."
   ]
  }
 }

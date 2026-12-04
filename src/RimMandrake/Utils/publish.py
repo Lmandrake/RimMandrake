@@ -59,7 +59,8 @@ import time
 
 REMOTE, BRANCH = "origin", "main"
 OWNER_SHARD = "infrastructure/state/ledger/events/OWNER.jsonl"
-RM_ROOT = os.environ.get("PUBLISH_RM_ROOT", "/home/mandrake/rm")
+MACHINE_RM_ROOT = "/home/mandrake/rm"      # the machine's own root: MACHINE_KEPT_ROOT_ENV serves its clones only
+RM_ROOT = os.environ.get("PUBLISH_RM_ROOT", MACHINE_RM_ROOT)
 # Bound rejections that look like a race but have no observed remote advance. Actual races retry as long as
 # origin makes progress. Without this bound a protected branch's "[rejected]" could hold the clone lock forever.
 MAX_TRIES = 80
@@ -1919,13 +1920,15 @@ def _sync_kept_refs(top, tree):
 def kept_root(top):
     """-> the folder of the machine's kept trees that serve `top`, or None for a repo outside RM_ROOT (a selftest's temp
     repo), which keeps its one tree in its own git dir, the layout before, and takes it away with it. KEPT_ROOT_ENV names
-    the folder for any repo; MACHINE_KEPT_ROOT_ENV names it for a clone under the machine's own RM_ROOT only (not while
-    PUBLISH_RM_ROOT names a fixture root)."""
+    the folder for any repo; MACHINE_KEPT_ROOT_ENV names it for a clone under the machine's own RM_ROOT only (MACHINE_RM_ROOT; not
+    while PUBLISH_RM_ROOT or a patched RM_ROOT names a fixture root)."""
     if os.environ.get(KEPT_ROOT_ENV):
         return os.environ[KEPT_ROOT_ENV]
     if os.path.realpath(top).startswith(os.path.realpath(RM_ROOT).rstrip(os.sep) + os.sep):
         machine = os.environ.get(MACHINE_KEPT_ROOT_ENV, "").strip()
-        if machine and not os.environ.get("PUBLISH_RM_ROOT"):
+        # a fixture moves RM_ROOT (PUBLISH_RM_ROOT, or the module's RM_ROOT patched): it is not the machine
+        if machine and not os.environ.get("PUBLISH_RM_ROOT") and \
+                os.path.realpath(RM_ROOT) == os.path.realpath(MACHINE_RM_ROOT):
             return machine
         return os.path.join(RM_ROOT, "treecheck-kept")
     return None

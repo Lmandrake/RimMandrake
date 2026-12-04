@@ -169,8 +169,10 @@ def _coverage(top, state, reading):
     now = time.time()
     last = state.get("last_pass")
     reading["last_pass"] = last
-    newest = reading["newest"] or (P.run(top, "rev-parse", "--verify", "refs/remotes/%s/%s" % (P.REMOTE, P.BRANCH),
-                                         check=False).stdout or "").strip() or None
+    newest = reading["newest"]
+    if not newest:
+        r = P.run(top, "rev-parse", "--verify", "refs/remotes/%s/%s" % (P.REMOTE, P.BRANCH), check=False)
+        newest = r.stdout.strip() if r.returncode == 0 and r.stdout else None
     if not last:
         since = state.get("since") or reading["at"]
         age = now - datetime.datetime.fromisoformat(since).timestamp()
@@ -181,12 +183,11 @@ def _coverage(top, state, reading):
         reading["oldest_uncovered"] = "could not look: no %s/%s" % (P.REMOTE, P.BRANCH)
         return
     r = P.run(top, "log", "--reverse", "--format=%H %ct", "%s..%s" % (last["sha"], newest), check=False)
-    lines = (r.stdout or "").split("\n") if not r.returncode else None
-    if lines is None:
+    if r.returncode or r.stdout is None:
         reading["oldest_uncovered"] = "could not look: git log %s..%s: %s" % (last["sha"][:12], newest[:12],
                                                                              (r.stderr or "").strip())
         return
-    first = next((ln.split() for ln in lines if ln.strip()), None)
+    first = next((ln.split() for ln in r.stdout.split("\n") if ln.strip()), None)
     if not first:
         reading["oldest_uncovered_s"] = 0
         reading["oldest_uncovered"] = "none: the last finished pass is at the tip %s" % newest[:12]

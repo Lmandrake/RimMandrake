@@ -51,6 +51,8 @@ ENV = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTE
 KEPT = getattr(P, "CHECKTREE_KEPT", "rm-treecheck-kept")      # a clone's own kept tree: the layout before the machine's
 KROOT_ENV = getattr(P, "KEPT_ROOT_ENV", "PUBLISH_KEPT_ROOT")
 KN_ENV = getattr(P, "KEPT_N_ENV", "PUBLISH_KEPT_TREES")
+# a machine setting carried into a door check (detached_helper.MACHINE_ENV) is no input of these cases
+os.environ.pop("RM_TREECHECK_KEPT_ROOT", None)
 
 
 def machine(name, n=2):
@@ -593,9 +595,14 @@ def t_the_machine_kept_root_serves_only_its_clones():
         if not os.path.isdir(inside):
             g(BASE, "clone", "-q", top, inside)
         P.RM_ROOT = fake_rm
-        clone_root, fixture_root = P.kept_root(inside), P.kept_root(top)
-        os.environ["PUBLISH_RM_ROOT"] = fake_rm
-        under_fixture = P.kept_root(inside)
+        patched_root = P.kept_root(inside)       # a fixture that moves RM_ROOT alone is not the machine
+        was_m, P.MACHINE_RM_ROOT = P.MACHINE_RM_ROOT, fake_rm
+        try:
+            clone_root, fixture_root = P.kept_root(inside), P.kept_root(top)
+            os.environ["PUBLISH_RM_ROOT"] = fake_rm
+            under_fixture = P.kept_root(inside)
+        finally:
+            P.MACHINE_RM_ROOT = was_m
     finally:
         P.RM_ROOT = was
         for k, v in saved.items():
@@ -603,6 +610,10 @@ def t_the_machine_kept_root_serves_only_its_clones():
                 os.environ.pop(k, None)
             else:
                 os.environ[k] = v
+    check(patched_root == os.path.join(fake_rm, "treecheck-kept"),
+          "the-machine-kept-root-serves-only-its-clones: a fixture that moves RM_ROOT alone keeps its trees under it "
+          "(%s), not in the machine's folder (selftest_treecheck_kept took the real rm-treecheck-kept-1 so, "
+          "SteveDesktop 2026-12-03 7:33 PM PST)" % patched_root)
     check(clone_root == mroot and fixture_root is None
           and under_fixture == os.path.join(fake_rm, "treecheck-kept"),
           "the-machine-kept-root-serves-only-its-clones: a clone under RM_ROOT -> %s (want %s); a repo outside -> %s "
@@ -619,7 +630,7 @@ def t_a_fresh_tree_goes_to_the_machine_kept_root():
     saved = {k: os.environ.get(k) for k in (KROOT_ENV, KN_ENV, "RM_TREECHECK_KEPT_ROOT", "PUBLISH_RM_ROOT")}
     fake_rm = os.path.join(BASE, "fake-rm-fresh")
     os.makedirs(fake_rm, exist_ok=True)
-    was = P.RM_ROOT
+    was, was_m = P.RM_ROOT, getattr(P, "MACHINE_RM_ROOT", None)
     h = None
     seen = {}
     try:
@@ -629,7 +640,7 @@ def t_a_fresh_tree_goes_to_the_machine_kept_root():
         for k in (KROOT_ENV, "PUBLISH_RM_ROOT"):
             os.environ.pop(k, None)
         os.environ["RM_TREECHECK_KEPT_ROOT"], os.environ[KN_ENV] = mroot, "1"
-        P.RM_ROOT = fake_rm
+        P.RM_ROOT = P.MACHINE_RM_ROOT = fake_rm
         flag = os.path.join(BASE, "fresh-held.flag")
         h = subprocess.Popen([sys.executable, "-c", HOLDER, kept_at(mroot) + ".lock", flag])
         for _ in range(200):
@@ -642,6 +653,7 @@ def t_a_fresh_tree_goes_to_the_machine_kept_root():
             h.kill()
             h.wait()
         P.RM_ROOT = was
+        P.MACHINE_RM_ROOT = was_m
         for k, v in saved.items():
             if v is None:
                 os.environ.pop(k, None)
@@ -697,8 +709,10 @@ MUTANTS = [
     ("alternates not repointed", '            f.write(_objects_of(top) + "\\n")', "            pass"),
     ("origin stays the last clone's", '    r = _treegit(tree, "config", "remote.origin.url", top)', '    r = _treegit(tree, "config", "core.bare")'),
     ("a fresh tree in the git dir again", "    fresh_dir = _machine_fresh_dir(top) or gitdir\n", "    fresh_dir = gitdir\n"),
-    ("the machine root reaches a fixture root", '        if machine and not os.environ.get("PUBLISH_RM_ROOT"):',
-     "        if machine:"),
+    ("the machine root reaches a fixture root", '        if machine and not os.environ.get("PUBLISH_RM_ROOT") and',
+     "        if machine and"),
+    ("the machine root reaches a patched root", "os.path.realpath(RM_ROOT) == os.path.realpath(MACHINE_RM_ROOT):",
+     "True:"),
     ("one kept tree per clone again", "    root = kept_root(top)\n    if root is None:", '    root = None\n    if root is None:'),
     ("the old per-clone tree stays", "    dropped = _drop_clone_kept(gitdir) if", "    dropped = None if"),
     ("a temp repo writes the machine's trees", '        return os.path.join(RM_ROOT, "treecheck-kept")\n    return None',
