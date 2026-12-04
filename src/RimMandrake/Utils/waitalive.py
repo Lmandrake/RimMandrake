@@ -5,10 +5,14 @@
   waitalive.py attach NAME [--max DUR] [--silence DUR] [--progress FILE]                wait again for a job of this run
 
   Call it in ONE foreground Bash call with the tool's `timeout` at 3420000. --max: default and highest 55m. --silence:
-  default 10m. The sign of life is growth of CMD's output, of the progress file, or of the CPU time of its process tree.
+  default 10m. The sign of life is growth of CMD's output, of a progress source, or of the CPU time of its process tree.
+  Progress sources: --progress FILE or FOLDER (its newest file), and with no flag the job log of a ./publish in the job
+  and the run folder of a live scenario (`scene.py`) in the job. A ./publish worker's CPU time counts. The CPU time of a
+  Windows program (python.exe, the game) cannot be read: with no progress source, silence then reads COULD NOT LOOK,
+  never HUNG. A HUNG line names each reading and what to read next.
   It prints the tail of the output and one verdict line last, and kills nothing:
     0 FINISHED rc=0 | 1 FINISHED rc=N | 2 usage | 3 HUNG (pid) | 4 STILL RUNNING at --max (pid; attach takes it)
-    5 COULD NOT LOOK | 6 DIED with no exit code | 7 STOPPED: a write-now stop order for this run (`pipe stop
+    5 COULD NOT LOOK (pid when it still runs) | 6 DIED with no exit code | 7 STOPPED: a write-now stop order for this run (`pipe stop
     --write-now`) ends the wait at once and kills nothing; the order's text reaches the agent when this call returns
   state: $WAITALIVE_STATE, else <data root>/waitalive (rmpaths.py); verdicts.jsonl there holds each verdict.
 Page: design/specs/2026-11-23-long-waits/boundary.md
@@ -41,6 +45,9 @@ FINISHED, FAILED, USAGE, HUNG, RUNNING, BLIND, DIED, STOPPED = range(8)
 # Danger without it: a run inside one long command never sees the order (its PostToolUse hook waits for the call), and
 # the order's deadline kills it: 2 of 3 such kills in the 7 days to 2026-11-26 (stuck-items study, part 8).
 STOP_POLL_S = 5
+# ends no work: how often a progress folder (a scene's run folder) is read. Danger without it: a folder of 344 files on D:
+# took 0.5 s to read (2026-12-03), a quarter of each 2 s look. 10 s is 1/60 of the default silence bound.
+FOLDER_POLL_S = 10.0
 
 
 class CouldNotLook(Exception):
@@ -130,21 +137,55 @@ def alive(pid, start):
     return bool(st and st[0] not in ("Z", "X") and st[4] == start)
 
 
-def tree_cpu(job):
-    """-> CPU seconds of the job's process tree: its session, and every descendant."""
+def tree_of(job, extra=()):
+    """-> ({pid: stat} of every process, the pids of the job's tree): its session, the `extra` roots (a publish worker
+    that left the session), and every descendant of them."""
     procs = {}
     for p in os.listdir("/proc"):
         if p.isdigit():
             st = stat_of(p)
             if st:
                 procs[int(p)] = st
-    mine = {p for p, st in procs.items() if st[2] == job or p == job}
+    roots = set(extra)
+    mine = {p for p, st in procs.items() if st[2] == job or p == job or p in roots}
     grew = True
     while grew:
         more = {p for p, st in procs.items() if st[1] in mine} - mine
         grew = bool(more)
         mine |= more
+    return procs, mine
+
+
+def tree_cpu(job, extra=()):
+    """-> CPU seconds of the job's process tree: its session, the `extra` roots, and every descendant."""
+    procs, mine = tree_of(job, extra)
     return sum(procs[p][3] for p in mine) / float(TICK)
+
+
+def argv_of(pid):
+    """-> the argument list of pid; [] when it is gone or cannot be read (an argv is a hint, never a verdict)."""
+    try:
+        with open("/proc/%d/cmdline" % pid, "rb") as f:
+            return [a.decode("utf-8", "replace") for a in f.read().split(b"\0") if a]
+    except OSError:     # could-not-look-ok: the argv only names a progress source; no source is the old reading
+        return []
+
+
+def is_windows(pid):
+    """True when pid is a Windows program that WSL interop runs: its Linux side is a copy of /init that sleeps, and its
+    CPU time is counted on Windows, where /proc cannot see it (measured 2026-12-03: `cmd.exe /c ping` reads exe=/init,
+    0 ticks). A link that cannot be read is not a Windows process."""
+    if pid == 1:
+        return False
+    try:
+        return os.readlink("/proc/%d/exe" % pid) == "/init"
+    except OSError:     # could-not-look-ok: gone, or not ours; such a process is no part of the job's tree
+        return False
+
+
+def win_name(argv):
+    exe = next((a for a in argv[1:] if a.lower().endswith(".exe")), argv[0] if argv else "?")
+    return os.path.basename(exe.replace("\\", "/"))
 
 
 # ------------------------------------------------------------------------------------------------ the supervisor
@@ -276,16 +317,277 @@ def stop_order(unit=None):
     return r[0] if r else None
 
 
+# ------------------------------------------------------------------------------------------------ the progress sources
+
+def safe(text):
+    return "".join(c if c.isalnum() else "_" for c in text)
+
+
+def dir_sig(path):
+    """-> (entries, newest mtime_ns, newest path) over a folder and the folders in it, or None when it is not there."""
+    try:
+        top = list(os.scandir(path))
+    except FileNotFoundError:
+        return None
+    except OSError as e:
+        raise CouldNotLook("%s cannot be read (%s: %s)" % (path, type(e).__name__, e))
+    n, newest, who = 0, 0, path
+    for e in top:
+        items = [e]
+        try:
+            if e.is_dir(follow_symlinks=False):
+                items += list(os.scandir(e.path))
+        except OSError:     # could-not-look-ok: a folder gone between the two reads holds no newer file
+            pass
+        for x in items:
+            try:
+                m = x.stat(follow_symlinks=False).st_mtime_ns
+            except OSError:     # could-not-look-ok: gone between the list and the stat
+                continue
+            n += 1
+            if m > newest:
+                newest, who = m, x.path
+    return n, newest, who
+
+
+def path_sig(path):
+    """-> the sign of a named progress source: a folder's dir_sig, a file's size and time, None when it is not there."""
+    return dir_sig(path) if os.path.isdir(path) else size_of(path)
+
+
+def git_dir_of(cwd):
+    d = cwd
+    while True:
+        g = os.path.join(d, ".git")
+        if os.path.isdir(g):
+            return g
+        if os.path.isfile(g):
+            try:
+                with open(g, encoding="utf-8") as f:
+                    t = f.read().strip()
+            except OSError:     # could-not-look-ok: no publish job is found; the output and the CPU still read
+                return None
+            return os.path.join(d, t[len("gitdir:"):].strip()) if t.startswith("gitdir:") else None
+        up = os.path.dirname(d)
+        if up == d:
+            return None
+        d = up
+
+
+def publish_jobs(pids):
+    """-> [(job folder, worker pid or None)] of each ./publish caller among pids. A ./publish runs its work in a worker of
+    its own session (publish_job.py), outside the job's tree: its folder is <git dir>/publish-jobs/<time_ns>-<caller pid>,
+    and its file `pid` holds "worker-pid start-ticks"."""
+    found = []
+    for pid in pids:
+        if not any(os.path.basename(a) == "publish.py" for a in argv_of(pid)[:3]):
+            continue
+        try:
+            g = git_dir_of(os.readlink("/proc/%d/cwd" % pid))
+        except OSError:     # could-not-look-ok: the caller ended; its output already counts
+            continue
+        root = g and os.path.join(g, "publish-jobs")
+        try:
+            names = [n for n in os.listdir(root) if n.endswith("-%d" % pid)] if root else []
+        except OSError:     # could-not-look-ok: no job folder yet; the next look finds it
+            names = []
+        for n in names:
+            jd = os.path.join(root, n)
+            try:
+                with open(os.path.join(jd, "pid"), encoding="utf-8") as f:
+                    w = f.read().split()
+                st = stat_of(int(w[0]))
+                worker = int(w[0]) if st and str(st[4]) == w[1] else None
+            except (OSError, ValueError, IndexError):     # could-not-look-ok: no worker yet, or it ended
+                worker = None
+            found.append((jd, worker))
+    return found
+
+
+def scene_of(argv):
+    """-> (script, game or None) when argv runs scene.py (one live scenario), else None. scene_world.run_dir names its run
+    folder <time>_<script>_<game>_<pid> under <data root>/scratch/scene_runs."""
+    for i, a in enumerate(argv):
+        if os.path.basename(a.replace("\\", "/")) == "scene.py":
+            rest = argv[i + 1:]
+            script = next((os.path.splitext(os.path.basename(x.replace("\\", "/")))[0] for x in rest if x.endswith(".py")),
+                          None)
+            game = None
+            for j, x in enumerate(rest):
+                if x == "--game" and j + 1 < len(rest):
+                    game = rest[j + 1]
+                elif x.startswith("--game="):
+                    game = x.split("=", 1)[1]
+            return script and safe(script), game and safe(game)
+    return None
+
+
+def scene_runs_root():
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import rmpaths
+    return rmpaths.rm_str("scratch", "scene_runs")
+
+
+def scene_sig(root, scenes, since):
+    """-> (folder, entries, newest mtime_ns, newest path) of the newest run folder of one of `scenes` made since the wall
+    time `since`, or None when there is none yet."""
+    floor = time.strftime("%Y%m%dT%H%M%S", time.localtime(since - 120))
+    try:
+        names = os.listdir(root)
+    except FileNotFoundError:
+        return None
+    except OSError as e:
+        raise CouldNotLook("%s cannot be read (%s: %s)" % (root, type(e).__name__, e))
+    keys = ["_%s_%s_" % (s, g) if g else "_%s_" % s for s, g in scenes]
+    mine = sorted(n for n in names if n[:15] >= floor and any(k in n[15:] + "_" for k in keys))
+    if not mine:
+        return None
+    sig = dir_sig(os.path.join(root, mine[-1]))
+    return (os.path.join(root, mine[-1]),) + tuple(sig or (0, 0, ""))
+
+
+class Look:
+    """The three readings of a job: its output (with each progress source) and the CPU time of its process tree. Each
+    look notes which reading moved; `last` is the time of the last sign of life."""
+
+    def __init__(self, d, job, progress, need, t, slow_s=FOLDER_POLL_S):
+        self.out, self.job, self.progress, self.need = os.path.join(d, "out"), job, progress, need
+        self.slow_s, self.slow = slow_s, {}      # a folder is read at most once per slow_s: {name: (time, sign)}
+        self.root = None
+        self.workers, self.scenes, self.win = {}, set(), {}
+        self.sigs, self.moved, self.blind = {}, {}, {}
+        self.cpu = self.c = None
+        self.n = 0
+        self.last = self.t0 = t
+        self.look(t)
+        self.cpu_from = t
+
+    def folder(self, name, t, read):
+        """-> the sign of a folder reading, read again only once per slow_s (a folder on D: takes up to 0.5 s)."""
+        if name not in self.slow or t - self.slow[name][0] >= self.slow_s:
+            self.slow[name] = (t, read())
+        return self.slow[name][1]
+
+    def sources(self, t):
+        """-> {reading name: sign}. A reading that cannot be taken is in self.blind, never a sign."""
+        s = {"output": size_of(self.out)}
+        if self.progress:
+            s["progress " + self.progress] = self.folder("progress", t, lambda: path_sig(self.progress))
+        for jd in self.workers:
+            s["publish job log " + os.path.join(jd, "out.log")] = (size_of(os.path.join(jd, "out.log")),
+                                                                    size_of(os.path.join(jd, "err.log")))
+        if self.scenes:
+            try:
+                self.root = self.root or scene_runs_root()
+                s["scene run folder"] = self.folder("scene", t, lambda: scene_sig(self.root, self.scenes,
+                                                                                    self.job.get("at") or time.time()))
+                self.blind.pop("scene run folder", None)
+            except Exception as e:  # noqa: BLE001  no data root, or the folder cannot be read: that reading is blind
+                self.blind["scene run folder"] = "%s: %s" % (type(e).__name__, e)
+        return s
+
+    def look(self, t):
+        """-> True when a reading moved since the last look."""
+        life, new_root = False, False
+        if self.job:
+            procs, mine = tree_of(self.job["pid"], [w for w in self.workers.values() if w])
+            for jd, w in publish_jobs(mine):
+                if w and self.workers.get(jd) != w:
+                    new_root = True
+                self.workers[jd] = w      # None once it ended: a pid that is reused later is no part of the job
+            if new_root:
+                procs, mine = tree_of(self.job["pid"], [w for w in self.workers.values() if w])
+            for p in mine:
+                argv = argv_of(p)
+                if is_windows(p):
+                    self.win[p] = win_name(argv)
+                sc = scene_of(argv)
+                if sc and sc[0]:
+                    self.scenes.add(sc)
+            c = sum(procs[p][3] for p in mine) / float(TICK)
+            self.n = len(mine)
+            if self.cpu is None or new_root:
+                self.cpu = c        # a worker newly joined brings its past CPU time: a base, not growth
+            elif c - self.cpu >= self.need:
+                life = True
+                self.cpu = c
+            self.cpu = min(self.cpu, c)     # a child that nobody reaped took its CPU time with it
+            self.c = c
+        for name, sig in self.sources(t).items():
+            if name not in self.sigs:
+                self.moved[name] = t
+            elif sig != self.sigs[name]:
+                self.moved[name] = t
+                life = True
+            self.sigs[name] = sig
+        if life:
+            self.last, self.cpu_from = t, t
+            self.cpu = self.c if self.c is not None else self.cpu
+            self.win = {}
+        return life
+
+    def evidence(self, t):
+        """-> (text of the three readings, could the CPU be read, is there a progress source, path to read next)."""
+        parts, nxt = [], []
+        o = self.sigs.get("output")
+        parts.append("output %s: no growth in %s (%d bytes)" % (self.out, human(t - self.moved.get("output", self.t0)),
+                                                                 o[0] if o else 0))
+        for name, sig in self.sigs.items():
+            if name == "output":
+                continue
+            quiet = human(t - self.moved.get(name, self.t0))
+            if name == "scene run folder":
+                if sig:
+                    parts.append("scene run folder %s: no new file in %s (%d files, newest %s)" % (
+                        sig[0], quiet, sig[1], os.path.basename(sig[3]) or "none"))
+                    nxt.append(sig[0])
+                else:
+                    parts.append("scene run folder: none of %s made since the job started (under %s)" % (
+                        ", ".join(sorted("%s on %s" % (s, g or "any game") for s, g in self.scenes)),
+                        self._root_name()))
+            elif name.startswith("progress "):
+                p = name[len("progress "):]
+                parts.append(("the progress file %s is not there" % p) if sig is None
+                             else "progress %s: no change in %s" % (p, quiet))
+                nxt.append(p)
+            else:
+                parts.append("%s: no growth in %s" % (name, quiet))
+                nxt.append(name.split(" ", 3)[-1])
+        for name, why in self.blind.items():
+            parts.append("%s: could not look (%s)" % (name, why))
+        readable = not self.win
+        if readable:
+            parts.append("CPU: +%.2f s in %s over %d processes (a sign of life is +%.2f s)" % (
+                max(0.0, (self.c or 0.0) - (self.cpu or 0.0)), human(t - self.cpu_from), self.n, self.need))
+        else:
+            parts.append("CPU: could not look: the work is in the Windows %s, whose CPU time stays on Windows" % (
+                ", ".join("process %s (pid %d)" % (n, p) for p, n in sorted(self.win.items()))))
+        has_source = len(self.sigs) > 1
+        nxt.append(self.out)
+        return "; ".join(parts), readable, has_source, nxt
+
+    @staticmethod
+    def _root_name():
+        try:
+            return scene_runs_root()
+        except Exception:  # noqa: BLE001  only a name in a line
+            return "the scene_runs folder"
+
+    def facts(self):
+        return {"cpu": "could not look" if self.win else round(max(0.0, (self.c or 0.0) - (self.cpu or 0.0)), 2),
+                "windows": sorted(set(self.win.values())), "sources": sorted(k for k in self.sigs if k != "output"),
+                "blind": sorted(self.blind)}
+
+
 def wait(d, max_s, silence_s, progress=None, now=time.monotonic, sleep=time.sleep, stop_fn=None):
     """-> (verdict, text, facts). Reads the job of folder `d` until its end, its silence bound or max_s."""
-    out = os.path.join(d, "out")
-    t0 = last = now()
-    seen = (size_of(out), size_of(progress) if progress else None)
+    t0 = now()
     job = read_json(os.path.join(d, "job.json"))
     if job is not None and not (isinstance(job.get("pid"), int) and isinstance(job.get("start"), int)):
         raise CouldNotLook("%s names no process" % os.path.join(d, "job.json"))
-    cpu = tree_cpu(job["pid"]) if job else 0.0
     need = max(CPU_MIN_S, CPU_SHARE * silence_s)
+    L = Look(d, job, progress, need, t0, min(FOLDER_POLL_S, silence_s / 4.0))
     facts = {"pid": job and job.get("pid"), "waited_s": 0, "silent_s": 0}
     stop_fn = stop_order if stop_fn is None else stop_fn
     polled = None
@@ -299,7 +601,7 @@ def wait(d, max_s, silence_s, progress=None, now=time.monotonic, sleep=time.slee
                     raise CouldNotLook("%s holds no job record" % d)
                 return DIED, "DIED: the job is gone and recorded no exit code", facts
         t = now()
-        facts.update(waited_s=round(t - t0, 1), silent_s=round(t - last, 1))
+        facts.update(waited_s=round(t - t0, 1), silent_s=round(t - L.last, 1))
         if end is not None:
             facts["rc"] = end.get("rc")
             if end.get("signal"):
@@ -308,17 +610,21 @@ def wait(d, max_s, silence_s, progress=None, now=time.monotonic, sleep=time.slee
                 raise CouldNotLook("%s names no exit code" % os.path.join(d, "exit.json"))
             why = " (the command did not start: %s)" % end["start_error"] if end.get("start_error") else ""
             return (FINISHED if end["rc"] == 0 else FAILED), "FINISHED rc=%d%s" % (end["rc"], why), facts
-        sig = (size_of(out), size_of(progress) if progress else None)
-        c = tree_cpu(job["pid"])
-        if sig != seen or c - cpu >= need:
-            last, seen, cpu = t, sig, c
-        cpu = min(cpu, c)       # a child that nobody reaped took its CPU time with it
-        silent = t - last
+        L.look(t)
+        silent = t - L.last
         facts["silent_s"] = round(silent, 1)
         if silent >= silence_s:
-            return HUNG, ("HUNG: no output, no progress and %.2f s of CPU in %s; pid %d still runs, nothing was killed%s"
-                          % (c - cpu, human(silent), job["pid"],
-                             "; the progress file %s is not there" % progress if progress and not sig[1] else "")), facts
+            ev, readable, has_source, nxt = L.evidence(t)
+            facts.update(L.facts())
+            read = "read next: %s" % ", ".join(dict.fromkeys(nxt))
+            if not readable and not has_source:
+                facts["still_runs"] = True
+                return BLIND, ("COULD NOT LOOK: no sign of life in %s, but the CPU reading cannot be taken, so this is "
+                               "not a hang: %s; pid %d still runs, nothing was killed; name the file or folder that the "
+                               "work writes: waitalive.py attach NAME --progress PATH; %s"
+                               % (human(silent), ev, job["pid"], read)), facts
+            return HUNG, ("HUNG: no sign of life in %s: %s; pid %d still runs, nothing was killed; %s"
+                          % (human(silent), ev, job["pid"], read)), facts
         if polled is None or t - polled >= STOP_POLL_S:
             polled = t
             order = stop_fn()
@@ -368,7 +674,7 @@ def parser():
             a.add_argument("name")
         a.add_argument("--max", type=dur, default=MAX_WAIT_S)
         a.add_argument("--silence", type=dur, default=SILENCE_S)
-        a.add_argument("--progress", metavar="FILE")
+        a.add_argument("--progress", metavar="FILE|FOLDER")
     return ap
 
 
@@ -425,7 +731,8 @@ def main(argv=None):
         for line in tail(os.path.join(d, "out")):
             print("| " + line)
         text += " | job %s, output %s" % (name, os.path.join(d, "out"))
-        if code in (HUNG, RUNNING):
+        text = text.replace("attach NAME", "attach %s" % name)
+        if code in (HUNG, RUNNING) or facts.get("still_runs"):
             text += " | wait again: waitalive.py attach %s" % name
     if root and os.path.isdir(root):
         bad = log(root, dict(facts, at=time.strftime("%Y-%m-%dT%H:%M:%S%z"), verdict=WORDS[code], name=name,

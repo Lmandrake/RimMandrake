@@ -13,22 +13,29 @@ ends uses the background command.
 
 ## ACCEPTS (the only inputs this is built for)
 
-- **a-command-on-this-linux.** `run [--name N] [--max DUR] [--silence DUR] [--progress FILE] -- CMD ARGS...`. The job
-  starts in the caller's folder and environment, with no standard input. Its output goes to a file.
-- **a-job-that-run-started.** `attach NAME [--max DUR] [--silence DUR] [--progress FILE]`, from the same detached run.
+- **a-command-on-this-linux.** `run [--name N] [--max DUR] [--silence DUR] [--progress FILE|FOLDER] -- CMD ARGS...`.
+  The job starts in the caller's folder and environment, with no standard input. Its output goes to a file. A FOLDER
+  given to `--progress` is read as its newest file, one folder level down.
+- **a-job-that-run-started.** `attach NAME [--max DUR] [--silence DUR] [--progress FILE|FOLDER]`, from the same detached run.
   Two detached runs that use one name have two jobs: the folder of a job is under the name of its run's unit.
 - **a-duration.** `90`, `90s`, `5m` or `2h`. Any other text is a usage error (exit 2).
 
 ## DOES NOT SURVIVE (not promised)
 
-- **work-on-another-machine-or-on-windows.** A job that only waits for a Windows process, a game or a server writes
-  nothing and burns no CPU here. It reads HUNG after `--silence`. Give `--progress FILE` (the log that the far work writes).
+- **work-on-another-machine.** A job that only waits for another machine (`ssh`, `testq.py wait`, a server) or for a
+  process outside its tree (`systemd-run --wait`) writes nothing and burns no CPU here. It reads HUNG after `--silence`,
+  and the line shows `CPU: +0.00 s`. Give `--progress FILE` (a log that the far work writes here). A Windows program is
+  not this case: see a-reading-that-cannot-be-taken-is-not-silence.
+- **a-scenario-that-names-no-script.** The live-pass source finds a run folder by the scene script and the `--game` in
+  the argv of a `scene.py` process of the job. A `scene.py` call that names no `.py` script has no such source.
+- **a-publish-that-another-call-started.** A `./publish` that attaches to a worker that another call started has no
+  folder under its own pid: its worker's CPU is not read (its output still is).
 - **a-hung-job-that-still-writes.** A job that prints a line or burns CPU for ever has a sign of life. It reads STILL
   RUNNING at `--max`, never HUNG.
 - **a-silence-over-two-waits.** The silence counts from the start of this wait. A job that was silent for 9 minutes
   before an `attach` gets one full `--silence` again.
 - **a-daemon.** A process that left the job's session and whose parent ended is not in the process tree: its CPU time is
-  no sign of life, and its end is not the job's end.
+  no sign of life, and its end is not the job's end. The one exception is the worker of a `./publish` of the job.
 - **a-run-that-ends.** A detached run's unit ends all of its processes, the job too.
 - **a-call-that-names-no-timeout.** The Bash tool's own limit is the `timeout` of the call. A shorter `timeout` cuts the
   wait with no verdict line. The job stays: `attach` takes it.
@@ -61,12 +68,18 @@ ends uses the background command.
   bound. Danger: a hung job that polls looks alive. Evidence, 2026-11-23: a python loop that sleeps 0.1 s used 0.05% of
   one CPU, and a shell loop of `grep` and `sleep 1` used 0.4% `[measured]`.
 - `START_S = 30`: a hang guard of the start of a job (it took under 0.5 s `[measured]`).
+- The run folder of a live scenario counts when the time in its name is at most 120 s before the job's start. Danger:
+  the folder of an earlier scenario keeps a stuck one alive. It ends no work. On 2026-12-03 a scenario's folder got
+  its first file within 1 s of its `scene.py` start; the 120 s covers a clock step between Windows and WSL. With the
+  default `--silence` of 10 minutes: in six healthy scenarios of the Ignition live pass 2 (2026-12-03, 18:05 to 19:07
+  PST) the longest gap between two new files of one run folder was 482 s; the stuck scenario of pass 3 got no file
+  for 54 minutes after its first `[measured]`.
 - `KEEP_DAYS = 14`: the folder of an ended job is deleted after 14 days. Danger: job outputs fill the disk
   (`/tmp` filled with 15 GB of agent scratch on 2026-11-03, `src/RimMandrake/rimflow/run_tmp.py`).
 
 ## PROMISES (each one is owed a test of the same name)
 
-- **a-hung-job-is-named.** No growth of the output, of the progress file or of the CPU time of the process tree for the
+- **a-hung-job-is-named.** No growth of the output, of a progress source or of the CPU time of the process tree for the
   `--silence` bound: exit 3, HUNG, with the pid.
 - **a-live-job-is-never-called-hung.** A job that prints, a job whose progress file grows, and a silent job that burns
   CPU (in a child process too) are alive past the silence bound.
@@ -82,7 +95,7 @@ ends uses the background command.
 - **the-call-returns.** The job holds no pipe of the caller: a caller that reads the output to its end gets it at the
   verdict.
 - **one-verdict-line-last.** The last line of the output is the verdict, with one exit for each verdict: 0 FINISHED rc=0,
-  1 FINISHED rc=N, 2 usage, 3 HUNG, 4 STILL RUNNING, 5 COULD NOT LOOK, 6 DIED.
+  1 FINISHED rc=N, 2 usage, 3 HUNG, 4 STILL RUNNING, 5 COULD NOT LOOK, 6 DIED, 7 STOPPED.
 - **a-taken-name-is-repaired.** `run` with the name, the command and the folder of a job that still runs attaches to
   it. Any other taken name gets a number, and a NOTE says so. The folder of a job is never reused: an `attach` never reads
   the end of another job. No case refuses, and no output is lost.
@@ -92,10 +105,41 @@ ends uses the background command.
   `experiment.json` holds as tried, not cut by the harness, with the prompt cache read after the wait.
 - **the-brief-names-the-command.** The text of each detached run names `waitalive.py run`, `attach` and the `timeout` of
   the call, and tells no spend.
-
-Later lists beside this page: `polish.md`.
 - **a-stop-order-ends-the-wait.** A write-now stop order for this run (`stops` row, mode `write_now`, unit
   `RM_ROLE_UNIT` else `RM_DETACHED_UNIT`) ends the wait within `STOP_POLL_S` with verdict 7 STOPPED; the job keeps
   running and nothing is killed. An at-easy-spot order does not end it (the command in hand is the unit in hand). A
   store that cannot be read ends nothing. Why: the order reaches a run only after a tool call ends; 2 of 3 runs killed
   on a write-now order in the 7 days to 2026-11-26 were inside one long command (RIMMANDRAKE_BUILD_STUCK_STOP_REPAIRS_HE_RULED_SIX).
+- **a-reading-that-cannot-be-taken-is-not-silence.** A process of the job's tree that is a Windows program (WSL interop:
+  its `/proc/<pid>/exe` is `/init`) keeps its CPU time on Windows. While one is in the tree, no CPU growth is "could not
+  look", never "no progress". With no progress source, silence for `--silence` is exit 5, COULD NOT LOOK, with the pid
+  that still runs, the Windows program by name, and the next step (`attach NAME --progress PATH`). Nothing is killed.
+- **a-publish-and-a-live-pass-need-no-flag.** With no `--progress`: a `./publish` in the job counts the CPU time of its
+  worker (`<git dir>/publish-jobs/<time_ns>-<caller pid>/pid`, a process of its own session) and the growth of that
+  folder's `out.log` and `err.log`. A `scene.py` process of the job (Linux or Windows) makes its scenario's run folder
+  (`<data root>/scratch/scene_runs/<time>_<script>_<game>_<pid>`, made since the job started) a progress source: a new
+  file there is a sign of life. Another scenario's folder, or another game's, is not.
+- **the-ignition-pass-two-is-alive.** The replay of the Ignition live pass 2 of 2026-12-03 (four false HUNG): a Windows
+  program runs a scenario and prints nothing, and its run folder gets a new file every few seconds. It finishes with
+  no HUNG.
+- **a-hung-verdict-names-its-evidence.** A HUNG line names each reading: the output (its path, how long it did not grow,
+  its size), each progress source (how long it did not change, or that it is not there), and the CPU (the growth over
+  how many processes against the growth that counts, or "could not look" with the Windows program). It ends with what
+  to read next: the run folder, the progress path and the output. The replay of the Ignition live pass 3 of 2026-12-03
+  (a run folder with one file and then nothing for 54 minutes, `python.exe` still running) reads HUNG and names that
+  folder.
+
+## What a HUNG means, and what the lessons about this tool said (folded 2026-12-03)
+
+A HUNG is a finding, never noise. It means that the output, every progress source and the CPU time of the job's
+process tree all stood still for `--silence`. Work that this machine cannot see gives no sign of life: a Windows
+program (`python.exe`, the game, `cmd.exe`) keeps its CPU time on Windows, and work on another machine or outside the
+job's tree (`ssh`, `testq.py wait`, `systemd-run --wait`) burns nothing here. For a Windows program the tool says COULD
+NOT LOOK, not HUNG (a FlowWorks `review_map.py --build` under `python.exe` printed nothing for about 19 minutes on
+2026-11-28). For the other cases it says HUNG, and its line shows which readings it had. The cure is a progress source
+(`--progress FILE|FOLDER`, or the two that need no flag: a `./publish`, a `scene.py` scenario), never a longer
+`--silence` and never an `attach` before the line is read. A job that `waitalive.py run` starts runs outside the
+caller's process tree, so a driver lock or a bridge take that the caller holds does not cover it.
+
+Later lists beside this page: `polish.md`.
+

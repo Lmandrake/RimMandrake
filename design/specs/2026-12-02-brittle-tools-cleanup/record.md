@@ -301,6 +301,7 @@ Fixed: 0df1f0d9327
 - **Seen:** 2026-12-03, about 2:50 AM PST, Archmagi. `waitalive.py run` over a batch of Ignition scenes (each scene a Windows `python.exe` driving ArchSmall) printed `HUNG: no output, no progress and 0.00 s of CPU in 10m00s` during a long scene; `waitalive.py attach` then waited to `FINISHED rc=0`. MEASURED by the run on `RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR`.
 - **Cost:** One false HUNG verdict and one extra attach call; a run that trusted the verdict would have abandoned a healthy batch.
 - **Act then:** None beyond the attach.
+- **Fixed:** RIMMANDRAKE_FIX_WAITALIVE_FALSE_HUNG_AGENTS_LEARNED_TO_MUTE (2026-12-03): a Windows program in the job's tree makes the CPU reading "could not look", a live scenario's run folder and a `./publish` worker are read with no flag, and a HUNG line names its readings (`design/specs/2026-11-23-long-waits/boundary.md`).
 - **Tools:** `src/RimMandrake/Utils/waitalive.py`.
 
 ### A ledger write leaves its own line uncommitted in the clone that wrote it

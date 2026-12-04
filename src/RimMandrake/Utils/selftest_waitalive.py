@@ -337,10 +337,159 @@ def t_the_brief_names_the_command():
     need(not re.search(r"\$\s?\d|\bweighted\b|\bbudget|\bspend|\btokens?\b|\bcost", line, re.I), "the line tells spend: " + line)
 
 
+class Unmeasured(Exception):
+    """The machine cannot stage this case (no WSL interop): the test is UNMEASURED, not a pass or a fail."""
+
+
+def interop():
+    import shutil
+    if not (shutil.which("cmd.exe") and os.path.exists("/proc/sys/fs/binfmt_misc/WSLInterop")):
+        raise Unmeasured("no WSL interop (cmd.exe) on this machine")
+
+
+def windows_job(seconds, *argv_tail):
+    """A Windows program that works `seconds` and writes nothing: its CPU time stays on Windows."""
+    return ["cmd.exe", "/c", "ping -n %d 127.0.0.1 >nul & rem" % (seconds + 1)] + list(argv_tail)
+
+
+def scene_folder(data, scene, game):
+    d = os.path.join(data, "scratch", "scene_runs", "%s_%s_%s_%d" % (time.strftime("%Y%m%dT%H%M%S"), scene, game, os.getpid()))
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "run.json"), "w") as f:
+        f.write("{}")
+    return d
+
+
+def feed(folder, seconds, every=0.6):
+    """Write one new file into folder every `every` s for `seconds` s (a live scenario's traces)."""
+    import threading
+
+    def go():
+        t, i = time.time(), 0
+        while time.time() - t < seconds:
+            i += 1
+            with open(os.path.join(folder, "trace_%d.jsonl" % i), "w") as f:
+                f.write("x")
+            time.sleep(every)
+    th = threading.Thread(target=go, daemon=True)
+    th.start()
+    return th
+
+
+def data_env(tag):
+    data = os.path.join(TMP, "data_" + tag)
+    os.makedirs(data, exist_ok=True)
+    return data, dict(env(os.path.join(TMP, "state_" + tag)), RM_DATA_ROOT=data)
+
+
+SCENE_ARGV = ["src/RimMandrake/Utils/scene.py", "accept", "src/RimMandrake/Ignition/scenes/dn_calm_air.py", "--game", "ArchSmall"]
+
+
+def t_a_reading_that_cannot_be_taken_is_not_silence():
+    """Part 1 (RIMMANDRAKE_FIX_WAITALIVE_FALSE_HUNG_AGENTS_LEARNED_TO_MUTE): a job whose work is in a Windows program reads
+    0 CPU here. With no progress source its silence is COULD NOT LOOK (exit 5) with the pid and the next step, never HUNG."""
+    interop()
+    rc, out, last = wa("run", "--name", "win", "--max", "20s", "--silence", "2s", "--", *windows_job(8))
+    need(rc == 5 and "COULD NOT LOOK" in last and "HUNG" not in last, "a Windows job's silence: rc %s, %s" % (rc, last))
+    need("Windows process cmd.exe" in last and "still runs" in last and "--progress" in last
+         and "attach win" in last, "the line names no cause or next step: %s" % last)
+
+
+def t_a_publish_and_a_live_pass_need_no_flag():
+    """Part 2: a ./publish whose worker (its own session, outside the job's tree) works with no output, and a live
+    scenario whose run folder gets new files, are alive with no --progress. Linux stand-ins: no interop needed."""
+    clone = os.path.join(TMP, "fake_clone")
+    os.makedirs(os.path.join(clone, ".git"), exist_ok=True)
+    pub = os.path.join(TMP, "pubstub", "publish.py")
+    os.makedirs(os.path.dirname(pub), exist_ok=True)
+    with open(pub, "w") as f:
+        f.write(PUBLISH_STUB)
+    rc, out, last = wa("run", "--name", "pub", "--max", "30s", "--silence", "2s", "--", PY, pub, "-m", "x", cwd=clone)
+    need(rc == 0 and "FINISHED rc=0" in last, "a publish whose worker works in silence: rc %s, %s" % (rc, last))
+    data, e = data_env("scene_linux")
+    stub = os.path.join(TMP, "scenestub", "scene.py")
+    os.makedirs(os.path.dirname(stub), exist_ok=True)
+    with open(stub, "w") as f:
+        f.write("import time\ntime.sleep(7)\n")
+    folder = scene_folder(data, "dn_calm_air", "ArchSmall")
+    feed(folder, 9)
+    rc, out, last = wa("run", "--name", "scn", "--max", "30s", "--silence", "2s", "--", PY, stub, *SCENE_ARGV[1:], env=e)
+    need(rc == 0 and "FINISHED rc=0" in last, "a live scenario whose run folder grows: rc %s, %s" % (rc, last))
+    # another scenario's folder, or another game's, is no sign of life of this one
+    data, e = data_env("scene_other")
+    feed(scene_folder(data, "dn_calm_air", "ArchBig"), 9)
+    feed(scene_folder(data, "dn_fire_edge", "ArchSmall"), 9)
+    rc, out, last = wa("run", "--name", "scn2", "--max", "30s", "--silence", "2s", "--", PY, stub, *SCENE_ARGV[1:], env=e)
+    need(rc == 3 and "none of dn_calm_air on ArchSmall made" in last, "another run's folder kept it alive: rc %s, %s" % (rc, last))
+
+
+def t_the_ignition_pass_two_is_alive():
+    """The replay of 2026-12-03 live pass 2 (four false HUNG): python.exe runs a scenario, prints nothing, and its run
+    folder gets a new file every few seconds. Red on the parent (HUNG at the silence bound)."""
+    interop()
+    data, e = data_env("pass2")
+    folder = scene_folder(data, "dn_calm_air", "ArchSmall")
+    feed(folder, 10)
+    rc, out, last = wa("run", "--name", "pass2", "--max", "30s", "--silence", "2s", "--", "bash", "-c",
+                       'cmd.exe /c "ping -n 9 127.0.0.1 >nul & rem" %s >/dev/null 2>&1' % " ".join(SCENE_ARGV), env=e)
+    need(rc == 0 and "FINISHED rc=0" in last, "a healthy live pass: rc %s, %s" % (rc, last))
+
+
+def t_a_hung_verdict_names_its_evidence():
+    """Part 3, and the replay of 2026-12-03 live pass 3: the scenario's run folder got run.json and then nothing for 54
+    minutes while python.exe still ran. HUNG names each reading (output, the run folder, the CPU) and what to read next.
+    Red on the parent (its line names no run folder)."""
+    try:
+        interop()
+        cmd, win = windows_job(9, *SCENE_ARGV), True
+    except Unmeasured:
+        stub = os.path.join(TMP, "scenestub3", "scene.py")
+        os.makedirs(os.path.dirname(stub), exist_ok=True)
+        with open(stub, "w") as f:
+            f.write("import time\ntime.sleep(9)\n")
+        cmd, win = [PY, stub] + SCENE_ARGV[1:], False
+    data, e = data_env("pass3")
+    folder = scene_folder(data, "dn_calm_air", "ArchSmall")
+    rc, out, last = wa("run", "--name", "pass3", "--max", "30s", "--silence", "2s", "--", *cmd, env=e)
+    need(rc == 3 and "HUNG" in last, "a stuck scenario: rc %s, %s" % (rc, last))
+    need("scene run folder %s: no new file" % folder in last, "the run folder is not named: %s" % last)
+    need(re.search(r"output \S+/out: no growth in \d+s", last), "the output reading is not named: %s" % last)
+    need(("CPU: could not look" in last and "cmd.exe" in last) if win else re.search(r"CPU: \+\d+\.\d\d s in", last),
+         "the CPU reading is not named: %s" % last)
+    need("read next: %s" % folder in last and "attach pass3" in last, "no next read: %s" % last)
+
+
+PUBLISH_STUB = r"""import os, sys, time
+# a stand-in of publish_job.py: the caller makes <git dir>/publish-jobs/<ns>-<pid>, a worker of its own session works
+# (CPU, no output) and the caller waits in silence for the worker's end
+me = os.getpid()
+jd = os.path.join(os.getcwd(), ".git", "publish-jobs", "%d-%d" % (time.time_ns(), me))
+os.makedirs(jd)
+open(os.path.join(jd, "out.log"), "w").close()
+if os.fork() == 0:
+    os.setsid()
+    if os.fork():
+        os._exit(0)
+    with open("/proc/self/stat") as f:
+        start = f.read().rsplit(")", 1)[1].split()[19]
+    with open(os.path.join(jd, "pid"), "w") as f:
+        f.write("%d %s\n" % (os.getpid(), start))
+    t = time.time()
+    while time.time() - t < 6:
+        pass
+    open(os.path.join(jd, "result.json"), "w").write('{"rc": 0}')
+    os._exit(0)
+while not os.path.exists(os.path.join(jd, "result.json")):
+    time.sleep(0.5)
+"""
+
+
 def run_one(t):
     try:
         t()
         return ""
+    except Unmeasured as e:
+        return "UNMEASURED: %s" % e
     except Exception as e:  # noqa: BLE001
         return "%s: %s" % (type(e).__name__, e)
 
@@ -396,7 +545,9 @@ def main():
              t_a_dead_job_is_died, t_could_not_look_is_its_own_answer, t_no_wait_outlives_the_cache,
              t_the_job_outlives_the_wait, t_the_call_returns, t_one_verdict_line_last,
              t_a_taken_name_is_repaired, t_each_verdict_is_logged, t_the_setting_stands_on_the_experiment,
-             t_the_brief_names_the_command, t_a_stop_order_ends_the_wait]
+             t_the_brief_names_the_command, t_a_stop_order_ends_the_wait,
+             t_a_reading_that_cannot_be_taken_is_not_silence, t_a_publish_and_a_live_pass_need_no_flag,
+             t_the_ignition_pass_two_is_alive, t_a_hung_verdict_names_its_evidence]
     serial = [t_no_wait_outlives_the_cache, t_the_setting_stands_on_the_experiment,
               t_the_brief_names_the_command]
     if not os.path.exists("/proc/self/stat"):
@@ -423,8 +574,9 @@ def main():
         except OSError:
             pass
     for t, why in got.items():
-        print("%s  %s%s" % ("FAIL" if why else "PASS", t.__name__[2:].replace("_", "-"), "  -- " + why if why else ""))
-    bad = sum(1 for w in got.values() if w)
+        word = "UNMEASURED" if why.startswith("UNMEASURED") else "FAIL" if why else "PASS"
+        print("%s  %s%s" % (word, t.__name__[2:].replace("_", "-"), "  -- " + why if why else ""))
+    bad = sum(1 for w in got.values() if w and not w.startswith("UNMEASURED"))
     subprocess.run(["rm", "-rf", TMP], timeout=60)          # budget: class=call
     print("%s %d/%d" % ("FAIL" if bad else "PASS", len(got) - bad, len(got)))
     return 1 if bad else 0

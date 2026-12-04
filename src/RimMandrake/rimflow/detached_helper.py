@@ -169,8 +169,11 @@ Ledger item: {item}. Seat: {seat}. {bound_text}.
 - A command that can take over 10 minutes: one Bash call with `timeout` BASH_MAX_MS of
   `python3 src/RimMandrake/Utils/waitalive.py run --name <name> -- <command>`. `waitalive.py run` waits up to 55 minutes,
   and its last line is the verdict: exit 0 FINISHED rc=0, 1 FINISHED rc=N, 3 HUNG, 4 STILL RUNNING, 5 COULD NOT LOOK,
-  6 DIED. `waitalive.py` kills nothing: after 3, 4 or a cut call, `python3 src/RimMandrake/Utils/waitalive.py attach <name>` waits again. For a job
-  whose work is on Windows or another machine, add `--progress <the log that it writes>`. Do not poll with `sleep`.
+  6 DIED. `waitalive.py` kills nothing. A HUNG is a finding, never noise: its line names the output, each progress
+  source and the CPU reading, and what to read next. Read that first, and wait again only when it shows the job moving.
+  After 4 or a cut call, `python3 src/RimMandrake/Utils/waitalive.py attach <name>` waits again. A ./publish and a live
+  scenario (`scene.py`) need no flag. For any other job whose work is on Windows or another machine, add `--progress
+  <the file or folder that it writes>`; exit 5 with the pid still running asks for it. Do not poll with `sleep`.
 - Nobody reads your stdout until you end; the note is what the Conductor sees. End with a 5-line summary.
 """
 # the fixer statement and its test-2 list: one constant (fixer_rule.py), so this copy cannot drift from the others
