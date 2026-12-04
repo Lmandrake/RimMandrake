@@ -121,6 +121,9 @@ OW.TESTQ_DOOR = lambda jobs: {}     # no later fixture asks the live control sto
 _live_q = json.loads((HERE / "ops_watch_rules.json").read_text(encoding="utf-8"))["queues"]   # the file, not the fixture
 check("queues/testq: the live testq queue is read by the door-aware reader",
       [q.get("reader") for q in _live_q if q["name"] == "testq"] == ["testq"], [q for q in _live_q if q["name"] == "testq"])
+check("queues/testq: the live testq queue reads the lane resume marker",
+      [q.get("resumed_file") for q in _live_q if q["name"] == "testq"]
+      == ["/mnt/d/ClaudeWork/rimmandrake/testq/lane_resumed.json"])
 _rl = OW.load_rules()
 check("queues: artpipe is wired with one fixed alarm id", any(t["key"] == "queues.artpipe.stalled_min" and t["alarm"]
       and t["name"] == "OPS_ARTPIPE_UNSTICK" for t in _rl["targets"]))

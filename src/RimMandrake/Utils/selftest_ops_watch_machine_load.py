@@ -228,6 +228,11 @@ def t_the_alarm_name_mints():
     check("target: one alarm target on disk.load_over_line, > 0, MEASURED only",
           len(TG) == 1 and TG[0].get("alarm") is True and TG[0]["op"] == ">" and TG[0]["value"] == 0
           and TG[0].get("marks") == ["MEASURED"], TG)
+    shipped = json.loads((HERE / "ops_watch_rules.json").read_text(encoding="utf-8"))
+    why = next((t.get("why", "") for t in shipped["targets"] if t.get("key") == KEY), "")
+    check("target: the shipped explanation names the alarm setting and its launch-line fallback",
+          why.find("alarm_load_per_core") >= 0
+          and why.find("alarm_load_per_core") < why.find("machine_load_per_core"), why)
     if TG:
         import ops_ledger as PC
         n = "%s_%s" % (TG[0]["name"], OW.alarm_twist(TG[0]["name"]))
