@@ -88,8 +88,8 @@ spaces; a state word in another case or with `_` or `-` for the space (`Built`, 
   LOOK, never BUILT and never NOT BUILT.
 - **a-page-is-owed.** The reading is NOT BUILT when `build_state.md` is absent at the revision, or holds no table with
   the columns `row id`, `state` and `where`.
-- **a-page-older-than-the-code-is-stale.** The reading is NOT BUILT when a commit that changes the mod's `Source/` or
-  `Defs/` is not an ancestor of (or equal to) the last commit that changed `build_state.md`; the fault names that
+- **a-page-older-than-the-code-is-stale.** The reading is NOT BUILT when a commit that changes the mod's `Source/`,
+  `Defs/` or `Patches/` is not an ancestor of (or equal to) the last commit that changed `build_state.md`; the fault names that
   commit.
 - **a-not-built-row-is-red.** A row whose state is `not built` makes the reading NOT BUILT and names the row. A
   `partial` row with no named missing part, or a state the form does not know, is a fault.

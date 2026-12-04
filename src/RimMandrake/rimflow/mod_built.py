@@ -454,14 +454,15 @@ def _read(tree, mod):
         fault("%s: %s" % (PAGE, what), path)
     rows = parsed["rows"]
 
-    # stale: a change under Source or Defs that the page's last change does not include
-    src_ch = tree.last_change(src + "/Source", src + "/Defs")
+    # A census is stale after a change to code, definitions or game patches.
+    build_paths = (src + "/Source", src + "/Defs", src + "/Patches")
+    src_ch = tree.last_change(*build_paths)
     page_ch = tree.last_change(page_path)
     if src_ch and page_ch and not tree.is_ancestor(src_ch, page_ch):
-        fault("%s (last changed in %s) is older than the change %s under %s/Source or Defs" % (
+        fault("%s (last changed in %s) is older than the change %s under %s (Source, Defs or Patches)" % (
             PAGE, page_ch[:10], src_ch[:10], src),
-            "a run that did not write the code reads the change since the page (`git diff %s %s -- %s/Source %s/Defs`) "
-            "against the rows, brings %s up to date and commits it" % (page_ch[:10], src_ch[:10], src, src, page_path))
+            "a run that did not write the code reads the change since the page (`git diff %s %s -- %s`) "
+            "against the rows, brings %s up to date and commits it" % (page_ch[:10], src_ch[:10], " ".join(build_paths), page_path))
 
     counts = {}
     for r in rows:

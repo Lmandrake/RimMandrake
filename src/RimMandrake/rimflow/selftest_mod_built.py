@@ -46,8 +46,13 @@ CON = "design/concepts/FixMod"
 FIRE_CS = "class RM_Fire { void TickFire() {} void WetCell() {} int fieldA; }\n"
 CSPROJ = '<Project Sdk="Microsoft.NET.Sdk"></Project>\n'
 DLL = b"MZ fixture dll"
+FIRE_PATCH = (
+    '<Patch><Operation Class="PatchOperationAdd">'
+    '<xpath>Defs/ThingDef[defName="WoodLog"]</xpath>'
+    '<value><flammability>1</flammability></value></Operation></Patch>\n'
+)
 PAGE_ROWS = [
-    ("bar_fire", "bar Fire spreads", "fire spreads", "built", "Game/Fire.cs:TickFire,WetCell"),
+    ("bar_fire", "bar Fire spreads", "fire spreads", "built", "Game/Fire.cs:TickFire,WetCell; Patches/Fire.xml"),
     ("r2", "bar Smoke rises", "smoke rises", "built (look UNREAD: a live view)", "RM_Fire in Game/Fire.cs"),
     ("c_wind", "contract Wind", "wind read", "partial: no gust bound", "RM_OtherThing (the other mod)"),
     ("p1", "plan Scope", "a staged look", "UNREAD: needs the game", "scenes/sc_fire.py"),
@@ -70,6 +75,7 @@ def stamp(fire_cs=FIRE_CS, dll=DLL):
 
 
 BASE = {
+    SRC + "/Patches/Fire.xml": FIRE_PATCH,
     SRC + "/About/About.xml": "<ModMetaData><packageId>mandrake.rm.fixmod</packageId></ModMetaData>\n",
     SRC + "/Source/FixMod.csproj": CSPROJ,
     SRC + "/Source/Game/Fire.cs": FIRE_CS,
@@ -206,8 +212,11 @@ def t_a_page_older_than_the_code_is_stale():
     fresh = MB.read(R.root, MOD, R.commit("the census again"))
     git(R.root, "checkout", "-q", "--detach", R.built)
     before = MB.read(R.root, MOD, R.code)       # the code commit alone: no page yet
-    return (has(stale, "is older than the change %s" % later[:10]) and len(stale["faults"]) == 1
-            and fresh["state"] == MB.BUILT and has(before, "is absent"), (faults(stale), faults(fresh), faults(before)))
+    patch = R.plant({SRC + "/Patches/Fire.xml": FIRE_PATCH.replace("WoodLog", "Steel")},
+                    "redirect the fire patch after the census")
+    return (has(patch, "is older than the change %s" % patch["rev"][:10]) and len(patch["faults"]) == 1
+            and has(stale, "is older than the change %s" % later[:10]) and len(stale["faults"]) == 1
+            and fresh["state"] == MB.BUILT and has(before, "is absent"), (faults(stale), faults(fresh), faults(before), patch["state"], faults(patch)))
 
 
 def t_a_not_built_row_is_red():
