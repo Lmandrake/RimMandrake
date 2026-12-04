@@ -49,6 +49,9 @@
     <Compile Include="..\Core\WallLampFacing.cs" />
     <Compile Include="..\Core\HoleEntry.cs" />
     <Compile Include="..\Core\UvRun.cs" />
+    <Compile Include="..\Core\FaceAltitude.cs" />
+    <Compile Include="..\..\..\MandrakePatches\Source\SouthDrawsFront\SouthDrawsFrontKernel.cs" Link="Patches\SouthDrawsFrontKernel.cs" />
+    <Compile Include="FaceAltitudeChecks.cs" />
     <Compile Include="UvRunChecks.cs" />
     <Compile Include="SwitchOffChecks.cs" />
     <Compile Include="SwitchLightChecks.cs" />

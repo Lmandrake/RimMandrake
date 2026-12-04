@@ -25,8 +25,9 @@ namespace RimMandrake.GimmeSomeSlack
         /// <summary>Round 5 (owner 2026-10-04, station 4: "need to make the wires thinner"): 0.11 -> 0.08, shadow 0.17 -> 0.13.</summary>
         public const float StrandWidth = 0.08f;
         public const float ShadowWidth = 0.13f;
-        /// <summary>The wall faces' pieces against BuildingOnTop: just under it, over every wall, so a wall lamp hangs in front of a plate in its cell.</summary>
-        public const float FaceLift = -0.02f;
+        /// <summary>The wall faces' pieces against BuildingOnTop: just under it, over every wall, so a wall lamp hangs in front of a plate in its cell.
+        /// Over a wall that the Patches mod's South-draws-front lifts, the pieces follow the wall (Core/FaceAltitude.cs, WallFaceLift.cs).</summary>
+        public const float FaceLift = FaceAltitude.Lift;
         public static int LastPrintedVerts;
         /// <summary>Hole leads printed into section meshes since the session began (state read: the probe's holes).</summary>
         public static int LeadsPrinted;
@@ -104,7 +105,10 @@ namespace RimMandrake.GimmeSomeSlack
                 // face pieces sit ABOVE the wall/rock sprite: a stub drawn at Building altitude was
                 // hidden by the wall (live pass 2). BuildingOnTop is the engine's own layer for things
                 // drawn on top of a building (Building_MechCharger, CompRitualFireOverlay); FaceLift sets them just under it.
-                float faceY = AltitudeLayer.BuildingOnTop.AltitudeFor() + FaceLift;
+                float onTop = AltitudeLayer.BuildingOnTop.AltitudeFor();
+                float faceY = onTop + FaceLift;
+                // a wall-face piece at its step over the face line; over a lifted wall, in that wall's row band (Core/FaceAltitude.cs)
+                float FaceAt(V2 at, float step) => FaceAltitude.Of(onTop, step, WallFaceLift.RowTopAt(Map, at), WallFaceLift.Tie);
                 int k = 0;
                 bool whip = GimmeSomeSlackSettings.whip && GimmeSomeSlackSettings.breakReadout;
                 foreach (LaidPiece p in owned)
@@ -121,7 +125,7 @@ namespace RimMandrake.GimmeSomeSlack
                     foreach (CordStrand s in p.Strands)
                     {
                         si++;
-                        float y = s.OverFace ? faceY : baseY + 0.0006f * (k % 12);
+                        float y = s.OverFace ? FaceAltitude.Of(onTop, 0f, WallFaceLift.RowTopAlong(Map, s.Pts), WallFaceLift.Tie) : baseY + 0.0006f * (k % 12);
                         List<V2> pts = s.Pts;
                         if (whip && (s.WhipA > 0 || s.WhipB > 0))
                         {
@@ -159,9 +163,9 @@ namespace RimMandrake.GimmeSomeSlack
                         if (d.Plugged && CordMaterials.OutletPlugged != null) m = CordMaterials.OutletPlugged;
                         bool face = CordMaterials.IsFace(d.Kind);
                         // a plug lies over the strip it plugs into: same-altitude sub-meshes draw in whichever order the section met them
-                        float y = face ? faceY + 0.002f : d.Kind == DecalKind.PlugTop ? baseY + 0.011f : d.Kind == DecalKind.Plug ? baseY + 0.010f : baseY + 0.009f;
+                        float y = face ? FaceAt(d.Pos, 0.002f) : d.Kind == DecalKind.PlugTop ? baseY + 0.011f : d.Kind == DecalKind.Plug ? baseY + 0.010f : baseY + 0.009f;
                         // a plug seated on an east/west wall outlet lies over the outlet's receptacle (owner 2026-11-09)
-                        if (d.OverFace) { m = CordMaterials.OverFaceOf(m); y = faceY + 0.004f; }
+                        if (d.OverFace) { m = CordMaterials.OverFaceOf(m); y = FaceAt(d.Pos, 0.004f); }
                         // a plug, tape or fray on a pit floor is seen through the liquid over it (CordUnderLiquid)
                         m = CordUnderLiquid.Faded(m, CordUnderLiquid.StepAt(Map, d.Pos.X, d.Pos.Z));
                         if (m == null) continue;
@@ -174,7 +178,8 @@ namespace RimMandrake.GimmeSomeSlack
                     if (strandFace != null)
                         foreach (HoleEntry.Lead l in HoleEntry.Leads(p))
                         {
-                            int ln = WetRibbon(CordMaterials.OverFaceOf(strandFace), l.Pts, StrandWidth, faceY + 0.003f,
+                            float leadY = l.Decal >= 0 && l.Decal < p.Decals.Count ? FaceAt(p.Decals[l.Decal].Pos, 0.003f) : faceY + 0.003f;
+                            int ln = WetRibbon(CordMaterials.OverFaceOf(strandFace), l.Pts, StrandWidth, leadY,
                                                l.S0 + l.Shift / (4.0 * StrandWidth * CordMaterials.Aspect(strandFace)), Vector2.zero);
                             if (ln > 0) LeadsPrinted++;
                             verts += ln;

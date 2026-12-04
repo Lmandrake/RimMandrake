@@ -40,11 +40,13 @@
     <Compile Include="SwitchLightDraw.cs" />
     <Compile Include="Core\HoleEntry.cs" />
     <Compile Include="Core\UvRun.cs" />
+    <Compile Include="Core\FaceAltitude.cs" />
     <Compile Include="Core\WallLampFacing.cs" />
     <Compile Include="Aerial\Graphic_WallLampLook.cs" />
     <Compile Include="Core\SwitchLight.cs" />
     <Compile Include="Core\SwitchLampArt.cs" />
     <Compile Include="CordUnderLiquid.cs" />
+    <Compile Include="WallFaceLift.cs" />
     <Compile Include="Core\ConduitPlacementGate.cs" />
     <Compile Include="Core\CordGraph.cs" />
     <Compile Include="Core\CordEntry.cs" />
