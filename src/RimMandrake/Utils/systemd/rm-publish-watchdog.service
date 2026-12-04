@@ -18,6 +18,6 @@ Environment=PYTHONUNBUFFERED=1
 ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/publish_watchdog.py tick --main-repo /home/mandrake/rm/dispatch
 Nice=5
 # budget: danger=a hung git or ssh call holds this unit, and systemd starts no second tick, so the line goes unread;
-# budget: each call has its own guard (60 s ssh, 120 s git); longest=a tick of one fetch, a few git reads per publish in
-# budget: the line and one ssh: under 60 s ESTIMATE (the first ticks measure it); 10x
+# budget: evidence=none measured of a hang (each call has its own guard: 60 s ssh, 120 s git); longest=2s (one measured
+# budget: run on Archmagi, 1.72 s with one fetch and one ssh, 2026-12-03 11:46 PM PST)
 TimeoutStartSec=600

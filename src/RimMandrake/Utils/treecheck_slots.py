@@ -270,6 +270,7 @@ class Throttle:
 
 
 HELD, FREE = -2, -1      # _try_lock's two answers that are not a kept fd
+DROPS_MARK = "[drops]"   # ends a slot record written by a holder whose drop empties it: one left on a free slot is a death
 
 
 class LeftTheLine(Exception):
@@ -484,7 +485,7 @@ class Gate:
                                 self.fd = fd
                                 try:
                                     os.ftruncate(fd, 0)
-                                    os.write(fd, ("%d %s\n" % (os.getpid(), (what + " " + " ".join(sys.argv))[:200])).encode())   # cut-ok: the lock-holder line (pid and command), not stored text
+                                    os.write(fd, ("%d %s %s\n" % (os.getpid(), (what + " " + " ".join(sys.argv))[:200], DROPS_MARK)).encode())   # cut-ok: the lock-holder line (pid and command), not stored text
                                 except OSError:
                                     pass
                                 break

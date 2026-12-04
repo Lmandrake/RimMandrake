@@ -97,17 +97,21 @@ def g(*a, cwd):
 # ---- the promises ------------------------------------------------------------------------------------------------
 
 def t_a_dead_holders_record_is_cleared_and_said(tmp):
-    """slot.0's lock is free while its record names a pid that died: the record is cleared and one line says so."""
+    """slot.0's lock is free while its record, written by a holder that empties it at its drop ([drops]), names a pid
+    that died: the record is cleared and one line says so. slot.1's record has no mark (a holder of the code before,
+    whose drop left it): cleared, counted in the reading, and no line (it is no death)."""
     gate = os.path.join(tmp, "rm", ".treecheck-slots")
     os.makedirs(gate)
-    pid = dead_pid()
-    open(os.path.join(gate, "slot.0"), "w").write("%d tree checks ./publish -m x\n" % pid)
+    pid, old = dead_pid(), dead_pid()
+    open(os.path.join(gate, "slot.0"), "w").write("%d tree checks ./publish -m x [drops]\n" % pid)
+    open(os.path.join(gate, "slot.1"), "w").write("%d tree checks ./publish -m y\n" % old)
     t, log = ticker(tmp, T0)
     t.tick()
     lines = log_lines(log)
-    check(open(os.path.join(gate, "slot.0")).read() == "" and len(lines) == 1 and "slot.0" in lines[0]
-          and str(pid) in lines[0], "a-dead-holders-record-is-cleared-and-said: record %r, lines %r"
-          % (open(os.path.join(gate, "slot.0")).read(), lines))
+    recs = [open(os.path.join(gate, "slot.%d" % i)).read() for i in (0, 1)]
+    cleared = json.load(open(os.path.join(tmp, "rm", W.HOME, "reading.json"))).get("records_cleared")
+    check(recs == ["", ""] and len(lines) == 1 and "slot.0" in lines[0] and str(pid) in lines[0] and cleared == 1,
+          "a-dead-holders-record-is-cleared-and-said: records %r, lines %r, quiet clears %r" % (recs, lines, cleared))
     t2, _ = ticker(tmp, T0 + 60)
     t2.tick()
     check(len(log_lines(log)) == 1, "a-dead-holders-record-is-cleared-and-said: a cleared record is not said again")
@@ -117,7 +121,7 @@ def t_a_held_slot_whose_holder_is_dead_is_said(tmp):
     """slot.0 is locked by a live process while its record names a dead pid (an inherited lock): said, nothing killed."""
     gate = os.path.join(tmp, "rm", ".treecheck-slots")
     pid = dead_pid()
-    h = hold(os.path.join(gate, "slot.0"), "%d tree checks\n" % pid)
+    h = hold(os.path.join(gate, "slot.0"), "%d tree checks [drops]\n" % pid)
     kills = []
     try:
         t, log = ticker(tmp, T0, killer=lambda p, s: kills.append(p))
@@ -288,6 +292,9 @@ def main():
 
 
 PLANTS = [
+    ("unmarked-record-said", "a-dead-holders-record-is-cleared-and-said",
+     "            if state == \"free\" and rec and act and not rec.endswith(DROPS_MARK):",
+     "            if False:"),
     ("record-not-cleared", "a-dead-holders-record-is-cleared-and-said",
      "                os.ftruncate(fd, 0)               # under", "                pass  # os.ftruncate(fd, 0)  # under"),
     ("inherited-lock-unsaid", "a-held-slot-whose-holder-is-dead-is-said",
@@ -310,6 +317,11 @@ PLANTS = [
 ]
 
 
+# budget: danger=a plant that hangs a case holds the harness with no end; evidence=the cherry-decides plant once aimed a
+# budget: real SIGTERM and hung its copy (2026-12-03); longest=2s (one measured run: the whole selftest, 1.6 s)
+MUTANT_S = 300
+
+
 def mutants():
     src = open(os.path.join(HERE, "publish_watchdog.py")).read()
     tmp = tempfile.mkdtemp(prefix="pwmut-", dir=BASE)
@@ -318,15 +330,13 @@ def mutants():
         p = os.path.join(tmp, label, "publish_watchdog.py")
         os.makedirs(os.path.dirname(p))
         open(p, "w").write(text)
-        # budget: danger=a plant that hangs a case holds the harness with no end; evidence=the whole selftest runs in
-        # budget: under 10 s here (2026-12-03); longest=10s, 30x
         try:
             r = subprocess.run([sys.executable, os.path.abspath(__file__)],
                                env=dict(os.environ, PUBLISH_WATCHDOG_UNDER_TEST=p), capture_output=True, text=True,
-                               timeout=300)
+                               timeout=MUTANT_S)
         except subprocess.TimeoutExpired as e:      # a plant that hangs a case names no red: a MISS, said
             o = e.stdout.decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
-            return None, o + "\n(the copy %s ran past 300 s and was ended)" % label
+            return None, o + "\n(the copy %s ran past %d s and was ended)" % (label, MUTANT_S)
         return r.returncode, r.stdout + r.stderr
     rc, o = run_copy(src, "control")
     if rc != 0:

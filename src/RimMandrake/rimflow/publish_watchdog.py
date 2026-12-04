@@ -47,6 +47,7 @@ sys.path.insert(0, HERE)
 
 MACHINE_RM_ROOT = "/home/mandrake/rm"
 GATES = (".treecheck-slots", ".check-slots")     # publish.TREECHECK_GATE, publish.CHECK_GATE
+DROPS_MARK = "[drops]"                           # treecheck_slots.DROPS_MARK: the holder's drop empties its record
 WIDE = ".treecheck-slots"
 HOME = ".publish-watchdog"                       # under RM_ROOT: state.json, outcomes.jsonl, reading.json
 HEAD = "PUBLISH WATCHDOG"
@@ -137,7 +138,7 @@ def read_gate(gdir, act=True):
     """-> {"slots": [{i, state, pid, alive, record}], "waiters": [{name, pid, since, n}], "acts": [outcome dicts]}.
     act: clear a dead holder's record and remove a dead waiter's ticket (each an outcome). Raises OSError: could not
     look at the gate."""
-    out = {"slots": [], "waiters": [], "acts": []}
+    out = {"slots": [], "waiters": [], "acts": [], "quiet_cleared": 0}
     names = sorted(os.listdir(gdir))
     for name in names:
         if not (name.startswith("slot.") and name[5:].isdigit()):
@@ -150,7 +151,12 @@ def read_gate(gdir, act=True):
             pid = _record_pid(rec)
             s = {"i": int(name[5:]), "state": state, "pid": pid, "record": rec[:200],  # cut-ok: a lock-holder line
                  "alive": pid_alive(pid) if pid else None}
-            if state == "free" and rec and act:
+            if state == "free" and rec and act and not rec.endswith(DROPS_MARK):
+                # a holder of the code before left its record at an ordinary drop: no death, so no line
+                os.ftruncate(fd, 0)
+                out["quiet_cleared"] += 1
+                s["record"] = ""
+            elif state == "free" and rec and act:
                 os.ftruncate(fd, 0)               # under the slot's own lock: no holder can be writing it
                 out["acts"].append({"kind": "dead-holder-record", "key": "%s:%s:%s" % (gdir, name, rec[:60]),  # cut-ok: a key
                                     "text": "%s %s: the record names holder pid %s, which no longer holds it (it died "
@@ -318,7 +324,7 @@ class Ticker:
     def tick(self):
         import treecheck_slots
         self._seen_now = set()
-        reading = {"at": iso(self.now), "host": self.host, "gates": {}}
+        reading = {"at": iso(self.now), "host": self.host, "gates": {}, "records_cleared": 0}
         looked_any = False
         main_ok = None
         for gate in GATES:
@@ -335,6 +341,7 @@ class Ticker:
                 continue
             looked_any = True
             self.known_again("unknown:%s" % gate, "%s can be read again" % gdir)
+            reading["records_cleared"] += g["quiet_cleared"]
             for a in g["acts"]:
                 self.outcome(a["kind"], a["key"], a["text"], once=False)
             reading["gates"][gate] = {"held": [s["i"] for s in g["slots"] if s["state"] == "held"],

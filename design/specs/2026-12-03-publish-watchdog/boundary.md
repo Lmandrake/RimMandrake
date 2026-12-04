@@ -38,9 +38,13 @@ folder, and drive `Ticker` with a fixed clock, a recording killer and a fake ssh
 
 ## PROMISES (each one is owed a test of the same name)
 
-- **a-dead-holders-record-is-cleared-and-said.** A slot whose lock is free while its record names a holder (the holder
-  died without dropping it: `treecheck_slots.Gate.drop` empties the record of a slot it drops) has its record cleared
-  under the slot's own lock, and one line says so. A cleared record is not said again.
+- **a-dead-holders-record-is-cleared-and-said.** A holder of this code ends its slot record with `[drops]`
+  (`treecheck_slots.DROPS_MARK`), and `Gate.drop` empties the record of a slot it drops. So a marked record on a free
+  slot names a holder that died without dropping it: the record is cleared under the slot's own lock, and one line says
+  so. A record with no mark was left by an ordinary drop of a holder of the code before: it is cleared too, counted in
+  `reading.json` `records_cleared`, and no line is said (it is no death). A cleared record is not said again. Found by
+  the first real tick (Archmagi, 2026-12-03 11:46 PM PST): four unmarked `.check-slots` records were said as deaths; the
+  four lines were corrected in the Conductor log.
 - **a-held-slot-whose-holder-is-dead-is-said.** A slot whose lock is held while the pid that its record names is dead is
   said in one line (an inherited lock); nothing is killed.
 - **a-dead-waiters-ticket-is-removed-and-said.** A ticket in a line with no lock on it is removed, and one line says so.
@@ -78,4 +82,5 @@ folder, and drive `Ticker` with a fixed clock, a recording killer and a fake ssh
 - 2026-12-03, Archmagi: on the parent (`publish_watchdog.py` absent) the selftest could not load its module (red); on the
   fix the seven promises are green, and `--mutants` plants (`record-not-cleared`, `inherited-lock-unsaid`,
   `dead-ticket-kept`, `stuck-said-every-tick`, `killed-at-first-look`, `cherry-decides`, `unknown-reads-free`,
-  `relay-repeats`) are each caught by the red of their promise (see the item's notes for the readings).
+  `relay-repeats`, `unmarked-record-said`) are each caught by the red of their promise, 9 of 9 (see the item's notes for
+  the readings).
