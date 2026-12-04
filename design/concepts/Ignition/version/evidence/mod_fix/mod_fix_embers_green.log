@@ -1,0 +1,3 @@
+# command: d=$(mktemp -d) && git archive 5a451250 src/RimMandrake/Ignition design/specs/2026-12-01-ignition-engine-proof src/RimMandrake/Utils | tar -x -C $d && python3 $d/src/RimMandrake/Ignition/selftest_ignition.py --only embers
+# embers_green rc=0
+PASS [csharp_kernels:embers]: IGNITION_KERNELS (embers): PASS (7/7 passed, 0 failed)

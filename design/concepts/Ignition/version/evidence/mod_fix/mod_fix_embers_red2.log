@@ -1,0 +1,10 @@
+# command: d=$(mktemp -d) && git archive 5a451250 src/RimMandrake/Ignition design/specs/2026-12-01-ignition-engine-proof src/RimMandrake/Utils | tar -x -C $d && python3 -c "import json; print(json.load(open('design/concepts/Ignition/version/evidence/red_seen.json'))['embers/broad_fire_throws_farther_in_held_gale']['patch'], end='')" | git -C $d apply --unsafe-paths --directory=. - 2>/dev/null || (cd $d && python3 -c "import json,sys; sys.stdout.write(json.load(open('/home/mandrake/rm/scratch/BENCH-rm-detached-bench-rimmandrake-build-ignition-first-version/ignition_pipefix/design/concepts/Ignition/version/evidence/red_seen.json'))['embers/broad_fire_throws_farther_in_held_gale']['patch'])" | patch -p1) && python3 $d/src/RimMandrake/Ignition/selftest_ignition.py --only embers
+# rc=1
+FAIL [csharp_kernels:embers] (rc=1):
+heat_lane wind 12.00: mean reach small 1.16 big 1.27, gap 0.105 = 9.2 SE
+  heat_lane wind 17.93: mean reach small 3.29 big 3.22, gap -0.070 = -3.4 SE
+  heat_lane wind 24.00: mean reach small 8.00 big 8.34, gap 0.347 = 7.5 SE
+FAIL [embers/broad_fire_throws_farther_in_held_gale]: a broad fire's embers must land farther than a small fire's at the same per-cell heat: worst wind 17.93: mean reach small 3.29 big 3.22, gap -0.070 = -3.4 SE; limit 3 SE; cases 3 winds x 30 paired seeds
+  lofted_share: plain local offset 7.173, lofted (loft 1) 7.173, ratio 1.000 (limit 0.5 +- 1e-9)
+FAIL [embers/lofted_flight_rides_above_surface_flow]: loft 1: the local flow bends the flight for half of it: expected 3.5867240885961102, got 7.1734481771922205 (diff=3.58672 > tol=1E-09)
+IGNITION_KERNELS (embers): FAIL (5/7 passed, 2 failed)

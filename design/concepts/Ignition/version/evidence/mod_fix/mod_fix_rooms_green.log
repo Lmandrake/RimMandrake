@@ -1,0 +1,3 @@
+# command: d=$(mktemp -d) && git archive d762a805 src/RimMandrake/Ignition design/specs/2026-12-01-ignition-engine-proof src/RimMandrake/Utils | tar -x -C $d && python3 $d/src/RimMandrake/Ignition/selftest_ignition.py --only rooms
+# rooms_green rc=0
+PASS [csharp_kernels:rooms]: IGNITION_KERNELS (rooms): PASS (16/16 passed, 0 failed)
