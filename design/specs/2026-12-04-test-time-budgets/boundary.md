@@ -73,6 +73,10 @@ A check holds a place inside a budget by its record: real catches per second of 
   the one fix ticket of that check (a fixed name per check, `RIMMANDRAKE_FIX_TIP_CHECK_RED_<hash>`), and offers the
   revert: the commits of the range that touch the check or its inputs, as one `git revert --no-edit <sha>...` line in
   the alarm, the ticket and the reading. The tip check never reverts by itself.
+- **tip_check_clears_its_alarm_on_green.** When a check whose fix ticket the tip check filed reads green on a later
+  tip, the tip check writes the clear reading on that ticket once. Such a check runs on every pass until it reads green,
+  whether or not the range touches it. The clear reading is a RUNNER note that starts `ops_watch: cleared at`
+  (rimflow `model.CLEARED_NOTE`), so the ticket can close `--ring-class true-reading`.
 - **tip_check_runs_under_the_door_bypass.** The door's bypass (`publish.door_bypass`: the `RM_PUBLISH_SKIP_*`
   variables or the host file, on the owner's order of 2026-12-04 8:13 AM PST) skips the door's checks only. The tip
   check selects and runs the range's checks under it. `RM_PUBLISH_MEASURE_PAST_BYPASS=<reason>` makes one publish run

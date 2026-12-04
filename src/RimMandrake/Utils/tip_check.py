@@ -106,6 +106,26 @@ def alarm(top, test, why, revert, say=print):
     return None
 
 
+CLEARED_PREFIX = "ops_watch: cleared at"     # rimflow model.CLEARED_NOTE: a RUNNER note with it is the alarm's clear reading
+
+
+def clear(top, test, why, say=print):
+    """The check of an open fix ticket read green: a RUNNER note on the ticket that rimflow reads as the alarm's clear
+    reading, so the ticket can close --ring-class true-reading. -> why it could not be written, or None."""
+    if os.environ.get("RM_UNDER_SELFTEST") or not P.holds_the_door(top) or P.kept_root(top) is None:
+        return None
+    item = fix_item(test)
+    cli = os.path.join(top, "src", "RimMandrake", "rimflow", "cli.py")
+    env = dict(os.environ, RIMFLOW_SEAT="RUNNER", RM_FILING_PROGRAM="tip_check")
+    try:
+        r = subprocess.run([sys.executable, cli, "note", item, "--text", "%s %s: %s" % (CLEARED_PREFIX, _now(), why),
+                            "--publish"], cwd=top, env=env, capture_output=True, text=True, timeout=P.GIT_TIMEOUT_S)
+    except (OSError, subprocess.SubprocessError) as e:
+        return "the clear of %s could not be written: %s" % (item, e)
+    say("tip_check: cleared %s: %s" % (item, ((r.stdout + r.stderr).strip().splitlines() or ["(no output)"])[-1]))
+    return None if r.returncode == 0 else "the clear of %s exited %d" % (item, r.returncode)
+
+
 def _run(tree, checks, what, timeout_s, deadline):
     """-> (reds {test: output}, unmeasured set, timings [{test, s, rc}])."""
     import door_timing as DT
@@ -223,6 +243,13 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
             rows.setdefault(c["test"], ("tree check", c))
         for c in pipe_sel:
             rows.setdefault(c["test"], ("pipeline check", c))
+        alarmed = state.get("alarmed", {})     # a check with an open alarm runs on every pass until it reads green
+        for c in (cfg or {}).get("checks", ()):
+            if c["test"] in alarmed:
+                rows.setdefault(c["test"], ("tree check", c))
+        for c in (pcfg or {}).get("tests", ()):
+            if c["test"] in alarmed:
+                rows.setdefault(c["test"], ("pipeline check", c))
         reading["selected"] = len(rows)
         todo = [t for t in rows if t not in done]
         rec = TB.record(top, root)
@@ -265,6 +292,9 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
                 on_main.pop(t, None)
                 (state.get("new_reds") or {}).pop(t, None)
                 reading["green"].append(t)
+                if t in state.get("alarmed", {}):       # tip_check_clears_its_alarm_on_green
+                    if not clear(top, t, "%s read green on the tip check at origin/main %s" % (t, tip[:12]), say):
+                        state["alarmed"].pop(t, None)
                 continue
             again, um, tm = _run(tree, [rows[t][1]], rows[t][0], P.CHECK_CAP_S, None)
             timings += tm
@@ -291,6 +321,8 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
                            % (tip[:12], (base or "")[:12], tip[:12], ", ".join(touched[:4]), fails_line), revert)
             if why:
                 reading["unrecorded"].append(t)
+            else:
+                state.setdefault("alarmed", {})[t] = fix_item(t)
         reading["new_reds"] = new
         state["done"] = sorted(done)
         _append_record(root, {"at": reading["at"], "tip": tip, "checks": timings, "new_reds": new})
