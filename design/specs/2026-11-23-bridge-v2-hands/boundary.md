@@ -131,6 +131,10 @@ The records of `scene_trace_v1`, with one more field `sess`, and with `n` counte
 - **a-host-reader-is-read-where-no-member-is.** A name that no member has is read by the host's reader, and the path walks
   the reader's object on. A member of the same name wins, and the reader is not asked. The reader's own error is the reading.
   A wrong name lists the readers.
+- **a-native-array-is-read-by-cell-through-its-reviewed-indexer.** A value with no IList but an int indexer and an int
+  `Length` that are both on the reviewed list (Unity's `NativeArray<T>`, which holds vanilla 1.6's `SandGrid.depthGrid`) is
+  indexed by `[n]` and by a cell `[x,z]`; an index past `Length` is an `error`. An indexer that no person reviewed is never
+  called: the step reads "has no index".
 - **a-wrong-field-is-an-error-with-the-fields.** The state is `error` and `detail` lists the fields that the type has.
 - **an-unreviewed-method-is-refused-by-name.** Nothing is called.
 - **a-thousand-reads-change-nothing.** The state digest is equal before and after.

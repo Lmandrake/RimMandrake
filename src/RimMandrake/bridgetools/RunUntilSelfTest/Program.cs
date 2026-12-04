@@ -12,8 +12,24 @@ using H = JawaBench.BridgeTools.JawaBenchHandsCore;
 using P = JawaBench.BridgeTools.JawaBenchPathCore;
 using T = JawaBench.BridgeTools.JawaBenchSceneTickCore;
 
+namespace Unity.Collections
+{
+    // A stand-in of Unity's NativeArray<T> (no IList; an int indexer and Length), by its own full name: vanilla's SandGrid keeps
+    // its depths in one (Verse.SandGrid.depthGrid), so a map-sized grid of 1.6 is read through the reviewed indexer.
+    internal struct NativeArray<T>
+    {
+        private readonly T[] items;
+        public NativeArray(T[] a) { items = a; }
+        public T this[int i] { get { return items[i]; } set { items[i] = value; } }
+        public int Length { get { return items.Length; } }
+    }
+}
+
 namespace JawaBench.BridgeTools
 {
+    // an indexer that no person reviewed: a walk never calls it
+    internal sealed class Unreviewed { public static int Touched; public int this[int i] { get { Touched++; return i; } } public int Length { get { return 3; } } }
+
     internal struct Cell3 { public int x, z; public Cell3(int a, int b) { x = a; z = b; } }
     internal sealed class HeldComp { private bool held; private int heldTicks; public void Set(bool h, int t) { held = h; heldTicks = t; } public string Sum() { return held + "/" + heldTicks; } }
     internal enum Mood { Calm, Angry }
@@ -34,6 +50,8 @@ namespace JawaBench.BridgeTools
         public Mood mood = Mood.Angry;
         public string jobDef;
         public HeldComp Held = new HeldComp();
+        public Unity.Collections.NativeArray<float> Sand = new Unity.Collections.NativeArray<float>(Enumerable.Range(0, 100).Select(i => i / 100f).ToArray());
+        public Unreviewed Odd = new Unreviewed();
         public bool Gone;
         public string Digest() { return positionInt.x + "," + positionInt.z + "," + hp + "," + curLevelInt + "," + Held.Sum() + "," + string.Join(";", Wounds) + "," + Touched + "," + Gone; }
     }
@@ -364,6 +382,24 @@ namespace JawaBench.BridgeTools
                 Eq(w.Track("static:ModStatics.secretCount").Count, 3, "rows of the static: first, change, last");
                 var all = P.Read(w, "p", "Wounds");
                 Eq(string.Join(",", L(all.V)), "3,4", "a list of values");
+            });
+            Check("a_native_array_is_read_by_cell_through_its_reviewed_indexer", () =>
+            {
+                var w = New("P");
+                Bind(w, "{\"p\":\"P\"}");
+                var r = P.Read(w, "p", "Sand[3,2]");
+                Eq(r.State, "ok", "a cell of a native array: " + r.Detail);
+                Eq(Math.Round(Convert.ToDouble(r.V), 4), 0.23, "cell 3,2 is index 23 (z * 10 + x)");
+                r = P.Read(w, "p", "Sand[7]");
+                Eq(Math.Round(Convert.ToDouble(r.V), 4), 0.07, "a plain index");
+                r = P.Read(w, "p", "Sand[100]");
+                Eq(r.State, "error", "an index past Length");
+                True(r.Detail.Contains("index 100 of 100"), r.Detail);
+                Unreviewed.Touched = 0;
+                r = P.Read(w, "p", "Odd[1]");
+                Eq(r.State, "error", "an indexer that no person reviewed");
+                True(r.Detail.Contains("has no index"), r.Detail);
+                Eq(Unreviewed.Touched, 0, "the unreviewed indexer was never called");
             });
             Check("a_wrong_field_is_an_error_with_the_fields", () =>
             {

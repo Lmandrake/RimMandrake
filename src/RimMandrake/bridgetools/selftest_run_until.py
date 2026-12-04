@@ -21,7 +21,7 @@ CS = os.path.join(HERE, "JawaBench.BridgeTools")
 CORES = ["JawaBenchCondCore.cs", "JawaBenchSceneTickCore.cs", "JawaBenchPathCore.cs", "JawaBenchHandsCore.cs"]
 HANDS = os.path.join(CS, "JawaBenchHands.cs")
 PROJ = os.path.join(HERE, "RunUntilSelfTest", "RunUntilSelfTest.csproj")
-N_UNITS = 20                    # fewer printed = the harness did not run whole
+N_UNITS = 21                    # fewer printed = the harness did not run whole
 
 
 class Unmeasured(Exception):
@@ -130,6 +130,12 @@ def t_a_group_is_frozen():
 
 def t_private_fields_and_statics_are_read():
     return wired("P.Read(") or unit("private_fields_and_statics_are_read")
+
+
+def t_a_native_array_is_read_by_cell_through_its_reviewed_indexer():
+    """vanilla 1.6 keeps map grids in Unity NativeArrays (SandGrid.depthGrid), which are no IList: the walk indexes one through its
+    reviewed indexer (the cell's index from the host), and never calls an indexer that no person reviewed"""
+    return unit("a_native_array_is_read_by_cell_through_its_reviewed_indexer")
 
 
 def t_a_wrong_field_is_an_error_with_the_fields():
@@ -270,6 +276,11 @@ PLANTS = [
      [("if (bad != null) run.Force(", "if (false) run.Force(")]),
     ("an act on a tick with no record of its own", "an_act_on_a_tick_is_any_tool_call", HC,
      [("var r = DoOne(act, \"end_of_tick\");", "var r = new Dictionary<string, object> { { \"state\", _h.Act(act.Tool, act.Args).State }, { \"error\", null } };")]),
+    ("a native array that is never indexed", "a_native_array_is_read_by_cell_through_its_reviewed_indexer", PC,
+     [('"Unity.Collections.NativeArray`1.Item", ', '')]),
+    ("any indexer is called", "a_native_array_is_read_by_cell_through_its_reviewed_indexer", PC,
+     [("|| !Reviewed.Contains(ListName(length))) return false;", ") return false;"),
+      ("p.GetGetMethod() != null && Reviewed.Contains(ListName(p))) { item = p; return true; }", "p.GetGetMethod() != null) { item = p; return true; }")]),
 ]
 
 
@@ -298,7 +309,7 @@ def main(argv):
             t_the_slice_tool_still_passes, t_no_frame_inside_a_batch, t_a_repeated_id_returns_the_first_reply, t_a_changed_repeat_is_refused,
             t_a_thrown_act_keeps_the_acts_before_it]
     added = [t_an_act_at_zero_shares_the_hop_that_starts_the_clock, t_an_act_on_a_tick_is_any_tool_call]
-    readers = [t_a_host_reader_is_read_where_no_member_is]
+    readers = [t_a_host_reader_is_read_where_no_member_is, t_a_native_array_is_read_by_cell_through_its_reviewed_indexer]
     bad = {}
     try:
         for t in item + added + readers:

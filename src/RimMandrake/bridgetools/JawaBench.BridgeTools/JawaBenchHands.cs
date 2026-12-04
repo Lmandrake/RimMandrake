@@ -829,7 +829,7 @@ namespace JawaBench.BridgeTools
             "jawa/read_paths",
             Description =
                 "READ-ONLY. Many value paths in one call, on one tick: public and PRIVATE fields, statics of a mod (static:Full.Type), def values " +
-                "(def:ThingDef/Wall), comps by class (comp<Class>), list indexes [n], map-sized arrays [x,z]; of map, game, world, thing:<id> or a " +
+                "(def:ThingDef/Wall), comps by class (comp<Class>), list indexes [n], map-sized arrays [x,z] (a Unity NativeArray too: map.sandGrid.depthGrid[x,z]); of map, game, world, thing:<id> or a " +
                 "session alias. Calls no method; a property is read only when it returns a field or is on the reviewed list (else refused " +
                 "PATH_CALLS_METHOD). rect=x,z,w,h with path reads each thing in the rectangle, or each cell when the path holds [cell]. " +
                 "State is never hidden: ok | gone | unbound | error (a wrong name lists the fields the type has); 0, false, \"\", [] and null are real values of state ok.",

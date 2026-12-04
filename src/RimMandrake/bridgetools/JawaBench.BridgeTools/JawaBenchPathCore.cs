@@ -62,6 +62,8 @@ namespace JawaBench.BridgeTools
             "System.Array.Length", "System.Collections.Generic.List`1.Count", "System.Collections.Generic.Dictionary`2.Count",
             "System.Collections.Generic.HashSet`1.Count", "System.Collections.Generic.Queue`1.Count", "System.Collections.Generic.Stack`1.Count",
             "System.Collections.Generic.List`1.Capacity",
+            // vanilla 1.6 keeps map grids in Unity NativeArrays (Verse.SandGrid.depthGrid): no IList, read by their indexer
+            "Unity.Collections.NativeArray`1.Item", "Unity.Collections.NativeArray`1.Length",
         };
 
         internal enum Kind { Name, Comp, Index, Cell }
@@ -194,6 +196,21 @@ namespace JawaBench.BridgeTools
             return a;
         }
 
+        /// <summary>A type that is no IList but has an int indexer and an int Length, both on the reviewed list (a Unity NativeArray):
+        /// the walk indexes it through them. Any other indexer is never called.</summary>
+        static bool ReviewedIndexer(Type ty, out PropertyInfo item, out PropertyInfo length)
+        {
+            item = null;
+            length = ty.GetProperty("Length", BindingFlags.Public | BindingFlags.Instance);
+            if (length == null || length.PropertyType != typeof(int) || !Reviewed.Contains(ListName(length))) return false;
+            foreach (var p in ty.GetProperties(BindingFlags.Public | BindingFlags.Instance))
+            {
+                var ix = p.GetIndexParameters();
+                if (ix.Length == 1 && ix[0].ParameterType == typeof(int) && p.GetGetMethod() != null && Reviewed.Contains(ListName(p))) { item = p; return true; }
+            }
+            return false;
+        }
+
         static string ListName(PropertyInfo p)
         {
             var d = p.DeclaringType;
@@ -282,16 +299,19 @@ namespace JawaBench.BridgeTools
                     else
                     {
                         var l = o as IList;
-                        if (l == null) return PathValue.Bad("error", "step '" + s + "': " + o.GetType().FullName + " has no index");
+                        PropertyInfo item = null, length = null;
+                        if (l == null && !ReviewedIndexer(o.GetType(), out item, out length))
+                            return PathValue.Bad("error", "step '" + s + "': " + o.GetType().FullName + " has no index");
+                        int count = l != null ? l.Count : Convert.ToInt32(length.GetValue(o, null), CultureInfo.InvariantCulture);
                         int n = s.A;
                         if (s.K == Kind.Cell)
                         {
                             string why;
-                            n = h.CellIndex(s.A, s.B, l.Count, out why);
+                            n = h.CellIndex(s.A, s.B, count, out why);
                             if (n < 0) return PathValue.Bad("error", "step '" + s + "': " + why);
                         }
-                        if (n >= l.Count) return PathValue.Bad("error", "step '" + s + "': index " + n + " of " + l.Count);
-                        o = l[n];
+                        if (n >= count) return PathValue.Bad("error", "step '" + s + "': index " + n + " of " + count);
+                        o = l != null ? l[n] : item.GetValue(o, new object[] { n });
                     }
                     last = s.ToString();
                 }
