@@ -13,7 +13,7 @@
  "src/RimMandrake/Utils/selftest_guiding_prose.py": 16.1,
  "src/RimMandrake/rimflow/selftest_one_mod_rule.py": 1.4,
  "src/RimMandrake/rimflow/selftest_spend_blind_agents.py": 4.0,
- "src/RimMandrake/rimflow/selftest_effort_ladder.py": 10.5,
+ "src/RimMandrake/rimflow/selftest_effort_ladder.py": 7.5,
  "src/RimMandrake/rimflow/selftest_pipeline_control.py": 8.9,
  "src/RimMandrake/rimflow/selftest_offline_stage_road_back.py": 0.5,
  "src/RimMandrake/rimflow/selftest_game_deploy_unit.py": 7.2,
@@ -26,5 +26,6 @@
  "src/RimMandrake/rimflow/selftest_control.py": 45.5,
  "src/RimMandrake/Utils/selftest_scene_library.py": 3.6,
  "src/RimMandrake/Utils/selftest_time_budget_lint.py": 4.4,
- "src/RimMandrake/Utils/testq/selftest_ask_lane.py": 0.6
+ "src/RimMandrake/Utils/testq/selftest_ask_lane.py": 0.6,
+ "src/RimMandrake/Utils/selftest_launch_permissions.py": 6.6
 }

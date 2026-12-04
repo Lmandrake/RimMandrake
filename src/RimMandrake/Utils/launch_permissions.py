@@ -433,6 +433,9 @@ def wanted(p):
 TOKEN = re.compile(r"[\"' ]-p\b|--bg\b|--resume\b|--print\b|--continue\b|remote-control|--name\b|--dangerously|--permission|\"\$@\"")
 MAYBE = re.compile(r"claude[\"']|claude_bounded|claude_bin|claude_exe|CLAUDE\b|claude\s+(?:-|remote)|BOUNDED|\{script\}|\{claude\}"
                    r"|\bclaude\s*[,=]")
+# each form of MAYBE holds one of these words: a file with none is passed over by a substring test, before the regex
+# (the tree scan ran MAYBE on about 8,100 files: 3.7 s; item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
+MAYBE_WORDS = ("claude", "CLAUDE", "BOUNDED", "{script}")
 
 
 def read_one(root, p, kind, loader=None):
@@ -449,7 +452,8 @@ def read_one4(root, p, kind, loader=None):
             src = f.read()
     except (OSError, UnicodeDecodeError) as e:
         return [(0, BLIND, type(e).__name__, None)] if kind != "?" else []
-    if not MAYBE.search(src) or not (TOKEN.search(src) or NAMES_PROGRAM.search(src)):
+    if not any(w in src for w in MAYBE_WORDS) or not MAYBE.search(src) or not (TOKEN.search(src)
+                                                                          or NAMES_PROGRAM.search(src)):
         return []
     kind = source_kind(src, kind)
     if not kind:

@@ -140,6 +140,16 @@ def t_a_route_it_cannot_read_is_named():
     check("exit: lacks 1, could not look 3, all good 0", (LP.code([S, L, LP.BLIND]), LP.code([S, LP.BLIND]), LP.code([S, W])) == (1, 3, 0))
 
 
+def t_the_word_filter_keeps_every_form():
+    """read_one4 passes over a file that holds none of MAYBE_WORDS before it runs MAYBE: each form that MAYBE matches holds
+    one of the words, so the filter drops no file that the regex would keep."""
+    forms = ['x = "claude"', "claude_bounded.sh", "claude_bin()", "claude_exe", "CLAUDE ", "claude -p", "claude remote-control",
+             "BOUNDED", "{script} -p", "{claude}", "claude = 1", "claude, x"]
+    seen = [f for f in forms if LP.MAYBE.search(f)]
+    lost = [f for f in seen if not any(w in f for w in LP.MAYBE_WORDS)]
+    check("every form that MAYBE reads holds one of MAYBE_WORDS", len(seen) == len(forms) and not lost, (seen, lost))
+
+
 def t_an_exception_carries_its_reason():
     check("each exception and each file set aside says why", all(len(w) > 10 for w in list(LP.EXCEPTIONS.values()) + list(LP.NO_LAUNCH.values())))
     rows = scanned()
@@ -178,7 +188,10 @@ def t_installed_and_running():
           ("SteveDesktop", LP.BLIND) in [(r[0], r[2]) for r in rows] and LP.code([r[2] for r in rows]) == 3
           and sum(r[2] == "NOT CHECKED" and r[0].startswith("Mac") for r in rows) == 2, rows)
     with tempfile.TemporaryDirectory() as d:
+        # the tree's own rows are not this case's: a second scan of the whole tree took 6 s (item
+        # RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED); the scan is t_every_launch_specification_in_this_tree's
         real, LP.live = LP.live, lambda: rows
+        real_scan, LP.scan = LP.scan, lambda *_a, **_k: []
         try:
             p = os.path.join(d, "r.json")
             with contextlib.redirect_stdout(io.StringIO()):
@@ -186,7 +199,7 @@ def t_installed_and_running():
             check("the promised reading does not move on a look that failed", rc == 3 and not os.path.exists(p)
                   and os.path.exists(p[:-5] + "_failed.json"), os.listdir(d))
         finally:
-            LP.live = real
+            LP.live, LP.scan = real, real_scan
 
 
 def t_the_one_launcher_adds_a_forgotten_flag():
@@ -267,6 +280,7 @@ def t_the_ssh_probe_is_plain_text():
 def main():
     for t in (t_a_launch_without_the_flag_is_red, t_shell_commands_keep_their_own_options,
               t_flag_removal_reads_json_argv, t_a_closed_tool_list_is_its_own_answer, t_a_route_it_cannot_read_is_named,
+              t_the_word_filter_keeps_every_form,
               t_an_exception_carries_its_reason, t_installed_and_running, t_the_one_launcher_adds_a_forgotten_flag,
               t_the_ssh_probe_is_plain_text, t_every_launch_specification_in_this_tree):
         t()
