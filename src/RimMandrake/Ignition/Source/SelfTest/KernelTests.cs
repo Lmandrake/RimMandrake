@@ -860,6 +860,170 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(rooms.GetOrCreateStore(1).Head < IgnitionMath.HarmThreshold,
                     "chimney roof vent must keep dirty two-hearth room below harm threshold");
             });
+
+            // Calm-air pocket lane (live pass 2 dn_calm_air, sc_breathing lane 0: four colonists in and beside the smoke
+            // bank died at a harm far above the bank's own ~0.4-0.9 while colonists roofed cells around it; lane 4, same bank
+            // and no roofs, stayed alive). Air.BuildPockets makes each connected roofed component of an outdoor
+            // (under-75%-roofed) lane a pocket whose ports are its unroofed walkable neighbours; RunPocketLane builds the same
+            // descriptors by the same flood fill. Bars, each over every step and every pocket:
+            //  - smoke is conserved: no step adds more than its sources emitted (limit 1e-9);
+            //  - the far end (x 28, 17 cells past the bank) stays under 0.05 head density;
+            //  - a pocket with no source inside never reads above the highest of its own head, its own floor and
+            //    0.2 x the outdoor density at its ports before the step (0.2 is the kernel's own outside-to-room target,
+            //    RM_RoomExchangeKernel.ExchangeRoom): a passive roof cannot concentrate the smoke around it (limit 1e-9).
+            bool LaneBank(int x, int z) => x >= 5 && x <= 11 && z >= 1 && z <= 5;
+            var rng30 = new Random(29096);   // the live run's seed; ~30% roofed = the live 44 of 145 lane cells
+            var random30 = new HashSet<int>();
+            for (int z = 1; z <= 5; z++) for (int x = 1; x <= 29; x++) if (rng30.NextDouble() < 0.30) random30.Add(z * 100 + x);
+            foreach (var lc in new[]
+            {
+                new { Name = "control_no_roofs", Roof = (Func<int, int, bool>)((x, z) => false), Vent = 1.0f, Ticks = 8000 },
+                new { Name = "checkerboard_beyond_bank", Roof = (Func<int, int, bool>)((x, z) => (x + z) % 2 == 0 && !LaneBank(x, z)), Vent = 1.0f, Ticks = 8000 },
+                new { Name = "checkerboard_over_bank", Roof = (Func<int, int, bool>)((x, z) => (x + z) % 2 == 0), Vent = 1.0f, Ticks = 8000 },
+                new { Name = "checkerboard_over_bank_vent3", Roof = (Func<int, int, bool>)((x, z) => (x + z) % 2 == 0), Vent = 3.0f, Ticks = 8000 },
+                new { Name = "random30_seed29096", Roof = (Func<int, int, bool>)((x, z) => random30.Contains(z * 100 + x)), Vent = 1.0f, Ticks = 8000 },
+                new { Name = "strips_z2_z4", Roof = (Func<int, int, bool>)((x, z) => z == 2 || z == 4), Vent = 1.0f, Ticks = 8000 },
+                new { Name = "checkerboard_over_bank_36000", Roof = (Func<int, int, bool>)((x, z) => (x + z) % 2 == 0), Vent = 1.0f, Ticks = 36000 },
+                new { Name = "random30_36000", Roof = (Func<int, int, bool>)((x, z) => random30.Contains(z * 100 + x)), Vent = 1.0f, Ticks = 36000 },
+            })
+            {
+                t.RunCase("rooms/calm_pocket_lane_" + lc.Name, () =>
+                {
+                    PocketLaneResult r = RunPocketLane(lc.Roof, lc.Vent, lc.Ticks);
+                    Console.WriteLine($"  pocket_lane {lc.Name}: pockets={r.Pockets} steps={r.Steps} cells_read={r.CellsRead} "
+                        + $"worst_mass_gain={r.WorstGain:G4} (limit 1e-9) total_end={r.TotalEnd:F3} emitted={r.Emitted:F1} "
+                        + $"far_x28_worst={r.FarWorst:F4} at tick {r.FarWorstTick} (limit 0.05) bank_outdoor={r.BankOutdoor:F3} "
+                        + $"pocket_head_worst={r.PocketWorst:F3} at ({r.PocketWorstX},{r.PocketWorstZ}) "
+                        + $"passive_excess_worst={r.PassiveExcess:G4} at tick {r.PassiveExcessTick} (limit 1e-9) passive_reads={r.PassiveReads}");
+                    TestRunner.AssertTrue(r.WorstGain <= 1e-9, $"smoke not conserved: a step added {r.WorstGain:G6} beyond its sources");
+                    TestRunner.AssertTrue(r.TotalEnd <= r.Emitted + 1e-9, $"lane holds {r.TotalEnd:F3} > emitted {r.Emitted:F3}");
+                    TestRunner.AssertTrue(r.FarWorst < 0.05, $"far end x28 head {r.FarWorst:F4} at tick {r.FarWorstTick} >= 0.05");
+                    TestRunner.AssertTrue(r.PassiveExcess <= 1e-9,
+                        $"a source-free pocket read {r.PassiveExcess:G6} above its own head, floor and 0.2 x its ports' outdoor density (tick {r.PassiveExcessTick})");
+                });
+            }
+        }
+
+        private sealed class PocketLaneResult
+        {
+            public int Pockets, Steps, CellsRead, FarWorstTick, PocketWorstX, PocketWorstZ, PassiveExcessTick, PassiveReads;
+            public double WorstGain = double.NegativeInfinity, TotalEnd, Emitted, FarWorst, BankOutdoor, PocketWorst;
+            public double PassiveExcess = double.NegativeInfinity;
+        }
+
+        /// <summary>The sc_breathing lane 0 layout offline: granite walls x 0 / 30, z 0 / 6; a 7x5 SmokeField bank x 5..11,
+        /// z 1..5 at 1.2 per air step (RM_IgnitionFixture_SmokeField amount); calm air; the roofed lane cells given by
+        /// <paramref name="roofed"/>, grouped into pockets exactly as Air.BuildPockets groups them (flood fill in cell-index
+        /// order, id -(first index + 1), ports the distinct unroofed walkable neighbours N/E/S/W, share 1, no port: no pocket).</summary>
+        private static PocketLaneResult RunPocketLane(Func<int, int, bool> roofed, float vent, int ticks)
+        {
+            const int W = 40, X0 = 0, X1 = 30, Z0 = 0, Z1 = 6;
+            var map = new FakeMap(W, FuelKind.Bare);
+            for (int x = X0; x <= X1; x++) { map.SetFuel(new Cell2(x, Z0), FuelKind.Stone); map.SetFuel(new Cell2(x, Z1), FuelKind.Stone); }
+            for (int z = Z0; z <= Z1; z++) { map.SetFuel(new Cell2(X0, z), FuelKind.Stone); map.SetFuel(new Cell2(X1, z), FuelKind.Stone); }
+            bool Bank(int x, int z) => x >= 5 && x <= 11 && z >= 1 && z <= 5;
+            bool Roofed(int x, int z) => x > X0 && x < X1 && z > Z0 && z < Z1 && roofed(x, z);
+            var descs = new List<RoomDescriptor>();
+            var pocketAt = new Dictionary<Cell2, RoomDescriptor>();
+            var sourced = new HashSet<int>();
+            var dirs = new[] { new Cell2(0, 1), new Cell2(1, 0), new Cell2(0, -1), new Cell2(-1, 0) };   // GenAdj.CardinalDirections
+            var seen = new HashSet<Cell2>();
+            for (int z0 = Z0; z0 <= Z1; z0++)
+                for (int x0 = X0; x0 <= X1; x0++)
+                {
+                    var start = new Cell2(x0, z0);
+                    if (!Roofed(x0, z0) || seen.Contains(start)) continue;
+                    var cells = new List<Cell2>();
+                    var set = new HashSet<Cell2> { start };
+                    seen.Add(start);
+                    var queue = new Queue<Cell2>();
+                    queue.Enqueue(start);
+                    while (queue.Count > 0)
+                    {
+                        Cell2 c = queue.Dequeue();
+                        cells.Add(c);
+                        foreach (Cell2 dv in dirs)
+                        {
+                            var n = new Cell2(c.X + dv.X, c.Y + dv.Y);
+                            if (seen.Contains(n) || !Roofed(n.X, n.Y)) continue;
+                            seen.Add(n); set.Add(n); queue.Enqueue(n);
+                        }
+                    }
+                    var d = new RoomDescriptor { RoomId = -(z0 * W + x0 + 1), Area = cells.Count, ContainsCell = c => set.Contains(c) };
+                    var seenPort = new HashSet<Cell2>();
+                    foreach (Cell2 c in cells)
+                        foreach (Cell2 dv in dirs)
+                        {
+                            var n = new Cell2(c.X + dv.X, c.Y + dv.Y);
+                            if (set.Contains(n) || Roofed(n.X, n.Y) || map.BlocksAir(n)) continue;
+                            if (seenPort.Add(n)) d.OpenPorts.Add(new RoomPort(n, 1.0, false));
+                        }
+                    if (d.OpenPorts.Count == 0) continue;
+                    descs.Add(d);
+                    foreach (Cell2 c in cells) { pocketAt[c] = d; if (Bank(c.X, c.Y)) sourced.Add(d.RoomId); }
+                }
+            var settings = RM_IgnitionSettingsData.ShippedDefaults();
+            settings.VentilationScale = vent;
+            var plumes = new RM_PlumeKernel();
+            var rooms = new RM_RoomExchangeKernel();
+            var calm = new WindSample(0.0, 0.0);
+            var r = new PocketLaneResult { Pockets = descs.Count };
+            double Total()
+            {
+                double m = 0.0;
+                foreach (SmokePuff p in plumes.Puffs) m += p.Mass;
+                foreach (RoomDescriptor d in descs)
+                    if (rooms.TryGetStore(d.RoomId, out RoomSmokeStore s)) m += (s.Floor + s.Head + s.Roof) * d.Area / 6.0;
+                return m;
+            }
+            double prev = 0.0;
+            var bound = new Dictionary<int, double>();
+            for (int tick = IgnitionMath.AirStepTicks; tick <= ticks; tick += IgnitionMath.AirStepTicks)
+            {
+                bound.Clear();
+                foreach (RoomDescriptor d in descs)
+                {
+                    if (sourced.Contains(d.RoomId)) continue;
+                    double b = 0.0;
+                    if (rooms.TryGetStore(d.RoomId, out RoomSmokeStore s0)) b = Math.Max(s0.Head, s0.Floor);
+                    foreach (RoomPort p in d.OpenPorts) b = Math.Max(b, 0.20 * plumes.OutdoorDensity(p.OutsideCell));
+                    bound[d.RoomId] = b;
+                }
+                var em = new List<SmokeEmission>();
+                double stepEmit = 0.0;
+                for (int z = 1; z <= 5; z++)
+                    for (int x = 5; x <= 11; x++) { em.Add(new SmokeEmission(new Cell2(x, z), 1.2 / 35.0, SmokeMaterialKind.OrdinaryFire)); stepEmit += 1.2 / 35.0; }
+                rooms.StepWithPlumes(map, tick, calm, descs, em, plumes, settings);
+                r.Steps++;
+                r.Emitted += stepEmit;
+                double now = Total();
+                r.WorstGain = Math.Max(r.WorstGain, now - prev - stepEmit);
+                prev = now;
+                foreach (KeyValuePair<int, double> kv in bound)
+                {
+                    double h = rooms.TryGetStore(kv.Key, out RoomSmokeStore s1) ? s1.Head : 0.0;
+                    r.PassiveReads++;
+                    if (h - kv.Value > r.PassiveExcess) { r.PassiveExcess = h - kv.Value; r.PassiveExcessTick = tick; }
+                }
+                for (int z = 1; z <= 5; z++)
+                    for (int x = 1; x <= 29; x++)
+                    {
+                        var c = new Cell2(x, z);
+                        double head;
+                        if (pocketAt.TryGetValue(c, out RoomDescriptor pd))
+                        {
+                            head = rooms.TryGetStore(pd.RoomId, out RoomSmokeStore s) ? s.Head : 0.0;
+                            if (head > r.PocketWorst) { r.PocketWorst = head; r.PocketWorstX = x; r.PocketWorstZ = z; }
+                        }
+                        else head = plumes.OutdoorDensityAndMaterial(c, out _, out _, map.BlocksAir);
+                        r.CellsRead++;
+                        if (x == 28 && head > r.FarWorst) { r.FarWorst = head; r.FarWorstTick = tick; }
+                    }
+                r.BankOutdoor = plumes.OutdoorDensity(new Cell2(8, 3));
+            }
+            if (r.PassiveReads == 0) r.PassiveExcess = 0.0;
+            r.TotalEnd = prev;
+            return r;
         }
 
         // =====================================================================

@@ -178,10 +178,16 @@ namespace RimMandrake.Ignition
                     if (port.Share <= 0.0) continue;
 
                     double outside = 0.20 * exteriorDensity(port.OutsideCell);
+                    // A port moves at most one store volume per step: it can bring the store to its outside target, never
+                    // past it. Without this cap a store whose volume (area / 6) is under 2 x share x vent (under 12 cells
+                    // for a door at vent 1: a small roofed pocket, Air.BuildPockets) overshoots: a one-cell pocket read 2.4x
+                    // the outdoor density beside a smoke bank (pass 2 dn_calm_air sc_breathing lane 0;
+                    // rooms/calm_pocket_lane_*). Every larger store keeps the sim's exact rate, bit for bit.
+                    bool capped = 2.0 * port.Share * ventScale > volume;
                     if (port.ExchangesFromRoof)
                     {
                         // Chimney / smoke hole vents from the roof layer (never creates negative mass).
-                        double exRoof = Math.Min(roof * volume, (roof - outside) * 2.0 * port.Share * ventScale);
+                        double exRoof = Math.Min(roof * volume, capped ? (roof - outside) * volume : (roof - outside) * 2.0 * port.Share * ventScale);
                         if (exRoof < 0.0)
                             exRoof = -withdrawExterior(port.OutsideCell, -exRoof);
                         roof -= exRoof / volume;
@@ -190,7 +196,7 @@ namespace RimMandrake.Ignition
                     }
                     else
                     {
-                        double exchange = Math.Min(head * volume, (head - outside) * 2.0 * port.Share * ventScale);
+                        double exchange = Math.Min(head * volume, capped ? (head - outside) * volume : (head - outside) * 2.0 * port.Share * ventScale);
                         if (exchange < 0.0)
                             exchange = -withdrawExterior(port.OutsideCell, -exchange);
                         head -= exchange / volume;

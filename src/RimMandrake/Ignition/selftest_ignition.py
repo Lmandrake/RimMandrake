@@ -76,6 +76,28 @@ def check_naming_lint() -> bool:
     return True
 
 
+def check_edifice_fuel_reads_stuff() -> bool:
+    """The front classes a wall or door as fuel by its STUFFED flammability. ThingDef.BaseFlammability is read with no stuff
+    (Verse/ThingDef.cs), so a granite or plasteel wall (stuff factor 0) read 1.0 and the front relit fires inside stone
+    walls forever (live pass 2, 2026-12-03: dn_steady_works granite wall cells relit about 40 times each; pass 1 dn_fire_edge's
+    granite pen 39-80 times). The Game adapter builds only against the game, so this is a source read of FuelAt."""
+    src = HERE / "Source" / "Game" / "RM_GameIgnitionMap.cs"
+    text = src.read_text(encoding="utf-8")
+    if "public FuelKind FuelAt(" not in text:
+        print("UNMEASURED [edifice_fuel]: FuelAt not found in " + str(src.relative_to(REPO)))
+        return False
+    body = text[text.index("public FuelKind FuelAt("):]
+    body = body[:body.index("\n        }\n")]
+    code = [line.split("//")[0] for line in body.splitlines()]
+    bad = [line.strip() for line in code if "ed.def.BaseFlammability" in line]
+    stuffed = any("ed.GetStatValue(StatDefOf.Flammability)" in line for line in code)
+    if bad or not stuffed:
+        print("FAIL [edifice_fuel]: FuelAt reads the unstuffed flammability of an edifice: " + "; ".join(bad or ["no stuffed read"]))
+        return False
+    print("PASS [edifice_fuel]: FuelAt reads an edifice's stuffed flammability")
+    return True
+
+
 def _wsl_to_win(path: Path) -> str:
     p = str(path.resolve())
     if p.startswith("/mnt/") and len(p) > 6 and p[6] == "/":
@@ -257,6 +279,8 @@ def main(argv: list[str] | None = None) -> int:
 
     ok_lint = check_naming_lint()
     results.append(("naming_lint", ok_lint))
+
+    results.append(("edifice_fuel", check_edifice_fuel_reads_stuff()))
 
     ok_ash, _ = check_ash_depth_provider(dotnet, HERE / "Source" / "Game" / "DunesAdapter.cs")
     results.append(("ash_depth_provider", ok_ash))

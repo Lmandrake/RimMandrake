@@ -7,7 +7,10 @@ stand against the middle three cells of each run (Ignition's wood fuel, a long b
 (RM_IgnitionLightFire). The weather is RM_IgnitionFixture_WindScript_Steady (toward +x), so the far side (west) is UPWIND: smoke or
 flame that reaches it went through the wall, not round it. On the far side: a colonist held at the stone run's face (the
 near pawn), wood logs touching each run's far face, a wood-log stack five cells off the wall (distant fuel), a colonist
-nine cells off (the distant foil). The mild control: a third granite run with a campfire two cells east of it (mild
+nine cells off (the distant foil). RM_IgnitionFixture_OutsideHome keeps the station out of the home area, so no colonist
+beats the near fire (vanilla fights fires only in the home area; repair 2026-12-03, dn_steady_works pass 2: lighter_metal
+beat its own fire out at +207..+240 after the order, and the dense map's other colonists beat the stone fires 94
+times from +394). The mild control: a third granite run with a campfire two cells east of it (mild
 near-side heat) and a wood-log stack touching its far face. Four samples: pre (before lighting), early (+120 after the
 order), hot (+2500), cool (+30000: the near fuel is spent).
 Rows (each a clause of the scene's expect or control):
@@ -66,6 +69,9 @@ FAR_AIR = [(11, 3), (10, 3), (11, 14), (10, 14)]
 PHASES = (("early", 120), ("hot", 2500), ("cool", 30000))
 POLLS = (900, 1200, 1500, 1800, 2100, 2400)   # far-air polls while the near fire burns and before the hot sample
 LIGHTERS = {"stone": (16, 5), "metal": (16, 16)}
+# OutsideHome (41 x 41 centred, the fixture def): from (19, 13) it covers station x -1..39, z -7..33, so the whole 30 x 27
+# station, and it stays outside the shots (x 2..17); in dn_steady_works the nearest other member starts 54 cells east
+HOME_CLEAR = (19, 13)
 HOLD_LIGHTERS = 300                 # ticks after the order: both near fires were lit at +207 and +224 (b4 read), and a free
                                     # lighter put its fire out before +900 (repair 2026-12-03)
 
@@ -88,6 +94,7 @@ def collect(s, rd):
         "touch_metal": dict(thing="WoodLog", at=TOUCH["metal"]),
         "distant": dict(thing="WoodLog", at=DISTANT),
         "mild_fuel": dict(thing="WoodLog", at=MILD_FUEL),
+        "home_clear": dict(thing="RM_IgnitionFixture_OutsideHome", at=HOME_CLEAR),
     }
     for run, (stuff, z0) in RUNS.items():
         things[run] = dict(thing="Wall", stuff=stuff, at=[(WALL_X, z0 + i) for i in range(9)])
@@ -110,7 +117,8 @@ def collect(s, rd):
     done = 0
     for phase, at in PHASES:
         if done < HOLD_LIGHTERS <= at:
-            # the lighters have lit their fires; hold them where they started so that no colonist fights the near fire
+            # the lighters have lit their fires; hold them where they started (home_clear already keeps every colonist from
+            # beating the near fire; the hold keeps the lighters still, away from the fire)
             K.play(s, HOLD_LIGHTERS - done)
             done = HOLD_LIGHTERS
             for run, cell in LIGHTERS.items():

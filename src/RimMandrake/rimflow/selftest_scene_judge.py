@@ -432,6 +432,29 @@ def t_cast_link_is_proved_by_the_cast_taps():
     expect(run(dict(tap), dict(tap, thing=99, tick=4)), "COULD NOT LOOK", 3, "changed object without a link")
 
 
+def t_a_link_at_the_open_carries_an_earlier_death():
+    """A cast is built again at each run's open from the session's bindings, so a cast pawn that died in an EARLIER run is
+    relinked to its corpse in the first sample of every later run. Live pass 2 of Ignition (dn_calm_air, ArchSmall,
+    2026-12-03): every row PASS, verdict COULD NOT LOOK, 'alias breathing_g has an unproved link' (its kill tap was in the run
+    before). A link in the first sample, on the start tick, before the trace names the alias, has no earlier object to hide: it
+    seeds the alias. A first-sample link after a row named the alias, or any later link without its tap, stays unproved."""
+    def run(*extra):
+        plan, rows, receipts = fixture()
+        start = rows[0]["tick"]
+        for row in extra:
+            row = dict(row)
+            rec, tick = row.pop("rec"), row.pop("tick")
+            insert(rows, rec, tick=start if tick == "start" else tick, **row)
+        return classify((plan, rows, receipts))
+    first = dict(rec="link", tick="start", phase="first", alias="pawn", why="dead: its corpse", **{"from": 36520, "to": 67951})
+    later_tap = dict(rec="kill", tick=4, phase="in_tick", alias="pawn", thing=67951, ord=1, culprit="hediff MissingBodyPart")
+    expect(run(first), "SUCCESS", 6)
+    expect(run(first, later_tap), "SUCCESS", 6)
+    expect(run(dict(first, phase="in_tick", tick=3)), "COULD NOT LOOK", 3, "unproved link")
+    seen = dict(rec="kill", tick="start", phase="first", alias="pawn", thing=11, ord=1, culprit="x")
+    expect(run(seen, first), "COULD NOT LOOK", 3, "unproved link")
+
+
 def exit_case(code):
     module()
     with tempfile.TemporaryDirectory() as d:
@@ -571,7 +594,8 @@ def main():
         t_success_at_first_sample, t_success_without_exposure, t_advisory_record, t_cast_went_to_hazard, t_giver_refusal,
         t_same_checker_adds_history, t_unrecorded_value_named, t_first_outcome_kept, t_alias_needs_link,
         t_forbidden_wins_over_an_unreadable_success, t_standard_cast_and_world_tracks_are_read,
-        t_in_tick_tap_rows_are_read_in_the_span, t_cast_link_is_proved_by_the_cast_taps, t_check_rows_decide)]
+        t_in_tick_tap_rows_are_read_in_the_span, t_cast_link_is_proved_by_the_cast_taps, t_a_link_at_the_open_carries_an_earlier_death,
+        t_check_rows_decide)]
     tests += [("exit code 0", t_exit_codes)] + [("exit code %s" % n, lambda n=n: exit_case(n)) for n in range(1, 7)]
     tests.append(("unknown key named", t_unknown_key_named))
     good = 0
@@ -584,7 +608,7 @@ def main():
             print("ok   " + name)
             good += 1
     print("scene judge: %d of %d checks passed" % (good, len(tests)))
-    return 0 if good == len(tests) == 36 else 1
+    return 0 if good == len(tests) == 37 else 1
 
 
 if __name__ == "__main__":

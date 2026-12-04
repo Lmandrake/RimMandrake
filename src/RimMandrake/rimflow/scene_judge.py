@@ -131,7 +131,7 @@ class Trace:
                     raise NoReading("alias %s changed object without a link" % r["alias"])
             if rec not in ("track", "tap", "link", "act", "fault") or r.get("source") == "mod_says":
                 continue
-            self.check_alias(r, aliases)
+            self.check_alias(r, aliases, phase == "first" and tick == self.start)
             if rec == "track":
                 n = r.get("name")
                 if not isinstance(n, str) or r.get("st") not in C.STATUSES or "v" not in r:
@@ -178,7 +178,7 @@ class Trace:
         return next((name for name, recorded in self.sample_probes.items() if recorded == probe), None)
 
     @staticmethod
-    def check_alias(row, aliases):
+    def check_alias(row, aliases, at_open=False):
         if "alias" not in row and row["rec"] != "link":
             return
         alias = row.get("alias")
@@ -186,6 +186,8 @@ class Trace:
             raise NoReading("an alias link does not name its alias")
         if row["rec"] == "link":
             old, new = row.get("old", row.get("from")), row.get("new", row.get("to"))   # the cast's link: from, to
+            if at_open and alias not in aliases and old and new:
+                aliases[alias] = old   # the cast is built again at each open: a pawn dead in an earlier run links here first
             if not old or not new or aliases.get(alias) != old:
                 raise NoReading("alias %s has an unproved link" % alias)
             aliases[alias] = new

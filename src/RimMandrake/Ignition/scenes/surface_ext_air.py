@@ -103,6 +103,12 @@ FIXTURES = {
     "RM_IgnitionFixture_GasHold_ToxGas": _GAS_HOLD % "ToxGas",
     "RM_IgnitionFixture_OutsideHome": "keeps its 41 x 41 cells (centred) out of the player's home area, on spawn and every "
         "250 ticks: colonists fight no fire there (vanilla fights fires only in the home area)",
+    "RM_IgnitionFixture_ForbidDoorWestTwo": "sets the player's forbid (vanilla CompForbiddable) on the door 2 cells west of "
+        "it, every tick until a door stands there and every 250 ticks after: no player pawn paths through or opens it; "
+        "RM_CompAirFixture.applied once a door was forbidden",
+    "RM_IgnitionFixture_PackItemsHere": "puts each loose item on its own cell into the pack (vanilla inventory) of the "
+        "player's humanlike pawn on that cell, every tick until one went in: a pawn staged holding its tool; "
+        "RM_CompAirFixture.applied once an item went into a pack",
     "RM_IgnitionFixture_ShotPreview": "every 30 ticks makes vanilla's shot report (ShotReport.HitReportFor, the hit chance a "
                                       "player reads when aiming) for the turret within 3 cells of it, aimed at the hostile "
                                       "pawn nearest the cell 14 east and 2 south of it (else that cell); fires nothing and "

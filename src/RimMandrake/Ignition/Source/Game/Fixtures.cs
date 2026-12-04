@@ -241,6 +241,12 @@ namespace RimMandrake.Ignition
                     ClearHome();
                     applied = true;
                     break;
+                case "ForbidDoors":
+                    if (ForbidDoors()) applied = true;
+                    break;
+                case "PackItems":
+                    if (!afterLoad && PackItems()) applied = true;
+                    break;
                 case "Spill":
                     foreach (IntVec3 c in Rect()) m.DeclareSpill(c, Props.inert, Props.floating);
                     if (Props.submerged) foreach (IntVec3 c in Rect()) m.DeclareSubmerged(c, true);
@@ -273,6 +279,49 @@ namespace RimMandrake.Ignition
             Area_Home home = parent.Map.areaManager.Home;
             if (home == null) return;
             foreach (IntVec3 c in Rect()) if (home[c]) home[c] = false;
+        }
+
+        /// <summary>The player's forbid on each door in the rect (vanilla CompForbiddable): a player pawn neither paths
+        /// through nor opens a forbidden door (ForbidUtility.IsForbiddenToPass), so a scene holds a door shut against
+        /// every colonist. -> whether a door stood in the rect.</summary>
+        private bool ForbidDoors()
+        {
+            bool any = false;
+            foreach (IntVec3 c in Rect())
+            {
+                Building_Door d = c.GetDoor(parent.Map);
+                if (d == null) continue;
+                d.SetForbidden(true, false);
+                any = true;
+            }
+            return any;
+        }
+
+        /// <summary>Each loose item in the rect goes into the pack (vanilla Pawn_InventoryTracker) of the player's humanlike
+        /// pawn standing in the rect, as a player's colonist carries a tool: a scene stages a pawn already holding its
+        /// tool (FlowWorks' shovel rule reads the pack). -> whether an item went into a pack.</summary>
+        private bool PackItems()
+        {
+            Pawn carrier = null;
+            var items = new List<Thing>();
+            foreach (IntVec3 c in Rect())
+            {
+                foreach (Thing t in c.GetThingList(parent.Map))
+                {
+                    if (t.def.category == ThingCategory.Item) items.Add(t);
+                    else if (carrier == null && t is Pawn p && p.Faction == Faction.OfPlayer && p.RaceProps.Humanlike
+                             && p.inventory != null) carrier = p;
+                }
+            }
+            if (carrier == null || items.Count == 0) return false;
+            bool any = false;
+            foreach (Thing t in items)
+            {
+                t.DeSpawn();
+                if (carrier.inventory.innerContainer.TryAdd(t)) any = true;
+                else GenSpawn.Spawn(t, carrier.Position, parent.Map);
+            }
+            return any;
         }
 
         private void RegisterSmoke(RM_IgnitionMapComponent m)
@@ -312,6 +361,14 @@ namespace RimMandrake.Ignition
                     break;
                 case "OutsideHome":
                     if (parent.IsHashIntervalTick(250)) ClearHome();   // vanilla's auto home area grows round new buildings
+                    break;
+                case "ForbidDoors":
+                    // every tick until a door stands in the rect (a staging batch may spawn the door after the fixture)
+                    if ((!applied || parent.IsHashIntervalTick(250)) && ForbidDoors()) applied = true;
+                    break;
+                case "PackItems":
+                    // every tick until the item went into a pack (a staging batch may spawn the pawn or the item later)
+                    if (!applied && PackItems()) applied = true;
                     break;
                 case "SmokeSource":
                     if (Props.shiftAt >= 0 && shifted == 0 && rel >= Props.shiftAt) shifted = Props.shiftCells;

@@ -46,8 +46,10 @@ namespace RimMandrake.Ignition
             Building ed = cell.GetEdifice(map);
             if (ed != null)
             {
-                if (ed is Building_Door) return ed.def.BaseFlammability > 0f ? FuelKind.Door : FuelKind.Stone;
-                if (ed.def.Fillage == FillCategory.Full) return ed.def.BaseFlammability > 0f ? FuelKind.Wood : FuelKind.Stone;
+                // the stuffed stat: def.BaseFlammability ignores the stuff, so a granite or plasteel wall read as wood
+                float edFlam = ed.GetStatValue(StatDefOf.Flammability);
+                if (ed is Building_Door) return edFlam > 0f ? FuelKind.Door : FuelKind.Stone;
+                if (ed.def.Fillage == FillCategory.Full) return edFlam > 0f ? FuelKind.Wood : FuelKind.Stone;
             }
             Plant p = cell.GetPlant(map);
             if (p != null && p.def.BaseFlammability > 0f)

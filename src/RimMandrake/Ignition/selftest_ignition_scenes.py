@@ -113,7 +113,7 @@ ORIGIN = (100, 60)          # the fake allocator's station corner: never (0, 0),
 ALIAS = re.compile(r"^[A-Za-z_]\w*$")          # scene_names.ALIAS: the stage refuses any other alias
 CELL_STEP = re.compile(r"\[(-?\d+),(-?\d+)\]")
 COMP_PATH = re.compile(r"comp<([\w.]+)>\.(\w+)(\[-?\d+,-?\d+\])?")
-VANILLA_COMP_FIELDS = {"CompRefuelable": {"fuel"}, "CompPowerTrader": {"powerOnInt"}}
+VANILLA_COMP_FIELDS = {"CompRefuelable": {"fuel"}, "CompPowerTrader": {"powerOnInt"}, "CompForbiddable": {"forbiddenInt"}}
 
 
 class _Act(object):

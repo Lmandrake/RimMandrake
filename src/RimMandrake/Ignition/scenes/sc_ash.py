@@ -8,13 +8,18 @@ stacks A (Steel), B (WoodLog) and C (ComponentIndustrial, the untouched control)
 the roof; common grass and a fresh potato seedling side by side at matched depth, and a bush next to the column;
 Moving Dunes caches through RM_IgnitionFixture_SandCacheWhole: S2 (a survival meal) where ash also falls, S1 (a
 survival meal) where none does; one colonist who sweeps (RM_SweepAsh) and clears sand (vanilla ClearSnow, whose driver
-clears snow and sand); then rain (RM_IgnitionFixture_RainWhole). Samples: P1 +1400 (before the turn), P2 +4500, P3 +6600
+clears snow and sand) with a shovel in his pack (FlowWorks' rule: no sand dug bare-handed); then rain
+(RM_IgnitionFixture_RainWhole). Samples: P1 +1400 (before the turn), P2 +4500, P3 +6600
 (the fall ended at +6000), K1 after sweeping A, K2 after sweeping S2, K3 after sweeping S1, K4 after clearing S2's sand,
 K5 after the rain. The rain (Fixtures.cs case Rain, added 2026-12-03; pass 1 had no case, so no rain fell) holds
 vanilla Rain at full rate from placement to +4000 and K5 reads at +4500: about 67 air steps of 0.012 wash about 0.8
 (RM_AshKernel.RainClearPerStep), while B needs at most 0.63 (its pass-1 path cost 8 is vanilla Medium, under 0.75, down
 to RevealDepth 0.12) and the bush 0.245 (0.795 at P3 down to its show-through 0.55): about 3200 and 1250 ticks. The K4
 sand order keeps its reply and the sweeper's job either side (diag.K4.*: pass 1 answered success false, reason lost).
+Live pass 2 (2026-12-03) accepted the order and the job ended at once: Moving Dunes' Patch_ClearSand_Shovel_Driver fails a
+clear on a sandy cell when FlowWorks' RM_Shovels.Ready is false (shovelRequired, default on, and no RM_DiggingTool in the
+pack), and vanilla checks the fail conditions before the first toil. The sweeper now starts with a wooden RM_Shovel put into
+his pack by RM_IgnitionFixture_PackItemsHere (staged_shovel_in_pack), so the clear runs whether the setting is on or off.
 Rows (each a clause of the expect or the control):
   drift_east / drift_turns      before the turn the mean ash downwind (east ring) beats the upwind ring and the north
                                 ring; across the turn the north ring gains more than the south and the east ring
@@ -48,9 +53,11 @@ import whole_reads as W  # noqa: E402
 
 BAR, SCENE, FEATURE = "ash", "sc_ash", "ashEnabled"
 STATION = dict(size=(24, 26), margin=4)
-NEEDS_MODS = ["MovingDunes"]   # src/RimMandrake/MovingDunes -> mandrake.rm.movingdunes, composed into mandrake.rm.biomes (scene_world.wanted)
+NEEDS_MODS = ["MovingDunes",   # src/RimMandrake/MovingDunes -> mandrake.rm.movingdunes, composed into mandrake.rm.biomes (scene_world.wanted)
+              "FlowWorks"]     # src/RimMandrake/FlowWorks -> mandrake.rm.flowworks: the sweeper's RM_Shovel (FlowWorks/About/About.xml)
 VANILLA_VERIFIED = {"Steel", "WoodLog", "ComponentIndustrial", "MealSurvivalPack", "Wall", "BlocksGranite", "Plant_Potato",
-                    "Plant_Bush", "Colonist", "Soil"}   # read in the game's Data/Core XML, 2026-12-02 (ClearSnow: JobDef)
+                    "Plant_Bush", "Colonist", "Soil",   # read in the game's Data/Core XML, 2026-12-02 (ClearSnow: JobDef)
+                    "RM_Shovel"}   # not vanilla: FlowWorks/Defs/Pits/ThingDefs/RM_Shovel.xml (stuff Metallic or Woody), 2026-12-03
 SRC = (6, 12)
 RING = {"E": [(8, 12), (9, 12), (10, 12)], "W": [(4, 12), (3, 12), (2, 12)],
         "N": [(6, 14), (6, 15), (6, 16)], "S": [(6, 10), (6, 9), (6, 8)]}
@@ -62,7 +69,12 @@ LANE_ROOF, LANE_OPEN = [(9, 11), (10, 11), (11, 11)], [(9, 13), (10, 13), (11, 1
 # (6, 17) stayed under burial depth (0.35) and the bush at (6, 13) stayed over its show-through depth after 4000 ticks
 # of rain (which washes about 0.8). A, B and C now lie where the fall reaches burial depth; B and the bush where the rain
 # can bring them back.
-PAY = {"A": ("Steel", (6, 13)), "B": ("WoodLog", (6, 15)), "C": ("ComponentIndustrial", (7, 13)), "R": ("Steel", (11, 10))}
+# repair 2026-12-03 (pass 2, dn_turn_north): C at (7, 13) was never buried (an offline port of RM_AshKernel, matched to 11
+# live readings within 5%, gives it 0.20 by +6600, under burial depth 0.35), and the mound read's 3x3 square found A's
+# mound beside it. C now lies at (7, 12), the one cell off the rings and the other stacks that the port buries in every
+# case of a +-300-tick skew of the wind's turn: depth 0.40 to 0.50 by +6600, burial at +1020, before the turn. The mounds
+# are read on the stack's own cell only (a cache spawns on the buried stack's cell: DuneBurialUtility.BuryThingsAt).
+PAY = {"A": ("Steel", (6, 13)), "B": ("WoodLog", (6, 15)), "C": ("ComponentIndustrial", (7, 12)), "R": ("Steel", (11, 10))}
 GRASS, SEED, BUSH = (5, 19), (7, 19), (6, 14)
 SAND = {"S2": ((6, 23), (6, 22)), "S1": ((14, 3), (14, 2))}   # payload cell, its fixture (directly south)
 CLEAN = (2, 3)                                      # upwind of both winds, no ash
@@ -89,6 +101,9 @@ def collect(s, rd):
     for k, (c, fx) in SAND.items():
         things["p" + k] = dict(thing="MealSurvivalPack", at=c)
         things["sand" + k] = dict(thing="RM_IgnitionFixture_SandCacheWhole", at=fx)
+    # the sweeper's shovel, put into his pack by the fixture on his cell (pass 2: a bare-handed sand clear ends at once)
+    things["shovel"] = dict(thing="RM_Shovel", at=SWEEPER, stuff="WoodLog")
+    things["pack"] = dict(thing="RM_IgnitionFixture_PackItemsHere", at=SWEEPER)
     K.stage(s, rd, station=STATION, things=things, cast={"sweeper": dict(kind="Colonist", at=SWEEPER)},
                    terrain={"soil": dict(rect=(0, 0, 24, 26), terrain="Soil")})
     for k in list(PAY) + list(SAND):
@@ -116,13 +131,14 @@ def collect(s, rd):
         W.things(s, rd, "%s.%s.loose" % (ph, k), c, d, 1)
         rd.read("%s.%s.count" % (ph, k), "p" + k, "stackCount")
         if mound:
-            W.mound(s, rd, "%s.%s" % (ph, k), c)
+            W.mound(s, rd, "%s.%s" % (ph, k), c, 0)   # the stack's own cell: A (6, 13) and C (7, 12) touch
 
     def sand(ph, k):
         W.caches(s, rd, "%s.%s.cache" % (ph, k), SAND[k][0], None, 1)
         site(ph, k)
 
     K.play(s, 1400)
+    rd.read("P1.pack", "pack", K.S.comp("RM_CompAirFixture", "applied"))
     rings("P1")
     rd.shot("shot.P1", (0, 4, 16, 16), "ash_P1_east")
     K.play(s, 3100)
@@ -201,6 +217,8 @@ def decide(readings):
     R.staged("staged_sand", "each sand fixture buried its meal in one Moving Dunes cache (P2)",
              lambda c2, c1, l2, l1: len(c2) == 1 and len(c1) == 1 and l2 == [] and l1 == [],
              "P2.S2.cache", "P2.S1.cache", "P2.S2.loose", "P2.S1.loose")
+    pack = R.staged("staged_shovel_in_pack", "the sweeper carries a shovel in his pack (P1), so FlowWorks' shovel rule lets "
+                    "him clear sand", lambda a: a is True, "P1.pack")
     R.staged("staged_overlap", "ash really lies over S2's sand cache (P2)", lambda d: d > 0, "P2.S2.depth")
     R.staged("staged_matched_plants", "grass and seedling lie under matched ash (depths within one eighth of each other, P3)",
              lambda g, sd: g > 0 and sd > 0 and abs(g - sd) <= EIGHTH * max(g, sd), "P3.grass.depth", "P3.seedling.depth")
@@ -246,6 +264,9 @@ def decide(readings):
     R.check("sand_reveals_S2", "clearing S2's sand gives the same meal exactly once and no mound",
             lambda c, n, loose, cnt, t, c0: len(c) == 0 and len(n) == 0 and W.nums(loose) == [t] and cnt == c0,
             "K4.S2.cache", "K4.S2.mounds", "K4.S2.loose", "K4.S2.count", _tid("S2"), "t0.S2.count")
+    reveal = R.rows[-1]
+    if reveal["verdict"] == "FAIL" and pack["verdict"] == "INVALID":
+        reveal["verdict"], reveal["text"] = "INVALID", reveal["text"] + " -- no shovel in the pack: the clear was refused"
     for ph, what in (("K3", "sweeping ash"), ("K5", "rain")):
         R.check("no_sand_payload_%s" % ph, "%s does not open, copy or consume the sand-only cache S1, nor make a mound" % what,
                 lambda c, n, loose: len(c) == 1 and len(n) == 0 and loose == [],
@@ -296,6 +317,7 @@ def _good():
         g["%s.%s.cache" % (ph, k)] = ["thing:RM_Dunes_BuriedCache%d" % (800 + IDS[k])] * cache
         site(ph, k, cache == 1)
         g["%s.%s.mounds" % (ph, k)], g["%s.%s.payload" % (ph, k)] = [], []
+    g["P1.pack"] = True
     g.update({"P3.A.path": 12, "P3.clean.path": 0, "K1.A.path": 0, "K5.B.path": 0, "K2.S2.depth": 0.0})
     for k in ("shot.P1", "shot.P3", "shot.K1", "shot.K5"):
         g[k] = "fake.png"
@@ -312,6 +334,9 @@ PLANTS = {
     "decorative_mound": {"P3.A.payload": []},
     # no mound at all: the stack just vanishes under the ash
     "missing_mound": {"P3.B.mounds": [], "P3.B.payload": []},
+    # pass 2 (dn_turn_north): C never buried and still loose, while a read beside A finds A's mound and A's Steel
+    "C_unburied_beside_A": {"P3.C.mounds": ["thing:RM_Dunes_BuriedCache901"], "P3.C.payload": ["Steel101"],
+                            "P3.C.loose": ["thing:ComponentIndustrial103"]},
     # the sweep spawns a new replacement stack instead of the buried one
     "replacement_supplies": {"K1.A.loose": ["thing:Steel555"]},
     # the rain duplicates B (the payload revealed twice)
@@ -322,6 +347,8 @@ PLANTS = {
     "bush_killed": {"K5.bush.alive": []},
     # ash never slows the path
     "no_slowdown": {"P3.A.path": 0},
+    # pass 2 (dn_turn_north): the sand clear, with a shovel in the pack, leaves the cache shut and the meal buried
+    "sand_clear_refused": {"K4.S2.cache": ["thing:RM_Dunes_BuriedCache906"], "K4.S2.loose": []},
 }
 
 if __name__ == "__main__":

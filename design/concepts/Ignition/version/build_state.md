@@ -64,7 +64,7 @@ Counts: UNREAD 6, built 107, partial 5.
 | ember_look | plan Embers | Calm flights rise and fall close by; hot fire in strong wind throws long glowing arcs. | built | glow arcs (EmberGlow); art placeholder |
 | ember_pool_batch | plan Embers | Pool draw data and batch visible flight instances. | built | one pooled matrix list per brightness, Graphics.DrawMeshInstanced (EmberGlow) |
 | ember_identity | plan Embers | Flight, draw and landing share identity; no threshold or warning letter. | built | Game/RM_IgnitionSave.cs:LookEmbers; Game/Fire.cs:emberLitSource |
-| ember_legible_edge | plan Embers | At normal zoom a downwind threat is legible with its source near the screen edge. | UNREAD: needs a live view (the ember glow is drawn; whether a downwind threat reads at the screen edge is a look) | Game/Comps.cs:RM_IgnitionDraw.Ember |
+| ember_legible_edge | plan Embers | At normal zoom a downwind threat is legible with its source near the screen edge. | UNREAD: needs a live view (the ember glow is drawn; whether a downwind threat reads at the screen edge is a look) | Game/Comps.cs:RM_IgnitionDraw.EmberGlow |
 | fw_column | plan Local fire weather | Hot front feeds a lofting column with inflow that bends plumes and embers; size/loft/inflow from heat; distance, burnout, roof damp. | built | Game/FireWeather.cs:TickFireWeather; RM_FireWeatherRule |
 | fw_pall | plan Local fire weather | A conspicuous local smoke pall. | built | painted overhead loft and placeholder column flecks; art owed |
 | fw_sound | plan Local fire weather | Sound decoupled from flecks: crackle to sustained roar with heat and wind. | built | RM_IgnitionFireRoar mixed by RM_FireWeatherRule.RoarOf (heat and wind) per burning area (Game/FireWeather.cs UpdateFireSound); heard: a live look |
@@ -102,7 +102,7 @@ Counts: UNREAD 6, built 107, partial 5.
 | burn_reads | plan Ash | Charring and recent-burn effects read the shared front and burn record. | built | RM_IgnitionBurnRead.At/RecentBurn/FrontCount/FrontCentre (Game/BurnRead.cs; RM_BurnRead) |
 | burn_lineage | plan Ash | Track cause, actor (unknown if none), position, time through spread, reload and extinction; a mod read, no report or map mark. | built | cause and actor saved per cell after extinction (Game/Fire.cs ExposeFire) |
 | fresh_burn_contract | plan Ash | Pyrelands keeps watered deep-ash fertility; fresh-burn soil effects available through the contract. | built | RM_IgnitionBurnRead.RecentBurn |
-| blast_air | plan Blasts | Hot blast air path past fire cells; open doors attenuate; closed door/wall shelter; same reach places soot and tests fuel. | built | Game/Blast.cs:SubmitBlast,Transmission; RM_BlastAftermathKernel.Reach |
+| blast_air | plan Blasts | Hot blast air path past fire cells; open doors attenuate; closed door/wall shelter; same reach places soot and tests fuel. | built | Game/Blast.cs:SubmitBlast,BlastTransmission; RM_BlastAftermathKernel.Reach |
 | blast_dedup | plan Blasts | Type and event identity limit duplicate notices, saved. | built | Game/Blast.cs:ExposeBlast (blastDedup) |
 | blast_ek_handoff | plan Blasts | EK keeps throws and push; its optional soot calls Ignition; no new throw from Ignition. | built (entry; EK not yet calling) | Game/Blast.cs:SubmitBlast |
 | flash_handoff | plan Blasts | Same flash handoff for declared liquid groups and gas; undeclared gas not flammable. | built (entry; fixture-only caller) | Game/Blast.cs:SubmitFlash |

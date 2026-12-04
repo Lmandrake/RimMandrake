@@ -10,13 +10,15 @@ the Burn arms, the native sources and the turn field, so no lane's embers blow o
   crew-bare z25 (a colonist cuts the grass at x32 by ordinary work, CutPlant) | gale z29-30 (lit at +6000) |
   calm z34-35 (lit in the middle, x34, at +300) | foam z60-61 (vanilla FirefoamPopper at x32, alone up there)
 Burn arms (RM_IgnitionFixture_BurnQuery, 9 x 9): A with fuel upwind and downwind of its centre, placed in wind; B with
-the upwind block absent, placed in wind; C with downwind fuel only, placed in calm. Native sources: a free-standing vanilla
-Fire with a dry and a wet neighbour; a vanilla Fire attached to a penned muffalo with a dry and a wet neighbour. The turn
+the upwind block absent, placed in wind; C with downwind fuel only, placed in calm. Native source: a free-standing vanilla
+Fire with a dry and a wet neighbour (the attached source, a fire on a penned muffalo, was removed 2026-12-03: a vanilla
+attached fire spreads only above size 1, ~1550 ticks of growth on a muffalo, which beats its own fire out within a few
+hundred ticks, so it never reached its neighbour in ordinary play; its pass-1 pass came from the burning granite pen). The turn
 field (x0-18, z40-63) is lit at (3,44) at +8000; the wind turns north at +9600.
 Rows: the breaks hold (no DIRECT spread beyond them unless an ember seeded the far side first), the foil and the twin
 cross, the crew's water order runs and wets the strip while the front is still burning upstream, ember lighting stays
 apart from direct spread, the gale cuts the ordinary 10-cell time, calm is slower than ordinary and has no head, native
-sources skip wet fuel, the Burn picks upwind fuel / waits / starts on alternate fuel in calm, the head runs downwind and
+source skips wet fuel, the Burn picks upwind fuel / waits / starts on alternate fuel in calm, the head runs downwind and
 the former flank becomes the head after the turn (and not before it). Every time is a difference of two ticks the mod
 stored; the one ratio (calm_even: neither side twice as fast) is this scene's reading choice, never a mod number.
 Not rows: "visibly cuts the window" and the look of the front are for the fresh judge's pictures (shot.*); "restore" is
@@ -35,7 +37,7 @@ import surface as S  # noqa: E402
 BAR, SCENE, FEATURE = "fire_edge", "sc_fire_edge", "movingFireEnabled"
 STATION = dict(size=(64, 64), margin=4)
 # vanilla defs read in the game's own XML (Data/Core/Defs) on 2026-12-02: RimSage was not available in this session
-VANILLA_VERIFIED = {"Fire", "Wall", "BlocksGranite", "Soil", "FirefoamPopper", "Colonist", "Muffalo"}
+VANILLA_VERIFIED = {"Fire", "Wall", "BlocksGranite", "Soil", "FirefoamPopper", "Colonist"}
 
 X0, X1, BRK = 20, 49, 32
 LANES2 = {"foil": 2, "wet": 6, "bare": 10, "spent": 14, "foam": 60}      # 2-wide lanes: z, z+1
@@ -47,7 +49,6 @@ EAST_P = [(TURN_IGN[0] + k, TURN_IGN[1]) for k in range(1, 15)]
 NORTH_P = [(8, TURN_IGN[1] + k) for k in range(1, 15)]
 D3 = [(6, 44), (0, 44), (3, 47), (3, 41)]                                # east, west, north, south of the ignition
 BURN = {"A": (7, 6), "B": (7, 16), "C": (7, 26)}
-PEN_WALLS = [(x, z) for x in range(8, 13) for z in (35, 37)] + [(8, 36), (12, 36)]
 STUBS = {"stub_a": (16, 0), "stub_b": (63, 0)}
 
 
@@ -88,7 +89,7 @@ def _grass():
     g += [(x, z) for z in (GALE_Z, GALE_Z + 1) for x in range(20, 40)]
     g += [(x, z) for z in (CALM_Z, CALM_Z + 1) for x in range(26, 43)]
     g += A_WEST + A_EAST + B_EAST + C_EAST
-    g += [(3, 36), (4, 36), (5, 36), (9, 36), (10, 36), (11, 36)]
+    g += [(3, 36), (4, 36), (5, 36)]
     g += [(TURN[0] + i, TURN[1] + j) for j in range(TURN[3]) for i in range(TURN[2])]
     return g
 
@@ -101,7 +102,6 @@ def collect(s, rd):
     K.stage(s, rd, station=STATION, terrain={"ground": dict(rect=(0, 0, 64, 64), terrain="Soil")}, things={
         "stub_a": dict(thing="Wall", at=STUBS["stub_a"], stuff="BlocksGranite"),
         "stub_b": dict(thing="Wall", at=STUBS["stub_b"], stuff="BlocksGranite"),
-        "pen": dict(thing="Wall", at=PEN_WALLS, stuff="BlocksGranite"),
         "grass": dict(thing="Plant_Grass", at=_grass()),
         "cutme": dict(thing="Plant_Grass", at=(BRK, LANES1["crewbare"])),
         "soak_wet": dict(thing="RM_IgnitionFixture_SoakTwoSquare", at=(32, 5)),
@@ -109,19 +109,16 @@ def collect(s, rd):
         "spentfire": dict(thing="Fire", at=[(32, 14), (32, 15)]),
         "freefire": dict(thing="Fire", at=(4, 36)),
         "soak_free": dict(thing="RM_IgnitionFixture_SoakCell", at=(5, 38)),
-        "soak_pen": dict(thing="RM_IgnitionFixture_SoakCell", at=(11, 38)),
         "script": dict(thing="RM_IgnitionFixture_WindScript_EdgeDay", at=(18, 1)),
     }, cast={
         "crew_w": dict(kind="Colonist", at=(30, 20)),
         "crew_b": dict(kind="Colonist", at=(30, 24)),
-        "beast": dict(kind="Muffalo", at=(10, 36)),
     })
     s.act.job("crew_b", "CutPlant", target="cutme")
     K.play(s, 300)
     with s.act.batch() as b:
         b.place("Fire", rd.at((CALM_X, CALM_Z)))
         b.place("RM_IgnitionFixture_BurnQuery", rd.at(BURN["C"]))
-        b.place("RM_IgnitionFixture_AttachFire", rd.at((10, 38)))
     K.play(s, 300)                                                      # +600
     rd.map_field("weather.calm", "windCalm")
     K.play(s, 1200)                                                     # +1800
@@ -161,7 +158,7 @@ def collect(s, rd):
     rd.map_field("foil.t0", "litTick", (X0, 2))
     rd.map_field("foil.t2", "spreadLitTick", (X0 + 2, 2))
     rd.map_field("foil.t10", "spreadLitTick", (X0 + 10, 2))
-    rd.cells("native", "litTick", [(3, 36), (5, 36), (9, 36), (11, 36)])
+    rd.cells("native", "litTick", [(3, 36), (5, 36)])
     rd.cells("burnA.west", "litTick", A_WEST)
     rd.cells("burnA.east", "litTick", A_EAST)
     rd.cells("burnB.east", "litTick", B_EAST)
@@ -245,8 +242,8 @@ def decide(readings):
     R.staged("staged_strip_cut", "the crew cut the bare strip by ordinary work (the cut plant is gone)",
              lambda g: g is True, "gone.cutme")
     R.staged("staged_foam_popped", "the vanilla foam popper went off (it is gone)", lambda g: g is True, "gone.popper")
-    R.staged("staged_native_dry_lit", "both native sources lit their dry neighbour (vanilla spread happened)",
-             lambda n: n[0] >= 0 and n[2] >= 0, "native")
+    R.staged("staged_native_dry_lit", "the free-standing native source lit its dry neighbour (spread happened)",
+             lambda n: n[0] >= 0, "native")
     R.staged("staged_turn_unlit", "the turn field stood unlit until its own ignition", lambda p: all(t < 0 for t in p),
              "turn.pre")
     R.staged("staged_turn_fuel_left", "fuel was left east of the head at the turn (the east probes were not all lit)",
@@ -281,8 +278,6 @@ def decide(readings):
             "calm.t0", "calm.w", "calm.e")
     R.check("native_free_wet_holds", "the free-standing vanilla fire does not light its wet neighbour",
             lambda n: n[1] < 0, "native")
-    R.check("native_attached_wet_holds", "the fire on the muffalo does not light its wet neighbour",
-            lambda n: n[3] < 0, "native")
     R.check("burn_selects_upwind", "the Burn lights the eligible upwind block first",
             lambda w, e: _lit(w) > 0 and min(_inf(t) for t in w) < min(_inf(t) for t in e), "burnA.west", "burnA.east")
     R.check("burn_waits_blocked", "with the upwind entry absent in wind the Burn waits (no block lit by +5900)",
@@ -306,7 +301,7 @@ def _good():
     g = {"weather.calm": True, "weather.ord": 1.0, "weather.gale": 3.0, "ign.main": [T + 2100] * len(IGN_MAIN),
          "calm.t0": T + 300, "calm.w": T + 700, "calm.e": T + 760, "gale.t0": T + 6000, "gale.t10": T + 6500,
          "foil.t0": T + 2100, "foil.t2": T + 2300, "foil.t10": T + 3100, "spent.burned": [T + 600] * 4,
-         "gone.cutme": True, "gone.popper": True, "native": [T + 40, -1, T + 400, -1],
+         "gone.cutme": True, "gone.popper": True, "native": [T + 40, -1],
          "turn.pre": [-1] * (len(EAST_P) + len(NORTH_P) + len(D3)),
          "turn.d3": [T + 8300, T + 8900, T + 8700, -1],
          "turn.e1": [T + 8100 + 100 * k if k < 9 else -1 for k in range(14)],
@@ -348,7 +343,7 @@ PLANTS = {
     # the gale changes nothing: the gale front is no faster than the ordinary one
     "gale_no_effect": {"gale.t10": T + 7200},
     # native sources ignore the eligibility law: the free fire lights the wet cell
-    "native_bypass": {"native": [T + 40, T + 90, T + 400, -1]},
+    "native_bypass": {"native": [T + 40, T + 90]},
     # ember lighting booked as direct spread: a beyond cell carries both records
     "ember_as_spread": {"beyond.bare.spread": [T + 4000, -1, -1, -1], "beyond.bare.ember": [T + 4000, -1, -1, -1],
                         "beyond.bare.lit": [T + 4000, -1, -1, -1]},

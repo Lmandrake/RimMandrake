@@ -3,21 +3,33 @@ eligible shot through the bank and gas-blockable targeting fails only while the 
 returns as the line clears; native BlindSmoke and Ignition smoke each give the one existing smoke response, never two.
 
 Staged: calm weather (RM_IgnitionFixture_WindScript_Calm) and seven matched walled lanes (inside x 1..38, z0+1..z0+9,
-pitch 10, firing line z0+5). Each lane: a powered
+pitch 10, firing line z0+5). Each lane: a
 Turret_Sniper (2 x 2 at (2, line); the one vanilla gun turret the SHIP Cherry Picker list keeps; its minimum range 11.9 is
-short of the crossing) with a VanometricPowerCell and PowerConduit, the shot preview RM_IgnitionFixture_ShotPreview at
+short of the crossing) on PowerConduit, UNPOWERED until the crossing order, when its VanometricPowerCell is placed at
+(2, line+2); the shot preview RM_IgnitionFixture_ShotPreview at
 (4, line+2) (every 30 ticks vanilla's ShotReport.HitReportFor for that turret aimed at the crosser: the hit chance a player
-reads when aiming), a hostile Villager crosser at (36, line), ordered to Goto (18, line) (the
-crossing) and held there (Wait, re-ordered every 60 ticks; walked back when it strays). (Repair 2026-12-03, live pass 1:
-colonist shooters ordered to AttackStatic fired no shot in four lanes, so no report was made, and the free crossers wandered
-off the line, where the overlap and shift turrets found them past the smoke.) The smoke, 8 cells from the turret: clear
+reads when aiming), a hostile Villager crosser held on (36, line) from staging, then at the order walked to (18, line) (the
+crossing) with FleeAndCower and held there (Wait on the cell, FleeAndCower back to it when off it, every 60 ticks).
+(Repair 2026-12-03, live pass 1: colonist shooters ordered to AttackStatic fired no shot in four lanes, so no report was
+made, and the free crossers wandered off the line, where the overlap and shift turrets found them past the smoke.)
+(Repair 2026-12-03, live pass 2: the crossers wandered free for the first 300 ticks while the turrets were already powered;
+the native, ignition and shift crossers stepped out of the smoke's shadow (to z+3, z-3, z-4) and were found 46-49 ticks
+later, and the clear, native, offline, shift and overhead turrets killed theirs before the order (265-279, 921), so the ids
+read after the 300 ticks were unread; and a Goto that succeeded left the crosser wandering until the next hold tick
+(GotoWander at 556, 577, 603). Now: ids are read at staging; no turret can search before the order (an unpowered
+Building_TurretGun is not Active: no TryStartShootSomething, 1.6.4871); each crosser starts its walk on its line, which lies
+in every smoked lane's shadow (offline instrument pass3prep/cover/tools/walk_check.py, a port of vanilla gas-blockable
+sight: 0 of 19 walk cells seen in each smoked lane, 19 of 19 seen in each cleared lane); FleeAndCower ends in a 1200-tick
+cower on the cell instead of a wander (JobDriver_FleeAndCower; it ends early only for a hostile searcher within 8 cells,
+FleeUtility.ShouldFleeFrom: the turret is 15 away).) The smoke, 8 cells from the turret: clear
 (none); native (RM_IgnitionFixture_GasHold_BlindSmoke at (11, line) and (11, line+1), across both firing lines);
 ignition (RM_IgnitionFixture_SmokeBank centred (10, line+1), its 3 x 3 covering both lines); overlap (both); offline (the same bank centred (10, line+3), off the line);
 overhead (RM_IgnitionFixture_SmokeBank_Overhead centred (10, line+1): the same footprint in the overhead layer);
 shift (RM_IgnitionFixture_SmokeBank_Shift, rot south, centred (10, line+1), moving 4 cells south at +1500). Reads are the
 stored fields Ignition's postfixes write on the vanilla paths (RM_CompShotWatch: Verse.ShotReport.HitReportFor and
 AttackTargetFinder.BestAttackTarget); a method result is never read. Rows:
-  staged_*              no turret behind smoke found a target before the crossing; every turret searched gas-blockably after it; every
+  staged_*              no turret found a target before the crossing order; every crosser stood on its line at the order and
+                        every smoke-covered crosser on its crossing cell at +1200; every turret searched gas-blockably after it; every
                         turret's shot report was made after the crossing order; each lane's smoke is where it should be on and off
                         the line (head height, native gas, overhead layer); the shift bank moved off the line
   clear_baseline        the clear lane's report: smoke factor 1, source clear
@@ -45,13 +57,16 @@ import surface as S  # noqa: E402
 
 BAR, SCENE, FEATURE = "cover", "sc_cover", "smokeCoverEnabled"
 STATION = dict(size=(40, 71), margin=4)
-VANILLA_VERIFIED = {"Wall", "BlocksGranite", "Villager", "Turret_Sniper", "VanometricPowerCell", "PowerConduit"}
+VANILLA_VERIFIED = {"Wall", "BlocksGranite", "Villager", "Turret_Sniper", "VanometricPowerCell", "PowerConduit",
+                    # Core Defs/JobDefs/Jobs_Misc.xml (driverClass JobDriver_FleeAndCower), read 2026-12-03
+                    "FleeAndCower"}
 # smoke under this head-height density obscures nothing (RM_IgnitionMapComponent.ObscureDensity): an off-line bank's thin
 # tail on the line is not cover (live pass 1: the offline bank's tail read 0.064 on the line and the moved shift bank's 0.12;
 # the rows read == 0; repair 2026-12-03)
 OBSCURE = 0.15
 HOLD_EVERY = 60
 LANES = ("clear", "native", "ignition", "overlap", "offline", "overhead", "shift")
+START_X, CROSS_X = 36, 18   # the crosser's start and crossing cells on its line (x 18..36 all in the smoked lanes' shadow)
 SMOKE_X = 10
 GAS_X = SMOKE_X + 1      # native gas cells sit inside the bank's 3 x 3 (x 9..11), beside the bank's own cell
 SMOKED = ("native", "ignition", "overlap")
@@ -86,15 +101,14 @@ def _stage():
     th["wind"] = dict(thing="RM_IgnitionFixture_WindScript_Calm", at=(38, 1))
     for ln in LANES:
         z = _line(ln)
-        th["t_" + ln] = dict(thing="Turret_Sniper", at=(2, z))
-        th["pc_" + ln] = dict(thing="VanometricPowerCell", at=(2, z + 2))
+        th["t_" + ln] = dict(thing="Turret_Sniper", at=(2, z))   # its power cell is placed at the crossing order (_power)
         th["c1_" + ln] = dict(thing="PowerConduit", at=(2, z))
         th["c2_" + ln] = dict(thing="PowerConduit", at=(2, z + 1))
         th["c3_" + ln] = dict(thing="PowerConduit", at=(2, z + 2))
         for k, (d, at, rot) in _smoke(ln).items():
             th["%s_%s" % (k, ln)] = dict(thing=d, at=at) if rot is None else dict(thing=d, at=at, rot=rot)
         th["pv_" + ln] = dict(thing="RM_IgnitionFixture_ShotPreview", at=(4, z + 2))
-        cast["x_" + ln] = dict(kind="Villager", at=(36, z), faction="hostile")
+        cast["x_" + ln] = dict(kind="Villager", at=(START_X, z), faction="hostile")
     return th, cast
 
 
@@ -110,19 +124,21 @@ def _w(field):
     return S.comp("RM_CompShotWatch", field)
 
 
-def _hold(s, rd, done, until):
-    """Play to `until`, walking every living crosser that stands off its crossing cell back onto it and holding the ones on
-    it with Wait, every HOLD_EVERY ticks. -> the tick reached."""
+def _hold(s, rd, done, until, x=CROSS_X):
+    """Play to `until`, walking every living crosser that stands off its cell (x, line) back onto it and holding the ones on
+    it with Wait, every HOLD_EVERY ticks. -> the tick reached. The walk is FleeAndCower, not Goto: a Goto that succeeds
+    leaves the pawn to its think tree (a hostile with no lord wanders: GotoWander at once, live pass 2), while
+    FleeAndCower's last toil cowers on the cell for 1200 ticks (JobDriver_FleeAndCower, 1.6.4871)."""
     while done < until:
         for ln in LANES:
-            cell = (18, _line(ln))
+            cell = (x, _line(ln))
             got = rd.pos("hold.%s.at" % ln, "x_" + ln)
             if got.get("state") != K.OK:
                 continue                          # dead or gone: the turret's work, nothing to hold
             if tuple(got.get("v") or ()) == cell:
                 s.act.job("x_" + ln, "Wait", cell=rd.at(cell))
             else:
-                s.act.job("x_" + ln, "Goto", cell=rd.at(cell))
+                s.act.job("x_" + ln, "FleeAndCower", cell=rd.at(cell))
         step = min(HOLD_EVERY, until - done)
         K.play(s, step)
         done += step
@@ -132,14 +148,17 @@ def _hold(s, rd, done, until):
 def collect(s, rd):
     th, cast = _stage()
     K.stage(s, rd, station=STATION, things=th, cast=cast)
-    K.play(s, 300)
+    for ln in LANES:
+        rd.read(ln + ".id", "x_" + ln, "thingIDNumber")      # at staging: a crosser the turret kills later stays named
+    done = _hold(s, rd, 0, 300, x=START_X)  # held on its start cell (on its line) while the smoke settles; no turret powered
     for ln in LANES:
         rd.read(ln + ".t0.found", "t_" + ln, _w("lastFoundTick"))
-        rd.read(ln + ".id", "x_" + ln, "thingIDNumber")
+        rd.pos(ln + ".t0.at", "x_" + ln)
     rd.map_field("tick.order", "ignitionTick")
-    for ln in LANES:
-        s.act.job("x_" + ln, "Goto", cell=rd.at((18, _line(ln))))
-    done = _hold(s, rd, 300, 1200)          # +1200 from staging; the shift bank has not moved (+1500)
+    for ln in LANES:                        # the crossing order: every turret powered, every crosser walked along its line
+        s.act.place("VanometricPowerCell", rd.at((2, _line(ln) + 2)))
+        s.act.job("x_" + ln, "FleeAndCower", cell=rd.at((CROSS_X, _line(ln))))
+    done = _hold(s, rd, done, 1200)         # +1200 from staging; the shift bank has not moved (+1500)
     for ln in LANES:
         z = _line(ln)
         for f, key in (("lastSmokeFactor", "factor"), ("lastSmokeSource", "source"), ("lastHitChance", "hit"),
@@ -149,7 +168,7 @@ def collect(s, rd):
         rd.map_field(ln + ".t1.line_smoke", "smokeHead", (SMOKE_X, z))
         rd.map_field(ln + ".t1.line_gas", "gasBlindSmoke", (GAS_X, z))
         rd.map_field(ln + ".t1.line_over", "smokeOverhead", (SMOKE_X, z))
-        rd.pos(ln + ".t1.crosser_at", "x_" + ln)      # diagnostic, no row: the crosser on its crossing cell
+        rd.pos(ln + ".t1.crosser_at", "x_" + ln)      # staged_on_crossing (smoked lanes); the cleared lanes' are shot
     rd.map_field("offline.t1.off_smoke", "smokeHead", (SMOKE_X, _line("offline") + 3))
     rd.shot("shot.t1", (0, 0, 40, 71), "cover_t1")
     done = _hold(s, rd, done, 1499)
@@ -169,10 +188,17 @@ def collect(s, rd):
 
 def decide(readings):
     R = K.Rows(readings)
-    # the uranium slug turret reaches the whole lane (range 45.9), so a clear lane's turret finds its crosser at the start;
-    # the smoke-blocked lanes' turrets have found nothing by the crossing order (the smoke stands from staging)
-    R.staged("staged_none_before", "no turret behind smoke had found a target before the crossing",
-             lambda *f: all(x == -1 for x in f), *[ln + ".t0.found" for ln in SMOKED + ("shift",)])
+    # every turret is unpowered until the crossing order, so none has found a target before it: a find before it is a turret
+    # that was powered early or a crosser killed before its lane's reading (live pass 2: found 204-215, killed 265-279)
+    R.staged("staged_none_before", "no turret had found a target before the crossing order",
+             lambda *f: all(x == -1 for x in f), *[ln + ".t0.found" for ln in LANES])
+    # the walk is on the line only when it starts there: from off the line the path leaves the smoke's shadow (live pass 2:
+    # the ignition crosser walked from (36, 22) and was found at 452)
+    R.staged("staged_start_on_line", "every crosser stood on its start cell on its line at the crossing order",
+             lambda *p: all(tuple(v) == (START_X, _line(ln)) for v, ln in zip(p, LANES)), *[ln + ".t0.at" for ln in LANES])
+    R.staged("staged_on_crossing", "every smoke-covered crosser stood on its crossing cell at +1200",
+             lambda *p: all(tuple(v) == (CROSS_X, _line(ln)) for v, ln in zip(p, SMOKED + ("shift",))),
+             *[ln + ".t1.crosser_at" for ln in SMOKED + ("shift",)])
     R.staged("staged_turrets_search", "every turret searched gas-blockably after the crossing order",
              lambda o, *a: all(s >= o and f is True for s, f in zip(a[::2], a[1::2])), "tick.order",
              *[k for ln in LANES for k in (ln + ".t1.search", ln + ".t1.flag")])
@@ -229,7 +255,10 @@ def _good():
     g = {"tick.order": 1000, "tick.shift": 2200, "shift.before_move.found": -1}
     for i, ln in enumerate(LANES):
         g[ln + ".t0.found"] = -1
+        g[ln + ".t0.at"] = [START_X, _line(ln)]
         g[ln + ".id"] = 500 + i
+        if ln in SMOKED or ln == "shift":
+            g[ln + ".t1.crosser_at"] = [CROSS_X, _line(ln)]
         smoked = ln in SMOKED or ln == "shift"
         g.update({ln + ".t1.factor": 0.7 if smoked else 1.0, ln + ".t1.source": {"native": 1, "ignition": 2, "overlap": 3,
                                                                                  "shift": 2}.get(ln, 0),

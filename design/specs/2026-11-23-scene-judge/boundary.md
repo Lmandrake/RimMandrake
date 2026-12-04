@@ -71,3 +71,7 @@ up to and including the spoiler's tick. A mod's advisory records provide no cond
 - **cast-link-is-proved-by-the-cast-taps.** A cast link (`alias`, `from`, `to`, `why`) is proved when `from` is the thing that the
   alias's earlier cast tap rows (`job_end`, `kill`, ...) name. A `from` that differs, a link before any tap names the thing, or a
   tap on another thing with no link gives COULD NOT LOOK.
+- **a-link-at-the-open-carries-an-earlier-death.** The cast is built again at each run's open, so a cast pawn that died in an
+  earlier run is linked to its corpse in the first sample on the start tick. Such a link, before any row of the trace names
+  the alias, seeds the alias and is proved. A first-sample link after a row named the alias, or a later link without its tap,
+  gives COULD NOT LOOK.

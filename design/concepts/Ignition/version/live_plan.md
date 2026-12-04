@@ -168,7 +168,9 @@ Timeline: one clock for all members; each member plays, reads and acts at the sa
 
 PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
 
-- `staged_none_before`: no turret behind smoke had found a target before the crossing
+- `staged_none_before`: no turret had found a target before the crossing order
+- `staged_start_on_line`: every crosser stood on its start cell on its line at the crossing order
+- `staged_on_crossing`: every smoke-covered crosser stood on its crossing cell at +1200
 - `staged_turrets_search`: every turret searched gas-blockably after the crossing order
 - `staged_reports`: every turret's shot report was made after the crossing order
 - `staged_smoke_on_line`: head-height smoke stands on the line in the ignition, overlap and shift lanes
@@ -206,6 +208,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `staged_field`: the smoke field stands at u and at ou
 - `staged_clear`: the clear lane reads no smoke and no hazard at cu
 - `staged_retreat_ordered`: r was warned and the retreat order was issued
+- `staged_refuge_held`: lane 0's refuge is still breathable when r's recovery and w's avoidance are read
 - `smoke_distress`: harmful smoke: u has a lung dose, eye irritant and a symptom stage
 - `gas_distress`: harmful gas: gu has a lung dose and a symptom stage
 - `weather_distress`: weather smoke: wu has a lung dose
@@ -217,7 +220,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `gas_lethal`: sustained harmful gas reaches a death the map records as gas
 - `retreat_dose_falls`: in the refuge r's dose falls
 - `retreat_eases`: in the refuge r's symptom stage eases
-- `retreat_recovers`: r recovers (episode closed) and never collapses
+- `retreat_recovers`: r recovers (episode closed) and has not collapsed
 - `new_episode_warns`: after true recovery, r's re-entry warns again (a later warning)
 - `mask_window`: the mask lowers the lung dose against matched exposure
 - `goggles_eyes`: the goggles lower the eye irritant against matched exposure
@@ -447,21 +450,23 @@ Timeline: one clock for all members; each member plays, reads and acts at the sa
 PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predicate is false on the readings). A `staged_` row that fails is INVALID (the opportunity did not happen: an apparatus fault, never the mod's); a reading the game could not give is UNMEASURED. Each row's text states its reading and its predicate, decided before the run.
 
 - `staged_black_spent`: every arm's black is spent ground at T_FLEE (burnedTick >= 0 on every cell)
-- `staged_worker_flees`: the worker runs a flee job in some sample in every arm (the real trigger)
+- `staged_black_left`: every black keeps at least one cell with no plant regrown on it (a regrown cell is not black: Fire.cs FuelRegrown), at T_FLEE and the hot black again when cool
+- `staged_worker_flees`: each worker stands at its start (12, 13) and coughs (breathing lastStage >= 1) when let go, and its own AI then starts the smoke retreat (lastAvoidTick at or after the release tick), in every arm
+- `staged_worker_route_clean`: the clear worker's walk north to the black is breathable when it is let go (hazardHead < 0.18 over x 12..14, z 14..20)
 - `staged_animal_flees`: the animal runs a flee job in some sample in every arm (the real trigger)
 - `staged_hot_still_hot`: the hot black's flame left it under 900 ticks before T_FLEE (still hot, not burning)
 - `staged_route_smoke`: harmful smoke (hazardHead >= 0.18) lies on the approach, none on that arm's black
 - `staged_dest_smoke`: harmful smoke (hazardHead >= 0.18) lies over the smoky_dest black
-- `safe_clear`: the shared read: every cell of the clear black qualifies (cool, breathable, connected)
+- `safe_clear`: the shared read: every cell of the clear black that is still spent (no plant regrown on it) qualifies (cool, breathable, connected)
 - `unsafe_disconnected`: no cell of the walled-off black qualifies
 - `unsafe_hot`: no cell of the still-hot black qualifies
 - `unsafe_smoky`: no cell of the smoky_dest black under harmful smoke (hazardHead >= 0.18) qualifies
-- `hot_requalifies`: the hot black qualifies once cool (T_FLEE + 4000)
-- `clear_worker_uses_black`: the fleeing worker steps onto the clear black
-- `disconnected_worker_avoids`: the fleeing worker never stands on the disconnected black
-- `hot_worker_avoids`: the fleeing worker never stands on the hot black
-- `smoky_route_worker_avoids`: the fleeing worker never stands on the smoky_route black
-- `smoky_dest_worker_avoids`: the fleeing worker never stands on the smoky_dest black
+- `hot_requalifies`: every still-spent cell of the hot black qualifies once cool (T_FLEE + 4000)
+- `clear_worker_uses_black`: the retreating worker's own retreat goes onto the clear black
+- `disconnected_worker_avoids`: the retreating worker's own retreat never goes onto the disconnected black
+- `hot_worker_avoids`: the retreating worker's own retreat never goes onto the hot black
+- `smoky_route_worker_avoids`: the retreating worker's own retreat never goes onto the smoky_route black
+- `smoky_dest_worker_avoids`: the retreating worker's own retreat never goes onto a cell of the smoky_dest black that does not qualify (under its harmful plume)
 - `clear_animal_uses_black`: the fleeing animal steps onto the clear black
 - `disconnected_animal_avoids`: the fleeing animal never stands on the disconnected black
 - `hot_animal_avoids`: the fleeing animal never stands on the hot black
@@ -470,7 +475,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `fire_live`: the clear arm's field still burns at the window's end
 - `retreat_breathable`: the clear worker ends the retreat clean (breathing lastStage 0)
 
-Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `black_only_sole_exit`, `dead_fire`, `disconnected_selected`, `harmful_smoke_qualifies`, `never_requalifies`, `retreat_into_smoke`, `scar_always_safe`, `scripted_escape`, `smoke_ignored`.
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `black_only_sole_exit`, `dead_fire`, `disconnected_selected`, `harmful_smoke_qualifies`, `never_requalifies`, `retreat_into_smoke`, `scar_always_safe`, `scripted_escape`, `smoke_ignored`, `moving_fire_off`, `spent_cell_left_out`, `worker_ignores_black`, `worker_through_smoke`.
 
 Repaired after live pass 1 (2026-12-03; the pass-1 readings are in run dir `20261203T114408_dn_steady_front_ArchSmall_48264`): SITE: every colonist ran BeatFire (the station lay in the auto home area) and the tame muffalo never fled (vanilla: only a wild animal flees fire, at 60 fires within 10 cells): now `RM_IgnitionFixture_OutsideHome` over the station, a wild muffalo, the whole field lit at once, 9 rows clear of the blacks. SITE: the hot black was still burning at T_FLEE (lit 600 ticks before; a grass cell took about 2200 ticks to burn out) and the field's plume lay on it at T_FLEE + 4000: now every hot cell is lit 2500 ticks before T_FLEE. HARNESS: `unsafe_smoky` and the smoke staging rows read any trace of smoke as smoke cover; they now read the harm line that blackSafe itself reads. MOD: a walled-off black read connected because a cell that burned and grew back counted as open ground (fixed in `RM_BlackSafetyKernel.OpenGroundCell`, offline test `black/regrowth_inside_a_walled_black_does_not_open_it`).
 
@@ -543,6 +548,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `staged_roofs`: both rooms' roofs were laid
 - `staged_ports`: the doorway is an open port and the shut door a shut port
 - `staged_shut_exposed`: the shut room's door faces the bank (smoke in front of it at +1200)
+- `staged_door_forbidden`: the shut door carries the player's forbid at +150 and +2700 (no colonist paths through it)
 - `staged_door_unopened`: no pawn approached or passed the shut door before +2700 (its last friendly touch is still -9999)
 - `campfire_downwind_ord`: the campfire ring's heading lies within a quarter of the lane flow (ord)
 - `campfire_downwind_turned`: the campfire ring's heading lies within a quarter of the lane flow (turned)
@@ -570,6 +576,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `staged_seedling`: the potato is a very small seedling (less than a quarter grown, the growth a player reads) and the bush is a low plant with its own show-through depth
 - `staged_sand`: each sand fixture buried its meal in one Moving Dunes cache (P2)
 - `staged_overlap`: ash really lies over S2's sand cache (P2)
+- `staged_shovel_in_pack`: the sweeper carries a shovel in his pack (P1), so FlowWorks' shovel rule lets him clear sand
 - `staged_matched_plants`: grass and seedling lie under matched ash (depths within one eighth of each other, P3)
 - `drift_east`: before the turn ash lands downwind: the east ring's mean beats the west's and the north's
 - `drift_turns`: after the turn the north ring gains more than the south ring and more than the east ring
@@ -705,7 +712,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `staged_spent_burned`: the spent band burned out before its gaps were re-grassed
 - `staged_strip_cut`: the crew cut the bare strip by ordinary work (the cut plant is gone)
 - `staged_foam_popped`: the vanilla foam popper went off (it is gone)
-- `staged_native_dry_lit`: both native sources lit their dry neighbour (vanilla spread happened)
+- `staged_native_dry_lit`: the free-standing native source lit its dry neighbour (spread happened)
 - `staged_turn_unlit`: the turn field stood unlit until its own ignition
 - `staged_turn_fuel_left`: fuel was left east of the head at the turn (the east probes were not all lit)
 - `foil_crosses`: the dry foil carries the front through x32-33 and beyond (not a dead source)
@@ -722,7 +729,6 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `calm_moderates`: in calm the front covers 2 cells slower than the ordinary front downwind
 - `calm_even`: in calm the front has no head: neither side reaches 2 cells twice as fast as the other
 - `native_free_wet_holds`: the free-standing vanilla fire does not light its wet neighbour
-- `native_attached_wet_holds`: the fire on the muffalo does not light its wet neighbour
 - `burn_selects_upwind`: the Burn lights the eligible upwind block first
 - `burn_waits_blocked`: with the upwind entry absent in wind the Burn waits (no block lit by +5900)
 - `burn_calm_alternate`: in calm the Burn starts on the alternate (downwind-only) fuel

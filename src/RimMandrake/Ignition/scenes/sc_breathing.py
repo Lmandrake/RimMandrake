@@ -13,16 +13,19 @@ BlindSmoke only: RM_IgnitionFixture_GasHold_BlindSmoke under bu (20,20). L4 over
 BlindSmoke under ou (6,26). L5 clear air. Colonists start 8 cells east of their exposure cell (clean), the mask wearer and the
 goggles wearer put on a placed Apparel_VacsuitHelmet (the sealed mask the shipped game keeps: the SHIP Cherry Picker
 list cuts Apparel_GasMask and Apparel_ClothMask, and Cherry Picker skips their Wear) / RM_SmokeGoggles (Wear), then
-every compared pawn walks the same 8 cells in (Goto) and is held there (Wait): u unprotected (also the smoke lethality arm), m mask, g goggles, r the retreat arm, gu gas
+every compared pawn walks the same 8 cells in (Goto) and is held there (Wait); the two SmokeFields and the WeatherBank are
+placed only after the holds (see DEFERRED): u unprotected (also the smoke lethality arm), m mask, g goggles, r the retreat arm, gu gas
 (the gas lethality arm), wu weather, bu BlindSmoke, ou overlap, cu clear. A Mech_Militor l is placed in the field. Workers
 w (field edge) and cw (clear lane, same cell) are never commanded. r's retreat order is issued the poll after its warning
-(polled every 150 ticks); after it reads recovered (episodeOpen false) it is walked back in and must warn again. Rows:
-  staged_*             gear coverage; baseline lung and eye clean; the lungless flag; refuges clean; BlindSmoke present
+(polled every 150 ticks); after it reads recovered (episodeOpen false) r's and w's collapse and w's avoidance are read, with
+lane 0's refuge air, and r is walked back in and must warn again. Rows:
+  staged_*             gear coverage; baseline lung and eye clean; the lungless flag; refuges clean (at +1500 and lane 0's
+                       still clean when r's recovery is read); BlindSmoke present
                        in L3 and L4; the field stands at u and ou; the clear lane clean; r was warned and ordered out
   *_distress           smoke (dose, eye, stage), gas (dose, stage), weather smoke (dose) at +1500 in
   *_warns, warn_before_collapse_*   a warning letter for smoke and for gas; the lethal arms warned before collapse
   *_lethal             the map's breathing deaths by smoke and by gas reach 1
-  retreat_*            r's dose falls and its stage eases in the refuge; r never collapses
+  retreat_*            r's dose falls and its stage eases in the refuge; r has not collapsed when it reads recovered
   new_episode_warns    after true recovery r warns again on re-entry (a later warning tick)
   mask_window / goggles_eyes / goggles_not_mask / lungless_no_dose / blind_no_lung / overlap_no_double
   worker_avoids / clear_worker_keeps / clean_air_clean
@@ -65,18 +68,24 @@ MID = {0: 3, 1: 9, 2: 15}
 POLL, WARN_LIMIT, RECOVER_LIMIT, LETHAL_STEP, LETHAL_LIMIT = 150, 20000, 30000, 60, 60000
 WALK_IN_TICKS = 300
 TC = 1500   # the matched comparison: ticks after the walk-in order
+# The smoke sources of the held lanes are placed after the holds (repair 2026-12-03, live pass 2 dn_calm_air): staged at
+# the start, the walkers arrived in harm, read stage 1 between the end of the walk-in Goto and the Wait 300 ticks later, and
+# the mod's own avoidance (a correct uncommanded move) jogged u, m, r, wu and ou off their cells (traces: avoid Gotos at
+# 720-840); the Wait then held them in clean air, so the +1500 reads were u.dose 0, m.dose 0, ou.dose 0. A player-forced
+# Wait refuses that avoidance (RM_BreathingRule.ShouldAvoid), so the pawns walk in through clean air and the harm comes to
+# them. The ToxGas hold stays staged: gu stands on its cell.
+DEFERRED = {"field": dict(thing="RM_IgnitionFixture_SmokeField", at=(8, 3)),
+            "wbank": dict(thing="RM_IgnitionFixture_WeatherBank", at=(8, 15)),
+            "field_o": dict(thing="RM_IgnitionFixture_SmokeField", at=(8, 27))}
 RETREAT_SAMPLE_TICKS = 1200
 
 
 def _stage():
     th = {"calm": dict(thing="RM_IgnitionFixture_WindScript_Calm", at=(29, 36)),
-          "field": dict(thing="RM_IgnitionFixture_SmokeField", at=(8, 3)),
           "tox": dict(thing="RM_IgnitionFixture_GasHold_ToxGas", at=(8, 9)),
-          "wbank": dict(thing="RM_IgnitionFixture_WeatherBank", at=(8, 15)),
           # the BlindSmoke holds stand under bu and ou: native BlindSmoke stays on the hold's own cell (b4 probe: 0.95 on
           # the hold, 0 one cell east at bu; repair 2026-12-03)
           "blind": dict(thing="RM_IgnitionFixture_GasHold_BlindSmoke", at=WALK["bu"]),
-          "field_o": dict(thing="RM_IgnitionFixture_SmokeField", at=(8, 27)),
           "blind_o": dict(thing="RM_IgnitionFixture_GasHold_BlindSmoke", at=WALK["ou"])}
     for x in range(0, 31):
         for z in range(0, 37):
@@ -188,6 +197,8 @@ def collect(s, rd):
     K.play(s, WALK_IN_TICKS)
     for p in HELD:
         s.act.job(p, "Wait", cell=rd.at(WALK[p]))
+    for spec in DEFERRED.values():
+        s.act.place(spec["thing"], at=rd.at(spec["at"]))
     # The comparison is fixed to the walk-in clock. Retreat starts at the first warning poll.
     elapsed = WALK_IN_TICKS
     warn_deadline = elapsed + WARN_LIMIT
@@ -227,6 +238,14 @@ def collect(s, rd):
     rd.read("r.later.stage", "r", _b("lastStage"))
     # true recovery, then a new episode
     _until(s, rd, "r.recovered_open", "r", _b("episodeOpen"), lambda v: v is False, 600, RECOVER_LIMIT)
+    # r's retreat and w's avoidance are read here, before r's re-entry and the lethality wait (repair 2026-12-03, live
+    # pass 2: read at the end, both were "gone: dead" -- all of lane 0 filled to a lethal level near +7900 and killed
+    # u, r, g and w on one tick). The refuge's air is read with them: a filled lane is no refuge, and the rows are then
+    # staged out, not passed or failed.
+    for p in ("r", "w"):
+        rd.read(p + ".collapse", p, _b("collapseTick"))
+    rd.read("w.avoid", "w", _b("lastAvoidTick"))
+    rd.map_field("refuge0.held_hazard", "hazardHead", (REFUGE_X, MID[0]))
     # walk r back in and hold it the poll it arrives (b6: held only at +300, r waited wherever it stood then and never
     # warned again; repair 2026-12-03)
     s.act.job("r", "Goto", cell=rd.at(WALK["r"]))
@@ -257,9 +276,9 @@ def collect(s, rd):
             break
     for f in ("hazardHead", "smokeHead", "gasToxGas"):   # diagnostic, no row: the clear-air worker's air at the end
         rd.map_field("diag.cw.%s" % f, f, (21, 35))
-    for p in ("w", "cw", "r"):
-        rd.read(p + ".avoid", p, _b("lastAvoidTick"))
-        rd.read(p + ".collapse", p, _b("collapseTick"))
+    rd.read("cw.avoid", "cw", _b("lastAvoidTick"))
+    for p in ("w", "r"):   # diagnostic, no row: the lethality wait can fill lane 0 (see r.collapse above)
+        rd.read("diag.%s.end_collapse" % p, p, _b("collapseTick"))
     rd.read("l.end_dose", "l", _b("dose"))
     rd.pos("diag.r.end_at", "r")   # diagnostic, no row (b8: r collapsed at +16740 after its second retreat order)
     rd.read("diag.r.end_job", "r", "jobs.curJob.def.defName")
@@ -282,6 +301,8 @@ def decide(readings):
              "ou.cell_smoke")
     R.staged("staged_clear", "the clear lane reads no smoke and no hazard at cu", lambda a, b: a == 0 and b == 0,
              "cu.cell_smoke", "cu.cell_hazard")
+    R.staged("staged_refuge_held", "lane 0's refuge is still breathable when r's recovery and w's avoidance are read",
+             lambda h: h < AVOID_HARM, "refuge0.held_hazard")
     R.staged("staged_retreat_ordered", "r was warned and the retreat order was issued", lambda v: v is True, "r.ordered")
     R.check("smoke_distress", "harmful smoke: u has a lung dose, eye irritant and a symptom stage",
             lambda d, e, st: d > 0 and e > 0 and st >= 1, "u.dose", "u.eye", "u.stage")
@@ -298,7 +319,7 @@ def decide(readings):
     R.check("gas_lethal", "sustained harmful gas reaches a death the map records as gas", lambda d: d >= 1, "deaths.gas")
     R.check("retreat_dose_falls", "in the refuge r's dose falls", lambda a, b: b < a, "r.order.dose", "r.later.dose")
     R.check("retreat_eases", "in the refuge r's symptom stage eases", lambda a, b: b < a, "r.order.stage", "r.later.stage")
-    R.check("retreat_recovers", "r recovers (episode closed) and never collapses", lambda o, c: o is False and c == -1,
+    R.check("retreat_recovers", "r recovers (episode closed) and has not collapsed", lambda o, c: o is False and c == -1,
             "r.recovered_open", "r.collapse")
     R.check("new_episode_warns", "after true recovery, r's re-entry warns again (a later warning)",
             lambda a, b: b > a >= 0, "r.warned1", "r.warned2")
@@ -322,7 +343,7 @@ def decide(readings):
 def _good():
     g = {"%s.base_%s" % (p, f): 0.0 for p in ("u", "m", "g", "cu") for f in ("dose", "eye")}
     g.update({"m.bp": 0.8, "g.ep": 0.8, "g.bp": 0.0, "u.bp": 0.0, "l.lungless": True,
-              "refuge0.hazard": 0.0, "refuge1.hazard": 0.0, "refuge2.hazard": 0.0, "bu.cell_blind": 0.6,
+              "refuge0.hazard": 0.0, "refuge0.held_hazard": 0.0, "refuge1.hazard": 0.0, "refuge2.hazard": 0.0, "bu.cell_blind": 0.6,
               "ou.cell_blind": 0.6, "u.cell_smoke": 0.7, "ou.cell_smoke": 0.7, "cu.cell_smoke": 0.0, "cu.cell_hazard": 0.0,
               "r.ordered": True, "u.dose": 0.6, "u.eye": 0.5, "u.stage": 2, "gu.dose": 0.5, "gu.stage": 2, "wu.dose": 0.3,
               "r.warned1": 900, "u.warnedTick": 900, "gu.warnedTick": 1100, "u.collapseTick": 9000, "gu.collapseTick": 12000,
@@ -352,6 +373,12 @@ PLANTS = {
     "clear_worker_forced": {"cw.avoid": 400},
     # no recovery in clean air (dose keeps climbing in the refuge)
     "no_recovery": {"r.later.dose": 0.5, "r.later.stage": 3},
+    # the held pawns left the bank before the comparison (live pass 2: u, m and ou read dose 0 off their cells)
+    "held_pawn_left_bank": {"u.dose": 0.0, "u.eye": 0.008, "u.stage": 0, "m.dose": 0.0, "ou.dose": 0.0},
+    # r collapses in the refuge (live pass 2: r's dose rose 0.23 -> 0.46 after the retreat)
+    "retreat_collapsed": {"r.collapse": 9000},
+    # the uncommanded worker stays in the plume until it collapses
+    "worker_collapsed": {"w.avoid": -1, "w.collapse": 8800},
 }
 
 if __name__ == "__main__":

@@ -63,6 +63,7 @@ TIMES = (("tE", 150), ("tg", 450), ("t1", 1200), ("t2", 2700))
 # from the rooms. An uncommanded colonist leaves harmful air for the nearest clean reachable cell (Breathing.cs MaybeAvoid)
 # and the clean shut room is one: live pass 1 (2026-12-03) shot the shut door open at +2700 with colonists beside the room
 HOLD = (2, 2)
+FORBID = "comp<CompForbiddable>.forbiddenInt"   # vanilla 1.6 CompForbiddable's private field (Door's DoorBase has the comp)
 UNTOUCHED = -9999   # Building_Door.lastFriendlyTouchTick before any friendly pawn approaches or stands in it (vanilla 1.6)
 
 
@@ -82,6 +83,9 @@ def _stage():
           "roof_open": dict(thing="RM_IgnitionFixture_RoofFiveSquare", at=(29, 25)),
           "roof_shut": dict(thing="RM_IgnitionFixture_RoofFiveSquare", at=(29, 17)),
           "door": dict(thing="Door", at=SHUT_DOOR, stuff="Steel"),
+          # the player's forbid on the shut door: no colonist of any scene on the map opens it (live pass 2, 2026-12-03:
+          # sc_ash's idle sweeper cleaned ash in this station and stood in the door at +2035..+2055)
+          "door_lock": dict(thing="RM_IgnitionFixture_ForbidDoorWestTwo", at=(SHUT_DOOR[0] + 2, SHUT_DOOR[1])),
           "deck_solid": dict(thing="RM_IgnitionFixture_Deck_Solid", at=SOLID),
           "deck_grated": dict(thing="RM_IgnitionFixture_Deck_Grated", at=GRATE),
           "under_solid": dict(thing="RM_IgnitionFixture_UnderDeckSmoke", at=SOLID),
@@ -113,6 +117,7 @@ def collect(s, rd):
         K.play(s, at - done)
         done = at
         if t == "tE":
+            rd.read("door.forbidden", "door", FORBID)
             rd.cells("bank.tE", "smokeHead", BANK_GRID)
             rd.map_field("bank_open.tE", "smokeHead", (20, 27))
             rd.map_field("bank_shut.tE", "smokeHead", (20, 19))
@@ -150,6 +155,7 @@ def collect(s, rd):
         if t == "t2":
             # whether any pawn opened the shut door before +2700 (staged_door_unopened; live pass 1 shot it open)
             rd.read("door.touch", "door", "lastFriendlyTouchTick")
+            rd.read("door.forbidden_t2", "door", FORBID)
             # diagnostic, no row: the shut room's roof layer and the door's port at +2700
             rd.map_field("diag.shut.t2.roof", "smokeRoofLayer", SHUT_MID)
             rd.map_field("diag.door.t2.port", "portShare", SHUT_DOOR)
@@ -200,6 +206,8 @@ def decide(readings):
              "doorway.port", "door.port")
     R.staged("staged_shut_exposed", "the shut room's door faces the bank (smoke in front of it at +1200)", lambda f: f > 0,
              "shut.front")
+    R.staged("staged_door_forbidden", "the shut door carries the player's forbid at +150 and +2700 (no colonist paths "
+             "through it)", lambda a, b: a is True and b is True, "door.forbidden", "door.forbidden_t2")
     door = R.staged("staged_door_unopened", "no pawn approached or passed the shut door before +2700 (its last friendly "
                     "touch is still %d)" % UNTOUCHED, lambda t: t == UNTOUCHED, "door.touch")
     for ph in ("ord", "turned"):
@@ -244,6 +252,7 @@ def _good():
     return {"camp.fuel": 30.0, "roof_open": True, "roof_shut": True, "tar.material": 1, "grass.material": 0,
             "bank_open.tE": 0.8, "bank_shut.tE": 0.8, "solid.under": 0.5, "grated.under": 0.5, "doorway.port": 0.6,
             "door.port": 0.0, "shut.front": 0.4, "door.touch": UNTOUCHED,
+            "door.forbidden": True, "door.forbidden_t2": True,
             "ord.ring": [0.6, 0.3, 0.05, 0.0, 0.0, 0.0, 0.05, 0.3], "ord.lane_x": 1.0, "ord.lane_z": 0.0,
             "turned.ring": [0.05, 0.3, 0.6, 0.3, 0.05, 0.0, 0.0, 0.0],
             "turned.ring_hazard": [0.04, 0.2, 0.4, 0.2, 0.04, 0.0, 0.0, 0.0], "turned.lane_x": 0.0, "turned.lane_z": 1.0,
