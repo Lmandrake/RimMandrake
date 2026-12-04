@@ -65,6 +65,8 @@ SITES = {
     "CreatureBehaviors/Source/RM_ShadeOverlay.cs": "LISTED: the shade overlay and a crown's shadow, a darkening of the top "
     "surface (ground, or a liquid's surface over a pit), not a thing standing on a floor",
     "SolarMirrors/Source/RM_MapComponent_MirrorLight.cs": "LISTED: reflected light, a lighting effect",
+    "Ignition/Source/Game/HeatAshSky.cs": "LISTED: the red sun's warm highlight on sunlit water terrain (TerrainDef.IsWater), "
+        "a lighting effect on a water surface, not a thing standing on a floor",
     "AcousticScanner/Source/RM_MapComponent_AcousticReading.cs": "LISTED: a scanner reading overlay (player information)",
     "FlowWorks/Source/Superdeep/RM_PitDepthDraw.cs": "LISTED: the drafted-move destination ghost and circle (MetaOverlays), "
         "player information drawn over everything",
