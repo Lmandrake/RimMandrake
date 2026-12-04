@@ -33,7 +33,7 @@ command. Put his words in single quotes. Write each `'` in his words as
    An instruction from the Conductor carries his authority (`CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`). When the
    Conductor orders a stop on this list, run it with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM --why
    '<the Conductor's text>'` in place of `--said`.
-4. **Open a file or page on his screen.** `open <name or path>`. It changes nothing. A markdown file opens in Typora,
+4. **Open a file or page on his screen.** `open <name or path>`. The open verb changes nothing. A markdown file opens in Typora,
    an `.html` file or a web address in Chrome, and any other file or a folder in Explorer. The names are `maturation`
    (MATURATION_NOW), `fleet` (FLEET_NOW), `digest` (the newest delegated digest), `log` (the Conductor log) and the
    other pages that the tool lists. A path may be a Windows path, a WSL path or a path in the Conductor's clone. Put a

@@ -435,20 +435,22 @@ def claude_json():
 
 def trust_home(home, path=None):
     """Mark the home trusted in Claude Code's config, so the first window of a new home does not wait at the folder trust
-    dialog and never register with Remote Control (seen live 2026-12-03). -> True written, False already trusted, None
-    the config could not be read (nothing written: Claude Code makes the file, never this tool). It writes only when the
-    entry is missing, so a running window's own write is rarely raced."""
+    dialog and never register with Remote Control (seen live 2026-12-03). -> True written, False already trusted, or a
+    probe_result could-not-look answer (the config is missing or unreadable) or failed answer (its shape is not Claude
+    Code's); nothing is written then: Claude Code makes the file, never this tool. It writes only when the entry is
+    missing, so a running window's own write is rarely raced."""
+    import probe_result
     path = path or claude_json()
     try:
         with open(path, encoding="utf-8") as f:
             cfg = json.load(f)
-    except (OSError, ValueError):
-        return None
-    if not isinstance(cfg, dict) or not isinstance(cfg.get("projects", {}), dict):
-        return None
-    entry = cfg.setdefault("projects", {}).setdefault(os.path.abspath(home), {})
+    except (OSError, ValueError) as e:
+        return probe_result.could_not_look("%s: %s: %s" % (path, type(e).__name__, e))
+    entry = cfg.get("projects", {}).get(os.path.abspath(home), {}) \
+        if isinstance(cfg, dict) and isinstance(cfg.get("projects", {}), dict) else None
     if not isinstance(entry, dict):
-        return None
+        return probe_result.failed("%s: not the shape of Claude Code's config (projects.<home> is not an object)" % path)
+    cfg.setdefault("projects", {})[os.path.abspath(home)] = entry
     if entry.get("hasTrustDialogAccepted") is True:
         return False
     entry["hasTrustDialogAccepted"] = True
@@ -497,7 +499,10 @@ def main(argv=None):
         return 0
     if verb == "install-home":
         home = rest[rest.index("--home") + 1] if "--home" in rest else None
-        print("messenger home written: %s" % install_home(home))
+        home = install_home(home)
+        trust = trust_home(home)
+        print("messenger home written: %s; trusted in %s: %s" % (
+            home, claude_json(), "yes" if trust is True or trust is False else "%s" % trust))
         return 0
     said, rest = _flag(rest, "--said")
     per_ruling, rest = _flag(rest, "--per-ruling")

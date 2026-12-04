@@ -417,8 +417,15 @@ def t_messenger_tile_is_small():
     check(M.trust_home(h2) is False and os.stat(cj).st_mtime_ns == m0,
           "messenger-tile-is-small (a trusted home is not written again)")
     gone = os.path.join(tempfile.mkdtemp(prefix="messenger_nocfg_"), ".claude.json")
-    check(M.trust_home(h2, path=gone) is None and not os.path.exists(gone),
-          "messenger-tile-is-small (no config: nothing is made)")
+    got = M.trust_home(h2, path=gone)
+    check(getattr(got, "kind", None) == "could_not_look" and not os.path.exists(gone),
+          "messenger-tile-is-small (no config: COULD NOT LOOK, nothing is made)", str(got))
+    bad = os.path.join(tempfile.mkdtemp(prefix="messenger_badcfg_"), ".claude.json")
+    with open(bad, "w") as f:
+        json.dump({"projects": []}, f)
+    got = M.trust_home(h2, path=bad)
+    check(getattr(got, "kind", None) == "failed" and json.load(open(bad)) == {"projects": []},
+          "messenger-tile-is-small (a config of another shape: FAILED, left as it was)", str(got))
 
 
 def mutants():
