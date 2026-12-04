@@ -642,14 +642,19 @@ def t_record_counts_catches_not_noise():
     door = os.path.join(d, "door.jsonl")
     with open(door, "w") as f:
         f.write(json.dumps({"result": "PUBLISHED abc", "checks": [{"test": "noisy.py", "rc": 1, "s": 2}]}) + "\n")
-        f.write(json.dumps({"result": "REFUSED: 1 red", "checks": [{"test": "catcher.py", "rc": 1, "s": 3},
-                                                                  {"test": "catcher.py", "rc": 0, "s": 3},
-                                                                  {"test": "quiet.py", "rc": 0, "s": 1}]}) + "\n")
+        f.write(json.dumps({"result": "REFUSED: 2 reds", "checks": [
+            {"test": "catcher.py", "rc": 1, "s": 3},
+            {"test": "catcher.py", "rc": 0, "s": 3},
+            {"test": "second_red.py", "rc": 1, "s": 2},
+            {"test": "quiet.py", "rc": 0, "s": 1},
+        ]}) + "\n")
         f.write("not json\n")
     rec = TB.Record()
     TB.read_door(door, rec)
     ok(rec.catches["noisy.py"] == 0 and rec.runs["noisy.py"] == 1, "a red in a landed publish is no catch")
-    ok(rec.catches["catcher.py"] == 1 and rec.runs["catcher.py"] == 1, "a red of a refused publish is one catch")
+    ok(rec.catches["catcher.py"] == rec.catches["second_red.py"] == 0.5,
+       "two distinct reds of a refused publish split one catch equally: %s" % rec.catches)
+    ok(rec.runs["catcher.py"] == 1, "a check listed twice in one publish counts as one run")
     ok(rec.catches["quiet.py"] == 0 and rec.skipped == 1, "a green is no catch; a bad line is counted")
     tip = os.path.join(d, "tip.jsonl")
     with open(tip, "w") as f:
