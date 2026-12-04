@@ -29,6 +29,7 @@ except ImportError:
     NH = None
 import owner_queue as OQ  # noqa: E402
 import probe_his_words as P  # noqa: E402
+import time_budget  # noqa: E402
 
 NOW = 1_800_000_000.0
 H = 3600.0
@@ -379,7 +380,7 @@ _QUEUE_LINES = []
 def queue_promise(name):
     if not _QUEUE_LINES:
         r = subprocess.run([sys.executable, os.path.join(HERE, "selftest_owner_queue.py")], capture_output=True, text=True,
-                           timeout=300)  # hang guard: the file runs in about 3 s
+                           timeout=time_budget.CALL_S)
         _QUEUE_LINES.extend((r.stdout + r.stderr).splitlines())
     mine = [x for x in _QUEUE_LINES if x.startswith(("PASS %s:" % name, "FAIL %s:" % name))]
     assert mine, "selftest_owner_queue.py printed no check named %s: %s" % (name, " | ".join(_QUEUE_LINES[-3:]))
