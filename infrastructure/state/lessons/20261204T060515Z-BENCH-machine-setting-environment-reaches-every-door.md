@@ -1,0 +1,2 @@
+A machine setting in the environment reaches every door check that the process starts. PUBLISH_KEPT_ROOT made fixture repos write trees into the real kept root, and RM_REFRESH_BOUNDED made the verifier's own tests red and opened false publish incidents on both machines. Give a machine setting its own name that applies only to the machine's own RM_ROOT, or pop the variable before the tests run (door_reads_refresh.take_bounded).
+item: RIMMANDRAKE_OPEN_GATE_CAPACITY_AND_TIP_VERIFIER_TONIGHT

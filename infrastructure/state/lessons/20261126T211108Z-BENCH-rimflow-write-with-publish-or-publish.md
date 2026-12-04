@@ -8,6 +8,8 @@ Sightings:
 - 2026-11-28 (OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ): a ./publish run in a Bash call without a timeout parameter is moved to the background after 120 s and killed at 10 min; its commit stays local and unpushed. Run ./publish with timeout 3420000 under waitalive.py; a bare ./publish then lands the local commit. Seen again 2026-11-28: a pipeline-file ./publish ran its pipeline checks for 638 s (168 tests); without waitalive the harness killed it at 10 min and the commit stayed local.
 - 2026-11-28 (RIMMANDRAKE_RULE_UNTESTED_PROMISE_SIGNIFICANT_ELEVEN_FLAGS_ASK): a ./publish that changes a widely imported brief file (fresh_reader.py, the agent change block) runs about 200 pipeline checks for about 16 min. A plain Bash call with a 120 s timeout moves it to the background, and the harness kills it at 10 min, so the commit stays only in the clone. Run such a publish under waitalive.py run from the start.
 - 2026-11-28 (RIMMANDRAKE_READ_FIX_C06651542E_WITH_FRESH_EYES): a ./publish that changes a pipeline file runs about 12 min of door tests (165 tests, 712 s on 2026-11-28). A Bash call that the harness moves to the background is killed at 10 min, and the publish dies before its push. Run every ./publish of a pipeline file under waitalive.py run in the foreground.
+
+Seen again 2026-12-03 on SteveDesktop: a publish of one design .md selected 39 pipeline tests and waited about 50 minutes in the wide line, while the run sat idle under a foreground Bash timeout.
 item: CANON_DRAIN_1
 item: TREE_SHADE_BUILD_CROWNS_ON_STILTS
 item: RIMMANDRAKE_CONFIRM_FLOWWORKS_CYCLE_FIVE_EXIT_MET

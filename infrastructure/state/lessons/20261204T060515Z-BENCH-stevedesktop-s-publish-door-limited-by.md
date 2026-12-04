@@ -1,0 +1,2 @@
+SteveDesktop's publish door is limited by the disk, not by the processors. With three wide publishes, io pressure some avg10 was 74 while cpu some avg10 was 4.5 and the load was 30.6 on 18 cores. The load-average cap on check slots reads that I/O wait as load and holds checks back (1954 s of check wait in one publish). A third tree slot made a publish slower (848 s against 698 s).
+item: RIMMANDRAKE_OPEN_GATE_CAPACITY_AND_TIP_VERIFIER_TONIGHT
