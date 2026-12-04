@@ -1,8 +1,8 @@
 # Ignition 0.1.0, in-game acceptance visit 1 (ArchSmall)
 
 Driver: rm-detached-bench-rimmandrake-drive-ignition-in-game-accep-1796403543, item
-RIMMANDRAKE_DRIVE_IGNITION_IN_GAME_ACCEPTANCE_VISIT_ONE, 2026-12-04, 9:00 to about 11:00 AM PST. The mod did not change
-in this visit.
+RIMMANDRAKE_DRIVE_IGNITION_IN_GAME_ACCEPTANCE_VISIT_ONE, 2026-12-04, 9:00 AM to 12:30 PM PST. The mod's shipped code did not
+change in this visit.
 
 ## Why this visit ran every scenario
 
@@ -17,13 +17,19 @@ Pipeline repairs made first (none touches the mod):
   early-look grid key made visit_1 read as driven; da189f22 fixed the stamp code, not the rows. Before the restamp they
   outranked every later row, and sc_breathing read a stale FAIL.
 - ee6c8e11: `game_defs.read_ours` walks our source through an extended-length path under Windows (below).
+- The fresh readers of afca7982 and ee6c8e11 each found a test gap (not a code fault) and closed it (bfefe764, bd3150fd).
 
 ## What ran
 
-All 10 scenarios of the dense live plan ran once on ArchSmall (RimWorld 1.6.4871 rev590). They used the Ignition small
-list (tier `mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor`, 17
-mods) and Ignition mod hash sha256:1482cb86. Each run started from a published commit (be21f0e4, af0b047e), and the
-judge read SUCCESS every time [measured]:
+Each of the 10 scenarios of the dense live plan ran twice on ArchSmall (RimWorld 1.6.4871 rev590, the Ignition small list
+`mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor`, 17 mods, Ignition
+mod hash sha256:1482cb86).
+
+- **First pass (be21f0e4, af0b047e, 9:15 to 10:19 PST): every scenario SUCCESS, but none counts.** GimmeSomeSlack's
+  source changed at b6d492f5 (9:46 PST) while the game held the older DLL, so the build match read each row as run on a
+  GimmeSomeSlack that was not its commit's source. The rows stay in `rows.jsonl` as history.
+- **Second pass (1894db0e, 0cff8e86, 10:59 AM to 12:17 PM PST), on a restarted ArchSmall with GimmeSomeSlack current:
+  these rows count** [measured]:
 
 | scenario | checks (rows PASS) |
 |---|---|
@@ -35,23 +41,30 @@ judge read SUCCESS every time [measured]:
 | dn_steady_works | sc_hot_wall 24/24, sc_fan 28/28, sc_fire_orders 27/27, sc_blast 18/18 |
 | dn_steady_front | sc_black 18/18 |
 | dn_turn_north | sc_plumes 23/23, sc_ash 38/38, sc_whole_fire 24/24 |
-| dn_calm_air | sc_cover 26/26, sc_breathing 34/34, sc_shelter 19/19, sc_shimmer 27/27 |
+| dn_calm_air (after the check repair) | sc_cover 26/26, sc_breathing 34/34, sc_shelter 19/19, sc_shimmer 27/27 |
 | sc_settings | sc_settings 16/16 |
 
-The run folders are `D:\ClaudeWork\rimmandrake\scratch\scene_runs\20261204T09*` and `20261204T10*`, and every row names
-its own folder. 18 rows are in `rows.jsonl`: the 17 stage-6 checks, plus sc_whole_fire (a walk bar, owed from the road
-back).
+Run folders: `D:\ClaudeWork\rimmandrake\scratch\scene_runs\20261204T1059*` to `20261204T1203*`. Every row names its
+own folder.
 
-### Failures and repairs in the sitting
+### Failures and repairs in the sitting (none changed the mod)
 
 - The first dn_turning_wind run read COULD NOT LOOK (APPARATUS FAULT, class HARNESS). Under python.exe,
-  `game_defs.read_ours` walked a RimStarWars Armoury def whose path is 268 characters from this clone, which is past the
-  Windows path limit. The fix at ee6c8e11 walks through an extended-length path (`long_path`). Test
-  `t_our_source_reads_past_the_windows_path_limit` was red before the fix and green after. On the real tree under
-  python.exe the read gave ERR before the fix and 9493 defs after. The run was repeated: SUCCESS 33/33.
+  `game_defs.read_ours` walked a RimStarWars Armoury def whose path is 268 characters from this clone. Fixed at
+  ee6c8e11 (`long_path`), test red then green. The fresh reader found a test gap and closed it at bd3150fd.
+- The second pass's first dn_calm_air read MOD FAILURE on `sc_breathing:warn_before_collapse_gas` [9900, 7440]. Class
+  HARNESS (the check was wrong). The trace shows gu (Tiko) warned at 2220, collapsed at 7440, recovered and warned again
+  at 9900, and `warnedTick` held the later warning. Repaired at 0cff8e86: `_lethal` keeps `firstWarnedTick`, and the row
+  reads it. Test `test_breathing_a_rewarning_after_collapse_keeps_the_first_warning` was red then green. Planted: the
+  row reads `warnedTick` again (`red_seen_warn_first.patch`), and T_SCENE_DECISIONS goes red (red-seen recorded). Real:
+  the rerun read 106/106. The spoiled run is classed APPARATUS FAULT in `scene_runs.jsonl`. Its row carries `repair`.
 - sc_settings: the test table's command (`python3 validation.py --scene sc_settings`) cannot reach the bridge from WSL.
-  The run used `python.exe scene.py accept .../sc_settings.py`, as every earlier run did. Recorded as a polish line on
+  Run as `python.exe scene.py accept .../sc_settings.py`, the command of every earlier run. Polish line on
   `make_test_table.py`.
+- Earlier MOD-classed rows (from before this visit): sc_ash (190630784a), sc_breathing (aa666b93) and sc_embers
+  (609f20ad, a builder-local sha). Their PASS rows here carry `mod_fix` for the builder fixes 0187fe65, d762a805 and
+  5a451250. Red: the recorded live MOD FAILURE row on the parent build. Green: this visit's run. The rooms and embers
+  kernel suites are also green now (17/17, 8/8).
 
 ## Owed cases
 
@@ -94,5 +107,9 @@ passed `--save` to validation.py, which does not take it. The Saves folder was b
 ingame_rows: {sc_turning_wind: pass, sc_fire_edge: pass, sc_embers: pass, sc_fire_weather: pass, sc_red_sun: pass, sc_hot_wall: pass, sc_fan: pass, sc_fire_orders: pass, sc_blast: pass, sc_black: pass, sc_plumes: pass, sc_ash: pass, sc_cover: pass, sc_breathing: pass, sc_shelter: pass, sc_shimmer: pass, sc_settings: pass}
 strange_open: 0
 savegame: D:\ClaudeWork\rimmandrake\instances\b\Saves\IGNITION_0.1.0_WALK_LABELLED.rws
-exit_met: true
+exit_met: false
 ```
+
+exit_met is false only for the three builder mod fixes (5a451250, d762a805, 0187fe65). Each owes one fresh reader in
+`fix_reviews.jsonl`, which the steward's run writes. Every check row, the build match, the strange things and the
+savegame are met (`maturation.py next Ignition`, 12:21 PM PST).
