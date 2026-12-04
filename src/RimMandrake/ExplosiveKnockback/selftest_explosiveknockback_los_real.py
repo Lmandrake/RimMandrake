@@ -45,7 +45,19 @@ def managed_folder():
     when no such install is here: the witness never asks another version's game."""
     given = os.environ.get("RIMWORLD_MANAGED", "")
     if given:
-        return given if os.path.isfile(os.path.join(given, "Assembly-CSharp.dll")) else None
+        if not os.path.isfile(os.path.join(given, "Assembly-CSharp.dll")):
+            return None
+        install = os.path.dirname(os.path.dirname(os.path.realpath(given)))
+        try:
+            actual, major_minor = game_version.installed(install)
+            expected = game_version.expected()
+        except game_version.CouldNotLook as e:
+            print("RIMWORLD_MANAGED: %s" % e)
+            return None
+        if major_minor != expected:
+            print("RIMWORLD_MANAGED: %s reads RimWorld %s, expected %s" % (install, actual, expected))
+            return None
+        return given
     installs = []
     try:
         installs.append(os.path.dirname(game_paths.GAME_DATA))
