@@ -130,18 +130,41 @@ def mutant_survivors(swim_text: str, pit_text: str) -> list[str]:
     return out
 
 
+def shallow_pose_pins(swim_text: str) -> list[str]:
+    sw = _code(swim_text)
+    try:
+        footing = _method(sw, "internal static bool WadeableNaturalFooting")
+    except ValueError:
+        return ["a standing small animal in 0.5 m natural shallows still gets a swim pose with shallow drowning off"]
+    tick = _method(sw, "public static void Tick(Map map, RM_MapComponent_Excavation ex)")
+    pose = _method(sw, "public static bool SwimsAt")
+    if ("return !dug && !RM_SwimSettings.shallowWaterDrowningEnabled && t != null && t.IsWater"
+        " && t.passability != Traversability.Impassable;" in footing
+        and "bool wadeableOff = RM_SwimWater.WadeableNaturalFooting(t, dug);" in tick
+        and "if (RM_SwimWater.WadeableNaturalFooting(t, ex != null && ex.IsExcavated(c))) { return false; }" in pose
+        and pose.index("WadeableNaturalFooting") < pose.index("RM_SwimMath.SwimPose")):
+        return []
+    return ["shallow pose must use Tick's setting gate and fall through to SwimPose when the setting is on"]
+
+
 def main() -> int:
     swim_text, pit_text = SWIM.read_text(encoding="utf-8"), PIT.read_text(encoding="utf-8")
-    fails = source_pins(swim_text, pit_text)
+    fails = source_pins(swim_text, pit_text) + shallow_pose_pins(swim_text)
     if not fails:
         fails = ["mutant not caught: " + m for m in mutant_survivors(swim_text, pit_text)]
+    if not fails:
+        gate = "if (RM_SwimWater.WadeableNaturalFooting(t, ex != null && ex.IsExcavated(c)))"
+        planted = swim_text.replace(gate, "if (false)", 1)
+        if planted == swim_text or not shallow_pose_pins(planted):
+            fails.append("mutant not caught: shallow swim pose ignores the footing setting")
     for f in fails:
         print("FAIL pin: " + f)
     if fails:
-        print(f"FAIL: {len(fails)} production climb-input pin(s) broken")
+        print(f"FAIL: {len(fails)} production swim pin(s) broken")
         return 1
     print(f"PASS source pins: production climb inputs (ClimbLimitOf(p), StepDepthAt c->n, joins, StepAllowed); "
           f"{len(SWIM_MUTANTS) + 1}/{len(SWIM_MUTANTS) + 1} mutants red")
+    print("PASS shallow pose shares Tick's footing gate; removing the pose gate fails")
     if "--pins-only" in sys.argv[1:]:
         return 0
     # No deadline of its own: the stock suite builds the whole SelfTest project and waits on the shared dotnet_lock, and

@@ -201,6 +201,12 @@ namespace RimMandrake.FlowWorks.Swimming
 
 		public static bool On => RM_SwimSettings.deepSwimEnabled;
 
+		internal static bool WadeableNaturalFooting(TerrainDef t, bool dug)
+		{
+			return !dug && !RM_SwimSettings.shallowWaterDrowningEnabled && t != null && t.IsWater
+				&& t.passability != Traversability.Impassable;
+		}
+
 		private static int Fingerprint()
 		{
 			return (RM_SwimSettings.deepSwimEnabled ? 1 : 0) | (RM_SwimSettings.swimOpenWaterEnabled ? 2 : 0)
@@ -567,8 +573,7 @@ namespace RimMandrake.FlowWorks.Swimming
 					continue;   // the common case: dry ground, never swam
 				}
 				// wadeable natural water (vanilla-passable, no pit) is footing when its drowning switch is off
-				bool wadeableOff = !dug && !RM_SwimSettings.shallowWaterDrowningEnabled && t != null && t.IsWater
-					&& t.passability != Traversability.Impassable;
+				bool wadeableOff = RM_SwimWater.WadeableNaturalFooting(t, dug);
 				// SUSPENSION_WATERS_BUILD_MAY_BACKTRACK: on a deck (over a pit or over natural water) nobody swims or drowns; under one
 				// (the floor band) they are in the water
 				if (!on || p.Flying || wadeableOff || (Pits.RM_PitCoverUtility.IsCovered(map, c) && !Pits.RM_SuspensionUnderpass.InFloorBand(p)))
@@ -1387,6 +1392,10 @@ namespace RimMandrake.FlowWorks.Swimming
 				return false;   // the common case: dry ground (every wet dug square carries a water terrain of the ladder)
 			}
 			RM_MapComponent_Excavation ex = RM_SuperdeepTrap.EngineOf(map);
+			if (RM_SwimWater.WadeableNaturalFooting(t, ex != null && ex.IsExcavated(c)))
+			{
+				return false;
+			}
 			bool deck = Pits.RM_PitCoverUtility.IsCovered(map, c) && !Pits.RM_SuspensionUnderpass.InFloorBand(pawn);
 			return RM_SwimMath.SwimPose(false, true, false, deck, RM_SwimWater.WaterMetresAt(map, ex, c),
 				RM_SwimWater.LiquidSwimmableAt(map, ex, c), RM_Drowning.HeightOf(pawn), RM_Drowning.Lying(pawn),

@@ -30,7 +30,7 @@ def read(rel):
 
 def sheet_branch(fe):
     """The undug-cell (sheet water) branch of RM_PitFillEffects.Tick, up to its `continue;`."""
-    i = fe.find("int sdl = Sheet.RM_MapComponent_Sheet.StandingDlAt(map, c);")
+    i = fe.find("float sm = StandingSheetMetresAt(map, c);")
     if i < 0:
         return ""
     j = fe.find("continue;", i)
@@ -76,6 +76,17 @@ def main():
                  "premise: RM_Swim.Tick skips undug dry soil (if it stops, revisit)",
                  "premise: the swim water read ignores the sheet (if it stops, revisit)"):
         check(name, name not in bad)
+    exit_code = body(fe, "static bool ExitInReach")
+    reader = body(fe, "static float StandingSheetMetresAt")
+    check("exit depth includes enabled overflow on undug footing",
+          "if (eng == null || !eng.IsExcavated(n))" in exit_code
+          and "w = System.Math.Max(w, RM_PitFillEffects.StandingSheetMetresAt(map, n));" in exit_code
+          and "ExitInReach(fromD, toD, k, joined, w, h," in exit_code
+          and "if (!Sheet.RM_SheetSettings.pawnEffectsEnabled)" in reader
+          and "return 0f;" in reader
+          and "Sheet.RM_MapComponent_Sheet.StandingDlAt(map, c)" in reader
+          and "sdl / (float)RM_LevelSolve.U * RM_Volume.MetresPerNotch" in reader,
+          "0.45 m on the only reachable neighbor must block a 0.40 m head; after draining, zero must allow the exit")
     # can-fail: put the pre-fix guard back into the sheet branch; the check must notice
     planted = fe.replace("Swimming.RM_Swim.DrownMessage(p);\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t\tcontinue;",
                          "if (!Swimming.RM_SwimWater.On) { Swimming.RM_Swim.DrownMessage(p); }\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t\tcontinue;", 1)

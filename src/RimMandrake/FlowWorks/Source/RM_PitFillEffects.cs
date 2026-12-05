@@ -24,6 +24,16 @@ namespace RimMandrake.FlowWorks
 			return p.RaceProps != null && !p.RaceProps.Humanlike && p.ageTracker?.CurKindLifeStage?.swimmingGraphicData != null;
 		}
 
+		internal static float StandingSheetMetresAt(Map map, IntVec3 c)
+		{
+			if (!Sheet.RM_SheetSettings.pawnEffectsEnabled)
+			{
+				return 0f;
+			}
+			int sdl = Sheet.RM_MapComponent_Sheet.StandingDlAt(map, c);
+			return sdl / (float)RM_LevelSolve.U * RM_Volume.MetresPerNotch;
+		}
+
 		public static void Tick(Map map, RM_MapComponent_Excavation ex)
 		{
 			if (Find.TickManager.TicksGame % RM_FillEffectMath.IntervalTicks != 0)
@@ -50,11 +60,10 @@ namespace RimMandrake.FlowWorks
 				{
 					// CANAL_OVERFLOW stage 2: spilled water standing on undug ground is read the same way (water only today, so
 					// drowning only: a pawn lying in a deep walled-in pool; ice is not water to drown in)
-					if (drown && drowning != null && Sheet.RM_SheetSettings.pawnEffectsEnabled)
+					if (drown && drowning != null)
 					{
-						int sdl = Sheet.RM_MapComponent_Sheet.StandingDlAt(map, c);
-						float sm = sdl / (float)RM_LevelSolve.U * RM_Volume.MetresPerNotch;
-						float sadd = sdl > 0 ? RM_Drowning.PerCheck(map, ex, p, c, sm) : 0f;
+						float sm = StandingSheetMetresAt(map, c);
+						float sadd = RM_Drowning.PerCheck(map, ex, p, c, sm);
 						if (sadd > 0f)
 						{
 							HealthUtility.AdjustSeverity(p, drowning, sadd);
@@ -241,6 +250,10 @@ namespace RimMandrake.FlowWorks
 				bool joined = RM_ClimbJoins.ForPawn(map, eng, c, n, fromD, toD, p, out _, out _);
 				// DEEP_WATER_BUILD_SWIM_OR_SINK: natural water counts too (a deep lake square beside you is not footing).
 				float w = Swimming.RM_SwimWater.WaterMetresAt(map, eng, n);
+				if (eng == null || !eng.IsExcavated(n))
+				{
+					w = System.Math.Max(w, RM_PitFillEffects.StandingSheetMetresAt(map, n));
+				}
 				if (RM_RelativeRulesMath.ExitInReach(fromD, toD, k, joined, w, h, RimMandrakeFlowWorksSettings.pitDrowningHeadFraction))
 				{
 					return true;
