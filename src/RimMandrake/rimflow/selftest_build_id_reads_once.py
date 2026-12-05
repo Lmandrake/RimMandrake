@@ -18,6 +18,7 @@ Cases (page: design/specs/2026-12-05-build-id-reads-once/boundary.md):
 """
 import hashlib
 import importlib
+import json
 import os
 import subprocess
 import sys
@@ -80,19 +81,32 @@ def opens_during(fn, under):
 
 
 def fresh_module():
-    """judge_certificate as a new process sees it: no stamps held in memory."""
+    """Reset module state for the in-process cases."""
     return importlib.reload(JC)
 
 
-def _three_reads(d, rel):
+def _read_batch(d, rel, count):
     under = os.path.join(d, "src")
-    jc = fresh_module()
-    cold, n_cold = opens_during(lambda: jc.build_id(d, [rel]), under)
-    getattr(jc, "flush_hashes", lambda: None)()     # the parent has no stamps to flush
-    warm, n_warm = opens_during(lambda: jc.build_id(d, [rel]), under)
-    jc2 = fresh_module()
-    again, n_new = opens_during(lambda: jc2.build_id(d, [rel]), under)
-    return (cold, warm, again), (n_cold, n_warm, n_new)
+    return [opens_during(lambda: JC.build_id(d, [rel]), under) for _ in range(count)]
+
+
+def _child_reads(d, rel, count):
+    result = subprocess.run(
+        [sys.executable, __file__, "--read-batch", d, rel, str(count)],
+        check=True, stdout=subprocess.PIPE, text=True, timeout=60,
+    )
+    # The child exits normally so the production exit hook writes the stamps.
+    for line in result.stdout.splitlines():
+        if line.startswith("reads: "):
+            return json.loads(line[len("reads: "):])
+    raise RuntimeError("child did not report its reads: %r" % result.stdout)
+
+
+def _three_reads(d, rel):
+    cold, warm = _child_reads(d, rel, 2)
+    again, = _child_reads(d, rel, 1)
+    ids, counts = zip(cold, warm, again)
+    return ids, counts
 
 
 def t_build_id_is_the_content_hash():
@@ -151,4 +165,8 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    if len(sys.argv) == 5 and sys.argv[1] == "--read-batch":
+        root, rel, count = sys.argv[2:]
+        print("reads: " + json.dumps(_read_batch(root, rel, int(count))))
+    else:
+        sys.exit(main())
