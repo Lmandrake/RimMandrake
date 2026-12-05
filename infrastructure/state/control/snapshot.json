@@ -1,9 +1,10 @@
 {
  "advancing": [
-  "Ignition"
+  "Ignition",
+  "Graffiti"
  ],
  "all_switches": [],
- "last_act_at": 1796454911.3386073,
+ "last_act_at": 1796460045.8900342,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000258",
@@ -123,10 +124,10 @@
    "store": true
   }
  },
- "rev": 630,
+ "rev": 632,
  "schema": 1,
- "sent_at": 1796455276.7133386,
- "sent_at_utc": "2026-12-05T07:21:16Z",
+ "sent_at": 1796460677.4415581,
+ "sent_at_utc": "2026-12-05T08:51:17Z",
  "settings": {
   "account_plan.accounts": {
    "codex": {
@@ -302,7 +303,8 @@
   ],
   "host_work_switch.switches": [],
   "mod_pipeline.advancing": [
-   "Ignition"
+   "Ignition",
+   "Graffiti"
   ],
   "mod_pipeline.blind_auto_cycles_per_visit": 1,
   "mod_pipeline.blind_cap_tokens": 50000000,
@@ -585,7 +587,8 @@
   "ticket_lane.codex_lane.max_voids_per_item": 2,
   "ticket_lane.enabled": true,
   "ticket_lane.game_work_pause.advancing_mods": [
-   "Ignition"
+   "Ignition",
+   "Graffiti"
   ],
   "ticket_lane.game_work_pause.on": true,
   "ticket_lane.game_work_pause.reason": "His ruling of 9:28 AM PST 2026-12-02: only one mod advances at first, Ignition; no other game content; art is exempt and runs on its own schedule; all pipeline work runs on every machine with game access. A mod's game work waits until he or the Conductor adds the mod to the advancing list.",
