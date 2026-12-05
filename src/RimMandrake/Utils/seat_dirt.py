@@ -296,9 +296,10 @@ def reading(clone=SEAT_CLONE, now=None):
     """Reads git status and file times only: no fetch, no land (ops_watch's disk sense calls it under a 15 s kill)."""
     now = time.time() if now is None else now
     c = classify(clone, now)
-    late = [p for p in c["landable"] if age_min(clone, p, now) >= TIDY_LATE_MIN]
+    landable = c["landable"] + c["to_closed"]
+    late = [p for p in landable if age_min(clone, p, now) >= TIDY_LATE_MIN]
     stale = c["stale"] + late
-    return {"clone": clone, "stale": len(stale), "landable": len(c["landable"]), "fresh": len(c["fresh"]),
+    return {"clone": clone, "stale": len(stale), "landable": len(landable), "fresh": len(c["fresh"]),
             "stale_paths": stale[:12], "tidy_late": len(late)}
 
 
@@ -320,17 +321,41 @@ def tidy(clone=SEAT_CLONE, now=None, land=LAND, settle_min=SETTLE_MIN, fetch_tim
         except OSError:
             pass
     said = "removed %d closed item copies; " % len(removed) if removed else ""
-    paths = list(c["landable"])
-    for p in c["to_closed"]:           # a terminal item's prose lands in items/closed/, where the pre-push guard wants it
-        dest = os.path.join(ITEMS, "closed", os.path.basename(p))
-        try:
-            os.makedirs(os.path.join(clone, ITEMS, "closed"), exist_ok=True)
-            os.replace(os.path.join(clone, p), os.path.join(clone, dest))
+    with contextlib.ExitStack() as rollback:
+        paths = list(c["landable"])
+        closed_sources = []
+        for p in c["to_closed"]:
+            source = os.path.join(clone, p)
+            dest = os.path.join(ITEMS, "closed", os.path.basename(p))
+            target = os.path.join(clone, dest)
+            try:
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                original = os.lstat(source)
+                # Keep the source available until publication succeeds. link refuses an occupied destination.
+                os.link(source, target, follow_symlinks=False)
+            except OSError:
+                continue
+            rollback.callback(remove_same_file, target, original)
+            closed_sources.append((source, original))
             paths.append(dest)
-        except OSError:
-            pass
+        result = land_paths(clone, paths, land)
+        rollback.pop_all()
+        for source, original in closed_sources:
+            remove_same_file(source, original)
+    return said + result
+
+
+def remove_same_file(path, original):
+    try:
+        if os.path.samestat(os.lstat(path), original):
+            os.unlink(path)
+    except FileNotFoundError:
+        pass
+
+
+def land_paths(clone, paths, land):
     if not paths:
-        return said + "nothing to land"
+        return "nothing to land"
     where = "seat clone" if clone == SEAT_CLONE else "role clone " + os.path.basename(os.path.normpath(clone))
     msg = ("seat_dirt: land %d safe path(s) left in the %s (conversation records, appended ledger lines, filed item prose, "
            "settled concept folders)\n\n"
@@ -356,7 +381,7 @@ def tidy(clone=SEAT_CLONE, now=None, land=LAND, settle_min=SETTLE_MIN, fetch_tim
             said_paths.append((p.stdout.strip().splitlines() or ["PUBLISHED ?"])[-1])
         elif "nothing to land" not in p.stderr:
             raise RuntimeError("land.sh exited %d: %s" % (p.returncode, p.stderr.strip()))
-    return said + ("; ".join(said_paths) or "nothing to land")
+    return "; ".join(said_paths) or "nothing to land"
 
 
 def main(argv=None):

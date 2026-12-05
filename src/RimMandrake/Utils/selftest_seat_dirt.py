@@ -199,11 +199,55 @@ def main():
         git(c, "add", "infrastructure/state/ledger/events/OTHER.jsonl")
         git(c, "commit", "-q", "-m", "closed filing")
         git(c, "push", "-q", "origin", "main")
-        write(c, "infrastructure/state/items/CLOSED_ITEM_W.md", "# CLOSED_ITEM_W\n", old)
+        source = "infrastructure/state/items/CLOSED_ITEM_W.md"
+        closed = "infrastructure/state/items/closed/CLOSED_ITEM_W.md"
+        prose = "# CLOSED_ITEM_W\n"
+        write(c, source, prose, old)
         cl = seat_dirt.classify(c)
-        check("infrastructure/state/items/CLOSED_ITEM_W.md" not in cl["landable"],
+        check(source not in cl["landable"],
               "a closed item's prose is never landed in items/: %s" % cl["landable"])
+        check(source in seat_dirt.reading(c)["stale_paths"], "overdue terminal prose counts as stale dirt")
+
+        write(c, closed, "another local draft\n", old)
+        def skip_land(argv, *args, **kwargs):
+            if argv[:2] == ["sh", seat_dirt.LAND]:
+                return subprocess.CompletedProcess(argv, 1, "", "planted collision probe")
+            return real_run(argv, *args, **kwargs)
+
+        real_run = seat_dirt.subprocess.run
+        seat_dirt.subprocess.run = skip_land
+        try:
+            try:
+                seat_dirt.tidy(c)
+            except RuntimeError:
+                pass
+        finally:
+            seat_dirt.subprocess.run = real_run
+        with open(os.path.join(c, closed)) as f:
+            check(f.read() == "another local draft\n", "tidy preserves an existing local closed draft")
+        if not os.path.exists(os.path.join(c, source)):
+            check(False, "tidy preserves the source when the local closed path is occupied")
+            write(c, source, prose, old)
+        os.remove(os.path.join(c, closed))
+
+        hook = os.path.join(c, ".git", "hooks", "pre-push")
+        write(c, ".git/hooks/pre-push", "#!/bin/sh\necho 'planted push refusal' >&2\nexit 1\n")
+        os.chmod(hook, 0o755)
+        try:
+            try:
+                seat_dirt.tidy(c)
+            except RuntimeError as e:
+                check("planted push refusal" in str(e), "tidy reports the push refusal")
+            else:
+                check(False, "a refused push fails the tidy")
+        finally:
+            os.remove(hook)
+        check(os.path.exists(os.path.join(c, source)), "a refused push leaves the source available for retry")
         r = seat_dirt.tidy(c)
+        published = subprocess.run(["git", "-C", o, "show", "main:" + closed],
+                                   capture_output=True, text=True)
+        check(published.returncode == 0 and published.stdout == prose,
+              "the retry publishes the original prose under items/closed/")
         tree2 = subprocess.run(["git", "-C", o, "ls-tree", "-r", "--name-only", "main"], capture_output=True,
                                text=True).stdout.split()
         check("infrastructure/state/items/closed/CLOSED_ITEM_W.md" in tree2
