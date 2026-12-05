@@ -155,6 +155,34 @@ def t_two_writers_of_two_rows_merge_clean():
         check(r.returncode != 0, "two writers of the same row conflict", r.returncode)
 
 
+def t_distinct_paths_with_the_same_flattened_name():
+    nested, dotted = "pipe/a/b.py", "pipe/a.b.py"
+    with tempfile.TemporaryDirectory() as d:
+        _repo(d)
+        r1 = _add(d, "nested", ["add-test", nested, "--seconds", "3"])
+        r2 = _add(d, "dotted", ["add-test", dotted, "--seconds", "4"])
+        git(d, "checkout", "-q", "main")
+        first = git(d, "merge", "-q", "--no-edit", "nested")
+        second = git(d, "merge", "-q", "--no-edit", "dotted")
+        check((r1, r2, first.returncode, second.returncode) == (0, 0, 0, 0),
+              "different paths with the same flattened name merge clean", second.stderr)
+        if second.returncode == 0:
+            check({nested, dotted} <= {row["test"] for row in S.read_pipeline_tests(d)["tests"]},
+                  "both paths survive the merge")
+    with tempfile.TemporaryDirectory() as d:
+        rows = [{"test": nested, "seconds": 3}, {"test": dotted, "seconds": 4}]
+        S.write_pipeline_tests(d, {"tests": rows})
+        check(by_name(S.read_pipeline_tests(d)["tests"], "test") == by_name(rows, "test"),
+              "bulk writing paths with the same flattened name keeps both")
+
+    with tempfile.TemporaryDirectory() as d:
+        legacy = os.path.join(d, S.PIPELINE_DIR, S.TESTS, "pipe.a.b.py.json")
+        S._write(legacy, {"test": dotted, "seconds": 4})
+        rc = S.main(["--root", d, "add-test", nested, "--seconds", "3"])
+        check(rc == 0 and {row["test"] for row in S.read_pipeline_tests(d)["tests"]} == {nested, dotted},
+              "a legacy filename for the dotted path leaves room for the nested path")
+
+
 def t_write_then_read_is_equal():
     with tempfile.TemporaryDirectory() as d:
         S.write_pipeline_tests(d, CFG)
@@ -216,7 +244,8 @@ def t_the_real_folders_read():
 
 def main():
     for t in (t_the_folder_reads_as_the_old_list, t_a_bad_row_is_unreadable, t_the_retired_file_is_refused,
-              t_two_writers_of_two_rows_merge_clean, t_write_then_read_is_equal, t_the_git_tree_reads_as_the_checkout,
+              t_two_writers_of_two_rows_merge_clean, t_distinct_paths_with_the_same_flattened_name,
+              t_write_then_read_is_equal, t_the_git_tree_reads_as_the_checkout,
               t_the_digest_moves_with_each_row, t_the_real_folders_read):
         t()
     print("FAIL: %d check(s) failed" % len(FAILS) if FAILS else "ALL PASS")

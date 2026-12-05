@@ -40,6 +40,7 @@ import fnmatch
 import glob
 import json
 import os
+from pathlib import PurePosixPath
 import re
 import subprocess
 import sys
@@ -61,8 +62,8 @@ TREE_CHECKS = "src/RimMandrake/Utils/publish_tree_checks.json"
 PLACES = (TABLES, EXERCISES, PIPELINE_ROWS, TREE_CHECKS)
 WHY = "whole_why"
 FIND = "python3 src/RimMandrake/rimflow/declaration_check.py --mod %s --recall"
-SUITE_CMD = re.compile(r"\bpython3?\s+(?:\S*/)?run_selftests\.py(?![^;&|]*--only)|\bunittest\s+discover\b|"
-                       r"\bpytest(?:\s+-\S+)*\s+\S+/(?:\s|$)")     # the runner run as the program, not a path argument
+SUITE_CMD = re.compile(r"\bpython3?\s+(?:\S*/)?run_selftests\.py(?![^;&|]*--only)|\bunittest\s+discover\b")
+PYTEST_TARGET = re.compile(r"""\bpytest(?:\s+-\S+)*\s+(?:"([^"]+)"|'([^']+)'|([^\s;&|]+))""")
 WILD = re.compile(r"[*?\[]")
 WHOLE_LAST = re.compile(r"^\*+(?:\.[A-Za-z0-9]+)*$")      # `*`, `**`, `*.py`, `*.service.d`, `*.[Pp][Nn][Gg]`
 
@@ -143,9 +144,16 @@ def _dir_kind(p):
     return "a whole folder"
 
 
-def suite_command(cmd):
+def suite_command(cmd, root=REPO):
     """-> True when a command runs a whole suite of tests."""
-    return bool(SUITE_CMD.search(str(cmd or "")))
+    cmd = str(cmd or "")
+    if SUITE_CMD.search(cmd):
+        return True
+    for match in PYTEST_TARGET.finditer(cmd):
+        target = next(part for part in match.groups() if part is not None)
+        if target.endswith("/") or os.path.isdir(os.path.join(root, target)):
+            return True
+    return False
 
 
 # ---- the declarations of each place ---------------------------------------------------------------------------------
@@ -188,7 +196,7 @@ def declarations(root, rel):
                 add(tid, [x for x in RR._aslist(row.get(k)) if isinstance(x, str)], k, side, why)
             if row.get("kind") == "live_full":
                 add(tid, ["kind:live_full"], "kind", side, why)
-            if suite_command(row.get("command")):
+            if suite_command(row.get("command"), root):
                 add(tid, ["command:" + str(row["command"])], "command", side, why)
     elif fnmatch.fnmatch(rel, EXERCISES):
         whys = (d or {}).get(WHY) or {}
@@ -221,7 +229,8 @@ def declaration_files(root):
 
 def is_declaration_file(rel):
     rel = str(rel).replace(os.sep, "/")
-    return any(fnmatch.fnmatch(rel, p) for p in PLACES)
+    path = PurePosixPath("/") / rel
+    return any(path.match("/" + pattern) for pattern in PLACES)
 
 
 def wholes(root, rel):
@@ -363,7 +372,7 @@ def refuse_rows(rows, place, root=REPO):
         ents = [(k, x) for k in ("reads", "exercises", "file", "inputs") for x in RR._aslist(row.get(k)) if isinstance(x, str)]
         if row.get("kind") == "live_full":
             ents.append(("kind", "kind:live_full"))
-        if suite_command(row.get("command")):
+        if suite_command(row.get("command"), root):
             ents.append(("command", "command:" + str(row["command"])))
         for field, x in ents:
             kind = ("a full-list check" if field == "kind" else "a whole suite" if field == "command" else

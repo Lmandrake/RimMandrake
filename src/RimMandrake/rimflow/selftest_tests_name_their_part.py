@@ -133,6 +133,17 @@ def t_whole_units_read_right():
            "whole-units-read-right: a tracked folder that the disk lacks is a folder")
     _fx(slim)
 
+    def pytest_folder(root, base):
+        write(root, "tests/test_one.py", "def test_one(): pass\n")
+        add_row(root, "T_pytest", {"kind": "offline", "command": "pytest tests"})
+        lines, rc = T.check(root, base)
+        ok(rc == 1 and any("T_pytest command" in ln for ln in lines),
+           "whole-units-read-right: pytest runs a directory without a trailing slash", lines)
+        add_row(root, "T_pytest", {"kind": "offline", "command": "pytest tests/test_one.py"})
+        lines, rc = T.check(root, base)
+        ok(rc == 0, "whole-units-read-right: pytest on one file is narrow", lines)
+    _fx(pytest_folder)
+
 
 def t_an_old_listed_entry_nobody_changed_stays_green():
     def go(root, base):
@@ -296,6 +307,11 @@ def t_the_tools_that_add_rows_refuse():
                              "--input", "src/RimMandrake/rimflow/*", "--whole-why", "a lint of every rimflow file"])
         finally:
             sys.stdout = so
+        rows = {row["test"]: row for row in SL.read_pipeline_tests(root)["tests"]}
+        ok("src/RimMandrake/rimflow/selftest_w.py" not in rows,
+           "the-tools-that-add-rows-refuse: refusal writes no row", rows)
+        ok(rows.get("src/RimMandrake/rimflow/selftest_v.py", {}).get("whole_why") == "a lint of every rimflow file",
+           "the-tools-that-add-rows-refuse: the accepted row stores its reason", rows)
         ok(rc_w == 1 and "REFUSED" in out.getvalue() and rc_ok == 0,
            "the-tools-that-add-rows-refuse: shared_lists add-test", (rc_w, rc_ok, out.getvalue()))
     _fx(go)
@@ -306,16 +322,24 @@ def t_the_edit_hook_returns_the_fault_to_the_run():
         sys.path.insert(0, os.path.join(REPO, ".claude", "hooks"))
         import declaration_names_part as H
         add_row(root, "sc_hook", {"kind": "live_minimal", "reads": ["*"]})
+        previous = "design/concepts/Mod/previous/v1/version/test_table.json"
+        write(root, previous, read(root, TABLE))
         err = io.StringIO()
         se, sys.stderr = sys.stderr, err
         try:
             hrc = H.main(io.StringIO(json.dumps({"tool_input": {"file_path": os.path.join(root, TABLE)}})), root)
             nrc = H.main(io.StringIO(json.dumps({"tool_input": {"file_path": os.path.join(root, "README")}})), root)
+            previous_err = io.StringIO()
+            sys.stderr = previous_err
+            prc = H.main(io.StringIO(json.dumps({"tool_input": {"file_path": os.path.join(root, previous)}})), root)
+            sys.stderr = err
             grc = H.main(io.StringIO("not json"), root)
         finally:
             sys.stderr = se
         ok(hrc == 2 and "sc_hook" in err.getvalue() and nrc == 0 and grc == 0,
            "the-edit-hook-returns-the-fault-to-the-run", (hrc, nrc, grc, err.getvalue()))
+        ok(prc == 0 and not previous_err.getvalue(),
+           "the-edit-hook-returns-the-fault-to-the-run: previous versions are ignored", previous_err.getvalue())
     _fx(go)
 
 

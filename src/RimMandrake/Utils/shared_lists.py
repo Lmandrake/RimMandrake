@@ -41,17 +41,32 @@ class Unreadable(ValueError):
 
 def row_name(key):
     """-> the file name (with .json) of the row whose key is `key`: STRIP taken off the front, / as ., and each other
-    character a Windows file name cannot hold as _ with 8 hex of the key's sha1 after it, so two keys never share it."""
+    character a Windows file name cannot hold as _. A hash distinguishes escaped characters and literal dots
+    that could also come from a slash."""
     s = key
     for p in STRIP:
         if s.startswith(p):
             s = s[len(p):]
             break
-    s = s.lstrip(".").replace("/", ".")
+    stripped = s.lstrip(".")
+    stem, _ = os.path.splitext(stripped)
+    s = stripped.replace("/", ".")
     t = BAD.sub("_", s)
-    if t != s or t + ".json" == CONFIG:
-        t += "~" + hashlib.sha1(key.encode("utf-8")).hexdigest()[:8]
+    if t != s or "." in stem or t + ".json" == CONFIG:
+        t += _key_suffix(key)
     return t + ".json"
+
+
+def _key_suffix(key):
+    return "~" + hashlib.sha1(key.encode("utf-8")).hexdigest()[:8]
+
+
+def _new_row_path(root, folder, key):
+    path = os.path.join(root, folder, row_name(key))
+    # Callers already checked for the key. An occupied name can belong to a legacy row.
+    if os.path.exists(path):
+        path = path[:-len(".json")] + _key_suffix(key) + ".json"
+    return path
 
 
 def _parse(name, data):
@@ -225,12 +240,13 @@ def _add(path, row, what):
     return 0
 
 
-def _whole_inputs(root, row):
+def _whole_inputs(root, row, path):
     """-> the refusal lines of a new row's inputs that name a whole unit (tests_name_their_part.py, its page
     design/specs/2026-12-04-tests-name-their-part/boundary.md); empty: write."""
     sys.path.insert(0, os.path.join(TOP, "src", "RimMandrake", "rimflow"))
     import tests_name_their_part as TNP
-    return TNP.refuse_rows({row["test"]: row}, "%s/%s/%s" % (PIPELINE_DIR, TESTS, row_name(row["test"])), root)
+    place = os.path.relpath(path, root).replace(os.sep, "/")
+    return TNP.refuse_rows({row["test"]: row}, place, root)
 
 
 def main(argv=None):
@@ -271,20 +287,23 @@ def main(argv=None):
         if pipe and any(t["test"] == a.test for t in pipe[TESTS]):
             print("THERE ALREADY: %s has a row in %s/%s" % (a.test, PIPELINE_DIR, TESTS))
             return 2
-        refused = _whole_inputs(a.root, row)
+        path = _new_row_path(a.root, os.path.join(PIPELINE_DIR, TESTS), a.test)
+        refused = _whole_inputs(a.root, row, path)
         if refused:
             print("\n".join(refused))
             return 1
-        return _add(os.path.join(a.root, PIPELINE_DIR, TESTS, row_name(a.test)), row, a.test)
+        return _add(path, row, a.test)
     if a.cmd == "add-file":
         if pipe and a.glob in pipe[FILES]:
             print("THERE ALREADY: %s has a row in %s/%s" % (a.glob, PIPELINE_DIR, FILES))
             return 2
-        return _add(os.path.join(a.root, PIPELINE_DIR, FILES, row_name(a.glob)), {"glob": a.glob}, a.glob)
+        path = _new_row_path(a.root, os.path.join(PIPELINE_DIR, FILES), a.glob)
+        return _add(path, {"glob": a.glob}, a.glob)
     if pages and a.page in pages:
         print("THERE ALREADY: %s has a row in %s" % (a.page, PAGES_DIR))
         return 2
-    return _add(os.path.join(a.root, PAGES_DIR, row_name(a.page)), {"page": a.page, "tests": a.tests}, a.page)
+    path = _new_row_path(a.root, PAGES_DIR, a.page)
+    return _add(path, {"page": a.page, "tests": a.tests}, a.page)
 
 
 if __name__ == "__main__":
