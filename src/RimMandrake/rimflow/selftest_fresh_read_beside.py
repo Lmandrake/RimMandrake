@@ -268,6 +268,25 @@ class ReaderTests(unittest.TestCase):
         })
         self.assertFalse(self.module.completed(self.store, self.sha, [code]))
 
+    def test_a_finding_repaired_in_a_shared_file_leaves_its_own_file_unchanged(self):
+        # 2026-12-04 (RIMMANDRAKE_GUARD_TESTS_NAME_THEIR_PART_NOT_A_WHOLE_UNIT): a hook's finding was repaired in the
+        # guard module that the hook calls; the hook's bytes stayed, and the read ended COULD NOT LOOK on every rerun
+        flag = "infrastructure/state/code_review/flags/BENCH.jsonl"
+        (self.root / "hook.py").write_text("import code")
+        self.git("add", "hook.py")
+        self.git("commit", "-qm", "the hook")
+        fixed = "print('fixed in the shared code')"
+        (self.root / "code.py").write_text(fixed)
+        (self.root / flag).parent.mkdir(parents=True)
+        (self.root / flag).write_text(json.dumps({"path": "code.py", "event": "flag",
+                                                  "sha256": hashlib.sha256(fixed.encode()).hexdigest()}) + "\n")
+        self.git("add", "code.py", flag)
+        self.git("commit", "-qm", "repair both findings in code.py")
+        landed = self.git("rev-parse", "HEAD")
+        self.module.verify_published_flags(self.root, landed, ["hook.py", "code.py"], [])
+        with self.assertRaisesRegex(self.module.CouldNotLook, "missing a changed file or its published flag: hook.py"):
+            self.module.verify_published_flags(self.root, landed, ["hook.py"], [])
+
     def test_a_gap_keeps_its_file_unflagged(self):
         flag = "infrastructure/state/code_review/flags/BENCH.jsonl"
         (self.root / flag).parent.mkdir(parents=True)
@@ -786,7 +805,10 @@ def t_a_case_and_repair_given_as_lists_are_read_as_one_text():
 
 
 def t_a_second_fix_ends_the_read():
-    return ReaderTests("test_a_second_fix_ends_the_read")
+    return unittest.TestSuite((
+        ReaderTests("test_a_second_fix_ends_the_read"),
+        ReaderTests("test_a_finding_repaired_in_a_shared_file_leaves_its_own_file_unchanged"),
+    ))
 
 
 def t_the_stop_guard_reports_only_unread_fixes_made_here():
