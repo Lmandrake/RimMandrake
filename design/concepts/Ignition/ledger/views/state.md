@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":15616,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":988} body_sha256=4b1c29d76fafbf0758155d46da6c617a514626226406eb1f20546f21b5005ac7 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":15616,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044} body_sha256=0bfbf2401627d2e65704eb7decff6d6996af3af9d7d6afccbdb44b8c42277c9e -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 162 events in 9 shards · reducer 1
-holder lease run-1796441183, token 11, last active 2026-12-05T03:30:15Z
+version 0.1.0 · stage in_game · 164 events in 9 shards · reducer 1
+holder lease run-1796441183, token 11, last active 2026-12-05T04:03:06Z
 holder session bdb1023f-7498-4386-872a-9a3eaec43015, context 352556 of ceiling 400000
 
-## Last checkpoint (HOLDER.run-1796441183, 2026-12-05T03:30:15Z)
-- done: plume look ticket set needs game-up (a81f4f61) with a LEFT OPEN note (e9648896): a look, no offline test can show it; bundle state infrastructure/bundles/WB-mod-Ignition-20261205-032623.md
-- next: next live pass: judge_beside.py look Ignition live_game --game ArchSmall --scene sc_plumes; change plume alpha only on a refusal
-- ruled out: an offline alpha floor: it would be the maker deciding the taste call
+## Last checkpoint (HOLDER.run-1796441183, 2026-12-05T04:03:06Z)
+- done: plume look stays Stage 6 (needs game-up, unchanged); pipeline fix b19e1b2576c3: a bundle member set needs game-up since the bundle began is an outcome, so the bundle ends instead of restarting; fresh-reader test repair 43515a749ce
+- next: next Ignition live pass: judge_beside.py look Ignition live_game --game ArchSmall --scene sc_plumes, then judge the plume
+- ruled out: an offline alpha floor for the plume: the number would be the maker's taste call, which the judge owns
 
 ## Open findings (11)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -99,6 +99,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 162 events (views/history.md; never read whole)
+- the full history: 164 events (views/history.md; never read whole)
 
-cursor: t=2026-12-05T03:53:34Z.1796442814575583215 (modledger.py since --mod Ignition t=2026-12-05T03:53:34Z.1796442814575583215 prints what changed after this packet)
+cursor: t=2026-12-05T04:03:06Z.1796443386018832102 (modledger.py since --mod Ignition t=2026-12-05T04:03:06Z.1796443386018832102 prints what changed after this packet)

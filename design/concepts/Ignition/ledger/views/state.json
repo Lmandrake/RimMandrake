@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "2571c668b5a34b6a84d2efa064eef35929366e4c9169c0e335eac55d7cb795da",
+  "body_sha256": "85c774ee0f837e54fbe6e3f67768644b40b98fb373f4b20fe5574324a87e4ac7",
   "reducer": 1,
   "shards": {
    "BACKFILL": 52164,
@@ -11,7 +11,7 @@
    "HOLDER.run-1796419050": 1932,
    "HOLDER.run-1796425807": 3672,
    "HOLDER.run-1796438194": 1359,
-   "HOLDER.run-1796441183": 988
+   "HOLDER.run-1796441183": 2044
   }
  },
  "state": {
@@ -218,10 +218,10 @@
   "causes": {},
   "checkpoint": {
    "by": "HOLDER.run-1796441183",
-   "done": "plume look ticket set needs game-up (a81f4f61) with a LEFT OPEN note (e9648896): a look, no offline test can show it; bundle state infrastructure/bundles/WB-mod-Ignition-20261205-032623.md",
-   "next": "next live pass: judge_beside.py look Ignition live_game --game ArchSmall --scene sc_plumes; change plume alpha only on a refusal",
-   "ruled_out": "an offline alpha floor: it would be the maker deciding the taste call",
-   "ts": "2026-12-05T03:30:15Z"
+   "done": "plume look stays Stage 6 (needs game-up, unchanged); pipeline fix b19e1b2576c3: a bundle member set needs game-up since the bundle began is an outcome, so the bundle ends instead of restarting; fresh-reader test repair 43515a749ce",
+   "next": "next Ignition live pass: judge_beside.py look Ignition live_game --game ArchSmall --scene sc_plumes, then judge the plume",
+   "ruled_out": "an offline alpha floor for the plume: the number would be the maker's taste call, which the judge owns",
+   "ts": "2026-12-05T04:03:06Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -313,7 +313,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 162,
+  "events": 164,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -654,7 +654,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-05T03:30:15Z",
+   "last": "2026-12-05T04:03:06Z",
    "lease": "run-1796441183",
    "released": false,
    "token": 11
