@@ -1,0 +1,3 @@
+A game newly used for scenes (ArchBig, Steve1, Steve2 on RimWorld 1.7) has no RM_Stage_<Game>_dense fixture, and ArchBig's RM_Stage_<Game>_settlement was a 1.6 save: scene.py accept refuses FIXTURE_MISSING. Make both on that game in seconds instead of copying another game's save: python3 src/RimMandrake/Utils/stage_map.py make <Game> --kind settlement --size 200 --save RM_Stage_<Game>_dense (and --size 100 --save RM_Stage_<Game>_settlement). stage_map takes the driver lock itself, so release your own claim first (a waitalive child is not in your process tree and reads it HELD, rc 75).
+item: RIMMANDRAKE_RUN_IGNITION_ON_ONE_SEVEN_ACROSS_THREE_GAMES
+home: skills/live-debugging-proof-harness/SKILL.md

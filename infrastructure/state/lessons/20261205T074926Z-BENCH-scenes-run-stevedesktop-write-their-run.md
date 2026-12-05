@@ -1,0 +1,3 @@
+Scenes run on SteveDesktop write their run folders under its RM_DATA_ROOT, D:\RimTest\data\scratch\scene_runs (WSL /mnt/d/RimTest/data/scratch/scene_runs), not D:\ClaudeWork\rimmandrake\scratch\scene_runs as on Archmagi; scp -r of a run folder from there to Archmagi /mnt/d failed on receipts.jsonl ('Cannot allocate memory'), so copy the judge files by name (verdict, checks, readings, run, contract). SteveDesktop ran the dense Ignition scenarios about 2 to 3 times slower than ArchBig on the same 1.7 build (dn_embers 10.5 min vs about 4 to 5 min a scenario on ArchBig): weigh a split by measured speed, not by 1.6 timings.
+item: RIMMANDRAKE_RUN_IGNITION_ON_ONE_SEVEN_ACROSS_THREE_GAMES
+home: infrastructure/stevedesktop/RUNBOOK.md
