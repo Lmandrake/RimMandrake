@@ -1,0 +1,14 @@
+[
+ {"id": "bacta_medical_droid_v2", "rimflow_item_id": "BACTA_TANK_ART_1", "target_def": "RSW_MedicalDroid",
+  "target_texpath": "Things/Building/Bacta/RSW_MedicalDroid",
+  "install_to": "src/RimStarWars/Bacta/Textures/Things/Building/Bacta/RSW_MedicalDroid.png",
+  "canvas_w": 128, "canvas_h": 128, "drawsize": 1.0, "priority": 40, "biome_neutral": true,
+  "prompt": "RimWorld building sprite, three-quarter top-down view: a squat surgical medical droid parked on standby, one solid connected machine. A short barrel-shaped torso of white and pale grey clinical metal with a small red medical cross, a low domed sensor head with two dark lens eyes, four thin jointed surgical arms folded close against the torso holding small scalpel and probe tools, the torso bolted onto a broad heavy round pedestal base with small wheels. Every part is fully opaque and physically joined to the part beside it; the silhouette is compact, wider than it is tall, and fills the middle 75% of the canvas.",
+  "style_notes": "Matte painterly vanilla-RimWorld house style, realistic and grounded; one centred subject on a fully transparent background; the edges of the subject are crisp and solid against the transparency."},
+ {"id": "bacta_spray_v2", "rimflow_item_id": "BACTA_TANK_ART_1", "target_def": "RSW_BactaSpray",
+  "target_texpath": "Things/Item/Bacta/RSW_BactaSpray",
+  "install_to": "src/RimStarWars/Bacta/Textures/Things/Item/Bacta/RSW_BactaSpray.png",
+  "canvas_w": 128, "canvas_h": 128, "drawsize": 0.75, "priority": 40, "biome_neutral": true,
+  "prompt": "RimWorld item sprite, three-quarter top-down view: a pressurized bacta spray canister from a science-fiction field medical kit. A short sturdy cylinder of brushed white clinical metal, about twice as tall as it is wide, with a ribbed grey grip band, a clear window band showing pale luminous blue fluid inside, and a squat metal cap on top with a recessed thumb-press valve and a small round mist nozzle. The cap and the body are one machined piece of military medical hardware. The silhouette fills the middle 70% of the canvas.",
+  "style_notes": "Matte painterly vanilla-RimWorld house style, realistic and grounded; one centred subject on a fully transparent background; the pale-blue fluid matches the bacta canister item (luminous pale blue, about #7BDCFF)."}
+]

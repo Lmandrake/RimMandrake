@@ -15,3 +15,19 @@ drawSize×128 canvases, no `_west`).
 
 ## NEXT
 Renders land in `D:\ClaudeWork\rimmandrake\artpipe\done`; put them on an owner review sheet, then `art.py install`/`enact` what he keeps.
+
+## state 2026-12-05 (WB-kind-HEAVY-BACTA-TANK-ART-1-20261205-121504)
+- The six renders of 2026-10-10 were in the art store, never installed. A fresh Opus judge (art_judge_brief.md +
+  PLACEHOLDER.md) kept `bacta_canister` and cut five: the tank bodies on geometry (glass ~0.44x0.74 cells cannot hold
+  the 0.55x1.45 fluid column or the pawn), the droid (broken alpha, floating torso), the spray (a household trigger
+  bottle). Verdicts: `infrastructure/state/delegated/2026-12-05/BACTA_TANK_ART_1.json`.
+- The tank bodies were recomposed from the same renders (`src/RimStarWars/Bacta/art_source/recomp_tank_body.py`);
+  a second fresh judge kept set C. Installed with the canister at 6d5434d09cac.
+- Shell stays procedural (as ruled 2026-10-10). Patch icon: the bulk accept of 2026-10-18.
+- OPEN, routed to the Conductor: droid and spray redraws. `fill_queue.py`'s eligibility gate (his rule of 2026-10-19)
+  refuses a redraw of a slot with a bound render unless an art-eval REGEN record or his ruling exempts it; art-eval
+  covers creatures, plants and machines only, so a delegated art_judge_brief CUT of an item or a plain building has no
+  route. Hand-writing an art-eval record would forge the gate's input, so it was not done. The two job rows are ready:
+  `src/RimStarWars/Bacta/art_source/rerender_jobs_20261205.json`. The live pictures stay the PIL placeholders.
+- Found beside the art (filed separately): the fluid column in `CompBactaImmersion.PostDraw` ignores the tank's
+  rotation and fills along x (`GenDraw.DrawFillableBar` fills along size.x), so the level shrinks sideways.

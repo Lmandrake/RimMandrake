@@ -1,0 +1,3 @@
+An art-judge CUT of an item or a plain building cannot reach a redraw today: fill_queue's eligibility gate refuses any slot with a bound render unless an art-eval REGEN record or an owner ruling exempts it, and art-eval only takes creatures, plants and machines. Do not hand-write an art-eval run record to pass the gate (that forges its input); route the slot to the Conductor. A geometry-only CUT can often be fixed without a redraw by recomposing the render (see src/RimStarWars/Bacta/art_source/recomp_tank_body.py) and having a second fresh judge rule.
+item: BACTA_TANK_ART_1
+home: skills/rimworld-art-evaluation/references/traps.md
