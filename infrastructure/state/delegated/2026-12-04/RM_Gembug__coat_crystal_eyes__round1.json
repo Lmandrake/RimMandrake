@@ -1,0 +1,204 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "brief": "design/RimMandrake/art_judge_brief.md@b3b99b07d32",
+ "subject": "RM_Gembug",
+ "picture_shas": {
+  "Green/south": "cac1e4cf0cd6",
+  "Green/east": "1b572022a84d",
+  "Red/south": "a0abf5531c79",
+  "Red/east": "757c3a1040fb",
+  "Yellow/south": "e7b3b293fbea",
+  "Yellow/east": "340615e7453e"
+ },
+ "inputs_dir": "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/",
+ "own_evidence_dir": "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1_mine/",
+ "verdicts": [
+  {
+   "picture": "Green/south",
+   "sha": "cac1e4cf0cd6",
+   "facing": "south",
+   "verdict": "KEEP",
+   "notes": "No pupil, iris or wet eyeball. Each eye is a mint-tinted octagonal stone (~14 px on the 256 canvas) with a dark teal bezel ring, a paler table, faint facet patches and an upper-left sparkle pixel. Downscaled to 256, the Blue pick shows the same bezel ring and table, so the cut matches within the resolution (cmp256.png). B1, B3 and E4 hold. Alpha and canvas are unchanged (measured: alpha identical, 289 px changed, all in the eye box). Polish: crown facets are barely visible at 256 px. E3 note on the kept body: the shipped Green body carries a dark green keyline (B1a would call it STYLE_OFF). It is owner-kept and unchanged, so no refusal."
+  },
+  {
+   "picture": "Green/east",
+   "sha": "1b572022a84d",
+   "facing": "east",
+   "verdict": "KEEP",
+   "notes": "One stone sits under the brow, in the shipped eye position. It is octagonal-oval with a dark teal bezel, a pale mint table and an upper-left sparkle. It has no pupil and reads as a set stone, not an eyeball. It matches the Blue east cut at equal resolution. Alpha is unchanged (200 px changed). Polish: as on south, the facets are faint at 256 px."
+  },
+  {
+   "picture": "Red/south",
+   "sha": "a0abf5531c79",
+   "facing": "south",
+   "verdict": "REDO",
+   "violated": "E4",
+   "quote": "\"Gem bug cannot look like carbon based life. No normal eyes even if strangely arranged. Visual crystals please.\" (owner 2026-12-04); with the task gate: REDO a coat facing that shows ... an eye-shine dot that reads as an eye rather than a stone, or whose cut clearly differs from the Blue brilliant cut (octagonal table, crown facets, a bezel, a sparkle)",
+   "seen": "Each eye is a soft pink-to-white glowing disc (~10x11 px) under the dark shell. It has no bezel ring, no table edge, no crown facet lines and no sparkle star, only a smooth gradient with a white hot spot. At head zoom and in full view it reads as a pair of glowing eye-shine dots peering out, not as cut stones. Even downscaled to 256, the Blue pick keeps a dark bezel and a distinct table (cmp256.png, enh.png). The Green candidate does this at the same canvas size.",
+   "redo_brief": "Repaint the two Red south eye stones with the Blue brilliant cut at this size: a 1 px deep-crimson bezel ring, a paler octagonal table, 2-4 darker crown facet lines from table to girdle and a small cross sparkle upper-left. Keep the pink tint and change no other pixels."
+  },
+  {
+   "picture": "Red/east",
+   "sha": "757c3a1040fb",
+   "facing": "east",
+   "verdict": "REDO",
+   "violated": "E4",
+   "quote": "\"Gem bug cannot look like carbon based life. No normal eyes even if strangely arranged. Visual crystals please.\" (owner 2026-12-04); with the task gate: REDO a coat facing that shows ... an eye-shine dot that reads as an eye rather than a stone, or whose cut clearly differs from the Blue brilliant cut (octagonal table, crown facets, a bezel, a sparkle)",
+   "seen": "Two side-by-side round pink discs (~9 px each). The pair is in the shipped east eye-dot positions. They have no bezel, no octagonal table and no facet lines, only a white hot spot. They read as a pair of glowing eyes under the shell lip, not as cut crystals (Red_10, Red_30 east, enh.png).",
+   "redo_brief": "Repaint both Red east stones with a 1 px dark bezel, an octagonal paler table, crown facet lines and an upper-left sparkle, in the Blue cut. Keep the pink tint, the positions and every other pixel."
+  },
+  {
+   "picture": "Yellow/south",
+   "sha": "e7b3b293fbea",
+   "facing": "south",
+   "verdict": "KEEP",
+   "notes": "The shipped black glossy bead eyes are gone. Each is now a cream-gold octagonal brilliant (~20x27 px on the 512 canvas) with an amber bezel ring, radial crown facets, a pale table and an upper-left sparkle. It clearly reads as a cut stone and matches the Blue cut (Yellow_10, Yellow_30 south). No pupil, iris or wet eye. Alpha is unchanged (753 px changed in the eye box). Polish: the pale stone on the pale yellow head has low value contrast and nearly vanishes at 32 and 128 px/cell."
+  },
+  {
+   "picture": "Yellow/east",
+   "sha": "340615e7453e",
+   "facing": "east",
+   "verdict": "KEEP",
+   "notes": "One cream-gold brilliant replaces the black bead eye. It has an amber bezel, visible crown facets, a table and an upper-left sparkle. It reads as a set gem and matches the Blue cut. Alpha is unchanged (301 px changed). Polish: same low contrast against the body as south."
+  }
+ ],
+ "proposals": [
+  "Pale stones on a pale body (Yellow) almost vanish at play zoom. No constraint asks an eye stone to stay legible at 32 px/cell. If he wants the crystals to read in play, a slightly deeper amber bezel would do it; this is a wish, not a REDO."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_INSTALL_GEMBUG_MEGAPLEURA_EYES_AFTER_HIS_PICK",
+  "family": "art_judge_brief",
+  "sha": "a0abf5531c79",
+  "passed": [
+   {
+    "clause": "A1",
+    "evidence": [
+     "no canon folder for gembug in design/RimStarWars/canon_references/: section A not applicable"
+    ]
+   },
+   {
+    "clause": "B1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Green_10_heads_shipped_vs_new.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Yellow_10_heads_shipped_vs_new.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Red_10_heads_shipped_vs_new.png"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Green_20_full_new_south.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Red_20_full_new_south.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Yellow_20_full_new_south.png"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Green_40_play_zoom_32_and_128px_south_east.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Red_40_play_zoom_32_and_128px_south_east.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Yellow_40_play_zoom_32_and_128px_south_east.png"
+    ]
+   },
+   {
+    "clause": "B3",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/00_blue_picked_heads_south_east.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1_mine/cmp256.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Green_10_heads_shipped_vs_new.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Yellow_10_heads_shipped_vs_new.png"
+    ]
+   },
+   {
+    "clause": "C1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Green_20_full_new_north.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Red_20_full_new_north.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Yellow_20_full_new_north.png"
+    ]
+   },
+   {
+    "clause": "C2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Green_20_full_new_east.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Red_20_full_new_east.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Yellow_20_full_new_east.png"
+    ]
+   },
+   {
+    "clause": "D2",
+    "evidence": [
+     "measured: candidate canvas = shipped canvas (256 Green/Red, 512 Yellow)"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "measured: candidate alpha identical to shipped on all nine files"
+    ]
+   },
+   {
+    "clause": "E3",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Green_10_heads_shipped_vs_new.png",
+     "shipped kept pictures are not displaced; candidates are offers"
+    ]
+   },
+   {
+    "clause": "E4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Green_30_eyes_zoom_new_south.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Green_30_eyes_zoom_new_east.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Yellow_30_eyes_zoom_new_south.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Yellow_30_eyes_zoom_new_east.png"
+    ]
+   }
+  ],
+  "refusals": [
+   {
+    "clause": "E4",
+    "criterion_hash": "",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Red_10_heads_shipped_vs_new.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Red_30_eyes_zoom_new_south.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Red_30_eyes_zoom_new_east.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1_mine/enh.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1_mine/cmp256.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/00_blue_picked_heads_south_east.png"
+    ],
+    "observed": "Red south and east stones are soft pink glowing discs with a white hot spot. They have no bezel, no table edge, no crown facets and no sparkle star. Under the dark shell they read as glowing eye-shine dots, not crystals. This is against 'No normal eyes even if strangely arranged. Visual crystals please.'",
+    "would_pass": "Each Red stone reads as a cut crystal at head zoom: a visible dark bezel ring, a paler octagonal table, crown facet lines and a sparkle. This is the standard that the Green candidate meets at the same 256 px canvas.",
+    "smallest_fix": {
+     "what": "Repaint only the four Red eye stones (south 2, east 2): a 1 px deep-crimson bezel, a lighter octagonal table, 2-4 darker crown facet lines and an upper-left cross sparkle. Keep the pink tint, alpha and all other pixels.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The owner's 2026-12-04 note is explicit and dated. At ~10 px the cut is still drawable, as the Green candidate and the Blue pick downscaled to 256 both show.",
+    "new_since": "first"
+   },
+   {
+    "clause": "B3",
+    "criterion_hash": "",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Red_10_heads_shipped_vs_new.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Red_30_eyes_zoom_new_south.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/Red_30_eyes_zoom_new_east.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1_mine/enh.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1_mine/cmp256.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge1/00_blue_picked_heads_south_east.png"
+    ],
+    "observed": "The Blue keep sets the cut: an octagonal table, crown facets, a dark bezel and a sparkle. The Red stones show none of these, only a round gradient glow, so they read as a different treatment from the sibling keep.",
+    "would_pass": "Seen beside the Blue pick downscaled to the same pixel size, the Red stones show the same bezel, table and facet structure.",
+    "smallest_fix": {
+     "what": "Same repaint as the E4 fix. One repaint clears both clauses.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The owner picked the Blue brilliant cut as the keep for this species, and the sibling coats are meant to carry the same cut.",
+    "new_since": "first"
+   }
+  ]
+ }
+}

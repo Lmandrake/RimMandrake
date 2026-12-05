@@ -1,0 +1,115 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "brief": "design/RimMandrake/art_judge_brief.md@b3b99b07d32",
+ "subject": "RM_Gembug",
+ "round": 2,
+ "scope": "Red coat, south and east only; re-judge of round-1 E4 refusals (RM_Gembug__coat_crystal_eyes__round1.json)",
+ "picture_shas": {
+  "Red/south": "sha256:83178cb5b1f3",
+  "Red/east": "sha256:fdfd43426d34"
+ },
+ "inputs_dir": "/mnt/d/ClaudeWork/scratch/gembug_coats/judge2/",
+ "own_evidence_dir": "/mnt/d/ClaudeWork/scratch/gembug_coats/judge2_r2_mine/",
+ "verdicts": [
+  {
+   "picture": "Red/south",
+   "facing": "south",
+   "file": "/mnt/d/ClaudeWork/scratch/gembug_coats/r6/candidates/gembug_Red_brilliant_south.png",
+   "verdict": "REDO",
+   "violated": "E4",
+   "quote": "His note on a subject is a requirement, quoted verbatim. A candidate that ignores his note is REDO.",
+   "owner_note": "\"Gem bug cannot look like carbon based life. No normal eyes even if strangely arranged. Visual crystals please.\" (2026-12-04); \"Brilliant cut is awesome\" (2026-12-04, Blue pick)",
+   "seen": "Measured: only eye pixels changed (354 px in x109-147,y156-169; alpha identical to shipped). Each stone is ~15x14 px: a crimson rim around a smooth pale-pink disc with two soft white hot spots (upper-left, lower-right). No octagonal table edge, no crown facet lines, no sparkle star at pixel zoom. In full view (Red_20_full_new_south) and at 32/128 px/cell (Red_40) the pair reads as two glossy pink eyeballs / eye-shine peering out under the shell lip, not as cut stones. The Blue pick's cut (dark bezel, paler octagonal table, white radiating facets, 4-point sparkle) is clearly absent; the crimson rim is the only added cut feature.",
+   "redo_brief": "Inside each existing 15x14 stone, keep the crimson rim as a 1 px bezel; draw a 6-7 px octagonal pale-pink table with a 1 px darker-pink edge; draw 8 one-px crown lines from the table corners to the bezel, alternating pale and deep pink; replace the two soft hot spots with one off-centre white 4-point sparkle (a 5 px plus with a white centre). Keep the pink tint. Change no other pixel."
+  },
+  {
+   "picture": "Red/east",
+   "facing": "east",
+   "file": "/mnt/d/ClaudeWork/scratch/gembug_coats/r6/candidates/gembug_Red_brilliant_east.png",
+   "verdict": "REDO",
+   "violated": "E4",
+   "quote": "His note on a subject is a requirement, quoted verbatim. A candidate that ignores his note is REDO.",
+   "owner_note": "\"Gem bug cannot look like carbon based life. No normal eyes even if strangely arranged. Visual crystals please.\" (2026-12-04); \"Brilliant cut is awesome\" (2026-12-04, Blue pick)",
+   "seen": "Measured: only eye pixels changed (201 px in x200-220,y158-169; alpha identical to shipped). Two touching ~10x11 px stones: crimson rim, smooth pale-pink centre, one white hot spot each. No octagonal table, no facet lines, no sparkle star at pixel zoom. In full view (Red_20_full_new_east) and at play zoom they read as a pair of glowing pink eyes under the shell lip, not as cut crystals; cut clearly differs from the Blue brilliant cut.",
+   "redo_brief": "Inside each ~10x11 stone, keep the crimson rim as a 1 px bezel; draw a 4-5 px octagonal pale-pink table with a 1 px darker edge; draw 4 one-px crown lines from table corners to the bezel; replace the soft hot spot with a 3 px white plus sparkle at the upper-left. Keep the pink tint. Change no other pixel."
+  }
+ ],
+ "polish": [
+  "The repaint added a crimson rim around each stone (a start on the bezel); stone size (~15 px south, ~10 px east) fits the dark gap and is not a fault."
+ ],
+ "proposals": [],
+ "fix_not_made_why": "The launching brief made this look read-only except for this file; a pixel fix by this judge would need a fresh blind judge anyway.",
+ "contract": {
+  "item": "RIMMANDRAKE_INSTALL_GEMBUG_MEGAPLEURA_EYES_AFTER_HIS_PICK",
+  "family": "art_judge_brief",
+  "sha": "sha256:83178cb5b1f3 (south); sha256:fdfd43426d34 (east)",
+  "passed": [
+   {
+    "clause": "D4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/r6/candidates/gembug_Red_brilliant_south.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/r6/candidates/gembug_Red_brilliant_east.png"
+    ],
+    "note": "alpha identical to shipped, measured"
+   },
+   {
+    "clause": "C2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge2/Red_20_full_new_south.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge2/Red_20_full_new_east.png"
+    ],
+    "note": "unchanged outside the eyes; stones agree in size and tint across south/east"
+   }
+  ],
+  "refusals": [
+   {
+    "clause": "E4",
+    "picture": "Red/south",
+    "criterion_hash": "",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/r6/candidates/gembug_Red_brilliant_south.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge2/Red_10_heads_shipped_vs_new.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge2/Red_20_full_new_south.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge2/Red_30_eyes_zoom_new_south.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge2/Red_40_play_zoom_32_and_128px_south_east.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge2_r2_mine/red_south_eyes_nn.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge2/00_blue_picked_heads_south_east.png"
+    ],
+    "observed": "Measured: only eye pixels changed (354 px in x109-147,y156-169; alpha identical to shipped). Each stone is ~15x14 px: a crimson rim around a smooth pale-pink disc with two soft white hot spots (upper-left, lower-right). No octagonal table edge, no crown facet lines, no sparkle star at pixel zoom. In full view (Red_20_full_new_south) and at 32/128 px/cell (Red_40) the pair reads as two glossy pink eyeballs / eye-shine peering out under the shell lip, not as cut stones. The Blue pick's cut (dark bezel, paler octagonal table, white radiating facets, 4-point sparkle) is clearly absent; the crimson rim is the only added cut feature.",
+    "would_pass": "At pixel zoom each stone shows a bezel ring, a paler octagonal table, crown facet lines and a small sparkle star in the Blue pick's arrangement, pink tint kept; at head zoom and full view the pair reads as cut stones, not as eyes or eye-shine.",
+    "smallest_fix": {
+     "what": "Inside each existing 15x14 stone, keep the crimson rim as a 1 px bezel; draw a 6-7 px octagonal pale-pink table with a 1 px darker-pink edge; draw 8 one-px crown lines from the table corners to the bezel, alternating pale and deep pink; replace the two soft hot spots with one off-centre white 4-point sparkle (a 5 px plus with a white centre). Keep the pink tint. Change no other pixel.",
+     "attainable": "yes",
+     "cost": "pixel edit of the stone pixels only, no regen"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "His two 2026-12-04 notes ask for visual crystals and accepted the brilliant cut; at 10-15 px a bezel, octagonal table, a few facet lines and a plus sparkle are drawable, so the bar is attainable at this canvas.",
+    "new_since": "unfixed:E4"
+   },
+   {
+    "clause": "E4",
+    "picture": "Red/east",
+    "criterion_hash": "",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/r6/candidates/gembug_Red_brilliant_east.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge2/Red_10_heads_shipped_vs_new.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge2/Red_20_full_new_east.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge2/Red_30_eyes_zoom_new_east.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge2/Red_40_play_zoom_32_and_128px_south_east.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge2_r2_mine/red_east_eyes_nn.png",
+     "/mnt/d/ClaudeWork/scratch/gembug_coats/judge2/00_blue_picked_heads_south_east.png"
+    ],
+    "observed": "Measured: only eye pixels changed (201 px in x200-220,y158-169; alpha identical to shipped). Two touching ~10x11 px stones: crimson rim, smooth pale-pink centre, one white hot spot each. No octagonal table, no facet lines, no sparkle star at pixel zoom. In full view (Red_20_full_new_east) and at play zoom they read as a pair of glowing pink eyes under the shell lip, not as cut crystals; cut clearly differs from the Blue brilliant cut.",
+    "would_pass": "At pixel zoom each stone shows a bezel ring, a paler octagonal table, crown facet lines and a small sparkle star in the Blue pick's arrangement, pink tint kept; at head zoom and full view the pair reads as cut stones, not as eyes or eye-shine.",
+    "smallest_fix": {
+     "what": "Inside each ~10x11 stone, keep the crimson rim as a 1 px bezel; draw a 4-5 px octagonal pale-pink table with a 1 px darker edge; draw 4 one-px crown lines from table corners to the bezel; replace the soft hot spot with a 3 px white plus sparkle at the upper-left. Keep the pink tint. Change no other pixel.",
+     "attainable": "yes",
+     "cost": "pixel edit of the stone pixels only, no regen"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "His two 2026-12-04 notes ask for visual crystals and accepted the brilliant cut; at 10-15 px a bezel, octagonal table, a few facet lines and a plus sparkle are drawable, so the bar is attainable at this canvas.",
+    "new_since": "unfixed:E4"
+   }
+  ]
+ }
+}

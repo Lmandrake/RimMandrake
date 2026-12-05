@@ -16,6 +16,10 @@ shipped picture, so size, shape and canvas position are exactly as shipped.
     shards     flat disc with a shard cluster                               (refused round 1, E4 and B1)
     shards2    star of two-tone shards in a glowing well                    (refused round 2, B1 and E4: a star sticker)
   The north facing has no eyes and is returned unchanged.
+  He picked the brilliant cut for Blue on 2026-12-04 ("Brilliant cut is awesome"). The Green (stone), Red (rock shell)
+  and Yellow (glossy grub) coats are other drawings, so each has its own sites (GEM_SITES[coat]) and a pale tint of
+  its coat (TINTS[coat]). Every coat is painted on a fixed source picture (GEM_SOURCE[coat], by art-store sha), so a
+  render never paints over an installed crystal. selftest_deeps_eye_repaint.py checks the sites against each picture.
   RM_Megapleura (Megapleura/Megapleura): each eye (glow disc and socket ring) is filled by an exemplar patch fill (p=2)
   of the picture's own brushwork blended with a harmonic fill; on south the light face plate is masked out of the
   hole, sources come from the dark tissue only, and the fill is shaded as a navy joint knob. North has no eyes.
@@ -23,6 +27,9 @@ shipped picture, so size, shape and canvas position are exactly as shipped.
   head lobe row by row (streaks), a pure patch fill (blocky).
 
     python3 src/RimMandrake/Utils/art/deeps_eye_repaint.py render --out DIR   writes the candidate PNGs
+    python3 src/RimMandrake/Utils/art/deeps_eye_repaint.py coats --out DIR    his Blue pick's brilliant cut on the Green,
+        Red and Yellow coats (each coat its own eye sites, a pale crystal tint of the coat), and one labelled
+        shipped-beside-new head image per coat
     python3 src/RimMandrake/Utils/art/deeps_eye_repaint.py phone --out DIR    renders, then the phone pick images: one
         labelled head multi-up per creature (A ships now, then each candidate) and chat_review.py's set (full size,
         true scale, facings) for each candidate, through chat_review's own build path with the candidate files in
@@ -102,28 +109,102 @@ def inpaint(rgb, alpha, hole, p=4, win=48, seed=0, src_ok=None):
 
 
 # ── Gembug: crystal eyes ──────────────────────────────────────────────────────────────────────────────────────
-GEM_SITES = {  # (cx, cy, rx, ry, angle_deg)  ellipse of the eye incl. its yellow ring
- 'south': [(257.5,67,15,9.5,0),(144,113,16,14,-20),(368,113,16,14,20),(111,196,12.5,16,0),(401,196,12.5,16,0),
-           (170,249,14.5,16,0),(344,249,14.5,16,0),(229,269,10,13,-10),(283,269,10.5,13,10)],
- 'east':  [(328,110,13.5,11,25),(360,157,14,16,0),(347,214,15,16,0),(444,226,15.5,22,0),(360,264,15,14,0),(386,287,10,8.5,0)],
- 'north': [],
+COATS = ("Blue", "Green", "Red", "Yellow")
+GEM_SITES = {  # coat -> facing -> [(cx, cy, rx, ry, angle_deg)]: the ellipse of each eye incl. its ring or socket,
+               # in canvas pixels of that coat's source picture (Blue, Yellow 512 px; Green, Red 256 px)
+ 'Blue': {
+  'south': [(257.5,67,15,9.5,0),(144,113,16,14,-20),(368,113,16,14,20),(111,196,12.5,16,0),(401,196,12.5,16,0),
+            (170,249,14.5,16,0),(344,249,14.5,16,0),(229,269,10,13,-10),(283,269,10.5,13,10)],
+  'east':  [(328,110,13.5,11,25),(360,157,14,16,0),(347,214,15,16,0),(444,226,15.5,22,0),(360,264,15,14,0),(386,287,10,8.5,0)],
+  'north': []},
+ 'Green': {   # stone body: one socketed eye under each brow, a catch-light in a dark ring
+  'south': [(110,144.5,5.5,4.5,0),(145.5,145,5.5,4.5,0)],
+  'east':  [(229.5,147,7,5,0)],
+  'north': []},
+ 'Red': {     # rock shell: two small red glints in the dark under the shell's lip, on both facings
+  'south': [(116.5,163,5,4.6,0),(139.8,163,5,4.6,0)],   # larger than the 2 px glint: a smaller stone
+                # (Red: a light rose bezel of a set width and no glow; judge round 1 refused a glowing pale disc)
+  'east':  [(205.6,164.3,3.4,3.3,0),(215.3,164.2,3.2,3.1,0)],   # shows no facet, only a pale dot
+  'north': []},
+ 'Yellow': {  # glossy grub: black pupils in a dark-gold ring
+  'south': [(232.7,300,7,8,0),(277.2,300,7,8,0)],   # a stone wider than the pupil ring, so its facets show
+  'east':  [(396.6,291.4,7,8.2,0)],
+  'north': []},
+}
+# the pictures each coat is painted on, by art-store sha: the pictures before any crystal eyes (Blue's are the ones
+# his pick replaced), so a render never paints over its own earlier crystals
+GEM_SOURCE = {
+ 'Blue':   {'south': 'b0aa5261295e3fcbd7b61395b7521502927b6ca32cd5d9961a11d980242af58c',
+            'east':  '09ea2845f712e69ccf7f38057b46b860fe35823657fb576fa5b7577df1cdaf4f',
+            'north': '3c7321a5331cef1a509327b1c1c8d0fbe82f64005f15192566d0843df660a334'},
+ 'Green':  {'south': '9c3b1c50b68d5bddd9c3447a54eb2d20838102ba5410d13f39f1352fb969f3c1',
+            'east':  'e042bd7e2e244bed045c6735637365f111950a73afb6c24ac353d63def096d5e',
+            'north': '09212e5595c82431a2f2c82ea6a65a2d0375ddc7939a52eebe2b5571baeb2a98'},
+ 'Red':    {'south': '01a1f1812d5d6832d2a91777d89a448c5cc60d8861a216fa62b4bc205bdd9a93',
+            'east':  'c49d8ab958ad33770b02ac17c6d03796fc1f04fd5e8af151a208e98e8b63b19f',
+            'north': '32ad3b9cd333f7e2f5a4bb1be9feef0b3e11827cd7258c60fd5c7d463bf554c9'},
+ 'Yellow': {'south': 'c231a0721516b7cf1016df8f9bbb192fb62612d19a33943cc02804a427d407a9',
+            'east':  '775277ddc032928c0f30978f2b3f18b0a94851b682b4fc5e2f0f243c7a5142d9',
+            'north': '4df690cf66b4e20227b757c8d8bd827e6711814beecb6190502a7e2c4191f7a2'},
 }
 SS = 4
 LIGHT = np.array([-0.55, -0.83])
-DEEP = np.array([38, 88, 168]); MID = np.array([140, 196, 236]); PALE = np.array([214, 240, 255])
+# each coat's crystal: a pale tint of the coat. Blue holds the exact colours of his pick (do not change them: the
+# selftest renders his pick byte for byte). star = the three facet-line colours, light to bright. glow_gain (default 1)
+# scales the inner glow and halo, line_gain (default 1) the facet lines: on a small stone a full glow and full lines
+# wash the facets out to a plain pale disc. bezel_px (default: 6% of the radius) sets the bezel's width in pixels.
+TINTS = {
+ 'Blue':   dict(deep=(38, 88, 168), mid=(140, 196, 236), pale=(214, 240, 255), bezel=(70, 110, 160),
+                bezel_light=(150, 200, 238), glow=(200, 245, 255), halo=(190, 240, 255),
+                star=((235, 250, 255), (240, 252, 255), (250, 255, 255))),
+ 'Green':  dict(deep=(44, 112, 74), mid=(150, 214, 166), pale=(224, 252, 230), bezel=(62, 100, 66),
+                bezel_light=(160, 214, 170), glow=(208, 250, 218), halo=(200, 245, 208),
+                star=((236, 252, 240), (242, 254, 245), (250, 255, 252))),
+ 'Red':    dict(deep=(110, 16, 40), mid=(220, 100, 128), pale=(255, 228, 236), bezel=(196, 64, 88), bezel_px=1.1,
+                bezel_light=(236, 170, 180), glow=(255, 218, 226), halo=(255, 204, 214), glow_gain=0.0, line_gain=0.15,
+                star=((255, 238, 242), (255, 244, 247), (255, 252, 253))),
+ 'Yellow': dict(deep=(196, 132, 20), mid=(250, 214, 96), pale=(255, 246, 200), bezel=(120, 78, 18),
+                bezel_light=(240, 210, 130), glow=(255, 246, 204), halo=(255, 240, 192), glow_gain=0.5,
+                star=((255, 250, 232), (255, 252, 240), (255, 255, 250))),
+}
+DEEP = np.array(TINTS['Blue']['deep']); MID = np.array(TINTS['Blue']['mid']); PALE = np.array(TINTS['Blue']['pale'])
 
-def shade(t):  # t in [-1,1] -> colour
+def shade(t, tint=None):  # t in [-1,1] -> colour
+    deep, mid, pale = ((DEEP, MID, PALE) if tint is None else
+                       (np.array(tint['deep']), np.array(tint['mid']), np.array(tint['pale'])))
     t = (t + 1) / 2
-    if t < 0.5: c = DEEP + (MID - DEEP) * (t / 0.5)
-    else: c = MID + (PALE - MID) * ((t - 0.5) / 0.5)
+    if t < 0.5: c = deep + (mid - deep) * (t / 0.5)
+    else: c = mid + (pale - mid) * ((t - 0.5) / 0.5)
     return tuple(int(v) for v in c) + (255,)
+
+
+def gem_source(coat, facing):
+    """The picture that coat and facing are painted on: the art store copy of its GEM_SOURCE sha, else the live
+    Textures file when its bytes have that sha. Raises when neither holds it."""
+    import hashlib, io
+    want = GEM_SOURCE[coat][facing]
+    live = TEX / f"Gembug/{coat}/Jewelbug_{facing}.png"
+    if live.is_file():
+        b = live.read_bytes()
+        if hashlib.sha256(b).hexdigest().startswith(want):
+            return Image.open(io.BytesIO(b))
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import artledger
+    if len(want) == 64 and artledger.store_has(want):
+        return Image.open(io.BytesIO(artledger.store_get(want)))
+    raise FileNotFoundError(f"Gembug {coat} {facing}: source {want[:12]} is neither the live file nor in the art store")
 
 def ell(cx, cy, rx, ry, ang, k, th):
     a = math.radians(ang)
     x, y = rx * k * math.cos(th), ry * k * math.sin(th)
     return (cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a))
 
-def gem_layer(size, sites, treatment, seed=7):
+def gem_layer(size, sites, treatment, seed=7, tint=None):
+    tint = tint or TINTS['Blue']
+    sh = lambda t: shade(t, tint)
+    st0, st1, st2 = tint['star']
+    lg = tint.get('line_gain', 1)
+    la_ = lambda v: (int(v * lg),)
     W, H = size
     lay = Image.new('RGBA', (W * SS, H * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     glow = Image.new('RGBA', (W * SS, H * SS), (0, 0, 0, 0)); g = ImageDraw.Draw(glow)
@@ -132,8 +213,10 @@ def gem_layer(size, sites, treatment, seed=7):
     for (cx, cy, rx, ry, ang) in sites:
         cx, cy, rx, ry = cx * SS, cy * SS, rx * SS * 1.08, ry * SS * 1.08
         # setting: a thin cool-dark bezel under the gem
-        bez = (70, 110, 160, 255) if treatment in ('brilliant', 'shards', 'rough') else (150, 200, 238, 255)
-        d.polygon([ell(cx, cy, rx * 1.06, ry * 1.06, ang, 1, t * 2 * math.pi / 48) for t in range(48)], fill=bez)
+        bez = tuple(tint['bezel'] if treatment in ('brilliant', 'shards', 'rough') else tint['bezel_light']) + (255,)
+        bx, by = ((rx * 1.06, ry * 1.06) if tint.get('bezel_px') is None else
+                  (rx + tint['bezel_px'] * SS, ry + tint['bezel_px'] * SS))  # a set width: a small stone's 6% is no rim
+        d.polygon([ell(cx, cy, bx, by, ang, 1, t * 2 * math.pi / 48) for t in range(48)], fill=bez)
         if treatment == 'brilliant':
             n = 8; off = math.pi / 8
             outer = [ell(cx, cy, rx, ry, ang, 1.0, off + i * 2 * math.pi / n) for i in range(n)]
@@ -142,13 +225,13 @@ def gem_layer(size, sites, treatment, seed=7):
                 j = (i + 1) % n
                 mid = np.array([(outer[i][0] + outer[j][0]) / 2 - cx, (outer[i][1] + outer[j][1]) / 2 - cy])
                 nrm = mid / (np.linalg.norm(mid) + 1e-6)
-                d.polygon([table[i], outer[i], outer[j], table[j]], fill=shade(float(-nrm @ LIGHT) * 1.0))
+                d.polygon([table[i], outer[i], outer[j], table[j]], fill=sh(float(-nrm @ LIGHT) * 1.0))
                 # split each crown facet into two by a star line for more sparkle
                 m = ((outer[i][0] + outer[j][0]) / 2, (outer[i][1] + outer[j][1]) / 2)
-                ln.line([table[i], m, table[j]], fill=(235, 250, 255, 110), width=SS)
-                ln.line([table[i], outer[i]], fill=(240, 252, 255, 150), width=SS)
-            d.polygon(table, fill=shade(0.55))
-            ln.line(table + [table[0]], fill=(250, 255, 255, 190), width=SS)
+                ln.line([table[i], m, table[j]], fill=st0 + la_(110), width=SS)
+                ln.line([table[i], outer[i]], fill=st1 + la_(150), width=SS)
+            d.polygon(table, fill=sh(0.55))
+            ln.line(table + [table[0]], fill=st2 + la_(190), width=SS)
         elif treatment == 'shards':
             d.polygon([ell(cx, cy, rx, ry, ang, 1, t * 2 * math.pi / 48) for t in range(48)], fill=(96, 150, 206, 255))
             k = 3 if rx > 9 * SS else 2
@@ -166,8 +249,8 @@ def gem_layer(size, sites, treatment, seed=7):
                 s2 = (sh2[0] + (tip[0] - basec[0]) * shoulder, sh2[1] + (tip[1] - basec[1]) * shoulder)
                 axis_b = basec; axis_s = ((s1[0] + s2[0]) / 2, (s1[1] + s2[1]) / 2)
                 lit_left = (px * LIGHT[0] + py * LIGHT[1]) > 0
-                d.polygon([sh1, s1, tip, axis_s, axis_b], fill=shade(0.75 if lit_left else -0.1))
-                d.polygon([sh2, s2, tip, axis_s, axis_b], fill=shade(-0.1 if lit_left else 0.75))
+                d.polygon([sh1, s1, tip, axis_s, axis_b], fill=sh(0.75 if lit_left else -0.1))
+                d.polygon([sh2, s2, tip, axis_s, axis_b], fill=sh(-0.1 if lit_left else 0.75))
                 ln.line([axis_b, axis_s, tip], fill=(245, 253, 255, 170), width=SS)
                 ln.line([s1, tip, s2], fill=(240, 252, 255, 120), width=SS)
         elif treatment == 'rough2':  # many irregular facets in two rings round an off-centre crown
@@ -182,12 +265,12 @@ def gem_layer(size, sites, treatment, seed=7):
                 v = np.array([(outer[i][0] + outer[j][0]) / 2 - apex[0], (outer[i][1] + outer[j][1]) / 2 - apex[1]])
                 nrm = v / (np.linalg.norm(v) + 1e-6); t = float(-nrm @ LIGHT)
                 # pavilion facet split in two triangles of different tone: more sparkle, no flat plane
-                d.polygon([mid[i], outer[i], outer[j]], fill=shade(t * 0.95 - 0.15))
-                d.polygon([mid[i], outer[j], mid[j]], fill=shade(t * 0.7 + 0.05))
-                d.polygon([crown[i], mid[i], mid[j], crown[j]], fill=shade(t * 0.6 + 0.3))
+                d.polygon([mid[i], outer[i], outer[j]], fill=sh(t * 0.95 - 0.15))
+                d.polygon([mid[i], outer[j], mid[j]], fill=sh(t * 0.7 + 0.05))
+                d.polygon([crown[i], mid[i], mid[j], crown[j]], fill=sh(t * 0.6 + 0.3))
                 ln.line([crown[i], mid[i], outer[i]], fill=(240, 252, 255, 160), width=SS)
                 ln.line([mid[i], outer[j]], fill=(225, 245, 255, 90), width=SS)
-            d.polygon(crown, fill=shade(0.8))
+            d.polygon(crown, fill=sh(0.8))
             ln.line(crown + [crown[0]], fill=(250, 255, 255, 170), width=SS)
         elif treatment == 'shards2':  # a glowing well with long two-tone shards filling it
             for k in range(12, 0, -1):    # the well: pale glowing centre to mid-blue edge, never a flat disc
@@ -208,8 +291,8 @@ def gem_layer(size, sites, treatment, seed=7):
                 s2 = (sh2[0] + (tip[0] - basec[0]) * 0.6, sh2[1] + (tip[1] - basec[1]) * 0.6)
                 axis_s = ((s1[0] + s2[0]) / 2, (s1[1] + s2[1]) / 2)
                 lit_left = (px * LIGHT[0] + py * LIGHT[1]) > 0
-                d.polygon([sh1, s1, tip, axis_s, basec], fill=shade(0.9 if lit_left else -0.75))
-                d.polygon([sh2, s2, tip, axis_s, basec], fill=shade(-0.75 if lit_left else 0.9))
+                d.polygon([sh1, s1, tip, axis_s, basec], fill=sh(0.9 if lit_left else -0.75))
+                d.polygon([sh2, s2, tip, axis_s, basec], fill=sh(-0.75 if lit_left else 0.9))
                 ln.line([basec, axis_s, tip], fill=(248, 254, 255, 190), width=SS)
                 ln.line([s1, tip, s2], fill=(240, 252, 255, 140), width=SS)
         else:  # rough: an off-centre apex and jittered outer facets
@@ -224,14 +307,14 @@ def gem_layer(size, sites, treatment, seed=7):
                 mid = np.array([(outer[i][0] + outer[j][0]) / 2 - apex[0], (outer[i][1] + outer[j][1]) / 2 - apex[1]])
                 nrm = mid / (np.linalg.norm(mid) + 1e-6)
                 t = float(-nrm @ LIGHT)
-                d.polygon([inner[i], outer[i], outer[j], inner[j]], fill=shade(t * 0.85 - 0.1))
-                d.polygon([apex, inner[i], inner[j]], fill=shade(t * 0.6 + 0.35))
-                ln.line([apex, inner[i], outer[i]], fill=(240, 252, 255, 150), width=SS)
+                d.polygon([inner[i], outer[i], outer[j], inner[j]], fill=sh(t * 0.85 - 0.1))
+                d.polygon([apex, inner[i], inner[j]], fill=sh(t * 0.6 + 0.35))
+                ln.line([apex, inner[i], outer[i]], fill=st1 + la_(150), width=SS)
         # inner glow: cold light from inside the stone
         gr = max(rx, ry) * 0.75
         for k in range(10, 0, -1):
-            r = gr * k / 10; a = int(18 + (10 - k) * (14 if treatment == 'rough2' else 9))
-            g.ellipse([cx - rx * 0.1 - r * rx / max(rx, ry), cy - r * ry / max(rx, ry), cx - rx * 0.1 + r * rx / max(rx, ry), cy + r * ry / max(rx, ry)], fill=(200, 245, 255, a))
+            r = gr * k / 10; a = int((18 + (10 - k) * (14 if treatment == 'rough2' else 9)) * tint.get('glow_gain', 1))
+            g.ellipse([cx - rx * 0.1 - r * rx / max(rx, ry), cy - r * ry / max(rx, ry), cx - rx * 0.1 + r * rx / max(rx, ry), cy + r * ry / max(rx, ry)], fill=tuple(tint['glow']) + (a,))
         # glint: a small four-point star on the lit upper-left
         gx, gy = cx - rx * 0.35, cy - ry * 0.4; s = max(rx, ry) * 0.33
         ln.polygon([(gx, gy - s), (gx + s * 0.18, gy - s * 0.18), (gx + s, gy), (gx + s * 0.18, gy + s * 0.18), (gx, gy + s), (gx - s * 0.18, gy + s * 0.18), (gx - s, gy), (gx - s * 0.18, gy - s * 0.18)], fill=(255, 255, 255, 235))
@@ -239,7 +322,7 @@ def gem_layer(size, sites, treatment, seed=7):
     halo = Image.new('RGBA', (W * SS, H * SS), (0, 0, 0, 0)); hd = ImageDraw.Draw(halo)
     for (cx, cy, rx, ry, ang) in sites:
         cx, cy, rx, ry = cx * SS, cy * SS, rx * SS, ry * SS
-        hd.ellipse([cx - rx * 1.5, cy - ry * 1.5, cx + rx * 1.5, cy + ry * 1.5], fill=(190, 240, 255, 60))
+        hd.ellipse([cx - rx * 1.5, cy - ry * 1.5, cx + rx * 1.5, cy + ry * 1.5], fill=tuple(tint['halo']) + (int(60 * tint.get('glow_gain', 1)),))
     halo = halo.filter(ImageFilter.GaussianBlur(SS * 3))
     # glow and lines lie only on the gem
     galpha = np.minimum(np.array(glow)[..., 3], np.array(lay)[..., 3])
@@ -250,11 +333,12 @@ def gem_layer(size, sites, treatment, seed=7):
     lay = lay.filter(ImageFilter.GaussianBlur(SS * 0.35))  # painterly softening, kills hard vector edges
     return lay.resize((W, H), Image.BOX)
 
-def gem_paint(src, facing, treatment):
-    im = Image.open(src).convert('RGBA')
-    sites = GEM_SITES[facing]
+def gem_paint(src, facing, treatment, coat='Blue'):
+    """src: a path or a PIL image of the coat's picture."""
+    im = (src if isinstance(src, Image.Image) else Image.open(src)).convert('RGBA')
+    sites = GEM_SITES[coat][facing]
     if not sites: return im
-    lay = gem_layer(im.size, sites, treatment)
+    lay = gem_layer(im.size, sites, treatment, tint=TINTS[coat])
     out = im.copy()
     out.alpha_composite(lay)
     # keep the shipped silhouette exactly: alpha unchanged
@@ -313,13 +397,73 @@ def render(out: Path, gem=("brilliant", "rough2"), mega=True) -> list[Path]:
     for t in gem:
         for f in FACINGS:
             p = out / f"gembug_{t}_{f}.png"
-            gem_paint(f"{GEMBUG}_{f}.png", f, t).save(p)
+            gem_paint(gem_source("Blue", f), f, t).save(p)
             paths.append(p)
     if mega:
         for f in FACINGS:
             p = out / f"megapleura_eyeless_{f}.png"
             mega_paint(f"{MEGAPLEURA}_{f}.png", f).save(p)
             paths.append(p)
+    return paths
+
+
+def render_coats(out: Path, coats=("Green", "Red", "Yellow"), treatment="brilliant") -> list[Path]:
+    """The cut he picked for Blue, painted on each other coat: gembug_<coat>_<treatment>_<facing>.png."""
+    out.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for c in coats:
+        for f in FACINGS:
+            p = out / f"gembug_{c}_{treatment}_{f}.png"
+            gem_paint(gem_source(c, f), f, treatment, coat=c).save(p)
+            paths.append(p)
+    return paths
+
+
+# head crops of each coat (canvas pixels of its own picture) for the shipped-beside-new images
+COAT_HEADS = {"Blue": {"south": (90, 40, 420, 300), "east": (300, 80, 485, 310)},
+              "Green": {"south": (78, 112, 178, 172), "east": (178, 104, 256, 184)},
+              "Red": {"south": (88, 140, 168, 182), "east": (172, 132, 248, 184)},
+              "Yellow": {"south": (196, 236, 316, 326), "east": (330, 236, 426, 324)}}
+
+
+def _on_ground(im: Image.Image) -> Image.Image:
+    bg = Image.new("RGBA", im.size, (92, 74, 62, 255))
+    bg.alpha_composite(im.convert("RGBA"))
+    return bg
+
+
+def coat_compare(coat: str, cand_dir: Path, out: Path, treatment="brilliant", width=1400) -> Path:
+    """One labelled image: a row per facing (south, east), the shipped head on the left, the new head on the right."""
+    rows = []
+    for f, box in COAT_HEADS[coat].items():
+        pair = [_on_ground(gem_source(coat, f)).crop(box),
+                _on_ground(Image.open(cand_dir / f"gembug_{coat}_{treatment}_{f}.png")).crop(box)]
+        rows.append((f, pair))
+    gap, head, lab = 12, 70, 40
+    tw = (width - gap) // 2
+    tiles = [(f, [t.resize((tw, round(t.height * tw / t.width)), Image.LANCZOS).convert("RGB") for t in pair])
+             for f, pair in rows]
+    H = head + sum(lab + p[0].height + gap for _f, p in tiles)
+    sheet = Image.new("RGB", (width, H), (22, 17, 13))
+    d = ImageDraw.Draw(sheet)
+    d.text((12, 16), f"RM_Gembug {coat}: left ships now, right brilliant-cut crystal eyes", fill=(242, 200, 130),
+           font=_font(30))
+    y = head
+    for f, pair in tiles:
+        for i, (t, name) in enumerate(zip(pair, ("ships now", "brilliant cut"))):
+            d.text((i * (tw + gap) + 12, y + 4), f"{f}: {name}", fill=(230, 220, 200), font=_font(26))
+            sheet.paste(t, (i * (tw + gap), y + lab))
+        y += lab + pair[0].height + gap
+    sheet.save(out)
+    return out
+
+
+def coats(out: Path, coats=("Green", "Red", "Yellow")) -> list[Path]:
+    """Render the coats and write one shipped-beside-new head image per coat (each under 2000 px)."""
+    cand = out / "candidates"
+    paths = render_coats(cand, coats)
+    for i, c in enumerate(coats):
+        paths.append(coat_compare(c, cand, out / f"{30 + 10 * i}_gembug_{c.lower()}_heads.png"))
     return paths
 
 
@@ -348,11 +492,13 @@ def _font(n):
 def heads_image(defname: str, stems: list, cand_dir: Path, out: Path) -> Path:
     """One labelled multi-up of the head: a row per facing, a column per picture (A ships now first)."""
     base, boxes, k = HEADS[defname]
-    cols = [("A", lambda f: f"{base}_{f}.png")] + [(s, lambda f, s=s: str(cand_dir / f"{s}_{f}.png")) for s in stems]
+    # column A is the picture before any repaint (Gembug Blue's live picture is his pick since 2026-12-04)
+    before = (lambda f: gem_source("Blue", f)) if defname == "RM_Gembug" else (lambda f: Image.open(f"{base}_{f}.png"))
+    cols = [("A", before)] + [(s, lambda f, s=s: Image.open(cand_dir / f"{s}_{f}.png")) for s in stems]
     tiles = {}
     for f, box in boxes.items():
-        for key, path in cols:
-            im = Image.open(path(f)).convert("RGBA")
+        for key, picture in cols:
+            im = picture(f).convert("RGBA")
             bg = Image.new("RGBA", im.size, (92, 74, 62, 255))
             bg.alpha_composite(im)
             c = bg.crop(box)
@@ -419,8 +565,16 @@ def main(argv=None) -> int:
     r.add_argument("--no-mega", action="store_true")
     ph = sub.add_parser("phone", help="render, then the phone pick images")
     ph.add_argument("--out", required=True)
+    co = sub.add_parser("coats", help="the picked cut on the other coats, and a shipped-beside-new head image of each")
+    co.add_argument("--out", required=True)
+    co.add_argument("--coat", nargs="*", default=["Green", "Red", "Yellow"], choices=["Green", "Red", "Yellow"])
     a = ap.parse_args(argv)
-    paths = phone(Path(a.out)) if a.cmd == "phone" else render(Path(a.out), tuple(a.gem), not a.no_mega)
+    if a.cmd == "phone":
+        paths = phone(Path(a.out))
+    elif a.cmd == "coats":
+        paths = coats(Path(a.out), tuple(a.coat))
+    else:
+        paths = render(Path(a.out), tuple(a.gem), not a.no_mega)
     for p in paths:
         print(p)
     return 0
