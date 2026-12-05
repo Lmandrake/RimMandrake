@@ -3,7 +3,8 @@
 One row for each locked bar and each effect of `plan.md` and `contracts.md`, with `built`, `partial` (what is missing is
 named) or `UNREAD` (only the live game can decide it), and where it lives. Paths are under `src/RimMandrake/Ignition/Source/`
 unless named. The census of 2026-12-03 read the plan against the code; this run built every row the census found `not
-built` and every `partial` row whose missing part was code, test first.
+built` and every `partial` row whose missing part was code, test first. Read again 2026-12-04 (in-game visit 2,
+a run that did not write it) against the sky change b7f57b81..878e9d09: rows bar_red_sun and redsun_tint updated.
 
 - `UNREAD` rows are looks and live readings; the live plan (`live_plan.md`) and the early-look save decide them.
 - `partial` rows that remain name art (its own class of work, `CLAUDE.md` §Art) or a cost that the live pass measures first.
@@ -28,7 +29,7 @@ Counts: UNREAD 6, built 107, partial 5.
 | bar_blast_wakes | bar Blast wakes | A hot blast leaves downwind smoke, soot where it reaches and new fire on exposed fuel. | built | soot, ignition and the lofted blast smoke (painted) |
 | bar_ash_recovery | bar Ash and recovery | Ash drifts onto paths; a mound marks buried supplies; clearing ash recovers them. | built | drift, path cost, plant hiding; burial through Moving Dunes' cache under the ash depth provider (Game/DunesAdapter.cs, MovingDunes DuneBurialUtility.RegisterDepthProvider) |
 | bar_black_safe | bar The black is safe | A fleeing pawn or animal retreats into cooled black when route and air are safe. | built | refuge choice on flee (Game/Black.cs BlackRefugeFor, RefugeCellAt; the pick is RM_BlackSafetyKernel.RefugePick); a running flee to a black that turned unsafe is re-routed (Game/Black.cs ReassessFlees, RM_BlackSafetyKernel.Reassess); a black district is open only if it holds ground that never burned, a regrown burned cell opens nothing (Game/Black.cs BurnedFlags, RM_BlackSafetyKernel.OpenGroundCell) |
-| bar_red_sun | bar Red sun | Sky and light on water warm toward red with smoke and clear as it disperses. | built | Game/HeatAshSky.cs:TickSky,UpdateSky,TintSky,Patch_SkyManager_CurrentSkyTarget |
+| bar_red_sun | bar Red sun | Sky and light on water warm toward red with smoke and clear as it disperses. | built | Game/HeatAshSky.cs:TickSky,UpdateSky,TintSky,Patch_SkyManager_CurrentSkyTarget; the sky follows the pall's cover of the map's sky (Kernel/RM_SkyKernel.cs PallCover, CellCover, MapRedness: the mean per-cell cover, CoverScale 0.10), so a fire's own bank leaves the sky readable and a broad pall reddens it (SelfTest/SkyTests.cs; c98c4c4f) |
 | bar_heat_shimmer | bar Heat shimmer | Shimmer over a sunny hot surface and over a fire, stove or smelter indoors. | built (look UNREAD: needs a live view) | Game/HeatAshSky.cs:WriteSourceHeat,TickShimmer,ThrowShimmer |
 | bar_mod_settings | bar Mod Settings | Switch off effects one by one and keep playing with all off. | built | RM_IgnitionSettings.cs:ToKernelSettings; per-tick S.*Enabled gates |
 | bar_fight_shelter_recover | bar Fight, shelter and recover | Read a turning fire, pull a crew into clean air, reclaim supplies after the ash. | built | the rows above |
@@ -93,7 +94,7 @@ Counts: UNREAD 6, built 107, partial 5.
 | cover_baseline | plan Vanilla smoke baseline | Ignition smoke joins vanilla's single BlindSmoke factor and LOS validator once; exemptions kept; four line cases checked. | built | Game/Cover.cs (3 patches) |
 | gas_drift | plan Plumes | Vanilla gas moves with local wind, conservatively, keeping identity and decay. | built | Game/Fan.cs:TickGasDrift; RM_GasDriftRule |
 | gas_fan | plan Plumes | Powered large fans make bounded motion where they face; corridor clears through a real exhaust; sealed outlet keeps mass; no oxygen system. | built | Game/Fan.cs:RM_CompGasFan |
-| redsun_tint | plan Red sun | Pall density along the light path moves sun, sky and lit water to amber then red; recovers; glow, shadows and growth untouched. | built | Game/HeatAshSky.cs:TickSky,TintSky,UpdateSky |
+| redsun_tint | plan Red sun | Pall density along the light path moves sun, sky and lit water to amber then red; recovers; glow, shadows and growth untouched. | built | Game/HeatAshSky.cs:TickSky,TintSky,UpdateSky; the sunlight on the ground under a thick local bank goes amber to red per cell (RM_SkyKernel.GroundTint, drawn under the smoke's own Gas layer in TintSky so the smoke keeps its grey; cc57935b); fixture RM_IgnitionFixture_PallScript stages a 61 x 61 Overhead pall (878e9d09) |
 | ash_fall | plan Ash | Declared ash storm falls and drifts with wind; sparse saved layer beside sand/water/snow. | built (fall entry fixture-only) | Game/HeatAshSky.cs:RegisterAshFall,EmitAsh,ExposeAsh |
 | ash_height | plan Ash | Use actual ash surface height for drawing and movement. | partial: movement and plant hiding read the depth; the draw is vanilla ash filth from a visible depth, not by height | art owed: plan.md names ash states as art needing design time |
 | ash_plants | plan Ash | Ordinary ash leaves grass; hides very small and, deep, low plants; plants live on. | built | Game/Patches.cs Plant.Print; RM_AshKernel.HidesPlant (a very small sown plant hides under visible ash whatever show-through depth another mod gave it; Game/HeatAshSky.cs) |
