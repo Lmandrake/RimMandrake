@@ -13,7 +13,9 @@ import io
 import os
 import sys
 
-R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+# a test process: never the live control store, nor SteveDesktop's pushed snapshot (which hid a missing RM_CONTROL_DB)
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")
+R =os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 REPO = os.path.abspath(os.path.join(R, "..", "..", ".."))
 for _p in (R, os.path.join(REPO, "src", "RimMandrake", "Utils")):
     if _p not in sys.path:
