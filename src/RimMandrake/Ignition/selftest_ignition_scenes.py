@@ -270,6 +270,35 @@ class FixtureKindTests(unittest.TestCase):
         self.assertEqual(missing, [], "fixture kinds with no Fixtures.cs case (the fixture does nothing): %s" % missing)
 
 
+class AshPayloadOutsideHomeTests(unittest.TestCase):
+    """Ash keeps Moving Dunes' sand eligibility (plan.md §Scope): no item in the home area is buried. A scene whose
+    payload (PAY) stands outside every RM_IgnitionFixture_OutsideHome rect stages a stack that the mod rightly leaves
+    loose, and its burial row reads FAIL for the site (sc_whole_fire, in-game visit 2, 2026-12-04: PAY (35, 17) beside
+    OutsideHome (14, 11), which covers x -6..34)."""
+
+    def test_every_payload_cell_is_out_of_the_home_area(self):
+        spec = importlib.util.spec_from_file_location("ign_fixture_defs", os.path.join(HERE, "make_fixture_defs.py"))
+        D = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(D)
+        f = D.F["RM_IgnitionFixture_OutsideHome"]
+        hw, hh = f["w"] // 2, f["h"] // 2                    # centred: 41 x 41 covers centre +-20
+        seen, home = 0, []
+        for path in sorted(glob.glob(os.path.join(HERE, "scenes", "sc_*.py"))):
+            m = load(path)
+            pay = getattr(m, "PAY", None)
+            if pay is None:
+                continue
+            cells = [c for _d, c in pay.values()] if isinstance(pay, dict) else [pay]
+            centres = getattr(m, "HOME_CLEAR", None) or []
+            centres = [centres] if isinstance(centres, tuple) else list(centres)
+            for c in cells:
+                seen += 1
+                if not any(abs(c[0] - x) <= hw and abs(c[1] - z) <= hh for x, z in centres):
+                    home.append("%s PAY %s (OutsideHome at %s)" % (m.SCENE, c, centres))
+        self.assertGreater(seen, 0, "no scene stages a PAY: the test reads nothing")
+        self.assertEqual(home, [], "payload cells left in the home area (ash rightly buries none): %s" % home)
+
+
 class ReadingRegressions(unittest.TestCase):
     def test_only_refuses_unknown_scene_ids(self):
         from contextlib import redirect_stderr, redirect_stdout
@@ -1022,6 +1051,7 @@ def main(argv=None):
         live = {row["id"] for row in table["tests"].values() if row["kind"] == "live_minimal"}
         problems.extend("%s: live test in test_table.json has no scenes.json entry" % sid for sid in sorted(live - set(want)))
     checks = unittest.TestSuite([unittest.defaultTestLoader.loadTestsFromTestCase(FixtureKindTests),
+                                 unittest.defaultTestLoader.loadTestsFromTestCase(AshPayloadOutsideHomeTests),
                                  unittest.defaultTestLoader.loadTestsFromTestCase(ReadingRegressions),
                                  unittest.defaultTestLoader.loadTestsFromTestCase(DenseTests),
                                  unittest.defaultTestLoader.loadTestsFromTestCase(SoundDefTests)])

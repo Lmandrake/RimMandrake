@@ -4,8 +4,8 @@ supplies after the ash settles."
 Staged on soil: a grass bank (x 4..18, z 4..23) with a two-cell gravel break (x 19..20, z 4..18) and a far grass bank
 beyond it (x 21..23); RM_IgnitionFixture_WindScript_TurnNorth (toward +x, toward +z from +1500); a lighter who lights the
 bank at (8, 11) (RM_IgnitionLightFire) and is then held at (1, 11); a crew of two held with Wait north of the bank at
-(10, 25) and (12, 25), in the turned plume; RM_IgnitionFixture_OutsideHome at (14, 11) keeps x -6..34 out of the home
-area (nobody beats the fire; the stack at x 35 stays in it); two matched granite refuges with a roof each
+(10, 25) and (12, 25), in the turned plume; RM_IgnitionFixture_OutsideHome at (19, 14) keeps x -1..39 out of the home
+area (nobody beats the fire, and ash may bury the stack at x 35: it buries nothing in the home area); two matched granite refuges with a roof each
 (RM_IgnitionFixture_RoofRoomWhole): refuge A's clean entry is open (door west), refuge B's same entry is shut (a wall) so
 its only door is on the far side (the shut-entry control); a marked steel stack under a declared ash fall
 (RM_IgnitionFixture_AshPlumeWhole) north of it; a tar source (RM_IgnitionFixture_TarSmoke) declared only at +2600, its
@@ -78,7 +78,9 @@ INSIDE = {"A": [(28, 20), (30, 22)], "B": [(28, 6), (30, 8)]}
 # In the turned plume, north of the bank (pass 1 held them at x 24 east of it: smoke 0.008 there at P1, under the
 # kernel's harmful-air floor 0.05, so the dose stayed 0 and staged_exposed read INVALID).
 CREW = {"A": (10, 25), "B": (12, 25)}
-HOME_CLEAR = (14, 11)                                # OutsideHome: x -6..34, z -9..31 (41 x 41 centred); PAY x 35 stays home
+HOME_CLEAR = (19, 14)                                # OutsideHome: x -1..39, z -6..34 (41 x 41 centred) holds the 40 x 30
+# station whole, PAY included: ash buries nothing in the home area (repair 2026-12-04, visit 2: at (14, 11) the fixture
+# covered x -6..34, the stack at x 35 stayed home and loose, and mound_marks_payload read FAIL for the site)
 TAR, TAR_PROBE = (2, 26), (2, 27)
 PLUME, PAY = (35, 14), (35, 17)
 ANCHORS = {"anchor_a": (0, 29), "anchor_b": (39, 29)}
