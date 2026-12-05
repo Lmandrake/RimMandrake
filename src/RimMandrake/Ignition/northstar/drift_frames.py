@@ -27,7 +27,10 @@ def main():
     con = K.standard_contract("Ignition smoke-drift look: frames of the saved column while it runs (a look, no bar)",
                               ["corner_chunk"], ticks=1)
     log = {"frames": {}}
-    with scene.open(game, contract=con, needs={"mods": [K.S.MOD], "map": D.SAVE, "calm": "standard"}) as s:
+    with scene.open(game, contract=con, needs={"mods": [K.S.MOD], "map": D.SAVE}) as s:
+        # no calm: the harness calm (clear=true) removes every game condition and fire, the smoky-sky sign and the
+        # grass fire with them (2026-12-05 run: "game_conditions: 1 found [RM_SmokySky]", "fires: 280 found"); the owner
+        # loads this save as it is
         s.stage(station=(0, 0, 3, 3), things={"corner_chunk": dict(thing="Wall", at=(1, 2), stuff="BlocksGranite", faction="none")})
         log["sky"] = D.sky(s)
         print("SKY %s" % json.dumps(log["sky"], default=str)[:400], flush=True)
@@ -40,6 +43,8 @@ def main():
                 p = str(getattr(s.shot(rect=D.rect(row), name="f%04d_%s" % (t, row), zoom=D.ZOOM), "path", ""))
                 log["frames"].setdefault(row, []).append({"tick": t, "path": p})
                 print("FRAME %s +%d %s" % (row, t, p), flush=True)
+        log["sky_end"] = D.sky(s)
+        print("SKY_END %s" % json.dumps(log["sky_end"], default=str)[:400], flush=True)
         log["cost"] = D.scalars(s, D.PAINT)
         folder = s.run_dir
     with open(os.path.join(folder, "drift_frames.json"), "w", encoding="utf-8") as f:
