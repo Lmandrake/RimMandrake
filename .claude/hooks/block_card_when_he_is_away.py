@@ -37,20 +37,37 @@ def is_conductor_window(env):
     return (env.get("AGENT_SEAT") or "").strip().upper() == SEAT and not (env.get("RM_ROLE_UNIT") or "").strip()
 
 
-def _answered_card(rec):
-    """A card that he answered: a tool result whose toolUseResult carries his answers. A refused card carries none."""
+def _content_blocks(rec):
+    msg = rec.get("message")
+    content = msg.get("content") if isinstance(msg, dict) else None
+    return (block for block in content if isinstance(block, dict)) if isinstance(content, list) else ()
+
+
+def _answered_card(rec, card_ids):
+    """Count answers attached to a preceding AskUserQuestion call."""
     tur = rec.get("toolUseResult")
-    return rec.get("type") == "user" and isinstance(tur, dict) and bool(tur.get("answers"))
+    return (
+        rec.get("type") == "user"
+        and isinstance(tur, dict)
+        and bool(tur.get("answers"))
+        and any(
+            block.get("type") == "tool_result"
+            and isinstance(block.get("tool_use_id"), str)
+            and block["tool_use_id"] in card_ids
+            for block in _content_blocks(rec)
+        )
+    )
 
 
 def last_act(path, peers):
     """-> (epoch of his last act or None, how many lines did not parse). Raises OSError when the file cannot be read."""
     import seat_restart as SR
     best, bad = None, 0
+    card_ids = set()
     with open(path, "rb") as f:
         for raw in f:
-            if b'"user"' not in raw and b"queued_command" not in raw:
-                continue                    # an assistant or system line is never his act; skip its parse
+            if b'"user"' not in raw and b"queued_command" not in raw and b'"AskUserQuestion"' not in raw:
+                continue                    # skip lines without a prompt, result, or card call
             try:
                 r = json.loads(raw)
             except ValueError:
@@ -58,8 +75,14 @@ def last_act(path, peers):
                 continue
             if not isinstance(r, dict) or r.get("isSidechain"):
                 continue
+            if r.get("type") == "assistant":
+                for block in _content_blocks(r):
+                    if (block.get("type") == "tool_use" and block.get("name") == "AskUserQuestion"
+                            and isinstance(block.get("id"), str)):
+                        card_ids.add(block["id"])
+                continue
             u = SR._queued_as_user(r) or (r if r.get("type") == "user" else None)
-            if (u and SR._is_human_input(u, peers)) or _answered_card(r):
+            if (u and SR._is_human_input(u, peers)) or _answered_card(r, card_ids):
                 t = SR._ts((u or r).get("timestamp"))
                 if t is not None and (best is None or t > best):
                     best = t

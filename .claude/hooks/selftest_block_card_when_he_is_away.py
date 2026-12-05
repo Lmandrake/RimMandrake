@@ -51,6 +51,11 @@ def ring(t):
             "message": {"role": "user", "content": "<task-notification>\n<summary>run ended</summary>"}}
 
 
+def tool_call(t, name):
+    return {"type": "assistant", "timestamp": iso(t), "message": {"role": "assistant", "content": [
+        {"type": "tool_use", "id": "toolu_x", "name": name, "input": {}}]}}
+
+
 def card_answer(t):
     return {"type": "user", "timestamp": iso(t), "toolUseResult": {"questions": [{"question": "Q?"}],
                                                                    "answers": {"Q?": "A"}},
@@ -61,7 +66,7 @@ def card_answer(t):
 def refused_card(t):
     """A card that a hook refused: its tool_result is an error and carries no answers."""
     return {"type": "user", "timestamp": iso(t), "toolUseResult": "Error: PreToolUse:AskUserQuestion hook error",
-            "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_y", "is_error": True,
+            "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_x", "is_error": True,
                                                      "content": "PreToolUse:AskUserQuestion hook error: Blocked"}]}}
 
 
@@ -108,12 +113,21 @@ def t_card_passes_when_he_is_here():
 
 
 def t_card_answer_counts_as_his_act():
-    rc, _ = hook(payload(transcript("answered.jsonl", [typed(NOW - 7200), card_answer(NOW - 40)])))
+    rc, _ = hook(payload(transcript("answered.jsonl", [typed(NOW - 7200), tool_call(NOW - 50, "AskUserQuestion"), card_answer(NOW - 40)])))
     check("card-answer-counts-as-his-act", rc == 0, "rc=%s" % rc)
 
 
+def t_other_tool_answers_are_not_his_act():
+    result = card_answer(NOW - 40)
+    result["toolUseResult"] = {"answers": {"status": "ready"}}
+    result["message"]["content"][0]["content"] = '{"answers":{"status":"ready"}}'
+    p = transcript("other_tool.jsonl", [typed(NOW - 720), tool_call(NOW - 50, "mcp__example__get_status"), result])
+    rc, _ = hook(payload(p))
+    check("other-tool-answers-are-not-his-act", rc == 2, "rc=%s" % rc)
+
+
 def t_refused_card_is_not_his_act():
-    rc, _ = hook(payload(transcript("refused.jsonl", [typed(NOW - 7200), refused_card(NOW - 40)])))
+    rc, _ = hook(payload(transcript("refused.jsonl", [typed(NOW - 7200), tool_call(NOW - 50, "AskUserQuestion"), refused_card(NOW - 40)])))
     check("refused-card-is-not-his-act", rc == 2, "rc=%s" % rc)
 
 
@@ -124,7 +138,9 @@ def t_queued_message_counts_as_his_act():
 
 def t_machine_input_is_not_his():
     rc, _ = hook(payload(transcript("machine.jsonl", [typed(NOW - 900), ring(NOW - 10)])))
-    check("machine-input-is-not-his", rc == 2, "rc=%s" % rc)
+    sdk = typed(NOW - 10, text="Continue the queued work.", source="sdk")
+    rc_sdk, _ = hook(payload(transcript("sdk.jsonl", [typed(NOW - 900), sdk])))
+    check("machine-input-is-not-his", rc == 2 and rc_sdk == 2, "notification rc=%s sdk rc=%s" % (rc, rc_sdk))
 
 
 def t_no_message_of_his_is_away():
@@ -188,7 +204,8 @@ def t_line_is_five_minutes():
 
 def main():
     for fn in (t_card_stopped_when_he_is_away, t_refusal_names_both_ways_on, t_card_passes_when_he_is_here,
-               t_card_answer_counts_as_his_act, t_refused_card_is_not_his_act, t_queued_message_counts_as_his_act,
+               t_card_answer_counts_as_his_act,
+               t_other_tool_answers_are_not_his_act, t_refused_card_is_not_his_act, t_queued_message_counts_as_his_act,
                t_machine_input_is_not_his, t_no_message_of_his_is_away, t_unreadable_transcript_says_could_not_look,
                t_malformed_line_is_skipped, t_only_the_conductor_window, t_other_tools_and_bad_input_pass,
                t_real_card_of_2026_12_05_is_stopped, t_real_transcript_passes_30s_after_his_answer,
