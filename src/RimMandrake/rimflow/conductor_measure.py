@@ -21,6 +21,7 @@ import os
 import re
 import statistics
 import sys
+from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -62,7 +63,7 @@ def day_bound(s, end=False):
     if s is None:
         return None
     if re.fullmatch(r"\d{4}-\d\d-\d\d", s):
-        d = dt.datetime.strptime(s, "%Y-%m-%d").replace(tzinfo=PST)
+        d = dt.datetime.strptime(s, "%Y-%m-%d").replace(tzinfo=ZoneInfo("America/Los_Angeles"))
         return (d + dt.timedelta(days=1) if end else d).astimezone(UTC)
     t = dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
     return (t if t.tzinfo else t.replace(tzinfo=UTC)).astimezone(UTC)

@@ -37,7 +37,9 @@ def reading(root, mod, version=None):
     try:
         with open(p, encoding="utf-8") as f:
             d = json.load(f)
-        rows = list(d["stops"])
+        rows = d["stops"]
+        if not isinstance(rows, list):
+            raise ValueError("stops must be a JSON array")
     except (OSError, ValueError, KeyError, TypeError) as e:
         return {"could_not_look": "%s: %s: %s" % (os.path.relpath(p, root), type(e).__name__, e)}
     if version and str(d.get("version")) != str(version):

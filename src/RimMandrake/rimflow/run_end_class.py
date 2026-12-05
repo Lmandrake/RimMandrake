@@ -22,9 +22,9 @@ RULE = 1
 QUIET, READ = "quiet", "read"
 LEFT_OPEN = re.compile(r"(?i)\bLEFT OPEN:")
 OWED = re.compile(r"\bOWED\b")
-FOR_HIM = re.compile(r"(?i)\b(?:for (?:his|the owner'?s) (?:look|review|walk|ruling|answer|card|eyes)"
-                     r"|ready for (?:his|the owner'?s) (?:look|review)|(?:a|the|his) (?:review )?sheet (?:for him|is served)"
-                     r"|needs? (?:his|the owner'?s) (?:look|ruling|answer|act))")
+FOR_HIM = re.compile(r"(?i)\b(?:for (?:his|the owner['’]?s) (?:look|review|walk|ruling|answer|card|eyes)"
+                     r"|ready for (?:his|the owner['’]?s) (?:look|review)|(?:a|the|his) (?:review )?sheet (?:for him|is served)"
+                     r"|needs? (?:his|the owner['’]?s) (?:look|ruling|answer|act))")
 FOR_HIM_TOO = re.compile(r"(?i)\b(?:bring|show|tell|ask|point) him\b")
 NOT_LIVE = re.compile(r"(?i)\b(?:must (?:be )?restart(?:ed)?|needs? a restart|must be (?:deployed|synced)"
                       r"|is not (?:yet )?(?:running|live|deployed)|not yet (?:running|live|deployed)"

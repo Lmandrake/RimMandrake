@@ -70,6 +70,9 @@ def t_an_end_that_needs_reading_names_why():
     u = "rm-detached-bench-lanterndeeps-sheet-art-redo-1-1796395880"
     k, why = R.classify(finish(u, "success (exited 0)", "done", u, LANTERN))
     check(k == R.READ and any("for the owner" in w for w in why), "the real art end reads: something for him", (k, why))
+    k, why = R.classify(finish(u, "success (exited 0)", "done", u, "The sheet is ready for the owner’s review."))
+    check(k == R.READ and any("for the owner" in w for w in why),
+          "an owner review with a typographic apostrophe reads", (k, why))
     u = "rm-detached-bench-x-2"
     cases = [
         (dict(owed="its item is open and it said nothing"), "OWED"),

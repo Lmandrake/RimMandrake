@@ -7,13 +7,16 @@ RIMMANDRAKE_BUILD_CONDUCTOR_REBUILD_STEPS_FOUR_A_SIX_AND_SEVEN.
 
     python3 src/RimMandrake/rimflow/selftest_pipeline_stops.py
 """
+import contextlib
 import datetime as dt
+import io
 import json
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -56,6 +59,14 @@ def t_count_reads_the_record():
         plant(t, "Z", "0.1.0", [])
         z = PS.reading(t, "Z", "0.1.0")
         check(z and z["count"] == 0 and PS.line_text(z, short=True) == "0 stops", "an empty record is a measured 0", z)
+        plant(t, "BadStops", "0.1.0", raw='{"mod":"BadStops","version":"0.1.0","stops":{}}')
+        with patch.object(PS, "ROOT", t), contextlib.redirect_stdout(io.StringIO()) as output:
+            malformed_rc = PS.main(["count", "BadStops"])
+            empty_rc = PS.main(["count", "Z"])
+        check(malformed_rc == 2 and "COULD NOT LOOK" in output.getvalue() and "stops" in output.getvalue(),
+              "a stops object exits 2 with the cause", (malformed_rc, output.getvalue()))
+        check(empty_rc == 0 and "0 pipeline stops" in output.getvalue(),
+              "an empty stops array exits 0", (empty_rc, output.getvalue()))
         plant(t, "B", "0.1.0", raw="{bad")
         check((PS.reading(t, "B") or {}).get("could_not_look"), "a record that cannot be parsed reads could not look")
         plant(t, "C", "0.1.0", [row(source="")])
@@ -130,6 +141,11 @@ def t_a_range_takes_the_log_entries_in_it():
     check("a second line" in es[0]["text"], "a line in no form continues the entry above it", es[0]["text"])
     check(any(e["ts"] == dt.datetime(2026, 12, 5, 3, 59, tzinfo=UTC) for e in es),
           "a Pacific day as --until takes the whole day (7:59 PM PST 12-04 is in)")
+    summer = CM.entries(["2026-07-05T06:59:59Z — last entry of July 4",
+                         "2026-07-05T07:30:00Z — first entry of July 5"],
+                        until=CM.day_bound("2026-07-04", end=True))
+    check([e["body"] for e in summer] == ["last entry of July 4"],
+          "a summer Pacific day ends at midnight daylight time", summer)
     check(CM.entries(LOG_LINES, CM.day_bound("2027-01-01"), None) == [], "a range with no entry reads 0 entries")
     t = tempfile.mkdtemp(prefix="cm_log_")
     try:
