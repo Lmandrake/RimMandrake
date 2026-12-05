@@ -25,9 +25,8 @@ ArchBig and ArchSmall both FREE. Item homed as art (2026-12-02), so the game wor
 - c1ac861e6b1 heads round 2: a fresh judge passed 18 of 18 cells (design/Jawa/desert_wraps_judging/2026-12-05_heads_round2.md).
 - Remainder filed and parked for the owner: RIMMANDRAKE_DRESS_DEEP_DESERT_KINDS_IN_UNAFFORDABLE_WRAPS (faction work).
 
-## Game state
-ArchSmall held by BENCH (game_lock), tier xenotypes (swap owner BENCH-desertwraps), StarWarsRaces and Armoury deployed
-from this clone. Driver: Transient/dw_portraits.py (phases wraps, heads, heads_nobeard, control, heads_r2).
-
-## Next
-Fresh reader of the code fix; close with --remainder RIMMANDRAKE_DRESS_DEEP_DESERT_KINDS_IN_UNAFFORDABLE_WRAPS.
+## End state
+DESERT_WRAPS_ART_COMMISSION_1 CLOSED at 3465fa8e230 (ledger aa1ea7067ee), remainder
+RIMMANDRAKE_DRESS_DEEP_DESERT_KINDS_IN_UNAFFORDABLE_WRAPS (blocked, kind owner: faction work). Fresh reader of 64eacd52713:
+2 PASS, 3 repaired by the reader (74e69e18ed0); refit --src polish f4327f54f49. ArchSmall stopped and released; its
+ModsConfig stays on tier xenotypes (swap owner BENCH-desertwraps). Nothing of this bundle is open.
