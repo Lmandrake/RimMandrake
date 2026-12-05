@@ -1,7 +1,7 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":16938,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008} body_sha256=48140d92e11c23827ba34e99736a0e1b15aedf958b576939abe06c5b22f08b74 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":17581,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008} body_sha256=55cf0a1639c2cffb3f9ec9503d4051c242fd3078650ca3a8083ee45d9d029c79 -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 179 events in 10 shards · reducer 1
-holder lease run-1796443741, token 12, last active 2026-12-05T06:59:58Z
+version 0.1.0 · stage in_game · 181 events in 10 shards · reducer 1
+holder lease run-1796467536, token 13, last active 2026-12-05T10:47:03Z
 holder session f62bf2e9-f413-4219-a8ab-4b6e3e9a5f3f, context 499086 of ceiling 400000 — ROTATE DUE
 
 ## Last checkpoint (HOLDER.run-1796443741, 2026-12-05T06:59:46Z)
@@ -100,6 +100,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 179 events (views/history.md; never read whole)
+- the full history: 181 events (views/history.md; never read whole)
 
-cursor: t=2026-12-05T07:08:05Z.1796454485571874832 (modledger.py since --mod Ignition t=2026-12-05T07:08:05Z.1796454485571874832 prints what changed after this packet)
+cursor: t=2026-12-05T10:47:03Z.1796467623704353060 (modledger.py since --mod Ignition t=2026-12-05T10:47:03Z.1796467623704353060 prints what changed after this packet)
