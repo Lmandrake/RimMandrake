@@ -26,10 +26,19 @@ The evidence behind these lines, and the old lines that are no longer true, are 
 |---|---|---|
 | **Loose PNGs**: `<mod>/<contentDir>/Textures/…` | most mod art | walk the filesystem |
 | **AssetBundles**: `<mod>/<version>/AssetBundles/<name>` (a DLC has no version folder) | some mods, all DLC | UnityPy |
-| **`RimWorldWin64_Data/resources.assets`** | 🔴 **all base-game art** | UnityPy |
+| **`RimWorldWin64_Data/resources.assets`** | 🔴 **all base-game art, RimWorld 1.6 and earlier** | UnityPy |
+| **`Assets.zip`** at the install root (Core) and `Data/<DLC>/Assets.zip` | 🔴 **all base-game and DLC art, RimWorld 1.7** | see below |
 
-- 🔴 **Core ships no `Textures/` folder AND no `AssetBundles/`.** Vanilla art is in `resources.assets` under the game
-  install.
+- 🔴 **Core ships no `Textures/` folder AND no `AssetBundles/`.** On 1.6, vanilla art is in `resources.assets` under the
+  game install.
+- 🔴 **RimWorld 1.7 (the Waylith engine, `RimWorld.exe`) has no `resources.assets` and no DLC AssetBundles.** Its art is
+  `Resources/Textures/<texPath>.png.dds.split` (Core) and `Textures/<texPath>.png.dds.split` (DLC) entries in zstd-compressed
+  `Assets.zip` files. WSL `python3` opens the zip; Windows `python.exe` 3.13 refuses the compression method. The entry
+  has a BC7 DDS header but a custom data layout: Pillow decodes it to noise. No tool here decodes it yet. The entry
+  NAMES still list every texture and every Graphic_Random variant. Measured 2026-12-05 on 1.7.5028 (item
+  RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM). For pictures, use the 1.6 extraction cache
+  (`observed/inventory/bundle_textures` on the D: mirror) or a 1.6 install's leftover `Data/<DLC>/AssetBundles`, and
+  say that the picture is the 1.6 one.
 - An extractor that reads only bundles still leaves every vanilla item blank. The blank looks like a bug in your
   resolver (the code that turns a texPath into a file). The actual cause is a missing source.
 - ⛔ **`resources.assets` exists only where the game is installed: the Windows machines, Archmagi and SteveDesktop.**

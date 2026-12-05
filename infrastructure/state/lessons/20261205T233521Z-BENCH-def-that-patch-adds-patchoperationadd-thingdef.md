@@ -1,0 +1,3 @@
+A def that a patch adds (PatchOperationAdd of a ThingDef with a ParentName) inherits the parent's texPath; when its own art is installed later, the def still draws the parent's placeholder until the patch names the new texPath. art.py variants shows such art as 'slots: (none in our defs)'. RUT_FallLineWreckHull/Carapace drew the vanilla ShipChunk for two months with their renders installed beside them. Before you queue art for a def that draws a borrowed texture, run art.py variants <defName> and artpipe_state.py find <defName>.
+item: RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM
+home: skills/rimworld-review-sheets
