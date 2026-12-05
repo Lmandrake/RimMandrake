@@ -3807,8 +3807,8 @@ and each road back cost 44.5 to 56.5 h (`design/specs/2026-11-29-one-week-of-mod
   - Each fault that he names is its own finding (`early_look.py looked <Mod> --findings "..." --fault "..." --fault
     "..."`). A later look adds its faults beside the open ones. A resolve closes every fault named before it.
   - The Dispatch tick starts the batch fix at once, also while the visit's in-game driver is live. The driver's pass
-    goes on, on the deployed build. The fixer does not deploy and does not take the driver's game. A pass that the fix
-    touches runs again only for the scenes that the fix touches.
+    goes on, on the deployed build. The fixer does not deploy and does not take the driver's game. After the fix
+    lands, the visit runs again only the in-game checks whose inputs the fix changed.
   - The Maturation page shows each open fault under its mod, with the hours since he named it.
   - "No hold" applies to the stages and to a pass already running. The later order of 2026-12-05 (the bullet above)
     still holds the next counted pass until the resolve.
