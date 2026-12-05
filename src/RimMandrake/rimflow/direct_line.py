@@ -14,6 +14,7 @@ is FLAGGED (nobody reads it again), READ in a sealed record, or covered by a sea
 """
 import os
 import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -34,15 +35,16 @@ class CouldNotLook(Exception):
     """A read that could not be made. Never read as "nothing owed"."""
 
 
-def git(root, *args):
+def git(root, *args, preserve_output=False):
     try:
-        p = subprocess.run(("git",) + args, cwd=str(root), capture_output=True, text=True, timeout=GIT_TIMEOUT_S)
+        p = subprocess.run(("git",) + args, cwd=str(root), capture_output=True, timeout=GIT_TIMEOUT_S)
     except (OSError, subprocess.SubprocessError) as e:
         raise CouldNotLook("git %s: %s" % (" ".join(args[:2]), e))
     if p.returncode != 0:
         raise CouldNotLook("git %s exited %s: %s" % (" ".join(args[:2]), p.returncode,  # cut-ok: a printed reason
-                                                     (p.stderr or "").strip()[:200]))       # cut-ok: a printed reason
-    return p.stdout.strip()
+                                                     os.fsdecode(p.stderr).strip()[:200]))       # cut-ok: a printed reason
+    out = os.fsdecode(p.stdout)
+    return out if preserve_output else out.strip()
 
 
 def is_sha(text):
@@ -51,8 +53,9 @@ def is_sha(text):
 
 def changed_paths(root, sha):
     """-> the repo paths the commit `sha` changed (against its first parent). Raises CouldNotLook."""
-    out = git(root, "diff-tree", "--no-commit-id", "--name-only", "-r", "--root", "-m", "--first-parent", sha)
-    return list(dict.fromkeys(p for p in out.splitlines() if p.strip()))
+    out = git(root, "diff-tree", "--no-commit-id", "--name-only", "-z", "-r", "--root", "-m", "--first-parent",
+              sha, preserve_output=True)
+    return list(dict.fromkeys(p for p in out.split("\0") if p))
 
 
 def code_paths(paths):
@@ -92,7 +95,7 @@ def read_owed(root, sha, to_read=None):
 
 
 def read_command(sha, paths):
-    return "python3 src/RimMandrake/rimflow/fresh_reader.py read --fix %s %s" % (sha, " ".join(paths))
+    return "python3 src/RimMandrake/rimflow/fresh_reader.py read --fix %s %s" % (sha, shlex.join(paths))
 
 
 def mint_id(line, known):

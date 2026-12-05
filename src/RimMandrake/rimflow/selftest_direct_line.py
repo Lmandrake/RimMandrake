@@ -11,6 +11,7 @@ subprocess against a throwaway ledger (RIMFLOW_LEDGER / RIMFLOW_ITEMS). Written 
 """
 import json
 import os
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -131,6 +132,14 @@ def t_filer_owns_reads_the_mark_and_the_window_claim():
     chk(lambda: LS.filer_owns({"kind": "bug", "state": "proposed", "window_claim": True}) is None,
         "filer_owns: a window claim that no longer holds (the item went back to proposed) holds nothing")
     chk(lambda: bool(LS.filer_owns({"kind": "owed"})), "control: an owed act stays its filer's own")
+    cfg = {"shape_from": NOW - 86400}
+    for iid in ("D", "B", "C"):
+        chk(lambda i=iid: not LS.due(LS.facts(w[i]), cfg, NOW)[0],
+            "Shape status facts keep held item %s off intake" % iid)
+    released = fold([filed("D", kind="direct"),
+                     ev("BENCH", "note", "D", "2026-12-05T10:02:00Z", text="DIRECT LINE RELEASED: to the lane")])
+    chk(lambda: LS.due(LS.facts(released["D"]), cfg, NOW)[0],
+        "Shape status facts keep a released direct line eligible for intake")
 
 
 def t_the_maturation_tick_starts_nothing_on_a_direct_line():
@@ -190,13 +199,15 @@ def _git(cwd, *a):
 
 
 def toy_repo(td):
-    """-> (repo, {"text": sha, "code": sha, "local": sha}): a docs-only commit and a code commit on origin/main, and a
-    docs-only commit that origin/main does not hold."""
+    """-> (repo, {"text": sha, "code": sha, "quoted": sha, "local": sha}): a docs-only commit and two code commits
+    on origin/main, and a docs-only commit that origin/main does not hold."""
     repo = os.path.join(td, "repo")
     os.makedirs(repo)
     _git(repo, "init", "-q")
+    _git(repo, "config", "core.quotePath", "true")
     shas = {}
-    for name, path, body in (("text", "notes.md", "the plume\n"), ("code", "tool.py", "print(1)\n")):
+    for name, path, body in (("text", "notes.md", "the plume\n"), ("code", "tool.py", "print(1)\n"),
+                             ("quoted", "café.py", "print(2)\n")):
         with open(os.path.join(repo, path), "w") as f:
             f.write(body)
         _git(repo, "add", path)
@@ -274,6 +285,18 @@ def t_the_cli_opens_and_closes_a_direct_line_in_one_line_each():
             evs, w = world(td)
             chk(lambda: rc == 2 and w.items[op[0]].state != "done" and "not on origin/main" in out,
                 "direct close with a local sha: the line stays open, publish first (rc %s; %s)" % (rc, (err or out)[-200:]))
+
+        rc, _, _ = cli(td, "direct", "open", "fix the café tool", git_cwd=repo)
+        evs, _ = world(td)
+        quoted = [e["id"] for e in evs if e.get("event") == "file" and e.get("title") == "fix the café tool"]
+        chk(lambda: rc == 0 and len(quoted) == 1, "direct open: the café tool line is filed")
+        if quoted:
+            rc, out, err = cli(td, "direct", "close", quoted[0], shas["quoted"], git_cwd=repo)
+            _, w = world(td)
+            command = next((line.strip() for line in out.splitlines() if "fresh_reader.py read --fix" in line), "")
+            chk(lambda: rc == 3 and w.items[quoted[0]].state != "done"
+                and shlex.split(command)[-2:] == [shas["quoted"], "café.py"],
+                "a commit changing only café.py owes a read of that exact path (rc %s; %s)" % (rc, err or out))
 
         plain = "RIMMANDRAKE_FIX_PLAIN_BUG_THE_LANE_OWNS"
         rc, out, err = cli(td, "direct", "mark", plain, "I fix this in my window now", git_cwd=repo)

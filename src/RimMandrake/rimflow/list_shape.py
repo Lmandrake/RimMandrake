@@ -197,7 +197,9 @@ def facts(item):
             "size": sh.get("size"), "weak": shaped(parts)["weak"] if parts else [],
             "named": _epoch(named) if named else None, "filed": LM.epoch(created) if created else None,
             "shape_at": LM.epoch(sh["at"]) if sh.get("at") else None, "shape_unit": sh.get("unit"),
-            "guard_return": guard_return(item), "kind": getattr(item, "kind", None)}
+            "guard_return": guard_return(item), "kind": getattr(item, "kind", None),
+            "direct": getattr(item, "direct", None), "window_claim": getattr(item, "window_claim", False),
+            "state": getattr(item, "state", None)}
 
 
 def guard_return(item):

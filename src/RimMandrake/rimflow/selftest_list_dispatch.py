@@ -1238,6 +1238,28 @@ def t_an_open_direct_line_is_launched_once_by_one_worker():
     """design/specs/2026-11-23-list-dispatch/boundary.md an-open-direct-line-is-launched-once-by-one-worker (the
     owner's card 2026-12-05, "I mark each line"): an open line with no check gets one run with the short brief; once a
     run of it launched, never a second."""
+    import contextlib
+    import list_effect as LE
+    import model as LM
+
+    ld, _ids, _cfg, patches = _lag_world()
+    iid = "RIMMANDRAKE_TEST_OPEN_DIRECT_LINE"
+    filing = {"event": "file", "id": iid, "seat": "BENCH", "for": "BENCH", "kind": "direct",
+              "mark": "open", "title": "a known job", "ts": "2026-12-05T10:00:00Z"}
+    with tempfile.TemporaryDirectory(prefix="ld_direct_") as directory, contextlib.ExitStack() as stack:
+        stack.enter_context(patch.dict(os.environ, RM_DISPATCHER_STATE=directory, RM_WORK_BUNDLE_DIR=directory))
+        stack.enter_context(patch.object(LM, "ITEMS", directory))
+        stack.enter_context(patch.object(LM, "read", return_value=[filing]))
+        stack.enter_context(patch.object(ld, "host_facts", return_value={}))
+        for fixture in patches[1:]:
+            stack.enter_context(fixture)
+        world = LM.replay([filing])
+        stack.enter_context(patch.object(LE, "_world", return_value=world))
+        facts = ld.gather({}, NOW)
+    rows, launches = ld.decide(dict(CFG), {"items": {}}, facts, NOW, account=(True, ""))
+    chk(lambda: launches == [iid] and any(r["item"] == iid and r.get("kind") == "direct" for r in rows),
+        "a ledger filing marked open with no check reaches the direct launch through gather (%s)" % launches)
+
     rows, launches, _ = run({"A": it(kind="direct", direct="open", effect=None, verdict=None)})
     chk(lambda: launches == ["A"] and rows["A"].get("kind") == "direct",
         "an open line with no check: one short-path launch (%s, %s)" % (launches, rows["A"].get("why")))
