@@ -3614,6 +3614,14 @@ def live_twins(mod, stage, item, status=None):
     return out, None
 
 
+def launcher(runner):
+    """The runner of a launch's `detached_helper.py launch` child. A real launch (the default runner, subprocess.run)
+    runs it through own_cgroup.run, so its ~380 MB (Archmagi, 2026-12-05) is not charged to the tick's 1G cgroup; the
+    helper's own unit is a systemd-run unit of its own, so the scope's end does not end it. A test's runner is used as
+    given."""
+    return own_cgroup.run if runner is subprocess.run else runner
+
+
 def _twins_reader(runner, twins):
     """The twin reader a launch uses: the one given, else live_twins for a real launch; a stand-in runner starts no
     unit, so it has no twin to guard against and reads no records."""
@@ -3815,7 +3823,7 @@ def launch_mod(root, mod, budget_usd, item, model="opus", seat="BENCH", runner=s
                **({"RM_CONTROL_STAGE": f["stage"]} if f.get("stage") else {}))     # admission's scopes (control.py)
     for k, v in sorted((env or {}).items()):
         argv += ["--env", "%s=%s" % (k, v)]
-    r = runner(argv, capture_output=True, text=True, timeout=10800, stdin=subprocess.DEVNULL)  # budget: class=launch
+    r = launcher(runner)(argv, capture_output=True, text=True, timeout=10800, stdin=subprocess.DEVNULL)  # budget: class=launch
     out = kept + ((r.stdout or "") + (r.stderr or "")).strip()
     m = re.search(r"^DETACHED (\S+)", r.stdout or "", re.M)
     return r.returncode, out, (m.group(1) if m and not r.returncode else None)

@@ -1161,7 +1161,9 @@ def lint_refusal(rev="HEAD"):
     if not os.path.isfile(script):                   # a sparse clone without it: lint with this checkout's copy
         script = os.path.join(HERE, "..", "ledger_lint.py")
     try:
-        r = subprocess.run([sys.executable, script, "--rev", rev, "--root", REPO, "--base", "origin/main"],
+        # own_cgroup.run: the lint reads the ledger at a rev (333-382 MB on Archmagi, 2026-12-05), outside a timed
+        # caller's memory limit (the Maturation tick's 1G)
+        r = own_cgroup.run([sys.executable, script, "--rev", rev, "--root", REPO, "--base", "origin/main"],
                            # budget: danger=a hung ledger_lint holds the ingest lock; never reached in the 14 days to
                            # budget: 2026-11-24; no record of its run
                            capture_output=True, text=True, timeout=120)

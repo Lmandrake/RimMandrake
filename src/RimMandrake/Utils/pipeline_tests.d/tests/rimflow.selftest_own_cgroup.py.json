@@ -9,6 +9,12 @@
     "design/specs/2026-11-24-tick-children-own-cgroup/boundary.md",
     "src/RimMandrake/rimflow/list_effect.py",
     "src/RimMandrake/rimflow/list_dispatch.py",
-    "src/RimMandrake/rimflow/acceptance/list_tick_slim_accept.py"
+    "src/RimMandrake/rimflow/acceptance/list_tick_slim_accept.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "src/RimMandrake/Utils/testq/ingest.py",
+    "src/RimMandrake/rimflow/maturation_rescue.py",
+    "src/RimMandrake/rimflow/build_match.py",
+    "src/RimMandrake/rimflow/ticket_preflight.py"
   ]
 }

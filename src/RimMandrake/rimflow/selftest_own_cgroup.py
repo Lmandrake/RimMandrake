@@ -295,6 +295,74 @@ def t_check_children_use_it():
         OC.run = keep
 
 
+def t_launch_and_lint_children_use_it():
+    """launch-and-lint-children-use-it (RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG). Archmagi, 3:00 AM PST
+    2026-12-05: a launching tick at 1024 MB held its own 357 MB beside two children in its cgroup, `ledger_lint.py --rev`
+    (333-382 MB, from ingest.lint_refusal) and `detached_helper.py launch` (382 MB, from launch_mod / launch_brief)."""
+    base = os.environ.get("OWN_CGROUP_BASE_DIR")
+    if base:
+        sys.path.insert(0, base)
+    import importlib.util
+    import maturation as M
+    import maturation_autonomy as AUT
+    ing_py = os.path.join(base, "ingest.py") if base else os.path.join(HERE, "..", "Utils", "testq", "ingest.py")
+    sys.path.insert(0, os.path.join(HERE, "..", "Utils", "testq"))
+    spec = importlib.util.spec_from_file_location("own_cgroup_ingest_lint", ing_py)
+    ing = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ing)
+    root = os.path.join(TMP, "launch")
+    os.makedirs(os.path.join(root, "briefs"))
+    stub = os.path.join(root, "detached_helper.py")     # old code runs it plainly: a red run launches nothing
+    with open(stub, "w") as f:
+        f.write("print('DETACHED rm-stub-1')\n")
+    seen = []
+    keep = OC.run, M.brief_text, AUT.card_brief, os.environ.get("MATURATION_BRIEF_DIR"), M.detached_helper_path
+
+    def spy(argv, **kw):
+        seen.append(list(argv))
+        out = "ledger_lint: 0 findings over 1 commits\n" if any(a.endswith("ledger_lint.py") for a in argv) else \
+            "DETACHED rm-detached-bench-own-cgroup-1\n"
+        return subprocess.CompletedProcess(argv, 0, out, "")
+
+    def fake_brief(root, mod, cap, bars=None):
+        return ("# brief\n\nbody\n\n---\n\n%s\n\nselftest decisions\n" % M.SEAL_MARK,
+                {"stage": "blind_challenge", "owed": "cycle", "cycle": 6})
+    OC.run, M.brief_text, AUT.card_brief = spy, fake_brief, (lambda item, text, events_dir=None: text)
+    M.detached_helper_path = lambda: stub
+    os.environ["MATURATION_BRIEF_DIR"] = os.path.join(root, "briefs")
+    try:
+        got = ing.lint_refusal("HEAD")
+        ok("launch-and-lint-children-use-it: ingest's ledger lint goes through run, and its verdict is read as before",
+           got is None and len(seen) == 1 and seen[0][1].endswith("ledger_lint.py"), (got, seen))
+        del seen[:]
+        rc, text, unit = M.launch_mod(root, "FlowWorks", 5, "ITEM_OWN_CGROUP", twins=lambda *a: ([], None))
+        ok("launch-and-lint-children-use-it: launch_mod's detached_helper launch goes through run",
+           rc == 0 and unit == "rm-detached-bench-own-cgroup-1" and len(seen) == 1
+           and seen[0][1].endswith("detached_helper.py") and seen[0][2] == "launch", (rc, text[:200], seen))
+        del seen[:]
+        rc, text, unit = AUT.launch_brief("ITEM_OWN_CGROUP", "# brief\n", "opus", 1000)
+        ok("launch-and-lint-children-use-it: launch_brief's detached_helper launch goes through run",
+           rc == 0 and unit == "rm-detached-bench-own-cgroup-1" and len(seen) == 1
+           and seen[0][1].endswith("detached_helper.py"), (rc, text[:200], seen))
+        del seen[:]
+        mine = []
+
+        def own(argv, **kw):
+            mine.append(list(argv))
+            return subprocess.CompletedProcess(argv, 0, "DETACHED rm-mine-1\n", "")
+        M.launch_mod(root, "FlowWorks", 5, "ITEM_OWN_CGROUP", runner=own, twins=lambda *a: ([], None))
+        AUT.launch_brief("ITEM_OWN_CGROUP", "# brief\n", "opus", 1000, runner=own)
+        ok("launch-and-lint-children-use-it: a test's own runner is used as given", len(mine) == 2 and not seen,
+           (mine, seen))
+    finally:
+        OC.run, M.brief_text, AUT.card_brief = keep[:3]
+        M.detached_helper_path = keep[4]
+        if keep[3] is None:
+            os.environ.pop("MATURATION_BRIEF_DIR", None)
+        else:
+            os.environ["MATURATION_BRIEF_DIR"] = keep[3]
+
+
 def tick_lines(peak, wall, launched=None, n=0):
     u, t = TPA.UNIT, "2026-11-24T04:%02d:%02d-08:00 A" % (n // 60, n % 60)
     out = ["%s systemd[1]: Starting %s - x..." % (t, u)]
@@ -447,6 +515,7 @@ def main():
     t_clone_and_landing_children_use_it()
     t_history_reads_and_the_filing_use_it()
     t_check_children_use_it()
+    t_launch_and_lint_children_use_it()
     t_launch_preflight_runs_apart()
     t_outcome_check()
     t_outcome_check_reads_a_week_of_launches()

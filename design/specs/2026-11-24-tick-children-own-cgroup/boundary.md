@@ -2,7 +2,8 @@
 
 Code: `src/RimMandrake/rimflow/own_cgroup.py`; its callers `detached_helper.take_clone`,
 `maturation_dispatch.land_spend`, `maturation_dispatch.seat_sync`, `ticket_preflight.run_item_apart` (the launch door's preflight), `maturation._git_log`, `maturation_rescue.read_nudges`, `build_match.source_sha` and
-`testq/ingest.rimflow`, `list_effect.run` and `list_dispatch.time_script`; the reading of the outcome check, `ops_watch.tick_peak_reading` (`src/RimMandrake/Utils/ops_watch.py`).
+`testq/ingest.rimflow`, `testq/ingest.lint_refusal`, `maturation.launcher` (the launch child of `maturation.launch_mod` and
+`maturation_autonomy.launch_brief`), `list_effect.run` and `list_dispatch.time_script`; the reading of the outcome check, `ops_watch.tick_peak_reading` (`src/RimMandrake/Utils/ops_watch.py`).
 Items `RIMMANDRAKE_SLIM_TICK_MEMORY_PAGE_BUILD_HITS_ONE_GIG_TICK_TOOK_FIVE_MIN` and
 `RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG`.
 Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_own_cgroup.py`. The live outcome check is
@@ -57,6 +58,12 @@ and the reclaim swapped the tick's own pages (up to 165 MB). A launch's `cli.py 
   `acceptance/list_tick_slim_accept.py children`: in a 768M service with no swap, four 250 MB checks and one 250 MB
   adoption script peaked at 275 MB with the adoption script in the service, 768 MB with all five, and 27 MB through
   `run`.)
+- **launch-and-lint-children-use-it.** The ledger lint of a landing (`ingest.lint_refusal`) and the
+  `detached_helper.py launch` child of a launch (`maturation.launch_mod` and `maturation_autonomy.launch_brief`, through
+  `maturation.launcher`) go through `run`; the lint's verdict and the launch's `DETACHED` unit are read as before. The
+  helper itself runs in a systemd-run unit of its own, so the scope's end does not end it. A test's own runner is used
+  as given. (Measured on Archmagi at 3:00 AM PST 2026-12-05: a launching tick at 1024 MB held its own 357 MB beside
+  `ledger_lint.py --rev` at 333-382 MB and `detached_helper.py launch` at 382 MB, both in its cgroup.)
 - **launch-preflight-runs-apart.** At the `helper_launch` door (`detached_helper.launch`, which the tick calls) the
   ticket preflight runs as a process of its own through `run` (`ticket_preflight.run_item_apart`), so its whole-ledger
   fold never sits in the caller's heap or cgroup, and its report is the one an in-process run gives. A process that

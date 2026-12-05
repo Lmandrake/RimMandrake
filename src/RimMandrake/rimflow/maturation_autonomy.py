@@ -2675,7 +2675,7 @@ def launch_brief(item, text, model, cap, seat="BENCH", runner=subprocess.run, en
         argv += ["--resume", session, "--planned-resume"]     # resume_plan decided it: not the 150k continuation rule
     if host and not session:     # a session's transcript is on this machine: a resumed run never goes to a host
         argv += ["--host", host]
-    r = runner(argv, capture_output=True, text=True, timeout=10800, stdin=subprocess.DEVNULL)  # budget: class=launch
+    r = M.launcher(runner)(argv, capture_output=True, text=True, timeout=10800, stdin=subprocess.DEVNULL)  # budget: class=launch
     m = re.search(r"^DETACHED (\S+)", r.stdout or "", re.M)
     return r.returncode, ((r.stdout or "") + (r.stderr or "")).strip(), (m.group(1) if m and not r.returncode else None)
 
