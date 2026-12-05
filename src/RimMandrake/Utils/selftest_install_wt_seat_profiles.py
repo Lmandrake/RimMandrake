@@ -103,9 +103,14 @@ def test_wrapped_path_has_first_prompt():
 
 
 def test_others_untouched():
-    for seat in ("HESTIA", "EMERGENCY", "SERVER", "ARTIST"):
-        cl = build_with((), seat)
-        check("wake" not in cl.lower(), f"{seat}: no first prompt added")
+    for seat in ("HESTIA", "EMERGENCY"):
+        argv = launch_argv(inner_of(build_with((), seat)), wrapped=False)
+        check(argv == shlex.split(W.launch_line(seat)), f"{seat}: no first prompt added ({argv})")
+    for seat, command in (("SERVER", W.SERVER_CMD.format(label=W.session_name_for("SERVER"))),
+                          ("ARTIST", "journalctl --user -fu rm-artpiped")):
+        inner = inner_of(build_with((), seat))
+        console = inner.rsplit(" && ", 1)[-1].removesuffix("; exec $SHELL -l")
+        check(shlex.split(console) == shlex.split(command), f"{seat}: no extra console arguments ({console})")
     check(W.LAUNCH.endswith("--remote-control '{label}'"), "LAUNCH itself is unchanged")
 
 
