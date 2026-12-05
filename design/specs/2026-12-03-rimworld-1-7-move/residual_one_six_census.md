@@ -168,3 +168,14 @@ None of them tells an agent to use, restore or expect 1.6. Whether each fact sti
    whether to re-freeze the `official` dump on 1.7. Until then, the defs are checked against 1.6 while the games run 1.7.
 4. After ArchSmall moves, remove: its line in `game_versions.json`, its 1.6 install, JawaBench's 1.6 branch, and (at the
    reference move) both 1.6 backups, `rimsage16`, `_RwInstK`/`_RwInstS` and the Harmony 1.6 path.
+
+## Fresh reads of the fixes (`fresh_reader.py read --fix`, sealed under `D:\ClaudeWork\scratch\rimmandrake\fresh_reads\`)
+
+| fix | reader's repair (landed) | what the reader fixed |
+|---|---|---|
+| `e000b8dd7e6` (game_paths, fake_two_games) | `69482fb5c176` | `World.a_saw()` did not read the log sub-folder that a fake 1.7 launch writes (`FAKE_A_LOG_SUB=Logs`) |
+| `c4b00c32c27` (modlist_swap, modsconfig_from_save) | `861aec99907e` | `modlist_swap --enable/--disable` (`write_live`) now stamps the version too; `modsconfig_from_save --out` refuses the live ModsConfig |
+| `808a27bcab9` (game-process readers, telemetry) | `443185e7ab78` | an `art/enact.py` X-ban retry fault (not 1.6), and repairs in `prep_wsl.py` and `steve_reading.py` with their tests; one telemetry finding withdrawn as outside the boundary |
+| `f0fe6e01b7b` (loader readers, Harmony lint) | `3780d9506e83` | five offline-reader false results (XPath unions in `costlist_resolve_check`, `LoadFolders` selection in `genome_scan`, and others; `selftest_offline_reader_repairs.py`) |
+
+Each read ended with its repair. No third read is owed (§Code is clean when its promises are tested).
