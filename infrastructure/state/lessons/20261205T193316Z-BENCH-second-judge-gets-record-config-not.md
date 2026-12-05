@@ -1,0 +1,3 @@
+To judge a configuration against a record of failures, give a second model the record and the configuration files and none of your verdicts. Codex (2026-12-05, 30 crisis rows against the Conductor's cards) found five contradictions between the cards, the memory index and CLAUDE.md that the first reader had not seen (Reply first against 'five questions before you write to him'; the log watcher against the quiet restart). It also called a load brake absent that exists in code, because it could read no code: check each of its facts in the code before you take its verdict.
+item: RIMMANDRAKE_REPLAY_THREE_WEEKS_OF_CRISES_AGAINST_CONDUCTOR_NOW_CODEX_SECOND
+home: design/specs/2026-12-05-conductor-crisis-replay/crises.md

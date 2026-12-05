@@ -1,0 +1,3 @@
+A rule that widens the Conductor's authority must name what still binds, in the same line. The memory line of 2026-12-05 'a gate that refuses the Conductor's act is a defect: act by another route' named his five acts, his holds and the leave lines, and no machine-safety brake. Within two hours the window ran a job as a subagent to get round the load hold on Archmagi (load 16 to 20 on 14 cores) and listed the load line as a gate to repair. A machine's load line, the disk floor and the spend stop are brakes, not gates.
+item: RIMMANDRAKE_REPLAY_THREE_WEEKS_OF_CRISES_AGAINST_CONDUCTOR_NOW_CODEX_SECOND
+home: infrastructure/agents/CONDUCTOR.md

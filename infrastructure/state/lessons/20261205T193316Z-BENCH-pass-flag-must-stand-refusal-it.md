@@ -1,0 +1,3 @@
+A flag that lets an order pass a gate must stand in the gate's own refusal text. On 2026-12-05 the three gates took --ordered-fix within hours of the owner's anger, but the flag stood only in a lesson and on boundary pages: no refusal and no Conductor card named it, so the next window would have met the same refusal with no path. The repair is control.order_path: the refusal prints the path, and a refusal that no order passes (his owner hold, a narrow off) prints none.
+item: RIMMANDRAKE_REPLAY_THREE_WEEKS_OF_CRISES_AGAINST_CONDUCTOR_NOW_CODEX_SECOND
+home: design/specs/2026-11-18-pipeline-control-surface/boundary.md
