@@ -1,7 +1,7 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":18594,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105} body_sha256=d40bd2f3b0cff18d528d044dd6dfc33d1609042fffcd7157b9c18f3275991fae -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":19237,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105} body_sha256=e838079b688e1c70fb5ddb47bd98dc3ca4accb177d5c04a153d644a10e31b57d -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 186 events in 11 shards · reducer 1
-holder lease run-1796467536, token 13, last active 2026-12-05T10:51:01Z
+version 0.1.0 · stage in_game · 188 events in 11 shards · reducer 1
+holder lease run-1796468305, token 14, last active 2026-12-05T10:59:32Z
 holder session 35048d62-8572-4215-bf34-c64863d596f1, context 135870 of ceiling 400000
 
 ## Last checkpoint (HOLDER.run-1796467536, 2026-12-05T10:51:01Z)
@@ -100,6 +100,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 186 events (views/history.md; never read whole)
+- the full history: 188 events (views/history.md; never read whole)
 
-cursor: t=2026-12-05T10:56:11Z.1796468171505367997 (modledger.py since --mod Ignition t=2026-12-05T10:56:11Z.1796468171505367997 prints what changed after this packet)
+cursor: t=2026-12-05T10:59:32Z.1796468372978507150 (modledger.py since --mod Ignition t=2026-12-05T10:59:32Z.1796468372978507150 prints what changed after this packet)
