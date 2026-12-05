@@ -1460,6 +1460,7 @@ def _gather(root, live):
                   else MR.off_section("live reads off (--no-live)"))
     return {"mods": mods, "others": other, "held": held, "needs": needs, "now": now, "nonmod": nonmod,
             "restricted": restricted,
+            "door_time": door_time(root),
             "bundles": bundle_page(now), "monitor": monitor_page(),
             "offs": offs_page(lf.get("_items")) if live else None,
             "trend": tr,
@@ -2441,6 +2442,20 @@ def unread_note(d):
         len(e), "" if len(e) == 1 else "s", DETAIL)
 
 
+def door_time(root):
+    """-> the one line about publish door time (test_budget.door_time_line; maturation_page_shows_door_time). Plain file
+    reads, so --no-live does not turn them off."""
+    try:
+        import test_budget as TB
+        return TB.door_time_line(top=root)
+    except Exception as e:      # noqa: BLE001  an unreadable source is a line of the page, never its crash
+        return "Publish door: COULD NOT LOOK (%s: %s)." % (type(e).__name__, e)
+
+
+def door_time_text(d):
+    return d.get("door_time") or "Publish door: COULD NOT LOOK (the page was built with no door time reading)."
+
+
 def switch_line():
     """-> one line: which machine the owner switched to pipeline work only (rimflow/host_work_switch.py), with the lift."""
     import importlib.util
@@ -2468,7 +2483,7 @@ def build(d, now):
     sw = switch_line()
     rs = d.get("restricted") or MR.off_section("the page was built with no Restricted now reading")
     parts_md = (["# " + title, "", measured, "", PX.crossref_md("maturation"), ""] + MR.md_lines(rs)
-                + ["**%s**" % sw, "", needs_panel(d), ""])
+                + ["**%s**" % sw, "", door_time_text(d), "", needs_panel(d), ""])
     if tr:
         parts_md += ["## " + MT.TITLE, "", MT.block(tr), ""]
     if nm:
@@ -2480,7 +2495,8 @@ def build(d, now):
     parts_md += ["## Every mod, one line", ""] + one_line_md(d)
     parts_md += ["---", ""] + ([note, ""] if note else []) + [tail, ""]
     md = "\n".join(parts_md)
-    body = [PX.crossref_html("maturation"), MR.html_block(rs), "<p class='m'><b>%s</b></p>" % esc(sw), needs_panel(d)]
+    body = [PX.crossref_html("maturation"), MR.html_block(rs), "<p class='m'><b>%s</b></p>" % esc(sw),
+            "<p class='m'>%s</p>" % esc(door_time_text(d)), needs_panel(d)]
     if tr:
         body += ["<h2>%s</h2>" % esc(MT.TITLE), MT.block(tr)]
     if nm:

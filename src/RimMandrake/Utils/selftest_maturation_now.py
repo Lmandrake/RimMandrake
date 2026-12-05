@@ -258,7 +258,19 @@ def p6_two_runs():
             shutil.copyfile(MNM.STEVE_READING, os.path.join(snapshot, "running_steve.json"))
         except OSError:
             pass
+        # the door time line reads the door's timing log and the tip check's reading, which other publishes rewrite: pin both
+        sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+        import test_budget as TB
+        pin_root = os.path.join(snapshot, "rm")
+        os.makedirs(os.path.join(pin_root, "tip-check"))
+        for src, dst in ((os.path.join(TB.rm_root(), TB.TIP_READING_REL), os.path.join(pin_root, TB.TIP_READING_REL)),
+                         (TB.door_log_path(REPO) or "", os.path.join(snapshot, "publish_door.jsonl"))):
+            try:
+                shutil.copyfile(src, dst)
+            except OSError:
+                pass        # absent stays absent: the line then says COULD NOT LOOK, the same in both runs
         env = dict(os.environ, MATURATION_NOW_CLOCK=str(__import__("time").time()),
+                   PUBLISH_RM_ROOT=pin_root, PUBLISH_TIMING_LOG=os.path.join(snapshot, "publish_door.jsonl"),
                    RM_MATURATION_DISPATCH_DIR=snapshot,   # "so far" minutes cannot tick
                    MATURATION_STEVE_READING=os.path.join(snapshot, "running_steve.json"))
         for attempt in (1, 2):

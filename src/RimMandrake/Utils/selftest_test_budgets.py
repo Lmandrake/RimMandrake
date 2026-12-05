@@ -749,6 +749,44 @@ def t_pointer_pull_copies_the_project_pointer():
     ok(rc == 1 and order == [("sync", "/clone")], "run gives the sync's failure: %r" % rc)
 
 
+def t_maturation_page_shows_door_time():
+    """maturation_page_shows_door_time: the line is right on a fixture log and reading; a source that cannot be read
+    says COULD NOT LOOK, never 0; the page carries the line."""
+    fresh_root()
+    log = os.path.join(TMP, "logs", "door_time.jsonl")
+    rows = [("on: 120 s", s) for s in (10, 20, 30, 40, 50, 60, 70, 80, 90, 100)]
+    rows += [("off: no runner clone synced", 999), (None, 888)]       # not under the budget: not in the line
+    write(log, "".join(json.dumps({"budget": b, "total_s": s, "result": "PUBLISHED x"}) + "\n" for b, s in rows)
+          + "not json\n" + json.dumps({"budget": "on: 120 s", "result": "ERROR: X"}) + "\n")   # no total_s: left out
+    write(os.path.join(ROOT, "tip-check", "reading.json"), json.dumps({"at": "2026-12-05T03:48:12+00:00", "seconds": 384.0}))
+    line = TB.door_time_line(root=ROOT, door_log=log)
+    ok(all(w in line for w in ("10 publishes", "median 55 s", "90th percentile 90 s", "worst 100 s", "budget 120 s",
+                               "384 s", "budget 600 s")), "the line holds count, median, p90, worst, both budgets: %s" % line)
+    ok("COULD NOT LOOK" not in line and "999" not in line and "888" not in line, "a readable line has no COULD NOT LOOK: %s" % line)
+    # a missing log and a missing reading each say so, and print no 0
+    line = TB.door_time_line(root=os.path.join(TMP, "norm"), door_log=os.path.join(TMP, "nolog.jsonl"))
+    ok(line.count("COULD NOT LOOK") == 2 and " 0 " not in line and "median" not in line,
+       "a missing log and a missing reading each say COULD NOT LOOK, never 0: %s" % line)
+    # a log with no publish under the budget is a measured zero, said in words
+    write(log, json.dumps({"budget": "off: x", "total_s": 5}) + "\n")
+    line = TB.door_time_line(root=ROOT, door_log=log)
+    ok("no publish" in line and "COULD NOT LOOK" not in line.split("Tip check")[0], "an empty budgeted set is a measured zero: %s" % line)
+    # a reading with no number
+    write(os.path.join(ROOT, "tip-check", "reading.json"), json.dumps({"at": "x", "could_not_look": "git failed"}))
+    ok("COULD NOT LOOK" in TB.door_time_line(root=ROOT, door_log=log).split("Tip check")[1], "a reading with no seconds says COULD NOT LOOK")
+    # no log named at all (None) is COULD NOT LOOK too
+    ok("COULD NOT LOOK" in TB.door_time_line(root=ROOT, door_log=""), "no door log named: COULD NOT LOOK")
+    # the page carries the line, from the same module (the real page, built with no live reads, on the fixtures)
+    write(log, json.dumps({"budget": "on: 120 s", "total_s": 7}) + "\n")
+    write(os.path.join(ROOT, "tip-check", "reading.json"), json.dumps({"seconds": 33.0}))
+    env = dict(os.environ, PUBLISH_TIMING_LOG=log, PUBLISH_RM_ROOT=ROOT)
+    r = subprocess.run([sys.executable, os.path.join(HERE, "maturation_now.py"), "--root", os.path.dirname(os.path.dirname(os.path.dirname(HERE))),
+                        "--print", "--no-live"], capture_output=True, text=True, env=env, timeout=600)
+    ok(r.returncode == 0 and "Publish door: 1 publish ran with the budget on: median 7 s" in r.stdout
+       and "Tip check: its last pass took 33 s (budget 600 s)" in r.stdout,
+       "the Maturation page carries the door time line (exit %d): %s" % (r.returncode, r.stderr[-300:]))
+
+
 def main():
     tests = [t_door_fits_its_budget, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
              t_door_cuts_a_check_at_the_budget, t_a_red_at_the_door_still_refuses, t_budget_waits_for_the_pointer,
@@ -758,7 +796,7 @@ def main():
              t_runner_sync_reports_overlay_write_failure, t_nightly_ends_a_running_mod_test_at_the_deadline,
              t_nightly_fits_one_hour, t_left_out_goes_to_the_weekly_pass, t_weekly_service_reports_failure,
              t_record_skips_malformed_tip_line, t_nightly_catch_requires_previous_night_pass, t_record_counts_catches_not_noise,
-             t_pointer_pull_copies_the_project_pointer]
+             t_pointer_pull_copies_the_project_pointer, t_maturation_page_shows_door_time]
     names = set(sys.argv[1:])           # optional: run only the named tests (a mutation pass names one)
     try:
         for t in [t for t in tests if not names or t.__name__ in names]:

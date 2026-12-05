@@ -12,6 +12,7 @@ import argparse
 import json
 import os
 import statistics
+import subprocess
 import sys
 import tempfile
 import time
@@ -213,6 +214,77 @@ def record(top=None, root=None, door_log=None):
     read_tip(os.path.join(root, TIP_RECORD_REL), rec)
     read_nightly(os.path.join(root, NIGHTLY_RECORD_REL), rec)
     return rec
+
+
+# ---- the line on the Maturation page ------------------------------------------------------------------------------
+
+TIP_READING_REL = os.path.join("tip-check", "reading.json")
+
+
+def _percentile(sorted_vals, pct):
+    """Nearest rank: the smallest value with at least `pct` percent of the values at or below it."""
+    n = len(sorted_vals)
+    return sorted_vals[max(1, -(-n * pct // 100)) - 1]
+
+
+def _door_part(door_log):
+    """-> the door half of the line (maturation_page_shows_door_time)."""
+    if not door_log:
+        return "Publish door: COULD NOT LOOK (no door timing log is named for this clone)."
+    secs, skipped = [], 0
+    try:
+        with open(door_log, encoding="utf-8") as f:
+            for ln in f:
+                if not ln.strip():
+                    continue
+                try:
+                    doc = json.loads(ln)
+                except ValueError:
+                    skipped += 1
+                    continue
+                if not isinstance(doc, dict):
+                    skipped += 1
+                elif str(doc.get("budget") or "").startswith("on"):
+                    t = doc.get("total_s")
+                    if isinstance(t, (int, float)) and not isinstance(t, bool):
+                        secs.append(float(t))
+    except FileNotFoundError:
+        return "Publish door: COULD NOT LOOK (the door timing log %s does not exist)." % door_log
+    except OSError as e:
+        return "Publish door: COULD NOT LOOK (the door timing log %s could not be read: %s)." % (door_log, e)
+    tail = " (%d unreadable log line(s) skipped)" % skipped if skipped else ""
+    if not secs:
+        return "Publish door: no publish has run with the %d s budget on yet%s." % (DOOR_BUDGET_S, tail)
+    secs.sort()
+    return ("Publish door: %d %s ran with the budget on: median %.0f s, 90th percentile %.0f s, worst %.0f s "
+            "(budget %d s)%s." % (len(secs), "publish" if len(secs) == 1 else "publishes", statistics.median(secs), _percentile(secs, 90), secs[-1], DOOR_BUDGET_S, tail))
+
+
+def _tip_part(root):
+    path = os.path.join(root, TIP_READING_REL)
+    try:
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+    except FileNotFoundError:
+        return "Tip check: COULD NOT LOOK (no reading at %s)." % path
+    except (OSError, ValueError) as e:
+        return "Tip check: COULD NOT LOOK (the reading %s could not be read: %s)." % (path, e)
+    s = doc.get("seconds") if isinstance(doc, dict) else None
+    if not isinstance(s, (int, float)) or isinstance(s, bool):
+        return "Tip check: COULD NOT LOOK (the reading %s holds no seconds)." % path
+    return "Tip check: its last pass took %.0f s (budget %d s)." % (s, TIP_BUDGET_S)
+
+
+def door_time_line(top=None, root=None, door_log=None):
+    """-> one line for the Maturation page: the door's time with the budget on, and the tip check's last pass, each
+    against its budget. A source that cannot be read says COULD NOT LOOK for its half, never 0. Never raises."""
+    root = root or rm_root()
+    if door_log is None:
+        try:
+            door_log = door_log_path(top) if top else None
+        except (OSError, subprocess.SubprocessError) as e:
+            return "Publish door: COULD NOT LOOK (%s). %s" % (e, _tip_part(root))
+    return _door_part(door_log) + " " + _tip_part(root)
 
 
 # ---- the fit ------------------------------------------------------------------------------------------------------

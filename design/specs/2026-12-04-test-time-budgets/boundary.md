@@ -112,6 +112,13 @@ A check holds a place inside a budget by its record: real catches per second of 
 - **left_out_goes_to_the_weekly_pass.** The weekly remainder pass (`run_selftests.py --nightly --remainder`, unit
   `rm-selftests-weekly`, Sunday 05:00) runs only the latest left-out list. No check is retired by this page: a
   retirement is a decision on one check, with its evidence.
+- **maturation_page_shows_door_time.** The page `maturation_now.py` writes (MATURATION_NOW.md and .html) carries one line,
+  `test_budget.door_time_line`: the count, median, 90th percentile (nearest rank) and worst `total_s` of the publishes whose
+  `budget` starts `on` in the door's timing record (`door_log_path`), with `DOOR_BUDGET_S` beside them, and the `seconds` of
+  the tip check's last reading (`tip-check/reading.json` under `rm_root()`) with `TIP_BUDGET_S` beside it. A source that
+  cannot be read (log missing or unreadable, reading missing, unreadable or with no number) prints `COULD NOT LOOK` and
+  its cause for that part, never 0. A log that reads with no publish under the budget says so in words: that is a count of
+  zero, measured. No path and no budget is written into the page code: both come from this module.
 - **record_counts_catches_not_noise.** A red in a publish that landed adds a run and no catch. A red of a refused
   publish adds a catch. A confirmed new red at the tip adds a catch. A nightly FAIL after a PASS adds a catch.
 
