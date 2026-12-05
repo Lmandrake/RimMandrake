@@ -35,6 +35,7 @@ def red(name, needle, src):
 
 red("the guard is removed", "no check", SRC.replace(GUARD, "if (false)"))
 red("the guard checks only ended", "no check", SRC.replace(GUARD, "if (ended)"))
+red("the guard requires every stop condition", "no check", SRC.replace(GUARD, GUARD.replace("||", "&&")))
 red("the guard is commented out", "no check", SRC.replace(GUARD, "// " + GUARD))
 red("the fall is removed", "never fells", SRC.replace("RM_TreeFallUtility.FellTree(", "Noop("))
 

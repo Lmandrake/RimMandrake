@@ -211,11 +211,15 @@ def _gnaw_fall_findings(src=None):
         with open(os.path.join(HERE, "Source", "RM_JobDriver_GnawTreeBase.cs"), encoding="utf-8") as fh:
             src = fh.read()
     body = "\n".join(line.split("//", 1)[0] for line in src.replace("\r\n", "\n").splitlines())
-    head, found, after = body.partition("RM_TreeFallUtility.FellTree(")
+    _, found, after = body.partition("RM_TreeFallUtility.FellTree(")
     if not found:
         return ["gnaw fall: RM_JobDriver_GnawTreeBase never fells its tree"]
-    between = after.partition("ReadyForNextToil()")[0]
-    if not ("ended" in between and "pawn.Dead" in between and "return" in between):
+    _, _, after_fall = after.partition(";")
+    guard = (
+        r"\s*if\s*\(\s*ended\s*\|\|\s*pawn\.Dead\s*\|\|\s*pawn\.Destroyed\s*\)"
+        r"\s*\{\s*return\s*;\s*\}\s*ReadyForNextToil\(\)"
+    )
+    if not re.match(guard, after_fall):
         return ["gnaw fall: RM_JobDriver_GnawTreeBase starts its next toil after the fall with no check that the driver "
                 "ended or the gnawer died (the toil-1 NRE)"]
     return []
