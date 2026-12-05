@@ -40,7 +40,8 @@ def git(root, *args):
     except (OSError, subprocess.SubprocessError) as e:
         raise CouldNotLook("git %s: %s" % (" ".join(args[:2]), e))
     if p.returncode != 0:
-        raise CouldNotLook("git %s exited %s: %s" % (" ".join(args[:2]), p.returncode, (p.stderr or "").strip()[:200]))
+        raise CouldNotLook("git %s exited %s: %s" % (" ".join(args[:2]), p.returncode,  # cut-ok: a printed reason
+                                                     (p.stderr or "").strip()[:200]))       # cut-ok: a printed reason
     return p.stdout.strip()
 
 
@@ -86,7 +87,8 @@ def read_owed(root, sha, to_read=None):
     except CouldNotLook:
         raise
     except Exception as e:  # noqa: BLE001 - a read record that cannot be read is could not look, never "nothing owed"
-        raise CouldNotLook("the fresh read records of %s: %s: %s" % (full[:11], type(e).__name__, str(e)[:200]))
+        raise CouldNotLook("the fresh read records of %s: %s: %s"   # cut-ok: a printed reason, never stored
+                           % (full[:11], type(e).__name__, str(e)[:200]))     # cut-ok: a printed reason, never stored
 
 
 def read_command(sha, paths):
