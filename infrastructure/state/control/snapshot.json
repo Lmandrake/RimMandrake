@@ -4,7 +4,7 @@
   "Graffiti"
  ],
  "all_switches": [],
- "last_act_at": 1796499912.6533988,
+ "last_act_at": 1796501844.6812289,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000258",
@@ -133,10 +133,10 @@
    "store": true
   }
  },
- "rev": 641,
+ "rev": 643,
  "schema": 1,
- "sent_at": 1796500283.0055957,
- "sent_at_utc": "2026-12-05T19:51:23Z",
+ "sent_at": 1796502083.2810442,
+ "sent_at_utc": "2026-12-05T20:21:23Z",
  "settings": {
   "account_plan.accounts": {
    "codex": {
