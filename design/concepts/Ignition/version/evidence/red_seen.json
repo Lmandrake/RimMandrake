@@ -13,7 +13,7 @@
   "test_blob": "550b76a3ea77c339f7d88aacde4bfc99d52b03c7"
  },
  "T_SCENE_DECISIONS": {
-  "at": "2026-12-05T00:26:24Z",
+  "at": "2026-12-05T01:45:07Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py",
   "file": "src/RimMandrake/Ignition/selftest_ignition_scenes.py",
   "last": "SCENES: FAIL (18 scenes read, 1 problems)",
@@ -23,7 +23,7 @@
   ],
   "patch_sha": "9574292511b49875",
   "rc": 1,
-  "test_blob": "388ea33355d5dc3425a688af35f5a32170e2a59c"
+  "test_blob": "5e8c81725aa5536d7e919a2b2c5b0fbf214649a5"
  },
  "black/smoke_retreat_never_ends_on_unsafe_black": {
   "at": "2026-12-04T12:21:39Z",
