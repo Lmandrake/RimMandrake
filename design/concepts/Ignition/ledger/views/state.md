@@ -1,8 +1,8 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":19237,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395} body_sha256=2dd2d9685f3f92c6859072e3ac3779dffcbd64584263d3804d37becc1a044d63 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":19918,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395} body_sha256=379c4ffaca2e1a13fc133c0cba51a45de85bc52e8fbca5115d9a602a05ca160f -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 191 events in 12 shards · reducer 1
+version 0.1.0 · stage in_game · 193 events in 12 shards · reducer 1
 holder lease run-1796468305, token 14, last active 2026-12-05T11:40:01Z
-holder session 35048d62-8572-4215-bf34-c64863d596f1, context 135870 of ceiling 400000
+holder session b09f3884-ce87-4e75-a024-187013895009, context 305780 of ceiling 400000
 
 ## Last checkpoint (HOLDER.run-1796468305, 2026-12-05T11:40:01Z)
 - done: batch fix landed: 726c61104f4 (calm cloud widens and thins away, sparse wisps, hover word) + reader repair 3665499ad73; early look resolved 190bf1a4dce; PLUME_GREY ticket closed at 726c61104f4; selftest 11/11 on d51d4b67e6e
@@ -100,6 +100,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 191 events (views/history.md; never read whole)
+- the full history: 193 events (views/history.md; never read whole)
 
-cursor: t=2026-12-05T11:40:01Z.1796470801085095878 (modledger.py since --mod Ignition t=2026-12-05T11:40:01Z.1796470801085095878 prints what changed after this packet)
+cursor: t=2026-12-05T11:44:49Z.1796471089888034770 (modledger.py since --mod Ignition t=2026-12-05T11:44:49Z.1796471089888034770 prints what changed after this packet)
