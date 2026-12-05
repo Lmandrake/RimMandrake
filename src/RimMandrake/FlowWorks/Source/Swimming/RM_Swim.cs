@@ -465,7 +465,7 @@ namespace RimMandrake.FlowWorks.Swimming
 				wcc = p.def.race?.waterCellCost;
 			}
 			RaceProperties rp = p.RaceProps;
-			bool graphic = p.ageTracker?.CurKindLifeStage?.swimmingGraphicData != null;
+			bool graphic = !rp.Humanlike && p.ageTracker?.CurKindLifeStage?.swimmingGraphicData != null;
 			RM_SwimMath.SwimClass natural = RM_SwimMath.Classify(rp.IsMechanoid && RM_SwimSettings.mechanoidsSink, wcc, graphic,
 				rp.waterSeeker, rp.Humanlike, RM_SwimSettings.humanlikesSwim);
 			float moving = p.health?.capacities != null ? p.health.capacities.GetLevel(PawnCapacityDefOf.Moving) : 1f;

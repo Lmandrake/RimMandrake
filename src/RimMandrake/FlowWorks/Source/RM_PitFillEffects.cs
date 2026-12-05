@@ -21,7 +21,7 @@ namespace RimMandrake.FlowWorks
 	{
 		public static bool IsSwimmer(Pawn p)
 		{
-			return p.ageTracker?.CurKindLifeStage?.swimmingGraphicData != null;
+			return p.RaceProps != null && !p.RaceProps.Humanlike && p.ageTracker?.CurKindLifeStage?.swimmingGraphicData != null;
 		}
 
 		public static void Tick(Map map, RM_MapComponent_Excavation ex)
