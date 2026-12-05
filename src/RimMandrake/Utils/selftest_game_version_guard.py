@@ -151,6 +151,18 @@ def t_rw_game_up_starts_a_1_7_game_a(w):
         _write(os.path.join(w.game_dir, "Version.txt"), OLD)
 
 
+def t_fake_a_saw_reads_the_configured_log_subfolder(w):
+    from unittest.mock import patch
+
+    with patch.dict(w.env, FAKE_A_LOG_SUB="Logs"):
+        r = w.py("import os, runpy, time\n"
+                 "time.sleep = lambda _: None\n"
+                 "runpy.run_path(os.environ['FAKE_GAME_SCRIPT'])")
+        check(r.returncode == 0, "the fake game writes its 1.7 record (%s)" % r.stderr.strip())
+        check(w.a_saw() == {"argv": [], "port": None, "token": None},
+              "the fake game's launch record is readable from the 1.7 Logs folder")
+
+
 def t_a_named_1_7_game_is_seen_up_by_its_own_port_line(w):
     """1.7 ignores -logfile: Steve2's log went to the user's default Logs/Player.log (shared with Steve1's), and
     game_instance's named launch waited for its port in <its folder>/Player.log, which was never written (2026-12-04).
@@ -1092,6 +1104,7 @@ def main():
         try:
             for fn in (t_a_launch_of_a_game_of_another_version_is_refused, t_rw_game_up_refuses_game_a_of_another_version,
                        t_rw_game_up_starts_a_1_7_game_a, t_a_named_1_7_game_is_seen_up_by_its_own_port_line,
+                       t_fake_a_saw_reads_the_configured_log_subfolder,
                        t_a_launch_of_a_game_of_the_expected_version_goes_on, t_a_game_may_be_kept_on_another_version,
                        t_a_companion_build_for_a_game_of_another_version_is_refused,
                        t_the_companion_targets_the_version_its_game_expects):

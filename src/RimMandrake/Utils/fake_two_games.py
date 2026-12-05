@@ -442,7 +442,7 @@ class World:
     def a_saw(self):
         """What the last game a saw (argv, port, token), or None when none started."""
         try:
-            with open(os.path.join(self.a_dir, "a_saw.json")) as f:
+            with open(os.path.join(self.a_dir, self.env.get("FAKE_A_LOG_SUB", ""), "a_saw.json")) as f:
                 return json.load(f)
         except OSError:
             return None
