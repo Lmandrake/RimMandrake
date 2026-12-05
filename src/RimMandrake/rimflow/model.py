@@ -514,8 +514,8 @@ VERBS = {
     # Informational: nothing replays them. An older reader strips them (_tolerate_unknown_fields).
     "file":      {"who": "any",   "req": ("for", "title", "kind"),
                   "opt": ("row", "target", "needs", "spec", "from", "name_note", "effect", "effectSeen", "not_now",
-                          "independent", "set", "provider", "test_scope")
-                  + PREFLIGHT_FIELDS},   # not_now: filing_gate.at_door, {"class", "evidence"} or {"program"} (2026-11-24)
+                          "independent", "set", "provider", "test_scope", "mark")
+                  + PREFLIGHT_FIELDS},   # mark: a direct line's mine|open (boundary 2026-12-05-direct-line)   # not_now: filing_gate.at_door, {"class", "evidence"} or {"program"} (2026-11-24)
     # test_scope: the fault of an acceptance test that names a whole suite or no test (tests_name_their_part.ticket_fault;
     # design/specs/2026-12-04-tests-name-their-part/boundary.md): the mark that the item packet shows to the work run.
     # independent: why a filing that the order signals suspect needs no order; set: the id of the set that
@@ -1894,7 +1894,7 @@ class Item(object):
                  "built_sha", "built_ref", "built_at", "built_by", "makers", "criteria", "outstanding",
                  "passed", "level_reached", "lease", "raised", "raised_tsn",
                  "held", "done_index", "walks", "released_dependents", "effect", "effect_seen",
-                 "shape", "shape_named", "home", "file_set", "parent_home")
+                 "shape", "shape_named", "home", "file_set", "parent_home", "direct", "window_claim")
 
     def __init__(self, iid, index):
         self.id, self.created_index = iid, index
@@ -1910,6 +1910,12 @@ class Item(object):
         self.provider = self.provider_reason = None  # the order "this runs on <provider>" (start_check: PROVIDERS)
         self.wait_at = None         # when the current wait was set (owed.window_act reads a WINDOW ACT: note against it)
         self.window_note = None     # (ts, text) of the newest note starting WINDOW ACT: (owed.WINDOW_NOTE)
+        # the direct line (boundary 2026-12-05-direct-line): (ts, text, mark, unit). mark "mine" (the Conductor works it;
+        # no lane starts it), "open" (one free worker may start it on the short path), "taken" (a run started an open
+        # line: it holds it to its end, `unit`). Set by a `file` of kind direct and by a note "DIRECT LINE: [mine|open]";
+        # lifted by a note "DIRECT LINE RELEASED:".
+        self.direct = None
+        self.window_claim = False   # the item's claim is the Conductor window's own (BENCH/OWNER, no role_unit)
         self.started_at = None                      # the last `start`: focus is read from it and the lease's `taken`
         self.this_deployment = False
         self.created_at = None
@@ -2300,6 +2306,27 @@ def _transition(item, state):
     item.state = state
 
 
+DIRECT_KIND = "direct"
+DIRECT_NOTE, DIRECT_RELEASED = "DIRECT LINE:", "DIRECT LINE RELEASED:"
+DIRECT_MARKS = ("mine", "open")
+WINDOW_SEATS = ("BENCH", "OWNER")    # the Conductor window's seat and the owner's; a launched run carries a role_unit
+
+
+def direct_mark_of(text):
+    """The mark word of a DIRECT LINE note's text after the prefix: its first word if mine or open, else mine (the
+    owner's card 2026-12-05, "I mark each line": mine is the default)."""
+    w = (str(text or "").strip().split() or [""])[0].strip(".,;:-").lower()
+    return w if w in DIRECT_MARKS else "mine"
+
+
+def _fold_direct_note(item, ev):
+    t = str(ev.get("text") or "").strip()
+    if t.startswith(DIRECT_RELEASED):
+        item.direct = None
+    elif t.startswith(DIRECT_NOTE):
+        item.direct = (ev.get("ts"), t, direct_mark_of(t[len(DIRECT_NOTE):]), None)
+
+
 def _apply_file(ev, index, world):
     """`file` — the ordinary way an item comes into existence."""
     iid = ev["id"]
@@ -2322,6 +2349,8 @@ def _apply_file(ev, index, world):
     item.effect, item.effect_seen = ev.get("effect") or None, ev.get("effectSeen")
     item.file_set = ev.get("set") or None
     item.provider = ev.get("provider") or None
+    if item.kind == DIRECT_KIND:
+        item.direct = (ev["ts"], item.title, ev.get("mark") if ev.get("mark") in DIRECT_MARKS else "mine", None)
     # 🔑 THE FILING IS THE ITEM'S FIRST HISTORY ENTRY — the same reason `spawn` records
     # its own, and it was missing here until 2026-09-03. Three live items rendered
     # "history (0 events)" while plainly existing, which reads as a gap in the record
@@ -3028,6 +3057,7 @@ def _apply_item_verb(ev, index, item, seat, world):
                 item.cited_shas.append(sha)
         if seat == "RUNNER" and str(ev.get("text") or "").startswith(CLEARED_NOTE):
             item.ring_clear = True
+        _fold_direct_note(item, ev)
         if str(ev.get("text") or "").lstrip().startswith("WINDOW ACT:"):     # owed.WINDOW_NOTE (boundary
             item.window_note = (ev.get("ts"), str(ev["text"]).strip())      # 2026-11-29-conductor-waits-taken-by-run)
     elif verb == "reconcile":
@@ -3062,6 +3092,12 @@ def _apply_item_verb(ev, index, item, seat, world):
     # the item is being handed back to the pool, so no earlier holder may keep it.
     if verb in ("reassign", "reclaim"):
         item.lease = None
+        item.window_claim = False
+    elif verb in ("claim", "start"):
+        unit = ev.get("role_unit")
+        item.window_claim = seat in WINDOW_SEATS and not unit
+        if unit and item.direct and item.direct[2] == "open":       # an open line is started once, by one worker
+            item.direct = (ev["ts"], item.direct[1], "taken", unit)
 
     item.history.append(index)
 

@@ -5367,6 +5367,85 @@ def _filing_flags(s):
                    help="files NOTHING: the finding is not worth the touch (CLAUDE.md test 1). Resolves a recorded refusal")
 
 
+def cmd_direct(args, seat):
+    """`rimflow direct open|mark|release|close` -- the direct line (design/specs/2026-12-05-direct-line/boundary.md).
+
+    A known job is opened in one line and closed in one line, and one worker holds it from its start to its end (owner
+    2026-12-05). open: one `file` event of kind direct, no prose, no preflight, no shape; `mine` (the default: no
+    dispatcher ever starts it) or `open` (one free worker may start it once, on the short path). mark: one note that
+    sets the mark of any item (a filed ticket the Conductor takes into his window). release: hands it back. close: one
+    close, with a sha or one line of evidence and no form guard; a sha that changes code asks for its one fresh read
+    first (the owner's card "Code yes, the rest no"), and the line stays open until it is read."""
+    import direct_line as DL
+    words = [w for w in (args.rest or []) if w is not None]
+    verb = args.verb
+    if verb == "open":
+        mark = "mine"
+        if len(words) > 1 and words[0].lower() in model.DIRECT_MARKS:
+            mark = words.pop(0).lower()
+        line = " ".join(words).strip()
+        if not line:
+            die("direct open needs its one line: rimflow direct open [mine|open] \"<the job>\"")
+        _, w = load()
+        iid = args.id_ or DL.mint_id(line, set(w.items))
+        args.id = iid
+        _emit({"seat": seat, "event": "file", "id": iid, "kind": model.DIRECT_KIND, "title": line,
+               "for": args.for_ or seat, "mark": mark}, w, quiet=True)
+        print("direct line %s (%s): %s" % (iid, mark, line))
+        print("  close it in one line: rimflow direct close %s <sha | \"<one line of evidence>\">" % iid)
+        return 0
+    if not words:
+        die("direct %s needs the item id" % verb)
+    iid = args.id = words.pop(0)
+    _, w = load()
+    it = w.items.get(iid)
+    if it is None:
+        die("direct %s: no item %s" % (verb, iid))
+    if verb == "mark":
+        mark = words.pop(0).lower() if words and words[0].lower() in model.DIRECT_MARKS else "mine"
+        why = " ".join(words).strip()
+        _emit({"seat": seat, "event": "note", "id": iid, "text": "%s %s%s" % (model.DIRECT_NOTE, mark,
+                                                                            " - " + why if why else "")}, w, quiet=True)
+        print("direct line %s: %s" % (iid, mark))
+        return 0
+    if verb == "release":
+        why = " ".join(words).strip()
+        _emit({"seat": seat, "event": "note", "id": iid, "text": "%s %s" % (model.DIRECT_RELEASED, why or "back to the list")},
+              w, quiet=True)
+        print("direct line %s released: the list's ordinary path holds it again" % iid)
+        return 0
+    # close
+    said = " ".join(words).strip()
+    if not said:
+        die("direct close needs a sha or one line of evidence: rimflow direct close %s <sha | \"<evidence>\">" % iid)
+    sha_given = DL.is_sha(said)
+    if not getattr(it, "direct", None):
+        print("%s is not a direct line: the ordinary close reads it" % iid)
+        cargs = build_parser().parse_args(["close", iid] + (["--sha", said] if sha_given else ["--no-code", said]))
+        cargs.publish = getattr(args, "publish", False)
+        return cmd_close(cargs, seat)
+    ev = {"seat": seat, "event": "close", "id": iid}
+    if sha_given:
+        root = os.environ.get("RIMFLOW_GIT_CWD") or model.ROOT
+        try:
+            full, owed = DL.read_owed(root, said)
+        except DL.CouldNotLook as e:
+            print("COULD NOT LOOK: %s. The line %s stays open; nothing is read as owed or as clear." % (e, iid))
+            return 2
+        if owed:
+            print("READ OWED (%s): %s of %s changes code that has no fresh read yet. The line %s stays open.\n"
+                  "  %s\n  then: rimflow direct close %s %s"
+                  % (DL.READ_CARD, ", ".join(owed), said, iid, DL.read_command(said, owed), iid, said))
+            return 3
+        ev.update(sha=said, uncheckedLifted=True, reason="direct line: %s" % (git("log", "-1", "--format=%s", full)
+                                                                          or full[:11]))
+    else:
+        ev.update(sha=head_sha() or "none", noCode=said, reason="direct line")
+    _emit(ev, w, quiet=True)
+    print("direct line %s closed: %s" % (iid, said))
+    return 0
+
+
 def build_parser():
     p = argparse.ArgumentParser(
         prog="rimflow",
@@ -5617,6 +5696,13 @@ def build_parser():
     s.add_argument("id")
     s.add_argument("--test", required=True, help="repo-relative selftest*.py the nightly sweep runs; it must fail now, not crash")
     s.add_argument("--instance", metavar="\"<args>\"", help="arguments that replay the instance, when the fix is already in")
+    s = add("direct", "a known job in one line each way (design/specs/2026-12-05-direct-line): open [mine|open] "
+            "\"<the job>\" | mark <ID> [mine|open] [why] | release <ID> [why] | close <ID> <sha | \"<evidence>\">",
+            cmd_direct)
+    s.add_argument("verb", choices=("open", "mark", "release", "close"))
+    s.add_argument("rest", nargs="*", help="open: [mine|open] the line; mark/release/close: the id, then the rest")
+    s.add_argument("--id", dest="id_", help="open: the id to file it under (default: minted from the line)")
+    s.add_argument("--for", dest="for_", help="open: the seat it is for (default: this seat)")
     s = add("close", "close it against a commit (any seat; --reason if not yours)",
             cmd_close)
     s.add_argument("id")

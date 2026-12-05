@@ -244,6 +244,12 @@ def cannot_start(it, now=None, switch=None, owner=True):
     iid = _g(it, "id")
     if _g(it, "kind") == "owed":
         return "an owed act of seat %s: no run starts on it" % (_g(it, "owner") or "unknown")
+    import list_shape as LS
+    own = LS.filer_owns(it)     # the direct line and the window claim (boundary 2026-12-05-direct-line)
+    if own:
+        return own
+    if _g(it, "direct"):
+        return "an open direct line: the list lane starts it once, on the short path; no visit or fixer starts on it"
     w = _epoch(_g(it, "wait_until"))
     if w is not None and w > now:
         return "in a dated wait until %s (%s)" % (_pac(w), _g(it, "wait_reason") or "no reason written")

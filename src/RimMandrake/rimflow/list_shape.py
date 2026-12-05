@@ -85,7 +85,33 @@ def filer_owns(x):
     kind = x.get("kind") if isinstance(x, dict) else getattr(x, "kind", None)
     if str(kind or "").strip().lower() == OWED:
         return "it is an owed act (kind owed): its filer's own work, so the lane shapes, bundles and launches nothing on it"
+    # the direct line (boundary 2026-12-05-direct-line): a line marked mine is the Conductor's; an open line taken by a
+    # run is that run's to its end; an open line is any one free worker's (the lane may start it once, short path)
+    mark = _direct_mark(x, kind)
+    if mark and mark != "open":
+        return ("it is a direct line (%s): known work its holder does to its end, so the lane shapes, bundles and "
+                "launches nothing on it" % ("taken by one run" if mark == "taken" else "mine: the Conductor's"))
+    claimed = x.get("window_claim") if isinstance(x, dict) else getattr(x, "window_claim", False)
+    state = x.get("state") if isinstance(x, dict) else getattr(x, "state", None)
+    if claimed and state in ("ready", "doing"):
+        return ("the Conductor window claimed it (no run's unit on the claim): he works it, so no lane launches a "
+                "second worker on it")
     return None
+
+
+def _direct_mark(x, kind):
+    """-> "mine" | "open" | "taken" | None. A dict row carries `direct` (the mark word, or a note text read as mine);
+    with no `direct` key a row of kind direct is mine. A model.Item carries `direct` = (ts, text, mark, unit)."""
+    if isinstance(x, dict):
+        if "direct" not in x:
+            return "mine" if str(kind or "").strip().lower() == "direct" else None
+        v = x.get("direct")
+        if not v:
+            return None
+        v = v[2] if isinstance(v, (list, tuple)) and len(v) > 2 else v
+        return v if v in ("mine", "open", "taken") else "mine"
+    v = getattr(x, "direct", None)
+    return (v[2] if len(v) > 2 else "mine") if v else None
 
 
 def needs_shape_run(item):

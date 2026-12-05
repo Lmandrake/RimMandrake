@@ -880,6 +880,14 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             if run.get("live") or run.get("bundle"):
                 row["live_run"] = True
             continue
+        # an open direct line (boundary 2026-12-05-direct-line, the owner's card "I mark each line"): one free worker
+        # starts it once, on the short path; after that run's launch the line is that run's to its end
+        dline = it.get("direct") == "open"
+        if dline and (done or run.get("live") or run.get("bundle")):
+            put("owed", "an open direct line already taken by %s: one worker holds a job from its start to its end, so "
+                        "no second run starts on it" % ((done[-1].get("unit") or "a run") if done else
+                                                         ", ".join(run.get("live") or [str(run.get("bundle"))])))
+            continue
         claimed = it.get("claimed") if not att else None     # the lease of a run of ours never stops our next run
         shape = judge = live_game = repair = offer = False
         # a passed wait whose reason names the Conductor: one take run under the Evidence-for-Ask rule, unless a WINDOW
@@ -889,6 +897,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         take = (bool(it.get("conductor_wait")) and not it.get("window_act") and cwu is not None and cwu <= now
                 and not claimed and (it.get("route") or {}).get("who") != "judge"
                 and not any((a.get("at") or 0) >= cwu for a in done))
+        take = take or dline     # like a take run, an open direct line launches with no check, past every gate below
         lc = it.get("lane_cause")       # a lane-cause ticket the steward holds blocked (lane_ticket.py): it has no check
         if lc is not None and not claimed:
             word, lwhy = _lane_ticket().offer(lc, [a.get("at") or 0 for a in done])
@@ -1243,7 +1252,9 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if pool and not it.get("clone_exists") and not host:     # Archmagi's pool: a host run makes its clone there
             put("pool_full", pool)
             continue
-        if ctake:
+        if dline:
+            model, mwhy = "opus", "an open direct line: a known job one worker does on the short path"
+        elif ctake:
             model, mwhy = "opus", "judging whether a chain at its limit is a loop is a judgement"
         elif shape:
             model, mwhy = "opus", "the worker gives the ticket its first outcome check"
@@ -1273,13 +1284,16 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             row["host"] = host
         else:
             live_total += 1
-        if hs is not None and not (judge or offer or game or repair or close_fix or take or ctake):
+        if hs is not None and not (judge or offer or game or repair or close_fix or take or ctake or dline):
             led.add(hs)     # its other ready tickets join this run, as work_bundle.group groups them
         if ctake:
             row.pop("judge", None)      # the take run judges the chain, not the routed ask
             row.update(model=model, cap=cap, run_n=len(done) + 1, kind="chain_take")
             put("launch", "a chain take run: %s (%s); its chain of causes already holds %s lane runs (%s is the most) "
                           "and no take run has judged it" % (model, mwhy, it.get("depth"), cfg.get("max_chain_depth", 2)))
+        elif dline:
+            row.update(model=model, cap=cap, run_n=1, kind="direct")
+            put("launch", "an open direct line: one short-path run, %s (%s); that run holds it to its end" % (model, mwhy))
         elif judge:
             if game:
                 games_taken.add(game)
@@ -2682,7 +2696,8 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         cdue = LM.epoch(x.wait_until) if cwait and not wact else None
         tdue = cdue is not None and cdue <= now
         if (not kf["kind_bundle"] and getattr(x, "provider", None) != "codex" and
-                not listed(x.effect, acc, sdue, sf["route"], lane_cause, ww, take=tdue)):
+                not listed(x.effect, acc, sdue, sf["route"], lane_cause, ww,
+                           take=tdue or LS._direct_mark(x, x.kind) == "open")):     # an open direct line gets a row
             continue
         if tdue:
             take_due.add(iid)
@@ -2699,6 +2714,9 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
                                                  and sf["filed"] >= LS._epoch(cfg["shape_from"])))})
         if ww:
             d["walk_wait"] = ww
+        # the direct line and the window claim (boundary 2026-12-05-direct-line): list_shape.filer_owns reads both
+        d["direct"] = x.direct[2] if getattr(x, "direct", None) else None
+        d["window_claim"] = bool(getattr(x, "window_claim", False))
         if x.state == "doing" and LM.lease_status(x, now) == "live":
             d["claimed"] = "doing under %s, whose lease is live to %s" % (x.owner, (x.lease or {}).get("expires"))
         if x.effect:     # a run that holds an open item (doing, built, validated) holds its close (list_effect.run_hold)
@@ -3433,6 +3451,8 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
             brief = lane_cause_brief_text(iid, it, row)
         elif row.get("kind") == "take":
             brief = take_brief_text(iid, it, row)
+        elif row.get("kind") == "direct":
+            brief = direct_brief_text(iid, it)
         elif row.get("kind") == "chain_take":
             brief = chain_take_brief_text(iid, it, row)
         elif row.get("kind") == "judge":
@@ -3467,6 +3487,13 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
             row.update(decision="launched", unit=unit)
         else:
             row.update(decision="launch_failed", why=_one(text, 300) or "rc %s" % rc)
+
+
+def direct_brief_text(iid, it):
+    """The short path of an open direct line (boundary 2026-12-05-direct-line): the line, and the one-line close. The
+    run's footer is detached_helper's DIRECT_FOOTER (it reads the line's mark); nothing here asks for a shape."""
+    return ("# Direct line %s\n\n%s\n\nThis is a known job the Conductor opened as an open line: you are its one "
+            "worker, from its start to its end. Do the job, test it, commit and publish it.\n" % (iid, it.get("title") or iid))
 
 
 def launch_bundle_row(cfg, st, row, items, now, do_launch, remote=None, rows=()):

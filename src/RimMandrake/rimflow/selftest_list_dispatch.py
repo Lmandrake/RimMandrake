@@ -1212,6 +1212,48 @@ def t_an_owed_ticket_is_not_the_lanes():
     chk(lambda: got == {"B": "pipeline:test-lane"}, "an owed ticket joins no bundle; its twin of kind bug does (%s)" % got)
 
 
+def t_a_direct_line_ticket_is_not_the_lanes():
+    """design/specs/2026-12-05-direct-line/boundary.md a-direct-line-is-never-launched: a ticket the Conductor works
+    in his window (kind direct, a DIRECT LINE note, or his own claim) gets no launch, no Shape run and no bundle, the
+    same as an owed act. The lane's own run's claim holds nothing of the kind."""
+    chk(lambda: dec({"A": it(kind="direct")}) == ("owed", []), "a ticket of kind direct with a failing check: no launch")
+    chk(lambda: dec({"A": it(kind="bug", direct="DIRECT LINE: the Conductor works it")}) == ("owed", []),
+        "a ticket marked DIRECT LINE: no launch")
+    chk(lambda: dec({"A": it(kind="bug", direct="DIRECT LINE: x", effect=None, verdict=None, shape_due=True,
+                             shape_why="filed")}) == ("owed", []), "a marked ticket with no check: no Shape run")
+    chk(lambda: dec({"A": it(kind="bug", state="doing", window_claim=True)}) == ("owed", []),
+        "a ticket the Conductor window claimed, its lease lapsed: no launch")
+    chk(lambda: dec({"A": it(kind="direct", direct=None)}) == ("launch", ["A"]),
+        "a direct line released (its row carries no mark): the lane may take it")
+    chk(lambda: dec({"A": it(kind="bug", state="doing", window_claim=False)}) == ("launch", ["A"]),
+        "control: a run's own claim, lease lapsed: the lane may launch")
+    rows, launches, _ = run({"A": it(kind="bug", direct="DIRECT LINE: x")}, systems={"A": "pipeline:test-lane"},
+                            bundles_live={}, join={})
+    chk(lambda: not rows["A"].get("bundle") and launches == [], "a marked ticket leads no bundle (%s)" % rows["A"])
+    chk(lambda: dec({"A": it(kind="direct", direct="mine", effect=None, verdict=None)}) == ("owed", []),
+        "a line marked mine: never launched")
+
+
+def t_an_open_direct_line_is_launched_once_by_one_worker():
+    """design/specs/2026-12-05-direct-line/boundary.md an-open-line-is-started-once (the owner's card 2026-12-05, "I
+    mark each line"): an open line with no check gets one short-path run; once a run of it launched, never a second."""
+    rows, launches, _ = run({"A": it(kind="direct", direct="open", effect=None, verdict=None)})
+    chk(lambda: launches == ["A"] and rows["A"].get("kind") == "direct",
+        "an open line with no check: one short-path launch (%s, %s)" % (launches, rows["A"].get("why")))
+    rows, launches, _ = run({"A": it(kind="direct", direct="open", effect=None, verdict=None)},
+                            st=att({"at": NOW - 600, "unit": "rm-detached-bench-a-1"}))
+    chk(lambda: launches == [] and rows["A"]["decision"] == "owed",
+        "an open line whose run launched: no second run (%s: %s)" % (rows["A"]["decision"], rows["A"].get("why")))
+    rows, launches, _ = run({"A": it(kind="direct", direct="open", effect=None, verdict=None)},
+                            st=att({"at": NOW - 600, "unit": None, "failed": "never started: rc 1"}))
+    chk(lambda: launches == ["A"], "control: a launch that never started is no run: the line is offered again")
+    rows, launches, _ = run({"A": it(kind="direct", direct="taken", effect=None, verdict=None)})
+    chk(lambda: launches == [] and rows["A"]["decision"] == "owed", "a line a run took: never offered again")
+    rows, launches, _ = run({"A": it(kind="direct", direct="open", effect=None, verdict=None),
+                             "B": it(kind="bug")}, systems={"A": "pipeline:x", "B": "pipeline:x"}, bundles_live={}, join={})
+    chk(lambda: not rows["A"].get("bundle") and "A" in launches, "an open line runs alone, in no bundle (%s)" % rows["A"])
+
+
 def t_a_claimed_item_is_not_the_lanes():
     chk(lambda: dec({"A": it(claimed="BENCH holds a live lease")}) == ("claimed", []), "a claimed item: no launch")
     chk(lambda: dec({"A": it(effect=None, verdict=None, accept="a/b_accept.py", claimed="BENCH holds a live lease")})
@@ -3216,7 +3258,8 @@ def main():
               t_a_shaped_old_item_gets_its_second_look,
               t_a_passed_wait_that_names_the_conductor_gets_one_take_run,
               t_a_window_act_note_keeps_the_wait_for_the_window, t_the_take_brief_carries_evidence_for_ask,
-              t_an_owed_ticket_is_not_the_lanes, t_a_claimed_item_is_not_the_lanes,
+              t_an_owed_ticket_is_not_the_lanes, t_a_direct_line_ticket_is_not_the_lanes, t_an_open_direct_line_is_launched_once_by_one_worker,
+              t_a_claimed_item_is_not_the_lanes,
               t_oldest_blocking_item_first,
               t_the_run_owns_no_continuation,
               t_the_tick_files_nothing,
