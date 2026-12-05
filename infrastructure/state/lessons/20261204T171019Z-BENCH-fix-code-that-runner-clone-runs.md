@@ -3,5 +3,7 @@ A fix to code that a runner clone runs (ops_watch, the ticks in ~/rm/dispatch on
 The exception: the overlay (verified_pointer.lay) never overlays a path that the pointer lacks, so a NEW file runs at HEAD's bytes until the tip check passes it. A tool that a runner clone needs while the pointer is held on a red must be a new file; an edit to an existing file stays at the pointer's old bytes. Seen: pointer_pull.py ran on SteveDesktop while Archmagi's pointer was held at 71ef9bfad96d on four reds (2026-12-04).
 
 While an ops fix is not live on a runner clone, read ~/rm/tip-check/state.json new_reds and repair that red: one red holds every pipeline fix, not only its own.
+
+Dirty files in a runner clone that equal an older commit of themselves can be the overlay: read .git/rm-verified-overlay.json before you call them stale or flipped (RIMMANDRAKE_STOP_DISPATCH_CLONE_FLIPPING_FILES_TO_OLD_BYTES was filed on the overlay).
 item: OPS_TESTQ_UNSTICK_ECPK_LZZW
 home: skills/using-rimflow/references/traps.md
