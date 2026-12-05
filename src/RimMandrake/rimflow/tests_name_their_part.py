@@ -49,6 +49,8 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import rerun_relation as RR     # noqa: E402  (part_names, _clean, in_repo: the relation's own reading of a path)
+sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+import time_budget  # noqa: E402
 
 PAGE = "design/specs/2026-12-04-tests-name-their-part/boundary.md"
 LIST = "design/specs/2026-12-04-tests-name-their-part/whole_unit_list.json"
@@ -101,7 +103,8 @@ def tracked_dirs(root):
     if root not in _DIRS:
         out = set()
         try:
-            r = subprocess.run(["git", "-C", root, "ls-files", "-z"], capture_output=True, text=True, timeout=300)
+            r = subprocess.run(["git", "-C", root, "ls-files", "-z"], capture_output=True, text=True,
+                               timeout=time_budget.CALL_S)
             if r.returncode == 0:
                 for f in r.stdout.split("\0"):
                     d = os.path.dirname(f)
@@ -257,7 +260,7 @@ def list_text(keys, made):
 
 
 def _git(root, *a):
-    r = subprocess.run(["git", "-C", root] + list(a), capture_output=True, text=True, timeout=120)
+    r = subprocess.run(["git", "-C", root] + list(a), capture_output=True, text=True, timeout=time_budget.CALL_S)
     return r.returncode, r.stdout
 
 

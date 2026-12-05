@@ -49,7 +49,7 @@ PROW = "src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_x.py.json"
 
 
 def git(root, *a):
-    r = subprocess.run(["git", "-C", root] + list(a), capture_output=True, text=True, timeout=120)
+    r = subprocess.run(["git", "-C", root] + list(a), capture_output=True, text=True, timeout=T.time_budget.CALL_S)
     assert r.returncode == 0, r.stderr
     return r.stdout.strip()
 
@@ -367,7 +367,7 @@ def t_a_ticket_names_one_test_or_is_marked():
 def t_the_guard_sees_its_planted_faults():
     for name in MUTANTS:
         r = subprocess.run([sys.executable, os.path.abspath(__file__), "--mutate", name], capture_output=True,
-                           text=True, timeout=600)
+                           text=True, timeout=T.time_budget.CALL_S)    # the selftest runs in about 1 s
         red = [ln for ln in r.stdout.splitlines() if ln.startswith("FAIL")]
         ok(r.returncode == 1 and red, "the-guard-sees-its-planted-faults: %s is caught" % name,
            r.stdout[-600:] + r.stderr[-600:])
