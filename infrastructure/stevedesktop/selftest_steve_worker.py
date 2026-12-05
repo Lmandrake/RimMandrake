@@ -6,7 +6,7 @@ file, and the attempt detaches as a plain new session (TESTQ_NO_SYSTEMD=1). Prov
 and NOT_RUN accounting, duplicate delivery, --retry, hang -> one restart -> DONE, hang twice -> INVALID/HANG, no sheet
 -> INVALID/HARNESS, a modcheck refusal -> BLOCKED_SELECTION, a fresh game start resolving only the bridge markers older
 than it (a kept game with an older marker is restarted first, once per marker), a game gone or replaced after the run -> INVALID/GAME_DIED (also in
-the canary; alive + red canary -> CANARY; a status that cannot tell keeps the verdict), guard held by another driver -> deferred busy 75, busy -> 75, stop -> INTERRUPTED, a dead attempt
+the canary; alive + red canary -> CANARY; a status that cannot tell keeps the verdict), guard held by another driver -> deferred busy 75, a `pipe off game:<g>` on the worker's game -> deferred busy 75, busy -> 75, stop -> INTERRUPTED, a dead attempt
 finalized, SOURCE_SHA_MISSING, and the real deploy route: deploy_flags' flags pass deploy_custom_mods.py's checks.
 Attempt.deploy() deploys the composed closure (TerminalBiomes carries LuminousPigment) and an unreadable closure ends
 the job INVALID/DEPLOY (RELAPSE_STEVE_FIX_DIED_TWICE).
@@ -887,6 +887,31 @@ def main():
         rc, o = w(["start"], jg)
         res = wait_result(o.get("attempt", "x"))
         check(res.get("outcome") == "DONE", "the deferred job runs once the guard is free: %s" % res.get("note"))
+
+        # 5b. this worker's game is under `./pipe off game:<g>` (HARNESS_REPAIR_CAUSE_C4768CF3: Steve1 held after Steam
+        # moved it to 1.7; the job was started, deploy_custom_mods refused --apply, and the attempt ended INVALID/DEPLOY,
+        # which filed a harness repair for a hold set on purpose)
+        import control as C
+        cdb = os.path.join(tmp, "control.db")
+        C.init(cdb)
+        C.switch("game:a", True, "selftest hold of game a", p=cdb, per_ruling="selftest")
+        jh = job()
+        rc, o = w(["start"], jh, RM_CONTROL_DB=cdb)
+        check(rc == 75 and o.get("state") == "busy" and o.get("deferred")
+              and "selftest hold of game a" in o.get("busy_with", "")
+              and not os.path.exists(os.path.join(home, "jobs", jh["id"])),
+              "a pipe hold on this worker's game -> deferred busy (75), no attempt made: %s %s" % (rc, o))
+        rc, o = w(["start"], jh, RM_CONTROL_DB=cdb, RM_GAME_INSTANCE="b",
+                  TESTQ_MODS_DIR=mods)      # game b is not held: its worker runs the job
+        res = wait_result(o.get("attempt", "x"))
+        check(res.get("outcome") == "DONE", "a hold on game a does not defer game b's worker: %s %s" % (o, res.get("note")))
+        w(["ack", "--attempt", o.get("attempt", "x")])
+        C.switch("game:a", False, "selftest lift", p=cdb, per_ruling="selftest")
+        jh2 = job()
+        rc, o = w(["start"], jh2, RM_CONTROL_DB=cdb)
+        res = wait_result(o.get("attempt", "x"))
+        check(res.get("outcome") == "DONE", "the job runs once the pipe hold is lifted: %s %s" % (o, res.get("note")))
+        w(["ack", "--attempt", o.get("attempt", "x")])
 
         # 6. busy, then stop
         ja = job()

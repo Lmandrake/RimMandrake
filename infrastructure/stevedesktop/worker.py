@@ -541,6 +541,9 @@ def cmd_start(retry):
         held = guard_held_by_other()
         if held:        # a live driver that is not a testq attempt owns this game: defer (busy), never INVALID
             return out({"state": "busy", "busy_with": "guard: " + held, "deferred": True}, EX_BUSY)
+        held = pipe_held()
+        if held:        # `./pipe off game:<g>` stands on this game: its deploy and start would refuse; defer, never INVALID
+            return out({"state": "busy", "busy_with": "pipe hold: " + held, "deferred": True}, EX_BUSY)
         n = int(last.rsplit(".a", 1)[1]) + 1 if last else 1
         aid = "%s.a%d" % (job["id"], n)
         d = p("attempts", aid)
@@ -666,6 +669,29 @@ def guard_held_by_other():
     if st.get("state") != "HELD":
         return None
     return "%s (%s)" % (st.get("seat"), st.get("purpose"))
+
+
+def pipe_held():
+    """-> why this worker's game (RM_GAME_INSTANCE, else a) stands under a live `./pipe off game:<g>`, else None.
+
+    Checked before an attempt is created (HARNESS_REPAIR_CAUSE_C4768CF3): the hold is set on purpose (a look, a game on
+    the wrong RimWorld version), and deploy_custom_mods.py refuses --apply under it, so an attempt started now could
+    only end INVALID/DEPLOY and file a harness repair. The job waits (busy, exit 75: the dispatcher leaves it pending)
+    until the hold is lifted. A store that cannot be read, or code that cannot load, defers nothing: the deploy's own
+    check still refuses then, as before."""
+    try:
+        utils = os.path.join(RUNNER, "src", "RimMandrake", "Utils")
+        if utils not in sys.path:
+            sys.path.append(utils)
+        import game_instance
+        import game_lock
+        why, cause = game_lock.pipe_hold(game_instance.current())
+    except Exception as e:      # noqa: BLE001 - an unreadable hold is the deploy's to judge, not a defer
+        sys.stderr.write("worker: pipe hold unreadable (%s: %s); the deploy decides\n" % (type(e).__name__, e))
+        return None
+    if cause:
+        sys.stderr.write("worker: pipe hold unreadable (%s); the deploy decides\n" % cause)
+    return why
 
 
 VERDICT_RX = re.compile(r"\b(FAIL|PASS)\b")
