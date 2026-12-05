@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_deploy_guard_sees_one_seven.py",
+  "seconds": 10,
+  "inputs": [
+    "src/RimMandrake/Utils/art/enact.py",
+    "src/RimMandrake/Utils/modcheck/live_queue/prep_wsl.py",
+    "src/RimMandrake/Utils/game_instance.py"
+  ],
+  "any_change": true,
+  "_why": "the any-game deploy guards see a 1.7 game (RimWorld.exe) (RIMMANDRAKE_CENSUS_RESIDUAL_ONE_SIX_IN_EVERY_AREA_HE_ASKED)"
+}

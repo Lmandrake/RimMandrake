@@ -60,10 +60,13 @@ except Exception as e:
     machine_error = "%s: %s" % (type(e).__name__, e)
 pids, pids_error = None, None
 try:
-    r = subprocess.run(["/mnt/c/Windows/System32/tasklist.exe", "/FI", "IMAGENAME eq RimWorldWin64.exe", "/FO", "CSV",
-                        "/NH"], capture_output=True, text=True, errors="replace", timeout=20)
-    if r.returncode == 0 and r.stdout.strip():      # no match still prints an INFO line: silence is not "no game"
-        pids = [int(ln.split('","')[1]) for ln in r.stdout.splitlines() if ln.startswith('"RimWorldWin64.exe"')]
+    # every process, then either game exe: RimWorld 1.6 runs as RimWorldWin64.exe, 1.7 as RimWorld.exe (one IMAGENAME
+    # filter can name only one of them)
+    r = subprocess.run(["/mnt/c/Windows/System32/tasklist.exe", "/FO", "CSV", "/NH"], capture_output=True, text=True,
+                       errors="replace", timeout=20)
+    if r.returncode == 0 and r.stdout.strip():      # silence is not "no game"
+        pids = [int(ln.split('","')[1]) for ln in r.stdout.splitlines()
+                if ln.lower().startswith(('"rimworldwin64.exe"', '"rimworld.exe"'))]
     else:
         pids_error = "tasklist exit %d %s" % (r.returncode, r.stderr.strip()[:200])
 except Exception as e:

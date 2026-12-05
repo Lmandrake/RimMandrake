@@ -41,7 +41,7 @@ echo stat=$(grep "^cpu " /proc/stat)
 free -m | awk '/^Mem:/{print "ram="$3" "$2}'
 df -BG / | awk 'NR==2{gsub("G","",$2);gsub("G","",$4);print "disk="$4" "$2}'
 echo claude=$(pgrep -c -x claude)
-if t=$(timeout 5 /mnt/c/Windows/System32/tasklist.exe /FO CSV /NH /FI "IMAGENAME eq RimWorldWin64.exe" </dev/null 2>/dev/null); then echo "game=$(printf "%s\n" "$t" | grep -c RimWorldWin64)"; fi
+if t=$(timeout 5 /mnt/c/Windows/System32/tasklist.exe /FO CSV /NH </dev/null 2>/dev/null); then echo "game=$(printf "%s\n" "$t" | grep -ciE '^"(RimWorldWin64|RimWorld)\.exe"')"; fi
 timeout 5 /usr/lib/wsl/lib/nvidia-smi --query-gpu=name,utilization.gpu,memory.used,memory.total --format=csv,noheader,nounits </dev/null 2>/dev/null | head -1 | tr -d "\r" | sed s/^/gpu=/
 python3 - <<'PY'
 import json, os, subprocess

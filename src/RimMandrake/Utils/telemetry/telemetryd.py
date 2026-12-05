@@ -87,8 +87,7 @@ class Daemon:
         if force or self.every("host", c["host_every_s"], t):
             E = ingest.Emit(self.con, self.vm, self.latest)
             host.sample_host(E, t)
-            pids = host.process_pids({"rimworldwin64.exe"}) or {}
-            running = bool(pids.get("rimworldwin64.exe"))
+            running = bool(host.game_pids())      # either exe: 1.7 runs as RimWorld.exe
             if running and not self.latest.get("game_running"):
                 self.latest["game_running_since"] = t
             self.latest["game_running"] = running if os.name == "nt" else None  # WSL: UNMEASURED

@@ -20,13 +20,16 @@ from common import ROOT, UTILS   # noqa: E402
 
 
 def game_running():
-    """ANY game on this machine, on purpose: --apply deploys, and every game loads the one Mods folder."""
+    """ANY game on this machine, on purpose: --apply deploys, and every game loads the one Mods folder. ANY game is
+    either exe (game_instance.GAME_EXES): RimWorld 1.7 runs as RimWorld.exe (selftest_deploy_guard_sees_one_seven.py).
+    None when the process list cannot be read."""
     try:
-        out = subprocess.run(["tasklist.exe", "/FI", "IMAGENAME eq RimWorldWin64.exe"], capture_output=True,
-                             text=True, timeout=20).stdout
-    except Exception:                                           # noqa: BLE001
+        if UTILS not in sys.path:
+            sys.path.insert(0, UTILS)
+        import game_instance
+        return bool(game_instance.games())
+    except Exception:                                           # noqa: BLE001 - Blind: could not look
         return None
-    return "RimWorldWin64.exe" in out
 
 
 def main(argv):

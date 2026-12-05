@@ -542,7 +542,10 @@ REPEAT_SAFE_TOOLS = {
     "jawa/weather_set": "sets the weather to a value: a second set is the same state",
     "jawa/safe_advance": "advances the clock: a later caller reads the clock it finds, it never relied on this one",
 }
-GAME_PROCESS = "RimWorldWin64.exe"
+# RimWorld 1.6 runs as RimWorldWin64.exe, 1.7 (Waylith) as RimWorld.exe: a running RimWorld is either
+# (game_instance.GAME_EXES; selftest_rimbridge_game_starts_both_exes.py)
+GAME_PROCESSES = ("RimWorldWin64.exe", "RimWorld.exe")
+GAME_PROCESS = " or ".join(GAME_PROCESSES)
 _FILETIME_EPOCH = 116444736000000000           # 1601-01-01 to 1970-01-01, in 100 ns ticks
 GAME_START_SLACK_S = 2.0                       # marker `t` is whole seconds; the game's start is exact
 
@@ -580,7 +583,7 @@ def game_starts():
             e.dwSize = ctypes.sizeof(PE)
             ok = k.Process32FirstW(snap, ctypes.byref(e))
             while ok:
-                if e.szExeFile.lower() == GAME_PROCESS.lower():
+                if e.szExeFile.lower() in (x.lower() for x in GAME_PROCESSES):
                     ft = _proc_start(e.th32ProcessID)
                     if ft is None:
                         return None                                    # a game we cannot date: say nothing

@@ -155,8 +155,7 @@ def look(key: str, now: float, daemon: bool = True) -> dict:
     if is_local(key):
         if not out["error"]:
             import host
-            p = host.process_pids({"rimworldwin64.exe"})
-            out["pids"] = p.get("rimworldwin64.exe", []) if p is not None else None
+            out["pids"] = host.game_pids()      # either exe: 1.7 runs as RimWorld.exe
         out["absent"] = not os.path.isdir(os.path.join(record_dir(key), "tps"))
         return out
     m, letter = split(key)

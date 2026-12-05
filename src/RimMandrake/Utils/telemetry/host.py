@@ -241,6 +241,19 @@ def process_pids(names: set[str]) -> dict[str, list[int]] | None:
     return out
 
 
+# RimWorld 1.6 runs as RimWorldWin64.exe, 1.7 (Waylith) as RimWorld.exe: a game process is either (lower case, as
+# process_pids keys them). A list of rimworldwin64.exe alone read a live 1.7 game as down (2026-12-04).
+GAME_EXES = ("rimworldwin64.exe", "rimworld.exe")
+
+
+def game_pids() -> list[int] | None:
+    """The pids of every running RimWorld, either exe; None when no snapshot is available (never [] for that)."""
+    p = process_pids(set(GAME_EXES))
+    if p is None:
+        return None
+    return sorted(pid for x in GAME_EXES for pid in p.get(x, []))
+
+
 def pid_alive(pid: int, observed_at: float | None = None) -> bool:
     """Check that pid is running and, when supplied, existed at the time of an observation."""
     if type(pid) is not int or pid <= 0:

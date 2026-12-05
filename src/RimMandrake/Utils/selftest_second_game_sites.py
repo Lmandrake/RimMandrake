@@ -93,7 +93,9 @@ def any_game(w):
     # a deploy writes the one Mods folder both games load, so these two stay on ANY game: the shim's tasklist sees either
     for rel, fn in (("src/RimMandrake/Utils/art/enact.py", "enact"), ("src/RimMandrake/Utils/modcheck/live_queue/prep_wsl.py", "prep_wsl")):
         text = open(os.path.join(w.repo, rel), encoding="utf-8").read()
-        check("IMAGENAME eq RimWorldWin64.exe" in text and "ANY game on this machine" in text, "%s keeps its any-game check, on purpose" % fn)
+        # any game is either exe (RimWorld 1.7 runs as RimWorld.exe): game_instance.games() lists both, never one pid
+        check("game_instance.games()" in text and "ANY game on this machine" in text and "IMAGENAME eq" not in text,
+              "%s keeps its any-game check, on purpose, over both exes" % fn)
 
 
 def launches(w):

@@ -2250,12 +2250,13 @@ def deploy(mods: set[str], dry_run: bool) -> list[str]:
 
 
 def game_running() -> bool:
-    """ANY game on this machine, on purpose: this guards a DLL write, and every game loads the one Mods folder."""
+    """ANY game on this machine, on purpose: this guards a DLL write, and every game loads the one Mods folder. ANY
+    game is either exe (game_instance.GAME_EXES): RimWorld 1.7 runs as RimWorld.exe, and a list of RimWorldWin64.exe
+    alone read no game under a running 1.7 game (selftest_deploy_guard_sees_one_seven.py)."""
     try:
-        r = subprocess.run(["tasklist.exe", "/FI", "IMAGENAME eq RimWorldWin64.exe"], capture_output=True,
-                           text=True, timeout=20)
-        return "RimWorldWin64" in r.stdout
-    except (OSError, subprocess.SubprocessError):
+        import game_instance
+        return bool(game_instance.games())
+    except Exception:  # noqa: BLE001 - Blind, or no game_instance: cannot tell
         return True      # cannot tell: treat as running (never write a DLL blind)
 
 

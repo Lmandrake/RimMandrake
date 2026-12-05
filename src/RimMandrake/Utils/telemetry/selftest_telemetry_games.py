@@ -338,6 +338,17 @@ def t_a_game_that_is_down_reads_down_with_the_age_of_its_last_row(W):
     check("a local game's process is read too", rc == 0 and "down" in o, (rc, o))
     rc, o = W.cli("games", "ArchSmall")
     check("and its neighbour stays up", rc == 0 and "up" in o and "down" not in o, (rc, o))
+    # RimWorld 1.7 (Waylith) runs as RimWorld.exe: a local game whose writer is a RimWorld.exe process is up, never down
+    # (ArchBig 1.7 since 2026-12-03; RIMMANDRAKE_CENSUS_RESIDUAL_ONE_SIX_IN_EVERY_AREA_HE_ASKED)
+    host.process_pids = lambda names: {k: v for k, v in {"rimworld.exe": [11], "rimworldwin64.exe": [22]}.items()
+                                       if k in names}
+    W.step()
+    rc, o = W.cli("games", "ArchBig")
+    check("a local 1.7 game (RimWorld.exe) reads up", rc == 0 and "up (pid 11)" in o and "down" not in o, (rc, o))
+    rc, o = W.cli("games", "ArchSmall")
+    check("and a 1.6 neighbour (RimWorldWin64.exe) still reads up", rc == 0 and "up (pid 22)" in o, (rc, o))
+    host.process_pids = lambda names: {"rimworldwin64.exe": [22]}
+    W.step()
     kernel = mock.Mock()
     kernel.CreateToolhelp32Snapshot.return_value = host.ctypes.c_void_p(-1).value
     with mock.patch.object(host, "process_pids", probe), mock.patch.object(host, "IS_WIN", True), \

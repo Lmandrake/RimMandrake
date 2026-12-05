@@ -29,7 +29,7 @@ import tps_record  # noqa: E402
 
 
 def probe_games():
-    """[{pid, startUtc}] for every RimWorldWin64.exe, or None when the probe is unavailable (not Windows)."""
+    """[{pid, startUtc}] for every RimWorld (RimWorldWin64.exe or RimWorld.exe), or None when the probe is unavailable (not Windows)."""
     if os.name != "nt":
         return None
     import ctypes
@@ -52,7 +52,7 @@ def probe_games():
         e.dwSize = ctypes.sizeof(PE)
         ok = k32.Process32FirstW(snap, ctypes.byref(e))
         while ok:
-            if e.szExeFile.lower() == "rimworldwin64.exe":
+            if e.szExeFile.lower() in ("rimworldwin64.exe", "rimworld.exe"):     # 1.6 or 1.7 (Waylith)
                 pid, start = int(e.th32ProcessID), None
                 h = k32.OpenProcess(0x1000, False, pid)     # PROCESS_QUERY_LIMITED_INFORMATION
                 if h:

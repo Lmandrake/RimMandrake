@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_rimbridge_game_starts_both_exes.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/Utils/rimbridge_client.py"
+  ],
+  "any_change": true,
+  "_why": "game_starts counts a 1.7 game (RimWorld.exe) (RIMMANDRAKE_CENSUS_RESIDUAL_ONE_SIX_IN_EVERY_AREA_HE_ASKED)"
+}
