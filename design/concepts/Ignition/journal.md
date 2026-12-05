@@ -2,12 +2,12 @@
 
 ## The mod as it stands
 
-- **Stage now:** Stage 8, his live walk, since 2026-12-05 8:01 AM PST (`version/stage_record.json`).
+- **Stage now:** Version passed on his word, since 2026-12-05 11:10 AM PST (`version/stage_record.json`).
 - **Version:** 0.1.0, first version under Evidence-for-Ask.
 - **Bars:** See [the player sheet](sheet.md) and [the test table](version/test_table.md).
 - **Open questions for him:** None. The December scope is his ruling. The record names the delegated root,
   flagship, ash implementation, local fire weather and the black-ground retreat decision.
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 8:01 AM PST).
+- **Waiting on:** his next scope decision
 
 ## History
 
@@ -133,4 +133,14 @@ gate signed the unchanged tree and sheet, and the launcher accepted Lock.
 - Card commit: 1ab94651cb563d4e1e410472984b27fcf4076fd8
 - Was, "Stage now": - **Stage now:** Stage 7, the walk brief, since 2026-12-05 8:00 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 8:00 AM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-05 11:10 AM PST, stage change: His live walk (Stage 8) to Version passed (Passed) (by BENCH)
+
+- Why: His pass of this version
+- Checks passed: .
+- Owner said: Ignition walk. Ok, I've given you a lot of negative feedback, but you really outdid yourself here. 1-3 looks superb, pass. 4: red of the sky light approved. I couldn't figure out what you meant by the water, I didn't see anything useful there, but that might be ok. I like this level of red for now. Moving on to walk 2
+- Pass note: design/concepts/Ignition/version/passes/0.1.0.json
+- Was, "Stage now": - **Stage now:** Stage 8, his live walk, since 2026-12-05 8:01 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 8:01 AM PST).
 - Record: `version/stage_record.json`.

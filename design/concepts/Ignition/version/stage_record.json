@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "Ignition",
   "version": "0.1.0",
-  "stage": "his_walk",
-  "stage_label": "His live walk (Stage 8)",
-  "since": "2026-12-05T08:01:58-08:00",
-  "since_from": "advance by RUNNER",
+  "stage": "passed",
+  "stage_label": "Version passed (Passed)",
+  "since": "2026-12-05T11:10:11-08:00",
+  "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
     "at": "2026-12-01T23:56:28-08:00",
@@ -185,6 +185,20 @@
         "walk_stage",
         "walk_items_closed"
       ]
+    },
+    {
+      "from": "his_walk",
+      "to": "passed",
+      "at": "2026-12-05T11:10:11-08:00",
+      "by": "BENCH",
+      "why": "His pass of this version",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "owner_said": "Ignition walk. Ok, I've given you a lot of negative feedback, but you really outdid yourself here. 1-3 looks superb, pass. 4: red of the sky light approved. I couldn't figure out what you meant by the water, I didn't see anything useful there, but that might be ok. I like this level of red for now. Moving on to walk 2",
+        "pass_note": "design/concepts/Ignition/version/passes/0.1.0.json"
+      },
+      "checks_passed": []
     }
   ],
   "cards": {

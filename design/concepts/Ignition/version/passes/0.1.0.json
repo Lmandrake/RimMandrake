@@ -1,0 +1,142 @@
+{
+  "mod": "Ignition",
+  "version": "0.1.0",
+  "passed_on": "2026-12-05T11:10:11-08:00",
+  "commit": "cb65fb4928f90c643680dd4c3fb6fe1d7c0497e3",
+  "owner_said": {
+    "event": null,
+    "tsn": "",
+    "words": "Ignition walk. Ok, I've given you a lot of negative feedback, but you really outdid yourself here. 1-3 looks superb, pass. 4: red of the sky light approved. I couldn't figure out what you meant by the water, I didn't see anything useful there, but that might be ok. I like this level of red for now. Moving on to walk 2"
+  },
+  "bars": {
+    "locked": [
+      "turning_wind",
+      "fire_edge",
+      "embers",
+      "fire_weather",
+      "fire_orders",
+      "hot_wall",
+      "plumes",
+      "shelter",
+      "breathing",
+      "cover",
+      "fan",
+      "blast",
+      "ash",
+      "black",
+      "red_sun",
+      "shimmer",
+      "settings",
+      "whole_fire"
+    ],
+    "read": null,
+    "record": "design/concepts/Ignition/version/locked_bars.json"
+  },
+  "evidence": [
+    "design/concepts/Ignition/version/stage_record.json",
+    "design/concepts/Ignition/version/in_game/visit_3",
+    "design/concepts/Ignition/version/walk_brief/arrival_1.md",
+    "design/concepts/Ignition/version/test_table.json"
+  ],
+  "cost": {
+    "weighted_tokens": 42161406,
+    "tokens_other": {},
+    "entries": 16,
+    "tokens_unmeasured": 0,
+    "by_stage": {
+      "offline_build": {
+        "tokens": 9866130,
+        "tokens_other": {},
+        "unit": "weighted_v2",
+        "usd": 39.464519200000005,
+        "wall_s": 6410,
+        "entries": 1,
+        "estimates": 0,
+        "unmeasured": 0
+      },
+      "in_game": {
+        "tokens": 32295276,
+        "tokens_other": {},
+        "unit": "weighted_v2",
+        "usd": 129.18108660000001,
+        "wall_s": 61822,
+        "entries": 15,
+        "estimates": 0,
+        "unmeasured": 0
+      }
+    },
+    "unit": "weighted_v2"
+  },
+  "cycles": {
+    "visit": 1,
+    "total": 1,
+    "pre_human_arrivals": 1
+  },
+  "build": {
+    "visit": 3,
+    "visit_record": "design/concepts/Ignition/version/in_game/visit_3",
+    "savegame": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\IGNITION_0.1.0_WALK_LABELLED.rws",
+    "mod_sha": "d51d4b67e6e",
+    "mod_hash": "sha256:05248e3bff73903c9e998ead4e0a35ed32f40e0aadd5b771aff71bd00a2f0642",
+    "game_build": "1.7.5028 rev893",
+    "active_mods": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "ludeon.rimworld.odyssey",
+      "brrainz.rimbridgeserver",
+      "owlchemist.cherrypicker",
+      "ray1203.simplecamerasetting",
+      "void.charactereditor",
+      "mandrake.rm.gimmesomeslack",
+      "mandrake.rm.flowworks",
+      "mandrake.rm.hugethings",
+      "mandrake.rm.luminouspigment",
+      "mandrake.rm.biomes",
+      "mandrake.rm.ignition"
+    ],
+    "game": "archmagi"
+  },
+  "unchecked": {
+    "checks": [
+      "T_CONTINUOUS_PHYSICS",
+      "T_KERNEL_AND_CENSUS",
+      "T_SCENE_DECISIONS",
+      "black/smoke_retreat_never_ends_on_unsafe_black",
+      "embers/broad_fire_throws_farther_in_held_gale",
+      "game_rules/fire_smoke_leaves_its_own_inflow",
+      "game_rules/hover_names_the_smoke_under_the_cursor",
+      "game_rules/smoke_paint_broad_plume_thins_downwind",
+      "game_rules/smoke_paint_sections_meet_without_seams",
+      "game_rules/smoke_paint_stays_grey_after_the_light",
+      "game_rules/smoke_paint_tar_bank_reads_dense",
+      "game_rules/smoke_paint_two_kinds_meet_softly",
+      "game_rules/thin_smoke_paints_as_sparse_wisps",
+      "plumes/calm_cloud_diffuses_out_and_thins_away"
+    ],
+    "bars_without_certificate": [
+      "ash",
+      "black",
+      "blast",
+      "breathing",
+      "cover",
+      "embers",
+      "fan",
+      "fire_edge",
+      "fire_orders",
+      "fire_weather",
+      "hot_wall",
+      "plumes",
+      "red_sun",
+      "settings",
+      "shelter",
+      "shimmer",
+      "turning_wind",
+      "whole_fire"
+    ],
+    "notes": []
+  }
+}
