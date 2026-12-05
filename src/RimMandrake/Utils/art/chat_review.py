@@ -211,9 +211,14 @@ def questions(args, R, idx, order, slots) -> list[dict]:
         cols = [c for c in AS.build_row(idx, body, order, slots)["cols"] if c["kind"] == "artpipe"]
         if not cols:
             raise SystemExit(f"{a}: no artpipe render on record for {body} — pass the job ids")
+        start = len(qs)
         for c in cols:
-            qs.append({"def": a, "tex": body, "candLabel": "candidate — " + (c.get("label") or "render"),
-                       "cand": {f: L.store_get(s) for f, s in c["faces"].items() if L.store_has(s)}})
+            faces = {f: L.store_get(s) for f, s in c["faces"].items() if L.store_has(s)}
+            if faces:
+                qs.append({"def": a, "tex": body, "candLabel": "candidate — " + (c.get("label") or "render"),
+                           "cand": faces})
+        if len(qs) == start:
+            raise SystemExit(f"{a}: no artpipe render available in the art store for {body} — pass the job ids")
     for q in qs:
         td = R._def(q["def"], "ThingDef") or {}
         q["label"] = td.get("label") or q["def"]
