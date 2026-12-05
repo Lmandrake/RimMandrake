@@ -1,0 +1,345 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "brief": "design/RimMandrake/art_judge_brief.md",
+ "subject": "junk_roster_repairs_2026-12-05",
+ "defs": [
+  {
+   "def": "RUT_FallLineWreckHull",
+   "verdict": "KEEP",
+   "why": "Both variants pass every applied clause and read as the label 'fresh-fallen hull' and its description: grey Imperial hull plate, cog stencilled across an impact-split seam, nothing stripped. Fresh register holds: scorch, not sand-scour or age; it sits with the biome-weathered siblings as the same hand. Polish: a few orange streaks on B could read as rust."
+  },
+  {
+   "def": "RUT_FallLineWreckCarapace",
+   "verdict": "KEEP",
+   "why": "Passes every applied clause and reads as a black Imperial droid shell with a dark photoreceptor, Star Wars and fresh (no sand, no growth). One def-text mismatch that no brief line covers: the picture shows the casing torn open on one side, the description says 'the casing is whole'. Owed: a one-line description edit in RUT_FallLineWrecks.xml (e.g. 'the casing is split down one side') or a whole-casing variant. Not done here: this judge run is read-only."
+  },
+  {
+   "def": "RSW_RakatanStasisVault_Wrecked (and _Kludged, _Refurbished, _Original, which share the art)",
+   "verdict": "REDO",
+   "why": "All three facings are 256 px canvases for a (3,3) drawSize (85 px/cell), below D2's drawSize x 128 px. The design itself passes: an ornate, curving, dark bronze box with a domed core and violet emitter ring reads as ancient alien tech, distinct from Imperial or Republic junk; facings agree in palette and nearly in size; play zoom legible, also under the Wrecked def's (105,98,90) tint. Notes, not refusals: the same lit-ring art stands for the Wrecked state whose description says the field 'went dark long ago' (the tint dims it); the species entry's architecture paragraph ('smooth, organic-industrial, with very few right angles', pale blue-white/pale stone) is met by the ornament but not by the square silhouette or dark palette, and the entry has no Must show line for objects (B5: palette is no refusal)."
+  }
+ ],
+ "verdicts": [
+  {
+   "picture": "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_A.png",
+   "facing": "single (Graphic_Random variant A)",
+   "verdict": "KEEP",
+   "notes": "Grey Imperial hull plate, Imperial cog stencilled across a seam split on impact, scorch at the tears: exactly the def text. B1 painterly, B1a no keyline (1-2 px dark antialiased fringe only), B2 at 32 px/cell (64x64) reads as a pale grey plate with the cog visible, clearly apart from sand and mid-brown ground. B3 same hand and detail as the biome-weathered siblings on sheet 3 (Nightside/Scald hulls). B4 reads as steel. D2 512 px for drawSize 2 = 256 px/cell. D3 bbox 9..499 fills the 2x2 footprint. D4 real alpha, no ground shadow or scenery. E1/E2 painted render, not donor or script."
+  },
+  {
+   "picture": "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_B.png",
+   "facing": "single (Graphic_Random variant B)",
+   "verdict": "KEEP",
+   "notes": "Same as A: grey plate, cog split by a diagonal impact seam, under-structure showing at the edges. Orange-brown streaks read as heat scorch at play zoom; at full size a few could pass for rust (polish, see proposals). D2 256 px/cell, D3 bbox 23..488, D4 clean alpha, B2/B3 pass as for A."
+  },
+  {
+   "picture": "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckCarapace/RUT_FallLineWreckCarapace_B.png",
+   "facing": "single (Graphic_Random variant B)",
+   "verdict": "KEEP",
+   "notes": "Black spherical Imperial-style droid shell with one large dark photoreceptor and an antenna: reads as the def's 'black shell of an Imperial service droid', 'photoreceptor is dark'. B2 at 32 px (1 cell) a dark ball, strong value against both grounds; the eye ring is lost at that size but the shape reads. B3 same hand and size class as RM_FeverWoodWreckCarapace on sheet 3. D2 512 px for 1 cell. D3 bbox 46..469 sits inside the cell. D4 clean alpha. Def-text mismatch, not a brief clause: the right side is torn open with loose wiring and a bent panel, while the description says 'the casing is whole' (see proposals; smallest fix is one description edit)."
+  },
+  {
+   "picture": "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
+   "facing": "south",
+   "verdict": "REDO",
+   "violated": "D2",
+   "quote": "The canvas errs generous (drawSize \u00d7 128 px per cell). Never down-resolve.",
+   "seen": "RSW_RakatanStasisVault_south.png is 256x256 px for drawSize (3,3): 85 px per cell, below the 384 px the brief sets for a 3-cell canvas. Design otherwise passes: boxy lit top with the dome and violet emitter ring, front band at the south edge (C3 boxy convention), clean alpha, fills the footprint (bbox 13..242), strong value at 32 px/cell.",
+   "redo_brief": "Re-export or re-render the same vault design (same ornament, palette, violet emitter ring, footprint fill) on a canvas of at least 384x384 px per facing (3 cells x 128 px), keeping south/east/north at matching scale."
+  },
+  {
+   "picture": "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
+   "facing": "east",
+   "verdict": "REDO",
+   "violated": "D2",
+   "quote": "The canvas errs generous (drawSize \u00d7 128 px per cell). Never down-resolve.",
+   "seen": "RSW_RakatanStasisVault_east.png is 256x256 px for a 3x3 drawSize (85 px/cell). Matches south in size (bbox 224x215 vs 229x217) and palette (C2 pass).",
+   "redo_brief": "Re-export or re-render the same vault design (same ornament, palette, violet emitter ring, footprint fill) on a canvas of at least 384x384 px per facing (3 cells x 128 px), keeping south/east/north at matching scale."
+  },
+  {
+   "picture": "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png",
+   "facing": "north",
+   "verdict": "REDO",
+   "violated": "D2",
+   "quote": "The canvas errs generous (drawSize \u00d7 128 px per cell). Never down-resolve.",
+   "seen": "RSW_RakatanStasisVault_north.png is 256x256 px for a 3x3 drawSize (85 px/cell). Drawn about 7% smaller than south (bbox 213x203 vs 229x217): not huge or small enough for a C2 refusal, but bring it to south's size in the same pass (polish).",
+   "redo_brief": "Re-export or re-render the same vault design (same ornament, palette, violet emitter ring, footprint fill) on a canvas of at least 384x384 px per facing (3 cells x 128 px), keeping south/east/north at matching scale."
+  }
+ ],
+ "proposals": [
+  "RUT_FallLineWreckCarapace: description says 'the casing is whole' but RUT_FallLineWreckCarapace_B.png shows the right side torn open with wiring; edit the description or add a whole-casing variant. No brief line requires the picture to match the def description; propose a clause: 'the picture shows what the def's label and description promise'.",
+  "RSW_RakatanStasisVault_Wrecked: the shared art shows a lit violet emitter ring, while the Wrecked description says its field 'went dark long ago' and 'its seals are cracked'; a dark-ring, cracked-seal Wrecked texture (separate texPath) would make the grade visible. Wish only: no brief line covers per-state art.",
+  "Rakatan objects: the rakata canon entry's architecture paragraph (pale, smooth, organic-industrial, few right angles) has no Must show lines for objects; if the owner wants Rakatan furniture held to it, a canon entry for Rakatan technology/architecture with object Must show lines is needed.",
+  "RUT_FallLineWreckHull_B.png: a few orange-brown streaks could read as rust at full zoom against the Fall Line's 'Nothing here is old' (polish).",
+  "All six pictures: interior alpha is ~250, not 255 (about 2% translucent); invisible in play, polish.",
+  "RSW_RakatanStasisVault_north.png: about 7% smaller than south; match south's size when the D2 re-export is made (polish).",
+  "Not given: a true-scale panel beside a vanilla human. It decides nothing here (drawSize equals footprint on all three defs); the 32 px/cell check was composed by this judge."
+ ],
+ "notes": "N/A clauses recorded as passed because the subject has no such part: A2 (species Must show lines do not apply to an object), A3-A5, B6 (no Modern tier), C1/C4/C5/C5a (no creature, head or flyer), C6 (no pipe), E3 (no owner keep found in infrastructure/state/art/events for these subjects), F1 (no pawn cosmetic). The unnumbered canon-beside-creature bullet does not apply (no creature). One inspection only.",
+ "contract": {
+  "item": "RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM",
+  "family": "art_judge_brief",
+  "sha": "repairs-2026-12-05",
+  "passed": [
+   {
+    "clause": "A1",
+    "evidence": [
+     "src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml",
+     "src/RimUtinni/UtinniPatches/Patches/RUT_FallLineWrecks.xml",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_A.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_B.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckCarapace/RUT_FallLineWreckCarapace_B.png"
+    ]
+   },
+   {
+    "clause": "A2",
+    "evidence": [
+     "src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png"
+    ]
+   },
+   {
+    "clause": "A3",
+    "evidence": [
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png"
+    ]
+   },
+   {
+    "clause": "A4",
+    "evidence": [
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png"
+    ]
+   },
+   {
+    "clause": "A5",
+    "evidence": [
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png"
+    ]
+   },
+   {
+    "clause": "B1",
+    "evidence": [
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_A.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_B.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckCarapace/RUT_FallLineWreckCarapace_B.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_A.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_B.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckCarapace/RUT_FallLineWreckCarapace_B.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_A.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_B.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckCarapace/RUT_FallLineWreckCarapace_B.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png"
+    ]
+   },
+   {
+    "clause": "B3",
+    "evidence": [
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_A.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_B.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckCarapace/RUT_FallLineWreckCarapace_B.png",
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_3.png"
+    ]
+   },
+   {
+    "clause": "B4",
+    "evidence": [
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_A.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_B.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckCarapace/RUT_FallLineWreckCarapace_B.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png"
+    ]
+   },
+   {
+    "clause": "B5",
+    "evidence": [
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_A.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_B.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckCarapace/RUT_FallLineWreckCarapace_B.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png"
+    ]
+   },
+   {
+    "clause": "B6",
+    "evidence": [
+     "src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml"
+    ]
+   },
+   {
+    "clause": "C1",
+    "evidence": [
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png"
+    ]
+   },
+   {
+    "clause": "C2",
+    "evidence": [
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png"
+    ]
+   },
+   {
+    "clause": "C3",
+    "evidence": [
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png"
+    ]
+   },
+   {
+    "clause": "C4",
+    "evidence": [
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png"
+    ]
+   },
+   {
+    "clause": "C5",
+    "evidence": [
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckCarapace/RUT_FallLineWreckCarapace_B.png"
+    ]
+   },
+   {
+    "clause": "C5a",
+    "evidence": [
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckCarapace/RUT_FallLineWreckCarapace_B.png"
+    ]
+   },
+   {
+    "clause": "C6",
+    "evidence": [
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png"
+    ]
+   },
+   {
+    "clause": "D1",
+    "evidence": [
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_A.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_B.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckCarapace/RUT_FallLineWreckCarapace_B.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png"
+    ]
+   },
+   {
+    "clause": "D3",
+    "evidence": [
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_A.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_B.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckCarapace/RUT_FallLineWreckCarapace_B.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png",
+     "src/RimUtinni/UtinniPatches/Patches/RUT_FallLineWrecks.xml",
+     "src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_A.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_B.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckCarapace/RUT_FallLineWreckCarapace_B.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png"
+    ]
+   },
+   {
+    "clause": "E1",
+    "evidence": [
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_A.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_B.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckCarapace/RUT_FallLineWreckCarapace_B.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png"
+    ]
+   },
+   {
+    "clause": "E2",
+    "evidence": [
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_A.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_B.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckCarapace/RUT_FallLineWreckCarapace_B.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png"
+    ]
+   },
+   {
+    "clause": "E3",
+    "evidence": [
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_A.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckHull/RUT_FallLineWreckHull_B.png",
+     "src/RimUtinni/UtinniPatches/Textures/Things/Building/Wrecks/RUT_FallLineWreckCarapace/RUT_FallLineWreckCarapace_B.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png"
+    ]
+   },
+   {
+    "clause": "E4",
+    "evidence": [
+     "src/RimUtinni/UtinniPatches/Patches/RUT_FallLineWrecks.xml",
+     "src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml"
+    ]
+   },
+   {
+    "clause": "F1",
+    "evidence": [
+     "src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml"
+    ]
+   }
+  ],
+  "refusals": [
+   {
+    "clause": "D2",
+    "criterion_hash": "a4ece7cff843887b",
+    "evidence": [
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
+     "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png",
+     "src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml"
+    ],
+    "observed": "Each RSW_RakatanStasisVault facing (south, east, north) is a 256x256 px canvas while the vault def draws it at drawSize (3,3): 85 px per cell, below the 128 px per cell the canvas rule sets (384 px).",
+    "would_pass": "Each vault facing PNG is at least 384x384 px (3 cells x 128 px), same design, palette and footprint fill as now.",
+    "smallest_fix": {
+     "what": "Re-render the three vault facings (or re-export them from a larger source render, if one exists) at 384 px or larger per side with the same design, and reinstall them under Things/Building/Rakatan/ with the same names.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The size rule is a measurable owner rule (2026-08-23, 2026-09-14, 2026-10-04); 384 px is easy to reach for a generator, and the 3x3 vault is the one subject here that falls short of it while its siblings are 256 px per cell.",
+    "new_since": "first"
+   }
+  ]
+ }
+}
