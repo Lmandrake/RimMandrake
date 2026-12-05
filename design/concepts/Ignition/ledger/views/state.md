@@ -1,7 +1,7 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":15616,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044} body_sha256=0bfbf2401627d2e65704eb7decff6d6996af3af9d7d6afccbdb44b8c42277c9e -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":16257,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044} body_sha256=c34fd7c3745a071e2d633086828e9571636804f4d37eba568369fe9861c4eff5 -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 164 events in 9 shards · reducer 1
-holder lease run-1796441183, token 11, last active 2026-12-05T04:03:06Z
+version 0.1.0 · stage in_game · 166 events in 9 shards · reducer 1
+holder lease run-1796443741, token 12, last active 2026-12-05T04:09:59Z
 holder session bdb1023f-7498-4386-872a-9a3eaec43015, context 352556 of ceiling 400000
 
 ## Last checkpoint (HOLDER.run-1796441183, 2026-12-05T04:03:06Z)
@@ -99,6 +99,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 164 events (views/history.md; never read whole)
+- the full history: 166 events (views/history.md; never read whole)
 
-cursor: t=2026-12-05T04:03:06Z.1796443386018832102 (modledger.py since --mod Ignition t=2026-12-05T04:03:06Z.1796443386018832102 prints what changed after this packet)
+cursor: t=2026-12-05T04:09:59Z.1796443799296534658 (modledger.py since --mod Ignition t=2026-12-05T04:09:59Z.1796443799296534658 prints what changed after this packet)
