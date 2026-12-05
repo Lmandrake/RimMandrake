@@ -21,3 +21,6 @@ record: live rows dropped after live pass 1 (2026-12-03) because no locked bar n
   table command fails at its first act (visit 1, 2026-12-04). The command that runs is
   `python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/<id>.py --game <free game>`.
 - `src/RimMandrake/Ignition/Defs/Fixtures/RM_IgnitionFixtures.xml` and `src/RimMandrake/Ignition/scenes/surface_ext_heat.py`, risk: no live check declares them, so `rerun_relation.py` lists them UNDECLARED and a fixture def change alone reruns no scene (measured over c98c4c4f^..cc57935b, where the PallScript fixture changed: the relation listed both files as declared by no check). XML relates by whole file, so a declaration on every scene that stages a fixture reruns all of them on any fixture edit.
+- `src/RimMandrake/rimflow/build_match.py` (`identity`): its `game` field holds the machine's lock key, not the game. A row
+  from Steve2 reads `stevedesktop` like Steve1, and a row from ArchSmall reads `archmagi` like ArchBig (the 1.7 pass of
+  2026-12-04; visit 2's ArchSmall rows). Only the row's `command` (`--game <name>`) and `deployed_folder` name the game.
