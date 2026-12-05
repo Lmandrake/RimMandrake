@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs
+@@ -75,7 +75,7 @@
+         public static double Wisp(double opacity, int x, int z)
+         {
+             if (!(opacity > 0.0)) return 0.0;
+-            if (opacity >= WispAlpha) return opacity;
++            return opacity; // PLANTED: thin smoke paints a smooth disc, no wisps
+             return Hash01(x, z, 7) < opacity / WispAlpha ? WispAlpha : 0.0;
+         }
+ 

@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs
+@@ -53,7 +53,7 @@
+         /// many puffs overlap (a cloud ends by thinning away, not by its puffs reaching an age at once).</summary>
+         public const double DiluteFloor = 0.0005;
+ 
+-        public static double SpreadGrowth(double age) => DiffusiveGrowth * age + TurbulentGrowth * age * age;
++        public static double SpreadGrowth(double age) => DiffusiveGrowth * age; // PLANTED: the old linear law, a calm cloud only shrinks
+ 
+         /// <summary>The density at a puff's centre.</summary>
+         public static double PeakDensity(SmokePuff p) => p.Mass / (2.0 * Math.PI * p.Spread);

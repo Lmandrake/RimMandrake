@@ -39,7 +39,7 @@
   "test_blob": "4a25758ece8c6d182982fe29d5f8c4876a83d3e3"
  },
  "embers/broad_fire_throws_farther_in_held_gale": {
-  "at": "2026-12-04T10:33:30Z",
+  "at": "2026-12-05T11:23:27Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only embers",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/KernelTests.cs",
   "last": "IGNITION_KERNELS (embers): FAIL (6/8 passed, 2 failed)",
@@ -49,7 +49,7 @@
   ],
   "patch_sha": "be3bd714475b05ff",
   "rc": 1,
-  "test_blob": "277fe804b7627a96317e88b96ee43985ea01a5f7"
+  "test_blob": "326a1d91d12014a210ca7a91729abe24cedd2b45"
  },
  "game_rules/fire_smoke_leaves_its_own_inflow": {
   "at": "2026-12-05T05:30:17Z",
@@ -63,6 +63,19 @@
   "patch_sha": "cb3bd9f36e114b26",
   "rc": 1,
   "test_blob": "03c1937263a80ed3f238b21da60ddc75a0133ee4"
+ },
+ "game_rules/hover_names_the_smoke_under_the_cursor": {
+  "at": "2026-12-05T11:23:22Z",
+  "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+  "file": "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs",
+  "last": "IGNITION_KERNELS (game_rules): FAIL (43/44 passed, 1 failed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs\n@@ -87,7 +87,7 @@\n         {\n             if (!(shown > IgnitionMath.VisibleThreshold)) return null;\n             double op = Opacity(shown, material);\n-            string thick = op < 0.2 ? \"Thin\" : op < 0.5 ? \"Thick\" : \"Dense\";\n+            string thick = \"Thin\"; // PLANTED: the word never says how thick the smoke is\n             string kind = material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass) ? \"grass smoke\"\n                 : material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar) ? \"tar smoke\"\n                 : material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast) ? \"blast smoke\"\n",
+  "patch_files": [
+   "src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs"
+  ],
+  "patch_sha": "6e24f9e88c0d2ff8",
+  "rc": 1,
+  "test_blob": "46ad62837a5a7eeb7c33b860f1c68a1e56c5d5e1"
  },
  "game_rules/smoke_paint_broad_plume_thins_downwind": {
   "at": "2026-12-05T08:51:16Z",
@@ -128,5 +141,31 @@
   "patch_sha": "d4e86f96f62c3a3e",
   "rc": 1,
   "test_blob": "8f7d0224e95fb4fe95648d05ae9cb3b93463ea47"
+ },
+ "game_rules/thin_smoke_paints_as_sparse_wisps": {
+  "at": "2026-12-05T11:23:17Z",
+  "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+  "file": "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs",
+  "last": "IGNITION_KERNELS (game_rules): FAIL (43/44 passed, 1 failed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs\n@@ -75,7 +75,7 @@\n         public static double Wisp(double opacity, int x, int z)\n         {\n             if (!(opacity > 0.0)) return 0.0;\n-            if (opacity >= WispAlpha) return opacity;\n+            return opacity; // PLANTED: thin smoke paints a smooth disc, no wisps\n             return Hash01(x, z, 7) < opacity / WispAlpha ? WispAlpha : 0.0;\n         }\n \n",
+  "patch_files": [
+   "src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs"
+  ],
+  "patch_sha": "71934c952987d847",
+  "rc": 1,
+  "test_blob": "46ad62837a5a7eeb7c33b860f1c68a1e56c5d5e1"
+ },
+ "plumes/calm_cloud_diffuses_out_and_thins_away": {
+  "at": "2026-12-05T11:23:13Z",
+  "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only plumes",
+  "file": "src/RimMandrake/Ignition/Source/SelfTest/KernelTests.cs",
+  "last": "IGNITION_KERNELS (plumes): FAIL (3/6 passed, 3 failed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs\n@@ -53,7 +53,7 @@\n         /// many puffs overlap (a cloud ends by thinning away, not by its puffs reaching an age at once).</summary>\n         public const double DiluteFloor = 0.0005;\n \n-        public static double SpreadGrowth(double age) => DiffusiveGrowth * age + TurbulentGrowth * age * age;\n+        public static double SpreadGrowth(double age) => DiffusiveGrowth * age; // PLANTED: the old linear law, a calm cloud only shrinks\n \n         /// <summary>The density at a puff's centre.</summary>\n         public static double PeakDensity(SmokePuff p) => p.Mass / (2.0 * Math.PI * p.Spread);\n",
+  "patch_files": [
+   "src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs"
+  ],
+  "patch_sha": "33bd1de16b11d7a4",
+  "rc": 1,
+  "test_blob": "326a1d91d12014a210ca7a91729abe24cedd2b45"
  }
 }

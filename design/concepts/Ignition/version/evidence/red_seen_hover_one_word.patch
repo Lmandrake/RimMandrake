@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs
+@@ -87,7 +87,7 @@
+         {
+             if (!(shown > IgnitionMath.VisibleThreshold)) return null;
+             double op = Opacity(shown, material);
+-            string thick = op < 0.2 ? "Thin" : op < 0.5 ? "Thick" : "Dense";
++            string thick = "Thin"; // PLANTED: the word never says how thick the smoke is
+             string kind = material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass) ? "grass smoke"
+                 : material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar) ? "tar smoke"
+                 : material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast) ? "blast smoke"
