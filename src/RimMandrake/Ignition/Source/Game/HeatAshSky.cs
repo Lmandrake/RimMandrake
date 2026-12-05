@@ -526,7 +526,8 @@ namespace RimMandrake.Ignition
         }
 
         /// <summary>The warm highlight of the red sun on sunlit water, and the sunlight reddened by the smoke over each
-        /// cell (under the smoke's own draw, AltitudeLayer.Gas, so the smoke itself keeps its grey).</summary>
+        /// cell, drawn under the smoke by render queue (RM_SkyKernel.GroundTintQueue < RM_SmokePaint.RenderQueue), so the
+        /// smoke itself keeps its grey: altitude alone did not order them.</summary>
         private void UpdateSky()
         {
             if (litWaterCells.Count == 0 && litGroundCells.Count == 0) return;
@@ -536,12 +537,15 @@ namespace RimMandrake.Ignition
             {
                 IntVec3 c = CellOf(i);
                 if (!view.Contains(c)) continue;
-                int bucket = Math.Min(15, (int)(groundTint[i] * 16f));
+                // the painted smoke of the cell hides the lit ground in the share of its opacity (RM_SkyKernel.GroundTintUnder)
+                double op = smokeHead == null || !RM_IgnitionSettings.smokeAndVentilationEnabled ? 0.0
+                    : RM_SmokePaint.Opacity(RM_SmokePaint.Shown(smokeHead[i], smokeOverhead[i], smokeRoofLayer[i]), smokeMaterial[i]);
+                int bucket = Math.Min(15, (int)(RM_SkyKernel.GroundTintUnder(groundTint[i], op) * 16f));
                 if (bucket <= 0) continue;
                 if (groundMats[bucket] == null)
                 {
                     RM_SkyKernel.Tint(0.9, 0.9, 0.9, bucket / 15.0, out double gr, out double gg, out double gb);
-                    groundMats[bucket] = SolidColorMaterials.SimpleSolidColorMaterial(new Color((float)gr, (float)gg, (float)gb, 0.22f * bucket / 15f));
+                    groundMats[bucket] = new Material(SolidColorMaterials.SimpleSolidColorMaterial(new Color((float)gr, (float)gg, (float)gb, 0.22f * bucket / 15f))) { renderQueue = RM_SkyKernel.GroundTintQueue };
                 }
                 Graphics.DrawMesh(MeshPool.plane10, new Vector3(c.x + 0.5f, y, c.z + 0.5f), Quaternion.identity, groundMats[bucket], 0);
             }
@@ -555,7 +559,7 @@ namespace RimMandrake.Ignition
                 {
                     double r, g, b;
                     RM_SkyKernel.Tint(0.9, 0.9, 0.9, bucket / 15.0, out r, out g, out b);
-                    waterMats[bucket] = SolidColorMaterials.SimpleSolidColorMaterial(new Color((float)r, (float)g, (float)b, 0.28f * bucket / 15f));
+                    waterMats[bucket] = new Material(SolidColorMaterials.SimpleSolidColorMaterial(new Color((float)r, (float)g, (float)b, 0.28f * bucket / 15f))) { renderQueue = RM_SkyKernel.GroundTintQueue };
                 }
                 Graphics.DrawMesh(MeshPool.plane10, new Vector3(c.x + 0.5f, y, c.z + 0.5f), Quaternion.identity, waterMats[bucket], 0);
             }

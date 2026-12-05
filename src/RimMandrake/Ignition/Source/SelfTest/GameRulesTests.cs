@@ -385,6 +385,21 @@ namespace RimMandrake.Ignition.SelfTest
                 // second-look staging fault 4: under the red-sun sky and firelight the darker paints read as orange glow;
                 // the smoke is drawn after the game's light, in neutral greys, and daylight changes only its brightness
                 TestRunner.AssertTrue(RM_SmokePaint.PaintAfterLight, "the smoke is drawn after the game's light (a post-light shader)");
+                // the fresh judge of ba57b1886b33 (sealed REFUSE, 2026-12-05 10:14Z): after the sky's first step the red-sun
+                // ground tint (HeatAshSky.UpdateSky, a solid-colour square per cell) drew OVER the smoke, so grass smoke read
+                // pink-red and the tar bank see-through. The draw order is set, not left to altitude: lighting overlay (3100)
+                // < red-sun ground and water tint < smoke < fog of war (3175)
+                TestRunner.AssertTrue(3100 < RM_SkyKernel.GroundTintQueue && RM_SkyKernel.GroundTintQueue < RM_SmokePaint.RenderQueue
+                                      && RM_SmokePaint.RenderQueue < 3175,
+                                      $"the red-sun tint draws after the light and under the smoke, the smoke under the fog: {RM_SkyKernel.GroundTintQueue} < {RM_SmokePaint.RenderQueue}");
+                // and the tint shows only through the smoke: with smoke off the tint under the broad fire's plume reads as a
+                // deep red patch, and grey smoke over it read pink (live, 2026-12-05). A painted cloud hides the lit ground
+                // in the share of its opacity
+                int grassM = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass);
+                double dense = RM_SmokePaint.Opacity(2.46, grassM), thin = RM_SmokePaint.Opacity(0.05, grassM);
+                TestRunner.AssertNear(0.8, RM_SkyKernel.GroundTintUnder(0.8, 0.0), 1e-12, "with no smoke painted, the ground tint is whole");
+                TestRunner.AssertTrue(RM_SkyKernel.GroundTintUnder(1.0, dense) <= 0.3, $"under a dense grass bank the red ground barely shows: {RM_SkyKernel.GroundTintUnder(1.0, dense):F2}");
+                TestRunner.AssertTrue(RM_SkyKernel.GroundTintUnder(1.0, thin) > 0.9, "beside a thin plume the reddened light still shows");
                 foreach (SmokeMaterialKind k in new[] { SmokeMaterialKind.Grass, SmokeMaterialKind.Tar, SmokeMaterialKind.Blast, SmokeMaterialKind.OrdinaryFire })
                 {
                     RM_SmokePaint.ColorOf(RM_SmokeMaterialSurface.Ordinal(k), out double r, out double g, out double b);

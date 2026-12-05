@@ -25,6 +25,9 @@ namespace RimMandrake.Ignition
         public const double RoofWeight = 0.45;
         /// <summary>The smoke is drawn after the game's lighting (a post-light shader): only Brightness dims it.</summary>
         public const bool PaintAfterLight = true;
+        /// <summary>The render queue of the painted smoke: after the lighting overlay (3100) and the red-sun tint
+        /// (RM_SkyKernel.GroundTintQueue), under the fog of war (3175).</summary>
+        public const int RenderQueue = 3150;
         /// <summary>The faintest the smoke gets in the dark (the darkness of a night with no light).</summary>
         public const double NightBrightness = 0.22;
         /// <summary>How far one cloud quad reaches past its own cell, at most (grow + offset): under one cell.</summary>

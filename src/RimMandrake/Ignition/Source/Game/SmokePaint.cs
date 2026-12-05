@@ -41,6 +41,7 @@ namespace RimMandrake.Ignition
                 if (mat != null) return mat;
                 mat = new Material(MaterialPool.MatFrom(CloudTex, ShaderDatabase.TransparentPostLight, Color.white));
                 mat.name = "RM_IgnitionSmoke";
+                mat.renderQueue = RM_SmokePaint.RenderQueue;
                 mat.color = new Color(brightness, brightness, brightness, 1f);
                 return mat;
             }

@@ -8,6 +8,11 @@ namespace RimMandrake.Ignition
 {
     public static class RM_SkyKernel
     {
+        /// <summary>The render queue of the red-sun ground and water tint: after the game's lighting overlay (3100), under the
+        /// painted smoke (RM_SmokePaint.RenderQueue), so the smoke keeps its grey (judge of ba57b1886b33: drawn over the
+        /// smoke, the tint turned grass smoke pink-red and the tar bank see-through).</summary>
+        public const int GroundTintQueue = 3120;
+
         /// <summary>The optical density at which one cell's patch of sky is 63% covered (its cover is 1 - exp(-column /
         /// RednessScale)). Display constant (guess), not a bar.</summary>
         public const double RednessScale = 0.25;
@@ -71,6 +76,11 @@ namespace RimMandrake.Ignition
         /// colour (plan.md §Red sun, "along the light path"). No sunlight (roofed, shaded, night): none. Red sun off: none.</summary>
         public static double GroundTint(double column, double directSun, RM_IgnitionSettingsData settings) =>
             (settings != null && !settings.RedSunEnabled) || directSun <= 0 ? 0.0 : CellCover(column);
+
+        /// <summary>The ground tint that shows through the painted smoke of its cell: a cloud of opacity `smokeOpacity`
+        /// hides the lit ground in that share (the reddened ground under a dense bank read as pink smoke, live 2026-12-05).</summary>
+        public static double GroundTintUnder(double tint, double smokeOpacity) =>
+            Math.Max(0.0, tint) * Math.Max(0.0, 1.0 - Math.Max(0.0, Math.Min(1.0, smokeOpacity)) / 0.8);
 
         /// <summary>The warm highlight on a water cell: the sky's redness where the sun lights the water, none in shade
         /// (no uniform recolour of every water cell).</summary>
