@@ -492,9 +492,8 @@ def _font(n):
 def heads_image(defname: str, stems: list, cand_dir: Path, out: Path) -> Path:
     """One labelled multi-up of the head: a row per facing, a column per picture (A ships now first)."""
     base, boxes, k = HEADS[defname]
-    # column A is the picture before any repaint (Gembug Blue's live picture is his pick since 2026-12-04)
-    before = (lambda f: gem_source("Blue", f)) if defname == "RM_Gembug" else (lambda f: Image.open(f"{base}_{f}.png"))
-    cols = [("A", before)] + [(s, lambda f, s=s: Image.open(cand_dir / f"{s}_{f}.png")) for s in stems]
+    shipped = lambda f: Image.open(f"{base}_{f}.png")
+    cols = [("A", shipped)] + [(s, lambda f, s=s: Image.open(cand_dir / f"{s}_{f}.png")) for s in stems]
     tiles = {}
     for f, box in boxes.items():
         for key, picture in cols:

@@ -18,6 +18,7 @@ Checks, for each of Green, Red and Yellow, south and east, on the source picture
   (4) north has no sites and is returned unchanged;
   (5) Blue still renders byte for byte the pictures that he picked (south f0c239b6e4c1, east b421c05a1baa) from its
       own source shas, so the coat work did not move his pick.
+  (6) the Blue phone sheet's "ships now" column shows the installed texture on both facings.
 The art store is outside the repo: when it cannot be read the test prints the unmeasured phrase, never a pass.
 """
 from __future__ import annotations
@@ -25,7 +26,9 @@ from __future__ import annotations
 import hashlib
 import io
 import math
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -83,6 +86,24 @@ def boxmask(shape, box):
     x0, y0, x1, y1 = box
     m[y0:y1, x0:x1] = True
     return m
+
+
+
+def blue_phone_baseline(repaint):
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp)
+        stem = "gembug_brilliant"
+        # Use the live textures as a reference column with the same crop and scale as column A.
+        for facing in ("south", "east"):
+            shutil.copyfile(f"{repaint.GEMBUG}_{facing}.png", out / f"{stem}_{facing}.png")
+        sheet = repaint.heads_image("RM_Gembug", [stem], out, out / "heads.png")
+        with Image.open(sheet) as im:
+            # Compare only the picture rows below the column labels.
+            gap, header = 10, 64
+            width = (im.width - gap) // 2
+            baseline = im.crop((0, header, width, im.height))
+            live = im.crop((width + gap, header, im.width, im.height))
+            return np.array_equal(np.asarray(baseline), np.asarray(live))
 
 
 def main() -> int:
@@ -172,12 +193,15 @@ def main() -> int:
         if got != want:
             fails.append(f"Blue {facing}: renders {got}, his pick is {want}")
 
+    if not blue_phone_baseline(R):
+        fails.append('Blue phone sheet: "ships now" differs from the live textures')
+
     for f in fails:
         print("FAIL", f)
     if fails:
         return 1
     print("PASS deeps_eye_repaint: Green, Red and Yellow eye sites match their pictures and paint out every eye; "
-          "Blue renders his pick byte for byte")
+          "Blue renders his pick byte for byte and shows the live textures in column A")
     return 0
 
 
