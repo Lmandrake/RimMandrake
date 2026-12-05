@@ -1,8 +1,8 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":13557,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359} body_sha256=1760eb2cb68736931850f2b18333d4700b2e9fa9e3bf697216a8d37270edfa3d -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":14238,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359} body_sha256=d1ab69c4d04af292d09653e0a052f7bcf1a75cbd8f70958b5424136e2652d604 -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 154 events in 8 shards · reducer 1
+version 0.1.0 · stage in_game · 156 events in 8 shards · reducer 1
 holder lease run-1796438194, token 10, last active 2026-12-05T03:05:18Z
-holder session bdb1023f-7498-4386-872a-9a3eaec43015, context 105569 of ceiling 400000
+holder session bdb1023f-7498-4386-872a-9a3eaec43015, context 292132 of ceiling 400000
 
 ## Last checkpoint (HOLDER.run-1796438194, 2026-12-05T03:05:18Z)
 - done: WSL live look route built: scene_world.RelayBridge via python.exe (a970fd0e, 72b4d15c, reader repair 97574eab); polish afeb7d0d; FlowWorks census ticket closed; plume look ticket refused (a look for a judge or his walk); state infrastructure/bundles/WB-mod-Ignition-20261205-023634.md
@@ -99,6 +99,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 154 events (views/history.md; never read whole)
+- the full history: 156 events (views/history.md; never read whole)
 
-cursor: t=2026-12-05T03:05:18Z.1796439918183395754 (modledger.py since --mod Ignition t=2026-12-05T03:05:18Z.1796439918183395754 prints what changed after this packet)
+cursor: t=2026-12-05T03:24:10Z.1796441050014194281 (modledger.py since --mod Ignition t=2026-12-05T03:24:10Z.1796441050014194281 prints what changed after this packet)
