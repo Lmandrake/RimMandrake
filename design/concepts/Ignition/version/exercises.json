@@ -1,5 +1,5 @@
 {
-  "what": "What each Ignition in-game check exercises of the mod's C# (rerun_relation.py; root CLAUDE.md, After a change, only the checks that the change touches run again). Item RIMMANDRAKE_NARROW_IGNITION_LIVE_READS_BEFORE_VISIT_TWO_PASS: the test table's live `reads` no longer name Source/ whole, so these lists are the relation. Read from each scene (the surface fields it reads, the fixtures, defs, comps, orders and settings it stages) and followed to the code that writes those fields and what that code reads in the map tick. Every check holds the frame: the mod entry and Harmony bootstrap, settings, the shared kernel types, the map component's frame file (tick order, init, save), the generated surface fields, the fixtures, the def injector and the wind (TickWind runs first and every drift reads cellWindX/Z). HeatAshSky.cs is declared by parts: heat (TickHeat, which also runs TickBreathing), ash (TickAsh) and sky (TickSky, which runs TickShimmer; shimmer reads the heat part's walls and sources, so a shimmer reader holds both). sc_settings switches every effect, so it holds Game/ and Kernel/ whole. Not declared by any check: Game/RM_IgnitionSave.cs (no scene saves or loads: the reload verb is not built) and SelfTest/ (never ships). A path ending in / is a folder. Limit, named: the eight subsystem ticks share one try block in MapComponentTick, so a change that throws in an earlier tick also stops the later ticks; that change is run by the checks that declare its code, and their run shows the error.",
+  "what": "What each Ignition in-game check exercises of the mod's C# (rerun_relation.py; root CLAUDE.md, After a change, only the checks that the change touches run again). Item RIMMANDRAKE_NARROW_IGNITION_LIVE_READS_BEFORE_VISIT_TWO_PASS: the test table's live `reads` no longer name Source/ whole, so these lists are the relation. Read from each scene (the surface fields it reads, the fixtures, defs, comps, orders and settings it stages) and followed to the code that writes those fields and what that code reads in the map tick. Every check holds the frame: the mod entry and Harmony bootstrap, settings, the shared kernel types, the map component's frame file (tick order, init, save), the generated surface fields, the fixtures, the def injector and the wind (TickWind runs first and every drift reads cellWindX/Z). HeatAshSky.cs is declared by parts: heat (TickHeat, which also runs TickBreathing), ash (TickAsh) and sky (TickSky, which runs TickShimmer; shimmer reads the heat part's walls and sources, so a shimmer reader holds both). sc_settings switches every effect, so it holds the Game/ runtime files and Kernel/ whole. Not declared by any check: Game/RM_IgnitionSave.cs (no scene saves or loads: the reload verb is not built) and SelfTest/ (never ships). A path ending in / is a folder. Limit, named: the eight subsystem ticks share one try block in MapComponentTick, so a change that throws in an earlier tick also stops the later ticks; that change is run by the checks that declare its code, and their run shows the error.",
   "checks": {
     "sc_turning_wind": [
       "src/RimMandrake/Ignition/Source/RM_IgnitionMod.cs",
@@ -500,7 +500,28 @@
     "sc_settings": [
       "src/RimMandrake/Ignition/Source/RM_IgnitionMod.cs",
       "src/RimMandrake/Ignition/Source/RM_IgnitionSettings.cs",
-      "src/RimMandrake/Ignition/Source/Game/",
+      "src/RimMandrake/Ignition/Source/Game/Air.cs",
+      "src/RimMandrake/Ignition/Source/Game/Black.cs",
+      "src/RimMandrake/Ignition/Source/Game/Blast.cs",
+      "src/RimMandrake/Ignition/Source/Game/Breathing.cs",
+      "src/RimMandrake/Ignition/Source/Game/BurnRead.cs",
+      "src/RimMandrake/Ignition/Source/Game/Comps.cs",
+      "src/RimMandrake/Ignition/Source/Game/Cover.cs",
+      "src/RimMandrake/Ignition/Source/Game/DunesAdapter.cs",
+      "src/RimMandrake/Ignition/Source/Game/Fan.cs",
+      "src/RimMandrake/Ignition/Source/Game/Fire.cs",
+      "src/RimMandrake/Ignition/Source/Game/FireOrders.cs",
+      "src/RimMandrake/Ignition/Source/Game/FireWeather.cs",
+      "src/RimMandrake/Ignition/Source/Game/Fixtures.cs",
+      "src/RimMandrake/Ignition/Source/Game/GasAndHazard.cs",
+      "src/RimMandrake/Ignition/Source/Game/Generated/RM_SurfaceFields.g.cs",
+      "src/RimMandrake/Ignition/Source/Game/HeatAshSky.cs",
+      "src/RimMandrake/Ignition/Source/Game/Jobs.cs",
+      "src/RimMandrake/Ignition/Source/Game/Patches.cs",
+      "src/RimMandrake/Ignition/Source/Game/RM_GameIgnitionMap.cs",
+      "src/RimMandrake/Ignition/Source/Game/RM_IgnitionMapComponent.cs",
+      "src/RimMandrake/Ignition/Source/Game/SmokePaint.cs",
+      "src/RimMandrake/Ignition/Source/Game/Wind.cs",
       "src/RimMandrake/Ignition/Source/Kernel/"
     ],
     "sc_whole_fire": [

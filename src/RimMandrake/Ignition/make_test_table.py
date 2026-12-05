@@ -40,6 +40,10 @@ def scene_proofs():
         elif ln.startswith("FAIL  "):
             glob_.append(ln[6:])
     last = (r.stdout.strip().splitlines() or [""])[-1]
+    if r.returncode and not (per or glob_):
+        detail = (r.stderr.strip().splitlines() or [last])[-1]
+        problem = "scene selftest exited %d without a failure report" % r.returncode
+        glob_.append("%s: %s" % (problem, detail) if detail else problem)
     return per, glob_, r.returncode, last
 
 
