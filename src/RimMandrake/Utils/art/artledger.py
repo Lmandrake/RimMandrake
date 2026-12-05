@@ -1220,6 +1220,26 @@ def case_twin_refusal(target: Path, stop: Path) -> str | None:
     return None
 
 
+def slim_slot_refusal(target: Path) -> str | None:
+    """`target` is absent on disk but git tracks it: a slim helper clone, which holds no media. Installing there reads
+    the slot as empty, records `old: null`, skips the owner-keep guard on the picture it displaces, and the push guard
+    refuses the broken chain only at ./publish (BACTA_TANK_ART_1, 2026-12-05). None when the file exists, when git does
+    not track it (a new texture), or when the folder is in no git work tree (nothing to compare with)."""
+    if target.exists():
+        return None
+    here = next((p for p in target.parents if p.is_dir()), None)
+    if here is None:
+        return None
+    import subprocess
+    r = subprocess.run(["git", "-C", str(here), "ls-files", "--error-unmatch", "--", str(target)],
+                       capture_output=True, text=True, timeout=600)   # hang guard; a real ls-files takes well under 1 s
+    if r.returncode != 0:
+        return None
+    return (f"{target} is tracked by git but absent on disk: this clone is slim (no media), so the picture this "
+            f"install would displace cannot be read. Run `python3 src/RimMandrake/Utils/scratch_clone.py shape . "
+            f"--full` in the clone, then install again.")
+
+
 AUTHORITY_FIELDS = ("said", "by_card", "per_ruling")
 CORRECTABLE_TYPES = ("ruling", "purge", "unpurge", "ban")    # owner acts whose authority fields a provenance_fix restates
 
@@ -1490,6 +1510,9 @@ def install(mod: str, rel: str, sha: str, *, ruling_id: str | None = None,
     why_twin = case_twin_refusal(target, src_root().resolve().parent)
     if why_twin:
         raise Refused(why_twin)
+    why_slim = slim_slot_refusal(target)
+    if why_slim:
+        raise Refused(why_slim)
     ruling = None
     if ruling_id:
         ruling = next((r for r in idx.rulings if r["id"] == ruling_id), None)

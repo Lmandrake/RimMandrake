@@ -372,6 +372,30 @@ def t_why_alone_cli_file_refusal_keeps_store_unchanged(F):
     check(not L.store_has(sha), "a refused standalone --why leaves the incoming PNG out of the store")
 
 
+def t_install_refuses_tracked_slot_missing_on_disk(F):
+    """A slim helper clone holds no media: a tracked texture is absent on disk. An install there once read the slot as
+    empty, recorded `old: null`, skipped the owner-keep guard on the displaced picture, and the push guard refused the
+    broken chain only at ./publish (BACTA_TANK_ART_1, 2026-12-05). The install refuses, names the repair, writes nothing."""
+    import subprocess
+    L = F.L
+    root = L.src_root().resolve().parent
+    rel, old, new = F.slot(), F.pic(), F.pic()
+    dest = root / F.mod / "Textures" / rel
+    dest.write_bytes(L.store_get(old))
+    g = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
+    subprocess.run(g + ["init", "-q"], check=True)
+    subprocess.run(g + ["add", "--", str(dest)], check=True)
+    subprocess.run(g + ["commit", "-q", "-m", "fixture slot"], check=True)
+    dest.unlink()
+    n_before = len(L.read_events())
+    ok, msg = refused(L.install, F.mod, rel, new, why="delegated: art verdicts/x.json kept")
+    check(ok and "scratch_clone.py shape . --full" in msg and len(L.read_events()) == n_before and not dest.exists(),
+          f"an install over a tracked slot that is absent on disk is refused with its repair, writing nothing: {msg}")
+    rel2 = F.slot()
+    check(L.install(F.mod, rel2, new, why="delegated: art verdicts/x.json kept")["status"] == "installed",
+          "an install into a slot git does not track still installs (a new texture)")
+
+
 def main():
     global Fix_L
     F = Fix()
@@ -381,7 +405,7 @@ def main():
               t_correct_keep_releases_conductor_only_keep, t_correct_keep_refuses_his_keeps,
               t_correct_keep_by_event_id_releases_install_said, t_correct_keep_by_event_id_with_sha_in_why,
               t_art_cli_correct_keep_and_install_help, t_why_alone_install_reads_as_the_push_guard_reads,
-              t_why_alone_cli_file_refusal_keeps_store_unchanged):
+              t_why_alone_cli_file_refusal_keeps_store_unchanged, t_install_refuses_tracked_slot_missing_on_disk):
         try:
             t(F)
         except Exception as e:  # noqa: BLE001  a crash in one promise is that promise's FAIL, the rest still run

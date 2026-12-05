@@ -1,6 +1,6 @@
 # BOUNDARY: who an art install speaks for, and the correction of a false keep
 
-Code: `src/RimMandrake/Utils/art/artledger.py` (`install`, `conductor_only_authority`, `correct_keep`) and
+Code: `src/RimMandrake/Utils/art/artledger.py` (`install`, `conductor_only_authority`, `correct_keep`, `slim_slot_refusal`) and
 `src/RimMandrake/Utils/art/art.py` (`install`, `correct-keep`) and
 `src/RimMandrake/Utils/art/art_guard.py` (publication check of conductor installs).
 The tests are in `src/RimMandrake/Utils/art/selftest_art_install_authority.py`.
@@ -41,6 +41,9 @@ The tests are in `src/RimMandrake/Utils/art/selftest_art_install_authority.py`.
   `delegated: art <verdict file>`, the form the push guard accepts. Any other `--why` alone is refused at install, the
   refusal names that form and `--reason script:<writer>`, and nothing is written. A `--why` beside another authority or
   a mechanical `--reason` is not read for its form.
+- **install-refuses-tracked-slot-missing-on-disk.** An install whose texture file is absent on disk but tracked by git
+  (a slim helper clone holds no media) is refused before anything is written, and the refusal names the repair
+  `scratch_clone.py shape . --full`. An install into a path that git does not track still installs.
 - **art-cli-correct-keep-and-install-help.** `art.py correct-keep` prints each refusal as `REFUSED` and exits 2.
   `art.py install --help` says that `--owner-said` on an install means that the owner chose this picture and that an
   order of the owner to fix a thing goes in `--why`.
