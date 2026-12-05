@@ -23,6 +23,8 @@ the filter program or editing the project's settings.
 ## PROMISES
 
 - **bash verdicts and words match.** Each configured Bash pre-check is covered.
+  A Bash pre-check is a hook in a group whose matcher names Bash. A hook on
+  every tool (matcher `*`) is not a Bash pre-check; it runs beside the gate.
   The combined verdict refuses when any check refuses. Each check receives the
   same input. Its verdict and words appear in the combined response in project
   settings order.
@@ -30,8 +32,8 @@ the filter program or editing the project's settings.
   produces one plain line naming the check. The gate still presents the
   other checks' verdicts.
 - **local activation preserves other wiring.** SteveDesktop activation
-  replaces only the Bash pre-checks, retains the checkpoint and other
-  matchers, survives a checkout update, and has a one-command rollback. The
+  replaces only the Bash pre-checks, retains the checkpoint, other
+  matchers and each hook on every tool (matcher `*`), survives a checkout update, and has a one-command rollback. The
   indexed settings retain their original bytes.
 
 ## LIMITS

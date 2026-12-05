@@ -58,6 +58,18 @@ def matching(settings, event, tool="Bash"):
             yield from group["hooks"]
 
 
+def bash_checks(settings):
+    """The Bash pre-checks that the gate replaces: groups whose matcher names Bash. A hook on every tool
+    (matcher "*") is not one of them; it stays registered beside the gate."""
+    for group in settings.get("hooks", {}).get("PreToolUse", []):
+        if "Bash" in group.get("matcher", "").split("|"):
+            yield from group["hooks"]
+
+
+def every_tool(settings):
+    return [g for g in settings["hooks"]["PreToolUse"] if g.get("matcher", "") in ("", "*")]
+
+
 def run_hook(hook, payload, cwd, env):
     # Measure the configured command, including each event's shell wrapper.
     return subprocess.run(
@@ -149,7 +161,7 @@ def gate_hook(path=GATE):
 
 
 def t_bash_verdicts_and_words_match(root, pool, settings, compare):
-    hooks = list(matching(settings, "PreToolUse"))
+    hooks = list(bash_checks(settings))
     cases = CASES + [
         (row["check"], row["command"], tuple(row["expected"]))
         for row in json.loads((DATA / "refusals.json").read_text())
@@ -189,7 +201,7 @@ def t_a_crash_refuses_and_the_other_checks_finish(root, pool, settings):
     (root / "mutant/src").symlink_to(ROOT / "src")
     env = dict(GIT_ENV, CLAUDE_PROJECT_DIR=str(root))
     use = payload("git add -A; echo '{}' >> " + SHARD, root)
-    hooks = list(matching(settings, "PreToolUse"))
+    hooks = list(bash_checks(settings))
     reason = combine(pre_rows(pool, hooks, use, root, env))[1]
     assert "git add -A" in reason and "ledger" in reason.lower(), reason
     broken = bad_hooks / "block_shared_tree_merge.py"
@@ -251,8 +263,9 @@ def t_local_activation_preserves_other_wiring(root, settings):
     assert json.loads(path.read_text()) == settings
     trial.enable(checkout, host="SteveDesktop")
     active = json.loads(path.read_text())
-    assert len(list(matching(active, "PreToolUse"))) == 1
-    assert "bash_gate.py" in next(matching(active, "PreToolUse"))["command"]
+    assert len(list(bash_checks(active))) == 1
+    assert "bash_gate.py" in next(bash_checks(active))["command"]
+    assert every_tool(active) == every_tool(settings), "a hook on every tool was lost on activation"
     for tool in ("Read", "Write", "Edit", "MultiEdit", "NotebookEdit", "Agent", "AskUserQuestion", "SendMessage"):
         assert list(matching(active, "PreToolUse", tool)) == list(matching(settings, "PreToolUse", tool)), tool
     assert {k: v for k, v in active["hooks"].items() if k != "PreToolUse"} == {
@@ -266,12 +279,12 @@ def t_local_activation_preserves_other_wiring(root, settings):
     assert json.loads(git(checkout, "show", ":.claude/settings.json")) == settings
     git(checkout, "reset", "--keep", next_main)
     assert json.loads(path.read_text())["showTurnDuration"] is True
-    assert len(list(matching(json.loads(path.read_text()), "PreToolUse"))) == 1
+    assert len(list(bash_checks(json.loads(path.read_text())))) == 1
     assert git(checkout, "status", "--porcelain") == ""
     git(checkout, "reset", "--keep", drifted_main)
     assert json.loads(path.read_text()) == future_hooks
     git(checkout, "reset", "--keep", next_main)
-    assert len(list(matching(json.loads(path.read_text()), "PreToolUse"))) == 1
+    assert len(list(bash_checks(json.loads(path.read_text())))) == 1
     assert instructions.read_text() == "# Project instructions\n"
     assert skill.read_text() == "# Project skill\n"
     assert local.read_text() == '{"permissions":{"deny":["Bash(no)"]}}'
@@ -334,7 +347,7 @@ def main():
     parser.add_argument("--benchmark", action="store_true")
     args = parser.parse_args()
     settings = json.loads(SETTINGS.read_text())
-    if any("bash_gate.py" in hook["command"] for hook in matching(settings, "PreToolUse")):
+    if any("bash_gate.py" in hook["command"] for hook in bash_checks(settings)):
         settings = json.loads(git(ROOT, "show", "HEAD:.claude/settings.json"))
     with ThreadPoolExecutor() as pool:
         if args.benchmark:

@@ -29,6 +29,10 @@ def replace_bash(project):
     kept, selected = [], []
     for group in active["hooks"]["PreToolUse"]:
         matcher = group.get("matcher", "")
+        if matcher in ("", "*"):
+            # A hook on every tool is not a Bash pre-check: it stays registered and runs beside the gate.
+            kept.append(group)
+            continue
         if not re.fullmatch(r"\w+(?:\|\w+)*", matcher):
             raise ValueError(f"review the new PreToolUse matcher {matcher!r} before using the trial")
         tools = matcher.split("|")
