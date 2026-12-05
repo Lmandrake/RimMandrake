@@ -7,6 +7,10 @@ one runs. A detached run lives in its own transient systemd unit and survives th
   python3 src/RimMandrake/rimflow/detached_helper.py launch --seat BENCH --item ITEM_ID --brief-file F \
       --budget-usd USD|0 [--model fable|opus|sonnet] [--max-s none|SECONDS] [--resume SESSION] [--continue-on-cap N]
       [--agent NAME]
+  python3 src/RimMandrake/rimflow/detached_helper.py launch --seat BENCH --direct "<one line>" --brief-file F \
+      --budget-usd USD --model M        (a known job: opens its direct line and starts its one worker; from the
+                                         Conductor window the line is `mine`, from anywhere else it opens `open` and
+                                         the lane starts it once. Page: design/specs/2026-12-05-direct-line/boundary.md)
   python3 src/RimMandrake/rimflow/detached_helper.py status [--all]
   python3 src/RimMandrake/rimflow/detached_helper.py finish --unit U     (the unit's ExecStopPost; never by hand)
   python3 src/RimMandrake/rimflow/detached_helper.py return --unit U [--no-publish-ledger]   (the unit's last ExecStopPost)
@@ -184,6 +188,28 @@ import fixer_rule  # noqa: E402
 FOOTER = FOOTER.replace("{machinery_review}", fixer_rule.NEW_MACHINERY_RULE)
 FOOTER = FOOTER.replace("{fixer}", fixer_rule.text() + " " + fixer_rule.READER_RULE).replace(
     "BASH_MAX_MS", str(BASH_MAX_MS)) + RULE_HOMES + FF.BRIEF_LINE
+
+# The footer of a direct line's run (owner 2026-12-05, "Known work is done directly; the pipeline is for what must be
+# found out", and his addition of 1:45 PM: "just a record keeping system. NO constant ticket updating, kill agent, new
+# agent nonsense!!!"). The record is written at open and at close only: no claim, no PROGRESS, no LEFT OPEN relaunch, no
+# remainder. Boundary: design/specs/2026-12-05-direct-line/boundary.md.
+DIRECT_FOOTER = """
+
+---
+You are a DETACHED helper on a DIRECT LINE: a known job, and you are its one worker from its start to its end. You run
+in your own systemd unit in the clone {clone} (your cwd). Line: {item}. Seat: {seat}. {bound_text}.
+- Work only in that clone. Land your work with `./publish` and explicit paths (never git add -A, never --force).
+- The line is already open and yours: claim nothing, write no PROGRESS note and no lease. Nobody kills this run to start
+  another; when your context fills, it compacts and this same run goes on.
+- When the job is done, close the line in one line with the sha that ./publish printed, or one line of evidence:
+  `python3 src/RimMandrake/rimflow/cli.py direct close {item} <sha | "<evidence>"> --seat {seat} --publish`.
+  A sha that changes code asks for its one fresh read first; the close prints the read command, and the line closes
+  after it.
+- When you cannot finish, end with one line that says what is left and why. The Conductor reads it; nothing relaunches.
+- {fixer}
+- Run helpers and long commands in the foreground: this run ends when your turn ends. End with a 5-line summary.
+"""
+DIRECT_FOOTER = DIRECT_FOOTER.replace("{fixer}", fixer_rule.text()) + RULE_HOMES
 
 
 def dirty_shards(clone, seat, runner=subprocess.run):
@@ -2092,6 +2118,38 @@ def item_history(brief, item, clone, env=None):
                 "`python3 src/RimMandrake/rimflow/cli.py show %s`\n" % (item, type(e).__name__, e, item))
 
 
+def direct_item(clone, item):
+    """-> the one line of `item` when the clone's ledger filed it as a direct line (model.DIRECT_KIND), else None. Read
+    from the `file` events in the shards that name it (local_shards), so a dispatcher's launch of an open line and the
+    Conductor's `launch --direct` take the same short path. Never raises: a shard that cannot be read is skipped."""
+    import model as LM
+    for rel in local_shards(item, clone):
+        try:
+            with open(os.path.join(clone, rel), encoding="utf-8", errors="replace") as fh:
+                for ln in fh:
+                    if item not in ln or '"file"' not in ln:
+                        continue
+                    try:
+                        ev = json.loads(ln)
+                    except ValueError:
+                        continue
+                    if (isinstance(ev, dict) and ev.get("event") == "file" and ev.get("id") == item
+                            and ev.get("kind") == LM.DIRECT_KIND):
+                        return str(ev.get("title") or item)
+        except OSError:
+            continue
+    return None
+
+
+def direct_message(brief, item, seat, clone, max_s=None):
+    """-> the whole text a run on a direct line is given: the brief, DIRECT_FOOTER, its cards' owed work. No item history
+    and no command lines: its one command is the close in the footer (owner 2026-12-05, 1:45 PM: a record kept at open
+    and close only)."""
+    bound = ("Wall-time bound: %d s" % max_s) if max_s else "no wall-time bound"
+    return (brief.rstrip() + DIRECT_FOOTER.format(clone=clone, item=item, seat=seat, bound_text=bound)
+            + slim_line(clone) + card_footer(item))
+
+
 def brief_message(brief, item, seat, clone, max_s=None, env=None):
     """-> the whole text a detached run is given: the brief, the item's history (item_history: item_packet), the footer, its
     cards' owed work, its command lines."""
@@ -2382,6 +2440,10 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
            "seat": seat, "item": item, "clone": clone, "model": model, "max_s": max_s,
            "budget_usd": float(budget), "at": now, "state": root, "status": "launching", "clone_how": how}
     rec.update({k: v for k, v in (extra or {}).items() if k not in rec})
+    if not rec.get("direct"):       # a dispatcher's launch of an open direct line takes the same short path
+        line = direct_item(clone, item)
+        if line:
+            rec["direct"] = line
     if parent_of(os.environ):        # launched from inside another detached run: it reports to that run (run_wakes)
         rec["parent_unit"] = parent_of(os.environ)
     rec["effort"] = effort_of(rec)      # the record keeps the effort its command states
@@ -2422,7 +2484,8 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
             write_record(rec, root)
         except OSError:
             rec.pop("brief_src", None)
-        msg = brief_message(brief, item, seat, clone, max_s, rec.get("env"))
+        msg = (direct_message(brief, item, seat, clone, max_s) if rec.get("direct")
+               else brief_message(brief, item, seat, clone, max_s, rec.get("env")))
         if runner is subprocess.run:        # a test's fake runner never reads the live switching notice
             warned = account_warning(now)
             if warned:                      # the live account is in its warning zone: this run starts warned
@@ -2788,6 +2851,21 @@ def owed_close(rec, state, notes):
         return ""
     return ("run %s ended success; item %s is still %s: close it with its published sha or say what is left "
             "(a note starting %s)" % (rec.get("unit"), rec.get("item"), state or "absent from the ledger", LEFT_OPEN))
+
+
+DIRECT_NO_CONTINUE = ("continue: none, a direct line is held by its one run (owner 2026-12-05: no kill agent, new agent); "
+                      "the Conductor reads its end")
+
+
+def direct_owed(rec, st, state):
+    """-> the plain line for a direct line's run that ended with its line still open, or "". Any end counts, not only
+    success: nothing relaunches a direct line, so the Conductor must hear that it is still open."""
+    import model
+    if state in model.TERMINAL:
+        return ""
+    return ("direct line %s is still %s after run %s ended %s: close it in one line (`rimflow direct close %s <sha | "
+            "\"<evidence>\">`), or resume this run's session; nothing relaunches it"
+            % (rec.get("item"), state or "absent from the ledger", rec.get("unit"), str(st).split(" (")[0], rec.get("item")))
 
 
 def park_to_mod(rec, got, runner, reader, now):
@@ -3306,10 +3384,14 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
         steps.append("clone gone: no note on the item, nothing published")
     else:
         cap_opt = int(rec.get("continue_on_cap") or 0) > int(rec.get("cap_continues_used") or 0)
-        if st.startswith("success (") or (cap_opt and not st.startswith("killed")) or restart:
+        if st.startswith("success (") or (cap_opt and not st.startswith("killed")) or restart or rec.get("direct"):
             # its item still open with nothing said: one plain line, everywhere; and what a continuation would carry on
             got = (item_reader or read_item)(clone, item)
-            if isinstance(got, dict) and st.startswith("success ("):
+            if isinstance(got, dict) and rec.get("direct"):
+                # a direct line: no park, no remainder, no LEFT OPEN form; one plain line when it is still open
+                owed = direct_owed(rec, st, got.get("state"))
+                steps.append("direct line " + (got.get("state") or "absent") + (": OWED: " + owed if owed else ""))
+            elif isinstance(got, dict) and st.startswith("success ("):
                 got, parked = park_to_mod(rec, got, runner, item_reader or read_item, now)
                 steps.extend(parked)
                 owed = owed_close(dict(rec, result=st), got.get("state"), got.get("notes"))
@@ -3337,7 +3419,8 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
         m = re.search(r"PUBLISHED ([0-9a-f]{7,40})", pub)
         steps.append("publish " + (m.group(1)[:10] if m else "exit %d: %s" % (r.returncode, pub)))
     said = "\n".join(x for x in [owed] + refused if x)      # the wake shows each on its own line
-    hush = self_closed(rec, st, got, said or left or "")     # a remainder filed is news: it reports
+    # a remainder filed is news: it reports. A direct line's end always wakes the Conductor: it is his job
+    hush = None if rec.get("direct") else self_closed(rec, st, got, said or left or "")
     if hush:    # it closed its own ticket: the item note above is its record; no log line, no wake, nothing to relay
         rec["quiet_end"] = hush
         steps.append(hush)
@@ -3363,7 +3446,11 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
                cost_usd=usd if usd is not None else "UNMEASURED", cost_how=how, owed_close=owed,
                filing_refusals=refused, **split)
     write_record(rec)
-    if isinstance(got, dict):   # work left: ONE continuation, its own unit (RIMMANDRAKE_CONTINUE_LEFT_OPEN_RUNS_WITHOUT_A_HAND_RELAUNCH)
+    if rec.get("direct"):       # one worker holds a direct line from its start to its end: no new run is started
+        steps.append(DIRECT_NO_CONTINUE)
+        rec["steps"] = steps
+        write_record(rec)
+    elif isinstance(got, dict):   # work left: ONE continuation, its own unit (RIMMANDRAKE_CONTINUE_LEFT_OPEN_RUNS_WITHOUT_A_HAND_RELAUNCH)
         try:
             import left_open_continue as LOC
             _, line = LOC.at_finish(read_record(unit) or rec, got, clone, now, runner, continuer, states_reader,
@@ -3869,6 +3956,52 @@ def hand_admit_of(args):
     return WB.hand_admit
 
 
+DIRECT_OPENER = None    # a test's stand-in for the rimflow call: (argv) -> (rc, text)
+DIRECT_KNOWN = None     # a test's stand-in for helper_checkpoint.known_items: () -> the ledger's ids
+
+
+def _rimflow(argv):
+    p = subprocess.run(["python3", os.path.join(REPO, "src", "RimMandrake", "rimflow", "cli.py")] + argv, cwd=REPO,
+                       # budget: class=rimflow
+                       capture_output=True, text=True, timeout=300, stdin=subprocess.DEVNULL)
+    return p.returncode, ((p.stdout or "") + (p.stderr or "")).strip()
+
+
+def open_direct(args):
+    """`launch --direct "<line>"`: open the line in the ledger (rimflow direct open, published) and -> (None, text, id)
+    to go on to the launch. From the Conductor window the line is `mine`: his own worker holds it, and no dispatcher ever
+    starts it. From anywhere else (a launched run, another seat) nothing starts here and nothing is refused: the line
+    opens `open`, and the list lane starts it once -> (0, text, id). --item names a filed ticket: it takes the mark
+    instead (rimflow direct mark), so the Conductor can take a ticket into his window. A rimflow call that failed ->
+    (its rc, its text, None): no line, so nothing starts."""
+    import principal
+    ok, why = principal.conductor_window(seat=args.seat)
+    mark = "mine" if ok else "open"
+    seat = "BENCH" if ok else args.seat
+    line = args.direct.strip()
+    if args.item:
+        if DIRECT_KNOWN is not None:
+            known = DIRECT_KNOWN()
+        else:
+            import helper_checkpoint as HC
+            known = HC.known_items()
+    else:
+        known = ()
+    if args.item and args.item in known:
+        argv = ["direct", "mark", args.item, mark, "taken by launch --direct: " + line]
+    else:
+        argv = ["direct", "open", mark, line] + (["--id", args.item] if args.item else [])
+    rc, text = (DIRECT_OPENER or _rimflow)(argv + ["--seat", seat, "--publish"])
+    m = re.search(r"direct line (\S+?)[ :]", text or "")
+    iid = args.item if args.item and args.item in known else (m.group(1) if m else None)
+    if rc not in (0, 4) or not iid:     # 4: written but not landed; the launch's own origin check then says so
+        return rc or 1, "the direct line could not be opened (rimflow exit %s): %s" % (rc, text), None
+    if not ok:
+        return 0, ("%s\n%s: nothing starts here. The line %s is `open`: the list lane starts it once, on the short path."
+                   % (text, why, iid)), iid
+    return None, text, iid
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -3877,7 +4010,12 @@ def main(argv=None):
     segments.add_argument("argv", nargs=argparse.REMAINDER)
     a = sub.add_parser("launch")
     a.add_argument("--seat", required=True)
-    a.add_argument("--item", required=True)
+    a.add_argument("--item", help="the ledger item (with --direct: an id for the new line, or a filed ticket the "
+                                  "Conductor takes into his window)")
+    a.add_argument("--direct", metavar="LINE",
+                   help="a known job, in one line: opens it as a direct line (mine) and starts its one worker on the short "
+                        "path (DIRECT_FOOTER: no claim, no PROGRESS, no relaunch; its end wakes the Conductor). From the "
+                        "Conductor window; from anywhere else the line opens `open` and the list lane starts it once")
     g = a.add_mutually_exclusive_group(required=True)
     g.add_argument("--brief")
     g.add_argument("--brief-file")
@@ -3975,6 +4113,17 @@ def main(argv=None):
             except EF.UnderFloor as e:
                 print("REFUSED: --effort %s: %s" % (args.effort, e))
                 return 2
+        direct_extra = {}
+        if args.direct is not None or not args.item:
+            if not (args.direct or "").strip():
+                print("launch: give --item <ID>, or --direct \"<the job in one line>\"")
+                return 2
+            rc_d, text_d, iid = open_direct(args)
+            print(text_d)
+            if rc_d is not None:        # the line could not be opened, or it is open for the lane: nothing starts here
+                return rc_d
+            args.item = iid
+            direct_extra = {"direct": args.direct.strip()}
         import start_check as SC
         once = _read_once(PARK_READER or SC.read_items)
         order_held, order_note = order_hold(args, env, reader=once)
@@ -4023,6 +4172,7 @@ def main(argv=None):
             rc, text = 2, held
         else:
             extra = {"continue_on_cap": args.continue_on_cap} if args.continue_on_cap > 0 else {}
+            extra.update(direct_extra)
             extra.update(load_extra)
             extra.update(park_extra)
             if args.effort:
@@ -4039,6 +4189,9 @@ def main(argv=None):
             # a brief a program wrote is never returned: the Conductor cannot correct it; prose_after notes its faults
             pre, returned = (prose_before(written, args.item) if launch is OWN_LAUNCH and not args.by_program
                              else (None, ""))
+            if returned and direct_extra:   # a direct line's brief: the wording check prints notes only
+                first = (first + "\n" if first else "") + "NOTES on the brief's wording (nothing held):\n" + returned
+                returned = ""
             if returned:        # the Conductor's brief has a fault: nothing starts; the same brief again starts
                 rc, text = 5, returned
             else:
