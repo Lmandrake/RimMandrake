@@ -1,0 +1,3 @@
+An art_eval spec for a view-only redraw (new south/north beside a kept east) must carry kept_facings: ["east"] and target_texpath; fauna_spec.py build sets neither, so a departure that the kept east itself lacks blocks every round (run mixface_20261205_a). On SteveDesktop also set RM_GAME_USERDATA to a DefDump copy (D:\ClaudeWork\rimmandrake\scratch\bestiary_art_bundle\userdata) or the facing truth reads UNMEASURED and the deterministic size gate is skipped, and RM_VANILLA_TEX for the scale panel.
+item: RIMMANDRAKE_REDRAW_MIXED_FACING_SETS_FLAT_ICON_BESIDE_PAINT
+home: skills/rimworld-art-evaluation

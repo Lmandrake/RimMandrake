@@ -1,3 +1,5 @@
 Do not match the palette of a redrawn facing to its side view with a Lab mean and standard-deviation transfer over all channels. On a young fambaa back view it moved the hue toward salmon-pink, and the art judge refused the set in its last round for that colour. Match the lightness only, or redraw the view with the side view as the colour reference, and look at the result before the judge sees it.
+
+2026-12-05 counter-reading: a Lab mean/std transfer from the kept east onto new S/N closed art_eval's palette F_INCONSISTENT on four sets (AcklayA, Acklay_Swimming, Dianoga_Swimming, landopus; all ACCEPT after it, runs mixface_20261205_c/_d). PIL stores LAB a and b as SIGNED bytes: read as uint8, a green image's a reads ~200 and the transfer pushes the hue toward pink/magenta. Whether that trap caused the fambaa salmon shift is a guess (~60%); read a/b with .view(np.int8) and look at the result. Evidence: infrastructure/state/evidence/RIMMANDRAKE_REDRAW_MIXED_FACING_SETS_FLAT_ICON_BESIDE_PAINT-20261205.md.
 item: RIMMANDRAKE_REDRAW_FACINGS_FROM_CANON_AND_SHOW_CANON_BESIDE
 home: skills/generating-rimworld-sprites/SKILL.md
