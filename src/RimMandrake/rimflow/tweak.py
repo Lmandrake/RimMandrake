@@ -351,27 +351,49 @@ def _advancing_in_conn(conn):
     return C._queue_order(rows, base) if rows else base
 
 
-def control_read(root, mod, stage, conn, art_only=False):
+def control_read(root, mod, stage, conn, art_only=False, hand=None, env=None, record=False):
+    """Refuse the Tweak while a stop, the one-mod rule or another live run holds `mod`. An ordered fix (the order its
+    run's launch carries, or the Conductor window's --ordered WHY: control.gate_order) passes the mod's control off,
+    `all`, family:tweak and the advancing list; his owner hold and a stage or role off still refuse. -> None, or
+    {"order", "passed"} when the order passed something; `record` writes that pass as an ordered_fix act on `conn`
+    (the landing fence's transaction). Item RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD."""
     scope = f"mod:{C.key(mod)}"
-    rows = C.blocking(conn, ["all", "family:tweak", scope, f"stage:{stage}", "role:Tweak"])
-    if rows:
-        raise Refused(C.describe(rows[0]) + ". Run the Tweak when that stop clears")
+    try:
+        order = C.gate_order(conn, [mod], hand=hand, env=env)
+    except C.Refused as exc:
+        raise Refused(str(exc)) from None
+    spec = {"family": "tweak", "mod": mod, "ordered_fix": order}
+    passed = []
+    for row in C.blocking(conn, ["all", "family:tweak", scope, f"stage:{stage}", "role:Tweak"]):
+        if not C.ordered_fix_passes(row, spec):
+            raise Refused(C.describe(row) + ". Run the Tweak when that stop clears")
+        passed.append(row["scope"])
     if not art_only:
         listed = _advancing_in_conn(conn)
         if C.key(mod) not in {C.key(m) for m in listed}:
-            raise Refused(
-                f"{mod} is not on the advancing list (mod_pipeline.advancing: {', '.join(listed) or 'none'}). "
-                f"Path to pass: ./pipe set mod_pipeline.advancing '[...]' --why \"...\" (the owner or the Conductor)"
-            )
+            why = (f"{mod} is not on the advancing list (mod_pipeline.advancing: {', '.join(listed) or 'none'}). "
+                   f"Path to pass: ./pipe set mod_pipeline.advancing '[...]' --why \"...\" (the owner or the Conductor)")
+            if not order:
+                raise Refused(why)
+            passed.append(why)
+    mine = C.own_unit(env)
     for row in conn.execute("SELECT unit, mod, spec FROM runs WHERE state IN ('admitted', 'started')"):
         spec = json.loads(row["spec"])
+        if row["unit"] == mine:     # the run this Tweak runs in does not hold the mod against its own Tweak
+            continue
         if row["mod"] == C.key(mod) or C.key(mod) in [C.key(m) for m in spec.get("mods") or []]:
             raise Refused(f"{row['unit']} already holds {mod}. Run the Tweak after that run ends")
+    if not passed:
+        return None
+    if record:
+        C.record_order_pass(order, "tweak", passed, scope, c=conn)
+    print(f"NOTE: ordered fix ({order['by']}: {order['why']}) passes {'; '.join(passed)}", file=sys.stderr)
+    return {"order": order, "passed": passed}
 
 
-def require_idle(root, mod, stage, db=None, art_only=False):
+def require_idle(root, mod, stage, db=None, art_only=False, hand=None, env=None):
     with closing(C.read(db)) as conn:
-        control_read(root, mod, stage, conn, art_only=art_only)
+        return control_read(root, mod, stage, conn, art_only=art_only, hand=hand, env=env)
 
 
 @contextmanager
@@ -771,7 +793,7 @@ def draft_repair(work, draft, verdict):
 
 
 @contextmanager
-def fence(root, work, draft, recpath, receipt, head, upstream):
+def fence(root, work, draft, recpath, receipt, head, upstream, hand=None):
     check_drift(work, draft, upstream)
     expected = sorted([*draft.paths, recpath])
     if rev(work, head + "^") != upstream or sorted(changes(work, upstream, head)) != expected:
@@ -782,11 +804,11 @@ def fence(root, work, draft, recpath, receipt, head, upstream):
         raise Refused("The landing receipt differs from the completed proof")
     art_only = bool(draft.paths) and all(draft.kinds[p] == "art" for p in draft.paths)
     with C.txn() as conn:
-        control_read(root, draft.mod, draft.stage, conn, art_only=art_only)
+        control_read(root, draft.mod, draft.stage, conn, art_only=art_only, hand=hand, record=True)
         yield
 
 
-def land(root, work, draft, row, message):
+def land(root, work, draft, row, message, hand=None):
     recpath = receipt_path(draft.mod, row["id"])
     cfg = P.pipeline_cfg(str(work))
     refuse_pipeline([*draft.paths, recpath], cfg)
@@ -801,7 +823,7 @@ def land(root, work, draft, row, message):
     # This checkout belongs to the Tweak alone. The temporary index supplied
     # the commit, so updating the branch and index leaves the reviewed files in place.
     git(work, "reset", "-q", "--mixed", tip)
-    sha = P.land(str(work), push_fence=lambda head, up: fence(root, work, draft, recpath, receipt, head, up))
+    sha = P.land(str(work), push_fence=lambda head, up: fence(root, work, draft, recpath, receipt, head, up, hand=hand))
     print(f"PUBLISHED {sha}", flush=True)
     return sha
 
@@ -874,14 +896,14 @@ def landed_tweak(root, mod, message, upstream, paths):
     return sha if row and row["subject"] == message and sorted(row["paths"]) == sorted(paths) else None
 
 
-def resume_deploy(root, mod, game, sha, upstream, paths):
+def resume_deploy(root, mod, game, sha, upstream, paths, hand=None):
     stage = read_json(root, upstream, concept(mod) + "/version/stage_record.json").get("stage")
     textures = RR.mod_root(mod) + "/Textures/"
     art_only = bool(paths) and all(
         path.startswith(textures) and path.endswith(".png")
         and path_kind(root, mod, sha + "^", sha, path) == "art" for path in paths
     )
-    require_idle(root, mod, stage, art_only=art_only)
+    require_idle(root, mod, stage, art_only=art_only, hand=hand)
     _, payload = deploy_payload(root, sha, mod)
     if changes(root, sha, upstream, *sorted(payload), BIOME_MANIFEST, DEPLOY_HOLDS):
         raise Refused(f"{mod} already published at {sha}; deploy the current mod from a synced clone")
@@ -915,13 +937,13 @@ def run(root, args):
             print(f"Tweak {ident[:10]} already published for {mod}")
             if game:
                 sha = git(root, "log", "-1", "--format=%H", upstream, "--", receipt_path(mod, ident)).decode().strip()
-                resume_deploy(root, mod, game, sha, upstream, prior["paths"])
+                resume_deploy(root, mod, game, sha, upstream, prior["paths"], hand=args.ordered)
             return
         if game and not changes(root, base, cand):
             sha = landed_tweak(root, mod, args.message, upstream, paths)
             if sha:
                 print(f"PUBLISHED {sha} (recovered Tweak receipt for {mod})", flush=True)
-                resume_deploy(root, mod, game, sha, upstream, paths)
+                resume_deploy(root, mod, game, sha, upstream, paths, hand=args.ordered)
                 return
         refuse_pipeline(paths, pipeline_at(root, upstream))
         if git(root, "merge-base", "--is-ancestor", base, upstream, missing=True) is None:
@@ -929,7 +951,7 @@ def run(root, args):
         stage = read_json(root, upstream, concept(mod) + "/version/stage_record.json").get("stage")
         draft = plan(root, mod, base, cand)
         art_only = bool(draft.paths) and all(draft.kinds[p] == "art" for p in draft.paths)
-        require_idle(root, mod, stage, art_only=art_only)
+        require_idle(root, mod, stage, art_only=art_only, hand=args.ordered)
         check_drift(root, draft, upstream)
         verify_art(root, draft)
         import code_review_status
@@ -947,7 +969,7 @@ def run(root, args):
             cand = candidate_commit(work, base, paths, work / ".git")
             draft = plan(work, mod, base, cand)
             art_only = bool(draft.paths) and all(draft.kinds[p] == "art" for p in draft.paths)
-            require_idle(work, mod, draft.stage, art_only=art_only)
+            ordered = require_idle(work, mod, draft.stage, art_only=art_only, hand=args.ordered)
             measured = proof_runs(work, draft)
             runs = len(measured)
             deferred = []
@@ -982,12 +1004,15 @@ def run(root, args):
                    "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
             if fresh_read:
                 row["fresh_read"] = fresh_read
-            sha = land(root, work, draft, row, args.message)
+            if ordered:     # who ordered the fix past the stop, and why: on the receipt as in the control act
+                row["ordered_fix"] = {"by": ordered["order"]["by"], "why": ordered["order"]["why"],
+                                      "unit": ordered["order"].get("unit"), "passed": ordered["passed"]}
+            sha = land(root, work, draft, row, args.message, hand=args.ordered)
             landed = True
             print(f"TWEAK {ident[:10]} · {runs} offline check run(s) · {len(readers)} blind read(s) · "
                   f"1 publish · {time.monotonic() - start:.2f} s · {sha}", flush=True)
             if game:
-                require_idle(work, mod, draft.stage, art_only=art_only)
+                require_idle(work, mod, draft.stage, art_only=art_only, hand=args.ordered)
                 deploy(work, sha, mod, game)
         finally:
             if landed and not git(work, "status", "--porcelain") and not git(work, "log", "origin/main..HEAD", "--oneline"):
@@ -1002,12 +1027,16 @@ def main(argv=None):
     parser.add_argument("-m", "--message", required=True)
     parser.add_argument("--maker", choices=("codex", "gemini"), default="codex")
     parser.add_argument("--deploy", metavar="GAME", help="plan and apply the landed change to the named game's Mods folder")
+    parser.add_argument("--ordered", metavar="WHY",
+                        help="the Conductor window's (or the owner's) order of this fix on a mod that `pipe off <Mod>` "
+                             "or the one-mod rule stops: WHY passes those stops and is recorded; a launched run carries "
+                             "its order from its launch (detached_helper.py launch --ordered-fix) and needs no flag")
     parser.add_argument("paths", nargs="+")
     args = parser.parse_intermixed_args(argv)
     P.install_term_handlers()
     try:
         run(Path(P.toplevel()), args)
-    except (Refused, P.Refuse, C.Unreadable, H.Unreadable, FRB.CouldNotLook, OSError, ValueError, ET.ParseError,
+    except (Refused, P.Refuse, C.Unreadable, C.Refused, H.Unreadable, FRB.CouldNotLook, OSError, ValueError, ET.ParseError,
             SyntaxError, subprocess.SubprocessError) as exc:
         print(f"TWEAK REFUSED: {exc}", file=sys.stderr)
         return 2

@@ -383,29 +383,46 @@ def read_fix(root, store, sha, paths, reader, repair=None):
     return directory
 
 
-def check_stops(paths):
+def check_stops(paths, hand=None):
+    """Refuse the read while his hold or a stop holds a mod of `paths`. An ordered fix (the order the reading run's
+    launch carries, or the Conductor window's --ordered WHY: control.gate_order) passes the control off of those mods,
+    of `all` and of family:role, and the pass is recorded as an ordered_fix act; his owner hold and every narrow off
+    still refuse. -> None, or {"order", "passed"} when the order passed something. Item
+    RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD."""
     import control
     import mod_owner_hold
 
     normed = [clean_rel(path) for path in paths]
     mods = {mod for path in normed if (mod := _mod_of_rel(path))}
     try:
-        for mod in sorted(mods):
-            hold = mod_owner_hold.held(mod)
-            if hold:
-                raise CouldNotLook(mod_owner_hold.status(hold))
-        scopes = control.run_scopes({"family": "role", "role": "fresh_reader", "mods": sorted(mods),
-                                     "item": os.environ.get("RM_CONTROL_ITEM"),
-                                     "unit": os.environ.get("RM_ROLE_UNIT") or os.environ.get("RM_DETACHED_UNIT")})
         conn = control.read()
         try:
-            blocked = control.blocking(conn, scopes)
+            try:
+                order = control.gate_order(conn, sorted(mods), hand=hand) if mods or hand else None
+            except control.Refused as error:
+                raise CouldNotLook(str(error)) from error
+            spec = {"family": "role", "role": "fresh_reader", "mods": sorted(mods), "ordered_fix": order,
+                    "item": os.environ.get("RM_CONTROL_ITEM"),
+                    "unit": os.environ.get("RM_ROLE_UNIT") or os.environ.get("RM_DETACHED_UNIT")}
+            for mod in sorted(mods):
+                hold = mod_owner_hold.held(mod)
+                if hold and not (order and hold.get("control")):    # a pipe off is passed below by the order
+                    raise CouldNotLook(mod_owner_hold.status(hold))
+            rows = control.blocking(conn, control.run_scopes(spec))
         finally:
             conn.close()
+        blocked = [r for r in rows if not control.ordered_fix_passes(r, spec)]
+        if blocked:
+            raise CouldNotLook(control.describe(blocked[0]))
+        passed = [r["scope"] for r in rows]
+        if passed:
+            control.record_order_pass(order, "fresh_reader", passed, "mod:" + ",".join(sorted(mods)))
+            print("NOTE: ordered fix (%s: %s) passes %s" % (order["by"], order["why"], "; ".join(passed)),
+                  file=sys.stderr)
+            return {"order": order, "passed": passed}
     except (control.Unreadable, mod_owner_hold.Unreadable) as error:
         raise CouldNotLook(str(error)) from error
-    if blocked:
-        raise CouldNotLook(control.describe(blocked[0]))
+    return None
 
 
 def codex_home():
@@ -555,12 +572,12 @@ def read_answer(answer, findings):
     return sha, withdrawn, words
 
 
-def repair_with_codex(root, store, records):
+def repair_with_codex(root, store, records, hand=None):
     record, = records
     findings = {p: d for p, d in record["decisions"].items() if d["decision"] != "PASS"}
     repo = str(root)
     sha = record["commit"]
-    check_stops(findings)
+    check_stops(findings, hand=hand)
     prompt = f"""Your judgment is sealed. Repair only your sealed findings now in {repo}.
 You may now read the repo rules and run the scoped tests. For each significant finding, write and see its regression
 test fail first, then fix and see it pass. For a test gap, show red on a planted fault and green on the real code.

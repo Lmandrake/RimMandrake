@@ -3077,6 +3077,91 @@ def t_a_conductor_launch_passes_all_off_by_its_own_act():
           "an admitted despite_off run is not cancelled by a later all off", q["ok"] and C.run_state(q["run"]))
 
 
+def t_an_ordered_fix_passes_its_mod_off_by_its_own_act():
+    """Item RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD: the owner ordered a two-line FlowWorks guard
+    landed while `pipe off FlowWorks` (act ct_000395) stood, and the launcher, ./tweak and the fresh reader each refused
+    it (2026-12-05). A launch spec that carries the Conductor's ordered_fix passes the control-layer off of its own mods,
+    of `all` and of its family, and the one-mod rule, at admission and at the start check, by one act of kind
+    ordered_fix that names who ordered it, why and what it passed. Inside that run a gate reads the order from the run's
+    admitted spec (gate_order); a principal's hand order passes the same way. A run with no order is still refused; his
+    owner hold, a narrow off (an item, a game) and a launched run's own order are refused. Red on the parent
+    (ordered_fix is not read: the launch is refused by mod:Pyrelands)."""
+    fresh()
+    import control_settings as S
+    S.seed_fixture_store(DB, steps={"mod-pipeline-steering"})
+    S.set_values({"mod_pipeline.advancing": ["Graffiti"]}, "ordered fix test", p=DB)
+    C.switch("mod:Pyrelands", True, "his word: Pyrelands does not start yet")
+    order = {"why": "Conductor: the owner ordered the guard landed now", "by": "conductor",
+             "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM"}
+    with _as(None):
+        n = C.admit(spec("rm-detached-bench-noorder-probe-1", family="detached", mod="Pyrelands"))
+    check(not n["ok"] and "mod:Pyrelands" in (n["why"] or ""), "planted: a launch with no order is refused by the off", n)
+    with _as(None):
+        a = C.admit(spec("rm-detached-bench-ordered-probe-1", family="detached", mod="Pyrelands", ordered_fix=order))
+    check(a["ok"], "with Pyrelands off and off the advancing list, the ordered launch is admitted", a)
+    check(a["ok"] and C.condition(a["run"])[0] == 0, "and its start check passes", a["ok"] and C.condition(a["run"]))
+    acts = [dict(x) for x in C._q("SELECT * FROM acts WHERE kind='ordered_fix'")]
+    check(len(acts) == 1 and acts[0]["scope"] == "unit:rm-detached-bench-ordered-probe-1" and acts[0]["why"] == order["why"]
+          and acts[0]["per_ruling"] == order["per_ruling"] and "mod:Pyrelands" in acts[0]["before"]
+          and "NOT ADVANCING" in acts[0]["before"] and '"by": "conductor"' in acts[0]["after"]
+          and '"gate": "launch"' in acts[0]["after"],
+          "the pass is one act naming the unit, who ordered it, why, the off and the rule it passed", acts)
+    check([r["scope"] for r in C.switches()] == ["mod:Pyrelands"], "no switch moved", [dict(r) for r in C.switches()])
+    with _as(None):
+        r = C.admit(spec("rm-detached-bench-noorder-probe-2", family="detached", mod="Cauldron"))
+    check(not r["ok"] and "NOT ADVANCING" in (r["why"] or ""), "planted: the one-mod rule refuses a run with no order", r)
+    with _as(None):
+        r2 = C.admit(spec("rm-detached-bench-ordered-probe-2", family="detached", mod="Cauldron", ordered_fix=order))
+    check(r2["ok"], "the one-mod rule passes an ordered run", r2)
+    with _as("rm-detached-bench-some-helper-1796035934"):
+        h = C.admit(spec("rm-detached-bench-helper-probe-3", family="detached", mod="Pyrelands", ordered_fix=order))
+    check(not h["ok"] and "launched run" in (h["why"] or ""), "a launched run's own order is refused at admission", h)
+    for k in ({"why": ""}, "a string", {"by": "conductor"}):
+        with _as(None):
+            e = C.admit(spec("rm-detached-bench-empty-order-probe", family="detached", mod="Pyrelands", ordered_fix=k))
+        check(not e["ok"], "an order with no why passes nothing (%r)" % (k,), e)
+    C.switch("mod:Graffiti", True, "his hold", layer="owner", said="hold Graffiti")
+    with _as(None):
+        o = C.admit(spec("rm-detached-bench-ordered-probe-4", family="detached", mod="Graffiti", ordered_fix=order))
+    check(not o["ok"] and "HELD BY OWNER" in (o["why"] or ""), "his owner hold is never passed by an order", o)
+    C.switch("item:RIMMANDRAKE_PROBE_ORDERED", True, "this one item off")
+    with _as(None):
+        i = C.admit(spec("rm-detached-bench-ordered-probe-5", family="detached", mod="Pyrelands",
+                         item="RIMMANDRAKE_PROBE_ORDERED", ordered_fix=order))
+    check(not i["ok"] and "item:RIMMANDRAKE_PROBE_ORDERED" in (i["why"] or ""), "a narrow off (an item) is not passed", i)
+    # the gates inside the ordered run: the order comes from the run's admitted spec, never from the run's own word
+    c = C.read()
+    try:
+        g = C.gate_order(c, ["Pyrelands"], env={"RM_ROLE_UNIT": "rm-detached-bench-ordered-probe-1"})
+        check(g and g["why"] == order["why"] and g["by"] == "conductor" and g["unit"] == "rm-detached-bench-ordered-probe-1",
+              "a gate inside the ordered run reads its order from the store", g)
+        check(C.gate_order(c, ["Cauldron"], env={"RM_ROLE_UNIT": "rm-detached-bench-ordered-probe-1"}) is None,
+              "the order covers only its run's mods", None)
+        check(C.gate_order(c, ["Pyrelands"], env={"RM_ROLE_UNIT": "rm-detached-bench-noorder-probe-1"}) is None,
+              "planted: a run with no order gets none", None)
+        check(C.gate_order(c, ["Pyrelands"], env={}) is None, "planted: a process in no run and no hand order gets none")
+        w = C.gate_order(c, ["Pyrelands"], hand="the owner said land it now", env={"RIMFLOW_SEAT": "BENCH"})
+        check(w and w["by"] == "conductor" and w["why"] == "the owner said land it now",
+              "the Conductor window's hand order passes", w)
+        try:
+            C.gate_order(c, ["Pyrelands"], hand="a helper says so", env={"RM_ROLE_UNIT": "rm-detached-bench-x-1"})
+            check(False, "a launched run's hand order is refused")
+        except C.Refused as e:
+            check("detached_helper.py launch --ordered-fix" in str(e), "a launched run's hand order is refused, "
+                  "with its path to pass", str(e))
+        rows = C.blocking(c, ["all", "family:tweak", "mod:Pyrelands", "item:RIMMANDRAKE_PROBE_ORDERED"])
+        kept = [x["scope"] for x in rows if not C.ordered_fix_passes(x, {"family": "tweak", "mods": ["Pyrelands"],
+                                                                        "ordered_fix": g})]
+        check(kept == ["item:RIMMANDRAKE_PROBE_ORDERED"], "a gate's filter passes the mod off and keeps the narrow one",
+              kept)
+    finally:
+        c.close()
+    C.record_order_pass(g, "tweak", ["mod:Pyrelands"], subject="mod:Pyrelands")
+    acts = [dict(x) for x in C._q("SELECT * FROM acts WHERE kind='ordered_fix' ORDER BY rev")]
+    check(len(acts) == 3 and '"gate": "tweak"' in acts[-1]["after"] and acts[-1]["why"] == order["why"],
+          "a gate's pass is recorded as its own act, with who ordered it and why", acts[-1:])
+
+
 def _stale_clone(name):
     """-> (clone root, its control.py): a role clone whose rimflow is this one, except a control.py that predates the
     design-only allowance (design_passes always False: the grammar before f7ed85ef64)."""
@@ -3160,6 +3245,7 @@ def main():
     except BlockingIOError:
         print("selftest_control: waiting for %s: another clone's run holds it" % lock.name, flush=True)
         fcntl.flock(lock, fcntl.LOCK_EX)
+    only = [a for a in sys.argv[1:] if a.startswith("t_")]
     for t in (t_void_books_by_run_id, t_verbs, t_scope, t_a_design_only_switch_admits_the_designer_alone, t_race, t_look, t_unreadable, t_crash, t_clones, t_void_stage, t_owner_import, t_stop,
               t_dead_holders_do_not_keep_a_reservation_or_an_admission,
               t_stop_review_fixes, t_kill_bookkeeping, t_coverage_look, t_sites,
@@ -3176,7 +3262,10 @@ def main():
               t_an_off_over_a_live_switch_names_the_one_it_replaces,
               t_a_test_process_starts_no_real_unit, t_a_test_process_never_writes_the_real_ledger,
               t_a_write_now_order_says_write_then_end,
-              t_a_conductor_launch_passes_all_off_by_its_own_act):
+              t_a_conductor_launch_passes_all_off_by_its_own_act,
+              t_an_ordered_fix_passes_its_mod_off_by_its_own_act):
+        if only and t.__name__ not in only:
+            continue
         print("== %s" % t.__name__)
         try:
             t()

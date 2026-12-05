@@ -326,8 +326,9 @@ def completed_paths(root, sha, paths):
     return all(beside.completed(store, full, [path]) or covered_elsewhere(root, full, path) for path in normed)
 
 
-def read_published(root, sha, paths):
-    """Read the published bytes beside the caller. Both CLI spellings use this path."""
+def read_published(root, sha, paths, hand=None):
+    """Read the published bytes beside the caller. Both CLI spellings use this path. `hand`: the Conductor window's
+    order WHY of a fix on a switched-off mod (check_stops; a launched run carries its order from its launch)."""
     root = Path(root)
     full = beside.published_sha(root, sha)
     store = beside.record_store()
@@ -335,10 +336,10 @@ def read_published(root, sha, paths):
     if not owed:
         print("No paths need a fresh read.")
         return 0
-    beside.check_stops(owed)
+    beside.check_stops(owed, hand=hand)
     name = beside.job_name("Fresh read", owed, full)
     directory = beside.read_fix(root, store, full, owed, lambda packet: beside.read_with_codex(store, packet, name=name),
-                                repair=lambda records: beside.repair_with_codex(root, store, records))
+                                repair=lambda records: beside.repair_with_codex(root, store, records, hand=hand))
     print("Fresh read complete: %s" % directory)
     return 0
 
@@ -349,6 +350,10 @@ def main(argv=None):
     f = sub.add_parser("read", aliases=["file"])
     f.add_argument("--fix", required=True, help="the published sha of the fix")
     f.add_argument("--maker", help=argparse.SUPPRESS)  # old callers gave this label to the ticket
+    f.add_argument("--ordered", metavar="WHY",
+                   help="the Conductor window's (or the owner's) order of this fix on a mod that `pipe off <Mod>` "
+                        "stops: WHY passes that off and is recorded; a launched run carries its order from its launch "
+                        "(detached_helper.py launch --ordered-fix) and needs no flag")
     f.add_argument("paths", nargs="+")
     h = sub.add_parser("holds")
     h.add_argument("sha")
@@ -361,7 +366,7 @@ def main(argv=None):
     try:
         if a.cmd == "stop-check":
             return stop_check(sys.stdin.read())
-        return read_published(REPO, a.fix, a.paths)
+        return read_published(REPO, a.fix, a.paths, hand=a.ordered)
     except (beside.CouldNotLook, beside.judge.Refused, OSError, ValueError, subprocess.SubprocessError) as e:
         print("COULD NOT LOOK: %s" % e, file=sys.stderr)
         return 2

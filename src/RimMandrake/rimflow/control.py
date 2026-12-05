@@ -638,20 +638,112 @@ def despite_off_passes(r, spec):
             and r["scope"] in ("all", "family:%s" % (spec or {}).get("family")))
 
 
+# The ordered fix (item RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD): the owner ordered a two-line
+# FlowWorks guard landed now while `pipe off FlowWorks` (act ct_000395) stood, and the launcher, ./tweak and the fresh
+# reader each refused it (2026-12-05). A spec that carries `ordered_fix` ({why, by, per_ruling|owner_said}: the
+# Conductor window's or the owner's order, from `detached_helper.py launch --ordered-fix`, or a hand gate's --ordered)
+# passes the control-layer off of the mods it names, of `all` and of its own family, and the one-mod rule. His owner
+# hold and every narrow off (an item, a unit, a game, a stage, a role) still refuse it. Each pass is an act of kind
+# ordered_fix that names who ordered it, why and what it passed. Rules: root CLAUDE.md §A fault of form is repaired
+# where it is found, "His word and the Conductor's act are not refused".
+HAND_ORDER = "detached_helper.py launch --ordered-fix \"<why>\" (the Conductor window or the owner)"
+
+
+def valid_order(order):
+    """-> True when `order` is an ordered fix: a dict with a WHY. Pure."""
+    return isinstance(order, dict) and isinstance(order.get("why"), str) and bool(order["why"].strip())
+
+
+def spec_mods(spec):
+    """-> the mods a spec names (mod, then mods), key form, in order. Pure."""
+    out = []
+    for m in [(spec or {}).get("mod")] + list((spec or {}).get("mods") or []):
+        k = key(m) if m else ""
+        if k and k.lower() != "none" and k not in out:
+            out.append(k)
+    return out
+
+
+def ordered_fix_passes(r, spec):
+    """-> True when switch row `r` is a control off of `all`, of the run's own family or of one of the spec's mods, and
+    `spec` carries an ordered fix. Pure."""
+    order = (spec or {}).get("ordered_fix")
+    if not valid_order(order) or r["layer"] != "control":
+        return False
+    scope = str(r["scope"])
+    return (scope in ("all", "family:%s" % (spec or {}).get("family"))
+            or (scope.startswith("mod:") and scope[4:] in spec_mods(spec)))
+
+
 def run_passes(r, spec):
-    """-> True when an allowance of the run lets it through switch row `r` (design-only, or the Conductor's
-    despite_off). Pure."""
-    return design_passes(r, spec) or despite_off_passes(r, spec)
+    """-> True when an allowance of the run lets it through switch row `r` (design-only, the Conductor's despite_off,
+    or an ordered fix). Pure."""
+    return design_passes(r, spec) or despite_off_passes(r, spec) or ordered_fix_passes(r, spec)
 
 
 def blocking_run(c, spec, now=None):
-    """-> blocking() over a run's scopes, less the rows whose design-only allowance or despite_off pass lets this run
-    through, then the one-mod rule's row (one_mod_rule.not_advancing: layer `rule`, its why is its text) when the run
-    is game work of a mod that is not on the advancing list."""
+    """-> blocking() over a run's scopes, less the rows whose design-only allowance, despite_off or ordered-fix pass
+    lets this run through, then the one-mod rule's row (one_mod_rule.not_advancing: layer `rule`, its why is its text)
+    when the run is game work of a mod that is not on the advancing list and carries no ordered fix."""
     rows = [r for r in blocking(c, run_scopes(spec), now) if not run_passes(r, spec)]
+    if valid_order((spec or {}).get("ordered_fix")):
+        return rows
     import one_mod_rule     # the one reader of "may game work of this mod start now" (his ruling of 2026-12-02)
     rule = one_mod_rule.not_advancing(c, spec)
     return rows + [rule] if rule else rows
+
+
+def own_unit(env=None):
+    """-> the unit this process runs in (RM_DETACHED_UNIT, then RM_ROLE_UNIT, `.service` dropped), or None."""
+    env = os.environ if env is None else env
+    u = (env.get("RM_DETACHED_UNIT") or env.get("RM_ROLE_UNIT") or "").strip()
+    return (u[:-len(".service")] if u.endswith(".service") else u) or None
+
+
+def gate_order(c, mods, hand=None, env=None):
+    """-> the ordered fix that lets a gate (./tweak, the fresh reader) pass a control off of `mods`, or None.
+    A launched run's order is read from its own admitted spec in the store (a run never gives itself one): it covers
+    the mods that spec names. A principal's (the Conductor window's, the owner's) `hand` WHY covers `mods`. Raises
+    Refused when a launched run or another seat gives `hand`, with the path to pass."""
+    import principal
+    env = os.environ if env is None else env
+    mods = [key(m) for m in mods or [] if m]
+    if hand is not None and str(hand).strip():
+        by = principal.who(env=env)
+        if by is None:
+            raise Refused("an ordered fix is the Conductor window's or the owner's: %s gives none here; the order "
+                          "travels with the launch: %s" % (own_unit(env) or "this seat", HAND_ORDER))
+        return {"why": str(hand).strip(), "by": by, "mods": mods, "unit": None}
+    unit = own_unit(env)
+    if not unit:
+        return None
+    row = c.execute("SELECT spec FROM runs WHERE unit=? AND state IN (%s) ORDER BY admitted_at DESC LIMIT 1"
+                    % ",".join("?" * len(LIVE_STATES)), (unit,) + tuple(LIVE_STATES)).fetchone()
+    try:
+        spec = json.loads(row["spec"]) if row else {}
+    except (TypeError, ValueError):
+        return None
+    order = spec.get("ordered_fix")
+    covered = spec_mods(spec)
+    if not valid_order(order) or not mods or any(m not in covered for m in mods):
+        return None
+    return dict(order, mods=covered, unit=unit)
+
+
+def _order_act(c, order, gate, passed, subject, now=None, **after):
+    """Write one act of kind ordered_fix inside the caller's transaction: who ordered it, why, and what it passed."""
+    return _act(c, "ordered_fix", subject, {"passed": passed},
+                dict({"gate": gate, "by": order.get("by"), "unit": order.get("unit"), "mods": order.get("mods")}, **after),
+                order["why"], owner_said=order.get("owner_said"), per_ruling=order.get("per_ruling"), now=now)
+
+
+def record_order_pass(order, gate, passed, subject, p=None, now=None, c=None):
+    """Record a gate's pass of `passed` (scopes or rule texts) by `order`: one ordered_fix act on `subject`. On the
+    caller's transaction `c` when given. -> the act."""
+    if c is not None:
+        return _order_act(c, order, gate, passed, subject, now)
+    with txn(p) as c2:
+        return _order_act(c2, order, gate, passed, subject, now)
 
 
 def describe(r):
@@ -1911,6 +2003,9 @@ def _admit(spec, now, p, reaped):
         if not why and spec.get("despite_off") and (os.environ.get("RM_ROLE_UNIT") or "").strip():
             why = ("despite_off is the Conductor window's: a launched run (RM_ROLE_UNIT=%s) never passes an off"
                    % os.environ["RM_ROLE_UNIT"].strip())
+        if not why and spec.get("ordered_fix") is not None and (os.environ.get("RM_ROLE_UNIT") or "").strip():
+            why = ("an ordered fix is the Conductor window's or the owner's: a launched run (RM_ROLE_UNIT=%s) never "
+                   "gives one; path to pass: %s" % (os.environ["RM_ROLE_UNIT"].strip(), HAND_ORDER))
         if not why:
             rows = blocking_run(c, spec, now)
             why = (rows[0]["why"] if rows[0]["layer"] == "rule" else describe(rows[0])) if rows else None
@@ -1955,6 +2050,15 @@ def _admit(spec, now, p, reaped):
                                                                           for x in passed]},
                      {"admitted": rid}, spec["despite_off"], now=now)
             spec["despite_off_act"] = a["id"]
+        if valid_order(spec.get("ordered_fix")):
+            import one_mod_rule
+            rule = one_mod_rule.not_advancing(c, spec)
+            passed = [x["scope"] for x in blocking(c, run_scopes(spec), now) if ordered_fix_passes(x, spec)]
+            passed += [rule["why"]] if rule else []
+            if passed:  # the pass is a control act of its own: who ordered it, why, and what it passed
+                order = dict(spec["ordered_fix"], mods=spec_mods(spec), unit=spec["unit"])
+                a = _order_act(c, order, "launch", passed, "unit:" + spec["unit"], now, admitted=rid)
+                spec["ordered_fix_act"] = a["id"]
         r = rev(c)
         _ensure_pid_identity(c, "runs")
         identity = _pid_identity(os.getpid())

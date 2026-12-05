@@ -160,7 +160,7 @@ class ReaderTests(unittest.TestCase):
                     contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(FR.read_published(self.root, self.sha, [*flags, *eligible]), 0)
                 if eligible:
-                    check_stops.assert_called_once_with(eligible)
+                    check_stops.assert_called_once_with(eligible, hand=None)
                     read_fix.assert_called_once()
                     self.assertEqual(read_fix.call_args.args[3], eligible)
                 else:
@@ -739,6 +739,54 @@ class ReaderTests(unittest.TestCase):
                                  lambda _: ("new-reader", {check: {"decision": "PASS"}}))
             self.assertEqual(FR.unread_fix_commands(self.root, self.store, "test-session"), [])
 
+    def test_an_ordered_fix_passes_the_mod_off_and_none_does_not(self):
+        # 2026-12-05: the owner ordered the FlowWorks humanlike guard landed while `pipe off FlowWorks` (ct_000395)
+        # stood; the fresh read of 8c74c497b50e was refused "OFF by pipe" (check_stops). Item
+        # RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD.
+        import control as C
+        db = str(Path(self.temp.name, "control.db"))
+        holds = Path(self.temp.name, "holds.json")
+        holds.write_text('{"holds": []}')
+        env = {"RM_CONTROL_DB": db, "RM_CONTROL_UNSEEDED": "1", "RM_CONTROL_MODS": "FlowWorks,Graffiti",
+               "RM_OWNER_HOLD_FILE": str(holds), "RM_CONTROL_ITEM": "", "RM_DETACHED_UNIT": "", "RM_ROLE_UNIT": "",
+               "RIMFLOW_SEAT": "", "AGENT_SEAT": ""}
+        path = ["src/RimMandrake/FlowWorks/Source/Swimming/RM_Swim.cs"]
+        order = {"why": "Conductor: the owner ordered the guard landed now", "by": "conductor"}
+        with patch.dict(os.environ, env):
+            C.init(db)
+            C.switch("mod:FlowWorks", True, "his word: FlowWorks waits", p=db)
+            with self.assertRaisesRegex(self.module.CouldNotLook, "OFF by pipe"):
+                self.module.check_stops(path)        # planted: no order, refused as on 2026-12-05
+            self.assertTrue(C.admit({"family": "detached", "unit": "rm-detached-bench-fixer-1", "mod": "FlowWorks",
+                                     "ordered_fix": order}, p=db)["ok"])
+            self.assertTrue(C.admit({"family": "detached", "unit": "rm-detached-bench-plain-1", "item": "X"},
+                                    p=db)["ok"])
+            with patch.dict(os.environ, {"RM_ROLE_UNIT": "rm-detached-bench-fixer-1"}):
+                passed = self.module.check_stops(path)
+            self.assertEqual(passed["order"]["why"], order["why"])
+            acts = [dict(a) for a in C._q("SELECT * FROM acts WHERE kind='ordered_fix'", p=db)]
+            mine = [a for a in acts if '"gate": "fresh_reader"' in a["after"]]
+            self.assertEqual(len(mine), 1, acts)
+            self.assertEqual(mine[0]["why"], order["why"])
+            self.assertIn("mod:FlowWorks", mine[0]["before"])
+            with patch.dict(os.environ, {"RM_ROLE_UNIT": "rm-detached-bench-plain-1"}):
+                with self.assertRaisesRegex(self.module.CouldNotLook, "OFF by pipe"):
+                    self.module.check_stops(path)    # planted: a run with no order is still refused
+                with self.assertRaisesRegex(self.module.CouldNotLook, "--ordered-fix"):
+                    self.module.check_stops(path, hand="a helper orders itself")
+            with patch.dict(os.environ, {"RIMFLOW_SEAT": "BENCH"}):
+                self.assertEqual(self.module.check_stops(path, hand="the owner said land it")["order"]["by"],
+                                 "conductor")
+            C.switch("item:RIMMANDRAKE_PROBE_ORDERED", True, "this one item off", p=db)
+            with patch.dict(os.environ, {"RM_ROLE_UNIT": "rm-detached-bench-fixer-1",
+                                         "RM_CONTROL_ITEM": "RIMMANDRAKE_PROBE_ORDERED"}):
+                with self.assertRaisesRegex(self.module.CouldNotLook, "item:RIMMANDRAKE_PROBE_ORDERED"):
+                    self.module.check_stops(path)    # a narrow off (an item) is never passed by an order
+            C.switch("mod:FlowWorks", True, "his hold", layer="owner", said="hold FlowWorks", p=db)
+            with patch.dict(os.environ, {"RM_ROLE_UNIT": "rm-detached-bench-fixer-1"}):
+                with self.assertRaisesRegex(self.module.CouldNotLook, "HELD BY OWNER"):
+                    self.module.check_stops(path)    # his owner hold is never passed
+
     def test_check_stops_and_completed_normalize_dot_slash_and_abs_paths(self):
         import mod_owner_hold
 
@@ -887,6 +935,10 @@ def t_a_packet_over_the_input_cap_leaves_out_supporting_tests_largest_first():
     return ReaderTests("test_a_packet_over_the_input_cap_leaves_out_supporting_tests_largest_first")
 
 
+def t_an_ordered_fix_passes_the_mod_off_and_none_does_not():
+    return ReaderTests("test_an_ordered_fix_passes_the_mod_off_and_none_does_not")
+
+
 def main():
     suite = unittest.TestSuite((
         t_a_packet_over_the_input_cap_leaves_out_supporting_tests_largest_first(),
@@ -914,6 +966,7 @@ def main():
         t_a_withdrawal_names_each_finding_it_drops_and_the_rest_are_repaired(),
         t_every_codex_call_carries_a_name_in_words_for_the_fleet_page(),
         ReaderTests("test_check_stops_and_completed_normalize_dot_slash_and_abs_paths"),
+        t_an_ordered_fix_passes_the_mod_off_and_none_does_not(),
         ReaderTests("test_mod_concept_checks_receive_version_inputs_in_packet"),
         ReaderTests("test_flag_kind_respects_supplied_root"),
         t_a_case_and_repair_given_as_lists_are_read_as_one_text(),

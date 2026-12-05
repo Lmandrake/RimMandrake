@@ -51,6 +51,15 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   rest, completes nothing and asks the reader again. Every finding withdrawn by its path ends the read with no repair.
   On 2026-12-04 (the read of 169c559a2d7) a reader sealed six findings and answered `WITHDRAWN:` with a reason about
   one of them; the read ended with two FIX and three TEST GAP findings unrepaired and counted complete.
+- **an-ordered-fix-passes-the-mod-off-and-none-does-not.** The read stops while his owner hold or a stop holds a mod
+  of its files. An ordered fix passes the control-layer off of those mods (`pipe off <Mod>`), of `all` and of
+  family:role: the order that the reading run's launch carries (`detached_helper.py launch --ordered-fix`), read from
+  that run's admitted spec in the control store, or the Conductor window's `fresh_reader.py read --ordered "<why>"`.
+  The same order passes the check before the reader's repair. Each pass writes one control act of kind `ordered_fix`
+  that names who ordered it, why and the offs it passed. A run with no order is refused as before; his owner hold and a
+  narrow off (an item, a unit, a role) still refuse; a launched run's own `--ordered` is refused with its path to pass.
+  Found 2026-12-05: the read of the FlowWorks guard 8c74c497b50e that he ordered was refused "OFF by pipe". Item
+  RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD.
 - **the-stop-guard-reports-only-unread-fixes-made-here.** Stop names the beside command for this session’s published
   fixes that still owe a read, including executable tests in design folders. A built DLL and its stamp
   travel with the fix and the reader sees the source. A flag, a Tweak receipt or an existing sealed read clears the debt.

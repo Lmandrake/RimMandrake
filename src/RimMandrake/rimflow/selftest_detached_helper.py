@@ -2497,6 +2497,81 @@ def t_a_conductor_hand_launch_passes_all_off_and_a_helper_is_refused():
         os.environ.update(env_before)
 
 
+def t_an_ordered_fix_launch_passes_its_mod_off():
+    """RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD: the owner ordered a FlowWorks guard landed while
+    `pipe off FlowWorks` stood, and the launcher refused it (2026-12-05). The Conductor window's hand launch with
+    --ordered-fix WHY carries the order (who, why) on its record and into the control spec, and control admits it past
+    the mod's off by one ordered_fix act. With no order the same launch is refused; a launched run's and a program's
+    launch with the flag are refused before any start; a launch on another host carries the flag. Red on the parent:
+    the flag does not exist (argparse exits 2)."""
+    import contextlib
+    import io
+    import control as C
+    import run_host as RH
+    seen = []
+
+    def stand_in(seat, item, brief, mdl, max_s, budget, **kw):
+        seen.append({"item": item, "extra": dict(kw.get("extra") or {})})
+        return 0, "launched (stand-in)"
+    real, real_reader, env_before = DH.launch, DH.PARK_READER, dict(os.environ)
+    DH.launch, DH.PARK_READER = stand_in, (lambda: {})
+    db = os.path.join(TMP, "ordered_fix_control.db")
+    os.environ.update(RM_CONTROL_DB=db, RM_CONTROL_UNSEEDED="1", AGENT_SEAT="BENCH", RIMFLOW_SEAT="BENCH",
+                      RM_CONTROL_MODS="Pyrelands,Graffiti")
+    why = "Conductor: the owner ordered the guard landed now"
+    argv = ["launch", "--seat", "BENCH", "--item", "SOME_ITEM_TO_FIX", "--brief", "fix it", "--model", "sonnet",
+            "--budget-usd", "1", "--env", "RM_CONTROL_MOD=Pyrelands"]
+
+    def main_out(args):
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                rc = DH.main(args)
+        except SystemExit as e:
+            rc = e.code
+        return rc, buf.getvalue()
+    try:
+        os.environ["RM_ROLE_UNIT"] = "rm-detached-bench-some-helper-1796035934"
+        rc, out = main_out(argv + ["--ordered-fix", "a helper orders itself"])
+        check(rc == 2 and not seen and "launched run" in out, "a helper's launch with --ordered-fix is refused "
+              "before any start (rc %r: %s)" % (rc, out[-300:]))
+        os.environ.pop("RM_ROLE_UNIT", None)       # the Conductor window launches by hand
+        rc, out = main_out(argv + ["--ordered-fix", why, "--by-program", "list_dispatch"])
+        check(rc == 2 and not seen and "program" in out, "a program's launch with --ordered-fix is refused (rc %r: %s)"
+              % (rc, out[-300:]))
+        rc, out = main_out(argv + ["--ordered-fix", why])
+        order = seen[0]["extra"].get("ordered_fix") if seen else None
+        check(rc == 0 and len(seen) == 1 and order and order.get("why") == why and order.get("by") == "conductor",
+              "the Conductor's launch with --ordered-fix goes on and its record carries who and why (rc %r: %s; %r)"
+              % (rc, out[-300:], seen))
+        rec = dict(seen[0]["extra"] if seen else {}, env={"RM_CONTROL_MOD": "Pyrelands"})
+        sp = DH.control_spec(rec, "rm-detached-bench-ordered-probe-1", "SOME_ITEM_TO_FIX", "sonnet", "BENCH")
+        check(sp.get("ordered_fix") == order, "the control spec carries the order (%r)" % sp)
+        C.init(db)
+        import control_settings as S
+        S.seed_fixture_store(db, steps={"mod-pipeline-steering"})
+        C.switch("mod:Pyrelands", True, "his word: Pyrelands does not start yet", p=db)
+        a = C.admit(sp, p=db)
+        check(a["ok"], "with Pyrelands off, control admits the ordered launch (%r)" % a)
+        acts = [dict(x) for x in C._q("SELECT * FROM acts WHERE kind='ordered_fix'", p=db)]
+        check(len(acts) == 1 and acts[0]["why"] == why, "by one ordered_fix act with its why (%r)" % acts)
+        plain = DH.control_spec({"env": {"RM_CONTROL_MOD": "Pyrelands"}}, "rm-detached-bench-plain-probe-1",
+                                "SOME_ITEM_TO_FIX", "sonnet", "BENCH")
+        t = C.admit(plain, p=db)
+        check(not t["ok"] and "mod:Pyrelands" in (t["why"] or ""), "planted: the same launch with no order is "
+              "refused by the off (%r)" % t)
+        facts = {"reachable": True, "claude": True, "account": "x", "picked_account": "x", "push": True,
+                 "launcher": True, "clone": "/home/x/rm/bench", "free_gb": 50}
+        pl = RH.plan("stevedesktop", "SOME_ITEM_TO_FIX", "/tmp/b.md", facts, budget=1, ordered_fix=why)
+        cmd = " ".join(pl.get("argv") or [])
+        check(pl["verdict"] == "REMOTE" and "--ordered-fix" in cmd and "guard landed now" in cmd,
+              "a launch on SteveDesktop carries --ordered-fix to the host's launcher (%r)" % pl)
+    finally:
+        DH.launch, DH.PARK_READER = real, real_reader
+        os.environ.clear()
+        os.environ.update(env_before)
+
+
 def main():
     t_holder_checkpoint_reads_its_earlier_dispatch_grant()
     if sys.argv[1:] == ["--cards-only"]:
@@ -2510,12 +2585,17 @@ def main():
         t_a_conductor_hand_launch_passes_all_off_and_a_helper_is_refused()
         print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
         return 1 if FAILS else 0
+    if sys.argv[1:] == ["--ordered-fix-only"]:
+        t_an_ordered_fix_launch_passes_its_mod_off()
+        print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
+        return 1 if FAILS else 0
     if sys.argv[1:] == ["--host-flags-only"]:
         t_remote_host_launch_refuses_local_only_or_invalid_flags()
         print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
         return 1 if FAILS else 0
     t_live_builder_reloads_under_one_unit()
     t_a_conductor_hand_launch_passes_all_off_and_a_helper_is_refused()
+    t_an_ordered_fix_launch_passes_its_mod_off()
     test_clone_shape()
     test_refuse()
     t_a_launch_on_a_missing_clone_takes_a_pool_clone_instead()

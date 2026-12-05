@@ -2319,6 +2319,8 @@ def control_spec(rec, unit, item, model, seat):
         spec["mods"] = list(rec["game_mods"])
     if rec.get("despite_off"):          # the Conductor's pass of `all` off: control admits it by its own act
         spec["despite_off"] = rec["despite_off"]
+    if rec.get("ordered_fix"):          # an ordered fix passes its mods' control off: control admits it by its own act
+        spec["ordered_fix"] = rec["ordered_fix"]
     return spec
 
 
@@ -3563,7 +3565,8 @@ def _launch_on_host(args, brief, env, runner, reader):
                            by_program=getattr(args, "by_program", None),
                            despite_load=getattr(args, "despite_load", None),
                            despite_park=getattr(args, "despite_park", None),
-                           despite_off=getattr(args, "despite_off", None))
+                           despite_off=getattr(args, "despite_off", None),
+                           ordered_fix=getattr(args, "ordered_fix", None))
         print("%s: %s" % (pl["verdict"], pl["why"]))
         if pl["verdict"] != "REMOTE":
             return 2 if pl["verdict"] == "REFUSED" else 5
@@ -3724,6 +3727,29 @@ def hand_off_pass(args, env=None):
                 "owner, never gives this flag" % (why, (env or os.environ).get("RM_ROLE_UNIT") or "seat %s"
                                                    % getattr(args, "seat", None))), {}
     return None, {"despite_off": why}
+
+
+def hand_order_pass(args, env=None):
+    """-> (refusal or None, extra fields for the run's record). --ordered-fix WHY is the Conductor window's (or the
+    owner's) order of a fix on a mod that a control off or the one-mod rule keeps from starting: the record carries
+    {why, by} and control admits the run past the control off of its own mods by an ordered_fix act; the gates inside
+    the run (./tweak, the fresh reader) read the same order from the run's admitted spec (control.gate_order). A
+    launched run (RM_ROLE_UNIT), a seat that is not the Conductor's or the owner's, and a program's launch
+    (--by-program) are refused with the flag. Item RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD. Pure but
+    for env."""
+    import principal
+    why = (getattr(args, "ordered_fix", None) or "").strip()
+    if not why:
+        return None, {}
+    if getattr(args, "by_program", None):
+        return ("REFUSED: --ordered-fix %r: a program's launch (%s) never carries an order; only the Conductor window's "
+                "hand launch gives this flag" % (why, args.by_program)), {}
+    by = principal.who(env=env, seat=getattr(args, "seat", None))
+    if by is None:
+        return ("REFUSED: --ordered-fix %r: a launched run (%s), or a seat that is not the Conductor window or the "
+                "owner, never gives this flag" % (why, (env or os.environ).get("RM_ROLE_UNIT") or "seat %s"
+                                                   % getattr(args, "seat", None))), {}
+    return None, {"ordered_fix": {"why": why, "by": by}}
 
 
 PARK_READER = None      # a test's stand-in for start_check.read_items (-> the ledger's items, or raises)
@@ -3898,6 +3924,12 @@ def main(argv=None):
                    help="a hand launch while `all` (or the run's family) is switched off is refused by control; WHY "
                         "launches it anyway without moving the switch (the Conductor window or the owner only): control "
                         "records the pass as a despite_off act, and his holds and every narrow off still refuse it")
+    a.add_argument("--ordered-fix", metavar="WHY",
+                   help="the owner ordered this fix on a mod that `pipe off <Mod>` or the one-mod rule keeps from "
+                        "starting: WHY launches it past the control off of its own mods (the Conductor window or the "
+                        "owner only); control records who ordered it and why as an ordered_fix act, and ./tweak and the "
+                        "fresh reader inside the run pass the same off by it. His owner hold and every narrow off still "
+                        "refuse it")
     a.add_argument("--next-act-owner", metavar="NAME",
                    help="the program that reads this run's LEFT OPEN: note and decides its next run (list_dispatch: the "
                         "Workshop Pipeline's two-run rule); left_open_continue.py does not continue such a run")
@@ -3960,6 +3992,11 @@ def main(argv=None):
         if off_held:
             print(off_held)
             return 2
+        order_refused, order_extra = hand_order_pass(args)
+        if order_refused:
+            print(order_refused)
+            return 2
+        off_extra = dict(off_extra, **order_extra)
         mods_held, mods_extra = hand_game_mods(args, env, reader=once)
         if mods_held:
             print(mods_held)

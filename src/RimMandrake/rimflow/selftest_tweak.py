@@ -270,6 +270,48 @@ def t_holds_and_parallel_writers_fence_publish():
         refuses(lambda: T.check_drift(root, plan, moved), "changed")
 
 
+def t_ordered_fix_passes_a_switched_off_mod():
+    """Item RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD: ./tweak refused the FlowWorks guard that the
+    owner ordered, because `pipe off FlowWorks` stood and FlowWorks is not on the advancing list (2026-12-05). A Tweak
+    inside a run whose launch carries the order, or the Conductor window's --ordered WHY, passes the mod's control off
+    and the advancing list, and the landing fence records who ordered it and why. A Tweak with no order is refused;
+    his owner hold still refuses; a launched run's own --ordered is refused."""
+    import os
+    from unittest.mock import patch
+    import control_settings as S
+    order = {"why": "Conductor: the owner ordered the guard landed now", "by": "conductor"}
+    with fixture() as (root, base):
+        db = str(root / "control.db")
+        C.init(db)
+        S.set_values({"mod_pipeline.advancing": ["Ignition"]}, "fixture advancing list", p=db)
+        C.switch(f"mod:{MOD}", True, "his word: Example waits", p=db)
+        none = {"RIMFLOW_SEAT": "", "AGENT_SEAT": ""}
+        refuses(lambda: T.require_idle(root, MOD, "passed", db=db, env=none), "his word: Example waits")
+        hand = T.require_idle(root, MOD, "passed", db=db, hand="the owner said land it", env={"RIMFLOW_SEAT": "BENCH"})
+        assert hand and hand["order"]["by"] == "conductor", hand
+        with patch.dict(os.environ, {"RM_ROLE_UNIT": ""}):
+            assert C.admit({"family": "detached", "unit": "rm-detached-bench-fixer-1", "mod": MOD,
+                            "ordered_fix": order}, p=db)["ok"]
+            assert C.admit({"family": "detached", "unit": "rm-detached-bench-plain-1", "item": "X"}, p=db)["ok"]
+        mine = {"RM_ROLE_UNIT": "rm-detached-bench-fixer-1"}
+        got = T.require_idle(root, MOD, "passed", db=db, env=mine)
+        assert got and got["order"]["why"] == order["why"] and f"mod:{MOD}" in got["passed"], got
+        assert any("advancing" in x for x in got["passed"]), got
+        refuses(lambda: T.require_idle(root, MOD, "passed", db=db, env={"RM_ROLE_UNIT": "rm-detached-bench-plain-1"}),
+                "his word: Example waits")
+        refuses(lambda: T.require_idle(root, MOD, "passed", db=db, hand="beside the fixer", env={"RIMFLOW_SEAT": "BENCH"}),
+                "rm-detached-bench-fixer-1 already holds")
+        refuses(lambda: T.require_idle(root, MOD, "passed", db=db, hand="I order myself",
+                                       env={"RM_ROLE_UNIT": "rm-detached-bench-plain-1"}), "--ordered-fix")
+        with C.txn(db) as conn:
+            T.control_read(root, MOD, "passed", conn, env=mine, record=True)
+        acts = [dict(a) for a in C._q("SELECT * FROM acts WHERE kind='ordered_fix'", p=db)]
+        tweak_acts = [a for a in acts if '"gate": "tweak"' in a["after"]]
+        assert len(tweak_acts) == 1 and tweak_acts[0]["why"] == order["why"] and tweak_acts[0]["scope"] == f"mod:{MOD}", acts
+        C.hold_owner(MOD, "planted owner hold", date="2026-12-05", p=db)
+        refuses(lambda: T.require_idle(root, MOD, "passed", db=db, env=mine), "planted owner hold")
+
+
 def take_lock(root):
     with T.mod_lock(MOD, directory=root):
         pass
@@ -449,6 +491,7 @@ def main():
         t_significant_repair_gets_one_fresh_read,
         t_one_receipt_without_a_ticket,
         t_holds_and_parallel_writers_fence_publish,
+        t_ordered_fix_passes_a_switched_off_mod,
         t_scoped_door_lands_only_tweak_and_receipt,
         t_scoped_checks_follow_inputs,
         t_pipeline_paths_use_ordinary_publish,
