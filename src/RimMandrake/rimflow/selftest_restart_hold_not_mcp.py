@@ -83,6 +83,8 @@ def t_hold_line_is_short():
     held = SR.background_holds(400, root)
     check(len(held) == 1 and len(held[0]) <= 400, "a held line for one long command stays short (%d chars)"
           % len(held[0] if held else ""))
+    check(held and "`" + loop[:160] + "…`" in held[0],
+          "the displayed command is cut after its first 160 characters (%s)" % held)
     check(held and "f=/mnt/d/log.md" in held[0] and "pid 401" in held[0] and "snapshot" in held[0],
           "the cut line still names the pid, the head of the command and why it counts (%s)" % held)
 

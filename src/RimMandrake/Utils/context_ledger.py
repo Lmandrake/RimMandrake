@@ -186,17 +186,20 @@ def ledger(records):
         ctx = u.get("input_tokens", 0) + u.get("cache_read_input_tokens", 0) + u.get("cache_creation_input_tokens", 0)
         calls.append((ctx, list(pending)))
         pending.clear()
-        # The call's own output enters the context before the next call. Its tokens are measured: thinking tokens
-        # go to the thinking, the rest of output_tokens is split over the visible blocks by characters.
+        # Keep the measured thinking split when available. Otherwise split the measured output among all blocks.
         out_tok = u.get("output_tokens", 0)
-        think_tok = (u.get("output_tokens_details") or {}).get("thinking_tokens", 0) or 0
-        visible = [it for it in cur["out"] if it[0] != "the window's own thinking"]
-        vis_chars = sum(it[2] for it in visible)
-        vis_tok = max(0, out_tok - think_tok)
-        if think_tok:
-            pending.append(("the window's own thinking", "thinking", 0, float(think_tok)))
-        for cat, label, n in visible:
-            pending.append((cat, label, n, vis_tok * n / vis_chars if vis_chars else 0.0))
+        think_tok = (u.get("output_tokens_details") or {}).get("thinking_tokens")
+        thinking = "the window's own thinking"
+        output = cur["out"]
+        if think_tok is not None:
+            think_chars = sum(n for cat, _, n in output if cat == thinking)
+            if think_chars or think_tok:
+                pending.append((thinking, "thinking", think_chars, float(think_tok)))
+            output = [it for it in output if it[0] != thinking]
+            out_tok = max(0, out_tok - think_tok)
+        out_chars = sum(n for _, _, n in output)
+        for cat, label, n in output:
+            pending.append((cat, label, n, out_tok * n / out_chars if out_chars else 0.0))
         cur.update(id=None, usage=None, out=[])
 
     for d in records:

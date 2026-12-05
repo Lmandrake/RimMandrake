@@ -54,6 +54,22 @@ def t_growth_is_split_and_sums_to_the_last_context():
     check(rows["item reads"][0] == 600, "characters are counted exactly")
 
 
+def t_thinking_without_a_token_breakdown_keeps_chars_and_output_tokens():
+    thinking = "working through the result"
+    tr = [
+        {"type": "assistant", "message": {"id": "a", "usage": {"input_tokens": 100, "output_tokens": 60},
+         "content": [{"type": "thinking", "thinking": thinking}]}},
+        {"type": "user", "message": {"content": [
+            {"type": "tool_result", "tool_use_id": "u", "content": "r" * 100}]}},
+        {"type": "assistant", "message": {"id": "b", "usage": usage(200), "content": []}},
+    ]
+    rows, _, _ = L.ledger(tr)
+    check(rows.get("the window's own thinking") == [len(thinking), 60],
+          "thinking retains its characters and the thinking-only call's 60 output tokens")
+    check(rows.get("other tool results (?)") == [100, 40],
+          "the tool result gets the 40 tokens left after measured output")
+
+
 def t_images_weigh_as_a_fixed_size():
     tr = [{"type": "assistant", "message": {"id": "a", "usage": usage(100), "content": [
               {"type": "tool_use", "id": "u", "name": "Read", "input": {"file_path": "/x.png"}}]}},
@@ -67,7 +83,8 @@ def t_images_weigh_as_a_fixed_size():
 
 
 def main():
-    for t in (t_growth_is_split_and_sums_to_the_last_context, t_images_weigh_as_a_fixed_size):
+    for t in (t_growth_is_split_and_sums_to_the_last_context,
+              t_thinking_without_a_token_breakdown_keeps_chars_and_output_tokens, t_images_weigh_as_a_fixed_size):
         t()
     print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0

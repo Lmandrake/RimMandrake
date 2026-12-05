@@ -138,6 +138,19 @@ def t_full_context_is_available_after_the_short_wake():
         check(all(n == 1 for n in counts(text).values()), "the full command shows the log, owed list and last reply", text)
 
 
+def t_full_wake_prints_the_handoff_after_either_short_wake():
+    name = "handoff.md"
+    marker = "HANDOFF_BODY_MARK carry this decision into the next window"
+    with open(os.path.join(TMP, name), "w", encoding="utf-8") as f:
+        f.write("## Carry forward\n" + marker + "\n")
+    for short in (restart_wake, handoff_wake):
+        with window("W-handoff-body-" + short.__name__), patch.object(handoff, "HANDOFFS", TMP), \
+                patch.object(handoff, "previous_handoff", return_value=(name, None)):
+            short()
+            full = restart_wake(full=True)
+        check(full.count(marker) == 1, "full wake prints the committed handoff after " + short.__name__, full)
+
+
 def t_full_context_uses_the_requested_seat():
     with window("W-explicit"), patch.object(handoff, "seat", return_value="OTHER"), \
             patch.object(handoff, "previous_handoff", return_value=(None, None)) as pick:
@@ -158,6 +171,7 @@ def main():
     guarded(t_short_wakes_print_once_in_either_order)
     guarded(t_cut_words_print_once)
     guarded(t_full_context_is_available_after_the_short_wake)
+    guarded(t_full_wake_prints_the_handoff_after_either_short_wake)
     guarded(t_full_context_uses_the_requested_seat)
     for ok, what, got in RESULTS:
         print(("PASS " if ok else "FAIL ") + what)
