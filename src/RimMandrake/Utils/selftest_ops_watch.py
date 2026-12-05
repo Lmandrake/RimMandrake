@@ -1254,6 +1254,20 @@ try:
     _sj0.write_text(json.dumps({"incident": dict(_inc, opened="torn"), "epoch": NOW}))
     r = OW.steve_incident_unclaimed(_w(_active), _M, NOW, RULES)
     check("incident: an unreadable incident clock is unmeasured", r["m"] == "UNMEASURED", r)
+    # 2026-12-05: READY_QWVYRZ closed 08:20Z with its fix; the lane sat GAME_PAUSED with no fault, so no green job could
+    # end the steward's record, and the reading climbed past 1385 min on an incident nobody had left to claim.
+    _shut = _it(_P + "STALLED_UNOWNED_READY_QWVYRZ", "done", 1400)
+    _dorm = dict(_inc, item=_shut.id, state="READY", opened=OW.iso(NOW - 1385 * 60))
+    _sj0.write_text(json.dumps({"state": "GAME_PAUSED", "fault": False, "incident": _dorm, "epoch": NOW}))
+    r = OW.steve_incident_unclaimed(_w(_shut), _M, NOW, RULES)
+    check("incident: a closed item under a steward with no fault (lane paused) is no unclaimed incident -> 0",
+          r["m"] == "MEASURED" and r["v"] == 0.0, r)
+    _sj0.write_text(json.dumps({"state": "BRAKED", "fault": True, "incident": _dorm, "epoch": NOW}))
+    r = OW.steve_incident_unclaimed(_w(_shut), _M, NOW, RULES)
+    check("incident: a closed item while the lane is still in fault stays unclaimed (its age)", r["v"] == 1385.0, r)
+    _sj0.write_text(json.dumps({"state": "RUNNING", "fault": False, "incident": _dorm, "epoch": NOW}))
+    r = OW.steve_incident_unclaimed(_w(_shut), _M, NOW, RULES)
+    check("incident: RUNNING is not recovery: a closed item keeps its age", r["v"] == 1385.0, r)
 finally:
     if _sj0b is None:
         _sj0.unlink()

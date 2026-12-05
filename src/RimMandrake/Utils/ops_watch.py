@@ -2813,6 +2813,10 @@ def steve_incident_unclaimed(world, model, now, rules, fault_since=None):
                     or (waiting and fault_since is None)
                     or (not it.blocked and it.state == "doing" and lease != "lapsed")):
                 continue
+        elif it and source == "steward.json" and not state.get("fault") and state.get("state") != "RUNNING":
+            # its item closed and the lane is out of fault: the record waits only for a green job to end it, and a
+            # lane held by an order runs none, so nothing is left to claim (READY_QWVYRZ, 2026-12-05: 1385 min)
+            continue
         began = epoch(inc["opened"])
         if began is None or began > now + 300:
             unread.append("%s: incident has no readable first-rung time" % source)
