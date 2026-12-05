@@ -202,6 +202,25 @@ def _crackfall_findings(src=None):
     return bad
 
 
+def _gnaw_fall_findings(src=None):
+    """RIMMANDRAKE_FIX_KRANNOCK_GNAW_JOB_NRE_ON_ONE_SEVEN: the gnawer stands next to its tree, and FellTree's swath can kill
+    or down it. A dead pawn's stances are null (PawnComponentsUtility.RemoveComponentsOnKilled), and
+    JobDriver.TryActuallyStartNextToil reads pawn.stances first, so a ReadyForNextToil after the fall with no check that
+    the driver still runs is the NRE 'Exception in JobDriver tick ... RM_JobDriver_GnawTreeBase (toilIndex=1)'."""
+    if src is None:
+        with open(os.path.join(HERE, "Source", "RM_JobDriver_GnawTreeBase.cs"), encoding="utf-8") as fh:
+            src = fh.read()
+    body = "\n".join(line.split("//", 1)[0] for line in src.replace("\r\n", "\n").splitlines())
+    head, found, after = body.partition("RM_TreeFallUtility.FellTree(")
+    if not found:
+        return ["gnaw fall: RM_JobDriver_GnawTreeBase never fells its tree"]
+    between = after.partition("ReadyForNextToil()")[0]
+    if not ("ended" in between and "pawn.Dead" in between and "return" in between):
+        return ["gnaw fall: RM_JobDriver_GnawTreeBase starts its next toil after the fall with no check that the driver "
+                "ended or the gnawer died (the toil-1 NRE)"]
+    return []
+
+
 def gate_findings(comp_name=None):
     """Offline: each mechanic's Source file consults its toggle inside a branch (if/return/&&/||), so a toggle that gates
     nothing is red. Returns [message]."""
@@ -258,6 +277,7 @@ def static_checks():
             bad.append("RM_VenomvineVenom has no lethalSeverity (the lethal-off toggle holds under it)")
     bad.extend(_living_map_findings())
     bad.extend(_crackfall_findings())
+    bad.extend(_gnaw_fall_findings())
     bad.extend(gate_findings())
     if not os.path.isfile(os.path.join(HERE, "..", "..", "..", "design", "validation_walks", "RimMandrake", "EnvironmentalHazards.md")):
         bad.append("walk missing")

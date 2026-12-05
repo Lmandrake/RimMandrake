@@ -47,6 +47,13 @@ namespace RimMandrake.EnvironmentalHazards
                 }
 
                 RM_TreeFallUtility.FellTree(tree, Rot4.Random, RM_TreeFallUtility.FallCause.Gnawed);
+                // The gnawer stands next to the tree, so the fall swath can kill or down it.
+                // A dead pawn's stances are null and TryActuallyStartNextToil reads them first
+                // (RIMMANDRAKE_FIX_KRANNOCK_GNAW_JOB_NRE_ON_ONE_SEVEN): stop when the driver is gone.
+                if (ended || pawn.Dead || pawn.Destroyed)
+                {
+                    return;
+                }
                 ReadyForNextToil();
             };
             chew.defaultCompleteMode = ToilCompleteMode.Never;
