@@ -62,6 +62,25 @@ def t_historical_catches_keep_their_check():
             assert case["test"] in {Path(c["test"]).name for c in selected}, case
 
 
+def t_test_declaration_guard_selected():
+    cfg = json.loads((ROOT / P.TREE_CHECKS).read_text())
+    changed = ["design/concepts/Fixture/version/test_table.json"]
+    selected = P.tree_selection(str(ROOT), changed, cfg)
+    guard = "src/RimMandrake/rimflow/tests_name_their_part.py"
+    assert [row.get("args") for row in selected if row["test"] == guard] == [["check"]]
+
+
+def t_test_declaration_selftest_selects_ticket_scope_inputs():
+    test = "src/RimMandrake/rimflow/selftest_tests_name_their_part.py"
+    row = ROOT / P.PIPELINE_TESTS / "tests/rimflow.selftest_tests_name_their_part.py.json"
+    cfg = json.loads(row.read_text())
+    with tempfile.TemporaryDirectory() as empty_store:
+        for module in ("cli.py", "model.py", "item_packet.py"):
+            changed = ["src/RimMandrake/rimflow/" + module]
+            selected = P.pipeline_delta(empty_store, [cfg], changed, set())
+            assert [check["test"] for check, _ in selected] == [test], module
+
+
 def t_unrelated_existing_red_warns_once():
     with tempfile.TemporaryDirectory() as tmp:
         work, up = fixtures.landing_repo(tmp, "same_red", origin_repairs=False)
@@ -496,6 +515,7 @@ def mutants():
 def main():
     for test in (
         t_tree_checks_follow_their_inputs, t_historical_catches_keep_their_check,
+        t_test_declaration_guard_selected, t_test_declaration_selftest_selects_ticket_scope_inputs,
         t_unrelated_existing_red_warns_once, t_directory_open_does_not_read_descendants,
         t_no_pipeline_checks_need_no_wide_slot, t_wide_publish_waits_for_a_tree_check_slot,
         t_a_fixture_red_stays_off_the_alarm_ledger, t_small_publish_passes_held_slots,
