@@ -60,7 +60,8 @@ def main(argv):
                 wst, died = None, e
             inc = (wst or {}).get("incident")
             stale = bool(inc and inc.get("state") == "STALE_HEARTBEAT")
-            check(died is None and stale == want_stale and (len(restarts) == 1) == want_stale,
+            incident_ok = stale if want_stale else inc is None
+            check(died is None and incident_ok and len(restarts) == int(want_stale),
                   "%s: steward.json %d s old, tick started %s -> %s (incident %s, restarts %d, died %s)" % (
                       name, age, "never" if tick_start is None else "%d s ago" % (now - tick_start),
                       "stale" if want_stale else "not stale", bool(inc), len(restarts), died))

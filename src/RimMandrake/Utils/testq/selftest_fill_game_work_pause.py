@@ -187,6 +187,7 @@ def t_steward_reads_an_order_held_job_as_no_stall():
     pause(True)
     with open(HOLDS, "w") as f:
         json.dump({"holds": [{"mod": "Greentide", "date": "2026-11-16", "said": "hold it"}]}, f)
+    cause_without_job = ST.cause_of(ST.lane_state(NOW, mods=["Scarlands"]))
     held = queue("Greentide")
     try:
         ls = ST.lane_state(NOW, mods=["Scarlands"])
@@ -195,7 +196,7 @@ def t_steward_reads_an_order_held_job_as_no_stall():
               "steward_order_held_job_no_stall: a ready job that his hold refuses at admission is no READY stall; the "
               "lane reads what it would read without it, and the reason names the held job: %s"
               % {k: ls.get(k) for k in ("state", "fault_at", "held", "reason")})
-        check(ST.cause_of(ls) == ST.cause_of(ST.lane_state(NOW, mods=["Scarlands"])) and "held" not in ST.cause_of(ls),
+        check(ST.cause_of(ls) == cause_without_job,
               "  the held note does not change the lane cause key: %s" % ST.cause_of(ls))
         with open(HOLDS, "w") as f:
             f.write("{ torn")
