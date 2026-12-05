@@ -261,8 +261,7 @@
     <label>oddu shell</label>
     <description>One frost-white valve of an oddu, pried empty. It is thin, ridged and very hard, and it rings like glass when it is struck. The scrapers of the Flats stack them by the door. They have no use on the nightside except as lamp bowls, but they sell well to people who have never seen it.</description>
     <graphicData>
-      <!-- until its own picture lands through the art ledger: the oddu picture -->
-      <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu</texPath>
+      <texPath>Things/Item/RM_TheChill/RM_OdduShell</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>

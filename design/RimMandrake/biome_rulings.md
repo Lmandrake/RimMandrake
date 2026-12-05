@@ -309,6 +309,22 @@ not the same as hot air"*.
 - First finding: `SCALD_NATIVES_THIRST_PROBE_PARCHED_LAKESIDE`. The roster-wide audit is the item
   `NATIVES_DRINK_OWN_WATER_AUDIT_EVERY_BIOME`.
 
+## Hydrocarbon life is inedible to us — owner, 2026-12-05
+
+*"This is also a hydrocarbon-based life form (as you know, read that biome), so nobody is "taking this home in
+mittens and heating it." We can't eat anything on that side, different biochemistry. Please make that clear in
+whatever docs need it: hydrocarbon-based life is inedible to us, it would be like drinking propane."*
+
+- The life of the Chill (and of any other hydrocarbon biome) is not food for colonists or for day-side animals. No
+  catch, flesh, jelly, bead or corpse of that life is eaten, cooked or digested. Hydrocarbon life eats only
+  hydrocarbon life.
+- A race of that life carries the `RM_HydrocarbonLife` extension and butchers to an inedible product. Its items carry
+  no `<ingestible>` and no food parent or food category. The `CanEverEat` gate refuses its corpse.
+- Its use to the player is fuel, materials and trade goods (the oddu's shells, for example), never a meal.
+- Water ice and melt water are water, not hydrocarbon life.
+- Check: `src/RimMandrake/TerminalBiomes/validation.py` chain `chill_hydrocarbon_inedible`. Design:
+  `design/concepts/TerminalBiomes/TheChill_design.md` §What forces the crew out.
+
 ## Each biome makes its own map — owner, by card 2026-10-10
 
 He picked "one map-maker per biome (fully hand-built map logic each)" over a shared landform kit with per-biome

@@ -48,7 +48,9 @@ REPO = HERE.parents[3]
 TEXTAGS = {"texPath", "texturePath", "uiIconPath", "wornGraphicPath", "flyingAnimationFramePathPrefix",
            "flyingAnimationFramePathPrefixFemale", "iconPath", "graphicPath", "texPathFemale",
            # drawn by their own element, beside the main texture: a terrain's polluted twin, a plant's leafless coat
-           "pollutedTexturePath", "leaflessGraphicPath"}
+           "pollutedTexturePath", "leaflessGraphicPath",
+           # a PawnKindDef's alternate graphic (AlternateGraphic): its swimming, stationary, rotting and dessicated looks
+           "swimmingTexPath", "stationaryTexPath", "rottingTexPath", "dessicatedTexPath"}
 
 
 FLIP_PREFIX_TAGS = {"flyingAnimationFramePathPrefix", "flyingAnimationFramePathPrefixFemale"}

@@ -61,6 +61,9 @@ DEFS = """<Defs>
  <ThingDef><defName>RM_Was</defName><graphicData><texPath>Things/RM_Was</texPath></graphicData></ThingDef>
  <ThingDef><defName>RM_Bound</defName><graphicData><texPath>Things/Item/Cloth</texPath></graphicData></ThingDef>
  <ThingDef><defName>RM_Err</defName><graphicData><texPath>Things/Item/Err</texPath></graphicData></ThingDef>
+ <PawnKindDef><defName>RM_Shell</defName><alternateGraphics><li><texPath>Things/RM_Shell/OpenB</texPath>
+   <stationaryTexPath>Things/RM_Shell/ClosedB</stationaryTexPath><swimmingTexPath>Things/RM_Shell/SwimB</swimmingTexPath>
+ </li></alternateGraphics></PawnKindDef>
  <AlienRace.ThingDef_AlienRace><defName>RM_HarDroid</defName><alienRace><graphicPaths>
    <body><path>HAR/Droid/RM_HarDroid</path></body><head><path></path></head>
  </graphicPaths></alienRace></AlienRace.ThingDef_AlienRace>
@@ -199,6 +202,12 @@ def main() -> int:
         ("fail closed per row: a classifier error refuses the row", row("RM_Err", target_texpath="Things/Item/Err"),
          "REFUSED_UNCONFIRMED"),
         ("a row naming no destination is refused", row("RM_None"), "REFUSED_UNCONFIRMED"),
+        # an alternate graphic draws its stationary and swimming pictures from their own fields (AlternateGraphic:
+        # stationaryTexPath, swimmingTexPath), not a texPath tag: the oddu's closed variants read 'no def draws' (2026-12-05)
+        ("alternate graphic: a stationaryTexPath picture is drawn by its kind",
+         row("RM_Shell", install_to=it("Things/RM_Shell/ClosedB")), "NONE"),
+        ("alternate graphic: a swimmingTexPath picture is drawn by its kind",
+         row("RM_Shell", install_to=it("Things/RM_Shell/SwimB")), "NONE"),
         # HAR races draw their body from alienRace/graphicPaths/body (<path> child or bare text), not a TEXTAGS tag
         # (REGENGATE_ALIENRACE_BODYPATH_FIX_DONOR_BLIND: a donor-art race read 'def no longer exists')
         ("HAR race: graphicPaths body <path> served by a donor is DONOR",

@@ -538,6 +538,16 @@ def sessile_checks(defs_dir=None, stats=None):
             for want in ("lichen", "harmony", "colony", "hydrocarbon", "never been seen to move as a whole"):
                 if want not in desc:
                     bad.append("RM_Tarnn description lacks %r (the owner's lichen colony, 2026-12-05)" % want)
+        if name == "RM_Oddu":
+            # Owner, 2026-12-05: "ONE image that's open and ONE that's closed ... Make three such renderings as
+            # variants." Each variant (the life stages' pair, and each alternate graphic) shows two different pictures.
+            pairs = [(st.findtext("bodyGraphicData/texPath"), st.findtext("stationaryGraphicData/texPath")) for st in stages]
+            pairs += [(li.findtext("texPath"), li.findtext("stationaryTexPath")) for li in k.findall("alternateGraphics/li")]
+            for o, c in pairs:
+                if not o or not c or o == c:
+                    bad.append("RM_Oddu variant open %s / closed %s: want two different pictures" % (o, c))
+            if len(set(pairs)) != 3:
+                bad.append("RM_Oddu has %d open/closed variants, want 3 (the base and two alternate graphics)" % len(set(pairs)))
     if stats is not None:
         stats.update(stages=n_stages, textures=n_tex)
     return bad

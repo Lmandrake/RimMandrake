@@ -361,39 +361,53 @@
          entities use it. Open is bodyGraphicData, closed stationaryGraphicData (RM_Patch_OdduShellPicture). -->
     <useFixedRotation>true</useFixedRotation>
     <fixedRotation>South</fixedRotation>
+    <!-- Three individuals, equally likely (owner, 2026-12-05: "Make three such renderings as variants"): the life
+         stages' pair is variant A; each alternate graphic names its own open (texPath) and closed (stationaryTexPath)
+         picture. -->
+    <alternateGraphicChance>0.667</alternateGraphicChance>
+    <alternateGraphics>
+      <li>
+        <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu_OpenB</texPath>
+        <stationaryTexPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu_ClosedB</stationaryTexPath>
+      </li>
+      <li>
+        <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu_OpenC</texPath>
+        <stationaryTexPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu_ClosedC</stationaryTexPath>
+      </li>
+    </alternateGraphics>
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu</texPath>
+          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu_OpenA</texPath>
           <graphicClass>Graphic_Single</graphicClass>
           <drawSize>0.25</drawSize>
         </bodyGraphicData>
         <stationaryGraphicData>
-          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu</texPath>
+          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu_ClosedA</texPath>
           <graphicClass>Graphic_Single</graphicClass>
           <drawSize>0.25</drawSize>
         </stationaryGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu</texPath>
+          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu_OpenA</texPath>
           <graphicClass>Graphic_Single</graphicClass>
           <drawSize>0.35</drawSize>
         </bodyGraphicData>
         <stationaryGraphicData>
-          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu</texPath>
+          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu_ClosedA</texPath>
           <graphicClass>Graphic_Single</graphicClass>
           <drawSize>0.35</drawSize>
         </stationaryGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu</texPath>
+          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu_OpenA</texPath>
           <graphicClass>Graphic_Single</graphicClass>
           <drawSize>0.45</drawSize>
         </bodyGraphicData>
         <stationaryGraphicData>
-          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu</texPath>
+          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu_ClosedA</texPath>
           <graphicClass>Graphic_Single</graphicClass>
           <drawSize>0.45</drawSize>
         </stationaryGraphicData>

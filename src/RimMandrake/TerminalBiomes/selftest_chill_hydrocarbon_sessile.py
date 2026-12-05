@@ -6,7 +6,8 @@ red, for the planted reason, on each fault the owner's order of 2026-12-05 rules
   is food; every Chill race butchers to an inedible product; no text has a person eat it; the design text states the
   rule once; the campaign twin's beach catch is no food either.
   "a bivalve that never moves ... ONE image that's open and ONE that's closed ... No facings ... No snake body" ->
-  the Oddu has its own body, never moves, pins one facing, and shows Graphic_Single open and closed pictures.
+  the Oddu has its own body, never moves, pins one facing, and shows Graphic_Single open and closed pictures, two
+  different pictures for each of its three variants ("Make three such renderings as variants").
 
     python3 src/RimMandrake/TerminalBiomes/selftest_chill_hydrocarbon_sessile.py
 """
@@ -83,8 +84,8 @@ MUTANTS = [
     ("oddu moves", "sess", "ThingDefs_Races/RM_TheChillFloorLife.xml", "<MoveSpeed>0</MoveSpeed>",
      "<MoveSpeed>0.3</MoveSpeed>", "MoveSpeed 0.3"),
     ("oddu closed picture facings", "sess", "ThingDefs_Races/RM_TheChillFloorLife.xml",
-     "</bodyGraphicData>\n        <stationaryGraphicData>\n          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu</texPath>\n          <graphicClass>Graphic_Single",
-     "</bodyGraphicData>\n        <stationaryGraphicData>\n          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu</texPath>\n          <graphicClass>Graphic_Multi",
+     "</bodyGraphicData>\n        <stationaryGraphicData>\n          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu_ClosedA</texPath>\n          <graphicClass>Graphic_Single",
+     "</bodyGraphicData>\n        <stationaryGraphicData>\n          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu_ClosedA</texPath>\n          <graphicClass>Graphic_Multi",
      "Graphic_Multi"),
     ("oddu facing not pinned", "sess", "ThingDefs_Races/RM_TheChillFloorLife.xml",
      "<useFixedRotation>true</useFixedRotation>", "", "pin its facing"),
@@ -101,6 +102,13 @@ MUTANTS = [
      "the way a lichen is two lives in one", "the way a fungus is", "lichen"),
     ("oddu lying marker gone", "sess", "ThingDefs_Races/RM_TheChillFloorLife.xml",
      '<li Class="RimMandrake.TerminalBiomes.RM_Sessile" />', "", "RM_Sessile"),
+    ("oddu closed shows the open picture", "sess", "ThingDefs_Races/RM_TheChillFloorLife.xml",
+     "<stationaryTexPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu_ClosedB</stationaryTexPath>",
+     "<stationaryTexPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu_OpenB</stationaryTexPath>", "two different pictures"),
+    ("oddu down to two variants", "sess", "ThingDefs_Races/RM_TheChillFloorLife.xml",
+     "<texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu_OpenC</texPath>\n        <stationaryTexPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu_ClosedC</stationaryTexPath>",
+     "<texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu_OpenB</texPath>\n        <stationaryTexPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu_ClosedB</stationaryTexPath>",
+     "want 3"),
 ]
 for label, kind, rel, old, new, why in MUTANTS:
     bad = run(kind, rel, old, new)
