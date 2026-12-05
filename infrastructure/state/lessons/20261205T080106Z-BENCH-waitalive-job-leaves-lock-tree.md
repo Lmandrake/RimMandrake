@@ -1,0 +1,3 @@
+A command run under waitalive.py run is not in the process tree of the run that holds a game's driver lock, so a tool that checks 'our process tree' (bridgetools/build.py bridge_holder) reads its own holder as foreign and refuses 'held by BENCH (this seat: BENCH) ... Take the bridge first'. Cost: a companion deploy refused for a lock the run itself holds. Pass --ignore-bridge-hold (the lock is yours), or run the deploy in the foreground without waitalive (it takes well under 10 minutes). Seen 2026-12-04 on ArchSmall.
+item: RIMMANDRAKE_STAGE_IGNITION_MIDDAY_SAVE_FOR_HIS_SECOND_LOOK
+home: skills/rimbridge-companion
