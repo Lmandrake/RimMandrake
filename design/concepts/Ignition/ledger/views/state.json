@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "f72a67cc26ee6e297f61df3e88a8fad44aedec9aa85ddc7cde83da877f489572",
+  "body_sha256": "3a443c7322e660e7eb681d8c3b70c1dd5f57d139ca2394ed547554237af8a195",
   "reducer": 1,
   "shards": {
    "BACKFILL": 52164,
@@ -14,7 +14,8 @@
    "HOLDER.run-1796441183": 2044,
    "HOLDER.run-1796443741": 4008,
    "HOLDER.run-1796467536": 1105,
-   "HOLDER.run-1796468305": 1395
+   "HOLDER.run-1796468305": 1395,
+   "HOLDER.run-1796472016": 3398
   }
  },
  "state": {
@@ -220,11 +221,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1796468305",
-   "done": "batch fix landed: 726c61104f4 (calm cloud widens and thins away, sparse wisps, hover word) + reader repair 3665499ad73; early look resolved 190bf1a4dce; PLUME_GREY ticket closed at 726c61104f4; selftest 11/11 on d51d4b67e6e",
-   "next": "run in-game visit 3 on the current build (all 17 scenes); the judge looks at the calm-cloud fade, the downwind plume and the hover line",
-   "ruled_out": "paint wisps alone (the density cloud shrank and popped at the fixed 44-step age); a per-puff dilution floor of 0.001 (overlapping puffs vanished together)",
-   "ts": "2026-12-05T11:40:01Z"
+   "by": "HOLDER.run-1796472016",
+   "done": "visit 3 on ArchBig 1.7.5028: 17/17 checks PASS rows; sc_breathing SITE repair bc6367fed8d; walk_stage fix cfa07d48cede; walk save REBUILT_20261205_054836; record 23be14662413",
+   "next": "make SV.exit_veto count sc_breathing rerun scn_58632f67ec3d (build bc6367fed8d), test first, then maturation.py next",
+   "ruled_out": "a scene-run class alone clears it (class added; still NO VALID RUN)",
+   "ts": "2026-12-05T14:18:45Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -316,7 +317,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 197,
+  "events": 206,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -657,7 +658,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-05T12:01:22Z",
+   "last": "2026-12-05T14:18:45Z",
    "lease": "run-1796472016",
    "released": false,
    "token": 15
@@ -691,7 +692,8 @@
    "HOLDER.run-1796441183",
    "HOLDER.run-1796443741",
    "HOLDER.run-1796467536",
-   "HOLDER.run-1796468305"
+   "HOLDER.run-1796468305",
+   "HOLDER.run-1796472016"
   ],
   "spend_tokens": 0,
   "spend_usd": 0.0,
