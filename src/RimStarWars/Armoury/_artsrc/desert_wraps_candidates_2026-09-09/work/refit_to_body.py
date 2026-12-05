@@ -23,7 +23,11 @@ The method (keeps our own drawing - seams, bands, plates, colour - and moves onl
 Round 2 (2026-12-05, ArchSmall): a fresh judge passed all 60 worn cells
 (design/Jawa/desert_wraps_judging/2026-12-05_worn_fit_round2.md).
 
-Usage: refit_to_body.py --bodies DIR --out DIR [--styles Spiral,Banded,...] [--only Body_facing,...]
+Usage: refit_to_body.py --src DIR --bodies DIR --out DIR [--styles Spiral,Banded,...] [--only Body_facing,...]
+--src holds <Style>/Wraps_<Body>_<facing>.png of the UNFITTED matrix. It is never the live Textures folder: since
+3465fa8e230 that folder holds this script's own output, and fitting a fitted picture again changes it. Extract the
+unfitted matrix from the commit before it:
+  git archive 3465fa8e230^ src/RimStarWars/Armoury/Textures/SWApparel/DesertWraps | tar -x -C <tmp>
 Exit 0 all written; 1 a cell could not be fitted (printed); 2 could not look (missing input).
 """
 import argparse
@@ -35,7 +39,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, *[".."] * 6))
-TEX = os.path.join(ROOT, "src/RimStarWars/Armoury/Textures/SWApparel/DesertWraps")
+LIVE = os.path.realpath(os.path.join(ROOT, "src/RimStarWars/Armoury/Textures/SWApparel/DesertWraps"))
 BODIES = ["Male", "Female", "Fat", "Hulk", "Thin"]
 FACINGS = ["south", "north", "east"]
 STYLES = ["Spiral", "Banded", "Segmented", "Draped"]
@@ -136,6 +140,7 @@ def fill_holes(out, inner, solid=200.0):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--src", required=True)
     ap.add_argument("--bodies", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--styles", default=",".join(STYLES))
@@ -143,6 +148,9 @@ def main():
     ap.add_argument("--outline-luma", type=float, default=60.0)
     ap.add_argument("--hem-pct", type=float, default=20.0)
     a = ap.parse_args()
+    if os.path.realpath(a.src) == LIVE:
+        print("COULD NOT LOOK: --src is the live Textures folder, which already holds fitted art (see the docstring)")
+        return 2
     only = {x for x in a.only.split(",") if x}
     bad = 0
     for st in [x for x in a.styles.split(",") if x]:
@@ -152,7 +160,7 @@ def main():
                 if only and "%s_%s" % (b, f) not in only:
                     continue
                 bp = os.path.join(a.bodies, "Naked_%s_%s.png" % (b, f))
-                sp = os.path.join(TEX, st, "Wraps_%s_%s.png" % (b, f))
+                sp = os.path.join(a.src, st, "Wraps_%s_%s.png" % (b, f))
                 if not (os.path.exists(bp) and os.path.exists(sp)):
                     print("COULD NOT LOOK: %s or %s missing" % (bp, sp))
                     return 2
