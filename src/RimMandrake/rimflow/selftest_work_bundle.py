@@ -1574,8 +1574,34 @@ def t_a_member_sent_to_the_live_game_has_an_outcome():
     p = W.plan_restart(dict(rec, members=["N1"]), facts_of(N1={"needs_to": "game-up", "needs_ts": NOW + 5}),
                        {"result": "success"}, NOW + 100)
     chk(lambda: p["act"] == "end", "plan_restart: a bundle whose one member needs the live game ends, never restarts (%s)" % p)
-    chk(lambda: "needs_ts" in W.READ_MEMBERS and '"needs"' in W.READ_MEMBERS,
-        "read_members: reads the member's newest needs event and its time")
+    for destination in ("bridge", "harvest"):
+        member = facts_of(N1={"needs_to": destination, "needs_ts": NOW + 5})
+        chk(lambda: W.outcomes(rec, member, NOW + 100)["N1"]["outcome"] == "needs",
+            "outcomes: a member sent to %s is handed off" % destination)
+        plan = W.plan_restart(dict(rec, members=["N1"]), member, {"result": "success"}, NOW + 100)
+        chk(lambda: plan["act"] == "end",
+            "plan_restart: a bundle whose only member was sent to %s ends (%s)" % (destination, plan))
+
+    from unittest.mock import patch
+    filed, sent, returned = (time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW + offset))
+                             for offset in (-5, 5, 10))
+    base = {"id": "N1", "seat": "BENCH"}
+    events = [dict(base, event="file", ts=filed, title="Needs handoff fixture", kind="task", **{"for": "BENCH"}),
+              dict(base, event="needs", ts=sent, to="game-up"),
+              dict(base, event="needs", ts=returned, to="offline")]
+    with tempfile.TemporaryDirectory(dir=TMP) as root:
+        ledger = os.path.join(root, "infrastructure", "state", "ledger")
+        os.makedirs(ledger)
+        with open(os.path.join(ledger, "events.jsonl"), "w", encoding="utf-8") as stream:
+            for event in events:
+                stream.write(json.dumps(event) + "\n")
+        with patch.dict(os.environ, CLAUDE_PROJECT_DIR=root):
+            members = W.read_members(REPO, ["N1"])
+    read = members["N1"]
+    chk(lambda: read["needs_to"] == "offline" and read["needs_ts"] == returned,
+        "read_members: the later offline event supplies both the destination and timestamp (%s)" % read)
+    chk(lambda: W.outcomes(rec, members, NOW + 100)["N1"]["outcome"] == "open",
+        "outcomes: a member returned to offline stays open")
 
 
 def t_a_rehomed_member_has_an_outcome():
