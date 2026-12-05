@@ -781,7 +781,8 @@ def t_maturation_page_shows_door_time():
     write(os.path.join(ROOT, "tip-check", "reading.json"), json.dumps({"seconds": 33.0}))
     env = dict(os.environ, PUBLISH_TIMING_LOG=log, PUBLISH_RM_ROOT=ROOT)
     r = subprocess.run([sys.executable, os.path.join(HERE, "maturation_now.py"), "--root", os.path.dirname(os.path.dirname(os.path.dirname(HERE))),
-                        "--print", "--no-live"], capture_output=True, text=True, env=env, timeout=600)
+                        "--print", "--no-live"], capture_output=True, text=True, env=env,
+                       timeout=600)   # budget: danger=a hung page build holds the selftest; longest=2s (one measured run, 2026-12-04); 300x
     ok(r.returncode == 0 and "Publish door: 1 publish ran with the budget on: median 7 s" in r.stdout
        and "Tip check: its last pass took 33 s (budget 600 s)" in r.stdout,
        "the Maturation page carries the door time line (exit %d): %s" % (r.returncode, r.stderr[-300:]))
