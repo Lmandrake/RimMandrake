@@ -12,6 +12,7 @@ from contextvars import ContextVar
 from copy import deepcopy
 import json
 import os
+import re
 import stat
 import tempfile
 
@@ -66,7 +67,7 @@ def _parse_mounts(text):
     for ln in text.splitlines():
         parts = ln.split()
         if len(parts) >= 3:
-            point = parts[1].encode().decode("unicode_escape") if "\\" in parts[1] else parts[1]
+            point = re.sub(r"\\([0-7]{3})", lambda match: chr(int(match[1], 8)), parts[1])
             out.append((point, parts[2]))
     return out
 

@@ -128,10 +128,15 @@ def t_slow_reads_the_mount_table():
              "C:\\134 /mnt/c 9p rw,aname=drvfs 0 0\n"
              "D:\\134 /mnt/d 9p rw,aname=drvfs 0 0\n"
              "tmpfs /mnt/d/ram tmpfs rw 0 0\n"
-             "drvfs /mnt/e drvfs rw 0 0\n")
+             "drvfs /mnt/e drvfs rw 0 0\n"
+             "v9fs /mnt/f v9fs rw 0 0\n"
+             "drive /mnt/Équipe\\040Partagée 9p rw 0 0\n")
     reads = lambda: table      # noqa: E731
     ok(RC.slow("/mnt/d/ClaudeWork/x.json", reads) is True, "slow_reads_the_mount_table: a 9p path is slow")
     ok(RC.slow("/mnt/e/x.json", reads) is True, "slow_reads_the_mount_table: a drvfs path is slow")
+    ok(RC.slow("/mnt/f/x.json", reads) is True, "slow_reads_the_mount_table: a v9fs path is slow")
+    ok(RC.slow("/mnt/Équipe Partagée/x.json", reads) is True,
+       "slow_reads_the_mount_table: an escaped space preserves the rest of the mount point")
     ok(RC.slow("/home/mandrake/rm/x.json", reads) is False, "slow_reads_the_mount_table: an ext4 path is fast")
     ok(RC.slow("/mnt/d/ram/x.json", reads) is False,
        "slow_reads_the_mount_table: the longest mount point decides (tmpfs under /mnt/d)")

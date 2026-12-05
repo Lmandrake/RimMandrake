@@ -342,35 +342,47 @@ def t_restore_stale_reads_history_once_in_its_own_cgroup():
         for i in range(3):
             _peer_writes(fx, rel2, "version %d\n" % i, "fixture: %s v%d" % (rel2, i))
         fx.git(fx.root, "pull", "-q", "--ff-only", "origin", "main")
-        calls, scoped = [], []
+        calls, scoped_logs, direct_logs = [], [], []
+        inside_scope = False
         real_run, real_scoped = subprocess.run, own_cgroup.run
 
         def counting(argv, *a, **k):
             if isinstance(argv, list) and argv[:1] == ["git"]:
                 calls.append(argv)
+                if not inside_scope and "log" in argv:
+                    direct_logs.append(argv)
             return real_run(argv, *a, **k)
 
         def in_scope(argv, *a, **k):
-            scoped.append(argv)
-            return real_scoped(argv, *a, **k)
+            nonlocal inside_scope
+            if argv[:1] == ["git"] and "log" in argv:
+                scoped_logs.append(argv)
+            inside_scope = True
+            try:
+                return real_scoped(argv, *a, **k)
+            finally:
+                inside_scope = False
 
         def git_calls(text_of):
             for r, t in text_of.items():
                 with open(os.path.join(fx.root, r), "w", encoding="utf-8") as fh:
                     fh.write(t)
-            del calls[:], scoped[:]
+            calls.clear()
+            scoped_logs.clear()
+            direct_logs.clear()
             with mock.patch.object(subprocess, "run", counting), mock.patch.object(own_cgroup, "run", in_scope):
                 got = MD.restore_stale(fx.root)
             fx.git(fx.root, "checkout", "--", rel, rel2)
-            return got, len(calls), list(scoped)
-        _, long_n, _ = git_calls({rel: "bytes no commit holds\n"})
-        _, short_n, _ = git_calls({rel2: "bytes no commit holds\n"})
+            return got, len(calls)
+        _, long_n = git_calls({rel: "bytes no commit holds\n"})
+        _, short_n = git_calls({rel2: "bytes no commit holds\n"})
         ok(long_n == short_n, "restore_stale_reads_history_once: git calls do not grow with the history (12 versions: "
            "%d calls, 3 versions: %d)" % (long_n, short_n))
-        got, _, sc = git_calls({rel: "version 4\n"})
+        got, _ = git_calls({rel: "version 4\n"})
         ok(got.ok and got.value == [rel], "restore_stale_reads_history_once: an older version is still found (%r)" % (got,))
-        ok(any("log" in a for a in sc), "restore_stale_reads_history_once: the history read runs through own_cgroup.run "
-           "(%d scoped calls)" % len(sc))
+        ok(len(scoped_logs) == 1 and "--raw" in scoped_logs[0] and not direct_logs,
+           "restore_stale_reads_history_once: exactly one git log --raw runs through own_cgroup.run "
+           "(scoped %r, direct %r)" % (scoped_logs, direct_logs))
     finally:
         fx.close()
 
