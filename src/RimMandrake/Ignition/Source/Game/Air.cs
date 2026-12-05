@@ -96,7 +96,7 @@ namespace RimMandrake.Ignition
             }
             BuildRooms(t);
             NoteSpaceMaterials(head);
-            rooms.StepWithPlumes(gameMap, t, WeatherWind, roomDescs, head, plumes, S, PuffWind);
+            rooms.StepWithPlumes(gameMap, t, WeatherWind, roomDescs, head, plumes, S, PuffWind, RisingPuffWind);
             overheadPlumes.Step(t, WeatherWind, over, S);
             underDeckPlumes.Step(t, WeatherWind, under, S);
             WriteAirFields();
@@ -107,6 +107,9 @@ namespace RimMandrake.Ignition
 
         /// <summary>The local vector at a puff's position (head-height puffs move with fire inflow and fans).</summary>
         private WindSample PuffWind(double x, double z) => WindAt(new IntVec3((int)System.Math.Round(x), 0, (int)System.Math.Round(z)));
+
+        /// <summary>The vector that the flame-born share of a puff rides: above every fire's ground inflow.</summary>
+        private WindSample RisingPuffWind(double x, double z) => WindAboveInflowAt(new IntVec3((int)System.Math.Round(x), 0, (int)System.Math.Round(z)));
 
         /// <summary>Burning cells and lit fire-overlay buildings (a campfire's small plume) emit ordinary smoke.</summary>
         private void CollectFireEmissions(List<SmokeEmission> into)
@@ -125,7 +128,8 @@ namespace RimMandrake.Ignition
                     amt = prof.Smoke;
                     if (br.Fuel == FuelKind.Dry || br.Fuel == FuelKind.Green || br.Fuel == FuelKind.Brush) mat = SmokeMaterialKind.Grass;
                 }
-                into.Add(new SmokeEmission(C2(f.Position), amt, mat));
+                // smoke born in flame rises with the air its fire draws in (SmokeEmission.Rise): no fire's inflow holds it
+                into.Add(new SmokeEmission(C2(f.Position), amt, mat, 1.0));
             }
             List<Thing> lit = map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial);
             for (int k = 0; k < lit.Count; k++)
@@ -441,7 +445,7 @@ namespace RimMandrake.Ignition
             {
                 packed = new List<string>(puffs.Count);
                 foreach (SmokePuff p in puffs)
-                    packed.Add(string.Join(";", RM_IgnitionSave.D(p.X), RM_IgnitionSave.D(p.Y), RM_IgnitionSave.D(p.Mass), RM_IgnitionSave.D(p.Variance), RM_IgnitionSave.D(p.Age), ((int)p.Material).ToString()));
+                    packed.Add(string.Join(";", RM_IgnitionSave.D(p.X), RM_IgnitionSave.D(p.Y), RM_IgnitionSave.D(p.Mass), RM_IgnitionSave.D(p.Variance), RM_IgnitionSave.D(p.Age), ((int)p.Material).ToString(), RM_IgnitionSave.D(p.Rise)));
             }
             Scribe_Collections.Look(ref packed, label, LookMode.Value);
             if (Scribe.mode == LoadSaveMode.LoadingVars)
@@ -451,8 +455,9 @@ namespace RimMandrake.Ignition
                 foreach (string s in packed)
                 {
                     string[] f = s.Split(';');
-                    if (f.Length != 6) continue;
-                    puffs.Add(new SmokePuff(RM_IgnitionSave.P(f[0]), RM_IgnitionSave.P(f[1]), RM_IgnitionSave.P(f[2]), RM_IgnitionSave.P(f[3]), RM_IgnitionSave.P(f[4]), (SmokeMaterialKind)int.Parse(f[5])));
+                    if (f.Length < 6) continue;
+                    puffs.Add(new SmokePuff(RM_IgnitionSave.P(f[0]), RM_IgnitionSave.P(f[1]), RM_IgnitionSave.P(f[2]), RM_IgnitionSave.P(f[3]), RM_IgnitionSave.P(f[4]), (SmokeMaterialKind)int.Parse(f[5]),
+                        f.Length > 6 ? RM_IgnitionSave.P(f[6]) : 0.0));   // a save from before the rising share: cold smoke
                 }
             }
         }

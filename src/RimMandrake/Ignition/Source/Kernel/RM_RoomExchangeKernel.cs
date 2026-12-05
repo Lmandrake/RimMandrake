@@ -222,7 +222,8 @@ namespace RimMandrake.Ignition
             IEnumerable<SmokeEmission> rawEmitters,
             RM_PlumeKernel plumes,
             RM_IgnitionSettingsData settings = null,
-            Func<double, double, WindSample> localWind = null)
+            Func<double, double, WindSample> localWind = null,
+            Func<double, double, WindSample> risingWind = null)
         {
             if (currentTick % IgnitionMath.AirStepTicks != 0)
                 return;
@@ -246,7 +247,7 @@ namespace RimMandrake.Ignition
                 }
             }
 
-            plumes.Step(currentTick, wind, outside, settings, localWind);
+            plumes.Step(currentTick, wind, outside, settings, localWind, risingWind);
         }
 
         public double SampleHeadDensity(Cell2 cell, IReadOnlyList<RoomDescriptor> rooms, RM_PlumeKernel plumes)

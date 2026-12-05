@@ -1,7 +1,7 @@
 {
   "mod": "Ignition",
   "version": "0.1.0",
-  "why": "Committed scene contracts for judge_beside.live_look (bars from locked_bars.json and test_table.json; capture rects from walk_stage.json). The four scenes with a station on the walk save IGNITION_0.1.0_WALK_LABELLED (sc_plumes, sc_ash, sc_whole_fire, sc_red_sun) capture that station's rect (visit 2, 2026-12-04: the earlier rects named courts of an older dense layout that no save holds).",
+  "why": "Committed scene contracts for judge_beside.live_look (bars from locked_bars.json and test_table.json; capture rects from walk_stage.json). The four scenes with a station on the walk save IGNITION_0.1.0_WALK_LABELLED (sc_plumes, sc_ash, sc_whole_fire, sc_red_sun) capture that station's rect (visit 2, 2026-12-04: the earlier rects named courts of an older dense layout that no save holds). sc_plumes_big_fire (Test Pilot sitting of 2026-12-04, item RIMMANDRAKE_SHOW_IGNITION_PLUME_GREY_DOWNWIND_NOT_GLOW) shows the plumes bar on a broad grass fire: the Plumes station and the Whole fire station with the ground north of it, where the bank's plume goes after the wind turns. Stage it on the walk save at about +2600.",
   "scenes": {
     "sc_turning_wind": {
       "bars": [
@@ -307,6 +307,30 @@
       "state_reads": [
         "map",
         "whole_fire_station"
+      ]
+    },
+    "sc_plumes_big_fire": {
+      "bars": [
+        "plumes"
+      ],
+      "captures": {
+        "plumes_station": [
+          1,
+          1,
+          40,
+          32
+        ],
+        "big_fire_and_downwind": [
+          113,
+          1,
+          40,
+          46
+        ]
+      },
+      "state_reads": [
+        "map",
+        "plumes_station",
+        "big_fire_and_downwind"
       ]
     }
   }

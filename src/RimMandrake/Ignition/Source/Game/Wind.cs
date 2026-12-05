@@ -98,6 +98,26 @@ namespace RimMandrake.Ignition
             return new WindSample(s, WindSample.WrapDegrees(Math.Atan2(z, x) * 180.0 / Math.PI), x, z, false);
         }
 
+        /// <summary>The wind vector at a cell above every fire's ground inflow (the weather in the lee of walls, and fans):
+        /// the flow that smoke born in flame rides (RM_PlumeKernel.Step, SmokeEmission.Rise). Outside every fire's
+        /// inflow it is WindAt.</summary>
+        public WindSample WindAboveInflowAt(IntVec3 c)
+        {
+            if (!c.InBounds(map) || leeShare == null) return WindAt(c);
+            bool drawn = false;
+            IReadOnlyList<LocalWindSource> sources = windKernel.LocalSources;
+            for (int k = 0; k < sources.Count && !drawn; k++)
+            {
+                LocalWindSource src = sources[k];
+                if (src.Kind != LocalWindSourceKind.FireInflow || !src.Active || src.Radius <= 0) continue;
+                double dx = c.x - src.Origin.X, dz = c.z - src.Origin.Y;
+                drawn = dx * dx + dz * dz <= src.Radius * src.Radius;
+            }
+            if (!drawn) return WindAt(c);
+            return windKernel.SampleAt(C2(c), weatherInputStrength, windBearingDeg, Prevailing, S, WindForcedNow,
+                gameMap.BlocksAir, leeShare[Idx(c)], false);
+        }
+
         // ------------------------------------------------------------ the step
         private void TickWind(int t)
         {

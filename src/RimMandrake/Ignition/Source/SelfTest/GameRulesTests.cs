@@ -269,6 +269,49 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(near.Vx > 6.0 + 0.1, "west reader: drawn east toward the fire (with the wind)");
                 TestRunner.AssertNear(6.0, far.Vx, 1e-6, "far reader keeps the background");
             });
+            t.RunCase("game_rules/fire_smoke_leaves_its_own_inflow", () =>
+            {
+                // bar plumes: "A player can see where smoke from fire or weather is going". Seen live 2026-12-04 (walk
+                // save, tick 2600): a 262-cell grass fire in ordinary wind read 16.07 over its centre and 0 five cells
+                // downwind of its edge, because the puffs rode the column's own ground inflow back to the centre. Smoke
+                // born in flame rises with the air its fire draws in; cold smoke nearby still bends toward the fire
+                // (plan.md §Local fire weather: "bends nearby plumes").
+                var cells = new List<FireWeatherCell>();
+                for (int x = 44; x <= 56; x++) for (int z = 44; z <= 56; z++) cells.Add(new FireWeatherCell(new Cell2(x, z), 0.8, false));
+                FireWeatherColumn col = RM_FireWeatherRule.Columns(cells)[0];
+                TestRunner.AssertTrue(col.Inflow > RM_WindLevels.Ordinary * 0.9, $"the staged fire draws about as hard as the ordinary wind blows: {col.Inflow:F2}");
+                var tracer = new Cell2(50, 66);          // cold smoke ten cells off the fire's flank
+                var lee = new Cell2(66, 50);             // ten cells downwind of the fire's lee edge
+                double Run(bool inflow, double rise, out double tracerDrift)
+                {
+                    var k = new RM_WindKernel();
+                    if (inflow) k.RegisterLocalSource(RM_FireWeatherRule.InflowSource("c", col));
+                    WindSample At(double x, double y, bool fire) => k.SampleAt(new Cell2((int)Math.Round(x), (int)Math.Round(y)),
+                        RM_WindLevels.Ordinary, 0.0, default(PrevailingWindSpec), null, true, null, 1.0, fire);
+                    WindSample weather = new RM_WindKernel().SampleAt(new Cell2(0, 0), RM_WindLevels.Ordinary, 0.0, default(PrevailingWindSpec), null, true);
+                    var fire = new RM_PlumeKernel();
+                    var cold = new RM_PlumeKernel();
+                    var burn = new List<SmokeEmission>();
+                    foreach (FireWeatherCell c in cells) burn.Add(new SmokeEmission(c.Cell, 0.09, SmokeMaterialKind.Grass, rise));
+                    var trace = new List<SmokeEmission> { new SmokeEmission(tracer, 0.6, SmokeMaterialKind.Tar) };
+                    for (int step = 1; step <= 30; step++)
+                    {
+                        fire.Step(step * IgnitionMath.AirStepTicks, weather, burn, null, (x, y) => At(x, y, true), (x, y) => At(x, y, false));
+                        cold.Step(step * IgnitionMath.AirStepTicks, weather, trace, null, (x, y) => At(x, y, true), (x, y) => At(x, y, false));
+                    }
+                    double m = 0, sy = 0;
+                    foreach (SmokePuff p in cold.Puffs) { m += p.Mass; sy += p.Mass * p.Y; }
+                    tracerDrift = sy / m - tracer.Y;     // negative: toward the fire (the fire lies at lower z)
+                    return fire.OutdoorDensity(lee);
+                }
+                double open = Run(false, 1.0, out double driftOpen);
+                double risen = Run(true, 1.0, out double driftRisen);
+                double held = Run(true, 0.0, out _);
+                TestRunner.AssertTrue(open > 0.2, $"with no column the plume reaches ten cells downwind of the fire: {open:F3}");
+                TestRunner.AssertTrue(risen > 0.5 * open, $"smoke born in flame leaves its own column's inflow: {risen:F3} downwind against {open:F3} with no inflow");
+                TestRunner.AssertTrue(held < 0.25 * open, $"cold smoke at the same place is held by the inflow (the control): {held:F3} against {open:F3}");
+                TestRunner.AssertTrue(Math.Abs(driftOpen) < 0.05 && driftRisen < -0.5, $"a cold tracer plume beside the fire still bends toward it: {driftRisen:F2} cells against {driftOpen:F2}");
+            });
             t.RunCase("game_rules/smoke_paint_reads_the_one_sample", () =>
             {
                 // plan.md §Plumes: paint the same sampled density used by breath, eye effects and sight (smokeHead); loose

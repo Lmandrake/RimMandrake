@@ -14,8 +14,10 @@ namespace RimMandrake.Ignition
         public double Variance;
         public double Age;
         public SmokeMaterialKind Material;
+        /// <summary>The share of the puff's mass that was born in flame (SmokeEmission.Rise), 0..1.</summary>
+        public double Rise;
 
-        public SmokePuff(double x, double y, double mass, double variance, double age = 0.0, SmokeMaterialKind material = SmokeMaterialKind.OrdinaryFire)
+        public SmokePuff(double x, double y, double mass, double variance, double age = 0.0, SmokeMaterialKind material = SmokeMaterialKind.OrdinaryFire, double rise = 0.0)
         {
             X = x;
             Y = y;
@@ -23,11 +25,12 @@ namespace RimMandrake.Ignition
             Variance = variance;
             Age = age;
             Material = material;
+            Rise = rise;
         }
 
         public double Spread => Variance + 0.20 * Age;
 
-        public SmokePuff Clone() => new SmokePuff(X, Y, Mass, Variance, Age, Material);
+        public SmokePuff Clone() => new SmokePuff(X, Y, Mass, Variance, Age, Material, Rise);
     }
 
     public struct PlumeSnapshot
@@ -79,7 +82,7 @@ namespace RimMandrake.Ignition
                     {
                         double share = em.Amount / open.Count;
                         for (int i = 0; i < open.Count; i++)
-                            result.Add(new SmokeEmission(open[i], share, em.Material));
+                            result.Add(new SmokeEmission(open[i], share, em.Material, em.Rise));
                     }
                 }
                 else
@@ -250,6 +253,7 @@ namespace RimMandrake.Ignition
             public double SumY;
             public double Moment;
             public double SumAge;
+            public double SumRise;
             public SmokeMaterialKind DominantMaterial;
             public double DominantMass;
         }
@@ -280,6 +284,7 @@ namespace RimMandrake.Ignition
                     acc.SumY += p.Mass * p.Y;
                     acc.Moment += p.Mass * (p.Spread + (p.X * p.X + p.Y * p.Y) * 0.5);
                     acc.SumAge += p.Mass * p.Age;
+                    acc.SumRise += p.Mass * p.Rise;
                     if (p.Mass > acc.DominantMass)
                     {
                         acc.DominantMass = p.Mass;
@@ -295,7 +300,7 @@ namespace RimMandrake.Ignition
                     double y = acc.SumY / acc.Mass;
                     double age = acc.SumAge / acc.Mass;
                     double variance = Math.Max(0.72, acc.Moment / acc.Mass - (x * x + y * y) * 0.5 - 0.20 * age);
-                    next.Add(new SmokePuff(x, y, acc.Mass, variance, age, acc.DominantMaterial));
+                    next.Add(new SmokePuff(x, y, acc.Mass, variance, age, acc.DominantMaterial, acc.SumRise / acc.Mass));
                 }
                 Puffs = next;
                 stride *= 2;
@@ -308,6 +313,7 @@ namespace RimMandrake.Ignition
             public double SumX;
             public double SumY;
             public double SumR;
+            public double SumRise;
             public SmokeMaterialKind DominantMaterial;
             public double DominantMass;
         }
@@ -322,7 +328,8 @@ namespace RimMandrake.Ignition
             WindSample wind,
             IReadOnlyList<SmokeEmission> outsideEmissions,
             RM_IgnitionSettingsData settings = null,
-            Func<double, double, WindSample> localWind = null)
+            Func<double, double, WindSample> localWind = null,
+            Func<double, double, WindSample> risingWind = null)
         {
             if (currentTick % IgnitionMath.AirStepTicks != 0)
                 return;
@@ -343,8 +350,21 @@ namespace RimMandrake.Ignition
                     WindSample lw = localWind(puff.X, puff.Y);
                     Vec2 lu = lw.UnitVector;
                     double ld = 0.36 * lw.Strength;
-                    puff.X += ld * lu.X;
-                    puff.Y += ld * lu.Y;
+                    double dx = ld * lu.X, dy = ld * lu.Y;
+                    if (risingWind != null && puff.Rise > 0.0)
+                    {
+                        // smoke born in flame rises with the air its fire draws in: that share of the puff rides the
+                        // flow above every fire's ground inflow, so a broad fire's plume leaves the fire (seen live
+                        // 2026-12-04: the inflow held the whole plume over a 262-cell grass fire)
+                        WindSample rw = risingWind(puff.X, puff.Y);
+                        Vec2 ru = rw.UnitVector;
+                        double rd = 0.36 * rw.Strength;
+                        double r = Math.Min(1.0, puff.Rise);
+                        dx = (1.0 - r) * dx + r * rd * ru.X;
+                        dy = (1.0 - r) * dy + r * rd * ru.Y;
+                    }
+                    puff.X += dx;
+                    puff.Y += dy;
                 }
                 else
                 {
@@ -375,6 +395,7 @@ namespace RimMandrake.Ignition
                     acc.SumX += em.Cell.X * em.Amount;
                     acc.SumY += em.Cell.Y * em.Amount;
                     acc.SumR += (em.Cell.X * em.Cell.X + em.Cell.Y * em.Cell.Y) * em.Amount;
+                    acc.SumRise += Math.Max(0.0, Math.Min(1.0, em.Rise)) * em.Amount;
                     if (em.Amount > acc.DominantMass)
                     {
                         acc.DominantMass = em.Amount;
@@ -398,7 +419,8 @@ namespace RimMandrake.Ignition
                             acc.Mass / segments,
                             variance,
                             0.0,
-                            acc.DominantMaterial));
+                            acc.DominantMaterial,
+                            acc.SumRise / acc.Mass));
                     }
                 }
             }

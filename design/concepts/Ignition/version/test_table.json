@@ -684,6 +684,22 @@
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only black",
     "margins": []
    }
+  },
+  "game_rules/fire_smoke_leaves_its_own_inflow": {
+   "id": "game_rules/fire_smoke_leaves_its_own_inflow",
+   "kind": "offline",
+   "stage": "3",
+   "item": "RIMMANDRAKE_SHOW_IGNITION_PLUME_GREY_DOWNWIND_NOT_GLOW",
+   "file": "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs",
+   "observes": "The plumes bar on a broad fire ('A player can see where smoke from fire or weather is going'): a 13 x 13 burning patch in ordinary wind, with the inflow source that its own fire-weather column makes. Smoke born in flame (SmokeEmission.Rise) reaches ten cells downwind of the fire's lee edge at more than half of the density that the same fire gives with no inflow. The control, the same smoke without the rising share, reads under a quarter there: the inflow holds it over the fire, as the live walk save read on 2026-12-04 (16.07 over the centre, 0 five cells downwind). A cold tar tracer beside the fire still bends toward it (plan.md, local fire weather: 'bends nearby plumes').",
+   "reads": [
+    "src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_WindKernel.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_GameRulesKernel.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionTypes.cs",
+    "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs"
+   ],
+   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules"
   }
  },
  "bars": [
@@ -824,7 +840,8 @@
    "supports": [
     "T_CONTINUOUS_PHYSICS",
     "T_KERNEL_AND_CENSUS",
-    "T_SCENE_DECISIONS"
+    "T_SCENE_DECISIONS",
+    "game_rules/fire_smoke_leaves_its_own_inflow"
    ],
    "held": [],
    "every_decider_runnable_today": true,

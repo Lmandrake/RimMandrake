@@ -206,7 +206,8 @@ namespace RimMandrake.Ignition
             RM_IgnitionSettingsData settings = null,
             bool forced = false,
             Func<Cell2, bool> blocksAir = null,
-            double weatherShare = 1.0)
+            double weatherShare = 1.0,
+            bool fireInflow = true)
         {
             bool windOn = settings == null || settings.WindEnabled;
             if (!windOn)
@@ -255,7 +256,8 @@ namespace RimMandrake.Ignition
             double vy = baseStrength * share * Math.Sin(rad);
 
             bool allowFans = settings == null || settings.GasDriftAndFansEnabled;
-            bool allowFireWeather = settings == null || settings.FireWeatherEnabled;
+            // fireInflow false: the flow that smoke born in flame rides, above every fire's ground inflow
+            bool allowFireWeather = fireInflow && (settings == null || settings.FireWeatherEnabled);
 
             for (int i = 0; i < _localSources.Count; i++)
             {

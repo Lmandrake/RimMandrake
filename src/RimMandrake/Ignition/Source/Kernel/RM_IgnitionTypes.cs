@@ -208,12 +208,16 @@ namespace RimMandrake.Ignition
         public Cell2 Cell;
         public double Amount;
         public SmokeMaterialKind Material;
+        /// <summary>The share of this smoke that is born in flame (0..1): it rises with the air its fire draws in, so
+        /// no fire's ground inflow carries it (RM_PlumeKernel.Step). 0: cold smoke, which rides the whole local flow.</summary>
+        public double Rise;
 
-        public SmokeEmission(Cell2 cell, double amount, SmokeMaterialKind material = SmokeMaterialKind.OrdinaryFire)
+        public SmokeEmission(Cell2 cell, double amount, SmokeMaterialKind material = SmokeMaterialKind.OrdinaryFire, double rise = 0.0)
         {
             Cell = cell;
             Amount = amount;
             Material = material;
+            Rise = rise;
         }
     }
 
