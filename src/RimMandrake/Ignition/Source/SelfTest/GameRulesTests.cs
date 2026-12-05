@@ -363,21 +363,23 @@ namespace RimMandrake.Ignition.SelfTest
             t.RunCase("game_rules/hover_names_the_smoke_under_the_cursor", () =>
             {
                 int Sf(SmokeMaterialKind k) => RM_SmokeMaterialSurface.Ordinal(k);
+                string Word(double density, int material) =>
+                    RM_SmokePaint.HoverWord(density, material, paints: RM_SmokePaint.Opacity(density, material) > 0);
                 int grass = Sf(SmokeMaterialKind.Grass), tar = Sf(SmokeMaterialKind.Tar);
-                TestRunner.AssertTrue(RM_SmokePaint.HoverWord(0.0, grass) == null, "clean air names nothing");
-                TestRunner.AssertTrue(RM_SmokePaint.HoverWord(IgnitionMath.VisibleThreshold * 0.5, grass) == null, "air too thin to paint names nothing");
-                string thin = RM_SmokePaint.HoverWord(0.05, grass);
+                TestRunner.AssertTrue(Word(0.0, grass) == null, "clean air names nothing");
+                TestRunner.AssertTrue(Word(IgnitionMath.VisibleThreshold * 0.5, grass) == null, "air too thin to paint names nothing");
+                string thin = Word(0.05, grass);
                 TestRunner.AssertTrue(thin == "Thin grass smoke", $"a trace of grass smoke reads thin grass smoke: {thin}");
-                TestRunner.AssertTrue(RM_SmokePaint.HoverWord(3.0, tar) == "Dense tar smoke", "a tar bank reads dense tar smoke: " + RM_SmokePaint.HoverWord(3.0, tar));
-                TestRunner.AssertTrue((RM_SmokePaint.HoverWord(0.6, -1) ?? "").EndsWith(" smoke"), "smoke with no material reads as smoke");
-                TestRunner.AssertTrue((RM_SmokePaint.HoverWord(0.6, Sf(SmokeMaterialKind.Weather)) ?? "").EndsWith("dust haze"), "a weather bank reads as dust haze");
+                TestRunner.AssertTrue(Word(3.0, tar) == "Dense tar smoke", "a tar bank reads dense tar smoke: " + Word(3.0, tar));
+                TestRunner.AssertTrue((Word(0.6, -1) ?? "").EndsWith(" smoke"), "smoke with no material reads as smoke");
+                TestRunner.AssertTrue((Word(0.6, Sf(SmokeMaterialKind.Weather)) ?? "").EndsWith("dust haze"), "a weather bank reads as dust haze");
                 string[] order = { "Thin", "Thick", "Dense" };
                 foreach (int m in new[] { -1, grass, tar, Sf(SmokeMaterialKind.Blast), Sf(SmokeMaterialKind.Weather) })
                 {
                     int last = 0;
                     for (double d = 0.02; d <= 6.0; d += 0.01)
                     {
-                        string w = RM_SmokePaint.HoverWord(d, m);
+                        string w = Word(d, m);
                         TestRunner.AssertTrue(w != null, $"painted smoke always has a name: material {m} at {d:G3}");
                         int at = Array.FindIndex(order, o => w.StartsWith(o + " "));
                         TestRunner.AssertTrue(at >= 0 && at + 1 >= last, $"the thickness word rises with the smoke: material {m} at {d:G3} reads {w}");

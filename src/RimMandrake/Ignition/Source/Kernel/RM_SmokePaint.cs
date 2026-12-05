@@ -83,9 +83,9 @@ namespace RimMandrake.Ignition
         /// identifier to appear when the cursor hovers over a smoke-filled area"), from the one sample the paint reads (shown,
         /// RM_SmokePaint.Shown) and its material: null where nothing paints; else a thickness word from the cell's opacity
         /// (Thin, Thick, Dense) and its kind ("grass smoke", "tar smoke", "blast smoke", "dust haze", "smoke").</summary>
-        public static string HoverWord(double shown, int material)
+        public static string HoverWord(double shown, int material, bool paints)
         {
-            if (!(shown > IgnitionMath.VisibleThreshold)) return null;
+            if (!paints || !(shown > IgnitionMath.VisibleThreshold)) return null;
             double op = Opacity(shown, material);
             string thick = op < 0.2 ? "Thin" : op < 0.5 ? "Thick" : "Dense";
             string kind = material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass) ? "grass smoke"

@@ -9,6 +9,12 @@ var before = new RM_IgnitionMapComponent(map);
 
 switch (args[0])
 {
+    case "hover_wisp":
+        SmokeReadoutChecks.CheckWisp(map, before);
+        break;
+    case "hover_patch":
+        SmokeReadoutChecks.CheckPatch(map, before);
+        break;
     case "section":
         before.FinalizeInit();
         before.DirtySmokeAt(15, 15);
@@ -59,6 +65,7 @@ namespace RimMandrake.Ignition
 {
     public partial class RM_IgnitionMapComponent
     {
+        public static RM_IgnitionMapComponent OfFast(Map map) => Of(map);
         public float[] smokeHead, smokeOverhead, smokeRoofLayer;
         public int[] smokeMaterial;
         private object embers = null;
@@ -152,6 +159,7 @@ namespace Verse
     {
         public MapComponent Component;
         public IntVec3 Size = new IntVec3(34, 0, 17);
+        public GasGrid gasGrid = new GasGrid();
         public CellIndices cellIndices = new CellIndices();
         public MapDrawer mapDrawer = new MapDrawer();
         public SkyManager skyManager = new SkyManager();
@@ -166,7 +174,7 @@ namespace Verse
     }
     public static class Find
     {
-        public static Map CurrentMap;
+        public static Map CurrentMap { get; set; }
         public static TickManager TickManager = new TickManager();
     }
     public class TickManager { public int TicksGame => 61; }
@@ -189,7 +197,7 @@ namespace Verse
         }
     }
     public static class DataExposeUtility { public static void LookByteArray(ref byte[] bytes, string label) { } }
-    public static class Log { public static void ErrorOnce(string error, int key) => throw new Exception(error); }
+    public static class Log { public static void Warning(string warning) { } public static void ErrorOnce(string error, int key) => throw new Exception(error); }
     public struct CellRect { public int minX, minZ, maxX, maxZ; }
     public class Section
     {
@@ -247,6 +255,16 @@ namespace UnityEngine
         public static Color white => default;
     }
     public struct Color32 { public Color32(byte r, byte g, byte b, byte a) { } }
+    public struct Vector2
+    {
+        public float x, y;
+        public Vector2(float x, float y) { this.x = x; this.y = y; }
+    }
+    public struct Rect
+    {
+        public float y;
+        public Rect(float x, float y, float w, float h) { this.y = y; }
+    }
     public struct Vector3 { public Vector3(float x, float y, float z) { } }
     public static class Mathf { public static float Abs(float value) => Math.Abs(value); }
 }

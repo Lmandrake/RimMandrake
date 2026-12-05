@@ -250,9 +250,10 @@ def check_game_smoke(dotnet: str, only: str | None = None) -> bool:
         for source in (HERE / "Source" / "Kernel").glob("*.cs"):
             shutil.copyfile(source, folder / source.name)
         game = HERE / "Source" / "Game"
-        for name in ("SmokePaint.cs", "RM_IgnitionMapComponent.cs"):
+        for name in ("SmokePaint.cs", "SmokeReadout.cs", "RM_IgnitionMapComponent.cs"):
             shutil.copyfile(game / name, folder / name)
         shutil.copyfile(HERE / "Source" / "SelfTest" / "GameSmokeChecks.cs.txt", folder / "Program.cs")
+        shutil.copyfile(HERE / "Source" / "SelfTest" / "SmokeReadoutChecks.cs.txt", folder / "SmokeReadoutChecks.cs")
         air = (game / "Air.cs").read_text(encoding="utf-8")
         # The room and plume samplers have their own tests. Compile the actual save and load wiring here.
         methods = []
@@ -265,7 +266,7 @@ def check_game_smoke(dotnet: str, only: str | None = None) -> bool:
             encoding="utf-8",
         )
         project_arg = _wsl_to_win(project) if stage is not None else str(project)
-        checks = (only,) if only else ("section", "room", "paused")
+        checks = (only,) if only else ("section", "room", "paused", "hover_wisp", "hover_patch")
         results = []
         for check in checks:
             ok, _ = run_step(f"game_smoke:{check}", [dotnet, "run", "--project", project_arg,
@@ -426,6 +427,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.only == "game_smoke":
         return 0 if check_game_smoke(dotnet) else 1
+
+    if args.only in ("hover_wisp", "hover_patch"):
+        return 0 if check_game_smoke(dotnet, args.only) else 1
 
     if args.only:
         ok, _ = _run_csharp_harness(dotnet, args.only)

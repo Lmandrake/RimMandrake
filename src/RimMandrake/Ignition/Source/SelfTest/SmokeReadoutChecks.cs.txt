@@ -1,0 +1,130 @@
+// Exercise the shipped readout against the gas-check shape of the 1.6 mouseover method.
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Reflection.Emit;
+using HarmonyLib;
+using RimMandrake.Ignition;
+using UnityEngine;
+using Verse;
+
+static class SmokeReadoutChecks
+{
+    public static void CheckWisp(Map map, RM_IgnitionMapComponent comp)
+    {
+        comp.FinalizeInit();
+        int grass = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass);
+        const float density = 0.05f;
+        foreach (var (x, shouldPaint) in new[] { (2, false), (1, true) })
+        {
+            var cell = new IntVec3(x, 0, 2);
+            int index = comp.Idx(cell.x, cell.z);
+            comp.smokeHead[index] = density;
+            comp.smokeMaterial[index] = grass;
+            var layer = new SectionLayer_RMSmoke(new Section(map));
+            layer.Regenerate();
+            bool paints = layer.Mesh.verts.Count > 0;
+            string word = comp.SmokeWordAt(cell);
+            if (paints != shouldPaint || word != (shouldPaint ? "Thin grass smoke" : null))
+                throw new Exception($"Grass at ({cell.x},{cell.z}): paints={paints}, hover={word ?? "<none>"}.");
+            comp.smokeHead[index] = 0;
+        }
+    }
+
+    public static void CheckPatch(Map map, RM_IgnitionMapComponent comp)
+    {
+        comp.FinalizeInit();
+        Find.CurrentMap = map;
+        UI.Cursor = new IntVec3(2, 0, 2);
+        int index = comp.Idx(UI.Cursor.x, UI.Cursor.z);
+        comp.smokeHead[index] = 3.0f;
+        comp.smokeMaterial[index] = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar);
+
+        const float startingOffset = 5f;
+        var method = new DynamicMethod("ReadoutGasCheck", typeof(float), new[] { typeof(IntVec3) });
+        ILGenerator il = method.GetILGenerator();
+        LocalBuilder offset = il.DeclareLocal(typeof(float));
+        Label end = il.DefineLabel();
+        var loadResult = new CodeInstruction(OpCodes.Ldloc, offset);
+        loadResult.labels.Add(end);
+        var original = new[]
+        {
+            new CodeInstruction(OpCodes.Ldc_R4, startingOffset),
+            new CodeInstruction(OpCodes.Stloc, offset),
+            new CodeInstruction(OpCodes.Call, AccessTools.PropertyGetter(typeof(Find), nameof(Find.CurrentMap))),
+            new CodeInstruction(OpCodes.Ldfld, AccessTools.Field(typeof(Map), nameof(Map.gasGrid))),
+            new CodeInstruction(OpCodes.Ldarg_0),
+            new CodeInstruction(OpCodes.Callvirt, AccessTools.Method(typeof(GasGrid), nameof(GasGrid.AnyGasAt))),
+            new CodeInstruction(OpCodes.Brfalse, end),
+            new CodeInstruction(OpCodes.Ldloca_S, offset),
+            new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(MouseoverReadout), nameof(MouseoverReadout.DrawGas))),
+            loadResult,
+            new CodeInstruction(OpCodes.Ret),
+        };
+        foreach (CodeInstruction instruction in Patch_MouseoverReadout_SmokeWord.Transpiler(original))
+        {
+            foreach (Label label in instruction.labels) il.MarkLabel(label);
+            switch (instruction.operand)
+            {
+                case null: il.Emit(instruction.opcode); break;
+                case float number: il.Emit(instruction.opcode, number); break;
+                case LocalBuilder local: il.Emit(instruction.opcode, local); break;
+                case MethodInfo callee: il.Emit(instruction.opcode, callee); break;
+                case FieldInfo field: il.Emit(instruction.opcode, field); break;
+                case Label target: il.Emit(instruction.opcode, target); break;
+                default: throw new Exception("Unexpected readout instruction operand.");
+            }
+        }
+
+        var readout = (Func<IntVec3, float>)method.CreateDelegate(typeof(Func<IntVec3, float>));
+        float next = readout(UI.Cursor);
+        if (Widgets.Labels.Count != 1 || Widgets.Labels[0] != "Dense tar smoke" || next != startingOffset + 19f)
+            throw new Exception($"Expected one Dense tar smoke line and offset 24 with no vanilla gas. Lines: {string.Join(", ", Widgets.Labels)}. Offset: {next}.");
+    }
+}
+
+namespace Verse
+{
+    public class GasGrid { public bool AnyGasAt(IntVec3 cell) => false; }
+    public class MouseoverReadout
+    {
+        public void MouseoverReadoutOnGUI() { }
+        public static void DrawGas(ref float offset) => throw new Exception("No vanilla gas at this cell.");
+    }
+    public static class UI
+    {
+        public static IntVec3 Cursor;
+        public static int screenHeight => 600;
+        public static IntVec3 MouseCell() => Cursor;
+    }
+    public static class Widgets
+    {
+        public static readonly List<string> Labels = new List<string>();
+        public static void Label(Rect rect, string word) => Labels.Add(word);
+    }
+}
+
+namespace HarmonyLib
+{
+    public class HarmonyPatch : Attribute
+    {
+        public HarmonyPatch(Type type, string name) { }
+    }
+    public static class AccessTools
+    {
+        private const BindingFlags Members = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
+        public static MethodInfo Method(Type type, string name, Type[] parameters = null) =>
+            parameters == null ? type.GetMethod(name, Members) : type.GetMethod(name, Members, null, parameters, null);
+        public static FieldInfo Field(Type type, string name) => type.GetField(name, Members);
+        public static MethodInfo PropertyGetter(Type type, string name) => type.GetProperty(name, Members)?.GetGetMethod();
+    }
+    public class CodeInstruction
+    {
+        public OpCode opcode;
+        public object operand;
+        public List<Label> labels = new List<Label>();
+        public CodeInstruction(OpCode opcode, object operand = null) { this.opcode = opcode; this.operand = operand; }
+        public CodeInstruction(CodeInstruction original) : this(original.opcode, original.operand) { labels.AddRange(original.labels); }
+        public bool Calls(MethodInfo method) => (opcode == OpCodes.Call || opcode == OpCodes.Callvirt) && Equals(operand, method);
+    }
+}

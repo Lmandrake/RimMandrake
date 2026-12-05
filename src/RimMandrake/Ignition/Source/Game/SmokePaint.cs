@@ -85,7 +85,7 @@ namespace RimMandrake.Ignition
         }
 
         /// <summary>What one cell paints: up to two materials (RM_SmokePaint.Mix), each with its opacity.</summary>
-        private static bool CellPaint(RM_IgnitionMapComponent comp, int x, int z, out int m1, out double a1, out int m2, out double a2)
+        internal static bool CellPaint(RM_IgnitionMapComponent comp, int x, int z, out int m1, out double a1, out int m2, out double a2)
         {
             m1 = m2 = -1; a1 = a2 = 0;
             int i = comp.Idx(x, z);
