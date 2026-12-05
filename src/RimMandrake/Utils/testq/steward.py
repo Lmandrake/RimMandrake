@@ -1337,8 +1337,10 @@ def _watch_pass(now):
     settle_wake(inc, now, src="steward-watch")
     if age > STALE_S:
         start = tick_run_start()
-        if start and now - start <= TICK_HUNG_S:      # a long tick still running: its steward pass writes at its end;
-            # an open incident stays as it is (no recovery, no rung) until that pass writes or the tick hangs
+        # a long tick still running: its steward pass writes at its end; an open incident stays as it is (no recovery,
+        # no rung) until that pass writes or the tick hangs. Only when the last tick wrote steward.json (within STALE_S
+        # and the 60 s timer beat before this tick started): else a steward step that dies each tick hides behind it
+        if start and now - start <= TICK_HUNG_S and start - seen <= STALE_S + 65:
             wst.update(ts=iso(now), epoch=now, age_s=int(age), tick_running_s=int(now - start))
             S.dump(wst, path("steward_watch.json"))
             return wst

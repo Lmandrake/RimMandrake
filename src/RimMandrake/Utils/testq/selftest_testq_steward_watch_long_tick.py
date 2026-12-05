@@ -12,6 +12,8 @@ Promises checked (temp queue, the clock passed in, systemd and the restart stubb
   stopped   the same age with no tick running: STALE_HEARTBEAT and one restart (the old promise still holds)
   hung      a tick running for over TICK_HUNG_S: stale, as if stopped
   unread    systemd cannot be asked (None): stale, as if stopped (an unread answer excuses nothing)
+  crashing  a tick running, but steward.json older than its start by over STALE_S + 65 s: the last tick did not write
+            it, so the running tick excuses nothing: stale
 Instance replay (`rimflow guard --instance`): `--instance` runs only the `running` case.
 """
 import os
@@ -47,10 +49,10 @@ def main(argv):
         W.flush_bench = lambda: None
         now = 1795634943.0
 
-        def case(name, tick_start, want_stale):
+        def case(name, tick_start, want_stale, age=W.STALE_S + 132):
             restarts.clear()
             S.dump({"first_seen": now - 9000, "epoch": now - 120, "incident": None}, T.q("steward_watch.json"))
-            S.dump({"epoch": now - (W.STALE_S + 132), "state": "READY", "fault": False}, T.q("steward.json"))
+            S.dump({"epoch": now - age, "state": "READY", "fault": False}, T.q("steward.json"))
             W.tick_run_start = lambda: tick_start
             try:
                 wst, died = W.watch_pass(now=now), None
@@ -60,7 +62,7 @@ def main(argv):
             stale = bool(inc and inc.get("state") == "STALE_HEARTBEAT")
             check(died is None and stale == want_stale and (len(restarts) == 1) == want_stale,
                   "%s: steward.json %d s old, tick started %s -> %s (incident %s, restarts %d, died %s)" % (
-                      name, W.STALE_S + 132, "never" if tick_start is None else "%d s ago" % (now - tick_start),
+                      name, age, "never" if tick_start is None else "%d s ago" % (now - tick_start),
                       "stale" if want_stale else "not stale", bool(inc), len(restarts), died))
 
         case("running", now - 400, False)
@@ -68,6 +70,9 @@ def main(argv):
             case("stopped", W.NOT_RUNNING, True)
             case("hung", now - W.TICK_HUNG_S - 60, True)
             case("unread", None, True)
+            # steward.json written long before this tick started: the last tick's steward pass did not write (a step
+            # that crashes each tick), so the running tick excuses nothing (polish of the 2026-11-25 read of c87107226a)
+            case("crashing", now - 400, True, age=400 + W.STALE_S + 65 + 600)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("ALL PASS" if not FAILS else "%d FAILED" % len(FAILS))
