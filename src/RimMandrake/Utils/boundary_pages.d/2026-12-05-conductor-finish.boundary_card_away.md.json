@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-05-conductor-finish/boundary_card_away.md",
+  "tests": ".claude/hooks/selftest_block_card_when_he_is_away.py"
+}

@@ -1,0 +1,10 @@
+{
+  "test": ".claude/hooks/selftest_block_card_when_he_is_away.py",
+  "seconds": 30,
+  "inputs": [
+    ".claude/hooks/block_card_when_he_is_away.py",
+    ".claude/hooks/block_card_when_he_is_away_fixture.jsonl",
+    "src/RimMandrake/rimflow/seat_restart.py"
+  ],
+  "_why": "the card held back while he is away (Conductor finish part 1)"
+}

@@ -13,6 +13,8 @@ skill: `question-card`. What reaches him: `design/RimMandrake/delegation_policy.
 - One of his five acts goes to him as one line, ready to land on the item or in `canon.yml`. His yes commits it.
 - When he is here, you may offer a delegated call on a card. Never wait for his answer.
 - Ask each question the moment it exists. While he is present, never park a question in a queue file.
+- A card waits for his click and holds the window. A hook holds back a card 5 min after his last act
+  (`block_card_when_he_is_away.py`): then act on the obvious answer, or write the question in your reply and end the turn.
 
 ## How to ask
 - Write a detailed question about code in Simplified Technical English: sentences under 20 words, active voice, one

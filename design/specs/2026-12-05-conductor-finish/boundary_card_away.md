@@ -1,0 +1,56 @@
+# Boundary: the card held back while he is away, Design Version 0.1.0
+
+Item RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET, part 1. The owner's order of
+2026-12-05: "Finish building yourself". On 2026-12-05 a card opened at 2:27 AM PST, 72 minutes after his last act, and
+held the Conductor window until 9:58 AM PST.
+
+Code: `.claude/hooks/block_card_when_he_is_away.py` (all of it), registered on `PreToolUse` `AskUserQuestion` in
+`.claude/settings.json`. It reads his input with `seat_restart._is_human_input` and `seat_restart._queued_as_user`,
+which keep their promises in `selftest_seat_restart.py`. Tests: `.claude/hooks/selftest_block_card_when_he_is_away.py`.
+
+## ACCEPTS
+
+- **a-card-payload.** The `PreToolUse` input of Claude Code: `tool_name`, `transcript_path`, `tool_input`.
+- **the-window.** The environment of the window: `AGENT_SEAT` and `RM_ROLE_UNIT`.
+
+## DOES NOT SURVIVE (not promised)
+
+- **his-presence-without-a-message.** He can sit at the desk and read without typing. The hook sees only a typed
+  message or a card answer. Then the question goes into the reply text, which he can still answer by typing.
+- **a-card-that-opens-just-before-he-leaves.** A card that opens 4 minutes after his message, as he leaves, still
+  waits for him. The line is a measured trade, not a proof of presence.
+
+## PROMISES (each one is owed a check of the same name)
+
+- **card-stopped-when-he-is-away.** In the Conductor window, a card that opens more than `AWAY_S` after his last act is
+  held back (exit 2), and the repair text names the time of his last act and its age.
+- **refusal-names-both-ways-on.** The repair text names the two ways on: act on the obvious answer and log it
+  delegated, or put the question in the reply text and end the turn.
+- **card-passes-when-he-is-here.** A card 30 seconds after his typed message passes, silent.
+- **card-answer-counts-as-his-act.** A card that he answered is his act. A card that a hook refused is not.
+- **refused-card-is-not-his-act.** See above.
+- **queued-message-counts-as-his-act.** A message that he typed while a turn ran is his act, at its own time.
+- **machine-input-is-not-his.** A task notification, a ring, a seat peer or an sdk prompt is not his act.
+- **no-message-of-his-is-away.** A window with no typed message and no card answer of his holds the card back.
+- **unreadable-transcript-says-could-not-look.** A transcript that cannot be read, or no transcript in the input,
+  holds the card back with a line that says `COULD NOT LOOK` and why.
+- **malformed-line-is-skipped.** A malformed line or a torn last line does not hide his act on another line.
+- **only-the-conductor-window.** A launched run (`RM_ROLE_UNIT` set) and a window of another seat are never checked.
+- **other-tools-and-bad-input-pass.** Another tool, or input that is not JSON, passes.
+- **real-card-of-2026-12-05-is-stopped.** The real records of 2026-12-05 (the fixture) hold back the 2:27 AM card,
+  72 minutes after his card answer.
+- **real-transcript-passes-30s-after-his-answer.** The same records pass a card 30 seconds after his answer.
+- **line-is-five-minutes.** A card at 4 minutes passes; a card at 6 minutes is held back.
+
+## LIMITS
+
+- `AWAY_S` 300 s. Danger: a card that opens while he is away holds the whole window for hours (2026-12-05: 7.5 h, no
+  machine event or restart taken). MEASURED 2026-12-05 over 166 answered Conductor cards of 2026-11-14 to 2026-12-05:
+  of the 24 cards that opened 5 minutes or more after his last act, 7 waited over 30 minutes for his answer; of the
+  142 that opened sooner, 7 did. A held-back card costs one question written as text. It ends no work.
+- The registration `timeout` of 30 s is a hang guard. The read of a 20 MB transcript measured 0.15 s.
+
+## LIFE CYCLES
+
+- **a card:** the window calls `AskUserQuestion` → the hook reads the transcript → he acted within 5 min: the card
+  opens; else exit 2 → the window acts on the obvious answer, or writes the question as text and ends its turn.

@@ -104,6 +104,17 @@
         ]
       },
       {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/block_card_when_he_is_away.py\"",
+            "timeout": 30,
+            "statusMessage": "Checking that he is at the desk to answer the card"
+          }
+        ]
+      },
+      {
         "matcher": "Agent",
         "hooks": [
           {

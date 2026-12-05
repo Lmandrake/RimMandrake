@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Selftest for block_card_when_he_is_away.py (RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET,
+part 1). Each promise of design/specs/2026-12-05-conductor-finish/boundary_card_away.md is one check of the same name.
+
+The fixture (block_card_when_he_is_away_fixture.jsonl) is five real records of the Conductor transcript a8332525 of
+2026-12-05, long text cut: his queued "Card" at 1:13 AM PST, the card he answered at 1:15 AM, a task notification at
+2:25 AM, and the card of 2:27 AM PST that then held the window until 9:58 AM.
+
+    python3 .claude/hooks/selftest_block_card_when_he_is_away.py
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+HOOK = os.path.join(HERE, "block_card_when_he_is_away.py")
+FIXTURE = os.path.join(HERE, "block_card_when_he_is_away_fixture.jsonl")
+TMP = tempfile.mkdtemp(prefix="selftest_card_away_")
+FAILS = []
+NOW = time.time()
+
+
+def check(name, ok, detail=""):
+    print("%s  %s%s" % ("PASS" if ok else "FAIL", name, ("  -- " + detail) if not ok and detail else ""))
+    if not ok:
+        FAILS.append(name)
+
+
+def iso(t):
+    return time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(t)) + ".000Z"
+
+
+def typed(t, text="what now?", source="typed"):
+    return {"type": "user", "timestamp": iso(t), "origin": {"kind": "human"}, "promptSource": source,
+            "message": {"role": "user", "content": text}}
+
+
+def queued(t, text="wait"):
+    return {"type": "attachment", "timestamp": iso(t), "attachment": {
+        "type": "queued_command", "commandMode": "prompt", "origin": {"kind": "human"}, "prompt": text}}
+
+
+def ring(t):
+    return {"type": "user", "timestamp": iso(t), "origin": {"kind": "task-notification"}, "promptSource": "system",
+            "message": {"role": "user", "content": "<task-notification>\n<summary>run ended</summary>"}}
+
+
+def card_answer(t):
+    return {"type": "user", "timestamp": iso(t), "toolUseResult": {"questions": [{"question": "Q?"}],
+                                                                   "answers": {"Q?": "A"}},
+            "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_x",
+                                                     "content": "The user answered: \"Q?\"=\"A\""}]}}
+
+
+def refused_card(t):
+    """A card that a hook refused: its tool_result is an error and carries no answers."""
+    return {"type": "user", "timestamp": iso(t), "toolUseResult": "Error: PreToolUse:AskUserQuestion hook error",
+            "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_y", "is_error": True,
+                                                     "content": "PreToolUse:AskUserQuestion hook error: Blocked"}]}}
+
+
+def transcript(name, recs, tail=""):
+    p = os.path.join(TMP, name)
+    with open(p, "w", encoding="utf-8") as f:
+        for r in recs:
+            f.write(json.dumps(r) + "\n")
+        f.write(tail)
+    return p
+
+
+def payload(path):
+    return {"tool_name": "AskUserQuestion", "transcript_path": path, "tool_input": {"questions": [
+        {"header": "Pick", "question": "Which one?", "multiSelect": False,
+         "options": [{"label": "A", "description": "one"}, {"label": "B", "description": "two"}]}]}}
+
+
+def hook(pay, env_extra=None, now=None, drop=("RM_ROLE_UNIT",)):
+    env = {k: v for k, v in os.environ.items() if k not in drop}
+    env["AGENT_SEAT"] = "BENCH"
+    if now is not None:
+        env["RM_CARD_AWAY_NOW"] = str(now)
+    env.update(env_extra or {})
+    data = pay if isinstance(pay, str) else json.dumps(pay)
+    r = subprocess.run([sys.executable, HOOK], input=data, capture_output=True, text=True, env=env, timeout=120)
+    return r.returncode, r.stderr
+
+
+def t_card_stopped_when_he_is_away():
+    rc, err = hook(payload(transcript("away.jsonl", [typed(NOW - 600), ring(NOW - 20)])))
+    check("card-stopped-when-he-is-away", rc == 2 and "10 min" in err and "reply text" in err, "rc=%s %s" % (rc, err))
+
+
+def t_refusal_names_both_ways_on():
+    rc, err = hook(payload(transcript("away_b.jsonl", [typed(NOW - 600)])))
+    check("refusal-names-both-ways-on", rc == 2 and "delegated" in err and "end the turn" in err, err)
+
+
+def t_card_passes_when_he_is_here():
+    rc, err = hook(payload(transcript("here.jsonl", [typed(NOW - 30)])))
+    check("card-passes-when-he-is-here", rc == 0 and not err.strip(), "rc=%s %s" % (rc, err))
+
+
+def t_card_answer_counts_as_his_act():
+    rc, _ = hook(payload(transcript("answered.jsonl", [typed(NOW - 7200), card_answer(NOW - 40)])))
+    check("card-answer-counts-as-his-act", rc == 0, "rc=%s" % rc)
+
+
+def t_refused_card_is_not_his_act():
+    rc, _ = hook(payload(transcript("refused.jsonl", [typed(NOW - 7200), refused_card(NOW - 40)])))
+    check("refused-card-is-not-his-act", rc == 2, "rc=%s" % rc)
+
+
+def t_queued_message_counts_as_his_act():
+    rc, _ = hook(payload(transcript("queued.jsonl", [typed(NOW - 7200), queued(NOW - 45)])))
+    check("queued-message-counts-as-his-act", rc == 0, "rc=%s" % rc)
+
+
+def t_machine_input_is_not_his():
+    rc, _ = hook(payload(transcript("machine.jsonl", [typed(NOW - 900), ring(NOW - 10)])))
+    check("machine-input-is-not-his", rc == 2, "rc=%s" % rc)
+
+
+def t_no_message_of_his_is_away():
+    rc, err = hook(payload(transcript("none.jsonl", [ring(NOW - 10)])))
+    check("no-message-of-his-is-away", rc == 2 and "no typed message" in err, "rc=%s %s" % (rc, err))
+
+
+def t_unreadable_transcript_says_could_not_look():
+    rc, err = hook(payload(os.path.join(TMP, "missing.jsonl")))
+    pay = payload("x")
+    del pay["transcript_path"]
+    rc2, err2 = hook(pay)
+    check("unreadable-transcript-says-could-not-look", rc == 2 and "COULD NOT LOOK" in err
+          and rc2 == 2 and "COULD NOT LOOK" in err2, "rc=%s %s rc2=%s %s" % (rc, err, rc2, err2))
+
+
+def t_malformed_line_is_skipped():
+    rc, _ = hook(payload(transcript("torn.jsonl", [typed(NOW - 30)], tail='{"type": "user", "timest')))
+    p = transcript("mid.jsonl", [typed(NOW - 30)])
+    with open(p, "a") as f:
+        f.write("not json \"user\"\n")
+        f.write(json.dumps(ring(NOW - 5)) + "\n")
+    rc2, _ = hook(payload(p))
+    check("malformed-line-is-skipped", rc == 0 and rc2 == 0, "rc=%s rc2=%s" % (rc, rc2))
+
+
+def t_only_the_conductor_window():
+    away = transcript("away2.jsonl", [typed(NOW - 3600)])
+    rc, _ = hook(payload(away), env_extra={"RM_ROLE_UNIT": "rm-detached-x"}, drop=())
+    rc2, _ = hook(payload(away), env_extra={"AGENT_SEAT": "FOUNDRY"})
+    rc3, _ = hook(payload(away))
+    check("only-the-conductor-window", rc == 0 and rc2 == 0 and rc3 == 2, "rc=%s rc2=%s rc3=%s" % (rc, rc2, rc3))
+
+
+def t_other_tools_and_bad_input_pass():
+    away = transcript("away3.jsonl", [typed(NOW - 3600)])
+    rc, _ = hook({"tool_name": "Bash", "transcript_path": away, "tool_input": {"command": "ls"}})
+    rc2, _ = hook("not json")
+    check("other-tools-and-bad-input-pass", rc == 0 and rc2 == 0, "rc=%s rc2=%s" % (rc, rc2))
+
+
+CARD_AT = 1796466454.063     # 2026-12-05T10:27:34.063Z, the card's record in the fixture
+HIS_ANSWER = 1796462133.062  # 2026-12-05T09:15:33.062Z, his card answer in the fixture
+
+
+def t_real_card_of_2026_12_05_is_stopped():
+    rc, err = hook(payload(FIXTURE), now=CARD_AT)
+    check("real-card-of-2026-12-05-is-stopped", rc == 2 and "72 min" in err, "rc=%s %s" % (rc, err))
+
+
+def t_real_transcript_passes_30s_after_his_answer():
+    rc, err = hook(payload(FIXTURE), now=HIS_ANSWER + 30)
+    check("real-transcript-passes-30s-after-his-answer", rc == 0, "rc=%s %s" % (rc, err))
+
+
+def t_line_is_five_minutes():
+    rc, _ = hook(payload(transcript("edge4.jsonl", [typed(NOW - 240)])))
+    rc2, _ = hook(payload(transcript("edge6.jsonl", [typed(NOW - 360)])))
+    check("line-is-five-minutes", rc == 0 and rc2 == 2, "rc4=%s rc6=%s" % (rc, rc2))
+
+
+def main():
+    for fn in (t_card_stopped_when_he_is_away, t_refusal_names_both_ways_on, t_card_passes_when_he_is_here,
+               t_card_answer_counts_as_his_act, t_refused_card_is_not_his_act, t_queued_message_counts_as_his_act,
+               t_machine_input_is_not_his, t_no_message_of_his_is_away, t_unreadable_transcript_says_could_not_look,
+               t_malformed_line_is_skipped, t_only_the_conductor_window, t_other_tools_and_bad_input_pass,
+               t_real_card_of_2026_12_05_is_stopped, t_real_transcript_passes_30s_after_his_answer,
+               t_line_is_five_minutes):
+        try:
+            fn()
+        except Exception as e:  # noqa: BLE001 - a crash is a failure with its cause
+            check(fn.__name__, False, "raised %s: %s" % (type(e).__name__, e))
+    shutil.rmtree(TMP, ignore_errors=True)
+    print("\n%d FAIL" % len(FAILS) if FAILS else "\nALL PASS")
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
