@@ -1,0 +1,12 @@
+{
+ "run_id": "mixface_20261205_c",
+ "test": false,
+ "started": "2026-12-05T15:01:01-08:00",
+ "subjects": [
+  "RSW_Acklay__AcklayA",
+  "RSW_Acklay__Acklay_Swimming",
+  "RSW_Dianoga__Dianoga_Swimming",
+  "JOE_Landopus__landopus"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#d22c47+preamble@v4#5f95df+regen_prompt_edit@v2#209449+severity@v9#eb1879+creature@v6#55eff8"
+}

@@ -1,0 +1,31 @@
+{
+ "schema": "rm-art-eval/departures@v2",
+ "subject": "JOE_Landopus",
+ "nearest_earth_animal": "squid",
+ "earth_body_named": true,
+ "departures": [
+  {
+   "feature": "sand-coloured body",
+   "quote": "sand-coloured"
+  },
+  {
+   "feature": "eight long, slender tentacles ringed with blue circles",
+   "quote": "eight long, slender tentacles ringed with odd blue circles"
+  },
+  {
+   "feature": "only two arms besides the eight tentacles",
+   "quote": "two arms"
+  }
+ ],
+ "body_plan": "walker",
+ "dropped": [],
+ "by": [
+  "claude-opus-5-5"
+ ],
+ "prompt_version": {
+  "tag": "departures_brief@v3",
+  "sha": "50b4722465fb"
+ },
+ "at": "2026-12-05T14:08:10-08:00",
+ "source": "description only (no image)"
+}

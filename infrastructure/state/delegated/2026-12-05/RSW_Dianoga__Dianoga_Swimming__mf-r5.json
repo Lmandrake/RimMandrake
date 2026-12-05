@@ -1,0 +1,76 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 70.0,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.5352314
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 41.2
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Dianoga__Dianoga_Swimming",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['F_INCONSISTENT', 'F_SIZE_JUMP']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "85925dcdad4727cc26b389cf9a3d88e20c9086b5c9cf894009a7d3e211a7c4c1",
+  "east.png": "8ddc4f8da83205f23c2d3e3c35563fe315853d60e6f6070b3e4ef1156d03f0c6",
+  "north.png": "c1cbb8146a48cfe9e79c88e06e9b65430f33da589afb7411716189c3cac6cc7e",
+  "scale.png": "5d9c2d22917bd6a38815501106b0aebf42061775068ecee17bac1a53eb7c9dbc",
+  "siblings.png": "15953d4022ef17185ae2c8fb68076aa694580d3ded2e549561178787c4c0e2d2",
+  "canon_pictures.png": "f05af8a6f97357c1359c074a276d1e09405340a108f776a62e129a02b938b9c2",
+  "facings.png": "942f45b1a7c5cc204dc2e97e17e35229618b618f7d8f6b3217825013803c1933"
+ },
+ "source_sha256": {
+  "south": "85925dcdad4727cc26b389cf9a3d88e20c9086b5c9cf894009a7d3e211a7c4c1",
+  "east": "51e61f68d93388db2fba0a595c7237a9053ca2bf2673e31a2bd95eb25a40c3a3",
+  "north": "c1cbb8146a48cfe9e79c88e06e9b65430f33da589afb7411716189c3cac6cc7e",
+  "scale": "1cae13a19d98ca813a669f84b58957af279c5ba04e998d5a711ba6a6beb75fb5",
+  "siblings_Kept side view": "51e61f68d93388db2fba0a595c7237a9053ca2bf2673e31a2bd95eb25a40c3a3",
+  "canon_pictures_wookieepedia_infobox": "e9dd14807faac58a66217b1a5cc475770de3b94a3aa0fa092ce7e05fdc7d7abb",
+  "canon_pictures_wookieepedia_sullust_refinery": "11811e5760eae1a6154e8307508e5ee46afdb6b03c30822baa27dceedef6904b",
+  "canon_pictures_wookieepedia_toothy_swge": "8245a989700401df19105a7d103718fdebf38f463c6ebe7cf2be0703846c1093"
+ }
+}

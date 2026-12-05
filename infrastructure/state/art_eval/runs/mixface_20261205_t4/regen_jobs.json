@@ -1,0 +1,42 @@
+[
+ {
+  "id": "arteval_RSW_Acklay__Acklay_Swimming__mf-r4_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Acklay__Acklay_Swimming",
+  "prompt": "A single RimWorld creature sprite, front view, eyes toward the viewer: the acklay, a towering non-sentient carnivore of Vendaxa, about 3 meters tall, far taller than a bear, shown swimming. Thick bare skin with a leathery, armored texture, no fur coat. Large sharp claws on its raised forelimbs. The head faces the viewer with an open jaw lined with teeth and a crest above. The south head shows three distinct small dark eyes in a clear row above the open jaw, each eye a round spot with a pale rim and a bright highlight, large enough to count at max zoom. Realistic painterly vanilla RimWorld style, transparent background. Soft painted edges; value and colour contrast against the ground carry the silhouette.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS",
+  "reference": "",
+  "priority": 40,
+  "source_run": "mixface_20261205_t4",
+  "drawsize": 2.9,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Acklay/Acklay_Swimming"
+ },
+ {
+  "id": "arteval_RSW_Dianoga__Dianoga_Swimming__mf-r4_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Dianoga__Dianoga_Swimming",
+  "prompt": "Soft painted edges; value and colour contrast against the ground carry the silhouette. Body: a heavy, wet, mollusk-like mottled mantle sitting low to the ground, with wrinkled skin. Seven suckered tentacles surround the mouth and pull the body along the ground. The mouth is ringed by the tentacles, lined with fangs, and holds a sharp serrated probe. Keep the palette, skin texture and proportions of the previous render. The seven tentacles trail and curl behind and around the body, and the maw is hidden underneath.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_NORTH_FACE, F_INCONSISTENT, F_NORTH_FACE; prompt_gate: sentence-drop",
+  "reference": "",
+  "priority": 40,
+  "source_run": "mixface_20261205_t4",
+  "drawsize": 6.0,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Dianoga/Dianoga_Swimming"
+ }
+]

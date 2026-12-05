@@ -1,0 +1,82 @@
+[
+ {
+  "id": "arteval_RSW_Acklay__AcklayA__mf-r1_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Acklay__AcklayA",
+  "prompt": "Realistic vanilla RimWorld painted style on a transparent background. The body is a heavy, low-slung central trunk covered in thick, bare, leathery skin, with no fur coat. Dark reddish-brown hide with paler ochre underside and darker mottled plates along the back. The centre of the underbody between the legs is open, with no extra inner legs. The head is wedge-shaped with a bony crest above and a wide mouth full of sharp teeth. Limb edges blend straight from the dark hide colour to full transparency, with edge pixels in the hide's own colour and no light rim. Soft painted edges; value and colour contrast against the ground carry the silhouette.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, CANON_MISS, CANON_MISS, ALPHA_HALO, F_INCONSISTENT, CANON_MISS, CANON_MISS; prompt_gate: sentence-drop",
+  "reference": "",
+  "priority": 40,
+  "source_run": "mixface_20261205_a",
+  "drawsize": 2.9,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Acklay/AcklayA"
+ },
+ {
+  "id": "arteval_RSW_Acklay__Acklay_Swimming__mf-r1_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Acklay__Acklay_Swimming",
+  "prompt": "Painterly vanilla RimWorld creature sprite, realistic, transparent background. Soft painted edges; value and colour contrast against the ground carry the silhouette. Subject: the acklay, a non-sentient carnivore from Vendaxa, a swimming arena beast about 3 metres tall, towering far above a bear, with sharp heavy claws and thick bare skin and no fur coat. It is shown swimming, with the body low and level in the water and the limbs reaching in a stroke. One consistent palette runs across every facing: sage-green hide on the upper surfaces, deepening toward olive in the shadows, with yellow-green mottling across the back and flanks, and a pale grey-green cream underside. Highlights are clear yellow-green sage, the same hue on every view. Front view (south), eyes toward the viewer: the head carries a crest, and beneath it three small dark glossy eyes sit in a row across the brow, each in a shallow socket with a pale rim and a bright highlight. The near-black eyes contrast strongly with the sage skin, so all three read clearly at small size. Rear view (north), seen from behind: back, haunches and tail, eyes hidden, in the same sage-green and olive palette with yellow-green mottling as the front and side views. Side view (east), profile: the long body, the crest, the heavy claws and one small dark eye visible on the near side of the head, in the same sage-green hide with yellow-green mottling and a pale grey-green cream underside. All views show the same animal with identical hide colour, thick textured skin, and the same proportions.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, F_INCONSISTENT, CANON_MISS, F_INCONSISTENT",
+  "reference": "",
+  "priority": 40,
+  "source_run": "mixface_20261205_a",
+  "drawsize": 2.9,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Acklay/Acklay_Swimming"
+ },
+ {
+  "id": "arteval_RSW_Dianoga__Dianoga_Swimming__mf-r1_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Dianoga__Dianoga_Swimming",
+  "prompt": "A single large dianoga, a mollusk-like cephalopod from the swamp planet Vodran, drawn as a RimWorld creature sprite in a realistic painterly vanilla RimWorld style with soft painted edges, where value and colour contrast against the ground carry the silhouette, on a transparent background. The body is a soft, heavy, slug-like mass in murky olive-grey and mottled brown-green tones, with wet-looking skin, resting low and dragging itself across land. One single eyestalk rises from the body, ending in one round dark eye. Exactly seven suckered tentacles ring the mouth, each long and tapering to about twice the body length, thick at the root and thin at the tip, with a row of round pale suckers along its underside. All seven tentacles share the same length, the same taper and the same attachment points around the mouth ring, and they trail loosely behind the body and out past its edges, dragging along the ground. The mouth is a wide round maw fringed with sharp pointed fangs and surrounded by the tentacle roots. From the centre of the dark throat inside the maw, a pale, sharp, serrated probe projects outward, saw-toothed along its edge; it is the palest and largest object inside the mouth and reads clearly against the dark throat by value contrast. Same body, same palette and same tentacle length throughout.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DEPARTURE_MISSING, F_INCONSISTENT, DEPARTURE_MISSING, F_INCONSISTENT; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "mixface_20261205_a",
+  "drawsize": 6.0,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Dianoga/Dianoga_Swimming"
+ },
+ {
+  "id": "arteval_JOE_Landopus__landopus__mf-r1_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "JOE_Landopus__landopus",
+  "prompt": "A bad-tempered, sand-coloured land squid, the thraia, waiting half-buried in sand. Realistic painterly vanilla RimWorld creature sprite on a transparent background, soft painted edges; value and colour contrast against the ground carry the silhouette. The body is a rounded, tan-ochre mantle dome with the lower body sunk into the sand, standing 115 px tall, with a constant height, width and body volume. Under the dome sits a wicked parrot-like beak, hooked and dark, flanked by the creature's eyes. Two shorter, thicker, muscular arms emerge close to the beak, stouter and shorter than every tentacle, and they stand out clearly from the tentacles. Eight long, slender, whip-thin tentacles trail out from beneath the mantle and stretch across the sand in gentle, mostly straight curves, each several times the length of the mantle height. Each tentacle is clearly separate from the others with open sand visible between them, so all eight can be counted, and each tapers to a fine point. Pale blue circles ring every tentacle at regular intervals along its full length. The tentacles splay in a loose fan around the half-buried body. Colour palette: sand tan and ochre body, pale blue rings, dark horn-coloured beak.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_SIZE_JUMP, DEPARTURE_MISSING, DEPARTURE_MISSING, F_SIZE_JUMP, DEPARTURE_MISSING; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "mixface_20261205_a",
+  "drawsize": 0.8,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/landopus/landopus"
+ }
+]

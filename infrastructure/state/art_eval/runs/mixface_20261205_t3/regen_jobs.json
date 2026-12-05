@@ -1,0 +1,82 @@
+[
+ {
+  "id": "arteval_RSW_Acklay__AcklayA__mf-r3_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Acklay__AcklayA",
+  "prompt": "Painterly, realistic RimWorld creature sprite of an acklay, a non-sentient gladiator-arena carnivore from Vendaxa, in vanilla RimWorld style, on a transparent background. The body is a tall, towering predator about 3 meters high, far taller than a bear, with thick bare leathery skin in muted earthy browns and olive greys, darker plated ridges along the back, and lighter pale skin on the underside. The skin is bare and covered in no fur. The limbs are long and powerful and end in large, sharp, curved claws held forward. The head carries a raised crest ridge running from the brow back over the skull. Three distinct small dark eyes sit in a row across the brow beneath the crest: one on the left, one on the right, and the middle eye on the centre ridge of the crest. Each eye is a clear dark oval with a small pale glint, and the eyes are spaced apart by bare thick skin. The mouth is a wide, toothy predator jaw below the eyes. Soft painted edges, with value and colour contrast against the ground carrying the silhouette. Even soft lighting from the upper left, the creature centred on the canvas with the full body and claws visible.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "mixface_20261205_t3",
+  "drawsize": 2.9,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Acklay/AcklayA"
+ },
+ {
+  "id": "arteval_RSW_Acklay__Acklay_Swimming__mf-r3_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Acklay__Acklay_Swimming",
+  "prompt": "A single RimWorld creature sprite of an acklay, swimming, on a transparent background. Painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast against the ground carry the silhouette. The acklay is a non-sentient carnivore from Vendaxa, a towering predator about 3 meters tall, far taller than a bear. Its skin is thick, bare, leathery hide in dark orange-red with a paler underside and darker mottling; it has no fur coat. The body is a long, narrow, armoured trunk carried high on several long, jointed, spindly legs. Two large forelimbs end in huge, sharp, curved pincer claws. The head is narrow and wedge-shaped, with a long lower jaw, a toothed maw and small dark eyes set toward the front. A single crest rises from the skull midline: one symmetric, back-swept blade, always the same shape from every facing. The pose is swimming: the body lies low and horizontal in the water, the legs trail and paddle, and the claws are held forward. Facings share this one body, palette and crest. The front view shows eyes and jaw toward the viewer, with the crest seen end-on as a narrow symmetric peak centred above the eyes. The rear view, seen from behind, shows the back, haunches and trailing legs with eyes hidden, and the same crest as a symmetric arrowhead centred on the back of the skull, mirroring the front crest exactly. The side view shows the crest sweeping straight back along the skull in profile. The whole creature, including the full lower jaw tip, sits inside the canvas with a clear margin of empty transparent pixels on every edge. In the side view the head and jaw tip stop well short of the right edge.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, X_CROP",
+  "reference": "",
+  "priority": 40,
+  "source_run": "mixface_20261205_t3",
+  "drawsize": 2.9,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Acklay/Acklay_Swimming"
+ },
+ {
+  "id": "arteval_RSW_Dianoga__Dianoga_Swimming__mf-r3_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Dianoga__Dianoga_Swimming",
+  "prompt": "A dianoga, a large swimming cephalopod that moves comfortably on land, drawn as a single creature sprite for RimWorld. It has a heavy, mollusk-like, muscular body in mottled olive-green and grey-brown with a wet, glossy, slightly warty skin. A single short, thick eyestalk rises from the front-top of the body. It ends in one large, round, red eye bulb with small pointed projections around it. The mouth is a round, fanged maw, ringed by exactly seven suckered tentacles. A sharp, serrated probe sits deep inside the mouth. All seven tentacles are visible and countable. They trail back and down behind the body and are foreshortened around its rim. On the front view (seen from the front, eyes toward the viewer) the swimming body shows the fanged mouth with the serrated probe, the short thick eyestalk with its red eye bulb on top, and seven suckered tentacles curving away behind the mouth: three to each side, with the seventh hanging below the body. On the rear view (seen from behind) the body shows its back and the base of the tentacles. The same short thick eyestalk with its red eye bulb rises from the top of the body, and the same seven tentacles trail below and behind. On the side view the body is in profile with the eyestalk at the front-top and the seven tentacles trailing behind. Every facing keeps the same eyestalk proportions, eye size, tentacle count and palette as the kept side view, rotated with the body. Soft painted edges; value and colour contrast against the ground carry the silhouette. Transparent background, painterly vanilla RimWorld style, realistic.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DEPARTURE_MISSING, F_INCONSISTENT, F_INCONSISTENT, DEPARTURE_MISSING, F_INCONSISTENT, F_INCONSISTENT",
+  "reference": "",
+  "priority": 40,
+  "source_run": "mixface_20261205_t3",
+  "drawsize": 6.0,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Dianoga/Dianoga_Swimming"
+ },
+ {
+  "id": "arteval_JOE_Landopus__landopus__mf-r3_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "JOE_Landopus__landopus",
+  "prompt": "A single RimWorld creature sprite of the thraia, a bad-tempered land squid, on a fully transparent background. Painterly vanilla RimWorld style, realistic, soft painted edges, with value and colour contrast carrying the silhouette against the transparent background. The squid has a sand-coloured body, a warm pale tan with slightly darker tan shading on its underside. Eight long, slender tentacles radiate from the body, each sand-coloured and carrying a row of small blue circular rings along its length. Two shorter, thicker arms extend from the body between the tentacles, clearly distinct from them. At the centre of the body where the limbs meet, a sharp parrot-like beak is tucked in. The whole animal is shown alone, resting on the tips of its own tentacles, with its tentacles splayed and curled and a grumpy, bad-tempered set to its body. Only the squid's body, arms and tentacles are painted. Clear transparent gaps show beneath the body and between each tentacle, and every pixel around the animal is fully transparent, with the creature filling the frame.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: ALPHA_HALO; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "mixface_20261205_t3",
+  "drawsize": 0.8,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/landopus/landopus"
+ }
+]

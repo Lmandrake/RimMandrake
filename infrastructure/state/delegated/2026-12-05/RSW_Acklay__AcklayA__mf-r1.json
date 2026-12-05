@@ -1,0 +1,86 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 73.9,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.5846946
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 82.1
+   }
+  ],
+  "regen": {
+   "model_requested": "sonnet",
+   "seconds": 19.4,
+   "models_reported": [
+    "claude-sonnet-5-5"
+   ],
+   "cost_usd": 0.192406
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Acklay__AcklayA",
+ "decision": "REGEN",
+ "reasons": [
+  "facing truth UNMEASURED (FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\sjlewis\\\\AppData\\\\LocalLow\\\\Ludeon Studios\\\\RimWorld by Ludeon Studios/DefDump/defs/BodyDef.json') \u2014 judged by the models alone",
+  "opus band WEAK (model said weak); blocking ['F_INCONSISTENT', 'CANON_MISS', 'CANON_MISS', 'F_INCONSISTENT', 'ALPHA_HALO']; polish []",
+  "gpt regen: unsettled ['K1', 'K2', 'K3', 'K5'], own blocking ['F_INCONSISTENT', 'CANON_MISS', 'CANON_MISS']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "f212b7d274634c86e6cb56237cfd8cd326d6a6f6dc672e6a29b7c928d550f111",
+  "east.png": "f8749aa8631e2ee4d1f32fe087539cd33811d90318c500c7af08a0ad61068b01",
+  "north.png": "babb0f328951a5d6cc752fb27fddbad6d7ec10954b761e45103ecda02f95cc14",
+  "scale.png": "918d3927db8565003513c44214eb8cb7f8db864707912754ecab08cada4435a4",
+  "siblings.png": "5f5db523598f4b594cb3346163d4163196ee2da0bfab1dbf4aa0120dce78c95b",
+  "canon_pictures.png": "e0901607d380f80a33fa4624ed819a1b3b19c2552c351e2425bed1dc43540baf",
+  "facings.png": "0fd83b33781bf0a71447ca51a3a979e9fe8ff6af949f687ba658773fc30e1de0"
+ },
+ "source_sha256": {
+  "south": "f212b7d274634c86e6cb56237cfd8cd326d6a6f6dc672e6a29b7c928d550f111",
+  "east": "25c03f9ba6d753269b4ac2d0779944cd50cefe13265859e0761b12a9abf0efd8",
+  "north": "babb0f328951a5d6cc752fb27fddbad6d7ec10954b761e45103ecda02f95cc14",
+  "scale": "736442ed91195264b74656b58f6abedf61f80102105b981c3989a3d37814660e",
+  "siblings_Kept side view": "25c03f9ba6d753269b4ac2d0779944cd50cefe13265859e0761b12a9abf0efd8",
+  "canon_pictures_acklay_wookieepedia_1": "b9ae209dd6f1bb8b88aab690a2f51cd0828cd65b438862a17c967c7e2f5266da",
+  "canon_pictures_acklay_wookieepedia_2": "e892d44f9f607273869ebcb5535bb6a34b830b302bbfe70fe388a34924371d90",
+  "canon_pictures_acklay_wookieepedia_3": "95642478ea5fa94d84509402ba61b90362e03d926ef0e97e17f385bea95e19a9",
+  "canon_pictures_acklay_wookieepedia_4": "dd846a5dbbe48fdb30f63408f6f32393cc1f0729e4a19d80ae497e34d3eb73f1"
+ }
+}

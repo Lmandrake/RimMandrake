@@ -1,0 +1,82 @@
+[
+ {
+  "id": "arteval_RSW_Acklay__AcklayA__mf-r2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Acklay__AcklayA",
+  "prompt": "Painterly vanilla RimWorld style, realistic, transparent background. The acklay is a non-sentient carnivore of Vendaxa, a towering predator about 3 meters tall, far taller than a bear. It has thick bare textured skin with no fur coat, sharp heavy claws on its forelimbs, and an elongated predator head with a bony crest and three small hard eyes. Its colouring is deep mottled sage-to-olive green on the back, neck, head, crest, legs, claws, tail base and haunches, with pale cream only on the throat and underside. The elongated head hangs with the jaws gaping open, showing a narrow open mouth lined with needle-sharp teeth. The mouth corners are pulled back and down in a tense feral line. Three small hard dark eyes sit asymmetrically under the crest brow, and the cream throat shows below the jaw. The olive-green mottled upper body and raised claws frame the head. Thick skin shows soft mottling and fine folds with natural light and shade. Edges are soft and painted, and value and colour contrast against the ground carry the silhouette. The silhouette boundary is a clean alpha edge holding only the body's own olive-green and cream colours.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: STYLE_CARTOON, F_INCONSISTENT, ALPHA_HALO, STYLE_CARTOON, F_INCONSISTENT; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "mixface_20261205_b",
+  "drawsize": 2.9,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Acklay/AcklayA"
+ },
+ {
+  "id": "arteval_RSW_Acklay__Acklay_Swimming__mf-r2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Acklay__Acklay_Swimming",
+  "prompt": "Painterly realistic vanilla RimWorld creature sprite on a transparent background: the acklay, a non-sentient carnivore from Vendaxa, a towering gladiator-arena predator about 3 meters tall, far taller than a bear, with thick bare leathery skin instead of a fur coat and sharp heavy claws, shown in its swimming pose. Its palette is dark olive-sage and dusty olive hide with darker brown-olive shadows, in a mottled, studded, irregularly wrinkled leathery skin with a rough, naturally varied painted texture, subdued highlights, warm soft lighting and loose, visible brushwork. The body is small and soft-skinned, with a long neck carrying a head with eyes, a rounded, irregularly ridged, studded leathery back and haunches, and thick wrinkled leathery limbs with irregular wrinkles, organic ridges and soft skin folds at the joints, ending in heavy dark claws. Every surface is one continuous leathery hide with uneven, hand-painted wrinkles and mottling that vary from limb to limb, uniform in colour and texture across the whole animal, so the creature reads as one painting by one artist. Soft painted edges; value and colour contrast against the ground carry the silhouette.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_INCONSISTENT, CANON_MISS, SIBLING_MISMATCH, F_INCONSISTENT, CANON_MISS, SIBLING_MISMATCH; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "mixface_20261205_b",
+  "drawsize": 2.9,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Acklay/Acklay_Swimming"
+ },
+ {
+  "id": "arteval_RSW_Dianoga__Dianoga_Swimming__mf-r2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Dianoga__Dianoga_Swimming",
+  "prompt": "A dianoga, a large cephalopod from the planet Vodran, hauling itself along the ground on land. It has a mollusk-like body with a single eyestalk rising from it, and exactly seven suckered tentacles ringing a fanged mouth, with a sharp serrated probe inside the mouth. The whole creature is one deep purple-maroon: a dark, cool purple-maroon base, with highlights only a few steps lighter in the same hue and shadows a step darker. The body surfaces, tentacle roots and tentacles all share this same deep purple-maroon; lit areas are a lighter step of that purple-maroon and shadowed areas a darker step, so the hue holds steady across the whole creature. Painterly vanilla RimWorld style, realistic, soft painted edges, on a transparent background; value and colour contrast against the ground carry the silhouette.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_INCONSISTENT, F_INCONSISTENT; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "mixface_20261205_b",
+  "drawsize": 6.0,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Dianoga/Dianoga_Swimming"
+ },
+ {
+  "id": "arteval_JOE_Landopus__landopus__mf-r2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "JOE_Landopus__landopus",
+  "prompt": "A single land squid creature for a RimWorld sprite, the thraia, drawn on a transparent background in painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast against the ground carry the silhouette. Seen from above at a slight angle, the creature rests low on the sand. The body is a sand-coloured mantle and head with a darker tan, freckled, textured skin, the same skin in every view. Eight long, slender tentacles trail along the ground, each marked with a row of small blue circles that have dark centres. Two separate, stouter arms rise from the front of the head, with a pale, hooked, parrot-like beak tucked between the arm bases, below the two eyes. Keep identical across views: the darker tan freckled skin, the blue ring style, the long trailing tentacles, and the pale hooked beak. Front view (south): the face looks toward the viewer, with the eyes above and the same pale hooked beak tucked between the arm bases below them; the tentacles trail down and out to both sides. Rear view (north), seen from behind: the mantle shows the same darker tan freckled skin as the front and side views, the eyes are hidden, and the same long, slender blue-ringed tentacles trail out behind and along the ground. Side view (east): the profile of the same animal, showing the mantle, one eye, the hooked beak under the eye, and the long tentacles trailing to the rear. Colours: sand tan, darker tan freckles, pale cream beak, small blue rings.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_INCONSISTENT, F_INCONSISTENT",
+  "reference": "",
+  "priority": 40,
+  "source_run": "mixface_20261205_b",
+  "drawsize": 0.8,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/landopus/landopus"
+ }
+]

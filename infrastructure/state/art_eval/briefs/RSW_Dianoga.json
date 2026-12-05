@@ -1,0 +1,35 @@
+{
+ "schema": "rm-art-eval/departures@v2",
+ "subject": "RSW_Dianoga",
+ "nearest_earth_animal": "octopus",
+ "earth_body_named": true,
+ "departures": [
+  {
+   "feature": "a single eyestalk sticking out of the body",
+   "quote": "a single eyestalk protruding from their mollusk-like bodies"
+  },
+  {
+   "feature": "exactly seven tentacles, with suckers",
+   "quote": "seven suckered tentacles"
+  },
+  {
+   "feature": "a mouth with fangs, ringed by the tentacles",
+   "quote": "seven suckered tentacles surrounding a fanged maw"
+  },
+  {
+   "feature": "a sharp, serrated probe inside the mouth",
+   "quote": "containing a sharp serrated probe"
+  }
+ ],
+ "body_plan": null,
+ "dropped": [],
+ "by": [
+  "claude-opus-5-5"
+ ],
+ "prompt_version": {
+  "tag": "departures_brief@v3",
+  "sha": "50b4722465fb"
+ },
+ "at": "2026-12-05T14:08:06-08:00",
+ "source": "description only (no image)"
+}

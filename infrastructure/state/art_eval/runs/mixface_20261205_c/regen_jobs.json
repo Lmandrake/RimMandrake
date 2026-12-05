@@ -1,0 +1,22 @@
+[
+ {
+  "id": "arteval_RSW_Acklay__AcklayA__mf-r5_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Acklay__AcklayA",
+  "prompt": "Painterly vanilla RimWorld creature sprite, realistic, transparent background, soft painted edges; value and colour contrast against the ground carry the silhouette. Subject: the acklay, a non-sentient gladiator-arena carnivore from Vendaxa. It stands about 3 meters tall, towering far above a bear, with a tall body on four jointed walking legs and two long forelimbs ending in big sharp claws, held forward. The skin is thick, bare, leathery and chitin-like, with no fur, in orange-red and brown with a paler underside. The head is a flat wedge with a bony crest on top and wide open jaws with sharp teeth. View: south, the front view, seen from the front with the eyes toward the viewer. The head faces the viewer. Beneath the crest, three distinct glossy black eyes sit in one horizontal row on the flat face, each with a small pale highlight and each large enough to read at small size. The row sits above the open jaws, and the lighter skin around the eyes makes them stand out. The forelimb claws frame the head on both sides, and the four legs are planted wide beneath the body. Keep the same body, palette and proportions as the previous accepted east view.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: CANON_MISS",
+  "reference": "",
+  "priority": 40,
+  "source_run": "mixface_20261205_c",
+  "drawsize": 2.9,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Acklay/AcklayA"
+ }
+]
