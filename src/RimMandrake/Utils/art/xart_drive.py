@@ -6,7 +6,7 @@ design/RimMandrake/extra_art_commission/commission.csv: female -> femaleGraphicD
 young -> the baby and juvenile lifeStages' bodyGraphicData) and CREATURE_FACINGS_REDRAW_ONE_PICTURE_ZOO (a creature on
 one picture gets east, north and south, wired Graphic_Multi).
 
-    xart_drive.py looks [--all]                 each look: COMPLETE (every facing rendered) | PART | HELD | INSTALLED | WIRED
+    xart_drive.py looks [--all]                 each look: COMPLETE (every facing rendered) | RECOLOURED | PART | HELD | INSTALLED | WIRED
     xart_drive.py spec <subject>...|--complete  art_eval specs for complete looks / drawn facing sets -> <data>/specs/
     xart_drive.py judge <run-id> <subject>...   art_eval runner.py run --record over those specs (resumable by run id)
     xart_drive.py install <run-id> [subject...] art.py install of every facing of each ACCEPTed subject of that run
@@ -16,6 +16,10 @@ one picture gets east, north and south, wired Graphic_Multi).
                                                 the next version of each look the judge sent back (REGEN in RUN: every
                                                 facing, the judge's fix appended) and of each failed facing rescue
                                                 could not save (that facing alone); canvas = the reference's own
+    xart_drive.py recolour [subject...] [--dry-run] [--again]
+                                                a variant made by program: the adult's kept east/south/north recoloured
+                                                with the colouring of the variant's drawn east (xart_recolour.py); the
+                                                look then reads RECOLOURED and spec/judge/install use those pictures
     xart_drive.py rescue [--dry-run]            a failed look facing whose render is an exact multiple of the reference
                                                 canvas or overflows its footprint by a few percent: conform it to the
                                                 reference (canvas, then the reference's subject box) and re-run
@@ -103,6 +107,23 @@ def rescued_dir() -> Path:
     return d
 
 
+def recoloured_images(subj: str) -> dict | None:
+    """facing -> png of the colour variant `recolour` made for this look by program, or None when none was made."""
+    d = data() / "recoloured" / subj
+    imgs = {f: d / f"{f}.png" for f in ("east", "south", "north")}
+    return {f: str(p) for f, p in imgs.items()} if all(p.is_file() for p in imgs.values()) else None
+
+
+def write_recoloured(subj: str, views: dict, meta: dict) -> Path:
+    from PIL import Image
+    d = data() / "recoloured" / subj
+    d.mkdir(parents=True, exist_ok=True)
+    for f, a in views.items():
+        Image.fromarray(a).save(d / f"{f}.png")
+    (d / "made.json").write_text(json.dumps(meta, indent=1))
+    return d
+
+
 def job_state(q: Path, jid: str) -> str:
     for d in ("done", "failed", "active", "pending"):
         if (q / d / f"{jid}.json").is_file():
@@ -159,6 +180,8 @@ def look_status(row: dict, q: Path, hold: set) -> str:
     jobs = look_jobs(row, q)
     if all(tex_file(mod, row["tex_path"], f).is_file() for f, _ in jobs):
         return "WIRED" if wired(row["tex_path"]) else "INSTALLED"
+    if row["slot"] == "variant" and recoloured_images(subject_of(row)):
+        return "RECOLOURED"     # made by program from the adult's kept views (xart_recolour.py): judgeable as it stands
     st = [job_state(q, j) if job_state(q, j) != "failed" or not (rescued_dir() / f"{j}.png").is_file() else "done"
           for _, j in jobs]
     if all(s == "done" for s in st):
@@ -173,7 +196,7 @@ def cmd_looks(a) -> int:
     for r in commission_rows():
         s = look_status(r, q, hold)
         c[(r["look"], s.split(":")[0])] += 1
-        if a.all or s.startswith(("COMPLETE", "INSTALLED")):
+        if a.all or s.startswith(("COMPLETE", "RECOLOURED", "INSTALLED")):
             print(f"{subject_of(r):40s} {r['look']:8s} {s}")
     for k, v in sorted(c.items()):
         print("#", v, *k)
@@ -239,6 +262,12 @@ NOTES = {
 }
 
 
+RECOLOUR_NOTE = ("This variant was made by program: the adult's own kept east, south and north views, recoloured with one "
+                 "colour map read from a drawn variant. Anatomy, silhouette, scale and linework are the adult's by "
+                 "construction, and every view carries the same colouring. Judge whether it reads as a distinct colour "
+                 "variant of the same species.")
+
+
 def adult_files(spec: dict) -> list[str]:
     return [spec["images"][f] for f in ("south", "east", "north", "single") if spec.get("images", {}).get(f)]
 
@@ -250,12 +279,15 @@ def look_spec(row: dict, q: Path, kinds: dict, out: Path) -> Path:
     sp = base_spec(row["race"])
     subj = subject_of(row)
     imgs = {}
-    for f, j in look_jobs(row, q):
+    made = recoloured_images(subj) if row["slot"] == "variant" else None
+    if made:            # the adult's own views, recoloured: one form and one scale by construction, nothing to fit
+        imgs.update(made)
+    for f, j in ([] if made else look_jobs(row, q)):
         p = render_file(q, j)
         if p is None:
             raise SystemExit(f"{subj}: render of {j} not found (artpipe _artsrc, rescued or art store)")
         imgs[f or "single"] = str(p)
-    if {"east", "south", "north"} <= set(imgs):
+    if not made and {"east", "south", "north"} <= set(imgs):
         # derived views drift in scale from their east (F_SIZE_JUMP): fit them by the facing lint's own size rule, as the
         # facing-audit batch does (shrinks an oversize view only; a view the lint calls regenerate goes to the judge raw)
         import facing_view_fit as FV
@@ -282,13 +314,20 @@ def look_spec(row: dict, q: Path, kinds: dict, out: Path) -> Path:
     if sib:
         imgs["siblings"] = sib
     ver = max(int(re.search(r"_v(\d+)", j).group(1)) for _, j in look_jobs(row, q))
-    sp.update(subject=subj, candidate=f"r{ver}", images=imgs, size=size, owner_kept=False, kept_install=[],
+    made_by = ""
+    if made:
+        meta = json.loads((Path(made["east"]).parent / "made.json").read_text())
+        made_by = (f"; made by program (src/RimMandrake/Utils/art/xart_recolour.py): the adult's kept east, south and "
+                   f"north recoloured with the colouring of {meta.get('east_job')} (overlap {meta.get('overlap', 0):.2f})")
+    sp.update(subject=subj, candidate=f"rc{ver}" if made else f"r{ver}", images=imgs, size=size, owner_kept=False, kept_install=[],
               artpipe_job=look_jobs(row, q)[0][1].rsplit("_", 1)[0] if row["facings"] else row["job_id"],
               target_texpath=row["tex_path"], previous_prompt=None,
               provenance=(f"extra-art commission ({LOOKS_ITEM}; commission.csv row {row['race']} {row['slot']}): "
-                          f"{row['evidence']}; artpipe jobs {', '.join(j for _, j in look_jobs(row, q))}"))
+                          f"{row['evidence']}; artpipe jobs {', '.join(j for _, j in look_jobs(row, q))}{made_by}"))
     sp.setdefault("owner_notes", [])
     sp["owner_notes"] = list(sp["owner_notes"]) + [NOTES[row["slot"]].format(label=sp.get("label") or row["label"])]
+    if made:
+        sp["owner_notes"].append(RECOLOUR_NOTE)
     sp.pop("images_flight_note", None)
     for k in ("flight_labels", "flight_frames_unmeasured"):     # stills only: a look has no flight frames of its own
         sp.pop(k, None)
@@ -307,7 +346,8 @@ def cmd_spec(a) -> int:
     out.mkdir(exist_ok=True)
     kinds = kind_index()
     rows = {subject_of(r): r for r in commission_rows()}
-    want = [s for s, r in rows.items() if look_status(r, q, hold) == "COMPLETE"] if a.complete else a.subjects
+    want = ([s for s, r in rows.items() if look_status(r, q, hold) in ("COMPLETE", "RECOLOURED")] if a.complete
+            else a.subjects)
     bad = 0
     for s in want:
         if s.endswith("__faces"):
@@ -321,6 +361,45 @@ def cmd_spec(a) -> int:
         except SystemExit as e:
             print(s, "NO SPEC:", e); bad += 1
     return 1 if bad else 0
+
+
+def cmd_recolour(a) -> int:
+    """Make each open commissioned variant by program (xart_recolour.py) from the adult's kept views and the colouring
+    of the variant's drawn east. A refusal (NOALIGN, TOOCLOSE, no east render, no adult views) leaves the look as drawn."""
+    import xart_recolour as XR
+    q, hold = artpipe(), held()
+    rows = {subject_of(r): r for r in commission_rows()}
+    done = refused = 0
+    for subj, r in sorted(rows.items()):
+        if r["slot"] != "variant" or not r["facings"] or (a.subjects and subj not in a.subjects):
+            continue
+        st = look_status(r, q, hold)
+        if st in ("HELD", "INSTALLED", "WIRED") or (st == "RECOLOURED" and not a.again):
+            continue
+        east = render_file(q, dict(look_jobs(r, q)).get("east", ""))
+        stem = REPO / r["reference"]
+        stem = stem.with_name(stem.name[:-len("_east.png")]) if stem.name.endswith("_east.png") else None
+        adult = {f: Path(f"{stem}_{f}.png") for f in XR.FACINGS} if stem else {}
+        if east is None or not adult or not all(p.is_file() for p in adult.values()):
+            print(f"{subj:40s} NOT MADE: {'no east render' if east is None else 'no adult east/south/north'}")
+            refused += 1
+            continue
+        try:
+            views, ov = XR.recolour(adult, east)
+        except XR.Refused as e:
+            print(f"{subj:40s} {type(e).__name__.upper()}: {e}")
+            refused += 1
+            continue
+        meta = {"overlap": round(ov, 3), "delta_e": round(XR.delta_e(XR.load(adult["east"]), views["east"]), 2),
+                "east_job": dict(look_jobs(r, q)).get("east"), "east_sha256": _sha(east),
+                "adult": {f: str(p.relative_to(REPO)) for f, p in adult.items()},
+                "adult_sha256": {f: _sha(p) for f, p in adult.items()}, "method": "xart_recolour.py"}
+        if not a.dry_run:
+            write_recoloured(subj, views, meta)
+        print(f"{subj:40s} MADE overlap {ov:.2f} delta_e {meta['delta_e']:.1f}")
+        done += 1
+    print(f"# made {done}, not made {refused}{' (dry run)' if a.dry_run else ''}")
+    return 0
 
 
 # ---------------------------------------------------------------------------------------------------------- judge
@@ -954,8 +1033,11 @@ def cmd_refile(a) -> int:
         if r["install_mod"].split("/")[1] in hold:
             continue
         subj = subject_of(r)
-        if subj in fixes and look_status(r, q, hold) == "COMPLETE":
+        st = look_status(r, q, hold)
+        if subj in fixes and st == "COMPLETE":
             rows += regen_rows(q, r, fixes[subj], src_run.get(subj))
+            continue
+        if st in ("RECOLOURED", "INSTALLED", "WIRED"):   # its pictures exist: a failed drawn view is no longer owed
             continue
         for f, j in look_jobs(r, q):
             if a.failed and job_state(q, j) == "failed" and not (rescued_dir() / f"{j}.png").is_file():
@@ -984,6 +1066,9 @@ def main(argv=None) -> int:
     p.add_argument("--kinds", nargs="*"); p.set_defaults(fn=cmd_faces_file)
     p = sub.add_parser("faces-wire"); p.add_argument("kinds", nargs="+"); p.add_argument("--dry-run", action="store_true")
     p.set_defaults(fn=cmd_faces_wire)
+    p = sub.add_parser("recolour"); p.add_argument("subjects", nargs="*"); p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--again", action="store_true", help="make a look again that was already made")
+    p.set_defaults(fn=cmd_recolour)
     p = sub.add_parser("rescue"); p.add_argument("--dry-run", action="store_true"); p.set_defaults(fn=cmd_rescue)
     p = sub.add_parser("refile"); p.add_argument("--from-run", nargs="*"); p.add_argument("--failed", action="store_true")
     p.add_argument("--dry-run", action="store_true"); p.set_defaults(fn=cmd_refile)
