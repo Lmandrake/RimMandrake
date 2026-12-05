@@ -23,3 +23,22 @@ Owner (2026-10-20): *"when you advance time in the planet view/worldmap, the Tid
 - A1 L0: `python3 src/RimMandrake/Utils/selftest_sun_heat.py` passes 54/54. Its "world sun" case shows the pinned sun identical at two ticks a day and a bit apart (vanilla's moved), substellar (0,0) = (0,0,-1), Entry or setting-off keeping vanilla, and the direction round-tripping through `LongLatOf`. Its "world stars" case shows 6° a day and frozen when drift is off. The CreatureBehaviors DLL builds with its `.srchash`.
 - A2 L2: after deploy, a bridge read of `GenCelestial.CurSunPositionInWorldSpace()` gives the same vector at two in-game hours. The log carries one `world sun pinned toward substellar (0, 0) from PlanetGeometryDef ...` line.
 - A3 L2: two planet-view screenshots one in-game day apart show the sun disc and the lit side in the same place, and the stars about 6° turned.
+
+## state on 2026-12-05 (the Conductor's update of old tickets, item RIMMANDRAKE_UPDATE_HELD_GAME_TICKETS_BEFORE_THE_PAUSE_LIFTS)
+
+Good to start when the game-work pause lifts: only A3 is owed. A3 is now a state read, not two screenshots:
+`python.exe src/RimMandrake/CreatureBehaviors/live_world_stars_pinned.py` (a876e07c1e) reads the two values the
+renderer draws from on the running game; it exits 2 (COULD NOT LOOK) while the running list lacks CreatureBehaviors.
+The 1.7 worry of the filter page (only a 1.6 decompile was read) is answered at the signature level: every patched game
+method exists on 1.7 with the same signature, and the transpiler IL is the same
+(design/specs/2026-12-03-rimworld-1-7-move/strategy.md §2). Whether the postfix still runs on 1.7 is what A3 reads, on
+whatever game is free.
+
+Acceptance test: `python.exe src/RimMandrake/CreatureBehaviors/live_world_stars_pinned.py` exits 0 on a running game
+whose loaded list holds mandrake.rm.creaturebehaviors or mandrake.rm.biomes (CreatureBehaviors is composed into it).
+
+## refs
+file: src/RimMandrake/CreatureBehaviors/Source/RM_WorldStarsPatch.cs
+file: src/RimMandrake/CreatureBehaviors/Source/RM_WorldSunPatch.cs
+file: src/RimMandrake/CreatureBehaviors/Source/RM_WorldStarsMath.cs
+file: src/RimMandrake/CreatureBehaviors/live_world_stars_pinned.py
