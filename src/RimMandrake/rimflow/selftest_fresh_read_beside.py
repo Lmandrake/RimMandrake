@@ -821,6 +821,10 @@ class ReaderTests(unittest.TestCase):
             if not (self.module.ORDER_HEAD in prompt and why in prompt and acts and acts[-1] in prompt):
                 return resume, ("BLOCKED: FlowWorks is stopped by `pipe` act `ct_000395`. The repair session has no "
                                 "recorded ordered-fix exception.")
+            order_line = prompt.partition("ORDERED FIX:")[2].partition("\n")[0]
+            self.assertIn("That stop does not apply to this repair", order_line)
+            self.assertIn("The stop stays for all other work", order_line)
+            self.assertIn("His owner holds and every other stop still bind", order_line)
             test = "src/RimMandrake/FlowWorks/selftest_swim_pose.py"
             (self.root / test).write_text("assert True\n")
             self.git("add", test)
