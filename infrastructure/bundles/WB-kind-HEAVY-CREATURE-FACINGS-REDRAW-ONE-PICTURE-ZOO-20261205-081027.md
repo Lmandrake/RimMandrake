@@ -18,3 +18,11 @@ the check's list: RM_Hesuun, RM_Oddu, RSW_SandStalker one picture; RM_Oovanam so
 
 RM_Karrask (Stillsand) and RM_Sekkulaath_Juvenile (FeverWood): art installed, Graphic_Multi wiring waits for the def
 edits those holds allow.
+
+## Outcome (end of run, 2026-12-05)
+
+- Round 3 (art_eval `owedfaces_20261205`) and round 4/5 (`owedfaces_20261205_b`): all five sets REGEN; regen cap 3 of 3.
+- Driver landed: e7463f6c0b7, c4d8a40b9e1; fresh read of c4d8a40b9e: reader fix c48f272bfd1, file flagged.
+- Item: routed parts recorded (`rimflow shape`), LEFT OPEN note, dated wait to 2026-12-12 for the owner's acts.
+- The five sets are listed on `FACING_CAPPED_REDRAW_STUBBORN_NORTHS` with pictures in
+  `D:\ClaudeWork\rimmandrake\showings\creature_facings_20261205\`.
