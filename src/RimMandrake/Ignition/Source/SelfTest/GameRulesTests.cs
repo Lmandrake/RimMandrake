@@ -269,6 +269,25 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(near.Vx > 6.0 + 0.1, "west reader: drawn east toward the fire (with the wind)");
                 TestRunner.AssertNear(6.0, far.Vx, 1e-6, "far reader keeps the background");
             });
+            t.RunCase("game_rules/mixed_smoke_keeps_its_flame_share", () =>
+            {
+                var plumes = new RM_PlumeKernel();
+                var emissions = new[]
+                {
+                    new SmokeEmission(new Cell2(20, 20), 1.0, SmokeMaterialKind.Grass, 1.0),
+                    new SmokeEmission(new Cell2(21, 20), 3.0, SmokeMaterialKind.Tar),
+                };
+                var ground = new WindSample(4.0, 0.0);
+                var above = new WindSample(4.0, 90.0);
+                plumes.Step(60, ground, emissions);
+                TestRunner.AssertEqual(1, plumes.Puffs.Count, "the sources share a cluster");
+                SmokePuff puff = plumes.Puffs[0];
+                TestRunner.AssertNear(0.25, puff.Rise, 1e-9, "one quarter of the mass was born in flame");
+                double x = puff.X, y = puff.Y;
+                plumes.Step(120, ground, null, localWind: (_, __) => ground, risingWind: (_, __) => above);
+                TestRunner.AssertNear(0.36 * 4.0 * 0.75, puff.X - x, 1e-9, "ground flow carries three quarters");
+                TestRunner.AssertNear(0.36 * 4.0 * 0.25, puff.Y - y, 1e-9, "flow above inflow carries one quarter");
+            });
             t.RunCase("game_rules/fire_smoke_leaves_its_own_inflow", () =>
             {
                 // bar plumes: "A player can see where smoke from fire or weather is going". Seen live 2026-12-04 (walk
@@ -517,6 +536,44 @@ namespace RimMandrake.Ignition.SelfTest
             });
             // bar fan (sc_fan b6): a fan's push passed the shared wall into the next corridor (the reversed fan's corridor read
             // +4.8 eastward flow from its neighbours' fans). Air from a local source stops at a wall, as head-height smoke does.
+            t.RunCase("game_rules/local_flow_stops_at_a_wall_crossed_near_its_corner", () =>
+            {
+                var k = new RM_WindKernel();
+                var fan = new Cell2(4, 5);
+                var target = new Cell2(9, 9);
+                var wall = new Cell2(5, 5);
+                k.RegisterLocalSource(new LocalWindSource("fan", LocalWindSourceKind.Fan, fan, 9.0, 5.0, 0.0, true));
+                WindSample open = k.SampleAt(target, 0.0, 0.0, default, forced: true);
+                WindSample blocked = k.SampleAt(target, 0.0, 0.0, default, forced: true, blocksAir: c => c == wall);
+                TestRunner.AssertTrue(open.Vx > 1.0, "the fan reaches the target with a clear line");
+                TestRunner.AssertTrue(blocked.IsCalm, "the line crosses the wall's corner and the fan stops there");
+            });
+            t.RunCase("game_rules/door_draws_only_reachable_head_height_smoke", () =>
+            {
+                var map = new FakeMap(20, FuelKind.Bare);
+                var port = new Cell2(10, 10);
+                var wall = new Cell2(9, 10);
+                map.SetFuel(wall, FuelKind.Stone);
+                var room = new RoomDescriptor { RoomId = 1, Area = 12 };
+                room.OpenPorts.Add(new RoomPort(port, 1.0));
+                var rooms = new RM_RoomExchangeKernel();
+                var plumes = new RM_PlumeKernel();
+                var hidden = new SmokePuff(8, 10, 100.0, 1.0);
+                plumes.Puffs.Add(hidden);
+                plumes.RebuildIndex();
+                var emissions = Array.Empty<SmokeEmission>();
+                var calm = new WindSample(0.0, 0.0);
+                rooms.StepWithPlumes(map, 60, calm, new[] { room }, emissions, plumes);
+                TestRunner.AssertNear(0.0, rooms.GetOrCreateStore(1).Head, 1e-9, "a port in clear air takes no smoke through the wall");
+
+                var reachable = new SmokePuff(11, 10, 10.0, 1.0);
+                plumes.Puffs.Add(reachable);
+                plumes.RebuildIndex();
+                double hiddenBefore = hidden.Mass;
+                rooms.StepWithPlumes(map, 120, calm, new[] { room }, emissions, plumes);
+                TestRunner.AssertTrue(rooms.GetOrCreateStore(1).Head > 0.1, "the door admits smoke on its side of the wall");
+                TestRunner.AssertNear(hiddenBefore * 0.946, hidden.Mass, 1e-9, "the port withdraws only reachable smoke");
+            });
             t.RunCase("game_rules/local_flow_stops_at_a_wall", () =>
             {
                 var k = new RM_WindKernel();

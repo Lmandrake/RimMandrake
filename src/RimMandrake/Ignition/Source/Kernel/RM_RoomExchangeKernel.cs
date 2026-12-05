@@ -145,6 +145,17 @@ namespace RimMandrake.Ignition
             Func<Cell2, double, double> withdrawExterior,
             RM_IgnitionSettingsData settings = null)
         {
+            return ExchangeAtPorts(room, internalAmount, port => exteriorDensity(port.OutsideCell),
+                (port, amount) => withdrawExterior(port.OutsideCell, amount), settings);
+        }
+
+        private List<SmokeEmission> ExchangeAtPorts(
+            RoomDescriptor room,
+            double internalAmount,
+            Func<RoomPort, double> exteriorDensity,
+            Func<RoomPort, double, double> withdrawExterior,
+            RM_IgnitionSettingsData settings)
+        {
             var flux = new List<SmokeEmission>();
             if (room == null || room.Area <= 0)
                 return flux;
@@ -177,7 +188,7 @@ namespace RimMandrake.Ignition
                     RoomPort port = room.OpenPorts[i];
                     if (port.Share <= 0.0) continue;
 
-                    double outside = 0.20 * exteriorDensity(port.OutsideCell);
+                    double outside = 0.20 * exteriorDensity(port);
                     // A port moves at most one store volume per step: it can bring the store to its outside target, never
                     // past it. Without this cap a store whose volume (area / 6) is under 2 x share x vent (under 12 cells
                     // for a door at vent 1: a small roofed pocket, Air.BuildPockets) overshoots: a one-cell pocket read 2.4x
@@ -189,7 +200,7 @@ namespace RimMandrake.Ignition
                         // Chimney / smoke hole vents from the roof layer (never creates negative mass).
                         double exRoof = Math.Min(roof * volume, capped ? (roof - outside) * volume : (roof - outside) * 2.0 * port.Share * ventScale);
                         if (exRoof < 0.0)
-                            exRoof = -withdrawExterior(port.OutsideCell, -exRoof);
+                            exRoof = -withdrawExterior(port, -exRoof);
                         roof -= exRoof / volume;
                         if (exRoof > 0.0)
                             flux.Add(new SmokeEmission(port.OutsideCell, exRoof, SmokeMaterialKind.OrdinaryFire));
@@ -198,7 +209,7 @@ namespace RimMandrake.Ignition
                     {
                         double exchange = Math.Min(head * volume, capped ? (head - outside) * volume : (head - outside) * 2.0 * port.Share * ventScale);
                         if (exchange < 0.0)
-                            exchange = -withdrawExterior(port.OutsideCell, -exchange);
+                            exchange = -withdrawExterior(port, -exchange);
                         head -= exchange / volume;
                         if (exchange > 0.0)
                             flux.Add(new SmokeEmission(port.OutsideCell, exchange, SmokeMaterialKind.OrdinaryFire));
@@ -233,15 +244,18 @@ namespace RimMandrake.Ignition
 
             if (rooms != null)
             {
+                Func<Cell2, bool> blocksAir = map.BlocksAir;
                 for (int i = 0; i < rooms.Count; i++)
                 {
                     RoomDescriptor room = rooms[i];
                     roomInputs.TryGetValue(room.RoomId, out double input);
-                    List<SmokeEmission> flux = ExchangeRoom(
+                    List<SmokeEmission> flux = ExchangeAtPorts(
                         room,
                         input,
-                        cell => plumes.OutdoorDensity(cell),
-                        (cell, amt) => plumes.Withdraw(cell, amt),
+                        port => port.ExchangesFromRoof
+                            ? plumes.OutdoorDensity(port.OutsideCell)
+                            : plumes.OutdoorDensityAndMaterial(port.OutsideCell, out _, out _, blocksAir),
+                        (port, amount) => plumes.Withdraw(port.OutsideCell, amount, port.ExchangesFromRoof ? null : blocksAir),
                         settings);
                     outside.AddRange(flux);
                 }

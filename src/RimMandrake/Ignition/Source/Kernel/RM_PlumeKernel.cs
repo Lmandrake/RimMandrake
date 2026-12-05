@@ -93,20 +93,20 @@ namespace RimMandrake.Ignition
             return result;
         }
 
-        /// <summary>Whether a cell that blocks air lies on the straight line from (x, y) to the target cell, the puff's own
-        /// cell and the target excluded (the cells the line crosses, sampled at a quarter-cell step).</summary>
+        /// <summary>Whether the line from (x, y) to the target crosses a blocking cell other than its endpoints.
+        /// A line that only touches a cell's corner does not enter the cell.</summary>
         public static bool WallBetween(double x, double y, Cell2 to, Func<Cell2, bool> blocksAir)
         {
-            var from = new Cell2((int)Math.Round(x, MidpointRounding.ToEven), (int)Math.Round(y, MidpointRounding.ToEven));
-            if (from == to) return false;
+            var cell = new Cell2((int)Math.Round(x, MidpointRounding.ToEven), (int)Math.Round(y, MidpointRounding.ToEven));
             double dx = to.X - x, dy = to.Y - y;
-            int steps = (int)Math.Ceiling(Math.Max(Math.Abs(dx), Math.Abs(dy)) * 4.0);
-            for (int k = 1; k < steps; k++)
+            int stepX = Math.Sign(dx), stepY = Math.Sign(dy);
+            while (cell != to)
             {
-                double f = (double)k / steps;
-                var c = new Cell2((int)Math.Round(x + dx * f, MidpointRounding.ToEven), (int)Math.Round(y + dy * f, MidpointRounding.ToEven));
-                if (c == from || c == to) continue;
-                if (blocksAir(c)) return true;
+                double nextX = cell.X == to.X ? double.PositiveInfinity : (cell.X + stepX * 0.5 - x) / dx;
+                double nextY = cell.Y == to.Y ? double.PositiveInfinity : (cell.Y + stepY * 0.5 - y) / dy;
+                if (nextX <= nextY) cell.X += stepX;
+                if (nextY <= nextX) cell.Y += stepY;
+                if (cell != to && blocksAir(cell)) return true;
             }
             return false;
         }
@@ -199,7 +199,7 @@ namespace RimMandrake.Ignition
         }
 
         /// <summary>Exact port of sim/plumes.py::PlumeSmoke.withdraw. Immediately updates puff mass visible through index.</summary>
-        public double Withdraw(Cell2 cell, double requested)
+        public double Withdraw(Cell2 cell, double requested, Func<Cell2, bool> blocksAir = null)
         {
             if (requested <= 0.0) return 0.0;
             var binKey = new Cell2(IgnitionMath.FloorDiv(cell.X, BinSize), IgnitionMath.FloorDiv(cell.Y, BinSize));
@@ -216,6 +216,7 @@ namespace RimMandrake.Ignition
                 double distSq = dx * dx + dy * dy;
                 if (distSq <= v.Limit && v.Puff.Mass > 0.0)
                 {
+                    if (blocksAir != null && WallBetween(v.Puff.X, v.Puff.Y, cell, blocksAir)) continue;
                     double w = v.Puff.Mass * v.Factor * Math.Exp(-distSq * v.Inverse);
                     weighted.Add(new KeyValuePair<SmokePuff, double>(v.Puff, w));
                     total += w;
