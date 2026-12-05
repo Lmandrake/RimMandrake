@@ -232,7 +232,7 @@ def windows(d, since, min_bytes):
 
 
 def summary(rows, idle):
-    fired = [r for r in rows if r and r["fire_at"] is not None and r["fire_at"] <= r["end_at"] + TICK_S]
+    fired = [r for r in rows if r and r["fire_at"] is not None and r["fire_at"] <= r["end_at"]]
     q = [r for r in fired if r["kind"] == "quiet"]
     cut = [r for r in q if r.get("his_next_s") is not None and r["his_next_s"] <= GRACE_LOOK_S]
     early = [(r["end_at"] - r["fire_at"]) / 60.0 for r in q]
@@ -241,7 +241,7 @@ def summary(rows, idle):
             "real end; %d kill(s) after the window's last record not counted; %d request(s) cancelled" % (idle, len([r for r in rows if r]), len(q), sum(1 for r in fired if r["kind"] == "hard"),
                           sum(1 for r in fired if r["kind"] == "soft"), len(cut), GRACE_LOOK_S // 60,
                           statistics.median(early) if early else 0,
-                          sum(1 for r in rows if r and r["fire_at"] is not None and r["fire_at"] > r["end_at"] + TICK_S),
+                          sum(1 for r in rows if r and r["fire_at"] is not None and r["fire_at"] > r["end_at"]),
                           sum(r["cancels"] for r in rows if r)))
 
 

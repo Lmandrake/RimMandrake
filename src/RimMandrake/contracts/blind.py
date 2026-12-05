@@ -1124,7 +1124,10 @@ def _answer_section(P, a):
         P.num(a.done_median_s, "answer_seconds")
         P.lit(" s")
     P.lit("; not answered ")
-    P.num(a.no_answer or 0, "answer_count")
+    if a.no_answer is None:
+        P.lit("UNMEASURED")
+    else:
+        P.num(a.no_answer, "answer_count")
     P.lit(".\n\n")
 
 

@@ -115,7 +115,7 @@ def t_log_watcher_holds_nothing_other_commands_hold():
 
 def t_summary_counts_kills_inside_the_window_only():
     rows = [{"fire_at": 100.0, "end_at": 200.0, "kind": "quiet", "his_next_s": 60, "cancels": 0},
-            {"fire_at": 900.0, "end_at": 200.0, "kind": "quiet", "his_next_s": None, "cancels": 1},
+            {"fire_at": 290.0, "end_at": 200.0, "kind": "quiet", "his_next_s": None, "cancels": 1},
             {"fire_at": None, "end_at": 200.0, "kind": None, "cancels": 2}, None]
     line = Q.summary(rows, 600)
     check("fires in 1," in line and "1 kill(s) after the window's last record not counted" in line

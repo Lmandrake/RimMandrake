@@ -18,6 +18,7 @@ Page: design/specs/2026-12-05-conductor-finish/boundary_first_line.md.
 
     python3 .claude/hooks/selftest_first_line_before_tools.py
 """
+import fcntl
 import json
 import os
 import sys
@@ -84,18 +85,18 @@ def held_before(session, key):
     A mark that cannot be read or written reads as held before: the call passes."""
     p = marks_path(session)
     try:
-        with open(p, encoding="utf-8") as f:
-            if json.load(f).get("key") == key:
-                return True
-    except FileNotFoundError:
-        pass
-    except (OSError, ValueError):
-        return True
-    try:
         os.makedirs(os.path.dirname(p), exist_ok=True)
-        with open(p, "w", encoding="utf-8") as f:
-            json.dump({"key": key}, f)
-    except OSError:
+        with open(p + ".lock", "a", encoding="utf-8") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            try:
+                with open(p, encoding="utf-8") as f:
+                    if json.load(f).get("key") == key:
+                        return True
+            except FileNotFoundError:
+                pass
+            with open(p, "w", encoding="utf-8") as f:
+                json.dump({"key": key}, f)
+    except (OSError, ValueError):
         return True
     return False
 

@@ -10,6 +10,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
+from unittest.mock import patch
+
+import first_line_before_tools as first_line
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOOK = os.path.join(HERE, "first_line_before_tools.py")
@@ -91,6 +96,27 @@ def t_second_call_for_the_same_message_passes():
           "the same message passes the second time (rc=%s); his next message is held again (rc2=%s)" % (rc, rc2))
 
 
+def t_parallel_calls_hold_once():
+    p = transcript("parallel.jsonl", [typed("2026-12-05T10:01:00Z")])
+    marks = os.path.join(TMP, "parallel-marks")
+    payload = {"tool_name": "Bash", "transcript_path": p, "session_id": "parallel"}
+    calls = Barrier(2)
+    makedirs = os.makedirs
+
+    def together(path, *args, **kwargs):
+        if path == marks:
+            # Both calls reach the directory setup before either can write the mark.
+            calls.wait(timeout=10)
+        return makedirs(path, *args, **kwargs)
+
+    with patch.dict(os.environ, RM_FIRST_LINE_MARKS=marks), patch.object(os, "makedirs", together):
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(lambda _: first_line.verdict(payload, {"AGENT_SEAT": "BENCH"}), range(2)))
+    check("parallel calls for the same unanswered message hold once",
+          results.count(first_line.MESSAGE) == 1 and results.count(None) == 1,
+          "holds=%d passes=%d" % (results.count(first_line.MESSAGE), results.count(None)))
+
+
 def t_text_after_his_message_passes():
     p = transcript("answered.jsonl", [typed("2026-12-05T10:01:00Z"), text("2026-12-05T10:01:04Z"),
                                       tool("2026-12-05T10:01:05Z")])
@@ -144,7 +170,7 @@ def t_old_message_beyond_the_tail_passes():
 
 def main():
     for fn in (t_tool_before_first_line_is_held_once, t_second_call_for_the_same_message_passes,
-               t_text_after_his_message_passes, t_queued_message_is_his_message, t_machine_input_is_not_his,
+               t_parallel_calls_hold_once, t_text_after_his_message_passes, t_queued_message_is_his_message, t_machine_input_is_not_his,
                t_card_passes, t_only_the_conductor_window, t_could_not_look_passes,
                t_old_message_beyond_the_tail_passes):
         try:

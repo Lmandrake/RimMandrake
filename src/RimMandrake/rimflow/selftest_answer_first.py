@@ -126,8 +126,13 @@ def t_digest_line_reaches_the_page():
     cut = dt.datetime(2026, 12, 5, 16, 0, tzinfo=dt.timezone.utc)
     text_ = BL.render_digest(BL.project_digest("2026-12-05", None, cut, [], {}, None, None, None, None, answer=f))
     sec = text_.split("## Answer first")[-1][:400] if "## Answer first" in text_ else ""
-    check("2026-12-04" in sec and "2 typed message" in sec and "median 105 s" in sec and "over one minute 1" in sec,
-          "digest: the page carries the line (%s)" % sec)
+    check("2026-12-04" in sec and "2 typed message" in sec and "median 105 s" in sec and "over one minute 1" in sec
+          and "not answered 0." in sec, "digest: the page carries the line (%s)" % sec)
+    partial = {"state": "measured", "messages": 3}
+    text_ = BL.render_digest(BL.project_digest("2026-12-05", None, cut, [], {}, answer=partial))
+    sec = text_.split("## Answer first")[-1]
+    check("3 typed message" in sec and "not answered UNMEASURED." in sec,
+          "digest: a missing unanswered count stays UNMEASURED (%s)" % sec)
     text_ = BL.render_digest(BL.project_digest("2026-12-05", None, cut, [], {}, None, None, None, None, answer=None))
     sec = text_.split("## Answer first")[-1][:300] if "## Answer first" in text_ else ""
     check("UNMEASURED" in sec, "digest: an unread measure reads UNMEASURED on the page (%s)" % sec)
