@@ -3,7 +3,7 @@
   "Ignition"
  ],
  "all_switches": [],
- "last_act_at": 1796437878.212407,
+ "last_act_at": 1796454271.5733514,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000258",
@@ -98,6 +98,10 @@
   },
   "Graffiti": {
    "date": "2026-11-18",
+   "design_allowed": {
+    "date": "2026-12-04",
+    "said": "PLEASe do adversarial review of the \"prepared graffiti\" after you get it ready"
+   },
    "mod": "Graffiti",
    "said": "Stop that Graffiti work. Unauthorized item until the token reset.",
    "store": true
@@ -129,10 +133,10 @@
    "store": true
   }
  },
- "rev": 624,
+ "rev": 627,
  "schema": 1,
- "sent_at": 1796438174.6836019,
- "sent_at_utc": "2026-12-05T02:36:14Z",
+ "sent_at": 1796454376.737423,
+ "sent_at_utc": "2026-12-05T07:06:16Z",
  "settings": {
   "account_plan.accounts": {
    "codex": {
@@ -369,6 +373,10 @@
    },
    {
     "date": "2026-11-18",
+    "design_allowed": {
+     "date": "2026-12-04",
+     "said": "PLEASe do adversarial review of the \"prepared graffiti\" after you get it ready"
+    },
     "mod": "Graffiti",
     "said": "Stop that Graffiti work. Unauthorized item until the token reset."
    },
