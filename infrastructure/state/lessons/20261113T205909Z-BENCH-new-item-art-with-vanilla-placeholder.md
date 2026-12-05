@@ -1,1 +1,3 @@
 New item art with a vanilla placeholder texPath: fill_queue's eligibility gate REFUSES an install_to/target_texpath of the item's own future path (REFUSED_UNCONFIRMED: no def of ours draws this path). File the row with target_def + target_texpath = the vanilla path the def draws now and no install_to: the gate judges it DONOR/VANILLA and acceptance installs at regen_eligibility.own_path. Measured 2026-11-13 on RM_PristineFirehawkCrestfeather.
+
+2026-12-05 (oddu remake): a new texPath that the clone's own defs draw, but whose defs have not landed, is refused from Archmagi's bench clone as renamed. A pool clone (scratch_clone.py) with the new def files copied over it files the path as NONE, with install_to at the real path.
