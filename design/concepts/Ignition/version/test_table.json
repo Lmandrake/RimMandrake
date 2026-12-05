@@ -700,6 +700,81 @@
     "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs"
    ],
    "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules"
+  },
+  "game_rules/smoke_paint_broad_plume_thins_downwind": {
+   "id": "game_rules/smoke_paint_broad_plume_thins_downwind",
+   "kind": "offline",
+   "stage": "3",
+   "item": "RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK",
+   "file": "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs",
+   "observes": "The plumes bar ('see where smoke from fire or weather is going'): a broad grass fire's plume, at the head densities read live at the second-look staging (2.46, 2.21, 1.63, 0.92 at 1, 3, 6 and 10 cells downwind, then 0.35 and 0.05), paints in strictly falling opacity steps, and denser smoke still paints thicker (no flat top). Staging fault 3: the old paint saturated at density 0.6 and showed one flat sheet that thinned only at its end.",
+   "reads": [
+    "src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_GameRulesKernel.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionTypes.cs",
+    "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs"
+   ],
+   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules"
+  },
+  "game_rules/smoke_paint_stays_grey_after_the_light": {
+   "id": "game_rules/smoke_paint_stays_grey_after_the_light",
+   "kind": "offline",
+   "stage": "3",
+   "item": "RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK",
+   "file": "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs",
+   "observes": "The plumes and red-sun bars: the smoke is drawn after the game's light (a post-light shader), grass, tar, blast and ordinary smoke are neutral greys (r, g and b within 0.01), and the sky's glow changes only the smoke's brightness (full at noon, dimmed but never black at night). Staging fault 4: under the red-sun sky and firelight the lit paint read pink and orange, as glow or lit ground.",
+   "reads": [
+    "src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_GameRulesKernel.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionTypes.cs",
+    "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs"
+   ],
+   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules"
+  },
+  "game_rules/smoke_paint_tar_bank_reads_dense": {
+   "id": "game_rules/smoke_paint_tar_bank_reads_dense",
+   "kind": "offline",
+   "stage": "3",
+   "item": "RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK",
+   "file": "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs",
+   "observes": "The plumes bar ('tell a thin grass plume from a dense tar bank'): tar smoke at its source's density (0.22, read live) paints at least as thick as grass smoke four times as dense, at least half strength, and still thins downwind (0.069 twelve cells away). Staging fault 6: tar painted only a faint brown stain.",
+   "reads": [
+    "src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_GameRulesKernel.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionTypes.cs",
+    "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs"
+   ],
+   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules"
+  },
+  "game_rules/smoke_paint_two_kinds_meet_softly": {
+   "id": "game_rules/smoke_paint_two_kinds_meet_softly",
+   "kind": "offline",
+   "stage": "3",
+   "item": "RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK",
+   "file": "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs",
+   "observes": "The plumes bar: where grass smoke and tar smoke meet along a straight line, the cells on each side of the line paint both kinds (the tar share between 0.15 and 0.85), and cells inside each kind paint that kind alone. Staging fault 5: a cell painted only its dominant material, so two kinds met in a hard edge.",
+   "reads": [
+    "src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_GameRulesKernel.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionTypes.cs",
+    "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs"
+   ],
+   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules"
+  },
+  "game_rules/smoke_paint_sections_meet_without_seams": {
+   "id": "game_rules/smoke_paint_sections_meet_without_seams",
+   "kind": "offline",
+   "stage": "3",
+   "item": "RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK",
+   "file": "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs",
+   "observes": "The plumes bar: every cloud quad stays within one cell of its own cell, and its pieces clipped to the 17-cell map sections stay inside their section and tile the quad exactly, with the texture coordinates of the whole quad. The game's layer draws each section's own cells and one ring of its neighbours' cells, clipped: every pixel is drawn by one section. Staging fault 2: hard straight seams every 17 cells where clouds overhung the next section.",
+   "reads": [
+    "src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_GameRulesKernel.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionTypes.cs",
+    "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs"
+   ],
+   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules"
   }
  },
  "bars": [
@@ -841,7 +916,12 @@
     "T_CONTINUOUS_PHYSICS",
     "T_KERNEL_AND_CENSUS",
     "T_SCENE_DECISIONS",
-    "game_rules/fire_smoke_leaves_its_own_inflow"
+    "game_rules/fire_smoke_leaves_its_own_inflow",
+    "game_rules/smoke_paint_broad_plume_thins_downwind",
+    "game_rules/smoke_paint_stays_grey_after_the_light",
+    "game_rules/smoke_paint_tar_bank_reads_dense",
+    "game_rules/smoke_paint_two_kinds_meet_softly",
+    "game_rules/smoke_paint_sections_meet_without_seams"
    ],
    "held": [],
    "every_decider_runnable_today": true,

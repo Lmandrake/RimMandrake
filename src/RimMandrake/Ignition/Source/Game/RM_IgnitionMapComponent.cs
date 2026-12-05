@@ -15,6 +15,7 @@ namespace RimMandrake.Ignition
         internal RM_IgnitionSettingsData S = new RM_IgnitionSettingsData();
         private int settingsReadTick = -999;
         private bool initialized;
+        private bool airFieldsFromSave;
 
         public RM_IgnitionMapComponent(Map map) : base(map)
         {
@@ -52,6 +53,12 @@ namespace RimMandrake.Ignition
             EnsureInit();
             RefreshSettings(true);
             AfterLoadFire();
+            if (airFieldsFromSave)
+            {
+                airFieldsFromSave = false;
+                try { RebuildAirFieldsAfterLoad(); }
+                catch (Exception e) { Log.ErrorOnce("[Ignition] rebuilding the smoke fields after load failed (the first air step rebuilds them): " + e, 0x1A9102); }
+            }
         }
 
         private void RefreshSettings(bool force)
@@ -91,6 +98,7 @@ namespace RimMandrake.Ignition
             base.MapComponentUpdate();
             if (!initialized || Find.CurrentMap != map) { EndFireSound(); return; }
             CheckPaintSwitch();
+            SectionLayer_RMSmoke.SetBrightness(map.skyManager.CurSkyGlow);
             UpdateSky();
             UpdateFireSound();
             if (S.MovingFireEnabled) RM_IgnitionDraw.EmberGlow(map, embers, Find.TickManager.TicksGame);
@@ -111,6 +119,7 @@ namespace RimMandrake.Ignition
                 InitHeat();
                 InitAsh();
                 initialized = true;
+                airFieldsFromSave = true;
             }
             ExposeWind();
             ExposeFire();

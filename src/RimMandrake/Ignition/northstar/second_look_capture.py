@@ -1,11 +1,13 @@
 """Load Ignition's second-look save (after second_look_recolor.py), mark each cell (an in-save sign and floating labels
-with the wind), save it again on the same tick, then play one air step (60 ticks) and capture every cell for the judge.
-Item RIMMANDRAKE_STAGE_IGNITION_MIDDAY_SAVE_FOR_HIS_SECOND_LOOK. Not a test of any bar (raw calls: EXPLORED).
+with the wind), save it again on the same tick, and capture every cell as the owner sees it: the paused, freshly loaded
+save (since RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK the mod paints its smoke at load; before
+it, nothing showed until the first air step). Item RIMMANDRAKE_STAGE_IGNITION_MIDDAY_SAVE_FOR_HIS_SECOND_LOOK. Not a test
+of any bar (raw calls: EXPLORED).
 
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\northstar\\second_look_capture.py --game ArchSmall
 
 Prints AT_LOAD (the painted-smoke fields right after the load, before any tick), SAVED, one SHOT line per picture and
-LOG <path>. The pictures are taken after the first air step: the mod rebuilds its smoke fields from the saved puffs there.
+LOG <path>. The pictures are taken with no tick played (what the paused save shows when he loads it).
 """
 import json
 import os
@@ -18,7 +20,6 @@ import common as K  # noqa: E402
 import second_look_grid as G  # noqa: E402
 
 SAVE = "IGNITION_0.1.0_SECOND_LOOK"
-STEP = 60                     # IgnitionMath.AirStepTicks: one air step paints the saved puffs
 ZOOM = 24
 
 
@@ -77,9 +78,8 @@ def main():
         s.raw("rimworld/save_game", saveName=SAVE)
         log["sidecar"] = str(s.raw("jawa/review_label", action="save_sidecar", saveName=SAVE))[:400]
         print("SAVED %s (the loaded state, no tick played, signs and labels added)" % SAVE, flush=True)
-        K.play(s, STEP)
-        log["after_step"] = fields(s)
-        print("AFTER_STEP %s" % json.dumps({k: (v["head"][:3] if isinstance(v, dict) else v) for k, v in log["after_step"].items()}), flush=True)
+        log["after_save"] = fields(s)
+        print("AFTER_SAVE %s" % json.dumps({k: (v["head"][:3] if isinstance(v, dict) else v) for k, v in log["after_save"].items()}), flush=True)
         log["shots"] = {}
         for cid, _c, _k, rect in G.cells():
             sh = s.shot(rect=rect, name=cid, zoom=ZOOM)

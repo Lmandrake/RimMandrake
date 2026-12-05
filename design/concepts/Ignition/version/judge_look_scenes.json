@@ -1,7 +1,7 @@
 {
   "mod": "Ignition",
   "version": "0.1.0",
-  "why": "Committed scene contracts for judge_beside.live_look (bars from locked_bars.json and test_table.json; capture rects from walk_stage.json). The four scenes with a station on the walk save IGNITION_0.1.0_WALK_LABELLED (sc_plumes, sc_ash, sc_whole_fire, sc_red_sun) capture that station's rect (visit 2, 2026-12-04: the earlier rects named courts of an older dense layout that no save holds). sc_plumes_big_fire (Test Pilot sitting of 2026-12-04, item RIMMANDRAKE_SHOW_IGNITION_PLUME_GREY_DOWNWIND_NOT_GLOW) shows the plumes bar on a broad grass fire: the Plumes station and the Whole fire station with the ground north of it, where the bank's plume goes after the wind turns. Stage it on the walk save at about +2600.",
+  "why": "Committed scene contracts for judge_beside.live_look (bars from locked_bars.json and test_table.json; capture rects from walk_stage.json). The four scenes with a station on the walk save IGNITION_0.1.0_WALK_LABELLED (sc_plumes, sc_ash, sc_whole_fire, sc_red_sun) capture that station's rect (visit 2, 2026-12-04: the earlier rects named courts of an older dense layout that no save holds). sc_plumes_big_fire (Test Pilot sitting of 2026-12-04, item RIMMANDRAKE_SHOW_IGNITION_PLUME_GREY_DOWNWIND_NOT_GLOW) shows the plumes bar on a broad grass fire: the Plumes station and the Whole fire station with the ground north of it, where the bank's plume goes after the wind turns. Stage it on the walk save at about +2600. sc_second_look_smoke (item RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK) shows the plumes bar on the save IGNITION_0.1.0_SECOND_LOOK on ArchSmall: its 12 grid cells (rows: small grass fire, broad grass fire, tar source, campfire in a closed room; columns A, B, C: the same smoke in three greys), paused at midday, as the owner loads it.",
   "scenes": {
     "sc_turning_wind": {
       "bars": [
@@ -331,6 +331,88 @@
         "map",
         "plumes_station",
         "big_fire_and_downwind"
+      ]
+    },
+    "sc_second_look_smoke": {
+      "bars": [
+        "plumes"
+      ],
+      "captures": {
+        "A1": [
+          4,
+          148,
+          60,
+          44
+        ],
+        "B1": [
+          70,
+          148,
+          60,
+          44
+        ],
+        "C1": [
+          136,
+          148,
+          60,
+          44
+        ],
+        "A2": [
+          4,
+          100,
+          60,
+          44
+        ],
+        "B2": [
+          70,
+          100,
+          60,
+          44
+        ],
+        "C2": [
+          136,
+          100,
+          60,
+          44
+        ],
+        "A3": [
+          4,
+          52,
+          60,
+          44
+        ],
+        "B3": [
+          70,
+          52,
+          60,
+          44
+        ],
+        "C3": [
+          136,
+          52,
+          60,
+          44
+        ],
+        "A4": [
+          4,
+          4,
+          60,
+          44
+        ],
+        "B4": [
+          70,
+          4,
+          60,
+          44
+        ],
+        "C4": [
+          136,
+          4,
+          60,
+          44
+        ]
+      },
+      "state_reads": [
+        "map"
       ]
     }
   }

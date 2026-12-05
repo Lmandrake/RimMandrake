@@ -63,5 +63,70 @@
   "patch_sha": "cb3bd9f36e114b26",
   "rc": 1,
   "test_blob": "03c1937263a80ed3f238b21da60ddc75a0133ee4"
+ },
+ "game_rules/smoke_paint_broad_plume_thins_downwind": {
+  "at": "2026-12-05T08:51:16Z",
+  "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+  "file": "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs",
+  "last": "IGNITION_KERNELS (game_rules): FAIL (40/42 passed, 2 failed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs\n@@ -50,7 +50,7 @@\n         public static double Opacity(double shown, double thickness)\n         {\n             if (!(shown > IgnitionMath.VisibleThreshold)) return 0.0;\n-            return MaxAlpha * (1.0 - Math.Exp(-Math.Max(0.0, thickness) * shown));\n+            return MaxAlpha * Math.Min(1.0, shown / 0.6);\n         }\n \n         public static double Opacity(double shown, int material) => Opacity(shown, Thickness(material));\n",
+  "patch_files": [
+   "src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs"
+  ],
+  "patch_sha": "ced099191af55e1f",
+  "rc": 1,
+  "test_blob": "8f7d0224e95fb4fe95648d05ae9cb3b93463ea47"
+ },
+ "game_rules/smoke_paint_sections_meet_without_seams": {
+  "at": "2026-12-05T08:51:31Z",
+  "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+  "file": "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs",
+  "last": "IGNITION_KERNELS (game_rules): FAIL (41/42 passed, 1 failed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs\n@@ -145,7 +145,7 @@\n                                 out double cx1, out double cz1, out double cx2, out double cz2,\n                                 out double u0, out double u1, out double v0, out double v1)\n         {\n-            cx1 = Math.Max(x1, rx1); cx2 = Math.Min(x2, rx2);\n+            cx1 = x1; cx2 = x2;\n             cz1 = Math.Max(z1, rz1); cz2 = Math.Min(z2, rz2);\n             u0 = u1 = v0 = v1 = 0;\n             if (!(cx2 > cx1) || !(cz2 > cz1)) return false;\n",
+  "patch_files": [
+   "src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs"
+  ],
+  "patch_sha": "9fc4cfc829c57923",
+  "rc": 1,
+  "test_blob": "8f7d0224e95fb4fe95648d05ae9cb3b93463ea47"
+ },
+ "game_rules/smoke_paint_stays_grey_after_the_light": {
+  "at": "2026-12-05T08:51:20Z",
+  "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+  "file": "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs",
+  "last": "IGNITION_KERNELS (game_rules): FAIL (41/42 passed, 1 failed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs\n@@ -71,7 +71,7 @@\n         {\n             // `material` is the painted field's value: the runtime surface's ordinal (RM_SmokeMaterialSurface.Ordinal),\n             // which differs from the kernel enum's order (blind round of 1ad125a7: grass painted as tar)\n-            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass)) { r = 0.80; g = 0.80; b = 0.80; return; }   // thin, pale grass smoke\n+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass)) { r = 0.80; g = 0.79; b = 0.74; return; }   // thin, pale grass smoke\n             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) { r = 0.42; g = 0.42; b = 0.42; return; }     // a dense dark tar bank: the darkest grey; not black, so a bank still shows over dark rock\n             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast)) { r = 0.47; g = 0.47; b = 0.47; return; }   // sooty blast smoke\n             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Weather)) { r = 0.66; g = 0.60; b = 0.52; return; } // a dusty weather bank\n",
+  "patch_files": [
+   "src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs"
+  ],
+  "patch_sha": "9ab05b18989e1271",
+  "rc": 1,
+  "test_blob": "8f7d0224e95fb4fe95648d05ae9cb3b93463ea47"
+ },
+ "game_rules/smoke_paint_tar_bank_reads_dense": {
+  "at": "2026-12-05T08:51:24Z",
+  "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+  "file": "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs",
+  "last": "IGNITION_KERNELS (game_rules): FAIL (41/42 passed, 1 failed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs\n@@ -39,7 +39,7 @@\n         public static double Thickness(int material)\n         {\n             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass)) return 0.9;\n-            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) return 10.0;\n+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) return 0.9;\n             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast)) return 3.0;\n             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Weather)) return 1.5;\n             return 1.5;   // ordinary fire smoke\n",
+  "patch_files": [
+   "src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs"
+  ],
+  "patch_sha": "a95362492b2e68a1",
+  "rc": 1,
+  "test_blob": "8f7d0224e95fb4fe95648d05ae9cb3b93463ea47"
+ },
+ "game_rules/smoke_paint_two_kinds_meet_softly": {
+  "at": "2026-12-05T08:51:27Z",
+  "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+  "file": "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs",
+  "last": "IGNITION_KERNELS (game_rules): FAIL (41/42 passed, 1 failed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs\n@@ -103,7 +103,7 @@\n                 double w = Weight(materials, shown, materials[i]);\n                 if (w > w2 || (w == w2 && materials[i] < m2 && w > 0)) { w2 = w; m2 = materials[i]; }\n             }\n-            if (!(w2 > 0)) { m2 = m1; share1 = 1.0; share2 = 0.0; return; }\n+            if (true) { m2 = m1; share1 = 1.0; share2 = 0.0; return; }\n             share1 = w1 / (w1 + w2);\n             share2 = w2 / (w1 + w2);\n         }\n",
+  "patch_files": [
+   "src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs"
+  ],
+  "patch_sha": "d4e86f96f62c3a3e",
+  "rc": 1,
+  "test_blob": "8f7d0224e95fb4fe95648d05ae9cb3b93463ea47"
  }
 }

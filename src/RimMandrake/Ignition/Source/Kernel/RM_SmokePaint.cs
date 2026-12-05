@@ -1,5 +1,14 @@
 // The paint of Ignition smoke (plan.md §Plumes: "Paint the same sampled density used by breath, eye effects and sight").
-// Verse-free: the game's section layer (Game/SmokePaint.cs) asks this law what to draw on each cell.
+// Verse-free: the game's section layer (Game/SmokePaint.cs) asks this law what to draw on each cell, and where.
+//
+// Repair of the second-look staging faults (RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK):
+// - opacity is a soft, never-flat curve of density times the material's optical thickness: a broad fire's plume thins with
+//   distance instead of painting one top step (Opacity), and a tar bank is optically thick (Thickness);
+// - every smoke colour except weather dust is a neutral grey, drawn after the game's light (PaintAfterLight), so the
+//   red-sun sky and firelight never turn it pink or orange; daylight dims it by Brightness only;
+// - a cell mixes the materials of its neighbourhood (Mix), so two kinds of smoke meet in a soft band, not a hard edge;
+// - each cloud quad is clipped to the section that draws it (Clip), and a section draws the clipped clouds of its
+//   neighbours' cells too: every pixel is drawn by one section only, so no seam can depend on which section draws first.
 using System;
 
 namespace RimMandrake.Ignition
@@ -7,41 +16,144 @@ namespace RimMandrake.Ignition
     public static class RM_SmokePaint
     {
         /// <summary>Opacity steps of the painted smoke (one material per step and smoke material).</summary>
-        public const int Levels = 8;
-        /// <summary>Head-height density that paints at full strength: a declared bank's core (about 0.7 to 1.0) is full,
-        /// a campfire plume two cells downwind (about 0.35) is half.</summary>
-        public const double FullDensity = 0.6;
-        /// <summary>The most opaque the smoke ever paints: the ground and pawns stay faintly readable through a bank.</summary>
-        public const double MaxAlpha = 0.85;
+        public const int Levels = 16;
+        /// <summary>The most opaque one cloud ever paints: the ground and pawns stay faintly readable through a bank.</summary>
+        public const double MaxAlpha = 0.8;
         /// <summary>Loose puffs passing overhead, and a room's roof layer, show at this share of their density: the player
         /// sees them, and the head sample (what a pawn breathes) still reads as the stronger smoke.</summary>
         public const double OverheadWeight = 0.45;
         public const double RoofWeight = 0.45;
+        /// <summary>The smoke is drawn after the game's lighting (a post-light shader): only Brightness dims it.</summary>
+        public const bool PaintAfterLight = true;
+        /// <summary>The faintest the smoke gets in the dark (the darkness of a night with no light).</summary>
+        public const double NightBrightness = 0.22;
+        /// <summary>How far one cloud quad reaches past its own cell, at most (grow + offset): under one cell.</summary>
+        public const double MaxReach = 0.8;
 
         /// <summary>The density one cell shows: its head sample, or a fainter share of what lies above it.</summary>
         public static double Shown(double head, double overhead, double roofLayer) =>
             Math.Max(Math.Max(0.0, head), Math.Max(OverheadWeight * Math.Max(0.0, overhead), RoofWeight * Math.Max(0.0, roofLayer)));
 
-        /// <summary>0: nothing painted (below IgnitionMath.VisibleThreshold); 1..Levels: the opacity step.</summary>
-        public static int Level(double shown)
+        /// <summary>Optical thickness per unit of density of a smoke material (its runtime surface ordinal): soot-rich tar and
+        /// blast smoke hide far more than the same amount of pale grass smoke.</summary>
+        public static double Thickness(int material)
         {
-            if (!(shown > IgnitionMath.VisibleThreshold)) return 0;
-            int l = (int)Math.Ceiling(Math.Min(1.0, shown / FullDensity) * Levels);
+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass)) return 0.9;
+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) return 10.0;
+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast)) return 3.0;
+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Weather)) return 1.5;
+            return 1.5;   // ordinary fire smoke
+        }
+
+        /// <summary>The opacity of one cell's cloud: 0 below IgnitionMath.VisibleThreshold, then MaxAlpha * (1 - e^-(k d)),
+        /// which still rises at a broad fire's densities (no flat top step).</summary>
+        public static double Opacity(double shown, double thickness)
+        {
+            if (!(shown > IgnitionMath.VisibleThreshold)) return 0.0;
+            return MaxAlpha * (1.0 - Math.Exp(-Math.Max(0.0, thickness) * shown));
+        }
+
+        public static double Opacity(double shown, int material) => Opacity(shown, Thickness(material));
+
+        /// <summary>0: nothing painted; 1..Levels: the opacity step of an opacity in (0, MaxAlpha].</summary>
+        public static int Level(double opacity)
+        {
+            if (!(opacity > 0.0)) return 0;
+            int l = (int)Math.Ceiling(Math.Min(1.0, opacity / MaxAlpha) * Levels);
             return Math.Max(1, Math.Min(Levels, l));
         }
 
         public static double AlphaOf(int level) => MaxAlpha * Math.Max(0, Math.Min(Levels, level)) / Levels;
 
-        /// <summary>The colour of a smoke material (its runtime surface ordinal, RM_SmokeMaterialSurface.Ordinal; -1 none reads as ordinary fire smoke).</summary>
+        /// <summary>The colour of a smoke material (its runtime surface ordinal, RM_SmokeMaterialSurface.Ordinal; -1 none reads
+        /// as ordinary fire smoke). Neutral greys, light to dark; only weather dust keeps its sandy tint.</summary>
         public static void ColorOf(int material, out double r, out double g, out double b)
         {
             // `material` is the painted field's value: the runtime surface's ordinal (RM_SmokeMaterialSurface.Ordinal),
             // which differs from the kernel enum's order (blind round of 1ad125a7: grass painted as tar)
-            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass)) { r = 0.80; g = 0.79; b = 0.74; return; }   // thin, pale grass smoke
-            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) { r = 0.10; g = 0.09; b = 0.08; return; }     // a dense black tar bank
-            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast)) { r = 0.30; g = 0.28; b = 0.26; return; }   // sooty blast smoke
+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass)) { r = 0.80; g = 0.80; b = 0.80; return; }   // thin, pale grass smoke
+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) { r = 0.42; g = 0.42; b = 0.42; return; }     // a dense dark tar bank: the darkest grey; not black, so a bank still shows over dark rock
+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast)) { r = 0.47; g = 0.47; b = 0.47; return; }   // sooty blast smoke
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Weather)) { r = 0.66; g = 0.60; b = 0.52; return; } // a dusty weather bank
-            r = 0.48; g = 0.47; b = 0.46;                                                                                          // ordinary fire smoke
+            r = 0.54; g = 0.54; b = 0.54;                                                                                          // ordinary fire smoke
+        }
+
+        /// <summary>How bright the smoke paints under the sky's glow (0 night .. 1 noon): drawn after the light, the smoke
+        /// takes the day's brightness here and never its hue.</summary>
+        public static double Brightness(double skyGlow) =>
+            NightBrightness + (1.0 - NightBrightness) * Math.Max(0.0, Math.Min(1.0, skyGlow));
+
+        /// <summary>The two materials one cell paints and their shares (share1 + share2 = 1): every cell of the 3 x 3
+        /// neighbourhood votes for its material with its shown density, the centre twice. A cell inside one kind of smoke
+        /// paints that kind alone (share1 = 1, m2 = m1); a cell at the meeting of two kinds paints both.</summary>
+        public static void Mix(int[] materials, double[] shown, out int m1, out double share1, out int m2, out double share2)
+        {
+            // materials/shown: 9 cells, index 4 the centre; a cell with no smoke has shown 0
+            double w1 = 0, w2 = 0;
+            m1 = materials[4]; m2 = materials[4];
+            // one pass for the best material, one for the second (at most 9 distinct values: no allocation)
+            for (int i = 0; i < 9; i++)
+            {
+                double w = Weight(materials, shown, materials[i]);
+                if (w > w1 || (w == w1 && materials[i] < m1 && w > 0)) { w1 = w; m1 = materials[i]; }
+            }
+            for (int i = 0; i < 9; i++)
+            {
+                if (materials[i] == m1) continue;
+                double w = Weight(materials, shown, materials[i]);
+                if (w > w2 || (w == w2 && materials[i] < m2 && w > 0)) { w2 = w; m2 = materials[i]; }
+            }
+            if (!(w2 > 0)) { m2 = m1; share1 = 1.0; share2 = 0.0; return; }
+            share1 = w1 / (w1 + w2);
+            share2 = w2 / (w1 + w2);
+        }
+
+        private static double Weight(int[] materials, double[] shown, int m)
+        {
+            double w = 0;
+            for (int i = 0; i < 9; i++)
+                if (materials[i] == m && shown[i] > IgnitionMath.VisibleThreshold) w += i == 4 ? 2.0 * shown[i] : shown[i];
+            return w;
+        }
+
+        /// <summary>A stable hash of a cell to [0, 1) (k picks one of several independent draws).</summary>
+        public static double Hash01(int x, int z, int k)
+        {
+            unchecked
+            {
+                uint v = (uint)(x * 73856093) ^ (uint)(z * 19349663) ^ (uint)(k * 83492791);
+                v ^= v >> 13; v *= 0x5bd1e995u; v ^= v >> 15; v *= 0x27d4eb2du; v ^= v >> 16;
+                return (v & 0xFFFFFF) / 16777216.0;
+            }
+        }
+
+        /// <summary>One cell's soft cloud quad: a little larger than the cell and jittered by the cell (stable between
+        /// rebuilds), so neighbouring clouds overlap into one bank instead of a grid. flipU/flipV mirror the texture.</summary>
+        public static void CloudQuad(int x, int z, out double x1, out double z1, out double x2, out double z2, out bool flipU, out bool flipV)
+        {
+            double grow = 0.35 + 0.25 * Hash01(x, z, 1), ox = -0.2 + 0.4 * Hash01(x, z, 2), oz = -0.2 + 0.4 * Hash01(x, z, 3);
+            x1 = x - grow + ox; x2 = x + 1 + grow + ox;
+            z1 = z - grow + oz; z2 = z + 1 + grow + oz;
+            flipU = Hash01(x, z, 4) < 0.5;
+            flipV = Hash01(x, z, 5) < 0.5;
+        }
+
+        /// <summary>The part of a quad that lies in a section rectangle [rx1, rx2) x [rz1, rz2), with the texture coordinates of
+        /// that part (u0..u1, v0..v1 across x and z). False when nothing of the quad lies in it.</summary>
+        public static bool Clip(double x1, double z1, double x2, double z2, bool flipU, bool flipV,
+                                double rx1, double rz1, double rx2, double rz2,
+                                out double cx1, out double cz1, out double cx2, out double cz2,
+                                out double u0, out double u1, out double v0, out double v1)
+        {
+            cx1 = Math.Max(x1, rx1); cx2 = Math.Min(x2, rx2);
+            cz1 = Math.Max(z1, rz1); cz2 = Math.Min(z2, rz2);
+            u0 = u1 = v0 = v1 = 0;
+            if (!(cx2 > cx1) || !(cz2 > cz1)) return false;
+            u0 = (cx1 - x1) / (x2 - x1); u1 = (cx2 - x1) / (x2 - x1);
+            v0 = (cz1 - z1) / (z2 - z1); v1 = (cz2 - z1) / (z2 - z1);
+            if (flipU) { u0 = 1 - u0; u1 = 1 - u1; }
+            if (flipV) { v0 = 1 - v0; v1 = 1 - v1; }
+            return true;
         }
     }
 }

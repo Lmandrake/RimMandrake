@@ -335,17 +335,21 @@ namespace RimMandrake.Ignition.SelfTest
             {
                 // plan.md §Plumes: paint the same sampled density used by breath, eye effects and sight (smokeHead); loose
                 // puffs overhead and a room's roof layer show fainter; grass reads light, tar dark
-                TestRunner.AssertEqual(0, RM_SmokePaint.Level(RM_SmokePaint.Shown(0.0, 0.0, 0.0)), "clean air paints nothing");
-                TestRunner.AssertEqual(0, RM_SmokePaint.Level(IgnitionMath.VisibleThreshold * 0.5), "below the visible threshold paints nothing");
-                TestRunner.AssertTrue(RM_SmokePaint.Level(IgnitionMath.VisibleThreshold * 2) >= 1, "a visible trace paints");
-                int last = 0;
-                for (double d = 0.0; d <= 2.0; d += 0.01)
+                int Sf(SmokeMaterialKind k) => RM_SmokeMaterialSurface.Ordinal(k);
+                int grass = Sf(SmokeMaterialKind.Grass);
+                TestRunner.AssertEqual(0, RM_SmokePaint.Level(RM_SmokePaint.Opacity(RM_SmokePaint.Shown(0.0, 0.0, 0.0), grass)), "clean air paints nothing");
+                TestRunner.AssertEqual(0, RM_SmokePaint.Level(RM_SmokePaint.Opacity(IgnitionMath.VisibleThreshold * 0.5, grass)), "below the visible threshold paints nothing");
+                TestRunner.AssertTrue(RM_SmokePaint.Level(RM_SmokePaint.Opacity(IgnitionMath.VisibleThreshold * 2, grass)) >= 1, "a visible trace paints");
+                foreach (int m in new[] { -1, grass, Sf(SmokeMaterialKind.Tar), Sf(SmokeMaterialKind.Blast), Sf(SmokeMaterialKind.Weather) })
                 {
-                    int l = RM_SmokePaint.Level(d);
-                    TestRunner.AssertTrue(l >= last && l <= RM_SmokePaint.Levels, $"the paint level rises with density and is bounded: {d:G3} -> {l}");
-                    last = l;
+                    int last = 0;
+                    for (double d = 0.0; d <= 4.0; d += 0.01)
+                    {
+                        int l = RM_SmokePaint.Level(RM_SmokePaint.Opacity(d, m));
+                        TestRunner.AssertTrue(l >= last && l <= RM_SmokePaint.Levels, $"the paint level rises with density and is bounded: material {m}, {d:G3} -> {l}");
+                        last = l;
+                    }
                 }
-                TestRunner.AssertEqual(RM_SmokePaint.Levels, RM_SmokePaint.Level(1.0), "a dense bank paints at full strength");
                 TestRunner.AssertNear(0.3, RM_SmokePaint.Shown(0.3, 0.0, 0.0), 1e-12, "the head sample itself is what paints");
                 TestRunner.AssertTrue(RM_SmokePaint.Shown(0.0, 0.5, 0.0) > 0 && RM_SmokePaint.Shown(0.0, 0.5, 0.0) < 0.5, "overhead puffs show, fainter");
                 TestRunner.AssertTrue(RM_SmokePaint.Shown(0.0, 0.0, 0.5) > 0 && RM_SmokePaint.Shown(0.0, 0.0, 0.5) < 0.5, "a room's roof layer shows, fainter");
@@ -353,13 +357,105 @@ namespace RimMandrake.Ignition.SelfTest
                 double Lum(int m) { RM_SmokePaint.ColorOf(m, out double r, out double g, out double b); return 0.3 * r + 0.59 * g + 0.11 * b; }
                 // the painted field holds the runtime surface's ordinal (RM_SmokeMaterialSurface), not the kernel enum: the
                 // blind round of 1ad125a7 read grass smoke painted as tar and tar as ordinary smoke
-                int Sf(SmokeMaterialKind k) => RM_SmokeMaterialSurface.Ordinal(k);
                 TestRunner.AssertTrue(Lum(Sf(SmokeMaterialKind.Tar)) < Lum(Sf(SmokeMaterialKind.OrdinaryFire))
                                       && Lum(Sf(SmokeMaterialKind.OrdinaryFire)) < Lum(Sf(SmokeMaterialKind.Grass)),
                                       "a thin grass plume reads light, a tar bank dark");
                 foreach (SmokeMaterialKind k in new[] { SmokeMaterialKind.Grass, SmokeMaterialKind.Tar, SmokeMaterialKind.Blast, SmokeMaterialKind.Weather })
                     TestRunner.AssertTrue(Math.Abs(Lum(Sf(k)) - Lum(Sf(SmokeMaterialKind.OrdinaryFire))) > 0.05, $"{k} paints its own colour, not ordinary smoke's");
                 TestRunner.AssertNear(Lum(Sf(SmokeMaterialKind.OrdinaryFire)), Lum(-1), 1e-12, "no material reads as ordinary fire smoke");
+            });
+            t.RunCase("game_rules/smoke_paint_broad_plume_thins_downwind", () =>
+            {
+                // second-look staging fault 3: a broad grass fire's plume (head density 2.46, 2.21, 1.63, 0.92 at 1, 3, 6 and
+                // 10 cells downwind, read live) painted one flat top step and thinned only at its far end
+                int grass = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass);
+                double[] plume = { 2.46, 2.21, 1.63, 0.92, 0.35, 0.05 };
+                for (int k = 1; k < plume.Length; k++)
+                {
+                    int near = RM_SmokePaint.Level(RM_SmokePaint.Opacity(plume[k - 1], grass));
+                    int far = RM_SmokePaint.Level(RM_SmokePaint.Opacity(plume[k], grass));
+                    TestRunner.AssertTrue(far < near, $"the plume paints thinner downwind: {plume[k - 1]} -> level {near}, {plume[k]} -> level {far}");
+                }
+                TestRunner.AssertTrue(RM_SmokePaint.Opacity(4.0, grass) > RM_SmokePaint.Opacity(2.0, grass), "no flat top: denser smoke still paints thicker");
+            });
+            t.RunCase("game_rules/smoke_paint_stays_grey_after_the_light", () =>
+            {
+                // second-look staging fault 4: under the red-sun sky and firelight the darker paints read as orange glow;
+                // the smoke is drawn after the game's light, in neutral greys, and daylight changes only its brightness
+                TestRunner.AssertTrue(RM_SmokePaint.PaintAfterLight, "the smoke is drawn after the game's light (a post-light shader)");
+                foreach (SmokeMaterialKind k in new[] { SmokeMaterialKind.Grass, SmokeMaterialKind.Tar, SmokeMaterialKind.Blast, SmokeMaterialKind.OrdinaryFire })
+                {
+                    RM_SmokePaint.ColorOf(RM_SmokeMaterialSurface.Ordinal(k), out double r, out double g, out double b);
+                    TestRunner.AssertTrue(Math.Abs(r - g) <= 0.01 && Math.Abs(g - b) <= 0.01 && Math.Abs(r - b) <= 0.01, $"{k} smoke is a neutral grey, not warm: {r:F2} {g:F2} {b:F2}");
+                }
+                TestRunner.AssertNear(1.0, RM_SmokePaint.Brightness(1.0), 1e-12, "full daylight paints the colour itself");
+                TestRunner.AssertNear(RM_SmokePaint.NightBrightness, RM_SmokePaint.Brightness(0.0), 1e-12, "a dark night dims it");
+                TestRunner.AssertTrue(RM_SmokePaint.Brightness(0.5) > RM_SmokePaint.Brightness(0.2) && RM_SmokePaint.NightBrightness > 0, "brightness follows the sky and never goes black");
+            });
+            t.RunCase("game_rules/smoke_paint_tar_bank_reads_dense", () =>
+            {
+                // second-look staging fault 6: the tar source (head density 0.22) painted only a faint brown stain; soot-rich
+                // tar is optically thick, so its bank reads dense and dark
+                int tar = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar), grass = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass);
+                TestRunner.AssertTrue(RM_SmokePaint.Opacity(0.22, tar) >= RM_SmokePaint.Opacity(0.88, grass), $"tar at its source paints as thick as grass smoke four times as dense: {RM_SmokePaint.Opacity(0.22, tar):F2} vs {RM_SmokePaint.Opacity(0.88, grass):F2}");
+                TestRunner.AssertTrue(RM_SmokePaint.Level(RM_SmokePaint.Opacity(0.22, tar)) >= RM_SmokePaint.Levels / 2, "a tar bank paints at least half strength at its source");
+                TestRunner.AssertTrue(RM_SmokePaint.Level(RM_SmokePaint.Opacity(0.069, tar)) < RM_SmokePaint.Level(RM_SmokePaint.Opacity(0.22, tar)), "and it still thins downwind");
+            });
+            t.RunCase("game_rules/smoke_paint_two_kinds_meet_softly", () =>
+            {
+                // second-look staging fault 5: a cell painted only its dominant material, so grass and tar smoke met in a hard
+                // straight edge; a cell mixes the materials of its neighbourhood
+                int grass = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass), tar = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar);
+                double ShareOfTar(int x)
+                {
+                    var mats = new int[9]; var shown = new double[9];
+                    for (int dz = -1; dz <= 1; dz++)
+                        for (int dx = -1; dx <= 1; dx++)
+                        {
+                            int i = (dz + 1) * 3 + dx + 1;
+                            mats[i] = x + dx < 10 ? grass : tar;
+                            shown[i] = 0.8;
+                        }
+                    RM_SmokePaint.Mix(mats, shown, out int m1, out double s1, out int m2, out double s2);
+                    TestRunner.AssertNear(1.0, s1 + s2, 1e-12, "the two shares make the whole");
+                    return (m1 == tar ? s1 : 0) + (m2 == tar && m2 != m1 ? s2 : 0);
+                }
+                TestRunner.AssertNear(0.0, ShareOfTar(5), 1e-12, "inside the grass smoke: grass alone");
+                TestRunner.AssertNear(1.0, ShareOfTar(14), 1e-12, "inside the tar smoke: tar alone");
+                double a = ShareOfTar(9), b = ShareOfTar(10);
+                TestRunner.AssertTrue(a > 0.15 && a < 0.5 && b > 0.5 && b < 0.85, $"at the meeting both kinds paint: tar share {a:F2} then {b:F2}");
+            });
+            t.RunCase("game_rules/smoke_paint_sections_meet_without_seams", () =>
+            {
+                // second-look staging fault 2: hard straight seams every 17 cells (the map sections): a cloud of one section
+                // overhung its neighbour, and the order in which sections draw changed what showed. Each cloud is clipped to
+                // the section that draws it; a section also draws its neighbours' clipped clouds: every pixel belongs to one
+                // section, and the pieces of a cloud tile it exactly with continuous texture coordinates
+                const int Sec = 17;
+                TestRunner.AssertTrue(RM_SmokePaint.MaxReach < 1.0, "a cloud reaches under one cell past its own: a section draws its own cells and one ring around");
+                for (int z = 10; z < 40; z++)
+                    for (int x = 10; x < 40; x++)
+                    {
+                        RM_SmokePaint.CloudQuad(x, z, out double x1, out double z1, out double x2, out double z2, out bool fu, out bool fv);
+                        TestRunner.AssertTrue(x1 >= x - RM_SmokePaint.MaxReach - 1e-9 && x2 <= x + 1 + RM_SmokePaint.MaxReach + 1e-9 && z1 >= z - RM_SmokePaint.MaxReach - 1e-9 && z2 <= z + 1 + RM_SmokePaint.MaxReach + 1e-9, $"cloud of ({x},{z}) within its reach");
+                        double area = 0;
+                        int pieces = 0;
+                        for (int sz = 0; sz < 3; sz++)
+                            for (int sx = 0; sx < 3; sx++)
+                            {
+                                double rx1 = sx * Sec, rz1 = sz * Sec, rx2 = rx1 + Sec, rz2 = rz1 + Sec;
+                                if (!RM_SmokePaint.Clip(x1, z1, x2, z2, fu, fv, rx1, rz1, rx2, rz2, out double cx1, out double cz1, out double cx2, out double cz2, out double u0, out double u1, out double v0, out double v1)) continue;
+                                pieces++;
+                                TestRunner.AssertTrue(cx1 >= rx1 && cx2 <= rx2 && cz1 >= rz1 && cz2 <= rz2, "a piece stays inside the section that draws it");
+                                // texture coordinates: the piece's own share of the quad, mirrored as the quad is
+                                double eu0 = (cx1 - x1) / (x2 - x1), eu1 = (cx2 - x1) / (x2 - x1);
+                                if (fu) { eu0 = 1 - eu0; eu1 = 1 - eu1; }
+                                TestRunner.AssertNear(eu0, u0, 1e-9, "u where the piece starts");
+                                TestRunner.AssertNear(eu1, u1, 1e-9, "u where the piece ends");
+                                area += (cx2 - cx1) * (cz2 - cz1);
+                            }
+                        TestRunner.AssertNear((x2 - x1) * (z2 - z1), area, 1e-9, $"the pieces of cloud ({x},{z}) tile it exactly ({pieces} pieces)");
+                    }
             });
             t.RunCase("game_rules/closed_eyes_use_their_own_protection", () =>
             {

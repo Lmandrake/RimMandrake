@@ -394,6 +394,18 @@ namespace RimMandrake.Ignition
             WriteHazard();
         }
 
+        /// <summary>A loaded game: rebuild the painted and breathed fields (smokeHead, smokeMaterial, the roof and overhead
+        /// layers, the hazard) from the saved puffs and room stores at once, so a paused, freshly loaded save shows its
+        /// smoke (second-look staging fault 1: nothing showed until the first air step, 60 ticks later). The save keeps
+        /// only the puffs and stores; this is the same write the air step does, with no step of the air.</summary>
+        internal void RebuildAirFieldsAfterLoad()
+        {
+            int keepPockets = pocketsBuiltTick;
+            BuildRooms(Now);
+            pocketsBuiltTick = keepPockets;   // the pocket schedule of the air step stays as it was saved
+            WriteAirFields();
+        }
+
         private void MarkPuffCells(RM_PlumeKernel k)
         {
             List<SmokePuff> puffs = k.Puffs;
