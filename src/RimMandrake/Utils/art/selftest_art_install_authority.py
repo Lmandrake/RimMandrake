@@ -41,6 +41,11 @@ def noisy(seed):
     return b.getvalue()
 
 
+# The verdict file of a delegated install must exist in the clone (art_guard.delegated_verdict): this selftest file
+# itself stands in for one.
+VERDICT = os.path.relpath(os.path.abspath(__file__), os.path.abspath(os.path.join(HERE, "..", "..", "..", "..")))
+
+
 class Fix:
     """A fixture ledger + slots. `pic(n)` makes picture n (in the store); `slot(n)` is a fresh texture path."""
 
@@ -104,7 +109,7 @@ def t_conductor_install_mints_no_owner_keep(F):
               "re-citing a Conductor ruling for the picture already live mints no owner keep (%s)" % rul[:20])
         # not protected: a later install by the pipeline (a mechanical --why install) replaces it
         s2 = F.pic()
-        r3 = L.install(F.mod, rel, s2, why="delegated: art verdict.json")
+        r3 = L.install(F.mod, rel, s2, why="delegated: art " + VERDICT)
         check(r3["status"] == "installed", "a Conductor install does not protect the picture against a later pipeline install (%s)" % rul[:20])
         # his keep ruling id beside a Conductor ruling: the install is his keep's; the event is not called a Conductor install
         s4, rel4 = F.pic(), F.slot()
@@ -205,7 +210,7 @@ def t_correct_keep_releases_conductor_only_keep(F):
         L.correct_keep(old3["id"], why=WHY, per_ruling=rul)
         check(not L.Index().protected(s3), "an event id names a Conductor-only keep too (%s)" % rul[:20])
         rel2 = F.slot()
-        check(L.install(F.mod, rel2, s, why="delegated: art verdict.json")["status"] == "installed",
+        check(L.install(F.mod, rel2, s, why="delegated: art " + VERDICT)["status"] == "installed",
               "a released picture installs again under the mechanical guards (%s)" % rul[:20])
 
 
@@ -338,7 +343,11 @@ def t_why_alone_install_reads_as_the_push_guard_reads(F):
     <verdict file>`; any other --why alone is refused at install, with that form named, and writes nothing (four runs
     met the refusal only at ./publish, after the whole check run: lesson 20261126T170653Z)."""
     L = F.L
-    for why in ("delegated: art: seam repair, judged PASS: verdicts.json", "the judge kept it", "delegated: art "):
+    # the last three: the first word is not a file in the clone, so the push guard would refuse the install (four
+    # lessons met that refusal only at ./publish; 2026-12-05 the oddu art: "delegated: art judge (rm-judge ...)")
+    for why in ("delegated: art: seam repair, judged PASS: verdicts.json", "the judge kept it", "delegated: art ",
+                "delegated: art judge (rm-judge) PASS", "delegated: art verdicts/nope.json kept",
+                "delegated: art ../../../../../etc/hostname kept"):
         rel, s = F.slot(), F.pic()
         n_before = len(L.read_events())
         ok, msg = refused(L.install, F.mod, rel, s, why=why)
@@ -346,7 +355,7 @@ def t_why_alone_install_reads_as_the_push_guard_reads(F):
               and len(L.read_events()) == n_before,
               f"a --why alone outside the delegated form is refused with both forms named ({why!r}): {msg}")
     rel, s = F.slot(), F.pic()
-    check(L.install(F.mod, rel, s, why="delegated: art verdicts/x.json the judge kept it")["status"] == "installed",
+    check(L.install(F.mod, rel, s, why="delegated: art " + VERDICT + " the judge kept it")["status"] == "installed",
           "a --why alone in the delegated form installs")
     rel, s = F.slot(), F.pic()
     check(L.install(F.mod, rel, s, reason="script:src/RimMandrake/Utils/art/art.py", why="a mechanical copy")["status"]
@@ -393,7 +402,7 @@ def t_install_refuses_tracked_slot_missing_on_disk(F):
     subprocess.run(g + ["commit", "-q", "-m", "fixture slot"], check=True)
     dest.unlink()
     n_before = len(L.read_events())
-    ok, msg = refused(L.install, F.mod, rel, new, why="delegated: art verdicts/x.json kept")
+    ok, msg = refused(L.install, F.mod, rel, new, why="delegated: art " + VERDICT + " kept")
     check(ok and "scratch_clone.py shape . --full" in msg and len(L.read_events()) == n_before and not dest.exists(),
           f"an install over a tracked slot that is absent on disk is refused with its repair, writing nothing: {msg}")
     data = noisy(901)
@@ -403,13 +412,13 @@ def t_install_refuses_tracked_slot_missing_on_disk(F):
     check(not L.store_has(incoming), "fixture: incoming --file PNG is absent from the store")
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
-        rc = art.main(["install", F.mod, rel, "--file", str(src), "--why", "delegated: art verdicts/x.json kept"])
+        rc = art.main(["install", F.mod, rel, "--file", str(src), "--why", "delegated: art " + VERDICT + " kept"])
     check(rc == 2 and "REFUSED" in out.getvalue() and "scratch_clone.py shape . --full" in out.getvalue(),
           "install --file refuses the missing tracked slot with its repair")
     check(not L.store_has(incoming) and len(L.read_events()) == n_before and not dest.exists(),
           "a missing tracked slot refusal leaves the store, ledger and texture path unchanged")
     rel2 = F.slot()
-    check(L.install(F.mod, rel2, new, why="delegated: art verdicts/x.json kept")["status"] == "installed",
+    check(L.install(F.mod, rel2, new, why="delegated: art " + VERDICT + " kept")["status"] == "installed",
           "an install into a slot git does not track still installs (a new texture)")
 
 

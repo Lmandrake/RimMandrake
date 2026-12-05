@@ -78,19 +78,7 @@ def delegated_verdict(ev: dict):
     authority, so such an install is held to the mechanical rule: it may not displace an owner-kept picture."""
     if ev.get("reason") != "agent-why":
         return None
-    why = (ev.get("why") or "").strip()
-    if not why.startswith(DELEGATED_ART):
-        return None
-    tok = why[len(DELEGATED_ART):].strip().split()
-    if not tok:
-        return None
-    root = L.REPO_ROOT.resolve()
-    p = (root / tok[0]).resolve()
-    try:
-        p.relative_to(root)
-    except ValueError:
-        return None
-    return p if p.is_file() else None
+    return L.delegated_verdict_file(ev.get("why") or "")
 
 
 ENFORCE_MARKS_FROM = "2026-10-26T19:06:00-0700"      # owner card: newest mark wins (X = delete + ban since 19:54)

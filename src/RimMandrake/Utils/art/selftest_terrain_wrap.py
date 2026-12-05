@@ -204,7 +204,7 @@ def t_install_refuses_framed_repeating_terrain(d):
         L.store_put_bytes(data)
         return L.sha256_bytes(data), data
 
-    mod, why = "src/FixtureMod", "delegated: art selftest"
+    mod, why = "src/FixtureMod", "delegated: art " + os.path.relpath(os.path.abspath(__file__), os.path.join(HERE, "..", "..", "..", ".."))
     s_framed, data_framed = pic(framed_of(tileable(seed=5)))
     try:
         L.install(mod, "Terrain/Surfaces/Ground.png", s_framed, why=why)

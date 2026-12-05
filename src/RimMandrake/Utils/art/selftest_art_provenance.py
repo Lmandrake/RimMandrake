@@ -18,6 +18,8 @@ from io import BytesIO
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# a delegated --why names a verdict file that exists in the clone (artledger.delegated_verdict_file): this file
+WHY = "delegated: art " + str(Path(__file__).resolve().relative_to(HERE.parents[3]))
 FAILS = []
 
 
@@ -75,7 +77,7 @@ def main():
 
     # --why alone: grants nothing -> refused over the kept picture
     try:
-        L.install(mod, rel, sb, why="delegated: art verdict.json")
+        L.install(mod, rel, sb, why=WHY)
         check(False, "--why alone may not displace an owner-kept picture")
     except L.Refused as e:
         check("owner-KEPT" in str(e) and "agent --why" in str(e), "--why alone may not displace an owner-kept picture")
@@ -99,10 +101,10 @@ def main():
 
     # --why alone on an unprotected slot: installs under mechanical guards, no ruling
     rel2 = "Things/Tank/Other.png"
-    r = L.install(mod, rel2, sc, why="delegated: art verdict.json")
+    r = L.install(mod, rel2, sc, why=WHY)
     idx = L.Index()
     live2 = idx.live[(mod, rel2)]
-    check(r["status"] == "installed" and "ruling_id" not in live2 and live2.get("why") == "delegated: art verdict.json"
+    check(r["status"] == "installed" and "ruling_id" not in live2 and live2.get("why") == WHY
           and live2.get("reason") == "agent-why" and not idx.protected(sc),
           "--why alone installs on a free slot, records why, and protects nothing")
     try:

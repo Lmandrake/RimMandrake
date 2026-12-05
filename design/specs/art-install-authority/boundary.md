@@ -38,7 +38,8 @@ The tests are in `src/RimMandrake/Utils/art/selftest_art_install_authority.py`.
 - **correct-keep-by-event-id-releases-install-said.** `correct_keep` by event id releases an install's keep that carries
   `said` alone, when the `--why` names that install by its event id or its picture sha. By picture it still refuses.
 - **why-alone-install-reads-as-the-push-guard-reads.** An install whose only authority is `--why` must read
-  `delegated: art <verdict file>`, the form the push guard accepts. Any other `--why` alone is refused at install, the
+  `delegated: art <verdict file>`, the form the push guard accepts, and its first word must be a file inside the clone
+  (one test, `artledger.delegated_verdict_file`, for both). Any other `--why` alone is refused at install, the
   refusal names that form and `--reason script:<writer>`, and nothing is written. A `--why` beside another authority or
   a mechanical `--reason` is not read for its form.
 - **install-refuses-tracked-slot-missing-on-disk.** An install whose texture file is absent on disk but tracked by git

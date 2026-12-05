@@ -10,3 +10,5 @@ item: JUNK_RESKIN_REDO_REDRAW_NINE_LIVES
 home: skills/rimworld-review-sheets
 home: skills/rimworld-art-evaluation/references/traps.md
 home: skills/generating-rimworld-sprites
+
+Fixed 2026-12-05 (RIMMANDRAKE_REMAKE_ODDU_OPEN_CLOSED_NO_FACINGS_HYDROCARBON_INEDIBLE): art.py install now refuses a --why alone whose first word after 'delegated: art ' is not a file in the clone, with the same test the push guard uses (artledger.delegated_verdict_file). Write the verdict file before the install.

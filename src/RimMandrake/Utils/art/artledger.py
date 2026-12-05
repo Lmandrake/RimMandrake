@@ -1681,15 +1681,36 @@ CONDUCTOR_RULINGS = ("CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM", "RIMMANDRAKE_EN
 DELEGATED_ART = "delegated: art "   # a --why alone: `delegated: art <verdict file> ...` (art_guard.delegated_verdict)
 
 
+def delegated_verdict_file(why: str) -> Path | None:
+    """The verdict file that a `delegated: art <verdict file> ...` --why names: its first word after the prefix, a file
+    inside this clone. None when the --why is not in that form or the file is absent. One source for the install door
+    (validate_standalone_install_why) and the push guard (art_guard.delegated_verdict)."""
+    text = (why or "").strip()
+    if not text.startswith(DELEGATED_ART):
+        return None
+    tok = text[len(DELEGATED_ART):].strip().split()
+    if not tok:
+        return None
+    root = REPO_ROOT.resolve()
+    p = (root / tok[0]).resolve()
+    try:
+        p.relative_to(root)
+    except ValueError:
+        return None
+    return p if p.is_file() else None
+
+
 def validate_standalone_install_why(why: str) -> None:
-    """Check the delegated form that the push guard accepts for a standalone install reason."""
+    """Check the delegated form that the push guard accepts for a standalone install reason: the same test
+    (delegated_verdict_file), so an install the guard would refuse at push is refused here, before anything is written."""
     text = why.strip()
     if not text:
         raise Refused("--why needs the agent's reason in its own words")
-    if not (text.startswith(DELEGATED_ART) and text[len(DELEGATED_ART):].strip()):
+    if delegated_verdict_file(text) is None:
         raise Refused(f"a --why alone passes the push guard only as '{DELEGATED_ART}<verdict file>' (the committed "
-                      f"verdict file's repo path as the first word, then your words), got {text[:60]!r}. A "
-                      f"mechanical copy takes --reason script:<repo path of the writer> beside the --why")
+                      f"verdict file's repo path as the first word, then your words; the file must exist in this "
+                      f"clone: write it first), got {text[:60]!r}. A mechanical copy takes --reason script:<repo path "
+                      f"of the writer> beside the --why")
 
 
 def conductor_only_authority(owner_said=None, by_card=None, per_ruling=None) -> bool:
