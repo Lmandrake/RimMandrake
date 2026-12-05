@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "00180d95c2ff8b0f690d0b825b75cfe272e225549cadfc248536b48fb546dc1a",
+  "body_sha256": "bbe2201432a6ac9ea5de459e3439803c6b0d4ee1497bb75149f1cbb95c08336c",
   "reducer": 1,
   "shards": {
    "BACKFILL": 52164,
@@ -15,7 +15,8 @@
    "HOLDER.run-1796443741": 4008,
    "HOLDER.run-1796467536": 1105,
    "HOLDER.run-1796468305": 1395,
-   "HOLDER.run-1796472016": 5013
+   "HOLDER.run-1796472016": 5013,
+   "HOLDER.run-1796485351": 1070
   }
  },
  "state": {
@@ -221,11 +222,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1796472016",
-   "done": "visit 3 exit reads met: reader fix ac2c236fb2c (+reader test 9a85facb07); walk_stage bare-rebuild fix (stations guard, load step); walk save IGNITION_0.1.0_WALK_LABELLED on ArchBig, 4 signs, READY; fresh judge look PASS on plumes (LOOK-Ignition-live_game-2-0dce60)",
-   "next": "Conductor reads visit_3/SUMMARY.md and advances to pre_human with --steward-confirms",
-   "ruled_out": "the REBUILT walk save as his walk (bare map: the scene cleared its stations before the keeper was saved)",
-   "ts": "2026-12-05T14:58:12Z"
+   "by": "HOLDER.run-1796485351",
+   "done": "batch fix of visit 3 open set: RIMMANDRAKE_FIX_KRANNOCK_GNAW_JOB_NRE_ON_ONE_SEVEN fixed ef4016d9 (EnvironmentalHazards gnaw job guard after own tree fall), fresh read PASS + test-gap repair cbd71cb5, closed 64dc948f; early look already resolved 726c61104f4; build_match check --mod Ignition: 0 scenes to rerun",
+   "next": "Dispatch tick launches in-game visit 3 counted pass on the redeployed small list; its walk_stage first-exception read is the Krannock fix live reading",
+   "ruled_out": "none new",
+   "ts": "2026-12-05T15:55:29Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -317,7 +318,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 212,
+  "events": 214,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -658,7 +659,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-05T15:44:07Z",
+   "last": "2026-12-05T15:55:29Z",
    "lease": "run-1796485351",
    "released": false,
    "token": 16
@@ -693,7 +694,8 @@
    "HOLDER.run-1796443741",
    "HOLDER.run-1796467536",
    "HOLDER.run-1796468305",
-   "HOLDER.run-1796472016"
+   "HOLDER.run-1796472016",
+   "HOLDER.run-1796485351"
   ],
   "spend_tokens": 0,
   "spend_usd": 0.0,

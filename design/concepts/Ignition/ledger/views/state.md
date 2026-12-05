@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":21960,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013} body_sha256=75751f7d2f90d3d9838c6571550570d53877af67de685223f4f79befc037368e -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":21960,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070} body_sha256=a36b748b431031818ac0a0ead0d108e5fbfef451931cf7a8b54cb9c73e5e9f48 -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 212 events in 13 shards · reducer 1
-holder lease run-1796485351, token 16, last active 2026-12-05T15:44:07Z
+version 0.1.0 · stage in_game · 214 events in 14 shards · reducer 1
+holder lease run-1796485351, token 16, last active 2026-12-05T15:55:29Z
 holder session b09f3884-ce87-4e75-a024-187013895009, context 519579 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1796472016, 2026-12-05T14:58:12Z)
-- done: visit 3 exit reads met: reader fix ac2c236fb2c (+reader test 9a85facb07); walk_stage bare-rebuild fix (stations guard, load step); walk save IGNITION_0.1.0_WALK_LABELLED on ArchBig, 4 signs, READY; fresh judge look PASS on plumes (LOOK-Ignition-live_game-2-0dce60)
-- next: Conductor reads visit_3/SUMMARY.md and advances to pre_human with --steward-confirms
-- ruled out: the REBUILT walk save as his walk (bare map: the scene cleared its stations before the keeper was saved)
+## Last checkpoint (HOLDER.run-1796485351, 2026-12-05T15:55:29Z)
+- done: batch fix of visit 3 open set: RIMMANDRAKE_FIX_KRANNOCK_GNAW_JOB_NRE_ON_ONE_SEVEN fixed ef4016d9 (EnvironmentalHazards gnaw job guard after own tree fall), fresh read PASS + test-gap repair cbd71cb5, closed 64dc948f; early look already resolved 726c61104f4; build_match check --mod Ignition: 0 scenes to rerun
+- next: Dispatch tick launches in-game visit 3 counted pass on the redeployed small list; its walk_stage first-exception read is the Krannock fix live reading
+- ruled out: none new
 
 ## Open findings (11)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -100,6 +100,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 212 events (views/history.md; never read whole)
+- the full history: 214 events (views/history.md; never read whole)
 
-cursor: t=2026-12-05T15:44:07Z.1796485447268762487 (modledger.py since --mod Ignition t=2026-12-05T15:44:07Z.1796485447268762487 prints what changed after this packet)
+cursor: t=2026-12-05T15:55:29Z.1796486129828749243 (modledger.py since --mod Ignition t=2026-12-05T15:55:29Z.1796486129828749243 prints what changed after this packet)
