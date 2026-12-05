@@ -264,13 +264,72 @@ def t_pool_reuse_respects_an_item_named_by_the_old_path():
                   "pool reuse leaves a clone named through the old path even when the item is held")
 
 
+def t_reuse_ignores_archive_tags():
+    with tempfile.TemporaryDirectory(prefix="pool_tags_") as tmp:
+        base = Path(tmp)
+        origin = base / "origin.git"
+        git(base, "init", "-q", "--bare", "-b", "main", str(origin))
+        root = base / "pool"
+        c = root / "idle"
+        root.mkdir()
+        git(base, "clone", "-q", str(origin), str(c))
+        git(c, "config", "user.email", "t@example.invalid")
+        git(c, "config", "user.name", "t")
+        (c / "a.txt").write_text("a\n")
+        git(c, "add", "a.txt")
+        git(c, "commit", "-q", "-m", "a")
+        git(c, "push", "-q", "origin", "HEAD:main")
+        git(c, "fetch", "-q")
+        for i in range(3):          # archive tags whose commits no remote holds, the branch level with origin
+            git(c, "checkout", "-q", "-B", "side", "origin/main")
+            (c / f"arch{i}.txt").write_text(f"{i}\n")
+            git(c, "add", f"arch{i}.txt")
+            git(c, "commit", "-q", "-m", f"archived {i}")
+            git(c, "tag", f"archive/dirty/agent-{i}", "HEAD")
+        git(c, "checkout", "-q", "-B", "main", "origin/main")
+        git(c, "branch", "-q", "-D", "side")
+        cherries = []
+        real_run = subprocess.run
+
+        def counting(argv, *a, **k):
+            if argv[:2] == ["git", "cherry"]:
+                cherries.append(argv[-1])
+            return real_run(argv, *a, **k)
+        with patch.object(sc.subprocess, "run", counting):
+            strict = sc.clone_unpushed(c, strict=True)
+        check(strict == [] and cherries == [],
+              f"reuse-ignores-archive-tags: tag-only commits block no reuse and cost no git cherry: {strict}, {cherries}")
+        check(sc.clone_unpushed(c) == ["commits"], "reuse-ignores-archive-tags: the pool alarm still counts a tag-only commit")
+        dest = root / "next"
+        with patch.dict(os.environ, {"RM_OBJSTORE": str(origin)}), patch.object(sc, "pool_root", return_value=root), \
+                patch.object(sc, "pool_state_files", return_value=[]), \
+                patch.object(sc, "clone_idle_s", return_value=sc.POOL_IDLE_S), \
+                patch.object(sc, "clone_in_use", return_value=False), patch.object(sc, "refresh"), \
+                patch.object(sc, "set_identity"):
+            reused = sc.pool_reuse(dest)
+        kept = git(dest, "tag", "-l", "archive/*").split() if reused else []
+        check(reused == dest and len(kept) == 3 and git(dest, "cat-file", "-t", "archive/dirty/agent-2") == "commit",
+              f"reuse-ignores-archive-tags: the reuse keeps every tag, so no tag-only commit is lost: {reused}, {kept}")
+        git(dest, "checkout", "-q", "-B", "main", "origin/main")
+        (dest / "b.txt").write_text("b\n")
+        git(dest, "add", "b.txt")
+        git(dest, "commit", "-q", "-m", "on the branch")
+        check(sc.clone_unpushed(dest, strict=True) == ["commits"],
+              "reuse-ignores-archive-tags: a branch commit no remote holds still blocks a reuse")
+        git(dest, "checkout", "-q", "--detach", "HEAD")
+        git(dest, "branch", "-q", "-f", "main", "origin/main")
+        check(sc.clone_unpushed(dest, strict=True) == ["commits"],
+              "reuse-ignores-archive-tags: a detached HEAD's commit no remote holds still blocks a reuse")
+
+
 def main() -> int:
     for t in (t_a_pool_of_normal_clones_with_free_disk_is_admitted, t_a_near_full_disk_refuses_a_new_clone,
               t_the_clone_count_limit_still_refuses, t_the_floor_is_the_disk_low_line,
               t_an_unreadable_floor_refuses_by_name, t_an_invalid_floor_override_refuses_by_name,
               t_a_reading_under_the_floor_is_a_breach,
               t_a_reused_clone_sheds_what_the_last_run_left, t_pool_reuse_sheds_the_clone,
-              t_the_sense_reading_walks_few_clones_a_pass, t_pool_reuse_respects_an_item_named_by_the_old_path):
+              t_the_sense_reading_walks_few_clones_a_pass, t_pool_reuse_respects_an_item_named_by_the_old_path,
+              t_reuse_ignores_archive_tags):
         try:
             t()
         except Exception as e:  # noqa: BLE001  a test that raises is a red, named

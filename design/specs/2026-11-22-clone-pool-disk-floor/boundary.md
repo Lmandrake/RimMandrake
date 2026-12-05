@@ -67,5 +67,13 @@ in `src/RimMandrake/Utils/selftest_pool_floor.py`.
 - **the-sense-reading-walks-few-clones-a-pass.** `pool_reading(cached_sizes=True)` walks each clone with no size on
   record, each size older than `SIZE_MAX_AGE_S`, and the `SIZE_WALKS_PER_PASS` oldest of the rest. It uses no size older
   than `SIZE_MAX_AGE_S`. The count, the free space and the git readings stay live. Every other caller walks every clone.
+- **reuse-ignores-archive-tags.** The reuse check (`clone_unpushed(strict=True)`) counts the commits that a branch or
+  HEAD reaches and no remote holds. A commit that only a tag reaches does not block a reuse and costs no `git cherry`,
+  because `pool_reuse` resets only the branch and keeps every tag. A branch commit or a detached HEAD commit that no
+  remote holds still blocks a reuse. The pool alarm (not strict) still counts a tag-only commit, because an evicted
+  clone loses its tags. Measured 2026-12-05 on SteveDesktop: a clean-branch pool clone with 130 archive tags took
+  about 19 min for each launch (about 9 s for each `git cherry`). Archmagi's `list_dispatch` tick ran these launches over
+  ssh, one after another: one tick took 1 h 38 min, and the deadman read `ticks.jsonl` as 5260 s old. After the fix,
+  the same check on the same clone took 0.3 s.
 
 Later lists beside this page: `polish.md`.

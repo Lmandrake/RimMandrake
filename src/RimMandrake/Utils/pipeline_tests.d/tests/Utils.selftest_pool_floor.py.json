@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_pool_floor.py",
+  "seconds": 4,
+  "inputs": [
+    "src/RimMandrake/Utils/scratch_clone.py",
+    "design/specs/2026-11-22-clone-pool-disk-floor/boundary.md"
+  ],
+  "_why": "the pool page's promises, reuse-ignores-archive-tags among them: a regression made each SteveDesktop launch take about 19 min (2026-12-05)"
+}

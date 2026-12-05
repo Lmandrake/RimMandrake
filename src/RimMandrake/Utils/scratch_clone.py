@@ -702,7 +702,10 @@ def clone_unpushed(c: Path, strict: bool = False) -> list[str]:
     dirty or untracked files. Empty = nothing at risk. Fails closed: a clone git cannot read reports itself unreadable."""
     out = []
     try:
-        shas = git("rev-list", "--branches", "--tags", "--not", "--remotes", cwd=c, timeout=120).split()
+        # A reuse (strict) resets only the branch and keeps every tag, so a tag-only commit is not at risk to it; its
+        # per-tag `git cherry` cost ~19 min a launch on a pool clone with 130 archive tags (reuse-ignores-archive-tags).
+        refs = ["--branches", "HEAD"] if strict else ["--branches", "--tags"]
+        shas = git("rev-list", *refs, "--not", "--remotes", cwd=c, timeout=120).split()
         # a worker's trailing lesson/ledger commit is carried by relentless's eviction bundle (POOL_STATE_COMMITS_PIN_CLONE_FOREVER):
         # it must not read as stranded work, or the alarm fires on a clone the belt can already release
         if commits_at_risk(c, shas, strict):
