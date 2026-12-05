@@ -13,6 +13,8 @@ several live games.
 - He walks on the game whose Saves folder holds the walk savegame. Hold that game: `./pipe off game:ArchBig --why "his
   walk"` (or `game:ArchSmall`). Do not switch off `stage:in_game`. The hold stays when your bridge hold lapses. Every
   in-game run that can use the other game goes there.
+- The background launch guard is off for a held game: the walk's READY says so, and it comes back at `./pipe on
+  game:<name>` or the release of his OWNER hold, if the game still runs.
 - Give him the grid key (`grid_key.md` in the capture folder) and the save path.
 - Stage each walk and each look with `python3 src/RimMandrake/Utils/walk_stage.py <Mod> --game <game>` (`--config <F>`
   for another save). It writes the mod list, restarts the game, loads and pauses. Use no other loader: the game can

@@ -1,7 +1,10 @@
 # BOUNDARY: a game that we launch opens behind his windows and takes no focus, Design Version 0.1.0
 
 Code: `src/RimMandrake/Utils/launch_behind.py` (all of it); `src/RimMandrake/Utils/game_instance.py` (`fire_a`,
-`_fire_a`, `_launch_a`, `launch`, `_launch_named`, and `--front` in `main`).
+`_fire_a`, `_launch_a`, `launch`, `_launch_named`, and `--front` in `main`); `src/RimMandrake/Utils/walk_stage.py` (`guard_off` and the READY line);
+`src/RimMandrake/rimflow/control.py` (`_guard_resume`, and the guard line of `switch`);
+`src/RimMandrake/rimflow/driver_lock.py` (`_owner_released`, and `release`); `src/RimMandrake/rimflow/game_lock.py`
+(`game_of_lock`).
 Item: `RIMMANDRAKE_LAUNCH_GAME_BEHIND_HIS_WINDOWS_IT_STEALS_FOCUS`, written 2026-11-27. The owner, that night: "When you
 launch Rimworld for testing, can you launch it not as the most foreground window? It's very distracting to have it steal
 focus and be in front all the time."
@@ -16,6 +19,10 @@ promise on planted faults and fails unless each fault turns it red. The live beh
   (`Win32_Process.Create`) reachable.
 - **a-front-reason.** `front="<reason>"` on `launch` / `fire_a`, `--front "<reason>"` on the CLI, or
   `RM_LAUNCH_FRONT="<reason>"` in the environment. Any non-blank text is a reason.
+- **a-hold-on-a-game.** `./pipe off game:<name>` and `./pipe on game:<name>`, the release of an OWNER bridge lock
+  (`driver_lock.release`), and the READY step of `walk_stage.py`. Owner, 2026-12-05: "I like that you made the background
+  guard. Just please update the machinery to understand a human walk review needs it off, and it should resume once the
+  walk is complete and the game is released."
 
 ## DOES NOT SURVIVE (not promised)
 
@@ -35,6 +42,19 @@ promise on planted faults and fails unless each fault turns it red. The live beh
   new watched window too, and is put back. A Steam start of ArchBig at the moment another run starts ArchSmall can be
   taken by Steam as ArchSmall's start (seen once, 2026-11-27: "no ArchBig process 120 s after the launch"); that is the
   launch route's, not this page's.
+- **the-forty-five-minute-lapse.** His OWNER lock lapses by time after 45 minutes. A lapse is no act and fires no event,
+  so the guard stays off until `./pipe on game:<name>` or an explicit release of the lock.
+- **a-guard-from-before-this-build.** A guard that started before this build reads no hold file. A walk on its game is
+  then NOT READY (`pausing`), and the guard ends by its own bounds.
+- **a-pause-with-no-hold.** A walk's pause (a hold file that no `pipe off` made) stays until `pipe on`, an OWNER release,
+  or the guard's own end.
+- **the-window-is-sunk-again-at-the-resume.** At the resume the guard takes the window in front as its "previous window",
+  unless that is the game's own. A game window that is in front at the resume can be put back at the guard's next
+  foreground event of the game, and a new window of the game is sunk again. Not tested live.
+- **the-live-guard-is-untested.** The C# of the hold (`CheckHold`) is compiled by the selftest's check and read in a
+  stand-in world, not run against a live game.
+- **the-bridge-marker-of-one-seven.** The 1.7 bridge writes no `STARTUP_TIMING phase=bridge-start.total` line, so a guard
+  that no hold ends runs to its bound (`BOUND_S` 3600 s). Unfixed here.
 - **a-windows-that-refuses-the-restore.** When Windows refuses the plain call, the Alt tap and the thread attach, the
   game keeps the foreground; the guard's log line reads `"ok":false`.
 
@@ -54,6 +74,19 @@ promise on planted faults and fails unless each fault turns it red. The live beh
   the guard alone acts.
 - **a-guard-that-cannot-start-never-stops-the-launch.** When the guard cannot start or gives no READY, the launch still
   runs, and the note says `COULD NOT START` or `no READY`.
+
+- **the-guard-is-off-while-held-and-back-at-the-release.** While a game is held for him (`pipe off game:<name>`, his OWNER
+  hold) its guard is paused: it undoes no steal and sinks no new window, and it logs one `pause` line as the
+  acknowledgement. At `pipe on game:<name>` or the release of his OWNER hold, when the game still runs and no other hold
+  keeps it, the guard resumes and logs a `resume` line. A guard that has ended or is gone is not resumed.
+- **a-guard-started-on-a-held-game-starts-off.** `start_guard` and `guarded` with a held game write the hold file before
+  the spawn, so the guard starts paused and does not push his window back; the note says so.
+- **the-hold-readings-never-turn-unknown-into-an-answer.** A hold, a guard or a process that could not be read is
+  `unknown`, never `free`, `paused` or `gone`: no resume, no READY, and the note says `COULD NOT LOOK`.
+- **the-hold-hooks-fire-at-the-release.** `control.switch` on `pipe on game:<name>` and `driver_lock.release` of an OWNER
+  lock call the resume, print its line, and break no release when the resume fails.
+- **a-walk-is-not-ready-while-the-guard-is-on.** `walk_stage` pauses or ends the guard of its game before READY; READY
+  names the guard's state, and a guard that is `running`, `pausing` or `unknown` makes the walk NOT READY (a Stop).
 
 ## LIVE (tested by `focus_probe.py run --game <game>`, not by the selftest)
 

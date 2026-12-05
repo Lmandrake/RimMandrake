@@ -26,6 +26,12 @@ RIMMANDRAKE_LAUNCH_GAME_BEHIND_HIS_WINDOWS_IT_STEALS_FOCUS. Offline, no Windows.
                        game_instance's direct starts (_start_direct_a, _launch_named) build their start with
                        start_script(..., front=front) and nothing writes a Start-Process of GAME_EXE; a planted
                        Start-Process start and a dropped front reason go red.
+  the_guard_is_off_while_held_and_back_at_the_release, a_guard_started_on_a_held_game_starts_off,
+  the_hold_readings_never_turn_unknown_into_an_answer, the_hold_hooks_fire_at_the_release,
+  a_walk_is_not_ready_while_the_guard_is_on:
+                       the hold protocol (a hold file beside each guard log, the C# CheckHold, pause and resume, the
+                       hooks in control.switch / driver_lock.release, and walk_stage.guard_off), each with planted
+                       faults both ways: a guard left on during a hold, a guard not resumed after the release.
 Each check above is part of a promise test of the same name on design/specs/2026-11-27-launch-behind/boundary.md.
 Exit 0 all pass, 1 a check failed.
 """
@@ -166,17 +172,17 @@ def _no_other_starter():
 
 def _planted_paths_red():
     src = _src()
-    a = src.replace("launch_behind.guarded(lambda: _ps(script), w.log or log, front)", "(_ps(script), 'unguarded')")
+    a = src.replace("launch_behind.guarded(lambda: _ps(script), w.log or log, front, game=name)", "(_ps(script), 'unguarded')")
     check("planted_named_start_unguarded", a != src and bool(unguarded_starts(a)),
           "%s" % (unguarded_starts(a) if a != src else "the plant did not apply"))
-    for what, old in (("named", "launch_behind.guarded(lambda: _ps(script), w.log or log, front)"),
-                      ("steam", "launch_behind.guarded(lambda: _fire_a(sleep, clock, front), a_player_log(), front)")):
+    for what, old in (("named", "launch_behind.guarded(lambda: _ps(script), w.log or log, front, game=name)"),
+                      ("steam", "launch_behind.guarded(lambda: _fire_a(sleep, clock, front), a_player_log(), front, game=DEFAULT)")):
         e = src.replace(old, old.replace("guarded(lambda: ", "guarded(", 1))     # the launch runs before guarded is called
         check("planted_%s_start_eager" % what, e != src and bool(unguarded_starts(e)),
               "%s" % (unguarded_starts(e) if e != src else "the plant did not apply"))
     b = src + "\n\ndef quick_start(flags=()):\n    _start_direct_a(list(flags))\n"
     check("planted_public_direct_start", bool(unguarded_starts(b)), "%s" % unguarded_starts(b))
-    c = src.replace("launch_behind.guarded(lambda: _fire_a(sleep, clock, front), a_player_log(), front)",
+    c = src.replace("launch_behind.guarded(lambda: _fire_a(sleep, clock, front), a_player_log(), front, game=DEFAULT)",
                     "(_fire_a(sleep, clock, front), 'unguarded')")
     check("planted_steam_route_unguarded", c != src and bool(unguarded_starts(c)),
           "%s" % (unguarded_starts(c) if c != src else "the plant did not apply"))
@@ -433,6 +439,442 @@ def t_the_guard_watches_a_one_seven_game():
           and all('"%s"' % n in cs for n in names), "the guard's process reads name %s" % names)
 
 
+# ---- the hold: the guard is OFF while a game is held for him, and back at the release (owner, 2026-12-05) ------------
+class _World:
+    """A stand-in guard folder with live guards. Each `sleep` lets every simulated guard answer its hold file the way the
+    C# does (one `pause` line when the file appears, one `resume` line when it goes; a deaf guard never answers: an
+    older guard). `look` is the tasklist reading per pid: alive, gone or unknown."""
+
+    def __init__(self, n=1, deaf=(), procs=None):
+        import json
+        import time
+        self.json, self.d, self.now = json, tempfile.mkdtemp(prefix="lb_hold_"), 1000.0
+        self.deaf, self.procs, self.guards = set(deaf), dict(procs or {}), []
+        t = time.time()
+        for i in range(n):
+            stem = "guard_2026120%d_%d" % (i, i)
+            pid = 7000 + i
+            self.guards.append({"stem": stem, "pid": pid, "paused": False})
+            self.procs.setdefault(pid, "alive")
+            with open(os.path.join(self.d, stem + ".ready"), "w"):
+                pass
+            os.utime(os.path.join(self.d, stem + ".ready"), (t, t))
+            self.line(stem, {"k": "ready", "pid": pid})
+
+    def line(self, stem, rec):
+        with open(os.path.join(self.d, stem + ".jsonl"), "a", encoding="utf-8") as f:
+            f.write(self.json.dumps(rec) + "\n")
+
+    def sleep(self, s):
+        self.now += s
+        for g in self.guards:
+            if g["pid"] in self.deaf:
+                continue
+            on = os.path.exists(os.path.join(self.d, g["stem"] + ".hold"))
+            if on != g["paused"]:
+                g["paused"] = on
+                self.line(g["stem"], {"k": "pause" if on else "resume"})
+
+    def clock(self):
+        return self.now
+
+    def look(self, pid):
+        return self.procs.get(pid, "gone")
+
+    def kw(self):
+        return dict(d=self.d, look=self.look, sleep=self.sleep, clock=self.clock)
+
+    def held(self, stem):
+        return os.path.exists(os.path.join(self.d, stem + ".hold"))
+
+    def done(self):
+        import shutil
+        shutil.rmtree(self.d, ignore_errors=True)
+
+
+def _planted(name, fn, old, new):
+    """Define launch_behind.<name>: a copy of launch_behind.<fn> with one fault planted (old -> new)."""
+    import inspect
+    src = inspect.getsource(getattr(launch_behind, fn))
+    assert src.count(old) == 1, "the plant's anchor is found %d times: %s" % (src.count(old), old)
+    exec(compile(src.replace(old, new).replace("def %s(" % fn, "def %s(" % name, 1), "<planted>", "exec"),
+         launch_behind.__dict__)
+
+
+def _hold_bad(pause_fn="pause", resume_fn="resume", state_fn="guard_state"):
+    """-> (cases read, [the readings that break the promise]) of the stand-in world. A planted function is passed by name;
+    guard_state is swapped in for the run when it is planted."""
+    L = launch_behind
+    P, R = getattr(L, pause_fn), getattr(L, resume_fn)
+    real_gs = L.guard_state
+    L.guard_state = getattr(L, state_fn)
+    bad, n = [], 0
+
+    def case(label, ok, got):
+        nonlocal n
+        n += 1
+        if not ok:
+            bad.append("%s: %s" % (label, got))
+
+    try:
+        # 1 a live guard: the walk pauses it, with the guard's own `pause` line behind it
+        w = _World()
+        r = P("a", **w.kw())
+        case("pause: a live guard goes off", r["off"] and w.held(w.guards[0]["stem"]) and w.guards[0]["paused"], r)
+        # 2 still held (pipe off stays): resume changes nothing
+        r = R("a", hold_state=lambda g: "held", **w.kw())
+        case("resume: held stays off", not r["resumed"] and w.guards[0]["paused"] and w.held(w.guards[0]["stem"]), r)
+        # 3 could not look at the hold: never read as free
+        r = R("a", hold_state=lambda g: "unknown", **w.kw())
+        case("resume: unknown hold changes nothing", not r["resumed"] and w.guards[0]["paused"], r)
+        # 4 released: the guard is back, by its own `resume` line
+        r = R("a", hold_state=lambda g: "free", **w.kw())
+        case("resume: free turns it back on", r["resumed"] and not w.guards[0]["paused"]
+             and not w.held(w.guards[0]["stem"]), r)
+        w.done()
+        # 5 two games held: releasing one leaves the other's pause
+        w = _World()
+        P("a", **w.kw())
+        P("b", **w.kw())
+        r = R("a", hold_state=lambda g: "free", **w.kw())
+        case("resume: game b still holds the guard off", w.guards[0]["paused"] and not r["resumed"], r)
+        R("b", hold_state=lambda g: "free", **w.kw())
+        case("resume: the last release turns it on", not w.guards[0]["paused"], w.guards[0])
+        w.done()
+        # 6 two guards (a guard of the other game pins his window too): both go off
+        w = _World(n=2)
+        r = P("a", **w.kw())
+        case("pause: every live guard goes off", r["off"] and all(g["paused"] for g in w.guards), r)
+        w.done()
+        # 7 an older guard that never answers is not off
+        w = _World(deaf={7000})
+        r = P("a", **w.kw())
+        case("pause: a deaf guard is not off", not r["off"] and not r["unknown"], r)
+        w.done()
+        # 8 could not look at the process: never gone, never off
+        w = _World(procs={7000: "unknown"})
+        r = P("a", **w.kw())
+        case("pause: an unreadable process is not off", not r["off"] and r["unknown"], r)
+        w.done()
+        # 9 a gone guard, an ended guard: nothing to turn off
+        w = _World(procs={7000: "gone"})
+        r = P("a", **w.kw())
+        case("pause: a gone guard counts as off", r["off"] and not w.held(w.guards[0]["stem"]), r)
+        w.done()
+        w = _World()
+        w.line(w.guards[0]["stem"], {"k": "end", "why": "bound"})
+        r = P("a", **w.kw())
+        case("pause: an ended guard counts as off", r["off"], r)
+        w.done()
+        # 10 an unreadable log is unknown, never gone
+        w = _World()
+        os.remove(os.path.join(w.d, w.guards[0]["stem"] + ".jsonl"))
+        r = P("a", **w.kw())
+        case("pause: an unreadable log is not off", not r["off"] and r["unknown"], r)
+        w.done()
+        # 11 no guard at all: nothing to turn off, and it is said
+        w = _World(n=0)
+        r = P("a", **w.kw())
+        case("pause: no guard", r["off"] and "0 paused" in r["line"], r)
+        w.done()
+        # 12 a resume nobody answers is not "resumed"
+        w = _World()
+        P("a", **w.kw())
+        w.deaf.add(7000)
+        r = R("a", hold_state=lambda g: "free", **w.kw())
+        case("resume: a deaf guard is not resumed", not r["resumed"], r)
+        w.done()
+    finally:
+        L.guard_state = real_gs
+    return n, bad
+
+
+def t_the_guard_is_off_while_held_and_back_at_the_release():
+    """Promises hold_off_and_resume: pause/resume in the stand-in world, then planted faults both ways."""
+    n, bad = _hold_bad()
+    check("hold_off_and_resume", not bad, "%d of %d cases broken%s" % (len(bad), n, "".join("; " + b for b in bad)))
+    plants = (
+        ("_p_left_on", "pause", "_change(g, True,", "_change(g, False,"),                    # guard left on during a hold
+        ("_p_no_resume", "resume", "_change(g, False,", "_change(g, True,"),                  # not resumed after release
+        ("_p_resume_ignores_hold", "resume", "hs = (hold_state or hold_state_of)(game)", 'hs = "free"'),  # resumes while held
+        ("_p_resume_unknown", "resume", 'if hs != "free":', 'if hs == "held":'),              # unknown read as free
+    )
+    for name, fn, old, new in plants:
+        try:
+            _planted(name, fn, old, new)
+            if fn == "pause":
+                red = _hold_bad(pause_fn=name)
+            else:
+                red = _hold_bad(resume_fn=name)
+        except AssertionError as e:
+            red = (0, [])
+            print("  (plant %s not planted: %s)" % (name, e))
+        finally:
+            launch_behind.__dict__.pop(name, None)
+        check("hold_planted_red:" + name, bool(red[1]), "%d of %d cases broken: %s" % (len(red[1]), red[0], "; ".join(
+            b.split(":")[0] + ":" + b.split(":")[1] for b in red[1][:4])))
+    gs_plants = (
+        ("_g_unknown_is_gone", 'if alive == "gone":', 'if alive != "alive":'),                  # unknown process read as gone
+        ("_g_file_is_pause", "if has_file and acked_pause:", "if has_file:"),                    # a file with no `pause` line
+        ("_g_no_line_is_off", 'if recs[-1].get("k") == "end":', 'if recs[-1].get("k") in ("end", "ready"):'),
+    )
+    for name, old, new in gs_plants:
+        try:
+            _planted(name, "guard_state", old, new)
+            red = _hold_bad(state_fn=name)
+        except AssertionError as e:
+            red = (0, [])
+            print("  (plant %s not planted: %s)" % (name, e))
+        finally:
+            launch_behind.__dict__.pop(name, None)
+        check("hold_planted_red:" + name, bool(red[1]), "%d of %d cases broken: %s" % (len(red[1]), red[0], "; ".join(
+            b.split(":")[0] + ":" + b.split(":")[1] for b in red[1][:4])))
+
+
+def t_a_guard_started_on_a_held_game_starts_off():
+    """A guard started on a game that is already held for him does not push his window back: its hold file is there before
+    the guard is, and the note says it is off. A hold that cannot be read leaves it ON and says COULD NOT LOOK."""
+    out = {}
+    for hs in ("held", "free", "unknown"):
+        seen = {}
+        saved = {k: getattr(launch_behind, k) for k in ("_storage", "win_path", "_exe", "_spawn_hidden", "_letter")}
+        tmp = tempfile.mkdtemp(prefix="lb_start_")
+        try:
+            launch_behind._storage = lambda: tmp
+            launch_behind.win_path = lambda p: p
+            launch_behind._exe = lambda n: n
+            launch_behind._letter = lambda g: str(g)
+
+            def spawn(argv):
+                seen["hold_at_spawn"] = os.path.exists(argv[-2])
+                open(argv[-1], "w").close()
+                return 4242
+            launch_behind._spawn_hidden = spawn
+            ok, note = launch_behind.start_guard("L", sleep=lambda s: None, clock=lambda: 0.0, game="b",
+                                                 hold_state=lambda g: hs)
+            out[hs] = (ok, note, seen.get("hold_at_spawn"))
+        finally:
+            for k, v in saved.items():
+                setattr(launch_behind, k, v)
+            import shutil
+            shutil.rmtree(tmp, ignore_errors=True)
+    h, f, u = out["held"], out["free"], out["unknown"]
+    check("start_on_a_held_game_is_off", h[0] and h[2] is True and "guard OFF" in h[1]
+          and f[2] is False and "guard OFF" not in f[1] and u[2] is False and "COULD NOT LOOK" in u[1],
+          "held: hold file before the guard %s, free: %s, unknown: %s (3 cases read)" % (h[2], f[2], u[2]))
+
+
+def t_the_hold_readings_never_turn_unknown_into_an_answer():
+    """hold_state_of and proc_state: a reading that could not look is "unknown", never free/held and never gone."""
+    L = launch_behind
+    hs = lambda r: L.hold_state_of("a", query=(lambda g: r) if not isinstance(r, Exception) else (_ for _ in ()).throw(r))
+    cases = [({"state": "FREE"}, "free"), ({"state": "HELD", "pipe_hold": "x"}, "held"), ({"state": "HIS_HOLD"}, "held"),
+             ({"state": "HELD", "owner_hold": {"a": 1}}, "held"), ({"state": "UNKNOWN", "cause": "no lock"}, "unknown"),
+             ({"state": "FREE", "cause": "unreadable"}, "unknown"), (None, "unknown"), ("x", "unknown")]
+    bad = [(r, want, hs(r)) for r, want in cases if hs(r) != want]
+    try:
+        raised = L.hold_state_of("a", query=lambda g: 1 / 0)
+    except Exception as e:      # noqa: BLE001
+        raised = "raised %s" % e
+    check("hold_state_reads", not bad and raised == "unknown", "%d of %d cases broken %s; query raising: %s" % (
+        len(bad), len(cases), bad, raised))
+
+    class R_:
+        def __init__(self, rc=0, out=""):
+            self.returncode, self.stdout = rc, out
+
+    def run(r):
+        def f(*a, **k):
+            if isinstance(r, Exception):
+                raise r
+            return r
+        return f
+    rows = [("alive", R_(0, '"powershell.exe","77","Services","0","50 K"\n'), "alive"),
+            ("other program on the pid", R_(0, '"notepad.exe","77","Console","1","9 K"\n'), "gone"),
+            ("no tasks", R_(0, "INFO: No tasks are running which match the specified criteria.\n"), "gone"),
+            ("rc 1", R_(1, ""), "unknown"), ("empty output", R_(0, ""), "unknown"),
+            ("garbage", R_(0, "tasklist: something else\n"), "unknown"),
+            ("timeout", subprocess_timeout(), "unknown"), ("not found", FileNotFoundError("tasklist"), "unknown")]
+    bad = [(w, got) for w, r, want in rows for got in [L.proc_state(77, run=run(r))] if got != want]
+    check("proc_state_reads", not bad, "%d of %d cases broken: %s" % (len(bad), len(rows), bad))
+    try:
+        _planted("_ps_empty_is_gone", "proc_state", 'if "no tasks" in (r.stdout or "").lower():',
+                 'if "no tasks" in (r.stdout or "").lower() or not (r.stdout or "").strip():')
+        _planted("_ps_rc_is_gone", "proc_state", "if r.returncode != 0:\n        return \"unknown\"",
+                 "if r.returncode != 0:\n        return \"gone\"")
+        res = {}
+        for name in ("_ps_empty_is_gone", "_ps_rc_is_gone"):
+            f = getattr(L, name)
+            res[name] = [w for w, r, want in rows if f(77, run=run(r)) != want]
+    finally:
+        L.__dict__.pop("_ps_empty_is_gone", None)
+        L.__dict__.pop("_ps_rc_is_gone", None)
+    check("proc_state_planted_red", all(res.values()), "planted faults read wrong on: %s" % res)
+
+
+def subprocess_timeout():
+    import subprocess
+    return subprocess.TimeoutExpired("tasklist", 30)
+
+
+def _exec_planted(module, name, fn, old, new):
+    """Define module.<name>: a copy of module.<fn> with one fault planted (old -> new)."""
+    import inspect
+    src = inspect.getsource(getattr(module, fn))
+    assert src.count(old) == 1, "the plant's anchor is found %d times: %s" % (src.count(old), old)
+    exec(compile(src.replace(old, new).replace("def %s(" % fn, "def %s(" % name, 1), "<planted>", "exec"), module.__dict__)
+
+
+def _hooks_bad(switch_name="switch", release_name="release"):
+    """-> (cases read, [readings that break the promise]): control.<switch_name> and driver_lock.<release_name>, with
+    launch_behind.resume replaced by a recorder, the control store and the lock a temp file."""
+    import shutil
+    rim = os.path.join(HERE, "..", "rimflow")
+    if rim not in sys.path:
+        sys.path.insert(0, rim)
+    import control
+    import driver_lock
+    import game_lock
+    L = launch_behind
+    calls, bad, n = [], [], 0
+
+    def case(label, ok, got):
+        nonlocal n
+        n += 1
+        if not ok:
+            bad.append("%s: %s" % (label, got))
+
+    real_resume, real_sw, real_gr = L.resume, control._switch, control._guard_resume
+    real_gol = game_lock.game_of_lock
+    sw, rel = getattr(control, switch_name), getattr(driver_lock, release_name)
+    tmp = tempfile.mkdtemp(prefix="lb_dl_")
+    lock = os.path.join(tmp, "driver.lock")
+    try:
+        L.resume = lambda g, **k: calls.append(g) or {"resumed": True, "line": "guard ON again for %s" % g}
+        control._switch = lambda *a, **k: {"act": None, "replayed": False, "had": True, "still": [], "cancelled": []}
+        # control.switch: `pipe on game:b` on the real store (p None) resumes; every other switch does not
+        for label, args, kw, want in (
+                ("pipe on game:b", ("game:b", False, "why"), {}, ["b"]),
+                ("pipe off game:b", ("game:b", True, "why"), {}, []),
+                ("pipe on a mod", ("mod:X", False, "why"), {}, []),
+                ("pipe on game:b on a test store", ("game:b", False, "why"), {"p": "/nonexistent/test.db"}, [])):
+            del calls[:]
+            try:
+                r = sw(*args, **kw)
+            except Exception as e:      # noqa: BLE001
+                r = e
+            case("control: " + label, calls == want and (not want or "ON again" in str((r or {}).get("guard"))), (calls, r))
+        # a guard that raises never fails the pipe act
+        L.resume = lambda g, **k: 1 / 0
+        r = sw("game:b", False, "why")
+        case("control: a failing guard does not fail the act", isinstance(r, dict) and "COULD NOT RESUME" in str(r.get("guard")), r)
+        # driver_lock.release: his OWNER lock resumes; another seat's, a refused release and a no-game lock do not
+        L.resume = lambda g, **k: calls.append(g) or {"resumed": True, "line": "guard ON again for %s" % g}
+        game_lock.game_of_lock = lambda path: "b" if path == lock else None
+        me = driver_lock.my_identity()
+        for seat, want in (("OWNER", ["b"]), ("BENCH", [])):
+            del calls[:]
+            took = driver_lock.acquire(lock, seat, "walk", me)
+            r = rel(lock, seat, me) if took.get("ok") else took
+            case("driver_lock: release of a %s lock" % seat, took.get("ok") and r.get("ok") and calls == want
+                 and (not want or "ON again" in str(r.get("guard"))), (calls, r))
+        del calls[:]
+        driver_lock.acquire(lock, "OWNER", "walk", me)
+        r = rel(lock, "BENCH", dict(me, pid=1))
+        case("driver_lock: a refused release", not r["ok"] and not calls, (calls, r))
+        driver_lock.release(lock, "OWNER", me)
+        del calls[:]
+        game_lock.game_of_lock = lambda path: None
+        driver_lock.acquire(lock, "OWNER", "walk", me)
+        r = rel(lock, "OWNER", me)
+        case("driver_lock: a lock that is no game's", r["ok"] and not calls and not r.get("guard"), (calls, r))
+        L.resume = lambda g, **k: 1 / 0
+        game_lock.game_of_lock = lambda path: "b"
+        driver_lock.acquire(lock, "OWNER", "walk", me)
+        r = rel(lock, "OWNER", me)
+        case("driver_lock: a failing guard does not fail the release", r["ok"] and "COULD NOT RESUME" in str(r.get("guard")), r)
+    finally:
+        L.resume, control._switch, control._guard_resume = real_resume, real_sw, real_gr
+        game_lock.game_of_lock = real_gol
+        shutil.rmtree(tmp, ignore_errors=True)
+    return n, bad
+
+
+def t_the_hold_hooks_fire_at_the_release():
+    """`pipe on game:<g>` (control.switch, off=False, the real store) and the release of an OWNER lock
+    (driver_lock.release) call launch_behind.resume for that game; `pipe off`, a mod, a test store, another seat's lock,
+    a refused release and a lock that is no game's do not; a guard that fails never fails the act. Planted faults: a
+    hook removed, and a hook that fires on the wrong act."""
+    import control
+    import driver_lock
+    n, bad = _hooks_bad()
+    check("hold_hooks_fire_at_the_release", not bad, "%d of %d cases broken%s" % (len(bad), n, "".join("; " + b for b in bad)))
+    plants = (("control", "switch", "_h_sw_no_hook", "if not off and scope.startswith", "if False and scope.startswith"),
+              ("control", "switch", "_h_sw_on_off", "if not off and scope.startswith", "if scope.startswith"),
+              ("driver_lock", "release", "_h_rel_no_hook", 'cur.get("seat") == "OWNER":', "False:"),
+              ("driver_lock", "release", "_h_rel_any_seat", 'cur.get("seat") == "OWNER":', "True:"))
+    for modname, fn, name, old, new in plants:
+        mod = control if modname == "control" else driver_lock
+        try:
+            _exec_planted(mod, name, fn, old, new)
+            red = _hooks_bad(**({"switch_name": name} if modname == "control" else {"release_name": name}))
+        except AssertionError as e:
+            red = (0, [])
+            print("  (plant %s not planted: %s)" % (name, e))
+        finally:
+            mod.__dict__.pop(name, None)
+        check("hold_hooks_planted_red:" + name, bool(red[1]), "%d of %d cases broken: %s" % (len(red[1]), red[0], "; ".join(
+            b.split(":")[0] + ":" + b.split(":")[1] for b in red[1][:3])))
+
+
+def _walk_bad(fn_name="guard_off"):
+    """-> (cases read, [readings that break the promise]) of walk_stage.<fn_name> with a stand-in pause, and of stage_main's
+    order (R.stage, then guard_off, then the READY print that carries its line)."""
+    import walk_stage
+    bad, n = [], 0
+    f = getattr(walk_stage, fn_name)
+    rows = (("off", {"off": True, "unknown": False, "line": "guard OFF for ArchSmall (1 paused, 0 ended, 0 gone)"}, None),
+            ("still on", {"off": False, "unknown": False, "line": "guard NOT OFF for ArchSmall: x running"}, walk_stage.EX_FAULT),
+            ("could not look", {"off": False, "unknown": True, "line": "guard: COULD NOT LOOK (x)"}, walk_stage.EX_BLIND))
+    for label, got, want in rows:
+        n += 1
+        try:
+            line = f("b", pause=lambda g, got=got: got)
+            code = None
+        except walk_stage.Stop as e:
+            line, code = None, e.code
+        ok = (code is None and "OFF" in (line or "") and "pipe on game:b" in line) if want is None else (code == want)
+        if not ok:
+            bad.append("%s: line %r code %r (want %r)" % (label, line, code, want))
+    src = open(os.path.join(HERE, "walk_stage.py"), encoding="utf-8").read()
+    i, j, k = src.find("r = R.stage(cfg)"), src.find("guard = guard_off(letter)"), src.find('print("READY %s on %s: save')
+    n += 1
+    if not (0 < i < j < k and "total, guard)" in src[k:k + 400]):
+        bad.append("stage_main order: stage %d, guard_off %d, READY %d" % (i, j, k))
+    return n, bad
+
+
+def t_a_walk_is_not_ready_while_the_guard_is_on():
+    """walk_stage ends its staging with the launch guard OFF for its game, and READY says so; a guard that is still on is
+    NOT READY (exit 1), a guard that could not be looked at is NOT READY (exit 2). Planted faults: the check ignores a
+    guard that is on, and reads "could not look" as a fault."""
+    import walk_stage
+    n, bad = _walk_bad()
+    check("a_walk_is_not_ready_while_the_guard_is_on", not bad, "%d of %d cases broken%s" % (len(bad), n, "".join("; " + b for b in bad)))
+    plants = (("_w_ignores_on", 'if not got["off"]:', "if False:"),
+              ("_w_unknown_is_fault", "EX_BLIND if got[\"unknown\"] else EX_FAULT", "EX_FAULT"))
+    for name, old, new in plants:
+        try:
+            _exec_planted(walk_stage, name, "guard_off", old.replace('\\"', '"'), new.replace('\\"', '"'))
+            red = _walk_bad(name)
+        except AssertionError as e:
+            red = (0, [])
+            print("  (plant %s not planted: %s)" % (name, e))
+        finally:
+            walk_stage.__dict__.pop(name, None)
+        check("walk_planted_red:" + name, bool(red[1]), "%d of %d cases broken: %s" % (len(red[1]), red[0], "; ".join(red[1][:2])))
+
+
 def main():
     t_the_guard_watches_a_one_seven_game()
     t_every_start_goes_through_guarded()
@@ -442,6 +884,11 @@ def main():
     t_start_guard_waits_for_ready()
     t_the_probe_sees_the_other_game_handed_the_foreground()
     t_a_direct_start_shows_the_window_without_activating_it()
+    t_the_hold_readings_never_turn_unknown_into_an_answer()
+    t_the_guard_is_off_while_held_and_back_at_the_release()
+    t_a_guard_started_on_a_held_game_starts_off()
+    t_the_hold_hooks_fire_at_the_release()
+    t_a_walk_is_not_ready_while_the_guard_is_on()
     print("selftest_launch_behind: %s" % ("ALL PASS" if not FAILS else "FAILED: " + ", ".join(FAILS)))
     return 1 if FAILS else 0
 

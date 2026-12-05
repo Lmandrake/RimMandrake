@@ -985,7 +985,7 @@ def fire_a(sleep=time.sleep, clock=time.time, front=None):
     game opens behind his windows and takes no focus, unless front names a reason."""
     import launch_behind
     with _log_window(DEFAULT, "the start of %s" % _n(DEFAULT), sleep, clock) as w:
-        (route, text), note = launch_behind.guarded(lambda: _fire_a(sleep, clock, front), a_player_log(), front)
+        (route, text), note = launch_behind.guarded(lambda: _fire_a(sleep, clock, front), a_player_log(), front, game=DEFAULT)
         w.wait_open(lambda: pid(DEFAULT), sleep=sleep, clock=clock)
     return route, "; ".join(x for x in (text, note, w.text()) if x)
 
@@ -1162,7 +1162,7 @@ def _launch_named(name, d, wait, wait_s, sleep, clock, front=None):
                                         env_set=(("GABP_SERVER_PORT", port(name)), ("GABP_TOKEN", ensure_token(name))),
                                         front=front)
     with _log_window(name, "the start of %s" % _n(name), sleep, clock) as w:
-        r, behind = launch_behind.guarded(lambda: _ps(script), w.log or log, front)   # 1.7: its own Logs\Player.log
+        r, behind = launch_behind.guarded(lambda: _ps(script), w.log or log, front, game=name)   # 1.7: its own Logs\Player.log
         if r.returncode == 0:
             w.wait_open(lambda: pid(name), sleep=sleep, clock=clock)
     behind = "; ".join(x for x in (behind, w.text()) if x)

@@ -157,6 +157,19 @@ def lock_path(g):
     return game_instance.lock_path(g)
 
 
+def game_of_lock(path):
+    """-> the letter of the game whose lock file is `path`, or None (no game has it, or none could be looked at)."""
+    try:
+        want = os.path.abspath(path)
+        for g in games():
+            lp = lock_path(g)
+            if lp and os.path.abspath(lp) == want:
+                return check_game(g)
+    except Exception:       # noqa: BLE001
+        return None
+    return None
+
+
 # --- the process tree ---------------------------------------------------------------------------------------------
 def _tree():
     """-> [(pid, start)] for this process and its ancestors (WSL/Linux), nearest first."""

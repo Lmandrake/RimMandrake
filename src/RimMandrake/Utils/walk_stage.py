@@ -29,7 +29,8 @@ The steps, each timed and printed as one `step` line:
   capture   one picture per station of walk_stage.json, into the capture folder.
   exception the first exception of the session (jawa/first_exception, armed before the load) and of Player.log after a
             launch. One exception is not READY.
-The last line is `READY <Mod> on <game>: save <name> | list <n> mods (<tier>) | captures <folder>` with exit 0, or
+The last line is `READY <Mod> on <game>: save <name> | list <n> mods (<tier>) | captures <folder> | ... | guard OFF ...` with
+exit 0 (the launch guard is off for his look: launch_behind.pause; it resumes at `pipe on game:<name>` or his hold's release), or
 `NOT READY <Mod> on <game>: <step>: <why>` with exit 1 (a fault), 2 (could not look) or 75 (the game is held).
 
 Bridge calls run in python.exe (RimBridge binds Windows loopback; WSL2 has no route), as a child of this process:
@@ -662,6 +663,7 @@ def stage_main(a):
         R.deploy()
         R.game_up()
         r = R.stage(cfg)
+        guard = guard_off(letter)
     except Stop as e:
         fe = (getattr(R, "phase_result", None) or {}).get("first_exception")
         if fe:
@@ -674,9 +676,24 @@ def stage_main(a):
     gk = os.path.join(out, "grid_key.md")
     with open(gk, "w", encoding="utf-8") as f:
         f.write(grid_key_md(R.grid, r.get("save")))
-    print("READY %s on %s: save %s | list %d mods (%s) | captures %s | grid key %s | %.0f s" % (
-        a.mod, game, r.get("save"), len(R.want), R.spec["tier"], _win(out), _win(gk), total), flush=True)
+    print("READY %s on %s: save %s | list %d mods (%s) | captures %s | grid key %s | %.0f s | %s" % (
+        a.mod, game, r.get("save"), len(R.want), R.spec["tier"], _win(out), _win(gk), total, guard), flush=True)
     return EX_OK
+
+
+def guard_off(letter, pause=None):
+    """A walk is for HIS look: the launch guard (it sinks every new game window and undoes a foreground steal) goes OFF
+    for this game before READY -> the line READY prints. The owner, 2026-12-05: "update the machinery to understand a
+    human walk review needs it off, and it should resume once the walk is complete and the game is released". It comes
+    back at `./pipe on game:<name>` or the release of his OWNER hold (launch_behind.resume). A guard that cannot be
+    shown off is not READY: Stop(EX_FAULT), or Stop(EX_BLIND) when the guard or the process could not be looked at."""
+    if pause is None:
+        import launch_behind
+        pause = launch_behind.pause
+    got = pause(letter)
+    if not got["off"]:
+        raise Stop("guard", got["line"], EX_BLIND if got["unknown"] else EX_FAULT)
+    return got["line"] + "; it comes back at `./pipe on game:%s` or the release of his hold" % letter
 
 
 def _showings():

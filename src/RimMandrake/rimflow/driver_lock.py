@@ -597,9 +597,30 @@ def release(path, seat, identity, force=None, spare_owner=False, owner_heartbeat
         return {"ok": True, "why": "already free"}      # nothing to fence (and no fence to make if the dir is gone)
     try:
         with _fence(path):
-            return _release(path, seat, identity, force, spare_owner, owner_heartbeat, expect)
+            res = _release(path, seat, identity, force, spare_owner, owner_heartbeat, expect)
     except FenceBusy as e:
         return {"ok": False, "why": "driver lock contended: %s" % e}
+    if res.get("ok") and cur is not None and cur.get("seat") == "OWNER":
+        res["guard"] = _owner_released(path)
+    return res
+
+
+def _owner_released(path):
+    """His OWNER hold on a game is released: the launch guard, which went OFF for his walk, comes back for that game
+    (launch_behind.resume; it checks the game is free by game_lock.query). Best effort and never raises: a release never
+    fails on the guard. -> the line to show, or None when the lock is no game's."""
+    try:
+        import game_lock
+        g = game_lock.game_of_lock(path)
+        if g is None:
+            return None
+        utils = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")
+        if utils not in sys.path:
+            sys.path.insert(0, utils)
+        import launch_behind
+        return launch_behind.resume(g)["line"]
+    except Exception as e:      # noqa: BLE001
+        return "guard: COULD NOT RESUME (%s: %s)" % (type(e).__name__, e)
 
 
 def _release(path, seat, identity, force, spare_owner=False, owner_heartbeat=None, expect=_ANY_LOCK):

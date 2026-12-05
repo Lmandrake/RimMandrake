@@ -4234,6 +4234,8 @@ def _driver_release(seat, force=None, expect=None):
     r = driver_lock.release(dl, seat, driver_lock.my_identity(), force=force, **judged)
     if not r["ok"]:
         print("⚠️  %s - the driver lock stays; another take is refused while its holder process lives" % r["why"])
+    elif r.get("guard"):
+        print(r["guard"])
     return r
 
 

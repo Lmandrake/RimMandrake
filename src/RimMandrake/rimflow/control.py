@@ -846,10 +846,26 @@ def switch(scope, off, why, layer="control", until=None, said=None, owner_said=N
         if res.get("act") and not res.get("replayed"):
             import control_snapshot as SNAP
             SNAP.notify_act(p)
+        if not off and scope.startswith("game:") and p is None and not res.get("changed_since_read"):
+            res["guard"] = _guard_resume(scope[5:])
         return res
     finally:
         if scope == "all":      # the containment permit follows the all-switch from every caller, not only `pipe`
             permit_sync(p=p, now=now)
+
+
+def _guard_resume(game):
+    """`pipe on game:<g>` lifted a switch: the launch guard, which went OFF for his walk, comes back for that game
+    (launch_behind.resume: it reads the game's hold again and leaves the guard off while any hold stays). Best effort,
+    never raises: a pipe act never fails on the guard. -> the line to show."""
+    try:
+        utils = os.path.join(HERE, "..", "Utils")
+        if utils not in sys.path:
+            sys.path.insert(0, utils)
+        import launch_behind
+        return launch_behind.resume(game)["line"]
+    except Exception as e:      # noqa: BLE001
+        return "guard: COULD NOT RESUME (%s: %s)" % (type(e).__name__, e)
 
 
 def _switch(scope, off, why, layer, until, said, owner_said, per_ruling, idem, p, now, date, extra, expect_act):
@@ -3478,10 +3494,11 @@ def cmd_switch(o, off):
     r = switch(scope, off, o.why, owner_said=o.owner_said, per_ruling=o.per_ruling, idem=o.idem, extra=extra)
     if r["replayed"]:
         return ["%s: already applied as %s (idempotency key %s): nothing changed" % (shown, r["act"]["id"], o.idem)]
+    glines = [r["guard"]] if r.get("guard") else []      # the launch guard's own line (game scopes, `pipe on`)
     if not off and not r["had"]:
         if r["still"]:
-            return ["%s: no `pipe off` switch to lift; still %s" % (shown, r["still"][0][:160])]  # cut-ok: terminal display
-        return ["%s is already ON (the store holds no switch for it)" % shown]
+            return ["%s: no `pipe off` switch to lift; still %s" % (shown, r["still"][0][:160])] + glines  # cut-ok: terminal display
+        return ["%s is already ON (the store holds no switch for it)" % shown] + glines
     if r.get("withdrawn"):
         lines0 = ["%s: stop order(s) withdrawn: %s" % (shown, ", ".join(x["unit"] for x in r["withdrawn"]))]
     else:
@@ -3491,6 +3508,7 @@ def cmd_switch(o, off):
         after += " (design text allowed: its Designer runs; every build, test, deploy and in-game run stays off)"
     lines = ["%s %s -> %s%s" % (shown, r["before"], after,
                                 "; cancelled before start: %s" % ", ".join(r["cancelled"]) if r["cancelled"] else "")]
+    lines += glines
     rep = r.get("replaced")
     if rep:     # the old switch's reason is gone from the store now: a later `pipe on` lifts both (2026-11-23)
         lines.append("REPLACES %s (%s, %s): %s -- a later `pipe on %s` lifts that switch too; to keep it, put it back "

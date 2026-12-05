@@ -277,6 +277,22 @@ public static class RmWin {
   static long hideUntil = 0;                                // the 400 ms after a new watched window hid
   static string[] gwatch;
   static int restores = 0, pushes = 0;
+  // HOLD: while his hold file exists the guard acts on nothing (he is looking at a game, or an owner hold stands). It
+  // only keeps `prev` current, so the window to put back on resume is a window of his. Each change is a log line (the
+  // acknowledgement that the Python side reads back).
+  static volatile bool paused = false;
+  static string holdPath = "";
+  static void CheckHold() {
+    if (holdPath.Length == 0) return;
+    bool now = File.Exists(holdPath);
+    if (now == paused) return;
+    IntPtr f = GetForegroundWindow();
+    lock (gate) {
+      paused = now;
+      if (!now && f != IntPtr.Zero && !Watched(f, gwatch)) prev = f;
+    }
+    G(now ? "pause" : "resume", "\"fg\":" + Win(f));
+  }
 
   static bool IsNewWatched(IntPtr h) { return h != IntPtr.Zero && !startWins.Contains(h.ToInt64()) && Watched(h, gwatch); }
 
@@ -331,6 +347,7 @@ public static class RmWin {
   // waits on it (a hook that waited on a 50 to 100 ms scan acted 90 ms late, MEASURED 2026-11-27). It reads only his
   // windows' state (a dozen or so), so it is cheap enough to run every 10 ms.
   static void ZCheck() {
+    if (paused) return;
     List<IntPtr> z = ZOrder();
     int lowest = -1;
     for (int i = 0; i < z.Count; i++) if (startOn.Contains(z[i].ToInt64()) && OnScreen(z[i])) lowest = i;
@@ -341,6 +358,7 @@ public static class RmWin {
 
   static void OnFg(IntPtr h, string how) {
     if (h == IntPtr.Zero || h == prev) return;
+    if (paused) { if (!Watched(h, gwatch)) prev = h; return; }
     // A game or Steam window that was open before the launch, brought forward in the 400 ms after a new watched
     // window hid, or with no input of his in the last second, is the launch's doing too: MEASURED 2026-11-27, when
     // Steam's "Launching..." closed, Windows handed the foreground to the other game (ArchSmall), and the guard then
@@ -356,14 +374,16 @@ public static class RmWin {
     }
   }
 
-  public static int Guard(string logPath, string playerLog, string marker, int graceS, int noGameS, int boundS, string watchCsv, string readyPath) {
+  public static int Guard(string logPath, string playerLog, string marker, int graceS, int noGameS, int boundS, string watchCsv, string readyPath, string holdFile) {
     gwatch = watchCsv.Split(',');
+    holdPath = holdFile ?? "";
     glog = new StreamWriter(logPath, true, new UTF8Encoding(false)); glog.AutoFlush = true;
     prev = GetForegroundWindow();
     foreach (IntPtr h in ZOrder()) { startWins.Add(h.ToInt64()); if (OnScreen(h)) startOn.Add(h.ToInt64()); }
     HashSet<int> startPids = new HashSet<int>();
     foreach (Process p in GameProcs()) startPids.Add(p.Id);
     DateTime startUtc = DateTime.UtcNow;
+    CheckHold();                      // a guard that starts on a game held for him starts paused (the file is made before it)
     G("ready", "\"prev\":" + Win(prev) + ",\"windows\":" + startWins.Count + ",\"pid\":" + Process.GetCurrentProcess().Id);
     File.WriteAllText(readyPath, "READY");
     // The hooks live on their own thread, which does nothing but run them, so an event is acted on the moment it
@@ -408,6 +428,7 @@ public static class RmWin {
     hooked.WaitOne(10000);
     long t0 = Now(), doneAt = -1, lastLogCheck = 0, firstSeen = -1; HashSet<int> seen = new HashSet<int>(); string why = "bound";
     while (true) {
+      CheckHold();
       lock (gate) OnFg(GetForegroundWindow(), "poll");
       ZCheck();
       long now = Now();
@@ -436,7 +457,7 @@ public static class RmWin {
       // Between scans the foreground is read every 10 ms: a steal can come with no foreground event (MEASURED
       // 2026-11-27: when Steam's "Launching..." window closed, the game took the foreground and no hook saw it; the
       // 100 ms scan put it back after 55 to 160 ms).
-      for (int k = 0; k < 10; k++) { Thread.Sleep(10); lock (gate) OnFg(GetForegroundWindow(), "poll"); ZCheck(); }
+      for (int k = 0; k < 10; k++) { Thread.Sleep(10); if (k == 5) CheckHold(); lock (gate) OnFg(GetForegroundWindow(), "poll"); ZCheck(); }
     }
     PostThreadMessage(hookTid, 0x0012, IntPtr.Zero, IntPtr.Zero);   // WM_QUIT: the hook thread unhooks and ends
     hookThread.Join(5000);
@@ -449,11 +470,11 @@ public static class RmWin {
 '''
 
 PS1 = r'''
-param([string]$Mode, [string]$A1, [string]$A2, [string]$A3, [string]$A4, [string]$A5, [string]$A6, [string]$A7, [string]$A8)
+param([string]$Mode, [string]$A1, [string]$A2, [string]$A3, [string]$A4, [string]$A5, [string]$A6, [string]$A7, [string]$A8, [string]$A9)
 $ErrorActionPreference = 'Stop'
 Add-Type -TypeDefinition (Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'rmwin.cs'))
 if ($Mode -eq 'probe') { [void][RmWin]::Probe($A1, [int]$A2, [int]$A3, $A4, $A5) }
-elseif ($Mode -eq 'guard') { [void][RmWin]::Guard($A1, $A2, $A3, [int]$A4, [int]$A5, [int]$A6, $A7, $A8) }
+elseif ($Mode -eq 'guard') { [void][RmWin]::Guard($A1, $A2, $A3, [int]$A4, [int]$A5, [int]$A6, $A7, $A9, $A8) }
 '''
 
 
@@ -555,32 +576,292 @@ def start_script(exe, cwd, args, env_set=(), env_remove=(), front=None, show=Non
                show, " + ' ' + ".join(words), q(cwd)))
 
 
-def start_guard(player_log, sleep=time.sleep, clock=time.time):
-    """Start the guard and wait for its READY -> (ok, text). Never raises: a launch never fails on its guard."""
+def start_guard(player_log, sleep=time.sleep, clock=time.time, game=None, hold_state=None):
+    """Start the guard and wait for its READY -> (ok, text). Never raises: a launch never fails on its guard.
+    A guard that starts on a game that is already held for him (hold_state(game) == "held") starts paused: its hold
+    file is made before it, so it never pushes his window back. A hold that cannot be read leaves the guard ON and
+    says so (never read as "not held, so on" quietly, and never as "held, so off")."""
     try:
         d = scripts()
         stamp = time.strftime("%Y%m%dT%H%M%S") + "_%d" % os.getpid()
         log = os.path.join(d, "guard_%s.jsonl" % stamp)
         ready = os.path.join(d, "guard_%s.ready" % stamp)
+        hold = os.path.join(d, "guard_%s.hold" % stamp)
+        held_note = ""
+        if game:
+            hs = (hold_state or hold_state_of)(game)
+            if hs == "held":
+                _write_hold(hold, {_letter(game)})
+                held_note = "; guard OFF: %s is held for him, it resumes at the release" % _show(game)
+            elif hs != "free":
+                held_note = "; COULD NOT LOOK at the hold on %s: the guard is ON" % _show(game)
         pid = _spawn_hidden(ps_argv("guard", win_path(log), win_path(player_log) if player_log else "", DONE_MARKER,
-                                    GRACE_S, NO_GAME_S, BOUND_S, ",".join(WATCH), win_path(ready)))
+                                    GRACE_S, NO_GAME_S, BOUND_S, ",".join(WATCH), win_path(hold), win_path(ready)))
         if pid is None:
             return False, "guard: COULD NOT START (no pid from the hidden start)"
         t0 = clock()
         while clock() - t0 < READY_S:
             if os.path.exists(ready):
-                return True, "guard pid %d, log %s" % (pid, win_path(log))
+                return True, "guard pid %d, log %s%s" % (pid, win_path(log), held_note)
             sleep(0.2)
         return False, "guard: no READY in %d s (pid %d, log %s)" % (READY_S, pid, win_path(log))
     except Exception as e:      # noqa: BLE001
         return False, "guard: COULD NOT START (%s: %s)" % (type(e).__name__, e)
 
 
+# ---- the hold: a guard is OFF while a game is held for him, and back when the game is released ---------------------
+# The owner, 2026-12-05, at his walk of ArchBig and ArchSmall (two guards kept both windows behind for 47 min): "I like
+# that you made the background guard. Just please update the machinery to understand a human walk review needs it off,
+# and it should resume once the walk is complete and the game is released, ok?"
+#
+# A guard's hold file (guard_<stamp>.hold, JSON {"games": [letters]}) means "paused": the guard polls for the file's
+# existence (about every 60 to 100 ms) and logs one `pause` or `resume` line per change. That line is the proof that
+# the guard is off, read back by guard_state; a file with no line behind it is a pause that is still pending.
+# The set holds every game whose hold pauses the guard, so two held games need two releases.
+#   pause(game)    walk_stage, for his game: every live guard (a guard watches both games' windows, so a guard of the
+#                  other game pins his window too: seen 2026-12-05) gets the game in its set.
+#   resume(game)   `pipe on game:<g>` (control.switch) and the release of his OWNER lock (driver_lock.release): the game
+#                  leaves every set only when hold_state(game) reads "free"; "held" and "unknown" change nothing.
+# What a reading may say: guard_state is one of ended (its own end line), gone (its process is not there, read with
+# tasklist), paused (hold file and `pause` line), running, unknown (the log or the process could not be read).
+# "unknown" is never "gone" and never "paused"; hold_state "unknown" is never "free" and never "held".
+HOLD_ACK_S = 5          # the guard polls its hold file every 60 to 100 ms; 5 s is 50 polls. Danger: a guard that is slow to
+#                         answer reads "running" and the walk says NOT READY (a fault shown, not hidden).
+LIVE_S = BOUND_S + 600  # a guard whose READY is older than its own bound plus 10 min has ended by itself
+
+
+def _letter(game):
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow")
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import game_names
+    return game_names.letter(game)
+
+
+def _show(game):
+    try:
+        import game_names
+        return game_names.show(_letter(game))
+    except Exception:       # noqa: BLE001
+        return str(game)
+
+
+def _query(letter):
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow")
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import game_lock
+    return game_lock.query(letter)
+
+
+def hold_state_of(game, query=None):
+    """-> "held" (`pipe off game:<g>` or his OWNER lock on it), "free", or "unknown" (the store or the lock could not be
+    read, or the name is no game): the one reading of whether the game is held for him (game_lock.query)."""
+    try:
+        r = (query or _query)(_letter(game))
+    except Exception:       # noqa: BLE001
+        return "unknown"
+    if not isinstance(r, dict):
+        return "unknown"
+    if r.get("pipe_hold") or r.get("owner_hold") or r.get("state") == "HIS_HOLD":
+        return "held"
+    if r.get("cause") or r.get("state") == "UNKNOWN":
+        return "unknown"
+    return "free"
+
+
+def _read_hold(path):
+    """-> the set of games in a hold file, or None when there is no file. A file that does not read raises ValueError."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            return set(json.load(f)["games"])
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        raise ValueError("hold file %s does not read: %s" % (path, e))
+
+
+def _write_hold(path, games):
+    """The file holds `games`; an empty set removes it. Written whole, then renamed, so the guard never reads half."""
+    if not games:
+        try:
+            os.remove(path)
+        except FileNotFoundError:
+            pass
+        return
+    tmp = "%s.%d.tmp" % (path, os.getpid())
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump({"games": sorted(games)}, f)
+    os.replace(tmp, path)
+
+
+def proc_state(pid, run=subprocess.run):
+    """-> "alive" (a powershell.exe with that pid), "gone" (tasklist says no such process, or another program has the
+    pid) or "unknown" (tasklist did not run, failed, or said something else). Empty output is "unknown", never "gone"."""
+    try:
+        r = run([_exe("tasklist.exe"), "/FI", "PID eq %d" % pid, "/FO", "CSV", "/NH"], capture_output=True, text=True,
+                timeout=30, stdin=subprocess.DEVNULL)
+    except Exception:       # noqa: BLE001
+        return "unknown"
+    if r.returncode != 0:
+        return "unknown"
+    for ln in (r.stdout or "").splitlines():
+        cols = [c.strip().strip('"') for c in ln.split('","')]
+        if len(cols) >= 2 and cols[1] == str(pid):
+            return "alive" if cols[0].lower().startswith("powershell") else "gone"
+    if "no tasks" in (r.stdout or "").lower():
+        return "gone"
+    return "unknown"
+
+
+def list_guards(d=None, now=None):
+    """-> [{stamp, log, hold}] of the guards whose READY is newer than LIVE_S, newest last. Raises OSError."""
+    d = d or _storage()
+    now = time.time() if now is None else now
+    out = []
+    for fn in sorted(os.listdir(d)):
+        if fn.startswith("guard_") and fn.endswith(".ready"):
+            stem = fn[:-len(".ready")]
+            try:
+                if now - os.path.getmtime(os.path.join(d, fn)) > LIVE_S:
+                    continue
+            except OSError:
+                continue
+            out.append({"stamp": stem, "log": os.path.join(d, stem + ".jsonl"), "hold": os.path.join(d, stem + ".hold")})
+    return out
+
+
+def guard_state(g, look=proc_state):
+    """-> (state, detail) of one guard from list_guards: ended, gone, paused (hold file AND the guard's `pause` line),
+    running (no file, and no `pause` line left unanswered), pausing / resuming (the file and the guard's last line
+    disagree: it has not answered yet) or unknown. Only the guard's own line says it is off or on again."""
+    try:
+        recs = []
+        with open(g["log"], encoding="utf-8") as f:
+            for ln in f:
+                try:
+                    recs.append(json.loads(ln))
+                except ValueError:
+                    pass                # a half-written last line
+    except OSError as e:
+        return "unknown", "its log does not read: %s" % e
+    if not recs or recs[0].get("k") not in ("ready", "pause", "resume"):
+        return "unknown", "its log has no ready line"
+    if recs[-1].get("k") == "end":
+        return "ended", recs[-1].get("why", "")
+    pid = next((r.get("pid") for r in recs if r.get("k") == "ready"), None)
+    if not isinstance(pid, int):
+        return "unknown", "its ready line has no pid"
+    alive = look(pid)
+    if alive == "gone":
+        return "gone", "pid %d is not a running guard" % pid
+    if alive != "alive":
+        return "unknown", "pid %d could not be looked at" % pid
+    acks = [r["k"] for r in recs if r.get("k") in ("pause", "resume")]
+    try:
+        has_file = _read_hold(g["hold"]) is not None
+    except ValueError:
+        return "unknown", "its hold file does not read"
+    acked_pause = bool(acks) and acks[-1] == "pause"
+    if has_file and acked_pause:
+        return "paused", "pid %d" % pid
+    if has_file:
+        return "pausing", "pid %d has not answered the hold file (an older guard does not read it)" % pid
+    if acked_pause:
+        return "resuming", "pid %d has not answered the removed hold file" % pid
+    return "running", "pid %d" % pid
+
+
+def _change(game, add, d=None, look=proc_state, sleep=time.sleep, clock=time.time, ack_s=HOLD_ACK_S):
+    """Add (or take out) `game` in the hold set of each live guard, then wait for each guard's answer -> list of
+    (stamp, state, detail), or raises OSError when the guard folder cannot be read."""
+    import fcntl
+    d = d or _storage()
+    gs = list_guards(d)
+    with open(os.path.join(d, "guards.lock"), "a") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        for g in gs:
+            if guard_state(g, look)[0] in ("ended", "gone"):
+                continue
+            try:
+                cur = _read_hold(g["hold"]) or set()
+            except ValueError:
+                cur = set()
+            _write_hold(g["hold"], (cur | {game}) if add else (cur - {game}))
+    t0 = clock()
+    while True:
+        rows = []
+        for g in gs:
+            st, why = guard_state(g, look)
+            rows.append((g["stamp"], st, why))
+        want = "paused" if add else "running"
+        settled = all(st in ("ended", "gone", want) or (st == "paused" and not add and _still_held(g))
+                      for (stamp, st, why), g in zip(rows, gs))
+        if settled or clock() - t0 >= ack_s:
+            return rows
+        sleep(0.2)
+
+
+def _still_held(g):
+    try:
+        return bool(_read_hold(g["hold"]))
+    except ValueError:
+        return False
+
+
+def pause(game, d=None, look=proc_state, sleep=time.sleep, clock=time.time, ack_s=HOLD_ACK_S):
+    """The guards go OFF for game (a walk staged for him) -> {"off": bool, "unknown": bool, "line": str}. off is True only
+    when every guard read is paused, ended or gone, each by the guard's own line or a looked-at process."""
+    try:
+        g = _letter(game)
+        rows = _change(g, True, d, look, sleep, clock, ack_s)
+    except Exception as e:      # noqa: BLE001
+        return {"off": False, "unknown": True, "line": "guard: COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)}
+    return _verdict(rows, _show(game), "OFF")
+
+
+def _verdict(rows, shown, word):
+    n = {k: sum(1 for r in rows if r[1] == k) for k in ("paused", "ended", "gone", "unknown")}
+    bad = [r for r in rows if r[1] not in ("paused", "ended", "gone")]    # running, pausing, resuming, unknown
+    off = not bad
+    if off:
+        line = "guard %s for %s (%d paused, %d ended, %d gone)" % (word, shown, n["paused"], n["ended"], n["gone"])
+    else:
+        line = "guard NOT %s for %s: %s" % (word, shown, "; ".join("%s %s (%s)" % (r[0], r[1], r[2]) for r in bad))
+    return {"off": off, "unknown": n["unknown"] > 0, "line": line, "rows": rows}
+
+
+def resume(game, hold_state=None, d=None, look=proc_state, sleep=time.sleep, clock=time.time, ack_s=HOLD_ACK_S):
+    """The game is released: its guards come back, when the game is free by hold_state and a guard still lives
+    -> {"resumed": bool, "line": str}. "held" and "unknown" change nothing (and say which)."""
+    try:
+        g = _letter(game)
+    except Exception as e:      # noqa: BLE001
+        return {"resumed": False, "line": "guard: COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)}
+    hs = (hold_state or hold_state_of)(game)
+    if hs == "held":
+        return {"resumed": False, "line": "guard stays OFF: %s is still held for him" % _show(game)}
+    if hs != "free":
+        return {"resumed": False, "line": "guard: COULD NOT LOOK at the hold on %s; the guard stays as it is" % _show(game)}
+    try:
+        rows = _change(g, False, d, look, sleep, clock, ack_s)
+    except Exception as e:      # noqa: BLE001
+        return {"resumed": False, "line": "guard: COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)}
+    back = [r for r in rows if r[1] == "running"]
+    if any(r[1] == "unknown" for r in rows):
+        return {"resumed": False, "line": "guard: COULD NOT LOOK at %s" % ", ".join(r[0] for r in rows if r[1] == "unknown")}
+    if any(r[1] in ("pausing", "resuming") for r in rows):
+        return {"resumed": False, "line": "guard NOT resumed: no answer from %s" % ", ".join(
+            "%s (%s)" % (r[0], r[2]) for r in rows if r[1] in ("pausing", "resuming"))}
+    return {"resumed": bool(back), "line": "guard ON again for %s (%d resumed, %d still held by another game, %d ended or gone)" % (
+        _show(game), len(back), sum(1 for r in rows if r[1] == "paused"), sum(1 for r in rows if r[1] in ("ended", "gone")))}
+
+
 def front_reason(front=None):
     return (front or os.environ.get(FRONT_ENV, "") or "").strip()
 
 
-def guarded(fire, player_log=None, front=None):
+def guarded(fire, player_log=None, front=None, game=None):
     """THE shared function: every start of a game calls this with the start as `fire` -> (fire()'s result, note).
 
     With no front reason, the guard is up before fire() runs, so the game's first window already meets it. With
@@ -588,7 +869,7 @@ def guarded(fire, player_log=None, front=None):
     why = front_reason(front)
     if why:
         return fire(), "in front on purpose: %s" % why
-    ok, note = start_guard(player_log)
+    ok, note = start_guard(player_log, game=game)
     return fire(), ("behind his windows, %s" % note) if ok else note
 
 
