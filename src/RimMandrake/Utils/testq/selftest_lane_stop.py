@@ -4,12 +4,14 @@ No ssh, no game: a temp queue, a fake worker. --mutants plants faults in the cod
 import argparse
 import contextlib
 import io
+import json
 import os
 import re
 import subprocess
 import sys
 import tempfile
 import time
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -218,6 +220,42 @@ def t_ticket():
         finally:
             I.repair, I.note_once = saved
         check(len(got) == 1 and got[0].startswith("repeat: REFUSED/LOAD: "), "one-ticket-for-one-cause: ingest files the stop's cause, and only a stop's (%r)" % got)
+
+
+    with Rig() as r, tempfile.TemporaryDirectory(prefix="lane_stop_ledger_") as tmp:
+        ledger = os.path.join(tmp, "events.jsonl")
+        open(ledger, "w").close()
+        with patch.dict(os.environ, RIMFLOW_LEDGER=ledger, RIMFLOW_ITEMS=os.path.join(tmp, "items"),
+                        TESTQ_QUEUE=T.QHOME, TESTQ_HOST_ITEM=""), \
+                patch.object(I, "_REPAIR_ITEMS", [None]), patch.object(I, "_REPAIRED", {}):
+            parent = subprocess.run(
+                [sys.executable, I.CLI, "file", I.LANE_ITEM, "--for", "BENCH", "--title", "Lane stop fixture",
+                 "--seat", "BENCH"], capture_output=True, text=True, timeout=120)
+            check(parent.returncode == 0, "one-ticket-for-one-cause: fixture parent filed: %s" % parent.stderr)
+            if parent.returncode:
+                return
+            r.finish(B, job(1), res())
+            first = r.finish(B, job(2, "Other"), dict(res(note=NOTE % 88), attempt="first-stop.a1"))
+            r.finish(B, job(3), res("DONE", None, ""))
+            r.finish(B, job(4), res(note=NOTE % 901))
+            second = r.finish(B, job(5, "Other"), dict(res(note=NOTE % 902), attempt="second-stop.a1"))
+            check(first.get("repeat_stop") and first.get("repeat_stop") == second.get("repeat_stop"),
+                  "one-ticket-for-one-cause: distinct stops carry the same normalized cause")
+            outcomes = [I.ingest_one(first)]
+            I._REPAIRED.clear()
+            I._REPAIR_ITEMS[0] = None
+            outcomes.append(I.ingest_one(second))
+            events = []
+            with contextlib.suppress(FileNotFoundError):
+                with open(I.shard_path(), encoding="utf-8") as f:
+                    events = [json.loads(line) for line in f]
+            spawns = [ev["name"] for ev in events if ev.get("event") == "spawn"
+                      and ev.get("name", "").startswith("HARNESS_REPAIR_CAUSE_")]
+            notes = [ev["id"] for ev in events if ev.get("event") == "note"
+                     and second["result"]["attempt"] in ev.get("text", "")]
+            check(not any(out.get("error") for out in outcomes) and len(spawns) == 1 and notes == spawns,
+                  "one-ticket-for-one-cause: the later stop notes the original repair (%r, %r, %r)"
+                  % (spawns, notes, outcomes))
 
 
 # One scene proves several promises; each promise's name is the test that proves it (boundary_check.py).

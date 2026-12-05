@@ -355,6 +355,18 @@ def t_pick_of_a_mod_the_filler_did_not_walk_this_tick(W, T, reset, now):
         rec = W.steward_pass(now=now + 400, mods=["Mock"])
         check(rec and (rec.get("unwalked") or {}).get("Mock") == now + 400,
               "HBVIWH_R2: the steward pass writes the unwalked clock into steward.json: %s" % (rec or {}).get("unwalked"))
+
+        first = now + 400
+        mixed = first + W.FILL_PASS_GRACE_S - 100
+        seen = T.read_json(T.q("fill_seen.json"))
+        seen["Mock2"] = {"verdict": "pick", "epoch": mixed - 60}
+        S.dump(seen, T.q("fill_seen.json"))
+        rec = W.steward_pass(now=mixed, mods=["Mock2", "Mock"])
+        check(rec["fault"] and rec.get("unwalked", {}).get("Mock") == first,
+              "a fresh failed pick faults immediately and preserves the other mod's unwalked clock")
+        ls = W.lane_state(mixed + 101, ["Mock"], rec)
+        check(ls["fault_at"] == first + W.FILL_PASS_GRACE_S,
+              "after the fresh failed pick clears, the unwalked mod faults at its original deadline")
     finally:
         T.fill_plan = real
         for f in ("fill_seen.json", "steward.json"):

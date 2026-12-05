@@ -173,7 +173,8 @@ FILL_PASS_GRACE_S = 3000
 
 
 def unseen_pick_due(mods, now=None, prev=None):
-    """-> (fault_at, what the filler saw, unwalked) when NO mod of MODS has been seen by the filler as a pick, else None.
+    """-> (fault_at, what the filler saw, unwalked). A failed fill is due at once and has no grace-period text.
+    Preserve other mods' unwalked clocks even when a failed fill makes the lane fault immediately.
 
     The filler (testq.fill_once) runs before the steward in each tick, and each fill_rank takes minutes, so a pick that
     becomes owed between the two is seen by the steward first; the next tick's filler queues it. That race raised
@@ -198,6 +199,7 @@ def unseen_pick_due(mods, now=None, prev=None):
         walked_since = None
     first = prev.get("unwalked") if isinstance(prev.get("unwalked"), dict) else {}
     rows, unwalked = [], {}
+    failed_fill = False
     for m in mods:
         r = seen.get(m) if isinstance(seen.get(m), dict) else None
         try:
@@ -214,10 +216,11 @@ def unseen_pick_due(mods, now=None, prev=None):
                          % (m, r.get("verdict"), iso(ep), iso(walked_since))))
             continue
         if ep is None or r.get("verdict") in (None, "pick"):
-            return None
+            failed_fill = True
+            continue
         rows.append((ep + FILL_PASS_GRACE_S, "%s %s at %s" % (m, r["verdict"], iso(ep))))
-    if not rows:
-        return None
+    if failed_fill or not rows:
+        return 0, None, unwalked
     return min(rows)[0], "; ".join(w for _, w in rows), unwalked
 
 
@@ -418,12 +421,12 @@ def _lane_state(now, mods, prev, held):
     if "pick" in by:
         what = "fill would queue %s but nothing is pending" % "; ".join(
             "%s: %s" % (m, ",".join(plans[m]["pick"])) for m in by["pick"])
-        due = unseen_pick_due(by["pick"], now, prev)
-        if due:
-            return dict(_st("IDLE_EMPTY", "%s; the filler's last pass saw %s: its next pass sees the pick"
-                            % (what, due[1]), due[0], cause=PICK_CAUSE), unwalked=due[2])
-        return _st("IDLE_EMPTY", "%s (the fill failed?); the filler's record: %s" % (what, fill_seen_text(by["pick"])), 0,
-                   cause=PICK_CAUSE)
+        due, seen, unwalked = unseen_pick_due(by["pick"], now, prev)
+        if seen is None:
+            reason = "%s (the fill failed?); the filler's record: %s" % (what, fill_seen_text(by["pick"]))
+        else:
+            reason = "%s; the filler's last pass saw %s: its next pass sees the pick" % (what, seen)
+        return dict(_st("IDLE_EMPTY", reason, due, cause=PICK_CAUSE), unwalked=unwalked)
     if "companion" in by:   # the stager is failing or behind: the filler holds rather than die at deploy
         m = by["companion"][0]
         return _st("IDLE_EMPTY", "filler held: " + plans[m]["text"][:200], plans[m]["since"] + COMPANION_GRACE_S)
