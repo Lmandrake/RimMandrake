@@ -40,7 +40,10 @@ check (kind live_full) declares the whole mod. How a changed file relates, by ki
   other  by file.
 An entry is read against its check's scene (declaration_check.py): one that leaves out C# the scene names is touched by a
 change there, and one that says none while its scene names C# has no readable relation.
-A check whose own test-table entry changed in what it runs (RUN_KEYS) is touched. A check with no declared path, or a
+A check whose own test-table entry changed in what it runs (RUN_KEYS) is touched; one whose entry changed only in what
+it declares (`reads`, `exercises`) relates under the old and the new declaration together. A scene's own script (its id,
+entry or scenario named file, not the shared entry file) is read whole: its collect()/decide() are called by convention.
+A check with no declared path, or a
 row whose commit git cannot resolve, has no readable relation: it alone runs again, and it is listed.
 """
 import argparse
@@ -57,6 +60,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 
 RUN_KEYS = ("kind", "file", "entry", "reads", "exercises", "command", "tier", "why_full_list")
+# the run keys that only declare what the scene reads: a change to them alone relates under both declarations
+DECLARATION_KEYS = {"reads", "exercises"}
 DERIVED_EXT = (".dll", ".pdb", ".srchash")
 # media whose new bytes at the same path a whole-mod check does not rerun for (an art change is judged as pictures)
 MEDIA_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tga", ".dds", ".psd", ".wav", ".ogg", ".mp3", ".mp4")
@@ -581,13 +586,28 @@ def py_changed(old, new):
     return {k for k in set(old) | set(new) if (old.get(k) or (None,))[0] != (new.get(k) or (None,))[0]}
 
 
-def py_reach(tables, seeds, added=frozenset(), entry=None, entry_path=None):
+def own_scripts(tid, spec, paths):
+    """-> the declared Python files that are the check's own script: the file named for the check, its entry or its
+    scenario (scenes/<id>.py), and each file its command runs. A runner loads such a file by path and calls its
+    functions by attribute (module.decide), which no import shows, so every top-level name in it is reached: an edit
+    of a scene's own decide() touches its check (finding F1, design/specs/2026-12-05-in-game-acceptance-grill/
+    simulation.md; item RIMMANDRAKE_FIX_RELATION_SCENE_DECIDE_EDIT_READS_UNTOUCHED). The check's own `file` with an
+    `entry` is not one: its entry is the seed there, and the rest of that shared file (the module docstring Ignition's
+    sc_settings read as touched, 2026-12-05) is reached only through it."""
+    stems = {s for s in (tid, spec.get("entry"), spec.get("scenario")) if s}
+    cmd = str(spec.get("command") or "").replace("\\", "/")
+    entry_file = _clean(spec.get("file")) if spec.get("entry") else None
+    return {p for p in paths if p.endswith(".py") and p != entry_file and (
+        os.path.basename(p)[:-3] in stems or (cmd and _clean(p) in cmd))}
+
+
+def py_reach(tables, seeds, added=frozenset(), entry=None, entry_path=None, own=frozenset()):
     """-> {path: reached symbols}: from the seeds (the check's id and entry), every top-level symbol of the declared
     Python files that a reached symbol names, to a fixed point. Anchors: a symbol named by a seed, a dict key equal to
     a seed, or a def, class or dict entry holding a seed as a string. Only an anchor's own strings count as names (the
     dispatch it makes by string: a getattr, a key); a string deeper down names nothing, or one big table would reach
     every scene in the mod. `added`: (path, 'N[k]') entries absent at the old commit; a whole-table use does not
-    reach them."""
+    reach them. `own`: the check's own script files (own_scripts): every top-level symbol in them is reached."""
     seeds = {s for s in seeds if s}
     local_entry = entry if entry and entry in tables.get(entry_path, {}) else None
     if local_entry:
@@ -596,6 +616,14 @@ def py_reach(tables, seeds, added=frozenset(), entry=None, entry_path=None):
     strings = set(seeds)
     ids = {x for x in seeds if ROW_ID.match(x)}
     reached = {p: set() for p in tables}
+    for p in own:
+        for sym, (dump, refs, strs) in (tables.get(p) or {}).items():
+            if sym != "<module>":
+                reached[p].add(sym)
+                names |= refs
+                add = {x for x in strs if IDENT.match(x)}
+                names |= add
+                strings |= add
     grew = True
     while grew:
         grew = False
@@ -1858,8 +1886,20 @@ class Relation:
     def _parts(self, tid, spec):
         return declared_parts(dict(spec, exercises=self._declared_exercises(tid, spec)))
 
-    def _touches(self, tid, old):
-        spec = self.tests.get(tid) or {}
+    def _either_declaration(self, tid, old, spec, old_spec, keys):
+        """An entry whose only change is what it declares (`reads`, `exercises`) runs the same scene: it relates under
+        the new and the old declaration together, touched when either is (owner 2026-12-05: no void from the text of a
+        table entry; Ignition's c3c3acdd narrowed every live check's `reads`)."""
+        got = [(side, self._touches(tid, old, s, declaration_only=True)) for side, s in (("new", spec), ("old", old_spec))]
+        head = "its test-table entry changed only in what it declares (%s)" % ", ".join(keys)
+        for state in ("touched", "unreadable"):
+            for side, (st, why, files) in got:
+                if st == state:
+                    return st, "%s; under the %s declaration: %s" % (head, side, why), files
+        return "untouched", "%s; untouched under both declarations (%s)" % (head, got[0][1][1]), []
+
+    def _touches(self, tid, old, spec=None, declaration_only=False):
+        spec = (self.tests.get(tid) or {}) if spec is None else spec
         paths, whole = self._paths(tid, spec)
         if not paths and not whole:
             return "unreadable", "the check declares nothing it reads or exercises (no exercises, reads or file)", []
@@ -1877,10 +1917,12 @@ class Relation:
         if ot is None:
             return "unreadable", "the test table at %s cannot be read, so whether its entry changed is unknown" % (
                 o[:10]), []
-        if tid in ot:
+        if tid in ot and not declaration_only:
             keys = [k for k in RUN_KEYS if run_key(ot[tid], k) != run_key(spec, k)]
             if self.compare_mod_lists and "tier" in keys and str(spec.get("kind", "")).startswith("live"):
                 keys.remove("tier")         # build_match compares the recorded and current lists
+            if keys and set(keys) <= DECLARATION_KEYS:
+                return self._either_declaration(tid, old, spec, ot[tid], keys)
             if keys:
                 return "touched", "its test-table entry changed (%s)" % ", ".join(keys), ["test_table.json"]
         if whole:
@@ -1926,7 +1968,8 @@ class Relation:
             added = {(p, k) for p in decl_py for k in (tables_new.get(p) or {})
                      if "[" in k and not k.endswith("[*]") and k not in (tables_old.get(p) or {})
                      and not tables_new[p][k][0].startswith("module write ")}
-            entry_args = {"entry": spec.get("entry"), "entry_path": _clean(spec.get("file"))}
+            entry_args = {"entry": spec.get("entry"), "entry_path": _clean(spec.get("file")),
+                          "own": own_scripts(tid, spec, decl_py)}
             reach = py_reach({p: tab for p, tab in tables_new.items() if tab is not None}, seeds, added, **entry_args)
             reach_old = py_reach({p: tab for p, tab in tables_old.items() if tab is not None}, seeds, **entry_args)
             setup_files = py_setup_files(tables_new, reach, py_roots) | py_setup_files(tables_old, reach_old, py_roots)

@@ -1193,6 +1193,74 @@ def t_entry_anchors_in_its_own_file():
         tr.close()
 
 
+def t_own_scene_script_is_read_whole():
+    """F1 of the in-game grill (0cff8e86): a scene's own script holds collect()/decide(), which the scene library calls
+    by convention, so no name reaches them; an edit there is the check's own edit and sends it back. The shared entry
+    file is not an own script: its module docstring stays with its readers."""
+    tr = Tree()
+    try:
+        path = "src/RimMandrake/Planted/validation.py"
+        own = "src/RimMandrake/Planted/scenes/sc_x.py"
+        tr.write(path, '"""Old usage."""\n\ndef scene_x():\n    return run_scene("sc_x")\n\n'
+                       'def run_scene(name):\n    return name\n')
+        tr.write(own, "def collect(rows):\n    return rows\n\ndef decide(rows):\n    return 1\n")
+        tests = {"sc_x": {"file": path, "entry": "scene_x", "reads": [own],
+                          "command": "python3 %s --scene sc_x" % path},
+                 "sc_y": {"file": path, "entry": "scene_x"}}
+        tr.set_table(tests)
+        old = tr.commit("a scene with its own script")
+        tr.edit(own, "return 1", "return 2")
+        tr.commit("edit the scene's own decide()")
+        res = relate(tr, all_rows(old, tests), tests)
+        ok("own-scene-script-is-read-whole: an edit of the scene's own decide() sends it back (worst state %s, want "
+           "touched; 1 case)" % res["rows"]["sc_x"]["state"], res["rows"]["sc_x"]["state"] == "touched", res["rows"])
+        old = tr.commit("again")
+        tr.edit(path, "Old usage.", "New usage.")
+        tr.commit("edit the shared entry file's docstring")
+        res = relate(tr, all_rows(old, tests), tests)
+        ok("own-scene-script-is-read-whole: the entry file its command names is not its own (state %s, want "
+           "untouched; 1 case)" % res["rows"]["sc_x"]["state"], res["rows"]["sc_x"]["state"] == "untouched",
+           res["rows"])
+    finally:
+        tr.close()
+
+
+def t_declaration_edit_relates_under_both_declarations():
+    """A table entry whose only change is what it declares (`reads`, `exercises`) is not a changed check: the scene runs
+    the same code. It relates under the old and the new declaration together (owner 2026-12-05: no void from the text
+    of a table entry)."""
+    tr = Tree()
+    try:
+        t = table()
+        t["sc_c"]["reads"] = ["src/RimMandrake/Planted/Source/C.cs", "src/RimMandrake/Planted/Source/B.cs"]
+        tr.set_table(t)
+        tr.commit("sc_c declares B.cs too")
+        res = relate(tr, all_rows(tr.base))
+        ok("declaration-edit-relates-under-both-declarations: a new `reads` path that did not change (state %s, want "
+           "untouched)" % res["rows"]["sc_c"]["state"], res["rows"]["sc_c"]["state"] == "untouched", res["rows"])
+        tr.edit("src/RimMandrake/Planted/Source/B.cs", "v = 0", "v = 1")
+        mid = tr.commit("B.cs changed")
+        res = relate(tr, all_rows(tr.base))
+        ok("declaration-edit-relates-under-both-declarations: a change under the new declaration (state %s, want "
+           "touched)" % res["rows"]["sc_c"]["state"], res["rows"]["sc_c"]["state"] == "touched", res["rows"])
+        t["sc_c"]["reads"] = ["src/RimMandrake/Planted/Source/B.cs"]
+        tr.set_table(t)
+        tr.edit("src/RimMandrake/Planted/Source/C.cs", "v = 0", "v = 1")
+        tr.commit("sc_c no longer declares C.cs, and C.cs changed")
+        res = relate(tr, all_rows(mid))
+        ok("declaration-edit-relates-under-both-declarations: a change under the old declaration alone (state %s, "
+           "want touched)" % res["rows"]["sc_c"]["state"], res["rows"]["sc_c"]["state"] == "touched", res["rows"])
+        t["sc_c"]["command"] = "run sc_c --harder"
+        tr.set_table(t)
+        tr.commit("sc_c's command")
+        res = relate(tr, all_rows(tr.git("rev-parse", "HEAD~1")))
+        ok("declaration-edit-relates-under-both-declarations: a run key beyond the declaration still sends it back "
+           "(state %s, want touched)" % res["rows"]["sc_c"]["state"], res["rows"]["sc_c"]["state"] == "touched",
+           res["rows"])
+    finally:
+        tr.close()
+
+
 def t_import_setup_follows_the_scene():
     tr = Tree()
     try:
@@ -2202,6 +2270,8 @@ def main():
     t_first_version_plans_all_checks()
     t_module_docstring_relates_only_to_its_readers()
     t_entry_anchors_in_its_own_file()
+    t_own_scene_script_is_read_whole()
+    t_declaration_edit_relates_under_both_declarations()
     t_import_setup_follows_the_scene()
     t_aliased_import_reaches_its_definition()
     t_csharp_unknown_scope_is_local()

@@ -272,5 +272,13 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
   deployed folder, including held or extra files. Dispatch reuses a valid stamp for that installation and folder
   without enumerating its tree. Missing or invalid stamps, including older installs before their first stamped apply,
   fall back to the direct read. An explicit build check or advancement still verifies the current tree.
+- **own-scene-script-is-read-whole.** A declared Python file that is the check's own script (named for the check, its
+  `entry` or its `scenario`) is read whole: the scene library calls its collect()/decide() by convention, so a change
+  anywhere in it relates. The shared file an `entry` lives in is not read whole: its entry is the seed there (F1 of the
+  in-game grill, design/specs/2026-12-05-in-game-acceptance-grill; owner order of 2026-12-05, void only the scenes a
+  change touches).
+- **declaration-edit-relates-under-both-declarations.** A test-table entry whose only change is what it declares
+  (`reads`, `exercises`) runs the same scene: it relates under the union of its old and new declarations, never as a
+  changed check (Ignition's c3c3acdd narrowed every live check's `reads` and voided 17 of 17; after, 0).
 
 Later lists beside this page: `polish.md`.
