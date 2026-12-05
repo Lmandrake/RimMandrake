@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 48.6,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.42626699999999995
+   }
+  ],
+  "regen": {
+   "model_requested": "sonnet",
+   "seconds": 16.0,
+   "models_reported": [
+    "claude-sonnet-5-5"
+   ],
+   "cost_usd": 0.1401278
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Tarnn__faces",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band REALLY_BAD (model said really_bad); blocking ['F_INCONSISTENT', 'OWNER_NOTE_IGNORED', 'F_TOPDOWN', 'DUPLICATE', 'DEPARTURE_MISSING']; polish []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "09b6c9d45f7ea6ecf7ca228e22f430000aef164f9a3f63ac06cfc1e4d04a1f35",
+  "east.png": "27672d560106e56d79940a2c059f550671dbf8a408bbdc1da9964d55b281df80",
+  "north.png": "0ef941f7487f595496849862047944fb8466357b203674ffecf447152880fdde",
+  "scale.png": "2d62ce11aba882fcaa7035900f9ad82ed2d2ca9b979b0e8437d9b4a92d17b215",
+  "facings.png": "788aaffbf9bbf62bec8820367672ab929d5263819fcd0ac499f08a7612f97d61"
+ },
+ "source_sha256": {
+  "south": "09b6c9d45f7ea6ecf7ca228e22f430000aef164f9a3f63ac06cfc1e4d04a1f35",
+  "east": "4e2ae6d94bcf41ed1258af08fae0a4e0133dc93eeb7758bc595b4fcd11c62cd2",
+  "north": "0ef941f7487f595496849862047944fb8466357b203674ffecf447152880fdde",
+  "scale": "c1e341e8155871f5195d52d8ca36b488892abdfe699aee313493e8e66d51b385"
+ }
+}

@@ -194,13 +194,129 @@ def t_a_derived_candidate_is_judged_like_a_render():
         check(rc2 == 2, "a-derived-candidate-is-judged-like-a-render: a render that is not a done job is refused", rc2)
 
 
+def t_a_master_edit_refused_only_by_the_validator_is_taken_as_drawn():
+    with Env() as e:
+        X.FACE_REDRAW_FROM[KIND] = "master"
+        for f in ("south", "north"):
+            jid = f"owedface_{KIND}_v3_{f}"
+            e.job(jid, state="failed")
+            (e.q / "failed" / f"{jid}.manifest.json").write_text(json.dumps(
+                {"validator": "REJECT", "validator_findings": ["REJECT subject aspect 1.13 against the reference's 1.22"]}))
+        rc = X.main(["faces-derive", KIND, "south", "--render", f"owedface_{KIND}_v3_south", "--why", "test"])
+        rc2 = X.main(["faces-derive", KIND, "north", "--render", f"owedface_{KIND}_v3_north", "--why", "test"])
+        s4, n4 = X.derived_file(f"owedface_{KIND}_v4_south"), X.derived_file(f"owedface_{KIND}_v4_north")
+        check(rc == 0 and rc2 == 0 and s4.is_file() and n4.is_file() and X.face_version(KIND, e.q) == 4,
+              "a-master-edit-refused-only-by-the-validator-is-taken-as-drawn: both facings land in one next version",
+              (rc, rc2, sorted(p.name for p in s4.parent.glob("*.png"))))
+        side = json.loads(s4.with_suffix(".json").read_text())
+        check(side.get("validator_cross_view") == ["REJECT subject aspect 1.13 against the reference's 1.22"],
+              "a-master-edit-refused-only-by-the-validator-is-taken-as-drawn: the sidecar carries the findings", side)
+        X.FACE_REDRAW_FROM[KIND] = "draw"
+        e.job(f"owedface_{KIND}_v5_south", state="failed")
+        (e.q / "failed" / f"owedface_{KIND}_v5_south.manifest.json").write_text(json.dumps({"validator": "REJECT"}))
+        rc3 = X.main(["faces-derive", KIND, "south", "--render", f"owedface_{KIND}_v5_south", "--why", "test"])
+        check(rc3 == 2, "a-master-edit-refused-only-by-the-validator-is-taken-as-drawn: a failed draw is refused", rc3)
+
+
+def t_a_regen_redraws_only_the_facings_not_installed():
+    import types as _t
+    with Env() as e:
+        for f in ("south", "north"):
+            e.job(f"owedface_{KIND}_v3_{f}")
+        e.install("north")
+        run = e.repo / "infrastructure/state/art_eval/runs/runX"
+        run.mkdir(parents=True)
+        (run / "decisions.jsonl").write_text(json.dumps({"subject": f"{KIND}__faces", "decision": "REGEN",
+                                                          "candidate": "r3"}) + "\n")
+        (run / "regen_jobs.json").write_text(json.dumps([{"target_def": f"{KIND}__faces", "prompt": "Fix the rear."}]))
+        got = []
+        keep = X.file_rows
+        X.file_rows = lambda rows, out, dry: got.extend(rows) or 0
+        try:
+            X.cmd_faces_file(_t.SimpleNamespace(regen_from="runX", from_verdict=False, kinds=[KIND], dry_run=True))
+            check([(r["id"], r["facings"], r.get("source_run")) for r in got] == [(f"owedface_{KIND}_v4", ["south"], "runX")]
+                  and "FIX from review (south): Fix the rear." in got[0]["prompt"],
+                  "a-regen-redraws-only-the-facings-not-installed: the installed north stays, south is filed", got)
+            got.clear()
+            (run / "decisions.jsonl").write_text(json.dumps({"subject": f"{KIND}__faces", "decision": "REGEN",
+                                                              "candidate": "r2"}) + "\n")
+            X.cmd_faces_file(_t.SimpleNamespace(regen_from="runX", from_verdict=False, kinds=[KIND], dry_run=True))
+            check(got == [], "a-regen-redraws-only-the-facings-not-installed: a run that judged an older version files "
+                  "nothing", got)
+        finally:
+            X.file_rows = keep
+
+
+def t_a_whole_redraw_draws_a_new_east_and_derives_the_rest():
+    with Env() as e:
+        for f in ("south", "north"):
+            e.job(f"owedface_{KIND}_v2_{f}")
+        X.FACE_REDRAW_FROM[KIND] = "whole"
+        rows = X.redraw_rows(KIND, e.q, e.data, {"south": "Add the sac.", "north": "Add the sac."})
+        by = {r["facings"][0]: r for r in rows}
+        check([r["facings"][0] for r in rows] == ["east", "south", "north"]
+              and by["east"].get("canon_reference") and "derive_from" not in by["east"]
+              and by["south"].get("derive_from") == by["north"].get("derive_from") == f"owedface_{KIND}_v3_east",
+              "a-whole-redraw-draws-a-new-east-and-derives-the-rest: east drawn first, south and north derived from it",
+              [(r["facings"], r.get("derive_from")) for r in rows])
+        check("accepted side view" not in by["east"]["prompt"] and "first drawn" in by["east"]["prompt"],
+              "a-whole-redraw-draws-a-new-east-and-derives-the-rest: the new east is not told to copy the one picture")
+        for f in ("east", "south", "north"):
+            e.job(f"owedface_{KIND}_v3_{f}")
+        jobs = X.face_jobs(KIND, e.q, set())
+        check([f for f, _ in jobs] == ["east", "south", "north"] and X.face_version(KIND, e.q) == 3,
+              "a-whole-redraw-draws-a-new-east-and-derives-the-rest: the drawn east is one of the set's jobs", jobs)
+
+
+def t_a_drawn_facing_is_fitted_by_the_lint_and_a_derived_one_never():
+    with Env() as e:
+        e.job(f"owedface_{KIND}_v2_south")
+        e.job(f"owedface_{KIND}_v2_north")
+        e.install("south")
+        X.main(["faces-derive", KIND, "north", "--mirror", "south", "--why", "test"])   # v3 north derived
+        e.job(f"owedface_{KIND}_v3_south")                                               # v3 south drawn
+        calls = []
+        fv = types.ModuleType("facing_view_fit")
+
+        def fit(imgs, new, out_dir, kind=None, plan=None, view="elevation"):
+            calls.append(list(new))
+            out_dir = Path(out_dir)
+            out_dir.mkdir(parents=True, exist_ok=True)
+            res = dict(imgs)
+            for f in new:
+                res[f] = str(_png(out_dir / f"{f}.png", box=(10, 30, 40, 60)))
+            return res, {}
+        fv.fit_new_views = fit
+        sp = types.ModuleType("scale_panel")
+        sp.render_panel = lambda *a, **k: None
+        saved = {m: sys.modules.get(m) for m in ("facing_view_fit", "scale_panel")}
+        sys.modules.update({"facing_view_fit": fv, "scale_panel": sp})
+        try:
+            spec = json.loads(X.faces_spec(KIND, e.q, e.data / "specs").read_text())
+        finally:
+            for m, v in saved.items():
+                if v is None:
+                    sys.modules.pop(m, None)
+                else:
+                    sys.modules[m] = v
+        check(calls == [["south"]], "a-drawn-facing-is-fitted-by-the-lint-and-a-derived-one-never: only the drawn "
+              "south goes to the fit", calls)
+        check("fitted" not in spec["images"]["north"] and "fitted" in spec["images"]["south"],
+              "a-drawn-facing-is-fitted-by-the-lint-and-a-derived-one-never: the derived north reaches the judge unfitted",
+              spec["images"])
+
+
 def main() -> int:
     for t in (t_a_later_version_redraws_only_the_refused_facings,
               t_a_missing_facing_that_is_not_installed_is_never_left_out,
               t_the_verdict_of_an_older_version_is_refused,
               t_only_refused_facings_are_filed_with_their_own_fix,
               t_a_previous_redraw_edits_the_refused_render,
-              t_a_derived_candidate_is_judged_like_a_render):
+              t_a_derived_candidate_is_judged_like_a_render,
+              t_a_master_edit_refused_only_by_the_validator_is_taken_as_drawn,
+              t_a_regen_redraws_only_the_facings_not_installed,
+              t_a_whole_redraw_draws_a_new_east_and_derives_the_rest,
+              t_a_drawn_facing_is_fitted_by_the_lint_and_a_derived_one_never):
         try:
             t()
         except Exception as ex:          # a missing function on old code is a FAIL of that promise, not a crash

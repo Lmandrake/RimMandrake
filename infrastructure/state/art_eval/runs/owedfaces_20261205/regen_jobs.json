@@ -1,0 +1,102 @@
+[
+ {
+  "id": "arteval_RM_Hesuun__faces_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Hesuun__faces",
+  "prompt": "RimWorld creature sprite, one individual, transparent background, painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast against the ground carry the silhouette. Subject: a hesuun, an articulated colony of wax the size of a wagon. The body is a chain of large faceted plates of cool cream-white ivory wax, joined at ragged, irregular seams. The seams carry branching black ink staining of uneven width, the same pattern on every plate. Beneath the belly, comb-like honeycomb plates hang in rows. The body reads as a living wax colony, not a shelled or fleshy animal. Match the accepted east view exactly: the same cool ivory wax, the same black seam staining, the same plate layout. This render is the north view. It shows the rear of the same individual, seen from behind: the rear plates in cool cream-white faceted wax with ragged, irregular, branching black ink staining in the seams between segments, the honeycomb belly plates visible beneath. The colour is the east view's cool ivory from edge to edge, and the seam markings repeat the east view's black staining, plate for plate. Keep the proportions and the wagon-sized mass of the east view. Soft painted edges; value and colour contrast carry the silhouette.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_INCONSISTENT, OWNER_NOTE_IGNORED, F_INCONSISTENT",
+  "reference": "",
+  "priority": 40,
+  "source_run": "owedfaces_20261205",
+  "drawsize": 3.2,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Hesuun/RM_Hesuun"
+ },
+ {
+  "id": "arteval_RM_Oddu__faces_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Oddu__faces",
+  "prompt": "RimWorld creature sprite sheet of the oddu, a fist-sized frost-white two-valve shell that sits in fuel and draws propane into a large sac of clear jelly. Transparent background, painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast carry the silhouette. Use the accepted side view as the reference for the shell's anatomy: its rib count and spacing, valve proportions, hinge position and cool-white palette stay as they are. Three views of one object, rotated between views and not redrawn: (1) side view, the seam between the two valves seen edge-on, two broad ribbed lobes either side of it, the hinge and jelly sac at the bottom; (2) front view, a quarter-turn from the side view, one valve's broad ribbed face fills the sprite, the hinge and jelly sac at the bottom edge, the seam a thin line along the far edge; (3) rear view, seen from behind, the opposite valve's ribbed face, rib pattern mirrored from the front view, hinge and jelly sac at the bottom edge. The shell is closed and rests low on the ground. Its ribs are thick and slightly uneven and end in small hoarfrost crystal spikes, the rim is a ragged crown of rime crystals, and frost-crystal texture runs across the valve faces and along the ribs. The clear jelly sac is a large translucent bulb about a third as wide as the shell, swelling from the hinge as living tissue, glassy with soft bright highlights, a faint cool-blue propane tint and a slightly darker blue-grey core, and it is part of the silhouette in every view. Cool-white materials, soft tonal rib shading with gentle steps, blue-grey shadows on the shell's shadow side, light from the upper left, identical in all three views. No limbs, no eyes, no face; the creature is stationary.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_INCONSISTENT, F_INCONSISTENT, OWNER_NOTE_IGNORED, STYLE_EARTHLY, STYLE_OFF, F_INCONSISTENT, F_INCONSISTENT, OWNER_NOTE_IGNORED, STYLE_EARTHLY, STYLE_OFF",
+  "reference": "",
+  "priority": 40,
+  "source_run": "owedfaces_20261205",
+  "drawsize": 0.45,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Oddu/RM_Oddu"
+ },
+ {
+  "id": "arteval_RSW_SandStalker__faces_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_SandStalker__faces",
+  "prompt": "sand stalker: A low, broad-shouldered ambush hunter built for one motion: erupting out of deep sand at whatever crossed above it. It cannot outrun anything in the open and does not try \u2014 it waits under a pool for the vibration of a dune crawler, or a boot, and spends its whole strike budget on a single lunge. Jawa crews who fish deep sand watch the surface as much as the line. It is NOT an Earth animal: low body with broad, heavy shoulders. The north view is redrawn as a ground-camera view at the east view's height (measured: width/E after rescale 0.17 outside vanilla 0.28-1.08). Painterly vanilla RimWorld style, realistic, transparent background.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_FACING_TRUTH",
+  "reference": "",
+  "priority": 40,
+  "source_run": "owedfaces_20261205",
+  "drawsize": 1.5,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/Skarnix/Skarnix"
+ },
+ {
+  "id": "arteval_RM_Oovanam__faces_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Oovanam__faces",
+  "prompt": "A single small flattened crawler, front view, eyes toward the viewer, centred on a transparent background. It is the same individual as the accepted side-view render, which serves as the reference image. Its low, wide body is covered in smooth glossy blue-black carapace plates, a cool soot-black with bright wet-looking highlights along the plate edges and crown. Bold, high-contrast pale whitish aurora-ash blotches mottle the carapace plates and the limbs, as in the side view, with the same amount of ash coverage. Its limbs are smooth, rounded, glossy paddle flippers with clean curved tips and an unbroken surface. The paddles that reach toward the viewer show the same black gloss and the same pale-ash mottling. The body sits flat and low, like a soot-dark crawler working the ground. Painterly vanilla RimWorld style, realistic rendering, soft painted edges; value and colour contrast against the ground carry the silhouette. Transparent background.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_INCONSISTENT, OWNER_NOTE_IGNORED, F_INCONSISTENT, F_INCONSISTENT, OWNER_NOTE_IGNORED, F_INCONSISTENT",
+  "reference": "",
+  "priority": 40,
+  "source_run": "owedfaces_20261205",
+  "drawsize": 0.45,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Oovanam/RM_Oovanam"
+ },
+ {
+  "id": "arteval_RM_Tarnn__faces_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Tarnn__faces",
+  "prompt": "RimWorld creature sprite, rear view, seen from behind: the far side of the same individual shown in the reference picture, the accepted side view of the tarnn. The tarnn is a colony or a creature that grew like a colony: an irregular, ragged, branching lattice of crystal the size of a bucket, standing on the ground. Half of the lattice is clear, transparent glassy crystal shards with sharp facets, and the dark ground shows through them. The other half is distinct opaque white waxy frozen-hydrocarbon masses, thick and lumpy, lying between and over the shards. Thin red living veins thread through the clear crystal, with dark gaps between the veins. The colony has no face, no eyes, no limbs and no head. It is seen from the game's oblique three-quarter-above camera: the near arms sit lower in the frame and look fuller, and the far arms rise higher and are foreshortened, so the cluster reads as a solid object with depth. This far side has its own arrangement: a different count and spacing of shards, the tallest branch on a different side, and the frozen lumps in different spots from the side view. The cluster is lopsided and organic, with left and right differing in shape and mass. Same palette, same materials, same crystal clarity, same scale and same ragged arm style as the reference picture. Transparent background, painterly vanilla RimWorld style, realistic. Soft painted edges; value and colour contrast against the ground carry the silhouette.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_INCONSISTENT, OWNER_NOTE_IGNORED, F_TOPDOWN, DUPLICATE, DEPARTURE_MISSING",
+  "reference": "",
+  "priority": 40,
+  "source_run": "owedfaces_20261205",
+  "drawsize": 0.65,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Tarnn/RM_Tarnn"
+ }
+]
