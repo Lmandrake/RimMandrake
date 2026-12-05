@@ -58,6 +58,7 @@ CLEARS = 2          # list_dispatch.py clear, this many times per ticket, then a
 CORES = 14          # Archmagi (list_dispatch.json _machine_load_per_core_doc: "14 on 14")
 HIGH_LOAD = 30      # over the machine's line of 1 x 14 = 14 (list_dispatch.json machine_load_per_core)
 SEAT = "BENCH"
+FILER_UNIT = "rm-sim-filer.service"   # the run that filed and claimed a seeded ticket
 
 RUN_STATES = ("launched", "in_bundle", "bundled", "bundle_live", "live", "claimed")
 HAND = ("chain_stop", "stopped", "machine_load", "close_refused", "adopt_too_heavy", "no_bundle")
@@ -206,7 +207,9 @@ class Sim(object):
     def file(self, iid, extra=None, unit=None):
         self.add(dict({"event": "file", "id": iid, "title": "sim ticket %s" % iid, "kind": "task", "for": SEAT,
                        "effect": "cmd:false"}, **dict(extra or {}, **({"role_unit": unit} if unit else {}))))
-        self.add({"event": "claim", "id": iid, "why": "sim: started work"})
+        # the claim carries a run's unit: a claim from the Conductor's seat with no unit is his window's own, and
+        # list_shape.filer_owns holds such a ticket from every lane (boundary 2026-12-05-direct-line)
+        self.add({"event": "claim", "id": iid, "why": "sim: started work", "role_unit": unit or FILER_UNIT})
 
     # the worker inside a run: its ledger acts at the run's end
     def work(self, unit, items):
