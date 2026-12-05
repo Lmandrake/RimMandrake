@@ -1,0 +1,2 @@
+A mod fault that a pipeline investigation files as a child ticket must carry a mod: home (rimflow home <ID> --home mod:<Mod>) or name the mod's file path in its title. With neither, the child inherits the parent's pipeline: home, the Workshop dispatcher reads it as pipeline work, and it launches a run past the mod's pipe stop or not-advancing gate (WB-pipeline-live-perf-measurement-20261205-115504 launched a bundle for DirectSun and TheRot work that way; the run could only rehome and refuse).
+item: RIMMANDRAKE_SPREAD_SHADE_GRID_RECOMPUTE_OVER_ITS_INTERVAL
