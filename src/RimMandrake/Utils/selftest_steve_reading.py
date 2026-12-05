@@ -113,7 +113,9 @@ def t_steve_games_up_and_driver():
 def t_steve_jobs_by_name():
     v = view_of(Fake())["jobs"]
     assert v["running"] == [{"name": "FlowWorks guard; chains water,power", "where": "Steve1", "since": NOW - 60, "id": "J-run0"}], v
-    assert [(r["where"], r["since"], r["id"]) for r in v["queued"]] == [("either game", NOW - 120, "J-wait0")], v
+    assert [(r["name"], r["where"], r["since"], r["id"]) for r in v["queued"]] == [
+        ("FlowWorks guard; chains water,power", "either game", NOW - 120, "J-wait0"),
+    ], v
     for lane, word in (("any", "any machine"), (None, "lane UNMEASURED")):
         e = Fake()
         e.files[R.TESTQ + "/pending/p0.json"]["lane"] = lane
