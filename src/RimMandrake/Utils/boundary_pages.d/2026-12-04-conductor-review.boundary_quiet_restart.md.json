@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-04-conductor-review/boundary_quiet_restart.md",
+  "tests": "src/RimMandrake/rimflow/selftest_conductor_quiet_restart.py"
+}

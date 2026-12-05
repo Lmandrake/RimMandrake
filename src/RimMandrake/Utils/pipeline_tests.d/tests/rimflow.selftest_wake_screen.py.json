@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_wake_screen.py",
+  "seconds": 20,
+  "inputs": [
+    "src/RimMandrake/rimflow/wake_screen.py",
+    "src/RimMandrake/rimflow/conductor_record.py",
+    "src/RimMandrake/rimflow/run_end_wake.py",
+    "src/RimMandrake/rimflow/owner_door.py"
+  ],
+  "_why": "the Conductor's wake screen and judgment records"
+}

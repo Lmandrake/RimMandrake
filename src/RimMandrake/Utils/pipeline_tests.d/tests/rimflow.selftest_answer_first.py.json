@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_answer_first.py",
+  "seconds": 20,
+  "inputs": [
+    "src/RimMandrake/rimflow/answer_first.py",
+    "src/RimMandrake/rimflow/seat_restart.py"
+  ],
+  "_why": "the answer-first measure"
+}

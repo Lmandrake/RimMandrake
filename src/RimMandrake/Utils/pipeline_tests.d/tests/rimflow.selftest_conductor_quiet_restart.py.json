@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_conductor_quiet_restart.py",
+  "seconds": 20,
+  "inputs": [
+    "src/RimMandrake/rimflow/seat_restart.py",
+    "src/RimMandrake/rimflow/dispatcher_schedule.json",
+    "src/RimMandrake/rimflow/fixtures/settings/rimflow/dispatcher_schedule.json",
+    "src/RimMandrake/rimflow/reset_mode.py",
+    "src/RimMandrake/rimflow/selftest_seat_restart.py"
+  ],
+  "_why": "the Conductor's soft restart at a quiet moment"
+}

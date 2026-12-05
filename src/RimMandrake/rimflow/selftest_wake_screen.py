@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""selftest_wake_screen.py — the Conductor's wake screen and small judgment records (step 5 of the Conductor rebuild).
+Fake sources and a temp records file; no real reader runs. Page: design/specs/2026-12-04-conductor-review/boundary_wake_screen.md.
+  record    one command writes decision, reason, not read, next act, with the clock's time; a record without a
+            decision or a reason is refused; a long field is cut and says so
+  newest    the screen shows the newest records first, counts the older ones and names a torn line
+  size      the state block is at most SCREEN_LINES lines of at most LINE_N characters, however much a source says;
+            each cut names the command that prints the source whole
+  four      a source that raises reads COULD NOT LOOK with its cause; an empty source reads none (looked)
+  door      his door words are shown whole, never cut; none unread says so; a door that cannot be read says so
+"""
+import json
+import os
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import conductor_record as CR  # noqa: E402
+import wake_screen as WS  # noqa: E402
+
+FAILS = []
+
+
+def check(ok, msg):
+    print(("ok    " if ok else "FAIL  ") + msg)
+    if not ok:
+        FAILS.append(msg)
+
+
+def tmp_records():
+    d = tempfile.mkdtemp(prefix="wake-screen-")
+    return os.path.join(d, "sub", "records.jsonl")
+
+
+def t_record_takes_the_clock_time():
+    p = tmp_records()
+    rec = CR.add("restart now", "quiet moment", "the Ignition log", "read it", "X_Y_Z", path=p, clock=lambda: 1796436000.0)
+    line = json.loads(open(p).read().splitlines()[0])
+    check(line["t"] == 1796436000.0 and line["at"] == CR.pacific(1796436000.0) and "PST" in line["at"],
+          "record: the time is the command's clock, in Pacific (%s)" % line.get("at"))
+    check(line["decision"] == "restart now" and line["not_read"] == "the Ignition log" and line["next"] == "read it",
+          "record: all four parts are kept (%s)" % rec)
+
+
+def t_record_refuses_without_decision_or_reason():
+    p = tmp_records()
+    for d, r in (("", "why"), ("what", " ")):
+        try:
+            CR.add(d, r, path=p)
+            check(False, "record: refused without decision %r / reason %r" % (d, r))
+        except ValueError:
+            check(True, "record: refused without decision %r / reason %r" % (d, r))
+    check(not os.path.exists(p), "record: a refused record writes nothing")
+
+
+def t_long_field_is_cut_and_says_so():
+    p = tmp_records()
+    rec = CR.add("x" * 5000, "y", path=p)
+    check(len(rec["decision"]) < 700 and "[cut at" in rec["decision"], "record: a long field is cut and says so")
+
+
+def t_newest_first_counts_older_and_torn():
+    p = tmp_records()
+    for i in range(8):
+        CR.add("d%d" % i, "r", path=p, clock=lambda i=i: 1796400000.0 + i * 60)
+    with open(p, "a") as f:
+        f.write("{torn\n")
+    text = CR.newest(5, path=p).splitlines()
+    check(text[0].split(": ", 1)[1].startswith("d7") and text[4].split(": ", 1)[1].startswith("d3"),
+          "newest: newest first, five shown (%s)" % text[:5])
+    check(any("3 older record(s)" in x for x in text) and any("1 record line(s) did not parse" in x for x in text),
+          "newest: older records counted and a torn line said (%s)" % text[5:])
+
+
+def t_screen_size_holds_however_much_a_source_says():
+    flood = "\n".join("line %d " % i + "z" * 900 for i in range(500))
+    srcs = {name: (lambda: flood) for name, _, _ in WS.CAPS}
+    text = WS.screen(srcs, unread=lambda: ([], 0), deadline_s=10)
+    block = text.split("\n\n", 1)[1].splitlines()
+    check(len(block) <= WS.SCREEN_LINES, "size: %d lines <= SCREEN_LINES %d" % (len(block), WS.SCREEN_LINES))
+    longest = max(len(x.split(": ", 1)[1]) for x in block[1:])
+    check(longest <= WS.LINE_N, "size: each shown line <= LINE_N (%d)" % longest)
+    check(all(any(("more line(s): %s" % whole) in x for x in block) for _, _, whole in WS.CAPS),
+          "size: each cut source names its whole command")
+
+
+def t_four_answers():
+    def boom():
+        raise RuntimeError("exit 3: disk gone")
+    srcs = {"records": lambda: "", "owed": boom, "incidents": lambda: None, "runs": lambda: "r1"}
+    block = WS.screen(srcs, unread=lambda: ([], 0), deadline_s=10)
+    check("records: none (looked)" in block, "four: an empty source reads none (looked)")
+    check("owed: COULD NOT LOOK (RuntimeError: exit 3: disk gone)" in block, "four: a raising source reads COULD NOT LOOK with its cause")
+    check("incidents: COULD NOT LOOK (it returned no reading)" in block, "four: a None source reads COULD NOT LOOK")
+    check("runs: r1" in block, "four: a source with an answer shows it")
+
+
+def t_door_words_are_whole():
+    words = "Stop the Ignition run.\n" + "word " * 2000
+    recs = [{"id": 7, "at": "2026-12-04 6:00 PM PST", "who": "OWNER", "words": words}]
+    text = WS.screen({}, unread=lambda: (recs, 0), deadline_s=5)
+    check(words in text, "door: his words are shown byte for byte, never cut")
+    check(WS.screen({}, unread=lambda: ([], 0), deadline_s=5).startswith("== HIS WORDS THROUGH THE DOOR: none unread (looked)"),
+          "door: none unread says so")
+
+    def bad():
+        raise OSError("door locked")
+    check("COULD NOT LOOK (OSError: door locked)" in WS.screen({}, unread=bad, deadline_s=5), "door: unreadable says COULD NOT LOOK")
+
+
+def main():
+    for fn in (t_record_takes_the_clock_time,
+               t_record_refuses_without_decision_or_reason,
+               t_long_field_is_cut_and_says_so,
+               t_newest_first_counts_older_and_torn,
+               t_screen_size_holds_however_much_a_source_says,
+               t_four_answers,
+               t_door_words_are_whole):
+        try:
+            fn()
+        except Exception as e:  # noqa: BLE001
+            import traceback
+            traceback.print_exc()
+            check(False, "%s raised %s: %s" % (fn.__name__, type(e).__name__, e))
+    print("\n%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -23,6 +23,10 @@ The goodbye restart below is ON (`seat_restart.seats.BENCH._why_enabled`).
 
 **The context backstop for this window is ON** (owner by card 2026-11-01: "Should the Conductor restart itself like Foundry? → Same limits as Foundry"; `seat_restart.seats.BENCH._why_backstop`).
 
+- Over 250k, the turn ended 10 min ago, his last message answered, no helper alive: the quiet restart (his card of
+  about 9:17 AM PST 2026-12-04, "Soft restart at a quiet moment"). Keys `backstop_quiet_tokens` and
+  `backstop_quiet_idle_s` in the Conductor's entry of `dispatcher_schedule.json`; page
+  `design/specs/2026-12-04-conductor-review/boundary_quiet_restart.md`.
 - Over 110k, idle 30 min, no message from him for 4 h, no helper alive: the backstop restarts the window.
 - Over 400k: the backstop restarts the window at the next ended turn plus 20 s of quiet, **even mid-conversation**. The
   reason: this limit copies the hard limit of the retired FOUNDRY seat. That hard limit did not wait for him. His typing

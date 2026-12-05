@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-04-conductor-review/boundary_answer_first.md",
+  "tests": "src/RimMandrake/rimflow/selftest_answer_first.py"
+}

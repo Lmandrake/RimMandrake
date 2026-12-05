@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-04-conductor-review/boundary_wake_screen.md",
+  "tests": "src/RimMandrake/rimflow/selftest_wake_screen.py"
+}

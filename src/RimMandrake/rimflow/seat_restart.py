@@ -105,7 +105,11 @@ DEFAULTS = {"grace_s": 120, "quiet_s": 30, "busy_ticks": 3, "verify_s": 90, "arm
             "hold_ceiling_tokens": 400_000, "hold_max_s": 14400,
             # RIMMANDRAKE_PUBLISH_HELD_RESTART_LEDGER_LINE_SILENT_TWO_HOURS: a handoff or goodbye held this long alarms
             # the Conductor log once (restart:<seat>:held); any other restart at hold_alarm_s
-            "held_tell_s": 600}
+            "held_tell_s": 600,
+            # RIMMANDRAKE_BUILD_CONDUCTOR_REBUILD_STEPS_THREE_TO_SEVEN_AND_SOFT_RESTART (his card, about 9:17 AM PST
+            # 2026-12-04: "Soft restart at a quiet moment"): over backstop_quiet_tokens, a window whose turn ended
+            # backstop_quiet_idle_s ago with his last message answered restarts without backstop_human_idle_s; 0 = off
+            "backstop_quiet_tokens": 0, "backstop_quiet_idle_s": 600}
 # budget: danger=a live helper reads as dead at a restart; ends no work: the floor of a reading's age
 HELPER_STALE_FLOOR_S = 1200
 ACTIVE = ("pending", "claimed", "killed", "relaunched")
@@ -1652,7 +1656,10 @@ def _one(seat, cfg, R, st, obs, sessions, now, apply, act):
                 return _pending(seat, cfg, rs, st, obs, ro, cur, now, act)
             if cur.get("status") != "idle":
                 return
-            if tx.get("last_kind") != "assistant_end" or now - (tx.get("last_at") or now) < cfg["backstop_idle_s"]:
+            # the quiet line: no message of his waits and no reply runs, so the window may go before the hard line
+            quiet = bool(cfg.get("backstop_quiet_tokens")) and tx["ctx_tokens"] >= cfg["backstop_quiet_tokens"]
+            idle_need = cfg["backstop_quiet_idle_s"] if quiet else cfg["backstop_idle_s"]
+            if tx.get("last_kind") != "assistant_end" or now - (tx.get("last_at") or now) < idle_need:
                 return
             # the cursor is the END of the tx reading this backstop was judged on (blind review 3 P0-2, P1-3): an input
             # that predates it cannot cancel, and one that lands after it, even before the last_human read, always does
@@ -1664,9 +1671,11 @@ def _one(seat, cfg, R, st, obs, sessions, now, apply, act):
                 return                           # fail closed: no restart is created, so none is cancelled each tick
             # a window the owner talks to (the Conductor) is backstopped only after he has typed nothing for
             # backstop_human_idle_s, by that same read; no readable human message -> no backstop (never kill a conversation)
-            hi = cfg.get("backstop_human_idle_s") or 0
+            hi = 0 if quiet else (cfg.get("backstop_human_idle_s") or 0)
             if hi and (lh[0] is None or now - lh[0] < hi):
                 return
+            if quiet and (lh[0] is None or lh[0] > (tx.get("last_at") or 0)):
+                return                           # his last message has no ended turn after it: it waits (fail closed)
             hs = ro["helpers"](seat, cur)
             if hs is None or any(h.get("alive") for h in hs):
                 return
@@ -1675,7 +1684,10 @@ def _one(seat, cfg, R, st, obs, sessions, now, apply, act):
                 return
             rs = R[seat] = {"source": "backstop", "ts": now, "session_id": cur.get("sessionId"), "pid": cur.get("pid"),
                             "start": born,
-                            "ticket": None, "reason": "backstop: context %d tokens >= %d, idle %d s" % (
+                            "ticket": None, "quiet": quiet,
+                            "reason": ("quiet restart: context %d tokens >= %d, turn ended %d s ago, his last message "
+                                       "answered" % (tx["ctx_tokens"], cfg["backstop_quiet_tokens"], now - tx["last_at"]))
+                            if quiet else "backstop: context %d tokens >= %d, idle %d s" % (
                                 tx["ctx_tokens"], cfg["backstop_ctx_tokens"], now - tx["last_at"]),
                             "busy": 0, "cooldown_s": cfg["cooldown_s"], "state": "pending",
                             # the whole transcript is scanned for a human input after the last one this read saw

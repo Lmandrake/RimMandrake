@@ -78,6 +78,9 @@
    "BENCH": {
     "_why_enabled": "OWNER 2026-10-29: \"Leave the goodbye kill on. If I'm typing at the same time it's an acceptable risk.\" (his ruling after blind review 3, D:\\ClaudeWork\\rimmandrake\\v3_review\\blind\\goodbye\\review3.md P0-1: check-then-kill on a live window cannot be made atomic). The goodbye restart is ON firing instantly, and no text can stop it (owner 2026-11-01). The context backstop is ON since 2026-11-01, see _why_backstop.",
     "kind": "conductor",
+    "backstop_quiet_tokens": 250000,
+    "backstop_quiet_idle_s": 600,
+    "_backstop_quiet_tokens": "danger=a window that waits for the 400k hard line dies mid-talk (54 of 64 Conductor windows in the review week to 2026-12-04, design/specs/2026-12-04-conductor-review/summary_and_plan.md); ends no work: over this line a window whose turn ended backstop_quiet_idle_s ago, with his last message answered and no helper alive, restarts, and the wake carries his words. backstop_quiet_idle_s guards his reading of the last reply. His card of about 9:17 AM PST 2026-12-04: Soft restart at a quiet moment (the 400,000 line kept). Not in the control store: a new declaration on the migrated role-schedule step reads MISSING until a store row exists.",
     "_grace_s": "danger=a restart cuts his last words; ends no work: the restart waits this long first",
     "seat_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
     "goodbye_phrases": [
