@@ -22,11 +22,12 @@ ArchBig and ArchSmall both FREE. Item homed as art (2026-12-02), so the game wor
 - 805746bc145 polish: head genes use the vanilla jaw icon (Gene_Hair did not resolve in game).
 - 1620c2a4bf9 refit_to_body.py, move_head_eyes.py, head eye/beard offsets, judge records round 1 and round 2.
 - fa159dc05f6 art: 60 re-fit worn wraps (round 2 judge PASS 60/60), 2 south heads with moved eyes.
-- Heads round 2: renders in D:\ClaudeWork\scratch\desert_wraps_heads_r2, a fresh judge is deciding.
+- c1ac861e6b1 heads round 2: a fresh judge passed 18 of 18 cells (design/Jawa/desert_wraps_judging/2026-12-05_heads_round2.md).
+- Remainder filed and parked for the owner: RIMMANDRAKE_DRESS_DEEP_DESERT_KINDS_IN_UNAFFORDABLE_WRAPS (faction work).
 
 ## Game state
 ArchSmall held by BENCH (game_lock), tier xenotypes (swap owner BENCH-desertwraps), StarWarsRaces and Armoury deployed
 from this clone. Driver: Transient/dw_portraits.py (phases wraps, heads, heads_nobeard, control, heads_r2).
 
 ## Next
-Head round 2 verdict; publish; fresh reader of the code fix; close with remainder for tribe_wear (faction work, owner).
+Fresh reader of the code fix; close with --remainder RIMMANDRAKE_DRESS_DEEP_DESERT_KINDS_IN_UNAFFORDABLE_WRAPS.
