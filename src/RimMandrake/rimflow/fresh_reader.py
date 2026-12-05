@@ -99,6 +99,9 @@ or tickets that led to it: judge each file against its page and its tests. Read 
 - Selftest hygiene flags a file only when a concrete case shows its harm: the test writes live state (a ledger, the
   control store, the dispatcher or dispatch state, a repo file) or reads red on correct code. A leaked temporary
   folder, an isolation with no named effect, or a weak assert is polish or a test gap: repair it and `mark-clean`.
+- A rare input flags no file: an absent ledger, a malformed argument or a missing /proc root that no call site and no
+  documented command makes is polish. Flag only when you can name the call site, the command or the failure that
+  happened that makes the input; else keep the hardening and `mark-clean`.
 Publish the changed review record shard under `infrastructure/state/code_review/` before closing the reader ticket.
 """.format(maker=maker or "unknown", sha=sha or "?", rows="\n".join(rows) or "   (the title names no file)")
 

@@ -116,7 +116,12 @@ jobs on Archmagi and SteveDesktop. Plan: `design/specs/2026-12-01-work-desktop-g
    - A test gap: write the test. See the test FAIL on a planted fault and PASS on the real code. Then `mark-clean`
      each file that you read.
    - A Problem: write a test and see it fail. Fix the code and see the test pass. Then `python3
-     src/RimMandrake/Utils/code_review_status.py flag <file> --why "<what you found and fixed>"`.
+     src/RimMandrake/Utils/code_review_status.py flag <file> --why "<what you found and fixed>"`. Name in the why the
+     call site, the documented command or the failure that happened that makes the input.
+   - A rare input flags no file. A rare input is an absent ledger or store, a missing or malformed argument or config
+     value, or a missing `/proc` or control group root, that no call site in the repo and no documented command makes
+     (`roles/code_review.md`, "Rare"). Search the callers first. With no caller, keep the hardening and its test as
+     polish, and `mark-clean` the file. On 2026-12-03, 5 of your flags were rare inputs, and the examination ended them.
    - A minor nit: one line on the `polish.md` beside the page. A nit is never a ticket.
    If `mark-clean` or `flag` refuses, read its words. They name what is missing.
 7. Land the result (next section).

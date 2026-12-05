@@ -609,6 +609,22 @@ The rule:
     leaked folders, isolation with no named effect, or a weak assert, and were unflagged. Decided 2026-12-05 as a
     delegated evidence-for-ask call: the owner's definition counts a broken promise or a failure, and a leaked
     temporary folder is neither.
+  - A rare input flags no file. A rare input is an absent ledger or store, a missing or malformed argument or config
+    value, or a missing `/proc` or control group root, that no call site in the repo and no documented command makes.
+    A hardening against a rare input is polish, with its one line for DOES NOT SURVIVE, and the reader marks the file
+    clean. The reader flags the file only when it names the call site, the documented command or the failure that
+    happened that makes the input, or when the same fix also corrects a wrong reading in ordinary operation.
+  - Why: the examination of 2026-12-04 found 6 OUTSIDE_REVIEWER flags of 2026-12-03 for rare inputs (item
+    `RIMMANDRAKE_RULE_RARE_INPUT_FLAGS_PASS_SIGNIFICANCE_FIRST`). Five named only inputs that no caller makes and were
+    unflagged: `launch_checks.py` (its one caller, `maturation_autonomy.advance_checks`, passes a concept name and a
+    stage word, and nothing calls `fix_red`), `list_home.py` (an absent ledger, a hand-set `shape_from`),
+    `run_alive.py` and `selftest_run_alive.py` (a missing `/proc` or control group root on a systemd host, a
+    kernel-written `cgroup.procs` that is malformed), and `account_plan_mutants.py` (a promise name with a typo; no
+    documented command passes a name). `owed.py` stays flagged: the same fix (`b632b295ee`) stopped `take_late`
+    counting voided lane attempts, which the tick makes in ordinary operation. The rule was already in
+    `roles/code_review.md` §A Problem, "Rare"; the flags show that it was not applied before the flag. Decided
+    2026-12-05 as a delegated evidence-for-ask call. No gate in `code_review_status.py flag` asks for the ordinary
+    case: a required field is a form that a reader fills by reflex, and the weekly examination ends such a flag.
 - **New pipeline machinery gets the same blind read.** The same fresh read covers new pipeline machinery in that commit.
   Include the new files in the read's paths. The standing reading checks and briefs still serve tickets already filed.
 - **Flagged files are examined about weekly.**

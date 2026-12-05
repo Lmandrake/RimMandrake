@@ -23,6 +23,11 @@ so."; RIMMANDRAKE_WIRE_FRIDAY_JUDGE_TO_EXAMINE_FLAGGED_FILES_WEEKLY):
    same way, with `--why "selftest hygiene, not instability (standing_rulings.md §Code is clean when its promises are
    tested)"`. Keep the flag when its why or fixing commit names a live write or a red on correct code.
    A live write reaches a ledger, the control store (`./pipe settings`), the dispatcher or dispatch state, or a repo file.
+   A flag for a rare input only is answered already too: an absent ledger or store, a missing or malformed argument or
+   config value, or a missing `/proc` or control group root, that no call site and no documented command makes. End it
+   the same way, with `--why "rare input, not instability (standing_rulings.md §Code is clean when its promises are
+   tested)"`. Search the callers before you end it. Keep the flag when a call site or documented command makes the
+   input, when the failure happened, or when the same fix also corrected a wrong reading in ordinary operation.
 3. A definition answer: file one rule candidate item (title `Rule candidate: ...`) for all the flags that raise the same
    question, and quote those flags. An
    instability answer: leave the flag and write one line in your report. When the examination ends a flag:

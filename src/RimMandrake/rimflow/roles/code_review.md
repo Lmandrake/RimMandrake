@@ -67,6 +67,12 @@ for its sealed verdict. No ticket follows.
   state, a repo file), for example through a path that a helper unit puts in its environment; or the test reads red on
   correct code (reason 3). A weak or tautological assert is a test gap. A leaked temporary folder, or an isolation with
   no named live write or wrong reading, is polish: repair it in the file that you changed, and mark the file clean.
+- A rare input flags no file. A rare input is an absent ledger or store, a missing or malformed argument, a malformed
+  config value, or a missing `/proc` or control group root, that no call site in the repo and no documented command
+  makes (§A Problem, "Rare"). Before you run `flag`, name the call site, the documented command or the failure that
+  happened that makes the input. With none, the hardening is polish: keep it in the file that you changed, write the
+  rare failure's one line for DOES NOT SURVIVE, and mark the file clean. A fix that also corrects a wrong reading in
+  ordinary operation still flags the file.
 
 Use the sealed verdict for a new fix. For a legacy full-file review, a flagged file waits for the weekly examination.
 

@@ -947,6 +947,8 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   it. The reader writes the test (red on a planted fault, green on the real code) and marks the files clean.
 - Selftest hygiene (a temporary folder left on exit, an unisolated environment variable, a weak assert) flags a file
   only when the test writes live state or reads red on correct code. Other selftest hygiene is polish or a test gap.
+- A rare input (an absent ledger, a malformed argument, a missing `/proc` root) flags a file only when a call site, a
+  documented command or a failure that happened makes it. Otherwise the hardening is polish.
 - Flagged files are examined about weekly (`code_review_status.py list --flagged`). The question for each file: must
   the definition of significant change, or is this code really unstable?
 - A minor nit, or a claim that is not significant, in a file that the run changed: the run fixes it before the fresh
