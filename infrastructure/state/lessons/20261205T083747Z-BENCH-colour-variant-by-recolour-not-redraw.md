@@ -1,0 +1,3 @@
+A commissioned COLOUR variant is better made by program than drawn: recolour the adult's kept east/south/north with one colour map read from one drawn variant east (src/RimMandrake/Utils/art/xart_recolour.py). Drawn variants drifted in anatomy or coat between views and the judge rejected about 70 to 85 percent over three rounds; the recolour passed 34 of 56 (2026-12-05). It cannot carry a pattern-only variant (TOOCLOSE) or a variant drawn in another form (NOALIGN), and it inherits every design fault of the adult.
+item: EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN
+home: skills/generating-rimworld-sprites
