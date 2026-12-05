@@ -100,7 +100,8 @@ class World:
         git(self.d, "clone", "-q", self.origin, self.land)
         for k, v in (("user.email", "t@t"), ("user.name", "t")):
             git(self.land, "config", k, v)
-        self.needs, self.pubs = [], []
+        self.needs, self.pubs, self.files = [], [], []
+        self.file_rc = (0, "filed")
         os.environ["RM_OUTSIDE_REVIEW_LAND_DIR"] = self.state
 
     def main_commit(self, edits, msg="main moves"):
@@ -135,9 +136,16 @@ class World:
 
     def tick(self, **fx):
         f = {"pause": lambda now: None, "off": lambda: None, "need": lambda t, now: self.needs.append(t),
-             "publish": self.publish}
+             "publish": self.publish, "file": self.file}
         f.update(fx)
         return L.tick(root=self.land, apply=True, fx=f)
+
+    def file(self, argv):
+        self.files.append(argv)
+        return self.file_rc
+
+    def tip(self, name):
+        return git(self.land, "rev-parse", "origin/outside-review/" + name).strip()
 
     def origin_text(self, path):
         return get(self.origin, "main", path)
@@ -171,8 +179,8 @@ def t_records_only_branch_lands():
         check(w.origin_text("src/x.py") == "x = 1\n", "its change stays off main")
         check(rec(2) not in w.origin_text(REC), "its record stays off main")
         check(r.get("waiting") == ["outside-review/B"], "the reading names it", r.get("waiting"))
-        check(len(w.needs) == 1 and "outside-review/B" in w.needs[0] and "planted fault" in w.needs[0],
-              "one line names it for a reader", w.needs)
+        check(len(w.files) == 1 and "outside-review/B" in " ".join(w.files[0]) and not w.needs,
+              "one reader ticket names it, and no NEEDS CONDUCTOR line", (w.files, w.needs))
     finally:
         w.done()
 
@@ -305,16 +313,98 @@ def t_a_bad_record_waits():
         w.done()
 
 
+REAL = ("dirty-scan-hour-17", "RIMMANDRAKE_FIX_COULD_NOT_LOOK_LINT_THREE_NEW_SITES_RED_ON_MAIN")   # waited 2026-12-03..04
+
+
+def _filed_ids(w):
+    return [a[a.index("file") + 1] for a in w.files if "file" in a]
+
+
+def _arg(argv, flag):
+    return argv[argv.index(flag) + 1] if flag in argv else None
+
+
 def t_a_waiting_branch_is_named_once():
+    """Each waiting tip gets one Workshop reader ticket, not a NEEDS CONDUCTOR line. The two real tips that waited
+    from 2026-12-03 with no reader, each already named to the Conductor by the parent, are filed at the next beat."""
+    w = World()
+    try:
+        w.branch(REAL[0], {"src/x.py": "x = 2\n"}, append={REC: rec(2) + "\n"})
+        w.branch(REAL[1], {"src/y.py": "y = 1\n"}, append={REC: rec(3) + "\n"})
+        git(w.land, "fetch", "-q", "origin", "+refs/heads/outside-review/*:refs/remotes/origin/outside-review/*")
+        tips = [w.tip(n) for n in REAL]
+        os.makedirs(w.state, exist_ok=True)
+        with open(os.path.join(w.state, "named.json"), "w") as f:   # the parent named both to the Conductor
+            json.dump({"outside-review/%s@%s" % (n, t[:12]): 1796300000 for n, t in zip(REAL, tips)}, f)
+        w.tick()
+        ids = _filed_ids(w)
+        want = ["RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_" + t[:12].upper() for t in tips]
+        check(sorted(ids) == sorted(want), "each real waiting tip named before gets one reader ticket", ids)
+        check(not w.needs, "no NEEDS CONDUCTOR line when the ticket is filed", w.needs)
+        for n, t in zip(REAL, tips):
+            a = next((a for a in w.files if t[:12].upper() in " ".join(a)), None) or []
+            eff, title = _arg(a, "--effect") or "", _arg(a, "--title") or ""
+            check(eff == "cmd:python3 src/RimMandrake/rimflow/outside_review_lander.py settled outside-review/%s %s"
+                  % (n, t), "the ticket of %s carries the settled check on its full tip" % n, eff)
+            check(t in title and "planted fault" in title and "outside_review_receipts" in title and "src/" in title,
+                  "the ticket of %s names the full tip, the paths and the reader's act" % n, title)
+        w.tick()
+        check(len(w.files) == 2, "a second beat on the same tips files nothing", len(w.files))
+        w.branch(REAL[0], {"src/x.py": "x = 3\n"}, start="origin/outside-review/" + REAL[0])
+        w.tick()
+        check(len(w.files) == 3, "a new tip gets its own ticket", len(w.files))
+    finally:
+        w.done()
+
+
+def t_a_failed_filing_names_it_once_and_files_again():
     w = World()
     try:
         w.branch("B", {"src/x.py": "x = 2\n"}, append={REC: rec(2) + "\n"})
+        w.file_rc = (5, "file refused: the ledger is busy")
         w.tick()
         w.tick()
-        check(len(w.needs) == 1, "two beats on one tip write one line", w.needs)
-        w.branch("B", {"src/x.py": "x = 3\n"}, start="origin/outside-review/B")
+        check(len(w.needs) == 1 and "ledger is busy" in w.needs[0] and "outside-review/B" in w.needs[0],
+              "a failed filing writes one NEEDS CONDUCTOR line with the filing's words", w.needs)
+        check(len(w.files) == 2, "each beat tries to file again while the filing fails", len(w.files))
+        w.file_rc = (0, "filed")
         w.tick()
-        check(len(w.needs) == 2, "a new tip is named again", w.needs)
+        w.tick()
+        check(len(w.files) == 3, "the filing that passes is the last", len(w.files))
+        w.branch("C", {"src/z.py": "z = 2\n"}, append={REC: rec(4) + "\n"})
+        git(w.land, "fetch", "-q", "origin", "+refs/heads/outside-review/*:refs/remotes/origin/outside-review/*")
+        w.file_rc = (2, "%s already exists — give the new item its own name" % L.ticket_id(w.tip("C")))
+        w.tick()
+        w.tick()
+        check(len(w.files) == 4 and len(w.needs) == 1, "an id that already exists counts as filed", (w.files, w.needs))
+    finally:
+        w.done()
+
+
+def t_settled_reads_the_plan():
+    w = World()
+    try:
+        settled = getattr(L, "settled", None)
+        check(settled is not None, "the lander has a settled check")
+        if settled is None:
+            return
+        w.branch(REAL[1], {"src/y.py": "y = 1\n"}, append={REC: rec(3) + "\n"})
+        name = "outside-review/" + REAL[1]
+        git(w.land, "fetch", "-q", "origin", "+refs/heads/outside-review/*:refs/remotes/origin/outside-review/*")
+        tip = w.tip(REAL[1])
+        check(settled(w.land, name, tip)[0] == 1, "a waiting tip reads 1 (the check fails)")
+        git(w.rev, "checkout", "-q", "main")
+        git(w.rev, "pull", "-q", "--rebase", "origin", "main")
+        put(w.rev, L.RECEIPTS + "/%s.txt" % tip, "refused " + name + "\n")
+        git(w.rev, "add", "-A")
+        git(w.rev, "commit", "-q", "-m", "reader refuses")
+        git(w.rev, "push", "-q", "origin", "HEAD:main")
+        check(settled(w.land, name, tip)[0] == 0, "a refused tip reads 0 (the check holds)")
+        w.branch(REAL[1], {"src/y.py": "y = 2\n"}, start="origin/outside-review/" + REAL[1])
+        check(settled(w.land, name, tip)[0] == 0, "a tip the branch moved past reads 0 (the new tip has its ticket)")
+        check(settled(w.land, "outside-review/gone", tip)[0] == 0, "a branch that is gone reads 0")
+        code, why = settled(os.path.join(w.d, "no-such-clone"), name, tip)
+        check(code == 2 and why, "a clone that cannot be read reads 2 with its cause", (code, why))
     finally:
         w.done()
 
@@ -519,6 +609,7 @@ def t_a_reader_receipt_disposes_of_one_tip():
 def main():
     for t in (t_records_only_branch_lands, t_a_landed_branch_is_skipped, t_the_log_never_loses_a_line,
               t_a_reader_receipt_disposes_of_one_tip, t_polish_merges_or_waits, t_a_bad_record_waits, t_a_waiting_branch_is_named_once,
+              t_a_failed_filing_names_it_once_and_files_again, t_settled_reads_the_plan,
               t_pause_and_off_stop_it, t_could_not_look_is_not_zero, t_a_landing_that_publish_missed_counts,
               t_a_behind_clone_levels_first, t_main_moves_after_planning, t_a_lost_race_is_run_again):
         print(t.__name__)

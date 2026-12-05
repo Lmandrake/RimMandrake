@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_run_end_class.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/run_end_class.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/run_host.py",
+    "src/RimMandrake/rimflow/whole_jobs.py",
+    "src/RimMandrake/rimflow/selftest_run_end_class.py"
+  ],
+  "_why": "the class of each ended run, silent beside delivery (RIMMANDRAKE_BUILD_CONDUCTOR_REBUILD_STEPS_FOUR_A_SIX_AND_SEVEN step 4)"
+}

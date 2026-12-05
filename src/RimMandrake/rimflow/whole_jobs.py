@@ -440,6 +440,11 @@ def record_end(iid, rec, result, end, now, path=None):
                       f"Result on {host}: {LD._one(location, 300)}.{copy_note}\n")
             log.flush()
             os.fsync(log.fileno())
+            try:    # silent, beside the delivery (run_end_class.py); never raises
+                import run_end_class
+                run_end_class.note_end({"kind": "slender", "unit": unit, "item": iid, "status": status}, True)
+            except Exception:  # noqa: BLE001 - classing changes no delivery
+                pass
     return dict(outcome=status, why=why, ended=when, result_path=location, outside_paths=artifacts)
 
 

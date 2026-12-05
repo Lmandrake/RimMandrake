@@ -368,6 +368,16 @@ def wait_fields(r):
     return {"waits_on": wait, "next": r["next"], "who": mr.get("who"), "act": mr.get("act")}
 
 
+def stops_text(root, folder, version):
+    """-> "N pipeline stops" of the mod's current version, "stops UNMEASURED" with no record, or "stops COULD NOT LOOK"
+    (design/specs/2026-12-04-pipeline-stops/boundary.md). Never raises."""
+    try:
+        import pipeline_stops as PS     # rimflow is on the path (line 80); the record is read under `root`
+        return PS.line_text(PS.reading(root, folder, version if known(version) else None), short=True)
+    except Exception:  # noqa: BLE001 - the page shows it could not look
+        return "stops COULD NOT LOOK"
+
+
 def read_mod(root, folder, names, live=True):
     c = os.path.join(root, "design", "concepts", folder)
     v, verr = read_json(os.path.join(c, "version", "VERSION.json"))
@@ -392,6 +402,7 @@ def read_mod(root, folder, names, live=True):
     m["judge_rounds"], m["tokens"] = num(v.get("judge_rounds")), num(v.get("tokens_spent"))
     m["locked_on"] = v.get("locked_on") or ""
     m["versionless"] = not os.path.exists(os.path.join(c, "version", "VERSION.json"))
+    m["stops"] = stops_text(root, folder, m["version"])   # the test of convergence (pipeline_stops.py)
     # the Designer record
     if s is None:
         m["designer_step"], m["designer_status"], m["designer_why"] = UNM, UNM, ""
@@ -1675,7 +1686,7 @@ def mod_row(m, y, row_h):
     st = "locked" if st.startswith("locked") else ("not started" if st.lower().startswith("not started") else st)
     short = row_h < 60
     p.append(t_(LBL_X + 4, y + 35 if short else y + 36, clip(waits_text(m), 36) if short else "no Design Version yet" if m["versionless"]
-                else "%s · %s" % (m["version"], clip(st, 22)), 11, DIM))
+                else "%s · %s · %s" % (m["version"], clip(st, 14), m.get("stops") or "stops UNMEASURED"), 11, DIM))
     cur = COLUMNS.index(m["column"]) if m["column"] in COLUMNS else None
     for i, c in enumerate(COLUMNS):
         cx = COL_X0 + i * COLW + 4

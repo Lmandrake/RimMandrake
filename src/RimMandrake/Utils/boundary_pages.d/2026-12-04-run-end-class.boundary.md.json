@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-04-run-end-class/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_run_end_class.py"
+}

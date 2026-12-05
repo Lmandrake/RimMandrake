@@ -1288,6 +1288,12 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
     if not kept:
         rec["returned"] = now
     write_record(rec, root)
+    try:    # silent, beside the delivery (run_end_class.py); never raises
+        import run_end_class as REC
+        REC.note_end({"kind": "clone_return", "unit": unit, "item": item, "bundle": bundle, "kept": kept,
+                      "steps": steps}, bool(bundle or kept))
+    except Exception:  # noqa: BLE001 - classing changes no delivery
+        pass
     if (bundle or kept) and not os.path.isdir(os.path.dirname(os.path.abspath(log_path or conductor_log_path()))):
         steps.append("no conductor log on this host (%s)" % (log_path or conductor_log_path()))     # SteveDesktop: none
     elif bundle or kept:
@@ -3286,6 +3292,7 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
     if hush:    # it closed its own ticket: the item note above is its record; no log line, no wake, nothing to relay
         rec["quiet_end"] = hush
         steps.append(hush)
+    _class_end(rec, st, got, owed, refused, left, restart, not hush)     # silent, beside the delivery (run_end_class.py)
     # the line is kept on the record: a host without this machine's Conductor log (SteveDesktop) has its line relayed
     # from there by Archmagi's run_alive beat (run_host.relay_ends; RIMMANDRAKE_LOG_STEVE_RUN_ENDS_FOR_CONDUCTOR_EIGHT_UNREAD)
     rec["conductor_text"] = None if hush else ("%s on %s (%s seat): %s, %d s, %s weighted tokens%s. %s. Output %s. READ: rimflow show %s.%s"
@@ -3319,6 +3326,23 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
         rec["steps"] = steps
         write_record(rec)
     return 0, "FINISHED %s: %s" % (unit, "; ".join(steps))
+
+
+def _class_end(rec, st, got, owed, refused, left, restart, delivered):
+    """Write the class of this end beside today's delivery and keep it on the record (the relay copies it). Never
+    raises and changes nothing that is delivered (design/specs/2026-12-04-run-end-class/boundary.md)."""
+    try:
+        import run_end_class as REC
+        import run_end_wake as RW
+        rep = RW.report_of({"unit": rec.get("unit"), "result": rec.get("out")})
+        notes = (got or {}).get("notes") if isinstance(got, dict) else None
+        facts = REC.facts_of_finish(rec, st, got, owed, refused, left, restart, rep,
+                                    left_open_noted(notes, rec.get("item"), rec.get("at") or 0))
+        row = REC.note_end(facts, delivered)
+        if row:
+            rec["end_class"] = {"class": row["class"], "reasons": row["reasons"], "rule": row["rule"]}
+    except Exception:  # noqa: BLE001 - classing changes no delivery
+        pass
 
 
 def self_closed(rec, st, got, said=""):

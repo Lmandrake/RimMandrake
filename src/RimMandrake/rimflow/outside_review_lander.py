@@ -6,14 +6,16 @@ branch origin/outside-review/<TICKET ID>. One beat:
   - a branch that changes only the reviewer's records, its flags, a polish.md and its log lands: its new record and
     flag lines are joined to main's files, its polish.md merges three-way, the log comes from the newest branch when it
     removes no line of main's log, and one ./publish lands the paths;
-  - a branch that changes any other path (a file under src/) waits: one NEEDS CONDUCTOR line names it, once per tip,
-    for a reader who runs the changed test on Archmagi on the real code and on a planted fault;
+  - a branch that changes any other path (a file under src/) waits: one Workshop ticket per tip names it for a reader
+    who runs the changed test on Archmagi on the real code and on a planted fault (a NEEDS CONDUCTOR line only when
+    the filing fails);
   - a branch already landed (its join changes nothing, or its record lines are on main) is skipped.
 
 Page: design/specs/2026-11-30-outside-review-lander/boundary.md. Item: RIMMANDRAKE_LAND_OUTSIDE_REVIEW_BRANCHES_HAND_LANDED_EIGHT.
 
     outside_review_lander.py plan            what one beat would do; writes nothing
     outside_review_lander.py tick --apply    one beat (the unit rm-outside-review-land.service)
+    outside_review_lander.py settled <branch> <full tip>   exit 1 while that tip waits, 0 when not (a reader ticket's check)
 
 Exit 0 done (landed, nothing to land, or no branches); 2 could not look; 3 paused or off; 4 written but not landed.
 A fetch or publish that loses a race with another writer of the shared clone runs once more before it reads 2 or 4.
@@ -268,7 +270,8 @@ def plan(root, fetch=True, main="origin/main"):
     landing = []
     receipt_paths = set(git(root, "ls-tree", "-r", "--name-only", main, "--", RECEIPTS).splitlines())
     for b in read:
-        row = {"branch": PREFIX + b["name"], "tip": b["tip"][:12], "paths": [p for _, p in b["paths"]]}
+        row = {"branch": PREFIX + b["name"], "tip": b["tip"][:12], "full_tip": b["tip"],
+               "paths": [p for _, p in b["paths"]]}
         out["branches"].append(row)
         foreign = [p for s, p in b["paths"] if not allowed(p) or s == "D"]
         if foreign:
@@ -345,6 +348,61 @@ def _off():
 def _need(text, now):
     import list_effect as LE
     return LE.conductor_need(text, now, source="outside_review_lander")
+
+
+SEAT = "BENCH"
+LANDER_ITEM = "RIMMANDRAKE_LAND_OUTSIDE_REVIEW_BRANCHES_HAND_LANDED_EIGHT"
+TICKET_PREFIX = "RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_"
+CLI_TIMEOUT_S = 1800  # budget: class=call (a cli file that publishes its ledger line)
+
+
+def ticket_id(tip):
+    return TICKET_PREFIX + tip[:12].upper()
+
+
+def ticket_argv(b, tip):
+    """-> the `rimflow file` argv (without --seat/--publish) of the reader ticket of a waiting branch `b` at full `tip`."""
+    title = ("Read outside-review branch %s at tip %s: %s. Run the changed test on Archmagi on the real code and on a "
+             "planted fault. Then land the change with ./publish, or refuse it, and commit "
+             "%s/%s.txt holding the one line 'landed %s' or 'refused %s'"
+             % (b["branch"], tip, b["why"][:600], RECEIPTS, tip, b["branch"], b["branch"]))
+    return ["file", ticket_id(tip), "--for", SEAT, "--kind", "task", "--title", title,
+            "--effect", "cmd:python3 src/RimMandrake/rimflow/outside_review_lander.py settled %s %s" % (b["branch"], tip),
+            "--caused-by", LANDER_ITEM, "--independent", "each outside-review tip is read on its own",
+            "--why", "outside_review_lander: a waiting code branch gets its reader through the Workshop Pipeline "
+                     "(design/specs/2026-11-30-outside-review-lander/boundary.md a-waiting-branch-is-named-once)"]
+
+
+def _file(argv):
+    """Run `rimflow file` as this program. -> (rc, its words)."""
+    cmd = [sys.executable, os.path.join(HERE, "cli.py")] + argv + ["--seat", SEAT, "--publish"]
+    env = dict(os.environ, RIMFLOW_SEAT=SEAT, RM_FILING_PROGRAM="outside_review_lander._file",
+               RM_ROLE_UNIT=os.environ.get("RM_ROLE_UNIT") or "rm-outside-review-land.service")
+    for k in ("CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID"):     # never a window's session
+        env.pop(k, None)
+    try:
+        r = subprocess.run(cmd, cwd=REPO, env=env, capture_output=True, text=True, errors="replace",
+                           stdin=subprocess.DEVNULL, timeout=CLI_TIMEOUT_S)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return 99, "%s: %s" % (type(e).__name__, e)
+    return r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()
+
+
+def settled(root, branch, tip):
+    """-> (code, why): 1 while the plan reads `branch` at exactly `tip` as waits; 0 when it does not (landed, refused,
+    gone or moved on); 2 when the plan could not be read."""
+    try:
+        p = plan(root, fetch=True)
+    except (CouldNotLook, OSError) as e:
+        return COULD_NOT_LOOK, "the plan could not be read: %s" % e
+    for b in p["branches"]:
+        if b["branch"] == branch:
+            if not tip.startswith(b["tip"]) or len(tip) < len(b["tip"]):
+                return 0, "%s now points at %s, not %s: that tip has its own ticket" % (branch, b["tip"], tip[:12])
+            if b["class"] == "waits":
+                return 1, "%s at %s waits: %s" % (branch, b["tip"], b["why"])
+            return 0, "%s at %s is %s: %s" % (branch, b["tip"], b["class"], b["why"])
+    return 0, "%s is gone from origin" % branch
 
 
 def _publish(root, msg, paths):
@@ -453,17 +511,30 @@ def tick(root=None, apply=False, fx=None, now=None):
     landing = [b for b in p["branches"] if b["class"] == "lands"]
     waiting = [b for b in p["branches"] if b["class"] == "waits"]
     if apply:
+        # each waiting tip gets one reader ticket (filed.json); a NEEDS CONDUCTOR line only when the filing fails, once
+        # per tip (named.json). A tip named before tickets existed has no filed row and is filed now.
         named = _read_json(os.path.join(d, "named.json"), {})
+        filed = _read_json(os.path.join(d, "filed.json"), {})
         for b in waiting:
             key = "%s@%s" % (b["branch"], b["tip"])
-            if key in named:
+            if key in filed:
+                continue
+            tip = b.get("full_tip") or b["tip"]
+            rc, said = fx.get("file", _file)(ticket_argv(b, tip))
+            if rc == 0 or (ticket_id(tip) in (said or "") and "already exists" in (said or "")):
+                filed[key] = {"at": now, "id": ticket_id(tip)}
+                b["ticket"] = ticket_id(tip)
+                continue
+            b["ticket_refused"] = " ".join((said or "").split())[:300]
+            if key in named:      # this tip's line is written already (by this rule or by the rule before tickets)
                 continue
             fx.get("need", _need)(
-                "outside-review branch %s (tip %s) is not landed: %s. A reader runs the changed test on Archmagi on "
-                "the real code and on a planted fault, then lands the branch by hand or refuses its change "
-                "(outside_review_lander.py)" % (b["branch"], b["tip"], b["why"]), now)
+                "outside-review branch %s (tip %s) is not landed: %s. Its reader ticket %s could not be filed (exit %s: "
+                "%s); the next beat files again (outside_review_lander.py)"
+                % (b["branch"], b["tip"], b["why"], ticket_id(tip), rc, b["ticket_refused"]), now)
             named[key] = now
         _write_json(os.path.join(d, "named.json"), named)
+        _write_json(os.path.join(d, "filed.json"), filed)
     if not p["writes"]:
         return done(OK, status="nothing_to_land", landed=[], waiting=[b["branch"] for b in waiting])
     if not apply:
@@ -508,9 +579,16 @@ def main(argv=None):
     sub.add_parser("plan", help="what one beat would do; writes nothing")
     t = sub.add_parser("tick", help="one beat")
     t.add_argument("--apply", action="store_true", help="write, publish and name (else the same as plan)")
+    st = sub.add_parser("settled", help="exit 1 while the branch at that tip waits, 0 when not, 2 could not look")
+    st.add_argument("branch", help="outside-review/<name>")
+    st.add_argument("tip", help="the full tip")
     for s in sub.choices.values():
         s.add_argument("--root", help="the clone (default: this repo, or RM_OUTSIDE_REVIEW_LAND_ROOT)")
     a = ap.parse_args(argv)
+    if a.cmd == "settled":
+        code, why = settled(a.root or REPO, a.branch, a.tip)
+        print("outside_review_lander settled: %s: %s" % ({0: "HOLDS", 1: "WAITS", 2: "COULD NOT LOOK"}[code], why))
+        return code
     code, r = tick(root=a.root, apply=(a.cmd == "tick" and a.apply))
     print("outside_review_lander: %s%s" % (r["status"], (": " + r["why"]) if r.get("why") else ""))
     for b in r.get("branches") or []:

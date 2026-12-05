@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-04-pipeline-stops/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_pipeline_stops.py"
+}

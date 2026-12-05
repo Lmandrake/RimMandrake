@@ -410,6 +410,23 @@ def end_line(host, x):
                x.get("item"), owed, refused))
 
 
+def _class_relayed(x, now):
+    """The class that the host's finish kept on the record (detached_helper._class_end), written beside this machine's
+    line; a record without one is classed from its own words. Never raises (design/specs/2026-12-04-run-end-class)."""
+    try:
+        import run_end_class as REC
+        c = x.get("end_class") if isinstance(x.get("end_class"), dict) else None
+        facts = {"kind": "relayed", "unit": x.get("unit"), "item": x.get("item"), "status": x.get("result"),
+                 "owed": x.get("owed_close"), "refusals": x.get("filing_refusals") or [],
+                 "report": {"status": "value", "text": str(x.get("tail") or "")}, "item_state": None}
+        if c and c.get("class") in (REC.QUIET, REC.READ):
+            REC.note_end(dict(facts, given=c), True, now)
+        else:
+            REC.note_end(facts, True, now)
+    except Exception:  # noqa: BLE001 - classing changes no delivery
+        pass
+
+
 def relay_ends(host, now=None, runner=subprocess.run, log_path=None, waker=None):
     """Each run that ended on `host` in the last RELAY_WINDOW_S and has no DETACHED RUN ENDED line in this machine's
     Conductor log gets one (the host's own finish cannot write it: the log is on this machine). A new line of a run that
@@ -444,6 +461,7 @@ def relay_ends(host, now=None, runner=subprocess.run, log_path=None, waker=None)
             continue
         D.conductor_line(end_line(host, x), now, path, head=RELAY_HEAD)
         seen.add(u)
+        _class_relayed(x, now)
         wrote.append(u)
         if wakes_here(x) and now - (x.get("ended") or 0) <= WAKE_WINDOW_S:
             woke.append(x)

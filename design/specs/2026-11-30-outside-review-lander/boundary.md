@@ -30,8 +30,8 @@ tests run the real program on real git, a local bare origin with real branches.
 4. The log: take the newest branch's log (newest commit of all the branches) when every line of main's log stays in
    it, in order. Else append each entry (a `## ` heading and its lines) of each landing branch that main's log
    lacks.
-5. Land the changed paths with one `./publish`, and name each waiting branch once for a reader, as one NEEDS
-   CONDUCTOR line in the Conductor log.
+5. Land the changed paths with one `./publish`, and file one Workshop ticket for each waiting tip, for a reader
+   (below). The Workshop Pipeline works the ticket; no hand starts the read.
 
 ## ACCEPTS (the only inputs this is built for)
 
@@ -76,8 +76,23 @@ tests run the real program on real git, a local bare origin with real branches.
   branch wait, and the reading names the file.
 - **a-bad-record-waits.** A records-only branch whose new record or flag line is not a JSON object, or that removes a
   line of its base's records, waits, and the reading names why. No line of it lands.
-- **a-waiting-branch-is-named-once.** Each waiting branch gets one NEEDS CONDUCTOR line, once for its tip: a later
-  beat on the same tip writes no second line; a new tip is named again.
+- **a-waiting-branch-is-named-once.** Each waiting tip gets one reader ticket, once for its tip: a later beat on the
+  same tip files nothing; a new tip gets its own ticket. The ticket is `RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_<the
+  first 12 hex of the tip>`, for BENCH, filed by this program (`RM_FILING_PROGRAM`). Its title names the branch, the
+  full tip, the changed paths and the reader's act: run the changed test on Archmagi on the real code and on a planted
+  fault, then land the change with `./publish` or refuse it, and commit the receipt of
+  **a-reader-receipt-disposes-of-one-tip**. Its outcome check is `cmd:python3
+  src/RimMandrake/rimflow/outside_review_lander.py settled <branch> <full tip>`, so the list_effect tick closes it.
+  A tip that waits with no ticket gets one at the next beat, a tip named to the Conductor before this promise
+  included. A filing that fails writes one NEEDS CONDUCTOR line with the filing's words, once for the tip, and the
+  next beat files again. The failure: 50 NEEDS CONDUCTOR lines on 36 branches from 2026-11-27 to 2026-12-04 asked a
+  hand to start each read, and two tips named 2026-12-03 (`outside-review/dirty-scan-hour-17`,
+  `outside-review/RIMMANDRAKE_FIX_COULD_NOT_LOOK_LINT_THREE_NEW_SITES_RED_ON_MAIN`) still waited a day later with no
+  reader (item RIMMANDRAKE_BUILD_CONDUCTOR_REBUILD_STEPS_FOUR_A_SIX_AND_SEVEN, step 6).
+- **settled-reads-the-plan.** `outside_review_lander.py settled <branch> <full tip>` exits 1 while the plan reads
+  that exact tip as `waits`, and exits 0 when it does not: the tip is landed or refused, or the branch is gone or
+  points at another tip (that tip has its own ticket). It exits 2, naming the cause, when the plan could not be read.
+  It writes nothing but the fetched refs.
 - **pause-and-off-stop-it.** The pipeline pause, or `./pipe off family:outside_review_land`, stops the beat before
   any write or publish, and the reading says which. A pause store that cannot be read is a pause.
 - **could-not-look-is-not-zero.** A failed fetch or an unreadable branch makes the reading `could_not_look` with its

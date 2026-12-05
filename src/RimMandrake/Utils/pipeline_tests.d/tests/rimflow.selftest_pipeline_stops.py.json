@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_pipeline_stops.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/pipeline_stops.py",
+    "src/RimMandrake/rimflow/conductor_measure.py",
+    "src/RimMandrake/Utils/maturation_now.py",
+    "design/concepts/Ignition/version/pipeline_stops.json",
+    "src/RimMandrake/rimflow/selftest_pipeline_stops.py"
+  ],
+  "_why": "pipeline stops per mod version and the Conductor measures by date range (RIMMANDRAKE_BUILD_CONDUCTOR_REBUILD_STEPS_FOUR_A_SIX_AND_SEVEN step 7)"
+}
