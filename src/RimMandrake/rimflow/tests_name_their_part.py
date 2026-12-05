@@ -416,7 +416,7 @@ def ticket_fault(title, effect=None, kind=None):
                 "that is red before the fix and green after (`run_selftests.py --only <test>`, `cmd:python3 "
                 "<the test file>`), so that only the checks that the change touches run again (%s). The work run "
                 "that first reads this ticket records the narrow check with `rimflow shape` before the work."
-                % (text[:160], PAGE))
+                % (text, PAGE))
     if cls == "missing":
         return ("TEST SCOPE: the filing names no acceptance test and no outcome check. Narrow form: add `Acceptance "
                 "test: <the one test or case, red before and green after>` or `--effect cmd:<one test>`, or "
