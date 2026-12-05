@@ -1,0 +1,11 @@
+{
+  "test": "design/specs/2026-11-23-agent-work-to-code/acceptance/ctx_split_accept.py",
+  "seconds": 2,
+  "inputs": [
+    "design/specs/2026-11-23-agent-work-to-code/census/ctx_turns.py",
+    "design/specs/2026-11-23-agent-work-to-code/census/ctx_split.py",
+    "design/specs/2026-11-23-agent-work-to-code/census/window.py",
+    "src/RimMandrake/Utils/context_ledger.py"
+  ],
+  "_why": "the split of a window's mean context by block (RIMMANDRAKE_FIND_CONDUCTOR_CONTEXT_GREW_EIGHTY_ONE_K)"
+}

@@ -16,6 +16,8 @@ Test: `../acceptance/census_window_accept.py`.
 | script | prints |
 |---|---|
 | `window.py` | the 18 counts of any window, in turns, weighted tokens and per 100 runs |
+| `ctx_turns.py` | one row for each main-thread turn of any window: its usage and the characters of each block that entered the context since the turn before (run it on the machine that holds the transcripts) |
+| `ctx_split.py` | the mean context of a turn split by block for two windows of `ctx_turns.py` rows, at fixed model with `--model` (`../conductor_context_cause.md`; test `../acceptance/ctx_split_accept.py`) |
 | `runs.py` | the detached run records of the week |
 | `scan.py`, `det.py`, `scan3.py` | one row for each model turn: weighted cost, tool calls, head of each result; duplicate turns removed |
 | `kinds.py`, `kinds2.py` | cost by role and by kind of act |
