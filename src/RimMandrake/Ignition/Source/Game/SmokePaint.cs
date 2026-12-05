@@ -138,13 +138,14 @@ namespace RimMandrake.Ignition
     {
         private readonly HashSet<int> paintSections = new HashSet<int>();
 
-        /// <summary>The sections that may paint a cell whose smoke changed this air step: its own, and a neighbour section
-        /// whose ring of drawn cells holds it (each section also draws the clipped clouds of the cells around it).</summary>
+        /// <summary>The sections affected by a changed smoke sample: a cloud mixes samples from one cell away, and each
+        /// section draws clipped clouds from one cell beyond its edge.</summary>
         private void MarkSmokePaint(int i)
         {
             int x = i % Width, z = i / Width;
-            for (int dz = -1; dz <= 1; dz += 2)
-                for (int dx = -1; dx <= 1; dx += 2)
+            const int reach = 2;
+            for (int dz = -reach; dz <= reach; dz += 2 * reach)
+                for (int dx = -reach; dx <= reach; dx += 2 * reach)
                 {
                     int nx = Math.Max(0, Math.Min(Width - 1, x + dx)), nz = Math.Max(0, Math.Min(Height - 1, z + dz));
                     paintSections.Add((nz / 17) * 4096 + nx / 17);

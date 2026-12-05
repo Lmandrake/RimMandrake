@@ -431,7 +431,13 @@ namespace RimMandrake.Ignition
             if (Scribe.mode == LoadSaveMode.Saving && stores != null)
             {
                 packed = new List<string>();
-                foreach (RoomSmokeStore s in stores) packed.Add(s.RoomId + ";" + RM_IgnitionSave.D(s.Floor) + ";" + RM_IgnitionSave.D(s.Head) + ";" + RM_IgnitionSave.D(s.Roof));
+                foreach (RoomSmokeStore s in stores)
+                {
+                    string entry = s.RoomId + ";" + RM_IgnitionSave.D(s.Floor) + ";" + RM_IgnitionSave.D(s.Head) + ";" + RM_IgnitionSave.D(s.Roof);
+                    if (spaceMaterial.TryGetValue(s.RoomId, out SmokeMaterialKind material))
+                        entry += ";" + (int)material;
+                    packed.Add(entry);
+                }
             }
             Scribe_Collections.Look(ref packed, "airRoomStores", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.LoadingVars)
@@ -440,11 +446,17 @@ namespace RimMandrake.Ignition
                 overheadPlumes.LoadState(new PlumeSnapshot { Puffs = over ?? new List<SmokePuff>() });
                 underDeckPlumes.LoadState(new PlumeSnapshot { Puffs = under ?? new List<SmokePuff>() });
                 var list = new List<RoomSmokeStore>();
+                spaceMaterial.Clear();
                 if (packed != null)
                     foreach (string p in packed)
                     {
                         string[] f = p.Split(';');
-                        if (f.Length == 4) list.Add(new RoomSmokeStore(int.Parse(f[0]), RM_IgnitionSave.P(f[1]), RM_IgnitionSave.P(f[2]), RM_IgnitionSave.P(f[3])));
+                        if (f.Length != 4 && f.Length != 5) continue;
+                        int key = int.Parse(f[0]);
+                        list.Add(new RoomSmokeStore(key, RM_IgnitionSave.P(f[1]), RM_IgnitionSave.P(f[2]), RM_IgnitionSave.P(f[3])));
+                        // Older stores have no material and use the ordinary-smoke fallback.
+                        if (f.Length == 5 && int.TryParse(f[4], out int material) && Enum.IsDefined(typeof(SmokeMaterialKind), material))
+                            spaceMaterial[key] = (SmokeMaterialKind)material;
                     }
                 rooms.LoadState(new RoomExchangeSnapshot { Stores = list });
             }

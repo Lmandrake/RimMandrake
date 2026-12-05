@@ -230,6 +230,50 @@ def _run_csharp_harness(dotnet: str, only: str | None) -> tuple[bool, str]:
     return run_step(f"csharp_kernels:{only}" if only else "csharp_kernels", cmd, cwd=REPO)
 
 
+def check_game_smoke(dotnet: str, only: str | None = None) -> bool:
+    """Exercise game initialization, save records and section meshes with stand-ins for Verse and Unity."""
+    stage = None
+    if dotnet.endswith(".exe"):
+        sys.path.insert(0, str(UTILS_DIR))
+        from rmpaths import rm_str
+        stage = Path(os.environ.get("WINBUILD_ROOT", rm_str("build")))
+        stage.mkdir(parents=True, exist_ok=True)
+
+    with tempfile.TemporaryDirectory(prefix="ignition-smoke-", dir=stage) as tmp:
+        folder = Path(tmp)
+        project = folder / "GameSmoke.csproj"
+        project.write_text(
+            '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
+            '<TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>',
+            encoding="utf-8",
+        )
+        for source in (HERE / "Source" / "Kernel").glob("*.cs"):
+            shutil.copyfile(source, folder / source.name)
+        game = HERE / "Source" / "Game"
+        for name in ("SmokePaint.cs", "RM_IgnitionMapComponent.cs"):
+            shutil.copyfile(game / name, folder / name)
+        shutil.copyfile(HERE / "Source" / "SelfTest" / "GameSmokeChecks.cs.txt", folder / "Program.cs")
+        air = (game / "Air.cs").read_text(encoding="utf-8")
+        # The room and plume samplers have their own tests. Compile the actual save and load wiring here.
+        methods = []
+        for signature in ("internal void RebuildAirFieldsAfterLoad()", "private void ExposeAir()"):
+            start = air.index(signature)
+            methods.append(air[start:air.index("\n        }", start) + len("\n        }")])
+        (folder / "AirLoad.cs").write_text(
+            "using System; using System.Collections.Generic; using Verse; namespace RimMandrake.Ignition {"
+            "public partial class RM_IgnitionMapComponent {\n" + "\n".join(methods) + "\n}}",
+            encoding="utf-8",
+        )
+        project_arg = _wsl_to_win(project) if stage is not None else str(project)
+        checks = (only,) if only else ("section", "room", "paused")
+        results = []
+        for check in checks:
+            ok, _ = run_step(f"game_smoke:{check}", [dotnet, "run", "--project", project_arg,
+                                                    "-c", "Release", "--", check], cwd=REPO)
+            results.append(ok)
+        return all(results)
+
+
 def check_ash_depth_provider(dotnet: str, adapter: Path) -> tuple[bool, str]:
     """Compile the game adapter with stand-ins for Verse and the Moving Dunes service. It also reads the adapter's burial
     eligibility: plan.md §Scope "Keep the existing sand eligibility rules. Ash buries eligible loose, exposed supplies", so
@@ -372,13 +416,16 @@ def check_ash_burial_keeps_sand_eligibility(src: Path) -> bool:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--only", help="run only a single C# kernel suite (wind|fire_edge|embers|plumes|rooms|contracts|settings)")
+    ap.add_argument("--only", help="run one C# kernel suite or the game_smoke checks")
     args = ap.parse_args(argv)
 
     dotnet = find_dotnet()
     if dotnet is None:
         print("UNMEASURED: dotnet SDK not found on this machine; cannot run pure-C# kernel harness")
         return 1
+
+    if args.only == "game_smoke":
+        return 0 if check_game_smoke(dotnet) else 1
 
     if args.only:
         ok, _ = _run_csharp_harness(dotnet, args.only)
@@ -402,6 +449,7 @@ def main(argv: list[str] | None = None) -> int:
 
     ok, _ = _run_csharp_harness(dotnet, None)
     results.append(("csharp_kernels", ok))
+    results.append(("game_smoke", check_game_smoke(dotnet)))
 
     ok_static, _ = run_step(
         "validation_static",

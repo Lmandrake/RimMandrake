@@ -465,6 +465,10 @@ namespace RimMandrake.Ignition.SelfTest
                                 if (fu) { eu0 = 1 - eu0; eu1 = 1 - eu1; }
                                 TestRunner.AssertNear(eu0, u0, 1e-9, "u where the piece starts");
                                 TestRunner.AssertNear(eu1, u1, 1e-9, "u where the piece ends");
+                                double ev0 = (cz1 - z1) / (z2 - z1), ev1 = (cz2 - z1) / (z2 - z1);
+                                if (fv) { ev0 = 1 - ev0; ev1 = 1 - ev1; }
+                                TestRunner.AssertNear(ev0, v0, 1e-9, "v where the piece starts");
+                                TestRunner.AssertNear(ev1, v1, 1e-9, "v where the piece ends");
                                 area += (cx2 - cx1) * (cz2 - cz1);
                             }
                         TestRunner.AssertNear((x2 - x1) * (z2 - z1), area, 1e-9, $"the pieces of cloud ({x},{z}) tile it exactly ({pieces} pieces)");

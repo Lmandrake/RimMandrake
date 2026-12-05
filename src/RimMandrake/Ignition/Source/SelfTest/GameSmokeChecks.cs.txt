@@ -1,0 +1,251 @@
+// Stand-ins for the game services used by the smoke save and mesh checks.
+using System;
+using System.Collections.Generic;
+using RimMandrake.Ignition;
+using Verse;
+
+var map = new Map();
+var before = new RM_IgnitionMapComponent(map);
+
+switch (args[0])
+{
+    case "section":
+        before.FinalizeInit();
+        before.DirtySmokeAt(15, 15);
+        if (!map.mapDrawer.Dirty.Contains((17, 0)))
+            throw new Exception("A changed sample at x=15 also changes the clipped cloud of x=16 in the next section.");
+        break;
+    case "room":
+    case "paused":
+        before.SeedRoom();
+        Scribe.mode = LoadSaveMode.Saving;
+        before.ExposeData();
+        if (args[0] == "room")
+        {
+            var legacy = new List<string> { "1;0;0.22;0" };
+            Scribe_Collections.Data.TryGetValue("airRoomStores", out var current);
+            Scribe_Collections.Data["airRoomStores"] = legacy;
+            var (old, _) = Load();
+            if (old.smokeHead[0] != 0.22f || old.smokeMaterial[0] != 2)
+                throw new Exception("A legacy room store must retain its density and default to ordinary smoke.");
+            Scribe_Collections.Data["airRoomStores"] = current;
+        }
+        var (after, loadedMap) = Load();
+        if (args[0] == "room" && after.smokeMaterial[0] != 1)
+            throw new Exception("The tar room came back with paint material " + after.smokeMaterial[0]);
+        if (args[0] == "paused")
+        {
+            var layer = new SectionLayer_RMSmoke(new Section(loadedMap));
+            layer.Regenerate();
+            if (after.smokeHead[0] != 0.22f || !layer.Mesh.Finalized || layer.Mesh.verts.Count == 0)
+                throw new Exception("Loading a paused smoky room must populate the head field and make its cloud mesh buildable before a tick. Head=" + after.smokeHead[0] + ", vertices=" + layer.Mesh.verts.Count);
+        }
+        break;
+}
+Console.WriteLine("smoke " + args[0] + " passed");
+
+(RM_IgnitionMapComponent, Map) Load()
+{
+    var map = new Map();
+    var comp = new RM_IgnitionMapComponent(map);
+    Scribe.mode = LoadSaveMode.LoadingVars;
+    comp.ExposeData();
+    Scribe.mode = LoadSaveMode.Inactive;
+    comp.FinalizeInit();
+    return (comp, map);
+}
+
+namespace RimMandrake.Ignition
+{
+    public partial class RM_IgnitionMapComponent
+    {
+        public float[] smokeHead, smokeOverhead, smokeRoofLayer;
+        public int[] smokeMaterial;
+        private object embers = null;
+        private int ignitionTick, pocketsBuiltTick;
+        private readonly RM_PlumeKernel plumes = new RM_PlumeKernel(), overheadPlumes = new RM_PlumeKernel(), underDeckPlumes = new RM_PlumeKernel();
+        private readonly RM_RoomExchangeKernel rooms = new RM_RoomExchangeKernel();
+        private readonly Dictionary<int, SmokeMaterialKind> spaceMaterial = new Dictionary<int, SmokeMaterialKind>();
+
+        public void SeedRoom()
+        {
+            rooms.GetOrCreateStore(1).Head = 0.22;
+            spaceMaterial[1] = SmokeMaterialKind.Tar;
+        }
+
+        public void DirtySmokeAt(int x, int z)
+        {
+            MarkSmokePaint(Idx(x, z));
+            FlushSmokePaint();
+        }
+
+        private void AllocateSurface(int n)
+        {
+            smokeHead = new float[n];
+            smokeOverhead = new float[n];
+            smokeRoofLayer = new float[n];
+            smokeMaterial = new int[n];
+        }
+
+        private void BuildRooms(int tick) { }
+        private void WriteAirFields()
+        {
+            if (!rooms.TryGetStore(1, out var room)) return;
+            smokeHead[0] = (float)room.Head;
+            smokeMaterial[0] = RM_SmokeMaterialSurface.Ordinal(spaceMaterial.TryGetValue(1, out var material)
+                ? material : SmokeMaterialKind.OrdinaryFire);
+            DirtySmokeAt(0, 0);
+        }
+
+        private static void LookPuffs(ref List<SmokePuff> puffs, string label) { }
+        private void InitWind() { }
+        private void InitFire() { }
+        private void InitAir() { }
+        private void InitHeat() { }
+        private void InitAsh() { }
+        private void AfterLoadFire() { }
+        private void ExposeWind() { }
+        private void ExposeFire() { }
+        private void ExposeHeat() { }
+        private void ExposeAsh() { }
+        private void ExposeBlast() { }
+        private void TickWind(int t) { }
+        private void TickFire(int t) { }
+        private void TickAir(int t) { }
+        private void TickHeat(int t) { }
+        private void TickBlack(int t) { }
+        private void TickBlast(int t) { }
+        private void TickAsh(int t) { }
+        private void TickSky(int t) { }
+        private void UpdateSky() { }
+        private void UpdateFireSound() { }
+        private void EndFireSound() { }
+    }
+
+    static class RM_DunesAdapter { public static void RegisterAsh() { } }
+    static class RM_IgnitionDraw { public static void EmberGlow(Map map, object embers, int t) { } }
+    static class RM_IgnitionSettings
+    {
+        public static bool smokeAndVentilationEnabled = true;
+        public static RM_IgnitionSettingsData ToKernelSettings() => new RM_IgnitionSettingsData();
+    }
+
+    static class RM_IgnitionSave
+    {
+        public static string D(double value) => value.ToString("R", System.Globalization.CultureInfo.InvariantCulture);
+        public static double P(string value) => double.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+    }
+}
+
+namespace Verse
+{
+    public class MapComponent
+    {
+        protected readonly Map map;
+        public MapComponent(Map map) { this.map = map; map.Component = this; }
+        public virtual void FinalizeInit() { }
+        public virtual void ExposeData() { }
+        public virtual void MapComponentTick() { }
+        public virtual void MapComponentUpdate() { }
+    }
+    public class Map
+    {
+        public MapComponent Component;
+        public IntVec3 Size = new IntVec3(34, 0, 17);
+        public CellIndices cellIndices = new CellIndices();
+        public MapDrawer mapDrawer = new MapDrawer();
+        public SkyManager skyManager = new SkyManager();
+        public T GetComponent<T>() where T : MapComponent => Component as T;
+    }
+    public class CellIndices { public int NumGridCells => 34 * 17; }
+    public class SkyManager { public float CurSkyGlow => 1; }
+    public class MapDrawer
+    {
+        public readonly HashSet<(int, int)> Dirty = new HashSet<(int, int)>();
+        public void MapMeshDirty(IntVec3 cell, int flag) => Dirty.Add((cell.x, cell.z));
+    }
+    public static class Find
+    {
+        public static Map CurrentMap;
+        public static TickManager TickManager = new TickManager();
+    }
+    public class TickManager { public int TicksGame => 61; }
+    public struct IntVec3
+    {
+        public int x, z;
+        public IntVec3(int x, int y, int z) { this.x = x; this.z = z; }
+        public bool InBounds(Map map) => x >= 0 && z >= 0 && x < map.Size.x && z < map.Size.z;
+    }
+    public enum LoadSaveMode { Inactive, Saving, LoadingVars }
+    public enum LookMode { Value }
+    public static class Scribe { public static LoadSaveMode mode; }
+    public static class Scribe_Collections
+    {
+        public static readonly Dictionary<string, List<string>> Data = new Dictionary<string, List<string>>();
+        public static void Look(ref List<string> data, string label, LookMode mode)
+        {
+            if (Scribe.mode == LoadSaveMode.Saving) Data[label] = data;
+            if (Scribe.mode == LoadSaveMode.LoadingVars) Data.TryGetValue(label, out data);
+        }
+    }
+    public static class DataExposeUtility { public static void LookByteArray(ref byte[] bytes, string label) { } }
+    public static class Log { public static void ErrorOnce(string error, int key) => throw new Exception(error); }
+    public struct CellRect { public int minX, minZ, maxX, maxZ; }
+    public class Section
+    {
+        public readonly Map Map;
+        public CellRect CellRect = new CellRect { maxX = 16, maxZ = 16 };
+        public Section(Map map) { Map = map; }
+    }
+    public abstract class SectionLayer
+    {
+        protected readonly Section section;
+        protected int relevantChangeTypes;
+        protected Map Map => section.Map;
+        public LayerSubMesh Mesh = new LayerSubMesh();
+        protected SectionLayer(Section section) { this.section = section; }
+        protected void ClearSubMeshes(MeshParts parts) => Mesh = new LayerSubMesh();
+        protected LayerSubMesh GetSubMesh(UnityEngine.Material material) => Mesh;
+        public abstract void Regenerate();
+    }
+    public class LayerSubMesh
+    {
+        public readonly List<UnityEngine.Vector3> verts = new List<UnityEngine.Vector3>();
+        public readonly List<UnityEngine.Vector3> uvs = new List<UnityEngine.Vector3>();
+        public readonly List<UnityEngine.Color32> colors = new List<UnityEngine.Color32>();
+        public readonly List<int> tris = new List<int>();
+        public bool Finalized;
+        public void FinalizeMesh(MeshParts parts) => Finalized = true;
+    }
+    public enum MeshParts { All }
+    public static class MapMeshFlagDefOf { public const int Gas = 1; }
+    public static class ShaderDatabase { public static readonly object TransparentPostLight = new object(); }
+    public static class MaterialPool
+    {
+        public static UnityEngine.Material MatFrom(string texture, object shader, UnityEngine.Color color) => new UnityEngine.Material(null);
+    }
+}
+
+namespace RimWorld
+{
+    public enum AltitudeLayer { Gas }
+    public static class Altitude { public static float AltitudeFor(this AltitudeLayer layer) => 0; }
+}
+
+namespace UnityEngine
+{
+    public class Material
+    {
+        public Material(Material other) { }
+        public string name;
+        public Color color;
+    }
+    public struct Color
+    {
+        public Color(float r, float g, float b, float a) { }
+        public static Color white => default;
+    }
+    public struct Color32 { public Color32(byte r, byte g, byte b, byte a) { } }
+    public struct Vector3 { public Vector3(float x, float y, float z) { } }
+    public static class Mathf { public static float Abs(float value) => Math.Abs(value); }
+}
