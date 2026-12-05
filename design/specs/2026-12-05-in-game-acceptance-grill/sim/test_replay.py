@@ -18,11 +18,16 @@ What the records say (each expectation names its source):
   F1 (INFO, counted only with --strict; finding F1 of simulation.md): 0cff8e86 changed sc_breathing's own decision
      (decide() reads firstWarnedTick), so the keying alone, with no help from the row's verdict, must send sc_breathing
      back. The present relation reads it "changed only in parts it does not reach": a check edit keeps its old PASS.
+  M  (--medians AFTER_JSON, INFO) the median, sum and count of checks sent back per commit that sends any back: the
+     grill's frozen reading (experiments/relation_replay_reading.json, the relation before 2026-12-05) beside a reading
+     of the present relation (`replay.py --only present --out AFTER_JSON`).
   E5 the item's note (2026-12-05T06:52:02Z): "after one smoke fix the build match reads 17 of 17 checks to run again":
      visit 2's carried rows against the smoke fix 7621b0cb.
 """
 import argparse
+import json
 import os
+import statistics
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -43,9 +48,30 @@ def planted(name):
     return {"all": all_back, "own_scene": own_scene}[name]
 
 
+def _size(r):
+    """The checks one row of the grill's reading names: touched, unreadable and untouched together."""
+    return sum(r[k] if isinstance(r[k], int) else len(r[k]) for k in ("touched", "unreadable", "untouched"))
+
+
+def medians(after_json):
+    """INFO: per-commit send-back counts before (the grill's frozen reading) and after (a present-relation replay)."""
+    before = json.load(open(os.path.join(HERE, "..", "experiments", "relation_replay_reading.json"), encoding="utf-8"))
+    after = json.load(open(after_json, encoding="utf-8"))
+    same = {r["commit"][:10] for r in before}
+    for name, ns in (("before", [r["touched"] if isinstance(r["touched"], int) else len(r["touched"]) for r in before]),
+                     ("after", [r["present"]["n"] for r in after if r["present"]["n"] is not None]),
+                     ("after, the before's commits only",
+                      [r["present"]["n"] for r in after if r["present"]["n"] is not None and r["sha"][:10] in same])):
+        nz = [n for n in ns if n]
+        print("INFO M %s: %d commits read, %d send any back, median %s of those, sum %d, worst %d (the table held %s checks)"
+              % (name, len(ns), len(nz), statistics.median(nz) if nz else "-", sum(ns), max(ns + [0]),
+                 "%d to %d" % (min(_size(r) for r in before), max(_size(r) for r in before)) if name == "before" else "%d to %d" % (min(r["n_tests"] for r in after), max(r["n_tests"] for r in after))))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--planted", choices=("all", "own_scene"))
+    ap.add_argument("--medians", metavar="AFTER_JSON", help="print the before/after send-back medians (INFO)")
     ap.add_argument("--strict", action="store_true", help="count F1 (fails while the relation reads a scene's decide() edit untouched)")
     a = ap.parse_args(argv)
     ctx = R.Context(R.REPO, "Ignition")
@@ -70,6 +96,8 @@ def main(argv=None):
     else:
         print("INFO F1: the keying alone sends back %s for 0cff8e86 (%s)" % (sorted(f1), "agrees" if "sc_breathing" in f1
               else "DISAGREES: finding F1, an edit of a scene's own decide() reads untouched; --strict counts it"))
+    if a.medians:
+        medians(a.medians)
     e5 = R.keyed_from_rows(ctx, key, R.carried_visit_rows(ctx, 2), "7621b0cb0d5")
     expect("E5", len(e5), ALL17, "the item's note: 17 of 17 after the smoke fix")
     print("selftest: %s (%d of %d fail)%s" % ("PASS" if not fails else "FAIL", len(fails), 5 if a.strict else 4,
