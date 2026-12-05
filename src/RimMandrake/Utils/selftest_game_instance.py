@@ -612,9 +612,13 @@ def kept_copy_outlives_a():
     os.makedirs(src)
     os.makedirs(dst)
     open(os.path.join(dst, G.GAME_EXE), "w").close()
-    for d in (src, dst):    # both read the expected version (a whole copy has its Version.txt): this test is about the exe
+    # both read the version game b expects (a whole copy has its Version.txt): this test is about the exe. Never a
+    # literal: ArchSmall expects 1.6 until its move and Steve2 (RM_HOST=stevedesktop) 1.7 already (2026-12-04)
+    import game_version
+    want = game_version.expected_for(G._n("b"))
+    for d in (src, dst):
         with open(os.path.join(d, "Version.txt"), "w") as f:
-            f.write("1.6.4871 rev590\n")
+            f.write("%s.9999 rev1\n" % want)
     keep = G.game_dir
     G.game_dir = lambda name=None: dst
     try:

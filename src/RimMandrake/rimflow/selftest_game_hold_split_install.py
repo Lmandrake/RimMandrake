@@ -90,6 +90,14 @@ def fake_install(top):
     with open(os.path.join(b, "Config", "ModsConfig.xml"), "w") as fh:
         fh.write("<ModsConfigData><version>1.6</version><activeMods><li>ludeon.rimworld</li></activeMods>"
                  "</ModsConfigData>")
+    # the fake installs read 1.6: the fake machine's own version setting says every game expects 1.6, whatever the
+    # repo's games run and whichever game this machine keeps on another version (ArchSmall until its move to 1.7,
+    # none on SteveDesktop): without it this test passed only while ArchSmall expected 1.6 (2026-12-04)
+    with open(os.path.join(top, "version_setting.props"), "w") as fh:
+        fh.write("<Project><PropertyGroup><RimWorldExpectedVersion>1.6</RimWorldExpectedVersion>"
+                 "<RimWorldReferenceVersion>1.6</RimWorldReferenceVersion></PropertyGroup></Project>\n")
+    with open(os.path.join(top, "game_versions.json"), "w") as fh:
+        fh.write('{"games": {}}\n')
     os.makedirs(os.path.join(top, "low", "Config"), exist_ok=True)
     shutil.copyfile(os.path.join(b, "Config", "ModsConfig.xml"), os.path.join(top, "low", "Config", "ModsConfig.xml"))
     return a, b
@@ -552,7 +560,10 @@ def main():
     X = types.SimpleNamespace(top=top, a_dir=a_dir, b_dir=b_dir, db=os.path.join(top, "control.db"),
                               lock=os.path.join(top, "lock_a.json"))
     saved = {k: os.environ.get(k) for k in ("RM_CONTROL_DB", "RM_INSTANCES_ROOT", "RIMFLOW_DRIVER_LOCK",
-                                             "RM_GAME_INSTANCE", "RM_STEAMAPPS")}
+                                             "RM_GAME_INSTANCE", "RM_STEAMAPPS", "RM_RIMWORLD_VERSION_FILE",
+                                             "RM_GAME_VERSIONS_FILE")}
+    os.environ["RM_RIMWORLD_VERSION_FILE"] = os.path.join(top, "version_setting.props")
+    os.environ["RM_GAME_VERSIONS_FILE"] = os.path.join(top, "game_versions.json")
     os.environ["RM_CONTROL_DB"] = X.db
     os.environ["RM_INSTANCES_ROOT"] = os.path.join(top, "instances")
     os.environ.pop("RM_GAME_INSTANCE", None)
