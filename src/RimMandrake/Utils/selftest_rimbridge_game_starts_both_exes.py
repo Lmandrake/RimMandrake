@@ -9,12 +9,21 @@ game runs" and called a marker moot while its game ran (RIMMANDRAKE_CENSUS_RESID
 game_starts() is Windows only (Toolhelp snapshot), so the reading runs under Windows python (python.exe) with the process
 snapshot faked: Process32FirstW/NextW walk a fixed table. No real process is read.
 """
+import glob
 import os
 import shutil
 import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def windows_python(path=None, apps_glob="/mnt/c/Users/*/AppData/Local/Microsoft/WindowsApps/python.exe"):
+    """Windows python.exe: on PATH, else in a Windows user's WindowsApps folder.
+
+    A timer's service runs with PATH=/usr/bin:/bin and no Windows folders, so shutil.which alone read "could not look"
+    and the door's refresh counted the test red while the same test passes under a login shell."""
+    return shutil.which("python.exe", path=path) or next(iter(sorted(glob.glob(apps_glob))), None)
 
 PROBE = r'''
 import sys, ctypes
@@ -55,7 +64,7 @@ print("STARTS", R.game_starts())
 
 def main():
     fails = []
-    py = shutil.which("python.exe")
+    py = windows_python()
     if not py:
         print("COULD NOT LOOK selftest_rimbridge_game_starts_both_exes: no Windows python.exe on PATH")
         return 2
