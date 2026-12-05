@@ -439,7 +439,13 @@ def main(argv=None):
             ap.error("window needs -- CMD...")
         import game_instance
         with window(a.game, a.purpose) as win:
-            rc = subprocess.run(cmd).returncode
+            # Hang guard: past LOCK_STALE_S the window's lock reads stale and another start may take it, so a CMD
+            # that runs longer already breaks the one-window promise (CMD is a start that returns once launched).
+            try:
+                rc = subprocess.run(cmd, timeout=LOCK_STALE_S).returncode
+            except subprocess.TimeoutExpired:
+                print("FAILED: the start command ran past %d s (the window's lock is stale then)" % LOCK_STALE_S)
+                rc = EX_FAIL
             if rc == 0:
                 win.wait_open(lambda: game_instance.pid(a.game))
         print(win.text() or "log route: none needed")
