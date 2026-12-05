@@ -655,6 +655,12 @@ def test_routes():
     for kind in ("dead:x", "publish:stuck", "budget:failed", "queues.x.stalled_min", "queues.x.pending", "process.x"):
         t2 = dict(TABLE, routes=[x for x in TABLE["routes"] if not fnmatch.fnmatchcase(kind, x["match"])])
         check("%s dropped from the table is seen missing" % kind, kind in [k for k in sorted(kinds) if IN.route_of(t2, k) is None])
+    # tip_check.py builds its kind as "tip:red:" + test, a form the census cannot read; unrouted-20261205200006 fell
+    # through to cause "unrouted" 17 times before the row existed.
+    tip = IN.route_of(TABLE, "tip:red:src/RimMandrake/rimflow/selftest_x.py")
+    check("a tip-check red routes to an Operations role, not the unrouted fallback",
+          tip is not None and tip.get("route") == "role" and tip.get("reader") == "Operations"
+          and tip.get("cause") == "tip_red", tip)
     seen = [x["match"] for x in TABLE["routes"]]
     twice = sorted({m for m in seen if seen.count(m) > 1})
     check("no route match appears twice (the second row is dead)", not twice, twice)
