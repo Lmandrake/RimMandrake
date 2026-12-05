@@ -72,11 +72,13 @@ def main() -> int:
         var_east = save(td, "var_east", animal(*shapes["east"], blue))
         out, ov = R.recolour(adult, var_east)
         check(ov > 0.95, "an aligned reskin reads a high overlap", ov)
+        for f in R.FACINGS:
+            a = np.asarray(Image.open(adult[f]).convert("RGBA"))
+            check((out[f][..., 3] == a[..., 3]).all(), f"{f}: the adult's alpha is kept exactly")
         for f in ("south", "north"):
             a = np.asarray(Image.open(adult[f]).convert("RGBA"))
             m = body_mean(out[f], *shapes[f])
             check(m[2] > m[0] + 60, f"{f}: the body takes the variant's blue", m)
-            check((out[f][..., 3] == a[..., 3]).all(), f"{f}: the adult's alpha is kept exactly")
             ink = (a[..., 3] > 0) & (a[..., :3].sum(-1) < 60)
             check(np.abs(out[f][ink][:, :3].astype(int) - a[ink][:, :3].astype(int)).max() <= 2,
                   f"{f}: the adult's ink (outline, 1 px inner line) keeps its colour")
