@@ -338,6 +338,12 @@ def t_steve_check_tells_old_unread_and_decoded_apart():
         r = run()
         assert r.returncode == 1 and "no route" in r.stdout, r
 
+        for malformed in ({"view": ["broken"]}, {"view": {"machine": ["broken"]}}):
+            with open(p, "w") as f:
+                json.dump(malformed, f)
+            r = run()
+            assert r.returncode == 1 and "UNMEASURED" in r.stdout and "expected an object" in r.stdout, r
+
 
 def main():
     bad = 0

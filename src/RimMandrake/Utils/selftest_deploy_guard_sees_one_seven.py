@@ -11,6 +11,8 @@ Every process read is faked in this process (subprocess.run is replaced): the ma
 import os
 import subprocess
 import sys
+from types import SimpleNamespace
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 for p in (HERE, os.path.join(HERE, "art"), os.path.join(HERE, "modcheck", "live_queue")):
@@ -58,6 +60,36 @@ def ask(mod, fn, machine):
         subprocess.run = keep
 
 
+def check_prep_rollback(prep):
+    for failure in ("compose", "launch", "exit"):
+        calls = []
+
+        def deploy(*args, **kwargs):
+            calls.append("deploy")
+            if failure == "launch":
+                raise OSError("deploy executable unavailable")
+            return subprocess.CompletedProcess(args, int(failure == "exit"), "", "deploy failed")
+
+        def compose(_pids):
+            calls.append("compose")
+            raise OSError("ModsConfig replace failed")
+
+        modules = {
+            "runner": SimpleNamespace(swap_to_test_list=lambda: calls.append("minimal"),
+                                      compose_test_list=compose, restore_full=lambda: calls.append("restore")),
+            "jobs": SimpleNamespace(suite_mods=lambda: ["TestMod"]),
+            "suite_set": SimpleNamespace(closure=lambda _: ["test.mod"], deploy_plans=lambda _: [["--mod", "TestMod"]]),
+        }
+        with patch.dict(sys.modules, modules), patch.object(prep, "game_running", return_value=False), \
+                patch.object(subprocess, "run", deploy):
+            try:
+                rc = prep.main(["--apply"])
+            except OSError as e:
+                rc = str(e)
+        expected = ["minimal", "deploy"] + (["compose"] if failure == "compose" else []) + ["restore"]
+        check(rc == 1 and calls == expected, "prep restores FULL after %s failure: %r, %r" % (failure, rc, calls))
+
+
 def main():
     import enact
     import prep_wsl
@@ -70,6 +102,7 @@ def main():
         check(got is False, "%s with no game reads no game: %r" % (label, got))
         got = ask(mod, "game_running", Machine([], blind=True))
         check(got is blind_reads, "%s when the list cannot be read answers %r, never 'no game': %r" % (label, blind_reads, got))
+    check_prep_rollback(prep_wsl)
     print(("PASS" if not FAILS else "FAIL") + " selftest_deploy_guard_sees_one_seven: %d failed" % len(FAILS))
     return 1 if FAILS else 0
 

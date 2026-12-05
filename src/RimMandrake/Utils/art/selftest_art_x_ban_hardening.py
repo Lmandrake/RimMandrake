@@ -114,7 +114,15 @@ def t_enact_retries_a_recorded_x_delete(L, F, sha, tex, replacement, mark):
     other = tex.with_name("RM_Ban2_west.png")
     L.install_bytes(other, tex.read_bytes(), reason=WHY)
     L.store_path(sha).unlink(missing_ok=True)
+    real_flush = L.Writer.flush
     real_unlink = Path.unlink
+
+    def partial_flush(writer):
+        if any(e.get("reason") == "x-delete" for e in writer.buf):
+            writer.buf[:] = writer.buf[:1]
+            real_flush(writer)
+            raise OSError("simulated: interrupted after one slot receipt")
+        return real_flush(writer)
 
     def failing_unlink(path, *a, **kw):
         if path == tex:
@@ -122,10 +130,18 @@ def t_enact_retries_a_recorded_x_delete(L, F, sha, tex, replacement, mark):
         return real_unlink(path, *a, **kw)
 
     with patch.object(L, "MARK_ROOT", mark_root):
-        with patch.object(Path, "unlink", failing_unlink):
+        with patch.object(L.Writer, "flush", partial_flush):
             try:
                 L.x_delete(sha, {**mark, "via": via}, subject="RM_Ban2")
-                check(False, "fixture: the simulated unlink failure raised")
+                check(False, "fixture: the partial receipt append raised")
+            except OSError as e:
+                check("after one slot receipt" in str(e) and tex.exists() and other.exists()
+                      and len(L.Index().live_anywhere(sha)) == 1,
+                      "one slot receipt was written and both game files survived")
+        with patch.object(Path, "unlink", failing_unlink):
+            try:
+                E.enact(decisions, apply=True, no_deploy=True, redo_jobs_out=F["root"] / "redo-jobs.json")
+                check(False, "enact must resume the partial receipt append and reach the simulated unlink failure")
             except OSError as e:
                 check(str(e).startswith("simulated:"), "fixture: the game unlink was interrupted")
         idx = L.Index()

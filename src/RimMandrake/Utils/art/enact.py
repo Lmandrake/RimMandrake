@@ -316,15 +316,16 @@ def foreign_only(src, names: set, texpath: str) -> bool:
     return bool(owners) and not (owners & set(names))
 
 
-def archive_hole(idx, src, sha: str, installs=()) -> list[str]:
+def archive_hole(idx, src, sha: str, installs=(), pending=()) -> list[str]:
     """The game files an archive of `sha` would leave drawing NOTHING: a file some def of ours names as a texPath (or whose
     Graphic_Random folder is named) that this picture fills alone, with no installed pick landing on it and no other
     picture left in the folder. An X deletes + bans a live picture only once a replacement exists
     (ENACT_X_FIX_PURGE_OF_KEPT_ART); until then it is pending, never a hole in the game."""
     held = {(i["mod"], i["rel"]) for i in installs}
     holes = []
-    for (m, r), ev in idx.live.items():
-        if ev.get("sha") != sha or (m, r) in held:
+    slots = set(pending) | {(m, r) for (m, r), ev in idx.live.items() if ev.get("sha") == sha}
+    for m, r in sorted(slots):
+        if (m, r) in held:
             continue
         folder = r.rsplit("/", 1)[0] if "/" in r else ""
         if folder in src_texpaths(src):
@@ -1869,23 +1870,16 @@ def build_plan(decisions: Path, holds=(), idx: L.Index | None = None, jobs: list
                 P["x_done_already"] += 1
                 continue
             live = idx.live_anywhere(sha)
-            if sha in idx.bans and not live:
-                # A flush can record a slot removal before unlinking its bytes. Resume the recorded removal even
-                # when the store is empty and the slot has already left idx.live.
-                bid = L.det_id("ban", sha, x_raw) if x_raw else None
-                pending = L.x_delete_pending_slots(idx, sha, bid) if bid else []
-                if pending:
-                    P["x_delete"].append({"row": row, "sha": sha, "slots": [f"{m}/Textures/{r}" for m, r in pending],
-                                          "mark": {"sheet": sheet, "row": row, "at": x_raw,
-                                                   "via": I.rel_via(decisions), "kind": "x"}})
-                    continue
-                if not L.store_has(sha):
-                    P["x_done_already"] += 1
-                    continue
-            if live and (sha, x_at) in x_done:
+            # An append can record some slot removals before failing, leaving other slots live in the index.
+            bid = L.det_id("ban", sha, x_raw) if x_raw and sha in idx.bans else None
+            pending = L.x_delete_pending_slots(idx, sha, bid) if bid else []
+            if bid and not live and not pending and not L.store_has(sha):
+                P["x_done_already"] += 1
+                continue
+            if live and not pending and (sha, x_at) in x_done:
                 P["x_done_already"] += 1     # this ✕ archived it (19:06 rule) and his words restored it since
                 continue
-            if idx.is_purged(sha):
+            if idx.is_purged(sha) and not pending:
                 if x_at:     # purged before bans existed: the ✕ still bans it, or its redraws come back (route c)
                     # nothing is left to delete (no game file, no store bytes): ban-only, and reported as such, never as
                     # "deleted for ever" (the 10-05 Weeping Stones sheet read "✕ delete 45" for 45 pictures his
@@ -1918,20 +1912,22 @@ def build_plan(decisions: Path, holds=(), idx: L.Index | None = None, jobs: list
             # row (protect_here) still protects it.
             # a picture kept only by an OLDER keep of this row/alias was kept by him all the same: archive, never purge
             older_kept = [k for k in kept_all if _older_own(k)]
-            if (live or kept or older_kept) and sha not in protect_here and x_at:
+            if (live or kept or older_kept or pending) and sha not in protect_here and x_at:
                 # NEWEST MARK WINS (owner card 2026-10-26 19:06): his ✕ on a picture he once kept or that is in the game
                 # deletes it for ever + bans it (19:54) unless a keep of his is NEWER than the ✕
                 own = {k["id"] for k in kept_all if (k.get("target") or {}).get("row") == row and k.get("via") == I.rel_via(decisions)}
                 newer = L.newer_keeps(idx, sha, v.get("decidedAt") or v.get("at"), ignore=own)
+                holes = archive_hole(idx, src, sha, P["install"], pending) if live or pending else []
                 if newer:
                     P["conflicts"].append(f"{row}: ✕ {sha[:12]} not deleted - a keep of his is newer "
                                           f"({newer[0]['id']}); the newest mark wins")
-                elif live and archive_hole(idx, src, sha, P["install"]):
+                elif holes:
                     P["x_pending"].append(f"{row}: ✕ {sha[:12]} pending - deleting it would leave "
-                                          f"{archive_hole(idx, src, sha, P['install'])[0]} with no texture; "
+                                          f"{holes[0]} with no texture; "
                                           f"it is deleted + banned once a replacement pick is in the game")
                 else:
-                    P["x_delete"].append({"row": row, "sha": sha, "slots": live,
+                    P["x_delete"].append({"row": row, "sha": sha,
+                                         "slots": live + [f"{m}/Textures/{r}" for m, r in pending],
                                          "mark": {"sheet": sheet, "row": row, "at": v.get("decidedAt") or v.get("at"),
                                                   "via": I.rel_via(decisions), "kind": "x"}})
                 continue
@@ -2488,7 +2484,9 @@ def enact(decisions: Path, *, apply: bool = False, holds=(), mark_done=(), no_de
         for ar in P.get("x_delete", []):
             idx_now = L.Index()
             slots = [(m, r) for (m, r), e in idx_now.live.items() if e.get("sha") == ar["sha"]]
-            hole = archive_hole(idx_now, src, ar["sha"]) if slots else []
+            bid = L.det_id("ban", ar["sha"], ar["mark"]["at"])
+            pending = L.x_delete_pending_slots(idx_now, ar["sha"], bid) if ar["sha"] in idx_now.bans else []
+            hole = archive_hole(idx_now, src, ar["sha"], pending=pending) if slots or pending else []
             if hole:        # the replacement did not land (installs ran first): hold, never a hole in the game
                 R["conflicts"].append(f"{ar['row']}: ✕ {ar['sha'][:12]} pending - deleting it would leave {hole[0]} "
                                       f"with no texture; it is deleted + banned once a replacement is in the game")

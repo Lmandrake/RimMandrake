@@ -407,12 +407,19 @@ def check(path=None):
     try:
         age = time.time() - os.stat(path).st_mtime
         with open(path) as f:
-            view = json.load(f).get("view") or {"unknown": "no view block"}
+            view = json.load(f).get("view")
+        if view is None:
+            view = {"unknown": "no view block"}
+        if not isinstance(view, dict):
+            raise ValueError("view: expected an object")
+        machine = view.get("machine", {})
+        if not isinstance(machine, dict):
+            raise ValueError("view.machine: expected an object")
     except (OSError, ValueError, AttributeError) as e:
         print("running_steve.json: UNMEASURED (%s: %s)" % (type(e).__name__, e))
         return 1
     old = age > STEVE_STALE
-    why = view.get("unknown") or (view.get("machine") or {}).get("unknown")
+    why = view.get("unknown") or machine.get("unknown") or ("no view block" if not view else None)
     print("running_steve.json is %s old%s; %s" % (ago(age), " - STALE (limit %s)" % ago(STEVE_STALE) if old else "",
                                                     "UNMEASURED: " + why if why else "machine, games and jobs decoded"))
     return 1 if old or why else 0

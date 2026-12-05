@@ -62,21 +62,25 @@ def main(argv):
         print("REFUSED: a RimWorld is running on this machine; quit it first (the deploy writes the Mods folder every game loads)")
         return 2
     runner.swap_to_test_list()
-    done = set()
-    for m in mods:      # each suite's transitive deploy closure (suite_set.deploy_plans), every argv deployed once
-        for argv in plans[m]:
-            if tuple(argv) in done:
-                continue
-            done.add(tuple(argv))
-            r = subprocess.run(["python3", os.path.join(UTILS, "deploy_custom_mods.py")] + argv + ["--apply"],
-                               cwd=ROOT, capture_output=True, text=True)
-            if r.returncode != 0:
-                print("deploy %s (%s) FAILED: %s" % (m, " ".join(argv), (r.stdout + r.stderr).strip()[-400:]))
-                runner.restore_full()
-                print("full list restored after the failed deploy")
-                return 1
-        print("deployed %s" % m)
-    added = runner.compose_test_list(pids)
+    try:
+        done = set()
+        for m in mods:      # each suite's transitive deploy closure, every argv deployed once
+            for argv in plans[m]:
+                if tuple(argv) in done:
+                    continue
+                done.add(tuple(argv))
+                r = subprocess.run(["python3", os.path.join(UTILS, "deploy_custom_mods.py")] + argv + ["--apply"],
+                                   cwd=ROOT, capture_output=True, text=True)
+                if r.returncode != 0:
+                    raise RuntimeError("deploy %s (%s) FAILED: %s" %
+                                       (m, " ".join(argv), (r.stdout + r.stderr).strip()[-400:]))
+            print("deployed %s" % m)
+        added = runner.compose_test_list(pids)
+    except Exception as e:  # restore the owner's list after any setup failure following the swap
+        print("setup FAILED (%s): %s" % (type(e).__name__, e))
+        runner.restore_full()
+        print("full list restored after the failed setup")
+        return 1
     print("composed into ModsConfig: %d added (%d already present)" % (len(added), len(pids) - len(added)))
     if os.environ.get("RM_GAME_INSTANCE", "").strip().lower() not in ("", "a"):     # Steam's launch can only start game a
         print("next: launch directly -- python3 src/RimMandrake/Utils/game_instance.py launch --wait")
