@@ -1,6 +1,7 @@
 # BOUNDARY: the tick keeps its own clone level, Design Version 0.1.0
 
 Code: `src/RimMandrake/rimflow/maturation_dispatch.py`, the functions `sync_clone`, `seat_sync`, `restore_deleted`,
+`restore_stale`,
 `unlanded_ledger_mods`, and the not-a-prefix retry in `land_ledger`. Tests:
 `src/RimMandrake/rimflow/selftest_dispatch_clone_sync.py` (real git against a local bare origin, with the real
 `land.sh` and `seat_sync.py`). Item: `RIMMANDRAKE_UNSTICK_TICK_CLONE_TWO_LINES_BLOCK_EVERY_PULL`.
@@ -47,6 +48,14 @@ shard, and the clone moved only when some other landing from it happened to run.
   `maintenance.auto=false` into the clone's own config (`clone_pack.hold`), so no git command of the tick starts
   git's automatic packing inside the tick's 1 GB unit. The packing runs in `rm-clone-pack.timer`
   (`design/specs/2026-11-27-timer-clone-packing/boundary.md`).
+- **sync-clone-drops-a-stale-old-version.** Before the move, a dirty tracked file (modified, nothing staged, not a
+  union-merged shard) whose bytes are an older committed version of the same path (one of its last 200 versions
+  reachable from HEAD) gets HEAD's bytes back (`restore_stale`), and the move then gives it origin's. Such a file
+  holds nothing of its own, but `seat_sync` carried it as an edit onto each new origin commit, so the timers ran old
+  code: 2026-12-04 from about 6:35 PM PST, 17 files of the tick's clone, among them `outside_review_lander.py` at
+  910d66d63d and `detached_helper.py` at 986c987a55 under a HEAD that held both later fixes. A dirty file whose bytes
+  no commit holds keeps them. `restore_stale` returns `could_not_look` with the cause when git fails, and
+  `sync_clone` prints it.
 - **restore-deleted-names-a-git-fault.** `restore_deleted` returns `probe_result.value` when git looked (`[]` when no
   missing file is put back) and `probe_result.could_not_look` with the cause when git fails (for example, a held
   `index.lock` or an unreadable git directory). `sync_clone` prints that `could_not_look` in its reading instead of

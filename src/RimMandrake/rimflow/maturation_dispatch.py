@@ -3950,6 +3950,52 @@ def restore_deleted(root):
         return PR.could_not_look("%s: %s" % (type(e).__name__, e))
 
 
+def restore_stale(root, depth=200):
+    """-> probe_result: value(the dirty tracked files put back to HEAD's bytes because their bytes are an older committed
+    version of the same path, one of its last `depth` versions reachable from HEAD), or could_not_look(why). Such a
+    file holds no bytes of its own, but seat_sync carries it as an edit, merging the old bytes onto each new origin
+    commit, so every timer of this clone runs the old code: 2026-12-04 from about 6:35 PM PST, 19 files, among them
+    outside_review_lander.py at 910d66d63d and detached_helper.py at 986c987a55 under a HEAD that held both later fixes
+    (RIMMANDRAKE_BUILD_CONDUCTOR_REBUILD_STEPS_FOUR_A_SIX_AND_SEVEN). A union-merged shard (only appended to) and a
+    file staged or holding bytes that no commit holds are never touched."""
+    import probe_result as PR
+    import time_budget as TB
+
+    def git(*a, z=True):
+        r = subprocess.run(["git", "-C", root, *a], capture_output=True, text=True, timeout=TB.CALL_S,
+                           stdin=subprocess.DEVNULL)
+        if r.returncode:
+            raise RuntimeError("git %s: %s" % (a[0], r.stderr.strip()))
+        return [p for p in r.stdout.split("\0" if z else "\n") if p]
+    try:
+        dirty = set(git("diff", "--name-only", "-z", "--no-renames", "--diff-filter=M"))
+        dirty -= set(git("diff", "--cached", "--name-only", "-z", "--no-renames", "HEAD"))
+        back = []
+        for path in sorted(dirty):
+            full = os.path.join(root, path)
+            if os.path.islink(full) or not os.path.isfile(full):
+                continue
+            attr = git("check-attr", "merge", "--", path, z=False)
+            if attr and attr[0].rstrip().endswith(": union"):
+                continue
+            here = git("hash-object", "--", path, z=False)[0].strip()
+            head = (git("rev-parse", "-q", "--verify", "HEAD:" + path, z=False) or [""])[0].strip()
+            if here == head:
+                continue
+            olds = git("log", "--format=%H", "-n", str(depth), "HEAD", "--", path, z=False)
+            for c in olds:
+                blob = subprocess.run(["git", "-C", root, "rev-parse", "-q", "--verify", "%s^:%s" % (c, path)],
+                                      capture_output=True, text=True, timeout=TB.CALL_S, stdin=subprocess.DEVNULL)
+                if blob.returncode == 0 and blob.stdout.strip() == here:
+                    back.append(path)
+                    break
+        if back:
+            git("checkout", "--", *back)
+        return PR.value(back)
+    except (OSError, subprocess.SubprocessError, RuntimeError) as e:
+        return PR.could_not_look("%s: %s" % (type(e).__name__, e))
+
+
 def sync_clone(root, fx=None):
     """Each applying tick, first: move the tick's clone level with origin/main (seat_sync), then land any DISPATCH
     lines a refused or failed landing left (land_ledger; its land.sh syncs the clone again after the push). Every
@@ -3975,6 +4021,12 @@ def sync_clone(root, fx=None):
             out.append("hold wrote %s" % ",".join(wrote))
     except (ImportError, RuntimeError, OSError, subprocess.SubprocessError) as e:
         out.append("hold failed: %s: %s" % (type(e).__name__, e))
+    stale = restore_stale(root)     # before the move: an older committed version is never carried as an edit
+    if not stale.ok:
+        out.append("restore_stale: %s" % stale)
+    elif stale.value:
+        out.append("put back HEAD's bytes in %d file(s) that held an older committed version of themselves: %s"
+                   % (len(stale.value), ", ".join(stale.value[:4])))
     synced = seat_sync(root)
     if "REFUSED" in synced:
         back = restore_deleted(root)

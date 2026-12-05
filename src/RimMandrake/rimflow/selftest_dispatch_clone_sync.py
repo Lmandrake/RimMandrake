@@ -277,6 +277,55 @@ def t_sync_clone_moves_past_a_deleted_file():
         fx.close()
 
 
+def t_sync_clone_drops_a_stale_old_version():
+    """The 2026-12-04 instance (RIMMANDRAKE_BUILD_CONDUCTOR_REBUILD_STEPS_FOUR_A_SIX_AND_SEVEN): at about 6:35 PM PST the
+    tick's clone took older committed bytes of 19 files into its working tree, and every later sync carried them as
+    if they were edits (merge3 of the old bytes onto each new origin commit), so the timers ran stale code: at 7:25 PM
+    PST src/RimMandrake/rimflow/outside_review_lander.py held its 910d66d63d bytes and detached_helper.py its
+    986c987a55 bytes, under a HEAD with both landed fixes. A file whose bytes are an older committed version of itself
+    holds nothing of its own: sync_clone puts HEAD's bytes back, and the move gives it origin's. A dirty edit whose
+    bytes no commit holds keeps them."""
+    fx = Fixture("CloneSyncStaleFixture")
+    real = ("src/RimMandrake/rimflow/outside_review_lander.py", "src/RimMandrake/rimflow/detached_helper.py")
+    edit = "src/RimMandrake/rimflow/edited_in_place.py"
+    lines = ["line %d\n" % i for i in range(20)]
+
+    def text(**ch):
+        return "".join(ch.get("l%d" % i, x) for i, x in enumerate(lines))
+    try:
+        for rel in real + (edit,):
+            _peer_writes(fx, rel, text(), "fixture: add %s" % rel)
+        for rel in real:
+            _peer_writes(fx, rel, text(l2="the landed fix\n"), "fixture: the fix of %s lands" % rel)
+        fx.git(fx.root, "pull", "-q", "--ff-only", "origin", "main")
+        for rel in real:        # the stale bytes: the version before the fix, every byte in git
+            with open(os.path.join(fx.root, rel), "w", encoding="utf-8") as fh:
+                fh.write(text())
+        with open(os.path.join(fx.root, edit), "w", encoding="utf-8") as fh:
+            fh.write(text(l3="an edit no commit holds\n"))
+        for rel in real + (edit,):
+            _peer_writes(fx, rel, text(l2="the landed fix\n", l15="a later origin change\n") if rel in real
+                         else text(l15="a later origin change\n"), "fixture: origin moves %s on" % rel)
+        got = MD.sync_clone(fx.root)
+        print("     sync_clone (stale old versions) -> %s" % got)
+        fx.git(fx.root, "fetch", "-q", "origin", "main")
+        counts = fx.git(fx.root, "rev-list", "--left-right", "--count", "HEAD...origin/main")
+        ok(counts == "0\t0", "sync_clone_drops_a_stale_old_version: the clone moved level (counts %r)" % counts)
+        for rel in real:
+            with open(os.path.join(fx.root, rel), encoding="utf-8") as fh:
+                now = fh.read()
+            ok(now == text(l2="the landed fix\n", l15="a later origin change\n"),
+               "sync_clone_drops_a_stale_old_version: %s holds origin's bytes, the landed fix included" % rel)
+            ok(not fx.git(fx.root, "status", "--porcelain", "--", rel),
+               "sync_clone_drops_a_stale_old_version: %s is clean after" % rel)
+        with open(os.path.join(fx.root, edit), encoding="utf-8") as fh:
+            kept = fh.read()
+        ok(kept == text(l3="an edit no commit holds\n", l15="a later origin change\n"),
+           "sync_clone_drops_a_stale_old_version: an edit whose bytes no commit holds is kept (carried) (%r)" % kept[:80])
+    finally:
+        fx.close()
+
+
 def t_restore_deleted_names_a_git_fault():
     """restore_deleted tells 'nothing missing' (probe_result value([])) from a git failure (could_not_look), and
     sync_clone names that failure in its reading when seat_sync refused."""
@@ -331,6 +380,7 @@ def main(argv):
         t_sync_clone_moves_past_a_dirty_view()
         t_sync_clone_holds_before_it_fetches()
         t_sync_clone_moves_past_a_deleted_file()
+        t_sync_clone_drops_a_stale_old_version()
         t_restore_deleted_names_a_git_fault()
     finally:
         for k, v in saved.items():
