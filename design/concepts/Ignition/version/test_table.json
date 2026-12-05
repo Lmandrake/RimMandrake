@@ -576,11 +576,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.96,
+    "seconds": 0.71,
     "last": "OK",
-    "at": "2026-12-03T22:01:36Z",
+    "at": "2026-12-05T11:49:19Z",
     "result": "PASS",
-    "build": "658f5a907cd502dac346",
+    "build": "c74e68374b1bc424ff38",
     "command": "python3 -m unittest discover -s design/specs/2026-12-01-ignition-engine-proof/sim -q",
     "margins": []
    }
@@ -602,11 +602,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 10.24,
-    "last": "IGNITION_SELFTEST: PASS (8/8 checks passed)",
-    "at": "2026-12-04T13:27:56Z",
+    "seconds": 12.93,
+    "last": "IGNITION_SELFTEST: PASS (11/11 checks passed)",
+    "at": "2026-12-05T11:49:32Z",
     "result": "PASS",
-    "build": "10fc7efb4dda714bb080",
+    "build": "2de5e26d24ed8192f4db",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py",
     "margins": []
    }
@@ -628,11 +628,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.86,
+    "seconds": 1.66,
     "last": "SCENES: PASS (18 scenes read, 0 problems)",
-    "at": "2026-12-04T14:44:45Z",
+    "at": "2026-12-05T11:49:34Z",
     "result": "PASS",
-    "build": "133f412fa7433ac8aa3b",
+    "build": "715e541e27f30776de5f",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py",
     "margins": []
    }
@@ -652,11 +652,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.9,
+    "seconds": 2.34,
     "last": "PASS [csharp_kernels:embers]: IGNITION_KERNELS (embers): PASS (8/8 passed, 0 failed)",
-    "at": "2026-12-04T10:33:15Z",
+    "at": "2026-12-05T11:49:36Z",
     "result": "PASS",
-    "build": "ad5c64256e264fffeec6",
+    "build": "0dec2c67d5f9e37cbdfe",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only embers",
     "margins": []
    }
@@ -699,7 +699,18 @@
     "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionTypes.cs",
     "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs"
    ],
-   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules"
+   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 1.81,
+    "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (44/44 passed, 0 failed)",
+    "at": "2026-12-05T11:49:38Z",
+    "result": "PASS",
+    "build": "25cbb9ada508208809b4",
+    "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+    "margins": []
+   }
   },
   "game_rules/smoke_paint_broad_plume_thins_downwind": {
    "id": "game_rules/smoke_paint_broad_plume_thins_downwind",
@@ -714,7 +725,18 @@
     "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionTypes.cs",
     "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs"
    ],
-   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules"
+   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 1.7,
+    "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (44/44 passed, 0 failed)",
+    "at": "2026-12-05T11:49:40Z",
+    "result": "PASS",
+    "build": "ba9ff55712a85b9f3f66",
+    "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+    "margins": []
+   }
   },
   "game_rules/smoke_paint_stays_grey_after_the_light": {
    "id": "game_rules/smoke_paint_stays_grey_after_the_light",
@@ -729,7 +751,18 @@
     "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionTypes.cs",
     "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs"
    ],
-   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules"
+   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 1.62,
+    "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (44/44 passed, 0 failed)",
+    "at": "2026-12-05T11:49:41Z",
+    "result": "PASS",
+    "build": "ba9ff55712a85b9f3f66",
+    "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+    "margins": []
+   }
   },
   "game_rules/smoke_paint_tar_bank_reads_dense": {
    "id": "game_rules/smoke_paint_tar_bank_reads_dense",
@@ -744,7 +777,18 @@
     "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionTypes.cs",
     "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs"
    ],
-   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules"
+   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 1.63,
+    "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (44/44 passed, 0 failed)",
+    "at": "2026-12-05T11:49:43Z",
+    "result": "PASS",
+    "build": "ba9ff55712a85b9f3f66",
+    "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+    "margins": []
+   }
   },
   "game_rules/smoke_paint_two_kinds_meet_softly": {
    "id": "game_rules/smoke_paint_two_kinds_meet_softly",
@@ -759,7 +803,18 @@
     "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionTypes.cs",
     "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs"
    ],
-   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules"
+   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 2.0,
+    "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (44/44 passed, 0 failed)",
+    "at": "2026-12-05T11:49:45Z",
+    "result": "PASS",
+    "build": "ba9ff55712a85b9f3f66",
+    "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+    "margins": []
+   }
   },
   "game_rules/smoke_paint_sections_meet_without_seams": {
    "id": "game_rules/smoke_paint_sections_meet_without_seams",
@@ -774,7 +829,18 @@
     "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionTypes.cs",
     "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs"
    ],
-   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules"
+   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 1.86,
+    "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (44/44 passed, 0 failed)",
+    "at": "2026-12-05T11:49:47Z",
+    "result": "PASS",
+    "build": "ba9ff55712a85b9f3f66",
+    "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+    "margins": []
+   }
   },
   "plumes/calm_cloud_diffuses_out_and_thins_away": {
    "id": "plumes/calm_cloud_diffuses_out_and_thins_away",
@@ -789,7 +855,18 @@
     "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionTypes.cs",
     "src/RimMandrake/Ignition/Source/SelfTest/KernelTests.cs"
    ],
-   "observes": "The plumes bar ('see where smoke from fire or weather is going') and his early look of 2026-12-04 (a calm cloud should \"diffuse out and sparsify\" rather than \"shrink into a circle\"): a broad grass fire smokes 30 air steps in a breeze and goes out in calm air. The cloud it leaves widens (its cells with any smoke grow by at least 30 percent, its edge moves out), and it ends by thinning away: the last painted frame draws at most 15 percent of the painted peak and of the cloud under it. The parent kernel grew the cloud only 10 percent before it shrank, and a bank vanished at once when its puffs reached the fixed age of 44 steps."
+   "observes": "The plumes bar ('see where smoke from fire or weather is going') and his early look of 2026-12-04 (a calm cloud should \"diffuse out and sparsify\" rather than \"shrink into a circle\"): a broad grass fire smokes 30 air steps in a breeze and goes out in calm air. The cloud it leaves widens (its cells with any smoke grow by at least 30 percent, its edge moves out), and it ends by thinning away: the last painted frame draws at most 15 percent of the painted peak and of the cloud under it. The parent kernel grew the cloud only 10 percent before it shrank, and a bank vanished at once when its puffs reached the fixed age of 44 steps.",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 1.97,
+    "last": "PASS [csharp_kernels:plumes]: IGNITION_KERNELS (plumes): PASS (6/6 passed, 0 failed)",
+    "at": "2026-12-05T11:49:49Z",
+    "result": "PASS",
+    "build": "e91b58b4133d5afad1cb",
+    "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only plumes",
+    "margins": []
+   }
   },
   "game_rules/thin_smoke_paints_as_sparse_wisps": {
    "id": "game_rules/thin_smoke_paints_as_sparse_wisps",
@@ -802,7 +879,18 @@
     "src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs",
     "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs"
    ],
-   "observes": "The plumes bar and his early look of 2026-12-04 (\"diffuse out and sparsify\"): smoke thinner than one faint step paints as sparse wisps of that step; the share of cells that paint follows the smoke and the mean opacity of a patch stays the smoke's own, so the paint still reads the one sample; thicker smoke paints as before."
+   "observes": "The plumes bar and his early look of 2026-12-04 (\"diffuse out and sparsify\"): smoke thinner than one faint step paints as sparse wisps of that step; the share of cells that paint follows the smoke and the mean opacity of a patch stays the smoke's own, so the paint still reads the one sample; thicker smoke paints as before.",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 1.73,
+    "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (44/44 passed, 0 failed)",
+    "at": "2026-12-05T11:49:50Z",
+    "result": "PASS",
+    "build": "b5fb22cfc91029cb3d56",
+    "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+    "margins": []
+   }
   },
   "game_rules/hover_names_the_smoke_under_the_cursor": {
    "id": "game_rules/hover_names_the_smoke_under_the_cursor",
@@ -815,7 +903,18 @@
     "src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs",
     "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs"
    ],
-   "observes": "The plumes bar ('tell a thin grass plume from a dense tar bank') and his early look of 2026-12-04 (\"We likely want 'smokey' or some other identifier to appear when the cursor hovers over a smoke-filled area\"): the mouseover readout's word for a cell names nothing where nothing paints, names the kind (grass smoke, tar smoke, blast smoke, dust haze, smoke) and a thickness word (Thin, Thick, Dense) that rises with the smoke. The game wiring (Game/SmokeReadout.cs) is seen at a look."
+   "observes": "The plumes bar ('tell a thin grass plume from a dense tar bank') and his early look of 2026-12-04 (\"We likely want 'smokey' or some other identifier to appear when the cursor hovers over a smoke-filled area\"): the mouseover readout's word for a cell names nothing where nothing paints, names the kind (grass smoke, tar smoke, blast smoke, dust haze, smoke) and a thickness word (Thin, Thick, Dense) that rises with the smoke. The game wiring (Game/SmokeReadout.cs) is seen at a look.",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 1.89,
+    "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (44/44 passed, 0 failed)",
+    "at": "2026-12-05T11:49:52Z",
+    "result": "PASS",
+    "build": "b5fb22cfc91029cb3d56",
+    "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+    "margins": []
+   }
   }
  },
  "bars": [
