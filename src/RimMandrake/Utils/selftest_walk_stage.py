@@ -93,7 +93,8 @@ def t_the_save_is_loaded_only_on_the_list():
 def t_a_rebuild_runs_on_the_named_game():
     # Ignition visit 3 (2026-12-05): walk_stage.json pinned its rebuild step to `--game ArchSmall`; asked for ArchBig, the
     # rebuild was refused NO_GAME on the stopped ArchSmall and the walk was NOT READY
-    cfg = {"save": "WALK", "stations": [], "rebuild": {"save_as": "WALK_REBUILT", "steps": [
+    cfg = {"save": "WALK", "stations": [{"name": "a", "rect": [1, 1, 1, 1]}],
+           "rebuild": {"save_as": "WALK_REBUILT", "steps": [
         {"run": "src/RimMandrake/Utils/scene.py", "args": ["accept", "x.py", "--game", "ArchSmall"]},
         {"run": "src/RimMandrake/Utils/scene.py", "args": ["accept", "y.py", "--game=archsmall", "--plant", "p"]},
         {"run": "src/RimMandrake/Utils/scene.py", "args": ["accept", "z.py"]}]}}
@@ -105,6 +106,39 @@ def t_a_rebuild_runs_on_the_named_game():
     check("a_rebuild_runs_on_the_named_game",
           args == [["accept", "x.py", "--game", "ArchBig"], ["accept", "y.py", "--game=ArchBig", "--plant", "p"],
                    ["accept", "z.py"]] and cfg["rebuild"]["steps"][0]["args"][-1] == "ArchSmall", args)
+
+
+    # Exercise the CLI's staging process with the lock and list already supplied.
+    import game_instance
+
+    with tempfile.TemporaryDirectory() as directory:
+        config = os.path.join(directory, "fixture.json")
+        with open(config, "w", encoding="utf-8") as file:
+            json.dump(cfg, file)
+        save(directory, "WALK_REBUILT", LIST)
+        env = {"RM_HOST": "archmagi", W.AIMED_ENV: "a", W.HELD_ENV: "1",
+               W.LIST_ENV: json.dumps({"want": LIST, "spec": {"tier": "t"}, "rows": []})}
+        with (
+            patch.dict(os.environ, env),
+            patch("game_lock.run", side_effect=AssertionError("offline test must not take the game lock")),
+            patch.object(W.os, "execve", side_effect=AssertionError("offline test must not re-exec")),
+            patch.object(W.Run, "deploy"),
+            patch.object(W.Run, "game_up"),
+            patch.object(game_instance, "instances", return_value=["a"]),
+            patch.object(W, "userdata", return_value=directory),
+            patch.object(W, "_win", side_effect=str),
+            patch.object(W.Run, "phase", return_value={"ok": True, "save": "WALK_REBUILT"}) as phase,
+        ):
+            rc = W.main(["M", "--game", "ArchBig", "--rebuild", "--config", config, "--out", directory])
+        job = phase.call_args.args[0] if phase.call_count == 1 else {}
+        steps = (job.get("rebuild") or {}).get("steps", [])
+        check("cli_dispatches_rebuild_on_the_named_game",
+              rc == W.EX_OK and job.get("action") == "rebuild" and
+              [step["args"] for step in steps] == [
+                  ["accept", "x.py", "--game", "ArchBig"],
+                  ["accept", "y.py", "--game=ArchBig", "--plant", "p"],
+                  ["accept", "z.py"],
+              ], str(job))
 
 
 def t_a_game_on_the_list_is_reused():
