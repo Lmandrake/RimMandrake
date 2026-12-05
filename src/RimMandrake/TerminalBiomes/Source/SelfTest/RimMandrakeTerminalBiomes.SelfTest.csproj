@@ -28,6 +28,7 @@
     <Compile Include="..\Kernel\RM_CrustKernel.cs" />
     <Compile Include="..\Kernel\RM_LampWatchKernel.cs" />
     <Compile Include="..\Kernel\RM_TerminalMiscKernel.cs" />
+    <Compile Include="..\Kernel\RM_HydrocarbonKernel.cs" />
     <Compile Include="TerminalBiomesFuzz.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>

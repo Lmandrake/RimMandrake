@@ -110,6 +110,8 @@
       </li>
     </tools>
     <race>
+      <!-- Hydrocarbon life is inedible to us (owner, 2026-12-05): it butchers to refinery feedstock, never Meat_*. -->
+      <specificMeatDef>RM_HydrocarbonFlesh</specificMeatDef>
       <body>Snake</body>
       <baseBodySize>0.06</baseBodySize>
       <baseHealthScale>0.2</baseHealthScale>
@@ -139,6 +141,9 @@
     <tradeTags>
       <li>AnimalCommon</li>
     </tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -205,6 +210,8 @@
       </li>
     </tools>
     <race>
+      <!-- Hydrocarbon life is inedible to us (owner, 2026-12-05): it butchers to refinery feedstock, never Meat_*. -->
+      <specificMeatDef>RM_HydrocarbonFlesh</specificMeatDef>
       <body>Snake</body>
       <baseBodySize>0.22</baseBodySize>
       <baseHealthScale>0.5</baseHealthScale>
@@ -232,6 +239,9 @@
     <tradeTags>
       <li>AnimalCommon</li>
     </tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -279,7 +289,8 @@
     <statBases>
       <!-- RACES_AUDIT_INHERITED_40_NO_LEATHERDEF 2026-10-26: inherited vanilla LeatherAmount 40 with no leatherDef, so it butchered to nothing (Pawn.ButcherProducts reads only race.leatherDef). Body size 0.15: a small snake-bodied swimmer or floor-dweller; owner card 2026-10-26 "Only big fish drop it" (fishskin from about 0.5 up), so meat only, LeatherAmount 0 like the small birds. -->
       <LeatherAmount>0</LeatherAmount>
-      <MoveSpeed>0.3</MoveSpeed>
+      <!-- Owner, 2026-12-05: "a bivalve that never moves". -->
+      <MoveSpeed>0</MoveSpeed>
       <MarketValue>9</MarketValue>
       <ComfyTemperatureMin>-150</ComfyTemperatureMin>
       <ComfyTemperatureMax>-30</ComfyTemperatureMax>
@@ -297,11 +308,18 @@
       </li>
     </tools>
     <race>
-      <body>Snake</body>
+      <!-- Owner, 2026-12-05: "No snake body." A bivalve body, no movement, no food need (it draws propane out of the
+           fuel it sits in), no rest; it stands still under our own sessile think trees. -->
+      <body>RM_Bivalve</body>
+      <doesntMove>true</doesntMove>
+      <alwaysAwake>true</alwaysAwake>
+      <needsRest>false</needsRest>
+      <thinkTreeMain>RM_SessileStill</thinkTreeMain>
+      <thinkTreeConstant>RM_SessileStillConstant</thinkTreeConstant>
+      <specificMeatDef>RM_HydrocarbonFlesh</specificMeatDef>
       <baseBodySize>0.15</baseBodySize>
       <baseHealthScale>0.55</baseHealthScale>
-      <baseHungerRate>0.08</baseHungerRate>
-      <foodType>OmnivoreAnimal</foodType>
+      <foodType>None</foodType>
       <predator>false</predator>
       <trainability>None</trainability>
       <lifeExpectancy>30</lifeExpectancy>
@@ -320,9 +338,16 @@
         </li>
       </lifeStageAges>
     </race>
-    <tradeTags>
-      <li>AnimalCommon</li>
-    </tradeTags>
+    <!-- No tradeTags: a pawn that never moves cannot walk with a trader's caravan. -->
+    <!-- The shells are what is left after harvest (owner, 2026-12-05). -->
+    <butcherProducts>
+      <RM_OdduShell>2</RM_OdduShell>
+    </butcherProducts>
+    <modExtensions>
+      <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />
+      <li Class="RimMandrake.TerminalBiomes.RM_AuroraShell" />
+      <li Class="RimMandrake.TerminalBiomes.RM_Sessile" />
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -332,6 +357,10 @@
     <combatPower>4</combatPower>
     <wildGroupSize>1</wildGroupSize>
     <ecoSystemWeight>0.2</ecoSystemWeight>
+    <!-- One picture from every direction (owner, 2026-12-05: "No facings"): the engine's own facing pin, as Anomaly's
+         entities use it. Open is bodyGraphicData, closed stationaryGraphicData (RM_Patch_OdduShellPicture). -->
+    <useFixedRotation>true</useFixedRotation>
+    <fixedRotation>South</fixedRotation>
     <lifeStages>
       <li>
         <bodyGraphicData>
@@ -339,6 +368,11 @@
           <graphicClass>Graphic_Single</graphicClass>
           <drawSize>0.25</drawSize>
         </bodyGraphicData>
+        <stationaryGraphicData>
+          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>0.25</drawSize>
+        </stationaryGraphicData>
       </li>
       <li>
         <bodyGraphicData>
@@ -346,6 +380,11 @@
           <graphicClass>Graphic_Single</graphicClass>
           <drawSize>0.35</drawSize>
         </bodyGraphicData>
+        <stationaryGraphicData>
+          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>0.35</drawSize>
+        </stationaryGraphicData>
       </li>
       <li>
         <bodyGraphicData>
@@ -353,6 +392,11 @@
           <graphicClass>Graphic_Single</graphicClass>
           <drawSize>0.45</drawSize>
         </bodyGraphicData>
+        <stationaryGraphicData>
+          <texPath>Things/Pawn/Animal/RM_Oddu/RM_Oddu</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>0.45</drawSize>
+        </stationaryGraphicData>
       </li>
     </lifeStages>
   </PawnKindDef>
@@ -387,6 +431,8 @@
       </li>
     </tools>
     <race>
+      <!-- Hydrocarbon life is inedible to us (owner, 2026-12-05): it butchers to refinery feedstock, never Meat_*. -->
+      <specificMeatDef>RM_HydrocarbonFlesh</specificMeatDef>
       <body>Snake</body>
       <baseBodySize>0.08</baseBodySize>
       <baseHealthScale>0.2</baseHealthScale>
@@ -416,6 +462,9 @@
     <tradeTags>
       <li>AnimalCommon</li>
     </tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -481,6 +530,8 @@
       </li>
     </tools>
     <race>
+      <!-- Hydrocarbon life is inedible to us (owner, 2026-12-05): it butchers to refinery feedstock, never Meat_*. -->
+      <specificMeatDef>RM_HydrocarbonFlesh</specificMeatDef>
       <body>Snake</body>
       <baseBodySize>0.2</baseBodySize>
       <baseHealthScale>0.4</baseHealthScale>
@@ -510,6 +561,9 @@
     <tradeTags>
       <li>AnimalUncommon</li>
     </tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -579,6 +633,8 @@
       </li>
     </tools>
     <race>
+      <!-- Hydrocarbon life is inedible to us (owner, 2026-12-05): it butchers to refinery feedstock, never Meat_*. -->
+      <specificMeatDef>RM_HydrocarbonFlesh</specificMeatDef>
       <body>Snake</body>
       <baseBodySize>0.3</baseBodySize>
       <baseHealthScale>0.7</baseHealthScale>
@@ -629,6 +685,9 @@
     <tradeTags>
       <li>AnimalUncommon</li>
     </tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -696,6 +755,8 @@
       </li>
     </tools>
     <race>
+      <!-- Hydrocarbon life is inedible to us (owner, 2026-12-05): it butchers to refinery feedstock, never Meat_*. -->
+      <specificMeatDef>RM_HydrocarbonFlesh</specificMeatDef>
       <body>Snake</body>
       <baseBodySize>0.15</baseBodySize>
       <baseHealthScale>0.3</baseHealthScale>
@@ -725,6 +786,9 @@
     <tradeTags>
       <li>AnimalUncommon</li>
     </tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">

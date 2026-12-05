@@ -590,9 +590,9 @@
   <!-- 10. RM_Pitchpearl — tar-fruit shrub, shallow AND deep floor (the
        roster's one two-terrain plant, per the doc). Condensation: it ripens
        the snowfall's dregs into the floor's one fruit. Primary harvest is
-       RM_PitchpearlBeads (animal-feed/kibble register, dual-purpose — see
-       that item and the fuel-chain recipe that renders it to hydrocarbon
-       flesh). -->
+       RM_PitchpearlBeads (forage for the floor's own life only; not food for
+       a colonist or a colony animal, owner 2026-12-05 — see that item and the
+       fuel-chain recipe that renders it to hydrocarbon flesh). -->
   <ThingDef ParentName="PlantBaseNonEdible">
     <defName>RM_Pitchpearl</defName>
     <label>pitchpearl</label>

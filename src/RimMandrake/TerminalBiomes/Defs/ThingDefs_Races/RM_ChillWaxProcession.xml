@@ -47,9 +47,13 @@
         <li><def>AnimalJuvenile</def><minAge>0.5</minAge></li>
         <li><def>AnimalAdult</def><minAge>1.5</minAge></li>
       </lifeStageAges>
-      <meatDef>RM_HydrocarbonFlesh</meatDef>
+      <!-- Hydrocarbon life is inedible to us (owner, 2026-12-05): it butchers to refinery feedstock, never Meat_*. -->
+      <specificMeatDef>RM_HydrocarbonFlesh</specificMeatDef>
     </race>
     <tradeTags><li>AnimalExotic</li></tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">

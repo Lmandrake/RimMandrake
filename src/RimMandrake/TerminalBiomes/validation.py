@@ -304,6 +304,238 @@ def chill_refinery_checks(defs_dir=None):
     return bad
 
 
+# --------------------------------------------------------------------------- hydrocarbon life (owner, 2026-12-05)
+# His order: "This is also a hydrocarbon-based life form ... We can't eat anything on that side, different
+# biochemistry ... hydrocarbon-based life is inedible to us, it would be like drinking propane."
+HC_EXT = "RimMandrake.TerminalBiomes.RM_HydrocarbonLife"
+SHELL_EXT = "RimMandrake.TerminalBiomes.RM_AuroraShell"
+CHILL_RACE_FILES = ["RM_TheChillFauna.xml", "RM_TheChillFloorLife.xml", "RM_ChillWaxProcession.xml"]
+CHILL_ITEM_FILES = [("ThingDefs_Items", "RM_TheChillCatch.xml"), ("ThingDefs_Items", "RM_TheChillFloraProducts.xml"),
+                    ("ThingDefs_Races", "RM_ChillWaxProcession.xml")]
+CHILL_TEXT_FILES = [("ThingDefs_Items", "RM_TheChillCatch.xml"), ("ThingDefs_Items", "RM_TheChillFloraProducts.xml"),
+                    ("ThingDefs_Races", "RM_TheChillFauna.xml"), ("ThingDefs_Races", "RM_TheChillFloorLife.xml"),
+                    ("ThingDefs_Races", "RM_ChillWaxProcession.xml"), ("RecipeDefs", "RM_TheChillFuelChain.xml"),
+                    ("ThingDefs_Plants", "RM_TheChillFlora.xml"), ("BiomeDefs", "RM_TheChill.xml"),
+                    ("ThingSetMakerDefs", "RM_ChillRareCatch.xml")]
+# The two Chill items that are not hydrocarbon life: real water ice in a plant's bones (his Q3 ruling) and its melt.
+CHILL_WATER = {"RM_StonewaterIce", "RM_MeltedWater"}
+# Parents a Chill item may take: vanilla's non-food resource bases, or an abstract base in the same file.
+SAFE_PARENTS = {"ResourceBase", "ResourceVerbBase"}
+FOOD_CATEGORIES = {"Foods", "FoodRaw", "PlantFoodRaw", "MeatRaw", "AnimalProductRaw", "FoodMeals", "Drugs", "Fish"}
+FOOD_WORDS = re.compile(r"\b(eat|eats|eaten|eating|ate|cook|cooks|cooked|cooking|boiled|edible|mittens|larder|meal|meals|"
+                        r"meat|tongue|forage|kibble|feed|fed|nutrition|euphoric|pot|tasty|taste|tastes|delicacy|food)\b", re.I)
+NEGATION = re.compile(r"\b(not|never|nobody|no one|cannot|can't|inedible)\b", re.I)
+# Sentences where Chill life eats Chill life (one biochemistry), which the rule allows. Each is quoted whole enough to
+# be unique; the Hesuun's is a description the owner kept by name on 2026-12-05.
+CHILL_EATS_CHILL = ["nothing that wants to eat it badly enough",                     # RM_Fessu: its own predators
+                    "crosses the Chill floor eating the fuel snow",                  # RM_Hesuun, kept by the owner
+                    "the krellik crack them, the oovanam dredge"]                    # RM_Pitchpearl: native forage
+DOC = os.path.join(HERE, "..", "..", "..", "design", "concepts", "TerminalBiomes", "TheChill_design.md")
+DOC_BANNED = ["carry them home in mittens", "to eat by the tap-wire", "barely food", "burned than eaten",
+              "edible only barely", "poor food", "animal feed", "the mild joy", "holds a mild joy",
+              "strangest meat in the larder"]
+DOC_RULE = "drinking propane"
+# The campaign twin's catch table on FlowWorks' propane shallows (the same beach creatures): no ingestible either.
+RUT_CATCH = os.path.join(HERE, "..", "..", "RimUtinni", "UtinniPatches", "Defs", "ThingDefs_Items",
+                         "RUT_PropaneLakeCatch_Items.xml")
+
+
+def _chill_items(defs_dir):
+    """{defName: (ThingDef element, resolved parent chain names, file)} for every non-race ThingDef of the Chill."""
+    out, abstract = {}, {}
+    for sub, fn in CHILL_ITEM_FILES:
+        root = ET.parse(os.path.join(defs_dir, sub, fn)).getroot()
+        for d in root.findall("ThingDef"):
+            if d.get("Abstract") == "True" and d.get("Name"):
+                abstract[d.get("Name")] = d
+        for d in root.findall("ThingDef"):
+            if d.find("race") is not None or not d.findtext("defName"):
+                continue
+            chain, p = [d], d.get("ParentName")
+            while p in abstract:
+                chain.append(abstract[p])
+                p = abstract[p].get("ParentName")
+            out[d.findtext("defName")] = (chain, p, fn)
+    return out
+
+
+def hydrocarbon_life_checks(defs_dir=None, doc=None, stats=None, rut_catch=None):
+    """Owner, 2026-12-05: no Chill life is food for us. Every Chill race butchers to an inedible product and carries
+    the RM_HydrocarbonLife extension (the CanEverEat gate also refuses its corpse); no Chill item but the water is
+    ingestible, food-parented or food-categorised; no Chill text has anyone eat, cook or taste it; the design text
+    states the rule once and carries no eating line."""
+    defs_dir = defs_dir or os.path.join(HERE, "Defs")
+    doc = doc or DOC
+    rut_catch = rut_catch or RUT_CATCH
+    bad, n_races, n_items, n_texts = [], 0, 0, 0
+    items = _chill_items(defs_dir)
+    for name, (chain, ext_parent, fn) in sorted(items.items()):
+        if name in CHILL_WATER:
+            continue
+        n_items += 1
+        if any(e.find("ingestible") is not None for e in chain):
+            bad.append("%s (%s) carries an ingestible block" % (name, fn))
+        if any(e.find("statBases/Nutrition") is not None for e in chain):
+            bad.append("%s (%s) carries Nutrition" % (name, fn))
+        if ext_parent not in SAFE_PARENTS:
+            bad.append("%s (%s) inherits from %s, not a non-food resource base" % (name, fn, ext_parent))
+        cats = {li.text for e in chain for li in e.findall("thingCategories/li")}
+        if cats & FOOD_CATEGORIES:
+            bad.append("%s (%s) sits in food category %s" % (name, fn, sorted(cats & FOOD_CATEGORIES)))
+        if any(e.find("comps/li[@Class='CompProperties_Drug']") is not None for e in chain):
+            bad.append("%s (%s) is a drug" % (name, fn))
+    for fn in CHILL_RACE_FILES:
+        for d in ET.parse(os.path.join(defs_dir, "ThingDefs_Races", fn)).getroot().findall("ThingDef"):
+            r = d.find("race")
+            if r is None:
+                continue
+            n_races += 1
+            name = d.findtext("defName")
+            meat = r.findtext("specificMeatDef")
+            if r.find("useMeatFrom") is not None:
+                bad.append("%s borrows another race's meat (useMeatFrom)" % name)
+            if not meat:
+                bad.append("%s has no specificMeatDef: the engine generates an edible Meat_%s" % (name, name))
+            elif meat not in items or meat in CHILL_WATER:
+                bad.append("%s butchers to %s, not a Chill hydrocarbon item" % (name, meat))
+            if r.find("meatDef") is not None:
+                bad.append("%s sets race/meatDef, which the meat generator overwrites" % name)
+            for li in (d.findall("butcherProducts/*") or []):
+                if li.tag not in items or li.tag in CHILL_WATER:
+                    bad.append("%s butchers to %s, not a Chill hydrocarbon item" % (name, li.tag))
+            if d.find("modExtensions/li[@Class='%s']" % HC_EXT) is None:
+                bad.append("%s lacks the %s extension" % (name, HC_EXT))
+    for sub, fn in CHILL_TEXT_FILES:
+        for top in ET.parse(os.path.join(defs_dir, sub, fn)).getroot():
+            if top.findtext("defName") in CHILL_WATER:
+                continue
+            for e in top.iter():
+                if e.tag not in ("description", "label", "jobString", "reportString", "customSummary") or not e.text:
+                    continue
+                n_texts += 1
+                for sent in re.split(r"(?<=[.;:!?])\s+", e.text):
+                    m = FOOD_WORDS.search(sent)
+                    if m and not NEGATION.search(sent) and not any(a in sent for a in CHILL_EATS_CHILL):
+                        bad.append("%s: %s text eats Chill life (%r): %s" % (fn, e.tag, m.group(0), sent[:120]))
+    text = open(doc, encoding="utf-8").read()
+    low = text.lower()
+    for p in DOC_BANNED:
+        if p in low:
+            bad.append("TheChill_design.md still says %r" % p)
+    if low.count(DOC_RULE) != 1:
+        bad.append("TheChill_design.md states the inedible rule (%r) %d times, want exactly 1" % (DOC_RULE, low.count(DOC_RULE)))
+    rroot = ET.parse(rut_catch).getroot()
+    rabstract = {d.get("Name"): d for d in rroot.findall("ThingDef") if d.get("Abstract") == "True"}
+    n_rut = 0
+    for d in rroot.findall("ThingDef"):
+        name = d.findtext("defName")
+        if not name:
+            continue
+        n_rut += 1
+        chain, p = [d], d.get("ParentName")
+        while p in rabstract:
+            chain.append(rabstract[p])
+            p = rabstract[p].get("ParentName")
+        if p not in SAFE_PARENTS or any(e.find("ingestible") is not None or e.find("statBases/Nutrition") is not None
+                                        for e in chain):
+            bad.append("RUT_PropaneLakeCatch_Items.xml: %s is food (parent %s, ingestible or Nutrition)" % (name, p))
+        for sent in re.split(r"(?<=[.;:!?])\s+", d.findtext("description") or ""):
+            m = FOOD_WORDS.search(sent)
+            if m and not NEGATION.search(sent):
+                bad.append("RUT_PropaneLakeCatch_Items.xml: %s text eats it (%r): %s" % (name, m.group(0), sent[:120]))
+    if n_races < 12 or n_items < 10 or n_rut < 7:
+        bad.append("sanity probe: only %d Chill races / %d Chill items / %d twin catches parsed" % (n_races, n_items, n_rut))
+    if stats is not None:
+        stats.update(races=n_races, items=n_items, texts=n_texts, twin_catches=n_rut)
+    return bad
+
+
+# Owner, 2026-12-05: the Oddu "is a bivalve that never moves ... No facings ... No snake body"; the Tarnn the same
+# (one picture from every direction). Both stand still, show one picture from every direction, and the Oddu shows an
+# open and a closed picture by its state.
+SESSILE = ("RM_Oddu",)
+SESSILE_EXT = "RimMandrake.TerminalBiomes.RM_Sessile"
+
+
+def _texture(tex):
+    return os.path.exists(os.path.join(HERE, "Textures", *(tex + ".png").split("/")))
+
+
+def _square(ds):
+    t = (ds or "").strip().strip("()")
+    parts = [p.strip() for p in t.split(",")] if t else []
+    return len(parts) == 1 or (len(parts) == 2 and parts[0] == parts[1])
+
+
+def sessile_checks(defs_dir=None, stats=None):
+    defs_dir = defs_dir or os.path.join(HERE, "Defs")
+    bad, n_stages, n_tex = [], 0, 0
+    root = ET.parse(os.path.join(defs_dir, "ThingDefs_Races", "RM_TheChillFloorLife.xml")).getroot()
+    bodies, trees = set(), set()
+    for dp, _, fns in os.walk(defs_dir):
+        for fn in fns:
+            if fn.endswith(".xml"):
+                r = ET.parse(os.path.join(dp, fn)).getroot()
+                bodies |= {b.findtext("defName") for b in r.findall("BodyDef")}
+                trees |= {t.findtext("defName") for t in r.findall("ThinkTreeDef")}
+    things = {d.findtext("defName"): d for d in root.findall("ThingDef")}
+    kinds = {k.findtext("race"): k for k in root.findall("PawnKindDef")}
+    for name in SESSILE:
+        d, k = things.get(name), kinds.get(name)
+        if d is None or k is None:
+            bad.append("%s ThingDef or PawnKindDef missing" % name)
+            continue
+        body = d.findtext("race/body")
+        if body == "Snake" or body not in bodies:
+            bad.append("%s body %s: want a body of this mod's own (no snake body)" % (name, body))
+        if (d.findtext("race/doesntMove") or "").strip().lower() != "true":
+            bad.append("%s race/doesntMove is not true" % name)
+        ms = d.findtext("statBases/MoveSpeed")
+        if ms is None or float(ms) != 0.0:
+            bad.append("%s MoveSpeed %s, want 0" % (name, ms))
+        if (k.findtext("useFixedRotation") or "").strip().lower() != "true" or k.findtext("fixedRotation") != "South":
+            bad.append("%s kind does not pin its facing (useFixedRotation true, fixedRotation South)" % name)
+        if d.find("modExtensions/li[@Class='%s']" % SESSILE_EXT) is None:
+            bad.append("%s lacks the %s extension (lying keeps the one picture)" % (name, SESSILE_EXT))
+        if d.find("tradeTags") is not None:
+            bad.append("%s has tradeTags: a trader would have to walk an animal that cannot move" % name)
+        for tag in ("thinkTreeMain", "thinkTreeConstant"):
+            t = d.findtext("race/" + tag)
+            if t not in trees:
+                bad.append("%s race/%s %s is not a ThinkTreeDef of this mod" % (name, tag, t))
+        stages = k.findall("lifeStages/li")
+        if not stages:
+            bad.append("%s kind has no life stages" % name)
+        for i, st in enumerate(stages):
+            n_stages += 1
+            gds = [("open" if name == "RM_Oddu" else "body", st.find("bodyGraphicData"))]
+            if name == "RM_Oddu":
+                gds.append(("closed", st.find("stationaryGraphicData")))
+            for label, g in gds:
+                if g is None:
+                    bad.append("%s stage %d has no %s graphic" % (name, i, label))
+                    continue
+                if g.findtext("graphicClass") != "Graphic_Single":
+                    bad.append("%s stage %d %s graphic is %s: want Graphic_Single (no facings)" % (name, i, label, g.findtext("graphicClass")))
+                if not _square(g.findtext("drawSize")):
+                    bad.append("%s stage %d %s drawSize %s is not square" % (name, i, label, g.findtext("drawSize")))
+                n_tex += 1
+                if not _texture(g.findtext("texPath") or ""):
+                    bad.append("%s stage %d %s texture %s.png missing" % (name, i, label, g.findtext("texPath")))
+        for li in k.findall("alternateGraphics/li"):
+            for tag in ("texPath", "stationaryTexPath"):
+                t = li.findtext(tag)
+                if t:
+                    n_tex += 1
+                    if not _texture(t):
+                        bad.append("%s alternate %s %s.png missing" % (name, tag, t))
+        if name == "RM_Oddu" and d.find("modExtensions/li[@Class='%s']" % SHELL_EXT) is None:
+            bad.append("RM_Oddu lacks the %s extension (open/closed picture by state)" % SHELL_EXT)
+    if stats is not None:
+        stats.update(stages=n_stages, textures=n_tex)
+    return bad
+
+
 def saal_name_checks():
     """SCALD_SAAL_ONE_NAME_1: creature and catch are both labelled saal; no label says noohm."""
     bad = []
@@ -366,10 +598,10 @@ def wax_checks():
             bad.append("RM_Hesuun must be untameable")
         if h.find("comps/li[@Class='RimMandrake.TerminalBiomes.RM_CompProperties_WaxProcession']") is None:
             bad.append("RM_Hesuun lacks the procession comp")
-    meat = h.findtext("race/meatDef") if h is not None else None
+    meat = h.findtext("race/specificMeatDef") if h is not None else None
     items = os.path.join(HERE, "Defs", "ThingDefs_Items", "RM_TheChillFloraProducts.xml")
     if meat and meat not in [d.findtext("defName") for d in ET.parse(items).getroot().findall("ThingDef")]:
-        bad.append("meatDef %s not defined" % meat)
+        bad.append("specificMeatDef %s not defined" % meat)
     bd = [b for b in ET.parse(BIOME).getroot().findall("BiomeDef") if b.findtext("defName") == "RM_TheChill"][0]
     if "RM_Hesuun" not in {c.tag for c in bd.find("wildAnimals")}:
         bad.append("RM_Hesuun missing from RM_TheChill wildAnimals")
@@ -738,6 +970,16 @@ if Suite is not None:
         with _comp(t, "every_scald_species_carries_the_native_tag", beyond_toggle=True):
             _static(scald_native_tag_checks())
 
+    @suite.chain("chill_hydrocarbon_inedible")
+    def chill_hydrocarbon_inedible(t):
+        with _comp(t, "no_chill_life_is_food_for_us", beyond_toggle=True):
+            _static(hydrocarbon_life_checks())
+
+    @suite.chain("chill_sessile_one_picture")
+    def chill_sessile_one_picture(t):
+        with _comp(t, "sessile_chill_life_never_moves_and_shows_one_picture", beyond_toggle=True):
+            _static(sessile_checks())
+
     @suite.chain("settings_wiring")
     def settings_wiring(t):
         with _comp(t, "every_field_scribed_exposed_and_compiled", beyond_toggle=True):
@@ -972,7 +1214,8 @@ else:
 if __name__ == "__main__":
     problems = (static_checks() + roster_checks() + catch_checks() + saal_name_checks() + ekkel_lore_checks()
                 + wax_checks() + settings_checks() + sea_catch_alive_checks() + scald_native_tag_checks()
-                + steam_catch_checks() + sea_description_checks() + chill_refinery_checks())
+                + steam_catch_checks() + sea_description_checks() + chill_refinery_checks()
+                + hydrocarbon_life_checks() + sessile_checks())
     print("STATIC: %s" % ("PASS (0 findings)" if not problems else "FAIL"))
     for p in problems:
         print("  - " + p)

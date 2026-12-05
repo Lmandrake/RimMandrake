@@ -23,13 +23,11 @@
   shore crystal-flora content (donor crystal horn/crystal flower/frost leaf +
   rime nodule are still entirely unbuilt).
 
-  🔴 DrugCategory/CompProperties_Drug trap (CLAUDE.md "Config errors are
-  invisible to validate_patch"): RM_RimeNoduleEuphoric carries a non-None
-  drugCategory, so it MUST carry CompProperties_Drug or DrugPolicy.InitializeIfNeeded
-  NREs in Game's own constructor and kills the whole load — it does, below.
-  addictiveness 0 (mild, non-addictive per the doc) means `chemical` is
-  legally left null (CompProperties_Drug.ConfigErrors only requires it when
-  Addictive is true).
+  Owner, 2026-12-05: "hydrocarbon-based life is inedible to us, it would be
+  like drinking propane." So RM_RimeNoduleEuphoric is no longer a drug and
+  RM_PitchpearlBeads no longer food: neither carries an ingestible block. The
+  euphoric keeps its defName (the fuel chain and ruling 8 name it) and is now
+  lamp jelly. validation.hydrocarbon_life_checks holds every item here.
 
   RM_HydrocarbonFlesh carries NO <ingestible> block at all — INDUSTRIAL ONLY,
   ruling 2, "not food for pawn or animal, a refinery input, full stop." No
@@ -164,13 +162,15 @@
     </comps>
   </ThingDef>
 
-  <!-- The shared euphoric — Tarspool's crown scrape AND (per ruling 8) the
+  <!-- The shared jelly — Tarspool's crown scrape AND (per ruling 8) the
        shore's own future rime-nodule content, the SAME ThingDef. See this
-       file's header for why it had to be built rather than found. -->
-  <ThingDef ParentName="DrugBase">
+       file's header for why it had to be built rather than found. The defName
+       keeps "Euphoric" from before the owner's 2026-12-05 ruling; it is not
+       a drug and not food. -->
+  <ThingDef ParentName="ResourceBase">
     <defName>RM_RimeNoduleEuphoric</defName>
-    <label>rime-nodule euphoric</label>
-    <description>A bead of clear jelly drawn out of the fuel itself — propane extracted from its surroundings and left to sit until it is, eaten, a very mild euphoric. Cold enough to burn the tongue coming up, and about the closest thing the nightside offers to a good evening. Tarspool crowns yield the same compound the shore's own rime nodules do; nobody scraping a tarspool crown or cracking a nodule thinks of themselves as doing something different.</description>
+    <label>rime-nodule jelly</label>
+    <description>A bead of clear jelly drawn out of the fuel itself — propane extracted from its surroundings and left to set. Cold enough to burn the skin coming up. Nobody puts it in their mouth: to a human body it is the lake itself, and swallowing it would be like drinking propane. In a lamp bowl it burns slow and clean, and one bead lights a room through the nightside's long evening. Tarspool crowns yield the same jelly the shore's own rime nodules do; nobody scraping a tarspool crown or cracking a nodule thinks of themselves as doing something different.</description>
     <tradeability>Sellable</tradeability>
     <socialPropernessMatters>true</socialPropernessMatters>
     <tickerType>Rare</tickerType>
@@ -187,44 +187,32 @@
       <Flammability>0.5</Flammability>
       <MarketValue>10</MarketValue>
       <DeteriorationRate>3</DeteriorationRate>
-      <Nutrition>0.05</Nutrition>
     </statBases>
     <techLevel>Neolithic</techLevel>
-    <ingestible>
-      <baseIngestTicks>80</baseIngestTicks>
-      <chairSearchRadius>4</chairSearchRadius>
-      <preferability>DesperateOnly</preferability>
-      <foodType>Fluid</foodType>
-      <joyKind>Chemical</joyKind>
-      <joy>0.30</joy>
-      <nurseable>true</nurseable>
-      <drugCategory>Social</drugCategory>
-      <canAutoSelectAsFoodForCaravan>false</canAutoSelectAsFoodForCaravan>
-    </ingestible>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <alwaysHaulable>true</alwaysHaulable>
+    <stackLimit>75</stackLimit>
     <comps>
       <li Class="CompProperties_Rottable">
         <daysToRotStart>10</daysToRotStart>
         <rotDestroys>true</rotDestroys>
       </li>
-      <li Class="CompProperties_Drug">
-        <!-- addictiveness 0 -> Addictive false -> chemical legally null
-             (CompProperties_Drug.ConfigErrors), matching "a very mild
-             euphoric" — no ChemicalDef invented for it. -->
-        <addictiveness>0</addictiveness>
-        <needLevelOffset>0.3</needLevelOffset>
-        <listOrder>32</listOrder>
-      </li>
     </comps>
+    <modExtensions>
+      <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />
+    </modExtensions>
   </ThingDef>
 
-  <!-- Pitchpearl's primary harvest — dual-register: low-grade animal feed
-       (kibble input) as-is, or rendered to hydrocarbon flesh at the
-       refinery once a colony has one (fuel-chain section). Distinct
-       defName from the plant (RM_Pitchpearl is the shrub). -->
+  <!-- Pitchpearl's primary harvest — rendered to hydrocarbon flesh at the
+       refinery (fuel-chain section). Not food for pawn or colony animal
+       (owner, 2026-12-05). Distinct defName from the plant (RM_Pitchpearl is
+       the shrub). -->
   <ThingDef ParentName="ResourceBase">
     <defName>RM_PitchpearlBeads</defName>
     <label>pitchpearl beads</label>
-    <description>Glossy black beads, each one a season's worth of the sky's darkest manufacture, rolled and sealed around a grit of ice. Low-grade forage — animals take them readily, pawns only when nothing better is left — and, sealed and portable as they are, exactly what a refinery wants once a colony has one.</description>
+    <description>Glossy black beads, each one a season's worth of the sky's darkest manufacture, rolled and sealed around a grit of ice. Hydrocarbon through and through, so no colonist or colony animal can live on them; sealed and portable as they are, they are exactly what a refinery wants once a colony has one.</description>
     <tickerType>Rare</tickerType>
     <socialPropernessMatters>true</socialPropernessMatters>
     <graphicData>
@@ -237,17 +225,14 @@
       <Mass>0.05</Mass>
       <Flammability>1.0</Flammability>
       <MarketValue>2</MarketValue>
-      <Nutrition>0.05</Nutrition>
-      <FoodPoisonChanceFixedHuman>0.08</FoodPoisonChanceFixedHuman>
     </statBases>
     <thingCategories>
-      <li>PlantFoodRaw</li>
+      <li>ResourcesRaw</li>
     </thingCategories>
-    <ingestible>
-      <preferability>RawBad</preferability>
-      <foodType>Plant</foodType>
-      <canAutoSelectAsFoodForCaravan>true</canAutoSelectAsFoodForCaravan>
-    </ingestible>
+    <alwaysHaulable>true</alwaysHaulable>
+    <modExtensions>
+      <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />
+    </modExtensions>
     <comps>
       <li Class="CompProperties_Rottable">
         <daysToRotStart>10</daysToRotStart>
@@ -331,7 +316,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>RM_HydrocarbonFlesh</defName>
     <label>hydrocarbon flesh</label>
-    <description>Cut wax, spent tar, ripened pitch — the fatty offcuts of the Chill floor's own flora, stacked and inert. Not food, for pawn or animal, on any read of it: a refinery input, full stop, and the fuel chain's very-late-game supplement to the pipes the colony already runs from its ship.</description>
+    <description>Cut wax, spent tar, ripened pitch and the soft parts of anything that lived in the fuel — the fatty offcuts of the Chill's own life, stacked and inert. Not food, for pawn or animal, on any read of it: a refinery input, full stop, and the fuel chain's very-late-game supplement to the pipes the colony already runs from its ship.</description>
     <!-- Placeholder art: reuses this mod's own Pitchpearl plant sprite (the
          chain's other major contributor) — own-mod texPath, see
          RM_SlackwaxTimber's comment above for why. -->

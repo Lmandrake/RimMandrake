@@ -138,7 +138,7 @@ hydrocarbon- or ammonia-metabolic, cold-loving (R-H10), not an icy dayside analo
 - **Lab guardians** (injected): the mechanoids and ancient dangers that return as you
   near the Impact Site (`MECHANOID_BIOME_PRESENCE_REVIEW_1`).
 - **Crystal flora**: partially inorganic, regrowing daily from the fuel snow; the rime
-  nodules' euphoric sacs. 🔴 **None of it is kyber** — kyber goes to the caverns
+  nodules' jelly sacs (lamp fuel, never food: hydrocarbon life is inedible to us, owner 2026-12-05). 🔴 **None of it is kyber** — kyber goes to the caverns
   (owner, 2026-09-06).
 
 ## 4b. Weather
@@ -194,7 +194,7 @@ hydrocarbon- or ammonia-metabolic, cold-loving (R-H10), not an icy dayside analo
   harvesting auroral ground currents — **~a tenth of a solar array's output for the same
   footprint, extremely cheap in time and materials** — and surge-prone: the sky that feeds
   it fries unprotected circuits on a reconnection night.
-- **Rime-nodule euphoric** — a mild drug that grows overnight.
+- **Rime-nodule jelly** — lamp fuel that grows overnight; nobody eats it (owner, 2026-12-05).
 - **Crystal wood.**
 - **The ending** — the one biome with a *before and after* (§8).
 

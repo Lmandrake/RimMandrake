@@ -68,8 +68,8 @@ reason is the one line given under its table heading.
    All of it is the campaign's and none of it is in this design beyond a line. A reader who deletes the routes
    spec on the strength of this page deletes the ending's only home.
 4. **The scrapers.** They are in the descriptions and nowhere else: shacks furnished with set wax, *"chairs,
-   hafts, window-lattices... all of it furniture that was briefly an organism"*; the oddu carried home *"in
-   mittens to eat by the tap-wire, which is as close to a good evening as the nightside offers"*; tarspool bands
+   hafts, window-lattices... all of it furniture that was briefly an organism"*; the oddu pried open for its
+   lamp jelly and its empty valves kept to trade (owner, 2026-12-05: hydrocarbon life is inedible to us); tarspool bands
    read *"the way farmers read clouds."* No source says who they are. They are the only neighbours a crew could
    have here, and the only people a Jawa could haggle with.
 5. **The electrojet tap.** *"Long grounded wire loops across the ice harvesting auroral ground currents"*,
@@ -264,7 +264,7 @@ under `infrastructure/state/items/` or `items/closed/`; *ledger* = an event in
 | The treasure in the heart is a campaign-tier item on a free-tier plant | cleanse (tickets, T48) | kept as an open ticket | | |
 | The treasure also turns up in the rare catch | catch rosters | lost | Moved into the garden by card, 2026-09-27. | |
 | Tarspool: "a chromatography column that is also an organism"; read "the way farmers read clouds" | flora pass | kept, quoted | | |
-| Tarspool's violet crown is the same stuff as the rime nodule's mild joy | flora pass; items (`CHILL_FLORA_BUILD_1`) | kept as a thing to take away | His card. | |
+| Tarspool's violet crown is the same stuff as the rime nodule's lamp jelly | flora pass; items (`CHILL_FLORA_BUILD_1`) | kept as a thing to take away | His card. | |
 | Keelgrass, rooted in the ceiling | flora pass; art sheet; ledger | lost; flagged above | *"cut no longer needed"* (owner, 2026-10-06). | |
 | Stonewater: "a plant whose stone is water, in a sea whose water is fuel" | flora pass | kept, quoted | | |
 | Stonewater ice as cooking input and the floor's only water | flora pass; cleanse (definition) | kept | | |
@@ -305,7 +305,7 @@ under `infrastructure/state/items/` or `items/closed/`; *ledger* = an event in
 | "The one sea on the planet where the catch is worth more burned than eaten" | catch rosters | kept, quoted | | |
 | Fessu, "the flake": "held up to the aurora and read through" | catch rosters; floor agenda | kept | | |
 | Krellik, the rime-crab: "cracked, the plates ring like glass" | catch rosters; floor agenda | kept | | |
-| Oddu, "the sac": the mild joy; never moves | catch rosters | kept, quoted | | |
+| Oddu, "the sac": lamp jelly and traded valves, never food; never moves | catch rosters | kept; the eating text deleted (owner, 2026-12-05) | | |
 | Oovu, the frost-bell: "an oovu on a wire burns steadily for an hour" | catch rosters | kept | | |
 | Iliss, the wire-eel: "raw, it is still live in a sense that matters" | catch rosters | kept | | |
 | Tarnn, "the lattice": "nobody has decided which side of the line it stands on" | catch rosters | kept | | |

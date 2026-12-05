@@ -184,8 +184,8 @@ mirror beginning to turn toward the noise.
   the same thing before a first dive: *"the pretty one is a grenade."*
 - **The cast is small, sparse and none of it is a fish.** A visit meets a few animals drawn by weight, not one of
   each (the number is his to set on a live walk; three is the provisional). The fessu, a paper-thin crystal flake
-  drifting edge-on. The krellik, a crab in frost plates regrown nightly. The oddu, a shell that never moves and
-  holds a mild joy. The oovu, a bell riding high in the fuel. The heemin, *"visible only as distortion."* The
+  drifting edge-on. The krellik, a crab in frost plates regrown nightly. The oddu, a bivalve that never moves and
+  opens with the aurora and closes when it fades. The oovu, a bell riding high in the fuel. The heemin, *"visible only as distortion."* The
   oovanam, soot-dark, leaving a clean wake through pale dust. The zhiil, hand-long, black, thrashing. The iliss,
   a wire eel on the ground currents. The tarnn, a lattice that might be a plant. Every one of them can be caught
   on a line from the beach, and by his ruling of 2026-09-26 every catch is alive down here.
@@ -223,7 +223,7 @@ mirror beginning to turn toward the noise.
   taken. It is the one place on the floor a crew navigates by, and it is the sheet's *"the machine is under
   everything"* made into something that can be walked up to.
 - **Fishing for fuel, at the beach.** *"The one sea on the planet where the catch is worth more burned than
-  eaten."* Every catch is flammable and barely food. By his card of 2026-09-24 the catch as fuel is a mechanic:
+  eaten."* Every catch is flammable and none of it is food (the rule is under *Out, before the Empire*). By his card of 2026-09-24 the catch as fuel is a mechanic:
   ten catches render to chemfuel at an ordinary refinery, *"a second fuel source beside the pipe."* The rare line
   brings up *"a sac of pooled fuel, frozen round the line."*
 - **Pumping, at the beach.** The pipes are the fuel story (below, under fuel). The lake creature is the price.
@@ -294,8 +294,9 @@ beach for example)."* The sources agree from every side.
   ok to harvest them for fuel. This is very late gme."* *"Just have it result at the harvest bench (hydrocarbon
   flesh) that can then be converted at the refinery."* It stays where he put it, with a crew that stays.
 - *Buying and selling.* Nobody sells fuel here because nobody needs to. The people of this shore are in the
-  descriptions only: *"scrapers"* who furnish shacks with set wax, fish the lake for the oddu and *"carry them home
-  in mittens to eat by the tap-wire, which is as close to a good evening as the nightside offers."* Who they are,
+  descriptions only: *"scrapers"* who furnish shacks with set wax, fish the lake for the oddu, pry it open for the
+  jelly that renders to lamp fuel, and keep the empty valves to trade to people who have never seen the nightside
+  (owner, 2026-12-05: *"nobody is 'taking this home in mittens and heating it.'"*). Who they are,
   and whether they trade, is `UNSETTLED`. The very Jawa thought, that a crew with full tanks should fill the hold
   with drums and sell fuel everywhere else, runs into a cut he made by name. The cut stands (`Answered on 2026-11-19` 5);
   whether drums of ordinary fuel may still go aboard as cargo is `UNSETTLED`.
@@ -391,7 +392,10 @@ not light it either. It belongs to the campaign layer.
 **Out, before the Empire:**
 - Power. Heating, suit charging and any fire room all draw on it, and nothing below can be burned instead.
 - Rooms lost to the cold faster than the crew can win them back.
-- Food and water. The natives are not food; the catch is *"edible only barely and only cooked"*; the only water on
+- Food and water. Nothing that lives here is food. **Hydrocarbon life is inedible to us** (owner, 2026-12-05: *"We
+  can't eat anything on that side, different biochemistry ... hydrocarbon-based life is inedible to us, it would be
+  like drinking propane."*): no catch, flesh, jelly, bead or corpse of the Chill is eaten, cooked or digested by a
+  person or by any animal from the day side; Chill life eats only Chill life. The only water on
   the floor is ice in a plant's bones.
 - A garden that has learned the crew's routes.
 - On the beach: the lake creature, a gas emergency, the cold, and the open sky.
@@ -411,12 +415,12 @@ not light it either. It belongs to the campaign layer.
   from the file's pauses."*
 - **Cut wax,** the sea's only timber, which is supple below and sets hard in air *"holding whatever curve it
   drowned in."*
-- **The mild joy:** the oddu, and the violet crown scraped off a tarspool, ruled the same stuff as the rime
-  nodule's.
+- **Lamp jelly and oddu shells:** the jelly pried out of the oddu, and the violet crown scraped off a tarspool, ruled
+  the same stuff as the rime nodule's; it renders to fuel. The oddu's empty valves are kept and traded.
 - **One flawless spar,** and in its smoke-grey heart *"the planet's prettiest treasure"*, at a price the
   description states plainly: the garden it came from was centuries old. (The treasure is still a campaign-tier
   item hung on a free-tier plant; the cleanse ticketed that and the ticket stands.)
-- **Pitch pearls,** as poor oily animal feed.
+- **Pitch pearls,** rendered down for their oil.
 - **Salvage.** By the standing wreckage ruling every sea floor carries wrecks densely. The sheet adds what is
   particular to this one: the dead of the Blue Desert arrive here, and nothing that sinks in an airless, frozen,
   lightless sea ever spoils.
@@ -439,7 +443,7 @@ not light it either. It belongs to the campaign layer.
 | Carrying on brings a hard fight with things that were scenery, sized for a prepared crew to win, and then quiet again. | The same crew member not standing down. | It is one fight. It does not grow into a raid and it does not repeat by itself. |
 | Warm things leave visible trails on the ice, and the garden's answer comes sooner along a trail already used. | The same errand walked twice on the same line, and once on fresh ice. | Save and reload between the two walks: the trail and its effect are still there. |
 | Every kind of catch on the beach's line is alive on the floor. | Fish the beach; find the same kinds below. | |
-| The catch renders to fuel, and the rare line can bring fuel up directly. | A refinery bill on a basket of catch. | The catch is poor food, and raw it can sicken. |
+| The catch renders to fuel, and the rare line can bring fuel up directly. | A refinery bill on a basket of catch. | Nobody eats the catch: no person or day-side animal will take it as food. |
 | At the beach the ship fuels from the lake through pipes laid from a standoff, and never by parking at the edge. | A pipe run, a pump, a tank filling. | With the valve shut nothing flows. |
 | Pumping draws the lake creature, with warning enough to stop and get people clear; the pipe may be lost. | A pump left running and a pump stopped at the first sign of the wake. | A silent pump on the same lake draws nothing. |
 | A gas emergency can always be walked away from; shutting the valve is the dangerous choice. | A rupture with a crew near it: one group leaves, one goes for the valve. | Nobody is ever sealed in gas. A shot fired in thick gas is what makes the fireball; the lake does not light by itself. |

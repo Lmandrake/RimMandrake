@@ -3,10 +3,10 @@
 
 Seeded fuzz over the production kernels with explicit invariants: the drifting light-well book (wells), the sun sphere
 culture clock (sphere), the channel current field, cadence, drift step and surge grab (channel), the Grey Sea hull
-crust clock (crust), the grey lamp watch (lamp) and the small rules (misc: Sunk, wax procession, veil fall). The project
+crust clock (crust), the grey lamp watch (lamp) and the small rules (misc: Sunk, wax procession, veil fall) and the Oddu shell and hydrocarbon inedible rule (shell). The project
 is built through winbuild.stage_build (dotnet.exe is Windows-native), then run.
 
-    python3 src/RimMandrake/Utils/selftest_terminalbiomes_fuzz.py [--fuzz-scale F] [--fuzz-seed N] [--fuzz-only wells|sphere|channel|crust|lamp|misc]
+    python3 src/RimMandrake/Utils/selftest_terminalbiomes_fuzz.py [--fuzz-scale F] [--fuzz-seed N] [--fuzz-only wells|sphere|channel|crust|lamp|misc|shell]
 
 A failing case is shrunk and printed as `family seed N: message | actions`; --fuzz-seed N replays it.
 """

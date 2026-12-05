@@ -67,6 +67,8 @@
       </li>
     </tools>
     <race>
+      <!-- Hydrocarbon life is inedible to us (owner, 2026-12-05): it butchers to refinery feedstock, never Meat_*. -->
+      <specificMeatDef>RM_HydrocarbonFlesh</specificMeatDef>
       <body>Snake</body>
       <baseBodySize>0.05</baseBodySize>
       <baseHealthScale>0.25</baseHealthScale>
@@ -95,6 +97,9 @@
     <tradeTags>
       <li>AnimalCommon</li>
     </tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -159,6 +164,8 @@
       </li>
     </tools>
     <race>
+      <!-- Hydrocarbon life is inedible to us (owner, 2026-12-05): it butchers to refinery feedstock, never Meat_*. -->
+      <specificMeatDef>RM_HydrocarbonFlesh</specificMeatDef>
       <body>Snake</body>
       <baseBodySize>0.25</baseBodySize>
       <baseHealthScale>0.5</baseHealthScale>
@@ -185,6 +192,9 @@
     <tradeTags>
       <li>AnimalUncommon</li>
     </tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -250,6 +260,8 @@
       </li>
     </tools>
     <race>
+      <!-- Hydrocarbon life is inedible to us (owner, 2026-12-05): it butchers to refinery feedstock, never Meat_*. -->
+      <specificMeatDef>RM_HydrocarbonFlesh</specificMeatDef>
       <body>Snake</body>
       <baseBodySize>0.15</baseBodySize>
       <baseHealthScale>0.45</baseHealthScale>
@@ -276,6 +288,9 @@
     <tradeTags>
       <li>AnimalUncommon</li>
     </tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -351,6 +366,8 @@
       </li>
     </tools>
     <race>
+      <!-- Hydrocarbon life is inedible to us (owner, 2026-12-05): it butchers to refinery feedstock, never Meat_*. -->
+      <specificMeatDef>RM_HydrocarbonFlesh</specificMeatDef>
       <!-- RACES_AUDIT_INHERITED_40_NO_LEATHERDEF 2026-10-26: inherited vanilla LeatherAmount 40 with no leatherDef, so it butchered to nothing (Pawn.ButcherProducts reads only race.leatherDef). Body size 1.1: a big fish (owner card 2026-10-26 "Only big fish drop it"), so fishskin; the inherited 40 is scaled by body size in game (StatPart_BodySize). -->
       <leatherDef>RM_Fishskin</leatherDef>
       <!-- serpentine ambush shape, no limbs: fits "you rarely see the
@@ -397,6 +414,9 @@
     <tradeTags>
       <li>AnimalFighter</li>
     </tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />
+    </modExtensions>
   </ThingDef>
   <PawnKindDef ParentName="AnimalKindBase">
     <defName>RM_Vaunoom</defName>

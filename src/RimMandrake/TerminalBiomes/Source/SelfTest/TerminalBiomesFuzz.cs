@@ -5,6 +5,7 @@
 //   crust    RM_CrustKernel: the hull-crust clock, doors, rime and crust, chip rewind
 //   lamp     RM_LampWatchKernel: the grey lamp watch's burn clock and per-lamp latches
 //   misc     RM_TerminalMiscKernel: Sunk rate and scar, the wax procession timer, the veil-fall scheduler, the weather plant variant gates
+//   shell    RM_HydrocarbonKernel: the Oddu's open/closed picture by the aurora, and the inedible rule for hydrocarbon life
 // A failing action sequence (returned or thrown) is shrunk (delta debugging) and printed as
 // `family seed N: shrunk A->B: message | actions`.
 using System;
@@ -679,6 +680,52 @@ namespace RimMandrake.TerminalBiomes.SelfTest
 
         private static List<string> Misc(int n, int baseSeed) { return Family("misc", n, baseSeed, RunMisc); }
 
+        // ════════════════════════ shell ════════════════════════
+        // Owner, 2026-12-05: the Oddu shows ONE open and ONE closed picture by its state ("it closes when the aurora
+        // fades"), and "hydrocarbon-based life is inedible to us, it would be like drinking propane".
+        public static long ShellOpens, ShellCloses, HcRefused, HcAllowed;
+
+        private static string RunShell(int seed)
+        {
+            var r = new Random(seed);
+            for (int m = 0; m < 16; m++)
+            {
+                bool dead = (m & 1) != 0, downed = (m & 2) != 0, readable = (m & 4) != 0; float i = (m & 8) != 0 ? 0f : 0.0001f;
+                Check(RM_HydrocarbonKernel.ShellClosed(dead, downed, readable, i) == (dead || downed || (readable && i <= 0f)), "ShellClosed truth table");
+            }
+            Check(!RM_HydrocarbonKernel.ShellClosed(false, false, false, 0f), "an Oddu with no aurora reader shut for good");
+            for (int m = 0; m < 4; m++)
+            {
+                bool food = (m & 1) != 0, eater = (m & 2) != 0;
+                bool may = RM_HydrocarbonKernel.MayEat(food, eater);
+                Check(may == (!food || eater), "MayEat truth table");
+                if (!may) HcRefused++; else HcAllowed++;
+            }
+            // A walk of the drowned aurora (0..1, ramped 0.04 per 30-tick rescan as RM_MapComponent_ChillDrownedAurora
+            // does): the shell flips exactly when the intensity crosses zero, and never while alive and lit.
+            float cur = 0f, target = 0f; bool last = RM_HydrocarbonKernel.ShellClosed(false, false, true, cur);
+            Check(last, "an Oddu under a quiet sky stood open");
+            int flips = 0, crossings = 0;
+            for (int t = 0; t < 600; t++)
+            {
+                Steps++;
+                if (r.Next(40) == 0) target = r.Next(3) == 0 ? 0f : (float)r.NextDouble();
+                float prev = cur;
+                cur = cur < target ? Math.Min(target, cur + 0.04f) : Math.Max(target, cur - 0.04f);
+                if ((prev <= 0f) != (cur <= 0f)) crossings++;
+                bool closed = RM_HydrocarbonKernel.ShellClosed(false, false, true, cur);
+                Check(closed == (cur <= 0f), $"shell closed={closed} at aurora {cur}");
+                if (closed != last) { flips++; if (closed) ShellCloses++; else ShellOpens++; }
+                last = closed;
+                bool hurt = r.Next(50) == 0;
+                Check(!hurt || RM_HydrocarbonKernel.ShellClosed(r.Next(2) == 0, true, true, cur), "a downed Oddu stood open");
+            }
+            Check(flips == crossings, $"shell flipped {flips} times for {crossings} aurora crossings");
+            return null;
+        }
+
+        private static List<string> Shell(int n, int baseSeed) { return Family("shell", n, baseSeed, RunShell); }
+
         public static bool Run(double scale, int? oneSeed, string only)
         {
             var sw = Stopwatch.StartNew();
@@ -693,6 +740,7 @@ namespace RimMandrake.TerminalBiomes.SelfTest
                 ("crust", () => Crust(N(3000), S(1))),
                 ("lamp", () => Lamp(N(3000), S(1))),
                 ("misc", () => Misc(N(1000), S(1))),
+                ("shell", () => Shell(N(1000), S(1))),
             };
             foreach (var f in fam)
             {
@@ -707,12 +755,13 @@ namespace RimMandrake.TerminalBiomes.SelfTest
             if (Cases == 0) { Console.WriteLine("FAIL no cases ran (--fuzz-scale too small?); a fuzz that checked nothing is not a pass"); return false; }
             Console.WriteLine($"reached: wells closed {WellsClosed}, warnings {WellWarnings}, gardener closes {GardenerCloses} / advances {GardenerAdvances}, pending waited for a site {PendingWaited}, waning visuals {WaningVisuals}; sphere mature {SphereMature}, husked {SphereHusked}, seeded {SphereSeeded}, seeds consumed {SphereConsumed}");
             Console.WriteLine($"reached: channel steps {ChanSteps} ({ChanSurgeSteps} in surge), sinks {ChanSinks}, stops {ChanStops}, grabs {ChanGrabs}, harness pawns {ChanHarness}; crust doors {CrustDoors}, rimes {CrustRimes}, patches {CrustPatches}, rewinds {CrustRewinds} ({CrustFloors} at the floor)");
-            Console.WriteLine($"reached: lamp watches {LampWatches}, scrapes {LampScrapes}, answers {LampAnswers}, resets {LampResets}; misc wax fires {WaxFires} / waits {WaxWaits}, veil sheds {VeilSheds} / decks {VeilDecks}, scars due {ScarsDue}");
+            Console.WriteLine($"reached: lamp watches {LampWatches}, scrapes {LampScrapes}, answers {LampAnswers}, resets {LampResets}; misc wax fires {WaxFires} / waits {WaxWaits}, veil sheds {VeilSheds} / decks {VeilDecks}, scars due {ScarsDue}; shell opens {ShellOpens} / closes {ShellCloses}, hydrocarbon meals refused {HcRefused} / allowed {HcAllowed}");
             if (!oneSeed.HasValue && scale >= 1 && only == null)
             {
                 if (WellsClosed == 0 || WellWarnings == 0 || GardenerCloses == 0 || GardenerAdvances == 0 || PendingWaited == 0 || WaningVisuals == 0 || SphereMature == 0 || SphereHusked == 0 || SphereSeeded == 0 || SphereConsumed == 0
                     || ChanSteps == 0 || ChanSurgeSteps == 0 || ChanSinks == 0 || ChanStops == 0 || ChanGrabs == 0 || ChanHarness == 0 || CrustDoors == 0 || CrustRimes == 0 || CrustPatches == 0 || CrustRewinds == 0 || CrustFloors == 0
-                    || LampWatches == 0 || LampScrapes == 0 || LampAnswers == 0 || LampResets == 0 || WaxFires == 0 || WaxWaits == 0 || VeilSheds == 0 || VeilDecks == 0 || ScarsDue == 0)
+                    || LampWatches == 0 || LampScrapes == 0 || LampAnswers == 0 || LampResets == 0 || WaxFires == 0 || WaxWaits == 0 || VeilSheds == 0 || VeilDecks == 0 || ScarsDue == 0
+                    || ShellOpens == 0 || ShellCloses == 0 || HcRefused == 0 || HcAllowed == 0)
                 { Console.WriteLine("FAIL a fuzz family never reached one of its key transitions (blind)"); ok = false; }
             }
             Console.WriteLine($"terminalbiomes fuzz: {Cases} cases, {Steps} steps, {sw.Elapsed.TotalSeconds:F2}s total -> {(ok ? "OK" : "FAILED")}");

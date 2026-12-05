@@ -22,7 +22,7 @@
     flesh (+ any second product) -> [refinery recipe] -> chemfuel
 
   - Slackwax: RM_SlackwaxTimber (primary, kept as timber), OR
-  - Pitchpearl: RM_PitchpearlBeads (primary, kept as feed), feed into:
+  - Pitchpearl: RM_PitchpearlBeads (primary; not food, owner 2026-12-05) ->
       RM_Make_HydrocarbonFleshFromChillFlora -> RM_HydrocarbonFlesh
   - Tarspool: RM_TarspoolStalk -> RM_Resolve_TarspoolStalk ->
       RM_RimeNoduleEuphoric (ruling 8) + RM_HydrocarbonFlesh
@@ -98,7 +98,7 @@
   <RecipeDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RM_Resolve_TarspoolStalk</defName>
     <label>resolve a tarspool stalk</label>
-    <description>Take a whole tarspool apart along its own bands: scrape the violet crown for its euphoric fraction, render the black base tars down to hydrocarbon flesh. The amber middle goes to neither and is simply lost.</description>
+    <description>Take a whole tarspool apart along its own bands: scrape the violet crown for its lamp jelly, render the black base tars down to hydrocarbon flesh. The amber middle goes to neither and is simply lost.</description>
     <jobString>Resolving a tarspool stalk.</jobString>
     <workAmount>400</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -135,7 +135,7 @@
   <RecipeDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RM_Make_HydrocarbonFleshFromChillFlora</defName>
     <label>render Chill flora into hydrocarbon flesh</label>
-    <description>Cut slackwax offcuts, or pitchpearl beads not wanted for feed, rendered down into stacked hydrocarbon flesh — inert, industrial, and worth nothing until a refinery wants it.</description>
+    <description>Cut slackwax offcuts, or pitchpearl beads, rendered down into stacked hydrocarbon flesh — inert, industrial, and worth nothing until a refinery wants it.</description>
     <jobString>Rendering Chill flora into hydrocarbon flesh.</jobString>
     <workAmount>500</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
