@@ -1,0 +1,135 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "brief": "design/RimMandrake/art_judge_brief.md@e339dd6a66e",
+ "subject": "RM_Megapleura",
+ "picture_shas": {
+  "X": "f8ea6dfa8d3b",
+  "P": "fc4499d7179c"
+ },
+ "verdicts": [
+  {
+   "picture": "X/south",
+   "facing": "south",
+   "verdict": "KEEP",
+   "notes": "E3 owner-kept. Concern per his note \"I like but remove eyes\": two yellow glowing eye orbs in dark sockets beside the face plate. No canon entry exists in design/RimStarWars/canon_references/ (own Lantern Deeps creature); section A does not apply."
+  },
+  {
+   "picture": "X/east",
+   "facing": "east",
+   "verdict": "KEEP",
+   "notes": "E3 owner-kept. Concern: one yellow eye orb in a dark ringed socket on the head. Also (kept art, note only): the north rear reads narrower than the south front (~130 vs ~175 px wide on the 512 canvas)."
+  },
+  {
+   "picture": "X/north",
+   "facing": "north",
+   "verdict": "KEEP",
+   "notes": "E3 owner-kept. Rear, no eyes."
+  },
+  {
+   "picture": "P/south",
+   "facing": "south",
+   "verdict": "REDO",
+   "violated": "E4",
+   "quote": "His note on a subject is a requirement, quoted verbatim. A candidate that ignores his note is REDO. (his note: \"I like but remove eyes\"; the order requires the filled places to read as the creature's own skin/plate in the painted style, not a smear or blur or a visible patch)",
+   "seen": "Both eyes are gone (no orb, glint or socket ring), and size/canvas match X (diff confined to (218,272)-(295,291)). But each fill is a darker, cloud-mottled blue-grey blob with no hard segment edge or rim light, unlike every neighbouring plate; at 4x it reads as an inpaint smear. The left patch's soft edge blurs the face plate's lower-left rim. Also B1 (painterly with real anatomy).",
+   "redo_brief": "Repaint only the two former-eye cheek areas as a closed rounded cheek segment like its neighbours: smooth pale-blue gradient, crisp plate edge and rim light, no orb or socket; keep the face plate edge crisp."
+  },
+  {
+   "picture": "P/east",
+   "facing": "east",
+   "verdict": "KEEP",
+   "notes": "Eye and socket ring gone; the place reads as the head capsule's own smooth yellow-grey bulb continuing the painted form, no smear or glint. Diff confined to (433,245)-(456,269); size and silhouette match X. Polish: the white dots on the head plate are bubbles, like those on the other plates, not eyes."
+  },
+  {
+   "picture": "P/north",
+   "facing": "north",
+   "verdict": "KEEP",
+   "notes": "0 pixels differ from X north; rear, no eyes, glints or sockets (C1)."
+  }
+ ],
+ "proposals": [
+  "D1 true-scale panel beside a vanilla human was not given; size was checked by pixel identity with the owner-kept X instead.",
+  "P/south: the symmetrical white bubble dots on the face plate could read as eye clusters to some viewers; they exist in X too and match the bubbles on other plates, so no refusal."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_INSTALL_GEMBUG_MEGAPLEURA_EYES_AFTER_HIS_PICK",
+  "family": "art_judge_brief",
+  "sha": "fc4499d7179c",
+  "passed": [
+   {
+    "clause": "A1",
+    "evidence": [
+     "no canon folder: section A not applicable"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "megapleura_full_P.png"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "megapleura_full_P.png"
+    ]
+   },
+   {
+    "clause": "C1",
+    "evidence": [
+     "megapleura_head_north_P.png"
+    ]
+   },
+   {
+    "clause": "C2",
+    "evidence": [
+     "megapleura_full_P.png"
+    ]
+   },
+   {
+    "clause": "D2",
+    "evidence": [
+     "megapleura_full_P.png"
+    ]
+   },
+   {
+    "clause": "D3",
+    "evidence": [
+     "megapleura_full_P.png"
+    ]
+   },
+   {
+    "clause": "E3",
+    "evidence": [
+     "megapleura_full_X.png"
+    ]
+   },
+   {
+    "clause": "B1",
+    "evidence": [
+     "megapleura_head_east_P.png"
+    ]
+   }
+  ],
+  "refusals": [
+   {
+    "clause": "E4",
+    "criterion_hash": "",
+    "evidence": [
+     "megapleura_head_south_P.png",
+     "megapleura_full_P.png"
+    ],
+    "observed": "P/south: eyes removed, but both fills are darker cloud-mottled blue-grey blobs without plate edges or rim light; at 4x they read as an inpaint smear, and the left one blurs the face plate's lower-left rim.",
+    "would_pass": "The two former-eye areas read as rounded cheek plate in the painted style: smooth gradient, crisp edge, rim light, no orb, glint or socket.",
+    "smallest_fix": {
+     "what": "Repaint the two cheek areas only (south facing), about 25x20 px each on the 512 canvas; east and north stay as P.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "His note asks for the eyes removed from a creature he likes, so the fill must read as the creature itself; P/east shows it is attainable.",
+    "new_since": "first"
+   }
+  ]
+ }
+}

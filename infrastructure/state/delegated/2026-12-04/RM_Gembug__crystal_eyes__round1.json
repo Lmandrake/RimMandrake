@@ -1,0 +1,247 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "brief": "design/RimMandrake/art_judge_brief.md@e339dd6a66e",
+ "subject": "RM_Gembug",
+ "picture_shas": {
+  "X": "8944658ac88f",
+  "P": "e19508cc3d14",
+  "Q": "42c3b8009925",
+  "R": "5bd9c3774130"
+ },
+ "verdicts": [
+  {
+   "picture": "X/south",
+   "facing": "south",
+   "verdict": "KEEP",
+   "notes": "E3 owner-kept. Concern (his 2026-10-05 and 2026-12-04 notes): 12 eyes are dark glossy pupils in yellow rings, i.e. animal eyes. No canon entry exists in design/RimStarWars/canon_references/ (own Lantern Deeps creature); section A does not apply."
+  },
+  {
+   "picture": "X/east",
+   "facing": "east",
+   "verdict": "KEEP",
+   "notes": "E3 owner-kept. Concern: yellow eyeballs with black slit pupils, wet highlight; reads as animal eyes, which his notes reject."
+  },
+  {
+   "picture": "X/north",
+   "facing": "north",
+   "verdict": "KEEP",
+   "notes": "E3 owner-kept. Rear, no eyes (C1 holds)."
+  },
+  {
+   "picture": "P/south",
+   "facing": "south",
+   "verdict": "KEEP",
+   "notes": "Eye gate passed: every eye is a round brilliant-cut gem (octagonal table, star facets), pale blue, lightest at the table centre with a star sparkle (inner glow); no pupil, iris, dark ball, yellow ring or wet surface. B1 decided: the facet linework is crisper than the body painting, but the facets carry gradients and sit in X's painted sockets, so it reads as a gem set in the body, not flat cel. Polish: a thin navy rim rings each gem (internal, not a silhouette keyline, so not B1a). Body/pose/canvas identical to X: pixel diff confined to box (90,50)-(421,290). Eyes invisible at 32 px/cell, as in X (B2 body read unchanged)."
+  },
+  {
+   "picture": "P/east",
+   "facing": "east",
+   "verdict": "KEEP",
+   "notes": "Six side eyes and the snout eye are faceted pale-blue brilliant gems with central light; no animal-eye read. Polish: gems are drawn face-on and do not foreshorten with the curved flank. Diff confined to (305,92)-(459,299); silhouette unchanged."
+  },
+  {
+   "picture": "P/north",
+   "facing": "north",
+   "verdict": "KEEP",
+   "notes": "0 pixels differ from X north; rear, no eyes (C1)."
+  },
+  {
+   "picture": "Q/south",
+   "facing": "south",
+   "verdict": "REDO",
+   "violated": "B1",
+   "quote": "The painterly vanilla-RimWorld style: real anatomy, legs allowed, high resolution where the player sees it. Not toy-figurine flat cel.",
+   "seen": "Each eye is a pale hexagon of 4-6 broad flat-filled planes inside a thick uniform navy ring; at full size the 12 read as hex nuts/bolts stuck on the glossy painted body, and the light sits on one facet's sparkle, not glowing from within. No pupil or yellow ring (eye gate passed).",
+   "redo_brief": "Keep Q's crystal shape but render each as a painted cut gem: graded facets, light from the centre, the navy ring thinned into the socket's shading."
+  },
+  {
+   "picture": "Q/east",
+   "facing": "east",
+   "verdict": "REDO",
+   "violated": "B1",
+   "quote": "The painterly vanilla-RimWorld style: real anatomy, legs allowed, high resolution where the player sees it. Not toy-figurine flat cel.",
+   "seen": "Same flat-plane hexagon stickers in thick navy rings along the flank and at the snout; the snout gem is a clean polygon with flat planes, unlike the body's soft painted gradients.",
+   "redo_brief": "As Q/south: painted, graded facets with inner glow; navy ring folded into socket shading."
+  },
+  {
+   "picture": "Q/north",
+   "facing": "north",
+   "verdict": "KEEP",
+   "notes": "0 pixels differ from X north; rear, no eyes (C1)."
+  },
+  {
+   "picture": "R/south",
+   "facing": "south",
+   "verdict": "REDO",
+   "violated": "E4",
+   "quote": "His note on a subject is a requirement, quoted verbatim. A candidate that ignores his note is REDO. (his note 2026-10-05: \"Make them more like pale blue gems.\"; 2026-12-04: \"Visual crystals please.\")",
+   "seen": "Each eye is a flat, unshaded mid-blue disc with a small white raw-shard star cluster on it; the disc, not a pale gem, fills the socket; no cut faceted gem and no inner glow. Also B1: the flat disc reads as a sticker on the painted body.",
+   "redo_brief": "Replace the flat blue discs with a single pale-blue cut crystal filling each socket, graded facets, glowing centre."
+  },
+  {
+   "picture": "R/east",
+   "facing": "east",
+   "verdict": "REDO",
+   "violated": "E4",
+   "quote": "His note on a subject is a requirement, quoted verbatim. A candidate that ignores his note is REDO. (his note 2026-10-05: \"Make them more like pale blue gems.\")",
+   "seen": "Flank and snout eyes are flat mid-blue discs with white shard clusters; the snout disc is a solid blue circle with a hard edge against the ground; no cut gem, no glow.",
+   "redo_brief": "As R/south."
+  },
+  {
+   "picture": "R/north",
+   "facing": "north",
+   "verdict": "KEEP",
+   "notes": "0 pixels differ from X north; rear, no eyes (C1)."
+  }
+ ],
+ "proposals": [
+  "D1 true-scale panel beside a vanilla human was not given; size was checked instead by pixel identity with the owner-kept X (all changes inside the eye boxes). For eye-only redraws, a brief line saying identity-to-kept satisfies D1 would remove the ambiguity.",
+  "Siblings (Green, Red, Yellow) use a different, faceted-rock/candy style from the Blue coat; when they follow the crystal-eye pick, a sibling-style check is due (not judged here per the order)."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_INSTALL_GEMBUG_MEGAPLEURA_EYES_AFTER_HIS_PICK",
+  "family": "art_judge_brief",
+  "sha": "e59f9267e7dc",
+  "passed": [
+   {
+    "clause": "A1",
+    "evidence": [
+     "no canon folder: section A not applicable"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "gembug_playzoom_P.png",
+     "gembug_playzoom_Q.png",
+     "gembug_playzoom_R.png"
+    ]
+   },
+   {
+    "clause": "B3",
+    "evidence": [
+     "gembug_sibling_coats.png",
+     "gembug_full_P.png"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "gembug_full_P.png",
+     "gembug_full_Q.png",
+     "gembug_full_R.png"
+    ]
+   },
+   {
+    "clause": "C1",
+    "evidence": [
+     "gembug_full_P.png",
+     "gembug_full_Q.png",
+     "gembug_full_R.png"
+    ]
+   },
+   {
+    "clause": "C2",
+    "evidence": [
+     "gembug_full_P.png",
+     "gembug_full_Q.png",
+     "gembug_full_R.png"
+    ]
+   },
+   {
+    "clause": "D2",
+    "evidence": [
+     "gembug_full_P.png"
+    ]
+   },
+   {
+    "clause": "D3",
+    "evidence": [
+     "gembug_full_P.png",
+     "gembug_full_Q.png",
+     "gembug_full_R.png"
+    ]
+   },
+   {
+    "clause": "E3",
+    "evidence": [
+     "gembug_full_X.png"
+    ]
+   },
+   {
+    "clause": "B1",
+    "evidence": [
+     "gembug_head_south_P.png",
+     "gembug_head_east_P.png"
+    ]
+   },
+   {
+    "clause": "E4",
+    "evidence": [
+     "gembug_head_south_P.png",
+     "gembug_head_east_P.png",
+     "gembug_head_south_Q.png",
+     "gembug_head_east_Q.png"
+    ]
+   }
+  ],
+  "refusals": [
+   {
+    "clause": "B1",
+    "criterion_hash": "",
+    "evidence": [
+     "gembug_head_south_Q.png",
+     "gembug_head_east_Q.png",
+     "gembug_full_Q.png"
+    ],
+    "observed": "Q: each eye is a hexagon of 4-6 flat-filled planes in a thick uniform navy ring; at full size they read as hex nuts stuck on the glossy painted body; light sits on one sparkle, not within.",
+    "would_pass": "Each eye reads as a cut pale-blue gem painted into the socket with graded facets and a glowing centre, as candidate P does.",
+    "smallest_fix": {
+     "what": "Re-render Q's 14 crystals only (south and east) with graded facet shading and central glow; thin the navy ring into socket shadow; body untouched.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The owner set the painterly, not-flat-cel style in 2026-09-14; P shows a crystal eye can meet it on this body.",
+    "new_since": "first"
+   },
+   {
+    "clause": "E4",
+    "criterion_hash": "",
+    "evidence": [
+     "gembug_head_south_R.png",
+     "gembug_head_east_R.png",
+     "gembug_full_R.png"
+    ],
+    "observed": "R: each socket holds a flat unshaded mid-blue disc with a small white raw-shard cluster; no cut faceted pale-blue gem, no inner glow; the flat disc also reads as a sticker (B1).",
+    "would_pass": "Each socket holds one pale-blue cut crystal, faceted, glowing from within, painted in the body's style.",
+    "smallest_fix": {
+     "what": "Replace R's flat discs with a single pale-blue cut crystal per socket (south and east); body untouched.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "His notes ask for pale blue gems and visual crystals; a cut gem in the socket is drawable, as P shows.",
+    "new_since": "first"
+   },
+   {
+    "clause": "B1",
+    "criterion_hash": "",
+    "evidence": [
+     "gembug_head_south_R.png",
+     "gembug_head_east_R.png"
+    ],
+    "observed": "R: the eye discs are flat, single-value mid-blue circles with hard edges, unlike the body's painted gradients.",
+    "would_pass": "The eye fill is painted with value gradients matching the glossy body.",
+    "smallest_fix": {
+     "what": "Same rerun as R's E4 fix.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "Flat cel fills are what B1 excludes; the body around them shows the target style.",
+    "new_since": "first"
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{"judge_model": "claude-opus-5-5",
+ "brief": "design/RimMandrake/art_judge_brief.md@b3b99b07d32",
+ "subject": "RM_Megapleura",
+ "verdicts": [
+  {"picture": "U/south", "file": "megapleura_south_full_U.png / megapleura_head_south_U.png", "sha256_12": "db9de3c84493", "facing": "south", "verdict": "KEEP",
+   "notes": "His note 'I like but remove eyes' (E4) is met. Against X only 326 px change, all inside the two eye sites (x 220-292, y 273-289 of 512). The silhouette bbox is identical (168-344 x 181-331), and the filled area is identical (16624 px). So size, shape and position are kept. The 45 yellow eye-glow px of X are now 0. No eye, eye spot, glint or socket remains. Each filled place is a rounded blue-grey dome with a dark plate rim, in the same painted register as the coxa and joint domes beside it. It reads as a joint knob under the face plate, not a smear. The earlier refusal, cloudy blobs without plate edges, is fixed. The face plate's white rim is untouched: the only bright px lost were the eye glows and a 1-2 px fleck of the old socket ring. Polish: the dome interiors are slightly mottled or cloudy at 8x, which is invisible at true scale."}
+ ],
+ "proposals": ["X (owner-kept) fills only about 176 px of a 512 px canvas at drawSize 1.25 (about 0.43 cell wide). This may be a D3 'floats inside it' concern on the shipping art, but it is not a U change and not judged here (E3)."],
+ "contract": {"item": "RIMMANDRAKE_INSTALL_GEMBUG_MEGAPLEURA_EYES_AFTER_HIS_PICK", "family": "art_judge_brief", "sha": "U:db9de3c84493",
+  "passed": [
+   {"clause": "E4", "evidence": ["megapleura_head_south_U.png"]},
+   {"clause": "B1", "evidence": ["megapleura_head_south_U.png"]},
+   {"clause": "B1a", "evidence": ["megapleura_head_south_U.png"]},
+   {"clause": "C2", "evidence": ["megapleura_south_full_U.png"]},
+   {"clause": "D2", "evidence": ["megapleura_south_full_U.png"]},
+   {"clause": "D4", "evidence": ["megapleura_south_full_U.png"]}],
+  "refusals": []}}

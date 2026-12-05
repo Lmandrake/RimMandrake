@@ -1,0 +1,3 @@
+refusal_contract.py submit counts every malformed submit toward the art_judge_brief family's 'brief FAILED' alarm (REFUSAL_NOTHING_COULD_EVER_PASS, routed to the Conductor). A wrapper that globs verdict_*.json also submits its own .given/.contract files and trips the alarm on bookkeeping, not on the judge. Submit one contract per picture (sha), with given.inputs holding only that picture's files under their bare names. The observed-token check cannot pass on image-only evidence (an image ref has no text), so an art verdict with image evidence stays malformed until that check reads images.
+item: RIMMANDRAKE_INSTALL_GEMBUG_MEGAPLEURA_EYES_AFTER_HIS_PICK
+home: src/RimMandrake/rimflow/refusal_contract.py docstring

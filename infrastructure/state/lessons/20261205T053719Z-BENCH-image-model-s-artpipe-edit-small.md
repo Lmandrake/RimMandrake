@@ -1,0 +1,3 @@
+The image model's artpipe edit of a small feature (Gembug eyes, Megapleura eyes) keeps the feature or drifts the body: deeps_gembug_eyes_v1 kept dark pupils in yellow rings and its canon grader passed it; deeps_megapleura_eyes_v1_east changed nothing. For a feature edit on a kept sprite, paint by program at measured sites on the shipped picture (alpha and every other pixel stay), then have a blind judge read close crops: src/RimMandrake/Utils/art/deeps_eye_repaint.py. A harmonic fill alone reads as a blur and a pure patch fill as blocks; patch fill p=2 blended with a harmonic fill reads as painted skin.
+item: RIMMANDRAKE_INSTALL_GEMBUG_MEGAPLEURA_EYES_AFTER_HIS_PICK
+home: skills/generating-rimworld-sprites/references/traps.md
