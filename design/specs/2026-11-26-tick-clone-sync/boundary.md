@@ -1,7 +1,7 @@
 # BOUNDARY: the tick keeps its own clone level, Design Version 0.1.0
 
 Code: `src/RimMandrake/rimflow/maturation_dispatch.py`, the functions `sync_clone`, `seat_sync`, `restore_deleted`,
-`restore_stale`,
+`restore_stale` (with `history_blobs`),
 `unlanded_ledger_mods`, and the not-a-prefix retry in `land_ledger`. Tests:
 `src/RimMandrake/rimflow/selftest_dispatch_clone_sync.py` (real git against a local bare origin, with the real
 `land.sh` and `seat_sync.py`). Item: `RIMMANDRAKE_UNSTICK_TICK_CLONE_TWO_LINES_BLOCK_EVERY_PULL`.
@@ -56,6 +56,11 @@ shard, and the clone moved only when some other landing from it happened to run.
   910d66d63d and `detached_helper.py` at 986c987a55 under a HEAD that held both later fixes. A dirty file whose bytes
   no commit holds keeps them. `restore_stale` returns `could_not_look` with the cause when git fails, and
   `sync_clone` prints it.
+- **restore-stale-reads-history-once-in-its-own-cgroup.** `restore_stale` reads each dirty file's history with one
+  `git log --raw` (`history_blobs`) through `own_cgroup.run`, so its git calls do not grow with the length of the
+  file's history, and the pack pages that the log reads are not charged to the tick's 1G cgroup. Before, each dirty
+  file cost one `git log` (237 MB peak RSS against the 11 GB pack of `~/rm/dispatch`, 2026-12-05) and one `rev-parse`
+  per commit of its history, all inside the tick's cgroup.
 - **restore-deleted-names-a-git-fault.** `restore_deleted` returns `probe_result.value` when git looked (`[]` when no
   missing file is put back) and `probe_result.could_not_look` with the cause when git fails (for example, a held
   `index.lock` or an unreadable git directory). `sync_clone` prints that `could_not_look` in its reading instead of

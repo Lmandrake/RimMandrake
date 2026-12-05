@@ -3998,18 +3998,33 @@ def restore_stale(root, depth=200):
             head = (git("rev-parse", "-q", "--verify", "HEAD:" + path, z=False) or [""])[0].strip()
             if here == head:
                 continue
-            olds = git("log", "--format=%H", "-n", str(depth), "HEAD", "--", path, z=False)
-            for c in olds:
-                blob = subprocess.run(["git", "-C", root, "rev-parse", "-q", "--verify", "%s^:%s" % (c, path)],
-                                      capture_output=True, text=True, timeout=TB.CALL_S, stdin=subprocess.DEVNULL)
-                if blob.returncode == 0 and blob.stdout.strip() == here:
-                    back.append(path)
-                    break
+            if here in history_blobs(root, path, depth):
+                back.append(path)
         if back:
             git("checkout", "--", *back)
         return PR.value(back)
     except (OSError, subprocess.SubprocessError, RuntimeError) as e:
         return PR.could_not_look("%s: %s" % (type(e).__name__, e))
+
+
+def history_blobs(root, path, depth):
+    """-> the blob ids that `path` held before and after each of its last `depth` commits reachable from HEAD, read by
+    one `git log --raw` through own_cgroup.run. That log walks the clone's whole pack (237 MB peak RSS against the 11 GB
+    pack of ~/rm/dispatch, 2026-12-05), and the pack pages it reads stay as page cache in the cgroup that read them;
+    before, it ran in the tick's 1G cgroup, followed by one `rev-parse <commit>^:<path>` per commit
+    (RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG). Raises RuntimeError when git fails."""
+    import time_budget as TB
+    r = own_cgroup.run(["git", "-C", root, "log", "--raw", "--no-abbrev", "--no-renames", "--format=", "-n", str(depth),
+                        "HEAD", "--", ":(literal)" + path], capture_output=True, text=True, timeout=TB.CALL_S,
+                       stdin=subprocess.DEVNULL)
+    if r.returncode:
+        raise RuntimeError("git log: %s" % r.stderr.strip())
+    blobs = set()
+    for ln in r.stdout.splitlines():
+        meta = ln.split("\t", 1)[0].split()       # :<old mode> <new mode> <old blob> <new blob> <status>
+        if ln.startswith(":") and len(meta) >= 4:
+            blobs.update(b for b in meta[2:4] if b.strip("0"))
+    return blobs
 
 
 def sync_clone(root, fx=None):

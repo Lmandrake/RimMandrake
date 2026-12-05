@@ -1,4 +1,11 @@
-"""Shared file reads for the maturation tick and its separately scheduled page."""
+"""Shared file reads for the maturation tick and its separately scheduled page.
+
+Only a file on a slow drive is cached: a Windows drive under WSL (a 9p or drvfs mount), whose small-file reads the cache
+exists to save. A file on ext4 is read and parsed in a few milliseconds; caching it held a parsed copy of every helper
+clone's test tables in each tick (2,292 of 5,268 entries, 31 of 37 MB, 556 for files already gone; Archmagi
+2026-12-05, RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG). An entry whose file is gone is not written back.
+Page: design/specs/2026-12-05-read-cache-slow-drive-only/boundary.md.
+"""
 
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -14,6 +21,48 @@ from enomem_read import read_json as read_json_file
 
 _current = ContextVar("maturation_read_cache", default=None)
 MAX_ENTRIES = 16384
+SLOW_FS = ("9p", "drvfs", "v9fs")      # a Windows drive under WSL2 (9p, aname=drvfs) or WSL1 (drvfs)
+_mounts = None
+
+
+def _read_mounts():
+    with open("/proc/mounts", encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+
+def slow(path, read_mounts=None):
+    """-> True when `path` lies on a slow drive: the longest mount point that holds it is a SLOW_FS mount. A mount
+    table that cannot be read (macOS, a sandbox) is False: the cache is optional, a read without it is only slower."""
+    global _mounts
+    if read_mounts is None:
+        if _mounts is None:
+            try:
+                _mounts = _parse_mounts(_read_mounts())
+            except OSError:
+                _mounts = []
+        table = _mounts
+    else:
+        try:
+            table = _parse_mounts(read_mounts())
+        except OSError:
+            return False
+    path = os.path.abspath(path)
+    best, kind = "", None
+    for point, fstype in table:
+        if (path == point or path.startswith(point.rstrip("/") + "/")) and len(point) > len(best):
+            best, kind = point, fstype
+    return kind in SLOW_FS
+
+
+def _parse_mounts(text):
+    """-> [(mount point, fstype)] from /proc/mounts text (octal escapes such as \\040 decoded)."""
+    out = []
+    for ln in text.splitlines():
+        parts = ln.split()
+        if len(parts) >= 3:
+            point = parts[1].encode().decode("unicode_escape") if "\\" in parts[1] else parts[1]
+            out.append((point, parts[2]))
+    return out
 
 
 def fingerprint(s):
@@ -53,8 +102,11 @@ class FileReads:
         self.path = path
         self.entries = load(path)
         self.dirty = False
+        self.used = set()
 
     def read(self, path, parser, reader):
+        if not slow(path):
+            return reader(path)
         key = parser + ":" + os.path.abspath(path)
         try:
             info = os.stat(path)
@@ -62,6 +114,7 @@ class FileReads:
             return reader(path)
         if not stat.S_ISREG(info.st_mode):
             return reader(path)
+        self.used.add(key)
         stamp = fingerprint(info)
         entry = self.entries.get(key)
         if isinstance(entry, list) and len(entry) == 2 and entry[0] == stamp:
@@ -79,7 +132,14 @@ class FileReads:
 
     def flush(self):
         if self.dirty:
-            save(self.path, dict(list(self.entries.items())[-MAX_ENTRIES:]))
+            save(self.path, dict([(k, v) for k, v in self.entries.items() if self._kept(k)][-MAX_ENTRIES:]))
+
+    def _kept(self, key):
+        """An entry read in this run, or one whose file is still a slow-drive file, is written back."""
+        if key in self.used:
+            return True
+        path = key.split(":", 1)[1] if ":" in key else ""
+        return bool(path) and slow(path) and os.path.isfile(path)
 
 
 @contextmanager

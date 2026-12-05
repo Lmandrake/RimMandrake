@@ -34,6 +34,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -326,6 +327,54 @@ def t_sync_clone_drops_a_stale_old_version():
         fx.close()
 
 
+def t_restore_stale_reads_history_once_in_its_own_cgroup():
+    """RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG, Archmagi 2026-12-05 1:07 AM PST: each tick ran one
+    `git log -n 200 HEAD -- <path>` per dirty file (237 MB peak RSS each against the clone's 11 GB pack) and then a
+    `rev-parse <commit>^:<path>` per commit of that history, all inside the tick's 1G cgroup, whose page cache kept the
+    pack pages that the log read. restore_stale reads each dirty file's history with one git call through
+    own_cgroup.run, so its git calls do not grow with the file's history, and still finds the old version."""
+    import own_cgroup
+    fx = Fixture("CloneSyncHistoryFixture")
+    rel, rel2 = "src/RimMandrake/rimflow/long_history.py", "src/RimMandrake/rimflow/short_history.py"
+    try:
+        for i in range(12):
+            _peer_writes(fx, rel, "version %d\n" % i, "fixture: %s v%d" % (rel, i))
+        for i in range(3):
+            _peer_writes(fx, rel2, "version %d\n" % i, "fixture: %s v%d" % (rel2, i))
+        fx.git(fx.root, "pull", "-q", "--ff-only", "origin", "main")
+        calls, scoped = [], []
+        real_run, real_scoped = subprocess.run, own_cgroup.run
+
+        def counting(argv, *a, **k):
+            if isinstance(argv, list) and argv[:1] == ["git"]:
+                calls.append(argv)
+            return real_run(argv, *a, **k)
+
+        def in_scope(argv, *a, **k):
+            scoped.append(argv)
+            return real_scoped(argv, *a, **k)
+
+        def git_calls(text_of):
+            for r, t in text_of.items():
+                with open(os.path.join(fx.root, r), "w", encoding="utf-8") as fh:
+                    fh.write(t)
+            del calls[:], scoped[:]
+            with mock.patch.object(subprocess, "run", counting), mock.patch.object(own_cgroup, "run", in_scope):
+                got = MD.restore_stale(fx.root)
+            fx.git(fx.root, "checkout", "--", rel, rel2)
+            return got, len(calls), list(scoped)
+        _, long_n, _ = git_calls({rel: "bytes no commit holds\n"})
+        _, short_n, _ = git_calls({rel2: "bytes no commit holds\n"})
+        ok(long_n == short_n, "restore_stale_reads_history_once: git calls do not grow with the history (12 versions: "
+           "%d calls, 3 versions: %d)" % (long_n, short_n))
+        got, _, sc = git_calls({rel: "version 4\n"})
+        ok(got.ok and got.value == [rel], "restore_stale_reads_history_once: an older version is still found (%r)" % (got,))
+        ok(any("log" in a for a in sc), "restore_stale_reads_history_once: the history read runs through own_cgroup.run "
+           "(%d scoped calls)" % len(sc))
+    finally:
+        fx.close()
+
+
 def t_restore_deleted_names_a_git_fault():
     """restore_deleted tells 'nothing missing' (probe_result value([])) from a git failure (could_not_look), and
     sync_clone names that failure in its reading when seat_sync refused."""
@@ -381,6 +430,7 @@ def main(argv):
         t_sync_clone_holds_before_it_fetches()
         t_sync_clone_moves_past_a_deleted_file()
         t_sync_clone_drops_a_stale_old_version()
+        t_restore_stale_reads_history_once_in_its_own_cgroup()
         t_restore_deleted_names_a_git_fault()
     finally:
         for k, v in saved.items():

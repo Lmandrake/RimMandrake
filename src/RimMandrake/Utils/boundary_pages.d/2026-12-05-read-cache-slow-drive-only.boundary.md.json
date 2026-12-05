@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-05-read-cache-slow-drive-only/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_maturation_read_cache.py"
+}

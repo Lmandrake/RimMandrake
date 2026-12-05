@@ -26,6 +26,7 @@ import maturation_dispatch as MD
 import detached_helper as DH
 import fleet_mods
 import game_lock
+import maturation_read_cache
 import model
 import owner_queue
 
@@ -106,7 +107,9 @@ class Replay:
                 patch.object(MN.MNM, "STEVE_READING", str(self.root / "steve.json")), \
                 patch.object(MN.MNM, "SHOWINGS", str(self.root / "showings")), \
                 patch.object(MN, "bundle_page", return_value={}), patch.object(MN, "monitor_page", return_value={}), \
-                patch.object(MN, "time_now", return_value=NOW.timestamp()), patch.dict(MN._READERS, clear=True):
+                patch.object(MN, "time_now", return_value=NOW.timestamp()), patch.dict(MN._READERS, clear=True), \
+                patch.object(maturation_read_cache, "slow", lambda p: str(p).startswith((str(self.state), str(self.logs)))):
+            # the records and run logs stand for the Windows drive's (/mnt/d/ClaudeWork), the only files the cache keeps
             import control
             control.init(env["RM_CONTROL_DB"])
             yield self

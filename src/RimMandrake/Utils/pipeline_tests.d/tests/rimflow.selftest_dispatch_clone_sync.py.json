@@ -3,6 +3,7 @@
   "seconds": 2,
   "inputs": [
     "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/own_cgroup.py",
     "src/RimMandrake/Utils/seat_sync.py",
     "src/RimMandrake/Utils/clone_pack.py",
     "design/specs/2026-11-26-tick-clone-sync/boundary.md"
