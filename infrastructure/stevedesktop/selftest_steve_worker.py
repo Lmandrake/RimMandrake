@@ -168,7 +168,7 @@ def main():
                    TESTQ_CMD_PROBE="true", TESTQ_PROBE_GAP_S="0", TESTQ_CMD_COMPOSE="true",  # the kept game answers unless a case says not
                    TESTQ_CMD_RUN="%s %s run" % (sys.executable, mock), RIMFLOW_DRIVER_LOCK=lock,
                    TESTQ_CMD_STATUS="echo 'running pid=4242 session=1'",  # never the real rw_game.sh status
-                   RM_HOST="stevedesktop", RM_GAME_USERDATA=tmp, RM_GAME_LOGDIR=tmp,
+                   RM_HOST="stevedesktop", RM_GAME_INSTANCE="a", RM_GAME_USERDATA=tmp, RM_GAME_LOGDIR=tmp,
                    RIMFLOW_LEDGER=os.path.join(tmp, "ev.jsonl"))
         # never the real rimbridge_client: on a host with a real bridge it lists that machine's own UNKNOWN-outcome
         # markers and every kept-game case restarts for them (seen on Archmagi 2026-11-06); a case that wants
