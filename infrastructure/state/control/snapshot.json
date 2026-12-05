@@ -3,7 +3,7 @@
   "Ignition"
  ],
  "all_switches": [],
- "last_act_at": 1796425289.2599277,
+ "last_act_at": 1796436313.92801,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000258",
@@ -129,10 +129,10 @@
    "store": true
   }
  },
- "rev": 617,
+ "rev": 619,
  "schema": 1,
- "sent_at": 1796425571.7858937,
- "sent_at_utc": "2026-12-04T23:06:11Z",
+ "sent_at": 1796436374.4717965,
+ "sent_at_utc": "2026-12-05T02:06:14Z",
  "settings": {
   "account_plan.accounts": {
    "codex": {
@@ -645,16 +645,6 @@
  },
  "source_host": "Archmagi",
  "switches": [
-  {
-   "act": "ct_000613",
-   "at_pacific": "2026-12-04 12:05:33 PM PST",
-   "date": "2026-12-04",
-   "layer": "control",
-   "said": null,
-   "scope": "game:a",
-   "until": null,
-   "why": "ArchBig runs RimWorld 1.7 and his Gimme Some Slack re-look is staged on it (walk save loaded, paused, station 1; fixes 5d1919f666d8 and 60660505ce07); the 1.6-or-1.7 question is answered (his words 2026-12-04: no 1.6 games kept); the hold now guards only that look and lifts when he has looked"
-  },
   {
    "act": "ct_000571",
    "at_pacific": "2026-12-02 09:51:09 PM PST",
