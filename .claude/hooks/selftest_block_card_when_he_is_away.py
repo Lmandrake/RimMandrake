@@ -17,6 +17,8 @@ import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "src", "RimMandrake", "Utils"))
+import time_budget  # noqa: E402
 HOOK = os.path.join(HERE, "block_card_when_he_is_away.py")
 FIXTURE = os.path.join(HERE, "block_card_when_he_is_away_fixture.jsonl")
 TMP = tempfile.mkdtemp(prefix="selftest_card_away_")
@@ -85,7 +87,8 @@ def hook(pay, env_extra=None, now=None, drop=("RM_ROLE_UNIT",)):
         env["RM_CARD_AWAY_NOW"] = str(now)
     env.update(env_extra or {})
     data = pay if isinstance(pay, str) else json.dumps(pay)
-    r = subprocess.run([sys.executable, HOOK], input=data, capture_output=True, text=True, env=env, timeout=120)
+    r = subprocess.run([sys.executable, HOOK], input=data, capture_output=True, text=True, env=env,
+                       timeout=time_budget.CALL_S)
     return r.returncode, r.stderr
 
 
