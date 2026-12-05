@@ -128,7 +128,9 @@ minutes.
   `part-file-follows-what-the-other-declared-csharp-calls` was red on the parent and is green on the fix; the promise is
   on `design/specs/2026-11-21-rerun-only-related/boundary.md`. On today's tables the set of checks to rerun did not move
   for Ignition (17), FlowWorks or Pyrelands; Ignition's reasons gain the sky change `HeatAshSky.UpdateSky` that the old
-  relation missed.
+  relation missed. Landed at `c6606f53f9`. Its sealed fresh read (`fresh_reader.py read --fix c6606f53f9`, 2026-12-05
+  3:08 AM PST) found no fault in `rerun_relation.py` and one test gap: a call chain over three part-declared files. The
+  reader added that case at `b19e9d8360`; the selftest reads 0 of 185 failed. The read is over.
 - **A certificate clause that runs at one stage only was read at another.** `asks_on_empty_game` runs only for the
   Stage 6 certificate, so the readiness pass read the blind-exit refusals and missed it in the bundle's step list.
   Repaired in bundle steps 2 and 8.
