@@ -848,6 +848,12 @@ def t_a_reader_of_game_data_gets_the_expected_version(tmp):
     check(got.startswith("RAISED") and "1.6" in got and "1.7" in got and "1.5.4409" in got and a in got and b in got,
           "neither the reference version nor the games' at all: a reader of game data refuses by name, naming each "
           "install and its version (%s)" % got[-400:])
+    # 2026-12-04: the owner wants no 1.6 game kept ("I don't think we need to keep any 1.6 Rimworld instances around
+    # anymore"); a refusal that sent an agent to put a 1.6 install back (Steam Betas version-1.6) sent it the wrong way.
+    # The way through is the games' version: its install, or a copy of it under backups.
+    check("version-1.6" not in got and "1.6 install back" not in got and "Betas" not in got
+          and "rimworld-1.7*" in got and "RimWorldReferenceVersion" in got,
+          "the refusal names the games' version (1.7) as the way through, never a 1.6 install to restore (%s)" % got[-400:])
     r = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, %r); import game_paths; "
                         "print('SAVES', bool(game_paths.SAVES))" % HERE], env=env, capture_output=True, text=True, timeout=120)
     check(r.returncode == 0 and "SAVES True" in r.stdout, "a tool that reads no game data still imports game_paths (%s)" % (

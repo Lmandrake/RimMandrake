@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_second_game_sites.py",
+  "seconds": 150,
+  "inputs": [
+    "src/RimMandrake/Utils/fake_two_games.py",
+    "src/RimMandrake/Utils/game_paths.py",
+    "src/RimMandrake/Utils/game_version.py",
+    "src/RimMandrake/Utils/game_instance.py",
+    "src/RimMandrake/Utils/modset_builder.py",
+    "src/Directory.Build.props"
+  ],
+  "_why": "red on main for a day (5 FAIL, a refusal to restore 1.6) with no standing check that ran it (RIMMANDRAKE_CENSUS_RESIDUAL_ONE_SIX_IN_EVERY_AREA_HE_ASKED)",
+  "any_change": true
+}

@@ -312,10 +312,14 @@ def game_data():
         _DATA_SEEN.append(_OWN_DATA)
         return _DATA_SEEN[0]
     want = " or ".join(wants)
+    # The way through is the version the games run (the last of wants), never a restore of an older one: the owner
+    # keeps no 1.6 game (2026-12-04). The reference setting is named for the day the mods' references move too.
+    games = wants[-1]
     raise WrongRimWorldData("no RimWorld %s Data folder on this machine, so no def is read from another version: %s. "
-                            "Put a %s install back (Steam > RimWorld > Properties > Betas > version-%s) or copy one "
-                            "under <agent storage root>/backups/rimworld-%s*/RimWorld" % (
-                                want, "; ".join(tried) or "no install found", wants[0], wants[0], wants[0]))
+                            "Install RimWorld %s (the version the games run) here, or copy such an install under "
+                            "<agent storage root>/backups/rimworld-%s*/RimWorld; the mods' own reference version is "
+                            "RimWorldReferenceVersion in src/Directory.Build.props" % (
+                                want, "; ".join(tried) or "no install found", games, games))
 
 
 def __getattr__(name):

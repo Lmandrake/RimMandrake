@@ -253,6 +253,9 @@ class World:
         # game a's install as game_instance.install copies it into a named game's own folder
         os.makedirs(os.path.join(self.game_dir, "Mods", "SomeLib"))
         os.makedirs(os.path.join(self.game_dir, "BridgeTools", "JawaBench"))
+        # a real install has a Data folder: without it game_paths.GAME_DATA refuses the fake install that reads the
+        # version our work expects, and every tool that imports GAME_DATA (modset_builder) dies at import
+        os.makedirs(os.path.join(self.game_dir, "Data", "Core"))
         for rel in ("RimWorldWin64.exe", "Version.txt", os.path.join("Mods", "SomeLib", "About.xml")):
             with open(os.path.join(self.game_dir, rel), "w") as f:
                 # Version.txt reads the version our work expects: launch and install read it (game_version.py)
