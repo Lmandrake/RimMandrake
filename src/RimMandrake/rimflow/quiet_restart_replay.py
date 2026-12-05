@@ -41,6 +41,7 @@ os.environ["SEAT_RESTART_NO_TICK"] = "1"
 import seat_restart as SR  # noqa: E402
 
 TICK_S = 120                 # the Dispatcher's tick (rm-dispatcher.timer)
+# budget: danger=a fire read as safe while he was still at the desk; ends no work: it only classes a fire in the report
 GRACE_LOOK_S = 1800          # his message this soon after a fire: he was still at the desk
 SEAT = "BENCH"
 PID, START = 4242, 77
