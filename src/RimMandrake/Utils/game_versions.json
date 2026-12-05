@@ -1,8 +1,6 @@
 {
-  "_doc": "Games that run another RimWorld major.minor than the project's games (RimWorldExpectedVersion in src/Directory.Build.props, 1.7 since 2026-12-04). Read by game_version.py (expected_for). A game not named here expects the project's version. Keys are game names (ArchBig, ArchSmall, Steve1, Steve2). ArchSmall stays on 1.6 only until item RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR closes (the Conductor's act ct_000606, 2026-12-04 06:58 AM PST: Ignition's live passes run there on 1.6); then it moves to 1.7 and its line is deleted (RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX). Page: design/specs/2026-12-03-game-version-guard/boundary.md workshop_measured: per major.minor, the Workshop mods measured working on that version though they do not declare it, each with its evidence; the Workshop check names them KNOWN and does not ring for them.",
-  "games": {
-    "ArchSmall": "1.6"
-  },
+  "_doc": "Games that run another RimWorld major.minor than the project's games (RimWorldExpectedVersion in src/Directory.Build.props, 1.7 since 2026-12-04). Read by game_version.py (expected_for). A game not named here expects the project's version. Keys are game names (ArchBig, ArchSmall, Steve1, Steve2). No game stays on 1.6 (the owner, 2026-12-04; RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX): every game expects the project's version. Page: design/specs/2026-12-03-game-version-guard/boundary.md workshop_measured: per major.minor, the Workshop mods measured working on that version though they do not declare it, each with its evidence; the Workshop check names them KNOWN and does not ring for them.",
+  "games": {},
   "workshop_measured": {
     "1.7": {
       "owlchemist.cherrypicker": "it declares no 1.7, and probe 3 of the 1.7 move read its cuts working on Steve1 1.7.5028 (PASS, design/specs/2026-12-03-rimworld-1-7-move/probe_results.md); his ruling keeps it on every list"
