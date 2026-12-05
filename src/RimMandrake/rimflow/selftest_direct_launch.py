@@ -239,7 +239,9 @@ def t_a_direct_run_ends_with_no_relaunch_and_wakes_the_conductor():
           "the end says the line is still open, its one-line close, and that nothing relaunches it", text[-400:])
     check(woke and "direct close" in (woke[0][4] or ""), "the Conductor is woken with the owed line", woke)
     rc, text, woke, rem, cont = _end("rm-detached-bench-direct-1800000003", True, "doing", result="failed")
-    check(not cont and "still doing" in text and woke, "a failed direct run: the same, it reaches the Conductor", text[-300:])
+    check(not cont and not rem and "still doing" in text and woke,
+          "a failed direct run files no remainder, plans no continuation and reaches the Conductor",
+          (len(rem), text[-300:]))
 
 
 def t_a_direct_line_closed_by_its_own_run_still_wakes():
