@@ -5,6 +5,7 @@ import glob
 import json
 import os
 import re
+import select
 import subprocess
 import sys
 import time
@@ -179,17 +180,31 @@ class RelayBridge(object):
             self.P = None
             raise Fault("NO_GAME", detail="the bridge relay (python.exe) could not start: %s" % e)
         self._buf = b""
-        first = self._read(self.start_s)
+        first = self._read(time.monotonic() + self.start_s)
         if first is None or "ready" not in first:
             why = (first or {}).get("detail") or (first or {}).get("msg") or "the relay gave no ready line"
             name = (first or {}).get("name") or "NO_GAME"
             self._kill()
             raise Fault(name, detail="the bridge relay (python.exe) did not reach the game: %s" % why)
 
-    def _read(self, wait_s):
+    def _send(self, data, deadline):
+        """Write the whole request, returning False if the pipe cannot take it before the deadline."""
+        fd = self.P.stdin.fileno()
+        os.set_blocking(fd, False)
+        remaining = memoryview(data)
+        while remaining:
+            left = deadline - time.monotonic()
+            if left <= 0 or not select.select([], [fd], [], left)[1]:
+                return False
+            try:
+                written = os.write(fd, remaining)
+            except BlockingIOError:
+                continue
+            remaining = remaining[written:]
+        return True
+
+    def _read(self, deadline):
         """-> the next marked message, or None when the child ended or the wait ran out."""
-        import select
-        end = time.time() + wait_s
         fd = self.P.stdout.fileno()
         while True:
             while b"\n" in self._buf:
@@ -200,7 +215,7 @@ class RelayBridge(object):
                         return json.loads(line[len(RELAY_MARK):].decode("utf-8"))
                     except ValueError:
                         continue
-            left = end - time.time()
+            left = deadline - time.monotonic()
             if left <= 0:
                 return None
             ready, _, _ = select.select([fd], [], [], left)
@@ -224,13 +239,14 @@ class RelayBridge(object):
         if self.P is None or self.P.poll() is not None:
             self._kill()
             self._open()
+        deadline = time.monotonic() + self.call_s
+        request = json.dumps({"op": "call", "tool": tool, "args": args}).encode("utf-8") + b"\n"
         try:
-            self.P.stdin.write(json.dumps({"op": "call", "tool": tool, "args": args}).encode("utf-8") + b"\n")
-            self.P.stdin.flush()
+            sent = self._send(request, deadline)
         except OSError as e:
             self._kill()
             raise CallFailed("%s: the bridge relay took no call: %s" % (tool, e))
-        ans = self._read(self.call_s)
+        ans = self._read(deadline) if sent else None
         if ans is None:
             self._kill()                                   # a relay that did not answer is never used again
             raise ReplyLost("%s: the bridge relay gave no reply" % tool)

@@ -47,6 +47,13 @@ class Fake(object):
     def close(self):
         pass
 
+if MODE == "no_read":
+    out = sys.stdout.buffer
+    out.write(SW.RELAY_MARK + b'{"ready": true}\n')
+    out.flush()
+    time.sleep(4)
+    sys.exit(0)
+
 SW.RealBridge = Fake
 sys.exit(SW.main(["relay", "b"]))
 '''
@@ -62,7 +69,8 @@ def test_relay_answers_a_call():
     try:
         d = b.call("rimworld/get_game_info", {"x": 1})
         assert d == {"success": True, "tool": "rimworld/get_game_info", "args": {"x": 1}, "letter": "b"}, d
-        assert b.call("jawa/map_info", {})["tool"] == "jawa/map_info"     # one child serves many calls
+        args = {"payload": "x" * (2 ** 20)}
+        assert b.call("jawa/map_info", args)["args"] == args     # one child serves many calls
     finally:
         b.close()
     assert b.P is None
@@ -110,6 +118,22 @@ def test_relay_hang_is_reply_lost_and_the_child_ends():
         b.close()
 
 
+def test_relay_write_stall_ends_the_child_at_the_call_deadline():
+    b = relay("no_read", call_s=0.25)
+    child = b.P
+    started = time.monotonic()
+    try:
+        try:
+            b.call("rimworld/get_game_info", {"payload": "x" * (2 ** 20)})
+        except ReplyLost:
+            assert time.monotonic() - started < 3, "the write outlasted the call guard"
+            assert b.P is None and child.poll() is not None, "the blocked child was left running"
+        else:
+            raise AssertionError("a relay that never read the request returned")
+    finally:
+        b.close()
+
+
 def test_relay_python_that_will_not_start_is_no_game():
     try:
         SW.RelayBridge("b", argv=["/nonexistent/python.exe", "x"], env=dict(os.environ))
@@ -135,6 +159,7 @@ def test_wsl_picks_the_relay_windows_the_socket():
     real, rel, osname = SW.RealBridge, SW.RelayBridge, SW.os.name
     SW.RealBridge, SW.RelayBridge = R, L
     try:
+        SW.os.name = "posix"
         SW.bridge("b")
         SW.os.name = "nt"
         SW.bridge("b")
@@ -163,16 +188,21 @@ def test_relay_env_crosses_the_take():
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
 
 
+def platform_tests():
+    return (test_wsl_picks_the_relay_windows_the_socket,) if os.name == "nt" else TESTS
+
+
 def main():
+    tests = platform_tests()
     bad = 0
-    for t in TESTS:
+    for t in tests:
         try:
             t()
             print("PASS %s" % t.__name__)
         except Exception as e:  # noqa: BLE001
             bad += 1
             print("FAIL %s: %s: %s" % (t.__name__, type(e).__name__, e))
-    print("BRIDGE_RELAY: %s (%d/%d)" % ("PASS" if not bad else "FAIL", len(TESTS) - bad, len(TESTS)))
+    print("BRIDGE_RELAY: %s (%d/%d)" % ("PASS" if not bad else "FAIL", len(tests) - bad, len(tests)))
     return 1 if bad else 0
 
 
