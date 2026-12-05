@@ -44,6 +44,7 @@ STAGE_RECORD = "version/stage_record.json"
 AFTER = ("his_walk", "passed")      # he walks the finished version: an early look is moot from here
 MARK_RE = re.compile(r"^\s*(?:[-*]\s+)?\**\s*early look\s*\**\s*:\s*\**\s*(.*)$", re.I)
 VER_RE = re.compile(r"\b\d+\.\d+\.\d+\b")
+VERSION_LIST_RE = re.compile(r"%s(?:\s*,\s*%s)*" % (VER_RE.pattern, VER_RE.pattern))
 
 
 def cdir(root, mod):
@@ -64,7 +65,8 @@ def mark_lines(text):
     for i, ln in enumerate((text or "").splitlines()):
         m = MARK_RE.match(ln)
         if m:
-            out.append((i, VER_RE.findall(m.group(1)), ln))
+            versions = VERSION_LIST_RE.match(m.group(1))
+            out.append((i, VER_RE.findall(versions.group()) if versions else [], ln))
     return out
 
 
@@ -199,10 +201,11 @@ def set_mark(root, mod, version, on, why, by="CONDUCTOR"):
         if not have:
             return "%s %s is not marked in %s" % (mod, version, PLAN)
         keep = []
+        versions_by_line = {i: versions for i, versions, _ in mark_lines(text)}
         for i, ln in enumerate(lines):
-            m = MARK_RE.match(ln)
-            if m and version in VER_RE.findall(m.group(1)):
-                rest = [v for v in VER_RE.findall(m.group(1)) if v != version]
+            versions = versions_by_line.get(i, [])
+            if version in versions:
+                rest = [v for v in versions if v != version]
                 if rest:
                     keep.append("Early look: %s (unmarked %s by %s, %s: %s)" % (", ".join(rest), version, by,
                                                                              _now()[:10], why))

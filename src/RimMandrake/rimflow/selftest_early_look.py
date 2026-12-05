@@ -129,6 +129,12 @@ def t_a_skip_or_a_look_removes_the_line(root):
     print(EL.set_mark(root, MOD, "0.2.0", False, "no UI after all"))
     check(not EL.marked(root, MOD, "0.2.0"), "the unmark command removes it")
 
+    make(root, plan="Early look: 0.1.0, 0.2.0 — new art\n", record=SAVED)
+    EL.set_mark(root, MOD, "0.2.0", False, "no UI after all")
+    check(not EL.marked(root, MOD, "0.2.0") and not EL.ready_rows(root, [MOD]),
+          "unmarking one version from a shared line clears its mark and ready row")
+    check(EL.marked(root, MOD, "0.1.0"), "unmarking one version keeps the other version marked")
+
 
 def t_his_words_reach_the_fixer(root):
     make(root, plan=MARKED, record=SAVED, stage="offline_build")
