@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":16257,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044} body_sha256=8a5fc4ea51a46df5f2cee232d98ae3bd373ebafd47067c22388aee33c019d97a -->
-# Ignition — mod ledger history (166 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":16257,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008} body_sha256=d20757099c1e5a18386f321af20c168c0292c17cc21023eb48f75e5aa00cfe1b -->
+# Ignition — mod ledger history (177 events, merged across shards)
 
 - 2026-12-02T20:23:40Z BACKFILL#1 version.open version v0.1.0: Design Version 0.1.0, locked on 2026-12-01 by pipeline; UNMEASURED of 18 bars met at the lock
 - 2026-12-02T20:23:40Z BACKFILL#2 spend spend v0.1.0: 
@@ -167,3 +167,14 @@
 - 2026-12-05T04:03:06Z HOLDER.run-1796441183#4 session.checkpoint session v0.1.0: 
 - 2026-12-05T04:09:59Z DISPATCH#48 lease.grant lease v0.1.0: 
 - 2026-12-05T04:09:59Z DISPATCH#49 run.start run v0.1.0: 
+- 2026-12-05T04:14:45Z HOLDER.run-1796443741#1 lease.renew lease v0.1.0: 
+- 2026-12-05T04:34:45Z HOLDER.run-1796443741#2 lease.renew lease v0.1.0: 
+- 2026-12-05T04:54:45Z HOLDER.run-1796443741#3 lease.renew lease v0.1.0: 
+- 2026-12-05T05:14:47Z HOLDER.run-1796443741#4 lease.renew lease v0.1.0: 
+- 2026-12-05T05:34:47Z HOLDER.run-1796443741#5 lease.renew lease v0.1.0: 
+- 2026-12-05T05:54:48Z HOLDER.run-1796443741#6 lease.renew lease v0.1.0: 
+- 2026-12-05T06:14:51Z HOLDER.run-1796443741#7 lease.renew lease v0.1.0: 
+- 2026-12-05T06:34:54Z HOLDER.run-1796443741#8 lease.renew lease v0.1.0: 
+- 2026-12-05T06:54:56Z HOLDER.run-1796443741#9 lease.renew lease v0.1.0: 
+- 2026-12-05T06:59:46Z HOLDER.run-1796443741#10 session.checkpoint session v0.1.0: 
+- 2026-12-05T06:59:58Z HOLDER.run-1796443741#11 trap.noted trap:plume-rows-that-only-order-two-readings v0.1.0: smoke_follows_P1/P2 passed while the fire's inflow held all its smoke: a row that orders two readings does not show a plume; read a share of the source's smoke (plume_carries_P2). The Plumes station stacks tar, grass and banks in one lane after the turn: judge grass against tar before it.

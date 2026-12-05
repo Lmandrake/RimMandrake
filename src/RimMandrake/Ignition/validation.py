@@ -15,6 +15,36 @@ Live mode (a game with the Ignition small list deployed, its bridge free):
   python.exe src/RimMandrake/Ignition/validation.py --scene <scene_id> [--game ArchSmall] [--plant <feature>_off]
   runs src/RimMandrake/Ignition/scenes/<scene_id>.py through `scene.py accept` (a clean committed tree; the scene
   library's own receipts, trace and judge). Exit 0 SUCCESS; non-zero otherwise (the judge's outcome is printed).
+
+## anti-guessing notes
+
+Test Pilot sitting of 2026-12-04 on RIMMANDRAKE_SHOW_IGNITION_PLUME_GREY_DOWNWIND_NOT_GLOW (ArchSmall, walk save
+IGNITION_0.1.0_WALK_LABELLED). Report: a big grass fire reads as an orange glow with little plume downwind.
+- CAUSE (MOD, fixed at 7621b0cb): a fire-weather column's ground inflow is part of the one local vector, and the fire's
+  own smoke rode it back to the fire centre. Read cellWindX and smokeHead on the fire's row: the wind is negative just
+  downwind of the centre, the core reads 16 and the plume reads 0 five cells downwind. Smoke born in flame now carries
+  a rising share (SmokeEmission.Rise) and rides the flow above every fire's inflow. Checks that go red for this reason:
+  the offline case game_rules/fire_smoke_leaves_its_own_inflow and the live row sc_whole_fire:plume_carries_P2.
+- The live rows smoke_follows_P1 and smoke_follows_P2 PASSED with the fault (north 0.026, 0.065, 0.010 against less
+  east): a row that only orders two readings does not show that a plume exists. Read a share of the source's smoke.
+- RULED OUT: the plume is there but painted too faint (the paint is the only fault). With fire weather switched off in
+  the same save the plume read 0.50 seven cells downwind at tick 1400 (0.046 with it on): the smoke was not there.
+- RULED OUT: the orange glow is the painted smoke. With the smoke paint switched off at the paused moment the picture
+  kept its glow: the glow is the vanilla fire light. The paint lies under the lighting overlay, so smoke inside a
+  fire's light, or under a red sky, takes the light's hue.
+- RULED OUT as the repair: the ember law (1 / (1 + Loft) of a flight meets the surface flow). Loft over the burning
+  cells read 0.1 to 0.76, so that share (0.57 to 0.9) leaves the inflow stronger than ordinary wind.
+- SEEN, not changed (the look is the judge's and the owner's): full-strength grass smoke over ground read the same hue
+  and saturation as the lit ground and 1.8 times as bright (smoke 0.535, 0.285, 0.141 against bare 0.286, 0.169,
+  0.079 under a clear sky at tick 2600), so it reads as brighter ground more than as grey smoke.
+- SITE: the Plumes station puts the tar source, the grass patch and both weather banks on one column (x 21). In the
+  wind toward +x their lanes run side by side; after the turn north they stack in one lane, and a cell shows only its
+  dominant material. Judge a grass-against-tar look before the turn. A source that must show its own material stands
+  outside every larger plume (sc_whole_fire's tar source moved for this at 56218593).
+- SITE: the stage and walk maps lie on the Rot. Its choking spores (RM_ToxicSpores) hit wild animals and colonists
+  during a run (17 hits in 800 ticks, 3 on colonists). A bleeding animal or a hurt colonist there is not Ignition's.
+- HARNESS (fixed at 843fa07a): the judge's live look stopped on a station with more than 200 things and voided every
+  look on a paused game (it digested the bridge's per-call operation id).
 """
 from __future__ import annotations
 

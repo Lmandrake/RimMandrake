@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":16257,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044} body_sha256=c34fd7c3745a071e2d633086828e9571636804f4d37eba568369fe9861c4eff5 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":16257,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008} body_sha256=f712851cab2211a719ee2512fb8552b0cdd379b53e0da2217a5091dcbcf8d6a4 -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 166 events in 9 shards · reducer 1
-holder lease run-1796443741, token 12, last active 2026-12-05T04:09:59Z
+version 0.1.0 · stage in_game · 177 events in 10 shards · reducer 1
+holder lease run-1796443741, token 12, last active 2026-12-05T06:59:58Z
 holder session bdb1023f-7498-4386-872a-9a3eaec43015, context 352556 of ceiling 400000
 
-## Last checkpoint (HOLDER.run-1796441183, 2026-12-05T04:03:06Z)
-- done: plume look stays Stage 6 (needs game-up, unchanged); pipeline fix b19e1b2576c3: a bundle member set needs game-up since the bundle began is an outcome, so the bundle ends instead of restarting; fresh-reader test repair 43515a749ce
-- next: next Ignition live pass: judge_beside.py look Ignition live_game --game ArchSmall --scene sc_plumes, then judge the plume
-- ruled out: an offline alpha floor for the plume: the number would be the maker's taste call, which the judge owns
+## Last checkpoint (HOLDER.run-1796443741, 2026-12-05T06:59:46Z)
+- done: plume look sitting: fire smoke leaves its own inflow (7621b0cb, offline case + live row plume_carries_P2), reader wall repair 5893d433, judge live look repaired 843fa07a; ArchSmall at 745c3e1d: 5 scenarios, 333 rows PASS, 12 live rows
+- next: bring the plumes look to the owner at walk stations W1 and Plumes; the Conductor classes the advisory judge refusal 76e53f
+- ruled out: a paint-only cause; the glow being the painted smoke; the ember law as the repair
 
 ## Open findings (11)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -44,8 +44,9 @@ holder session bdb1023f-7498-4386-872a-9a3eaec43015, context 352556 of ceiling 4
   accept: none, an owed design text
   holder: 'FlowWorks: Earth & Water' and 'Ignition: Fire & Air' (adc34f981189)
 
-## Traps (1) — what a reader would otherwise get wrong
+## Traps (2) — what a reader would otherwise get wrong
 - trap:ash-burial-keeps-sand-eligibility (Source/Game/HeatAshSky.cs BuryAt; scenes/sc_ash.py): Ash keeps Moving Dunes' sand eligibility (plan.md §Scope): nothing in the home area, storage, forbidden or reserved is buried. An ash scene stages its stacks out of the home area (OutsideHome fixture); 'nothing buried' on a staged home area is SITE, never MOD (0187fe65 vs b7f57b81).
+- trap:plume-rows-that-only-order-two-readings (scenes/sc_whole_fire.py smoke_follows_P2, plume_carries_P2; scenes/sc_plumes.py station layout (x 21)): smoke_follows_P1/P2 passed while the fire's inflow held all its smoke: a row that orders two readings does not show a plume; read a share of the source's smoke (plume_carries_P2). The Plumes station stacks tar, grass and banks in one lane after the turn: judge grass against tar before it.
 
 ## Causes refuted (0) — do not chase these again
 
@@ -99,6 +100,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 166 events (views/history.md; never read whole)
+- the full history: 177 events (views/history.md; never read whole)
 
-cursor: t=2026-12-05T04:09:59Z.1796443799296534658 (modledger.py since --mod Ignition t=2026-12-05T04:09:59Z.1796443799296534658 prints what changed after this packet)
+cursor: t=2026-12-05T06:59:58Z.1796453998309365766 (modledger.py since --mod Ignition t=2026-12-05T06:59:58Z.1796453998309365766 prints what changed after this packet)
