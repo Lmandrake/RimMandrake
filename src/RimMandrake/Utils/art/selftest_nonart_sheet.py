@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """selftest_nonart_sheet.py — the non-art route accepts a checked non-art sheet and still refuses every art-sheet shape."""
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -19,18 +20,37 @@ def check(c, m):
         FAILS.append(m)
 
 
-REAL = Path(__file__).resolve().parents[4] / "Transient"
-SRC = REAL / "donor_code_creatures_sheet_2026-10-09.html"
+TEMPLATE = NA.SKILL_ASSETS / "sheet_template.html"
+ROWS = ("ROW_A", "ROW_B")
 
 
+def fixture():
+    """A small review sheet built from the review-sheets template, and its decisions. Built here, never read from Transient/
+    (its old fixture, a 2026-10-09 sheet in Transient/, is gone, and the test then SKIPped and passed for nothing)."""
+    html = TEMPLATE.read_text()
+    items = [{"id": r, "group": "g", "label": r.lower(), "effect": "keeps the row " + r + " as it is", "prefill": "keep", "pic": ""} for r in ROWS]
+    html = re.sub(r'(<script id="ITEMS"[^>]*>).*?(</script>)', lambda m: m.group(1) + json.dumps(items) + m.group(2), html, count=1, flags=re.S)
+    dec = {"sheetId": "x", "reviewStatus": {"state": "ruled", "by": "owner", "at": "2026-10-09"},
+           "decisions": {r: {"decision": "keep", "note": "", "prefill": "keep"} for r in ROWS}}
+    return html, dec
+
+
+def write_sprite(path: Path) -> None:
+    """A cut-out sprite (transparent corners, opaque middle): game_art's pixel probe calls it game art."""
+    from PIL import Image
+    im = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    for x in range(16, 48):
+        for y in range(16, 48):
+            im.putpixel((x, y), (200, 120, 40, 255))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    im.save(path)
 
 
 def main():
-    if not SRC.is_file() or not (NA.SKILL_ASSETS / "check_sheet.py").is_file():
-        print("SKIP fixture sheet or check_sheet.py absent")
+    if not TEMPLATE.is_file() or not (NA.SKILL_ASSETS / "check_sheet.py").is_file():
+        print("SKIP review-sheets skill template or check_sheet.py absent (outside this repo)")
         return 0
-    base = SRC.read_text()
-    dec = json.loads(SRC.with_suffix(".decisions.json").read_text())
+    base, dec = fixture()
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
 
@@ -39,24 +59,20 @@ def main():
             dd.mkdir(exist_ok=True, parents=True)
             sp = dd / f"{name}.html"
             sp.write_text(html)
-            # The donor creatures this fixture names left the def dump when the donors retired (2026-10-19), so name-based
-            # game-art detection is blind to them; link the picture folder so the PIXEL probe (cut-out sprite) still sees art.
-            imgs = SRC.with_name(SRC.stem + "_img")
-            if imgs.is_dir() and not (dd / imgs.name).exists():
-                (dd / imgs.name).symlink_to(imgs)
             dj = json.loads(json.dumps(d if d is not None else dec))
             dj["sheetId"] = name
             dp = dd / f"{name}.decisions.json"
             dp.write_text(json.dumps(dj))
             return sp, dp
 
-        # the fixture is a CREATURE sheet: declared non-art it must be refused, because its pictures are game art
-        # (owner card 2026-10-11 — a declaration never exempts game art)
-        sp, dp = put("declared_art_sheet", NA.declare(base))
+        # a sheet whose picture is a cut-out sprite is GAME ART: declared non-art it must be refused
+        # (owner card 2026-10-11 - a declaration never exempts game art)
+        write_sprite(td / "pics" / "sprite.png")
+        art = base.replace("</body>", '<img src="pics/sprite.png"></body>', 1)
+        check(art != base, "fixture: the art sheet carries a picture")
+        sp, dp = put("declared_art_sheet", NA.declare(art))
         ok, msg = NA.verify(sp, dp)
         check(not ok and "GAME ART" in msg, "a game-art sheet declaring itself non-art is refused (" + msg[:60] + ")")
-        import re
-        base = re.sub(r"[\w./-]+\.(?:png|webp)", "", base)       # the same sheet with no pictures: genuinely non-art
         good = NA.declare(base)
         sp, dp = put("ok_sheet", good)
         check(NA.verify(sp, dp)[0], "declared non-art sheet with valid decisions passes")
