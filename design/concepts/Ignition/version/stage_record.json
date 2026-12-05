@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "stage": "in_game",
   "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-12-04T12:54:37-08:00",
+  "since": "2026-12-05T02:50:55-08:00",
   "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
@@ -110,6 +110,24 @@
       "item": "RIMMANDRAKE_ROUTE_IGNITION_VISIT_ONE_FAILURES_BACK",
       "confirmed": {
         "steward_confirms": "read visit_1/SUMMARY.md, rows.jsonl and the three mod fixes: 17/17 checks PASS on 1894db0e/0cff8e86; fixes 5a451250 and d762a805 sound (red at parent, green at fix); 0187fe65 unsound against the locked plan, fixed by this run at b7f57b81 (selftest_ignition 9/9, scenes 18/18, red-seen T_KERNEL_AND_CENSUS); judge-the-judge: the not-met reasons were RECORD GAP (fix readers owed), now written"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "in_game",
+      "at": "2026-12-05T02:50:55-08:00",
+      "by": "BENCH",
+      "why": "steward of visit 2 (run two): all 17 stage-6 checks read PASS on visit 2 (c3c3acdd) and its last rows; fix_readers_owed is empty (b7f57b81 read sound); no undecided bar, no hunt, no shortfall, strange_open 0. The one reason left is build_match: the smoke six-fault repair (36736be2, 213e8382, ed6db5c3, 416cb7c0; item RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK) changed Air.cs, RM_IgnitionMapComponent.cs, SmokePaint.cs and RM_SmokePaint.cs after the walk build 745c3e1d, so all 17 checks must run again on the new build. Re-runs only, game-only: the next visit (in_game -> in_game). No mod-wrong line, no wrong check: nothing filed. The open set (early look fault 1, RIMMANDRAKE_SHOW_IGNITION_PLUME_GREY_DOWNWIND_NOT_GLOW) holds the next counted pass until his second look (RIMMANDRAKE_STAGE_IGNITION_MIDDAY_SAVE_FOR_HIS_SECOND_LOOK: before any counted pass).",
+      "unit": "rm-detached-bench-rimmandrake-route-ignition-visit-two-fai-1796467631",
+      "item": "RIMMANDRAKE_ROUTE_IGNITION_VISIT_TWO_FAILURES_BACK_RUN_TWO",
+      "confirmed": {
+        "steward_confirms": "read maturation.py next Ignition at 8b2b338d: visit 2 exit not_met for 17 build-match re-runs only (rows all PASS, class none); judge-the-judge: all 17 reasons are REAL MISS of kind rerun-not-done caused by a later build, no RECORD GAP, no CRITERION FLAW; the one removed offline assertion since 745c3e1d (GameRulesTests 'a dense bank paints at full strength') encoded the 'flat pink sheet' fault the repair targets and is replaced by per-material bounded/monotonic, never-solid and thins-downwind asserts: not a weakening. Verdict: re-run visit."
       },
       "checks_passed": [
         "order",

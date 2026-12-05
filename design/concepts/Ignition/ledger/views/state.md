@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":17581,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008} body_sha256=55cf0a1639c2cffb3f9ec9503d4051c242fd3078650ca3a8083ee45d9d029c79 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":17913,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105} body_sha256=d82855a76e904cf2e82942482ecf377c4f6e31dedfe2c87354fa8bb7a3e71738 -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 181 events in 10 shards · reducer 1
-holder lease run-1796467536, token 13, last active 2026-12-05T10:47:03Z
+version 0.1.0 · stage in_game · 184 events in 11 shards · reducer 1
+holder lease run-1796467536, token 13, last active 2026-12-05T10:51:01Z
 holder session f62bf2e9-f413-4219-a8ab-4b6e3e9a5f3f, context 499086 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1796443741, 2026-12-05T06:59:46Z)
-- done: plume look sitting: fire smoke leaves its own inflow (7621b0cb, offline case + live row plume_carries_P2), reader wall repair 5893d433, judge live look repaired 843fa07a; ArchSmall at 745c3e1d: 5 scenarios, 333 rows PASS, 12 live rows
-- next: bring the plumes look to the owner at walk stations W1 and Plumes; the Conductor classes the advisory judge refusal 76e53f
-- ruled out: a paint-only cause; the glow being the painted smoke; the ember law as the repair
+## Last checkpoint (HOLDER.run-1796467536, 2026-12-05T10:51:01Z)
+- done: steward of visit 2: all 17 stage-6 checks PASS on visit 2; only build_match re-runs remain after the smoke six-fault repair changed Air.cs, SmokePaint.cs, RM_SmokePaint.cs, RM_IgnitionMapComponent.cs since walk build 745c3e1d; advanced in_game -> in_game (next visit); nothing filed
+- next: run the next in-game visit on the current build after his second look resolves early look fault 1
+- ruled out: a mod-wrong line, a wrong check, a weakened test (the removed dense-bank-full-strength assert encoded the flat-sheet fault)
 
 ## Open findings (11)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -100,6 +100,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 181 events (views/history.md; never read whole)
+- the full history: 184 events (views/history.md; never read whole)
 
-cursor: t=2026-12-05T10:47:03Z.1796467623704353060 (modledger.py since --mod Ignition t=2026-12-05T10:47:03Z.1796467623704353060 prints what changed after this packet)
+cursor: t=2026-12-05T10:51:01Z.1796467861882978372 (modledger.py since --mod Ignition t=2026-12-05T10:51:01Z.1796467861882978372 prints what changed after this packet)

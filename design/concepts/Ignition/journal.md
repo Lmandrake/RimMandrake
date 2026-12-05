@@ -2,12 +2,12 @@
 
 ## The mod as it stands
 
-- **Stage now:** Stage 6, in-game acceptance, since 2026-12-04 12:54 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 6, in-game acceptance, since 2026-12-05 2:50 AM PST (`version/stage_record.json`).
 - **Version:** 0.1.0, first version under Evidence-for-Ask.
 - **Bars:** See [the player sheet](sheet.md) and [the test table](version/test_table.md).
 - **Open questions for him:** None. The December scope is his ruling. The record names the delegated root,
   flagship, ash implementation, local fire weather and the black-ground retreat decision.
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-04 12:54 PM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 2:50 AM PST).
 
 ## History
 
@@ -100,4 +100,13 @@ gate signed the unchanged tree and sheet, and the launcher accepted Lock.
 - Steward confirms: read visit_1/SUMMARY.md, rows.jsonl and the three mod fixes: 17/17 checks PASS on 1894db0e/0cff8e86; fixes 5a451250 and d762a805 sound (red at parent, green at fix); 0187fe65 unsound against the locked plan, fixed by this run at b7f57b81 (selftest_ignition 9/9, scenes 18/18, red-seen T_KERNEL_AND_CENSUS); judge-the-judge: the not-met reasons were RECORD GAP (fix readers owed), now written
 - Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-03 6:01 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-03 6:01 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-05 2:50 AM PST, stage change: In-game acceptance (Stage 6) to In-game acceptance (Stage 6) (by BENCH)
+
+- Why: steward of visit 2 (run two): all 17 stage-6 checks read PASS on visit 2 (c3c3acdd) and its last rows; fix_readers_owed is empty (b7f57b81 read sound); no undecided bar, no hunt, no shortfall, strange_open 0. The one reason left is build_match: the smoke six-fault repair (36736be2, 213e8382, ed6db5c3, 416cb7c0; item RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK) changed Air.cs, RM_IgnitionMapComponent.cs, SmokePaint.cs and RM_SmokePaint.cs after the walk build 745c3e1d, so all 17 checks must run again on the new build. Re-runs only, game-only: the next visit (in_game -> in_game). No mod-wrong line, no wrong check: nothing filed. The open set (early look fault 1, RIMMANDRAKE_SHOW_IGNITION_PLUME_GREY_DOWNWIND_NOT_GLOW) holds the next counted pass until his second look (RIMMANDRAKE_STAGE_IGNITION_MIDDAY_SAVE_FOR_HIS_SECOND_LOOK: before any counted pass).
+- Checks passed: order, by, version, hold.
+- Steward confirms: read maturation.py next Ignition at 8b2b338d: visit 2 exit not_met for 17 build-match re-runs only (rows all PASS, class none); judge-the-judge: all 17 reasons are REAL MISS of kind rerun-not-done caused by a later build, no RECORD GAP, no CRITERION FLAW; the one removed offline assertion since 745c3e1d (GameRulesTests 'a dense bank paints at full strength') encoded the 'flat pink sheet' fault the repair targets and is replaced by per-material bounded/monotonic, never-solid and thins-downwind asserts: not a weakening. Verdict: re-run visit.
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-04 12:54 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-04 12:54 PM PST).
 - Record: `version/stage_record.json`.

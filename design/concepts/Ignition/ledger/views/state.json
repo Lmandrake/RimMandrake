@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "f19111af6eedfefb21f05844cea7da1b910c30195fdec1335bbad53425ddf484",
+  "body_sha256": "f622062003ba6b73a5f76273aa6c334055eacb072512ca2657dc60818888f0c4",
   "reducer": 1,
   "shards": {
    "BACKFILL": 52164,
-   "DISPATCH": 17581,
+   "DISPATCH": 17913,
    "HOLDER.run-1796262080": 2188,
    "HOLDER.run-1796403488": 3713,
    "HOLDER.run-1796416660": 2705,
@@ -12,7 +12,8 @@
    "HOLDER.run-1796425807": 3672,
    "HOLDER.run-1796438194": 1359,
    "HOLDER.run-1796441183": 2044,
-   "HOLDER.run-1796443741": 4008
+   "HOLDER.run-1796443741": 4008,
+   "HOLDER.run-1796467536": 1105
   }
  },
  "state": {
@@ -218,11 +219,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1796443741",
-   "done": "plume look sitting: fire smoke leaves its own inflow (7621b0cb, offline case + live row plume_carries_P2), reader wall repair 5893d433, judge live look repaired 843fa07a; ArchSmall at 745c3e1d: 5 scenarios, 333 rows PASS, 12 live rows",
-   "next": "bring the plumes look to the owner at walk stations W1 and Plumes; the Conductor classes the advisory judge refusal 76e53f",
-   "ruled_out": "a paint-only cause; the glow being the painted smoke; the ember law as the repair",
-   "ts": "2026-12-05T06:59:46Z"
+   "by": "HOLDER.run-1796467536",
+   "done": "steward of visit 2: all 17 stage-6 checks PASS on visit 2; only build_match re-runs remain after the smoke six-fault repair changed Air.cs, SmokePaint.cs, RM_SmokePaint.cs, RM_IgnitionMapComponent.cs since walk build 745c3e1d; advanced in_game -> in_game (next visit); nothing filed",
+   "next": "run the next in-game visit on the current build after his second look resolves early look fault 1",
+   "ruled_out": "a mod-wrong line, a wrong check, a weakened test (the removed dense-bank-full-strength assert encoded the flat-sheet fault)",
+   "ts": "2026-12-05T10:51:01Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -314,7 +315,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 181,
+  "events": 184,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -655,7 +656,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-05T10:47:03Z",
+   "last": "2026-12-05T10:51:01Z",
    "lease": "run-1796467536",
    "released": false,
    "token": 13
@@ -687,7 +688,8 @@
    "HOLDER.run-1796425807",
    "HOLDER.run-1796438194",
    "HOLDER.run-1796441183",
-   "HOLDER.run-1796443741"
+   "HOLDER.run-1796443741",
+   "HOLDER.run-1796467536"
   ],
   "spend_tokens": 0,
   "spend_usd": 0.0,
