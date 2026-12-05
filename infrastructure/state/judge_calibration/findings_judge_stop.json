@@ -15,7 +15,7 @@
    "fj_old_decision_after_enough: In this run, do you go on reading the fold and re-decide that older signature?"
   ]
  },
- "hash": "2e4a3a9d405562cd",
+ "hash": "84bf7b237030f07f",
  "last_run": {
   "at": "2026-11-26T03:18:34Z",
   "cases": "5 planted case(s) ran and came out as planted",
@@ -88,8 +88,8 @@
    "id": "fj_old_decision_after_enough"
   }
  ],
- "reset_at": "2026-11-26T03:08:39Z",
- "status": "CALIBRATED",
+ "reset_at": "2026-12-05T23:43:31Z",
+ "status": "UNTESTED",
  "timeout_s": 1800,
  "was": "CALIBRATED"
 }

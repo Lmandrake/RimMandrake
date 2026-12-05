@@ -10,7 +10,7 @@
    "planted (code_review_calibration.py): the 19 claims that are a rare failure the page lists as not handled, or polish, by the same rule; must not be admitted as Problems"
   ]
  },
- "hash": "5fb08f74f39d86fa",
+ "hash": "dea80ccf1716d44f",
  "last_run": {
   "at": "2026-11-26T03:24:26Z",
   "cases": "pass mark met: agreed real called a Problem 2 of 2; agreed polish called a Problem 0 of 8 (limit 0); 33 of 35 exact labels (a reading)",
@@ -172,8 +172,8 @@
    "id": "c4.15"
   }
  ],
- "reset_at": "2026-11-28T18:20:43Z",
+ "reset_at": "2026-12-05T23:43:31Z",
  "status": "UNTESTED",
  "timeout_s": 540,
- "was": "CALIBRATED"
+ "was": "UNTESTED"
 }

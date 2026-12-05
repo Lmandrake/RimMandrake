@@ -15,7 +15,7 @@
    "planted (art_calibration.py): variant_RM_DecayDrake_p3, the same art made plain but legible: B2 does not refuse it"
   ]
  },
- "hash": "7d75779c49ac6d33",
+ "hash": "5e9f78271ec137b6",
  "last_run": {
   "at": "2026-11-26T11:37:37Z",
   "cases": "16 planted case(s) ran and came out as planted",
@@ -1053,8 +1053,8 @@
    "id": "variant_RM_DecayDrake_p3"
   }
  ],
- "reset_at": "2026-11-30T01:22:23Z",
+ "reset_at": "2026-12-05T23:43:31Z",
  "status": "UNTESTED",
  "timeout_s": 2400,
- "was": "CALIBRATED"
+ "was": "UNTESTED"
 }
