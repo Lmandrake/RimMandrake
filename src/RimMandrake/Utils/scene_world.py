@@ -314,7 +314,7 @@ class RealWorld(object):
         gl, hg = _import("game_lock", RIMFLOW), _import("host_guard", RIMFLOW)
         with_owner = with_owner.strip() if isinstance(with_owner, str) and with_owner.strip() else None
         q = gl.query(letter, pipe=not with_owner)   # his words pass the pipe hold; claim still reads the store
-        if q["state"] == "HELD" and q["code"] != gl.EX_HIS:
+        if q["state"] == "HELD" and q["code"] == gl.EX_HELD:   # never past his hold, nor past a hold store not read
             cur, _problem = gl.driver_lock._read(gl.lock_path(letter))
             mine = os.environ.get(hg.ENV_GEN) and cur and str(cur.get("generation")) == os.environ[hg.ENV_GEN]
             # a take of this clone's window is ours to drive under; the take of another scene of this clone is not: it ends with it

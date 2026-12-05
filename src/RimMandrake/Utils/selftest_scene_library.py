@@ -121,6 +121,32 @@ def test_open_refuses_owner_hold_under_an_inherited_take():
             must(f.read() == take and W.released == 0, "the inherited take was changed")
 
 
+def test_open_unreadable_hold_store_does_not_inherit_a_take():
+    """Codex review 2026-11-24 (blind_hold_check_inherits_lock): under an inherited take, a lock query that could not rule
+    out his hold (HELD, exit 2: the hold store was unreadable) was read as "drives under the take" and the scene connected."""
+    W = world()
+    gl = scene_world._import("game_lock", scene_world.RIMFLOW)
+    with tempfile.TemporaryDirectory() as d:
+        lock = os.path.join(d, "driver.json")
+        take = json.dumps({"identity": gl.driver_lock.my_identity(), "seat": "BENCH", "generation": 7,
+                           "purpose": "window take"})
+        with open(lock, "w", encoding="utf-8") as f:
+            f.write(take)
+        blind = {"state": "HELD", "code": gl.EX_BLIND, "mine": True, "line": "the hold store could not be read"}
+        with patch.object(gl, "lock_path", return_value=lock), patch.object(gl, "query", return_value=blind):
+            W.lock_take = scene_world.RealWorld().lock_take
+            with patch.object(W, "connect", side_effect=AssertionError("scene connected with his hold unread")) as connect:
+                try:
+                    scene.open("ArchSmall")
+                except scene.Fault as e:
+                    must(e.name == "COULD_NOT_LOOK", "the wrong fault: %s" % e)
+                else:
+                    raise AssertionError("a scene opened with his hold unread")
+                connect.assert_not_called()
+        with open(lock, encoding="utf-8") as f:
+            must(f.read() == take and W.released == 0, "the inherited take was changed")
+
+
 def test_open_refuses_session_open():
     W = world()
     held = json.dumps({"pid": W.game.pid, "stamps": [], "session": {"id": "scn_other", "driver": {"pid": 9}, "script": "x", "calm": False}})
@@ -1373,7 +1399,7 @@ def main():
               test_run_lost_reply_is_recovered_by_request_id, test_raw_undeclared_tool_marks_the_process_and_a_new_session_carries_it,
               test_accept_refuses_a_dirty_tree_and_an_older_layer, test_explore_run_is_explored,
               test_help_prints_ten_names_and_each_built_page_matches_its_signature]
-    more = [t_wsl_calls_pass_no_shell, t_wsl_reaches_the_bridge_through_a_relay, t_a_refusal_changes_nothing, t_accept_game_names_the_free_game, t_accept_ignores_the_mod_ledger, test_open_refuses_owner_hold_under_an_inherited_take,
+    more = [t_wsl_calls_pass_no_shell, t_wsl_reaches_the_bridge_through_a_relay, test_open_unreadable_hold_store_does_not_inherit_a_take, t_a_refusal_changes_nothing, t_accept_game_names_the_free_game, t_accept_ignores_the_mod_ledger, test_open_refuses_owner_hold_under_an_inherited_take,
             test_run_unreadable_thing_target_stops_as_unknown, test_run_lost_reply_passes_the_pending_guard,
             test_run_true_at_start_plays_no_tick, test_run_limit_is_not_a_hit, test_fake_run_limit_before_first_track_sample, test_run_dead_member_stays_in_group_as_gone,
             test_run_stalled_clock_is_cancelled, test_run_bind_refusal_is_by_name, test_raw_refuses_unknown_tool, test_raw_refuses_bad_args,
