@@ -27,4 +27,7 @@ Worker: detached BENCH run, clone RIMMANDRAKE_SEAL_FRESH_READ_WHEN_REPAIR_LANDS_
 
 ## Outcome
 
-(written after the fresh read and close)
+Both members closed at e31e3374f4 (polish 4b2f64160e). Fresh read of 4b2f64160e sealed: PoleGeometryTable.cs PASS,
+selftest_gss_span_ends_on_insulators.py TEST GAP (middle points) and wire_pole_art.py FIX (--rewire wrote art before measuring
+it), both repaired by the reader at 2f604edd19; fresh_read_beside.py FLAGGED from an earlier read, so not read again.
+Not done here: deploy of the rebuilt GSS DLL to a game, and his look at walk station 39.
