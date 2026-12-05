@@ -106,7 +106,7 @@ def t_parallel_calls_hold_once():
     def together(path, *args, **kwargs):
         if path == marks:
             # Both calls reach the directory setup before either can write the mark.
-            calls.wait(timeout=10)
+            calls.wait(timeout=10)  # budget: danger=a thread that never reaches the barrier hangs the selftest; evidence=Barrier.wait with no timeout blocks forever; longest=0s (one measured run)
         return makedirs(path, *args, **kwargs)
 
     with patch.dict(os.environ, RM_FIRST_LINE_MARKS=marks), patch.object(os, "makedirs", together):
