@@ -58,12 +58,12 @@ def marks():
 def main():
     import scene
     game = scene.LAUNCH.get("game") or "ArchSmall"
-    # the contract needs one staged anchor: a granite chunk in the map's corner, outside every station
+    # the contract needs one staged anchor: a granite wall cell in the map corner, outside every station
     con = K.standard_contract("Ignition second-look grid: load, mark and capture (a look save, no bar)", ["corner_chunk"], ticks=1)
     log = {}
     with scene.open(game, contract=con, needs={"mods": [K.S.MOD], "map": SAVE, "calm": "standard"}) as s:
         log["at_load"] = fields(s)
-        s.stage(station=None, things={"corner_chunk": dict(thing="ChunkGranite", at=(1, 1), faction="none")})
+        s.stage(station=None, things={"corner_chunk": dict(thing="Wall", at=(1, 2), stuff="BlocksGranite", faction="none")})
         print("AT_LOAD %s" % json.dumps({k: (v["head"][:3] if isinstance(v, dict) else v) for k, v in log["at_load"].items()}), flush=True)
         log["shot_at_load"] = str(getattr(s.shot(rect=(4, 100, 60, 44), name="A2_at_load_before_any_tick", zoom=ZOOM), "path", ""))
         log["kill"] = str(s.raw("jawa/kill_hostiles"))[:300]
