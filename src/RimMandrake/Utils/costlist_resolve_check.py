@@ -104,6 +104,8 @@ def xp(doc, path):
     """XPath over the combined <Defs>. The common `Defs/Type[defName="X"]...` form goes through a defName index
     (exact same result, far faster on a 25k-def document); everything else is real XPath."""
     path = path.strip()
+    if '|' in path:
+        return doc.xpath(path if path.startswith('/') else '/' + path)
     m = FAST.match(path)
     if m and '[' not in m.group(3)[:1] and not m.group(3).startswith('/..'):
         if _INDEX['map'] is None or _INDEX['doc'] is not doc:

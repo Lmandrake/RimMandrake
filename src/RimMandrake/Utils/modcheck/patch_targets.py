@@ -94,8 +94,8 @@ def mod_index(roots=MOD_ROOTS, src=REPO_SRC, game_data=GAME_DATA) -> list[dict]:
     return out
 
 
-def defs_dirs(moddir: Path) -> list[Path]:
-    """The Defs folders the game would read for VERSION: LoadFolders.xml when present, else the
+def content_roots(moddir: Path) -> list[Path]:
+    """The content roots for VERSION: LoadFolders.xml when present, else the
     conventional root / <ver> / Common."""
     moddir = Path(moddir)
     lf = moddir / "LoadFolders.xml"
@@ -110,7 +110,11 @@ def defs_dirs(moddir: Path) -> list[Path]:
             bases = []
     if not bases:
         bases = [moddir, moddir / VERSION, moddir / "Common"]
-    return [b / "Defs" for b in bases if (b / "Defs").is_dir()]
+    return bases
+
+
+def defs_dirs(moddir: Path) -> list[Path]:
+    return [root / "Defs" for root in content_roots(moddir) if (root / "Defs").is_dir()]
 
 
 # ---------------------------------------------------------------- where does a def live?
@@ -339,8 +343,8 @@ class Replay:
 
 def patch_files(moddir: Path) -> list[Path]:
     out = []
-    for d in defs_dirs(moddir):
-        p = d.parent / "Patches"
+    for root in content_roots(moddir):
+        p = root / "Patches"
         if p.is_dir():
             out += sorted(p.rglob("*.xml"))
     return out

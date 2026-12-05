@@ -510,9 +510,13 @@ def o_manifest(c):
         bad.append("no rows")
     else:
         probed = set(suite_rows(c.mod_dir))
-        extra = set(rows) - probed
+        declared = set(rows)
+        extra = declared - probed
         if extra:
             bad.append("%d manifest row(s) the suite does not declare: %s" % (len(extra), sorted(extra)[:8]))
+        missing = probed - declared
+        if missing:
+            bad.append("%d suite row(s) absent from the manifest: %s" % (len(missing), sorted(missing)[:8]))
     inf = set(man.get("inferred_ok") or ())
     if inf - set(rows):
         bad.append("inferred_ok names rows not in the manifest: %s" % sorted(inf - set(rows))[:8])

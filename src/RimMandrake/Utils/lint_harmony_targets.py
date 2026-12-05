@@ -414,8 +414,11 @@ def resolve_type(index, name, usings):
     types, simple = index["types"], index["by_simple"]
     if name in types:
         return [name]
-    last = name.split(".")[-1]
-    cands = simple.get(last, []) + (simple.get(name, []) if "." in name else [])
+    if "." in name:
+        qualified = {name, *(ns + "." + name for ns in usings)}
+        return [c for c in simple.get(name.rsplit(".", 1)[-1], [])
+                if c.replace("+", ".") in qualified]
+    cands = simple.get(name, [])
     if not cands:
         return []
     pref = [c for c in cands if types[c]["ns"] in usings or c.rsplit(".", 1)[0] in usings]

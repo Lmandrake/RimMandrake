@@ -28,6 +28,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_packageid_index import read_about as _read_about  # noqa: E402
 from game_paths import GAME_DATA, LOCAL_MODS, MODS_CONFIG, WORKSHOP as _WORKSHOP  # noqa: E402
 
+from rimworld_loadset import resolve_load_folders  # noqa: E402
+
 WORKSHOP = Path(_WORKSHOP)
 MODSCONFIG = Path(MODS_CONFIG)
 # the loader's version: RimWorldReferenceVersion in src/Directory.Build.props (game_version.reference()), never a literal
@@ -83,12 +85,16 @@ def discover_mod_dirs() -> dict[str, Path]:
     return found
 
 
-def content_dirs(mod_dir: Path, kind: str) -> list[Path]:
-    """Version-folder resolution: root/<kind> plus <version>/<kind>.
+def content_dirs(mod_dir: Path, kind: str, active: list[str]) -> list[Path]:
+    """Resolve LoadFolders.xml, or scan root/<kind> plus <version>/<kind>.
 
     RimWorld loads the root folder AND the folder matching the running version.
     Scanning 1.4 and 1.5 too would double-count defs that were later revised.
     """
+    if (mod_dir / "LoadFolders.xml").is_file():
+        roots = resolve_load_folders(str(mod_dir), GAME_VERSION, set(active))
+        return [Path(root) / kind for root in roots if (Path(root) / kind).is_dir()]
+
     out: list[Path] = []
     root = mod_dir / kind
     if root.is_dir():
@@ -200,7 +206,7 @@ def skill_and_chemical_defnames(mod_dirs: dict[str, Path], active: list[str]) ->
         d = mod_dirs.get(pid)
         if not d:
             continue
-        for defdir in content_dirs(d, "Defs"):
+        for defdir in content_dirs(d, "Defs", active):
             for dirpath, _dn, filenames in os.walk(defdir):
                 for fn in filenames:
                     if not fn.lower().endswith(".xml"):
@@ -281,7 +287,7 @@ def build_texture_index(mod_dirs: dict[str, Path], active: list[str]) -> dict[st
         if not d:
             return []
         pairs = []
-        for texdir in content_dirs(d, "Textures"):
+        for texdir in content_dirs(d, "Textures", active):
             for dirpath, _dn, filenames in os.walk(texdir):
                 for fn in filenames:
                     if not fn.lower().endswith(".png"):
@@ -326,7 +332,7 @@ def main() -> int:
         d = mod_dirs.get(pid)
         if not d:
             continue
-        files = candidate_xml(content_dirs(d, "Defs"))
+        files = candidate_xml(content_dirs(d, "Defs", active))
         if not files:
             continue
         with ThreadPoolExecutor(max_workers=16) as ex:
