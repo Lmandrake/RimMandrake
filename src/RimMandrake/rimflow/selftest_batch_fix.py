@@ -180,7 +180,7 @@ def t_a_look_fault_beside_a_live_driver_starts_the_fix():
     RIMMANDRAKE_START_EARLY_LOOK_FAULT_FIX_THE_SAME_DAY_NO_HOLD): an early-look fault that he names while the visit's
     in-game driver is live starts the batch fix beside that driver at once, not after the driver's pass ends (on
     2026-12-04 the fix started 14.5 h after the look). The driver's pass goes on. No share starts on the faulty build.
-    A look with no fault, an open ticket alone, and a batch fix already live start nothing more."""
+    A look with no fault, an open ticket alone, and any other writer already live start nothing more."""
     look = {"source": "early_look", "ref": "early look fault 1", "blocks": True, "what": "the smoke is grey"}
     tick = {"source": "ticket", "ref": "RIMMANDRAKE_FIX_WMOD_FLOW_ZERO", "blocks": True, "what": "open item"}
     cfg = {"ingame_enabled": True, "ingame_share": True, "ingame_cap_tokens": 1, "max_live": 3}
@@ -198,7 +198,9 @@ def t_a_look_fault_beside_a_live_driver_starts_the_fix():
     beside = (go is False and ds == ["batch_fix"] and r.get("open_set") == ["early look fault 1",
                                                                           "RIMMANDRAKE_FIX_WMOD_FLOW_ZERO"]
               and "rm-drive" in said[0][1] and "do not deploy" in said[0][-1])
-    nothing = [tick_([])[1], tick_([tick])[1], tick_([look], live=("rm-drive", "rm-batch-fix"))[1]]
+    nothing = [tick_([])[1], tick_([tick])[1],
+               tick_([look], live=("rm-drive", "rm-batch-fix"))[1],
+               tick_([look], live=("rm-drive", "rm-route-steward"))[1]]
     quiet = all("batch_fix" not in d for d in nothing)
     return beside and quiet, (go, ds, r.get("open_set"), said[:1], nothing)
 

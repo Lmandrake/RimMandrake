@@ -239,13 +239,13 @@ def t_each_open_fault_shows_its_hours(root):
     look with no fault show nothing."""
     import datetime as _dt
     rec = dict(SAVED, faults=[{"at": "2026-12-04T13:41:00Z", "said": "the smoke is grey"},
-                              {"at": "2026-12-04T13:41:00Z", "said": "the tab text is cut off"}])
+                              {"at": "2026-12-04T15:41:00Z", "said": "the tab text is cut off"}])
     make(root, plan=MARKED, record=rec, stage="in_game")
     now = _dt.datetime(2026, 12, 4, 17, 11, tzinfo=_dt.timezone.utc).timestamp()      # 3.5 h after 13:41Z
     lines = EL.page_lines(root, MOD, now=now)
-    check(len(lines) == 2 and all("3.5 h" in x for x in lines) and "smoke is grey" in lines[0]
-          and "tab text" in lines[1], "one page line per open fault, with its hours (%s)" % lines)
-    make(root, plan=MARKED, record=dict(rec, resolved={"at": "2026-12-04T15:00:00Z", "sha": "abc1234"}),
+    check(len(lines) == 2 and "3.5 h" in lines[0] and "smoke is grey" in lines[0]
+          and "1.5 h" in lines[1] and "tab text" in lines[1], "one page line per open fault, with its hours (%s)" % lines)
+    make(root, plan=MARKED, record=dict(rec, resolved={"at": "2026-12-04T16:00:00Z", "sha": "abc1234"}),
          stage="in_game")
     check(EL.page_lines(root, MOD, now=now) == [], "a resolved fault gives no page line")
     make(root, plan=MARKED, record=SAVED, stage="in_game")
