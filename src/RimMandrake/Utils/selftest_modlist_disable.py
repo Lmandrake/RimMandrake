@@ -10,9 +10,11 @@ import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import modset_builder as MB  # noqa: E402
 import modlist_swap as S  # noqa: E402
 import zoom_guard as Z  # noqa: E402
 
@@ -61,7 +63,8 @@ def run(names, ids, apply_it=True, installed=INSTALLED):
         before = open(live, encoding="utf-8").read()
         S.LIVE, S.STORE = live, os.path.join(d, "store")
         os.makedirs(S.STORE)
-        rc = S.disable(names, apply_it, installed=installed)
+        with patch.object(MB, "game_version", return_value="1.6.4871 rev590"):
+            rc = S.disable(names, apply_it, installed=installed)
         after = open(live, encoding="utf-8").read()
         return rc, live_ids(live), after != before, after
 
@@ -77,7 +80,7 @@ def t_disable():
            "the instance: --disable %s --apply leaves a list that lacks it and its dependents: %s" % (X, ids))
         ok("ludeon.rimworld.odyssey" in ids and "ludeon.rimworld.royalty" in ids and Z.ZOOM in ids,
            "every DLC and the zoom mod stay on")
-        ok("<knownExpansions>" in text and "<version>1.6</version>" in text, "only activeMods is rewritten")
+        ok("<knownExpansions>" in text and "<version>1.6</version>" in text, "with the same major.minor, only activeMods is rewritten")
         rc, ids, wrote, _ = run([X], BASE, apply_it=False)
         ok(rc == 0 and not wrote and X in ids, "without --apply nothing is written (a plan)")
         rc, ids, wrote, _ = run(["FlowWorks"], BASE)

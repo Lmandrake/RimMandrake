@@ -357,6 +357,9 @@ def write_live(ids, tag):
     arch = snapshot()
     tmp = LIVE + ".%s.tmp" % tag
     tree.write(tmp, encoding="utf-8", xml_declaration=True)
+    have = stamp_live(tmp)
+    if have:
+        print("  version  : %s, the version of the game that reads it" % have)
     os.replace(tmp, LIVE)
     return arch
 

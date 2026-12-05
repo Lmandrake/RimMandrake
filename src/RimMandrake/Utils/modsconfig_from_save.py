@@ -72,6 +72,18 @@ def list_version(save_version):
     return line, "the save records %s and this game runs %s: the list carries %s" % (save_version, line, line)
 
 
+def is_live_config(path):
+    from game_paths import MODS_CONFIG, win_to_wsl
+
+    live = win_to_wsl(MODS_CONFIG) if os.name != "nt" else MODS_CONFIG
+    if os.path.normcase(os.path.realpath(path)) == os.path.normcase(os.path.realpath(live)):
+        return True
+    try:
+        return os.path.samefile(path, live)
+    except FileNotFoundError:
+        return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("save")
@@ -99,6 +111,9 @@ def main():
     if not a.out:
         print("\nreport only. --out FILE.xml to write a ModsConfig.")
         return 0
+
+    if is_live_config(a.out):
+        sys.exit("REFUSING: --out points to the live ModsConfig.xml. Choose a separate output file.")
 
     version, note = list_version(d["gameVersion"])
     if note:

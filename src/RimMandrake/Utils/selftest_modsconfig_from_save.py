@@ -24,9 +24,11 @@ def check(ok, msg):
         FAILS.append(msg)
 
 
-def run(save, out, steamapps):
+def run(save, out, steamapps, userdata=None):
     env = {k: v for k, v in os.environ.items() if not k.startswith(("RM_GAME_", "GABP_"))}
     env.update(RM_STEAMAPPS=steamapps, PYTHONDONTWRITEBYTECODE="1")
+    if userdata is not None:
+        env["RM_GAME_USERDATA"] = userdata
     r = subprocess.run([sys.executable, TOOL, save, "--out", out], env=env, capture_output=True, text=True, timeout=120)
     text = open(out, encoding="utf-8").read() if os.path.exists(out) else ""
     m = re.search(r"<version>([^<]*)</version>", text)
@@ -60,6 +62,20 @@ def main():
     check(r.returncode == 0 and v == "1.6.4871 rev590" and "could not be read" in r.stdout + r.stderr,
           "no game version readable: the save's own stamp, and the tool says it could not read the game (got %r; %s)" % (
               v, (r.stdout + r.stderr).strip()[-200:]))
+
+    userdata = os.path.join(tmp, "userdata")
+    config = os.path.join(userdata, "Config")
+    os.makedirs(config)
+    live = os.path.join(config, "ModsConfig.xml")
+    original = "<ModsConfigData><activeMods><li>owner.mod</li></activeMods></ModsConfigData>"
+    with open(live, "w", encoding="utf-8") as f:
+        f.write(original)
+    r, _ = run(save, live, steam, userdata)
+    with open(live, encoding="utf-8") as f:
+        unchanged = f.read() == original
+    check(r.returncode != 0 and unchanged and "live" in r.stderr.lower(),
+          "--out refuses the live ModsConfig and preserves its bytes (exit %d, unchanged %s)" % (
+              r.returncode, unchanged))
 
     print(("PASS" if not FAILS else "FAIL") + " selftest_modsconfig_from_save: %d failed" % len(FAILS))
     return 1 if FAILS else 0

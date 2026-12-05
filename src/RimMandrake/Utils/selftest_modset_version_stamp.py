@@ -70,7 +70,30 @@ def swapped(file_version, game_version):
     return ET.parse(live).getroot().findtext("version")
 
 
+def enabled_from_old_config():
+    import xml.etree.ElementTree as ET
+    from unittest.mock import patch
+
+    import modlist_swap as ms
+
+    with tempfile.TemporaryDirectory(prefix="ms_enable_stamp_") as d:
+        live = os.path.join(d, "ModsConfig.xml")
+        with open(live, "w", encoding="utf-8") as f:
+            f.write(OLD % "1.6.4871 rev590")
+        requested = "mandrake.rm.foo"
+        with patch.multiple(ms, LIVE=live, STORE=d, FULL=os.path.join(d, "full.xml")), \
+                patch.object(ms, "is_mod_folder", return_value=False), \
+                patch.object(mb, "package_closure", return_value=([requested], [])), \
+                patch.object(mb, "game_version", return_value="1.7.5028 rev893"):
+            rc = ms.enable([requested], True)
+        root = ET.parse(live).getroot()
+        version = root.findtext("version")
+        check(rc == 0 and requested in ms.mods(live) and version == "1.7.5028 rev893",
+              "--enable --apply keeps the added mod on the next 1.7 load (exit %d, stamp %s)" % (rc, version))
+
+
 def main():
+    enabled_from_old_config()
     v = swapped("1.6.4871 rev590", "1.7.5028 rev893")
     check(v == "1.7.5028 rev893", "modlist_swap: a 1.6-stamped stored list swapped in for a 1.7 game reads 1.7 (%s)" % v)
     v = swapped("1.6.4871 rev590", None)
