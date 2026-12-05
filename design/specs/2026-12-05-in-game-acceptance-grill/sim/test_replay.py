@@ -84,8 +84,15 @@ def main(argv=None):
         if not ok:
             fails.append(name)
 
-    e1 = key(ctx, "0cff8e8624a", "c3c3acddd83")
-    expect("E1", len(e1), ALL17, "visit_2/SUMMARY.md: 17 of 17 to run at 3:15 PM PST")
+    def expect_all(name, sha, back, src):
+        expected = set(ctx.tests_at(sha))
+        actual = set(back)
+        expect(name, (len(actual), sorted(expected - actual), sorted(actual - expected)),
+               (ALL17, [], []), src + " (count, missing IDs, unexpected IDs)")
+
+    e1_sha = "c3c3acddd83"
+    e1 = key(ctx, "0cff8e8624a", e1_sha)
+    expect_all("E1", e1_sha, e1, "visit_2/SUMMARY.md: 17 of 17 to run at 3:15 PM PST")
     for name, sha, not_pass, scen in (("E2", "0cff8e8624a", {"sc_breathing"}, {"dn_calm_air"}),
                                       ("E3", "4032ad37109", {"sc_whole_fire"}, {"dn_turn_north"})):
         back = R.stage_to_run(ctx, key, ctx.parent(sha), sha, not_pass)
@@ -98,8 +105,9 @@ def main(argv=None):
               else "DISAGREES: finding F1, an edit of a scene's own decide() reads untouched; --strict counts it"))
     if a.medians:
         medians(a.medians)
-    e5 = R.keyed_from_rows(ctx, key, R.carried_visit_rows(ctx, 2), "7621b0cb0d5")
-    expect("E5", len(e5), ALL17, "the item's note: 17 of 17 after the smoke fix")
+    e5_sha = "7621b0cb0d5"
+    e5 = R.keyed_from_rows(ctx, key, R.carried_visit_rows(ctx, 2), e5_sha)
+    expect_all("E5", e5_sha, e5, "the item's note: 17 of 17 after the smoke fix")
     print("selftest: %s (%d of %d fail)%s" % ("PASS" if not fails else "FAIL", len(fails), 5 if a.strict else 4,
                                              " planted=%s" % a.planted if a.planted else ""))
     return 0 if not fails else 1
