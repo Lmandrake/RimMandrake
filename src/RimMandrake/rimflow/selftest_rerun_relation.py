@@ -2133,6 +2133,29 @@ def t_part_file_follows_what_the_other_declared_csharp_calls():
     ok(name + ": the declared part itself still touches", set(got.values()) == {"touched"}, got)
 
 
+    tuning = "src/RimMandrake/Planted/Source/Tuning.cs"
+    checks = {tid: parts + [tuning + "::Other"] for tid, parts in ck.items()}
+    tr, _, tests = _part_tree(checks)
+    try:
+        tr.edit(H, "Spot() + Settings.alpha", "Spot() + Settings.Read()")
+        tr.edit(S, "    static int Reset()", "    static int Read() { return Tuning.Value(); }\n    static int Reset()")
+        tr.write(tuning, """namespace P {
+class Tuning {
+    static int Value() { return 8; }
+    static int Other() { return 9; }
+}
+}
+""")
+        old = tr.commit("Fire reaches Tuning.Value through Settings.Read")
+        tr.edit(tuning, "return 8;", "return 10;")
+        tr.commit("change only the member reached through two part files")
+        got = _states(relate(tr, all_rows(old, tests), tests), checks)
+        ok(name + ": cross-file calls through two part-declared files reach the changed member",
+           got == {"x": "touched", "y": "untouched"}, got)
+    finally:
+        tr.close()
+
+
 def t_changed_member_no_check_declares_is_listed():
     name = "changed-member-no-check-declares-is-listed"
     ck = {"fire": [H + "::Fire", S + "::~"], "rain": [H + "::Rain"]}
