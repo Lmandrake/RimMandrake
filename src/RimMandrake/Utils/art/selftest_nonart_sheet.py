@@ -6,10 +6,12 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import nonart_sheet as NA  # noqa: E402
+import serve_gated as SERVE  # noqa: E402
 
 FAILS = []
 
@@ -76,6 +78,17 @@ def main():
         good = NA.declare(base)
         sp, dp = put("ok_sheet", good)
         check(NA.verify(sp, dp)[0], "declared non-art sheet with valid decisions passes")
+        # Give the synthetic sheet a complete pre-review so only server startup needs a stub.
+        record = SERVE.PR.init(sp, "judge:selftest")
+        prereview = json.loads(record.read_text())
+        prereview["caught"] = "nothing"
+        for row in prereview["rows"].values():
+            row["verdict"] = "OK"
+        record.write_text(json.dumps(prereview))
+        argv = ["--no-open", "--sheet", str(sp), "--decisions", str(dp)]
+        with patch.object(SERVE, "serve_with_followed_guard", return_value=0) as serve:
+            rc = SERVE.main(argv)
+        check(rc == 0 and serve.called, "serve_gated hands a checked non-art sheet to the server")
         sp, dp = put("undeclared_sheet", base)
         ok, msg = NA.verify(sp, dp)
         check(not ok and "declaration" in msg, "undeclared sheet is refused by the non-art checks")
