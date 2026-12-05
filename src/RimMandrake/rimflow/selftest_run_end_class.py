@@ -74,6 +74,10 @@ def t_an_end_that_needs_reading_names_why():
     check(k == R.READ and any("for the owner" in w for w in why),
           "an owner review with a typographic apostrophe reads", (k, why))
     u = "rm-detached-bench-x-2"
+    k, why = R.classify(finish(u, "success (exited 0)", "doing", None,
+                               "LEFT OPEN: step 4 remains. OWED: an owner decision.", left_open=True))
+    check(k == R.READ and any(w.startswith("OWED:") for w in why),
+          "a successful LEFT OPEN run with OWED work reads and names OWED", (k, why))
     cases = [
         (dict(owed="its item is open and it said nothing"), "OWED"),
         (dict(refused=["a filing refusal of RIMMANDRAKE_Y"]), "filing refusal"),

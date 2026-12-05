@@ -48,8 +48,9 @@ two cells that matter for the next step: `read` and not delivered (today's rule 
   record are as they were.
 - **an-end-that-went-well-is-quiet.** A detached run that ended success, whose item this run closed, with no OWED
   words, no filing refusal, no remainder, no restart, a readable last message that names no LEFT OPEN and nothing for
-  the owner, is `quiet`. A run that ended success and left its item open with a LEFT OPEN note is `quiet` with the
-  reason "work left: left_open_continue carries it on" (a continuation that is refused writes its own line). A clone
+  the owner, is `quiet`. A run that ended success and left its item open with a LEFT OPEN note is `quiet` only if no
+  reason to read applies. Its quiet reason is "work left: left_open_continue carries it on" (a continuation that is
+  refused writes its own line). A clone
   return with no bundle, no kept clone and no failed step is `quiet`.
 - **an-end-that-needs-reading-names-why.** Each of these makes the class `read`, with one reason each: an end that is
   not success; a last message that cannot be read, or is empty; OWED words; a filing refusal; a remainder filed; a
