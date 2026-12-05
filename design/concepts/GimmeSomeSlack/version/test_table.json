@@ -9957,6 +9957,41 @@
     "last": "PASS: 16 outer insulator points, 0 faults; plant 16 of 16 refused",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_span_ends_on_insulators.py --plant"
    }
+  },
+  "T_H_WIRE_CLICK_FIXTURE": {
+   "id": "T_H_WIRE_CLICK_FIXTURE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_wire_click_fixture.py",
+   "observes": "harness: the fixture of validation_aerial.py --wire-clicks lone; its cell trial clicks the dead pole b's cell and wants only the cord toward b taken, so the cord toward the dead pole c must lie outside AerialMath.UnlinkCordClick's reach of that click (c off the line from a through b), every span within the default reach, every mast inside the cleared rect",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_wire_click_fixture.py",
+    "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs"
+   ],
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_wire_click_fixture.py",
+   "support_only": true,
+   "red_seen": [
+    {
+     "outcome": "FAIL",
+     "observation": "on the fixture with c at (x+16, z), in line with a and b: the click on b's cell also takes the cord toward c (its line passes 0.00 cell from b's centre; reach 1.50)",
+     "evidence": [
+      "/mnt/d/ClaudeWork/scratch/wire_click_fixture/red.txt"
+     ]
+    }
+   ],
+   "runs_today": {
+    "ran": true,
+    "result": "PASS",
+    "rc": 0,
+    "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_wire_click_fixture.py",
+    "last": "PASS  wire-click fixture: 0 problem(s)",
+    "at": "2026-12-05",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/wire_click_fixture/green.txt"
+    ]
+   }
   }
  },
  "bars": [

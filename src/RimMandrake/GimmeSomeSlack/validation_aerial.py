@@ -531,11 +531,16 @@ def wire_click_trial(B, rows, rect, cells, action):
           {"before": before, "ui": ui, "after": after, "wanted": expected})
 
 
+def wire_click_cells(origin):
+    """The station 48 fixture: (rect, (a, b, c, d) cells). The "cell" trial clicks b's cell and must take only the cord toward b,
+    so c stands off the line from a through b (selftest_gss_wire_click_fixture.py checks it against AerialMath.CordClickReach)."""
+    x, z = origin
+    return (x - 3, z - 3, 23, 13), ((x, z), (x + 8, z), (x + 16, z + 6), (x, z + 6))
+
+
 def wire_clicks(B, rows, case, origin):
     """Run the station 48 click regressions on cleared soil; restore the auto-link setting after teardown."""
-    x, z = origin
-    rect = (x - 3, z - 3, 23, 13)
-    cells = ((x, z), (x + 8, z), (x + 16, z), (x, z + 6))
+    rect, cells = wire_click_cells(origin)
     prior = _aerial_setting(B, "autoLink")
     if prior not in ("True", "False"):
         V.row(rows, "wire_click_settings", "UNMEASURED", "HARNESS", {"autoLink": prior})
