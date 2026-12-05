@@ -169,7 +169,7 @@ def _label(name, inp) -> str:
     inp = inp or {}
     text = inp.get("command") or inp.get("file_path") or inp.get("skill") or json.dumps(inp, ensure_ascii=False)
     text = re.sub(r"^cd /\S+;\s*", "", text.strip())
-    return f"{name}: " + " ".join(text.split())[:110]
+    return f"{name}: " + " ".join(text.split())[:110]  # cut-ok: a row label of the context measurement; the whole text stays in the session transcript it reads
 
 
 def ledger(records):
@@ -235,7 +235,7 @@ def ledger(records):
             close_call()
             content = msg.get("content")
             if isinstance(content, str):
-                pending.append((classify_user_text(content), " ".join(content.split())[:110], len(content), None))
+                pending.append((classify_user_text(content), " ".join(content.split())[:110], len(content), None))  # cut-ok: a row label of the context measurement; the whole text stays in the session transcript it reads
             elif isinstance(content, list):
                 for b in content:
                     if b.get("type") == "tool_result":
@@ -244,7 +244,7 @@ def ledger(records):
                         pending.append((cat, "result of " + _label(name, inp), _chars(b.get("content")), None))
                     elif b.get("type") == "text":
                         text = b.get("text", "")
-                        pending.append((classify_user_text(text), " ".join(text.split())[:110], len(text), None))
+                        pending.append((classify_user_text(text), " ".join(text.split())[:110], len(text), None))  # cut-ok: a row label of the context measurement; the whole text stays in the session transcript it reads
             continue
         if t == "attachment":
             close_call()

@@ -136,7 +136,7 @@ def make_link(p, to):
                            stdin=subprocess.DEVNULL, cwd="/mnt/c" if os.path.isdir("/mnt/c") else None)
         if r.returncode != 0 or not is_link(p):
             raise OSError("mklink /J %s %s failed (exit %d): %s" % (_win(p), _win(to), r.returncode,
-                                                                     (r.stdout + r.stderr).strip()[:300]))
+                                                                     (r.stdout + r.stderr).strip()))
         return
     os.symlink(to, p)
 
