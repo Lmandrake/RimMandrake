@@ -121,6 +121,10 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   readings. The seal names the repaired check and the commit it read.
 - **program-live-look-takes-the-picture-in-the-held-game.** The program reads the named scene contract, keeps the
   builder's lock, and puts the fresh capture with its build and tick in the judge's room.
+- **a-live-look-cites-its-evidence-not-the-mod-tree.** The coverage of a live-game look's verdict owes every evidence
+  file of its room (the captures and state reads); the mod tree and shared pages in the room are optional context. Every
+  other look kind owes every input. (Two of four looks of Ignition on 2026-12-05 stopped after the judge's whole work on
+  uncited source files.)
 - **live-stops-and-entry-holds.** The production path delivers easy spot, write now and kill, and starts no work
   on an OFF or owner-held mod.
 - **a-withdrawn-scope-does-not-cut-a-live-run.** A control switch lifted on the scope of its stop order withdraws

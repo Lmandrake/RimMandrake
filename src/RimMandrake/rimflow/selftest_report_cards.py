@@ -1139,6 +1139,35 @@ def t_the_program_takes_the_evidence_of_a_live_look():
               "capture refused; missing capture is COULD NOT LOOK (stale=%s, cnl=%s)" % (stale_refused, cnl))
 
 
+def t_a_live_look_cites_its_evidence_not_the_mod_tree():
+    """A look at a live game judges its captures and state reads: the coverage of its verdict asks every evidence file to
+    be cited, and gives the mod tree and shared pages as optional context. Two of four looks of Ignition's
+    sc_second_look_smoke (2026-12-05, RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK) ended real_stop
+    on 'given inputs in no passed or refused evidence' naming only source files, after a judge's whole work. Every
+    other kind keeps every input owed."""
+    room = tempfile.mkdtemp(prefix="room_cov_", dir=_TMP)
+    os.makedirs(os.path.join(room, "evidence"))
+    with open(os.path.join(room, "evidence", "reads.json"), "w") as f:
+        f.write('{"A1": "a pale plume leaves the fire downwind and thins"}\n')
+    files = ["scope_bars.json", "src/RimMandrake/M/Source/A.cs", "design/concepts/M/contracts.md", "evidence/reads.json"]
+    manifest = {"files": files}
+    live = JB.look_given("c0ffee", ["plumes"], {"plumes": "see where smoke goes"}, manifest, room, True)
+    other = JB.look_given("c0ffee", ["plumes"], {"plumes": "see where smoke goes"}, manifest, room, False)
+    def refuse(cited):
+        return {"verdict": "REFUSE", "item": "M", "family": "look", "sha": "c0ffee", "passed": [],
+                "refusals": [{"clause": "plumes", "evidence": cited, "observed": "a pale plume leaves the fire downwind"}]}
+
+    def coverage(verdict, given):
+        return [e for e in JB.validate_verdict(verdict, given) if e.startswith("coverage")]
+    ok(not coverage(refuse(["evidence/reads.json"]), live),
+       "a live look's refusal that cites its evidence passes coverage without citing source: %s"
+       % coverage(refuse(["evidence/reads.json"]), live))
+    ok(any("src/RimMandrake/M/Source/A.cs" in e for e in coverage(refuse(["evidence/reads.json"]), other)),
+       "any other look kind still owes every given input")
+    ok(any("evidence/reads.json" in e for e in coverage(refuse(["src/RimMandrake/M/Source/A.cs"]), live)),
+       "a live look that cites no evidence file still fails coverage")
+
+
 def t_the_look_holds_the_games_lock():
     root, sha, tt = _make_mod_repo()
     room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
@@ -3661,7 +3690,7 @@ def main(argv=None):
              t_a_card_reads_a_look_for_each_owed_line_item,
              t_the_packet_holds_no_word_of_the_builder,
              t_the_program_takes_the_evidence_of_a_live_look,
-             t_the_look_holds_the_games_lock,
+             t_the_look_holds_the_games_lock, t_a_live_look_cites_its_evidence_not_the_mod_tree,
              t_a_look_whose_tick_or_scene_moved_is_taken_again,
              t_a_look_on_a_build_that_the_game_has_not_loaded_is_refused,
              t_a_link_among_the_files_to_copy_is_refused,

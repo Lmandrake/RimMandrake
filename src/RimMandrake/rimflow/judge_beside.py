@@ -821,6 +821,25 @@ def check_fault_key(refusal):
     return errs
 
 
+def look_given(commit, computed_scope, bars, manifest, room, is_live):
+    """-> what a verdict is checked against (refusal_contract): the criteria, the room's inputs and the optional ones.
+    The program's copy of the criteria (scope_bars.json) is always optional. A look at a live game judges its evidence
+    (the captures and state reads under evidence/): every evidence file is owed, and the mod tree and shared pages in its
+    room are context a verdict may cite and need not. Coverage over the whole tree stopped two of four live looks of
+    Ignition on 2026-12-05 after the judge's whole work (RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK)."""
+    files = list(manifest["files"])
+    optional = ["scope_bars.json"]
+    if is_live:
+        optional += [f for f in files if not f.startswith("evidence/") and f != "scope_bars.json"]
+    return {
+        "sha": commit,
+        "criteria": {str(i): str(bars.get(i, i) if isinstance(bars, dict) else i) for i in computed_scope},
+        "inputs": {f: None for f in files},
+        "optional": optional,
+        "root": room,
+    }
+
+
 def validate_verdict(verdict, given):
     """Validate a judge's verdict against refusal_contract.check + fault keys on every Problem.
     -> list of errors (empty = valid)."""
@@ -1157,14 +1176,7 @@ def run_look(
                     return stopped_rec
 
             # Check 3: validate refusal contract + fault keys; ask judge ONCE more if malformed
-            given = given_builder(packet) if given_builder else {
-                "sha": commit,
-                "criteria": {str(i): str(bars.get(i, i) if isinstance(bars, dict) else i) for i in computed_scope},
-                "inputs": {f: None for f in manifest["files"]},
-                # the program's copy of the criteria: a verdict may cite it and need not
-                "optional": ["scope_bars.json"],
-                "root": room,
-            }
+            given = given_builder(packet) if given_builder else look_given(commit, computed_scope, bars, manifest, room, is_live)
             verdict_obj = res.get("verdict_obj")
             errs = validate_verdict(verdict_obj, given)
             reasked = False
