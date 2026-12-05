@@ -1,8 +1,8 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":20621,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395} body_sha256=e7879b04fe6312625f9f67005fe7c1260669349ca64c9e64d411ebf064aea38d -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":21317,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395} body_sha256=1737117b71187c07bc046ea32567346fd5bbce33cefb6b8c24dc9dec728c1c08 -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 195 events in 12 shards · reducer 1
+version 0.1.0 · stage in_game · 197 events in 12 shards · reducer 1
 holder lease run-1796472016, token 15, last active 2026-12-05T12:01:22Z
-holder session b09f3884-ce87-4e75-a024-187013895009, context 305780 of ceiling 400000
+holder session b09f3884-ce87-4e75-a024-187013895009, context 519579 of ceiling 400000 — ROTATE DUE
 
 ## Last checkpoint (HOLDER.run-1796468305, 2026-12-05T11:40:01Z)
 - done: batch fix landed: 726c61104f4 (calm cloud widens and thins away, sparse wisps, hover word) + reader repair 3665499ad73; early look resolved 190bf1a4dce; PLUME_GREY ticket closed at 726c61104f4; selftest 11/11 on d51d4b67e6e
@@ -100,6 +100,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 195 events (views/history.md; never read whole)
+- the full history: 197 events (views/history.md; never read whole)
 
-cursor: t=2026-12-05T12:01:22Z.1796472082951694864 (modledger.py since --mod Ignition t=2026-12-05T12:01:22Z.1796472082951694864 prints what changed after this packet)
+cursor: t=2026-12-05T14:21:26Z.1796480486119541941 (modledger.py since --mod Ignition t=2026-12-05T14:21:26Z.1796480486119541941 prints what changed after this packet)
