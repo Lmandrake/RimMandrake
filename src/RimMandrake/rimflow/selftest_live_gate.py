@@ -11,6 +11,7 @@ import shutil
 import subprocess as SP
 import sys
 import tempfile
+from unittest.mock import patch
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -222,7 +223,8 @@ def gate():
     os.makedirs(os.path.join(tree, "Utils"))
     for f in ("rmpaths.py", "bridge_holder.py", "deadman_check.py", "time_budget.py"):
         shutil.copy(os.path.join(HERE, "..", "Utils", f), os.path.join(tree, "Utils"))
-    env = {k: v for k, v in os.environ.items() if k not in ("AGENT_SEAT", "CLAUDE_SESSION_ID", "RIMFLOW_GITINDEX")}
+    env = {k: v for k, v in os.environ.items() if k not in ("AGENT_SEAT", "CLAUDE_SESSION_ID", "RIMFLOW_GITINDEX")
+           and not k.startswith("GIT_")}
     env.update(RIMFLOW_LEDGER=led, RIMFLOW_SEAT="BENCH", RIMFLOW_ITEMS=os.path.join(TMP, "items"), RIMFLOW_PROBE="no-reading",
                RIMFLOW_GITINDEX="off", HOME=os.path.join(TMP, "home"), RM_DATA_ROOT=os.path.join(TMP, "data"),
                GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
@@ -233,7 +235,9 @@ def gate():
 
     def g(*a):
         return SP.run(["git"] + list(a), cwd=repo, env=env, capture_output=True, text=True).stdout.strip()
-    g("init", "-q", "-b", "main")
+    SP.run(["git", "init", "-q", "-b", "main"], cwd=repo, env=env, check=True)
+    work_tree = g("rev-parse", "--is-inside-work-tree")
+    assert work_tree == "true", "the Git fixture must have a work tree"
 
     def commit(path, name):
         full = os.path.join(repo, path)
@@ -298,7 +302,8 @@ def main():
     try:
         lines()
         verb()
-        gate()
+        with patch.dict(os.environ, GIT_DIR="."):
+            gate()
     finally:
         shutil.rmtree(TMP, ignore_errors=True)
     print("%d failure(s)" % len(FAILS))

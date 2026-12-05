@@ -195,9 +195,16 @@ def t_the_cli_close_takes_the_class_and_carries_its_evidence():
     r = rf("close", "ITEM_FIX_HOTEL", "--sha", landed, "--ring-class", "true-reading", "--why", "x")
     check(r.returncode and "--evidence" in r.stderr, "a true-reading close carries its evidence " + r.stderr[-200:])
     check("OWES A GUARD" in rf("show", "ITEM_FIX_HOTEL").stdout, "the refusals changed nothing")
-    r = rf("close", "ITEM_FIX_HOTEL", "--sha", landed, "--ring-class", "true-reading", "--evidence",
-           "k = 0 since the clear; the ring was held work, landed")
+    evidence = "k = 0 since the clear; the ring was held work, landed"
+    r = rf("close", "ITEM_FIX_HOTEL", "--sha", landed, "--ring-class", "true-reading", "--evidence", evidence)
     check(r.returncode == 0, "a true-reading close with a clear reading passes with no guard " + (r.stdout + r.stderr)[-1500:])
+    events = model.read(path=model.shard_path("BENCH", path=led))
+    check(any(e.get("event") == "close" and e.get("id") == "ITEM_FIX_HOTEL" and e.get("sha") == landed
+              and e.get("ringClass") == "true-reading" for e in events),
+          "the close records its ring class")
+    check(any(e.get("event") == "verify" and e.get("id") == "ITEM_FIX_HOTEL" and e.get("sha") == landed
+              and e.get("evidence") == evidence for e in events),
+          "the close records its evidence through its verify event")
     show = rf("show", "ITEM_FIX_HOTEL").stdout
     check(show.split()[1:2] == ["done"] and "OWES A GUARD" not in show, "it is done and owes no guard " + show.split("\n")[0])
     r = rf("live", "ITEM_FIX_HOTEL", "--result", "broken", "--detail", "17 paths dirty again", seat="RUNNER")
