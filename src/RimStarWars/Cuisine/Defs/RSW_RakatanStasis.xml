@@ -19,8 +19,11 @@
   - Restoration: with Wrecked Machines, Patches/RSW_RakatanStasisLadder.xml lets you build Kludged over Wrecked and
     Original over a lower grade (Original hidden unless Wrecked Machines' "allow full restoration" is on).
 
-  INTERIM ART: the casket draws vanilla's ancient cryptosleep pod, the vault the ancient security crate at 3x3, until
-  their own art lands (art queue). No geometric placeholder ships.
+  ART: the vault draws our own Rakatan vault (Textures/Things/Building/Rakatan/, the renders commissioned for
+  COLD_STORAGE_STASIS_BUILD_RAKATAN_CHAMBERS). INTERIM ART: the casket still draws vanilla's ancient cryptosleep pod
+  until its own art lands: its renders RSW_RakatanStasisCasket_v1 are portrait in every facing, and a (1,2) building's
+  east texture is drawn in a 2x1 box, so its east side view is owed (item RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM).
+  No geometric placeholder ships.
 -->
 <Defs>
 
@@ -211,7 +214,7 @@
   <!-- ================= VAULT ((3,3)) ================= -->
   <ThingDef Name="RSW_RakatanStasisVaultBase" ParentName="RM_ColdStorageUnitBase" Abstract="True" MayRequire="mandrake.rm.coldstorage">
     <graphicData>
-      <texPath>Things/Building/Ruins/AncientSecurityCrate</texPath>
+      <texPath>Things/Building/Rakatan/RSW_RakatanStasisVault</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(3,3)</drawSize>
     </graphicData>
@@ -239,7 +242,7 @@
     <label>wrecked Rakatan stasis vault</label>
     <description>A Rakatan stasis vault from the frozen vaults of Belsavis: a walk-up cargo chamber whose field once kept a war fleet's stores from the ages. Its field went dark long ago, its seals are cracked and whatever it held is dust. The field emitters are not ruined past saving.\n\nStudy it to learn Rakatan stasis, or build a better grade over it.</description>
     <graphicData>
-      <texPath>Things/Building/Ruins/AncientSecurityCrate</texPath>
+      <texPath>Things/Building/Rakatan/RSW_RakatanStasisVault</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(3,3)</drawSize>
       <color>(105,98,90)</color>

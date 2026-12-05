@@ -5,7 +5,8 @@
   mandrake.rm.wreckage's families under RUT_WreckWeathering_FallLine. The canon TIE panel and landspeeder
   are RSW defs (mandrake.rsw.injections) added to the list by patch. Delivered only through
   RUT_WreckList_FallLine and RUT_FallLineWreckFall (Defs/IncidentDefs); never a field.
-  Art: on the vanilla ShipChunk placeholder until wreck_falllinewreck* lands.
+  Art: our own renders (wreck_falllinewreckhull_a/b, wreck_falllinewreckcarapace_b), in this mod's
+  Textures/Things/Building/Wrecks/; each child names its folder (Graphic_Random from the family parent).
   ALL NUMBERS PROVISIONAL (family + weathering rows).
   Shipped as a PATCH, not a Defs file (2026-10-07): the RM_WreckFamily_* parents live in
   mandrake.rm.biomes, which loads AFTER this mod, and XmlInheritance.GetBestParentFor only accepts a parent
@@ -23,6 +24,9 @@
             <defName>RUT_FallLineWreckHull</defName>
             <label>fresh-fallen hull</label>
             <description>A section of grey Imperial hull plate, still warm from the fall, the Empire's cog stencilled across a seam that split on impact. Nothing has been taken from it yet. Deconstruct it for valuable resources.</description>
+            <graphicData>
+              <texPath>Things/Building/Wrecks/RUT_FallLineWreckHull</texPath>
+            </graphicData>
             <modExtensions>
               <li Class="RimMandrake.Wreckage.RM_WreckWeathering">
                 <weathering>RUT_WreckWeathering_FallLine</weathering>
@@ -34,6 +38,9 @@
             <defName>RUT_FallLineWreckCarapace</defName>
             <label>fallen Imperial droid shell</label>
             <description>The black shell of an Imperial service droid, thrown clear of whatever it fell in. Its photoreceptor is dark, but the casing is whole. Deconstruct it for valuable resources.</description>
+            <graphicData>
+              <texPath>Things/Building/Wrecks/RUT_FallLineWreckCarapace</texPath>
+            </graphicData>
             <modExtensions>
               <li Class="RimMandrake.Wreckage.RM_WreckWeathering">
                 <weathering>RUT_WreckWeathering_FallLine</weathering>

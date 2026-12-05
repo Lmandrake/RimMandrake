@@ -1,0 +1,1019 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "brief": "design/RimMandrake/art_judge_brief.md@d56d580471c",
+ "subject": "junk_roster_contact_sheet",
+ "question": "A judge (a delegated taste call) looks at ... the roster contact sheet, and finds the wrecks read as Star Wars scavenger junk.",
+ "overall": {
+  "verdict": "REFUSED",
+  "why": "The wrecks a player meets do read as Star Wars scavenger junk: 13 of 16 kinds pass, every reskinned vehicle reads as a speeder, walker, droid or starship, and no vanilla piece left in its own art reads as an earth car or truck. Refused on 8 defs: AncientTank variant 02 still reads as an earth tracked tank (E4, owner's tanks/trucks/cars note), and the 7 defs of fresh_fall and rakatan_relic promise our own art but draw borrowed vanilla/Odyssey textures (E2, E1). Not decided by the missing true-scale panel or facings: every reading here is of shape and subject, not size."
+ },
+ "kinds": [
+  {
+   "kind": "speeder_hulk",
+   "verdict": "PASS",
+   "why": "All 4 defs, 34 variants, are repulsor speeders; no wheels or car/truck body."
+  },
+  {
+   "kind": "military_hulk",
+   "verdict": "REFUSED",
+   "why": "AncientTank variant 02 is a tracked, turreted tank (E4). APC, RustedJeep and TankTrap pass; APC_04 reads as a Juggernaut, APC_07 carries the Republic emblem."
+  },
+  {
+   "kind": "walker_and_war_droid",
+   "verdict": "PASS",
+   "why": "AT-AT, AT-TE, AT-ST/RT, spider droids, E-Web tripods; strong SW read."
+  },
+  {
+   "kind": "fallen_assault_walker",
+   "verdict": "PASS",
+   "why": "Vanilla Exostrider by the roster ruling; a generic sci-fi mech, not an earth vehicle. A SW walker reskin is a proposal."
+  },
+  {
+   "kind": "ship_wreck",
+   "verdict": "PASS",
+   "why": "Canon fighters and shuttles (TIE, X-, Y-, B-wing, LAAT, Lambda, N-1); strongest SW kind."
+  },
+  {
+   "kind": "machine_scrap",
+   "verdict": "PASS",
+   "why": "Droid heads, converters, drive wheels; SW scrap."
+  },
+  {
+   "kind": "fresh_ship_chunk",
+   "verdict": "PASS",
+   "why": "Vanilla chunks and slag; generic ship debris."
+  },
+  {
+   "kind": "cargo",
+   "verdict": "PASS",
+   "why": "Vanilla freight; no vehicle. US-style star stencils on AncientMilitaryCrate C-G are an earth cue (proposal)."
+  },
+  {
+   "kind": "yard_structure",
+   "verdict": "PASS",
+   "why": "Vanilla industrial; no vehicle. Olive-drab star generator and locker bank are earth cues (proposal)."
+  },
+  {
+   "kind": "barriers",
+   "verdict": "PASS",
+   "why": "Vanilla concrete and wire; neutral."
+  },
+  {
+   "kind": "old_tech",
+   "verdict": "PASS",
+   "why": "Vanilla sci-fi/industrial; neutral."
+  },
+  {
+   "kind": "ruin_structure",
+   "verdict": "PASS",
+   "why": "Vanilla ancient stone; the 'ancient' register, not wreckage."
+  },
+  {
+   "kind": "fresh_fall",
+   "verdict": "REFUSED",
+   "why": "All 5 defs draw borrowed vanilla/Odyssey ship-chunk textures although the roster says skin 'ours' (E1/E2); the 'fallen Imperial droid shell' is a green ship chunk."
+  },
+  {
+   "kind": "biome_wrecks",
+   "verdict": "PASS",
+   "why": "All 31 our own art; weathered hulls, cylinders, treads, speeders; SW-compatible. WreckedCart is a deliberate cart (note)."
+  },
+  {
+   "kind": "rakatan_relic",
+   "verdict": "REFUSED",
+   "why": "Both defs draw vanilla AncientCryptosleepPod / AncientSecurityCrate textures marked INTERIM in their def file (E1/E2)."
+  },
+  {
+   "kind": "injection_wrecks",
+   "verdict": "PASS",
+   "why": "Wrecked skiff and crawler tread; canon SW."
+  }
+ ],
+ "verdicts": [
+  {
+   "picture": "AncientRustedCar (junk_roster_sheet_1.png, 10 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 10 variants: repulsor landspeeder hulks (open cockpits, fin/engine pods, no wheels); none reads as an earth car. Thin dark contour, value contrast carries silhouette (not a heavy keyline)."
+  },
+  {
+   "picture": "AncientRustedCarFrame (junk_roster_sheet_1.png, 7 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 7: stripped speeder frames/ribs with repulsor pods; no wheels or car body."
+  },
+  {
+   "picture": "AncientPodCar (junk_roster_sheet_1.png, 9 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 9 incl. redrawn 08 (21323f4222a): enclosed pod landspeeders/airspeeders; no earth-car cues."
+  },
+  {
+   "picture": "AncientRustedTruck (junk_roster_sheet_1.png, 8 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 8: cargo speeders/swoop haulers with repulsor sleds; no cab-and-bed truck form."
+  },
+  {
+   "picture": "AncientAPC (junk_roster_sheet_1.png, 7 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 7: wheeled/tracked SW troop transports; 07 carries the Republic emblem, 04 reads as a HAVw A6 Juggernaut (many-wheeled slab hull, turret ring). Canon SW vehicles, not earth APCs."
+  },
+  {
+   "picture": "AncientTank (junk_roster_sheet_1.png, 8 variant(s)); failing variant src/RimStarWars/StarWarsPatches/Textures/Things/Building/Ruins/RSW_Junk/AncientTank/RSW_Junk_AncientTank_02.png",
+   "verdict": "REDO",
+   "violated": "E4",
+   "quote": "His note on a subject is a requirement, quoted verbatim. A candidate that ignores his note is REDO. Owner note (roster 'ruled', 2026-09-12): \"we really need to reskin all the old junk around the map that looks like tanks, trucks, cars, etc. to be more Star Wars wreckage focused ... Then decide on the roster we actually want spawning, and finally re-graphic and re-text them\"",
+   "seen": "Variant RSW_Junk_AncientTank_02.png, looked at again against its commission (artlist row RSW_Junk_AncientTank_02: a TX-225 GAVw Occupier, 'low wedge hull with stubby turret ... still clearly recognisable as that Star Wars design'). Tracks are canon for the Occupier, so the tracks alone are not the fault. The fault is the hull: it is a flat-topped rectangular slab with parallel vertical sides, square corners and exposed track runs at all four corners, and an octagonal turret with one short large-bore gun. It has none of the Occupier's marks: no low forward-raked wedge, no angled glacis, no skirts over the tracks, no twin-barrel turret, no Imperial grey or crest. At 32 px/cell it reads as a boxy earth (or grimdark) tracked tank, not as the Occupier. Variants 01 and 03-08 (07 redrawn in 21323f4222a) read as SW armour and pass.",
+   "redo_brief": "Redraw AncientTank slot 02 as the canon TX-225 GAVw Occupier wreck, as commissioned: a low, wide wedge hull raked forward to a sharp angled glacis, with tracks mostly hidden under armoured side skirts (shredded is fine), a small low turret with twin forward cannons, Imperial grey plating with a faded Imperial crest. Keep the palette, scale and wear of sibling variants. No box hull and no single big-bore gun."
+  },
+  {
+   "picture": "AncientRustedJeep (junk_roster_sheet_1.png, 8 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 8: top-down armoured carrier hulks with SW panelling (01 red-striped side pods, 03 olive armoured, 05 white open bay). 04 shows side treads but no turret and reads as a crawler-type carrier. Note only."
+  },
+  {
+   "picture": "AncientTankTrap (junk_roster_sheet_1.png, 7 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 7: durasteel barrier blocks and hedgehogs, SW-panelled; neutral, not a vehicle."
+  },
+  {
+   "picture": "AncientWarwalkerClaw (junk_roster_sheet_1.png, 8 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 8: walker/droid limbs (AT-TE / AT-AT style joints, droid claws)."
+  },
+  {
+   "picture": "AncientWarwalkerLeg (junk_roster_sheet_1.png, 8 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 8: AT-AT / AT-TE / AT-ST legs, clearly SW walker parts."
+  },
+  {
+   "picture": "AncientWarwalkerFoot (junk_roster_sheet_1.png, 7 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 7: walker feet (AT-AT round foot pads etc.)."
+  },
+  {
+   "picture": "AncientWarwalkerTorso (junk_roster_sheet_1.png, 7 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 7: walker hulls (AT-TE body, AT-AT head/body sections)."
+  },
+  {
+   "picture": "AncientWarwalkerShell (junk_roster_sheet_1.png, 7 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 7 incl. redrawn 05 (21323f4222a): armour plating wreckage from walkers."
+  },
+  {
+   "picture": "AncientWarspiderRemains (junk_roster_sheet_1.png, 7 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 7: spider/dwarf droid remains (01 = DSD1-like domed body, 4 splayed legs, antenna; eyes dead as fits a wreck)."
+  },
+  {
+   "picture": "AncientMiniWarwalkerRemains (junk_roster_sheet_1.png, 7 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 7: AT-RT / AT-ST scout walker wreckage."
+  },
+  {
+   "picture": "AncientMegaCannonBarrel (junk_roster_sheet_1.png, 5 variant(s))",
+   "verdict": "KEEP",
+   "notes": "variants 01,03,04,05,06 (02 dropped): heavy blaster barrels; bores sit on the barrel ends in their true plane (C6 passed)."
+  },
+  {
+   "picture": "AncientMegaCannonTripod (junk_roster_sheet_1.png, 6 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 6: emplacement bases (E-Web / turbolaser tripod style)."
+  },
+  {
+   "picture": "AncientExostriderRemains (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla Biotech art by the roster's 'skin: vanilla' ruling. Pale-green generic sci-fi mech midsection: not an earth car, truck or tank. Not Star Wars-specific either (see proposals)."
+  },
+  {
+   "picture": "AncientExostriderHead (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla Biotech; generic sci-fi mech head, not an earth vehicle (see proposals)."
+  },
+  {
+   "picture": "AncientExostriderLeg (junk_roster_sheet_2.png, 3 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla Biotech, 3 variants; mech legs, not an earth vehicle."
+  },
+  {
+   "picture": "AncientExostriderCannon (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla Biotech; mech back cannon, not an earth tank gun on a hull."
+  },
+  {
+   "picture": "AncientJetEngine (junk_roster_sheet_2.png, 8 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 8 incl. redrawn 08 (21323f4222a): starfighter engines (X-wing / Y-wing nacelles, TIE pods)."
+  },
+  {
+   "picture": "AncientDropshipEngine (junk_roster_sheet_2.png, 7 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 7: sublight engine blocks."
+  },
+  {
+   "picture": "AncientRustedDropship (junk_roster_sheet_2.png, 12 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 12: crashed TIE, X-wing, Y-wing, LAAT, Lambda, N-1, B-wing hulks. Strongest SW read on the sheet."
+  },
+  {
+   "picture": "AncientRustedEngineBlock (junk_roster_sheet_2.png, 8 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 8: droid heads/torsos and power converters (B1, astromech domes)."
+  },
+  {
+   "picture": "AncientLargeRustedEngineBlock (junk_roster_sheet_2.png, 7 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 7: fallen machinery (vaporator / load-lifter sections)."
+  },
+  {
+   "picture": "AncientWheel (junk_roster_sheet_2.png, 8 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 8: scrap fragments and drive wheels; small, neutral."
+  },
+  {
+   "picture": "AncientGiantWheel (junk_roster_sheet_2.png, 7 variant(s))",
+   "verdict": "KEEP",
+   "notes": "all 7: giant drive wheels (hailfire-droid / sandcrawler wheels)."
+  },
+  {
+   "picture": "ShipChunk (junk_roster_sheet_2.png, 3 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla; generic starship chunk, reads as SW-compatible ship debris."
+  },
+  {
+   "picture": "ShipChunk_Mech (junk_roster_sheet_2.png, 3 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla; mechanoid ship chunk, generic sci-fi debris."
+  },
+  {
+   "picture": "ChunkSlagSteel (junk_roster_sheet_2.png, 3 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla slag; neutral."
+  },
+  {
+   "picture": "AncientPallet_SteelSlag (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla; scrap pallet, neutral."
+  },
+  {
+   "picture": "AncientSmallCrate (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla cargo by the roster ruling; generic freight, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientLargeCrate (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla cargo by the roster ruling; generic freight, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientLongCrate (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla cargo by the roster ruling; generic freight, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientMilitaryCrate (junk_roster_sheet_2.png, 7 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla, 7 variants; generic cargo, but C-G carry a US-style white star stencil that reads earth-military (proposal, no brief line)."
+  },
+  {
+   "picture": "AncientSpacerCrate (junk_roster_sheet_2.png, 3 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla cargo by the roster ruling; generic freight, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientCrate (junk_roster_sheet_2.png, 3 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla cargo by the roster ruling; generic freight, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientBarrel (junk_roster_sheet_2.png, 5 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla cargo by the roster ruling; generic freight, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientStorageCylinder (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla cargo by the roster ruling; generic freight, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientLargeContainer (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla cargo by the roster ruling; generic freight, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientSmallContainer (junk_roster_sheet_2.png, 6 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla cargo by the roster ruling; generic freight, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientMediumContainer (junk_roster_sheet_2.png, 3 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla cargo by the roster ruling; generic freight, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientOpenContainer (junk_roster_sheet_2.png, 4 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla cargo by the roster ruling; generic freight, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientMetalCrate (junk_roster_sheet_2.png, 3 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla cargo by the roster ruling; generic freight, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientCratePallet (junk_roster_sheet_2.png, 3 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla cargo by the roster ruling; generic freight, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientWoodenCrate (junk_roster_sheet_2.png, 7 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla, 7 variants; plain wooden crates, earth-generic but not a vehicle (proposal)."
+  },
+  {
+   "picture": "AncientChembarrel (junk_roster_sheet_2.png, 6 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla cargo by the roster ruling; generic freight, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientChembarrelPallet (junk_roster_sheet_2.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla cargo by the roster ruling; generic freight, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientAmmoStack (junk_roster_sheet_2.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla cargo by the roster ruling; generic freight, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientCraneBase (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla yard structure by the roster ruling; generic industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientCraneColumn (junk_roster_sheet_2.png, 4 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla yard structure by the roster ruling; generic industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientCraneArm (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla yard structure by the roster ruling; generic industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientFortifiedWall (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla yard structure by the roster ruling; generic industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientPipe (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla yard structure by the roster ruling; generic industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientPipes (junk_roster_sheet_2.png, 3 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla yard structure by the roster ruling; generic industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientIndustrialShelf (junk_roster_sheet_2.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla yard structure by the roster ruling; generic industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientGenerator (junk_roster_sheet_2.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla yard structure by the roster ruling; generic industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientMilitaryGeneratorSmall (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla; olive drab with US-style white star (earth-military cue, proposal); not a vehicle."
+  },
+  {
+   "picture": "AncientLockerBank (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla; school-like locker bank, earth-generic (proposal); not a vehicle."
+  },
+  {
+   "picture": "AncientLamp (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla yard structure by the roster ruling; generic industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientSecurityTurret (junk_roster_sheet_2.png, 4 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla yard structure by the roster ruling; generic industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientBed (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla yard structure by the roster ruling; generic industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientFence (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla barrier by the roster ruling; neutral concrete/wire, no vehicle read."
+  },
+  {
+   "picture": "AncientRazorWire (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla barrier by the roster ruling; neutral concrete/wire, no vehicle read."
+  },
+  {
+   "picture": "AncientMilitaryBarrier (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla barrier by the roster ruling; neutral concrete/wire, no vehicle read."
+  },
+  {
+   "picture": "AncientBarrierLong (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla barrier by the roster ruling; neutral concrete/wire, no vehicle read."
+  },
+  {
+   "picture": "AncientConcreteBarrier (junk_roster_sheet_2.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla barrier by the roster ruling; neutral concrete/wire, no vehicle read."
+  },
+  {
+   "picture": "AncientCryptosleepCasket (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla old tech by the roster ruling; generic sci-fi/industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientShipBeacon (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla old tech by the roster ruling; generic sci-fi/industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientMechDropBeacon (junk_roster_sheet_2.png, 3 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla old tech by the roster ruling; generic sci-fi/industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientBox_ComponentIndustrial (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla old tech by the roster ruling; generic sci-fi/industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientPipelineSection (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla old tech by the roster ruling; generic sci-fi/industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientToxifierGenerator (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla old tech by the roster ruling; generic sci-fi/industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientBandNode (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla old tech by the roster ruling; generic sci-fi/industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "ChunkMechanoidSlag (junk_roster_sheet_2.png, 20 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla old tech by the roster ruling; generic sci-fi/industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientHydrant (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla old tech by the roster ruling; generic sci-fi/industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "AncientHermeticCrate (junk_roster_sheet_2.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla old tech by the roster ruling; generic sci-fi/industrial, no car/truck/tank read."
+  },
+  {
+   "picture": "Wall (junk_roster_sheet_3.png, 4 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla ancient-ruin stone by the roster ruling ('ancient' register); not wreckage and no vehicle read."
+  },
+  {
+   "picture": "Door (junk_roster_sheet_3.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla ancient-ruin stone by the roster ruling ('ancient' register); not wreckage and no vehicle read."
+  },
+  {
+   "picture": "Column (junk_roster_sheet_3.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla ancient-ruin stone by the roster ruling ('ancient' register); not wreckage and no vehicle read."
+  },
+  {
+   "picture": "Drape (junk_roster_sheet_3.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla ancient-ruin stone by the roster ruling ('ancient' register); not wreckage and no vehicle read."
+  },
+  {
+   "picture": "Sarcophagus (junk_roster_sheet_3.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla ancient-ruin stone by the roster ruling ('ancient' register); not wreckage and no vehicle read."
+  },
+  {
+   "picture": "SteleGrand (junk_roster_sheet_3.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla ancient-ruin stone by the roster ruling ('ancient' register); not wreckage and no vehicle read."
+  },
+  {
+   "picture": "SteleLarge (junk_roster_sheet_3.png, 6 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla ancient-ruin stone by the roster ruling ('ancient' register); not wreckage and no vehicle read."
+  },
+  {
+   "picture": "Table1x2c (junk_roster_sheet_3.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla ancient-ruin stone by the roster ruling ('ancient' register); not wreckage and no vehicle read."
+  },
+  {
+   "picture": "Table2x2c (junk_roster_sheet_3.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla ancient-ruin stone by the roster ruling ('ancient' register); not wreckage and no vehicle read."
+  },
+  {
+   "picture": "Urn (junk_roster_sheet_3.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "vanilla ancient-ruin stone by the roster ruling ('ancient' register); not wreckage and no vehicle read."
+  },
+  {
+   "picture": "RUT_FallWreck_Hull (junk_roster_sheet_3.png, 3 variant(s))",
+   "verdict": "REDO",
+   "violated": "E2",
+   "quote": "Script-drawn stand-ins and borrowed vanilla textures are no art / E1: Donor art (other mods, and vanilla Core/DLC) is never a final KEEP. A copied donor stand-in is temporary, and the slot still owes our own art.",
+   "seen": "labelled 'wrecked hull rib' and the roster says skin 'ours', but every variant is the borrowed Things/Building/MechanoidShipChunk (Odyssey ShipChunk_Mech set) texture; source src/RimUtinni/FallLineArrivals/Defs/ThingDefs/RUT_FallWrecks.xml (texPath lines 15, 68, 119; comment 'no art commissioned')",
+   "redo_brief": "Commission our own painterly art for RUT_FallWreck_Hull: a fresh-fallen Imperial wrecked hull rib (top-down building camera, real alpha, inside its footprint), SW wreckage, no vanilla texture."
+  },
+  {
+   "picture": "RUT_FallWreck_Cargo (junk_roster_sheet_3.png, 3 variant(s))",
+   "verdict": "REDO",
+   "violated": "E2",
+   "quote": "Script-drawn stand-ins and borrowed vanilla textures are no art / E1: Donor art (other mods, and vanilla Core/DLC) is never a final KEEP. A copied donor stand-in is temporary, and the slot still owes our own art.",
+   "seen": "labelled 'wrecked cargo section' and the roster says skin 'ours', but every variant is the borrowed Things/Building/MechanoidShipChunk (Odyssey ShipChunk_Mech set) texture; source src/RimUtinni/FallLineArrivals/Defs/ThingDefs/RUT_FallWrecks.xml (texPath lines 15, 68, 119; comment 'no art commissioned')",
+   "redo_brief": "Commission our own painterly art for RUT_FallWreck_Cargo: a fresh-fallen Imperial wrecked cargo section (top-down building camera, real alpha, inside its footprint), SW wreckage, no vanilla texture."
+  },
+  {
+   "picture": "RUT_FallWreck_Tank (junk_roster_sheet_3.png, 3 variant(s))",
+   "verdict": "REDO",
+   "violated": "E2",
+   "quote": "Script-drawn stand-ins and borrowed vanilla textures are no art / E1: Donor art (other mods, and vanilla Core/DLC) is never a final KEEP. A copied donor stand-in is temporary, and the slot still owes our own art.",
+   "seen": "labelled 'wrecked fuel cylinder' and the roster says skin 'ours', but every variant is the borrowed Things/Building/MechanoidShipChunk (Odyssey ShipChunk_Mech set) texture; source src/RimUtinni/FallLineArrivals/Defs/ThingDefs/RUT_FallWrecks.xml (texPath lines 15, 68, 119; comment 'no art commissioned')",
+   "redo_brief": "Commission our own painterly art for RUT_FallWreck_Tank: a fresh-fallen Imperial wrecked fuel cylinder (top-down building camera, real alpha, inside its footprint), SW wreckage, no vanilla texture."
+  },
+  {
+   "picture": "RUT_FallLineWreckHull (junk_roster_sheet_3.png, 3 variant(s))",
+   "verdict": "REDO",
+   "violated": "E2",
+   "quote": "Script-drawn stand-ins and borrowed vanilla textures are no art / E1: Donor art (other mods, and vanilla Core/DLC) is never a final KEEP. A copied donor stand-in is temporary, and the slot still owes our own art.",
+   "seen": "labelled 'fresh-fallen hull' and the roster says skin 'ours', but every variant is the borrowed Core ShipChunk A/B/C texture; source src/RimUtinni/UtinniPatches/Patches/RUT_FallLineWrecks.xml line 8 ('on the vanilla ShipChunk placeholder until wreck_falllinewreck* lands')",
+   "redo_brief": "Commission our own painterly art for RUT_FallLineWreckHull: a fresh-fallen Imperial fresh-fallen hull (top-down building camera, real alpha, inside its footprint), SW wreckage, no vanilla texture."
+  },
+  {
+   "picture": "RUT_FallLineWreckCarapace (junk_roster_sheet_3.png, 3 variant(s))",
+   "verdict": "REDO",
+   "violated": "E2",
+   "quote": "Script-drawn stand-ins and borrowed vanilla textures are no art / E1: Donor art (other mods, and vanilla Core/DLC) is never a final KEEP. A copied donor stand-in is temporary, and the slot still owes our own art.",
+   "seen": "labelled 'fallen Imperial droid shell' and the roster says skin 'ours', but every variant is the borrowed Core ShipChunk A/B/C texture — an Imperial droid shell drawn as a green ship chunk; source src/RimUtinni/UtinniPatches/Patches/RUT_FallLineWrecks.xml line 8 ('on the vanilla ShipChunk placeholder until wreck_falllinewreck* lands')",
+   "redo_brief": "Commission our own painterly art for RUT_FallLineWreckCarapace: a fresh-fallen Imperial fallen Imperial droid shell (top-down building camera, real alpha, inside its footprint), SW wreckage, no vanilla texture."
+  },
+  {
+   "picture": "RM_StillsandWreckHull (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_StillsandWreckTank (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_StillsandWreckTread (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; a sand-sealed crawler tread section (sandcrawler-canon), not a tank."
+  },
+  {
+   "picture": "RM_NightsideWreckHull (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_NightsideWreckTank (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_RotWreckHull (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_RotWreckFrame (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_LongShadeWreckSpeeder (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; sun-baked repulsor speeder, SW read."
+  },
+  {
+   "picture": "RM_WreckedCart (junk_roster_sheet_3.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; a deliberate Long Shade draught cart (planks, driftwood register) per its design: a cart, not a car/truck/tank. Not SW-flavoured (proposal)."
+  },
+  {
+   "picture": "RM_PickedWreck (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_GreyFloorWreckHull (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_GreyFloorWreckSpine (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_ScaldFloorWreckHull (junk_roster_sheet_3.png, 3 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_ContagionWreckFragment (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_RescueShipWreck (junk_roster_sheet_3.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; ship hull set in the wall, SW-compatible."
+  },
+  {
+   "picture": "RM_WarscarWreckHull (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_WarscarWreckFrame (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_CanyonWreckHull (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_CanyonWreckSpeeder (junk_roster_sheet_3.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; flood-buried speeder, SW read."
+  },
+  {
+   "picture": "RM_FeverWoodWreckHull (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_FeverWoodWreckCarapace (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_ScaldWreckHull (junk_roster_sheet_3.png, 3 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_ScaldWreckTank (junk_roster_sheet_3.png, 3 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_ScaldWreckFrame (junk_roster_sheet_3.png, 3 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_WastesWreckHull (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_WastesWreckTank (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_BlueDesertWreckHull (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_BlueDesertWreckFrame (junk_roster_sheet_3.png, 2 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; weathered ship/droid wreckage in the biome's register, reads SW-compatible; no earth vehicle."
+  },
+  {
+   "picture": "RM_WM_AutomatedSmelter_Wrecked (junk_roster_sheet_3.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art (src/RimMandrake/WreckedMachines Textures); wrecked machine, no vehicle read."
+  },
+  {
+   "picture": "RM_WM_PowerCell_Wrecked (junk_roster_sheet_3.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art (src/RimMandrake/WreckedMachines Textures); wrecked machine, no vehicle read."
+  },
+  {
+   "picture": "RM_WM_PsychicEmanator_Wrecked (junk_roster_sheet_3.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art (src/RimMandrake/WreckedMachines Textures); wrecked machine, no vehicle read."
+  },
+  {
+   "picture": "RSW_RakatanStasisCasket_Wrecked (junk_roster_sheet_3.png, 1 variant(s))",
+   "verdict": "REDO",
+   "violated": "E2",
+   "quote": "Script-drawn stand-ins and borrowed vanilla textures are no art / E1: Donor art (other mods, and vanilla Core/DLC) is never a final KEEP. A copied donor stand-in is temporary, and the slot still owes our own art.",
+   "seen": "labelled 'wrecked Rakatan stasis casket' and the roster says skin 'ours', but every variant is the borrowed vanilla AncientCryptosleepPod texture; source src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml (texPath lines 47/75 and 214/242; comment 'INTERIM ART ... until their own art lands')",
+   "redo_brief": "Commission our own art for RSW_RakatanStasisCasket_Wrecked: a wrecked Rakatan stasis casket in Rakatan (alien, ancient, pre-Republic) form, not the vanilla texture."
+  },
+  {
+   "picture": "RSW_RakatanStasisVault_Wrecked (junk_roster_sheet_3.png, 1 variant(s))",
+   "verdict": "REDO",
+   "violated": "E2",
+   "quote": "Script-drawn stand-ins and borrowed vanilla textures are no art / E1: Donor art (other mods, and vanilla Core/DLC) is never a final KEEP. A copied donor stand-in is temporary, and the slot still owes our own art.",
+   "seen": "labelled 'wrecked Rakatan stasis vault' and the roster says skin 'ours', but every variant is the borrowed vanilla AncientSecurityCrate texture; source src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml (texPath lines 47/75 and 214/242; comment 'INTERIM ART ... until their own art lands')",
+   "redo_brief": "Commission our own art for RSW_RakatanStasisVault_Wrecked: a wrecked Rakatan stasis vault in Rakatan (alien, ancient, pre-Republic) form, not the vanilla texture."
+  },
+  {
+   "picture": "RSW_WreckedSkiff (junk_roster_sheet_3.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; wrecked repulsor skiff (Jabba's sail-barge skiff), strong SW read."
+  },
+  {
+   "picture": "RSW_CrawlerTreadWreck (junk_roster_sheet_3.png, 1 variant(s))",
+   "verdict": "KEEP",
+   "notes": "our art; sandcrawler tread section, canon SW."
+  }
+ ],
+ "proposals": [
+  "E1 scope: E1 says donor art incl. vanilla Core/DLC is never a final KEEP, but the roster (delegated 2026-11-11) rules 'skin: vanilla' for 9 kinds (fallen_assault_walker, fresh_ship_chunk, cargo, yard_structure, barriers, old_tech, ruin_structure). I read those as no slot of ours and judged them on E4 only. The Conductor should rule whether E1 covers vanilla defs kept in vanilla art by a roster ruling.",
+  "Earth-military stencils: AncientMilitaryCrate variants C-G and AncientMilitaryGeneratorSmall carry a US-style white star on olive drab; AncientLockerBank reads as a school locker bank; AncientWoodenCrate is plain earth timber. Not vehicles, so no brief line refuses them; a light RSW reskin (Imperial/Republic stencils) would finish the SW read.",
+  "fallen_assault_walker: the vanilla Exostrider is pale-green generic sci-fi; a SW walker reskin (e.g. a downed AT-AT or AT-TE) would turn the starting map's biggest set piece into Star Wars.",
+  "Thin dark contour on the RSW_Junk reskins (prior judge noted 'painterly with keyline'): judged not a heavy keyline under B1a because value contrast carries each silhouette; a B1a-cleaning pass is polish.",
+  "RM_WreckedCart: a deliberate Long Shade draught cart; consider a SW-flavoured cart (repulsor-less beast cart with SW fittings) if the scatter shows it beside the speeder hulks.",
+  "The sheet has no true-scale panel beside a vanilla human and no per-facing views (rimworld-review-sheets rule); this verdict did not need them because the criterion is subject reading, but the owner-facing sheet still owes them."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM",
+  "family": "art_judge_brief",
+  "sha": "d56d580471c",
+  "passed": [
+   {
+    "clause": "A1",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png",
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_2.png",
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_3.png"
+    ]
+   },
+   {
+    "clause": "A2",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png"
+    ]
+   },
+   {
+    "clause": "A3",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png"
+    ]
+   },
+   {
+    "clause": "A4",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png"
+    ]
+   },
+   {
+    "clause": "A5",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png"
+    ]
+   },
+   {
+    "clause": "B1",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png",
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_2.png",
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_3.png"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png",
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_2.png"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png",
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_2.png",
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_3.png"
+    ]
+   },
+   {
+    "clause": "B3",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png",
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/index.csv"
+    ]
+   },
+   {
+    "clause": "B4",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_2.png"
+    ]
+   },
+   {
+    "clause": "B5",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png"
+    ]
+   },
+   {
+    "clause": "B6",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_2.png"
+    ]
+   },
+   {
+    "clause": "C1",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png"
+    ]
+   },
+   {
+    "clause": "C2",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png"
+    ]
+   },
+   {
+    "clause": "C3",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png",
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_2.png",
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_3.png"
+    ]
+   },
+   {
+    "clause": "C4",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png"
+    ]
+   },
+   {
+    "clause": "C5",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png"
+    ]
+   },
+   {
+    "clause": "C5a",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png"
+    ]
+   },
+   {
+    "clause": "C6",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png"
+    ]
+   },
+   {
+    "clause": "D1",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png"
+    ]
+   },
+   {
+    "clause": "D2",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/index.csv"
+    ]
+   },
+   {
+    "clause": "D3",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png",
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_2.png",
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_3.png"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png",
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_2.png",
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_3.png"
+    ]
+   },
+   {
+    "clause": "E3",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/index.csv",
+     "design/Jawa/worldbuilding/junk/junk_roster.json"
+    ]
+   },
+   {
+    "clause": "F1",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png"
+    ]
+   }
+  ],
+  "refusals": [
+   {
+    "clause": "E2",
+    "criterion_hash": "9dabebb8d892bab2",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_3.png",
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/index.csv",
+     "design/Jawa/worldbuilding/junk/junk_roster.json",
+     "src/RimUtinni/FallLineArrivals/Defs/ThingDefs/RUT_FallWrecks.xml:15",
+     "src/RimUtinni/FallLineArrivals/Defs/ThingDefs/RUT_FallWrecks.xml:68",
+     "src/RimUtinni/FallLineArrivals/Defs/ThingDefs/RUT_FallWrecks.xml:119",
+     "src/RimUtinni/UtinniPatches/Patches/RUT_FallLineWrecks.xml:8",
+     "src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml:47",
+     "src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml:75",
+     "src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml:214",
+     "src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml:242"
+    ],
+    "observed": "Seven defs that the roster marks skin 'ours' draw borrowed textures: RUT_FallWreck_Hull, RUT_FallWreck_Cargo and RUT_FallWreck_Tank draw Odyssey's Things/Building/MechanoidShipChunk (comment: 'no art commissioned'); RUT_FallLineWreckHull and RUT_FallLineWreckCarapace draw Core ShipChunk A/B/C (comment: 'on the vanilla ShipChunk placeholder until wreck_falllinewreck* lands'), so the 'fallen Imperial droid shell' shows as a green ship chunk; RSW_RakatanStasisCasket_Wrecked draws vanilla AncientCryptosleepPod and RSW_RakatanStasisVault_Wrecked draws vanilla AncientSecurityCrate (comment: 'INTERIM ART ... until their own art lands'). Sheet page 3 shows the vanilla pictures.",
+    "would_pass": "Each of the seven defs points its texPath at art of our own made for its subject: three fresh-fallen Imperial wreck pieces (hull rib, cargo section, fuel cylinder), a fresh-fallen hull, an Imperial droid shell, and a wrecked Rakatan stasis casket and vault in Rakatan form; no Core, Odyssey or other vanilla texPath remains.",
+    "smallest_fix": {
+     "what": "Have the art pipeline draw the seven missing slots (painterly, top-down building camera, real alpha, inside each footprint) and repoint the texPaths in RUT_FallWrecks.xml, RUT_FallLineWrecks.xml and RSW_RakatanStasis.xml.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The defs' own comments and the roster promise our own art; a borrowed texture is a placeholder by its own file's admission, and our own art is drawable.",
+    "new_since": "first"
+   },
+   {
+    "clause": "E1",
+    "criterion_hash": "166092e547b0481f",
+    "evidence": [
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_3.png",
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/index.csv",
+     "design/Jawa/worldbuilding/junk/junk_roster.json",
+     "src/RimUtinni/FallLineArrivals/Defs/ThingDefs/RUT_FallWrecks.xml:15",
+     "src/RimUtinni/FallLineArrivals/Defs/ThingDefs/RUT_FallWrecks.xml:68",
+     "src/RimUtinni/FallLineArrivals/Defs/ThingDefs/RUT_FallWrecks.xml:119",
+     "src/RimUtinni/UtinniPatches/Patches/RUT_FallLineWrecks.xml:8",
+     "src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml:47",
+     "src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml:75",
+     "src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml:214",
+     "src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml:242"
+    ],
+    "observed": "Seven defs that the roster marks skin 'ours' draw borrowed textures: RUT_FallWreck_Hull, RUT_FallWreck_Cargo and RUT_FallWreck_Tank draw Odyssey's Things/Building/MechanoidShipChunk (comment: 'no art commissioned'); RUT_FallLineWreckHull and RUT_FallLineWreckCarapace draw Core ShipChunk A/B/C (comment: 'on the vanilla ShipChunk placeholder until wreck_falllinewreck* lands'), so the 'fallen Imperial droid shell' shows as a green ship chunk; RSW_RakatanStasisCasket_Wrecked draws vanilla AncientCryptosleepPod and RSW_RakatanStasisVault_Wrecked draws vanilla AncientSecurityCrate (comment: 'INTERIM ART ... until their own art lands'). Sheet page 3 shows the vanilla pictures.",
+    "would_pass": "Each of the seven defs points its texPath at art of our own made for its subject: three fresh-fallen Imperial wreck pieces (hull rib, cargo section, fuel cylinder), a fresh-fallen hull, an Imperial droid shell, and a wrecked Rakatan stasis casket and vault in Rakatan form; no Core, Odyssey or other vanilla texPath remains.",
+    "smallest_fix": {
+     "what": "Have the art pipeline draw the seven missing slots (painterly, top-down building camera, real alpha, inside each footprint) and repoint the texPaths in RUT_FallWrecks.xml, RUT_FallLineWrecks.xml and RSW_RakatanStasis.xml.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The seven slots are ours (roster skin 'ours'); a copied Core/Odyssey stand-in is temporary and the slot still owes art, which the pipeline can draw.",
+    "new_since": "first"
+   },
+   {
+    "clause": "E4",
+    "criterion_hash": "d4b6bb7782583457",
+    "evidence": [
+     "src/RimStarWars/StarWarsPatches/Textures/Things/Building/Ruins/RSW_Junk/AncientTank/RSW_Junk_AncientTank_02.png",
+     "design/Jawa/worldbuilding/junk/contact_sheet_2026-12-05/junk_roster_sheet_1.png"
+    ],
+    "observed": "Variant RSW_Junk_AncientTank_02.png, looked at again against its commission (artlist row RSW_Junk_AncientTank_02: a TX-225 GAVw Occupier, 'low wedge hull with stubby turret ... still clearly recognisable as that Star Wars design'). Tracks are canon for the Occupier, so the tracks alone are not the fault. The fault is the hull: it is a flat-topped rectangular slab with parallel vertical sides, square corners and exposed track runs at all four corners, and an octagonal turret with one short large-bore gun. It has none of the Occupier's marks: no low forward-raked wedge, no angled glacis, no skirts over the tracks, no twin-barrel turret, no Imperial grey or crest. At 32 px/cell it reads as a boxy earth (or grimdark) tracked tank, not as the Occupier. Variants 01 and 03-08 (07 redrawn in 21323f4222a) read as SW armour and pass.",
+    "would_pass": "Slot 02 reads at 32 px/cell as the Star Wars Occupier (forward-raked wedge hull, skirted tracks, twin-cannon low turret, Imperial grey and crest), or as another canon SW armour design, so no player reads it as an earth tank.",
+    "smallest_fix": {
+     "what": "Rerun the existing artlist prompt for RSW_Junk_AncientTank_02 with the Occupier's wedge hull, track skirts, twin-cannon turret and Imperial markings stated as must-shows, then swap the result into slot 02 (or drop slot 02 from the variant list).",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The owner's note names tanks as the thing to replace. A tracked tank passes only if it reads as Star Wars, and the canon Occupier does. This picture misses the commissioned design and reads as an earth tank. A redraw that fits the prompt is attainable: seven sibling variants already read as SW armour.",
+    "new_since": "first"
+   }
+  ]
+ },
+ "notes": [
+  "A1: reskins match canon SW vehicles, walkers, droids and starfighters; no canon folder exists for vehicles or wrecks; AncientWarspiderRemains 01 matches the droid_dsd1 entry. A2: no junk def has a ## Must show entry; the only check, droid_dsd1, holds on WarspiderRemains 01 (a wreck: dead eyes expected). A3: no image/prose conflict arose.",
+  "Not applicable to junk building sprites, put in passed with the sheet page as evidence: A4 (pawn rig limits), A5 (no canon-grader score was given), B6 (no Modern tier), C1 (creature facings), C2 and C4 (single-facing buildings; no facing set to compare or register), C5 and C5a (flyers), F1 (animated pawn faces).",
+  "D1: the sheet has no true-scale panel beside a vanilla human; it draws 48 px per cell, with play zoom judged at 32 px. The missing panel does not decide any line here: the criterion is subject reading, not size (proposal 6). D2: index.csv lists the source textures at their full canvas; the sheet scales for display only.",
+  "B1/B1a/B2/B3/B4/B5/D3/D4: painterly, thin contour not a heavy keyline, bold value-separated shapes, redraws (21323f4222a) match their sibling variants, material colours, real alpha inside the footprint across the three pages. C3: top-down/building-camera junk throughout; C6: MegaCannonBarrel bores sit in their true plane.",
+  "E3: index.csv and junk_roster.json show the RSW_Junk reskins as a delegated reskin, not owner-kept art, so E3 shields no picture. E4 is refused for AncientTank 02 only; the other 120 KEEP defs pass it."
+ ]
+}
