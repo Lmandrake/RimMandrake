@@ -326,6 +326,153 @@ def t_publish_prints_the_direct_record_and_never_fails(root, c):
         "publish.main runs direct_after right after prose_after, on a landing")
 
 
+# ---- D: the count of direct fixes, and the 14-day table of closed Workshop tickets ---------------------------------
+TOY_MODS = {"Toy", "Lock", "Pass"}
+
+
+def t_a_path_maps_to_its_mod_or_pipeline_component(root, c):
+    import direct_record as DR
+    for path, want in (("src/RimMandrake/Toy/Source/A.cs", "mod Toy"), ("design/concepts/Lock/x.md", "mod Lock"),
+                       ("src/RimMandrake/rimflow/model.py", "src/RimMandrake/rimflow"),
+                       ("src/RimMandrake/Utils/art/a.py", "src/RimMandrake/Utils"),
+                       ("infrastructure/agents/CHARTER.md", "infrastructure/agents"), ("CLAUDE.md", "CLAUDE.md")):
+        got = DR.component_of(path, TOY_MODS)
+        chk(lambda: got == want, "%s counts under %r: %r" % (path, want, got))
+
+
+def t_count_takes_trailer_commits_and_closed_direct_lines_once_each(root, c):
+    import direct_record as DR
+    items = {"DIRECT_TOY": types.SimpleNamespace(state="done", kind="direct", direct={"mark": "mine"},
+                                                 closed_sha=c["toy_fix"], title="toy A off by one"),
+             "DIRECT_LOCK": types.SimpleNamespace(state="done", kind="direct", direct={"mark": "mine"},
+                                                  closed_sha=c["lock_fix"], title="lock B"),
+             "TICKET": types.SimpleNamespace(state="done", kind="fix", direct=None, closed_sha=c["model"], title="m")}
+    rc, lines = DR.count(root, "2000-01-01", "2099-01-01", items=items, mods=TOY_MODS)
+    t = text(lines)
+    chk(lambda: "3 direct commits" in t,
+        "foo and lock_fix by trailer, toy_fix by its closed direct line, lock_fix once")
+    chk(lambda: any(ln.split() == ["mod", "Toy", "1"] for ln in lines)
+        and any(ln.split() == ["mod", "Lock", "1"] for ln in lines)
+        and any(ln.split() == ["src/RimMandrake/rimflow", "1"] for ln in lines),
+        "one commit each for mod Toy, mod Lock and src/RimMandrake/rimflow")
+    chk(lambda: "foo's off-by-one" in t and "B was wrong" in t and "toy A off by one" in t,
+        "each counted commit says what the pipeline did not find (trailer, else the line's title)")
+    chk(lambda: "rimflow model" not in t and c["model"][:10] not in t, "a ticket's close is not a direct commit")
+    rc2, lines2 = DR.count(root, "2098-01-01", "2099-01-01", items=items, mods=TOY_MODS)
+    chk(lambda: "0 direct commits" in text(lines2) and rc2 == 0, "a range with no direct commit counts 0")
+    gone = dict(items, DIRECT_GONE=types.SimpleNamespace(state="done", kind="direct", direct={}, closed_sha="f" * 40,
+                                                         title="gone"))
+    rc3, lines3 = DR.count(root, "2000-01-01", "2099-01-01", items=gone, mods=TOY_MODS)
+    chk(lambda: rc3 == 2 and "COULD NOT LOOK" in text(lines3) and "DIRECT_GONE" in text(lines3),
+        "a direct line closed on a sha this clone cannot read is COULD NOT LOOK, never left out quietly")
+
+
+def _ev(iid, event, ts, **k):
+    return dict(id=iid, event=event, ts=ts, **k)
+
+
+def _rec(item, at, status="finished", why="", **k):
+    return dict(unit="u-%s-%d" % (item, at), item=item, at=at, status=status,
+                continue_plan={"act": "none", "why": why} if why else None, **k)
+
+
+def table_fixture():
+    it = lambda state, kind="fix": types.SimpleNamespace(state=state, kind=kind, title="t", home=None)
+    items = {"WS_A": it("done"), "WS_MOD": it("done"), "WS_OLD": it("done"), "WS_DIRECT": it("done", "direct"),
+             "WS_BLIND": it("done"), "WS_OPEN": it("ready")}
+    events = ([_ev("WS_A", "file", "2026-12-01T00:00:00Z")] + [_ev("WS_A", "note", "2026-12-02T00:00:0%dZ" % i)
+                                                                 for i in range(3)]
+              + [_ev("WS_A", "close", "2026-12-03T00:00:00Z")]
+              + [_ev("WS_MOD", "file", "2026-12-01T00:00:00Z"), _ev("WS_MOD", "close", "2026-12-02T00:00:00Z")]
+              + [_ev("WS_OLD", "file", "2026-11-01T00:00:00Z"), _ev("WS_OLD", "close", "2026-11-02T00:00:00Z")]
+              + [_ev("WS_DIRECT", "file", "2026-12-04T00:00:00Z"), _ev("WS_DIRECT", "close", "2026-12-04T01:00:00Z")]
+              + [_ev("WS_BLIND", "file", "2026-12-01T00:00:00Z"), _ev("WS_BLIND", "close", "2026-12-02T00:00:00Z")]
+              + [_ev("WS_OPEN", "file", "2026-12-01T00:00:00Z")])
+    records = [_rec("WS_A", 10, status="refused"), _rec("WS_A", 20, why="LEFT OPEN note"),
+               _rec("WS_A", 30, why="its next act belongs to list_dispatch, which launched it",
+                    cost_usd=39.0, budget_usd=40.0),
+               _rec("WS_A", 40), _rec("WS_MOD", 10), _rec("WS_MOD", 20, why="LEFT OPEN note")]
+    of = lambda item, modset, prose: {"mod": "Toy" if item is items["WS_MOD"] else None}
+    prose = lambda iid: (None, "no such file") if iid == "WS_BLIND" else ("", None)
+    return items, events, records, of, prose
+
+
+def _table(**over):
+    import direct_record as DR
+    items, events, records, of, prose = table_fixture()
+    kw = dict(items=items, events=events, records=records, of=of, prose=prose, modset=TOY_MODS)
+    kw.update(over)
+    return DR.workshop_table("2026-11-21", "2026-12-05T23:59:59Z", **kw)
+
+
+def _row(lines, name):
+    return next((ln.split() for ln in lines if ln.strip().startswith(name)), None)
+
+
+def t_the_table_reads_closed_workshop_tickets_in_the_window(root, c):
+    rc, lines = _table()
+    t = text(lines)
+    chk(lambda: _row(lines, "pipeline tickets")[2:3] == ["1"],
+        "one pipeline ticket: WS_A (not the mod one, not the old one, not the open one): %r"
+        % _row(lines, "pipeline tickets"))
+    chk(lambda: _row(lines, "direct lines")[2:3] == ["1"], "one direct line: WS_DIRECT")
+    chk(lambda: "1 could not be placed" in t and "WS_BLIND" in t, "a ticket whose prose cannot be read is named and "
+        "counted apart, never put in or out quietly")
+    chk(lambda: "1 in a mod" in t, "the mod ticket is counted as left out")
+    chk(lambda: rc == 2, "a ticket that could not be placed makes the table exit 2")
+
+
+def t_the_table_counts_events_runs_and_restarts_by_cause(root, c):
+    rc, lines = _table()
+    a = _row(lines, "pipeline tickets")
+    # columns: pipeline tickets | n | events med mean max | runs med mean max | with-restart | restarts
+    chk(lambda: a[3:6] == ["5", "5.0", "5"], "WS_A has 5 ledger events: %r" % a)
+    chk(lambda: a[6:9] == ["4", "4.0", "4"], "WS_A has 4 runs: %r" % a)
+    chk(lambda: a[9:11] == ["1", "3"], "1 ticket ran again, 3 times: %r" % a)
+    d = _row(lines, "direct lines")
+    chk(lambda: d[3:11] == ["2", "2.0", "2", "0", "0.0", "0", "0", "0"], "the direct line: 2 events, no run: %r" % d)
+    t = text(lines)
+    for cause in ("the launch was refused or failed", "the run left it open (LEFT OPEN note)",
+                  "spend stop (its cost reached 95% of its budget)"):
+        chk(lambda: any(cause in ln and ln.split()[-2:] == ["1", "1"] for ln in lines),
+            "restart cause %r: 1 ticket, 1 restart" % cause)
+    chk(lambda: "WS_MOD" not in t, "the mod ticket's restart is not in the Workshop table")
+
+
+def t_the_restart_causes_are_read_from_the_record(root, c):
+    import direct_record as DR
+    for prev, want in ((dict(status="dead"), "the run died"),
+                       (dict(status="finished", result="killed: killed by pipe stop --kill (ct_1): x"),
+                        "killed by pipe stop --kill"),
+                       (dict(status="finished", result="timeout (killed TERM)"), "killed or failed exit (timeout)"),
+                       (dict(status="finished", result="killed: exit-code (exited 1)", cost_usd=40.0, budget_usd=40.0),
+                        "spend stop (its cost reached 95% of its budget)"),
+                       (dict(status="finished", continue_plan={"why": "the run is voided"}), "the run was voided"),
+                       (dict(status="finished", continue_plan={"why": "it waits until 2026-11-25 (rimflow wait)"}),
+                        "it waited (rimflow wait), then ran again"),
+                       (dict(status="finished", continue_plan={"why": "its next act belongs to quiet_scan, which l"}),
+                        "relaunched by quiet_scan"),
+                       (dict(status="finished"), "ran again; its record names no cause")):
+        got = DR.restart_cause(prev)
+        chk(lambda: got == want, "cause %r: %r" % (want, got))
+
+
+def t_unreadable_run_records_are_could_not_look(root, c):
+    def boom():
+        raise OSError("no folder")
+    rc, lines = _table(records=boom)
+    chk(lambda: rc == 2 and "COULD NOT LOOK" in text(lines) and _row(lines, "pipeline tickets")[6] == "?",
+        "records that cannot be listed print COULD NOT LOOK and '?' runs, never 0: %r"
+        % _row(lines, "pipeline tickets"))
+
+
+def t_the_count_subcommand_is_wired(root, c):
+    import direct_record as DR
+    src = open(DR.__file__).read()
+    chk(lambda: 'add_parser("count"' in src and "workshop_table(" in src.split("def main")[1],
+        "direct_record.py count prints the direct count and the Workshop table")
+
+
 def main():
     root, c = toy()
     for name, fn in sorted(globals().items()):

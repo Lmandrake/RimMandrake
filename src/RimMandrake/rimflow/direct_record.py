@@ -3,6 +3,12 @@ pipeline is for what must be found out"; page design/specs/2026-12-05-direct-lin
 
 Usage:
   python3 src/RimMandrake/rimflow/direct_record.py check <sha>... [--root DIR]
+  python3 src/RimMandrake/rimflow/direct_record.py count [--days 14 | --since YYYY-MM-DD] [--until YYYY-MM-DD]
+
+`count` prints the direct commits of the window (a `Direct:` trailer, or a done direct line's closed sha) per mod and
+per pipeline component, each with what it says the pipeline did not find; then the table of Workshop tickets closed
+in the window: ledger events per ticket, runs per ticket, and the runs that ended with a new run started on the same
+item, by the cause the ending run's record carries (restart_cause). Exit 2 when a part could not be looked at.
 
 A <sha> may be a full or short sha, HEAD, a ref, or a range a..b; commas and spaces between them are read as
 separators. That is the one repair it makes: the form of its arguments. It never refuses a commit.
@@ -368,19 +374,245 @@ def landed_direct(root, base, sha):
     return out
 
 
+# ---- count: the direct fixes per mod and per pipeline component (the principle: "A program counts them for each
+# mod.") and the table of closed Workshop tickets the owner and the Conductor weigh the find-out process by (his card
+# of 2026-12-05, "Known now, rest measured") ------------------------------------------------------------------------
+def component_of(path, mods):
+    """-> "mod <Mod>" for a path in a mod; else the pipeline component: src/<tier>/<folder>, or the first two
+    segments of the path (design/specs, infrastructure/agents), or a top-level file's own name."""
+    m = mod_of(path, mods)
+    if m:
+        return "mod " + m[0]
+    parts = path.split("/")
+    if len(parts) >= 4 and parts[0] == "src":
+        return "/".join(parts[:3])
+    return "/".join(parts[:2]) if len(parts) > 2 else parts[0]
+
+
+def _direct_kind(it):
+    import model as LM
+    return getattr(it, "kind", None) == LM.DIRECT_KIND
+
+
+def _epoch(s):
+    """YYYY-MM-DD (the start of that day) or YYYY-MM-DDTHH:MM:SSZ, UTC -> seconds."""
+    import calendar
+    import time
+    return calendar.timegm(time.strptime(s, "%Y-%m-%dT%H:%M:%SZ" if "T" in s else "%Y-%m-%d"))
+
+
+def count(root, since, until, items=None, mods=None):
+    """-> (rc, lines): the direct commits of since..until (commit dates, inclusive of since): each commit of HEAD whose
+    message carries a `Direct:` trailer, and each done direct line's closed sha, once each; counted per mod and per
+    pipeline component (a commit counts once in each it touched); with what each says the pipeline did not find."""
+    import model as LM
+    rc, lines = 0, []
+    try:
+        mods = _mods(root) if mods is None else mods
+        raw = DL.git(root, "log", "--format=%H%x00%cI%x00%B%x01", "--since=" + since, "--until=" + until, "HEAD")
+    except DL.CouldNotLook as e:
+        return 2, ["DIRECT COUNT %s .. %s: COULD NOT LOOK: %s" % (since, until, e)]
+    said = {}                                       # sha -> what the pipeline did not find
+    for rec in raw.split("\x01"):
+        h, _, rest = rec.strip().partition("\x00")
+        _date, _, body = rest.partition("\x00")
+        m = re.search(r"(?m)^Direct:\s*(\S.*)$", body)
+        if h and m:
+            said[h] = m.group(1).strip()
+    try:
+        items = LM.replay(LM.read()).items if items is None else items
+    except Exception as e:  # noqa: BLE001 - an unreadable ledger is could not look, never "no direct line"
+        rc, lines = 2, ["the ledger could not be read, so closed direct lines are not counted: %s: %s"
+                        % (type(e).__name__, e)]
+        items = {}
+    blind = []
+    for iid, it in sorted(items.items()):
+        sha = getattr(it, "closed_sha", None)
+        if getattr(it, "state", None) != "done" or not _direct_kind(it) or not sha:
+            continue
+        try:
+            when = int(DL.git(root, "show", "-s", "--format=%ct", sha))
+            full = DL.git(root, "rev-parse", sha)
+        except DL.CouldNotLook:
+            blind.append("%s (closed on %s)" % (iid, str(sha)[:12]))
+            continue
+        if _epoch(since) <= when <= _epoch(until) and full not in said:
+            said[full] = "%s: %s" % (iid, getattr(it, "title", "") or "")
+    if blind:
+        rc = 2
+        lines.append("COULD NOT LOOK at %d closed direct line(s) whose sha this clone cannot read: %s"
+                     % (len(blind), "; ".join(blind[:SHOWN])))
+    per = {}
+    for sha in said:
+        for comp in sorted({component_of(p, mods) for p in DL.changed_paths(root, sha)}):
+            per[comp] = per.get(comp, 0) + 1
+    head = ["DIRECT COUNT %s .. %s: %d direct commits" % (since, until, len(said))]
+    body = ["  per mod and per pipeline component (commits that touched it):"]
+    for comp, n in sorted(per.items(), key=lambda kv: (not kv[0].startswith("mod "), -kv[1], kv[0])):
+        body.append("    %-40s %d" % (comp, n))
+    body.append("  what the pipeline did not find:")
+    body += ["    %s %s" % (sha[:10], text) for sha, text in said.items()]
+    return rc, head + lines + (body if said else [])
+
+
+def restart_cause(prev):
+    """-> why a run ended so that its item was run again, read from that run's record (status, result, spend, the
+    helper's continue plan). Each cause is a field the record carries; no field, no cause guessed."""
+    st = prev.get("status")
+    if st in ("refused", "launch_failed", "launching"):
+        return "the launch was refused or failed"
+    if st == "dead":
+        return "the run died"
+    if st == "running":
+        return "a second run while the first was live"
+    try:    # before the kill reasons: the spend watchdog's stop is a kill
+        if float(prev["cost_usd"]) >= 0.95 * float(prev["budget_usd"]) > 0:
+            return "spend stop (its cost reached 95% of its budget)"
+    except (KeyError, TypeError, ValueError):
+        pass
+    res = str(prev.get("result") or "")
+    if res.startswith("killed: killed by pipe stop"):
+        return "killed by pipe stop --kill"
+    if res.startswith(("killed", "timeout", "exit-code")):
+        return "killed or failed exit (%s)" % re.split(r"[ :(/]", res)[0]
+    why = str((prev.get("continue_plan") or {}).get("why") or "")
+    m = re.search(r"its next act belongs to (\S+?),", why)
+    for test, cause in (("LEFT OPEN" in why, "the run left it open (LEFT OPEN note)"),
+                        ("voided" in why, "the run was voided"),
+                        ("waits until" in why, "it waited (rimflow wait), then ran again"),
+                        ("continuations of" in why, "the continue alarm stopped its continuations"),
+                        ("(OWED)" in why, "it ended with its item open and said nothing"),
+                        (bool(m), "relaunched by %s" % (m.group(1) if m else "")),
+                        (" is done" in why or "every member" in why or "work bundle" in why,
+                         "its work bundle moved on")):
+        if test:
+            return cause
+    return "ran again; its record names no cause"
+
+
+def _stats(xs):
+    if not xs:
+        return ["0", "0.0", "0"]
+    s = sorted(xs)
+    return [str(s[len(s) // 2]), "%.1f" % (sum(s) / len(s)), str(s[-1])]
+
+
+def workshop_table(since, until, items=None, events=None, records=None, of=None, prose=None, modset=None):
+    """-> (rc, lines): the Workshop tickets (ledger items outside a mod, mod_work.of) closed in since..until (the ts of
+    their last close, drop or supersede), split into pipeline tickets and direct lines: ledger events per ticket, runs
+    per ticket (the run records naming it, any date), and the tickets a run ended on and a new run restarted, by the
+    cause the ending run's record carries. `records` is a callable returning the run records."""
+    import model as LM
+    import mod_work
+    rc, notes = 0, []
+    if events is None:
+        events = LM.read()
+    if items is None:
+        items = LM.replay(events).items
+    of = mod_work.of if of is None else of
+    prose = mod_work.prose_of if prose is None else prose
+    modset = mod_work.mods() if modset is None else modset
+    if records is None:
+        import detached_helper as DH
+        records = lambda: DH.all_records(create=False)  # noqa: E731
+    n_ev, closed = {}, {}
+    for e in events:
+        iid = e.get("id")
+        if not iid:
+            continue
+        n_ev[iid] = n_ev.get(iid, 0) + 1
+        if e.get("event") in ("close", "drop", "supersede"):
+            closed[iid] = max(closed.get(iid, ""), str(e.get("ts") or ""))
+    in_mod, blind, groups = 0, [], {"pipeline tickets": [], "direct lines": []}
+    for iid, when in sorted(closed.items()):
+        it = items.get(iid)
+        if it is None or getattr(it, "state", None) not in LM.TERMINAL or not since <= when <= until:
+            continue
+        body, cause = prose(iid)
+        if body is None:
+            blind.append("%s (%s)" % (iid, cause))
+            continue
+        if of(it, modset, body).get("mod"):
+            in_mod += 1
+            continue
+        groups["direct lines" if _direct_kind(it) else "pipeline tickets"].append(iid)
+    runs = {}
+    try:
+        for r in (records() if callable(records) else records):
+            if isinstance(r, dict) and r.get("item"):
+                runs.setdefault(r["item"], []).append(r)
+    except Exception as e:  # noqa: BLE001 - records that cannot be read are could not look, never 0 runs
+        runs, rc = None, 2
+        notes.append("COULD NOT LOOK at the run records: %s: %s" % (type(e).__name__, e))
+    if blind:
+        rc = 2
+    head = ["WORKSHOP TICKETS closed %s .. %s: %s; %d in a mod left out; %d could not be placed%s"
+            % (since, until, ", ".join("%d %s" % (len(v), k) for k, v in groups.items()), in_mod, len(blind),
+               (": " + "; ".join(blind[:SHOWN])) if blind else ""),
+            "  %-18s %4s  %-18s  %-18s  %-12s %s" % ("", "n", "events med/mean/max", "runs med/mean/max",
+                                                     "ran again", "restarts")]
+    causes = {}
+    for name, ids in groups.items():
+        evs = [n_ev.get(i, 0) for i in ids]
+        if runs is None:
+            head.append("  %-18s %4d  %-18s  %-18s  %-12s %s" % (name, len(ids), " ".join(_stats(evs)), "? ? ?",
+                                                                  "?", "?"))
+            continue
+        nruns, again, restarts = [], 0, 0
+        for i in ids:
+            rs = sorted(runs.get(i, []), key=lambda r: r.get("at") or 0)
+            nruns.append(len(rs))
+            if len(rs) > 1:
+                again += 1
+                restarts += len(rs) - 1
+                seen = set()
+                for prev in rs[:-1]:
+                    cz = restart_cause(prev)
+                    t_r = causes.setdefault((name, cz), [0, 0])
+                    t_r[1] += 1
+                    if cz not in seen:
+                        t_r[0] += 1
+                        seen.add(cz)
+        head.append("  %-18s %4d  %-18s  %-18s  %-12d %d" % (name, len(ids), " ".join(_stats(evs)),
+                                                             " ".join(_stats(nruns)), again, restarts))
+    if causes:
+        head.append("  restarts by the cause the ending run's record carries (tickets, restarts):")
+        for (name, cz), (t, n) in sorted(causes.items(), key=lambda kv: (kv[0][0], -kv[1][1], kv[0][1])):
+            head.append("    %-16s %-58s %d %d" % (name, cz, t, n))
+    return rc, head + notes
+
+
+def _day(s, end=False):
+    return s if "T" in s else s + ("T23:59:59Z" if end else "T00:00:00Z")
+
+
 def main(argv=None):
+    import time
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd")
     c = sub.add_parser("check", help="print what the named commits still owe")
     c.add_argument("shas", nargs="*")
     c.add_argument("--root", default=REPO)
+    n = sub.add_parser("count", help="count the direct commits per mod and per pipeline component, and print the "
+                                     "table of closed Workshop tickets")
+    n.add_argument("--days", type=int, default=14, help="the window when --since is not given (default 14)")
+    n.add_argument("--since", help="YYYY-MM-DD, the first day counted")
+    n.add_argument("--until", help="YYYY-MM-DD, the last day counted (default today, UTC)")
+    n.add_argument("--root", default=REPO)
     a = ap.parse_args(argv)
-    if a.cmd != "check":
-        ap.print_help()
-        return 2
-    rc, lines = check(a.root, a.shas)
-    print("\n".join(lines))
-    return rc
+    if a.cmd == "check":
+        rc, lines = check(a.root, a.shas)
+        print("\n".join(lines))
+        return rc
+    if a.cmd == "count":
+        until = a.until or time.strftime("%Y-%m-%d", time.gmtime())
+        since = a.since or time.strftime("%Y-%m-%d", time.gmtime(time.time() - a.days * 86400))
+        rc1, l1 = count(a.root, since, _day(until, True))
+        rc2, l2 = workshop_table(_day(since), _day(until, True))
+        print("\n".join(l1 + [""] + l2))
+        return max(rc1, rc2)
+    ap.print_help()
+    return 2
 
 
 if __name__ == "__main__":
