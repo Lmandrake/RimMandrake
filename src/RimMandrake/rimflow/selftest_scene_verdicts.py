@@ -331,11 +331,20 @@ def t_exit_reads_a_repaired_scene_at_its_repair_commit():
     import selftest_wrong_check_fixed_in_sitting as S
     M = S.M
     real = M.BM.RR.relate
+    real_summary = SV.summary
+    summaries = {}
 
     def relate(root, mod, tests, last, new=None, **k):  # a change between two commits touches the scene, as a repair does
         return {"rows": {t: {"state": "untouched" if (last.get(t) or {}).get("mod_sha") == new else "touched"}
                          for t in tests}}
+
+    def record_summary(*args, **kwargs):
+        result = real_summary(*args, **kwargs)
+        summaries[kwargs["check"]] = result
+        return result
+
     M.BM.RR.relate = relate
+    SV.summary = record_summary
     out = {}
     try:
         for name, rows, lines in (
@@ -347,11 +356,17 @@ def t_exit_reads_a_repaired_scene_at_its_repair_commit():
             N[0] += 1
             r = S.visit("svr%d" % N[0], rows)
             S.put(r, "design/concepts/%s/%s" % (S.MOD, SV.FILE), S.lines([dict(x, scene="c1") for x in lines]))
+            summaries.clear()
             ex = M.read_ingame_exit(r, S.MOD, 1)
-            out[name] = (ex["state"], ex["lines"]["c1"]["count"], [w for w in ex["why"] if "c1" in w])
+            ledger = summaries["c1"]
+            reads = {row["run"]: row["reads"] for row in ledger["runs"]}
+            out[name] = (ex["state"], ex["lines"]["c1"]["count"], ledger["counted"], [reads[x["run"]] for x in lines])
     finally:
+        SV.summary = real_summary
         M.BM.RR.relate = real
-    return (out["repaired"][:2] == ("met", "pass") and out["plain"][:2] == ("met", "pass")
+    repaired = out["repaired"]
+    return (repaired[:3] == ("met", "pass", 1) and repaired[3][0].startswith("OTHER BUILD ")
+            and repaired[3][1] == LK.SUCCESS and out["plain"][:2] == ("met", "pass")
             and out["only the old run"][:2] == ("not_met", "spoiled")), out
 
 
