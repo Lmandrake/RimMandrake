@@ -5,7 +5,9 @@ Code: `open_fix_set`, `look_unresolved`, `batch_fix_text`, the end of `ingame_fa
 `src/RimMandrake/rimflow/build_match.py` (with `early_after` in `read_ingame_exit`); the `fix` branch of
 `decide_ingame` and the exit-not-met need in `src/RimMandrake/rimflow/maturation_dispatch.py`; the `batch_fix` steward,
 `fix_items` of a road back from in_game, its fixer brief and its booking in
-`src/RimMandrake/rimflow/maturation_autonomy.py`; the `resolve` command of `src/RimMandrake/rimflow/early_look.py`.
+`src/RimMandrake/rimflow/maturation_autonomy.py`; the `resolve` command of `src/RimMandrake/rimflow/early_look.py`;
+the run reasons of `ingame_to_run` (`maturation.py`) and `to_run_text` in `src/RimMandrake/rimflow/control.py`
+(`./pipe why <Mod>`).
 Order: the owner, 2026-12-05, by the Conductor's brief (no ticket): "Why can't we gather more than one fault, then sit
 and fix them ALL at the same time before the next judging?" Recorded with `--per-ruling
 CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`.
@@ -52,3 +54,7 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_batch_f
 - **resolve-records-the-fix.** `early_look.py resolve <Mod> --sha --why` records the fix; it refuses when he has not
   looked with words.
 - **the-gate-names-the-open-set.** The gate's NEXT line names the batch-fix item and each open source.
+- **pipe-why-names-each-scene-and-its-reason.** After a fix, the visit runs only the scenes the change touches, and
+  `./pipe why <Mod>` names each scene it runs with its reason (the changed files it reads, no earlier row, a last row
+  that is not a PASS, an unreadable relation, a recorded unrun, a changed mod list); a scene that keeps its PASS is not
+  named as a run.

@@ -3280,11 +3280,16 @@ def to_run_text(mod, root=None):
             return ""
         n = max(1, len(M.ingame_openings(rec)))
         tt, _ = M.read_json(root, name, "version/test_table.json")
-        run, counted = M.ingame_to_run(root, name, n, tt)
+        why = {}
+        run, counted = M.ingame_to_run(root, name, n, tt, reasons=why)
         import raid_pause as RP
         raids = RP.said(RP.read_scenes(root, name, n, tt))
-        return " | in-game visit %d runs %d of %d checks: %s%s" % (n, len(run), len(run) + len(counted),
-                                                                   ", ".join(run) or "none", " | " + raids if raids else "")
+        groups = {}     # one reason, its scenes: a change that touches 16 scenes reads as one line, not 16
+        for k in run:
+            groups.setdefault(why.get(k, "no reason recorded"), []).append(k)
+        said = "; ".join("%s (%s)" % (", ".join(ks), w) for w, ks in groups.items())
+        return " | in-game visit %d runs %d of %d checks: %s; %d keep their PASS%s" % (
+            n, len(run), len(run) + len(counted), said or "none", len(counted), " | " + raids if raids else "")
     except Exception as e:      # noqa: BLE001  a reading that cannot run is UNMEASURED, never an empty list
         return " | checks to run UNMEASURED (%s: %s)" % (type(e).__name__, e)
 

@@ -7645,15 +7645,19 @@ def _check_lines(tt, ids, root):
     return out
 
 
-def ingame_to_run(root, mod, n, tt, list_why=None):
+def ingame_to_run(root, mod, n, tt, list_why=None, reasons=None):
     """-> (to_run, counted): the stage-6 checks visit n runs, and those it does not because an earlier visit's last row
     is a PASS that the change since its commit does not touch (rerun_relation.py; owner, 2026-11-21: only the checks a
     change touches run again). A check with no earlier row, a last row that is not a PASS (a spoiled or INCONCLUSIVE
     scene, live_kinds.py), a touched check and one whose relation cannot be read all run. list_why, when given, receives
-    the reasons a list change owes rows. The Stage 6 exit's build match reads the walk build and decides for good."""
+    the reasons a list change owes rows. reasons, when given, receives {check: why it runs} for each check it runs
+    (`./pipe why <Mod>` names them; owner, 2026-12-05). The Stage 6 exit's build match reads the walk build and decides
+    for good."""
     checks = ingame_tests(tt or {})
+    reasons = {} if reasons is None else reasons
     last, runs = BM.rows_before(root, mod, n)
     if not [t for t in last if t]:
+        reasons.update((k, "no earlier row") for k, _ in checks)
         return [k for k, _ in checks], []
     rel = BM.RR.relate(root, mod, dict(checks), {t: r for t, r in last.items() if t}, compare_mod_lists=True)
     list_owed = BM.planned_list_owed(root, mod, checks, last, rel.get("new"))
@@ -7672,7 +7676,27 @@ def ingame_to_run(root, mod, n, tt, list_why=None):
             counted.append(k)
         else:
             run.append(k)
+            reasons[k] = _run_reason(r, st, rel["rows"].get(k) or {}, k in unrun, list_owed.get(k))
     return run, counted
+
+
+def _run_reason(r, st, rr, unrun, list_why):
+    """-> why ingame_to_run runs a check, in a few words: its first cause, in the order the gate tests them."""
+    if not r:
+        return "no earlier row"
+    v = str(r.get("verdict", "")).upper() or "no verdict"
+    if v != "PASS":
+        return "its last row is %s" % v
+    if r.get("site_checked") is not True:
+        return "its last PASS did not check its site"
+    if st == "touched":
+        names = sorted({os.path.basename(f) for f in rr.get("files") or []})
+        return "the change since %s touches it (%s)" % (str(rr.get("old") or "?")[:10], ", ".join(names) or rr.get("why"))
+    if st != "untouched":
+        return "its change relation reads %s (%s)" % (st, rr.get("why") or "no reason given")
+    if unrun:
+        return "a recorded unrun owes it"
+    return "the mod list changed (%s)" % (list_why or "no reason given")
 
 
 def unclassed_lines(root, mod, n, tt):

@@ -248,6 +248,38 @@ def t_the_gate_names_the_open_set():
 
 
 
+def t_pipe_why_names_each_scene_and_its_reason():
+    """After a fix, the visit runs only the scenes the change touches, and `./pipe why <Mod>` (control.to_run_text)
+    names each scene it runs with its reason: sc_a ran green before a C# change it reads (touched: A.cs), sc_c never
+    ran (no earlier row); sc_b ran green on the change and keeps its PASS, so it is not named as a run. It runs in a
+    fresh interpreter: this file's other tests stub the build match (selftest_wrong_check_fixed_in_sitting)."""
+    import subprocess
+    code = r"""
+import json, shutil, sys
+sys.path.insert(0, %r)
+import selftest_live_checks_in_builder_run as L, maturation as M, control as CT
+try:
+    tr = L.Tree(stage="in_game", moves=[L.IN_GAME_MOVE], cs=True)
+    tr.early("sc_a", tr.c0)
+    tr.early("sc_b", tr.c1)
+    why = {}
+    run, counted = M.ingame_to_run(tr.root, L.MOD, 1, {"tests": tr.tests}, reasons=why)
+    print(json.dumps([run, counted, why, CT.to_run_text(L.MOD, tr.root)]))
+finally:
+    shutil.rmtree(L.TMP, ignore_errors=True)
+""" % HERE
+    p = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120)
+    try:
+        run, counted, why, text = json.loads(p.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return False, "rc=%s %s" % (p.returncode, (p.stdout + p.stderr)[-600:])
+    tail = text.split("runs 2 of 3", 1)[-1]
+    ok = (run == ["sc_a", "sc_c"] and counted == ["sc_b"] and "A.cs" in why.get("sc_a", "")
+          and "no earlier row" in why.get("sc_c", "") and "sc_b" not in why
+          and "runs 2 of 3" in text and "A.cs" in tail and "no earlier row" in tail and "sc_b" not in tail)
+    return ok, (run, counted, why, text)
+
+
 def main():
     bad = 0
     TESTS = [
@@ -267,6 +299,7 @@ def main():
         t_one_fixer_books_every_item,
         t_resolve_records_the_fix,
         t_the_gate_names_the_open_set,
+        t_pipe_why_names_each_scene_and_its_reason,
     ]
     for t in TESTS:
         try:
