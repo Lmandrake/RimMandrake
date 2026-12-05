@@ -1,0 +1,1 @@
+rimflow ack with --per-ruling records the ack under seat OWNER (acked by OWNER), not the caller's seat, even with RIMFLOW_SEAT=BENCH. A Conductor-role ack then reads as his act. Ack with --seat BENCH and --why only; no --per-ruling.
