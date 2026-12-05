@@ -204,7 +204,7 @@ def main(argv):
                     stale = True
                     continue
                 top = os.path.join(STY, look, base + "Top.png")
-                if not os.path.exists(top) or list(Image.open(top).convert("RGBA").getdata()) != list(im.crop((0, 0, W, 128)).getdata()):
+                if not os.path.exists(top) or Image.open(top).convert("RGBA").tobytes() != im.crop((0, 0, W, 128)).tobytes():
                     notes.append("STALE %s/%s: Top overlay is not the crop of the mast" % (look, base))
                     stale = True
                 row, tops = measure(im)
