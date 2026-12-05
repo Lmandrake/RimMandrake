@@ -252,6 +252,7 @@
   "src/RimMandrake/rimflow/seat_restart.py::_is_helper_notice::or-empty": 1,
   "src/RimMandrake/rimflow/seat_restart.py::_ledger_unfiled::except-returns-empty": 1,
   "src/RimMandrake/rimflow/seat_restart.py::_lines_not_on_origin::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/seat_restart.py::_short_wake_cut::or-empty": 1,
   "src/RimMandrake/rimflow/seat_restart.py::_live_window::or-empty": 1,
   "src/RimMandrake/rimflow/seat_restart.py::_log_after_goodbye::or-empty": 1,
   "src/RimMandrake/rimflow/seat_restart.py::_now_run::or-empty": 3,
@@ -1125,6 +1126,9 @@
   ],
   "src/RimMandrake/rimflow/seat_restart.py::_lines_not_on_origin::except-returns-empty": [
    "NOT A COLLAPSE: None never equals 0: unpublished_shard then reports the shard unpublished, the side that holds"
+  ],
+  "src/RimMandrake/rimflow/seat_restart.py::_short_wake_cut::or-empty": [
+   "NOT A COLLAPSE: an absent or unreadable mark reads as no mark, so the short wake prints his cut words again, as before the mark existed: the side that repeats, never the side that leaves a word out (design/specs/2026-11-26-wake-reads-once/boundary.md cut-words-print-once)"
   ],
   "src/RimMandrake/rimflow/seat_restart.py::_live_window::or-empty": [
    "RARE (design/specs/2026-11-19-seat-restart-reads/boundary.md an-unreadable-session-file): an unreadable session file is skipped; measured 0 torn in 3,429,496 reads"
