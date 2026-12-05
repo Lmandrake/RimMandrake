@@ -1,0 +1,10 @@
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_FireEdgeKernel.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_FireEdgeKernel.cs
+@@ -135,7 +135,6 @@
+             return map.InBounds(cell)
+                 && !Fires.ContainsKey(cell)
+                 && !map.IsSubmerged(cell)
+-                && !map.HasFirefoam(cell)
+                 && FuelCatalog.IsCombustible(map.FuelAt(cell));
+         }
+ 

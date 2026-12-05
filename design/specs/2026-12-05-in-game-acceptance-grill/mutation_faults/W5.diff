@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_WindKernel.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_WindKernel.cs
+@@ -246,7 +246,7 @@
+             {
+                 double pull = IgnitionMath.Clamp(activePrevailing.Bias, 0.0, 1.0);
+                 double delta = AngularDiffDegrees(rawBearing, activePrevailing.BearingDegrees);
+-                composedBearing = WindSample.WrapDegrees(rawBearing + delta * pull);
++                composedBearing = WindSample.WrapDegrees(rawBearing - delta * pull);
+             }
+ 
+             double rad = composedBearing * (Math.PI / 180.0);

@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_FireEdgeKernel.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_FireEdgeKernel.cs
+@@ -118,7 +118,7 @@
+             double dot = (dx * wv.X + dy * wv.Y) / length;
+             double slow = dryness * (0.065 + 0.13 * dryness * dryness);
+             slow /= 1.0 + wind.Strength * (0.025 + 0.16 * Math.Max(0.0, -dot));
+-            double posDot = Math.Max(0.0, dot);
++            double posDot = Math.Max(0.0, -dot);
+             double fast = 0.048 * Math.Pow(wind.Strength, 1.67) * dryness * dryness * (posDot * posDot * posDot);
+             double speed = Math.Min(6.0, (slow + fast) * pace * flammability);
+             return speed > 0.0 ? IgnitionMath.TicksPerSecond * length / speed : double.PositiveInfinity;

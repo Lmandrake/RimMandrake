@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs
+@@ -301,7 +301,7 @@
+                     double y = acc.SumY / acc.Mass;
+                     double age = acc.SumAge / acc.Mass;
+                     double variance = Math.Max(0.72, acc.Moment / acc.Mass - (x * x + y * y) * 0.5 - 0.20 * age);
+-                    next.Add(new SmokePuff(x, y, acc.Mass, variance, age, acc.DominantMaterial, acc.SumRise / acc.Mass));
++                    next.Add(new SmokePuff(x, y, acc.Mass, variance, age, acc.DominantMaterial, 0.0));
+                 }
+                 Puffs = next;
+                 stride *= 2;

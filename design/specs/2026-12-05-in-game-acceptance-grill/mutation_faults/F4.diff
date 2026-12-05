@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_GameRulesKernel.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_GameRulesKernel.cs
+@@ -179,7 +179,7 @@
+         public const double HalfInflowStrength = 12.0;
+         public const double ReachBeyondEdge = 10.0;
+ 
+-        public static double Exposed(double heat, bool roofed) => Math.Max(0.0, heat) * (roofed ? RoofKeeps : 1.0);
++        public static double Exposed(double heat, bool roofed) => Math.Max(0.0, heat) * (roofed ? 1.0 : RoofKeeps);
+ 
+         public static List<FireWeatherColumn> Columns(IList<FireWeatherCell> cells)
+         {

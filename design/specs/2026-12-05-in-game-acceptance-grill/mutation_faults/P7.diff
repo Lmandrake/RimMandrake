@@ -1,0 +1,13 @@
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs
+@@ -415,8 +415,8 @@
+                     {
+                         double along = s * distance / segments;
+                         Puffs.Add(new SmokePuff(
+-                            x + along * wv.X,
+-                            y + along * wv.Y,
++                            x - along * wv.X,
++                            y - along * wv.Y,
+                             acc.Mass / segments,
+                             variance,
+                             0.0,

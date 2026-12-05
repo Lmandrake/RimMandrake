@@ -1,0 +1,10 @@
+--- a/src/RimMandrake/Ignition/Source/Game/Wind.cs
++++ b/src/RimMandrake/Ignition/Source/Game/Wind.cs
+@@ -127,7 +127,6 @@
+ 
+             PrevailingWindSpec prev = Prevailing;
+             prevailingBearingDeg = prev.Enabled ? (float)prev.BearingDegrees : -1f;
+-            windKernel.AdvancePhase(dt);
+             weatherBearing = RM_WeatherWander.Step(weatherBearing, prev, ref wanderRng, dt);
+ 
+             double strength, bearing;

@@ -1,0 +1,13 @@
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_AshKernel.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_AshKernel.cs
+@@ -105,8 +105,8 @@
+                 {
+                     AshParcel p = parcels[k];
+                     WindSample w = windAt(p.X, p.Y);
+-                    p.X += DriftPerStrength * w.Vx;
+-                    p.Y += DriftPerStrength * w.Vy;
++                    p.X -= DriftPerStrength * w.Vx;
++                    p.Y -= DriftPerStrength * w.Vy;
+                     p.Age += 1.0;
+                     int x = (int)Math.Round(p.X), y = (int)Math.Round(p.Y);
+                     if (x < 0 || y < 0 || x >= width || y >= height)

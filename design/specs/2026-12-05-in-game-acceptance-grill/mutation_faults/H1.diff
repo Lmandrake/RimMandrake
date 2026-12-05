@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Game/HeatAshSky.cs
++++ b/src/RimMandrake/Ignition/Source/Game/HeatAshSky.cs
+@@ -154,7 +154,7 @@
+                 wallFarHeat[wi] = heat;
+                 wallHotCue[wi] = S.ShimmerEnabled ? heat / 100f : 0f;
+                 wallFieldCells.Add(wi);
+-                float held = heat >= RM_HotWallRule.IgniteHeat ? (wallHeld.TryGetValue(wi, out float hh) ? hh : 0f) + (float)secs : 0f;
++                float held = heat >= RM_HotWallRule.IgniteHeat ? (wallHeld.TryGetValue(wi, out float hh) ? hh : 0f) : 0f;
+                 wallHeld[wi] = held;
+                 if (!RM_HotWallRule.Ignites(heat, held)) continue;
+                 for (int d = 0; d < 4; d++)

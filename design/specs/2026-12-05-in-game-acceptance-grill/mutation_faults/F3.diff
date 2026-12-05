@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Game/Fire.cs
++++ b/src/RimMandrake/Ignition/Source/Game/Fire.cs
+@@ -212,7 +212,7 @@
+             foreach (Cell2 c in gone)
+             {
+                 int gi = Idx(c.X, c.Y);
+-                if (putOut.Contains(gi) || gameMap.FuelAt(c) == FuelKind.Wet || gameMap.IsSubmerged(c) || gameMap.HasFirefoam(c))
++                if (gameMap.FuelAt(c) == FuelKind.Wet || gameMap.IsSubmerged(c) || gameMap.HasFirefoam(c))
+                     fireEdge.Extinguish(c);
+                 else
+                 {

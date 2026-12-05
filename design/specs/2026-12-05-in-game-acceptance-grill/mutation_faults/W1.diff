@@ -1,0 +1,13 @@
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_WindKernel.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_WindKernel.cs
+@@ -282,8 +282,8 @@
+                 }
+                 else if (src.Kind == LocalWindSourceKind.FireInflow && dist > 1e-6)
+                 {
+-                    vx += (-dx / dist) * src.Strength * falloff;
+-                    vy += (-dy / dist) * src.Strength * falloff;
++                    vx += (dx / dist) * src.Strength * falloff;
++                    vy += (dy / dist) * src.Strength * falloff;
+                 }
+             }
+ 

@@ -1,0 +1,339 @@
+--- a/src/RimMandrake/Ignition/Source/Game/Air.cs
++++ b/src/RimMandrake/Ignition/Source/Game/Air.cs
+@@ -96,7 +96,7 @@
+             }
+             BuildRooms(t);
+             NoteSpaceMaterials(head);
+-            rooms.StepWithPlumes(gameMap, t, WeatherWind, roomDescs, head, plumes, S, PuffWind, RisingPuffWind);
++            rooms.StepWithPlumes(gameMap, t, WeatherWind, roomDescs, head, plumes, S, PuffWind);
+             overheadPlumes.Step(t, WeatherWind, over, S);
+             underDeckPlumes.Step(t, WeatherWind, under, S);
+             WriteAirFields();
+@@ -107,9 +107,6 @@
+ 
+         /// <summary>The local vector at a puff's position (head-height puffs move with fire inflow and fans).</summary>
+         private WindSample PuffWind(double x, double z) => WindAt(new IntVec3((int)System.Math.Round(x), 0, (int)System.Math.Round(z)));
+-
+-        /// <summary>The vector that the flame-born share of a puff rides: above every fire's ground inflow.</summary>
+-        private WindSample RisingPuffWind(double x, double z) => WindAboveInflowAt(new IntVec3((int)System.Math.Round(x), 0, (int)System.Math.Round(z)));
+ 
+         /// <summary>Burning cells and lit fire-overlay buildings (a campfire's small plume) emit ordinary smoke.</summary>
+         private void CollectFireEmissions(List<SmokeEmission> into)
+@@ -128,8 +125,7 @@
+                     amt = prof.Smoke;
+                     if (br.Fuel == FuelKind.Dry || br.Fuel == FuelKind.Green || br.Fuel == FuelKind.Brush) mat = SmokeMaterialKind.Grass;
+                 }
+-                // smoke born in flame rises with the air its fire draws in (SmokeEmission.Rise): no fire's inflow holds it
+-                into.Add(new SmokeEmission(C2(f.Position), amt, mat, 1.0));
++                into.Add(new SmokeEmission(C2(f.Position), amt, mat));
+             }
+             List<Thing> lit = map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial);
+             for (int k = 0; k < lit.Count; k++)
+@@ -445,7 +441,7 @@
+             {
+                 packed = new List<string>(puffs.Count);
+                 foreach (SmokePuff p in puffs)
+-                    packed.Add(string.Join(";", RM_IgnitionSave.D(p.X), RM_IgnitionSave.D(p.Y), RM_IgnitionSave.D(p.Mass), RM_IgnitionSave.D(p.Variance), RM_IgnitionSave.D(p.Age), ((int)p.Material).ToString(), RM_IgnitionSave.D(p.Rise)));
++                    packed.Add(string.Join(";", RM_IgnitionSave.D(p.X), RM_IgnitionSave.D(p.Y), RM_IgnitionSave.D(p.Mass), RM_IgnitionSave.D(p.Variance), RM_IgnitionSave.D(p.Age), ((int)p.Material).ToString()));
+             }
+             Scribe_Collections.Look(ref packed, label, LookMode.Value);
+             if (Scribe.mode == LoadSaveMode.LoadingVars)
+@@ -455,9 +451,8 @@
+                 foreach (string s in packed)
+                 {
+                     string[] f = s.Split(';');
+-                    if (f.Length < 6) continue;
+-                    puffs.Add(new SmokePuff(RM_IgnitionSave.P(f[0]), RM_IgnitionSave.P(f[1]), RM_IgnitionSave.P(f[2]), RM_IgnitionSave.P(f[3]), RM_IgnitionSave.P(f[4]), (SmokeMaterialKind)int.Parse(f[5]),
+-                        f.Length > 6 ? RM_IgnitionSave.P(f[6]) : 0.0));   // a save from before the rising share: cold smoke
++                    if (f.Length != 6) continue;
++                    puffs.Add(new SmokePuff(RM_IgnitionSave.P(f[0]), RM_IgnitionSave.P(f[1]), RM_IgnitionSave.P(f[2]), RM_IgnitionSave.P(f[3]), RM_IgnitionSave.P(f[4]), (SmokeMaterialKind)int.Parse(f[5])));
+                 }
+             }
+         }
+--- a/src/RimMandrake/Ignition/Source/Game/Wind.cs
++++ b/src/RimMandrake/Ignition/Source/Game/Wind.cs
+@@ -96,26 +96,6 @@
+             double s = Math.Sqrt(x * x + z * z);
+             if (s <= 0.0) return new WindSample(0.0, WeatherWind.BearingDegrees, 0.0, 0.0, true);
+             return new WindSample(s, WindSample.WrapDegrees(Math.Atan2(z, x) * 180.0 / Math.PI), x, z, false);
+-        }
+-
+-        /// <summary>The wind vector at a cell above every fire's ground inflow (the weather in the lee of walls, and fans):
+-        /// the flow that smoke born in flame rides (RM_PlumeKernel.Step, SmokeEmission.Rise). Outside every fire's
+-        /// inflow it is WindAt.</summary>
+-        public WindSample WindAboveInflowAt(IntVec3 c)
+-        {
+-            if (!c.InBounds(map) || leeShare == null) return WindAt(c);
+-            bool drawn = false;
+-            IReadOnlyList<LocalWindSource> sources = windKernel.LocalSources;
+-            for (int k = 0; k < sources.Count && !drawn; k++)
+-            {
+-                LocalWindSource src = sources[k];
+-                if (src.Kind != LocalWindSourceKind.FireInflow || !src.Active || src.Radius <= 0) continue;
+-                double dx = c.x - src.Origin.X, dz = c.z - src.Origin.Y;
+-                drawn = dx * dx + dz * dz <= src.Radius * src.Radius;
+-            }
+-            if (!drawn) return WindAt(c);
+-            return windKernel.SampleAt(C2(c), weatherInputStrength, windBearingDeg, Prevailing, S, WindForcedNow,
+-                gameMap.BlocksAir, leeShare[Idx(c)], false);
+         }
+ 
+         // ------------------------------------------------------------ the step
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionTypes.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionTypes.cs
+@@ -208,16 +208,12 @@
+         public Cell2 Cell;
+         public double Amount;
+         public SmokeMaterialKind Material;
+-        /// <summary>The share of this smoke that is born in flame (0..1): it rises with the air its fire draws in, so
+-        /// no fire's ground inflow carries it (RM_PlumeKernel.Step). 0: cold smoke, which rides the whole local flow.</summary>
+-        public double Rise;
+-
+-        public SmokeEmission(Cell2 cell, double amount, SmokeMaterialKind material = SmokeMaterialKind.OrdinaryFire, double rise = 0.0)
++
++        public SmokeEmission(Cell2 cell, double amount, SmokeMaterialKind material = SmokeMaterialKind.OrdinaryFire)
+         {
+             Cell = cell;
+             Amount = amount;
+             Material = material;
+-            Rise = rise;
+         }
+     }
+ 
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs
+@@ -14,10 +14,8 @@
+         public double Variance;
+         public double Age;
+         public SmokeMaterialKind Material;
+-        /// <summary>The share of the puff's mass that was born in flame (SmokeEmission.Rise), 0..1.</summary>
+-        public double Rise;
+-
+-        public SmokePuff(double x, double y, double mass, double variance, double age = 0.0, SmokeMaterialKind material = SmokeMaterialKind.OrdinaryFire, double rise = 0.0)
++
++        public SmokePuff(double x, double y, double mass, double variance, double age = 0.0, SmokeMaterialKind material = SmokeMaterialKind.OrdinaryFire)
+         {
+             X = x;
+             Y = y;
+@@ -25,12 +23,11 @@
+             Variance = variance;
+             Age = age;
+             Material = material;
+-            Rise = rise;
+         }
+ 
+         public double Spread => Variance + 0.20 * Age;
+ 
+-        public SmokePuff Clone() => new SmokePuff(X, Y, Mass, Variance, Age, Material, Rise);
++        public SmokePuff Clone() => new SmokePuff(X, Y, Mass, Variance, Age, Material);
+     }
+ 
+     public struct PlumeSnapshot
+@@ -82,7 +79,7 @@
+                     {
+                         double share = em.Amount / open.Count;
+                         for (int i = 0; i < open.Count; i++)
+-                            result.Add(new SmokeEmission(open[i], share, em.Material, em.Rise));
++                            result.Add(new SmokeEmission(open[i], share, em.Material));
+                     }
+                 }
+                 else
+@@ -254,7 +251,6 @@
+             public double SumY;
+             public double Moment;
+             public double SumAge;
+-            public double SumRise;
+             public SmokeMaterialKind DominantMaterial;
+             public double DominantMass;
+         }
+@@ -285,7 +281,6 @@
+                     acc.SumY += p.Mass * p.Y;
+                     acc.Moment += p.Mass * (p.Spread + (p.X * p.X + p.Y * p.Y) * 0.5);
+                     acc.SumAge += p.Mass * p.Age;
+-                    acc.SumRise += p.Mass * p.Rise;
+                     if (p.Mass > acc.DominantMass)
+                     {
+                         acc.DominantMass = p.Mass;
+@@ -301,7 +296,7 @@
+                     double y = acc.SumY / acc.Mass;
+                     double age = acc.SumAge / acc.Mass;
+                     double variance = Math.Max(0.72, acc.Moment / acc.Mass - (x * x + y * y) * 0.5 - 0.20 * age);
+-                    next.Add(new SmokePuff(x, y, acc.Mass, variance, age, acc.DominantMaterial, acc.SumRise / acc.Mass));
++                    next.Add(new SmokePuff(x, y, acc.Mass, variance, age, acc.DominantMaterial));
+                 }
+                 Puffs = next;
+                 stride *= 2;
+@@ -314,7 +309,6 @@
+             public double SumX;
+             public double SumY;
+             public double SumR;
+-            public double SumRise;
+             public SmokeMaterialKind DominantMaterial;
+             public double DominantMass;
+         }
+@@ -329,8 +323,7 @@
+             WindSample wind,
+             IReadOnlyList<SmokeEmission> outsideEmissions,
+             RM_IgnitionSettingsData settings = null,
+-            Func<double, double, WindSample> localWind = null,
+-            Func<double, double, WindSample> risingWind = null)
++            Func<double, double, WindSample> localWind = null)
+         {
+             if (currentTick % IgnitionMath.AirStepTicks != 0)
+                 return;
+@@ -351,21 +344,8 @@
+                     WindSample lw = localWind(puff.X, puff.Y);
+                     Vec2 lu = lw.UnitVector;
+                     double ld = 0.36 * lw.Strength;
+-                    double dx = ld * lu.X, dy = ld * lu.Y;
+-                    if (risingWind != null && puff.Rise > 0.0)
+-                    {
+-                        // smoke born in flame rises with the air its fire draws in: that share of the puff rides the
+-                        // flow above every fire's ground inflow, so a broad fire's plume leaves the fire (seen live
+-                        // 2026-12-04: the inflow held the whole plume over a 262-cell grass fire)
+-                        WindSample rw = risingWind(puff.X, puff.Y);
+-                        Vec2 ru = rw.UnitVector;
+-                        double rd = 0.36 * rw.Strength;
+-                        double r = Math.Min(1.0, puff.Rise);
+-                        dx = (1.0 - r) * dx + r * rd * ru.X;
+-                        dy = (1.0 - r) * dy + r * rd * ru.Y;
+-                    }
+-                    puff.X += dx;
+-                    puff.Y += dy;
++                    puff.X += ld * lu.X;
++                    puff.Y += ld * lu.Y;
+                 }
+                 else
+                 {
+@@ -396,7 +376,6 @@
+                     acc.SumX += em.Cell.X * em.Amount;
+                     acc.SumY += em.Cell.Y * em.Amount;
+                     acc.SumR += (em.Cell.X * em.Cell.X + em.Cell.Y * em.Cell.Y) * em.Amount;
+-                    acc.SumRise += Math.Max(0.0, Math.Min(1.0, em.Rise)) * em.Amount;
+                     if (em.Amount > acc.DominantMass)
+                     {
+                         acc.DominantMass = em.Amount;
+@@ -420,8 +399,7 @@
+                             acc.Mass / segments,
+                             variance,
+                             0.0,
+-                            acc.DominantMaterial,
+-                            acc.SumRise / acc.Mass));
++                            acc.DominantMaterial));
+                     }
+                 }
+             }
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_RoomExchangeKernel.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_RoomExchangeKernel.cs
+@@ -233,8 +233,7 @@
+             IEnumerable<SmokeEmission> rawEmitters,
+             RM_PlumeKernel plumes,
+             RM_IgnitionSettingsData settings = null,
+-            Func<double, double, WindSample> localWind = null,
+-            Func<double, double, WindSample> risingWind = null)
++            Func<double, double, WindSample> localWind = null)
+         {
+             if (currentTick % IgnitionMath.AirStepTicks != 0)
+                 return;
+@@ -261,7 +260,7 @@
+                 }
+             }
+ 
+-            plumes.Step(currentTick, wind, outside, settings, localWind, risingWind);
++            plumes.Step(currentTick, wind, outside, settings, localWind);
+         }
+ 
+         public double SampleHeadDensity(Cell2 cell, IReadOnlyList<RoomDescriptor> rooms, RM_PlumeKernel plumes)
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_WindKernel.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_WindKernel.cs
+@@ -206,8 +206,7 @@
+             RM_IgnitionSettingsData settings = null,
+             bool forced = false,
+             Func<Cell2, bool> blocksAir = null,
+-            double weatherShare = 1.0,
+-            bool fireInflow = true)
++            double weatherShare = 1.0)
+         {
+             bool windOn = settings == null || settings.WindEnabled;
+             if (!windOn)
+@@ -256,8 +255,7 @@
+             double vy = baseStrength * share * Math.Sin(rad);
+ 
+             bool allowFans = settings == null || settings.GasDriftAndFansEnabled;
+-            // fireInflow false: the flow that smoke born in flame rides, above every fire's ground inflow
+-            bool allowFireWeather = fireInflow && (settings == null || settings.FireWeatherEnabled);
++            bool allowFireWeather = settings == null || settings.FireWeatherEnabled;
+ 
+             for (int i = 0; i < _localSources.Count; i++)
+             {
+--- a/src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs
++++ b/src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs
+@@ -269,68 +269,6 @@
+                 TestRunner.AssertTrue(near.Vx > 6.0 + 0.1, "west reader: drawn east toward the fire (with the wind)");
+                 TestRunner.AssertNear(6.0, far.Vx, 1e-6, "far reader keeps the background");
+             });
+-            t.RunCase("game_rules/mixed_smoke_keeps_its_flame_share", () =>
+-            {
+-                var plumes = new RM_PlumeKernel();
+-                var emissions = new[]
+-                {
+-                    new SmokeEmission(new Cell2(20, 20), 1.0, SmokeMaterialKind.Grass, 1.0),
+-                    new SmokeEmission(new Cell2(21, 20), 3.0, SmokeMaterialKind.Tar),
+-                };
+-                var ground = new WindSample(4.0, 0.0);
+-                var above = new WindSample(4.0, 90.0);
+-                plumes.Step(60, ground, emissions);
+-                TestRunner.AssertEqual(1, plumes.Puffs.Count, "the sources share a cluster");
+-                SmokePuff puff = plumes.Puffs[0];
+-                TestRunner.AssertNear(0.25, puff.Rise, 1e-9, "one quarter of the mass was born in flame");
+-                double x = puff.X, y = puff.Y;
+-                plumes.Step(120, ground, null, localWind: (_, __) => ground, risingWind: (_, __) => above);
+-                TestRunner.AssertNear(0.36 * 4.0 * 0.75, puff.X - x, 1e-9, "ground flow carries three quarters");
+-                TestRunner.AssertNear(0.36 * 4.0 * 0.25, puff.Y - y, 1e-9, "flow above inflow carries one quarter");
+-            });
+-            t.RunCase("game_rules/fire_smoke_leaves_its_own_inflow", () =>
+-            {
+-                // bar plumes: "A player can see where smoke from fire or weather is going". Seen live 2026-12-04 (walk
+-                // save, tick 2600): a 262-cell grass fire in ordinary wind read 16.07 over its centre and 0 five cells
+-                // downwind of its edge, because the puffs rode the column's own ground inflow back to the centre. Smoke
+-                // born in flame rises with the air its fire draws in; cold smoke nearby still bends toward the fire
+-                // (plan.md §Local fire weather: "bends nearby plumes").
+-                var cells = new List<FireWeatherCell>();
+-                for (int x = 44; x <= 56; x++) for (int z = 44; z <= 56; z++) cells.Add(new FireWeatherCell(new Cell2(x, z), 0.8, false));
+-                FireWeatherColumn col = RM_FireWeatherRule.Columns(cells)[0];
+-                TestRunner.AssertTrue(col.Inflow > RM_WindLevels.Ordinary * 0.9, $"the staged fire draws about as hard as the ordinary wind blows: {col.Inflow:F2}");
+-                var tracer = new Cell2(50, 66);          // cold smoke ten cells off the fire's flank
+-                var lee = new Cell2(66, 50);             // ten cells downwind of the fire's lee edge
+-                double Run(bool inflow, double rise, out double tracerDrift)
+-                {
+-                    var k = new RM_WindKernel();
+-                    if (inflow) k.RegisterLocalSource(RM_FireWeatherRule.InflowSource("c", col));
+-                    WindSample At(double x, double y, bool fire) => k.SampleAt(new Cell2((int)Math.Round(x), (int)Math.Round(y)),
+-                        RM_WindLevels.Ordinary, 0.0, default(PrevailingWindSpec), null, true, null, 1.0, fire);
+-                    WindSample weather = new RM_WindKernel().SampleAt(new Cell2(0, 0), RM_WindLevels.Ordinary, 0.0, default(PrevailingWindSpec), null, true);
+-                    var fire = new RM_PlumeKernel();
+-                    var cold = new RM_PlumeKernel();
+-                    var burn = new List<SmokeEmission>();
+-                    foreach (FireWeatherCell c in cells) burn.Add(new SmokeEmission(c.Cell, 0.09, SmokeMaterialKind.Grass, rise));
+-                    var trace = new List<SmokeEmission> { new SmokeEmission(tracer, 0.6, SmokeMaterialKind.Tar) };
+-                    for (int step = 1; step <= 30; step++)
+-                    {
+-                        fire.Step(step * IgnitionMath.AirStepTicks, weather, burn, null, (x, y) => At(x, y, true), (x, y) => At(x, y, false));
+-                        cold.Step(step * IgnitionMath.AirStepTicks, weather, trace, null, (x, y) => At(x, y, true), (x, y) => At(x, y, false));
+-                    }
+-                    double m = 0, sy = 0;
+-                    foreach (SmokePuff p in cold.Puffs) { m += p.Mass; sy += p.Mass * p.Y; }
+-                    tracerDrift = sy / m - tracer.Y;     // negative: toward the fire (the fire lies at lower z)
+-                    return fire.OutdoorDensity(lee);
+-                }
+-                double open = Run(false, 1.0, out double driftOpen);
+-                double risen = Run(true, 1.0, out double driftRisen);
+-                double held = Run(true, 0.0, out _);
+-                TestRunner.AssertTrue(open > 0.2, $"with no column the plume reaches ten cells downwind of the fire: {open:F3}");
+-                TestRunner.AssertTrue(risen > 0.5 * open, $"smoke born in flame leaves its own column's inflow: {risen:F3} downwind against {open:F3} with no inflow");
+-                TestRunner.AssertTrue(held < 0.25 * open, $"cold smoke at the same place is held by the inflow (the control): {held:F3} against {open:F3}");
+-                TestRunner.AssertTrue(Math.Abs(driftOpen) < 0.05 && driftRisen < -0.5, $"a cold tracer plume beside the fire still bends toward it: {driftRisen:F2} cells against {driftOpen:F2}");
+-            });
+             t.RunCase("game_rules/smoke_paint_reads_the_one_sample", () =>
+             {
+                 // plan.md §Plumes: paint the same sampled density used by breath, eye effects and sight (smokeHead); loose

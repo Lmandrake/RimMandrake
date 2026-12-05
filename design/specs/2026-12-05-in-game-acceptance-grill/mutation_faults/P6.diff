@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Game/Air.cs
++++ b/src/RimMandrake/Ignition/Source/Game/Air.cs
+@@ -363,7 +363,7 @@
+                 var c2 = new Cell2(c.x, c.z);
+                 int space = SpaceIdAt(c);
+                 bool indoor = space != 0;
+-                double outdoor = plumes.OutdoorDensityAndMaterial(c2, out SmokeMaterialKind mat, out bool any, blocksAirAt);
++                double outdoor = plumes.OutdoorDensityAndMaterial(c2, out SmokeMaterialKind mat, out bool any, null);
+                 double overhead = overheadPlumes.OutdoorDensity(c2);
+                 if (indoor)
+                 {

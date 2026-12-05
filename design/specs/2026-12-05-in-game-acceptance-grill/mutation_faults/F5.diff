@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Game/FireWeather.cs
++++ b/src/RimMandrake/Ignition/Source/Game/FireWeather.cs
+@@ -64,7 +64,7 @@
+                 if (best.Strength > 0) { columnX = (float)best.CentreX; columnZ = (float)best.CentreY; }
+             }
+             fireRoar = columnStrength > 0f ? (float)RM_FireWeatherRule.RoarOf(columnStrength, windStrength) : 0f;
+-            foreach (string id in inflowIds) if (!keep.Contains(id)) RemoveLocalWindSource(id);
++            
+             inflowIds.Clear();
+             foreach (string id in keep) inflowIds.Add(id);
+         }

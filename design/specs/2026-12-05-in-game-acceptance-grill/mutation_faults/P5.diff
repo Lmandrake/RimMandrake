@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Game/Air.cs
++++ b/src/RimMandrake/Ignition/Source/Game/Air.cs
+@@ -106,7 +106,7 @@
+         }
+ 
+         /// <summary>The local vector at a puff's position (head-height puffs move with fire inflow and fans).</summary>
+-        private WindSample PuffWind(double x, double z) => WindAt(new IntVec3((int)System.Math.Round(x), 0, (int)System.Math.Round(z)));
++        private WindSample PuffWind(double x, double z) => WindAt(new IntVec3((int)System.Math.Round(z), 0, (int)System.Math.Round(x)));
+ 
+         /// <summary>The vector that the flame-born share of a puff rides: above every fire's ground inflow.</summary>
+         private WindSample RisingPuffWind(double x, double z) => WindAboveInflowAt(new IntVec3((int)System.Math.Round(x), 0, (int)System.Math.Round(z)));

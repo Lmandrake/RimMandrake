@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs
+@@ -340,7 +340,7 @@
+             Vec2 wv = wind.UnitVector;
+             double distance = 0.36 * wind.Strength;
+             // switched off: the residual clears visibly fast (plan.md §Settings: "lets its residual effect clear")
+-            double keep = smokeOn ? 0.946 : 0.70;
++            double keep = smokeOn ? 0.80 : 0.70;
+             var remaining = new List<SmokePuff>(Puffs.Count);
+             for (int i = 0; i < Puffs.Count; i++)
+             {

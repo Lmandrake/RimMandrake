@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_WindKernel.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_WindKernel.cs
+@@ -312,7 +312,7 @@
+         public static double Share(int x, int z, double bearingDeg, Func<int, int, bool> blocksAir, int width, int height)
+         {
+             double rad = bearingDeg * (Math.PI / 180.0);
+-            double ux = -Math.Cos(rad), uz = -Math.Sin(rad);   // march upwind
++            double ux = Math.Cos(rad), uz = Math.Sin(rad);   // march upwind
+             double px = x + 0.5, pz = z + 0.5;
+             int lx = x, lz = z;
+             const double step = 0.5;

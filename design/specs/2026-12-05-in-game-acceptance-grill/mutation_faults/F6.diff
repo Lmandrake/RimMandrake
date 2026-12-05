@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_EmberKernel.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_EmberKernel.cs
+@@ -139,7 +139,7 @@
+         /// <summary>Exact port of sim/embers.py::ember_rate.</summary>
+         public static double EmberRate(double heat, double windStrength)
+         {
+-            return (0.45 + 0.55 * heat) * (1.0 + 0.055 * windStrength);
++            return (0.45 + 0.55 * heat) / (1.0 + 0.055 * windStrength);
+         }
+ 
+         /// <summary>Exact port of sim/embers.py::flight_seconds.</summary>

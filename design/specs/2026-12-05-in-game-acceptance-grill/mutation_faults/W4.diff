@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Game/Wind.cs
++++ b/src/RimMandrake/Ignition/Source/Game/Wind.cs
+@@ -180,7 +180,7 @@
+                     for (int x = Math.Max(0, src.Origin.X - r); x <= Math.Min(Width - 1, src.Origin.X + r); x++)
+                     {
+                         int i = Idx(x, z);
+-                        WindSample w = windKernel.SampleAt(new Cell2(x, z), ws, wb, prev, S, forced, gameMap.BlocksAir, leeShare[i]);
++                        WindSample w = windKernel.SampleAt(new Cell2(x, z), ws, wb, prev, S, forced, null, leeShare[i]);
+                         cellWindX[i] = (float)w.Vx;
+                         cellWindZ[i] = (float)w.Vy;
+                     }

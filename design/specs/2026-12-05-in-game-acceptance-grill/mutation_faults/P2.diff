@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Game/Air.cs
++++ b/src/RimMandrake/Ignition/Source/Game/Air.cs
+@@ -129,7 +129,7 @@
+                     if (br.Fuel == FuelKind.Dry || br.Fuel == FuelKind.Green || br.Fuel == FuelKind.Brush) mat = SmokeMaterialKind.Grass;
+                 }
+                 // smoke born in flame rises with the air its fire draws in (SmokeEmission.Rise): no fire's inflow holds it
+-                into.Add(new SmokeEmission(C2(f.Position), amt, mat, 1.0));
++                into.Add(new SmokeEmission(C2(f.Position), amt, mat, 0.0));
+             }
+             List<Thing> lit = map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial);
+             for (int k = 0; k < lit.Count; k++)

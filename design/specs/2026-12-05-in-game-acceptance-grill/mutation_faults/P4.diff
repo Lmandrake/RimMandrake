@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs
+@@ -365,7 +365,7 @@
+                         dy = (1.0 - r) * dy + r * rd * ru.Y;
+                     }
+                     puff.X += dx;
+-                    puff.Y += dy;
++                    puff.Y += 0.0 * dy;
+                 }
+                 else
+                 {

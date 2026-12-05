@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/Source/Game/Wind.cs
++++ b/src/RimMandrake/Ignition/Source/Game/Wind.cs
+@@ -170,7 +170,7 @@
+             // the weather part at each cell is cut by the lee of walls upwind of it (RM_WindLee)
+             UpdateLee(t, WeatherWind.BearingDegrees);
+             float ux = (float)WeatherWind.Vx, uz = (float)WeatherWind.Vy;
+-            for (int i = 0; i < N; i++) { cellWindX[i] = ux * leeShare[i]; cellWindZ[i] = uz * leeShare[i]; }
++            for (int i = 0; i < N; i++) { cellWindX[i] = ux; cellWindZ[i] = uz; }
+             for (int k = 0; k < savedSources.Count; k++)
+             {
+                 LocalWindSource src = savedSources[k];

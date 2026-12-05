@@ -1,0 +1,3 @@
+A kernel test that hand-feeds the flag or field the game side sets cannot see the game side forget to set it. Ignition 2026-12-05: setting Rise 0.0 instead of 1.0 in Game/Air.cs CollectFireEmissions brings back the real smoke fault of 2026-12-04, and every offline test stays green, including the test written for that fault, because that test passes Rise = 1 itself. Of 10 faults planted in Source/Game/*.cs, 0 went red offline; of 13 planted in Source/Kernel/*.cs, 12 did. Before trusting a kernel test as the guard of a live fault, plant the fault in the game-side caller too (design/specs/2026-12-05-in-game-acceptance-grill/mutation.md).
+item: RIMMANDRAKE_MUTATE_IGNITION_KERNELS_COUNT_FAULTS_ONLY_GAME_CATCHES
+home: skills/mutate-your-checker

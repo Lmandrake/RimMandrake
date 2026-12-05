@@ -1,0 +1,10 @@
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SkyKernel.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SkyKernel.cs
+@@ -44,7 +44,6 @@
+         /// <summary>The sky's redness, 0 clear .. 1 full red, from the pall's cover of the map's sky. Red sun off: 0.</summary>
+         public static double Redness(double cover, RM_IgnitionSettingsData settings)
+         {
+-            if (settings != null && !settings.RedSunEnabled) return 0.0;
+             return cover <= 0 ? 0.0 : 1.0 - Math.Exp(-cover / CoverScale);
+         }
+ 
