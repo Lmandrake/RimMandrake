@@ -383,8 +383,13 @@ class Gate:
             for b in bs:
                 tp = key(b.get("texpath") or "")
                 subj = (b.get("subject") or "")
-                self.bound[(subj.lower(), tp)].append(f"binding {b.get('id')} job {b.get('job')}")
-                self.bound_subject[subj.lower()].append((tp, f"binding {b.get('id')} job {b.get('job')}"))
+                why = f"binding {b.get('id')} job {b.get('job')}"
+                self.bound[(subj.lower(), tp)].append(why)
+                self.bound_subject[subj.lower()].append((tp, why))
+                if tp in self.owed:
+                    facing = re.search(r"_(north|south|east|west)$", b.get("job") or "")
+                    if facing:
+                        self.bound_subject[subj.lower()].append((tp + facing.group(0), why))
         self.by_res_regen = defaultdict(list)         # key(res) -> [why]: a render of ours was once registered there
         for sha, vs in idx.variants.items():
             if sha not in self.history_sha:

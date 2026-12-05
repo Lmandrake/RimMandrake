@@ -171,6 +171,16 @@ def t_gravship_gap_slots_keep_separate_history():
         v = vat.classify(row(dn, install_to=it(f"Things/{dn}_{facing}"), facing=facing))
         check(v["verdict"] == want, f"gravship gap: {dn} {facing} is {want}", v)
 
+    # A finished west render can have only a binding at the base texture path.
+    bound_west = var(33, "c" * 64, kind="artpipe")
+    binding = {"type": "binding", "id": "b33", "sha": bound_west["sha"], "subject": "RM_Vat",
+               "texpath": "Things/RM_Vat", "job": "vat_west"}
+    bound = gate(root, idx=A.Index([bound_west, binding]),
+                 game_classify=vat.game_classify, game_file=vat.game_file)
+    for facing, want in [("west", "REFUSED_REGEN"), ("east", "NONE")]:
+        v = bound.classify(row("RM_Vat", install_to=it(f"Things/RM_Vat_{facing}"), facing=facing))
+        check(v["verdict"] == want, f"gravship gap with a west binding: {facing} is {want}", v)
+
 
 def main() -> int:
     root = build_repo()

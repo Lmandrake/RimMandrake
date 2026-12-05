@@ -847,9 +847,11 @@ if Suite is not None:
         if t.session is None or _SNAP:
             return
         _RESTORE_FAILED.clear()
+        snapshot = {}
         for f, (ty, _) in SD.items():
             v = _get(t, f)
-            _SNAP[f] = "" if (v is None and ty == "string") else v
+            snapshot[f] = "" if (v is None and ty == "string") else v
+        _SNAP.update(snapshot)
 
     def _ok(r, what):
         if not isinstance(r, dict) or r.get("success") is False:
@@ -903,8 +905,8 @@ if Suite is not None:
     def _make_flip(field, typ, default):
         def chain(t):
             with _comp(t, "%s_round_trips" % field, toggle=field if typ == "bool" else None, beyond_toggle=typ != "bool"):
+                _snapshot(t)
                 try:
-                    _snapshot(t)
                     try:
                         _put(t, field, _alt(typ, default))
                     except ExpectationFailed as e:
