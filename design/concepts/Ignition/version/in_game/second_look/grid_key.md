@@ -2,10 +2,11 @@
 
 Items: RIMMANDRAKE_STAGE_IGNITION_MIDDAY_SAVE_FOR_HIS_SECOND_LOOK (first staging, 2026-12-04 11:43 PM PST) and
 RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK (the six smoke faults of that staging repaired, and the save
-staged again on the repaired build, 2026-12-05 about 1:27 AM PST).
+staged again on the repaired build, 2026-12-05, last at 2:34 AM PST).
 
 - **Game:** ArchSmall, RimWorld 1.7.5028, on Ignition's small list (17 mods, with SimpleCameraSetting for zoom). The
-  Ignition build is origin/main at 213e83820d51 (the smoke repair, with the judge's tar repair).
+  Ignition build is origin/main at 416cb7c08c70 (the smoke repair, with the repairs that its fresh reader and judges asked for). The save was
+  written again on that build at 2:34 AM PST, loaded and saved with no tick played.
 - **Save:** `D:\ClaudeWork\rimmandrake\instances\b\Saves\IGNITION_0.1.0_SECOND_LOOK.rws`. This key is also beside the save, and in
   `D:\ClaudeWork\rimmandrake\showings\RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK\` with the captures.
 - **Time and weather:** about 12:10 local (midday). The weather is Clear, locked by a permanent forced-weather condition.
@@ -16,7 +17,9 @@ staged again on the repaired build, 2026-12-05 about 1:27 AM PST).
 
 ## Before you look
 
-Nothing. The smoke shows as soon as the save loads, paused (this was fault 1 of the first staging; it is repaired).
+Nothing. The smoke shows as soon as the save loads, paused (this was fault 1 of the first staging; it is repaired). When you
+unpause, the red-sun tint of the ground appears around the plumes; under a dense bank the smoke hides it, so the smoke
+stays grey.
 
 Columns B and C are made by recolouring the smoke puffs saved in this file. Only the paint colour changes; the amount of
 smoke and its movement are the same in all three columns. New smoke that a fire makes after you unpause paints as the
@@ -63,10 +66,19 @@ every step, so B and C cannot recolour it, and B equals A in that row.
    (`jawa/artboard_capture`) still draws a false thin line on some section borders inside burning areas (B2 and C2 show
    it). Your screen does not.
 3. A flat pink sheet over a big fire: repaired (the opacity keeps rising with density, so the bank thins with distance).
-4. Darker paints drifted warm and read as glow: repaired (the smoke is drawn after the light, in neutral grey).
+4. Darker paints drifted warm and read as glow: repaired. The smoke is drawn after the light, in neutral grey. The red-sun
+   ground tint, which showed through the smoke and turned it pink once the game ran, now shows only in the share of
+   ground that the smoke leaves visible.
 5. A hard edge where two kinds of smoke meet: repaired (a cell paints the two kinds around it, so they meet in a band).
 6. Tar smoke showed only as a faint brown stain: repaired. Tar is optically thick and near-black, so its bank darkens
    even dark rock. (A fresh judge refused an interim dark-grey tar as fainter than the grass plumes; this is the repair.)
+
+## Weather smoke (checked, not in the save)
+
+A fresh judge also checked the weather half of the smoke bar on a copy of this state that was not saved. In that copy, a
+weather bank (`RM_IgnitionFixture_WeatherBank`) stood in the empty east part of cell A4 and the game played 900 ticks.
+The bank showed as a faint sandy haze that drifts east. The save itself has no weather bank, so its colour columns stay
+as staged.
 
 ## Staging notes (not faults of the mod)
 
