@@ -145,7 +145,14 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   of 9:31 PM read ROOM with 10 more clones, while the disk at 10:07 PM was under the floor and each launch there failed.
 - **a-stop-names-the-outcome-the-reason-and-the-smallest-act.** A `stopped` row carries `need` with `outcome` (the
   check that still fails), `why_not_recovered` and `smallest_act`, all non-empty. The tick writes it once as a Needs
-  Conductor line, and not again until the item changes.
+  Conductor line, and not again until the item changes. The outcome says what the check read: "still fails" only for
+  a check that fails or whose verdict was not read; a check that holds under a refused close reads "holds, but
+  `rimflow close` refused it"; an unmeasured check reads "is unmeasured" (`selftest_need_line_names_real_stop.py`; two
+  real cases of 2026-12-04 were told "still fails" while their checks held).
+- **a-close-fix-run-is-told-every-route-to-close.** The close-fix brief (`CLOSE_FIX`) names the guard route and, for a
+  guard refusal on an alarm item, the true-reading close (`--ring-class true-reading`) with the clear reading that it
+  needs (ops_watch's "cleared at" note, or the sweep's `kept`) (`selftest_close_fix_sees_whole_refusal.py`; two alarm
+  items of 2026-12-04 ended their close-fix runs refused and were closed by the Conductor's hand).
 - **waits-are-not-launched.** An item that waits on an open item reads `waits_on` and names that item. An item with a
   dated wait in the future reads `waiting`. An old item that nobody named, whose dated wait has passed and whose check
   still fails, reads `reshape` and launches nothing (plan: a date never launches old work). An item with no check that is

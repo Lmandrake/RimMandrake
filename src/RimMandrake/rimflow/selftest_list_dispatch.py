@@ -327,6 +327,15 @@ def t_a_run_carries_a_mod_only_when_mod_work_reads_the_ticket_as_that_mods():
         os.remove(p)
 
 
+def t_a_close_fix_run_is_told_every_route_to_close():
+    """The cases live in selftest_close_fix_sees_whole_refusal.py (two real alarm items of 2026-12-04); run here by name."""
+    import subprocess
+    r = subprocess.run([sys.executable, os.path.join(HERE, "selftest_close_fix_sees_whole_refusal.py")],
+                       capture_output=True, text=True, timeout=600)
+    chk(lambda: r.returncode == 0, "the close-fix brief names every route to close (%s)" % (r.stdout.strip().splitlines()
+                                                                                          or ["no output"])[-1])
+
+
 def t_waits_are_not_launched():
     r, l, _ = run({"A": it(waits_on=["B_OPEN"])})
     chk(lambda: r["A"]["decision"] == "waits_on" and "B_OPEN" in r["A"]["why"] and l == [], "waits on an open item")
@@ -3177,7 +3186,7 @@ def main():
               t_a_lead_takes_the_ready_tickets_of_its_home,
               t_one_work_run_then_one_more_only_on_a_named_next_act,
               t_a_launch_that_never_started_is_not_spent, t_a_list_run_that_died_spends_no_run,
-              t_a_stop_names_the_outcome_the_reason_and_the_smallest_act,
+              t_a_stop_names_the_outcome_the_reason_and_the_smallest_act, t_a_close_fix_run_is_told_every_route_to_close,
               t_a_run_carries_a_mod_only_when_mod_work_reads_the_ticket_as_that_mods,
               t_a_title_only_mod_hold_blocks_workshop_and_codex_dispatch,
               t_waits_are_not_launched,

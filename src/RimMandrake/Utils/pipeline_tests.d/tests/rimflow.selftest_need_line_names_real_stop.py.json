@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_need_line_names_real_stop.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "design/specs/2026-11-23-list-dispatch/boundary.md"
+  ],
+  "_why": "RIMMANDRAKE_FIX_NEEDS_CONDUCTOR_LINE_SAYS_CHECK_FAILS_WHEN_IT_PASSES: two items told 'still fails' while their checks held (2026-12-04)"
+}

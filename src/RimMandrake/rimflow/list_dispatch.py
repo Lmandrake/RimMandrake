@@ -615,10 +615,19 @@ def load_now():
         return PR.could_not_look("%s" % e)
 
 
+_NEED_READS = {"holds": "holds, but `rimflow close` refused it (the stop is the close, not the check)",
+               "unmeasured": "is unmeasured"}   # any other verdict, or none read: "still fails" (today's line)
+
+
 def _need(iid, it, why, smallest):
-    return {"outcome": "%s: its outcome check %s still fails (%s)" % (iid, it.get("effect"), _one(it.get("out"), 160))
-            if it.get("effect") else "%s: no program can close it; it has neither an outcome check nor a route" % iid,
-            "why_not_recovered": why, "smallest_act": smallest}
+    """-> the Needs Conductor parts. The outcome says what the check READ: a check that holds under a refused close is
+    never told as failing (RIMMANDRAKE_FIX_NEEDS_CONDUCTOR_LINE_SAYS_CHECK_FAILS_WHEN_IT_PASSES)."""
+    if it.get("effect"):
+        reads = _NEED_READS.get(it.get("verdict"), "still fails")
+        outcome = "%s: its outcome check %s %s (%s)" % (iid, it.get("effect"), reads, _one(it.get("out"), 160))
+    else:
+        outcome = "%s: no program can close it; it has neither an outcome check nor a route" % iid
+    return {"outcome": outcome, "why_not_recovered": why, "smallest_act": smallest}
 
 
 def own_live(facts):
@@ -3025,8 +3034,12 @@ instance with `rimflow guard %(item)s --test <selftest*.py>`, a criterion verifi
 an operational item, or the close's words naming each piece of a card's work), then run `cli.py close` again. If
 `cli.py close` refuses again during this run, do NOT end the run: repair what its path to pass names in this same run
 and close again. When the item was an alarm that reopened, read the reopen's detail in the packet first: a new cause
-that the old check cannot see needs a check that sees it (shape it again) and its fix. The lane rings the Conductor
-only if this run ends with the close still refused.
+that the old check cannot see needs a check that sees it (shape it again) and its fix. A guard refusal on an alarm
+item has a second route: when each ring since the debt was settled read real state truly (landed work cleared it, no
+tool at fault), the ring is no death, and you close it with `cli.py close %(item)s --ring-class true-reading --evidence
+"<the clear reading and the landed work that cleared it>"`. That close needs the alarm's clear reading since its newest
+ring: ops_watch's note "ops_watch: cleared at ..." on the item, or the sweep's `kept`. If a tool was at fault, the guard
+is owed. The lane rings the Conductor only if this run ends with the close still refused.
 """
 
 

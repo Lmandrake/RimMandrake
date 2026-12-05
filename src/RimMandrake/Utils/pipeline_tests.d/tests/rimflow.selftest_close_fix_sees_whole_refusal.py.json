@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_close_fix_sees_whole_refusal.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/list_effect.py",
+    "src/RimMandrake/rimflow/model.py",
+    "design/specs/2026-11-23-list-dispatch/boundary.md"
+  ],
+  "_why": "step 6 cause 2: two alarm items' close-fix runs ended refused, closed by hand (2026-12-04)"
+}
