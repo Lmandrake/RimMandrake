@@ -423,6 +423,35 @@ namespace RimMandrake.Ignition
             return tarNoise[layer] = acc;
         }
 
+        /// <summary>The alpha clip of the tar dissolve: a tar texel shows where its texture alpha times the vertex alpha
+        /// passes this (the cutout shader's own test).</summary>
+        public const double TarCutoff = 0.5;
+
+        /// <summary>One tar layer's dissolve texture alpha: 0.5 + 0.5 x the texel's rank in its noise, so a vertex alpha
+        /// v shows the texels ranked above 2 x TarCutoff / v - 1 (TarCutVertexAlpha).</summary>
+        public static double[] TarCutAlpha(int layer)
+        {
+            double[] nz = TarNoise(layer), sorted = tarSorted[layer <= 0 ? 0 : 1];
+            var a = new double[nz.Length];
+            for (int i = 0; i < nz.Length; i++)
+            {
+                int r = Array.BinarySearch(sorted, nz[i]);
+                if (r < 0) r = ~r;
+                a[i] = 0.5 + 0.5 * r / (double)(sorted.Length - 1);
+            }
+            return a;
+        }
+
+        /// <summary>The share of its texture one tar layer shows at a tar opacity: the two layers over each other cover
+        /// 1 - (1 - s)^2 = min(1, opacity / TarMaskAlpha).</summary>
+        public static double TarCutLayerShare(double tarOpacity) =>
+            !(tarOpacity > 0) ? 0.0 : 1.0 - Math.Sqrt(1.0 - Math.Min(1.0, tarOpacity / TarMaskAlpha));
+
+        /// <summary>The vertex alpha that makes a layer show share s of its texels: alpha x v passes TarCutoff for the
+        /// texels ranked above 1 - s.</summary>
+        public static double TarCutVertexAlpha(double layerShare) =>
+            TarCutoff / (1.0 - 0.5 * Math.Max(0.0, Math.Min(1.0, layerShare)));
+
         /// <summary>The share of its texture one mask layer covers at a level: the two layers together cover
         /// 1 - (1 - s)^2 = level / TarMaskLevels.</summary>
         public static double TarMaskLayerShare(int level) =>

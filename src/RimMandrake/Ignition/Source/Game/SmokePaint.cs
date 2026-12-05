@@ -88,6 +88,30 @@ namespace RimMandrake.Ignition
             return tarMat[layer][level - 1] = m;
         }
 
+        // the tar dissolve (the owner's save, 2026-12-05: level masks cut lobes straight where a cell's level changed):
+        // one cutout material per layer whose texture alpha is the noise's rank; the corner vertex alpha sets the share
+        // shown, so the threshold runs smoothly across a cell and every texel shown is fully tar black
+        private static readonly Material[] tarCutMat = new Material[2];
+
+        private static Material TarCutMat(int layer)
+        {
+            if (tarCutMat[layer] != null) return tarCutMat[layer];
+            int n = RM_SmokePaint.TarTexSize;
+            double[] alpha = RM_SmokePaint.TarCutAlpha(layer);
+            string name = "RM_IgnitionSmokeTarCut" + layer;
+            RM_SmokePaint.ColorOf(TarKind, out double r, out double g, out double b);
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Bilinear, name = name };
+            var px = new Color32[n * n];
+            for (int i = 0; i < px.Length; i++)
+                px[i] = new Color32((byte)Math.Round(255 * r), (byte)Math.Round(255 * g), (byte)Math.Round(255 * b), (byte)Math.Round(255 * alpha[i]));
+            tex.SetPixels32(px);
+            tex.Apply(true, true);
+            var m = new Material(ShaderDatabase.Cutout) { name = name, mainTexture = tex };
+            if (m.HasProperty("_Cutoff")) m.SetFloat("_Cutoff", (float)RM_SmokePaint.TarCutoff);
+            ApplyTarPan(m, layer);
+            return tarCutMat[layer] = m;
+        }
+
         private static void ApplyTarPan(Material m, int layer)
         {
             RM_SmokePaint.TarMaskOffset(tarPanX[layer], tarPanZ[layer], layer, out double ou, out double ov);
@@ -138,6 +162,7 @@ namespace RimMandrake.Ignition
                 if (sheetMat[j] != null) ApplyPan(sheetMat[j], j);
                 RM_SmokePaint.FlowAdvance(ref tarPanX[j], ref tarPanZ[j], j, wind.Vx, wind.Vy, panTick, dt, RM_SmokePaint.TarMaskTileCells[j]);
                 foreach (Material m in tarMat[j]) if (m != null) ApplyTarPan(m, j);
+                if (tarCutMat[j] != null) ApplyTarPan(tarCutMat[j], j);
             }
             panTick = now;
         }
@@ -185,7 +210,7 @@ namespace RimMandrake.Ignition
             int blobVerts = sm.verts.Count;
             if (blobVerts > 0) sm.FinalizeMesh(MeshParts.All);
             long blobTicks = watch.ElapsedTicks;
-            int flowVerts = AddTarMasks(own, w, h, altitude);
+            int flowVerts = AddTarCut(own, w, altitude);
             if (any)
                 for (int j = 0; j < 2; j++)
                 {
@@ -293,6 +318,41 @@ namespace RimMandrake.Ignition
                 for (int level = 1; level <= RM_SmokePaint.TarMaskLevels; level++)
                     if (tarLevelUsed[level - 1]) GetSubMesh(TarMat(j, level)).FinalizeMesh(MeshParts.All);
             Array.Clear(tarLevelUsed, 0, tarLevelUsed.Length);
+            return verts;
+        }
+
+        /// <summary>This section's tar (bufT, with its ring) as one quad a cell in each layer's dissolve material, each
+        /// corner's vertex alpha the share of the four cells meeting there (RM_SmokePaint.TarCutVertexAlpha), so the
+        /// lobes thin out smoothly toward the plume's edge with no cut. Returns the vertices laid.</summary>
+        private int AddTarCut(CellRect own, int w, float altitude)
+        {
+            int verts = 0;
+            var ca = new double[4];
+            for (int j = 0; j < 2; j++)
+            {
+                LayerSubMesh tm = GetSubMesh(TarCutMat(j));
+                for (int z = own.minZ; z <= own.maxZ; z++)
+                    for (int x = own.minX; x <= own.maxX; x++)
+                    {
+                        bool lit = false;
+                        for (int k = 0; k < 4; k++)
+                        {
+                            int cx = x + (k == 2 || k == 3 ? 1 : 0), cz = z + (k == 1 || k == 2 ? 1 : 0);
+                            double sh = 0;
+                            for (int dz = -1; dz <= 0; dz++)
+                                for (int dx = -1; dx <= 0; dx++)
+                                    sh += RM_SmokePaint.TarCutLayerShare(bufT[(cz + dz - own.minZ + 1) * w + (cx + dx - own.minX + 1)]);
+                            ca[k] = sh / 4.0;
+                            if (ca[k] > 0) lit = true;
+                        }
+                        if (!lit) continue;
+                        int v = tm.verts.Count;
+                        verts += AddTarQuad(tm, x, z, 1.0, altitude, j, new Color32(255, 255, 255, 255));
+                        for (int k = 0; k < 4; k++)
+                            tm.colors[v + k] = new Color32(255, 255, 255, (byte)Math.Round(255 * RM_SmokePaint.TarCutVertexAlpha(ca[k])));
+                    }
+                if (tm.verts.Count > 0) tm.FinalizeMesh(MeshParts.All);
+            }
             return verts;
         }
 
