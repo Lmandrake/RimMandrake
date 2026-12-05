@@ -46,6 +46,11 @@ Offline simulation: no. Neither part is a state machine. Each reads a record or 
   396), and 496 inputs as his against the review's hand-checked 430 messages. "Reached the 400,000-token line" is
   read from the transcript, not from the restart record (56 against the review's 54 ended by the line).
 
+- **the-review-parts-a-person-classed.** The review's hand-classed parts are not taken again by a program: the class
+  of each of his messages (`classes.py`, the gatherer's own reading), the fault list of Part E, the window quotes of
+  Parts B and D, and the tokens before a window's first command and at its first reply. `conductor_measure.py` takes
+  the figures that a program can count: log entries, NEEDS CONDUCTOR causes, windows, inputs and launch commands.
+
 ## PROMISES (each one is owed a test of the same name)
 
 - **count-reads-the-record.** `reading(root, mod, version)` counts the rows of class `pipeline` and, apart, those of
