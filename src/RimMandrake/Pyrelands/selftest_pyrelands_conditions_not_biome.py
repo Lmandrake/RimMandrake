@@ -170,6 +170,15 @@ def check(d):
         elif not re.search(r"%s\.(?:Of\([^;]*?\)\??\.)?%s\b" % (TRAITS, trait), cs.get(f, ""), re.I):
             errs.append("data: %s: %s does not read trait %s" % (what, f, trait))
     cases += 1
+    hook = cs.get("FireEcologyHook.cs", "")
+    # The trait may enter the fire tick through the fruit gate only. A second
+    # read in the ash branch would turn dusting off on otherwise valid ground.
+    fruit_gate = re.compile(r"\bbool\s+\w+\s*=\s*RM_FireEcoKernel\.NativePlantSpawn\("
+                            r"\s*RM_PyrelandsSettings\.scorchFruitEnabled\s*,\s*usable\s*&&\s*"
+                            r"RM_PyrelandsBiomeTraits\.NativeFirePlants\(\s*map\.Biome\s*\)\s*\)\s*;")
+    if re.search(r"\bNativeFirePlants\b|\bnativeFirePlants\b", fruit_gate.sub("", hook, count=1)):
+        errs.append("gates: FireEcologyHook.cs reads the native plant trait outside the fruit gate")
+    cases += 1
     tdef = next((v for k, v in cs.items() if re.search(r"class\s+%s\s*:\s*DefModExtension" % TRAITS, v)), None)
     if tdef is None:
         errs.append("data: no %s : DefModExtension in Source" % TRAITS)
@@ -203,6 +212,10 @@ def mutate(d, f, old, new, kind="cs"):
 
 
 MUTANTS = [
+    ("ash dusting requires the native plant trait", "FireEcologyHook.cs",
+     "if (RM_PyrelandsSettings.ashDustingEnabled && map.sandGrid != null)",
+     "if (RM_PyrelandsSettings.ashDustingEnabled && map.sandGrid != null && "
+     "RM_PyrelandsBiomeTraits.NativeFirePlants(map.Biome))", "cs"),
     ("an IsPyrelandsMap gate put back in RM_JobGiver_BurrowOnFire", "RM_JobGiver_BurrowOnFire.cs",
      "return FireIsNear(pawn, map, ext.detectionRadius);",
      "if (!burnLine.IsPyrelandsMap) return false;\n            return FireIsNear(pawn, map, ext.detectionRadius);", "cs"),

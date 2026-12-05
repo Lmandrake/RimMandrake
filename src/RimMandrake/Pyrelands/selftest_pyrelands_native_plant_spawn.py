@@ -14,6 +14,7 @@ A static read of the shipped source (C# comments stripped), in two halves:
             genstep  a GenStep whose GenStepDef only RM_Pyrelands lists in extraGenSteps, and that no other C# calls: vanilla
                      runs a biome's extraGenSteps only on that biome's maps (the green ring by the water)
             home     the method refuses any map whose biome is not RM_Pyrelands (the wild-plant allowlist's proof)
+          Biome defs and wildPlants patches keep vanilla wild spawning in the home biome.
           The traits patch sets nativeFirePlants true on RM_Pyrelands, and the accessor reads the trait, not a defName.
   living  a pod that exists on another map (a player planted or carried it) still grows and yields: the pod's def keeps a
           harvest (harvestedThingDef, harvestYield > 0, growDays > 0) and names no biome; no production method that names
@@ -38,6 +39,7 @@ PATCHES = os.path.join(HERE, "Patches")
 TRAITS_PATCH = "Patches/RM_Pyrelands_BiomeTraits.xml"
 POD_DEF_FILE = "Defs/ThingDefs_ScorchFruit/ScorchFruit.xml"
 POD = "RM_FE_Plant_ScorchFruit"
+NATIVE_PLANTS = {POD, "RM_FE_Plant_EmberGrass", "RM_FE_Plant_Quickgrass"}
 POD_NAMES = re.compile(r"RM_FE_Plant_ScorchFruit|RM_FE_ScorchFruitYield|Plant_ScorchFruitPod")
 BIOME_READ = re.compile(r"\.Biome\b|\bBiomeAt\(|\bBiomeDef\b|RM_PyrelandsBiomeTraits|NativeFirePlants")
 SPAWN = re.compile(r"GenSpawn\.Spawn\(|ThingMaker\.MakeThing\(")
@@ -186,6 +188,34 @@ def _home(body):
     return []
 
 
+def _wild_plant_errors(files):
+    """Find foreign wild plant registrations in biome defs and patch payloads."""
+    errors = []
+    for path, text in files.items():
+        try:
+            root = ET.fromstring(text)
+        except ET.ParseError as exc:
+            errors.append("spawn: %s does not parse: %s" % (path, exc))
+            continue
+        for biome in root.iter("BiomeDef"):
+            names = {entry.tag for entry in biome.findall("wildPlants/*")} & NATIVE_PLANTS
+            if names and (biome.findtext("defName") or "").strip() != "RM_Pyrelands":
+                errors.append("spawn: %s registers %s in foreign wildPlants" % (path, ", ".join(sorted(names))))
+        for op in root.iter():
+            xpath = (op.findtext("xpath") or "").strip()
+            value = op.find("value")
+            if value is None or not xpath:
+                continue
+            entries = value.findall("./wildPlants/*")
+            if re.search(r"\bwildPlants\b", xpath):
+                entries += list(value.iter())
+            names = {entry.tag for entry in entries} & NATIVE_PLANTS
+            home = re.fullmatch(r"""Defs/BiomeDef\[\s*defName\s*=\s*(['"])RM_Pyrelands\1\s*\](?:/wildPlants(?:/\w+)?)?""", xpath)
+            if names and not home:
+                errors.append("spawn: %s patches %s into wildPlants at %s" % (path, ", ".join(sorted(names)), xpath))
+    return errors
+
+
 def check(d):
     """-> (errors, cases read)."""
     errs, cases = [], 0
@@ -227,6 +257,8 @@ def check(d):
     for f, text in d["xml"].items():
         if f != TRAITS_PATCH and re.search(r"<nativeFirePlants>\s*true", re.sub(r"<!--.*?-->", "", text, flags=re.S)):
             errs.append("spawn: %s gives another def nativeFirePlants" % f)
+    cases += 1
+    errs.extend(_wild_plant_errors(d["xml"]))
     # Living: the pod's def keeps its harvest and names no biome.
     cases += 1
     try:
@@ -290,6 +322,9 @@ def mutate(d, kind, f, old, new):
 NATIVE_ROLL = "usable && RM_PyrelandsBiomeTraits.NativeFirePlants(map.Biome)"
 LAY_GATE = "if (!RM_FireEcoKernel.NativePlantSpawn(true, RM_PyrelandsBiomeTraits.NativeFirePlants(map.Biome))) return;"
 MUTANTS = [
+    ("vanilla wild plants grow scorch-fruit in TemperateForest", "xml", "Patches/ZZ_foreign_wild_plants.xml", "",
+     '<Patch><Operation Class="PatchOperationAdd"><xpath>Defs/BiomeDef[defName="TemperateForest"]/wildPlants</xpath>'
+     '<value><RM_FE_Plant_ScorchFruit>1</RM_FE_Plant_ScorchFruit></value></Operation></Patch>'),
     ("the fire's fruit roll back on the switch alone (the reported defect)", "cs", "FireEcologyHook.cs", NATIVE_ROLL, "usable"),
     ("the fruit block guarded by the switch, not the gate", "cs", "FireEcologyHook.cs",
      "if (fruitNative)", "if (RM_PyrelandsSettings.scorchFruitEnabled)"),
