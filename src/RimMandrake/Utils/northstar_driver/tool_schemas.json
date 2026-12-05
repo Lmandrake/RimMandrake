@@ -3666,6 +3666,14 @@
    ],
    "required": []
   },
+  "jawa/texture_export": {
+   "parameters": [
+    "path",
+    "texPath"
+   ],
+   "required": [],
+   "source": "csharp"
+  },
   "jawa/texture_memory": {
    "parameters": [
     "limit",
