@@ -1,7 +1,11 @@
 """wire_pole_art.py -- per-look power pole art into MessyConduit (owner review 2026-10-04 B6/B16/B19, v2 stout poles).
 
-    python3 src/RimMandrake/Utils/mockups/messy_conduit/wire_pole_art.py            # wire every v2 render, regen table
+    python3 src/RimMandrake/Utils/mockups/messy_conduit/wire_pole_art.py            # wire each v2 render with no wired PNG yet, regen table
+    python3 src/RimMandrake/Utils/mockups/messy_conduit/wire_pole_art.py --rewire   # also copy each render over its wired PNG
     python3 src/RimMandrake/Utils/mockups/messy_conduit/wire_pole_art.py --check    # exit 1 if wired art / table is stale
+
+A wired PNG can be newer than its render: art.py install put redrawn bases on three poles (714b1282b0, 2026-12-04), so
+a plain run keeps every wired PNG and only --rewire copies a render over one.
 
 Artpipe jobs messyconduit_{mast,lampmast}_{scrapper,industrial,modern,futuristic}_v2 render a 256x512 transparent pole,
 base at the bottom, drawn by the defs at drawSize (2,4) with drawOffset (0,0,1.5): 128 px per cell, pixel row r (0 = top)
@@ -92,22 +96,40 @@ TIP_OVERRIDE = {("Scrapper", "RM_AerialMast", 1): (0.158, 3.172), ("Scrapper", "
 
 def measure_ins(im):
     """Each insulator's TIP (owner round 2 B23: every span wire ends exactly at an insulator tip). In each third of the
-    width: the first opaque row (the tip) and the alpha-weighted centre column of the 20 rows below it. Returned as
-    (x, z) cells from the cell centre: x = column/128 - 1 (column 128 = pole centre), z = 3.5 - row/128."""
+    width, the insulator is the standing body: the columns whose longest unbroken opaque run (starting within 40 rows
+    under the third's first opaque row, so a lamp arm or a transformer lower down never counts) is at least 80 % of the
+    third's longest; a painted cable stub that curls off a cap is a thin arc, so its columns hold
+    short runs and drop out (2026-12-04: Industrial/AerialMast's outer tips were measured on its stubs, 0.07 cell out
+    and 5 rows up, and the spans ended in the air; selftest_gss_span_ends_on_insulators.py). The tip row is the
+    highest start of those runs, and the tip column their mean. Returned as (x, z) cells from the cell centre:
+    x = column/128 - 1 (column 128 = pole centre), z = 3.5 - row/128."""
     a = im.getchannel("A")
     out = []
     for lo, hi in ((0.03, 0.36), (0.36, 0.64), (0.64, 0.97)):
         x0, x1 = int(W * lo), int(W * hi)
-        top = next((r for r in range(int(H * 0.5)) if any(a.getpixel((x, r)) > 128 for x in range(x0, x1))), None)
-        if top is None:
+        first = next((r for r in range(H // 2) if any(a.getpixel((x, r)) > 128 for x in range(x0, x1))), None)
+        if first is None:
             raise ValueError("no insulator in band %.2f-%.2f" % (lo, hi))
-        wsum = csum = 0
-        for r in range(top, top + 20):
-            for x in range(x0, x1):
+        runs = {}
+        for x in range(x0, x1):
+            best, start = (0, None), None
+            for r in range(first, H):
                 if a.getpixel((x, r)) > 128:
-                    wsum += 1
-                    csum += x
-        out.append((round((csum / float(wsum) + 0.5) / 128.0 - 1.0, 3), round(3.5 - top / 128.0, 3)))
+                    if start is None and r < first + 40:
+                        start = r
+                elif start is not None:
+                    best, start = max(best, (r - start, start)), None
+            if start is not None:
+                best = max(best, (H - start, start))
+            if best[0]:
+                runs[x] = best
+        if not runs:
+            raise ValueError("no insulator in band %.2f-%.2f" % (lo, hi))
+        longest = max(n for n, _ in runs.values())
+        body = [(x, s) for x, (n, s) in runs.items() if n >= 0.8 * longest]
+        top = min(s for _, s in body)
+        col = sum(x for x, _ in body) / float(len(body))
+        out.append((round((col + 0.5) / 128.0 - 1.0, 3), round(3.5 - top / 128.0, 3)))
     return out
 
 
@@ -159,7 +181,8 @@ def main(argv):
     for look_k, look in LOOKS.items():
         for kind_k, (base, defn) in KINDS.items():
             dst = os.path.join(STY, look, base + ".png")
-            src = None if check else find_render("messyconduit_%s_%s_v2" % (kind_k, look_k))
+            keep = os.path.exists(dst) and "--rewire" not in argv
+            src = None if check or keep else find_render("messyconduit_%s_%s_v2" % (kind_k, look_k))
             if src:
                 im = Image.open(src).convert("RGBA")
                 why = sane(im)

@@ -660,8 +660,21 @@ def verify_published_flags(root, landed, repaired, gaps):
             raise CouldNotLook("reader repair is missing a changed file or its published flag: " + path)
         else:
             landed_fixes.add(path)
-    # a finding whose repair lives in another file of the read (a hook's fault fixed in the module it calls): its own
-    # file stays as it was, and the repair stands when that other file changed and carries its flag
-    # (RIMMANDRAKE_GUARD_TESTS_NAME_THEIR_PART_NOT_A_WHOLE_UNIT, 2026-12-04: the read ended COULD NOT LOOK on each rerun)
-    if unchanged and not landed_fixes:
+    # a finding whose repair lives in another file (a hook's fault fixed in the module it calls, a census's false
+    # refusal fixed in the census): its own file stays as it was, and the repair stands when some file of the reader's
+    # repair changed and carries its flag of those bytes (RIMMANDRAKE_GUARD_TESTS_NAME_THEIR_PART_NOT_A_WHOLE_UNIT and
+    # RIMMANDRAKE_SEAL_FRESH_READ_WHEN_REPAIR_LANDS_IN_ANOTHER_FILE, 2026-12-04: the read ended COULD NOT LOOK on each rerun)
+    if unchanged and not landed_fixes and not any(
+            flag.get("event") == "flag" and flagged_repair(root, landed, path, flag) for path, flag in flags.items()):
         raise CouldNotLook("reader repair is missing a changed file or its published flag: " + unchanged[0])
+
+
+def flagged_repair(root, landed, path, flag):
+    """True when the landed repair changed or made `path` and its flag names those landed bytes."""
+    after = snapshot(root, landed, path)
+    if flag.get("sha256") != hashlib.sha256(after).hexdigest():
+        return False
+    entries = judge.git_ls_tree(root, landed + "^", path)
+    if judge._is_blind(entries):
+        raise CouldNotLook(entries.cause)
+    return not any(rel == path for _, rel in entries) or after != snapshot(root, landed + "^", path)

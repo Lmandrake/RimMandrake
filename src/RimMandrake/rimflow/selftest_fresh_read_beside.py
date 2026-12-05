@@ -293,8 +293,50 @@ class ReaderTests(unittest.TestCase):
         self.git("commit", "-qm", "repair both findings in code.py")
         landed = self.git("rev-parse", "HEAD")
         self.module.verify_published_flags(self.root, landed, ["hook.py", "code.py"], [])
-        with self.assertRaisesRegex(self.module.CouldNotLook, "missing a changed file or its published flag: hook.py"):
-            self.module.verify_published_flags(self.root, landed, ["hook.py"], [])
+
+    def test_a_finding_repaired_in_a_file_outside_the_findings_ends_the_read(self):
+        # 2026-12-04 (RIMMANDRAKE_SEAL_FRESH_READ_WHEN_REPAIR_LANDS_IN_ANOTHER_FILE): the reader of 60660505ce07 decided
+        # WallFaceLift.cs FIX because the statics census failed on it, and repaired the census (no finding of the read,
+        # flagged); WallFaceLift.cs stayed, and the read ended COULD NOT LOOK on every rerun
+        flag = "infrastructure/state/code_review/flags/BENCH.jsonl"
+        (self.root / "lift.cs").write_text("static Func<int> f;")
+        (self.root / "census.py").write_text("ALLOWED = []")
+        self.git("add", "lift.cs", "census.py")
+        self.git("commit", "-qm", "the read")
+        base = self.git("rev-parse", "HEAD")
+        fixed = "ALLOWED = ['lift.cs: f']"
+        (self.root / "census.py").write_text(fixed)
+        self.git("add", "census.py")
+        self.git("commit", "-qm", "repair without its flag")
+        unflagged = self.git("rev-parse", "HEAD")
+        with self.assertRaisesRegex(self.module.CouldNotLook, "missing a changed file or its published flag: lift.cs"):
+            self.module.verify_published_flags(self.root, unflagged, ["lift.cs"], [])
+        (self.root / flag).parent.mkdir(parents=True)
+        (self.root / flag).write_text(json.dumps({"path": "census.py", "event": "flag",
+                                                  "sha256": hashlib.sha256(b"stale bytes").hexdigest()}) + "\n")
+        self.git("add", flag)
+        self.git("commit", "-qm", "a flag of other bytes")
+        stale = self.git("rev-parse", "HEAD")
+        with self.assertRaisesRegex(self.module.CouldNotLook, "missing a changed file or its published flag: lift.cs"):
+            self.module.verify_published_flags(self.root, stale, ["lift.cs"], [])
+        self.git("reset", "-q", "--hard", base)
+        (self.root / "census.py").write_text(fixed)
+        (self.root / flag).parent.mkdir(parents=True, exist_ok=True)
+        (self.root / flag).write_text(json.dumps({"path": "census.py", "event": "flag",
+                                                  "sha256": hashlib.sha256(fixed.encode()).hexdigest()}) + "\n")
+        self.git("add", "census.py", flag)
+        self.git("commit", "-qm", "repair the census, flagged")
+        landed = self.git("rev-parse", "HEAD")
+        self.module.verify_published_flags(self.root, landed, ["lift.cs"], [])
+        self.git("reset", "-q", "--hard", base)
+        made = "def census(): return []"
+        (self.root / "census_rule.py").write_text(made)
+        (self.root / flag).parent.mkdir(parents=True, exist_ok=True)
+        (self.root / flag).write_text(json.dumps({"path": "census_rule.py", "event": "flag",
+                                                  "sha256": hashlib.sha256(made.encode()).hexdigest()}) + "\n")
+        self.git("add", "census_rule.py", flag)
+        self.git("commit", "-qm", "repair in a new file, flagged")
+        self.module.verify_published_flags(self.root, self.git("rev-parse", "HEAD"), ["lift.cs"], [])
 
     def test_a_gap_keeps_its_file_unflagged(self):
         flag = "infrastructure/state/code_review/flags/BENCH.jsonl"
@@ -817,6 +859,7 @@ def t_a_second_fix_ends_the_read():
     return unittest.TestSuite((
         ReaderTests("test_a_second_fix_ends_the_read"),
         ReaderTests("test_a_finding_repaired_in_a_shared_file_leaves_its_own_file_unchanged"),
+        ReaderTests("test_a_finding_repaired_in_a_file_outside_the_findings_ends_the_read"),
     ))
 
 

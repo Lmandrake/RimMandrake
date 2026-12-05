@@ -35,3 +35,8 @@ Lines written after that change:
 - **Modern live cut end (2026-12-04, same sitting)**: a live cut end of a non-orange Modern cord draws the orange `Styles/ExtCord/EndFrayed_Live`
   (no `Styles/ExtCord/<Colour>/EndFrayed_Live` picture, and `CordMaterials.cs` ColourSlots leaves FrayLive out); the same on 1.6, and his 0.3.0
   walk passed with it. Seen at station 3: a blue cord ending in an orange fray.
+- **Industrial pole's painted cable stubs (2026-12-04, RIMMANDRAKE_SEAT_SLACK_SPAN_ENDS_ON_POLE_INSULATORS)**: `Styles/Industrial/AerialMast.png`
+  (and its `AerialMastTop.png` crop) paints a black cable curling off each outer insulator cap to the picture's edge. The span ends now sit on
+  the caps (PoleGeometryTable, T_SPAN_ENDS_ON_INSULATORS_OFFLINE), so a span that does not leave along a stub shows the stub as a second,
+  dangling wire. risk: at station 39 a span that leaves the pole north or south draws beside a painted stub that leads nowhere; erase the
+  stubs by `art install` with a judge (no keep mark on the pole pictures), then rerun `wire_pole_art.py` and the check.

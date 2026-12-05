@@ -246,6 +246,19 @@
   "rc": 1,
   "test_blob": "7b42dfa8cdc2796b235d2111ca79ae559a7d2e10"
  },
+ "T_SPAN_ENDS_ON_INSULATORS_OFFLINE": {
+  "at": "2026-12-05T07:12:25Z",
+  "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_span_ends_on_insulators.py --plant",
+  "file": "src/RimMandrake/GimmeSomeSlack/selftest_gss_span_ends_on_insulators.py",
+  "last": "FAIL: 16 outer insulator points, 4 faults",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/PoleGeometryTable.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/PoleGeometryTable.cs\n@@ -27,7 +27,7 @@\n             var d = new Dictionary<string, Vector2[]>();\n             d[\"Scrapper/RM_AerialMast\"] = new[] { new Vector2(-0.535f, 3.297f), new Vector2(0.158f, 3.172f), new Vector2(0.613f, 3.148f) };\n             d[\"Scrapper/RM_AerialLampMast\"] = new[] { new Vector2(-0.688f, 3.336f), new Vector2(0.051f, 3.305f), new Vector2(0.734f, 3.227f) };\n-            d[\"Industrial/RM_AerialMast\"] = new[] { new Vector2(-0.652f, 3.242f), new Vector2(0.000f, 3.359f), new Vector2(0.652f, 3.242f) };\n+            d[\"Industrial/RM_AerialMast\"] = new[] { new Vector2(-0.735f, 3.289f), new Vector2(-0.001f, 3.359f), new Vector2(0.722f, 3.266f) };\n             d[\"Industrial/RM_AerialLampMast\"] = new[] { new Vector2(-0.648f, 3.203f), new Vector2(0.000f, 3.375f), new Vector2(0.652f, 3.203f) };\n             d[\"Modern/RM_AerialMast\"] = new[] { new Vector2(-0.629f, 3.242f), new Vector2(0.000f, 3.367f), new Vector2(0.637f, 3.242f) };\n             d[\"Modern/RM_AerialLampMast\"] = new[] { new Vector2(-0.605f, 3.320f), new Vector2(-0.008f, 3.438f), new Vector2(0.605f, 3.320f) };\n",
+  "patch_files": [
+   "src/RimMandrake/GimmeSomeSlack/Source/Aerial/PoleGeometryTable.cs"
+  ],
+  "patch_sha": "ef292c91f23d0eb0",
+  "rc": 1,
+  "test_blob": "4ffa5988030f801d95a1ff1f041649a3c54bf086"
+ },
  "T_STATICS_CENSUS": {
   "at": "2026-12-04T14:59:37Z",
   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_statics_census.py",

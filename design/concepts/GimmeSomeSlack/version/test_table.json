@@ -9925,6 +9925,38 @@
      "station 3: 0.0 deg (was 5.9); region: 0 of 768 over 3, worst 0.8 (was 152 of 768, worst 100.5)"
     ]
    }
+  },
+  "T_SPAN_ENDS_ON_INSULATORS_OFFLINE": {
+   "id": "T_SPAN_ENDS_ON_INSULATORS_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gss_span_ends_on_insulators.py",
+   "observes": "each look's outer span attach points (PoleGeometryTable.Insulators, left and right) against the wired pole PNG by its own rule: 20 rows under the point an insulator-sized body holds the point in its middle 60 %, and the point's row is within 3 rows of that body's first opaque row. Red on 2026-12-04's table (Industrial/RM_AerialMast: the points sat on the painted cable stubs, 0.07 cell outside the insulators; his station 39 on ArchBig 1.7); --plant moves every outer point 0.09 cell outward and must see 16 of 16 refused. RIMMANDRAKE_SEAT_SLACK_SPAN_ENDS_ON_POLE_INSULATORS (bar overhead_spans)",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/PoleGeometryTable.cs",
+    "src/RimMandrake/GimmeSomeSlack/Textures/RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/AerialMast.png",
+    "src/RimMandrake/GimmeSomeSlack/Textures/RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/AerialLampMast.png",
+    "src/RimMandrake/GimmeSomeSlack/Textures/RimMandrake/GimmeSomeSlack/Aerial/Styles/Industrial/AerialMast.png",
+    "src/RimMandrake/GimmeSomeSlack/Textures/RimMandrake/GimmeSomeSlack/Aerial/Styles/Industrial/AerialLampMast.png",
+    "src/RimMandrake/GimmeSomeSlack/Textures/RimMandrake/GimmeSomeSlack/Aerial/Styles/Modern/AerialMast.png",
+    "src/RimMandrake/GimmeSomeSlack/Textures/RimMandrake/GimmeSomeSlack/Aerial/Styles/Modern/AerialLampMast.png",
+    "src/RimMandrake/GimmeSomeSlack/Textures/RimMandrake/GimmeSomeSlack/Aerial/Styles/Futuristic/AerialMast.png",
+    "src/RimMandrake/GimmeSomeSlack/Textures/RimMandrake/GimmeSomeSlack/Aerial/Styles/Futuristic/AerialLampMast.png"
+   ],
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_span_ends_on_insulators.py --plant",
+   "item": "RIMMANDRAKE_SEAT_SLACK_SPAN_ENDS_ON_POLE_INSULATORS",
+   "for_bar": "overhead_spans",
+   "support_only": true,
+   "cheaper_why": "offline already: reads the generated table and the eight PNGs in under a second; no game",
+   "new": true,
+   "built_in_stage": "3",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "result": "PASS",
+    "last": "PASS: 16 outer insulator points, 0 faults; plant 16 of 16 refused",
+    "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_span_ends_on_insulators.py --plant"
+   }
   }
  },
  "bars": [
