@@ -4,7 +4,7 @@
   "Graffiti"
  ],
  "all_switches": [],
- "last_act_at": 1796498095.6199188,
+ "last_act_at": 1796499912.6533988,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000258",
@@ -133,10 +133,10 @@
    "store": true
   }
  },
- "rev": 640,
+ "rev": 641,
  "schema": 1,
- "sent_at": 1796498482.877039,
- "sent_at_utc": "2026-12-05T19:21:22Z",
+ "sent_at": 1796500283.0055957,
+ "sent_at_utc": "2026-12-05T19:51:23Z",
  "settings": {
   "account_plan.accounts": {
    "codex": {
@@ -646,16 +646,6 @@
  },
  "source_host": "Archmagi",
  "switches": [
-  {
-   "act": "ct_000639",
-   "at_pacific": "2026-12-05 10:11:29 AM PST",
-   "date": "2026-12-05",
-   "layer": "control",
-   "said": null,
-   "scope": "game:b",
-   "until": null,
-   "why": "his second look at Ignition smoke; he is at the keyboard"
-  },
   {
    "act": "ct_000571",
    "at_pacific": "2026-12-02 09:51:09 PM PST",
