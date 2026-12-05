@@ -2,9 +2,9 @@
   "schema": 1,
   "mod": "Ignition",
   "version": "0.1.0",
-  "stage": "pre_human",
-  "stage_label": "Walk brief (Stage 7)",
-  "since": "2026-12-05T08:00:45-08:00",
+  "stage": "his_walk",
+  "stage_label": "His live walk (Stage 8)",
+  "since": "2026-12-05T08:01:58-08:00",
   "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
@@ -160,6 +160,31 @@
         "build_match",
         "unrun_run"
       ]
+    },
+    {
+      "from": "pre_human",
+      "to": "his_walk",
+      "at": "2026-12-05T08:01:58-08:00",
+      "by": "RUNNER",
+      "why": "Walk brief complete: the walk configuration and earlier cards can be read",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on 1ab94651cb56: the walk configuration and earlier cards can be read",
+        "card": "pre_human",
+        "card_by": "program",
+        "card_commit": "1ab94651cb563d4e1e410472984b27fcf4076fd8"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "walk_checks_stand",
+        "walk_brief",
+        "walk_stage",
+        "walk_items_closed"
+      ]
     }
   ],
   "cards": {
@@ -185,6 +210,14 @@
       "commit": "2676a3a4561dadfdf74deb2e4581ca7675b8ccde",
       "at": "2026-12-05T15:59:31Z",
       "why": "in-game visit 3: exit met (17 of 17 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_breathing; strange things all explained or filed; savegame C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\IGNITION_0.1.0_WALK_LABELLED.rws)",
+      "version": "0.1.0"
+    },
+    "pre_human": {
+      "card": "pre_human",
+      "by": "program",
+      "commit": "1ab94651cb563d4e1e410472984b27fcf4076fd8",
+      "at": "2026-12-05T16:00:55Z",
+      "why": "the walk configuration and earlier cards can be read",
       "version": "0.1.0"
     }
   }
