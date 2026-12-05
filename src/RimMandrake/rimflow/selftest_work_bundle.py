@@ -1558,6 +1558,26 @@ def t_a_routed_member_has_an_outcome():
     chk(lambda: "route_ts" in W.READ_MEMBERS and "route" in W.READ_MEMBERS, "read_members: reads the shape event's route")
 
 
+def t_a_member_sent_to_the_live_game_has_an_outcome():
+    """Ignition bundle WB-mod-Ignition-20261205-032623 (2026-12-04): its one member was set `needs game-up` with a
+    LEFT OPEN: note (a look, Stage 6 work), and the bundle restarted a fresh run on it for nothing."""
+    W = WB()
+    rec = bundle_rec(W, ["N1", "N2", "N3", "N4", "N5"])
+    f = facts_of(N1={"needs_to": "game-up", "needs_ts": NOW + 5}, N2={"needs_to": "game-up", "needs_ts": NOW - 50},
+                 N3={"needs_to": "offline", "needs_ts": NOW + 5}, N4={"needs_to": "deploy", "needs_ts": NOW + 5},
+                 N5={"needs_to": "owner", "needs_ts": NOW + 5})
+    o = W.outcomes(rec, f, NOW + 100)
+    chk(lambda: o["N1"]["outcome"] == "needs" and "game-up" in o["N1"]["why"] and o["N5"]["outcome"] == "needs"
+        and all(o[m]["outcome"] == "open" for m in ("N2", "N3", "N4")),
+        "outcomes: a member set to need the game or the owner since the bundle began reads needs; one set before, one "
+        "set back to offline and one that needs a deploy (a helper's own act) read open (%s)" % o)
+    p = W.plan_restart(dict(rec, members=["N1"]), facts_of(N1={"needs_to": "game-up", "needs_ts": NOW + 5}),
+                       {"result": "success"}, NOW + 100)
+    chk(lambda: p["act"] == "end", "plan_restart: a bundle whose one member needs the live game ends, never restarts (%s)" % p)
+    chk(lambda: "needs_ts" in W.READ_MEMBERS and '"needs"' in W.READ_MEMBERS,
+        "read_members: reads the member's newest needs event and its time")
+
+
 def t_a_rehomed_member_has_an_outcome():
     W = WB()
     rec = bundle_rec(W, ["H1", "H2", "H3", "H4"])
@@ -1922,7 +1942,7 @@ def main():
               t_the_onboard_classes_are_data,
               t_one_onboarding_beside_no_live_bundle, t_an_onboarding_that_could_not_look_starts_nothing,
               t_a_home_lead_takes_its_old_tickets, t_the_onboarding_brief_sorts_before_it_checks,
-              t_a_routed_member_has_an_outcome, t_a_rehomed_member_has_an_outcome,
+              t_a_routed_member_has_an_outcome, t_a_rehomed_member_has_an_outcome, t_a_member_sent_to_the_live_game_has_an_outcome,
               t_an_onboarding_on_a_host_keeps_its_old_tickets,
               t_the_page_shows_each_onboarding_run, t_the_mods_own_bundle_onboards_its_old_tickets,
               t_an_owed_ticket_joins_no_run, t_a_hand_launch_and_a_bundle_never_take_one_ticket, t_a_lapsed_run_lease_holds_its_ticket,

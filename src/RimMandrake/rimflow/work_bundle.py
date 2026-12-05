@@ -1550,7 +1550,7 @@ for i in sys.argv[1:]:
     home = home if isinstance(home, dict) else {}
     out[i] = None if x is None else {"state": x.state, "wait_until": x.wait_until, "wait_ts": None, "refusal": None,
                                      "refusal_ts": None, "close_ts": None, "route_ts": None,
-                                     "home": home.get("home"), "home_ts": home.get("at")}
+                                     "home": home.get("home"), "home_ts": home.get("at"), "needs_to": None, "needs_ts": None}
 for e in evs:
     f = out.get(e.get("id"))
     if f is None:
@@ -1559,6 +1559,8 @@ for e in evs:
         f["wait_ts"] = e.get("ts")
     elif e.get("event") == "close":
         f["close_ts"] = e.get("ts")
+    elif e.get("event") == "needs":     # the newest needs event decides (outcomes: NEEDS_ELSEWHERE)
+        f["needs_to"], f["needs_ts"] = e.get("to"), e.get("ts")
     elif e.get("event") == "note" and is_refusal(e.get("text")):
         f["refusal"], f["refusal_ts"] = str(e.get("text")).strip(), e.get("ts")
     elif e.get("event") == "shape" and isinstance(e.get("parts"), list):
@@ -1587,9 +1589,14 @@ def _when(v):
     return _ts(v)
 
 
+# A member set by `rimflow needs` to one of these since the bundle began waits for another stage (a live pass, a harvest,
+# the owner), never for a restart of the bundle's offline run. `deploy` stays open: a helper deploys by itself.
+NEEDS_ELSEWHERE = ("game-up", "bridge", "harvest", "owner")
+
+
 def outcomes(rec, facts, now):
-    """-> {member: {"outcome", "why"}}: fixed | already_fixed | dropped | rehomed | refused | waits | routed | open |
-    unread. A re-home, refusal, wait or route counts only when written since the bundle began (routed: its newest split,
+    """-> {member: {"outcome", "why"}}: fixed | already_fixed | dropped | rehomed | refused | waits | routed | needs |
+    open | unread. A re-home, refusal, wait or route counts only when written since the bundle began (routed: its newest split,
     written since, has a routed part: the party that answers re-shapes it; rehomed: its home is now another system, and
     that home's lane works it)."""
     out, since = {}, rec.get("at") or 0
@@ -1606,6 +1613,7 @@ def outcomes(rec, facts, now):
             routed = bool(f.get("route_ts")) and _when(f["route_ts"]) >= since
             rehomed = (bool(f.get("home")) and f["home"] != rec.get("system") and bool(f.get("home_ts"))
                        and _when(f["home_ts"]) >= since)
+            sent = f.get("needs_to") in NEEDS_ELSEWHERE and bool(f.get("needs_ts")) and _when(f["needs_ts"]) >= since
         except (TypeError, ValueError) as e:
             out[m] = {"outcome": "unread", "why": "a time on it could not be read (%s)" % e}
             continue
@@ -1624,6 +1632,9 @@ def outcomes(rec, facts, now):
             out[m] = {"outcome": "waits", "why": "a dated wait to %s" % f["wait_until"]}
         elif routed:
             out[m] = {"outcome": "routed", "why": "its split routes a part to another party (rimflow shape)"}
+        elif sent:
+            out[m] = {"outcome": "needs", "why": "set to need %s since the bundle began: that stage works it, not a restart"
+                      % f["needs_to"]}
         else:
             out[m] = {"outcome": "open", "why": "no close, refusal or wait since the bundle began"}
     return out
