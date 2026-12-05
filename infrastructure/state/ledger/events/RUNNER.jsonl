@@ -13580,3 +13580,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_STEVE_UNSTICK_UNCLAIMED_ETBS_JTIY","result":"kept","detail":"sweep: running again","ts":"2026-12-05T11:18:46Z","tsn":1796469526012582496}
 {"seat":"RUNNER","event":"live","id":"OPS_STEVE_UNSTICK_UNCLAIMED_ETBS_JTIY","result":"broken","detail":"Ops alarm STEVE_INCIDENT_UNCLAIMED: steve.incident_unclaimed_min = 1164.4 min the oldest unclaimed steward incident has waited (MEASURED), line > 30","ts":"2026-12-05T11:21:39Z","tsn":1796469699853548339}
 {"seat":"RUNNER","event":"raise","id":"OPS_STEVE_UNSTICK_UNCLAIMED_ETBS_JTIY","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-05T11:21:50Z","tsn":1796469710429154651}
+{"seat":"RUNNER","event":"live","id":"OPS_STEVE_UNSTICK_UNCLAIMED_ETBS_JTIY","result":"kept","detail":"sweep: running again","ts":"2026-12-05T11:33:30Z","tsn":1796470410031788161}
