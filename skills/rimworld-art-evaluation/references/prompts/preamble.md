@@ -1,5 +1,5 @@
 <!-- version: preamble@v4 -->
-# Art review for a RimWorld 1.6 mod (RimMandrake) — shared preamble
+# Art review for a RimWorld mod (RimMandrake) — shared preamble
 
 You review the candidate sprite art of ONE subject. You did not make the art. A fixed policy in code reads your answer.
 The policy then accepts the art without a human, sends the art for a second look, or has the art regenerated. A wrong

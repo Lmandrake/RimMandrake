@@ -69,8 +69,8 @@ Pick the source by the QUESTION, not by habit:
 - ⚠️ **A `merged` def view of `get_def_details` is not the merge of the engine.** The `rimsage` resolver concatenates the parent list and the child list. RimWorld does not always do that. Settle an argument about inheritance with the def dump, not with `get_def_details`.
 - ⚠️ **The text inside `DefDump/dump_request.txt` is the capture mode**: `all` or `animals`. The file is not an on/off flag.
   - If the file is empty or holds another word, for example `1`, you get an animals-only capture with no `defs/`. That wastes the dump. Write `all`.
-- **For C# that `rimsage` misses, read the decompiled 1.6 tree** at `D:\ClaudeWork\rimmandrake\decomp\rw16` (the `.cs` files are in its `all` folder).
-  - Before you trust the tree, compare the md5 of its `Assembly-CSharp.dll` with the installed file. The two were equal on 2026-11-23 (game 1.6.4871).
+- **For C# that `rimsage` misses, read the decompiled tree of the build you work on** (§1c): 1.7.5028 and 1.6.4871 under `D:\ClaudeWork\build\rimworld-source\`; the older 1.6 tree is `D:\ClaudeWork\rimmandrake\decomp\rw16` (the `.cs` files are in its `all` folder).
+  - Before you trust a tree, compare the md5 of its `Assembly-CSharp.dll` with the installed file of the game you work on.
   - To decompile one type in seconds: `ilspycmd.exe -t <FullTypeName> <RimWorld>\RimWorldWin64_Data\Managed\Assembly-CSharp.dll > out.cs`.
   - `ilspycmd` (v8.2) is `C:\Users\<user>\.dotnet\tools\ilspycmd.exe`. From WSL, the path is `/mnt/c/Users/<user>/.dotnet/tools/ilspycmd.exe`.
   - A static helper can be in `Verse` and not in `Verse.Sound`. Write the output under `D:\ClaudeWork`.
@@ -84,7 +84,7 @@ The repo's `.mcp.json` names three RimSage servers. Each one has the same six to
 |---|---|---|
 | `rimsage16` (ours, local) | 1.6.4871 rev590: its defs and its decompiled `Assembly-CSharp` | the game that you work on reads `1.6` in its `Version.txt` (ArchSmall on 2026-12-03), or the question is what our committed 1.6 DLLs meet |
 | `rimsage17` (ours, local) | 1.7.5028 rev893: its defs and its decompiled `Assembly-CSharp` | the game reads `1.7` (ArchBig since 2026-12-03), the code is new in 1.7 (`MaterialDef`, `ShaderDef`, Waylith), or a patch must work on 1.7 |
-| `rimsage` (hosted) | the author's index: 1.6 on 2026-12-03 | neither local server answers. It can move to 1.7 with no notice: `list_directory Defs/Core/MaterialDefs` answers only on 1.7 |
+| `rimsage` (hosted) | the author's index: 1.7 on 2026-12-04 (`list_directory Defs/Core/MaterialDefs` answered; it read 1.6 on 2026-12-03) | neither local server answers. Its build can move with no notice: `list_directory Defs/Core/MaterialDefs` answers only on 1.7 |
 
 - Read the build from the game's `Version.txt`. Do not take it from a page. Steam moved ArchBig to 1.7 on 2026-12-03.
 - For a patch target of a mod that ships on both builds, ask both servers. For many targets at once, run

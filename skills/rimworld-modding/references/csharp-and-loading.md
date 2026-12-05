@@ -225,7 +225,8 @@ arise. Declare it in both `modDependencies` and `loadAfter` (see §2).
 - Set **Copy Local = false** on every game/Unity reference. Shipping
   `Assembly-CSharp.dll` inside your mod loads a second, stale copy of the entire
   game's types and produces failures that look like anything but their cause.
-- Output the DLL to `<ModName>/1.6/Assemblies/`.
+- Output the DLL to `<ModName>/Assemblies/`, as every mod of ours does. A version folder (`1.6/Assemblies/`) is
+  loaded by a newer game only while the mod has no folder of that game's version (`ModContentPack.InitLoadFolders`).
 - Bump the assembly name when the mod is renamed; two loaded assemblies with the
   same name is its own confusing class of failure.
 
