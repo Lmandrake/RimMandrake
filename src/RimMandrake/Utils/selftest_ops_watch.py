@@ -1993,7 +1993,11 @@ check("seats: over the line a ledger item is filed, naming the seat", _a.get("st
 check("seats: and the Conductor log has the line", _clog.exists() and _a.get("item", "?") in _clog.read_text() and "seat-server absent" in _clog.read_text())
 # rerun_at_main: HEAD == origin/main is not enough, a dirty working tree is not the code main holds
 _rg = TMP / "rerun_git"
-_genv = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+_signing_config = TMP / "signing.gitconfig"
+_signing_config.write_text("[commit]\n\tgpgsign = true\n[gpg]\n\tprogram = /bin/false\n")
+with patch.dict(os.environ, {"GIT_CONFIG_GLOBAL": str(_signing_config)}):
+    _genv = dict(_GITENV, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t",
+                 GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
 
 
 def _g(*a, cwd=None):
@@ -2010,7 +2014,12 @@ _file = dict(event="file", id=_incident, seat="CONDUCTOR", title="Steve lane bra
              ts=OW.iso(NOW - 60 * 60), **{"for": "CONDUCTOR"})
 (_ledger / "events.jsonl").write_text(json.dumps(_file) + "\n")
 _g("add", "infrastructure/state/ledger/events.jsonl", cwd=_dispatch)
-_g("commit", "-qm", "file incident", cwd=_dispatch)
+try:
+    _g("commit", "-qm", "file incident", cwd=_dispatch)
+except subprocess.CalledProcessError as _e:
+    check("fixture git: commits ignore the user's signing config", False, _e.stderr)
+    sys.exit(1)
+check("fixture git: commits ignore the user's signing config", True)
 _g("clone", "-q", str(_dispatch), str(_bench), cwd=TMP)
 (_ledger / "events").mkdir()
 _claim = dict(event="claim", id=_incident, seat="CONDUCTOR", ts=OW.iso(NOW - 60))
@@ -2075,7 +2084,8 @@ _rsp.write_text("import subprocess\nsubprocess.run(['git', '-c', 'user.name=t', 
                 "'--allow-empty', '-m', 'moved'], check=True)\nprint('RESULT: GREEN 1 passed')\n")
 _g("commit", "-q", "-am", "rs2", cwd=_rw)
 _g("push", "-q", "origin", "HEAD:main", cwd=_rw)
-_v = OW.rerun_at_main(["src/t.py"], 60, root=_rw)
+with patch.dict(os.environ, {k: _genv[k] for k in ("GIT_CONFIG_GLOBAL", "GIT_CONFIG_NOSYSTEM")}):
+    _v = OW.rerun_at_main(["src/t.py"], 60, root=_rw)
 check("rerun: HEAD moving during the run is unmeasured, never green", _v[0] == "unmeasured" and "moved" in _v[1], _v)
 # OPS_ALARM_FIX_LOG_LINE_NEVER_RETRIED: the ledger filing succeeds but the Conductor log cannot be written. The alarm is
 # OPEN (signal_watch skips OPEN), so a later pass must retry the line once the log can be written again
