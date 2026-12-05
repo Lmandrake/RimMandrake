@@ -1,5 +1,5 @@
 """What a direct commit still owes, printed and never refused (owner 2026-12-05, "Known work is done directly; the
-pipeline is for what must be found out"; page design/specs/2026-12-05-direct-line/boundary.md).
+pipeline is for what must be found out"; page design/specs/2026-12-05-direct-record/boundary.md).
 
 Usage:
   python3 src/RimMandrake/rimflow/direct_record.py check <sha>... [--root DIR]

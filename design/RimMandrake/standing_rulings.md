@@ -2972,9 +2972,10 @@ holds a job from its start to its end. Find-out work keeps today's process. The 
 
 **Card answers, owner, 2026-12-05 about 1:5x PM PST.**
 1. Question: does a known job get a fresh read before its line closes? Picked: **"Code yes, the rest no"**. A known job
-   that changes code gets one fresh read before its line closes; text, data, art or records close with no read. The
-   card's evidence: of about 8 fresh reads that day, at least 5 found a real fault. A flagged file that nobody reads
-   again is fine. The reader never refuses a direct job for form.
+   that changes code gets one fresh read (a run that did not make the change reads it once) before its line closes;
+   text, data, art or records close with no read. The card's evidence: of about 8 fresh reads that day, at least 5
+   found a real fault. A file that this reader flags and nobody reads again is fine. The reader never refuses a direct
+   job for form.
 2. Question: how far does the short path go now? Picked: **"Known now, rest measured"**. Known jobs get the short path
    now. Find-out work keeps today's process until the 14-day table (`direct_record.py count`) is before the Conductor
    and the owner. The find-out process is not cut before then.

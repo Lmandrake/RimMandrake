@@ -378,9 +378,11 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   does not work the direct line; a helper fixes what it sees in its own run.
 - The Workshop list is the record of what is owed outside a mod. A known job is opened in one line and closed in one
   line. One worker holds a job from its start to its end (owner, 2026-12-05): `rimflow direct open|close`.
-- A known job that changes code gets one fresh read before its line closes. Text, data, art or records close with no
-  read. A flagged file that nobody reads again is fine. The reader never refuses a direct job for form (card, 2026-12-05).
-- Known jobs take the short path now. Find-out work keeps today's process until the 14-day count
+- A known job that changes code gets one fresh read before its line closes: a run that did not make the change reads
+  the changed files once (`fresh_reader.py read --fix <sha> <path>...`). Text, data, art or records close with no
+  read. A file that this reader flags and nobody reads again is fine. The reader never refuses a direct job for form
+  (card, 2026-12-05).
+- Known jobs take the direct line now. Find-out work keeps today's process until the 14-day count
   (`direct_record.py count`) is before the Conductor and the owner (card, 2026-12-05).
 - Each direct line is marked `mine` or `open`; a `--direct` launch makes it `mine`. One command changes the mark:
   `rimflow direct mark <id> mine|open`. A `mine` line is never offered or launched; an `open` line is launched once,

@@ -38,9 +38,25 @@ def t_historical_timing_rows_still_read():
         assert doors["start"]["n"] == 1, result
 
 
+def t_filing_asks_prose_only_of_the_expensive_list():
+    """CHARTER.md §The expensive list, card 2 of 2026-12-05: at the create door an offline ticket owes no ## refs (E12);
+    a ticket that needs the game, a deploy, the bridge or a harvest, or carries a live-proof file, still owes it, and
+    pickup keeps its rule for every build ticket."""
+    def e12(trigger, kind="build", needs="offline", proof=""):
+        rep = TP.run_text("## spec\nx\n", proof, trigger=trigger, kind=kind, needs=needs, items={}, inline=True,
+                          record=False)
+        return [c["status"] for c in rep["checks"] if c["id"] == "E12"], rep["on_expensive_list"]
+    assert e12("create") == ([], False), e12("create")
+    for needs in TP.LIVE_NEEDS:
+        assert e12("create", needs=needs) == (["FAIL"], True), (needs, e12("create", needs=needs))
+    assert e12("create", kind="task", proof="run the proof") == (["FAIL"], True)
+    assert e12("pickup") == (["FAIL"], False), e12("pickup")
+
+
 def main():
     t_legacy_preflight_is_quiet()
     t_historical_timing_rows_still_read()
+    t_filing_asks_prose_only_of_the_expensive_list()
     return subprocess.call([sys.executable, str(HERE / "acceptance/preflight_enforce_accept.py")],
                            timeout=600)  # budget: class=rimflow
 

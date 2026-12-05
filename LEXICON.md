@@ -88,6 +88,10 @@ These words are for the files that agents read, not for talk with Mandrake. Each
 | **Test 1** | The question before any touch of code: would someone care about the fix (`CLAUDE.md` §Touching code has a cost). |
 | **Test-2 evidence** | The only reasons to hand a fault on instead of fixing it in the run: a verdict that must stay independent, no tool or access, a fix not known after a real attempt, one of his five acts or a north-star bar, files that another live run holds (`CLAUDE.md` §Touching code has a cost, test 2; `src/RimMandrake/rimflow/fixer_rule.py` `EVIDENCE`). |
 | **Polish line** | One line on a `polish.md` beside a boundary page or in a mod's `version/`: a small change that is not owed now. The polish rule of `CLAUDE.md` §Touching code has a cost says when one may stay. |
+| **Direct line** | Known work that the owner or the Conductor sees, decides, builds and fixes in the sitting, with no ticket (`CLAUDE.md` §Known work is done directly). A job not finished in the sitting is one item of kind `direct` on the Workshop list, marked `mine` or `open`: `rimflow direct open`, `mark` and `close` (`src/RimMandrake/rimflow/direct_line.py`). |
+| **Account lines** | The order of the accounts and the leave line of each one in the account plan (`./acct plan` prints them; `src/RimMandrake/Utils/account_plan.py`). |
+| **Load line of a machine** | The load average per core at which a machine starts no new run: `ticket_lane.machine_load_per_core` in `./pipe settings`, read by `src/RimMandrake/Utils/maturation_restricted.py`. |
+| **Spend stop of a run** | The dollar cap at which `src/RimMandrake/rimflow/spend_watchdog.py` stops a launched run from outside. The launch states it; the run is never told it (`CLAUDE.md` §No launched agent is told its spend). |
 
 ## Retired names
 

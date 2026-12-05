@@ -2,7 +2,7 @@
 """Selftest of `detached_helper.py launch --direct` and the end of a direct line's run (part A of the direct line,
 owner 2026-12-05: "Known work is done directly; the pipeline is for what must be found out", and his addition of
 1:45 PM: "just a record keeping system. NO constant ticket updating, kill agent, new agent nonsense!!!").
-Boundary: design/specs/2026-12-05-direct-line/boundary.md.
+Boundary: design/specs/2026-12-05-direct-launch/boundary.md.
 
     python3 src/RimMandrake/Utils/run_selftests.py --only src/RimMandrake/rimflow/selftest_direct_launch.py
 
@@ -254,12 +254,23 @@ def t_a_direct_line_closed_by_its_own_run_still_wakes():
 
 
 def main():
-    for name, fn in list(globals().items()):
-        if name.startswith("t_") and callable(fn):
-            try:
-                fn()
-            except Exception as e:  # noqa: BLE001
-                check(False, "%s raised %s: %s" % (name, type(e).__name__, e))
+    tests = (
+        t_a_direct_line_is_read_from_the_clone_ledger,
+        t_the_direct_brief_asks_for_no_ceremony,
+        t_a_lane_launch_of_a_direct_line_gets_the_short_brief,
+        t_the_conductor_opens_a_mine_line_and_launches_it,
+        t_an_id_or_a_filed_ticket_is_taken,
+        t_a_worker_never_launches_it_opens_an_open_line,
+        t_the_wording_check_prints_notes_only_on_a_direct_line,
+        t_a_failed_open_starts_nothing,
+        t_a_direct_run_ends_with_no_relaunch_and_wakes_the_conductor,
+        t_a_direct_line_closed_by_its_own_run_still_wakes,
+    )   # named in main(), so boundary_check.py ties each promise of the page to its test
+    for fn in tests:
+        try:
+            fn()
+        except Exception as e:  # noqa: BLE001
+            check(False, "%s raised %s: %s" % (fn.__name__, type(e).__name__, e))
     bad = [w for ok, w in RESULTS if not ok]
     print("selftest_direct_launch: %s (%d fail of %d checks)" % ("FAIL" if bad else "PASS", len(bad), len(RESULTS)))
     return 1 if bad else 0

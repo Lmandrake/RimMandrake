@@ -14,5 +14,9 @@ Tests are in `src/RimMandrake/rimflow/selftest_preflight_enforce.py` and its san
   is parked. The filing diagnostic can report a missing path while the item is filed.
 - **historical-timing-rows-still-read.** The timing report still counts prior pickup
   attempts and their verdicts.
+- **filing-asks-prose-only-of-the-expensive-list.** At the create door (`rimflow file`) a ticket
+  asks for ## spec/verify/criteria (E1) and ## refs (E12) only when it is on the CHARTER's expensive
+  list: it needs deploy, game-up, bridge or harvest, or carries a live-proof file. An offline ticket
+  gets neither line. Pickup keeps E12 for every build ticket (card 2, 2026-12-05).
 
 Offline simulation is enough. A sandbox ledger, a missing path and planted timing rows decide these promises.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""selftest_direct_record.py - what a direct commit still owes (direct_record.py; design/specs/2026-12-05-direct-line/
+"""selftest_direct_record.py - what a direct commit still owes (direct_record.py; design/specs/2026-12-05-direct-record/
 boundary.md, part C).
 
 Owner 2026-12-05: "Known work is done directly; the pipeline is for what must be found out." A direct commit is not
@@ -475,9 +475,31 @@ def t_the_count_subcommand_is_wired(root, c):
 
 def main():
     root, c = toy()
-    for name, fn in sorted(globals().items()):
-        if name.startswith("t_") and callable(fn):
-            fn(root, c)
+    tests = (
+        t_short_shas_commas_head_and_ranges_are_read,
+        t_a_word_that_is_not_a_commit_is_printed_and_the_rest_are_checked,
+        t_a_doc_change_owes_nothing_and_exits_0,
+        t_an_open_ticket_naming_a_changed_file_is_owed,
+        t_a_shared_bare_name_does_not_match,
+        t_a_built_file_does_not_match_alone,
+        t_unreadable_prose_or_ledger_is_could_not_look,
+        t_a_fix_on_a_passed_version_owes_its_patch_version,
+        t_a_locked_version_owes_no_patch_and_shows_its_rows,
+        t_unreadable_rows_or_rerun_are_could_not_look,
+        t_pipeline_code_names_its_page_or_no_page,
+        t_a_code_change_owes_its_fresh_read,
+        t_landed_direct_takes_only_trailer_commits,
+        t_publish_prints_the_direct_record_and_never_fails,
+        t_a_path_maps_to_its_mod_or_pipeline_component,
+        t_count_takes_trailer_commits_and_closed_direct_lines_once_each,
+        t_the_table_reads_closed_workshop_tickets_in_the_window,
+        t_the_table_counts_events_runs_and_restarts_by_cause,
+        t_the_restart_causes_are_read_from_the_record,
+        t_unreadable_run_records_are_could_not_look,
+        t_the_count_subcommand_is_wired,
+    )   # named in main(), so boundary_check.py ties each promise of the page to its test
+    for fn in tests:
+        fn(root, c)
     print("%s: %d cases, %d failed" % ("PASS" if not FAILS else "FAIL", CASES[0], len(FAILS)))
     return 1 if FAILS else 0
 

@@ -10,7 +10,8 @@ one runs. A detached run lives in its own transient systemd unit and survives th
   python3 src/RimMandrake/rimflow/detached_helper.py launch --seat BENCH --direct "<one line>" --brief-file F \
       --budget-usd USD --model M        (a known job: opens its direct line and starts its one worker; from the
                                          Conductor window the line is `mine`, from anywhere else it opens `open` and
-                                         the lane starts it once. Page: design/specs/2026-12-05-direct-line/boundary.md)
+                                         the lane starts it once.
+                                         Page: design/specs/2026-12-05-direct-launch/boundary.md)
   python3 src/RimMandrake/rimflow/detached_helper.py status [--all]
   python3 src/RimMandrake/rimflow/detached_helper.py finish --unit U     (the unit's ExecStopPost; never by hand)
   python3 src/RimMandrake/rimflow/detached_helper.py return --unit U [--no-publish-ledger]   (the unit's last ExecStopPost)
@@ -192,7 +193,7 @@ FOOTER = FOOTER.replace("{fixer}", fixer_rule.text() + " " + fixer_rule.READER_R
 # The footer of a direct line's run (owner 2026-12-05, "Known work is done directly; the pipeline is for what must be
 # found out", and his addition of 1:45 PM: "just a record keeping system. NO constant ticket updating, kill agent, new
 # agent nonsense!!!"). The record is written at open and at close only: no claim, no PROGRESS, no LEFT OPEN relaunch, no
-# remainder. Boundary: design/specs/2026-12-05-direct-line/boundary.md.
+# remainder. Boundary: design/specs/2026-12-05-direct-launch/boundary.md.
 DIRECT_FOOTER = """
 
 ---

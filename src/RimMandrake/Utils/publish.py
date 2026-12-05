@@ -2965,8 +2965,8 @@ def prose_after(top):
 
 def direct_after(top):
     """What each landed direct commit still owes: the commits of this run's landing whose message carries a `Direct:`
-    trailer, read by direct_record.check (page design/specs/2026-12-05-direct-line/boundary.md). Run by main() after the
-    landing, like prose_after: it prints, refuses nothing and never changes the exit code."""
+    trailer, read by direct_record.check (page design/specs/2026-12-05-direct-record/boundary.md). Run by main() after
+    the landing, like prose_after: it prints, refuses nothing and never changes the exit code."""
     if not PROSE_RANGE:
         return
     base, _head, sha = PROSE_RANGE

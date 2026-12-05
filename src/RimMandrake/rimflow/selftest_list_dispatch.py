@@ -1213,9 +1213,9 @@ def t_an_owed_ticket_is_not_the_lanes():
 
 
 def t_a_direct_line_ticket_is_not_the_lanes():
-    """design/specs/2026-12-05-direct-line/boundary.md a-direct-line-is-never-launched: a ticket the Conductor works
-    in his window (kind direct, a DIRECT LINE note, or his own claim) gets no launch, no Shape run and no bundle, the
-    same as an owed act. The lane's own run's claim holds nothing of the kind."""
+    """design/specs/2026-11-23-list-dispatch/boundary.md a-direct-line-ticket-is-not-the-lanes: a ticket the
+    Conductor works in his window (kind direct, a DIRECT LINE note, or his own claim) gets no launch, no Shape run and
+    no bundle, the same as an owed act. The lane's own run's claim holds nothing of the kind."""
     chk(lambda: dec({"A": it(kind="direct")}) == ("owed", []), "a ticket of kind direct with a failing check: no launch")
     chk(lambda: dec({"A": it(kind="bug", direct="DIRECT LINE: the Conductor works it")}) == ("owed", []),
         "a ticket marked DIRECT LINE: no launch")
@@ -1235,8 +1235,9 @@ def t_a_direct_line_ticket_is_not_the_lanes():
 
 
 def t_an_open_direct_line_is_launched_once_by_one_worker():
-    """design/specs/2026-12-05-direct-line/boundary.md an-open-line-is-started-once (the owner's card 2026-12-05, "I
-    mark each line"): an open line with no check gets one short-path run; once a run of it launched, never a second."""
+    """design/specs/2026-11-23-list-dispatch/boundary.md an-open-direct-line-is-launched-once-by-one-worker (the
+    owner's card 2026-12-05, "I mark each line"): an open line with no check gets one run with the short brief; once a
+    run of it launched, never a second."""
     rows, launches, _ = run({"A": it(kind="direct", direct="open", effect=None, verdict=None)})
     chk(lambda: launches == ["A"] and rows["A"].get("kind") == "direct",
         "an open line with no check: one short-path launch (%s, %s)" % (launches, rows["A"].get("why")))

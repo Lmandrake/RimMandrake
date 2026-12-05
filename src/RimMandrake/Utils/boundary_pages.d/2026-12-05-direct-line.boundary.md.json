@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-05-direct-line/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_direct_line.py"
+}

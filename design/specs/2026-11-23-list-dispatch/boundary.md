@@ -517,5 +517,13 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
 - **the-tick-runs-the-dead-run-chore.** The applied full tick calls the chore once, after its launches, and its lines are
   `reap` in `reading.json` and on the tick's printout. A dry tick and a run-now (`--only`) tick reap nothing
   (`reap` None). A chore that raises is a could-not-look line, never a lost tick.
+- **a-direct-line-ticket-is-not-the-lanes.** A ticket that the Conductor works in his window (kind `direct` marked
+  `mine`, a `DIRECT LINE:` note, or his own claim with its lease lapsed) gets no launch, no Shape run and no bundle, the
+  same as an owed act (owner 2026-12-05, "Known work is done directly"; the
+  [direct line](../2026-12-05-direct-line/boundary.md) page). A released direct line and a run's own lapsed claim are
+  the lane's again.
+- **an-open-direct-line-is-launched-once-by-one-worker.** An `open` direct line with no check gets one run with the
+  short brief (the owner's card 2026-12-05, "I mark each line"). Once a run of it launched, or a run took it, it is
+  never offered again; a launch that never started is no run, and the line is offered again.
 
 Later lists beside this page: `polish.md`.

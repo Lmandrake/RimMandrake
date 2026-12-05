@@ -307,14 +307,18 @@ def t_the_read_ask_reads_only_code_and_never_reads_could_not_look_as_clear():
             "code is .py/.cs/...; a def, a texture and a page are data, art and text")
 
 
-TESTS = (t_the_fold_carries_the_mark, t_the_fold_carries_the_window_claim, t_each_line_carries_mine_or_open, t_filer_owns_reads_the_mark_and_the_window_claim,
-         t_the_maturation_tick_starts_nothing_on_a_direct_line, t_a_direct_line_joins_no_bundle,
-         t_the_cli_opens_and_closes_a_direct_line_in_one_line_each,
-         t_the_read_ask_reads_only_code_and_never_reads_could_not_look_as_clear)
-
-
 def main():
-    for t in TESTS:
+    tests = (
+        t_the_fold_carries_the_mark,
+        t_the_fold_carries_the_window_claim,
+        t_each_line_carries_mine_or_open,
+        t_filer_owns_reads_the_mark_and_the_window_claim,
+        t_the_maturation_tick_starts_nothing_on_a_direct_line,
+        t_a_direct_line_joins_no_bundle,
+        t_the_cli_opens_and_closes_a_direct_line_in_one_line_each,
+        t_the_read_ask_reads_only_code_and_never_reads_could_not_look_as_clear,
+    )   # named in main(), so boundary_check.py ties each promise of the page to its test
+    for t in tests:
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a promise whose test cannot run is a FAIL, never a crash
