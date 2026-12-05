@@ -23,6 +23,11 @@ State: five causes fixed offline and published; live reading of three launching 
   Pages: design/specs/2026-12-05-read-cache-slow-drive-only/boundary.md, design/specs/2026-11-26-tick-clone-sync/boundary.md,
   design/specs/2026-12-05-build-id-reads-once/boundary.md, design/specs/2026-11-24-tick-children-own-cgroup/boundary.md.
 
+Live reading (Archmagi): the fix is in ~/rm/dispatch's live code since 4:16 AM PST 2026-12-05; to 6:16 AM, 117 ticks
+ran on it, all quiet, peak at most 626 MB, and no tick launched. tick_peak_accept.py still exits 1 on the 3:00 and
+4:02 AM launching ticks, which ran the old code. Watcher: /mnt/d/ClaudeWork/scratch/tickmem4/tickwatch.py on Archmagi
+(launching ticks that started after the stamp in fix_live_92c7ba70df.txt).
+
 Next: the live tick runs the last-verified pointer's code; once the pointer holds 92c7ba70df, read
 three launching ticks with tick_peak_accept.py on Archmagi. Instrument: rm-tickmem-sampler.service on Archmagi (until
 about 9 AM PST 2026-12-06) writes /mnt/d/ClaudeWork/scratch/tickmem4/live.jsonl (per tick: peak, anon, file, children;
