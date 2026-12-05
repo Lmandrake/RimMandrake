@@ -337,6 +337,8 @@ def _fake_game(things_per_rect, saved, loaded, stop_at="jawa/kill_hostiles"):
             return {"game": {"programState": "Playing", "save": loaded[-1] if loaded else None}}
         if tool == "jawa/list_things":
             n = things_per_rect.get(kw.get("rect"), 0)
+            if n is None:
+                return {"success": False}
             return {"success": True, "countMatched": n, "isCompleteList": True, "things": [{"def": "Wall"}] * n}
         return {"success": True}
     return call
@@ -361,6 +363,9 @@ def t_an_empty_stage_is_not_ready():
     check("an_empty_stage_is_not_ready",
           bare.get("ok") is False and bare.get("step") == "stations" and "reached" not in bare
           and one.get("reached") == "hostiles", "bare=%s one=%s" % (bare, one))
+
+    unread = _run_stage(job, _fake_game({"20,1,10,10": None}, [], []))
+    check("an_unread_station_does_not_count_as_empty", unread.get("reached") == "hostiles", str(unread))
 
 
 def t_a_rebuild_keeps_the_save_its_scene_wrote():
