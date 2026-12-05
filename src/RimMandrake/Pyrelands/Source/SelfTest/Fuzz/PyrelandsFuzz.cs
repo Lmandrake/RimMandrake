@@ -1247,9 +1247,9 @@ namespace RimMandrake.Pyrelands.Fuzz
                 foreach (string j in reaskOver) Check(RM_FireEcoKernel.BurrowerNudgeKind(j) == RM_FireEcoKernel.NudgeReask, "BurrowerNudgeKind re-asks over " + j);
                 foreach (string j in leftAlone) Check(RM_FireEcoKernel.BurrowerNudgeKind(j) == RM_FireEcoKernel.NudgeNone, "BurrowerNudgeKind leaves '" + j + "' alone");
                 Check(RM_FireEcoKernel.BurrowerNudgeKind(null) == RM_FireEcoKernel.NudgeNone, "BurrowerNudgeKind: null job name");
-                // mechanics_switch_plain_no_biome: a grass fire on vanilla Soil dusts ash, stamps its burn and rolls scorch-fruit on any
-                // map, the Pyrelands or a temperate forest alike; only the fire-ecology switches turn it off. Composed exactly as the
-                // fire-tick hook composes it (ScorchableHere(usable, terrain)).
+                // mechanics_switch_plain_no_biome: a grass fire on vanilla Soil dusts ash and stamps its burn on any map, the Pyrelands
+                // or a temperate forest alike; only the fire-ecology switches turn it off. Composed exactly as the fire-tick hook
+                // composes it (ScorchableHere(usable, terrain)).
                 foreach (string ground in new[] { "Soil", "SoilRich", "Sand", "Gravel", "RM_FE_Ash_Deep", "RM_FE_Ground_Ash" })
                     for (int m = 0; m < 2; m++)
                     {
@@ -1258,6 +1258,25 @@ namespace RimMandrake.Pyrelands.Fuzz
                         Check(here == usable, $"ScorchableHere on {ground}, switches {usable}: {here}, spec {usable}");
                         Check(RM_FireEcoKernel.FireTickMayRoll(true, true, true, true, false, here) == usable, "grass fire ash/fruit roll on " + ground);
                         Check(RM_FireEcoKernel.BurnStampMay(true, true, true, false, here) == usable, "grass fire burn stamp on " + ground);
+                    }
+                // A plant spawns natively only in its own biome (owner, 2026-12-05): the scorch-fruit roll and yesterday's fire's
+                // sprouts read the biome's nativeFirePlants trait through NativePlantSpawn; a player may still plant or carry one elsewhere.
+                for (int m = 0; m < 4; m++)
+                {
+                    bool on = (m & 1) != 0, home = (m & 2) != 0;
+                    Check(RM_FireEcoKernel.NativePlantSpawn(on, home) == (on && home), "NativePlantSpawn table " + m);
+                }
+                // Composed as the fire tick composes it: a grass fire on scorchable ground on a map whose biome lacks the trait (a
+                // temperate forest) still dusts ash when dusting is on, and never rolls fruit; on the Pyrelands both roll.
+                foreach (string ground in new[] { "Soil", "SoilRich", "Sand", "Gravel", "RM_FE_Ash_Deep", "RM_FE_Ground_Ash" })
+                    for (int m = 0; m < 8; m++)
+                    {
+                        bool ashOn = (m & 1) != 0, fruitOn = (m & 2) != 0, home = (m & 4) != 0;
+                        bool here = RM_FireEcoKernel.ScorchableHere(true, ground);
+                        bool fruitNative = RM_FireEcoKernel.NativePlantSpawn(fruitOn, home);
+                        Check(fruitNative == (fruitOn && home), $"fruit roll on {ground}: switch {fruitOn}, home biome {home}: {fruitNative}");
+                        Check(RM_FireEcoKernel.FireTickMayRoll(true, ashOn, fruitNative, true, false, here) == (ashOn || (fruitOn && home)),
+                            $"fire tick on {ground}: ash {ashOn}, fruit {fruitOn}, home biome {home}");
                     }
                 Check(!RM_FireEcoKernel.ScorchableHere(true, "Concrete") && !RM_FireEcoKernel.ScorchableHere(false, "RM_FE_Ash_Deep")
                     && RM_FireEcoKernel.ScorchableHere(true, "RM_FE_Ash_Deep") && !RM_FireEcoKernel.ScorchableHere(true, null), "ScorchableHere corners");

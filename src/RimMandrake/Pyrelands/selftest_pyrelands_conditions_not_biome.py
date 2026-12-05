@@ -14,7 +14,9 @@ A static read of the shipped source (C# comments are provenance and are stripped
   switches  each mechanic of the rows has its own switch: declared `public static bool <s> = true;`, Scribe'd with default
             true, drawn on the screen (CheckboxLabeled ... ref <s>), and read by the mechanic's own file
   data      the biome data rows read the biome's def or its extension: the no-ordinary-rain postfix, the foreign-arrival
-            postfixes and the standing burn read RM_PyrelandsBiomeTraits; the patch that gives RM_Pyrelands its traits
+            postfixes, the standing burn and the native spawn of the fire plants (the fire's scorch-fruit roll, yesterday's
+            fire's sprouts and pods: a plant spawns by itself only in its own biome, owner 2026-12-05) read
+            RM_PyrelandsBiomeTraits; the patch that gives RM_Pyrelands its traits
             sets every trait true; the ash field's weather table reads the BiomeDef's own weather list
 Every planted fault (in memory, on a copy of the read texts) must go red and the clean copy stay green.
 
@@ -54,6 +56,8 @@ DATA = [
     ("ordinary rain falls black (code 6, weather data)", "PyrelandsNoOrdinaryRain.cs", "ordinaryRainFallsBlack"),
     ("no foreign arrivals (code 13, roster data)", "PyrelandsForeignArrivals.cs", "onlyOwnAnimalsArrive"),
     ("the standing burn (code 3, standing burn odds)", "MapComponent_BurnLine.cs", "standingBurn"),
+    ("scorch-fruit spawns natively (code 4, plant data, owner 2026-12-05)", "FireEcologyHook.cs", "nativeFirePlants"),
+    ("yesterday's fire sprouts natively (plant data, owner 2026-12-05)", "PyrelandsFireFront.cs", "nativeFirePlants"),
 ]
 SYMBOLS = re.compile(r"\b(IsPyrelandsMap|PyrelandsBiomeDefNames|FireEcologyBiomeGate|AppliesToBiome|RM_BiomesSettings|ShellOn)\b"
                      r"|crossBiome", re.I)
@@ -225,6 +229,9 @@ MUTANTS = [
      '.Name("herdThirstEnabled", "Pyrelands herds reach the water one at a time")', "cs"),
     ("the traits patch drops the standing burn", None, "<standingBurn>true</standingBurn>",
      "<standingBurn>false</standingBurn>", "patch"),
+    ("the traits patch drops the native fire plants", None, "<nativeFirePlants>true</nativeFirePlants>", "", "patch"),
+    ("the fire's fruit roll no longer reads the biome's plant data", "FireEcologyHook.cs",
+     "usable && RM_PyrelandsBiomeTraits.NativeFirePlants(map.Biome)", "usable", "cs"),
 ]
 
 

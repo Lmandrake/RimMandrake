@@ -3591,8 +3591,9 @@ def gpt_hunt_plausible(t):
 
     # Fire ecology follows the ground and the switches, never the biome (bar mechanics_switch_plain_no_biome, his cards of
     # 2026-11-21). The biome gate of 2026-10-15 (FireEcologyBiomeGate) is deleted: a fire on scorchable ground (any RM_FE_
-    # terrain, deep ash included, or vanilla Soil/SoilRich/Sand/Gravel) dusts ash, stamps its burn and may bear scorch-fruit
-    # on any map. The fire-tick hook decides through two pure kernel calls (FireEcologyHook.cs: ScorchableHere feeds
+    # terrain, deep ash included, or vanilla Soil/SoilRich/Sand/Gravel) dusts ash and stamps its burn on any map. Scorch-fruit
+    # is a plant and spawns by itself only where its biome is home (owner, 2026-12-05: RM_FireEcoKernel.NativePlantSpawn over
+    # the biome's nativeFirePlants data; T_NATIVE_PLANT_SPAWN_OFFLINE). The fire-tick hook decides through two pure kernel calls (FireEcologyHook.cs: ScorchableHere feeds
     # FireTickMayRoll), so the live row asks the DEPLOYED build those calls over the whole input range; the inputs carry no
     # biome, so a temperate forest's Soil answers as the Pyrelands' does. The no-cases (paved, water, ice; the switches off;
     # a burning pawn) are the control that the instrument can see a no. A deleted type that still answers is a stale build.

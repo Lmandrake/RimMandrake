@@ -17,7 +17,7 @@ namespace RimMandrake.Pyrelands
 
     /// <summary>
     /// A biome's own fire traits: biome DATA, read off the BiomeDef like its weather table and its plant and animal roster, so
-    /// another biome can opt in by XML (Patches/RM_Pyrelands_BiomeTraits.xml gives RM_Pyrelands all three). No trait here is a
+    /// another biome can opt in by XML (Patches/RM_Pyrelands_BiomeTraits.xml gives RM_Pyrelands all four). No trait here is a
     /// mechanic's gate: a mechanic runs wherever its conditions hold; these say what the biome itself brings.
     /// </summary>
     public class RM_PyrelandsBiomeTraits : DefModExtension
@@ -28,6 +28,10 @@ namespace RimMandrake.Pyrelands
         public bool ordinaryRainFallsBlack;
         /// <summary>Only the biome's own animals arrive: herd migrations and manhunter packs pick from its roster alone.</summary>
         public bool onlyOwnAnimalsArrive;
+        /// <summary>The biome is the native home of ember grass, quickgrass and scorch-fruit: they spawn here by themselves (a fire's
+        /// fruit roll, yesterday's fire's sprouts and pods). On another map a standing one still lives, grows and yields; it only
+        /// does not spawn there by itself (owner, 2026-12-05).</summary>
+        public bool nativeFirePlants;
 
         private static readonly Dictionary<BiomeDef, RM_PyrelandsBiomeTraits> cache = new Dictionary<BiomeDef, RM_PyrelandsBiomeTraits>();
 
@@ -46,5 +50,6 @@ namespace RimMandrake.Pyrelands
         public static bool StandingBurn(BiomeDef biome) => Of(biome)?.standingBurn ?? false;
         public static bool OrdinaryRainFallsBlack(BiomeDef biome) => Of(biome)?.ordinaryRainFallsBlack ?? false;
         public static bool OnlyOwnAnimalsArrive(BiomeDef biome) => Of(biome)?.onlyOwnAnimalsArrive ?? false;
+        public static bool NativeFirePlants(BiomeDef biome) => Of(biome)?.nativeFirePlants ?? false;
     }
 }

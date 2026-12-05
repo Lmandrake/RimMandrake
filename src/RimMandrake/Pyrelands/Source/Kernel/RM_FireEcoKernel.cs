@@ -435,7 +435,7 @@ namespace RimMandrake.Pyrelands
         }
 
         /// <summary>The fire-tick postfix, before any roll: master on, one of the two outcomes on, a spawned ground fire (not a burning pawn)
-        /// on scorchable ground.</summary>
+        /// on scorchable ground. The fire tick passes NativePlantSpawn(scorchFruitEnabled, the biome's nativeFirePlants) as fruitOn.</summary>
         public static bool FireTickMayRoll(bool pyrelandsEnabled, bool ashOn, bool fruitOn, bool spawned, bool attachedToPawn, bool scorchable)
         {
             if (!pyrelandsEnabled || (!ashOn && !fruitOn) || !spawned || attachedToPawn)
@@ -445,9 +445,16 @@ namespace RimMandrake.Pyrelands
             return scorchable;
         }
 
+        /// <summary>A plant spawns by itself only in its own biome (owner, 2026-12-05): the switch for the spawn on, and the map's biome
+        /// the plant's native home (biome data, RM_PyrelandsBiomeTraits.nativeFirePlants). The fire's scorch-fruit roll and yesterday's
+        /// fire's sprouts and pods pass through here. A pod or a grass that is already on another map lives, grows and yields there by
+        /// its conditions: nothing here touches a standing plant.</summary>
+        public static bool NativePlantSpawn(bool spawnOn, bool biomeIsHome) => spawnOn && biomeIsHome;
+
         /// <summary>The fire-tick hook's `scorchable` input: scorchable ground (IsScorchableGround) with fire ecology switched on. No
         /// biome enters (bar mechanics_switch_plain_no_biome, his cards of 2026-11-21): a grass fire on vanilla Soil in a temperate
-        /// forest dusts ash, stamps its burn and may bear scorch-fruit, as one in the Pyrelands does; the switches turn it off.</summary>
+        /// forest dusts ash and stamps its burn, as one in the Pyrelands does; the switches turn it off. Scorch-fruit is the biome's
+        /// plant and rolls only where the biome is its home (NativePlantSpawn).</summary>
         public static bool ScorchableHere(bool fireEcologyOn, string terrainDefName)
         {
             return fireEcologyOn && IsScorchableGround(terrainDefName);

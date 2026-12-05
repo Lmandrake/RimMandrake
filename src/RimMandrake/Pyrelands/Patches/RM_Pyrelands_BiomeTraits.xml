@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
   <!-- Biome DATA, not a mechanic's gate (bar mechanics_switch_plain_no_biome, his cards of 2026-11-21): what the Pyrelands itself
-       brings. Each mechanic runs by its own conditions on any map; these three are what the biome adds on top, read by
+       brings. Each mechanic runs by its own conditions on any map; these four are what the biome adds on top, read by
        RM_PyrelandsBiomeTraits (Source/PyrelandsMechanicsGate.cs). Another biome opts in by giving its BiomeDef the same extension.
          standingBurn           the burn stays standing: fire fronts on the clock, a quiet map re-lit (MapComponent_BurnLine)
          ordinaryRainFallsBlack ordinary rain falls as black rain (PyrelandsNoOrdinaryRain)
-         onlyOwnAnimalsArrive   herd migrations and manhunter packs draw from the roster alone (PyrelandsForeignArrivals) -->
+         onlyOwnAnimalsArrive   herd migrations and manhunter packs draw from the roster alone (PyrelandsForeignArrivals)
+         nativeFirePlants       ember grass, quickgrass and scorch-fruit spawn here by themselves (fire roll, yesterday's fire);
+                                elsewhere a standing one still grows and yields, it only does not spawn by itself -->
   <Operation Class="PatchOperationAddModExtension">
     <xpath>Defs/BiomeDef[defName="RM_Pyrelands"]</xpath>
     <value>
@@ -13,6 +15,7 @@
         <standingBurn>true</standingBurn>
         <ordinaryRainFallsBlack>true</ordinaryRainFallsBlack>
         <onlyOwnAnimalsArrive>true</onlyOwnAnimalsArrive>
+        <nativeFirePlants>true</nativeFirePlants>
       </li>
     </value>
   </Operation>

@@ -452,8 +452,10 @@ namespace RimMandrake.Pyrelands
                 bool usable = __instance.Spawned && map != null && pos.InBounds(map);
                 TerrainDef terrain = usable ? pos.GetTerrain(map) : null;
                 // Its conditions, never the biome (bar mechanics_switch_plain_no_biome, his cards of 2026-11-21): a fire on
-                // scorchable ground dusts ash, stamps its burn and may bear scorch-fruit on any map, a temperate forest's included;
-                // the switches below (ash dusting, scorch-fruit, the burn stamp) turn each off.
+                // scorchable ground dusts ash and stamps its burn on any map, a temperate forest's included; the switches below
+                // (ash dusting, the burn stamp) turn each off. Scorch-fruit is a plant, and a plant spawns by itself only in its own
+                // biome (owner, 2026-12-05): the roll runs only where the biome's data names it home (nativeFirePlants). A pod
+                // already standing on another map still grows and yields there.
                 bool scorchable = RM_FireEcoKernel.ScorchableHere(usable, terrain?.defName);
                 MapComponent_PyrelandsAshField ash = null;
                 // The fresh-burn stamp (PYRE_ASH_BUILD_EVERY_SCAR_A_SEEDBED §4): this cell burned now. Its own toggle, independent
@@ -464,8 +466,9 @@ namespace RimMandrake.Pyrelands
                     ash = MapComponent_PyrelandsAshField.For(map);
                     ash?.StampBurn(pos, Find.TickManager.TicksGame);
                 }
+                bool fruitNative = RM_FireEcoKernel.NativePlantSpawn(RM_PyrelandsSettings.scorchFruitEnabled, usable && RM_PyrelandsBiomeTraits.NativeFirePlants(map.Biome));
                 if (!RM_FireEcoKernel.FireTickMayRoll(PyrelandsMechanicsGate.On, RM_PyrelandsSettings.ashDustingEnabled,
-                        RM_PyrelandsSettings.scorchFruitEnabled, usable, __instance.parent != null, scorchable)) return;
+                        fruitNative, usable, __instance.parent != null, scorchable)) return;
 
                 // Ash dusting: the scar's ash, as sand depth (PyrelandsAsh; vanilla's Filth_Ash is kept off natural ground here,
                 // Patch_FilthMaker_NoAshOnAsh). A fire heaps its own cell up to that cell's drift-field target and never spills: rolled
@@ -485,7 +488,8 @@ namespace RimMandrake.Pyrelands
                 }
 
                 // Scorch-fruit — rare, and only ever appears this way (never
-                // in a biome's ordinary wildPlants list). Plain 3x3 scan
+                // in a biome's ordinary wildPlants list), and only on a map whose
+                // biome is its home (fruitNative, above). Plain 3x3 scan
                 // instead of a GenAdj/LINQ combinator: fewer ways to get the
                 // overload wrong. It runs each interval only until the fire has
                 // rolled (a set lookup gates it), i.e. while its grass burns.
@@ -508,7 +512,7 @@ namespace RimMandrake.Pyrelands
                 // The set is SAVED with the map (MapComponent_PyrelandsAshField, SCORCH_FRUIT_FIX_LANDS_ON_FIREBREAK), so a fire still
                 // burning at a save does not roll again after the load.
                 HashSet<int> rolledFires = null;
-                if (RM_PyrelandsSettings.scorchFruitEnabled)
+                if (fruitNative)
                 {
                     ash = ash ?? MapComponent_PyrelandsAshField.For(map);
                     if (!RM_PyrelandsSettings.freshBurnBonusEnabled) ash?.StampFruitBurn(pos, Find.TickManager.TicksGame);

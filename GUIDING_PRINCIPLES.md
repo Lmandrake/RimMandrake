@@ -19,6 +19,9 @@ terrain, weather odds and map generation. Many mechanics will in effect appear i
 biome has the conditions: tar mechanics act where there are tar pits, or where a player carries tar; the Abyss's
 mechanic needs tiny particulates, which no other map has. This is a default, not a prohibition.
 
+**Native plants.** A plant spawns by itself only in its own biome; a player may plant it, or move it to another biome,
+where the conditions there are right.
+
 **The stated exception.** A mechanic that is a heavy load even where it is not active may be left unloaded outside its
 parent biome. That is an exception, not the rule: write it in the mod's design with its reason.
 

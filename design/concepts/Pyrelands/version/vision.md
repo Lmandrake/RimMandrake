@@ -134,7 +134,7 @@ from its own defs and extensions, never from a list of defNames in code.
 | code 2, R14 | an ashwallow dives from fire | a fire front near the ashwallow | none needed (it does not spread) | a job check per ashwallow; nothing where none lives |
 | code 3 | the wind carries the fire | a free-standing fire on ash ground or in the biome's own grasses | spent fuel, black rain, bare ground, sand and paved firebreaks, firefoam | one cheap test per fire; vanilla fire elsewhere is untouched |
 | code 3 | the standing burn and the fire clock | biome data: the biome's own fire odds, read from its def | the same brakes | nothing on a map whose biome holds no fire odds |
-| code 4 | fire ecology (ash, scorch-fruit, the fresh-burn bonus) | a fire that burns out on ash ground or in the biome's grasses | the fruit rots fast; the bonus fades with days | rolls only on such fires |
+| code 4 | fire ecology (ash, scorch-fruit, the fresh-burn bonus) | a fire that burns out on ash ground or in the biome's grasses; scorch-fruit also only where the biome's plant data names it native (a plant spawns by itself only in its own biome; elsewhere a standing pod still grows and yields) | the fruit rots fast; the bonus fades with days | rolls only on such fires |
 | code 5 | ash builds up on sand | ash falling on sand | the ash falls only in ash weather; colonists sweep it | only while ash falls |
 | code 6 | no ordinary rain | biome data: the weather table | not a spreading mechanic | none |
 | code 7 | herd thirst | a herd animal of the cast and the water it can reach | water runs out where it is drunk | a check per such herd |

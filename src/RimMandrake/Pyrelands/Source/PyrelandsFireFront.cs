@@ -572,7 +572,7 @@ namespace RimMandrake.Pyrelands
 
         /// <summary>Burns the scar in: its plants go (trees stand: a grass fire runs under them), then the ash and the burn
         /// stamps (after the plants, so the drift field's burn-edge lift lands on the rim), then the sprouts where it is
-        /// oldest and the ripe pods where it is youngest.</summary>
+        /// oldest and the ripe pods where it is youngest. The sprouts and pods only where the biome is their native home.</summary>
         internal static void Lay(Map map, IntVec3 centre, int edge, float radius, int now)
         {
             Shape shape = new Shape(map, centre, edge, radius);
@@ -600,6 +600,10 @@ namespace RimMandrake.Pyrelands
                     ash?.StampBurn(cells[i], RM_BurnKernel.ScarStampTick(now, depths[i],
                         PyrelandsTuning.YesterdayFireOldestAgeTicks, PyrelandsTuning.YesterdayFireYoungestAgeTicks));
             }
+
+            // The sprouts and pods are the biome's own plants: they spawn by themselves only where the biome is their home (owner,
+            // 2026-12-05). The scar's ash and stamps above are the fire's, on any map; a test drive on a foreign map lays those only.
+            if (!RM_FireEcoKernel.NativePlantSpawn(true, RM_PyrelandsBiomeTraits.NativeFirePlants(map.Biome))) return;
 
             // Sprouts at about the wild ratio of the biome's two grasses.
             ThingDef ember = DefDatabase<ThingDef>.GetNamedSilentFail("RM_FE_Plant_EmberGrass");
