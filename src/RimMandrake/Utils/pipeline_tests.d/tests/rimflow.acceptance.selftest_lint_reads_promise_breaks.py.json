@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/acceptance/selftest_lint_reads_promise_breaks.py",
+  "inputs": [
+    "src/RimMandrake/rimflow/acceptance/lint_reads_promise_breaks_accept.py",
+    "src/RimMandrake/rimflow/seat_restart.py",
+    "src/RimMandrake/rimflow/selftest_seat_restart_reads.py",
+    "src/RimMandrake/Utils/boundary_check.py"
+  ],
+  "seconds": 0.3
+}

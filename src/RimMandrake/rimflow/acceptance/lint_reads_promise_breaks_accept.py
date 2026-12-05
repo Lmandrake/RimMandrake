@@ -69,7 +69,14 @@ def _run_one(mod, st_name, test, src_override=None):
 
 
 def main():
-    expected = {(mod, B.test_name(p)) for mod, page in PAGES.items() for p in B.promises(page)}
+    expected = set()
+    for mod, page in PAGES.items():
+        for promise in B.promises(page):
+            key = mod, B.test_name(promise)
+            if key in expected:
+                print("UNREADABLE %s / %s: multiple page promises use this test" % key)
+                return 3
+            expected.add(key)
     have = {(mod, test) for mod, test, _, _ in MUT}
     if expected != have or len(have) != len(MUT):
         print("UNREADABLE: page promises and MUT differ: page only %s; MUT only %s"
