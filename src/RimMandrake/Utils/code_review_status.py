@@ -119,7 +119,10 @@ REC_DIR = os.path.join(ROOT, "infrastructure", "state", "code_review")
 LOG_PATH = REC_DIR          # kept for messages/back-compat: the record directory
 LOCK_PATH = os.path.join(REC_DIR, ".lock")
 
-GIT_TIMEOUT = 8  # seconds. A hung/contended git call fails fast, never hangs the caller.
+# Hang guard (danger: a git call that never returns hangs the caller). Measured 2026-12-05: a path-limited `git log`
+# took 10-16 s at the normal load (average about 17), so the old 8 s limit refused good files. At least 10x the longest
+# measured real call.
+GIT_TIMEOUT = 180  # seconds
 
 
 @contextlib.contextmanager

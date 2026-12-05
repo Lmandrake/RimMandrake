@@ -297,6 +297,11 @@ try:
 finally:
     subprocess.run = real_run
 
+# GIT_TIMEOUT is a hang guard, not a speed bar: a path-limited `git log` on this repo took 10-16 s at the normal
+# load (average about 17) on 2026-12-05, so mark-clean answered "git timed out after 8s" for good files.
+# At least 10 times the longest measured real call (16 s).
+eq(CRS.GIT_TIMEOUT >= 160, True, "GIT_TIMEOUT is at least 10x the longest measured git call (16 s)")
+
 # ---- 13. append-only per-seat records (git plan Phase 5, 2026-10-02) -------
 # Every write APPENDS; current state = last record per path by (ts, seat, line);
 # shards from two seats merge by line (merge=union) and still resolve; an
