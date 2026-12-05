@@ -720,6 +720,13 @@
     <!-- One picture from every direction (owner, 2026-12-05: "Facings here make no sense"). -->
     <useFixedRotation>true</useFixedRotation>
     <fixedRotation>South</fixedRotation>
+    <!-- Owner, 2026-12-05: "I like r4 north due to its lack of symmetry. Likely need a few variants of this".
+         Base (his r4 north) + two alternates, each weight 0.5: each of the three shows a third of the time. -->
+    <alternateGraphicChance>0.667</alternateGraphicChance>
+    <alternateGraphics>
+      <li><texPath>Things/Pawn/Animal/RM_Tarnn/RM_TarnnB</texPath></li>
+      <li><texPath>Things/Pawn/Animal/RM_Tarnn/RM_TarnnC</texPath></li>
+    </alternateGraphics>
     <lifeStages>
       <li>
         <bodyGraphicData>

@@ -64,9 +64,9 @@
     <wildGroupSize>3~5</wildGroupSize>
     <ecoSystemWeight>1.0</ecoSystemWeight>
     <lifeStages>
-      <li><bodyGraphicData><texPath>Things/Pawn/Animal/RM_Hesuun/RM_Hesuun</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1.6</drawSize></bodyGraphicData></li>
-      <li><bodyGraphicData><texPath>Things/Pawn/Animal/RM_Hesuun/RM_Hesuun</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>2.4</drawSize></bodyGraphicData></li>
-      <li><bodyGraphicData><texPath>Things/Pawn/Animal/RM_Hesuun/RM_Hesuun</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>3.2</drawSize></bodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/RM_Hesuun/RM_Hesuun</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>1.6</drawSize></bodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/RM_Hesuun/RM_Hesuun</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>2.4</drawSize></bodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/RM_Hesuun/RM_Hesuun</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>3.2</drawSize></bodyGraphicData></li>
     </lifeStages>
   </PawnKindDef>
 

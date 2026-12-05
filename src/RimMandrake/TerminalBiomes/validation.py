@@ -604,8 +604,12 @@ def wax_checks():
     for n in ("RM_Hesuun", "RM_DeadFilterSheet"):
         if n not in td:
             bad.append("ThingDef %s missing" % n)
-    if not [k for k in root.findall("PawnKindDef") if k.findtext("race") == "RM_Hesuun"]:
+    hk = [k for k in root.findall("PawnKindDef") if k.findtext("race") == "RM_Hesuun"]
+    if not hk:
         bad.append("PawnKindDef for RM_Hesuun missing")
+    for i, st in enumerate(hk[0].findall("lifeStages/li") if hk else []):
+        if st.findtext("bodyGraphicData/graphicClass") != "Graphic_Multi":
+            bad.append("RM_Hesuun stage %d graphic is %s: want Graphic_Multi (three facings)" % (i, st.findtext("bodyGraphicData/graphicClass")))
     h = td.get("RM_Hesuun")
     if h is not None:
         mn = h.findtext("statBases/ComfyTemperatureMin")
@@ -629,8 +633,10 @@ def wax_checks():
         bad.append("RM_Comp_WaxProcession.cs missing from csproj Compile list")
     if "ChillWaxProcessionActive" not in open(os.path.join(src, "RM_TerminalBiomesMod.cs"), encoding="utf-8").read():
         bad.append("Mod Settings toggle ChillWaxProcessionActive missing")
-    if not os.path.exists(os.path.join(HERE, "Textures", "Things", "Pawn", "Animal", "RM_Hesuun", "RM_Hesuun.png")):
-        bad.append("RM_Hesuun texture missing")
+    # Owner, 2026-12-05: "Make the different facings consistent ... and you're done": three facings, west mirrors east.
+    for facing in ("east", "south", "north"):
+        if not os.path.exists(os.path.join(HERE, "Textures", "Things", "Pawn", "Animal", "RM_Hesuun", "RM_Hesuun_%s.png" % facing)):
+            bad.append("RM_Hesuun texture RM_Hesuun_%s.png missing" % facing)
     return bad
 
 

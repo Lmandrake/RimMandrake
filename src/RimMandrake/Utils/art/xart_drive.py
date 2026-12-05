@@ -694,7 +694,7 @@ def cmd_wire(a) -> int:
 
 # ---------------------------------------------------------------------------------------------------------- faces
 FACE_KINDS = {   # kind -> (the one picture's view, the facings to draw); a west-facing picture's mirror is the east
-    "RM_Fessu": ("east", ["south", "north"]), "RM_Hesuun": ("east", ["south", "north"]),
+    "RM_Fessu": ("east", ["south", "north"]),
     "RM_Krellik": ("east", ["south", "north"]),
     "RM_Oovanam": ("east", ["south", "north"]), "RM_Oovu": ("east", ["south", "north"]),
     "RM_Zhiil": ("east", ["south", "north"]),
@@ -702,7 +702,8 @@ FACE_KINDS = {   # kind -> (the one picture's view, the facings to draw); a west
     "RSW_SandStalker": ("west", ["south", "north"]), "RM_Tarruq": ("south", ["east"]),
 }
 # Not here, on purpose: RM_Oddu and RM_Tarnn draw no facings (owner, 2026-12-05: "No facings", "Facings here make no
-# sense"); their kinds pin one facing (useFixedRotation) and the census owes them nothing.
+# sense"); their kinds pin one facing (useFixedRotation) and the census owes them nothing. RM_Hesuun left too: its
+# three facings landed (owner, 2026-12-05: "Make the different facings consistent ... and you're done").
 # How a later version of a refused owed facing is drawn (faces-file --from-verdict). "draw" (the default): a new picture
 # from the one picture as canon_reference. "previous": an edit of the refused render of the same facing (derive_from),
 # for a set whose renders were right but for a named fault. "master": an edit of the one picture itself (reference),
@@ -712,13 +713,9 @@ FACE_KINDS = {   # kind -> (the one picture's view, the facings to draw); a west
 # (the one picture stays, unused once the kind turns). Oddu: v1 and v2 drew rock; the v3 edits of the one picture drew
 # its shell, and the judge then refused them for what the one picture itself lacks (the jelly sac, an outline, an
 # earthly scallop): owedfaces_20261205; the owner then ruled it has no facings at all (2026-12-05), so it left this map.
-FACE_REDRAW_FROM = {"RM_Hesuun": "previous"}
+FACE_REDRAW_FROM = {}
 # What the one picture shows where the def's words led the earlier draws away from it.
 FACE_NOTES = {
-    "RM_Hesuun": ("THE ACCEPTED PICTURE SHOWS NO LEGS. The hesuun has no legs, feet, hooves or pillars of any kind: "
-                  "beneath its wax segments hang only layered honeycomb comb sheets, which reach the ground and carry "
-                  "it. Between the off-white faceted wax segments run thick, continuous, glossy dark-charcoal seam "
-                  "bands, never thin branching cracks."),
     "RSW_SandStalker": ("THE ACCEPTED PICTURE WINS OVER THE WORDS: it is a lean, deep-chested, greyhound-like dark-purple "
                         "hunter with thin straight legs. Its shoulders are only the modest ridge the side view shows; "
                         "never bulging gorilla shoulders, deltoids or upper arms. Same height as the side view."),

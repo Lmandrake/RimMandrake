@@ -3,7 +3,6 @@
  "item": "CREATURE_FACINGS_REDRAW_ONE_PICTURE_ZOO",
  "itemByTexPath": {},
  "texPaths": [
-  "Things/Pawn/Animal/RM_Hesuun/RM_Hesuun",
   "Things/Pawn/Animal/RM_Karrask/RM_Karrask",
   "Things/Pawn/Animal/RM_Oovanam/RM_Oovanam",
   "Things/Pawn/Animal/RM_Sekkulaath_Juvenile/RM_Sekkulaath_Juvenile",
