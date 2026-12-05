@@ -33,7 +33,8 @@ def good():
             "status_json": json.dumps({"out": "Steve1 running pid 29576 port 5174\nSteve2 stopped port 5175\n"}),
             "services_json": json.dumps({"out": "testq-J-run0_a1.service loaded active running lane\ndbus.service loaded active running dbus\n"
                                                 "list-item-FlowWorks.service loaded active running item\n"}),
-            "unit_jobs_json": json.dumps({"out": json.dumps({"observed_at": NOW, "rows": []})})}
+            "unit_jobs_json": json.dumps({"out": json.dumps({"observed_at": NOW, "rows": []})}),
+            "unit_sessions_json": json.dumps({"out": json.dumps({"observed_at": NOW, "rows": []})})}
 
 
 def job(i, **kw):
@@ -148,9 +149,10 @@ def t_steve_claude_runs_by_unit_and_item():
     c = view_of(e)["claude_runs"]
     assert c["observed_at"] == NOW and len(c["rows"]) == 2, c
     b, a = c["rows"]          # sorted by unit name
-    assert a == {"unit": "rm-detached-bench-rimmandrake-finish-steve-host-launch-nev-1795566993.service",
-                 "item": "RIMMANDRAKE_FINISH_STEVE_HOST_LAUNCH_NEVER_RAN_ON_REAL_MACHINE", "seat": "BENCH", "model": "opus",
-                 "since": 1795566993}, a
+    assert {k: a[k] for k in ("unit", "item", "seat", "model", "since")} == {
+        "unit": "rm-detached-bench-rimmandrake-finish-steve-host-launch-nev-1795566993.service",
+        "item": "RIMMANDRAKE_FINISH_STEVE_HOST_LAUNCH_NEVER_RAN_ON_REAL_MACHINE", "seat": "BENCH", "model": "opus",
+        "since": 1795566993}, a
     assert b["item"] is None and b["model"] is None and b["seat"] is None and b["since"] == 1795567095, b
     e = Fake()          # the lane fixture runs no Claude: a read list with no detached unit is [], never unknown
     assert view_of(e)["claude_runs"] == {"observed_at": NOW, "rows": []}, view_of(e)["claude_runs"]
@@ -262,6 +264,37 @@ def t_steve_unread_is_unknown_with_cause():
     assert "if t=$(timeout 5" in R.STEVE_SCRIPT and "</dev/null" in R.STEVE_SCRIPT
 
 
+UNIT_A = "rm-detached-bench-rimmandrake-finish-steve-host-launch-nev-1795566993.service"
+
+
+def t_steve_claude_runs_carry_activity_and_context():
+    """Each detached run carries its newest write time, hook state and context from SteveDesktop's own Augur session
+    reading (augur.dashboard.unit_sessions), matched by unit; a reading that could not be taken says so on each row."""
+    def view(block):
+        e = Fake()
+        e.reading["services_json"] = json.dumps({"out": DETACHED_LINE})
+        if block is None:
+            e.reading.pop("unit_sessions_json")      # a writer probe from before this reading
+        else:
+            e.reading["unit_sessions_json"] = block
+        return view_of(e)["claude_runs"]["rows"][0]
+    row = view(json.dumps({"out": json.dumps({"observed_at": NOW - 5, "rows": [
+        {"unit": "rm-detached-other-1.service", "status": "idle", "last_at": NOW - 900, "context": 5, "context_window": None, "replies": True},
+        {"unit": UNIT_A, "status": "busy", "last_at": NOW - 40, "context": 120573, "context_window": 1000000, "replies": True}]})}))
+    assert (row["active_at"], row["status"], row["context"], row["window"], row["active_why"]) == (NOW - 40, "busy", 120573, 1000000, None), row
+    assert row["item"] == "RIMMANDRAKE_FINISH_STEVE_HOST_LAUNCH_NEVER_RAN_ON_REAL_MACHINE", row
+    row = view(json.dumps({"out": json.dumps({"observed_at": NOW - 5, "rows": [
+        {"unit": UNIT_A, "status": "idle", "last_at": None, "context": 9, "context_window": None, "replies": False}]})}))
+    assert row["active_at"] is None and row["active_why"] == "no write yet" and row["context"] is None, row
+    row = view(json.dumps({"out": json.dumps({"observed_at": NOW - 5, "rows": []})}))
+    assert row["active_at"] is None and "no Augur session" in row["active_why"] and row["context"] is None, row
+    for block in (None, json.dumps({"why": "python3 exited 1: No module named augur.dashboard.unit_sessions"}),
+                  json.dumps({"out": json.dumps({"unknown": "sessions reading 9m old"})}), json.dumps({"out": "[]"}),
+                  json.dumps({"out": json.dumps({"observed_at": NOW, "rows": "x"})})):
+        row = view(block)
+        assert row["active_at"] is None and row["context"] is None and row["active_why"].startswith("could not look"), (block, row)
+
+
 def t_steve_one_ssh_per_probe():
     e = Fake()
     R.probe_steve(e)
@@ -272,7 +305,7 @@ def t_steve_one_ssh_per_probe():
     R.probe_steve(e)
     assert e.calls == ["ssh", "ssh"], e.calls
     assert not re.search(r"^\s*ssh\b", R.STEVE_SCRIPT, re.M), "the probe opens no further ssh"
-    assert all(w in R.STEVE_SCRIPT for w in ("game_lock.py", "game_instance.py", "services_json", "unit_jobs_json", "RM_HOST", "~/rm/runner"))
+    assert all(w in R.STEVE_SCRIPT for w in ("game_lock.py", "game_instance.py", "services_json", "unit_jobs_json", "unit_sessions_json", "RM_HOST", "~/rm/runner"))
     # the Python body of the probe, run here with fixture programs on PATH
     with tempfile.TemporaryDirectory() as d:
         os.makedirs(d + "/rm/runner")
@@ -287,7 +320,7 @@ def t_steve_one_ssh_per_probe():
         body = body.replace("os.path.expanduser('~/dev/MandrakeWorkflows/augur')", repr(d + "/dev/MandrakeWorkflows/augur"))
         run = lambda: R.parse_probe(subprocess.run([sys.executable, "-c", body], env=dict(os.environ, PATH=d), capture_output=True, text=True).stdout)  # noqa: E731
         got = run()
-        assert all("out" in json.loads(got.get(k, "{}")) for k in ("locks_json", "status_json", "services_json", "unit_jobs_json")), got
+        assert all("out" in json.loads(got.get(k, "{}")) for k in ("locks_json", "status_json", "services_json", "unit_jobs_json", "unit_sessions_json")), got
         os.rmdir(d + "/rm/runner")
         got = run()
         assert all("why" in json.loads(got[k]) for k in ("locks_json", "status_json")) and all("out" in json.loads(got[k]) for k in ("services_json", "unit_jobs_json")), got
@@ -348,6 +381,7 @@ def t_steve_check_tells_old_unread_and_decoded_apart():
 def main():
     bad = 0
     tests = [t_steve_games_up_and_driver, t_steve_jobs_by_name, t_steve_services_in_view, t_steve_claude_runs_by_unit_and_item,
+             t_steve_claude_runs_carry_activity_and_context,
              t_steve_unit_jobs_with_detail, t_steve_every_reading_has_its_time,
              t_steve_unread_is_unknown_with_cause, t_steve_one_ssh_per_probe, t_steve_view_for_augur,
              t_steve_check_tells_old_unread_and_decoded_apart]

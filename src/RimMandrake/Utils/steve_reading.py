@@ -3,7 +3,7 @@
 
 The reader of that file is Augur's fleet page (`D:\\ClaudeWork\\augur\\dashboard\\FLEET_NOW.md`, config `remote_hosts`): the file's
 `view` block (schema augur.remote_host/1) holds SteveDesktop's machine figures, its two games with their drivers, and the
-test-lane jobs by name. One ssh each time, no model, no tokens; it never calls the game bridge. A source that cannot be
+test-lane jobs by name, and each detached Claude run with its activity and context. One ssh each time, no model, no tokens; it never calls the game bridge. A source that cannot be
 read is {"unknown": cause} or a null list with its cause, never 0 or empty. Run by rm-steve-reading.timer each minute;
 a run inside PROBE_EVERY of the last probe does nothing.
 Promises: design/specs/2026-11-24-fleet-now-stevedesktop/boundary.md.
@@ -54,7 +54,8 @@ for key, argv, cwd in (
     ('locks_json', ['python3', 'src/RimMandrake/rimflow/game_lock.py', 'query', 'all', '--json'], runner),
     ('status_json', ['python3', 'src/RimMandrake/Utils/game_instance.py', 'status'], runner),
     ('services_json', ['systemctl', '--user', 'list-units', '--type=service', '--state=running', '--no-pager', '--plain', '--no-legend'], None),
-    ('unit_jobs_json', ['python3', '-m', 'augur.dashboard.unit_jobs', '--jobs-root', jobs_root], augur)):
+    ('unit_jobs_json', ['python3', '-m', 'augur.dashboard.unit_jobs', '--jobs-root', jobs_root], augur),
+    ('unit_sessions_json', ['python3', '-m', 'augur.dashboard.unit_sessions'], augur)):
     try:
         r = subprocess.run(argv, cwd=cwd, capture_output=True, text=True)
         d = {'out': r.stdout} if r.returncode == 0 else {'why': '%s exited %s: %s' % (argv[0], r.returncode, (r.stderr or r.stdout).strip())}
@@ -369,6 +370,21 @@ def collect_steve_games(cache, now, jobs):
                                          if line.split() and line.split()[0].startswith("rm-detached-")), key=lambda r: r["unit"])
     out.setdefault("claude_runs", None)
 
+    def unit_sessions():
+        d = json.loads(read("unit_sessions_json"))
+        if not isinstance(d, dict):
+            raise Unmeasured("broken unit_sessions_json: expected an object")
+        if d.get("unknown"):
+            raise Unmeasured(str(d["unknown"]))
+        if not isinstance(d.get("rows"), list) or any(not isinstance(r, dict) for r in d["rows"]):
+            raise Unmeasured("broken unit_sessions_json: missing rows")
+        return {r.get("unit"): r for r in d["rows"] if r.get("unit")}
+
+    if out["claude_runs"]:
+        by_unit, us_why = guarded(unit_sessions)
+        for row in out["claude_runs"]:
+            add_activity(row, by_unit, us_why)
+
     def unit_jobs_block():
         d = json.loads(read("unit_jobs_json"))
         if not isinstance(d, dict):
@@ -387,6 +403,27 @@ def collect_steve_games(cache, now, jobs):
     else:
         out["unit_jobs"] = {"unknown": uj_why if "could not look" in uj_why.lower() else "could not look: %s" % uj_why}
     return out
+
+
+def add_activity(row, by_unit, why):
+    """Put a detached run's newest write time, hook state and context on its row, from SteveDesktop's Augur session
+    reading of the same unit. A reading that could not be taken, and a unit Augur has no session for, are named in
+    active_why; the time and the context are then null, never 0."""
+    row.update(active_at=None, active_why=None, status=None, context=None, window=None)
+    if by_unit is None:
+        row["active_why"] = why if "could not look" in why.lower() else "could not look: %s" % why
+        return
+    s = by_unit.get(row["unit"])
+    if s is None:
+        row["active_why"] = "no Augur session for this unit"
+        return
+    last = s.get("last_at")
+    row.update(active_at=last if isinstance(last, (int, float)) else None, status=s.get("status"),
+               window=s.get("context_window") if isinstance(s.get("context_window"), int) else None)
+    if row["active_at"] is None:
+        row["active_why"] = "no write yet"
+    if s.get("replies") and isinstance(s.get("context"), int):
+        row["context"] = s["context"]
 
 
 def claude_run(line):

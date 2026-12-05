@@ -13,7 +13,8 @@ of its name in `src/RimMandrake/Utils/selftest_steve_reading.py`.
 ## ACCEPTS (the only inputs this is built for)
 
 - **the-probe.** One ssh to SteveDesktop's WSL, at most every `PROBE_EVERY` (180 s). It reads the machine figures, the
-  game and driver readings and the running services.
+  game and driver readings, the running services, the job units (`augur.dashboard.unit_jobs`, which lists
+  `rm-codex-host-*` units with the item of their `job.json`) and the unit sessions (`augur.dashboard.unit_sessions`).
 - **the-test-lane-folder.** `testq/running/` and `testq/pending/` on Archmagi, written by the lane.
 
 ## DOES NOT SURVIVE (not promised)
@@ -35,6 +36,11 @@ of its name in `src/RimMandrake/Utils/selftest_steve_reading.py`.
 - **steve-claude-runs-by-unit-and-item.** `claude_runs` lists each running `rm-detached-*` unit of SteveDesktop with the
   item, seat and model from its claude argv and its launch time from the unit name; a part the line lacks is null. A
   list that was read with no such unit is `{"observed_at", "rows": []}`; an unread list is `{"unknown": cause}`.
+- **steve-claude-runs-carry-activity-and-context.** Each `claude_runs` row carries `active_at` (the newest write),
+  `status` (the hook state), `context` and `window` from SteveDesktop's own Augur session of the same unit
+  (`python3 -m augur.dashboard.unit_sessions`, in the same ssh probe). A session with no write yet, and a unit with no
+  Augur session, name that in `active_why`. A session reading that could not be taken puts `could not look: <cause>`
+  in `active_why` on each row. The time and the context are then null, never 0.
 - **steve-every-reading-has-its-time.** The write, the machine figures, the games and the jobs each carry the time of
   their reading.
 - **steve-unread-is-unknown-with-cause.** A missing, broken or old source is `{"unknown": cause}`, a null list with its
