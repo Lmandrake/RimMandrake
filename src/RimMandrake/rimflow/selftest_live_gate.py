@@ -220,7 +220,7 @@ def gate():
     tree = os.path.join(repo, "src", "RimMandrake")
     shutil.copytree(HERE, os.path.join(tree, "rimflow"), ignore=shutil.ignore_patterns("__pycache__", "selftest*", "queue"))
     os.makedirs(os.path.join(tree, "Utils"))
-    for f in ("rmpaths.py", "bridge_holder.py", "deadman_check.py"):
+    for f in ("rmpaths.py", "bridge_holder.py", "deadman_check.py", "time_budget.py"):
         shutil.copy(os.path.join(HERE, "..", "Utils", f), os.path.join(tree, "Utils"))
     env = {k: v for k, v in os.environ.items() if k not in ("AGENT_SEAT", "CLAUDE_SESSION_ID", "RIMFLOW_GITINDEX")}
     env.update(RIMFLOW_LEDGER=led, RIMFLOW_SEAT="BENCH", RIMFLOW_ITEMS=os.path.join(TMP, "items"), RIMFLOW_PROBE="no-reading",

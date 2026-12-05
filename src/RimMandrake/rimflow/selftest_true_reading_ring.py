@@ -144,7 +144,7 @@ def t_the_cli_close_takes_the_class_and_carries_its_evidence():
         return skip | ({n for n in names if n in SETTINGS_NAMES} if os.path.samefile(d, HERE) else set())
     shutil.copytree(HERE, os.path.join(tree, "rimflow"), ignore=_no_live_settings)
     os.makedirs(os.path.join(tree, "Utils"))
-    for f in ("rmpaths.py", "bridge_holder.py"):
+    for f in ("rmpaths.py", "bridge_holder.py", "time_budget.py"):
         shutil.copy(os.path.join(UTILS, f), os.path.join(tree, "Utils"))
     env = {k: v for k, v in os.environ.items() if k not in ("AGENT_SEAT", "CLAUDE_SESSION_ID", "RIMFLOW_GITINDEX", "RM_ROLE_UNIT")
            and not k.startswith("GIT_")}
