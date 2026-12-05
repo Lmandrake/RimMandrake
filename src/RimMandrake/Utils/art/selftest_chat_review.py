@@ -25,6 +25,49 @@ def png(w, h, rgba=(200, 120, 40, 255)):
     return b.getvalue()
 
 
+def job_family_from_store():
+    """A job whose render left the artpipe render folder (records filed under an old artpipe root) is still shown:
+    job_family takes each missing facing from the art store, through the ledger's artpipe variant event of that job.
+    A facing on disk wins over the store; a job with neither still refuses by name."""
+    import os
+    store = {"aaa1": png(64, 64, (1, 2, 3, 255)), "bbb2": png(64, 64, (4, 5, 6, 255)), "old0": png(8, 8)}
+    evs = [{"type": "variant", "kind": "artpipe", "job": "fx_eyes_v1_east", "sha": "old0"},
+           {"type": "variant", "kind": "artpipe", "job": "fx_eyes_v1_east", "sha": "aaa1"},    # the later render wins
+           {"type": "variant", "kind": "artpipe", "job": "fx_eyes_v1_south", "sha": "bbb2"},
+           {"type": "variant", "kind": "artpipe", "job": "fx_eyes_v1_north", "sha": "gone"},   # not in the store
+           {"type": "variant", "kind": "artpipe", "job": "fx_eyes_v10_east", "sha": "bbb2"}]   # another family
+    saved = (C.L.read_events, C.L.store_has, C.L.store_get, os.environ.get("ARTPIPE_STATE_DIR"))
+    C.L.read_events = lambda: list(evs)
+    C.L.store_has = lambda s: s in store
+    C.L.store_get = lambda s: store[s]
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            os.environ["ARTPIPE_STATE_DIR"] = td
+            (Path(td) / "_artsrc" / "fx_eyes_v1_south").mkdir(parents=True)
+            disk = png(32, 32, (9, 9, 9, 255))
+            (Path(td) / "_artsrc" / "fx_eyes_v1_south" / "fx_eyes_v1_south.png").write_bytes(disk)
+            try:
+                fam, faces = C.job_family("fx_eyes_v1_east")
+            except SystemExit as e:
+                fam, faces = None, {}
+                print(f"     job_family refused: {e}")
+            check(fam == "fx_eyes_v1" and faces.get("east") == store["aaa1"],
+                  "job_family: a facing missing from _artsrc comes from the art store (the job's latest render)")
+            check(faces.get("south") == disk, "job_family: a facing on disk wins over the store")
+            check("north" not in faces, "job_family: a render the store lacks is left out, not invented")
+            try:
+                C.job_family("fx_none_v1_east")
+                check(False, "job_family: a job with no render anywhere still refuses")
+            except SystemExit:
+                check(True, "job_family: a job with no render anywhere still refuses")
+    finally:
+        C.L.read_events, C.L.store_has, C.L.store_get = saved[:3]
+        if saved[3] is None:
+            os.environ.pop("ARTPIPE_STATE_DIR", None)
+        else:
+            os.environ["ARTPIPE_STATE_DIR"] = saved[3]
+
+
 def main():
     from PIL import Image
     check(C.slug("Black insect chitin") == "black_insect_chitin", "slug: plain subject, lower snake")
@@ -45,6 +88,7 @@ def main():
         check(f.width >= 4 * C.TILE,
               "facings strip: south, east and both folder variants each get a column")
     check(C._main_face({"north": 1, "east": 1}, size) == "east", "an animal's main face is its side view")
+    job_family_from_store()
     check(C._main_face({"north": 1, "south": 1}, {"kind": "thing"}) == "south", "a thing's main face is south")
     print(f"{'FAIL' if FAILS else 'PASS'} selftest_chat_review ({len(FAILS)} failed)")
     return 1 if FAILS else 0

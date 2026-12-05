@@ -113,7 +113,8 @@ def _job_or_none(jid: str):
 
 
 def job_family(jid: str) -> tuple[str, dict]:
-    """(family, {facing: png bytes}) — every render of the family on disk in the artpipe render folder."""
+    """(family, {facing: png bytes}) — every render of the family on disk in the artpipe render folder; a facing that is
+    not on disk comes from the art store (`_store_faces`)."""
     fam = FAM_RE.sub("", jid)
     src = SG.artpipe_dir() / "_artsrc"
     faces = {}
@@ -125,9 +126,24 @@ def job_family(jid: str) -> tuple[str, dict]:
         own = [p for p in pngs if p.stem == d.name] or pngs
         if own:
             faces[m.group(1) if m else "single"] = own[0].read_bytes()
+    for f, b in _store_faces(fam).items():   # a render that left _artsrc (job filed under an old artpipe root)
+        faces.setdefault(f, b)
     if not faces:
-        raise SystemExit(f"{jid}: no render PNG under {src}/{fam}[_facing]/")
+        raise SystemExit(f"{jid}: no render PNG under {src}/{fam}[_facing]/ and none in the art store")
     return fam, faces
+
+
+def _store_faces(fam: str) -> dict:
+    """{facing: png bytes} of the family's renders in the art store, from the ledger's artpipe variant events (the
+    latest event of each job wins). A sha the store lacks is left out."""
+    shas = {}
+    for ev in L.read_events():
+        job = ev.get("job") or ""
+        if ev.get("type") != "variant" or ev.get("kind") != "artpipe" or FAM_RE.sub("", job) != fam:
+            continue
+        m = FAM_RE.search(job)
+        shas[m.group(1) if m else "single"] = ev.get("sha")
+    return {f: L.store_get(s) for f, s in shas.items() if s and L.store_has(s)}
 
 
 def _disk_installed(tex: str) -> tuple[str, dict]:
