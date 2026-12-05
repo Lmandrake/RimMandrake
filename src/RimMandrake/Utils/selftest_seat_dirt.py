@@ -189,6 +189,29 @@ def main():
         check("infrastructure/state/items/SPACED_ITEM_Z.md" in cl["landable"],
               "a filing written with spaces is found, and a JSON array line spoils nothing: %s" % cl)
 
+        # OPS_TIMER_REPAIR_PRXC_XKGA (2026-12-05): an item filed AND closed on origin whose prose never landed (origin has no
+        # items/closed copy) sank every tidy: the prose landed in items/, and the pre-push guard refused a terminal item's
+        # prose there, 15 min after 15 min, with rm-seat-tidy.service failed. It must land in items/closed/.
+        write(c, "infrastructure/state/ledger/events/OTHER.jsonl",
+              open(os.path.join(c, "infrastructure/state/ledger/events/OTHER.jsonl")).read() +
+              '{"seat":"BENCH","event":"file","id":"CLOSED_ITEM_W","title":"w","kind":"task","for":"BENCH","ts":"2026-12-05T00:00:00Z","tsn":1}\n'
+              '{"seat":"BENCH","event":"drop","id":"CLOSED_ITEM_W","reason":"r","ts":"2026-12-05T00:00:01Z","tsn":2}\n')
+        git(c, "add", "infrastructure/state/ledger/events/OTHER.jsonl")
+        git(c, "commit", "-q", "-m", "closed filing")
+        git(c, "push", "-q", "origin", "main")
+        write(c, "infrastructure/state/items/CLOSED_ITEM_W.md", "# CLOSED_ITEM_W\n", old)
+        cl = seat_dirt.classify(c)
+        check("infrastructure/state/items/CLOSED_ITEM_W.md" not in cl["landable"],
+              "a closed item's prose is never landed in items/: %s" % cl["landable"])
+        r = seat_dirt.tidy(c)
+        tree2 = subprocess.run(["git", "-C", o, "ls-tree", "-r", "--name-only", "main"], capture_output=True,
+                               text=True).stdout.split()
+        check("infrastructure/state/items/closed/CLOSED_ITEM_W.md" in tree2
+              and "infrastructure/state/items/CLOSED_ITEM_W.md" not in tree2,
+              "tidy lands a closed item's prose in items/closed/, never items/ (%s)" % r)
+        check(not os.path.exists(os.path.join(c, "infrastructure/state/items/CLOSED_ITEM_W.md")),
+              "the stale items/ copy is gone from the clone")
+
         # RIMMANDRAKE_STOP_SEAT_DIRT_LANDING_STALE_COPY_OVER_NEWER_ORIGIN (2026-11-22): tidy lands a file whole, so a clone
         # behind origin landed its stale FlowWorks DISPATCH.jsonl over origin's newer one and deleted 4 ledger lines.
         os.remove(os.path.join(c, "infrastructure/state/items/SPACED_ITEM_Z.md"))

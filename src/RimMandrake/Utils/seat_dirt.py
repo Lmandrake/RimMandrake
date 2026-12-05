@@ -108,6 +108,38 @@ def filed_on_origin(clone, ids, ref="origin/main"):
     return found
 
 
+def terminal_on_origin(clone, ids, ref="origin/main"):
+    """-> the subset of ids whose item state on origin's ledger is terminal (done, dropped, superseded): replays the lines
+    of origin's ledger that name the id with the rimflow model, the verdict that block_orphan_item_prose.py applies at
+    pre-push. A prose file of such an item belongs in items/closed/, never in items/ (OPS_TIMER_REPAIR_PRXC_XKGA)."""
+    if not ids:
+        return set()
+    pats = []
+    for i in sorted(ids):
+        pats += ["-e", '"%s"' % i]
+    out = git(clone, "grep", "-h", "-F", *pats, ref, "--", LEDGER, check=False)
+    events = []
+    for line in out.splitlines():
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(e, dict):
+            events.append(e)
+    if not events:
+        return set()
+    rf = os.path.join(os.path.dirname(HERE), "rimflow")
+    for q in (os.path.dirname(HERE), rf):
+        if q not in sys.path:
+            sys.path.insert(0, q)
+    from rimflow import model
+    from rimflow.selftest_items_glob_live import TERMINAL
+    if hasattr(model, "from_disk"):
+        events = [model.from_disk(e) for e in events]
+    state = model.replay(model.canonical_order(events))
+    return {i for i in ids if i in state.items and state.items[i].state in TERMINAL}
+
+
 def on_origin(clone, path, ref="origin/main"):
     return subprocess.run(["git", "-C", clone, "cat-file", "-e", "%s:%s" % (ref, path)],
                           capture_output=True, timeout=60).returncode == 0
@@ -199,12 +231,13 @@ def classify(clone, now=None, settle_min=SETTLE_MIN):
     rows = [(st, p, age_min(clone, p, now)) for st, p in dirty(clone)]
     item_ids = {ITEM_RE.match(p).group(1) for st, p, _ in rows if st == "??" and ITEM_RE.match(p)}
     filed = filed_on_origin(clone, item_ids)
+    terminal = terminal_on_origin(clone, filed)
     settled = settled_concepts(clone, rows)
     # a settled concept lands whole or not at all: one path that would overwrite a newer origin copy holds the folder
     settled -= {CONCEPT_RE.match(p).group(1) for st, p, _ in rows
                 if CONCEPT_RE.match(p) and CONCEPT_RE.match(p).group(1) in settled
                 and not replaces_nothing_newer(clone, st, p)}
-    out = {"landable": [], "fresh": [], "stale": [], "closed_copies": []}
+    out = {"landable": [], "fresh": [], "stale": [], "closed_copies": [], "to_closed": []}
     for st, p, age in rows:
         m = ITEM_RE.match(p)
         c = CONCEPT_RE.match(p)
@@ -216,8 +249,13 @@ def classify(clone, now=None, settle_min=SETTLE_MIN):
         safe = (ledger_tail(clone, st, p) is not None) or \
                (p.startswith("conversations/") and p.endswith(".md") and "D" not in st and "U" not in st
                 and replaces_nothing_newer(clone, st, p)) or \
-               (st == "??" and m and m.group(1) in filed and closed is None and not on_origin(clone, p)) or \
+               (st == "??" and m and m.group(1) in filed and m.group(1) not in terminal and closed is None
+                and not on_origin(clone, p)) or \
                bool(c and c.group(1) in settled)
+        if st == "??" and m and m.group(1) in terminal and closed is None and not on_origin(clone, p):
+            # a terminal item whose prose origin never got: it lands in items/closed/, moved by tidy (age as for any item)
+            (out["to_closed"] if age >= settle_min else out["fresh"] if age < STALE_MIN else out["stale"]).append(p)
+            continue
         if safe and (age >= settle_min or (c and c.group(1) in settled)):
             out["landable"].append(p)
         elif age < STALE_MIN:
@@ -282,7 +320,15 @@ def tidy(clone=SEAT_CLONE, now=None, land=LAND, settle_min=SETTLE_MIN, fetch_tim
         except OSError:
             pass
     said = "removed %d closed item copies; " % len(removed) if removed else ""
-    paths = c["landable"]
+    paths = list(c["landable"])
+    for p in c["to_closed"]:           # a terminal item's prose lands in items/closed/, where the pre-push guard wants it
+        dest = os.path.join(ITEMS, "closed", os.path.basename(p))
+        try:
+            os.makedirs(os.path.join(clone, ITEMS, "closed"), exist_ok=True)
+            os.replace(os.path.join(clone, p), os.path.join(clone, dest))
+            paths.append(dest)
+        except OSError:
+            pass
     if not paths:
         return said + "nothing to land"
     where = "seat clone" if clone == SEAT_CLONE else "role clone " + os.path.basename(os.path.normpath(clone))
