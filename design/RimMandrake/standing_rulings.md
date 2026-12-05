@@ -3376,6 +3376,11 @@ mod right now. They are poorly defined builds right now and the system choked at
   go to mods you set aside, and designs drift from what you last read."*
   - The hold above binds the PIPELINE: its launches, chains and alarms.
   - A helper may write design text on a held mod. Builds, tests and live runs on the mod stay held.
+  - Launch a design-text run on a held mod with `--env RM_CONTROL_WORK=design`, or with `--read-only` for a run that
+    writes no file. When the hold record allows a design pass (`mod_owner_hold.py allow-design`), the hold's
+    report-card stop then leaves that run alone. A run that declares neither is stopped with the hold, and its stop
+    names the declaration (`design/specs/2026-12-01-stages-are-report-cards/boundary.md`,
+    a-design-pass-on-his-hold-leaves-a-text-run-alone).
   - No mod is deprecated.
   - This lifts no hold. A hold is lifted only by `mod_owner_hold.py lift`, his or the Conductor's.
   - Item: `RIMMANDRAKE_ALLOW_DESIGN_TEXT_ON_HELD_MODS_THEY_RETURN`.
