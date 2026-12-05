@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "adacb1089abc71aa601d8060cea1dd5b705463932d17166b50c3120bd3e329a0",
+  "body_sha256": "3451492f565da0bccd82cd6292510fa9a1447f423a686591af4e72930b45082e",
   "reducer": 1,
   "shards": {
    "BACKFILL": 52164,
@@ -10,7 +10,8 @@
    "HOLDER.run-1796416660": 2705,
    "HOLDER.run-1796419050": 1932,
    "HOLDER.run-1796425807": 3672,
-   "HOLDER.run-1796438194": 1359
+   "HOLDER.run-1796438194": 1359,
+   "HOLDER.run-1796441183": 988
   }
  },
  "state": {
@@ -216,11 +217,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1796438194",
-   "done": "WSL live look route built: scene_world.RelayBridge via python.exe (a970fd0e, 72b4d15c, reader repair 97574eab); polish afeb7d0d; FlowWorks census ticket closed; plume look ticket refused (a look for a judge or his walk); state infrastructure/bundles/WB-mod-Ignition-20261205-023634.md",
-   "next": "next live pass: judge_beside.py look Ignition live_game --game ArchSmall --scene sc_plumes, then judge the plume",
-   "ruled_out": "a Windows-only judge_beside: not needed, the relay carries only the bridge calls",
-   "ts": "2026-12-05T03:05:18Z"
+   "by": "HOLDER.run-1796441183",
+   "done": "plume look ticket set needs game-up (a81f4f61) with a LEFT OPEN note (e9648896): a look, no offline test can show it; bundle state infrastructure/bundles/WB-mod-Ignition-20261205-032623.md",
+   "next": "next live pass: judge_beside.py look Ignition live_game --game ArchSmall --scene sc_plumes; change plume alpha only on a refusal",
+   "ruled_out": "an offline alpha floor: it would be the maker deciding the taste call",
+   "ts": "2026-12-05T03:30:15Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -312,7 +313,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 158,
+  "events": 160,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -653,7 +654,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-05T03:27:12Z",
+   "last": "2026-12-05T03:30:15Z",
    "lease": "run-1796441183",
    "released": false,
    "token": 11
@@ -683,7 +684,8 @@
    "HOLDER.run-1796416660",
    "HOLDER.run-1796419050",
    "HOLDER.run-1796425807",
-   "HOLDER.run-1796438194"
+   "HOLDER.run-1796438194",
+   "HOLDER.run-1796441183"
   ],
   "spend_tokens": 0,
   "spend_usd": 0.0,
