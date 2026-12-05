@@ -2,12 +2,12 @@
 
 ## The mod as it stands
 
-- **Stage now:** Stage 6, in-game acceptance, since 2026-12-05 2:50 AM PST (`version/stage_record.json`).
+- **Stage now:** Stage 7, the walk brief, since 2026-12-05 8:00 AM PST (`version/stage_record.json`).
 - **Version:** 0.1.0, first version under Evidence-for-Ask.
 - **Bars:** See [the player sheet](sheet.md) and [the test table](version/test_table.md).
 - **Open questions for him:** None. The December scope is his ruling. The record names the delegated root,
   flagship, ash implementation, local fire weather and the black-ground retreat decision.
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 2:50 AM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 8:00 AM PST).
 
 ## History
 
@@ -109,4 +109,16 @@ gate signed the unchanged tree and sheet, and the launcher accepted Lock.
 - Steward confirms: read maturation.py next Ignition at 8b2b338d: visit 2 exit not_met for 17 build-match re-runs only (rows all PASS, class none); judge-the-judge: all 17 reasons are REAL MISS of kind rerun-not-done caused by a later build, no RECORD GAP, no CRITERION FLAW; the one removed offline assertion since 745c3e1d (GameRulesTests 'a dense bank paints at full strength') encoded the 'flat pink sheet' fault the repair targets and is replaced by per-material bounded/monotonic, never-solid and thins-downwind asserts: not a weakening. Verdict: re-run visit.
 - Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-04 12:54 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-04 12:54 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-05 8:00 AM PST, stage change: In-game acceptance (Stage 6) to Walk brief (Stage 7) (by RUNNER)
+
+- Why: In-game acceptance complete: in-game visit 3: exit met (17 of 17 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_breathing; strange things all explained or filed; savegame C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\IGNITION_0.1.0_WALK_LABELLED.rws)
+- Checks passed: order, by, version, hold, steward_confirms, exit_met, build_match, unrun_run.
+- Steward confirms: the program's reading of the exit on 2676a3a4561d: in-game visit 3: exit met (17 of 17 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_breathing; strange things all explained or filed; savegame C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\IGNITION_0.1.0_WALK_LABELLED.rws)
+- Card: in_game
+- Card by: program
+- Card commit: 2676a3a4561dadfdf74deb2e4581ca7675b8ccde
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-05 2:50 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 2:50 AM PST).
 - Record: `version/stage_record.json`.
