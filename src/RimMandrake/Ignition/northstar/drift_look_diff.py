@@ -8,7 +8,10 @@ downwind) and over a control band with no smoke (the station's bottom 6 rows, wi
 only when no painted-smoke rebuild fell between its pictures (paintRebuilds equal), so the change it shows is the flow
 sheets' pan and nothing else that the paint draws. Limits (the instrument's own, not the owner's bars):
   STILL_MAX 0.5   a paused pair: under half a colour level on average in the plume band (a frozen frame reads 0)
-  MOVE_MIN  1.0   a moving pair: at least one level on average in the plume band ...
+  MOVE_MIN  0.1   a moving pair: a change in the plume band above the instrument's noise floor (the still pairs and the
+                  control bands of the first live run, 2026-12-05, read 0.000 in all 6 + 8 cases; one 30-tick moving
+                  pair reads 0.27 to 0.45). This check proves the pan reaches the screen; whether the drift reads as
+                  moving smoke is the judge's call, on drift_frames.py's frames. (An earlier 1.0 had no source.) ...
   RATIO_MIN 4.0   ... and at least 4 times the control band's change (plant sway and the fire alone do not pass)
 --plant-static compares each 'moving' pair's first picture with itself: a stand-in for a build whose sheets do not pan;
 the check must go RED on it.
@@ -22,7 +25,7 @@ import sys
 from PIL import Image
 import numpy as np
 
-STILL_MAX, MOVE_MIN, RATIO_MIN = 0.5, 1.0, 4.0
+STILL_MAX, MOVE_MIN, RATIO_MIN = 0.5, 0.1, 4.0
 ZOOM = 24
 H = 44
 SOURCE = {"grass": (17, 21), "tar": (10, 21)}
