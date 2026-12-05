@@ -357,10 +357,15 @@ def live_unit_facts(runs, beside=()):
     live runs placed on the mod, but a lane run beside its files. lane_units: those the ticket lane launched. id_units:
     those that only their item id places on the mod (no RM_CONTROL_MOD at launch: a hand-launched pipeline repair), which
     a stop order of the mod's report card does not reach, his hold aside
-    (RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK)."""
+    (RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK). text_units: those whose launch declared text only
+    (RM_CONTROL_WORK=design, or RM_READ_ONLY), a builder aside, which his hold's stop leaves alone when the hold
+    allows a design pass (RIMMANDRAKE_FIX_REPORT_CARD_STOP_IGNORES_DESIGN_PASS_ON_HELD_MOD)."""
     live = [r["unit"] for r in runs if r.get("live") and r["unit"] not in beside]
+    build = [r["unit"] for r in runs if r["unit"] in live and is_build_item(r.get("item"))]
     return {"live_units": live,
-            "build_units": [r["unit"] for r in runs if r["unit"] in live and is_build_item(r.get("item"))],
+            "build_units": build,
+            "text_units": [r["unit"] for r in runs if r["unit"] in live and r["unit"] not in build
+                           and (r.get("read_only") or r.get("work") == "design")],
             "lane_units": [r["unit"] for r in runs if r.get("live") and r.get("lane") == LIST_LANE
                            and r["unit"] not in beside],
             "id_units": [r["unit"] for r in runs if r["unit"] in live and r.get("by") == MN.BY_ITEM_ID]}

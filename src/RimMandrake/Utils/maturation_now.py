@@ -795,6 +795,7 @@ def run_view(rec, now, spend=read_spend):
             "stages": [], "placed": "",
             "bundle": bool((rec.get("env") or {}).get("RM_WORK_BUNDLE")),      # a work-bundle (ticket) session
             "read_only": str((rec.get("env") or {}).get("RM_READ_ONLY") or "").strip() not in ("", "0"),
+            "work": str((rec.get("env") or {}).get("RM_CONTROL_WORK") or "").strip() or None,     # its launch's word
             # not the mod's own outcome (failure_class): killed, timed out or never started; no outcome reads as before
             "died": not live and (st == "dead" or bool(res) and not FC.of_run(dict(rec, status="finished")).counts)}
 

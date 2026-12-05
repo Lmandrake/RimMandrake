@@ -390,8 +390,11 @@ def pipe_off(mod, stage, item=None):
             row = switches.get((scope, layer))
             if row:
                 owner = layer == "owner"
-                return {"why": C.describe(row), "scope": "hold:" + scope.removeprefix("mod:") if owner else scope,
-                        "owner": owner}
+                out = {"why": C.describe(row), "scope": "hold:" + scope.removeprefix("mod:") if owner else scope,
+                       "owner": owner}
+                if owner and C._extra(row).get("design_allowed"):     # his words allowing a design-only pass
+                    out["design_allowed"] = C._extra(row)["design_allowed"]
+                return out
     return None
 
 
@@ -454,6 +457,16 @@ def note_switch_wait(item, words, write=None):
             return ok, said
     except (OSError, subprocess.SubprocessError) as e:
         return False, "%s: %s" % (type(e).__name__, e)
+
+
+DESIGN_HINT = (" (his hold allows a design pass: a run that writes design text only is launched with --env "
+               "RM_CONTROL_WORK=design or --read-only, and this stop leaves it alone)")
+
+
+def design_pass(h):
+    """-> his words allowing a design-only pass on a hold row or an owner pipe_off reading, or None."""
+    d = h.get("design_allowed") if isinstance(h, dict) else None
+    return d if isinstance(d, dict) and isinstance(d.get("said"), str) and d["said"].strip() else None
 
 
 def stop_causes(mod, holds, pipe_off, ceiling):
@@ -607,9 +620,18 @@ def observe(cfg, st, facts, rows, holds, now, rd, fx):
         # off, a passed spend line or a segment never stops it, his hold still does
         # (RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK: a pipe-off mod's readiness repair was stopped)
         by_id = set(f.get("id_units") or ())
+        # his hold that allows a design pass stops only a run that builds, tests, deploys or uses a game: a run whose
+        # launch declared text only (text_units) is left alone, and a stop to an undeclared run names the declaration
+        # (RIMMANDRAKE_FIX_REPORT_CARD_STOP_IGNORES_DESIGN_PASS_ON_HELD_MOD: Graffiti, acts ct_000625 and ct_000628)
+        design = design_pass((holds or {}).get(mod)) or (design_pass(pipe) if owner else None)
+        text = set(f.get("text_units") or ()) if design else set()
         for u in units:
             seen.add(u)
             u_causes = [c for c in causes if c[0] == "hold"] if u in by_id else causes
+            if u in text:
+                u_causes = [c for c in u_causes if c[0] != "hold"]
+            elif design:
+                u_causes = [(k, w + (DESIGN_HINT if k == "hold" else "")) for k, w in u_causes]
             o = orders.get(u)
             active = fx["order_active"](o.get("act"), u) if o and "order_active" in fx else bool(o)
             if o and active is False and not o.get("cut"):

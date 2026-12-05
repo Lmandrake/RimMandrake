@@ -206,6 +206,14 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   mod (RM_CONTROL_MOD: a builder, fixer, judge or in-game run of the pipeline). A run that only its item id places
   on the mod (a hand-launched pipeline repair, such as the readiness repair that a `pipe off` waits for) gets no stop
   order from them. His hold stops both. (The case: on 2026-12-02 three stop orders on Ignition reached repair runs.)
+- **a-design-pass-on-his-hold-leaves-a-text-run-alone.**
+  When his hold on a mod allows a design pass (`mod_owner_hold.py allow-design`), the hold's stop reaches only a
+  live run that builds, tests, deploys or uses a game. A run whose launch declared text only (`--env
+  RM_CONTROL_WORK=design`, or `--read-only`, which records RM_READ_ONLY=1), and whose item is not a BUILD item, gets
+  no stop order from the hold. A run that declared nothing still gets the stop, and its stop names the declaration.
+  With no design pass recorded, the hold stops every live run on the mod. (The case: on 2026-12-04 the hold on
+  Graffiti stopped a text-only run twice, acts ct_000625 and ct_000628; the second came three minutes after the
+  design pass was recorded.)
 - **a-live-builders-launch-cap-is-not-its-spend.**
   A live run counts at its read transcript spend, never at its launch cap: a run's cap is a reservation, and a pilot
   builder's cap is the whole line that is left. A live run whose spend cannot be read is left out of the sum. The

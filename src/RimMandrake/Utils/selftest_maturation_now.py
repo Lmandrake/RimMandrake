@@ -269,7 +269,11 @@ def p6_two_runs():
                 shutil.copyfile(src, dst)
             except OSError:
                 pass        # absent stays absent: the line then says COULD NOT LOOK, the same in both runs
-        env = dict(os.environ, MATURATION_NOW_CLOCK=str(__import__("time").time()),
+        # one seeded control store for both runs: a run that seeds its own stamps his holds' "since" at the real clock,
+        # and two runs that straddle a minute then differ on the hold lines (seen 2026-12-04, 11:34 vs 11:35 PM PST)
+        import control as CTL
+        ctl_db = CTL.init(os.path.join(snapshot, "control.db"), seed_owner_holds=True)
+        env = dict(os.environ, MATURATION_NOW_CLOCK=str(__import__("time").time()), RM_CONTROL_DB=ctl_db,
                    PUBLISH_RM_ROOT=pin_root, PUBLISH_TIMING_LOG=os.path.join(snapshot, "publish_door.jsonl"),
                    RM_MATURATION_DISPATCH_DIR=snapshot,   # "so far" minutes cannot tick
                    MATURATION_STEVE_READING=os.path.join(snapshot, "running_steve.json"))

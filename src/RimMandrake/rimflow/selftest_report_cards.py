@@ -794,6 +794,62 @@ def t_a_mod_stop_reaches_only_a_run_that_works_the_mod():
               "(a pipeline repair); his hold reaches both (placed=%s; %s)" % (placed, got))
 
 
+def t_a_design_pass_on_his_hold_leaves_a_text_run_alone():
+    """The cases: acts ct_000625 and ct_000628 (2026-12-04, Graffiti). His hold on Graffiti stopped a text-only run,
+    the second time three minutes after `mod_owner_hold.py allow-design Graffiti` recorded a design-only pass. The real
+    chain: the store's hold row (control.hold_owner, allow_design_owner) read by report_cards.pipe_off, the launch
+    records placed by maturation_now.runs_for_mods, the facts of maturation_dispatch.live_unit_facts."""
+    import control as CTL
+    import maturation_now as MN
+    said = "Stop that Graffiti work. Unauthorized item until the token reset."
+    allow = 'PLEASe do adversarial review of the "prepared graffiti" after you get it ready'
+    text_u = "rm-detached-bench-rimmandrake-prepare-graffiti-for-report-1796454272"     # ct_000628, --env design
+    ro_u = "rm-detached-bench-rimmandrake-prepare-graffiti-for-report-1796453913"       # ct_000625, --read-only
+    bare_u = "rm-detached-bench-rimmandrake-prepare-graffiti-for-report-bare"            # declares nothing
+    item = "RIMMANDRAKE_PREPARE_%s_FOR_REPORT_CARD_PIPELINE_ONE_BUNDLE" % MOD.upper()
+    recs = [{"unit": text_u, "item": item, "at": NOW - 600, "live_state": "running",
+             "env": {"RM_CONTROL_WORK": "design"}},
+            {"unit": ro_u, "item": item, "at": NOW - 600, "live_state": "running", "env": {"RM_READ_ONLY": "1"}},
+            {"unit": bare_u, "item": item, "at": NOW - 600, "live_state": "running"},
+            {"unit": "rm-b1", "item": "RIMMANDRAKE_BUILD_TESTMOD_VERSION", "at": NOW - 600, "live_state": "running",
+             "env": {"RM_CONTROL_MOD": MOD}}]
+    runs = MN.runs_for_mods([MOD], recs, [], {}, NOW, spend=lambda r: (0, None, False))[MOD]
+    f = offline_facts(stage="blind_cycle")
+    f.update(MD.live_unit_facts(runs, beside=()))
+    facts = {MOD: f}
+    got, whys = {}, {}
+    saved = os.environ.get("RM_CONTROL_DB")
+    try:
+        for case, design in (("no_pass", False), ("pass", True)):
+            os.environ["RM_CONTROL_DB"] = os.path.join(tempfile.mkdtemp(prefix="ctl_design_", dir=_TMP), "c.sqlite")
+            CTL.init(os.environ["RM_CONTROL_DB"])
+            CTL.hold_owner(MOD, said, date="2026-11-18", now=NOW - 3000)
+            if design:
+                CTL.allow_design_owner(MOD, allow, "2026-12-04", now=NOW - 200)
+            holds = {MOD: dict(CTL.mod_holds().get(MOD) or {})}
+            st = {"mods": {MOD: {}}}
+            fx = Fx(acts_of={u: [NOW - 100] for u in (text_u, ro_u, bare_u, "rm-b1")}).fx()
+            fx["pipe_off"] = RC.pipe_off        # the store's real owner row, as the tick reads it
+            RC.observe(cfg(), st, facts, [], holds, NOW, {"needs_conductor": []}, fx)
+            orders = [o for o in st["cards"]["orders"].items()]
+            got[case] = sorted(u for u, _o in orders)
+            whys[case] = {u: o["why"] for u, o in orders}
+    finally:
+        if saved is None:
+            os.environ.pop("RM_CONTROL_DB", None)
+        else:
+            os.environ["RM_CONTROL_DB"] = saved
+    hint = "RM_CONTROL_WORK=design"
+    return ok(got.get("no_pass") == sorted([text_u, ro_u, bare_u, "rm-b1"])
+              and got.get("pass") == sorted([bare_u, "rm-b1"])
+              and hint in (whys.get("pass") or {}).get(bare_u, "")
+              and hint not in (whys.get("no_pass") or {}).get(bare_u, ""),
+              "a-design-pass-on-his-hold-leaves-a-text-run-alone: with his hold and a recorded design pass the "
+              "hold's stop reaches the builder and a run that declared nothing (its stop names the declaration), "
+              "never a run declared design text (RM_CONTROL_WORK=design) or read-only; with no design pass all "
+              "four are stopped (%s)" % got)
+
+
 # ------------------------------------------------------------------ the judge beside the run (ticket 2)
 def _make_mod_repo():
     root = temp_repo()
@@ -3595,6 +3651,7 @@ def main(argv=None):
              t_a_live_run_is_read_each_hour_and_not_ended,
              t_a_segment_is_judged_as_a_run_is_today,
              t_a_mod_stop_reaches_only_a_run_that_works_the_mod,
+             t_a_design_pass_on_his_hold_leaves_a_text_run_alone,
              t_the_room_holds_only_its_allowed_list,
              t_the_room_holds_the_shared_files_of_the_judged_commit,
              t_the_room_has_no_history,
