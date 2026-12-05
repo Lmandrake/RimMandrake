@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":13557,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672} body_sha256=8fa6e4725060144b34a84128030bcfbc6a16406c6a067f1f924d60f77d60f1bb -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":13557,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359} body_sha256=1760eb2cb68736931850f2b18333d4700b2e9fa9e3bf697216a8d37270edfa3d -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 151 events in 7 shards · reducer 1
-holder lease run-1796438194, token 10, last active 2026-12-05T02:37:28Z
+version 0.1.0 · stage in_game · 154 events in 8 shards · reducer 1
+holder lease run-1796438194, token 10, last active 2026-12-05T03:05:18Z
 holder session bdb1023f-7498-4386-872a-9a3eaec43015, context 105569 of ceiling 400000
 
-## Last checkpoint (HOLDER.run-1796425807, 2026-12-05T02:17:20Z)
-- done: in-game visit 2 on ArchSmall: 17 stage-6 checks PASS; sc_whole_fire SITE repair 4032ad37 (payload out of home area) and fresh reader fix 7dae0914 (sweep started); walk save IGNITION_0.1.0_WALK_LABELLED with Red sky station, untainted; record at 23bc74c3
-- next: a fresh reader that made neither fix reads b7f57b81 once and writes visit_2/fix_reviews.jsonl; then the steward advances to pre_human
-- ruled out: sc_whole_fire mound FAIL is not a mod fault (home-area eligibility, trap ash-burial-keeps-sand-eligibility); the TUNED rerun was a settings-overlay process taint, not the mod
+## Last checkpoint (HOLDER.run-1796438194, 2026-12-05T03:05:18Z)
+- done: WSL live look route built: scene_world.RelayBridge via python.exe (a970fd0e, 72b4d15c, reader repair 97574eab); polish afeb7d0d; FlowWorks census ticket closed; plume look ticket refused (a look for a judge or his walk); state infrastructure/bundles/WB-mod-Ignition-20261205-023634.md
+- next: next live pass: judge_beside.py look Ignition live_game --game ArchSmall --scene sc_plumes, then judge the plume
+- ruled out: a Windows-only judge_beside: not needed, the relay carries only the bridge calls
 
 ## Open findings (11)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -99,6 +99,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 151 events (views/history.md; never read whole)
+- the full history: 154 events (views/history.md; never read whole)
 
-cursor: t=2026-12-05T02:37:28Z.1796438248287096148 (modledger.py since --mod Ignition t=2026-12-05T02:37:28Z.1796438248287096148 prints what changed after this packet)
+cursor: t=2026-12-05T03:05:18Z.1796439918183395754 (modledger.py since --mod Ignition t=2026-12-05T03:05:18Z.1796439918183395754 prints what changed after this packet)

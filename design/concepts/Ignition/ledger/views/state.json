@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "bb00f561954afd36a3f0c676877879a3067d47a976485077859f2f1cb9feba20",
+  "body_sha256": "803d2c17e8a0424660bbb230c6f813d74a06b99b14ad2fd66982cac67db7f633",
   "reducer": 1,
   "shards": {
    "BACKFILL": 52164,
@@ -9,7 +9,8 @@
    "HOLDER.run-1796403488": 3713,
    "HOLDER.run-1796416660": 2705,
    "HOLDER.run-1796419050": 1932,
-   "HOLDER.run-1796425807": 3672
+   "HOLDER.run-1796425807": 3672,
+   "HOLDER.run-1796438194": 1359
   }
  },
  "state": {
@@ -215,11 +216,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1796425807",
-   "done": "in-game visit 2 on ArchSmall: 17 stage-6 checks PASS; sc_whole_fire SITE repair 4032ad37 (payload out of home area) and fresh reader fix 7dae0914 (sweep started); walk save IGNITION_0.1.0_WALK_LABELLED with Red sky station, untainted; record at 23bc74c3",
-   "next": "a fresh reader that made neither fix reads b7f57b81 once and writes visit_2/fix_reviews.jsonl; then the steward advances to pre_human",
-   "ruled_out": "sc_whole_fire mound FAIL is not a mod fault (home-area eligibility, trap ash-burial-keeps-sand-eligibility); the TUNED rerun was a settings-overlay process taint, not the mod",
-   "ts": "2026-12-05T02:17:20Z"
+   "by": "HOLDER.run-1796438194",
+   "done": "WSL live look route built: scene_world.RelayBridge via python.exe (a970fd0e, 72b4d15c, reader repair 97574eab); polish afeb7d0d; FlowWorks census ticket closed; plume look ticket refused (a look for a judge or his walk); state infrastructure/bundles/WB-mod-Ignition-20261205-023634.md",
+   "next": "next live pass: judge_beside.py look Ignition live_game --game ArchSmall --scene sc_plumes, then judge the plume",
+   "ruled_out": "a Windows-only judge_beside: not needed, the relay carries only the bridge calls",
+   "ts": "2026-12-05T03:05:18Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -311,7 +312,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 151,
+  "events": 154,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -652,7 +653,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-05T02:37:28Z",
+   "last": "2026-12-05T03:05:18Z",
    "lease": "run-1796438194",
    "released": false,
    "token": 10
@@ -681,7 +682,8 @@
    "HOLDER.run-1796403488",
    "HOLDER.run-1796416660",
    "HOLDER.run-1796419050",
-   "HOLDER.run-1796425807"
+   "HOLDER.run-1796425807",
+   "HOLDER.run-1796438194"
   ],
   "spend_tokens": 0,
   "spend_usd": 0.0,
