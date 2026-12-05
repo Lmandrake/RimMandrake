@@ -408,7 +408,15 @@ namespace RimMandrake.Ignition
         private float[] groundTint;
         private static FleckDef heatDistortion;
         private static readonly Material[] waterMats = new Material[16];
-        private static readonly Material[] groundMats = new Material[16];
+        // the ground tint's draw: one mesh a frame over the lit cells in view and their ring (RM_SkyKernel.GroundTintDrawn)
+        private float[] groundShown;
+        private readonly List<int> groundShownCells = new List<int>();
+        private readonly HashSet<int> groundQuads = new HashSet<int>();
+        private readonly List<Vector3> groundVerts = new List<Vector3>();
+        private readonly List<Color32> groundColors = new List<Color32>();
+        private readonly List<int> groundTris = new List<int>();
+        private Mesh groundMesh;
+        private static Material groundMat;
 
         /// <summary>A declared shade (a canopy, a parasol): no Direct Sun reaches these cells.</summary>
         public void RegisterShade(string id, List<IntVec3> cells)
@@ -564,22 +572,7 @@ namespace RimMandrake.Ignition
             if (litWaterCells.Count == 0 && litGroundCells.Count == 0) return;
             CellRect view = Find.CameraDriver.CurrentViewRect;
             float y = AltitudeLayer.MoteLow.AltitudeFor();
-            foreach (int i in litGroundCells)
-            {
-                IntVec3 c = CellOf(i);
-                if (!view.Contains(c)) continue;
-                // the painted smoke of the cell hides the lit ground in the share of its opacity (RM_SkyKernel.GroundTintUnder)
-                double op = smokeHead == null || !RM_IgnitionSettings.smokeAndVentilationEnabled ? 0.0
-                    : RM_SmokePaint.Opacity(RM_SmokePaint.Shown(smokeHead[i], smokeOverhead[i], smokeRoofLayer[i]), smokeMaterial[i]);
-                int bucket = Math.Min(15, (int)(RM_SkyKernel.GroundTintUnder(groundTint[i], op) * 16f));
-                if (bucket <= 0) continue;
-                if (groundMats[bucket] == null)
-                {
-                    RM_SkyKernel.Tint(0.9, 0.9, 0.9, bucket / 15.0, out double gr, out double gg, out double gb);
-                    groundMats[bucket] = new Material(SolidColorMaterials.SimpleSolidColorMaterial(new Color((float)gr, (float)gg, (float)gb, 0.22f * bucket / 15f))) { renderQueue = RM_SkyKernel.GroundTintQueue };
-                }
-                Graphics.DrawMesh(MeshPool.plane10, new Vector3(c.x + 0.5f, y, c.z + 0.5f), Quaternion.identity, groundMats[bucket], 0);
-            }
+            if (litGroundCells.Count > 0) DrawGroundTint(view, y);
             foreach (int i in litWaterCells)
             {
                 IntVec3 c = CellOf(i);
@@ -594,6 +587,79 @@ namespace RimMandrake.Ignition
                 }
                 Graphics.DrawMesh(MeshPool.plane10, new Vector3(c.x + 0.5f, y, c.z + 0.5f), Quaternion.identity, waterMats[bucket], 0);
             }
+        }
+
+        /// <summary>The sunlight reddened by the smoke over each lit cell in view, drawn as one mesh: each lit cell and its
+        /// ring a quad whose corners carry RM_SkyKernel.GroundTintCorner, so the tint runs on smoothly across the cell
+        /// grid (RM_SkyKernel.GroundTintDrawn, SkyTests sky/ground_tint_has_no_cell_steps) instead of a flat square per cell.</summary>
+        private void DrawGroundTint(CellRect view, float y)
+        {
+            int N = Width * Height;
+            if (groundShown == null || groundShown.Length != N) groundShown = new float[N];
+            CellRect near = view.ExpandedBy(1);
+            bool smokeOn = smokeHead != null && RM_IgnitionSettings.smokeAndVentilationEnabled;
+            foreach (int i in litGroundCells)
+            {
+                if (!near.Contains(CellOf(i))) continue;
+                // the painted smoke of the cell hides the lit ground in the share of its opacity (RM_SkyKernel.GroundTintUnder)
+                double op = !smokeOn ? 0.0
+                    : RM_SmokePaint.Opacity(RM_SmokePaint.Shown(smokeHead[i], smokeOverhead[i], smokeRoofLayer[i]), smokeMaterial[i]);
+                float u = (float)RM_SkyKernel.GroundTintUnder(groundTint[i], op);
+                if (u <= 0f) continue;
+                groundShown[i] = u;
+                groundShownCells.Add(i);
+            }
+            groundQuads.Clear();
+            foreach (int i in groundShownCells)
+            {
+                int x = i % Width, z = i / Width;
+                for (int dz = -1; dz <= 1; dz++)
+                    for (int dx = -1; dx <= 1; dx++)
+                    {
+                        int nx = x + dx, nz = z + dz;
+                        if (nx >= 0 && nz >= 0 && nx < Width && nz < Height && view.Contains(new IntVec3(nx, 0, nz)))
+                            groundQuads.Add(nz * Width + nx);
+                    }
+            }
+            groundVerts.Clear(); groundColors.Clear(); groundTris.Clear();
+            Func<int, int, double> under = (cx, cz) => cx < 0 || cz < 0 || cx >= Width || cz >= Height ? 0.0 : groundShown[cz * Width + cx];
+            foreach (int q in groundQuads)
+            {
+                int x = q % Width, z = q / Width;
+                // vertices (0,0), (0,1), (1,1), (1,0) and triangles (0,1,2), (0,2,3): the split RM_SkyKernel.GroundTintDrawn models
+                int b = groundVerts.Count;
+                AddGroundCorner(under, x, z, y);
+                AddGroundCorner(under, x, z + 1, y);
+                AddGroundCorner(under, x + 1, z + 1, y);
+                AddGroundCorner(under, x + 1, z, y);
+                groundTris.Add(b); groundTris.Add(b + 1); groundTris.Add(b + 2);
+                groundTris.Add(b); groundTris.Add(b + 2); groundTris.Add(b + 3);
+            }
+            foreach (int i in groundShownCells) groundShown[i] = 0f;
+            groundShownCells.Clear();
+            if (groundTris.Count == 0) return;
+            if (groundMesh == null)
+            {
+                groundMesh = new Mesh { name = "RM_IgnitionGroundTint", indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+                groundMesh.MarkDynamic();
+            }
+            groundMesh.Clear();
+            groundMesh.SetVertices(groundVerts);
+            groundMesh.SetColors(groundColors);
+            groundMesh.SetTriangles(groundTris, 0);
+            if (groundMat == null)
+                groundMat = new Material(ShaderDatabase.TransparentPostLight)
+                    { name = "RM_IgnitionGroundTint", mainTexture = BaseContent.WhiteTex, renderQueue = RM_SkyKernel.GroundTintQueue };
+            Graphics.DrawMesh(groundMesh, Matrix4x4.identity, groundMat, 0);
+        }
+
+        private void AddGroundCorner(Func<int, int, double> under, int x, int z, float y)
+        {
+            double c = Math.Max(0.0, Math.Min(1.0, RM_SkyKernel.GroundTintCorner(under, x, z)));
+            RM_SkyKernel.Tint(0.9, 0.9, 0.9, c, out double r, out double g, out double bl);
+            groundVerts.Add(new Vector3(x, y, z));
+            groundColors.Add(new Color32((byte)Math.Round(255 * r), (byte)Math.Round(255 * g), (byte)Math.Round(255 * bl),
+                (byte)Math.Round(255 * RM_SkyKernel.GroundTintAlpha * c)));
         }
 
         /// <summary>The sky's light colour this frame, pulled toward amber then red by the pall (red sun).</summary>

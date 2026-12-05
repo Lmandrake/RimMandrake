@@ -102,6 +102,31 @@ namespace RimMandrake.Ignition
         public static double GroundTintUnder(double tint, double smokeOpacity) =>
             Math.Max(0.0, tint) * Math.Max(0.0, 1.0 - Math.Max(0.0, Math.Min(1.0, smokeOpacity)) / 0.8);
 
+        /// <summary>The ground tint's alpha at full tint (1.0): the per-cell quads' 0.22 kept (display constant, not a bar).</summary>
+        public const double GroundTintAlpha = 0.22;
+
+        /// <summary>The ground tint at the corner (x, z) of the cell grid (the lower-left corner of cell (x, z)): the mean of
+        /// the four cells that share it. The game draws each lit cell and its ring as a quad with these corner values, so
+        /// the tint runs on across a cell edge and fades out over the ring instead of stepping at the cell grid (a blind
+        /// judge of the drift frames, 2026-12-05: "an orange-brown rectangular halo with a stepped outline"). Each corner's
+        /// hat integrates to one cell, so the drawn total equals the cells' total.</summary>
+        public static double GroundTintCorner(Func<int, int, double> under, int x, int z) =>
+            0.25 * (under(x - 1, z - 1) + under(x, z - 1) + under(x - 1, z) + under(x, z));
+
+        /// <summary>The ground tint as the game draws it at map point (fx, fz) in cells, 0 .. 1, from each cell's shown tint
+        /// `under(x, z)` (GroundTintUnder; 0 off the map or unlit): the cell's quad, corners GroundTintCorner, split along
+        /// its (0,0)-(1,1) diagonal as HeatAshSky lays the triangles (0,1,2) and (0,2,3) over the vertices (0,0), (0,1),
+        /// (1,1), (1,0), and linear in each triangle as the GPU interpolates vertex colour.</summary>
+        public static double GroundTintDrawn(Func<int, int, double> under, double fx, double fz)
+        {
+            int x = (int)Math.Floor(fx), z = (int)Math.Floor(fz);
+            double u = fx - x, v = fz - z;
+            double c00 = GroundTintCorner(under, x, z), c11 = GroundTintCorner(under, x + 1, z + 1);
+            return v >= u
+                ? (1 - v) * c00 + (v - u) * GroundTintCorner(under, x, z + 1) + u * c11
+                : (1 - u) * c00 + (u - v) * GroundTintCorner(under, x + 1, z) + v * c11;
+        }
+
         /// <summary>The warm highlight on a water cell: the sky's redness where the sun lights the water, none in shade
         /// (no uniform recolour of every water cell).</summary>
         public static double WaterTint(double redness, bool water, double directSun) =>

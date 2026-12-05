@@ -164,6 +164,66 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertEqual(0.0, far, "ground far from any smoke keeps its colour");
                 TestRunner.AssertTrue(upwind < 0.05, $"ground well off the bank keeps its colour ({upwind:F3})");
             });
+            // The owner disliked smoke cut in straight lines along the cell grid; a blind judge of the drift frames (2026-12-05)
+            // saw the reddened ground as "an orange-brown rectangular halo with a stepped outline", steps of 2 to 2.6
+            // brightness every cell (one alpha bucket, 0.22/15, over ground at 70). The drawn tint must not step at a cell
+            // edge (limit: one byte of vertex colour, 1/255, the draw's own resolution), must keep the tint's total (limit 1%:
+            // the midpoint-sampling error, measured) and must keep a broad bank's inside at its value (limit 1e-9).
+            t.RunCase("sky/ground_tint_has_no_cell_steps", () =>
+            {
+                const int M = 200;
+                var on = new RM_IgnitionSettingsData();
+                var k = new RM_PlumeKernel();
+                FuelCatalog.TryGetProfile(FuelKind.Dry, out FuelProfile dry);
+                double[] col = PlumeColumn(M, M, st => RectEmission(60, 100, 10, 8, dry.Smoke * 80, SmokeMaterialKind.Grass), 1, 40,
+                    new WindSample(8.0, 90.0), k);
+                var fields = new List<(string name, Func<int, int, double> u, int x0, int z0, int x1, int z1, double inside, int ix, int iz)>
+                {
+                    ("plume", (x, z) => x < 0 || z < 0 || x >= M || z >= M ? 0.0 : RM_SkyKernel.GroundTint(col[z * M + x], 0.9, on),
+                        40, 80, 200, 130, -1, 0, 0),
+                    ("one cell", (x, z) => x == 10 && z == 10 ? 1.0 : 0.0, 6, 6, 15, 15, -1, 0, 0),
+                    ("block 0.6", (x, z) => x >= 10 && x < 20 && z >= 10 && z < 18 ? 0.6 : 0.0, 6, 6, 24, 22, 0.6, 15, 14),
+                    ("1.0 beside 0.3", (x, z) => z >= 10 && z < 18 && x >= 10 && x < 30 ? (x < 20 ? 1.0 : 0.3) : 0.0, 6, 6, 34, 22, 1.0, 14, 14),
+                };
+                const double eps = 1e-7;
+                const int S = 8, Q = 16;
+                double worstJump = 0.0, worstMass = 0.0, worstInside = 0.0;
+                string jumpAt = "", massAt = "";
+                int edges = 0;
+                foreach (var f in fields)
+                {
+                    for (int z = f.z0; z < f.z1; z++)
+                        for (int x = f.x0; x <= f.x1; x++)
+                            for (int s = 0; s < S; s++)
+                            {
+                                double along = z + (s + 0.5) / S;
+                                double jx = Math.Abs(RM_SkyKernel.GroundTintDrawn(f.u, x - eps, along) - RM_SkyKernel.GroundTintDrawn(f.u, x + eps, along));
+                                double jz = Math.Abs(RM_SkyKernel.GroundTintDrawn(f.u, x + (s + 0.5) / S, z - eps) - RM_SkyKernel.GroundTintDrawn(f.u, x + (s + 0.5) / S, z + eps));
+                                edges += 2;
+                                if (jx > worstJump) { worstJump = jx; jumpAt = $"{f.name} x-edge {x},{along:F2}"; }
+                                if (jz > worstJump) { worstJump = jz; jumpAt = $"{f.name} z-edge {x + (s + 0.5) / S:F2},{z}"; }
+                            }
+                    double want = 0.0, got = 0.0;
+                    for (int z = f.z0 - 2; z < f.z1 + 2; z++)
+                        for (int x = f.x0 - 2; x < f.x1 + 2; x++)
+                        {
+                            want += f.u(x, z);
+                            for (int a = 0; a < Q; a++)
+                                for (int b = 0; b < Q; b++)
+                                    got += RM_SkyKernel.GroundTintDrawn(f.u, x + (a + 0.5) / Q, z + (b + 0.5) / Q) / (Q * Q);
+                        }
+                    double rel = want > 0 ? Math.Abs(got - want) / want : 0.0;
+                    if (rel > worstMass) { worstMass = rel; massAt = $"{f.name} drawn {got:F3} of {want:F3}"; }
+                    if (f.inside >= 0)
+                        worstInside = Math.Max(worstInside, Math.Abs(RM_SkyKernel.GroundTintDrawn(f.u, f.ix + 0.5, f.iz + 0.5) - f.inside));
+                }
+                Console.WriteLine($"  ground_tint steps: worst edge jump {worstJump:F4} at {jumpAt} (limit {1.0 / 255:F4}); " +
+                                  $"worst total {worstMass:P2} ({massAt}, limit 1%); worst inside {worstInside:E1} (limit 1e-9); " +
+                                  $"cases {fields.Count} fields, {edges} edge reads");
+                TestRunner.AssertTrue(worstJump <= 1.0 / 255, $"the ground tint steps at a cell edge: {worstJump:F4} at {jumpAt} (limit 1/255)");
+                TestRunner.AssertTrue(worstMass <= 0.01, $"the drawn ground tint loses or adds tint: {worstMass:P2} ({massAt})");
+                TestRunner.AssertTrue(worstInside <= 1e-9, $"a broad bank's inside is not its value: {worstInside:E1}");
+            });
             t.RunCase("sky/shimmer_from_a_hot_wall_face", () =>
             {
                 // plan.md §Hot walls: "Show a local heat cue with the shimmer on"; §Heat shimmer: "A hot wall radiates from
