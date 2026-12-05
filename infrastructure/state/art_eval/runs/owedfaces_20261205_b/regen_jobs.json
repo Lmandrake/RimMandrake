@@ -1,0 +1,102 @@
+[
+ {
+  "id": "arteval_RM_Hesuun__faces_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Hesuun__faces",
+  "prompt": "A Hesuun is an articulated colony of wax the size of a wagon, a single animal moving in a slow file across the Chill floor. Its body is a chain of broad, ivory white, faceted wax segment plates, each plate a smooth cool slab with crisp faceted planes. The plates are divided by thick, rough, irregular black seam bands with spattered edges, matte, ragged and hand-made looking, running across the whole body between every pair of plates. The underside of the belly carries comb-like honeycomb plates of pale wax in a regular cell pattern. A few pale shed filter flakes hang loose under the trailing edge of the last segments, thin and translucent like curls of wax paper. The palette is cool ivory white plates against black seam bands, with the same white and the same ragged black throughout, and the plate shapes, seam style and colours stay identical on every segment. The leading segment is a broad ivory plate like the others, with no separate head or limbs, so the animal reads as one long chain of white slabs and black bands. Single creature, transparent background, painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast carry the silhouette.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: F_INCONSISTENT, F_INCONSISTENT, OWNER_NOTE_IGNORED, F_INCONSISTENT, F_INCONSISTENT; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "owedfaces_20261205_b",
+  "drawsize": 3.2,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Hesuun/RM_Hesuun"
+ },
+ {
+  "id": "arteval_RM_Oddu__faces_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Oddu__faces",
+  "prompt": "RimWorld creature sprite, one fist-sized, sessile shell-thing, the oddu, a kin of the rime nodule that sits in propane fuel and draws it into a sac of clear jelly. Body: a squat, knobbly mound of 5 to 7 uneven frost-white lobes and faceted crystalline plates fused together unevenly, with a rime-crusted bumpy surface, chipped angular edges, different plate sizes and an asymmetric overall form, a low thick mound of stacked lobes. The shell is closed and shut tight, its back a ridge of fused plates. The jelly sac is a large, glossy, clear, translucent swelling about half the size of the shell, growing from the body and bulging out, its rounded edge swelling slightly wider than the shell, and two curved shell lobes rise around its base as a cradle. Shell and sac read as a single organism. Colours: bright frost-white shell, pale blue-grey shadows between the lobes, clear jelly with a faint cool cyan tint and a soft highlight. Soft painted edges; value and colour contrast against the ground carry the silhouette. Transparent background, painterly vanilla RimWorld style, realistic, soft natural lighting.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: STYLE_EARTHLY, F_INCONSISTENT, STYLE_EARTHLY, F_INCONSISTENT; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "owedfaces_20261205_b",
+  "drawsize": 0.45,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Oddu/RM_Oddu"
+ },
+ {
+  "id": "arteval_RSW_SandStalker__faces_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_SandStalker__faces",
+  "prompt": "A low, broad-shouldered ambush hunter with a heavy, compact body built for one explosive lunge out of deep sand. The shoulders are broad and thick with muscle, and the body sits close to the ground. It is not an Earth animal. The creature has a sand-coloured hide that blends with the desert floor, and the plated skin is coarse and gritty, as if the sand is part of the animal. Its limbs are short and powerful, made for bracing and surging upward rather than running. The head is wide and set low between the shoulders. The jaws are strong and ready to snap up at prey, and the small, alert eyes stay fixed on whatever passes above. The expression is patient and coiled, with the whole body tensed like a spring before the strike. Painterly vanilla RimWorld style, realistic, transparent background.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: F_FACING_TRUTH; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "owedfaces_20261205_b",
+  "drawsize": 1.5,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/Skarnix/Skarnix"
+ },
+ {
+  "id": "arteval_RM_Oovanam__faces_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Oovanam__faces",
+  "prompt": "RimWorld creature sprite of the oovanam: a soot-dark, flattened crawler that works the solid-propane floor, sifting aurora-ash fallout. The body is low and flat to the ground, covered in glossy, cool soot-black shell plates (blue-black, not brown) with whitish-grey ash blotches and pale ash mottling scattered across the shell. Soft reflective highlights run along the plate edges and over the feet, giving a smooth, polished sheen. Overlapping back plates form the shell, tapering to a rounded hind end with short, sturdy feet beneath it, and the eyes are tucked out of sight beneath the shell. The cool soot-black colour, glossy finish and pale ash blotches are consistent across the whole body. The flattened body reads clearly against the ground through value and colour contrast: soft painted edges, a dark glossy body with lighter ash markings. Painterly vanilla RimWorld style, realistic, transparent background, small creature (draw size 0.45), full body visible.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: F_INCONSISTENT, F_INCONSISTENT; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "owedfaces_20261205_b",
+  "drawsize": 0.45,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Oovanam/RM_Oovanam"
+ },
+ {
+  "id": "arteval_RM_Tarnn__faces_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Tarnn__faces",
+  "prompt": "A single bucket-sized crystal colony for RimWorld, painterly vanilla RimWorld sprite style, realistic, transparent background. A branching lattice of clear pale blue-white crystal with about 10 arms of uneven length growing outward from a short central base in an irregular radial arrangement. Half of the lattice is frozen white hydrocarbon, shown as small frost-white caps on the arm tips and thin frost veins inside the crystal. Faint warm amber-green living filaments are threaded through the clear crystal, visible inside the arms. It has no head, no eyes and no limbs. Soft painted edges; value and colour contrast against the ground carry the silhouette. The same individual is shown in every facing, with the east view as the identity reference: the same arm count, the same proportion of white frost, the same arm lengths and thicknesses, and the same painted edge weight, in one painting pass. East view: the colony seen from its side at the game's angled three-quarter camera. North view: the same colony seen from the opposite side, with the same radial spread of about 10 crystal arms and frost-white tips and the same proportion of white hydrocarbon as the east view. South view: the same colony at the game's angled three-quarter camera, with near arms lower in the frame and foreshortened toward the viewer, far arms higher and smaller, crystal tips rising from the base toward the viewer, and the short stubby base visible where the arms branch. The arms are irregular in length and angle in every view.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: F_INCONSISTENT, OWNER_NOTE_IGNORED, F_INCONSISTENT, F_TOPDOWN",
+  "reference": "",
+  "priority": 40,
+  "source_run": "owedfaces_20261205_b",
+  "drawsize": 0.65,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Tarnn/RM_Tarnn"
+ }
+]

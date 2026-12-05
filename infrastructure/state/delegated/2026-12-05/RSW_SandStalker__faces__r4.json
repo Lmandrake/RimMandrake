@@ -1,0 +1,52 @@
+{
+ "judge_model": {},
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_SandStalker__faces",
+ "decision": "REGEN",
+ "reasons": [
+  "facing truth FLAG (facing_scale_lint gate, plan quadruped): south d_south 1.656 (band 0.64..1.35); north d_north 1.812 (band 0.63..1.20)"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "2684535633caebd1bb5e572e1ce3e0b4d1b18253cf0ec5c91d6ab073ab156cf3",
+  "east.png": "2b31b4026b35f5bfe2ae4f3ed0e9ece963d28fe8ed9796a457281717ed133dfb",
+  "north.png": "1a9eedd11b238fae9889db3ee1e0c0895e72ae6e65b25e6b164d884b0c588ef9",
+  "scale.png": "115832c8635ef8c85e8a4338fdd8996d2dd6eb6223f6cd6c5ac02de81cfcee33",
+  "facings.png": "5443796aa222d3cd3e9170935be9130337b73f8a3f21fb07e93d680f43d509ba"
+ },
+ "source_sha256": {
+  "south": "2684535633caebd1bb5e572e1ce3e0b4d1b18253cf0ec5c91d6ab073ab156cf3",
+  "east": "2b31b4026b35f5bfe2ae4f3ed0e9ece963d28fe8ed9796a457281717ed133dfb",
+  "north": "1a9eedd11b238fae9889db3ee1e0c0895e72ae6e65b25e6b164d884b0c588ef9",
+  "scale": "5db113e53a461b6b71aa6ec0c3fbce51667dcb5759397c634fc64d90e88a0d3d"
+ }
+}
