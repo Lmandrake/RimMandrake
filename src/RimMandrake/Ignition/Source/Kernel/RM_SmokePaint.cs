@@ -513,19 +513,38 @@ namespace RimMandrake.Ignition
         }
 
         /// <summary>The vertex alpha byte the draw lays at a corner of share s: TarCutClosedByte at no tar, else the byte
-        /// whose shown share (TarCutByteShare) is nearest s.</summary>
+        /// whose shown share (TarCutByteShare) is nearest s, ties to the lower byte. A binary search over the bytes where
+        /// the share steps up (it never falls as the byte rises): a rebuild asks 2312 times a section, and a scan of the
+        /// 129 bytes cost 0.47 ms a full-tar section (the reread of 810e1317fb5; tar_mask/the_corner_byte_is_exact_and_cheap).</summary>
         public static byte TarCutVertexByte(double share)
         {
-            int best = TarCutClosedByte;
-            if (!(share > 0)) return (byte)best;
-            double bestGap = Math.Abs(TarCutByteShare(best) - share);
-            for (int b = TarCutClosedByte + 1; b <= 255; b++)
+            if (!(share > 0)) return TarCutClosedByte;
+            if (tarCutStepShare == null)
             {
-                double g = Math.Abs(TarCutByteShare(b) - share);
-                if (g < bestGap) { bestGap = g; best = b; }
+                var vs = new System.Collections.Generic.List<double>();
+                var bs = new System.Collections.Generic.List<byte>();
+                for (int b = TarCutClosedByte; b <= 255; b++)
+                {
+                    double f = TarCutByteShare(b);
+                    if (vs.Count == 0 || f > vs[vs.Count - 1]) { vs.Add(f); bs.Add((byte)b); }   // the lowest byte of each share
+                }
+                tarCutStepByte = bs.ToArray();
+                tarCutStepShare = vs.ToArray();
             }
-            return (byte)best;
+            double[] v = tarCutStepShare;
+            int lo = 0, hi = v.Length - 1;
+            if (share >= v[hi]) return tarCutStepByte[hi];
+            while (hi - lo > 1)   // v[lo] <= share < v[hi] once share >= v[0] (v[0] is the closed byte's 0)
+            {
+                int mid = (lo + hi) >> 1;
+                if (v[mid] <= share) lo = mid; else hi = mid;
+            }
+            if (share < v[lo]) return tarCutStepByte[lo];
+            return share - v[lo] <= v[hi] - share ? tarCutStepByte[lo] : tarCutStepByte[hi];
         }
+
+        private static double[] tarCutStepShare;
+        private static byte[] tarCutStepByte;
 
         /// <summary>The vertex alpha the GPU reads at point (fx, fz) of a cell quad (0..1 each way) from its corners' alphas
         /// in the draw's order, (0,0) (0,1) (1,1) (1,0): the quad is two triangles split on the (0,0)-(1,1) diagonal, each
