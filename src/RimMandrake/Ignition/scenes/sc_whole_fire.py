@@ -81,7 +81,10 @@ CREW = {"A": (10, 25), "B": (12, 25)}
 HOME_CLEAR = (19, 14)                                # OutsideHome: x -1..39, z -6..34 (41 x 41 centred) holds the 40 x 30
 # station whole, PAY included: ash buries nothing in the home area (repair 2026-12-04, visit 2: at (14, 11) the fixture
 # covered x -6..34, the stack at x 35 stayed home and loose, and mound_marks_payload read FAIL for the site)
-TAR, TAR_PROBE = (2, 26), (2, 27)
+# The tar source stands in the south-west corner, upwind of the bank in both winds (repair 2026-12-04, Test Pilot sitting:
+# at (2, 26) it stood inside the bank's turned plume once a fire's smoke left its own inflow (7621b0cb): the north probes
+# read 2.8 there, the cell showed its dominant material, grass, and tar_declared read FAIL for the site).
+TAR, TAR_PROBE = (2, 2), (2, 3)
 PLUME, PAY = (35, 14), (35, 17)
 ANCHORS = {"anchor_a": (0, 29), "anchor_b": (39, 29)}
 P1_AT, P2_AT, T_AT, END_AT, SWEEP = 1400, 2600, 3000, 6600, 1200
