@@ -13,17 +13,17 @@
   "test_blob": "550b76a3ea77c339f7d88aacde4bfc99d52b03c7"
  },
  "T_SCENE_DECISIONS": {
-  "at": "2026-12-04T20:02:39Z",
+  "at": "2026-12-05T00:26:24Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py",
   "file": "src/RimMandrake/Ignition/selftest_ignition_scenes.py",
   "last": "SCENES: FAIL (18 scenes read, 1 problems)",
-  "patch": "--- a/src/RimMandrake/Ignition/scenes/sc_breathing.py\n+++ b/src/RimMandrake/Ignition/scenes/sc_breathing.py\n@@ -395,7 +395,7 @@\n     R.check(\"gas_warns\", \"harmful gas warns too (not a smoke-only warning)\", lambda a: a >= 0, \"gu.warnedTick\")\n     for p, kind in ((\"u\", \"smoke\"), (\"gu\", \"gas\")):\n         R.check(\"warn_before_collapse_\" + kind, \"the %s lethality arm was warned before it collapsed\" % kind,\n-                lambda w, c: 0 <= w < c, p + \".firstWarnedTick\", p + \".collapseTick\")\n+                lambda w, c: 0 <= w < c, p + \".warnedTick\", p + \".collapseTick\")\n     R.check(\"smoke_lethal\", \"sustained smoke reaches a death the map records as smoke\", lambda d: d >= 1, \"deaths.smoke\")\n     R.check(\"gas_lethal\", \"sustained harmful gas reaches a death the map records as gas\", lambda d: d >= 1, \"deaths.gas\")\n     R.check(\"retreat_dose_falls\", \"in the refuge r's dose falls\", lambda a, b: b < a, \"r.order.dose\", \"r.later.dose\")\n",
+  "patch": "--- a/src/RimMandrake/Ignition/scenes/sc_whole_fire.py\n+++ b/src/RimMandrake/Ignition/scenes/sc_whole_fire.py\n@@ -78,7 +78,7 @@\n # In the turned plume, north of the bank (pass 1 held them at x 24 east of it: smoke 0.008 there at P1, under the\n # kernel's harmful-air floor 0.05, so the dose stayed 0 and staged_exposed read INVALID).\n CREW = {\"A\": (10, 25), \"B\": (12, 25)}\n-HOME_CLEAR = (19, 14)                                # OutsideHome: x -1..39, z -6..34 (41 x 41 centred) holds the 40 x 30\n+HOME_CLEAR = (14, 11)                                # OutsideHome: x -1..39, z -6..34 (41 x 41 centred) holds the 40 x 30\n # station whole, PAY included: ash buries nothing in the home area (repair 2026-12-04, visit 2: at (14, 11) the fixture\n # covered x -6..34, the stack at x 35 stayed home and loose, and mound_marks_payload read FAIL for the site)\n TAR, TAR_PROBE = (2, 26), (2, 27)\n",
   "patch_files": [
-   "src/RimMandrake/Ignition/scenes/sc_breathing.py"
+   "src/RimMandrake/Ignition/scenes/sc_whole_fire.py"
   ],
-  "patch_sha": "338ca170c95546a4",
+  "patch_sha": "9574292511b49875",
   "rc": 1,
-  "test_blob": "f9d4d0d142be01ca992df847777d2fa6d32a504d"
+  "test_blob": "388ea33355d5dc3425a688af35f5a32170e2a59c"
  },
  "black/smoke_retreat_never_ends_on_unsafe_black": {
   "at": "2026-12-04T12:21:39Z",

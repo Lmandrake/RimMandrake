@@ -16,3 +16,4 @@ since 0cff8e86 (c3c3acdd narrowed the declared reads) and the mod changed (b7f57
 - 3:58 PM PST: dn_steady_works SUCCESS (hot_wall 24, fan 28, fire_orders 27, blast 18; 20261204T154221), dn_steady_front SUCCESS (black 18/18; 20261204T155309).
 - 4:05 PM PST: dn_turn_north MOD FAILURE as a scene (20261204T155839): sc_plumes 23/23, sc_ash 38/38 PASS; sc_whole_fire (walk bar) 23/24, mound_marks_payload FAIL. Diagnose after the pass.
 - 4:21 PM PST: dn_calm_air SUCCESS (cover 26, breathing 34, shelter 19, shimmer 27; 20261204T160634), sc_settings SUCCESS (16/16; 20261204T161922). Pass done; diagnosing sc_whole_fire:mound_marks_payload.
+- 4:38 PM PST: rows for the 17 checks written (all PASS). sc_whole_fire FAIL classed SITE and repaired at 4032ad37 (OutsideHome now holds the station; offline AshPayloadOutsideHomeTests red then green, red-seen recorded); dn_turn_north rerun at 4032ad37 SUCCESS (whole_fire 24/24, plumes 23, ash 38; 20261204T162755). Next: the walk save.

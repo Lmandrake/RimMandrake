@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/scenes/sc_whole_fire.py
++++ b/src/RimMandrake/Ignition/scenes/sc_whole_fire.py
+@@ -78,7 +78,7 @@
+ # In the turned plume, north of the bank (pass 1 held them at x 24 east of it: smoke 0.008 there at P1, under the
+ # kernel's harmful-air floor 0.05, so the dose stayed 0 and staged_exposed read INVALID).
+ CREW = {"A": (10, 25), "B": (12, 25)}
+-HOME_CLEAR = (19, 14)                                # OutsideHome: x -1..39, z -6..34 (41 x 41 centred) holds the 40 x 30
++HOME_CLEAR = (14, 11)                                # OutsideHome: x -1..39, z -6..34 (41 x 41 centred) holds the 40 x 30
+ # station whole, PAY included: ash buries nothing in the home area (repair 2026-12-04, visit 2: at (14, 11) the fixture
+ # covered x -6..34, the stack at x 35 stayed home and loose, and mound_marks_payload read FAIL for the site)
+ TAR, TAR_PROBE = (2, 26), (2, 27)
