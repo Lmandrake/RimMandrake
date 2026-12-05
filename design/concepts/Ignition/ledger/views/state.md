@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":19237,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105} body_sha256=e838079b688e1c70fb5ddb47bd98dc3ca4accb177d5c04a153d644a10e31b57d -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":19237,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395} body_sha256=2dd2d9685f3f92c6859072e3ac3779dffcbd64584263d3804d37becc1a044d63 -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 188 events in 11 shards · reducer 1
-holder lease run-1796468305, token 14, last active 2026-12-05T10:59:32Z
+version 0.1.0 · stage in_game · 191 events in 12 shards · reducer 1
+holder lease run-1796468305, token 14, last active 2026-12-05T11:40:01Z
 holder session 35048d62-8572-4215-bf34-c64863d596f1, context 135870 of ceiling 400000
 
-## Last checkpoint (HOLDER.run-1796467536, 2026-12-05T10:51:01Z)
-- done: steward of visit 2: all 17 stage-6 checks PASS on visit 2; only build_match re-runs remain after the smoke six-fault repair changed Air.cs, SmokePaint.cs, RM_SmokePaint.cs, RM_IgnitionMapComponent.cs since walk build 745c3e1d; advanced in_game -> in_game (next visit); nothing filed
-- next: run the next in-game visit on the current build after his second look resolves early look fault 1
-- ruled out: a mod-wrong line, a wrong check, a weakened test (the removed dense-bank-full-strength assert encoded the flat-sheet fault)
+## Last checkpoint (HOLDER.run-1796468305, 2026-12-05T11:40:01Z)
+- done: batch fix landed: 726c61104f4 (calm cloud widens and thins away, sparse wisps, hover word) + reader repair 3665499ad73; early look resolved 190bf1a4dce; PLUME_GREY ticket closed at 726c61104f4; selftest 11/11 on d51d4b67e6e
+- next: run in-game visit 3 on the current build (all 17 scenes); the judge looks at the calm-cloud fade, the downwind plume and the hover line
+- ruled out: paint wisps alone (the density cloud shrank and popped at the fixed 44-step age); a per-puff dilution floor of 0.001 (overlapping puffs vanished together)
 
 ## Open findings (11)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -100,6 +100,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 188 events (views/history.md; never read whole)
+- the full history: 191 events (views/history.md; never read whole)
 
-cursor: t=2026-12-05T10:59:32Z.1796468372978507150 (modledger.py since --mod Ignition t=2026-12-05T10:59:32Z.1796468372978507150 prints what changed after this packet)
+cursor: t=2026-12-05T11:40:01Z.1796470801085095878 (modledger.py since --mod Ignition t=2026-12-05T11:40:01Z.1796470801085095878 prints what changed after this packet)

@@ -1,0 +1,3 @@
+A Gaussian-puff smoke model whose puffs end at a fixed age and lose mass faster than they spread makes a calm cloud read as a shrinking disc that then vanishes at once (Ignition, his early look 2026-12-04). Widen puffs faster with age, end each puff by dilution (peak density under a floor far below the visible threshold, because many puffs overlap), and paint thin smoke as sparse wisps with the mean opacity kept; then the cloud widens and thins away. Measure it on the painted cells, not only on the density contour.
+item: RIMMANDRAKE_FIX_IGNITION_OPEN_SET_BEFORE_VISIT_THREE
+home: skills/rimworld-modding/references/project-engine-facts.md

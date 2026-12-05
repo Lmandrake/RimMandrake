@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "a74d5e1052a7cd771033d4db915d01dbb0f38deae18246671078c1573e7b3184",
+  "body_sha256": "05345410ccb2f47f9c26f2a813cb1dd89ec8f98ca9f7439a29c30ee4346da4bd",
   "reducer": 1,
   "shards": {
    "BACKFILL": 52164,
@@ -13,7 +13,8 @@
    "HOLDER.run-1796438194": 1359,
    "HOLDER.run-1796441183": 2044,
    "HOLDER.run-1796443741": 4008,
-   "HOLDER.run-1796467536": 1105
+   "HOLDER.run-1796467536": 1105,
+   "HOLDER.run-1796468305": 1395
   }
  },
  "state": {
@@ -219,11 +220,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1796467536",
-   "done": "steward of visit 2: all 17 stage-6 checks PASS on visit 2; only build_match re-runs remain after the smoke six-fault repair changed Air.cs, SmokePaint.cs, RM_SmokePaint.cs, RM_IgnitionMapComponent.cs since walk build 745c3e1d; advanced in_game -> in_game (next visit); nothing filed",
-   "next": "run the next in-game visit on the current build after his second look resolves early look fault 1",
-   "ruled_out": "a mod-wrong line, a wrong check, a weakened test (the removed dense-bank-full-strength assert encoded the flat-sheet fault)",
-   "ts": "2026-12-05T10:51:01Z"
+   "by": "HOLDER.run-1796468305",
+   "done": "batch fix landed: 726c61104f4 (calm cloud widens and thins away, sparse wisps, hover word) + reader repair 3665499ad73; early look resolved 190bf1a4dce; PLUME_GREY ticket closed at 726c61104f4; selftest 11/11 on d51d4b67e6e",
+   "next": "run in-game visit 3 on the current build (all 17 scenes); the judge looks at the calm-cloud fade, the downwind plume and the hover line",
+   "ruled_out": "paint wisps alone (the density cloud shrank and popped at the fixed 44-step age); a per-puff dilution floor of 0.001 (overlapping puffs vanished together)",
+   "ts": "2026-12-05T11:40:01Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -315,7 +316,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 188,
+  "events": 191,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -656,7 +657,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-05T10:59:32Z",
+   "last": "2026-12-05T11:40:01Z",
    "lease": "run-1796468305",
    "released": false,
    "token": 14
@@ -689,7 +690,8 @@
    "HOLDER.run-1796438194",
    "HOLDER.run-1796441183",
    "HOLDER.run-1796443741",
-   "HOLDER.run-1796467536"
+   "HOLDER.run-1796467536",
+   "HOLDER.run-1796468305"
   ],
   "spend_tokens": 0,
   "spend_usd": 0.0,
