@@ -1,0 +1,2 @@
+A live scene whose expected result depends on a shipped selection rule (a click reach, a range, a nearest pick) needs an offline check of its fixture against that rule before its first run. The GSS --wire-clicks lone fixture stood three masts in one row, so the Unlink click on the middle dead pole's cell also took the cord toward the far one; the scene would have read FAIL (class MOD) on a correct mod. selftest_gss_wire_click_fixture.py is the pattern.
+item: RIMMANDRAKE_READ_FIX_E5A78912E6_WITH_FRESH_EYES
