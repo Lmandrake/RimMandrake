@@ -71,7 +71,7 @@
       "bars": [
         "red_sun"
       ],
-      "look": "A broad pall of smoke aloft from about +900 ticks after the save, thick to +4800, then gone; the map has one sky, so the pall warms the sky over every station. The water reference is two 7 x 7 pools of shallow water in this station: the right pool (cells x 83-89, z 58-64) is in full sun, the left pool (x 68-74, z 58-64) is under an invisible test shade (no roof, no sun on it). Compare the two pools while the pall is thick: only the sunlit right pool takes a warm amber-to-red glint, and it fades back as the pall clears; the left pool takes only the sky's tint that the whole map takes. While the sky is tinted, the 'smoky sky' condition shows at the top right of the screen. Decide how red the whole sky should go (Conductor act ct_000614)."
+      "look": "A broad pall of smoke aloft from about +300 ticks after the save, thick from about +1800 to +4200, then gone; the map has one sky, so the pall warms the sky over every station. The water reference is two 7 x 7 pools of shallow water in this station: the right pool (cells x 83-89, z 58-64) is in full sun, the left pool (x 68-74, z 58-64) is under an invisible test shade (no roof, no sun on it). Compare the two pools while the pall is thick: only the sunlit right pool takes a warm amber-to-red glint, and it fades back as the pall clears; the left pool takes only the sky's tint that the whole map takes. While the sky is tinted, the 'smoky sky' condition shows at the bottom right of the screen, above the weather and the temperature. Decide how red the whole sky should go (Conductor act ct_000614)."
     }
   ]
 }
