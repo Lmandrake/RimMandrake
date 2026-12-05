@@ -26,7 +26,8 @@ Item: RIMMANDRAKE_MAKE_IGNITION_SMOKE_DRIFT_AND_SIGN_THE_SKY_PALL (2026-12-05).
 
 1. **Paused, at load:** the plumes show at once. The condition list at the top right shows **Smoky sky**, as vanilla
    shows a volcanic winter; its tooltip gives the share of the sky covered by smoke (about 2% here). The smoke tints the
-   whole map's light a little warmer; the sign names that tint.
+   whole map's light a little warmer; the sign names that tint. Around the grass fire, the ground under the smoke glows
+   a soft warm orange that fades smoothly away from the fire, with no steps along the cell grid.
 2. **Unpause (speed 1):** the smoke drifts to the right and slowly changes shape. The grass plume is mid grey and grows
    as the fire front moves east. The tar plume stays extremely black, thick or thin.
 3. **Pause again:** the smoke stops moving.
