@@ -68,7 +68,7 @@
     <defName>RSW_Head_DevolvedNomad_Pot</defName>
     <label>devolved nomad head (blunt)</label>
     <description>Carriers of this gene have a blunt, flat-crowned, heavy-jawed facial appearance -- a devolved desert-nomad head shape, distinct from the mod's other devolved head. UNWIRED: no xenotype currently carries this gene.</description>
-    <iconPath>UI/Icons/Genes/Gene_Hair</iconPath>
+    <iconPath>UI/Icons/Genes/Gene_JawHeavy</iconPath>
     <forcedHeadTypes>
       <li>RSW_Male_DevolvedNomad_Pot</li>
       <li>RSW_Female_DevolvedNomad_Pot</li>
@@ -85,7 +85,7 @@
     <defName>RSW_Head_DevolvedNomad_Ridged</defName>
     <label>devolved nomad head (ridged)</label>
     <description>Carriers of this gene have a low sloping cranium and a heavy bony brow ridge continuous with the skull -- a devolved desert-nomad head shape, distinct from the mod's other devolved head. UNWIRED: no xenotype currently carries this gene.</description>
-    <iconPath>UI/Icons/Genes/Gene_Hair</iconPath>
+    <iconPath>UI/Icons/Genes/Gene_JawHeavy</iconPath>
     <forcedHeadTypes>
       <li>RSW_Male_DevolvedNomad_Ridged</li>
       <li>RSW_Female_DevolvedNomad_Ridged</li>
