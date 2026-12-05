@@ -223,6 +223,53 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(rr > 2 * gr && rr > 2 * br, $"full is red ({rr:F2},{gr:F2},{br:F2})");
                 TestRunner.AssertTrue(rr > 0.5, "the map stays readable: the light keeps its strength");
             });
+            t.RunCase("sky/a_hue_change_the_eye_can_see_always_shows_its_sign", () =>
+            {
+                // the whole range of the tint: redness 0..1 (cover 0..1 of the map's sky), each from sign off and from on
+                var s = new RM_IgnitionSettingsData();
+                double worstUnsigned = 0.0, worstUnsignedR = 0.0, leastSigned = double.MaxValue;
+                int n = 0, bad = 0;
+                for (int i = 0; i <= 100000; i++)
+                {
+                    double cover = i / 100000.0, red = RM_SkyKernel.Redness(cover, s), shift = RM_SkyKernel.TintShift(red);
+                    foreach (bool before in new[] { false, true })
+                    {
+                        n++;
+                        bool on = RM_SkyKernel.PallSign(red, before);
+                        if (!on && shift > worstUnsigned) { worstUnsigned = shift; worstUnsignedR = red; }
+                        if (on && shift < leastSigned) leastSigned = shift;
+                        if (shift >= RM_SkyKernel.PallSignOn && !on) bad++;     // a visible hue with no sign
+                        if (shift < RM_SkyKernel.PallSignOff && on) bad++;      // a sign with no visible hue
+                    }
+                }
+                double coverOn = -RM_SkyKernel.CoverScale * Math.Log(1.0 - RM_SkyKernel.PallSignOn / 1.44);
+                Console.WriteLine($"  sky sign: largest hue shift with no sign {worstUnsigned:F4} at redness {worstUnsignedR:F4} (limit < {RM_SkyKernel.PallSignOn}); " +
+                                  $"least shift with a sign {(leastSigned == double.MaxValue ? "none" : leastSigned.ToString("F4"))} (limit >= {RM_SkyKernel.PallSignOff}); {bad} wrong of {n} cases; the sign comes on at a pall over {coverOn:P2} of the sky");
+                TestRunner.AssertEqual(0, bad, $"{bad} of {n} states show a hue with no sign or a sign with no hue");
+                TestRunner.AssertTrue(!RM_SkyKernel.PallSign(0.0, true), "clear sky: the sign goes");
+                TestRunner.AssertTrue(!RM_SkyKernel.PallSign(RM_SkyKernel.Redness(0.6, new RM_IgnitionSettingsData { RedSunEnabled = false }), false),
+                    "red sun off: no tint and no sign");
+                TestRunner.AssertTrue(RM_SkyKernel.PallSign(RM_SkyKernel.Redness(0.6, s), false), "a broad pall: the sign shows");
+            });
+            t.RunCase("sky/the_sign_does_not_blink_at_the_edge", () =>
+            {
+                // a pall hovering at the edge: redness that wobbles between the off and on steps keeps the sign as it was
+                double mid = (RM_SkyKernel.PallSignOn + RM_SkyKernel.PallSignOff) / 2.0 / 1.44;   // blue moves 1.44 x redness below 0.5
+                double mid2 = mid * 1.2;
+                int flips = 0, n = 0;
+                foreach (bool start in new[] { false, true })
+                {
+                    bool on = start;
+                    for (int k = 0; k < 1000; k++)
+                    {
+                        bool next = RM_SkyKernel.PallSign(k % 2 == 0 ? mid : mid2, on);
+                        if (next != on) flips++;
+                        on = next; n++;
+                    }
+                }
+                Console.WriteLine($"  sky sign edge: {flips} flips in {n} wobbling steps between shift {RM_SkyKernel.TintShift(mid):F4} and {RM_SkyKernel.TintShift(mid2):F4} (limit 0)");
+                TestRunner.AssertEqual(0, flips, "the sign blinks at the edge");
+            });
             t.RunCase("sky/water_tint_only_where_the_sun_lights_water", () =>
             {
                 TestRunner.AssertNear(0.5, RM_SkyKernel.WaterTint(0.5, true, 0.8), 1e-9, "sunlit water takes the sky's redness");

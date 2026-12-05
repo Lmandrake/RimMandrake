@@ -45,6 +45,9 @@ switch (args[0])
             layer.Regenerate();
             if (after.smokeHead[0] != 0.22f || !layer.Mesh.Finalized || layer.Mesh.verts.Count == 0)
                 throw new Exception("Loading a paused smoky room must populate the head field and make its cloud mesh buildable before a tick. Head=" + after.smokeHead[0] + ", vertices=" + layer.Mesh.verts.Count);
+            if (after.paintRebuilds != 1 || after.paintFlowVerts == 0 || after.paintBlobVerts == 0)
+                throw new Exception("The smoky room must lay both the cloud and the flow sheets: rebuilds=" + after.paintRebuilds + ", blob vertices=" + after.paintBlobVerts + ", flow vertices=" + after.paintFlowVerts);
+            Console.WriteLine("paint cost: blob vertices " + after.paintBlobVerts + ", flow vertices " + after.paintFlowVerts + ", blob ms " + after.paintBlobMs + ", flow ms " + after.paintFlowMs);
         }
         break;
 }
@@ -68,6 +71,9 @@ namespace RimMandrake.Ignition
         public static RM_IgnitionMapComponent OfFast(Map map) => Of(map);
         public float[] smokeHead, smokeOverhead, smokeRoofLayer;
         public int[] smokeMaterial;
+        public WindSample WeatherWind;
+        public int paintRebuilds, paintBlobVerts, paintFlowVerts;
+        public float paintBlobMs, paintFlowMs;
         private object embers = null;
         private int ignitionTick, pocketsBuiltTick;
         private readonly RM_PlumeKernel plumes = new RM_PlumeKernel(), overheadPlumes = new RM_PlumeKernel(), underDeckPlumes = new RM_PlumeKernel();
@@ -198,7 +204,7 @@ namespace Verse
     }
     public static class DataExposeUtility { public static void LookByteArray(ref byte[] bytes, string label) { } }
     public static class Log { public static void Warning(string warning) { } public static void ErrorOnce(string error, int key) => throw new Exception(error); }
-    public struct CellRect { public int minX, minZ, maxX, maxZ; }
+    public struct CellRect { public int minX, minZ, maxX, maxZ; public int Width => maxX - minX + 1; public int Height => maxZ - minZ + 1; }
     public class Section
     {
         public readonly Map Map;
@@ -210,10 +216,18 @@ namespace Verse
         protected readonly Section section;
         protected int relevantChangeTypes;
         protected Map Map => section.Map;
-        public LayerSubMesh Mesh = new LayerSubMesh();
+        // one sub-mesh per material, as the game keeps them; Mesh is the first (the cloud layer)
+        private readonly List<(UnityEngine.Material mat, LayerSubMesh mesh)> subMeshes = new List<(UnityEngine.Material, LayerSubMesh)>();
+        public LayerSubMesh Mesh => subMeshes.Count > 0 ? subMeshes[0].mesh : new LayerSubMesh();
         protected SectionLayer(Section section) { this.section = section; }
-        protected void ClearSubMeshes(MeshParts parts) => Mesh = new LayerSubMesh();
-        protected LayerSubMesh GetSubMesh(UnityEngine.Material material) => Mesh;
+        protected void ClearSubMeshes(MeshParts parts) => subMeshes.Clear();
+        protected LayerSubMesh GetSubMesh(UnityEngine.Material material)
+        {
+            foreach (var (mat, mesh) in subMeshes) if (ReferenceEquals(mat, material)) return mesh;
+            var made = new LayerSubMesh();
+            subMeshes.Add((material, made));
+            return made;
+        }
         public abstract void Regenerate();
     }
     public class LayerSubMesh
@@ -227,10 +241,10 @@ namespace Verse
     }
     public enum MeshParts { All }
     public static class MapMeshFlagDefOf { public const int Gas = 1; }
-    public static class ShaderDatabase { public static readonly object TransparentPostLight = new object(); }
+    public static class ShaderDatabase { public static readonly UnityEngine.Shader TransparentPostLight = new UnityEngine.Shader(); }
     public static class MaterialPool
     {
-        public static UnityEngine.Material MatFrom(string texture, object shader, UnityEngine.Color color) => new UnityEngine.Material(null);
+        public static UnityEngine.Material MatFrom(string texture, object shader, UnityEngine.Color color) => new UnityEngine.Material((UnityEngine.Material)null);
     }
 }
 
@@ -245,6 +259,9 @@ namespace UnityEngine
     public class Material
     {
         public Material(Material other) { }
+        public Material(Shader shader) { }
+        public Texture mainTexture;
+        public Vector2 mainTextureOffset;
         public string name;
         public Color color;
         public int renderQueue;
@@ -254,6 +271,17 @@ namespace UnityEngine
         public Color(float r, float g, float b, float a) { }
         public static Color white => default;
     }
+    public class Shader { }
+    public class Texture { public TextureWrapMode wrapMode; public FilterMode filterMode; public string name; }
+    public class Texture2D : Texture
+    {
+        public Texture2D(int w, int h, TextureFormat format, bool mips) { }
+        public void SetPixels32(Color32[] px) { }
+        public void Apply(bool mips, bool readOnly) { }
+    }
+    public enum TextureFormat { RGBA32 }
+    public enum TextureWrapMode { Repeat }
+    public enum FilterMode { Bilinear }
     public struct Color32 { public Color32(byte r, byte g, byte b, byte a) { } }
     public struct Vector2
     {

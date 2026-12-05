@@ -415,12 +415,22 @@ namespace RimMandrake.Ignition.SelfTest
                 double Lum(int m) { RM_SmokePaint.ColorOf(m, out double r, out double g, out double b); return 0.3 * r + 0.59 * g + 0.11 * b; }
                 // the painted field holds the runtime surface's ordinal (RM_SmokeMaterialSurface), not the kernel enum: the
                 // blind round of 1ad125a7 read grass smoke painted as tar and tar as ordinary smoke
-                TestRunner.AssertTrue(Lum(Sf(SmokeMaterialKind.Tar)) < Lum(Sf(SmokeMaterialKind.OrdinaryFire))
-                                      && Lum(Sf(SmokeMaterialKind.OrdinaryFire)) < Lum(Sf(SmokeMaterialKind.Grass)),
-                                      "a thin grass plume reads light, a tar bank dark");
-                foreach (SmokeMaterialKind k in new[] { SmokeMaterialKind.Grass, SmokeMaterialKind.Tar, SmokeMaterialKind.Blast, SmokeMaterialKind.Weather })
+                // (his pick at the second look, 2026-12-05: grass and ordinary fire smoke paint in blast smoke's grey, so the
+                // colours alone no longer tell those three apart; the ordinal is read through the colour of tar and weather
+                // dust and through each material's own optical thickness)
+                TestRunner.AssertTrue(Lum(Sf(SmokeMaterialKind.Tar)) + 0.2 < Lum(Sf(SmokeMaterialKind.Grass)),
+                                      "a tar bank reads dark beside grass smoke");
+                foreach (SmokeMaterialKind k in new[] { SmokeMaterialKind.Tar, SmokeMaterialKind.Weather })
                     TestRunner.AssertTrue(Math.Abs(Lum(Sf(k)) - Lum(Sf(SmokeMaterialKind.OrdinaryFire))) > 0.05, $"{k} paints its own colour, not ordinary smoke's");
+                var thickSeen = new HashSet<double>();
+                foreach (SmokeMaterialKind k in new[] { SmokeMaterialKind.Grass, SmokeMaterialKind.Tar, SmokeMaterialKind.Blast, SmokeMaterialKind.OrdinaryFire })
+                    TestRunner.AssertTrue(thickSeen.Add(RM_SmokePaint.Thickness(Sf(k))), $"{k} paints with its own thickness, not another material's");
+                TestRunner.AssertTrue(RM_SmokePaint.Thickness(Sf(SmokeMaterialKind.Grass)) < RM_SmokePaint.Thickness(Sf(SmokeMaterialKind.OrdinaryFire))
+                                      && RM_SmokePaint.Thickness(Sf(SmokeMaterialKind.OrdinaryFire)) < RM_SmokePaint.Thickness(Sf(SmokeMaterialKind.Blast))
+                                      && RM_SmokePaint.Thickness(Sf(SmokeMaterialKind.Blast)) < RM_SmokePaint.Thickness(Sf(SmokeMaterialKind.Tar)),
+                                      "pale grass smoke is the thinnest, tar the thickest");
                 TestRunner.AssertNear(Lum(Sf(SmokeMaterialKind.OrdinaryFire)), Lum(-1), 1e-12, "no material reads as ordinary fire smoke");
+                TestRunner.AssertNear(RM_SmokePaint.Thickness(Sf(SmokeMaterialKind.OrdinaryFire)), RM_SmokePaint.Thickness(-1), 1e-12, "no material paints as thick as ordinary fire smoke");
             });
             t.RunCase("game_rules/smoke_paint_broad_plume_thins_downwind", () =>
             {
@@ -484,6 +494,57 @@ namespace RimMandrake.Ignition.SelfTest
                 foreach (double ground in new[] { 0.29, 0.6 })
                     TestRunner.AssertTrue(Stand(tar, 0.22, ground) > Stand(grass, 0.62, ground),
                         $"over ground {ground}: the tar bank at its source stands out more than the small grass plume at its source ({Stand(tar, 0.22, ground):F3} vs {Stand(grass, 0.62, ground):F3})");
+            });
+            t.RunCase("game_rules/smoke_paint_his_pick_grass_smoke_in_column_c_grey", () =>
+            {
+                // his words at the second look, 2026-12-05: "I preferred column C, except that tar smoke really should be
+                // extremely black at all times". Column C drew every grass and ordinary fire puff in blast smoke's paint.
+                // A paint colour he picked, not a bar: the test holds the pick (same colour as blast), not a number.
+                int blast = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast);
+                RM_SmokePaint.ColorOf(blast, out double br, out double bg, out double bb);
+                foreach (SmokeMaterialKind k in new[] { SmokeMaterialKind.Grass, SmokeMaterialKind.OrdinaryFire })
+                {
+                    RM_SmokePaint.ColorOf(RM_SmokeMaterialSurface.Ordinal(k), out double r, out double g, out double b);
+                    Console.WriteLine($"  smoke paint pick: {k} {r:F2} {g:F2} {b:F2} vs column C (blast) {br:F2} {bg:F2} {bb:F2}");
+                    TestRunner.AssertTrue(r == br && g == bg && b == bb, $"{k} smoke paints {r:F2} {g:F2} {b:F2}, not column C's grey {br:F2} {bg:F2} {bb:F2}");
+                }
+            });
+            t.RunCase("game_rules/smoke_paint_tar_is_extremely_black_at_every_density_and_hour", () =>
+            {
+                // his words, 2026-12-05: "tar smoke really should be extremely black at all times". Thin tar used to paint
+                // as faint wisps (WispAlpha 0.15) and the thinning curve, a pale veil of black that reads as grey over light
+                // ground. Now every tar cell that paints is as black as the tar bank at its source (head density 0.22, read
+                // live at the second look): thin tar breaks into fewer black wisps, its mean opacity kept. Read over the
+                // whole density range (VisibleThreshold .. 5) and 2500 cells each (the mean gap limit, 20%, is four times the hash's
+                // sampling spread at the rarest wisp share, about 5%), at every sky glow (night .. noon).
+                int tar = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar);
+                double bank = RM_SmokePaint.Opacity(0.22, tar), worst = 1.0, worstD = 0, meanGap = 0.0, worstColour = 0.0, worstFlow = 1.0, worstFlowD = 0; int read = 0;
+                for (double d = IgnitionMath.VisibleThreshold * 1.01; d <= 5.0; d *= 1.15)
+                {
+                    double op = RM_SmokePaint.Opacity(d, tar), sum = 0.0;
+                    for (int i = 0; i < 2500; i++)
+                    {
+                        double a = RM_SmokePaint.Wisp(op, i % 50, i / 50 + 3, RM_SmokePaint.WispAlphaOf(tar));
+                        sum += a; read++;
+                        if (a > 0 && a < worst) { worst = a; worstD = d; }
+                        // the flow (two panning sheets) never thins it: where both sheets read clear, the cloud alone shows
+                        double gap = a > 0 ? RM_SmokePaint.BlobAlphaUnderFlow(a, RM_SmokePaint.FlowFloorOf(tar)) : 1.0;
+                        if (gap < worstFlow) { worstFlow = gap; worstFlowD = d; }
+                    }
+                    meanGap = Math.Max(meanGap, Math.Abs(sum / 2500 - op) / Math.Max(op, 1e-9));
+                }
+                for (double glow = 0.0; glow <= 1.0; glow += 0.05)
+                {
+                    RM_SmokePaint.ColorOf(tar, out double r, out double g, out double b);
+                    worstColour = Math.Max(worstColour, Math.Max(r, Math.Max(g, b)) * RM_SmokePaint.Brightness(glow));
+                }
+                RM_SmokePaint.ColorOf(tar, out double tr, out _, out _);
+                Console.WriteLine($"  tar black: faintest painted tar cell {worst:F3} at density {worstD:G3} (limit: the source bank's {bank:F3}); {read} cells; worst mean gap {meanGap:P1} (limit 20%); brightest tar colour over the day {worstColour:F3} (limit its noon colour {tr:F3})");
+                Console.WriteLine($"  tar black under the flow: faintest gap between the billows {worstFlow:F3} at density {worstFlowD:G3} (limit: the bank's {bank:F3})");
+                TestRunner.AssertTrue(worst >= bank - 1e-9, $"thin tar painted a cell at {worst:F3}, fainter than its bank {bank:F3}: a grey veil");
+                TestRunner.AssertTrue(worstFlow >= bank - 1e-9, $"the flow's clear gaps thin tar to {worstFlow:F3}, fainter than its bank {bank:F3}");
+                TestRunner.AssertTrue(meanGap <= 0.20, $"the black wisps lost the tar's mean opacity by {meanGap:P1}");
+                TestRunner.AssertTrue(worstColour <= tr + 1e-12, "the night floor lifted tar toward grey");
             });
             t.RunCase("game_rules/smoke_paint_two_kinds_meet_softly", () =>
             {

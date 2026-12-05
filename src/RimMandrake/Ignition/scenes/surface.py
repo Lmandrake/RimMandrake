@@ -52,6 +52,12 @@ MAP_FIELDS = {
     "gasMassOnMap": "float: the total transported gas mass on the map (a sealed outlet cannot make it vanish)",
     "skyRedness": "float: 0 clear sky .. 1 full red, the tint the sky and lit water are drawn with now",
     "palDensity": "float: the pall's cover of the map's sky on the light path now, 0 clear .. 1 a sky-wide opaque pall",
+    # the paint's cost (the flow item, 2026-12-05: the repaint cost before and after the flow sheets)
+    "paintRebuilds": "int: painted-smoke section rebuilds since load (cumulative)",
+    "paintBlobVerts": "int: cloud-quad vertices built in those rebuilds (cumulative)",
+    "paintFlowVerts": "int: flow-sheet vertices built in those rebuilds (cumulative)",
+    "paintBlobMs": "float: wall time of those rebuilds' cloud part, ms (cumulative)",
+    "paintFlowMs": "float: wall time of those rebuilds' flow-sheet part, ms (cumulative)",
     # blasts and ash (bars blast, ash)
     "blastNotices": "int: deduplicated hot-blast notices handled since load (cumulative)",
     "blastLitTick": "int[] map-sized: the tick a blast's hot air lit this cell, -1 never",

@@ -54,6 +54,16 @@ namespace RimMandrake.Ignition
         public float skyRedness;
         /// <summary>the pall's cover of the map's sky on the light path now, 0 clear .. 1 a sky-wide opaque pall</summary>
         public float palDensity;
+        /// <summary>painted-smoke section rebuilds since load (cumulative)</summary>
+        public int paintRebuilds;
+        /// <summary>cloud-quad vertices built in those rebuilds (cumulative)</summary>
+        public int paintBlobVerts;
+        /// <summary>flow-sheet vertices built in those rebuilds (cumulative)</summary>
+        public int paintFlowVerts;
+        /// <summary>wall time of those rebuilds' cloud part, ms (cumulative)</summary>
+        public float paintBlobMs;
+        /// <summary>wall time of those rebuilds' flow-sheet part, ms (cumulative)</summary>
+        public float paintFlowMs;
         /// <summary>deduplicated hot-blast notices handled since load (cumulative)</summary>
         public int blastNotices;
         /// <summary>the tick a blast's hot air lit this cell, -1 never</summary>

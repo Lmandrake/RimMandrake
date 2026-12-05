@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The sky sign (his second look, 2026-12-05: "the whole map turned grey in hue with no sign"): while the smoke over the
+       map tints its daylight enough to see, this stands in the condition list at the top right. Registered and ended by
+       RM_IgnitionMapComponent (HeatAshSky.cs UpdateSkySign); no incident fires it, and it has no effect of its own. -->
+  <GameConditionDef>
+    <defName>RM_SmokySky</defName>
+    <conditionClass>RimMandrake.Ignition.GameCondition_RM_SmokySky</conditionClass>
+    <label>smoky sky</label>
+    <description>Smoke from fires hangs over this map and tints the daylight: amber at first, red under a heavy pall. Plants and solar panels get their full light. It clears as the smoke thins.</description>
+    <canBePermanent>true</canBePermanent>
+    <showPermanentInTooltip>false</showPermanentInTooltip>
+    <natural>true</natural>
+  </GameConditionDef>
+</Defs>

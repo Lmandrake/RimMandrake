@@ -72,12 +72,25 @@ namespace RimMandrake.Ignition
         /// WispAlpha on a share opacity / WispAlpha of the cells (a stable hash of the cell picks which) and nothing on the
         /// rest. The mean over a patch is the smoke's own opacity, so the paint still reads the one sample; a thinning cloud
         /// breaks into fewer and fewer wisps instead of a smooth disc whose faint edge recedes.</summary>
-        public static double Wisp(double opacity, int x, int z)
+        public static double Wisp(double opacity, int x, int z) => Wisp(opacity, x, z, WispAlpha);
+
+        /// <summary>Wisp with a material's own wisp step (WispAlphaOf).</summary>
+        public static double Wisp(double opacity, int x, int z, double wispAlpha)
         {
             if (!(opacity > 0.0)) return 0.0;
-            if (opacity >= WispAlpha) return opacity;
-            return Hash01(x, z, 7) < opacity / WispAlpha ? WispAlpha : 0.0;
+            if (opacity >= wispAlpha) return opacity;
+            return Hash01(x, z, 7) < opacity / wispAlpha ? wispAlpha : 0.0;
         }
+
+        /// <summary>The tar bank's head density at its source (read live at his second look, 2026-12-05).</summary>
+        public const double TarSourceDensity = 0.22;
+
+        /// <summary>The wisp step of a material. Tar's is its bank's opacity at the source: his words at the second look,
+        /// 2026-12-05, "tar smoke really should be extremely black at all times", so thin tar breaks into fewer wisps as
+        /// black as its bank, never a pale veil that reads grey over light ground.</summary>
+        public static double WispAlphaOf(int material) =>
+            material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)
+                ? Opacity(TarSourceDensity, Thickness(material), MaxAlphaOf(material)) : WispAlpha;
 
         /// <summary>The name of the smoke under the cursor (his early look, 2026-12-04: "We likely want 'smokey' or some other
         /// identifier to appear when the cursor hovers over a smoke-filled area"), from the one sample the paint reads (shown,
@@ -107,16 +120,19 @@ namespace RimMandrake.Ignition
         public static double AlphaOf(int level) => MaxAlpha * Math.Max(0, Math.Min(Levels, level)) / Levels;
 
         /// <summary>The colour of a smoke material (its runtime surface ordinal, RM_SmokeMaterialSurface.Ordinal; -1 none reads
-        /// as ordinary fire smoke). Neutral greys, light to dark; only weather dust keeps its sandy tint.</summary>
+        /// as ordinary fire smoke). Neutral greys: grass, ordinary and blast smoke one darker grey, tar near-black; only
+        /// weather dust keeps its sandy tint.</summary>
         public static void ColorOf(int material, out double r, out double g, out double b)
         {
             // `material` is the painted field's value: the runtime surface's ordinal (RM_SmokeMaterialSurface.Ordinal),
             // which differs from the kernel enum's order (blind round of 1ad125a7: grass painted as tar)
-            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass)) { r = 0.80; g = 0.80; b = 0.80; return; }   // thin, pale grass smoke
+            // his pick at the second look, 2026-12-05 ("I preferred column C"): grass and ordinary fire smoke paint in
+            // the darker grey of blast smoke (column C of IGNITION_0.1.0_SECOND_LOOK)
+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass)) { r = 0.47; g = 0.47; b = 0.47; return; }   // grass smoke: thin (Thickness), column C's grey
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) { r = 0.05; g = 0.05; b = 0.05; return; }     // a dense black tar bank: nearly opaque (MaxAlphaOf), it shows over dark rock by darkening it
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast)) { r = 0.47; g = 0.47; b = 0.47; return; }   // sooty blast smoke
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Weather)) { r = 0.66; g = 0.60; b = 0.52; return; } // a dusty weather bank
-            r = 0.54; g = 0.54; b = 0.54;                                                                                          // ordinary fire smoke
+            r = 0.47; g = 0.47; b = 0.47;                                                                                          // ordinary fire smoke: column C's grey
         }
 
         /// <summary>How bright the smoke paints under the sky's glow (0 night .. 1 noon): drawn after the light, the smoke
@@ -178,6 +194,168 @@ namespace RimMandrake.Ignition
             flipU = Hash01(x, z, 4) < 0.5;
             flipV = Hash01(x, z, 5) < 0.5;
         }
+
+        // ---- The flow (his second look, 2026-12-05: the smoke sat "unchanging" and read as soot on the ground; he wants it
+        // to change slowly and move). Two soft noise sheets, laid on the smoky cells with each cell's own opacity, pan with
+        // the wind at the puffs' own speed, the second slower and off the wind's line, so the billows inside a plume drift
+        // downwind and keep re-forming: vanilla's fog does the same with two panned textures (WeatherOverlayDualPanner).
+        // The pan advances by game ticks, so a paused game holds still. Picked offline: smokedrift sim_paint.py, 2026-12-05.
+
+        /// <summary>The flow texture's side in texels (one tile).</summary>
+        public const int FlowTexSize = 128;
+        /// <summary>Map cells one tile of each flow sheet spans (the billow size; picked by eye in the offline sim).</summary>
+        public static readonly double[] FlowTileCells = { 6.0, 9.0 };
+        /// <summary>Each sheet's pan speed as a share of the puffs' speed, and its angle off the wind (degrees).</summary>
+        public static readonly double[] FlowSpeedShare = { 1.0, 0.6 };
+        public static readonly double[] FlowSkewDeg = { 0.0, 35.0 };
+        /// <summary>Cells per tick the puffs move per unit of wind strength (RM_PlumeKernel.Step: 0.36 * strength per air step).</summary>
+        public const double FlowCellsPerTickPerStrength = 0.36 / IgnitionMath.AirStepTicks;
+        /// <summary>The slowest a sheet pans (cells per tick: 0.12 cells a second at speed 1): calm smoke still churns, the
+        /// two sheets drifting apart (bearings FlowCalmBearingDeg), never frozen.</summary>
+        public const double FlowCalmCellsPerTick = 0.002;
+        public static readonly double[] FlowCalmBearingDeg = { 30.0, 210.0 };
+
+        private static readonly double[][] flowNoise = new double[2][];
+        private static readonly double[] flowMean = new double[2];
+
+        /// <summary>One flow sheet's texture: FlowTexSize^2 values in [0, 1] (index v * size + u), a three-octave value noise
+        /// on a lattice that wraps, so the tile repeats with no seam; soft billows with clear gaps (a contrast curve).</summary>
+        public static double[] FlowNoise(int layer)
+        {
+            layer = layer <= 0 ? 0 : 1;
+            if (flowNoise[layer] != null) return flowNoise[layer];
+            int n = FlowTexSize;
+            var acc = new double[n * n];
+            double amp = 1.0, tot = 0.0;
+            for (int o = 0; o < 3; o++)
+            {
+                int cells = 4 << o, seed = (layer == 0 ? 11 : 23) + o;
+                for (int v = 0; v < n; v++)
+                {
+                    double fv = (double)v * cells / n; int iv = (int)Math.Floor(fv); double tv = S(fv - iv);
+                    for (int u = 0; u < n; u++)
+                    {
+                        double fu = (double)u * cells / n; int iu = (int)Math.Floor(fu); double tu = S(fu - iu);
+                        double a = Hash01(iu % cells, iv % cells, seed), b = Hash01((iu + 1) % cells, iv % cells, seed);
+                        double c = Hash01(iu % cells, (iv + 1) % cells, seed), d = Hash01((iu + 1) % cells, (iv + 1) % cells, seed);
+                        acc[v * n + u] += amp * ((a * (1 - tu) + b * tu) * (1 - tv) + (c * (1 - tu) + d * tu) * tv);
+                    }
+                }
+                tot += amp; amp *= 0.5;
+            }
+            double sum = 0.0;
+            for (int i = 0; i < acc.Length; i++)
+            {
+                double t = Math.Max(0.0, Math.Min(1.0, (acc[i] / tot - 0.30) / 0.40));
+                acc[i] = S(t);
+                sum += acc[i];
+            }
+            flowMean[layer] = sum / acc.Length;
+            return flowNoise[layer] = acc;
+        }
+
+        private static double S(double t) => t * t * (3 - 2 * t);
+
+        /// <summary>The mean of one flow sheet's texture (FlowNoise).</summary>
+        public static double FlowMean(int layer) { FlowNoise(layer); return flowMean[layer <= 0 ? 0 : 1]; }
+
+        /// <summary>Each sheet's line of travel meanders about its bearing (degrees either side, and the meander's period
+        /// in ticks): a texture panned along a fixed line comes back to itself whenever the line runs along the tile (a
+        /// steady wind along x or a diagonal: 333 ticks at Ordinary), and his look scene holds the wind steady toward +x.
+        /// The meander makes the path no line, so the layout does not loop (smoke_flow/far_ticks_show_a_different_layout).</summary>
+        public static readonly double[] FlowMeanderDeg = { 25.0, 20.0 };
+        public static readonly double[] FlowMeanderTicks = { 1700.0, 2600.0 };
+
+        /// <summary>The bearing (radians) a sheet travels at game tick `tick` under the wind (windVx, windVz), and its speed
+        /// in cells per tick: the puffs' speed times the sheet's share, off the wind by its skew and meander; at calm or a
+        /// breath, the floor speed on the sheet's own calm bearing (with the meander).</summary>
+        public static double FlowHeading(int layer, double windVx, double windVz, double tick, out double speed)
+        {
+            layer = layer <= 0 ? 0 : 1;
+            double strength = Math.Sqrt(windVx * windVx + windVz * windVz), bearing;
+            speed = strength * FlowCellsPerTickPerStrength * FlowSpeedShare[layer];
+            if (speed >= FlowCalmCellsPerTick)
+                bearing = Math.Atan2(windVz, windVx) + FlowSkewDeg[layer] * Math.PI / 180.0;
+            else
+            {
+                speed = FlowCalmCellsPerTick;
+                bearing = FlowCalmBearingDeg[layer] * Math.PI / 180.0;
+            }
+            return bearing + FlowMeanderDeg[layer] * Math.PI / 180.0 * Math.Sin(2.0 * Math.PI * tick / FlowMeanderTicks[layer]);
+        }
+
+        /// <summary>Move one sheet's pan (cells; it wraps at the tile) on from game tick `fromTick` by `ticks` ticks of the
+        /// map's weather wind (windVx, windVz: strength along x and z, RM_IgnitionTypes WindSample.Vx/.Vy). 0 ticks
+        /// (paused): no move. A long step is taken in pieces of at most 30 ticks (a tenth of the fastest meander's
+        /// quarter), each on its midpoint heading; each piece moves the whole sheet rigidly, so nothing ever re-rolls.</summary>
+        public static void FlowAdvance(ref double panX, ref double panZ, int layer, double windVx, double windVz, long fromTick, long ticks)
+        {
+            layer = layer <= 0 ? 0 : 1;
+            if (ticks <= 0) return;
+            double tile = FlowTileCells[layer], x = panX, z = panZ;
+            for (long done = 0; done < ticks;)
+            {
+                long step = Math.Min(30L, ticks - done);
+                double h = FlowHeading(layer, windVx, windVz, fromTick + done + 0.5 * step, out double speed);
+                x += speed * Math.Cos(h) * step;
+                z += speed * Math.Sin(h) * step;
+                done += step;
+            }
+            panX = Wrap(x, tile);
+            panZ = Wrap(z, tile);
+        }
+
+        private static double Wrap(double v, double p) { v %= p; return v < 0 ? v + p : v; }
+
+        /// <summary>A sheet's texture coordinate at map point (x, z): the tile laid in world space, so neighbouring sections
+        /// meet with no seam. The pan is applied as the material's texture offset (FlowOffset), not here.</summary>
+        public static double FlowUV(double coord, int layer) => coord / FlowTileCells[layer <= 0 ? 0 : 1];
+
+        /// <summary>The texture offset that shows a sheet panned by (panX, panZ) cells: the texel at a point is the one
+        /// that lay `pan` upwind of it.</summary>
+        public static void FlowOffset(double panX, double panZ, int layer, out double offU, out double offV)
+        {
+            double tile = FlowTileCells[layer <= 0 ? 0 : 1];
+            offU = Wrap(-panX / tile, 1.0);
+            offV = Wrap(-panZ / tile, 1.0);
+        }
+
+        /// <summary>A sheet's value at map point (x, z) under pan (panX, panZ): what the draw shows (FlowUV + FlowOffset,
+        /// bilinear, wrapping). The tests and the offline check read it; the GPU does the same sum.</summary>
+        public static double FlowAt(int layer, double x, double z, double panX, double panZ)
+        {
+            double[] t = FlowNoise(layer);
+            FlowOffset(panX, panZ, layer, out double ou, out double ov);
+            int n = FlowTexSize;
+            double fu = Wrap(FlowUV(x, layer) + ou, 1.0) * n - 0.5, fv = Wrap(FlowUV(z, layer) + ov, 1.0) * n - 0.5;
+            int iu = (int)Math.Floor(fu), iv = (int)Math.Floor(fv);
+            double tu = fu - iu, tv = fv - iv;
+            int u0 = ((iu % n) + n) % n, u1 = (u0 + 1) % n, v0 = ((iv % n) + n) % n, v1 = (v0 + 1) % n;
+            return (t[v0 * n + u0] * (1 - tu) + t[v0 * n + u1] * tu) * (1 - tv) + (t[v1 * n + u0] * (1 - tu) + t[v1 * n + u1] * tu) * tv;
+        }
+
+        /// <summary>The vertex opacity of one flow sheet over a cell of opacity a: half of it each (the texel multiplies it).</summary>
+        public static double FlowSheetAlpha(double a) => 0.5 * Math.Max(0.0, Math.Min(1.0, a));
+
+        /// <summary>The cloud quad's opacity under the two sheets, so the three together keep the cell's opacity a on
+        /// average: 1 - (1 - blob)(1 - sheet0 * mean0)(1 - sheet1 * mean1) = a. The flow moves the smoke's shading, never its
+        /// amount (breath, sight and the hover word read the one sample).</summary>
+        public static double BlobAlphaUnderFlow(double a)
+        {
+            if (!(a > 0)) return 0.0;
+            double s = FlowSheetAlpha(a), keep = (1 - s * FlowMean(0)) * (1 - s * FlowMean(1));
+            return Math.Max(0.0, Math.Min(1.0, 1.0 - (1.0 - a) / keep));
+        }
+
+        /// <summary>The least the cloud under the sheets may show of a material, where both sheets read clear: tar's bank
+        /// opacity (his words at the second look, 2026-12-05, "tar smoke really should be extremely black at all times": the
+        /// flow's clear gaps must not thin tar to a grey veil; the sheets only darken it), none for the other smokes.</summary>
+        public static double FlowFloorOf(int material) =>
+            material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar) ? WispAlphaOf(material) : 0.0;
+
+        /// <summary>BlobAlphaUnderFlow with a floor: never under min(a, floor) (FlowFloorOf).</summary>
+        public static double BlobAlphaUnderFlow(double a, double floor) =>
+            Math.Max(BlobAlphaUnderFlow(a), Math.Min(Math.Max(0.0, a), Math.Max(0.0, floor)));
 
         /// <summary>The part of a quad that lies in a section rectangle [rx1, rx2) x [rz1, rz2), with the texture coordinates of
         /// that part (u0..u1, v0..v1 across x and z). False when nothing of the quad lies in it.</summary>

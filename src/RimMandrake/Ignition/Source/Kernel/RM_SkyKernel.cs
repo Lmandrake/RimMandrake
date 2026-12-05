@@ -71,6 +71,26 @@ namespace RimMandrake.Ignition
             bo = b + (tb * lum - b) * a;
         }
 
+        /// <summary>How far the sky tint moves the map's light: the largest change it makes to a channel of white light
+        /// (0 none .. 0.84 at full red). The tint pulls toward amber's blue (0.28) first, so the blue channel moves most.</summary>
+        public static double TintShift(double redness)
+        {
+            Tint(1.0, 1.0, 1.0, redness, out double r, out double g, out double b);
+            return Math.Max(Math.Abs(1.0 - r), Math.Max(Math.Abs(1.0 - g), Math.Abs(1.0 - b)));
+        }
+
+        /// <summary>The sky sign comes on when the tint moves a channel of the light this far: about the step in a colour
+        /// that the eye can just tell (Weber fraction about 1 to 2%). Display constant (from that textbook step), not a bar.</summary>
+        public const double PallSignOn = 0.02;
+        /// <summary>The sign goes off when the tint is back under this: half the on step, so a pall that hovers at the
+        /// edge does not blink the sign on and off at each sky step.</summary>
+        public const double PallSignOff = 0.01;
+
+        /// <summary>Is the sky sign shown (the "smoky sky" condition in the list at the top right, as vanilla shows a
+        /// volcanic winter or a toxic fallout)? No hue change without a sign (his second look, 2026-12-05: "the whole map
+        /// turned grey in hue with no sign"). shown: whether it is shown now (the hysteresis).</summary>
+        public static bool PallSign(double redness, bool shown) => TintShift(redness) >= (shown ? PallSignOff : PallSignOn);
+
         /// <summary>The sunlight on one cell's ground, pulled toward amber then red by the smoke over that cell (its own
         /// CellCover, 0 clear .. 1 opaque): under a thick local bank the light goes red, the clear ground beside it keeps its
         /// colour (plan.md §Red sun, "along the light path"). No sunlight (roofed, shaded, night): none. Red sun off: none.</summary>

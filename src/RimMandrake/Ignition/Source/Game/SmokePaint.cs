@@ -55,26 +55,160 @@ namespace RimMandrake.Ignition
             if (Mathf.Abs(b - brightness) < 0.01f) return;
             brightness = b;
             if (mat != null) mat.color = new Color(b, b, b, 1f);
+            for (int j = 0; j < 2; j++) if (sheetMat[j] != null) sheetMat[j].color = new Color(b, b, b, 1f);
         }
+
+        // ---- the flow (his second look, 2026-12-05: "unchanging"): two soft noise sheets over the smoky cells, panned with
+        // the wind every frame by the material's texture offset (RM_SmokePaint.Flow*), so the billows drift and re-form
+        // between rebuilds; the cloud quads under them keep the cell's opacity on average (BlobAlphaUnderFlow)
+        private static readonly Material[] sheetMat = new Material[2];
+        private static readonly double[] panX = new double[2], panZ = new double[2];
+        private static int panTick = -1;
+
+        private static Material SheetMat(int layer)
+        {
+            if (sheetMat[layer] != null) return sheetMat[layer];
+            int n = RM_SmokePaint.FlowTexSize;
+            double[] noise = RM_SmokePaint.FlowNoise(layer);
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Bilinear, name = "RM_IgnitionSmokeFlow" + layer };
+            var px = new Color32[n * n];
+            for (int i = 0; i < px.Length; i++) px[i] = new Color32(255, 255, 255, (byte)Math.Round(255 * noise[i]));
+            tex.SetPixels32(px);
+            tex.Apply(true, true);
+            var m = new Material(ShaderDatabase.TransparentPostLight) { name = "RM_IgnitionSmokeFlow" + layer, mainTexture = tex };
+            m.renderQueue = RM_SmokePaint.RenderQueue;
+            m.color = new Color(brightness, brightness, brightness, 1f);
+            ApplyPan(m, layer);
+            return sheetMat[layer] = m;
+        }
+
+        private static void ApplyPan(Material m, int layer)
+        {
+            RM_SmokePaint.FlowOffset(panX[layer], panZ[layer], layer, out double ou, out double ov);
+            m.mainTextureOffset = new Vector2((float)ou, (float)ov);
+        }
+
+        /// <summary>Pan the two sheets by the game ticks since the last frame (paused: none) under the map's weather wind.
+        /// Called every frame from MapComponentUpdate.</summary>
+        public static void UpdateFlow(WindSample wind)
+        {
+            int now = Find.TickManager?.TicksGame ?? 0;
+            if (panTick < 0 || now < panTick || now - panTick > 60000) panTick = now;   // a load or a jump: start here
+            long dt = now - panTick;
+            if (dt <= 0) return;
+            for (int j = 0; j < 2; j++)
+            {
+                RM_SmokePaint.FlowAdvance(ref panX[j], ref panZ[j], j, wind.Vx, wind.Vy, panTick, dt);
+                if (sheetMat[j] != null) ApplyPan(sheetMat[j], j);
+            }
+            panTick = now;
+        }
+
+        // per rebuild: the section and its ring, each cell's paint (index (z - minZ + 1) * w + (x - minX + 1))
+        private static int[] bufM1 = new int[0], bufM2 = new int[0];
+        private static double[] bufA1 = new double[0], bufA2 = new double[0];
+        private static readonly System.Diagnostics.Stopwatch watch = new System.Diagnostics.Stopwatch();
 
         public override void Regenerate()
         {
             ClearSubMeshes(MeshParts.All);
             RM_IgnitionMapComponent comp = RM_IgnitionMapComponent.Of(Map);
             if (comp == null || comp.smokeHead == null || !RM_IgnitionSettings.smokeAndVentilationEnabled) return;
+            watch.Restart();
             float altitude = AltitudeLayer.Gas.AltitudeFor();
             CellRect own = section.CellRect;
+            int w = own.Width + 2, h = own.Height + 2;
+            if (bufM1.Length < w * h) { bufM1 = new int[w * h]; bufM2 = new int[w * h]; bufA1 = new double[w * h]; bufA2 = new double[w * h]; }
             LayerSubMesh sm = GetSubMesh(Mat);
+            bool any = false;
             // this section's cells and one ring around it, row by row (the one global order), each cloud clipped here
             for (int z = own.minZ - 1; z <= own.maxZ + 1; z++)
                 for (int x = own.minX - 1; x <= own.maxX + 1; x++)
                 {
+                    int b = (z - own.minZ + 1) * w + (x - own.minX + 1);
+                    bufM1[b] = bufM2[b] = -1; bufA1[b] = bufA2[b] = 0;
                     if (!comp.InBounds(x, z)) continue;
                     if (!CellPaint(comp, x, z, out int m1, out double a1, out int m2, out double a2)) continue;
-                    AddCloud(sm, x, z, own, altitude, ColorOf(m1, a1));
-                    if (a2 > 0) AddCloud(sm, x, z, own, altitude, ColorOf(m2, a2));
+                    bufM1[b] = m1; bufA1[b] = a1; bufM2[b] = m2; bufA2[b] = a2;
+                    any = true;
+                    // the cloud under the sheets keeps the cell's opacity on average (RM_SmokePaint.BlobAlphaUnderFlow)
+                    double op = a1 + a2, floor = (a1 * RM_SmokePaint.FlowFloorOf(m1) + a2 * RM_SmokePaint.FlowFloorOf(m2)) / Math.Max(op, 1e-9);
+                    double keep = op > 0 ? RM_SmokePaint.BlobAlphaUnderFlow(op, floor) / op : 0.0;
+                    AddCloud(sm, x, z, own, altitude, ColorOf(m1, a1 * keep));
+                    if (a2 > 0) AddCloud(sm, x, z, own, altitude, ColorOf(m2, a2 * keep));
                 }
-            if (sm.verts.Count > 0) sm.FinalizeMesh(MeshParts.All);
+            int blobVerts = sm.verts.Count;
+            if (blobVerts > 0) sm.FinalizeMesh(MeshParts.All);
+            long blobTicks = watch.ElapsedTicks;
+            int flowVerts = 0;
+            if (any)
+                for (int j = 0; j < 2; j++)
+                {
+                    LayerSubMesh fm = GetSubMesh(SheetMat(j));
+                    AddSheet(fm, own, w, altitude, j);
+                    flowVerts += fm.verts.Count;
+                    if (fm.verts.Count > 0) fm.FinalizeMesh(MeshParts.All);
+                }
+            watch.Stop();
+            comp.paintRebuilds++;
+            comp.paintBlobVerts += blobVerts;
+            comp.paintFlowVerts += flowVerts;
+            comp.paintBlobMs += (float)(blobTicks * 1000.0 / System.Diagnostics.Stopwatch.Frequency);
+            comp.paintFlowMs += (float)((watch.ElapsedTicks - blobTicks) * 1000.0 / System.Diagnostics.Stopwatch.Frequency);
+        }
+
+        /// <summary>One flow sheet over this section's cells: a cell-sized quad per cell that touches smoke, each corner's
+        /// opacity the mean sheet opacity (RM_SmokePaint.FlowSheetAlpha) of the four cells that meet there and its colour
+        /// theirs weighted by opacity, so the sheet fades out at the plume's edge and meets the next section with no seam;
+        /// texture coordinates in world space (RM_SmokePaint.FlowUV), panned by the material's offset.</summary>
+        private static void AddSheet(LayerSubMesh sm, CellRect own, int w, float altitude, int layer)
+        {
+            var ca = new double[4];
+            var cc = new Color32[4];
+            for (int z = own.minZ; z <= own.maxZ; z++)
+                for (int x = own.minX; x <= own.maxX; x++)
+                {
+                    bool lit = false;
+                    for (int k = 0; k < 4; k++)
+                    {
+                        int cx = x + (k == 2 || k == 3 ? 1 : 0), cz = z + (k == 1 || k == 2 ? 1 : 0);   // corners in AddCloud's order
+                        double sa = 0, r = 0, g = 0, bl = 0, wsum = 0;
+                        for (int dz = -1; dz <= 0; dz++)
+                            for (int dx = -1; dx <= 0; dx++)
+                            {
+                                int b = (cz + dz - own.minZ + 1) * w + (cx + dx - own.minX + 1);
+                                double a1 = bufA1[b], a2 = bufA2[b], op = a1 + a2;
+                                if (!(op > 0)) continue;
+                                sa += RM_SmokePaint.FlowSheetAlpha(op);
+                                RM_SmokePaint.ColorOf(bufM1[b], out double r1, out double g1, out double b1);
+                                r += a1 * r1; g += a1 * g1; bl += a1 * b1; wsum += a1;
+                                if (a2 > 0)
+                                {
+                                    RM_SmokePaint.ColorOf(bufM2[b], out double r2, out double g2, out double b2);
+                                    r += a2 * r2; g += a2 * g2; bl += a2 * b2; wsum += a2;
+                                }
+                            }
+                        ca[k] = sa / 4.0;
+                        if (ca[k] > 0) lit = true;
+                        cc[k] = wsum > 0
+                            ? new Color32((byte)Math.Round(255 * r / wsum), (byte)Math.Round(255 * g / wsum), (byte)Math.Round(255 * bl / wsum),
+                                          (byte)Math.Round(255 * Math.Min(1.0, ca[k])))
+                            : new Color32(0, 0, 0, 0);
+                    }
+                    if (!lit) continue;
+                    int v = sm.verts.Count;
+                    sm.verts.Add(new Vector3(x, altitude, z));
+                    sm.verts.Add(new Vector3(x, altitude, z + 1));
+                    sm.verts.Add(new Vector3(x + 1, altitude, z + 1));
+                    sm.verts.Add(new Vector3(x + 1, altitude, z));
+                    sm.uvs.Add(new Vector3((float)RM_SmokePaint.FlowUV(x, layer), (float)RM_SmokePaint.FlowUV(z, layer), 0f));
+                    sm.uvs.Add(new Vector3((float)RM_SmokePaint.FlowUV(x, layer), (float)RM_SmokePaint.FlowUV(z + 1, layer), 0f));
+                    sm.uvs.Add(new Vector3((float)RM_SmokePaint.FlowUV(x + 1, layer), (float)RM_SmokePaint.FlowUV(z + 1, layer), 0f));
+                    sm.uvs.Add(new Vector3((float)RM_SmokePaint.FlowUV(x + 1, layer), (float)RM_SmokePaint.FlowUV(z, layer), 0f));
+                    for (int k = 0; k < 4; k++) sm.colors.Add(cc[k]);
+                    sm.tris.Add(v); sm.tris.Add(v + 1); sm.tris.Add(v + 2);
+                    sm.tris.Add(v); sm.tris.Add(v + 2); sm.tris.Add(v + 3);
+                }
         }
 
         private static Color32 ColorOf(int material, double alpha)
@@ -108,7 +242,8 @@ namespace RimMandrake.Ignition
             double thick = s1 * RM_SmokePaint.Thickness(m1) + s2 * RM_SmokePaint.Thickness(m2);
             double maxA = s1 * RM_SmokePaint.MaxAlphaOf(m1) + s2 * RM_SmokePaint.MaxAlphaOf(m2);
             // thin smoke paints as sparse wisps (his early look: "diffuse out and sparsify"), the mean kept
-            double op = RM_SmokePaint.Wisp(RM_SmokePaint.Opacity(shown, thick, maxA), x, z);
+            double wispA = s1 * RM_SmokePaint.WispAlphaOf(m1) + s2 * RM_SmokePaint.WispAlphaOf(m2);
+            double op = RM_SmokePaint.Wisp(RM_SmokePaint.Opacity(shown, thick, maxA), x, z, wispA);
             a1 = op * s1;
             a2 = m2 != m1 ? op * s2 : 0.0;
             return a1 > 0 || a2 > 0;

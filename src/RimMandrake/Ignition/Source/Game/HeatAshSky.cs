@@ -430,6 +430,26 @@ namespace RimMandrake.Ignition
                     if (c.InBounds(map)) shadedCells.Add(Idx(c));
         }
 
+        /// <summary>The sky sign: while the pall tints the map's light enough to see (RM_SkyKernel.PallSign), the "smoky
+        /// sky" condition stands in the list at the top right, as vanilla shows a volcanic winter; it ends when the tint
+        /// clears. No hue change without a sign (his second look, 2026-12-05).</summary>
+        private void UpdateSkySign()
+        {
+            GameConditionDef def = DefDatabase<GameConditionDef>.GetNamedSilentFail(GameCondition_RM_SmokySky.DefName);
+            if (def == null || map.gameConditionManager == null) return;
+            var cond = map.gameConditionManager.GetActiveCondition(def) as GameCondition_RM_SmokySky;
+            bool shown = cond != null && !cond.Cleared;
+            bool want = RM_SkyKernel.PallSign(skyRedness, shown);
+            if (want == shown) return;
+            if (want)
+            {
+                var made = (GameCondition_RM_SmokySky)GameConditionMaker.MakeCondition(def);
+                made.Permanent = true;   // it lasts while the smoke does: this map component ends it
+                map.gameConditionManager.RegisterCondition(made);
+            }
+            else cond.Cleared = true;   // the manager ends it at its next tick (Expired)
+        }
+
         private void TickSky(int t)
         {
             if (t % SkyStepTicks != 0) return;
@@ -447,6 +467,7 @@ namespace RimMandrake.Ignition
             }
             palDensity = (float)RM_SkyKernel.PallCover(skyColumn, Width, Height);   // the pall's cover of the map's sky
             skyRedness = (float)RM_SkyKernel.Redness(palDensity, S);
+            UpdateSkySign();
             for (int i = 0; i < N; i++)
             {
                 TerrainDef ter = map.terrainGrid.TerrainAt(i);
@@ -586,6 +607,27 @@ namespace RimMandrake.Ignition
             Map m = MapOf(__instance);
             if (m == null || !RM_IgnitionSettings.redSunEnabled) return;
             RM_IgnitionMapComponent.Of(m)?.TintSky(ref __result);
+        }
+    }
+
+    /// <summary>The sky sign: smoke over the map tints its daylight (RM_SkyKernel.Tint). Registered and ended by the map
+    /// component (UpdateSkySign); no effect of its own: the tint is HeatAshSky's.</summary>
+    public class GameCondition_RM_SmokySky : GameCondition
+    {
+        public const string DefName = "RM_SmokySky";
+        /// <summary>Set when the tint has cleared: the manager ends the condition at its next tick.</summary>
+        public bool Cleared;
+
+        public override bool Expired => Cleared;
+
+        public override string Description
+        {
+            get
+            {
+                var comp = SingleMap?.GetComponent<RM_IgnitionMapComponent>();
+                if (comp == null) return base.Description;
+                return base.Description + "\n\n" + "Smoke covers about " + (comp.palDensity * 100f).ToString("0.#") + "% of the sky over this map.";
+            }
         }
     }
 }

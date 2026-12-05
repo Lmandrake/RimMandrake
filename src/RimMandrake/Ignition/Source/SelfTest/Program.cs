@@ -49,6 +49,7 @@ namespace RimMandrake.Ignition.SelfTest
             if (Run("black")) BlackTests.Run(runner);
             if (Run("blast")) BlastTests.Run(runner);
             if (Run("sky")) SkyTests.Run(runner);
+            if (Run("smoke_flow")) SmokeFlowTests.Run(runner);
             if (Run("breathing_lane")) BreathingLaneTests.Run(runner);
 
             int total = runner.Passed + runner.Failed;
