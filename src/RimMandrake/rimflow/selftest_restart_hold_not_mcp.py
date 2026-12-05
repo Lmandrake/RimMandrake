@@ -4,6 +4,7 @@
 Page: design/specs/2026-12-04-restart-hold-not-mcp/boundary.md. Item: RIMMANDRAKE_FIX_RESTART_HOLD_COUNTS_MCP_SERVERS_AS_COMMANDS.
 Each test reads the real seat_restart.background_commands / background_holds against a fake process table."""
 import os
+import shlex
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -18,7 +19,7 @@ def _fake_proc(root):
         with open(os.path.join(d, "stat"), "w") as f:
             f.write("%d (x y) S %d 0 0\n" % (pid, ppid))
         with open(os.path.join(d, "cmdline"), "wb") as f:
-            f.write(cmd.replace(" ", "\0").encode())
+            f.write("\0".join(shlex.split(cmd)).encode())
         with open(os.path.join(d, "environ"), "wb") as f:
             f.write(env.encode())
     return proc
@@ -57,9 +58,14 @@ def t_hold_line_names_command_and_why():
     held = SR.background_holds(300, root)
     check(len(held) == 1 and "./publish -m x" in held[0] and "CLAUDE_CODE_SHELL" in held[0],
           "an exec'd command is named whole, with the environ that made it count (%s)" % held)
-    proc(302, 300, "/usr/bin/zsh -c source /h/.claude/shell-snapshots/s.sh && eval sleep 600", env=BASH_ENV)
+    proc(302, 300, "/usr/bin/zsh -c 'source /h/.claude/shell-snapshots/s.sh && eval sleep 600'",
+         env="HOME=/home/x\0")
     held = SR.background_holds(300, root)
-    check("sleep 600" in held[0] and "shell snapshot" in held[0], "a shell is named by its body and its snapshot (%s)" % held)
+    reasons = [reason for line in held for reason in line.split("; ")]
+    check(any("`./publish -m x`" in reason and "CLAUDE_CODE_SHELL" in reason for reason in reasons),
+          "the exec'd command keeps its environ reason beside a shell (%s)" % held)
+    check(any("`sleep 600`" in reason and "shell snapshot" in reason for reason in reasons),
+          "a shell with only the snapshot marker is named by its body and its snapshot (%s)" % held)
 
 
 
