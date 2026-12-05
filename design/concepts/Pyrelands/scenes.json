@@ -1235,6 +1235,20 @@
      "note": "baked wilting, withered or dead look of the shipped grass under a roof (bar roofed_grass_declines_visibly; wither_look_gen.py, 29a624db2c and bfd82bde52), kept by an art judge that did not make it; the in-game blind judge of row rgd_6 read the ember grass sets as wilting, then dead"
     },
     {
+     "tex": "Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant",
+     "added": "2026-12-05",
+     "judge": "accept infrastructure/state/delegated/2026-12-04/RM_FireWasp__variant__rc3.json",
+     "item": null,
+     "note": "colour variant made by program from the adult's kept views (xart_recolour.py), wired as the kind's alternateGraphic at 6932d1552f (EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN); ACCEPT by the art_eval judge (Opus then GPT), which did not make it"
+    },
+    {
+     "tex": "Things/Pawn/Animal/Pyrelands/FurnaceBeast/FurnaceBeast_GiantVariant",
+     "added": "2026-12-05",
+     "judge": "accept infrastructure/state/delegated/2026-12-04/RM_FurnaceBeast__variant__rc3.json",
+     "item": null,
+     "note": "colour variant made by program from the adult's kept views (xart_recolour.py), wired as the kind's alternateGraphic at 6932d1552f (EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN); ACCEPT by the art_eval judge (Opus then GPT), which did not make it"
+    },
+    {
      "text": "RM_PristineFirehawkCrestfeather label and description; RM_FurnaceHideBank label and description; the RM_FireHawkSighted letter's keyed text",
      "added": "2026-11-11 to 2026-11-14",
      "judge": null,
