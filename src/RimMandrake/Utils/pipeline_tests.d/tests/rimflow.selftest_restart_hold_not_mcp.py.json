@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_restart_hold_not_mcp.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/rimflow/seat_restart.py",
+    "src/RimMandrake/rimflow/selftest_seat_restart.py"
+  ],
+  "_why": "an MCP server of a window never holds its restart (RIMMANDRAKE_FIX_RESTART_HOLD_COUNTS_MCP_SERVERS_AS_COMMANDS)"
+}

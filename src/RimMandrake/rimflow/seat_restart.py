@@ -2646,7 +2646,9 @@ def background_commands(pid, proc="/proc"):
     and a hook, an MCP server and the window itself do not; environ survives exec. A window that itself inherited the
     variable (launched from another window's Bash) cannot tell by it, and keeps the cmdline marker alone.
     MEASURED 2026-11-20: a hook now carries the variable too (the asyncRewake Stop hook run_end_wake.py held the
-    Conductor over its hard limit for 4 h), so a child that runs a `.claude/hooks/` file is never a background command."""
+    Conductor over its hard limit for 4 h), so a child that runs a `.claude/hooks/` file is never a background command.
+    MEASURED 2026-12-04: an MCP server of the window now carries the variable too (the two RimSage stdio.ts servers held
+    a Conductor restart for over 3 h), so an MCP server, known by its environ, is never one: _bash_tool_env."""
     out = []
     try:
         names = os.listdir(proc)
@@ -2669,7 +2671,7 @@ def background_commands(pid, proc="/proc"):
             with open(os.path.join(proc, name, "cmdline"), "rb") as f:
                 cmd = f.read()
             mine = b"shell-snapshots/" in cmd or (by_env and b"/.claude/hooks/" not in cmd
-                                                   and _has_env_mark(os.path.join(proc, name, "environ")))
+                                                   and _bash_tool_env(os.path.join(proc, name, "environ")))
         except FileNotFoundError:        # it ended between the listing and the read
             continue
         except ProcessLookupError:
@@ -2684,18 +2686,49 @@ def background_commands(pid, proc="/proc"):
 BASH_TOOL_ENV_MARK = b"CLAUDE_CODE_SHELL="
 
 
+MCP_SERVER_ENV_MARK = b"CLAUDE_CODE_LAUNCHED_BY_SESSION_IDS="
+BASH_TOOL_OWN_MARK = b"CLAUDE_PID="
+
+
+def _bash_tool_env(path):
+    """-> True when the process's environ is a Bash-tool shell's: it holds the Bash tool's variable and is not an MCP
+    server's. MEASURED 2026-12-04 on 10 live MCP servers and 4 live Bash-tool shells of 5 windows: an MCP server carries
+    CLAUDE_CODE_LAUNCHED_BY_SESSION_IDS and no CLAUDE_PID; a Bash-tool shell carries CLAUDE_PID and not the other.
+    Both marks must read MCP to drop a child, so a harness change to either keeps today's hold. Raises OSError unread."""
+    with open(path, "rb") as f:
+        env = f.read().split(b"\0")
+    if not any(v.startswith(BASH_TOOL_ENV_MARK) for v in env):
+        return False
+    mcp = any(v.startswith(MCP_SERVER_ENV_MARK) for v in env) and not any(v.startswith(BASH_TOOL_OWN_MARK) for v in env)
+    return not mcp
+
+
 def _has_env_mark(path):
     """-> True when the process's initial environment holds the Bash tool's variable. Raises OSError unread."""
     with open(path, "rb") as f:
         return any(v.startswith(BASH_TOOL_ENV_MARK) for v in f.read().split(b"\0"))
 
 
-def background_holds(pid):
-    """Every window's: a kill must not cut off a command the window left running (a Conductor's goodbye included)."""
-    bg = background_commands(pid) if pid else []
+def background_holds(pid, proc="/proc"):
+    """Every window's: a kill must not cut off a command the window left running (a Conductor's goodbye included).
+    The reason line names each command and why it counts, so a wrong count is seen at once."""
+    bg = (background_commands(pid, proc) if proc != "/proc" else background_commands(pid)) if pid else []
     if bg is None:
         return ["background commands UNMEASURED"]
-    return ["background command(s) running: %s" % "; ".join("pid %d %s" % (p, _cmdline(p)) for p in bg)] if bg else []
+    return ["background command(s) running: %s" % "; ".join("pid %d %s (%s)" % (p, _cmdline(p, proc), _why_counts(p, proc))
+                                                         for p in bg)] if bg else []
+
+
+def _why_counts(pid, proc="/proc"):
+    """-> why the child counts as a background command: the marker that matched."""
+    try:
+        with open(os.path.join(proc, str(pid), "cmdline"), "rb") as f:
+            if b"shell-snapshots/" in f.read():
+                return "counts: its command line sources the Bash tool's shell snapshot"
+    except OSError:
+        return "counts: matched when listed, gone now"
+    return "counts: its environ carries the Bash tool's CLAUDE_CODE_SHELL, and not an MCP server's marks" \
+        " (CLAUDE_CODE_LAUNCHED_BY_SESSION_IDS without CLAUDE_PID)"
 
 
 def _cmdline(pid, proc="/proc"):
@@ -2705,7 +2738,10 @@ def _cmdline(pid, proc="/proc"):
             argv = [a.decode("utf-8", "replace") for a in f.read().split(b"\0") if a]
     except OSError:
         return "(gone)"
-    body = argv[-1] if argv else ""
+    if len(argv) >= 3 and argv[-2] == "-c":     # a shell's `-c <body>`: the body is the command
+        body = argv[-1]
+    else:                                       # a command that exec'd: every argument, not only the last
+        body = " ".join(argv)
     body = body.split("&& eval ", 1)[-1] if "&& eval " in body else body
     return "`%s`" % " ".join(body.split())
 

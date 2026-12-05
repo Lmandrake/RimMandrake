@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""selftest_restart_hold_not_mcp.py - an MCP server of a window never holds its restart; the hold line names why.
+
+Page: design/specs/2026-12-04-restart-hold-not-mcp/boundary.md. Item: RIMMANDRAKE_FIX_RESTART_HOLD_COUNTS_MCP_SERVERS_AS_COMMANDS.
+Each test reads the real seat_restart.background_commands / background_holds against a fake process table."""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import selftest_seat_restart as T  # noqa: E402  (sets RM_DISPATCHER_STATE to its temp dir before dispatcher loads)
+from selftest_seat_restart import SR, check  # noqa: E402
+
+
+def _fake_proc(root):
+    def proc(pid, ppid, cmd, env):
+        d = os.path.join(root, str(pid))
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "stat"), "w") as f:
+            f.write("%d (x y) S %d 0 0\n" % (pid, ppid))
+        with open(os.path.join(d, "cmdline"), "wb") as f:
+            f.write(cmd.replace(" ", "\0").encode())
+        with open(os.path.join(d, "environ"), "wb") as f:
+            f.write(env.encode())
+    return proc
+
+
+SHELL_ENV = "HOME=/home/x\0CLAUDECODE=1\0CLAUDE_CODE_SHELL=/bin/bash\0"
+# the environ of an MCP server and of a Bash-tool shell, as read live on 2026-12-04 (10 servers, 4 shells, 5 windows)
+MCP_ENV = SHELL_ENV + "CLAUDE_PROJECT_DIR=/home/x/rm\0CLAUDE_CODE_LAUNCHED_BY_SESSION_IDS=abc\0"
+BASH_ENV = SHELL_ENV + "CLAUDE_PID=200\0CLAUDE_CODE_EXECPATH=/x/claude\0"
+
+
+def t_mcp_server_never_holds_a_restart():
+    """RIMMANDRAKE_FIX_RESTART_HOLD_COUNTS_MCP_SERVERS_AS_COMMANDS: the window's two RimSage stdio.ts MCP servers carry
+    CLAUDE_CODE_SHELL now, and held a Conductor restart for over 3 h on 2026-12-04."""
+    root = os.path.join(T.TMP, "proc-mcp")
+    proc = _fake_proc(root)
+    proc(200, 1, "claude", env="HOME=/home/x\0")
+    proc(201, 200, "/home/x/.bun/bin/bun run /home/x/checkout/RimSage16/src/stdio.ts", env=MCP_ENV)
+    proc(202, 200, "/home/x/.bun/bin/bun run /home/x/checkout/RimSage17/src/stdio.ts", env=MCP_ENV)
+    got = SR.background_commands(200, root)
+    check(got == [], "the window's MCP servers that carry the env mark are no background command (%s)" % got)
+    check(SR.background_holds(200, root) == [], "two MCP servers alone hold no restart")
+    proc(203, 200, "./publish -m x", env=BASH_ENV)
+    got = SR.background_commands(200, root)
+    check(got == [203], "a real Bash-tool command beside them still holds (%s)" % got)
+    proc(204, 200, "python3 serve.py", env=MCP_ENV + "CLAUDE_PID=200\0")
+    got = SR.background_commands(200, root)
+    check(got == [203, 204], "a child with CLAUDE_PID is never dropped as an MCP server (%s)" % got)
+
+
+def t_hold_line_names_command_and_why():
+    root = os.path.join(T.TMP, "proc-why")
+    proc = _fake_proc(root)
+    proc(300, 1, "claude", env="HOME=/home/x\0")
+    proc(301, 300, "./publish -m x", env=BASH_ENV)
+    held = SR.background_holds(300, root)
+    check(len(held) == 1 and "./publish -m x" in held[0] and "CLAUDE_CODE_SHELL" in held[0],
+          "an exec'd command is named whole, with the environ that made it count (%s)" % held)
+    proc(302, 300, "/usr/bin/zsh -c source /h/.claude/shell-snapshots/s.sh && eval sleep 600", env=BASH_ENV)
+    held = SR.background_holds(300, root)
+    check("sleep 600" in held[0] and "shell snapshot" in held[0], "a shell is named by its body and its snapshot (%s)" % held)
+
+
+
+def main():
+    for fn in (t_mcp_server_never_holds_a_restart, t_hold_line_names_command_and_why):
+        fn()
+    print("\n%s: %d failure(s)" % ("FAIL" if T.FAILS else "PASS", len(T.FAILS)))
+    return 1 if T.FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

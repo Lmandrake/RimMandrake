@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-04-restart-hold-not-mcp/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_restart_hold_not_mcp.py"
+}
