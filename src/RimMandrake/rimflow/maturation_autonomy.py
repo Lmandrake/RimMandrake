@@ -138,7 +138,7 @@ LAUNCH = {"launch", "launched", "would_launch"}
 # (RIMMANDRAKE_HONOUR_CONDUCTOR_HOLD_ROAD_BACK_FIXER_IGNORED_IT)
 HOLDS = {"held"}
 PLANNED = {"pipeline_paused", "disabled", "designer_first_run"}     # a stop someone chose: class planned, never an alarm
-STEWARD_ON = {"hand_step", "ready", "exit_met", "exit_not_met"}
+STEWARD_ON = {"hand_step", "ready", "exit_met", "exit_not_met", "batch_fix"}
 OWNER_STAGES = {"his_walk": "his live walk (Stage 8): the version passes on his words alone"}
 # A passed version rests (spec: "pass record written; the mod rests"). Nothing here opens its next version: the version
 # opens only on his answer to the scope proposal page, which the Conductor brings him (owner 2026-11-26,
@@ -986,7 +986,7 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
         # the in-game queue: a visit owed waits its turn by first-seen time
         if row.get("stage") == "in_game" and f.get("owed") == "run" and dec not in LAUNCH:
             queue.setdefault(mod, now)
-        elif dec in LAUNCH or f.get("owed") != "run":
+        elif dec in LAUNCH or f.get("owed") not in ("run", "fix"):     # a batch fix keeps the visit's place
             queue.pop(mod, None)
         _mark_worked(s, ver, row.get("stage"), f.get("live_units"), now, f.get("ended_runs"))
         # a Conductor hold reads no Designer state either: no stop route may launch past it
@@ -1578,6 +1578,12 @@ def _road_back(s, row, open_items, now=None, moved=False, endings=None, cfg=None
                            todo[0]["id"], len(items), " or ".join(ids)))
             if rb.get("from") == "his_walk":    # his finding: never dropped as a wrong check (walk-result page)
                 row.update(fix_for="walk", walk_result=rb.get("walk_result"), walk_group=walk_group(rb, todo[0]["id"]))
+            elif rb.get("from") == "in_game" and len(todo) > 1:
+                # the faults an in-game visit sent back are fixed together in ONE run before the next judging (owner,
+                # 2026-12-05; design/specs/2026-12-05-batch-fix-before-counted-pass/boundary.md)
+                row.update(fix_items=[x["id"] for x in todo],
+                           why="road-back items %s (of %d open, caused by %s) get ONE fixer run that fixes them all" % (
+                               ", ".join(x["id"] for x in todo), len(items), " or ".join(ids)))
             return True
         # a spent item whose window is `owner` waits for his act, not a pipeline one: it holds the next cycle or visit
         # only when a failed line of the visit cites it (a bar rests on it) or the visit record was not read
@@ -1852,7 +1858,7 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
                        "blind_challenge --conductor-decision \"...\" un-pauses it)" % mod)
             return
         key, after = _after_road_backs(s, "%s|%s|%s|%s|%s" % (ver, stage, dec, n, _h(row.get("refused_ids") or
-                                                                                      row.get("why"))))
+                                                                                      row.get("open_set") or row.get("why"))))
         _steward(row, dec, key, row.get("why"), row.get("need") or row.get("why"))
         if after:
             row["road_back_after"] = after
@@ -2384,7 +2390,7 @@ def steward_brief(root, mod, row):
                         "it on a free game. If the reading says only "
                         "fresh readers of mod fixes are owed, you are that reader (the rule below): read each fix once, "
                         "write the reviews, and when the reading then reads met, advance. The tick runs a pilot mod's "
-                        "holder on all the items first (any other mod: one fixer per item), and the next visit or cycle "
+                        "holder on all the items first (any other mod: one fixer takes ALL the items an in-game visit sends back, one per item after a blind cycle), and the next visit or cycle "
                         "when they close.%s" % (
                             "in-game visit" if row.get("stage") == "in_game" else "blind cycle",
                             "advance --to offline_build for a mod wrong line, or --to blind_challenge when every line "
@@ -2392,6 +2398,22 @@ def steward_brief(root, mod, row):
                             "or --to in_game when every such line is game-only; see below"
                             if row.get("stage") == "in_game" else "advance --to blind_challenge opens the next cycle",
                             "\n\n" + STAGE6_ROAD if row.get("stage") == "in_game" else ""),
+        "batch_fix": "The mod's next in-game visit cannot start its counted pass: its open set is not empty (%s). "
+                     "Fix ALL of it in this one run, test first, before any judging (owner, 2026-12-05: \"gather more "
+                     "than one fault, then sit and fix them ALL at the same time before the next judging\"):\n"
+                     "- each open ticket: fix it, test first (red on today's code, green after), and close it with "
+                     "the sha (`rimflow close <ID> --sha <sha>`); one that is not the mod's, or needs his act, you "
+                     "place or say so on the item, never leave silent;\n"
+                     "- his early look's findings: fix each point, test first, then record it: `python3 "
+                     "src/RimMandrake/rimflow/early_look.py resolve %s --sha <sha> --why \"what each point got\"`;\n"
+                     "- a mod fix that owes a fresh read: you did not write it, so read it: `python3 "
+                     "src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <paths>`, and record the review it asks "
+                     "for; a fix you make in this run is read by a fresh reader you do not brief with your verdict.\n"
+                     "Re-prove only what you changed; never re-run the whole suite for one fix. Land with ./publish. "
+                     "The visit then runs only the scenes your change touches (`python3 "
+                     "src/RimMandrake/rimflow/build_match.py check %s` names them and why); nothing else is judged "
+                     "again. Do not launch the visit yourself: the tick does when the open set is empty." % (
+                         row.get("why"), mod, mod),
         "exit_met": "The program reads the exit as met. Read SUMMARY.md and the rows yourself; if they bear it out, "
                     "advance with --steward-confirms naming the run and the verdict read; if not, file what is wrong "
                     "as named items caused by this item and do not advance.",
@@ -2566,7 +2588,11 @@ def fixer_brief(item, mod, cap, fix_for=None, live=False, walk_result=None, grou
             "it is new), land "
             "with `./publish -m ... <paths>`, and close the item with the published sha. If it cannot be fixed "
             "offline, or the fix needs a looser bar (the Conductor's act) or another of his five acts, write that in a note and drop "
-            "nothing. %s\n%s\n\n%s\n\n%s\n\n%s\n" % (item, mod, item, item, mod, "Its acceptance test needs a game: use it "
+            "nothing. %s%s\n%s\n\n%s\n\n%s\n\n%s\n" % (item, mod, item, item, mod, (
+                "\n\nThis run takes ALL of the visit's open road-back items, not this one alone: %s. Read each to its "
+                "end first, fix them all in this one run (shared causes once), re-prove only what each fix changed, "
+                "and close each one with the published sha." % ", ".join(x for x in group if x != item))
+                if group and [x for x in group if x != item] else "", "Its acceptance test needs a game: use it "
                                                "as the section below says, and write a note starting LEFT OPEN: on "
                                                "what still fails." if live else offline_close() % {"mod": mod, "item": item},
                                                M.WRONG_CHECK_RULE, M.SELF_FIX_RULE, M.HOW_A_BAR_HOLDS, M.OFFLINE_MODEL)
@@ -2601,6 +2627,7 @@ def item_name(row, known):
     what = "VISIT" if row.get("stage") == "in_game" else "CYCLE"
     stage = [w for w in str(row.get("stage")).upper().split("_") if w]
     words = {"exit_not_met": ["ROUTE", mod, what, n, "?FAILURES", "?BACK"],
+             "batch_fix": ["FIX", mod, "OPEN", "SET", "BEFORE", what, n],
              "exit_met": ["CONFIRM", mod, what, n, "EXIT", "?MET"],
              "ready": ["ADVANCE", mod, "PAST"] + stage,
              "hand_step": ["CONFIRM", mod] + stage + ["HAND", "?STEPS"],
@@ -2767,11 +2794,15 @@ def _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish=
     tries, filed = int(retry.get("tries") or 0) + 1, False
     if row["aut"] == "fixer":
         item, ok, text = row["fix_item"], True, "road-back item filed by the steward"
-        # a pilot's fixer on an item that needs the game is given the game (RIMMANDRAKE_LET_HOLDER_TAKE_BRIDGE_ALL_ITEMS_NEED_GAME)
-        live = (row.get("fix_for") != "blocked" and M.game_takeable(row.get("stage")) and MD.pilot_ledger(root, mod)
-                and live_only([{"needs": M.ledger_needs(root, [item]).get(item)}]))
+        # one fixer takes every item of an in-game road back (fix_items; owner, 2026-12-05): it is given the game when
+        # any of them needs it, as a pilot's fixer on an item that needs the game is
+        # (RIMMANDRAKE_LET_HOLDER_TAKE_BRIDGE_ALL_ITEMS_NEED_GAME)
+        grp = [i for i in row.get("fix_items") or [] if i] or [item]
+        needs = M.ledger_needs(root, grp) if (row.get("fix_for") != "blocked" and M.game_takeable(row.get("stage"))
+                                              and MD.pilot_ledger(root, mod)) else {}
+        live = any(live_only([{"needs": needs.get(i)}]) for i in grp) if needs else False
         brief = fixer_brief(item, mod, row["cap"], row.get("fix_for"), live=live, walk_result=row.get("walk_result"),
-                            group=row.get("walk_group"))
+                            group=row.get("walk_group") or row.get("fix_items"))
         if row.get("pilot"):        # the Test Pilot step (_pilot_step): an rm-testpilot sitting on the pilot model
             brief, model = pilot_brief(root, item, mod, row.get("why")), pilot_run_model(root, model)
         book = s.setdefault("fixers", {})
@@ -2841,6 +2872,10 @@ def _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish=
         book[key]["wait"] = True
     if not ok and cfg.get("_code"):
         book[key]["code"] = cfg["_code"]
+    if row["aut"] == "fixer":       # each item the one run takes is booked to it (its retry and its live wait)
+        for i in row.get("fix_items") or []:
+            if i and i != key:
+                book[i] = dict(book[key])
     if ok and row["aut"] == "steward" and row.get("steward_kind") in ("exit_not_met", "exit_met", "builder_stalled"):
         s["road_back"] = open_road_back(root, row, item, now)
     if ok:

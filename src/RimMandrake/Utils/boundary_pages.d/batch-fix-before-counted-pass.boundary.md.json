@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-05-batch-fix-before-counted-pass/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_batch_fix.py"
+}

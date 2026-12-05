@@ -3396,7 +3396,10 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
         return False
     if owed == "exit not met":
         failed = M.reasons_said(ex.get("why"))
-        put("exit_not_met", failed, INGAME_NOT_MET % (n, failed, summ) + forecast)
+        op = [x["ref"] for x in (f.get("open_set") or {}).get("blocking") or []]
+        put("exit_not_met", failed, INGAME_NOT_MET % (n, failed, summ) + forecast + (
+            " The mod's open set is open too (%s): the fixer of this road back takes it with the visit's lines, in one "
+            "run, before the next judging." % "; ".join(op) if op else ""))
         return False
     mine = [x for x in ours if x.get("visit") == n]
     retry = mine[-1] if mine and retriable(cfg, mine[-1], f.get("killed"), mod) else None
@@ -3405,6 +3408,14 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
         put("visit_unfinished", "nothing is live and %s has no exit block" % summ,
             "in-game visit %s has a record (%s) with no exit block and nothing live on it; nothing launches: the "
             "Conductor reads it (and checks the game was left closed or healthy)" % (n, summ))
+        return False
+    if owed == "fix":
+        # the open set is fixed in ONE run before the counted pass starts (owner, 2026-12-05;
+        # design/specs/2026-12-05-batch-fix-before-counted-pass/boundary.md): no driver launches while it is open
+        row["open_set"] = [x["ref"] for x in (f.get("open_set") or {}).get("blocking") or []]
+        put("batch_fix", f.get("batch_fix") or "the open set", "in-game visit %s waits: %s; the tick launches one "
+            "batch-fix run on all of it, and the visit then runs only the scenes the fix touched" % (
+                n, f.get("batch_fix") or "the open set"))
         return False
     if owed != "run" and not (resume and owed == "no exit block"):
         put("blind", "in-game acceptance's state cannot be read (%s)" % owed,

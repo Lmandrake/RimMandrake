@@ -2443,6 +2443,11 @@ def gate_step(root, mod, _reread=False):
         nxt = ("NEXT (automatic: the Dispatch tick launches it when the game is free, queued fairly): in-game visit %d (maturation.py launch %s --budget-usd <cap> --item "
                "RIMMANDRAKE_DRIVE_%s_IN_GAME_ACCEPTANCE_VISIT_<N as a word: ONE>, filed first; or the Dispatch step); its record goes "
                "in %s" % (ing["visit"], mod, mod.upper(), ing["exit"]["record"]))
+    elif ing and ing.get("owed") == "fix":
+        nxt = ("NEXT (automatic: the Dispatch tick launches ONE batch-fix run, item RIMMANDRAKE_FIX_%s_OPEN_SET_BEFORE_"
+               "VISIT_<N>): visit %d's counted pass waits: %s; the run fixes them all, test first, closes each ticket "
+               "with its sha and resolves his early look; the visit then runs only the scenes the fix touched "
+               "(build_match check %s)" % (mod.upper(), ing["visit"], ing.get("batch_fix"), mod))
     elif ing and ing.get("owed") == "no exit block":
         nxt = ("NEXT (wait on its live run, else PAUSED): visit %d is recorded without an exit block: its run writes one, "
                "or (nothing live) the mod is PAUSED until someone reads %s/SUMMARY.md" % (ing["visit"], ing["exit"]["record"]))
@@ -2450,7 +2455,7 @@ def gate_step(root, mod, _reread=False):
         nxt = ("NEXT (automatic): visit %d: exit met (%s); the program completes the card and moves it "
                "to the walk brief (advance --to pre_human)" % (ing["visit"], ing["exit"]["why"][0]))
     elif ing:
-        nxt = ("NEXT (automatic: one steward run, then a fixer per item): visit %d: exit not met (%s); the steward reads "
+        nxt = ("NEXT (automatic: one steward run, then one fixer for all its items): visit %d: exit not met (%s); the steward reads "
                "%s/SUMMARY.md, files a named item for each mod-wrong line (and each wrong check a bar needs that the driver "
                "could not repair) and sends the mod down its road back only for those or an undecided bar (maturation.py "
                "advance %s --to offline_build or --to blind_challenge, or --to in_game for a check only to re-run, as "
@@ -5945,9 +5950,14 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
     d = os.path.join(mod_dir(root, mod), base)
     out = {"visit": n, "record": rel(mod, base), "why": [], "rows": {}}
     summary = read_text(root, mod, base + "/SUMMARY.md")
-    early, early_problem = [], None
+    early, early_after, early_problem = [], [], None
     try:
-        early = [dict(r, _early=True) for r in BM.early_rows(root, mod) if r["before_visit"] == n]
+        _all_early = BM.early_rows(root, mod)
+        early = [dict(r, _early=True) for r in _all_early if r["before_visit"] == n]
+        # n is the newest visit: an early row stamped for a later visit is newer than visit n's rows and decides its
+        # check here (rows count across visits and games; owner, 2026-12-05; build_match._visit_rows)
+        if n >= max(visit_numbers(root, mod) + [0]) and visit_open(root, mod, n):
+            early_after = [dict(r, _early=True) for r in _all_early if r["before_visit"] > n]
     except ValueError as e:
         early_problem = str(e)
     visit_exists = os.path.isdir(d)
@@ -5982,7 +5992,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         why.append("rows.jsonl is missing or unreadable")
     if early_problem:
         why.append("%s: no run's outcome is known to be clear" % early_problem)
-    rows = early + list(rows or [])
+    rows = early + list(rows or []) + early_after
     # a check this visit did not run keeps the last row of the latest earlier visit that ran it (owner, 2026-11-21:
     # only the checks a change touches run again); the build match below decides whether that row still counts
     # (a spoiled run speaks for nobody: a check with only spoiled runs here keeps its earlier row too, live_kinds.py)
@@ -7375,11 +7385,145 @@ def unrun_lines_of(rows, tt, moved=()):
         r.get("item"), r.get("offline"), r.get("sha"), r.get("check"), r.get("command")) for r in rows]
 
 
+_VISIT_ITEM_RE = re.compile(r"IN_GAME_(ACCEPTANCE|VISIT)")
+# the in-game stewards' own items (autonomy.item_name: route, confirm, complete, batch fix): the work, not a fault
+_STEWARD_ITEM_RE = re.compile(r"^RIMMANDRAKE_(?:ROUTE|CONFIRM|COMPLETE)_.*_VISIT_[A-Z]+(?:_|$)|_OPEN_SET_BEFORE_VISIT_")
+
+
+def _visit_cause_re(mod):
+    """-> the pattern of the item names the mod's own in-game work runs under: a driver
+    (RIMMANDRAKE_DRIVE_<MOD>_IN_GAME_ACCEPTANCE_VISIT_<N>), a share, a route or confirm steward (..._<MOD>_VISIT_<N>_...)
+    and a batch fix (..._<MOD>_OPEN_SET_BEFORE_VISIT_<N>). The mod is written whole, or shortened as the tick's namer
+    shortens it (maturation_dispatch.short_mod: a prefix and 4 hex of its SHA-1)."""
+    import hashlib
+    words = [w for w in re.split(r"[^A-Z0-9]+", str(mod).upper()) if w]
+    joined, h = "".join(words), hashlib.sha1(str(mod).encode("utf-8")).hexdigest()[:4].upper()
+    alts = ["_".join(words)] + [re.escape(joined[:k] + h) for k in range(len(joined))]
+    return re.compile(r"^RIMMANDRAKE_[A-Z]+_(?:%s)_(?:[A-Z0-9]+_)*VISIT_[A-Z]+(?:_|$)" % "|".join(alts))
+
+
+def _ledger_visit_causes(root, mod):
+    """-> the ids that file or spawn events under infrastructure/state/ledger/events/ name as caused_by and that are the
+    mod's own in-game work (_visit_cause_re). Raises OSError when a shard cannot be read."""
+    d = os.path.join(root, "infrastructure", "state", "ledger", "events")
+    pat, out = _visit_cause_re(mod), set()
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if not f.endswith(".jsonl"):
+            continue
+        with open(os.path.join(d, f), encoding="utf-8") as fh:
+            for ln in fh:
+                if '"caused_by"' not in ln:
+                    continue
+                try:
+                    e = json.loads(ln)
+                except ValueError:
+                    continue
+                c = e.get("caused_by")
+                if e.get("event") in ("file", "spawn") and isinstance(c, str) and pat.match(c):
+                    out.add(c)
+    return out
+
+
+def visit_open(root, mod, n):
+    """True when visit n is the mod's open in-game visit: the stage is in_game and n is its newest opening. Only then
+    does a row run early for a later visit count for visit n (a closed visit keeps its own rows; the next visit counts
+    the early rows). A record that cannot be read is not open."""
+    try:
+        rec, _ = read_json(root, mod, RECORD)
+        return bool(rec) and rec.get("stage") == "in_game" and n == max(1, len(ingame_openings(rec)))
+    except Exception:  # noqa: BLE001  an unreadable record opens nothing: the rows count at the next visit
+        return False
+
+
+def look_unresolved(r):
+    """-> his early-look words when the record holds a look with words and no resolve at or after it, else None. A
+    ready save, a skip and a look with no words hold nothing (standing_rulings.md §The opportunistic early look)."""
+    lk = (r or {}).get("looked")
+    if not isinstance(lk, dict) or not str(lk.get("said") or "").strip():
+        return None
+    rs = (r or {}).get("resolved")
+    if isinstance(rs, dict) and rs.get("sha"):
+        a, b = _instant(lk.get("at")), _instant(rs.get("at"))
+        if a is not None and b is not None and b >= a:
+            return None
+    return str(lk["said"]).strip()
+
+
+def open_fix_set(root, mod, n, ex, version, tt=None):
+    """-> {items, blocking, unread}: the open faults of the mod that one fix run takes ALL of before visit n's counted
+    pass (owner, 2026-12-05: "gather more than one fault, then sit and fix them ALL at the same time before the next
+    judging"; design/specs/2026-12-05-batch-fix-before-counted-pass/boundary.md). Each item is {source, what, ref,
+    blocks}. The sources:
+    - fresh_read: a mod fix that no fresh reader has read (read_ingame_exit's fix_readers_owed of visit n, else of
+      visit n-1);
+    - early_look: his early-look words with no resolve after them (look_unresolved);
+    - ticket: an open ledger item filed caused by the mod's own in-game work (_visit_cause_re), or cited by a failed
+      line of a visit up to n (visit_cited_items), less the visit items themselves, an item placed off the mod (its
+      home) and an item a paused or moved scene alone cites. One whose window is `owner` is listed and holds nothing:
+      it waits for his act.
+    A scene edited since its last green run is not a source here: the visit runs that scene again (ingame_to_run), so
+    holding the visit for it would hold it for good. A source that cannot be read goes to unread, and holds the pass
+    (could not look is never free)."""
+    items, unread = [], []
+    try:
+        owed = (ex or {}).get("fix_readers_owed")
+        if owed is None and n > 1:
+            owed = read_ingame_exit(root, mod, n - 1, tt).get("fix_readers_owed")
+        for o in owed or []:
+            items.append({"source": "fresh_read", "ref": "%s (%s)" % (o.get("fix"), o.get("check")), "blocks": True,
+                          "what": "the mod fix %s of %s owes a fresh reader: %s" % (o.get("fix"), o.get("check"),
+                                                                                     o.get("why"))})
+    except Exception as e:      # noqa: BLE001  could not look is never free
+        unread.append("fresh_read: the last visit's exit could not be read (%s: %s)" % (type(e).__name__, e))
+    try:
+        import early_look as EL
+        said = look_unresolved(EL.record_for(root, mod, version))
+        if said:
+            items.append({"source": "early_look", "ref": "early_look", "blocks": True,
+                          "what": "his early look's findings, not yet resolved: \"%s\"" % said})
+    except Exception as e:      # noqa: BLE001
+        unread.append("early_look: %s could not be read (%s: %s)" % ("version/early_look.json", type(e).__name__, e))
+    try:
+        cited = []
+        for k in [v for v in visit_numbers(root, mod) if v <= n]:
+            p = os.path.join(mod_dir(root, mod), INGAME_DIR, "visit_%s" % k, "rows.jsonl")
+            if not os.path.exists(p):
+                continue
+            got = visit_cited_items(root, mod, k)
+            if got is None:
+                raise OSError("visit_%s/rows.jsonl cannot be read" % k)
+            cited += [c for c in got if c not in cited]
+        paused = set(paused_scene_items(root, mod, cited)) if cited else set()
+        homes_ok = "mod:%s" % mod
+        for x in ledger_items_caused_by(root, sorted(_ledger_visit_causes(root, mod)),
+                                        named=[c for c in cited if c not in paused]):
+            i = x["id"]
+            h = x.get("home")
+            if _VISIT_ITEM_RE.search(i) or _STEWARD_ITEM_RE.search(i) or i in paused or (isinstance(h, str) and h and h not in ("unplaced", homes_ok)):
+                continue
+            his = x.get("needs") == "owner"
+            items.append({"source": "ticket", "ref": i, "blocks": not his,
+                          "what": "open item %s (needs %s)%s" % (i, x.get("needs") or "unset",
+                                                                 ": his act, it holds nothing" if his else "")})
+    except Exception as e:      # noqa: BLE001
+        unread.append("ticket: the ledger could not be read (%s: %s)" % (type(e).__name__, e))
+    return {"items": items, "blocking": [x for x in items if x["blocks"]], "unread": unread}
+
+
+def batch_fix_text(n, op):
+    """-> the one line that names the batch fix owed before visit n's counted pass, and each thing it takes."""
+    parts = [x["what"] if x["ref"] in x["what"] else "%s: %s" % (x["ref"], x["what"]) for x in op.get("blocking") or []]
+    parts += ["could not look: %s" % u for u in op.get("unread") or []]
+    return "fix the whole open set in one run before visit %d's counted pass (%d open): %s" % (
+        n, len(parts), "; ".join(parts))
+
+
 def ingame_facts(root, mod, *, deploy_stamp=False):
     """-> what in-game acceptance owes now: visit (the moves into in_game so far), exit (read_ingame_exit of visit_N),
     checks (the stage-6 ids), testq (those carrying a testq block: what SteveDesktop's queue may admit), and owed:
     "run" (no visit_N folder, or only the test lane's rows in it: a live driver is owed) | "no exit block" | "exit met" | "exit not met" | "blocked" (a
-    hold, a version mismatch, an unreadable table, no stage-6 check, a folder past the record)."""
+    hold, a version mismatch, an unreadable table, no stage-6 check, a folder past the record) | "fix" (a run or a met
+    exit while the open set holds: one batch-fix run takes it all first; open_set, batch_fix)."""
     rec = load(root, mod)
     if rec is None:
         return {"mod": mod, "stage": UNM, "why": "no stage record"}
@@ -7423,6 +7567,16 @@ def ingame_facts(root, mod, *, deploy_stamp=False):
                        ex.get("builder_rows") and ex["state"] != "met") else
                    "no exit block" if ex["state"] == "no_exit_block" else
                    "exit met" if ex["state"] == "met" else "exit not met")
+    # the open set is gathered before a counted pass starts: while any of it is open the next act is ONE run that fixes
+    # it all (owner, 2026-12-05; design/specs/2026-12-05-batch-fix-before-counted-pass/boundary.md)
+    try:
+        op = open_fix_set(root, mod, n, ex, rec.get("version"), tt)
+    except Exception as e:      # noqa: BLE001  could not look is never free
+        op = {"items": [], "blocking": [], "unread": ["the open set: %s: %s" % (type(e).__name__, e)]}
+    out["open_set"] = op
+    if out["owed"] in ("run", "exit met") and (op["blocking"] or op["unread"]):
+        # a met exit waits too: the version never goes on to his walk past an open fault (his own findings first)
+        out["owed"], out["batch_fix"] = "fix", batch_fix_text(n, op)
     return out
 
 

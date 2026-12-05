@@ -134,16 +134,16 @@ def t_his_words_reach_the_fixer(root):
     make(root, plan=MARKED, record=SAVED, stage="offline_build")
     EL.answer(root, MOD, "looked", said="the pipe joints flicker at play zoom")
     text = "\n".join(M.early_look_lines(root, MOD, "0.2.0", None))
-    check("the pipe joints flicker at play zoom" in text and "move no stage" in text,
-          "his words reach the offline build brief as findings that move no stage")
+    check("the pipe joints flicker at play zoom" in text and "counted pass waits" in text
+          and "early_look.py resolve" in text,
+          "his words reach the offline build brief as findings the next counted pass waits on")
     text = "\n".join(M.early_look_lines(root, MOD, "0.2.0", 2))
     check("the pipe joints flicker at play zoom" in text and "## Early look: one keeper save" not in text,
           "and the in-game brief, with no new ask for a save")
 
 
 def t_no_stage_exit_reads_the_look(root):
-    for fn in (M.read_exit, M.read_ingame_exit, M.exit_met_clause, M.evaluate, M.advance, M.blind_facts,
-               M.ingame_facts):
+    for fn in (M.read_exit, M.read_ingame_exit, M.exit_met_clause, M.evaluate, M.advance, M.blind_facts):
         src = inspect.getsource(fn)
         check("early_look" not in src and "early look" not in src.lower(),
               "%s does not read the early look" % fn.__name__)
@@ -153,6 +153,24 @@ def t_no_stage_exit_reads_the_look(root):
     after = M.read_ingame_exit(root, MOD, 1)
     check(before.get("state") == after.get("state") and before.get("why") == after.get("why"),
           "the in-game exit reads the same with or without a ready, unlooked early look (%s)" % after.get("state"))
+
+    def look_blocks(record):
+        make(root, plan=MARKED, record=record)
+        op = M.open_fix_set(root, MOD, 1, {}, "0.2.0")
+        return ([i["ref"] for i in op["blocking"] if i["source"] == "early_look"]
+                + [u for u in op["unread"] if u.startswith("early_look")])
+    said = dict(SAVED, looked={"said": "the pipe joints flicker", "at": "2026-11-30T10:00:00Z"})
+    cases = [("a ready, unlooked save", SAVED, False),
+             ("a skip", dict(SAVED, skipped={"why": "no time", "at": "2026-11-30T10:00:00Z"}), False),
+             ("a look with no words", dict(SAVED, looked={"said": " ", "at": "2026-11-30T10:00:00Z"}), False),
+             ("a look with words, resolved after", dict(said, resolved={"sha": "abc1234",
+                                                                         "at": "2026-11-30T11:00:00Z"}), False),
+             ("a look with words, not resolved", said, True)]
+    got = [(name, look_blocks(rec)) for name, rec, _ in cases]
+    bad = [name for (name, _, want), (_, b) in zip(cases, got) if bool(b) != want]
+    print("  gate before the counted pass: %d of %d look records read as ruled (worst: %s; limit 0 wrong)"
+          % (len(cases) - len(bad), len(cases), bad[0] if bad else "none"))
+    check(not bad, "only a look with words and no resolve holds the counted pass (wrong: %s)" % bad)
 
 
 def main():

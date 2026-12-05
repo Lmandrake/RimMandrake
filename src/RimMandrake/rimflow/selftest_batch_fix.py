@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""selftest_batch_fix: the promises of design/specs/2026-12-05-batch-fix-before-counted-pass/boundary.md, one test per
+promise, each named as the promise is. The owner's order of 2026-12-05: gather the open faults of a mod at Stage 6 and fix
+them ALL in one run before the next counted pass. No game, no network, no real ledger; every file is in a temp root."""
+import json
+import os
+import shutil
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")
+import selftest_wrong_check_fixed_in_sitting as S  # noqa: E402  its temp roots, rows and stubbed build match
+import early_look as EL  # noqa: E402
+import maturation_autonomy as MA  # noqa: E402
+import maturation_dispatch as MD  # noqa: E402
+
+M, MOD, row, put, lines = S.M, S.MOD, S.row, S.put, S.lines
+M.BM.RR.relate = lambda root, mod, tests, last, **k: {"rows": {t: {"state": "untouched"} for t in tests}}
+M.BM.source_sha = lambda root, mod: None
+C = "design/concepts/%s/" % MOD
+DRIVE1 = "RIMMANDRAKE_DRIVE_WMOD_IN_GAME_ACCEPTANCE_VISIT_ONE"
+ROUTE1 = "RIMMANDRAKE_ROUTE_WMOD_VISIT_ONE_FAILURES_BACK"
+N = [0]
+RESULTS = []
+
+
+def tree(visits=1, rows1=None, reviews=None, look=None, events=()):
+    """-> a temp root with WMod at in_game on its visit `visits`; visit 1 holds rows1 (all PASS by default) when
+    visits > 1; look: the early-look record; events: ledger events (BENCH shard)."""
+    N[0] += 1
+    name = "bf%d" % N[0]
+    root = S.visit(name, rows1 if rows1 is not None else S.ALL_PASS, reviews=reviews)
+    if visits == 1:
+        shutil.rmtree(os.path.join(root, C + "version/in_game/visit_1"))
+    moves = []
+    for k in range(visits):
+        moves.append({"from": "blind_challenge", "to": "in_game", "at": "2026-11-2%dT10:00:00Z" % k})
+        if k < visits - 1:
+            moves.append({"from": "in_game", "to": "blind_challenge", "at": "2026-11-2%dT12:00:00Z" % k})
+    put(root, C + "version/stage_record.json", {"mod": MOD, "version": "0.1.0", "stage": "in_game", "moves": moves})
+    if look is not None:
+        put(root, C + EL.RECORD, look if isinstance(look, str) else dict({"version": "0.1.0"}, **look))
+    put(root, "infrastructure/state/ledger/events/BENCH.jsonl", lines(
+        [dict(e, tsn=str(i + 1), ts="2026-12-01T00:00:%02dZ" % i) for i, e in enumerate(events)]))
+    return root
+
+
+def facts(root):
+    return M.ingame_facts(root, MOD)
+
+
+def filed(i, cause=None, needs="offline"):
+    e = {"event": "file", "id": i, "title": i.lower(), "needs": needs}
+    if cause:
+        e["caused_by"] = cause
+    return e
+
+
+def blocks(f):
+    return [x["ref"] for x in (f.get("open_set") or {}).get("blocking") or []]
+
+
+def t_an_empty_open_set_lets_the_visit_run():
+    """No owed read, no unresolved look, no open ticket: the visit is owed as before (visit 1 and visit 2)."""
+    fs = [facts(tree()), facts(tree(visits=2))]
+    return all(f.get("owed") == "run" and blocks(f) == [] for f in fs), [(f.get("owed"), blocks(f)) for f in fs]
+
+
+LOOKED = {"looked": {"at": "2026-12-04T13:42:05Z", "by": "CONDUCTOR", "said": "the plume is grey downwind"}}
+
+
+def t_an_unresolved_look_holds_the_counted_pass():
+    """His early-look findings with no resolve after them: the next act is the batch fix, not the counted pass. A
+    resolve after the look lets the visit run; a resolve older than a newer look holds again."""
+    held = facts(tree(look=LOOKED))
+    done = facts(tree(look=dict(LOOKED, resolved={"at": "2026-12-05T10:00:00Z", "sha": "abc1234def", "why": "fixed"})))
+    stale = facts(tree(look=dict(LOOKED, resolved={"at": "2026-12-01T10:00:00Z", "sha": "abc1234def", "why": "x"})))
+    ok = (held.get("owed") == "fix" and blocks(held) == ["early_look"] and "plume" in held.get("batch_fix", "")
+          and done.get("owed") == "run" and blocks(done) == [] and stale.get("owed") == "fix")
+    return ok, (held.get("owed"), blocks(held), done.get("owed"), stale.get("owed"))
+
+
+def t_a_ready_or_skipped_look_holds_nothing():
+    """The standing ruling of the opportunistic look stands for every look he did not give findings on: an absent
+    record, a ready save, a skip and a look with no words hold nothing."""
+    looks = [None, {"save": "C:/x.rws", "at": "2026-12-01T00:00:00Z"}, {"skipped": {"at": "2026-12-01T00:00:00Z"}},
+             {"looked": {"at": "2026-12-01T00:00:00Z", "said": " "}}, dict(LOOKED, version="0.0.9")]
+    fs = [facts(tree(look=lk)) for lk in looks]
+    return all(f.get("owed") == "run" and blocks(f) == [] for f in fs), [(f.get("owed"), blocks(f)) for f in fs]
+
+
+def t_an_open_fix_ticket_holds_the_counted_pass():
+    """An open item filed by the mod's last visit (its driver or its route steward) holds the counted pass; one whose
+    window is `owner` is listed and holds nothing; the visit items themselves, a share, a closed item and another
+    mod's item are not open fixes."""
+    ev = [filed("RIMMANDRAKE_FIX_WMOD_FLOW_ZERO", DRIVE1), filed("RIMMANDRAKE_FIX_WMOD_PIPE_LEAK", ROUTE1, "game-up"),
+          filed("RIMMANDRAKE_PICK_WMOD_PIPE_COLOUR", DRIVE1, "owner"), filed("RIMMANDRAKE_FIX_WMOD_DONE_ONE", DRIVE1),
+          {"event": "close", "id": "RIMMANDRAKE_FIX_WMOD_DONE_ONE", "sha": "abc1234"},
+          filed(DRIVE1, None, "bridge"), filed("RIMMANDRAKE_DRIVE_WMOD_IN_GAME_VISIT_ONE_SHARE", DRIVE1, "bridge"),
+          filed("RIMMANDRAKE_FIX_OTHER_THING", "RIMMANDRAKE_DRIVE_OTHERMOD_IN_GAME_ACCEPTANCE_VISIT_ONE")]
+    f = facts(tree(visits=2, events=ev))
+    listed = sorted(x["ref"] for x in f["open_set"]["items"])
+    want = sorted(["RIMMANDRAKE_FIX_WMOD_FLOW_ZERO", "RIMMANDRAKE_FIX_WMOD_PIPE_LEAK", "RIMMANDRAKE_PICK_WMOD_PIPE_COLOUR"])
+    his = facts(tree(visits=2, events=[filed("RIMMANDRAKE_PICK_WMOD_PIPE_COLOUR", DRIVE1, "owner")]))
+    ok = (f.get("owed") == "fix" and listed == want and sorted(blocks(f)) == want[:2]
+          and his.get("owed") == "run" and blocks(his) == [])
+    return ok, (f.get("owed"), listed, blocks(f), his.get("owed"))
+
+
+def t_a_cited_old_item_holds():
+    """An item filed long before the visit, with no caused_by, that a failed line of the last visit cites, holds."""
+    old = "RIMMANDRAKE_BUILD_WMOD_OLD_FLOW_FOIL"
+    rows = [row("c1", "FAIL", filed=old), row("c2"), row("c3")]
+    f = facts(tree(visits=2, rows1=rows, events=[filed(old)]))
+    return f.get("owed") == "fix" and blocks(f) == [old], (f.get("owed"), blocks(f))
+
+
+def t_an_owed_fresh_read_holds_the_counted_pass():
+    """A mod fix of the last visit that no fresh reader has read holds the next visit; its read lets the visit run."""
+    owed = facts(tree(visits=2, rows1=S.mod_fixed()))
+    read = facts(tree(visits=2, rows1=S.mod_fixed(), reviews=S.review()))
+    ok = (owed.get("owed") == "fix" and any(r.startswith("def5678abc") for r in blocks(owed))
+          and read.get("owed") == "run" and blocks(read) == [])
+    return ok, (owed.get("owed"), blocks(owed), read.get("owed"), blocks(read))
+
+
+def t_an_unreadable_source_holds():
+    """A source that cannot be read is never an empty set: the early-look record not JSON holds the pass, said."""
+    f = facts(tree(look="{not json"))
+    un = (f.get("open_set") or {}).get("unread") or []
+    return f.get("owed") == "fix" and un and "early_look" in un[0], (f.get("owed"), un)
+
+
+def t_a_later_early_row_counts_for_the_newest_visit():
+    """Rows count across visits and games: an early row stamped for a later visit than the newest (Ignition's 17 rows on
+    RimWorld 1.7, before_visit 3, while visit 2 is the newest) is the newest run of its check and counts; its check
+    does not run again. Without it, c1's FAIL of visit 1 would send c1 back."""
+    root = tree(visits=2, rows1=[row("c1", "FAIL"), row("c2"), row("c3")])
+    put(root, C + "version/in_game/early_rows.jsonl", lines([row("c1", before_visit=3, at="2026-12-04T00:00:00Z")]))
+    f = facts(root)
+    bare = facts(tree(visits=2, rows1=[row("c1", "FAIL"), row("c2"), row("c3")]))
+    return ("c1" not in (f.get("to_run") or []) and "c1" in (bare.get("to_run") or []),
+            (f.get("to_run"), bare.get("to_run")))
+
+
+def t_a_met_exit_waits_on_the_open_set():
+    """Every check counted (exit met) with his early look unresolved: the version does not go on to his walk past his
+    own findings; the batch fix comes first. With no open set the exit stays met."""
+    root = S.visit("bf_met", S.ALL_PASS)
+    met = facts(root)
+    put(root, C + EL.RECORD, dict({"version": "0.1.0"}, **LOOKED))
+    held = facts(root)
+    return (met.get("owed") == "exit met" and held.get("owed") == "fix" and blocks(held) == ["early_look"],
+            (met.get("owed"), held.get("owed"), blocks(held)))
+
+
+def t_dispatch_batch_fix_launches_no_visit():
+    """owed fix: the Dispatch reads batch_fix and launches no live driver."""
+    said = []
+    f = {"mod": MOD, "visit": 2, "version": "0.1.0", "owed": "fix", "live_units": [], "exit": {"state": "absent"},
+         "batch_fix": "fix the open set: early_look"}
+    r = {}
+    go = MD.decide_ingame({"ingame_enabled": True}, {}, f, r, lambda d, *w: said.append((d,) + w), 0.0, None, 0, [], None)
+    return go is False and [x[0] for x in said] == ["batch_fix"], (go, said)
+
+
+def t_dispatch_exit_not_met_names_the_open_set():
+    """A visit that ended not met while the open set holds: the steward's need names the open set, so the road back's
+    one fixer takes it with the visit's lines."""
+    said = []
+    f = {"mod": MOD, "visit": 2, "version": "0.1.0", "owed": "exit not met", "live_units": [],
+         "exit": {"state": "not_met", "why": ["c1 failed"]},
+         "open_set": {"blocking": [{"ref": "early_look"}, {"ref": "RIMMANDRAKE_FIX_WMOD_FLOW_ZERO"}]}}
+    MD.decide_ingame({"ingame_enabled": True}, {}, f, {}, lambda d, *w: said.append((d,) + w), 0.0, None, 0, [], None)
+    long = said[0][-1] if said else ""
+    return (said and said[0][0] == "exit_not_met" and "early_look" in long
+            and "RIMMANDRAKE_FIX_WMOD_FLOW_ZERO" in long), said
+
+
+def t_batch_fix_steward_kind_and_name():
+    """The batch fix is one steward run: its kind is routed, its name fits the grammar and names the visit it comes
+    before, and its brief asks for every open item in this one run, the fresh reads, the look's resolve and the
+    tickets' closes."""
+    r = {"mod": MOD, "stage": "in_game", "visit": 2, "steward_kind": "batch_fix", "why": "x",
+         "steward_need": "early_look; RIMMANDRAKE_FIX_WMOD_FLOW_ZERO"}
+    name = MA.item_name(r, set())
+    brief = MA.steward_brief(S.TMP, MOD, r)
+    pins = ("ALL", "one run", "fresh_reader.py read --fix", "early_look.py resolve", "close", "build_match")
+    ok = ("batch_fix" in MA.STEWARD_ON and name == "RIMMANDRAKE_FIX_WMOD_OPEN_SET_BEFORE_VISIT_TWO"
+          and all(p in brief for p in pins))
+    return ok, (name, [p for p in pins if p not in brief])
+
+
+def t_road_back_from_in_game_one_fixer_takes_all():
+    """A road back from an in-game visit with three open items gets ONE fixer run that takes all three; a blind
+    cycle's road back keeps one fixer per item."""
+    its = [{"id": "A_ITEM", "needs": "offline"}, {"id": "B_ITEM", "needs": "game-up"}, {"id": "C_ITEM", "needs": "offline"}]
+    s = {"road_back": {"caused_by": "STEW_ITEM", "at": 1, "from": "in_game"}, "steward": {}, "fixers": {}}
+    r = {"mod": MOD, "stage": "in_game"}
+    MA._road_back(s, r, lambda ids: its)
+    sb = {"road_back": {"caused_by": "STEW_ITEM", "at": 1, "from": "blind_challenge"}, "steward": {}, "fixers": {}}
+    rb_ = {"mod": MOD, "stage": "blind_challenge"}
+    MA._road_back(sb, rb_, lambda ids: its)
+    brief = MA.fixer_brief("A_ITEM", MOD, 1, group=r.get("fix_items"))
+    ok = (r.get("decision") == "fixer" and r.get("fix_items") == ["A_ITEM", "B_ITEM", "C_ITEM"]
+          and "B_ITEM" in brief and "C_ITEM" in brief and rb_.get("fix_items") is None)
+    return ok, (r.get("decision"), r.get("fix_items"), rb_.get("fix_items"))
+
+
+def t_one_fixer_books_every_item():
+    """The one batch fixer's launch is booked under every item it takes, so no second fixer starts on any of them."""
+    root = tree()
+    st = {"mods": {MOD: {}}}
+    r = {"mod": MOD, "aut": "fixer", "fix_item": "A_ITEM", "fix_items": ["A_ITEM", "B_ITEM"], "cap": 1, "stage": "in_game"}
+    MA._execute_one(root, {"seat": "BENCH"}, st, r, 5.0, None, lambda *a, **k: (0, "launched u1", "u1"), set())
+    book = st["mods"][MOD].get("fixers") or {}
+    ok = sorted(book) == ["A_ITEM", "B_ITEM"] and all(v.get("unit") == "u1" for v in book.values())
+    return ok, (sorted(book), r.get("decision"), r.get("why"))
+
+
+def t_resolve_records_the_fix():
+    """`early_look.py resolve` writes resolved {at, sha, why, by} on the version's record, and the look then holds
+    nothing."""
+    root = tree(look=LOOKED)
+    keep = os.environ.get("RM_EARLY_LOOK_ROOT")
+    os.environ["RM_EARLY_LOOK_ROOT"] = root
+    try:
+        rc = EL.main(["resolve", MOD, "--sha", "abc1234def", "--why", "plume glows now"])
+    finally:
+        os.environ.pop("RM_EARLY_LOOK_ROOT", None) if keep is None else os.environ.update(RM_EARLY_LOOK_ROOT=keep)
+    with open(os.path.join(root, C + EL.RECORD), encoding="utf-8") as fh:
+        r = json.load(fh)
+    rs = r.get("resolved") or {}
+    f = facts(root)
+    ok = (rc == 0 and rs.get("sha") == "abc1234def" and rs.get("why") == "plume glows now" and rs.get("at")
+          and rs.get("by") and f.get("owed") == "run")
+    return ok, (rc, rs, f.get("owed"))
+
+
+def t_the_gate_names_the_open_set():
+    """`maturation.py next` (gate_step) names the batch fix and each open item while the set is open."""
+    root = tree(look=LOOKED, visits=2, events=[filed("RIMMANDRAKE_FIX_WMOD_FLOW_ZERO", DRIVE1)])
+    nx = M.gate_step(root, MOD).get("next") or ""
+    ok = "batch-fix" in nx and "early_look" in nx and "RIMMANDRAKE_FIX_WMOD_FLOW_ZERO" in nx
+    return ok, nx[:400]
+
+
+
+
+def main():
+    bad = 0
+    TESTS = [
+        t_an_empty_open_set_lets_the_visit_run,
+        t_an_unresolved_look_holds_the_counted_pass,
+        t_a_ready_or_skipped_look_holds_nothing,
+        t_an_open_fix_ticket_holds_the_counted_pass,
+        t_a_cited_old_item_holds,
+        t_an_owed_fresh_read_holds_the_counted_pass,
+        t_an_unreadable_source_holds,
+        t_a_later_early_row_counts_for_the_newest_visit,
+        t_a_met_exit_waits_on_the_open_set,
+        t_dispatch_batch_fix_launches_no_visit,
+        t_dispatch_exit_not_met_names_the_open_set,
+        t_batch_fix_steward_kind_and_name,
+        t_road_back_from_in_game_one_fixer_takes_all,
+        t_one_fixer_books_every_item,
+        t_resolve_records_the_fix,
+        t_the_gate_names_the_open_set,
+    ]
+    for t in TESTS:
+        try:
+            ok, detail = t()
+        except (Exception, SystemExit) as e:      # noqa: BLE001  a raise is a FAIL with its cause
+            ok, detail = False, "%s: %s" % (type(e).__name__, e)
+        bad += not ok
+        print("%s %s%s" % ("PASS" if ok else "FAIL", t.__name__[2:].replace("_", "-"),
+                           "" if ok else "  " + str(detail)[:600]))
+    print("selftest_batch_fix: %d of %d promises hold (worst: %d failing; limit 0 failing)" % (
+        len(TESTS) - bad, len(TESTS), bad))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

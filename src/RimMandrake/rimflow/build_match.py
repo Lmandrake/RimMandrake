@@ -1306,6 +1306,11 @@ def _visit_rows(root, mod, n, *, strict):
     have = M.visit_numbers(root, mod)
     early = early_rows(root, mod) if strict else _early_or_none(root, mod)
     top = n if n is not None else max(have + [r["before_visit"] for r in early] + [0])
+    if n is not None and n >= max(have + [0]) and M.visit_open(root, mod, n):
+        # n is the newest visit and still open: an early row stamped for a later visit was made after visit n's driver wrote, so it is
+        # the newest run of its check and counts here, read after visit n's own rows (rows count across visits and
+        # games; owner, 2026-12-05: Ignition's 17 of 17 on RimWorld 1.7, before_visit 3, count while visit 2 is open)
+        top = max([top] + [r["before_visit"] for r in early])
     ks = sorted({v for v in have if v <= top} | {r["before_visit"] for r in early if r["before_visit"] <= top})
     out = [(0, r) for r in earlier_version_rows(root, mod, strict=strict)]
     for k in ks:

@@ -39,9 +39,11 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_early_l
 - **a-skip-or-a-look-removes-the-line.** `skip <Mod> --why` records the skip and `looked <Mod> --findings` records
   his words. After either, the version gives no row. A record of another version gives no row.
 - **his-words-reach-the-fixer.** After `looked`, the offline-build brief and the in-game brief of that version carry
-  his words as findings that move no stage.
-- **no-stage-exit-reads-the-look.** The exit readers and the move gate (`read_exit`, `read_ingame_exit`,
-  `exit_met_clause`, `evaluate`, `advance`, `blind_facts`, `ingame_facts`) do not read the early look, and the in-game
-  exit reads the same with or without a ready, unlooked early look.
+  his words as findings that the next counted pass waits on, and name `early_look.py resolve` (changed 2026-12-05:
+  standing_rulings.md §The opportunistic early look).
+- **no-stage-exit-reads-the-look.** The exit readers (`read_exit`, `read_ingame_exit`, `exit_met_clause`, `evaluate`,
+  `advance`, `blind_facts`) do not read the early look, and the in-game exit reads the same with or without a ready,
+  unlooked early look. The gate before the counted pass (`open_fix_set`, read by `ingame_facts`) holds for the look
+  only when it has his words and no resolve after them: a ready save, a skip and a resolved look add no blocking item.
 
 Later lists beside this page: `polish.md` (none yet) and `next_version.md` (none yet).

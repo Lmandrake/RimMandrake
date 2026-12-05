@@ -14,12 +14,16 @@ thus skip it. It will be opportunistic."
 - The line: ready_rows() gives one "early look ready" row for the Maturation page's "Ready for his review" list
   (maturation_nonmod.py) while the version is marked, its save is recorded, he has neither skipped nor looked, and the
   version is not yet at his walk.
-- Nothing here is read by a stage exit or a move gate: the pipeline never waits for the look.
+- The look itself holds nothing: no save, a ready save, a skip or a look of another version moves no stage. Once he
+  has looked and said something, his words are an open fault of the version, and the counted pass of the next in-game
+  visit waits until one fix run resolves them (`resolve`; owner, 2026-12-05: "gather more than one fault, then sit and
+  fix them ALL at the same time before the next judging"; maturation.open_fix_set).
 
   early_look.py mark <Mod> <version> --why "..."     add the mark (the Conductor's act)
   early_look.py unmark <Mod> <version> --why "..."   remove it
   early_look.py skip <Mod> --why "..."               he has no time: the line goes away
   early_look.py looked <Mod> --findings "..."        he looked: what he said goes to the mod's fixer as findings
+  early_look.py resolve <Mod> --sha <sha> --why "..." the fix run took his findings: the commit that fixed them
   early_look.py status [<Mod>...]                    what each mod's early look stands at
 """
 
@@ -130,10 +134,11 @@ def findings_lines(root, mod, version):
     lk = (r or {}).get("looked")
     if not isinstance(lk, dict) or not str(lk.get("said") or "").strip():
         return []
-    return ["", "## His early look: findings that move no stage", "",
+    return ["", "## His early look: findings the next counted pass waits on", "",
             "He looked at %s %s early (%s) and said: \"%s\"" % (mod, version, pac(lk.get("at")), lk["said"].strip()),
             "", "Take each point as a finding for this version: fix what the build owes, test first, or write why it "
-            "is already known. No stage waits on it, and no bar moves for it."]
+            "is already known. The next in-game visit's counted pass waits until `early_look.py resolve %s --sha "
+            "<sha> --why \"...\"` records the fix; no bar moves for it." % mod]
 
 
 def ready_rows(root, mods):
@@ -208,13 +213,16 @@ def set_mark(root, mod, version, on, why, by="CONDUCTOR"):
     return "%s %s %s in %s" % ("marked" if on else "unmarked", mod, version, os.path.relpath(p, root))
 
 
-def answer(root, mod, kind, said=None, why=None, by="CONDUCTOR"):
-    """Record his skip or his look on the current version's record. -> the line of what was written."""
+def answer(root, mod, kind, said=None, why=None, by="CONDUCTOR", sha=None):
+    """Record his skip, his look, or the fix run's resolve of his findings on the current version's record. -> the
+    line of what was written. A resolve needs a look with words to resolve."""
     ver, _ = stage_of(root, mod)
     if ver is None:
         raise ValueError("%s has no stage record" % mod)
     r = record_for(root, mod, ver) or {"version": ver}
-    r[kind] = {k: v for k, v in (("at", _now()), ("by", by), ("said", said), ("why", why)) if v}
+    if kind == "resolved" and not str((r.get("looked") or {}).get("said") or "").strip():
+        raise ValueError("%s %s has no early look with findings to resolve" % (mod, ver))
+    r[kind] = {k: v for k, v in (("at", _now()), ("by", by), ("said", said), ("why", why), ("sha", sha)) if v}
     _write(os.path.join(cdir(root, mod), RECORD), json.dumps(r, indent=1) + "\n")
     return "%s %s: early look %s, recorded in design/concepts/%s/%s" % (mod, ver, kind, mod, RECORD)
 
@@ -228,7 +236,9 @@ def status(root, mods):
                 continue
             r = record_for(root, mod, ver)
             st = ("not marked" if not marked(root, mod, ver) else "skipped" if r and r.get("skipped") else
-                  "looked" if r and r.get("looked") else "at his walk or passed: moot" if stage in AFTER else
+                  ("looked: findings resolved by %s" % r["resolved"].get("sha") if isinstance(r.get("resolved"), dict)
+                   and str(r["resolved"].get("at") or "") >= str(r["looked"].get("at") or "") else
+                   "looked: findings open, the next counted pass waits") if r and r.get("looked") else "at his walk or passed: moot" if stage in AFTER else
                   "ready" if r and r.get("save") else "marked: the first in-game visit saves it")
         except (OSError, ValueError) as e:
             ver, st = "?", "could not look (%s: %s)" % (type(e).__name__, e)
@@ -256,6 +266,10 @@ def main(argv=None):
     x.add_argument("mod")
     x.add_argument("--findings", required=True, help="what he said in the look (his words where you have them): it "
                    "goes to the mod's next builder and in-game driver as findings")
+    x = sub.add_parser("resolve")
+    x.add_argument("mod")
+    x.add_argument("--sha", required=True, help="the commit of the fix run that took his findings")
+    x.add_argument("--why", required=True, help="what the fix did about each point he made")
     x = sub.add_parser("status")
     x.add_argument("mods", nargs="*")
     a = ap.parse_args(argv)
@@ -265,6 +279,8 @@ def main(argv=None):
     elif a.cmd in ("skip", "looked"):
         print(answer(root, a.mod, "skipped" if a.cmd == "skip" else "looked", said=getattr(a, "findings", None),
                      why=getattr(a, "why", None)))
+    elif a.cmd == "resolve":
+        print(answer(root, a.mod, "resolved", why=a.why, sha=a.sha))
     else:
         print("\n".join(status(root, a.mods or _mods(root))) or "no mod has a stage record")
     if a.cmd != "status":
