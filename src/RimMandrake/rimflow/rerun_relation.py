@@ -31,7 +31,8 @@ check (kind live_full) declares the whole mod. How a changed file relates, by ki
          by name alone (no string, label or list value), and an engine-called member when the check names its type. A
          check that anchors in no C# and lists C# in its `exercises` is related by that list alone.
          A path may name parts: `F.cs::Type,member` (those types and members, and what they name in F.cs) and `F.cs::~`
-         (the members of F.cs that the check's other declared C# names: a settings or tuning file). "none" in exercises
+         (the members of F.cs that the check's other declared C# names: a settings or tuning file); a file declared by
+         parts also holds what the other declared C# names in it, as `~` does. "none" in exercises
          says that the check was read and exercises no C#.
          A file whose .srchash line differs between OLD and NEW changed in the DLL, whatever its text: it relates whole,
          unless its text at each commit is the text that commit's DLL was built from (then the text diff is the DLL's).
@@ -1707,15 +1708,20 @@ class Relation:
         for k in sorted(chg):
             if any(x[k].kind == "file" for x in (a, b) if k in x):
                 return True, "%s changed (related whole)" % ("a using or namespace line" if k == "<file>" else k), chg, chg
-        words = set()
-        if REACHED in parts[f]:
-            words = self._part_words(tid, o, spec)
-            if not words:
-                return True, "it declares ~ and no other C# that reads, to follow (related whole)", chg, chg
+        # every part-declared file follows what the check's other declared C# names in it, as `~` does: a part file
+        # that ignored those calls kept a stale PASS where an undeclared file relates whole (Graffiti's
+        # sc_weathered_raid_mark: Filth_Mark.MakeMark calls GraffitiSocial.Notify_WentOver; declaring more must never
+        # relate less). `~` alone with nothing to follow still relates whole.
+        words = self._part_words(tid, o, spec)
+        if REACHED in parts[f] and not words:
+            return True, "it declares ~ and no other C# that reads, to follow (related whole)", chg, chg
         got = set()
         for sha, u, prev in ((o, a, None), (self.new, b, o)):
             r = self._part_reach(sha, f, parts[f] - {REACHED}, frozenset(words), prev)
-            whole = {k for k, x in u.items() if x.kind == "type" and x.name in (parts[f] | words)}
+            # an engine-called member counts on a declared type, or on one `~` follows; the words a plain part follows
+            # hold the part's own type name, which would wake every override of it
+            whole = {k for k, x in u.items() if x.kind == "type" and x.name in (
+                parts[f] | (words if REACHED in parts[f] else set()))}
             for k in chg & set(u):
                 x = u[k]
                 if k in r:
@@ -1778,7 +1784,7 @@ class Relation:
             size = -1 if words else 0
             while size != len(words):
                 size = len(words)
-                for f in [f for f, n in parts.items() if REACHED in n]:
+                for f in parts:                          # every part file follows the words, `~` or not
                     for sha in (o, self.new):
                         u = self._cs(sha, f)
                         words |= {w for x in self._part_reach(sha, f, parts[f] - {REACHED}, frozenset(words))

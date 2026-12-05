@@ -1,0 +1,467 @@
+{
+ "base": "b7939f056cfbc1514326ea65325abfdfb2eeaa4c",
+ "plants": [
+  {
+   "plant": "sigil_mats_main_thread (step 5)",
+   "file": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "ac98d8dc3f7d623c36214d956ccc1588043ea1d2",
+   "A": {
+    "touched": 17,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid",
+     "dn_gallery_and_devout",
+     "dn_reload_settings",
+     "dn_social_wall",
+     "dn_spree_corridor"
+    ],
+    "touched_ids": [
+     "H1_IDEO_RELOAD",
+     "sc_answer_wall",
+     "sc_art_skill",
+     "sc_beauty_pair",
+     "sc_exit_tag_held_pawn",
+     "sc_fight_giver",
+     "sc_gallery",
+     "sc_going_over",
+     "sc_own_fun",
+     "sc_player_orders",
+     "sc_scrub_protection",
+     "sc_sigil",
+     "sc_spree_corridor",
+     "sc_spree_variety",
+     "sc_spree_wall",
+     "sc_wall_closeup",
+     "sc_wall_loss"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "H1_IDEO_RELOAD": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/RebuildSigilMats()",
+     "sc_answer_wall": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/RebuildSigilMats()",
+     "sc_art_skill": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/RebuildSigilMats()"
+    }
+   },
+   "B": {
+    "touched": 17,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid",
+     "dn_gallery_and_devout",
+     "dn_reload_settings",
+     "dn_social_wall",
+     "dn_spree_corridor"
+    ],
+    "touched_ids": [
+     "H1_IDEO_RELOAD",
+     "sc_answer_wall",
+     "sc_art_skill",
+     "sc_beauty_pair",
+     "sc_exit_tag_held_pawn",
+     "sc_fight_giver",
+     "sc_gallery",
+     "sc_going_over",
+     "sc_own_fun",
+     "sc_player_orders",
+     "sc_scrub_protection",
+     "sc_sigil",
+     "sc_spree_corridor",
+     "sc_spree_variety",
+     "sc_spree_wall",
+     "sc_wall_closeup",
+     "sc_wall_loss"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "H1_IDEO_RELOAD": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/RebuildSigilMats()",
+     "sc_answer_wall": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/RebuildSigilMats()",
+     "sc_art_skill": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/RebuildSigilMats()"
+    }
+   }
+  },
+  {
+   "plant": "answer_giver_allowed_area (step 5)",
+   "file": "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "d4f96f7610cb56d033df0444fbd4e6b4c2a57a3b",
+   "A": {
+    "touched": 2,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_social_wall"
+    ],
+    "touched_ids": [
+     "sc_answer_wall",
+     "sc_fight_giver"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_answer_wall": "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs: JobGiver_AnswerMark/TryGiveJob(Pawn pawn)",
+     "sc_fight_giver": "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs: JobGiver_AnswerMark/TryGiveJob(Pawn pawn)"
+    }
+   },
+   "B": {
+    "touched": 2,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_social_wall"
+    ],
+    "touched_ids": [
+     "sc_answer_wall",
+     "sc_fight_giver"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_answer_wall": "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs: JobGiver_AnswerMark/TryGiveJob(Pawn pawn)",
+     "sc_fight_giver": "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs: JobGiver_AnswerMark/TryGiveJob(Pawn pawn)"
+    }
+   }
+  },
+  {
+   "plant": "scoffs_at_enemy_line (step 5)",
+   "file": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "53b2d6440a425a378beec35ef8455ecbe692a8c2",
+   "A": {
+    "touched": 4,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_gallery_and_devout",
+     "dn_social_wall"
+    ],
+    "touched_ids": [
+     "sc_art_skill",
+     "sc_mockery",
+     "sc_reread_clock",
+     "sc_tribute_memorial"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_art_skill": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/ReactionOf(RM_Meaning meaning, RM_Viewer v)",
+     "sc_mockery": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/ReactionOf(RM_Meaning meaning, RM_Viewer v)",
+     "sc_reread_clock": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/ReactionOf(RM_Meaning meaning, RM_Viewer v)"
+    }
+   },
+   "B": {
+    "touched": 4,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_gallery_and_devout",
+     "dn_social_wall"
+    ],
+    "touched_ids": [
+     "sc_art_skill",
+     "sc_mockery",
+     "sc_reread_clock",
+     "sc_tribute_memorial"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_art_skill": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/ReactionOf(RM_Meaning meaning, RM_Viewer v)",
+     "sc_mockery": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/ReactionOf(RM_Meaning meaning, RM_Viewer v)",
+     "sc_reread_clock": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/ReactionOf(RM_Meaning meaning, RM_Viewer v)"
+    }
+   }
+  },
+  {
+   "plant": "message_counter_reset (step 3)",
+   "file": "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "9747fc80e8cd19b8f08b3f127283b921fc359a2f",
+   "A": {
+    "touched": 1,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid"
+    ],
+    "touched_ids": [
+     "sc_going_over"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_going_over": "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs: GraffitiSocial/Notify_WentOver(Filth_Mark under, Pawn by, bool quiet = false, bool lastWord = false, Filth_Mark over = null, bool ordered = false)"
+    }
+   },
+   "B": {
+    "touched": 1,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid"
+    ],
+    "touched_ids": [
+     "sc_going_over"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_going_over": "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs: GraffitiSocial/Notify_WentOver(Filth_Mark under, Pawn by, bool quiet = false, bool lastWord = false, Filth_Mark over = null, bool ordered = false)"
+    }
+   }
+  },
+  {
+   "plant": "ideo_guard_exposedata (step 4 live fix)",
+   "file": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "fe31a793bb7abcc192a629393ac60a7bda30e07f",
+   "A": {
+    "touched": 8,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid",
+     "dn_gallery_and_devout",
+     "dn_reload_settings",
+     "dn_spree_corridor"
+    ],
+    "touched_ids": [
+     "H1_IDEO_RELOAD",
+     "sc_exit_tag_held_pawn",
+     "sc_own_fun",
+     "sc_player_orders",
+     "sc_spree_corridor",
+     "sc_spree_variety",
+     "sc_spree_wall",
+     "sc_wall_loss"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "H1_IDEO_RELOAD": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/ExposeData()",
+     "sc_exit_tag_held_pawn": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/ExposeData()",
+     "sc_own_fun": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/ExposeData()"
+    }
+   },
+   "B": {
+    "touched": 8,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid",
+     "dn_gallery_and_devout",
+     "dn_reload_settings",
+     "dn_spree_corridor"
+    ],
+    "touched_ids": [
+     "H1_IDEO_RELOAD",
+     "sc_exit_tag_held_pawn",
+     "sc_own_fun",
+     "sc_player_orders",
+     "sc_spree_corridor",
+     "sc_spree_variety",
+     "sc_spree_wall",
+     "sc_wall_loss"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "H1_IDEO_RELOAD": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/ExposeData()",
+     "sc_exit_tag_held_pawn": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/ExposeData()",
+     "sc_own_fun": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/ExposeData()"
+    }
+   }
+  },
+  {
+   "plant": "sooner_return_flip (step 3)",
+   "file": "src/RimMandrake/Graffiti/Source/RaiderPressure.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "1eec27f2587f87ab0178ab421a8bc7fc994361a5",
+   "A": {
+    "touched": 3,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid",
+     "dn_reload_settings"
+    ],
+    "touched_ids": [
+     "sc_pressure_points_read",
+     "sc_settings",
+     "sc_weathered_raid_mark"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_pressure_points_read": "src/RimMandrake/Graffiti/Source/RaiderPressure.cs: GameComponent_RaiderPressure/FireReturn(RM_PressureEntry e)",
+     "sc_settings": "src/RimMandrake/Graffiti/Source/RaiderPressure.cs: GameComponent_RaiderPressure/FireReturn(RM_PressureEntry e)",
+     "sc_weathered_raid_mark": "src/RimMandrake/Graffiti/Source/RaiderPressure.cs: GameComponent_RaiderPressure/FireReturn(RM_PressureEntry e)"
+    }
+   },
+   "B": {
+    "touched": 3,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid",
+     "dn_reload_settings"
+    ],
+    "touched_ids": [
+     "sc_pressure_points_read",
+     "sc_settings",
+     "sc_weathered_raid_mark"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_pressure_points_read": "src/RimMandrake/Graffiti/Source/RaiderPressure.cs: GameComponent_RaiderPressure/FireReturn(RM_PressureEntry e)",
+     "sc_settings": "src/RimMandrake/Graffiti/Source/RaiderPressure.cs: GameComponent_RaiderPressure/FireReturn(RM_PressureEntry e)",
+     "sc_weathered_raid_mark": "src/RimMandrake/Graffiti/Source/RaiderPressure.cs: GameComponent_RaiderPressure/FireReturn(RM_PressureEntry e)"
+    }
+   }
+  },
+  {
+   "plant": "pressure_points_kernel",
+   "file": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "fd06b2651feea67baa8512e22a12a8e8c3ec4768",
+   "A": {
+    "touched": 1,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid"
+    ],
+    "touched_ids": [
+     "sc_pressure_points_read"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_pressure_points_read": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/PressurePoints(float points, bool on, RM_PressureMode mode, int standingMarks, float push)"
+    }
+   },
+   "B": {
+    "touched": 1,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid"
+    ],
+    "touched_ids": [
+     "sc_pressure_points_read"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_pressure_points_read": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/PressurePoints(float points, bool on, RM_PressureMode mode, int standingMarks, float push)"
+    }
+   }
+  },
+  {
+   "plant": "breach_near_pick",
+   "file": "src/RimMandrake/Graffiti/Source/BreachBiasHook.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "b224e3cebdc0ff0b814bb21e1aea40dd0c563095",
+   "A": {
+    "touched": 2,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_reload_settings"
+    ],
+    "touched_ids": [
+     "sc_breach_pick_read",
+     "sc_settings"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_breach_pick_read": "src/RimMandrake/Graffiti/Source/BreachBiasHook.cs: BreachBiasHookMod/FindEligibleBuildingNear(BreachingGrid grid, Map map, IntVec3 markCell)",
+     "sc_settings": "src/RimMandrake/Graffiti/Source/BreachBiasHook.cs: BreachBiasHookMod/FindEligibleBuildingNear(BreachingGrid grid, Map map, IntVec3 markCell)"
+    }
+   },
+   "B": {
+    "touched": 2,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_reload_settings"
+    ],
+    "touched_ids": [
+     "sc_breach_pick_read",
+     "sc_settings"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_breach_pick_read": "src/RimMandrake/Graffiti/Source/BreachBiasHook.cs: BreachBiasHookMod/FindEligibleBuildingNear(BreachingGrid grid, Map map, IntVec3 markCell)",
+     "sc_settings": "src/RimMandrake/Graffiti/Source/BreachBiasHook.cs: BreachBiasHookMod/FindEligibleBuildingNear(BreachingGrid grid, Map map, IntVec3 markCell)"
+    }
+   }
+  },
+  {
+   "plant": "mark_beauty_kernel (past fault 730f011e)",
+   "file": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "fcf17eac36bef5c6a807716f13cfcaa050b10b12",
+   "A": {
+    "touched": 2,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_gallery_and_devout"
+    ],
+    "touched_ids": [
+     "sc_art_skill",
+     "sc_beauty_pair"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_art_skill": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/MarkBeauty(GraffitiForm form, int quality)",
+     "sc_beauty_pair": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/MarkBeauty(GraffitiForm form, int quality)"
+    }
+   },
+   "B": {
+    "touched": 2,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_gallery_and_devout"
+    ],
+    "touched_ids": [
+     "sc_art_skill",
+     "sc_beauty_pair"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_art_skill": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/MarkBeauty(GraffitiForm form, int quality)",
+     "sc_beauty_pair": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/MarkBeauty(GraffitiForm form, int quality)"
+    }
+   }
+  },
+  {
+   "plant": "weather_fade_kernel",
+   "file": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "5beef7c150a36540c457fb4cefead6396050e82d",
+   "A": {
+    "touched": 1,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid"
+    ],
+    "touched_ids": [
+     "sc_weathered_raid_mark"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_weathered_raid_mark": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/WeatherFade(float ageDays, float lifeDays)"
+    }
+   },
+   "B": {
+    "touched": 1,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid"
+    ],
+    "touched_ids": [
+     "sc_weathered_raid_mark"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_weathered_raid_mark": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/WeatherFade(float ageDays, float lifeDays)"
+    }
+   }
+  }
+ ]
+}

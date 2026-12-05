@@ -1,0 +1,641 @@
+{
+ "base": "b7939f056cfbc1514326ea65325abfdfb2eeaa4c",
+ "plants": [
+  {
+   "plant": "sigil_mats_main_thread (step 5)",
+   "file": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "4ac750337a8ac35067efdc5c262e29e6aa7b1c34",
+   "A": {
+    "touched": 27,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid",
+     "dn_gallery_and_devout",
+     "dn_reload_settings",
+     "dn_social_wall",
+     "dn_spree_corridor"
+    ],
+    "touched_ids": [
+     "H1_IDEO_RELOAD",
+     "sc_answer_wall",
+     "sc_art_skill",
+     "sc_beauty_pair",
+     "sc_breach_pick_read",
+     "sc_exit_tag_held_pawn",
+     "sc_fight_giver",
+     "sc_gallery",
+     "sc_going_over",
+     "sc_hostile_thought",
+     "sc_marks_survive_reload",
+     "sc_mood_returns_to_zero",
+     "sc_own_fun",
+     "sc_player_orders",
+     "sc_pressure_points_read",
+     "sc_raid_retaken",
+     "sc_scrub_protection",
+     "sc_settings",
+     "sc_sigil",
+     "sc_spree_corridor",
+     "sc_spree_variety",
+     "sc_spree_wall",
+     "sc_temperament",
+     "sc_visit_orders",
+     "sc_visitors",
+     "sc_wall_closeup",
+     "sc_wall_loss"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "H1_IDEO_RELOAD": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/RebuildSigilMats()",
+     "sc_answer_wall": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/RebuildSigilMats()",
+     "sc_art_skill": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/RebuildSigilMats()"
+    }
+   },
+   "B": {
+    "touched": 27,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid",
+     "dn_gallery_and_devout",
+     "dn_reload_settings",
+     "dn_social_wall",
+     "dn_spree_corridor"
+    ],
+    "touched_ids": [
+     "H1_IDEO_RELOAD",
+     "sc_answer_wall",
+     "sc_art_skill",
+     "sc_beauty_pair",
+     "sc_breach_pick_read",
+     "sc_exit_tag_held_pawn",
+     "sc_fight_giver",
+     "sc_gallery",
+     "sc_going_over",
+     "sc_hostile_thought",
+     "sc_marks_survive_reload",
+     "sc_mood_returns_to_zero",
+     "sc_own_fun",
+     "sc_player_orders",
+     "sc_pressure_points_read",
+     "sc_raid_retaken",
+     "sc_scrub_protection",
+     "sc_settings",
+     "sc_sigil",
+     "sc_spree_corridor",
+     "sc_spree_variety",
+     "sc_spree_wall",
+     "sc_temperament",
+     "sc_visit_orders",
+     "sc_visitors",
+     "sc_wall_closeup",
+     "sc_wall_loss"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "H1_IDEO_RELOAD": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/RebuildSigilMats()",
+     "sc_answer_wall": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/RebuildSigilMats()",
+     "sc_art_skill": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/RebuildSigilMats()"
+    }
+   }
+  },
+  {
+   "plant": "answer_giver_allowed_area (step 5)",
+   "file": "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "5bb60f8e5eeeb5096ee74d99627eace0e80ad152",
+   "A": {
+    "touched": 2,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_social_wall"
+    ],
+    "touched_ids": [
+     "sc_answer_wall",
+     "sc_fight_giver"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_answer_wall": "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs: JobGiver_AnswerMark/TryGiveJob(Pawn pawn)",
+     "sc_fight_giver": "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs: JobGiver_AnswerMark/TryGiveJob(Pawn pawn)"
+    }
+   },
+   "B": {
+    "touched": 2,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_social_wall"
+    ],
+    "touched_ids": [
+     "sc_answer_wall",
+     "sc_fight_giver"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_answer_wall": "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs: JobGiver_AnswerMark/TryGiveJob(Pawn pawn)",
+     "sc_fight_giver": "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs: JobGiver_AnswerMark/TryGiveJob(Pawn pawn)"
+    }
+   }
+  },
+  {
+   "plant": "scoffs_at_enemy_line (step 5)",
+   "file": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "ce8ac7b6f151b1100a860fb6a493d294d6adf1f9",
+   "A": {
+    "touched": 11,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_gallery_and_devout",
+     "dn_reload_settings",
+     "dn_social_wall",
+     "dn_spree_corridor"
+    ],
+    "touched_ids": [
+     "H1_IDEO_RELOAD",
+     "sc_art_skill",
+     "sc_mockery",
+     "sc_mood_returns_to_zero",
+     "sc_player_orders",
+     "sc_reread_clock",
+     "sc_settings",
+     "sc_sigil",
+     "sc_temperament",
+     "sc_tribute_memorial",
+     "sc_wall_loss"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "H1_IDEO_RELOAD": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: a C# file it names a type of, and it anchors in none of its own (related whole)",
+     "sc_art_skill": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/ReactionOf(RM_Meaning meaning, RM_Viewer v)",
+     "sc_mockery": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/ReactionOf(RM_Meaning meaning, RM_Viewer v)"
+    }
+   },
+   "B": {
+    "touched": 11,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_gallery_and_devout",
+     "dn_reload_settings",
+     "dn_social_wall",
+     "dn_spree_corridor"
+    ],
+    "touched_ids": [
+     "H1_IDEO_RELOAD",
+     "sc_art_skill",
+     "sc_mockery",
+     "sc_mood_returns_to_zero",
+     "sc_player_orders",
+     "sc_reread_clock",
+     "sc_settings",
+     "sc_sigil",
+     "sc_temperament",
+     "sc_tribute_memorial",
+     "sc_wall_loss"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "H1_IDEO_RELOAD": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: a C# file it names a type of, and it anchors in none of its own (related whole)",
+     "sc_art_skill": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/ReactionOf(RM_Meaning meaning, RM_Viewer v)",
+     "sc_mockery": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/ReactionOf(RM_Meaning meaning, RM_Viewer v)"
+    }
+   }
+  },
+  {
+   "plant": "message_counter_reset (step 3)",
+   "file": "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "f3175869179918f039b090d535c4e032844d1d20",
+   "A": {
+    "touched": 16,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid",
+     "dn_gallery_and_devout",
+     "dn_reload_settings",
+     "dn_spree_corridor"
+    ],
+    "touched_ids": [
+     "H1_IDEO_RELOAD",
+     "sc_beauty_pair",
+     "sc_breach_pick_read",
+     "sc_exit_tag_held_pawn",
+     "sc_gallery",
+     "sc_going_over",
+     "sc_hostile_thought",
+     "sc_player_orders",
+     "sc_pressure_points_read",
+     "sc_scrub_protection",
+     "sc_sigil",
+     "sc_spree_corridor",
+     "sc_spree_variety",
+     "sc_spree_wall",
+     "sc_wall_closeup",
+     "sc_wall_loss"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "H1_IDEO_RELOAD": "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs: a C# file it names a type of, and it anchors in none of its own (related whole)",
+     "sc_beauty_pair": "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs: a C# file it names a type of, and it anchors in none of its own (related whole)",
+     "sc_breach_pick_read": "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs: a C# file it names a type of, and it anchors in none of its own (related whole)"
+    }
+   },
+   "B": {
+    "touched": 16,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid",
+     "dn_gallery_and_devout",
+     "dn_reload_settings",
+     "dn_spree_corridor"
+    ],
+    "touched_ids": [
+     "H1_IDEO_RELOAD",
+     "sc_beauty_pair",
+     "sc_breach_pick_read",
+     "sc_exit_tag_held_pawn",
+     "sc_gallery",
+     "sc_going_over",
+     "sc_hostile_thought",
+     "sc_player_orders",
+     "sc_pressure_points_read",
+     "sc_scrub_protection",
+     "sc_sigil",
+     "sc_spree_corridor",
+     "sc_spree_variety",
+     "sc_spree_wall",
+     "sc_wall_closeup",
+     "sc_wall_loss"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "H1_IDEO_RELOAD": "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs: a C# file it names a type of, and it anchors in none of its own (related whole)",
+     "sc_beauty_pair": "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs: a C# file it names a type of, and it anchors in none of its own (related whole)",
+     "sc_breach_pick_read": "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs: a C# file it names a type of, and it anchors in none of its own (related whole)"
+    }
+   }
+  },
+  {
+   "plant": "ideo_guard_exposedata (step 4 live fix)",
+   "file": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "5b8c25a3c8b2e88f0609970aaa0c44ea71a477af",
+   "A": {
+    "touched": 18,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid",
+     "dn_gallery_and_devout",
+     "dn_reload_settings",
+     "dn_social_wall",
+     "dn_spree_corridor"
+    ],
+    "touched_ids": [
+     "H1_IDEO_RELOAD",
+     "sc_breach_pick_read",
+     "sc_exit_tag_held_pawn",
+     "sc_hostile_thought",
+     "sc_marks_survive_reload",
+     "sc_mood_returns_to_zero",
+     "sc_own_fun",
+     "sc_player_orders",
+     "sc_pressure_points_read",
+     "sc_raid_retaken",
+     "sc_settings",
+     "sc_spree_corridor",
+     "sc_spree_variety",
+     "sc_spree_wall",
+     "sc_temperament",
+     "sc_visit_orders",
+     "sc_visitors",
+     "sc_wall_loss"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "H1_IDEO_RELOAD": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/ExposeData()",
+     "sc_breach_pick_read": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: a C# file it names a type of, and it anchors in none of its own (related whole)",
+     "sc_exit_tag_held_pawn": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/ExposeData()"
+    }
+   },
+   "B": {
+    "touched": 18,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid",
+     "dn_gallery_and_devout",
+     "dn_reload_settings",
+     "dn_social_wall",
+     "dn_spree_corridor"
+    ],
+    "touched_ids": [
+     "H1_IDEO_RELOAD",
+     "sc_breach_pick_read",
+     "sc_exit_tag_held_pawn",
+     "sc_hostile_thought",
+     "sc_marks_survive_reload",
+     "sc_mood_returns_to_zero",
+     "sc_own_fun",
+     "sc_player_orders",
+     "sc_pressure_points_read",
+     "sc_raid_retaken",
+     "sc_settings",
+     "sc_spree_corridor",
+     "sc_spree_variety",
+     "sc_spree_wall",
+     "sc_temperament",
+     "sc_visit_orders",
+     "sc_visitors",
+     "sc_wall_loss"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "H1_IDEO_RELOAD": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/ExposeData()",
+     "sc_breach_pick_read": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: a C# file it names a type of, and it anchors in none of its own (related whole)",
+     "sc_exit_tag_held_pawn": "src/RimMandrake/Graffiti/Source/Filth_Mark.cs: Filth_Mark/ExposeData()"
+    }
+   }
+  },
+  {
+   "plant": "sooner_return_flip (step 3)",
+   "file": "src/RimMandrake/Graffiti/Source/RaiderPressure.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "ff5402a015a5723bbd466cd9486fee22e687e5f6",
+   "A": {
+    "touched": 3,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid",
+     "dn_reload_settings"
+    ],
+    "touched_ids": [
+     "sc_pressure_points_read",
+     "sc_settings",
+     "sc_weathered_raid_mark"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_pressure_points_read": "src/RimMandrake/Graffiti/Source/RaiderPressure.cs: GameComponent_RaiderPressure/FireReturn(RM_PressureEntry e)",
+     "sc_settings": "src/RimMandrake/Graffiti/Source/RaiderPressure.cs: GameComponent_RaiderPressure/FireReturn(RM_PressureEntry e)",
+     "sc_weathered_raid_mark": "src/RimMandrake/Graffiti/Source/RaiderPressure.cs: GameComponent_RaiderPressure/FireReturn(RM_PressureEntry e)"
+    }
+   },
+   "B": {
+    "touched": 3,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid",
+     "dn_reload_settings"
+    ],
+    "touched_ids": [
+     "sc_pressure_points_read",
+     "sc_settings",
+     "sc_weathered_raid_mark"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_pressure_points_read": "src/RimMandrake/Graffiti/Source/RaiderPressure.cs: GameComponent_RaiderPressure/FireReturn(RM_PressureEntry e)",
+     "sc_settings": "src/RimMandrake/Graffiti/Source/RaiderPressure.cs: GameComponent_RaiderPressure/FireReturn(RM_PressureEntry e)",
+     "sc_weathered_raid_mark": "src/RimMandrake/Graffiti/Source/RaiderPressure.cs: GameComponent_RaiderPressure/FireReturn(RM_PressureEntry e)"
+    }
+   }
+  },
+  {
+   "plant": "pressure_points_kernel",
+   "file": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "52b229f2e397742610d61e30fa0a8d9d4a547da6",
+   "A": {
+    "touched": 8,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid",
+     "dn_gallery_and_devout",
+     "dn_reload_settings",
+     "dn_social_wall",
+     "dn_spree_corridor"
+    ],
+    "touched_ids": [
+     "H1_IDEO_RELOAD",
+     "sc_mood_returns_to_zero",
+     "sc_player_orders",
+     "sc_pressure_points_read",
+     "sc_settings",
+     "sc_sigil",
+     "sc_temperament",
+     "sc_wall_loss"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "H1_IDEO_RELOAD": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: a C# file it names a type of, and it anchors in none of its own (related whole)",
+     "sc_mood_returns_to_zero": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: a C# file it names a type of, and it anchors in none of its own (related whole)",
+     "sc_player_orders": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: a C# file it names a type of, and it anchors in none of its own (related whole)"
+    }
+   },
+   "B": {
+    "touched": 8,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid",
+     "dn_gallery_and_devout",
+     "dn_reload_settings",
+     "dn_social_wall",
+     "dn_spree_corridor"
+    ],
+    "touched_ids": [
+     "H1_IDEO_RELOAD",
+     "sc_mood_returns_to_zero",
+     "sc_player_orders",
+     "sc_pressure_points_read",
+     "sc_settings",
+     "sc_sigil",
+     "sc_temperament",
+     "sc_wall_loss"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "H1_IDEO_RELOAD": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: a C# file it names a type of, and it anchors in none of its own (related whole)",
+     "sc_mood_returns_to_zero": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: a C# file it names a type of, and it anchors in none of its own (related whole)",
+     "sc_player_orders": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: a C# file it names a type of, and it anchors in none of its own (related whole)"
+    }
+   }
+  },
+  {
+   "plant": "breach_near_pick",
+   "file": "src/RimMandrake/Graffiti/Source/BreachBiasHook.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "9d8812a915f4e29577c8a6735290beebc95ed532",
+   "A": {
+    "touched": 2,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_reload_settings"
+    ],
+    "touched_ids": [
+     "sc_breach_pick_read",
+     "sc_settings"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_breach_pick_read": "src/RimMandrake/Graffiti/Source/BreachBiasHook.cs: BreachBiasHookMod/FindEligibleBuildingNear(BreachingGrid grid, Map map, IntVec3 markCell)",
+     "sc_settings": "src/RimMandrake/Graffiti/Source/BreachBiasHook.cs: BreachBiasHookMod/FindEligibleBuildingNear(BreachingGrid grid, Map map, IntVec3 markCell)"
+    }
+   },
+   "B": {
+    "touched": 2,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_reload_settings"
+    ],
+    "touched_ids": [
+     "sc_breach_pick_read",
+     "sc_settings"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "sc_breach_pick_read": "src/RimMandrake/Graffiti/Source/BreachBiasHook.cs: BreachBiasHookMod/FindEligibleBuildingNear(BreachingGrid grid, Map map, IntVec3 markCell)",
+     "sc_settings": "src/RimMandrake/Graffiti/Source/BreachBiasHook.cs: BreachBiasHookMod/FindEligibleBuildingNear(BreachingGrid grid, Map map, IntVec3 markCell)"
+    }
+   }
+  },
+  {
+   "plant": "mark_beauty_kernel (past fault 730f011e)",
+   "file": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "4dee3061724d0617d82705797a972c09ddf467ae",
+   "A": {
+    "touched": 9,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_gallery_and_devout",
+     "dn_reload_settings",
+     "dn_social_wall",
+     "dn_spree_corridor"
+    ],
+    "touched_ids": [
+     "H1_IDEO_RELOAD",
+     "sc_art_skill",
+     "sc_beauty_pair",
+     "sc_mood_returns_to_zero",
+     "sc_player_orders",
+     "sc_settings",
+     "sc_sigil",
+     "sc_temperament",
+     "sc_wall_loss"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "H1_IDEO_RELOAD": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: a C# file it names a type of, and it anchors in none of its own (related whole)",
+     "sc_art_skill": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/MarkBeauty(GraffitiForm form, int quality)",
+     "sc_beauty_pair": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/MarkBeauty(GraffitiForm form, int quality)"
+    }
+   },
+   "B": {
+    "touched": 9,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_gallery_and_devout",
+     "dn_reload_settings",
+     "dn_social_wall",
+     "dn_spree_corridor"
+    ],
+    "touched_ids": [
+     "H1_IDEO_RELOAD",
+     "sc_art_skill",
+     "sc_beauty_pair",
+     "sc_mood_returns_to_zero",
+     "sc_player_orders",
+     "sc_settings",
+     "sc_sigil",
+     "sc_temperament",
+     "sc_wall_loss"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "H1_IDEO_RELOAD": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: a C# file it names a type of, and it anchors in none of its own (related whole)",
+     "sc_art_skill": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/MarkBeauty(GraffitiForm form, int quality)",
+     "sc_beauty_pair": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: RM_GraffitiKernel/MarkBeauty(GraffitiForm form, int quality)"
+    }
+   }
+  },
+  {
+   "plant": "weather_fade_kernel",
+   "file": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs",
+   "rebuild_in_same_commit": true,
+   "sha": "6735b219c6e1c949eaab04f70501935c083ac0a3",
+   "A": {
+    "touched": 8,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid",
+     "dn_gallery_and_devout",
+     "dn_reload_settings",
+     "dn_social_wall",
+     "dn_spree_corridor"
+    ],
+    "touched_ids": [
+     "H1_IDEO_RELOAD",
+     "sc_mood_returns_to_zero",
+     "sc_player_orders",
+     "sc_settings",
+     "sc_sigil",
+     "sc_temperament",
+     "sc_wall_loss",
+     "sc_weathered_raid_mark"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "H1_IDEO_RELOAD": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: a C# file it names a type of, and it anchors in none of its own (related whole)",
+     "sc_mood_returns_to_zero": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: a C# file it names a type of, and it anchors in none of its own (related whole)",
+     "sc_player_orders": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: a C# file it names a type of, and it anchors in none of its own (related whole)"
+    }
+   },
+   "B": {
+    "touched": 8,
+    "unreadable": 0,
+    "of": 31,
+    "scenarios": [
+     "dn_after_the_raid",
+     "dn_gallery_and_devout",
+     "dn_reload_settings",
+     "dn_social_wall",
+     "dn_spree_corridor"
+    ],
+    "touched_ids": [
+     "H1_IDEO_RELOAD",
+     "sc_mood_returns_to_zero",
+     "sc_player_orders",
+     "sc_settings",
+     "sc_sigil",
+     "sc_temperament",
+     "sc_wall_loss",
+     "sc_weathered_raid_mark"
+    ],
+    "unreadable_ids": [],
+    "why_sample": {
+     "H1_IDEO_RELOAD": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: a C# file it names a type of, and it anchors in none of its own (related whole)",
+     "sc_mood_returns_to_zero": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: a C# file it names a type of, and it anchors in none of its own (related whole)",
+     "sc_player_orders": "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs: a C# file it names a type of, and it anchors in none of its own (related whole)"
+    }
+   }
+  }
+ ]
+}

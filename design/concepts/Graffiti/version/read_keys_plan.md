@@ -6,6 +6,43 @@ Form of a C# part: `Source/<File>.cs::<Type>,<Member>,...`, the form of `design/
 
 One scene module for each scenario: `src/RimMandrake/Graffiti/scenes/<scenario>.py`. A module holds the entry functions of its checks; `validation.py` keeps only the shared harness (staging helpers, the bridge client), and each module declares the harness functions it calls. `graffiti_v1_live_proof.py` clauses A3 to A7 move into the module of their scenario.
 
+## What the re-key buys (measured 2026-12-05)
+
+The adversary run replayed ten typical fixes through the real `rerun_relation.py`, with the rows of this page as the
+test table, in a throwaway clone. The fixes are the bundle's own (steps 3 to 5, and the `ExposeData` guard of step 4)
+and four kernel and hook changes. Each fix is a one-line change of one member, with the DLL's `.srchash` line rebuilt
+in the same commit. The script and its readings: `design/specs/2026-12-05-graffiti-adversary/replay/`.
+
+| fix (member) | checks sent back, this page's form | scenarios |
+|---|---|---|
+| `Filth_Mark.RebuildSigilMats` | 31 of 31 | 5 |
+| `Filth_Mark.ExposeData` | 31 | 5 |
+| `RM_GraffitiKernel.ReactionOf` | 31 | 5 |
+| `RM_GraffitiKernel.PressurePoints` | 31 | 5 |
+| `RM_GraffitiKernel.MarkBeauty` | 31 | 5 |
+| `RM_GraffitiKernel.WeatherFade` | 31 | 5 |
+| `GraffitiSocial.Notify_WentOver` | 30 | 5 |
+| `GameComponent_RaiderPressure.FireReturn` | 3 | 2 |
+| `JobGiver_AnswerMark.TryGiveJob` | 2 | 1 |
+| `BreachBiasHookMod.FindEligibleBuildingNear` | 2 | 1 |
+
+The median fix sends back 31 of 31. This is mostly true coupling, not a fault of the keys: a call graph by unique member
+name (`replay/truth.py`) says that 21 to 31 checks reach each of the six hub fixes. `Filth_Mark`, `GraffitiSocial` and
+the kernel sit under almost every scene. A leaf fix (a job giver, a Harmony hook, the pressure clock) sends back 1 or 2
+scenarios. So:
+
+- Keep each part with its type name first, as written here. A type name reaches the whole type (`_part_reach`). The
+  replay tried member names without the type: the median fell to 8.5, but those keys missed 120 relations that the call
+  graph shows. A missed relation keeps a stale PASS.
+- Keep the C# parts in `reads`, not in `exercises`. In `exercises` the relation trusts the list alone and drops the C#
+  files that the declared code calls but does not list. That form missed 40 relations (types kept) or 160 (types
+  dropped). In `reads` an undeclared file that the declared C# names relates whole.
+- One relation fault showed in this page's form, and it is repaired in `rerun_relation.py` (promise
+  `part-file-follows-what-the-other-declared-csharp-calls`). With the repair the replay finds 0 missed relations.
+- The cost lever is the order, not the keys. Fix every known fault of a hub file before the counted pass (the batch rule,
+  `design/specs/2026-12-05-batch-fix-before-counted-pass/boundary.md`). After the pass, expect one hub fix to send back
+  every scenario.
+
 ## Checks that stay
 
 | scenario | module | check | C# parts it reads | defs | note |

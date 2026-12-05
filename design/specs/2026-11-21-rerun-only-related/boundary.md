@@ -280,5 +280,12 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
 - **declaration-edit-relates-under-both-declarations.** A test-table entry whose only change is what it declares
   (`reads`, `exercises`) runs the same scene: it relates under the union of its old and new declarations, never as a
   changed check (Ignition's c3c3acdd narrowed every live check's `reads` and voided 17 of 17; after, 0).
+- **part-file-follows-what-the-other-declared-csharp-calls.** A C# file that a check declares by some of its parts
+  (`F.cs::Type,member`) also holds the members that the check's other declared C# names there, to a fixed point across
+  its part files, as `~` does: declaring a file by parts never relates less than leaving it undeclared (Graffiti's
+  re-key plan, 2026-12-05: `sc_weathered_raid_mark` declared `Filth_Mark` whole, whose `MakeMark` calls
+  `GraffitiSocial.Notify_WentOver`, and `GraffitiSocial.cs` by other parts, so that change kept its PASS;
+  design/specs/2026-12-05-graffiti-adversary/predictions.md). An engine-called member still counts only on a declared
+  type or under `~`.
 
 Later lists beside this page: `polish.md`.

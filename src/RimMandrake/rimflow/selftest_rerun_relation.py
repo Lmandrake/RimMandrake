@@ -2116,6 +2116,23 @@ def t_reached_part_follows_the_declared_csharp():
     ok(name + ": ~ and a named member of one file are both read", got == ["touched", "touched", "untouched"], got)
 
 
+def t_part_file_follows_what_the_other_declared_csharp_calls():
+    """A file declared by some of its parts still holds what the check's other declared C# calls there: Graffiti's
+    sc_weathered_raid_mark declared Filth_Mark whole (MakeMark calls GraffitiSocial.Notify_WentOver) and GraffitiSocial.cs by
+    other parts, so a change of Notify_WentOver kept its PASS, while a check that declared no part of GraffitiSocial.cs
+    reran (item RIMMANDRAKE_REVIEW_PREPARED_GRAFFITI_ADVERSARIALLY_PREDICT_FAILURES, design/specs/2026-12-05-graffiti-
+    adversary/predictions.md). Declaring more must never relate less."""
+    name = "part-file-follows-what-the-other-declared-csharp-calls"
+    ck = {"x": [H + "::Fire", S + "::Reset"], "y": [H + "::Rain", S + "::Reset"]}
+    got = _states(_part_case(ck, ("S.cs", "alpha = 1", "alpha = 5")), ck)
+    ok(name + ": a member of a part-declared file that the declared Fire reads touches the check; Rain reads none",
+       got == {"x": "touched", "y": "untouched"}, got)
+    got = _states(_part_case(ck, ("S.cs", "gamma = 3", "gamma = 5")), ck)
+    ok(name + ": a member no declared C# names touches none", set(got.values()) == {"untouched"}, got)
+    got = _states(_part_case(ck, ("S.cs", "return 4;", "return 5;")), ck)
+    ok(name + ": the declared part itself still touches", set(got.values()) == {"touched"}, got)
+
+
 def t_changed_member_no_check_declares_is_listed():
     name = "changed-member-no-check-declares-is-listed"
     ck = {"fire": [H + "::Fire", S + "::~"], "rain": [H + "::Rain"]}
@@ -2318,6 +2335,7 @@ def main():
     t_csharp_part_relates_by_its_members()
     t_unknown_part_relates_whole()
     t_reached_part_follows_the_declared_csharp()
+    t_part_file_follows_what_the_other_declared_csharp_calls()
     t_changed_member_no_check_declares_is_listed()
     t_declared_none_is_read_as_no_csharp()
     t_reading_counts_live_checks_that_name_no_csharp_member()
