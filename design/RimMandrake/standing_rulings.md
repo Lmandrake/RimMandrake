@@ -579,7 +579,7 @@ The rule:
     The reader gets the fixed files, their pages and tests. The prepared session holds the brief and rules only.
     The fixing run waits for the sealed record and yields the files if the reader finds a repair. Every code fix is read,
     including tests, lints, hooks and small utilities. No fresh-reader ticket or later reader run follows.
-    The detached footer carries this rule.
+    The footer of each detached helper's brief carries this rule.
   - If the reader finds nothing significant, the review is over.
   - If the reader also finds a significant thing, the reader fixes it (same test rule). Then the reader flags the file:
     `code_review_status.py flag <path> --why "…"`.

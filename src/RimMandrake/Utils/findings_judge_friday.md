@@ -21,8 +21,8 @@ so."; RIMMANDRAKE_WIRE_FRIDAY_JUDGE_TO_EXAMINE_FLAGGED_FILES_WEEKLY):
    A flag for selftest hygiene only is answered already too: a temporary folder left on exit, an environment variable
    that the test did not isolate, or a weak assert, with no named live write and no red on correct code. End it the
    same way, with `--why "selftest hygiene, not instability (standing_rulings.md §Code is clean when its promises are
-   tested)"`. Keep the flag when its why or the fixing commit names a write to live state (a ledger, the control store,
-   the dispatcher or dispatch state, a repo file) or a red on correct code.
+   tested)"`. Keep the flag when its why or the fixing commit names a write to live state or a red on correct code.
+   Live state is a ledger, the control store, the dispatcher or dispatch state, or a repo file.
 3. A definition answer: file one rule candidate item (title `Rule candidate: ...`) for all the flags that raise the same
    question, and quote those flags. An
    instability answer: leave the flag and write one line in your report. When the examination ends a flag:

@@ -946,7 +946,7 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - A test gap does not flag a file. In a test gap the code keeps the promise, but no test would go red if the code broke
   it. The reader writes the test (red on a planted fault, green on the real code) and marks the files clean.
 - Selftest hygiene (a temporary folder left on exit, an unisolated environment variable, a weak assert) flags a file
-  only when the test writes live state or reads red on correct code. Otherwise it is polish or a test gap.
+  only when the test writes live state or reads red on correct code. Other selftest hygiene is polish or a test gap.
 - Flagged files are examined about weekly (`code_review_status.py list --flagged`). The question for each file: must
   the definition of significant change, or is this code really unstable?
 - A minor nit, or a claim that is not significant, in a file that the run changed: the run fixes it before the fresh
