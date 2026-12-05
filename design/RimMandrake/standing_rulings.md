@@ -3777,8 +3777,8 @@ and each road back cost 44.5 to 56.5 h (`design/specs/2026-11-29-one-week-of-mod
 - He walks the finished version as before. The early look does not replace his walk.
 - **Changed 2026-12-05 (the owner's order, by the Conductor's brief: "gather more than one fault, then sit and fix
   them ALL at the same time before the next judging").** His early-look words are open findings now. A look with words
-  and no `early_look.py resolve <Mod> --sha <sha> --why "..."` after it holds the next in-game counted pass: the gate
-  owes one batch-fix run that takes it with the mod's other open findings
+  and no `early_look.py resolve <Mod> --sha <sha> --why "..."` after it holds the next in-game counted pass: the in-game stage's next act
+  (`maturation.py ingame_facts`, shown by `./pipe why <Mod>`) becomes one batch-fix run that takes it with the mod's other open findings
   (`design/specs/2026-12-05-batch-fix-before-counted-pass/boundary.md`). A ready save, a skip and a look with no words
   still hold nothing, and no exit reader reads the look: the exit of a visit reads the same with or without it. The
   three bullets above that say "never waits", "no stage reads it" and "move no stage" hold only for those cases.

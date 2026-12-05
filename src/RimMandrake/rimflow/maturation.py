@@ -7427,12 +7427,9 @@ def _ledger_visit_causes(root, mod):
 def visit_open(root, mod, n):
     """True when visit n is the mod's open in-game visit: the stage is in_game and n is its newest opening. Only then
     does a row run early for a later visit count for visit n (a closed visit keeps its own rows; the next visit counts
-    the early rows). A record that cannot be read is not open."""
-    try:
-        rec, _ = read_json(root, mod, RECORD)
-        return bool(rec) and rec.get("stage") == "in_game" and n == max(1, len(ingame_openings(rec)))
-    except Exception:  # noqa: BLE001  an unreadable record opens nothing: the rows count at the next visit
-        return False
+    the early rows). A record that is absent or not JSON is not open (read_json gives None)."""
+    rec, _ = read_json(root, mod, RECORD)
+    return isinstance(rec, dict) and rec.get("stage") == "in_game" and n == max(1, len(ingame_openings(rec)))
 
 
 def look_unresolved(r):
