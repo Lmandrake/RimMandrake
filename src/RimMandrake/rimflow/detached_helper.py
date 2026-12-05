@@ -1192,7 +1192,8 @@ def land_borrowed_transcripts(rec, runner=subprocess.run, busy=None, root=None, 
     if (busy or clone_busy)(clone):
         return 0, left + "; a process is working in it: its transcripts wait%s" % ("; " + reaped if reaped else "")
     steps = [reaped] if reaped else []
-    # budget: danger=a hung landing holds the return unit; the same bound as return_clone's own conversations step
+    # budget: danger=a hung landing holds the return unit; longest=289s (the whole return, an upper bound; 1151 return
+    # budget: units, user journal, 14 days to 2026-11-24: the same bound as return_clone's own conversations step)
     r = runner(["python3", land, "--apply"], cwd=clone, capture_output=True, text=True, timeout=3000,
                stdin=subprocess.DEVNULL, env=dict(os.environ, LAND_SYNC="0"))
     steps.append("conversations exit %d" % r.returncode)

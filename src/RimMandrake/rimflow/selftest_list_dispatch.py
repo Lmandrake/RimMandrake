@@ -331,6 +331,7 @@ def t_a_close_fix_run_is_told_every_route_to_close():
     """The cases live in selftest_close_fix_sees_whole_refusal.py (two real alarm items of 2026-12-04); run here by name."""
     import subprocess
     r = subprocess.run([sys.executable, os.path.join(HERE, "selftest_close_fix_sees_whole_refusal.py")],
+                       # budget: danger=a hung child stops the selftest; longest=1s (one measured run, 2026-12-04)
                        capture_output=True, text=True, timeout=600)
     chk(lambda: r.returncode == 0, "the close-fix brief names every route to close (%s)" % (r.stdout.strip().splitlines()
                                                                                           or ["no output"])[-1])
