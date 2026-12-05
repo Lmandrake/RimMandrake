@@ -45,6 +45,33 @@ def mod_list(path):
     return out
 
 
+def list_version(save_version):
+    """The <version> the written list carries: the version of this game's install when its major.minor differs from the
+    save's. RimWorld resets a list of another major.minor to Core + DLC at the next start ("Mods config data is from
+    version 1.6.4871 rev590 while we are running 1.7.5028 rev893. Resetting.", Steve1 2026-12-04), and every walk save
+    made before the 1.7 move records 1.6. When the game's version cannot be read, the save's own, and it says so.
+    -> (version, note or None)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    try:
+        import game_instance
+        import game_version as GV
+        line, mm = GV.installed(game_instance.game_dir())
+    except Exception as e:  # noqa: BLE001 - no reading: the save's own stamp, named as such
+        if not save_version:
+            try:
+                save_version = GV.expected()      # neither reads: the version the games run (src/Directory.Build.props)
+            except Exception:  # noqa: BLE001
+                save_version = ""
+        return save_version, "the game's version could not be read (%s): the list keeps the save's stamp %s" % (
+            e, save_version)
+    m = re.match(r"\s*(\d+)\.(\d+)", save_version or "")
+    if m and "%s.%s" % m.groups() == mm:
+        return save_version, None
+    return line, "the save records %s and this game runs %s: the list carries %s" % (save_version, line, line)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("save")
@@ -73,6 +100,9 @@ def main():
         print("\nreport only. --out FILE.xml to write a ModsConfig.")
         return 0
 
+    version, note = list_version(d["gameVersion"])
+    if note:
+        print("  version     : %s" % note)
     ke = "\n".join("    <li>%s</li>" % e for e in a.known_expansions.split(",") if e)
     body = "\n".join("    <li>%s</li>" % i for i in ids)
     xml = ('<?xml version="1.0" encoding="utf-8"?>\n'
@@ -80,7 +110,7 @@ def main():
            "  <version>%s</version>\n"
            "  <activeMods>\n%s\n  </activeMods>\n"
            "  <knownExpansions>\n%s\n  </knownExpansions>\n"
-           "</ModsConfigData>\n" % (d["gameVersion"] or "1.6", body, ke))
+           "</ModsConfigData>\n" % (version, body, ke))
     open(a.out, "w", encoding="utf-8", newline="\n").write(xml)
     print("\nwrote %s  (%d mods)" % (a.out, len(ids)))
     print("⚠️ install it with RimWorld CLOSED — the game rewrites ModsConfig.xml from")

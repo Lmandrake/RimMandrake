@@ -48,7 +48,33 @@ def written(file_version, game_version):
     return root.findtext("version"), [li.text for li in root.find("activeMods")]
 
 
+def swapped(file_version, game_version):
+    """modlist_swap.swap copies a stored list (ModsConfig.MINIMAL.xml reads 1.6.4871 rev590) over the live one: the copy
+    carries the version of the game that reads it, as write_config's list does (2026-12-04: Steve1 on 1.7 reset the
+    1.6-stamped MINIMAL list to Core and came up with no bridge)."""
+    import modlist_swap as ms
+    d = tempfile.mkdtemp(prefix="ms_stamp_")
+    src, live = os.path.join(d, "ModsConfig.MINIMAL.xml"), os.path.join(d, "ModsConfig.xml")
+    for path, ver in ((src, file_version), (live, "1.7.5028 rev893")):
+        with open(path, "w", encoding="utf-8") as f:
+            f.write((OLD % ver).replace("<li>ludeon.rimworld</li>", "<li>ludeon.rimworld</li><li>%s</li>" % (
+                "ray1203.simplecamerasetting" if path == src else "x.y")))
+    keep = ms.LIVE, ms.STORE, getattr(mb, "game_version")
+    ms.LIVE, ms.STORE = live, d
+    mb.game_version = lambda: game_version
+    try:
+        ms.swap(src, True)
+    finally:
+        ms.LIVE, ms.STORE, mb.game_version = keep
+    import xml.etree.ElementTree as ET
+    return ET.parse(live).getroot().findtext("version")
+
+
 def main():
+    v = swapped("1.6.4871 rev590", "1.7.5028 rev893")
+    check(v == "1.7.5028 rev893", "modlist_swap: a 1.6-stamped stored list swapped in for a 1.7 game reads 1.7 (%s)" % v)
+    v = swapped("1.6.4871 rev590", None)
+    check(v == "1.6.4871 rev590", "modlist_swap: a game version that cannot be read keeps the stored stamp (%s)" % v)
     v, mods = written("1.6.4871 rev591", "1.7.5028 rev893")
     check(v == "1.7.5028 rev893" and mods == PIDS, "a 1.6-stamped list written for a 1.7 game reads 1.7.5028 rev893 (%s)" % v)
     v, _ = written("1.6.4871 rev591", "1.6.4871 rev590")

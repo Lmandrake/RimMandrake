@@ -78,6 +78,48 @@ def describe(p, label):
     return "%-9s %4d active  md5 %s" % (label, len(m), md5(p))
 
 
+def body_md5(p):
+    """md5 of the list with its <version> text blanked: a stored list and its copy stamped for the game that reads it
+    (stamp_live) are the same list, so a swap back archives no new PRESWAP copy of it."""
+    import re
+    with open(p, "rb") as f:
+        return hashlib.md5(re.sub(rb"<version>[^<]*</version>", b"<version></version>", f.read(), count=1)).hexdigest()
+
+
+def stamp_live(path):
+    """Give the list at `path` the <version> of the game that reads it when its major.minor differs (modset_builder
+    .game_version and _major_minor, the rule write_config follows): RimWorld resets a list of another major.minor to
+    Core + DLC ("Mods config data is from version 1.6.4871 rev590 while we are running 1.7.5028 rev893. Resetting.",
+    Steve1 2026-12-04), and the stored lists (MINIMAL, FULL.LATEST) read 1.6. An unreadable game version keeps the
+    stamp. -> the version written, or None."""
+    import re
+    try:
+        import modset_builder as MB
+        have = MB.game_version()
+    except Exception as e:  # noqa: BLE001 - the list is written; say loudly that its stamp could not be checked
+        print("  version  : COULD NOT LOOK at the game's version (%s: %s): the list keeps its stamp, and a game of "
+              "another major.minor resets it" % (type(e).__name__, e))
+        return None
+    if not have or MB._major_minor(have) is None:
+        return None
+    with open(path, "rb") as f:
+        raw = f.read()
+    text = raw.decode("utf-8")
+    m = re.search(r"<version>([^<]*)</version>", text)
+    if m and MB._major_minor(m.group(1)) == MB._major_minor(have):
+        return None
+    if m:
+        text = text[:m.start(1)] + have + text[m.end(1):]
+    else:
+        text = re.sub(r"(\s*)<activeMods>", lambda g: "%s<version>%s</version>%s<activeMods>" % (
+            g.group(1), have, g.group(1)), text, count=1)
+    tmp = path + ".stamp.tmp"
+    with open(tmp, "wb") as f:
+        f.write(text.encode("utf-8"))
+    os.replace(tmp, path)
+    return have
+
+
 def which_is_live():
     """
     Which stored list the live file IS -- by the MOD LIST, not by the bytes.
@@ -126,12 +168,12 @@ def snapshot():
     day and is in fact the only surviving copy of the 578-mod list.
     """
     os.makedirs(STORE, exist_ok=True)
-    live_hash = md5(LIVE)
+    live_hash = body_md5(LIVE)
     for name in sorted(os.listdir(STORE)):
         if not name.lower().endswith(".xml"):
             continue
         existing = os.path.join(STORE, name)
-        if os.path.isfile(existing) and md5(existing) == live_hash:
+        if os.path.isfile(existing) and body_md5(existing) == live_hash:
             print("  snapshot : skipped, identical to %s" % name)
             return existing
     stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -165,12 +207,18 @@ def swap(src, apply_it):
     if not os.path.exists(LIVE):
         print("\n  no live file to archive — writing %s fresh." % os.path.basename(src))
         arch = "(nothing — there was no live file)"
-    elif md5(src) == md5(LIVE):
-        print("\nalready identical. nothing written.")
+    elif body_md5(src) == body_md5(LIVE):
+        if stamp_live(LIVE):
+            print("\nalready the same list. its version stamp now reads the game's.")
+        else:
+            print("\nalready identical. nothing written.")
         return
     else:
         arch = snapshot()
     atomic_copy(src, LIVE)
+    have = stamp_live(LIVE)
+    if have:
+        print("  version  : %s, the version of the game that reads it (the stored list's stamp would be reset)" % have)
     if zoom_guard.enforce_file(LIVE):
         print("  zoom     : %s added (neither zoom mod was in %s)" % (zoom_guard.ZOOM, os.path.basename(src)))
     print("\n  archived live -> %s" % arch)

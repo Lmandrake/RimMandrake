@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_modsconfig_from_save.py",
+  "seconds": 10,
+  "inputs": [
+    "src/RimMandrake/Utils/modsconfig_from_save.py"
+  ],
+  "any_change": true,
+  "_why": "a list rebuilt from a 1.6 save carries the 1.7 game's stamp (RIMMANDRAKE_CENSUS_RESIDUAL_ONE_SIX_IN_EVERY_AREA_HE_ASKED)"
+}
