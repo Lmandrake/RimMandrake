@@ -646,14 +646,52 @@ def t_the_companion_scanner_accepts_waylith_types(tmp):
               "shared Unity texture delegate field is classified by its assembly (%s)" % assembly)
 
 
+def t_companion_probe_uses_a_net10_sdk(tmp):
+    from unittest.mock import patch
+
+    shared = os.path.join(tmp, "shared", "dotnet")
+    separate = os.path.join(tmp, "separate", "dotnet")
+    for path in (shared, separate):
+        _write(path, "")
+    runs = []
+
+    def run(args, **kwargs):
+        sdk = "10.0.404" if args[0] == separate else "8.0.428"
+        if args[1] == "--list-sdks":
+            return subprocess.CompletedProcess(args, 0, sdk + " [/sdk]\n", "")
+        if args[1] == "--version":
+            return subprocess.CompletedProcess(args, 0, sdk + "\n", "")
+        runs.append(args[0])
+        rc = 0 if args[0] == separate else 1
+        return subprocess.CompletedProcess(args, rc, "", "NETSDK1045" if rc else "")
+
+    with patch.dict(os.environ, RM_DOTNET10=separate), patch.object(shutil, "which", return_value=shared), \
+            patch.object(subprocess, "run", side_effect=run):
+        # Capture the fixture's verdict so this test reports the selection failure once.
+        with patch.dict(t_companion_probes_report_only_measured_values.__globals__, FAILS=[], UNREAD=[]):
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                t_companion_probes_report_only_measured_values(tmp)
+        check(runs == [separate, separate] and "FAIL" not in out.getvalue(),
+              "both net10.0 fixtures use RM_DOTNET10 even with SDK 8 on PATH (%r: %s)" %
+              (runs, out.getvalue().strip()))
+
+
 def t_companion_probes_report_only_measured_values(tmp):
-    dotnet = msbuild_dotnet()
+    bridge = os.path.join(F.REPO, "src", "RimMandrake", "bridgetools")
+    sys.path.insert(0, bridge)
+    try:
+        from build import dotnet_for
+    finally:
+        sys.path.remove(bridge)
+    try:
+        preferred = dotnet_for("1.7")
+    except SystemExit:
+        preferred = None
+    dotnet = msbuild_dotnet(preferred=preferred, minimum_sdk=10)
     if not dotnet:
-        could_not_look("companion probe fixture", "no dotnet with an SDK")
+        could_not_look("companion probe fixture", "no dotnet with an active SDK that targets net10.0")
         return
     from xml.sax.saxutils import quoteattr
-
-    bridge = os.path.join(F.REPO, "src", "RimMandrake", "bridgetools")
 
     def build_path(path):
         return (subprocess.check_output(["wslpath", "-w", path], text=True).strip()
@@ -679,21 +717,29 @@ def t_companion_probes_report_only_measured_values(tmp):
               (version, (result.stdout + result.stderr).strip()))
 
 
-def msbuild_dotnet(candidates=None):
-    """-> the first dotnet that lists an SDK, or None. PATH first, then the per-user SDK (a systemd unit's PATH holds
-    neither), then the Windows ones."""
+def msbuild_dotnet(candidates=None, *, preferred=None, minimum_sdk=None):
+    """Find an SDK host, optionally requiring a minimum active SDK major version.
+
+    Try the preferred host first, then PATH, the per-user SDK and the Windows hosts.
+    """
     if candidates is None:
         windows = [p for g in WINDOWS_DOTNETS for p in sorted(glob.glob(g))] if shutil.which("wslpath") else []
-        candidates = [shutil.which("dotnet"), os.path.expanduser("~/.dotnet/dotnet"), *windows]
+        candidates = [preferred, shutil.which("dotnet"), os.path.expanduser("~/.dotnet/dotnet"), *windows]
     for c in candidates:
         if not c or not os.path.isfile(c):
             continue
         try:
-            r = subprocess.run([c, "--list-sdks"], capture_output=True, text=True, timeout=60)
+            args = [c, "--list-sdks" if minimum_sdk is None else "--version"]
+            r = subprocess.run(args, capture_output=True, text=True, timeout=60)
         except (OSError, subprocess.TimeoutExpired):
             continue
-        if r.returncode == 0 and r.stdout.strip():
-            return c
+        if r.returncode or not r.stdout.strip():
+            continue
+        if minimum_sdk is not None:
+            version = re.search(r"(?m)^(\d+)\.\d+\.\d+\S*\s*$", r.stdout)
+            if not version or int(version[1]) < minimum_sdk:
+                continue
+        return c
     return None
 
 
@@ -1090,7 +1136,7 @@ def main():
                    t_rw_game_log_freshness_keeps_subseconds,
                    t_the_companion_project_uses_its_target_layout,
                    t_the_companion_scanner_accepts_waylith_types,
-                   t_companion_probes_report_only_measured_values,
+                   t_companion_probe_uses_a_net10_sdk, t_companion_probes_report_only_measured_values,
                    t_a_workshop_mod_that_lost_the_version_rings,
                    t_no_copy_is_made_from_an_install_of_another_version,
                    t_a_kept_copy_takes_no_file_from_a_source_of_another_version,
