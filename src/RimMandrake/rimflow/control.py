@@ -721,8 +721,8 @@ def gate_order(c, mods, hand=None, env=None):
                     % ",".join("?" * len(LIVE_STATES)), (unit,) + tuple(LIVE_STATES)).fetchone()
     try:
         spec = json.loads(row["spec"]) if row else {}
-    except (TypeError, ValueError):
-        return None
+    except (TypeError, ValueError) as e:     # could not look: the gate stops and says so, never "no order"
+        raise Unreadable("the admitted spec of run %s cannot be read (%s)" % (unit, e)) from e
     order = spec.get("ordered_fix")
     covered = spec_mods(spec)
     if not valid_order(order) or not mods or any(m not in covered for m in mods):

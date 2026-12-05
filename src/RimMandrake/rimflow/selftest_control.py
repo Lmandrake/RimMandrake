@@ -3156,6 +3156,16 @@ def t_an_ordered_fix_passes_its_mod_off_by_its_own_act():
               kept)
     finally:
         c.close()
+    with C.txn() as w:
+        w.execute("UPDATE runs SET spec='{not json' WHERE unit='rm-detached-bench-ordered-probe-2'")
+    c = C.read()
+    try:
+        C.gate_order(c, ["Cauldron"], env={"RM_ROLE_UNIT": "rm-detached-bench-ordered-probe-2"})
+        check(False, "a run spec that cannot be read is could not look, never 'no order'")
+    except C.Unreadable as e:
+        check("cannot be read" in str(e), "a run spec that cannot be read is could not look, never 'no order'", str(e))
+    finally:
+        c.close()
     C.record_order_pass(g, "tweak", ["mod:Pyrelands"], subject="mod:Pyrelands")
     acts = [dict(x) for x in C._q("SELECT * FROM acts WHERE kind='ordered_fix' ORDER BY rev")]
     check(len(acts) == 3 and '"gate": "tweak"' in acts[-1]["after"] and acts[-1]["why"] == order["why"],
