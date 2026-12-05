@@ -44,7 +44,7 @@ switch (args[0])
             var layer = new SectionLayer_RMSmoke(new Section(loadedMap));
             layer.Regenerate();
             // the room is tar at 0.22: since 2026-12-05 (the owner: tar "extremely black at all times") tar under its
-            // bank (WispAlphaOf(tar)) lays no grey cloud, only black lobes in the tar mask sub-meshes, so the paint is
+            // bank (WispAlphaOf(tar)) lays no grey cloud, only black lobes in the tar dissolve sub-meshes, so the paint is
             // read over every sub-mesh, not the first (the cloud's) alone
             if (after.smokeHead[0] != 0.22f || !layer.AllFinalized || layer.AllVerts == 0)
                 throw new Exception("Loading a paused smoky room must populate the head field and make its paint meshes buildable before a tick. Head=" + after.smokeHead[0] + ", vertices=" + layer.AllVerts + ", all finalized=" + layer.AllFinalized);
@@ -252,7 +252,7 @@ namespace Verse
     }
     public enum MeshParts { All }
     public static class MapMeshFlagDefOf { public const int Gas = 1; }
-    public static class ShaderDatabase { public static readonly UnityEngine.Shader TransparentPostLight = new UnityEngine.Shader(); }
+    public static class ShaderDatabase { public static readonly UnityEngine.Shader TransparentPostLight = new UnityEngine.Shader(), Cutout = new UnityEngine.Shader(); }
     public static class MaterialPool
     {
         public static UnityEngine.Material MatFrom(string texture, object shader, UnityEngine.Color color) => new UnityEngine.Material((UnityEngine.Material)null);
@@ -276,6 +276,8 @@ namespace UnityEngine
         public string name;
         public Color color;
         public int renderQueue;
+        public bool HasProperty(string name) => true;
+        public void SetFloat(string name, float value) { }
     }
     public struct Color
     {
