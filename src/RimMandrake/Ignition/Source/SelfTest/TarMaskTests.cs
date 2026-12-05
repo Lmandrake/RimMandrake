@@ -222,6 +222,79 @@ namespace RimMandrake.Ignition.SelfTest
                 Console.WriteLine($"  tar_mask seam: worst noise step across the wrap edge {worstSeam:F4}; limit the worst inside {worstInside:F4}; {read} pairs");
                 TestRunner.AssertTrue(worstSeam <= worstInside, $"the tar noise's wrap edge steps {worstSeam:F4}, more than inside {worstInside:F4}");
             });
+
+            // The plume's edge has no straight cell-long cut (the owner's save, 2026-12-05: one level per cell drew dense tar
+            // as flat bands with straight edges). Over edge fields (straight, diagonal, round, at many densities) and seeded
+            // random fields, the paint is read at a quarter cell: a cut is a run of neighbouring samples along one line whose
+            // levels jump by more than a third of full black (K/3). Limit: no cut longer than a quarter cell, one piece (our
+            // own rule). The black kept: the pieces' mean level a plume cell within half a level (a level's rounding) of the
+            // tar opacity's.
+            t.RunCase("tar_mask/the_plume_edge_has_no_straight_cut", () =>
+            {
+                const int N = 24, F = 4; int K = RM_SmokePaint.TarMaskLevels;
+                double worstCut = 0.0, worstCoverDrift = 0.0, worstCellDrift = 0.0; int worstStep = 0, fields = 0; string worstAt = "", worstCoverAt = "";
+                double[] dens = { 0.03, 0.1, 0.25, 0.5, 0.75, 0.92, 1.4 };
+                var rng = new Random(20261205);
+                for (int shape = 0; shape < 6; shape++)
+                    for (int di = 0; di < dens.Length; di++)
+                    {
+                        var op = new double[N * N];
+                        for (int k = 0; k < N; k++)
+                            for (int i = 0; i < N; i++)
+                            {
+                                if (i < 2 || k < 2 || i >= N - 2 || k >= N - 2) continue;   // a margin of clear air
+                                bool on = shape == 0 ? i < N / 2
+                                        : shape == 1 ? k < N / 2
+                                        : shape == 2 ? i + k < N
+                                        : shape == 3 ? (i - N / 2) * (i - N / 2) + (k - N / 2) * (k - N / 2) < 49
+                                        : rng.NextDouble() < 0.6;
+                                op[k * N + i] = on ? (shape == 5 ? dens[di] * rng.NextDouble() * 1.5 : dens[di]) : 0.0;
+                            }
+                        fields++;
+                        var lv = new int[N * F * N * F];
+                        double cellCover = 0.0, pieceCover = 0.0;
+                        for (int k = 1; k < N - 1; k++)
+                            for (int i = 1; i < N - 1; i++)
+                            {
+                                int split = RM_SmokePaint.TarCellSplit(op, N, i, k, i, k);
+                                cellCover += RM_SmokePaint.TarMaskLevel(op[k * N + i], i, k);
+                                for (int ft = 0; ft < F; ft++)
+                                    for (int fs = 0; fs < F; fs++)
+                                    {
+                                        int l = split == 0 ? 0 : split == 1 ? RM_SmokePaint.TarMaskLevel(op[k * N + i], i, k)
+                                              : RM_SmokePaint.TarPieceLevel(op, N, N, i, k, fs * split / F, ft * split / F, i, k);
+                                        lv[(k * F + ft) * N * F + i * F + fs] = l;
+                                        pieceCover += l / (double)(F * F);
+                                    }
+                            }
+                        int M = N * F;
+                        // a cut runs along the edge between two lines of samples: the pairs (b, a)-(b+1, a) for a = ... in a row
+                        for (int dir = 0; dir < 2; dir++)
+                            for (int b = F; b < M - F - 1; b++)
+                            {
+                                int run = 0;
+                                for (int a = F; a < M - F; a++)
+                                {
+                                    int p = dir == 0 ? a * M + b : b * M + a, q = dir == 0 ? a * M + b + 1 : (b + 1) * M + a;
+                                    int d = Math.Abs(lv[p] - lv[q]);
+                                    worstStep = Math.Max(worstStep, d);
+                                    run = 3 * d > K ? run + 1 : 0;
+                                    if (run / (double)F > worstCut) { worstCut = run / (double)F; worstAt = $"shape {shape} density {dens[di]}"; }
+                                }
+                            }
+                        double trueCover = 0.0; int plume = 0;
+                        for (int k = 1; k < N - 1; k++)
+                            for (int i = 1; i < N - 1; i++)
+                                if (op[k * N + i] > 0) { plume++; trueCover += Math.Min(1.0, op[k * N + i] / RM_SmokePaint.TarMaskAlpha) * K; }
+                        double drift = Math.Abs(pieceCover - trueCover) / Math.Max(1, plume);
+                        worstCellDrift = Math.Max(worstCellDrift, Math.Abs(cellCover - trueCover) / Math.Max(1, plume));
+                        if (drift > worstCoverDrift) { worstCoverDrift = drift; worstCoverAt = $"shape {shape} density {dens[di]}: pieces {pieceCover / Math.Max(1, plume):F2}, cells {cellCover / Math.Max(1, plume):F2}, opacity {trueCover / Math.Max(1, plume):F2} levels a plume cell"; }
+                    }
+                Console.WriteLine($"  tar_mask edge: longest straight cut {worstCut:F2} cells ({worstAt}); limit 0.25; worst neighbour step {worstStep} of {K} levels; {fields} fields");
+                Console.WriteLine($"  tar_mask edge: worst gap of the pieces' black from the tar opacity {worstCoverDrift:F3} levels a plume cell ({worstCoverAt}); limit 0.5 (a level's rounding); the cells' own worst {worstCellDrift:F3}; {fields} fields");
+                TestRunner.AssertTrue(worstCut <= 0.25, $"the tar plume's edge has a straight cut {worstCut:F2} cells long ({worstAt})");
+                TestRunner.AssertTrue(worstCoverDrift <= 0.5, $"the edge pieces' black misses the tar opacity by {worstCoverDrift:F3} levels a plume cell");
+            });
         }
 
         private static double Wrapped(double d, double tile)

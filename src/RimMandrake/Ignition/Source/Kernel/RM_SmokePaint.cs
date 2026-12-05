@@ -526,6 +526,49 @@ namespace RimMandrake.Ignition
             return Math.Max(0, Math.Min(TarMaskLevels, l));
         }
 
+        /// <summary>Pieces per side of a tar cell whose level differs from a neighbour's. One level per whole cell cut the
+        /// plume's edge into straight cell-long bands (the owner's save, 2026-12-05); a cell at an edge is painted as
+        /// TarSub x TarSub pieces, each at the level of the tar opacity read between the cell centres, so the black steps
+        /// down over a quarter cell at a time. 4: a piece is 4 texels of a 16-cell tile at TarTexSize 256.</summary>
+        public const int TarSub = 4;
+
+        /// <summary>Tar opacity at point (fx, fz) of a grid of cell opacities op (w x h, row-major, cell (i, k) spanning
+        /// [i, i+1] x [k, k+1]), each held to TarMaskAlpha, read bilinearly between cell centres; the grid's own edge cells hold
+        /// to the edge.</summary>
+        public static double TarOpBetween(double[] op, int w, int h, double fx, double fz)
+        {
+            double gx = fx - 0.5, gz = fz - 0.5;
+            int i0 = (int)Math.Floor(gx), k0 = (int)Math.Floor(gz);
+            double tx = gx - i0, tz = gz - k0;
+            int i1 = Math.Min(w - 1, Math.Max(0, i0 + 1)), k1 = Math.Min(h - 1, Math.Max(0, k0 + 1));
+            i0 = Math.Min(w - 1, Math.Max(0, i0)); k0 = Math.Min(h - 1, Math.Max(0, k0));
+            double a = TarMaskAlpha;   // read what a cell paints: above full black it paints no more
+            return (Math.Min(a, op[k0 * w + i0]) * (1 - tx) + Math.Min(a, op[k0 * w + i1]) * tx) * (1 - tz)
+                 + (Math.Min(a, op[k1 * w + i0]) * (1 - tx) + Math.Min(a, op[k1 * w + i1]) * tx) * tz;
+        }
+
+        /// <summary>How grid cell (i, k) of map cell (x, z) paints its tar: 0 nothing (it and its eight neighbours hold no
+        /// tar level), 1 one quad at its own level (all nine share it), else TarSub pieces a side (TarPieceLevel). The grid
+        /// must hold the cell's eight neighbours.</summary>
+        public static int TarCellSplit(double[] op, int w, int i, int k, int x, int z)
+        {
+            int own = TarMaskLevel(op[k * w + i], x, z);
+            bool any = own > 0, same = true;
+            for (int dk = -1; dk <= 1; dk++)
+                for (int di = -1; di <= 1; di++)
+                {
+                    int l = TarMaskLevel(op[(k + dk) * w + i + di], x + di, z + dk);
+                    if (l > 0) any = true;
+                    if (l != own) same = false;
+                }
+            return !any ? 0 : same ? 1 : TarSub;
+        }
+
+        /// <summary>The level of piece (s, t) of TarSub x TarSub in grid cell (i, k) of map cell (x, z): the level of the
+        /// opacity between the centres at the piece's centre (under half a step, the cell's own hash picks one step).</summary>
+        public static int TarPieceLevel(double[] op, int w, int h, int i, int k, int s, int t, int x, int z) =>
+            TarMaskLevel(TarOpBetween(op, w, h, i + (s + 0.5) / TarSub, k + (t + 0.5) / TarSub), x, z);
+
         /// <summary>A tar mask's texture coordinate at map point coord (world space: sections meet with no seam).</summary>
         public static double TarMaskUV(double coord, int layer) => coord / TarMaskTileCells[layer <= 0 ? 0 : 1];
 

@@ -144,20 +144,19 @@ namespace RimMandrake.Ignition
 
         // per rebuild: the section and its ring, each cell's paint (index (z - minZ + 1) * w + (x - minX + 1))
         private static int[] bufM1 = new int[0], bufM2 = new int[0];
-        private static double[] bufA1 = new double[0], bufA2 = new double[0];
+        private static double[] bufA1 = new double[0], bufA2 = new double[0], bufT = new double[0];
         private static readonly System.Diagnostics.Stopwatch watch = new System.Diagnostics.Stopwatch();
 
         public override void Regenerate()
         {
             ClearSubMeshes(MeshParts.All);
-            tarCells.Clear();
             RM_IgnitionMapComponent comp = RM_IgnitionMapComponent.Of(Map);
             if (comp == null || comp.smokeHead == null || !RM_IgnitionSettings.smokeAndVentilationEnabled) return;
             watch.Restart();
             float altitude = AltitudeLayer.Gas.AltitudeFor();
             CellRect own = section.CellRect;
             int w = own.Width + 2, h = own.Height + 2;
-            if (bufM1.Length < w * h) { bufM1 = new int[w * h]; bufM2 = new int[w * h]; bufA1 = new double[w * h]; bufA2 = new double[w * h]; }
+            if (bufM1.Length < w * h) { bufM1 = new int[w * h]; bufM2 = new int[w * h]; bufA1 = new double[w * h]; bufA2 = new double[w * h]; bufT = new double[w * h]; }
             LayerSubMesh sm = GetSubMesh(Mat);
             bool any = false;
             // this section's cells and one ring around it, row by row (the one global order), each cloud clipped here
@@ -165,7 +164,7 @@ namespace RimMandrake.Ignition
                 for (int x = own.minX - 1; x <= own.maxX + 1; x++)
                 {
                     int b = (z - own.minZ + 1) * w + (x - own.minX + 1);
-                    bufM1[b] = bufM2[b] = -1; bufA1[b] = bufA2[b] = 0;
+                    bufM1[b] = bufM2[b] = -1; bufA1[b] = bufA2[b] = bufT[b] = 0;
                     if (!comp.InBounds(x, z)) continue;
                     if (!CellPaint(comp, x, z, out int m1, out double a1, out int m2, out double a2)) continue;
                     any = true;
@@ -173,7 +172,7 @@ namespace RimMandrake.Ignition
                     double tarOp = 0.0;
                     if (m1 == TarKind) { tarOp += a1; a1 = 0.0; }
                     if (m2 == TarKind && m2 != m1) { tarOp += a2; a2 = 0.0; }
-                    bufM1[b] = m1; bufA1[b] = a1; bufM2[b] = m2; bufA2[b] = a2;
+                    bufM1[b] = m1; bufA1[b] = a1; bufM2[b] = m2; bufA2[b] = a2; bufT[b] = tarOp;
                     // the cloud under the sheets keeps the cell's opacity on average (RM_SmokePaint.BlobAlphaUnderFlow)
                     double op = a1 + a2, floor = (a1 * RM_SmokePaint.FlowFloorOf(m1) + a2 * RM_SmokePaint.FlowFloorOf(m2)) / Math.Max(op, 1e-9);
                     double keep = op > 0 ? RM_SmokePaint.BlobAlphaUnderFlow(op, floor) / op : 0.0;
@@ -182,14 +181,11 @@ namespace RimMandrake.Ignition
                     if (!(tarOp > 0)) continue;
                     double core = RM_SmokePaint.TarCoreAlpha(tarOp);
                     if (core > 0) AddCloud(sm, x, z, own, altitude, ColorOf(TarKind, core));
-                    if (x < own.minX || x > own.maxX || z < own.minZ || z > own.maxZ) continue;   // a mask quad is one cell, its texture world-placed: no clip
-                    int level = RM_SmokePaint.TarMaskLevel(tarOp, x, z);
-                    if (level > 0) { tarCells.Add(x); tarCells.Add(z); tarCells.Add(level); }
                 }
             int blobVerts = sm.verts.Count;
             if (blobVerts > 0) sm.FinalizeMesh(MeshParts.All);
             long blobTicks = watch.ElapsedTicks;
-            int flowVerts = AddTarMasks(altitude);
+            int flowVerts = AddTarMasks(own, w, h, altitude);
             if (any)
                 for (int j = 0; j < 2; j++)
                 {
@@ -261,45 +257,63 @@ namespace RimMandrake.Ignition
         }
 
         private static readonly int TarKind = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar);
-        private static readonly List<int> tarCells = new List<int>();   // per rebuild: x, z, level of each own tar cell
         private static readonly bool[] tarLevelUsed = new bool[RM_SmokePaint.TarMaskLevels];
 
-        /// <summary>The tar cells of this rebuild (tarCells) as cell quads in each mask layer's material at their level,
-        /// tar black at TarMaskAlpha; texture coordinates in world space (RM_SmokePaint.TarMaskUV), panned by the
-        /// material's offset. Returns the vertices laid; clears tarCells.</summary>
-        private int AddTarMasks(float altitude)
+        /// <summary>This section's tar (bufT, with its ring) as quads in each mask layer's material at their level, tar black
+        /// at TarMaskAlpha: a cell whose eight neighbours share its level is one quad; a cell at a change of level, the
+        /// plume's edge, is RM_SmokePaint.TarSub pieces a side, each at the level of the opacity between the cell centres
+        /// (RM_SmokePaint.TarCellSplit, TarPieceLevel), so no edge is a straight cell-long cut. A mask quad is never
+        /// clipped: its texture is placed in world space (RM_SmokePaint.TarMaskUV), panned by the material's offset.
+        /// Returns the vertices laid.</summary>
+        private int AddTarMasks(CellRect own, int w, int h, float altitude)
         {
             int verts = 0;
             Color32 black = ColorOf(TarKind, RM_SmokePaint.TarMaskAlpha);
-            for (int j = 0; j < 2; j++)
-            {
-                for (int i = 0; i < tarCells.Count; i += 3)
+            for (int z = own.minZ; z <= own.maxZ; z++)
+                for (int x = own.minX; x <= own.maxX; x++)
                 {
-                    int x = tarCells[i], z = tarCells[i + 1];
-                    tarLevelUsed[tarCells[i + 2] - 1] = true;
-                    LayerSubMesh tm = GetSubMesh(TarMat(j, tarCells[i + 2]));
-                    int v = tm.verts.Count;
-                    tm.verts.Add(new Vector3(x, altitude, z));
-                    tm.verts.Add(new Vector3(x, altitude, z + 1));
-                    tm.verts.Add(new Vector3(x + 1, altitude, z + 1));
-                    tm.verts.Add(new Vector3(x + 1, altitude, z));
-                    float u0 = (float)RM_SmokePaint.TarMaskUV(x, j), u1 = (float)RM_SmokePaint.TarMaskUV(x + 1, j);
-                    float v0 = (float)RM_SmokePaint.TarMaskUV(z, j), v1 = (float)RM_SmokePaint.TarMaskUV(z + 1, j);
-                    tm.uvs.Add(new Vector3(u0, v0, 0f));
-                    tm.uvs.Add(new Vector3(u0, v1, 0f));
-                    tm.uvs.Add(new Vector3(u1, v1, 0f));
-                    tm.uvs.Add(new Vector3(u1, v0, 0f));
-                    for (int k = 0; k < 4; k++) tm.colors.Add(black);
-                    tm.tris.Add(v); tm.tris.Add(v + 1); tm.tris.Add(v + 2);
-                    tm.tris.Add(v); tm.tris.Add(v + 2); tm.tris.Add(v + 3);
-                    verts += 4;
+                    int i = x - own.minX + 1, k = z - own.minZ + 1;
+                    int split = RM_SmokePaint.TarCellSplit(bufT, w, i, k, x, z);
+                    if (split == 0) continue;
+                    double d = 1.0 / split;
+                    for (int t = 0; t < split; t++)
+                        for (int s = 0; s < split; s++)
+                        {
+                            int level = split == 1 ? RM_SmokePaint.TarMaskLevel(bufT[k * w + i], x, z)
+                                                   : RM_SmokePaint.TarPieceLevel(bufT, w, h, i, k, s, t, x, z);
+                            if (level <= 0) continue;
+                            tarLevelUsed[level - 1] = true;
+                            for (int j = 0; j < 2; j++)
+                            {
+                                verts += AddTarQuad(GetSubMesh(TarMat(j, level)), x + s * d, z + t * d, d, altitude, j, black);
+                            }
+                        }
                 }
+            for (int j = 0; j < 2; j++)
                 for (int level = 1; level <= RM_SmokePaint.TarMaskLevels; level++)
                     if (tarLevelUsed[level - 1]) GetSubMesh(TarMat(j, level)).FinalizeMesh(MeshParts.All);
-            }
-            tarCells.Clear();
             Array.Clear(tarLevelUsed, 0, tarLevelUsed.Length);
             return verts;
+        }
+
+        private static int AddTarQuad(LayerSubMesh tm, double x0, double z0, double size, float altitude, int layer, Color32 black)
+        {
+            int v = tm.verts.Count;
+            float x1 = (float)(x0 + size), z1 = (float)(z0 + size);
+            tm.verts.Add(new Vector3((float)x0, altitude, (float)z0));
+            tm.verts.Add(new Vector3((float)x0, altitude, z1));
+            tm.verts.Add(new Vector3(x1, altitude, z1));
+            tm.verts.Add(new Vector3(x1, altitude, (float)z0));
+            float u0 = (float)RM_SmokePaint.TarMaskUV(x0, layer), u1 = (float)RM_SmokePaint.TarMaskUV(x0 + size, layer);
+            float v0 = (float)RM_SmokePaint.TarMaskUV(z0, layer), v1 = (float)RM_SmokePaint.TarMaskUV(z0 + size, layer);
+            tm.uvs.Add(new Vector3(u0, v0, 0f));
+            tm.uvs.Add(new Vector3(u0, v1, 0f));
+            tm.uvs.Add(new Vector3(u1, v1, 0f));
+            tm.uvs.Add(new Vector3(u1, v0, 0f));
+            for (int c = 0; c < 4; c++) tm.colors.Add(black);
+            tm.tris.Add(v); tm.tris.Add(v + 1); tm.tris.Add(v + 2);
+            tm.tris.Add(v); tm.tris.Add(v + 2); tm.tris.Add(v + 3);
+            return 4;
         }
 
         private static Color32 ColorOf(int material, double alpha)
