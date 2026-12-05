@@ -2560,6 +2560,21 @@ def t_an_ordered_fix_launch_passes_its_mod_off():
         t = C.admit(plain, p=db)
         check(not t["ok"] and "mod:Pyrelands" in (t["why"] or ""), "planted: the same launch with no order is "
               "refused by the off (%r)" % t)
+        # the same pair for the one-mod rule's NOT ADVANCING refusal (item
+        # RIMMANDRAKE_CARRY_ORDERED_FIX_INTO_FRESH_READER_REPAIR_SESSION): the launch's order passes it by its own act
+        S.set_values({"mod_pipeline.advancing": ["Graffiti"]}, "ordered fix launch test", p=db)
+        C.switch("mod:Pyrelands", False, "lifted for the one-mod rule case", p=db)
+        sp2 = DH.control_spec(rec, "rm-detached-bench-ordered-probe-2", "SOME_ITEM_TO_FIX", "sonnet", "BENCH")
+        a2 = C.admit(sp2, p=db)
+        acts = [dict(x) for x in C._q("SELECT * FROM acts WHERE kind='ordered_fix'", p=db)]
+        check(a2["ok"] and "NOT ADVANCING" in acts[-1]["before"] and acts[-1]["why"] == why,
+              "off the advancing list, the ordered launch is admitted by an ordered_fix act that names NOT ADVANCING "
+              "(%r; %r)" % (a2, acts[-1:]))
+        plain2 = DH.control_spec({"env": {"RM_CONTROL_MOD": "Pyrelands"}}, "rm-detached-bench-plain-probe-2",
+                                 "SOME_ITEM_TO_FIX", "sonnet", "BENCH")
+        t2 = C.admit(plain2, p=db)
+        check(not t2["ok"] and "NOT ADVANCING" in (t2["why"] or ""), "planted: the same launch with no order is "
+              "refused by the one-mod rule (%r)" % t2)
         facts = {"reachable": True, "claude": True, "account": "x", "picked_account": "x", "push": True,
                  "launcher": True, "clone": "/home/x/rm/bench", "free_gb": 50}
         pl = RH.plan("stevedesktop", "SOME_ITEM_TO_FIX", "/tmp/b.md", facts, budget=1, ordered_fix=why)

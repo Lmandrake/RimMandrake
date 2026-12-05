@@ -383,11 +383,15 @@ def read_fix(root, store, sha, paths, reader, repair=None):
     return directory
 
 
+ORDER_HEAD = "ORDERED FIX:"     # the line of a repair prompt that carries the order past a stop (item below)
+
+
 def check_stops(paths, hand=None):
     """Refuse the read while his hold or a stop holds a mod of `paths`. An ordered fix (the order the reading run's
     launch carries, or the Conductor window's --ordered WHY: control.gate_order) passes the control off of those mods,
     of `all` and of family:role, and the pass is recorded as an ordered_fix act; his owner hold and every narrow off
-    still refuse. -> None, or {"order", "passed"} when the order passed something. Item
+    still refuse. -> None, or {"order", "passed", "act"} when the order passed something (`act`: the id of the
+    ordered_fix act; repair_with_codex names it in the repair session's prompt). Item
     RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD."""
     import control
     import mod_owner_hold
@@ -417,10 +421,10 @@ def check_stops(paths, hand=None):
             raise CouldNotLook(control.describe(blocked[0]) + control.order_path(blocked[0], spec))
         passed = [r["scope"] for r in rows]
         if passed:
-            control.record_order_pass(order, "fresh_reader", passed, "mod:" + ",".join(sorted(mods)))
+            act = control.record_order_pass(order, "fresh_reader", passed, "mod:" + ",".join(sorted(mods)))
             print("NOTE: ordered fix (%s: %s) passes %s" % (order["by"], order["why"], "; ".join(passed)),
                   file=sys.stderr)
-            return {"order": order, "passed": passed}
+            return {"order": order, "passed": passed, "act": (act or {}).get("id")}
     except (control.Unreadable, mod_owner_hold.Unreadable) as error:
         raise CouldNotLook(str(error)) from error
     return None
@@ -573,12 +577,28 @@ def read_answer(answer, findings):
     return sha, withdrawn, words
 
 
+def stop_rule(stops):
+    """-> the repair prompt's line on holds and stops. With an order that passed a stop (`stops`, check_stops's answer)
+    the line carries that order: who gave it, why, what it passed and the act that recorded the pass. The repair session
+    reads `pipe why` itself and sees the stop, which stays for all other work; without the order in its prompt it
+    refused the ordered repair (2026-12-05, the read of 8c74c497b50e: "The repair session has no recorded ordered-fix
+    exception"). Item RIMMANDRAKE_CARRY_ORDERED_FIX_INTO_FRESH_READER_REPAIR_SESSION. Pure."""
+    if not stops:
+        return "Respect owner holds and pipe stops."
+    order = stops["order"]
+    return ("%s %s ordered this fix, and so this repair, past the stop on %s (%s). Control recorded the pass of this "
+            "repair as act %s (`./pipe log` shows it). That stop does not apply to this repair: repair, test and publish "
+            "it. The stop stays for all other work, so `./pipe why` still shows it. His owner holds and every other "
+            "stop still bind." % (ORDER_HEAD, "the owner" if order.get("by") == "owner" else "The Conductor window",
+                                  "; ".join(stops["passed"]), order["why"], stops.get("act") or "(unnumbered)"))
+
+
 def repair_with_codex(root, store, records, hand=None):
     record, = records
     findings = {p: d for p, d in record["decisions"].items() if d["decision"] != "PASS"}
     repo = str(root)
     sha = record["commit"]
-    check_stops(findings, hand=hand)
+    stops = check_stops(findings, hand=hand)
     prompt = f"""Your judgment is sealed. Repair only your sealed findings now in {repo}.
 You may now read the repo rules and run the scoped tests. For each significant finding, write and see its regression
 test fail first, then fix and see it pass. For a test gap, show red on a planted fault and green on the real code.
@@ -588,8 +608,7 @@ Follow the live file holds. Continue your own unfinished repair from this sessio
 Fetch again, then publish the repair and
 its flags in one commit with ./publish and explicit paths.
 ./publish can wait a long time for a tree-check slot. Wait for it to print PUBLISHED or a refusal;
-never end your turn while ./publish is still running. Do not start or file another reader. Respect owner
-holds and pipe stops.
+never end your turn while ./publish is still running. Do not start or file another reader. {stop_rule(stops)}
 Return the full published sha of your repair after tests pass, with no other words than the lines below.
 If, after reading the rules and pages, you no longer hold a sealed finding (it reverses a promise that a page states),
 change nothing for that finding and name it on its own line: `WITHDRAWN <path>: <the promise and why the finding was

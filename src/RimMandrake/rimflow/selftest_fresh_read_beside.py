@@ -789,6 +789,85 @@ class ReaderTests(unittest.TestCase):
                 with self.assertRaisesRegex(self.module.CouldNotLook, "HELD BY OWNER"):
                     self.module.check_stops(path)    # his owner hold is never passed
 
+    def test_an_ordered_read_carries_its_order_into_the_repair_session(self):
+        # 2026-12-05 12:17 PM PST: `fresh_reader.py read --ordered "<why>" --fix 8c74c497b50e` passed the stop on
+        # FlowWorks (acts ct_000642, ct_000643) and the reader sealed two findings; then the Codex repair session read
+        # `pipe why FlowWorks`, saw OFF and answered "BLOCKED: FlowWorks is stopped by `pipe` act `ct_000395`. The repair
+        # session has no recorded ordered-fix exception." The order never reached that session: its prompt said only
+        # "Respect owner holds and pipe stops". Item RIMMANDRAKE_CARRY_ORDERED_FIX_INTO_FRESH_READER_REPAIR_SESSION.
+        import control as C
+        db = str(Path(self.temp.name, "control.db"))
+        holds = Path(self.temp.name, "holds.json")
+        holds.write_text('{"holds": []}')
+        env = {"RM_CONTROL_DB": db, "RM_CONTROL_UNSEEDED": "1", "RM_CONTROL_MODS": "FlowWorks,Graffiti",
+               "RM_OWNER_HOLD_FILE": str(holds), "RM_CONTROL_ITEM": "", "RM_DETACHED_UNIT": "", "RM_ROLE_UNIT": "",
+               "RIMFLOW_SEAT": "", "AGENT_SEAT": ""}
+        rel = "src/RimMandrake/FlowWorks/Source/Swimming/RM_Swim.cs"
+        (self.root / rel).parent.mkdir(parents=True)
+        (self.root / rel).write_text("class Swim {}\n")
+        self.git("add", rel)
+        self.git("commit", "-qm", "the ordered guard")
+        sha = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/remotes/origin/main", sha)
+        verdict = {rel: {"decision": "TEST GAP", "case": "a wrong pose passes", "repair": "cover the pose"}}
+        why = "Conductor: the owner ordered the humanlike guard landed on 2026-12-05"
+        prompts = []
+
+        def session(_, prompt, *, resume, name=None):
+            # the repair session's own judgment, as on 2026-12-05: it reads the stop and repairs only when its prompt
+            # names the order that passes that stop and the act that recorded the pass
+            prompts.append(prompt)
+            acts = [a["id"] for a in C._q("SELECT id FROM acts WHERE kind='ordered_fix'", p=db)]
+            if not (self.module.ORDER_HEAD in prompt and why in prompt and acts and acts[-1] in prompt):
+                return resume, ("BLOCKED: FlowWorks is stopped by `pipe` act `ct_000395`. The repair session has no "
+                                "recorded ordered-fix exception.")
+            test = "src/RimMandrake/FlowWorks/selftest_swim_pose.py"
+            (self.root / test).write_text("assert True\n")
+            self.git("add", test)
+            self.git("commit", "-qm", "cover the pose", "-m", f"Made-in-session: {resume}")
+            landed = self.git("rev-parse", "HEAD")
+            self.git("update-ref", "refs/remotes/origin/main", landed)
+            return resume, landed
+
+        def read(store, **kw):
+            with patch.object(self.module, "build_packet", return_value={"requested": [rel]}), \
+                    patch.object(self.module, "codex_call", side_effect=session):
+                return self.module.read_fix(self.root, store, sha, [rel], lambda _: ("reader-session", verdict),
+                                            repair=lambda records: self.module.repair_with_codex(
+                                                self.root, store, records, **kw))
+
+        with patch.dict(os.environ, env):
+            C.init(db)
+            C.switch("mod:FlowWorks", True, "his word: FlowWorks waits", p=db)
+            # planted: a read with no order is refused before any repair session starts
+            with self.assertRaisesRegex(self.module.CouldNotLook, "OFF by pipe"):
+                read(Path(self.temp.name, "plain"))
+            self.assertEqual(prompts, [])
+            # the Conductor window's --ordered WHY: the repair session gets the order and publishes its repair
+            with patch.dict(os.environ, {"RIMFLOW_SEAT": "BENCH"}):
+                read(Path(self.temp.name, "hand"), hand=why)
+            self.assertTrue(self.module.completed(Path(self.temp.name, "hand"), sha, [rel]), prompts[-1:])
+            self.assertIn("The Conductor window ordered this fix", prompts[-1])
+            self.assertIn("mod:FlowWorks", prompts[-1])
+            # a launched run's order, read from its admitted spec: the repair session (whose env drops the run's unit)
+            # gets the same order in its prompt
+            self.git("update-ref", "refs/remotes/origin/main", sha)
+            self.git("checkout", "-q", sha)
+            self.assertTrue(C.admit({"family": "detached", "unit": "rm-detached-bench-fixer-1", "mod": "FlowWorks",
+                                     "ordered_fix": {"why": why, "by": "conductor"}}, p=db)["ok"])
+            with patch.dict(os.environ, {"RM_ROLE_UNIT": "rm-detached-bench-fixer-1"}):
+                read(Path(self.temp.name, "run"))
+            self.assertTrue(self.module.completed(Path(self.temp.name, "run"), sha, [rel]), prompts[-1:])
+        # a read with nothing to pass carries no order: the stop rule stands in its prompt
+        prompts.clear()
+        self.git("update-ref", "refs/remotes/origin/main", sha)
+        self.git("checkout", "-q", sha)
+        with patch.object(self.module, "check_stops", return_value=None):
+            with self.assertRaisesRegex(self.module.CouldNotLook, "no published sha"):
+                read(Path(self.temp.name, "free"))
+        self.assertNotIn(self.module.ORDER_HEAD, prompts[0])
+        self.assertIn("Respect owner holds and pipe stops", prompts[0])
+
     def test_check_stops_and_completed_normalize_dot_slash_and_abs_paths(self):
         import mod_owner_hold
 
@@ -941,6 +1020,10 @@ def t_an_ordered_fix_passes_the_mod_off_and_none_does_not():
     return ReaderTests("test_an_ordered_fix_passes_the_mod_off_and_none_does_not")
 
 
+def t_an_ordered_read_carries_its_order_into_the_repair_session():
+    return ReaderTests("test_an_ordered_read_carries_its_order_into_the_repair_session")
+
+
 def main():
     suite = unittest.TestSuite((
         t_a_packet_over_the_input_cap_leaves_out_supporting_tests_largest_first(),
@@ -969,6 +1052,7 @@ def main():
         t_every_codex_call_carries_a_name_in_words_for_the_fleet_page(),
         ReaderTests("test_check_stops_and_completed_normalize_dot_slash_and_abs_paths"),
         t_an_ordered_fix_passes_the_mod_off_and_none_does_not(),
+        t_an_ordered_read_carries_its_order_into_the_repair_session(),
         ReaderTests("test_mod_concept_checks_receive_version_inputs_in_packet"),
         ReaderTests("test_flag_kind_respects_supplied_root"),
         t_a_case_and_repair_given_as_lists_are_read_as_one_text(),

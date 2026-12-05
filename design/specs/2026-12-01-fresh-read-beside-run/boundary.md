@@ -61,6 +61,17 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   A refusal that an order would pass names the path (`control.ORDER_PATH`: `fresh_reader.py read --ordered "<why>"`).
   Found 2026-12-05: the read of the FlowWorks guard 8c74c497b50e that he ordered was refused "OFF by pipe". Item
   RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD.
+- **an-ordered-read-carries-its-order-into-the-repair-session.** When an order passed a stop before the reader's
+  repair, the repair session's prompt carries that order on a line that starts `ORDERED FIX:`: who gave it, why, the
+  stops it passed and the id of the `ordered_fix` act that recorded the pass. The line says that the stop does not apply
+  to this repair, that the stop stays for all other work, and that his owner holds and every other stop still bind. This
+  holds for the Conductor window's `--ordered` and for a launched run's order read from its admitted spec (the repair
+  session's environment drops the run's unit, so the prompt is the carrier). A read that no order passed keeps the line
+  "Respect owner holds and pipe stops"; a read with no order on a stopped mod is refused before any repair session
+  starts. Found 2026-12-05: the read of 8c74c497b50e passed the stop on FlowWorks, then the Codex repair session read
+  `pipe why FlowWorks` and answered "BLOCKED: ... The repair session has no recorded ordered-fix exception". The Tweak's
+  review repair has no such session: its readers have no repo or tools, and `tweak.py` applies their repair patch
+  itself after its own control read passed the order. Item RIMMANDRAKE_CARRY_ORDERED_FIX_INTO_FRESH_READER_REPAIR_SESSION.
 - **the-stop-guard-reports-only-unread-fixes-made-here.** Stop names the beside command for this session’s published
   fixes that still owe a read, including executable tests in design folders. A built DLL and its stamp
   travel with the fix and the reader sees the source. A flag, a Tweak receipt or an existing sealed read clears the debt.
