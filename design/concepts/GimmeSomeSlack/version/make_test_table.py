@@ -711,6 +711,14 @@ out = dict(
                   "live Harmony instance: master off and on restoring vanilla conduit and lamp art without a restart, and the "
                   "applied-patch list read at runtime. The leaf's text is not edited.",
     held_statements=HELD, corrections=corr, tests=tests, bars=bars)
+# a row that names a whole unit (a folder, "*") is refused before the write, with its narrow form
+# (design/specs/2026-12-04-tests-name-their-part/boundary.md)
+sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
+import tests_name_their_part  # noqa: E402
+_refused = tests_name_their_part.refuse_rows(tests, C + "version/test_table.json", REPO)
+if _refused:
+    print("\n".join(_refused))
+    sys.exit(1)
 json.dump(out, open(C + "version/test_table.json", "w"), indent=1)
 
 # ---- read view ----

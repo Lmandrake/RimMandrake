@@ -6,12 +6,16 @@ pipeline_tests.json in 7 days, design/specs/2026-11-29-one-control-store/census.
 file, so two different rows are two different files. Page: design/specs/2026-11-30-shared-lists-one-file-per-row/
 boundary.md (the layout, the promises). Item: RIMMANDRAKE_SPLIT_SHARED_LISTS_ONE_FILE_PER_ROW.
 
-    shared_lists.py add-test <test.py> --seconds N [--input GLOB]... [--any-change] [--why TEXT]
+    shared_lists.py add-test <test.py> --seconds N [--input GLOB]... [--any-change] [--why TEXT] [--whole-why TEXT]
+                                                       an --input that names a whole folder or tree (`dir/*`, `*.py`) is
+                                                       refused unless --whole-why says why the test reads all of it
+                                                       (design/specs/2026-12-04-tests-name-their-part/boundary.md)
     shared_lists.py add-file <glob>                    a pipeline_files row
     shared_lists.py add-page <boundary.md> <tests.py>  a boundary page row
     shared_lists.py show pipeline|pages                the list as the one JSON file held it
 
-Exit 0 written or shown; 2 the row is there already (its file named); 3 the folder cannot be read (cause named).
+Exit 0 written or shown; 1 refused (an input names a whole unit: the line gives the narrow form); 2 the row is there
+already (its file named); 3 the folder cannot be read (cause named).
 `--root DIR` acts on another tree (default: this repo)."""
 import argparse
 import hashlib
@@ -221,6 +225,14 @@ def _add(path, row, what):
     return 0
 
 
+def _whole_inputs(root, row):
+    """-> the refusal lines of a new row's inputs that name a whole unit (tests_name_their_part.py, its page
+    design/specs/2026-12-04-tests-name-their-part/boundary.md); empty: write."""
+    sys.path.insert(0, os.path.join(TOP, "src", "RimMandrake", "rimflow"))
+    import tests_name_their_part as TNP
+    return TNP.refuse_rows({row["test"]: row}, "%s/%s/%s" % (PIPELINE_DIR, TESTS, row_name(row["test"])), root)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=TOP)
@@ -231,6 +243,7 @@ def main(argv=None):
     a.add_argument("--input", action="append", default=[])
     a.add_argument("--any-change", action="store_true")
     a.add_argument("--why")
+    a.add_argument("--whole-why", help="why the test reads a whole folder or tree that an --input names")
     sub.add_parser("add-file").add_argument("glob")
     p = sub.add_parser("add-page")
     p.add_argument("page")
@@ -253,9 +266,15 @@ def main(argv=None):
             row["any_change"] = True
         if a.why:
             row["_why"] = a.why
+        if a.whole_why:
+            row["whole_why"] = a.whole_why
         if pipe and any(t["test"] == a.test for t in pipe[TESTS]):
             print("THERE ALREADY: %s has a row in %s/%s" % (a.test, PIPELINE_DIR, TESTS))
             return 2
+        refused = _whole_inputs(a.root, row)
+        if refused:
+            print("\n".join(refused))
+            return 1
         return _add(os.path.join(a.root, PIPELINE_DIR, TESTS, row_name(a.test)), row, a.test)
     if a.cmd == "add-file":
         if pipe and a.glob in pipe[FILES]:

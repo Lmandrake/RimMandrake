@@ -11,11 +11,15 @@ drop it with the concrete reason (`rimflow drop {item} --reason "<reason>" --sea
 with the fixing commit and evidence. If the evidence is unreadable, record what is missing and leave it open.
 Apply the worth-the-touch test before editing.
 
-Record the shape of each retained ticket that has no recorded split or outcome check. Give each part one of:
+Record the shape of each retained ticket that has no recorded split or outcome check. A ticket whose filing shows
+`TEST SCOPE:` (its `test_scope`) names a whole suite or no test: record its narrow check with `rimflow shape` before
+the work, even when it has a check (`design/specs/2026-12-04-tests-name-their-part/boundary.md`). Give each part one
+of:
 
 - An outcome check that tests the need. Use `path-has:<repo path>::<text>`,
   `path-lacks:<repo path>::<text>`, or `cmd:<command>` (exit 0 for met, 1 for unmet). Include `fooled_by` with
   one concrete case that would pass the check while leaving the need unmet. See the check fail before the fix.
+  A check names one test file or case, never a whole suite (`run_selftests.py --only <test>`, not the whole run).
   A part already met takes `holds_why` with its evidence.
 - A route with `who`, `ask` and `resumes`. The answerer updates the split to record the answer.
   Use `owner` for one of his five acts or an ask supported by evidence.

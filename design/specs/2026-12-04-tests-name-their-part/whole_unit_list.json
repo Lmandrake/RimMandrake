@@ -1,0 +1,761 @@
+{
+ "_doc": "Test declarations that named a whole unit when the guard came (tests_name_their_part.py; page design/specs/2026-12-04-tests-name-their-part/boundary.md). The list may only get shorter: the guard refuses a new entry. A check leaves the list when it names its parts (then run `tests_name_their_part.py prune`). A held mod narrows its entries when it next advances.",
+ "made": "census of 2026-11-27",
+ "entries": {
+  "design/concepts/ExplosiveKnockback/version/test_table.json": {
+   "T_CENSUS": [
+    "src/RimMandrake (every storage ThingDef)"
+   ],
+   "T_GAS_TAG_CENSUS": [
+    "src/RimMandrake (Gas ThingDefs and gas grids)",
+    "src/RimMandrake/Cauldron"
+   ]
+  },
+  "design/concepts/FlowWorks/version/exercises.json": {
+   "chain:liquid_pump": [
+    "src/RimMandrake/FlowWorks/Defs/Canals/",
+    "src/RimMandrake/FlowWorks/Defs/LiquidTypes/LiquidBodyDefs/",
+    "src/RimMandrake/FlowWorks/Defs/LiquidTypes/LiquidDefs/",
+    "src/RimMandrake/FlowWorks/Defs/LiquidTypes/TerrainDefs/"
+   ],
+   "chain:pit_exposure": [
+    "src/RimMandrake/FlowWorks/Defs/Canals/",
+    "src/RimMandrake/FlowWorks/Defs/Pits/HediffDefs/"
+   ],
+   "chain:plot_C2_tar_and_fluids": [
+    "src/RimMandrake/FlowWorks/Defs/Canals/",
+    "src/RimMandrake/FlowWorks/Defs/LiquidTypes/LiquidBodyDefs/",
+    "src/RimMandrake/FlowWorks/Defs/LiquidTypes/LiquidDefs/",
+    "src/RimMandrake/FlowWorks/Defs/LiquidTypes/TerrainDefs/"
+   ],
+   "chain:plot_C_limitless_canal": [
+    "src/RimMandrake/FlowWorks/Defs/Canals/",
+    "src/RimMandrake/FlowWorks/Defs/LiquidTypes/LiquidBodyDefs/",
+    "src/RimMandrake/FlowWorks/Defs/LiquidTypes/LiquidDefs/",
+    "src/RimMandrake/FlowWorks/Defs/LiquidTypes/TerrainDefs/"
+   ],
+   "chain:plot_D_limited_pond": [
+    "src/RimMandrake/FlowWorks/Defs/Canals/",
+    "src/RimMandrake/FlowWorks/Defs/LiquidTypes/LiquidBodyDefs/",
+    "src/RimMandrake/FlowWorks/Defs/LiquidTypes/LiquidDefs/",
+    "src/RimMandrake/FlowWorks/Defs/LiquidTypes/TerrainDefs/"
+   ],
+   "chain:plot_E_fire": [
+    "src/RimMandrake/FlowWorks/Defs/Canals/",
+    "src/RimMandrake/FlowWorks/Defs/LiquidTypes/LiquidBodyDefs/",
+    "src/RimMandrake/FlowWorks/Defs/LiquidTypes/LiquidDefs/",
+    "src/RimMandrake/FlowWorks/Defs/LiquidTypes/TerrainDefs/"
+   ],
+   "chain:plot_F_slime": [
+    "src/RimMandrake/FlowWorks/Defs/Canals/",
+    "src/RimMandrake/FlowWorks/Defs/LiquidTypes/LiquidBodyDefs/",
+    "src/RimMandrake/FlowWorks/Defs/LiquidTypes/LiquidDefs/",
+    "src/RimMandrake/FlowWorks/Defs/LiquidTypes/TerrainDefs/"
+   ],
+   "chain:taken_by_land": [
+    "src/RimMandrake/FlowWorks/Source/TakenByLand/"
+   ],
+   "sc_covered_pit": [
+    "src/RimMandrake/FlowWorks/Source/Pits/TerrainMimic/",
+    "src/RimMandrake/FlowWorks/Source/Pits/Trigger/"
+   ],
+   "sc_dig_finds": [
+    "src/RimMandrake/FlowWorks/Source/Quarry/"
+   ],
+   "sc_garden": [
+    "src/RimMandrake/FlowWorks/Source/Drilling/",
+    "src/RimMandrake/FlowWorks/Source/Sheet/",
+    "src/RimMandrake/FlowWorks/Source/Sprinklers/",
+    "src/RimMandrake/FlowWorks/Source/Thirst/"
+   ],
+   "sc_hose_look": [
+    "src/RimMandrake/FlowWorks/Source/Hose/"
+   ],
+   "sc_hung_bridge": [
+    "src/RimMandrake/FlowWorks/Source/Pits/Suspension/"
+   ],
+   "sc_pawn_height": [
+    "src/RimMandrake/FlowWorks/Source/Swimming/"
+   ],
+   "sc_pit_reads": [
+    "src/RimMandrake/FlowWorks/Source/Pits/TerrainMimic/",
+    "src/RimMandrake/FlowWorks/Source/Pits/Trigger/"
+   ],
+   "sc_river": [
+    "src/RimMandrake/FlowWorks/Source/Rivers/"
+   ],
+   "sc_source_pays": [
+    "src/RimMandrake/FlowWorks/Source/MapControls/"
+   ]
+  },
+  "design/concepts/FlowWorks/version/test_table.json": {
+   "T_FETCH_FALLEN_OFFLINE": [
+    "src/RimMandrake/FlowWorks/Defs",
+    "src/RimMandrake/FlowWorks/Patches",
+    "src/RimMandrake/FlowWorks/Source"
+   ],
+   "T_FILM_OFFLINE": [
+    "src/RimMandrake/FlowWorks/Source/Sheet"
+   ],
+   "T_LIQUID_COATING_OFFLINE": [
+    "src/RimMandrake/FlowWorks/Defs",
+    "src/RimMandrake/FlowWorks/Patches",
+    "src/RimMandrake/FlowWorks/Source"
+   ],
+   "T_PIPE_PIT_ROUTE_OFFLINE": [
+    "src/RimMandrake/FlowWorks/Source/Machinery"
+   ],
+   "T_PIT_LOOK_1114": [
+    "src/RimMandrake/FlowWorks/Source/SelfTest"
+   ],
+   "T_RAIN_COLLECT_OFFLINE": [
+    "src/RimMandrake/FlowWorks/Source/Sheet"
+   ],
+   "T_REEL_PORT_OFFLINE": [
+    "src/RimMandrake/FlowWorks/Source/Hose"
+   ],
+   "T_SLUICE_FACE_OFFLINE": [
+    "src/RimMandrake/FlowWorks/Source"
+   ],
+   "T_TOSS_FLAME_OFFLINE": [
+    "src/RimMandrake/FlowWorks/Defs",
+    "src/RimMandrake/FlowWorks/Patches",
+    "src/RimMandrake/FlowWorks/Source"
+   ],
+   "T_WORKS_FOOTPRINT_OFFLINE": [
+    "src/RimMandrake/FlowWorks/Defs"
+   ],
+   "sc_canal_film_crops": [
+    "src/RimMandrake/FlowWorks/Source/Sheet"
+   ],
+   "sc_pipe_down_pit_wall": [
+    "src/RimMandrake/FlowWorks/Source/Machinery"
+   ],
+   "sc_pour_spreads": [
+    "src/RimMandrake/FlowWorks/Source/Sheet"
+   ],
+   "sc_rain_fills_moat": [
+    "src/RimMandrake/FlowWorks/Source/Sheet"
+   ],
+   "sc_reel_deployed": [
+    "src/RimMandrake/FlowWorks/Source/Hose"
+   ],
+   "sc_wet_sluice_face": [
+    "src/RimMandrake/FlowWorks/Source"
+   ],
+   "sc_works_rebuild_turn": [
+    "src/RimMandrake/FlowWorks/Defs"
+   ]
+  },
+  "design/concepts/GimmeSomeSlack/version/test_table.json": {
+   "T_CORD_ENTRY_CENSUS": [
+    "src/RimMandrake/FlowWorks/Defs"
+   ],
+   "T_LOOK_ICONS_OFFLINE": [
+    "src/RimMandrake/GimmeSomeSlack/Textures/RimMandrake/GimmeSomeSlack/UI/Looks"
+   ],
+   "T_NO_HOSE": [
+    "src/RimMandrake/GimmeSomeSlack/Defs",
+    "src/RimMandrake/GimmeSomeSlack/Source",
+    "src/RimMandrake/GimmeSomeSlack/Textures"
+   ],
+   "T_STUB_ART_CENSUS": [
+    "src/RimMandrake/GimmeSomeSlack/Textures"
+   ]
+  },
+  "design/concepts/Ignition/version/exercises.json": {
+   "sc_settings": [
+    "src/RimMandrake/Ignition/Source/Game/",
+    "src/RimMandrake/Ignition/Source/Kernel/"
+   ]
+  },
+  "design/concepts/Ignition/version/test_table.json": {
+   "T_CONTINUOUS_PHYSICS": [
+    "command:python3 -m unittest discover -s design/specs/2026-12-01-ignition-engine-proof/sim -q"
+   ],
+   "T_KERNEL_AND_CENSUS": [
+    "src/RimMandrake/Ignition/Source/"
+   ],
+   "T_SCENE_DECISIONS": [
+    "src/RimMandrake/Ignition/scenes/"
+   ]
+  },
+  "design/concepts/Pyrelands/version/test_table.json": {
+   "RECORD_ART_SHEET": [
+    "infrastructure/state/ledger/events/"
+   ],
+   "T_BARBSLINGER": [
+    "src/RimMandrake/Pyrelands/Defs/ThingDefs_Races/",
+    "src/RimMandrake/Pyrelands/Textures/"
+   ],
+   "T_CONDITIONS_NOT_BIOME_OFFLINE": [
+    "src/RimMandrake/Pyrelands/Source"
+   ],
+   "T_CRESTFEATHER_OWN_ART_OFFLINE": [
+    "infrastructure/artpipe",
+    "src/RimMandrake/Pyrelands/Textures/Things/Item/Special/RM_PristineFirehawkCrestfeather"
+   ],
+   "T_CUT_STAYS_CUT": [
+    "src/RimMandrake/Pyrelands/About/",
+    "src/RimMandrake/Pyrelands/Defs/",
+    "src/RimMandrake/Pyrelands/Languages/",
+    "src/RimMandrake/Pyrelands/Patches/"
+   ],
+   "T_DEFS_OFFLINE": [
+    "src/RimMandrake/Pyrelands/Defs/"
+   ],
+   "T_FH_CRESTFEATHER": [
+    "src/RimMandrake/Pyrelands/Defs/ThingDefs_Races/"
+   ],
+   "T_FH_LETTER": [
+    "src/RimMandrake/Pyrelands/Languages/"
+   ],
+   "T_LINT": [
+    "src/RimMandrake/Pyrelands/Defs/",
+    "src/RimMandrake/Pyrelands/Source/"
+   ],
+   "T_PREINIT_ENDJOB_OFFLINE": [
+    "src/RimMandrake/Pyrelands/Source/"
+   ],
+   "T_REVIEW_MAP": [
+    "src/RimMandrake/Pyrelands/review/"
+   ],
+   "T_ROUND6_GAPS": [
+    "infrastructure/state/items/",
+    "infrastructure/state/ledger/",
+    "src/RimMandrake/Pyrelands/Defs/",
+    "src/RimMandrake/Pyrelands/Textures/"
+   ],
+   "T_SELF_CONTAINED_OFFLINE": [
+    "src/RimMandrake/Pyrelands/Defs/",
+    "src/RimMandrake/Pyrelands/Languages/",
+    "src/RimMandrake/Pyrelands/Patches/"
+   ],
+   "T_SETTINGS_SWEEP_OFFLINE": [
+    "src/RimMandrake/Pyrelands/Source/"
+   ],
+   "T_SMOKE_WEATHER_ACCEPT": [
+    "src/RimMandrake/Pyrelands/Defs",
+    "src/RimMandrake/Pyrelands/Source"
+   ],
+   "T_TRACKS": [
+    "src/RimMandrake/Pyrelands/Defs/",
+    "src/RimMandrake/Pyrelands/Textures/"
+   ],
+   "T_ULLAI_HERD_MIGRATES": [
+    "src/RimMandrake/Pyrelands/Patches/"
+   ],
+   "T_VENOM_DOSE": [
+    "src/RimMandrake/Pyrelands/Defs/"
+   ],
+   "T_VENOM_STAGING": [
+    "src/RimMandrake/Pyrelands/Defs/"
+   ],
+   "sc_smoke_weather_chokes": [
+    "src/RimMandrake/Pyrelands/Defs",
+    "src/RimMandrake/Pyrelands/Source"
+   ]
+  },
+  "design/concepts/WreckedMachines/version/test_table.json": {
+   "T_DISTILLATION_LOADS": [
+    "src/RimMandrake/FlowWorks/Defs",
+    "src/RimMandrake/FlowWorks/Patches",
+    "src/RimMandrake/FlowWorks/Source"
+   ],
+   "T_FORGE_GATES_GONE": [
+    "src/RimMandrake/WreckedMachines/Defs",
+    "src/RimMandrake/WreckedMachines/Patches",
+    "src/RimMandrake/WreckedMachines/Source",
+    "src/RimStarWars/Armoury/Patches",
+    "src/RimUtinni/ResearchRetag"
+   ],
+   "T_LATER_STAYS_OUT": [
+    "src/RimMandrake/WreckedMachines/Defs",
+    "src/RimMandrake/WreckedMachines/Patches",
+    "src/RimMandrake/WreckedMachines/Source"
+   ],
+   "T_LEVEL_NUMBERS": [
+    "src/RimMandrake/WreckedMachines/Defs",
+    "src/RimMandrake/WreckedMachines/Patches",
+    "src/RimMandrake/WreckedMachines/Source/Kernel"
+   ],
+   "T_NEIGHBOUR_NAMES": [
+    "src/RimMandrake/ColdStorage",
+    "src/RimMandrake/WreckedMachines/About",
+    "src/RimMandrake/WreckedMachines/Defs",
+    "src/RimMandrake/WreckedMachines/Patches",
+    "src/RimMandrake/WreckedMachines/Source",
+    "src/RimStarWars/Armoury",
+    "src/RimStarWars/Cuisine",
+    "src/RimUtinni/ResearchRetag"
+   ],
+   "T_ONBOARDED_SET": [
+    "src/RimMandrake/WreckedMachines/Defs"
+   ],
+   "T_ONBOARDING_COMPLETE": [
+    "design/concepts/WreckedMachines/version/evidence",
+    "src/RimMandrake/WreckedMachines/Defs",
+    "src/RimMandrake/WreckedMachines/Patches",
+    "src/RimMandrake/WreckedMachines/Textures"
+   ],
+   "T_ONBOARDING_TABLE_OFFLINE": [
+    "src/RimMandrake/WreckedMachines/Defs",
+    "src/RimStarWars/Armoury/Patches"
+   ],
+   "T_REPAIR_STATE_WALK": [
+    "src/RimMandrake/WreckedMachines/Source/Kernel",
+    "src/RimMandrake/WreckedMachines/Source/SelfTest"
+   ],
+   "sc_all_switches_off": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_cannery_tier": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_caravan_wreck_home": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_carry_wreck_home": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_cell_and_emanator": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_component_gate": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_every_machine_onboarded": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_forge_plasteel": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_levels_do_their_work": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_levels_under_settings": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_marks_agree": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_menu_and_research": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_no_handouts": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_old_save": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_rare_wreck_ordinary_map": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_repair_cancelled": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_repair_needs_ground": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_repair_on_machine": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_ruin_holds_wrecks": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_second_study": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_study_opens_first_project": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_study_without_research_reinvented": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_switch_machine_off": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_text_names_no_setting": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_three_looks_rows": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_uninstall_during_repair": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_whole_journey": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_whole_second_order": [
+    "src/RimMandrake/WreckedMachines"
+   ],
+   "sc_wreck_link_tags": [
+    "src/RimMandrake/WreckedMachines"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.boundary_check.py.json": {
+   "src/RimMandrake/Utils/boundary_check.py": [
+    "src/RimMandrake/Utils/boundary_pages.d/*"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.scene_library_mutants.py.json": {
+   "src/RimMandrake/Utils/scene_library_mutants.py": [
+    "src/RimMandrake/Utils/scene_contracts/*.md"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_boundary_check.py.json": {
+   "src/RimMandrake/Utils/selftest_boundary_check.py": [
+    "src/RimMandrake/Utils/boundary_pages.d/*"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_door_reads.py.json": {
+   "src/RimMandrake/Utils/selftest_door_reads.py": [
+    "src/RimMandrake/Utils/door_reads_hook/*.py"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_flowworks_source_patterns.py.json": {
+   "src/RimMandrake/Utils/selftest_flowworks_source_patterns.py": [
+    "src/RimMandrake/FlowWorks/Defs/*.xml",
+    "src/RimMandrake/FlowWorks/Patches/*.xml",
+    "src/RimMandrake/FlowWorks/Source/*.cs",
+    "src/RimMandrake/FlowWorks/Source/*.csproj",
+    "src/RimMandrake/GimmeSomeSlack/Source/*.cs",
+    "src/RimMandrake/HugeThings/Source/*.cs",
+    "src/RimMandrake/MovingDunes/Source/*.cs",
+    "src/RimMandrake/Pyrelands/Source/*.cs",
+    "src/RimMandrake/_Shared/FlowWorksShovels/*.cs",
+    "src/RimUtinni/UtinniPatches/Defs/ScenarioDefs/*.xml"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_land_door.py.json": {
+   "src/RimMandrake/Utils/selftest_land_door.py": [
+    "src/RimMandrake/Utils/pipeline_tests.d/*"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_launch_permissions.py.json": {
+   "src/RimMandrake/Utils/selftest_launch_permissions.py": [
+    ".claude/hooks/*.py",
+    "infrastructure/stevedesktop/*",
+    "src/RimMandrake/*.ps1",
+    "src/RimMandrake/*.py",
+    "src/RimMandrake/*.service",
+    "src/RimMandrake/*.sh"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_pre_design_concepts.py.json": {
+   "src/RimMandrake/Utils/selftest_pre_design_concepts.py": [
+    "design/pre_design_concepts/*.md"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_publish_delta.py.json": {
+   "src/RimMandrake/Utils/selftest_publish_delta.py": [
+    "design/specs/2026-12-01-publish-door-delta/*"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_publish_one_setting_selects_few.py.json": {
+   "src/RimMandrake/Utils/selftest_publish_one_setting_selects_few.py": [
+    "src/RimMandrake/Utils/pipeline_tests.d/tests/*.json"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_publish_small_lane.py.json": {
+   "src/RimMandrake/Utils/selftest_publish_small_lane.py": [
+    "design/specs/2026-12-01-publish-door-delta/*"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_scene_conversion.py.json": {
+   "src/RimMandrake/Utils/selftest_scene_conversion.py": [
+    "src/RimMandrake/Utils/scene_contracts/*.md"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_scene_library.py.json": {
+   "src/RimMandrake/Utils/selftest_scene_library.py": [
+    "src/RimMandrake/Utils/scene_contracts/*.md"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_shared_lists.py.json": {
+   "src/RimMandrake/Utils/selftest_shared_lists.py": [
+    "src/RimMandrake/Utils/boundary_pages.d/*",
+    "src/RimMandrake/Utils/pipeline_tests.d/*"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_source_escapes.py.json": {
+   "src/RimMandrake/Utils/selftest_source_escapes.py": [
+    "*.py"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/bridgetools.selftest_bridge_hooks.py.json": {
+   "src/RimMandrake/bridgetools/selftest_bridge_hooks.py": [
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/*.cs"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/claude.hooks.selftest_bash_gate.py.json": {
+   ".claude/hooks/selftest_bash_gate.py": [
+    "design/specs/2026-12-01-hooks-trial/*.json"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_calibration_rows_current.py.json": {
+   "src/RimMandrake/rimflow/selftest_calibration_rows_current.py": [
+    "infrastructure/state/judge_calibration/*.json"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_conductor_authority.py.json": {
+   "src/RimMandrake/rimflow/selftest_conductor_authority.py": [
+    "src/RimMandrake/Utils/*.py",
+    "src/RimMandrake/rimflow/*.py",
+    "src/RimMandrake/rimflow/roles/*.md"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_conductor_cards.py.json": {
+   "src/RimMandrake/rimflow/selftest_conductor_cards.py": [
+    "src/RimMandrake/rimflow/roles/conductor_cards/*.md"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_control_settings.py.json": {
+   "src/RimMandrake/rimflow/selftest_control_settings.py": [
+    "src/RimMandrake/Utils/door_reads_hook/*.py",
+    "src/RimMandrake/rimflow/fixtures/settings/**"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_effort_ladder.py.json": {
+   "src/RimMandrake/rimflow/selftest_effort_ladder.py": [
+    ".claude/hooks/*.py",
+    "infrastructure/stevedesktop/*",
+    "src/RimMandrake/*.ps1",
+    "src/RimMandrake/*.py",
+    "src/RimMandrake/*.service",
+    "src/RimMandrake/*.sh"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_job_title.py.json": {
+   "src/RimMandrake/rimflow/selftest_job_title.py": [
+    ".claude/hooks/*.py",
+    "infrastructure/stevedesktop/*",
+    "src/RimMandrake/*.ps1",
+    "src/RimMandrake/*.py",
+    "src/RimMandrake/*.service",
+    "src/RimMandrake/*.sh"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_judge_calibration.py.json": {
+   "src/RimMandrake/rimflow/selftest_judge_calibration.py": [
+    "infrastructure/state/judge_calibration/*.json"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_no_bare_cuts.py.json": {
+   "src/RimMandrake/rimflow/selftest_no_bare_cuts.py": [
+    "src/RimMandrake/Utils/*.py",
+    "src/RimMandrake/rimflow/*.py"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_start_check.py.json": {
+   "src/RimMandrake/rimflow/selftest_start_check.py": [
+    "src/RimMandrake/Utils/*.py",
+    "src/RimMandrake/rimflow/*.py"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_tick_names.py.json": {
+   "src/RimMandrake/rimflow/selftest_tick_names.py": [
+    "design/concepts/*"
+   ]
+  },
+  "src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_work_starters_census.py.json": {
+   "src/RimMandrake/rimflow/selftest_work_starters_census.py": [
+    "src/RimMandrake/Utils/*.py",
+    "src/RimMandrake/rimflow/*.py"
+   ]
+  },
+  "src/RimMandrake/Utils/publish_tree_checks.json": {
+   "src/RimMandrake/Utils/art/selftest_drawn_art_ruled.py": [
+    "infrastructure/state/art/*",
+    "infrastructure/state/delegated/*",
+    "src/*/Defs/*.xml",
+    "src/*/Textures/*.png"
+   ],
+   "src/RimMandrake/Utils/art/selftest_standin_shadowed.py": [
+    "src/*.cs",
+    "src/*.xml",
+    "src/*/Textures/*.[Pp][Nn][Gg]"
+   ],
+   "src/RimMandrake/Utils/could_not_look_lint.py": [
+    "src/RimMandrake/Utils/pipeline_tests.d/*"
+   ],
+   "src/RimMandrake/Utils/failure_counter_lint.py": [
+    "infrastructure/stevedesktop/*.py",
+    "src/RimMandrake/Utils/art_eval/*.py",
+    "src/RimMandrake/Utils/artpipe/*.py",
+    "src/RimMandrake/Utils/pipeline_tests.d/*",
+    "src/RimMandrake/Utils/testq/*.py",
+    "src/RimMandrake/rimflow/*.py"
+   ],
+   "src/RimMandrake/Utils/lint_def_existence.py": [
+    "skills/*.py",
+    "src/*.py"
+   ],
+   "src/RimMandrake/Utils/modcheck/selftest_launch_gate.py": [
+    "src/*.cs"
+   ],
+   "src/RimMandrake/Utils/selftest_alpha_biomes_census.py": [
+    "src/*"
+   ],
+   "src/RimMandrake/Utils/selftest_biome_twins_retired.py": [
+    "src/*.cs",
+    "src/*.py",
+    "src/*.xml"
+   ],
+   "src/RimMandrake/Utils/selftest_call_deadline_lint.py": [
+    "infrastructure/*.bat",
+    "infrastructure/*.cmd",
+    "infrastructure/*.ps1",
+    "infrastructure/*.psm1",
+    "infrastructure/*.sh",
+    "src/*.bat",
+    "src/*.cmd",
+    "src/*.ps1",
+    "src/*.psm1",
+    "src/*.sh",
+    "src/RimMandrake/Utils/*.py",
+    "src/RimMandrake/rimflow/*.py"
+   ],
+   "src/RimMandrake/Utils/selftest_chain_rows_left_table.py": [
+    "src/RimMandrake/*/*.py"
+   ],
+   "src/RimMandrake/Utils/selftest_exec_bits.py": [
+    "*.service",
+    "*.service.d/*.conf"
+   ],
+   "src/RimMandrake/Utils/selftest_fauna_normalization.py": [
+    "src/*/Defs/*.xml",
+    "src/*/Patches*/*.xml"
+   ],
+   "src/RimMandrake/Utils/selftest_fuelsnows_name_cull.py": [
+    "*.cs",
+    "*.csv",
+    "*.html",
+    "*.json",
+    "*.jsonl",
+    "*.md",
+    "*.py",
+    "*.sh",
+    "*.txt",
+    "*.xml",
+    "*.yaml",
+    "*.yml"
+   ],
+   "src/RimMandrake/Utils/selftest_modlist_order_lint.py": [
+    "src/*/About/About.xml"
+   ],
+   "src/RimMandrake/Utils/selftest_one_path_seam.py": [
+    "*.py"
+   ],
+   "src/RimMandrake/Utils/selftest_proof_restore_check.py": [
+    "src/*.cs",
+    "src/*.py",
+    "src/RimMandrake/Utils/selftest_fixtures/proof_restore/*"
+   ],
+   "src/RimMandrake/Utils/selftest_rmpaths.py": [
+    "skills/*",
+    "src/*"
+   ],
+   "src/RimMandrake/Utils/selftest_settings_screens.py": [
+    "src/*.cs",
+    "src/*/Languages/English/Keyed/*.xml",
+    "src/*/Source/*.csproj"
+   ],
+   "src/RimMandrake/Utils/selftest_static_game_state.py": [
+    "src/RimMandrake/FlowWorks/*.cs",
+    "src/RimMandrake/GimmeSomeSlack/*.cs",
+    "src/RimMandrake/Pyrelands/*.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/*.cs",
+    "src/RimUtinni/PyrelandsMechanics/*.cs"
+   ],
+   "src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py": [
+    "design/*/selftest*.py",
+    "infrastructure/*/selftest*.py",
+    "src/*/selftest*.py",
+    "src/RimMandrake/Utils/door_reads_hook/*.py",
+    "src/RimMandrake/rimflow/fixtures/settings/*"
+   ],
+   "src/RimMandrake/Utils/selftest_time_budget_lint.py": [
+    "infrastructure/stevedesktop/*.py",
+    "infrastructure/stevedesktop/*.sh",
+    "src/RimMandrake/Utils/pipeline_tests.d/*",
+    "src/RimMandrake/Utils/systemd/*",
+    "src/RimMandrake/Utils/testq/*.py"
+   ],
+   "src/RimMandrake/Utils/time_budget_lint.py": [
+    "infrastructure/stevedesktop/*.py",
+    "infrastructure/stevedesktop/*.sh",
+    "src/RimMandrake/Utils/pipeline_tests.d/*",
+    "src/RimMandrake/Utils/systemd/*",
+    "src/RimMandrake/Utils/testq/*.py"
+   ],
+   "src/RimMandrake/rimflow/scene_size_tree_check.py": [
+    "*.py"
+   ],
+   "src/RimMandrake/rimflow/selftest_bench_word_prose.py": [
+    "*"
+   ],
+   "src/RimMandrake/rimflow/selftest_entrypoint_inventory.py": [
+    "*.bat",
+    "*.cmd",
+    "*.conf",
+    "*.json",
+    "*.path",
+    "*.ps1",
+    "*.py",
+    "*.service",
+    "*.sh",
+    "*.target",
+    "*.timer",
+    "*.toml",
+    "*.yaml",
+    "*.yml",
+    ".claude/*",
+    "infrastructure/agents/*.md",
+    "infrastructure/githooks/*",
+    "infrastructure/state/lessons/*.md",
+    "skills/*.md",
+    "src/RimMandrake/rimflow/roles/*.md"
+   ],
+   "src/RimMandrake/rimflow/selftest_game_names_prose.py": [
+    "infrastructure/agents/*.md",
+    "skills/*/SKILL.md",
+    "src/RimMandrake/rimflow/roles/*.md"
+   ],
+   "src/RimMandrake/rimflow/selftest_liveproofs_wrappers_ruling.py": [
+    "infrastructure/state/items/*",
+    "infrastructure/state/ledger/*",
+    "infrastructure/state/lessons/*.md",
+    "infrastructure/state/live_proofs/*",
+    "skills/*.md"
+   ],
+   "src/RimMandrake/rimflow/selftest_modledger_tree.py": [
+    "design/concepts/*/ledger/*"
+   ],
+   "src/RimMandrake/rimflow/selftest_retired_era_gone.py": [
+    "*.md",
+    ".claude/*",
+    "Fable_Review/*",
+    "infrastructure/*",
+    "ralph/*",
+    "skills/*",
+    "src/RimMandrake/Utils/*",
+    "src/RimMandrake/bridgetools/*",
+    "src/RimMandrake/rimflow/*",
+    "tickets/*",
+    "whittle/*"
+   ],
+   "src/RimMandrake/rimflow/selftest_retired_word_gone.py": [
+    ".claude/*",
+    "infrastructure/agents/*",
+    "infrastructure/stevedesktop/*",
+    "skills/*",
+    "src/*"
+   ],
+   "src/RimMandrake/rimflow/selftest_stage_folders_in_record.py": [
+    "design/concepts/*/version/in_game/visit_*/*"
+   ]
+  }
+ }
+}

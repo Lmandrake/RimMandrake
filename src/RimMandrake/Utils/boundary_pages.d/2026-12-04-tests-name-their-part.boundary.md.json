@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-04-tests-name-their-part/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_tests_name_their_part.py"
+}

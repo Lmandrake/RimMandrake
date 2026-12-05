@@ -61,6 +61,9 @@ exploration.
 ## The kind of a scene, in the test table
 
 The rule: `design/RimMandrake/standing_rulings.md` §Live tests have three kinds. A stage-6 check with no tag is kind A.
+A check's `reads` and `exercises` name the files that it reads, a C# file by its parts (`F.cs::Type,member`), never a
+whole folder or `*` (`design/specs/2026-12-04-tests-name-their-part/boundary.md`).
+
 The fields are on `tests.<id>` of `version/test_table.json`. The Stage 6 exit reads them
 (`src/RimMandrake/rimflow/live_kinds.py`):
 

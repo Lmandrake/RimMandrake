@@ -84,12 +84,15 @@ names. Other kinds of work: `skills/BY_WORK.md`.
    An old ticket gets this class only
    after you read it against the code of now (`standing_rulings.md` §Old work is filtered before any process takes it).
    For Workshop work, follow the intake steps in `src/RimMandrake/rimflow/roles/list_shape.md`. For each retained
-   ticket without a check or split, record its checks or routes with `rimflow shape` before the fix. Work any
+   ticket without a check or split, or whose filing shows `TEST SCOPE:`, record its checks or routes with
+   `rimflow shape` before the fix. Work any
    independent parts in this run.
    Group REAL tickets that have one cause or the same files. Put investigations first, so that what one teaches is
    used by the next. A fault in your unit that has no ticket is yours: fix it in this run (test 1 first), and name it
    in your report.
 2. **Tests first, together.** Each REAL ticket has an acceptance test before you fix anything. Write the missing ones.
+   A test, and each test-table row, names the one test file or case and the files it reads, never a whole folder,
+   suite or `*` (`design/specs/2026-12-04-tests-name-their-part/boundary.md`).
    Run the whole set once and see each test fail for its reported reason. Record that red run. A test that is green
    before the fix proves nothing: repair it or re-class the ticket. A run that edits a deciding test of a mod records
    its red run with `maturation.py red-seen` before it closes.

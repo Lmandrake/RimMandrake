@@ -2109,6 +2109,20 @@ def _filed_through_door(iid, d):
         sys.stderr.write(err + "\n")
 
 
+def _test_scope(ev, title, effect, kind):
+    """A filing whose acceptance test names a whole suite, or no test at all, is filed anyway (the owner 2026-11-20: never
+    refuse a filing for its form). The fault and its narrow form print, and the filing event carries it as `test_scope`,
+    which the item packet shows: the work run that first reads the ticket records the narrow check with `rimflow shape`
+    before the work (roles/list_shape.md; design/specs/2026-12-04-tests-name-their-part/boundary.md). -> the fault or
+    None."""
+    import tests_name_their_part
+    fault = tests_name_their_part.ticket_fault(title, effect, kind)
+    if fault:
+        ev["test_scope"] = fault
+        print(fault)
+    return fault
+
+
 def cmd_file(args, seat):
     evs, w = load()
     pf = _preflight("file", args.id, seat)
@@ -2154,6 +2168,7 @@ def _file(args, seat, w, pf, evs=()):
     suspect = [] if order or independent else _order_suspected(args, seat, w, evs, ev)
     pf.run(kind=args.kind or "task", needs=args.needs or "offline", items=_pf_items(w))
     ev.update(pf.fields())
+    _test_scope(ev, args.title, getattr(args, "effect", None), args.kind)
     if order:               # the model's own refusal of the order (a seat that may not block this item) writes nothing
         try:
             model.check_chain([{k: v for k, v in e.items() if v is not None and v != "" and v is not False}
@@ -3947,6 +3962,7 @@ def cmd_spawn(args, seat):
         ev["name_note"] = list(name_note)
     if fg.record:
         ev["not_now"] = fg.record
+    _test_scope(ev, getattr(args, "title", None), None, args.kind)
     _emit(ev, w, quiet=True)
     _filed_through_door(args.name, fg)
     print("%s spawned for %s, state proposed, caused by %s."

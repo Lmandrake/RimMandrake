@@ -7031,5 +7031,9 @@
     "P_Z_log_budget": "a log budget reads every line the whole mod writes to Player.log, so any change can move it",
     "sc_save_reload_wire_down": "decided by its 10 rows (validation.scene_rows_for); one is Z_log_budget, which reads the whole mod",
     "P_GS3_auto_link_on_keep_wires_off_span_stays_down": "row GS3_auto_link_on_keep_wires_off_span_stays_down: the overhead-line runtime: anchors, spans, nets, their component, layer, maths, materials, settings and probe"
+  },
+  "whole_why": {
+    "P_Z_log_budget": "a log budget reads every line the whole mod writes to Player.log, so any change can move it",
+    "sc_save_reload_wire_down": "decided by its 10 rows (validation.scene_rows_for); one is Z_log_budget, which reads the whole mod's log"
   }
 }

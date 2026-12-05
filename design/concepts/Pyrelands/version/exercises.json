@@ -147,7 +147,9 @@
     "sc_ash_watered": [
       "src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs",
       "src/RimMandrake/Pyrelands/Source/PyrelandsWetRoots.cs",
-      "src/RimMandrake/_Shared/FlowWorksIrrigation/",
+      "src/RimMandrake/_Shared/FlowWorksIrrigation/FlowWorksIrrigationKernel.cs",
+      "src/RimMandrake/_Shared/FlowWorksIrrigation/FlowWorksIrrigationRead.cs",
+      "src/RimMandrake/_Shared/FlowWorksIrrigation/FlowWorksSprinklerRead.cs",
       "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs::~",
       "src/RimMandrake/Pyrelands/Source/PyrelandsTuning.cs::~",
       "src/RimMandrake/Pyrelands/Source/Kernel/RM_FireEcoKernel.cs::~",
@@ -172,7 +174,9 @@
     "sc_burn_compounds": [
       "src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs",
       "src/RimMandrake/Pyrelands/Source/FireEcologyHook.cs::Patch_FireTick_AshAndScorchFruit",
-      "src/RimMandrake/_Shared/FlowWorksIrrigation/",
+      "src/RimMandrake/_Shared/FlowWorksIrrigation/FlowWorksIrrigationKernel.cs",
+      "src/RimMandrake/_Shared/FlowWorksIrrigation/FlowWorksIrrigationRead.cs",
+      "src/RimMandrake/_Shared/FlowWorksIrrigation/FlowWorksSprinklerRead.cs",
       "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs::~",
       "src/RimMandrake/Pyrelands/Source/PyrelandsTuning.cs::~",
       "src/RimMandrake/Pyrelands/Source/Kernel/RM_FireEcoKernel.cs::~",
@@ -308,7 +312,9 @@
     "sc_grass_regreens": [
       "src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs",
       "src/RimMandrake/Pyrelands/Source/FireEcologyHook.cs::Patch_FireTick_AshAndScorchFruit",
-      "src/RimMandrake/_Shared/FlowWorksIrrigation/",
+      "src/RimMandrake/_Shared/FlowWorksIrrigation/FlowWorksIrrigationKernel.cs",
+      "src/RimMandrake/_Shared/FlowWorksIrrigation/FlowWorksIrrigationRead.cs",
+      "src/RimMandrake/_Shared/FlowWorksIrrigation/FlowWorksSprinklerRead.cs",
       "src/RimMandrake/Pyrelands/Source/PyrelandsWetRoots.cs",
       "src/RimMandrake/Pyrelands/Source/WildPlantAllowlist.cs",
       "src/RimMandrake/Pyrelands/Source/RM_PyrelandsDensityEnforcer.cs",
@@ -396,7 +402,7 @@
     ],
     "sc_sand_shovel": [
       "src/RimMandrake/Pyrelands/Source/RM_TerrainDig.cs",
-      "src/RimMandrake/_Shared/FlowWorksShovels/",
+      "src/RimMandrake/_Shared/FlowWorksShovels/FlowWorksShovelRead.cs",
       "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs::~",
       "src/RimMandrake/Pyrelands/Source/PyrelandsTuning.cs::~",
       "src/RimMandrake/Pyrelands/Source/Kernel/RM_FireEcoKernel.cs::~",
@@ -512,5 +518,8 @@
       ],
       "exercises": []
     }
+  },
+  "whole_why": {
+    "P_mapgen_log": "a map-generation log check reads every line that the whole mod writes to Player.log while a map generates, so a change anywhere in the mod can move it"
   }
 }

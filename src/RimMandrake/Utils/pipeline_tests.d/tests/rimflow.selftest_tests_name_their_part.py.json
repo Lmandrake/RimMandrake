@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_tests_name_their_part.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/rimflow/tests_name_their_part.py",
+    ".claude/hooks/declaration_names_part.py",
+    "src/RimMandrake/Utils/shared_lists.py",
+    "design/specs/2026-12-04-tests-name-their-part/boundary.md"
+  ]
+}

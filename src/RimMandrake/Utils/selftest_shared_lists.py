@@ -130,7 +130,7 @@ def _add(d, branch, argv):
 def t_two_writers_of_two_rows_merge_clean():
     with tempfile.TemporaryDirectory() as d:
         _repo(d)
-        r1 = _add(d, "one", ["add-test", "pipe/t_c.py", "--seconds", "3", "--input", "c/*"])
+        r1 = _add(d, "one", ["add-test", "pipe/t_c.py", "--seconds", "3", "--input", "c/t_c*"])   # a family glob: a whole folder is refused (tests_name_their_part.py)
         r2 = _add(d, "two", ["add-test", "pipe/t_d.py", "--seconds", "4"])
         r3 = _add(d, "three", ["add-page", "design/specs/c/boundary.md", "pipe/t_c.py"])
         r4 = _add(d, "four", ["add-file", "lib/*.py"])

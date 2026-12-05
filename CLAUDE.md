@@ -516,6 +516,10 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - A red whole-tree check already on origin rings its alarm. The door refuses a change that touches the cause or adds a
   failure. Publish selection and evidence: `design/specs/2026-12-01-publish-door-delta/`.
 - Never tell the owner that all checks must run again after a small change. Name the checks that the change touches.
+- A test declares the files or parts that it reads, never a whole folder, tree, suite or `*`. A check that truly reads
+  a whole unit states why in `whole_why`. A guard refuses a new whole-unit declaration at the edit, at the tools that
+  add rows and at `./publish`, and marks a ticket whose acceptance test names a whole suite or no test:
+  `design/specs/2026-12-04-tests-name-their-part/boundary.md`.
 - Full text: `design/RimMandrake/standing_rulings.md` §After a change, only the checks that the change touches run again.
 
 ## Touching code has a cost; if you see it, do it

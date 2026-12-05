@@ -514,8 +514,10 @@ VERBS = {
     # Informational: nothing replays them. An older reader strips them (_tolerate_unknown_fields).
     "file":      {"who": "any",   "req": ("for", "title", "kind"),
                   "opt": ("row", "target", "needs", "spec", "from", "name_note", "effect", "effectSeen", "not_now",
-                          "independent", "set", "provider")
+                          "independent", "set", "provider", "test_scope")
                   + PREFLIGHT_FIELDS},   # not_now: filing_gate.at_door, {"class", "evidence"} or {"program"} (2026-11-24)
+    # test_scope: the fault of an acceptance test that names a whole suite or no test (tests_name_their_part.ticket_fault;
+    # design/specs/2026-12-04-tests-name-their-part/boundary.md): the mark that the item packet shows to the work run.
     # independent: why a filing that the order signals suspect needs no order; set: the id of the set that
     # `rimflow file-set` filed it in (order_signals.py, design/specs/2026-11-30-file-carries-its-order)
     # `despite_park`: the why of a claim or start of a parked ticket that the Conductor or the owner passed
@@ -556,7 +558,7 @@ VERBS = {
     # (`spawn --from BLACKSTAR_SPAWNS_VESSELLESS_1 --for BUILD --name …`) and made the
     # documented command impossible. Found 2026-08-20 by the renderer, which tried it.
     "spawn":     {"who": "any",   "req": ("from", "for", "name"),
-                  "opt": ("kind", "needs", "this_deployment", "spec", "title", "name_note", "not_now")},   # name_note: cli._mint_or_die; not_now: filing_gate
+                  "opt": ("kind", "needs", "this_deployment", "spec", "title", "name_note", "not_now", "test_scope")},   # name_note: cli._mint_or_die; not_now: filing_gate; test_scope: as on file
     # ⚠️ `reason` moved from `req` to `opt` on these three — owner's ruling, 2026-08-22.
     # Nothing reads them: no renderer, no `priority.rank()` branch, no `derive_matrix`
     # case. They were a required justification that only a human ever reads, which is

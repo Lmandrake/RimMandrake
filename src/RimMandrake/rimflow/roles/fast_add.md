@@ -66,6 +66,8 @@ parts.
      {SOURCE}@<the commit that added the bar> --why "fast add {ID}"`. {PROVENANCE_LINE}
    - Add the rows of your offline cases and your live scene to `design/concepts/{MOD}/version/test_table.json`. Put
      `"fast_add": "{ID}"` on each row. Put `cheaper_why` on the live row. Make the bar's row name its deciding rows.
+     Each row's `reads` and `exercises` name the files it reads, a C# file by its parts (`F.cs::Type,member`), never a
+     whole folder or `*` (`design/specs/2026-12-04-tests-name-their-part/boundary.md`).
    - Add one station for his walk at the END of {MOD}'s walk map, so that no station number moves. Use the tool that
      already builds that walk map (find it from `design/concepts/{MOD}/version/walk_brief/` and the review map source
      under `src/RimMandrake/{MOD}/`). The station shows the thing to try and a sign that says what to try. Put the

@@ -338,6 +338,16 @@
             "timeout": 30
           }
         ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/declaration_names_part.py\"",
+            "timeout": 60
+          }
+        ]
       }
     ]
   },
