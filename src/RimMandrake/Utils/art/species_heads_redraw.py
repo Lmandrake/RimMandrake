@@ -9,7 +9,7 @@ is one picture slot with its three facings (south, east, north); its judge subje
 
     species_heads_redraw.py list                       the sets
     species_heads_redraw.py check [--json]             the item's outcome check: exit 0 met, 1 unmet, 2 could not look
-    species_heads_redraw.py file  --round N [--from-run RUN] [--dry-run] [SUBJECT...]
+    species_heads_redraw.py file  --round N [--from-run RUN] [--canon-height] [--dry-run] [SUBJECT...]
                                                        file the sets' jobs in the art queue on Archmagi (fill_queue)
     species_heads_redraw.py status --round N           each job: pending | active | done | failed | absent
     species_heads_redraw.py fetch --round N            copy the finished renders here (DATA/renders/)
@@ -22,8 +22,12 @@ is one picture slot with its three facings (south, east, north); its judge subje
 The art queue lives on Archmagi only (artpipe/state_dir.py); this machine reaches it over ssh, as xart_wired.py does.
 Montrals are filed with the donor picture as `reference` (a repaint on the same silhouette), so the attachment stays
 registered to the head mesh; heads are drawn fresh (east master, south/north derived) and fitted to the vanilla head
-envelope (fit_head_canvas.py), then flattened to greyscale BEFORE the judge sees them: the judged bytes are the
-installed bytes. State lives in the queue, DATA, the runner's decision logs and the art ledger; this driver keeps none.
+envelope (fit_head_canvas.py). `spec` registers a montral render onto the CANON footprint: the donor's width and base,
+the tips CANON_RISE head heights above the installed Togruta crown (the rows above the crown resized in height only;
+RIMMANDRAKE_REDRAW_MONTRALS_TALLER_CANON_HEIGHT); `file --canon-height` repaints a guide already on that footprint
+(fill_queue refuses it for art of ours without an exemption marker: REFUSED_REGEN). Every set is then flattened to
+greyscale BEFORE the judge sees it: the judged bytes are the installed bytes. State lives in the queue, DATA, the
+runner's decision logs and the art ledger; this driver keeps none.
 """
 from __future__ import annotations
 
@@ -58,6 +62,12 @@ RULED_DECISION = "RULED"              # the decision of the verdict file install
 RUNS = REPO / "infrastructure/state/art_eval/runs"
 ITEM = "SPECIES_HEADS_REDRAW_GREY_FOR_TINT"
 FACINGS = ("south", "east", "north")
+# the montral tips rise this many head heights above the crown: the canon card's lower bound (live-action Ahsoka, "about
+# two-thirds head height"; Shaak Ti's 1x does not fit the head canvas). RIMMANDRAKE_REDRAW_MONTRALS_TALLER_CANON_HEIGHT
+CANON_RISE = 0.67
+# the outcome check admits a rise within this of CANON_RISE: the register lands the tips within 2 px (0.01), and a
+# judge-ruled repaint may land near the line, not on it; 0.40 (the r7 this replaced) stays well outside
+CANON_RISE_TOL = 0.07
 CANVAS = 512
 ARCHMAGI = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "mandrake@archmagi-wsl"]
 REMOTE_CLONE = "~/rm/bench"
@@ -311,7 +321,30 @@ def check_rows() -> list[dict]:
     ok = m is not None and "<colorType>Skin</colorType>" in m.group(0) and "<useSkinShader>true</useSkinShader>" in m.group(0)
     rows.append(dict(subject="RSW_TogrutaMontrals (gene)", state="MET" if ok else "UNMET",
                      why="" if ok else "montrals not drawn in the skin colour with the skin shader"))
+    rows.append(montral_height_row())
     return rows
+
+
+def montral_height_row() -> dict:
+    """The outcome check of RIMMANDRAKE_REDRAW_MONTRALS_TALLER_CANON_HEIGHT: the installed montral tips stand about
+    CANON_RISE head heights above the installed Togruta crown on every facing. UNMEASURED when a picture is missing."""
+    from PIL import Image
+    tex = next(x["tex"] for x in sets() if x["module"] == "attachment")
+    rise = {}
+    for f in FACINGS:
+        p = TEX / f"{tex}_{f}.png"
+        try:
+            crown, hh = togruta_crown(f)
+            box = alpha_box(Image.open(p).convert("RGBA").resize((CANVAS, CANVAS)))
+        except (SystemExit, OSError) as e:
+            return dict(subject="RSW_TogrutaMontrals (canon height)", state="UNMEASURED", why=f"{f}: {e}")
+        if not box:
+            return dict(subject="RSW_TogrutaMontrals (canon height)", state="UNMEASURED", why=f"{f}: blank picture")
+        rise[f] = (crown - box[1]) / hh
+    low = {f: r for f, r in rise.items() if r < CANON_RISE - CANON_RISE_TOL}
+    return dict(subject="RSW_TogrutaMontrals (canon height)", state="UNMET" if low else "MET",
+                why="; ".join(f"{f} tips {r:.2f} head heights above the crown (canon {CANON_RISE})"
+                              for f, r in low.items()), measured={f: round(r, 3) for f, r in rise.items()})
 
 
 def cmd_check(a) -> int:
@@ -401,18 +434,59 @@ def remote(cmd: str, stdin: str | None = None, timeout: int = 900) -> subprocess
     return subprocess.run(ARCHMAGI + [cmd], input=stdin, capture_output=True, text=True, timeout=timeout)
 
 
+CANON_HEIGHT_TEXT = ("The montral cones are tall, as the reference picture shows them: they rise high above the skull, "
+                     "about two-thirds of a head height above the crown, tapering to points; keep that full height.")
+
+
+def canon_guide(s: dict, out: Path) -> dict:
+    """{facing: path}: the installed montrals registered onto the canon footprint (register with the canon tip line),
+    the silhouette a --canon-height round repaints."""
+    from PIL import Image
+    out.mkdir(parents=True, exist_ok=True)
+    res = {}
+    for f in FACINGS:
+        im = register(Image.open(TEX / f"{s['tex']}_{f}.png").convert("RGBA"), donor_box(s, f), tip=canon_tip(f),
+                      crown=togruta_crown(f)[0])
+        res[f] = out / f"{s['subject']}_guide_{f}.png"
+        im.save(res[f])
+    return res
+
+
+def send_file(local: Path, dest: str) -> bool:
+    """Copy one file to `dest` on Archmagi; False when it did not arrive."""
+    r = subprocess.run(ARCHMAGI + [f"mkdir -p {os.path.dirname(dest)} && cat > {dest}"],
+                       input=Path(local).read_bytes(), capture_output=True, timeout=300)   # hang guard: a 512 px png
+    if r.returncode:
+        print("COULD NOT SEND", local, "to Archmagi:", r.stderr.decode(errors="replace").strip()[-300:])
+    return r.returncode == 0
+
+
 def cmd_file(a) -> int:
     todo = by_subject(a.subjects)
     rows = [row_for(s, a.round, a.from_run, a.fix or "") for s in todo]
+    guides = {}
+    if a.canon_height:      # the montrals repaint a guide already at canon height (the donor footprint is 0.40)
+        if any(s["module"] != "attachment" for s in todo):
+            raise SystemExit("--canon-height reshapes the montrals attachment only; name RSW_Togruta__Montrals")
+        for s in todo:
+            for f, g in canon_guide(s, data() / "guides" / f"v{a.round}").items():
+                dest = f"{REMOTE_ROWS}/guides_v{a.round}/{Path(g).name}"
+                if not send_file(g, dest):
+                    return 2
+                guides[(s["subject"], f)] = dest
+        for r in rows:
+            r["prompt"] += " " + CANON_HEIGHT_TEXT
     # a reference row repaints each facing from its own donor facing: expand {facing} per row (fill_queue takes one
     # reference per row), so the attachment files one row per facing
     want = tuple(a.facings.split(",")) if a.facings else FACINGS
     flat = []
-    for r in rows:
+    for r, s in zip(rows, todo):
         if "{facing}" in r.get("reference", ""):
             for f in want:
                 one = dict(r, id=f"{r['id']}_{f}", facings=[], reference=r["reference"].format(facing=f),
                            install_to=r["install_to"].format(facing=f))
+                if a.canon_height:
+                    one["reference"] = guides[(s["subject"], f)]
                 if a.fresh:      # the donor facing as anatomy guidance, not a reskin target (no outline to span)
                     one["canon_reference"] = one.pop("reference")
                     one["prompt"] = FRESH_ATTACHMENT[f]
@@ -541,10 +615,32 @@ def donor_bytes(path: str, want: str) -> bytes:
     raise SystemExit(f"donor bytes {want[:12]} of {path} not found (art store, src, git)")
 
 
-def register(im, box):
+def togruta_crown(facing: str) -> tuple[int, int]:
+    """(crown y, head height) in px of the installed Togruta heads for a facing: the median alpha box over every head of
+    the Togruta folder, the line the montrals rise from. SystemExit 'could not look' when no head is there to read."""
+    from PIL import Image
+    import statistics
+    boxes = [alpha_box(Image.open(p).convert("RGBA").resize((CANVAS, CANVAS)))
+             for p in sorted((TEX / HEAD_DIR / "Togruta").glob(f"*_{facing}.png"))]
+    boxes = [b for b in boxes if b]
+    if not boxes:
+        raise SystemExit(f"could not look: no installed Togruta head ({facing}) under {TEX / HEAD_DIR / 'Togruta'} "
+                         "(a slim clone holds no media: scratch_clone.py shape . --full)")
+    return (round(statistics.median(b[1] for b in boxes)), round(statistics.median(b[3] - b[1] for b in boxes)))
+
+
+def canon_tip(facing: str) -> int:
+    """The y the montral tips reach at canon height: CANON_RISE head heights above the installed Togruta crown."""
+    crown, hh = togruta_crown(facing)
+    return round(crown - CANON_RISE * hh)
+
+
+def register(im, box, tip: int | None = None, crown: int | None = None):
     """Scale and move the picture so its footprint matches `box` (the donor's) in width and base: the same width, the
-    bottom edge on the box's bottom, centred across it. The height is the picture's own (the montrals may rise taller
-    than the donor's, as canon has them), clamped only to the canvas."""
+    bottom edge on the box's bottom, centred across it, the height the picture's own, clamped only to the canvas.
+    With `tip` and `crown` (the canon footprint), the rows above the crown line are then resized in height only so the
+    tips land on `tip`: the montrals rise to canon height while the lekku, the face opening and the cones' widths stay
+    where the donor registration put them (the plain registration left the r7 tips 0.40 head heights above the crown)."""
     from PIL import Image
     if im.size != (CANVAS, CANVAS):
         im = im.resize((CANVAS, CANVAS), Image.LANCZOS)
@@ -557,7 +653,16 @@ def register(im, box):
     part = im.crop(have).resize((max(1, round(hw * k)), max(1, round(hh * k))), Image.LANCZOS)
     out = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
     out.alpha_composite(part, (round((box[0] + box[2] - part.width) / 2), box[3] - part.height))
-    return out
+    if tip is None or crown is None:
+        return out
+    top = alpha_box(out)[1]
+    if top >= crown or not 0 <= tip < crown:
+        return out
+    upper = out.crop((0, top, CANVAS, crown)).resize((CANVAS, crown - tip), Image.LANCZOS)
+    canon = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
+    canon.paste(out.crop((0, crown, CANVAS, CANVAS)), (0, crown))
+    canon.paste(upper, (0, tip))
+    return canon
 
 
 def fit_set(s: dict, files: dict, out: Path) -> dict:
@@ -568,7 +673,9 @@ def fit_set(s: dict, files: dict, out: Path) -> dict:
     if s["module"] == "attachment":
         res = {}
         for f, p in files.items():
-            im = register(Image.open(p).convert("RGBA"), donor_box(s, f))
+            crown = togruta_crown(f)[0]
+            im = register(Image.open(p).convert("RGBA"), donor_box(s, f), tip=canon_tip(f), crown=crown)
+            print(f"  fit {stem} {f}: tips on y={alpha_box(im)[1]} (canon {canon_tip(f)}, crown {crown})")
             q = out / f"{stem}_{f}.png"
             im.save(q)
             res[f] = str(q)
@@ -916,6 +1023,9 @@ def main(argv=None) -> int:
             p.add_argument("--facings", help="comma list: refile these facings only (an attachment)")
             p.add_argument("--fresh", action="store_true",
                            help="an attachment facing drawn fresh with the donor as guidance (registered by spec)")
+            p.add_argument("--canon-height", action="store_true",
+                           help="the montrals repaint a guide registered onto the canon footprint (tips CANON_RISE head "
+                                "heights above the crown), sent to Archmagi")
             p.add_argument("--dry-run", action="store_true")
         p.set_defaults(fn=fn)
     j = sub.add_parser("judge")

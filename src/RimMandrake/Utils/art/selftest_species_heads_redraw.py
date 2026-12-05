@@ -331,6 +331,98 @@ def main() -> int:
     got = D.alpha_box(D.register(tall, box))
     check("register: donor width and base kept, the taller height kept",
           got and abs((got[2] - got[0]) - 200) <= 2 and abs(got[3] - 400) <= 2 and (got[3] - got[1]) > 300, got)
+    # --- register onto the canon footprint (RIMMANDRAKE_REDRAW_MONTRALS_TALLER_CANON_HEIGHT): the montral tips land on
+    # the canon tip line, the width and base stay the donor's, and nothing below the crown line moves
+    short = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(short)
+    dr.rectangle((150, 300, 349, 399), fill=(200, 200, 200, 255))      # the lekku band below the crown
+    dr.rectangle((150, 250, 179, 299), fill=(90, 90, 90, 255))         # two short montral cones above the crown (y=300)
+    dr.rectangle((320, 250, 349, 299), fill=(90, 90, 90, 255))
+    canon = D.register(short, box, tip=60, crown=300)
+    cb = D.alpha_box(canon)
+    check("register onto the canon footprint: tips on the tip line, donor width and base kept",
+          cb and abs(cb[1] - 60) <= 2 and abs((cb[2] - cb[0]) - 200) <= 2 and abs(cb[3] - 400) <= 2, cb)
+    plain = D.register(short, box)
+    check("register onto the canon footprint: the part below the crown line is the plain registration's, pixel for pixel",
+          canon.crop((0, 300, 512, 512)).tobytes() == plain.crop((0, 300, 512, 512)).tobytes())
+    check("register onto the canon footprint: the cones keep their width, only their height grows",
+          D.alpha_box(canon.crop((150, 0, 180, 300))) == (0, 60, 30, 300), D.alpha_box(canon.crop((150, 0, 180, 300))))
+    # the tip line comes from the installed Togruta heads: crown minus CANON_RISE head heights
+    heads = {"Female_Togruta0": (180, 150, 330, 350), "Male_Togruta0": (180, 160, 330, 360)}
+    with tempfile.TemporaryDirectory() as td:
+        hd = Path(td) / D.HEAD_DIR / "Togruta"
+        hd.mkdir(parents=True)
+        for stem, bx in heads.items():
+            im = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+            ImageDraw.Draw(im).rectangle((bx[0], bx[1], bx[2] - 1, bx[3] - 1), fill=(200, 200, 200, 255))
+            im.save(hd / f"{stem}_south.png")
+        with patch.object(D, "TEX", Path(td)):
+            crown, hh = D.togruta_crown("south")
+            tip = D.canon_tip("south")
+        check("togruta_crown: the median crown and head height of the installed Togruta heads",
+              (crown, hh) == (155, 200), (crown, hh))
+        check("canon_tip: CANON_RISE head heights above the crown", tip == round(155 - D.CANON_RISE * 200), tip)
+        with patch.object(D, "TEX", Path(td) / "absent"):
+            try:
+                D.togruta_crown("south")
+                gone = "no error"
+            except SystemExit as e:
+                gone = str(e)
+        check("togruta_crown: no installed head is 'could not look', never a guessed crown", "could not look" in gone,
+              gone)
+
+    # --- the canon-height row of the outcome check: the installed montral tips against the installed Togruta crown
+    with tempfile.TemporaryDirectory() as td:
+        tex = Path(td)
+        ms = next(x for x in s if x["module"] == "attachment")
+        for f in D.FACINGS:
+            im = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+            ImageDraw.Draw(im).rectangle((180, 150, 329, 349), fill=(200, 200, 200, 255))    # crown 150, 200 tall
+            (tex / D.HEAD_DIR / "Togruta").mkdir(parents=True, exist_ok=True)
+            im.save(tex / D.HEAD_DIR / "Togruta" / f"Female_Togruta0_{f}.png")
+
+        def montrals(top):
+            for f in D.FACINGS:
+                im = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+                ImageDraw.Draw(im).rectangle((150, top, 359, 420), fill=(200, 200, 200, 255))
+                (tex / ms["tex"]).parent.mkdir(parents=True, exist_ok=True)
+                im.save(tex / f"{ms['tex']}_{f}.png")
+        with patch.object(D, "TEX", tex):
+            montrals(16)                    # 0.67 head heights above the crown
+            tall = D.montral_height_row()
+            montrals(70)                    # 0.40: the r7 that this ticket replaces
+            short = D.montral_height_row()
+            (tex / f"{ms['tex']}_east.png").unlink()
+            gone = D.montral_height_row()
+        check("canon height row: tips 0.67 head heights above the crown -> MET", tall["state"] == "MET", tall)
+        check("canon height row: tips 0.40 head heights above the crown -> UNMET, naming the rise",
+              short["state"] == "UNMET" and "0.40" in short["why"], short)
+        check("canon height row: a missing facing -> UNMEASURED", gone["state"] == "UNMEASURED", gone)
+
+    # --- file --canon-height: each montral facing repaints a guide drawn on the canon footprint, sent to Archmagi
+    sent, cmds = {}, []
+    guides = {f: Path(f"/x/guide_{f}.png") for f in D.FACINGS}
+    with tempfile.TemporaryDirectory() as td, \
+            patch.object(D, "data", lambda: Path(td)), \
+            patch.object(D, "canon_guide", lambda s, out: guides), \
+            patch.object(D, "send_file", lambda local, dest: sent.__setitem__(str(local), dest) or True), \
+            patch.object(D, "remote", lambda cmd, stdin=None, timeout=900: cmds.append((cmd, stdin)) or
+                         __import__("subprocess").CompletedProcess([], 0, "", "")):
+        rc = D.main(["file", "--round", "8", "--canon-height", "--dry-run", "RSW_Togruta__Montrals"])
+    flat = json.loads(cmds[0][1]) if cmds else []
+    refs = {r["id"].rsplit("_", 1)[1]: r.get("reference") for r in flat}
+    check("file --canon-height: one row per facing, each repainting its guide as sent to Archmagi",
+          rc == 0 and set(refs) == set(D.FACINGS) and all(refs[f] == sent.get(str(guides[f])) for f in D.FACINGS)
+          and all(v.startswith(D.REMOTE_ROWS) for v in refs.values()) and "canon_reference" not in flat[0],
+          (rc, refs, sent))
+    check("file --canon-height: the prompt asks for the taller montrals of the guide",
+          flat and all("tall" in r["prompt"].lower() for r in flat), [r["prompt"][-200:] for r in flat])
+    try:
+        D.main(["file", "--round", "8", "--canon-height", "--dry-run", "RSW_Togruta__Female0"])
+        head = "no error"
+    except SystemExit as e:
+        head = str(e)
+    check("file --canon-height refuses a head set (it reshapes the montrals attachment only)", "montrals" in head, head)
     # --- judge_fix: a request about the set never reaches a one-facing job as "three facings"
     with tempfile.TemporaryDirectory() as td:
         old_runs = D.RUNS

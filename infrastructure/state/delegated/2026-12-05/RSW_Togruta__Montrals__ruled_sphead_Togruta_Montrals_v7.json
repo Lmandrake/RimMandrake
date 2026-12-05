@@ -1,0 +1,12 @@
+{
+ "subject": "RSW_Togruta__Montrals",
+ "decision": "RULED",
+ "ruling": "ledger note on RIMMANDRAKE_REDRAW_MONTRALS_TALLER_CANON_HEIGHT published a19ae7fbd0 (rm-judge a185d8ee5be648c1c: INSTALL r7ch)",
+ "artpipe_job": "sphead_Togruta_Montrals_v7",
+ "source_sha256": {
+  "south": "b81b11c21573c4988ba8f5e1df14b287c1e60ac70a3271e80704ca27c12dfa09",
+  "east": "822bdb0763a650f0d922b3f90fd8b08794eb4aaff27af06101db7f11befc01f5",
+  "north": "fe01de3c380ff54aa990c5c4519496803c39b4bf23484f51520708ce0d04781a"
+ },
+ "brief": "design/RimMandrake/art_judge_brief.md (a judge that did not make the art)"
+}
