@@ -49,9 +49,9 @@ def marks():
         signs.append("%d|%d|SIGN %s|%s\\n%s\\nWind: steady, toward the east (+x, to the right), strength 3.\\n"
                      "The plume should leave the fire to the right and thin out." % (
                          x0 + 1, z0 + 41, title, G.ROW_TITLE[kind], G.COL_TITLE[col]))
-        labels.append("%d|%d|%s|%s|#ffffff|1.2|second_look" % (x0 + 30, z0 + 41, title, G.COL_TITLE[col]))
+        labels.append("%d|%d|%s|%s|#ffffff|medium|second_look" % (x0 + 30, z0 + 41, title, G.COL_TITLE[col]))
         for zz in (z0 + 4, z0 + 37):
-            labels.append("%d|%d|WIND  --->  east|steady, strength 3|#9fd3ff|1.0|second_look" % (x0 + 40, zz))
+            labels.append("%d|%d|WIND  --->  east|steady, strength 3|#9fd3ff|small|second_look" % (x0 + 40, zz))
     return "\n".join(signs), "\n".join(labels)
 
 
@@ -63,11 +63,14 @@ def main():
     log = {}
     with scene.open(game, contract=con, needs={"mods": [K.S.MOD], "map": SAVE, "calm": "standard"}) as s:
         log["at_load"] = fields(s)
-        s.stage(station=None, things={"corner_chunk": dict(thing="Wall", at=(1, 2), stuff="BlocksGranite", faction="none")})
+        s.stage(station=(0, 0, 3, 3), things={"corner_chunk": dict(thing="Wall", at=(1, 2), stuff="BlocksGranite", faction="none")})
         print("AT_LOAD %s" % json.dumps({k: (v["head"][:3] if isinstance(v, dict) else v) for k, v in log["at_load"].items()}), flush=True)
         log["shot_at_load"] = str(getattr(s.shot(rect=(4, 100, 60, 44), name="A2_at_load_before_any_tick", zoom=ZOOM), "path", ""))
         log["kill"] = str(s.raw("jawa/kill_hostiles"))[:300]
         sign_ops, label_ops = marks()
+        # again-safe: a second run on a save that already holds the marks replaces them
+        log["signs_cleared"] = str(s.raw("jawa/review_sign", action="clear", prefix="SIGN "))[:300]
+        log["labels_cleared"] = str(s.raw("jawa/review_label", action="clear", tag="second_look"))[:300]
         log["signs"] = str(s.raw("jawa/review_sign", action="place", ops=sign_ops))[:600]
         log["labels"] = str(s.raw("jawa/review_label", action="add", ops=label_ops, tag="second_look"))[:600]
         log["clock_saved"] = str(s.raw("jawa/time_clock"))[:300]
