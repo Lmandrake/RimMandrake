@@ -94,16 +94,9 @@ def notes_of(calls):
     return [a[a.index("--text") + 1] for a in calls if "note" in a and "--text" in a]
 
 
-def conductor_log():
-    try:
-        with open(os.environ["RM_CONDUCTOR_LOG"], encoding="utf-8") as f:
-            return f.read()
-    except OSError:
-        return ""
-
-
-def return_with_kicker(unit, kicked, bundle):
+def return_with_kicker(unit, kicked, bundle, calls):
     def runner(argv, **kw):
+        calls.append(list(argv))
         return R(0, "")
 
     def evictor(item, clone, before):
@@ -112,7 +105,8 @@ def return_with_kicker(unit, kicked, bundle):
         return bundle, None
 
     def kicker(u, root=None):
-        kicked.append(u)
+        rec = DH.read_record(u, root) or {}
+        kicked.append((u, rec.get("returned"), rec.get("bundle")))
         return "stop_resume: 1 owed (resume %s); sweep unit started" % u
     try:
         return DH.return_clone(unit, now=T_SWITCH + 110, runner=runner, evictor=evictor, busy=lambda c: False,
@@ -159,10 +153,13 @@ def t_finish_promises_nothing_for_a_pipe_stop_kill():
 def t_the_return_of_an_account_kill_starts_its_carry_on(unit):
     kicked = []
     bundle = "/bundles/20261205T023530Z-ITEM_ACCOUNT_KILL.det"
-    rc, text = return_with_kicker(unit, kicked, bundle)
+    calls = []
+    rc, text = return_with_kicker(unit, kicked, bundle, calls)
     rec = DH.read_record(unit, STATE) or {}
     check("the-return-of-an-account-kill-starts-its-carry-on: the return kicks stop_resume once for the run",
-          kicked == [unit], "%s %s" % (kicked, text))
+          [u for u, _, _ in kicked] == [unit], "%s %s" % (kicked, text))
+    check("the-return-of-an-account-kill-starts-its-carry-on: returned and bundle are persisted before the kick",
+          kicked == [(unit, T_SWITCH + 110, bundle)], kicked)
     check("the-return-of-an-account-kill-starts-its-carry-on: the kick's answer is a return step",
           any("stop_resume" in s for s in rec.get("return_steps") or []), rec.get("return_steps"))
     check("the-return-of-an-account-kill-starts-its-carry-on: the record keeps returned and the bundle",
@@ -176,15 +173,16 @@ def t_the_return_of_an_account_kill_starts_its_carry_on(unit):
         SR.PLAN_DIR = was
     check("the-return-of-an-account-kill-starts-its-carry-on: under the plan's HOLD the kick starts nothing and says so",
           "HOLD" in said and "not kicked" in said, said)
-    log = conductor_log()
+    notes = notes_of(calls)
     check("the-return-of-an-account-kill-starts-its-carry-on: the bundle note says stop_resume names the bundle",
-          "stop_resume" in log and "NEXT: restore it from that bundle" not in log.split(unit)[-1].split("\n")[0], log[-800:])
+          any(unit in n and bundle in n and "stop_resume.py carries it on" in n
+              and "its brief names this bundle" in n and "NEXT: restore it" not in n for n in notes), notes)
 
 
 def t_no_return_kick_for_a_pipe_stop_kill_or_a_success(pipe_unit, ok_unit):
     for u, what in ((pipe_unit, "a pipe stop kill"), (ok_unit, "a run that wrote its result")):
         kicked = []
-        rc, text = return_with_kicker(u, kicked, "/bundles/x-%s.det" % u)
+        rc, text = return_with_kicker(u, kicked, "/bundles/x-%s.det" % u, [])
         check("no-return-kick-for-a-pipe-stop-kill-or-a-success: %s" % what, kicked == [] and rc != 9, "%s %s" % (kicked, text))
 
 
