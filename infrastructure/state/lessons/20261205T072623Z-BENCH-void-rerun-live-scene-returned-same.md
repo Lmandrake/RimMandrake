@@ -1,0 +1,3 @@
+Before a live scene is run again only because a record, hash, stamp or table entry voided its earlier run, compare what the game returned. On Ignition 0.1.0 (2026-12-04) 1,047 voided rows were run again and 0 verdicts changed, and about 77% of the kept readings were bit-identical between two passes, with or without a mod change between them. A rerun on unchanged code showed one weak check in 876 rows and no fault of the mod. Evidence: design/specs/2026-12-05-in-game-acceptance-grill/adversary.md, experiments exp_b_void_twins.py and exp_d_determinism.py.
+item: RIMMANDRAKE_GRILL_IN_GAME_ACCEPTANCE_BLIND_ADVERSARY_FINDS_ROOT
+home: NONE
