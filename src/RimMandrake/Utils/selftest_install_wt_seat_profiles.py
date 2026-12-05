@@ -126,6 +126,23 @@ def test_only_touches_only_named_tiles():
     check("defaults" not in out["profiles"], "--only leaves the font defaults alone")
 
 
+def test_matching_tile_counts_as_no_update():
+    """"N to update" counts only tiles whose live profile differs from build(): a plan run after --apply reads
+    ", 0 to update," (the outcome check of RIMMANDRAKE_APPLY_FLEET_WAKE_PROMPT_TO_TERMINAL_PROFILE reads that line)."""
+    import json, subprocess, tempfile
+    d = {"profiles": {"list": [{"guid": W.seat_guid("BENCH"), "name": "old"}]}, "schemes": []}
+    run = lambda f, *a: subprocess.run([sys.executable, os.path.join(HERE, "install_wt_seat_profiles.py"), "--settings",
+                                        f, "--only", "BENCH", *a], capture_output=True, text=True)
+    with tempfile.TemporaryDirectory() as td:
+        f = os.path.join(td, "settings.json")
+        json.dump(d, open(f, "w"))
+        before = run(f).stdout
+        run(f, "--apply")
+        after = run(f).stdout
+    check(", 1 to update," in before, f"a drifted tile counts as 1 to update ({before[:120]!r})")
+    check(", 0 to update," in after, f"a tile that matches counts as 0 to update after --apply ({after[:120]!r})")
+
+
 def test_tab_closes_only_when_fleet_stopped():
     """Run the real tile tail under bash with a stub launcher: 143 (fleet SIGTERM) closes the tab, any other status
     leaves a login shell (stubbed to print MARK so we can see it was reached)."""
@@ -186,6 +203,7 @@ def test_restart_seats_unreadable_control_store():
 if __name__ == "__main__":
     test_restart_seats_unreadable_control_store()
     test_only_touches_only_named_tiles()
+    test_matching_tile_counts_as_no_update()
     test_plain_path_has_first_prompt()
     test_tab_closes_only_when_fleet_stopped()
     test_wrapped_path_has_first_prompt()

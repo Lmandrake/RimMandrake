@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_install_wt_seat_profiles.py",
+  "seconds": 14,
+  "inputs": [
+    "src/RimMandrake/Utils/install_wt_seat_profiles.py",
+    "src/RimMandrake/Utils/selftest_install_wt_seat_profiles.py"
+  ],
+  "_why": "RIMMANDRAKE_APPLY_FLEET_WAKE_PROMPT_TO_TERMINAL_PROFILE: the tile builder's own selftest ran at no door"
+}

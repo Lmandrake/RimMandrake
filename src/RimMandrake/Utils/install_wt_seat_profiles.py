@@ -475,8 +475,9 @@ def main():
             plist.append(profile)
             added += 1
         else:
+            before = dict(plist[i])
             plist[i].update(profile)
-            updated += 1
+            updated += plist[i] != before   # a tile that already matches is not an update
 
         j = next((n for n, s in enumerate(schemes)
                   if s.get("name") == scheme["name"]), None)
