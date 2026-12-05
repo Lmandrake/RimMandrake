@@ -155,6 +155,15 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   from a launched run, another seat or a program's launch before any start, and `control_spec` carries the order; a
   launch on another host carries the flag (`run_host.plan`) (`t_an_ordered_fix_launch_passes_its_mod_off` in
   `src/RimMandrake/rimflow/selftest_detached_helper.py`). Tested by `t_an_ordered_fix_passes_its_mod_off_by_its_own_act`.
+- **a-refusal-names-the-ordered-fix-path.** A refusal that an ordered fix would pass names that path. Admission adds
+  `ORDER_PATH` (the launch flag `--ordered-fix "<why>"`, and the hand flags of ./tweak and the fresh reader) to the
+  refusal of a run with no order, when the refusing row is a control off of `all`, of the run's family or of one of
+  its mods, or the one-mod rule's row (`order_path`). A refusal that no order passes (his owner hold, a narrow off)
+  does not name the path. ./tweak and the fresh reader add the same text to their refusals (their own promises). Why:
+  on 2026-12-05 the launcher refused two fixes that the owner had ordered (FlowWorks "OFF", the Oddu "NOT ADVANCING")
+  and named only how to switch the mod on; after the flag was built (`ac5ca8b0c949`) it stood in no refusal and on no
+  Conductor card. Item RIMMANDRAKE_REPLAY_THREE_WEEKS_OF_CRISES_AGAINST_CONDUCTOR_NOW_CODEX_SECOND. Tested by
+  `t_a_refusal_names_the_ordered_fix_path`.
 - **one-admission-point.** Every pipeline launch site goes through `launch_unit`, and a site that does not turns the
   selftest red. Tested by `t_sites`.
 - **his-hold-refuses-launch.** A launch that names a mod he holds is refused, with his words, until he or the Conductor lifts it.

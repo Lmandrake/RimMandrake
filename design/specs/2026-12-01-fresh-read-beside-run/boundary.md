@@ -58,6 +58,7 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   The same order passes the check before the reader's repair. Each pass writes one control act of kind `ordered_fix`
   that names who ordered it, why and the offs it passed. A run with no order is refused as before; his owner hold and a
   narrow off (an item, a unit, a role) still refuse; a launched run's own `--ordered` is refused with its path to pass.
+  A refusal that an order would pass names the path (`control.ORDER_PATH`: `fresh_reader.py read --ordered "<why>"`).
   Found 2026-12-05: the read of the FlowWorks guard 8c74c497b50e that he ordered was refused "OFF by pipe". Item
   RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD.
 - **the-stop-guard-reports-only-unread-fixes-made-here.** Stop names the beside command for this session’s published

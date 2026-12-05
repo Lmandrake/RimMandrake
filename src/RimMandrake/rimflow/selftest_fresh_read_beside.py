@@ -757,6 +757,8 @@ class ReaderTests(unittest.TestCase):
             C.switch("mod:FlowWorks", True, "his word: FlowWorks waits", p=db)
             with self.assertRaisesRegex(self.module.CouldNotLook, "OFF by pipe"):
                 self.module.check_stops(path)        # planted: no order, refused as on 2026-12-05
+            with self.assertRaisesRegex(self.module.CouldNotLook, "fresh_reader.py read --ordered"):
+                self.module.check_stops(path)        # the refusal names the ordered fix's path to pass
             self.assertTrue(C.admit({"family": "detached", "unit": "rm-detached-bench-fixer-1", "mod": "FlowWorks",
                                      "ordered_fix": order}, p=db)["ok"])
             self.assertTrue(C.admit({"family": "detached", "unit": "rm-detached-bench-plain-1", "item": "X"},

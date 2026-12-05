@@ -287,6 +287,7 @@ def t_ordered_fix_passes_a_switched_off_mod():
         C.switch(f"mod:{MOD}", True, "his word: Example waits", p=db)
         none = {"RIMFLOW_SEAT": "", "AGENT_SEAT": ""}
         refuses(lambda: T.require_idle(root, MOD, "passed", db=db, env=none), "his word: Example waits")
+        refuses(lambda: T.require_idle(root, MOD, "passed", db=db, env=none), "./tweak --ordered")   # the path to pass
         hand = T.require_idle(root, MOD, "passed", db=db, hand="the owner said land it", env={"RIMFLOW_SEAT": "BENCH"})
         assert hand and hand["order"]["by"] == "conductor", hand
         with patch.dict(os.environ, {"RM_ROLE_UNIT": ""}):

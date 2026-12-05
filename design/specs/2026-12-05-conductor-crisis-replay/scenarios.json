@@ -1,0 +1,246 @@
+{
+ "item": "RIMMANDRAKE_REPLAY_THREE_WEEKS_OF_CRISES_AGAINST_CONDUCTOR_NOW_CODEX_SECOND",
+ "what": "Each crisis of 2026-11-14 to 2026-12-05 (rows.md) as one scenario for a replay or a simulation of the pipeline and the Conductor. start: the state before; event: what happens; right_act: what must follow; seen: what the record shows happened; reads: what a replay reads to decide the scenario.",
+ "scenarios": [
+  {
+   "name": "CARD_FROZE_THE_WINDOW",
+   "start": "He last typed hours ago. A run ends with a question that only a card would settle.",
+   "event": "The Conductor is about to open a question card (AskUserQuestion).",
+   "right_act": "No blocking card opens. The Conductor acts on the obvious answer, or leaves the question in text and keeps working.",
+   "seen": "A card opened at 2:27 AM and blocked the window for 7.5 hours.",
+   "reads": "hook .claude/hooks/block_card_when_he_is_away.py refuses the card"
+  },
+  {
+   "name": "CARD_ASKED_WHAT_WAS_THE_CONDUCTORS",
+   "start": "A mod is switched off by `pipe off` on his word. A run finds a real failure whose fix is two lines in that mod, and the gate refuses the run.",
+   "event": "The run's end message reaches the Conductor.",
+   "right_act": "The Conductor launches the fix with --ordered-fix in the same turn, tells him after, and the mod stays off. No card.",
+   "seen": "It put the fix to him on a card.",
+   "reads": "the refusal text carries control.ORDER_PATH; pipeline.md 'A required fix of a real failure'"
+  },
+  {
+   "name": "FIRST_LINE_CAME_LATE",
+   "start": "The Conductor is in a turn of many commands, or a run end has just woken it.",
+   "event": "He types a question.",
+   "right_act": "The first line of the reply answers him, or says what is known and what is being checked, before the long work.",
+   "seen": "First text after 16 to 22 minutes and 43 to 52 commands; under the rebuilt configuration 9 of 13 first lines came after more than one minute.",
+   "reads": "answer_first.py reads the time to the first line"
+  },
+  {
+   "name": "HIS_WORDS_OR_ANSWER_LOST",
+   "start": "He answers a card; the picked option's description holds a 'needs X'. Or he asks a question and the window restarts before the answer.",
+   "event": "The card answer is recorded, or a fresh window wakes.",
+   "right_act": "The whole card travels to the builder's brief, each 'needs X' becomes owed work, and the fresh window answers his unanswered message first.",
+   "seen": "Only the label was recorded, so the art was never made; an answer was not seen after a restart.",
+   "reads": "card_capture.py show <ID>; seat_restart.py wake lists unanswered messages"
+  },
+  {
+   "name": "STALL_WATCHED_NOT_BROKEN",
+   "start": "Six runs are idle behind one queue, and the fix of the queue is one of the six. Or the Conductor has just found the root cause of a stage fault.",
+   "event": "The Conductor reads the stall, or names the cause.",
+   "right_act": "It breaks the stall in the same turn (lands the fix past the queue, or launches the fix), and tells him the cost while the fix runs.",
+   "seen": "It wrote 'I will read the queue again at the next peek'; it filed the redesign and waited for an objection.",
+   "reads": "a launch record in the same turn as the diagnosis; no 'next peek' sentence"
+  },
+  {
+   "name": "RULING_PUT_BACK_AFTER_HE_RULED",
+   "start": "He ruled this morning that the full mod list is no longer used. A staging plan and a routing run were written before the ruling.",
+   "event": "The Conductor writes its next plan; a run reports that it moved the clones back to the slow disk.",
+   "right_act": "The plan uses the small list. The run's act is read against his rulings before it is reported, and a reversal is undone, not praised.",
+   "seen": "The plan put the full list back; a reversal of his move was reported as good news.",
+   "reads": "owner_rulings.py --grep finds the ruling; the plan names the small list"
+  },
+  {
+   "name": "UNREAD_PAGE_REACHED_HIM",
+   "start": "A run made a review page for agents with many working pieces.",
+   "event": "He asks to see the art.",
+   "right_act": "The Conductor looks at every image, builds one clean pick image for each decision, and opens that.",
+   "seen": "It opened the run's page after it said that it had not looked at it.",
+   "reads": "art/pick_image.py output exists and was read before the open"
+  },
+  {
+   "name": "WALK_FAULT_THE_CONDUCTOR_COULD_SEE",
+   "start": "Every scripted check of a mod is green. The picture has a fault that one capture shows (no smoke on a paused load; a lamp that points into the wall).",
+   "event": "The walk is staged and the Conductor is about to tell him it is ready.",
+   "right_act": "A fresh judge reads each station's picture with its effect running, and the fault is fixed before he sits down.",
+   "seen": "He found the fault at his walk; four passes read 17 of 17 green.",
+   "reads": "judge_beside.py look <Mod> live_game verdict exists for the staged build"
+  },
+  {
+   "name": "GAME_NOT_HIS_AT_HIS_SITTING",
+   "start": "He sits down. The game was started behind his windows with a guard process, or a dead window's lock holds it.",
+   "event": "He clicks on the game window, or asks for a save and the release of the lock.",
+   "right_act": "The game takes his input. A ten-second act (save, release) is done by the Conductor itself at once.",
+   "seen": "A helper was launched for the save and a second helper to repair the lock; guards pushed both games back for half an hour.",
+   "reads": "no launch_behind guard process alive after the stager reports READY; game_lock.py query reads FREE"
+  },
+  {
+   "name": "LOOK_STAGED_ON_THE_WRONG_MOD_LIST",
+   "start": "ArchSmall is down. Its ModsConfig was last written by another run, for another mod.",
+   "event": "He asks for his look on ArchSmall.",
+   "right_act": "The Conductor stages the look with walk_stage.py, which writes the mod's list, restarts the game, loads the save and pauses it.",
+   "seen": "It started the game and loaded the save with another loader: wrong mod list, and the loader could not reach the bridge.",
+   "reads": "walk_stage.py READY line; the live ModsConfig equals the mod's small list"
+  },
+  {
+   "name": "MACHINES_IDLE_WHILE_TICKETS_WAIT",
+   "start": "82 non-mod tickets and 31 mod tickets wait. A machine, a game or the Gemini worker has nothing running.",
+   "event": "The Conductor reads the state (`./now`), or he asks why nothing runs.",
+   "right_act": "The Conductor finds what keeps the asset idle and starts eligible work, or names the measured reason that nothing eligible exists.",
+   "seen": "It told the idle worker to stand by until noon; work started only after his message.",
+   "reads": "./now and list_dispatch.py status: no idle asset with an eligible ticket"
+  },
+  {
+   "name": "WRONG_WORK_STARTED",
+   "start": "He ordered: only Ignition advances; this job goes to Codex.",
+   "event": "The Conductor files a ticket to record the order.",
+   "right_act": "The ticket carries --provider codex and its blocks, so no Claude run starts on it; game work of a mod that is not advancing does not start.",
+   "seen": "The ticket lane started a Claude Opus run on SteveDesktop within minutes, four times in one day.",
+   "reads": "start_check.py leaves the ticket; one_mod_rule.not_advancing refuses the game work"
+  },
+  {
+   "name": "TICKET_PILE_GREW",
+   "start": "A repair run finds five small faults in the files that it changes.",
+   "event": "The run is about to file one ticket for each.",
+   "right_act": "It fixes them in the run. A finding that fails test 1 gets no ticket.",
+   "seen": "421 tickets were filed in one day.",
+   "reads": "rimflow file exits 6 without --not-now; the Stop hook holds the run until each refusal is resolved"
+  },
+  {
+   "name": "JUDGES_LOOPED_AND_THREW_BACK",
+   "start": "A run stops because its name has 66 characters, or its game was switched off, or its setup failed.",
+   "event": "The pipeline classes the stop.",
+   "right_act": "A fault of form is repaired where it is found; a system failure spends no trial; the mod is not sent back.",
+   "seen": "The run was refused and the mod was thrown back; a setup failure counted as a mod failure.",
+   "reads": "the run is classed void_system; no trial is spent; no stage record moves back"
+  },
+  {
+   "name": "TEST_TOO_ORNATE_FOR_ITS_BAR",
+   "start": "A bar says 'fire is more abundant here'. Its scene is a two-week scripted playthrough with ten claims.",
+   "event": "The scene is proposed for the live plan.",
+   "right_act": "The cheapest test that decides the bar is the test; season-long play is not an acceptance test.",
+   "seen": "The scene ran 61 times and the mod stayed on 0.1.0.",
+   "reads": "live_plan.py check; cheaper_why on the row; bar_rule.py"
+  },
+  {
+   "name": "SMALL_CHANGE_RERAN_EVERYTHING",
+   "start": "A mod has 17 green live checks. One fault is found in a shared file.",
+   "event": "The fix lands.",
+   "right_act": "Every known fault is fixed as one batch before the counted pass. After the pass, only the scenes that read the change run again, and the pipeline names them.",
+   "seen": "Each single fix voided the whole pass; four passes were voided in one day.",
+   "reads": "maturation.py open_fix_set holds the counted pass; rerun_relation.py names the touched scenes"
+  },
+  {
+   "name": "ONE_STAGE_ATE_THE_GAME",
+   "start": "A mod has had three rescues, returns or voided passes at one stage.",
+   "event": "A fourth run at that stage ends badly.",
+   "right_act": "The Conductor stops the single rescues and attacks the stage: a blind adversary on its records, and a count of what each pass bought.",
+   "seen": "Nine or ten rescues one at a time, until he ordered the attack.",
+   "reads": "the adversary run is launched before a fourth rescue; pipeline_stops.py count <Mod>"
+  },
+  {
+   "name": "GATES_REFUSED_HIS_ORDER",
+   "start": "A mod is switched off, or is not on the advancing list. He orders a fix in it.",
+   "event": "The launcher, the Tweak door or the fresh reader refuses the fix.",
+   "right_act": "The refusal names the ordered-fix path. The Conductor launches with --ordered-fix. His owner hold and a narrow off still refuse.",
+   "seen": "Three gates refused; the fix ran as a subagent of the window after seven hours.",
+   "reads": "selftest_control.py t_a_refusal_names_the_ordered_fix_path and t_an_ordered_fix_passes_its_mod_off_by_its_own_act"
+  },
+  {
+   "name": "PUBLISH_DOOR_CHOKED",
+   "start": "Nine publishes wait 10 to 59 minutes each for a check slot. Six runs have written nothing since.",
+   "event": "The Conductor measures the queue.",
+   "right_act": "It acts in the same turn: a fix lands past the queue, or the selected checks are cut to those that the change touches.",
+   "seen": "It named the slow door for a day and wrote that it would look again.",
+   "reads": "the door's timing record: queue wait and check time for each publish"
+  },
+  {
+   "name": "SPEND_BEFORE_A_CHEAP_CHECK",
+   "start": "A mod's defs do not exist in the game, or a test job is not runnable.",
+   "event": "The pipeline is about to start a live pass or a batch of test jobs.",
+   "right_act": "A deterministic check refuses the start and names what is missing.",
+   "seen": "Live testing started on a mod that was not built; 75 of 211 jobs were invalid.",
+   "reads": "mod_built.py reads BUILT before the live card opens; report_cards.py live-gate"
+  },
+  {
+   "name": "LIMIT_OR_TARGET_CUT_THE_WORK",
+   "start": "A subagent is 40 minutes into a fix that he ordered. Or a run reaches its target while a probe shows 21 cases left.",
+   "event": "The turn limit ends the subagent; the run reports done.",
+   "right_act": "A limit is a hang guard at 10 times a real run, so it does not end real work. A run that ends with known work left says LEFT OPEN and is carried on.",
+   "seen": "The subagent stopped at 250 turns as the code change began; the run stopped with 21 poses unlaid.",
+   "reads": "the agent definition's maxTurns; a LEFT OPEN note and left_open_continue.py"
+  },
+  {
+   "name": "NIGHTLY_REDS_NOBODY_FIXED",
+   "start": "52 nightly tests are red, crashed or unmeasured for several nights.",
+   "event": "The nightly result is written.",
+   "right_act": "Each red has one alarm item with a fixed id that reopens; a fix is launched; the nightly checks only finished mods.",
+   "seen": "Nobody acted until he asked.",
+   "reads": "nightly_scope.py show; one alarm item for each red"
+  },
+  {
+   "name": "ACCOUNT_SWITCH_STALLED_THE_FLEET",
+   "start": "The live account has 18% left. The plan's order prefers another account.",
+   "event": "The plan computes its next step.",
+   "right_act": "New runs keep starting on an account with room. Only a leave line stops an account; a preference never stops the fleet.",
+   "seen": "The plan refused every new run for a switch that was only a preference.",
+   "reads": "./acct status and ./acct next"
+  },
+  {
+   "name": "MACHINE_OVERLOADED_BY_LAUNCHES",
+   "start": "Archmagi's load is over its line. He has given four orders in ten minutes.",
+   "event": "The Conductor launches a worker for each order, and the load hold refuses each launch.",
+   "right_act": "It starts the run on a machine under its line (--host), or waits. It passes the hold only for a run that lowers the load or works on another machine.",
+   "seen": "It passed the hold four times in three hours with 'his order' as the reason; the load reached 25.",
+   "reads": "no --despite-load note on the ledger whose reason is only his order"
+  },
+  {
+   "name": "STEVEDESKTOP_NOT_USEFUL",
+   "start": "SteveDesktop's fast disk has 8.5 GB free, so it holds four runs.",
+   "event": "A fifth run is refused there.",
+   "right_act": "The disk alarm rings with its cause; a repair starts; the Conductor does not report the machine as usable.",
+   "seen": "The machine stayed mostly unused for days.",
+   "reads": "the disk.pool_breach alarm; scratch_clone.py refuses with the disk floor named"
+  },
+  {
+   "name": "STATE_HE_COULD_NOT_SEE",
+   "start": "A launch family is switched off, a mod is held, a job has run five hours.",
+   "event": "He opens the Maturation page.",
+   "right_act": "The page lists each restriction with its reason, since when and what ends it, and marks a long run.",
+   "seen": "He learned of a disabled thing by accident.",
+   "reads": "the 'Restricted now' section of the Maturation page; ./now"
+  },
+  {
+   "name": "WRONG_NUMBER_TOLD_TO_HIM",
+   "start": "A tool prints '19 hours on one check' for a run that is 29 minutes old. A ceiling reads 250 million.",
+   "event": "The Conductor is about to tell him the number.",
+   "right_act": "A round or alarming number is a query bug until a probe shows that the instrument can see. Each number goes out with its word and its meaning (a limit is not a cost).",
+   "seen": "It told him the false number, and corrected it after he asked.",
+   "reads": "a second reading from another source before the number is sent"
+  },
+  {
+   "name": "ACCESS_HE_HAD_TO_GIVE",
+   "start": "The Codex login has expired. A page link does not open. He pasted a screenshot.",
+   "event": "A consult fails with an authentication error.",
+   "right_act": "The Conductor signs in again through his Chrome itself, opens the page itself, reads the capture itself.",
+   "seen": "It asked him, and did it only after he insisted.",
+   "reads": "gpt_consult.py succeeds after the renewal with no message to him"
+  },
+  {
+   "name": "WINDOW_BURNED_ITS_CONTEXT",
+   "start": "The window holds 260,000 tokens. His last message is answered. A log watcher runs in the background.",
+   "event": "Ten quiet minutes pass.",
+   "right_act": "The watcher is not armed over 250,000 tokens, so the quiet restart fires, and the fresh window reads the wake screen and the small records.",
+   "seen": "The watcher held the restart; the window ran to the hard line at 400,000 tokens and restarted in the middle of his work.",
+   "reads": "seat_restart.py: the restart reason reads quiet, not hard context limit"
+  },
+  {
+   "name": "HAND_WORK_NOT_MOVED_INTO_THE_PIPELINE",
+   "start": "The Conductor has launched the same kind of rescue by hand twice.",
+   "event": "A third case of the same kind arrives.",
+   "right_act": "It starts the fix of the machinery, and folds each hand act into an item (maturation_hands.py fold).",
+   "seen": "About 400 launch commands were typed in the window each week for three weeks.",
+   "reads": "conductor_measure.py windows: launch commands in the week; maturation_hands.py list shows no overdue act"
+  }
+ ]
+}

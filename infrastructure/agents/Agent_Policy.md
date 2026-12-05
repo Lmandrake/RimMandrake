@@ -151,6 +151,11 @@ here.
   | `rm-judge` | art/taste judging of work it did not make | opus |
   | `rm-testpilot` | one live sitting on one item (`rimflow pilot`) | fable (the exception in the Fable row) |
 
+- **The `maxTurns` of a definition is a hang guard, never a size for the work.** The danger: a subagent that loops has
+  no spend watchdog; `autoCompactWindow` holds the cost of each turn. `rm-builder` reads 2500: on 2026-12-05 its limit
+  of 250 ended a 40-minute stage fix that the owner had ordered, as the code change began (277 tool calls, 86,794
+  tokens), and the window resumed it by hand. The other definitions keep their numbers until one of them cuts real work
+  (`CLAUDE.md` §No limit without the danger it guards).
 - **Unattended runs: the spawn hook holds the limit** (`.claude/hooks/block_agent_over_slots.py`). The numbers are in
   `src/RimMandrake/Utils/slot_rules.json`.
 - **The Conductor window has no helper limit only for work started within 20 min of the owner's last typed message.**

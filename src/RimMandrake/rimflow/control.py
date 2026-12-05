@@ -675,6 +675,25 @@ def ordered_fix_passes(r, spec):
             or (scope.startswith("mod:") and scope[4:] in spec_mods(spec)))
 
 
+# The path to pass that a refusal owes when an ordered fix would pass it. On 2026-12-05 the launcher refused two fixes
+# that the owner had ordered and named only how to switch the mod on; the flag stood in no refusal and on no card.
+ORDER_PATH = (" A fix that the owner or the Conductor window orders passes this stop, and the stop stays: "
+              "detached_helper.py launch --ordered-fix \"<why>\" (from the Conductor window: ./tweak --ordered \"<why>\", "
+              "fresh_reader.py read --ordered \"<why>\").")
+
+
+def order_path(r, spec):
+    """-> ORDER_PATH when an ordered fix would pass switch row `r` for the run `spec` (a control off of `all`, of the
+    run's family or of one of its mods, or the one-mod rule's row) and the spec carries no order; else "". A refusal
+    that no order passes (his owner hold, a narrow off) names no such path. Pure."""
+    spec = dict(spec or {})
+    if valid_order(spec.get("ordered_fix")):
+        return ""
+    if r["layer"] == "rule":
+        return ORDER_PATH
+    return ORDER_PATH if ordered_fix_passes(r, dict(spec, ordered_fix={"why": "probe", "by": "probe"})) else ""
+
+
 def run_passes(r, spec):
     """-> True when an allowance of the run lets it through switch row `r` (design-only, the Conductor's despite_off,
     or an ordered fix). Pure."""
@@ -2008,7 +2027,8 @@ def _admit(spec, now, p, reaped):
                    "gives one; path to pass: %s" % (os.environ["RM_ROLE_UNIT"].strip(), HAND_ORDER))
         if not why:
             rows = blocking_run(c, spec, now)
-            why = (rows[0]["why"] if rows[0]["layer"] == "rule" else describe(rows[0])) if rows else None
+            why = ((rows[0]["why"] if rows[0]["layer"] == "rule" else describe(rows[0])) + order_path(rows[0], spec)
+                   if rows else None)
         rid = "run_%s" % spec["unit"]
         replaced = None
         if not why:

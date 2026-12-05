@@ -366,7 +366,7 @@ def control_read(root, mod, stage, conn, art_only=False, hand=None, env=None, re
     passed = []
     for row in C.blocking(conn, ["all", "family:tweak", scope, f"stage:{stage}", "role:Tweak"]):
         if not C.ordered_fix_passes(row, spec):
-            raise Refused(C.describe(row) + ". Run the Tweak when that stop clears")
+            raise Refused(C.describe(row) + ". Run the Tweak when that stop clears." + C.order_path(row, spec))
         passed.append(row["scope"])
     if not art_only:
         listed = _advancing_in_conn(conn)
@@ -374,7 +374,7 @@ def control_read(root, mod, stage, conn, art_only=False, hand=None, env=None, re
             why = (f"{mod} is not on the advancing list (mod_pipeline.advancing: {', '.join(listed) or 'none'}). "
                    f"Path to pass: ./pipe set mod_pipeline.advancing '[...]' --why \"...\" (the owner or the Conductor)")
             if not order:
-                raise Refused(why)
+                raise Refused(why + "." + C.ORDER_PATH)
             passed.append(why)
     mine = C.own_unit(env)
     for row in conn.execute("SELECT unit, mod, spec FROM runs WHERE state IN ('admitted', 'started')"):

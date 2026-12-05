@@ -14,6 +14,11 @@ several live games.
   walk"` (or `game:ArchSmall`). Do not switch off `stage:in_game`. The hold stays when your bridge hold lapses. Every
   in-game run that can use the other game goes there.
 - Give him the grid key (`grid_key.md` in the capture folder) and the save path.
+- Stage each walk and each look with `python3 src/RimMandrake/Utils/walk_stage.py <Mod> --game <game>` (`--config <F>`
+  for another save). It writes the mod list, restarts the game, loads and pauses. Use no other loader: the game can
+  hold the mod list of another run.
+- A green table says nothing of the picture. Before you say ready, a fresh judge reads each station with its effect
+  running: `python3 src/RimMandrake/rimflow/judge_beside.py look <Mod> live_game --sha <sha> --game <game>`.
 
 ## During the walk
 - He can be your hands in the game: "spawn me one and I'll read it back" beats a quicktest and a reload.
@@ -45,4 +50,3 @@ once. Never park the game, hold the bridge or leave a visit stopped for the look
 - No time: `python3 src/RimMandrake/rimflow/early_look.py skip <Mod> --why "<his words or: no time>"`.
 - After the look: `python3 src/RimMandrake/rimflow/early_look.py looked <Mod> --findings "<his words>"`, then land
   the record with `./publish`. The findings go to the next builder and move no stage.
-- You may set or clear the mark: `early_look.py mark|unmark <Mod> <version> --why "..."`.

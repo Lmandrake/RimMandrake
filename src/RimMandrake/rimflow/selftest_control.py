@@ -3172,6 +3172,49 @@ def t_an_ordered_fix_passes_its_mod_off_by_its_own_act():
           "a gate's pass is recorded as its own act, with who ordered it and why", acts[-1:])
 
 
+def t_a_refusal_names_the_ordered_fix_path():
+    """Item RIMMANDRAKE_REPLAY_THREE_WEEKS_OF_CRISES_AGAINST_CONDUCTOR_NOW_CODEX_SECOND: on 2026-12-05 the launcher
+    refused a fix that the owner had ordered, twice (FlowWorks "OFF", the Oddu "NOT ADVANCING"), and each refusal named
+    only the way to switch the mod on. The order's own path (--ordered-fix, ac5ca8b0c949) stood in no refusal and on no
+    Conductor card, so the next window could not find it. A refusal that an ordered fix would pass names that path; a
+    refusal that no order passes (his owner hold, a narrow off) does not name it. Red on the parent (no path named)."""
+    fresh()
+    import control_settings as S
+    S.seed_fixture_store(DB, steps={"mod-pipeline-steering"})
+    S.set_values({"mod_pipeline.advancing": ["Graffiti"]}, "order path test", p=DB)
+    C.switch("mod:Pyrelands", True, "his word: Pyrelands does not start yet")
+    with _as(None):
+        off = C.admit(spec("rm-detached-bench-path-probe-1", family="detached", mod="Pyrelands"))
+    check(not off["ok"] and "mod:Pyrelands" in (off["why"] or "") and "--ordered-fix" in (off["why"] or ""),
+          "a launch refused by its mod's off names the ordered-fix path", off)
+    with _as(None):
+        rule = C.admit(spec("rm-detached-bench-path-probe-2", family="detached", mod="Cauldron"))
+    check(not rule["ok"] and "NOT ADVANCING" in (rule["why"] or "") and "--ordered-fix" in (rule["why"] or ""),
+          "a launch refused by the one-mod rule names the ordered-fix path", rule)
+    C.switch("item:RIMMANDRAKE_PROBE_PATH", True, "this one item off")
+    with _as(None):
+        item = C.admit(spec("rm-detached-bench-path-probe-3", family="detached", mod="Graffiti",
+                            item="RIMMANDRAKE_PROBE_PATH"))
+    check(not item["ok"] and "item:RIMMANDRAKE_PROBE_PATH" in (item["why"] or "")
+          and "--ordered-fix" not in (item["why"] or ""),
+          "planted: a narrow off, which no order passes, does not name the path", item)
+    C.switch("mod:Graffiti", True, "his hold", layer="owner", said="hold Graffiti")
+    with _as(None):
+        held = C.admit(spec("rm-detached-bench-path-probe-4", family="detached", mod="Graffiti"))
+    check(not held["ok"] and "HELD BY OWNER" in (held["why"] or "") and "--ordered-fix" not in (held["why"] or ""),
+          "planted: his owner hold, which no order passes, does not name the path", held)
+    row = {"layer": "control", "scope": "mod:Pyrelands"}
+    check(C.order_path(row, {"family": "detached", "mod": "Pyrelands"}) == C.ORDER_PATH,
+          "order_path: a mod's control off, no order -> the path", C.order_path(row, {"mod": "Pyrelands"}))
+    check(C.order_path(row, {"family": "detached", "mod": "Pyrelands",
+                             "ordered_fix": {"why": "ordered", "by": "conductor"}}) == "",
+          "order_path: a run that carries an order is told nothing")
+    check(C.order_path({"layer": "control", "scope": "mod:Cauldron"}, {"family": "detached", "mod": "Pyrelands"}) == "",
+          "order_path: another mod's off is not passed by this run's order, so no path")
+    check(C.order_path({"layer": "rule", "scope": "mod:Cauldron", "why": "NOT ADVANCING"}, {"mod": "Cauldron"})
+          == C.ORDER_PATH, "order_path: the one-mod rule's row -> the path")
+
+
 def _stale_clone(name):
     """-> (clone root, its control.py): a role clone whose rimflow is this one, except a control.py that predates the
     design-only allowance (design_passes always False: the grammar before f7ed85ef64)."""
@@ -3273,7 +3316,8 @@ def main():
               t_a_test_process_starts_no_real_unit, t_a_test_process_never_writes_the_real_ledger,
               t_a_write_now_order_says_write_then_end,
               t_a_conductor_launch_passes_all_off_by_its_own_act,
-              t_an_ordered_fix_passes_its_mod_off_by_its_own_act):
+              t_an_ordered_fix_passes_its_mod_off_by_its_own_act,
+              t_a_refusal_names_the_ordered_fix_path):
         if only and t.__name__ not in only:
             continue
         print("== %s" % t.__name__)

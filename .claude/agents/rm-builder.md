@@ -2,7 +2,7 @@
 name: rm-builder
 description: RimMandrake complex code generation or design work (C#/Harmony, new systems, multi-file forensics, specs): one item, offline. Opus.
 model: opus
-maxTurns: 250
+maxTurns: 2500
 autoCompactWindow: 150000
 tools: Bash, Read, Edit, Write, Skill, ToolSearch, SendMessage, Agent
 omitClaudeMd: true

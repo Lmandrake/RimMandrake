@@ -5,9 +5,9 @@ resume): never launch a worker for an act that costs less than its brief.
 
 ## The launch
 - `python3 src/RimMandrake/rimflow/detached_helper.py launch --seat CONDUCTOR --item <ID> --brief-file <F> --model
-  sonnet|opus --budget-usd <cap>`. It survives your restart, and its end wakes this window. Do not use the Agent
-  tool, except for the live fixer of a walk (`walk.md`).
-- Two or more hand tickets of one home, one mod or one file set go as one bundle: `./pipe bundle <ID> <ID>... --why "..."`.
+  sonnet|opus --budget-usd <cap>`. It survives your restart, and its end wakes this window. Use the Agent tool
+  only for the live fixer of a walk (`walk.md`), or on his order.
+- Tickets of one home, one mod or one file set go as one bundle (`pipeline.md`).
 - Size the cap to the job; there is no default. A `--resume` without `--budget-usd` keeps the cap of the earlier run.
   Never tell the worker its spend (`CLAUDE.md` §No launched agent is told its spend).
 - Each limit that you set (a cap, `--max-s`, a count, a cut of text) names the danger that it guards and the evidence
@@ -15,6 +15,10 @@ resume): never launch a worker for an act that costs less than its brief.
 - A Fable worker only for design or a very hard problem; a Fable Rescue takes `--effort high`. Other Fable workers
   start at low and raise themselves. The ladder: `infrastructure/agents/Agent_Policy.md`.
 - A Codex lane takes its tickets from `python3 src/RimMandrake/rimflow/list_home.py offer`, never from `list`.
+- A ticket that records his order for Codex or Gemini: file it with `--provider codex|gemini`, or the ticket lane
+  starts a Claude run on it within minutes.
+- A load hold on a hand launch: use `--host` for a machine under its line, or wait. `--despite-load` is only for a
+  run that lowers the load or works on another machine. His order is not that reason.
 
 ## What every brief says
 - The SKILL.md paths for its kind of work, from `skills/BY_WORK.md`. A worker sees only the skills its brief names.
@@ -31,13 +35,10 @@ resume): never launch a worker for an act that costs less than its brief.
 
 ## A brief that reviews, judges or audits
 - It states the level that is enough, when to stop looking, and the polish route that files no ticket. A judge refuses
-  flaws, not polish; one full look, then one check of the repairs, never a third look. A flaw that the judge can fix,
-  it fixes in its run, test first, and a new blind judge validates the fix (`CLAUDE.md` §Touching code has a cost).
+  flaws, not polish. A flaw that the judge can fix, it fixes in its run, test first, and a new blind judge validates
+  the fix: for pipeline code never a third look; for a mod, until a judge passes (`CLAUDE.md` §Touching code has a cost).
 - A code review names the boundary page, and the reviewer fixes (`CLAUDE.md` §Code is clean when its promises are
-  tested). One fresh reader reads a fix once, with the file, the page and the tests, never the diff. About weekly,
-  examine the flagged files (`code_review_status.py list --flagged`); end a flag with `unflag <path> --why "..."`.
-- Codex and GPT may review pipeline code with `src/RimMandrake/rimflow/roles/code_review.md`. Count the findings of
-  the first three such reviews; until then, that Codex keeps the rule is UNMEASURED.
+  tested). One fresh reader reads a fix once, with the file, the page and the tests, never the diff.
 
 ## What you owe
 - A promise that you make (a launch, a decision, a question to him, a page) is an owed item, filed when you write the

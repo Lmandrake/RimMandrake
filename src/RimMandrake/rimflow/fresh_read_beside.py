@@ -407,13 +407,14 @@ def check_stops(paths, hand=None):
             for mod in sorted(mods):
                 hold = mod_owner_hold.held(mod)
                 if hold and not (order and hold.get("control")):    # a pipe off is passed below by the order
-                    raise CouldNotLook(mod_owner_hold.status(hold))
+                    raise CouldNotLook(mod_owner_hold.status(hold)
+                                       + (control.ORDER_PATH if hold.get("control") else ""))
             rows = control.blocking(conn, control.run_scopes(spec))
         finally:
             conn.close()
         blocked = [r for r in rows if not control.ordered_fix_passes(r, spec)]
         if blocked:
-            raise CouldNotLook(control.describe(blocked[0]))
+            raise CouldNotLook(control.describe(blocked[0]) + control.order_path(blocked[0], spec))
         passed = [r["scope"] for r in rows]
         if passed:
             control.record_order_pass(order, "fresh_reader", passed, "mod:" + ",".join(sorted(mods)))
