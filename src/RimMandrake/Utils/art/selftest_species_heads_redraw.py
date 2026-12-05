@@ -252,21 +252,29 @@ def main() -> int:
         for directory in (specs, run, verdicts):
             directory.mkdir(parents=True)
         files = {f: root / f"{f}.png" for f in D.FACINGS}
-        for p in files.values():
-            head_png(p)
+        for shade, p in enumerate(files.values(), start=200):
+            head_png(p, fill=(shade, shade, shade))
         decision = dict(subject=subject, candidate=candidate, decision="ACCEPT",
                         source_sha256={f: D.sha(p) for f, p in files.items()})
         (run / "decisions.jsonl").write_text(json.dumps(decision) + "\n")
         (verdicts / f"{subject}__{candidate}.json").write_text(json.dumps(decision))
         (specs / f"{subject}.spec.json").write_text(json.dumps(
             dict(images={f: str(p) for f, p in files.items()}, target_texpath=hs["tex"])))
+        installed = []
+
+        def record_accepted_install(argv, **_kwargs):
+            file_arg = argv.index("--file")
+            installed.append((argv[file_arg - 1], D.sha(Path(argv[file_arg + 1]))))
+            return D.subprocess.CompletedProcess(argv, 0, "", "")
+
+        expected = [(f"{hs['tex']}_{f}.png", decision["source_sha256"][f]) for f in D.FACINGS]
         with (patch.object(D, "data", return_value=root), patch.object(D, "REPO", root),
               patch.object(D, "RUNS", run.parent), patch.object(D, "DELEGATED", verdicts.parent),
-              patch.object(D.subprocess, "run", return_value=D.subprocess.CompletedProcess([], 0, "", "")) as installer):
+              patch.object(D.subprocess, "run", side_effect=record_accepted_install) as installer):
             accepted_rc = D.main(["install", "--run-id", "r1"])
-            check("install invokes the installer for every facing with matching ACCEPT hashes",
-                  accepted_rc == 0 and installer.call_count == len(D.FACINGS),
-                  (accepted_rc, installer.call_count))
+            check("install pairs each ACCEPTed facing's source bytes with its destination exactly once",
+                  accepted_rc == 0 and sorted(installed) == sorted(expected),
+                  (accepted_rc, installed, expected))
             installer.reset_mock()
             head_png(files["east"], fill=(190, 190, 190))
             install_rc = D.main(["install", "--run-id", "r1"])
