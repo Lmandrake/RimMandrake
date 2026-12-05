@@ -2948,7 +2948,8 @@ side, ok? That must be contractual to avoid drift and redundant work."* (Sat 202
 - A rule, guard or process changes only on evidence that the change makes things better on average. One mistake is not
   that evidence, on either line. Do not add a guard because of one mistake.
 - Each direct fix says in its commit what the pipeline did not find. A program counts them for each mod.
-- His five acts, his holds, the machine-safety brakes and the account lines bind the direct line as before. A helper
+- His five acts, his holds and the account lines bind the direct line as before. So do the machine-safety brakes:
+  the load line of a machine, the disk floor and the spend stop of a run. A helper
   does not work the direct line; a helper fixes what it sees in its own run.
 
 **How this stands with the ruling of 2026-11-22 (the next section).** That ruling says that the pipeline takes over more
