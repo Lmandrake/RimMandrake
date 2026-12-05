@@ -1261,6 +1261,27 @@ def t_declaration_edit_relates_under_both_declarations():
         tr.close()
 
 
+    tr, _, tests = _part_tree({})
+    try:
+        tests["sc_a"]["exercises"] = [H + "::Fire"]
+        tr.set_table(tests)
+        old = tr.commit("sc_a exercises Fire")
+        tests["sc_a"]["exercises"] = [H + "::Rain"]
+        tr.set_table(tests)
+        tr.commit("sc_a now exercises Rain")
+        res = relate(tr, all_rows(old, tests), tests)
+        ok("declaration-edit-relates-under-both-declarations: changing only the exercised part keeps the row",
+           res["rows"]["sc_a"]["state"] == "untouched", res["rows"]["sc_a"])
+
+        tr.edit(H, "return 1;", "return 2;")
+        tr.commit("Fire.Spot changed under the old exercise")
+        res = relate(tr, all_rows(old, tests), tests)
+        ok("declaration-edit-relates-under-both-declarations: a changed member under the old exercise sends it back",
+           res["rows"]["sc_a"]["state"] == "touched", res["rows"]["sc_a"])
+    finally:
+        tr.close()
+
+
 def t_import_setup_follows_the_scene():
     tr = Tree()
     try:
@@ -2181,7 +2202,7 @@ def _mutate(kind):
     elif kind == "all_untouched":
         RR.Relation.touches = lambda self, tid, old: ("untouched", "planted", [])
     elif kind == "parts_untouched":
-        RR.Relation.part_hits = lambda self, tid, f, o: (False, "planted", set(), set())
+        RR.Relation.part_hits = lambda self, tid, f, o, spec=None: (False, "planted", set(), set())
     elif kind == "per_commit_reads":
         RR.Git.blob = lambda self, sha, path: None
     elif kind == "store_kept":

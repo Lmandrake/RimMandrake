@@ -1685,11 +1685,11 @@ class Relation:
                     names = names | ({w for k in r for w in u[k].refs} if u is not None else set())
         return names, anchored
 
-    def part_hits(self, tid, f, o):
+    def part_hits(self, tid, f, o, spec=None):
         """-> (hit, why, changed, reached) for a changed C# file that check `tid` declares by its parts: the changed units,
         and those of them that the declared parts reach. Not readable, a part the file holds at neither commit, a `~` with
         nothing to follow, or a changed using or namespace line: the whole file (reached is every changed unit)."""
-        spec = self.tests.get(tid) or {}
+        spec = (self.tests.get(tid) or {}) if spec is None else spec
         parts = self._parts(tid, spec)
         a, b = self._cs(o, f), self._cs(self.new, f)
         if a is None or b is None:
@@ -1709,7 +1709,7 @@ class Relation:
                 return True, "%s changed (related whole)" % ("a using or namespace line" if k == "<file>" else k), chg, chg
         words = set()
         if REACHED in parts[f]:
-            words = self._part_words(tid, o)
+            words = self._part_words(tid, o, spec)
             if not words:
                 return True, "it declares ~ and no other C# that reads, to follow (related whole)", chg, chg
         got = set()
@@ -1754,13 +1754,13 @@ class Relation:
             self._py[k] = got | cs_reach(u, seeds, self._owned(), added, True)[0] if seeds else got
         return self._py[k]
 
-    def _part_words(self, tid, o):
+    def _part_words(self, tid, o, spec=None):
         """Every word of the C# that the check declares apart from its `~` files, and then of what they reach in those."""
-        k = ("partwords", tid, o)
+        spec = (self.tests.get(tid) or {}) if spec is None else spec
+        parts = self._parts(tid, spec)
+        paths, _ = self._paths(tid, spec)
+        k = ("partwords", tid, o, tuple(paths), tuple(sorted((f, frozenset(names)) for f, names in parts.items())))
         if k not in self._py:
-            spec = self.tests.get(tid) or {}
-            parts = self._parts(tid, spec)
-            paths, _ = self._paths(tid, spec)
             words = set()
             for sha in (o, self.new):
                 for f in {p for p in paths if p.endswith(".cs")} | {f for f in self._cs_own(sha) if any(
@@ -2014,7 +2014,7 @@ class Relation:
                     got, how = ((True, "a C# file it names a type of, and it anchors in none of its own (related "
                                  "whole)") if not anchored else self.cs_touches(f, o, names, named=True))
                 elif f in parts:
-                    got, how = self.part_hits(tid, f, o)[:2]
+                    got, how = self.part_hits(tid, f, o, spec)[:2]
                 else:
                     got, how = self.cs_touches(f, o, seeds, entry_file=bool(spec.get("entry")) and
                                                f == _clean(spec.get("file")), reads_text=any(
