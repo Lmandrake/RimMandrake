@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "3a443c7322e660e7eb681d8c3b70c1dd5f57d139ca2394ed547554237af8a195",
+  "body_sha256": "9e6a7fe071cc0972167f58d555c266301590e5fbe09de5fb5c728ac3e61bbfe9",
   "reducer": 1,
   "shards": {
    "BACKFILL": 52164,
@@ -15,7 +15,7 @@
    "HOLDER.run-1796443741": 4008,
    "HOLDER.run-1796467536": 1105,
    "HOLDER.run-1796468305": 1395,
-   "HOLDER.run-1796472016": 3398
+   "HOLDER.run-1796472016": 4733
   }
  },
  "state": {
@@ -222,10 +222,10 @@
   "causes": {},
   "checkpoint": {
    "by": "HOLDER.run-1796472016",
-   "done": "visit 3 on ArchBig 1.7.5028: 17/17 checks PASS rows; sc_breathing SITE repair bc6367fed8d; walk_stage fix cfa07d48cede; walk save REBUILT_20261205_054836; record 23be14662413",
-   "next": "make SV.exit_veto count sc_breathing rerun scn_58632f67ec3d (build bc6367fed8d), test first, then maturation.py next",
-   "ruled_out": "a scene-run class alone clears it (class added; still NO VALID RUN)",
-   "ts": "2026-12-05T14:18:45Z"
+   "done": "visit 3 exit reads met: reader fix ac2c236fb2c (+reader test 9a85facb07); walk_stage bare-rebuild fix (stations guard, load step); walk save IGNITION_0.1.0_WALK_LABELLED on ArchBig, 4 signs, READY; fresh judge look PASS on plumes (LOOK-Ignition-live_game-2-0dce60)",
+   "next": "Conductor reads visit_3/SUMMARY.md and advances to pre_human with --steward-confirms",
+   "ruled_out": "the REBUILT walk save as his walk (bare map: the scene cleared its stations before the keeper was saved)",
+   "ts": "2026-12-05T14:58:12Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -317,7 +317,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 206,
+  "events": 209,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -658,7 +658,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-05T14:18:45Z",
+   "last": "2026-12-05T14:58:12Z",
    "lease": "run-1796472016",
    "released": false,
    "token": 15

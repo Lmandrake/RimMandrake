@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":21317,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":3398} body_sha256=c1e6fe4a024562061544789cfd6574988dde464e8f4c19ec94572b18e41c36b4 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":21317,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":4733} body_sha256=32a9af4452bd466c24e8f06f264b68e0aee2a4a661859c3e06b509eccd4175da -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 206 events in 13 shards · reducer 1
-holder lease run-1796472016, token 15, last active 2026-12-05T14:18:45Z
+version 0.1.0 · stage in_game · 209 events in 13 shards · reducer 1
+holder lease run-1796472016, token 15, last active 2026-12-05T14:58:12Z
 holder session b09f3884-ce87-4e75-a024-187013895009, context 519579 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1796472016, 2026-12-05T14:18:45Z)
-- done: visit 3 on ArchBig 1.7.5028: 17/17 checks PASS rows; sc_breathing SITE repair bc6367fed8d; walk_stage fix cfa07d48cede; walk save REBUILT_20261205_054836; record 23be14662413
-- next: make SV.exit_veto count sc_breathing rerun scn_58632f67ec3d (build bc6367fed8d), test first, then maturation.py next
-- ruled out: a scene-run class alone clears it (class added; still NO VALID RUN)
+## Last checkpoint (HOLDER.run-1796472016, 2026-12-05T14:58:12Z)
+- done: visit 3 exit reads met: reader fix ac2c236fb2c (+reader test 9a85facb07); walk_stage bare-rebuild fix (stations guard, load step); walk save IGNITION_0.1.0_WALK_LABELLED on ArchBig, 4 signs, READY; fresh judge look PASS on plumes (LOOK-Ignition-live_game-2-0dce60)
+- next: Conductor reads visit_3/SUMMARY.md and advances to pre_human with --steward-confirms
+- ruled out: the REBUILT walk save as his walk (bare map: the scene cleared its stations before the keeper was saved)
 
 ## Open findings (11)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -100,6 +100,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 206 events (views/history.md; never read whole)
+- the full history: 209 events (views/history.md; never read whole)
 
-cursor: t=2026-12-05T14:21:26Z.1796480486119541941 (modledger.py since --mod Ignition t=2026-12-05T14:21:26Z.1796480486119541941 prints what changed after this packet)
+cursor: t=2026-12-05T14:58:12Z.1796482692526821107 (modledger.py since --mod Ignition t=2026-12-05T14:58:12Z.1796482692526821107 prints what changed after this packet)
