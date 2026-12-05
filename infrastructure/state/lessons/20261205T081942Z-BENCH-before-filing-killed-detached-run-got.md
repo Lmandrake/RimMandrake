@@ -1,0 +1,3 @@
+Before filing 'a killed detached run got no continuation', read the host's stop_resume.jsonl and the run record's resumed_by: stop_resume.py already resumes account-switch and fleet-stop kills (same session or brief, model, budget, bundle named) after the return step. On 2026-12-04 a hand relaunch at 4-5 min beat it, and the 6:40 PM sweep only marked the runs 'already relaunched'. A hand relaunch inside that wait duplicates work; since efb8369bee the return step kicks the sweep at once and the end lines say so.
+item: RIMMANDRAKE_FIX_ACCOUNT_SWITCH_KILLED_RUNS_GET_NO_CONTINUATION
+home: skills/using-rimflow/references/traps.md
