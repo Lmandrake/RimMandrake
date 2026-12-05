@@ -1,0 +1,1702 @@
+{
+ "trials": 1000,
+ "seed": 20261205,
+ "rates": {
+  "scenarios": 10,
+  "n_faults": 12,
+  "mix": {
+   "physics": 0.67,
+   "integration": 0.17,
+   "experience": 0.16
+  },
+  "detect": {
+   "scene": {
+    "physics": 0.78,
+    "integration": 0.8,
+    "experience": 0.0
+   },
+   "judge": {
+    "physics": 0.2,
+    "integration": 0.1,
+    "experience": 0.5
+   },
+   "owner": {
+    "physics": 0.3,
+    "integration": 0.1,
+    "experience": 1.0
+   },
+   "kernel": {
+    "physics": 0.7,
+    "integration": 0.0,
+    "experience": 0.5
+   }
+  },
+  "min_scenario": 5.9,
+  "min_restart": 6.0,
+  "min_judge_look": 5.0,
+  "min_owner_look": 15.0,
+  "tok_scenario": 240000.0,
+  "tok_sitting": 1000000.0,
+  "tok_fix_single": 4470000.0,
+  "tok_batch_base": 3000000.0,
+  "tok_batch_per_fault": 1000000.0,
+  "tok_judge_look": 500000.0,
+  "tok_kernel_per_scenario": 1000000.0,
+  "p_spoil": 0.21,
+  "p_wrong_fix": 0.1,
+  "void_share": 1.0,
+  "restart_per_pass": 1.0
+ },
+ "sources": {
+  "scenarios": "MEASURED: live_plan.md, 10 dense scenarios decide the 17 stage-6 checks",
+  "n_faults": "MEASURED count of mod faults found and fixed from live pass 1 to the walls fix (commit messages 0187fe65, eb9f78f7, aa666b93, d762a805, 5a451250, 169c559a, b7f57b81, c98c4c4f, 7621b0cb, 5893d433): 12; the hidden count is a GUESS, swept 4 to 20",
+  "mix": "MEASURED from those 12: physics a kernel decides 8 (room exchange, ember loft, black regrowth, seedling hide, breathable clear, black worker, ash eligibility, walls airflow), game integration 2 (FuelAt stuff, wander), experience 2 (red sky, plume glow)",
+  "detect.scene": "MEASURED: scenes found 7 of the 9 physics+integration faults that stood in a pass (passes 1 to 3); experience 0 of 2 across 4 passes (visit 1 two passes, visit 2, 17 of 17 PASS with both present)",
+  "detect.owner": "MEASURED experience 2 of 2 in one 5-minute look (early look 2026-12-04); physics GUESS (the plume that could not leave was a physics fault he saw as glow), swept",
+  "detect.judge": "GUESS: no judge looked beside the live game (judge_beside could not reach it, visit 2); blind-round looks found 3 mod faults in stages 4-5 (6c55f6e3, 38771ba1, aa666b93 shelter); swept 0.1 to 0.9",
+  "detect.kernel": "GUESS: both experience faults were decided offline once named (SkyTests on the real PlumeKernel, c98c4c4f; game_rules/fire_smoke_leaves_its_own_inflow, 7621b0cb), and 8 of 12 faults were fixed with a kernel test; a kernel written before the fault is named sees fewer; swept 0.3 to 0.9",
+  "min_scenario": "MEASURED: visit 2 ran the 10 scenarios 3:22 to 4:21 PM PST (59 min); scene_runs.jsonl gap median 4.7 min (p25 2.6, p75 8.3, 147 gaps under 20 min)",
+  "min_restart": "MEASURED: visit 2 bridge taken 3:16, launched (99 s), first scenario 3:22 PM PST",
+  "min_judge_look": "GUESS: captures of a staged scene, no live record",
+  "min_owner_look": "MEASURED: his early look took 5 minutes (item note); the walk save build took 9 minutes (visit 2, 4:46 to 4:55 PM PST)",
+  "tok_scenario": "MEASURED: visit 1 driver 4,568,930 weighted over about 22 scenario runs, visit 2 driver 3,562,693 over about 15 (run_spend.jsonl, out.json)",
+  "tok_sitting": "GUESS: a sitting's fixed part (deploy, rows, summary, save)",
+  "tok_fix_single": "MEASURED median of the single-fault runs: route visit-one failures 1,711,455; tame red sky 4,468,615; show plume grey 2,070,025 + 447,526 + 7,198,772 (out.json)",
+  "tok_batch_base": "MEASURED fit: builder repair-batch runs 5.6M to 10.0M weighted for 3 to 8 repairs each (out.json of build-ignition-first-version, 12-03 to 12-04)",
+  "tok_batch_per_fault": "the same fit",
+  "tok_judge_look": "GUESS: a judge_beside packet and verdict",
+  "tok_kernel_per_scenario": "GUESS: one kernel case set per scenario's claims (the red-sky SkyTests and the inflow game rule were each one part of a 1.7M to 4.5M run)",
+  "p_spoil": "MEASURED: scene_runs.jsonl, 34 of 165 unplanted runs APPARATUS FAULT or COULD NOT LOOK",
+  "p_wrong_fix": "MEASURED: 1 of about 10 mod fixes was wrong (0187fe65, repaired by its fresh reader at b7f57b81)",
+  "void_share": "MEASURED (Part 1): 40 of 40 Ignition commits that changed C# sent 15 to 18 of the checks back under the present keying; swept 0.1 to 1.0 for a narrower keying",
+  "restart_per_pass": "MEASURED: each pass of 12-04 ran in its own sitting with a restart"
+ },
+ "base": {
+  "present": {
+   "game_minutes": {
+    "p10": 1113.8,
+    "median": 1227.65,
+    "p90": 1388.6999999999998,
+    "mean": 1241.6544000000001
+   },
+   "wall_minutes": {
+    "p10": 1113.8,
+    "median": 1227.65,
+    "p90": 1388.6999999999998,
+    "mean": 1241.6544000000001
+   },
+   "tokens": {
+    "p10": 112020000.0,
+    "median": 122310000.0,
+    "p90": 139530000.0,
+    "mean": 124585420.0
+   },
+   "scenario_runs": {
+    "p10": 162,
+    "median": 179.0,
+    "p90": 203,
+    "mean": 181.156
+   },
+   "agent_runs": {
+    "p10": 38,
+    "median": 41.0,
+    "p90": 47,
+    "mean": 42.01
+   },
+   "fix_runs": {
+    "p10": 12,
+    "median": 13.0,
+    "p90": 15,
+    "mean": 13.334
+   },
+   "escaped": {
+    "p10": 0,
+    "median": 0.0,
+    "p90": 0,
+    "mean": 0.018
+   },
+   "unmeasured": 0
+  },
+  "batch": {
+   "game_minutes": {
+    "p10": 193.6,
+    "median": 276.3,
+    "p90": 370.80000000000007,
+    "mean": 282.0565
+   },
+   "wall_minutes": {
+    "p10": 193.6,
+    "median": 276.3,
+    "p90": 370.80000000000007,
+    "mean": 282.0565
+   },
+   "tokens": {
+    "p10": 26800000.0,
+    "median": 35120000.0,
+    "p90": 44000000.0,
+    "mean": 35396600.0
+   },
+   "scenario_runs": {
+    "p10": 24,
+    "median": 38.0,
+    "p90": 53,
+    "mean": 38.315
+   },
+   "agent_runs": {
+    "p10": 6,
+    "median": 8.0,
+    "p90": 10,
+    "mean": 7.922
+   },
+   "fix_runs": {
+    "p10": 2,
+    "median": 3.0,
+    "p90": 4,
+    "mean": 3.013
+   },
+   "escaped": {
+    "p10": 0,
+    "median": 0.0,
+    "p90": 1,
+    "mean": 0.154
+   },
+   "unmeasured": 0
+  },
+  "batch3": {
+   "game_minutes": {
+    "p10": 221.20000000000002,
+    "median": 312.3,
+    "p90": 418.8,
+    "mean": 317.56460000000004
+   },
+   "wall_minutes": {
+    "p10": 111.0,
+    "median": 146.5,
+    "p90": 193.8,
+    "mean": 151.07070000000002
+   },
+   "tokens": {
+    "p10": 27000000.0,
+    "median": 35120000.0,
+    "p90": 43720000.0,
+    "mean": 35396660.0
+   },
+   "scenario_runs": {
+    "p10": 25,
+    "median": 38.0,
+    "p90": 52,
+    "mean": 38.234
+   },
+   "agent_runs": {
+    "p10": 6,
+    "median": 8.0,
+    "p90": 10,
+    "mean": 7.918
+   },
+   "fix_runs": {
+    "p10": 2,
+    "median": 3.0,
+    "p90": 4,
+    "mean": 3.017
+   },
+   "escaped": {
+    "p10": 0,
+    "median": 0.0,
+    "p90": 1,
+    "mean": 0.15
+   },
+   "unmeasured": 0
+  },
+  "kernel_first": {
+   "game_minutes": {
+    "p10": 175.89999999999998,
+    "median": 234.90000000000003,
+    "p90": 327.2,
+    "mean": 242.5318
+   },
+   "wall_minutes": {
+    "p10": 175.89999999999998,
+    "median": 234.90000000000003,
+    "p90": 327.2,
+    "mean": 242.5318
+   },
+   "tokens": {
+    "p10": 39280000.0,
+    "median": 43810000.0,
+    "p90": 53460000.0,
+    "mean": 45085580.0
+   },
+   "scenario_runs": {
+    "p10": 22,
+    "median": 32.0,
+    "p90": 47,
+    "mean": 32.942
+   },
+   "agent_runs": {
+    "p10": 7,
+    "median": 8.0,
+    "p90": 11,
+    "mean": 8.776
+   },
+   "fix_runs": {
+    "p10": 3,
+    "median": 3.0,
+    "p90": 5,
+    "mean": 3.548
+   },
+   "escaped": {
+    "p10": 0,
+    "median": 0.0,
+    "p90": 1,
+    "mean": 0.154
+   },
+   "unmeasured": 0
+  }
+ },
+ "sweeps": [
+  {
+   "param": "detect.judge.experience",
+   "value": 0.1,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1230.6,
+     "tokens": 122090000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 234.90000000000003,
+     "tokens": 43810000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "detect.judge.experience",
+   "value": 0.3,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1225.1,
+     "tokens": 122070000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 234.90000000000003,
+     "tokens": 43810000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "detect.judge.experience",
+   "value": 0.5,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 234.90000000000003,
+     "tokens": 43810000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "detect.judge.experience",
+   "value": 0.7,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1230.1999999999998,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 234.90000000000003,
+     "tokens": 43810000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "detect.judge.experience",
+   "value": 0.9,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1225.1000000000001,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 234.90000000000003,
+     "tokens": 43810000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "detect.kernel.physics",
+   "value": 0.3,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 268.1,
+     "tokens": 47620000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "detect.kernel.physics",
+   "value": 0.5,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 256.3,
+     "tokens": 47000000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "detect.kernel.physics",
+   "value": 0.7,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 234.90000000000003,
+     "tokens": 43810000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "detect.kernel.physics",
+   "value": 0.9,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 211.3,
+     "tokens": 42000000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "detect.kernel.experience",
+   "value": 0.0,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 242.7,
+     "tokens": 44580000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "detect.kernel.experience",
+   "value": 0.25,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 238.60000000000002,
+     "tokens": 43960000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "detect.kernel.experience",
+   "value": 0.5,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 234.90000000000003,
+     "tokens": 43810000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "detect.kernel.experience",
+   "value": 0.75,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 226.70000000000005,
+     "tokens": 42900000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "detect.owner.experience",
+   "value": 0.5,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 282.2,
+     "tokens": 34900000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 315.9,
+     "tokens": 34920000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 244.5,
+     "tokens": 44520000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "detect.owner.experience",
+   "value": 0.75,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 282.2,
+     "tokens": 35080000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 315.9,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 244.5,
+     "tokens": 44920000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "detect.owner.experience",
+   "value": 1.0,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 234.90000000000003,
+     "tokens": 43810000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "detect.owner.physics",
+   "value": 0.1,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1225.1000000000004,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 288.1,
+     "tokens": 35360000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 318.20000000000005,
+     "tokens": 35360000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 256.3,
+     "tokens": 46660000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "detect.owner.physics",
+   "value": 0.3,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 234.90000000000003,
+     "tokens": 43810000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "detect.owner.physics",
+   "value": 0.6,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1230.1999999999998,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 256.3,
+     "tokens": 33920000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 294.6,
+     "tokens": 33920000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 211.3,
+     "tokens": 41760000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "p_spoil",
+   "value": 0.05,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1042.1999999999998,
+     "tokens": 114630000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 240.89999999999998,
+     "tokens": 33440000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 276.9,
+     "tokens": 33440000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 193.6,
+     "tokens": 41970000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "p_spoil",
+   "value": 0.1,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1095.3,
+     "tokens": 116790000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 252.7,
+     "tokens": 33900000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 288.70000000000005,
+     "tokens": 33920000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 215.0,
+     "tokens": 42740000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "p_spoil",
+   "value": 0.21,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 234.90000000000003,
+     "tokens": 43810000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "p_spoil",
+   "value": 0.3,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1360.8000000000002,
+     "tokens": 127590000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 305.8,
+     "tokens": 36080000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 341.79999999999995,
+     "tokens": 36080000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 258.50000000000006,
+     "tokens": 45390000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "n_faults",
+   "value": 4,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch3",
+    "batch",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 459.40000000000003,
+     "tokens": 41220000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 205.4,
+     "tokens": 19500000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 229.39999999999998,
+     "tokens": 19480000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 173.60000000000002,
+     "tokens": 29260000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "n_faults",
+   "value": 8,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch3",
+    "batch",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 845.6000000000001,
+     "tokens": 84510000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 262.20000000000005,
+     "tokens": 29900000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 294.6,
+     "tokens": 29680000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 205.4,
+     "tokens": 36970000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "n_faults",
+   "value": 12,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 234.90000000000003,
+     "tokens": 43810000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "n_faults",
+   "value": 20,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch3",
+    "batch",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1990.7999999999997,
+     "tokens": 202800000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 294.00000000000006,
+     "tokens": 45080000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 330.0,
+     "tokens": 44880000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 272.20000000000005,
+     "tokens": 56620000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "void_share",
+   "value": 0.1,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch3",
+    "batch",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 340.09999999999997,
+     "tokens": 85830000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 164.1,
+     "tokens": 26600000.0,
+     "escaped": 1.0
+    },
+    "batch3": {
+     "game_minutes": 188.1,
+     "tokens": 26550000.0,
+     "escaped": 1.0
+    },
+    "kernel_first": {
+     "game_minutes": 140.5,
+     "tokens": 38100000.0,
+     "escaped": 1.0
+    }
+   }
+  },
+  {
+   "param": "void_share",
+   "value": 0.3,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch3",
+    "batch",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 539.8999999999999,
+     "tokens": 93990000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 217.20000000000005,
+     "tokens": 32000000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 247.4,
+     "tokens": 31750000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 175.89999999999998,
+     "tokens": 40240000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "void_share",
+   "value": 0.6,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch3",
+    "batch",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 829.8,
+     "tokens": 105990000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 250.40000000000003,
+     "tokens": 33900000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 288.7,
+     "tokens": 33680000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 209.05,
+     "tokens": 42220000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "void_share",
+   "value": 1.0,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 234.90000000000003,
+     "tokens": 43810000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "tok_kernel_per_scenario",
+   "value": 500000.0,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 234.90000000000003,
+     "tokens": 38810000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "tok_kernel_per_scenario",
+   "value": 1000000.0,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 234.90000000000003,
+     "tokens": 43810000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "tok_kernel_per_scenario",
+   "value": 2000000.0,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 234.90000000000003,
+     "tokens": 53810000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "tok_kernel_per_scenario",
+   "value": 4000000.0,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 234.90000000000003,
+     "tokens": 73810000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "min_judge_look",
+   "value": 2.0,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1184.15,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 270.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 306.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 229.7,
+     "tokens": 43810000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "min_judge_look",
+   "value": 5.0,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1227.65,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 276.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 312.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 234.90000000000003,
+     "tokens": 43810000.0,
+     "escaped": 0.0
+    }
+   }
+  },
+  {
+   "param": "min_judge_look",
+   "value": 15.0,
+   "rank_game_minutes": [
+    "kernel_first",
+    "batch",
+    "batch3",
+    "present"
+   ],
+   "rank_tokens": [
+    "batch",
+    "batch3",
+    "kernel_first",
+    "present"
+   ],
+   "median": {
+    "present": {
+     "game_minutes": 1371.0,
+     "tokens": 122310000.0,
+     "escaped": 0.0
+    },
+    "batch": {
+     "game_minutes": 296.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "batch3": {
+     "game_minutes": 332.3,
+     "tokens": 35120000.0,
+     "escaped": 0.0
+    },
+    "kernel_first": {
+     "game_minutes": 249.00000000000006,
+     "tokens": 43810000.0,
+     "escaped": 0.0
+    }
+   }
+  }
+ ]
+}
