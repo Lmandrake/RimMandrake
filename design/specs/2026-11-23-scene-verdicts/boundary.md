@@ -94,6 +94,11 @@ receipt is not seen before. A **cluster** is a set of side-by-side copies with o
 - **exit-holds-a-pass-the-ledger-refuses.** The Stage 6 exit keeps a check's `pass` only when the ledger has no line for
   its scene or reads PASS. A tuned or tainted run gives `spoiled`, an UNRESOLVED run `unresolved`, and the exit is not
   met. A check with no ledger line is not touched.
+- **exit-reads-a-repaired-scene-at-its-repair-commit.** A check whose last row reruns a repaired check or scene (the
+  row's `repair` names its commit; the row keeps the deployed build's `mod_sha`) is read in the ledger at the repair
+  commit (`maturation.ledger_build`): the rerun on the repaired scene counts, and a run that the repair made wrong reads
+  OTHER BUILD. Measured 2026-12-05 (Ignition visit 3): sc_breathing's rerun at bc6367fed8d read OTHER BUILD against
+  mod_sha d51d4b67e6e, and the exit read NO VALID RUN.
 
 ## LIMITS
 

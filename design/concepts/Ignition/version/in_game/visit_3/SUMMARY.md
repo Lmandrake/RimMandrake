@@ -76,14 +76,18 @@ wrote it. Filed RIMMANDRAKE_READ_IGNITION_BUILD_STATE_SINCE_BATCH_FIX. The plume
 Six rows in `strange.jsonl`: two filed (the Krannock exception; the build_state read), four explained (the apparel
 faction log lines from staging, the wu staging, the walk rebuild game, the 1.7 game build).
 
-## What the reader says (maturation.py next, 6:05 AM PST)
+## What the reader says
 
-One reason is left: "in-game check sc_breathing: the scene verdict ledger reads NO VALID RUN (its last run was spoiled
-(APPARATUS FAULT) and no valid run stands)". Theory, not yet tested: `SV.exit_veto` is given the rows' `mod_sha`
-(d51d4b67e6e) as the build; the passing rerun (scene_runs `scn_58632f67ec3d:run_c77c6e794b`, build bc6367fed8d) reads
-OTHER BUILD because the change from d51d4b67e6e touches sc_breathing.py (the SITE repair itself), so only the classed
-04:54 run (`scn_066f63b4d58a:run_b18ab84dae`, APPARATUS FAULT) counts. Four rows of the 04:54 run were corrected in
-place (`corrected` on each): the driver's row script had written the scenario's MOD FAILURE on every member.
+At 6:05 AM PST one reason was left: "in-game check sc_breathing: the scene verdict ledger reads NO VALID RUN". Measured
+cause (continuation, 2026-12-05): `read_ingame_exit` gave `SV.exit_veto` the rows' `mod_sha` (d51d4b67e6e) as the build,
+so the passing rerun (scene_runs `scn_58632f67ec3d:run_c77c6e794b`, build bc6367fed8d) read OTHER BUILD (the change
+touches sc_breathing.py: the SITE repair itself) and only the classed 04:54 run (`scn_066f63b4d58a:run_b18ab84dae`,
+APPARATUS FAULT) stood. Fixed test first: `maturation.ledger_build` reads a row that carries `repair` at its repair commit
+(promise exit-reads-a-repaired-scene-at-its-repair-commit, `selftest_scene_verdicts.py`, red on the parent with this exact
+reason, green on the fix). Four rows of the 04:54 run were corrected in place (`corrected` on each): the driver's row
+script had written the scenario's MOD FAILURE on every member.
+
+## Exit
 
 ```
 ingame_rows: {sc_turning_wind: pass, sc_fire_edge: pass, sc_embers: pass, sc_fire_weather: pass, sc_fire_orders: pass, sc_hot_wall: pass, sc_plumes: pass, sc_shelter: pass, sc_breathing: pass, sc_cover: pass, sc_fan: pass, sc_blast: pass, sc_ash: pass, sc_black: pass, sc_red_sun: pass, sc_shimmer: pass, sc_settings: pass}

@@ -5937,6 +5937,17 @@ def walk_letter(root, mod):
     return "a"
 
 
+def ledger_build(r):
+    """-> the build that the scene verdict ledger reads row r's check at: the repair commit when r reruns a repaired check
+    or scene (its `repair` names the commit; the row keeps the deployed build's mod_sha), else r's mod_sha. The rerun ran
+    the repaired scene, so it counts, and a run that the repair made wrong reads OTHER BUILD (Ignition visit 3,
+    2026-12-05: sc_breathing's rerun at bc6367fed8d read OTHER BUILD against mod_sha d51d4b67e6e, NO VALID RUN)."""
+    r = r or {}
+    rp = r.get("repair") if isinstance(r.get("repair"), dict) else {}
+    words = _commit_words(rp.get("commit")) if rp else []
+    return words[-1] if words else r.get("mod_sha")
+
+
 def _ledger_relation(root, mod, specs):
     """-> relation(scene, old build, new build) for scene_verdicts: True when the change does not touch what the scene
     reads (rerun_relation.py), False when it does, None when that cannot be read (the run then counts for nothing)."""
@@ -6049,7 +6060,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
     # version/scene_runs.jsonl keeps its pass only when the ledger reads PASS (a tuned, tainted, uncompared, PROOF or
     # wrong-map run counts for nothing; an UNRESOLVED run holds). The ledger never turns any other line into a pass.
     veto, out["hunts"] = SV.exit_veto(root, mod, checks, {t: ln["count"] for t, ln in lines_.items()},
-                                      builds={t: (last.get(t) or {}).get("mod_sha") for t, _ in checks},
+                                      builds={t: ledger_build(last.get(t)) for t, _ in checks},
                                       relation=_ledger_relation(root, mod, dict(checks)))
     for t, (c, w) in veto.items():
         lines_[t]["count"] = c

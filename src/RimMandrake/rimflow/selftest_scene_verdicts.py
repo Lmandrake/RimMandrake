@@ -323,6 +323,38 @@ def t_a_claimed_overlay_counts_for_its_own_check():
             and "claims overlay all_off" in plain["runs"][0]["reads"]), (own, named) + refused
 
 
+def t_exit_reads_a_repaired_scene_at_its_repair_commit():
+    """A check whose last row reruns a repaired scene (the row's `repair` names its commit; the row keeps the deployed
+    build's mod_sha) reads its ledger at the repair commit: the rerun on the repaired scene counts, and the run the repair
+    made wrong (an APPARATUS FAULT on the old scene) reads OTHER BUILD. Ignition visit 3, 2026-12-05: sc_breathing's rerun
+    at bc6367fed8d read OTHER BUILD against the rows' mod_sha d51d4b67e6e, so the exit read NO VALID RUN."""
+    import selftest_wrong_check_fixed_in_sitting as S
+    M = S.M
+    real = M.BM.RR.relate
+
+    def relate(root, mod, tests, last, new=None, **k):  # a change between two commits touches the scene, as a repair does
+        return {"rows": {t: {"state": "untouched" if (last.get(t) or {}).get("mod_sha") == new else "touched"}
+                         for t in tests}}
+    M.BM.RR.relate = relate
+    out = {}
+    try:
+        for name, rows, lines in (
+                ("repaired", S.repaired("c1", "SITE", commit="ced1234abc") + [S.row("c2"), S.row("c3")],
+                 [run(LK.APPARATUS, build=S.SHA), run(LK.SUCCESS, build="ced1234abc")]),
+                ("plain", S.ALL_PASS, [run(LK.SUCCESS, build=S.SHA)]),
+                ("only the old run", S.repaired("c1", "SITE", commit="ced1234abc") + [S.row("c2"), S.row("c3")],
+                 [run(LK.APPARATUS, build=S.SHA)])):
+            N[0] += 1
+            r = S.visit("svr%d" % N[0], rows)
+            S.put(r, "design/concepts/%s/%s" % (S.MOD, SV.FILE), S.lines([dict(x, scene="c1") for x in lines]))
+            ex = M.read_ingame_exit(r, S.MOD, 1)
+            out[name] = (ex["state"], ex["lines"]["c1"]["count"], [w for w in ex["why"] if "c1" in w])
+    finally:
+        M.BM.RR.relate = real
+    return (out["repaired"][:2] == ("met", "pass") and out["plain"][:2] == ("met", "pass")
+            and out["only the old run"][:2] == ("not_met", "spoiled")), out
+
+
 
 def check(tests, quiet=False):
     fails = []
@@ -417,7 +449,8 @@ def main(argv):
              t_a_proof_build_or_a_map_the_bar_refuses_counts_for_nothing, t_an_untouched_change_keeps_the_verdict,
              t_a_serious_unresolved_opens_a_hunt_notice, t_zero_none_could_not_look_and_failed_are_four_answers,
              t_a_rejudged_run_shows_both_outcomes, t_a_line_without_identity_is_refused, t_exit_holds_a_pass_the_ledger_refuses,
-             t_exit_reads_the_scene_its_command_runs, t_a_claimed_overlay_counts_for_its_own_check]
+             t_exit_reads_the_scene_its_command_runs, t_a_claimed_overlay_counts_for_its_own_check,
+             t_exit_reads_a_repaired_scene_at_its_repair_commit]
     names = {a.replace("-", "_") for a in argv}
     tests = [t for t in TESTS if not names or t.__name__[2:] in names]
     if names and len(tests) != len(names):
