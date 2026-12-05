@@ -222,6 +222,18 @@ def t_a_fix_on_a_passed_version_owes_its_patch_version(root, c):
         "a design-only change to a passed mod owes no patch: rc %s %r" % (rc, out[-8:]))
 
 
+def t_a_range_with_a_later_fix_on_a_passed_version_owes_a_patch():
+    root, c = toy()
+    version = "design/concepts/Lock/version/VERSION.json"
+    source = "src/RimMandrake/Lock/Source/B.cs"
+    commit(root, "Fix Lock while locked", {source: "b3\n"})
+    commit(root, "Lock passes", {version: json.dumps({"version": "0.1.0", "state": "passed"})})
+    fix = commit(root, "Fix Lock after it passed", {source: "b4\n"})
+    rc, out = run(root, [c["toy_design"] + ".." + fix])
+    chk(lambda: rc == 1 and part(out, "mods") == "OWED" and "version 0.1.1 is owed" in text(out),
+        "a range that first fixes Lock while locked still owes 0.1.1 for its later fix: rc %s" % rc)
+
+
 def t_a_locked_version_owes_no_patch_and_shows_its_rows(root, c):
     rc, out = run(root, [c["lock_fix"]])
     t = text(out)
@@ -272,9 +284,12 @@ def t_a_code_change_owes_its_fresh_read(root, c):
 
 
 # ---- publish --------------------------------------------------------------------------------------------------------
-def t_landed_direct_takes_only_trailer_commits(root, c):
+def t_landed_direct_takes_only_trailer_commits(_root, _c):
     import direct_record as DR
-    got = DR.landed_direct(root, c["base"], c["toy_design"])
+    root, c = toy()
+    body_only = commit(root, "Body example\n\nDirect: an example\n\nThis line is prose.",
+                       {"docs/readme.md": "body example\n"})
+    got = DR.landed_direct(root, c["base"], body_only)
     chk(lambda: got == [c["foo"], c["lock_fix"]], "the landed commits with a Direct: trailer, oldest first: %r" % got)
 
 
@@ -500,6 +515,7 @@ def main():
     )   # named in main(), so boundary_check.py ties each promise of the page to its test
     for fn in tests:
         fn(root, c)
+    t_a_range_with_a_later_fix_on_a_passed_version_owes_a_patch()
     print("%s: %d cases, %d failed" % ("PASS" if not FAILS else "FAIL", CASES[0], len(FAILS)))
     return 1 if FAILS else 0
 

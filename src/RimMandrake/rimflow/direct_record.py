@@ -191,10 +191,10 @@ def _rerun(root, mod):
     return ["%s (%s)" % (k, reasons.get(k, "runs")) for k in run]
 
 
-def mods_part(root, paths, mods, page_state=None, rerun=None, first_sha=None):
-    """-> (status, lines) for each mod whose files changed. first_sha: path -> the oldest named commit that changed it
+def mods_part(root, paths, mods, page_state=None, rerun=None, commits_by_path=None):
+    """-> (status, lines) for each mod whose files changed. commits_by_path: path -> the named commits that changed it
     (the version a fix was made on is read at its parent)."""
-    first_sha = first_sha or {}
+    commits_by_path = commits_by_path or {}
     page_state = page_state or _page_state
     rerun = rerun or (lambda m: _rerun(root, m))
     touched = {}
@@ -220,24 +220,26 @@ def mods_part(root, paths, mods, page_state=None, rerun=None, first_sha=None):
         ver, st = v.get("version"), str(v.get("state") or "")
         head = "%s %s %s" % (mod, ver, st.split(":")[0] or "(no state)")
         lines.append("%s: %d files changed (%d shipping)" % (head, len(ps), len(shipping)))
-        if shipping:
-            try:   # the version the fix was made on, and whether VERSION.json moved from then to HEAD
-                first = first_sha.get(shipping[0])
-                if not first:
-                    raise CouldNotLook("no named commit is known to change %s" % shipping[0])
-                was, _r = _version(root, mod, first + "^")
-                moved = DL.git(root, "log", "--format=%h", first + "^..HEAD", "--", vrel)
+        shipping_commits = dict.fromkeys(sha for path in shipping for sha in commits_by_path.get(path, ()))
+        if shipping and not shipping_commits:
+            lines.append("  patch version: COULD NOT LOOK: no named commit is known to change %s" % shipping[0])
+            blind = True
+        for fix in shipping_commits:
+            try:
+                was, _r = _version(root, mod, fix + "^")
+                moved = DL.git(root, "log", "--format=%h", fix + "^..HEAD", "--", vrel)
             except CouldNotLook as e:
                 lines.append("  patch version: COULD NOT LOOK: %s" % e)
                 blind = True
-                was, moved = None, ""
+                continue
             wst = str((was or {}).get("state") or "")
             if was and re.match(r"passed\b", wst) and not moved:
                 owed = True
                 lines.append("  OWED: a fix on a passed version is a patch version of that mod (CLAUDE.md); %s was "
                              "made on passed %s and %s has not changed since, so version %s is owed"
-                             % (first[:11], was.get("version"), vrel,
+                             % (fix[:11], was.get("version"), vrel,
                                 next_patch(was.get("version")) or "(the next patch)"))
+                break
         if not re.match(r"(locked|passed)\b", st):
             continue
         try:
@@ -332,13 +334,13 @@ def check(root, args, **inject):
         worst = 2
     if not shas:
         return 2, out + ["DIRECT RECORD: COULD NOT LOOK: no commit named"]
-    paths, blind, first = [], [], {}
+    paths, blind, commits_by_path = [], [], {}
     for s, _w in shas:
         try:
             got = DL.changed_paths(root, s)
             paths += [p for p in got if p not in paths]
             for p in got:
-                first.setdefault(p, s)
+                commits_by_path.setdefault(p, []).append(s)
         except CouldNotLook as e:
             blind.append("%s: %s" % (s[:11], e))
     out.append("DIRECT RECORD of %s" % " ".join(s[:11] for s, _w in shas))
@@ -353,7 +355,8 @@ def check(root, args, **inject):
     else:
         parts.append(("tickets",) + tickets_part(paths, tracked, inject.get("events"), inject.get("items"),
                                                  inject.get("prose")))
-        parts.append(("mods",) + mods_part(root, paths, mods, inject.get("page_state"), inject.get("rerun"), first))
+        parts.append(("mods",) + mods_part(root, paths, mods, inject.get("page_state"), inject.get("rerun"),
+                                          commits_by_path))
         parts.append(("pipeline",) + pipeline_part(root, [s for s, _w in shas], paths, mods, tracked,
                                                    inject.get("pages"), inject.get("read_owed")))
     for name, status, lines in parts:
@@ -365,11 +368,11 @@ def check(root, args, **inject):
 
 def landed_direct(root, base, sha):
     """-> the commits of base..sha whose message carries a `Direct:` trailer, oldest first."""
-    raw = DL.git(root, "log", "--reverse", "--format=%H%x00%B%x01", "%s..%s" % (base, sha))
+    raw = DL.git(root, "log", "--reverse", "--format=%H%x00%(trailers:only,unfold)%x01", "%s..%s" % (base, sha))
     out = []
     for rec in raw.split("\x01"):
-        h, _, body = rec.strip().partition("\x00")
-        if h and TRAILER_RX.search(body):
+        h, _, trailers = rec.strip().partition("\x00")
+        if h and TRAILER_RX.search(trailers):
             out.append(h)
     return out
 
