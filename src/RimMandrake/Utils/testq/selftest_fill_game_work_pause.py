@@ -145,6 +145,31 @@ def t_steward_reads_the_pause_as_settled():
         json.dump({"holds": []}, f)
 
 
+def t_steward_reads_order_refused_mods_as_settled():
+    """STEVE_LANE_UNSTICK_IDLE_UNOWNED_IDLEEMPTY_YDVPHS, 2026-12-05 21:45Z: the game work pause read off on the
+    steward's host, and the one-mod rule refused every mod of the filler's list (fill_plan verdict `held`: "NOT
+    ADVANCING: TerminalBiomes is not on"). With no mod at `game_paused`, the steward fell through to IDLE_EMPTY, a fault
+    at once, raised the lane at T+30 and woke a repair run for a lane that idled on his order. Here the owner's hold
+    stands in for the one-mod rule: both are the same `held` verdict of fill_plan."""
+    pause(False)
+    import steward as ST
+    ST.tick_timer_state = lambda: "active"
+    with open(HOLDS, "w") as f:
+        json.dump({"holds": [{"mod": m, "date": "2026-11-16", "said": "hold it"} for m in ("Scarlands", "Greentide")]}, f)
+    try:
+        ls = ST.lane_state(NOW, mods=["Scarlands", "Greentide"])
+        check(ls["state"] == "ORDER_HELD" and ls["fault_at"] is None and ls["settled"]
+              and "Scarlands" in ls["reason"],
+              "steward_order_refused_mods_settled: with the pause off, a lane whose every mod an owner order refuses "
+              "(held) is settled, never IDLE_EMPTY: %s" % {k: ls.get(k) for k in ("state", "fault_at", "settled", "reason")})
+        ls = ST.lane_state(NOW, mods=["Scarlands", "Greentide", "TheForge"])
+        check(ls["state"] != "ORDER_HELD",
+              "  a mod that no order refuses keeps the lane's own state: %s" % ls.get("state"))
+    finally:
+        with open(HOLDS, "w") as f:
+            json.dump({"holds": []}, f)
+
+
 def t_steward_reads_an_order_held_job_as_no_stall():
     """STEVE_LANE_UNSTICK_STALLED_UNOWNED_READY_QWVYRZ, 2026-12-04: a pending GimmeSomeSlack job waited at admission
     because its mod left the advancing list 2 s after it was queued; the steward read READY, a stall, and raised the
@@ -289,6 +314,7 @@ def main():
     stub_rank()
     t_filler_obeys_the_game_work_pause()
     t_steward_reads_the_pause_as_settled()
+    t_steward_reads_order_refused_mods_as_settled()
     t_steward_reads_an_order_held_job_as_no_stall()
     t_no_rerun_of_a_same_result_selection()
     print("%d failure(s)" % len(FAILS))

@@ -50,6 +50,12 @@ Mon 2026-11-30, 7:06 AM PST. This page holds only the promises of that item. Eac
 - **steward-reads-the-pause-as-settled.** When every mod of the filler's list reads `game_paused`, `switched` or
   `held`, and at least one reads `game_paused`, the steward's state is GAME_PAUSED: settled, never a fault, and never
   IDLE_EMPTY. So the steward opens no lane incident and starts no repair run for an idle lane during the pause.
+- **steward-reads-order-refused-mods-as-settled.** When no mod of the filler's list reads `game_paused`, and every mod
+  reads `held` or `switched` (his hold, the one-mod rule, the host switch), and at least one reads `held`, the
+  steward's state is ORDER_HELD: settled, never a fault, never IDLE_EMPTY. A mod that no order refuses keeps the lane's
+  own state. The failure: 2026-12-05 21:45Z, the pause read off on the steward's host and "NOT ADVANCING" refused every
+  mod; IDLE_EMPTY raised the lane at T+30 and woke a repair run (item
+  `STEVE_LANE_UNSTICK_IDLE_UNOWNED_IDLEEMPTY_YDVPHS`).
 - **steward-reads-an-order-held-job-as-no-stall.** A ready pending job that an owner order holds at admission
   (`testq.hold_refusal`: his hold, the one-mod rule, the host switch, the raid pause) is not READY. The steward reads
   the state that the lane would have without that job, names the job in `held` and in a note on the reason, and keeps

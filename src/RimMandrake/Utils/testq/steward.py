@@ -38,6 +38,9 @@ What it knows (section 6.1), first match wins:
   GAME_PAUSED      the owner's game work pause (rimflow/list_dispatch.json) is on and EVERY mod of the filler's list is
                    refused by it, by the switch or by his hold, at least one by the pause (fill_plan verdict
                    "game_paused"): his order, never a fault and never aged; a mod it lets advance keeps its own state
+  ORDER_HELD       with no mod at the pause, his hold and the one-mod rule (with the switch) refuse EVERY mod of the
+                   filler's list (fill_plan verdict "held"): his order, never a fault and never aged (YDVPHS, 2026-12-05:
+                   the pause read off and "NOT ADVANCING" on every mod read IDLE_EMPTY and woke a repair run)
   EXHAUSTED        the fill's gap scan found nothing to do at all (fill_plan verdict "exhausted"): not a fault,
                    and it ends an incident
   TICK_STOPPED     (after RUNNING and PAUSED: a job running or an intentional pause is not a fault) testq-tick.timer is not active on this machine (stopped by hand or by another seat): nothing is
@@ -404,6 +407,10 @@ def _lane_state(now, mods, prev, held):
         return _st("GAME_PAUSED", "the game work pause refuses the filler every mod it would fill (%d paused%s): %s" % (
             len(by["game_paused"]), "".join(", %d %s" % (len(by[v]), v) for v in sorted(set(by) - {"game_paused"})),
             plans[by["game_paused"][0]]["text"][:200]), None, settled=True)
+    if plans and set(by) <= ORDER_VERDICTS:     # no pause, yet his holds, the one-mod rule and the switch refuse every mod
+        return _st("ORDER_HELD", "owner orders refuse the filler every mod it would fill (%s): %s" % (
+            ", ".join("%d %s" % (len(by[v]), v) for v in sorted(by)), plans[by["held"][0]]["text"][:200]),
+            None, settled=True)
     if "brake" in by:
         tails = [t for m in by["brake"] for t in plans[m].get("tail") or [] if t]
         jobs = [t["job"]["id"] if isinstance(t.get("job"), dict) else t.get("job") for t in tails]
