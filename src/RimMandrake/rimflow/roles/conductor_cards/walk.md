@@ -40,7 +40,7 @@ several live games.
 - Record his verdict for each mod with his words (`--owner-said` or `--by-card`). The pass at his walk is his act.
 - Append the defects of the look to `design/RimMandrake/validation_holding/`. Nothing in that folder goes into a test
   or a gate until the ladder is made again.
-- File the unfinished joint work as one item.
+- Each unfinished act: `rimflow direct open "<act>"`.
 
 ## A look while he is away
 Save the staged look as a keeper save, and name it in the item's note. Give the game back to the tick at

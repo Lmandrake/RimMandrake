@@ -104,13 +104,32 @@ named = [t for fx in (TP.E12_FIX, c4) for m in re.findall(r"tier: (<[^>]*>|[a-z_
          if " " not in m for t in m.strip("<>").split("|")]        # a `<a tier from ...>` placeholder names none
 check(all(t == "full" or real.get(t) is not None for t in named), "a repair proposes only real tiers (%s)" % ", ".join(named))
 
+# CHARTER §The expensive list: at `rimflow file` (trigger create) E12 is owed only by a ticket on that list (it needs the
+# game, a deploy or a harvest, or carries a live-proof file); pickup keeps its own rule (the owner's card 2026-12-05,
+# "Known now, rest measured": the find-out process is not cut)
+def _e12(rep):
+    return [c["status"] for c in rep["checks"] if c["id"] == "E12"]
+
+
+r_off = TP.run_text("## spec\nx\n", kind="build", trigger="create", **KW)
+check(_e12(r_off) == [] and r_off.get("on_expensive_list") is False,
+      "create: an offline build ticket off the expensive list owes no refs (%s)" % _e12(r_off))
+r_br = TP.run_text("## spec\nx\n", kind="build", needs="bridge", trigger="create", **KW)
+check(_e12(r_br) == ["FAIL"] and r_br.get("on_expensive_list") is True, "create: a needs: bridge ticket still owes refs")
+r_pr = TP.run_text("## spec\nx\n", "run the proof", kind="task", trigger="create", **KW)
+check(_e12(r_pr) == ["FAIL"], "create: a ticket with a live-proof file still owes refs")
+check(_e12(TP.run_text("## spec\nx\n", kind="build", **KW)) == ["FAIL"],
+      "pickup keeps its rule: an offline build ticket with no refs FAILs there")
+
 # the doors (ticket 3 shadow): never raise, record every attempt
 import io  # noqa: E402
 import json  # noqa: E402
 import contextlib  # noqa: E402
 SRUNS = os.path.join(os.path.dirname(RUNS), "shadow_runs.jsonl")
 sh = TP.Shadow("file", "RIMMANDRAKE_NO_SUCH_SELFTEST_ITEM", "BENCH", runs_path=SRUNS)
-sh.run(paths=["src/x.py"], defs=DEFS, src={}, tiers=KW["tiers"], items={}, kind="build")
+# needs: bridge puts it on the CHARTER's expensive list, so the create door still owes E12 (2026-12-05: an offline build
+# owes no prose at filing; this check is about one line holding gates and new checks both)
+sh.run(paths=["src/x.py"], defs=DEFS, src={}, tiers=KW["tiers"], items={}, kind="build", needs="bridge")
 sh.gate("E1", lambda: ["spec"], judge=lambda g: ("FAIL", "missing %s" % g) if g else ("PASS", ""))
 f = sh.fields()
 txt = sh.finish()

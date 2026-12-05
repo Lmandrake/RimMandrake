@@ -63,6 +63,15 @@ Three rules apply the sentence:
 - His five acts, his holds and the account lines bind the direct line as before. So do the machine-safety brakes:
   the load line of a machine, the disk floor and the spend stop of a run. A helper
   does not work the direct line; a helper fixes what it sees in its own run.
+- The Workshop list is the record of what is owed outside a mod. A known job is opened in one line and closed in one
+  line. One worker holds a job from its start to its end (owner, 2026-12-05): `rimflow direct open|close`.
+- A known job that changes code gets one fresh read before its line closes. Text, data, art or records close with no
+  read. A flagged file that nobody reads again is fine. The reader never refuses a direct job for form (card, 2026-12-05).
+- Known jobs take the short path now. Find-out work keeps today's process until the 14-day count
+  (`direct_record.py count`) is before the Conductor and the owner (card, 2026-12-05).
+- Each direct line is marked `mine` or `open`; a `--direct` launch makes it `mine`. One command changes the mark:
+  `rimflow direct mark <id> mine|open`. A `mine` line is never offered or launched; an `open` line is launched once,
+  by one worker (card, 2026-12-05).
 
 His words and the reconciliation with the ruling of 2026-11-22: `design/RimMandrake/standing_rulings.md` §Known work is done directly; the pipeline is for what must be found out.
 

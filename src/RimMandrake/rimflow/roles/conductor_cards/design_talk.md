@@ -51,4 +51,5 @@ never on a daily card (`design/RimMandrake/standing_rulings.md` §The weekly Cry
 its name, what moves, why it is general and the measured evidence. Never drop or build one without his answer; record
 his answer on the item of the proposal.
 
-When he leaves, file the unfinished joint work as one item.
+When he leaves, each unfinished known act is one line (`rimflow direct open "<act>"`); a question still to find
+out is one item.

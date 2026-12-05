@@ -3,8 +3,8 @@
 
 WHY THIS EXISTS. The Conductor window (seat key BENCH, session CONDUCTOR) is meant to be fresh each time he comes
 back (design/RimMandrake/conductor_briefing_2026-10-28.md B2/B3). When his WHOLE message is a goodbye, this hook puts
-the light close-out into that window's context on that turn: his rulings onto the ledger, open promises filed for
-OWNER, 3-5 lines to the Conductor log, then `seat_restart.py request --seat BENCH --fresh --now`, and the Dispatcher
+the light close-out into that window's context on that turn: each promised act left unfinished in the sitting as one
+direct line marked mine (`rimflow direct open mine`; a finished act needs none), his rulings onto the ledger, 3-5 lines to the Conductor log, then `seat_restart.py request --seat BENCH --fresh --now`, and the Dispatcher
 relaunches a fresh CONDUCTOR window at once, and no text can stop it (seat_restart.py, kind "conductor", goodbye_quiet_s).
 The kill is his accepted risk (owner 2026-10-29: "Leave the goodbye kill on. If I'm typing at the same time it's an
 acceptable risk."); the context backstop for this window is on with Foundry's limits (seat_restart.seats.BENCH._why_backstop).
@@ -22,8 +22,10 @@ CONDUCTOR_RESET_FIX_KILLED_MID_READ): the same identity gate, then the switch is
 On an ordinary prompt it prints this window's own refused or held restart, if any (restart_notice), so a window
 whose HANDOFF READY was refused or held stops saying it into the void, and the owed view's first line, `OWED n …`
 (owed_line; rimflow/owed.py, RIMMANDRAKE_LIST_CONDUCTOR_OWES_FIRST_AT_EVERY_WAKE), so the oldest debt is in front of every
-turn, and the last reply's untracked promises (untracked_lines; rimflow/promise_scan.py,
-RIMMANDRAKE_SHOW_UNTRACKED_PROMISES_NEXT_PROMPT_FILE_AT_KILL), advisory. Prints nothing else on an ordinary prompt and on any unreadable input (exit 0 always: a hook must never block his message).
+turn. Prints nothing else on an ordinary prompt and on any unreadable input (exit 0 always: a hook must never block his message).
+The last reply's promises (untracked_lines; rimflow/promise_scan.py) are listed at the goodbye only, never on an
+ordinary prompt: the owner's principle of 2026-12-05 ("Known work is done directly") makes work finished in the same
+sitting need no item, so the mark is asked for only for what is unfinished when the sitting ends.
 It only prints: the restart itself is requested by the window and acted on by the Dispatcher, which holds it while
 helpers are alive, he is typing, or the window is mid-reply.
 """
@@ -101,10 +103,14 @@ def is_conductor(env, sf, sch):
 
 CLOSE_OUT = """GOODBYE (conductor_goodbye.py): his message was a goodbye, and it fires instantly (owner 2026-11-01: "I now \
 want a goodbye that fires instantly. No waiting at all."; window: {why}). Do only this, in as few calls as you can:
-1. If infrastructure/state/ledger/events/BENCH.jsonl or OWNER.jsonl is dirty, commit them by explicit path, then `./publish`.
+{promises}1. If infrastructure/state/ledger/events/BENCH.jsonl or OWNER.jsonl is dirty, commit them by explicit path, then `./publish`.
 2. {restart}
 3. Reply to him in ONE line: "{tail}" Then end the turn. Do not start new work. His unrecorded words travel with the \
-request (`conductor_closeout.py` gaps, read by the next wake); name open promises in the note."""
+request (`conductor_closeout.py` gaps, read by the next wake)."""
+
+PROMISES = """0. Each act you promised in this sitting and did not finish: one line marked mine, \
+`python3 src/RimMandrake/rimflow/cli.py direct open mine "<the act>"`. A finished act needs no line.
+"""
 
 RESTART = """3-5 lines for the next window go in via the request itself (they land in {log}): \
 `python3 src/RimMandrake/rimflow/seat_restart.py request --seat BENCH --ticket GOODBYE --reason goodbye --fresh --now \
@@ -116,7 +122,8 @@ NO_RESTART = """{reason}: NO restart. Write the 3-5 lines yourself: append them 
 heading to {log}. This window stays open."""
 
 
-def message(sch, ok_why=""):
+def message(sch, ok_why="", promises=()):
+    """The close-out. promises: untracked_lines() of the last reply, listed under step 0 (advisory)."""
     c = _bench_restart(sch)
     log = (c or {}).get("seat_log") or ((sch or {}).get("no_handoff") or {}).get("conductor_log") \
         or "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md"
@@ -135,7 +142,8 @@ def message(sch, ok_why=""):
     else:
         step4 = RESTART.format(log=log)
         tail = "Fresh Conductor now; nothing you send is lost."
-    return CLOSE_OUT.format(why=ok_why or "-", restart=step4, tail=tail)
+    pre = PROMISES + "".join("   %s\n" % ln for ln in promises)
+    return CLOSE_OUT.format(why=ok_why or "-", restart=step4, tail=tail, promises=pre)
 
 
 def set_reset_mode(mode, session_id, sch):
@@ -196,7 +204,7 @@ def untracked_lines(transcript, owed_ids):
     if not hits:
         return []
     out = ["NOTE, nothing blocked: %d sentence(s) in your last reply read as an act no open owed item covers. If one "
-           "is a real act, file it (`rimflow file <ID> --for BENCH --kind owed --title \"<the act>\"`); otherwise "
+           "is a real act still unfinished, it gets its one direct line (step 0); if it is done or not an act, "
            "ignore this note:" % len(hits)]
     out += ["  - %s" % (" ".join(h.split())[:220]) for h in hits[:UNTRACKED_MAX]]
     if len(hits) > UNTRACKED_MAX:
@@ -251,10 +259,7 @@ def main():
         notice = restart_notice(data.get("session_id"))
         if notice:
             print(notice)
-        line, ids = owed_reading()
-        print(line)
-        for ln in untracked_lines(data.get("transcript_path"), ids):
-            print(ln)
+        print(owed_reading()[0])
         return 0
     sf = _session_file()
     ok, why = is_conductor(os.environ, sf, sch)
@@ -269,7 +274,7 @@ def main():
                   "cannot be read): do NOT close out or restart. Tell him in one line that this window could not "
                   "confirm it is the Conductor, so it stays open.")
         return 0
-    print(message(sch, ok_why=why))
+    print(message(sch, ok_why=why, promises=untracked_lines(data.get("transcript_path"), owed_reading()[1])))
     return 0
 
 

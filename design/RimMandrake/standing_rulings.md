@@ -2962,6 +2962,26 @@ tickets for work that was already understood. Two of them made the Workshop Pipe
 (the Oddu art; the Ignition smoke change). The art pipeline had refused Oddu pictures for five rounds against a wrong
 question; his one look found the fault. Ignition 0.1.0 passed his walk after direct fixes, after about ten rescues at one stage.
 
+**Addition, owner, 2026-12-05 about 1:45 PM PST: the Workshop list is the record of what is owned.** His words,
+verbatim: *"I think so too. I'm wondering if workbench pipeline IS that outside the pipeline "what is owned" record
+you're talking about. Ceremony-free closure of items. But only if it works just like your own detached workers and is
+just a record keeping system. NO constant ticket updating, kill agent, new agent nonsense!!!"* The rule: the Workshop
+list is the record of what is owed outside a mod. A known job is opened in one line and closed in one line. One worker
+holds a job from its start to its end. Find-out work keeps today's process. The tools: `rimflow direct open|mark|close`
+(`src/RimMandrake/rimflow/cli.py`), `detached_helper.py launch --direct`, `direct_record.py check|count`.
+
+**Card answers, owner, 2026-12-05 about 1:5x PM PST.**
+1. Question: does a known job get a fresh read before its line closes? Picked: **"Code yes, the rest no"**. A known job
+   that changes code gets one fresh read before its line closes; text, data, art or records close with no read. The
+   card's evidence: of about 8 fresh reads that day, at least 5 found a real fault. A flagged file that nobody reads
+   again is fine. The reader never refuses a direct job for form.
+2. Question: how far does the short path go now? Picked: **"Known now, rest measured"**. Known jobs get the short path
+   now. Find-out work keeps today's process until the 14-day table (`direct_record.py count`) is before the Conductor
+   and the owner. The find-out process is not cut before then.
+3. Question: who starts a direct line? Picked: **"I mark each line"**. Each line carries `mine` or `open`; `mine` is the
+   default when a `--direct` launch made the line. Changing the mark is one command (`rimflow direct mark`). A `mine`
+   line is never offered or launched; an `open` line is launched once, by one worker.
+
 ## Mods keep their own state; all other work goes in the one list; the pipeline works the list — owner, 2026-11-22
 
 *"Foundry and Bench WORKED. But they were using the human as many aspects of what we now call the Maturation Pipeline

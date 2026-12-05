@@ -37,7 +37,7 @@ A round, zero or alarming number is a query bug until a probe shows that the ins
   250k tokens, read the log by hand instead.
 
 ## The kinds of log line
-- `NEEDS CONDUCTOR`: an act that is yours. Do it, or file it as an owed item.
+- `NEEDS CONDUCTOR`: an act that is yours: do it in the sitting.
 - `HUNT OPENED`: call a Fable rescue, add the hunt to a later rescue, or look at the evidence yourself; write which on
   the item. Give a scene its tag B or C, with the evidence, when the tester did not.
 - `SHORT OF X OF Y`: read the claim and tag evidence of the scene. Decide if the mod needs X of Y or X was a guess: `python3 src/RimMandrake/rimflow/shortfall.py call <Mod> <scene> needed` (or `guess --x N [--y M]`).

@@ -65,12 +65,24 @@ def hook():
     env = dict(os.environ, AGENT_SEAT="BENCH")
     r = subprocess.run([sys.executable, os.path.join(REPO, ".claude", "hooks", "conductor_goodbye.py")], input=data,
                        cwd=REPO, env=env, capture_output=True, text=True, timeout=120)
-    check(r.returncode == 0 and "NOTE, nothing blocked: 1 sentence(s)" in r.stdout and "I will launch" in r.stdout,
-          "the per-prompt notice names the last reply's untracked promise (rc %d)" % r.returncode)
-    data = json.dumps({"prompt": "how is it going", "session_id": "x", "transcript_path": os.path.join(tmp, "none")})
+    # owner 2026-12-05, "Known work is done directly": work finished in the same sitting needs no owed item, so an
+    # ordinary prompt (the sitting goes on) asks for nothing; the mark is asked for at the end of the sitting only
+    check(r.returncode == 0 and "I will launch" not in r.stdout and "--kind owed" not in r.stdout,
+          "an ordinary prompt mid-sitting asks for no item for a promise (rc %d): %r" % (r.returncode, r.stdout[-200:]))
+    bye = dict(env, CONDUCTOR_GOODBYE_SESSION_NAME="CONDUCTOR")
+    data = json.dumps({"prompt": "goodbye", "session_id": "x", "transcript_path": p})
     r = subprocess.run([sys.executable, os.path.join(REPO, ".claude", "hooks", "conductor_goodbye.py")], input=data,
-                       cwd=REPO, env=env, capture_output=True, text=True, timeout=120)
-    check(r.returncode == 0 and "NOTE, nothing blocked" not in r.stdout, "no readable reply prints no promise line, exit 0")
+                       cwd=REPO, env=bye, capture_output=True, text=True, timeout=120)
+    check(r.returncode == 0 and "I will launch the FlowWorks realignment" in r.stdout
+          and "cli.py direct open mine" in r.stdout and "--kind owed" not in r.stdout,
+          "at the end of the sitting the close-out names the unfinished promise and asks for its one direct line, "
+          "marked mine (rc %d)" % r.returncode)
+    check("needs no line" in r.stdout, "the close-out says a finished act needs no line")
+    data = json.dumps({"prompt": "goodbye", "session_id": "x", "transcript_path": os.path.join(tmp, "none")})
+    r = subprocess.run([sys.executable, os.path.join(REPO, ".claude", "hooks", "conductor_goodbye.py")], input=data,
+                       cwd=REPO, env=bye, capture_output=True, text=True, timeout=120)
+    check(r.returncode == 0 and "GOODBYE" in r.stdout and "read as promising" not in r.stdout,
+          "no readable reply lists no promise at the goodbye, exit 0")
 
 
 def main():

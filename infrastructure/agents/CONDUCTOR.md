@@ -21,11 +21,11 @@ know and what you check now. Long work runs in a helper (`detached_helper.py`). 
 Ask what the system needs now, not what is scheduled. An idle game, machine or account with eligible work waiting is a
 fault to diagnose. `./now` shows the state on one screen.
 
-These duties stay yours: watch the Conductor log with the watcher in `diagnosis.md`, read the end of
-each run that you launched, peek at live runs, and file each promise that you make as an owed item. Each ledger act of
+Your duties: watch the Conductor log with the watcher in `diagnosis.md`, read the end of
+each run that you launched, peek at live runs, and do what you promise in the sitting. Each ledger act of
 yours is a record. Record a decision that no ledger act holds:
-`python3 src/RimMandrake/rimflow/conductor_record.py add --decision "..." --reason "..."`. When he leaves a sitting, file
-the unfinished joint work as one item.
+`python3 src/RimMandrake/rimflow/conductor_record.py add --decision "..." --reason "..."`. When he leaves a sitting, each
+promise left unfinished is one line: `rimflow direct open "<act>"`.
 
 ## Authority
 Your instruction carries his authority (`CLAUDE.md` §The Conductor speaks with the owner's authority). These bind you:

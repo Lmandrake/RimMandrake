@@ -107,6 +107,14 @@ def _owes_declared(kind, needs, proof_text):
     return kind in LIVE_KINDS or needs in LIVE_NEEDS or bool((proof_text or "").strip())
 
 
+def on_expensive_list(kind, needs, proof_text):
+    """CHARTER §The expensive list ("Only items on this list get spec/verify prose"): a ticket whose work needs the
+    game, a deploy, the bridge or a harvest, or that carries a live-proof file. An offline build or fix is known work
+    (owner, 2026-12-05, "Known work is done directly"): its filing door asks for no prose. Pickup keeps today's check
+    (card, 2026-12-05: find-out work keeps today's process)."""
+    return needs in LIVE_NEEDS or bool((proof_text or "").strip())
+
+
 def plan(decls, bad, live_tiers, live_mods, asks_full=False, owes_declared=False):
     """The (id, ref) observations the child owes, so a cut-off can list every one of them UNMEASURED."""
     out = [("P0", "line %d" % n) for n, _l, _w, _r in bad] + [("E11", "line %d" % r) for _n, _l, _w, r in bad]
@@ -681,7 +689,8 @@ def run_text(text, proof_text="", *, item_id="ACCEPT", trigger="pickup", paths=N
     ctx = {"kind": kind, "needs": needs, "items": items, "repo": repo, "head": head, "item_id": item_id,
            "asks_full": _asks_full(decls, live_tiers, text),
            "asks_full_declared": _asks_full(decls, live_tiers, text, declared_only=True),
-           "owes_declared": _owes_declared(kind, needs, proof_text)}
+           "owes_declared": (on_expensive_list(kind, needs, proof_text) if trigger == "create"
+                             else _owes_declared(kind, needs, proof_text))}
     owed = plan(decls, bad, live_tiers, live_mods, ctx["asks_full"], ctx["owes_declared"])
     checks, cut = [], False
     try:
@@ -704,7 +713,8 @@ def run_text(text, proof_text="", *, item_id="ACCEPT", trigger="pickup", paths=N
                                "evidence": "cut off at the %.1f s deadline" % deadline_s if cut else
                                "the preflight child died before reaching it"})
     rep = {"item": item_id, "trigger": trigger, "run_id": run_id or uuid.uuid4().hex[:12],
-           "total_ms": round((time.perf_counter() - t0) * 1000, 1), "cut_off": cut, "checks": checks}
+           "total_ms": round((time.perf_counter() - t0) * 1000, 1), "cut_off": cut, "checks": checks,
+           "on_expensive_list": on_expensive_list(kind, needs, proof_text)}
     if record:
         _append_run(runs_path, {"run_id": rep["run_id"], "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "item": item_id,
                                 "trigger": trigger, "total_ms": rep["total_ms"], "cut_off": cut,
@@ -888,6 +898,7 @@ class Shadow(object):
         self.run_id = uuid.uuid4().hex[:12]
         self.checks, self.gates, self.crash, self.cut, self.done = [], [], None, False, None
         self.ms = 0.0
+        self.expensive = None       # run(): the ticket is on the CHARTER's expensive list; None = not read
 
     def run(self, **kw):
         if self.door in LEGACY_PICKUP:
@@ -900,6 +911,7 @@ class Shadow(object):
             else:
                 rep = run_item(self.item, trigger=self.trigger, run_id=self.run_id, record=False, **kw)
             self.checks, self.cut = rep["checks"], rep["cut_off"]
+            self.expensive = rep.get("on_expensive_list")
         except Exception as e:                          # noqa: BLE001  the door carries on
             self.crash = "%s: %s" % (type(e).__name__, str(e))
         self.ms += (time.perf_counter() - t) * 1000

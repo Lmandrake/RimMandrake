@@ -2191,7 +2191,12 @@ def _file(args, seat, w, pf, evs=()):
             judge=lambda bad: ("UNMEASURED", "the lint could not run") if bad is None else _judge_list("proof lines the lane refuses")(bad))
     _replaces(args, seat, w)
     have = {n.lower() for n, _ in read_prose(args.id)}
-    miss = pf.gate("E1", lambda: [s for s in ("spec", "verify", "criteria") if s not in have], judge=_judge_list("missing ##"))
+    # CHARTER §The expensive list: "Only items on this list get spec/verify prose" (card 2, 2026-12-05). A ticket the
+    # preflight read as off the list is asked for no prose; one it could not read (None) is asked as before.
+    miss = None
+    if getattr(pf, "expensive", None) is not False:
+        miss = pf.gate("E1", lambda: [s for s in ("spec", "verify", "criteria") if s not in have],
+                       judge=_judge_list("missing ##"))
     if miss:
         print("items/%s.md has no %s yet — worth adding, but it IS offered and can be "
               "claimed and started exactly as it stands."
