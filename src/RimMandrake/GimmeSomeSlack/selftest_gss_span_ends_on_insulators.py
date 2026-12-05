@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """T_SPAN_ENDS_ON_INSULATORS_OFFLINE (GimmeSomeSlack, owner round 2 B23: every span wire ends exactly at an insulator tip).
 
-Reads each outer insulator point (left and right; the middle one is out of scope: on the Scrapper poles it is set by eye
-under the post top) of Source/Aerial/PoleGeometryTable.cs against the wired pole PNG that the table was made from, by a
-rule of its own, not the generator's:
+Reads all three insulator points in Source/Aerial/PoleGeometryTable.cs against the wired pole PNG. The two Scrapper
+center tips have visual references because the post extends above them. The other tips are checked from the PNG:
   * BODY: 20 rows under the point, the opaque run that holds the point's column is an insulator-sized body (at most
     0.40 cell wide), and the point lies in that run's middle 60 % (not on its edge, not out on a painted cable stub);
   * TIP: the first opaque row of the five columns around the point is within 3 rows (0.023 cell) of the point's row.
 Red on 2026-12-04's table: Industrial/RM_AerialMast's outer points sat on the painted cable stubs, about 0.07 cell
 outside their insulators and 5 rows above them (owner, ArchBig 1.7, station 39: "Power pole cables no longer connect
-properly."). --plant also moves every outer point 0.09 cell outward and must see each one refused.
+properly."). --plant moves every outer point 0.09 cell outward and every middle point above the sprite.
+The check must refuse each moved point.
 Exit 0 PASS, 1 FAIL, 2 COULD NOT LOOK (a PNG or the table is missing).
 
     python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_span_ends_on_insulators.py [--plant]
@@ -25,6 +25,8 @@ TABLE = os.path.join(HERE, "Source", "Aerial", "PoleGeometryTable.cs")
 STY = os.path.join(HERE, "Textures", "RimMandrake", "GimmeSomeSlack", "Aerial", "Styles")
 FILES = {"RM_AerialMast": "AerialMast.png", "RM_AerialLampMast": "AerialLampMast.png"}
 BODY_BELOW, BODY_MAX, MIDDLE, TIP_ROWS = 20, 0.40 * 128, 0.60, 3
+# Tip pixels read by eye under the splintered post on the gridded Scrapper art.
+CENTER_TIP_PIXELS = {"Scrapper/RM_AerialMast": (148, 42), "Scrapper/RM_AerialLampMast": (134, 25)}
 
 
 def table(path):
@@ -36,7 +38,7 @@ def table(path):
     return rows
 
 
-def faults(alpha, x, z):
+def faults(alpha, x, z, reference=None):
     """Why the point (x, z) is not on an insulator tip of the picture, or [] when it is."""
     w, h = alpha.size
     col, row = (x + 1.0) * 128.0 - 0.5, (3.5 - z) * 128.0
@@ -55,8 +57,13 @@ def faults(alpha, x, z):
         out.append("the body under the point is %d px wide, no insulator" % width)
     elif not lo + edge <= col <= hi - edge:
         out.append("column %.1f is off the middle of its insulator (columns %d-%d)" % (col, lo, hi))
-    top = min((next((y for y in range(h // 2) if alpha.getpixel((cc, y)) > 128), h)
-               for cc in range(max(0, c - 2), min(w, c + 3))))
+    if reference is None:
+        top = min(next((y for y in range(h // 2) if alpha.getpixel((cc, y)) > 128), h)
+                  for cc in range(max(0, c - 2), min(w, c + 3)))
+    else:
+        tip_col, top = reference
+        if abs(col - tip_col) > 3:
+            out.append("column %.1f is away from the visually measured tip (column %d)" % (col, tip_col))
     if abs(top - row) > TIP_ROWS:
         out.append("row %.1f is %.1f rows from the insulator tip (row %d)" % (row, row - top, top))
     return out
@@ -70,11 +77,16 @@ def run(rows, plant=0.0):
         if not os.path.exists(png):
             raise FileNotFoundError(png)
         alpha = Image.open(png).convert("RGBA").getchannel("A")
-        for i in (0, 2):
-            x, z = pts[i]
-            x += -plant if i == 0 else plant
+        for i, (x, z) in enumerate(pts):
+            if i == 1:
+                reference = CENTER_TIP_PIXELS.get(key)
+                if plant:
+                    z = 3.900
+            else:
+                reference = None
+                x += -plant if i == 0 else plant
             seen += 1
-            for why in faults(alpha, x, z):
+            for why in faults(alpha, x, z, reference):
                 bad.append("%s insulator %d (%.3f, %.3f): %s" % (key, i, x, z, why))
     return seen, bad
 
@@ -89,7 +101,7 @@ def main(argv):
         if "--plant" in argv:
             pseen, pbad = run(rows, plant=0.09)
             caught = len({b.split(":")[0] for b in pbad})
-            print("plant: every outer point 0.09 cell outward: %d of %d refused" % (caught, pseen))
+            print("plant: outer points moved outward and middle points above the sprite: %d of %d refused" % (caught, pseen))
             if caught != pseen:
                 bad.append("the plant was not caught on every point: %d of %d" % (caught, pseen))
     except FileNotFoundError as e:
@@ -97,7 +109,7 @@ def main(argv):
         return 2
     for b in bad:
         print("FAIL " + b)
-    print("%s: %d outer insulator points, %d faults" % ("PASS" if not bad else "FAIL", seen, len(bad)))
+    print("%s: %d insulator points, %d faults" % ("PASS" if not bad else "FAIL", seen, len(bad)))
     return 0 if not bad else 1
 
 

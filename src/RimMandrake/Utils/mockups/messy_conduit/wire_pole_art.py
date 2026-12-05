@@ -174,6 +174,12 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
 ''' % (body, ins)
 
 
+def geometry(im, look, defn):
+    row, tops = measure(im)
+    ins = [TIP_OVERRIDE.get((look, defn, i), xz) for i, xz in enumerate(measure_ins(im))]
+    return row, tops, ins
+
+
 def main(argv):
     check = "--check" in argv
     rows, notes = [], []
@@ -183,6 +189,7 @@ def main(argv):
             dst = os.path.join(STY, look, base + ".png")
             keep = os.path.exists(dst) and "--rewire" not in argv
             src = None if check or keep else find_render("messyconduit_%s_%s_v2" % (kind_k, look_k))
+            measured = None
             if src:
                 im = Image.open(src).convert("RGBA")
                 why = sane(im)
@@ -190,6 +197,11 @@ def main(argv):
                     bb = im.getchannel("A").getbbox()
                     if bb is None or bb[3] - bb[1] < 0.9 * H:
                         why = "pole spans %s rows of %d (want >= 90%%)" % (None if bb is None else bb[3] - bb[1], H)
+                if not why:
+                    try:
+                        measured = geometry(im, look, defn)
+                    except ValueError as exc:
+                        why = str(exc)
                 if why:
                     notes.append("REFUSED %s/%s: %s (%s)" % (look, base, why, src))
                     src = None
@@ -207,8 +219,7 @@ def main(argv):
                 if not os.path.exists(top) or Image.open(top).convert("RGBA").tobytes() != im.crop((0, 0, W, 128)).tobytes():
                     notes.append("STALE %s/%s: Top overlay is not the crop of the mast" % (look, base))
                     stale = True
-                row, tops = measure(im)
-                ins = [TIP_OVERRIDE.get((look, defn, i), xz) for i, xz in enumerate(measure_ins(im))]
+                row, tops, ins = measured if measured is not None else geometry(im, look, defn)
                 rows.append((look, defn, 3.5 - row / 128.0, 3.0, row, ins))
                 notes.append("%s/%s: insulator tips rows %s -> crossarm row %.1f of 512 -> attachZ %.3f%s" % (look, base, tops, row, 3.5 - row / 128.0, "" if src or check else " (already wired)"))
             else:
