@@ -1035,7 +1035,9 @@ def faces_spec(kind: str, q: Path, out: Path) -> Path:
     feet = [_feet_row(Path(p)) for p in anchor_files]
     feet = [x for x in feet if x is not None]
     if feet:
-        for f, _ in jobs:
+        for f, j in jobs:
+            if derived_file(j).is_file():
+                continue
             imgs[f] = str(_align_feet(Path(imgs[f]), round(sum(feet) / len(feet)), out / "aligned" / f"{kind}_{f}.png"))
     for f in ("south", "north"):
         if f not in imgs:

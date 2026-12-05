@@ -272,7 +272,7 @@ def t_a_drawn_facing_is_fitted_by_the_lint_and_a_derived_one_never():
     with Env() as e:
         e.job(f"owedface_{KIND}_v2_south")
         e.job(f"owedface_{KIND}_v2_north")
-        e.install("south")
+        _png(e.install("south"), box=(5, 10, 30, 56))  # feet four rows above the east anchor
         X.main(["faces-derive", KIND, "north", "--mirror", "south", "--why", "test"])   # v3 north derived
         e.job(f"owedface_{KIND}_v3_south")                                               # v3 south drawn
         calls = []
@@ -301,8 +301,9 @@ def t_a_drawn_facing_is_fitted_by_the_lint_and_a_derived_one_never():
                     sys.modules[m] = v
         check(calls == [["south"]], "a-drawn-facing-is-fitted-by-the-lint-and-a-derived-one-never: only the drawn "
               "south goes to the fit", calls)
-        check("fitted" not in spec["images"]["north"] and "fitted" in spec["images"]["south"],
-              "a-drawn-facing-is-fitted-by-the-lint-and-a-derived-one-never: the derived north reaches the judge unfitted",
+        north = X.derived_file(f"owedface_{KIND}_v3_north")
+        check(Path(spec["images"]["north"]) == north and "fitted" in spec["images"]["south"],
+              "a-drawn-facing-is-fitted-by-the-lint-and-a-derived-one-never: the judge gets the original derived north",
               spec["images"])
 
 
