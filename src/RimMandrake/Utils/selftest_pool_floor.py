@@ -300,6 +300,9 @@ def t_reuse_ignores_archive_tags():
         check(strict == [] and cherries == [],
               f"reuse-ignores-archive-tags: tag-only commits block no reuse and cost no git cherry: {strict}, {cherries}")
         check(sc.clone_unpushed(c) == ["commits"], "reuse-ignores-archive-tags: the pool alarm still counts a tag-only commit")
+        leftover = "leftover.tmp"
+        (c / ".git" / "info" / "exclude").write_text(f"/{leftover}\n")
+        (c / leftover).write_text("ignored output from the previous run\n")
         dest = root / "next"
         with patch.dict(os.environ, {"RM_OBJSTORE": str(origin)}), patch.object(sc, "pool_root", return_value=root), \
                 patch.object(sc, "pool_state_files", return_value=[]), \
@@ -307,6 +310,8 @@ def t_reuse_ignores_archive_tags():
                 patch.object(sc, "clone_in_use", return_value=False), patch.object(sc, "refresh"), \
                 patch.object(sc, "set_identity"):
             reused = sc.pool_reuse(dest)
+        check(reused == dest and not (dest / leftover).exists(),
+              "pool-reuse-sheds-the-clone: successful reuse removes the previous run's ignored output")
         kept = git(dest, "tag", "-l", "archive/*").split() if reused else []
         check(reused == dest and len(kept) == 3 and git(dest, "cat-file", "-t", "archive/dirty/agent-2") == "commit",
               f"reuse-ignores-archive-tags: the reuse keeps every tag, so no tag-only commit is lost: {reused}, {kept}")
