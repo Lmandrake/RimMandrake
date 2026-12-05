@@ -29,6 +29,8 @@ all five DLC). The deploy matched the repo (`game-repair`: nothing to deploy). R
 | dn_turn_north (first run) | sc_plumes 23/23, sc_ash 38/38, sc_whole_fire 23/24 | judge MOD FAILURE, classed SITE |
 | dn_turn_north (after the repair, 4032ad37) | sc_plumes 23/23, sc_ash 38/38, sc_whole_fire 24/24 | SUCCESS, but TUNED (after sc_settings in the same process): counts for no bar |
 | dn_turn_north (restarted ArchSmall, 3e3f9a33) | sc_plumes 23/23, sc_ash 38/38, sc_whole_fire 24/24 | SUCCESS, untainted: these rows count |
+| dn_turn_north (17:47, scenes at e83b823d with the fresh reader's fix 7dae0914) | sc_whole_fire 25/25 | SUCCESS, stamped EXPLORED (the walk build ran in that process): counts for no bar |
+| dn_turn_north (restarted ArchSmall, 18:04, e83b823d) | sc_plumes 23/23, sc_ash 38/38, sc_whole_fire 25/25 | SUCCESS, untainted: the last rows |
 | dn_calm_air | sc_cover 26/26, sc_breathing 34/34, sc_shelter 19/19, sc_shimmer 27/27 | SUCCESS |
 | sc_settings | sc_settings 16/16 | SUCCESS |
 
@@ -50,6 +52,13 @@ All 17 stage-6 checks: PASS [measured].
 - That rerun followed sc_settings in the same game process, and a JawaBench settings overlay taints the whole process: its
   receipt read TUNED. ArchSmall was restarted (5:13 PM PST) and dn_turn_north ran once more, clean
   (`20261204T171508`, 85/85). Its rows count. Lesson filed.
+
+- The fresh reader of 4032ad37 found a gap that predates it: a refused sweep order could still pass
+  `sweep_recovers_payload` if the ash uncovered the stack by itself. It fixed this at 7dae0914 (staged row
+  `staged_sweep_started` plus a regression test) and flagged sc_whole_fire.py. T_SCENE_DECISIONS red-seen was recorded
+  again after that edit. The clean 18:04 run read `staged_sweep_started` PASS: the sweep really starts.
+- A 17:58 try was refused partway (GAME_RUNNING: something unpaused the game; no ledger line, cause unknown); the next
+  try ran clean.
 
 ## Owed cases
 
@@ -94,9 +103,9 @@ signs, 0 aftermath. Look cells recorded. The Saves folder was backed up first (a
 
 ## Strange things
 
-Seven rows in `strange.jsonl`: two filed (the plume look; the live look route), five explained (Version.txt rev590 vs the
+Eight rows in `strange.jsonl`: two filed (the plume look; the live look route), six explained (Version.txt rev590 vs the
 log's rev591; a waitalive job name reused by this driver; game-repair under waitalive refused by the run's own lock; the
-save rename; the settings overlay that tainted the process).
+save rename; the settings overlay that tainted the process; one GAME_RUNNING refusal).
 
 ## Progress log
 
