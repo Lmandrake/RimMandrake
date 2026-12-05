@@ -2444,10 +2444,12 @@ def gate_step(root, mod, _reread=False):
                "RIMMANDRAKE_DRIVE_%s_IN_GAME_ACCEPTANCE_VISIT_<N as a word: ONE>, filed first; or the Dispatch step); its record goes "
                "in %s" % (ing["visit"], mod, mod.upper(), ing["exit"]["record"]))
     elif ing and ing.get("owed") == "fix":
-        nxt = ("NEXT (automatic: the Dispatch tick launches ONE batch-fix run, item RIMMANDRAKE_FIX_%s_OPEN_SET_BEFORE_"
-               "VISIT_<N>): visit %d's counted pass waits: %s; the run fixes them all, test first, closes each ticket "
+        import maturation_autonomy as MA
+        item = MA.item_name({"mod": mod, "stage": "in_game", "visit": ing["visit"], "steward_kind": "batch_fix"}, set())
+        nxt = ("NEXT (automatic: the Dispatch tick launches ONE batch-fix run, item %s): "
+               "visit %d's counted pass waits: %s; the run fixes them all, test first, closes each ticket "
                "with its sha and resolves his early look; the visit then runs only the scenes the fix touched "
-               "(build_match check %s)" % (mod.upper(), ing["visit"], ing.get("batch_fix"), mod))
+               "(build_match check %s)" % (item, ing["visit"], ing.get("batch_fix"), mod))
     elif ing and ing.get("owed") == "no exit block":
         nxt = ("NEXT (wait on its live run, else PAUSED): visit %d is recorded without an exit block: its run writes one, "
                "or (nothing live) the mod is PAUSED until someone reads %s/SUMMARY.md" % (ing["visit"], ing["exit"]["record"]))

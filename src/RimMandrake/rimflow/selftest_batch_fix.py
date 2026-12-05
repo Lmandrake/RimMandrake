@@ -4,6 +4,7 @@ promise, each named as the promise is. The owner's order of 2026-12-05: gather t
 them ALL in one run before the next counted pass. No game, no network, no real ledger; every file is in a temp root."""
 import json
 import os
+import re
 import shutil
 import sys
 
@@ -140,8 +141,17 @@ def t_a_later_early_row_counts_for_the_newest_visit():
     put(root, C + "version/in_game/early_rows.jsonl", lines([row("c1", before_visit=3, at="2026-12-04T00:00:00Z")]))
     f = facts(root)
     bare = facts(tree(visits=2, rows1=[row("c1", "FAIL"), row("c2"), row("c3")]))
-    return ("c1" not in (f.get("to_run") or []) and "c1" in (bare.get("to_run") or []),
-            (f.get("to_run"), bare.get("to_run")))
+    # A recorded exit exercises the exit reader as well as the run selector.
+    failed, fixed, c2, c3 = S.mod_fixed()
+    recorded = S.visit("bf_early_exit", [failed, c2, c3], claims={"c1": "pass"}, reviews=S.review())
+    before = M.read_ingame_exit(recorded, MOD, 1)
+    put(recorded, C + "version/in_game/early_rows.jsonl",
+        lines([dict(fixed, before_visit=3, at="2026-12-04T00:00:00Z")]))
+    after = M.read_ingame_exit(recorded, MOD, 1)
+    counts = [e["lines"]["c1"]["count"] for e in (before, after)]
+    return ("c1" not in (f.get("to_run") or []) and "c1" in (bare.get("to_run") or [])
+            and before["rows"]["c1"] == "FAIL" and after["rows"]["c1"] == "PASS" and counts[1] == "pass",
+            (f.get("to_run"), bare.get("to_run"), before["rows"], after["rows"], counts))
 
 
 def t_a_met_exit_waits_on_the_open_set():
@@ -223,26 +233,36 @@ def t_resolve_records_the_fix():
     """`early_look.py resolve` writes resolved {at, sha, why, by} on the version's record, and the look then holds
     nothing."""
     root = tree(look=LOOKED)
+    ready = tree(look={"save": "C:/x.rws", "at": "2026-12-01T00:00:00Z"})
+    args = ["resolve", MOD, "--sha", "abc1234def", "--why", "plume glows now"]
     keep = os.environ.get("RM_EARLY_LOOK_ROOT")
     os.environ["RM_EARLY_LOOK_ROOT"] = root
     try:
-        rc = EL.main(["resolve", MOD, "--sha", "abc1234def", "--why", "plume glows now"])
+        rc = EL.main(args)
+        os.environ["RM_EARLY_LOOK_ROOT"] = ready
+        try:
+            refused = EL.main(args) != 0
+        except ValueError as exc:
+            refused = "no early look with findings to resolve" in str(exc)
     finally:
         os.environ.pop("RM_EARLY_LOOK_ROOT", None) if keep is None else os.environ.update(RM_EARLY_LOOK_ROOT=keep)
     with open(os.path.join(root, C + EL.RECORD), encoding="utf-8") as fh:
         r = json.load(fh)
+    with open(os.path.join(ready, C + EL.RECORD), encoding="utf-8") as fh:
+        ready_record = json.load(fh)
     rs = r.get("resolved") or {}
     f = facts(root)
     ok = (rc == 0 and rs.get("sha") == "abc1234def" and rs.get("why") == "plume glows now" and rs.get("at")
-          and rs.get("by") and f.get("owed") == "run")
-    return ok, (rc, rs, f.get("owed"))
+          and rs.get("by") and f.get("owed") == "run" and refused and "resolved" not in ready_record)
+    return ok, (rc, rs, f.get("owed"), refused, ready_record)
 
 
 def t_the_gate_names_the_open_set():
     """`maturation.py next` (gate_step) names the batch fix and each open item while the set is open."""
     root = tree(look=LOOKED, visits=2, events=[filed("RIMMANDRAKE_FIX_WMOD_FLOW_ZERO", DRIVE1)])
     nx = M.gate_step(root, MOD).get("next") or ""
-    ok = "batch-fix" in nx and "early_look" in nx and "RIMMANDRAKE_FIX_WMOD_FLOW_ZERO" in nx
+    ok = ("RIMMANDRAKE_FIX_WMOD_OPEN_SET_BEFORE_VISIT_TWO" in nx
+          and "early_look" in nx and "RIMMANDRAKE_FIX_WMOD_FLOW_ZERO" in nx)
     return ok, nx[:400]
 
 
@@ -276,7 +296,8 @@ finally:
     tail = text.split("runs 2 of 3", 1)[-1]
     ok = (run == ["sc_a", "sc_c"] and counted == ["sc_b"] and "A.cs" in why.get("sc_a", "")
           and "no earlier row" in why.get("sc_c", "") and "sc_b" not in why
-          and "runs 2 of 3" in text and "A.cs" in tail and "no earlier row" in tail and "sc_b" not in tail)
+          and "runs 2 of 3" in text and re.search(r"\bsc_a \([^)]*A\.cs[^)]*\)", tail)
+          and re.search(r"\bsc_c \([^)]*no earlier row[^)]*\)", tail) and "sc_b" not in tail)
     return ok, (run, counted, why, text)
 
 
