@@ -220,10 +220,34 @@ def resave_name(save):
     return save + "_SMALL"
 
 
-def stage_job(cfg, action, name, mod):
-    """-> the stage phase's job for save_decision's (action, name)."""
+def on_game(rebuild, game):
+    """-> the rebuild config with each step's `--game X` (or `--game=X`) naming `game`: a rebuild runs on the game the
+    walk is staged on, whatever game walk_stage.json was written on (Ignition visit 3, 2026-12-05: a step pinned to
+    ArchSmall was refused NO_GAME while the walk was staged on ArchBig). The config itself is not changed."""
+    if not isinstance(rebuild, dict) or not game:
+        return rebuild
+    steps = []
+    for st in rebuild.get("steps") or []:
+        st = dict(st)
+        args, out, i = list(st.get("args") or []), [], 0
+        while i < len(args):
+            a = args[i]
+            if a == "--game" and i + 1 < len(args):
+                out += ["--game", game]
+                i += 2
+                continue
+            out.append("--game=%s" % game if isinstance(a, str) and a.startswith("--game=") else a)
+            i += 1
+        if "args" in st:
+            st["args"] = out
+        steps.append(st)
+    return dict(rebuild, steps=steps)
+
+
+def stage_job(cfg, action, name, mod, game=None):
+    """-> the stage phase's job for save_decision's (action, name); its rebuild steps run on `game` (on_game)."""
     return {"do": "stage", "action": action, "save": name, "resave": resave_name(cfg["save"]),
-            "rebuild": cfg.get("rebuild"), "stations": cfg["stations"], "mod": mod,
+            "rebuild": on_game(cfg.get("rebuild"), game), "stations": cfg["stations"], "mod": mod,
             "save_as": "%s_%s" % ((cfg.get("rebuild") or {}).get("save_as") or cfg["save"], _now())}
 
 
@@ -528,7 +552,7 @@ class Run:
         if action == "rebuild" and not cfg.get("rebuild"):
             raise Stop("save", "%s cannot be loaded (%s) and walk_stage.json has no rebuild steps" % (cfg["save"], why))
         self.row("decide", "%s %s: %s" % (action, name or "", why))
-        job = stage_job(cfg, action, name, self.mod)
+        job = stage_job(cfg, action, name, self.mod, game=self.game)
         t0 = time.time()
         r = self.phase(job)
         self.phase_result = r

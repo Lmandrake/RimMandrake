@@ -73,6 +73,8 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
   else it is stopped by pid, ModsConfig is written and read back, and it is launched.
 - **a-bad-config-is-refused-by-name.** A walk_stage.json with no save, a bad rect, a repeated station or a bad rebuild
   step is refused with the fault named; an unreadable one is COULD NOT LOOK.
+- **a-rebuild-runs-on-the-named-game.** Each rebuild step's `--game` names the game that `--game` named, whatever game
+  walk_stage.json was written on; walk_stage.json itself is not changed.
 - **an-explicit-station-number-stays-in-the-grid-key.** A subset can keep its original station numbers in the grid key.
   The stager refuses a number that is not a positive integer or repeats another station's number.
 - **a-logged-exception-is-found.** The first exception line of the cold load's Player.log is found; a clean log has none.

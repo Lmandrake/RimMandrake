@@ -90,6 +90,23 @@ def t_the_save_is_loaded_only_on_the_list():
         shutil.rmtree(d)
 
 
+def t_a_rebuild_runs_on_the_named_game():
+    # Ignition visit 3 (2026-12-05): walk_stage.json pinned its rebuild step to `--game ArchSmall`; asked for ArchBig, the
+    # rebuild was refused NO_GAME on the stopped ArchSmall and the walk was NOT READY
+    cfg = {"save": "WALK", "stations": [], "rebuild": {"save_as": "WALK_REBUILT", "steps": [
+        {"run": "src/RimMandrake/Utils/scene.py", "args": ["accept", "x.py", "--game", "ArchSmall"]},
+        {"run": "src/RimMandrake/Utils/scene.py", "args": ["accept", "y.py", "--game=archsmall", "--plant", "p"]},
+        {"run": "src/RimMandrake/Utils/scene.py", "args": ["accept", "z.py"]}]}}
+    try:
+        job = W.stage_job(cfg, "rebuild", None, "M", game="ArchBig")
+        args = [s["args"] for s in job["rebuild"]["steps"]]
+    except TypeError as e:
+        args = "stage_job takes no game: %s" % e
+    check("a_rebuild_runs_on_the_named_game",
+          args == [["accept", "x.py", "--game", "ArchBig"], ["accept", "y.py", "--game=ArchBig", "--plant", "p"],
+                   ["accept", "z.py"]] and cfg["rebuild"]["steps"][0]["args"][-1] == "ArchSmall", args)
+
+
 def t_a_game_on_the_list_is_reused():
     check("down_game_launches", W.restart_why(LIST, None, False) == "the game is down")
     check("new_deploy_restarts", "deploy" in (W.restart_why(LIST, LIST, True) or ""))
@@ -274,7 +291,7 @@ def main():
               t_the_model_watch_can_see, t_the_model_watch_can_read_processes_without_proc,
               t_no_step_names_a_model_door, t_the_acceptance_verdict_needs_every_row,
               t_an_unknown_game_is_refused_by_name, t_a_station_past_the_map_edge_is_clamped,
-              t_a_composed_mod_deploys_through_its_compose):
+              t_a_composed_mod_deploys_through_its_compose, t_a_rebuild_runs_on_the_named_game):
         t()
     print("selftest_walk_stage: %s (%d fail)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0
