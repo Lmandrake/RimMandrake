@@ -16,6 +16,8 @@ from unittest.mock import patch
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import testq as T  # noqa: E402
+sys.path.insert(0, os.path.dirname(HERE))
+import time_budget  # noqa: E402
 import lane_stop as LS  # noqa: E402
 
 FAILS, NOTE = [], "Steve2 is running; it rewrites Prefs.xml on exit. Stop it first (pid %d)"
@@ -230,7 +232,7 @@ def t_ticket():
                 patch.object(I, "_REPAIR_ITEMS", [None]), patch.object(I, "_REPAIRED", {}):
             parent = subprocess.run(
                 [sys.executable, I.CLI, "file", I.LANE_ITEM, "--for", "BENCH", "--title", "Lane stop fixture",
-                 "--seat", "BENCH"], capture_output=True, text=True, timeout=120)
+                 "--seat", "BENCH"], capture_output=True, text=True, timeout=time_budget.RIMFLOW_S)
             check(parent.returncode == 0, "one-ticket-for-one-cause: fixture parent filed: %s" % parent.stderr)
             if parent.returncode:
                 return
