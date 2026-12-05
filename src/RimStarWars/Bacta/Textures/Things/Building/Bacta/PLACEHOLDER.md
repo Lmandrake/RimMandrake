@@ -1,14 +1,18 @@
-# PLACEHOLDER ART — replace under BACTA_TANK_ART_1
+# PLACEHOLDER ART — what is left to replace under BACTA_TANK_ART_1
 
-Every PNG in this folder was generated procedurally (PIL) to unblock
-BACTA_TANK_CORE_1. None of it is finished art. It exists so the tank renders
-something legible instead of magenta while the mechanism is tested.
+The tank body (`RSW_BactaTank_north/_south/_east.png`) is finished art since 2026-12-05: the artpipe render of
+2026-10-10, recomposed so the glass holds the fluid column (`../../../../art_source/recomp_tank_body.py`), kept by a
+delegated judge (`infrastructure/state/delegated/2026-12-05/BACTA_TANK_ART_1.json`).
+
+Still procedural (PIL) placeholders, drawn to unblock BACTA_TANK_CORE_1 and BACTA_SIDE_ITEMS_1:
+`RSW_BactaTankShell_*` (kept procedural on purpose: it must stay mostly transparent) and `RSW_MedicalDroid.png`
+(its render was cut by the judge; the redraw waits on the route recorded on BACTA_TANK_ART_1).
 
 | file | size | what it must be |
 |---|---|---|
-| `RSW_BactaTank_north.png` | 128x256 | tank body, seen from behind — the plate the pawn is drawn IN FRONT of |
-| `RSW_BactaTank_south.png` | 128x256 | tank body, seen from the front side; currently identical to north |
-| `RSW_BactaTank_east.png` | 256x128 | tank body lying along the east/west axis (RimWorld mirrors this for west) |
+| `RSW_BactaTank_north.png` | 128x256 | tank body, seen from behind — the plate the pawn is drawn IN FRONT of (finished) |
+| `RSW_BactaTank_south.png` | 128x256 | tank body, seen from the front side (finished) |
+| `RSW_BactaTank_east.png` | 256x128 | tank body lying along the east/west axis (RimWorld mirrors this for west) (finished) |
 | `RSW_BactaTankShell_north.png` | 128x256 | the GLASS, drawn over the occupant — must be mostly transparent |
 | `RSW_BactaTankShell_south.png` | 128x256 | ditto, front |
 | `RSW_BactaTankShell_east.png` | 256x128 | ditto, horizontal |

@@ -1,0 +1,67 @@
+{
+ "item": "BACTA_TANK_ART_1",
+ "class": "art",
+ "brief": "design/RimMandrake/art_judge_brief.md + src/RimStarWars/Bacta/Textures/*/Bacta/PLACEHOLDER.md",
+ "judge": "fresh rm-judge subagent, claude-opus-5-5, no maker context (the renders are artpipe codex renders of 2026-10-10)",
+ "date": "2026-12-05",
+ "rulings": {
+  "bacta_tank_body_ns_south.png": {
+   "verdict": "CUT",
+   "why": "Well painted and on-canon, but breaks the PLACEHOLDER.md constraint 'Leave that area clear' for the fluidBarSize 0.55x1.45-cell column: the clear glass is only ~0.44x0.74 cells (x36-91, y80-174), so the fluid wash covers half of each white collar, and at true scale a laid human (~0.8x1.1 cells) is wider than the whole tank (0.52 cells) and drawn over both collars. Fix: same design, tank ~0.9 cell wide, shorter collars, glass holding at least 0.55x1.45 cells.",
+   "sha256": "86289da212a5f654e165eb5cd9a49f984706fcd167bf64c7f04f483612a89ea8",
+   "artpipe_job": "bacta_tank_body_ns_south"
+  },
+  "bacta_tank_body_ns_north.png": {
+   "verdict": "CUT",
+   "why": "Same flaw as south (consistent with it otherwise): glass window ~0.44x0.74 cells (x36-91, y82-174) against the 0.55x1.45 fluid column and a ~0.8x1.1-cell pawn, so the occupant and the fluid paint over the collars and past the tank walls.",
+   "sha256": "a67f2c047d513eba095604b0c741565dcf1fff87f33fec9c053d790cce8436a2",
+   "artpipe_job": "bacta_tank_body_ns_north"
+  },
+  "bacta_tank_body_e_east.png": {
+   "verdict": "CUT",
+   "why": "Reads as the same tank, but has the same scale flaw on its side: glass ~0.95x0.39 cells (y37-89), far narrower than a laid pawn, so the occupant spills across the end caps and off the tank.",
+   "sha256": "e0bc495396190b7493272ee93f085238f2c10638b6d28d1ae43881fd196cadd2",
+   "artpipe_job": "bacta_tank_body_e_east"
+  },
+  "bacta_medical_droid.png": {
+   "verdict": "CUT",
+   "why": "Broken alpha: a pale feathered halo around the whole figure, holes punched through the torso, loose specks under the arms, and a torso floating free of its base. At 64 px/cell it reads as a ghostly, broken-up figure, not a squat multi-limbed surgical droid.",
+   "sha256": "d1b5d64fc8f11a5f213f5fd63801b00eef419944626c2a2c1cc45cd94eaec849",
+   "artpipe_job": "bacta_medical_droid"
+  },
+  "bacta_canister.png": {
+   "verdict": "KEEP",
+   "why": "A sealed white clinical canister with a screw cap and a pale-blue fluid window. It matches the tank's fluid colour, reads clearly at 0.85 drawSize, has clean alpha and does not suggest a hand-applied medicine. Polish: it fills ~92% of the height, beyond the guide's ~70%.",
+   "sha256": "e89406249469502fc238de5c93265965ff56694746e6446d1a611f783784be3d",
+   "artpipe_job": "bacta_canister"
+  },
+  "bacta_spray.png": {
+   "verdict": "CUT",
+   "why": "Wrong subject: this is a present-day household trigger-pump spray bottle (cleaner style), not a pressurized canister of atomized bacta. At game size it reads instantly as a cleaning-product bottle and jars beside the Star Wars set.",
+   "sha256": "674812bfb66e6e9d2bd318dc20b8263c23b8445ac861bd5d5395d356092443f9",
+   "artpipe_job": "bacta_spray"
+  }
+ },
+ "second_judge": {
+  "judge": "rm-judge opus",
+  "subject": "recomposed tank body sets B and C: the 2026-10-10 render with the glass widened (centre columns repeated) and lengthened, the collars shortened, so the glass holds the 0.55x1.45-cell fluid column; script src/RimStarWars/Bacta/art_source/recomp_tank_body.py",
+  "rulings": {
+   "B": {
+    "verdict": "KEEP",
+    "why": "Glass widened to x20-119 so the 0.55x1.45 fluid column (x28.8-99.2) now sits inside it, which the original render's x36-91 glass failed. N/S/E read as one white-collared glass cylinder, matte, clean alpha, no outline. The stretch smear (blank widened collar panels, faint streaks in the glass) cannot be seen at 64 px/cell."
+   },
+   "C": {
+    "verdict": "KEEP",
+    "why": "The fluid fit, the facing match and the alpha are the same as B. Its collars and east end caps are less squashed, so the edit stretch shows less. No artefact can be seen at game size."
+   }
+  },
+  "prefer": "C",
+  "prefer_why": "C keeps more collar mass top and bottom and on the east caps. It stays closer to the ESB tank's heavy white clinical collars, and the horizontal stretch reads less than in B's thin bands.",
+  "polish": [
+   "South body sits ~6 px right of centre in both sets (glass centre x70.5 vs 64), leaving a clear glass strip right of the fluid on south",
+   "South collar runs to x126 of 128"
+  ],
+  "outside_art": "CompBactaImmersion draws the fluid bar with rotation=Rot4.North, so on an east/west tank the 0.55x1.45 column stands across the 1-cell-tall body and overflows it; this is code, not art",
+  "evidence": "/mnt/d/ClaudeWork/scratch/bacta_art_1/judge2/"
+ }
+}

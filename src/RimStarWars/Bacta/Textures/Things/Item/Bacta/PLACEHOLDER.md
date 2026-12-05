@@ -1,14 +1,12 @@
-# PLACEHOLDER ART — replace under BACTA_TANK_ART_1
+# PLACEHOLDER ART — what is left to replace under BACTA_TANK_ART_1
 
-`RSW_Bacta.png` (128x128) was generated procedurally (PIL) to unblock
-BACTA_TANK_CORE_1. It is a flat metal canister with a pale-blue fill line. Not
-finished art.
+`RSW_Bacta.png` (128x128) is finished art since 2026-12-05: the artpipe render `bacta_canister`, kept by a delegated
+judge (`infrastructure/state/delegated/2026-12-05/BACTA_TANK_ART_1.json`). `RSW_BactaPatch.png` is the artpipe render
+`phfix_RSW_BactaPatch_b`, installed by the bulk accept of 2026-10-18.
 
-`RSW_BactaPatch.png` and `RSW_BactaSpray.png` (128x128 each) were generated
-the same way, this session, to unblock BACTA_SIDE_ITEMS_1: an adhesive
-dressing and an aerosol canister, both carrying the same pale-blue fill
-colour as the fluid. Not finished art — same art-acceptance item as the rest
-of this mod's textures.
+`RSW_BactaSpray.png` (128x128) is still the procedural (PIL) placeholder drawn for BACTA_SIDE_ITEMS_1: an aerosol
+canister in the fluid's pale blue. Its render was cut by the judge (a household trigger-spray bottle); the redraw
+waits on the route recorded on BACTA_TANK_ART_1.
 
 ## Constraints the real art must keep
 
