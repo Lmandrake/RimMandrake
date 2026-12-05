@@ -365,7 +365,7 @@ def ticket_argv(b, tip):
     title = ("Read outside-review branch %s at tip %s: %s. Run the changed test on Archmagi on the real code and on a "
              "planted fault. Then land the change with ./publish, or refuse it, and commit "
              "%s/%s.txt holding the one line 'landed %s' or 'refused %s'"
-             % (b["branch"], tip, b["why"][:600], RECEIPTS, tip, b["branch"], b["branch"]))
+             % (b["branch"], tip, b["why"][:600], RECEIPTS, tip, b["branch"], b["branch"]))  # cut-ok: a title; git diff of the branch holds every path
     return ["file", ticket_id(tip), "--for", SEAT, "--kind", "task", "--title", title,
             "--effect", "cmd:python3 src/RimMandrake/rimflow/outside_review_lander.py settled %s %s" % (b["branch"], tip),
             "--caused-by", LANDER_ITEM, "--independent", "each outside-review tip is read on its own",
@@ -525,7 +525,7 @@ def tick(root=None, apply=False, fx=None, now=None):
                 filed[key] = {"at": now, "id": ticket_id(tip)}
                 b["ticket"] = ticket_id(tip)
                 continue
-            b["ticket_refused"] = " ".join((said or "").split())[:300]
+            b["ticket_refused"] = " ".join((said or "").split())
             if key in named:      # this tip's line is written already (by this rule or by the rule before tickets)
                 continue
             fx.get("need", _need)(

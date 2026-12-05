@@ -154,7 +154,8 @@ WAKE = "wake. Fresh CONDUCTOR"    # the fresh-launch prompt: nobody typed it (th
 def launch_count(cmd):
     """-> the launch commands written in one Bash command (the review's rule: one per occurrence, not --dry-run or
     --help; the command cut at 3,000 characters as the review's extract.py cut it)."""
-    return sum(1 for m in LAUNCH.finditer(cmd[:3000]) if "--dry-run" not in m.group(2) and "--help" not in m.group(2))
+    head = cmd[:3000]   # cut-ok: the review's own rule (extract.py kept 3,000 characters), so the counts compare
+    return sum(1 for m in LAUNCH.finditer(head) if "--dry-run" not in m.group(2) and "--help" not in m.group(2))
 
 
 def window(path, peers, since=None, until=None):
