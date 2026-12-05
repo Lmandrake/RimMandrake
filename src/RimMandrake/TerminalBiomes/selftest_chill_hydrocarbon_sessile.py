@@ -55,7 +55,7 @@ shipped = V.hydrocarbon_life_checks(stats=st)
 check("shipped: no Chill life is food for us", not shipped, "%d findings, read %s" % (len(shipped), st))
 st2 = {}
 sess = V.sessile_checks(stats=st2)
-check("shipped: the Oddu never moves and shows one picture", not sess, "%d findings, read %s" % (len(sess), st2))
+check("shipped: the Oddu and the Tarnn never move and show one picture", not sess, "%d findings, read %s" % (len(sess), st2))
 
 ODDU_STATS = "      <MarketValue>9</MarketValue>\n      <Mass>0.7</Mass>"
 HC = '      <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />'
@@ -88,6 +88,17 @@ MUTANTS = [
      "Graphic_Multi"),
     ("oddu facing not pinned", "sess", "ThingDefs_Races/RM_TheChillFloorLife.xml",
      "<useFixedRotation>true</useFixedRotation>", "", "pin its facing"),
+    ("tarnn snake body", "sess", "ThingDefs_Races/RM_TheChillFloorLife.xml", "<body>RM_SessileLattice</body>",
+     "<body>Snake</body>", "RM_Tarnn body Snake"),
+    ("tarnn moves", "sess", "ThingDefs_Races/RM_TheChillFloorLife.xml",
+     "as a colony\"; it never moves as a whole. -->\n      <MoveSpeed>0</MoveSpeed>",
+     "as a colony\"; it never moves as a whole. -->\n      <MoveSpeed>0.3</MoveSpeed>", "RM_Tarnn MoveSpeed 0.3"),
+    ("tarnn walks with traders", "sess", "ThingDefs_Races/RM_TheChillFloorLife.xml",
+     "<!-- No tradeTags: a pawn that never moves cannot walk with a trader's caravan. -->\n    <modExtensions>\n      <li Class=\"RimMandrake.TerminalBiomes.RM_HydrocarbonLife\" />\n      <li Class=\"RimMandrake.TerminalBiomes.RM_Sessile\" />\n    </modExtensions>\n  </ThingDef>\n\n  <PawnKindDef ParentName=\"AnimalKindBase\">\n    <defName>RM_Tarnn",
+     "<tradeTags><li>AnimalUncommon</li></tradeTags>\n    <modExtensions>\n      <li Class=\"RimMandrake.TerminalBiomes.RM_HydrocarbonLife\" />\n      <li Class=\"RimMandrake.TerminalBiomes.RM_Sessile\" />\n    </modExtensions>\n  </ThingDef>\n\n  <PawnKindDef ParentName=\"AnimalKindBase\">\n    <defName>RM_Tarnn",
+     "RM_Tarnn has tradeTags"),
+    ("tarnn loses the lichen colony", "sess", "ThingDefs_Races/RM_TheChillFloorLife.xml",
+     "the way a lichen is two lives in one", "the way a fungus is", "lichen"),
     ("oddu lying marker gone", "sess", "ThingDefs_Races/RM_TheChillFloorLife.xml",
      '<li Class="RimMandrake.TerminalBiomes.RM_Sessile" />', "", "RM_Sessile"),
 ]

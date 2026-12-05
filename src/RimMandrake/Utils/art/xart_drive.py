@@ -695,12 +695,14 @@ def cmd_wire(a) -> int:
 # ---------------------------------------------------------------------------------------------------------- faces
 FACE_KINDS = {   # kind -> (the one picture's view, the facings to draw); a west-facing picture's mirror is the east
     "RM_Fessu": ("east", ["south", "north"]), "RM_Hesuun": ("east", ["south", "north"]),
-    "RM_Krellik": ("east", ["south", "north"]), "RM_Oddu": ("east", ["south", "north"]),
+    "RM_Krellik": ("east", ["south", "north"]),
     "RM_Oovanam": ("east", ["south", "north"]), "RM_Oovu": ("east", ["south", "north"]),
-    "RM_Tarnn": ("east", ["south", "north"]), "RM_Zhiil": ("east", ["south", "north"]),
+    "RM_Zhiil": ("east", ["south", "north"]),
     "RSW_Moornak": ("west", ["south", "north"]), "RSW_Onnik": ("west", ["south", "north"]),
     "RSW_SandStalker": ("west", ["south", "north"]), "RM_Tarruq": ("south", ["east"]),
 }
+# Not here, on purpose: RM_Oddu and RM_Tarnn draw no facings (owner, 2026-12-05: "No facings", "Facings here make no
+# sense"); their kinds pin one facing (useFixedRotation) and the census owes them nothing.
 # How a later version of a refused owed facing is drawn (faces-file --from-verdict). "draw" (the default): a new picture
 # from the one picture as canon_reference. "previous": an edit of the refused render of the same facing (derive_from),
 # for a set whose renders were right but for a named fault. "master": an edit of the one picture itself (reference),
@@ -709,8 +711,8 @@ FACE_KINDS = {   # kind -> (the one picture's view, the facings to draw); a west
 # and the other facings derived from it, for a one picture that is not owner-kept and that the judge's demands contradict
 # (the one picture stays, unused once the kind turns). Oddu: v1 and v2 drew rock; the v3 edits of the one picture drew
 # its shell, and the judge then refused them for what the one picture itself lacks (the jelly sac, an outline, an
-# earthly scallop): owedfaces_20261205.
-FACE_REDRAW_FROM = {"RM_Hesuun": "previous", "RM_Oddu": "whole"}
+# earthly scallop): owedfaces_20261205; the owner then ruled it has no facings at all (2026-12-05), so it left this map.
+FACE_REDRAW_FROM = {"RM_Hesuun": "previous"}
 # What the one picture shows where the def's words led the earlier draws away from it.
 FACE_NOTES = {
     "RM_Hesuun": ("THE ACCEPTED PICTURE SHOWS NO LEGS. The hesuun has no legs, feet, hooves or pillars of any kind: "
@@ -720,8 +722,6 @@ FACE_NOTES = {
     "RSW_SandStalker": ("THE ACCEPTED PICTURE WINS OVER THE WORDS: it is a lean, deep-chested, greyhound-like dark-purple "
                         "hunter with thin straight legs. Its shoulders are only the modest ridge the side view shows; "
                         "never bulging gorilla shoulders, deltoids or upper arms. Same height as the side view."),
-    "RM_Oddu": ("The oddu never moves: ONE frost-white two-valve shell with radial ribs and its sac of clear jelly, the "
-                "same shell, sac and size in every view; not a rock, not a lump, not an Earth seashell, no outline."),
 }
 FACE_PROMPT = ("Draw the SAME individual animal as the attached reference image (its accepted {view} view): same anatomy, "
                "same proportions, same colours and markings, same size on the canvas, seen from the view this job asks "

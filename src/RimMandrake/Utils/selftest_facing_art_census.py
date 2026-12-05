@@ -53,6 +53,8 @@ DEFS = """<?xml version="1.0" encoding="utf-8"?>
     <lifeStages>%(child)s</lifeStages></PawnKindDef>
   <PawnKindDef ParentName="FxBase"><defName>Fx_NoInherit</defName><race>Fx_NoInherit</race>
     <lifeStages Inherit="False">%(child)s</lifeStages></PawnKindDef>
+  <PawnKindDef><defName>Fx_OneView</defName><race>Fx_OneView</race><useFixedRotation>true</useFixedRotation>
+    <lifeStages>%(oneview)s</lifeStages></PawnKindDef>
   <PawnKindDef><defName>Fx_West</defName><race>Fx_West</race>
     <lifeStages>%(west)s<li><stationaryGraphicData><texPath>A/Still</texPath>
       <graphicClass>Graphic_Single</graphicClass></stationaryGraphicData></li></lifeStages>
@@ -63,7 +65,8 @@ DEFS = """<?xml version="1.0" encoding="utf-8"?>
        "unwired": stage("Graphic_Single", "A/Unwired"), "owed": stage("Graphic_Single", "A/Owed"),
        "partial": stage("Graphic_Single", "A/Partial"), "gap": stage("Graphic_Multi", "A/Gap"),
        "vanilla": stage("Graphic_Single", "Things/Building/Vanilla"),
-       "child": stage("Graphic_Multi", "A/Wired"), "west": stage("Graphic_Single", "A/West")}
+       "child": stage("Graphic_Multi", "A/Wired"), "west": stage("Graphic_Single", "A/West"),
+       "oneview": stage("Graphic_Single", "A/OneView")}
 
 
 def fixture():
@@ -86,11 +89,13 @@ def fixture():
         png(tex, "A/West_south")
         png(tex, "A/West_west")
         png(tex, "A/Still")
+        png(tex, "A/OneView")
+        png(tex, "A/OneView_south")
         for f in ("south", "east"):
             png(tex, "A/Alt_" + f)
         rows, stats = F.census(src)
         cls = {(r["kindDef"], r["slot"]): r["class"] for r in rows}
-        check("reads every non-abstract kind", stats["kinds"] == 9, stats)
+        check("reads every non-abstract kind", stats["kinds"] == 10, stats)
         check("Multi with full facings is clean", cls.get(("Fx_Wired", "lifeStage[0]/bodyGraphicData")) is None, cls)
         check("Single + drawn facings is UNWIRED",
               cls.get(("Fx_Unwired", "lifeStage[0]/bodyGraphicData")) == "UNWIRED", cls)
@@ -114,6 +119,9 @@ def fixture():
         check("a still pose on one picture is not owed",
               ("Fx_West", "lifeStage[1]/stationaryGraphicData") in cls
               and cls[("Fx_West", "lifeStage[1]/stationaryGraphicData")] is None, cls)
+        check("a kind the engine pins to one facing (useFixedRotation) owes no facings",
+              ("Fx_OneView", "lifeStage[0]/bodyGraphicData") in cls
+              and cls[("Fx_OneView", "lifeStage[0]/bodyGraphicData")] is None, cls)
         check("an alternate graphic takes the adult body's class",
               cls.get(("Fx_West", "alternateGraphics[0]")) == "UNWIRED", cls)
         check("an alternate's swimmingTexPath is censused",

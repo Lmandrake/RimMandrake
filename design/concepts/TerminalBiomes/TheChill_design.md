@@ -187,7 +187,9 @@ mirror beginning to turn toward the noise.
   drifting edge-on. The krellik, a crab in frost plates regrown nightly. The oddu, a bivalve that never moves and
   opens with the aurora and closes when it fades. The oovu, a bell riding high in the fuel. The heemin, *"visible only as distortion."* The
   oovanam, soot-dark, leaving a clean wake through pale dust. The zhiil, hand-long, black, thrashing. The iliss,
-  a wire eel on the ground currents. The tarnn, a lattice that might be a plant. Every one of them can be caught
+  a wire eel on the ground currents. The tarnn, a lattice that might be a plant, that never moves as a whole: *"a fascinating fusion of
+  traditional biochemistry and hydrocarbon-based chemistry living like a lichen in harmony as a colony"* (his words,
+  2026-12-05). Every one of them can be caught
   on a line from the beach, and by his ruling of 2026-09-26 every catch is alive down here.
 - **The ship paints a ring.** *"Warm bloom, both edges"* (his card, 2026-09-27). Around a heat plume the
   stillbloom and its kin flower in the outer ring while the innermost cells boil bare. *"A parked ship therefore

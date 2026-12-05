@@ -453,7 +453,7 @@ def hydrocarbon_life_checks(defs_dir=None, doc=None, stats=None, rut_catch=None)
 # Owner, 2026-12-05: the Oddu "is a bivalve that never moves ... No facings ... No snake body"; the Tarnn the same
 # (one picture from every direction). Both stand still, show one picture from every direction, and the Oddu shows an
 # open and a closed picture by its state.
-SESSILE = ("RM_Oddu",)
+SESSILE = ("RM_Oddu", "RM_Tarnn")
 SESSILE_EXT = "RimMandrake.TerminalBiomes.RM_Sessile"
 
 
@@ -531,6 +531,13 @@ def sessile_checks(defs_dir=None, stats=None):
                         bad.append("%s alternate %s %s.png missing" % (name, tag, t))
         if name == "RM_Oddu" and d.find("modExtensions/li[@Class='%s']" % SHELL_EXT) is None:
             bad.append("RM_Oddu lacks the %s extension (open/closed picture by state)" % SHELL_EXT)
+        if name == "RM_Tarnn":
+            # Owner, 2026-12-05: "a fascinating fusion of traditional biochemistry and hydrocarbon-based chemistry
+            # living like a lichen in harmony as a colony"; the lines he kept stay.
+            desc = (d.findtext("description") or "").lower()
+            for want in ("lichen", "harmony", "colony", "hydrocarbon", "never been seen to move as a whole"):
+                if want not in desc:
+                    bad.append("RM_Tarnn description lacks %r (the owner's lichen colony, 2026-12-05)" % want)
     if stats is not None:
         stats.update(stages=n_stages, textures=n_tex)
     return bad

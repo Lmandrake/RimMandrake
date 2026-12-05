@@ -25,7 +25,10 @@ PARTIAL  Graphic_Single, some facing PNG exists beside texPath but not a front a
          wiring it would show a wrong side. Art owed, like OWED.
 OWED     Graphic_Single, <texPath>.png is ours, and no facing PNG beside it: one picture only.
          (A Single on a vanilla/DLC texture is not ours to draw and is not classed; nor is a
-         stationaryGraphicData on one picture -- a still pose -- unless its facings are drawn.)
+         stationaryGraphicData on one picture -- a still pose -- unless its facings are drawn.
+         Nor is a kind with useFixedRotation true: the engine draws it from one facing only
+         (PawnRotator), so a facing would never be seen; owner 2026-12-05 on the Oddu and the
+         Tarnn, "No facings".)
 MULTI_GAP Graphic_Multi whose texPath has facing art in our tree but no _south or no side: the
          engine fills the hole from another facing (a missing east shows the north view sideways).
          A Multi texPath with no facing of ours at all is vanilla/DLC art and is not judged.
@@ -151,6 +154,9 @@ def census(src_root=None):
                                         if _txt(n, "race")), None)
         where = _owner_file(k, by_name, "lifeStages")
         stages = _list(k, by_name, "lifeStages")
+        fixed = (_txt(k, "useFixedRotation") or next((_txt(n, "useFixedRotation") for n in _chain(k, by_name)
+                                                       if _txt(n, "useFixedRotation")), "") or "").strip().lower() == "true"
+        n0 = len(rows)
         for i, li in enumerate(stages):
             for fld in GRAPHIC_FIELDS:
                 g = li.find(fld)
@@ -172,6 +178,10 @@ def census(src_root=None):
                 rows.append(_row(dn, race, "alternateGraphics[%d]/swimming" % i, li, alt_file,
                                  tex_dirs, tex=_txt(li, "swimmingTexPath"),
                                  gclass=adult["swimmingGraphicData"]))
+        if fixed:
+            for r in rows[n0:]:
+                if r["graphicClass"] == "Graphic_Single" and r["class"] in ("OWED", "PARTIAL"):
+                    r["class"] = None   # one view by the engine's own pin: a choice, not a debt
     return rows, {"files": nfiles, "kinds": len(by_def), "textureDirs": len(tex_dirs)}
 
 

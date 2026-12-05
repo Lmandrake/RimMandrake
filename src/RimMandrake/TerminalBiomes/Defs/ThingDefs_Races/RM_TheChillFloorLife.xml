@@ -287,7 +287,7 @@
     <label>oddu</label>
     <description>Kin to the rime nodule and the reason anyone fishes this shore: a fist-sized shell-thing that sits in the fuel and draws propane out of its surroundings into a sac of clear jelly. The shell is frost-white and closes when the aurora fades. It has never once been seen to move.</description>
     <statBases>
-      <!-- RACES_AUDIT_INHERITED_40_NO_LEATHERDEF 2026-10-26: inherited vanilla LeatherAmount 40 with no leatherDef, so it butchered to nothing (Pawn.ButcherProducts reads only race.leatherDef). Body size 0.15: a small snake-bodied swimmer or floor-dweller; owner card 2026-10-26 "Only big fish drop it" (fishskin from about 0.5 up), so meat only, LeatherAmount 0 like the small birds. -->
+      <!-- RACES_AUDIT_INHERITED_40_NO_LEATHERDEF 2026-10-26: inherited vanilla LeatherAmount 40 with no leatherDef, so it butchered to nothing (Pawn.ButcherProducts reads only race.leatherDef). Body size 0.15: a fist-sized bivalve; owner card 2026-10-26 "Only big fish drop it" (fishskin from about 0.5 up), so no leather, LeatherAmount 0 like the small birds. -->
       <LeatherAmount>0</LeatherAmount>
       <!-- Owner, 2026-12-05: "a bivalve that never moves". -->
       <MoveSpeed>0</MoveSpeed>
@@ -611,11 +611,12 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Tarnn</defName>
     <label>tarnn</label>
-    <description>A colony, not a creature — or a creature that grew like a colony. A branching lattice of clear crystal the size of a bucket, half of it frozen hydrocarbon and half of it something alive threaded through the crystal, growing a hand's width every night from the fuel snow and fracturing back when the aurora is weak. Nobody has decided which side of the line it stands on. It has never been seen to move as a whole, only to grow and to break.</description>
+    <description>A colony, not a creature — or a creature that grew like a colony. A branching lattice of clear crystal the size of a bucket, half of it frozen hydrocarbon and half of it something alive threaded through the crystal, growing a hand's width every night from the fuel snow and fracturing back when the aurora is weak. Two chemistries share it: ordinary life like ours, and the hydrocarbon life of the fuel sea, living together in harmony as one colony, the way a lichen is two lives in one. Nobody has decided which side of the line it stands on. It has never been seen to move as a whole, only to grow and to break.</description>
     <statBases>
-      <!-- RACES_AUDIT_INHERITED_40_NO_LEATHERDEF 2026-10-26: inherited vanilla LeatherAmount 40 with no leatherDef, so it butchered to nothing (Pawn.ButcherProducts reads only race.leatherDef). Body size 0.3: a small snake-bodied swimmer or floor-dweller; owner card 2026-10-26 "Only big fish drop it" (fishskin from about 0.5 up), so meat only, LeatherAmount 0 like the small birds. -->
+      <!-- RACES_AUDIT_INHERITED_40_NO_LEATHERDEF 2026-10-26: inherited vanilla LeatherAmount 40 with no leatherDef, so it butchered to nothing (Pawn.ButcherProducts reads only race.leatherDef). Body size 0.3: a small lattice colony on the floor; owner card 2026-10-26 "Only big fish drop it" (fishskin from about 0.5 up), so meat only, LeatherAmount 0 like the small birds. -->
       <LeatherAmount>0</LeatherAmount>
-      <MoveSpeed>0.3</MoveSpeed>
+      <!-- Owner, 2026-12-05: "living like a lichen in harmony as a colony"; it never moves as a whole. -->
+      <MoveSpeed>0</MoveSpeed>
       <MarketValue>12</MarketValue>
       <ComfyTemperatureMin>-150</ComfyTemperatureMin>
       <ComfyTemperatureMax>-30</ComfyTemperatureMax>
@@ -635,11 +636,17 @@
     <race>
       <!-- Hydrocarbon life is inedible to us (owner, 2026-12-05): it butchers to refinery feedstock, never Meat_*. -->
       <specificMeatDef>RM_HydrocarbonFlesh</specificMeatDef>
-      <body>Snake</body>
+      <!-- No snake body (owner, 2026-12-05, as for the Oddu): a lattice that grows from the fuel snow, never moves, never
+           eats, never rests; it stands still under our own sessile think trees (its dormancy and roused zap are comps). -->
+      <body>RM_SessileLattice</body>
+      <doesntMove>true</doesntMove>
+      <alwaysAwake>true</alwaysAwake>
+      <needsRest>false</needsRest>
+      <thinkTreeMain>RM_SessileStill</thinkTreeMain>
+      <thinkTreeConstant>RM_SessileStillConstant</thinkTreeConstant>
       <baseBodySize>0.3</baseBodySize>
       <baseHealthScale>0.7</baseHealthScale>
-      <baseHungerRate>0.05</baseHungerRate>
-      <foodType>OmnivoreAnimal</foodType>
+      <foodType>None</foodType>
       <predator>false</predator>
       <trainability>None</trainability>
       <lifeExpectancy>25</lifeExpectancy>
@@ -682,11 +689,10 @@
       </li>
       <li Class="RimMandrake.DivingInteraction.CompProperties_TarnnRoused" />
     </comps>
-    <tradeTags>
-      <li>AnimalUncommon</li>
-    </tradeTags>
+    <!-- No tradeTags: a pawn that never moves cannot walk with a trader's caravan. -->
     <modExtensions>
       <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />
+      <li Class="RimMandrake.TerminalBiomes.RM_Sessile" />
     </modExtensions>
   </ThingDef>
 
@@ -697,6 +703,9 @@
     <combatPower>6</combatPower>
     <wildGroupSize>1</wildGroupSize>
     <ecoSystemWeight>0.15</ecoSystemWeight>
+    <!-- One picture from every direction (owner, 2026-12-05: "Facings here make no sense"). -->
+    <useFixedRotation>true</useFixedRotation>
+    <fixedRotation>South</fixedRotation>
     <lifeStages>
       <li>
         <bodyGraphicData>
