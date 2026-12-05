@@ -169,7 +169,7 @@ def simulate(case, kind="live_game"):
          patch.object(DH, "carry_session", return_value="fixture transcript"), \
          patch.object(GL, "query", side_effect=lambda _: {"mine": True, "generation": game_generation}), \
          patch.object(JB.LiveEvidence, "identity", identity), \
-         patch.object(scene_world, "RealBridge", side_effect=lambda _: Bridge()), \
+         patch.object(scene_world, "bridge", side_effect=lambda _: Bridge()), \
          patch.object(scene_world.RealWorld, "picture_path",
                       side_effect=lambda folder, name: os.path.join(folder, name + ".png")), \
          patch.object(RCON, "status", return_value="UNTESTED" if case == "advisory" else "CALIBRATED"), \

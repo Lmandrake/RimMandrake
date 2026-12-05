@@ -112,6 +112,194 @@ class RealBridge(object):
             self.S = None
 
 
+# The relay: WSL2 in NAT mode refuses 127.0.0.1:<bridge port>, and only python.exe reaches the game. A WSL tool that needs
+# a few bridge calls (judge_beside's live look) keeps its own interpreter and sends each call through one python.exe child
+# that holds a RealBridge (item RIMMANDRAKE_ROUTE_LIVE_LOOK_TO_BRIDGE_FROM_WSL). One JSON line each way, marked, so a
+# stray print in the child is never read as an answer.
+RELAY_MARK = b"RMRELAY "
+# budget: danger=a python.exe that never starts or never connects holds the look and its game; the child's own connect
+# budget: is bounded by the client, so this only ends a child that hangs before its first line
+RELAY_START_S = 120.0
+# budget: danger=a relay child that hangs inside a call holds the look; the child's own call ends at CALL_TIMEOUT_S, so
+# budget: this guard fires only when the child itself is stuck
+RELAY_CALL_S = CALL_TIMEOUT_S + 60.0
+_CROSS = ("RM_HOST_GUARD_GEN", "RM_HOST_GUARD_GAME", "RIMFLOW_SEAT", "RM_DRIVER_PID", "RM_DATA_ROOT/p")
+_GAME_KEYS = ("RM_GAME_INSTANCE", "RIMFLOW_DRIVER_LOCK", "GABP_SERVER_PORT", "GABP_TOKEN", "RM_GAME_USERDATA", "RM_GAME_LOGDIR")
+
+
+def bridge(letter):
+    """-> the bridge to the named game for this interpreter: the socket on Windows, the python.exe relay elsewhere."""
+    return RealBridge(letter) if os.name == "nt" else RelayBridge(letter)
+
+
+def relay_env(letter, base=None):
+    """The environment of the python.exe relay child: aimed at the named game, with the take it drives under (the
+    generation, the seat, the driver pid, the data root) named in WSLENV so that it crosses to Windows."""
+    gi = _import("game_instance", HERE)
+    env = dict(os.environ if base is None else base)
+    if letter == gi.DEFAULT:
+        for k in _GAME_KEYS:
+            env.pop(k, None)
+    else:
+        env.update(gi.env(letter))
+    have = [w for w in env.get("WSLENV", "").split(":") if w and (w.split("/")[0] in env or w.split("/")[0] not in _GAME_KEYS)]
+    names = [w.split("/")[0] for w in have]
+    for k in _CROSS:
+        if k.split("/")[0] in env and k.split("/")[0] not in names:
+            have.append(k)
+    env["WSLENV"] = ":".join(have)
+    return env
+
+
+def _relay_argv(letter):
+    script = os.path.abspath(__file__)
+    try:
+        script = subprocess.run(["wslpath", "-w", script], capture_output=True, text=True,
+                                timeout=time_budget.CALL_S).stdout.strip() or script
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return ["python.exe", script, "relay", str(letter)]
+
+
+class RelayBridge(object):
+    """RealBridge's call() and close(), answered by a python.exe child that holds the socket. A call the child could not
+    answer is ReplyLost (sent, outcome unknown); a refusal or an answered error is CallFailed, as in RealBridge."""
+
+    def __init__(self, letter, argv=None, env=None, start_s=RELAY_START_S, call_s=RELAY_CALL_S):
+        self.letter, self.start_s, self.call_s = letter, start_s, call_s
+        self.argv = argv or _relay_argv(letter)
+        self.env = env if env is not None else relay_env(letter)
+        self.P, self._buf = None, b""
+        self._open()
+
+    def _open(self):
+        try:
+            self.P = subprocess.Popen(self.argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, env=self.env, bufsize=0)
+        except OSError as e:
+            self.P = None
+            raise Fault("NO_GAME", detail="the bridge relay (python.exe) could not start: %s" % e)
+        self._buf = b""
+        first = self._read(self.start_s)
+        if first is None or "ready" not in first:
+            why = (first or {}).get("detail") or (first or {}).get("msg") or "the relay gave no ready line"
+            name = (first or {}).get("name") or "NO_GAME"
+            self._kill()
+            raise Fault(name, detail="the bridge relay (python.exe) did not reach the game: %s" % why)
+
+    def _read(self, wait_s):
+        """-> the next marked message, or None when the child ended or the wait ran out."""
+        import select
+        end = time.time() + wait_s
+        fd = self.P.stdout.fileno()
+        while True:
+            while b"\n" in self._buf:
+                line, self._buf = self._buf.split(b"\n", 1)
+                line = line.rstrip(b"\r")
+                if line.startswith(RELAY_MARK):
+                    try:
+                        return json.loads(line[len(RELAY_MARK):].decode("utf-8"))
+                    except ValueError:
+                        continue
+            left = end - time.time()
+            if left <= 0:
+                return None
+            ready, _, _ = select.select([fd], [], [], left)
+            if not ready:
+                return None
+            chunk = os.read(fd, 65536)
+            if not chunk:
+                return None
+            self._buf += chunk
+
+    def _kill(self):
+        if self.P is not None:
+            try:
+                self.P.kill()
+                self.P.wait(timeout=10)
+            except (OSError, subprocess.SubprocessError):
+                pass
+        self.P = None
+
+    def call(self, tool, args):
+        if self.P is None or self.P.poll() is not None:
+            self._kill()
+            self._open()
+        try:
+            self.P.stdin.write(json.dumps({"op": "call", "tool": tool, "args": args}).encode("utf-8") + b"\n")
+            self.P.stdin.flush()
+        except OSError as e:
+            self._kill()
+            raise CallFailed("%s: the bridge relay took no call: %s" % (tool, e))
+        ans = self._read(self.call_s)
+        if ans is None:
+            self._kill()                                   # a relay that did not answer is never used again
+            raise ReplyLost("%s: the bridge relay gave no reply" % tool)
+        if "ok" in ans:
+            if not isinstance(ans["ok"], dict):
+                raise CallFailed("%s: the reply is not an object: %r" % (tool, ans["ok"]))
+            return ans["ok"]
+        kind, msg = ans.get("error"), ans.get("msg") or ""
+        if kind == "CallFailed":
+            raise CallFailed(msg)
+        if kind == "Fault":
+            raise Fault(ans.get("name") or "COULD_NOT_LOOK", detail=ans.get("detail") or msg)
+        raise ReplyLost(msg or "%s: the bridge relay lost the reply" % tool)
+
+    def close(self):
+        if self.P is None:
+            return
+        try:
+            self.P.stdin.write(b'{"op": "close"}\n')
+            self.P.stdin.flush()
+            self.P.stdin.close()
+            self.P.wait(timeout=30)
+        except (OSError, subprocess.SubprocessError):
+            pass
+        self._kill()
+
+
+def serve_relay(letter, inp, out):
+    """The python.exe half: one RealBridge to the named game, one call per input line, until close or end of input."""
+    def send(obj):
+        out.write(RELAY_MARK + json.dumps(obj).encode("utf-8") + b"\n")
+        out.flush()
+    try:
+        b = RealBridge(letter)
+    except Fault as e:
+        send({"error": "Fault", "name": e.name, "detail": e.detail})
+        return 2
+    send({"ready": True})
+    try:
+        for line in iter(inp.readline, b""):
+            try:
+                msg = json.loads(line.decode("utf-8"))
+            except ValueError:
+                continue
+            if msg.get("op") == "close":
+                break
+            try:
+                send({"ok": b.call(msg.get("tool"), msg.get("args") or {})})
+            except CallFailed as e:
+                send({"error": "CallFailed", "msg": str(e)})
+            except Fault as e:
+                send({"error": "Fault", "name": e.name, "detail": e.detail})
+            except Exception as e:  # noqa: BLE001  (ReplyLost, or a fault mid-call: the outcome is not known)
+                send({"error": "ReplyLost", "msg": "%s: %s" % (type(e).__name__, e)})
+    finally:
+        b.close()
+    return 0
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if len(argv) == 2 and argv[0] == "relay":
+        out = os.fdopen(os.dup(sys.stdout.fileno()), "wb", buffering=0)
+        sys.stdout = sys.stderr                  # a print in the client never reaches the relay's channel
+        return serve_relay(argv[1], sys.stdin.buffer, out)
+    sys.stderr.write("usage: python.exe scene_world.py relay <game>\n")
+    return 2
+
+
 class RealWorld(object):
     sleep = staticmethod(time.sleep)
     clock = staticmethod(time.time)
@@ -358,3 +546,7 @@ class RealWorld(object):
                     if r.get("run") == run:
                         out.append(r)
         return sorted(out, key=lambda r: r["seq"])
+
+
+if __name__ == "__main__":
+    sys.exit(main())

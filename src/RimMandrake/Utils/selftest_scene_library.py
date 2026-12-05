@@ -513,6 +513,18 @@ def test_wsl_calls_pass_no_shell():
 t_wsl_calls_pass_no_shell = test_wsl_calls_pass_no_shell
 
 
+def test_wsl_reaches_the_bridge_through_a_relay():
+    """WSL2 in NAT mode refuses the bridge's 127.0.0.1 port, so a WSL tool's calls go through one python.exe child that
+    holds the socket (scene_world.RelayBridge); judge_beside's live look ended NO_GAME on Archmagi without it (2026-12-04).
+    The cases are in selftest_bridge_relay.py, against a fake socket half in the relay child."""
+    import selftest_bridge_relay as R
+    for t in R.TESTS:
+        t()
+
+
+t_wsl_reaches_the_bridge_through_a_relay = test_wsl_reaches_the_bridge_through_a_relay
+
+
 def test_accept_ignores_the_mod_ledger_a_lease_renews():
     """ExplosiveKnockback 0.2.0 visit 2: the live driver holds the mod ledger, and its lease program appends lease.renew to
     design/concepts/<Mod>/ledger/HOLDER.<run>.jsonl and rewrites ledger/views/ every 20 minutes, so all nine accepts were
@@ -1361,7 +1373,7 @@ def main():
               test_run_lost_reply_is_recovered_by_request_id, test_raw_undeclared_tool_marks_the_process_and_a_new_session_carries_it,
               test_accept_refuses_a_dirty_tree_and_an_older_layer, test_explore_run_is_explored,
               test_help_prints_ten_names_and_each_built_page_matches_its_signature]
-    more = [t_wsl_calls_pass_no_shell, t_a_refusal_changes_nothing, t_accept_game_names_the_free_game, t_accept_ignores_the_mod_ledger, test_open_refuses_owner_hold_under_an_inherited_take,
+    more = [t_wsl_calls_pass_no_shell, t_wsl_reaches_the_bridge_through_a_relay, t_a_refusal_changes_nothing, t_accept_game_names_the_free_game, t_accept_ignores_the_mod_ledger, test_open_refuses_owner_hold_under_an_inherited_take,
             test_run_unreadable_thing_target_stops_as_unknown, test_run_lost_reply_passes_the_pending_guard,
             test_run_true_at_start_plays_no_tick, test_run_limit_is_not_a_hit, test_fake_run_limit_before_first_track_sample, test_run_dead_member_stays_in_group_as_gone,
             test_run_stalled_clock_is_cancelled, test_run_bind_refusal_is_by_name, test_raw_refuses_unknown_tool, test_raw_refuses_bad_args,

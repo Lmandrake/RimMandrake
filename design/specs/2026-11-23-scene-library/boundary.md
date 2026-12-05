@@ -41,6 +41,9 @@ has a test of its name in `src/RimMandrake/Utils/selftest_scene_library.py`, aga
 - **Session close uses the companion's 60 s writer drain limit.** A blocked writer can keep the session in `closing`.
   If the stage is still `closing` at the end of the wait, close reports `CLOSE_INCOMPLETE`.
 - **A bridge call: 600 s**, the hang guard of the older layers. Danger: a game on a stalled frame.
+- **The relay's start: 120 s; a relay call: 660 s.** Danger: a python.exe child that hangs before its first line or inside
+  a call holds the look and its game. A measured start with no game up took about 5 s (2026-12-04); the call guard is
+  the bridge call's 600 s plus 60 s, so it fires only when the child itself is stuck.
 
 ## DOES NOT SURVIVE (not promised)
 
@@ -95,6 +98,12 @@ has a test of its name in `src/RimMandrake/Utils/selftest_scene_library.py`, aga
 - **wsl-calls-pass-no-shell.** On Windows, each call that the library makes into the WSL clone (git, `wslpath`, the lock
   holder) runs its program by `wsl.exe --exec`. The login shell never reads an argument, so a pathspec or a purpose with
   shell characters reaches the program whole (`test_wsl_calls_pass_no_shell`).
+- **wsl-reaches-the-bridge-through-a-relay.** WSL2 in NAT mode refuses the bridge's 127.0.0.1 port. On WSL,
+  `scene_world.bridge(game)` sends each call through one python.exe child that holds the socket (`RelayBridge`); on
+  Windows it is the socket itself. The child answers a call, an answered error (CallFailed), a lost reply (ReplyLost) or
+  a game it could not reach (`NO_GAME` at open); a stray print in the child is not read as an answer; a child that does
+  not answer within the hang guard is ended and the call is ReplyLost; the take crosses to the child through WSLENV
+  (`selftest_bridge_relay.py`, item RIMMANDRAKE_ROUTE_LIVE_LOOK_TO_BRIDGE_FROM_WSL).
 - **explore-is-stamped.** Each receipt of a run from `explore` carries EXPLORED.
 - **close-puts-back.** Close puts back the session record, the calm and the lock after a normal end and after an error.
   It holds the take while it waits for the companion session to report `closed` or `aborted`. If the wait fails, close

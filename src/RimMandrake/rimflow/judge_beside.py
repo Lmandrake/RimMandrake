@@ -2661,7 +2661,9 @@ def live_look(root, mod, commit, model, runner, game, scene, *, take=None):
     store = look_store()
     os.makedirs(store, mode=0o700, exist_ok=True)
     try:
-        bridge = scene_world.RealBridge(g)
+        # WSL python cannot reach the game's socket (NAT mode): scene_world.bridge sends the calls through a python.exe
+        # relay there, and the socket itself on Windows (RIMMANDRAKE_ROUTE_LIVE_LOOK_TO_BRIDGE_FROM_WSL)
+        bridge = scene_world.bridge(g)
     except Fault as exc:
         raise CouldNotLook(str(exc)) from exc
     try:

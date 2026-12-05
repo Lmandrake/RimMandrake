@@ -1736,7 +1736,7 @@ def t_program_live_look_takes_the_picture_in_the_held_game():
          patch.object(DH, "carry_session", return_value="prepared transcript"), \
          patch.object(GL, "query", return_value={"mine": True, "generation": 23}), \
          patch.object(JB.LiveEvidence, "identity", return_value=("fixture-build", "fixture-list")), \
-         patch.object(scene_world, "RealBridge", return_value=Bridge()) as connector, \
+         patch.object(scene_world, "bridge", return_value=Bridge()) as connector, \
          patch.object(scene_world.RealWorld, "picture_path", side_effect=lambda root, name: os.path.join(root, name + ".png")), \
          patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": tempfile.mkdtemp(dir=_TMP)}):
         rc = JB.main(["look", MOD, "live_game", "--sha", sha, "--game", second_game, "--scene", "fixture"],

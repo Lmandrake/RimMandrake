@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_bridge_relay.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/Utils/scene_world.py",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/Utils/scene_core.py"
+  ],
+  "_why": "the WSL-to-bridge relay of judge_beside's live look (RIMMANDRAKE_ROUTE_LIVE_LOOK_TO_BRIDGE_FROM_WSL)"
+}
