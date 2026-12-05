@@ -13,6 +13,7 @@ import json
 import os
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -35,9 +36,11 @@ def tmp_records():
 
 def t_record_takes_the_clock_time():
     p = tmp_records()
-    rec = CR.add("restart now", "quiet moment", "the Ignition log", "read it", "X_Y_Z", path=p, clock=lambda: 1796436000.0)
+    with patch.dict(os.environ, {"TZ": "UTC"}):
+        rec = CR.add("restart now", "quiet moment", "the Ignition log", "read it", "X_Y_Z", path=p,
+                     clock=lambda: 1796436000.0)
     line = json.loads(open(p).read().splitlines()[0])
-    check(line["t"] == 1796436000.0 and line["at"] == CR.pacific(1796436000.0) and "PST" in line["at"],
+    check(line["t"] == 1796436000.0 and line["at"].endswith(" PST"),
           "record: the time is the command's clock, in Pacific (%s)" % line.get("at"))
     check(line["decision"] == "restart now" and line["not_read"] == "the Ignition log" and line["next"] == "read it",
           "record: all four parts are kept (%s)" % rec)
@@ -71,6 +74,17 @@ def t_newest_first_counts_older_and_torn():
           "newest: newest first, five shown (%s)" % text[:5])
     check(any("3 older record(s)" in x for x in text) and any("1 record line(s) did not parse" in x for x in text),
           "newest: older records counted and a torn line said (%s)" % text[5:])
+
+
+    with patch.object(CR, "records_path", return_value=p):
+        screen = WS.screen({"records": WS._records}, unread=lambda: ([], 0), deadline_s=5)
+    rows = [row.split("records: ", 1)[1] for row in screen.splitlines() if "] records: " in row]
+    decisions = [row.split(": ", 1)[1].split(" | ", 1)[0] for row in rows if " | because " in row]
+    check(decisions == ["d7", "d6", "d5", "d4", "d3"], "screen records: all five newest decisions in order")
+    check("3 older record(s): conductor_record.py list -n 8" in screen
+          and "1 record line(s) did not parse" in screen, "screen records: older count, command and torn line shown")
+    check(len(rows) <= {name: n for name, n, _ in WS.CAPS}["records"]
+          and all(len(row) <= WS.LINE_N for row in rows), "screen records: rows fit their allowance")
 
 
 def t_screen_size_holds_however_much_a_source_says():

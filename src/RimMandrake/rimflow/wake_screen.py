@@ -29,7 +29,7 @@ import run_end_wake as W  # noqa: E402
 
 LINE_N = 200          # a cut of one shown line; the cut says so, and the source's command prints it whole
 # lines per source, and the command that prints the source whole; their sum plus the header is the screen's size
-CAPS = (("records", 5, "conductor_record.py list -n 50"),
+CAPS = (("records", 6, "conductor_record.py list -n 50"),
         ("owed", 6, "rimflow queue CONDUCTOR --owed"),
         ("incidents", 4, "incident.py told.jsonl (rimflow incidents)"),
         ("runs", 6, "detached_helper.py status"),
@@ -55,7 +55,10 @@ def cap(text, n, whole):
 
 def _records():
     import conductor_record as CR
-    return CR.newest(5)
+    rows, notices = CR.newest_rows(5)
+    if notices:
+        rows.append(" ".join(notices))
+    return [" ".join(row.splitlines()) for row in rows]
 
 
 def _owed():

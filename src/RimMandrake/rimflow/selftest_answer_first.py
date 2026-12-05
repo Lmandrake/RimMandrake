@@ -58,7 +58,8 @@ def write(recs):
 
 
 def t_first_line_apart_from_the_finished_work():
-    _, p = write([human(ts(0), "status?"), tool_use(ts(1)), text(ts(2), "Partial: two runs live; checking."),
+    sidechain = dict(text(ts(0, 30), "Sidechain text"), isSidechain=True)
+    _, p = write([human(ts(0), "status?"), sidechain, tool_use(ts(1)), text(ts(2), "Partial: two runs live; checking."),
                   tool_use(ts(5)), text(ts(9), "Done.", end=True)])
     rows, bad = AF.measure(p)
     check(len(rows) == 1 and rows[0]["first_s"] == 120 and rows[0]["done_s"] == 540 and bad == 0,
@@ -93,6 +94,12 @@ def t_no_answer_is_never_a_time():
     check("none with an answer" in line and "0.0 min" not in line, "none: the line says no answer (%s)" % line)
     check("no typed message of his (looked" in AF.line([], "x", "src"), "none: no message says so")
     check("COULD NOT LOOK" in AF.report("2026-12-04", "/nonexistent/af", peers=[]), "none: a missing folder reads COULD NOT LOOK")
+
+
+    d, _ = write([human(ts(0), "are you there?"), text(ts(2), "", end=True)])
+    report = AF.report("2026-12-04", d, peers=[])
+    check("none with an answer" in report and "finished work median 2.0 min" in report,
+          "none: an ended turn with no text still contributes to the finished-work median (%s)" % report)
 
 
 def t_report_keeps_the_pacific_day():

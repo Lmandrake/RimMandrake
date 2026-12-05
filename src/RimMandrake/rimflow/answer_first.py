@@ -100,14 +100,15 @@ def line(rows, label, source):
     none = sum(1 for r in rows if r["first_s"] is None)
     if not rows:
         return "answer-first %s: no typed message of his (looked: %s)" % (label, source)
-    if not firsts:
-        return "answer-first %s: %d typed message(s), none with an answer in the transcript (%s)" % (label, len(rows), source)
-    p90 = firsts[min(len(firsts) - 1, int(round(0.9 * (len(firsts) - 1))))]
-    over = sum(1 for x in firsts if x > 60)
-    out = "answer-first %s: %d typed message(s); first line median %s, p90 %s, over 1 min %d" % (
-        label, len(rows), _min(statistics.median(firsts)), _min(p90), over)
+    out = "answer-first %s: %d typed message(s)" % (label, len(rows))
+    if firsts:
+        p90 = firsts[min(len(firsts) - 1, int(round(0.9 * (len(firsts) - 1))))]
+        over = sum(1 for x in firsts if x > 60)
+        out += "; first line median %s, p90 %s, over 1 min %d" % (_min(statistics.median(firsts)), _min(p90), over)
+    else:
+        out += ", none with an answer in the transcript"
     out += "; finished work median %s" % _min(statistics.median(dones)) if dones else "; finished work: no ended turn"
-    if none:
+    if firsts and none:
         out += "; %d with no answer in the transcript" % none
     return out + " (%s)" % source
 

@@ -78,6 +78,12 @@ def t_no_quiet_restart_when_he_waits_or_a_reply_runs():
         check("restart_request" not in dos(a) and not made(st).get("state"), "no quiet restart: %s (%s)" % (label, dos(a)))
 
 
+    st = fresh()
+    a = run(sch(backstop_quiet_idle_s=900), st, window(QUIET + 1), NOW)
+    check("restart_request" not in dos(a) and not made(st).get("state"),
+          "no quiet restart: 700 s of a configured 900 s wait (%s)" % dos(a))
+
+
 def t_under_the_quiet_line_today_rule_stands():
     st, s = fresh(), sch()
     a = run(s, st, window(QUIET - 1), NOW)

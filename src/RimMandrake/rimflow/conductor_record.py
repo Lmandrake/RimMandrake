@@ -17,6 +17,8 @@ import json
 import os
 import sys
 import time
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIELD_N = 600   # a cut of one field at write: a record is small by design; the cut says so in the record
@@ -33,9 +35,7 @@ def records_path():
 
 
 def pacific(t):
-    os.environ.setdefault("TZ", "America/Los_Angeles")
-    time.tzset()
-    return time.strftime("%Y-%m-%d %-I:%M %p %Z", time.localtime(t))
+    return datetime.fromtimestamp(t, ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d %-I:%M %p %Z")
 
 
 def _cut(s):
@@ -84,14 +84,21 @@ def render(rec):
     return " | ".join(parts)
 
 
-def newest(n=5, path=None):
+def newest_rows(n=5, path=None):
+    """Return the rendered records and their notices separately."""
     recs, torn = read(path)
-    out = [render(r) for r in reversed(recs[-n:])] if n else []
+    rows = [render(r) for r in reversed(recs[-n:])] if n else []
+    notices = []
     if len(recs) > n:
-        out.append("(%d older record(s): conductor_record.py list -n %d)" % (len(recs) - n, len(recs)))
+        notices.append("(%d older record(s): conductor_record.py list -n %d)" % (len(recs) - n, len(recs)))
     if torn:
-        out.append("(%d record line(s) did not parse: %s)" % (torn, path or records_path()))
-    return "\n".join(out)
+        notices.append("(%d record line(s) did not parse: %s)" % (torn, path or records_path()))
+    return rows, notices
+
+
+def newest(n=5, path=None):
+    rows, notices = newest_rows(n, path)
+    return "\n".join(rows + notices)
 
 
 def main(argv=None):
