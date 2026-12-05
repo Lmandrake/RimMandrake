@@ -18,7 +18,7 @@ from pathlib import Path
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import selftest_seat_restart as T  # noqa: E402  (sets RM_DISPATCHER_STATE to its temp dir before dispatcher loads)
-from selftest_seat_restart import T0, check, dos, obs, run, sess  # noqa: E402
+from selftest_seat_restart import SR, T0, check, dos, obs, run, sess  # noqa: E402
 import reset_mode as RM  # noqa: E402
 
 SOFT, QUIET, HARD = 110_000, 250_000, 400_000
@@ -107,6 +107,95 @@ def t_schedule_keys_the_line():
     check(isinstance(q, int) and soft < q < hard, "schedule: soft %s < quiet %s < hard %s" % (soft, q, hard))
     check(b.get("backstop_quiet_idle_s", 0) >= 60 and "_backstop_quiet_tokens" in b,
           "schedule: a quiet wait is set and the line names its danger")
+    # part 3 of RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET: the wait was a guess
+    note = b.get("_backstop_quiet_idle_s") or ""
+    check("danger=" in note and "quiet_restart_replay.py" in note and "MEASURED" in note,
+          "schedule: the quiet wait names its danger and the measurement that set it (%r)" % note[:120])
+
+
+NOTICE = {"type": "user", "timestamp": "2026-12-05T10:25:04.554Z", "promptSource": "system",
+          "origin": {"kind": "task-notification"},
+          "message": {"role": "user", "content": "<task-notification>\n<summary>Monitor event</summary>"}}
+
+
+def _pending_quiet(st, s):
+    """A quiet restart, requested at NOW and pending."""
+    a = run(s, st, window(QUIET + 1), NOW)
+    return "restart_request" in dos(a) and made(st).get("quiet") is True
+
+
+def t_machine_notice_delays_never_cancels_a_quiet_restart():
+    """Part 4 of RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET. MEASURED 2026-12-05 by
+    quiet_restart_replay.py over 25 Conductor windows: of 47 quiet requests, 39 were cancelled by a machine task
+    notification (a Monitor event, a run's end). A notice runs one turn; the kill waits for that turn's end."""
+    st, s = fresh(), sch()
+    check(_pending_quiet(st, s), "notice: a quiet restart is pending")
+    scan = T.clean_scan(inputs=[NOTICE], last_at=NOW + 50)
+    busy = window(QUIET + 1, kind="assistant_tool", ended_at=NOW + 50, sessions=[sess(status="busy")], cursor=scan)
+    for k in range(1, 5):
+        a = run(s, st, busy, NOW + 60 * k)
+        check("restart_cancel" not in dos(a) and made(st).get("state") == "pending",
+              "notice: tick %d of the notice's turn holds, never cancels or fails (%s, %s)" % (k, dos(a), made(st).get("state")))
+    done = window(QUIET + 1, ended_at=NOW + 290, cursor=T.clean_scan(inputs=[NOTICE], last_at=NOW + 290))
+    a = run(s, st, done, NOW + 330)
+    check("restart_kill" in dos(a), "notice: the kill comes at the notice turn's end (%s)" % dos(a))
+    rs = {"source": "backstop", "quiet": True, "tx_offset": 0, "ts": NOW, "cancel_after": NOW - 900}
+    cfg = {"kind": "conductor", "goodbye_quiet_s": 0}
+    v, _ = SR.cursor_verdict(cfg, dict(rs), T.clean_scan(inputs=[NOTICE]), NOW + 60)
+    check(v != "cancel", "notice: the cursor verdict does not cancel a quiet restart for a notice (%s)" % v)
+    v, _ = SR.cursor_verdict(cfg, dict(rs, quiet=False), T.clean_scan(inputs=[NOTICE]), NOW + 60)
+    check(v == "cancel", "notice: a soft backstop restart keeps the old rule, a notice cancels it (%s)" % v)
+
+
+def t_his_message_still_cancels_a_quiet_restart():
+    st, s = fresh(), sch()
+    check(_pending_quiet(st, s), "his message: a quiet restart is pending")
+    his = window(QUIET + 1, human_at=NOW + 30, ended_at=NOW - 700)
+    his["seat_restart"]["tx"] = lambda seat, ss: {"ctx_tokens": QUIET + 1, "last_kind": "user", "last_at": NOW + 30,
+                                                  "last_user_at": NOW + 30, "size": 0}
+    a = run(s, st, his, NOW + 60)
+    check("restart_cancel" in dos(a), "his message: his message after the request cancels it (%s)" % dos(a))
+    rs = {"source": "backstop", "quiet": True, "tx_offset": 0, "ts": NOW, "cancel_after": NOW - 900}
+    human = {"type": "user", "timestamp": "2026-12-05T10:25:04Z", "origin": {"kind": "human"}, "promptSource": "typed",
+             "message": {"role": "user", "content": "wait"}}
+    v, _ = SR.cursor_verdict({"kind": "conductor"}, rs, T.clean_scan(human=[human], inputs=[human]), NOW + 60)
+    check(v == "cancel", "his message: the cursor verdict cancels for his input (%s)" % v)
+
+
+WATCHER = ("f=/mnt/d/ClaudeWork/rimmandrake/conductor/log.md; n=$(wc -c <\"$f\"); while true; do m=$(wc -c <\"$f\" "
+           "2>/dev/null || echo \"$n\"); if [ \"$m\" -gt \"$n\" ]; then tail -c +$((n+1)) \"$f\" | grep -E "
+           "'(DISPATCHER ESCALATION|NEEDS CONDUCTOR)' | cut -c1-600; n=$m; fi; sleep 20; done")
+
+
+def t_log_watcher_ends_with_the_window():
+    """MEASURED 2026-12-05 over the Conductor transcripts of 2026-11-21..12-05: the Conductor log watcher of the
+    diagnosis card was open to the window's end in 332 windows (median 96 min), and it held every restart but a
+    goodbye. It ends with the window; the fresh window starts its own. Any other command still holds."""
+    import shlex
+    import selftest_restart_hold_not_mcp as H
+    root = os.path.join(T.TMP, "proc-watcher")
+    proc = H._fake_proc(root)
+    proc(500, 1, "claude", env="HOME=/home/x\0")
+    proc(501, 500, "/usr/bin/zsh -c " + shlex.quote("source /h/.claude/shell-snapshots/s.sh && eval " + WATCHER),
+         env="HOME=/home/x\0")
+    empty = os.path.join(T.TMP, "empty_tx.jsonl")
+    open(empty, "w").close()
+    held = SR.conductor_holds(500, empty, proc=root)
+    check(held == [], "watcher: the Conductor log watcher holds no Conductor restart (%s)" % held)
+    check(SR.background_holds(500, root) != [], "watcher: a doorbell seat's restart still waits for it")
+    tailf = ("f=/mnt/d/ClaudeWork/rimmandrake/conductor/log.md; tail -n 0 -F \"$f\" 2>/dev/null | grep --line-buffered "
+             "-E '(DISPATCHER ESCALATION|NEEDS CONDUCTOR)'")
+    proc(503, 500, "/usr/bin/zsh -c " + shlex.quote("source /h/.claude/shell-snapshots/s.sh && eval " + tailf),
+         env="HOME=/home/x\0")
+    held = SR.conductor_holds(500, empty, proc=root)
+    check(held == [], "watcher: the tail -F form of the same watcher holds nothing either (%s)" % held)
+    check(not SR.is_conductor_log_watcher("cat /mnt/d/ClaudeWork/rimmandrake/conductor/log.md | grep x")
+          and not SR.is_conductor_log_watcher("while true; do ./pipe show; sleep 60; done"),
+          "watcher: a one-off read of the log, or a loop on anything else, is no watcher")
+    proc(502, 500, "./publish -m x", env=H.BASH_ENV)
+    held = SR.conductor_holds(500, empty, proc=root)
+    check(len(held) == 1 and "./publish" in held[0] and "conductor/log.md" not in held[0],
+          "watcher: any other command still holds, and the line names only it (%s)" % held)
 
 
 def main():
@@ -114,7 +203,10 @@ def main():
                t_no_quiet_restart_when_he_waits_or_a_reply_runs,
                t_under_the_quiet_line_today_rule_stands,
                t_off_without_the_key,
-               t_schedule_keys_the_line):
+               t_schedule_keys_the_line,
+               t_machine_notice_delays_never_cancels_a_quiet_restart,
+               t_his_message_still_cancels_a_quiet_restart,
+               t_log_watcher_ends_with_the_window):
         try:
             fn()
         except Exception as e:  # noqa: BLE001

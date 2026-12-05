@@ -23,14 +23,15 @@ A goodbye or HANDOFF READY outranks all three. A fresh window starts on auto.
 
 ## The context backstop
 The backstop restarts the window in three cases:
-- quiet: over 250k tokens, turn ended 10 min ago, his last message answered, no helper alive;
+- quiet: over 250k tokens, turn ended 10 min ago, his last message answered, no helper alive (a machine notice
+  only delays it);
 - over 110k tokens, idle 30 min, no message from him for 4 h, no helper alive;
 - over 400k tokens, at the next ended turn, even in the middle of a conversation.
-A background command of the window (a watcher, a poll) holds every restart but a goodbye. Stop your watcher before
-HANDOFF READY, and when the window nears 400k.
+A background command of the window holds every restart but a goodbye. The Conductor log watcher does not: it ends
+with the window.
 
 ## State for the next window
-Write a small record when you decide something, in the work, not at the line:
+Record a decision that no ledger act of yours holds, in the work:
 `python3 src/RimMandrake/rimflow/conductor_record.py add --decision "..." --reason "..." --not-read "..." --next "..."`.
 The time comes from the clock. The hand-written state note is retired: a restart `--note` is one line, or none. A full handoff is written only when a keyboard sitting ends: its last message says
 `HANDOFF READY` on a line of its own, and the Stop hook runs `handoff.py --check` and

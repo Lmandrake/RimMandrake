@@ -296,6 +296,20 @@ class MonitorLine(_Closed):
     report: Optional[MonitorReport] = None
 
 
+class AnswerLine(_Closed):
+    """The answer-first measure of one Pacific day (answer_first.digest_fields; item
+    RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET, part 2): whole seconds and counts
+    only, None = UNMEASURED. His words are never a field."""
+    state: SourceState
+    date: Optional[Date] = None
+    messages: Optional[Count] = None
+    no_answer: Optional[Count] = None
+    first_median_s: Optional[Count] = None
+    first_p90_s: Optional[Count] = None
+    over_one_min: Optional[Count] = None
+    done_median_s: Optional[Count] = None
+
+
 class DigestPage(_Closed):
     schema_: Literal["rimflow.blind-digest/1"] = Field(alias="schema")
     date: Date
@@ -305,6 +319,7 @@ class DigestPage(_Closed):
     sources: tuple[DigestSource, ...]
     owner_asks: OwnerAsks
     monitor: MonitorLine
+    answer_first: AnswerLine
 
 
 # raw fields a reader may hand the projection, per source (the allow-list: nothing else of a record is looked at)
@@ -594,7 +609,26 @@ def project_monitor(m):
     return out
 
 
-def project_digest(date, floor, cut, raw, status, ids=None, resolve=None, asks=None, monitor=None):
+ANSWER_COUNTS = ("messages", "no_answer", "first_median_s", "first_p90_s", "over_one_min", "done_median_s")
+
+
+def project_answer(a):
+    """a: answer_first.digest_fields() (the closed counts and the day), or None when it could not be read. A count that
+    is not a whole number reads UNMEASURED. Nothing but these closed fields is read."""
+    if not isinstance(a, dict) or a.get("state") != "measured":
+        return {"state": "unmeasured"}
+    out = {"state": "measured"}
+    d = a.get("date")
+    if isinstance(d, str) and re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])", d):
+        out["date"] = d
+    for k in ANSWER_COUNTS:
+        v = a.get(k)
+        if type(v) is int and 0 <= v <= C.COUNT_MAX:
+            out[k] = v
+    return out
+
+
+def project_digest(date, floor, cut, raw, status, ids=None, resolve=None, asks=None, monitor=None, answer=None):
     """THE way to make a DigestPage. raw: [{"source": <Source>, <RAW_FIELDS of it>...}] (readers extract these from
     the records); status: {source: {"state", "fault", "malformed", "all_time"?, "newest"?}}; ids: Identity, or None
     when the ledger could not be read (every record naming an item is then withheld: fail closed); resolve: the sha
@@ -629,7 +663,7 @@ def project_digest(date, floor, cut, raw, status, ids=None, resolve=None, asks=N
         sources.append(d)
     return _issue(DigestPage, {"schema": SCHEMA, "date": date, "floor": floor, "cut": cut, "records": tuple(recs),
                                "sources": tuple(sources), "owner_asks": project_owner_asks(asks, ids),
-                               "monitor": project_monitor(monitor)}, ids)
+                               "monitor": project_monitor(monitor), "answer_first": project_answer(answer)}, ids)
 
 
 # -------------------------------------------------------------------------------------- queue / item ------
@@ -946,6 +980,7 @@ Open asks oldest age days hours since filed wait waiting direct live chain block
 recommended decide yes how many whose The This Withheld ask block cut items ledger of on one
 Temporary Work Bundle Monitor bundle bundles runs single ticket set downs day before judged sincere SINCERE NOT JUDGE
 COULD backward moves report Conductor reads full monitor
+Answer typed message messages his median nine ten within minute finished work answered seconds transcripts
 tickets born polish changes fresh reader findings ripe files with regressed without LINE CROSSED per over two
 store act acts setting after undo command store_acts date ops_watch folder last Each who
 """.split())
@@ -1053,6 +1088,44 @@ def _rec_line(P, r, mod_dom=None):
             P.lit(" ")
             P.handle("path", C.evidence_native(p))
     P.lit("\n")
+
+
+def _answer_section(P, a):
+    """The answer-first line of the day before the digest: how long his typed messages waited for the first line of
+    the Conductor's answer, apart from the finished work (answer_first.py; whole seconds and counts only)."""
+    P.lit("## Answer first\n\n")
+    if a.state != "measured" or a.messages is None:
+        P.lit("UNMEASURED: the Conductor transcripts could not be read. This is UNMEASURED, not empty.\n\n")
+        return
+    if a.date:
+        P.date(a.date)
+        P.lit(": ")
+    if a.messages == 0:
+        P.lit("no typed message of his (measured).\n\n")
+        return
+    P.num(a.messages, "answer_count")
+    P.lit(" typed message(s) of his; first line median ")
+    for label, v in ((None, a.first_median_s), (" s, nine in ten within ", a.first_p90_s)):
+        if label:
+            P.lit(label)
+        if v is None:
+            P.lit("UNMEASURED")
+        else:
+            P.num(v, "answer_seconds")
+    P.lit(" s, over one minute ")
+    if a.over_one_min is None:
+        P.lit("UNMEASURED")
+    else:
+        P.num(a.over_one_min, "answer_count")
+    P.lit("; finished work median ")
+    if a.done_median_s is None:
+        P.lit("UNMEASURED")
+    else:
+        P.num(a.done_median_s, "answer_seconds")
+        P.lit(" s")
+    P.lit("; not answered ")
+    P.num(a.no_answer or 0, "answer_count")
+    P.lit(".\n\n")
 
 
 def _monitor_section(P, m):
@@ -1242,6 +1315,7 @@ def render_digest(page):
         P.lit(".\n\n")
     _asks_section(P, page.owner_asks)
     _monitor_section(P, page.monitor)
+    _answer_section(P, page.answer_first)
     groups = {}
     for r in page.records:
         groups.setdefault(r.cls, []).append(r)

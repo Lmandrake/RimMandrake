@@ -7,7 +7,8 @@ restart line, and twice wrote a clock time from memory that was wrong. Judgment 
 
 WHAT. One command, about a second, writes one record: the decision, its reason, what is not yet read, the next act.
 The time comes from the clock in this command, never from the window. The wake screen (`wake_screen.py`) shows the
-newest records. Page: design/specs/2026-12-04-conductor-review/boundary_wake_screen.md.
+newest records. The window's own ledger decisions (a filing, a close, a note, his words, each with its reason) are
+records too, with no hand step (ledger_decisions). Page: design/specs/2026-12-04-conductor-review/boundary_wake_screen.md.
 
     conductor_record.py add --decision "<what>" --reason "<why>" [--not-read "<what>"] [--next "<act>"] [--item <ID>]
     conductor_record.py list [-n 5]
@@ -84,16 +85,90 @@ def render(rec):
     return " | ".join(parts)
 
 
-def newest_rows(n=5, path=None):
-    """Return the rendered records and their notices separately."""
+LEDGER_TAIL = 1 << 20      # bytes read from the end of each shard: a cut of what is read, never of what is shown
+MECHANICAL = ("lease", "claim", "start", "seat", "release")
+# reasons that programs write on the Conductor's shard with no role_unit (detached_helper.py's clone return and launch
+# notes, the findings judge): not the window's decisions
+MACHINE_WHY = ("detached run", "detached launch", "findings judge")
+
+
+def ledger_dir():
+    """The ledger shards of this clone (RM_CONDUCTOR_LEDGER_DIR: a selftest's own folder)."""
+    return os.environ.get("RM_CONDUCTOR_LEDGER_DIR") or os.path.join(
+        HERE, "..", "..", "..", "infrastructure", "state", "ledger", "events")
+
+
+def _iso_t(s):
+    try:
+        return datetime.fromisoformat(str(s).replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return None
+
+
+def ledger_decisions(d, tail=LEDGER_TAIL):
+    """-> [(t, rendered)] of the Conductor window's own decisions in the ledger (part 5 of
+    RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET): an event with no role_unit (a launched
+    run carries one) on the BENCH shard, or on the OWNER shard with ranBy BENCH, that carries a reason or his words. The
+    ledger write is the record: no hand step. Raises OSError when the folder cannot be read."""
+    if not os.path.isdir(d):
+        raise OSError("no ledger folder %s" % d)
+    out = []
+    for shard in ("BENCH", "OWNER"):
+        p = os.path.join(d, shard + ".jsonl")
+        if not os.path.exists(p):
+            continue
+        with open(p, "rb") as f:
+            f.seek(0, os.SEEK_END)
+            start = max(0, f.tell() - tail)
+            f.seek(start)
+            lines = f.read().split(b"\n")
+        if start:
+            lines = lines[1:]            # the first line of a tail is a fragment
+        for raw in lines:
+            try:
+                e = json.loads(raw)
+            except ValueError:
+                continue                 # a cut first line or a torn last line: no decision is guessed from it
+            if not isinstance(e, dict) or e.get("role_unit") or e.get("event") in MECHANICAL \
+                    or str(e.get("why") or "").startswith(MACHINE_WHY):
+                continue
+            if shard == "OWNER" and e.get("ranBy") not in ("BENCH", "CONDUCTOR"):
+                continue
+            words = e.get("ownerSaid") or e.get("byCard") or ""
+            why = e.get("why") or ("per ruling " + e["perRuling"] if e.get("perRuling") else "")
+            t = _iso_t(e.get("ts"))
+            if t is None or not (why or words):
+                continue
+            what = e.get("title") or e.get("text") or e.get("reason") or e.get("result") or ""
+            parts = ["%s: %s %s: %s" % (pacific(t), e.get("event"), e.get("id"), _cut(str(what)))]
+            if why:
+                parts.append("because " + _cut(str(why)))
+            if words:
+                parts.append("his words: " + _cut(str(words)))
+            out.append((t, " | ".join(parts) + " [ledger]"))
+    return out
+
+
+def newest_rows(n=5, path=None, ledger=None):
+    """Return the rendered records and their notices separately: the hand records and, when ledger names a folder
+    (by default when no records file is named), the window's ledger decisions, merged newest first."""
     recs, torn = read(path)
-    rows = [render(r) for r in reversed(recs[-n:])] if n else []
+    rows = [(r.get("t") or 0, render(r)) for r in recs]
     notices = []
-    if len(recs) > n:
-        notices.append("(%d older record(s): conductor_record.py list -n %d)" % (len(recs) - n, len(recs)))
+    if ledger is None and path is None:
+        ledger = ledger_dir()
+    if ledger:
+        try:
+            rows += ledger_decisions(ledger)
+        except OSError as e:
+            notices.append("(ledger decisions: COULD NOT LOOK (%s))" % e)
+    rows.sort(key=lambda x: x[0], reverse=True)
+    shown = [r for _, r in rows[:n]] if n else []
+    if len(rows) > n:
+        notices.append("(%d older record(s): conductor_record.py list -n %d)" % (len(rows) - n, len(rows)))
     if torn:
         notices.append("(%d record line(s) did not parse: %s)" % (torn, path or records_path()))
-    return rows, notices
+    return shown, notices
 
 
 def newest(n=5, path=None):

@@ -11,6 +11,8 @@ block engine keeps its promises on `design/specs/2026-11-23-wake-carries-result/
 
 - **a-record.** `conductor_record.py add --decision --reason [--not-read] [--next] [--item]`. The records file is
   `RM_CONDUCTOR_RECORDS`, else `<agent storage root>/rimmandrake/conductor/records.jsonl`.
+- **a-ledger.** The shards `BENCH.jsonl` and `OWNER.jsonl` of this clone's ledger (`RM_CONDUCTOR_LEDGER_DIR`: a
+  selftest's own folder).
 - **a-source.** A function with no argument that returns text, a list of lines, an empty answer or None: records, owed
   (`rimflow queue CONDUCTOR --owed`), incidents (`incident.py` told.jsonl), runs (`now.live_runs`), locks, accounts,
   pipe (`run_end_wake.default_readers`), answer (`answer_first.report()`, today's line).
@@ -20,6 +22,9 @@ block engine keeps its promises on `design/specs/2026-11-23-wake-carries-result/
 
 - **his-messages-typed-in-the-old-window.** They stay in `seat_restart.py wake`, which the wake prompt runs first. The
   screen does not copy them.
+- **a-program-note-that-looks-like-a-decision.** A program that writes on the Conductor's shard with no role_unit is
+  told apart only by its reason (`MACHINE_WHY`: detached_helper.py's clone return and launch notes, the findings
+  judge). A new program reason that is not on that list shows among the records until it is added.
 - **two-writers-at-one-instant.** Two records appended at one instant can interleave on a disk that does not keep
   small appends whole. A torn line is counted and named, never guessed at.
 
@@ -28,6 +33,14 @@ block engine keeps its promises on `design/specs/2026-11-23-wake-carries-result/
 - **record-takes-the-clock-time.** A record holds the four parts and the time of the command's clock, in Pacific.
 - **record-refuses-without-decision-or-reason.** A record with no decision or no reason is refused and writes nothing.
 - **long-field-is-cut-and-says-so.** A field over `FIELD_N` is cut, and the cut says so in the record.
+- **ledger-decisions-are-records.** Part 5 of RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET
+  (on 2026-12-05 the window wrote no record: the command lived in the restart card, which a window reads only at a
+  restart). Each decision of the Conductor window that reaches the ledger is a record with no hand step: an event with
+  no role_unit on the BENCH shard, or on the OWNER shard with ranBy BENCH, that carries a reason or his words. It is
+  shown with its reason and his words, marked `[ledger]`, merged with the hand records newest first. A launched run's
+  event, a lease, claim, start, seat or release event, a program's note and a bad line are not records. A ledger
+  folder that cannot be read says COULD NOT LOOK beside the hand records. A call that names its own records file
+  reads no ledger unless asked.
 - **newest-first-counts-older-and-torn.** The screen shows the five newest records, newest first, counts the older
   ones with the command that lists them, and names a torn line.
 - **screen-size-holds-however-much-a-source-says.** The state block is at most `SCREEN_LINES` lines of at most `LINE_N`
@@ -46,11 +59,14 @@ block engine keeps its promises on `design/specs/2026-11-23-wake-carries-result/
 - `SCREEN_LINES` (the sum of the per-source counts in `CAPS`, plus the header) and `LINE_N` 200: the size of one
   screen, the page's own requirement ("It is one screen"). A cut ends no work: it names the command that prints all.
 - `WAKE_RECORD_N` 400 per record line in the compact wake: the compact wake's byte budget (`WAKE_BYTES`). The cut says so.
+- `LEDGER_TAIL` 1 MiB read from the end of each shard: a cut of what is read, not a limit that ends work. The five
+  newest decisions are in it.
 - `FIELD_N` 600 per record field: a record is small by design. The cut says so.
 - `DEADLINE_S` 45 s: a hang guard, as `now.py`. Danger: a hung source holds the wake.
 
 ## LIFE CYCLES
 
-- **during the work:** a decision → `conductor_record.py add ...` (about a second) → one line in the records file.
+- **during the work:** a ledger act of the window (a filing, a close, a note, his words) is a record already; a
+  decision that no ledger act holds → `conductor_record.py add ...` (about a second) → one line in the records file.
 - **a wake:** `seat_restart.py wake --seat CONDUCTOR` (his window messages) → `wake_screen.py` → door words, then the
   state block.

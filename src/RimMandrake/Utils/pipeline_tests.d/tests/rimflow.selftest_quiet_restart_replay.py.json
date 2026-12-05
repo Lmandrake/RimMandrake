@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_quiet_restart_replay.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/rimflow/quiet_restart_replay.py",
+    "src/RimMandrake/rimflow/seat_restart.py",
+    "src/RimMandrake/rimflow/fixtures/settings/rimflow/dispatcher_schedule.json"
+  ],
+  "_why": "the replay of Conductor transcripts through the real restart decision (Conductor finish parts 3 and 4)"
+}

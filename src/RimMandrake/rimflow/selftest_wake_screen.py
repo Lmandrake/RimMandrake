@@ -18,6 +18,7 @@ from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+os.environ["RM_CONDUCTOR_LEDGER_DIR"] = tempfile.mkdtemp(prefix="wake-no-ledger-")   # no test reads the live ledger
 import conductor_record as CR  # noqa: E402
 import wake_screen as WS  # noqa: E402
 
@@ -165,6 +166,49 @@ def t_compact_wake_carries_the_newest_records():
     check("== YOUR RECORDS: none (looked)" in wake(), "wake: no records says none (looked)")
 
 
+def _ev(**kw):
+    return json.dumps(kw) + "\n"
+
+
+def t_ledger_decisions_are_records():
+    """Part 5 of RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET. On 2026-12-05 the window
+    wrote no record: the command lives in the restart card, which a window reads only at a restart. The window's own
+    decisions already reach the ledger (about 130 events that day, each with its reason), so each is a record with no
+    hand step: an event of the Conductor window (no role_unit) that carries a reason or his words."""
+    d = tempfile.mkdtemp(prefix="wake-ledger-")
+    led = os.path.join(d, "events")
+    os.makedirs(led)
+    with open(os.path.join(led, "BENCH.jsonl"), "w") as f:
+        f.write(_ev(seat="CONDUCTOR", event="note", id="A_B_C", ts="2026-12-05T10:00:00Z", text="stopped the art run",
+                    why="delegated: waste: it redrew a kept picture"))
+        f.write(_ev(seat="CONDUCTOR", event="note", id="H_I_J", ts="2026-12-05T10:05:00Z", text="helper progress",
+                    why="detached run", role_unit="rm-detached-x"))
+        f.write(_ev(seat="CONDUCTOR", event="lease", id="A_B_C", ts="2026-12-05T10:06:00Z", action="take"))
+        f.write(_ev(seat="CONDUCTOR", event="note", id="K_L_M", ts="2026-12-05T10:07:00Z", text="clone returned",
+                    why="detached run clone returned"))
+        f.write("not json\n")
+    with open(os.path.join(led, "OWNER.jsonl"), "w") as f:
+        f.write(_ev(seat="OWNER", event="file", id="D_E_F", ts="2026-12-05T10:10:00Z", ranBy="BENCH",
+                    title="Fix the red log line", ownerSaid="Fix it today"))
+        f.write(_ev(seat="OWNER", event="close", id="G_H_I", ts="2026-12-05T10:12:00Z", reason="done",
+                    ownerSaid="ok", role_unit="rm-detached-y", ranBy="BENCH"))
+    p = tmp_records()
+    CR.add("hand record", "a talk with him", clock=lambda: 1796465700.0, path=p)     # 2026-12-05T10:15:00Z
+    rows, _ = CR.newest_rows(5, path=p, ledger=led)
+    check(len(rows) == 3, "ledger: two window decisions and one hand record; no helper, lease, program note or bad line (%s)" % rows)
+    check(rows and rows[0].startswith("2026-12-05") and "hand record" in rows[0],
+          "ledger: newest first, the hand record of 10:15 leads (%s)" % rows[:1])
+    check(len(rows) > 2 and "file D_E_F" in rows[1] and "Fix it today" in rows[1] and "[ledger]" in rows[1],
+          "ledger: his words travel with the decision (%s)" % rows[1:2])
+    check(len(rows) > 2 and "note A_B_C" in rows[2] and "because delegated: waste" in rows[2],
+          "ledger: the reason is the record's reason (%s)" % rows[2:3])
+    rows, notes = CR.newest_rows(5, path=p, ledger=os.path.join(d, "missing"))
+    check(len(rows) == 1 and any("COULD NOT LOOK" in x for x in notes),
+          "ledger: a ledger that cannot be read says COULD NOT LOOK beside the hand records (%s %s)" % (rows, notes))
+    rows, notes = CR.newest_rows(5, path=p)
+    check(len(rows) == 1, "ledger: a call with its own records file reads no ledger unless asked (%s)" % rows)
+
+
 def main():
     for fn in (t_compact_wake_carries_the_newest_records,
                t_record_takes_the_clock_time,
@@ -173,7 +217,8 @@ def main():
                t_newest_first_counts_older_and_torn,
                t_screen_size_holds_however_much_a_source_says,
                t_four_answers,
-               t_door_words_are_whole):
+               t_door_words_are_whole,
+               t_ledger_decisions_are_records):
         try:
             fn()
         except Exception as e:  # noqa: BLE001

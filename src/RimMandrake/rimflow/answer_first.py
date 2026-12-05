@@ -12,6 +12,9 @@ design/specs/2026-12-04-conductor-review/boundary_answer_first.md.
 
     answer_first.py report [--date YYYY-MM-DD] [--dir <transcript dir>]   one line for that Pacific day (default today)
     answer_first.py file <transcript.jsonl>...                            one row per message, then the line
+
+The daily digest (delegated_digest.py) carries the line of the day before it: digest_fields() gives the closed fields
+(contracts.blind.project_answer).
 """
 import argparse
 import datetime
@@ -113,12 +116,12 @@ def line(rows, label, source):
     return out + " (%s)" % source
 
 
-def report(date=None, d=None, peers=None):
+def day_rows(date, d=None, peers=None):
+    """-> (rows of the Pacific day, source text) or None when the folder cannot be read (COULD NOT LOOK)."""
     d = d or default_dir()
-    date = date or _day(__import__("time").time())
-    files = sorted(glob.glob(os.path.join(d, "*.jsonl")))
     if not os.path.isdir(d):
-        return "answer-first %s: COULD NOT LOOK (no transcript folder %s)" % (date, d)
+        return None
+    files = sorted(glob.glob(os.path.join(d, "*.jsonl")))
     peers = SR.peer_names() if peers is None else peers
     rows, bad = [], 0
     lo = datetime.datetime.strptime(date, "%Y-%m-%d").timestamp() - 2 * 86400
@@ -129,7 +132,45 @@ def report(date=None, d=None, peers=None):
         rows += [x for x in r if _day(x["at"]) == date]
         bad += b
     src = "%d transcript(s) in %s" % (len(files), d) + (", %d unreadable line(s)" % bad if bad else "")
-    return line(rows, date, src)
+    return rows, src
+
+
+def report(date=None, d=None, peers=None):
+    d = d or default_dir()
+    date = date or _day(__import__("time").time())
+    got = day_rows(date, d, peers)
+    if got is None:
+        return "answer-first %s: COULD NOT LOOK (no transcript folder %s)" % (date, d)
+    return line(got[0], date, got[1])
+
+
+def digest_day(digest_date):
+    """The day that the digest of digest_date reports: the Pacific day before it, a whole day."""
+    return (datetime.date.fromisoformat(digest_date) - datetime.timedelta(days=1)).isoformat()
+
+
+def digest_fields(date, d=None, peers=None):
+    """-> the closed fields of one day for the daily digest's line (contracts.blind.project_answer): whole seconds and
+    counts only, never his words. {"state": "unmeasured"} when the transcripts cannot be read; a day with no message of
+    his is measured, with messages 0."""
+    try:
+        got = day_rows(date, d, peers)
+    except Exception:  # noqa: BLE001 - could not look: the digest line says UNMEASURED
+        got = None
+    if got is None:
+        return {"state": "unmeasured"}
+    rows = got[0]
+    firsts = sorted(r["first_s"] for r in rows if r["first_s"] is not None)
+    dones = sorted(r["done_s"] for r in rows if r["done_s"] is not None)
+    out = {"state": "measured", "date": date, "messages": len(rows),
+           "no_answer": sum(1 for r in rows if r["first_s"] is None)}
+    if firsts:
+        out.update(first_median_s=int(round(statistics.median(firsts))),
+                   first_p90_s=int(round(firsts[min(len(firsts) - 1, int(round(0.9 * (len(firsts) - 1))))])),
+                   over_one_min=sum(1 for x in firsts if x > 60))
+    if dones:
+        out["done_median_s"] = int(round(statistics.median(dones)))
+    return out
 
 
 def main(argv=None):

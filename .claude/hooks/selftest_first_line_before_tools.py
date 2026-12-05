@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Selftest for first_line_before_tools.py (RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET,
+part 6). Each promise of design/specs/2026-12-05-conductor-finish/boundary_first_line.md is one check of the same name.
+
+    python3 .claude/hooks/selftest_first_line_before_tools.py
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+HOOK = os.path.join(HERE, "first_line_before_tools.py")
+TMP = tempfile.mkdtemp(prefix="selftest_first_line_")
+FAILS = []
+
+
+def check(name, ok, detail=""):
+    print("%s  %s%s" % ("PASS" if ok else "FAIL", name, ("  -- " + detail) if not ok and detail else ""))
+    if not ok:
+        FAILS.append(name)
+
+
+def typed(ts, text="status?", uuid="u1"):
+    return {"type": "user", "uuid": uuid, "timestamp": ts, "origin": {"kind": "human"}, "promptSource": "typed",
+            "message": {"role": "user", "content": text}}
+
+
+def queued(ts, text="and the art?", uuid="q1"):
+    return {"type": "attachment", "uuid": uuid, "timestamp": ts, "attachment": {
+        "type": "queued_command", "commandMode": "prompt", "origin": {"kind": "human"}, "prompt": text}}
+
+
+def ring(ts):
+    return {"type": "user", "uuid": "r" + ts, "timestamp": ts, "origin": {"kind": "task-notification"},
+            "promptSource": "system", "message": {"role": "user", "content": "<task-notification>run ended"}}
+
+
+def text(ts, words="Two runs live; checking the third."):
+    return {"type": "assistant", "timestamp": ts, "message": {"id": "m" + ts, "content": [{"type": "text", "text": words}]}}
+
+
+def tool(ts, name="Bash"):
+    return {"type": "assistant", "timestamp": ts, "message": {"id": "m" + ts, "content": [
+        {"type": "tool_use", "id": "toolu_" + ts.replace(":", ""), "name": name, "input": {}}]}}
+
+
+def result(ts):
+    return {"type": "user", "timestamp": ts, "message": {"role": "user", "content": [
+        {"type": "tool_result", "tool_use_id": "x", "content": "ok"}]}}
+
+
+def transcript(name, recs, pad=0):
+    p = os.path.join(TMP, name)
+    with open(p, "w", encoding="utf-8") as f:
+        for r in recs:
+            f.write(json.dumps(r) + "\n")
+        for i in range(pad):
+            f.write(json.dumps(text("2026-12-05T11:%02d:%02dZ" % (i // 60 % 60, i % 60), "x" * 900)) + "\n")
+    return p
+
+
+def hook(path, tool_name="Bash", session="s1", env_extra=None, drop=("RM_ROLE_UNIT",)):
+    env = {k: v for k, v in os.environ.items() if k not in drop}
+    env.update(AGENT_SEAT="BENCH", RM_FIRST_LINE_MARKS=os.path.join(TMP, "marks"))
+    env.update(env_extra or {})
+    pay = {"tool_name": tool_name, "transcript_path": path, "session_id": session, "tool_input": {}}
+    r = subprocess.run([sys.executable, HOOK], input=json.dumps(pay), capture_output=True, text=True, env=env,
+                       timeout=120)  # budget: danger=a hung hook holds the selftest; evidence=the hook reads one small file; longest=0.3s (one measured run 2026-12-05)
+    return r.returncode, r.stderr
+
+
+def t_tool_before_first_line_is_held_once():
+    p = transcript("held.jsonl", [text("2026-12-05T10:00:00Z", "earlier"), typed("2026-12-05T10:01:00Z")])
+    rc, err = hook(p, session="held")
+    check("tool-before-first-line-is-held-once", rc == 2 and "first line" in err, "rc=%s %s" % (rc, err))
+    rc2, _ = hook(p, session="held")
+    check("held-once: the repeated call passes", rc2 == 0, "rc2=%s" % rc2)
+
+
+def t_second_call_for_the_same_message_passes():
+    p = transcript("held2.jsonl", [typed("2026-12-05T10:01:00Z", uuid="a"), tool("2026-12-05T10:01:05Z")])
+    hook(p, session="held2")
+    rc, _ = hook(p, session="held2")
+    p2 = transcript("held3.jsonl", [typed("2026-12-05T10:01:00Z", uuid="a"), tool("2026-12-05T10:01:05Z"),
+                                    result("2026-12-05T10:01:06Z"), typed("2026-12-05T10:02:00Z", "next", uuid="b")])
+    rc2, _ = hook(p2, session="held2")
+    check("second-call-for-the-same-message-passes", rc == 0 and rc2 == 2,
+          "the same message passes the second time (rc=%s); his next message is held again (rc2=%s)" % (rc, rc2))
+
+
+def t_text_after_his_message_passes():
+    p = transcript("answered.jsonl", [typed("2026-12-05T10:01:00Z"), text("2026-12-05T10:01:04Z"),
+                                      tool("2026-12-05T10:01:05Z")])
+    rc, err = hook(p, session="answered")
+    check("text-after-his-message-passes", rc == 0 and not err.strip(), "rc=%s %s" % (rc, err))
+
+
+def t_queued_message_is_his_message():
+    p = transcript("queued.jsonl", [typed("2026-12-05T10:01:00Z"), text("2026-12-05T10:01:04Z"),
+                                    tool("2026-12-05T10:01:05Z"), queued("2026-12-05T10:01:30Z"),
+                                    result("2026-12-05T10:01:40Z")])
+    rc, _ = hook(p, session="queued")
+    check("queued-message-is-his-message", rc == 2, "a message typed during the turn is held for (rc=%s)" % rc)
+
+
+def t_machine_input_is_not_his():
+    p = transcript("ring.jsonl", [typed("2026-12-05T10:01:00Z"), text("2026-12-05T10:01:04Z"),
+                                  ring("2026-12-05T10:20:00Z")])
+    rc, _ = hook(p, session="ring")
+    check("machine-input-is-not-his", rc == 0, "a ring after the answered message holds nothing (rc=%s)" % rc)
+
+
+def t_card_passes():
+    p = transcript("card.jsonl", [typed("2026-12-05T10:01:00Z")])
+    rc, _ = hook(p, tool_name="AskUserQuestion", session="card")
+    check("card-passes", rc == 0, "a card is itself an answer surface (rc=%s)" % rc)
+
+
+def t_only_the_conductor_window():
+    p = transcript("other.jsonl", [typed("2026-12-05T10:01:00Z")])
+    rc, _ = hook(p, session="o1", env_extra={"RM_ROLE_UNIT": "rm-detached-x"}, drop=())
+    rc2, _ = hook(p, session="o2", env_extra={"AGENT_SEAT": "FOUNDRY"})
+    check("only-the-conductor-window", rc == 0 and rc2 == 0, "rc=%s rc2=%s" % (rc, rc2))
+
+
+def t_could_not_look_passes():
+    rc, err = hook(os.path.join(TMP, "missing.jsonl"), session="missing")
+    p = transcript("torn.jsonl", [typed("2026-12-05T10:01:00Z")])
+    with open(p, "a") as f:
+        f.write('{"type": "assistant", "timest')
+    rc2, _ = hook(p, session="torn")
+    check("could-not-look-passes", rc == 0 and rc2 == 2,
+          "a missing transcript passes (rc=%s %s); a torn last line hides nothing else (rc2=%s)" % (rc, err, rc2))
+
+
+def t_old_message_beyond_the_tail_passes():
+    p = transcript("long.jsonl", [typed("2026-12-05T09:00:00Z")], pad=5000)
+    rc, _ = hook(p, session="long")
+    check("old-message-beyond-the-tail-passes", rc == 0, "his message 4 MB back is not this turn's (rc=%s)" % rc)
+
+
+def main():
+    for fn in (t_tool_before_first_line_is_held_once, t_second_call_for_the_same_message_passes,
+               t_text_after_his_message_passes, t_queued_message_is_his_message, t_machine_input_is_not_his,
+               t_card_passes, t_only_the_conductor_window, t_could_not_look_passes,
+               t_old_message_beyond_the_tail_passes):
+        try:
+            fn()
+        except Exception as e:  # noqa: BLE001 - a crash is a failure with its cause
+            check(fn.__name__, False, "raised %s: %s" % (type(e).__name__, e))
+    shutil.rmtree(TMP, ignore_errors=True)
+    print("\n%d FAIL" % len(FAILS) if FAILS else "\nALL PASS")
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

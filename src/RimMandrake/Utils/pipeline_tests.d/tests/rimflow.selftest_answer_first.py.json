@@ -3,7 +3,10 @@
   "seconds": 20,
   "inputs": [
     "src/RimMandrake/rimflow/answer_first.py",
-    "src/RimMandrake/rimflow/seat_restart.py"
+    "src/RimMandrake/rimflow/seat_restart.py",
+    "src/RimMandrake/contracts/blind.py",
+    "src/RimMandrake/contracts/blind_core.py",
+    "src/RimMandrake/rimflow/delegated_digest.py"
   ],
   "_why": "the answer-first measure"
 }

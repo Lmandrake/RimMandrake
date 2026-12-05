@@ -111,12 +111,44 @@ def t_report_keeps_the_pacific_day():
     check("1 typed message(s)" in line, "day: 07:30Z on 12-04 is 11:30 PM PST on 12-03 (%s)" % line)
 
 
+def t_digest_line_reaches_the_page():
+    """Part 2 of RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET: the answer-first line is
+    in his daily digest, through the digest's closed page (contracts.blind), for the Pacific day before the digest."""
+    import datetime as dt
+    sys.path.insert(0, os.path.join(HERE, ".."))
+    from contracts import blind as BL
+    d, _ = write([human(ts(0), "status?"), text(ts(0, 30), "Two runs live.", end=True),
+                  human(ts(10), "and the art?"), text(ts(13), "Art run live.", end=True)])
+    f = AF.digest_fields("2026-12-04", d, peers=[])
+    check(f.get("state") == "measured" and f.get("messages") == 2 and f.get("first_median_s") == 105
+          and f.get("over_one_min") == 1 and f.get("no_answer") == 0,
+          "digest: the closed fields of the day (%s)" % f)
+    cut = dt.datetime(2026, 12, 5, 16, 0, tzinfo=dt.timezone.utc)
+    text_ = BL.render_digest(BL.project_digest("2026-12-05", None, cut, [], {}, None, None, None, None, answer=f))
+    sec = text_.split("## Answer first")[-1][:400] if "## Answer first" in text_ else ""
+    check("2026-12-04" in sec and "2 typed message" in sec and "median 105 s" in sec and "over one minute 1" in sec,
+          "digest: the page carries the line (%s)" % sec)
+    text_ = BL.render_digest(BL.project_digest("2026-12-05", None, cut, [], {}, None, None, None, None, answer=None))
+    sec = text_.split("## Answer first")[-1][:300] if "## Answer first" in text_ else ""
+    check("UNMEASURED" in sec, "digest: an unread measure reads UNMEASURED on the page (%s)" % sec)
+    e, _ = write([text(ts(0), "no message of his")])
+    f = AF.digest_fields("2026-12-04", e, peers=[])
+    text_ = BL.render_digest(BL.project_digest("2026-12-05", None, cut, [], {}, None, None, None, None, answer=f))
+    sec = text_.split("## Answer first")[-1][:300] if "## Answer first" in text_ else ""
+    check(f.get("state") == "measured" and f.get("messages") == 0 and "no typed message" in sec,
+          "digest: no message of his is a measured zero, never UNMEASURED (%s %s)" % (f, sec))
+    check(AF.digest_fields("2026-12-04", "/nonexistent/af", peers=[]) == {"state": "unmeasured"},
+          "digest: a missing folder is UNMEASURED")
+    check(AF.digest_day("2026-12-05") == "2026-12-04", "digest: the line is for the Pacific day before the digest")
+
+
 def main():
     for fn in (t_first_line_apart_from_the_finished_work,
                t_machine_input_is_not_his,
                t_queued_message_is_timed_from_its_own_time,
                t_no_answer_is_never_a_time,
-               t_report_keeps_the_pacific_day):
+               t_report_keeps_the_pacific_day,
+               t_digest_line_reaches_the_page):
         try:
             fn()
         except Exception as e:  # noqa: BLE001

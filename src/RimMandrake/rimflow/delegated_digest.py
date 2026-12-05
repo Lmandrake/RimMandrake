@@ -598,10 +598,22 @@ def monitor_read():
         return None
 
 
+def answer_read(date):
+    """The answer-first line of the Pacific day before the digest (answer_first.digest_fields; item
+    RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET, part 2), or None when it cannot be
+    read: the page then says UNMEASURED. Whole seconds and counts only."""
+    try:
+        import answer_first as AF
+        return AF.digest_fields(AF.digest_day(date))
+    except Exception:  # noqa: BLE001 - could not look: the section says UNMEASURED
+        return None
+
+
 def build(date, floor, cut, reads, seen_other=frozenset(), ids=None, resolve=None, asks=None, monitor=None,
-          store_floor=None):
+          store_floor=None, answer=None):
     """-> (page text, {source: [identities on the page]}). asks: owner_asks(); None = that section is UNMEASURED.
-    monitor: monitor_read(); None = the Temporary Work Bundle Monitor line reads UNMEASURED."""
+    monitor: monitor_read(); None = the Temporary Work Bundle Monitor line reads UNMEASURED. answer: answer_read();
+    None = the answer-first line reads UNMEASURED."""
     from contracts import blind as BL
     raw, seen, status = [], {}, {}
     for s in SOURCES:
@@ -618,7 +630,7 @@ def build(date, floor, cut, reads, seen_other=frozenset(), ids=None, resolve=Non
                 continue
             seen[s].append(ident)
             raw.append(rec)
-    page = BL.project_digest(date, floor, cut, raw, status, ids, resolve, asks, monitor)
+    page = BL.project_digest(date, floor, cut, raw, status, ids, resolve, asks, monitor, answer=answer)
     return BL.render_digest(page), seen
 
 
@@ -766,7 +778,8 @@ def run(a, sources=None):
                                "records would leave the page and its identities the state" % (date, ", ".join(lost)))
     store_floor = _store_floor(st)
     text, seen = build(date, floor, cut, reads, seen_elsewhere(st, date), ids, resolve, owner_asks(world, cut),
-                       monitor_read() if sources is None else None, store_floor=None if a.since else utc(store_floor))
+                       monitor_read() if sources is None else None, store_floor=None if a.since else utc(store_floor),
+                       answer=answer_read(date) if sources is None else None)
     sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
     store = reads.get("store_act")
     if store is not None:

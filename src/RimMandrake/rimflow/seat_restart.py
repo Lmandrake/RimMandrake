@@ -1846,7 +1846,10 @@ def cursor_verdict(cfg, rs, sc, now, track=True):
     # a helper's notice only runs one more turn, so it voids neither; the kill waits for that turn's end (_pending).
     # Every other input still cancels (RIMMANDRAKE_DEFER_HARD_RESTART_ON_HELPER_NOTICE_NOT_CANCEL: 99 of 184 hard-limit
     # restarts were cancelled by notices, 2026-11-22..29, and each re-armed and waited its grace again)
-    notice_ok = rs.get("deferred") is True or rs.get("hard") is True
+    # A quiet restart (RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET, part 4) is the same:
+    # MEASURED 2026-12-05 by quiet_restart_replay.py over 25 Conductor windows, 39 of 47 quiet requests were cancelled by
+    # a machine notice (a Monitor event, a run's end), so it never fired. His input still cancels it (sc["human"], above).
+    notice_ok = rs.get("deferred") is True or rs.get("hard") is True or rs.get("quiet") is True
     inputs = [r for r in sc.get("inputs") or [] if not (notice_ok and _is_helper_notice(r))]
     if conductor and inputs:
         r = inputs[-1]
@@ -2205,9 +2208,12 @@ def _pending(seat, cfg, rs, st, obs, ro, cur, now, act):
                 why="deferred restart of %s never reached a boundary in %d s: %s" % (seat, now - rs["busy_since"], why))
         act(do="restart_hold", seat=seat, why=why)
         return
-    if not quiet and hard:               # the window working on is what this limit waits out: no fail, no kill
+    if not quiet and (hard or rs.get("quiet") is True):
+        # the window working on is what this limit waits out: no fail, no kill. A quiet restart waits out a machine
+        # notice's turn the same way (part 4): his input cancels it, a notice does not
         why = "no boundary yet (status %s, last record %s)" % (cur.get("status"), (tx or {}).get("last_kind", "unreadable"))
-        _no_boundary(seat, cfg, memo, now, act, why)
+        if hard:
+            _no_boundary(seat, cfg, memo, now, act, why)
         act(do="restart_hold", seat=seat, why=why)
         return
     if not quiet:
@@ -2721,12 +2727,15 @@ def _has_env_mark(path):
         return any(v.startswith(BASH_TOOL_ENV_MARK) for v in f.read().split(b"\0"))
 
 
-def background_holds(pid, proc="/proc"):
+def background_holds(pid, proc="/proc", watcher_ends=False):
     """Every window's: a kill must not cut off a command the window left running (a Conductor's goodbye included).
-    The reason line names each command and why it counts, so a wrong count is seen at once."""
+    The reason line names each command and why it counts, so a wrong count is seen at once. watcher_ends: the
+    Conductor log watcher (is_conductor_log_watcher) ends with the window and holds nothing."""
     bg = (background_commands(pid, proc) if proc != "/proc" else background_commands(pid)) if pid else []
     if bg is None:
         return ["background commands UNMEASURED"]
+    if watcher_ends:
+        bg = [p for p in bg if not is_conductor_log_watcher(_raw_cmdline(p, proc))]
     return ["background command(s) running: %s" % "; ".join("pid %d %s (%s)" % (p, _cmdline(p, proc), _why_counts(p, proc))
                                                          for p in bg)] if bg else []
 
@@ -2776,10 +2785,32 @@ def queue_holds(path):
         return ["queued prompts UNMEASURED"]
 
 
-def conductor_holds(pid, path):
+def _raw_cmdline(pid, proc="/proc"):
+    try:
+        with open(os.path.join(proc, str(pid), "cmdline"), "rb") as f:
+            return f.read()
+    except OSError:
+        return b""
+
+
+def is_conductor_log_watcher(cmd):
+    """The Conductor log watcher of the diagnosis card (roles/conductor_cards/diagnosis.md): a loop that reads the
+    Conductor log (`while true ... sleep`), or its `tail -F` form. It only wakes the window on a log line; the log stays on disk, and the fresh window starts its own.
+    MEASURED 2026-12-05 over the Conductor transcripts of 2026-11-21..12-05: it was open to the window's end in 332
+    windows (median 96 min) and held every restart but a goodbye (part 4 of
+    RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET)."""
+    if isinstance(cmd, str):
+        cmd = cmd.encode("utf-8", "replace")
+    if b"conductor/log.md" not in cmd:
+        return False
+    return (b"while true" in cmd and b"sleep" in cmd) or re.search(rb"\btail\s[^|;&]*-[a-zA-Z]*[fF]\b", cmd) is not None
+
+
+def conductor_holds(pid, path, proc="/proc"):
     """-> holds for a Conductor window on any restart but a goodbye (a goodbye waits for neither: _goodbye): a
-    background command still running, an input queued and not yet taken. No doorbell inbox: it has none."""
-    return background_holds(pid) + queue_holds(path)
+    background command still running, an input queued and not yet taken. No doorbell inbox: it has none. The
+    Conductor log watcher holds nothing: it ends with the window (is_conductor_log_watcher)."""
+    return background_holds(pid, proc, watcher_ends=True) + queue_holds(path)
 
 
 def pending_holds(seat, pid, path, root=None):

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-05-conductor-finish/boundary_first_line.md",
+  "tests": ".claude/hooks/selftest_first_line_before_tools.py"
+}

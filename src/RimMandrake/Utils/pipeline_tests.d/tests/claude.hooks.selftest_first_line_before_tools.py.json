@@ -1,0 +1,9 @@
+{
+  "test": ".claude/hooks/selftest_first_line_before_tools.py",
+  "seconds": 30,
+  "inputs": [
+    ".claude/hooks/first_line_before_tools.py",
+    "src/RimMandrake/rimflow/seat_restart.py"
+  ],
+  "_why": "the first line before the first tool call (Conductor finish part 6)"
+}
