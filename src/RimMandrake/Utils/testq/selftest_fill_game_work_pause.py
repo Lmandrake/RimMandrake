@@ -145,6 +145,55 @@ def t_steward_reads_the_pause_as_settled():
         json.dump({"holds": []}, f)
 
 
+def t_steward_reads_an_order_held_job_as_no_stall():
+    """STEVE_LANE_UNSTICK_STALLED_UNOWNED_READY_QWVYRZ, 2026-12-04: a pending GimmeSomeSlack job waited at admission
+    because its mod left the advancing list 2 s after it was queued; the steward read READY, a stall, and raised the
+    lane at T+31 min and woke a repair run. A job that an owner order holds at admission is not the lane's stall."""
+    import steward as ST
+    ST.tick_timer_state = lambda: "active"
+    iso = lambda t: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
+    T.ensure_dirs()
+
+    def queue(mod):
+        j = dict(job(mod), id="J%s-%s" % (time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(NOW - 3600)), mod.lower()[:6]),
+                 submitted=iso(NOW - 3600))
+        T.S.dump(j, T.q("pending", j["id"] + ".json"))
+        return j["id"]
+    pause(True)
+    with open(HOLDS, "w") as f:
+        json.dump({"holds": [{"mod": "Greentide", "date": "2026-11-16", "said": "hold it"}]}, f)
+    held = queue("Greentide")
+    try:
+        ls = ST.lane_state(NOW, mods=["Scarlands"])
+        check(ls["state"] == "GAME_PAUSED" and ls["fault_at"] is None and held in (ls.get("held") or [])
+              and "held at admission" in ls["reason"] and "Greentide" in ls["reason"],
+              "steward_order_held_job_no_stall: a ready job that his hold refuses at admission is no READY stall; the "
+              "lane reads what it would read without it, and the reason names the held job: %s"
+              % {k: ls.get(k) for k in ("state", "fault_at", "held", "reason")})
+        check(ST.cause_of(ls) == ST.cause_of(ST.lane_state(NOW, mods=["Scarlands"])) and "held" not in ST.cause_of(ls),
+              "  the held note does not change the lane cause key: %s" % ST.cause_of(ls))
+        with open(HOLDS, "w") as f:
+            f.write("{ torn")
+        ls = ST.lane_state(NOW, mods=["Scarlands"])
+        check(ls["state"] == "READY" and ls["fault_at"] == NOW - 3600 + ST.READY_GRACE_S,
+              "steward_could_not_look_hold_stays_ready: a refusal that could not look (a torn hold list) is no order: "
+              "READY, a fault after the grace: %s" % {k: ls.get(k) for k in ("state", "fault_at", "reason")})
+        with open(HOLDS, "w") as f:
+            json.dump({"holds": []}, f)
+        T.S.dump({held: {"reason": "companion abc not staged on SteveDesktop", "since": iso(NOW - 3000)}},
+                 T.q(T.ADMISSION_WAITS))
+        ls = ST.lane_state(NOW, mods=["Scarlands"])
+        check(ls["state"] == "READY" and "companion abc not staged" in ls["reason"],
+              "steward_ready_names_admission_wait: a READY stall names the wait that admission recorded for its job: "
+              "%s" % ls["reason"])
+    finally:
+        os.remove(T.q("pending", held + ".json"))
+        if os.path.exists(T.q(T.ADMISSION_WAITS)):
+            os.remove(T.q(T.ADMISSION_WAITS))
+        with open(HOLDS, "w") as f:
+            json.dump({"holds": []}, f)
+
+
 def t_filler_obeys_the_game_work_pause():
     pause_on()
     pause_off()
@@ -240,6 +289,7 @@ def main():
     stub_rank()
     t_filler_obeys_the_game_work_pause()
     t_steward_reads_the_pause_as_settled()
+    t_steward_reads_an_order_held_job_as_no_stall()
     t_no_rerun_of_a_same_result_selection()
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0

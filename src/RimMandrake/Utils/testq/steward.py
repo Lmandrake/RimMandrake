@@ -19,7 +19,9 @@ What it knows (section 6.1), first match wins:
                    in the future is intentional; any other manual pause (or QHOME/fill.stop with no `until: <ISO>` line, aged by its mtime) turns
                    into a fault 60 min after it began
   READY            a job is ready but not admitted: a fault once it has waited 5 min (a not-ours busy worker, a
-                   dispatcher that stopped admitting)
+                   dispatcher that stopped admitting); its reason names the wait admission recorded. A job that an
+                   owner order holds at admission (his hold, the one-mod rule, the host switch: order_held) is no
+                   READY: the lane reads the state below, and the record names the held job
   BRAKED           fill_plan's brake (two filler jobs in a row not DONE): a fault, at once when either failure is a
                    HARNESS-class cause (HARNESS, DEPLOY, SYNC, SOURCE_SHA_MISSING, BLOCKED_SELECTION) with the job ids;
                    when both jobs have a recorded non-fault cause and Operations has not spent its canary on them
@@ -276,8 +278,49 @@ def cause_of(ls):
 PICK_CAUSE = "fill would queue a pick but nothing is pending"
 
 
+def order_held(jobs):
+    """-> {job id: why} for each job that an owner order holds at admission (testq.hold_refusal: his hold, the one-mod
+    rule, the host switch, the raid pause): admission keeps such a job pending on purpose, so it is no stall of the lane
+    (STEVE_LANE_UNSTICK_STALLED_UNOWNED_READY_QWVYRZ: a job whose mod left the advancing list read READY and woke a repair
+    run). A refusal that could not look, or that cannot be asked, is no order: its job stays READY."""
+    out = {}
+    for j in jobs:
+        try:
+            r = T.hold_refusal(j)
+        except Exception:       # noqa: BLE001 - could not ask the door: the job stays READY, a fault in time
+            continue
+        why = (r or {}).get("text") or ""
+        if r and "could not look" not in why and "cannot be read" not in why:
+            out[j["id"]] = why
+    return out
+
+
+def admission_waits():
+    """-> {job id: why} that admission recorded for the pending jobs it skipped (testq.ADMISSION_WAITS, both games)."""
+    out = {}
+    for h in T.STEVE_HOSTS:
+        for jid, w in (T.read_json(T.lane_file(h, T.ADMISSION_WAITS)) or {}).items():
+            if isinstance(w, dict) and w.get("reason"):
+                out[jid] = w["reason"]
+    return out
+
+
 def lane_state(now, mods=None, prev=None):
-    """-> the lane's state record (_st). PREV: the steward.json the pass read; None reads no unwalked clock."""
+    """-> the lane's state record (_st). PREV: the steward.json the pass read; None reads no unwalked clock. A ready job
+    that an owner order holds at admission (order_held) is no READY: the lane reads what it would read without it, and
+    the record names it (`held`, and a note on the reason that leaves the cause key as it was)."""
+    held = {}
+    rec = _lane_state(now, mods, prev, held)
+    if held:
+        rec.setdefault("cause", cause_of(rec))
+        rec["reason"] += "; %d job(s) held at admission by an owner order, not a stall: %s" % (len(held), "; ".join(
+            "%s: %s" % (jid, why[:160]) for jid, why in sorted(held.items())))
+        rec["held"] = sorted(held)
+    return rec
+
+
+def _lane_state(now, mods, prev, held):
+    """lane_state's states, first match wins. HELD: filled with the ready jobs that order_held leaves out of READY."""
     ss = T.read_json(path("ssh_state.json")) or {}
     if ss.get("down_since"):
         # a live manual pause (an owner's hardware work) outranks the box going dark until the pause expires: its
@@ -334,11 +377,16 @@ def lane_state(now, mods=None, prev=None):
                    "`systemctl --user start testq-tick.timer` (unless a cutover still needs it held: look for "
                    "~/rm/paused-timers-*.txt)" % tick, 0, at_once=True)
     ready = [j for j in T.records("pending") if T.ready(j, now)]
+    held.update(order_held(ready))
+    ready = [j for j in ready if j["id"] not in held]
     if ready:
         t0 = min(max(S.parse_ts(j["submitted"]), S.parse_ts(j["not_before"]) if j.get("not_before") else 0)
                  for j in ready)
-        return _st("READY", "%d ready job(s) not admitted (oldest ready since %s)" % (len(ready), iso(t0)),
-                   t0 + READY_GRACE_S, jobs=[j["id"] for j in ready])
+        waits = admission_waits()
+        said = ["%s waits: %s" % (j["id"], waits[j["id"]][:160]) for j in ready if j["id"] in waits]
+        what = "%d ready job(s) not admitted (oldest ready since %s)" % (len(ready), iso(t0))
+        return _st("READY", what + ("; " + "; ".join(said) if said else ""), t0 + READY_GRACE_S,
+                   jobs=[j["id"] for j in ready], cause=what)    # the waits name shas and ids: kept out of the key
     with T.done_once():
         plans = {m: T.fill_plan(m, int(os.environ.get("TESTQ_FILL_CHAINS", "4")),
                             int(os.environ.get("TESTQ_FILL_CAP") or T.FILL_CAP_DEFAULT), now=now)

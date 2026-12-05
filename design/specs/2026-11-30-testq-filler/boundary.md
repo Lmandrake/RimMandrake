@@ -50,6 +50,13 @@ Mon 2026-11-30, 7:06 AM PST. This page holds only the promises of that item. Eac
 - **steward-reads-the-pause-as-settled.** When every mod of the filler's list reads `game_paused`, `switched` or
   `held`, and at least one reads `game_paused`, the steward's state is GAME_PAUSED: settled, never a fault, and never
   IDLE_EMPTY. So the steward opens no lane incident and starts no repair run for an idle lane during the pause.
+- **steward-reads-an-order-held-job-as-no-stall.** A ready pending job that an owner order holds at admission
+  (`testq.hold_refusal`: his hold, the one-mod rule, the host switch, the raid pause) is not READY. The steward reads
+  the state that the lane would have without that job, names the job in `held` and in a note on the reason, and keeps
+  the cause key unchanged. A refusal that could not look is no order: its job stays READY, a fault after the grace. A
+  READY reason names the wait that admission recorded for each job (`admission_waits.json`). The failure: 2026-12-04,
+  a GimmeSomeSlack job left the advancing list 2 s after it was queued, and READY raised the lane and woke a repair run
+  (item `STEVE_LANE_UNSTICK_STALLED_UNOWNED_READY_QWVYRZ`).
 - **no-rerun-of-a-same-result-selection.** The filler does not queue a chain again when the last finished job that
   asked for it ended DONE with a row of that chain not PASS, and nothing that the chain reads changed between that
   job's source sha and origin/main: the mod's folder and walk, the harness paths of `repeat_guard.HARNESS` and the
