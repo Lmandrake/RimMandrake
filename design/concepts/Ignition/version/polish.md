@@ -24,3 +24,7 @@ record: live rows dropped after live pass 1 (2026-12-03) because no locked bar n
 - `src/RimMandrake/rimflow/build_match.py` (`identity`): its `game` field holds the machine's lock key, not the game. A row
   from Steve2 reads `stevedesktop` like Steve1, and a row from ArchSmall reads `archmagi` like ArchBig (the 1.7 pass of
   2026-12-04; visit 2's ArchSmall rows). Only the row's `command` (`--game <name>`) and `deployed_folder` name the game.
+- `src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs` risk: a puff now lives until it thins away (about 60 air
+  steps for a broad fire's puffs, against a fixed 44 before) and widens faster with age, so the plume index holds about
+  1.4 times the puffs over about 4 to 6 times the cells (offline model of a 324-cell grass fire, 2026-12-05). The live
+  pass's tick-cost reading with a large fire decides whether the index needs a per-puff reach cut.

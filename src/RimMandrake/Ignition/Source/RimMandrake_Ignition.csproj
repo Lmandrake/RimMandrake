@@ -51,6 +51,7 @@
     <Compile Include="Game\Air.cs" />
     <Compile Include="Game\BurnRead.cs" />
     <Compile Include="Game\SmokePaint.cs" />
+    <Compile Include="Game\SmokeReadout.cs" />
     <Compile Include="Game\Black.cs" />
     <Compile Include="Game\Blast.cs" />
     <Compile Include="Game\Comps.cs" />
@@ -90,6 +91,10 @@
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
       <HintPath>$(RimWorldManaged)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(RimWorldManaged)\UnityEngine.IMGUIModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="0Harmony">

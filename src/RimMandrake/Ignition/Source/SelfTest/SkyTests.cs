@@ -112,7 +112,7 @@ namespace RimMandrake.Ignition.SelfTest
                 // winds: near calm, ordinary, a gale (RM_WindKernel strengths; the sky reads the whole plume however far it runs)
                 foreach (double ws in new[] { 2.0, 8.0, 18.0 })
                     foreach ((int fw, int fh) in new[] { (3, 3), (10, 8) })
-                        foreach (int steps in new[] { 13, 23, 40, 90 })   // 90 air steps: past RM_PlumeKernel.LifetimeSteps twice, the steady bank
+                        foreach (int steps in new[] { 13, 23, 40, 90 })   // 90 air steps: past the thinning-away of a fire's oldest puffs (RM_PlumeKernel.DiluteFloor), the steady bank
                         {
                             double r = LocalBankRedness(fw, fh, steps, out double cv, ws);
                             Console.WriteLine($"  local_bank {fw}x{fh} wind {ws} after {steps} steps: cover {cv:G3}, redness {r:F3}");

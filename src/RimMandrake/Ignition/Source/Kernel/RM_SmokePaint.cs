@@ -9,6 +9,7 @@
 // - a cell mixes the materials of its neighbourhood (Mix), so two kinds of smoke meet in a soft band, not a hard edge;
 // - each cloud quad is clipped to the section that draws it (Clip), and a section draws the clipped clouds of its
 //   neighbours' cells too: every pixel is drawn by one section only, so no seam can depend on which section draws first.
+// His early look (2026-12-04, "diffuse out and sparsify"): thin smoke paints as sparse wisps of one faint step (Wisp).
 using System;
 
 namespace RimMandrake.Ignition
@@ -62,6 +63,38 @@ namespace RimMandrake.Ignition
         }
 
         public static double Opacity(double shown, int material) => Opacity(shown, Thickness(material), MaxAlphaOf(material));
+
+        /// <summary>The one faint step that thin smoke paints at (his early look, 2026-12-04: thinning smoke should "diffuse
+        /// out and sparsify"). A cell thinner than this paints a wisp of this opacity or nothing (Wisp).</summary>
+        public const double WispAlpha = 0.15;
+
+        /// <summary>What a cell of the given opacity paints: at or above WispAlpha, its own opacity; thinner, a wisp of
+        /// WispAlpha on a share opacity / WispAlpha of the cells (a stable hash of the cell picks which) and nothing on the
+        /// rest. The mean over a patch is the smoke's own opacity, so the paint still reads the one sample; a thinning cloud
+        /// breaks into fewer and fewer wisps instead of a smooth disc whose faint edge recedes.</summary>
+        public static double Wisp(double opacity, int x, int z)
+        {
+            if (!(opacity > 0.0)) return 0.0;
+            if (opacity >= WispAlpha) return opacity;
+            return Hash01(x, z, 7) < opacity / WispAlpha ? WispAlpha : 0.0;
+        }
+
+        /// <summary>The name of the smoke under the cursor (his early look, 2026-12-04: "We likely want 'smokey' or some other
+        /// identifier to appear when the cursor hovers over a smoke-filled area"), from the one sample the paint reads (shown,
+        /// RM_SmokePaint.Shown) and its material: null where nothing paints; else a thickness word from the cell's opacity
+        /// (Thin, Thick, Dense) and its kind ("grass smoke", "tar smoke", "blast smoke", "dust haze", "smoke").</summary>
+        public static string HoverWord(double shown, int material)
+        {
+            if (!(shown > IgnitionMath.VisibleThreshold)) return null;
+            double op = Opacity(shown, material);
+            string thick = op < 0.2 ? "Thin" : op < 0.5 ? "Thick" : "Dense";
+            string kind = material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass) ? "grass smoke"
+                : material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar) ? "tar smoke"
+                : material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast) ? "blast smoke"
+                : material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Weather) ? "dust haze"
+                : "smoke";
+            return thick + " " + kind;
+        }
 
         /// <summary>0: nothing painted; 1..Levels: the opacity step of an opacity in (0, MaxAlpha].</summary>
         public static int Level(double opacity)

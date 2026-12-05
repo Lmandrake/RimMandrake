@@ -811,6 +811,60 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(sameSide > 0.001, "the near side still reads the puff");
             });
 
+            // his early look (2026-12-04): a plume left in calm air "should likely 'diffuse out and sparsify' rather than just
+            // 'shrink into a circle'". A broad fire smokes for 30 air steps in a breeze, then goes out in calm air: the cloud
+            // it leaves widens while it thins, and ends by thinning away, never by a visible bank vanishing at once.
+            t.RunCase("plumes/calm_cloud_diffuses_out_and_thins_away", () =>
+            {
+                var k = new RM_PlumeKernel();
+                var breeze = new WindSample(1.0, 0.0);
+                var calm = new WindSample(0.0, 0.0);
+                int grass = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass);
+                var fire = new List<SmokeEmission>();
+                for (int x = 0; x < 18; x++)
+                    for (int y = 0; y < 18; y++)
+                        fire.Add(new SmokeEmission(new Cell2(x, y), 0.38, SmokeMaterialKind.Grass));
+                // cloud: the cells with any smoke (above IgnitionMath.VisibleThreshold); painted: the cells the paint law draws
+                // (RM_SmokePaint.Opacity, then .Wisp); reach: the 90th-percentile distance of cloud cells from their centre
+                int Look(out int painted, out double reach)
+                {
+                    var cells = new List<Cell2>();
+                    painted = 0;
+                    for (int x = -40; x < 60; x++)
+                        for (int y = -40; y < 90; y++)
+                        {
+                            double d = k.OutdoorDensity(new Cell2(x, y));
+                            if (!(d > IgnitionMath.VisibleThreshold)) continue;
+                            cells.Add(new Cell2(x, y));
+                            if (RM_SmokePaint.Wisp(RM_SmokePaint.Opacity(d, grass), x, y) > 0.0) painted++;
+                        }
+                    reach = 0.0;
+                    if (cells.Count == 0) return 0;
+                    double cx = cells.Average(c => c.X), cy = cells.Average(c => c.Y);
+                    var dist = cells.Select(c => Math.Sqrt((c.X - cx) * (c.X - cx) + (c.Y - cy) * (c.Y - cy))).OrderBy(v => v).ToList();
+                    reach = dist[(int)(0.9 * (dist.Count - 1))];
+                    return cells.Count;
+                }
+                int tick = 0;
+                for (int s = 0; s < 30; s++, tick += IgnitionMath.AirStepTicks) k.Step(tick, breeze, fire);
+                int atEnd = Look(out int paintedAtEnd, out double reachAtEnd);
+                int peak = atEnd, peakPainted = paintedAtEnd, cloud = atEnd, lastCloud = atEnd, lastPainted = paintedAtEnd;
+                double reachAtPeak = reachAtEnd;
+                for (int s = 0; s < 150 && cloud > 0; s++, tick += IgnitionMath.AirStepTicks)
+                {
+                    k.Step(tick, calm, null);
+                    cloud = Look(out int painted, out double reach);
+                    if (cloud > 0) { lastCloud = cloud; lastPainted = painted; }
+                    if (cloud > peak) { peak = cloud; reachAtPeak = reach; }
+                    peakPainted = Math.Max(peakPainted, painted);
+                }
+                TestRunner.AssertTrue(cloud == 0, $"the cloud clears within 150 steps of calm air ({cloud} cells left)");
+                TestRunner.AssertTrue(lastPainted <= 0.15 * peakPainted && lastPainted <= 0.15 * lastCloud,
+                    $"it ends by thinning away into sparse wisps: the last painted frame draws {lastPainted} cells, of a {peakPainted}-cell painted peak and a {lastCloud}-cell cloud");
+                TestRunner.AssertTrue(peak >= 1.3 * atEnd, $"the cloud widens after its fire goes out ({atEnd} cells -> at most {peak}), never only shrinks");
+                TestRunner.AssertTrue(reachAtPeak >= reachAtEnd, $"its edge moves out as it widens (reach {reachAtEnd:F1} -> {reachAtPeak:F1})");
+            });
+
             using JsonDocument doc = LoadTable(caseDir, "plume_cases.json");
             JsonElement root = doc.RootElement;
 

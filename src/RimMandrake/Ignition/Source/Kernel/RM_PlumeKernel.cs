@@ -28,7 +28,7 @@ namespace RimMandrake.Ignition
             Rise = rise;
         }
 
-        public double Spread => Variance + 0.20 * Age;
+        public double Spread => Variance + RM_PlumeKernel.SpreadGrowth(Age);
 
         public SmokePuff Clone() => new SmokePuff(X, Y, Mass, Variance, Age, Material, Rise);
     }
@@ -42,7 +42,21 @@ namespace RimMandrake.Ignition
     {
         public const int ClusterSize = 6;
         public const int BinSize = 8;
-        public const double LifetimeSteps = 44.0;
+        /// <summary>A backstop on a puff's age (bounds the puff count); a puff ends by thinning (DiluteFloor) well before.</summary>
+        public const double LifetimeSteps = 120.0;
+        /// <summary>The spread (cells squared) a puff gains with age: a diffusive part and a turbulent part that grows with
+        /// age, so an aging cloud widens as it thins (his early look, 2026-12-04: it should "diffuse out and sparsify"
+        /// rather than "shrink into a circle").</summary>
+        public const double DiffusiveGrowth = 0.20;
+        public const double TurbulentGrowth = 0.02;
+        /// <summary>A puff whose peak head density falls below this ends: it is too thin to add a visible share even where
+        /// many puffs overlap (a cloud ends by thinning away, not by its puffs reaching an age at once).</summary>
+        public const double DiluteFloor = 0.0005;
+
+        public static double SpreadGrowth(double age) => DiffusiveGrowth * age + TurbulentGrowth * age * age;
+
+        /// <summary>The density at a puff's centre.</summary>
+        public static double PeakDensity(SmokePuff p) => p.Mass / (2.0 * Math.PI * p.Spread);
         public const int PuffBudget = 4096;
 
         public List<SmokePuff> Puffs { get; private set; } = new List<SmokePuff>();
@@ -300,7 +314,7 @@ namespace RimMandrake.Ignition
                     double x = acc.SumX / acc.Mass;
                     double y = acc.SumY / acc.Mass;
                     double age = acc.SumAge / acc.Mass;
-                    double variance = Math.Max(0.72, acc.Moment / acc.Mass - (x * x + y * y) * 0.5 - 0.20 * age);
+                    double variance = Math.Max(0.72, acc.Moment / acc.Mass - (x * x + y * y) * 0.5 - SpreadGrowth(age));
                     next.Add(new SmokePuff(x, y, acc.Mass, variance, age, acc.DominantMaterial, acc.SumRise / acc.Mass));
                 }
                 Puffs = next;
@@ -374,7 +388,7 @@ namespace RimMandrake.Ignition
                 }
                 puff.Mass *= keep;
                 puff.Age += 1.0;
-                if (puff.Age < LifetimeSteps && puff.Mass >= 0.008)
+                if (puff.Age < LifetimeSteps && puff.Mass >= 0.008 && PeakDensity(puff) >= DiluteFloor)
                     remaining.Add(puff);
             }
             Puffs = remaining;

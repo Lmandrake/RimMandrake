@@ -331,6 +331,60 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(held < 0.25 * open, $"cold smoke at the same place is held by the inflow (the control): {held:F3} against {open:F3}");
                 TestRunner.AssertTrue(Math.Abs(driftOpen) < 0.05 && driftRisen < -0.5, $"a cold tracer plume beside the fire still bends toward it: {driftRisen:F2} cells against {driftOpen:F2}");
             });
+            // his early look (2026-12-04): thinning smoke should "diffuse out and sparsify". Thin smoke paints as sparse wisps
+            // of one faint step: the share of cells that paint falls with the smoke, while the mean opacity over a patch stays
+            // the smoke's own (the paint still reads the one sample); smoke at or above the wisp step paints as before.
+            t.RunCase("game_rules/thin_smoke_paints_as_sparse_wisps", () =>
+            {
+                foreach (double op in new[] { 0.01, 0.03, 0.08 })
+                {
+                    int painted = 0, n = 0;
+                    double sum = 0.0;
+                    for (int x = 0; x < 120; x++)
+                        for (int z = 0; z < 120; z++, n++)
+                        {
+                            double a = RM_SmokePaint.Wisp(op, x, z);
+                            TestRunner.AssertTrue(a == 0.0 || a == RM_SmokePaint.WispAlpha, $"a thin cell paints nothing or one wisp step: {op} -> {a}");
+                            if (a > 0) painted++;
+                            sum += a;
+                        }
+                    double share = (double)painted / n, expect = op / RM_SmokePaint.WispAlpha;
+                    TestRunner.AssertTrue(Math.Abs(share - expect) < 0.15 * expect + 0.005, $"the share of painted cells follows the smoke: {op} -> {share:F3} (expected {expect:F3})");
+                    TestRunner.AssertTrue(Math.Abs(sum / n - op) < 0.15 * op, $"the mean opacity of a patch is the smoke's own: {op} -> {sum / n:F4}");
+                }
+                foreach (double op in new[] { RM_SmokePaint.WispAlpha, 0.3, 0.7 })
+                    TestRunner.AssertNear(op, RM_SmokePaint.Wisp(op, 7, 11), 0.0, "smoke at or above the wisp step paints its own opacity");
+                TestRunner.AssertNear(0.0, RM_SmokePaint.Wisp(0.0, 7, 11), 0.0, "clean air paints nothing");
+                TestRunner.AssertTrue(RM_SmokePaint.WispAlpha >= 0.1 && RM_SmokePaint.WispAlpha < RM_SmokePaint.MaxAlpha, "a wisp is a readable, faint step");
+            });
+            // his early look (2026-12-04): "We likely want 'smokey' or some other identifier to appear when the cursor hovers
+            // over a smoke-filled area". The mouseover readout names the smoke under the cursor from the one sample the paint
+            // reads: nothing where nothing paints, its kind, and a thickness word that rises with the smoke.
+            t.RunCase("game_rules/hover_names_the_smoke_under_the_cursor", () =>
+            {
+                int Sf(SmokeMaterialKind k) => RM_SmokeMaterialSurface.Ordinal(k);
+                int grass = Sf(SmokeMaterialKind.Grass), tar = Sf(SmokeMaterialKind.Tar);
+                TestRunner.AssertTrue(RM_SmokePaint.HoverWord(0.0, grass) == null, "clean air names nothing");
+                TestRunner.AssertTrue(RM_SmokePaint.HoverWord(IgnitionMath.VisibleThreshold * 0.5, grass) == null, "air too thin to paint names nothing");
+                string thin = RM_SmokePaint.HoverWord(0.05, grass);
+                TestRunner.AssertTrue(thin == "Thin grass smoke", $"a trace of grass smoke reads thin grass smoke: {thin}");
+                TestRunner.AssertTrue(RM_SmokePaint.HoverWord(3.0, tar) == "Dense tar smoke", "a tar bank reads dense tar smoke: " + RM_SmokePaint.HoverWord(3.0, tar));
+                TestRunner.AssertTrue((RM_SmokePaint.HoverWord(0.6, -1) ?? "").EndsWith(" smoke"), "smoke with no material reads as smoke");
+                TestRunner.AssertTrue((RM_SmokePaint.HoverWord(0.6, Sf(SmokeMaterialKind.Weather)) ?? "").EndsWith("dust haze"), "a weather bank reads as dust haze");
+                string[] order = { "Thin", "Thick", "Dense" };
+                foreach (int m in new[] { -1, grass, tar, Sf(SmokeMaterialKind.Blast), Sf(SmokeMaterialKind.Weather) })
+                {
+                    int last = 0;
+                    for (double d = 0.02; d <= 6.0; d += 0.01)
+                    {
+                        string w = RM_SmokePaint.HoverWord(d, m);
+                        TestRunner.AssertTrue(w != null, $"painted smoke always has a name: material {m} at {d:G3}");
+                        int at = Array.FindIndex(order, o => w.StartsWith(o + " "));
+                        TestRunner.AssertTrue(at >= 0 && at + 1 >= last, $"the thickness word rises with the smoke: material {m} at {d:G3} reads {w}");
+                        last = at + 1;
+                    }
+                }
+            });
             t.RunCase("game_rules/smoke_paint_reads_the_one_sample", () =>
             {
                 // plan.md §Plumes: paint the same sampled density used by breath, eye effects and sight (smokeHead); loose

@@ -8,7 +8,14 @@ from rooms import RoomSmoke
 
 CLUSTER = 6
 BIN = 8
-LIFETIME = 44
+LIFETIME = 120         # a backstop on age; a puff ends by thinning (DILUTE_FLOOR) well before
+DIFFUSIVE = .20
+TURBULENT = .02        # an aging cloud widens as it thins (his early look, 2026-12-04: "diffuse out and sparsify")
+DILUTE_FLOOR = .0005   # a puff whose peak head density is below this ends: a cloud thins away, never vanishes at once
+
+
+def spread_growth(age):
+    return DIFFUSIVE * age + TURBULENT * age * age
 PUFF_BUDGET = 4096
 
 
@@ -22,7 +29,7 @@ class Puff:
 
     @property
     def spread(self):
-        return self.variance + .20 * self.age
+        return self.variance + spread_growth(self.age)
 
 
 class PlumeSmoke(RoomSmoke):
@@ -94,7 +101,7 @@ class PlumeSmoke(RoomSmoke):
             self.puffs = []
             for mass, sum_x, sum_y, moment, sum_age in clusters.values():
                 x, y, age = sum_x / mass, sum_y / mass, sum_age / mass
-                variance = max(.72, moment / mass - (x * x + y * y) / 2 - .20 * age)
+                variance = max(.72, moment / mass - (x * x + y * y) / 2 - spread_growth(age))
                 self.puffs.append(Puff(x, y, mass, variance, age))
                 if work:
                     work.charge(12)
@@ -117,7 +124,7 @@ class PlumeSmoke(RoomSmoke):
             puff.y += distance * wy
             puff.mass *= .946
             puff.age += 1
-            if puff.age < LIFETIME and puff.mass >= .008:
+            if puff.age < LIFETIME and puff.mass >= .008 and puff.mass / (2 * pi * puff.spread) >= DILUTE_FLOOR:
                 remaining.append(puff)
         self.puffs = remaining
 

@@ -213,7 +213,6 @@ one new fluid type through the current transport, then stop the trial if it need
 
 ## From his early look of 2026-12-04
 
-- A hover word for smoke. When the cursor is over a smoke-filled cell, the inspect text names it ("smoky", or a word
-  that says how thick it is). The player then knows what the haze is. His words: "We likely want 'smokey' or some
-  other identifier to appear when the cursor hovers over a smoke-filled area, to help the player know what that is
-  too." Size: small (one inspect-string patch, no new art). Recommendation: next version.
+- The hover word for smoke went into 0.1.0 (Game/SmokeReadout.cs, Kernel/RM_SmokePaint.HoverWord; item
+  RIMMANDRAKE_FIX_IGNITION_OPEN_SET_BEFORE_VISIT_THREE), because the batch fix before in-game visit 3 takes every point of
+  his early look. Nothing of it is left for the next version.

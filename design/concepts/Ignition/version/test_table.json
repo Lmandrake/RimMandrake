@@ -775,6 +775,47 @@
     "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs"
    ],
    "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules"
+  },
+  "plumes/calm_cloud_diffuses_out_and_thins_away": {
+   "id": "plumes/calm_cloud_diffuses_out_and_thins_away",
+   "kind": "offline",
+   "stage": "3",
+   "item": "RIMMANDRAKE_FIX_IGNITION_OPEN_SET_BEFORE_VISIT_THREE",
+   "file": "src/RimMandrake/Ignition/Source/SelfTest/KernelTests.cs",
+   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only plumes",
+   "reads": [
+    "src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionTypes.cs",
+    "src/RimMandrake/Ignition/Source/SelfTest/KernelTests.cs"
+   ],
+   "observes": "The plumes bar ('see where smoke from fire or weather is going') and his early look of 2026-12-04 (a calm cloud should \"diffuse out and sparsify\" rather than \"shrink into a circle\"): a broad grass fire smokes 30 air steps in a breeze and goes out in calm air. The cloud it leaves widens (its cells with any smoke grow by at least 30 percent, its edge moves out), and it ends by thinning away: the last painted frame draws at most 15 percent of the painted peak and of the cloud under it. The parent kernel grew the cloud only 10 percent before it shrank, and a bank vanished at once when its puffs reached the fixed age of 44 steps."
+  },
+  "game_rules/thin_smoke_paints_as_sparse_wisps": {
+   "id": "game_rules/thin_smoke_paints_as_sparse_wisps",
+   "kind": "offline",
+   "stage": "3",
+   "item": "RIMMANDRAKE_FIX_IGNITION_OPEN_SET_BEFORE_VISIT_THREE",
+   "file": "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs",
+   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+   "reads": [
+    "src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs",
+    "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs"
+   ],
+   "observes": "The plumes bar and his early look of 2026-12-04 (\"diffuse out and sparsify\"): smoke thinner than one faint step paints as sparse wisps of that step; the share of cells that paint follows the smoke and the mean opacity of a patch stays the smoke's own, so the paint still reads the one sample; thicker smoke paints as before."
+  },
+  "game_rules/hover_names_the_smoke_under_the_cursor": {
+   "id": "game_rules/hover_names_the_smoke_under_the_cursor",
+   "kind": "offline",
+   "stage": "3",
+   "item": "RIMMANDRAKE_FIX_IGNITION_OPEN_SET_BEFORE_VISIT_THREE",
+   "file": "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs",
+   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+   "reads": [
+    "src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs",
+    "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs"
+   ],
+   "observes": "The plumes bar ('tell a thin grass plume from a dense tar bank') and his early look of 2026-12-04 (\"We likely want 'smokey' or some other identifier to appear when the cursor hovers over a smoke-filled area\"): the mouseover readout's word for a cell names nothing where nothing paints, names the kind (grass smoke, tar smoke, blast smoke, dust haze, smoke) and a thickness word (Thin, Thick, Dense) that rises with the smoke. The game wiring (Game/SmokeReadout.cs) is seen at a look."
   }
  },
  "bars": [
@@ -921,7 +962,10 @@
     "game_rules/smoke_paint_stays_grey_after_the_light",
     "game_rules/smoke_paint_tar_bank_reads_dense",
     "game_rules/smoke_paint_two_kinds_meet_softly",
-    "game_rules/smoke_paint_sections_meet_without_seams"
+    "game_rules/smoke_paint_sections_meet_without_seams",
+    "plumes/calm_cloud_diffuses_out_and_thins_away",
+    "game_rules/thin_smoke_paints_as_sparse_wisps",
+    "game_rules/hover_names_the_smoke_under_the_cursor"
    ],
    "held": [],
    "every_decider_runnable_today": true,

@@ -38,8 +38,9 @@ namespace RimMandrake.Ignition
         /// <summary>Share of a parcel's mass that settles on the cell under it each air step. At ordinary wind (about one
         /// cell a step) most ash lands within about four cells, so a path beside a fire takes it and the far map does not.</summary>
         public const double SettleShare = 0.25;
-        /// <summary>Spread (cells squared) a parcel gains per air step: RM_PlumeKernel's puff spread law (0.20 * age), so ash
-        /// lands across the width of the smoke it rides with, not on a one-cell line.</summary>
+        /// <summary>Spread (cells squared) a parcel gains per air step: the diffusive part of RM_PlumeKernel's puff spread law
+        /// (RM_PlumeKernel.DiffusiveGrowth), so ash lands across the width of the smoke it rides with, not on a one-cell line;
+        /// ash lands within a few steps, before the puffs' turbulent widening matters.</summary>
         public const double SpreadPerStep = 0.20;
         /// <summary>A parcel lighter than this lands whole where it is: it would add nothing a player can see, and it keeps
         /// the parcel list from growing with dust.</summary>
