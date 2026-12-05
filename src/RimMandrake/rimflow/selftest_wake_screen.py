@@ -149,8 +149,12 @@ def t_compact_wake_carries_the_newest_records():
             SR.cmd_wake(SimpleNamespace(seat="BENCH", lines=40, gen=None, again=False, full=False))
         return out.getvalue()
     printed = wake()
-    check("decision 6" in printed and "next 6" in printed and "decision 3" in printed and "decision 2" not in printed,
-          "wake: the compact wake shows the newest records with their next act")
+    record_block = printed.partition("== YOUR RECORDS")[2].partition("The whole state screen:")[0]
+    rows = [row for row in record_block.splitlines()[1:] if row and not row.startswith("(")]
+    decisions = [row.partition(": ")[2].partition(" | ")[0].split(" z", 1)[0] for row in rows]
+    check(decisions == ["a long one", "decision 6", "decision 5", "decision 4", "decision 3"],
+          "wake: the compact wake shows all five newest records in order (%s)" % decisions)
+    check("next 6" in printed, "wake: the compact wake shows the next act")
     check(any(len(x) <= SR.WAKE_RECORD_N and "[cut: conductor_record.py list]" in x for x in printed.splitlines()),
           "wake: a long record is cut and names the command that prints it whole")
     check(0 <= printed.find(word) < printed.find("== YOUR RECORDS") < printed.find("OWED 1"),
