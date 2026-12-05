@@ -3,7 +3,7 @@
   "Ignition"
  ],
  "all_switches": [],
- "last_act_at": 1796454271.5733514,
+ "last_act_at": 1796454911.3386073,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000258",
@@ -96,16 +96,6 @@
    "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think.",
    "store": true
   },
-  "Graffiti": {
-   "date": "2026-11-18",
-   "design_allowed": {
-    "date": "2026-12-04",
-    "said": "PLEASe do adversarial review of the \"prepared graffiti\" after you get it ready"
-   },
-   "mod": "Graffiti",
-   "said": "Stop that Graffiti work. Unauthorized item until the token reset.",
-   "store": true
-  },
   "LeaningScrub": {
    "date": "2026-11-16",
    "design_allowed": {
@@ -133,10 +123,10 @@
    "store": true
   }
  },
- "rev": 627,
+ "rev": 630,
  "schema": 1,
- "sent_at": 1796454376.737423,
- "sent_at_utc": "2026-12-05T07:06:16Z",
+ "sent_at": 1796455276.7133386,
+ "sent_at_utc": "2026-12-05T07:21:16Z",
  "settings": {
   "account_plan.accounts": {
    "codex": {
@@ -370,15 +360,6 @@
     },
     "mod": "GelatinousSlime",
     "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
-   },
-   {
-    "date": "2026-11-18",
-    "design_allowed": {
-     "date": "2026-12-04",
-     "said": "PLEASe do adversarial review of the \"prepared graffiti\" after you get it ready"
-    },
-    "mod": "Graffiti",
-    "said": "Stop that Graffiti work. Unauthorized item until the token reset."
    },
    {
     "date": "2026-11-16",
@@ -732,16 +713,6 @@
    "scope": "mod:GelatinousSlime",
    "until": null,
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
-  },
-  {
-   "act": "ct_000005",
-   "at_pacific": "2026-11-18 11:56:47 AM PST",
-   "date": "2026-11-18",
-   "layer": "owner",
-   "said": "Stop that Graffiti work. Unauthorized item until the token reset.",
-   "scope": "mod:Graffiti",
-   "until": null,
-   "why": "his hold (mod_owner_hold.json): Stop that Graffiti work. Unauthorized item until the token reset."
   },
   {
    "act": "ct_000006",
