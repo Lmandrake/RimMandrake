@@ -186,6 +186,15 @@ def in_my_tree(ident):
                for pid, s in _tree())
 
 
+def inherited_take(cur, g):
+    """This process inherited the take of lock `cur` of game g: RM_HOST_GUARD_GEN is the lock's generation, and
+    RM_HOST_GUARD_GAME, when set, names g (generations count per game). A python.exe -> wsl.exe hop and a waitalive.py
+    job (its own session) are outside the holder's tree and carry the take this way."""
+    gen = os.environ.get(GEN_ENV)
+    game = (os.environ.get(GAME_ENV) or "").strip().lower()
+    return bool(gen) and cur is not None and str(cur.get("generation")) == gen and (not game or game == g)
+
+
 # --- reading ------------------------------------------------------------------------------------------------------
 def _alive_fast(cur):
     """driver_lock._alive without its slow branch: a Windows holder seen from WSL would cost a PowerShell probe
@@ -288,7 +297,7 @@ def query(g, pipe=True, path=None):
         since, age = _local(cur.get("acquired"))
         r.update(seat=cur.get("seat"), purpose=cur.get("purpose"), since=cur.get("acquired"), since_local=since,
                  held_s=age, heartbeat=cur.get("heartbeat"), generation=cur.get("generation"),
-                 holder=cur.get("identity"), how=how, alive=alive, mine=bool(alive) and in_my_tree(cur.get("identity")),
+                 holder=cur.get("identity"), how=how, alive=alive, mine=bool(alive) and (in_my_tree(cur.get("identity")) or inherited_take(cur, g)),
                  clone=cur.get("clone"), role_unit=cur.get("role_unit"))
         if cur.get("seat") == "OWNER":
             # his rule is 45 min after his last INTERACTION, which a lock cannot see: his lock, live or not, is never
@@ -490,10 +499,7 @@ def mine(g, path=None):
     alive, how = driver_lock._alive(cur)
     if not alive:
         return 1, "%s: FREE: its last holder (%s) is gone" % (name, how)
-    gen = os.environ.get(GEN_ENV)
-    game = (os.environ.get(GAME_ENV) or "").strip().lower()
-    inherited = bool(gen) and str(cur.get("generation")) == gen and (not game or game == g)
-    if inherited or in_my_tree(cur.get("identity")):
+    if inherited_take(cur, g) or in_my_tree(cur.get("identity")):
         return EX_FREE, "%s: MINE: held by this process for %r (gen %s)" % (name, cur.get("purpose"), cur.get("generation"))
     return 1, "%s: HELD by %s for %r: not this process's" % (name, cur.get("seat"), cur.get("purpose"))
 

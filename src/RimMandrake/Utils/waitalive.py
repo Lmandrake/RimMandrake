@@ -261,6 +261,39 @@ def take_folder(scope, name, cmd, cwd, note):
     return d, False
 
 
+TAKE_GEN, TAKE_GAME = "RM_HOST_GUARD_GEN", "RM_HOST_GUARD_GAME"   # game_lock.GEN_ENV, game_lock.GAME_ENV
+
+
+def take_env(environ, gl=None):
+    """-> the variables that let the job drive under the caller's game take: the job runs in its own session, outside
+    the caller's process tree, so game_lock (a judge_beside look, a deploy) would read the caller's own hold as another
+    run's. One take crosses (RM_HOST_GUARD_GAME names one game): {} when the caller already carries one, holds no game,
+    holds two, holds only his hold, or the lock cannot be read (the job still runs, as before)."""
+    if environ.get(TAKE_GEN):
+        return {}
+    try:
+        if gl is None:
+            rimflow = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rimflow")
+            if rimflow not in sys.path:
+                sys.path.insert(0, rimflow)
+            import game_lock as gl
+        held = []
+        for g in gl.games():
+            r = gl.query(g, pipe=False)
+            if r.get("mine") and not r.get("owner_hold") and r.get("generation") is not None:
+                held.append((g, r["generation"]))
+    except Exception:  # noqa: BLE001 - a take that cannot be read is not handed on; the job runs regardless
+        return {}
+    if len(held) != 1:
+        return {}
+    g, gen = held[0]
+    wsl = [x for x in (environ.get("WSLENV") or "").split(":") if x]
+    for k in (TAKE_GEN, TAKE_GAME):
+        if k not in wsl:
+            wsl.append(k)
+    return {TAKE_GEN: str(gen), TAKE_GAME: str(g), "WSLENV": ":".join(wsl)}
+
+
 def start(scope, name, cmd, note):
     """-> the job's folder, started (or the live one it attaches to)."""
     try:
@@ -275,7 +308,8 @@ def start(scope, name, cmd, note):
                            % (type(e).__name__, e))
     try:
         r = subprocess.run([sys.executable, os.path.abspath(__file__), "_supervise", d], stdin=subprocess.DEVNULL,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True, timeout=START_S)
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True, timeout=START_S,
+                           env=dict(os.environ, **take_env(os.environ)))
     except (OSError, subprocess.SubprocessError) as e:
         raise CouldNotLook("the supervisor of %s gave no answer (%s)" % (d, type(e).__name__))
     t = time.time()

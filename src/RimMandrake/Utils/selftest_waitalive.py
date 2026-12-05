@@ -529,6 +529,49 @@ def t_a_stop_order_ends_the_wait():
          "a write-now order ends the wait at once (rc %s, %.0f s, %s)" % (rc, T.time() - t, last))
 
 
+def t_a_job_drives_under_the_callers_take():
+    """A job runs in its own session, outside the caller's process tree. When the caller drives one game, the job
+    inherits that game's take (RM_HOST_GUARD_GEN and RM_HOST_GUARD_GAME, named in WSLENV), so game_lock reads the hold
+    as the job's too: judge_beside.py under waitalive.py refused the run's own ArchSmall hold on 2026-12-05 (fault 7 of
+    the second-look staging, met again by RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK)."""
+    class FakeLock:
+        def __init__(self, mine, gens=None, owner=(), boom=False):
+            self.m, self.gens, self.owner, self.boom = mine, gens or {}, owner, boom
+
+        def games(self):
+            if self.boom:
+                raise OSError("no lock folder")
+            return ["a", "b"]
+
+        def query(self, g, pipe=True):
+            return {"game": g, "mine": g in self.m, "generation": self.gens.get(g, 7), "owner_hold": g in self.owner}
+    got = W.take_env({"WSLENV": "GABP_TOKEN"}, FakeLock(["b"], {"b": 12}))
+    need(got.get("RM_HOST_GUARD_GEN") == "12" and got.get("RM_HOST_GUARD_GAME") == "b",
+         "the caller's one held game crosses to the job: %r" % got)
+    need(got.get("WSLENV", "").split(":") == ["GABP_TOKEN", "RM_HOST_GUARD_GEN", "RM_HOST_GUARD_GAME"],
+         "WSLENV keeps what it had and names the take once: %r" % got)
+    need(W.take_env({}, FakeLock([])) == {}, "a caller that holds no game hands on nothing")
+    need(W.take_env({}, FakeLock(["a", "b"])) == {}, "a caller that holds two games hands on neither (one take crosses)")
+    need(W.take_env({}, FakeLock(["b"], owner=["b"])) == {}, "his hold is never handed on")
+    need(W.take_env({"RM_HOST_GUARD_GEN": "3"}, FakeLock(["b"])) == {}, "a caller that already carries a take keeps it")
+    need(W.take_env({}, FakeLock(["b"], boom=True)) == {}, "a lock that cannot be read hands on nothing, and the job still runs")
+    # the wiring: start() gives the job the take that take_env names
+    keep = W.take_env
+    W.take_env = lambda environ, gl=None: {"RM_HOST_GUARD_GEN": "12", "RM_HOST_GUARD_GAME": "b"}
+    try:
+        scope = os.path.join(TMP, "take_scope")
+        d = W.start(scope, "take", [PY, "-c", "import os; print('TAKE', os.environ.get('RM_HOST_GUARD_GEN'), "
+                                              "os.environ.get('RM_HOST_GUARD_GAME'))"], lambda m: None)
+    finally:
+        W.take_env = keep
+    t = time.time()
+    while time.time() - t < 30 and not os.path.exists(os.path.join(d, "exit.json")):
+        time.sleep(0.05)
+    with open(os.path.join(d, "out"), encoding="utf-8", errors="replace") as f:
+        out = f.read()
+    need("TAKE 12 b" in out, "the job ran under the take: %r" % out[-300:])
+
+
 def _no_proc_contract():
     need(W.MAX_WAIT_S <= 3300, "MAX_WAIT_S %s" % W.MAX_WAIT_S)
     DH, _ = launch_argv()
@@ -547,7 +590,8 @@ def main():
              t_a_taken_name_is_repaired, t_each_verdict_is_logged, t_the_setting_stands_on_the_experiment,
              t_the_brief_names_the_command, t_a_stop_order_ends_the_wait,
              t_a_reading_that_cannot_be_taken_is_not_silence, t_a_publish_and_a_live_pass_need_no_flag,
-             t_the_ignition_pass_two_is_alive, t_a_hung_verdict_names_its_evidence]
+             t_the_ignition_pass_two_is_alive, t_a_hung_verdict_names_its_evidence,
+             t_a_job_drives_under_the_callers_take]
     serial = [t_no_wait_outlives_the_cache, t_the_setting_stands_on_the_experiment,
               t_the_brief_names_the_command]
     if not os.path.exists("/proc/self/stat"):

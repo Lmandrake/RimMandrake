@@ -129,6 +129,12 @@ ends uses the background command.
   (a run folder with one file and then nothing for 54 minutes, `python.exe` still running) reads HUNG and names that
   folder.
 
+- **a-job-drives-under-the-callers-take.** A job runs in its own session, outside the caller's process tree. When the
+  caller drives exactly one game (game_lock reads its hold as the caller's, and it is not his hold), the job gets that
+  game's take: `RM_HOST_GUARD_GEN` and `RM_HOST_GUARD_GAME`, named in `WSLENV`, so game_lock reads the hold as the job's
+  too. A caller that already carries a take keeps it; a caller that holds no game or two games, or whose lock cannot be
+  read, hands on nothing, and the job runs as before. (judge_beside.py under waitalive.py refused its own run's
+  ArchSmall hold on 2026-12-05.)
 ## What a HUNG means, and what the lessons about this tool said (folded 2026-12-03)
 
 A HUNG is a finding, never noise. It means that the output, every progress source and the CPU time of the job's

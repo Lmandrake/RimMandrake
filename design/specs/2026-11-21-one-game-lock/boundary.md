@@ -79,6 +79,10 @@ Before: `rimflow bridge who` 5.0 s for ArchBig, 1.8 s for ArchSmall.
   wsl.exe hop where the tree is cut) for the game that `RM_HOST_GUARD_GAME` names, when it names one. It exits 1 on a
   free game, a dead holder, another live driver, another generation, or the same generation of another game's take
   (generations count per game), and 2 on a lock that cannot be read. modcheck restarts a game onto its list only on 0.
+- **a-query-reads-an-inherited-take-as-mine.** `query <g>` reads a hold as this process's (`mine`, "this process tree")
+  on the same terms as `mine`: the holder is in its process tree, or it inherited the live lock's generation for g
+  (`RM_HOST_GUARD_GEN`, with `RM_HOST_GUARD_GAME` naming g when set). Another generation, another game's take or a dead
+  holder is not this process's. (A waitalive.py job carries the take, so judge_beside reads its run's own hold.)
 - **run-aims-cmd-at-the-game-it-holds.** `run <g> -- CMD` from a shell that names another game (or none, for a named
   game) gives CMD g's environment (`game_instance.env`: instance, driver lock, bridge port, token). A shell already on
   g is left as it is. CMD also gets `RM_HOST_GUARD_GAME` and its seat (`RIMFLOW_SEAT`), both named in WSLENV, so a

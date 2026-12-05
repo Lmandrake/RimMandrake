@@ -105,7 +105,8 @@ namespace RimMandrake.Ignition
             nbShown[4] = shown;
             RM_SmokePaint.Mix(nbMat, nbShown, out m1, out double s1, out m2, out double s2);
             double thick = s1 * RM_SmokePaint.Thickness(m1) + s2 * RM_SmokePaint.Thickness(m2);
-            double op = RM_SmokePaint.Opacity(shown, thick);
+            double maxA = s1 * RM_SmokePaint.MaxAlphaOf(m1) + s2 * RM_SmokePaint.MaxAlphaOf(m2);
+            double op = RM_SmokePaint.Opacity(shown, thick, maxA);
             a1 = op * s1;
             a2 = m2 != m1 ? op * s2 : 0.0;
             return a1 > 0 || a2 > 0;

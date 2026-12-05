@@ -104,17 +104,17 @@
   "test_blob": "8f7d0224e95fb4fe95648d05ae9cb3b93463ea47"
  },
  "game_rules/smoke_paint_tar_bank_reads_dense": {
-  "at": "2026-12-05T08:51:24Z",
+  "at": "2026-12-05T09:27:40Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs",
   "last": "IGNITION_KERNELS (game_rules): FAIL (41/42 passed, 1 failed)",
-  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs\n@@ -39,7 +39,7 @@\n         public static double Thickness(int material)\n         {\n             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass)) return 0.9;\n-            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) return 10.0;\n+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) return 0.9;\n             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast)) return 3.0;\n             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Weather)) return 1.5;\n             return 1.5;   // ordinary fire smoke\n",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs\n@@ -77,7 +77,7 @@\n             // `material` is the painted field's value: the runtime surface's ordinal (RM_SmokeMaterialSurface.Ordinal),\n             // which differs from the kernel enum's order (blind round of 1ad125a7: grass painted as tar)\n             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass)) { r = 0.80; g = 0.80; b = 0.80; return; }   // thin, pale grass smoke\n-            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) { r = 0.05; g = 0.05; b = 0.05; return; }     // a dense black tar bank: nearly opaque (MaxAlphaOf), it shows over dark rock by darkening it\n+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) { r = 0.42; g = 0.42; b = 0.42; return; }     // a dense black tar bank: nearly opaque (MaxAlphaOf), it shows over dark rock by darkening it\n             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast)) { r = 0.47; g = 0.47; b = 0.47; return; }   // sooty blast smoke\n             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Weather)) { r = 0.66; g = 0.60; b = 0.52; return; } // a dusty weather bank\n             r = 0.54; g = 0.54; b = 0.54;                                                                                          // ordinary fire smoke\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Source/Kernel/RM_SmokePaint.cs"
   ],
-  "patch_sha": "a95362492b2e68a1",
+  "patch_sha": "981ccdf756df0094",
   "rc": 1,
-  "test_blob": "8f7d0224e95fb4fe95648d05ae9cb3b93463ea47"
+  "test_blob": "8092ed9044787b748aae70bec2a3a1d609d65d4c"
  },
  "game_rules/smoke_paint_two_kinds_meet_softly": {
   "at": "2026-12-05T08:51:27Z",

@@ -39,21 +39,26 @@ namespace RimMandrake.Ignition
         public static double Thickness(int material)
         {
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass)) return 0.9;
-            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) return 10.0;
+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) return 12.0;
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast)) return 3.0;
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Weather)) return 1.5;
             return 1.5;   // ordinary fire smoke
         }
 
-        /// <summary>The opacity of one cell's cloud: 0 below IgnitionMath.VisibleThreshold, then MaxAlpha * (1 - e^-(k d)),
+        /// <summary>The most opaque one cloud of a material paints: a soot-black tar bank nearly hides the ground (its
+        /// darkness is what shows over dark rock); every other smoke stops at MaxAlpha. Never 1: the ground stays readable.</summary>
+        public static double MaxAlphaOf(int material) =>
+            material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar) ? 0.92 : MaxAlpha;
+
+        /// <summary>The opacity of one cell's cloud: 0 below IgnitionMath.VisibleThreshold, then maxAlpha * (1 - e^-(k d)),
         /// which still rises at a broad fire's densities (no flat top step).</summary>
-        public static double Opacity(double shown, double thickness)
+        public static double Opacity(double shown, double thickness, double maxAlpha = MaxAlpha)
         {
             if (!(shown > IgnitionMath.VisibleThreshold)) return 0.0;
-            return MaxAlpha * (1.0 - Math.Exp(-Math.Max(0.0, thickness) * shown));
+            return Math.Max(0.0, Math.Min(0.95, maxAlpha)) * (1.0 - Math.Exp(-Math.Max(0.0, thickness) * shown));
         }
 
-        public static double Opacity(double shown, int material) => Opacity(shown, Thickness(material));
+        public static double Opacity(double shown, int material) => Opacity(shown, Thickness(material), MaxAlphaOf(material));
 
         /// <summary>0: nothing painted; 1..Levels: the opacity step of an opacity in (0, MaxAlpha].</summary>
         public static int Level(double opacity)
@@ -72,7 +77,7 @@ namespace RimMandrake.Ignition
             // `material` is the painted field's value: the runtime surface's ordinal (RM_SmokeMaterialSurface.Ordinal),
             // which differs from the kernel enum's order (blind round of 1ad125a7: grass painted as tar)
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass)) { r = 0.80; g = 0.80; b = 0.80; return; }   // thin, pale grass smoke
-            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) { r = 0.42; g = 0.42; b = 0.42; return; }     // a dense dark tar bank: the darkest grey; not black, so a bank still shows over dark rock
+            if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) { r = 0.05; g = 0.05; b = 0.05; return; }     // a dense black tar bank: nearly opaque (MaxAlphaOf), it shows over dark rock by darkening it
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast)) { r = 0.47; g = 0.47; b = 0.47; return; }   // sooty blast smoke
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Weather)) { r = 0.66; g = 0.60; b = 0.52; return; } // a dusty weather bank
             r = 0.54; g = 0.54; b = 0.54;                                                                                          // ordinary fire smoke

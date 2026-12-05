@@ -874,6 +874,31 @@ def t_mine_says_whether_this_process_drives_the_game():
           (r.returncode, r.stdout, r.stderr))
 
 
+def t_a_query_reads_an_inherited_take_as_mine():
+    """`query <g>` reads the hold as this process's when the holder is in its tree OR it inherited the live lock's
+    generation for this game, as `mine` does: a job that waitalive.py runs for the holder (its own session, outside the
+    tree) drove ArchSmall's judge, and judge_beside refused the run's own hold (fault 7 of the second-look staging, met
+    again by RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK on 2026-12-05)."""
+    bx = Box()
+    s = sleeper()
+    write_lock(bx.a, "BENCH", s.pid, "another run")
+    mine = "(this process tree)"
+    r = bx.gl("query", "a")
+    check(r.returncode == 75 and mine not in r.stdout, "query of another live driver's game: held, not this process's",
+          (r.returncode, r.stdout, r.stderr))
+    r = bx.gl("query", "a", RM_HOST_GUARD_GEN="7", RM_HOST_GUARD_GAME="a")
+    check(mine in r.stdout, "query with this game's live generation inherited: this process's", (r.returncode, r.stdout))
+    r = bx.gl("query", "a", RM_HOST_GUARD_GEN="7")
+    check(mine in r.stdout, "query with the live generation and no game named: this process's", (r.returncode, r.stdout))
+    r = bx.gl("query", "a", RM_HOST_GUARD_GEN="8", RM_HOST_GUARD_GAME="a")
+    check(mine not in r.stdout, "query with another generation: not this process's", (r.returncode, r.stdout))
+    r = bx.gl("query", "a", RM_HOST_GUARD_GEN="7", RM_HOST_GUARD_GAME="b")
+    check(mine not in r.stdout, "query with the generation of ANOTHER game's take: not this process's", (r.returncode, r.stdout))
+    kill(s)
+    r = bx.gl("query", "a", RM_HOST_GUARD_GEN="7", RM_HOST_GUARD_GAME="a")
+    check(mine not in r.stdout, "query with the generation of a dead holder: not this process's", (r.returncode, r.stdout))
+
+
 def t_run_aims_cmd_at_the_game_it_holds():
     """`run <g> -- CMD` from a shell that names no game, or another game: CMD is aimed at g (RM_GAME_INSTANCE, its
     driver lock, its bridge port and token), so a command that reads the environment drives the game it holds.
@@ -966,6 +991,7 @@ def main():
     t_an_unreadable_lock_is_could_not_look()
     t_run_releases_on_exit_crash_and_sigterm()
     t_mine_says_whether_this_process_drives_the_game()
+    t_a_query_reads_an_inherited_take_as_mine()
     t_run_aims_cmd_at_the_game_it_holds()
     t_run_names_in_wslenv_only_what_it_hands_on()
     t_run_passes_the_data_root_to_cmd()

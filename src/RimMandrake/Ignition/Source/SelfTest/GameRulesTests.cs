@@ -354,6 +354,8 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(RM_SmokePaint.Shown(0.0, 0.5, 0.0) > 0 && RM_SmokePaint.Shown(0.0, 0.5, 0.0) < 0.5, "overhead puffs show, fainter");
                 TestRunner.AssertTrue(RM_SmokePaint.Shown(0.0, 0.0, 0.5) > 0 && RM_SmokePaint.Shown(0.0, 0.0, 0.5) < 0.5, "a room's roof layer shows, fainter");
                 TestRunner.AssertTrue(RM_SmokePaint.AlphaOf(RM_SmokePaint.Levels) <= 0.9 && RM_SmokePaint.AlphaOf(1) > 0.0, "never a solid fill");
+                foreach (int m in new[] { -1, grass, Sf(SmokeMaterialKind.Tar), Sf(SmokeMaterialKind.Blast), Sf(SmokeMaterialKind.Weather) })
+                    TestRunner.AssertTrue(RM_SmokePaint.Opacity(100.0, m) < 0.95, $"material {m} never paints a solid fill: the ground stays faintly readable");
                 double Lum(int m) { RM_SmokePaint.ColorOf(m, out double r, out double g, out double b); return 0.3 * r + 0.59 * g + 0.11 * b; }
                 // the painted field holds the runtime surface's ordinal (RM_SmokeMaterialSurface), not the kernel enum: the
                 // blind round of 1ad125a7 read grass smoke painted as tar and tar as ordinary smoke
@@ -400,6 +402,17 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(RM_SmokePaint.Opacity(0.22, tar) >= RM_SmokePaint.Opacity(0.88, grass), $"tar at its source paints as thick as grass smoke four times as dense: {RM_SmokePaint.Opacity(0.22, tar):F2} vs {RM_SmokePaint.Opacity(0.88, grass):F2}");
                 TestRunner.AssertTrue(RM_SmokePaint.Level(RM_SmokePaint.Opacity(0.22, tar)) >= RM_SmokePaint.Levels / 2, "a tar bank paints at least half strength at its source");
                 TestRunner.AssertTrue(RM_SmokePaint.Level(RM_SmokePaint.Opacity(0.069, tar)) < RM_SmokePaint.Level(RM_SmokePaint.Opacity(0.22, tar)), "and it still thins downwind");
+                // the fresh judge of 36736be2b9 (sealed REFUSE, 2026-12-05): on the dark rock of the second-look map (ground
+                // luminance about 0.29) the 0.42 grey tar plume read fainter than the small grass fire's plume (0.62 at its
+                // source), so the thin grass looked denser than the dense tar. How much a cloud stands out from its ground:
+                double Stand(int m, double d, double ground)
+                {
+                    RM_SmokePaint.ColorOf(m, out double r, out double g, out double b);
+                    return RM_SmokePaint.Opacity(d, m) * Math.Abs(0.3 * r + 0.59 * g + 0.11 * b - ground);
+                }
+                foreach (double ground in new[] { 0.29, 0.6 })
+                    TestRunner.AssertTrue(Stand(tar, 0.22, ground) > Stand(grass, 0.62, ground),
+                        $"over ground {ground}: the tar bank at its source stands out more than the small grass plume at its source ({Stand(tar, 0.22, ground):F3} vs {Stand(grass, 0.62, ground):F3})");
             });
             t.RunCase("game_rules/smoke_paint_two_kinds_meet_softly", () =>
             {
