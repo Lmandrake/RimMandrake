@@ -4039,6 +4039,8 @@ def _compact_conductor_wake(seat, cfg, rec, args):
             for block in blocks:
                 add(block, reserve)
     words_complete = not omitted
+    for row in _wake_records():                  # the judgment the old window wrote during its work (step 5)
+        add(row, reserve)
     for line in summary:
         add(line, account_bytes)
     for row in _live_jobs():
@@ -4056,6 +4058,25 @@ def _compact_conductor_wake(seat, cfg, rec, args):
         except OSError:
             print(no_stamp)
     return 0
+
+
+WAKE_RECORD_N = 400   # a cut of one record in the compact wake; the cut names `conductor_record.py list`, which prints it whole
+
+
+def _wake_records(n=5):
+    """-> the compact wake's lines of the Conductor's newest judgment records (conductor_record.py), newest first, each
+    cut at WAKE_RECORD_N, and the command of the whole wake screen; none says none (looked); unreadable says so."""
+    tail = "The whole state screen: python3 src/RimMandrake/rimflow/wake_screen.py"
+    try:
+        import conductor_record as CR
+        text = CR.newest(n)
+    except Exception as e:  # noqa: BLE001 - said, never silent
+        return ["== YOUR RECORDS: COULD NOT LOOK (%s: %s)" % (type(e).__name__, e), tail]
+    if not text:
+        return ["== YOUR RECORDS: none (looked)", tail]
+    mark = " [cut: conductor_record.py list]"
+    rows = [x if len(x) <= WAKE_RECORD_N else x[:WAKE_RECORD_N - len(mark)] + mark for x in text.splitlines()]
+    return ["== YOUR RECORDS (conductor_record.py), newest first"] + rows + [tail]
 
 
 def _wake_door(seat, session_id=None):

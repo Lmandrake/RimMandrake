@@ -3,7 +3,8 @@
 Item RIMMANDRAKE_BUILD_CONDUCTOR_REBUILD_STEPS_THREE_TO_SEVEN_AND_SOFT_RESTART, step 5 of `summary_and_plan.md`. His
 card answer of about 9:17 AM PST 2026-12-04: "Small records during the work", with a wake screen made by a program.
 
-Code: `src/RimMandrake/rimflow/conductor_record.py` and `src/RimMandrake/rimflow/wake_screen.py` (all of each). The
+Code: `src/RimMandrake/rimflow/conductor_record.py` and `src/RimMandrake/rimflow/wake_screen.py` (all of each), and
+`_wake_records` in `src/RimMandrake/rimflow/seat_restart.py` (the records in the compact wake). The
 block engine keeps its promises on `design/specs/2026-11-23-wake-carries-result/boundary.md`.
 
 ## ACCEPTS
@@ -33,6 +34,10 @@ block engine keeps its promises on `design/specs/2026-11-23-wake-carries-result/
   characters. Each cut source names the command that prints it whole.
 - **four-answers.** A source that raises reads `COULD NOT LOOK (<cause>)`; None reads `COULD NOT LOOK (it returned no
   reading)`; an empty source reads `none (looked)`; an answer is shown.
+- **compact-wake-carries-the-newest-records.** The compact wake (`seat_restart.py wake --seat CONDUCTOR`, which the
+  prompt of every fresh window runs) shows the five newest records after his words and before the owed counts, each
+  cut at `WAKE_RECORD_N` with the command that prints it whole, and the command of the whole wake screen, inside
+  `WAKE_BYTES`. No record reads `none (looked)`.
 - **door-words-are-whole.** His unread door words are shown byte for byte, never cut. None unread says so. A door that
   cannot be read says `COULD NOT LOOK`.
 
@@ -40,6 +45,7 @@ block engine keeps its promises on `design/specs/2026-11-23-wake-carries-result/
 
 - `SCREEN_LINES` (the sum of the per-source counts in `CAPS`, plus the header) and `LINE_N` 200: the size of one
   screen, the page's own requirement ("It is one screen"). A cut ends no work: it names the command that prints all.
+- `WAKE_RECORD_N` 400 per record line in the compact wake: the compact wake's byte budget (`WAKE_BYTES`). The cut says so.
 - `FIELD_N` 600 per record field: a record is small by design. The cut says so.
 - `DEADLINE_S` 45 s: a hang guard, as `now.py`. Danger: a hung source holds the wake.
 

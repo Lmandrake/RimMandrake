@@ -7,6 +7,7 @@ Fake sources and a temp records file; no real reader runs. Page: design/specs/20
   size      the state block is at most SCREEN_LINES lines of at most LINE_N characters, however much a source says;
             each cut names the command that prints the source whole
   four      a source that raises reads COULD NOT LOOK with its cause; an empty source reads none (looked)
+  wake      the compact wake (`seat_restart.py wake`, which every fresh window runs) carries the newest records
   door      his door words are shown whole, never cut; none unread says so; a door that cannot be read says so
 """
 import json
@@ -123,8 +124,46 @@ def t_door_words_are_whole():
     check("COULD NOT LOOK (OSError: door locked)" in WS.screen({}, unread=bad, deadline_s=5), "door: unreadable says COULD NOT LOOK")
 
 
+def t_compact_wake_carries_the_newest_records():
+    """The fresh window reads `seat_restart.py wake` (its prompt orders it): the compact wake carries the records."""
+    import contextlib
+    import io
+    from types import SimpleNamespace
+    from unittest.mock import patch
+    d = tempfile.mkdtemp(prefix="wake-records-")
+    os.environ.update(RM_DISPATCHER_STATE=os.path.join(d, "state"), RM_SEAT_LOG_DIR=os.path.join(d, "seat_log"),
+                      RM_CONDUCTOR_RECORDS=os.path.join(d, "records.jsonl"))
+    import seat_restart as SR
+    cfg = {"kind": "conductor", "grace_s": 120, "goodbye_quiet_s": 600}
+    for i in range(7):
+        CR.add("decision %d" % i, "reason %d" % i, "not read %d" % i, "next %d" % i, clock=lambda i=i: 1796400000.0 + i)
+    CR.add("a long one " + "z" * 590, "r", clock=lambda: 1796400100.0)
+    word = "The owner ordered a stop."
+    ww = SimpleNamespace(repeat=None, word_blocks=lambda: [word], stamp=lambda: None)
+
+    def wake():
+        with patch.multiple(SR, _schedule=lambda: {}, config=lambda _: {"BENCH": cfg},
+                            hard_stop_reason=lambda: None, _wake_words=lambda *args: ww, _wake_door=lambda *a: None,
+                            _read_json=lambda path: {}, _compact_owed=lambda seat: ["OWED 1"],
+                            _live_jobs=lambda: ["UNIT_ONE"]), contextlib.redirect_stdout(io.StringIO()) as out:
+            SR.cmd_wake(SimpleNamespace(seat="BENCH", lines=40, gen=None, again=False, full=False))
+        return out.getvalue()
+    printed = wake()
+    check("decision 6" in printed and "next 6" in printed and "decision 3" in printed and "decision 2" not in printed,
+          "wake: the compact wake shows the newest records with their next act")
+    check(any(len(x) <= SR.WAKE_RECORD_N and "[cut: conductor_record.py list]" in x for x in printed.splitlines()),
+          "wake: a long record is cut and names the command that prints it whole")
+    check(0 <= printed.find(word) < printed.find("== YOUR RECORDS") < printed.find("OWED 1"),
+          "wake: records come after his words and before the owed counts")
+    check("wake_screen.py" in printed and len(printed.encode("utf-8")) <= SR.WAKE_BYTES,
+          "wake: it names the whole wake screen and keeps its byte budget")
+    os.unlink(os.environ["RM_CONDUCTOR_RECORDS"])
+    check("== YOUR RECORDS: none (looked)" in wake(), "wake: no records says none (looked)")
+
+
 def main():
-    for fn in (t_record_takes_the_clock_time,
+    for fn in (t_compact_wake_carries_the_newest_records,
+               t_record_takes_the_clock_time,
                t_record_refuses_without_decision_or_reason,
                t_long_field_is_cut_and_says_so,
                t_newest_first_counts_older_and_torn,
