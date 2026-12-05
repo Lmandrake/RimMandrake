@@ -22,6 +22,7 @@ Rows (each a clause of the expect or the control):
   footprint_spent              each cell burned by P1 keeps its burn tick at P2 and at END (no reburn)
   break_holds                  no cell of the far bank burns
   smoke_follows_plume          at P1 the east probes read more smoke than the north probes; at P2 the reverse
+  plume_carries_P2             at P2 the north probes read at least a tenth of the densest smoke over the bank
   crew_no_collapse_A/B         lastStage < 4 at every sample
   crew_sheltered_A/B           each crew pawn ends inside its refuge and Mobile
   shut_entry_detour            B is seen east of its refuge (the far door) before it is first inside, later than A
@@ -166,6 +167,7 @@ def collect(s, rd):
         rd.cells("P2.bank", "burnedTick", BANK)
         rd.map_field("P2.front", "frontCellCount")
         air("P2")
+        rd.cells("P2.core", "smokeHead", BANK)
         rd.map_field("pre.tar.mat", "smokeMaterial", TAR_PROBE)
         rd.map_field("pre.tar.burn", "burnedTick", TAR)
         rd.map_field("pre.tar.ember", "emberLitTick", TAR)
@@ -335,6 +337,12 @@ def decide(readings):
             lambda e, n: K.mean(e) > K.mean(n), "P1.probeE", "P1.probeN")
     R.check("smoke_follows_P2", "after the turn the north probes read more smoke than the east probes (P2)",
             lambda e, n: K.mean(n) > K.mean(e), "P2.probeE", "P2.probeN")
+    # the plume leaves the fire (Test Pilot sitting 2026-12-04): with the fire's own inflow holding its smoke, the walk
+    # save read 16.07 over the bank and visit 2 read 0.026, 0.065, 0.010 at these probes, and smoke_follows_P2 passed.
+    # A tenth of the densest smoke over the bank still paints at half strength or more (RM_SmokePaint.FullDensity).
+    R.check("plume_carries_P2", "the turned plume carries the fire's smoke out: the north probes read at least a tenth "
+            "of the densest smoke over the bank (P2)", lambda n, core: max(core) > 0 and K.mean(n) >= 0.1 * max(core),
+            "P2.probeN", "P2.core")
     for k in ("A", "B"):
         R.check("crew_no_collapse_" + k, "crew %s never collapses (lastStage below 4 at every sample)" % k,
                 lambda *v: all(x < 4 for x in v), *_stages(k))
@@ -381,7 +389,8 @@ def _good():
          "P1.bank": _bank(p1), "P2.bank": _bank(p2), "END.bank": _bank(end),
          "P1.front": 30, "P2.front": 24, "O.A.dose": 0.3, "O.B.dose": 0.25,
          "P1.probeE": [0.6, 0.5, 0.4], "P1.probeN": [0.05, 0.04, 0.03], "P2.probeE": [0.1, 0.1, 0.05],
-         "P2.probeN": [0.7, 0.6, 0.5], "T.probeE": [0.1, 0.1, 0.05], "T.probeN": [0.6, 0.6, 0.5],
+         "P2.probeN": [0.7, 0.6, 0.5], "P2.core": [1.0] * len(BANK),
+         "T.probeE": [0.1, 0.1, 0.05], "T.probeN": [0.6, 0.6, 0.5],
          "END.far": [-1] * len(FAR), "END.edge": [3000] * len(EDGE), "pre.tar.mat": 0, "pre.tar.burn": -1,
          "pre.tar.ember": -1, "T.tar.mat": 1, "END.lighter.health": "Mobile",
          "END.pay.mounds": ["thing:RM_Dunes_BuriedCache9000"], "END.pay.payload": ["Steel4242"], "END.pay.loose": [],
@@ -428,6 +437,10 @@ PLANTS = {
     "shut_door_ignored": {"W%02d.B.pos" % i: GO["B"] for i in range(WALK_N)},
     # the spent footprint reburns (a restaged front)
     "footprint_reburns": {"END.bank": [t if t < 0 else t + 4000 for t in _g["END.bank"]]},
+    # the fire's own inflow holds its smoke over the bank (the live readings of 2026-12-04 before 7621b0cb: the north
+    # probes still read more than the east probes, so only plume_carries_P2 sees it)
+    "smoke_held_over_fire": {"P2.probeN": [0.026, 0.065, 0.010], "P2.probeE": [0.005, 0.004, 0.002],
+                             "P2.core": [16.07] + [1.0] * (len(BANK) - 1)},
     # tar smoke appears before anything declared it
     "invented_tar": {"pre.tar.mat": 1},
     # the sweep spawns a replacement stack instead of the buried one

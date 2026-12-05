@@ -50,5 +50,18 @@
   "patch_sha": "be3bd714475b05ff",
   "rc": 1,
   "test_blob": "277fe804b7627a96317e88b96ee43985ea01a5f7"
+ },
+ "game_rules/fire_smoke_leaves_its_own_inflow": {
+  "at": "2026-12-05T05:30:17Z",
+  "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
+  "file": "src/RimMandrake/Ignition/Source/SelfTest/GameRulesTests.cs",
+  "last": "IGNITION_KERNELS (game_rules): FAIL (33/34 passed, 1 failed)",
+  "patch": "diff --git a/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs b/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs\nindex e118acd8ca7..1265576474f 100644\n--- a/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs\n@@ -351,7 +351,7 @@ namespace RimMandrake.Ignition\n                     Vec2 lu = lw.UnitVector;\n                     double ld = 0.36 * lw.Strength;\n                     double dx = ld * lu.X, dy = ld * lu.Y;\n-                    if (risingWind != null && puff.Rise > 0.0)\n+                    if (risingWind != null && puff.Rise > 2.0)\n                     {\n                         // smoke born in flame rises with the air its fire draws in: that share of the puff rides the\n                         // flow above every fire's ground inflow, so a broad fire's plume leaves the fire (seen live\n",
+  "patch_files": [
+   "src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs"
+  ],
+  "patch_sha": "cb3bd9f36e114b26",
+  "rc": 1,
+  "test_blob": "03c1937263a80ed3f238b21da60ddc75a0133ee4"
  }
 }

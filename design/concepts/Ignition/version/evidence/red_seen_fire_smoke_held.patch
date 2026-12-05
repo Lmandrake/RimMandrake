@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs b/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs
+index e118acd8ca7..1265576474f 100644
+--- a/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs
++++ b/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs
+@@ -351,7 +351,7 @@ namespace RimMandrake.Ignition
+                     Vec2 lu = lw.UnitVector;
+                     double ld = 0.36 * lw.Strength;
+                     double dx = ld * lu.X, dy = ld * lu.Y;
+-                    if (risingWind != null && puff.Rise > 0.0)
++                    if (risingWind != null && puff.Rise > 2.0)
+                     {
+                         // smoke born in flame rises with the air its fire draws in: that share of the puff rides the
+                         // flow above every fire's ground inflow, so a broad fire's plume leaves the fire (seen live

@@ -630,6 +630,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `break_holds`: the break holds: no cell of the far bank burns (END)
 - `smoke_follows_P1`: before the turn the east probes read more smoke than the north probes (P1)
 - `smoke_follows_P2`: after the turn the north probes read more smoke than the east probes (P2)
+- `plume_carries_P2`: the turned plume carries the fire's smoke out: the north probes read at least a tenth of the densest smoke over the bank (P2)
 - `crew_no_collapse_A`: crew A never collapses (lastStage below 4 at every sample)
 - `crew_sheltered_A`: crew A ends inside its refuge and Mobile (END)
 - `crew_no_collapse_B`: crew B never collapses (lastStage below 4 at every sample)
@@ -645,7 +646,7 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `mound_marks_payload`: one mound marks the marked stack: its contentIds hold the ThingID, the stack is off the map (END)
 - `sweep_recovers_payload`: the sweep recovers the same stack once with the same count, and no mound (SW)
 
-Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `break_jumped`, `crew_collapsed`, `crew_left_refuge`, `footprint_reburns`, `front_never_lit`, `invented_tar`, `prescripted_front`, `replacement_payload`, `shut_door_ignored`, `smoke_in_refuge`.
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `break_jumped`, `crew_collapsed`, `crew_left_refuge`, `footprint_reburns`, `front_never_lit`, `invented_tar`, `prescripted_front`, `replacement_payload`, `shut_door_ignored`, `smoke_held_over_fire`, `smoke_in_refuge`.
 
 ## 6. dn_turning_wind
 
