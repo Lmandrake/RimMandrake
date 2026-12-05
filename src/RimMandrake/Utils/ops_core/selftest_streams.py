@@ -180,6 +180,13 @@ check("G6 on a quiet lane is UNMEASURED and names the reading that judges it",
       quiet.get("m") == "UNMEASURED" and quiet.get("judged_by") == "steve.jobs_24h", quiet)
 blind = S.live_measures({"why": "unreadable", "attempts": [], "running": [], "pending": []}, [], NOW)["G6"]
 check("G6 on a lane that cannot be read names no judge", not blind.get("judged_by"), blind)
+# ---- G3 with no attempt in 6 h is the same quiet lane (flag production.G3 silent 5.9 h, 2026-12-05, lane GAME_PAUSED)
+quiet3 = S.live_measures({"why": None, "commissioned": NOW - 30 * 86400, "attempts": [], "running": [], "pending": [],
+                          "probe": {}, "root": Path(tempfile.mkdtemp())}, [], NOW, harness_mods=0)["G3"]
+check("G3 on a quiet lane is UNMEASURED and names the reading that judges it",
+      quiet3.get("m") == "UNMEASURED" and quiet3.get("judged_by") == "steve.jobs_24h", quiet3)
+blind3 = S.live_measures({"why": "unreadable", "attempts": [], "running": [], "pending": []}, [], NOW)["G3"]
+check("G3 on a lane that cannot be read names no judge", not blind3.get("judged_by"), blind3)
 
 # ---- write, tail-read, backfill order, routes
 sfile = Path(os.environ["RM_STREAMS_DIR"]) / "series.jsonl"

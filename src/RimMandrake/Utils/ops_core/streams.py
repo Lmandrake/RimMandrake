@@ -408,7 +408,8 @@ def live_measures(src, ledger, now, harness_mods=None):
                   window_h=round(win / HOUR, 2), unit="% busy, 2 h") if win > 600 else U("lane commissioned under 10 min ago")
     six = [a for a in atts if now - WINDOWS["G3"] <= a["finished"] <= now]
     out["G3"] = M(TM.pct(sum(1 for a in six if a["outcome"] == "INVALID"), len(six)), asof, attempts=len(six),
-                  unit="% INVALID, 6 h") if six else U("no attempt finished in the last 6 h")
+                  unit="% INVALID, 6 h") if six else \
+        dict(U("no attempt finished in the last 6 h"), judged_by="steve.jobs_24h")   # read, only quiet (as G6)
     last = {}
     for a in sorted(atts, key=lambda a: a["finished"]):
         if a["outcome"] == "DONE":
