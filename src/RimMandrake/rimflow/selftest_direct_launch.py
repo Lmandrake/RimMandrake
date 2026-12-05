@@ -66,6 +66,8 @@ def t_the_direct_brief_asks_for_no_ceremony():
     check("direct close %s" % LINE_ID in d and "same run goes on" in d,
           "the direct footer gives the one-line close and says a full context goes on in the same run")
     check(len(d) < len(w), "the direct brief is the shorter", (len(d), len(w)))
+    check("`Direct: <what the pipeline did not find>`" in d and "Direct:" not in w,
+          "the direct footer asks for the Direct: trailer that ./publish and the per-mod count read; a ticket's does not")
 
 
 def t_a_lane_launch_of_a_direct_line_gets_the_short_brief():

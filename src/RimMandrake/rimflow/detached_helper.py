@@ -199,6 +199,8 @@ DIRECT_FOOTER = """
 You are a DETACHED helper on a DIRECT LINE: a known job, and you are its one worker from its start to its end. You run
 in your own systemd unit in the clone {clone} (your cwd). Line: {item}. Seat: {seat}. {bound_text}.
 - Work only in that clone. Land your work with `./publish` and explicit paths (never git add -A, never --force).
+  End each commit message with a trailer line `Direct: <what the pipeline did not find>`; ./publish then prints what
+  the commit still owes (direct_record.py), and the count of direct fixes per mod reads it.
 - The line is already open and yours: claim nothing, write no PROGRESS note and no lease. Nobody kills this run to start
   another; when your context fills, it compacts and this same run goes on.
 - When the job is done, close the line in one line with the sha that ./publish printed, or one line of evidence:

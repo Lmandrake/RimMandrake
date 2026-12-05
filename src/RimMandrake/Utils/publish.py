@@ -2963,6 +2963,28 @@ def prose_after(top):
         print(text)
 
 
+def direct_after(top):
+    """What each landed direct commit still owes: the commits of this run's landing whose message carries a `Direct:`
+    trailer, read by direct_record.check (page design/specs/2026-12-05-direct-line/boundary.md). Run by main() after the
+    landing, like prose_after: it prints, refuses nothing and never changes the exit code."""
+    if not PROSE_RANGE:
+        return
+    base, _head, sha = PROSE_RANGE
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow"))
+        import direct_record as DR
+        shas = DR.landed_direct(top, base, sha)
+        if not shas:
+            return
+        _rc, lines = DR.check(top, shas)
+        text = "\n".join(lines)
+    except Exception as e:  # noqa: BLE001  the landing is done
+        text = ("DIRECT RECORD: COULD NOT LOOK, the check did not run (%s: %s). The landing is complete; run "
+                "`python3 src/RimMandrake/rimflow/direct_record.py check %s..%s`." % (type(e).__name__, e,
+                                                                                      base[:12], sha[:12]))
+    print(text)
+
+
 def plant_door(top):
     """A planted fault that a killed `maturation.py red-seen` left in this clone is reversed from its record before
     anything is committed, and named in one line; one that cannot be reversed, an unreadable record or a red-seen
@@ -3250,6 +3272,7 @@ def main(argv=None):
         if sha:
             print("close with: rimflow close <ID> --sha %s" % sha[:12])
             prose_after(toplevel())
+            direct_after(toplevel())
         return 0
     except IndexLockHeld as e:
         print("REFUSED (index lock held): %s" % e, file=sys.stderr)
