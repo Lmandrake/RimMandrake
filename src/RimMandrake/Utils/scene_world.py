@@ -117,11 +117,11 @@ class RealBridge(object):
 # that holds a RealBridge (item RIMMANDRAKE_ROUTE_LIVE_LOOK_TO_BRIDGE_FROM_WSL). One JSON line each way, marked, so a
 # stray print in the child is never read as an answer.
 RELAY_MARK = b"RMRELAY "
-# budget: danger=a python.exe that never starts or never connects holds the look and its game; the child's own connect
-# budget: is bounded by the client, so this only ends a child that hangs before its first line
+# budget: danger=a python.exe that never starts or never connects holds the look and its game; longest=5.1s (python.exe
+# budget: relay start to its NO_GAME answer from this WSL clone, ArchSmall and ArchBig down, 2026-12-04); 120 s is over 10x
 RELAY_START_S = 120.0
-# budget: danger=a relay child that hangs inside a call holds the look; the child's own call ends at CALL_TIMEOUT_S, so
-# budget: this guard fires only when the child itself is stuck
+# budget: danger=a relay child that hangs inside a call holds the look and its game; longest=600s (the child's own bridge
+# budget: call ends at CALL_TIMEOUT_S, the hang guard of the older layers); this guard fires only when the child is stuck
 RELAY_CALL_S = CALL_TIMEOUT_S + 60.0
 _CROSS = ("RM_HOST_GUARD_GEN", "RM_HOST_GUARD_GAME", "RIMFLOW_SEAT", "RM_DRIVER_PID", "RM_DATA_ROOT/p")
 _GAME_KEYS = ("RM_GAME_INSTANCE", "RIMFLOW_DRIVER_LOCK", "GABP_SERVER_PORT", "GABP_TOKEN", "RM_GAME_USERDATA", "RM_GAME_LOGDIR")
@@ -215,7 +215,7 @@ class RelayBridge(object):
         if self.P is not None:
             try:
                 self.P.kill()
-                self.P.wait(timeout=10)
+                self.P.wait(timeout=time_budget.CALL_S)
             except (OSError, subprocess.SubprocessError):
                 pass
         self.P = None
@@ -252,7 +252,7 @@ class RelayBridge(object):
             self.P.stdin.write(b'{"op": "close"}\n')
             self.P.stdin.flush()
             self.P.stdin.close()
-            self.P.wait(timeout=30)
+            self.P.wait(timeout=time_budget.CALL_S)
         except (OSError, subprocess.SubprocessError):
             pass
         self._kill()
