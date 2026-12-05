@@ -1,0 +1,3 @@
+When a dispatch tick goes stale, look first at what the tick is waiting on now (systemctl status shows the child process), not at the tick's own code. On 2026-12-05 Archmagi's list_dispatch tick waited on ssh launches to SteveDesktop, and each launch spent about 19 min in scratch_clone's pool reuse check, which ran one git cherry per archive tag. A per-ref git loop costs about 9 s for each ref on a clone with many tags, so a check that only a branch reset needs must read branches and HEAD only.
+item: RIMMANDRAKE_PACE_ARCHMAGI_LIST_PIPELINE_ON_PIPELINE_ITEMS_TODAY
+home: skills/clone-landing-commits/SKILL.md
