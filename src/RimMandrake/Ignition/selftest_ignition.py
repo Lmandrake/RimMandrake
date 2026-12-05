@@ -53,6 +53,8 @@ def run_step(label: str, cmd: list[str], cwd: Path | None = None) -> tuple[bool,
     last_line = combined.splitlines()[-1] if combined else "(no output)"
     if ok:
         print(f"PASS [{label}]: {last_line}")
+        if os.environ.get("IGNITION_SELFTEST_VERBOSE"):  # a pass's worst values, limits and case counts
+            print(combined)
     else:
         print(f"FAIL [{label}] (rc={proc.returncode}):")
         print(combined)

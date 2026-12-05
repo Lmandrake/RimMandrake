@@ -11,6 +11,7 @@
 //   neighbours' cells too: every pixel is drawn by one section only, so no seam can depend on which section draws first.
 // His early look (2026-12-04, "diffuse out and sparsify"): thin smoke paints as sparse wisps of one faint step (Wisp).
 using System;
+using System.Collections.Generic;
 
 namespace RimMandrake.Ignition
 {
@@ -289,10 +290,14 @@ namespace RimMandrake.Ignition
         /// (paused): no move. A long step is taken in pieces of at most 30 ticks (a tenth of the fastest meander's
         /// quarter), each on its midpoint heading; each piece moves the whole sheet rigidly, so nothing ever re-rolls.</summary>
         public static void FlowAdvance(ref double panX, ref double panZ, int layer, double windVx, double windVz, long fromTick, long ticks)
+            => FlowAdvance(ref panX, ref panZ, layer, windVx, windVz, fromTick, ticks, FlowTileCells[layer <= 0 ? 0 : 1]);
+
+        /// <summary>FlowAdvance for a sheet whose tile spans `tile` cells (the pan wraps there): tar's masks (TarMaskTileCells).</summary>
+        public static void FlowAdvance(ref double panX, ref double panZ, int layer, double windVx, double windVz, long fromTick, long ticks, double tile)
         {
             layer = layer <= 0 ? 0 : 1;
             if (ticks <= 0) return;
-            double tile = FlowTileCells[layer], x = panX, z = panZ;
+            double x = panX, z = panZ;
             for (long done = 0; done < ticks;)
             {
                 long step = Math.Min(30L, ticks - done);
@@ -356,6 +361,213 @@ namespace RimMandrake.Ignition
         /// <summary>BlobAlphaUnderFlow with a floor: never under min(a, floor) (FlowFloorOf).</summary>
         public static double BlobAlphaUnderFlow(double a, double floor) =>
             Math.Max(BlobAlphaUnderFlow(a), Math.Min(Math.Max(0.0, a), Math.Max(0.0, floor)));
+
+        // ---- Tar's paint. His words at the second look, 2026-12-05: "tar smoke really should be extremely black at all
+        // times". The fresh judge of the drift build (2026-12-05): the tar "sit still on the ground like dark stains or
+        // mould": thin tar painted black wisps on cells a fixed hash picked (static), and the black flow sheets over a black
+        // cloud showed no change. Tar now paints with masks: hard-edged lobes of a panned noise, each lobe as black as
+        // the tar bank (TarMaskAlpha), the share of a cell they cover its tar opacity over TarMaskAlpha (TarMaskLevel).
+        // The lobes drift with the wind and re-form as the two masks slide over each other; thin tar shows fewer,
+        // smaller black lobes, never a grey veil. Picked offline: smokedrift tar_sim.py (design D3), 2026-12-05.
+
+        /// <summary>The steps of tar's cover: a cell's mask covers level / TarMaskLevels of it on average.</summary>
+        public const int TarMaskLevels = 16;
+        /// <summary>Map cells one tile of each tar mask spans: longer than the flow sheets' (6, 9) so the lobes do not
+        /// repeat across a plume (the offline sim's 6-cell tile showed as wallpaper); they wrap at 16 x 23 = 368 cells.</summary>
+        public static readonly double[] TarMaskTileCells = { 16.0, 23.0 };
+        /// <summary>The level whose lobes are full size: under it a thinner cell shows fewer of these lobes (picked whole by
+        /// a stable hash), not smaller ones. Smaller lobes were mostly rim: the first build's tar_mask test read 0.50 of a
+        /// level-1 lobe's painted points black against 0.74 at level 9 (2026-12-05). Level 3, not 8: level 8's lobes join
+        /// into networks up to 15% of a tile (smokedrift lobe_map.py), too coarse to pick a level's share from; level 3's
+        /// largest is 2.5%, under the 3.2% step of one level.</summary>
+        public const int TarFullLobeLevel = 3;
+        /// <summary>The lattice of TarNoise's first octave per tile: lobes about 2 cells across (16 cells / 8).</summary>
+        public const int TarNoiseLattice = 8;
+        /// <summary>A tar mask texture's side: 256 texels to a 16-cell tile, so the one-texel rim is 1/16 cell. At 128 the rim
+        /// left 0.72 of a lobe's painted points black (tar_mask test, 2026-12-05): extremely black needs a thinner rim.</summary>
+        public const int TarTexSize = 256;
+
+        private static readonly double[][] tarNoise = new double[2][];
+        private static readonly double[][] tarSorted = new double[2][];
+        private static readonly double[][][] tarMask = { new double[TarMaskLevels + 1][], new double[TarMaskLevels + 1][] };
+
+        /// <summary>One tar mask layer's noise: TarTexSize^2 values (index v * size + u), a three-octave value noise on a
+        /// lattice that wraps, with no contrast curve (its values spread, so every share has its own threshold).</summary>
+        public static double[] TarNoise(int layer)
+        {
+            layer = layer <= 0 ? 0 : 1;
+            if (tarNoise[layer] != null) return tarNoise[layer];
+            int n = TarTexSize;
+            var acc = new double[n * n];
+            double amp = 1.0, tot = 0.0;
+            for (int o = 0; o < 3; o++)
+            {
+                int cells = TarNoiseLattice << o, seed = (layer == 0 ? 31 : 47) + o;
+                for (int v = 0; v < n; v++)
+                {
+                    double fv = (double)v * cells / n; int iv = (int)Math.Floor(fv); double tv = S(fv - iv);
+                    for (int u = 0; u < n; u++)
+                    {
+                        double fu = (double)u * cells / n; int iu = (int)Math.Floor(fu); double tu = S(fu - iu);
+                        double a = Hash01(iu % cells, iv % cells, seed), b = Hash01((iu + 1) % cells, iv % cells, seed);
+                        double c = Hash01(iu % cells, (iv + 1) % cells, seed), d = Hash01((iu + 1) % cells, (iv + 1) % cells, seed);
+                        acc[v * n + u] += amp * ((a * (1 - tu) + b * tu) * (1 - tv) + (c * (1 - tu) + d * tu) * tv);
+                    }
+                }
+                tot += amp; amp *= 0.5;
+            }
+            for (int i = 0; i < acc.Length; i++) acc[i] /= tot;
+            var sorted = (double[])acc.Clone();
+            Array.Sort(sorted);
+            tarSorted[layer] = sorted;
+            return tarNoise[layer] = acc;
+        }
+
+        /// <summary>The share of its texture one mask layer covers at a level: the two layers together cover
+        /// 1 - (1 - s)^2 = level / TarMaskLevels.</summary>
+        public static double TarMaskLayerShare(int level) =>
+            level <= 0 ? 0.0 : level >= TarMaskLevels ? 1.0 : 1.0 - Math.Sqrt(1.0 - (double)level / TarMaskLevels);
+
+        /// <summary>The noise value above which a layer's mask is on at a level (the noise's own quantile).</summary>
+        public static double TarMaskThreshold(int layer, int level)
+        {
+            layer = layer <= 0 ? 0 : 1;
+            TarNoise(layer);
+            if (level >= TarMaskLevels) return double.NegativeInfinity;
+            if (level <= 0) return double.PositiveInfinity;
+            double[] s = tarSorted[layer];
+            return s[(int)Math.Round((1.0 - TarMaskLayerShare(level)) * (s.Length - 1))];
+        }
+
+        /// <summary>The mask's value (0..1) for a noise value at a level: 1 inside a lobe, 0 outside, with a rim one texel
+        /// wide whatever the noise's slope (slope: the noise's change per texel there), so a lobe is solid black with an
+        /// anti-aliased edge, never a soft grey ramp where the noise is flat.</summary>
+        public static double TarMaskValue(double noise, double threshold, double slope) =>
+            double.IsNegativeInfinity(threshold) ? 1.0 : double.IsPositiveInfinity(threshold) ? 0.0
+            : Math.Max(0.0, Math.Min(1.0, (noise - threshold) / Math.Max(slope, 1e-9) + 0.5));
+
+        /// <summary>The noise's change per texel at a texel (central differences, wrapping): the rim's scale.</summary>
+        private static double TarSlope(double[] nz, int n, int i)
+        {
+            int u = i % n, v = i / n;
+            double gu = 0.5 * (nz[v * n + (u + 1) % n] - nz[v * n + (u + n - 1) % n]);
+            double gv = 0.5 * (nz[((v + 1) % n) * n + u] - nz[((v + n - 1) % n) * n + u]);
+            return Math.Sqrt(gu * gu + gv * gv);
+        }
+
+        /// <summary>One mask texture (TarTexSize^2 values in 0..1): layer's noise through TarMaskValue at the level.</summary>
+        public static double[] TarMask(int layer, int level)
+        {
+            layer = layer <= 0 ? 0 : 1;
+            level = Math.Max(0, Math.Min(TarMaskLevels, level));
+            if (tarMask[layer][level] != null) return tarMask[layer][level];
+            double[] nz = TarNoise(layer);
+            int n = TarTexSize;
+            var m = new double[nz.Length];
+            if (level > 0 && level < TarFullLobeLevel)
+            {
+                // fewer full-size lobes: the lobes of TarFullLobeLevel, whole, largest first (a small lobe is mostly rim:
+                // hash order read 0.744 of level 1's painted points black, under level 3's 0.77), until their area
+                // reaches this level's share (so each level's lobes hold the last level's: tar thickening adds lobes)
+                double[] full = TarMask(layer, TarFullLobeLevel);
+                var comp = new int[full.Length];
+                var area = new List<double>();
+                var key = new List<double>();
+                var stack = new Stack<int>();
+                for (int i = 0; i < full.Length; i++) comp[i] = -1;
+                for (int i = 0; i < full.Length; i++)
+                {
+                    if (!(full[i] > 0) || comp[i] >= 0) continue;
+                    int id = area.Count; double sum = 0;
+                    comp[i] = id; stack.Push(i);
+                    while (stack.Count > 0)
+                    {
+                        int c = stack.Pop(); sum += full[c];
+                        int u = c % n, v = c / n;
+                        int[] nb = { v * n + (u + 1) % n, v * n + (u + n - 1) % n, ((v + 1) % n) * n + u, ((v + n - 1) % n) * n + u };
+                        foreach (int d in nb) if (full[d] > 0 && comp[d] < 0) { comp[d] = id; stack.Push(d); }
+                    }
+                    area.Add(sum); key.Add(Hash01(i % n, i / n, 53 + layer));
+                }
+                var order = new int[area.Count];
+                for (int k = 0; k < order.Length; k++) order[k] = k;
+                Array.Sort(order, (a, b) => area[a] != area[b] ? area[b].CompareTo(area[a]) : key[a].CompareTo(key[b]));
+                // level by level from the first, so each level holds the last level's lobes: a lobe joins (largest
+                // first) when it brings the area nearer this level's share
+                var on = new bool[area.Count];
+                double got = 0;
+                for (int l = 1; l <= level; l++)
+                {
+                    double want = TarMaskLayerShare(l) * full.Length;
+                    foreach (int k in order)
+                        if (!on[k] && Math.Abs(got + area[k] - want) < Math.Abs(got - want)) { on[k] = true; got += area[k]; }
+                }
+                for (int i = 0; i < m.Length; i++) m[i] = comp[i] >= 0 && on[comp[i]] ? full[i] : 0.0;
+                return tarMask[layer][level] = m;
+            }
+            double t = TarMaskThreshold(layer, level);
+            for (int i = 0; i < nz.Length; i++) m[i] = TarMaskValue(nz[i], t, TarSlope(nz, n, i));
+            return tarMask[layer][level] = m;
+        }
+
+        /// <summary>The black of a tar lobe: the tar bank's most (MaxAlphaOf(tar)); the two layers over each other reach
+        /// 1 - (1 - 0.92)^2 = 0.99.</summary>
+        public static double TarMaskAlpha => MaxAlphaOf(RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar));
+
+        /// <summary>The mask level a cell of tar opacity paints at: its opacity over TarMaskAlpha in TarMaskLevels steps,
+        /// so the mean cover is the opacity; under half a step, one step on a share of the cells a stable hash picks
+        /// (the mean kept) and nothing on the rest.</summary>
+        public static int TarMaskLevel(double tarOpacity, int x, int z)
+        {
+            if (!(tarOpacity > 0.0)) return 0;
+            double s = Math.Min(1.0, tarOpacity / TarMaskAlpha) * TarMaskLevels;
+            int l = (int)Math.Floor(s + 0.5);
+            if (l == 0) l = Hash01(x, z, 7) < s ? 1 : 0;
+            return Math.Max(0, Math.Min(TarMaskLevels, l));
+        }
+
+        /// <summary>A tar mask's texture coordinate at map point coord (world space: sections meet with no seam).</summary>
+        public static double TarMaskUV(double coord, int layer) => coord / TarMaskTileCells[layer <= 0 ? 0 : 1];
+
+        /// <summary>The texture offset of a tar mask panned by (panX, panZ) cells (the pan wraps at its tile).</summary>
+        public static void TarMaskOffset(double panX, double panZ, int layer, out double offU, out double offV)
+        {
+            double tile = TarMaskTileCells[layer <= 0 ? 0 : 1];
+            offU = Wrap(-panX / tile, 1.0);
+            offV = Wrap(-panZ / tile, 1.0);
+        }
+
+        /// <summary>A tar mask's value at map point (x, z) under pan (panX, panZ): what the draw shows (bilinear, wrapping).</summary>
+        public static double TarMaskAt(int layer, int level, double x, double z, double panX, double panZ)
+        {
+            double[] t = TarMask(layer, level);
+            TarMaskOffset(panX, panZ, layer, out double ou, out double ov);
+            int n = TarTexSize;
+            double fu = Wrap(TarMaskUV(x, layer) + ou, 1.0) * n - 0.5, fv = Wrap(TarMaskUV(z, layer) + ov, 1.0) * n - 0.5;
+            int iu = (int)Math.Floor(fu), iv = (int)Math.Floor(fv);
+            double tu = fu - iu, tv = fv - iv;
+            int u0 = ((iu % n) + n) % n, u1 = (u0 + 1) % n, v0 = ((iv % n) + n) % n, v1 = (v0 + 1) % n;
+            return (t[v0 * n + u0] * (1 - tu) + t[v0 * n + u1] * tu) * (1 - tv) + (t[v1 * n + u0] * (1 - tu) + t[v1 * n + u1] * tu) * tv;
+        }
+
+        /// <summary>The soft cloud a tar cell keeps under its masks: the tar bank's opacity (WispAlphaOf(tar)) where the
+        /// cell's tar reaches the bank, so the gaps between lobes never show ground through a dense bank; none under it
+        /// (thin tar is lobes only). The offline sim's D3 kept the same core.</summary>
+        public static double TarCoreAlpha(double tarOpacity)
+        {
+            double bank = WispAlphaOf(RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar));
+            return tarOpacity >= bank ? bank : 0.0;
+        }
+
+        /// <summary>The tar cover the draw shows at a point of a cell at a level: the two masks over each other, each
+        /// TarMaskAlpha black where it is on.</summary>
+        public static double TarCoverAt(int level, double x, double z, double panX0, double panZ0, double panX1, double panZ1)
+        {
+            if (level <= 0) return 0.0;
+            double a = TarMaskAlpha;
+            double m0 = TarMaskAt(0, level, x, z, panX0, panZ0), m1 = TarMaskAt(1, level, x, z, panX1, panZ1);
+            return 1.0 - (1.0 - a * m0) * (1.0 - a * m1);
+        }
 
         /// <summary>The part of a quad that lies in a section rectangle [rx1, rx2) x [rz1, rz2), with the texture coordinates of
         /// that part (u0..u1, v0..v1 across x and z). False when nothing of the quad lies in it.</summary>

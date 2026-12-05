@@ -43,10 +43,13 @@ switch (args[0])
         {
             var layer = new SectionLayer_RMSmoke(new Section(loadedMap));
             layer.Regenerate();
-            if (after.smokeHead[0] != 0.22f || !layer.Mesh.Finalized || layer.Mesh.verts.Count == 0)
-                throw new Exception("Loading a paused smoky room must populate the head field and make its cloud mesh buildable before a tick. Head=" + after.smokeHead[0] + ", vertices=" + layer.Mesh.verts.Count);
-            if (after.paintRebuilds != 1 || after.paintFlowVerts == 0 || after.paintBlobVerts == 0)
-                throw new Exception("The smoky room must lay both the cloud and the flow sheets: rebuilds=" + after.paintRebuilds + ", blob vertices=" + after.paintBlobVerts + ", flow vertices=" + after.paintFlowVerts);
+            // the room is tar at 0.22: since 2026-12-05 (the owner: tar "extremely black at all times") tar under its
+            // bank (WispAlphaOf(tar)) lays no grey cloud, only black lobes in the tar mask sub-meshes, so the paint is
+            // read over every sub-mesh, not the first (the cloud's) alone
+            if (after.smokeHead[0] != 0.22f || !layer.AllFinalized || layer.AllVerts == 0)
+                throw new Exception("Loading a paused smoky room must populate the head field and make its paint meshes buildable before a tick. Head=" + after.smokeHead[0] + ", vertices=" + layer.AllVerts + ", all finalized=" + layer.AllFinalized);
+            if (after.paintRebuilds != 1 || after.paintFlowVerts == 0 || after.paintBlobVerts != 0)
+                throw new Exception("The thin tar room must lay its black lobes (flow vertices) and no grey cloud (blob vertices): rebuilds=" + after.paintRebuilds + ", blob vertices=" + after.paintBlobVerts + ", flow vertices=" + after.paintFlowVerts);
             // the sky step runs once at load, after the smoke fields are rebuilt, so a paused loaded save shows the
             // tinted sky and its sign at once (2026-12-05 live run: palDensity and skyRedness read 0 at load)
             if (after.skySteps != 1 || after.skyHeadSeen != 0.22f)
@@ -225,6 +228,8 @@ namespace Verse
         // one sub-mesh per material, as the game keeps them; Mesh is the first (the cloud layer)
         private readonly List<(UnityEngine.Material mat, LayerSubMesh mesh)> subMeshes = new List<(UnityEngine.Material, LayerSubMesh)>();
         public LayerSubMesh Mesh => subMeshes.Count > 0 ? subMeshes[0].mesh : new LayerSubMesh();
+        public int AllVerts { get { int n = 0; foreach (var (_, m) in subMeshes) n += m.verts.Count; return n; } }
+        public bool AllFinalized { get { foreach (var (_, m) in subMeshes) if (!m.Finalized && m.verts.Count > 0) return false; return subMeshes.Count > 0; } }
         protected SectionLayer(Section section) { this.section = section; }
         protected void ClearSubMeshes(MeshParts parts) => subMeshes.Clear();
         protected LayerSubMesh GetSubMesh(UnityEngine.Material material)

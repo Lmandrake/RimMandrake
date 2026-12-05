@@ -29,6 +29,7 @@
     <Compile Include="BlastTests.cs" />
     <Compile Include="SkyTests.cs" />
     <Compile Include="SmokeFlowTests.cs" />
+    <Compile Include="TarMaskTests.cs" />
     <Compile Include="BreathingLaneTests.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
