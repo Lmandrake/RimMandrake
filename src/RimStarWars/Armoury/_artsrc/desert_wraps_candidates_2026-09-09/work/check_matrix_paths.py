@@ -54,8 +54,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--body-types", default="Male,Female,Fat,Hulk,Thin")
     a = ap.parse_args()
+    body_types = [b.strip() for b in a.body_types.split(",") if b.strip()]
+    if not body_types:
+        print("COULD NOT LOOK: --body-types must name at least one body type")
+        return 2
     try:
-        need = owed([b for b in a.body_types.split(",") if b])
+        need = owed(body_types)
         tracked = set(subprocess.run(["git", "-C", str(ROOT), "ls-files", "src/RimStarWars/Armoury/Textures",
                                       "src/RimStarWars/StarWarsRaces/Textures"], check=True,
                                      capture_output=True, text=True).stdout.splitlines())

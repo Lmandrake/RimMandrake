@@ -96,6 +96,8 @@ def refit(src, m, inner, hem_pct):
         row = s[sy]
         out[y, c:d + 1] = row[x0] * (1 - f) + row[x1] * f
     out = fill_holes(out, inner)
+    if np.any(out[:, :, 3][inner] < 255):
+        return None, "could not fill the body interior with opaque cloth"
     out[:, :, 3] *= inner
     out[:, :, 3][out[:, :, 3] < 32] = 0
     out[out[:, :, 3] == 0] = 0

@@ -46,7 +46,10 @@ namespace JawaBench.BridgeTools
                 string tp = (texPath ?? "").Trim();
                 if (tp.Length == 0) return Fail("texPath is required (a content path without extension).");
                 string outPath = (path ?? "").Trim();
-                if (outPath.Length == 0 || !Path.IsPathRooted(outPath)) return Fail("path must be an absolute PNG path.");
+                // Windows treats a lone separator and a drive prefix as rooted but resolves them using the current directory.
+                if (!Path.IsPathRooted(outPath) ||
+                    (Path.DirectorySeparatorChar == '\\' && Path.GetPathRoot(outPath).Length < 3))
+                    return Fail("path must be an absolute PNG path.");
                 string dir = Path.GetDirectoryName(outPath);
                 if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir)) return Fail("the output folder does not exist: '" + dir + "'.");
 
