@@ -25,6 +25,11 @@ the parent code and 33,761 on this code `[measured 2026-11-26]`.
 - **short-wakes-print-once-in-either-order.** Both wake commands call the same short view.
   The first prints the owner's words, the owed summary and live jobs. The second points
   to the full command when the first printed all words.
+- **cut-words-print-once.** When his words do not fit the short wake, no stamp is written (so the next window still
+  reads them), and a mark names this window's session instead. A second short wake in the same window then prints
+  one line that names the full wake and `seat_restart.py words`, not the same cut words again. Another window still
+  gets the words. MEASURED 2026-12-04: the window f1f1cbb7 ran both wake commands in one call and took the same
+  7,520-character block of his words twice.
 - **full-context-is-available-after-the-short-wake.** The explicit full view prints the
   last reply, the owed list, the log tail and the handoff after either short wake.
 

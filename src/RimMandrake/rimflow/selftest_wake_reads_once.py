@@ -114,6 +114,21 @@ def t_short_wakes_print_once_in_either_order():
               "second wake only points to the full command", b)
 
 
+def t_cut_words_print_once():
+    """RIMMANDRAKE_MEASURE_WHY_CONDUCTOR_CONTEXT_GROWS_PAST_ITS_LINE: on 2026-12-04 the window f1f1cbb7 ran the restart
+    wake and handoff.py --wake in one call. His words overflowed the byte budget, so no stamp was written, and the
+    second wake printed the same cut words again (about 8,000 characters twice)."""
+    blocks = ["WORD_MARK %d " % i + "x" * 600 for i in range(30)]
+    with window("W-cut"), patch.object(WW.Wake, "word_blocks", lambda self: blocks):
+        a, b = restart_wake(), handoff_wake()
+    check("WORD_MARK 0" in a and "More entries" in a, "the first wake prints the words that fit and says more exist", a)
+    check("WORD_MARK" not in b and "wake --seat BENCH --full" in b and "seat_restart.py words --seat BENCH" in b,
+          "the second wake prints no cut words again, and names the full wake and the words command", b)
+    with window("W-cut-other"), patch.object(WW.Wake, "word_blocks", lambda self: blocks):
+        c = restart_wake()
+    check("WORD_MARK 0" in c, "another window still gets the words", c)
+
+
 def t_full_context_is_available_after_the_short_wake():
     with window("W-full"):
         restart_wake()
@@ -141,6 +156,7 @@ def guarded(t):
 def main():
     fixture()
     guarded(t_short_wakes_print_once_in_either_order)
+    guarded(t_cut_words_print_once)
     guarded(t_full_context_is_available_after_the_short_wake)
     guarded(t_full_context_uses_the_requested_seat)
     for ok, what, got in RESULTS:

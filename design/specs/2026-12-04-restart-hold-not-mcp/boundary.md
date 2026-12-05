@@ -19,6 +19,10 @@ Item: `RIMMANDRAKE_FIX_RESTART_HOLD_COUNTS_MCP_SERVERS_AS_COMMANDS`. Evidence: o
   MCP to drop a child, so a harness change to either mark keeps the hold.
 - **hold-line-names-command-and-why.** The reason line of a held restart names each command (a shell by its `-c` body,
   an exec'd command by its whole argv) and the marker that made it count.
+- **hold-line-is-short.** The line goes into the window on each prompt while the hold stands, so each command is cut
+  to its first 160 characters (`CMD_CUT`, with `…`) and the reason is one short clause. The cut line still names the
+  pid, the head of the command and why it counts. MEASURED 2026-12-04: the window 2416c2f1 took a 1,137-character
+  hold line on 12 prompts; the parent code makes an 826-character line for one log watcher, this code 251.
 
 ## DOES NOT SURVIVE
 

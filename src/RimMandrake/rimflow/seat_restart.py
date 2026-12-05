@@ -2732,15 +2732,20 @@ def background_holds(pid, proc="/proc"):
 
 
 def _why_counts(pid, proc="/proc"):
-    """-> why the child counts as a background command: the marker that matched."""
+    """-> why the child counts as a background command: the marker that matched, short (the line repeats on each
+    prompt while the hold stands)."""
     try:
         with open(os.path.join(proc, str(pid), "cmdline"), "rb") as f:
             if b"shell-snapshots/" in f.read():
-                return "counts: its command line sources the Bash tool's shell snapshot"
+                return "counts: sources the Bash tool's shell snapshot"
     except OSError:
         return "counts: matched when listed, gone now"
-    return "counts: its environ carries the Bash tool's CLAUDE_CODE_SHELL, and not an MCP server's marks" \
-        " (CLAUDE_CODE_LAUNCHED_BY_SESSION_IDS without CLAUDE_PID)"
+    return "counts: environ has CLAUDE_CODE_SHELL, not an MCP server's marks"
+
+
+# A held line goes into the window on every prompt while the hold stands; a log watcher's loop is about 700
+# characters. The head names the command well enough to stop it by name (TaskStop, or the pid).
+CMD_CUT = 160
 
 
 def _cmdline(pid, proc="/proc"):
@@ -2755,7 +2760,8 @@ def _cmdline(pid, proc="/proc"):
     else:                                       # a command that exec'd: every argument, not only the last
         body = " ".join(argv)
     body = body.split("&& eval ", 1)[-1] if "&& eval " in body else body
-    return "`%s`" % " ".join(body.split())
+    body = " ".join(body.split())
+    return "`%s`" % (body if len(body) <= CMD_CUT else body[:CMD_CUT] + "…")
 
 
 def queue_holds(path):
@@ -4016,10 +4022,15 @@ def _compact_conductor_wake(seat, cfg, rec, args):
     ww = _wake_words(seat, cfg, rec, add)
     pid = doorbell.claude_ancestor()
     me = session_file(pid) if pid else None
-    if ww is not None and ww.repeat and not again and (
+    sid = (me or {}).get("sessionId")
+    cut_at = _short_wake_cut(seat, sid)
+    if ww is not None and (ww.repeat or cut_at) and not again and (
             not rec or rec.get("aborted") or (me and rec.get("woken_at") and rec.get("woken_by") == me.get("sessionId"))
             or answered(rec)):
         print("The short wake was already printed in this window. " + full)
+        if cut_at and not ww.repeat:
+            print("Its words were cut at %s. All his words: python3 src/RimMandrake/rimflow/seat_restart.py words "
+                  "--seat %s" % (cut_at, seat))
         return 0
     summary = _compact_owed(seat) + ["== LIVE JOBS"]
     reason = hard_stop_reason()
@@ -4057,6 +4068,10 @@ def _compact_conductor_wake(seat, cfg, rec, args):
             ww.stamp()
         except OSError:
             print(no_stamp)
+    elif ww is not None and not ww.repeat and sid:
+        # Words cut: no stamp, so the next window still reads them. A second short wake in THIS window would print the
+        # same cut words again (f1f1cbb7, 2026-12-04: about 8,000 characters twice); this mark stops that.
+        _mark_short_wake_cut(seat, sid)
     return 0
 
 
@@ -4077,6 +4092,25 @@ def _wake_records(n=5):
     mark = " [cut: conductor_record.py list]"
     rows = [x if len(x) <= WAKE_RECORD_N else x[:WAKE_RECORD_N - len(mark)] + mark for x in text.splitlines()]
     return ["== YOUR RECORDS (conductor_record.py), newest first"] + rows + [tail]
+
+
+def _short_wake_cut_path(seat):
+    return os.path.join(restart_dir(), "short_wake_cut.%s.json" % seat)
+
+
+def _mark_short_wake_cut(seat, sid):
+    try:
+        _write_json(_short_wake_cut_path(seat), {"session": sid, "at": _iso(time.time())})
+    except OSError as e:
+        print("The cut-words mark was not written (%s): a second short wake in this window prints them again" % e)
+
+
+def _short_wake_cut(seat, sid):
+    """-> when this window's short wake printed cut words, or None (another window, no session, or none)."""
+    if not sid:
+        return None
+    rec = _read_json(_short_wake_cut_path(seat)) or {}
+    return rec.get("at") if rec.get("session") == sid else None
 
 
 def _wake_door(seat, session_id=None):

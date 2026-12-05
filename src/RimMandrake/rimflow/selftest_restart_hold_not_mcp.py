@@ -68,9 +68,27 @@ def t_hold_line_names_command_and_why():
           "a shell with only the snapshot marker is named by its body and its snapshot (%s)" % held)
 
 
+def t_hold_line_is_short():
+    """RIMMANDRAKE_MEASURE_WHY_CONDUCTOR_CONTEXT_GROWS_PAST_ITS_LINE: the hold line goes into the window on every
+    prompt while the hold stands. On 2026-12-04 it quoted a log watcher's whole 700-character loop each time (12 prompts
+    of 1,137 characters in the window 2416c2f1)."""
+    root = os.path.join(T.TMP, "proc-short")
+    proc = _fake_proc(root)
+    proc(400, 1, "claude", env="HOME=/home/x\0")
+    loop = ("f=/mnt/d/log.md; n=$(wc -c <$f); while true; do m=$(wc -c <$f); if [ $m -gt $n ]; then tail -c +$n $f | "
+            "grep -E '(DISPATCHER ESCALATION|NEEDS CONDUCTOR|HUNT OPENED|SHORT OF X OF Y|LONG ON ONE CHECK)' | "
+            + "grep -v x | " * 40 + "cut -c1-600; n=$m; fi; sleep 20; done")
+    proc(401, 400, "/usr/bin/zsh -c " + shlex.quote("source /h/.claude/shell-snapshots/s.sh && eval " + loop),
+         env="HOME=/home/x\0")
+    held = SR.background_holds(400, root)
+    check(len(held) == 1 and len(held[0]) <= 400, "a held line for one long command stays short (%d chars)"
+          % len(held[0] if held else ""))
+    check(held and "f=/mnt/d/log.md" in held[0] and "pid 401" in held[0] and "snapshot" in held[0],
+          "the cut line still names the pid, the head of the command and why it counts (%s)" % held)
+
 
 def main():
-    for fn in (t_mcp_server_never_holds_a_restart, t_hold_line_names_command_and_why):
+    for fn in (t_mcp_server_never_holds_a_restart, t_hold_line_names_command_and_why, t_hold_line_is_short):
         fn()
     print("\n%s: %d failure(s)" % ("FAIL" if T.FAILS else "PASS", len(T.FAILS)))
     return 1 if T.FAILS else 0
