@@ -239,6 +239,7 @@ def collect(s, rd):
     W.mound(s, rd, "END.pay", PAY)
     rd.shot("shot.END", (0, 0, 40, 30), "whole_fire_END_settled")
     s.act.job("lighter", "RM_SweepAsh", cell=rd.at(PAY))
+    rd.read("SW.job_started", "lighter", "jobs.curJob.def.defName")
     for _ in range(SWEEP // HOLD_EVERY):             # the crew stays held while the lighter sweeps
         for p, c in st["at"].items():
             hold(p, c)
@@ -351,6 +352,8 @@ def decide(readings):
     R.check("mound_marks_payload", "one mound marks the marked stack: its contentIds hold the ThingID, the stack is off the "
             "map (END)", lambda n, ids, loose, t: len(n) == 1 and t in W.nums(ids) and W.nums(loose) == [],
             "END.pay.mounds", "END.pay.payload", "END.pay.loose", "t0.pay.id")
+    R.staged("staged_sweep_started", "the lighter starts the RM_SweepAsh order",
+             lambda j: j == "RM_SweepAsh", "SW.job_started")
     R.check("sweep_recovers_payload", "the sweep recovers the same stack once with the same count, and no mound (SW)",
             lambda n, loose, c, t, c0: len(n) == 0 and W.nums(loose) == [t] and c == c0,
             "SW.pay.mounds", "SW.pay.loose", "SW.pay.count", "t0.pay.id", "t0.pay.count")
@@ -379,7 +382,7 @@ def _good():
          "END.far": [-1] * len(FAR), "END.edge": [3000] * len(EDGE), "pre.tar.mat": 0, "pre.tar.burn": -1,
          "pre.tar.ember": -1, "T.tar.mat": 1, "END.lighter.health": "Mobile",
          "END.pay.mounds": ["thing:RM_Dunes_BuriedCache9000"], "END.pay.payload": ["Steel4242"], "END.pay.loose": [],
-         "SW.pay.mounds": [], "SW.pay.payload": [], "SW.pay.loose": ["thing:Steel4242"], "SW.pay.count": 75}
+         "SW.job_started": "RM_SweepAsh", "SW.pay.mounds": [], "SW.pay.payload": [], "SW.pay.loose": ["thing:Steel4242"], "SW.pay.count": 75}
     for ph in ("P1", "P2", "T"):
         g[ph + ".inA"], g[ph + ".inB"] = [0.0, 0.0], [0.0, 0.01]
     g["END.inA"], g["END.inB"] = [0.0, 0.0], [0.0, 0.0]

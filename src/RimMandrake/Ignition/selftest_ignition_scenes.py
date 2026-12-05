@@ -431,6 +431,14 @@ class ReadingRegressions(unittest.TestCase):
                 self.assertEqual(row["verdict"], "INVALID")
                 self.assertNotEqual(K.verdict_of(rows), "PASS")
 
+    def test_whole_fire_refused_sweep_cannot_claim_recovery(self):
+        import sc_whole_fire as whole
+
+        self.assertEqual(K.verdict_of(whole.decide(dict(whole.GOOD))), "PASS")
+        # Ash can reveal the original stack while the lighter stays on Wait.
+        revealed = dict(whole.GOOD, **{"SW.job_started": "Wait_MaintainPosture"})
+        self.assertEqual(K.verdict_of(whole.decide(revealed)), "INVALID")
+
     def test_ash_shallow_sand_only_excuses_a_normal_reveal(self):
         import sc_ash as ash
 
