@@ -1,10 +1,16 @@
 {
  "advancing": [
   "Ignition",
-  "Graffiti"
+  "Graffiti",
+  "FlowWorks",
+  "WreckedMachines",
+  "DirectSun",
+  "ColdStorage",
+  "MachineLooks",
+  "UtilityCreatures"
  ],
  "all_switches": [],
- "last_act_at": 1796507175.912492,
+ "last_act_at": 1796508335.9910364,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000258",
@@ -133,10 +139,10 @@
    "store": true
   }
  },
- "rev": 645,
+ "rev": 648,
  "schema": 1,
- "sent_at": 1796507484.9328763,
- "sent_at_utc": "2026-12-05T21:51:24Z",
+ "sent_at": 1796508384.9848337,
+ "sent_at_utc": "2026-12-05T22:06:24Z",
  "settings": {
   "account_plan.accounts": {
    "codex": {
@@ -313,7 +319,13 @@
   "host_work_switch.switches": [],
   "mod_pipeline.advancing": [
    "Ignition",
-   "Graffiti"
+   "Graffiti",
+   "FlowWorks",
+   "WreckedMachines",
+   "DirectSun",
+   "ColdStorage",
+   "MachineLooks",
+   "UtilityCreatures"
   ],
   "mod_pipeline.blind_auto_cycles_per_visit": 1,
   "mod_pipeline.blind_cap_tokens": 50000000,
@@ -597,7 +609,13 @@
   "ticket_lane.enabled": true,
   "ticket_lane.game_work_pause.advancing_mods": [
    "Ignition",
-   "Graffiti"
+   "Graffiti",
+   "FlowWorks",
+   "WreckedMachines",
+   "DirectSun",
+   "ColdStorage",
+   "MachineLooks",
+   "UtilityCreatures"
   ],
   "ticket_lane.game_work_pause.on": true,
   "ticket_lane.game_work_pause.reason": "His ruling of 9:28 AM PST 2026-12-02: only one mod advances at first, Ignition; no other game content; art is exempt and runs on its own schedule; all pipeline work runs on every machine with game access. A mod's game work waits until he or the Conductor adds the mod to the advancing list.",
@@ -646,16 +664,6 @@
  },
  "source_host": "Archmagi",
  "switches": [
-  {
-   "act": "ct_000571",
-   "at_pacific": "2026-12-02 09:51:09 PM PST",
-   "date": "2026-12-03",
-   "layer": "control",
-   "said": "Ok. We can play with this, but putting eyes on their in detail is uncertain. We will need to conduct experiments to see what it looks like, especially wrt facial animation, ok? Perhaps we should pause that item until we can give it more attention. It's not really one of our active mods anyway...",
-   "scope": "item:SPECIES_HEADS_REDRAW_GREY_FOR_TINT",
-   "until": null,
-   "why": "his word of about 9:50 PM PST 2026-12-02: the species head redraw pauses until he gives it more attention; painted eyes in detail are uncertain and need experiments with facial animation first"
-  },
   {
    "act": "ct_000001",
    "at_pacific": "2026-11-18 11:56:47 AM PST",
