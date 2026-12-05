@@ -437,7 +437,9 @@ namespace RimMandrake.Ignition
         {
             GameConditionDef def = DefDatabase<GameConditionDef>.GetNamedSilentFail(GameCondition_RM_SmokySky.DefName);
             if (def == null || map.gameConditionManager == null) return;
-            var cond = map.gameConditionManager.GetActiveCondition(def) as GameCondition_RM_SmokySky;
+            GameCondition active = map.gameConditionManager.GetActiveCondition(def);
+            var cond = active as GameCondition_RM_SmokySky;
+            if (active != null && cond == null) return;   // another class on our def: never register a second one
             bool shown = cond != null && !cond.Cleared;
             bool want = RM_SkyKernel.PallSign(skyRedness, shown);
             if (want == shown) return;
@@ -453,6 +455,15 @@ namespace RimMandrake.Ignition
         private void TickSky(int t)
         {
             if (t % SkyStepTicks != 0) return;
+            SkyLightStep();
+            TickShimmer(t);
+        }
+
+        /// <summary>The light step: the pall's cover, the sky's redness and its sign, the sunlit water and the lit ground.
+        /// Run each sky step, and once after a load (FinalizeInit), so a paused, freshly loaded save shows the tinted sky
+        /// and its sign at once, not after the first unpaused second (2026-12-05: palDensity and skyRedness read 0 at load).</summary>
+        internal void SkyLightStep()
+        {
             if (skyColumn == null || skyColumn.Length != N) { skyColumn = new double[N]; shimmerWork = new double[N]; groundTint = new float[N]; }
             double glow = GenCelestial.CurCelestialSunGlow(map);
             litWaterCells.Clear();
@@ -481,7 +492,6 @@ namespace RimMandrake.Ignition
                     if (groundTint[i] > 0f) litGroundCells.Add(i);
                 }
             }
-            TickShimmer(t);
         }
 
         private void TickShimmer(int t)
@@ -619,6 +629,12 @@ namespace RimMandrake.Ignition
         public bool Cleared;
 
         public override bool Expired => Cleared;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref Cleared, "cleared");   // a save made between the clear and the manager's end keeps it ended
+        }
 
         public override string Description
         {

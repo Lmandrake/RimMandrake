@@ -47,6 +47,10 @@ switch (args[0])
                 throw new Exception("Loading a paused smoky room must populate the head field and make its cloud mesh buildable before a tick. Head=" + after.smokeHead[0] + ", vertices=" + layer.Mesh.verts.Count);
             if (after.paintRebuilds != 1 || after.paintFlowVerts == 0 || after.paintBlobVerts == 0)
                 throw new Exception("The smoky room must lay both the cloud and the flow sheets: rebuilds=" + after.paintRebuilds + ", blob vertices=" + after.paintBlobVerts + ", flow vertices=" + after.paintFlowVerts);
+            // the sky step runs once at load, after the smoke fields are rebuilt, so a paused loaded save shows the
+            // tinted sky and its sign at once (2026-12-05 live run: palDensity and skyRedness read 0 at load)
+            if (after.skySteps != 1 || after.skyHeadSeen != 0.22f)
+                throw new Exception("Loading a smoky save must run the sky step once, after the smoke fields are rebuilt: steps=" + after.skySteps + ", head seen=" + after.skyHeadSeen);
             Console.WriteLine("paint cost: blob vertices " + after.paintBlobVerts + ", flow vertices " + after.paintFlowVerts + ", blob ms " + after.paintBlobMs + ", flow ms " + after.paintFlowMs);
         }
         break;
@@ -130,6 +134,8 @@ namespace RimMandrake.Ignition
         private void TickBlast(int t) { }
         private void TickAsh(int t) { }
         private void TickSky(int t) { }
+        public int skySteps; public float skyHeadSeen = -1f;
+        internal void SkyLightStep() { skySteps++; skyHeadSeen = smokeHead[0]; }   // records what the sky step would read
         private void UpdateSky() { }
         private void UpdateFireSound() { }
         private void EndFireSound() { }

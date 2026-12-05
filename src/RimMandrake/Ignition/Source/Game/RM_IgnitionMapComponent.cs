@@ -58,6 +58,8 @@ namespace RimMandrake.Ignition
                 airFieldsFromSave = false;
                 try { RebuildAirFieldsAfterLoad(); }
                 catch (Exception e) { Log.ErrorOnce("[Ignition] rebuilding the smoke fields after load failed (the first air step rebuilds them): " + e, 0x1A9102); }
+                try { SkyLightStep(); }   // the loaded smoke tints the paused save's sky and shows its sign at once
+                catch (Exception e) { Log.ErrorOnce("[Ignition] the sky step after load failed (the first sky step makes it): " + e, 0x1A9103); }
             }
         }
 
