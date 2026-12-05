@@ -3798,6 +3798,20 @@ and each road back cost 44.5 to 56.5 h (`design/specs/2026-11-29-one-week-of-mod
   (`design/specs/2026-12-05-batch-fix-before-counted-pass/boundary.md`). A ready save, a skip and a look with no words
   still hold nothing, and no exit reader reads the look: the exit of a visit reads the same with or without it. The
   three bullets above that say "never waits", "no stage reads it" and "move no stage" hold only for those cases.
+- **Changed by his card of 10:55 PM PST 2026-12-04 (item `RIMMANDRAKE_START_EARLY_LOOK_FAULT_FIX_THE_SAME_DAY_NO_HOLD`).**
+  The question: "What should a fault that you name at an early look do?" He picked **"Same-day fix, no hold"**: *"Why:
+  keep the pipeline moving. Buys: no stage ever waits on a look; the fix must start within hours. Costs: a pass can
+  still run on the faulty build and be voided by the fix, as on 2026-12-04."* The evidence: his look named Ignition's
+  smoke fault at 5:41 AM PST 2026-12-04; two full passes of all 17 game checks then ran on that build, and the fix
+  started at 8:11 PM PST.
+  - Each fault that he names is its own finding (`early_look.py looked <Mod> --findings "..." --fault "..." --fault
+    "..."`). A later look adds its faults beside the open ones. A resolve closes every fault named before it.
+  - The Dispatch tick starts the batch fix at once, also while the visit's in-game driver is live. The driver's pass
+    goes on, on the deployed build. The fixer does not deploy and does not take the driver's game. A pass that the fix
+    touches runs again only for the scenes that the fix touches.
+  - The Maturation page shows each open fault under its mod, with the hours since he named it.
+  - "No hold" applies to the stages and to a pass already running. The later order of 2026-12-05 (the bullet above)
+    still holds the next counted pass until the resolve.
 - Code and promises: `design/specs/2026-11-30-early-look/boundary.md`.
 
 ## A stage is a report card; one run completes the cards; judges are started beside it — owner, 2026-12-01

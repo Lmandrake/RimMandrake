@@ -3,12 +3,17 @@
 Code: `src/RimMandrake/rimflow/early_look.py` (the mark in `plan.md`, the record `version/early_look.json`, the
 brief lines, the status rows and the commands `mark`, `unmark`, `skip`, `looked` and `status`), the early-look lines
 in `ingame_brief_text` and `brief_text` of `src/RimMandrake/rimflow/maturation.py`, and the "Ready for his review" rows
-of `src/RimMandrake/Utils/maturation_nonmod.py`.
+of `src/RimMandrake/Utils/maturation_nonmod.py`, and the early-look fault lines under each mod of
+`src/RimMandrake/Utils/maturation_now.py` (`early_look_fault_lines`, `sub_lines`).
 Item: `RIMMANDRAKE_OFFER_EARLY_LOOK_ON_VISUAL_MODS_HE_MAY_SKIP`, written 2026-11-30. His card of 11:58 PM PST
 2026-11-29 (OWNER:1796025618565326155), typed: "(1) Yes, unless I say I have no time and thus skip it. It will be
 opportunistic." The one-week study (`design/specs/2026-11-29-one-week-of-mods/one_page.md` §2, §3) measured two
 FlowWorks send-backs by his walk after every check had passed, 44.5 h and 56.5 h each.
 Ruling: `design/RimMandrake/standing_rulings.md` §The opportunistic early look.
+Changed by his card of 10:55 PM PST 2026-12-04 ("Same-day fix, no hold"; item
+`RIMMANDRAKE_START_EARLY_LOOK_FAULT_FIX_THE_SAME_DAY_NO_HOLD`): one finding per fault, a later look keeps the open
+faults, and the page shows each open fault with its hours. On 2026-12-04 his look named Ignition's smoke fault at
+5:41 AM PST, and its fix started at 8:11 PM PST.
 Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_early_look.py`.
 
 ## ACCEPTS (the only inputs this is built for)
@@ -17,7 +22,9 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_early_l
   allowed) and names one or more versions (`0.2.0`), then its reason. The Designer writes it. The Conductor adds or
   removes it with `early_look.py mark|unmark`.
 - **the-record.** `design/concepts/<Mod>/version/early_look.json`: `version`, `visit`, `game`, `save`, `grid_key`,
-  `at`, `unit`, written by the live driver of the visit; `skipped` and `looked` written by `early_look.py`.
+  `at`, `unit`, written by the live driver of the visit; `skipped`, `looked`, `faults` (a list of {`at`, `said`}, one
+  per fault he named) and `resolved` written by `early_look.py`. A record written before `faults` existed reads its
+  `looked` words whole as one fault.
 - **a-stage-record.** `version/stage_record.json` as `maturation.py` writes it.
 
 ## DOES NOT SURVIVE (not promised)
@@ -45,5 +52,13 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_early_l
   `advance`, `blind_facts`) do not read the early look, and the in-game exit reads the same with or without a ready,
   unlooked early look. The gate before the counted pass (`open_fix_set`, read by `ingame_facts`) holds for the look
   only when it has his words and no resolve after them: a ready save, a skip and a resolved look add no blocking item.
+- **each-fault-is-its-own-finding.** `looked --fault "..."` (repeated) records one fault per entry; with no
+  `--fault`, his words whole are one fault, and a look with no words is none. Each open fault is one blocking item of
+  `open_fix_set` and one line of the fixer's brief.
+- **a-second-look-keeps-the-first-faults.** A later look adds its faults beside the open ones; it never replaces them.
+  A resolve closes every fault named at or before it, and a fault named after the resolve stays open.
+- **each-open-fault-shows-its-hours.** `page_lines` gives one line per open fault of the current version, with the
+  hours since he named it. The Maturation page draws the lines under the mod (`maturation_now.sub_lines`). A resolved
+  fault and a look with no fault give no line.
 
 Later lists beside this page: `polish.md` (none yet) and `next_version.md` (none yet).

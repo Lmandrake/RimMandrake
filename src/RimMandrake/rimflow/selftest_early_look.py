@@ -179,6 +179,87 @@ def t_no_stage_exit_reads_the_look(root):
     check(not bad, "only a look with words and no resolve holds the counted pass (wrong: %s)" % bad)
 
 
+def _blocking_looks(root):
+    return [i for i in M.open_fix_set(root, MOD, 1, {}, "0.2.0")["blocking"] if i["source"] == "early_look"]
+
+
+def t_each_fault_is_its_own_finding(root):
+    """His card of 10:55 PM PST 2026-12-04 (item RIMMANDRAKE_START_EARLY_LOOK_FAULT_FIX_THE_SAME_DAY_NO_HOLD): a look
+    that names two faults gives two findings, each in the record, in the open set and in the fixer's brief. A look
+    with no fault gives none."""
+    make(root, plan=MARKED, record=SAVED, stage="in_game")
+    EL.answer(root, MOD, "looked", said="the smoke is grey at dawn, and the tab text is cut off",
+              faults=["the smoke is grey at dawn", "the tab text is cut off"])
+    faults = EL.open_faults(EL.read_record(root, MOD))
+    items = _blocking_looks(root)
+    text = "\n".join(M.early_look_lines(root, MOD, "0.2.0", None))
+    check([f["said"] for f in faults] == ["the smoke is grey at dawn", "the tab text is cut off"],
+          "the record holds one open fault for each fault he named (%s)" % faults)
+    check(len(items) == 2 and "smoke is grey" in items[0]["what"] and "tab text" in items[1]["what"]
+          and items[0]["ref"] != items[1]["ref"], "the open set holds one finding per fault (%s)" % items)
+    check("- the smoke is grey at dawn" in text and "- the tab text is cut off" in text,
+          "the fixer's brief lists each fault on its own line")
+    make(root, plan=MARKED, record=SAVED, stage="in_game")
+    EL.answer(root, MOD, "looked", said="the pipe joints flicker")
+    check([f["said"] for f in EL.open_faults(EL.read_record(root, MOD))] == ["the pipe joints flicker"],
+          "a look with words and no --fault is one fault: his words whole")
+    make(root, plan=MARKED, record=SAVED, stage="in_game")
+    EL.answer(root, MOD, "looked", said="  ")
+    check(not EL.open_faults(EL.read_record(root, MOD)) and not _blocking_looks(root),
+          "a look with no fault gives no finding and holds nothing")
+
+
+def t_a_second_look_keeps_the_first_faults(root):
+    """He looks again before the fix (his card: "Yes, when I next sit down"): the first look's faults stay open beside
+    the new ones. A resolve closes every fault named before it; a fault named after it stays open."""
+    make(root, plan=MARKED, record=SAVED, stage="in_game")
+    rec = EL.read_record(root, MOD)
+    rec["looked"] = {"at": "2026-12-04T13:41:00Z", "by": "CONDUCTOR", "said": "the smoke is grey"}   # a record of today
+    with open(os.path.join(EL.cdir(root, MOD), EL.RECORD), "w") as f:
+        json.dump(rec, f)
+    EL.answer(root, MOD, "looked", said="the fire has no glow at noon")
+    said = [f["said"] for f in EL.open_faults(EL.read_record(root, MOD))]
+    check(said == ["the smoke is grey", "the fire has no glow at noon"],
+          "a second look keeps the first look's fault open beside its own (%s)" % said)
+    EL.answer(root, MOD, "resolved", why="both fixed", sha="abc1234")
+    check(not EL.open_faults(EL.read_record(root, MOD)) and not _blocking_looks(root),
+          "a resolve closes every fault named before it")
+    r = dict(EL.read_record(root, MOD), resolved={"at": "2026-12-04T20:00:00Z", "sha": "abc1234", "by": "BENCH"},
+             faults=[{"at": "2026-12-04T13:41:00Z", "said": "the smoke is grey"},
+                     {"at": "2026-12-04T18:00:00Z", "said": "the fire has no glow at noon"}])
+    with open(os.path.join(EL.cdir(root, MOD), EL.RECORD), "w") as f:     # fixed times, all before any run's clock
+        json.dump(r, f)
+    EL.answer(root, MOD, "looked", said="the ash is blue", faults=["the ash is blue"])
+    said = [f["said"] for f in EL.open_faults(EL.read_record(root, MOD))]
+    check(said == ["the ash is blue"], "a look after the resolve opens only its own fault (%s)" % said)
+
+
+def t_each_open_fault_shows_its_hours(root):
+    """The Maturation page shows each open early-look fault with the hours since he named it; a resolved fault and a
+    look with no fault show nothing."""
+    import datetime as _dt
+    rec = dict(SAVED, faults=[{"at": "2026-12-04T13:41:00Z", "said": "the smoke is grey"},
+                              {"at": "2026-12-04T13:41:00Z", "said": "the tab text is cut off"}])
+    make(root, plan=MARKED, record=rec, stage="in_game")
+    now = _dt.datetime(2026, 12, 4, 17, 11, tzinfo=_dt.timezone.utc).timestamp()      # 3.5 h after 13:41Z
+    lines = EL.page_lines(root, MOD, now=now)
+    check(len(lines) == 2 and all("3.5 h" in x for x in lines) and "smoke is grey" in lines[0]
+          and "tab text" in lines[1], "one page line per open fault, with its hours (%s)" % lines)
+    make(root, plan=MARKED, record=dict(rec, resolved={"at": "2026-12-04T15:00:00Z", "sha": "abc1234"}),
+         stage="in_game")
+    check(EL.page_lines(root, MOD, now=now) == [], "a resolved fault gives no page line")
+    make(root, plan=MARKED, record=SAVED, stage="in_game")
+    check(EL.page_lines(root, MOD, now=now) == [], "a ready look with no fault gives no page line")
+    make(root, plan=MARKED, record=rec, stage="in_game")
+    import maturation_now as MN
+    m = MN.read_mod(root, MOD, {}, live=False)
+    check(len(m.get("early_look_faults") or []) == 2, "the page's mod reading carries the fault lines (%s)" % (
+        m.get("early_look_faults"),))
+    sub = MN.sub_lines(m)
+    check(sum("smoke is grey" in x for x in sub) == 1 and sum("tab text" in x for x in sub) == 1,
+          "the page draws them under the mod, beside its fast adds and Tweaks (%s)" % sub)
+
+
 def main():
     root = tempfile.mkdtemp(prefix="early_look_")
     was = os.environ.get("RM_MATURATION_DISPATCH_DIR")
@@ -186,7 +267,9 @@ def main():
     try:
         for t in (t_a_marked_version_is_read_from_plan_md, t_a_marked_first_visit_brief_asks_for_the_save,
                   t_a_recorded_look_shows_one_ready_line, t_an_unmarked_version_shows_no_line,
-                  t_a_skip_or_a_look_removes_the_line, t_his_words_reach_the_fixer, t_no_stage_exit_reads_the_look):
+                  t_a_skip_or_a_look_removes_the_line, t_his_words_reach_the_fixer, t_no_stage_exit_reads_the_look,
+                  t_each_fault_is_its_own_finding, t_a_second_look_keeps_the_first_faults,
+                  t_each_open_fault_shows_its_hours):
             try:
                 t(root)
             except Exception as e:  # noqa: BLE001  a test that raises is red, named

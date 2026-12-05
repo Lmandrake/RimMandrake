@@ -505,6 +505,7 @@ def read_mod(root, folder, names, live=True):
     m["_journal"] = j
     m["fast_adds"] = fast_add_lines(root, folder)
     m["tweaks"] = tweak_lines(root, folder)
+    m["early_look_faults"] = early_look_fault_lines(root, folder)
     m["files"] = [os.path.join("design", "concepts", folder, p) for p in
                   ("journal.md", "version/VERSION.json", "stage.json", "version/test_table.md")
                   if os.path.exists(os.path.join(c, p))]
@@ -530,6 +531,22 @@ def fast_add_lines(root, folder):
         return FA.page_lines(root, folder)
     except Exception as e:      # noqa: BLE001  the page names what it could not read and goes on
         return ["Fast add: UNMEASURED (fast_add.py: %s: %s)" % (e.__class__.__name__, e)]
+
+
+def early_look_fault_lines(root, folder):
+    """-> one line per open early-look fault of the mod's current version, with the hours since he named it
+    (early_look.page_lines; his card of 2026-12-04: such a fault starts its fix the same day). A record that cannot be
+    read is one line, named."""
+    try:
+        import early_look as EL
+        return EL.page_lines(root, folder)
+    except Exception as e:      # noqa: BLE001  the page names what it could not read and goes on
+        return ["Early-look faults: UNMEASURED (early_look.py: %s: %s)" % (e.__class__.__name__, e)]
+
+
+def sub_lines(m):
+    """-> the lines drawn under a mod's one line: its open early-look faults, its fast adds and its Tweaks."""
+    return (m.get("early_look_faults") or []) + (m.get("fast_adds") or []) + (m.get("tweaks") or [])
 
 
 def disagreements(m, v, s, tt, j):
@@ -2369,7 +2386,7 @@ def one_line_md(d):
         badge, label, _ver, where, _w, needs, last = r
         ver = ("no Design Version named yet" if m.get("versionless") else
                m["version"] + (", locked" if m["state"].startswith("locked") else ", " + m["state"].split(":")[0].strip()))
-        adds = ["  - " + x for x in (m.get("fast_adds") or []) + (m.get("tweaks") or [])]
+        adds = ["  - " + x for x in sub_lines(m)]
         if folded(m):
             kind = re.match(r"[A-Za-z ]+?(?=:|$)", str(m["waits_on"]))
             off.append("- %s %s: %s, %s (%s)" % (badge, label, where, ver, (kind.group(0) if kind else "held").lower()))
@@ -2524,9 +2541,8 @@ def build(d, now):
     if off:
         body += ["<p class='m' style='font-size:12.5px'>Held or off (%d): %s.</p>" % (len(off), ", ".join(off))]
     body += ["<p class='m' style='font-size:12px'>%s</p>" % esc(level_legend())]
-    adds = ["%s: %s" % (m["label"], x) for m in d["mods"]
-            for x in (m.get("fast_adds") or []) + (m.get("tweaks") or [])]
-    if adds:    # each open fast add in one line (fast_add.py)
+    adds = ["%s: %s" % (m["label"], x) for m in d["mods"] for x in sub_lines(m)]
+    if adds:    # each open early-look fault, fast add and Tweak in one line (early_look.py, fast_add.py, tweak.py)
         body += ["<p class='m'>%s</p>" % "<br>".join(esc(x) for x in adds)]
     if note:
         body += ["<p class='m'>%s</p>" % esc(note)]

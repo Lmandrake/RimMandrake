@@ -18,11 +18,17 @@ thus skip it. It will be opportunistic."
   has looked and said something, his words are an open fault of the version, and the counted pass of the next in-game
   visit waits until one fix run resolves them (`resolve`; owner, 2026-12-05: "gather more than one fault, then sit and
   fix them ALL at the same time before the next judging"; maturation.open_fix_set).
+- One finding per fault (his card of 10:55 PM PST 2026-12-04, "Same-day fix, no hold"; item
+  RIMMANDRAKE_START_EARLY_LOOK_FAULT_FIX_THE_SAME_DAY_NO_HOLD): `looked --fault` names each fault in his words, and the
+  record keeps a list `faults` of {at, said}. A later look adds its faults beside the open ones; a resolve closes every
+  fault named at or before it. Each open fault is one item of the open set, one line of the fixer's brief and one line
+  of the Maturation page with the hours since he named it (page_lines). The Dispatch tick starts the batch fix beside
+  a live in-game driver (maturation_dispatch.decide_ingame).
 
   early_look.py mark <Mod> <version> --why "..."     add the mark (the Conductor's act)
   early_look.py unmark <Mod> <version> --why "..."   remove it
   early_look.py skip <Mod> --why "..."               he has no time: the line goes away
-  early_look.py looked <Mod> --findings "..."        he looked: what he said goes to the mod's fixer as findings
+  early_look.py looked <Mod> --findings "..." [--fault "..."]...   he looked: each fault goes to the mod's fixer
   early_look.py resolve <Mod> --sha <sha> --why "..." the fix run took his findings: the commit that fixed them
   early_look.py status [<Mod>...]                    what each mod's early look stands at
 """
@@ -127,20 +133,70 @@ def save_lines(root, mod, version, visit):
             "- Keep the save until he looks or skips (standing_rulings.md §Options he must LOOK at ship as a savegame)."]
 
 
-def findings_lines(root, mod, version):
-    """-> his early-look words as findings for the version's fixer (a list of lines), or [] when he has not looked."""
+def _instant(iso):
+    """An ISO time -> epoch seconds, or None when absent or unreadable."""
     try:
-        r = record_for(root, mod, version)
+        t = dt.datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return (t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)).timestamp()
+
+
+def _said(x):
+    return str((x or {}).get("said") or "").strip() if isinstance(x, dict) else ""
+
+
+def all_faults(r):
+    """-> every fault he named in the record's looks, oldest first: [{at, said}]. The list `faults` when the record has
+    one; else a look written before the list existed is one fault, his words whole. A look with no words is none."""
+    fs = (r or {}).get("faults")
+    if isinstance(fs, list):
+        return [{"at": x.get("at"), "said": _said(x)} for x in fs if _said(x)]
+    lk = (r or {}).get("looked")
+    return [{"at": lk.get("at"), "said": _said(lk)}] if _said(lk) else []
+
+
+def open_faults(r):
+    """-> the faults that no resolve closed: those named after the newest resolve with a sha (a fault whose time or the
+    resolve's time cannot be read stays open: could not look is never closed)."""
+    rs = (r or {}).get("resolved")
+    b = _instant(rs.get("at")) if isinstance(rs, dict) and rs.get("sha") else None
+    return [f for f in all_faults(r) if b is None or _instant(f["at"]) is None or _instant(f["at"]) > b]
+
+
+def findings_lines(root, mod, version):
+    """-> his open early-look faults as findings for the version's fixer (a list of lines, one per fault), or [] when
+    none is open."""
+    try:
+        fs = open_faults(record_for(root, mod, version))
     except ValueError as e:
         return ["", "## His early look", "", "Could not look: %s (%s)." % (RECORD, e)]
-    lk = (r or {}).get("looked")
-    if not isinstance(lk, dict) or not str(lk.get("said") or "").strip():
+    if not fs:
         return []
-    return ["", "## His early look: findings the next counted pass waits on", "",
-            "He looked at %s %s early (%s) and said: \"%s\"" % (mod, version, pac(lk.get("at")), lk["said"].strip()),
-            "", "Take each point as a finding for this version: fix what the build owes, test first, or write why it "
-            "is already known. The next in-game visit's counted pass waits until `early_look.py resolve %s --sha "
-            "<sha> --why \"...\"` records the fix; no bar moves for it." % mod]
+    return (["", "## His early look: findings the next counted pass waits on", "",
+             "He looked at %s %s early and named %d fault%s:" % (mod, version, len(fs), "" if len(fs) == 1 else "s"), ""]
+            + ["- %s (named %s)" % (f["said"], pac(f["at"])) for f in fs]
+            + ["", "Take each fault as a finding for this version: fix what the build owes, test first, or write why it "
+               "is already known. The next in-game visit's counted pass waits until `early_look.py resolve %s --sha "
+               "<sha> --why \"...\"` records the fix; no bar moves for it." % mod])
+
+
+def page_lines(root, mod, now=None):
+    """-> one Maturation page line per open early-look fault of the mod's current version, with the hours since he
+    named it (his card of 2026-12-04: the fix starts the same day, so its age is in sight). [] when none is open. A
+    record that cannot be read is one line that says so."""
+    try:
+        ver, _ = stage_of(root, mod)
+        fs = open_faults(record_for(root, mod, ver)) if ver else []
+    except (OSError, ValueError) as e:
+        return ["Early-look faults: could not look (%s: %s)" % (type(e).__name__, e)]
+    now = dt.datetime.now(dt.timezone.utc).timestamp() if now is None else now
+    out = []
+    for f in fs:
+        t = _instant(f["at"])
+        age = "age UNMEASURED" if t is None else "%.1f h" % (max(0.0, now - t) / 3600)
+        out.append("Early-look fault open %s (named %s): \"%s\"" % (age, pac(f["at"]), f["said"]))
+    return out
 
 
 def ready_rows(root, mods):
@@ -216,16 +272,21 @@ def set_mark(root, mod, version, on, why, by="CONDUCTOR"):
     return "%s %s %s in %s" % ("marked" if on else "unmarked", mod, version, os.path.relpath(p, root))
 
 
-def answer(root, mod, kind, said=None, why=None, by="CONDUCTOR", sha=None):
+def answer(root, mod, kind, said=None, why=None, by="CONDUCTOR", sha=None, faults=None):
     """Record his skip, his look, or the fix run's resolve of his findings on the current version's record. -> the
-    line of what was written. A resolve needs a look with words to resolve."""
+    line of what was written. A look adds one fault per entry of `faults` (else his words whole are one fault) to the
+    list `faults`, beside the faults of earlier looks. A resolve needs a fault to resolve."""
     ver, _ = stage_of(root, mod)
     if ver is None:
         raise ValueError("%s has no stage record" % mod)
     r = record_for(root, mod, ver) or {"version": ver}
-    if kind == "resolved" and not str((r.get("looked") or {}).get("said") or "").strip():
+    if kind == "resolved" and not all_faults(r):
         raise ValueError("%s %s has no early look with findings to resolve" % (mod, ver))
-    r[kind] = {k: v for k, v in (("at", _now()), ("by", by), ("said", said), ("why", why), ("sha", sha)) if v}
+    at = _now()
+    if kind == "looked":
+        new = [str(x).strip() for x in (faults or [said]) if str(x or "").strip()]
+        r["faults"] = all_faults(r) + [{"at": at, "said": x} for x in new]
+    r[kind] = {k: v for k, v in (("at", at), ("by", by), ("said", said), ("why", why), ("sha", sha)) if v}
     _write(os.path.join(cdir(root, mod), RECORD), json.dumps(r, indent=1) + "\n")
     return "%s %s: early look %s, recorded in design/concepts/%s/%s" % (mod, ver, kind, mod, RECORD)
 
@@ -238,11 +299,18 @@ def status(root, mods):
             if ver is None:
                 continue
             r = record_for(root, mod, ver)
-            st = ("not marked" if not marked(root, mod, ver) else "skipped" if r and r.get("skipped") else
-                  ("looked: findings resolved by %s" % r["resolved"].get("sha") if isinstance(r.get("resolved"), dict)
-                   and str(r["resolved"].get("at") or "") >= str(r["looked"].get("at") or "") else
-                   "looked: findings open, the next counted pass waits") if r and r.get("looked") else "at his walk or passed: moot" if stage in AFTER else
-                  "ready" if r and r.get("save") else "marked: the first in-game visit saves it")
+            n = len(open_faults(r))
+            if not marked(root, mod, ver):
+                st = "not marked"
+            elif r and r.get("skipped"):
+                st = "skipped"
+            elif r and r.get("looked"):
+                st = ("looked: %d fault%s open, the next counted pass waits" % (n, "" if n == 1 else "s") if n else
+                      "looked: findings resolved by %s" % (r.get("resolved") or {}).get("sha") if all_faults(r) else
+                      "looked: no fault named")
+            else:
+                st = ("at his walk or passed: moot" if stage in AFTER else "ready" if r and r.get("save") else
+                      "marked: the first in-game visit saves it")
         except (OSError, ValueError) as e:
             ver, st = "?", "could not look (%s: %s)" % (type(e).__name__, e)
         lines.append("%s %s: %s" % (mod, ver, st))
@@ -269,6 +337,8 @@ def main(argv=None):
     x.add_argument("mod")
     x.add_argument("--findings", required=True, help="what he said in the look (his words where you have them): it "
                    "goes to the mod's next builder and in-game driver as findings")
+    x.add_argument("--fault", action="append", default=[], help="one fault he named, in his words; repeat for each. "
+                   "None given: his words whole are one fault")
     x = sub.add_parser("resolve")
     x.add_argument("mod")
     x.add_argument("--sha", required=True, help="the commit of the fix run that took his findings")
@@ -281,7 +351,7 @@ def main(argv=None):
         print(set_mark(root, a.mod, a.version, a.cmd == "mark", a.why))
     elif a.cmd in ("skip", "looked"):
         print(answer(root, a.mod, "skipped" if a.cmd == "skip" else "looked", said=getattr(a, "findings", None),
-                     why=getattr(a, "why", None)))
+                     why=getattr(a, "why", None), faults=getattr(a, "fault", None)))
     elif a.cmd == "resolve":
         print(answer(root, a.mod, "resolved", why=a.why, sha=a.sha))
     else:

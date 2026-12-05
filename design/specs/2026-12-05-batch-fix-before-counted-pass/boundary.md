@@ -3,7 +3,7 @@
 Code: `open_fix_set`, `look_unresolved`, `batch_fix_text`, the end of `ingame_facts` and the `fix` branch of
 `gate_step` in `src/RimMandrake/rimflow/maturation.py`; the early rows of the newest visit in `_visit_rows` of
 `src/RimMandrake/rimflow/build_match.py` (with `early_after` in `read_ingame_exit`); the `fix` branch of
-`decide_ingame` and the exit-not-met need in `src/RimMandrake/rimflow/maturation_dispatch.py`; the `batch_fix` steward,
+`decide_ingame` (with the start beside a live driver) and the exit-not-met need in `src/RimMandrake/rimflow/maturation_dispatch.py`; the `batch_fix` steward,
 `fix_items` of a road back from in_game, its fixer brief and its booking in
 `src/RimMandrake/rimflow/maturation_autonomy.py`; the `resolve` command of `src/RimMandrake/rimflow/early_look.py`;
 the run reasons of `ingame_to_run` (`maturation.py`) and `to_run_text` in `src/RimMandrake/rimflow/control.py`
@@ -18,7 +18,7 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_batch_f
 
 - **the-stage-record.** `version/stage_record.json`, `version/in_game/visit_N/` and `version/test_table.json` as
   `maturation.py` writes them.
-- **the-early-look-record.** `version/early_look.json` as `early_look.py` writes it (`looked`, `resolved`).
+- **the-early-look-record.** `version/early_look.json` as `early_look.py` writes it (`looked`, `faults`, `resolved`): each open fault is one item of the open set.
 - **the-ledger.** The open items of the ledger as `rimflow` projects them; a mod's own items are the ones its visit
   steward filed (`ROUTE`/`CONFIRM`/`COMPLETE`/`FIX` names that carry the mod) or that a visit's rows cite.
 
@@ -44,6 +44,11 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_batch_f
   across versions and games.
 - **a-met-exit-waits-on-the-open-set.** A met exit with an open set owes "fix", not the next stage.
 - **dispatch-batch-fix-launches-no-visit.** Owed "fix": Dispatch puts `batch_fix` and launches no live visit.
+- **a-look-fault-beside-a-live-driver-starts-the-fix.** While the visit's in-game driver is live and the open set
+  holds an early-look fault, the Dispatch puts `batch_fix` at once, beside the driver (his card of 10:55 PM PST
+  2026-12-04, "Same-day fix, no hold"; item `RIMMANDRAKE_START_EARLY_LOOK_FAULT_FIX_THE_SAME_DAY_NO_HOLD`). Its need
+  says not to deploy or take the driver's game. The driver's pass goes on. A look with no fault, an open ticket alone,
+  and a run other than a driver already live on the mod start nothing more.
 - **dispatch-exit-not-met-names-the-open-set.** An exit not met names the open set in its need, so the road back's
   one fixer takes it too.
 - **batch-fix-steward-kind-and-name.** The steward launches one run of kind `batch_fix`, item

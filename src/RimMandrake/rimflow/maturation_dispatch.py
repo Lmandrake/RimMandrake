@@ -3338,7 +3338,9 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
     driver per game across all mods (drivers: the live in-game runs; games_of: the game each drives, a when unknown),
     only on a FREE game (pick_game: no live driver on it, its own bridge takeable), set as row["game"], and only with
     ingame_enabled true (it ships false: the Conductor runs the first visit by hand). Every ended visit is a Needs
-    Conductor line; the program never advances and never takes the bridge itself."""
+    Conductor line; the program never advances and never takes the bridge itself. An early-look fault in the open set
+    while only the visit's drivers are live puts `batch_fix` beside them (his card of 2026-12-04, "Same-day fix, no
+    hold")."""
     mod, n = f.get("mod"), f.get("visit")
     ex = f.get("exit") or {}
     vid = "%s#%s" % (f.get("version"), n)
@@ -3358,6 +3360,21 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
         # a stage is a report card: the builder run goes on across the cards, and a met exit is read beside it, so
         # the program completes the card while the run lives (RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
         row["beside"], live = list(live), []
+    blocking = (f.get("open_set") or {}).get("blocking") or []
+    drivers_only = [u for u in live if u not in (f.get("ingame_live") or [])] == []
+    if live and drivers_only and any(x.get("source") == "early_look" for x in blocking):
+        # his card of 10:55 PM PST 2026-12-04 ("Same-day fix, no hold"; item
+        # RIMMANDRAKE_START_EARLY_LOOK_FAULT_FIX_THE_SAME_DAY_NO_HOLD): a fault he named at an early look starts its fix
+        # now, beside the live driver, not after its pass ends (2026-12-04: 14.5 h). The pass goes on and a fix that
+        # lands later re-runs only the scenes it touches. Once the fix is live it is a writer: no share starts.
+        row["open_set"] = [x["ref"] for x in blocking]
+        row["beside"] = list(live)
+        put("batch_fix", "%s; the batch fix starts beside %s, in-game visit %s's live driver" % (
+            f.get("batch_fix") or M.batch_fix_text(n, f.get("open_set") or {}), ", ".join(live), n),
+            "in-game visit %s's driver %s is live on the deployed build: do not deploy, and do not take its game; "
+            "fix and land offline, and the visit then re-runs only the scenes your change touches" % (
+                n, ", ".join(live)))
+        return False
     if live:
         wy = f.get("visit_writer_why") or {}
         put("live", "%s is live on it (in-game visit %s)" % (", ".join(

@@ -7434,20 +7434,6 @@ def visit_open(root, mod, n):
     return isinstance(rec, dict) and rec.get("stage") == "in_game" and n == max(1, len(ingame_openings(rec)))
 
 
-def look_unresolved(r):
-    """-> his early-look words when the record holds a look with words and no resolve at or after it, else None. A
-    ready save, a skip and a look with no words hold nothing (standing_rulings.md §The opportunistic early look)."""
-    lk = (r or {}).get("looked")
-    if not isinstance(lk, dict) or not str(lk.get("said") or "").strip():
-        return None
-    rs = (r or {}).get("resolved")
-    if isinstance(rs, dict) and rs.get("sha"):
-        a, b = _instant(lk.get("at")), _instant(rs.get("at"))
-        if a is not None and b is not None and b >= a:
-            return None
-    return str(lk["said"]).strip()
-
-
 def open_fix_set(root, mod, n, ex, version, tt=None):
     """-> {items, blocking, unread}: the open faults of the mod that one fix run takes ALL of before visit n's counted
     pass (owner, 2026-12-05: "gather more than one fault, then sit and fix them ALL at the same time before the next
@@ -7455,7 +7441,8 @@ def open_fix_set(root, mod, n, ex, version, tt=None):
     blocks}. The sources:
     - fresh_read: a mod fix that no fresh reader has read (read_ingame_exit's fix_readers_owed of visit n, else of
       visit n-1);
-    - early_look: his early-look words with no resolve after them (look_unresolved);
+    - early_look: each fault he named at an early look with no resolve after it, one item per fault
+      (early_look.open_faults; a ready save, a skip and a look with no words hold nothing);
     - ticket: an open ledger item filed caused by the mod's own in-game work (_visit_cause_re), or cited by a failed
       line of a visit up to n (visit_cited_items), less the visit items themselves, an item placed off the mod (its
       home) and an item a paused or moved scene alone cites. One whose window is `owner` is listed and holds nothing:
@@ -7476,10 +7463,10 @@ def open_fix_set(root, mod, n, ex, version, tt=None):
         unread.append("fresh_read: the last visit's exit could not be read (%s: %s)" % (type(e).__name__, e))
     try:
         import early_look as EL
-        said = look_unresolved(EL.record_for(root, mod, version))
-        if said:
-            items.append({"source": "early_look", "ref": "early_look", "blocks": True,
-                          "what": "his early look's findings, not yet resolved: \"%s\"" % said})
+        for k, x in enumerate(EL.open_faults(EL.record_for(root, mod, version)), 1):
+            items.append({"source": "early_look", "ref": "early look fault %d" % k, "blocks": True, "at": x["at"],
+                          "what": "early look fault %d, which he named %s and no resolve closed: \"%s\"" % (
+                              k, EL.pac(x["at"]), x["said"])})
     except Exception as e:      # noqa: BLE001
         unread.append("early_look: %s could not be read (%s: %s)" % ("version/early_look.json", type(e).__name__, e))
     try:

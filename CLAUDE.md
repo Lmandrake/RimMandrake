@@ -810,7 +810,9 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - The Maturation page then shows "early look ready" under "Ready for his review".
 - The pipeline never waits for the look. No stage or exit reads it.
 - The Conductor offers the look when he is at the desk. When he has no time, record the skip.
-- His words from a look go to the mod's next builder as findings. The findings move no stage.
+- His words from a look go to the mod's next builder as findings, one for each fault. The findings move no stage.
+- A fault that he names starts its fix the same day, beside a live pass. The next counted pass waits for the fix
+  (`early_look.py resolve`). The Maturation page shows each open fault with the hours since he named it.
 - The early look does not replace his walk.
 - Tool: `src/RimMandrake/rimflow/early_look.py`. Full text: `design/RimMandrake/standing_rulings.md` §The opportunistic
   early look.

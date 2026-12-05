@@ -77,7 +77,7 @@ def t_an_unresolved_look_holds_the_counted_pass():
     held = facts(tree(look=LOOKED))
     done = facts(tree(look=dict(LOOKED, resolved={"at": "2026-12-05T10:00:00Z", "sha": "abc1234def", "why": "fixed"})))
     stale = facts(tree(look=dict(LOOKED, resolved={"at": "2026-12-01T10:00:00Z", "sha": "abc1234def", "why": "x"})))
-    ok = (held.get("owed") == "fix" and blocks(held) == ["early_look"] and "plume" in held.get("batch_fix", "")
+    ok = (held.get("owed") == "fix" and blocks(held) == ["early look fault 1"] and "plume" in held.get("batch_fix", "")
           and done.get("owed") == "run" and blocks(done) == [] and stale.get("owed") == "fix")
     return ok, (held.get("owed"), blocks(held), done.get("owed"), stale.get("owed"))
 
@@ -161,7 +161,7 @@ def t_a_met_exit_waits_on_the_open_set():
     met = facts(root)
     put(root, C + EL.RECORD, dict({"version": "0.1.0"}, **LOOKED))
     held = facts(root)
-    return (met.get("owed") == "exit met" and held.get("owed") == "fix" and blocks(held) == ["early_look"],
+    return (met.get("owed") == "exit met" and held.get("owed") == "fix" and blocks(held) == ["early look fault 1"],
             (met.get("owed"), held.get("owed"), blocks(held)))
 
 
@@ -173,6 +173,34 @@ def t_dispatch_batch_fix_launches_no_visit():
     r = {}
     go = MD.decide_ingame({"ingame_enabled": True}, {}, f, r, lambda d, *w: said.append((d,) + w), 0.0, None, 0, [], None)
     return go is False and [x[0] for x in said] == ["batch_fix"], (go, said)
+
+
+def t_a_look_fault_beside_a_live_driver_starts_the_fix():
+    """His card of 10:55 PM PST 2026-12-04 ("Same-day fix, no hold"; item
+    RIMMANDRAKE_START_EARLY_LOOK_FAULT_FIX_THE_SAME_DAY_NO_HOLD): an early-look fault that he names while the visit's
+    in-game driver is live starts the batch fix beside that driver at once, not after the driver's pass ends (on
+    2026-12-04 the fix started 14.5 h after the look). The driver's pass goes on. No share starts on the faulty build.
+    A look with no fault, an open ticket alone, and a batch fix already live start nothing more."""
+    look = {"source": "early_look", "ref": "early look fault 1", "blocks": True, "what": "the smoke is grey"}
+    tick = {"source": "ticket", "ref": "RIMMANDRAKE_FIX_WMOD_FLOW_ZERO", "blocks": True, "what": "open item"}
+    cfg = {"ingame_enabled": True, "ingame_share": True, "ingame_cap_tokens": 1, "max_live": 3}
+
+    def tick_(blocking, live=("rm-drive",)):
+        said, r = [], {}
+        f = {"mod": MOD, "visit": 1, "version": "0.1.0", "owed": "no exit block", "live_units": list(live),
+             "ingame_live": ["rm-drive"], "exit": {"state": "no_exit_block"},
+             "open_set": {"items": blocking, "blocking": blocking, "unread": []},
+             "batch_fix": "fix the whole open set in one run before visit 1's counted pass"}
+        go = MD.decide_ingame(cfg, {}, f, r, lambda d, *w: said.append((d,) + w), 0.0, (True, "acct"), 1, ["rm-drive"],
+                              None)
+        return go, [x[0] for x in said], r, said
+    go, ds, r, said = tick_([look, tick])
+    beside = (go is False and ds == ["batch_fix"] and r.get("open_set") == ["early look fault 1",
+                                                                          "RIMMANDRAKE_FIX_WMOD_FLOW_ZERO"]
+              and "rm-drive" in said[0][1] and "do not deploy" in said[0][-1])
+    nothing = [tick_([])[1], tick_([tick])[1], tick_([look], live=("rm-drive", "rm-batch-fix"))[1]]
+    quiet = all("batch_fix" not in d for d in nothing)
+    return beside and quiet, (go, ds, r.get("open_set"), said[:1], nothing)
 
 
 def t_dispatch_exit_not_met_names_the_open_set():
@@ -262,7 +290,7 @@ def t_the_gate_names_the_open_set():
     root = tree(look=LOOKED, visits=2, events=[filed("RIMMANDRAKE_FIX_WMOD_FLOW_ZERO", DRIVE1)])
     nx = M.gate_step(root, MOD).get("next") or ""
     ok = ("RIMMANDRAKE_FIX_WMOD_OPEN_SET_BEFORE_VISIT_TWO" in nx
-          and "early_look" in nx and "RIMMANDRAKE_FIX_WMOD_FLOW_ZERO" in nx)
+          and "early look fault 1" in nx and "RIMMANDRAKE_FIX_WMOD_FLOW_ZERO" in nx)
     return ok, nx[:400]
 
 
@@ -315,6 +343,7 @@ def main():
         t_a_met_exit_waits_on_the_open_set,
         t_dispatch_batch_fix_launches_no_visit,
         t_dispatch_exit_not_met_names_the_open_set,
+        t_a_look_fault_beside_a_live_driver_starts_the_fix,
         t_batch_fix_steward_kind_and_name,
         t_road_back_from_in_game_one_fixer_takes_all,
         t_one_fixer_books_every_item,
