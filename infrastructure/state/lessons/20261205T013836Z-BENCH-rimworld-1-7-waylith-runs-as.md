@@ -1,0 +1,3 @@
+RimWorld 1.7 (Waylith) runs as RimWorld.exe and holds no RimWorldWin64.exe and no RimWorldWin64_Data. A process check, a tasklist filter or a Managed path that names only the 1.6 names reads 'no game' or 'no assembly' on a 1.7 game, with no error. Ask game_instance.games() (both exes) or telemetry host.game_pids(); find assemblies through game_paths.game_data(). The 2026-12-04 census fixed nine readers of this kind (deploy guards, rimbridge markers, telemetry, the Harmony lint).
+item: RIMMANDRAKE_CENSUS_RESIDUAL_ONE_SIX_IN_EVERY_AREA_HE_ASKED
+home: skills/rimworld-modding/references/traps-tooling.md
