@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_account_kill_carry_on.py",
+  "seconds": 10,
+  "inputs": [
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/stop_resume.py"
+  ],
+  "_why": "account-switch kills carried on at once (RIMMANDRAKE_FIX_ACCOUNT_SWITCH_KILLED_RUNS_GET_NO_CONTINUATION)"
+}

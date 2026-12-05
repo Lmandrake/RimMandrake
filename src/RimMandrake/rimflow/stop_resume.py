@@ -9,9 +9,11 @@ a hand relaunched it at 05:57). Forensics: D:\\ClaudeWork\\rimmandrake\\conducto
   scan    read-only: each killed run on a stop and what the sweep would do with it
   sweep   resume each one (the same session when its transcript is there, else its saved brief plus a note), park it
           while no account has headroom (the plan's newest pass is soft, stop or stopped), mark one already relaunched
-  kick    scan, and start `sweep` as its own unit when there is work (account_actuator.check calls this every pass)
+  kick    scan, and start `sweep` as its own unit when there is work (account_actuator.check calls this every pass;
+          a killed run's return step calls it for that run at once, detached_helper.kick_stop_resume)
 
-A run is resumed when detached_helper.killed() says it was killed (a run that wrote its result never is), its end
+A run is resumed when detached_helper.killed() says it was killed (a run that wrote its result never is, nor one that
+`pipe stop --kill` killed: detached_helper.stop_resume_may_carry), its end
 falls on a stop (or it has no end and a stop came after its launch), no later run of its item exists, its item is
 still open, it is not the maturation tick's (that tick retries the runs in its own books,
 RIMMANDRAKE_RETRY_RUN_KILLED_BY_ACCOUNT_SWITCH_CYCLE_KEPT) and its return step is done. A note never states spend,
@@ -287,8 +289,8 @@ def classify(rec, stops, siblings, ctx, now):
     if rec.get("resumed_by") or rec.get("resume_gave_up") or rec.get("resume_refused"):
         return None
     st = rec.get("status")
-    if st == "finished" and not str(rec.get("result") or "").startswith("killed"):
-        return None
+    if st == "finished" and not DH.stop_resume_may_carry(rec.get("result")):
+        return None     # it ended, or `pipe stop --kill` killed it: his or the Conductor's kill is never carried on
     if st not in ("finished", "running", "launching"):
         return None
     stop = on_stop(rec, stops)

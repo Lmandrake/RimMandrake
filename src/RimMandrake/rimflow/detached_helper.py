@@ -1207,9 +1207,11 @@ def land_borrowed_transcripts(rec, runner=subprocess.run, busy=None, root=None, 
 
 
 def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None, publish_ledger=True, root=None, log_path=None,
-                 scan=None, cgroup_of=None):
+                 scan=None, cgroup_of=None, kicker=None):
     """The run's last step. -> (exit code, text). Gives the pool clone back after landing what can land and bundling the
-    rest; keeps it (exit 1) when a bundle cannot be made. Once per run: a second call changes nothing."""
+    rest; keeps it (exit 1) when a bundle cannot be made. Once per run: a second call changes nothing. A run that
+    stop_resume may carry on (stop_resume_may_carry) has its sweep kicked once the clone is back (kicker: a test's
+    stand-in for kick_stop_resume)."""
     now = now or time.time()
     rec = read_record(unit, root)
     if not rec:
@@ -1232,6 +1234,8 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
     if (busy or clone_busy)(clone):
         return 0, kept_why(rec, "a process is working in it%s" % ("; " + reaped if reaped else ""), root)
     steps = [reaped] if reaped else []
+    carry = stop_resume_may_carry(rec.get("result"), _RL().read_result({"out": rec.get("out") or "",
+                                                                          "err": rec.get("err") or ""}))
 
     # budget: danger=a hung return step holds the clone; longest=289s (the whole return, an upper bound; 1151 return units, user
     # budget: journal, 14 days to 2026-11-24)
@@ -1259,8 +1263,10 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
         told.append(bundle)
         if not publish_ledger:  # its dirty ledger lines ride in the bundle; a note's publish would send them upstream too
             return
-        text = ("DETACHED run %s left work no remote had; its clone %s is bundled at %s and goes back to the pool. NEXT: "
-                "restore it from that bundle (run_store.Effects.restore_bundle) if the work is still wanted." % (unit, clone, bundle))
+        text = ("DETACHED run %s left work no remote had; its clone %s is bundled at %s and goes back to the pool. %s" % (
+            unit, clone, bundle, "If an account switch or a fleet stop killed the run, stop_resume.py carries it on and "
+            "its brief names this bundle: do not restore it by hand." if carry else "NEXT: restore it from that bundle "
+            "(run_store.Effects.restore_bundle) if the work is still wanted."))
         r = run(["python3", os.path.join(clone, "src", "RimMandrake", "rimflow", "cli.py"), "note", item, "--text", text,
                  "--seat", seat, "--why", "detached run clone returned"], "bundle note", 120)
         if r.returncode == 0:
@@ -1289,6 +1295,15 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
     if not kept:
         rec["returned"] = now
     write_record(rec, root)
+    if carry and not kept:     # stop_resume waits for the return: start its sweep now (RIMMANDRAKE_FIX_ACCOUNT_SWITCH_KILLED_RUNS_GET_NO_CONTINUATION)
+        try:
+            steps.append((kicker or kick_stop_resume)(unit, root))
+        except Exception as e:  # noqa: BLE001  the clone is returned; the plan's next pass still kicks the sweep
+            steps.append("stop_resume kick FAILED (%s: %s); the account plan's next pass kicks it" % (type(e).__name__, e))
+        latest = read_record(unit, root)
+        rec = {**rec, **latest} if latest is not None else rec
+        rec["return_steps"] = steps
+        write_record(rec, root)
     try:    # silent, beside the delivery (run_end_class.py); never raises
         import run_end_class as REC
         REC.note_end({"kind": "clone_return", "unit": unit, "item": item, "bundle": bundle, "kept": kept,
@@ -3108,6 +3123,35 @@ def killed(rec, runner=subprocess.run, now=None):
     return ""
 
 
+# what finish says of a kill that stop_resume.py may carry on: on 2026-12-04 at 6:33 PM PST the account switch killed
+# two runs, their lines said only "killed: no result JSON", and the Conductor relaunched both by hand before the sweep
+# of 6:40 PM could (RIMMANDRAKE_FIX_ACCOUNT_SWITCH_KILLED_RUNS_GET_NO_CONTINUATION)
+STOP_RESUME_CARRIES = ("If an account switch or a fleet stop killed it, stop_resume.py carries it on by itself once its "
+                       "clone is returned (a run in the maturation tick's books: that tick): the same session or brief, "
+                       "the same model and budget, its unpublished work named. Do not relaunch it by hand")
+
+
+def stop_resume_may_carry(result, json_result=None):
+    """-> True for an end that stop_resume.py may carry on: a signal kill (result "killed...") with no result JSON that
+    no `pipe stop --kill` made. His or the Conductor's kill is never carried on: mark_killed names the stop in the
+    result (page design/specs/2026-12-05-account-kill-carry-on/boundary.md)."""
+    res = str(result or "")
+    return res.startswith("killed") and "pipe stop" not in res and not isinstance(json_result, dict)
+
+
+def kick_stop_resume(unit, root=None):
+    """At a killed run's return: start stop_resume's sweep for it now, not at the account plan's next pass (up to 5 min
+    later; the Conductor relaunched by hand inside that wait). Never under the plan's HOLD, as the plan's own kick.
+    -> one step line."""
+    import stop_resume as SR
+    if os.path.exists(os.path.join(SR.PLAN_DIR, "HOLD")):
+        return "stop_resume: not kicked (the account plan's HOLD is set)"
+    line = SR.kick(root=root, only=unit)
+    if "nothing owed" in line:      # the switch is logged after the fleet relaunch (up to 600 s): not yet seen
+        line += " now (no account stop logged for it yet; the account plan's passes look again)"
+    return line
+
+
 # budget: danger=a run that another cause killed minutes before an unrelated stop reads as a restart kill; ends no work:
 # budget: a reading window, not a limit (systemd waits at most 90 s per unit at a stop, DefaultTimeoutStopSec)
 SHUTDOWN_S = 300        # a finish this long or less before the previous boot's last journal entry ran at the stop
@@ -3230,8 +3274,10 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
     import spend_talk       # the run's own words may state its spend ("$21.6 of the $30 budget", 2026-11-15)
     text = ("DETACHED run %s ended %s after %d s (model %s). Result: %s. Clone %s."
             % (unit, st, took, rec["model"], INTERRUPTED if capped else (spend_talk.strip(tail) or "-"), rec["clone"]))
+    carry = "" if restart or not stop_resume_may_carry(st, result) else " " + STOP_RESUME_CARRIES + "."
     if restart:
         text += " Killed by a machine restart: %s." % restart
+    text += carry
     clone, seat, item = rec["clone"], rec["seat"], rec["item"]
     cli = os.path.join(clone, "src", "RimMandrake", "rimflow", "cli.py")
     steps = [stop_scope(seat, unit, runner)]     # first: the unit is gone but claude is not
@@ -3299,7 +3345,7 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
     rec["conductor_text"] = None if hush else ("%s on %s (%s seat): %s, %d s, %s weighted tokens%s. %s. Output %s. READ: rimflow show %s.%s"
                              % (unit, item, seat, st, took, unmeasured if tokens is None else "{:,}".format(tokens), resumed,
                                 fulltext.clip(tail, 200, rec["out"]) or "-", rec["out"], item,
-                                (" OWED: " + owed + "." if owed else "") + "".join(" " + x + "." for x in refused)))
+                                (" OWED: " + owed + "." if owed else "") + "".join(" " + x + "." for x in refused) + carry))
     if not hush:
         try:
             path = conductor_line(rec["conductor_text"], now, log_path)
