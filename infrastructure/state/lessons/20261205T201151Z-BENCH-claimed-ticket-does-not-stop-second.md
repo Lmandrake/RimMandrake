@@ -1,0 +1,3 @@
+A claimed ticket does not stop a second run from working the same files: on 2026-12-05 a detached Work Bundle claimed RIMMANDRAKE_MAKE_IGNITION_SMOKE_DRIFT_AND_SIGN_THE_SKY_PALL at 11:50 AM PST and built its fix, while another BENCH run with the owner present built and landed a different design of the same fix at 12:03 PM PST; the bundle's ./publish then refused on conflicts in eight files, and about an hour of work was set aside on a backup branch. Before a long build on a mod file, fetch and read git log origin/main on the files you will change, and again before the build step; a commit there that names your ticket means another run holds the work.
+item: RIMMANDRAKE_MAKE_IGNITION_SMOKE_DRIFT_AND_SIGN_THE_SKY_PALL
+home: skills/clone-landing-commits/SKILL.md
