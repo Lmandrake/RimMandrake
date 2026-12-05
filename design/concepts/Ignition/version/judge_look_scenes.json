@@ -1,7 +1,7 @@
 {
   "mod": "Ignition",
   "version": "0.1.0",
-  "why": "Committed scene contracts for judge_beside.live_look (bars from locked_bars.json and test_table.json; capture rects from walk_stage.json).",
+  "why": "Committed scene contracts for judge_beside.live_look (bars from locked_bars.json and test_table.json; capture rects from walk_stage.json). The four scenes with a station on the walk save IGNITION_0.1.0_WALK_LABELLED (sc_plumes, sc_ash, sc_whole_fire, sc_red_sun) capture that station's rect (visit 2, 2026-12-04: the earlier rects named courts of an older dense layout that no save holds).",
   "scenes": {
     "sc_turning_wind": {
       "bars": [
@@ -110,16 +110,16 @@
         "plumes"
       ],
       "captures": {
-        "hearths_and_breathing": [
-          60,
-          18,
-          36,
-          30
+        "plumes_station": [
+          1,
+          1,
+          40,
+          32
         ]
       },
       "state_reads": [
         "map",
-        "hearths_and_breathing"
+        "plumes_station"
       ]
     },
     "sc_shelter": {
@@ -212,16 +212,16 @@
         "ash"
       ],
       "captures": {
-        "ash_court": [
-          60,
-          58,
-          36,
-          30
+        "ash_station": [
+          65,
+          1,
+          24,
+          26
         ]
       },
       "state_reads": [
         "map",
-        "ash_court"
+        "ash_station"
       ]
     },
     "sc_black": {
@@ -246,16 +246,16 @@
         "red_sun"
       ],
       "captures": {
-        "sun_and_shimmer_court": [
-          102,
-          58,
-          36,
-          30
+        "red_sky_station": [
+          65,
+          55,
+          30,
+          20
         ]
       },
       "state_reads": [
         "map",
-        "sun_and_shimmer_court"
+        "red_sky_station"
       ]
     },
     "sc_shimmer": {
@@ -297,37 +297,16 @@
         "whole_fire"
       ],
       "captures": {
-        "turning_fire_and_wind": [
-          18,
-          18,
-          36,
-          30
-        ],
-        "hearths_and_breathing": [
-          60,
-          18,
-          36,
-          30
-        ],
-        "ash_court": [
-          60,
-          58,
-          36,
-          30
-        ],
-        "settings_and_reload": [
-          18,
-          98,
-          36,
+        "whole_fire_station": [
+          113,
+          1,
+          40,
           30
         ]
       },
       "state_reads": [
         "map",
-        "turning_fire_and_wind",
-        "hearths_and_breathing",
-        "ash_court",
-        "settings_and_reload"
+        "whole_fire_station"
       ]
     }
   }

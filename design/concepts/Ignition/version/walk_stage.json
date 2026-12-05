@@ -56,6 +56,19 @@
         "ash"
       ],
       "look": "A point ash fall drifts east, then north after the turn; a roofed lane beside an exposed one; marked stacks under the fall, grass and a seedling. Let it settle, then sweep to recover the stacks."
+    },
+    {
+      "name": "Red sky",
+      "rect": [
+        65,
+        55,
+        30,
+        20
+      ],
+      "bars": [
+        "red_sun"
+      ],
+      "look": "A broad pall of smoke aloft from about +900 ticks after the save, thick to +4800, then gone; the map has one sky, so the pall warms the sky over every station. Lit water and a shaded water patch stand here as the reference. Decide how red the whole sky should go (Conductor act ct_000614)."
     }
   ]
 }

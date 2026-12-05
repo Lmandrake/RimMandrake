@@ -1,18 +1,22 @@
 {
  "cells": {
   "W1": {
-   "hash": "a7ea9f70224af100a8887859dbdfde7fac96ad4781ec234341b29afc389db5d4",
+   "hash": "1a56be6e4bfecbc34ff7d41a26311445708325e816676c8a562a08e63cff94e2",
    "name": "Whole fire"
   },
   "W2": {
-   "hash": "7ef98385fcf01a0b0f30f3ed71d99cacada0b621201ccd69ae8d4901fb15f8ad",
+   "hash": "aea4b5bab80681c79ba745b8462b9be8bf7d245effeeec91c6759b61ab33e633",
    "name": "Plumes"
   },
   "W3": {
-   "hash": "0061d0dd5720ba3d112bc6f01307e5551c4e4016385f05ac54e3380141f77b82",
+   "hash": "0812e0878ecc7f5eef31443b6aed7fe09587a0564e7df22c4b37e536bb53f4e5",
    "name": "Ash"
+  },
+  "W4": {
+   "hash": "03ac9784c013db9203b99f9c500e27f6a2560c2910c8e05734e104971d77691b",
+   "name": "Red sky"
   }
  },
  "save": "IGNITION_0.1.0_WALK_LABELLED",
- "staged_at": "2026-12-04T10:52:08-08:00"
+ "staged_at": "2026-12-04T16:55:56-08:00"
 }
