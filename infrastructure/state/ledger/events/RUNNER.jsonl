@@ -13602,3 +13602,4 @@
 {"seat":"RUNNER","event":"note","id":"SELFTEST_FIX_EXPLOSIVEKNOCKBACK_GAS_CENSUS_RED_AKSSPD_BUFF","text":"ops_watch: cleared at 2026-12-05T12:38:40Z (testing.red_aksspd now 0)","ts":"2026-12-05T12:39:09Z","tsn":1796474349794864707}
 {"seat":"RUNNER","event":"note","id":"SELFTEST_FIX_EXPLOSIVEKNOCKBACK_LOS_REAL_ZGQI","text":"ops_watch: cleared at 2026-12-05T12:38:40Z (testing.red_szrqvc now 0)","ts":"2026-12-05T12:39:18Z","tsn":1796474358573549381}
 {"seat":"RUNNER","event":"note","id":"SELFTEST_FIX_FLOWWORKS_PIT_DRAW_CENSUS_RED_YRPSMU_FVFT","text":"ops_watch: cleared at 2026-12-05T12:38:40Z (testing.red_yrpsmu now 0)","ts":"2026-12-05T12:39:27Z","tsn":1796474367610903585}
+{"seat":"RUNNER","event":"live","id":"OPS_STEVE_UNSTICK_UNCLAIMED_ETBS_JTIY","result":"kept","detail":"sweep: running again","ts":"2026-12-05T12:48:20Z","tsn":1796474900042299740}
