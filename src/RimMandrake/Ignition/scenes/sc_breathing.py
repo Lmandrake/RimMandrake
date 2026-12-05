@@ -56,6 +56,7 @@ WALK = {"u": (6, 2), "m": (7, 2), "g": (8, 2), "r": (6, 4), "gu": (8, 9), "wu": 
 # A refuge is breathable when its head-height harm is under RM_BreathingRule.AvoidHarm (0.05): the air a pawn's own AI does
 # not leave, where the lungs clear (live pass 1: refuge0 read 0.032, a thin haze down the calm lane; the row read == 0)
 AVOID_HARM = 0.05
+IGNITION_VISIBLE = 0.013   # IgnitionMath.VisibleThreshold: the least head smoke that a pawn breathes as smoke
 # bu stands 12+ cells from the weather bank and the overlap field (b5: at (8,20) their loose puffs gave it a lung dose
 # that BlindSmoke does not give; repair 2026-12-03). The clear lane's pawn stands 10+ cells from the overlap field:
 # open-air puffs pass over lane walls (plan.md: loose puffs pass overhead), and at x 6 it read 0.05 (repair 2026-12-03).
@@ -208,7 +209,7 @@ def _compare(s, rd):
     rd.map_field("gu.cell_hazard", "hazardHead", WALK["gu"])
     rd.read("l.dose", "l", _b("dose"))
     rd.read("cu.warned", "cu", _b("warnedTick"))
-    rd.map_field("diag.wu.cell_smoke", "smokeHead", WALK["wu"])   # diagnostic, no row (b8: wu's dose read 0)
+    rd.map_field("diag.wu.cell_smoke", "smokeHead", WALK["wu"])   # staged_weather_held reads it (b8 and visit 3: wu's dose read 0)
     rd.map_field("diag.wu.cell_hazard", "hazardHead", WALK["wu"])
     rd.map_field("diag.wu.bank_smoke", "smokeHead", (8, 15))
     for k, c in (("u", WALK["u"]), ("ou", WALK["ou"]), ("cu", WALK["cu"])):
@@ -376,6 +377,11 @@ def decide(readings):
              lambda a, b: a >= AVOID_HARM and b >= AVOID_HARM, "u.cell_smoke", "ou.cell_smoke")
     R.staged("staged_held", "u, m, g and ou stand on their exposure cells at the comparison",
              lambda *at: all(_on(a, p) for a, p in zip(at, SMOKE_COMPARED)), *[p + ".at" for p in SMOKE_COMPARED])
+    # visit 3 (2026-12-05, dn_calm_air on ArchBig): wu was read on its start cell (16, 15), 8 cells east of its weather
+    # cell, at the comparison; the bank stood at its cell (0.32) and weather_distress read its dose 0 as a mod FAIL.
+    # Like the other lanes, the weather lane is judged only with its pawn on its exposure cell in the bank's smoke.
+    R.staged("staged_weather_held", "wu stands on its weather-smoke cell at the comparison, and that cell holds the bank's smoke",
+             lambda at, c: _on(at, "wu") and c > IGNITION_VISIBLE, "wu.at", "diag.wu.cell_smoke")
     R.staged("staged_gas", "gu stands on its ToxGas hold at the comparison and the hold's air is harmful",
              lambda at, h: _on(at, "gu") and h >= AVOID_HARM, "gu.at", "gu.cell_hazard")
     R.staged("staged_retreat_held", "r stands in lane 0's refuge in breathable air when its later dose is read",
@@ -417,6 +423,7 @@ def decide(readings):
     _gate(R.rows, ("staged_field", "staged_held"),
           ("smoke_distress", "mask_window", "goggles_eyes", "goggles_not_mask", "overlap_no_double"))
     _gate(R.rows, ("staged_gas",), ("gas_distress",))
+    _gate(R.rows, ("staged_weather_held",), ("weather_distress",))
     _gate(R.rows, ("staged_retreat_held",), ("retreat_dose_falls", "retreat_eases"))
     _gate(R.rows, ("staged_refuge_held",), ("retreat_recovers", "new_episode_warns", "worker_avoids"))
     R.check("clear_worker_keeps", "the clear-air worker had no smoke-induced job change", lambda a: a == -1, "cw.avoid")
@@ -438,13 +445,15 @@ def _good():
               "g.eye": 0.1, "g.dose": 0.55, "l.dose": 0.0, "l.end_dose": 0.0, "bu.dose": 0.0, "ou.dose": 0.62,
               "w.avoid": 700, "w.collapse": -1, "cw.avoid": -1, "cu.dose": 0.0, "cu.eye": 0.0, "cu.stage": 0,
               "cu.warned": -1, "gu.cell_hazard": 0.13, "gu.distress.dose": 0.06, "gu.distress.stage": 1,
-              "r.later.at": (REFUGE_X, WALK["r"][1]), "r.later.air": 0.0})
+              "r.later.at": (REFUGE_X, WALK["r"][1]), "r.later.air": 0.0, "diag.wu.cell_smoke": 0.38})
     g.update({p + ".at": WALK[p] for p in ("u", "m", "g", "gu", "wu", "bu", "ou", "cu")})
     return g
 
 
 GOOD = _good()
 PLANTS = {
+    # weather smoke gives no lung dose to a pawn standing in the bank (wu on its cell)
+    "weather_no_dose": {"wu.dose": 0.0},
     # a smoke-only warning: harmful gas never warns
     "smoke_only_warning": {"gu.warnedTick": -1},
     # a late warning: the letter comes after collapse

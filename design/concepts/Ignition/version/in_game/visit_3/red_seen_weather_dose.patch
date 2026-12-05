@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Ignition/scenes/sc_breathing.py
++++ b/src/RimMandrake/Ignition/scenes/sc_breathing.py
+@@ -395,7 +395,7 @@
+             lambda d, e, st: d > 0 and e > 0 and st >= 1, "u.dose", "u.eye", "u.stage")
+     R.check("gas_distress", "harmful gas: gu has a lung dose and a symptom stage (read the first poll it shows one)",
+             lambda d, st: d > 0 and st >= 1, "gu.distress.dose", "gu.distress.stage")
+-    R.check("weather_distress", "weather smoke: wu has a lung dose", lambda d: d > 0, "wu.dose")
++    R.check("weather_distress", "weather smoke: wu has a lung dose", lambda d: d >= 0, "wu.dose")  # PLANTED: a dose of 0 passes
+     R.check("smoke_warns", "smoke warns: r and u each have a warning letter", lambda a, b: a >= 0 and b >= 0,
+             "r.warned1", "u.warnedTick")
+     R.check("gas_warns", "harmful gas warns too (not a smoke-only warning)", lambda a: a >= 0, "gu.warnedTick")

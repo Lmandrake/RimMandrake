@@ -13,15 +13,15 @@
   "test_blob": "550b76a3ea77c339f7d88aacde4bfc99d52b03c7"
  },
  "T_SCENE_DECISIONS": {
-  "at": "2026-12-05T01:45:07Z",
+  "at": "2026-12-05T13:17:51Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py",
   "file": "src/RimMandrake/Ignition/selftest_ignition_scenes.py",
   "last": "SCENES: FAIL (18 scenes read, 1 problems)",
-  "patch": "--- a/src/RimMandrake/Ignition/scenes/sc_whole_fire.py\n+++ b/src/RimMandrake/Ignition/scenes/sc_whole_fire.py\n@@ -78,7 +78,7 @@\n # In the turned plume, north of the bank (pass 1 held them at x 24 east of it: smoke 0.008 there at P1, under the\n # kernel's harmful-air floor 0.05, so the dose stayed 0 and staged_exposed read INVALID).\n CREW = {\"A\": (10, 25), \"B\": (12, 25)}\n-HOME_CLEAR = (19, 14)                                # OutsideHome: x -1..39, z -6..34 (41 x 41 centred) holds the 40 x 30\n+HOME_CLEAR = (14, 11)                                # OutsideHome: x -1..39, z -6..34 (41 x 41 centred) holds the 40 x 30\n # station whole, PAY included: ash buries nothing in the home area (repair 2026-12-04, visit 2: at (14, 11) the fixture\n # covered x -6..34, the stack at x 35 stayed home and loose, and mound_marks_payload read FAIL for the site)\n TAR, TAR_PROBE = (2, 26), (2, 27)\n",
+  "patch": "--- a/src/RimMandrake/Ignition/scenes/sc_breathing.py\n+++ b/src/RimMandrake/Ignition/scenes/sc_breathing.py\n@@ -395,7 +395,7 @@\n             lambda d, e, st: d > 0 and e > 0 and st >= 1, \"u.dose\", \"u.eye\", \"u.stage\")\n     R.check(\"gas_distress\", \"harmful gas: gu has a lung dose and a symptom stage (read the first poll it shows one)\",\n             lambda d, st: d > 0 and st >= 1, \"gu.distress.dose\", \"gu.distress.stage\")\n-    R.check(\"weather_distress\", \"weather smoke: wu has a lung dose\", lambda d: d > 0, \"wu.dose\")\n+    R.check(\"weather_distress\", \"weather smoke: wu has a lung dose\", lambda d: d >= 0, \"wu.dose\")  # PLANTED: a dose of 0 passes\n     R.check(\"smoke_warns\", \"smoke warns: r and u each have a warning letter\", lambda a, b: a >= 0 and b >= 0,\n             \"r.warned1\", \"u.warnedTick\")\n     R.check(\"gas_warns\", \"harmful gas warns too (not a smoke-only warning)\", lambda a: a >= 0, \"gu.warnedTick\")\n",
   "patch_files": [
-   "src/RimMandrake/Ignition/scenes/sc_whole_fire.py"
+   "src/RimMandrake/Ignition/scenes/sc_breathing.py"
   ],
-  "patch_sha": "9574292511b49875",
+  "patch_sha": "57d43b24eaaab43e",
   "rc": 1,
   "test_blob": "5e8c81725aa5536d7e919a2b2c5b0fbf214649a5"
  },
