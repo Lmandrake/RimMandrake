@@ -551,9 +551,14 @@ def ledger_one(rec):
     job, res = rec["job"], rec["result"]
     if rec.get("fault_window"):
         res = dict(res, fault_window=rec["fault_window"])
-    if S.is_checks(job) and not job.get("item"):
-        return {"skipped": "a checks job with no item: its verdicts are its visit's rows"}
-    if S.is_proofs(job) or S.is_checks(job):
+    checks = S.is_checks(job)
+    if checks or S.is_proofs(job):
+        if rec.get("repeat_stop"):
+            err = repair(job, res, "repeat: " + rec["repeat_stop"], rec)
+            if err:
+                return {"error": err}
+        if checks and not job.get("item"):
+            return {"skipped": "a checks job with no item: its verdicts are its visit's rows"}
         return ingest_proofs(job, res)
     item, att = job.get("item"), res["attempt"]
     lane = lane_finding(job, res)

@@ -224,6 +224,15 @@ def t_ticket():
         check(len(got) == 1 and got[0].startswith("repeat: REFUSED/LOAD: "), "one-ticket-for-one-cause: ingest files the stop's cause, and only a stop's (%r)" % got)
 
 
+    ticket_roundtrip(I, job)
+    ticket_roundtrip(I, checks_job)
+
+
+def checks_job(n, mod="Mock"):
+    return dict(job(n, mod), selector={"checks": ["sc_a"]}, profile="tier:flowworks")
+
+
+def ticket_roundtrip(I, make_job):
     with Rig() as r, tempfile.TemporaryDirectory(prefix="lane_stop_ledger_") as tmp:
         ledger = os.path.join(tmp, "events.jsonl")
         open(ledger, "w").close()
@@ -236,11 +245,11 @@ def t_ticket():
             check(parent.returncode == 0, "one-ticket-for-one-cause: fixture parent filed: %s" % parent.stderr)
             if parent.returncode:
                 return
-            r.finish(B, job(1), res())
-            first = r.finish(B, job(2, "Other"), dict(res(note=NOTE % 88), attempt="first-stop.a1"))
-            r.finish(B, job(3), res("DONE", None, ""))
-            r.finish(B, job(4), res(note=NOTE % 901))
-            second = r.finish(B, job(5, "Other"), dict(res(note=NOTE % 902), attempt="second-stop.a1"))
+            r.finish(B, make_job(1), res())
+            first = r.finish(B, make_job(2, "Other"), dict(res(note=NOTE % 88), attempt="first-stop.a1"))
+            r.finish(B, make_job(3), res("DONE", None, ""))
+            r.finish(B, make_job(4), res(note=NOTE % 901))
+            second = r.finish(B, make_job(5, "Other"), dict(res(note=NOTE % 902), attempt="second-stop.a1"))
             check(first.get("repeat_stop") and first.get("repeat_stop") == second.get("repeat_stop"),
                   "one-ticket-for-one-cause: distinct stops carry the same normalized cause")
             outcomes = [I.ingest_one(first)]
@@ -256,8 +265,8 @@ def t_ticket():
             notes = [ev["id"] for ev in events if ev.get("event") == "note"
                      and second["result"]["attempt"] in ev.get("text", "")]
             check(not any(out.get("error") for out in outcomes) and len(spawns) == 1 and notes == spawns,
-                  "one-ticket-for-one-cause: the later stop notes the original repair (%r, %r, %r)"
-                  % (spawns, notes, outcomes))
+                  "one-ticket-for-one-cause: %s later stop notes the original repair (%r, %r, %r)"
+                  % (make_job.__name__, spawns, notes, outcomes))
 
 
 # One scene proves several promises; each promise's name is the test that proves it (boundary_check.py).
