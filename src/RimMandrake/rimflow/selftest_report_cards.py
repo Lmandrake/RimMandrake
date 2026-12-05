@@ -1747,6 +1747,81 @@ def t_program_live_look_takes_the_picture_in_the_held_game():
               "the program takes, stamps, fences and sends the named game's fresh capture")
 
 
+def t_live_look_reads_every_thing_of_a_crowded_station():
+    """A station that holds more things than the tool's default cap is read whole. The fake answers as
+    jawa/list_things does: `limit` things at most (200 when the caller names none), and isCompleteList false when it
+    cut the list. Seen live 2026-12-04: a burning grass bank held 774 things and the look stopped before any judge."""
+    asked = []
+
+    class Bridge:
+        def __init__(self, held):
+            self.held = held
+
+        def call(self, tool, args):
+            if tool != "jawa/list_things":
+                return {"success": True}
+            asked.append(dict(args))
+            limit = max(1, int(args.get("limit", 200)))
+            return {"success": True, "things": [{"id": "T%d" % i} for i in range(min(limit, self.held))],
+                    "countMatched": self.held, "isCompleteList": self.held <= limit}
+
+    contract = {"bars": ["B1"], "captures": {"station": [113, 1, 40, 30]}}
+    read = {}
+    for held in (3, 774):
+        live = JB.LiveEvidence(_TMP, MOD, "b", contract, _TMP, Bridge(held), "fixture")
+        try:
+            read[held] = len(live.read_state("station")["things"])
+        except JB.CouldNotLook as exc:
+            read[held] = "could not look: %s" % exc
+
+    class Cut(Bridge):      # a tool that still cuts the list is never read as the whole station
+        def call(self, tool, args):
+            answer = Bridge.call(self, tool, args)
+            return dict(answer, isCompleteList=False) if tool == "jawa/list_things" else answer
+
+    try:
+        JB.LiveEvidence(_TMP, MOD, "b", contract, _TMP, Cut(774), "fixture").read_state("station")
+        cut = "read"
+    except JB.CouldNotLook:
+        cut = "could not look"
+    return ok(read == {3: 3, 774: 774} and cut == "could not look"
+              and all(a.get("rect") == "113,1,40,30" and a.get("includePawns") is True for a in asked),
+              "the live look reads every thing of a crowded station, and a cut list stops it: %s, cut list %s"
+              % (read, cut))
+
+
+def t_live_look_fingerprint_ignores_the_call_envelope():
+    """The bridge stamps every reply with its own operation id and duration. A paused game read twice has one
+    fingerprint; a thing that changed gives another. Seen live 2026-12-04: two looks on a paused game were voided as
+    'live state moved during look (tick 2600->2600)', and only the operation id and DurationMs differed."""
+    serial = []
+
+    class Bridge:
+        def __init__(self):
+            self.things = [{"id": "Fire1", "x": 5, "z": 5}]
+
+        def call(self, tool, args):
+            serial.append(tool)
+            answer = {"success": True, "operation": {"OperationId": "op_%d" % len(serial), "DurationMs": len(serial) % 7}}
+            if tool == "jawa/list_things":
+                answer.update(things=list(self.things), isCompleteList=True)
+            if tool == "jawa/map_info":
+                answer.update(mapBiome="fixture", sizeX=10)
+            return answer
+
+    bridge = Bridge()
+    contract = {"bars": ["B1"], "captures": {"station": [1, 1, 4, 4]}}
+    with patch.object(JB.LiveEvidence, "identity", return_value=("fixture-build", "fixture-list")):
+        live = JB.LiveEvidence(_TMP, MOD, "b", contract, _TMP, bridge, "fixture")
+        first, second = live.scene_fingerprint(), live.scene_fingerprint()
+        bridge.things = [{"id": "Fire1", "x": 5, "z": 6}]
+        moved = live.scene_fingerprint()
+        state = live.read_state("station")
+    return ok(first == second and moved != first and "operation" not in state and state.get("things") == bridge.things,
+              "the live look's fingerprint ignores the reply envelope and still sees a moved thing: same %s, moved %s"
+              % (first == second, moved != first))
+
+
 def t_live_look_refuses_stale_xml_and_accepts_the_loaded_commit():
     import build_match as BM
     import game_instance as GI
@@ -3489,6 +3564,8 @@ def main(argv=None):
              t_live_judge_launch_seals_its_look,
              t_repaired_check_look_reads_the_two_published_runs,
              t_program_live_look_takes_the_picture_in_the_held_game,
+             t_live_look_reads_every_thing_of_a_crowded_station,
+             t_live_look_fingerprint_ignores_the_call_envelope,
              t_live_look_refuses_stale_xml_and_accepts_the_loaded_commit,
              t_live_builder_reloads_under_one_unit,
              t_publish_reads_the_judges_room_and_file_hold,

@@ -2532,6 +2532,9 @@ def deployed_commit(root, mod, commit, folder, started):
     return "sha256:" + digest.hexdigest()
 
 
+EVERY_THING = 1_000_000     # more things than a capture rect can hold: the cap of jawa/list_things, lifted
+
+
 class LiveEvidence:
     """The builder's foreground reader keeps the unit's lock and takes evidence from the committed scene contract."""
 
@@ -2604,12 +2607,21 @@ class LiveEvidence:
         return self.call("rimworld/get_game_info").get("ticksGame")
 
     def read_state(self, name):
+        """One state read of the scene contract, without the reply's `operation` (the bridge's own id and duration of
+        that call, new in every reply): the read is evidence of the game, and the fingerprint of a paused game is one."""
+        row = dict(self._read_state(name))
+        row.pop("operation", None)
+        return row
+
+    def _read_state(self, name):
         if name == "map":
             return self.call("jawa/map_info")
         if name not in self.contract["captures"]:
             raise CouldNotLook("no capture rect named %s in this scene" % name)
+        # the tool returns 200 things when the caller names no limit, and a station can hold more (a burning grass bank
+        # held 774, 2026-12-04): name a count that no rect reaches. A list that the tool still cut stops the look below.
         row = self.call("jawa/list_things", rect=",".join(map(str, self.contract["captures"][name])),
-                        includePawns=True)
+                        includePawns=True, limit=EVERY_THING)
         if row.get("isCompleteList") is not True:
             raise CouldNotLook("the things in the capture rect were incompletely read")
         return row

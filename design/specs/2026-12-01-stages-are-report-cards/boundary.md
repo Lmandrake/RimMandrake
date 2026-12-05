@@ -137,6 +137,11 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   at the fork's first turn.
 - **live-look-refuses-stale-xml-and-accepts-the-loaded-commit.** The live look reads the committed deployed bytes,
   the game process and the running mods receipt before taking evidence. XML shipped before game start can count.
+- **live-look-reads-every-thing-of-a-crowded-station.** The live look reads every thing in the station rect, however
+  many the station holds. A list that the tool cut stops the look as COULD NOT LOOK.
+- **live-look-fingerprint-ignores-the-call-envelope.** A state read of the live look carries the game's answer
+  without the bridge's `operation` stamp of that call. Two reads of a paused game give one fingerprint, and a thing
+  that changed gives another.
 - **legacy-stage-path-still-advances.** Running old stage clients retain their launch and advance decisions.
 - **a-readable-exit-does-not-wait-for-settle.** A card whose recorded evidence is complete goes straight to the
   existing program decision. A check that still needs a just-ended run's files waits for settle.
