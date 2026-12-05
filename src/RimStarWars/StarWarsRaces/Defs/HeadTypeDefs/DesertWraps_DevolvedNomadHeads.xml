@@ -30,8 +30,15 @@
      collide with it. -->
 <Defs>
 
+  <!-- Eye and beard placement (DESERT_WRAPS_ART_COMMISSION_1, measured 2026-12-05 on ArchSmall with jawa/pawn_portrait;
+       record design/Jawa/desert_wraps_judging/2026-12-05_heads_round1.md). Eye genes (Genes Expanded Eyes, vanilla
+       Biotech) draw at the body type's eye anchor; in east/west eyeOffsetEastWest replaces that anchor. Value = default
+       anchor + (painted eye - gene eye) / 192 render px per unit, the same for the Male and the Female pawn within 0.002.
+       beardOffsetXEast = our east chin minus the vanilla Male_Average_Normal east chin (jawa/texture_export), in units. -->
   <HeadTypeDef Name="RimMandrake_DevolvedNomadPotBase" Abstract="True">
     <randomChosen>false</randomChosen>
+    <eyeOffsetEastWest>(0.089, 0, 0.264)</eyeOffsetEastWest>
+    <beardOffsetXEast>-0.088</beardOffsetXEast>
     <requiredGenes>
       <li>RSW_Head_DevolvedNomad_Pot</li>
     </requiredGenes>
@@ -49,6 +56,7 @@
 
   <HeadTypeDef Name="RimMandrake_DevolvedNomadRidgedBase" Abstract="True">
     <randomChosen>false</randomChosen>
+    <eyeOffsetEastWest>(0.160, 0, 0.312)</eyeOffsetEastWest>
     <requiredGenes>
       <li>RSW_Head_DevolvedNomad_Ridged</li>
     </requiredGenes>
