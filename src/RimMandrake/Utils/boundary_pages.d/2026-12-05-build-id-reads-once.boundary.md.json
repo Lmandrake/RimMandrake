@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-05-build-id-reads-once/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_build_id_reads_once.py"
+}

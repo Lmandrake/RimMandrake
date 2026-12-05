@@ -32,6 +32,7 @@ Contract: the docstring of acceptance/guard_judge_certificate_accept.py (the fil
 """
 from collections import Counter
 import ast
+import atexit
 import copy
 import datetime
 import hashlib
@@ -71,7 +72,17 @@ def tpath(root, mod):
     return os.path.join(root, "design", "concepts", mod, TABLE)
 
 
-def _file_hash(p):
+# A file's content hash is kept beside its stat stamp, so build_id reads a file again only when the stamp moved. One
+# dry Maturation tick hashed 1,835 mod files (452 MB of textures, art sources and defs) every tick, and the pages that
+# the WSL VM had evicted came back charged to the tick's 1G cgroup (Archmagi 2026-12-05,
+# RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG). The stamps of a clone live in its git dir.
+HASHES_FILE = "rm-content-hashes-v1.json"
+# a stamp younger than this may hide a second write in the same clock tick (git's racy-clean case): never trusted
+RACY_S = 2.0
+_hashes = {}            # the hashes file's path ("" for a root with no git dir) -> {"path", "entries", "dirty"}
+
+
+def _sha256_file(p):
     h = hashlib.sha256()
     with open(p, "rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
@@ -79,22 +90,83 @@ def _file_hash(p):
     return h.hexdigest()
 
 
+def _stamp(st):
+    return [st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns]
+
+
+def _hash_store(root):
+    """-> the stamps of `root`: loaded once per process from its git dir; an unreadable file starts empty (a cache)."""
+    gitdir = os.path.join(root, ".git")
+    path = os.path.join(gitdir, HASHES_FILE) if os.path.isdir(gitdir) else ""
+    store = _hashes.get(path)
+    if store is None:
+        entries = {}
+        if path and os.path.exists(path):
+            try:
+                with open(path, encoding="utf-8") as f:
+                    got = json.load(f)
+                entries = got if isinstance(got, dict) else {}
+            except (OSError, ValueError) as e:      # a torn or unreadable cache is rebuilt by the reads below
+                print("judge_certificate: %s not read (%s: %s); hashing every file" % (path, type(e).__name__, e))
+        store = _hashes[path] = {"path": path, "entries": entries, "dirty": False}
+    return store
+
+
+def flush_hashes():
+    """Write each changed store back, with the entries of files that still exist (also run at process exit)."""
+    for store in list(_hashes.values()):
+        if not (store["path"] and store["dirty"] and os.path.isdir(os.path.dirname(store["path"]))):
+            continue        # nothing changed, or the clone is gone (a fixture removed before exit)
+        keep = {k: v for k, v in store["entries"].items() if os.path.isfile(k)}
+        tmp = "%s.%d.tmp" % (store["path"], os.getpid())
+        try:
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(keep, f, separators=(",", ":"))
+            os.replace(tmp, store["path"])
+            store["dirty"] = False
+        except OSError as e:    # the next process hashes again: slower, never wrong
+            print("judge_certificate: %s not written (%s: %s)" % (store["path"], type(e).__name__, e))
+
+
+atexit.register(flush_hashes)
+
+
+def _file_hash(p, store=None):
+    """-> the sha256 of the file's content; with a store, the kept hash when the file's stat stamp is unchanged."""
+    if store is None:
+        return _sha256_file(p)
+    key = os.path.abspath(p)
+    st = os.stat(key)
+    stamp = _stamp(st)
+    hit = store["entries"].get(key)
+    if isinstance(hit, list) and len(hit) == 2 and hit[0] == stamp:
+        return hit[1]
+    digest = _sha256_file(key)
+    if time.time() - max(st.st_mtime, st.st_ctime) > RACY_S and _stamp(os.stat(key)) == stamp:
+        store["entries"][key] = [stamp, digest]
+        store["dirty"] = True
+    elif store["entries"].pop(key, None) is not None:
+        store["dirty"] = True
+    return digest
+
+
 def build_id(root, paths):
     """-> a hash of the CONTENT of these repo-relative files, in a fixed order; a directory hashes every file under it
     (by its path inside the directory), a missing path hashes as missing. Content, never a time: the same bytes give
-    the same id."""
+    the same id. A file is read only when its stat stamp moved since its last hash (_file_hash's store)."""
     h = hashlib.sha256()
+    store = _hash_store(root)
     for p in sorted(dict.fromkeys(str(x).rstrip("/") for x in paths or [] if x)):
         full = os.path.join(root, p)
         if os.path.isfile(full):
-            h.update(("F %s %s\n" % (p, _file_hash(full))).encode())
+            h.update(("F %s %s\n" % (p, _file_hash(full, store))).encode())
         elif os.path.isdir(full):
             h.update(("D %s\n" % p).encode())
             for d, dirs, files in os.walk(full):
                 dirs[:] = sorted(x for x in dirs if x not in ("bin", "obj", "__pycache__", ".git"))
                 for f in sorted(files):
                     fp = os.path.join(d, f)
-                    h.update(("  %s %s\n" % (os.path.relpath(fp, full), _file_hash(fp))).encode())
+                    h.update(("  %s %s\n" % (os.path.relpath(fp, full), _file_hash(fp, store))).encode())
         else:
             h.update(("M %s\n" % p).encode())
     return h.hexdigest()[:20]
