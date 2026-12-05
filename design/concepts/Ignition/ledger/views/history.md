@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":9564,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932} body_sha256=9ad1b482fe920a0ac0e9fb6e6aa5d7739da845ca1ec403628f726f78b852c40b -->
-# Ignition — mod ledger history (128 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":9564,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672} body_sha256=cabb610aad5e192eaf7a6c1e59100d7b9812f7c098cc5eeed1dd6ad845c098bb -->
+# Ignition — mod ledger history (139 events, merged across shards)
 
 - 2026-12-02T20:23:40Z BACKFILL#1 version.open version v0.1.0: Design Version 0.1.0, locked on 2026-12-01 by pipeline; UNMEASURED of 18 bars met at the lock
 - 2026-12-02T20:23:40Z BACKFILL#2 spend spend v0.1.0: 
@@ -129,3 +129,14 @@
 - 2026-12-04T22:00:57Z DISPATCH#27 run.end run v0.1.0: 
 - 2026-12-04T23:10:37Z DISPATCH#28 lease.grant lease v0.1.0: 
 - 2026-12-04T23:10:37Z DISPATCH#29 run.start run v0.1.0: 
+- 2026-12-04T23:14:28Z HOLDER.run-1796425807#1 lease.renew lease v0.1.0: 
+- 2026-12-04T23:34:41Z HOLDER.run-1796425807#2 lease.renew lease v0.1.0: 
+- 2026-12-04T23:54:38Z HOLDER.run-1796425807#3 lease.renew lease v0.1.0: 
+- 2026-12-05T00:14:38Z HOLDER.run-1796425807#4 lease.renew lease v0.1.0: 
+- 2026-12-05T00:34:40Z HOLDER.run-1796425807#5 lease.renew lease v0.1.0: 
+- 2026-12-05T00:54:40Z HOLDER.run-1796425807#6 lease.renew lease v0.1.0: 
+- 2026-12-05T01:14:41Z HOLDER.run-1796425807#7 lease.renew lease v0.1.0: 
+- 2026-12-05T01:34:42Z HOLDER.run-1796425807#8 lease.renew lease v0.1.0: 
+- 2026-12-05T01:54:42Z HOLDER.run-1796425807#9 lease.renew lease v0.1.0: 
+- 2026-12-05T02:14:44Z HOLDER.run-1796425807#10 lease.renew lease v0.1.0: 
+- 2026-12-05T02:17:20Z HOLDER.run-1796425807#11 session.checkpoint session v0.1.0: 

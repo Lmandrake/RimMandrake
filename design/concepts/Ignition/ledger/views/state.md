@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":9564,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932} body_sha256=7bd930db8115965d8cc218cce705ab85b56f6484767655330dc19259fe0340ec -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":9564,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672} body_sha256=8b4cdf1c31dd6895dffdbb40501e189bcc7b77b74686f78c079a0676700e2d93 -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage in_game · 128 events in 6 shards · reducer 1
-holder lease run-1796425807, token 7, last active 2026-12-04T23:10:37Z
+version 0.1.0 · stage in_game · 139 events in 7 shards · reducer 1
+holder lease run-1796425807, token 7, last active 2026-12-05T02:17:20Z
 holder session 09787bef-65d0-4dde-ba60-d1bbd4b008e9, context 492582 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1796419050, 2026-12-04T21:49:39Z)
-- done: red sky item closed at cc57935b: sky follows the pall cover, broad Overhead pall fixture, ground glow under a bank, sc_red_sun in the walk build; sc_red_sun UNRUN
-- next: narrow the live checks C# declarations (ct_000614 point 2; infrastructure/bundles/WB-mod-Ignition-20261204-211730.md), then the FlowWorks selftest ticket
-- ruled out: exercises.json alone cannot narrow while test-table reads names Source/ whole; no narrowing shrinks visit 2
+## Last checkpoint (HOLDER.run-1796425807, 2026-12-05T02:17:20Z)
+- done: in-game visit 2 on ArchSmall: 17 stage-6 checks PASS; sc_whole_fire SITE repair 4032ad37 (payload out of home area) and fresh reader fix 7dae0914 (sweep started); walk save IGNITION_0.1.0_WALK_LABELLED with Red sky station, untainted; record at 23bc74c3
+- next: a fresh reader that made neither fix reads b7f57b81 once and writes visit_2/fix_reviews.jsonl; then the steward advances to pre_human
+- ruled out: sc_whole_fire mound FAIL is not a mod fault (home-area eligibility, trap ash-burial-keeps-sand-eligibility); the TUNED rerun was a settings-overlay process taint, not the mod
 
 ## Open findings (11)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -99,6 +99,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 128 events (views/history.md; never read whole)
+- the full history: 139 events (views/history.md; never read whole)
 
-cursor: t=2026-12-04T23:10:37Z.1796425837646629716 (modledger.py since --mod Ignition t=2026-12-04T23:10:37Z.1796425837646629716 prints what changed after this packet)
+cursor: t=2026-12-05T02:17:20Z.1796437040749848259 (modledger.py since --mod Ignition t=2026-12-05T02:17:20Z.1796437040749848259 prints what changed after this packet)

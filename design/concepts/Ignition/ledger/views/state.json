@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "61f41c54b724391a3bfbd011ba52e66b2efb27a20146eeccb01f4ed900af3683",
+  "body_sha256": "83c7a1ecef3d7965a5713ed6917406ec62eba8c7fdfbd833c82c21da4edebe24",
   "reducer": 1,
   "shards": {
    "BACKFILL": 52164,
@@ -8,7 +8,8 @@
    "HOLDER.run-1796262080": 2188,
    "HOLDER.run-1796403488": 3713,
    "HOLDER.run-1796416660": 2705,
-   "HOLDER.run-1796419050": 1932
+   "HOLDER.run-1796419050": 1932,
+   "HOLDER.run-1796425807": 3672
   }
  },
  "state": {
@@ -214,11 +215,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1796419050",
-   "done": "red sky item closed at cc57935b: sky follows the pall cover, broad Overhead pall fixture, ground glow under a bank, sc_red_sun in the walk build; sc_red_sun UNRUN",
-   "next": "narrow the live checks C# declarations (ct_000614 point 2; infrastructure/bundles/WB-mod-Ignition-20261204-211730.md), then the FlowWorks selftest ticket",
-   "ruled_out": "exercises.json alone cannot narrow while test-table reads names Source/ whole; no narrowing shrinks visit 2",
-   "ts": "2026-12-04T21:49:39Z"
+   "by": "HOLDER.run-1796425807",
+   "done": "in-game visit 2 on ArchSmall: 17 stage-6 checks PASS; sc_whole_fire SITE repair 4032ad37 (payload out of home area) and fresh reader fix 7dae0914 (sweep started); walk save IGNITION_0.1.0_WALK_LABELLED with Red sky station, untainted; record at 23bc74c3",
+   "next": "a fresh reader that made neither fix reads b7f57b81 once and writes visit_2/fix_reviews.jsonl; then the steward advances to pre_human",
+   "ruled_out": "sc_whole_fire mound FAIL is not a mod fault (home-area eligibility, trap ash-burial-keeps-sand-eligibility); the TUNED rerun was a settings-overlay process taint, not the mod",
+   "ts": "2026-12-05T02:17:20Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -310,7 +311,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 128,
+  "events": 139,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -651,7 +652,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-04T23:10:37Z",
+   "last": "2026-12-05T02:17:20Z",
    "lease": "run-1796425807",
    "released": false,
    "token": 7
@@ -679,7 +680,8 @@
    "HOLDER.run-1796262080",
    "HOLDER.run-1796403488",
    "HOLDER.run-1796416660",
-   "HOLDER.run-1796419050"
+   "HOLDER.run-1796419050",
+   "HOLDER.run-1796425807"
   ],
   "spend_tokens": 0,
   "spend_usd": 0.0,
