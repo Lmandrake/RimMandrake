@@ -75,6 +75,13 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
   step is refused with the fault named; an unreadable one is COULD NOT LOOK.
 - **a-rebuild-runs-on-the-named-game.** Each rebuild step's `--game` names the game that `--game` named, whatever game
   walk_stage.json was written on; walk_stage.json itself is not changed.
+- **an-empty-stage-is-not-ready.** After the load or the rebuild, each station rect is read (jawa/list_things); when
+  every station reads a measured 0 things the stage is NOT READY at step `stations` (a count that was not read decides
+  nothing). Measured 2026-12-05 (Ignition visit 3): the rebuild kept the map that its scene had cleared at the
+  scenario's end, and a judge's look found bare ground at every station.
+- **a-rebuild-keeps-the-save-its-scene-wrote.** A rebuild step `{"load": "<save>"}` loads a save that an earlier step
+  wrote (a scene's mid-run keeper), so the rebuilt keeper is that state; an empty name is refused, and a joint walk
+  refuses a later mod's load step (it would erase the stations of the mods before it).
 - **an-explicit-station-number-stays-in-the-grid-key.** A subset can keep its original station numbers in the grid key.
   The stager refuses a number that is not a positive integer or repeats another station's number.
 - **a-logged-exception-is-found.** The first exception line of the cold load's Player.log is found; a clean log has none.

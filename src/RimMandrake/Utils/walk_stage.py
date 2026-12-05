@@ -156,8 +156,9 @@ def load_config(mod, path=None, root=REPO):
         else:
             for i, s in enumerate(steps):
                 if not isinstance(s, dict) or not ((isinstance(s.get("run"), str) and isinstance(s.get("args", []), list)) or
-                                                   isinstance(s.get("ticks"), int)):
-                    bad.append("rebuild step %d is neither {run, args} nor {ticks}" % i)
+                                                   isinstance(s.get("ticks"), int) or
+                                                   (isinstance(s.get("load"), str) and s["load"].strip())):
+                    bad.append("rebuild step %d is neither {run, args} nor {ticks} nor {load: <save>}" % i)
     if bad:
         raise Stop("config", "%s: %s" % (p, "; ".join(bad)))
     return c
@@ -362,10 +363,12 @@ def joint_config(cfgs, save=None):
         steps = []
         for k, (m, c) in enumerate(cfgs):
             for s in c["rebuild"]["steps"]:
-                if k and any("fresh-map" in str(x) for x in s.get("args") or []):
-                    raise Stop("config", "%s's rebuild step %s makes a fresh map, which would erase the stations of %s; "
+                if k and (any("fresh-map" in str(x) for x in s.get("args") or []) or "load" in s):
+                    raise Stop("config", "%s's rebuild step %s %s, which would erase the stations of %s; "
                                          "name %s first, or stage it without a fresh map" % (
-                                             m, s.get("run"), ", ".join(mods[:k]), m))
+                                             m, s.get("run") or s.get("load"),
+                                             "loads a save" if "load" in s else "makes a fresh map",
+                                             ", ".join(mods[:k]), m))
                 steps.append(dict(s))
         rebuild = {"steps": steps, "save_as": "JOINT_%s_REBUILT" % "_".join(mods)}
     return {"save": save or "JOINT_%s_WALK" % "_".join(mods), "mods": mods, "rebuild": rebuild,
@@ -752,6 +755,18 @@ def _stage(job, call, res, step):
         res["handshake_save"] = hs.get("save")
         if act != "rebuild" and hs.get("save") != job["save"]:
             fail("save", "the bridge reads save %r loaded, not %s" % (hs.get("save"), job["save"]))
+        # a stage whose every station is bare is no walk (Ignition visit 3, 2026-12-05: the rebuild kept the map that its
+        # scene had cleared at the scenario's end, and the judge's look found bare ground at every station)
+        held = {}
+        for s in job["stations"]:
+            got = call("jawa/list_things", rect=",".join(str(int(v)) for v in s["rect"]), includePawns=True, limit=1)
+            held[s["name"]] = got.get("countMatched")
+        res["station_things"] = held
+        if held and all(v == 0 and isinstance(v, int) for v in held.values()):     # a count not read decides nothing
+            fail("stations", "every station is bare (no thing in any station rect): the save holds no staged scene%s" % (
+                "; a rebuild that runs its scene to the end clears it: load the save the scene wrote with a step "
+                "{\"load\": NAME}" if act == "rebuild" else ""))
+        step("stations", "things per station: %s" % held)
         k = call("jawa/kill_hostiles", destroyCorpses=True)
         if k.get("success") is False:
             fail("hostiles", "kill_hostiles refused: %s" % (k.get("message") or k.get("error")))
@@ -833,6 +848,12 @@ def _rebuild(job, call, step, fail):
         if "ticks" in s:
             call("rimworld/step_game_ticks", ticks=int(s["ticks"]))
             step("rebuild", "%d ticks" % s["ticks"])
+            continue
+        if "load" in s:                 # the save a scene step wrote mid-run (a scene clears its stations at its end)
+            r = call("rimworld/load_game_ready", saveName=s["load"])
+            if r.get("success") is False:
+                fail("rebuild", "load_game_ready %s refused: %s" % (s["load"], r.get("message") or r.get("error")))
+            step("rebuild", "loaded %s" % s["load"])
             continue
         argv = [sys.executable, os.path.join(job["repo"], s["run"])] + [a.replace("{out}", job["out"]) for a in s.get("args", [])]
         try:

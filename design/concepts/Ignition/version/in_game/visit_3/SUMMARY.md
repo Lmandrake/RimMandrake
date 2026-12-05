@@ -50,31 +50,50 @@ All 17 stage-6 checks: PASS [measured]. Run folders: `D:\ClaudeWork\rimmandrake\
 - **sc_air_and_escape** (unrun.jsonl): removed from the test table at aa666b93; sc_black and sc_whole_fire decide its
   rows. No row is owed.
 
-## Pipeline defect fixed in this run
+## Pipeline defects fixed in this visit
 
 - RIMMANDRAKE_RUN_WALK_REBUILD_ON_NAMED_GAME_NOT_PINNED: walk_stage.py ran walk_stage.json's rebuild step on its
   pinned `--game ArchSmall` while the walk was staged on ArchBig (NO_GAME). Fix cfa07d48cede (on_game; promise
   a-rebuild-runs-on-the-named-game; test red before, green after); its fresh reader added a CLI-level test 2e7ea6fc0b9.
+- The exit's scene verdict reader read sc_breathing's rerun on its repaired scene as another build (NO VALID RUN):
+  fixed at ac2c236fb2c (`maturation.ledger_build`, promise exit-reads-a-repaired-scene-at-its-repair-commit, test red on
+  the parent with the exact reason, green on the fix); its fresh reader found the code sound and closed a test gap at
+  9a85facb07 (the old run is asserted to read OTHER BUILD).
+- walk_stage.py's rebuild kept a bare map: it ran walk_turn_north.py to the end of its scenario, which clears every
+  station, and saved that state as IGNITION_0.1.0_WALK_REBUILT_20261205_054836 (measured: the stage map held 4 steam
+  geysers and nothing else; the first judge look on it found bare ground). Fixed in this continuation: a stage whose
+  every station reads 0 things is NOT READY at step `stations`, and a rebuild step `{"load": "<save>"}` keeps the save
+  that the scene wrote (Ignition's walk_stage.json now loads IGNITION_0.1.0_WALK after the scene run). Tests
+  an-empty-stage-is-not-ready and a-rebuild-keeps-the-save-its-scene-wrote, red on the parent and green on the fix;
+  the guard read live on ArchBig (Whole fire 419, Plumes 76, Ash 26, Red sky 4 things).
 
 ## The walk save
 
-`C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\IGNITION_0.1.0_WALK_REBUILT_20261205_054836.rws`
-on ArchBig (rebuilt on this build by walk_stage.py; 4 stations captured; tick 13923). ArchBig's Saves folder was backed
-up first (`D:\ClaudeWork\backups\archbig_saves_20261205_ign_v3`). walk_stage reads NOT READY for one reason that is not
-Ignition's: EnvironmentalHazards' gnaw job throws on wild Krannocks under 1.7 (filed
-RIMMANDRAKE_FIX_KRANNOCK_GNAW_JOB_NRE_ON_ONE_SEVEN), so the save is not yet renamed to IGNITION_0.1.0_WALK_LABELLED and
-no look cells were recorded.
+`C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\IGNITION_0.1.0_WALK_LABELLED.rws`
+on ArchBig (RimWorld 1.7.5028, the Ignition small list, mod d51d4b67e6e). It is IGNITION_0.1.0_WALK, which
+walk_turn_north.py wrote at tick 603 during the rebuild of 05:49 PST on this build, loaded and given its four sign
+books (W1 Whole fire, W2 Plumes, W3 Ash, W4 Red sky; each "new since your last look": he has not walked Ignition),
+then saved at tick 603. walk_twins: 4 station signs, 0 aftermath. Look cells recorded
+(`design/concepts/Ignition/look_cells/IGNITION_0.1.0_WALK_LABELLED.json`). Grid key: `grid_key.md` beside this page.
+`walk_stage.py Ignition --game ArchBig` reads READY on it (captures
+`D:\ClaudeWork\rimmandrake\showings\walk_stage_Ignition_20261205_065438`, looked at: each station shows its start state).
+Backups first: the two Ignition saves and visit 2's sign sidecar in the agent store
+`backups/archbig_ignition_walk_20261205_v3b`; visit 2's labelled save on ArchBig was renamed
+IGNITION_0.1.0_WALK_LABELLED_visit2.rws. The bare REBUILT save is not his walk.
 
 ## The fresh judge's look
 
-Not run: `judge_beside.py look Ignition live_game --scene sc_plumes_big_fire` refused at its mod-built gate
-(build_state.md older than 3665499ad7). The page must be read by a run that did not write the batch fix; this session
-wrote it. Filed RIMMANDRAKE_READ_IGNITION_BUILD_STATE_SINCE_BATCH_FIX. The plumes bar is decided by sc_plumes (23/23).
+- LOOK-Ignition-live_game-1-bb541c on the bare REBUILT save at +2600: REFUSE (plumes: "these captures contain no smoke
+  at all"; countMatched 0 at both captures). The fault was the save (SITE: no scene in it), not the mod.
+- LOOK-Ignition-live_game-2-0dce60 on IGNITION_0.1.0_WALK at +2600 (tick 2603, ArchBig, commit 052edeca6a): PASS on
+  plumes ("The TarSmoke fixture at (21,6) is a dark charcoal bank, clearly darker and denser than any other smoke in the
+  frame ... whitish-grey smoke covers the 255-cell grass fire and spreads north past the colonists ... No smoke lies
+  south of the fire, so the downwind direction is clear"). Both records: `version/judge_looks/verdicts.jsonl`.
 
 ## Strange things
 
-Six rows in `strange.jsonl`: two filed (the Krannock exception; the build_state read), four explained (the apparel
-faction log lines from staging, the wu staging, the walk rebuild game, the 1.7 game build).
+Seven rows in `strange.jsonl`: two filed (the Krannock exception, whose cause is now noted on its item; the build_state
+read, since done at 137835322f4), five explained.
 
 ## What the reader says
 
@@ -92,6 +111,6 @@ script had written the scenario's MOD FAILURE on every member.
 ```
 ingame_rows: {sc_turning_wind: pass, sc_fire_edge: pass, sc_embers: pass, sc_fire_weather: pass, sc_fire_orders: pass, sc_hot_wall: pass, sc_plumes: pass, sc_shelter: pass, sc_breathing: pass, sc_cover: pass, sc_fan: pass, sc_blast: pass, sc_ash: pass, sc_black: pass, sc_red_sun: pass, sc_shimmer: pass, sc_settings: pass}
 strange_open: 0
-savegame: C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\IGNITION_0.1.0_WALK_REBUILT_20261205_054836.rws
-exit_met: false
+savegame: C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\IGNITION_0.1.0_WALK_LABELLED.rws
+exit_met: true
 ```

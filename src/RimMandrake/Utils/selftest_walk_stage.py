@@ -317,6 +317,80 @@ def t_a_composed_mod_deploys_through_its_compose():
           ign is not None and ign[:2] == ["--compose", "biomes"]
           and "--with" in ign and "Ignition" in ign and "GimmeSomeSlack" in ign, str(ign))
 
+class _Stop(Exception):
+    pass
+
+
+def _fake_game(things_per_rect, saved, loaded, stop_at="jawa/kill_hostiles"):
+    """-> call(tool, **kw) for walk_stage._stage: a game that loads and saves, holds things_per_rect[rect] things in
+    each station rect, and stops the stage at stop_at (the steps after the stage check are tested elsewhere)."""
+    def call(tool, **kw):
+        if tool == stop_at:
+            raise _Stop()
+        if tool == "rimworld/load_game_ready":
+            loaded.append(kw.get("saveName"))
+            return {"success": True}
+        if tool == "rimworld/save_game":
+            saved.append(kw.get("saveName"))
+            return {"success": True}
+        if tool == "jawa/companion_handshake":
+            return {"game": {"programState": "Playing", "save": loaded[-1] if loaded else None}}
+        if tool == "jawa/list_things":
+            n = things_per_rect.get(kw.get("rect"), 0)
+            return {"success": True, "countMatched": n, "isCompleteList": True, "things": [{"def": "Wall"}] * n}
+        return {"success": True}
+    return call
+
+
+def _run_stage(job, call):
+    res, steps = {"steps": []}, []
+    try:
+        W._stage(job, call, res, lambda name, what: steps.append(name))
+    except _Stop:
+        res["reached"] = "hostiles"
+    return res
+
+
+def t_an_empty_stage_is_not_ready():
+    # Ignition visit 3 (2026-12-05): the rebuild ran walk_turn_north.py to the end of its scenario, which clears the
+    # stations, and kept that bare map as IGNITION_0.1.0_WALK_REBUILT; the judge's look found bare ground at every station
+    st = [{"name": "a", "rect": [1, 1, 10, 10]}, {"name": "b", "rect": [20, 1, 10, 10]}]
+    job = {"do": "stage", "action": "load", "save": "WALK", "stations": st, "mod": "M"}
+    bare = _run_stage(job, _fake_game({}, [], []))
+    one = _run_stage(job, _fake_game({"1,1,10,10": 3}, [], []))
+    check("an_empty_stage_is_not_ready",
+          bare.get("ok") is False and bare.get("step") == "stations" and "reached" not in bare
+          and one.get("reached") == "hostiles", "bare=%s one=%s" % (bare, one))
+
+
+def t_a_rebuild_keeps_the_save_its_scene_wrote():
+    # a rebuild step {"load": NAME} loads the save the scene itself wrote mid-run (walk_turn_north's EARLY_LOOK save at
+    # +600), so the keeper is that state and not the cleared map at the scenario's end
+    st = [{"name": "a", "rect": [1, 1, 10, 10]}]
+    saved, loaded = [], []
+    job = {"do": "stage", "action": "rebuild", "save": None, "stations": st, "mod": "M", "save_as": "WALK_REBUILT_1",
+           "repo": HERE, "out": tempfile.mkdtemp(), "rebuild": {"steps": [{"load": "WALK_EARLY"}]}}
+    res = _run_stage(job, _fake_game({"1,1,10,10": 3}, saved, loaded))
+    shutil.rmtree(job["out"], ignore_errors=True)
+    check("a_rebuild_keeps_the_save_its_scene_wrote",
+          loaded == ["WALK_EARLY"] and res.get("reached") == "hostiles", "loaded=%s res=%s" % (loaded, res))
+    d = tempfile.mkdtemp()
+    try:
+        p = os.path.join(d, "walk_stage.json")
+        cfg = {"save": "S", "stations": [{"name": "a", "rect": [1, 2, 3, 4]}],
+               "rebuild": {"steps": [{"run": "x.py", "args": []}, {"load": "S_EARLY"}], "save_as": "R"}}
+        json.dump(cfg, open(p, "w"))
+        check("a_load_step_is_a_good_config", raises_stop(W.load_config, "M", p) is None)
+        json.dump(dict(cfg, rebuild={"steps": [{"load": ""}], "save_as": "R"}), open(p, "w"))
+        check("an_empty_load_step_is_refused", raises_stop(W.load_config, "M", p) is not None)
+    finally:
+        shutil.rmtree(d)
+    other = {"save": "T", "stations": [{"name": "b", "rect": [50, 2, 3, 4]}],
+             "rebuild": {"steps": [{"run": "y.py", "args": []}], "save_as": "R2"}}
+    e = raises_stop(W.joint_config, [("O", other), ("M", cfg)])
+    check("a_later_load_step_in_a_joint_walk_is_refused", e is not None and "M" in e.why, str(e))
+
+
 
 def main():
     for t in (t_a_missing_mod_is_named, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
@@ -325,7 +399,8 @@ def main():
               t_the_model_watch_can_see, t_the_model_watch_can_read_processes_without_proc,
               t_no_step_names_a_model_door, t_the_acceptance_verdict_needs_every_row,
               t_an_unknown_game_is_refused_by_name, t_a_station_past_the_map_edge_is_clamped,
-              t_a_composed_mod_deploys_through_its_compose, t_a_rebuild_runs_on_the_named_game):
+              t_a_composed_mod_deploys_through_its_compose, t_a_rebuild_runs_on_the_named_game,
+              t_an_empty_stage_is_not_ready, t_a_rebuild_keeps_the_save_its_scene_wrote):
         t()
     print("selftest_walk_stage: %s (%d fail)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0
