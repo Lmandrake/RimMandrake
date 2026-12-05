@@ -1,0 +1,21 @@
+# slow_child_start.py, 2026-12-04 22:58 PST, SteveDesktop; base = selftest_treecheck_slots.py at fbf669a84e
+## on the base selftest (exit 1)
+== real
+FAIL a-check-under-a-held-slot-never-waits-again: a child of a holder passed in 2.53 s
+RED
+== plant
+FAIL a-check-under-a-held-slot-never-waits-again: a child of a holder passed in 5.14 s
+RED
+WRONG: real RED, plant held-env-ignored RED, under a 2.5 s child start
+## on the fix (exit 0)
+== real
+ok   a-check-under-a-held-slot-never-waits-again: sanity: the holder took the slot ([(1796453674.540127, 'asked', 'H'), (1796453674.541155, 'in', 'H')])
+ok   a-check-under-a-held-slot-never-waits-again: sanity: the holder held until the child ended
+ok   a-check-under-a-held-slot-never-waits-again: a child of a holder entered while the slot was held, and never waited (entered: True; said: '')
+GREEN
+== plant
+ok   a-check-under-a-held-slot-never-waits-again: sanity: the holder took the slot ([(1796453679.922841, 'asked', 'H'), (1796453679.923847, 'in', 'H')])
+ok   a-check-under-a-held-slot-never-waits-again: sanity: the holder held until the child ended
+FAIL a-check-under-a-held-slot-never-waits-again: a child of a holder entered while the slot was held, and never waited (entered: False; said: 'publish: waiting 0 s for a tree-check slot, 0 ahead, 1 running (pid 1162319); the tree checks start when one frees')
+RED
+OK: real GREEN, plant held-env-ignored RED, under a 2.5 s child start

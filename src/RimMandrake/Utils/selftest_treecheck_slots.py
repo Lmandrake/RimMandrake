@@ -89,9 +89,9 @@ def check(ok, what):
         FAILS.append(what)
 
 
-def drive(root, n, name, hold, log, **kw):
+def drive(root, n, name, hold, log, out=subprocess.PIPE, **kw):
     return subprocess.Popen([sys.executable, "-c", DRIVER, UNDER, root, str(n), name, str(hold), log],
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, **kw)
+                            stdout=out, stderr=subprocess.STDOUT, text=True, **kw)
 
 
 def events(log):
@@ -350,16 +350,40 @@ def t_one_publish_holds_one_slot_across_both_checks(tmp):
 
 
 def t_a_check_under_a_held_slot_never_waits_again(tmp):
-    root, log = os.path.join(tmp, "gate"), os.path.join(tmp, "nest.log")
-    holder = drive(root, 1, "H", 3.0, log)
-    time.sleep(0.4)
-    env = dict(os.environ, **{TS.HELD_ENV: str(holder.pid)})
-    t0 = time.time()
-    child = drive(root, 1, "C", 0.0, log, env=env)
-    child.communicate(timeout=time_budget.CALL_S)
-    took = time.time() - t0
-    holder.communicate(timeout=time_budget.CALL_S)
-    check(took < 2.0, "a-check-under-a-held-slot-never-waits-again: a child of a holder passed in %.2f s" % took)
+    """Read from the slot events, never from elapsed time: a child's interpreter start under load took 4.16 s on a
+    correct gate while a child that waited read 2.63 s (RIMMANDRAKE_REPAIR_TREECHECK_SLOT_TIMING_FALSE_RED_UNDER_LOAD).
+    A gate that queues says "waiting" on its first try, so a child that never said it and entered while the holder
+    still held never waited."""
+    root, log, out = (os.path.join(tmp, n) for n in ("gate", "nest.log", "child.out"))
+    holder = drive(root, 1, "H", float(time_budget.CALL_S), log)   # held until the child decides; ended below
+    child = None
+    try:
+        end = time.monotonic() + time_budget.CALL_S                # a hang guard only: each wait ends on an event
+        while not any(k == "in" and n == "H" for _t, k, n in events(log)) and holder.poll() is None \
+                and time.monotonic() < end:
+            time.sleep(0.05)
+        check(any(k == "in" and n == "H" for _t, k, n in events(log)),
+              "a-check-under-a-held-slot-never-waits-again: sanity: the holder took the slot (%r)" % events(log))
+        env = dict(os.environ, **{TS.HELD_ENV: str(holder.pid)})
+        with open(out, "w") as f:
+            child = drive(root, 1, "C", 0.0, log, out=f, env=env)
+        while child.poll() is None and "waiting" not in open(out).read() and time.monotonic() < end:
+            time.sleep(0.05)
+        holding = holder.poll() is None
+    finally:
+        for p in (child, holder):
+            if p is not None and p.poll() is None:
+                p.kill()
+            if p is not None:
+                p.communicate(timeout=time_budget.CALL_S)
+    said = open(out).read()
+    evs = events(log)
+    c_in = [t for t, k, n in evs if k == "in" and n == "C"]
+    h_out = [t for t, k, n in evs if k == "out" and n == "H"]
+    check(holding, "a-check-under-a-held-slot-never-waits-again: sanity: the holder held until the child ended")
+    check("waiting" not in said and c_in and (not h_out or c_in[0] < h_out[0]),
+          "a-check-under-a-held-slot-never-waits-again: a child of a holder entered while the slot was held, and never "
+          "waited (entered: %s; said: %r)" % (bool(c_in), said.strip()[:200]))
 
 
 def t_a_publish_with_no_door_checks_takes_no_slot(tmp):
