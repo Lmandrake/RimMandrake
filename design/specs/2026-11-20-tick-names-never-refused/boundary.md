@@ -2,7 +2,7 @@
 
 Code: `src/RimMandrake/rimflow/maturation_dispatch.py` (`fit_name`, `item_id`, `cert_item_id`, `ingame_item_id`,
 `blind_item_id`, `free_name`), `src/RimMandrake/rimflow/maturation_autonomy.py` (`item_name`, `name_refusal`,
-`_execute_one`), `src/RimMandrake/rimflow/cli.py` (`_mint_or_die`, the `file` A1 gate and `spawn`) and
+`_execute_one`), `src/RimMandrake/rimflow/maturation.py` (`_STEWARD_ITEM_RE`), `src/RimMandrake/rimflow/cli.py` (`_mint_or_die`, the `file` A1 gate and `spawn`) and
 `src/RimMandrake/rimflow/model.py` (`refusing_name_problems`). Item `RIMMANDRAKE_FIX_TICK_NAMER_RUN_THREE_NAME_TOO_LONG`,
 written 2026-11-20. Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_tick_names.py`.
 
@@ -36,6 +36,14 @@ refuse"): "no filing is ever blocked; a bad name is fixed by the tool or filed w
   An in-game visit name also passes `model.RUNNER_INGAME_NAME`.
 - **distinct-work-gets-distinct-names.** With an empty known set, two different inputs (namer, mod, kind, stage,
   number) never get the same name, and the visit or cycle number stays in every name that has one.
+- **every-steward-kind-is-named-here.** The selftest's list of steward kinds holds every kind that
+  `maturation_autonomy.item_name` names, so a new kind goes through every-tick-name-is-valid. (`batch_fix` was added
+  without it, and on 2026-12-05 at about 7:22 AM PST Ignition's second batch fix before visit 3 read "no free item
+  name": 8 kept words plus `_RUN_<N>` is 10 words.)
+- **the-batch-fix-second-run-fits.** Ignition's batch fix before visit 3, with
+  `RIMMANDRAKE_FIX_IGNITION_OPEN_SET_BEFORE_VISIT_THREE` taken, gets a valid name that keeps the visit
+  (`..._OPEN_BEFORE_VISIT_THREE_RUN_TWO`, `SET` dropped), and `maturation._STEWARD_ITEM_RE` reads every run's name as
+  the tick's own work.
 - **the-run-three-name-fits.** GimmeSomeSlack's road-back steward at visit 1, with the base and `_RUN_TWO` taken, gets
   a valid name that still names GimmeSomeSlack, visit one and run three.
 - **a-bad-name-files-with-a-warning.** `rimflow file` and `rimflow spawn` of a name that breaks the grammar (too long,

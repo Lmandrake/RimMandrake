@@ -8,7 +8,9 @@ third road-back steward RIMMANDRAKE_ROUTE_GIMMESOMESLACK_VISIT_ONE_FAILURES_BACK
 refused it three times, and the fault loop paused the mod.
 Exit 0 when every check passes; 1 otherwise (each failure named).
 """
+import inspect
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -31,8 +33,8 @@ model.project_slots = lambda: _SLOTS     # one registry read: each call stats a 
 LONG_MOD = "TheVeryLongestConceivableModNameForTests"       # 40 chars, past every real concept name
 assert len(LONG_MOD) == 40
 KINDS = ("exit_not_met", "exit_met", "ready", "hand_step", "chain", "exam_retake", "designer_locked", "stage",
-         "builder_stalled", "cycle_unfinished", "some_new_kind")
-NUMBERED = ("exit_not_met", "exit_met", "cycle_unfinished")
+         "builder_stalled", "cycle_unfinished", "batch_fix", "some_new_kind")
+NUMBERED = ("exit_not_met", "exit_met", "cycle_unfinished", "batch_fix")
 STAGED = ("ready", "hand_step", "stage")
 TESTS = ("sc_walk", "sc_first_visit_slack_line_sags_under_a_pawn_and_springs_back", "x")
 
@@ -122,6 +124,30 @@ def t_distinct_work_gets_distinct_names():
                 lost.append("%s -> %s (no %s)" % (key, name, num))
     check(not clash and not lost, "distinct-work-gets-distinct-names: %d names, %d clashes, %d lost their number%s" % (
         len(by_name), len(clash), len(lost), (": " + " | ".join((clash + lost)[:4])) if clash or lost else ""))
+
+
+def t_every_steward_kind_is_named_here():
+    """KINDS above holds every kind that maturation_autonomy.item_name names: a kind added there and missed here was
+    never run through every-tick-name-is-valid (batch_fix, added 2026-12-05, whose second run had no name)."""
+    named = set(re.findall(r'"(\w+)": \[', inspect.getsource(AUT.item_name)))
+    missed = sorted(named - set(KINDS))
+    check(len(named) >= 11 and not missed, "every-steward-kind-is-named-here: %d kinds in item_name, missed here: %s" % (
+        len(named), ", ".join(missed) or "none"))
+
+
+def t_the_batch_fix_second_run_fits():
+    """Ignition, 2026-12-05 7:22 AM PST: a second batch fix before visit 3, with
+    RIMMANDRAKE_FIX_IGNITION_OPEN_SET_BEFORE_VISIT_THREE taken, read "no free item name" (8 kept words + RUN_<N> is 10).
+    The name exists, is valid, keeps the visit, and maturation's steward pattern still reads it as the tick's own work."""
+    row = {"mod": "Ignition", "stage": "in_game", "visit": 3, "steward_kind": "batch_fix"}
+    base = AUT.item_name(row, set())
+    name = AUT.item_name(row, {base})
+    name3 = AUT.item_name(row, {base, name})
+    own = [n for n in (base, name, name3) if n and M._STEWARD_ITEM_RE.search(n)]
+    check(base == "RIMMANDRAKE_FIX_IGNITION_OPEN_SET_BEFORE_VISIT_THREE" and name and not problems(name)
+          and name.endswith("_VISIT_THREE_RUN_TWO") and name3 and name3.endswith("_RUN_THREE") and len(own) == 3,
+          "the-batch-fix-second-run-fits: Ignition visit 3, base taken -> %s (%s), then %s; steward pattern reads %d of 3"
+          % (name, "; ".join(problems(name)) or "valid", name3, len(own)))
 
 
 def t_the_run_three_name_fits():
@@ -238,7 +264,8 @@ def t_a_name_refusal_is_no_fault():
 
 
 def main():
-    tests = (t_every_tick_name_is_valid, t_distinct_work_gets_distinct_names, t_the_run_three_name_fits,
+    tests = (t_every_tick_name_is_valid, t_distinct_work_gets_distinct_names, t_every_steward_kind_is_named_here,
+             t_the_batch_fix_second_run_fits, t_the_run_three_name_fits,
              t_a_bad_name_files_with_a_warning, t_only_identity_refuses, t_namecheck_stays_advisory,
              t_a_name_refusal_is_no_fault)
     try:

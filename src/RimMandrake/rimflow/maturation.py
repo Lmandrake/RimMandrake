@@ -7408,7 +7408,8 @@ def unrun_lines_of(rows, tt, moved=()):
 
 _VISIT_ITEM_RE = re.compile(r"IN_GAME_(ACCEPTANCE|VISIT)")
 # the in-game stewards' own items (autonomy.item_name: route, confirm, complete, batch fix): the work, not a fault
-_STEWARD_ITEM_RE = re.compile(r"^RIMMANDRAKE_(?:ROUTE|CONFIRM|COMPLETE)_.*_VISIT_[A-Z]+(?:_|$)|_OPEN_SET_BEFORE_VISIT_")
+# (a later batch fix before the same visit drops SET to fit: ..._OPEN_BEFORE_VISIT_<N>_RUN_<K>)
+_STEWARD_ITEM_RE = re.compile(r"^RIMMANDRAKE_(?:ROUTE|CONFIRM|COMPLETE)_.*_VISIT_[A-Z]+(?:_|$)|_OPEN_(?:SET_)?BEFORE_VISIT_")
 
 
 def _visit_cause_re(mod):

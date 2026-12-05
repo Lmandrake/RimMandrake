@@ -2627,7 +2627,9 @@ def item_name(row, known):
     what = "VISIT" if row.get("stage") == "in_game" else "CYCLE"
     stage = [w for w in str(row.get("stage")).upper().split("_") if w]
     words = {"exit_not_met": ["ROUTE", mod, what, n, "?FAILURES", "?BACK"],
-             "batch_fix": ["FIX", mod, "OPEN", "SET", "BEFORE", what, n],
+             # ?SET: 8 kept words + RUN_<N> was 10, so a second batch fix before one visit had no name ("no free
+             # item name", Ignition visit 3, 2026-12-05); maturation._STEWARD_ITEM_RE reads it with or without SET
+             "batch_fix": ["FIX", mod, "OPEN", "?SET", "BEFORE", what, n],
              "exit_met": ["CONFIRM", mod, what, n, "EXIT", "?MET"],
              "ready": ["ADVANCE", mod, "PAST"] + stage,
              "hand_step": ["CONFIRM", mod] + stage + ["HAND", "?STEPS"],

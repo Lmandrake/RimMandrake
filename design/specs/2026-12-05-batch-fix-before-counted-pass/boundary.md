@@ -52,7 +52,8 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_batch_f
 - **dispatch-exit-not-met-names-the-open-set.** An exit not met names the open set in its need, so the road back's
   one fixer takes it too.
 - **batch-fix-steward-kind-and-name.** The steward launches one run of kind `batch_fix`, item
-  `RIMMANDRAKE_FIX_<MOD>_OPEN_SET_BEFORE_VISIT_<N>`.
+  `RIMMANDRAKE_FIX_<MOD>_OPEN_SET_BEFORE_VISIT_<N>`. A later batch fix before the same visit drops `SET` to fit the
+  grammar: `RIMMANDRAKE_FIX_<MOD>_OPEN_BEFORE_VISIT_<N>_RUN_<K>`.
 - **road-back-from-in-game-one-fixer-takes-all.** A road back from in_game with several items gives one fixer all of
   them.
 - **one-fixer-books-every-item.** That one run is booked to each item it takes.
