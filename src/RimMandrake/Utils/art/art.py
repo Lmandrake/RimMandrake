@@ -245,6 +245,10 @@ def cmd_install(a):
         elif a.file:
             if a.why and not (a.ruling or a.owner_said or a.by_card or a.per_ruling or a.reason):
                 L.validate_standalone_install_why(a.why)
+            # Refuse a missing tracked slot before putting the incoming file in the store.
+            target = L.src_root().resolve().parent / L.canonical_mod(a.mod) / "Textures" / L.canonical_rel(a.rel)
+            if why_slim := L.slim_slot_refusal(target):
+                raise L.Refused(why_slim)
             sha = L.put_file_checked(a.file)
         r = L.install(a.mod, a.rel, sha, ruling_id=a.ruling, owner_said=a.owner_said, reason=a.reason,
                       by_card=a.by_card, per_ruling=a.per_ruling, why=a.why, dry_run=a.dry_run, data=data)

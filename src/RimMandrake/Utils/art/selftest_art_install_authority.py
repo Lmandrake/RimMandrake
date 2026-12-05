@@ -376,7 +376,12 @@ def t_install_refuses_tracked_slot_missing_on_disk(F):
     """A slim helper clone holds no media: a tracked texture is absent on disk. An install there once read the slot as
     empty, recorded `old: null`, skipped the owner-keep guard on the displaced picture, and the push guard refused the
     broken chain only at ./publish (BACTA_TANK_ART_1, 2026-12-05). The install refuses, names the repair, writes nothing."""
+    import contextlib
+    import io
     import subprocess
+
+    import art
+
     L = F.L
     root = L.src_root().resolve().parent
     rel, old, new = F.slot(), F.pic(), F.pic()
@@ -391,6 +396,18 @@ def t_install_refuses_tracked_slot_missing_on_disk(F):
     ok, msg = refused(L.install, F.mod, rel, new, why="delegated: art verdicts/x.json kept")
     check(ok and "scratch_clone.py shape . --full" in msg and len(L.read_events()) == n_before and not dest.exists(),
           f"an install over a tracked slot that is absent on disk is refused with its repair, writing nothing: {msg}")
+    data = noisy(901)
+    incoming = L.sha256_bytes(data)
+    src = root / "fresh.png"
+    src.write_bytes(data)
+    check(not L.store_has(incoming), "fixture: incoming --file PNG is absent from the store")
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rc = art.main(["install", F.mod, rel, "--file", str(src), "--why", "delegated: art verdicts/x.json kept"])
+    check(rc == 2 and "REFUSED" in out.getvalue() and "scratch_clone.py shape . --full" in out.getvalue(),
+          "install --file refuses the missing tracked slot with its repair")
+    check(not L.store_has(incoming) and len(L.read_events()) == n_before and not dest.exists(),
+          "a missing tracked slot refusal leaves the store, ledger and texture path unchanged")
     rel2 = F.slot()
     check(L.install(F.mod, rel2, new, why="delegated: art verdicts/x.json kept")["status"] == "installed",
           "an install into a slot git does not track still installs (a new texture)")
