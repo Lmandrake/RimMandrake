@@ -113,6 +113,21 @@ def t_a_launch_of_a_game_of_another_version_is_refused(w):
     _write(os.path.join(bgame, "Version.txt"), OLD)
 
 
+def t_the_fake_world_routes_no_real_log(w):
+    """2026-12-05 tip check red at 7fd2807b31: the fake world named no RM_GAME_A_USERDATA, so log_route.shared_root() was
+    the real LocalLow of this machine. Once the real Logs was a junction, each fake 1.7 start took the real start-window
+    lock and waited for the real Logs.a/Player.log, which a fake game never writes: two launches met their 60 s and
+    120 s deadlines (rc 124), and a real start of ArchBig waited behind the test's lock."""
+    print("-- t_the_fake_world_routes_no_real_log")
+    r = w.run([sys.executable, "-c", "import sys; sys.path.insert(0, %r); import log_route; print(log_route.shared_root())"
+               % HERE])
+    root = r.stdout.strip()
+    inside = bool(root) and os.path.realpath(root).startswith(os.path.realpath(w.tmp) + os.sep)
+    check(r.returncode == 0 and inside,
+          "the fake world's log route root is inside its own folder (rc %s: %s %s)" % (
+              r.returncode, root, r.stderr.strip()[-200:]))
+
+
 def t_rw_game_up_refuses_game_a_of_another_version(w):
     sh = os.path.join(w.repo, "infrastructure/stevedesktop/rw_game.sh")
     _write(os.path.join(w.game_dir, "Version.txt"), NEW)
@@ -888,7 +903,8 @@ def t_a_game_may_be_kept_on_another_version(w):
         check(r.returncode == G.EX_REFUSED and "game_versions.json" in r.stderr and w.gi("pid", "a").stdout.strip() == "",
               "launch a of ArchBig kept on 1.7 but reading 1.6 starts nothing (rc %s: %s)" % (r.returncode, r.stderr.strip()[-200:]))
         _write(os.path.join(w.game_dir, "Version.txt"), NEW)
-        r = w.gi("launch", "a")
+        # a 1.7 game writes Logs\Player.log (FAKE_A_LOG_SUB): where Logs is a junction, the start window waits for it
+        r = w.gi("launch", "a", FAKE_A_LOG_SUB="Logs")
         check(r.returncode == 0, "launch a of ArchBig kept on 1.7 reading 1.7 goes on (rc %s: %s %s)" % (
             r.returncode, r.stdout.strip()[-200:], r.stderr.strip()[-200:]))
         w.clear()
@@ -1102,6 +1118,7 @@ def main():
         w.env.update(RM_GAME_VERSIONS_FILE=w.versions, RM_GAME_BACKUPS_ROOT=os.path.join(tmp, "no_storage"),
                      RM_GAME_VERSION_CACHE=os.path.join(tmp, "ws_cache.json"), RM_HOST="archmagi")
         try:
+            t_the_fake_world_routes_no_real_log(w)
             for fn in (t_a_launch_of_a_game_of_another_version_is_refused, t_rw_game_up_refuses_game_a_of_another_version,
                        t_rw_game_up_starts_a_1_7_game_a, t_a_named_1_7_game_is_seen_up_by_its_own_port_line,
                        t_fake_a_saw_reads_the_configured_log_subfolder,

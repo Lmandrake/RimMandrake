@@ -268,6 +268,9 @@ class World:
                     if not k.startswith(("GABP_", "RM_GAME_", "RIMFLOW_", "RM_HOST", "WSLENV"))}
         self.env.update(PATH=self.bin + os.pathsep + os.environ["PATH"], RM_INSTANCES_ROOT=self.root,
                         RM_STEAMAPPS=self.steamapps, RM_GAME_USERDATA=self.a_dir, RM_GAME_LOGDIR=self.a_dir,
+                        # game a's LocalLow is the fake one: log_route.shared_root() (its Logs junction and start-window
+                        # lock) reads it, and the machine's real one held every fake 1.7 start (2026-12-05)
+                        RM_GAME_A_USERDATA=self.a_dir,
                         FAKE_GAME_SCRIPT=self.game_script, FAKE_KILL_LOG=self.kill_log, PYTHONDONTWRITEBYTECODE="1",
                         FAKE_A_LOGDIR=self.a_dir,
                         RM_DATA_ROOT=os.path.join(self.tmp, "data"),

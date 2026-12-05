@@ -6,6 +6,7 @@
     "src/RimMandrake/Utils/game_versions.json",
     "src/RimMandrake/Utils/game_paths.py",
     "src/RimMandrake/Utils/game_instance.py",
+    "src/RimMandrake/Utils/log_route.py",
     "src/RimMandrake/Utils/fake_two_games.py",
     "src/RimMandrake/Utils/ops_watch.py",
     "src/RimMandrake/Utils/ops_watch_rules.json",
