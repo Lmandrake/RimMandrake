@@ -2897,6 +2897,70 @@ before continuing content creation yes."* The pipeline's form of *"Yes relentles
 fixes its own defects. The health verdict, its budgets and its pauses are deleted. His other words of those days are in
 `design/RimMandrake/CLAUDE.history.md`.
 
+## Known work is done directly; the pipeline is for what must be found out — owner, 2026-12-05
+
+*"So I would like to suggest a policy. The pipeline is intended to provide automation to help develop game content. It
+is not the authority on proper or right game content. If I am working with the conductor or the conductor sees
+something that needs fixing, it should simply be fixed and the mod state updated or pipeline docs updated. It is not
+superior to file a ticket for the pipeline to do so: in fact, that is abusing the system. It is jamming what is
+already known into an automation system intended to figure things out and do them itself. So we should honor the human
+and conductor insights as an independent line of inquiry and build and decisions and fixes that can be more efficient,
+more nimble, and less ceremony bound than the pipeline. How does that sound? Please review. This is how I feel, and I
+feel like the pipeline ceremony that has been designed to help agents converge is also now acting like bindings around
+right actions determined here. Push back if you need to. This would be a full principle for the project so we should
+think at high effort in this one. Help me phrase this properly and well, then let's make sure everything we do
+together is consistent."* (Sat 2026-12-05, about 12:40 PM PST, typed to the Conductor.)
+
+*"Some responses: yes, we do not want to make conductor or owner required steps to achieve common outcomes. However,
+when they are available, they count and override the ceremony needed when they are not. Also, a single mistake is not
+proof that a system or process or procedure is wrong. Mistakes happen and we don't want to overfit to each one. You
+cannot protect yourself perfectly. If on average it works, it works. Only changes that can be shown in average to make
+things better should be incorporated. Otherwise we fit to noise and reaction. So if conductor override rarely but
+occasionally makes a mistake: that sounds pretty good to me, so long as in a erg rot has a big positive assistance
+overall. Same with the human. Also, we sincerely don't know yet how to make a fully automated pipeline through all the
+steps for all possible mods. We are learning together. So if some steps just require intervention for awhile while we
+are learning, that's ok, as long as we are sincerely learning and growing together. Whenever possible we equip the
+pipeline to need less help of course. The moment we realize how, we do it. In the meantime, we get the content flowing
+and fixed and right however possible in parallel. Sound good? Some items we must ensure: if work is happening outside
+the pipelines, it must ensure that the updates get to the record: the single sources of truth for the pipeline
+components, the mod descriptions and tickets and elements. No redundant work because one side didn't tell the other
+side, ok? That must be contractual to avoid drift and redundant work."* (Sat 2026-12-05, about 1:05 PM PST, his answer to the Conductor's review. "in a erg rot" is a phone typo; his meaning: on average it.)
+
+- The owner decides what is right for the game. The Conductor decides for him when he is away. The pipeline is
+  automation: it decides nothing about what is right.
+- Work has two lines. On the direct line, the owner and the Conductor see, decide, build and fix. The pipeline finds
+  out what nobody knows yet, and does that work by itself.
+- One test picks the line: is the right act already known? Known work goes on the direct line, at once. A ticket is
+  for work that must still be found out.
+- Do not file known work for the pipeline. That uses a machine for finding out as a queue for what is already decided.
+- Neither the owner nor the Conductor is a required step for a common outcome. When one of them is there, his act
+  counts, and it replaces the ceremony that the pipeline needs when nobody is there.
+- The contract of the direct line: its work reaches the record in the same sitting. The records are the single sources
+  of truth: the mod's own state (version, bars, test rows, description), the tickets, and the pages of the pipeline
+  components. A ticket that the direct work finished is closed; a ticket that it changed is corrected. Neither line
+  does work again because the other line did not tell it.
+- When direct work and a pipeline record disagree, the record is wrong: correct it. The pipeline reads the mod as it
+  now is. No pipeline gate refuses, delays, repeats or judges again what the direct line did.
+- Direct work that is not finished in the sitting is one line in the one list, marked as the direct line's. The
+  pipeline starts nothing on it.
+- A step that needs a hand while we learn is allowed. The moment we know how the pipeline can do the step, we build
+  that. Until then the content moves on both lines at the same time.
+- A rule, guard or process changes only on evidence that the change makes things better on average. One mistake is not
+  that evidence, on either line. Do not add a guard because of one mistake.
+- Each direct fix says in its commit what the pipeline did not find. A program counts them for each mod.
+- His five acts, his holds, the machine-safety brakes and the account lines bind the direct line as before. A helper
+  does not work the direct line; a helper fixes what it sees in its own run.
+
+**How this stands with the ruling of 2026-11-22 (the next section).** That ruling says that the pipeline takes over more
+and needs him less, and that nothing owed lives in a window's memory. Both still hold. This ruling adds what the earlier
+one did not say: work whose right act is already known does not go through the pipeline. The earlier line about a seat
+that works the list by hand does not name the direct line, because the direct line writes its work to the record.
+
+**Evidence on the day of the ruling (measured from the Conductor's session of 2026-12-05).** The Conductor filed nine
+tickets for work that was already understood. Two of them made the Workshop Pipeline start a second run on the same work
+(the Oddu art; the Ignition smoke change). The art pipeline had refused Oddu pictures for five rounds against a wrong
+question; his one look found the fault. Ignition 0.1.0 passed his walk after direct fixes, after about ten rescues at one stage.
+
 ## Mods keep their own state; all other work goes in the one list; the pipeline works the list — owner, 2026-11-22
 
 *"Foundry and Bench WORKED. But they were using the human as many aspects of what we now call the Maturation Pipeline

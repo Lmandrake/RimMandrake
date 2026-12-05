@@ -36,6 +36,35 @@ Three rules apply the sentence:
   implementations that must give the same output. Such a test says that identity is the promise.
 - A test that ignores a difference names what may differ. A difference that the test does not name still fails.
 
+## Known work is done directly; the pipeline is for what must be found out — owner, 2026-12-05
+
+- The owner decides what is right for the game. The Conductor decides for him when he is away. The pipeline is
+  automation: it decides nothing about what is right.
+- Work has two lines. On the direct line, the owner and the Conductor see, decide, build and fix. The pipeline finds
+  out what nobody knows yet, and does that work by itself.
+- One test picks the line: is the right act already known? Known work goes on the direct line, at once. A ticket is
+  for work that must still be found out.
+- Do not file known work for the pipeline. That uses a machine for finding out as a queue for what is already decided.
+- Neither the owner nor the Conductor is a required step for a common outcome. When one of them is there, his act
+  counts, and it replaces the ceremony that the pipeline needs when nobody is there.
+- The contract of the direct line: its work reaches the record in the same sitting. The records are the single sources
+  of truth: the mod's own state (version, bars, test rows, description), the tickets, and the pages of the pipeline
+  components. A ticket that the direct work finished is closed; a ticket that it changed is corrected. Neither line
+  does work again because the other line did not tell it.
+- When direct work and a pipeline record disagree, the record is wrong: correct it. The pipeline reads the mod as it
+  now is. No pipeline gate refuses, delays, repeats or judges again what the direct line did.
+- Direct work that is not finished in the sitting is one line in the one list, marked as the direct line's. The
+  pipeline starts nothing on it.
+- A step that needs a hand while we learn is allowed. The moment we know how the pipeline can do the step, we build
+  that. Until then the content moves on both lines at the same time.
+- A rule, guard or process changes only on evidence that the change makes things better on average. One mistake is not
+  that evidence, on either line. Do not add a guard because of one mistake.
+- Each direct fix says in its commit what the pipeline did not find. A program counts them for each mod.
+- His five acts, his holds, the machine-safety brakes and the account lines bind the direct line as before. A helper
+  does not work the direct line; a helper fixes what it sees in its own run.
+
+His words and the reconciliation with the ruling of 2026-11-22: `design/RimMandrake/standing_rulings.md` §Known work is done directly; the pipeline is for what must be found out.
+
 ## Posture
 
 **Act first.** Anything git can undo gets no verification, no filing and no report beyond one line. Examples: edits,
