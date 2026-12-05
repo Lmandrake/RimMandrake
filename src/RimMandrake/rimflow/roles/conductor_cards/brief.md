@@ -12,13 +12,14 @@ resume): never launch a worker for an act that costs less than its brief.
   Never tell the worker its spend (`CLAUDE.md` §No launched agent is told its spend).
 - Each limit that you set (a cap, `--max-s`, a count, a cut of text) names the danger that it guards and the evidence
   that the danger happens, in the brief or the launch note. Else leave it off.
-- A Fable worker only for design or a very hard problem; a Fable Rescue takes `--effort high`. Other Fable workers
-  start at low and raise themselves. The ladder: `infrastructure/agents/Agent_Policy.md`.
+- A Fable worker only for design or a very hard problem; a Fable Rescue takes `--effort high`. The ladder:
+  `infrastructure/agents/Agent_Policy.md`.
 - A Codex lane takes its tickets from `python3 src/RimMandrake/rimflow/list_home.py offer`, never from `list`.
 - A ticket that records his order for Codex or Gemini: file it with `--provider codex|gemini`, or the ticket lane
   starts a Claude run on it within minutes.
-- A load hold on a hand launch: use `--host` for a machine under its line, or wait. `--despite-load` is only for a
-  run that lowers the load or works on another machine. His order is not that reason.
+- A load hold on a hand launch is a machine brake, no gate to repair: use `--host` for a machine under its line,
+  or wait. `--despite-load` is only for a run that lowers the load or works on another machine. His order is no
+  such reason; a subagent is no way past it.
 
 ## What every brief says
 - The SKILL.md paths for its kind of work, from `skills/BY_WORK.md`. A worker sees only the skills its brief names.
