@@ -49,6 +49,7 @@ hash):
 """
 import atexit
 import contextlib
+import hashlib
 import io
 import os
 import shutil
@@ -175,6 +176,7 @@ png_header = bytes([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]) + b"fake pn
 write("art.png", png_header, binary=True)
 sh("git", "add", "art.png")
 sh("git", "commit", "-q", "-m", "add art.png")
+png_sha = sh("git", "rev-parse", "--short", "HEAD").stdout.strip()
 rc = run("mark-clean", os.path.join(TMP, "art.png"))
 eq(rc, 0, "mark-clean succeeds on a binary file (git()'s old text=True decode crashed here)")
 rc = run("check", "--record", os.path.join(TMP, "art.png"))
@@ -188,6 +190,7 @@ legacy_sha = sh("git", "rev-parse", "--short", "HEAD").stdout.strip()
 legacy_v1_hash = CRS.file_hash("legacy.xml")
 
 data = CRS.load()
+data["art.png"] = {"sha": png_sha, "date": "2020-01-01", "cleanCount": 1}
 data["legacy.xml"] = {"sha": legacy_sha, "date": "2020-01-01", "cleanCount": 1}  # no "hash" — pre-rewrite shape
 CRS.save(data)
 
@@ -199,7 +202,10 @@ sh("git", "commit", "-q", "-m", "drift legacy.xml to v2")
 
 rc = run("migrate-hashes")
 eq(rc, 0, "migrate-hashes exits 0")
-migrated_entry = CRS.load()["legacy.xml"]
+migrated = CRS.load()
+eq(migrated["art.png"].get("hash"), hashlib.sha256(png_header).hexdigest(),
+   "migrate-hashes backfills a historical binary blob from its raw bytes")
+migrated_entry = migrated["legacy.xml"]
 eq(migrated_entry.get("hash"), legacy_v1_hash,
    "migrate-hashes backfills the hash of the REVIEWED (old) content, not today's drifted copy")
 state, detail = CRS.clean_state("legacy.xml", migrated_entry)
@@ -287,6 +293,7 @@ real_run = subprocess.run
 
 
 def _raise_timeout(*a, **kw):
+    eq(kw.get("timeout"), CRS.GIT_TIMEOUT, "git passes its hang guard to subprocess.run")
     raise subprocess.TimeoutExpired(cmd=a, timeout=CRS.GIT_TIMEOUT)
 
 
