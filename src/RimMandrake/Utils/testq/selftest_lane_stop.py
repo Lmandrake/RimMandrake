@@ -169,6 +169,17 @@ def t_steward():
             check(st["state"] == "PAUSED" and "equal endings" in st["reason"]
                   and st["fault_at"] == T.S.parse_ts(rec["first"]) + LS.ESCALATE_S,
                   "the-steward-reads-a-stop-as-a-pause: PAUSED, a fault only after ESCALATE_S (%s)" % st["state"])
+        real = T.steve_lanes
+        T.steve_lanes = lambda: []      # a stop that ends between steve_lanes() and the read of the stops
+        try:
+            with Rig():
+                st = W.lane_state(time.time(), mods=[])
+            check(st["state"] != "PAUSED" or "equal endings" not in st["reason"],
+                  "  a stop that ended mid-read is no pause and no crash: %s" % st["state"])
+        except ValueError as e:
+            check(False, "  a stop that ended mid-read is no pause and no crash: ValueError %s" % e)
+        finally:
+            T.steve_lanes = real
     finally:
         W.tick_timer_state = saved
 

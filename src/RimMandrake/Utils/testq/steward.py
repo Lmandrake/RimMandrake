@@ -359,8 +359,9 @@ def _lane_state(now, mods, prev, held):
             return _st("PAUSED", "paused until %s: %s" % (pz["until"], why[:120]), until)
         return _st("PAUSED", "paused since %s with no expiry: %s" % (pz.get("since"), why[:120]),
                    since + MANUAL_PAUSE_S)
-    if not T.steve_lanes():     # every live game is stopped after two equal endings (lane_stop.py): it retries by itself
-        stops = [x for x in (T.LS.stopped(T, h) for h in T.STEVE_HOSTS) if x]
+    stops = [] if T.steve_lanes() else [x for x in (T.LS.stopped(T, h) for h in T.STEVE_HOSTS) if x]
+    if stops:   # every live game is stopped after two equal endings (lane_stop.py): it retries by itself; a stop that
+        # ended between the two reads leaves an empty list, and the lane reads on (no min() of nothing)
         return _st("PAUSED", "; ".join("stopped until %s after equal endings: %s" % (x["until"], x["signature"][:100])
                                        for x in stops),
                    min(S.parse_ts(x["first"]) for x in stops) + T.LS.ESCALATE_S)
