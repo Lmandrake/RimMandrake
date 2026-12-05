@@ -1,0 +1,68 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 33.1,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4070118
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Urusai__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band GOOD (model said good); blocking []; polish ['LEGIB_32']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "a1811bc54cb49a13aad3423695ff370a874e071f568c0ceed318f04c089467c7",
+  "east.png": "062a29fa56467757506186e282027037380a8ad1f473f356e9dd55a6832bc79e",
+  "north.png": "77e164e728ebba2dead3cfdf3192f9649b681c18c1b70964fdd518da982ad70a",
+  "scale.png": "205082a33198414cd3e88be7cfe542bd84a39400db03309995d7c937cbc9fdfe",
+  "siblings.png": "44d5fca2ee1ef00afb4d8b9391de60c60d9ab01bdfdd393ce6ddc0d2090893df",
+  "facings.png": "00f062570f88ad5fe5f3f95477a0c7dc2c0dafd7404732b7eb8c168906ef4a3f"
+ },
+ "source_sha256": {
+  "south": "a1811bc54cb49a13aad3423695ff370a874e071f568c0ceed318f04c089467c7",
+  "east": "062a29fa56467757506186e282027037380a8ad1f473f356e9dd55a6832bc79e",
+  "north": "77e164e728ebba2dead3cfdf3192f9649b681c18c1b70964fdd518da982ad70a",
+  "scale": "77153ce0bb6aff29b10b5455440048bc72770ea1bf78e2099294c59d7ebde655",
+  "siblings_Urusai_south": "d039cd1862d98b15ff2148b29d526a51e988fff688de24ca8465a34b2bef464b",
+  "siblings_Urusai_east": "504beaf157bf7607f598ba34857a0d185dac081a0b5cb7ca95cb90e4bb58b029",
+  "siblings_Urusai_north": "5dc0bf818833d3cc348382ce51b77627fc03aa0befdcb088dbd17f16eacb7083"
+ }
+}

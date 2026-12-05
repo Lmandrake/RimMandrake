@@ -1,0 +1,82 @@
+[
+ {
+  "id": "arteval_RSW_Screecher__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Screecher__variant",
+  "prompt": "A mutated corvid for RimWorld, the screecher: a crow-sized pack hunter warped by pollution. Body: dark blue-black glossy plumage with a faint sickly green-violet sheen, a heavy pointed beak, strong scaled legs with sharp talons, a broad folded tail, and bright yellow eyes. Mutation: swollen lobed throat sacs bulge at either side of the neck, taut and slightly mottled, built to amplify a piercing stunning cry. It stands in a hunched, alert walking stance. Painterly vanilla RimWorld style, realistic, on a transparent background, drawn from the game's gently elevated three-quarter camera. Soft painted edges: the body edge is a clean, continuous transition from feather colour to transparency, and value and colour contrast carry the silhouette. Limbs, flanks and throat have smooth unbroken contours, with shading blended into the feathers around the throat sacs. South view: front view, eyes toward the viewer, head and both throat sacs facing the camera, chest and legs below. East view: side view, beak pointing to the right, one yellow eye visible, throat sac bulging below the jaw, legs mid-stride. North view: rear view, seen from behind. The rump and tail feathers are large and prominent toward the viewer, the back rises behind them, the torso is foreshortened toward the head, the back of the skull sits above the shoulders with the throat sac lobes bulging at either side of the neck, and the eyes and face are hidden behind the skull. The legs stand naturally beneath the body.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_NORTH_FACE, F_TOPDOWN, STYLE_OFF, F_NORTH_FACE, F_TOPDOWN, STYLE_OFF",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc3",
+  "drawsize": 1.8,
+  "module": "walker",
+  "target_texpath": "swanimals/BiomesTeam/BMT_PollutedLands/Things/Animal/Screecher/ScreecherVariant"
+ },
+ {
+  "id": "arteval_RM_Thurrock__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Thurrock__variant",
+  "prompt": "Painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast against the ground carry the silhouette. Body plan: a huge heavy browser humped high over the shoulders, set on four columnar legs of equal length, caked to the knee in churnmud. The hide is wet copper and teal, crusted pale with mineral bloom along the back, with torn leaves riding in the folds.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_SIZE_JUMP, F_SIZE_JUMP; prompt_gate: sentence-drop",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc3",
+  "drawsize": 4.5,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Thurrock/RM_ThurrockVariant"
+ },
+ {
+  "id": "arteval_RSW_Klorslug__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Klorslug__variant",
+  "prompt": "A k'lor'slug, a poisonous swamp vermiform, drawn as a RimWorld creature sprite on a transparent background. Large, long, soft segmented slug body with a moist, glistening rose-pink to rose-magenta skin, ridged with body segments and lying low to the ground, crawling on its belly without legs. Along the body sit curved, hooked claws and a row of spines. Every claw and spine is a glossy dark horn: deep maroon at the base shading to near-black at the tip, with sharp bright specular highlights, clearly darker than the rose-magenta skin. The claws keep this dark glossy horn colour in every facing, and the value contrast between light skin and dark claws carries their silhouette. The head has a toothed, sinister mouth and small dark eyes, and its pale underside is wet and shiny. Front view (south): head toward the viewer, eyes and mouth visible, claws curving along both sides of the body. Side view (east): the whole length of the body in profile, with the row of dark claws along the flank. Rear view (north): seen from behind, showing the back, the tail end and the dark spine ridge, with the eyes hidden. Painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast against the ground carry the silhouette. Transparent background.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS, CANON_MISS",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc3",
+  "drawsize": 2.5,
+  "module": "walker",
+  "target_texpath": "swanimals/Klorslug/KlorslugVariant"
+ },
+ {
+  "id": "arteval_RSW_Sketto__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Sketto__variant",
+  "prompt": "A lean, one-metre flying reptile with an opaque, matte olive-green body in a mid-to-dark value, a narrow head and fanged jaws, and eyes set in the face. It has four narrow wings in two pairs. All four wings carry pale, translucent-looking yellow membranes, clearly lighter in value than the olive body, with distinct darker brown veins crossing each membrane, so the wings are the lightest element of the creature. A long prehensile tail trails from the body and carries distinct, clearly visible darker olive-brown horizontal bands at regular intervals along its length, high in contrast against the olive base. Soft painted edges, with value and colour contrast carrying the silhouette and the pale wings reading clearly against the darker body. Transparent background, painterly vanilla RimWorld style, realistic.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS, CANON_MISS; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc3",
+  "drawsize": 1.25,
+  "module": "walker",
+  "target_texpath": "swanimals/Sketto/SkettoVariant"
+ }
+]

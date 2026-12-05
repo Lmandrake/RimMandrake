@@ -1,0 +1,83 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 45.6,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4309763999999999
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 16.2
+   }
+  ],
+  "regen": {
+   "model_requested": "sonnet",
+   "seconds": 20.0,
+   "models_reported": [
+    "claude-sonnet-5-5"
+   ],
+   "cost_usd": 0.1376838
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_RustNipperJuv__variant",
+ "decision": "REGEN",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['SIBLING_MISMATCH']; polish ['LEGIB_32', 'RES_LOW']",
+  "gpt regen: unsettled ['K1'], own blocking ['SIBLING_MISMATCH']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "21b40d0fb7b687c8e764e2ea073c7122c8f0887b75b80a7428f45c43bec7e7d0",
+  "east.png": "5be7c4c3aaffb2f93452a8c688dcd58cade803a1c5ef327cd6f0cce3f82d400e",
+  "north.png": "3f5b1da032fac40702e4f926982cac8df37a50f12e7d805846b907f09abf0481",
+  "scale.png": "9d89cff74f74613188edd4b2705bf96444d4d0663e2a132c58a0ae58e84bec1d",
+  "siblings.png": "8466cd18953d24ccd5b913d2c1268265f8dbc8bfd29385d390d67eb2059a88df",
+  "facings.png": "0f6e4b21e2472bace04f7c3d94cf392d56d3389583ebf4a2b0a3c855bd1ff5c3"
+ },
+ "source_sha256": {
+  "south": "21b40d0fb7b687c8e764e2ea073c7122c8f0887b75b80a7428f45c43bec7e7d0",
+  "east": "5be7c4c3aaffb2f93452a8c688dcd58cade803a1c5ef327cd6f0cce3f82d400e",
+  "north": "3f5b1da032fac40702e4f926982cac8df37a50f12e7d805846b907f09abf0481",
+  "scale": "038b6ec055b3f700f711907e6d09ffb44dffb14e2be1b7413c34d083b4620e96",
+  "siblings_RustNipper_south": "31e81b5d5331595e8b782728a79a99ea3d91f56793be30dcdb9f278a3442acde",
+  "siblings_RustNipper_east": "8aae2b9368e34afe9ea4cd4519ed33c271052fec0e7c18aae1db428be0ec4269",
+  "siblings_RustNipper_north": "d235ac6242454ee6dd7c57afc52e6b31f76e68528f5111bd34588ac698013f0c"
+ }
+}

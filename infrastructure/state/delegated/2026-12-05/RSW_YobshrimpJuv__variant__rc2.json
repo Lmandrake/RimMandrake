@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 46.0,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4255093999999999
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 15.1
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_YobshrimpJuv__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['OWNER_NOTE_IGNORED']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "69753f4264bfe8c50eee96d248dbc8c2d108b58db00f18639d1a4491c9b98143",
+  "east.png": "2343caee407e3906a83b7f4e8663b04716f21bf95509afffa1ccd7bc5cc83300",
+  "north.png": "65ec5c581c9cd7d7b4620479ac9977d6a56f75f4ebdaab955a9ac22a029a7149",
+  "scale.png": "5d6fd97a19185b63891aa261968ec5302ea753c044357d680ce6e43c29f0975e",
+  "siblings.png": "fd71e775d7f7a7d42f7c991c2ecc827a1b569b049341c4f7d24354ba25765bee",
+  "facings.png": "ee837d5c94c5d0bcea8b3483bb7bbcccfaca23968b46fa5cd91f4d8f766b66e6"
+ },
+ "source_sha256": {
+  "south": "69753f4264bfe8c50eee96d248dbc8c2d108b58db00f18639d1a4491c9b98143",
+  "east": "2343caee407e3906a83b7f4e8663b04716f21bf95509afffa1ccd7bc5cc83300",
+  "north": "65ec5c581c9cd7d7b4620479ac9977d6a56f75f4ebdaab955a9ac22a029a7149",
+  "scale": "db99ef26b8067c8f455338999a22778c45926475200a9a6f175154518bd2c021",
+  "siblings_Yobshrimp_south": "0cdd416f218455bf2d405da3f2d2edd3c3469d2ef1d800968388cf40f079392c",
+  "siblings_Yobshrimp_east": "32f1e9cc4e29c035e70c358b0a8dbda94f9dc7d3c7db0ddd834c7470d71e91cb",
+  "siblings_Yobshrimp_north": "be358c13b708c91e1484efe1f968e2a190aed7120baff030b91af035962335c7"
+ }
+}

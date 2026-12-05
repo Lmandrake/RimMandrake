@@ -1,0 +1,68 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 43.0,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4095224
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Utikka__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band GOOD (model said good); blocking []; polish []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "5e3a928131d62d5f5d14629370fca80f1a89b41bd65ba070b7dfc2bc65ba697f",
+  "east.png": "f75d087e70c40cf4663ccd99d838470cda39b2ec380acd2beda79a5ce0faf292",
+  "north.png": "150970c0e290972da7dd9a1ba546a237fdcfbf7e08d648eeffc0eecfbe9318bb",
+  "scale.png": "43ad77654751bda8e1118bc177ea71da236408f06b2561156f5bee9f0608d08a",
+  "siblings.png": "1b5eb29cc3f0988951d5da5abec182ff41439979707f1a4b91a4b7ebe4e46a5b",
+  "facings.png": "043208b3d11ef3922199b0f6dfcca0ed336d471320d091e8db8c7cbe9e601a5b"
+ },
+ "source_sha256": {
+  "south": "5e3a928131d62d5f5d14629370fca80f1a89b41bd65ba070b7dfc2bc65ba697f",
+  "east": "f75d087e70c40cf4663ccd99d838470cda39b2ec380acd2beda79a5ce0faf292",
+  "north": "150970c0e290972da7dd9a1ba546a237fdcfbf7e08d648eeffc0eecfbe9318bb",
+  "scale": "e232cfe060f0519bac2cf572e812a8d3cdbc5b7267d62d9336e3b1b4a2f96c88",
+  "siblings_RM_Utikka_south": "17832db4864f8f63efe201a3773a2aed3680d74be791d475b5b90ea232680702",
+  "siblings_RM_Utikka_east": "e4f4570b4a51414d43a8acc2ee44de01e6281097c1db70414f2f38e91851ad8f",
+  "siblings_RM_Utikka_north": "2325683466513f02d97eea3ca780f7d6858dd4cce59b6028d7e37cd2368211c3"
+ }
+}

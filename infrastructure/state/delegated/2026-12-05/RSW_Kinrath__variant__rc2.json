@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 41.6,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4343148
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 14.9
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Kinrath__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['SIBLING_MISMATCH']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "fede5f392aba3fcbe2108788ccfb6d76b004408efd2ab77a6bca3fd120a8c674",
+  "east.png": "df0c1327a1bb3ec937c8ae2a6aa293684177b70209034b1176de88d0a235f397",
+  "north.png": "b7cd2f9737d85cfc8998ae5e930fea3d01264b923378da1b1c8f08bdaec96e97",
+  "scale.png": "2ef142fb7ee9505a64e1d9bd2fe3aba399df574d1dd35ddd40dcd72d2e0f08d0",
+  "siblings.png": "11bb6e17f3f3d38483a500dc94b3e9fd0561ef2e30a26bd803ccce32d306b1e2",
+  "facings.png": "e614752d490c246e8b75d334fd6fa91902ece8b3e75f3eb025502b6d503ab430"
+ },
+ "source_sha256": {
+  "south": "fede5f392aba3fcbe2108788ccfb6d76b004408efd2ab77a6bca3fd120a8c674",
+  "east": "df0c1327a1bb3ec937c8ae2a6aa293684177b70209034b1176de88d0a235f397",
+  "north": "b7cd2f9737d85cfc8998ae5e930fea3d01264b923378da1b1c8f08bdaec96e97",
+  "scale": "10fc6b2c1d3ad40358e0f1878cf816c1a4d148a6419b09d74f4738401c80e584",
+  "siblings_Kinrath_south": "8f71ade410e925b9202fac04dba832272f80e5f8b92e4e5d84d1cc3ee17685e2",
+  "siblings_Kinrath_east": "7b329492a519dcae0883542e0619fd0ece1b5799807e50b04b111d962f2ecca5",
+  "siblings_Kinrath_north": "8c84187972efc3016ac993d1ffe1bbf3202a14b63af89be64184060ee369e7e5"
+ }
+}

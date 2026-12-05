@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 55.6,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.48795259999999996
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 27.1
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Bulloo__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['DESC_MISS', 'F_SIZE_JUMP']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "643c2bb46b1d08d8f64db630ded50c632618076685223a0999c85e8027d02d9d",
+  "east.png": "5f81dde938f6840fefcfb03f8f39144252bb468bfa21dd1ba56bb6be16906b31",
+  "north.png": "84a194a30e08ff9fedd2c42a09b799ebb4b9bdca753f5191af1c2a5b509db35b",
+  "scale.png": "35697ba7300fe33c1fd5d246de0276092b7719b3e7164ac646549b1499b2168f",
+  "siblings.png": "5aba9d9411815a3cd91a73af534273463be3abfa953132f55603cdd6b6cd8d44",
+  "facings.png": "55b583554638455c1d78b6211d983927f0ac5e2e0326375f7271716790ad5120"
+ },
+ "source_sha256": {
+  "south": "643c2bb46b1d08d8f64db630ded50c632618076685223a0999c85e8027d02d9d",
+  "east": "5f81dde938f6840fefcfb03f8f39144252bb468bfa21dd1ba56bb6be16906b31",
+  "north": "84a194a30e08ff9fedd2c42a09b799ebb4b9bdca753f5191af1c2a5b509db35b",
+  "scale": "5e013b6bb320ef619057a1a198b6d2ce9cbcc0c83de4e7b5bef8818f43dcc238",
+  "siblings_AA_Aerofleet_TwilightSea_south": "d4d158995b7f391c5f2be312e715abe73646ed8ad3ddf5876ffd6f8da2de8686",
+  "siblings_AA_Aerofleet_TwilightSea_east": "db03bf81438e839446680305383f9fad3f0c3ca8c851d64e15e94b776e2d499a",
+  "siblings_AA_Aerofleet_TwilightSea_north": "8c6c4c6c1ac1caad9445a8c37fd0772e8ab04d42bcb321468f3f23f0edeb6726"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 36.6,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4086612
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Tibidee__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band GOOD (model said good); blocking []; polish ['LEGIB_32']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "5d9d59cdfd9fb03914480b10e29b55e1714966ed8ba30ad408bc439094daa148",
+  "east.png": "e303458dd0b9ae47cca5ad26bb40fba2bbf95d29f2cadb302a8f6c89f71d3319",
+  "north.png": "3ba231db9e1b76bdf1af30ae1ef7839f67c2a45fe1ea3b81b4ddf229e04b2c90",
+  "scale.png": "52b53998b05d71a13edb77f4dd1c7bc225ec02f1fa1f71ff1b43dbaab1fd4837",
+  "siblings.png": "c4dfd828de28c275de234e7ee89dc612175ea8163bec86c509fbeef0984847a0",
+  "facings.png": "985b81c6c3950ab6f0fc7a83288fdfb6db3735ef687570f68c03e65574995ec3"
+ },
+ "source_sha256": {
+  "south": "5d9d59cdfd9fb03914480b10e29b55e1714966ed8ba30ad408bc439094daa148",
+  "east": "e303458dd0b9ae47cca5ad26bb40fba2bbf95d29f2cadb302a8f6c89f71d3319",
+  "north": "3ba231db9e1b76bdf1af30ae1ef7839f67c2a45fe1ea3b81b4ddf229e04b2c90",
+  "scale": "b4762fd0e003d751d4d84ac48ee10f5a8d828d426a9ca10abd738f825cea1773",
+  "siblings_Tibidee_south": "730418ebd024915c1395b6b268afab18177c1ec88434dadcead8d915457d1789",
+  "siblings_Tibidee_east": "410de3cf01ba7cf7e85099779f690663efbccaa31b231e00a0a39224fb65a9f8",
+  "siblings_Tibidee_north": "a60f1129737783ee79f33d665d9a81bc23c2d1c0a041cf3dcffa5dde4e631115"
+ }
+}

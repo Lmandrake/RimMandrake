@@ -1,0 +1,68 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 36.5,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4115268
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Shyrack__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band GOOD (model said good); blocking []; polish ['LEGIB_32']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "c2b9b3a616d4a2abf27c0c5b7540817993be05aa19e45db3e3fd57546c103bc3",
+  "east.png": "8b756688520a591f85d04757a9c7854bea19612fbb51c2a8f9b214c1bf995150",
+  "north.png": "fbca5ca773f0a9ce4ee724413e31765064e98a23d0e6eedbcd2a92b545e23df1",
+  "scale.png": "c11e77ea202e34a4a622007ebfb851d587af33eab3ff1cfb415d20986dc658b9",
+  "siblings.png": "c9a86ab707a09316c4a31f458c83770cbc1c3431c552582dd8fac119bbe17a09",
+  "facings.png": "ece7a2e06188336fd9416cdca0900b78e821ab98d3b2c217e6a391dd459f15bd"
+ },
+ "source_sha256": {
+  "south": "c2b9b3a616d4a2abf27c0c5b7540817993be05aa19e45db3e3fd57546c103bc3",
+  "east": "8b756688520a591f85d04757a9c7854bea19612fbb51c2a8f9b214c1bf995150",
+  "north": "fbca5ca773f0a9ce4ee724413e31765064e98a23d0e6eedbcd2a92b545e23df1",
+  "scale": "71c0d4f9d5d6ccde2c3a7805b967f1b5ef43b9cf389499b02a185ff1bc4d45d6",
+  "siblings_Shyrack_south": "38d0e3bb14411adac727b8cdc4cfacdd3c872f3d1297d12640faef57025f1174",
+  "siblings_Shyrack_east": "04f3a27615b54e958b045977f62c2ca0eb7190d60e04ebba48e17f878e15b90a",
+  "siblings_Shyrack_north": "afd8f66c9e2f2b3994e95d7b639213454c76b0bbb3d3386001f315d582a8bc36"
+ }
+}

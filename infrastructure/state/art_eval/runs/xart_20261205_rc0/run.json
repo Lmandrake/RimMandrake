@@ -1,0 +1,24 @@
+{
+ "run_id": "xart_20261205_rc0",
+ "test": false,
+ "started": "2026-12-04T23:09:20-08:00",
+ "subjects": [
+  "RM_Utikka__variant",
+  "RM_Zhissa__variant",
+  "RM_Chittik__variant",
+  "RM_Thozzik__variant",
+  "RM_ThozzikColony__variant",
+  "RM_Chatrak__variant",
+  "RM_Tetchik__variant",
+  "RM_Blinker__variant",
+  "RM_Candler__variant",
+  "RM_Cleaver__variant",
+  "RM_Shoal__variant",
+  "RM_Eesh__variant",
+  "RM_Muddal__variant",
+  "RM_Shulla__variant",
+  "RM_Aveluthia__variant",
+  "RM_Moravatha__variant"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#d22c47+preamble@v4#5f95df+regen_prompt_edit@v2#209449+severity@v9#eb1879+creature@v6#55eff8"
+}

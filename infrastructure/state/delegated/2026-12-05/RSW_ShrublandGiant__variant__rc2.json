@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 34.6,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4157438
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 20.6
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_ShrublandGiant__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['SIBLING_MISMATCH', 'STYLE_OFF']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "5afdee5ddd25e625860a35bf6260523a9f19e98ef26c5ff318ec76526213d86c",
+  "east.png": "afe9054a6cecb02a4692fe9eaab9810d30090efa87731282dff8e06cbc02f8a2",
+  "north.png": "27c25107b9bbbd9c2186711d6df7f15b48aa0a8ed7ab79ea39b55d00b73b9591",
+  "scale.png": "81b3f4e77957e58f924c314ebc5bef57675362522122a77e696dacd54011e178",
+  "siblings.png": "379a77f2acae724713f66eccfe2f534f8141f11197e3c17caef58c5ba96136f6",
+  "facings.png": "cd297eed3ed169eb75f361e373ecdb77ec2561ea3995653c6f1ee3d4bad63086"
+ },
+ "source_sha256": {
+  "south": "5afdee5ddd25e625860a35bf6260523a9f19e98ef26c5ff318ec76526213d86c",
+  "east": "afe9054a6cecb02a4692fe9eaab9810d30090efa87731282dff8e06cbc02f8a2",
+  "north": "27c25107b9bbbd9c2186711d6df7f15b48aa0a8ed7ab79ea39b55d00b73b9591",
+  "scale": "b2b7c28a0f762459888a2c1d16774dc0cd158752597c15550a3e2d1cbca850e9",
+  "siblings_RSW_ShrublandGiant_south": "4200f66f731353eb36709e2d8985fb883d1fd74628c89bdd029c320b3d83e586",
+  "siblings_RSW_ShrublandGiant_east": "8aa98ed20a6810c1997160f2b3bbdfd35b4434966d9dc470dff92ff5ed3e0394",
+  "siblings_RSW_ShrublandGiant_north": "4f35a47cfece50486f598e3585756cc93836e8b2fcb9c6624380376c77ed5e04"
+ }
+}

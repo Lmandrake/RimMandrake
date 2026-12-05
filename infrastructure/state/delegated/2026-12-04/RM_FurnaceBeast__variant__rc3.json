@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 31.8,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4328044
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 15.8
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_FurnaceBeast__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['SIBLING_MISMATCH']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "4500135aef6099bcf713b5bf3794eb0a7d02653efc7d526fd298453ef2a0a2b2",
+  "east.png": "a4b112a93f6075647787e59016257b158dd6e672ca97085a46d9f4ea2d955069",
+  "north.png": "1c930d79c9589f7778f08a86d70250dc4c7f31a703bd7abf781c0a6c22c840ac",
+  "scale.png": "deaa9198fdaf1b7e585429874876499ff4014c259f687184e81fe45ae19368ec",
+  "siblings.png": "5ec750e31026d7e637a50b51349947fd2fca001daeb3636636c5ec4fc032b3bd",
+  "facings.png": "2488545537c77f91a2be0c99db73162b28de9a7b388402995d0b59fcae92664c"
+ },
+ "source_sha256": {
+  "south": "4500135aef6099bcf713b5bf3794eb0a7d02653efc7d526fd298453ef2a0a2b2",
+  "east": "a4b112a93f6075647787e59016257b158dd6e672ca97085a46d9f4ea2d955069",
+  "north": "1c930d79c9589f7778f08a86d70250dc4c7f31a703bd7abf781c0a6c22c840ac",
+  "scale": "931b8eb7436bc67cb08a0a2b8f7e7b91a17f873d277ed8096b637d222933dd39",
+  "siblings_FurnaceBeast_Giant_south": "af08268eccd96c18b19893652164e5a06c80da64775e3b06b448fc9ce198b13a",
+  "siblings_FurnaceBeast_Giant_east": "0aa7f3884e804fcc8bd5362932cb2cb85bf04ecd6c1f76b5df207872fbe7e80d",
+  "siblings_FurnaceBeast_Giant_north": "433238cccc2c6b575f73533d254b9354f19832ea2aacd9f712fcd5b564dadede"
+ }
+}

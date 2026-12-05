@@ -1,0 +1,83 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 39.9,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.42818579999999995
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 46.0
+   }
+  ],
+  "regen": {
+   "model_requested": "sonnet",
+   "seconds": 17.5,
+   "models_reported": [
+    "claude-sonnet-5-5"
+   ],
+   "cost_usd": 0.13817780000000002
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Thurrock__variant",
+ "decision": "REGEN",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['F_SIZE_JUMP', 'STYLE_OFF', 'DEPARTURE_MISSING']; polish []",
+  "gpt regen: unsettled ['K1'], own blocking ['F_SIZE_JUMP']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "76dc9bc309fce271751d0430e422a575291b1ee23de62b8ba4dd2b0ca48c3752",
+  "east.png": "8fde06b3aedef0d6b3cd22d98dca6802dceb13b0275dfe0b6c1607df06be87fd",
+  "north.png": "58abae2b40af2159e07ce88ebcb2fe7bbd4dc1ed9da9d32541dfd02f4eb0f1c2",
+  "scale.png": "0558c6269721219a116bc749147e13b03946a505b4911d5ef924d740bf04aac0",
+  "siblings.png": "0bb1f8c9315ec662b30010b938bc68210da97bd6b5e99f7f8314c0a75bc6329d",
+  "facings.png": "2b026a1822054987704dee5c42bbc54853c1e534644fa652b8315120d323c512"
+ },
+ "source_sha256": {
+  "south": "76dc9bc309fce271751d0430e422a575291b1ee23de62b8ba4dd2b0ca48c3752",
+  "east": "8fde06b3aedef0d6b3cd22d98dca6802dceb13b0275dfe0b6c1607df06be87fd",
+  "north": "58abae2b40af2159e07ce88ebcb2fe7bbd4dc1ed9da9d32541dfd02f4eb0f1c2",
+  "scale": "f879513545cc4a8005eb67646a21cfbdfb60a0058bdb9131937f5395463114e7",
+  "siblings_RM_Thurrock_south": "1b6a69ea295301d23fa016249f1422e9068d385dd4a84edb0636b25313a5894b",
+  "siblings_RM_Thurrock_east": "6c64679bf0a378645633811c7dee2ae3a6d1880f3db7a2eb2c3a9002cde4b85f",
+  "siblings_RM_Thurrock_north": "32e6f15d29f3d325ce5fa3acce031c410fa85de5d8e626b32b5c8b7545c45bc8"
+ }
+}

@@ -86,6 +86,11 @@
       <li><bodyGraphicData><texPath>Things/Pawn/Animal/RM_Niim/RM_Niim</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>0.3</drawSize><shadowData><volume>(0.156, 0.35, 0.056)</volume><offset>(0, 0, -0.063)</offset></shadowData></bodyGraphicData></li>
       <li><bodyGraphicData><texPath>Things/Pawn/Animal/RM_Niim/RM_Niim</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>0.4</drawSize><shadowData><volume>(0.208, 0.35, 0.075)</volume><offset>(0, 0, -0.084)</offset></shadowData></bodyGraphicData></li>
     </lifeStages>
+    <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned colour variant (commission.csv) -->
+    <alternateGraphicChance>0.35</alternateGraphicChance>
+    <alternateGraphics>
+      <li><texPath>Things/Pawn/Animal/RM_Niim/RM_NiimVariant</texPath></li>
+    </alternateGraphics>
   </PawnKindDef>
 
   <!-- ================================================================== RM_Pallu -->

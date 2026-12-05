@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 37.4,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4103224
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 16.1
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Candler__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['DEPARTURE_MISSING']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "528f408930ad0b454c883a92703337cac2f05aafd78642e4a86ed20c7a5beb10",
+  "east.png": "02b136ae1662e77042da027d416475751596e8ca3a32c2fb94a185e96c764421",
+  "north.png": "e4e7d83442042407cf6eebf6cc166480fb183f59b7d1277156012f983aacf8e3",
+  "scale.png": "bd906d7175a62af1f7cdb491be9d8b6c163f746968fed7a2f6b5026078842a70",
+  "siblings.png": "d6beb68d8491119e73aa35eae66663ccd7e4bcc21501026cecdf28e94d44b758",
+  "facings.png": "5aaed788771ce9d628852df588b469c7cb130cc634af9246f0e4af08072f5a54"
+ },
+ "source_sha256": {
+  "south": "528f408930ad0b454c883a92703337cac2f05aafd78642e4a86ed20c7a5beb10",
+  "east": "02b136ae1662e77042da027d416475751596e8ca3a32c2fb94a185e96c764421",
+  "north": "e4e7d83442042407cf6eebf6cc166480fb183f59b7d1277156012f983aacf8e3",
+  "scale": "235f13fea4ea9a95132beb7c95484de2c8308d73be64b44f9fb886efe5b55725",
+  "siblings_Candler_south": "dbfb11c458a7ee63ea13db99d299ea5898a8665108fc6170383466047222041a",
+  "siblings_Candler_east": "e8017f22ecb33d29ec72e8fbe6b9fb02ebec57b8ac0e5b9dc33afb642efa2b0c",
+  "siblings_Candler_north": "6f0b2fb358b9f178117e73ba4593a1eee3ccfce533f51ab0cc77e31228477323"
+ }
+}

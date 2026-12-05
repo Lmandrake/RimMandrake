@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 39.7,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4221556
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 16.6
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Moravatha__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['OWNER_NOTE_IGNORED']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "8ab6289ec9ffc682ad3bf17f9a8c497d27b4e9306674bd9e0c1d81cf8b734e36",
+  "east.png": "14a1417ab398fa82a000abf5038337fbead98020aa6c9c6eb4548d22a413eefe",
+  "north.png": "854d12dbb6f410d44c72d686d461b6432ce3c7e9c5de471ff7b24a63dc29b0f9",
+  "scale.png": "98df3c086e4a64506f76055fb0efe04ea25b2be65467fd3a0cea5d214dd46a31",
+  "siblings.png": "c554c3fd85bd2ad456f70ffab12d341f735f201ee8dbfbc3e468766f9fe9863f",
+  "facings.png": "8b513218246dea5c04c2b95b0b217dae006519e8c8607cc5587dae62b7a6d090"
+ },
+ "source_sha256": {
+  "south": "8ab6289ec9ffc682ad3bf17f9a8c497d27b4e9306674bd9e0c1d81cf8b734e36",
+  "east": "14a1417ab398fa82a000abf5038337fbead98020aa6c9c6eb4548d22a413eefe",
+  "north": "854d12dbb6f410d44c72d686d461b6432ce3c7e9c5de471ff7b24a63dc29b0f9",
+  "scale": "f0af728f502e83dfae566a9e130bf4132f11095bd207d3c4714691920d1f01e4",
+  "siblings_RM_Moravatha_south": "ee59dc494fdfee60210d34901ac17da80dd26f672749639f020ab50be86917b0",
+  "siblings_RM_Moravatha_east": "1dfb21ab642d6ce777b140670b98dcaa208c2a96ecfc9dcd01eecf5fb74c6f8c",
+  "siblings_RM_Moravatha_north": "ad9fc4221bd556026a04e2af5b5c42e16535483208ce10125930bfa8b62840c7"
+ }
+}

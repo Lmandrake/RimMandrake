@@ -1,0 +1,142 @@
+[
+ {
+  "id": "arteval_RM_Visceral__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Visceral__variant",
+  "prompt": "A lean, plated predator about the size of a human, drawn as a RimWorld creature sprite in a painterly, realistic vanilla RimWorld style on a transparent background. Seen from slightly above. The body is lean and plated, with overlapping armour plates in the same palette as the previous render. A long segmented tail trails behind it. Two hooked raptorial forelimbs, made for seizing prey, curve forward, and the head ends in a toothed maw with visible teeth. A dorsal crest spine rises along the top of the back. Soft painted edges; value and colour contrast against the ground carry the silhouette. Framing for every facing: the whole creature sits inside the canvas with a few pixels of clear transparent margin on all four sides. The crest spine tip, the highest point of the body, has clear transparent space above it, and the tail tip, the hooked limb tips and the feet are fully inside the frame. North view: rear view, seen from behind. It shows the back plating, the segmented tail and the haunches, with the eyes hidden. The body is slightly lower on the canvas than before and at the same scale as the south view, so the crest spine tip has a few pixels of transparent margin above it, like the south view. South view: front view, eyes toward the viewer, with the toothed maw and both hooked forelimbs visible and the crest spine tip inside the canvas with margin above. East and west views: side view with the long tail extending behind and the crest spine tip clear of the top edge.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: X_CROP",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc2",
+  "drawsize": 2.5,
+  "module": "walker",
+  "target_texpath": "RimUtinni/UtinniPatches/Visceral/VisceralVariant"
+ },
+ {
+  "id": "arteval_RM_RustNipperJuv__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_RustNipperJuv__variant",
+  "prompt": "A young rust nipper, a juvenile of the rust nipper species, too small yet to join a massed crawl over a wreck. Its shell is pale tan, thin and unhardened, with no rust-orange plating yet. Its eyes glow only faintly, a dim ember-orange. Transparent background, painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast against the ground carry the silhouette.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: SIBLING_MISMATCH, SIBLING_MISMATCH; prompt_gate: sentence-drop",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc2",
+  "drawsize": 0.8,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/SeaBeasts/RustNipper/RustNipperVariant"
+ },
+ {
+  "id": "arteval_RM_SiltLampreyJuv__variant__rc2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_SiltLampreyJuv__variant",
+  "prompt": "RimWorld creature sprite, a gillclamper (juvenile silt lamprey): a slick, near-black eel the length of a forearm, long and slender, with a continuous fin along its back and another along its belly, ending in a round sucker-mouth at the head end ringed with rows of small hooked teeth instead of a jawed eel mouth. Dark glossy skin with subtle blue-grey sheen highlights on the back, paler slate underside. Keep the east (side) view exactly as already rendered: the whole body seen in profile, head with the round toothed sucker-mouth at one end, tail tapering at the other. South view, front view: the same complete long body, foreshortened along the canvas so it runs up the picture the way the adult silt lamprey's south view does; the round sucker-mouth with its rings of hooked teeth sits at the lower end toward the viewer, the long trunk with its back and belly fins trails upward, and the tail tapers at the top of the canvas. North view, rear view seen from behind: the same complete long body running up the canvas as the adult's north view does; the tail fin is at the lower end toward the viewer, the long trunk with its back and belly fins runs upward, and the head with the sucker-mouth hidden sits at the top. All three views show the same full body length and proportions, the same near-black palette and the same fins. Transparent background, painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast against the ground carry the silhouette.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: SIBLING_MISMATCH, SIBLING_MISMATCH",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc2",
+  "drawsize": 0.8,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/SeaBeasts/SiltLamprey/SiltLampreyVariant"
+ },
+ {
+  "id": "arteval_RM_Skarrin__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Skarrin__variant",
+  "prompt": "RimWorld creature sprite of a skarrin, a forearm-long, knife-slender silver eel, with a transparent background, painterly vanilla RimWorld style, realistic. The body is long, narrow and silver, with a pale belly and a darker slate-silver back, and it curves in a gentle S. A row of thin, sharp fins runs the full length of the body, held out stiff as blade-like cutting edges, each fin translucent with a firm pale ridge. The head ends in a round suction-cup mouth in place of jaws. On the south and east views the mouth faces the viewer: a large pale-lipped disc with a dark red-brown throat at the centre. Inside the rim sit two concentric rings of small, pale ivory rasping teeth. Each tooth is a tiny sharp cone with a bright highlight on its lit side and a dark shadow on its other side, so the ring reads as a toothed wheel of distinct, countable rasps. Light and dark values alternate around the ring, and the rasps stand out against the dark mouth lining. On the north view the rear shows: the tail, the fin row and the back, with the mouth hidden. Soft painted edges; value and colour contrast carry the silhouette. Keep the silver palette, the slender body and the stiff fin row exactly as in the previous render, and change only the mouth rim detail.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DEPARTURE_MISSING, DEPARTURE_MISSING",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc2",
+  "drawsize": 0.85,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/RM_Skarrin/RM_SkarrinVariant"
+ },
+ {
+  "id": "arteval_RM_Gristleswarm__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Gristleswarm__variant",
+  "prompt": "A knee-high scuttler of gristle and plate, a small many-legged walker from rot-slow country that feeds on sinew, hide and bone-rind. Realistic painterly vanilla RimWorld sprite, transparent background, soft painted edges; value and colour contrast carry the silhouette. The body is low and compact, with overlapping warm brown back plates. The plates are crazed all over with a cracked pattern like dried mud, with fine dark fissures across dry, matte, earthy brown surfaces. Every leg joint shows exposed gristle that is leathery, dry and neutral grey, a cool desaturated stone-grey. This grey is clearly cooler and lighter than the warm brown plates, so each joint reads as a distinct grey band between brown leg segments. The brown colour stays on the plates and armour only, and the grey belongs to the joint sinew alone. Legs are sturdy and segmented, built for scuttling. The pose is a grounded walking stance, and the creature is small, with the compact, simple forms that stay readable at the size it appears in game.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DEPARTURE_MISSING, DEPARTURE_MISSING; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc2",
+  "drawsize": 0.5,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Gristleswarm/RM_GristleswarmVariant"
+ },
+ {
+  "id": "arteval_RM_Sloghog__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Sloghog__variant",
+  "prompt": "A sloghog, a warty, barrel-bodied hog grazing poisoned ground with total contentment, for the game RimWorld. Low, heavy, barrel-shaped body, broad rump, short sturdy legs, muddy olive-brown hide. Dense fields of warts cover both flanks, in clusters of varied size. Content, half-shut eyes. Mineral crust lies thick across the snout pad and at the tusk bases. Two short, curved tusks rise from the lower jaw. Each tusk has three zones: a crust-ringed base, a smooth warm-ivory middle, and a tip capped in rough, speckled mineral encrustation. The tip cap is a thick, bumpy, granular lump of pale grey-ochre crust, the same material as the snout crust, covering the last third of the tusk, so each tusk reads as crust-capped at the point. Both tusks show the same cap colour, thickness and texture in the south and east views. Painterly vanilla RimWorld style, realistic, transparent background, soft painted edges; value and colour contrast against the ground carry the silhouette. Single creature, full body, centred.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DEPARTURE_MISSING, DEPARTURE_MISSING",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc2",
+  "drawsize": 1.0,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Sloghog/RM_SloghogVariant"
+ },
+ {
+  "id": "arteval_RM_Sootgrazer__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Sootgrazer__variant",
+  "prompt": "A single RimWorld creature sprite sheet of a sootgrazer, a slab-shouldered grazer that works ash-fall like pasture, eating the deposition itself and pressing what it cannot burn into brick. Three views of the same adult animal: front view with eyes toward the viewer, rear view seen from behind showing back and haunches with eyes hidden, and east side view with the head lowered to graze. Body: heavy, blocky slab shoulders, a solid torso, sturdy legs and broad hooves. The hide is the exact grey of settled ash, marked with darker grease-streak shadows running down the flanks and shoulders, a weathered look the animal never had rain to wash away. The nostrils are fringed with comb-like filter bristles, clearly visible on the front view and the east side view. Consistent scale across views: the front view and the rear view show the animal at the same body width and the same body height, with the shoulder slab spanning the same width in both and the hooves resting on the same ground line, so the rear view is drawn at the full size of the front view. The torso mass and leg length stay constant in all three views. Only the east view sits lower, because the head is lowered to graze. Keep the same ash-grey palette, grease-streak pattern and body proportions in every view as in the reference image. Transparent background, painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast carry the silhouette against the ground.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_SIZE_JUMP, F_SIZE_JUMP",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc2",
+  "drawsize": 0.95,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Sootgrazer/RM_SootgrazerVariant"
+ }
+]

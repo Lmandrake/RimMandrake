@@ -1,0 +1,22 @@
+{
+ "run_id": "xart_20261205_rc2",
+ "test": false,
+ "started": "2026-12-04T23:46:48-08:00",
+ "subjects": [
+  "RM_Visceral__variant",
+  "RSW_Skalder__variant",
+  "RM_Karrimeth__variant",
+  "RM_RustNipperJuv__variant",
+  "RM_SiltLampreyJuv__variant",
+  "RSW_LaaJuv__variant",
+  "RSW_Runyip__variant",
+  "RSW_YobshrimpJuv__variant",
+  "RM_Murrin__variant",
+  "RM_Skarrin__variant",
+  "RM_Excretor__variant",
+  "RM_Gristleswarm__variant",
+  "RM_Sloghog__variant",
+  "RM_Sootgrazer__variant"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#d22c47+preamble@v4#5f95df+regen_prompt_edit@v2#209449+severity@v9#eb1879+creature@v6#55eff8"
+}

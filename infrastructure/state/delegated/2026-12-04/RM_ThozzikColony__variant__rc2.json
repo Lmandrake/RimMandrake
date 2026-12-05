@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 38.0,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4115478
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 23.3
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_ThozzikColony__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "d4e1bf97f6c0dc1b4dde14b21e2f282068a9a6a8b0c2297c751830cc72ad3f8d",
+  "east.png": "bbc46538116f7691f31b7c6fd6c0526ea0a21df7f3b47834ac265699f96b79d5",
+  "north.png": "7b1e38343766637dbcafd7974f836d9d5960e0b27fef92057febeb189c534964",
+  "scale.png": "b5ca24ad8144cfaa59c12af649ee0a7d1119870d0ebf16f9f97d965170c52475",
+  "siblings.png": "d04ecd1f6b800e72604161dcc6c908564587ce57ece18c35e5fc07287bb45df5",
+  "facings.png": "1cc5e9779de4655daab41b87377cdc6f819563281d753c3d5a083ea6a3bccb93"
+ },
+ "source_sha256": {
+  "south": "d4e1bf97f6c0dc1b4dde14b21e2f282068a9a6a8b0c2297c751830cc72ad3f8d",
+  "east": "bbc46538116f7691f31b7c6fd6c0526ea0a21df7f3b47834ac265699f96b79d5",
+  "north": "7b1e38343766637dbcafd7974f836d9d5960e0b27fef92057febeb189c534964",
+  "scale": "d20f2b7087a4b77e32ee610d24570cb636da70ba26d7aebd5d36261a0059f978",
+  "siblings_Thozzik_south": "b8eaff85da4369f8a822a5658e3f11ad0249c4de02258a5e285391b01e645ad2",
+  "siblings_Thozzik_east": "3b4b9ca0612aa4fefa4d3f792ad868e34821a90484d715267382f9ac54f632ed",
+  "siblings_Thozzik_north": "db68ac88b9361f4908edbbea6a19e38a1dac87631bbf4d3af76c2bb03499020f"
+ }
+}

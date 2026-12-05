@@ -1,0 +1,62 @@
+[
+ {
+  "id": "arteval_RSW_Whisperbird__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Whisperbird__variant",
+  "prompt": "A whisperbird, a golden rainforest bird of Yavin 4, drawn as a sprite for RimWorld in painterly vanilla RimWorld style, realistic, on a transparent background. Lean, long-legged wading-bird build with a light body. The plumage is warm golden. The head is small, bare and featherless, coloured blue-grey, and the long thin bare neck is blue-grey too, slender and rising from the shoulders. The beak is long, slim and straight, pale orange-tan from base to tip, tapering to a fine point and carried in line with the neck. The legs are long and slender, with slender long-toed pale grey-tan feet and short, modest claws. A long tail trails from the body, golden with soft warm-brown tracts. The darker feather tracts on the wing coverts and the tail are soft painted warm-brown gradations that follow the feather shapes and blend gently into the golden plumage; the feather shading is smooth and continuous. Soft painted edges; value and colour contrast carry the silhouette, the golden body standing clearly against the ground. The same design, silhouette, scale and palette throughout, centred in frame on a square canvas, with the creature filling the frame at drawSize 2.0.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS, STYLE_OFF, CANON_MISS, STYLE_OFF; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc1",
+  "drawsize": 2.0,
+  "module": "walker",
+  "target_texpath": "RimStarWars/SWBestiary/Whisperbird/WhisperbirdVariant"
+ },
+ {
+  "id": "arteval_RSW_Iriaz__variant__rc3_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Iriaz__variant",
+  "prompt": "A greenish herd grazer from Dantooine (iriaz, younger variant), game sprite for RimWorld. Long neck carrying a head with two horns that sweep backward along the skull. Greenish body, with yellow-orange spots scattered across the shoulders and back. Calm, docile grazer posture, walking-ready legs, body proportions as in the reference image. A thin whip tail trails from the haunches. The tail ends in a small, clearly visible tuft of darker olive-brown hair, a rounded brush about three times as wide as the tail shaft, with a lighter edge so the tuft reads against the ground. The same tuft appears in every facing where the tail is visible: trailing behind the haunches in side view, hanging between the haunches in rear view, and peeking past the hip in front view. Facing: east is a side view, south is a front view with eyes toward the viewer, north is a rear view seen from behind showing back, haunches and tail, with the eyes hidden. Transparent background, painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast carry the silhouette. Keep everything else exactly as in the reference image: palette, body plan, horns, spot pattern, tail length.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: CANON_MISS, CANON_MISS",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc1",
+  "drawsize": 1.65,
+  "module": "walker",
+  "target_texpath": "swanimals/Iriaz/IriazVariant"
+ },
+ {
+  "id": "arteval_RM_Dhuvvox__variant__rc3_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Dhuvvox__variant",
+  "prompt": "A small RimWorld creature sprite, the living dhuvvox, a ground-walking creature on a transparent background. Painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast against the ground carry the silhouette. The body is one irregular, fused, glazed slag nodule, a heavy lumpy mound of cooled volcanic glass with uneven bulges and glassy melt-drips. The colouring is rust-brown glass over a dark slag ground tone, with a wet slag sheen, pitted glassy highlights and rust-orange fused streaks. Tiny bright glints glitter across the glaze, as if the body were dusted with flecks of mirror. Several short stubby legs, cast from the same glass, grow from the underside of the lump and carry it low to the ground. At the front lip a small blunt snout of the same glass sits tucked low, with two tiny dark glossy eyes. The surface reads as mineral from edge to edge, with smooth glaze transitions, a pitted crust and mirror-like reflections. Facings: the front view, eyes toward the viewer, shows the snout and eyes under the lip of the nodule. The side view shows the lump in profile with the snout at one end. The rear view, seen from behind, shows the hind end of the nodule: the back mass curving down to a smooth blunt back edge, a short leg on each side, and the head end hidden on the far side of the body. Consistent lighting from the upper left across all views. Build the body from this description alone, with no earlier render as a reference.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: F_NORTH_FACE, STYLE_EARTHLY, F_NORTH_FACE, STYLE_EARTHLY",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc1",
+  "drawsize": 0.5,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Dhuvvox/RM_DhuvvoxVariant"
+ }
+]

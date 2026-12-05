@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 39.7,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.416642
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 18.6
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Niim__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "39e3a8d137702778523f565aa557dd0451ac81c2a9a8df5d8883117c85d76b73",
+  "east.png": "04b1c0da9c524c043d0c82b369bb74fbda7f93d47aa50b2763c02106c5a8c82b",
+  "north.png": "16b2069ae31cd8c8481f298f8f625f895e3355b612adfda4dfa4720a2b1db79f",
+  "scale.png": "0f1d1e1d58f07fbd2982f00b6a4a5a13de33aa737214016bab6b42c5183b867f",
+  "siblings.png": "b068b43a320542486f01e637b9abae8260672886da5929d38397da30ddcd1833",
+  "facings.png": "6573e7cc98d5304b9ae93d0dc8642fdaf65fb911a003d6785c413d4754a82d3e"
+ },
+ "source_sha256": {
+  "south": "39e3a8d137702778523f565aa557dd0451ac81c2a9a8df5d8883117c85d76b73",
+  "east": "04b1c0da9c524c043d0c82b369bb74fbda7f93d47aa50b2763c02106c5a8c82b",
+  "north": "16b2069ae31cd8c8481f298f8f625f895e3355b612adfda4dfa4720a2b1db79f",
+  "scale": "a71d86df2272ba3c3d32a3f09726302604fd9b90804676ed2cd48105d4da3d68",
+  "siblings_RM_Niim_south": "5c7e2d068c37d90fc328182127c45a760b822c7fe88434654c0cd2b592567a38",
+  "siblings_RM_Niim_east": "972955e43566e41e47a9277df4fb0f32db36a2b1d0a0b1e70c7e20a819dcdb6c",
+  "siblings_RM_Niim_north": "5fd2ebd1615bada53d5bd693e6b8bc8a4e9b1cf77c501912d08b739b5ca81f4b"
+ }
+}

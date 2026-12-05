@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 38.5,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.41709379999999996
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 17.7
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Runyip__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['CANON_MISS']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "e392551a4993630657e06f0f075e6c3667154b411c93a5b0bbce59662683de34",
+  "east.png": "472575341b4505d28ec1e07344554b76b69937e8890074e098d984bf72050e68",
+  "north.png": "73399a9199268fc13519035823086d684600b58ce575607a7316cba81bd1d44c",
+  "scale.png": "dfae90598712bb28fc0f6c115ec8ef0a95f9efe5d59cd38a6ccf67e8ee1ad699",
+  "siblings.png": "fb369f38ed66073bc6e05464be45a3011900b44f6bb1b9973b258f750015becb",
+  "facings.png": "63be880d1ffa3749046027becc254cd40b1f7435204220825d603442b4c9f029"
+ },
+ "source_sha256": {
+  "south": "e392551a4993630657e06f0f075e6c3667154b411c93a5b0bbce59662683de34",
+  "east": "472575341b4505d28ec1e07344554b76b69937e8890074e098d984bf72050e68",
+  "north": "73399a9199268fc13519035823086d684600b58ce575607a7316cba81bd1d44c",
+  "scale": "9c44cc2e485e0c9577e7afc7830b3e139d4caafda5a43b09907fef3ae6052fbd",
+  "siblings_Runyip_south": "f9f60baff0cfe91dee58f1fa9dc2d0d3a6b9a4bf465249577393fbd5e72dad2d",
+  "siblings_Runyip_east": "148d09005ca608b7d3fcf2b191ff33439ea66929a1dd816b2c3377da5f6510a3",
+  "siblings_Runyip_north": "8fcf70229b7824a48e0b5e906eb3cbb82062f86454b9e05788f0eda1bffa67d6"
+ }
+}

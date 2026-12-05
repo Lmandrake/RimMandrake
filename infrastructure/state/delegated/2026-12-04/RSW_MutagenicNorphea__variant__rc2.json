@@ -1,0 +1,68 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 33.3,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4085414
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_MutagenicNorphea__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band GOOD (model said good); blocking []; polish ['LEGIB_32', 'SCALE_WRONG']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "204f4eedd49a72f636c887a5a7141c572a1609c363c845b427655000e1e987cb",
+  "east.png": "4bd1e1e4d9e5fd689c99c76495c2c1a7d16fbdf4058a3a96ceaadac797c37691",
+  "north.png": "4d8602a3acae2fa7f1b5580427deb5f22acb23bc63321ffa21504d5159027f77",
+  "scale.png": "8b35239f72a6af7da385d68663010ef3d04f08e548caccd473e29650fdd9f824",
+  "siblings.png": "67f47dd22e4f101d3fbc5422959778fb8f2c8d3cd5090cc1e724d0ef3f543707",
+  "facings.png": "e3454e18c6dd3683452c45e552bcc25fa6a68f371f12e09d55b2df290c19a911"
+ },
+ "source_sha256": {
+  "south": "204f4eedd49a72f636c887a5a7141c572a1609c363c845b427655000e1e987cb",
+  "east": "4bd1e1e4d9e5fd689c99c76495c2c1a7d16fbdf4058a3a96ceaadac797c37691",
+  "north": "4d8602a3acae2fa7f1b5580427deb5f22acb23bc63321ffa21504d5159027f77",
+  "scale": "700dd32fbc2e98416304fc5fc08ed54fbfd2073190bc3f176cbd7118c6614e03",
+  "siblings_MutagenicNorphea_south": "a5c1eb9fcf03419064e8b21c01dc0d723797e34481c20acb568ac9867b9eb698",
+  "siblings_MutagenicNorphea_east": "b7e5e0aad674e127ff0b7766606f54f7e477058bead2f853ec38bc8e54afda7c",
+  "siblings_MutagenicNorphea_north": "cc47c75bf574ee08f2fa8f85a35bf8011e9bfa274257f40569d134d2116abe9f"
+ }
+}

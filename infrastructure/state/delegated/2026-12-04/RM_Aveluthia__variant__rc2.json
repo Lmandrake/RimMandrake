@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 34.1,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4153576
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 41.5
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Aveluthia__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['ALPHA_HALO']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "474fa0c3a635843f7200050d8f41b944ad047f36879283f34c489b55ef88a44f",
+  "east.png": "6908baec0cfb672f0b8410b62543293b1bb8a8092ae2432308807a52f0240570",
+  "north.png": "d6c803dd9c5e8ea7f7972866ce8b1aa14520fd44494e39a849ad0f97b0db2143",
+  "scale.png": "0e13117d0a18c2db03da7488aa49fded3bae1d2d982119eef50a1e8660a6c0c1",
+  "siblings.png": "b57cb6a27e72d371e88337611d94fff7beefe959404892b60a367972e923f1a1",
+  "facings.png": "06bc7a2c871d7f7e13846cfba37013b835620dde24d37bf4307ee2117227fa48"
+ },
+ "source_sha256": {
+  "south": "474fa0c3a635843f7200050d8f41b944ad047f36879283f34c489b55ef88a44f",
+  "east": "6908baec0cfb672f0b8410b62543293b1bb8a8092ae2432308807a52f0240570",
+  "north": "d6c803dd9c5e8ea7f7972866ce8b1aa14520fd44494e39a849ad0f97b0db2143",
+  "scale": "e9abd458c5826a2715003af9ba159b064d815922970bd1c4ac21abe56eed7318",
+  "siblings_RM_Aveluthia_south": "2fd0196f019db4a646c0793b42b56de36bc18deb634ebc36f61c3550be8f1e01",
+  "siblings_RM_Aveluthia_east": "bbdba019ca5f62e762eaf4642509b5550c910b59f7f36fb75dcf849e142b71b2",
+  "siblings_RM_Aveluthia_north": "be3cd93f42f87e1131dd37de6ba7c2bcec34b9af0138f2fcda248043aea079e5"
+ }
+}

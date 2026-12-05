@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 37.6,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.40832019999999997
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 17.5
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Skalder__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['STYLE_OFF', 'SIBLING_MISMATCH']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "d80ab97f03d183c6a401a090bbed618ea34fd3f8705f7f315c1f443751310399",
+  "east.png": "7e07864ab30f1d7b2eeede46ef83c90b42eecdc62c9186180dcc316c53026a38",
+  "north.png": "4f4041004f3caff99a2242bde608be6172b4bb6ad91fae52a35b34b9c120e79a",
+  "scale.png": "81c94c4af0d43ec76507dc10b24063ecf812f5bb673434d62d4d4de56a876fc1",
+  "siblings.png": "f44865e1489138d60830281fac4e9f6e63f7272303938309975f987420f38136",
+  "facings.png": "6264397cf2c0bd95275053ce537f60b1a9f9144e29c9ebe60ecb06b62e4dbe32"
+ },
+ "source_sha256": {
+  "south": "d80ab97f03d183c6a401a090bbed618ea34fd3f8705f7f315c1f443751310399",
+  "east": "7e07864ab30f1d7b2eeede46ef83c90b42eecdc62c9186180dcc316c53026a38",
+  "north": "4f4041004f3caff99a2242bde608be6172b4bb6ad91fae52a35b34b9c120e79a",
+  "scale": "fe49444dff1729ab1e73e73befce2bcae79bff27c1b3521d103adf80b67c5dd8",
+  "siblings_Skalder_south": "3c361e748cad9a06332d7dc5267cdfe8c1d1ff38ff22e81cf0e048a006c8c327",
+  "siblings_Skalder_east": "aa4dc02c8a75f3962c8f2305b1850edad348240dd116df011cb3042ec61bd688",
+  "siblings_Skalder_north": "19dbcd4c841c164dd10f30ab58a3317e6df8f435555909c9f158902a1fb5841a"
+ }
+}

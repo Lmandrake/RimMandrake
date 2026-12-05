@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 43.4,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4191342
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 14.3
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Chittik__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['DEPARTURE_MISSING']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "1f50f8a5d8eba6349fe1912fb8317f66d128b967e74854687f00a999206abfb6",
+  "east.png": "bce00c737ce7336f6a9d3f9b285d6af41d6152ed925be8bc701b0065b54345de",
+  "north.png": "54f54a44d8daeb84fe47ffefa35f913a5095443ccfd676fde7de5e9d6a01042a",
+  "scale.png": "dcc8f174a2b86e6c2195089e2a5c83b529a423b340235e4cbc4468e131e2e322",
+  "siblings.png": "7bca298411d55fe3e42be3fb2fb482741f43430262860e0e3370d0dd7f3f58f6",
+  "facings.png": "cb4566c859e2d1aa21f44a3c1ccdf0318aa43b53d5442941d1c1f3b585600235"
+ },
+ "source_sha256": {
+  "south": "1f50f8a5d8eba6349fe1912fb8317f66d128b967e74854687f00a999206abfb6",
+  "east": "bce00c737ce7336f6a9d3f9b285d6af41d6152ed925be8bc701b0065b54345de",
+  "north": "54f54a44d8daeb84fe47ffefa35f913a5095443ccfd676fde7de5e9d6a01042a",
+  "scale": "4c8e3eb328af1d2ea41afb43416d789d0db4e7d51586e3f80377ac1536a37fa3",
+  "siblings_RM_Chittik_south": "ebfd195560e44c30ee2fc39c2afc38c980d2f38d2c77ed11ba313b717a214bff",
+  "siblings_RM_Chittik_east": "3034bea4ac29a39ded7f9eeed9a8889409ebcd663ca26b432a57383411ad2533",
+  "siblings_RM_Chittik_north": "a2acc0df27bddf810ef13666443b9131291c279ffdfe27166a6a331d60e28294"
+ }
+}

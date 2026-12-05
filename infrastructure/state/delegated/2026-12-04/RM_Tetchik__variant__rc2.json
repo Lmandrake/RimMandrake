@@ -1,0 +1,83 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 42.3,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.42279219999999995
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 36.8
+   }
+  ],
+  "regen": {
+   "model_requested": "sonnet",
+   "seconds": 12.6,
+   "models_reported": [
+    "claude-sonnet-5-5"
+   ],
+   "cost_usd": 0.1321178
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Tetchik__variant",
+ "decision": "REGEN",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['DEPARTURE_MISSING']; polish ['LEGIB_32']",
+  "gpt regen: unsettled ['K1'], own blocking ['DEPARTURE_MISSING']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "d34728b942f643a3761fd6cc26405761fb8b881d13db240cb8b03a82d5ff37af",
+  "east.png": "50f6a0303b1dfea238a448cc3dcdba985ddbd5b7887b220c3d05dc2514242238",
+  "north.png": "e31e3e759e44169c81b11cf29b4012d8a8e4297db42778b15537819c4483812d",
+  "scale.png": "5c6cd1d4de220f448608b290b27aaff513b3389aebb5ce2084b43e2307bc8663",
+  "siblings.png": "8d4e9636610fb8f015921be24254dc8634aa770904dce8977c7151c5a373743d",
+  "facings.png": "ee351f0c56ae55fe000f824a97ed53e432349546e1869858c5d732c4bdc68e3f"
+ },
+ "source_sha256": {
+  "south": "d34728b942f643a3761fd6cc26405761fb8b881d13db240cb8b03a82d5ff37af",
+  "east": "50f6a0303b1dfea238a448cc3dcdba985ddbd5b7887b220c3d05dc2514242238",
+  "north": "e31e3e759e44169c81b11cf29b4012d8a8e4297db42778b15537819c4483812d",
+  "scale": "78723dffa8f669e60bf115a39e9e14779455d8e654c0c069e631a46d932b590a",
+  "siblings_RM_Tetchik_south": "e79b610a8d4efe4cf8bb6c9652ffbd744463f6944ee36d689a4e00cdf3a093cc",
+  "siblings_RM_Tetchik_east": "cfb56fdde3de22331930b868c08ce6ffe93a1d5cfa717b2298331b57d9f3d7cf",
+  "siblings_RM_Tetchik_north": "077ed6c7c9bbfad8e034fee69373c3c794d6a37b56f2a8b0050b8e547c729768"
+ }
+}

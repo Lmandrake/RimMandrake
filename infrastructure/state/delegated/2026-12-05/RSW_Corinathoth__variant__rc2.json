@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 35.9,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.412874
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 18.7
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Corinathoth__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['CANON_MISS', 'CANON_MISS']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "e36b1440f0b24556ede330b8f9d4616ac6f2666a28f198e828bf88c27fefef4a",
+  "east.png": "b0d6f77520a6da1b06fc5ccc2899630fd061de004163ba3c6910d679b5959203",
+  "north.png": "0383983b61edc8c326803937641d0281a92a88a9498c602b46ef6035dcb3b2c8",
+  "scale.png": "1cab56cde29fc9974214c9f4fc63a8d70794a496752931fc650e77232b31d8fb",
+  "siblings.png": "3c51bd96769110e2996a840e1a4e04f3f504b57052c0e3cae7aedbe424b9e680",
+  "facings.png": "622d7a6091b387fbe193f0eac835ea3ec7dd0256f17de1769c698b898c397ab5"
+ },
+ "source_sha256": {
+  "south": "e36b1440f0b24556ede330b8f9d4616ac6f2666a28f198e828bf88c27fefef4a",
+  "east": "b0d6f77520a6da1b06fc5ccc2899630fd061de004163ba3c6910d679b5959203",
+  "north": "0383983b61edc8c326803937641d0281a92a88a9498c602b46ef6035dcb3b2c8",
+  "scale": "ddd8170eab8b472756b5e7cf808a298a7876ee0f443b4b9850f15b673ec3a2ae",
+  "siblings_Corinathoth_south": "77d97c4c65e56a8175f9b55fdba5968a0f776d497d192b536f53694fe62cce23",
+  "siblings_Corinathoth_east": "3e38592bf32ad456b70d38d1665a92f8243ab29d73eb6c84c1fbec936e6967e2",
+  "siblings_Corinathoth_north": "f3d011c1137d6788ed3104c6dc95f3b5b70b9eb63d9e67ef5798f76b882a5339"
+ }
+}

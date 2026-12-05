@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 44.4,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4243384
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 25.1
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_LaaJuv__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['DESC_MISS']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "cf92db7a8bfcf57a493be1fba07e7e8b0b0a72305544ba0a4133d9ae46d9717b",
+  "east.png": "a26fbea91eca59f0da6165d0d2ef9d40e36e53c1f1ebf0f06bdfb4b0b06094c0",
+  "north.png": "4f8a6479ad1371933f6b551c7508e90d0bede33035e79dbac894eef45b415a85",
+  "scale.png": "7ea0fbaa1a56694226e6d83e45639dec4d326e2fca5418c08ffec289dc2c1847",
+  "siblings.png": "3a6cb13d99a02261709539a322f73fb4f23b91bf4fa19ff969ea26f8c935bda0",
+  "facings.png": "857e7e266280ac289f29f668c646e614262e71813e40f3c1e1ee851bdfe320bf"
+ },
+ "source_sha256": {
+  "south": "cf92db7a8bfcf57a493be1fba07e7e8b0b0a72305544ba0a4133d9ae46d9717b",
+  "east": "a26fbea91eca59f0da6165d0d2ef9d40e36e53c1f1ebf0f06bdfb4b0b06094c0",
+  "north": "4f8a6479ad1371933f6b551c7508e90d0bede33035e79dbac894eef45b415a85",
+  "scale": "94defe630ee0996999eb9c157f5529ac0a2d5e2446054f539febc9df31b7f7a9",
+  "siblings_Laa_south": "5592efbd5f7d71d0aaf9b24e4359f488164a555562eaff95d93f68c87e238613",
+  "siblings_Laa_east": "bb8b78176d45a7568760139b01ab2b5e999c920e27049d1ace04c40d2d659208",
+  "siblings_Laa_north": "df7beae389c6094455460e770d7962f75ee2de962fe712be4d16be6a246db250"
+ }
+}

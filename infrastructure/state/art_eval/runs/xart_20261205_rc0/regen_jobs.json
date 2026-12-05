@@ -1,0 +1,162 @@
+[
+ {
+  "id": "arteval_RM_Zhissa__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Zhissa__variant",
+  "prompt": "A zhissa, a large pale-eyed grazer of the ice sheets, in painterly vanilla RimWorld style, realistic, transparent background. Sturdy four-legged walker with a heavy, low-slung body, thick insulating coat in cool slate grey and frosted white, broad hooves, and a slate-grey head carried low for grazing. Faint threads of pale-blue static run across the coat and shoulders, like small sparks held in the fur. The head carries six eyes in two rows of three. Every eye is a pale, milky blue-white orb with a broad, bright icy-white centre and a thin, soft pale grey-blue rim. The eyes are the lightest points on the head and glow like small pale lamps against the darker slate face. Each eye is large enough to count at normal play size, and a gap of dark slate separates each from its neighbours. Front view: eyes toward the viewer, all six visible. Side view: profile showing the same pale eyes on the near side of the head. Rear view, seen from behind: back, haunches and tail, eyes hidden. Soft painted edges; value and colour contrast against the ground carry the silhouette. Keep the body, coat palette, proportions and static glow exactly as in the reference render, and change only the eyes, which become pale and bright.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DEPARTURE_MISSING, DEPARTURE_MISSING",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc0",
+  "drawsize": 2.5,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Zhissa/RM_ZhissaVariant"
+ },
+ {
+  "id": "arteval_RM_Chatrak__variant__rc3_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Chatrak__variant",
+  "prompt": "RimWorld creature sprite of a chatrak: a low, broad, plated grazer with its head lowered as if grazing. Its back plates are stacked in tiers like an earthwork, each tier a step above the one beneath it, and the plates are pocked with small pale ricochet dents and bright scuffs where bullets glanced off. Hide and plates in distinct warm browns: lit upper faces in mid brown, shaded undersides and plate overlaps in deep umber, with a few flecks of rust-orange lichen near the head. Calm, heavy, unbothered posture. Soft painted edges; no outlines. Value and colour contrast carry the boundaries between plates. Painterly vanilla RimWorld style, realistic, transparent background.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: STYLE_OFF, STYLE_OFF; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc0",
+  "drawsize": 3.0,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Chatrak/RM_ChatrakVariant"
+ },
+ {
+  "id": "arteval_RM_Tetchik__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Tetchik__variant",
+  "prompt": "A squat clicking beetle, a walking creature, painted in a painterly vanilla RimWorld style, realistic, as a game sprite on a transparent background. Its body is built of many tiny overlapping snapping plates, each plate separate and slightly lifted at its edge, in the manner of an armadillo-like plated shell. The colouring is oxidised metal in a warm bronze variant. The base colour of the plate faces is warm bronze. Every plate rim catches bright polished brass highlights, so the plate edges glint. Verdigris-green patina fills the seams between plates and spreads into the hollows in clearly visible blue-green patches. About a third of the shell surface reads green, so the whole shell reads as tarnished bronze and brass, with only clean metallic hues. The three colour zones repeat across every plate of the shell: green patina in the seams and hollows, bronze on the plate faces, bright brass on the plate rims. The head carries small eyes. Short legs carry the beetle low to the ground, and the body is squat. It looks wary and ready to flee. Soft painted edges; value and colour contrast against the ground carry the silhouette.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DEPARTURE_MISSING, DEPARTURE_MISSING; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc0",
+  "drawsize": 0.55,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Tetchik/RM_TetchikVariant"
+ },
+ {
+  "id": "arteval_RM_Blinker__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Blinker__variant",
+  "prompt": "A single creature sprite for RimWorld, transparent background, painterly vanilla RimWorld style, realistic, soft painted edges, with value and colour contrast against the ground carrying the silhouette. The blinker is a soft upright teardrop of pale translucent blue, about a metre tall, with a rounded smooth underside and a tapering top. It has no legs, and nothing hangs or is planted beneath the body between the crutch arms. Where a face would be there is one large round lens-window set into the body, with a warm yellow interior glowing through the glass. A third arm, shorter and thinner than the two crutch arms, rises from the upper flank of the body, bends upward and curves over the top of the lens-window, with its tip held just above the glass like a hand shading a torch.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DEPARTURE_MISSING, DEPARTURE_MISSING; prompt_gate: sentence-drop",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc0",
+  "drawsize": 1.0,
+  "module": "walker",
+  "target_texpath": "RM_LanternDeeps/Fauna/Hydrocarbon/Blinker/BlinkerVariant"
+ },
+ {
+  "id": "arteval_RM_Shoal__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Shoal__variant",
+  "prompt": "A shoal of eight to fifteen small, pale mauve, lozenge-shaped bodies, each a smooth, soft-shelled oval with a gentle sheen, all strung on a single glowing yellow thread and drifting together as one loose net. The thread is a luminous, bright yellow strand, the brightest and most saturated element of the creature, with a soft warm glow around it. It is painted as one smooth, unbroken, continuous line of light with an even width and a gentle falloff into the surrounding transparency, like light laid down with a soft brush. The thread runs through every lozenge and across every junction of the net, carrying the same bright yellow luminous highlight through the connections and the centre, while the bodies stay mauve. The lozenges are spaced along the thread in a loose net of curving strands, each strand linking several bodies, the whole shape moving together as one organism. The bodies are small, plain, pale lozenges with smooth, featureless surfaces. The filament edges are soft painted curves with clean transparent space around the net, and the strand and its glow form one continuous shape. Soft painted edges; value and colour contrast carry the silhouette. Transparent background, painterly vanilla RimWorld style, realistic.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DESC_MISS, STYLE_OFF, DESC_MISS, STYLE_OFF; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc0",
+  "drawsize": 0.7,
+  "module": "walker",
+  "target_texpath": "RM_LanternDeeps/Fauna/Hydrocarbon/Shoal/ShoalVariant"
+ },
+ {
+  "id": "arteval_RM_Eesh__variant__rc3_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Eesh__variant",
+  "prompt": "A single eesh, a small fish-like creature, for a RimWorld sprite, in a realistic painterly vanilla RimWorld style on a transparent background. The body is a finger-long, slender sliver: a smooth tapering tube from a pointed snout to a needle-thin tail. It has no fins, no legs, no limbs and no appendages of any kind. The skin is bare, with no scales at all, and acts as a heat-mirror: a smooth, polished, reflective surface with a bright metallic sheen on the flanks, a darker back and a paler belly. Two small eyes sit on the sides of the head near the pointed snout. The edges are soft and painted, and value and colour contrast carry the silhouette. The edge of the body is one continuous, soft, slightly darker rim made from the body's own shading, the same unbroken tone from snout to tail along the back and the belly. The contour is carried by continuous painted skin values, so the dark back grades smoothly into the bright mirror flanks and the lighter belly. The body is one smooth, rounded, limbless tube of uniform width, with the same palette, the same proportions and the same unbroken soft edge throughout. Single creature, centered, fully visible, on a transparent background.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: F_INCONSISTENT, STYLE_OFF, F_INCONSISTENT, STYLE_OFF; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc0",
+  "drawsize": 0.4,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/RM_Eesh/RM_EeshVariant"
+ },
+ {
+  "id": "arteval_RM_Muddal__variant__rc3_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Muddal__variant",
+  "prompt": "A single small armoured creature for RimWorld, a hand-long walker, the small cousin of a larger armoured Scald beast, with the body filling the frame. Its low domed back is made of overlapping armour plates, each plate glossy with a warm heat-gloss sheen, like hot lacquered horn catching light. Short legs are tucked under the plates, a small head with eyes carries a calm, alert expression, and a short tail spike finishes the body. Down the middle of its back run pigment bands in rainbow order: orange, then yellow, green and blue, then purple, in a fixed sequence along the body. The colour is taken into its own skin and sits across the plates as saturated stripes. The plates are modelled by light and shade, with lighter glossy rims and soft shaded crevices between neighbouring plates, and the same plates, palette and band colours make up the whole creature. Painterly vanilla RimWorld style, realistic, transparent background. Soft painted edges; value and colour contrast carry the silhouette.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: STYLE_OFF, F_INCONSISTENT, STYLE_OFF, F_INCONSISTENT; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc0",
+  "drawsize": 0.65,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Muddal/RM_MuddalVariant"
+ },
+ {
+  "id": "arteval_RM_Shulla__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Shulla__variant",
+  "prompt": "A shoal of small slender swimming fish, a hot-white sliver body with a heat-shimmer double edge, darting together in company. Each fish has a luminous near-white body core, bright as heated metal, with a faint pale-yellow glow at the centre, so the body interior reads as incandescent hot-white and is the brightest, palest part of the sprite. The variant's distinct hue is carried by the margins: a peach-orange tint on the fins, the tail edges and the outer rim of the body, fading inward into the near-white core. A soft pale-orange heat-shimmer glow doubles the edge of each body. Overlapping fins and neighbouring fish separate through painted colour and value steps: warm peach-orange fins against the near-white body, and a darker amber shadow tone where one fish passes over another. Soft painted edges; value and colour contrast against the ground carry the silhouette. The same luminous near-white cores appear on every facing: front view with eyes toward the viewer, side view, and rear view seen from behind showing back, tail and fins with eyes hidden. Painterly vanilla RimWorld style, realistic, transparent background, no outlines. Small creature, drawSize 0.45.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DEPARTURE_MISSING, STYLE_OFF, DEPARTURE_MISSING, STYLE_OFF",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261205_rc0",
+  "drawsize": 0.45,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/RM_Shulla/RM_ShullaVariant"
+ }
+]

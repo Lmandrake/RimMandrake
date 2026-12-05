@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 37.1,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.41134899999999996
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 24.2
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Karrimeth__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['STYLE_EARTHLY']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "c9c161d3ae11db3a68c6a2055518af1e4e8b4ef1b14dfa66709413e598fff918",
+  "east.png": "4ea893e3e54d68593aa949091ce90f723b7d4812b78fab745f4327f4016961a9",
+  "north.png": "1d6df19e9763fc90ec437978d7e4a04f6c2ad26a6f1555435da815e0d47c7f5a",
+  "scale.png": "58a4f9939ea9995da5aead5c18bc5d9c27df71151c1d215fdc736f163f9a972f",
+  "siblings.png": "b163449b86b69a806c20d1b4baf4ed51690d8aba7765b539aba2e7dc1ed8b46a",
+  "facings.png": "30bda9c89c3986424cb320d8b1a1a89ec46df0d25f19a9b28a1a4225f1034d2c"
+ },
+ "source_sha256": {
+  "south": "c9c161d3ae11db3a68c6a2055518af1e4e8b4ef1b14dfa66709413e598fff918",
+  "east": "4ea893e3e54d68593aa949091ce90f723b7d4812b78fab745f4327f4016961a9",
+  "north": "1d6df19e9763fc90ec437978d7e4a04f6c2ad26a6f1555435da815e0d47c7f5a",
+  "scale": "f24447bbf697c44aeeaa05cacf1c4a78dcda4e75d6ad33441388936b71d0328c",
+  "siblings_RM_Karrimeth_south": "162d8571b8e57d07a360b00ce6a63e7b21f14287d026f7e7326c8684096304a7",
+  "siblings_RM_Karrimeth_east": "ab1a07240937fba4d30dd29a923d356cd4a9d0c47d3f76bffeee847c4e6091e0",
+  "siblings_RM_Karrimeth_north": "5e5f33d275eb4708089633b9fb0a5c63e249729967daf21774e92034b2185f6e"
+ }
+}

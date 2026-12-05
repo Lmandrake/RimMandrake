@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 46.5,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4332148
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 28.2
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Gelagrub__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['CANON_MISS']; polish ['MATERIAL_PAINT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "45d64fb0e8c2b2d0d17ae7ca3ca5d9982afef06b49a7cfe75648900ab37f92a1",
+  "east.png": "97404be54c9423063fd239e2dc794cb07483cc9db46b200c3b242ffa5023a8ac",
+  "north.png": "1b88e71fd8c74f6f0f8ceca875463c10488fe96ccfbc37e9d2de595958135548",
+  "scale.png": "8056eaaaf288d98424976a538977211de098e7fb0639b2a259f062f2b142484a",
+  "siblings.png": "8f72db29691bbc98b3e68a3eabd09532ed4e8622d8fb9e278474a29abe41329a",
+  "facings.png": "d1cb13901282dc41ca1ef4df661ddc789f7423025595575e31489abbc13319be"
+ },
+ "source_sha256": {
+  "south": "45d64fb0e8c2b2d0d17ae7ca3ca5d9982afef06b49a7cfe75648900ab37f92a1",
+  "east": "97404be54c9423063fd239e2dc794cb07483cc9db46b200c3b242ffa5023a8ac",
+  "north": "1b88e71fd8c74f6f0f8ceca875463c10488fe96ccfbc37e9d2de595958135548",
+  "scale": "bab1e78090220ffa2b2f815b2cc39614f2484d9c4d9e263208ceb82eeae6d063",
+  "siblings_Gelagrub_south": "ebeaa51b8cfafcae413d3a982ce5c3970522fab4bc9f541e11fce7a18bcc3e08",
+  "siblings_Gelagrub_east": "7a5cb9489047ba6b5a31e31561cc4e7fc032a991740d86ad58a206a33cf1d03b",
+  "siblings_Gelagrub_north": "e5e3e7bc19a54fa02de908455264f2a8463cfb3eb86470a1af40aa9bdc710a59"
+ }
+}

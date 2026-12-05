@@ -1,0 +1,68 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 32.1,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.400954
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Excretor__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band GOOD (model said good); blocking []; polish ['LEGIB_32']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "9b9bdefbf79abad23653c74f5f340e4d10963d460e0f339615578168599b10f0",
+  "east.png": "46a02077ecc391c87f74753514ea47483e24609a2b3c7b4af094c8776d44c58a",
+  "north.png": "0b234862c2d6a05d2700860ae3698daaea9f5fd4095dc258dacec25bea21eb13",
+  "scale.png": "0e1857352a981cc8fccc3218164e68ed4b99d30dfea44658e64d304e72d07c9a",
+  "siblings.png": "ab0b232342675ec9daffcc85ae689006eb55b3195afa94579db5100a9860c8f3",
+  "facings.png": "423a91353b4902f51516be0fca4371e4ce5745debd801797ab82965ae82f83e5"
+ },
+ "source_sha256": {
+  "south": "9b9bdefbf79abad23653c74f5f340e4d10963d460e0f339615578168599b10f0",
+  "east": "46a02077ecc391c87f74753514ea47483e24609a2b3c7b4af094c8776d44c58a",
+  "north": "0b234862c2d6a05d2700860ae3698daaea9f5fd4095dc258dacec25bea21eb13",
+  "scale": "f286c9b4967d87b802d124c7ba203b6a924c4e4d4cae8bb490b17e0fe5ec350d",
+  "siblings_RM_Excretor_south": "a255f80a9b30b25961284e63807932267156a69824d768d2bb7bc0570d370757",
+  "siblings_RM_Excretor_east": "5981c23205cd8ea36283527c273976e023f4d3a8ae212dd924f5fad1d8caedd9",
+  "siblings_RM_Excretor_north": "4954855ba40fcfb284a9c694592fd1b179e3849fc0b7fe97558c6aba902acd24"
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 40.4,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.41747579999999995
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 19.4
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_ColossalAerofleet__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['F_SIZE_JUMP', 'STYLE_EARTHLY']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "257fd53234b6fc617af24481797761a585ceb4f91a213b4fd6bf843a7014fc14",
+  "east.png": "70443ee922fe950589f171bf5818ac12cb46284ff2f1076fe5e0e6b983569e3e",
+  "north.png": "5428889190ad0e9d52ed6b05297c4ef3fa207b62feb20d7eca628d568ec8667d",
+  "scale.png": "f927c0f0054fa54d1a956bb032469d5246c1e03d3b76d74775741b3bc5a23994",
+  "siblings.png": "57f104f245251ba5ce62453e745b9e6a9d43c2ed6331394e7f640e38b256c026",
+  "facings.png": "a0845cad6e952c56b69e8d140d045b4ccc552edcbb3998aeddf4f2e3db939386"
+ },
+ "source_sha256": {
+  "south": "257fd53234b6fc617af24481797761a585ceb4f91a213b4fd6bf843a7014fc14",
+  "east": "70443ee922fe950589f171bf5818ac12cb46284ff2f1076fe5e0e6b983569e3e",
+  "north": "5428889190ad0e9d52ed6b05297c4ef3fa207b62feb20d7eca628d568ec8667d",
+  "scale": "25f78881be5205b9a0252236d3da9078de6c84c54eaa28d078efe4b393cdfe42",
+  "siblings_RM_ColossalAerofleet_Bell_south": "a90453395a97ec6856f2961032c5ac1d39952103556966771147f6dee9390cf5",
+  "siblings_RM_ColossalAerofleet_Bell_east": "c1d60aca5b029a1b4580ac9dc528a423d6234c78e869f4a154f524becc56c7c8",
+  "siblings_RM_ColossalAerofleet_Bell_north": "cedcc442365eab6482ddbe3606eb8a9debb337e588f1db04219c948c2d244fc5"
+ }
+}

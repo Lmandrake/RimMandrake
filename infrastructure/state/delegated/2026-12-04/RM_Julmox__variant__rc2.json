@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 45.8,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.42659400000000003
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 27.9
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Julmox__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['F_NORTH_FACE', 'STYLE_OFF']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "0bc04ab63e91e174f15dd8dea46e709fc1d8f75ab814aa354c586e8e6b5a105c",
+  "east.png": "714fa94b86aa06338a7a5630f1d0ed906f3fb1b490c3103e379ffce4ed5e5015",
+  "north.png": "60a55981f301b90549e4b470b8ffa9273e842d167c30a26e6fc7b9f4d1fb4927",
+  "scale.png": "f6f813341a82b7769a42dcb03c2339a3b3a1f03f53be0a30a2ed56686eb9ffc7",
+  "siblings.png": "1bc2cec576f560b9a7bb8d1e8986d0a8443632d1904919ec264bb78fd8f048e3",
+  "facings.png": "2587de8028892d8519ee26f18b4bc2f1c602c9f162ad2987d07eb83cb17a3b34"
+ },
+ "source_sha256": {
+  "south": "0bc04ab63e91e174f15dd8dea46e709fc1d8f75ab814aa354c586e8e6b5a105c",
+  "east": "714fa94b86aa06338a7a5630f1d0ed906f3fb1b490c3103e379ffce4ed5e5015",
+  "north": "60a55981f301b90549e4b470b8ffa9273e842d167c30a26e6fc7b9f4d1fb4927",
+  "scale": "55fc2885bbf0583938f30dfd9b184528b611d31846ea19cb214b1cfd15e2b950",
+  "siblings_RM_Julmox_south": "055659622b93b09c66aff32a94f0d7e64f5bc21192209cb74b3f36be2c0ba0a3",
+  "siblings_RM_Julmox_east": "c4a7597b3b5864d122386e51f3f40e1e8e260c02b1468d7776dd6ca6a4a3d29c",
+  "siblings_RM_Julmox_north": "712294cc4ae414728391320d4d0e21415c458a08ce5611251759516dfb1c949f"
+ }
+}

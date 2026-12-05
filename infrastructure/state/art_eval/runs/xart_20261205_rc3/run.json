@@ -1,0 +1,21 @@
+{
+ "run_id": "xart_20261205_rc3",
+ "test": false,
+ "started": "2026-12-05T00:03:38-08:00",
+ "subjects": [
+  "RSW_BloodletterPetrel__variant",
+  "RSW_Screecher__variant",
+  "RM_Thurrock__variant",
+  "RSW_Kinrath__variant",
+  "RSW_Klorslug__variant",
+  "RSW_Corinathoth__variant",
+  "RSW_ShrublandGiant__variant",
+  "RSW_Sketto__variant",
+  "RSW_Voorpak__variant",
+  "RM_Chorn__variant",
+  "RM_Gennok__variant",
+  "RSW_Kwi__variant",
+  "RSW_Shyrack__variant"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#d22c47+preamble@v4#5f95df+regen_prompt_edit@v2#209449+severity@v9#eb1879+creature@v6#55eff8"
+}

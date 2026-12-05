@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 34.1,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.40329380000000004
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 18.6
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Cleaver__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['STYLE_OFF', 'SIBLING_MISMATCH']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "99d825197f693396b2b939987bdb06c7b775bf2f08f577da1b683c398dd0d299",
+  "east.png": "9c276540190c9ca734f4d9550aa3db8a6dc7a0a885a245faa40581b633c5c9c3",
+  "north.png": "e5806f0e292979943bf493e976e633d855edfe73299c8d19a747650b9c755ecf",
+  "scale.png": "3602cc75bb11b11c6678c8f7ab29571767c8828aaa2a742bd394ce4e7191e6a7",
+  "siblings.png": "7039e7dbf7fc98d170e7e5ff684978a98e78b1ef0d0df4b9c1ecfeb559828757",
+  "facings.png": "4816fd0caf77ec74929701b06d61ace56c1d9950fbe14c7e6d350c8cfa27c098"
+ },
+ "source_sha256": {
+  "south": "99d825197f693396b2b939987bdb06c7b775bf2f08f577da1b683c398dd0d299",
+  "east": "9c276540190c9ca734f4d9550aa3db8a6dc7a0a885a245faa40581b633c5c9c3",
+  "north": "e5806f0e292979943bf493e976e633d855edfe73299c8d19a747650b9c755ecf",
+  "scale": "c06005050b32ca6959232a438523a0d2a8fe71dad2eafab58cdb4a42a9f750e5",
+  "siblings_Cleaver_south": "09156b1ff3111d1b358ee04ef55c94ecdc8dec288352bc0c7cdf4f9323d81ce3",
+  "siblings_Cleaver_east": "6df2a9d900e765afe70d77365359137ffcf66d4ffda64d301a7aecb3e81ae0e3",
+  "siblings_Cleaver_north": "1d433b511f23cdae15262a78a39da00610d1f62d903ef05682d6e7e0efbf31a9"
+ }
+}

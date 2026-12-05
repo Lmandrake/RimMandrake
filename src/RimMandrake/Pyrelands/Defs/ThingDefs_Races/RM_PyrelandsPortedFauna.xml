@@ -913,6 +913,11 @@
          frames from the first stage when InheritColors is false, and caches them by colour when it is true. Checked by
          src/RimMandrake/Utils/art/flyer_size_census.py. -->
     <flyingAnimationInheritColors>true</flyingAnimationInheritColors>
+    <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned colour variant (commission.csv) -->
+    <alternateGraphicChance>0.35</alternateGraphicChance>
+    <alternateGraphics>
+      <li><texPath>Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant</texPath></li>
+    </alternateGraphics>
   </PawnKindDef>
 
 </Defs>

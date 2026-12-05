@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 32.1,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.408229
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 14.7
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Voorpak__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['CANON_MISS']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "c42cb7d09313a43f551b46abc0e9eac69772733d96ea6eaf2d3097a9ce5a9b5a",
+  "east.png": "bd78fead92b4723e2945a72ec8aec0d1a84a5a93a1e447d626315d77daf0c164",
+  "north.png": "17f9a87b4ceed0b99668915e10f78817c5e924773f5e3001554d4265be0fd0c1",
+  "scale.png": "d20f8e48a74e3a1d4665d8f988a4ab59b17b693140f9e252c32abaca6202a707",
+  "siblings.png": "9fe5a0c75272ed3325e96cba74487d3d96770eb85572c1545d07a6554f5f5f44",
+  "facings.png": "5249fa3bc2912f03dbe5bc38ef0a3824314c40148814df4d4ed21c07ef132bb1"
+ },
+ "source_sha256": {
+  "south": "c42cb7d09313a43f551b46abc0e9eac69772733d96ea6eaf2d3097a9ce5a9b5a",
+  "east": "bd78fead92b4723e2945a72ec8aec0d1a84a5a93a1e447d626315d77daf0c164",
+  "north": "17f9a87b4ceed0b99668915e10f78817c5e924773f5e3001554d4265be0fd0c1",
+  "scale": "1f5d9d1489e08ef4da1e1b05defd61074e110a45c5382f9508709c43a4c103b9",
+  "siblings_Voorpak_south": "9cf846a48ce73f2fd7af1d4a59cafd542ed38eeab042090142bb27ebbc9b41a4",
+  "siblings_Voorpak_east": "d6e5954c4df2b2a6e15230ec706cbd97ca18f37c74561119d43e8ac3e34e5b8d",
+  "siblings_Voorpak_north": "9633eff89fa0195b3945e6e3a39470b9611c26782f26c2c656cd73587115a895"
+ }
+}

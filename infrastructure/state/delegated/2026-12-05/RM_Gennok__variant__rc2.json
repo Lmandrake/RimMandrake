@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 33.4,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4082418
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 16.3
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Gennok__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['STYLE_EARTHLY']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "889d1dadd366c5806e5874b01f4baa7596975e92a854ac5c14517db8fbf9f65d",
+  "east.png": "2f8ee6e1db0f596d196063ac4ef801bbab046be1332365b25eada4c6cff87c9d",
+  "north.png": "d02aa4163306990bb3f5bc78a1e0d22fd6b0d59147b90b4bce23e8f6d6391cd3",
+  "scale.png": "4dca7e38d0d888f6e138bb385d791bd0938708c7a25e90bd32cbc7080a741157",
+  "siblings.png": "616e4a8b07eb6cd103c22f4317e9210a5e37b4e4826f58af9e0ae0c9e5bed60f",
+  "facings.png": "02d5c39818f1412303a33ba4d3278abf3d7697d0c6e39696ba72f6311e79e36a"
+ },
+ "source_sha256": {
+  "south": "889d1dadd366c5806e5874b01f4baa7596975e92a854ac5c14517db8fbf9f65d",
+  "east": "2f8ee6e1db0f596d196063ac4ef801bbab046be1332365b25eada4c6cff87c9d",
+  "north": "d02aa4163306990bb3f5bc78a1e0d22fd6b0d59147b90b4bce23e8f6d6391cd3",
+  "scale": "60cf729fed763ae917cd53a4e6d5d4f6764934bd8e564ff4bcd62a952e9474fe",
+  "siblings_RM_Gennok_south": "699ed634c1a8a1e7e501cf9c828b35da12ddac3741863602133ab90e0bbd5f87",
+  "siblings_RM_Gennok_east": "e218a21efa1f745763883b46d49392bf835d44ddb7ace89af2313ccfcd7e24e8",
+  "siblings_RM_Gennok_north": "b33a9cd1324dd9349459b3dd75bf0178a26f7b685bf37aab0e3206f3231bc6fa"
+ }
+}

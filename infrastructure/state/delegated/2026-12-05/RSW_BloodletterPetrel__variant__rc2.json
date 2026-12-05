@@ -1,0 +1,68 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 27.1,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.3944898
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_BloodletterPetrel__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band GOOD (model said good); blocking []; polish []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "c657505edfc71f562e88196cd49989b9f0e3614e4adc2c94735372ddf06e7640",
+  "east.png": "4d7be808ccf8da6b025c45c4e8841ac6bb6d0b3b7f78cbe7cbcc3fdb95e611b3",
+  "north.png": "9b414808296cbb3e9ecfa212384e2bff0e7128675047302cd4aa73d87da02389",
+  "scale.png": "c6b1f7593154fa7c0cf54d2e9e25c7d560bc0ad68ec8d08d65164ca135e11957",
+  "siblings.png": "bd8c67d45383627a003db2df4f96c82d654562817378c67167f7ba98be545739",
+  "facings.png": "6553faef447b9a6b0ee7044e3312578336da1d6053223cb1eea3c6b9f2ee51b6"
+ },
+ "source_sha256": {
+  "south": "c657505edfc71f562e88196cd49989b9f0e3614e4adc2c94735372ddf06e7640",
+  "east": "4d7be808ccf8da6b025c45c4e8841ac6bb6d0b3b7f78cbe7cbcc3fdb95e611b3",
+  "north": "9b414808296cbb3e9ecfa212384e2bff0e7128675047302cd4aa73d87da02389",
+  "scale": "2c28a256b0c4bd69e5def06589155c53160dce530d0e2b7612092e5e94d6ca8a",
+  "siblings_BloodletterPetrel_south": "ac4dda9f8d668953d877ea9a6921883657481d25dad51dc1f515efad543f603a",
+  "siblings_BloodletterPetrel_east": "4faee1441bf430f3856d67b4541990300603fee8eeb51aed1788c84c2e154d1f",
+  "siblings_BloodletterPetrel_north": "1604db905f056c9a754fadab45d4810224efae9728a56296f3d990f717be0785"
+ }
+}

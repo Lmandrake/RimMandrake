@@ -1,0 +1,21 @@
+{
+ "run_id": "xart_20261205_rc1",
+ "test": false,
+ "started": "2026-12-04T23:31:43-08:00",
+ "subjects": [
+  "RSW_Gelagrub__variant",
+  "RSW_Urusai__variant",
+  "RSW_Whisperbird__variant",
+  "RM_Bulloo__variant",
+  "RM_Niim__variant",
+  "RSW_MutagenicNorphea__variant",
+  "RM_FireWasp__variant",
+  "RM_FurnaceBeast__variant",
+  "RSW_Iriaz__variant",
+  "RM_ColossalAerofleet__variant",
+  "RM_Dhuvvox__variant",
+  "RM_Julmox__variant",
+  "RSW_Tibidee__variant"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#d22c47+preamble@v4#5f95df+regen_prompt_edit@v2#209449+severity@v9#eb1879+creature@v6#55eff8"
+}

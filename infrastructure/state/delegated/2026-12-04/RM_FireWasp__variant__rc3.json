@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 38.5,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4139064
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 16.9
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_FireWasp__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['OWNER_NOTE_IGNORED']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "2f2d1be0e09a496f47dc83b767b59e6ab76e3a26d694dd57264bdbf1a3e06fcf",
+  "east.png": "c341a47440337b11c06f966ccea361eb618ed3cbda0e610019fce9e8240819fc",
+  "north.png": "b5e4b3505faf79f9ad5f1888feb309d467e8695dc7b6822278113b086645476d",
+  "scale.png": "1e21b80b337382f3315da378dfc292ebf167d7dacd9b0de0d04e745db6cc3970",
+  "siblings.png": "a773f99d68829daefaf2a74e663a2082863cce01f0d086f1a6d7e480202ed23b",
+  "facings.png": "bcacb07ec04a03ffc07ded83af5cc86c6dab7909a5699fa72a7f52343179b644"
+ },
+ "source_sha256": {
+  "south": "2f2d1be0e09a496f47dc83b767b59e6ab76e3a26d694dd57264bdbf1a3e06fcf",
+  "east": "c341a47440337b11c06f966ccea361eb618ed3cbda0e610019fce9e8240819fc",
+  "north": "b5e4b3505faf79f9ad5f1888feb309d467e8695dc7b6822278113b086645476d",
+  "scale": "46271dc823613c5098e40e88ab28f771133c3b0ea3b8f5d3e28734383bef7c9c",
+  "siblings_FireWasp_south": "9e61b0a0806da93d4f7514e2c38b6e04b6b91a213a1a12406dea540a570b5b38",
+  "siblings_FireWasp_east": "7d07c98beb283420e8e78834058ddab34954032d592bf77bb9737c19364b88cc",
+  "siblings_FireWasp_north": "f35a2820f0f90d5258f8940bc02163dde9c0a888be7cbabe26bb8324cf2dc802"
+ }
+}

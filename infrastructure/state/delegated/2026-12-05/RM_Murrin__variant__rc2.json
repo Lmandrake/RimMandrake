@@ -1,0 +1,68 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 40.0,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4165168
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Murrin__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band GOOD (model said good); blocking []; polish ['LEGIB_32', 'SCALE_WRONG']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "b66329313e5543891636d19b426d3eeb48aefbd67d458a082a2875e15ca1347c",
+  "east.png": "a57b6d130b22f52617a7834cfc89556eeca6f94f5c1b5ee2a0000acbd6a908c7",
+  "north.png": "85cbdc9b6565fd19051ee7ccd67139337081017658b797ad596464a9d41eafa5",
+  "scale.png": "da16194b6681d629ae9187cae74c7bd23d7d2d808f252544d7c806a8dd7b0810",
+  "siblings.png": "2bc0317c24cd711e176c55c003194afd20958f673d5c66d2d7fc1c1cb3676942",
+  "facings.png": "233a744a34f377b57164f90a40086728f85c56f006a1f720e3a172e7a7cb2c44"
+ },
+ "source_sha256": {
+  "south": "b66329313e5543891636d19b426d3eeb48aefbd67d458a082a2875e15ca1347c",
+  "east": "a57b6d130b22f52617a7834cfc89556eeca6f94f5c1b5ee2a0000acbd6a908c7",
+  "north": "85cbdc9b6565fd19051ee7ccd67139337081017658b797ad596464a9d41eafa5",
+  "scale": "d0500ea105c32ad9fa3b78eddf25cceb31830890568eb1eae88681c37043ac1f",
+  "siblings_RM_Murrin_south": "a72c4108fda4fc03ecd5650dc6e6cf74c6f380f3555369ee09a9553bb9d2aa3b",
+  "siblings_RM_Murrin_east": "525cb84dc809f9085efbc2a35234d3632069a90671247ec1228f0f4e152bc0a7",
+  "siblings_RM_Murrin_north": "5d78aaa13fcbbad3c987ebe073653269a9ae6f5c67a1a522311d0ba8c6857604"
+ }
+}

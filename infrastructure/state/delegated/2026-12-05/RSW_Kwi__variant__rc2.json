@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 33.7,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.40957520000000003
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 13.8
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Kwi__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['SIBLING_MISMATCH']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "5f95df73ac06"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "d22c4731f175"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "55eff8d93d91"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "eb18798e38e2"
+  }
+ },
+ "image_sha256": {
+  "south.png": "c4a8b658e5a383653d9b60d69b3b0c66d06036cf298dada0cbf9bfbe2de97b77",
+  "east.png": "458c2e9d7f65b92e6699e5abbd2ad0c7b8d4fc2bf9980d21e60dd54005fcba4e",
+  "north.png": "eb851575a92c9603f275b104380f126024fe68fb1e241b4f9cb1664c7c3c236d",
+  "scale.png": "26ea00988198928950c46be5d6ee8b226c4162856fbe41dade2b10661f03fc51",
+  "siblings.png": "8ba569d2f3e64901bd9ea4c7ec5ea295a562cb2a8424f470815fd2b3a42bc34a",
+  "facings.png": "4cecae11d31675114cf735b0c2928117a50c37ca7c9d418cb8f2459e230c2607"
+ },
+ "source_sha256": {
+  "south": "c4a8b658e5a383653d9b60d69b3b0c66d06036cf298dada0cbf9bfbe2de97b77",
+  "east": "458c2e9d7f65b92e6699e5abbd2ad0c7b8d4fc2bf9980d21e60dd54005fcba4e",
+  "north": "eb851575a92c9603f275b104380f126024fe68fb1e241b4f9cb1664c7c3c236d",
+  "scale": "c2e59320935f576d84b618413bbe3d6f4aac52637eb52cc76dbbcde876b41e27",
+  "siblings_Kwi_south": "074f45566e2f04dc7864f4a976e287472ac9c32dafe6054dd8f6235ffc65586d",
+  "siblings_Kwi_east": "9c0e1164b02ee938ae2e07b0eae9b369d4b2deb15caf9d6fa6f0a2d34e36ee17",
+  "siblings_Kwi_north": "a795de66eeae3053ec41b1c634a945a1d1f8b1b8f7ac17ea9904a131edfb4fcc"
+ }
+}
