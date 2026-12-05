@@ -52,9 +52,9 @@ def tool(ts, name="Bash"):
         {"type": "tool_use", "id": "toolu_" + ts.replace(":", ""), "name": name, "input": {}}]}}
 
 
-def result(ts):
+def result(ts, content="ok"):
     return {"type": "user", "timestamp": ts, "message": {"role": "user", "content": [
-        {"type": "tool_result", "tool_use_id": "x", "content": "ok"}]}}
+        {"type": "tool_result", "tool_use_id": "x", "content": content}]}}
 
 
 def transcript(name, recs, pad=0):
@@ -63,7 +63,7 @@ def transcript(name, recs, pad=0):
         for r in recs:
             f.write(json.dumps(r) + "\n")
         for i in range(pad):
-            f.write(json.dumps(text("2026-12-05T11:%02d:%02dZ" % (i // 60 % 60, i % 60), "x" * 900)) + "\n")
+            f.write(json.dumps(result("2026-12-05T11:%02d:%02dZ" % (i // 60 % 60, i % 60), "x" * 900)) + "\n")
     return p
 
 
@@ -163,9 +163,13 @@ def t_could_not_look_passes():
 
 
 def t_old_message_beyond_the_tail_passes():
-    p = transcript("long.jsonl", [typed("2026-12-05T09:00:00Z")], pad=5000)
-    rc, _ = hook(p, session="long")
-    check("old-message-beyond-the-tail-passes", rc == 0, "his message 4 MB back is not this turn's (rc=%s)" % rc)
+    message = typed("2026-12-05T09:00:00Z")
+    near = transcript("near.jsonl", [message], pad=1)
+    far = transcript("long.jsonl", [message], pad=5000)
+    near_rc, _ = hook(near, session="near")
+    far_rc, _ = hook(far, session="long")
+    check("old-message-beyond-the-tail-passes", near_rc == 2 and far_rc == 0,
+          "unanswered message within the tail: rc=%s, beyond the tail: rc=%s" % (near_rc, far_rc))
 
 
 def main():

@@ -81,8 +81,10 @@ def t_quiet_window_is_killed_at_the_quiet_wait():
           "quiet: a window over the line, answered and idle, is killed one quiet wait after its turn ended (%s)"
           % ({k: r[k] for k in ("kind", "fire_at")} if r else r))
     r = go([his(0), turn_end(60), turn_end(7200, 1)], "quiet900", idle=900)
-    check(r["fire_at"] is not None and r["fire_at"] - T0 >= 960, "quiet: the wait asked is the wait replayed (%s)"
-          % (r["fire_at"] - T0 if r["fire_at"] else None))
+    # The 900-second wait ends at tick 960. The fixture's 20-second grace puts the kill on the next tick.
+    check(r["kind"] == "quiet" and r["fire_at"] == T0 + 960 + Q.TICK_S,
+          "quiet: the 900-second wait produces a quiet kill at tick 1080 (kind=%s, elapsed=%s)"
+          % (r["kind"], r["fire_at"] - T0 if r["fire_at"] is not None else None))
 
 
 def t_his_waiting_message_is_never_killed():
