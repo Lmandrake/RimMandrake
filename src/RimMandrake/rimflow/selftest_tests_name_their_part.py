@@ -303,13 +303,14 @@ def t_the_tools_that_add_rows_refuse():
         try:
             rc_w = SL.main(["--root", root, "add-test", "src/RimMandrake/rimflow/selftest_w.py", "--seconds", "1",
                             "--input", "src/RimMandrake/rimflow/*"])
+            refused_rows = SL.read_pipeline_tests(root)["tests"]
             rc_ok = SL.main(["--root", root, "add-test", "src/RimMandrake/rimflow/selftest_v.py", "--seconds", "1",
                              "--input", "src/RimMandrake/rimflow/*", "--whole-why", "a lint of every rimflow file"])
         finally:
             sys.stdout = so
         rows = {row["test"]: row for row in SL.read_pipeline_tests(root)["tests"]}
-        ok("src/RimMandrake/rimflow/selftest_w.py" not in rows,
-           "the-tools-that-add-rows-refuse: refusal writes no row", rows)
+        ok(all(row["test"] != "src/RimMandrake/rimflow/selftest_w.py" for row in refused_rows),
+           "the-tools-that-add-rows-refuse: refusal writes no row", refused_rows)
         ok(rows.get("src/RimMandrake/rimflow/selftest_v.py", {}).get("whole_why") == "a lint of every rimflow file",
            "the-tools-that-add-rows-refuse: the accepted row stores its reason", rows)
         ok(rc_w == 1 and "REFUSED" in out.getvalue() and rc_ok == 0,
@@ -386,6 +387,24 @@ def t_a_ticket_names_one_test_or_is_marked():
        and "test_scope" in model.VERBS["spawn"]["opt"]
        and "TEST SCOPE:" in item_packet._event_note(dict(ex, seat="BENCH", ts="t"))["text"],
        "a-ticket-names-one-test-or-is-marked: rimflow file marks the filing event, and the packet shows it", (ex, ey))
+
+    with tempfile.TemporaryDirectory(prefix="tnp_spawn_") as root:
+        env = {k: v for k, v in os.environ.items() if not k.startswith("RIMFLOW_")}
+        env.update(RIMFLOW_LEDGER=os.path.join(root, "events.jsonl"), RIMFLOW_ITEMS=os.path.join(root, "items"),
+                   RIMFLOW_SEAT="BENCH", RM_DISPATCHER_STATE=os.path.join(root, "dispatcher"), RM_ROLE_UNIT="")
+        name = "RIMMANDRAKE_TEST_SCOPE_SPAWN"
+        r = subprocess.run([sys.executable, os.path.join(HERE, "cli.py"), "spawn", "--for", "BENCH",
+                            "--from", "RIMMANDRAKE_TEST_SCOPE_PARENT/run-1@offline", "--name", name,
+                            "--title", "Fix x. Acceptance test: all selftests pass"],
+                           env=env, capture_output=True, text=True, timeout=T.time_budget.CALL_S)
+        shard = os.path.join(root, "events", "BENCH.jsonl")
+        events = []
+        if os.path.isfile(shard):
+            with open(shard, encoding="utf-8") as f:
+                events = [json.loads(line) for line in f]
+        ok(r.returncode == 0 and any(e.get("event") == "spawn" and e.get("name") == name
+                                     and e.get("test_scope", "").startswith("TEST SCOPE:") for e in events),
+           "a-ticket-names-one-test-or-is-marked: spawn records the suite fault", (r.stderr, r.stdout, events))
 
 
 def t_the_guard_sees_its_planted_faults():
