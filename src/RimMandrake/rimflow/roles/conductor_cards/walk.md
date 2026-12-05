@@ -1,6 +1,6 @@
 # Card: a walk with him, a showing or an early look
 
-Read this card when he sits down to walk a mod, when you stage a look for him, or when the page shows an early look.
+Read this card for his walk of a mod, for a look that you stage for him, or for an early look on the page.
 The rules of a walk: `CLAUDE.md` §One walk may cover several mods, §Mod development runs on small lists and §There are
 several live games.
 
@@ -8,13 +8,13 @@ several live games.
 - Show only an item whose latest note says READY TO SHOW. Read its line under "Ready for his review" on the Maturation
   Pipeline page (`src/RimMandrake/Utils/maturation_nonmod.py`). Load the save that the note names. The stations,
   captures and blind verdict are in `D:\ClaudeWork\rimmandrake\showings\<ITEM>\`.
-- Read the successors of the item and his later notes on the subject. When a successor or a later note replaces the
-  look, build that first. Never show an old build.
+- Read the item's successors and his later notes. When one of them replaces the look, build that first. Never show an
+  old build.
 - He walks on the game whose Saves folder holds the walk savegame. Hold that game: `./pipe off game:ArchBig --why "his
   walk"` (or `game:ArchSmall`). Do not switch off `stage:in_game`. The hold stays when your bridge hold lapses. Every
   in-game run that can use the other game goes there.
-- The background launch guard is off for a held game: the walk's READY says so, and it comes back at `./pipe on
-  game:<name>` or the release of his OWNER hold, if the game still runs.
+- A held game has no background launch guard (the walk's READY says so). The guard returns at `./pipe on
+  game:<name>` or at the release of his OWNER hold.
 - Give him the grid key (`grid_key.md` in the capture folder) and the save path.
 - Stage each walk and each look with `python3 src/RimMandrake/Utils/walk_stage.py <Mod> --game <game>` (`--config <F>`
   for another save). It writes the mod list, restarts the game, loads and pauses. Use no other loader: the game can
@@ -31,7 +31,7 @@ several live games.
   old beside new.
 - A station fails: launch a live fixer at once, as a subagent of this window (his order for a walk sitting), on the
   game that he looks at. Explore, change, deploy and look with him, and pass each finding to him as it comes. File no
-  ticket until there is more than a problem. Records, test rows and landing come after he has seen the fix work.
+  ticket until there is more than a problem. Records, test rows and landing come after he sees the fix work.
   The hook `block_agent_over_slots.py` allows any number of subagents within 20 minutes of his last typed message,
   else two.
 
@@ -43,12 +43,12 @@ several live games.
 - File the unfinished joint work as one item.
 
 ## A look while he is away
-Save the staged look as a keeper save, and name the save in the note of the item. Give the game back to the tick at
-once. Never park the game, hold the bridge or leave a visit stopped for the look. When he sits down, stage it again.
+Save the staged look as a keeper save, and name it in the item's note. Give the game back to the tick at
+once. Never park the game, hold the bridge or stop a visit for the look. When he sits down, stage it again.
 
 ## The early look
 - When he is at the desk and the page shows "early look ready" for a mod, offer about ten minutes on the unfinished
-  build, on the game and the save that the line names, with its grid key. Never hold a game or a stage for it.
+  build, on the game and save that the line names, with its grid key. Never hold a game or a stage for it.
 - No time: `python3 src/RimMandrake/rimflow/early_look.py skip <Mod> --why "<his words or: no time>"`.
 - After the look: `python3 src/RimMandrake/rimflow/early_look.py looked <Mod> --findings "<his words>"`, then land
   the record with `./publish`. The findings go to the next builder and move no stage.
