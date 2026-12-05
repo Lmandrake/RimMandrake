@@ -124,6 +124,19 @@ def write_recoloured(subj: str, views: dict, meta: dict) -> Path:
     return d
 
 
+def derived_file(jid: str) -> Path:
+    """The candidate of an owed facing that `faces-derive` made without a draw (a mirror of an accepted facing, or a
+    queue render taken as it was drawn); its sidecar `<jid>.json` says how."""
+    return data() / "faces" / "derived" / f"{jid}.png"
+
+
+def face_state(q: Path | None, jid: str) -> str:
+    """job_state, with a derived candidate counted as done."""
+    if derived_file(jid).is_file():
+        return "done"
+    return job_state(q, jid) if q is not None else "none"
+
+
 def job_state(q: Path, jid: str) -> str:
     for d in ("done", "failed", "active", "pending"):
         if (q / d / f"{jid}.json").is_file():
@@ -138,6 +151,9 @@ def render_file(q: Path, jid: str, shas: dict | None = None) -> Path | None:
     r = rescued_dir() / f"{jid}.png"       # a failed render fitted to its reference: never the raw that failed
     if r.is_file():
         return r
+    d = derived_file(jid)                   # an owed facing made without a draw (faces-derive)
+    if d.is_file():
+        return d
     p = q / "_artsrc" / jid / f"{jid}.png"
     if p.is_file() and job_state(q, jid) == "done":
         return p
@@ -685,6 +701,27 @@ FACE_KINDS = {   # kind -> (the one picture's view, the facings to draw); a west
     "RSW_Moornak": ("west", ["south", "north"]), "RSW_Onnik": ("west", ["south", "north"]),
     "RSW_SandStalker": ("west", ["south", "north"]), "RM_Tarruq": ("south", ["east"]),
 }
+# How a later version of a refused owed facing is drawn (faces-file --from-verdict). "draw" (the default): a new picture
+# from the one picture as canon_reference. "previous": an edit of the refused render of the same facing (derive_from),
+# for a set whose renders were right but for a named fault. "master": an edit of the one picture itself (reference),
+# for a body whose one picture already shows that view's outline. Hesuun: v1 and v2 both drew a front and rear right in
+# size and segments but stood them on invented legs. Oddu: v1 and v2 drew a lump of rock (v2 south: three of them) from a
+# one picture that is already a face-on view of a radially symmetric two-valve shell.
+FACE_REDRAW_FROM = {"RM_Hesuun": "previous", "RM_Oddu": "master"}
+# What the one picture shows where the def's words led the earlier draws away from it.
+FACE_NOTES = {
+    "RM_Hesuun": ("THE ACCEPTED PICTURE SHOWS NO LEGS. The hesuun has no legs, feet, hooves or pillars of any kind: "
+                  "beneath its wax segments hang only layered honeycomb comb sheets, which reach the ground and carry "
+                  "it. Between the off-white faceted wax segments run thick, continuous, glossy dark-charcoal seam "
+                  "bands, never thin branching cracks."),
+    "RSW_SandStalker": ("THE ACCEPTED PICTURE WINS OVER THE WORDS: it is a lean, deep-chested, greyhound-like dark-purple "
+                        "hunter with thin straight legs. Its shoulders are only the modest ridge the side view shows; "
+                        "never bulging gorilla shoulders, deltoids or upper arms. Same height as the side view."),
+    "RM_Oddu": ("The oddu never moves and is radially symmetric: a frost-white two-valve shell with radial ribs. From the "
+                "front (south) it is the same fan-shaped ribbed shell as the accepted picture, the two valves meeting on "
+                "a vertical line; from the back (north) it is the same fan-shaped ribbed shell with the closed hinge and "
+                "no split line. ONE shell, the same size as the accepted picture; not a rock, not a lump."),
+}
 FACE_PROMPT = ("Draw the SAME individual animal as the attached reference image (its accepted {view} view): same anatomy, "
                "same proportions, same colours and markings, same size on the canvas, seen from the view this job asks "
                "for. A creature sprite for RimWorld: the {label}. {desc} Visible features it must show: {feat}. "
@@ -722,17 +759,26 @@ def face_master(kind: str, out: Path) -> tuple[str, str, Path]:
 
 
 def face_version(kind: str, q: Path | None) -> int:
-    """The newest owedface version the queue holds for the kind (1 when none)."""
+    """The newest owedface version the queue (or a derived candidate) holds for the kind (1 when none)."""
     n = 1
     for v in range(2, 10):
-        if q is not None and any(job_state(q, f"owedface_{kind}_v{v}_{f}") != "none" for f in FACE_KINDS[kind][1]):
+        if any(face_state(q, f"owedface_{kind}_v{v}_{f}") != "none" for f in FACE_KINDS[kind][1]):
             n = v
     return n
 
 
-def face_jobs(kind: str, q: Path | None = None) -> list[tuple[str, str]]:
+def face_jobs(kind: str, q: Path | None = None, installed=()) -> list[tuple[str, str]]:
+    """[(facing, job id)] of the kind's newest version. A later version redraws only the facings the judge refused: a
+    facing with no job at that version that is already installed (`installed`, accepted at an earlier version) is left
+    out, and the set is judged with the installed picture in its place."""
     n = face_version(kind, q)
-    return [(f, f"owedface_{kind}_v{n}_{f}") for f in FACE_KINDS[kind][1]]
+    out = []
+    for f in FACE_KINDS[kind][1]:
+        jid = f"owedface_{kind}_v{n}_{f}"
+        if n > 1 and f in installed and face_state(q, jid) == "none":
+            continue
+        out.append((f, jid))
+    return out
 
 
 SAME_SCALE = (" SCALE: draw the animal at the SAME scale as the reference: the body as tall on the canvas as in the "
@@ -752,6 +798,11 @@ def cmd_faces_file(a) -> int:
             if d.get("decision") == "REGEN" and subj.endswith("__faces"):
                 fixes[subj[:-len("__faces")]] = by.get(subj) or "; ".join(d.get("reasons") or [])[:600]
     q = artpipe()
+    if a.from_verdict:
+        rows = []
+        for kind in a.kinds or []:
+            rows += verdict_rows(kind, q, out)
+        return file_rows(rows, out, a.dry_run)
     for kind, (view, fac) in FACE_KINDS.items():
         if a.regen_from and kind not in fixes or a.kinds and kind not in a.kinds:
             continue
@@ -778,12 +829,108 @@ def cmd_faces_file(a) -> int:
             merged[-1] = dict(r, **merged[-1])
         else:
             merged.append(r)
-    rows = merged
+    return file_rows(merged, out, a.dry_run)
+
+
+def file_rows(rows: list[dict], out: Path, dry: bool) -> int:
+    if not rows:
+        print("0 rows: nothing to file")
+        return 1
     p = out / "rows.json"
     p.write_text(json.dumps(rows, indent=1))
-    cmd = [sys.executable, "fill_queue.py", "--input", str(p), "--no-derive-facings"] + (["--dry-run"] if a.dry_run else [])
+    cmd = [sys.executable, "fill_queue.py", "--input", str(p), "--no-derive-facings"] + (["--dry-run"] if dry else [])
     r = subprocess.run(cmd, cwd=HERE.parent / "artpipe", timeout=600)   # hang guard: filing 12 rows takes ~30 s
     return r.returncode
+
+
+def verdict_fixes(kind: str, q: Path | None) -> dict:
+    """{facing: the judge's fix} of the facings the newest delegated verdict of the kind's set sent back (REDO). The
+    verdict must have judged the newest version (candidate r<n>): a verdict on an older version names faults a later
+    draw may not have, so it is refused."""
+    subj = f"{kind}__faces"
+    vf = verdict_file(subj)
+    if not vf:
+        raise SystemExit(f"{subj}: no delegated verdict file")
+    d = json.loads((REPO / vf).read_text())
+    n = face_version(kind, q)
+    if d.get("candidate") != f"r{n}":
+        raise SystemExit(f"{subj}: the newest verdict ({vf}) judged {d.get('candidate')}, the newest version is r{n}")
+    return {v["facing"]: _clean_fix(v.get("would_pass") or v.get("redo_brief") or v.get("seen") or "")
+            for v in d.get("verdicts") or []
+            if v.get("verdict") == "REDO" and v.get("facing") in FACE_KINDS[kind][1]}
+
+
+def verdict_rows(kind: str, q: Path | None, out: Path) -> list[dict]:
+    """The fill_queue rows of the next version of the facings the newest verdict refused, one row a facing (each carries
+    its own fix). The accepted facings are not drawn again. How a facing is drawn: FACE_REDRAW_FROM."""
+    import artledger as L
+    fixes = verdict_fixes(kind, q)
+    if not fixes:
+        print(kind, "the newest verdict refused no facing: nothing to redraw")
+        return []
+    view, _ = FACE_KINDS[kind]
+    n = face_version(kind, q)
+    mod, tex, master = face_master(kind, out)
+    sp = base_spec(kind)
+    how = FACE_REDRAW_FROM.get(kind, "draw")
+    rows = []
+    for f, fix in fixes.items():
+        base = FACE_PROMPT.format(view="front" if view == "south" else "side", label=sp.get("label") or kind,
+                                  desc=sp.get("description", ""), feat="; ".join(sp.get("departures") or []))
+        row = {"id": f"owedface_{kind}_v{n + 1}", "rimflow_item_id": FACES_ITEM, "target_def": kind,
+               "target_texpath": tex, "facings": [f], "priority": 40, "biome_neutral": True,
+               "canvas_w": 256, "canvas_h": 256, "drawsize": (sp.get("size") or {}).get("drawSize", [1.0])[0],
+               "install_to": f"src/{mod}/Textures/{tex}" + "_{facing}.png"}
+        tail = (" " + FACE_NOTES[kind] if kind in FACE_NOTES else "") + SAME_SCALE + f" FIX from review ({f}): {fix}"
+        if how != "draw":               # an edit: the attached image is the picture to edit, not the side view
+            base = base.split("asks for. ", 1)[-1]
+        if how == "previous":           # an edit of the refused render of this facing: right but for the named fault
+            row["derive_from"] = f"owedface_{kind}_v{n}_{f}"
+            row["prompt"] = (f"The attached render is already the {f} view of this animal; keep its view, size, place on "
+                             "the canvas and everything else, and change only what the FIX below names. " + base + tail)
+        elif how == "master":           # an edit of the one picture: its outline is already the view's outline
+            row["reference"] = str(L.store_path(L.store_put_file(master)))
+            row["prompt"] = (f"The attached picture is the accepted picture of this animal. Repaint it as the {f} "
+                             "view: keep its outline, size and place on the canvas. " + base + tail)
+        else:
+            row["canon_reference"] = str(L.store_path(L.store_put_file(master)))   # pinned: the daemon never reads a clone
+            row["prompt"] = base + tail
+        rows.append(row)
+    return rows
+
+
+def cmd_faces_derive(a) -> int:
+    """An owed facing made without a draw, as the candidate of the kind's next version: the installed picture of
+    another facing mirrored (the rear of a radially symmetric colony is its front mirrored), or a queue render as it was
+    drawn (one a later repair spoiled). It goes to the judge like a render; the sidecar says how it was made."""
+    from PIL import Image
+    kind, f = a.kind, a.facing
+    if kind not in FACE_KINDS or f not in FACE_KINDS[kind][1]:
+        print(f"{kind} {f}: not an owed facing of FACE_KINDS"); return 2
+    q = artpipe()
+    out = data() / "faces"
+    mod, tex, _ = face_master(kind, out)
+    if a.mirror:
+        src = REPO / "src" / mod / "Textures" / f"{tex}_{a.mirror}.png"
+        if not src.is_file():
+            print(f"{kind}: no installed {a.mirror} picture to mirror ({src.relative_to(REPO)})"); return 2
+        how = f"mirror of the installed {a.mirror} picture ({src.relative_to(REPO)})"
+    else:
+        if not a.render.startswith(f"owedface_{kind}_v") or face_state(q, a.render) != "done":
+            print(f"{a.render}: not a done owedface job of {kind}"); return 2
+        src = render_file(q, a.render)
+        if src is None:
+            print(f"{a.render}: render not found"); return 2
+        how = f"the render of {a.render} as drawn"
+    jid = f"owedface_{kind}_v{face_version(kind, q) + 1}_{f}"
+    dst = derived_file(jid)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    im = Image.open(src).convert("RGBA")
+    (im.transpose(Image.FLIP_LEFT_RIGHT) if a.mirror else im).save(dst)
+    dst.with_suffix(".json").write_text(json.dumps({"job": jid, "how": how, "source_sha256": _sha(src),
+                                                    "sha256": _sha(dst), "why": a.why}, indent=1) + "\n")
+    print(jid, "->", dst, "|", how)
+    return 0
 
 
 def _feet_row(p: Path) -> int | None:
@@ -817,10 +964,12 @@ def faces_spec(kind: str, q: Path, out: Path) -> Path:
     sys.path.insert(0, str(HERE))
     import scale_panel as SP
     mod, tex, master = face_master(kind, data() / "faces")
+    installed = {f for f in ("east", "south", "north") if (REPO / "src" / mod / "Textures" / f"{tex}_{f}.png").is_file()}
+    jobs = face_jobs(kind, q, installed)
     imgs = {}
-    for f, j in face_jobs(kind, q):
-        if job_state(q, j) != "done":
-            raise SystemExit(f"{j}: {job_state(q, j)}")
+    for f, j in jobs:
+        if face_state(q, j) != "done":
+            raise SystemExit(f"{j}: {face_state(q, j)}")
         p = render_file(q, j)
         if p is None:
             raise SystemExit(f"{j}: render not found")
@@ -832,7 +981,7 @@ def faces_spec(kind: str, q: Path, out: Path) -> Path:
     feet = [_feet_row(Path(p)) for p in anchor_files]
     feet = [x for x in feet if x is not None]
     if feet:
-        for f, _ in face_jobs(kind, q):
+        for f, _ in jobs:
             imgs[f] = str(_align_feet(Path(imgs[f]), round(sum(feet) / len(feet)), out / "aligned" / f"{kind}_{f}.png"))
     for f in ("south", "north"):
         if f not in imgs:
@@ -845,14 +994,17 @@ def faces_spec(kind: str, q: Path, out: Path) -> Path:
     SP.render_panel(Path(imgs["east"]).read_bytes(), {"kind": "animal",
                     "drawSize": tuple((sp.get("size") or {}).get("drawSize") or (1.0, 1.0))}, cp, pan / f"{subj}_scale_full.png")
     imgs["scale"] = str(cp)
-    drawn = [f for f, _ in face_jobs(kind, q)]
+    drawn = [f for f, _ in jobs]
     sp.update(subject=subj, candidate=f"r{face_version(kind, q)}", images=imgs, owner_kept=False, kept_install=[],
               install_mod=mod,
               target_texpath=tex, artpipe_job=f"owedface_{kind}_v{face_version(kind, q)}",
               installed_facings=[f for f in ("east", "south", "north") if f not in drawn and
                                  (REPO / "src" / mod / "Textures" / f"{tex}_{f}.png").is_file()],
               provenance=(f"{FACES_ITEM}: the creature was drawn on one picture ({view} view); "
-                          f"{'/'.join(drawn)} drawn from it (canon_reference), artpipe jobs owedface_{kind}_v{face_version(kind, q)}_*"))
+                          f"{'/'.join(drawn)} drawn from it (canon_reference), artpipe jobs owedface_{kind}_v{face_version(kind, q)}_*"
+                          + "".join(f"; {f} made without a draw: "
+                                    + json.loads(derived_file(j).with_suffix('.json').read_text()).get("how", "?")
+                                    for f, j in jobs if derived_file(j).is_file())))
     sp.setdefault("owner_notes", [])
     sp["owner_notes"] = list(sp["owner_notes"]) + [
         f"Only the {'/'.join(drawn)} facing(s) are new; judge them against the "
@@ -1063,7 +1215,14 @@ def main(argv=None) -> int:
     p.set_defaults(fn=cmd_wire)
     p = sub.add_parser("faces-file"); p.add_argument("--dry-run", action="store_true")
     p.add_argument("--regen-from", help="file the next version of each set this art_eval run sent back (REGEN)")
+    p.add_argument("--from-verdict", action="store_true",
+                   help="with --kinds: file the next version of only the facings the newest delegated verdict refused")
     p.add_argument("--kinds", nargs="*"); p.set_defaults(fn=cmd_faces_file)
+    p = sub.add_parser("faces-derive"); p.add_argument("kind"); p.add_argument("facing")
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--mirror", metavar="FACING", help="the installed picture of this facing, mirrored left to right")
+    g.add_argument("--render", metavar="JOB", help="this queue job's render, as drawn")
+    p.add_argument("--why", required=True); p.set_defaults(fn=cmd_faces_derive)
     p = sub.add_parser("faces-wire"); p.add_argument("kinds", nargs="+"); p.add_argument("--dry-run", action="store_true")
     p.set_defaults(fn=cmd_faces_wire)
     p = sub.add_parser("recolour"); p.add_argument("subjects", nargs="*"); p.add_argument("--dry-run", action="store_true")

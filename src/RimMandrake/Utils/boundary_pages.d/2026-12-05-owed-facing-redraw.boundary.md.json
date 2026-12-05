@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-05-owed-facing-redraw/boundary.md",
+  "tests": "src/RimMandrake/Utils/art/selftest_xart_faces_redraw.py"
+}
