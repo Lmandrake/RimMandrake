@@ -71,6 +71,15 @@ class ReaderTests(unittest.TestCase):
                 self.module.build_packet(self.root, sha, ["code.py"])
             self.assertIn("input cap", str(raised.exception))
 
+        (self.root / "code.py").write_text("x" * 1200)
+        self.git("add", "code.py")
+        self.git("commit", "-qm", "oversized requested file")
+        sha = self.git("rev-parse", "HEAD")
+        with patch.object(self.module, "page_inputs", return_value={"code.py": ["boundary.md"]}), \
+                patch.object(self.module, "PACKET_MAX_CHARS", 1000):
+            with self.assertRaisesRegex(self.module.CouldNotLook, r"1[2-9][0-9]{2} characters.*input cap of 1000"):
+                self.module.build_packet(self.root, sha, ["code.py"])
+
     def test_pages_are_selected_at_the_fix_commit(self):
         page = "design/specs/fixture/boundary.md"
         row = "src/RimMandrake/Utils/boundary_pages.d/fixture.json"
