@@ -61,6 +61,12 @@ for its sealed verdict. No ticket follows.
   file that gained the test included. The reader flags a file only when it changed that file for reason 1 (a broken
   promise) or reason 3 (a wrong page line, or a test that read wrong on the real code). A test file that only gained
   the test of another file's fix is not flagged. A flag marks code that may be unstable; a test gap shows correct code.
+- Selftest hygiene flags a file only when a concrete case shows its harm. Selftest hygiene is a temporary folder left
+  on exit, an environment variable that the test does not isolate, or a weak or tautological assert. Flag the test
+  file only for one of two cases: the test writes live state (a ledger, the control store, the dispatcher or dispatch
+  state, a repo file), for example through a path that a helper unit puts in its environment; or the test reads red on
+  correct code (reason 3). A weak or tautological assert is a test gap. A leaked temporary folder, or an isolation with
+  no named live write or wrong reading, is polish: repair it in the file that you changed, and mark the file clean.
 
 Use the sealed verdict for a new fix. For a legacy full-file review, a flagged file waits for the weekly examination.
 

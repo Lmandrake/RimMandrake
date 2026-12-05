@@ -96,6 +96,9 @@ or tickets that led to it: judge each file against its page and its tests. Read 
 - A test gap does not flag a file: when the code keeps the promise and only a test was missing (or could not go red),
   write the test, see it FAIL on a planted fault and PASS on the real code, then `mark-clean` each file that you read.
   Flag a file only when you changed it for a broken promise or for a page line or test that read wrong.
+- Selftest hygiene flags a file only when a concrete case shows its harm: the test writes live state (a ledger, the
+  control store, the dispatcher or dispatch state, a repo file) or reads red on correct code. A leaked temporary
+  folder, an isolation with no named effect, or a weak assert is polish or a test gap: repair it and `mark-clean`.
 Publish the changed review record shard under `infrastructure/state/code_review/` before closing the reader ticket.
 """.format(maker=maker or "unknown", sha=sha or "?", rows="\n".join(rows) or "   (the title names no file)")
 

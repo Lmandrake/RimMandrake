@@ -594,6 +594,21 @@ The rule:
     `RIMMANDRAKE_RULE_UNTESTED_PROMISE_SIGNIFICANT_ELEVEN_FLAGS_ASK`). Their readers quoted "The code itself was
     correct", "had no test" and "planted mutants green". Decided 2026-11-28 as a delegated evidence-for-ask call:
     the owner's definition counts a broken promise or a failure, and a missing test is neither.
+  - Selftest hygiene flags a file only when a concrete case shows its harm. Selftest hygiene is a temporary folder
+    left on exit, an environment variable that the test does not isolate, or a weak or tautological assert. The
+    reader flags the test file only when the test writes live state (a ledger, the control store, the dispatcher or
+    dispatch state, a repo file) or reads red on correct code. A weak or tautological assert is a test gap. A leaked
+    temporary folder, or an isolation with no named live write or wrong reading, is polish in the file that the reader
+    changed, and the reader marks the file clean.
+  - Why: the examination of 2026-12-04 found 17 OUTSIDE_REVIEWER flags of selftest hygiene (item
+    `RIMMANDRAKE_RULE_SELFTEST_HYGIENE_SIGNIFICANT_SEVENTEEN_FLAGS`). Four showed a harm and stay flagged:
+    `selftest_red_seen_owner.py` overwrote the dispatch `state.json` that a helper unit passes in
+    `RM_MATURATION_DISPATCH_DIR` (`c205c8e1de`), `selftest_host_work_switch.py` wrote the live dispatcher state
+    (Errno 30 on the read-only `/mnt` of macOS, `860c249140`), and `selftest_tick_names.py` and
+    `selftest_tick_page_own_unit.py` read red on correct code (`659aecc9ed`, `88183cff5e`). The other 13 named only
+    leaked folders, isolation with no named effect, or a weak assert, and were unflagged. Decided 2026-12-05 as a
+    delegated evidence-for-ask call: the owner's definition counts a broken promise or a failure, and a leaked
+    temporary folder is neither.
 - **New pipeline machinery gets the same blind read.** The same fresh read covers new pipeline machinery in that commit.
   Include the new files in the read's paths. The standing reading checks and briefs still serve tickets already filed.
 - **Flagged files are examined about weekly.**
