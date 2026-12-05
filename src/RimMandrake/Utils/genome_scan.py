@@ -30,7 +30,9 @@ from game_paths import GAME_DATA, LOCAL_MODS, MODS_CONFIG, WORKSHOP as _WORKSHOP
 
 WORKSHOP = Path(_WORKSHOP)
 MODSCONFIG = Path(MODS_CONFIG)
-GAME_VERSION = "1.6"
+# the loader's version: RimWorldReferenceVersion in src/Directory.Build.props (game_version.reference()), never a literal
+import game_version as _GV  # noqa: E402
+GAME_VERSION = _GV.reference()
 
 # Official DLC live under Data/<Name> and carry their own About.xml.
 DEF_MARKERS = (b"GeneDef", b"XenotypeDef", b"GeneTemplateDef")

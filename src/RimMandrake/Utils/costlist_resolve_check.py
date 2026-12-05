@@ -24,7 +24,10 @@ from lxml import etree
 ROOTS = [r'C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods',
          r'C:\Program Files (x86)\Steam\steamapps\workshop\content\294100']
 GAME = r'C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Data'
-VER = '1.6'
+# the loader's version: RimWorldReferenceVersion in src/Directory.Build.props (game_version.reference()), never a literal
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import game_version as _GV  # noqa: E402
+VER = _GV.reference()
 PARSER = etree.XMLParser(recover=True, remove_comments=True, remove_blank_text=True)
 
 

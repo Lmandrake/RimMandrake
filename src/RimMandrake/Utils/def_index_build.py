@@ -24,7 +24,10 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
-GAME_VERSION = (1, 6)
+# the loader's version: RimWorldReferenceVersion in src/Directory.Build.props (game_version.reference()), never a literal
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import game_version as _GV  # noqa: E402
+GAME_VERSION = tuple(int(x) for x in _GV.reference().split("."))
 VERSION_DIR = re.compile(r"^v?(\d+)\.(\d+)$")
 NAME = re.compile(r"<defName>\s*([^<\s]+)\s*</defName>")
 

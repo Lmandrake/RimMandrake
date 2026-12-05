@@ -94,13 +94,16 @@ class Ctx(object):
 # ---------------------------------------------------------------- helpers
 
 def load_folder_roots(mod_dir):
-    """Content roots of an installed mod, as the 1.6 loader sees them: LoadFolders.xml <v1.6> when present, else
-    the mod root plus 1.6/ and Common/ when they exist."""
+    """Content roots of an installed mod, as the loader of the reference version (RimWorldReferenceVersion,
+    game_version.reference()) sees them: LoadFolders.xml <vX.Y> when present, else the mod root plus X.Y/ and Common/
+    when they exist."""
+    import game_version
+    ver = game_version.reference()
     lf = os.path.join(mod_dir, "LoadFolders.xml")
     roots = []
     if os.path.isfile(lf):
         try:
-            v = ET.parse(lf).getroot().find("v1.6")
+            v = ET.parse(lf).getroot().find("v" + ver)
             if v is not None:
                 for li in v.findall("li"):
                     rel = (li.text or "").strip().strip("/")
@@ -108,7 +111,7 @@ def load_folder_roots(mod_dir):
         except ET.ParseError:
             pass
     if not roots:
-        roots = [mod_dir] + [os.path.join(mod_dir, s) for s in ("1.6", "Common")
+        roots = [mod_dir] + [os.path.join(mod_dir, s) for s in (ver, "Common")
                              if os.path.isdir(os.path.join(mod_dir, s))]
     return [r for r in roots if os.path.isdir(r)]
 

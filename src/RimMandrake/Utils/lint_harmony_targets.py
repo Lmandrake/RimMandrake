@@ -48,7 +48,25 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-GAME_MANAGED = "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/RimWorldWin64_Data/Managed"
+GAME_MANAGED = "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/RimWorldWin64_Data/Managed"   # 1.6 layout
+
+
+def game_managed():
+    """The Managed folder of the install whose Data game_paths.game_data() reads (the reference version's,
+    RimWorldReferenceVersion: the mods compile against it). A fixed Steam path went blind on 2026-12-03: Steam's install
+    reads 1.7 (Waylith), which holds no RimWorldWin64_Data, and the lint read UNMEASURED with 838 targets unresolved.
+    GAME_MANAGED when no install can be read (the old path, so the UNMEASURED line names it)."""
+    try:
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
+        import game_paths
+        inst = os.path.dirname(os.path.normpath(game_paths.game_data()))
+    except Exception:  # noqa: BLE001 - WrongRimWorldData and the like: the UNMEASURED line names the path tried
+        return GAME_MANAGED
+    for d in (os.path.join(inst, "RimWorldWin64_Data", "Managed"), inst):     # 1.6 layout, then 1.7's (at the root)
+        if os.path.exists(os.path.join(d, "Assembly-CSharp.dll")):
+            return d
+    return os.path.join(inst, "RimWorldWin64_Data", "Managed")
 GAME_DLLS = ("Assembly-CSharp.dll", "Assembly-CSharp-firstpass.dll", "UnityEngine.CoreModule.dll")
 CACHE = os.path.expanduser("~/.cache/rimmandrake/harmony_lint")
 
@@ -176,7 +194,8 @@ def load_index(paths, verbose=False):
 
 
 def default_dlls(root):
-    out = [os.path.join(GAME_MANAGED, d) for d in GAME_DLLS]
+    managed = game_managed()
+    out = [os.path.join(managed, d) for d in GAME_DLLS]
     out += sorted(glob.glob(os.path.join(root, "src", "**", "Assemblies", "*.dll"), recursive=True))
     return out
 

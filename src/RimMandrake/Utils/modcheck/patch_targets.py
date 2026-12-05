@@ -42,7 +42,9 @@ import game_paths  # noqa: E402  (this process's game on this machine: RM_GAME_I
 GAME_DATA = Path(game_paths.GAME_DATA)
 MOD_ROOTS = (Path(game_paths.WORKSHOP), Path(game_paths.LOCAL_MODS))
 REPO_SRC = Path(__file__).resolve().parents[3]          # .../src
-VERSION = "1.6"
+# the loader's version: RimWorldReferenceVersion in src/Directory.Build.props (game_version.reference()), never a literal
+import game_version as _GV  # noqa: E402
+VERSION = _GV.reference()
 
 _DEFNAME = re.compile(r'(\w+)\[\s*defName\s*=\s*["\']([^"\']+)["\']')
 _NAMEATTR = re.compile(r'(\w+)\[\s*@Name\s*=\s*["\']([^"\']+)["\']')
