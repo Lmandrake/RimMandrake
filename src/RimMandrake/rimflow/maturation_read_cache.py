@@ -17,6 +17,7 @@ import tempfile
 
 from doorbell import state_dir  # noqa: F401  also read by the phone image manifest
 from enomem_read import read_json as read_json_file
+import probe_result as PR
 
 
 _current = ContextVar("maturation_read_cache", default=None)
@@ -30,25 +31,30 @@ def _read_mounts():
         return f.read()
 
 
-def slow(path, read_mounts=None):
-    """-> True when `path` lies on a slow drive: the longest mount point that holds it is a SLOW_FS mount. A mount
-    table that cannot be read (macOS, a sandbox) is False: the cache is optional, a read without it is only slower."""
+def mount_table(read_mounts=None):
+    """-> probe_result: value([(mount point, fstype)]), or could_not_look(why) when the table cannot be read (macOS, a
+    sandbox). The live table is read once per process."""
     global _mounts
+    if read_mounts is None and _mounts is not None:
+        return _mounts
+    try:
+        got = PR.value(_parse_mounts((read_mounts or _read_mounts)()))
+    except OSError as e:
+        got = PR.could_not_look("mount table: %s: %s" % (type(e).__name__, e))
     if read_mounts is None:
-        if _mounts is None:
-            try:
-                _mounts = _parse_mounts(_read_mounts())
-            except OSError:
-                _mounts = []
-        table = _mounts
-    else:
-        try:
-            table = _parse_mounts(read_mounts())
-        except OSError:
-            return False
+        _mounts = got
+    return got
+
+
+def slow(path, read_mounts=None):
+    """-> True when `path` lies on a slow drive: the longest mount point that holds it is a SLOW_FS mount. When the
+    mount table could not be read, nothing is cached (False): the cache is optional, a read without it is only slower."""
+    table = mount_table(read_mounts)
+    if not table.ok:
+        return False
     path = os.path.abspath(path)
     best, kind = "", None
-    for point, fstype in table:
+    for point, fstype in table.value:
         if (path == point or path.startswith(point.rstrip("/") + "/")) and len(point) > len(best):
             best, kind = point, fstype
     return kind in SLOW_FS

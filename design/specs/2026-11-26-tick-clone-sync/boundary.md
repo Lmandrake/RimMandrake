@@ -61,6 +61,11 @@ shard, and the clone moved only when some other landing from it happened to run.
   file's history, and the pack pages that the log reads are not charged to the tick's 1G cgroup. Before, each dirty
   file cost one `git log` (237 MB peak RSS against the 11 GB pack of `~/rm/dispatch`, 2026-12-05) and one `rev-parse`
   per commit of its history, all inside the tick's cgroup.
+- **restore-stale-leaves-the-verified-overlay.** In a runner clone (`verified_pointer.py`), a path that holds the
+  overlay's bytes (`verified_pointer.laid_paths`) is the last-verified pointer's code, laid by design after each sync
+  (the owner's card of 2026-12-04, "Land first, pointer guards"). `restore_stale` leaves it. Before, each tick read the
+  13 overlaid paths of `~/rm/dispatch` as stale old versions, ran a history read for each, and put HEAD's unverified
+  bytes back until the next sync laid the overlay again (Archmagi, 2026-12-05 1:45 AM PST).
 - **restore-deleted-names-a-git-fault.** `restore_deleted` returns `probe_result.value` when git looked (`[]` when no
   missing file is put back) and `probe_result.could_not_look` with the cause when git fails (for example, a held
   `index.lock` or an unreadable git directory). `sync_clone` prints that `could_not_look` in its reading instead of

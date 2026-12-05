@@ -6,6 +6,7 @@
     "src/RimMandrake/rimflow/own_cgroup.py",
     "src/RimMandrake/Utils/seat_sync.py",
     "src/RimMandrake/Utils/clone_pack.py",
+    "src/RimMandrake/Utils/verified_pointer.py",
     "design/specs/2026-11-26-tick-clone-sync/boundary.md"
   ],
   "_why": "RIMMANDRAKE_UNHOOK_GIT_PACKING_FROM_TICK_TOOK_13_MIN: the tick's clone sync, its hold before the fetch included, had no test at the door"

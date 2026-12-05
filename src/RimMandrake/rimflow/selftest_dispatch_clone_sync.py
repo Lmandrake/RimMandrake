@@ -375,6 +375,37 @@ def t_restore_stale_reads_history_once_in_its_own_cgroup():
         fx.close()
 
 
+def t_restore_stale_leaves_the_verified_overlay():
+    """RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG, Archmagi 2026-12-05 1:45 AM PST: ~/rm/dispatch is a
+    runner clone (verified_pointer.py, the owner's card of 2026-12-04 "Land first, pointer guards"): after each sync its
+    code paths that the last-verified pointer holds older take the pointer's bytes. Each tick's restore_stale read those
+    13 overlaid files as stale old versions, ran a history read for each, and put HEAD's unverified bytes back until
+    the next sync laid the overlay again. A path that holds the overlay's bytes is the pointer's code, not a stale file:
+    restore_stale leaves it."""
+    import json as _json
+    fx = Fixture("CloneSyncOverlayFixture")
+    rel = "src/RimMandrake/rimflow/overlaid.py"
+    try:
+        _peer_writes(fx, rel, "verified\n", "fixture: %s verified" % rel)
+        _peer_writes(fx, rel, "landed, not yet verified\n", "fixture: %s lands" % rel)
+        fx.git(fx.root, "pull", "-q", "--ff-only", "origin", "main")
+        with open(os.path.join(fx.root, rel), "w", encoding="utf-8") as fh:
+            fh.write("verified\n")          # the overlay: the pointer's bytes, an older committed version
+        blob = fx.git(fx.root, "hash-object", "--", rel)
+        head = fx.git(fx.root, "rev-parse", "HEAD:" + rel)
+        gitdir = fx.git(fx.root, "rev-parse", "--absolute-git-dir")
+        with open(os.path.join(gitdir, "rm-verified-overlay.json"), "w", encoding="utf-8") as fh:
+            _json.dump({"pointer": "0" * 40, "head": "0" * 40, "at": "", "paths": {rel: {"p": blob, "h": head}}}, fh)
+        got = MD.restore_stale(fx.root)
+        with open(os.path.join(fx.root, rel), encoding="utf-8") as fh:
+            now = fh.read()
+        ok(got.ok and got.value == [], "restore_stale_leaves_the_verified_overlay: nothing is put back (%r)" % (got,))
+        ok(now == "verified\n", "restore_stale_leaves_the_verified_overlay: the overlaid path keeps the pointer's bytes "
+           "(%r)" % now)
+    finally:
+        fx.close()
+
+
 def t_restore_deleted_names_a_git_fault():
     """restore_deleted tells 'nothing missing' (probe_result value([])) from a git failure (could_not_look), and
     sync_clone names that failure in its reading when seat_sync refused."""
@@ -431,6 +462,7 @@ def main(argv):
         t_sync_clone_moves_past_a_deleted_file()
         t_sync_clone_drops_a_stale_old_version()
         t_restore_stale_reads_history_once_in_its_own_cgroup()
+        t_restore_stale_leaves_the_verified_overlay()
         t_restore_deleted_names_a_git_fault()
     finally:
         for k, v in saved.items():

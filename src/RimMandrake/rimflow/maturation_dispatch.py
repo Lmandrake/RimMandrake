@@ -3972,8 +3972,9 @@ def restore_stale(root, depth=200):
     file holds no bytes of its own, but seat_sync carries it as an edit, merging the old bytes onto each new origin
     commit, so every timer of this clone runs the old code: 2026-12-04 from about 6:35 PM PST, 19 files, among them
     outside_review_lander.py at 910d66d63d and detached_helper.py at 986c987a55 under a HEAD that held both later fixes
-    (RIMMANDRAKE_BUILD_CONDUCTOR_REBUILD_STEPS_FOUR_A_SIX_AND_SEVEN). A union-merged shard (only appended to) and a
-    file staged or holding bytes that no commit holds are never touched."""
+    (RIMMANDRAKE_BUILD_CONDUCTOR_REBUILD_STEPS_FOUR_A_SIX_AND_SEVEN). A union-merged shard (only appended to), a path
+    that holds the verified overlay's bytes (verified_pointer.laid_paths) and a file staged or holding bytes that no
+    commit holds are never touched."""
     import probe_result as PR
     import time_budget as TB
 
@@ -3986,6 +3987,11 @@ def restore_stale(root, depth=200):
     try:
         dirty = set(git("diff", "--name-only", "-z", "--no-renames", "--diff-filter=M"))
         dirty -= set(git("diff", "--cached", "--name-only", "-z", "--no-renames", "HEAD"))
+        # a runner clone's overlay (verified_pointer.py: the last-verified pointer's code, laid after each sync) is the
+        # pointer's committed bytes by design, not a stale file: putting HEAD's back ran unverified code until the next
+        # sync laid it again, and cost a history read per overlaid path each tick (13 on Archmagi, 2026-12-05)
+        import verified_pointer as VP
+        dirty -= VP.laid_paths(root)
         back = []
         for path in sorted(dirty):
             full = os.path.join(root, path)
