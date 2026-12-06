@@ -1,0 +1,45 @@
+{
+ "canon": [
+  {
+   "path": "design/RimStarWars/canon_references/neebray/wookieepedia_canon_2.webp"
+  },
+  {
+   "path": "design/RimStarWars/canon_references/neebray/bloggathehutt_neebray_adults_flying.jpg"
+  }
+ ],
+ "grounded": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Neebray_grounded_now.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Neebray_grounded_A.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Neebray_grounded_B.png"
+  }
+ ],
+ "flight_east": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Neebray_flight_east_A.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Neebray_flight_east_B.png"
+  }
+ ],
+ "flight_south": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Neebray_flight_south_A.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Neebray_flight_south_B.png"
+  }
+ ],
+ "flight_north": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Neebray_flight_north_A.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Neebray_flight_north_B.png"
+  }
+ ]
+}

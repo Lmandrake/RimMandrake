@@ -1,0 +1,353 @@
+{
+ "Neebray": {
+  "title": "Neebray: round 2 (B) beside round 1 (A)",
+  "order": [
+   "canon",
+   "grounded",
+   "flight_east",
+   "flight_south",
+   "flight_north"
+  ],
+  "rows": {
+   "canon": {
+    "heading": "Canon",
+    "show_now": true,
+    "per_line": 2,
+    "pictures": {
+     "wookieepedia_canon_2.webp": {
+      "mark": "now",
+      "label": "canon: adult"
+     },
+     "bloggathehutt_neebray_adults_flying.jpg": {
+      "mark": "now",
+      "label": "canon: adults in flight"
+     }
+    }
+   },
+   "grounded": {
+    "heading": "On the ground: side, front, rear",
+    "per_line": 1,
+    "pictures": {
+     "Neebray_grounded_now.png": {
+      "mark": "now",
+      "label": "ships today"
+     },
+     "Neebray_grounded_A.png": {
+      "mark": "A",
+      "label": "round 1"
+     },
+     "Neebray_grounded_B.png": {
+      "mark": "B",
+      "label": "round 2"
+     }
+    }
+   },
+   "flight_east": {
+    "heading": "wingbeat, side view (frames 1 to 4)",
+    "per_line": 1,
+    "now": "the old frames still ship",
+    "pictures": {
+     "none": {
+      "mark": "now",
+      "label": "ships today (the old cartoon beat)"
+     },
+     "Neebray_flight_east_A.png": {
+      "mark": "A",
+      "label": "round 1"
+     },
+     "Neebray_flight_east_B.png": {
+      "mark": "B",
+      "label": "round 2"
+     }
+    }
+   },
+   "flight_south": {
+    "heading": "wingbeat, front view (frames 1 to 4)",
+    "per_line": 1,
+    "now": "the old frames still ship",
+    "pictures": {
+     "none": {
+      "mark": "now",
+      "label": "ships today (the old cartoon beat)"
+     },
+     "Neebray_flight_south_A.png": {
+      "mark": "A",
+      "label": "round 1"
+     },
+     "Neebray_flight_south_B.png": {
+      "mark": "B",
+      "label": "round 2"
+     }
+    }
+   },
+   "flight_north": {
+    "heading": "wingbeat, rear view (frames 1 to 4) - unchanged from round 1, as you liked it",
+    "per_line": 1,
+    "now": "the old frames still ship",
+    "pictures": {
+     "none": {
+      "mark": "now",
+      "label": "ships today (the old cartoon beat)"
+     },
+     "Neebray_flight_north_A.png": {
+      "mark": "A",
+      "label": "round 1"
+     },
+     "Neebray_flight_north_B.png": {
+      "mark": "B",
+      "label": "round 2"
+     }
+    }
+   }
+  }
+ },
+ "PekoPeko_m": {
+  "title": "Peko-peko male: round 2 (B) beside round 1 (A)",
+  "order": [
+   "canon",
+   "grounded",
+   "flight_east",
+   "flight_south",
+   "flight_north"
+  ],
+  "rows": {
+   "canon": {
+    "heading": "Canon",
+    "show_now": true,
+    "per_line": 3,
+    "pictures": {
+     "wookieepedia_infobox.jpg": {
+      "mark": "now",
+      "label": "canon: the model"
+     },
+     "wookieepedia_fieldguide.jpg": {
+      "mark": "now",
+      "label": "canon: field guide"
+     },
+     "wookieepedia_battlefront2_painting.jpg": {
+      "mark": "now",
+      "label": "canon: painting"
+     }
+    }
+   },
+   "grounded": {
+    "heading": "On the ground: side, front, rear",
+    "per_line": 1,
+    "pictures": {
+     "PekoPeko_m_grounded_now.png": {
+      "mark": "now",
+      "label": "ships today"
+     },
+     "PekoPeko_m_grounded_A.png": {
+      "mark": "A",
+      "label": "round 1"
+     },
+     "PekoPeko_m_grounded_B.png": {
+      "mark": "B",
+      "label": "round 2"
+     }
+    }
+   },
+   "flight_east": {
+    "heading": "wingbeat, side view (frames 1 to 4)",
+    "per_line": 1,
+    "now": "the old frames still ship",
+    "pictures": {
+     "none": {
+      "mark": "now",
+      "label": "ships today (the old cartoon beat)"
+     },
+     "PekoPeko_m_flight_east_A.png": {
+      "mark": "A",
+      "label": "round 1"
+     },
+     "PekoPeko_m_flight_east_B.png": {
+      "mark": "B",
+      "label": "round 2"
+     }
+    }
+   },
+   "flight_south": {
+    "heading": "wingbeat, front view (frames 1 to 4)",
+    "per_line": 1,
+    "now": "the old frames still ship",
+    "pictures": {
+     "none": {
+      "mark": "now",
+      "label": "ships today (the old cartoon beat)"
+     },
+     "PekoPeko_m_flight_south_A.png": {
+      "mark": "A",
+      "label": "round 1"
+     },
+     "PekoPeko_m_flight_south_B.png": {
+      "mark": "B",
+      "label": "round 2"
+     }
+    }
+   },
+   "flight_north": {
+    "heading": "wingbeat, rear view (frames 1 to 4)",
+    "per_line": 1,
+    "now": "the old frames still ship",
+    "pictures": {
+     "none": {
+      "mark": "now",
+      "label": "ships today (the old cartoon beat)"
+     },
+     "PekoPeko_m_flight_north_A.png": {
+      "mark": "A",
+      "label": "round 1"
+     },
+     "PekoPeko_m_flight_north_B.png": {
+      "mark": "B",
+      "label": "round 2"
+     }
+    }
+   }
+  }
+ },
+ "Convor": {
+  "title": "Convor: the new, bigger wingbeat (B) beside round 1 (A). The ground art is installed.",
+  "order": [
+   "canon",
+   "male_flight_east",
+   "male_flight_south",
+   "male_flight_north",
+   "female_flight_east",
+   "female_flight_south",
+   "female_flight_north"
+  ],
+  "rows": {
+   "canon": {
+    "heading": "Canon",
+    "show_now": true,
+    "per_line": 2,
+    "pictures": {
+     "wookieepedia_convoree_infobox.png": {
+      "mark": "now",
+      "label": "canon"
+     },
+     "starwarscom_morai_ahsoka.jpg": {
+      "mark": "now",
+      "label": "canon: Morai, in the series"
+     }
+    }
+   },
+   "male_flight_east": {
+    "heading": "Male (brown) wingbeat, side view (frames 1 to 4)",
+    "per_line": 1,
+    "now": "the old frames still ship",
+    "pictures": {
+     "Convor_flight_east_now.png": {
+      "mark": "now",
+      "label": "ships today (the old cartoon beat)"
+     },
+     "Convor_flight_east_A.png": {
+      "mark": "A",
+      "label": "round 1"
+     },
+     "Convor_flight_east_B.png": {
+      "mark": "B",
+      "label": "round 2"
+     }
+    }
+   },
+   "male_flight_south": {
+    "heading": "Male (brown) wingbeat, front view (frames 1 to 4)",
+    "per_line": 1,
+    "now": "the old frames still ship",
+    "pictures": {
+     "Convor_flight_south_now.png": {
+      "mark": "now",
+      "label": "ships today (the old cartoon beat)"
+     },
+     "Convor_flight_south_A.png": {
+      "mark": "A",
+      "label": "round 1"
+     },
+     "Convor_flight_south_B.png": {
+      "mark": "B",
+      "label": "round 2"
+     }
+    }
+   },
+   "male_flight_north": {
+    "heading": "Male (brown) wingbeat, rear view (frames 1 to 4)",
+    "per_line": 1,
+    "now": "the old frames still ship",
+    "pictures": {
+     "Convor_flight_north_now.png": {
+      "mark": "now",
+      "label": "ships today (the old cartoon beat)"
+     },
+     "Convor_flight_north_A.png": {
+      "mark": "A",
+      "label": "round 1"
+     },
+     "Convor_flight_north_B.png": {
+      "mark": "B",
+      "label": "round 2"
+     }
+    }
+   },
+   "female_flight_east": {
+    "heading": "Female (green) wingbeat, side view (frames 1 to 4)",
+    "per_line": 1,
+    "now": "the old frames still ship",
+    "pictures": {
+     "Convor_f_flight_east_now.png": {
+      "mark": "now",
+      "label": "ships today (the old cartoon beat)"
+     },
+     "Convor_f_flight_east_A.png": {
+      "mark": "A",
+      "label": "round 1"
+     },
+     "Convor_f_flight_east_B.png": {
+      "mark": "B",
+      "label": "round 2"
+     }
+    }
+   },
+   "female_flight_south": {
+    "heading": "Female (green) wingbeat, front view (frames 1 to 4)",
+    "per_line": 1,
+    "now": "the old frames still ship",
+    "pictures": {
+     "Convor_f_flight_south_now.png": {
+      "mark": "now",
+      "label": "ships today (the old cartoon beat)"
+     },
+     "Convor_f_flight_south_A.png": {
+      "mark": "A",
+      "label": "round 1"
+     },
+     "Convor_f_flight_south_B.png": {
+      "mark": "B",
+      "label": "round 2"
+     }
+    }
+   },
+   "female_flight_north": {
+    "heading": "Female (green) wingbeat, rear view (frames 1 to 4)",
+    "per_line": 1,
+    "now": "the old frames still ship",
+    "pictures": {
+     "Convor_f_flight_north_now.png": {
+      "mark": "now",
+      "label": "ships today (the old cartoon beat)"
+     },
+     "Convor_f_flight_north_A.png": {
+      "mark": "A",
+      "label": "round 1"
+     },
+     "Convor_f_flight_north_B.png": {
+      "mark": "B",
+      "label": "round 2"
+     }
+    }
+   }
+  }
+ }
+}

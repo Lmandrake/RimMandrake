@@ -128,3 +128,91 @@ Pick images (canon and the kept sibling on top; then what ships now beside optio
 scaled to one size, as the game draws it): `pick/Neebray_pick.png`, `pick/BeldonC_pick.png`,
 `pick/PekoPeko_m_pick.png`, `pick/Convor_pick_1.png` and `pick/Convor_pick_2.png`. Nothing is installed: the pick and
 the install of each set wait for his answer.
+
+## Round 2 (2026-12-06): his verdict on the round 1 pick images
+
+The Convors' art is kept: "For the Convor, this is as good as we're going to get. Keeping the art." The six ground
+pictures (male and female) are installed. Their flight frames are not installed: he looks at the new beat first.
+Neebray gets another round, PekoPeko male is drawn again from canon, and the female Beldon is the Conductor's swap.
+
+### What the zoom on canon showed
+
+**PekoPeko** (`wookieepedia_fieldguide.jpg`, checked against the infobox model and the Theed painting). Round 1 read the
+head backwards. The dark brown shape that round 1 drew as a hair-like crest on the back of the skull is the FRONT of the
+beak: a swollen bulb at the end of long grooved jaws, hooked down with a small upturned point. The eye stands on a bump
+at the back of the skull. A yellow pouch hangs under the jaw. The wings are thick muscular arms with membrane hung from
+them and four or five separate claws along the front edge. The tail is one long sheet of membrane stiffened by one pale
+spine, ending in a V-shaped notch. The "feathers" are flat diamond sheets of membrane on the ends of thin gold
+tentacle stalks. There is no bird feather anywhere. The canon entry's `## Must show` asked for "a real bird with real
+feather structure"; it is rewritten to his words.
+
+**Neebray** (`wookieepedia_canon_2.webp`). The tongue is inverted: rooted high at the back, under the upper jaw, it runs
+forward between the jaws and ends in a flat squared tip split into short prongs. The floor of the lower jaw has teeth
+and a dark ribbed throat, no tongue. A thin flat tendril under the chin sweeps down and BACKWARDS (a thinner curved whip
+inside the mouth sweeps the same way; the redraw draws the tendril under the jaw).
+
+### Acceptance list: PekoPeko male
+
+A view that cannot show a feature (a tail hidden from the front) reads n/a for that line. A picture that reads as a
+feathered bird fails.
+
+- P1 BEAK: long grooved jaws ending in the strange shape, a swollen dark-brown bulb that hooks down. No bird beak, no
+  crest on the back of the head.
+- P2 ARMS: muscular arms carry the wings along their front edge.
+- P3 WINGS: bat-like membrane with several separate claws along the wing.
+- P4 TAIL: a sheet of membrane with one hard spine down its whole length, and only a few protrusions along it.
+- P5 NOTCH: the tail ends in a V-shaped notch.
+- P6 "FEATHERS": flat sheets of membrane on the ends of tentacle stalks. Not bird feathers.
+- P7 Blue, with the raised eye and the yellow throat pouch.
+
+### Acceptance list: Neebray
+
+- N1 The eyes are clearly yellow, not orange.
+- N2 Inside the mouth: the inverted tongue, hanging from the roof, with a notched tip.
+- N3 The backwards-sloping tentacle.
+- N4 Front view in flight: the whole wing moves, not only the tips.
+- N5 Side view in flight: one pair of wings beats. No frame shows two pairs. (The two small tail fins are canon and
+  do not move.)
+
+### Acceptance list: the wingbeat (Convor male, Convor female, PekoPeko male, Neebray)
+
+- B1 The wing goes from high above the body to below the body, as large as the beat of the cartoon frames that ship
+  today. (Neebray north keeps the round 1 beat, on his words.)
+- B2 The body, head and tail do not move. Only the wings move.
+- B3 No torn edge, gap, floating wing or loose piece.
+
+### How the flight frames are built
+
+Each flight facing is a still body picture plus whole wing layers turned rigidly about the shoulder (no bend zone).
+Round 1's narrow beat came from the bend zone: a wide one keeps the wing from folding over itself, but then only the
+tips move. Side views take the still body from a wingless render of the flight picture; the raised wing turns back,
+flattens and swings below the shoulder. Layers are in `round2/<Set>/layers/`; the build is
+`flyer_cutout.py build candidates/<Set>_canon2.json --out <dir> --src <seeds>`, where each seed frame is the
+facing's body layer centred on the flight canvas (all 48 round 2 frames rebuilt identical from the committed files). Flight canvases are padded (Convor 304, Neebray 296, PekoPeko 536)
+so an install must scale `flyingAnimationDrawSize` by canvas ÷ ground canvas.
+
+The PekoPeko front view wing layers also carry a short drawn web (membrane with a cream rim) that runs in under the
+body side; the committed layers hold it.
+
+### Round 2 judge results and pick images
+
+A fresh Opus judge that did not make the art checked each picture. Record:
+`infrastructure/state/delegated/2026-12-06/flyer_canon_redraw_round2.json`.
+
+- Look 1, 18 pictures: 16 kept. Removed: Neebray flight south (the beat stopped above the belly, B1) and PekoPeko male
+  flight south (torn stubs under the arms, B3).
+- Look 2, the 3 strips changed after look 1: 2 kept. Removed: PekoPeko male flight south (in frame 2 the inner wing
+  edge was cut straight and did not meet the body, B3).
+- Look 3, that strip after repair: kept. All 18 pictures stand as options.
+- Left as polish: a 1 px pale or grey fringe where a still body overlaps a wing (Neebray front, PekoPeko front); a
+  4 px slit at the PekoPeko left armpit in frame 2; Neebray tail fins sit differently between the ground views.
+
+Pick images: `pick2/Neebray_pick_{1,2}.png`, `pick2/PekoPeko_m_pick_{1,2}.png`, `pick2/Convor_pick_{1..4}.png`.
+A is round 1, B is round 2.
+
+Installed in round 2: the Convor grounded pictures only. No flight frame is installed. The Neebray and PekoPeko male
+ground pictures wait for his pick.
+
+Open, found while building the pick images: the PekoPeko male side flight frame 1 that ships today is a painted bird,
+and frames 2 to 4 are the cartoon.
+

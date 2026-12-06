@@ -1,0 +1,352 @@
+{
+ "set": "Convor_f_canon2",
+ "folder": "src/RimStarWars/SWBestiary/Textures/swanimals/Convor",
+ "prefix": "Convor_f_Flying_",
+ "note": "RIMMANDRAKE_REDRAW_FLYERS_FROM_CANON_CONVOR_MORE_ALIEN round 2 (2026-12-06): the convor female. Still body plate, whole wings turned rigidly about the shoulder (falloff 0), frame 1 high above the body to frame 4 below it. Layers in design/RimMandrake/flyer_kept_vs_cutout/round2/Convor_f/layers/. Candidate for his look; no flight frame installed.",
+ "facings": {
+  "east": {
+   "master": 1,
+   "order": "over",
+   "falloff": 0,
+   "area": true,
+   "source": {
+    "path": "design/RimMandrake/flyer_kept_vs_cutout/round2/Convor_f/layers/east_body.png",
+    "rev": null,
+    "pad": 0
+   },
+   "protect": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      304,
+      0
+     ],
+     [
+      304,
+      304
+     ],
+     [
+      0,
+      304
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "wing_src": {
+      "path": "design/RimMandrake/flyer_kept_vs_cutout/round2/Convor_f/layers/east_wing.png",
+      "rev": null,
+      "pad": 0
+     },
+     "poly": [
+      [
+       0,
+       0
+      ],
+      [
+       304,
+       0
+      ],
+      [
+       304,
+       304
+      ],
+      [
+       0,
+       304
+      ]
+     ],
+     "hinge": [
+      184,
+      166
+     ],
+     "sign": 1,
+     "order": "over",
+     "poses": [
+      [
+       0,
+       1.0,
+       1.0
+      ],
+      [
+       24,
+       0.97,
+       0.72
+      ],
+      [
+       45,
+       0.95,
+       0.2
+      ],
+      [
+       -4,
+       0.93,
+       -0.9
+      ]
+     ]
+    }
+   ]
+  },
+  "south": {
+   "master": 1,
+   "order": "under",
+   "falloff": 0,
+   "area": true,
+   "source": {
+    "path": "design/RimMandrake/flyer_kept_vs_cutout/round2/Convor_f/layers/south_body.png",
+    "rev": null,
+    "pad": 0
+   },
+   "protect": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      304,
+      0
+     ],
+     [
+      304,
+      304
+     ],
+     [
+      0,
+      304
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "wing_src": {
+      "path": "design/RimMandrake/flyer_kept_vs_cutout/round2/Convor_f/layers/south_wingL.png",
+      "rev": null,
+      "pad": 0
+     },
+     "poly": [
+      [
+       0,
+       0
+      ],
+      [
+       304,
+       0
+      ],
+      [
+       304,
+       304
+      ],
+      [
+       0,
+       304
+      ]
+     ],
+     "hinge": [
+      123,
+      110
+     ],
+     "sign": -1,
+     "poses": [
+      [
+       48,
+       0.95
+      ],
+      [
+       22,
+       1.0
+      ],
+      [
+       -12,
+       1.0
+      ],
+      [
+       -48,
+       0.95
+      ]
+     ]
+    },
+    {
+     "wing_src": {
+      "path": "design/RimMandrake/flyer_kept_vs_cutout/round2/Convor_f/layers/south_wingR.png",
+      "rev": null,
+      "pad": 0
+     },
+     "poly": [
+      [
+       0,
+       0
+      ],
+      [
+       304,
+       0
+      ],
+      [
+       304,
+       304
+      ],
+      [
+       0,
+       304
+      ]
+     ],
+     "hinge": [
+      181,
+      110
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       48,
+       0.95
+      ],
+      [
+       22,
+       1.0
+      ],
+      [
+       -12,
+       1.0
+      ],
+      [
+       -48,
+       0.95
+      ]
+     ]
+    }
+   ]
+  },
+  "north": {
+   "master": 1,
+   "order": "under",
+   "falloff": 0,
+   "area": true,
+   "source": {
+    "path": "design/RimMandrake/flyer_kept_vs_cutout/round2/Convor_f/layers/north_body.png",
+    "rev": null,
+    "pad": 0
+   },
+   "protect": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      304,
+      0
+     ],
+     [
+      304,
+      304
+     ],
+     [
+      0,
+      304
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "wing_src": {
+      "path": "design/RimMandrake/flyer_kept_vs_cutout/round2/Convor_f/layers/north_wingL.png",
+      "rev": null,
+      "pad": 0
+     },
+     "poly": [
+      [
+       0,
+       0
+      ],
+      [
+       304,
+       0
+      ],
+      [
+       304,
+       304
+      ],
+      [
+       0,
+       304
+      ]
+     ],
+     "hinge": [
+      125,
+      120
+     ],
+     "sign": -1,
+     "poses": [
+      [
+       48,
+       0.95
+      ],
+      [
+       22,
+       1.0
+      ],
+      [
+       -12,
+       1.0
+      ],
+      [
+       -48,
+       0.95
+      ]
+     ]
+    },
+    {
+     "wing_src": {
+      "path": "design/RimMandrake/flyer_kept_vs_cutout/round2/Convor_f/layers/north_wingR.png",
+      "rev": null,
+      "pad": 0
+     },
+     "poly": [
+      [
+       0,
+       0
+      ],
+      [
+       304,
+       0
+      ],
+      [
+       304,
+       304
+      ],
+      [
+       0,
+       304
+      ]
+     ],
+     "hinge": [
+      179,
+      120
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       48,
+       0.95
+      ],
+      [
+       22,
+       1.0
+      ],
+      [
+       -12,
+       1.0
+      ],
+      [
+       -48,
+       0.95
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

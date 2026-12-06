@@ -1,0 +1,25 @@
+{
+ "key": "flyer_canon_redraw_round2",
+ "label": "Peko-peko male: round 2 (B) beside round 1 (A)",
+ "options": [
+  [
+   "A",
+   "Take round 1"
+  ],
+  [
+   "B",
+   "Take round 2"
+  ],
+  [
+   "keep",
+   "Keep what ships"
+  ]
+ ],
+ "rows": {
+  "canon": {},
+  "grounded": {},
+  "flight_east": {},
+  "flight_south": {},
+  "flight_north": {}
+ }
+}

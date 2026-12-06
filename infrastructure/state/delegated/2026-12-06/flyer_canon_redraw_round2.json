@@ -1,0 +1,420 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "brief": "design/RimMandrake/art_judge_brief.md@b3b99b07d3",
+ "subject": "RSW_Neebray, RSW_PekoPeko (PekoPeko_m), RSW_Convor (Convor, Convor_f): round 2",
+ "clone_head": "8e7d0bbdef",
+ "acceptance": "design/RimMandrake/flyer_kept_vs_cutout/canon_check.md, Round 2",
+ "pictures_note": "file names are the judge's packet names; flight strips are built from candidates/*_canon2.json and the layers in round2/",
+ "note": "Look 1 verdicts were written again by the same judge, without a second look, after a packet rebuild deleted its first file.",
+ "final": {
+  "Convor_flight_east.png": {
+   "verdict": "KEEP-AS-OPTION",
+   "look": 1
+  },
+  "Convor_flight_south.png": {
+   "verdict": "KEEP-AS-OPTION",
+   "look": 1
+  },
+  "Convor_flight_north.png": {
+   "verdict": "KEEP-AS-OPTION",
+   "look": 1
+  },
+  "Convor_f_flight_east.png": {
+   "verdict": "KEEP-AS-OPTION",
+   "look": 1
+  },
+  "Convor_f_flight_south.png": {
+   "verdict": "KEEP-AS-OPTION",
+   "look": 1
+  },
+  "Convor_f_flight_north.png": {
+   "verdict": "KEEP-AS-OPTION",
+   "look": 1
+  },
+  "Neebray_ground_east.png": {
+   "verdict": "KEEP-AS-OPTION",
+   "look": 1
+  },
+  "Neebray_ground_south.png": {
+   "verdict": "KEEP-AS-OPTION",
+   "look": 1
+  },
+  "Neebray_ground_north.png": {
+   "verdict": "KEEP-AS-OPTION",
+   "look": 1
+  },
+  "Neebray_flight_east.png": {
+   "verdict": "KEEP-AS-OPTION",
+   "look": 1
+  },
+  "Neebray_flight_south.png": {
+   "verdict": "KEEP-AS-OPTION",
+   "look": 2
+  },
+  "Neebray_flight_north.png": {
+   "verdict": "KEEP-AS-OPTION",
+   "look": 1
+  },
+  "PekoPeko_m_ground_east.png": {
+   "verdict": "KEEP-AS-OPTION",
+   "look": 1
+  },
+  "PekoPeko_m_ground_south.png": {
+   "verdict": "KEEP-AS-OPTION",
+   "look": 1
+  },
+  "PekoPeko_m_ground_north.png": {
+   "verdict": "KEEP-AS-OPTION",
+   "look": 1
+  },
+  "PekoPeko_m_flight_east.png": {
+   "verdict": "KEEP-AS-OPTION",
+   "look": 1
+  },
+  "PekoPeko_m_flight_south.png": {
+   "verdict": "KEEP-AS-OPTION",
+   "look": 3
+  },
+  "PekoPeko_m_flight_north.png": {
+   "verdict": "KEEP-AS-OPTION",
+   "look": 2
+  }
+ },
+ "looks": [
+  {
+   "look": 1,
+   "scope": "18 pictures",
+   "verdicts": [
+    {
+     "file": "Convor_flight_east.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "B1": "PASS",
+      "B2": "PASS",
+      "B3": "PASS"
+     },
+     "why": "Frame 1 wing tips rise to about y 55, far above the body; frame 4 tips fall to about y 539, below the belly at about y 425. The frame diff shows only the wings change, and every wing root is attached.",
+     "polish": "Frame 1: faint grey fringe on the far wing edge behind the head."
+    },
+    {
+     "file": "Convor_flight_south.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "B1": "PASS",
+      "B2": "PASS",
+      "B3": "PASS"
+     },
+     "why": "The beat runs from high above the head to frame 4 tips at about y 362, below the body bottom at about y 285. Only the wings change between frames, and the roots are clean."
+    },
+    {
+     "file": "Convor_flight_north.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "B1": "PASS",
+      "B2": "PASS",
+      "B3": "PASS"
+     },
+     "why": "Same large beat as south, with tips below the body in frame 4. Only the wings move. The roots show only feather overlaps, with no gap or loose piece."
+    },
+    {
+     "file": "Convor_f_flight_east.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "B1": "PASS",
+      "B2": "PASS",
+      "B3": "PASS"
+     },
+     "why": "The beat goes from high above the back to frame 4 tips at about y 515, well below the body. Only the wings move, and the roots are attached.",
+     "polish": "Frame 4: the upper edge of the near wing is soft and blurred."
+    },
+    {
+     "file": "Convor_f_flight_south.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "B1": "PASS",
+      "B2": "PASS",
+      "B3": "PASS"
+     },
+     "why": "Frame 4 tips sit at about y 350, below the body at about y 290, and frame 1 tips are high above the head. Only the wings move, and the roots are clean."
+    },
+    {
+     "file": "Convor_f_flight_north.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "B1": "PASS",
+      "B2": "PASS",
+      "B3": "PASS"
+     },
+     "why": "The beat matches the south view in size. Only the wings move, and there is no gap or loose piece."
+    },
+    {
+     "file": "Neebray_ground_east.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "N1": "PASS",
+      "N2": "PASS",
+      "N3": "PASS",
+      "N4": "NA",
+      "N5": "NA"
+     },
+     "why": "The eyes are yellow. The inverted tongue hangs from the roof of the open mouth with a notched tip, and the tentacle slopes back."
+    },
+    {
+     "file": "Neebray_ground_south.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "N1": "PASS",
+      "N2": "PASS",
+      "N3": "PASS",
+      "N4": "NA",
+      "N5": "NA"
+     },
+     "why": "The yellow eyes, the inverted notched tongue in the mouth and the back-sloping tentacle are all visible from the front.",
+     "polish": "The two small tail fins show above the head here, below the body in north, and one up, one down in east. The views do not agree."
+    },
+    {
+     "file": "Neebray_ground_north.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "N1": "NA",
+      "N2": "NA",
+      "N3": "NA",
+      "N4": "NA",
+      "N5": "NA"
+     },
+     "why": "This view is unchanged from an earlier round. The rear view cannot show the eyes or the mouth, and it has no obvious fault."
+    },
+    {
+     "file": "Neebray_flight_east.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "N1": "PASS",
+      "N2": "PASS",
+      "N3": "PASS",
+      "N4": "NA",
+      "N5": "PASS",
+      "B1": "PASS",
+      "B2": "PASS",
+      "B3": "PASS"
+     },
+     "why": "One pair of wings beats from about y 55 to about y 489, below the belly at about y 370. The two tail fins stay still, and the edge-on frame 3 wing lies attached along the back."
+    },
+    {
+     "file": "Neebray_flight_south.png",
+     "verdict": "REMOVE",
+     "lines": {
+      "N1": "PASS",
+      "N2": "PASS",
+      "N3": "PASS",
+      "N4": "PASS",
+      "N5": "NA",
+      "B1": "FAIL",
+      "B2": "PASS",
+      "B3": "PASS"
+     },
+     "why": "B1 FAIL. In frame 4 (the rightmost), the wing tips stop at about jaw level, about y 335 of the 560-px frame, above the round body bottom at about y 385. The downstroke never goes below the body: tip travel is about 1.07 body heights against the shipped 1.45. To pass, lower the frame 4 wings so the tips reach the belly bottom (y 385) or below it, at a clear downward angle, as in shipped_cartoon_beat_south frame 4."
+    },
+    {
+     "file": "Neebray_flight_north.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "N1": "NA",
+      "N2": "NA",
+      "N3": "NA",
+      "N4": "PASS",
+      "N5": "NA",
+      "B1": "NA",
+      "B2": "PASS",
+      "B3": "PASS"
+     },
+     "why": "The owner kept this beat, so B1 is exempt. The whole wing moves, the body is static, and there is no gap or loose piece."
+    },
+    {
+     "file": "PekoPeko_m_ground_east.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "P1": "PASS",
+      "P2": "PASS",
+      "P3": "PASS",
+      "P4": "PASS",
+      "P5": "PASS",
+      "P6": "PASS",
+      "P7": "PASS"
+     },
+     "why": "The grooved jaws end in a dark-brown bulb that hooks down, with no crest. Muscular arms carry a clawed bat membrane, and the tail has one spine, a few protrusions and a V notch. The plumes are membrane sheets on stalks, the body is blue with a raised eye, and the throat pouch is yellow."
+    },
+    {
+     "file": "PekoPeko_m_ground_south.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "P1": "PASS",
+      "P2": "PASS",
+      "P3": "PASS",
+      "P4": "NA",
+      "P5": "NA",
+      "P6": "PASS",
+      "P7": "PASS"
+     },
+     "why": "The front view shows the bulb-tipped jaws, the arm-borne clawed membranes, the stalked membrane sheets, the blue body, the raised eyes and the yellow pouch. The tail is hidden."
+    },
+    {
+     "file": "PekoPeko_m_ground_north.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "P1": "NA",
+      "P2": "PASS",
+      "P3": "PASS",
+      "P4": "PASS",
+      "P5": "PASS",
+      "P6": "PASS",
+      "P7": "PASS"
+     },
+     "why": "The rear view shows the tail sheet with its spine and V notch, the arm-borne wings and the stalk sheets. The yellow neck bulges are the throat pouch, and no face shows."
+    },
+    {
+     "file": "PekoPeko_m_flight_east.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "P1": "PASS",
+      "P2": "PASS",
+      "P3": "PASS",
+      "P4": "PASS",
+      "P5": "PASS",
+      "P6": "PASS",
+      "P7": "PASS",
+      "B1": "PASS",
+      "B2": "PASS",
+      "B3": "PASS"
+     },
+     "why": "The beat runs from about y 110, above the back, to about y 455, below the body bottom at about y 345. Only the wings move, and the wing roots are clean in every frame."
+    },
+    {
+     "file": "PekoPeko_m_flight_south.png",
+     "verdict": "REMOVE",
+     "lines": {
+      "P1": "PASS",
+      "P2": "PASS",
+      "P3": "PASS",
+      "P4": "PASS",
+      "P5": "PASS",
+      "P6": "PASS",
+      "P7": "PASS",
+      "B1": "PASS",
+      "B2": "PASS",
+      "B3": "FAIL"
+     },
+     "why": "B3 FAIL at the armpits, in 560-px frame coordinates. In frame 1, torn-looking fringe stubs hang under both armpits (x 225-242, y 210-228 and x 317-335, y 205-230). In frame 2, the left membrane ends in a straight cut edge at the armpit (x 215-235, y 215-235), with a jagged stub on the right. In frame 4, the top of the shoulder is ragged and speckled, with stray specks near the thighs. To pass, remove the leftover stubs and specks, and blend the inner edge of the membrane smoothly into the flank in frames 1, 2 and 4. B1 passes: tips run from about y 80 to about y 385, below the feet."
+    },
+    {
+     "file": "PekoPeko_m_flight_north.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "P1": "NA",
+      "P2": "PASS",
+      "P3": "PASS",
+      "P4": "PASS",
+      "P5": "PASS",
+      "P6": "PASS",
+      "P7": "PASS",
+      "B1": "PASS",
+      "B2": "PASS",
+      "B3": "PASS"
+     },
+     "why": "The beat runs from about y 70, above the head, to about y 365, below the hips at about y 295. Only the wings move. The frame 1 armpit points read as clean pointed membrane roots, not torn edges.",
+     "polish": "Frame 4: a small pale speckle on the top of the left shoulder (about x 235-245, y 170-178). Frame 1: small dark pointed stubs under the armpits (x 237-247 and x 313-323, y 200-215) could be softened."
+    }
+   ]
+  },
+  {
+   "look": 2,
+   "scope": "the 3 strips changed after look 1; a fresh judge",
+   "verdicts": [
+    {
+     "file": "/mnt/d/ClaudeWork/scratch/flyround2/judge2/Neebray_flight_south.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "N1": "PASS",
+      "N2": "PASS",
+      "N3": "PASS",
+      "N4": "PASS",
+      "N5": "NA",
+      "B1": "PASS",
+      "B2": "PASS",
+      "B3": "PASS"
+     },
+     "why": "Six eyes clearly yellow. The open mouth shows the tongue hanging from the roof with a notched tip. One tentacle below the body sweeps back and to the side, with its web. The whole wing swings from near-vertical (frame 1, tips about 55 px above the body) to below the body (frame 4, tips about 10 px below the body's lower edge). That beat matches the cartoon's sweep: about 1.3 body heights in both. Head, mouth and body pixels are identical in all four frames (0 changed pixels in the head and mouth area). The wing roots go cleanly behind the round body in every frame, with no gap, torn edge or loose piece. The two small top fins are the canon tail fins and stay still. No side view was given, so N5 is n/a.",
+     "polish": "A 1 px grey fringe runs along the body edge where it overlaps the wing (cut-out halo, e.g. frame 1 x160-215 y260-330 and frame 4 x1820-1875 y290-360). It is visible only at 6x."
+    },
+    {
+     "file": "/mnt/d/ClaudeWork/scratch/flyround2/judge2/PekoPeko_m_flight_south.png",
+     "verdict": "REMOVE",
+     "lines": {
+      "P1": "PASS",
+      "P2": "PASS",
+      "P3": "PASS",
+      "P4": "PASS",
+      "P5": "PASS",
+      "P6": "PASS",
+      "P7": "PASS",
+      "B1": "PASS",
+      "B2": "PASS",
+      "B3": "FAIL"
+     },
+     "why": "B3 'No torn edge, gap, floating wing or loose piece' FAILS at frame 2, where each wing meets the body. The inner edge of each membrane is cut ruler-straight and vertical. On the left wing it runs at strip x 769-776 (frame-local x 216 to 209) from y 224 to 278, and the right wing mirrors it. The edge has no cream rim, and the bottom corner is blunt. A 20-37 px band of grey background lies between this cut edge and the flank, so the membrane hangs off the arm like a clipped panel and never meets the body. Canon (the field guide) shows the membrane joining the body side. Crop: judge2_work/pk_s_f12arm.png (right panel) and pk_s_f12full.png. Every other line passes. The dark-brown bulb hooks down at the end of grooved jaws, with no crest. Thick arms with claws carry the leading edge. The membrane is bat-like. The tail is a membrane with one spine, 4 stalked flat blue diamond sheets with yellow rims, and a V notch. The pouch is yellow and the eyes sit raised. The beat goes from tips above the head (y 75) to tips below the feet (y 390), as large as the cartoon. The body is static (frames 2-3 change under 0.5 mean; the frame 4 changes are only where the wing passes behind the body). TO PASS: redraw only frame 2's two inner membrane edges as a curved, cream-rimmed trailing edge that sweeps from the wing's lower tip into the flank or armpit (as frame 1 and north frame 2 do), with no background band between the membrane and the body. While there, close the 4-5 px background slit at both armpits in frame 3 (strip x 1351-1356 and 1444-1448, y 215-250).",
+     "polish": "Frame 3 armpit slits (4-5 px wide, about 35 px tall) are a fix-along item, not the refusal reason."
+    },
+    {
+     "file": "/mnt/d/ClaudeWork/scratch/flyround2/judge2/PekoPeko_m_flight_north.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "P1": "NA",
+      "P2": "PASS",
+      "P3": "PASS",
+      "P4": "PASS",
+      "P5": "PASS",
+      "P6": "PASS",
+      "P7": "PASS",
+      "B1": "PASS",
+      "B2": "PASS",
+      "B3": "PASS"
+     },
+     "why": "It is a true rear view: back of the head with two raised eye mounds, no face, no beak. The yellow pouch bulges show at the sides of the neck. Muscular arms with 3 claws each carry the leading edge of a bat-like membrane. The tail is a membrane with one central spine, a few stalked flat blue diamond sheets and a V-notched end. The beat runs from tips above the head (frame 1, y 65) to tips well below the feet (frame 4, y 375), as large as the cartoon (55% of the frame height against the cartoon's 58%). Head, body and tail stay still. In frames 1-2 the membrane's inner edge curves up into the armpit as a natural trailing edge. In frames 3-4 the membrane runs behind the body. P1 is n/a because the beak is hidden from the rear.",
+     "polish": "1) Frame 3 has thin 4-5 px background slivers between the membrane and the hips (strip about x 1355 and 1440, y 205-240), visible at 2x. 2) There is a 1-2 px dark speck on the left flank edge in frame 1 (about x 239, y 206). 3) At play zoom, the two yellow pouch bulges beside the neck could be read as eyes on a rear view; a proposal only, no line asks for it."
+    }
+   ]
+  },
+  {
+   "look": 3,
+   "scope": "the 1 strip changed after look 2; a fresh judge",
+   "verdicts": [
+    {
+     "file": "/mnt/d/ClaudeWork/scratch/flyround2/judge3/PekoPeko_m_flight_south.png",
+     "verdict": "KEEP-AS-OPTION",
+     "lines": {
+      "P1": "PASS",
+      "P2": "PASS",
+      "P3": "PASS",
+      "P4": "PASS",
+      "P5": "PASS",
+      "P6": "PASS",
+      "P7": "PASS",
+      "N1": "NA",
+      "N2": "NA",
+      "N3": "NA",
+      "N4": "NA",
+      "N5": "NA",
+      "B1": "PASS",
+      "B2": "PASS",
+      "B3": "PASS"
+     },
+     "why": "Front view, four frames, each viewed at 2x and every wing-to-body join cropped at 4-8x (crops in /mnt/d/ClaudeWork/scratch/flyround2/judge3_work/). P1: a dark-brown bulb that hooks down, with grooved striping on the face. There is no crest, and it does not read as a bird beak. The jaw length cannot show head-on. P2: a thick, muscular arm forms the leading edge of each wing. P3: bat-like membrane with three separate claws on each leading edge. P4/P5: the tail is a membrane sheet with one pale spine down its whole length and four stalks, and it ends in a V notch. P6: flat blue diamond sheets, edged in yellow, on tentacle stalks, as in the field-guide canon. Nothing in it is a bird feather. P7: the body is blue, the eyes sit raised on top of the head, and the throat pouch is yellow. B1: in frame 1 the wingtips are above the head (y78, head top y98). In frame 4 they hang about 90 px below the feet (y~392). The full sweep is about 1.57 body heights, against about 1.38 for the shipped cartoon beat. B2: head, torso and tail are pixel-identical across all frames (max diff 0; the tail box differs by at most 11 where the wing passes behind it in frame 4). B3: each frame is one connected foreground piece, with no floating wing and no loose piece. No enclosed background pocket is larger than 5 px. Wings meet the shoulders in every frame. In frame 4 the arm passes behind the round chest and its top shows as a small shoulder nub, which reads as anatomy, not a break.",
+     "polish": [
+      "A 1-px pale halo runs along the torso flanks where the body overlaps the wing membrane (all frames). It is a cut-out seam that is barely visible at 2x and gone at play size.",
+      "Frame 2 left armpit: a 1-px, 4-px-long background-grey slit between the arm and the membrane (frame-local x226-229, y211).",
+      "Frame 2: the inner membrane fold makes a fairly hard vertical crease above the trailing-edge scallop (frame-local x~210, y210-275). It reads as a membrane fold, so it is acceptable."
+     ]
+    }
+   ]
+  }
+ ]
+}

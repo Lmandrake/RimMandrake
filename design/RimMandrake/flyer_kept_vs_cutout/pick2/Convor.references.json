@@ -1,0 +1,76 @@
+{
+ "canon": [
+  {
+   "path": "design/RimStarWars/canon_references/convor/wookieepedia_convoree_infobox.png"
+  },
+  {
+   "path": "design/RimStarWars/canon_references/convor/starwarscom_morai_ahsoka.jpg"
+  }
+ ],
+ "male_flight_east": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Convor_flight_east_now.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Convor_flight_east_A.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Convor_flight_east_B.png"
+  }
+ ],
+ "male_flight_south": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Convor_flight_south_now.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Convor_flight_south_A.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Convor_flight_south_B.png"
+  }
+ ],
+ "male_flight_north": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Convor_flight_north_now.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Convor_flight_north_A.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Convor_flight_north_B.png"
+  }
+ ],
+ "female_flight_east": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Convor_f_flight_east_now.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Convor_f_flight_east_A.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Convor_f_flight_east_B.png"
+  }
+ ],
+ "female_flight_south": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Convor_f_flight_south_now.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Convor_f_flight_south_A.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Convor_f_flight_south_B.png"
+  }
+ ],
+ "female_flight_north": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Convor_f_flight_north_now.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Convor_f_flight_north_A.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/Convor_f_flight_north_B.png"
+  }
+ ]
+}

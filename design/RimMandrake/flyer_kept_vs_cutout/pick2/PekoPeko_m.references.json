@@ -1,0 +1,48 @@
+{
+ "canon": [
+  {
+   "path": "design/RimStarWars/canon_references/pekopeko/wookieepedia_infobox.jpg"
+  },
+  {
+   "path": "design/RimStarWars/canon_references/pekopeko/wookieepedia_fieldguide.jpg"
+  },
+  {
+   "path": "design/RimStarWars/canon_references/pekopeko/wookieepedia_battlefront2_painting.jpg"
+  }
+ ],
+ "grounded": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/PekoPeko_m_grounded_now.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/PekoPeko_m_grounded_A.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/PekoPeko_m_grounded_B.png"
+  }
+ ],
+ "flight_east": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/PekoPeko_m_flight_east_A.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/PekoPeko_m_flight_east_B.png"
+  }
+ ],
+ "flight_south": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/PekoPeko_m_flight_south_A.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/PekoPeko_m_flight_south_B.png"
+  }
+ ],
+ "flight_north": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/PekoPeko_m_flight_north_A.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick2/PekoPeko_m_flight_north_B.png"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "key": "flyer_canon_redraw_round2",
+ "label": "Convor: the new, bigger wingbeat (B) beside round 1 (A). The ground art is installed.",
+ "options": [
+  [
+   "A",
+   "Take round 1"
+  ],
+  [
+   "B",
+   "Take round 2"
+  ],
+  [
+   "keep",
+   "Keep what ships"
+  ]
+ ],
+ "rows": {
+  "canon": {},
+  "male_flight_east": {},
+  "male_flight_south": {},
+  "male_flight_north": {},
+  "female_flight_east": {},
+  "female_flight_south": {},
+  "female_flight_north": {}
+ }
+}
