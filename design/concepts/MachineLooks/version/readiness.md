@@ -51,7 +51,7 @@ should keep the MachineLooks look logic out of the shared core where it can.
 | Component | Evidence in this pass | Reading |
 | --- | --- | --- |
 | Holds and switch | `./pipe why MachineLooks` (SteveDesktop, 6:05 PM; Archmagi, 6:13 PM PST): OFF by pipe, act ct_000259 of 2026-11-26, end condition `ready:MachineLooks` (`pipe_off_end.py show` on Archmagi). `mod_owner_hold.py show`: no owner hold. `mod_pipeline.advancing` (Archmagi's snapshot, rev 658) names MachineLooks; `max_live` is 4. The reason "waits for its readiness list and a free slot" still holds only in part: the list now exists, and the Designer does not take a build slot. | Looked. Smallest act: act 1 of the Verdict. |
-| Two readers of the switch on SteveDesktop | `./pipe show` on SteveDesktop printed MachineLooks **ON** at 6:06 PM while `./pipe why` printed OFF. `show` read SteveDesktop's own local store (rev 39), not Archmagi's copy. | NOT ON PATH: the tick and every launch run on Archmagi and read the store there. A helper on SteveDesktop that trusts `pipe show` is misled; see "Repairs in this pass". |
+| Two readers of the switch on SteveDesktop | `./pipe show` on SteveDesktop printed MachineLooks **ON** at 6:06 PM while `./pipe why` printed OFF. `show` read SteveDesktop's own local store (rev 39), not Archmagi's copy. | NOT ON PATH: the tick and every launch run on Archmagi and read the store there. Repaired in this pass all the same, because every helper on SteveDesktop reads `pipe show` (below). |
 | What the tick does after the switch | Code read: an Intake or Designer-stage mod goes to `_designer_lane`; with `stage.json` at stage 0 and no `open` row, it reads `designer_first_run` and launches nothing. | Looked. No second writer. |
 | Designer launcher and chain (stages 0 to 5) | Dry run of `run-now` on Archmagi: no refusal. UtilityCreatures' Designer ran stages 0 and 1 through the same launcher on 2026-12-05 (two runs voided by a `git fetch` timeout and relaunched by themselves, `UtilityCreatures/version/readiness.md`). DirectSun's Designer ran stages 1 to 5 under `--design-ok` (its `stage.json`, 2026-11-29). | Looked. The fetch timeout: RARE. |
 | Designer's inputs | The first-touch item and `admission_proposal.md` said "the battery leads" and "the Modern north is owed". Both were false: the battery's four looks, the Modern north included, ship in Gimme Some Slack 0.2.0 (`8c13ce0390`, 2026-11-24), and his 2026-12-04 finding places the charge-indicator re-think here. | Repaired in this pass (below). Prediction if not repaired: stage 1 plans work that another mod has done. |
@@ -89,3 +89,7 @@ fact, in GSS).
   hand from that heading.
 - `journal.md`: "the mod as it stands" names this page and the acts.
 - The ledger: a note on the first-touch item corrects its title.
+- `src/RimMandrake/rimflow/control.py` `show`: on SteveDesktop it now prints the switches of Archmagi's copy (as
+  `pipe why` does), and UNMEASURED when the copy is stale, never ON. Test `t_show_on_stevedesktop_reads_archmagis_copy`
+  in `selftest_control.py`, red on the parent (5 of 5) and green on the fix; promise
+  `show-on-stevedesktop-reads-archmagis-copy` on `design/specs/2026-11-18-pipeline-control-surface/boundary.md`.
