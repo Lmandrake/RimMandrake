@@ -4035,6 +4035,48 @@ def _wet_sluice_face(S):
     S.row('WSF_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
 
+# hidden_body_shows_still_sign (FlowWorks 0.2.0): human corpse & animal corpse under tar get still sign,
+# living pawn under tar gets living sign, corpse under clear water gets none.
+HBS_SUBMERGE = 'RimMandrake.FlowWorks.RM_SubmergeDraw'
+
+
+def _hidden_body_sign(S):
+    import validation_core as V
+    tap = V.tap_start(S.B)
+    ox, oz = O[0] + 4, O[1] + 4
+    S.call('jawa/destroy_batch', rects='%d,%d,22,12' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth,Pawn')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,22,12' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,22,12' % (ox - 2, oz - 2))
+    S.call('jawa/weather_set', weather='Clear', lockWeather=True)
+
+    tar_pit = [(ox + x, oz + z) for x in range(2, 7) for z in range(2, 5)]
+    water_pit = [(ox + x, oz + z) for x in range(11, 15) for z in range(2, 5)]
+    S.dig(tar_pit, 6)
+    S.fill(tar_pit, 2.0, 'RM_Fluid_Tar')
+    S.dig(water_pit, 6)
+    S.dig(water_pit, 0, water_m=2.0)
+
+    S.call('jawa/spawn_pawn', kind='Colonist', x=ox + 3, z=oz + 3, faction='player', kill=True)
+    S.call('jawa/spawn_pawn', kind='Muffalo', x=ox + 4, z=oz + 3, kill=True)
+    S.call('jawa/spawn_pawn', kind='Colonist', x=ox + 5, z=oz + 3, faction='player')
+    S.call('jawa/spawn_pawn', kind='Colonist', x=ox + 12, z=oz + 3, faction='player', kill=True)
+    S.ticks(120)
+    S.call('rimworld/screenshot_cell_rect', x=ox + 1, z=oz + 1, w=16, h=6, outputPath='hidden_body_sign.png')
+
+    r = S.sc(HBS_SUBMERGE, 'ProofHiddenBodySigns', '')
+    blind = not isinstance(r, str) or not r.startswith('BODYSIGNS')
+    h_still = None if blind else _num(r, 'humanStill')
+    a_still = None if blind else _num(r, 'animalStill')
+    liv = None if blind else _num(r, 'living')
+    clr = None if blind else _num(r, 'clearNone')
+    S.row('HBS_corpses_get_still_sign', not blind and (h_still or 0) >= 1 and (a_still or 0) >= 1,
+          {'read': r}, unmeasured=blind)
+    S.row('HBS_living_gets_living_sign', not blind and (liv or 0) >= 1, {'read': r}, unmeasured=blind)
+    S.row('HBS_clear_water_gets_no_sign', not blind and (clr or 0) >= 1, {'read': r}, unmeasured=blind)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('HBS_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
+
+
 def _vacuous(v):
     """A read that cannot carry a verdict: nothing, a REFUSED reply, or every field empty/zero. Its row is UNMEASURED."""
     if v is None or (isinstance(v, str) and (not v.strip() or 'REFUSED' in v)):
@@ -4774,6 +4816,7 @@ scene_dig_controls = _run('scene_dig_controls', _dig_controls)
 scene_pool_intake_lift = _run('scene_pool_intake_lift', _pool_intake_lift)
 scene_pour_spreads = _run('scene_pour_spreads', _pour_spreads)
 scene_wet_sluice_face = _run('scene_wet_sluice_face', _wet_sluice_face)
+scene_hidden_body_sign = _run('scene_hidden_body_sign', _hidden_body_sign)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
@@ -4782,7 +4825,8 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_walk_second_order, scene_source_draws, scene_source_refills, scene_lake_endless,
                  scene_sprinkler_pump, scene_faucet_drink, scene_one_network, scene_reel_deployed,
                  scene_drawbridge_shores, scene_canal_film_crops, scene_pump_station_gain, scene_pipe_down_pit_wall,
-                 scene_dig_controls, scene_pool_intake_lift, scene_pour_spreads, scene_wet_sluice_face)}
+                 scene_dig_controls, scene_pool_intake_lift, scene_pour_spreads, scene_wet_sluice_face,
+                 scene_hidden_body_sign)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):

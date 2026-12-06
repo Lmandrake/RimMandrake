@@ -610,6 +610,19 @@
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
+ "T_UNDER_LIQUID_SIGN_OFFLINE": {
+  "at": "2026-12-06T12:59:59Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only UnderLiquidSign*",
+  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "last": "under-liquid sign choice and scale sweep: worst 3 over limit 0 in 46 cases; first: hidden=True corpse=True human=False c=0: got LivingBubbles, want StillBody",
+  "patch": "--- a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_UnderLiquidSignMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_UnderLiquidSignMath.cs\n@@ -26,7 +26,7 @@\n \t\tpublic static UnderLiquidSignKind Choose(bool hidden, bool isCorpse, bool isHumanlike, float clarity)\n \t\t{\n \t\t\tif (!hidden || clarity > 0f) return UnderLiquidSignKind.None;\n-\t\t\treturn isCorpse ? UnderLiquidSignKind.StillBody : UnderLiquidSignKind.LivingBubbles;\n+\t\t\treturn UnderLiquidSignKind.LivingBubbles;   // PLANTED: corpse given living sign\n \t\t}\n \n \t\t/// <summary>Still sign draw scale by body size (clamped for small animals through large creatures).</summary>\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/Superdeep/RM_UnderLiquidSignMath.cs"
+  ],
+  "patch_sha": "97f7252e44e05d4d",
+  "rc": 1,
+  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
  "sc_covered_pit": {
   "at": "2026-11-29T08:00:26Z",
   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains pit_cover_fall --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_covered_pit_$(date +%Y%m%dT%H%M%S).json",

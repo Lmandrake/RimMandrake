@@ -2321,6 +2321,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             FilmChecks.Run(Case);              // FlowWorks 0.2.0 canal_film_crops_drink: a canal's thin film, crop drink, canal debit (FilmChecks.cs)
             PourSpreadChecks.Run(Case);        // FlowWorks 0.2.0 pour_spreads_inspect_tells: paced pour bulge, per-liquid viscosity spread, inspect (PourSpreadChecks.cs)
             SluiceFaceChecks.Run(Case);        // FlowWorks 0.2.0 water_reaches_shut_sluice_face: water drawn up to shut sluice panel for each turn (SluiceFaceChecks.cs)
+            UnderLiquidSignChecks.Run(Case);   // FlowWorks 0.2.0 hidden_body_shows_still_sign: corpse still sign vs living sign under opaque liquid (UnderLiquidSignChecks.cs)
             FloodReleaseChecks.Run(Case);      // CANAL_OVERFLOW step 1: Flood_FlowWorks' four accounting faults fixed (FloodReleaseChecks.cs)
             BlindCycle1Checks.Run(Case);       // FlowWorks 0.1.0 blind challenge cycle 1: cases where a decider stayed green over a broken behaviour (BlindCycle1Checks.cs)
             BlindCycle3Checks.Run(Case);       // FlowWorks 0.1.0 blind challenge cycle 3: cases where a decider stayed green over a planted fault (BlindCycle3Checks.cs)

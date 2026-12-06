@@ -343,6 +343,8 @@
     <Compile Include="PourSpreadChecks.cs" />
     <Compile Include="..\RM_SluiceFaceMath.cs" />
     <Compile Include="SluiceFaceChecks.cs" />
+    <Compile Include="..\Superdeep\RM_UnderLiquidSignMath.cs" />
+    <Compile Include="UnderLiquidSignChecks.cs" />
     <Compile Include="..\RM_FloodReleaseMath.cs" />
     <Compile Include="FloodReleaseChecks.cs" />
     <Compile Include="..\Rivers\RM_RiverMath.cs" />

@@ -649,6 +649,10 @@ namespace RimMandrake.FlowWorks
 				// wholly under an opaque liquid: none of her picture is drawn. The realtime gate (RealtimeRead) usually skips
 				// her draw already, but its boundary is strict: a hare in exactly her own height of tar passed it and was drawn
 				// whole (live matrix 2026-11-22). Her name label, her alert and a click still find her.
+				if (corpse != null && RM_UnderLiquidSignMath.Choose(true, true, humanlike, clarity) == UnderLiquidSignKind.StillBody)
+				{
+					DrawHiddenBodySign(corpse);
+				}
 				cut = new PawnCutState { on = true, mode = mode };
 				return;
 			}
@@ -1254,6 +1258,58 @@ namespace RimMandrake.FlowWorks
 			return t.def.category == ThingCategory.Item || t is Building ? StandingMetres(t) : 0f;
 		}
 
+		private static Material stillBodySignMat;
+
+		/// <summary>hidden_body_shows_still_sign (0.2.0): draw the installed still sign over a human or animal corpse hidden
+		/// under tar or another opaque liquid.</summary>
+		internal static void DrawHiddenBodySign(Corpse corpse)
+		{
+			if (corpse == null || !corpse.Spawned) return;
+			if (stillBodySignMat == null)
+				stillBodySignMat = MaterialPool.MatFrom(RM_UnderLiquidSignMath.StillSignTexPath, ShaderDatabase.Transparent);
+			if (stillBodySignMat == null) return;
+			float scale = RM_UnderLiquidSignMath.StillSignScale(corpse.InnerPawn?.BodySize ?? 1f);
+			Vector3 pos = corpse.DrawPos;
+			pos.y = AltitudeLayer.MoteLow.AltitudeFor();
+			Matrix4x4 mtx = Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(scale, 1f, scale));
+			Graphics.DrawMesh(MeshPool.plane10, mtx, stillBodySignMat, 0);
+		}
+
+		/// <summary>hidden_body_shows_still_sign (0.2.0): classify all corpses and pawns on the current map for live scenes.</summary>
+		public static string ProofHiddenBodySigns(string arg)
+		{
+			Map map = Find.CurrentMap;
+			if (map == null) return "REFUSED: no current map";
+			int humanStill = 0, animalStill = 0, living = 0, clearNone = 0;
+			foreach (Thing t in map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse))
+			{
+				if (!(t is Corpse c) || !c.Spawned) continue;
+				RealtimeVerdict v = RealtimeRead(c, out float _, out float levelM, out float clarity, out float _);
+				if (!(levelM > 0f)) continue;
+				bool human = c.InnerPawn?.RaceProps?.Humanlike ?? false;
+				UnderLiquidSignKind kind = RM_UnderLiquidSignMath.Choose(v == RealtimeVerdict.Hidden, true, human, clarity);
+				if (kind == UnderLiquidSignKind.StillBody)
+				{
+					if (human) humanStill++; else animalStill++;
+				}
+				else if (clarity > 0f) clearNone++;
+			}
+			foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+			{
+				if (!p.Spawned || p.Dead) continue;
+				RealtimeVerdict v = RealtimeRead(p, out float _, out float levelM, out float clarity, out float _);
+				if (!(levelM > 0f)) continue;
+				bool human = p.RaceProps?.Humanlike ?? false;
+				RM_PawnCutMath.Mode mode = RM_PawnCutMath.Decide(RM_Drowning.Lying(p), false, human, levelM,
+					RM_Drowning.HeightOf(p), RM_UnderLiquid.CorpseMetres, clarity, out float _, out float _);
+				bool hid = v == RealtimeVerdict.Hidden || mode == RM_PawnCutMath.Mode.Hidden;
+				UnderLiquidSignKind kind = RM_UnderLiquidSignMath.Choose(hid, false, human, clarity);
+				if (kind == UnderLiquidSignKind.LivingBubbles) living++;
+			}
+			return "BODYSIGNS humanStill=" + humanStill + " animalStill=" + animalStill
+				+ " living=" + living + " clearNone=" + clearNone;
+		}
+
 		/// <summary>Thing.DynamicDrawPhase prefix (the Draw phase only: the parallel pre-draw runs off the main thread): false =
 		/// hidden under the liquid, not drawn; else opens the realtime split for a thing partly seen.</summary>
 		internal static bool BeginRealtime(Thing t, DrawPhase phase)
@@ -1266,6 +1322,10 @@ namespace RimMandrake.FlowWorks
 			RealtimeVerdict v = RealtimeRead(t, out float share, out float levelM, out float clarity, out float h);
 			if (v == RealtimeVerdict.Hidden)
 			{
+				if (t is Corpse corpse && RM_UnderLiquidSignMath.Choose(true, true, corpse.InnerPawn?.RaceProps?.Humanlike ?? false, clarity) == UnderLiquidSignKind.StillBody)
+				{
+					DrawHiddenBodySign(corpse);
+				}
 				return false;   // its top is under an opaque liquid: nothing of it shows
 			}
 			if (v != RealtimeVerdict.Split)

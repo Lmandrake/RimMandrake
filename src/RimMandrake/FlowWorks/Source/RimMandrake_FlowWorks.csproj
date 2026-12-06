@@ -263,6 +263,7 @@
     <Compile Include="Superdeep\RM_RaiderTrench.cs" />
     <Compile Include="Superdeep\RM_Spikes.cs" />
     <Compile Include="Superdeep\RM_UnderLiquid.cs" />
+    <Compile Include="Superdeep\RM_UnderLiquidSignMath.cs" />
     <Compile Include="Superdeep\RM_PawnCutMath.cs" />
     <Compile Include="Superdeep\RM_SubmergeDraw.cs" />
     <Compile Include="Superdeep\RM_SpikeDrawMath.cs" />
