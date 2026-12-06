@@ -948,7 +948,9 @@ def _factions(t):
 
 # ------------------------------- wall close-up, spree variety, art skill (scenes.json: sc_wall_closeup, sc_spree_variety, sc_art_skill)
 
-ART_DEF = "RM_Graffiti_Stencil_Crown"   # Stencil, no minArtistic, designatorEligible (Defs/ThingDefs_Graffiti.xml): CraftCeiling Legendary
+ART_DEF = "RM_Graffiti_Stencil_Gear"   # Stencil, no minArtistic, designatorEligible, no faction or meme gate (Defs/ThingDefs_Graffiti.xml):
+# CraftCeiling Legendary. Not the Crown: its requiresHostileToFactionDef Empire shuts the painter gate on a fresh quicktest world, so
+# every order of it waited out its 6000 ticks (live pass 2 on Steve1, 2026-12-05: wall_closeup, art_skill, wall_loss, temperament).
 _SIDE_LINE = re.compile(r" side (-?\d+) room ")
 
 
