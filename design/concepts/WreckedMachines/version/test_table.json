@@ -65,7 +65,8 @@
  "held_note": "0 held look statements name this mod: a grep of design/RimMandrake/validation_holding/*.md for 'wreck|kludg|refurbish|smelter|vanometric|emanator|ancient component|alloy forge' finds 2 line(s) (design/RimMandrake/validation_holding/flowworks_walk_20261120.md:77, design/RimMandrake/validation_holding/flowworks_walk_20261120.md:164), and each is FlowWorks' ruined bridge (RM_SuspensionWreck), not a machine of this mod",
  "unlisted_suites": {
   "src/RimMandrake/WreckedMachines/selftest_wm_scenes.py": "proof-harness completeness: each scene of validation.py has its asserted start, its control and no forbidden act after the start, on a fake game; not a mod behaviour",
-  "src/RimMandrake/bridgetools/selftest_wreck_reads.py": "the generic bridge reads that the scenes use (thing_set_sample, install_blueprint, study record, processor_fill, reach_edge, caravan reads), with planted faults; a test of the bridge, not of the mod"
+  "src/RimMandrake/bridgetools/selftest_wreck_reads.py": "the generic bridge reads that the scenes use (thing_set_sample, install_blueprint, study record, processor_fill, reach_edge, caravan reads), with planted faults; a test of the bridge, not of the mod",
+  "src/RimMandrake/WreckedMachines/selftest_salvage_rule_room.py": "T_SALVAGE_RULE runs in a room of only its declared file and reads, as a judge's room is built; a test of the table row, not of the mod"
  },
  "tests": {
   "T_KERNEL_FUZZ": {
@@ -119,7 +120,37 @@
     "src/RimMandrake/_Shared/HarmonyResilience/PatchApplier.cs",
     "src/RimMandrake/WreckedMachines/Patches/WreckedMachines_SalvageRule.xml",
     "src/RimMandrake/WreckedMachines/Source/WreckedMachinesSalvage.cs",
-    "src/RimMandrake/WreckedMachines/Source/RM_WreckedMachines.csproj"
+    "src/RimMandrake/WreckedMachines/Source/RM_WreckedMachines.csproj",
+    "src/RimMandrake/WreckedMachines/Source/WreckedMachinesMod.cs",
+    "src/RimMandrake/WreckedMachines/Assemblies/RimMandrakeWreckedMachines.dll",
+    "src/RimMandrake/WreckedMachines/Assemblies/RimMandrakeWreckedMachines.dll.srchash",
+    "src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs",
+    "src/RimMandrake/_Shared/SettingsKit/SettingsKitCore.cs",
+    "src/RimMandrake/WreckedMachines/Source/RM_Lift.cs",
+    "src/RimMandrake/WreckedMachines/Source/RM_WreckedMachinesProof.cs",
+    "src/RimMandrake/WreckedMachines/Source/RM_ProcessLists.cs",
+    "src/RimMandrake/WreckedMachines/Source/RM_WreckPlacer.cs",
+    "src/RimMandrake/WreckedMachines/Source/RM_MachineRepair.cs",
+    "src/RimMandrake/WreckedMachines/Source/WreckedMachinesLadder.cs",
+    "src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesRepair.cs",
+    "src/RimMandrake/WreckedMachines/Source/RM_MachineLineDef.cs",
+    "src/RimMandrake/WreckedMachines/Source/RM_RepairJobs.cs",
+    "src/RimMandrake/WreckedMachines/Source/RM_MachineStudy.cs",
+    "src/RimMandrake/_Shared/SettingsKit/SettingsKitDrawer.cs",
+    "src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesPlacement.cs",
+    "src/RimMandrake/WreckedMachines/Source/tests/salvage_exec/FakeEngine.cs",
+    "src/RimMandrake/WreckedMachines/Source/tests/salvage_exec/Oracle.cs",
+    "src/RimMandrake/WreckedMachines/Source/tests/salvage_exec/SalvageExec.csproj.template",
+    "src/RimUtinni/BeskarArmorer/Source/ArmorerProbe.cs",
+    "src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py",
+    "src/Directory.Build.targets",
+    "src/Directory.Build.props",
+    "src/RimMandrake/WreckedMachines/Source/SelfTest/RimMandrakeWreckedMachines.SelfTest.csproj",
+    "src/RimMandrake/WreckedMachines/Source/SelfTest/Program.cs",
+    "src/RimMandrake/WreckedMachines/Source/SelfTest/WreckedFuzz.cs",
+    "src/RimMandrake/WreckedMachines/Source/SelfTest/RepairWalk.cs",
+    "src/RimMandrake/WreckedMachines/Source/SelfTest/PlacementFuzz.cs",
+    "src/RimMandrake/WreckedMachines/Source/SelfTest/AutofarmerLiftFuzz.cs"
    ],
    "command": "python3 src/RimMandrake/WreckedMachines/selftest_salvage_rule.py",
    "runs_today": {
