@@ -2467,3 +2467,17 @@ Outcome: CLEAN
 - what: Read updated `selftest_repair_at_refusal.py` (657 lines, including multiline repair readback in `t_form_refusal_names_its_repair` and exact call-count assertions in `t_a_repair_launch_refused_names_the_conductor`) whole against `design/specs/2026-11-21-repair-at-the-refusal/boundary.md` (`boundary_check.py` 21 of 21). Verified `selftest_repair_at_refusal.py` passes (`0 failed`). Marked clean. Census now reads `RESULT: 0 left of 2183 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+## DEF_AUDIT WreckedMachines   Sat Dec  5 21:46:52 PST 2026
+- files: 68 XML files under src/RimMandrake/WreckedMachines/ (re-audited after `a14a6d7ca50` `Items_WreckedMachines.xml` and `4208df98089` 19 `Buildings_WreckedMachines_*.xml` updates)
+- result: AUDIT 0
+- what: Re-audited all 68 XML files of WreckedMachines against `src/`, RimWorld `Data/`, VFE Factory 1.6 (`3686924415`), and Research Reinvented 1.6 (`2868392160`). Found 0 faults across all four checks (`animal-density`, `mayrequire-top-level`, `xpath-matches-nothing`, `undeclared-defname`), 0 `validate_patch.py` errors, and 0 unresolved sites (`could not look: 0`).
+- landed: branch outside-review/DEF_AUDIT_WreckedMachines (570c9f4dae7)
+- machine: nothing
+
+## DEF_AUDIT Abyss, LongShade, WeepingStones, SWBestiary (post-20:45 flyer XML updates)   Sat Dec  5 21:46:52 PST 2026
+- files: 47 XML files under src/RimMandrake/Abyss/, 34 XML files under src/RimMandrake/LongShade/, 36 XML files under src/RimMandrake/WeepingStones/, 244 XML files under src/RimStarWars/SWBestiary/ (re-audited after `63f0f5f3e9f` and `d2466ad2935`: `RM_Krizzak.xml`, `RM_LongShade_Fillers.xml`, `RM_WeepingStonesNatives.xml`, `RSW_CanCell.xml`)
+- result: AUDIT 0
+- what: Audited all 361 XML files across the four mods whose flyer defs changed since the 20:14 PST sweep against `src/` and RimWorld `Data/`. Found 0 new faults across all four checks (`animal-density`: `RM_Abyss` 1.8, `RM_LongShade` 0.4, `RM_WeepingStones` 1.5; `mayrequire-top-level`: 0; `xpath-matches-nothing`: 0 errors from `validate_patch.py` and all `src/`/`Data/` XPaths hit >= 1; `undeclared-defname`: 0). `SWBestiary`'s existing 8 `MayRequire="Ludeon.RimWorld.Odysse"` findings and 1 `could not look` (`Waterline_Lane1.xml`) remain on `origin/outside-review/DEF_AUDIT_SWBestiary`; `Abyss/Patches/Abyss_Rename.xml` guards optional third-party `GR_Nighthrumbo` (`PatchOperationConditional`, no `small_list.json`).
+- landed: main (with this log entry)
+- machine: nothing
