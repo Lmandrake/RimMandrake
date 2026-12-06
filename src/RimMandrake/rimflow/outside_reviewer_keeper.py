@@ -186,9 +186,9 @@ def _reset_failed_units(units, runner=subprocess.run):
 def build_launch_args(unit, model=DEFAULT_MODEL, state_override=None):
     """Arguments passed to control.launch_unit (never includes the launcher binary itself)."""
     path_env = os.pathsep.join((os.path.expanduser("~/.local/bin"), os.environ.get("PATH", os.defpath)))
+    # Keep failed units visible until the keeper can report and reset them.
     args = [
         "--user",
-        "--collect",
         "--description=Archmagi Gemini outside reviewer (" + unit + ")",
         "--setenv=PATH=" + path_env,
         "--setenv=PYTHONUNBUFFERED=1",

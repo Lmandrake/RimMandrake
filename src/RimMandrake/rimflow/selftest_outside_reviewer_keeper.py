@@ -228,8 +228,9 @@ def t_launch_uses_control_and_permissive_agy():
         args, spec = calls["launch"][0]
         check(spec["family"] == K.FAMILY and spec["unit"] == rec["unit"],
               "control spec names family and unit", spec)
-        check("--" in args and "--user" in args and "--collect" in args,
-              "launch args carry --user, --collect, and -- separator", args)
+        check("--" in args and "--user" in args, "launch args carry --user and -- separator", args)
+        check("--collect" not in args[:args.index("--")],
+              "failed transient reviewer units remain visible to the next beat", args)
         payload = args[args.index("--") + 1:]
         check("outside_reviewer_keeper.py" in " ".join(payload) and "run" in payload,
               "payload runs outside_reviewer_keeper.py run", payload)
