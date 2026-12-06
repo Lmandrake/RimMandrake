@@ -1014,8 +1014,7 @@
         "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs",
         "src/RimMandrake/Pyrelands/Source/PyrelandsTuning.cs",
         "src/RimMandrake/Pyrelands/Source/PyrelandsMechanicsGate.cs",
-        "ITEM:PYRELANDS_SHIP_READINESS_1",
-        "src/RimMandrake/Pyrelands/Languages/English/Keyed/RM_Pyrelands_CrossBiome.xml"
+        "ITEM:PYRELANDS_SHIP_READINESS_1"
       ],
       "proof": "stale",
       "proof_evidence": [
@@ -1028,7 +1027,8 @@
       ],
       "proof_note": "live proof A1/A2 of the gate recorded at ship readiness; suite isolation flips burnLine/fireHawk/fireClock off during controlled bars and restores them",
       "what_0_2_0": "Mod Settings: ~47 static switches/tunings (each mechanic on/off, world placement toggle, strengths); the Baroque Biomes roster toggle gates mechanics, not only worldgen",
-      "changed_in": "0.3.0 by OWNER:1796542563365057517: moved controls and Fire pace slider live on Ignition; kept settings stay plain."
+      "changed_in": "0.3.0 by OWNER:1796542563365057517: moved controls and Fire pace slider live on Ignition; kept settings stay plain.",
+      "note": "Removed deleted path src/RimMandrake/Pyrelands/Languages/English/Keyed/RM_Pyrelands_CrossBiome.xml from impl_evidence (deleted in commit 474c9d68072 when cross-biome settings were retired under mechanics_switch_plain_no_biome)."
     },
     {
       "id": "inv_art_and_text",

@@ -717,3 +717,7 @@ the tree, record and test-table edits, the re-pin and the lock-bars add are queu
 - Its numbered evidence (7 cycle, visit and arrival paths) is set aside in `version/previous/0.2.0`: `version/blind_challenge/cycle_1`, `version/in_game/early_rows.jsonl`, `version/in_game/visit_1`, `version/in_game/visit_2`, `version/walk_brief/arrival_1.md`, `version/walk_brief/arrival_2.md`, `version/walk_brief/walk_build_arrival_2.json`.
 - Was, "Stage now": - **Stage now:** Version passed on his word, since 2026-11-29 6:05 PM PST (`version/stage_record.json`).
 - Record: `version/stage_record.json`.
+
+### 2026-12-06 04:25 AM PST, re-pin of record.json (RIMMANDRAKE_REPAIR_RECORD_EVIDENCE_ROWS_THAT_HOLD_TWO_PREFLIGHTS, Conductor authority)
+
+- Re-pinned `design/concepts/Pyrelands/record.json` under the re-pin rule (2026-11-14, bookkeeping fields only, no bar changed; per ruling `CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`): removed deleted path `src/RimMandrake/Pyrelands/Languages/English/Keyed/RM_Pyrelands_CrossBiome.xml` (deleted in commit `474c9d68072` when cross-biome settings were retired) from `inv_settings_gate.impl_evidence` and noted it in `inv_settings_gate.note`. The other 23 Stage 1 `record_evidence` refusals were real legacy items in `infrastructure/state/ledger/events.jsonl` missed by `preflight.py`, repaired via `model.ledger_files`. `version/bars.md` updated from `6ff90ada40` to `dc6231a863`.

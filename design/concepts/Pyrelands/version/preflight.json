@@ -3,11 +3,10 @@
  "version": "0.3.0",
  "program": "src/RimMandrake/rimflow/preflight.py",
  "page": "design/specs/2026-12-05-preflight-one-program/boundary.md",
- "at": "2026-12-06T10:22:51Z",
+ "at": "2026-12-06T12:43:28Z",
  "verdict": "refuse",
- "exit_passes": false,
+ "exit_passes": true,
  "routes": [
-  "Stage 1",
   "Stage 3"
  ],
  "refusals": [
@@ -86,181 +85,6 @@
    "line": "test sc_grass_seen_under_ash",
    "evidence": "entry grass_seen_under_ash is not in src/RimMandrake/Pyrelands/validation.py",
    "smallest_fix": "write the scene's entry",
-   "route": "Stage 3"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_biome_self_contained",
-   "evidence": "ITEM:PYRELANDS_SELF_CONTAINED_BIOME_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_biome_self_contained",
-   "evidence": "ITEM:PYRELANDS_DEFNAME_RENAME_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_biome_self_contained",
-   "evidence": "ITEM:PYRELANDS_WORLD_SWITCH_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_biome_self_contained",
-   "evidence": "ITEM:PYRELANDS_GENERIC_TEXT_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_biome_self_contained",
-   "evidence": "ITEM:PYRELANDS_MAPGEN_SCRUB_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_biome_self_contained",
-   "evidence": "ITEM:PYRELANDS_TERRAIN_BURNDEF_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_plant_roster",
-   "evidence": "ITEM:PYRELANDS_FLORA_LEAK_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_plant_roster",
-   "evidence": "ITEM:PYRELANDS_DENSITY_TRIPLE_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_animal_roster",
-   "evidence": "ITEM:PYRELANDS_FAUNA_WIRING_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_animal_roster",
-   "evidence": "ITEM:PYRELANDS_DONOR_PORT_4 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_animal_roster",
-   "evidence": "ITEM:PYRELANDS_ANIMALS_GENSTEP_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_animal_roster",
-   "evidence": "ITEM:PYRELANDS_FIRE_WEB_COMMISSION_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_burn_line_fire_clock",
-   "evidence": "ITEM:PYRELANDS_MECHANICS_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_burn_line_fire_clock",
-   "evidence": "ITEM:PYRELANDS_FIRE_CADENCE_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_ruins_scorched",
-   "evidence": "ITEM:PYRELANDS_SCORCHED_RUINS_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_fire_rite_hook",
-   "evidence": "ITEM:PYRELANDS_FIRE_RITE_TAKE_TUNING_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_settings_gate",
-   "evidence": "src/RimMandrake/Pyrelands/Languages/English/Keyed/RM_Pyrelands_CrossBiome.xml is not real",
-   "smallest_fix": "correct the evidence path",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_art_and_text",
-   "evidence": "ITEM:PYRELANDS_CREATURE_RERENDER_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_art_and_text",
-   "evidence": "ITEM:PYRELANDS_FACING_COMPLETE_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_art_and_text",
-   "evidence": "ITEM:PYRELANDS_FACING_REGRESSION_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_art_and_text",
-   "evidence": "ITEM:PYRELANDS_SOUTH_TOPDOWN_REGEN_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_art_and_text",
-   "evidence": "ITEM:PYRELANDS_FLORA_ART_IDENTITY_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_art_and_text",
-   "evidence": "ITEM:PYRELANDS_WEATHER_SCAR_ART_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json inv_art_and_text",
-   "evidence": "ITEM:PYRELANDS_LORE_NAMING_DRIFT_1 is not in the ledger",
-   "smallest_fix": "name a real item",
-   "route": "Stage 1"
-  },
-  {
-   "check": "offline_green",
-   "line": "test T_FURNACE_ART_OFFLINE",
-   "evidence": "red today (rc 1): FileNotFoundError: [Errno 2] No such file or directory: '/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-fix-new-version-ru-1796549811/src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Zeer/Zeer_east.png'",
-   "smallest_fix": "make it green",
    "route": "Stage 3"
   },
   {
@@ -371,16 +195,16 @@
   {
    "id": "record_evidence",
    "what": "every record.json impl_evidence path and item is real",
-   "verdict": "refuse",
-   "refusals": 24,
-   "evidence": "138 evidence entries",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "137 evidence entries",
    "notes": null
   },
   {
    "id": "offline_green",
    "what": "every built offline test passes today",
    "verdict": "refuse",
-   "refusals": 2,
+   "refusals": 1,
    "evidence": "35 built offline tests, 35 commands run",
    "notes": null
   }
@@ -389,19 +213,19 @@
   "python3 src/RimMandrake/Utils/selftest_pyrelands_allowlist_postfix.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 1.6,
+   "seconds": 1.4,
    "last": "PASS: the real Postfix meets the spec, 15 mutants red"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ash_probe.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 1.5,
+   "seconds": 1.4,
    "last": "PASS: the probe reads cells part by part and refuses with the ash field off; 8 mutants red"
   },
   "python3 src/RimMandrake/Utils/selftest_barbslinger_two_tails.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 0.1,
+   "seconds": 0.0,
    "last": "PASS barbslinger two tails"
   },
   "python3 src/RimMandrake/Utils/selftest_pyrelands_burn_cost.py": {
@@ -413,37 +237,37 @@
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_burn_ecology.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 135.1,
+   "seconds": 112.8,
    "last": "PASS: 15 of 15 rows hold"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_burn_front_lanes.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 397.5,
+   "seconds": 330.4,
    "last": "PASS: 15 of 15 rows hold"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_conditions_not_biome.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "last": "PASS: every mechanic gate reads its conditions, not the biome; each has its own default-on switch; biome data reads the biome's traits; 14 of 14 mutants red, the clean copy green"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_crestfeather_own_art.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 20.4,
+   "seconds": 10.5,
    "last": "T_CRESTFEATHER_OWN_ART_OFFLINE: PASS: 0 of 9 checks failed (worst: none)"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_cut_stays_cut.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 1.2,
+   "seconds": 1.0,
    "last": "PASS: the three cut legs stay cut, 9 of 9 mutants red, the clean copy green"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_defs_offline.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 168.7,
+   "seconds": 139.6,
    "last": "PASS: 14 def facts hold, 26 of 26 mutants red, the clean copy green"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_firehawk_crestfeather.py": {
@@ -461,13 +285,13 @@
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_firefoam_scene.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 0.5,
+   "seconds": 0.3,
    "last": "selftest_pyrelands_firefoam_scene: PASS  cases {'geometry': 1, 'verdicts': 36, 'staging': 396, 'timelines': 1352, 'challenges': 3}"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_fire_pace.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 271.4,
+   "seconds": 252.4,
    "last": "PASS: 10 of 10 rows hold"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_fruit_clear.py": {
@@ -477,22 +301,22 @@
    "last": "[pyre-note] ScorchFruit left on the map after the cap-budget clear: 0"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_furnace_beast_art.py": {
-   "result": "FAIL",
-   "rc": 1,
-   "seconds": 0.3,
-   "last": "FileNotFoundError: [Errno 2] No such file or directory: '/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-fix-new-version-ru-1796549811/src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Zeer/Zeer_east.png'"
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 1.8,
+   "last": "PASS"
   },
   "python3 src/RimMandrake/Utils/selftest_furnace_warmth.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 2.4,
+   "seconds": 3.2,
    "last": "8/8 passed"
   },
   "python3 src/RimMandrake/Utils/selftest_pyrelands_fuzz.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 17.9,
-   "last": "pyrelands fuzz: 23029 cases, 1083512091 steps, 15.48s total -> OK"
+   "seconds": 18.1,
+   "last": "pyrelands fuzz: 23029 cases, 1083512091 steps, 15.44s total -> OK"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_grass_hide_depth.py": {
    "result": "PASS",
@@ -503,7 +327,7 @@
   "python3 src/RimMandrake/Utils/selftest_pyrelands_lint.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 77.4,
+   "seconds": 93.0,
    "last": "Pyrelands lint planted-defect selftest: 30/30 ok"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_preinit_endjob.py": {
@@ -521,38 +345,38 @@
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_roof_wither.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 6.7,
+   "seconds": 8.6,
    "last": "PASS"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_round6_gaps.py": {
    "result": "FAIL",
    "rc": 1,
-   "seconds": 15.5,
+   "seconds": 14.0,
    "last": "FAIL gates: showcase_check: coverage: 2 capabilities are exercised by no showcase and no scene: burn_comes_from_upwind, one_ash_one_smoke_harm (a showcase or a coverage_rest entry each; none is silently uncovered)"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_self_contained.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 0.7,
+   "seconds": 2.4,
    "last": "PASS: payload FindMod-guarded on its own target, mutator ports mapped, text generic, no cross-biome section; 9 of 9 mutants red, the clean copy green"
   },
   "python3 src/RimMandrake/Utils/selftest_settings_screens.py --mod Pyrelands": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "last": "settings screens selftest: 14/14 ok (mods: Pyrelands)"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_settings_sweep.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 16.7,
+   "seconds": 15.4,
    "last": "PASS: every Pyrelands setting scribed, shipped as ruled, read and gated; 65 of 65 mutants red, the clean copy green"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_site.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 5.7,
-   "last": "[pyre] 02:22:18 scorchfruit_produces PASS "
+   "seconds": 5.4,
+   "last": "[pyre] 04:42:50 scorchfruit_produces PASS "
   },
   "python3 src/RimMandrake/rimflow/acceptance/pyre_smoke_weather_accept.py": {
    "result": "PASS",
@@ -563,25 +387,25 @@
   "python3 src/RimMandrake/Utils/selftest_pyrelands_track_contrast.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "last": "  px = list(im.getdata())"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ullai_herd_migration.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 7.5,
+   "seconds": 7.1,
    "last": "PASS: RM_Ullai is a herd vanilla herd migration can pick, 12 of 12 mutants red, the clean copy green"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_venom_dose.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "last": "selftest_pyrelands_venom_dose: 0 of 9 checks failed"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_venom_staging.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 4.4,
+   "seconds": 6.0,
    "last": "selftest_pyrelands_venom_staging: 0 of 53 checks failed"
   },
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_walk_small.py": {
@@ -593,7 +417,7 @@
   "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_wind_burn_rows.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 20.2,
+   "seconds": 23.6,
    "last": "44 of 44 ok"
   }
  }

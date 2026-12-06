@@ -276,12 +276,34 @@ def t_an_interaction_removed_or_moved_scene_passes():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def t_a_legacy_ledger_item_passes():
+    tt = table()
+    tt["tests"]["sc_a"]["item"] = "ITEM_LEGACY"
+    root = fixture(tt, extra={
+        "infrastructure/state/ledger/events.jsonl": '{"id": "ITEM_LEGACY", "event": "file"}\n',
+        CON + "/record.json": {"inventory": [{"id": "b2", "impl_evidence": ["src/Mod/A.cs", "ITEM:ITEM_LEGACY"]}]},
+    })
+    try:
+        rc, pf = run(root)
+        ok(rc == 0 and pf and pf["verdict"] == "pass",
+           "a legacy events.jsonl item passes record_evidence and items_real (rc %s, %s)" % (
+               rc, (pf or {}).get("refusals")))
+        write(root, CON + "/record.json",
+              {"inventory": [{"id": "b2", "impl_evidence": ["src/Mod/A.cs", "ITEM:ITEM_GHOST"]}]})
+        rc2, pf2 = run(root)
+        ok(has(pf2, "record_evidence", "Stage 1", "ITEM_GHOST") and rc2 == 1,
+           "an item in neither events.jsonl nor shards is still refused (rc %s, %s)" % (rc2, routes(pf2)))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def main():
     for c in (t_a_sound_table_passes, t_work_owed_to_the_build_routes_to_stage_three,
               t_a_table_fault_routes_to_stage_two, t_a_support_only_scene_routes_to_stage_two,
               t_an_interaction_removed_or_moved_scene_passes,
               t_a_whole_unit_declaration_is_refused,
-              t_a_design_fault_routes_to_stage_one, t_could_not_look_is_not_a_verdict, t_no_run_is_unmeasured):
+              t_a_design_fault_routes_to_stage_one, t_a_legacy_ledger_item_passes,
+              t_could_not_look_is_not_a_verdict, t_no_run_is_unmeasured):
         c()
     print("%s: %d failed" % ("FAIL" if FAILS else "ALL PASS", len(FAILS)))
     return 1 if FAILS else 0

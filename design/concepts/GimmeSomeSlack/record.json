@@ -1081,8 +1081,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs",
     "src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs",
     "src/RimMandrake/GimmeSomeSlack/Source/Core/SnapshotBlock.cs",
-    "ITEM:RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE",
-    "commits ac9d96bf60, b1c4092b41"
+    "ITEM:RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE"
    ],
    "proof": "current",
    "scope": "opened_by_owner",
@@ -1096,7 +1095,7 @@
    ],
    "speaker": "owner",
    "quote": "Seems like GSS doesn't need a full new version, it's more of an incremental improvement. Agree? If so, let's get that started right now. EVERYTHING listed there, let's get it all in a small version increment. Or push back.",
-   "note": "0.3.0 MINOR, opened 2026-11-30 on his scope answer (the Conductor's reading: one small version that holds every entry of the page that still has work). The cord fix built for patch 0.2.1 goes inside 0.3.0 by his answer; no 0.2.1 opens. Mixed-mod rule (standing_rulings.md §A need that crosses two mods): Gimme Some Slack owns the contract and the census; FlowWorks declares Corners in its own defs. His words, 2026-11-29: 'The electric cables need to go into pipe devices like pumps that take pipe connections in all directions from diagonals... otherwise they look like they come in through a pipe connector and it looks very odd.' His look: a Gimme Some Slack station on a joint walk with FlowWorks.",
+   "note": "0.3.0 MINOR, opened 2026-11-30 on his scope answer (the Conductor's reading: one small version that holds every entry of the page that still has work). The cord fix built for patch 0.2.1 goes inside 0.3.0 by his answer; no 0.2.1 opens. Built in commits ac9d96bf60f and b1c4092b418. Mixed-mod rule (standing_rulings.md §A need that crosses two mods): Gimme Some Slack owns the contract and the census; FlowWorks declares Corners in its own defs. His words, 2026-11-29: 'The electric cables need to go into pipe devices like pumps that take pipe connections in all directions from diagonals... otherwise they look like they come in through a pipe connector and it looks very odd.' His look: a Gimme Some Slack station on a joint walk with FlowWorks.",
    "proof_evidence": [
     "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_cord_entry_census.py green 13/13 (red 13 on the base)",
     "selftest_gimmesomeslack.py corner checks red on the parent, green 5930/5930",

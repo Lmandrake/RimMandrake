@@ -3,11 +3,10 @@
  "version": "0.4.0",
  "program": "src/RimMandrake/rimflow/preflight.py",
  "page": "design/specs/2026-12-05-preflight-one-program/boundary.md",
- "at": "2026-12-06T10:42:45Z",
+ "at": "2026-12-06T13:04:24Z",
  "verdict": "refuse",
- "exit_passes": false,
+ "exit_passes": true,
  "routes": [
-  "Stage 1",
   "Stage 3"
  ],
  "refusals": [
@@ -696,27 +695,6 @@
    "evidence": "entry SC_statics_clear_between_games is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
    "smallest_fix": "write the scene's entry",
    "route": "Stage 3"
-  },
-  {
-   "check": "record_evidence",
-   "line": "record.json cord_enters_pipe_device_at_corner",
-   "evidence": "commits ac9d96bf60, b1c4092b41 is not real",
-   "smallest_fix": "correct the evidence path",
-   "route": "Stage 1"
-  },
-  {
-   "check": "offline_green",
-   "line": "test T_FW_PIT_DRAW_CENSUS",
-   "evidence": "red today (rc 1): FAIL vent bubble art missing: /home/mandrake/rm/scratch/BENCH/cx-rimmandrake-fix-new-version-ru-1796549811/src/RimMandrake/FlowWorks/Textures/Things/Mote/RM_VentBubble.png",
-   "smallest_fix": "make it green",
-   "route": "Stage 3"
-  },
-  {
-   "check": "offline_green",
-   "line": "test T_NO_HOSE",
-   "evidence": "red today (rc 2): UNMEASURED: no hose, reel or pipe picture under /home/mandrake/rm/scratch/BENCH/cx-rimmandrake-fix-new-version-ru-1796549811/src/RimMandrake/FlowWorks/Textures, so a copied one could not be seen",
-   "smallest_fix": "make it green",
-   "route": "Stage 3"
   }
  ],
  "checks": [
@@ -819,16 +797,16 @@
   {
    "id": "record_evidence",
    "what": "every record.json impl_evidence path and item is real",
-   "verdict": "refuse",
-   "refusals": 1,
-   "evidence": "103 evidence entries",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "102 evidence entries",
    "notes": null
   },
   {
    "id": "offline_green",
    "what": "every built offline test passes today",
-   "verdict": "refuse",
-   "refusals": 2,
+   "verdict": "pass",
+   "refusals": 0,
    "evidence": "40 built offline tests, 39 commands run",
    "notes": null
   }
@@ -837,7 +815,7 @@
   "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_cords_under_items.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "last": "PASS"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_cords_draw_on_one_seven.py": {
@@ -849,13 +827,13 @@
   "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 474.2,
-   "last": "6087/6087 checks passed"
+   "seconds": 458.9,
+   "last": "6085/6085 checks passed"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_dropped_cords_ignore_aerial_master.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "last": "PASS  M2_old_checkpawns_gate reads red"
   },
   "python3 src/RimMandrake/Utils/selftest_gss_end_heap_budget.py": {
@@ -871,27 +849,27 @@
    "last": "PASS"
   },
   "python3 src/RimMandrake/FlowWorks/selftest_flowworks_pit_draw_census.py": {
-   "result": "FAIL",
-   "rc": 1,
-   "seconds": 1.3,
-   "last": "FAIL vent bubble art missing: /home/mandrake/rm/scratch/BENCH/cx-rimmandrake-fix-new-version-ru-1796549811/src/RimMandrake/FlowWorks/Textures/Things/Mote/RM_VentBubble.png"
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 1.9,
+   "last": "PASS"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --offline-gate": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 510.3,
-   "last": "GATE_JSON {\"red\": [], \"steps\": {\"validation_offline\": {\"rows\": 9, \"not_pass\": [], \"statuses\": {\"O8_lamp_mast_vanilla_register\": \"PASS\", \"O7_gpt_read_fixes\": \"PASS\", \"O1_mod_files\": \"PASS\", \"O2_settings_defaults\": \"PASS\", \"O5_style_art_sane\": \"PASS\", \"O6_review_round1\": \"PASS\", \"O3_core_selftest\": \"PASS\", \"O3n_selftest_can_fail\": \"PASS\", \"O4_python_oracle\": \"PASS\"}, \"wall_s\": 466.6}, \"matrix_selftest\": {\"exit\": 0, \"fail\": [], \"summary\": [\"63/63 checks passed (19 negative controls among them)\"], \"wall_s\": 10.6}, \"human_review_plan\": {\"exit\": 0, \"tail\": [\"layout ok: 31 stations (1-11 style gallery) + art board M + free area; key sheet -> /home/mandrake/rm/scratch/BENCH/cx-rimmandrake-fix-new-version-ru-1796549811/Transient/mc_human_review\"], \"wall_s\": 0.2}, \"selftest_human_review\": {\"exit\": 0, \"tail\": [\"41/41 checks passed\"], \"wall_s\": 0.2}, \"selftest_proof_all\": {\"exit\": 0, \"tail\": [\"settings files found: {'Mod_GimmeSomeSlack_AerialLinesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_FireHosesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_GimmeSomeSlackMod.xml': '(no <style>: the shipped default)'}\"], \"wall_s\": 30.6}, \"selftest_gss_stub_art_census\": {\"exit\": 0, \"tail\": [\"PASS\"], \"wall_s\": 0.6}, \"selftest_gss_statics_census\": {\"exit\": 0, \"tail\": [\"PASS\"], \"wall_s\": 0.2}, \"design_spec\": {\"exit\": 0, \"tail\": [\"wrote /mnt/d/ClaudeWork/rimmandrake/scratch/gss_proof/scenes_design.json\"], \"wall_s\": 0.4}}, \"spec_posix\": \"/mnt/d/ClaudeWork/rimmandrake/scratch/gss_proof/scenes_design.json\", \"spec_win\": \"D:\\\\ClaudeWork\\\\rimmandrake\\\\scratch\\\\gss_proof\\\\scenes_design.json\"}"
+   "seconds": 521.2,
+   "last": "GATE_JSON {\"red\": [], \"steps\": {\"validation_offline\": {\"rows\": 9, \"not_pass\": [], \"statuses\": {\"O8_lamp_mast_vanilla_register\": \"PASS\", \"O7_gpt_read_fixes\": \"PASS\", \"O1_mod_files\": \"PASS\", \"O2_settings_defaults\": \"PASS\", \"O5_style_art_sane\": \"PASS\", \"O6_review_round1\": \"PASS\", \"O3_core_selftest\": \"PASS\", \"O3n_selftest_can_fail\": \"PASS\", \"O4_python_oracle\": \"PASS\"}, \"wall_s\": 478.7}, \"matrix_selftest\": {\"exit\": 0, \"fail\": [], \"summary\": [\"63/63 checks passed (19 negative controls among them)\"], \"wall_s\": 8.5}, \"human_review_plan\": {\"exit\": 0, \"tail\": [\"layout ok: 31 stations (1-11 style gallery) + art board M + free area; key sheet -> /home/mandrake/rm/scratch/BENCH/cx-rimmandrake-repair-record-evid-1796558811/Transient/mc_human_review\"], \"wall_s\": 0.1}, \"selftest_human_review\": {\"exit\": 0, \"tail\": [\"41/41 checks passed\"], \"wall_s\": 0.1}, \"selftest_proof_all\": {\"exit\": 0, \"tail\": [\"settings files found: {'Mod_GimmeSomeSlack_AerialLinesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_FireHosesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_GimmeSomeSlackMod.xml': '(no <style>: the shipped default)'}\"], \"wall_s\": 31.0}, \"selftest_gss_stub_art_census\": {\"exit\": 0, \"tail\": [\"PASS\"], \"wall_s\": 0.6}, \"selftest_gss_statics_census\": {\"exit\": 0, \"tail\": [\"PASS\"], \"wall_s\": 0.2}, \"design_spec\": {\"exit\": 0, \"tail\": [\"wrote /mnt/d/ClaudeWork/rimmandrake/scratch/gss_proof/scenes_design.json\"], \"wall_s\": 0.5}}, \"spec_posix\": \"/mnt/d/ClaudeWork/rimmandrake/scratch/gss_proof/scenes_design.json\", \"spec_win\": \"D:\\\\ClaudeWork\\\\rimmandrake\\\\scratch\\\\gss_proof\\\\scenes_design.json\"}"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_aerial_probe_batch.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 1.0,
+   "seconds": 1.3,
    "last": "PASS: 0 failed"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_explode_parse.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 1.5,
+   "seconds": 1.7,
    "last": "failures=0"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/selftest_human_review.py": {
@@ -903,7 +881,7 @@
   "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_kinetic_sway.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 0.8,
+   "seconds": 0.9,
    "last": "OK"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_no_two_alike_short.py": {
@@ -921,31 +899,31 @@
   "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_proof_all.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 24.2,
+   "seconds": 49.3,
    "last": "settings files found: {'Mod_GimmeSomeSlack_AerialLinesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_FireHosesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_GimmeSomeSlackMod.xml': '(no <style>: the shipped default)'}"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_proof_drivers.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 0.4,
+   "seconds": 0.7,
    "last": "gss proof drivers: all ok"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_restring_proof.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 0.5,
+   "seconds": 0.7,
    "last": "OK"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_review_leftovers.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 0.6,
+   "seconds": 1.0,
    "last": "OK"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_small_scenes.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 0.4,
+   "seconds": 0.7,
    "last": "gss small scenes: 86/86 passed"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_weakclose_guards.py": {
@@ -957,7 +935,7 @@
   "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_wire_click_fixture.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 0.4,
+   "seconds": 0.6,
    "last": "PASS  wire-click fixture: 0 problem(s)"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_junction_necks.py": {
@@ -969,13 +947,13 @@
   "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_live_end_sweep.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 98.6,
+   "seconds": 125.5,
    "last": "8/8 live end sweep checks pass"
   },
   "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 6.0,
+   "seconds": 5.2,
    "last": "295/295 checks passed (aerial only)"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_look_scenes.py": {
@@ -987,7 +965,7 @@
   "python3 src/RimMandrake/GimmeSomeSlack/northstar_matrix/selftest.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 10.8,
+   "seconds": 12.1,
    "last": "63/63 checks passed (19 negative controls among them)"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_no_ground_wind.py": {
@@ -997,27 +975,27 @@
    "last": "OK"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_no_hose.py": {
-   "result": "FAIL",
-   "rc": 2,
-   "seconds": 0.0,
-   "last": "UNMEASURED: no hose, reel or pipe picture under /home/mandrake/rm/scratch/BENCH/cx-rimmandrake-fix-new-version-ru-1796549811/src/RimMandrake/FlowWorks/Textures, so a copied one could not be seen"
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 5.3,
+   "last": "PASS  G0_clean_copy  want=green got=[]"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "last": "GREEN: every row cites a leaf, every leaf has a row or a live item owing it (0 owed)"
   },
   "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --slideunder-only": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 4.6,
+   "seconds": 5.6,
    "last": "15/15 checks passed (slideunder only)"
   },
   "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --uvrun-only": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 3.6,
+   "seconds": 4.1,
    "last": "5/5 checks passed (ribbon never wraps only)"
   },
   "python3 src/RimMandrake/Utils/selftest_gss_shock_still_bites_binding.py": {
@@ -1029,13 +1007,13 @@
   "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_shock_outlives_wire.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 0.6,
+   "seconds": 0.5,
    "last": "ALL PASS"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_shock_outlives_wire_binding.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 10.0,
+   "seconds": 13.5,
    "last": "ALL PASS"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_strip_art.py": {
@@ -1053,7 +1031,7 @@
   "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --joins-only": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 37.3,
+   "seconds": 37.8,
    "last": "12/12 checks passed (stub joins only)"
   },
   "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_texpath.py": {
@@ -1065,7 +1043,7 @@
   "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --faceheight-only": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 2.8,
+   "seconds": 4.0,
    "last": "6/6 checks passed (wall face over lifted wall only)"
   }
  }

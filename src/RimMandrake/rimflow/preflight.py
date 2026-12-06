@@ -15,7 +15,6 @@ table is wrong: this stage repairs it) or Stage 3 (work owed to the offline buil
 Exit 0 the exit passes; 1 a refusal routes to Stage 1 or 2; 2 could not look (nothing written).
 """
 import argparse
-import glob
 import json
 import os
 import re
@@ -28,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+import model                           # noqa: E402  (ledger_files: frozen events.jsonl plus events/*.jsonl shards)
 import rerun_relation as RR            # noqa: E402  (_clean: a declared path as the relation reads it)
 import tests_name_their_part as TN     # noqa: E402  (whole_kind, suite_command: the whole-unit rule)
 sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
@@ -94,7 +94,7 @@ def real(root, path):
 
 
 def ledger_ids(root):
-    files = glob.glob(os.path.join(root, "infrastructure/state/ledger/events/*.jsonl"))
+    files = model.ledger_files(os.path.join(root, "infrastructure", "state", "ledger", "events.jsonl"))
     if not files:
         return None
     ids = set()

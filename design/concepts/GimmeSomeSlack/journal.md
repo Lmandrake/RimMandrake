@@ -715,3 +715,7 @@ row 2; Stage 3 about $10.3 and 50 minutes (12:15 to 13:05 PST). No helpers, no g
 - Its numbered evidence (1 cycle, visit and arrival paths) is set aside in `version/previous/0.3.0`: `version/in_game/early_rows.jsonl`.
 - Was, "Stage now": - **Stage now:** Version passed on his word, since 2026-12-01 9:01 PM PST (`version/stage_record.json`).
 - Record: `version/stage_record.json`.
+
+### 2026-12-06 04:25 AM PST, re-pin of record.json (RIMMANDRAKE_REPAIR_RECORD_EVIDENCE_ROWS_THAT_HOLD_TWO_PREFLIGHTS, Conductor authority)
+
+- Re-pinned `design/concepts/GimmeSomeSlack/record.json` under the re-pin rule (2026-11-14, bookkeeping fields only, no bar changed; per ruling `CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`): moved the commit note `commits ac9d96bf60, b1c4092b41` (both real commits `ac9d96bf60f`, `b1c4092b418`) from `cord_enters_pipe_device_at_corner.impl_evidence` into `note`, keeping the real file paths and `ITEM:RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE` in `impl_evidence`. `version/bars.md` updated from `de98d89d48` to `963462f3e6`.

@@ -3,6 +3,7 @@
   "seconds": 5,
   "inputs": [
     "src/RimMandrake/rimflow/preflight.py",
+    "src/RimMandrake/rimflow/model.py",
     "src/RimMandrake/rimflow/tests_name_their_part.py",
     "src/RimMandrake/rimflow/rerun_relation.py",
     "src/RimMandrake/rimflow/maturation.py",

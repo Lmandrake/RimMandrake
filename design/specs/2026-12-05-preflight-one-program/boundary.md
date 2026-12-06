@@ -26,7 +26,8 @@ generator (`design/concepts/DirectSun/version/make_test_table.py`). This program
   `command`, `new`, `item`, `why_game`, `cheaper_why`, `whole_why`; `bars`, a list with `id`, `decides`, `supports`.
 - **the-concept-beside-it.** `scenes.json`, `record.json` and `version/bars.md` when they exist; a missing one skips its
   check, and the check says so.
-- **the-ledger.** The item ids of `infrastructure/state/ledger/events/*.jsonl`.
+- **the-ledger.** The item ids of `infrastructure/state/ledger/events.jsonl` (the frozen history) and
+  `infrastructure/state/ledger/events/*.jsonl` (the per-seat shards), read via `model.ledger_files`.
 
 ## DOES NOT SURVIVE (not handled)
 
@@ -58,6 +59,8 @@ generator (`design/concepts/DirectSun/version/make_test_table.py`). This program
   with `whole_why` passes.
 - **a-design-fault-routes-to-stage-one.** A locked file that no longer hashes to its pin in `bars.md`, an unlocked
   `VERSION.json`, and a `record.json` evidence path that is not real are each a refusal with route `Stage 1`.
+- **a-legacy-ledger-item-passes.** An item recorded only in `infrastructure/state/ledger/events.jsonl` (and not in any
+  per-seat shard under `events/*.jsonl`) passes both `record_evidence` and `items_real`; an item in neither is refused.
 - **could-not-look-is-not-a-verdict.** No test table, or a table that does not parse, exits 2 and writes nothing.
 - **no-run-is-unmeasured.** With `--no-run` a built offline test is not run; its check reads `unmeasured`, and the
   verdict is `refuse` with route `Stage 2` (run the preflight with its tests), never `pass`.
