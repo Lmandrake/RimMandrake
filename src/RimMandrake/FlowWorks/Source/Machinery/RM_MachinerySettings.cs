@@ -347,8 +347,8 @@ namespace RimMandrake.FlowWorks.Machinery
 			}
 			list.CheckboxLabeled("Pool intakes draw from deep pools for pumps", ref poolIntakeEnabled,
 				"On: pool intakes can be built in deep liquid beside a standable shore and feed pumps on their network. Off: hidden from build menu and inactive.");
-			list.CheckboxLabeled("Tank sides show fill level and liquid colour", ref tankGaugeEnabled,
-				"On: tanks display a sight glass (Scrapper/Industrial) or inset window (Modern/Futuristic) showing fill height and stored liquid colour. Off: hidden.");
+			list.CheckboxLabeled("Tank sides show stored liquid level and colour", ref tankGaugeEnabled,
+				"On: tanks display a sight glass (Scrapper/Industrial) or inset window (Modern/Futuristic) showing liquid depth and stored liquid colour. Off: hidden.");
 			list.CheckboxLabeled("Set liquid choice per tank and outlet on shared pipe networks", ref liquidPickerEnabled,
 				"On: tanks and outlets can choose a liquid so water and fuel stay apart on one network; an outlet waits if its liquid is absent. Off: largest-stock fallback.");
 			list.CheckboxLabeled("Central network monitor opens the pipe network panel", ref networkMonitorEnabled,

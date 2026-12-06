@@ -442,6 +442,8 @@ namespace RimMandrake.FlowWorks.SelfTest
             { "Machinery/RM_LiquidWorksRuins.cs", "ruin stock placed at map generation (no source leg exists)" },
             { "Hose/HoseNetProbe.cs", "the dev probe's filltank verb (test setup)" },
             { "RM_NorthstarProofs.cs", "ProofTank: the extension harness's tank staging (test setup, like the probe's filltank)" },
+            { "Machinery/Building_RM_Fountain.cs", "recirculating fountain loop (0.2.0 fountain_runs_and_returns): draws from and returns to the same network tank under RM_LiquidTheft.As" },
+            { "Sheet/RM_MapComponent_Sheet.cs", "heavy rain collection into open unroofed tanks (0.2.0 rain_fills_open_moat_and_tank): weather input with no source leg, under RM_LiquidTheft.As" },
         };
 
         /// <summary>FINAL's 11 credit sites, the tank settle (L1/L4), the pump's hose-end credits (L6), the dump drain (L7) and the pond return: each tag exactly once, each inside a committed-Move block.</summary>

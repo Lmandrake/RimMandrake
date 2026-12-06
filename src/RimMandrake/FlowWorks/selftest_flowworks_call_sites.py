@@ -254,8 +254,10 @@ SITES = [
          "the first spill on a map says so"),
     Site("OVF3", "Sheet/RM_SheetPatches.cs", [r"public static void Postfix\("], [r"RM_MapComponent_Sheet\.PathCostAt\( __instance\.map , c \)"],
          "the path grid adds the wading cost"),
-    Site("OVF3", "RM_PitFillEffects.cs", [r"public static void Tick\("], [r"Sheet\.RM_MapComponent_Sheet\.StandingDlAt\( map , c \)"],
+    Site("OVF3", "RM_PitFillEffects.cs", [r"internal static float StandingSheetMetresAt\("], [r"Sheet\.RM_MapComponent_Sheet\.StandingDlAt\( map , c \)"],
          "drowning reads standing sheet water on undug ground"),
+    Site("OVF3", "RM_PitFillEffects.cs", [r"public static void Tick\("], [r"StandingSheetMetresAt\( map , c \)"],
+         "drowning tick reads StandingSheetMetresAt on undug ground"),
     Site("OVF1", "RM_MouseoverDepth.cs", [r"public static string DepthSuffix\("],
          [r"Sheet\.RM_MapComponent_Sheet\.ReadoutAt\( map , c \)"], "the mouseover reads spilled water"),
 ]

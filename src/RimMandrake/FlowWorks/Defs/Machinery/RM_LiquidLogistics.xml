@@ -255,7 +255,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_PoolIntake</defName>
     <label>pool intake</label>
-    <description>A screened suction intake built in a deep pool, pond or wet canal beside a standable shore. Join it to pipes and a working pump on the network to fill tanks from the pool. Without a pump on the network it draws nothing; it stops and reports why when the pool falls below the pump's lift or the intake stands exposed.</description>
+    <description>A screened suction intake built in a deep pool, pond or wet trench beside a standable shore. Join it to pipes and a working pump on the network to fill tanks from the pool. Without a pump on the network it draws nothing; it stops and reports why when the pool falls below the pump's lift or the intake stands exposed.</description>
     <thingClass>RimMandrake.FlowWorks.Machinery.Building_RM_PoolIntake</thingClass>
     <category>Building</category>
     <graphicData>

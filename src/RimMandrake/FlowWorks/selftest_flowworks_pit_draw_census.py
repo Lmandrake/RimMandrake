@@ -83,6 +83,7 @@ for f in ("BlueDesert/Source/RM_AblationSalvage.cs", "Contagion/Source/CompCloud
           "CreatureBehaviors/Source/RM_Building_TractionLance.cs", "CreatureBehaviors/Source/RM_CompSalvageWinch.cs",
           "CreatureBehaviors/Source/RM_CompTetherPull.cs", "FlameStatues/Source/RM_FlamePoints.cs",
           "FlowWorks/Source/Drilling/Building_LiquidDrill.cs", "FlowWorks/Source/Hose/Graphic_HoseReel.cs",
+          "FlowWorks/Source/LiquidTypes/Building_LiquidTank.cs", "FlowWorks/Source/Machinery/Building_RM_Fountain.cs",
           "FlowWorks/Source/Rivers/RM_FerryAndLevee.cs", "FlowWorks/Source/Rivers/RM_Weir.cs", "Scarlands/Source/RM_AerosolScreen.cs",
           "Scarlands/Source/RM_CompTurretAim.cs", "Scarlands/Source/RM_ReactionPools.cs", "TheSump/Source/RM_CapstanTurret.cs",
           "ExplosiveKnockback/Source/RM_ThingFlyer_Knockback.cs", "FlowWorks/Source/Pits/Drawbridge/RM_DrawbridgeControl.cs",
