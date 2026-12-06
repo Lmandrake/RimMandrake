@@ -244,8 +244,10 @@ consort with the builder until after his decision. This seems like a way faster 
     hold, takes the evidence, and returns the sealed verdict. Publish `version/judge_looks/verdicts.jsonl` with the
     row that cites it. A scene with no readable contract has no program verdict.
   - The tick starts the Stages 4 and 5 look when the offline certificate passes. Keep working on the other open
-    cards. If nothing else is ready, use `report_cards.py wait` in the foreground. An exit of 7 means a stop order
-    reached you. Read it, record your state, and release the game after the act in hand.
+    cards. If nothing else is ready, use `report_cards.py wait --mod <Mod>` in the foreground. An exit of 7 means a stop
+    order reached you. Read it, record your state, and release the game after the act in hand. An exit of 5 means the
+    Dispatch tick waits on your run (its line says why, often a red certificate that only you repair): do that work,
+    then wait again.
   - A builder-repaired check's row names `builder_repaired`, `repair_commit`, and the `repair` red and green
     readings with their commands and exit codes. Once the row is published, request a `repaired_check` look on that
     repair commit and publish its verdict. The in-game card reads that look with the row.
@@ -438,8 +440,9 @@ effort. A Fable builder run on other work starts at low, invokes the skill `effo
 - **Reconcile first.** Every new segment checks the clone and live game before acting. When the live game differs from
   the checkpoint, stage again from the save before any other act. Re-check any cause record marked `found on an older
   build` before trusting it.
-- **Waiting warm.** Wait for a look or a free game with `report_cards.py wait` in the foreground. The command returns
-  within 50 minutes with `still waiting` so your prompt cache stays warm.
+- **Waiting warm.** Wait for a look or a free game with `report_cards.py wait --mod <Mod>` in the foreground. The command
+  returns within 50 minutes with `still waiting` so your prompt cache stays warm, and at once with exit 5 when the
+  Dispatch tick waits on your own run.
 - Work Bundle: after each ticket or group, run `python3 src/RimMandrake/rimflow/work_bundle.py context`. The command prints
   `GO ON`, `SAVE AND RESTART` or `UNMEASURED` with its cause. On `SAVE AND RESTART`, finish the group in hand, write
   the state file, publish it, note `PROGRESS: state saved, restart me`, and end the session. On `UNMEASURED`, go on:

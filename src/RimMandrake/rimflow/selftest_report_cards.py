@@ -3200,6 +3200,35 @@ def t_a_waiting_run_wakes_within_fifty_minutes():
               % (int(out["elapsed_s"]), int(out_ready["elapsed_s"]), out_stop["status"]))
 
 
+def t_a_wait_returns_when_the_tick_waits_on_the_waiting_run():
+    """A builder run in `report_cards.py wait` while the Dispatch tick waits on that same run (a red certificate with the
+    builder live: decide_blind) is a deadlock: measured 2026-12-06 on WreckedMachines, about 100 min of waiting while the
+    tick's row read 'waits on: <the waiting unit>'. The wait returns 'owed' on a reading taken after the wait began that
+    names only this run; a reading from before the wait, one that also names another run, or another mod's row does not."""
+    me = "rm-detached-bench-x-1"
+    t = [1000.0]
+
+    def reading(at, waits, mod=MOD):
+        return lambda: ({"at": at, "mods": {mod: {"decision": "live", "waits_on": waits,
+                                                  "why": "%s is live on it (blind cycle 1)" % waits}}}, "reading.json", None)
+
+    def run(rd_fn, mod=MOD):
+        t[0] = 1000.0
+        chk = RC.tick_waits_on_check(me, mod, reader=rd_fn, now=lambda: t[0])
+        return RC.wait_for(lambda: False, what="look", max_s=3000, poll_s=60,
+                           clock=lambda: t[0], sleeper=lambda dt: t.__setitem__(0, t[0] + dt), owed_check=chk)
+    fresh = run(reading(1061.0, me))
+    old = run(reading(999.0, me))
+    other = run(reading(1061.0, "%s, rm-card-look-x-1-abc" % me))
+    elsewhere = run(reading(1061.0, me, mod="OtherMod"))
+    unread = run(lambda: (None, "reading.json", "no reading.json yet"))
+    return ok(fresh["status"] == "owed" and me in fresh["message"]
+              and old["status"] == "still_waiting" and other["status"] == "still_waiting"
+              and elsewhere["status"] == "still_waiting" and unread["status"] == "still_waiting",
+              "a-wait-returns-when-the-tick-waits-on-the-waiting-run: fresh=%s old=%s other=%s elsewhere=%s unread=%s"
+              % (fresh["status"], old["status"], other["status"], elsewhere["status"], unread["status"]))
+
+
 # ---- Ticket 5: Spend on the card, slots & game release --------------------------------------------------------------
 def t_a_look_rides_on_its_runs_slot():
     load_cfg = {"machine_load_per_core": 1.0}
@@ -3815,6 +3844,7 @@ def main(argv=None):
              t_a_cause_record_of_an_older_build_is_marked,
              t_a_full_context_is_not_a_stop,
              t_a_waiting_run_wakes_within_fifty_minutes,
+             t_a_wait_returns_when_the_tick_waits_on_the_waiting_run,
              t_a_look_rides_on_its_runs_slot,
              t_a_look_with_no_live_run_takes_the_mods_slot,
              t_a_card_mark_with_no_game_work_releases_the_game,

@@ -983,6 +983,40 @@ def order_active(act, unit):
         return PR.could_not_look("whether the stop order still stands: %s" % exc)
 
 
+def tick_waits_on_check(unit, mod=None, reader=None, now=time.time):
+    """-> callable returning the Dispatch tick's line when a reading taken after this call names UNIT, and no other run,
+    in a row's waits_on (of MOD, or of any mod), else None. A builder run in `wait` that the tick waits on is a deadlock:
+    WreckedMachines, 2026-12-06, about 100 min with a red certificate that only the builder repairs (decide_blind). A
+    reading from before the wait is skipped, so a repair made just before the wait does not wake it again."""
+    if not unit:
+        return lambda: None
+    u = unit[:-len(".service")] if unit.endswith(".service") else unit
+    since = float(now())
+
+    def _check():
+        import mod_next as MN
+        try:
+            rd, _path, _why = (reader or MN.tick_reading)()
+        except Exception:   # noqa: BLE001  an unreadable reading wakes nothing; the 50-minute wake still comes
+            return None
+        try:
+            at = float((rd or {}).get("at"))
+        except (TypeError, ValueError):
+            return None
+        if at <= since:
+            return None
+        for m, row in MN.tick_rows(rd).items():
+            if mod and m != MN.key(mod):
+                continue
+            units = [w.strip().split(" ")[0] for w in str(row.get("waits_on") or "").split(",") if w.strip()]
+            runs = [w for w in units if w.startswith("rm-")]
+            if runs and all(w == u for w in runs):
+                return "%s: %s: %s | waits on: %s" % (m, row.get("decision"), row.get("why") or row.get("status") or "",
+                                                       row.get("waits_on"))
+        return None
+    return _check
+
+
 def unit_stop_check(unit, db_path=None):
     """-> callable returning the pending/seen stop order reason for `unit` from control.sqlite, or None.
     Used by `report_cards.py wait` so a hold or `pipe off` wakes a waiting run immediately."""
@@ -1275,9 +1309,10 @@ def run_unit_segments(unit, clone, base_brief, run_session_fn, *, game_lock=None
 
 
 def wait_for(ready_fn, *, what="look", max_s=WAIT_WAKE_MAX_S, poll_s=5.0,
-             clock=time.monotonic, sleeper=time.sleep, stop_check=None):
+             clock=time.monotonic, sleeper=time.sleep, stop_check=None, owed_check=None):
     """Foreground wait for a look or a free game. Always returns at latest WAIT_WAKE_MAX_S (50 min)
-    after start so the run's prompt cache stays warm, with 'still waiting' when not over."""
+    after start so the run's prompt cache stays warm, with 'still waiting' when not over. owed_check (tick_waits_on_check)
+    returns a line when the Dispatch tick waits on the waiting run itself: the wait then returns 'owed' at once."""
     limit = min(float(max_s), float(WAIT_WAKE_MAX_S))
     if limit < 0:
         limit = 0.0
@@ -1290,6 +1325,10 @@ def wait_for(ready_fn, *, what="look", max_s=WAIT_WAKE_MAX_S, poll_s=5.0,
                 elapsed = max(0.0, float(clock()) - start)
                 return {"status": "stop_ordered", "what": what, "elapsed_s": elapsed,
                         "message": "stop order received while waiting for %s: %s" % (what, st)}
+        owed = owed_check() if owed_check else None
+        if owed:
+            return {"status": "owed", "what": what, "elapsed_s": max(0.0, float(clock()) - start),
+                    "message": "the Dispatch tick waits on this run, so no %s comes while it waits: %s" % (what, owed)}
         res = ready_fn()
         elapsed = max(0.0, float(clock()) - start)
         if res:
@@ -1479,8 +1518,9 @@ CARDS_RULE = "\n".join([
     "`session.checkpoint` (game, deployed build, staged scene save), write your state file, note `state saved, "
     "restart me`, and end the session. Your unit starts a fresh segment in the same clone and under the same game lock. "
     "The new segment reconciles first and re-measures nothing that already stands.",
-    "- While waiting for a look or a free game, use a foreground wait (`report_cards.py wait`) that returns within "
-    "50 minutes with `still waiting` so your prompt cache stays warm.",
+    "- While waiting for a look or a free game, use a foreground wait (`report_cards.py wait --mod <Mod>`) that returns within "
+    "50 minutes with `still waiting` so your prompt cache stays warm. Its exit 5 means the Dispatch tick waits on your "
+    "run (its line says why, often a red certificate that only you repair): do that work, then wait again.",
     "- A real stop reaches you as a STOP ORDER at your next turn (his hold, a `pipe off`, or another real stop). "
     "Finish the act in hand, write your state, release the game, and end. A run that records two more acts after its "
     "order is cut from outside, and only the act in flight is lost.",
@@ -1505,14 +1545,16 @@ def main(argv=None):
     wt.add_argument("--until-file", help="return ready once this path exists")
     wt.add_argument("--max-s", type=float, default=WAIT_WAKE_MAX_S)
     wt.add_argument("--poll-s", type=float, default=5.0)
+    wt.add_argument("--mod", default=None, help="read only this mod's row of the Dispatch tick for a wait on this run")
     a = ap.parse_args(argv)
     if a.cmd == "wait":
         ready = (lambda: os.path.exists(a.until_file)) if a.until_file else (lambda: False)
         unit = os.environ.get("RM_DETACHED_UNIT") or os.environ.get("RM_ROLE_UNIT")
         out = wait_for(ready, what=a.what, max_s=a.max_s, poll_s=a.poll_s,
-                       stop_check=unit_stop_check(unit) if unit else None)
+                       stop_check=unit_stop_check(unit) if unit else None,
+                       owed_check=tick_waits_on_check(unit, a.mod) if unit else None)
         print(out["message"])
-        return 0 if out["status"] == "ready" else (7 if out["status"] == "stop_ordered" else 4)
+        return {"ready": 0, "stop_ordered": 7, "owed": 5}.get(out["status"], 4)
     if a.cmd == "live-gate":
         g = live_gate(REPO, a.mod, check=a.check)
         print("%s live card %s: %s" % (g["state"], a.mod, "; ".join(g["why"])))

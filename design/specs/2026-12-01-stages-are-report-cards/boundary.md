@@ -447,6 +447,10 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 - **a-waiting-run-wakes-within-fifty-minutes.**
   The wait command that a run is given for a look or a game returns at the latest 50 minutes after its start, with
   the words "still waiting" when the wait is not over.
+- **a-wait-returns-when-the-tick-waits-on-the-waiting-run.**
+  The wait returns at once, with exit 5 and the tick's line, when a Dispatch tick reading taken after the wait began
+  names the waiting run, and no other run, in a row's `waits_on` (the mod's row with `--mod`). A reading from before
+  the wait, a row that also names another run, another mod's row, or no readable reading leaves the wait as it was.
 
 ### Spend on the card
 
