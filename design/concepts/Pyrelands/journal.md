@@ -12,7 +12,7 @@ Pyrelands is not the pilot. It advances beside the pilot (Explosive Knockback), 
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`). Scope: the biome alone; the Deep
   Desert Tribes are a separate mod (`design/concepts/PyrelandsMechanics`), started only after this version passes.
   Code exists: `src/RimMandrake/Pyrelands/` (packageId `mandrake.rm.pyrelands`, ships composed in `mandrake.rm.biomes`).
-- **Stage now:** Version passed on his word, since 2026-11-29 6:05 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 2, preflight, since 2026-12-06 1:03 AM PST (`version/stage_record.json`).
 - **Bars:** 42 (21 inventory rows of `record.json` + 21 leaves of `tree.json`), as `version/bars.md` counts them; 41 at
   the lock, `inv_firehawk_hunt_rewards` added by his card 2026-11-14.
   Two inventory rows (`inv_firebreak_firefoam`, `inv_lightning_breaker`) are scope `out`: cut, kept only as absence checks.
@@ -709,3 +709,11 @@ the tree, record and test-table edits, the re-pin and the lock-bars add are queu
   was `778affb74c`, now `92ac5d1fd2`.
 - The cut lands after his walk verdict of 2026-11-29 (0.2.0 passed, tag `mod/Pyrelands/v0.2.0`), as the note of 3:47 PM
   PST on that item planned. No `designer_stage.py repin` ran: 0.2.0 has passed, and the next version re-locks the tree.
+
+### 2026-12-06 1:03 AM PST, version change: 0.2.0 to 0.3.0 (by BENCH)
+
+- Why: Pyrelands 0.3.0 opened on his scope card OWNER:1796542563365057517 (Nothing, handoff only)
+- The 0.2.0 record (at Version passed (Passed)) is kept as `version/stage_record_0.2.0.json`.
+- Its numbered evidence (7 cycle, visit and arrival paths) is set aside in `version/previous/0.2.0`: `version/blind_challenge/cycle_1`, `version/in_game/early_rows.jsonl`, `version/in_game/visit_1`, `version/in_game/visit_2`, `version/walk_brief/arrival_1.md`, `version/walk_brief/arrival_2.md`, `version/walk_brief/walk_build_arrival_2.json`.
+- Was, "Stage now": - **Stage now:** Version passed on his word, since 2026-11-29 6:05 PM PST (`version/stage_record.json`).
+- Record: `version/stage_record.json`.

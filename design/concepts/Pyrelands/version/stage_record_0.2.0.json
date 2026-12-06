@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "mod": "Pyrelands",
+  "version": "0.2.0",
+  "stage": "passed",
+  "stage_label": "Version passed (Passed)",
+  "since": "2026-11-29T18:05:38-08:00",
+  "since_from": "advance by CONDUCTOR",
+  "at_door": false,
+  "seeded": {
+    "at": "2026-11-26T13:25:45-08:00",
+    "by": "maturation.py next-version",
+    "from_version": "0.1.0",
+    "previous": "version/stage_record_0.1.0.json"
+  },
+  "cycles": {
+    "visit": 1,
+    "total": 1
+  },
+  "pre_human_arrivals": 2,
+  "spend": [],
+  "moves": [
+    {
+      "from": "0.1.0 at passed",
+      "to": "preflight",
+      "at": "2026-11-26T13:25:45-08:00",
+      "by": "CONDUCTOR",
+      "why": "0.2.0 on his two scope cards (OWNER:1795722774284846701, OWNER:1795725937729027309): faster fire, roofed grass dies visibly, smoke weather, mechanics by conditions, crestfeather picture, grass under ash (look first), 23 polish lines, part one's Problems; item RIMMANDRAKE_OPEN_PYRELANDS_NEXT_VERSION_HE_ASKED_FASTER_FIRE",
+      "version_from": "0.1.0",
+      "version_to": "0.2.0"
+    },
+    {
+      "from": "preflight",
+      "to": "offline_build",
+      "at": "2026-11-26T17:42:37-08:00",
+      "by": "BENCH",
+      "why": "Stage 2 preflight of 0.2.0 ran (design/concepts/Pyrelands/version/pilot_throwaway/preflight_pyre_0_2_0.py, no model, 14 s): 16 checks, 15 pass, 1 refusal left that is Stage 3 build work, not a spec fault; spec facts fixed and re-pinned at 2694fc7b4d",
+      "unit": "rm-detached-bench-rimmandrake-steward-pyrelands-preflight-1795728640",
+      "item": "RIMMANDRAKE_STEWARD_PYRELANDS_PREFLIGHT_STAGE",
+      "confirmed": {
+        "steward_confirms": "Read version/preflight.json (0.2.0, verdict refuse, 1 refusal), VERSION.json, locked_bars.json (50), test_table.json (50 bars, 80 tests, 12 new: Stage 3), scenes.json, record.json, bars.md pins, polish.md, the spec's Stage 2 exit. The one refusal, C5 (T_CRESTFEATHER_OWN_ART_OFFLINE reads Textures/Things/Item/Special/RM_PristineFirehawkCrestfeather, absent), is unbuilt behaviour: the crestfeather's own picture is the bar crestfeather_has_its_own_look's Stage 3 art work (VERSION.json art_items: one render, an art judge, art install), not a spec fault. The 24 other first-run refusals were sorted: CRITERION FLAW in the 0.1.0 program (C1 counted a coverage leaf, C6 refused new rows, C9 read keys/textures/patch files as defs, C16 ignored recorded table removals), repaired and seen red on planted faults; fault of form (sc_full_list_smoke's removal had no record line, written); spec facts (4 record.json scopes open_question though his card opened them, a deleted texture listed in post_approval_art, crestfeather coverage with no scene, T_ROUND6_GAPS stage 3), fixed as bookkeeping and re-pinned with a journal line; no bar moved."
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "preflight_record",
+        "steward_confirms"
+      ]
+    },
+    {
+      "from": "offline_build",
+      "to": "blind_challenge",
+      "at": "2026-11-27T09:40:42-08:00",
+      "by": "CONDUCTOR",
+      "why": "Stage 3 of Pyrelands 0.2.0 is done: the gate reads OPEN and every exit test passes on origin f02a66859a (read 9:40 AM PST 2026-11-27 after ./sync), and the build run RUN_TWO ended with all 50 bars runnable and the certificate OK. A hand move by the Conductor; the item that builds this move into the pipeline is RIMMANDRAKE_MOVE_STAGES_BY_PROGRAM_REVERSES_A_WRITTEN_NEVER",
+      "unit": null,
+      "item": null,
+      "confirmed": {},
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "every_bar_has_a_check_that_runs",
+        "table_version",
+        "fourth_cycle",
+        "judge_certificate"
+      ]
+    },
+    {
+      "from": "blind_challenge",
+      "to": "in_game",
+      "at": "2026-11-29T02:29:03-08:00",
+      "by": "BENCH",
+      "why": "steward run RIMMANDRAKE_CONFIRM_PYRELANDS_CYCLE_ONE_EXIT_MET: blind cycle 1 exit met, read and rechecked",
+      "unit": "rm-detached-bench-rimmandrake-confirm-pyrelands-cycle-one-1795947902",
+      "item": "RIMMANDRAKE_CONFIRM_PYRELANDS_CYCLE_ONE_EXIT_MET",
+      "confirmed": {
+        "steward_confirms": "read blind_challenge/cycle_1/SUMMARY.md and its rows (judge run RIMMANDRAKE_JUDGE_PYRELANDS_BLIND_CYCLE_ONE_TESTS_FIRST): lane1 75 rows 29 PASS 4 INFO 42 UNSETTLED not_kernel 0 FAIL; reruns 37/37 match (34 PASS, 3 UNRUN unbuilt scenario tests, no offline bar); 27/30 planted caught, the 3 misses judged (2 repaired checks, 1 equivalent, 1 no bar claims it); 2 Problems both against checks, FIXED 14f90d8f00 as pure additions (tests_edited weakened false, diff read); I reran both repaired deciders: green rc0 on the build, red rc1 on PF_LABEL_NAMES_BIOME and PF_CALLER_BONUS_SWITCH_IGNORED for the right reason, tree clean; red_seen recorded for both; certificate --to in_game OK; no fix reader owed (no mod code changed); no not-met reason to sort. Verdict: exit met, advance to in_game; 8 not_kernel rows owed at Stage 6"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "judge_certificate"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "pre_human",
+      "at": "2026-11-29T15:46:42-08:00",
+      "by": "BENCH",
+      "why": "steward: in-game visit 1 exit met once the two owed fresh readers were written; judge-the-judge: the only not-met reason was a RECORD GAP (fix_reviews.jsonl unwritten), now done for real (each fix's test red at the parent, green at the fix)",
+      "unit": "rm-detached-bench-rimmandrake-route-pyrelands-visit-one-fa-1795995356",
+      "item": "RIMMANDRAKE_ROUTE_PYRELANDS_VISIT_ONE_FAILURES_BACK_RUN_TWO",
+      "confirmed": {
+        "steward_confirms": "read visit_1/SUMMARY.md and maturation.py next: 42 of 42 stage-6 checks PASS on the walk build 720a3efbce, build match 42, strange_open 0, savegame PYRELANDS_0.2.0_VISIT1_WALK_SIGNED.rws; read fixes e9c73fc708 (grass hide depth 9999, MovingDunes leaves stated defs alone, selftest rc 1 at parent, 0 at fix) and 720a3efbce (carry-ember end moved to initAction, vanilla checks ended after initAction, selftest rc 1 at parent, 0 at fix): both sound, rows in fix_reviews.jsonl (110a7909fa); no mod-wrong line, no undecided bar; verdict: exit met"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "build_match",
+        "unrun_run"
+      ]
+    },
+    {
+      "from": "pre_human",
+      "to": "his_walk",
+      "at": "2026-11-29T16:03:52-08:00",
+      "by": "BENCH",
+      "why": "walk brief arrival_1 written",
+      "unit": "rm-detached-bench-rimmandrake-steward-pyrelands-pre-human-1795996152",
+      "item": "RIMMANDRAKE_STEWARD_PYRELANDS_PRE_HUMAN_STAGE_RUN_THREE",
+      "confirmed": {},
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "walk_checks_stand",
+        "walk_brief",
+        "walk_items_closed"
+      ]
+    },
+    {
+      "from": "his_walk",
+      "to": "in_game",
+      "at": "2026-11-29T16:56:29-08:00",
+      "by": "DISPATCH",
+      "why": "in-game checks are owed before he walks (P_mapgen_log, sc_grass_seen_under_ash, sc_smoke_weather_chokes): the Maturation tick opens the next visit for only these (RIMMANDRAKE_FIX_CHANGE_RELATION_BLIND_TO_CSHARP_NINE_ROWS_MISSED)",
+      "unit": null,
+      "item": null,
+      "confirmed": {},
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "pre_human",
+      "at": "2026-11-29T18:01:39-08:00",
+      "by": "CONDUCTOR",
+      "why": "his walk verdict of about 6:00 PM PST 2026-11-29: 'The core mechanics are all a pass. There is polishing needed on tunable parameters and visual effects. That should not hold up this mod's advancement.' Hand act; the judgement to build in: the tick moved the mod back to in_game after his walk was staged, so his verdict found no his_walk stage (fold item filed in this turn)",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "in-game visit 1 ended 42 of 42 passing on the walk build (steward run rm-detached-bench-rimmandrake-route-pyrelands-visit-one-fa-1795995356, 3:46 PM PST 2026-11-29). After the ash-cover fix 235a595465 the tick owed 3 checks for visit 2 (P_mapgen_log, sc_grass_seen_under_ash, sc_smoke_weather_chokes); the staging run rm-detached-bench-rimmandrake-stage-pyrelands-walk-on-arch-1795997885 runs them now on ArchBig and records their rows. He walked the staged build on ArchSmall and saw grass under ash and the smoke hediff himself; his walk verdict replaces the wait for visit 2",
+        "owner_said": "OWNER:1796003982675770562"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "road_back_items",
+        "steward_confirms",
+        "exit_met",
+        "build_match",
+        "unrun_run"
+      ],
+      "build_match_on_his_word": {
+        "owner_event": "OWNER:1796003982675770562",
+        "clause": "build_match",
+        "to_run": [],
+        "deploy": null,
+        "reading": "visit 2 has no Exit block to read"
+      }
+    },
+    {
+      "from": "pre_human",
+      "to": "his_walk",
+      "at": "2026-11-29T18:03:06-08:00",
+      "by": "CONDUCTOR",
+      "why": "his walk verdict of about 6:00 PM PST 2026-11-29 on the staged build; walk_checks_stand passes on his word: he walked and passed the build; arrival_2.md records the finished walk (the brief he walked with is arrival_1.md)",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "owner_said": "OWNER:1796003982675770562"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "walk_checks_stand",
+        "walk_brief",
+        "walk_items_closed"
+      ],
+      "build_match_on_his_word": {
+        "owner_event": "OWNER:1796003982675770562",
+        "clause": "walk_checks_stand",
+        "to_run": [],
+        "unread": [
+          "visit 2 gives no build match (its exit reads absent)"
+        ],
+        "deploy": null,
+        "reading": "could not look: visit 2 gives no build match (its exit reads absent)"
+      }
+    },
+    {
+      "from": "his_walk",
+      "to": "passed",
+      "at": "2026-11-29T18:05:38-08:00",
+      "by": "CONDUCTOR",
+      "why": "his walk verdict of about 6:00 PM PST 2026-11-29: 'The core mechanics are all a pass. There is polishing needed on tunable parameters and visual effects. That should not hold up this mod's advancement.'",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "owner_said": "OWNER:1796003982675770562"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "owner_said",
+        "walk_build",
+        "raid_bars_decided",
+        "pass_record_new"
+      ]
+    }
+  ]
+}
