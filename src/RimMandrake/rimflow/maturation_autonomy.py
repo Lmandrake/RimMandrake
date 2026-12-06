@@ -1900,9 +1900,7 @@ def program_exit_and_land(root, mod, stage, to, why, land=None):
     aside = "%s/%s" % (M.PREVIOUS_DIR, re.sub(r"[^0-9A-Za-z.-]", "_", str(old)))
     watched = evidence + ["%s/%s" % (aside, p.removeprefix("version/")) for p in evidence]
 
-    def move():
-        if M.held(M.read_text(root, mod, "journal.md"), stage):
-            return {"ok": False, "why": "the Conductor's hold stands on %s" % stage}
+    def exit_move(at):
         if to == "preflight":
             if not isinstance(version, dict):
                 return {"ok": False, "why": "VERSION.json could not be read"}
@@ -1914,7 +1912,33 @@ def program_exit_and_land(root, mod, stage, to, why, land=None):
                     return locked
             if version_change:
                 return M.next_version(root, mod, "RUNNER", why, confirmed=confirmed)
-        return M.advance(root, mod, to, "RUNNER", why, expect_stage=stage, confirmed_extra=confirmed)
+        return M.advance(root, mod, to, "RUNNER", why, expect_stage=at, confirmed_extra=confirmed)
+
+    def move():
+        if M.held(M.read_text(root, mod, "journal.md"), stage):
+            return {"ok": False, "why": "the Conductor's hold stands on %s" % stage}
+        if not (to == "preflight" and stage == "intake"):
+            return exit_move(stage)
+        # the Designer was pressed on a record that still stood at intake, and its Design Version is locked: the
+        # admission move was never recorded, and intake -> preflight is two stages (`order` refuses it). Record the
+        # move the Designer's run already made true, then take the exit, in one landing
+        # (RIMMANDRAKE_REPAIR_UTILITYCREATURES_FORM_REFUSAL_AT_THE_GATE: UtilityCreatures was refused `order` on every
+        # tick, 2026-12-06)
+        if not (isinstance(version, dict) and M.design_version_locked(root, version)):
+            return {"ok": False, "why": "the record stands at intake and VERSION.json does not record an authorized lock"}
+        admit = M.advance(root, mod, "designer", "RUNNER", "the Designer ran on this mod and its Design Version is "
+                          "locked; the admission move was not recorded: %s" % why, expect_stage=stage,
+                          confirmed_extra=confirmed)
+        if not admit.get("ok"):
+            return admit
+        res = exit_move("designer")
+        if not res.get("ok"):
+            # raised, not returned: the record has left intake, and a returned refusal would read as MovedMeanwhile and
+            # keep the unlanded admission; a raise puts every file back
+            raise RuntimeError("the program exit of %s was refused after its admission move: %s" % (mod, json.dumps(
+                {k: res.get(k) for k in ("malformed", "moved_meanwhile", "submit_error", "why") if res.get(k)} or
+                [r.get("clause") for r in ((res.get("verdict") or {}).get("refusals") or [])])))
+        return res
 
     return _move_and_land(root, mod, "the program exit", move,
                           "maturation: program reads %s's %s exit" % (mod, M.label(stage)), land,

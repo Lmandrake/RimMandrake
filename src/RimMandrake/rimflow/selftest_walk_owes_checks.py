@@ -646,6 +646,44 @@ def t_program_exit_rolls_back_refusals_and_lands_archives():
             and M.read_walk_result(tr.root, MOD)["data"] is None), (clean_refusal, restored, program, landed)
 
 
+def t_program_exit_admits_an_intake_record_the_designer_locked():
+    """UtilityCreatures (2026-12-06): the Designer was pressed on a record that still stood at intake and locked its
+    Design Version; the program exit asked intake -> preflight and the `order` clause refused it on every tick
+    (RIMMANDRAKE_REPAIR_UTILITYCREATURES_FORM_REFUSAL_AT_THE_GATE). The exit records the missing intake -> designer move
+    first, then designer -> preflight, in one landing."""
+    tr = Tree(stage="intake")
+    tr.put(tr.c("version/VERSION.json"), json.dumps({"version": VER, "state": "locked", "locked_by": "owner"}))
+    tr.put(tr.c("version/locked_bars.json"), json.dumps({"ids": ["fixture_bar"], "version": VER}))
+    tr.put("design/concepts/Walked/version/stage_record.json", json.dumps({"mod": "Walked", "version": VER,
+                                                                         "stage": "his_walk", "moves": []}))
+    # a refusal after the admission move puts the record back at intake (no unlanded half move)
+    os.remove(os.path.join(tr.d, "version/locked_bars.json"))
+    before = M.read_text(tr.root, MOD, M.RECORD)
+    saved, back = M.lock_bars, None
+    M.lock_bars = lambda root, mod, by, why: {"ok": False, "why": "fixture refuses the bar lock"}
+    try:
+        A.program_exit_and_land(tr.root, MOD, "intake", "preflight", "fixture locked version",
+                                land=lambda *a: "fixture must not land")
+    except RuntimeError as e:
+        back = str(e)
+    finally:
+        M.lock_bars = saved
+    rolled = back is not None and M.read_text(tr.root, MOD, M.RECORD) == before
+    tr.put(tr.c("version/locked_bars.json"), json.dumps({"ids": ["fixture_bar"], "version": VER}))
+    landed = []
+    err = None
+    try:
+        A.program_exit_and_land(tr.root, MOD, "intake", "preflight", "fixture locked version",
+                                land=lambda subject, paths: landed.extend(paths) or "PUBLISHED fixture")
+    except RuntimeError as e:
+        err = str(e)
+    rec = M.load(tr.root, MOD)
+    pairs = [(m.get("from"), m.get("to")) for m in rec.get("moves") or []][-2:]
+    return (rolled and err is None and rec["stage"] == "preflight"
+            and pairs == [("intake", "designer"), ("designer", "preflight")] and M.rel(MOD, M.RECORD) in landed), (
+                back, rolled, err, rec.get("stage"), pairs, landed)
+
+
 def main():
     tests = (t_an_unrun_row_is_owed_until_a_row_on_its_commit_or_later, t_a_check_that_left_the_table_is_not_owed,
              t_the_visit_brief_lists_only_owed_unrun_rows, t_an_owed_unrun_check_runs_in_the_next_visit,
@@ -657,7 +695,8 @@ def main():
              t_builder_rows_complete_ingame, t_builder_repaired_row_keeps_its_judge_look, t_recorded_walk_brief,
              t_program_exit_readings, t_recorded_walk_brief_reports_unreadable_records,
              t_unfinished_driver_keeps_the_visit_open,
-             t_program_exit_rolls_back_refusals_and_lands_archives)
+             t_program_exit_rolls_back_refusals_and_lands_archives,
+             t_program_exit_admits_an_intake_record_the_designer_locked)
     bad = 0
     for t in tests:
         try:
