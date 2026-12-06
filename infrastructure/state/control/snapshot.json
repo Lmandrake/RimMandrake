@@ -10,7 +10,7 @@
   "UtilityCreatures"
  ],
  "all_switches": [],
- "last_act_at": 1796538802.0539844,
+ "last_act_at": 1796542430.164986,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -106,10 +106,10 @@
    "store": true
   }
  },
- "rev": 675,
+ "rev": 676,
  "schema": 1,
- "sent_at": 1796538988.1895256,
- "sent_at_utc": "2026-12-06T06:36:28Z",
+ "sent_at": 1796542589.046513,
+ "sent_at_utc": "2026-12-06T07:36:29Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
