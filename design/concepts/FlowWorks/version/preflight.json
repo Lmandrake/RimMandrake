@@ -1,22 +1,82 @@
 {
  "mod": "FlowWorks",
- "version": "0.1.0",
- "program": "preflight_fw.py (throwaway, advance row 3; copy in version/advance_scripts/)",
- "at": "2026-11-14T22:07:46-08:00",
- "dump": {
-  "path": "a copy of game_paths.DEF_DUMP at /tmp/fw_pilot/defs.sqlite",
-  "provenance": {}
- },
- "seconds": 0.22,
+ "version": "0.2.0",
+ "program": "design/concepts/FlowWorks/version/preflight_flowworks.py (zero-model)",
+ "table": "design/concepts/FlowWorks/version/test_table.json",
+ "at": "2026-12-06T00:15:10Z",
+ "head": "14dcb68e929b187843da589676ee4faccd129630",
+ "seconds": 0.074,
  "verdict": "refuse",
- "refusals": 4,
+ "refusals": 18,
+ "refusals_by_route": {
+  "Stage 3 (the bar is sound; the build is owed)": 18
+ },
+ "stage3_owed": [
+  "LOOK_BLIND_READER",
+  "T_CONVERSION_OFFLINE",
+  "T_DIG_CONTROLS_OFFLINE",
+  "T_DIG_TIME_ARITHMETIC",
+  "T_DRAWBRIDGE_LOOK_OFFLINE",
+  "T_FILM_OFFLINE",
+  "T_FOUNTAIN_LOOK_OFFLINE",
+  "T_FOUNTAIN_LOOP_OFFLINE",
+  "T_JOIN_GIRTH_OTHER_LOOKS_OFFLINE",
+  "T_LIQUID_PICKER_OFFLINE",
+  "T_MOD_NAME_OFFLINE",
+  "T_PIPE_PIT_ROUTE_OFFLINE",
+  "T_PIT_LOOK_OFFLINE",
+  "T_PUMP_LIFT_OFFLINE",
+  "T_RAID_CHOICES_OFFLINE",
+  "T_RAILING_LAYER_OFFLINE",
+  "T_RAIN_COLLECT_OFFLINE",
+  "T_REEL_PORT_OFFLINE",
+  "T_SLUICE_FACE_OFFLINE",
+  "T_SWALE_FLOOR_OFFLINE",
+  "T_TANK_GAUGE_OFFLINE",
+  "T_UNDER_LIQUID_SIGN_OFFLINE",
+  "T_WORKS_FOOTPRINT_OFFLINE",
+  "sc_canal_film_crops",
+  "sc_dig_controls",
+  "sc_drawbridge_shores",
+  "sc_every_switch_off",
+  "sc_fountain_liquids",
+  "sc_fountain_loop",
+  "sc_hidden_body_sign",
+  "sc_network_panel",
+  "sc_pipe_down_pit_wall",
+  "sc_pit_depth_look",
+  "sc_pool_intake_lift",
+  "sc_pour_spreads",
+  "sc_pump_station_gain",
+  "sc_raid_finds_its_way",
+  "sc_rain_fills_moat",
+  "sc_reel_deployed",
+  "sc_steel_span_pawn",
+  "sc_swale_soaks",
+  "sc_tank_gauges",
+  "sc_two_liquids_one_network",
+  "sc_wet_sluice_face",
+  "sc_works_rebuild_turn"
+ ],
  "checks": [
   {
-   "id": "C1_bars_complete",
-   "what": "the table holds exactly the locked bars (record inventory + tree leaves)",
+   "id": "C0_version_locked",
+   "what": "the Design Version is locked, and the table and the locked bars are for it",
    "verdict": "pass",
    "refusals": [],
-   "evidence": "57 locked, 57 in table",
+   "evidence": "VERSION.json 0.2.0, state locked",
+   "smallest_fix": null,
+   "route": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "C1_bars_complete",
+   "what": "the table holds exactly the locked bars (version/locked_bars.json), each once",
+   "verdict": "pass",
+   "refusals": [],
+   "evidence": "80 locked, 80 in table, bars_total 80",
+   "smallest_fix": null,
+   "route": null,
    "seconds": 0.0
   },
   {
@@ -24,141 +84,119 @@
    "what": "every bar names at least one deciding test, and every named test is defined",
    "verdict": "pass",
    "refusals": [],
-   "evidence": "57 bars",
+   "evidence": "80 bars, 211 tests",
+   "smallest_fix": null,
+   "route": null,
    "seconds": 0.0
   },
   {
    "id": "C3_every_test_has_a_stage",
-   "what": "every test names a stage of 2, 4-5, 6 or 8",
+   "what": "every test names a stage of 2, 4-5, 6 or 8 and each bar proves at its highest decider",
    "verdict": "pass",
    "refusals": [],
-   "evidence": "117 tests",
+   "evidence": "211 tests",
+   "smallest_fix": null,
+   "route": null,
    "seconds": 0.0
   },
   {
-   "id": "C4_test_files_real",
-   "what": "every built test's file exists",
+   "id": "C4_read_and_built_files_real",
+   "what": "every built test's file and every path a test reads exists (an unbuilt check's own FlowWorks path is Stage 3 work)",
    "verdict": "pass",
    "refusals": [],
-   "evidence": "115 built tests",
-   "seconds": 0.0
+   "evidence": "21 absent path(s) of unbuilt checks owed to Stage 3",
+   "smallest_fix": null,
+   "route": null,
+   "seconds": 0.002
   },
   {
-   "id": "C5_read_files_real",
-   "what": "every file a test reads exists",
-   "verdict": "pass",
-   "refusals": [],
-   "evidence": "282 reads",
-   "seconds": 0.0
-  },
-  {
-   "id": "C6_built_tests_run",
-   "what": "built mod: every deciding test runs today (his card 2026-11-13, 'Built: runs. New: specified.')",
+   "id": "C5_kept_offline_deciders_certified",
+   "what": "every offline decider of a bar kept from 0.1.0 ran green on this build and was seen red (judge_certificate.certify, read only)",
    "verdict": "refuse",
    "refusals": [
-    {
-     "line": "T_FETCH_FALLEN_OFFLINE",
-     "evidence": "red today (rc 1): RED 2: fetch_fallen: a raider job to fetch a comrade held in a pit; fetch_fallen: its target is a pawn of the raider's own faction held in a pit",
-     "smallest_fix": "fix the code or the test (a red test is a Stage 3 line)",
-     "route": "Stage 3",
-     "would_pass": "rc 0"
-    },
-    {
-     "line": "T_LIQUID_COATING_OFFLINE",
-     "evidence": "red today (rc 1): RED 3: coating: a named condition for a staining coat; coating: leaving oil, tar, blood or another staining liquid applies it; coating: normal water washes it off",
-     "smallest_fix": "fix the code or the test (a red test is a Stage 3 line)",
-     "route": "Stage 3",
-     "would_pass": "rc 0"
-    },
-    {
-     "line": "T_TOSS_FLAME_OFFLINE",
-     "evidence": "red today (rc 1): RED 3: toss_flame: a JobDef for the toss-flame order; toss_flame: its JobDriver walks to the rim and lights the picked square; toss_flame: the player can give it: a float-menu or gizmo offers it",
-     "smallest_fix": "fix the code or the test (a red test is a Stage 3 line)",
-     "route": "Stage 3",
-     "would_pass": "rc 0"
-    }
+    "PY_FLOWWORKS_PIT_DRAW_CENSUS ran_on_this_build (bars inv_pits, no_snared_standing, pit_reads_as_hole): the recorded run (2026-11-29T00:07:47Z) was on build a216e6106af42a8af80b; the test and what it reads hash to 4de9cb827e19455eaca6 now",
+    "PY_FLOWWORKS_PIT_DRAW_CENSUS red_seen (bars inv_pits, no_snared_standing, pit_reads_as_hole): PY_FLOWWORKS_PIT_DRAW_CENSUS: a deciding test nobody has seen fail (its red proof (2026-12-03T14:37:42Z) was of another version of src/RimMandrake/FlowWorks/selftest_flowworks_pit_draw_census.py; it w",
+    "PY_FLOWWORKS_SHEET_DROWN_MESSAGE ran_on_this_build (bars inv_overflow_sheet, no_liquid_on_open_ground): the recorded run (2026-11-21T08:05:57Z) was on build aa3ff233e94d6a05d742; the test and what it reads hash to 6a3b746e2f3a8e99e03f now",
+    "PY_FLOWWORKS_SHEET_DROWN_MESSAGE red_seen (bars inv_overflow_sheet, no_liquid_on_open_ground): PY_FLOWWORKS_SHEET_DROWN_MESSAGE: a deciding test nobody has seen fail (no recorded red run; it was grandfathered, then edited)",
+    "PY_FW_OFFLINE_ART ran_on_this_build (bars inv_looks): the recorded run (2026-11-24T12:10:02Z) was on build 5ecf1c9a5690986fdead; the test and what it reads hash to 904f5e2cf0445415bf1d now",
+    "PY_HOSE_PORTS ran_on_this_build (bars hose_reads_as_hose, inv_hoses, no_impossible_plumbing): the recorded run (2026-11-21T03:56:00Z) was on build 5e5c9a2e981314f1f06d; the test and what it reads hash to e45b32b22cbd42ec9329 now",
+    "PY_HOSE_PORTS red_seen (bars hose_reads_as_hose, inv_hoses, no_impossible_plumbing): PY_HOSE_PORTS: a deciding test nobody has seen fail (no recorded red run; it was grandfathered, then edited)",
+    "PY_SWIM_SHORE_REACH ran_on_this_build (bars inv_swim, pawn_height_follows_depth): the recorded run (2026-11-23T09:34:57Z) was on build 335b6af150dfd5dc1d74; the test and what it reads hash to 2d9fd7bd28e6ec7f589b now",
+    "PY_SWIM_SHORE_REACH red_seen (bars inv_swim, pawn_height_follows_depth): PY_SWIM_SHORE_REACH: a deciding test nobody has seen fail (its red proof (2026-11-23T10:13:01Z) was of another version of src/RimMandrake/FlowWorks/selftest_swim_shore_reach.py; it was grandfathered, ",
+    "T_DOORS ran_on_this_build (bars inv_doors, sluice_drains_on_command): the recorded run (2026-11-29T00:26:18Z) was on build e8bde0ce0c43be22684e; the test and what it reads hash to 0ffe9008b0cc0ccb326d now",
+    "T_LIQUID_COATING_OFFLINE ran_on_this_build (bars inv_liquid_coating): the recorded run (2026-11-29T01:23:10Z) was on build 6c0d8ea50ae4cf1d517e; the test and what it reads hash to c9b02c684815d28d029f now",
+    "T_NET ran_on_this_build (bars inv_liquid_net, no_impossible_plumbing, one_liquid_network): the recorded run (2026-11-29T00:34:29Z) was on build d813627d2588cf0abc1e; the test and what it reads hash to 8f9027e06f17c266b4b2 now",
+    "T_SETTINGS_SWEEP_OFFLINE ran_on_this_build (bars inv_settings): the recorded run (2026-11-29T01:01:57Z) was on build f98d7c53545e061460ed; the test and what it reads hash to 59bd4edafadb3a25eb88 now",
+    "T_STOCK ran_on_this_build (bars inv_stock, no_full_source_after_draw, source_pays_and_refills): the recorded run (2026-11-28T23:51:05Z) was on build 9b6a7354dfefb7a3fb58; the test and what it reads hash to 6c9d58c327b1d1e393b3 now",
+    "T_THIRST ran_on_this_build (bars inv_bottles_thirst): the recorded run (2026-11-24T12:09:20Z) was on build 6a282f6fd9c152c97a04; the test and what it reads hash to cd877882ff945383d2ef now",
+    "T_TOSS_FLAME_OFFLINE ran_on_this_build (bars inv_toss_flame, toss_flame_from_rim): the recorded run (2026-11-29T01:23:09Z) was on build 6c0d8ea50ae4cf1d517e; the test and what it reads hash to c9b02c684815d28d029f now",
+    "T_WALL_FACES ran_on_this_build (bars canal_reads_as_dug, inv_dig_depth, inv_looks): the recorded run (2026-12-01T06:35:51Z) carries no build: a stored flag is not a run on this build"
    ],
-   "evidence": "110 deciding tests; built: runs (his card 2026-11-13). Live scenes judged by entry existence only (offline run)",
+   "evidence": "37 refused certificate rows on 25 kept bars; did_not_run []",
+   "smallest_fix": "`python3 src/RimMandrake/rimflow/maturation.py certificate FlowWorks --run` for ran_on_this_build; `maturation.py red-seen FlowWorks <test> --patch <fault>` for red_seen",
+   "route": "Stage 3 (the bar is sound; the build is owed)",
+   "seconds": 0.048
+  },
+  {
+   "id": "C6_stage3_build_owed",
+   "what": "Stage 3 build work owed for FlowWorks 0.2.0: the 24 new bars' code and their checks",
+   "verdict": "refuse",
+   "refusals": [
+    "45 specified check(s) not built yet: LOOK_BLIND_READER, T_CONVERSION_OFFLINE, T_DIG_CONTROLS_OFFLINE, T_DIG_TIME_ARITHMETIC, T_DRAWBRIDGE_LOOK_OFFLINE, T_FILM_OFFLINE, T_FOUNTAIN_LOOK_OFFLINE, T_FOUNTAIN_LOOP_OFFLINE, T_JOIN_GIRTH_OTHER_LOOKS_OFFLINE, T_LIQUID_PICKER_OFFLINE, T_MOD_NAME_OFFLINE, T_PIPE_PIT_ROUTE_OFFLINE, T_PIT_LOOK_OFFLINE, T_PUMP_LIFT_OFFLINE, T_RAID_CHOICES_OFFLINE, T_RAILING_LAYER_OFFLINE, T_RAIN_COLLECT_OFFLINE, T_REEL_PORT_OFFLINE, T_SLUICE_FACE_OFFLINE, T_SWALE_FLOOR_OFFLINE, T_TANK_GAUGE_OFFLINE, T_UNDER_LIQUID_SIGN_OFFLINE, T_WORKS_FOOTPRINT_OFFLINE, sc_canal_film_crops, sc_dig_controls, sc_drawbridge_shores, sc_every_switch_off, sc_fountain_liquids, sc_fountain_loop, sc_hidden_body_sign, sc_network_panel, sc_pipe_down_pit_wall, sc_pit_depth_look, sc_pool_intake_lift, sc_pour_spreads, sc_pump_station_gain, sc_raid_finds_its_way, sc_rain_fills_moat, sc_reel_deployed, sc_steel_span_pawn, sc_swale_soaks, sc_tank_gauges, sc_two_liquids_one_network, sc_wet_sluice_face, sc_works_rebuild_turn"
+   ],
+   "evidence": "45 check(s) specified for Stage 3; new bars with no new decider: none",
+   "smallest_fix": "Stage 3 builds src/RimMandrake/FlowWorks/ and the checks, red first (maturation.py red-seen), then updates test_table.json",
+   "route": "Stage 3 (the bar is sound; the build is owed)",
    "seconds": 0.0
   },
   {
    "id": "C7_game_reason_written",
-   "what": "every in-game test says why an offline test cannot decide it; every full-list test says why",
+   "what": "every in-game check (stage 6) says why an offline test cannot decide its bar; his walk (stage 8) is his",
    "verdict": "pass",
    "refusals": [],
-   "evidence": "31 in-game tests",
+   "evidence": "65 in-game checks",
+   "smallest_fix": null,
+   "route": null,
    "seconds": 0.0
   },
   {
-   "id": "C8_held_statements_placed",
-   "what": "every held look statement for this mod is placed on a bar and a test, or says why it has none",
-   "verdict": "refuse",
-   "refusals": [
-    {
-     "line": "2026-11-14#4",
-     "evidence": "held statement has no 0.1.0 bar (NO 0.1.0 BAR yet: no bar names the swale; Problem (a new bar now) or Divergent is his call)",
-     "smallest_fix": "his call: Problem in 0.1.0 (a new bar) or Divergent (next_version)",
-     "route": "owner question",
-     "would_pass": "a bar or a next-version entry"
-    }
-   ],
-   "evidence": "103 held rows in the files, 103 placed",
-   "seconds": 0.001
-  },
-  {
-   "id": "C9_defs_real",
-   "what": "every RM_/RUT_/RSW_ name in the scenes and the table exists in the def dump or the repo (C# class names accepted)",
+   "id": "C8_tiers_known",
+   "what": "the small list's tier and every in-game check's tier are modset_builder tiers (whether this machine has the mods installed is read by small_list.py check, not here)",
    "verdict": "pass",
    "refusals": [],
-   "evidence": "9 names checked against 5684 defs/classes (dump ABSENT)",
-   "seconds": 0.141
-  },
-  {
-   "id": "C10_mods_real",
-   "what": "every packageId named is a mod in the dump's mod list or the repo",
-   "verdict": "pass",
-   "refusals": [],
-   "evidence": "0 packageIds named",
-   "seconds": 0.003
-  },
-  {
-   "id": "C11_settings_fields_real",
-   "what": "every settings field a scene or leaf names exists in FlowWorks C#",
-   "verdict": "pass",
-   "refusals": [],
-   "evidence": "0 settings fields named",
-   "seconds": 0.033
-  },
-  {
-   "id": "C12_locked_files_unchanged",
-   "what": "the locked bar files match the blobs pinned in version/bars.md",
-   "verdict": "pass",
-   "refusals": [],
-   "evidence": "8 pinned files (stage.json is state, not a bar: exempt)",
-   "seconds": 0.009
-  },
-  {
-   "id": "C13_scenes_prove_a_leaf",
-   "what": "every scene names the leaves it proves",
-   "verdict": "pass",
-   "refusals": [],
-   "evidence": "27 scenes",
+   "evidence": "small list tier flowworks_list",
+   "smallest_fix": null,
+   "route": null,
    "seconds": 0.0
   },
   {
-   "id": "C14_items_real",
-   "what": "every ticket a test is owed under exists in the ledger",
+   "id": "C9_locked_files_unchanged",
+   "what": "every locked file matches its git blob pin in version/bars.md",
    "verdict": "pass",
    "refusals": [],
-   "evidence": "7192 items known",
-   "seconds": 0.033
+   "evidence": "8 pins",
+   "smallest_fix": null,
+   "route": null,
+   "seconds": 0.015
   },
   {
-   "id": "C15_tiers_consistent",
-   "what": "a leaf whose tier is the full list is decided by a full-list scene",
+   "id": "C10_scenes_wired",
+   "what": "every scene of scenes.json is in the table, or split into rows, and stands for its bar",
    "verdict": "pass",
    "refusals": [],
-   "evidence": "tiers",
+   "evidence": "33 scenes, 3 split",
+   "smallest_fix": null,
+   "route": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "C11_raid_bar_stands_alone",
+   "what": "the raid bar's in-game check carries stages_raid (UNRUN while raids are paused) and decides no other bar",
+   "verdict": "pass",
+   "refusals": [],
+   "evidence": "raid bar raiders_find_their_own_way",
+   "smallest_fix": null,
+   "route": null,
    "seconds": 0.0
   }
  ]
