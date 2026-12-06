@@ -401,7 +401,7 @@ def t_an_easy_ticket_takes_todays_route_when_gemini_has_no_room():
         rd = _tick({"A": _item()}, t)
         d, row_why = _decision(rd, "A")
         if said is None:        # over the load line Codex waits for room too: neither provider sends it
-            assert d not in ("would_gemini", "gemini_sent"), (why, d, row_why)
+            assert d not in ("would_gemini", "gemini_sent", "would_codex", "codex_sent"), (why, d, row_why)
             continue
         assert d == "would_codex" and "Gemini cannot take it now" in row_why and said in row_why, (why, d, row_why)
     # every Gemini slot is held: the next easy ticket goes to Codex at once (nothing waits for Gemini)
