@@ -1,0 +1,396 @@
+{
+ "set": "PekoPeko_m",
+ "folder": "src/RimStarWars/SWBestiary/Textures/swanimals/PekoPeko",
+ "prefix": "PekoPeko_m_Flying_",
+ "note": "Masters are the grounded male statics (Textures/RimStarWars/SWBestiary/PekoPeko/PekoPeko_m_<facing>.png), cut for all three facings: Flying_1_east is a 512 px painted realistic phoenix (a different individual and style), and the other male flight frames are 256 px donor cartoons of the same design but different drawings (longer thinner body, bigger head, longer tail), so none is the static's individual. Seed: each 256 static padded 8 px a side onto a transparent 272 square (factor 1.0625, margin >=6 met at N 8 / E 17 / S 20); alpha >=250 set to 255; frames 1..4 are copies. 4 frames, ping-pong, ordered mid / up / mid / down so the held last frame is a stroke extreme. North and south: both wings rotate about their roots (up -30/-28 deg, down +25/+28 deg at 0.95 scale). East: only the near (hanging) wing moves, by vertical squash about its root row (sy 0.55 / 0.15 / 0.55 / 1.0, area-sampled, falloff 0, seam 1): the static has no belly painted behind that wing, so a raised (sy<0) wing exposed a flat cut and an underfill belly read as a smear; the beat is therefore a fold toward edge-on and back, not a full raise. East master is frame 2 (seeds identical) so the line test's chest-underside point is clear of the wing.",
+ "facings": {
+  "north": {
+   "master": 1,
+   "order": "under",
+   "protect": [
+    [
+     [
+      125,
+      0
+     ],
+     [
+      147,
+      0
+     ],
+     [
+      148,
+      30
+     ],
+     [
+      148,
+      66
+     ],
+     [
+      156,
+      74
+     ],
+     [
+      156,
+      272
+     ],
+     [
+      116,
+      272
+     ],
+     [
+      116,
+      74
+     ],
+     [
+      124,
+      66
+     ],
+     [
+      124,
+      30
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "poly": [
+      [
+       0,
+       0
+      ],
+      [
+       136,
+       0
+      ],
+      [
+       136,
+       84
+      ],
+      [
+       0,
+       84
+      ]
+     ],
+     "hinge": [
+      128,
+      46
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       -30,
+       1.0
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       25,
+       0.95
+      ]
+     ]
+    },
+    {
+     "poly": [
+      [
+       136,
+       0
+      ],
+      [
+       272,
+       0
+      ],
+      [
+       272,
+       84
+      ],
+      [
+       136,
+       84
+      ]
+     ],
+     "hinge": [
+      145,
+      46
+     ],
+     "sign": -1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       -30,
+       1.0
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       25,
+       0.95
+      ]
+     ]
+    }
+   ]
+  },
+  "east": {
+   "master": 2,
+   "order": "over",
+   "protect": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      272,
+      0
+     ],
+     [
+      272,
+      140
+     ],
+     [
+      0,
+      140
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "poly": [
+      [
+       184,
+       148
+      ],
+      [
+       194,
+       147
+      ],
+      [
+       200,
+       144
+      ],
+      [
+       206,
+       142
+      ],
+      [
+       212,
+       141
+      ],
+      [
+       218,
+       142
+      ],
+      [
+       224,
+       145
+      ],
+      [
+       232,
+       145
+      ],
+      [
+       240,
+       215
+      ],
+      [
+       150,
+       215
+      ],
+      [
+       150,
+       200
+      ],
+      [
+       184,
+       150
+      ]
+     ],
+     "hinge": [
+      206,
+      143
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       0,
+       1.0,
+       0.55
+      ],
+      [
+       0,
+       1.0,
+       0.15
+      ],
+      [
+       0,
+       1.0,
+       0.55
+      ],
+      [
+       0,
+       1.0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "falloff": 0,
+   "area": true,
+   "eyes": [
+    [
+     227.5,
+     115.8
+    ]
+   ],
+   "seam": 1
+  },
+  "south": {
+   "master": 1,
+   "order": "under",
+   "protect": [
+    [
+     [
+      122,
+      100
+     ],
+     [
+      148,
+      100
+     ],
+     [
+      150,
+      150
+     ],
+     [
+      152,
+      176
+     ],
+     [
+      150,
+      196
+     ],
+     [
+      118,
+      196
+     ],
+     [
+      116,
+      176
+     ],
+     [
+      119,
+      150
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "poly": [
+      [
+       0,
+       110
+      ],
+      [
+       135,
+       110
+      ],
+      [
+       135,
+       210
+      ],
+      [
+       0,
+       210
+      ]
+     ],
+     "hinge": [
+      122,
+      162
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       -28,
+       1.0
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       28,
+       0.95
+      ]
+     ]
+    },
+    {
+     "poly": [
+      [
+       135,
+       110
+      ],
+      [
+       272,
+       110
+      ],
+      [
+       272,
+       210
+      ],
+      [
+       135,
+       210
+      ]
+     ],
+     "hinge": [
+      148,
+      162
+     ],
+     "sign": -1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       -28,
+       1.0
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       28,
+       0.95
+      ]
+     ]
+    }
+   ],
+   "eyes": [
+    [
+     133.0,
+     153.8
+    ],
+    [
+     138.5,
+     153.8
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "item": "FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST",
+ "brief": "design/RimMandrake/art_judge_brief.md",
+ "rule": "Their bodies should be kept static while the wings flap. (owner, 2026-10-20); identity check by eye from stills (flyer_stable_body_study.md 3.2)",
+ "evidence": "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge",
+ "verdicts": [
+  {
+   "set": "Pirrik",
+   "facing": "east",
+   "verdict": "PASS",
+   "evidence": "Pirrik_east_grid.png, root crops: body identical, forewing/hindwing beat, roots clean."
+  },
+  {
+   "set": "Pirrik",
+   "facing": "south",
+   "verdict": "PASS",
+   "evidence": "Pirrik_south_grid.png, root crop: body identical, roots clean."
+  },
+  {
+   "set": "Pirrik",
+   "facing": "north",
+   "verdict": "PASS",
+   "evidence": "Pirrik_north_grid.png, root crop: body identical, roots clean."
+  },
+  {
+   "set": "CanCell",
+   "facing": "east",
+   "verdict": "PASS",
+   "evidence": "CanCell_east_grid.png, CanCell_east_spur.png, CanCell_east_play.png: body static, translucent wings beat; f2 thorax-rear fringe not visible at play size."
+  },
+  {
+   "set": "CanCell",
+   "facing": "south",
+   "verdict": "PASS",
+   "evidence": "CanCell_south_grid.png + root crop: body static, roots clean."
+  },
+  {
+   "set": "CanCell",
+   "facing": "north",
+   "verdict": "PASS",
+   "evidence": "CanCell_north_grid.png + root crop: body static, roots clean."
+  },
+  {
+   "set": "Neebray",
+   "facing": "east",
+   "verdict": "PASS",
+   "evidence": "Neebray_east_grid.png, low-lobe crop, Neebray_play3.png: body static, fins beat; tip flex artefacts invisible at 1.0 cell."
+  },
+  {
+   "set": "Neebray",
+   "facing": "south",
+   "verdict": "PASS",
+   "evidence": "Neebray_south_grid.png + root crop, Neebray_play3.png: clean roots."
+  },
+  {
+   "set": "Neebray",
+   "facing": "north",
+   "verdict": "PASS",
+   "evidence": "Neebray_north_grid.png + root crop, Neebray_play3.png: clean roots."
+  },
+  {
+   "set": "PekoPeko_m",
+   "facing": "east",
+   "verdict": "PASS",
+   "evidence": "PekoPeko_m_east_grid.png, PekoPeko_m_east_playc.png: body identical; wing folds edge-on (f2) and down (f4); no tear or hole."
+  },
+  {
+   "set": "PekoPeko_m",
+   "facing": "south",
+   "verdict": "PASS",
+   "evidence": "PekoPeko_m_south_root.png, _ltip.png, _play.png: body identical, roots under plate clean, wings lift 28 deg; f2 left tip outline intact (pixel dump)."
+  },
+  {
+   "set": "PekoPeko_m",
+   "facing": "north",
+   "verdict": "PASS",
+   "evidence": "PekoPeko_m_north_grid.png, _root.png: body identical, roots under plate clean."
+  },
+  {
+   "set": "Convor",
+   "facing": "east",
+   "verdict": "PASS",
+   "evidence": "Convor_east_grid.png, _crest.png, _low.png, _play.png, _play25.png: plate pixel-static; folded wing swells and its top edge rises ~20 src px f1->f3 (x150-160); no hole, no tear."
+  },
+  {
+   "set": "Convor",
+   "facing": "south",
+   "verdict": "REFUSED",
+   "evidence": "Rule: 'a visible hole or bare cut edge in the body where a wing was cut away'; art brief C5a 'Every part of a facing has its art.' Frame 3: with the left wing lifted 60 deg, the plate's tail-base stump (src x95-118, y164-184) is exposed and ends in a ruler-straight vertical cut at x=118 (alpha dump), reading as a dark blocky lump under the left wing at 2.5 cells. Frames 2-4: both flanks become ruler-straight protect-polygon edges (x~128-140 left, x~214-218 right, with a 1 px spike at the right flank foot). Evidence Convor_south_left.png, Convor_south_right.png, Convor_south_play25.png."
+  },
+  {
+   "set": "Convor",
+   "facing": "north",
+   "verdict": "REFUSED",
+   "evidence": "Rule: 'a visible hole or bare cut edge in the body where a wing was cut away' and 'a wing torn, detached from its root, or sliced'. Frames 2-4: the body's left flank is sliced ruler-straight at x=89 from y164 to y212 (frame 1's rounded flank runs x67-84), and the lifted left wing ends in straight cut edges (its inner edge in f2/f4, its lower edge in f3). Plainly visible at 1.0 and 2.5 cells. Evidence Convor_north_left.png, Convor_north_grid.png, Convor_north_play25.png."
+  },
+  {
+   "set": "Convor_f",
+   "facing": "east",
+   "verdict": "PASS",
+   "evidence": "Convor_f_east_grid.png, _wing.png, _play25.png: plate static; the dark wing grows and its top edge rises 14-17 src px (x130-140); outline kept on its main edges."
+  },
+  {
+   "set": "Convor_f",
+   "facing": "south",
+   "verdict": "REFUSED",
+   "evidence": "Rule: 'a visible hole or bare cut edge in the body where a wing was cut away'; art brief C5a 'No body pixels leave with a lifted wing.' Frames 2-4: both flanks of the body are ruler-straight cuts with no black keyline, and the belly outline ends square at each flank; each lifted wing carries the ochre flank strip and its outline lobe (the lower prong) away from the body. Visible at 2.5 cells. Evidence Convor_f_south_grid.png, Convor_f_south_left.png, Convor_f_south_play25.png."
+  },
+  {
+   "set": "Convor_f",
+   "facing": "north",
+   "verdict": "PASS",
+   "evidence": "Convor_f_north_grid.png, _root.png, _play25.png: body static; folded wings spread by scale with their outlines intact."
+  }
+ ],
+ "polish": [
+  "Brief says 'Seven sets' but lists six (Pirrik, CanCell, Neebray, PekoPeko_m, Convor, Convor_f); six were judged.",
+  "polish: Pirrik east - 1 px stray speck near the forewing root that moves with the wing; the beat is modest.",
+  "polish: Pirrik north - forewing leading edge has an S-bend from flex in f1/f3.",
+  "polish: CanCell east - f2 ragged semi-alpha fringe ~10x3 px at thorax rear above hindwing root (x190-205,y138-142); invisible at play size.",
+  "polish: CanCell south - f1 faint detached ~7x1 px streak left of thorax near (109-116,99).",
+  "polish: CanCell north - f1/f3 thin dark ~10 px needle streaks below the hindwing roots.",
+  "polish: Neebray east - f2 upper-lobe tip notched and lower tip a thin ragged whisker; f4 lower-lobe tip kinked into a hook; invisible at 1.0 cell.",
+  "polish: PekoPeko_m east - beat is fold-to-edge-on (sy 0.15, f2) plus down, no upstroke; the f2 blade loses its lower black keyline (below the skill's |sy|>=0.5 guidance); reads as a folded wing at 3.33 cells.",
+  "polish: PekoPeko_m south - f2 left wingtip reads as a pointed hook against the rounded right tip; outline intact.",
+  "polish: Convor east - the beat reads as a folded-wing swell more than a flap; at f3 the wing covers part of the head crest; a thin light seam at the wing cut edge over the thigh in f2-4.",
+  "polish: Convor_f east - at f3 the wing covers the green crown and half the ear patch; its tip pokes below the belly line with no outline; a faint light seam at the wing cut edge on the ochre flank in f2-4.",
+  "polish: Convor_f north - faint light seam along the inner wing edges in f2-4; the beat is a small widening only.",
+  "Not seen: views are stills, so the animation's timing is unjudged; play views are LANCZOS-downscaled on flat grass, not in-game captures."
+ ]
+}

@@ -45,7 +45,7 @@ G4_MAX_BODY = 0.85    # body bbox over canvas width, S/N: highest by-eye convert
 # G3, by hand: the static draws no wing. Each one owes a design in WING_DESIGNS before any flip-book. The Thozzik queens
 # are not here: their static draws four veined wings in every facing (looked, 2026-11-06).
 NO_WINGS_DRAWN = {"RM_Thozzik": "G3 no wings drawn", "RM_ThozzikColony": "G3 no wings drawn",
-                  "RSW_Strill": "G3 no wings drawn"}
+                  "RSW_Strill": "G3 no wings drawn", "RM_BloodropMoth": "G3 no wings drawn"}
 WING_DESIGNS = REPO / "design/RimMandrake/flyer_wing_designs.json"
 WING_POSES = ("up", "level", "down")
 # def -> the cut-out configs that must all pass for that def's flip-book to count as locked
@@ -58,7 +58,7 @@ DEF_SETS = {"RSW_Sketto": ["Sketto"], "RSW_PekoPeko": ["PekoPeko_f", "PekoPeko_m
             "RM_Vrisk": ["Vrisk"], "RM_Zellik": ["Zellik"],
             "RM_Skiralim": ["Skiralim"], "RSW_Porg": ["Porg"], "RM_Skellick": ["Skellick"], "RM_Dwommo": ["Dwommo"],
             "RM_FeverSwarm": ["FeverSwarm"], "RM_Dustflutter": ["Dustflutter"], "RM_Soorrak": ["Soorrak"],
-            "RSW_Strill": ["Strill"]}
+            "RSW_Strill": ["Strill"], "RM_Pirrik": ["Pirrik"], "RSW_CanCell": ["CanCell"]}
 # def -> (the owner's ruling that takes it out of the body lock, the check that decides its flip-book instead). Its
 # frames move the whole body on purpose (flyer_flutter.py), so flipbook_rc would refuse them for doing what he asked.
 WHOLE_BODY = {"RM_Skinflap": ("RIMMANDRAKE_REDRAW_SKINFLAP_FLUTTER_BUTTERFLY_NOT_SAME_PICTURE",
@@ -73,6 +73,8 @@ TIERS = {
        "RSW_Strill RM_FireHawk RM_Zellik RSW_Urusai".split(),
     3: "RM_Skellick RM_Skiralim RM_Dwommo RM_FeverSwarm RSW_Porg".split(),
 }
+# def -> the item a row was split out to: it owns the row instead of its tier's item
+SPLIT_OUT = {"RM_Murrelith": "MURRELITH_FLIGHT_DECIDE_SIX_COATS_ONE_WING"}   # 1.6 AlternateGraphic: six coats, one prefix
 TIER_ITEMS = {1: "FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST", 2: "FLYER_TIER_TWO_REBUILD_KEPT_NEW_WINGS",
               3: "FLYER_TIER_THREE_REBUILD_EASY_WINGS_ONLY", 4: "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING"}
 ITEM_LIVE = ("proposed", "doing", "built", "implemented", "blocked", "open", "ready")
@@ -249,7 +251,7 @@ def refresh() -> int:
         else:
             book = "locked" if not any(rcs) else "gate_fails"
         tier = 0 if book in ("locked", "whole_body") else tier_of.get(d, 4)
-        item = WHOLE_BODY[d][0] if d in WHOLE_BODY and tier else TIER_ITEMS.get(tier, "")
+        item = WHOLE_BODY[d][0] if d in WHOLE_BODY and tier else (SPLIT_OUT.get(d) if tier else "") or TIER_ITEMS.get(tier, "")
         out[d] = {"tier": tier, "item": item, "flipbook": book, "sets": sets, "tex": tex, "static": g,
                   "static_fails": fails, "provenance": r["frame_provenance"], "frames": r["frame_count"]}
     PLAN.write_text(json.dumps({"schema": 1, "made_by": "flyer_gate.py refresh", "flyers": dict(sorted(out.items()))},

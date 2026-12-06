@@ -2,19 +2,6 @@
  "schema": 1,
  "made_by": "flyer_gate.py refresh",
  "flyers": {
-  "Aiwha": {
-   "tier": 4,
-   "item": "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING",
-   "flipbook": "unannotated",
-   "sets": [],
-   "tex": "",
-   "static": null,
-   "static_fails": [
-    "G? static UNMEASURED"
-   ],
-   "provenance": "donor bundle (cartoon)",
-   "frames": "4"
-  },
   "RM_Blisterfloat": {
    "tier": 4,
    "item": "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING",
@@ -82,13 +69,15 @@
    "item": "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING",
    "flipbook": "none",
    "sets": [],
-   "tex": "RotSpecies/AngelMoth/AngelMoth_B",
+   "tex": "RotSpecies/AngelMoth/AngelMoth",
    "static": {
-    "g1": 0.814,
-    "g2": 0.965,
-    "g4": 0.828
+    "g1": 0.841,
+    "g2": 1.042,
+    "g4": 0.93
    },
-   "static_fails": [],
+   "static_fails": [
+    "G4 body width 0.93 > 0.85"
+   ],
    "provenance": "no flip-book",
    "frames": ""
   },
@@ -167,13 +156,15 @@
    "item": "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING",
    "flipbook": "none",
    "sets": [],
-   "tex": "Things/Pawn/Animal/RM_FleetFlier/RM_FleetFlierV_B",
+   "tex": "Things/Pawn/Animal/RM_FleetFlier/RM_FleetFlier",
    "static": {
-    "g1": 0.581,
-    "g2": 0.979,
-    "g4": 0.637
+    "g1": 0.137,
+    "g2": 1.04,
+    "g4": 0.129
    },
-   "static_fails": [],
+   "static_fails": [
+    "G1 body share 0.14 < 0.5"
+   ],
    "provenance": "no flip-book",
    "frames": ""
   },
@@ -199,9 +190,9 @@
    "sets": [],
    "tex": "Things/Pawn/Animal/RM_Grimewing/RM_Grimewing",
    "static": {
-    "g1": 0.683,
-    "g2": 0.482,
-    "g4": 0.527
+    "g1": 0.691,
+    "g2": 0.647,
+    "g4": 0.562
    },
    "static_fails": [],
    "provenance": "no flip-book",
@@ -278,8 +269,8 @@
    ],
    "tex": "RM_Abyss/Things/Pawn/Animal/RM_Krizzak/RM_Krizzak",
    "static": {
-    "g1": 0.746,
-    "g2": 0.537,
+    "g1": 0.741,
+    "g2": 0.783,
     "g4": 0.734
    },
    "static_fails": [],
@@ -305,26 +296,28 @@
   },
   "RM_Murrelith": {
    "tier": 1,
-   "item": "FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST",
+   "item": "MURRELITH_FLIGHT_DECIDE_SIX_COATS_ONE_WING",
    "flipbook": "none",
    "sets": [],
-   "tex": "Things/Pawn/Animal/RM_FeverWoodBirds/RM_MurrelithV_C",
+   "tex": "Things/Pawn/Animal/RM_FeverWoodBirds/RM_Murrelith",
    "static": {
-    "g1": 0.405,
-    "g2": 0.64,
-    "g4": 0.656
+    "g1": 0.285,
+    "g2": 0.951,
+    "g4": 0.27
    },
    "static_fails": [
-    "G1 body share 0.41 < 0.5"
+    "G1 body share 0.28 < 0.5"
    ],
    "provenance": "no flip-book",
    "frames": ""
   },
   "RM_Pirrik": {
-   "tier": 1,
-   "item": "FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST",
-   "flipbook": "none",
-   "sets": [],
+   "tier": 0,
+   "item": "",
+   "flipbook": "locked",
+   "sets": [
+    "Pirrik"
+   ],
    "tex": "Things/Pawn/Animal/RM_Pirrik/RM_Pirrik",
    "static": {
     "g1": 0.758,
@@ -332,8 +325,8 @@
     "g4": 0.734
    },
    "static_fails": [],
-   "provenance": "no flip-book",
-   "frames": ""
+   "provenance": "generated/ours",
+   "frames": "4"
   },
   "RM_Shirrel": {
    "tier": 4,
@@ -410,13 +403,11 @@
    "sets": [],
    "tex": "Things/Pawn/Animal/RM_Skerrel/RM_Skerrel",
    "static": {
-    "g1": 0.459,
-    "g2": 0.929,
-    "g4": 0.773
+    "g1": 0.569,
+    "g2": 0.72,
+    "g4": 0.586
    },
-   "static_fails": [
-    "G1 body share 0.46 < 0.5"
-   ],
+   "static_fails": [],
    "provenance": "no flip-book",
    "frames": ""
   },
@@ -504,11 +495,11 @@
    "item": "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING",
    "flipbook": "none",
    "sets": [],
-   "tex": "Things/Pawn/Animal/RM_Suush/RM_SuushV_B",
+   "tex": "Things/Pawn/Animal/RM_Suush/RM_Suush",
    "static": {
-    "g1": 0.797,
-    "g2": 0.977,
-    "g4": 0.484
+    "g1": 0.736,
+    "g2": 0.985,
+    "g4": 0.508
    },
    "static_fails": [],
    "provenance": "no flip-book",
@@ -701,10 +692,12 @@
    "frames": "4"
   },
   "RSW_CanCell": {
-   "tier": 1,
-   "item": "FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST",
-   "flipbook": "unannotated",
-   "sets": [],
+   "tier": 0,
+   "item": "",
+   "flipbook": "locked",
+   "sets": [
+    "CanCell"
+   ],
    "tex": "swanimals/CanCell/CanCell",
    "static": {
     "g1": 0.049,
@@ -715,7 +708,7 @@
     "G1 body share 0.05 < 0.5",
     "G4 body width 0.90 > 0.85"
    ],
-   "provenance": "donor-copy (cartoon)",
+   "provenance": "generated/ours",
    "frames": "4"
   },
   "RSW_Convor": {
@@ -755,11 +748,11 @@
    "item": "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING",
    "flipbook": "unannotated",
    "sets": [],
-   "tex": "swanimals/Drexl/Drexl_j",
+   "tex": "swanimals/Drexl/Drexl",
    "static": {
-    "g1": 0.629,
-    "g2": 0.994,
-    "g4": 0.799
+    "g1": 0.723,
+    "g2": 0.991,
+    "g4": 0.809
    },
    "static_fails": [],
    "provenance": "generated/ours",
@@ -855,11 +848,11 @@
    "sets": [
     "Porg"
    ],
-   "tex": "swanimals/Porg/Porg_j",
+   "tex": "swanimals/Porg/Porg",
    "static": {
-    "g1": 0.974,
-    "g2": 0.97,
-    "g4": 0.48
+    "g1": 0.934,
+    "g2": 0.881,
+    "g4": 0.625
    },
    "static_fails": [],
    "provenance": "generated/ours",
@@ -1031,7 +1024,7 @@
    },
    "static_fails": [],
    "provenance": "generated/ours",
-   "frames": "4"
+   "frames": "8"
   },
   "RSW_Whisperbird": {
    "tier": 0,

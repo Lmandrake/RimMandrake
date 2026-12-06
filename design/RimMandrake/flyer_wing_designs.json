@@ -4,7 +4,10 @@
  "designs": {
   "RM_Thozzik": {
    "label": "thozzik",
-   "defs": ["RM_Thozzik", "RM_ThozzikColony"],
+   "defs": [
+    "RM_Thozzik",
+    "RM_ThozzikColony"
+   ],
    "tex": "RM_TheRot/Fauna/Redrawn/Thozzik/Thozzik",
    "plan": "insect",
    "look": "an armoured hive insect of the Rot: glossy oxblood-red segmented carapace, six jointed legs, a pair of serrated pincer forelimbs, its back crowded with cream fungal toxin sacs and small orange mushroom caps",
@@ -26,7 +29,9 @@
   },
   "RSW_Strill": {
    "label": "strill",
-   "defs": ["RSW_Strill"],
+   "defs": [
+    "RSW_Strill"
+   ],
    "tex": "swanimals/Strill/Strill",
    "plan": "glider",
    "look": "a one-metre six-legged predator from Mandalore: thick gold to gray-tan fur, loose folds of leathery skin draped along flanks, back and haunches, four ears, gold eyes, an enormous fanged maw, a thin whip-like tail",
@@ -45,6 +50,30 @@
     "down": "all six legs swept down together below the belly, membranes cupped beneath the body"
    },
    "layer_note": "The membrane moves with the legs, so in the glider plan a wing layer is the six legs with their membranes; the body plate pinned across frames is torso, head and tail. The flight body is a separate master from the ground static (legs splayed), the same individual and markings."
+  },
+  "RM_BloodropMoth": {
+   "label": "bloodrop moth",
+   "defs": [
+    "RM_BloodropMoth"
+   ],
+   "tex": "RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/BloodropMoth/BloodropMoth",
+   "plan": "insect",
+   "look": "a pale cave blood-drinker of the Lantern Deeps: glossy ice-blue translucent carapace with faint gold veins, a row of curved blade-like dorsal spines, a hooked head with a long downcurved proboscis, swollen amber-yellow blood sacs hanging beneath the body, six long spindly legs with dark hooked claws",
+   "why_wings": "MaxFlightTime 10 and its description: \"A pale, near-silent flier\"; it is named a moth. Its kept statics (owner card keep 2026-11-01 on the north facing) draw no wing, so the wings are separate layers composed under and over the kept static, never a repaint of it",
+   "wings": "four broad soft moth wings in two pairs, forewing longer and rounded, hindwing shorter and scalloped; pale ice-blue and nearly translucent, a fine powdery scale texture, faint gold veins that match the carapace veins, a soft pale fringe on the trailing edge; no bright pattern, no eyespots",
+   "roots": "both pairs rise from the shoulder of the carapace just behind the head and in front of the first dorsal spine, so every root is visible and the spines and blood sacs stay uncovered",
+   "folded": "the kept static draws no wing and stays as it is: on the ground the wings are folded away out of sight. Wing layers exist only for the flight frames",
+   "facings": {
+    "east": "side view; the near pair is drawn over the body from the shoulder, the far pair as a separate layer behind the body, both roots at the shoulder behind the head",
+    "south": "front view; one pair each side, spreading out from the shoulders behind the head, the hanging blood sacs and the legs stay visible below",
+    "north": "back view; one pair each side from the shoulders, the dorsal spines stay visible along the middle of the back"
+   },
+   "poses": {
+    "up": "both pairs raised in a V above the dorsal spines, tips above the highest spine",
+    "level": "both pairs spread straight out sideways at shoulder height, forewing ahead of hindwing",
+    "down": "both pairs swept down below the belly line, tips beside the blood sacs"
+   },
+   "blur": "a translucent pale blue blur disc variant of the level pose (insect plan, study 3.3)"
   }
  }
 }

@@ -16,6 +16,7 @@ Planted, in memory and in a temp dir, offline:
 """
 from __future__ import annotations
 
+import csv
 import os
 import shutil
 import subprocess
@@ -262,9 +263,41 @@ def whole_body_cases(d: Path):
             setattr(G, k, v)
 
 
+def split_out_cases(d: Path):
+    """A row split out to its own item is owned by that item in the plan, not by its tier's item (RM_Murrelith went to
+    MURRELITH_FLIGHT_DECIDE_SIX_COATS_ONE_WING on 2026-11-06; the plan still named the tier-1 item on 2026-12-05)."""
+    row = {"defName": "RM_Murrelith", "body_tex": "", "frame_prefix": "", "frame_provenance": "", "frame_count": ""}
+    keep = {k: getattr(G, k) for k in ("run_census", "tex_index", "PLAN")}
+    try:
+        G.run_census, G.tex_index = (lambda out: [dict(row)]), (lambda: {})
+        G.PLAN = d / "split_plan.json"
+        with redirect_stderr(StringIO()):
+            G.refresh()
+        got = __import__("json").loads(G.PLAN.read_text())["flyers"]["RM_Murrelith"]
+        ok("a split-out row names its own item", got["item"] == "MURRELITH_FLIGHT_DECIDE_SIX_COATS_ONE_WING", got)
+    finally:
+        for k, v in keep.items():
+            setattr(G, k, v)
+
+
+def census_cases(d: Path):
+    """The census names the ADULT static as body_tex. A pawnkind whose first life stage has its own young look listed
+    the young texture first (RSW_Beldon read BeldonYoung, 2026-12-05), and the gate measured the wrong picture."""
+    out = d / "census.csv"
+    r = subprocess.run([sys.executable, str(HERE / "flyer_census.py"), "--no-art", "--out", str(out)],
+                       capture_output=True, text=True, timeout=600, cwd=G.REPO)   # hang guard: the census runs ~20 s
+    rows = {x["defName"]: x for x in csv.DictReader(open(out))} if r.returncode == 0 else {}
+    want = {"RSW_Beldon": "swanimals/Beldon/Beldon", "RSW_Uvak": "swanimals/Uvak/Uvak",
+            "RSW_Neebray": "swanimals/Neebray/Neebray"}
+    got = {k: (rows.get(k) or {}).get("body_tex") for k in want}
+    ok("census body_tex is the adult static", got == want, got)
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         d = Path(td)
+        census_cases(d)
+        split_out_cases(d)
         static_cases(d)
         cell_cases()
         whole_body_cases(d)

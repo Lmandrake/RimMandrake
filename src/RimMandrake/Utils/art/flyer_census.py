@@ -87,7 +87,8 @@ for p in xml_files(SRC):
                           prefix=txt(e, "flyingAnimationFramePathPrefix"),
                           prefixF=txt(e, "flyingAnimationFramePathPrefixFemale"),
                           frames=txt(e, "flyingAnimationFrameCount"), mod=mod,
-                          tex=[(x.text or "").strip() for x in e.iter("texPath")])
+                          tex=[(x.text or "").strip() for x in e.iter("texPath")],
+                          adult_tex=txt(stages[-1], "bodyGraphicData/texPath") if (stages := e.findall("lifeStages/li")) else "")
                 pawnkinds.append(pk)
             elif e.tag == "BiomeDef":
                 wa = e.find("wildAnimals")
@@ -295,7 +296,8 @@ for name, d in thingdefs.items():
                      biomes=";".join(sorted(biome_roster.get(dn, set()))),
                      max_flight_time=mft or ("patched" if patched_mft else ""),
                      frame_prefix=prefix, frame_count=frames, frame_source=frame_source(prefix),
-                     body_tex=next((t for pk in pks for t in pk["tex"] if t and "Flying" not in t and "Dessicated" not in t), ""),
+                     body_tex=next((pk["adult_tex"] for pk in pks if pk["adult_tex"]), "")   # the adult static, not a young look
+                     or next((t for pk in pks for t in pk["tex"] if t and "Flying" not in t and "Dessicated" not in t), ""),
                      canon_entry=slug, reasons="+".join(reasons), desc_snippet=dsnip, canon_snippet=csnip,
                      intelligence=resolve(d, "intel") or "", body=resolve(d, "body") or "",
                      pending_jobs=";".join(pending_for(dn, label)), file=d["file"]))
