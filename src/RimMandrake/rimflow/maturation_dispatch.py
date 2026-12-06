@@ -2121,6 +2121,16 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
             s.pop("stopped")
             row["stop_lifted"], stop = "its rename reading named %s, a refusal that names no bar, after the run took " \
                 "the refused count %d -> %d" % (rn.group(2), rl[-1], len(stop["ids"])), None
+        sb = [b for b in (stop or {}).get("ids") or [] if b not in M.NON_BAR_REFUSALS]
+        now_ok = [b for b in sb if isinstance(ids, list) and b not in ids and b in (f.get("bar_fp") or {})]
+        if (stop and now_ok and not stop.get("ceiling") and not stop.get("launch_failed")
+                and str(stop.get("why")).startswith("run ")):
+            # a bar the stop named is runnable now and still a bar of the table: it was resolved, whatever else is
+            # refused. The subset test below never saw it when the set fell to 0 (the mod stood at the certificate) and
+            # a new version then locked new bars (RIMMANDRAKE_LIFT_STOP_WHOSE_BARS_TURNED_RUNNABLE_SLACK_SAT_FIVE_DAYS:
+            # GimmeSomeSlack held 2026-12-01 to 12-06 on a stop whose two bars a fixer had built)
+            s.pop("stopped")
+            row["stop_lifted"], stop = "bar(s) it named are runnable now: %s" % ", ".join(now_ok[:6]), None
         if (stop and stop.get("ids") == [] and str(stop.get("why")).startswith("run ") and not stop.get("ceiling")
                 and " 0 -> " in str(stop.get("why"))):
             # written before a run seen with no refused bars stopped being judged as a builder: nothing shrinks an

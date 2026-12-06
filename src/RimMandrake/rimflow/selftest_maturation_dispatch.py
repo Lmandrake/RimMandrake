@@ -50,6 +50,10 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 
+# a holder run's ledger writer would refuse this test's own DISPATCH appends (read red on correct code from a holder)
+for _k in ("RM_MODLEDGER_WRITER", "RM_MODLEDGER_TOKEN"):
+    os.environ.pop(_k, None)
+
 import maturation as M              # noqa: E402
 import control as C                 # noqa: E402
 import role_launch as RL            # noqa: E402
@@ -701,6 +705,32 @@ def main():
             else:
                 ok(d3(r1) == "stopped" and not launches(),
                    "a rename stop on a bar id stays (%s)" % d3(r1))
+        # RIMMANDRAKE_LIFT_STOP_WHOSE_BARS_TURNED_RUNNABLE_SLACK_SAT_FIVE_DAYS: GimmeSomeSlack's stop named two bars; a
+        # fixer took them 2 -> 0 (the mod then stood at the certificate, where no lift is read), and a new version
+        # locked 13 new bars, no subset of the stop's two: the stop held five days. A stop lifts once a bar it named is
+        # runnable now and still a bar of the table; a stop whose bars are renamed away (gone from the table) stays.
+        fw_fp = sorted(set(M.build_facts(root, "FlowWorks").get("bar_fp") or {})
+                       - set(M.refused_ids(M.build_facts(root, "FlowWorks")) or []))
+        u = "rm-detached-bench-rimmandrake-autobuild-flowworks-se-2"
+        for named, lifts in ((fw_fp[:2], True), (["gone_bar_a", "gone_bar_b"], False)):
+            reset()
+            os.makedirs(sd, exist_ok=True)
+            with open(os.path.join(sd, "state.json"), "w") as f:
+                json.dump({"mods": {"FlowWorks": {
+                    "launches": [{"unit": u, "item": "X", "at": CLOCK - 900, "refused": 7, "stage": "offline_build"}],
+                    "last_run": {"unit": "rm-detached-bench-rimmandrake-build-flowworks-two-1", "refused_before": 2,
+                                 "refused_after": 0, "ended_seen": CLOCK - 100, "autonomy": "holder_road_back"},
+                    "stopped": {"ids": named, "at": CLOCK - 300, "why": "run %s ended and refused bar(s) %s "
+                                "appeared that were not refused before (a rename is not progress)" % (u, named[0])}}}}, f)
+            r1 = t3(fx)
+            if lifts:
+                ok(len(fw_fp) >= 2 and d3(r1) == "launched" and "runnable now" in str(
+                    r1["mods"]["FlowWorks"].get("stop_lifted")) and len(launches()) == 1,
+                   "a stop whose named bars turned runnable lifts though new bars are refused, the builder launches "
+                   "(%s, %s)" % (d3(r1), r1["mods"]["FlowWorks"].get("stop_lifted")))
+            else:
+                ok(d3(r1) == "stopped" and not launches(),
+                   "a stop whose named bars left the table (renamed away) stays (%s)" % d3(r1))
 
         # ---- the idle reading and its Operations family ---------------------------------------------------------------
         reset()
