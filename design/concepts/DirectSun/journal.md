@@ -13,8 +13,8 @@ RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE). His words ask for de
 
 ## The mod as it stands
 
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 7:58 PM PST).
-- **Stage now:** Stage 2, preflight, since 2026-12-05 7:58 PM PST (`version/stage_record.json`).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 9:19 PM PST).
+- **Stage now:** Stage 3, offline build, since 2026-12-05 9:19 PM PST (`version/stage_record.json`).
 - **Mod:** no shipping folder of its own. The code is in `src/RimMandrake/CreatureBehaviors` (a member of
   `mandrake.rm.biomes`, namespace `RimMandrake.CreatureBehaviors`); the shade-gear defs in
   `src/RimMandrake/EnvironmentalHazards`; the air-heat defs in TheForge, TerminalBiomes and Greentide.
@@ -51,4 +51,13 @@ RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE). His words ask for de
 - Program exit: True
 - Was, "Stage now": - **Stage now:** Stage 1, the Designer, since 2026-11-27 10:12 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-27 10:12 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-05 9:19 PM PST, stage change: Preflight (Stage 2) to Offline build (Stage 3) (by RUNNER)
+
+- Why: preflight routes all 25 remaining refusals to offline build
+- Checks passed: order, by, version, hold, preflight_record.
+- Program exit: True
+- Was, "Stage now": - **Stage now:** Stage 2, preflight, since 2026-12-05 7:58 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 7:58 PM PST).
 - Record: `version/stage_record.json`.

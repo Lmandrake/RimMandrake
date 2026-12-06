@@ -2,9 +2,9 @@
   "schema": 1,
   "mod": "DirectSun",
   "version": "0.1.0",
-  "stage": "preflight",
-  "stage_label": "Preflight (Stage 2)",
-  "since": "2026-12-05T19:58:53-08:00",
+  "stage": "offline_build",
+  "stage_label": "Offline build (Stage 3)",
+  "since": "2026-12-05T21:19:09-08:00",
   "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
@@ -54,6 +54,25 @@
         "version",
         "hold",
         "locked"
+      ]
+    },
+    {
+      "from": "preflight",
+      "to": "offline_build",
+      "at": "2026-12-05T21:19:09-08:00",
+      "by": "RUNNER",
+      "why": "preflight routes all 25 remaining refusals to offline build",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "program_exit": true
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "preflight_record"
       ]
     }
   ],
