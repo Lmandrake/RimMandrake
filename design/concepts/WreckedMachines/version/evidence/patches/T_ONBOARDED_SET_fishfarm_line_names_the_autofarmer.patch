@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/WreckedMachines/Defs/MachineLines/MachineLines_WreckedMachines_fishfarm.xml
++++ b/src/RimMandrake/WreckedMachines/Defs/MachineLines/MachineLines_WreckedMachines_fishfarm.xml
+@@ -7,7 +7,7 @@
+     <defName>RM_WM_Line_fishfarm</defName>
+     <key>fishfarm</key>
+     <label>automated fishfarm</label>
+-    <original>VFEFactory_AutomatedFishfarm</original>
++    <original>VFEFactory_Autofarmer</original>
+     <wrecked>RM_WM_AutomatedFishfarm_Wrecked</wrecked>
+     <kludged>RM_WM_AutomatedFishfarm_Kludged</kludged>
+     <refurbished>RM_WM_AutomatedFishfarm_Refurbished</refurbished>

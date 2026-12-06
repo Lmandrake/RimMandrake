@@ -1,0 +1,12 @@
+--- a/src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_Mobile.xml
++++ b/src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_Mobile.xml
+@@ -265,8 +265,7 @@
+     <label>wrecked psychic emanator</label>
+     <description>An ancient psychic emanator, long dead. The field coil is fused and the casing is pitted through. Whatever it once did to the minds around it, it does nothing now.\n\nA researcher can study it where it stands, and what they learn opens the research to patch it back into a weak field. It can be carried. The repair itself is ordered on the machine, once the research is done.</description>
+     <graphicData>
+-      <texPath>WreckedMachines/Mobile/PsychicEmanator/Wrecked/PsychicEmanator</texPath>
+-      <graphicClass>Graphic_Single</graphicClass>
++      <color>(105,98,90)</color>
+     </graphicData>
+     <thingCategories>
+       <li>BuildingsSpecial</li>

@@ -129,3 +129,16 @@ Written by the Designer at stage 3, 2026-11-27 (run `rm-role-designer-1795776308
   smelter, for his pick (item `RIMMANDRAKE_REDRAW_SMELTER_PRISTINE_FROM_VFE_MODERN_PIPELINE`). Nothing is installed.
 - `art_smelter_lights_2026-11-30.md`: the smelter's cold pictures and fire layers, an offline animation of the grades'
   light, and the checks (item `RIMMANDRAKE_SPLIT_SMELTER_LIGHTS_FROM_ART_POWER_LIGHTS_THEM`). Nothing is installed.
+
+## The cannery scene runs on the small list
+
+- **What:** `sc_cannery_tier` runs on `wreckedmachines_solo` and in the load of the scenario `ancient_factory_floor`
+  (`../live_plan.md`). The tier `wreckedmachines_cannery` leaves. `plan.md` ("Each of the two tiers serves one scene")
+  and the `floor.json` line `test_isolation` say that the cannery needs a tier of its own, which was true before
+  2026-11-27.
+- **Acceptance test:** `python3 src/RimMandrake/Utils/small_list.py check` reads ok with no tier `wreckedmachines_cannery`,
+  and the test table row of `sc_cannery_tier` names `wreckedmachines_solo`.
+- **Who, when, why not now:** the BENCH helper of `RIMMANDRAKE_PREPARE_WRECKEDMACHINES_BY_HAND_BEFORE_IT_ADVANCES`,
+  2026-12-05. Since 2026-11-27 `wreckedmachines_solo` holds Vanilla Cooking Expanded, so the cannery tier is a subset
+  of it and adds nothing; the change saves one cold load per live pass. `plan.md` and `floor.json` are locked inputs of
+  0.1.0 (`../bars.md`), so the change waits for the next version.

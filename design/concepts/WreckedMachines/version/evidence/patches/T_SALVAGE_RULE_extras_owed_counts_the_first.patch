@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/_Shared/SalvageRule/RM_SalvageRuleKernel.cs
++++ b/src/RimMandrake/_Shared/SalvageRule/RM_SalvageRuleKernel.cs
+@@ -21,7 +21,7 @@
+         /// nothing yet: PipeSystem retries it, and paying the rest now would pay it again on the retry.</summary>
+         public static int ExtrasOwed(int planned, int placedByProcess)
+         {
+-            return placedByProcess > 0 ? Math.Max(0, planned - 1) : 0;
++            return placedByProcess > 0 ? Math.Max(0, planned) : 0;
+         }
+ 
+         /// <summary>The plan may be forgotten: everything is paid, or the item yielded nothing and the process has reset.</summary>

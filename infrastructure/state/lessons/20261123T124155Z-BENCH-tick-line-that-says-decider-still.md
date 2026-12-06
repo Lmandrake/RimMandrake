@@ -1,1 +1,3 @@
 A tick line that says a decider is 'still red' can mean a red_seen refusal (an edited test with no recorded red proof), not a failing test: run maturation.py certificate <Mod> --to <stage> and read the clause before you debug the test (Pyrelands T_SITE, 2026-11-23: green on the build; f7773e31d1 had edited it).
+
+An edit to an offline decider's test file, even a path-only edit, voids its red proof (red_seen keys on the test file's version). Save the patch that red_seen.json already holds for that test to a file and run maturation.py red-seen <Mod> <test> --patch <that file> (a path, not patch text), then maturation.py certificate <Mod> --run. WreckedMachines lost its certificate this way on 2026-12-02 (76761dccfc).

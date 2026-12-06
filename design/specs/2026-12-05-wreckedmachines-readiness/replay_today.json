@@ -1,0 +1,569 @@
+{
+ "base": "a5b0a06aa1b3962c0632d838b10bb03a476e4cde",
+ "table": "on disk",
+ "rows": [
+  {
+   "kind": "real",
+   "sha": "a4fd96c5c99",
+   "what": "a4fd96c5c9 RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_FIFTEEN_BARS_LEFT: WreckedMachines Stage 3, first increment: ",
+   "all": {
+    "touched": 37,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_KERNEL_FUZZ",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_REPAIR_STATE_WALK",
+     "T_SALVAGE_RULE",
+     "T_STATIC"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "real",
+   "sha": "ed460bbafe3",
+   "what": "ed460bbafe RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_FIFTEEN_BARS_LEFT: the repair record and its transitions in t",
+   "all": {
+    "touched": 35,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_ONBOARDED_SET",
+     "T_ONBOARDING_TABLE_OFFLINE",
+     "T_SALVAGE_RULE",
+     "T_STATIC"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "real",
+   "sha": "bc2612d8ace",
+   "what": "bc2612d8ac RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_FIFTEEN_BARS_LEFT: WreckedMachines 0.1.0 build: the onboardin",
+   "all": {
+    "touched": 39,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_REPAIR_STATE_WALK",
+     "T_SALVAGE_RULE"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "real",
+   "sha": "aee3dfb60fd",
+   "what": "aee3dfb60f RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_SEVEN_BARS_LEFT: WreckedMachines: the autoloom line lands (8 ",
+   "all": {
+    "touched": 37,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_REPAIR_STATE_WALK",
+     "T_SALVAGE_RULE"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "real",
+   "sha": "41f3fa53d8b",
+   "what": "41f3fa53d8 RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_SEVEN_BARS_LEFT: WreckedMachines: six more lines land with ju",
+   "all": {
+    "touched": 37,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_REPAIR_STATE_WALK",
+     "T_SALVAGE_RULE"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "real",
+   "sha": "33d048147c8",
+   "what": "33d048147c RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_SEVEN_BARS_LEFT: WreckedMachines: seven more lines land with ",
+   "all": {
+    "touched": 37,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_REPAIR_STATE_WALK",
+     "T_SALVAGE_RULE"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "real",
+   "sha": "2ca0b7e5fb5",
+   "what": "2ca0b7e5fb RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_SEVEN_BARS_LEFT_RUN_TWO: WreckedMachines: a Kludged level kee",
+   "all": {
+    "touched": 35,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_ONBOARDED_SET",
+     "T_ONBOARDING_TABLE_OFFLINE",
+     "T_SALVAGE_RULE",
+     "T_STATIC"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "real",
+   "sha": "80e07db4323",
+   "what": "80e07db432 RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_SEVEN_BARS_LEFT_RUN_TWO: WreckedMachines: the last three line",
+   "all": {
+    "touched": 36,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_REPAIR_STATE_WALK",
+     "T_SALVAGE_RULE",
+     "T_STATIC"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "real",
+   "sha": "1eccd06db0c",
+   "what": "1eccd06db0 RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_SEVEN_BARS_LEFT_RUN_TWO: WreckedMachines: the Kludged fish fa",
+   "all": {
+    "touched": 36,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_REPAIR_STATE_WALK",
+     "T_SALVAGE_RULE",
+     "T_STATIC"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "planted",
+   "sha": "0ece0ab4117",
+   "what": "repair record (kernel) (src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesRepair.cs: member Active)",
+   "all": {
+    "touched": 34,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_ONBOARDED_SET",
+     "T_ONBOARDING_COMPLETE",
+     "T_ONBOARDING_TABLE_OFFLINE",
+     "T_SALVAGE_RULE",
+     "T_STATIC"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "planted",
+   "sha": "70fcd6836ce",
+   "what": "ratios (kernel) (src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs: member Normalize)",
+   "all": {
+    "touched": 35,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_ONBOARDED_SET",
+     "T_ONBOARDING_TABLE_OFFLINE",
+     "T_SALVAGE_RULE",
+     "T_STATIC"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "planted",
+   "sha": "5d6f713ca5c",
+   "what": "repair comp (src/RimMandrake/WreckedMachines/Source/RM_MachineRepair.cs: member CompProperties_WreckedMachine)",
+   "all": {
+    "touched": 32,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LEVEL_NUMBERS",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_ONBOARDED_SET",
+     "T_ONBOARDING_COMPLETE",
+     "T_ONBOARDING_TABLE_OFFLINE",
+     "T_REPAIR_STATE_WALK",
+     "T_SALVAGE_RULE",
+     "T_STATIC"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "planted",
+   "sha": "dafc92f16b9",
+   "what": "repair jobs (src/RimMandrake/WreckedMachines/Source/RM_RepairJobs.cs: member PotentialWorkThingsGlobal)",
+   "all": {
+    "touched": 32,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LEVEL_NUMBERS",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_ONBOARDED_SET",
+     "T_ONBOARDING_COMPLETE",
+     "T_ONBOARDING_TABLE_OFFLINE",
+     "T_REPAIR_STATE_WALK",
+     "T_SALVAGE_RULE",
+     "T_STATIC"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "planted",
+   "sha": "da98e5396ae",
+   "what": "study comp (src/RimMandrake/WreckedMachines/Source/RM_MachineStudy.cs: member PostExposeData)",
+   "all": {
+    "touched": 32,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LEVEL_NUMBERS",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_ONBOARDED_SET",
+     "T_ONBOARDING_COMPLETE",
+     "T_ONBOARDING_TABLE_OFFLINE",
+     "T_REPAIR_STATE_WALK",
+     "T_SALVAGE_RULE",
+     "T_STATIC"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "planted",
+   "sha": "b10c3ac177c",
+   "what": "line def (src/RimMandrake/WreckedMachines/Source/RM_MachineLineDef.cs: member ConfigErrors)",
+   "all": {
+    "touched": 34,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_ONBOARDED_SET",
+     "T_ONBOARDING_TABLE_OFFLINE",
+     "T_REPAIR_STATE_WALK",
+     "T_SALVAGE_RULE",
+     "T_STATIC"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "planted",
+   "sha": "7e689097bb7",
+   "what": "settings and patcher (src/RimMandrake/WreckedMachines/Source/WreckedMachinesMod.cs: member ExposeData)",
+   "all": {
+    "touched": 34,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_ONBOARDED_SET",
+     "T_ONBOARDING_TABLE_OFFLINE",
+     "T_REPAIR_STATE_WALK",
+     "T_SALVAGE_RULE",
+     "T_STATIC"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "planted",
+   "sha": "2390bab899d",
+   "what": "process lists (src/RimMandrake/WreckedMachines/Source/RM_ProcessLists.cs: member Capture)",
+   "all": {
+    "touched": 34,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_ONBOARDED_SET",
+     "T_ONBOARDING_TABLE_OFFLINE",
+     "T_REPAIR_STATE_WALK",
+     "T_SALVAGE_RULE",
+     "T_STATIC"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "planted",
+   "sha": "9af6dbba87a",
+   "what": "ladder and thought worker (src/RimMandrake/WreckedMachines/Source/WreckedMachinesLadder.cs: member RatioFor)",
+   "all": {
+    "touched": 34,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_ONBOARDED_SET",
+     "T_ONBOARDING_TABLE_OFFLINE",
+     "T_REPAIR_STATE_WALK",
+     "T_SALVAGE_RULE",
+     "T_STATIC"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "planted",
+   "sha": "e510b1d0d48",
+   "what": "salvage rule (src/RimMandrake/WreckedMachines/Source/WreckedMachinesSalvage.cs: member GetResult)",
+   "all": {
+    "touched": 32,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LEVEL_NUMBERS",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_ONBOARDED_SET",
+     "T_ONBOARDING_COMPLETE",
+     "T_ONBOARDING_TABLE_OFFLINE",
+     "T_REPAIR_STATE_WALK",
+     "T_SALVAGE_RULE",
+     "T_STATIC"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "planted",
+   "sha": "605a6ecf37a",
+   "what": "proof type (src/RimMandrake/WreckedMachines/Source/RM_WreckedMachinesProof.cs: member Loaded)",
+   "all": {
+    "touched": 32,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LEVEL_NUMBERS",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_ONBOARDED_SET",
+     "T_ONBOARDING_COMPLETE",
+     "T_ONBOARDING_TABLE_OFFLINE",
+     "T_REPAIR_STATE_WALK",
+     "T_SALVAGE_RULE",
+     "T_STATIC"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  },
+  {
+   "kind": "planted",
+   "sha": "ae5a3cdc58f",
+   "what": "one def file (src/RimMandrake/WreckedMachines/Defs/MachineLines/MachineLines_WreckedMachines.xml: def RM_WM_Line_smelter)",
+   "all": {
+    "touched": 36,
+    "of": 43,
+    "unreadable": 0,
+    "untouched_names": [
+     "T_DISTILLATION_LOADS",
+     "T_KERNEL_FUZZ",
+     "T_LINT_DEFS",
+     "T_LINT_PLANTS",
+     "T_REPAIR_STATE_WALK",
+     "T_SALVAGE_RULE",
+     "T_STATIC"
+    ]
+   },
+   "ingame": {
+    "touched": 27,
+    "of": 27,
+    "unreadable": 0,
+    "untouched_names": []
+   }
+  }
+ ],
+ "summary": {
+  "real": {
+   "median_all": 37,
+   "median_ingame": 27,
+   "n": 9
+  },
+  "planted": {
+   "median_all": 34,
+   "median_ingame": 27,
+   "n": 12
+  }
+ }
+}

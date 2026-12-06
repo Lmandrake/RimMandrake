@@ -198,8 +198,8 @@ without them because their scenes are written; those scenes fail in the game unt
   level that draws the Wrecked picture in a lighter shade), so that scene's control cannot pass before it is built.
 - **The stop of the base game's hand-outs** (plan.md, order, step 6; bar `only_by_repair`). Nothing yet keeps a working
   power cell, a working emanator or an Ancient Component out of the reward, loot and trader generators while their lines are
-  on. The scene `sc_no_handouts` also needs one generic bridge function that is not built: run a ThingSetMakerDef or a
-  TraderKindDef's stock N times and list the defs.
+  on. The scene's generator read exists: the bridge function `jawa/thing_set_sample` runs a ThingSetMakerDef or a
+  TraderKindDef's stock N times and lists the defs (`src/RimMandrake/bridgetools/selftest_wreck_reads.py`).
 - **A Refurbished machine taken apart** (rule `R_destroyable`). The Refurbished defs' cost list holds the Ancient Component,
   so the game's refund can give one back. Nothing stops that yet.
 - **The autofarmer's Kludged speed.** The autofarmer has no processor comp, so the speed postfix does not reach it.
