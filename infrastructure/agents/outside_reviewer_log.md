@@ -2502,3 +2502,18 @@ Outcome: CLEAN
 - what: Read both files whole alongside `src/RimMandrake/rimflow/selftest_gemini_lane.py` and `codex_lane.py` (`plan`, `graphics`, `gemini_room`, `gemini_fit`, `after_gemini`, `offer_gemini`). Verified `boundary_check.py` covers 16 of 16 promises, `selftest_gemini_lane.py` passes all 17 tests, `selftest_codex_lane.py` passes 37 of 37, `code_review_status.py check src/RimMandrake/rimflow/gemini_lane.py` reads CLEAN, and `list_dispatch.json` parses cleanly with no `gemini_max_live` override. Marked both files clean. Census now reads `RESULT: 0 left of 2186 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+
+## PREFLIGHT   Sat Dec  5 22:22:46 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`). `./sync` (RC=0), open Kind 1 ticket list (RC=0, 0 open), open Kind 2 ticket list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2186 matched`: `design/specs/2026-12-01-work-router-gemini/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows, 0 missing from `rulings_digest/*.md`), and Kind 5 def audit (135 mods / 3,119 mod XMLs, 0 XML commits since 21:46 PST re-audits) all ran cleanly.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+## SCAN_UNREAD_PIPELINE work-router-gemini boundary (upstream update)   Sat Dec  5 22:22:46 PST 2026
+- files: design/specs/2026-12-01-work-router-gemini/boundary.md
+- result: CLEAN
+- what: Read updated `design/specs/2026-12-01-work-router-gemini/boundary.md` (117 lines) whole alongside `codex_lane.py` (`DRY`, `GEMINI_MAX_LIVE`, `GEMINI_TRIES`, `GRAPHICS_RX`), `list_dispatch.py` (`tick` without `--apply`), `work_router.py` (`replay`), and `selftest_gemini_lane.py`. Verified `boundary_check.py` covers 16 of 16 promises, `selftest_gemini_lane.py` passes all 17 tests, and `code_review_status.py check src/RimMandrake/rimflow/gemini_lane.py` reads CLEAN. Marked clean. Census now reads `RESULT: 0 left of 2186 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
