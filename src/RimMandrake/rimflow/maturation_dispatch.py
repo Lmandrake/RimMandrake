@@ -1962,6 +1962,8 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
                 continue
             put("whole_job_queued", "%s whole job for %s is queued for room (%s); not falling back to Claude" % (
                 qprov, q.get("item"), qwhy))
+            # a named wait, or maturation_autonomy._klass reads "waiting on nothing running" and raises a false stall
+            row["waits_on"] = "the queued %s whole job %s (room: %s)" % (qprov, q.get("item"), qwhy)
             continue
         # If a queued whole job started and finished between ticks (never seen live), synthesize its watch so settle_s
         # and end-reading treat it identically to one observed live.

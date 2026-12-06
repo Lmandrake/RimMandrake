@@ -321,6 +321,11 @@ def t_whole_job_live_and_queued_wait_without_fallback():
            and len(world["whole_sends"]) == 1 and len(world["claude_launches"]) == 0,
            "tick 2 stays queued without second send or Claude fallback (dec=%r klass=%r)"
            % (row2.get("decision"), row2.get("klass")))
+        # a queued whole job is a NAMED wait: a row with no waits_on reads "waiting on nothing running" and, past
+        # stalled_min, raises maturation.stalled (OPS_MATURATION_MOD_STALLED_KHOT_RRON, 2026-12-06: GimmeSomeSlack and
+        # Pyrelands, 16-18 min, a false stall)
+        ok(row2.get("waits_on") and "whole job" in str(row2.get("waits_on")),
+           "a queued whole job names its wait, so it is no stall (waits_on=%r)" % row2.get("waits_on"))
 
         # Tick 3: picked up and running -> tick reads whole job as live run on the mod
         item = world["whole_sends"][0]["item"]
