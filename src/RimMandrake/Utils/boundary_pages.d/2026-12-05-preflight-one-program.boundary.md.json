@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-05-preflight-one-program/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_preflight.py"
+}

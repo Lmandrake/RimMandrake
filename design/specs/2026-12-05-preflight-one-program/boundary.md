@@ -1,0 +1,70 @@
+# BOUNDARY: the preflight, one program for every mod (`preflight.py`), Design Version 0.1.0
+
+Code: `src/RimMandrake/rimflow/preflight.py`. Tests: `src/RimMandrake/rimflow/selftest_preflight.py`, one test of each
+promise's name. Item `RIMMANDRAKE_DIRECTSUN_0_1_0_PREFLIGHT_LOCK_BARS_TEST_TABLE`.
+
+Stage 2 of the Maturation Pipeline checks a mod version's test table before the build starts. Until this page, each mod
+had its own throwaway preflight program beside its version (`design/concepts/<Mod>/version/pilot_throwaway/`): eight
+mods, eight programs. Their common core is the same in each: the table holds the locked bars, each bar names a deciding
+test, each test is real or is owed to the build, the built offline tests pass. This program is that core. Its exit is
+`maturation.read_preflight_exit`: the preflight passes, or each refusal that is left routes to Stage 3.
+
+    python3 src/RimMandrake/rimflow/preflight.py run <Mod> [--write] [--no-run] [--root DIR]
+
+It prints one line per refusal and writes `design/concepts/<Mod>/version/preflight.json` with `--write`. Exit 0: the
+Stage 2 exit passes (no refusal, or each refusal routes to Stage 3). Exit 1: a refusal routes to Stage 1 or Stage 2.
+Exit 2: could not look (no locked bars, no test table, or a file that does not parse). No model, no game.
+
+The table is a mod's design (which test decides which bar). Each mod writes its own table, by hand or by its own
+generator (`design/concepts/DirectSun/version/make_test_table.py`). This program only checks it.
+
+## ACCEPTS (the only inputs this is built for)
+
+- **a-locked-version.** `version/VERSION.json` and `version/locked_bars.json` of the mod's concept folder.
+- **the-common-table.** `version/test_table.json` in the form all eight earlier tables share: `tests` (an object keyed
+  by test id, or a list of objects with `id`), each with `kind`, `stage`, `file`, `reads`, and as needed `entry`,
+  `command`, `new`, `item`, `why_game`, `cheaper_why`, `whole_why`; `bars`, a list with `id`, `decides`, `supports`.
+- **the-concept-beside-it.** `scenes.json`, `record.json` and `version/bars.md` when they exist; a missing one skips its
+  check, and the check says so.
+- **the-ledger.** The item ids of `infrastructure/state/ledger/events/*.jsonl`.
+
+## DOES NOT SURVIVE (not handled)
+
+- **a-mod-own-clause.** A clause that only one mod has (Graffiti's settings count, a ship check's clause routing, the
+  def dump) is not here. A mod that needs one keeps it in its own program beside its version.
+- **a-command-that-is-not-python.** A built offline test whose `command` does not start with `python3 ` is not run; it
+  is refused to Stage 2 with its path to pass (give the row a python3 command).
+- **a-wrong-mapping.** The program does not judge whether a test truly decides its bar. A blind judge (Stages 4 and 5)
+  does.
+- **a-flaky-test.** A built offline test is run once. A red run is a red run.
+
+## PROMISES (each one is owed a test of the same name)
+
+- **a-sound-table-passes.** A table that holds exactly the locked bars, each with a real deciding test, every built
+  offline test green, writes verdict `pass`, and `maturation.read_preflight_exit` reads it as passing.
+- **work-owed-to-the-build-routes-to-stage-three.** A test marked `new`, a live test whose entry is not written yet,
+  and a built offline test that runs red are each one refusal with route `Stage 3`, and the exit passes.
+- **a-table-fault-routes-to-stage-two.** A missing or extra bar, a bar with no deciding test, a named test that the
+  table does not define, a stage that is none of 2, 3, 4-5, 6, 8, a built test whose file or read is not real, a live
+  test with no reason for the game, a scene that decides no bar, and an item that is not in the ledger are each a
+  refusal with route `Stage 2`, and the exit refuses.
+- **a-whole-unit-declaration-is-refused.** A test that declares a folder, `*` or a whole tree with no `whole_why` is a
+  refusal with route `Stage 2` (the rule of `design/specs/2026-12-04-tests-name-their-part/boundary.md`); the same row
+  with `whole_why` passes.
+- **a-design-fault-routes-to-stage-one.** A locked file that no longer hashes to its pin in `bars.md`, an unlocked
+  `VERSION.json`, and a `record.json` evidence path that is not real are each a refusal with route `Stage 1`.
+- **could-not-look-is-not-a-verdict.** No test table, or a table that does not parse, exits 2 and writes nothing.
+- **no-run-is-unmeasured.** With `--no-run` a built offline test is not run; its check reads `unmeasured`, and the
+  verdict is `refuse` with route `Stage 2` (run the preflight with its tests), never `pass`.
+
+## LIMITS
+
+- Each built offline test runs under a hang guard of 3600 s. Danger: a test that hangs holds the preflight run
+  forever. Evidence: the longest run measured on 2026-12-05 is 52 s (`selftest_direct_sun.py`); the C# selftest of
+  Direct Sun took 47 s with its build; 3600 s is more than 10 times either. A run stopped by the guard is
+  `UNMEASURED`, and its refusal says the guard stopped it.
+
+## Offline simulation
+
+Yes: the selftest runs the real program over a hand-made mod in a temporary tree (a fake repository), with planted
+faults. The program reads files and runs commands only; nothing of the game is in it.

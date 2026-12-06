@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""Selftest of preflight.py: one test per promise of design/specs/2026-12-05-preflight-one-program/boundary.md.
+
+Each test builds a hand-made mod in a temporary git tree (a fake repository), runs the real program over it and reads
+the record it writes, through maturation.read_preflight_exit where the exit is the promise. No game, no model.
+
+    python3 src/RimMandrake/rimflow/selftest_preflight.py
+"""
+import copy
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import preflight as PF  # noqa: E402
+import maturation as M  # noqa: E402
+
+MOD = "Mod"
+CON = "design/concepts/Mod"
+FAILS = []
+
+
+def ok(cond, what):
+    print(("ok   " if cond else "FAIL ") + what)
+    if not cond:
+        FAILS.append(what)
+
+
+def write(root, rel, text):
+    p = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(text if isinstance(text, str) else json.dumps(text, indent=1))
+
+
+def git(root, *a):
+    return subprocess.run(["git", "-C", root] + list(a), capture_output=True, text=True, timeout=120).stdout.strip()
+
+
+def table():
+    return {
+        "mod": MOD, "version": "0.1.0",
+        "tests": {
+            "T_OK": {"id": "T_OK", "kind": "offline", "stage": "4-5", "file": "src/Mod/selftest_ok.py",
+                     "command": "python3 src/Mod/selftest_ok.py", "reads": ["src/Mod/A.cs"], "new": False},
+            "sc_a": {"id": "sc_a", "kind": "live_minimal", "stage": "6", "file": "src/Mod/live.py", "entry": "scene_a",
+                     "reads": ["src/Mod/live.py", "src/Mod/A.cs"], "why_game": "a live pawn", "item": "ITEM_A"},
+            "LOOK": {"id": "LOOK", "kind": "look", "stage": "8", "file": None, "reads": []},
+        },
+        "bars": [{"id": "b1", "decides": ["sc_a"], "supports": ["LOOK"]},
+                 {"id": "b2", "decides": ["T_OK"], "supports": []}],
+    }
+
+
+def fixture(tt=None, extra=None):
+    root = tempfile.mkdtemp(prefix="selftest_preflight_")
+    git(root, "init", "-q", "-b", "main")
+    write(root, CON + "/version/VERSION.json", {"mod": MOD, "version": "0.1.0", "state": "locked"})
+    write(root, CON + "/version/locked_bars.json", {"mod": MOD, "version": "0.1.0", "ids": ["b1", "b2"]})
+    write(root, CON + "/scenes.json", {"scenes": [{"id": "sc_a", "kind": "acceptance", "requirement": ["b1"],
+                                                    "entry_point": "src/Mod/live.py::scene_a"}]})
+    write(root, CON + "/record.json", {"inventory": [{"id": "b2", "impl_evidence": ["src/Mod/A.cs"]}]})
+    write(root, "src/Mod/A.cs", "class A {}\n")
+    write(root, "src/Mod/live.py", "def scene_a(s):\n    return 1\n")
+    write(root, "src/Mod/selftest_ok.py", "print('ALL PASS')\n")
+    write(root, "src/Mod/selftest_red.py", "import sys\nprint('1/2 passed')\nsys.exit(1)\n")
+    write(root, "infrastructure/state/ledger/events/BENCH.jsonl", '{"id": "ITEM_A", "event": "file"}\n')
+    blob = subprocess.run(["git", "hash-object", os.path.join(root, CON, "scenes.json")], capture_output=True,
+                          text=True).stdout.strip()
+    write(root, CON + "/version/bars.md", "| file | blob | role |\n|---|---|---|\n| `%s/scenes.json` | `%s` | locked |\n"
+          % (CON, blob))
+    write(root, CON + "/version/test_table.json", tt if tt is not None else table())
+    for rel, text in (extra or {}).items():
+        write(root, rel, text)
+    git(root, "add", "-A", ".")
+    git(root, "-c", "user.email=t@example.invalid", "-c", "user.name=t", "commit", "-q", "-m", "base")
+    return root
+
+
+def run(root, *flags):
+    rc = PF.main(["run", MOD, "--write", "--root", root] + list(flags))
+    pf = None
+    p = os.path.join(root, CON, "version", "preflight.json")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            pf = json.load(f)
+    return rc, pf
+
+
+def routes(pf):
+    return sorted({r["route"] for r in (pf or {}).get("refusals", [])})
+
+
+def has(pf, check, route, words=""):
+    return any(r["check"] == check and r["route"] == route and words in (r["line"] + " " + r["evidence"])
+               for r in (pf or {}).get("refusals", []))
+
+
+def t_a_sound_table_passes():
+    root = fixture()
+    try:
+        rc, pf = run(root)
+        ok(rc == 0 and pf and pf["verdict"] == "pass", "a sound table: verdict pass, exit 0 (rc %s, %s)" % (
+            rc, (pf or {}).get("refusals")))
+        ok(M.read_preflight_exit(root, MOD, "0.1.0")[0], "a sound table: maturation.read_preflight_exit passes")
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def t_work_owed_to_the_build_routes_to_stage_three():
+    tt = table()
+    tt["tests"]["T_NEW"] = {"id": "T_NEW", "kind": "offline", "stage": "4-5", "file": "src/Mod/selftest_new.py",
+                            "reads": ["src/Mod/B.cs"], "new": True, "owed_by": "bundle step 1"}
+    tt["tests"]["T_RED"] = {"id": "T_RED", "kind": "offline", "stage": "4-5", "file": "src/Mod/selftest_red.py",
+                            "command": "python3 src/Mod/selftest_red.py", "reads": ["src/Mod/A.cs"]}
+    tt["tests"]["sc_b"] = {"id": "sc_b", "kind": "live_minimal", "stage": "6", "file": "src/Mod/live.py",
+                           "entry": "scene_b", "reads": ["src/Mod/live.py"], "why_game": "a live map"}
+    tt["bars"][1]["decides"] += ["T_NEW", "T_RED"]
+    tt["bars"][0]["decides"] += ["sc_b"]
+    root = fixture(tt)
+    try:
+        rc, pf = run(root)
+        ok(has(pf, "owed_to_the_build", "Stage 3", "T_NEW"), "a new test: a Stage 3 refusal")
+        ok(has(pf, "offline_green", "Stage 3", "T_RED"), "a red built test: a Stage 3 refusal")
+        ok(has(pf, "entries_written", "Stage 3", "scene_b"), "an unwritten live entry: a Stage 3 refusal")
+        ok(routes(pf) == ["Stage 3"], "only Stage 3 routes (%s)" % routes(pf))
+        ok(rc == 0 and pf["verdict"] == "refuse", "verdict refuse, exit 0 (rc %s)" % rc)
+        ok(M.read_preflight_exit(root, MOD, "0.1.0")[0], "maturation.read_preflight_exit passes Stage 3 refusals")
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def t_a_table_fault_routes_to_stage_two():
+    plants = []
+    t = table(); t["bars"].pop(); plants.append(("bars_complete", "b2", t))
+    t = table(); t["bars"].append({"id": "b9", "decides": ["T_OK"]}); plants.append(("bars_complete", "b9", t))
+    t = table(); t["bars"][0]["decides"] = []; t["bars"][0]["supports"] = ["sc_a"]
+    plants.append(("bars_decided", "b1", t))
+    t = table(); t["bars"][0]["supports"].append("T_NOPE"); plants.append(("bars_decided", "T_NOPE", t))
+    t = table(); t["tests"]["T_OK"]["stage"] = "7"; plants.append(("stages_named", "T_OK", t))
+    t = table(); t["tests"]["T_OK"]["file"] = "src/Mod/selftest_gone.py"; plants.append(("files_real", "T_OK", t))
+    t = table(); t["tests"]["T_OK"]["reads"].append("src/Mod/Gone.cs"); plants.append(("files_real", "Gone.cs", t))
+    t = table(); t["tests"]["sc_a"]["why_game"] = ""; plants.append(("why_game", "sc_a", t))
+    t = table(); t["bars"][0]["decides"] = ["T_OK"]; t["bars"][0]["supports"] = ["LOOK"]
+    plants.append(("scenes_wired", "sc_a", t))
+    t = table(); t["tests"]["sc_a"]["item"] = "ITEM_NOPE"; plants.append(("items_real", "ITEM_NOPE", t))
+    for check, words, tt in plants:
+        root = fixture(tt)
+        try:
+            rc, pf = run(root)
+            ok(has(pf, check, "Stage 2", words) and rc == 1 and not M.read_preflight_exit(root, MOD, "0.1.0")[0],
+               "planted %s (%s): a Stage 2 refusal, exit 1, the exit refuses (rc %s, %s)" % (
+                   check, words, rc, [(r["check"], r["route"]) for r in (pf or {}).get("refusals", [])]))
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
+
+def t_a_whole_unit_declaration_is_refused():
+    tt = table()
+    tt["tests"]["T_OK"]["reads"].append("src/Mod/")
+    root = fixture(tt)
+    try:
+        rc, pf = run(root)
+        ok(has(pf, "parts_named", "Stage 2", "src/Mod"), "a folder read: a Stage 2 refusal (%s)" % routes(pf))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+    tt = copy.deepcopy(tt)
+    tt["tests"]["T_OK"]["whole_why"] = "a lint of every file of the mod"
+    root = fixture(tt)
+    try:
+        rc, pf = run(root)
+        ok(not any(r["check"] == "parts_named" for r in pf.get("refusals", [])), "the same row with whole_why passes")
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def t_a_design_fault_routes_to_stage_one():
+    root = fixture()
+    try:
+        write(root, CON + "/scenes.json", {"scenes": [{"id": "sc_a", "kind": "acceptance", "requirement": ["b1"],
+                                                        "entry_point": "src/Mod/live.py::scene_a", "edited": 1}]})
+        rc, pf = run(root)
+        ok(has(pf, "pins_current", "Stage 1", "scenes.json") and rc == 1, "a moved pin: a Stage 1 refusal (%s)" % routes(pf))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+    root = fixture(extra={CON + "/version/VERSION.json": {"mod": MOD, "version": "0.1.0", "state": "open"}})
+    try:
+        rc, pf = run(root)
+        ok(has(pf, "version_locked", "Stage 1"), "an unlocked version: a Stage 1 refusal (%s)" % routes(pf))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+    root = fixture(extra={CON + "/record.json": {"inventory": [{"id": "b2", "impl_evidence": ["src/Mod/Gone.cs"]}]}})
+    try:
+        rc, pf = run(root)
+        ok(has(pf, "record_evidence", "Stage 1", "Gone.cs"), "a record path not real: a Stage 1 refusal (%s)" % routes(pf))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def t_could_not_look_is_not_a_verdict():
+    root = fixture()
+    try:
+        os.remove(os.path.join(root, CON, "version", "test_table.json"))
+        rc, pf = run(root)
+        ok(rc == 2 and pf is None, "no table: exit 2, nothing written (rc %s)" % rc)
+        write(root, CON + "/version/test_table.json", "{not json")
+        rc, pf = run(root)
+        ok(rc == 2 and pf is None, "a table that does not parse: exit 2, nothing written (rc %s)" % rc)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def t_no_run_is_unmeasured():
+    root = fixture()
+    try:
+        rc, pf = run(root, "--no-run")
+        c = [x for x in pf["checks"] if x["id"] == "offline_green"][0]
+        ok(c["verdict"] == "unmeasured" and pf["verdict"] == "refuse" and has(pf, "offline_green", "Stage 2"),
+           "--no-run: offline_green unmeasured, verdict refuse, route Stage 2 (%s, %s)" % (c["verdict"], routes(pf)))
+        ok(not M.read_preflight_exit(root, MOD, "0.1.0")[0], "--no-run: the exit refuses")
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def main():
+    for c in (t_a_sound_table_passes, t_work_owed_to_the_build_routes_to_stage_three,
+              t_a_table_fault_routes_to_stage_two, t_a_whole_unit_declaration_is_refused,
+              t_a_design_fault_routes_to_stage_one, t_could_not_look_is_not_a_verdict, t_no_run_is_unmeasured):
+        c()
+    print("%s: %d failed" % ("FAIL" if FAILS else "ALL PASS", len(FAILS)))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
