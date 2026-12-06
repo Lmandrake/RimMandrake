@@ -55,14 +55,20 @@ namespace RimMandrake.WreckedMachines
             return sb.ToString().TrimEnd('\n');
         }
 
-        public static string Projects()
+        public static string Projects() => ProjectRows(null);
+
+        /// <summary>Project rows from a fresh research tab's getter, including its Harmony filters.</summary>
+        public static string VisibleProjects() => ProjectRows(new MainTabWindow_Research().VisibleResearchProjects);
+
+        private static string ProjectRows(List<ResearchProjectDef> visible)
         {
             var sb = new StringBuilder();
             foreach (RM_MachineLineDef l in RM_MachineLines.All)
                 for (int step = 1; step <= 2; step++)
                 {
                     ResearchProjectDef p = RM_MachineLines.ProjectFor(l, step);
-                    if (p != null) sb.Append("PROJECT ").Append(p.defName).Append(" | line ").Append(l.key).Append(" | step ").Append(step).Append('\n');
+                    if (p != null && (visible == null || visible.Contains(p)))
+                        sb.Append("PROJECT ").Append(p.defName).Append(" | line ").Append(l.key).Append(" | step ").Append(step).Append('\n');
                 }
             return sb.ToString().TrimEnd('\n');
         }

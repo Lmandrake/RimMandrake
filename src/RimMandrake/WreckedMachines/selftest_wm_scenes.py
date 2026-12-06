@@ -291,6 +291,7 @@ def stalls(mod):
 
 
 PLANTS = [
+    ('    visible = _proof(t, "VisibleProjects")', '    visible = _proof(t, "Projects")', "project_visibility"),
     # (old, new, the check that must go red)
     ('            START_MARK(t, "sc_repair_on_machine")\n', '            START_MARK(t, "sc_repair_on_machine")\n            _finish_first(t, "autoloom")\n',
      "no_forbidden"),
@@ -308,8 +309,29 @@ PLANTS = [
 ]
 
 
+def project_visibility(mod):
+    """Project definitions still exist when the research tab hides them."""
+    from suite import TestContext
+
+    class ResearchSession(FakeSession):
+        def answer(self, method, args):
+            if method == "VisibleProjects":
+                return "" if self.line_off else FakeSession.answer(self, "Projects", args)
+            return FakeSession.answer(self, method, args)
+
+    session = ResearchSession(True)
+    t = TestContext(session)
+    session.line_off = False
+    on = mod._reads(t, ("autoloom",))["autoloom"]["projects"]
+    session.line_off = True
+    off = mod._reads(t, ("autoloom",))["autoloom"]["projects"]
+    if len(on) != 2 or off or len(mod._projects(t, "autoloom")) != 2:
+        return ["project_visibility: visible projects on %s, off %s, want two then none with both defs still loaded" % (on, off)]
+    return []
+
+
 def checks(mod):
-    return structure(mod) + fakes(mod) + stalls(mod) + text_scene(mod)
+    return structure(mod) + fakes(mod) + stalls(mod) + text_scene(mod) + project_visibility(mod)
 
 
 def main(argv):

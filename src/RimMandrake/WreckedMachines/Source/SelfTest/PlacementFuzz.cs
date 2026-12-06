@@ -57,6 +57,24 @@ namespace RimMandrake.WreckedMachines.SelfTest
                 int seed = seed0 + c; var r = new Random(seed); WreckedFuzz.Cases++;
                 try
                 {
+                    if (c == 0)
+                    {
+                        var single = new[] { new RM_WreckedMachinesPlacement.Candidate { line = "smelter", on = true, weight = 1 } };
+                        var shipped = RM_WreckedMachinesPlacement.Rules.Shipped;
+                        Check(RM_WreckedMachinesPlacement.PlanFor(0, true, true, single, shipped, () => 0.1).ordinaryWreck == "smelter",
+                            "draw 0.1 must place the ordinary wreck at the shipped chance");
+                        Check(RM_WreckedMachinesPlacement.PlanFor(0, true, true, single, shipped, () => 0.3).ordinaryWreck == null,
+                            "draw 0.3 must leave the ordinary map empty at the shipped chance");
+                        var disabled = shipped;
+                        disabled.ordinaryMapChance = 0;
+                        disabled.wrecksPerRuinMapMin = disabled.wrecksPerRuinMapMax = 0;
+                        Check(RM_WreckedMachinesPlacement.PlacementList(single, true, true, disabled)
+                                .SequenceEqual(new[] { new KeyValuePair<string, string>(RM_WreckedMachinesPlacement.ComponentRow, "ruin") }),
+                            "zero wreck counts and chance must leave only the component in the placement list");
+                        disabled.componentChancePerRuinMap = 0;
+                        Check(RM_WreckedMachinesPlacement.PlacementList(single, true, true, disabled).Count == 0,
+                            "zero component chance must also remove the component from the placement list");
+                    }
                     var table = Table(r);
                     var rules = Rules(r);
                     var norm = RM_WreckedMachinesPlacement.Normalize(rules);
@@ -99,13 +117,13 @@ namespace RimMandrake.WreckedMachines.SelfTest
                             if (plan.ordinaryWreck != null) OrdinaryWrecks++;
                         }
                         // the proof's placement list is the plan's reach, read from the switches now
-                        var list = RM_WreckedMachinesPlacement.PlacementList(table, inRuins, onOrdinary);
+                        var list = RM_WreckedMachinesPlacement.PlacementList(table, inRuins, onOrdinary, rules);
                         var ruinRows = new HashSet<string>(list.Where(x => x.Value == "ruin").Select(x => x.Key));
                         var ordRows = new HashSet<string>(list.Where(x => x.Value == "ordinary").Select(x => x.Key));
-                        var wantRuin = inRuins ? new HashSet<string>(eligible) : new HashSet<string>();
-                        if (inRuins && eligible.Count > 0) wantRuin.Add(RM_WreckedMachinesPlacement.ComponentRow);
+                        var wantRuin = inRuins && norm.wrecksPerRuinMapMax > 0 ? new HashSet<string>(eligible) : new HashSet<string>();
+                        if (inRuins && eligible.Count > 0 && norm.componentChancePerRuinMap > 0) wantRuin.Add(RM_WreckedMachinesPlacement.ComponentRow);
                         Check(ruinRows.SetEquals(wantRuin), $"placement list ruin rows [{string.Join(",", ruinRows)}], want [{string.Join(",", wantRuin)}]");
-                        Check(ordRows.SetEquals(onOrdinary ? eligible : new HashSet<string>()), $"placement list ordinary rows [{string.Join(",", ordRows)}]");
+                        Check(ordRows.SetEquals(onOrdinary && norm.ordinaryMapChance > 0 ? eligible : new HashSet<string>()), $"placement list ordinary rows [{string.Join(",", ordRows)}]");
                     }
                     // the picks follow the weights: two eligible lines, weights a and b, the share of the first near a/(a+b)
                     if (c % 50 == 0)

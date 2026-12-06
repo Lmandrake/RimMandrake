@@ -76,17 +76,19 @@ namespace RimMandrake.WreckedMachines.SelfTest
                         // anywhere a config can land, including hand-edited nonsense
                         float w = i % 4 == 0 ? F(r, 0f, 0.05f) : F(r, -1f, 3f), k = i % 4 == 0 ? F(r, 0.05f, 0.6f) : F(r, -1f, 3f), rf = i % 4 == 0 ? F(r, 0.3f, 0.95f) : F(r, -1f, 3f);
                         var l = RM_WreckedMachinesKernel.Normalize(w, k, rf);
-                        Check(l.wrecked >= 0f && l.wrecked <= l.kludged && l.kludged <= l.refurbished, $"ladder not ordered: {l.wrecked} {l.kludged} {l.refurbished} from {w} {k} {rf}");
+                        Check(l.wrecked >= 0f && l.wrecked <= l.kludged && l.kludged < l.refurbished, $"ladder not ordered: {l.wrecked} {l.kludged} {l.refurbished} from {w} {k} {rf}");
                         Check(l.refurbished < 1f && l.refurbished <= 0.95f, $"refurbished {l.refurbished} reaches the original");
                         Check(l.kludged <= 0.6f && l.wrecked <= 0.05f, "a ratio left its slider range");
                         Check(RM_WreckedMachinesKernel.RatioFor(3, l) == 1f, "the original is not exactly 1");
                         for (int g = 0; g < 3; g++) Check(RM_WreckedMachinesKernel.RatioFor(g, l) <= RM_WreckedMachinesKernel.RatioFor(g + 1, l), $"grade {g} is above grade {g + 1}");
                         Check(RM_WreckedMachinesKernel.RatioFor(2, l) < RM_WreckedMachinesKernel.RatioFor(3, l), "refurbished reaches the original");
                         Check(RM_WreckedMachinesKernel.RatioFor(0, l) == l.wrecked && RM_WreckedMachinesKernel.RatioFor(1, l) == l.kludged && RM_WreckedMachinesKernel.RatioFor(2, l) == l.refurbished, "RatioFor mixes grades");
-                        bool inRange = w >= 0 && w <= 0.05f && k >= 0.05f && k <= 0.6f && rf >= 0.3f && rf <= 0.95f && k <= rf && w <= k;
+                        bool inRange = w >= 0 && w <= 0.05f && k >= 0.05f && k <= 0.6f && rf >= 0.3f && rf <= 0.95f && k < rf && w <= k;
                         if (inRange) Check(l.wrecked == w && l.kludged == k && l.refurbished == rf, "an in-range, ordered config was altered");
                         else if (k > rf && k <= 0.6f && rf >= 0.3f && rf <= 0.95f) Inverted++;
                     }
+                    var overlap = RM_WreckedMachinesKernel.Normalize(0.001f, 0.6f, 0.3f);
+                    Check(overlap.kludged < overlap.refurbished, "overlapping sliders made Kludged as capable as Refurbished");
                     var d = RM_WreckedMachinesKernel.Normalize(0.001f, 0.2f, 0.75f);
                     Check(d.wrecked == 0.001f && d.kludged == 0.2f && d.refurbished == 0.75f, "the shipped defaults are altered by Normalize");
                 }

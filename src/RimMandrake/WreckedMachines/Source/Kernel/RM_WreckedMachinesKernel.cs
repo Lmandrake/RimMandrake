@@ -17,14 +17,17 @@ namespace RimMandrake.WreckedMachines
         /// <summary>The settings sliders stop here; nothing the player (or a hand-edited config) sets may reach the original's 1.0.</summary>
         public const float WreckedMax = 0.05f, KludgedMax = 0.6f, RefurbishedMax = 0.95f;
 
+        private const float RepairRatioGap = 0.01f;
+
         public struct Ladder { public float wrecked, kludged, refurbished; }
 
-        /// <summary>The ratios the ladder actually uses: each held inside its slider's range and ordered wrecked &lt;= kludged &lt;= refurbished,
+        /// <summary>The ratios the ladder actually uses: each held inside its slider's range and ordered wrecked &lt;= kludged &lt; refurbished,
         /// so a stale or hand-edited config can never invert the ladder or reach the original.</summary>
         public static Ladder Normalize(float wrecked, float kludged, float refurbished)
         {
-            float r = Clamp(refurbished, 0f, RefurbishedMax);
-            float k = Math.Min(Clamp(kludged, 0f, KludgedMax), r);
+            float r = Clamp(float.IsNaN(refurbished) ? 0.75f : refurbished, RepairRatioGap, RefurbishedMax);
+            float k = Clamp(float.IsNaN(kludged) ? 0.2f : kludged, 0f, KludgedMax);
+            if (k >= r) k = r - RepairRatioGap;
             float w = Math.Min(Clamp(wrecked, 0f, WreckedMax), k);
             return new Ladder { wrecked = w, kludged = k, refurbished = r };
         }

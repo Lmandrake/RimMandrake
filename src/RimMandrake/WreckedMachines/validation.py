@@ -408,6 +408,7 @@ def tier_shapes_static(t):
 #                            one per ancient machine, the 18 factory machines, the power cell and the emanator
 #   Settings()               "SETTING <field> | value <v> | shipped <v>"   every Mod Settings field
 #   Projects()               "PROJECT <defName> | line <line> | step <1|2>"  the two restoration projects of each machine
+#   VisibleProjects()        same rows as Projects(), filtered by a fresh research tab
 #   Level(<thingId>)         "LEVEL <Wrecked|Kludged|Refurbished|none> | line <line> | def <def>"
 #   Repair(<thingId>)        "REPAIR <none|ordered|working> | next <level> | delivered <def>:<n>,... | work <done>/<total>"
 #   SignalLog()              "SIGNAL <thingId> | from <level> | to <level> | tick <t>"  every level-changed signal since load
@@ -1616,9 +1617,18 @@ def scene_levels_under_settings(t):
                             a, s = abs(read[(key, lvl)] or 0), abs(st["shipped"][(key, lvl)] or 0)
                             if (v == bounds[f][0] and not a < s) or (v == bounds[f][1] and not a > s):
                                 bad.append("%s=%s: %s %s reads %s against shipped %s" % (f, v, key, lvl, a, s))
-                    # one setting at a time, the other at its shipped value: left at 0.6, kludgedRatio would pull
-                    # Kludged up to equal refurbishedRatio 0.3 (Normalize keeps Kludged <= Refurbished; run2 2026-11-27)
                     _setting(t, "set", f, st["old"][f])
+                for f, value in zip(fields, ("0.6", "0.3")):
+                    if not _setting(t, "set", f, value).get("success"):
+                        raise ExpectationFailed("could not set overlapping level ratios")
+                if not _apply(t):
+                    raise ExpectationFailed("could not apply overlapping level ratios")
+                t.wait_ticks(5)
+                read = {k: _level_reading(t, k[0], tid) for k, tid in st["ids"].items()}
+                for key in ("smelter", "powercell"):
+                    if not order_holds(read, key):
+                        bad.append("overlapping ratios 0.6/0.3: %s reads %s" %
+                                   (key, [read[(key, lvl)] for lvl in ("wrecked", "kludged", "refurbished", "original")]))
             finally:
                 for f in fields:
                     _setting(t, "set", f, st["old"][f])
@@ -2012,11 +2022,12 @@ def scene_marks_agree(t):
 # --------------------------------------------------------------------------- Mod Settings
 
 def _reads(t, keys):
+    visible = _proof(t, "VisibleProjects")
     out = {}
     for k in keys:
         m = _line(t, _machines(t), k)
         out[k] = {"on": m.get("on"), "menu": _menu_visible(t, m.get("original") or ORIGINAL.get(k)),
-                  "projects": [p for _, p in _projects(t, k)]}
+                  "projects": sorted(p["_word"] for p in visible if p["_verb"] == "PROJECT" and p.get("line") == k)}
     out["_gen"] = sorted(d for d in _sample(t, "thingSetMaker", "MapGen_AncientComplexRoomLoot_Default", 50)
                          if d in (ORIGINAL["powercell"],))
     out["_place"] = sorted(p["_word"] for p in _proof(t, "Placement") if p["_verb"] == "PLACE")
@@ -2039,6 +2050,9 @@ def scene_switch_machine_off(t):
                             for i, (k, lvl) in enumerate((("autoloom", "wrecked"), ("autoloom", "kludged"),
                                                           ("powercell", "wrecked"), ("powercell", "kludged")))]
             st["r"] = [_reads(t, keys)]
+            want = sorted(p for _, p in _projects(t, "autoloom"))
+            if len(want) != 2 or st["r"][0]["autoloom"]["projects"] != want:
+                raise ExpectationFailed("start: the research tab does not show the autoloom's two projects")
             START_MARK(t, "sc_switch_machine_off")
     with t.component("lines_off_give_machines_back"):
         if _live(t):

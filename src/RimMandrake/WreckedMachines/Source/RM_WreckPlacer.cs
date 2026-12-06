@@ -145,13 +145,22 @@ namespace RimMandrake.WreckedMachines
             bool Fits(IntVec3 c)
             {
                 if (!inner.Contains(c) || !GenSpawn.CanSpawnAt(def, c, map, rot, false)) return false;
-                foreach (IntVec3 f in GenAdj.OccupiedRect(c, rot, def.size))
+                CellRect footprint = GenAdj.OccupiedRect(c, rot, def.size);
+                foreach (IntVec3 f in footprint)
                 {
                     if (!f.InBounds(map) || !f.Standable(map) || f.GetEdifice(map) != null || f.GetTerrain(map).IsWater) return false;
                     if (f.Roofed(map) && f.GetRoof(map).isThickRoof) return false;
                 }
                 foreach (IntVec3 p in colonists) if (p.InHorDistOf(c, d.clearOfColonists)) return false;
-                return map.reachability.CanReachMapEdge(c, walk);
+                if (!map.reachability.CanReachMapEdge(c, walk)) return false;
+
+                // Leave one guaranteed patch beyond the footprint, where spawning the wreck cannot wipe it.
+                ThingDef rubble = ThingDefOf.Filth_RubbleBuilding;
+                foreach (IntVec3 nearby in GenRadial.RadialCellsAround(c, d.rubbleRadius, false))
+                    if (!footprint.Contains(nearby) && nearby.InBounds(map) && nearby.Standable(map)
+                        && (nearby.GetFirstThing(map, rubble) != null || FilthMaker.TryMakeFilth(nearby, map, rubble)))
+                        return true;
+                return false;
             }
             if (!CellFinderLoose.TryGetRandomCellWith(Fits, map, 2000, out IntVec3 cell)) return;
             GenSpawn.Spawn(ThingMaker.MakeThing(def), cell, map, rot);
@@ -163,7 +172,8 @@ namespace RimMandrake.WreckedMachines
         /// <summary>The proof's placement list: "PLACE <def> | where <ruin|ordinary>", read from the switches now.</summary>
         public static IEnumerable<string> PlacementLines()
         {
-            foreach (var row in RM_WreckedMachinesPlacement.PlacementList(Table(), WreckedMachinesSettings.placeInRuins, WreckedMachinesSettings.placeOnOrdinaryMaps))
+            foreach (var row in RM_WreckedMachinesPlacement.PlacementList(Table(), WreckedMachinesSettings.placeInRuins, WreckedMachinesSettings.placeOnOrdinaryMaps,
+                Rules(RM_WM_PlacementDef.Current)))
             {
                 string def = row.Key == RM_WreckedMachinesPlacement.ComponentRow ? row.Key : WreckOf(row.Key)?.defName;
                 if (def != null) yield return "PLACE " + def + " | where " + row.Value;

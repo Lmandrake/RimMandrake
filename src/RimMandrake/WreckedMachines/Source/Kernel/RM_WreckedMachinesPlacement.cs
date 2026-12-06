@@ -119,19 +119,22 @@ namespace RimMandrake.WreckedMachines
         }
 
         /// <summary>What map generation may place now, read from the switches: (row, "ruin"|"ordinary") for each eligible line, and
-        /// the Ancient Component in ruins. The proof type's Placement() prints it with each line's Wrecked def.</summary>
-        public static List<KeyValuePair<string, string>> PlacementList(IList<Candidate> table, bool placeInRuins, bool placeOnOrdinaryMaps)
+        /// the Ancient Component in ruins, where the effective counts and chances permit placement.</summary>
+        public static List<KeyValuePair<string, string>> PlacementList(IList<Candidate> table, bool placeInRuins, bool placeOnOrdinaryMaps, Rules rules)
         {
+            Rules r = Normalize(rules);
+            bool ruinWrecks = placeInRuins && r.wrecksPerRuinMapMax > 0;
+            bool ordinaryWreck = placeOnOrdinaryMaps && r.ordinaryMapChance > 0;
             var rows = new List<KeyValuePair<string, string>>();
             bool any = false;
             foreach (Candidate c in table)
             {
                 if (!Eligible(c)) continue;
                 any = true;
-                if (placeInRuins) rows.Add(new KeyValuePair<string, string>(c.line, "ruin"));
-                if (placeOnOrdinaryMaps) rows.Add(new KeyValuePair<string, string>(c.line, "ordinary"));
+                if (ruinWrecks) rows.Add(new KeyValuePair<string, string>(c.line, "ruin"));
+                if (ordinaryWreck) rows.Add(new KeyValuePair<string, string>(c.line, "ordinary"));
             }
-            if (placeInRuins && any) rows.Add(new KeyValuePair<string, string>(ComponentRow, "ruin"));
+            if (placeInRuins && any && r.componentChancePerRuinMap > 0) rows.Add(new KeyValuePair<string, string>(ComponentRow, "ruin"));
             return rows;
         }
 

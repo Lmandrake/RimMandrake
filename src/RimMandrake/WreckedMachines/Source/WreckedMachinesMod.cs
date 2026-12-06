@@ -271,13 +271,13 @@ namespace RimMandrake.WreckedMachines
                 wreckedRatio = list.Slider(wreckedRatio, 0f, 0.05f);
                 list.Gap();
 
-                list.Label("Kludged capability: " + kludgedRatio.ToString("0.00") + "x of the original");
+                list.Label("Kludged capability: " + Ladder.kludged.ToString("0.00") + "x of the original");
                 kludgedRatio = list.Slider(kludgedRatio, 0.05f, 0.6f);
                 list.Gap();
 
                 list.Label("Refurbished capability: " + refurbishedRatio.ToString("0.00") + "x of the original");
                 refurbishedRatio = list.Slider(refurbishedRatio, 0.3f, 0.95f);
-                if (kludgedRatio > refurbishedRatio) kludgedRatio = refurbishedRatio;
+                kludgedRatio = Ladder.kludged;
                 list.Label("Applies to power output (salvaged power cells), mood (salvaged emanators) "
                     + "and the work speed of factory machines.");
                 list.CheckboxLabeled(

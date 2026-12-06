@@ -13,15 +13,15 @@
   "test_blob": "8fc35ab495221aa2f9f5f6d16e9742fd296ddad0"
  },
  "T_KERNEL_FUZZ": {
-  "at": "2026-12-06T04:22:40Z",
+  "at": "2026-12-06T04:31:27Z",
   "command": "python3 src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py",
   "file": "src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py",
-  "last": "wreckedmachines fuzz: 26000 cases, 384100 steps, 0.75s total -> FAILED",
-  "patch": "--- a/src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesPlacement.cs\n+++ b/src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesPlacement.cs\n@@ -107,7 +107,6 @@\n             if (Pick(table, 0) < 0) return plan;\n             if (ruinRooms > 0)\n             {\n-                if (!placeInRuins) return plan;\n                 int n = r.wrecksPerRuinMapMin + (int)Math.Floor(rand() * (r.wrecksPerRuinMapMax - r.wrecksPerRuinMapMin + 1));\n                 n = Math.Min(Math.Min(n, r.wrecksPerRuinMapMax), ruinRooms);\n                 for (int i = 0; i < n; i++) plan.ruinWrecks.Add(table[Pick(table, rand())].line);\n",
+  "last": "wreckedmachines fuzz: 26000 cases, 419983 steps, 0.89s total -> FAILED",
+  "patch": "--- a/src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesPlacement.cs\n+++ b/src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesPlacement.cs\n@@ -114,7 +114,7 @@\n                 if (rand() < r.componentChancePerRuinMap) plan.components = 1;\n                 return plan;\n             }\n-            if (placeOnOrdinaryMaps && rand() < r.ordinaryMapChance) plan.ordinaryWreck = table[Pick(table, rand())].line;\n+            if (placeOnOrdinaryMaps && r.ordinaryMapChance >= 1 && rand() < r.ordinaryMapChance) plan.ordinaryWreck = table[Pick(table, rand())].line;\n             return plan;\n         }\n \n",
   "patch_files": [
    "src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesPlacement.cs"
   ],
-  "patch_sha": "f913927fe63cf762",
+  "patch_sha": "02eb6cc9360c4c06",
   "rc": 1,
   "test_blob": "1c1eb6085d337ad0a3166420aec08c56fce607a0"
  },

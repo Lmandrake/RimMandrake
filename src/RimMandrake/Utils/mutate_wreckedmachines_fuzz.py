@@ -14,10 +14,11 @@ from mutate_explosivegrowth_fuzz import run_mutations  # noqa: E402
 # Equivalent mutant (not listed): dropping the Wrecked early return in EmanatorStage - min(grade - 1, top) is already -1 for grade 0.
 KERNEL = "src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs"
 MUTATIONS = [
-    ("refurbished can reach the original", "float r = Clamp(refurbished, 0f, RefurbishedMax);", "float r = Math.Max(0f, refurbished);"),
-    ("refurbished below zero", "float r = Clamp(refurbished, 0f, RefurbishedMax);", "float r = Math.Min(refurbished, RefurbishedMax);"),
-    ("kludged may exceed refurbished", "float k = Math.Min(Clamp(kludged, 0f, KludgedMax), r);", "float k = Clamp(kludged, 0f, KludgedMax);"),
-    ("kludged slider range ignored", "float k = Math.Min(Clamp(kludged, 0f, KludgedMax), r);", "float k = Math.Min(Math.Max(0f, kludged), r);"),
+    ("refurbished can reach the original", "float r = Clamp(float.IsNaN(refurbished) ? 0.75f : refurbished, RepairRatioGap, RefurbishedMax);", "float r = Math.Max(RepairRatioGap, refurbished);"),
+    ("refurbished below zero", "float r = Clamp(float.IsNaN(refurbished) ? 0.75f : refurbished, RepairRatioGap, RefurbishedMax);", "float r = Math.Min(refurbished, RefurbishedMax);"),
+    ("kludged may exceed refurbished", "if (k >= r) k = r - RepairRatioGap;", ""),
+    ("kludged may equal refurbished", "if (k >= r) k = r - RepairRatioGap;", "if (k >= r) k = r;"),
+    ("kludged slider range ignored", "float k = Clamp(float.IsNaN(kludged) ? 0.2f : kludged, 0f, KludgedMax);", "float k = Math.Max(0f, kludged);"),
     ("wrecked may exceed kludged", "float w = Math.Min(Clamp(wrecked, 0f, WreckedMax), k);", "float w = Clamp(wrecked, 0f, WreckedMax);"),
     ("wrecked slider range ignored", "float w = Math.Min(Clamp(wrecked, 0f, WreckedMax), k);", "float w = Math.Min(Math.Max(0f, wrecked), k);"),
     ("refurbished max 1.0", "RefurbishedMax = 0.95f", "RefurbishedMax = 1f"),
