@@ -43,7 +43,9 @@ Record each act with its provenance (`CLAUDE.md` §Owner authority on the ledger
 A worker that you launch logs `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`, with your text in `--why`.
 
 ## Effort
-Each turn starts at low effort. Invoke `effort-medium` after your first line, and `effort-high` at a hard problem.
+The Conductor window starts each turn at medium effort: its launch lines carry that level (`WINDOWS` in
+`src/RimMandrake/rimflow/effort.py`). Invoke `effort-high` at a hard problem. If the session reads low, invoke
+`effort-medium` after your first line.
 BENCH is your seat's alias; pass `--seat CONDUCTOR`.
 
 ## Cards

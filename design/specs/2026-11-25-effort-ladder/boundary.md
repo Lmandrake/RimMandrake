@@ -89,8 +89,13 @@ The card of 2026-11-25 ("a Fable run on stuck work: High") still holds for these
 - **a-hard-fable-run-starts-high.** `level(model, hard=True)` is at least high. The ladder's step to Fable 5.2 and a
   Test Pilot sitting state high. A Fable launch with no hard mark states low.
 - **the-window-launch-lines-state-their-level.** The Conductor's tile line (`install_wt_seat_profiles.py`, seat BENCH),
-  its in-tile relaunch (`seat_restart.relaunch_argv`) and the Dispatcher's recovery of a Fable window carry
-  `--effort low`. The Messenger's tile line carries `--effort low`. An Opus tile line carries `--effort high`.
+  its in-tile relaunch (`seat_restart.relaunch_argv`) and the Dispatcher's recovery of the Conductor window carry
+  `--effort medium`. The Dispatcher's recovery of any other Fable window carries `--effort low`. The Messenger's tile
+  line carries `--effort low`. An Opus tile line carries `--effort high`.
+- **the-conductor-window-is-medium.** The Conductor window is a named exception at medium, under its seat name `bench`
+  and its role name `conductor` (`WINDOWS` in `effort.py`). The owner, 2026-12-05, in the Conductor window: "I said to
+  make this window's default effort medium from now on". A Fable helper has no window and starts at low. A hard launch
+  in the Conductor window starts at high.
 - **the-effort-skills-set-their-level.** `skills/effort-high`, `skills/effort-medium` and `skills/effort-low` each set
   `effort:` in their frontmatter to the level of their name, are linked in `.claude/skills/`, and say that they are for
   Fable 5.2 runs only.

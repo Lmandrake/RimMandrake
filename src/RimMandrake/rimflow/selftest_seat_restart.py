@@ -1545,9 +1545,12 @@ def test_g1_bench_relaunch_argv_is_the_conductor_wake():
           "G1 BENCH relaunch: --name/--remote-control CONDUCTOR, --model fable (%s)" % argv[:-1])
     import install_wt_seat_profiles as W
     launch = W.LAUNCH.format(script=W.BOUNDED.format(home=BCLONE), label="CONDUCTOR", model="fable",
-                             effort=W.EF.level("fable"))
+                             effort=W.seat_effort("BENCH"))
     launch = [x.strip("'") for x in launch.split()]
     check(argv[:-1] == launch, "G1 BENCH relaunch argv is the WT profile's own LAUNCH line (%s vs %s)" % (argv[:-1], launch))
+    check(argv[argv.index("--effort") + 1] == "medium",
+          "G1 BENCH relaunch: the Conductor window restarts at medium, the owner's order of 2026-12-05 (%s)"
+          % argv[argv.index("--effort") + 1])
     p = argv[-1]
     check("Conductor" in p and "seat_restart.py wake --seat CONDUCTOR" in p and "doorbell" not in p
           and "status report" in p and "v3" not in p,

@@ -1276,9 +1276,11 @@ def relaunch_argv(seat, cfg, why="ticket ended", gen=None):
     kind = cfg.get("kind") or "doorbell"
     if kind == "conductor" and stop_reason:
         kind, why = "conductor_stop", stop_reason
-    return [BOUNDED.format(clone=cfg["clone"]), "--dangerously-skip-permissions", "--name", label,
-            "--model", cfg.get("model") or "sonnet"] + EF.effort_args(cfg.get("model") or "sonnet") + ["--remote-control", label,
-            PROMPTS[kind].format(seat=seat, why=why, gen=" --gen %s" % gen if gen else "")]
+    window = seat.lower() if seat.lower() in EF.WINDOWS else None    # the tile's own level (seat_effort's rule)
+    return ([BOUNDED.format(clone=cfg["clone"]), "--dangerously-skip-permissions", "--name", label,
+             "--model", cfg.get("model") or "sonnet"] + EF.effort_args(cfg.get("model") or "sonnet", window=window)
+            + ["--remote-control", label,
+               PROMPTS[kind].format(seat=seat, why=why, gen=" --gen %s" % gen if gen else "")])
 
 
 def fallback_argv(seat, machine=None):

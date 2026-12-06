@@ -109,6 +109,23 @@ def t_the_messenger_window_is_low():
                                                                                            r.stderr[-300:]))
 
 
+def t_the_conductor_window_is_medium():
+    """The owner, 2026-12-05: the Conductor window's default effort is medium. The tile line and the in-tile relaunch
+    both read it from WINDOWS, so a restart cannot drop the window back to Fable's low."""
+    try:
+        got = (EF.level("fable", window="bench"), EF.effort_args("claude-fable-5-2", window="conductor"))
+    except Exception as e:      # noqa: BLE001  the parent's table has no such window: red, not a crash
+        got = repr(e)
+    check("the Conductor window reads medium under both of its names (the seat BENCH, the role Conductor)",
+          got == ("medium", ["--effort", "medium"]), got)
+    check("a Fable helper with no window still starts at low", EF.level("claude-fable-5-2") == "low")
+    try:
+        hard = EF.level("fable", hard=True, window="conductor")
+    except Exception as e:      # noqa: BLE001
+        hard = repr(e)
+    check("a hard launch in the Conductor window starts at high", hard == "high", hard)
+
+
 def t_a_hard_fable_run_starts_high():
     try:
         got = [EF.level(m, hard=True) for m in ("claude-fable-5-2", "opus", "sonnet")]
@@ -143,16 +160,22 @@ def t_the_window_launch_lines_state_their_level():
         tiles = {s: eff(W.launch_line(s).split()) for s in ("BENCH", "MESSENGER", "HESTIA")}
     except Exception as e:      # noqa: BLE001  the parent has no launch_line: red, not a crash
         tiles = repr(e)
-    check("the tile lines: Conductor low, Messenger low, an Opus tile high",
-          tiles == {"BENCH": "low", "MESSENGER": "low", "HESTIA": "high"}, tiles)
+    check("the tile lines: Conductor medium, Messenger low, an Opus tile high",
+          tiles == {"BENCH": "medium", "MESSENGER": "low", "HESTIA": "high"}, tiles)
     cfg = {"session_name": "CONDUCTOR", "clone": TMP, "model": "fable", "kind": "conductor"}
     with patch.object(SR, "hard_stop_reason", lambda: None):
         argv = SR.relaunch_argv("BENCH", cfg)
-    check("the Conductor's in-tile relaunch carries --effort low", eff(argv) == "low", argv)
+    check("the Conductor's in-tile relaunch carries --effort medium", eff(argv) == "medium", argv)
     seen = []
     DP.recover({"clone": TMP, "seat": "BENCH", "session_name": "CONDUCTOR", "model": "claude-fable-5-2"}, SID, "wake",
                runner=lambda argv, **k: seen.append(argv) or subprocess.CompletedProcess(argv, 0, "", ""))
-    check("the Dispatcher's recovery of a Fable window carries --effort low", seen and eff(seen[0]) == "low", seen)
+    check("the Dispatcher's recovery of the Conductor window carries --effort medium",
+          seen and eff(seen[0]) == "medium", seen)
+    seen.clear()
+    DP.recover({"clone": TMP, "seat": "Y", "session_name": "Y", "model": "claude-fable-5-2"}, SID, "wake",
+               runner=lambda argv, **k: seen.append(argv) or subprocess.CompletedProcess(argv, 0, "", ""))
+    check("the Dispatcher's recovery of any other Fable window carries --effort low",
+          seen and eff(seen[0]) == "low", seen)
     seen.clear()
     DP.recover({"clone": TMP, "seat": "X", "session_name": "X", "model": "opus"}, SID, "wake",
                runner=lambda argv, **k: seen.append(argv) or subprocess.CompletedProcess(argv, 0, "", ""))
@@ -497,7 +520,8 @@ def t_a_ladder_step_spends_no_counted_run():
 
 
 def main():
-    for t in (t_one_table_fable_low_others_high, t_the_messenger_window_is_low, t_a_hard_fable_run_starts_high,
+    for t in (t_one_table_fable_low_others_high, t_the_messenger_window_is_low, t_the_conductor_window_is_medium,
+              t_a_hard_fable_run_starts_high,
               t_the_window_launch_lines_state_their_level, t_the_effort_skills_set_their_level,
               t_a_launch_without_effort_is_red, t_every_launch_in_this_tree_states_effort,
               t_the_detached_record_keeps_effort, t_the_one_launcher_adds_a_forgotten_effort,
