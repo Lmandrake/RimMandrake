@@ -1477,6 +1477,41 @@ def t_a_refusal_is_a_record_of_the_refusal_contract():
     return missing_key and empty_would_pass
 
 
+def t_a_refusal_still_malformed_after_the_reask_is_set_aside():
+    """A fault of form never stops the work (standing_rulings.md §A fault of form is repaired where it is found). Measured
+    2026-12-06: the WreckedMachines blind look (rm-card-look-wreckedmachines-1-5ab5bc1e58df) returned 25 refusals; after the
+    one re-ask 4 still quoted too few words of their evidence, and the whole loop stopped as a real stop, losing 21 sound
+    refusals. A refusal still malformed after the re-ask is set aside with its form errors (refusals_set_aside, it binds
+    nothing) and the look goes on with the sound ones; when no sound refusal is left it refuses as before."""
+    root, sha, tt = _make_mod_repo()
+    crit = {"B1": "B1: works cleanly", "B2": "B2: stays quiet"}
+
+    def look(n_good):
+        def runner(packet, launch, attempt, retry_errors):
+            v = _valid_refusal(sha)
+            bad = _valid_refusal(sha, clause="B2", crit_text="B2: stays quiet")["refusals"][0]
+            bad.pop("would_pass")
+            v["refusals"] = v["refusals"][:n_good] + [bad]
+            return {"verdict_obj": v, "usage": {"input_tokens": 100, "output_tokens": 10}}
+        try:
+            return JB.run_look(
+                root, {"mod": MOD, "kind": "code_fix", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1", "B2"],
+                "roles/code_review.md", crit, runner, test_table=tt,
+                given_builder=lambda pkt: {"sha": sha, "criteria": crit,
+                                           "inputs": {"src/RimMandrake/TestMod/Kernel.cs": None}, "root": pkt["room"]})
+        except JB.Refused as exc:
+            return {"refused": str(exc)}
+    kept = look(1)
+    lone = look(0)
+    aside = kept.get("refusals_set_aside") or []
+    return ok(kept.get("verdict") == "REFUSE" and len(kept.get("refusals") or []) == 1
+              and len(aside) == 1 and aside[0]["refusal"]["clause"] == "B2"
+              and any("would_pass" in e for e in aside[0]["form_errors"])
+              and "malformed judge verdict after re-ask" in lone.get("refused", ""),
+              "a-refusal-still-malformed-after-the-reask-is-set-aside: kept %d, set aside %d; a verdict of malformed "
+              "refusals only still refuses (%s)" % (len(kept.get("refusals") or []), len(aside), lone.get("refused", lone)))
+
+
 def t_an_untested_briefs_refusal_starts_no_fix():
     root, sha, tt = _make_mod_repo()
     exchanged = []
@@ -3812,6 +3847,7 @@ def main(argv=None):
              t_the_judges_unit_gets_a_clean_environment,
              t_the_verdict_is_sealed_before_any_exchange,
              t_a_refusal_is_a_record_of_the_refusal_contract,
+             t_a_refusal_still_malformed_after_the_reask_is_set_aside,
              t_an_untested_briefs_refusal_starts_no_fix,
              t_a_verdict_names_what_it_judged,
              t_a_picture_look_counts_on_the_build_that_it_saw,

@@ -1021,6 +1021,41 @@ def has_sealed_look(sha, paths=None, root=REPO, mod=None):
 
 
 # ------------------------------------------------------------------ the main look orchestrator
+_REFUSAL_AT = re.compile(r"^refusal (\d+)\b")
+
+
+def set_aside_malformed(verdict_obj, errs, given, validate=None):
+    """A fault of form never stops the work (standing_rulings.md §A fault of form is repaired where it is found). After
+    the one re-ask, a refusal that is still malformed is set aside with its form errors: it binds nothing and stays on
+    the record (refusals_set_aside). -> (verdict, set_aside, errs left). Nothing is set aside, and every error stays,
+    when an error names no refusal (the verdict's own shape) or when no well-formed refusal would be left (WreckedMachines
+    blind look of 2026-12-06: 4 of 25 refusals quoted too few words, and the stop lost the 21 sound ones)."""
+    validate = validate or validate_verdict
+    refs = (verdict_obj or {}).get("refusals") if isinstance(verdict_obj, dict) else None
+    if not isinstance(refs, list):
+        return verdict_obj, [], errs
+    by = {}
+    for e in errs:
+        m = _REFUSAL_AT.match(str(e))
+        if not m or int(m.group(1)) >= len(refs):
+            return verdict_obj, [], errs
+        by.setdefault(int(m.group(1)), []).append(str(e))
+    keep = [r for i, r in enumerate(refs) if i not in by]
+    if not keep:
+        return verdict_obj, [], errs
+    out = dict(verdict_obj, refusals=keep)
+    aside_clauses = {str(refs[i].get("clause") or "") for i in by if isinstance(refs[i], dict)}
+    left = []
+    for e in validate(out, given):      # a set-aside clause is undecided this round: its coverage error is expected
+        m = re.match(r"^coverage: clauses neither passed nor refused: (.*)$", str(e))
+        if m and {c.strip() for c in m.group(1).split(",")} <= aside_clauses:
+            continue
+        left.append(e)
+    if left:
+        return verdict_obj, [], errs
+    return out, [{"refusal": refs[i], "form_errors": by[i]} for i in sorted(by)], []
+
+
 def run_look(
     root,
     req,
@@ -1189,6 +1224,7 @@ def run_look(
             errs = validate_verdict(verdict_obj, given)
             reasked = False
             reask_spend = 0
+            set_aside = []
             if errs:
                 reasked = True
                 res2 = judge_runner(packet=packet, launch=launch, attempt=attempt, retry_errors=errs)
@@ -1211,6 +1247,8 @@ def run_look(
                     if stopped_rec is None:
                         continue
                     return stopped_rec
+                if errs:
+                    verdict_obj, set_aside, errs = set_aside_malformed(verdict_obj, errs, given)
                 if errs:
                     _book(spend_tokens + reask_spend, look_id, True)
                     raise Refused("malformed judge verdict after re-ask: %s" % "; ".join(errs[:4]))
@@ -1247,6 +1285,7 @@ def run_look(
                 "refusals": verdict_obj.get("refusals") or [],
                 "passed": verdict_obj.get("passed") or [],
                 "reasked_for_contract": reasked,
+                "refusals_set_aside": set_aside,
                 "calibration_status": calibration_status,
                 "starts_fix": starts_fix,
                 "holds_card": holds_card,

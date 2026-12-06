@@ -336,6 +336,11 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   Each Problem of a REFUSE holds the fields that `refusal_contract.py check` requires (`would_pass`, `smallest_fix`,
   `criterion_verdict` among them) and the key of the fault (line item, input or scene id, class of the observed
   result); a refusal that lacks one is refused and the judge is asked once more.
+- **a-refusal-still-malformed-after-the-reask-is-set-aside.**
+  After that one re-ask, a refusal that is still malformed is set aside with its form errors (`refusals_set_aside` on
+  the look record; it binds nothing, and its clause is undecided this round), and the look goes on with the
+  well-formed refusals. The look still stops, as before, when an error names no refusal or no well-formed refusal is
+  left.
 - **an-untested-brief's-refusal-starts-no-fix.**
   The refusal of a look whose brief is not CALIBRATED is stored and shown; it starts no fixer and no neutral fixer,
   and it holds no card.
