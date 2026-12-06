@@ -1,0 +1,126 @@
+{
+ "scenes": [
+  {
+   "id": "sc_command_yard",
+   "kind": "acceptance",
+   "requirement": [
+    "two_beasts",
+    "trained_command",
+    "clear_trees",
+    "dig_pit",
+    "refused_at_drag",
+    "given_up"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/UtilityCreatures/validation.py::sc_command_yard",
+   "entry_point_item": "RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS",
+   "start": [
+    "A disposable save on the UtilityCreatures small list (FlowWorks, every DLC), on a map whose ground suits both species: a stand of trees of known kinds and count, a matched second stand, an open soil plot with room for two matched pit footprints, natural rock and a stone-tiled floor patch (asserted by state read).",
+    "Tamed by the colony: a digger and a feller that have learned the new trainable, and an untrained digger and feller of the same age (trainable state asserted). A colonist at skill 20 in Plants and in Mining, with a shovel (asserted).",
+    "Every UtilityCreatures setting at its shipped default; FlowWorks' dig-depth setting at its default (asserted)."
+   ],
+   "action": "Capture both species beside a megavole and a muffalo at play zoom. Read the gizmos of each selected animal. Drag the clearing command over the first stand and order the colonist to cut the matched stand; drag the pit footprint for the digger and designate the matched footprint for the colonist. Time both jobs; read wood on the ground and the FlowWorks pit cells, depth and spoil. Drag the clearing over bare ground, a pit footprint over the rock and tile patch, and a command on a downed animal; read the message and the animal's job after each. Start a second clearing, save and load mid-job, read the job. Start a second pit, set the digger's food need low mid-job, read the give-up text and the animal's inspect line, then drag again over the rest.",
+   "expect": "Both species read as animals of their own look; each untrained animal shows no command button and each trained one shows it. The feller fells every tree of the stand one after another and stands free; the wood matches a colonist's cut. The digger leaves every footprint cell a FlowWorks pit cell at the colonist dig depth with its spoil, and stands free. Both finish well before the colonist on the matched job. Each invalid drag shows its reason at once and the animal does not move. The loaded game continues the same clearing. The hungry digger leaves the pit, shows that it gave the command up and why, does not return by itself, and the second drag finishes the pit.",
+   "control": {
+    "case": "The untrained animals receive the same drags through no button (none exists); the colonist's matched jobs run on the same map at the same time; the pit cells are read through FlowWorks' pit state, not the terrain def.",
+    "expect": "No tree falls and no cell is dug without the command; the colonist is clearly slower; a terrain swap without depth or spoil reads as no pit.",
+    "rules_out": "Trees felled or ground changed by something other than the trained command, a speed that is only a colonist's, and a pit that only looks dug."
+   },
+   "restore": "End on the disposable save copy: load the save taken before the scene (scene-begin records it), release the game. Restore first on failure.",
+   "hold": "immediate"
+  },
+  {
+   "id": "sc_left_to_nature",
+   "kind": "acceptance",
+   "requirement": [
+    "digger_nature",
+    "feller_nature",
+    "pen_holds"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/UtilityCreatures/validation.py::sc_left_to_nature",
+   "entry_point_item": "RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS",
+   "start": [
+    "A disposable save on the small list with a safe colony (no threat scheduled, storyteller threats paused by the harness), a home area drawn over part of the open soil, a FlowWorks pit with gravel spoil beside it, natural rock with a smoothed face, and trees of known kinds inside and outside the home area on soil, with sand beside them (asserted by state read).",
+    "Loose: one digger and one feller within reach of all of the above. Penned: a digger on a stone-tiled floor with built walls, a feller in a pen with no tree, and a digger and a feller each in a pen of wild ground with soil and trees (asserted).",
+    "Every UtilityCreatures setting at its shipped default; a snapshot of every cell's terrain, pit depth, rock and plant in the scene (recorded)."
+   ],
+   "action": "Advance the clock on the safe map until each loose animal has acted on its own several times, or until the scene's budget of game days ends. Diff the cells against the snapshot. For each changed cell read its inspect line, and read each animal's inspect line. Repeat the advance on the same save with each nature setting off.",
+   "expect": "The loose digger's new pits lie only outside the home area; it mines natural rock in or out of the home area; it raises a pit with spoil near it by a level. The loose feller fells trees in and out of the home area and leaves saplings only of kinds it felled, only on soil where they grow, never on sand. Each changed cell names the animal that changed it, and each animal names its last own act. The animals in the tiled and treeless pens change nothing; the animals in the wild-ground pens change only their pens. With a nature off, that species changes nothing.",
+   "control": {
+    "case": "The same advance with both nature settings off, and the diff of cells that no animal could reach.",
+    "expect": "No cell changes by the animals; ordinary plant spread and weather changes carry no animal's name.",
+    "rules_out": "Changes made by ordinary plant spread, weather or colonists being read as the animals' nature."
+   },
+   "restore": "End on the disposable save copy: load the save taken before the scene (scene-begin records it), release the game. Restore first on failure.",
+   "hold": "immediate"
+  },
+  {
+   "id": "sc_whole_season",
+   "kind": "acceptance",
+   "requirement": [
+    "whole_utility"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/UtilityCreatures/validation.py::sc_whole_season",
+   "entry_point_item": "RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS",
+   "start": [
+    "A keeper save on the small list with a trained digger and a trained feller, both loose, a stand of trees, open soil inside and outside the home area, natural rock, an old pit with spoil and two pens, every setting at its shipped default and nothing locked (asserted).",
+    "A grid key (grid_key.md) naming each place to look at and its cells."
+   ],
+   "action": "Drag a clearing, then a pit; advance the clock while both natures act; save and load in the middle of the pit; let a need interrupt a command and drag it again; then give the second order of the main commands, pit first, then clearing; advance again. Diff the cells against the start and read every sign.",
+   "expect": "Both commands finish before and after the reload, the given-up command finishes on its second drag, both natures act on both sides of the reload within their bounds, and every changed cell is the work of a command or carries the name of the animal whose nature made it.",
+   "control": {
+    "case": "The second order of the commands after the reload is compared with the first order before it.",
+    "expect": "The same outcome in the same kind of time.",
+    "rules_out": "A cycle that works only in a fresh game, or only in one order of the commands."
+   },
+   "restore": "End on the disposable save copy: load the save taken before the scene (scene-begin records it), release the game. Restore first on failure.",
+   "hold": "immediate"
+  }
+ ],
+ "showcases": [
+  {
+   "id": "the_big_jobs",
+   "scenes": [
+    "sc_command_yard"
+   ],
+   "exercises": [
+    "inv_two_new_species",
+    "inv_training_directs",
+    "inv_drag_command_one_area",
+    "inv_cutter_ordered_cut",
+    "inv_digger_ordered_pit",
+    "inv_exceptional_at_task",
+    "inv_refuse_at_click",
+    "inv_interrupted_dropped"
+   ],
+   "source": [
+    "CONDUCTOR:1796537674258581929"
+   ],
+   "decision": "d_flagship_the_big_jobs"
+  },
+  {
+   "id": "left_to_its_nature",
+   "scenes": [
+    "sc_left_to_nature"
+   ],
+   "exercises": [
+    "inv_digger_own_digging",
+    "inv_digger_backfills",
+    "inv_cutter_own_behaviour",
+    "inv_feller_replants",
+    "inv_pen_contains_habit"
+   ]
+  }
+ ],
+ "coverage_rest": [
+  {
+   "capability": "inv_mod_settings",
+   "by": [
+    "settings"
+   ],
+   "why": "Each switch is decided offline against the shipped rules and by one state read of the settings page; no showcase is needed to see a switch."
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+  "lines": {
+    "tick_cost": {
+      "status": "applicable"
+    },
+    "long_stall": {
+      "status": "applicable"
+    },
+    "latency": {
+      "status": "applicable"
+    },
+    "memory": {
+      "status": "applicable",
+      "evidence_mode": "compressed",
+      "establishes": "Compare saved size and heap growth with both species tamed and a command in progress, across a save and a load. Long-duration stability stays inferred."
+    },
+    "load_time": {
+      "status": "applicable"
+    },
+    "save_size": {
+      "status": "applicable",
+      "evidence_mode": "compressed",
+      "establishes": "Compare saved size and heap growth with both species tamed and a command in progress, across a save and a load. Long-duration stability stays inferred."
+    },
+    "save_compat": {
+      "status": "applicable"
+    },
+    "load_order": {
+      "status": "applicable"
+    },
+    "log": {
+      "status": "applicable"
+    },
+    "mod_settings": {
+      "status": "applicable"
+    },
+    "multiplayer": {
+      "status": "applicable"
+    },
+    "art": {
+      "status": "applicable"
+    },
+    "reads_as": {
+      "status": "applicable"
+    },
+    "clickable": {
+      "status": "applicable"
+    },
+    "order_taken": {
+      "status": "applicable"
+    },
+    "motion": {
+      "status": "applicable"
+    },
+    "text": {
+      "status": "applicable"
+    },
+    "dlc": {
+      "status": "applicable"
+    },
+    "worldgen": {
+      "status": "applicable"
+    },
+    "biome_scope": {
+      "status": "applicable"
+    },
+    "flight": {
+      "status": "not_applicable",
+      "evidence": "Neither species flies in the fiction or in the game: the digger burrows and the feller walks (sheet.md, tree.json bars two_beasts, digger_nature, feller_nature)."
+    },
+    "naming": {
+      "status": "applicable"
+    },
+    "test_isolation": {
+      "status": "applicable"
+    }
+  }
+}

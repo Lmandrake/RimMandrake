@@ -262,6 +262,16 @@
     "OWNER:1796520107795814366"
    ],
    "text": "The digger's own rock mining and its filling-back of pits are bounded by the pen only, home area included. Only its own pits stay outside the home area (meta-rule (b)). He picked rock mining with no bound on a card that named its cost, tunnels where he did not choose. In a mountain base, a pen with built walls holds it; a pen cut into rock does not."
+  },
+  {
+   "id": "d_flagship_the_big_jobs",
+   "text": "The flagship, showcase 1, is the_big_jobs: a trained feller clears a stand of trees by one drag and a trained digger digs a pit by one drag, each beside a top-skill colonist on the matched job, with a drag refused for its reason and a command given up at a need in the same yard (scene sc_command_yard).",
+   "source": [
+    "CONDUCTOR:1796537674258581929"
+   ],
+   "speaker": "conductor",
+   "delegated": "evidence-for-ask",
+   "flagship": "the_big_jobs"
   }
  ],
  "asks": [
