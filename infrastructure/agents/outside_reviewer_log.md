@@ -2031,3 +2031,31 @@ Outcome: CLEAN
 - what: Read `game_watch_tick.py` whole against `design/specs/2026-11-24-game-watch-tick/boundary.md` (8 of 8 promises), `selftest_game_watch_tick.py`, and `selftest_free_game_stopped.py`. Verified broken-episode age gating (`STOP_AGE_S=1080`), healthy/blind `blind_since` preservation, free-game idle grace (`IDLE_STOP_S=900`) under `host_guard.instance_env` + `host_guard.held` generation check, emergency stop reporting/log capture/Conductor signal, per-game isolation, switch blocking, and `check` exit codes. Both selftests passed (`8 of 8`, `Ran 7 tests OK`). Marked clean.
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE game_watcher.py   2026-12-05 18:08 PST
+- files: src/RimMandrake/Utils/game_watcher.py
+- result: CLEAN
+- what: Read `game_watcher.py` whole against `design/specs/2026-11-23-bridge-v2-watcher/boundary.md` (10 of 10 promises) and `selftest_game_watcher.py`. Verified fstat+read heartbeat loading, PID/start-time matching, `_state` classification (`ticking`, `paused`, `frames_stopped`, `frame_exceptions`, `stuck_load`, `loading`, `menu`, `no_map`, `could_not_look`), `process_gone`, `_same_episode`/`confirm` two-read confirmation, and CLI exit codes. `selftest_game_watcher.py` passed (`10 checks passed`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE guiding_prose_calibration.py   2026-12-05 18:08 PST
+- files: src/RimMandrake/Utils/guiding_prose_calibration.py
+- result: CLEAN
+- what: Read `guiding_prose_calibration.py` whole against its docstring contract and `selftest_guiding_prose_calibration.py` (no boundary page lists it). Verified the 18 planted cases (10 refuse, 8 pass), whole-word `names()` matcher, thread-safe `ThreadPoolExecutor` over `guiding_prose.read_faults`, and `RM_CALIBRATION_RESULTS` output filtering unrun cases. `selftest_guiding_prose_calibration.py` passed (`PASS: 0 failure(s)`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE pre_design_concepts.py   2026-12-05 18:08 PST
+- files: src/RimMandrake/Utils/pre_design_concepts.py
+- result: CLEAN
+- what: Read `pre_design_concepts.py` whole against `design/specs/2026-11-26-pre-design-concepts/boundary.md` (all promises), `selftest_pre_design_concepts.py`, and `selftest_crystallize_weekly.py`. Verified concept head parsing and validation, `moved_*`/`README.md` filtering, `UNMEASURED` on unreadable stores vs measured 0, `due` ordering and `set_offered` atomic head+Offers updates, and once-per-ISO-week `sweep`. Both selftests passed (`ALL 6 PASS`, `PASS`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE scene_compare.py   2026-12-05 18:08 PST
+- files: src/RimMandrake/Utils/scene_compare.py
+- result: CLEAN
+- what: Read `scene_compare.py` whole against `design/specs/2026-11-24-play-vs-step/boundary.md` (8 of 8 promises) and `selftest_scene_compare.py`. Verified tick-by-tick track/event/end comparison ignoring `WALL` fields, `COULD_NOT_COMPARE` on missing tick ranges or incomplete traces, replay/save/rand refusal checks, `judge_arms` repeatability and counting rules, and comparison-key scoping. `selftest_scene_compare.py` passed (`9 checks passed`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
