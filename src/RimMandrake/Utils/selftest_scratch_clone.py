@@ -100,6 +100,9 @@ def t_github_main_past_a_lagging_mirror_is_landed(work: Path, scr: Path, plant) 
         subprocess.run(["git", "-C", str(scr / n), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty",
                         "-m", f"{n} work"], check=True, env=lag_env)
     sh("git", "-C", str(scr / "lagged"), "push", "-q", str(gh), "HEAD:refs/heads/main")     # on GitHub; the mirror lags
+    # GitHub must also prove a landed ancestor when its main has moved on.
+    github_tip = sh("git", "-C", str(gh), "commit-tree", "HEAD^{tree}", "-p", "HEAD", "-m", "later GitHub work")
+    sh("git", "-C", str(gh), "update-ref", "refs/heads/main", github_tip)
     sr._MIRROR_TIPS = sc._MAIN_PRINTS = None
     sr._TRUE_TIP.clear()
     check("1 commit(s) on no remote" in sc.clone_unlanded(scr / "lagged")[0],
@@ -114,7 +117,7 @@ def t_github_main_past_a_lagging_mirror_is_landed(work: Path, scr: Path, plant) 
     fetch_head.write_bytes(previous_fetch)
     sr._TRUE_TIP.clear()
     check(sc.clone_unlanded(scr / "lagged")[0] == [],
-          f"a commit on GitHub's main past the lagging mirror is landed: {sc.clone_unlanded(scr / 'lagged')}")
+          f"an ancestor of GitHub's main past the lagging mirror is landed: {sc.clone_unlanded(scr / 'lagged')}")
     check("1 commit(s) on no remote" in sc.clone_unlanded(scr / "lagnot")[0],
           f"a commit on no ref of GitHub is still held: {sc.clone_unlanded(scr / 'lagnot')}")
     sh("git", "-C", str(scr / "lagnot"), "update-ref", "refs/remotes/origin/main", "HEAD")
