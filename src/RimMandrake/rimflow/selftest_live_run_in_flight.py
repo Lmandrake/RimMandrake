@@ -7,8 +7,12 @@ read "last firing of rm-metronome.timer is 812 s old (max 600)" while beat 31696
 1000 s) and the beat ended exit 0 at 16:32:13 PST; the ring reopened two items and launched their fixers. The same ring
 hit rm-dispatcher.timer on 2026-11-04 (623 s, max 600). Page: design/specs/2026-12-06-live-line-run-in-flight/boundary.md.
 
-    python3 src/RimMandrake/rimflow/selftest_live_run_in_flight.py
+    python3 src/RimMandrake/rimflow/selftest_live_run_in_flight.py [--at <sha>]
+
+--at <sha> runs the same cases on live_line.py as it stood at that commit (the class guard's replay of the instance:
+`--at 911670796ca5~1` is the code that rang, and goes red).
 """
+import importlib.util
 import json
 import os
 import shutil
@@ -146,9 +150,27 @@ def t_systemd_spans_read(tmp):
         check(got == want, "systemd-spans-read: %r -> %r (got %r)" % (text, want, got))
 
 
+def load_at(sha, tmp):
+    """live_line.py as it stood at commit `sha`, loaded as a module from `tmp`."""
+    src = SP.run(["git", "show", "%s:src/RimMandrake/rimflow/live_line.py" % sha], cwd=HERE, capture_output=True,
+                 text=True, timeout=60, stdin=SP.DEVNULL)
+    if src.returncode != 0:
+        raise SystemExit("--at %s: git show failed: %s" % (sha, src.stderr.strip()))
+    path = os.path.join(tmp, "live_line_at.py")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(src.stdout)
+    spec = importlib.util.spec_from_file_location("live_line_at", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def main():
+    global L
     tmp = tempfile.mkdtemp(prefix="selftest_live_run_in_flight_")
     try:
+        if "--at" in sys.argv:
+            L = load_at(sys.argv[sys.argv.index("--at") + 1], tmp)
         t_a_run_in_flight_within_its_timeout_is_alive(tmp)
         t_a_dead_service_is_judged_as_before(tmp)
         t_a_run_past_its_timeout_is_broken(tmp)
