@@ -2573,3 +2573,10 @@ Outcome: CLEAN
 - what: Made verified_pointer.sync record ok=False, synced_at, rc, and full refusal line in runners.json on non-zero seat_sync exit (cleared on passing sync) and added steve.runner_sync_fail_min + STEVE_RUNNER_SYNC (OPS_STEVE_RUNNER_SYNC_RESTORE, >15 min) piggybacked on SEAT_PROBE. Fresh blind reader caught no-trailing-newline SEAT_PROBE framing bug and VP.guarding/synced_at test gaps; all repaired and bare cuts removed (boundary_check 22/22, selftest_test_budgets PASS, selftest_ops_watch GREEN, selftest_ops_watch_alarm_names PASS, selftest_no_bare_cuts 0 fail).
 - landed: main 080950f5e6c3dc11487c2658ee6cf9d8b8b58c94 + dc7a7bc319c32623c000974d3241ba1bb05cd798
 - machine: nothing
+
+## PREFLIGHT   Sat Dec  5 23:05:41 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `7248392607b`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), and Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 9 left of 2186 matched`: 5 `.py`, 3 `.md`, 1 `.json`) all ran cleanly. Kind 4 `rulings.csv` has 336 BARE rows with 0 missing from `rulings_digest/*.md`; Kind 5 has 8 updated XML files in `SWBestiary` since `40b63f92560`.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
