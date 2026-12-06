@@ -1,5 +1,10 @@
 {
- "root": null,
+ "root": {
+  "text": "Machine Looks dresses the vanilla machines a colony plugs in (heater, wall cooler, production and research benches, televisions, generators, solar panels, turrets) in the four looks of the Gimme Some Slack wiring (Scrapper, Industrial, Modern, Futuristic), so that no basegame cartoon stands beside our art. What vanilla draws on a machine as part of it, such as the battery's charge gauge or a turret's gun, wears the look too, and so do the warning signs that vanilla shows over it (power off, out of fuel, broken down).",
+  "source": "OWNER:1796577305993153938",
+  "speaker": "owner",
+  "note": "Approved by card at 9:10 AM PST 2026-12-06 on ask a_root, option 'Signs wear the look too' (\"Is this the mod? → Signs wear the look too\"): the draft's first Designer line (gauge and gun wear the look) stands; its second line (signs stay vanilla) is reversed by his pick. The battery's own picture stays in Gimme Some Slack (d_battery_stays_gss); its gauge and its signs are this mod's."
+ },
  "root_draft": {
   "text": "Machine Looks dresses the vanilla machines a colony plugs in (heater, wall cooler, production and research benches, televisions, generators, solar panels, turrets) in the four looks of the Gimme Some Slack wiring (Scrapper, Industrial, Modern, Futuristic), so that no basegame cartoon stands beside our art. What vanilla draws on a machine as part of it, such as the battery's charge gauge or a turret's gun, wears the look too; the warning signs that vanilla shows over any building (power off, out of fuel, broken down) stay vanilla.",
   "source": [
@@ -7,7 +12,7 @@
    "OWNER:1796525677039980973"
   ],
   "speaker": "agent",
-  "note": "Stage 1 draft (run rm-role-designer-1796526143), not his approval. Two lines are the Designer's, not his: the gauge and the gun count as part of the machine (an extension of his 2026-12-04 battery words), and the warning signs stay vanilla. The battery's own picture stays in Gimme Some Slack (d_battery_stays_gss); only its gauge is this mod's."
+  "note": "Stage 1 draft (run rm-role-designer-1796526143), not his approval. Two lines are the Designer's, not his: the gauge and the gun count as part of the machine (an extension of his 2026-12-04 battery words), and the warning signs stay vanilla. The battery's own picture stays in Gimme Some Slack (d_battery_stays_gss); only its gauge is this mod's. Superseded by root (his card of 2026-12-06, signs wear the look too)."
  },
  "scope": [
   {
@@ -124,12 +129,22 @@
     "OWNER:1796525764716266320",
     "src/RimMandrake/rimflow/roles/designer.md"
    ]
+  },
+  {
+   "id": "d_signs_follow_the_look",
+   "speaker": "agent",
+   "delegated": "designer: obvious reading of his card, nothing argues against it",
+   "text": "His card puts the warning signs in the look. The reading taken: a sign over a thing that wears one of the four looks (a Machine Looks machine, or a Gimme Some Slack piece such as the battery, by the same cross-mod contract as the gauge) is drawn in that thing's look; a sign over a building that wears no look (vanilla walls, other mods' buildings) stays vanilla. Why: his words name the clash 'basegame cartoons next to our beautiful new versions', and a sign over an unstyled building stands beside no art of ours. Each look's sign keeps the shape and colour cue of vanilla's sign (the red power-off bolt, the fuel can, the spark), so a player still reads one meaning in four looks; that is the answer to the cost his card named ('a player must learn four power-off signs'), to argue at stage 2 if he sees it otherwise. Undo: his word puts every building's signs in the colony's default look, or narrows the signs to Machine Looks machines only.",
+   "source": [
+    "OWNER:1796577305993153938",
+    "OWNER:1796525764716266320"
+   ]
   }
  ],
  "asks": [
   {
    "id": "a_root",
-   "status": "sent",
+   "status": "answered",
    "text": "Is this the mod? Built from your words of 2026-11-20 ('basegame cartoons next to our beautiful new versions') and 2026-12-04 (the battery indicator): «Machine Looks dresses the vanilla machines a colony plugs in (heater, wall cooler, production and research benches, televisions, generators, solar panels, turrets) in the four looks of the Gimme Some Slack wiring (Scrapper, Industrial, Modern, Futuristic), so that no basegame cartoon stands beside our art. What vanilla draws on a machine as part of it, such as the battery's charge gauge or a turret's gun, wears the look too; the warning signs that vanilla shows over any building (power off, out of fuel, broken down) stay vanilla.» Two lines are mine, not yours. First: the look covers what vanilla draws on the machine (the battery's charge gauge, a turret's gun), not only its base picture. Second: the warning signs stay vanilla, because a player reads one power-off sign across every mod's buildings, and four looks would make it four signs. Which: (a) approve as written, (b) approve with your edit, or (c) the warning signs wear the look too?",
    "decision": "the root sentence: does a look cover what vanilla draws on the machine, and where it stops",
    "about": [
@@ -149,6 +164,11 @@
     "by": "rm-judge subagent a236177ca9a7f33f3 (fresh reviewer, not the author)",
     "verdict": "pass",
     "why": "The root is his to approve and stage 1 cannot end without it; quotes, machine list and look names match the sources; it says which two lines are the Designer's; both lines change what gets built (overlay code for gauge and gun tops, and the warning signs). Note: rejecting the first line goes through (b), approve with your edit."
+   },
+   "answer": {
+    "source": "OWNER:1796577305993153938",
+    "byCard": "Is this the mod? → Signs wear the look too",
+    "reading": "(c): approve, with the warning signs over a machine wearing its look too."
    }
   },
   {
@@ -318,6 +338,17 @@
    "scope": "out",
    "source": "OWNER:1796525705636713727",
    "scope_note": "d_fridge_not_now"
+  },
+  {
+   "id": "inv_sign_looks",
+   "text": "The warning signs that vanilla draws over a machine that wears a look (power off, out of fuel, broken down) are drawn in that machine's look instead of vanilla's cartoon.",
+   "impl": "absent",
+   "search_scope": "no MachineLooks folder under src/ (stage 0 search); git grep 'OverlayDrawer' -- src not run as proof of absence beyond that: the mod has no code at all",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796577305993153938",
+   "source": "OWNER:1796577305993153938",
+   "feasibility": "UNREAD: vanilla draws these signs in OverlayDrawer for every building; a look's own sign needs a patch there that reads the thing's look. Stage 3 reads OverlayDrawer in RimSage before it writes the spec."
   }
  ],
  "contradictions": [
@@ -419,7 +450,7 @@
   }
  ],
  "failure_modes": [
-  "The look stops at the base picture: vanilla still draws its own cartoon on top (the battery's yellow bar, a fuel bar, the power-off sign, a turret's gun), so he sees the same clash he named on 2026-12-04 and the base still reads as basegame cartoons beside our art.",
+  "The look stops at the base picture: vanilla still draws its own cartoon on top (the battery's yellow bar, a fuel bar, the power-off sign (now in scope by his 2026-12-06 card), a turret's gun), so he sees the same clash he named on 2026-12-04 and the base still reads as basegame cartoons beside our art.",
   "Two owners for one machine: Gimme Some Slack and Machine Looks (or an ideoligion style and a picked look) both write the one style slot of a machine, so a player picks a look and sees another, or two mods redraw the battery's gauge two different ways.",
   "A first version with nothing new to see: the only finished machine art already ships in Gimme Some Slack, so 0.1.0 either ships no visible change or grows into the whole 250-picture Core set at once, and his walk sees mixed looks across machines that are half dressed."
  ]

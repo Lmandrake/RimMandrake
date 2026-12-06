@@ -8,3 +8,10 @@ Is this the mod? Built from your words of 2026-11-20 ('basegame cartoons next to
 - Review: rm-judge subagent a236177ca9a7f33f3 (fresh reviewer, not the author): pass. The root is his to approve and stage 1 cannot end without it; quotes, machine list and look names match the sources; it says which two lines are the Designer's; both lines change what gets built (overlay code for gauge and gun tops, and the warning signs). Note: rejecting the first line goes through (b), approve with your edit.
 - Struck before sending: a_first_version (his first-version rule answers it; decision d_first_version_whole_root),
   a_battery_home (decisions d_battery_stays_gss, d_indicator_contract_here), a_fridge (decision d_fridge_not_now).
+
+## 2026-12-06, stage 1 (run rm-role-designer-1796577982): ask a_root, answered
+
+His answer, by card at 9:10 AM PST 2026-12-06 (OWNER:1796577305993153938, on RIMMANDRAKE_DESIGN_MACHINE_LOOKS_FIRST_TOUCH_BATTERY_LEADS): "Is this the mod? → Signs wear the look too". The option's text on the card: "Why: no vanilla cartoon at all near our art. Buys a fully consistent look. Costs: four versions of each warning sign to draw, and a player must learn four power-off signs." No words of his own were typed.
+
+- Root approved with the signs line reversed: the warning signs over a machine wear its look too. The first Designer line (the gauge and the gun wear the look) stands.
+- Taken as a delegated reading (d_signs_follow_the_look): a sign follows the look of the thing it stands over; a building with no look keeps vanilla's sign; each look's sign keeps vanilla's shape and colour cue.
