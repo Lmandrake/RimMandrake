@@ -1,5 +1,6 @@
 {
  "aliases": [],
+ "blocked_on": "REFUSAL_NOTHING_COULD_EVER_PASS: the fix chain ends: judge rm-coverage-judge-1796538599 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1796544134 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`); judging stopped on UtilityCreatures (coverage_judge.py release <dir> --why ... grants one more look)",
  "budget": {
   "cap": 4000000,
   "charges": [
@@ -184,10 +185,38 @@
     "ref": "run rm-role-designer-1796539413",
     "stage": 4,
     "tokens": 222908
+   },
+   {
+    "at": "2026-12-06T08:05:42Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796544134",
+    "stage": 5,
+    "tokens": 415406
+   },
+   {
+    "at": "2026-12-06T08:06:52Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796544134",
+    "stage": 5,
+    "tokens": 87641
+   },
+   {
+    "at": "2026-12-06T08:07:15Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796544134-reader",
+    "stage": 5,
+    "tokens": 163156
+   },
+   {
+    "at": "2026-12-06T08:08:38Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796544048",
+    "stage": 5,
+    "tokens": 0
    }
   ],
   "reserve": 60000,
-  "spent": 14482532
+  "spent": 15148735
  },
  "coverage_rounds": [
   {
@@ -240,8 +269,51 @@
    "unplaced": 0,
    "verdict": "not_covered",
    "void_system": null
+  },
+  {
+   "at": "2026-12-06T08:02:14Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": "the fix chain ends: judge rm-coverage-judge-1796538599 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1796544134 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`)",
+   "gaps": 2,
+   "ids": [
+    "digger_nature",
+    "feller_nature",
+    "inv_digger_backfills",
+    "inv_feller_replants"
+   ],
+   "judge": "rm-coverage-judge-1796544134",
+   "judge_fixed": true,
+   "late": [
+    "digger_nature",
+    "inv_digger_backfills"
+   ],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 0,
+   "overturned": 1,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": [
+    "scenes.json"
+   ],
+   "tags": {
+    "unfixed": 2
+   },
+   "tokens": 503047,
+   "tree": "ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "not_covered",
+   "void_system": null
   }
  ],
+ "coverage_stop": {
+  "at": "2026-12-06T08:07:16Z",
+  "why": "the fix chain ends: judge rm-coverage-judge-1796538599 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1796544134 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`)"
+ },
  "history": [
   {
    "at": "2026-11-29T05:49:27Z",
@@ -503,6 +575,30 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 20 scenarios"
+  },
+  {
+   "at": "2026-12-06T08:01:59Z",
+   "stage": 5,
+   "what": "over_budget",
+   "why": "14482532 of 4000000 spent; run rm-role-designer-1796544048 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-12-06T08:02:00Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designer-1796544048, stage 5, budget 3940000"
+  },
+  {
+   "at": "2026-12-06T08:07:16Z",
+   "stage": 5,
+   "what": "coverage_stop",
+   "why": "REFUSAL_NOTHING_COULD_EVER_PASS: the fix chain ends: judge rm-coverage-judge-1796538599 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1796544134 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`); judging stopped on UtilityCreatures (coverage_judge.py release <dir> --why ... grants one more look)"
+  },
+  {
+   "at": "2026-12-06T08:08:38Z",
+   "stage": 5,
+   "what": "retry",
+   "why": "run rm-role-designer-1796544048 result rejected: no result.json (a closing message is not a result)"
   }
  ],
  "item": "RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS",
@@ -767,12 +863,21 @@
    "run": "rm-role-designer-1796539413",
    "stage": 4,
    "summary": "Exam carried, no retake. The exam of run rm-role-designer-1796538162 (20 scenarios, 20/20 right, accept_where_reject_core 0, no challenger misses, control on digger_nature missed e11 and x6) was taken on tree ca963d52 and sheet 5e812cb9, which are still the current inputs: stage 5's coverage judge repaired only scenes.json. exam_retake.py plan read NONE_TOUCHED (20 answers stand); exam_retake.py carry with an empty fresh file restamped the inputs, and exam_retake.py record rewrote exam_reads.json (20 scenarios over 11 leaves). No helper was spawned."
+  },
+  {
+   "at": "2026-12-06T08:08:38Z",
+   "outcome": "rejected",
+   "run": "rm-role-designer-1796544048",
+   "stage": 5,
+   "why": [
+    "no result.json (a closing message is not a result)"
+   ]
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
  "stage": 5,
- "status": "ready",
+ "status": "blocked",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }

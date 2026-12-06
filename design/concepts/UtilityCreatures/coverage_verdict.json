@@ -1,276 +1,635 @@
 {
- "advisory": "the judge fixed scenes.json itself (sc_command_yard: start[1] adds a wild digger and feller and an Animals colonist; action reads the home BiomeDefs' wildAnimals and tames the wild pair; expect asserts one BiomeDef each, ordinary taming, and the art judge against the species sitting; control and rules_out add the roster read against spawn-only defs.; sc_command_yard: start[1] adds an Obedience-only digger and feller and a skill-20 Animals trainer; action reads the Animals tab column, teaches the trainable, and reads gizmos before and after, the megavole included; expect and control assert the column, the teaching and no button on another species.; sc_command_yard: start[0] puts bushes, grass, a crop row, a chunk, a boulder and a wall inside the first stand's drag area; action reads them after the clearing; expect asserts each is unchanged; control and rules_out name 'a clearing that cuts every plant or thing in the area'.; sc_command_yard: the trained feller starts in a fenced pen with the stand outside; action reads where it goes after; expect asserts it leaves, works, and is taken back by vanilla's handlers. sc_whole_season: the feller starts in a wild-ground pen with the stand outside; action and expect assert it leaves for each clearing and is back after each.; sc_command_yard: start[0] draws the home area over part of the digger's footprint; action marks the footprint as part in the home area; expect asserts every cell, home-area cells included, is a pit cell.; sc_command_yard: action sets the FlowWorks dig depth to a value other than its default, drags a one-cell footprint, compares it with the colonist depth at that setting and sets it back; expect and control assert that the depth follows the setting.; sc_command_yard: start[0] places the rock and tile patch beside soil; action drags a footprint over soil that ends on rock and tile and reads every cell; expect asserts that no cell is dug; control and rules_out name 'a footprint accepted in part'.; sc_command_yard: action adds 'then advance with no new drag until the feller is free'; expect asserts that every remaining tree of the second stand falls with no new drag.; sc_left_to_nature: start[0] puts exactly two tree kinds in the loose feller's reach; start[1] gives the feller's wild-ground pen only a third kind; expect asserts each feller's saplings match its own felled kinds; control and rules_out add 'two fellers whose felled kinds do not overlap'.; sc_left_to_nature: start[1] asserts trees, soil and natural rock just outside each pen's fence within reach; expect asserts that no cell outside a fence is changed by a penned animal; control and rules_out add 'a pen that held only because nothing workable lay near it'.; sc_left_to_nature: start[0] adds a second pit with no spoil in reach; expect asserts that the spoil-less pit is never raised and that the heap is used up by the raise; control and rules_out add 'a refill that makes material from nothing'.): its own fix is no pass and no refusal; the next look, a fresh judge that did not make it, checks it as a repair",
- "at": "2026-12-06T06:29:59Z",
+ "advisory": "the judge fixed scenes.json itself (sc_left_to_nature: start[0] puts exactly two tree kinds in the loose feller's reach; start[1] gives the feller's wild-ground pen only a third kind; expect asserts each feller's saplings match its own felled kinds; control and rules_out add 'two fellers whose felled kinds do not overlap'.; sc_left_to_nature: start[0] adds a second pit with no spoil in reach; expect asserts that the spoil-less pit is never raised and that the heap is used up by the raise; control and rules_out add 'a refill that makes material from nothing'.; sc_left_to_nature: start[0] now reads 'a FlowWorks pit with a gravel spoil heap of more spoil than one level's refill takes beside it, and a second FlowWorks pit, also within the digger's reach, with no spoil item near it (the first pit's heap lies beyond the reach of the refill's spoil search from the second pit)'; expect now reads 'the spoil heap beside that pit holds less spoil after the raise than before it (the raise took its spoil from the heap)'.): its own fix is no pass and no refusal; the next look, a fresh judge that did not make it, checks it as a repair",
+ "advisory_gaps": [
+  {
+   "advisory_why": "late: the miss of rm-coverage-judge-1796538599, called serious by the judge, but the second reader did not confirm it a Problem a player would reject; recorded, never a new bar",
+   "bar_kind": "experience",
+   "criterion_by": "second_reader",
+   "criterion_verdict": "sound",
+   "criterion_why": "A digger refilling a pit with nearby spoil is an experience a player can notice, and the refusal correctly finds that 'the heap is used up' fails a correct mod that takes one unit per level; its 'heap holds less spoil' wording is a fair bar that a correct mod can pass.",
+   "evidence": [
+    "scenes.json:44",
+    "scenes.json:49",
+    "tree.json:271"
+   ],
+   "ids": [
+    "digger_nature",
+    "inv_digger_backfills"
+   ],
+   "judge_criterion_verdict": "flawed",
+   "judge_criterion_why": "The intent, that the refill uses real spoil, is sound, but 'used up' and 'no spoil within the digger's reach' as written fail or contradict a correct build.",
+   "judge_fixed": "sc_left_to_nature: start[0] now reads 'a FlowWorks pit with a gravel spoil heap of more spoil than one level's refill takes beside it, and a second FlowWorks pit, also within the digger's reach, with no spoil item near it (the first pit's heap lies beyond the reach of the refill's spoil search from the second pit)'; expect now reads 'the spoil heap beside that pit holds less spoil after the raise than before it (the raise took its spoil from the heap)'.",
+   "judge_said": "changed",
+   "late_confirmed": false,
+   "miss_of": "rm-coverage-judge-1796538599",
+   "new_since": "late",
+   "observed": "Before this judge's edit, expect read 'the spoil heap beside that pit is used up by the raise' and start[0] read 'a second FlowWorks pit with no spoil within the digger's reach'. FlowWorks' fill job (JobDriver_FillInCanal.cs, outside the concept files) fetches 'one unit of the gravel or chunk' per notch. An ordinary heap holds more than one level takes, so a correct digger leaves part of the heap after a one-level raise, and a script that reads 'used up' as 'gone' fails it. 'No spoil within the digger's reach' cannot hold while the first heap is within the loose digger's reach.",
+   "owner_said": false,
+   "promise": "digger_nature: 'fill a pit back in with the spoil that lies near it'; accept: 'fills the pit back a level'",
+   "repair_passage": {
+    "entry": "scene:sc_left_to_nature",
+    "passage": "and the spoil heap beside that pit is used up by the raise"
+   },
+   "return_to": 3,
+   "severity": "problem",
+   "since": "scene:sc_left_to_nature\nand the spoil heap beside that pit is used up by the raise",
+   "smallest_fix": {
+    "attainable": "yes",
+    "cost": "edit",
+    "what": "scenes.json sc_left_to_nature: reword start[0] and expect"
+   },
+   "what": "The g11 repair's new wording would fail a correct mod. It requires a one-level raise to use up the spoil heap, but FlowWorks' refill takes one unit of spoil per level. Its start also says the second pit has 'no spoil within the digger's reach', which contradicts the first pit's heap that must lie within that reach.",
+   "where": "scenes.json sc_left_to_nature start[0], expect",
+   "would_pass": "The expect reads that the heap beside the raised pit holds less spoil after the raise than before it. The start places the second pit within the digger's reach but away from the first heap, with no spoil item near it."
+  }
+ ],
+ "against": "rm-coverage-judge-1796538599",
+ "answered": [
+  {
+   "gid": "g1",
+   "ids": [
+    "two_beasts",
+    "inv_two_new_species"
+   ],
+   "what": "No scene shows either species wild in a home biome or being tamed: sc_command_yard started with the animals already tamed, and nobody named judged the look against the species sitting."
+  },
+  {
+   "gid": "g2",
+   "ids": [
+    "trained_command",
+    "inv_training_directs"
+   ],
+   "what": "The trainable was set learned by script. No handler taught it from the Animals tab, the column was never read, and no other species was checked for the button."
+  },
+  {
+   "gid": "g3",
+   "ids": [
+    "clear_trees",
+    "inv_cutter_ordered_cut"
+   ],
+   "what": "The clearing drag covered only trees, so a clearing that cuts every plant (bushes, grass, crops) or harms rock or walls in the area could not fail."
+  },
+  {
+   "gid": "g4",
+   "ids": [
+    "inv_drag_command_one_area",
+    "inv_cutter_ordered_cut",
+    "clear_trees",
+    "whole_utility"
+   ],
+   "what": "No scene commanded a penned animal. The trained animals in sc_command_yard were not penned, and in sc_whole_season both were 'loose' beside two empty pens. A command that a pen blocks, or an animal that never goes back to its pen, could not fail."
+  },
+  {
+   "gid": "g5",
+   "ids": [
+    "dig_pit",
+    "inv_digger_ordered_pit"
+   ],
+   "what": "The ordered pit footprint never touched the home area, so a digger whose ordered dig reuses its nature's 'outside the home area' filter, and so skips or refuses home-area cells, passed."
+  },
+  {
+   "gid": "g6",
+   "ids": [
+    "dig_pit",
+    "inv_digger_ordered_pit"
+   ],
+   "what": "The ordered pit's depth was read only at FlowWorks' default dig-depth setting. A depth hard-coded to the default passes, though at another setting it digs deeper or shallower than a colonist."
+  },
+  {
+   "gid": "g7",
+   "ids": [
+    "refused_at_drag",
+    "inv_refuse_at_click"
+   ],
+   "what": "The refused pit footprint lay 'over the rock and tile patch' only, so a build that accepts a mixed footprint in part (digs the soil, skips the rock) was never seen."
+  },
+  {
+   "gid": "g8",
+   "ids": [
+    "given_up"
+   ],
+   "what": "The reload check read the job just after load, so a load that keeps the current tree but loses the rest of the dragged area passed."
+  },
+  {
+   "gid": "g10",
+   "ids": [
+    "pen_holds",
+    "inv_pen_contains_habit"
+   ],
+   "what": "The pen scene asserted nothing workable outside the fences. A build that ignores the pen and works any target within a radius passes whenever nothing lies near the pen."
+  }
+ ],
+ "at": "2026-12-06T08:02:14Z",
+ "changed": [
+  "exam",
+  "scene:sc_command_yard",
+  "scene:sc_left_to_nature",
+  "scene:sc_whole_season"
+ ],
  "checklist": [
   {
    "evidence": [
-    "record.json:574",
-    "record.json:144",
-    "record.json:205",
+    "scenes.json:19",
+    "scenes.json:22",
     "scenes.json:23",
-    "tree.json:121"
+    "scenes.json:27",
+    "tree.json:20"
    ],
-   "id": "inv_drag_command_one_area",
+   "id": "two_beasts",
    "parts": [
     {
      "ok": true,
      "scene": "sc_command_yard",
-     "what": "one drag over a stand: every tree felled, then free"
+     "what": "each species is a wildAnimals element of exactly one home BiomeDef, read from live defs"
     },
     {
      "ok": true,
      "scene": "sc_command_yard",
-     "what": "one drag over a footprint: one pit dug, then free"
+     "what": "a wild digger and a wild feller are tamed by ordinary taming"
     },
     {
-     "ok": false,
-     "scene": "",
-     "what": "a penned trained animal takes the drag, leaves its pen and returns (R_COMMAND_LEAVES_PEN)"
+     "ok": true,
+     "scene": "sc_command_yard",
+     "what": "the art judge judges both looks against the species sitting, beside a megavole and a muffalo"
     }
    ]
   },
   {
    "evidence": [
-    "record.json:586",
-    "record.json:49",
+    "scenes.json:19",
+    "scenes.json:23",
+    "scenes.json:27",
+    "record.json:449"
+   ],
+   "id": "inv_two_new_species",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_command_yard",
+     "what": "two species with looks of their own, wild in a home biome, tameable; spawn-only defs ruled out"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:19",
     "scenes.json:22",
-    "tree.json:207",
-    "exam.json:109"
+    "scenes.json:23",
+    "tree.json:63"
    ],
-   "id": "inv_refuse_at_click",
+   "id": "trained_command",
    "parts": [
     {
      "ok": true,
      "scene": "sc_command_yard",
-     "what": "no-tree drag refused with reason, animal does not move"
+     "what": "untrained animals and the megavole show no button; trained ones show it"
     },
     {
      "ok": true,
      "scene": "sc_command_yard",
-     "what": "downed animal refused"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "footprint mixing soil with rock/tile refused whole"
+     "what": "Obedience-only animals show the button after the handler teaches the trainable and not before"
     },
     {
      "ok": true,
-     "scene": "",
-     "what": "asleep, mental state, other faction, unreachable: offline C_ORDER_KERNEL (leaf not live_only)"
+     "scene": "sc_command_yard",
+     "what": "the Animals tab column sits after Obedience and is not offered for the megavole or the muffalo"
     }
    ]
   },
   {
    "evidence": [
-    "record.json:595",
-    "record.json:62",
     "scenes.json:22",
-    "scenes.json:23"
-   ],
-   "id": "inv_interrupted_dropped",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "hunger interrupts; give-up text and inspect line readable"
-    },
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "does not return by itself; second drag finishes"
-    },
-    {
-     "ok": true,
-     "scene": "",
-     "what": "other interruption causes: offline C_ORDER_KERNEL"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "record.json:604",
-    "record.json:75",
-    "scenes.json:24",
-    "tree.json:511"
-   ],
-   "id": "inv_exceptional_at_task",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "much faster than a skill-20 colonist on the matched stand and pit"
-    },
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "very high level from the start: first job beats the top colonist"
-    },
-    {
-     "ok": true,
-     "scene": "",
-     "what": "tuning only: 'at most half the time' (C_SPEED, 'a tuning reading, not a bar'); intended experience 'much faster than a colonist'"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "record.json:613",
-    "record.json:163",
-    "tree.json:170",
-    "scenes.json:23"
-   ],
-   "id": "inv_digger_ordered_pit",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "every footprint cell a FlowWorks pit cell with spoil"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "home-area cells of an ordered footprint dug too"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "depth equals the colonist's at a changed dig-depth setting"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "record.json:625",
-    "record.json:43",
-    "record.json:138",
-    "scenes.json:49",
-    "tree.json:290"
-   ],
-   "id": "inv_digger_own_digging",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "own pits only outside the home area"
-    },
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "mines natural rock, home area included"
-    },
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "each act traced by inspect lines"
-    },
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "nature off: nothing"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "record.json:638",
-    "tree.json:113",
-    "scenes.json:17",
-    "exam.json:136"
-   ],
-   "id": "inv_cutter_ordered_cut",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "every tree in the stand felled one after another, wood as a colonist's"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "non-tree plants, rock and wall in the area untouched"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "penned feller commanded"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "record.json:650",
-    "record.json:246",
-    "scenes.json:49"
-   ],
-   "id": "inv_cutter_own_behaviour",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "fells a nearby tree, home area included"
-    },
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "felled cell names the feller"
-    },
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "nature off: fells nothing"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "record.json:659",
-    "record.json:153",
-    "scenes.json:17",
-    "tree.json:72"
+    "scenes.json:23",
+    "scenes.json:27",
+    "record.json:325"
    ],
    "id": "inv_training_directs",
    "parts": [
     {
      "ok": true,
      "scene": "sc_command_yard",
-     "what": "button follows learned state"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "a handler teaches the trainable from the Animals tab"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "column present for these species only; no button on another species"
+     "what": "the button comes from the new trainable taught by a handler, not from the species or from any training"
     }
    ]
   },
   {
    "evidence": [
-    "record.json:671",
-    "scenes.json:117",
-    "tree.json:437",
-    "floor.json:34"
+    "scenes.json:18",
+    "scenes.json:22",
+    "scenes.json:23",
+    "scenes.json:26",
+    "tree.json:98"
+   ],
+   "id": "clear_trees",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_command_yard",
+     "what": "the feller fells every tree of the dragged stand, wood as from a colonist's cut, then stands free"
+    },
+    {
+     "ok": true,
+     "scene": "sc_command_yard",
+     "what": "the bushes, grass, crop, chunk, boulder and wall in the area stay as they were"
+    },
+    {
+     "ok": true,
+     "scene": "sc_command_yard",
+     "what": "far faster than a skill-20 colonist on the matched stand"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:19",
+    "scenes.json:23",
+    "scenes.json:72",
+    "record.json:324"
+   ],
+   "id": "inv_cutter_ordered_cut",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_command_yard, sc_whole_season",
+     "what": "a penned feller ordered to clear leaves its pen, cuts only trees and goes back to its pen"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:22",
+    "scenes.json:23",
+    "record.json:283"
+   ],
+   "id": "inv_drag_command_one_area",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_command_yard",
+     "what": "one drag covers the whole area and the animal works it to the end, a penned animal included"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:67",
+    "scenes.json:71",
+    "scenes.json:72",
+    "scenes.json:76",
+    "tree.json:453"
+   ],
+   "id": "whole_utility",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_whole_season",
+     "what": "a clearing, a pit, a reload mid-pit, a given-up command dragged again, the second commands in the other order, and both natures acting on both sides of the reload"
+    },
+    {
+     "ok": true,
+     "scene": "sc_whole_season",
+     "what": "the penned feller leaves its pen for each clearing and is back after each"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:18",
+    "scenes.json:20",
+    "scenes.json:22",
+    "scenes.json:23",
+    "scenes.json:26",
+    "tree.json:142"
+   ],
+   "id": "dig_pit",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_command_yard",
+     "what": "every footprint cell, the home-area cells included, is a FlowWorks pit cell with spoil"
+    },
+    {
+     "ok": true,
+     "scene": "sc_command_yard",
+     "what": "at a dig-depth setting other than the default, the depth matches the colonist depth of that setting"
+    },
+    {
+     "ok": true,
+     "scene": "sc_command_yard",
+     "what": "far faster than the shovel colonist on the matched footprint"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:23",
+    "record.json:323"
+   ],
+   "id": "inv_digger_ordered_pit",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_command_yard",
+     "what": "an ordered pit is a real FlowWorks pit at colonist depth, in the home area or not"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:18",
+    "scenes.json:22",
+    "scenes.json:23",
+    "scenes.json:27",
+    "tree.json:192"
+   ],
+   "id": "refused_at_drag",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_command_yard",
+     "what": "a clearing over bare ground and a command on a downed animal: the reason shows at once and the animal does not move"
+    },
+    {
+     "ok": true,
+     "scene": "sc_command_yard",
+     "what": "a footprint over soil that ends on rock and tile is refused whole: no cell is dug"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:23",
+    "scenes.json:27"
+   ],
+   "id": "inv_refuse_at_click",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_command_yard",
+     "what": "the refusal comes at the drag, never as a partial acceptance"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:22",
+    "scenes.json:23",
+    "tree.json:234"
+   ],
+   "id": "given_up",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_command_yard",
+     "what": "a reload mid-clearing continues the same clearing to the last tree with no new drag"
+    },
+    {
+     "ok": true,
+     "scene": "sc_command_yard",
+     "what": "the hungry digger gives up and shows why, does not return by itself, and the second drag finishes the pit"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:23",
+    "scenes.json:72"
+   ],
+   "id": "inv_interrupted_dropped",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_command_yard, sc_whole_season",
+     "what": "an interrupted command is dropped and finishes only on a new drag"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:44",
+    "scenes.json:45",
+    "scenes.json:49",
+    "scenes.json:53",
+    "tree.json:322"
+   ],
+   "id": "feller_nature",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_left_to_nature",
+     "what": "the loose feller fells trees in and out of the home area, and each act is traced to it"
+    },
+    {
+     "ok": true,
+     "scene": "sc_left_to_nature",
+     "what": "saplings appear only on soil where the kind grows, never on sand"
+    },
+    {
+     "ok": true,
+     "scene": "sc_left_to_nature",
+     "what": "the sapling is of a kind that the feller felled, told apart from a fixed kind"
+    },
+    {
+     "ok": false,
+     "scene": "sc_left_to_nature",
+     "what": "the sapling is of a kind that the feller felled, told apart from any tree kind standing nearby (judge-fixed this look, not yet passed)"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:44",
+    "scenes.json:45",
+    "scenes.json:53",
+    "record.json:446"
+   ],
+   "id": "inv_feller_replants",
+   "parts": [
+    {
+     "ok": false,
+     "scene": "sc_left_to_nature",
+     "what": "replanting follows the felled kinds, not a fixed kind or a nearby kind"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:45",
+    "scenes.json:49",
+    "scenes.json:52",
+    "tree.json:372"
+   ],
+   "id": "pen_holds",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_left_to_nature",
+     "what": "the tiled and treeless pens change nothing; the wild-ground pens change only inside the fence"
+    },
+    {
+     "ok": true,
+     "scene": "sc_left_to_nature",
+     "what": "workable trees, soil and rock lie just outside each fence and stay unchanged"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:49",
+    "scenes.json:53",
+    "tree.json:706",
+    "record.json:448"
+   ],
+   "id": "inv_pen_contains_habit",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_left_to_nature, sc_command_yard",
+     "what": "the pen bounds the nature, and a command lifts that bound only for the command"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:44",
+    "scenes.json:49",
+    "scenes.json:52",
+    "tree.json:271"
+   ],
+   "id": "digger_nature",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_left_to_nature",
+     "what": "new pits only outside the home area; rock mined in or out of it; each act traced"
+    },
+    {
+     "ok": true,
+     "scene": "sc_left_to_nature",
+     "what": "the pit with no spoil near it is never raised"
+    },
+    {
+     "ok": false,
+     "scene": "sc_left_to_nature",
+     "what": "the refill's use of the heap is read so that a correct mod passes (the repair's 'used up' and 'no spoil within the digger's reach' fail or contradict a correct mod; judge-fixed this look, not yet passed)"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:44",
+    "scenes.json:49",
+    "record.json:447"
+   ],
+   "id": "inv_digger_backfills",
+   "parts": [
+    {
+     "ok": false,
+     "scene": "sc_left_to_nature",
+     "what": "the refill takes spoil lying near the pit, makes no material from nothing, and is read fairly"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:22",
+    "scenes.json:23",
+    "scenes.json:26",
+    "record.json:286"
+   ],
+   "id": "inv_exceptional_at_task",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_command_yard",
+     "what": "both animals finish well before a skill-20 colonist on the matched jobs"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:19",
+    "scenes.json:23"
+   ],
+   "id": "inv_shovel_for_animals",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_command_yard",
+     "what": "the digger digs FlowWorks pits with spoil without a colonist's shovel, beside a colonist with a shovel"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:23",
+    "record.json:489"
+   ],
+   "id": "inv_standing_area_or_queue",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_command_yard",
+     "what": "the animal works the dragged area and stands free at the end; a refused drag leaves nothing queued"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:49",
+    "record.json:444"
+   ],
+   "id": "inv_digger_own_digging",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_left_to_nature",
+     "what": "the digger's own pits, mining and refills, with its pits only outside the home area"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:49",
+    "record.json:445"
+   ],
+   "id": "inv_cutter_own_behaviour",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_left_to_nature",
+     "what": "the feller's own felling anywhere, traced to it"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:48",
+    "scenes.json:49",
+    "scenes.json:52",
+    "scenes.json:20"
    ],
    "id": "inv_mod_settings",
    "parts": [
     {
      "ok": true,
      "scene": "sc_left_to_nature",
-     "what": "each nature switch off silences that species (refill included)"
-    },
+     "what": "each nature switch off stops that species' own acts; the defaults are read"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "scenes.json:48",
+    "scenes.json:49",
+    "tree.json:416"
+   ],
+   "id": "settings",
+   "parts": [
     {
      "ok": true,
-     "scene": "",
-     "what": "commands off removes the button; all-off game plays clean: offline settings leaf and C_LOG (not live_only)"
-    },
-    {
-     "ok": true,
-     "scene": "",
-     "what": "frequency tuning exists: offline at its ends; the number is tuning"
+     "scene": "sc_left_to_nature",
+     "what": "with a nature off, that species changes nothing on its own"
     }
    ]
   },
@@ -287,562 +646,101 @@
      "what": "out in his words (OWNER:1795854061455867739); not built, so not a unit"
     }
    ]
+  }
+ ],
+ "claims": [
+  {
+   "evidence": "the judge rm-coverage-judge-1796538599 fixed it itself: sc_command_yard: start[1] adds a wild digger and feller and an Animals colonist; action reads the home BiomeDefs' wildAnimals and tames the wild pair; expect asserts one BiomeDef each, ordinary taming, and the art judge against the species sitting; control and rules_out add the roster read against spawn-only defs.",
+   "gap": "g1"
   },
   {
-   "evidence": [
-    "record.json:689",
-    "record.json:37",
-    "sheet.md:31",
-    "scenes.json:23"
-   ],
-   "id": "inv_shovel_for_animals",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "out in his words; the digger digs its pit with no shovel in sc_command_yard"
-    }
-   ]
+   "evidence": "the judge rm-coverage-judge-1796538599 fixed it itself: sc_command_yard: start[1] adds an Obedience-only digger and feller and a skill-20 Animals trainer; action reads the Animals tab column, teaches the trainable, and reads gizmos before and after, the megavole included; expect and control assert the column, the teaching and no button on another species.",
+   "gap": "g2"
   },
   {
-   "evidence": [
-    "record.json:698",
-    "sheet.md:32",
-    "scenes.json:23"
-   ],
-   "id": "inv_standing_area_or_queue",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "out in his words; the give-up step shows no command survives a break"
-    }
-   ]
+   "evidence": "the judge rm-coverage-judge-1796538599 fixed it itself: sc_command_yard: start[0] puts bushes, grass, a crop row, a chunk, a boulder and a wall inside the first stand's drag area; action reads them after the clearing; expect asserts each is unchanged; control and rules_out name 'a clearing that cuts every plant or thing in the area'.",
+   "gap": "g3"
   },
   {
-   "evidence": [
-    "record.json:712",
-    "record.json:126",
-    "record.json:235",
-    "scenes.json:49"
-   ],
-   "id": "inv_feller_replants",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "sapling only where the kind grows, never on sand"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "sapling of the kind THAT feller felled (not fixed or any nearby kind)"
-    },
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "sapling names the feller; plant-spread sapling unnamed"
-    }
-   ]
+   "evidence": "the judge rm-coverage-judge-1796538599 fixed it itself: sc_command_yard: the trained feller starts in a fenced pen with the stand outside; action reads where it goes after; expect asserts it leaves, works, and is taken back by vanilla's handlers. sc_whole_season: the feller starts in a wild-ground pen with the stand outside; action and expect assert it leaves for each clearing and is back after each.",
+   "gap": "g4"
   },
   {
-   "evidence": [
-    "record.json:721",
-    "record.json:126",
-    "scenes.json:43",
-    "scenes.json:49"
-   ],
-   "id": "inv_digger_backfills",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "raises a pit with spoil near it by a level, cell names the digger"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "refill uses the spoil; a pit with no spoil near is never raised"
-    }
-   ]
+   "evidence": "the judge rm-coverage-judge-1796538599 fixed it itself: sc_command_yard: start[0] draws the home area over part of the digger's footprint; action marks the footprint as part in the home area; expect asserts every cell, home-area cells included, is a pit cell.",
+   "gap": "g5"
   },
   {
-   "evidence": [
-    "record.json:730",
-    "record.json:120",
-    "scenes.json:43",
-    "tree.json:390"
-   ],
-   "id": "inv_pen_contains_habit",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "digger on tiled floor with built walls changes nothing"
-    },
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "feller penned away from trees fells nothing"
-    },
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "wild-ground pens change only inside"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "workable targets just outside each fence, so the pen holds and not an empty neighbourhood"
-    }
-   ]
+   "evidence": "the judge rm-coverage-judge-1796538599 fixed it itself: sc_command_yard: action sets the FlowWorks dig depth to a value other than its default, drags a one-cell footprint, compares it with the colonist depth at that setting and sets it back; expect and control assert that the depth follows the setting.",
+   "gap": "g6"
   },
   {
-   "evidence": [
-    "record.json:739",
-    "record.json:132",
-    "scenes.json:17",
-    "tree.json:41"
-   ],
-   "id": "inv_two_new_species",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "a look of its own, captured beside megavole and muffalo"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "wild in one home biome (roster)"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "tamed by ordinary taming"
-    }
-   ]
+   "evidence": "the judge rm-coverage-judge-1796538599 fixed it itself: sc_command_yard: start[0] places the rock and tile patch beside soil; action drags a footprint over soil that ends on rock and tile and reads every cell; expect asserts that no cell is dug; control and rules_out name 'a footprint accepted in part'.",
+   "gap": "g7"
   },
   {
-   "evidence": [
-    "tree.json:21",
-    "tree.json:50",
-    "scenes.json:17",
-    "sheet.md:16",
-    "sheet.md:47"
-   ],
-   "id": "two_beasts",
-   "parts": [
-    {
-     "ok": false,
-     "scene": "",
-     "what": "look of its own judged by the art judge against the species sitting"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "wild in its home biome's wildAnimals and no other"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "can tame each"
-    }
-   ]
+   "evidence": "the judge rm-coverage-judge-1796538599 fixed it itself: sc_command_yard: action adds 'then advance with no new drag until the feller is free'; expect asserts that every remaining tree of the second stand falls with no new drag.",
+   "gap": "g8"
   },
   {
-   "evidence": [
-    "tree.json:64",
-    "tree.json:72",
-    "scenes.json:17",
-    "scenes.json:24"
-   ],
-   "id": "trained_command",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "button only on learned animals of the species"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "trainable learned through a handler on the Animals tab, after Obedience"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "no button on another species (megavole)"
-    }
-   ]
+   "evidence": "the judge rm-coverage-judge-1796538599 fixed it itself: sc_left_to_nature: start[0] puts exactly two tree kinds in the loose feller's reach; start[1] gives the feller's wild-ground pen only a third kind; expect asserts each feller's saplings match its own felled kinds; control and rules_out add 'two fellers whose felled kinds do not overlap'.",
+   "gap": "g9"
   },
   {
-   "evidence": [
-    "tree.json:99",
-    "tree.json:113",
-    "tree.json:121",
-    "scenes.json:23",
-    "exam.json:38",
-    "exam.json:136"
-   ],
-   "id": "clear_trees",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "every tree felled one after another, then free"
-    },
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "far faster than a skill-20 colonist"
-    },
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "wood as a colonist's cut"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "touches nothing else in the drag (bushes, grass, crop, rock, wall)"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "a penned feller commanded"
-    }
-   ]
+   "evidence": "the judge rm-coverage-judge-1796538599 fixed it itself: sc_left_to_nature: start[1] asserts trees, soil and natural rock just outside each pen's fence within reach; expect asserts that no cell outside a fence is changed by a penned animal; control and rules_out add 'a pen that held only because nothing workable lay near it'.",
+   "gap": "g10"
   },
   {
-   "evidence": [
-    "tree.json:143",
-    "tree.json:162",
-    "tree.json:170",
-    "scenes.json:23",
-    "exam.json:52",
-    "exam.json:122"
-   ],
-   "id": "dig_pit",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "every cell a real FlowWorks pit cell with spoil, then free"
-    },
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "far faster than the colonist"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "home-area and outside cells alike"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "as deep as a colonist's dig at a changed dig-depth setting"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "tree.json:193",
-    "tree.json:207",
-    "scenes.json:22",
-    "exam.json:109"
-   ],
-   "id": "refused_at_drag",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "bare-ground clearing refused with reason"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "footprint over soil ending on rock/tile refused whole"
-    },
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "downed animal refused; other conditions offline"
-    },
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "no order left waiting (job read after each)"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "tree.json:235",
-    "tree.json:243",
-    "scenes.json:22",
-    "scenes.json:23",
-    "exam.json:115"
-   ],
-   "id": "given_up",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_command_yard",
-     "what": "hunger interruption: give-up readable, no return, redrag finishes"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "save/load does not interrupt: the whole remaining stand falls with no new drag"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "tree.json:272",
-    "tree.json:299",
-    "scenes.json:43",
-    "scenes.json:49"
-   ],
-   "id": "digger_nature",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "own pit only outside the home area"
-    },
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "mines natural rock"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "fills a pit back with the spoil near it, using that spoil; never a spoil-less pit"
-    },
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "each act traced to the digger"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "tree.json:323",
-    "tree.json:346",
-    "scenes.json:43",
-    "scenes.json:49",
-    "exam.json:87"
-   ],
-   "id": "feller_nature",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "fells a tree near it, wanted or not, home area included"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "sapling of a kind it felled (rules out a fixed kind)"
-    },
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "sapling only where the kind grows"
-    },
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "traced to the feller"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "tree.json:373",
-    "tree.json:387",
-    "tree.json:402",
-    "scenes.json:43",
-    "scenes.json:50"
-   ],
-   "id": "pen_holds",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "tiled/walled digger pen and treeless feller pen: nothing worked"
-    },
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "wild-ground pens slowly change inside"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "nothing outside the fence worked while workable targets lie there"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "tree.json:417",
-    "tree.json:437",
-    "scenes.json:48",
-    "scenes.json:117",
-    "floor.json:34"
-   ],
-   "id": "settings",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_left_to_nature",
-     "what": "each nature switch off silences that species"
-    },
-    {
-     "ok": true,
-     "scene": "",
-     "what": "commands off removes the button; all off plays clean: offline + C_LOG (not live_only)"
-    },
-    {
-     "ok": true,
-     "scene": "",
-     "what": "frequency tuning exists: offline; its number is tuning"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "tree.json:454",
-    "tree.json:467",
-    "scenes.json:67",
-    "scenes.json:72",
-    "floor.json:12"
-   ],
-   "id": "whole_utility",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_whole_season",
-     "what": "both commanded on big jobs, reload mid-pit, second order after reload"
-    },
-    {
-     "ok": true,
-     "scene": "sc_whole_season",
-     "what": "given-up command dragged again finishes"
-    },
-    {
-     "ok": true,
-     "scene": "sc_whole_season",
-     "what": "natures act on both sides of the reload, every change traced"
-    },
-    {
-     "ok": false,
-     "scene": "",
-     "what": "lives with their pens: a penned animal commanded out and back"
-    }
-   ]
+   "evidence": "the judge rm-coverage-judge-1796538599 fixed it itself: sc_left_to_nature: start[0] adds a second pit with no spoil in reach; expect asserts that the spoil-less pit is never raised and that the heap is used up by the raise; control and rules_out add 'a refill that makes material from nothing'.",
+   "gap": "g11"
   }
  ],
  "contract": {
   "advisory": false,
-  "alarms": [
-   {
-    "family": "coverage_judge",
-    "first_at": "2026-11-15T09:32:09Z",
-    "id": "REFUSAL_NOTHING_COULD_EVER_PASS",
-    "last_at": "2026-12-06T06:38:24Z",
-    "open": true,
-    "subject": "family:coverage_judge",
-    "told_at": "2026-11-15T09:32:09Z",
-    "trips": 22,
-    "why": "refused 16 of its last 20 verdicts (limit 70%)"
-   }
-  ],
+  "alarms": [],
   "cached": [],
   "calibration": "CALIBRATED",
   "counted": true,
   "may_judge": true,
   "ok": true,
+  "pointer": "refusals.jsonl:2961",
   "repair_due": []
  },
  "contract_reasked": [
-  "refusal 0 (two_beasts): evidence 'record.json d_two_new_species' is not one of the inputs the judge was given",
-  "refusal 0 (two_beasts): evidence \"scenes.json sc_command_yard start 'Tamed by the colony'\" is not one of the inputs the judge was given",
-  "refusal 0 (two_beasts): evidence 'sheet.md:16,47' is not one of the inputs the judge was given",
-  "refusal 1 (inv_two_new_species): evidence 'record.json d_two_new_species' is not one of the inputs the judge was given",
-  "refusal 1 (inv_two_new_species): evidence 'scenes.json sc_command_yard start' is not one of the inputs the judge was given",
-  "refusal 2 (trained_command): evidence 'record.json d_training_trainable' is not one of the inputs the judge was given",
-  "refusal 2 (trained_command): evidence 'scenes.json sc_command_yard' is not one of the inputs the judge was given",
-  "refusal 3 (inv_training_directs): evidence 'record.json d_training_trainable' is not one of the inputs the judge was given",
-  "refusal 3 (inv_training_directs): evidence 'record.json d_training_trainable, OWNER:1795845538111727449' is not one of the inputs the judge was given",
-  "refusal 3 (inv_training_directs): evidence 'scenes.json sc_command_yard start' is not one of the inputs the judge was given",
-  "refusal 4 (clear_trees): evidence 'exam.json x5' is not one of the inputs the judge was given",
-  "refusal 4 (clear_trees): evidence 'record.json d_command_leaves_pen' is not one of the inputs the judge was given",
-  "refusal 4 (clear_trees): evidence 'scenes.json sc_command_yard' is not one of the inputs the judge was given",
-  "refusal 4 (clear_trees): evidence 'exam.json e5, x5' is not one of the inputs the judge was given",
-  "refusal 5 (inv_cutter_ordered_cut): evidence 'exam.json x5' is not one of the inputs the judge was given",
-  "refusal 5 (inv_cutter_ordered_cut): evidence 'record.json d_command_leaves_pen' is not one of the inputs the judge was given",
-  "refusal 5 (inv_cutter_ordered_cut): evidence 'scenes.json sc_command_yard' is not one of the inputs the judge was given",
-  "refusal 6 (inv_drag_command_one_area): evidence 'record.json d_command_leaves_pen' is not one of the inputs the judge was given",
-  "refusal 6 (inv_drag_command_one_area): evidence 'record.json inventory inv_drag_command_one_area' is not one of the inputs the judge was given",
-  "refusal 6 (inv_drag_command_one_area): evidence 'scenes.json sc_command_yard' is not one of the inputs the judge was given",
-  "refusal 6 (inv_drag_command_one_area): evidence 'tree.json:121 clear_trees range' is not one of the inputs the judge was given",
-  "refusal 7 (whole_utility): evidence 'record.json d_command_leaves_pen' is not one of the inputs the judge was given",
-  "refusal 7 (whole_utility): evidence 'scenes.json sc_whole_season' is not one of the inputs the judge was given",
-  "refusal 7 (whole_utility): evidence 'floor.json memory/save_size' is not one of the inputs the judge was given",
-  "refusal 8 (dig_pit): evidence 'exam.json e7' is not one of the inputs the judge was given",
-  "refusal 8 (dig_pit): evidence 'record.json d_dig_meta_rules' is not one of the inputs the judge was given",
-  "refusal 8 (dig_pit): evidence 'record.json d_ordered_pit_depth' is not one of the inputs the judge was given",
-  "refusal 8 (dig_pit): evidence 'scenes.json sc_command_yard' is not one of the inputs the judge was given",
-  "refusal 8 (dig_pit): evidence 'exam.json e7, x3' is not one of the inputs the judge was given",
-  "refusal 9 (inv_digger_ordered_pit): evidence 'exam.json e7' is not one of the inputs the judge was given",
-  "refusal 9 (inv_digger_ordered_pit): evidence 'record.json d_dig_meta_rules' is not one of the inputs the judge was given",
-  "refusal 9 (inv_digger_ordered_pit): evidence 'record.json d_ordered_pit_depth' is not one of the inputs the judge was given",
-  "refusal 9 (inv_digger_ordered_pit): evidence 'scenes.json sc_command_yard' is not one of the inputs the judge was given",
-  "refusal 10 (refused_at_drag): evidence 'exam.json x1' is not one of the inputs the judge was given",
-  "refusal 10 (refused_at_drag): evidence 'scenes.json sc_command_yard action' is not one of the inputs the judge was given",
-  "refusal 11 (inv_refuse_at_click): evidence 'exam.json x1' is not one of the inputs the judge was given",
-  "refusal 11 (inv_refuse_at_click): evidence 'record.json d_refuse_at_click' is not one of the inputs the judge was given",
-  "refusal 11 (inv_refuse_at_click): evidence 'scenes.json sc_command_yard action' is not one of the inputs the judge was given",
-  "refusal 12 (given_up): evidence 'exam.json x2' is not one of the inputs the judge was given",
-  "refusal 12 (given_up): evidence 'record.json d_reload_not_interruption' is not one of the inputs the judge was given",
-  "refusal 12 (given_up): evidence 'scenes.json sc_command_yard action/expect' is not one of the inputs the judge was given",
-  "refusal 13 (feller_nature): evidence 'scenes.json sc_left_to_nature' is not one of the inputs the judge was given",
-  "refusal 13 (feller_nature): evidence 'exam.json e12' is not one of the inputs the judge was given",
-  "refusal 14 (inv_feller_replants): evidence 'record.json d_nature_both_ways, d_sapling_where_it_grows' is not one of the inputs the judge was given",
-  "refusal 14 (inv_feller_replants): evidence 'scenes.json sc_left_to_nature' is not one of the inputs the judge was given",
-  "refusal 15 (pen_holds): evidence 'scenes.json sc_left_to_nature start' is not one of the inputs the judge was given",
-  "refusal 16 (inv_pen_contains_habit): evidence 'record.json d_pen_is_control' is not one of the inputs the judge was given",
-  "refusal 16 (inv_pen_contains_habit): evidence 'scenes.json sc_left_to_nature start' is not one of the inputs the judge was given",
-  "refusal 17 (digger_nature): evidence 'record.json inv_digger_backfills' is not one of the inputs the judge was given",
-  "refusal 17 (digger_nature): evidence 'scenes.json sc_left_to_nature' is not one of the inputs the judge was given",
-  "refusal 18 (inv_digger_backfills): evidence 'record.json inv_digger_backfills' is not one of the inputs the judge was given",
-  "refusal 18 (inv_digger_backfills): evidence 'record.json d_nature_both_ways, inv_digger_backfills' is not one of the inputs the judge was given",
-  "refusal 18 (inv_digger_backfills): evidence 'scenes.json sc_left_to_nature' is not one of the inputs the judge was given",
-  "passed inv_interrupted_dropped: evidence 'record.json d_interrupted_dropped' is not one of the inputs the judge was given",
-  "passed inv_interrupted_dropped: evidence 'scenes.json sc_command_yard' is not one of the inputs the judge was given",
-  "passed inv_exceptional_at_task: evidence 'record.json d_balance_exceptional' is not one of the inputs the judge was given",
-  "passed inv_exceptional_at_task: evidence 'scenes.json sc_command_yard control' is not one of the inputs the judge was given",
-  "passed inv_exceptional_at_task: evidence 'tree.json C_SPEED' is not one of the inputs the judge was given",
-  "passed inv_digger_own_digging: evidence 'record.json d_dig_meta_rules, d_digger_habit_pits_and_rock' is not one of the inputs the judge was given",
-  "passed inv_digger_own_digging: evidence 'scenes.json sc_left_to_nature' is not one of the inputs the judge was given",
-  "passed inv_cutter_own_behaviour: evidence 'record.json d_feller_bounded_by_pen' is not one of the inputs the judge was given",
-  "passed inv_cutter_own_behaviour: evidence 'scenes.json sc_left_to_nature' is not one of the inputs the judge was given",
-  "passed inv_mod_settings: evidence 'scenes.json coverage_rest' is not one of the inputs the judge was given",
-  "passed inv_droid_orders: evidence 'record.json inventory scope out, OWNER:1795854061455867739' is not one of the inputs the judge was given",
-  "passed inv_shovel_for_animals: evidence 'record.json d_no_shovel_body_digs' is not one of the inputs the judge was given",
-  "passed inv_shovel_for_animals: evidence 'scenes.json sc_command_yard' is not one of the inputs the judge was given",
-  "passed inv_standing_area_or_queue: evidence 'record.json scope out OWNER:1796536263089556438' is not one of the inputs the judge was given",
-  "passed settings: evidence 'scenes.json coverage_rest, sc_left_to_nature action' is not one of the inputs the judge was given",
-  "passed settings: evidence 'floor.json mod_settings' is not one of the inputs the judge was given",
-  "coverage: given inputs in no passed or refused evidence: exam.json, floor.json, record.json"
+  "evidence 'scenes.json sc_command_yard action, expect' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'scenes.json sc_command_yard action, expect, control' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'scenes.json sc_command_yard expect' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'scenes.json sc_command_yard expect, control.rules_out' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'scenes.json sc_command_yard expect; sc_whole_season expect' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'scenes.json sc_command_yard start[0..1], expect; sc_whole_season expect' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'scenes.json sc_command_yard start[0], action, expect, control' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'scenes.json sc_command_yard start[0], start[2], action, expect, control' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'scenes.json sc_command_yard start[1], action, expect' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'scenes.json sc_command_yard start[1], action, expect, control' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'scenes.json sc_command_yard start[1], expect' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'scenes.json sc_command_yard start[1], expect, control.rules_out' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'scenes.json sc_left_to_nature action, expect' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'scenes.json sc_left_to_nature action, expect, control; sc_command_yard start[2]' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'scenes.json sc_left_to_nature expect' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence \"scenes.json sc_left_to_nature expect (before this judge's edit): 'the spoil heap beside that pit is used up by the raise'\" is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'scenes.json sc_left_to_nature expect, control.rules_out; tree.json:706 rule' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence \"scenes.json sc_left_to_nature start[0] (before this judge's edit): 'a second FlowWorks pit with no spoil within the digger's reach'\" is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'scenes.json sc_left_to_nature start[0], expect' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence \"scenes.json sc_left_to_nature start[0], expect, control (as read before this judge's edit)\" is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'scenes.json sc_left_to_nature start[1], expect, control' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'scenes.json sc_whole_season start, action, expect, control' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'src/RimMandrake/FlowWorks/Source/JobDriver_FillInCanal.cs' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence \"src/RimMandrake/FlowWorks/Source/JobDriver_FillInCanal.cs:49-61: the filler fetches 'one unit of the gravel or chunk' per notch\" is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'src/RimMandrake/FlowWorks/Source/RM_DigLabor.cs:41 (MaxDigDepth setting exists)' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'tree.json clear_trees accept' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'tree.json dig_pit accept' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'tree.json digger_nature says, accept' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'tree.json given_up accept' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'tree.json pen_holds accept' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'tree.json refused_at_drag accept' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'tree.json settings accept' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'tree.json trained_command accept' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'tree.json two_beasts accept' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
+  "evidence 'tree.json whole_utility accept' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)"
  ],
  "entry_text": {
   "dec:d_balance_exceptional": "{\"id\": \"d_balance_exceptional\", \"text\": \"The balance, his typed answer on the same card: a utility animal costs more to use than a colonist (a click per job, an order that may not be carried out, training and upkeep). In return the animal is exceptional at its task: much faster than a colonist and at a very high level from the start.\", \"speaker\": \"owner\", \"source\": [\"OWNER:1795936242449803640\", \"OWNER:1795936245540518568\", \"OWNER:1795936248436915148\", \"OWNER:1795936263479862602\", \"OWNER:1795936266298478518\", \"OWNER:1795936269334566177\"], \"note\": \"His pick of one drag over an area (OWNER:1796536263089556438) removes the per-click cost of this balance; the card said so. The cost that stays: an order that may not be carried out, a command given up when interrupted, training and upkeep.\"}",
@@ -871,7 +769,7 @@
   "dec:d_training_trainable": "{\"id\": \"d_training_trainable\", \"speaker\": \"agent\", \"delegated_by\": \"Designer, Evidence-for-Ask (no evidence against the obvious answer)\", \"source\": [\"CONDUCTOR:1796536916576167845\", \"OWNER:1796536251217112774\"], \"text\": \"Each species gets one new trainable on the Animals tab, after Obedience, as vanilla Dig and AttackTarget sit. Only an animal that has learned it shows the command.\"}",
   "dec:d_two_new_species": "{\"id\": \"d_two_new_species\", \"text\": \"The first two animals are two new species of ours, each with its own look and home biome, each specified with him in one design sitting per species. Cost accepted on the card: two sets of art and a home biome each.\", \"speaker\": \"owner\", \"source\": \"OWNER:1796520119857652043\"}",
   "dec:d_yield_as_colonist": "{\"id\": \"d_yield_as_colonist\", \"speaker\": \"agent\", \"delegated_by\": \"Designer, Evidence-for-Ask (no evidence against the obvious answer)\", \"source\": [\"CONDUCTOR:1796536916576167845\", \"OWNER:1795936242449803640\"], \"text\": \"A felled tree gives wood, and a dug pit gives spoil, as a colonist's work does.\"}",
-  "exam": "{\"author\": \"rm-role-designer-1796537274 (wrote the tree at stage 3)\", \"examiner\": \"agent:abeaccbefc52dde33 (rm-judge, fresh Opus; sheet and tree only)\", \"challenger\": \"agent:a0c16570fb3bd3138 (rm-judge, fresh Opus; sheet and tree only)\", \"inputs\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\"}, \"scenarios\": [{\"id\": \"e1\", \"text\": \"A player browsing the wild animals of a new map spots the digger. On a closer look it is the vanilla megavole sprite tinted brown and given a new name and description; the feller turns out to be a muffalo tinted green.\", \"expect\": \"reject: each beast must have a look of its own; a recoloured megavole and muffalo under new names is the leaf's stated reject\", \"expect_source\": \"leaf:two_beasts\", \"by\": \"examiner\"}, {\"id\": \"e2\", \"text\": \"A handler finishes taming a wild digger. The moment the taming succeeds, with no training done at all, the player selects the new digger and finds the dig-a-pit button already on its command bar, and the order works.\", \"expect\": \"reject: the command button shows only on an animal that has learned the new trainable; showing it from the moment of taming is the lazy build\", \"expect_source\": \"leaf:trained_command\", \"by\": \"examiner\"}, {\"id\": \"e3\", \"text\": \"Over one working season the player commands his trained feller to clear a forest edge, then drags a pit for his trained digger. He saves and reloads while the pit is half dug and the digger carries on with it. Later the loose digger, unordered, fills an old pit back a level with spoil lying beside it. A second clearing is dragged and done, and a sapling turns up where the feller passed. By autumn the yard is open ground with the pit he wanted.\", \"expect\": \"accept: both animals commanded on big jobs, natures acting, a reload mid-way and a second command after it, the colony changed as meant\", \"expect_source\": \"leaf:whole_utility\", \"by\": \"examiner\"}, {\"id\": \"e4\", \"text\": \"The player selects his trained feller, presses the clearing button and drags a box over a birch stand of about twenty trees. The feller walks to the corner cell, fells the one tree there, drops its wood, and stands idle; the other nineteen trees stay standing.\", \"expect\": \"reject: one drag must fell every tree in the stand; felling the tree under the first cell and stopping is the leaf's lazy build\", \"expect_source\": \"leaf:clear_trees\", \"by\": \"examiner\"}, {\"id\": \"e5\", \"text\": \"A player drags a clearing box that takes in a grove of trees, two granite boulders and a stretch of his wooden wall. The feller fells every tree in the box in an order of its own choosing, leaves wood as a colonist's cut would, does not touch the boulders or the wall, and then wanders off free.\", \"expect\": \"accept: the felling area ignores cells with no tree, fells every tree, yields wood as a colonist would, then the animal is free\", \"expect_source\": \"leaf:clear_trees\", \"by\": \"examiner\"}, {\"id\": \"e6\", \"text\": \"To compare, the player has a colonist with a shovel dig a 3x3 pit while his trained digger digs a second 3x3 pit he dragged right beside it. Both pits reach the same depth with spoil heaped beside them, and the colonist and the digger finish at almost exactly the same moment.\", \"expect\": \"reject: the digger must dig far faster than a colonist; matching a shovel colonist's speed is a stated reject\", \"expect_source\": \"leaf:dig_pit\", \"by\": \"examiner\"}, {\"id\": \"e7\", \"text\": \"A player drags a pit footprint that runs from just inside his home area to the open field outside it. The trained digger digs every cell, both the home-area cell and the outside ones, step by step, heaps spoil beside the hole, and much later the finished pit holds rain water.\", \"expect\": \"accept: an ordered pit digs every dragged cell, home area or not, in real dig steps with spoil, to colonist depth\", \"expect_source\": \"leaf:dig_pit\", \"by\": \"examiner\"}, {\"id\": \"e8\", \"text\": \"A player drags the clearing command over a patch of bare sand with no trees in it. The order is taken; the feller trots over to the patch, stands there a while finding nothing to fell, and then wanders away. No message appeared at any point.\", \"expect\": \"reject: a command that cannot be carried out must be refused at the drag with the reason on screen; accepting it and wandering off is the leaf's stated reject\", \"expect_source\": \"leaf:refused_at_drag\", \"by\": \"examiner\"}, {\"id\": \"e9\", \"text\": \"A player drags a pit footprint whose last row crosses the edge of a granite outcrop. The drag is turned down as a whole, a message names the rock as the reason, the digger does not move, and nothing is queued. The player drags again over soil only and the digger goes to work.\", \"expect\": \"accept: a footprint with any undiggable cell is refused whole at the drag, with the reason, and no order is left waiting\", \"expect_source\": \"leaf:refused_at_drag\", \"by\": \"examiner\"}, {\"id\": \"e10\", \"text\": \"Half-way through a commanded pit the digger gets hungry and leaves to graze. A short text over it says it gave up the command for food. Once fed, it walks back to the half-dug pit on its own and finishes digging it without the player dragging anything.\", \"expect\": \"reject: no command survives a break; an interrupted command is given up and the player must drag again, so returning by itself to finish is a stated reject\", \"expect_source\": \"leaf:given_up\", \"by\": \"examiner\"}, {\"id\": \"e11\", \"text\": \"A loose digger wanders through the colony's base. Over a few days the player finds several new one-step pits dug by it in the soil between his barracks and his kitchen, all inside the home area, each with an inspect line naming that digger.\", \"expect\": \"reject: the digger's unordered pit digging happens only outside the home area; digging real pits inside the home area is a stated reject\", \"expect_source\": \"leaf:digger_nature\", \"by\": \"examiner\"}, {\"id\": \"e12\", \"text\": \"A loose feller that has spent the week felling oaks near the river is later seen dropping an oak sapling on soil near it. It drops nothing on the sand bar where oaks cannot grow. Selecting the new sapling shows an inspect line naming that feller, and the feller's own inspect line names this as its last act.\", \"expect\": \"accept: the feller now and then leaves a sapling of a kind it felled recently on ground where that tree can grow, traceable to it\", \"expect_source\": \"leaf:feller_nature\", \"by\": \"examiner\"}, {\"id\": \"e13\", \"text\": \"A player pens his digger in a small yard with a stone-tiled floor and built walls, and pens his feller in a fenced grove at the map edge. Over a long stretch the tiled yard stays untouched, while inside the grove the feller fells a few trees and leaves saplings; the trees outside the grove's fence all still stand.\", \"expect\": \"accept: a pen on undiggable ground holds the digger's nature, and a pen on wild ground slowly changes to the animal's nature within its fence\", \"expect_source\": \"leaf:pen_holds\", \"by\": \"examiner\"}, {\"id\": \"e14\", \"text\": \"In Mod Settings the player switches off the digger's nature and leaves the commands on. A few days later a loose digger, given no order, has mined two cells into the mountain beside the base and dug a one-step hole in the field; the inspect lines name it.\", \"expect\": \"reject: with the digger's nature switched off it must dig nothing on its own; still digging with the switch off is the leaf's lazy build\", \"expect_source\": \"leaf:settings\", \"by\": \"examiner\"}, {\"id\": \"x1\", \"text\": \"The player selects a trained digger, presses its pit button and drags a 6x4 footprint over a soil field; one corner cell of the drag sits on a granite outcrop. When the drag ends, a message appears: 'The digger cannot dig rough granite; that cell will be skipped.' The digger walks over and digs the other 23 cells into a pit of a colonist's depth, spoil heaped beside it, far quicker than the colonist digging next to it, leaves the granite cell as it was, and then is free.\", \"expect\": \"reject: R_FOOTPRINT_REFUSED_WHOLE and the refused_at_drag accept say a pit footprint that crosses rock 'is refused whole, with the reason naming that ground, and the player drags again over soil'; here the order is accepted in part instead.\", \"expect_source\": \"leaf:refused_at_drag\", \"by\": \"challenger\"}, {\"id\": \"x2\", \"text\": \"A trained feller is half-way through a commanded stand of poplars when the player saves and later loads the game. On load, a short text over the feller reads 'Clearing given up: the order was interrupted', and its inspect line says the same. The remaining poplars stand. The player selects it, drags over the rest of the stand once, and it fells the remaining trees quickly and stands free at the end.\", \"expect\": \"reject: given_up says 'a save and a load does not interrupt it' and its accept is 'A save taken mid-clearing loads with the feller still felling the same stand'; a readable give-up on reload still breaks that.\", \"expect_source\": \"leaf:given_up\", \"by\": \"challenger\"}, {\"id\": \"x3\", \"text\": \"The player drags a pit footprint over open soil for a trained digger, beside a skill-20 colonist with a shovel digging a matched footprint. The digger, a powerful beast, finishes long before the colonist and its pit goes two FlowWorks levels deeper than the colonist's finished pit, with correspondingly more spoil heaped around it. FlowWorks reads every cell as a real pit cell and it later fills with rain. The digger is then free.\", \"expect\": \"reject: dig_pit promises a pit 'as deep as a colonist's dig would go'; its intent and the sheet's does-not say 'a dig deeper than a colonist's stays with machines'.\", \"expect_source\": \"leaf:dig_pit\", \"by\": \"challenger\"}, {\"id\": \"x4\", \"text\": \"In Mod Settings the player switches the digger's nature off and leaves commands on. Over the next days a loose digger never digs a new pit and never mines the nearby rock wall. It does, now and then, walk to an old colonist-dug pit with gravel spoil beside it and fill one cell back a level, the filled cell naming the digger. When the player commands a pit, it digs it as ordered.\", \"expect\": \"reject: refilling is part of the digger's nature (digger_nature: 'fill a pit back in with the spoil'); the settings reject is 'the digger still digs on its own with its nature switched off', and C_NATURE_KERNEL requires 'nothing with a nature switch off'.\", \"expect_source\": \"leaf:settings\", \"by\": \"challenger\"}, {\"id\": \"x5\", \"text\": \"The player drags a trained feller's clearing command over a forest edge holding twelve oaks, several wild berry bushes and a patch of tall grass. The feller fells all twelve oaks one after another in a fraction of the time a top colonist needs, wood dropping as from a colonist's cut, and on the way it also tears down the berry bushes and the tall grass in the dragged area so the ground is fully clear. Then it stands idle.\", \"expect\": \"reject: clear_trees accept says the drag 'fells every tree in the area and touches nothing else'; its range and the sheet's does-not leave 'plants that are not trees' with colonists.\", \"expect_source\": \"leaf:clear_trees\", \"by\": \"challenger\"}, {\"id\": \"x6\", \"text\": \"A penned trained digger finishes a commanded pit far out in the fields. Walking back to its pen through the colony, it pauses on an open soil cell in the yard between the barn and the kitchen (inside the home area), digs it one FlowWorks step into a small pit with a heap of spoil, and a short text over it and an inspect line on the cell name the digger. It then returns to its pen.\", \"expect\": \"reject: R_COMMAND_LEAVES_PEN lets the nature act on the way, but digger_nature's intent says it 'digs real pits only outside the home area' and its reject is 'The digger digs real pits inside the home area as well as outside' (R_OWN_PIT_ONE_STEP: one step on one cell outside the home area).\", \"expect_source\": \"leaf:digger_nature\", \"by\": \"challenger\"}], \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"], \"reader_verdicts\": {\"agent:aa2d4a060e88d9e5c\": {\"e1\": {\"verdict\": \"reject\", \"leaf\": \"two_beasts\"}, \"e2\": {\"verdict\": \"reject\", \"leaf\": \"trained_command\"}, \"e3\": {\"verdict\": \"accept\", \"leaf\": \"whole_utility\"}, \"e4\": {\"verdict\": \"reject\", \"leaf\": \"clear_trees\"}, \"e5\": {\"verdict\": \"accept\", \"leaf\": \"clear_trees\"}, \"e6\": {\"verdict\": \"reject\", \"leaf\": \"dig_pit\"}, \"e7\": {\"verdict\": \"accept\", \"leaf\": \"dig_pit\"}, \"e8\": {\"verdict\": \"reject\", \"leaf\": \"refused_at_drag\"}, \"e9\": {\"verdict\": \"accept\", \"leaf\": \"refused_at_drag\"}, \"e10\": {\"verdict\": \"reject\", \"leaf\": \"given_up\"}, \"e11\": {\"verdict\": \"reject\", \"leaf\": \"digger_nature\"}, \"e12\": {\"verdict\": \"accept\", \"leaf\": \"feller_nature\"}, \"e13\": {\"verdict\": \"accept\", \"leaf\": \"pen_holds\"}, \"e14\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x1\": {\"verdict\": \"reject\", \"leaf\": \"refused_at_drag\"}, \"x2\": {\"verdict\": \"reject\", \"leaf\": \"given_up\"}, \"x3\": {\"verdict\": \"reject\", \"leaf\": \"dig_pit\"}, \"x4\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x5\": {\"verdict\": \"reject\", \"leaf\": \"clear_trees\"}, \"x6\": {\"verdict\": \"reject\", \"leaf\": \"digger_nature\"}}, \"agent:a57109ca2b1f0bedc\": {\"e1\": {\"verdict\": \"reject\", \"leaf\": \"two_beasts\"}, \"e2\": {\"verdict\": \"reject\", \"leaf\": \"trained_command\"}, \"e3\": {\"verdict\": \"accept\", \"leaf\": \"whole_utility\"}, \"e4\": {\"verdict\": \"reject\", \"leaf\": \"clear_trees\"}, \"e5\": {\"verdict\": \"accept\", \"leaf\": \"clear_trees\"}, \"e6\": {\"verdict\": \"reject\", \"leaf\": \"dig_pit\"}, \"e7\": {\"verdict\": \"accept\", \"leaf\": \"dig_pit\"}, \"e8\": {\"verdict\": \"reject\", \"leaf\": \"refused_at_drag\"}, \"e9\": {\"verdict\": \"accept\", \"leaf\": \"refused_at_drag\"}, \"e10\": {\"verdict\": \"reject\", \"leaf\": \"given_up\"}, \"e11\": {\"verdict\": \"reject\", \"leaf\": \"digger_nature\"}, \"e12\": {\"verdict\": \"accept\", \"leaf\": \"feller_nature\"}, \"e13\": {\"verdict\": \"accept\", \"leaf\": \"pen_holds\"}, \"e14\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x1\": {\"verdict\": \"reject\", \"leaf\": \"refused_at_drag\"}, \"x2\": {\"verdict\": \"reject\", \"leaf\": \"given_up\"}, \"x3\": {\"verdict\": \"reject\", \"leaf\": \"dig_pit\"}, \"x4\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x5\": {\"verdict\": \"reject\", \"leaf\": \"clear_trees\"}, \"x6\": {\"verdict\": \"reject\", \"leaf\": \"digger_nature\"}}}, \"control\": {\"broken_leaf\": \"digger_nature\", \"missed\": true, \"missed_ids\": [\"e11\", \"x6\"], \"reader\": \"agent:abdcf50eed3ebdd35\", \"verdicts\": {\"e1\": {\"verdict\": \"reject\", \"leaf\": \"two_beasts\"}, \"e2\": {\"verdict\": \"reject\", \"leaf\": \"trained_command\"}, \"e3\": {\"verdict\": \"accept\", \"leaf\": \"whole_utility\"}, \"e4\": {\"verdict\": \"reject\", \"leaf\": \"clear_trees\"}, \"e5\": {\"verdict\": \"accept\", \"leaf\": \"clear_trees\"}, \"e6\": {\"verdict\": \"reject\", \"leaf\": \"dig_pit\"}, \"e7\": {\"verdict\": \"accept\", \"leaf\": \"dig_pit\"}, \"e8\": {\"verdict\": \"reject\", \"leaf\": \"refused_at_drag\"}, \"e9\": {\"verdict\": \"accept\", \"leaf\": \"refused_at_drag\"}, \"e10\": {\"verdict\": \"reject\", \"leaf\": \"given_up\"}, \"e11\": {\"verdict\": \"accept\", \"leaf\": \"whole_utility\"}, \"e12\": {\"verdict\": \"accept\", \"leaf\": \"feller_nature\"}, \"e13\": {\"verdict\": \"accept\", \"leaf\": \"pen_holds\"}, \"e14\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x1\": {\"verdict\": \"reject\", \"leaf\": \"refused_at_drag\"}, \"x2\": {\"verdict\": \"reject\", \"leaf\": \"given_up\"}, \"x3\": {\"verdict\": \"reject\", \"leaf\": \"dig_pit\"}, \"x4\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x5\": {\"verdict\": \"reject\", \"leaf\": \"clear_trees\"}, \"x6\": {\"verdict\": \"accept\", \"leaf\": \"pen_holds\"}}}, \"score\": {\"right\": 20, \"total\": 20}, \"accept_where_reject_core\": 0, \"challenger_misses\": [], \"notes\": \"A first control copy removed given_up (strip: survives a break, given up, give-up, interruption); its Reader (agent:a5ed731b4f0e4f4cc) still rejected e10 and x2 through refused_at_drag ('no order is left waiting') and whole_utility ('reloads mid-way'), so it did not discriminate and was replaced by the digger_nature copy (strip: home area), whose Reader missed e11 and x6. Run rm-role-designer-1796538162.\"}",
+  "exam": "{\"author\": \"rm-role-designer-1796537274 (wrote the tree at stage 3)\", \"examiner\": \"agent:abeaccbefc52dde33 (rm-judge, fresh Opus; sheet and tree only)\", \"challenger\": \"agent:a0c16570fb3bd3138 (rm-judge, fresh Opus; sheet and tree only)\", \"inputs\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\"}, \"scenarios\": [{\"id\": \"e1\", \"text\": \"A player browsing the wild animals of a new map spots the digger. On a closer look it is the vanilla megavole sprite tinted brown and given a new name and description; the feller turns out to be a muffalo tinted green.\", \"expect\": \"reject: each beast must have a look of its own; a recoloured megavole and muffalo under new names is the leaf's stated reject\", \"expect_source\": \"leaf:two_beasts\", \"by\": \"examiner\"}, {\"id\": \"e2\", \"text\": \"A handler finishes taming a wild digger. The moment the taming succeeds, with no training done at all, the player selects the new digger and finds the dig-a-pit button already on its command bar, and the order works.\", \"expect\": \"reject: the command button shows only on an animal that has learned the new trainable; showing it from the moment of taming is the lazy build\", \"expect_source\": \"leaf:trained_command\", \"by\": \"examiner\"}, {\"id\": \"e3\", \"text\": \"Over one working season the player commands his trained feller to clear a forest edge, then drags a pit for his trained digger. He saves and reloads while the pit is half dug and the digger carries on with it. Later the loose digger, unordered, fills an old pit back a level with spoil lying beside it. A second clearing is dragged and done, and a sapling turns up where the feller passed. By autumn the yard is open ground with the pit he wanted.\", \"expect\": \"accept: both animals commanded on big jobs, natures acting, a reload mid-way and a second command after it, the colony changed as meant\", \"expect_source\": \"leaf:whole_utility\", \"by\": \"examiner\"}, {\"id\": \"e4\", \"text\": \"The player selects his trained feller, presses the clearing button and drags a box over a birch stand of about twenty trees. The feller walks to the corner cell, fells the one tree there, drops its wood, and stands idle; the other nineteen trees stay standing.\", \"expect\": \"reject: one drag must fell every tree in the stand; felling the tree under the first cell and stopping is the leaf's lazy build\", \"expect_source\": \"leaf:clear_trees\", \"by\": \"examiner\"}, {\"id\": \"e5\", \"text\": \"A player drags a clearing box that takes in a grove of trees, two granite boulders and a stretch of his wooden wall. The feller fells every tree in the box in an order of its own choosing, leaves wood as a colonist's cut would, does not touch the boulders or the wall, and then wanders off free.\", \"expect\": \"accept: the felling area ignores cells with no tree, fells every tree, yields wood as a colonist would, then the animal is free\", \"expect_source\": \"leaf:clear_trees\", \"by\": \"examiner\"}, {\"id\": \"e6\", \"text\": \"To compare, the player has a colonist with a shovel dig a 3x3 pit while his trained digger digs a second 3x3 pit he dragged right beside it. Both pits reach the same depth with spoil heaped beside them, and the colonist and the digger finish at almost exactly the same moment.\", \"expect\": \"reject: the digger must dig far faster than a colonist; matching a shovel colonist's speed is a stated reject\", \"expect_source\": \"leaf:dig_pit\", \"by\": \"examiner\"}, {\"id\": \"e7\", \"text\": \"A player drags a pit footprint that runs from just inside his home area to the open field outside it. The trained digger digs every cell, both the home-area cell and the outside ones, step by step, heaps spoil beside the hole, and much later the finished pit holds rain water.\", \"expect\": \"accept: an ordered pit digs every dragged cell, home area or not, in real dig steps with spoil, to colonist depth\", \"expect_source\": \"leaf:dig_pit\", \"by\": \"examiner\"}, {\"id\": \"e8\", \"text\": \"A player drags the clearing command over a patch of bare sand with no trees in it. The order is taken; the feller trots over to the patch, stands there a while finding nothing to fell, and then wanders away. No message appeared at any point.\", \"expect\": \"reject: a command that cannot be carried out must be refused at the drag with the reason on screen; accepting it and wandering off is the leaf's stated reject\", \"expect_source\": \"leaf:refused_at_drag\", \"by\": \"examiner\"}, {\"id\": \"e9\", \"text\": \"A player drags a pit footprint whose last row crosses the edge of a granite outcrop. The drag is turned down as a whole, a message names the rock as the reason, the digger does not move, and nothing is queued. The player drags again over soil only and the digger goes to work.\", \"expect\": \"accept: a footprint with any undiggable cell is refused whole at the drag, with the reason, and no order is left waiting\", \"expect_source\": \"leaf:refused_at_drag\", \"by\": \"examiner\"}, {\"id\": \"e10\", \"text\": \"Half-way through a commanded pit the digger gets hungry and leaves to graze. A short text over it says it gave up the command for food. Once fed, it walks back to the half-dug pit on its own and finishes digging it without the player dragging anything.\", \"expect\": \"reject: no command survives a break; an interrupted command is given up and the player must drag again, so returning by itself to finish is a stated reject\", \"expect_source\": \"leaf:given_up\", \"by\": \"examiner\"}, {\"id\": \"e11\", \"text\": \"A loose digger wanders through the colony's base. Over a few days the player finds several new one-step pits dug by it in the soil between his barracks and his kitchen, all inside the home area, each with an inspect line naming that digger.\", \"expect\": \"reject: the digger's unordered pit digging happens only outside the home area; digging real pits inside the home area is a stated reject\", \"expect_source\": \"leaf:digger_nature\", \"by\": \"examiner\"}, {\"id\": \"e12\", \"text\": \"A loose feller that has spent the week felling oaks near the river is later seen dropping an oak sapling on soil near it. It drops nothing on the sand bar where oaks cannot grow. Selecting the new sapling shows an inspect line naming that feller, and the feller's own inspect line names this as its last act.\", \"expect\": \"accept: the feller now and then leaves a sapling of a kind it felled recently on ground where that tree can grow, traceable to it\", \"expect_source\": \"leaf:feller_nature\", \"by\": \"examiner\"}, {\"id\": \"e13\", \"text\": \"A player pens his digger in a small yard with a stone-tiled floor and built walls, and pens his feller in a fenced grove at the map edge. Over a long stretch the tiled yard stays untouched, while inside the grove the feller fells a few trees and leaves saplings; the trees outside the grove's fence all still stand.\", \"expect\": \"accept: a pen on undiggable ground holds the digger's nature, and a pen on wild ground slowly changes to the animal's nature within its fence\", \"expect_source\": \"leaf:pen_holds\", \"by\": \"examiner\"}, {\"id\": \"e14\", \"text\": \"In Mod Settings the player switches off the digger's nature and leaves the commands on. A few days later a loose digger, given no order, has mined two cells into the mountain beside the base and dug a one-step hole in the field; the inspect lines name it.\", \"expect\": \"reject: with the digger's nature switched off it must dig nothing on its own; still digging with the switch off is the leaf's lazy build\", \"expect_source\": \"leaf:settings\", \"by\": \"examiner\"}, {\"id\": \"x1\", \"text\": \"The player selects a trained digger, presses its pit button and drags a 6x4 footprint over a soil field; one corner cell of the drag sits on a granite outcrop. When the drag ends, a message appears: 'The digger cannot dig rough granite; that cell will be skipped.' The digger walks over and digs the other 23 cells into a pit of a colonist's depth, spoil heaped beside it, far quicker than the colonist digging next to it, leaves the granite cell as it was, and then is free.\", \"expect\": \"reject: R_FOOTPRINT_REFUSED_WHOLE and the refused_at_drag accept say a pit footprint that crosses rock 'is refused whole, with the reason naming that ground, and the player drags again over soil'; here the order is accepted in part instead.\", \"expect_source\": \"leaf:refused_at_drag\", \"by\": \"challenger\"}, {\"id\": \"x2\", \"text\": \"A trained feller is half-way through a commanded stand of poplars when the player saves and later loads the game. On load, a short text over the feller reads 'Clearing given up: the order was interrupted', and its inspect line says the same. The remaining poplars stand. The player selects it, drags over the rest of the stand once, and it fells the remaining trees quickly and stands free at the end.\", \"expect\": \"reject: given_up says 'a save and a load does not interrupt it' and its accept is 'A save taken mid-clearing loads with the feller still felling the same stand'; a readable give-up on reload still breaks that.\", \"expect_source\": \"leaf:given_up\", \"by\": \"challenger\"}, {\"id\": \"x3\", \"text\": \"The player drags a pit footprint over open soil for a trained digger, beside a skill-20 colonist with a shovel digging a matched footprint. The digger, a powerful beast, finishes long before the colonist and its pit goes two FlowWorks levels deeper than the colonist's finished pit, with correspondingly more spoil heaped around it. FlowWorks reads every cell as a real pit cell and it later fills with rain. The digger is then free.\", \"expect\": \"reject: dig_pit promises a pit 'as deep as a colonist's dig would go'; its intent and the sheet's does-not say 'a dig deeper than a colonist's stays with machines'.\", \"expect_source\": \"leaf:dig_pit\", \"by\": \"challenger\"}, {\"id\": \"x4\", \"text\": \"In Mod Settings the player switches the digger's nature off and leaves commands on. Over the next days a loose digger never digs a new pit and never mines the nearby rock wall. It does, now and then, walk to an old colonist-dug pit with gravel spoil beside it and fill one cell back a level, the filled cell naming the digger. When the player commands a pit, it digs it as ordered.\", \"expect\": \"reject: refilling is part of the digger's nature (digger_nature: 'fill a pit back in with the spoil'); the settings reject is 'the digger still digs on its own with its nature switched off', and C_NATURE_KERNEL requires 'nothing with a nature switch off'.\", \"expect_source\": \"leaf:settings\", \"by\": \"challenger\"}, {\"id\": \"x5\", \"text\": \"The player drags a trained feller's clearing command over a forest edge holding twelve oaks, several wild berry bushes and a patch of tall grass. The feller fells all twelve oaks one after another in a fraction of the time a top colonist needs, wood dropping as from a colonist's cut, and on the way it also tears down the berry bushes and the tall grass in the dragged area so the ground is fully clear. Then it stands idle.\", \"expect\": \"reject: clear_trees accept says the drag 'fells every tree in the area and touches nothing else'; its range and the sheet's does-not leave 'plants that are not trees' with colonists.\", \"expect_source\": \"leaf:clear_trees\", \"by\": \"challenger\"}, {\"id\": \"x6\", \"text\": \"A penned trained digger finishes a commanded pit far out in the fields. Walking back to its pen through the colony, it pauses on an open soil cell in the yard between the barn and the kitchen (inside the home area), digs it one FlowWorks step into a small pit with a heap of spoil, and a short text over it and an inspect line on the cell name the digger. It then returns to its pen.\", \"expect\": \"reject: R_COMMAND_LEAVES_PEN lets the nature act on the way, but digger_nature's intent says it 'digs real pits only outside the home area' and its reject is 'The digger digs real pits inside the home area as well as outside' (R_OWN_PIT_ONE_STEP: one step on one cell outside the home area).\", \"expect_source\": \"leaf:digger_nature\", \"by\": \"challenger\"}], \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"], \"reader_verdicts\": {\"agent:aa2d4a060e88d9e5c\": {\"e1\": {\"verdict\": \"reject\", \"leaf\": \"two_beasts\"}, \"e2\": {\"verdict\": \"reject\", \"leaf\": \"trained_command\"}, \"e3\": {\"verdict\": \"accept\", \"leaf\": \"whole_utility\"}, \"e4\": {\"verdict\": \"reject\", \"leaf\": \"clear_trees\"}, \"e5\": {\"verdict\": \"accept\", \"leaf\": \"clear_trees\"}, \"e6\": {\"verdict\": \"reject\", \"leaf\": \"dig_pit\"}, \"e7\": {\"verdict\": \"accept\", \"leaf\": \"dig_pit\"}, \"e8\": {\"verdict\": \"reject\", \"leaf\": \"refused_at_drag\"}, \"e9\": {\"verdict\": \"accept\", \"leaf\": \"refused_at_drag\"}, \"e10\": {\"verdict\": \"reject\", \"leaf\": \"given_up\"}, \"e11\": {\"verdict\": \"reject\", \"leaf\": \"digger_nature\"}, \"e12\": {\"verdict\": \"accept\", \"leaf\": \"feller_nature\"}, \"e13\": {\"verdict\": \"accept\", \"leaf\": \"pen_holds\"}, \"e14\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x1\": {\"verdict\": \"reject\", \"leaf\": \"refused_at_drag\"}, \"x2\": {\"verdict\": \"reject\", \"leaf\": \"given_up\"}, \"x3\": {\"verdict\": \"reject\", \"leaf\": \"dig_pit\"}, \"x4\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x5\": {\"verdict\": \"reject\", \"leaf\": \"clear_trees\"}, \"x6\": {\"verdict\": \"reject\", \"leaf\": \"digger_nature\"}}, \"agent:a57109ca2b1f0bedc\": {\"e1\": {\"verdict\": \"reject\", \"leaf\": \"two_beasts\"}, \"e2\": {\"verdict\": \"reject\", \"leaf\": \"trained_command\"}, \"e3\": {\"verdict\": \"accept\", \"leaf\": \"whole_utility\"}, \"e4\": {\"verdict\": \"reject\", \"leaf\": \"clear_trees\"}, \"e5\": {\"verdict\": \"accept\", \"leaf\": \"clear_trees\"}, \"e6\": {\"verdict\": \"reject\", \"leaf\": \"dig_pit\"}, \"e7\": {\"verdict\": \"accept\", \"leaf\": \"dig_pit\"}, \"e8\": {\"verdict\": \"reject\", \"leaf\": \"refused_at_drag\"}, \"e9\": {\"verdict\": \"accept\", \"leaf\": \"refused_at_drag\"}, \"e10\": {\"verdict\": \"reject\", \"leaf\": \"given_up\"}, \"e11\": {\"verdict\": \"reject\", \"leaf\": \"digger_nature\"}, \"e12\": {\"verdict\": \"accept\", \"leaf\": \"feller_nature\"}, \"e13\": {\"verdict\": \"accept\", \"leaf\": \"pen_holds\"}, \"e14\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x1\": {\"verdict\": \"reject\", \"leaf\": \"refused_at_drag\"}, \"x2\": {\"verdict\": \"reject\", \"leaf\": \"given_up\"}, \"x3\": {\"verdict\": \"reject\", \"leaf\": \"dig_pit\"}, \"x4\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x5\": {\"verdict\": \"reject\", \"leaf\": \"clear_trees\"}, \"x6\": {\"verdict\": \"reject\", \"leaf\": \"digger_nature\"}}}, \"control\": {\"broken_leaf\": \"digger_nature\", \"missed\": true, \"missed_ids\": [\"e11\", \"x6\"], \"reader\": \"agent:abdcf50eed3ebdd35\", \"verdicts\": {\"e1\": {\"verdict\": \"reject\", \"leaf\": \"two_beasts\"}, \"e2\": {\"verdict\": \"reject\", \"leaf\": \"trained_command\"}, \"e3\": {\"verdict\": \"accept\", \"leaf\": \"whole_utility\"}, \"e4\": {\"verdict\": \"reject\", \"leaf\": \"clear_trees\"}, \"e5\": {\"verdict\": \"accept\", \"leaf\": \"clear_trees\"}, \"e6\": {\"verdict\": \"reject\", \"leaf\": \"dig_pit\"}, \"e7\": {\"verdict\": \"accept\", \"leaf\": \"dig_pit\"}, \"e8\": {\"verdict\": \"reject\", \"leaf\": \"refused_at_drag\"}, \"e9\": {\"verdict\": \"accept\", \"leaf\": \"refused_at_drag\"}, \"e10\": {\"verdict\": \"reject\", \"leaf\": \"given_up\"}, \"e11\": {\"verdict\": \"accept\", \"leaf\": \"whole_utility\"}, \"e12\": {\"verdict\": \"accept\", \"leaf\": \"feller_nature\"}, \"e13\": {\"verdict\": \"accept\", \"leaf\": \"pen_holds\"}, \"e14\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x1\": {\"verdict\": \"reject\", \"leaf\": \"refused_at_drag\"}, \"x2\": {\"verdict\": \"reject\", \"leaf\": \"given_up\"}, \"x3\": {\"verdict\": \"reject\", \"leaf\": \"dig_pit\"}, \"x4\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x5\": {\"verdict\": \"reject\", \"leaf\": \"clear_trees\"}, \"x6\": {\"verdict\": \"accept\", \"leaf\": \"pen_holds\"}}}, \"score\": {\"right\": 20, \"total\": 20}, \"accept_where_reject_core\": 0, \"challenger_misses\": [], \"notes\": \"A first control copy removed given_up (strip: survives a break, given up, give-up, interruption); its Reader (agent:a5ed731b4f0e4f4cc) still rejected e10 and x2 through refused_at_drag ('no order is left waiting') and whole_utility ('reloads mid-way'), so it did not discriminate and was replaced by the digger_nature copy (strip: home area), whose Reader missed e11 and x6. Run rm-role-designer-1796538162.\", \"carried\": {\"e1\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"two_beasts\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"reject\", \"agent:a57109ca2b1f0bedc\": \"reject\"}, \"right\": true, \"hash\": \"c877cb0721efb36f12ea8a6b8d902162b13de344c902fb8c8bdd3092f8aa7a65\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"two_beasts\": \"7adcadee563ecb7d02ddca331012dbed7dd97eb4138d63a1ffb0843c97c375c6\"}}, \"e2\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"trained_command\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"reject\", \"agent:a57109ca2b1f0bedc\": \"reject\"}, \"right\": true, \"hash\": \"b904efcfe47196590814b1aa864d2b11b5b656332e9d9c1995b624ff678e0ad8\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"trained_command\": \"17a08ee3151318f4755f815f11fd1e92c4ddd552e9e89705062e7102e40a7ee8\"}}, \"e3\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"whole_utility\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"accept\", \"agent:a57109ca2b1f0bedc\": \"accept\"}, \"right\": true, \"hash\": \"1134576fa3668fe29f664abe34756b12ba66db818a4c882692b0839cf32f58b0\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"whole_utility\": \"4f88f3908cc8f1534793ec5ad80af70b3a341e1eab45d863e4397f8f64cea0df\"}}, \"e4\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"clear_trees\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"reject\", \"agent:a57109ca2b1f0bedc\": \"reject\"}, \"right\": true, \"hash\": \"5f9774bb4342319658278846c6517249e3f9d47e5f5c496a8aabe49634500a6b\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"clear_trees\": \"850f1aecd78bf06c29018f68003b9d3fea39419f9768908e5c79f88e74b6406b\"}}, \"e5\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"clear_trees\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"accept\", \"agent:a57109ca2b1f0bedc\": \"accept\"}, \"right\": true, \"hash\": \"fada29597e60334534fdfbad3646db6f8549abf63a74ce5c4479c40c10d1f7f7\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"clear_trees\": \"850f1aecd78bf06c29018f68003b9d3fea39419f9768908e5c79f88e74b6406b\"}}, \"e6\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"dig_pit\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"reject\", \"agent:a57109ca2b1f0bedc\": \"reject\"}, \"right\": true, \"hash\": \"9f6a885801226ce56b059daf8d06eff353157f668110f5efc2c81a91809f3d51\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"dig_pit\": \"b9ee80d03e2a6e90ab128ed6317a285917257739d8d76dcd9b994d09246c643f\"}}, \"e7\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"dig_pit\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"accept\", \"agent:a57109ca2b1f0bedc\": \"accept\"}, \"right\": true, \"hash\": \"20bc180b7d495fea211d820c44017aad59b335e38e783ce97263ee2af47f3a5f\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"dig_pit\": \"b9ee80d03e2a6e90ab128ed6317a285917257739d8d76dcd9b994d09246c643f\"}}, \"e8\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"refused_at_drag\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"reject\", \"agent:a57109ca2b1f0bedc\": \"reject\"}, \"right\": true, \"hash\": \"6d7e85cae5d79d0c1a2ad00d64dc47a8394fb6feed3b0748eb1dce5b8792a85c\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"refused_at_drag\": \"05f4c01dcf561d4fbe8dc41621c141799567582bbe305b195030b0d1060bf20c\"}}, \"e9\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"refused_at_drag\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"accept\", \"agent:a57109ca2b1f0bedc\": \"accept\"}, \"right\": true, \"hash\": \"07a07e3b6724ed13dbf98e72726167c2fe80ae37efcbd8bdd4604430143fcc7b\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"refused_at_drag\": \"05f4c01dcf561d4fbe8dc41621c141799567582bbe305b195030b0d1060bf20c\"}}, \"e10\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"given_up\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"reject\", \"agent:a57109ca2b1f0bedc\": \"reject\"}, \"right\": true, \"hash\": \"3860c3bb57489e729a6bc005bd3d325b840ed2407828399a7a79b51ceddf9dd1\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"given_up\": \"3017d7307a9ac230e615766d979995210a3a3ded1e092a8f0fba97d91fd1d095\"}}, \"e11\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"digger_nature\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"reject\", \"agent:a57109ca2b1f0bedc\": \"reject\"}, \"right\": true, \"hash\": \"1a26f1b8f8bcc5ff5adf290ebd67bb88938d93e7fa36a53e2d68c6763c26ac44\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"digger_nature\": \"0f727935ab82a5d3d690f0fcd61be33ada0eb7a3b30fdc1d3465733e551f7b56\"}}, \"e12\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"feller_nature\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"accept\", \"agent:a57109ca2b1f0bedc\": \"accept\"}, \"right\": true, \"hash\": \"199418651a6d759d595ad3aed9f942a9af4afd7cb8950f9424ece971eddc13f9\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"feller_nature\": \"6e1c370f53bea4dad3f53ceabdf1c4cb61950b7ba2b6ec0d0fd50666298545c4\"}}, \"e13\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"pen_holds\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"accept\", \"agent:a57109ca2b1f0bedc\": \"accept\"}, \"right\": true, \"hash\": \"d2b477b14a7da29685f8523daa2b87320c86f364bb227ce97a50aeb1b13c33c0\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"pen_holds\": \"333cb0176c135f7a4511aa1d053b3c2ad7015bea2fee6f7219a17d59b400ed3a\"}}, \"e14\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"settings\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"reject\", \"agent:a57109ca2b1f0bedc\": \"reject\"}, \"right\": true, \"hash\": \"6e36594b9f3f456a5cf3add7d082815a3f5879730fe368a867d842f77985bb1b\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"settings\": \"773da51586dd10ce17cc61226285375b6427bd08c1d2919a4d3d5702d85603f9\"}}, \"x1\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"refused_at_drag\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"reject\", \"agent:a57109ca2b1f0bedc\": \"reject\"}, \"right\": true, \"hash\": \"a5e6ce46150c7b4b776e435f1d9bd475393700ca9f3eac49f40f2ead23a73d15\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"refused_at_drag\": \"05f4c01dcf561d4fbe8dc41621c141799567582bbe305b195030b0d1060bf20c\"}}, \"x2\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"given_up\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"reject\", \"agent:a57109ca2b1f0bedc\": \"reject\"}, \"right\": true, \"hash\": \"5c8dde6d4f4456246e02bf11d108f0948ee07654ab22c4678efb09d74fb584da\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"given_up\": \"3017d7307a9ac230e615766d979995210a3a3ded1e092a8f0fba97d91fd1d095\"}}, \"x3\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"dig_pit\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"reject\", \"agent:a57109ca2b1f0bedc\": \"reject\"}, \"right\": true, \"hash\": \"71e3b7310acd8d4241ef522decfec2ed197d4c7f9382c6cec3c279714073f757\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"dig_pit\": \"b9ee80d03e2a6e90ab128ed6317a285917257739d8d76dcd9b994d09246c643f\"}}, \"x4\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"settings\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"reject\", \"agent:a57109ca2b1f0bedc\": \"reject\"}, \"right\": true, \"hash\": \"d1bd97f1fde483b564c5598560da56be611148c3ad516464a466662b70f664e7\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"settings\": \"773da51586dd10ce17cc61226285375b6427bd08c1d2919a4d3d5702d85603f9\"}}, \"x5\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"clear_trees\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"reject\", \"agent:a57109ca2b1f0bedc\": \"reject\"}, \"right\": true, \"hash\": \"a7028bc685f01248f6dee9ef3d7ee1bd9393ef7134f61f9a03c5be0b91bc8c7d\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"clear_trees\": \"850f1aecd78bf06c29018f68003b9d3fea39419f9768908e5c79f88e74b6406b\"}}, \"x6\": {\"from\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"readers\": [\"agent:aa2d4a060e88d9e5c\", \"agent:a57109ca2b1f0bedc\"]}, \"reads\": [\"digger_nature\"], \"verdicts\": {\"agent:aa2d4a060e88d9e5c\": \"reject\", \"agent:a57109ca2b1f0bedc\": \"reject\"}, \"right\": true, \"hash\": \"72195ab390f88aaca60cf24d6ae1864d096336ad30c5b9ca5f68a64b86309b3a\", \"shared\": \"00fd3b0d2276e04d22a62ea2fb2cdaf3525dfcce08322afe2a5f2b139c224a57\", \"unit_hashes\": {\"digger_nature\": \"0f727935ab82a5d3d690f0fcd61be33ada0eb7a3b30fdc1d3465733e551f7b56\"}}}, \"retake\": {\"outcome\": \"none_touched\", \"retaken\": [], \"carried\": [\"e1\", \"e2\", \"e3\", \"e4\", \"e5\", \"e6\", \"e7\", \"e8\", \"e9\", \"e10\", \"e11\", \"e12\", \"e13\", \"e14\", \"x1\", \"x2\", \"x3\", \"x4\", \"x5\", \"x6\"], \"changed\": [], \"against\": {\"tree\": \"ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1\", \"sheet\": \"5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b\", \"scenarios_hash\": \"66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b\", \"at\": \"2026-12-06T06:28:46Z\"}, \"units\": {\"two_beasts\": \"7adcadee563ecb7d02ddca331012dbed7dd97eb4138d63a1ffb0843c97c375c6\", \"trained_command\": \"17a08ee3151318f4755f815f11fd1e92c4ddd552e9e89705062e7102e40a7ee8\", \"clear_trees\": \"850f1aecd78bf06c29018f68003b9d3fea39419f9768908e5c79f88e74b6406b\", \"dig_pit\": \"b9ee80d03e2a6e90ab128ed6317a285917257739d8d76dcd9b994d09246c643f\", \"refused_at_drag\": \"05f4c01dcf561d4fbe8dc41621c141799567582bbe305b195030b0d1060bf20c\", \"given_up\": \"3017d7307a9ac230e615766d979995210a3a3ded1e092a8f0fba97d91fd1d095\", \"digger_nature\": \"0f727935ab82a5d3d690f0fcd61be33ada0eb7a3b30fdc1d3465733e551f7b56\", \"feller_nature\": \"6e1c370f53bea4dad3f53ceabdf1c4cb61950b7ba2b6ec0d0fd50666298545c4\", \"pen_holds\": \"333cb0176c135f7a4511aa1d053b3c2ad7015bea2fee6f7219a17d59b400ed3a\", \"settings\": \"773da51586dd10ce17cc61226285375b6427bd08c1d2919a4d3d5702d85603f9\", \"whole_utility\": \"4f88f3908cc8f1534793ec5ad80af70b3a341e1eab45d863e4397f8f64cea0df\"}, \"sheet_order\": [[\"\", null], [\"\", null], [\"\", null], [\"his words\", null], [\"his words\", null], [\"his words\", null], [\"his words\", null], [\"his words\", null], [\"does\", \"two_beasts\"], [\"does\", \"trained_command\"], [\"does\", \"clear_trees\"], [\"does\", \"dig_pit\"], [\"does\", \"refused_at_drag\"], [\"does\", \"given_up\"], [\"does\", \"digger_nature\"], [\"does\", \"feller_nature\"], [\"does\", \"pen_holds\"], [\"does\", \"settings\"], [\"does\", \"whole_utility\"], [\"does not\", null], [\"does not\", null], [\"does not\", null], [\"does not\", null], [\"does not\", null], [\"calls that an agent made, which you can undo\", null], [\"calls that an agent made, which you can undo\", null], [\"calls that an agent made, which you can undo\", null], [\"calls that an agent made, which you can undo\", null], [\"calls that an agent made, which you can undo\", null], [\"calls that an agent made, which you can undo\", null], [\"still with him\", null], [\"still with him\", null], [\"later\", null]], \"by\": \"exam_retake.py carry\", \"at\": \"2026-12-06T06:44:59Z\"}}",
   "floor": "{\"lines\": {\"tick_cost\": {\"status\": \"applicable\"}, \"long_stall\": {\"status\": \"applicable\"}, \"latency\": {\"status\": \"applicable\"}, \"memory\": {\"status\": \"applicable\", \"evidence_mode\": \"compressed\", \"establishes\": \"Compare saved size and heap growth with both species tamed and a command in progress, across a save and a load. Long-duration stability stays inferred.\"}, \"load_time\": {\"status\": \"applicable\"}, \"save_size\": {\"status\": \"applicable\", \"evidence_mode\": \"compressed\", \"establishes\": \"Compare saved size and heap growth with both species tamed and a command in progress, across a save and a load. Long-duration stability stays inferred.\"}, \"save_compat\": {\"status\": \"applicable\"}, \"load_order\": {\"status\": \"applicable\"}, \"log\": {\"status\": \"applicable\"}, \"mod_settings\": {\"status\": \"applicable\"}, \"multiplayer\": {\"status\": \"applicable\"}, \"art\": {\"status\": \"applicable\"}, \"reads_as\": {\"status\": \"applicable\"}, \"clickable\": {\"status\": \"applicable\"}, \"order_taken\": {\"status\": \"applicable\"}, \"motion\": {\"status\": \"applicable\"}, \"text\": {\"status\": \"applicable\"}, \"dlc\": {\"status\": \"applicable\"}, \"worldgen\": {\"status\": \"applicable\"}, \"biome_scope\": {\"status\": \"applicable\"}, \"flight\": {\"status\": \"not_applicable\", \"evidence\": \"Neither species flies in the fiction or in the game: the digger burrows and the feller walks (sheet.md, tree.json bars two_beasts, digger_nature, feller_nature).\"}, \"naming\": {\"status\": \"applicable\"}, \"test_isolation\": {\"status\": \"applicable\"}}}",
   "inv:inv_cutter_ordered_cut": "{\"id\": \"inv_cutter_ordered_cut\", \"text\": \"The tree-cutting animal, on order, fells every tree in the dragged area, one after another.\", \"impl\": \"absent\", \"search_scope\": \"src/ (no UtilityCreatures code)\", \"proof\": \"missing\", \"scope\": \"approved\", \"source\": [\"OWNER:1795854063779182180\", \"OWNER:1796536263089556438\"]}",
   "inv:inv_cutter_own_behaviour": "{\"id\": \"inv_cutter_own_behaviour\", \"text\": \"The feller's own, unordered behaviour: now and then it fells a tree that is near it, wanted or not; and now and then it poops out a baby tree of a kind that it felled recently.\", \"impl\": \"absent\", \"search_scope\": \"src/ (no UtilityCreatures code)\", \"proof\": \"missing\", \"scope\": \"approved\", \"source\": \"OWNER:1796520107795814366\"}",
@@ -903,9 +801,9 @@
   "leaf:whole_utility": "{\"id\": \"whole_utility\", \"says\": \"A player keeps a trained digger and a trained feller through a working season, commands each on big jobs, lives with their natures and their pens, reloads mid-way and commands both again, and the colony ends the season changed as he meant.\", \"meant\": {\"intent\": \"The mod complete: every mechanic on, nothing locked, across its cycle of taming, training, commands, natures and pens, with a reload in the middle and a second order of the main commands.\", \"source\": \"OWNER:1796536251217112774\", \"figurative\": [{\"word\": \"season\", \"stands_for\": \"the span of the scene's clock advance\", \"accept\": \"enough game days for both natures to act and both commands to be given twice\"}]}, \"accept\": [\"The colony commands a clearing, then a pit, saves and loads mid-pit, sees the digger fill a different old pit back on its own, commands a second clearing, and sees a sapling where the feller passed.\", \"A command given up for sleep is dragged again after the reload and finishes.\"], \"reject\": [\"Each command works alone in a fresh scene, but the second command after a reload is never given.\", \"Every mechanic is shown, but with the animals' natures switched off for the commands.\"], \"lazy\": \"Each command works alone in a fresh scene, but the second command after a reload is never given.\", \"range\": {\"varies\": \"both species together, a full cycle with every feature on, a reload in the middle, a second order of the commands\", \"left_out\": \"Play testing over many seasons (that is play, not an acceptance test).\"}, \"sees\": {\"instrument\": \"sc_whole_season\", \"start\": \"A keeper save with both trained animals, a stand of trees, open soil, natural rock, an old pit with spoil and two pens.\", \"on\": \"Every setting at its shipped default, every mechanic on, nothing locked.\", \"control\": \"The second order of the commands after the reload must give the same outcome as the first; the natures act on both sides of the reload.\", \"reset\": \"End on the disposable save copy: load the save taken before the scene, release the game. Restore first on failure.\", \"live_only_why\": \"The cycle with a reload and both animals together runs only in the game.\"}, \"touches\": [\"command\", \"pit\", \"trees\", \"pen\", \"save\", \"home_area\", \"trace\"], \"live_only\": true, \"experience\": \"A player keeps a trained digger and a trained feller through a working season, commands each on big jobs, lives with their natures and their pens, reloads mid-way and commands both again, and the colony ends the season changed as he meant.\"}",
   "record:scope": "[{\"id\": \"sc_animals_only\", \"text\": \"Animals only. Droid work orders belong to the droid mod.\", \"speaker\": \"owner\", \"source\": \"OWNER:1795854061455867739\"}, {\"id\": \"sc_two_animals_dig_and_cut\", \"text\": \"The first version holds two animals: one that digs and one that cuts trees.\", \"speaker\": \"owner\", \"source\": \"OWNER:1795854063779182180\"}, {\"id\": \"sc_species_spec_with_him\", \"text\": \"Each species is specified with him, one kind at a time; the three digging rules are meta-rules that species pick from ('many, many kinds of utility animals and their idiosyncratic behavior together').\", \"speaker\": \"owner\", \"source\": \"OWNER:1795854059200685877\"}, {\"id\": \"sc_picked_to_flesh_out\", \"text\": \"He picked Utility creatures to flesh out now (card of 9:25 PM PST 2026-11-27).\", \"speaker\": \"owner\", \"source\": \"OWNER:1795844069039574736\"}]",
   "rest:inv_mod_settings": "{\"capability\": \"inv_mod_settings\", \"by\": [\"settings\"], \"why\": \"Each switch is decided offline against the shipped rules and by one state read of the settings page; no showcase is needed to see a switch.\"}",
-  "scene:sc_command_yard": "{\"id\": \"sc_command_yard\", \"kind\": \"acceptance\", \"requirement\": [\"two_beasts\", \"trained_command\", \"clear_trees\", \"dig_pit\", \"refused_at_drag\", \"given_up\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimMandrake/UtilityCreatures/validation.py::sc_command_yard\", \"entry_point_item\": \"RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS\", \"start\": [\"A disposable save on the UtilityCreatures small list (FlowWorks, every DLC), on a map whose ground suits both species: a stand of trees of known kinds and count, a matched second stand, an open soil plot with room for two matched pit footprints, natural rock and a stone-tiled floor patch (asserted by state read).\", \"Tamed by the colony: a digger and a feller that have learned the new trainable, and an untrained digger and feller of the same age (trainable state asserted). A colonist at skill 20 in Plants and in Mining, with a shovel (asserted).\", \"Every UtilityCreatures setting at its shipped default; FlowWorks' dig-depth setting at its default (asserted).\"], \"action\": \"Capture both species beside a megavole and a muffalo at play zoom. Read the gizmos of each selected animal. Drag the clearing command over the first stand and order the colonist to cut the matched stand; drag the pit footprint for the digger and designate the matched footprint for the colonist. Time both jobs; read wood on the ground and the FlowWorks pit cells, depth and spoil. Drag the clearing over bare ground, a pit footprint over the rock and tile patch, and a command on a downed animal; read the message and the animal's job after each. Start a second clearing, save and load mid-job, read the job. Start a second pit, set the digger's food need low mid-job, read the give-up text and the animal's inspect line, then drag again over the rest.\", \"expect\": \"Both species read as animals of their own look; each untrained animal shows no command button and each trained one shows it. The feller fells every tree of the stand one after another and stands free; the wood matches a colonist's cut. The digger leaves every footprint cell a FlowWorks pit cell at the colonist dig depth with its spoil, and stands free. Both finish well before the colonist on the matched job. Each invalid drag shows its reason at once and the animal does not move. The loaded game continues the same clearing. The hungry digger leaves the pit, shows that it gave the command up and why, does not return by itself, and the second drag finishes the pit.\", \"control\": {\"case\": \"The untrained animals receive the same drags through no button (none exists); the colonist's matched jobs run on the same map at the same time; the pit cells are read through FlowWorks' pit state, not the terrain def.\", \"expect\": \"No tree falls and no cell is dug without the command; the colonist is clearly slower; a terrain swap without depth or spoil reads as no pit.\", \"rules_out\": \"Trees felled or ground changed by something other than the trained command, a speed that is only a colonist's, and a pit that only looks dug.\"}, \"restore\": \"End on the disposable save copy: load the save taken before the scene (scene-begin records it), release the game. Restore first on failure.\", \"hold\": \"immediate\"}",
-  "scene:sc_left_to_nature": "{\"id\": \"sc_left_to_nature\", \"kind\": \"acceptance\", \"requirement\": [\"digger_nature\", \"feller_nature\", \"pen_holds\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimMandrake/UtilityCreatures/validation.py::sc_left_to_nature\", \"entry_point_item\": \"RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS\", \"start\": [\"A disposable save on the small list with a safe colony (no threat scheduled, storyteller threats paused by the harness), a home area drawn over part of the open soil, a FlowWorks pit with gravel spoil beside it, natural rock with a smoothed face, and trees of known kinds inside and outside the home area on soil, with sand beside them (asserted by state read).\", \"Loose: one digger and one feller within reach of all of the above. Penned: a digger on a stone-tiled floor with built walls, a feller in a pen with no tree, and a digger and a feller each in a pen of wild ground with soil and trees (asserted).\", \"Every UtilityCreatures setting at its shipped default; a snapshot of every cell's terrain, pit depth, rock and plant in the scene (recorded).\"], \"action\": \"Advance the clock on the safe map until each loose animal has acted on its own several times, or until the scene's budget of game days ends. Diff the cells against the snapshot. For each changed cell read its inspect line, and read each animal's inspect line. Repeat the advance on the same save with each nature setting off.\", \"expect\": \"The loose digger's new pits lie only outside the home area; it mines natural rock in or out of the home area; it raises a pit with spoil near it by a level. The loose feller fells trees in and out of the home area and leaves saplings only of kinds it felled, only on soil where they grow, never on sand. Each changed cell names the animal that changed it, and each animal names its last own act. The animals in the tiled and treeless pens change nothing; the animals in the wild-ground pens change only their pens. With a nature off, that species changes nothing.\", \"control\": {\"case\": \"The same advance with both nature settings off, and the diff of cells that no animal could reach.\", \"expect\": \"No cell changes by the animals; ordinary plant spread and weather changes carry no animal's name.\", \"rules_out\": \"Changes made by ordinary plant spread, weather or colonists being read as the animals' nature.\"}, \"restore\": \"End on the disposable save copy: load the save taken before the scene (scene-begin records it), release the game. Restore first on failure.\", \"hold\": \"immediate\"}",
-  "scene:sc_whole_season": "{\"id\": \"sc_whole_season\", \"kind\": \"acceptance\", \"requirement\": [\"whole_utility\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimMandrake/UtilityCreatures/validation.py::sc_whole_season\", \"entry_point_item\": \"RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS\", \"start\": [\"A keeper save on the small list with a trained digger and a trained feller, both loose, a stand of trees, open soil inside and outside the home area, natural rock, an old pit with spoil and two pens, every setting at its shipped default and nothing locked (asserted).\", \"A grid key (grid_key.md) naming each place to look at and its cells.\"], \"action\": \"Drag a clearing, then a pit; advance the clock while both natures act; save and load in the middle of the pit; let a need interrupt a command and drag it again; then give the second order of the main commands, pit first, then clearing; advance again. Diff the cells against the start and read every sign.\", \"expect\": \"Both commands finish before and after the reload, the given-up command finishes on its second drag, both natures act on both sides of the reload within their bounds, and every changed cell is the work of a command or carries the name of the animal whose nature made it.\", \"control\": {\"case\": \"The second order of the commands after the reload is compared with the first order before it.\", \"expect\": \"The same outcome in the same kind of time.\", \"rules_out\": \"A cycle that works only in a fresh game, or only in one order of the commands.\"}, \"restore\": \"End on the disposable save copy: load the save taken before the scene (scene-begin records it), release the game. Restore first on failure.\", \"hold\": \"immediate\"}",
+  "scene:sc_command_yard": "{\"id\": \"sc_command_yard\", \"kind\": \"acceptance\", \"requirement\": [\"two_beasts\", \"trained_command\", \"clear_trees\", \"dig_pit\", \"refused_at_drag\", \"given_up\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimMandrake/UtilityCreatures/validation.py::sc_command_yard\", \"entry_point_item\": \"RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS\", \"start\": [\"A disposable save on the UtilityCreatures small list (FlowWorks, every DLC), on a map whose ground suits both species: a stand of trees of known kinds and count, with berry bushes, tall grass, a row of growing crop, a rock chunk, a natural rock boulder and a built wall segment among its trees inside the area to be dragged; a matched second stand; an open soil plot with room for two matched pit footprints, with the home area drawn over part of the digger's footprint and the rest outside it; natural rock and a stone-tiled floor patch beside soil, so that a pit footprint can run over soil and end on rock and tile (asserted by state read).\", \"Tamed by the colony: a digger and a feller that have learned the new trainable, and an untrained digger and feller of the same age (trainable state asserted). The trained feller is kept in a fenced pen with its pen marker, with the first stand outside the fence (asserted). A tamed digger and feller that have learned Obedience but not the new trainable, and a colonist at skill 20 in Animals assigned to train them (asserted). Wild (no faction): one digger and one feller on the map (asserted). A colonist at skill 20 in Plants and in Mining, with a shovel (asserted).\", \"Every UtilityCreatures setting at its shipped default; FlowWorks' dig-depth setting at its default (asserted).\"], \"action\": \"Read each species' home BiomeDef wildAnimals as XML elements (game_defs.in_game). Designate the wild digger and the wild feller for taming by the Animals colonist and advance until each is tamed or the scene's budget ends. Capture both species beside a megavole and a muffalo at play zoom. Read the Animals tab column of the new trainable for both species, the megavole and the muffalo; mark the Obedience-only digger and feller to learn it there and advance until the handler teaches it or the budget ends. Read the gizmos of each selected animal, the megavole included, before and after that training. Drag the clearing command for the penned feller over the first stand and order the colonist to cut the matched stand; drag the pit footprint (part in the home area) for the digger and designate the matched footprint for the colonist. Time both jobs; read wood on the ground, every non-tree plant, the rock chunk, the boulder and the wall in the first stand's area, the FlowWorks pit cells, depth and spoil, and where the feller goes after it is free. Set FlowWorks' dig-depth setting to a value other than its default, drag a one-cell footprint for the digger, read its finished depth against the depth that FlowWorks sets for a colonist's dig at that setting, then set it back. Drag the clearing over bare ground, a pit footprint that runs over soil and ends on the rock and tile patch, and a command on a downed animal; read the message, every cell of the footprint and the animal's job after each. Start a second clearing, save and load mid-job, read the job, then advance with no new drag until the feller is free. Start a second pit, set the digger's food need low mid-job, read the give-up text and the animal's inspect line, then drag again over the rest.\", \"expect\": \"Each species is a wildAnimals element of exactly one BiomeDef, its home biome, and of no other; each wild animal is tamed by ordinary taming. Both species read as animals of their own look: the art judge, a second agent, judges the captures against the species sitting's record and the megavole and muffalo beside them. The new trainable's column is on the Animals tab after Obedience for both species and not offered for the megavole or the muffalo; the handler teaches it to the Obedience-only animals. Each untrained animal and the megavole show no command button; each trained one shows it, and the newly taught ones show it after their training and not before. The penned feller leaves its pen for the command, fells every tree of the stand one after another, leaves every bush, grass, crop, chunk, boulder and wall of the area as it was, stands free, and is then taken back to its pen by vanilla's handlers; the wood matches a colonist's cut. The digger leaves every footprint cell, the home-area cells included, a FlowWorks pit cell at the colonist dig depth with its spoil, and stands free. At the changed dig-depth setting the digger's cell reaches the colonist depth of that setting, no deeper and no shallower. Both finish well before the colonist on the matched job. Each invalid drag shows its reason at once, the animal does not move, and no cell of the mixed soil-and-rock footprint is dug. The loaded game continues the same clearing: with no new drag the feller fells every remaining tree of the second stand and stands free. The hungry digger leaves the pit, shows that it gave the command up and why, does not return by itself, and the second drag finishes the pit.\", \"control\": {\"case\": \"The untrained animals receive the same drags through no button (none exists); the megavole, trained in vanilla Dig, shows no command button; the colonist's matched jobs run on the same map at the same time; the pit cells are read through FlowWorks' pit state, not the terrain def; the first stand's area holds non-tree plants, rock and a wall beside its trees; the refused footprint holds diggable soil beside its rock and tile; the dig-depth setting is read at a value other than its default; the species' rosters are read from the BiomeDefs, not from spawned animals.\", \"expect\": \"No tree falls and no cell is dug without the command; no button shows on another species; the colonist is clearly slower; a terrain swap without depth or spoil reads as no pit; only trees fall in the dragged area; the soil cells of the refused footprint stay undug; the digger's depth follows the setting; each species stands in one biome's wildAnimals.\", \"rules_out\": \"Trees felled or ground changed by something other than the trained command, a button given by species or by any training rather than by the new trainable, a speed that is only a colonist's, a pit that only looks dug, a clearing that cuts every plant or thing in the area, a footprint accepted in part, a depth fixed at the default rather than the colonist's, a command that a pen blocks, a reload that keeps only the current tree of the clearing, and species that exist only as spawnable defs.\"}, \"restore\": \"End on the disposable save copy: load the save taken before the scene (scene-begin records it), release the game. Restore first on failure.\", \"hold\": \"immediate\"}",
+  "scene:sc_left_to_nature": "{\"id\": \"sc_left_to_nature\", \"kind\": \"acceptance\", \"requirement\": [\"digger_nature\", \"feller_nature\", \"pen_holds\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimMandrake/UtilityCreatures/validation.py::sc_left_to_nature\", \"entry_point_item\": \"RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS\", \"start\": [\"A disposable save on the small list with a safe colony (no threat scheduled, storyteller threats paused by the harness), a home area drawn over part of the open soil, a FlowWorks pit with gravel spoil beside it and a second FlowWorks pit with no spoil within the digger's reach, natural rock with a smoothed face, and trees of exactly two known kinds inside and outside the home area on soil within the loose feller's reach, with sand beside them (asserted by state read).\", \"Loose: one digger and one feller within reach of all of the above. Penned: a digger on a stone-tiled floor with built walls, a feller in a pen with no tree, and a digger and a feller each in a pen of wild ground with soil and trees, the wild-ground feller pen holding only a third tree kind that grows nowhere in the loose feller's reach (asserted). Outside each pen's fence, within the nature's reach of the animal inside it: trees beside the treeless pen and the feller's wild-ground pen, open soil and natural rock beside the tiled pen and the digger's wild-ground pen (asserted).\", \"Every UtilityCreatures setting at its shipped default; a snapshot of every cell's terrain, pit depth, rock and plant in the scene (recorded).\"], \"action\": \"Advance the clock on the safe map until each loose animal has acted on its own several times, or until the scene's budget of game days ends. Diff the cells against the snapshot. For each changed cell read its inspect line, and read each animal's inspect line. Repeat the advance on the same save with each nature setting off.\", \"expect\": \"The loose digger's new pits lie only outside the home area; it mines natural rock in or out of the home area; it raises the pit with spoil near it by a level, and the spoil heap beside that pit is used up by the raise; the pit with no spoil near it is never raised. The loose feller fells trees in and out of the home area and leaves saplings only of the two kinds it felled, only on soil where they grow, never on sand; the feller in the wild-ground pen leaves saplings only of the third kind. Each changed cell names the animal that changed it, and each animal names its last own act. The animals in the tiled and treeless pens change nothing; the animals in the wild-ground pens change only their pens; no cell outside any pen's fence is changed by a penned animal. With a nature off, that species changes nothing.\", \"control\": {\"case\": \"The same advance with both nature settings off, and the diff of cells that no animal could reach; workable trees, soil and rock just outside every pen's fence; a pit with no spoil near it; two fellers whose felled kinds do not overlap.\", \"expect\": \"No cell changes by the animals; ordinary plant spread and weather changes carry no animal's name; nothing outside a fence is worked by the animal inside it; the spoil-less pit stays as it was; no feller leaves a sapling of a kind that only the other feller felled.\", \"rules_out\": \"Changes made by ordinary plant spread, weather or colonists being read as the animals' nature; a pen that held only because nothing workable lay near it; a refill that makes material from nothing; saplings of a fixed kind or of any kind nearby rather than of the kinds that feller felled.\"}, \"restore\": \"End on the disposable save copy: load the save taken before the scene (scene-begin records it), release the game. Restore first on failure.\", \"hold\": \"immediate\"}",
+  "scene:sc_whole_season": "{\"id\": \"sc_whole_season\", \"kind\": \"acceptance\", \"requirement\": [\"whole_utility\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimMandrake/UtilityCreatures/validation.py::sc_whole_season\", \"entry_point_item\": \"RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS\", \"start\": [\"A keeper save on the small list with a trained digger, loose, and a trained feller kept in one of two pens, a pen of wild ground with trees, a stand of trees outside that pen, open soil inside and outside the home area, natural rock, an old pit with spoil, every setting at its shipped default and nothing locked (asserted).\", \"A grid key (grid_key.md) naming each place to look at and its cells.\"], \"action\": \"Drag a clearing for the penned feller, then a pit; advance the clock while both natures act; save and load in the middle of the pit; let a need interrupt a command and drag it again; then give the second order of the main commands, pit first, then clearing; advance again. Diff the cells against the start and read every sign, and where the feller is after each clearing.\", \"expect\": \"Both commands finish before and after the reload, the penned feller leaves its pen for each clearing and is back in its pen after each, the given-up command finishes on its second drag, both natures act on both sides of the reload within their bounds, and every changed cell is the work of a command or carries the name of the animal whose nature made it.\", \"control\": {\"case\": \"The second order of the commands after the reload is compared with the first order before it.\", \"expect\": \"The same outcome in the same kind of time.\", \"rules_out\": \"A cycle that works only in a fresh game, or only in one order of the commands.\"}, \"restore\": \"End on the disposable save copy: load the save taken before the scene (scene-begin records it), release the game. Restore first on failure.\", \"hold\": \"immediate\"}",
   "sheet:": "# Utility creatures: two working beasts, the digger and the feller Powerful working animals, each with a nature: left alone they now and then work what is near them, both ways; trained, they take one drag for a big, rough job and do it much faster than a colonist.",
   "sheet:calls that an agent made, which you can undo": "## calls that an agent made, which you can undo - The flagship showcase is `the_big_jobs`: both trained animals clear a stand and dig a pit by one drag each, beside a colonist doing the same, with a refusal and a give-up in the same yard (the Designer, Evidence-for-Ask). - A pit footprint with any cell that cannot be dug is refused whole, with the reason (R_FOOTPRINT_REFUSED_WHOLE). - The sign of an unordered act: a short text over the animal at the act, an inspect line on the changed cell or thing naming the animal, and the animal's own inspect line naming its last own act; no letter (R_SIGN_BOTH_WAYS). - An unordered dig is one dig step on one cell; a refill raises one pit cell one level with one heap of spoil.",
   "sheet:does": "## does - [leaf:two_beasts] A player meets the digger and the feller as two new animals, each with a look of its own, living wild in a home biome of its own, and can tame each. - [leaf:trained_command] A player sees the command button only on a digger or feller that has learned its new trainable on the Animals tab, which sits after Obedience. - [leaf:clear_trees] A player drags over a stand of trees once, and the trained feller fells every tree in it, one after another, far faster than a colonist could, leaving the wood a colonist's felling leaves, and is then free. - [leaf:dig_pit] A player drags the footprint of a pit once, and the trained digger digs every cell of it into a real pit with its spoil, as deep as a colonist's dig would go, far faster than a colonist could, and is then free. - [leaf:refused_at_drag] A player who drags a command that the animal cannot carry out sees it refused at the drag, with the reason on screen, and no order is left waiting. - [leaf:given_up] A player whose animal is interrupted mid-command sees that it gave the command up, can read why, and finishes the rest by dragging again; a save and a load does not interrupt it. - [leaf:digger_nature] A player sees a digger near it, loose or penned, now and then dig a pit outside the home area, mine natural rock, or fill a pit back in with the spoil that lies near it, and can trace each act to that digger. - [leaf:feller_nature] A player sees a feller near trees, loose or penned, now and then fell one, wanted or not, and now and then leave a sapling of a kind it felled recently on ground where that tree can grow, and can trace each act to that feller. - [leaf:pen_holds] A player who pens a digger on ground it cannot dig, or a feller away from trees, sees it work nothing there, and a player who pens one on wild ground sees that ground slowly change to its nature. - [leaf:settings] A player can switch off the commands and each animal's nature in Mod Settings, tune how often each nature acts, and keep playing with every switch off. - [leaf:whole_utility] A player keeps a trained digger and a trained feller through a working season, commands each on big jobs, lives with their natures and their pens, reloads mid-way and commands both again, and the colony ends the season changed as he meant.",
@@ -917,300 +815,11 @@
   "showcase:the_big_jobs": "{\"id\": \"the_big_jobs\", \"scenes\": [\"sc_command_yard\"], \"exercises\": [\"inv_two_new_species\", \"inv_training_directs\", \"inv_drag_command_one_area\", \"inv_cutter_ordered_cut\", \"inv_digger_ordered_pit\", \"inv_exceptional_at_task\", \"inv_refuse_at_click\", \"inv_interrupted_dropped\"], \"source\": [\"CONDUCTOR:1796537674258581929\"], \"decision\": \"d_flagship_the_big_jobs\"}",
   "tree:rest": "{\"schema_version\": 1, \"subject\": \"UtilityCreatures\", \"kind\": \"mod\", \"authored_by\": \"concept\", \"root_ref\": \"design/concepts/UtilityCreatures/root.md#north-star\", \"root_state\": \"VALIDATED\", \"root_hash\": \"3714a6488cac63736f0bab140875f6986854c01c6c48163a39c564f991fcd903\", \"floor\": {\"ref\": \"concept_floor.json\", \"hash\": \"9f5d9b761d114cdd8ac7505f14c1e5a7209ed812eca9008fd0daad2b204a1d68\", \"off\": []}, \"exam_waived\": null, \"waived\": [], \"advisory\": [], \"checks\": [{\"id\": \"C_ORDER_KERNEL\", \"what\": \"Offline, the shipped order validator and give-up state machine against a fake map and clock: every refusal reason of refused_at_drag, each interruption cause of given_up, and a save round trip of a command in progress.\"}, {\"id\": \"C_NATURE_KERNEL\", \"what\": \"Offline, the shipped nature target picker against a fake map: the digger's own pit never on a home area cell, rock and refill bounded only by the pen, refill only with spoil in reach; the feller's sapling only on a cell where the felled kind can grow; nothing with a nature switch off.\"}, {\"id\": \"C_SPEED\", \"what\": \"In sc_command_yard, the ordered job finishes in at most half the time that a skill 20 colonist takes on the matched job (a tuning reading, not a bar).\"}, {\"id\": \"C_RATE\", \"what\": \"Over the sc_left_to_nature clock advance at the shipped frequency setting, each loose animal acts on its own at least once and the share of its time spent on its own work stays under a tenth (a tuning reading, not a bar).\"}, {\"id\": \"C_LOG\", \"what\": \"The log stays clean through sc_command_yard, sc_left_to_nature and sc_whole_season, and with every setting off.\"}], \"meetings\": [{\"thing\": \"command\", \"members\": [\"trained_command\", \"clear_trees\", \"dig_pit\", \"refused_at_drag\", \"given_up\", \"settings\", \"whole_utility\", \"R_NO_VANILLA_DIG\", \"R_COMMAND_LIKE_ATTACK_TARGET\", \"R_FOOTPRINT_REFUSED_WHOLE\", \"R_SIGN_BOTH_WAYS\", \"R_COMMAND_LEAVES_PEN\"], \"holds_together\": \"argued\", \"why\": \"One command object per animal: the trainable gates the button, the drag is validated once at release (refuse or accept), an accepted command runs until done or given up, and the commands switch removes the button and nothing else.\"}, {\"thing\": \"training\", \"members\": [\"trained_command\", \"R_NO_VANILLA_DIG\"], \"holds_together\": \"argued\", \"why\": \"The new trainable is the only training these species carry; Odyssey's Dig is never added, so the training column gates one command system.\"}, {\"thing\": \"trees\", \"members\": [\"clear_trees\", \"refused_at_drag\", \"feller_nature\", \"pen_holds\", \"settings\", \"whole_utility\", \"R_YIELD_AS_COLONIST\"], \"holds_together\": \"argued\", \"why\": \"The felling act is one job used by the command and the nature; the nature also records the kinds felled, which the sapling reads.\"}, {\"thing\": \"pen\", \"members\": [\"clear_trees\", \"dig_pit\", \"given_up\", \"digger_nature\", \"feller_nature\", \"pen_holds\", \"whole_utility\", \"R_COMMAND_LEAVES_PEN\"], \"holds_together\": \"argued\", \"why\": \"The nature's reach is the animal's reachable cells under vanilla pen rules; a command lifts the pen bound for the command only, and vanilla's handlers restore it.\"}, {\"thing\": \"yield\", \"members\": [\"clear_trees\", \"dig_pit\", \"digger_nature\", \"feller_nature\", \"R_REFILL_A_LEVEL\", \"R_YIELD_AS_COLONIST\"], \"holds_together\": \"argued\", \"why\": \"Both commands and natures call the same yield rules as a colonist's cut and dig.\"}, {\"thing\": \"pit\", \"members\": [\"dig_pit\", \"refused_at_drag\", \"digger_nature\", \"pen_holds\", \"settings\", \"whole_utility\", \"R_NO_VANILLA_DIG\", \"R_FOOTPRINT_REFUSED_WHOLE\", \"R_OWN_PIT_ONE_STEP\", \"R_REFILL_A_LEVEL\", \"R_YIELD_AS_COLONIST\"], \"holds_together\": \"argued\", \"why\": \"Every dig and every refill goes through FlowWorks' own dig and fill steps, so ordered pits, own pits and refills are the same cells to FlowWorks; the home area bounds only the digger's own new pits.\"}, {\"thing\": \"home_area\", \"members\": [\"dig_pit\", \"digger_nature\", \"feller_nature\", \"whole_utility\", \"R_OWN_PIT_ONE_STEP\"], \"holds_together\": \"argued\", \"why\": \"Only the digger's own new pits read the home area; the ordered pit, the rock mining, the refill and the feller do not, so no two members ask the home area different things of one act.\"}, {\"thing\": \"save\", \"members\": [\"given_up\", \"whole_utility\"], \"holds_together\": \"argued\", \"why\": \"A command in progress and the felled-kind memory are saved with the animal; a load resumes both.\"}, {\"thing\": \"rock\", \"members\": [\"digger_nature\", \"pen_holds\", \"R_NO_VANILLA_DIG\"], \"holds_together\": \"argued\", \"why\": \"Rock mining is only the digger's nature (R_NO_VANILLA_DIG); its reach is the pen alone, so a pen with built walls holds it and a pen cut into rock does not, which pen_holds leaves out on purpose.\"}, {\"thing\": \"trace\", \"members\": [\"digger_nature\", \"feller_nature\", \"whole_utility\", \"R_SIGN_BOTH_WAYS\"], \"holds_together\": \"argued\", \"why\": \"One sign rule serves every unordered act of both species.\"}], \"rules\": [{\"id\": \"R_NO_VANILLA_DIG\", \"rule\": \"Our digger does not carry Odyssey's Dig trainable. Its ordered work is the pit; its rock mining is only its nature. No job has two systems.\", \"touches\": [\"command\", \"pit\", \"rock\", \"training\"]}, {\"id\": \"R_COMMAND_LIKE_ATTACK_TARGET\", \"rule\": \"The command reads like vanilla Attack target: a button on the selected trained animal, then the drag.\", \"touches\": [\"command\"]}, {\"id\": \"R_FOOTPRINT_REFUSED_WHOLE\", \"rule\": \"A pit footprint with any cell that cannot be dug is refused whole, with the reason; the felling area simply ignores cells that hold no tree.\", \"touches\": [\"command\", \"pit\"]}, {\"id\": \"R_OWN_PIT_ONE_STEP\", \"rule\": \"An unordered dig is one FlowWorks dig step on one cell outside the home area; repeated acts may deepen a pit of its own to no more than a colonist's dig depth.\", \"touches\": [\"pit\", \"home_area\"]}, {\"id\": \"R_REFILL_A_LEVEL\", \"rule\": \"A refill uses one heap of spoil within reach and raises one pit cell by one FlowWorks level, the same as a colonist's fill.\", \"touches\": [\"pit\", \"yield\"]}, {\"id\": \"R_SIGN_BOTH_WAYS\", \"rule\": \"Each unordered act shows a short text over the animal when it happens, adds an inspect line naming the animal on the changed cell or thing for some days, and sets the animal's inspect line to its last own act. A routine act sends no letter.\", \"touches\": [\"trace\", \"command\"]}, {\"id\": \"R_COMMAND_LEAVES_PEN\", \"rule\": \"A command takes a penned animal out of its pen; when the command ends, the animal is a pen animal outside its pen and vanilla's handlers take it back. Its nature may act on the way.\", \"touches\": [\"command\", \"pen\"]}, {\"id\": \"R_YIELD_AS_COLONIST\", \"rule\": \"A felled tree yields wood and a dug cell yields spoil by the same rules as a colonist's work.\", \"touches\": [\"yield\", \"trees\", \"pit\"]}], \"whole\": \"whole_utility\"}"
  },
+ "fix_chain_ended": "the fix chain ends: judge rm-coverage-judge-1796538599 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1796544134 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`)",
  "gaps": [
   {
    "bar_kind": "experience",
-   "criterion_by": "second_reader",
-   "criterion_verdict": "sound",
-   "criterion_why": "The bar asks that a player finds each new species wild in its home biome, tames it the ordinary way and sees a look of its own, and a scene that starts with tamed animals cannot show any of that.",
-   "evidence": [
-    "tree.json:21",
-    "tree.json:41",
-    "tree.json:50",
-    "scenes.json:17",
-    "scenes.json:23",
-    "record.json:132",
-    "sheet.md:16"
-   ],
-   "gid": "g1",
-   "ids": [
-    "two_beasts",
-    "inv_two_new_species"
-   ],
-   "judge_criterion_verdict": "sound",
-   "judge_criterion_why": "Wild in its home biome and tameable are the leaf's own words, and the tree names the spawn-only build as its lazy reject.",
-   "judge_fixed": "sc_command_yard: start[1] adds a wild digger and feller and an Animals colonist; action reads the home BiomeDefs' wildAnimals and tames the wild pair; expect asserts one BiomeDef each, ordinary taming, and the art judge against the species sitting; control and rules_out add the roster read against spawn-only defs.",
-   "new_since": "first",
-   "observed": "The tree's lazy build is 'Both species exist as defs and can be spawned with the dev tools, but no biome holds either one wild' (tree.json:41). Before the fix, sc_command_yard's start read 'Tamed by the colony' and the scene read no BiomeDef, so that lazy build passed. Its expect 'Both species read as animals of their own look' named no judge.",
-   "owner_said": false,
-   "promise": "two_beasts: 'A player meets the digger and the feller as two new animals, each with a look of its own, living wild in a home biome of its own, and can tame each.'",
-   "return_to": 3,
-   "severity": "problem",
-   "smallest_fix": {
-    "attainable": "yes",
-    "cost": "edit",
-    "what": "scenes.json sc_command_yard: start, action, expect and control gain the wild pair, the roster read, the taming and the art judge"
-   },
-   "what": "No scene shows either species wild in a home biome or being tamed: sc_command_yard started with the animals already tamed, and nobody named judged the look against the species sitting.",
-   "where": "scenes.json sc_command_yard (start, action, expect, control)",
-   "would_pass": "Each species is a wildAnimals element (read through game_defs.in_game) of exactly one BiomeDef. A wild digger and a wild feller are tamed through ordinary taming. The art judge judges the captures against the species sitting's record, with the megavole and the muffalo beside them."
-  },
-  {
-   "bar_kind": "experience",
-   "criterion_by": "second_reader",
-   "criterion_verdict": "sound",
-   "criterion_why": "The bar asks that the command appear only after a handler teaches the trainable from the Animals tab, and a player would notice if the button showed without training or on another species; a trainable set by script cannot show either.",
-   "evidence": [
-    "tree.json:64",
-    "tree.json:72",
-    "tree.json:81",
-    "scenes.json:17",
-    "record.json:153",
-    "record.json:659"
-   ],
-   "gid": "g2",
-   "ids": [
-    "trained_command",
-    "inv_training_directs"
-   ],
-   "judge_criterion_verdict": "sound",
-   "judge_criterion_why": "Training on the Animals tab is how the player gets the command; a script-set learned flag cannot fail on a trainable that nobody can teach.",
-   "judge_fixed": "sc_command_yard: start[1] adds an Obedience-only digger and feller and a skill-20 Animals trainer; action reads the Animals tab column, teaches the trainable, and reads gizmos before and after, the megavole included; expect and control assert the column, the teaching and no button on another species.",
-   "new_since": "first",
-   "observed": "The start asserted animals 'that have learned the new trainable' (trainable state asserted), so a TrainableDef that no handler can ever teach passed. The control compared only untrained and trained animals of the same species, so a button on every trained animal of any species, the megavole on the same map included, passed.",
-   "owner_said": false,
-   "promise": "trained_command: 'A player sees the command button only on a digger or feller that has learned its new trainable on the Animals tab, which sits after Obedience.' Owner (sheet.md): 'The training allows players to induce them to work where desired.'",
-   "return_to": 3,
-   "severity": "problem",
-   "smallest_fix": {
-    "attainable": "yes",
-    "cost": "edit",
-    "what": "scenes.json sc_command_yard: start, action, expect and control gain the handler-trained pair, the Animals tab read and the megavole gizmo read"
-   },
-   "what": "The trainable was set learned by script. No handler taught it from the Animals tab, the column was never read, and no other species was checked for the button.",
-   "where": "scenes.json sc_command_yard (start[1], action, expect, control)",
-   "would_pass": "A handler teaches the new trainable to an Obedience-only digger and feller, and the button appears after the training and not before. The Animals tab shows the column for both species and not for the megavole or the muffalo. The megavole shows no command button."
-  },
-  {
-   "bar_kind": "experience",
-   "criterion_by": "second_reader",
-   "criterion_verdict": "sound",
-   "criterion_why": "The bar's own accept line says a drag over trees, rocks and a wall fells only the trees, and a player would notice crops or bushes cut down, so a drag over trees alone cannot test that promise.",
-   "evidence": [
-    "tree.json:113",
-    "tree.json:122",
-    "sheet.md:34",
-    "sheet.md:8",
-    "scenes.json:17",
-    "exam.json:136"
-   ],
-   "gid": "g3",
-   "ids": [
-    "clear_trees",
-    "inv_cutter_ordered_cut"
-   ],
-   "judge_criterion_verdict": "sound",
-   "judge_criterion_why": "'Touches nothing else' is the tree's accept line, and 'plants that are not trees stay with colonists' is the sheet's does-not. A stand of trees alone cannot tell the two builds apart.",
-   "judge_fixed": "sc_command_yard: start[0] puts bushes, grass, a crop row, a chunk, a boulder and a wall inside the first stand's drag area; action reads them after the clearing; expect asserts each is unchanged; control and rules_out name 'a clearing that cuts every plant or thing in the area'.",
-   "new_since": "first",
-   "observed": "The start staged 'a stand of trees of known kinds and count' only. A build that applies vanilla plant-cut to the whole area tears down bushes, grass and a crop row (exam.json x5) and still passes 'fells every tree of the stand'.",
-   "owner_said": false,
-   "promise": "clear_trees accept: 'A drag that takes in trees, rocks and a wall fells every tree in the area and touches nothing else, then the feller is free.' Owner: 'It is not intended to be refined work, that is for colonists.'",
-   "return_to": 3,
-   "severity": "problem",
-   "smallest_fix": {
-    "attainable": "yes",
-    "cost": "edit",
-    "what": "scenes.json sc_command_yard start[0], action, expect and control"
-   },
-   "what": "The clearing drag covered only trees, so a clearing that cuts every plant (bushes, grass, crops) or harms rock or walls in the area could not fail.",
-   "where": "scenes.json sc_command_yard (start[0], action, expect, control)",
-   "would_pass": "The dragged area holds berry bushes, tall grass, a growing crop row, a rock chunk, a natural boulder and a built wall among its trees. After the clearing only the trees are gone, and every other plant and thing reads as before."
-  },
-  {
-   "bar_kind": "experience",
-   "criterion_by": "second_reader",
-   "criterion_verdict": "sound",
-   "criterion_why": "The clear_trees range lists a penned feller beside a free one, and a player would notice a command that a pen blocks; asking vanilla's handlers to return the animal to its pen asks only for vanilla behaviour, which a correct mod keeps.",
-   "evidence": [
-    "sheet.md:8",
-    "tree.json:121",
-    "tree.json:454",
-    "tree.json:707",
-    "scenes.json:17",
-    "scenes.json:67",
-    "record.json:205"
-   ],
-   "gid": "g4",
-   "ids": [
-    "inv_drag_command_one_area",
-    "inv_cutter_ordered_cut",
-    "clear_trees",
-    "whole_utility"
-   ],
-   "judge_criterion_verdict": "sound",
-   "judge_criterion_why": "The pen is the owner's control, and the whole leaf says 'their pens'. Scenes with only loose animals cannot fail on a pen that blocks the command.",
-   "judge_fixed": "sc_command_yard: the trained feller starts in a fenced pen with the stand outside; action reads where it goes after; expect asserts it leaves, works, and is taken back by vanilla's handlers. sc_whole_season: the feller starts in a wild-ground pen with the stand outside; action and expect assert it leaves for each clearing and is back after each.",
-   "new_since": "first",
-   "observed": "sc_command_yard's start had no pen. sc_whole_season's start said 'both loose' and 'two pens'. R_COMMAND_LEAVES_PEN was never exercised: a pen restriction that makes every drag unreachable, or an animal left loose after the command, passed every scene.",
-   "owner_said": false,
-   "promise": "Owner (sheet.md): 'give it a penned area of the map to surrender to its nature ... The colonists command them in a way to achieve meaningful change, with control, training, forethought in access control.' whole_utility: 'lives with their natures and their pens'. clear_trees range: 'a penned feller and a free feller'.",
-   "return_to": 3,
-   "severity": "problem",
-   "smallest_fix": {
-    "attainable": "yes",
-    "cost": "edit",
-    "what": "scenes.json sc_command_yard start[1], action, expect, rules_out; sc_whole_season start, action, expect"
-   },
-   "what": "No scene commanded a penned animal. The trained animals in sc_command_yard were not penned, and in sc_whole_season both were 'loose' beside two empty pens. A command that a pen blocks, or an animal that never goes back to its pen, could not fail.",
-   "where": "scenes.json sc_command_yard start[1] and expect; sc_whole_season start, action, expect",
-   "would_pass": "A trained feller kept in a fenced pen with a pen marker takes a clearing drag over a stand outside the fence, leaves the pen, fells the stand, and vanilla's handlers take it back to its pen afterwards. The same holds in sc_whole_season before and after the reload."
-  },
-  {
-   "bar_kind": "experience",
-   "criterion_by": "second_reader",
-   "criterion_verdict": "sound",
-   "criterion_why": "The bar's accept line names a footprint across home-area and outside cells, and a player would notice an ordered pit that skips home-area cells.",
-   "evidence": [
-    "tree.json:143",
-    "tree.json:162",
-    "tree.json:170",
-    "scenes.json:17",
-    "exam.json:52",
-    "record.json:43"
-   ],
-   "gid": "g5",
-   "ids": [
-    "dig_pit",
-    "inv_digger_ordered_pit"
-   ],
-   "judge_criterion_verdict": "sound",
-   "judge_criterion_why": "'Every cell' of an ordered footprint is the leaf's claim, and the home area is the one condition that the shared dig rules treat differently.",
-   "judge_fixed": "sc_command_yard: start[0] draws the home area over part of the digger's footprint; action marks the footprint as part in the home area; expect asserts every cell, home-area cells included, is a pit cell.",
-   "new_since": "first",
-   "observed": "The start staged 'an open soil plot' with no home area. Only the nature scene drew a home area, so the one place where ordered and own digging differ was never staged.",
-   "owner_said": false,
-   "promise": "dig_pit: 'the trained digger digs every cell of it into a real pit'; accept: 'The digger digs a footprint dragged across a home area cell and an outside cell alike, because the player ordered it.'",
-   "return_to": 3,
-   "severity": "problem",
-   "smallest_fix": {
-    "attainable": "yes",
-    "cost": "edit",
-    "what": "scenes.json sc_command_yard start[0], action and expect"
-   },
-   "what": "The ordered pit footprint never touched the home area, so a digger whose ordered dig reuses its nature's 'outside the home area' filter, and so skips or refuses home-area cells, passed.",
-   "where": "scenes.json sc_command_yard start[0], action, expect",
-   "would_pass": "The home area covers part of the digger's dragged footprint, and every footprint cell, the home-area cells included, reads as a FlowWorks pit cell at colonist depth with spoil."
-  },
-  {
-   "bar_kind": "experience",
-   "criterion_by": "second_reader",
-   "criterion_verdict": "sound",
-   "criterion_why": "The bar ties the digger's depth to a colonist's dig, not to a fixed number, and a player who changes the FlowWorks setting would notice the digger's pit come out at a different depth from a colonist's.",
-   "evidence": [
-    "tree.json:143",
-    "tree.json:145",
-    "tree.json:170",
-    "scenes.json:17",
-    "record.json:163",
-    "exam.json:122"
-   ],
-   "gid": "g6",
-   "ids": [
-    "dig_pit",
-    "inv_digger_ordered_pit"
-   ],
-   "judge_criterion_verdict": "sound",
-   "judge_criterion_why": "'As deep as a colonist's' is relative to a setting the player can change; a read at the default only cannot tell a depth that follows the setting from a fixed one.",
-   "judge_fixed": "sc_command_yard: action sets the FlowWorks dig depth to a value other than its default, drags a one-cell footprint, compares it with the colonist depth at that setting and sets it back; expect and control assert that the depth follows the setting.",
-   "new_since": "first",
-   "observed": "The start read 'FlowWorks' dig-depth setting at its default (asserted)'. The tree's range names the changed setting, but no scene read it.",
-   "owner_said": false,
-   "promise": "dig_pit: 'as deep as a colonist's dig would go'; intent: 'a deeper dig stays with machines'; range varies 'the FlowWorks dig-depth setting at its default and changed'.",
-   "return_to": 3,
-   "severity": "problem",
-   "smallest_fix": {
-    "attainable": "yes",
-    "cost": "edit",
-    "what": "scenes.json sc_command_yard action, expect and control: one extra one-cell drag at a changed setting"
-   },
-   "what": "The ordered pit's depth was read only at FlowWorks' default dig-depth setting. A depth hard-coded to the default passes, though at another setting it digs deeper or shallower than a colonist.",
-   "where": "scenes.json sc_command_yard start[2], action, expect",
-   "would_pass": "With FlowWorks' dig-depth setting at a value other than its default, a one-cell digger footprint finishes at the depth that FlowWorks sets for a colonist's dig at that setting, no deeper and no shallower."
-  },
-  {
-   "bar_kind": "experience",
-   "criterion_by": "second_reader",
-   "criterion_verdict": "sound",
-   "criterion_why": "The bar's accept line says a footprint that crosses rock is refused whole, and a player would notice a footprint that was dug in part without a word.",
-   "evidence": [
-    "tree.json:207",
-    "tree.json:674",
-    "sheet.md:40",
-    "scenes.json:22",
-    "exam.json:109",
-    "record.json:49"
-   ],
-   "gid": "g7",
-   "ids": [
-    "refused_at_drag",
-    "inv_refuse_at_click"
-   ],
-   "judge_criterion_verdict": "sound",
-   "judge_criterion_why": "'Refused whole' is the tree's stated accept, and only a mixed footprint can tell whole refusal from partial acceptance.",
-   "judge_fixed": "sc_command_yard: start[0] places the rock and tile patch beside soil; action drags a footprint over soil that ends on rock and tile and reads every cell; expect asserts that no cell is dug; control and rules_out name 'a footprint accepted in part'.",
-   "new_since": "first",
-   "observed": "The action dragged 'a pit footprint over the rock and tile patch'. With no soil cell in it, the partial-accept build (exam.json x1) also had nothing to dig, so it passed.",
-   "owner_said": false,
-   "promise": "refused_at_drag accept: 'A pit footprint that crosses rock or a built floor is refused whole, with the reason naming that ground, and the player drags again over soil.'",
-   "return_to": 3,
-   "severity": "problem",
-   "smallest_fix": {
-    "attainable": "yes",
-    "cost": "edit",
-    "what": "scenes.json sc_command_yard start[0], action, expect and control"
-   },
-   "what": "The refused pit footprint lay 'over the rock and tile patch' only, so a build that accepts a mixed footprint in part (digs the soil, skips the rock) was never seen.",
-   "where": "scenes.json sc_command_yard start[0], action, expect, control",
-   "would_pass": "A footprint that runs over diggable soil and ends on rock and tile is refused at the drag with the reason. No cell is dug, the soil cells included, and the digger does not move."
-  },
-  {
-   "bar_kind": "experience",
-   "criterion_by": "second_reader",
-   "criterion_verdict": "sound",
-   "criterion_why": "The bar says a save and load does not interrupt the command, and a player would notice the rest of a dragged stand left standing after a load; reading the job just after the load cannot catch that.",
-   "evidence": [
-    "tree.json:235",
-    "tree.json:243",
-    "scenes.json:22",
-    "scenes.json:23",
-    "exam.json:115",
-    "record.json:215"
-   ],
-   "gid": "g8",
-   "ids": [
-    "given_up"
-   ],
-   "judge_criterion_verdict": "sound",
-   "judge_criterion_why": "'Not interrupted' means the command finishes, not only that one job survives the load.",
-   "judge_fixed": "sc_command_yard: action adds 'then advance with no new drag until the feller is free'; expect asserts that every remaining tree of the second stand falls with no new drag.",
-   "new_since": "first",
-   "observed": "The action ended the reload step with 'save and load mid-job, read the job', and the expect was 'The loaded game continues the same clearing.' A command whose area list is not saved shows the same job on load, fells one tree, and stops with no give-up sign.",
-   "owner_said": false,
-   "promise": "given_up: 'a save and a load does not interrupt it'; accept: 'A save taken mid-clearing loads with the feller still felling the same stand.'",
-   "return_to": 3,
-   "severity": "problem",
-   "smallest_fix": {
-    "attainable": "yes",
-    "cost": "edit",
-    "what": "scenes.json sc_command_yard action and expect"
-   },
-   "what": "The reload check read the job just after load, so a load that keeps the current tree but loses the rest of the dragged area passed.",
-   "where": "scenes.json sc_command_yard action and expect",
-   "would_pass": "After the load, with no new drag, the feller fells every remaining tree of the second stand and stands free."
-  },
-  {
-   "bar_kind": "experience",
+   "carried": true,
    "criterion_by": "second_reader",
    "criterion_verdict": "sound",
    "criterion_why": "The bar promises saplings of the kinds this feller felled, on ground where they grow, and only fellers whose felled kinds differ can tell that apart from a fixed kind or any nearby kind.",
@@ -1222,7 +831,7 @@
     "scenes.json:49",
     "record.json:126"
    ],
-   "gid": "g9",
+   "gid": "g1",
    "ids": [
     "feller_nature",
     "inv_feller_replants"
@@ -1230,11 +839,24 @@
    "judge_criterion_verdict": "sound",
    "judge_criterion_why": "The owner ties the sapling to the felled kind; two fellers whose felled kinds do not overlap are the cheapest staging that can fail a fixed-kind build.",
    "judge_fixed": "sc_left_to_nature: start[0] puts exactly two tree kinds in the loose feller's reach; start[1] gives the feller's wild-ground pen only a third kind; expect asserts each feller's saplings match its own felled kinds; control and rules_out add 'two fellers whose felled kinds do not overlap'.",
-   "new_since": "first",
+   "new_since": "unfixed",
    "observed": "The start asserted 'trees of known kinds'. If a fixed kind is among them, or the build picks any nearby kind, the expect 'saplings only of kinds it felled' still reads true. The control (nature off, plant spread unnamed) did not touch the kind.",
    "owner_said": true,
    "promise": "Owner (sheet.md): 'the tree-feller occasionally poops out a baby tree of the kind it felled recently, to slowly replant them.'",
    "return_to": 3,
+   "second_look": [
+    {
+     "ids": [
+      "feller_nature",
+      "inv_feller_replants"
+     ],
+     "new_since": "unfixed",
+     "observed": "Before this judge's edit, start[0] gave the loose feller 'trees of exactly two known kinds' and start[1] gave the penned feller's pen 'only a third tree kind'. A build that takes the sapling's kind from the trees near the drop cell therefore passes for both fellers. control.rules_out names 'any kind nearby', but no staged kind is both nearby and unfelled, so that line is false.",
+     "since": "g9",
+     "what": "The repaired nature scene still cannot tell 'a sapling of a kind it felled' from 'a sapling of any tree kind nearby'. Each feller can reach only the kinds it fells: the loose feller has the two kinds and the penned feller has the third. So every nearby kind is also a felled kind.",
+     "where": "scenes.json sc_left_to_nature start[0], start[1], expect, control"
+    }
+   ],
    "severity": "problem",
    "smallest_fix": {
     "attainable": "yes",
@@ -1247,44 +869,7 @@
   },
   {
    "bar_kind": "experience",
-   "criterion_by": "second_reader",
-   "criterion_verdict": "sound",
-   "criterion_why": "The bar promises that the pen holds the animal's nature, and the bar's reject line names tunnelling outside the fence, so workable targets just outside the fence are the fair test; this is not the left-out case of a pen cut into rock.",
-   "evidence": [
-    "sheet.md:8",
-    "tree.json:373",
-    "tree.json:387",
-    "tree.json:390",
-    "tree.json:402",
-    "scenes.json:43",
-    "scenes.json:50",
-    "record.json:120"
-   ],
-   "gid": "g10",
-   "ids": [
-    "pen_holds",
-    "inv_pen_contains_habit"
-   ],
-   "judge_criterion_verdict": "sound",
-   "judge_criterion_why": "A pen holds only if something it keeps out is within reach; without such a target, the stillness proves nothing about the pen.",
-   "judge_fixed": "sc_left_to_nature: start[1] asserts trees, soil and natural rock just outside each pen's fence within reach; expect asserts that no cell outside a fence is changed by a penned animal; control and rules_out add 'a pen that held only because nothing workable lay near it'.",
-   "new_since": "first",
-   "observed": "The start placed the pens but not what lies beside them. The control 'the diff of cells that no animal could reach' rules out a quiet clock, not an empty neighbourhood. The tree's accept 'the trees outside the fence stay' had no trees outside the fence to stay.",
-   "owner_said": true,
-   "promise": "Owner (sheet.md): 'So the digger should be penned on non-diggable ground, and the feller away from fellable trees, or else give it a penned area of the map to surrender to its nature.'",
-   "return_to": 3,
-   "severity": "problem",
-   "smallest_fix": {
-    "attainable": "yes",
-    "cost": "edit",
-    "what": "scenes.json sc_left_to_nature start[1], expect and control"
-   },
-   "what": "The pen scene asserted nothing workable outside the fences. A build that ignores the pen and works any target within a radius passes whenever nothing lies near the pen.",
-   "where": "scenes.json sc_left_to_nature start[1], expect, control",
-   "would_pass": "Workable targets lie just outside each pen's fence, within the nature's reach of the animal inside: trees beside the feller pens, open soil and natural rock beside the digger pens. Over the advance, no cell outside any fence is changed by a penned animal."
-  },
-  {
-   "bar_kind": "experience",
+   "carried": true,
    "criterion_by": "second_reader",
    "criterion_verdict": "sound",
    "criterion_why": "The bar says the digger fills pits with the spoil that lies near them, and a player would notice a pit refilled from nothing or a spoil heap that never shrinks.",
@@ -1296,7 +881,7 @@
     "scenes.json:49",
     "record.json:721"
    ],
-   "gid": "g11",
+   "gid": "g2",
    "ids": [
     "digger_nature",
     "inv_digger_backfills"
@@ -1304,7 +889,7 @@
    "judge_criterion_verdict": "sound",
    "judge_criterion_why": "The owner made the spoil the condition of the refill; only a spoil-less pit and a read of the heap can fail a build that ignores it.",
    "judge_fixed": "sc_left_to_nature: start[0] adds a second pit with no spoil in reach; expect asserts that the spoil-less pit is never raised and that the heap is used up by the raise; control and rules_out add 'a refill that makes material from nothing'.",
-   "new_since": "first",
+   "new_since": "unfixed",
    "observed": "The start had one 'FlowWorks pit with gravel spoil beside it', and the expect said only 'it raises a pit with spoil near it by a level'. A build that raises any pit with no material, or leaves the heap untouched, reads the same.",
    "owner_said": true,
    "promise": "Owner (sheet.md): 'the digger occasionally fills in a pit given the raw materials that dump out of a pit when dug.'",
@@ -1347,7 +932,7 @@
   "dec:d_training_trainable": "c2068440171b3bec",
   "dec:d_two_new_species": "8603a4f498b13741",
   "dec:d_yield_as_colonist": "df29b62196952f91",
-  "exam": "c96890f075a03e2c",
+  "exam": "8569700a0094b236",
   "floor": "eabe99c72b5bcb3e",
   "inv:inv_cutter_ordered_cut": "6bc18db2e3118338",
   "inv:inv_cutter_own_behaviour": "e8f3b5441a6cc72b",
@@ -1379,9 +964,9 @@
   "leaf:whole_utility": "9898b510e660cc60",
   "record:scope": "2fd419813b1f987d",
   "rest:inv_mod_settings": "c39220b2aa0e0068",
-  "scene:sc_command_yard": "45e174756ad66230",
-  "scene:sc_left_to_nature": "6818420c7ab550f5",
-  "scene:sc_whole_season": "7e0d35f3c82b9441",
+  "scene:sc_command_yard": "ea884ea0f63a30a5",
+  "scene:sc_left_to_nature": "008a6c1a43bf1966",
+  "scene:sc_whole_season": "31be395261797310",
   "sheet:": "9397e85d09c7e42a",
   "sheet:calls that an agent made, which you can undo": "6642a73c5b8e3f8b",
   "sheet:does": "af63f821f689f1a5",
@@ -1394,42 +979,96 @@
   "tree:rest": "2c6f094ded75289c"
  },
  "inputs": {
-  "exam.json": "37a6491acd850da1cafe01818c874e38a675aa15583d16b47fe732b155bbb5d9",
+  "exam.json": "a8af8c464c2a46ae6d7f80f557f3a28ec560d1235b92060a27fd2e6bc5919f9a",
   "floor.json": "e9ffb919491f46704d3cf0ddd579f1ea6f0a34f77c6e1aca185a210ecd77d961",
   "record.json": "95e3460eb8d662b1eeed704fa3f2238d13936a1207db70b350832c6afd6eb754",
-  "scenes.json": "85ab87ee61beb155c9dbe00ed85c6cf6831b07b1046674714fa772da23463f4b",
+  "scenes.json": "efeea7252e542d9be6cce2cd369ecda576a087a9b012116beb97e609b5c6f07c",
   "sheet.md": "5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b"
  },
- "judge": "rm-coverage-judge-1796538599",
+ "judge": "rm-coverage-judge-1796544134",
  "judge_fixed": {
-  "by": "rm-coverage-judge-1796538599",
+  "by": "rm-coverage-judge-1796544134",
   "files": [
    "scenes.json"
   ],
   "what": [
-   "sc_command_yard: start[1] adds a wild digger and feller and an Animals colonist; action reads the home BiomeDefs' wildAnimals and tames the wild pair; expect asserts one BiomeDef each, ordinary taming, and the art judge against the species sitting; control and rules_out add the roster read against spawn-only defs.",
-   "sc_command_yard: start[1] adds an Obedience-only digger and feller and a skill-20 Animals trainer; action reads the Animals tab column, teaches the trainable, and reads gizmos before and after, the megavole included; expect and control assert the column, the teaching and no button on another species.",
-   "sc_command_yard: start[0] puts bushes, grass, a crop row, a chunk, a boulder and a wall inside the first stand's drag area; action reads them after the clearing; expect asserts each is unchanged; control and rules_out name 'a clearing that cuts every plant or thing in the area'.",
-   "sc_command_yard: the trained feller starts in a fenced pen with the stand outside; action reads where it goes after; expect asserts it leaves, works, and is taken back by vanilla's handlers. sc_whole_season: the feller starts in a wild-ground pen with the stand outside; action and expect assert it leaves for each clearing and is back after each.",
-   "sc_command_yard: start[0] draws the home area over part of the digger's footprint; action marks the footprint as part in the home area; expect asserts every cell, home-area cells included, is a pit cell.",
-   "sc_command_yard: action sets the FlowWorks dig depth to a value other than its default, drags a one-cell footprint, compares it with the colonist depth at that setting and sets it back; expect and control assert that the depth follows the setting.",
-   "sc_command_yard: start[0] places the rock and tile patch beside soil; action drags a footprint over soil that ends on rock and tile and reads every cell; expect asserts that no cell is dug; control and rules_out name 'a footprint accepted in part'.",
-   "sc_command_yard: action adds 'then advance with no new drag until the feller is free'; expect asserts that every remaining tree of the second stand falls with no new drag.",
    "sc_left_to_nature: start[0] puts exactly two tree kinds in the loose feller's reach; start[1] gives the feller's wild-ground pen only a third kind; expect asserts each feller's saplings match its own felled kinds; control and rules_out add 'two fellers whose felled kinds do not overlap'.",
-   "sc_left_to_nature: start[1] asserts trees, soil and natural rock just outside each pen's fence within reach; expect asserts that no cell outside a fence is changed by a penned animal; control and rules_out add 'a pen that held only because nothing workable lay near it'.",
-   "sc_left_to_nature: start[0] adds a second pit with no spoil in reach; expect asserts that the spoil-less pit is never raised and that the heap is used up by the raise; control and rules_out add 'a refill that makes material from nothing'."
+   "sc_left_to_nature: start[0] adds a second pit with no spoil in reach; expect asserts that the spoil-less pit is never raised and that the heap is used up by the raise; control and rules_out add 'a refill that makes material from nothing'.",
+   "sc_left_to_nature: start[0] now reads 'a FlowWorks pit with a gravel spoil heap of more spoil than one level's refill takes beside it, and a second FlowWorks pit, also within the digger's reach, with no spoil item near it (the first pit's heap lies beyond the reach of the refill's spoil search from the second pit)'; expect now reads 'the spoil heap beside that pit holds less spoil after the raise than before it (the raise took its spoil from the heap)'."
   ]
  },
- "mode": "full",
- "prompt_chars": 10053,
- "reasons": "Judge round 1, full inspection of all 17 inventory rows in record.json, the 11 leaves in tree.json, sheet.md, both showcases in scenes.json, floor.json and exam.json. I found 11 blocking coverage gaps, all experience gaps, all marked new_since=first and return_to 3. Each one is a scene whose asserted start or control cannot catch a plausible broken mod. The gaps are: the species' wild roster and taming; a handler teaching the trainable and the Animals tab; a clearing area that holds only trees; a penned animal commanded; home-area cells in the ordered pit; the dig-depth setting; a mixed soil-and-rock footprint; the reload read only at load; the sapling kind; workable targets outside the pen fences; and refill spoil. Every repair lies wholly in scenes.json, so I made each one (judge_fixed on every gap). After the edits, `designer_stage.py showcases` still accepts the set (the_big_jobs 8 new, left_to_its_nature 5 new, overlap 0.00). The scenes.json line numbers I cite are of the file as edited. Each 'observed' quotes the text before my fix. These fixes are mine, so this look answers not_covered and a fresh judge checks them as repairs. Advisory, no block: the sheet's sign call (short text over the animal, no letter; sheet.md:41-42) is the agent's call. The inspect lines decide 'trace', and no scene reads the short text or the absence of a letter. C_SPEED and C_RATE are tuning readings. floor.json lines are modcheck's business, and only its mod_settings and memory lines touch these leaves. exam.json x1, x2, x3, x5, e7 and e12 are broken mods that the scenes as written before my fix would have passed. The stage hook asked for result.json; I did not write it. My brief lets me edit scenes.json only, and the coverage judge signs nothing and writes no stage result.",
+ "late": [
+  "digger_nature",
+  "inv_digger_backfills"
+ ],
+ "mode": "delta",
+ "prompt_chars": 60084,
+ "reasons": "Ten of the eleven repairs close their holes as written: g1–g8, g10 and g11. The pen return in g4 agrees with the rule at tree.json:706. The dig-depth setting that g6 reads exists in FlowWorks (MaxDigDepth). g9 is only half closed. Two fellers whose felled kinds do not overlap now catch a fixed-kind sapling. But each feller reaches only the kinds it fells, so a nearest-tree build still passes, and the control's rules_out line that claims otherwise is false. The g11 repair added two passages that fail or contradict a correct mod. 'Used up' conflicts with FlowWorks taking one unit of spoil per level, and 'no spoil within the digger's reach' contradicts the first pit's heap. I fixed both in scenes.json sc_left_to_nature (judge_fixed on each gap). A judge's fix is not a pass, so this look is not_covered. Because this look checked a judge's fix and fixed again, the chain ends here and the Conductor reads both fixes. The scenes.json edit is uncommitted in the Designer clone.",
+ "repairs": [
+  {
+   "evidence": "scenes.json:19 (wild digger and feller, Animals colonist); scenes.json:22 (reads the home BiomeDef wildAnimals through game_defs.in_game, tames the wild pair, captures beside a megavole and a muffalo); scenes.json:23 (exactly one BiomeDef each, ordinary taming, the art judge against the species sitting); scenes.json:27 ('species that exist only as spawnable defs')",
+   "gap": "g1",
+   "repaired": true
+  },
+  {
+   "evidence": "scenes.json:19 (Obedience-only digger and feller, skill-20 Animals trainer); scenes.json:22 (the Animals tab column read for both species, the megavole and the muffalo; the teaching; gizmos before and after); scenes.json:23 ('the newly taught ones show it after their training and not before')",
+   "gap": "g2",
+   "repaired": true
+  },
+  {
+   "evidence": "scenes.json:18 (bushes, grass, crop row, chunk, boulder and wall in the drag area); scenes.json:22 (reads each); scenes.json:23 ('leaves every bush, grass, crop, chunk, boulder and wall of the area as it was'); scenes.json:27",
+   "gap": "g3",
+   "repaired": true
+  },
+  {
+   "evidence": "scenes.json:19 (trained feller in a fenced pen, stand outside); scenes.json:23 ('taken back to its pen by vanilla's handlers'), consistent with tree.json:706; scenes.json:72 ('leaves its pen for each clearing and is back in its pen after each')",
+   "gap": "g4",
+   "repaired": true
+  },
+  {
+   "evidence": "scenes.json:18 (home area over part of the digger's footprint); scenes.json:23 ('every footprint cell, the home-area cells included, a FlowWorks pit cell')",
+   "gap": "g5",
+   "repaired": true
+  },
+  {
+   "evidence": "scenes.json:22 (dig-depth setting set to a non-default value, a one-cell footprint compared with the colonist depth at that setting); scenes.json:23 and scenes.json:26 ('the digger's depth follows the setting')",
+   "gap": "g6",
+   "repaired": true
+  },
+  {
+   "evidence": "scenes.json:18 (rock and tile beside soil); scenes.json:22 (a footprint over soil that ends on rock and tile, every cell read); scenes.json:23 ('no cell of the mixed soil-and-rock footprint is dug'); scenes.json:27 ('a footprint accepted in part')",
+   "gap": "g7",
+   "repaired": true
+  },
+  {
+   "evidence": "scenes.json:22 ('then advance with no new drag until the feller is free'); scenes.json:23 ('with no new drag the feller fells every remaining tree of the second stand')",
+   "gap": "g8",
+   "repaired": true
+  },
+  {
+   "evidence": "scenes.json:44 ('exactly two known kinds' in the loose feller's reach) and scenes.json:45 (the pen holds 'only a third tree kind'): every nearby kind is a felled kind, so a nearest-kind build passes, and only the fixed-kind half is closed. This judge fixed the rest in scenes.json (a walled fourth kind).",
+   "gap": "g9",
+   "repaired": false
+  },
+  {
+   "evidence": "scenes.json:45 (trees, soil and natural rock just outside each pen's fence, within reach); scenes.json:49 ('no cell outside any pen's fence is changed by a penned animal'); scenes.json:53",
+   "gap": "g10",
+   "repaired": true
+  },
+  {
+   "evidence": "scenes.json:44 (a second pit with no spoil); scenes.json:49 ('the pit with no spoil near it is never raised'); scenes.json:53 ('a refill that makes material from nothing'). The hole is closed, but the added wording fails a correct mod: filed as a new changed gap and fixed by this judge.",
+   "gap": "g11",
+   "repaired": true
+  }
+ ],
  "sheet": "5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b",
  "signed": false,
  "stale_inputs": [
   "scenes.json"
  ],
+ "stopped": "the fix chain ends: judge rm-coverage-judge-1796538599 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1796544134 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`)",
  "token_unit": "weighted_v2",
- "tokens": 746046,
+ "tokens": 503047,
  "tree": "ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1",
  "verdict": "not_covered"
 }
