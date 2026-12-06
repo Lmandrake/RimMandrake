@@ -1,0 +1,668 @@
+{
+ "mod": "UtilityCreatures",
+ "version": "0.1.0",
+ "made": "2026-12-06T15:16:08Z",
+ "made_by": "steward run RIMMANDRAKE_WRITE_UTILITYCREATURES_TEST_TABLE_AT_PREFLIGHT (BENCH), from the locked design",
+ "stages": {
+  "4-5": "blind offline challenge and game-logic testing",
+  "6": "in-game acceptance",
+  "8": "his live walk"
+ },
+ "rule": "a bar passes when every test in decides passes; proves_at is the highest stage among them; supports add evidence but decide nothing",
+ "pairs_from": [
+  "decides: each acceptance scene of scenes.json whose requirement names the bar",
+  "decides: each scene of a showcase whose exercises name the bar (scenes.json showcases)",
+  "decides: the offline instrument that a leaf's sees.instrument names (tree.json), and the check of tree.json that the plan's offline simulation names for the bar (C_ORDER_KERNEL, C_NATURE_KERNEL)",
+  "decides: each name in coverage_rest by for the bar, and the leaf's sees for that name (inv_mod_settings: settings)",
+  "decides: T_OUT_STAYS_OUT for a record.json inventory bar of scope out (delegated call, after Pyrelands' T_CUT_STAYS_CUT and WreckedMachines' T_LATER_STAYS_OUT)",
+  "supports: a tuning check of tree.json (C_SPEED, C_RATE) and C_LOG for the bars whose scenes it reads; a scene that exercises the bar without its requirement; LOOK_STAGE8 for the bars that the early look names"
+ ],
+ "checks_map": {
+  "C_ORDER_KERNEL": "T_ORDER_KERNEL",
+  "C_NATURE_KERNEL": "T_NATURE_KERNEL",
+  "C_SPEED": "T_SPEED_READING",
+  "C_RATE": "T_RATE_READING",
+  "C_LOG": "T_LOG_CLEAN"
+ },
+ "checks_with_no_bar": {},
+ "stage3_build_list": [
+  "LIVE_SETTINGS_PAGE",
+  "T_GIZMO_RULE",
+  "T_LOG_CLEAN",
+  "T_NATURE_KERNEL",
+  "T_ORDER_KERNEL",
+  "T_OUT_STAYS_OUT",
+  "T_RATE_READING",
+  "T_SETTINGS_SWITCHES",
+  "T_SPECIES_DEFS",
+  "T_SPEED_READING",
+  "sc_command_yard",
+  "sc_left_to_nature",
+  "sc_whole_season"
+ ],
+ "tests": {
+  "T_ORDER_KERNEL": {
+   "id": "T_ORDER_KERNEL",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_order_kernel.py",
+   "observes": "Offline, the shipped order validator and give-up state machine against a fake map and clock: every refusal reason of refused_at_drag, each interruption cause of given_up, and a save round trip of a command in progress. Also: an accepted command ends when its cells are done or when it is given up, and nothing of it is left to resume (no queue, no standing area); a new drag replaces the record.",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_order_kernel.py"
+   ],
+   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_order_kernel.py",
+   "new": true,
+   "item": "RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS",
+   "file_note": "the file is proposed by the table maker; the builder may place it elsewhere and repairs the row",
+   "check": "C_ORDER_KERNEL"
+  },
+  "T_GIZMO_RULE": {
+   "id": "T_GIZMO_RULE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_gizmo_rule.py",
+   "observes": "trained_command sees (tree.json): 'offline: the gizmo rule against fake trained and untrained pawns'. The command button follows the new trainable's learned state only: not the species alone, not taming, not vanilla Dig (R_NO_VANILLA_DIG); none with the commands switch off.",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_gizmo_rule.py"
+   ],
+   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_gizmo_rule.py",
+   "new": true,
+   "item": "RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS",
+   "file_note": "the file is proposed by the table maker; the builder may place it elsewhere and repairs the row"
+  },
+  "T_NATURE_KERNEL": {
+   "id": "T_NATURE_KERNEL",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_nature_kernel.py",
+   "observes": "Offline, the shipped nature target picker against a fake map: the digger's own pit never on a home area cell, rock and refill bounded only by the pen, refill only with spoil in reach; the feller's sapling only on a cell where the felled kind can grow; nothing with a nature switch off.",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_nature_kernel.py",
+    "src/RimMandrake/FlowWorks/Source/RM_DigDepthMath.cs",
+    "src/RimMandrake/FlowWorks/Source/RM_DigSpoil.cs"
+   ],
+   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_nature_kernel.py",
+   "new": true,
+   "item": "RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS",
+   "file_note": "the file is proposed by the table maker; the builder may place it elsewhere and repairs the row",
+   "check": "C_NATURE_KERNEL"
+  },
+  "T_SETTINGS_SWITCHES": {
+   "id": "T_SETTINGS_SWITCHES",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_settings.py",
+   "observes": "settings sees (tree.json): 'offline: each switch against the shipped rules on a fake map and clock'. The shipped defaults equal the shipped behaviour; each switch off alone silences only its feature (commands off: no button; a nature off: no own act, the command still works); all off: nothing acts.",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_settings.py"
+   ],
+   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_settings.py",
+   "new": true,
+   "item": "RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS",
+   "file_note": "the file is proposed by the table maker; the builder may place it elsewhere and repairs the row"
+  },
+  "T_SPECIES_DEFS": {
+   "id": "T_SPECIES_DEFS",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_species_defs.py",
+   "observes": "Both species exist as race ThingDefs and PawnKindDefs, animal intelligence, tameable, each carries its new trainable and not Odyssey's Dig (R_NO_VANILLA_DIG); once a species sitting has named its home biome, the species is a <wildAnimals> element (parsed as XML) of that one BiomeDef or its patch and of no other, and that biome sets animalDensity (design/RimMandrake/biome_rulings.md).",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_species_defs.py"
+   ],
+   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_species_defs.py",
+   "new": true,
+   "item": "RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS",
+   "file_note": "the file is proposed by the table maker; the builder may place it elsewhere and repairs the row"
+  },
+  "T_OUT_STAYS_OUT": {
+   "id": "T_OUT_STAYS_OUT",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_out_stays_out.py",
+   "observes": "The three inventory rows of scope `out` (record.json) are not shipped: no def or patch of the mod gives the command to a droid or mechanoid, or to any race but the two species (inv_droid_orders); the animal dig job checks no tool or shovel (inv_shovel_for_animals); the command record holds one command, and the mod defines no work area, zone, command queue or command that resumes after a give-up (inv_standing_area_or_queue). Red first on a planted droid command patch, a planted shovel check and a planted command list.",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_out_stays_out.py",
+    "src/RimMandrake/UtilityCreatures/Defs/",
+    "src/RimMandrake/UtilityCreatures/Patches/",
+    "src/RimMandrake/UtilityCreatures/Source/"
+   ],
+   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_out_stays_out.py",
+   "new": true,
+   "item": "RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS",
+   "file_note": "the file is proposed by the table maker; the builder may place it elsewhere and repairs the row",
+   "whole_why": "an absence check: it must read every def, patch and C# file of the mod to show that a cut feature is in none of them (as Pyrelands' T_CUT_STAYS_CUT and WreckedMachines' T_LATER_STAYS_OUT)",
+   "delegated": "delegated: evidence-for-ask: a locked bar of scope `out` with no scene is decided by an absence check, as Pyrelands' cut bars (T_CUT_STAYS_CUT) and WreckedMachines' later bars (T_LATER_STAYS_OUT) are; the other choice, his card to take the three ids out of the locked bars, has no recorded evidence for it"
+  },
+  "sc_command_yard": {
+   "id": "sc_command_yard",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/UtilityCreatures/validation.py",
+   "entry": "sc_command_yard",
+   "observes": "Each species is a wildAnimals element of exactly one BiomeDef, its home biome, and of no other; each wild animal is tamed by ordinary taming. Both species read as animals of their own look: the art judge, a second agent, judges the captures against the species sitting's record and the megavole and muffalo beside them. The new trainable's column is on the Animals tab after Obedience for both species and not offered for the megavole or the muffalo; the handler teaches it to the Obedience-only animals. Each untrained animal and the megavole show no command button; each trained one shows it, and the newly taught ones show it after their training and not before. The penned feller leaves its pen for the command, fells every tree of the stand one after another, leaves every bush, grass, crop, chunk, boulder and wall of the area as it was, stands free, and is then taken back to its pen by vanilla's handlers; the wood matches a colonist's cut. The digger leaves every footprint cell, the home-area cells included, a FlowWorks pit cell at the colonist dig depth with its spoil, and stands free. At the changed dig-depth setting the digger's cell reaches the colonist depth of that setting, no deeper and no shallower. Both finish well before the colonist on the matched job. Each invalid drag shows its reason at once, the animal does not move, and no cell of the mixed soil-and-rock footprint is dug. The loaded game continues the same clearing: with no new drag the feller fells every remaining tree of the second stand and stands free. The hungry digger leaves the pit, shows that it gave the command up and why, does not return by itself, and the second drag finishes the pit.",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/validation.py"
+   ],
+   "why_game": "tree.json sees.live_only_why of its bars. clear_trees: Pathing, the job's real duration and the wood on the ground are read on the live map; no offline model holds RimWorld's job timing. dig_pit: The pit's depth, spoil and the real dig time are read on the live map through FlowWorks' state; the job timing has no offline model. given_up: A real interruption by a need and a real save and load run only in the game. plan.md, offline simulation: 'It leaves out pathing, real job duration, art and the on-screen message, which the three live scenes read.'",
+   "why_game_by": "steward, from the locked text it quotes",
+   "new": true,
+   "item": "RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS",
+   "scene_kind": "acceptance",
+   "hold": "immediate",
+   "requirement": [
+    "two_beasts",
+    "trained_command",
+    "clear_trees",
+    "dig_pit",
+    "refused_at_drag",
+    "given_up"
+   ]
+  },
+  "sc_left_to_nature": {
+   "id": "sc_left_to_nature",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/UtilityCreatures/validation.py",
+   "entry": "sc_left_to_nature",
+   "observes": "The loose digger's new pits lie only outside the home area; it mines natural rock in or out of the home area; it raises the pit with spoil near it by a level, and the spoil heap beside that pit holds less spoil after the raise than before it (the raise took its spoil from the heap); the pit with no spoil near it is never raised. The loose feller fells trees in and out of the home area and leaves saplings only of the two kinds it felled, only on soil where they grow, never on sand, and never of the fourth kind that it could not reach to fell; the feller in the wild-ground pen leaves saplings only of the third kind. Each changed cell names the animal that changed it, and each animal names its last own act. The animals in the tiled and treeless pens change nothing; the animals in the wild-ground pens change only their pens; no cell outside any pen's fence is changed by a penned animal. With a nature off, that species changes nothing.",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/validation.py"
+   ],
+   "why_game": "tree.json sees.live_only_why of its bars. digger_nature: The habit acts on the live map over a clock advance; its targets and pathing are read in the game. feller_nature: Felling and planting act on the live map over a clock advance, and the sapling's growth condition is the game's. pen_holds: The pen's reach and the animal's choices over a clock advance are read on the live map. plan.md, offline simulation: 'It leaves out pathing, real job duration, art and the on-screen message, which the three live scenes read.'",
+   "why_game_by": "steward, from the locked text it quotes",
+   "new": true,
+   "item": "RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS",
+   "scene_kind": "acceptance",
+   "hold": "immediate",
+   "requirement": [
+    "digger_nature",
+    "feller_nature",
+    "pen_holds"
+   ]
+  },
+  "sc_whole_season": {
+   "id": "sc_whole_season",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/UtilityCreatures/validation.py",
+   "entry": "sc_whole_season",
+   "observes": "Both commands finish before and after the reload, the penned feller leaves its pen for each clearing and is back in its pen after each, the given-up command finishes on its second drag, both natures act on both sides of the reload within their bounds, and every changed cell is the work of a command or carries the name of the animal whose nature made it.",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/validation.py"
+   ],
+   "why_game": "tree.json sees.live_only_why of its bars. whole_utility: The cycle with a reload and both animals together runs only in the game. plan.md, offline simulation: 'It leaves out pathing, real job duration, art and the on-screen message, which the three live scenes read.'",
+   "why_game_by": "steward, from the locked text it quotes",
+   "new": true,
+   "item": "RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS",
+   "scene_kind": "acceptance",
+   "hold": "immediate",
+   "requirement": [
+    "whole_utility"
+   ]
+  },
+  "LIVE_SETTINGS_PAGE": {
+   "id": "LIVE_SETTINGS_PAGE",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/UtilityCreatures/validation.py",
+   "entry": "st_settings_page",
+   "observes": "settings sees (tree.json): 'a state read of the settings page in a live load'. The Mod Settings page shows the commands switch, each nature's switch, each nature's frequency and the command work speed at the shipped defaults; a load with every switch off plays with a clean log (settings reject: 'Switching every feature off throws errors on load').",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/validation.py"
+   ],
+   "why_game": "The settings page is drawn and a load with every switch off runs only in the game; the offline switches test (T_SETTINGS_SWITCHES) reads the rules, not the page or the load. scenes.json coverage_rest inv_mod_settings: 'decided offline against the shipped rules and by one state read of the settings page'.",
+   "why_game_by": "steward, from the locked text it quotes",
+   "new": true,
+   "item": "RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS"
+  },
+  "T_SPEED_READING": {
+   "id": "T_SPEED_READING",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/UtilityCreatures/validation.py",
+   "entry": "sc_command_yard",
+   "observes": "In sc_command_yard, the ordered job finishes in at most half the time that a skill 20 colonist takes on the matched job (a tuning reading, not a bar).",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/validation.py"
+   ],
+   "why_game": "tree.json clear_trees and dig_pit live_only_why: the job's real duration is read on the live map. plan.md, offline simulation: 'It leaves out pathing, real job duration, art and the on-screen message, which the three live scenes read.'",
+   "why_game_by": "steward, from the locked text it quotes",
+   "new": true,
+   "item": "RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS",
+   "check": "C_SPEED",
+   "support_only": true,
+   "note": "a tuning reading inside sc_command_yard; no bar pins its number"
+  },
+  "T_RATE_READING": {
+   "id": "T_RATE_READING",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/UtilityCreatures/validation.py",
+   "entry": "sc_left_to_nature",
+   "observes": "Over the sc_left_to_nature clock advance at the shipped frequency setting, each loose animal acts on its own at least once and the share of its time spent on its own work stays under a tenth (a tuning reading, not a bar).",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/validation.py"
+   ],
+   "why_game": "tree.json digger_nature live_only_why: the habit acts on the live map over a clock advance.",
+   "why_game_by": "steward, from the locked text it quotes",
+   "new": true,
+   "item": "RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS",
+   "check": "C_RATE",
+   "support_only": true,
+   "note": "a tuning reading inside sc_left_to_nature; no bar pins its number"
+  },
+  "T_LOG_CLEAN": {
+   "id": "T_LOG_CLEAN",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/UtilityCreatures/validation.py",
+   "entry": "sc_whole_season",
+   "observes": "The log stays clean through sc_command_yard, sc_left_to_nature and sc_whole_season, and with every setting off.",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/validation.py"
+   ],
+   "why_game": "The game's log is written only by a running game, through the three scenes and the all-off load.",
+   "why_game_by": "steward, from the locked text it quotes",
+   "new": true,
+   "item": "RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS",
+   "check": "C_LOG",
+   "support_only": true
+  },
+  "LOOK_STAGE8": {
+   "id": "LOOK_STAGE8",
+   "kind": "look",
+   "stage": "8",
+   "file": null,
+   "reads": [],
+   "support_only": true,
+   "observes": "the owner walks the mod: gameplay, fun, theme, UI (his act); plan.md marks 0.1.0 for an early look (two new animals with art of their own, the command button and its drag, the signs)",
+   "command": "owner walk"
+  }
+ },
+ "bars": [
+  {
+   "id": "inv_drag_command_one_area",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_command_yard"
+   ],
+   "supports": [
+    "T_ORDER_KERNEL",
+    "sc_whole_season"
+   ],
+   "scope": "approved"
+  },
+  {
+   "id": "inv_refuse_at_click",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_command_yard",
+    "T_ORDER_KERNEL"
+   ],
+   "supports": [],
+   "scope": "approved"
+  },
+  {
+   "id": "inv_interrupted_dropped",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_command_yard",
+    "T_ORDER_KERNEL"
+   ],
+   "supports": [
+    "sc_whole_season"
+   ],
+   "scope": "approved"
+  },
+  {
+   "id": "inv_exceptional_at_task",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_command_yard"
+   ],
+   "supports": [
+    "T_SPEED_READING"
+   ],
+   "scope": "approved"
+  },
+  {
+   "id": "inv_digger_ordered_pit",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_command_yard"
+   ],
+   "supports": [
+    "sc_whole_season"
+   ],
+   "scope": "approved"
+  },
+  {
+   "id": "inv_digger_own_digging",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_left_to_nature",
+    "T_NATURE_KERNEL"
+   ],
+   "supports": [
+    "T_RATE_READING",
+    "sc_whole_season"
+   ],
+   "scope": "approved"
+  },
+  {
+   "id": "inv_cutter_ordered_cut",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_command_yard"
+   ],
+   "supports": [
+    "sc_whole_season"
+   ],
+   "scope": "approved"
+  },
+  {
+   "id": "inv_cutter_own_behaviour",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_left_to_nature",
+    "T_NATURE_KERNEL"
+   ],
+   "supports": [
+    "T_RATE_READING",
+    "sc_whole_season"
+   ],
+   "scope": "approved"
+  },
+  {
+   "id": "inv_training_directs",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_command_yard",
+    "T_GIZMO_RULE"
+   ],
+   "supports": [
+    "T_SPECIES_DEFS"
+   ],
+   "scope": "approved"
+  },
+  {
+   "id": "inv_mod_settings",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_SETTINGS_SWITCHES",
+    "LIVE_SETTINGS_PAGE"
+   ],
+   "supports": [
+    "sc_left_to_nature"
+   ],
+   "scope": "approved"
+  },
+  {
+   "id": "inv_droid_orders",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "4-5",
+   "decides": [
+    "T_OUT_STAYS_OUT"
+   ],
+   "supports": [
+    "T_SPECIES_DEFS"
+   ],
+   "scope": "out"
+  },
+  {
+   "id": "inv_shovel_for_animals",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "4-5",
+   "decides": [
+    "T_OUT_STAYS_OUT"
+   ],
+   "supports": [
+    "sc_command_yard"
+   ],
+   "scope": "out"
+  },
+  {
+   "id": "inv_standing_area_or_queue",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "4-5",
+   "decides": [
+    "T_OUT_STAYS_OUT",
+    "T_ORDER_KERNEL"
+   ],
+   "supports": [
+    "sc_command_yard"
+   ],
+   "scope": "out"
+  },
+  {
+   "id": "inv_feller_replants",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_left_to_nature",
+    "T_NATURE_KERNEL"
+   ],
+   "supports": [
+    "sc_whole_season"
+   ],
+   "scope": "approved"
+  },
+  {
+   "id": "inv_digger_backfills",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_left_to_nature",
+    "T_NATURE_KERNEL"
+   ],
+   "supports": [
+    "sc_whole_season"
+   ],
+   "scope": "approved"
+  },
+  {
+   "id": "inv_pen_contains_habit",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_left_to_nature",
+    "T_NATURE_KERNEL"
+   ],
+   "supports": [
+    "sc_whole_season"
+   ],
+   "scope": "approved"
+  },
+  {
+   "id": "inv_two_new_species",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_command_yard"
+   ],
+   "supports": [
+    "T_SPECIES_DEFS",
+    "LOOK_STAGE8"
+   ],
+   "scope": "approved"
+  },
+  {
+   "id": "two_beasts",
+   "source": "tree.json",
+   "kind": "experience",
+   "proves_at": "6",
+   "decides": [
+    "sc_command_yard"
+   ],
+   "supports": [
+    "T_SPECIES_DEFS",
+    "LOOK_STAGE8",
+    "sc_whole_season"
+   ]
+  },
+  {
+   "id": "trained_command",
+   "source": "tree.json",
+   "kind": "experience",
+   "proves_at": "6",
+   "decides": [
+    "sc_command_yard",
+    "T_GIZMO_RULE"
+   ],
+   "supports": [
+    "T_SETTINGS_SWITCHES",
+    "sc_whole_season"
+   ]
+  },
+  {
+   "id": "clear_trees",
+   "source": "tree.json",
+   "kind": "experience",
+   "proves_at": "6",
+   "decides": [
+    "sc_command_yard"
+   ],
+   "supports": [
+    "T_SPEED_READING",
+    "T_LOG_CLEAN",
+    "sc_whole_season"
+   ]
+  },
+  {
+   "id": "dig_pit",
+   "source": "tree.json",
+   "kind": "experience",
+   "proves_at": "6",
+   "decides": [
+    "sc_command_yard"
+   ],
+   "supports": [
+    "T_SPEED_READING",
+    "T_LOG_CLEAN",
+    "sc_whole_season"
+   ]
+  },
+  {
+   "id": "refused_at_drag",
+   "source": "tree.json",
+   "kind": "experience",
+   "proves_at": "6",
+   "decides": [
+    "sc_command_yard",
+    "T_ORDER_KERNEL"
+   ],
+   "supports": []
+  },
+  {
+   "id": "given_up",
+   "source": "tree.json",
+   "kind": "experience",
+   "proves_at": "6",
+   "decides": [
+    "sc_command_yard",
+    "T_ORDER_KERNEL"
+   ],
+   "supports": [
+    "sc_whole_season"
+   ]
+  },
+  {
+   "id": "digger_nature",
+   "source": "tree.json",
+   "kind": "experience",
+   "proves_at": "6",
+   "decides": [
+    "sc_left_to_nature",
+    "T_NATURE_KERNEL"
+   ],
+   "supports": [
+    "T_RATE_READING",
+    "sc_whole_season"
+   ]
+  },
+  {
+   "id": "feller_nature",
+   "source": "tree.json",
+   "kind": "experience",
+   "proves_at": "6",
+   "decides": [
+    "sc_left_to_nature",
+    "T_NATURE_KERNEL"
+   ],
+   "supports": [
+    "T_RATE_READING",
+    "sc_whole_season"
+   ]
+  },
+  {
+   "id": "pen_holds",
+   "source": "tree.json",
+   "kind": "experience",
+   "proves_at": "6",
+   "decides": [
+    "sc_left_to_nature",
+    "T_NATURE_KERNEL"
+   ],
+   "supports": [
+    "sc_whole_season"
+   ]
+  },
+  {
+   "id": "settings",
+   "source": "tree.json",
+   "kind": "experience",
+   "proves_at": "6",
+   "decides": [
+    "T_SETTINGS_SWITCHES",
+    "LIVE_SETTINGS_PAGE"
+   ],
+   "supports": [
+    "T_NATURE_KERNEL",
+    "T_GIZMO_RULE",
+    "sc_left_to_nature",
+    "T_LOG_CLEAN"
+   ]
+  },
+  {
+   "id": "whole_utility",
+   "source": "tree.json",
+   "kind": "experience",
+   "proves_at": "6",
+   "decides": [
+    "sc_whole_season"
+   ],
+   "supports": [
+    "T_LOG_CLEAN",
+    "LOOK_STAGE8"
+   ]
+  }
+ ]
+}

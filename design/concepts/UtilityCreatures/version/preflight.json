@@ -3,224 +3,112 @@
  "version": "0.1.0",
  "program": "src/RimMandrake/rimflow/preflight.py",
  "page": "design/specs/2026-12-05-preflight-one-program/boundary.md",
- "at": "2026-12-06T15:05:03Z",
+ "at": "2026-12-06T15:16:09Z",
  "verdict": "refuse",
- "exit_passes": false,
+ "exit_passes": true,
  "routes": [
-  "Stage 2"
+  "Stage 3"
  ],
  "refusals": [
   {
-   "check": "table_present",
-   "line": "version/test_table.json",
-   "evidence": "absent: no table names the deciding tests of the locked bars",
-   "smallest_fix": "write the table in the common form (one row per locked bar with its deciding tests, one entry per test; design/specs/2026-12-05-preflight-one-program/boundary.md, the-common-table), then run `python3 src/RimMandrake/rimflow/preflight.py run UtilityCreatures --write`",
-   "route": "Stage 2"
+   "check": "owed_to_the_build",
+   "line": "test LIVE_SETTINGS_PAGE",
+   "evidence": "marked new: src/RimMandrake/UtilityCreatures/validation.py is not written yet (RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
   },
   {
-   "check": "bars_complete",
-   "line": "bar clear_trees",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
+   "check": "owed_to_the_build",
+   "line": "test T_GIZMO_RULE",
+   "evidence": "marked new: src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_gizmo_rule.py is not written yet (RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
   },
   {
-   "check": "bars_complete",
-   "line": "bar dig_pit",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
+   "check": "owed_to_the_build",
+   "line": "test T_LOG_CLEAN",
+   "evidence": "marked new: src/RimMandrake/UtilityCreatures/validation.py is not written yet (RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
   },
   {
-   "check": "bars_complete",
-   "line": "bar digger_nature",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
+   "check": "owed_to_the_build",
+   "line": "test T_NATURE_KERNEL",
+   "evidence": "marked new: src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_nature_kernel.py is not written yet (RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
   },
   {
-   "check": "bars_complete",
-   "line": "bar feller_nature",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
+   "check": "owed_to_the_build",
+   "line": "test T_ORDER_KERNEL",
+   "evidence": "marked new: src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_order_kernel.py is not written yet (RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
   },
   {
-   "check": "bars_complete",
-   "line": "bar given_up",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
+   "check": "owed_to_the_build",
+   "line": "test T_OUT_STAYS_OUT",
+   "evidence": "marked new: src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_out_stays_out.py is not written yet (RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
   },
   {
-   "check": "bars_complete",
-   "line": "bar inv_cutter_ordered_cut",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
+   "check": "owed_to_the_build",
+   "line": "test T_RATE_READING",
+   "evidence": "marked new: src/RimMandrake/UtilityCreatures/validation.py is not written yet (RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
   },
   {
-   "check": "bars_complete",
-   "line": "bar inv_cutter_own_behaviour",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
+   "check": "owed_to_the_build",
+   "line": "test T_SETTINGS_SWITCHES",
+   "evidence": "marked new: src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_settings.py is not written yet (RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
   },
   {
-   "check": "bars_complete",
-   "line": "bar inv_digger_backfills",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
+   "check": "owed_to_the_build",
+   "line": "test T_SPECIES_DEFS",
+   "evidence": "marked new: src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_species_defs.py is not written yet (RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
   },
   {
-   "check": "bars_complete",
-   "line": "bar inv_digger_ordered_pit",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
+   "check": "owed_to_the_build",
+   "line": "test T_SPEED_READING",
+   "evidence": "marked new: src/RimMandrake/UtilityCreatures/validation.py is not written yet (RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
   },
   {
-   "check": "bars_complete",
-   "line": "bar inv_digger_own_digging",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
+   "check": "owed_to_the_build",
+   "line": "test sc_command_yard",
+   "evidence": "marked new: src/RimMandrake/UtilityCreatures/validation.py is not written yet (RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
   },
   {
-   "check": "bars_complete",
-   "line": "bar inv_drag_command_one_area",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
+   "check": "owed_to_the_build",
+   "line": "test sc_left_to_nature",
+   "evidence": "marked new: src/RimMandrake/UtilityCreatures/validation.py is not written yet (RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
   },
   {
-   "check": "bars_complete",
-   "line": "bar inv_droid_orders",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
-  },
-  {
-   "check": "bars_complete",
-   "line": "bar inv_exceptional_at_task",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
-  },
-  {
-   "check": "bars_complete",
-   "line": "bar inv_feller_replants",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
-  },
-  {
-   "check": "bars_complete",
-   "line": "bar inv_interrupted_dropped",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
-  },
-  {
-   "check": "bars_complete",
-   "line": "bar inv_mod_settings",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
-  },
-  {
-   "check": "bars_complete",
-   "line": "bar inv_pen_contains_habit",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
-  },
-  {
-   "check": "bars_complete",
-   "line": "bar inv_refuse_at_click",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
-  },
-  {
-   "check": "bars_complete",
-   "line": "bar inv_shovel_for_animals",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
-  },
-  {
-   "check": "bars_complete",
-   "line": "bar inv_standing_area_or_queue",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
-  },
-  {
-   "check": "bars_complete",
-   "line": "bar inv_training_directs",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
-  },
-  {
-   "check": "bars_complete",
-   "line": "bar inv_two_new_species",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
-  },
-  {
-   "check": "bars_complete",
-   "line": "bar pen_holds",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
-  },
-  {
-   "check": "bars_complete",
-   "line": "bar refused_at_drag",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
-  },
-  {
-   "check": "bars_complete",
-   "line": "bar settings",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
-  },
-  {
-   "check": "bars_complete",
-   "line": "bar trained_command",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
-  },
-  {
-   "check": "bars_complete",
-   "line": "bar two_beasts",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
-  },
-  {
-   "check": "bars_complete",
-   "line": "bar whole_utility",
-   "evidence": "locked, not in test_table.json",
-   "smallest_fix": "add the bar with its deciding tests",
-   "route": "Stage 2"
+   "check": "owed_to_the_build",
+   "line": "test sc_whole_season",
+   "evidence": "marked new: src/RimMandrake/UtilityCreatures/validation.py is not written yet (RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
   }
  ],
  "checks": [
   {
    "id": "table_present",
    "what": "the version has a test table",
-   "verdict": "refuse",
-   "refusals": 1,
-   "evidence": "design/concepts/UtilityCreatures/version/test_table.json absent",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "design/concepts/UtilityCreatures/version/test_table.json read",
    "notes": null
   },
   {
@@ -234,9 +122,9 @@
   {
    "id": "bars_complete",
    "what": "the table holds exactly the locked bars",
-   "verdict": "refuse",
-   "refusals": 28,
-   "evidence": "0 bars, 28 locked",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "28 bars, 28 locked",
    "notes": null
   },
   {
@@ -244,7 +132,7 @@
    "what": "every bar names a deciding test and every named test is defined",
    "verdict": "pass",
    "refusals": 0,
-   "evidence": "0 bars, 0 tests",
+   "evidence": "28 bars, 14 tests",
    "notes": null
   },
   {
@@ -252,7 +140,7 @@
    "what": "every test names its stage; each bar's proves_at is its highest decider",
    "verdict": "pass",
    "refusals": 0,
-   "evidence": "0 tests",
+   "evidence": "14 tests",
    "notes": null
   },
   {
@@ -260,15 +148,15 @@
    "what": "every test names the files it reads, never a whole unit without whole_why",
    "verdict": "pass",
    "refusals": 0,
-   "evidence": "0 tests",
+   "evidence": "14 tests",
    "notes": null
   },
   {
    "id": "owed_to_the_build",
    "what": "every test that is not written yet is owed to the offline build",
-   "verdict": "pass",
-   "refusals": 0,
-   "evidence": "0 new tests",
+   "verdict": "refuse",
+   "refusals": 13,
+   "evidence": "13 new tests",
    "notes": null
   },
   {
@@ -276,7 +164,7 @@
    "what": "every built test's file and reads are real",
    "verdict": "pass",
    "refusals": 0,
-   "evidence": "0 tests",
+   "evidence": "14 tests",
    "notes": null
   },
   {
@@ -284,7 +172,7 @@
    "what": "every built live test's entry is written in its file",
    "verdict": "pass",
    "refusals": 0,
-   "evidence": "0 live tests",
+   "evidence": "7 live tests",
    "notes": null
   },
   {
@@ -292,7 +180,7 @@
    "what": "every live test says why an offline test cannot decide its bar",
    "verdict": "pass",
    "refusals": 0,
-   "evidence": "0 live tests",
+   "evidence": "7 live tests",
    "notes": null
   },
   {
@@ -308,7 +196,7 @@
    "what": "every item a test or scene names is in the ledger",
    "verdict": "pass",
    "refusals": 0,
-   "evidence": "3 items named",
+   "evidence": "16 items named",
    "notes": null
   },
   {
