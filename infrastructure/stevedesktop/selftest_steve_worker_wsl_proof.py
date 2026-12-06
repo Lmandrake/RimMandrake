@@ -87,5 +87,31 @@ if callable(r):
     out = r(sh, "python.exe p.py A1", "proof_A1.log", 60)
     check("no python3 -> never rerun", len(calls) == 1, repr(calls))
 
+# HARNESS_REPAIR_CAUSE_4E52E202_3: modcheck runs as python.exe, whose ~ is C:\Users\<user>, so it never saw the
+# control copy that Archmagi pushes to the WSL home. control_copy_env names the copy and hands it across WSLENV with /p
+# (python.exe then reads \\wsl.localhost\<distro>\home\...: measured 2026-12-05 on SteveDesktop, rev 675 read).
+cc = getattr(W, "control_copy_env", None)
+check("control_copy_env exists", callable(cc), "worker.py has no control_copy_env")
+if callable(cc):
+    import control_snapshot as SNAP
+    real = SNAP.use_snapshot
+    try:
+        SNAP.use_snapshot = lambda: True
+        got = cc({"WSLENV": "A:B/p"})
+        check("a reader of the copy hands python.exe its path",
+              got.get("RM_CONTROL_SNAPSHOT") == os.path.expanduser(SNAP.DEFAULT_SNAPSHOT_PATH)
+              and got.get("WSLENV") == "A:B/p:RM_CONTROL_SNAPSHOT/p", repr(got))
+        got = cc({"RM_CONTROL_SNAPSHOT": "/x/s.json", "WSLENV": "RM_CONTROL_SNAPSHOT/p"})
+        check("a named copy is kept and passed once", got == {"RM_CONTROL_SNAPSHOT": "/x/s.json",
+                                                              "WSLENV": "RM_CONTROL_SNAPSHOT/p"}, repr(got))
+        got = cc({})
+        check("no WSLENV yet", got.get("WSLENV") == "RM_CONTROL_SNAPSHOT/p", repr(got))
+        SNAP.use_snapshot = lambda: False
+        check("a host that reads no copy is left alone", cc({"WSLENV": "A"}) == {"WSLENV": "A"}, repr(cc({"WSLENV": "A"})))
+    finally:
+        SNAP.use_snapshot = real
+    import inspect
+    check("every shell command the worker runs gets it", "control_copy_env(env)" in inspect.getsource(W.Attempt.sh))
+
 print("selftest_steve_worker_wsl_proof: %s" % ("FAIL %s" % FAILS if FAILS else "PASS"))
 sys.exit(1 if FAILS else 0)

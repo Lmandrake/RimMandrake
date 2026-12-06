@@ -1091,6 +1091,41 @@ def t_archmagi_sends_one_whole_copy(tmp):
         assert rec_err["verdict"] == "UNMEASURED" and "exit 255" in rec_err["cause"], rec_err
 
 
+def t_a_windows_reader_reads_the_copy(tmp):
+    """Promise a-windows-reader-reads-the-copy: under Windows python (no fcntl; modcheck runs as python.exe on
+    SteveDesktop), the reader of the copy imports and reads a whole copy; a missing copy is SettingUnreadable and the
+    raid pause reads it as a pause that keeps the chains its file lists, never a crash (HARNESS_REPAIR_CAUSE_4E52E202_3:
+    J20261206T010504Z-617442 died at `import fcntl`, no sheet)."""
+    good = tmp / "snapshot.json"
+    good.write_text(json.dumps({"schema": 1, "rev": 7, "sent_at": time.time(), "settings": {}, "owner_holds": {}}),
+                    encoding="utf-8")
+    probe = (
+        "import json, os, sys\n"
+        "sys.modules['fcntl'] = None\n"          # import fcntl raises ImportError, as on Windows python
+        "sys.path.insert(0, %r)\n"
+        "import control_snapshot as SNAP, control_settings as S, raid_pause as RP\n"
+        "assert SNAP.read_copy(sys.argv[1])['rev'] == 7\n"
+        "os.environ['RM_CONTROL_SNAPSHOT'] = sys.argv[2]\n"
+        "try:\n"
+        "    SNAP.read_copy()\n"
+        "    raise SystemExit('a missing copy read')\n"
+        "except S.SettingUnreadable as e:\n"
+        "    assert 'missing' in str(e), e\n"
+        "chains = json.load(open(RP.settings_path(RP.SWITCH), encoding='utf-8')).get('chains') or {}\n"
+        "s = RP.switch()\n"
+        "assert s['paused'] and 'snapshot missing' in (s['unreadable'] or ''), s\n"
+        "assert s['chains'] == chains, (s['chains'], chains)\n"
+        "for mod, cs in chains.items():\n"
+        "    for c in cs:\n"
+        "        assert RP.chain_paused(mod, c), (mod, c)\n"
+        "print('READ', len(chains))\n"
+    ) % str(ROOT / "src/RimMandrake/rimflow")
+    env = {k: v for k, v in os.environ.items() if not k.startswith("RM_CONTROL")}
+    r = subprocess.run([sys.executable, "-c", probe, str(good), str(tmp / "missing.json")], env=env,
+                       capture_output=True, text=True, timeout=600)
+    assert r.returncode == 0 and "READ" in r.stdout, (r.returncode, r.stdout[-500:], r.stderr[-1500:])
+
+
 def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
     """Promise a-stale-copy-stops-new-work-on-stevedesktop: on SteveDesktop, readers read the snapshot copy and raise
     SettingUnreadable naming the age when missing, unreadable or older than STALE_COPY_S; steve_lane_sweep proves zero
@@ -1888,6 +1923,7 @@ def main():
         t_each_starter_of_work_reads_what_binds_it,
         t_archmagi_sends_one_whole_copy,
         t_a_stale_copy_stops_new_work_on_stevedesktop,
+        t_a_windows_reader_reads_the_copy,
         t_each_migration_step_keeps_every_launch_decision,
         t_a_migrated_key_leaves_its_file_in_the_same_commit,
         t_the_slot_allocator_reads_the_store,

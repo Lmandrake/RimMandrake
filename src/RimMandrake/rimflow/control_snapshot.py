@@ -15,7 +15,6 @@ Deterministic Python only.
 """
 import argparse
 from contextlib import closing, contextmanager
-import fcntl
 import hashlib
 import json
 import math
@@ -201,6 +200,9 @@ def _push_lock(host, remote_path, reading_path=None):
     rp.parent.mkdir(parents=True, exist_ok=True)
     digest = hashlib.sha256(f"{host}\0{remote_path}".encode("utf-8")).hexdigest()[:16]
     lock_file = rp.parent / f".push-{digest}.lock"
+    # fcntl here, not at the top: the reader of the copy also runs under Windows python (modcheck as python.exe on
+    # SteveDesktop), which has no fcntl; only Archmagi's Linux push takes this lock (HARNESS_REPAIR_CAUSE_4E52E202_3)
+    import fcntl
     with open(lock_file, "a+", encoding="utf-8") as lf:
         fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
         try:

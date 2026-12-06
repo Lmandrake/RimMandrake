@@ -72,14 +72,19 @@ def switch(path=None):
                 "chains": chains if isinstance(chains, dict) else {}, "unreadable": None}
     import control as C
     import control_settings as S
+    raw = None
     try:
         raw = _read_switch_file(p)
         d = S.overlay_step("holds-and-pauses", raw, source=_RAID_SOURCE)
         if not isinstance(d.get("paused"), bool):
             raise ValueError("no true or false `paused`")
     except (OSError, ValueError, C.Unreadable, C.Refused) as e:
+        # a store that cannot be read keeps the chains that the file lists, so a listed raid chain is still not run
+        # (Windows python on SteveDesktop read chains {} and would run it: HARNESS_REPAIR_CAUSE_4E52E202_3)
+        kept = raw.get("chains") if isinstance(raw, dict) else None
         return {"paused": True, "since": "", "why": "the switch cannot be read", "allow": [], "allow_why": {},
-                "chains": {}, "unreadable": "control store: %s: %s" % (type(e).__name__, e)}
+                "chains": kept if isinstance(kept, dict) else {},
+                "unreadable": "control store: %s: %s" % (type(e).__name__, e)}
     allow, chains = d.get("allow"), d.get("chains")
     allow_why = d.get("allow_why")
     return {"paused": d["paused"], "since": str(d.get("since") or ""), "why": str(d.get("why") or ""),

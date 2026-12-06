@@ -1084,6 +1084,26 @@ def driver_budget_export(timeout_s):
     return ("export MODCHECK_DRIVERS_BUDGET_S=%d WSLENV=${WSLENV:+$WSLENV:}MODCHECK_DRIVERS_BUDGET_S; " % budget)
 
 
+def control_copy_env(env):
+    """-> env with the control copy's path handed to Windows python. On SteveDesktop the settings and hold readers read
+    the copy that Archmagi pushes to the WSL home (control_snapshot.py); modcheck runs as python.exe, whose ~ is
+    C:\\Users\\<user>, so without this it never sees the copy and every setting reads unreadable
+    (HARNESS_REPAIR_CAUSE_4E52E202_3). WSLENV's /p turns the path into \\\\wsl.localhost\\<distro>\\home\\... A tree
+    older than control_snapshot.py leaves env as it is."""
+    if not env.get("RM_CONTROL_SNAPSHOT"):
+        try:
+            import control_snapshot as SNAP
+        except ImportError:
+            return env
+        if not SNAP.use_snapshot():
+            return env
+        env["RM_CONTROL_SNAPSHOT"] = os.path.expanduser(SNAP.snapshot_path())
+    names = [n for n in (env.get("WSLENV") or "").split(":") if n]
+    if "RM_CONTROL_SNAPSHOT" not in [n.split("/", 1)[0] for n in names]:
+        env["WSLENV"] = ":".join(names + ["RM_CONTROL_SNAPSHOT/p"])
+    return env
+
+
 class Stopped(Exception):
     pass
 
@@ -1135,6 +1155,7 @@ class Attempt:
         env = dict(os.environ)
         if not (env.get("RIMFLOW_SEAT") or env.get("AGENT_SEAT")):
             env["RIMFLOW_SEAT"] = "RUNNER"
+        env = control_copy_env(env)
         self.child = subprocess.Popen(["bash", "-c", cmd], cwd=CLONE, stdin=subprocess.DEVNULL, stdout=logf,
                                       stderr=subprocess.STDOUT, start_new_session=True, env=env)
         try:

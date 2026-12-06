@@ -321,6 +321,18 @@ def t_switch_unreadable_is_paused():
         assert s["paused"] and s["unreadable"] and p in s["unreadable"], (body, s)
         assert client("jawa/fire_raid", {"dryRun": False}) == "refused"
     assert json.load(open(FIXTURE_SWITCH))["paused"] in (True, False)
+    # the store cannot be read (Windows python on SteveDesktop sees no copy of it): still a pause, and a chain that the
+    # file lists is still not run (HARNESS_REPAIR_CAUSE_4E52E202_3)
+    import control_settings as CS
+
+    def unreadable(*a, **k):
+        raise CS.SettingUnreadable("control snapshot missing: C:/Users/x/snapshot.json")
+    RP.SWITCH = RP._DEFAULT_SWITCH
+    with patch.object(CS, "overlay_step", unreadable), \
+            patch.object(RP, "_read_switch_file", lambda p: {"paused": False, "chains": {"Visibility": {"c_raid": "a raid"}}}):
+        s = RP.switch()
+        assert s["paused"] and "snapshot missing" in (s["unreadable"] or ""), s
+        assert RP.chain_paused("Visibility", "c_raid") == "a raid" and not RP.chain_paused("Visibility", "c_other"), s
 
 
 def t_one_command_lifts():

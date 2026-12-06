@@ -2,8 +2,8 @@
 
 Code: `src/RimMandrake/rimflow/control_settings.py` (the declarations, `setting()`, the write, the check,
 the stop, the census, the migration steps and the restore), `src/RimMandrake/rimflow/work_starters.py` (the list of the
-starters of work and their census). A later ticket adds `src/RimMandrake/rimflow/control_snapshot.py`
-(the one copy that Archmagi sends to SteveDesktop, and its reader there). The store that these extend is
+starters of work and their census), `src/RimMandrake/rimflow/control_snapshot.py` (the one copy that Archmagi sends
+to SteveDesktop, and its reader there). The store that these extend is
 `src/RimMandrake/rimflow/control.py` (page `design/specs/2026-11-18-pipeline-control-surface/boundary.md`). The page of
 the account plan that group 3 rewires is `design/specs/2026-11-24-account-plan-one-file/boundary.md`.
 
@@ -189,6 +189,12 @@ The copy to SteveDesktop (his answer to decision 3):
 - **a-stale-copy-stops-new-work-on-stevedesktop.** On SteveDesktop, the reader of the copy raises
   `SettingUnreadable` when the copy is missing, unreadable or older than `STALE_COPY_S`. The test lane there then starts
   no new work and writes one line that names the age of the copy. It never uses the old values.
+- **a-windows-reader-reads-the-copy.** On SteveDesktop, modcheck runs as Windows python (`python.exe`), which has no
+  `fcntl` and whose `~` is the Windows home. `control_snapshot.py` imports there: only Archmagi's push lock takes
+  `fcntl`. The test lane's worker (`control_copy_env` in `infrastructure/stevedesktop/worker.py`) hands each command
+  the path of the copy through `WSLENV` with `/p`, so Windows python reads the same copy. A missing copy is
+  `SettingUnreadable`, never a crash. The worker's half is tested in
+  `infrastructure/stevedesktop/selftest_steve_worker_wsl_proof.py`.
 
 The migration (each step in §MIGRATION):
 

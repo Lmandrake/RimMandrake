@@ -62,7 +62,9 @@ says `"paused": true`.
 - **chain-is-not-run.** While the pause is on, a chain listed in `chains` or stopped by a refused raid call records its
   skipped rows with `execution: not_run`. Those rows read `NOT_RUN` with the pause word in the acceptance report. The other
   chains go on, and verification counts only executed rows. The test lane refuses a job whose every chain is paused.
-- **switch-unreadable-is-paused.** A switch that is missing or cannot be read is a pause, and its reason is named.
+- **switch-unreadable-is-paused.** A switch that is missing or cannot be read is a pause, and its reason is named. When
+  the control store cannot be read (Windows python with no copy of it), the chains that the file lists stay listed, so a
+  listed raid chain is still not run.
 - **one-command-lifts.** `raid_pause.py lift --why`, `pause --why`, `allow ITEM --why` and `disallow ITEM --why` write the switch and
   land it. Exit 0 written and landed; 2 refused, nothing written (no why, or a role run); 4 written and not landed.
 - **briefs-carry-the-rule.** The builder's, the driver's, the steward's and the Designer's briefs, the test pilot and the bridge driver
