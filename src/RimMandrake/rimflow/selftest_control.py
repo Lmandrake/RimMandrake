@@ -3351,7 +3351,7 @@ def t_gates_on_stevedesktop_read_archmagis_copy():
     C.switch("mod:Graffiti", True, "stopped (kill): force kill test", p=DB)
     C.switch("item:LOCAL_STOPPED_ITEM", True, "stopped (at_easy_spot): local run", p=DB)
     CS.seed_fixture_store(DB, steps=("mod-pipeline-steering",))
-    CS.set_values({"mod_pipeline.advancing": ["Graffiti"]}, "the local store's old list", p=DB)
+    CS.set_values({"mod_pipeline.advancing": ["Graffiti", "Pyrelands"]}, "the local store's old list", p=DB)
     copy = os.path.join(TMP, "snapshot.json")
     now = time.time()
     doc = {"schema": 1, "rev": 671, "sent_at": now, "sent_at_utc": "x", "source_host": "Archmagi",
@@ -3378,6 +3378,8 @@ def t_gates_on_stevedesktop_read_archmagis_copy():
               b)
         b = C.blocked(spec("g5", family="detached", mod="FlowWorks")) or ""
         check("NOT ADVANCING" in b, "a mod on neither list waits", b)
+        b = C.blocked(spec("g8", family="detached", mod="Pyrelands")) or ""
+        check("NOT ADVANCING" in b and "Pyrelands" in b, "a mod on only the local advancing list waits", b)
         import pipeline_pause as PP
         pz = os.path.join(TMP, "no_pause.json")
         oldpz = os.environ.get("RM_PIPELINE_PAUSE_FILE")
@@ -3403,6 +3405,13 @@ def t_gates_on_stevedesktop_read_archmagis_copy():
             check(False, "a stale copy refuses, never reads the local store", b)
         except C.Unreadable as e:
             check("stale" in str(e), "a stale copy: the read says UNMEASURED with its cause", str(e))
+        import one_mod_rule as OMR
+        with contextlib.closing(C.read()) as c:
+            try:
+                row = OMR.not_advancing(c, spec("g9", family="detached", mod="Ignition"))
+                check(False, "the one-mod rule raises Unreadable on a stale copy", row)
+            except C.Unreadable as e:
+                check("stale" in str(e), "the one-mod rule keeps the stale copy's cause", str(e))
     finally:
         if old is None:
             os.environ.pop("RM_CONTROL_SNAPSHOT", None)

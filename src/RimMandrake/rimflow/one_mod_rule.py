@@ -34,24 +34,24 @@ def game_mods(spec):
 def not_advancing(c, spec):
     """-> a rule row {layer: "rule", scope, why} when the run `spec` is game work of a mod that is not on the advancing
     list, read on the caller's connection `c` (in its transaction); else None. A list that cannot be read refuses the
-    game work, named: could not look is never "it advances"."""
+    game work, named. An unreadable copy raises control.Unreadable with its cause."""
     mods = game_mods(spec)
     if not mods:
         return None
     import control as C
     import control_settings as S
-    try:
-        if C.on_copy(c):        # SteveDesktop: Archmagi's copy, never the local store's old list
-            import control_snapshot as SNAP
-            listed = SNAP.snapshot_advancing()
-        else:
+    if C.on_copy(c):        # SteveDesktop: Archmagi's copy, never the local store's old list
+        import control_snapshot as SNAP
+        listed = SNAP.snapshot_advancing()  # SettingUnreadable is a control.Unreadable
+    else:
+        try:
             base = [C.key(m) for m in S.setting("mod_pipeline.advancing", conn=c)]
             rows = C._queue_rows(c)
             listed = C._queue_order(rows, base) if rows else base
-    except Exception as e:  # noqa: BLE001 - could not look: the game work waits, and says why
-        why = ("could not look at the advancing list (%s: %s), so no game work of %s starts; repair the store's "
-               "mod_pipeline.advancing" % (type(e).__name__, e, ", ".join(mods)))
-        return {"layer": "rule", "scope": "mod:" + mods[0], "why": why}
+        except Exception as e:  # noqa: BLE001 - could not look: the game work waits, and says why
+            why = ("could not look at the advancing list (%s: %s), so no game work of %s starts; repair the store's "
+                   "mod_pipeline.advancing" % (type(e).__name__, e, ", ".join(mods)))
+            return {"layer": "rule", "scope": "mod:" + mods[0], "why": why}
     waiting = [m for m in mods if m not in listed]
     if not waiting:
         return None
@@ -64,7 +64,7 @@ def not_advancing(c, spec):
 def advancing_why(spec, p=None):
     """-> why the one-mod rule keeps the run `spec` from starting (not_advancing on its own read of the store `p`), or
     None. For a reader that is not a launch (the test queue's doors): no switch is read here. Raises control.Unreadable
-    when the store cannot be opened."""
+    when the store cannot be opened or its copy cannot be read."""
     import control as C
     c = C.read(p)
     try:
