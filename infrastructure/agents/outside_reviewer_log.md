@@ -2985,3 +2985,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `59096e16b02`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2197 matched`: 2033 read, 164 flagged, 0 left), Kind 4 `rulings.csv` (336 BARE rows, 0 missing from `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (1 mod updated since the 09:50 PST `Pyrelands` audit: `FlowWorks` updated `Defs/Machinery/RM_LiquidLogistics.xml` in `cea7e2f0a16`, 133 XML files). Proceeding to Kind 5 def audit for `FlowWorks`.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## DEF_AUDIT FlowWorks   Sun Dec  6 10:12:57 PST 2026
+- files: 133 XML files under src/RimMandrake/FlowWorks/ (re-audited after `cea7e2f0a16`: edited `Defs/Machinery/RM_LiquidLogistics.xml`)
+- result: AUDIT 0
+- what: Re-audited all 133 FlowWorks XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks. Verified all 12 FlowWorks classes in `RM_LiquidLogistics.xml` compile in `RimMandrake_FlowWorks.csproj`. All 26 patch files resolve against `src/` and Core/DLC defs. Only the two third-party targets (`VFE_Sprinkler`, `VGE_Astrofuel`) remain could not look. Branch `outside-review/DEF_AUDIT_FlowWorks` (`21f3986046a`) already holds the matching audit (`read: 133 XML files; findings: 0; could not look: 2`).
+- landed: main (with this log entry); branch `outside-review/DEF_AUDIT_FlowWorks` (`21f3986046a`) unchanged
+- machine: nothing
