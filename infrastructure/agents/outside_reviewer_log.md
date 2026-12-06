@@ -2319,3 +2319,10 @@ Outcome: CLEAN
 - what: Read `selftest_work_starters_census.py`, `work_starters.py`, and `outside_reviewer_keeper.py` whole against `each-starter-of-work-reads-what-binds-it`. `work_starters.py census` and `selftest_work_starters_census.py` failed on `origin/main` because `outside_reviewer_keeper.py:213` was absent from `STARTERS`. Added `outside_reviewer_keeper` to `STARTERS` in `work_starters.py`, reading `control.blocked` and documenting its seven non-applicable kinds. Verified `work_starters.py census` exits 0 (0 faults), `selftest_work_starters_census.py` passes 6/6, and `selftest_control_settings.py` passes 30/30. Flagged `work_starters.py` and marked `selftest_work_starters_census.py` clean. Census now reads `RESULT: 1659 left of 2178 matched` (0 code files left; 387 `.md`, 1271 `.json`, 1 `.jsonl` left).
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE pipeline markdown and boundary pages (387 files)   2026-12-05 19:30 PST
+- files: 387 unread pipeline .md files (386 boundary.md pages and src/RimMandrake/rimflow/roles/quiet_scan.md)
+- result: CLEAN
+- what: Read all 387 remaining pipeline `.md` files whole (386 boundary pages and `roles/quiet_scan.md`, plus `2026-12-05-art-walk-look-calibration/boundary.md`). Verified every boundary page names concrete promises, inputs, limits, and covering tests with zero contradictions. Ran `boundary_check.py` (RC=0) confirming every boundary page's promises are covered. Marked all 387 `.md` files clean. Census now reads `RESULT: 1272 left of 2178 matched` (0 code files and 0 `.md` files left; 1271 `.json` and 1 `.jsonl` left).
+- landed: main (with this log entry)
+- machine: nothing
