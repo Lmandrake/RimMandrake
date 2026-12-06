@@ -56,12 +56,13 @@ def table():
     }
 
 
-def fixture(tt=None, extra=None):
+def fixture(tt=None, extra=None, scene_requirements=None):
     root = tempfile.mkdtemp(prefix="selftest_preflight_")
     git(root, "init", "-q", "-b", "main")
     write(root, CON + "/version/VERSION.json", {"mod": MOD, "version": "0.1.0", "state": "locked"})
     write(root, CON + "/version/locked_bars.json", {"mod": MOD, "version": "0.1.0", "ids": ["b1", "b2"]})
-    write(root, CON + "/scenes.json", {"scenes": [{"id": "sc_a", "kind": "acceptance", "requirement": ["b1"],
+    write(root, CON + "/scenes.json", {"scenes": [{"id": "sc_a", "kind": "acceptance", "requirement": ["b1"] if scene_requirements is None
+                                                    else scene_requirements,
                                                     "entry_point": "src/Mod/live.py::scene_a"}]})
     write(root, CON + "/record.json", {"inventory": [{"id": "b2", "impl_evidence": ["src/Mod/A.cs"]}]})
     write(root, "src/Mod/A.cs", "class A {}\n")
@@ -148,6 +149,9 @@ def t_a_table_fault_routes_to_stage_two():
     t = table(); t["bars"][0]["decides"] = ["T_OK"]; t["bars"][0]["supports"] = ["LOOK"]
     plants.append(("scenes_wired", "sc_a", t))
     t = table(); t["tests"]["sc_a"]["item"] = "ITEM_NOPE"; plants.append(("items_real", "ITEM_NOPE", t))
+    t = table(); t["bars"][0]["decides"] = ["T_OK"]; t["bars"][0]["supports"] = ["sc_a"]
+    t["bars"][1]["decides"].append("sc_a")
+    plants.append(("scenes_wired", "bar b1 scene sc_a", t))
     for check, words, tt in plants:
         root = fixture(tt)
         try:
@@ -157,6 +161,20 @@ def t_a_table_fault_routes_to_stage_two():
                    check, words, rc, [(r["check"], r["route"]) for r in (pf or {}).get("refusals", [])]))
         finally:
             shutil.rmtree(root, ignore_errors=True)
+
+
+def t_a_support_only_scene_routes_to_stage_two():
+    tt = table()
+    tt["bars"][0]["decides"] = ["T_OK"]
+    tt["bars"][0]["supports"].append("sc_a")
+    root = fixture(tt, scene_requirements=[])
+    try:
+        rc, pf = run(root)
+        ok(has(pf, "scenes_wired", "Stage 2", "sc_a") and rc == 1
+           and not M.read_preflight_exit(root, MOD, "0.1.0")[0],
+           "a scene that only supports a bar: a Stage 2 refusal, exit 1, the exit refuses")
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
 
 
 def t_a_whole_unit_declaration_is_refused():
@@ -228,7 +246,8 @@ def t_no_run_is_unmeasured():
 
 def main():
     for c in (t_a_sound_table_passes, t_work_owed_to_the_build_routes_to_stage_three,
-              t_a_table_fault_routes_to_stage_two, t_a_whole_unit_declaration_is_refused,
+              t_a_table_fault_routes_to_stage_two, t_a_support_only_scene_routes_to_stage_two,
+              t_a_whole_unit_declaration_is_refused,
               t_a_design_fault_routes_to_stage_one, t_could_not_look_is_not_a_verdict, t_no_run_is_unmeasured):
         c()
     print("%s: %d failed" % ("FAIL" if FAILS else "ALL PASS", len(FAILS)))

@@ -104,7 +104,7 @@ for cid, case in CASE.items():
     T[cid] = dict(id=cid, kind="offline", stage="4-5", file=U + "selftest_sun_heat.py", case=case,
                   command='python3 %sselftest_sun_heat.py --require "%s"' % (U, case), observes=c["what"],
                   reads=keyed(c["what"], [U + "selftest_sun_heat.py", PROGRAM, CSPROJ]), new=not built,
-                  item=None, owed_by=None if built else STEP[cid])
+                  item=None, owed_by=None if built else STEP.get(cid, "restore the C# selftest case"))
 # C_tick_cost is read in the game (floor.json tick_cost: "on the small list, with every row on and with every row off")
 T["C_tick_cost"] = dict(
     id="C_tick_cost", kind="live_minimal", stage="6", file=SCENES_SCRIPT, entry="check_tick_cost",

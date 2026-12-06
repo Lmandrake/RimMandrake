@@ -247,7 +247,7 @@ def preflight(root, mod, run_tests=True, runner=run_command):
     if not isinstance(scenes, dict):
         notes = "no scenes.json: skipped"
     else:
-        on_bar = {x for b in B for x in _aslist(b.get("decides")) + _aslist(b.get("supports"))}
+        on_bar = {x for b in B for x in _aslist(b.get("decides"))}
         for sc in scenes.get("scenes") or []:
             if not isinstance(sc, dict) or sc.get("kind") == "exploration" or not sc.get("entry_point"):
                 continue
@@ -256,7 +256,7 @@ def preflight(root, mod, run_tests=True, runner=run_command):
                 f.append(("scenes.json " + str(sid), "no test row", "add the scene's test", S2))
                 continue
             if sid not in on_bar:
-                f.append(("scenes.json " + sid, "on no bar", "put it on its bar", S2))
+                f.append(("scenes.json " + sid, "decides no bar", "put it in its bar's decides", S2))
             for leaf in _aslist(sc.get("requirement")):
                 if leaf in bids and sid not in _aslist(bids[leaf].get("decides")):
                     f.append(("bar " + leaf, "scene %s is required for it but does not decide it" % sid,
