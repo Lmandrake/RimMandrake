@@ -7,7 +7,7 @@
     <label>fire-start mark</label>
     <description>The scorched point where a large fire began. Select it to read what lit the fire. Fades as the burn scar heals.</description>
     <thingClass>RimMandrake.Ignition.Thing_RM_FireStartMark</thingClass>
-    <category>Building</category>
+    <category>Ethereal</category>
     <graphicData>
       <texPath>Things/Building/Misc/PartySpot</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -22,12 +22,6 @@
     <selectable>true</selectable>
     <neverMultiSelect>true</neverMultiSelect>
     <drawerType>MapMeshOnly</drawerType>
-    <building>
-      <isEdifice>false</isEdifice>
-      <claimable>false</claimable>
-      <deconstructible>false</deconstructible>
-      <isInert>true</isInert>
-    </building>
     <statBases>
       <Flammability>0</Flammability>
     </statBases>

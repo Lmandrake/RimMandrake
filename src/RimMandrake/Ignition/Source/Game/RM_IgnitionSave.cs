@@ -29,7 +29,7 @@ namespace RimMandrake.Ignition
                     links.Add(string.Join(";", l.Source.X, l.Source.Y, l.Target.X, l.Target.Y, D(l.Link.Began), D(l.Link.Duration), D(l.Link.Credit)));
                 ignited = new List<string>();
                 foreach (Cell2 g in snap.IgnitedHistory) ignited.Add(g.X + ";" + g.Y);
-                head = string.Join(";", snap.HasWind ? 1 : 0, D(snap.LastWind.Strength), D(snap.LastWind.BearingDegrees), D(snap.LastWind.Vx), D(snap.LastWind.Vy), snap.LastWind.IsCalm ? 1 : 0, snap.NextSerial);
+                head = string.Join(";", snap.HasWind ? 1 : 0, D(snap.LastWind.Strength), D(snap.LastWind.BearingDegrees), D(snap.LastWind.Vx), D(snap.LastWind.Vy), snap.LastWind.IsCalm ? 1 : 0, snap.NextSerial, D(snap.Pace));
             }
             Scribe_Values.Look(ref head, "fireEdgeHead");
             Scribe_Collections.Look(ref fires, "fireEdgeFires", LookMode.Value);
@@ -39,6 +39,7 @@ namespace RimMandrake.Ignition
             string[] h = head.Split(';');
             snap = new FireEdgeSnapshot
             {
+                Pace = h.Length > 7 ? P(h[7]) : 1.0,
                 HasWind = h[0] == "1",
                 LastWind = new WindSample(P(h[1]), P(h[2]), P(h[3]), P(h[4]), h[5] == "1"),
                 NextSerial = long.Parse(h[6], Inv),

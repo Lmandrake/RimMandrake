@@ -139,7 +139,8 @@ namespace RimMandrake.Ignition
                 if (f == null) continue;
                 Room fr = c.GetRoom(map);
                 int fireRoom = fr != null ? fr.ID : -1;
-                if (RM_FireSenseKernel.IsThreateningFire(p.x, p.z, pawnRoom, c.x, c.z, fireRoom, wind))
+                bool lineClear = c == p || GenSight.LineOfSight(p, c, map, skipFirstCell: true);
+                if (RM_FireSenseKernel.IsThreateningFire(p.x, p.z, pawnRoom, c.x, c.z, fireRoom, wind, lineClear))
                 {
                     nearFireCells.Add(new Cell2(c.x, c.z));
                     nearFireThings.Add(f);

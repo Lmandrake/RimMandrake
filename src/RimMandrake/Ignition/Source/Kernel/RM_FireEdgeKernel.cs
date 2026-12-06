@@ -322,7 +322,7 @@ namespace RimMandrake.Ignition
                 _wind = wind;
                 _hasWind = true;
             }
-            else if (paceChanged)
+            if (paceChanged)
             {
                 Replan(map, currentTick, _wind);
             }
@@ -392,6 +392,7 @@ namespace RimMandrake.Ignition
             Ignited.Clear();
             _queue.Clear();
 
+            Pace = snap.Pace > 0.0 ? snap.Pace : 1.0;
             _hasWind = snap.HasWind;
             _wind = snap.LastWind;
             _nextSerial = snap.NextSerial;

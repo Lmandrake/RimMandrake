@@ -107,9 +107,10 @@ namespace RimMandrake.Ignition
                 if (cell.GetFirstThing(map, FireStartMarkDef) != null) continue;
                 var mark = (Thing_RM_FireStartMark)ThingMaker.MakeThing(FireStartMarkDef);
                 mark.Initialize(inc.Cause, inc.Actor, inc.StartTick, t, inc.BurnedCells);
-                GenSpawn.Spawn(mark, cell, map, Rot4.North);
+                GenSpawn.Spawn(mark, cell, map);
                 fireStartMarksPlaced++;
             }
+            if (t % 2500 == 0) burnRecord.Prune(t);
         }
 
         private void ExposeBurnRecord()

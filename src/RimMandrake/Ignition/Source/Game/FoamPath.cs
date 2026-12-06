@@ -18,8 +18,9 @@ namespace RimMandrake.Ignition
         private static ThingDef sprayerDef;
         private static bool sprayerDefLooked;
 
-        // Tracks warmups started by automatic foam so switching foamPathEnabled off cancels only auto shots.
-        private readonly Dictionary<int, Stance_Warmup> autoFoamWarmups = new Dictionary<int, Stance_Warmup>();
+        // Tracks warmups started by automatic foam so switching foamPathEnabled off cancels only auto shots immediately.
+        private readonly Dictionary<Pawn, Stance_Warmup> autoFoamWarmups = new Dictionary<Pawn, Stance_Warmup>();
+        private readonly List<Pawn> foamStale = new List<Pawn>();
         private readonly List<IntVec3> foamAhead = new List<IntVec3>();
         private readonly List<int> foamAheadX = new List<int>();
         private readonly List<int> foamAheadZ = new List<int>();
@@ -54,48 +55,54 @@ namespace RimMandrake.Ignition
         private void TickFoamPath(int t)
         {
             if (SprayerDef == null) return;
+            bool enabled = RM_IgnitionSettings.foamPathEnabled;
 
-            // Fix 1: cancel any auto-started warmup immediately when automatic foam is switched off.
+            // Fix 1: cancel any auto-started warmup on the very next tick when automatic foam is switched off,
+            // and prune any pawn that finished aiming, died, despawned, or changed faction.
             if (autoFoamWarmups.Count > 0)
             {
-                var stale = new List<int>();
-                List<Pawn> playerPawns = map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
-                for (int i = 0; i < playerPawns.Count; i++)
+                foamStale.Clear();
+                foreach (KeyValuePair<Pawn, Stance_Warmup> kv in autoFoamWarmups)
                 {
-                    Pawn p = playerPawns[i];
-                    if (!autoFoamWarmups.TryGetValue(p.thingIDNumber, out Stance_Warmup tracked)) continue;
+                    Pawn p = kv.Key;
+                    Stance_Warmup tracked = kv.Value;
+                    if (p == null || p.Destroyed || !p.Spawned || p.Map != map || p.Faction != Faction.OfPlayer)
+                    {
+                        foamStale.Add(p);
+                        continue;
+                    }
                     bool warming = p.stances?.curStance == tracked;
                     if (!warming)
                     {
-                        stale.Add(p.thingIDNumber);
+                        foamStale.Add(p);
                         continue;
                     }
-                    if (RM_FoamPathKernel.ShouldCancelAutoWarmup(S.FoamPathEnabled, true, p.Drafted, warming))
+                    if (RM_FoamPathKernel.ShouldCancelAutoWarmup(enabled, true, p.Drafted, warming))
                     {
                         p.stances.CancelBusyStanceSoft();
-                        stale.Add(p.thingIDNumber);
+                        foamStale.Add(p);
                     }
                 }
-                for (int i = 0; i < stale.Count; i++) autoFoamWarmups.Remove(stale[i]);
+                for (int i = 0; i < foamStale.Count; i++) autoFoamWarmups.Remove(foamStale[i]);
             }
 
-            if (!S.FoamPathEnabled) return;
+            if (!enabled) return;
             if (map.listerThings.ThingsOfDef(ThingDefOf.Fire).Count == 0) return;
 
             List<Pawn> pawns = map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
             for (int i = 0; i < pawns.Count; i++)
             {
                 Pawn p = pawns[i];
-                if (p.equipment?.Primary?.def == SprayerDef) TryAutoFoam(p);
+                if (p.equipment?.Primary?.def == SprayerDef) TryAutoFoam(p, enabled);
             }
         }
 
-        private void TryAutoFoam(Pawn p)
+        private void TryAutoFoam(Pawn p, bool enabled)
         {
             Verb verb = SprayerVerb(p);
             bool sleeping = !p.Awake();
             RM_FoamGate gate = RM_FoamPathKernel.Gate(
-                S.FoamPathEnabled,
+                enabled,
                 verb != null,
                 p.RaceProps.Humanlike && p.Faction == Faction.OfPlayer,
                 p.Drafted,
@@ -138,7 +145,7 @@ namespace RimMandrake.Ignition
             {
                 foamCastsStarted++;
                 if (p.stances?.curStance is Stance_Warmup warmup && warmup.verb == verb)
-                    autoFoamWarmups[p.thingIDNumber] = warmup;
+                    autoFoamWarmups[p] = warmup;
             }
         }
     }

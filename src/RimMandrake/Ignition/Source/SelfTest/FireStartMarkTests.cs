@@ -111,9 +111,66 @@ namespace RimMandrake.Ignition.SelfTest
                 XmlNode def = doc.SelectSingleNode("/Defs/ThingDef[defName='RM_FireStartMark']");
                 TestRunner.AssertTrue(def != null, "RM_FireStartMark ThingDef present");
                 TestRunner.AssertEqual("true", def.SelectSingleNode("selectable")?.InnerText?.Trim().ToLowerInvariant(), "mark is selectable");
+                TestRunner.AssertEqual("Ethereal", def.SelectSingleNode("category")?.InnerText?.Trim(),
+                    "mark uses Ethereal category so ThingWithComps causes no config error and never wipes floor buildings");
                 TestRunner.AssertEqual("RimMandrake.Ignition.Thing_RM_FireStartMark",
                     def.SelectSingleNode("thingClass")?.InnerText?.Trim(), "mark uses Thing_RM_FireStartMark");
                 Console.WriteLine("  fire_start_mark/shipped_def_is_selectable_floor_mark: def verified");
+            });
+
+            t.RunCase("fire_start_mark/edge_spread_and_blast_cluster_place_one_mark_and_regrown_repeat_starts_fresh", () =>
+            {
+                // End-to-end wiring matching Game/Fire.cs: onIgnited calls NoteOrigin BEFORE onSpread calls NoteSpread.
+                var map = new FakeMap(30, FuelKind.Dry, 1.0);
+                var edge = new RM_FireEdgeKernel();
+                var rec = new RM_BurnRecordKernel();
+                var start = new Cell2(5, 10);
+                WindSample wind = new WindSample(5.0, 0.0);
+                var settings = RM_IgnitionSettingsData.ShippedDefaults();
+
+                int curTick = 100;
+                edge.Light(map, start, curTick, wind, 0.1, "lightning", "unknown",
+                    (c, br) => rec.NoteOrigin(c, curTick, br.Cause, br.ActorId));
+                for (curTick = 110; curTick <= 900; curTick += 10)
+                {
+                    edge.Step(map, curTick, wind, settings,
+                        onIgnited: (c, br) => rec.NoteOrigin(c, curTick, br.Cause, br.ActorId),
+                        onSpread: (src, tgt) => rec.NoteSpread(src, tgt, curTick, "lightning", "unknown"));
+                }
+                List<RM_FireIncident> due = rec.CollectMarksToPlace(true, 900);
+                TestRunner.AssertEqual(1, due.Count, "direct fire edge spread collapses into one large incident and places one mark");
+                TestRunner.AssertEqual(start, due[0].Origin, "mark placed at fire's true origin cell");
+                TestRunner.AssertEqual("lightning", due[0].Cause, "mark keeps lightning cause");
+                TestRunner.AssertTrue(due[0].BurnedCells >= RM_BurnRecordKernel.LargeFireCells,
+                    $"spread incident counted >= {RM_BurnRecordKernel.LargeFireCells} cells (got {due[0].BurnedCells})");
+
+                // Multi-cell blast cluster (matching Game/Blast.cs): all lit cells consolidate into one incident at blast centre.
+                var blastRec = new RM_BurnRecordKernel();
+                var blastCenter = new Cell2(15, 15);
+                for (int dx = -1; dx <= 1; dx++)
+                    for (int dy = -1; dy <= 1; dy++)
+                    {
+                        var c = new Cell2(15 + dx, 15 + dy);
+                        blastRec.NoteOrigin(c, 500, "hot_blast", "unknown"); // simulates OnKernelIgnited per lit cell
+                        if (!c.Equals(blastCenter))
+                            blastRec.NoteSpread(blastCenter, c, 500, "hot_blast", "unknown");
+                    }
+                List<RM_FireIncident> blastDue = blastRec.CollectMarksToPlace(true, 510);
+                TestRunner.AssertEqual(1, blastDue.Count, "9-cell hot blast collapses into one incident at blast centre");
+                TestRunner.AssertEqual(blastCenter, blastDue[0].Origin, "blast mark placed at blast centre");
+                TestRunner.AssertEqual(9, blastDue[0].BurnedCells, "all 9 blast-lit cells counted");
+
+                // Prune + repeat fire on regrown cells: after IncidentQuietTicks, a second fire on the same cells starts fresh.
+                int later = 900 + RM_BurnRecordKernel.IncidentQuietTicks + 100;
+                rec.Prune(later);
+                rec.NoteOrigin(start, later, "order", "Ada");
+                for (int dx = 1; dx < RM_BurnRecordKernel.LargeFireCells; dx++)
+                    rec.NoteSpread(new Cell2(start.X + dx - 1, start.Y), new Cell2(start.X + dx, start.Y), later + dx * 10, "order", "Ada");
+                List<RM_FireIncident> repeatDue = rec.CollectMarksToPlace(true, later + 200);
+                TestRunner.AssertEqual(1, repeatDue.Count, "repeat fire after quiet period places a fresh mark");
+                TestRunner.AssertEqual("order", repeatDue[0].Cause, "repeat fire carries its new cause");
+                TestRunner.AssertEqual("Ada", repeatDue[0].Actor, "repeat fire carries its new actor");
+                Console.WriteLine($"  fire_start_mark/edge_spread_and_blast_cluster_place_one_mark_and_regrown_repeat_starts_fresh: spread={due[0].BurnedCells}, blast={blastDue[0].BurnedCells}, repeat=ok");
             });
         }
     }

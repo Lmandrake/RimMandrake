@@ -59,14 +59,16 @@ namespace RimMandrake.Ignition
 
         /// <summary>Whether a fire at (fx, fz) in room fireRoom threatens a person at (px, pz) in room pawnRoom:
         ///   - same cell or 8-neighbour on the same side of any wall (fire has reached or touches them), OR
-        ///   - 2 cells upwind along wind (when wind >= UpwindApproachWind) on the same side of any wall (fire is about to reach them).
-        /// A wall between pawn and fire (different room ids) shields the pawn.</summary>
+        ///   - 2 cells upwind along wind (when wind >= UpwindApproachWind) on the same side of any wall with clear line
+        ///     of sight (fire is about to reach them).
+        /// A wall between pawn and fire (different room ids OR blocked line of sight for freestanding walls) shields the pawn.</summary>
         public static bool IsThreateningFire(
             int px, int pz, int pawnRoom,
             int fx, int fz, int fireRoom,
-            WindSample wind)
+            WindSample wind,
+            bool lineClear = true)
         {
-            if (fireRoom != pawnRoom) return false;
+            if (!lineClear || fireRoom != pawnRoom) return false;
             int dx = px - fx;
             int dz = pz - fz;
             int cheb = Math.Max(Math.Abs(dx), Math.Abs(dz));

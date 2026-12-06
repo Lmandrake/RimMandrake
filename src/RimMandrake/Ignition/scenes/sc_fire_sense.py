@@ -22,8 +22,9 @@ STATION = dict(size=(22, 18), margin=4)
 VANILLA_VERIFIED = {"Colonist", "Soil", "Plant_Grass", "Fire", "Wall", "BlocksGranite", "MealSurvivalPack", "Wait"}
 STEPPER = (6, 12)
 STEPPER_FIRE = (5, 12)
-WALLED = (16, 12)
-WALL = [(15, 10), (15, 11), (15, 12), (15, 13), (15, 14)]
+WALLED = (17, 12)
+# Closed 3x3 granite room around (17, 12) so idle wander stays inside and the west wall shields WALLED from WALLED_FIRE.
+WALL = [(x, z) for x in range(15, 20) for z in range(10, 15) if x in (15, 19) or z in (10, 14)]
 WALLED_FIRE = (14, 12)
 HUNGRY = (8, 4)
 MEAL = (9, 4)
@@ -39,7 +40,6 @@ def collect(s, rd):
     things = {
         "wall": dict(thing="Wall", stuff="BlocksGranite", at=WALL),
         "meal": dict(thing="MealSurvivalPack", at=MEAL),
-        "hungry_fx": dict(thing="RM_IgnitionFixture_HungryColonist", at=HUNGRY),
         "grass": dict(thing="Plant_Grass", at=[STEPPER_FIRE, WALLED_FIRE, HOME_FIRE]),
     }
     K.stage(s, rd, station=STATION, things=things,
@@ -47,13 +47,15 @@ def collect(s, rd):
                   "walled": dict(kind="Colonist", at=WALLED),
                   "hungry": dict(kind="Colonist", at=HUNGRY)},
             terrain={"soil": dict(rect=(0, 0, 22, 18), terrain="Soil")})
-    K.play(s, 30)
-    rd.map_field("t0.steps", "fireSenseSteps")
-    rd.read("t0.food", "hungry", "needs.food.CurLevelPercentage")
+    # Place all three fires and HungryColonist in the same batch so hungry never gets fire-free ticks before home fire exists.
     with s.act.batch() as b:
         b.place("Fire", rd.at(STEPPER_FIRE))
         b.place("Fire", rd.at(WALLED_FIRE))
         b.place("Fire", rd.at(HOME_FIRE))
+        b.place("RM_IgnitionFixture_HungryColonist", rd.at(HUNGRY))
+    K.play(s, 1)
+    rd.map_field("t0.steps", "fireSenseSteps")
+    rd.read("t0.food", "hungry", "needs.food.CurLevelPercentage")
     K.play(s, 600)
     rd.map_field("S1.steps", "fireSenseSteps")
     rd.pos("S1.stepper.pos", "stepper")
@@ -88,7 +90,7 @@ GOOD = {
     "S1.steps": 1,
     "S1.stepper.pos": (11, 12),
     "S1.stepper.health": 1.0,
-    "S1.walled.pos": (16, 12),
+    "S1.walled.pos": (17, 12),
     "S1.food": 0.85,
 }
 PLANTS = {

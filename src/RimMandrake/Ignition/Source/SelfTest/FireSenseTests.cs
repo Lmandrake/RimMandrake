@@ -61,9 +61,11 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(RM_FireSenseKernel.IsThreateningFire(10, 10, 1, 10, 10, 1, calm), "own cell threatens");
                 TestRunner.AssertTrue(RM_FireSenseKernel.IsThreateningFire(10, 10, 1, 9, 10, 1, calm), "adjacent cell threatens");
                 // Wall separating rooms shields the pawn even 1 cell away.
-                TestRunner.AssertTrue(!RM_FireSenseKernel.IsThreateningFire(10, 10, 1, 9, 10, 2, eastWind), "fire across a wall does not threaten");
+                TestRunner.AssertTrue(!RM_FireSenseKernel.IsThreateningFire(10, 10, 1, 9, 10, 2, eastWind, true), "fire across a room wall does not threaten");
+                // Freestanding outdoor wall (same room id on both sides, lineClear=false) shields pawn from 2-cell upwind fire.
+                TestRunner.AssertTrue(!RM_FireSenseKernel.IsThreateningFire(10, 10, 1, 8, 10, 1, eastWind, false), "fire behind a freestanding wall (blocked LOS) does not threaten");
                 // Fire 2 cells upwind in blowing wind is about to reach pawn -> threatens!
-                TestRunner.AssertTrue(RM_FireSenseKernel.IsThreateningFire(10, 10, 1, 8, 10, 1, eastWind), "fire 2 cells upwind in wind threatens");
+                TestRunner.AssertTrue(RM_FireSenseKernel.IsThreateningFire(10, 10, 1, 8, 10, 1, eastWind, true), "fire 2 cells upwind in wind threatens");
                 // Fire 2 cells downwind (blowing away) does not trigger the 2-cell upwind rule.
                 TestRunner.AssertTrue(!RM_FireSenseKernel.IsThreateningFire(10, 10, 1, 12, 10, 1, eastWind), "fire 2 cells downwind does not threaten");
                 // Fire 2 cells away in calm does not trigger the wind-approach rule.

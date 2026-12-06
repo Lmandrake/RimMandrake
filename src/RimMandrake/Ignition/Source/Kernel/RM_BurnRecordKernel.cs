@@ -40,19 +40,27 @@ namespace RimMandrake.Ignition
         /// <summary>Minimum lifetime before plant regrowth on the origin cell can fade the mark (1 in-game day).</summary>
         public const int MinMarkTicksBeforeRegrowthFade = 60000;
 
+        /// <summary>Quiet ticks after last activity before an incident releases its cells (6 game hours), allowing
+        /// repeat fires on regrown ground to start fresh incidents and bounding save size.</summary>
+        public const int IncidentQuietTicks = 15000;
+
         private int _nextId = 1;
         private readonly Dictionary<int, RM_FireIncident> _incidents = new Dictionary<int, RM_FireIncident>();
         private readonly Dictionary<Cell2, int> _cellToIncident = new Dictionary<Cell2, int>();
 
         public IReadOnlyDictionary<int, RM_FireIncident> Incidents => _incidents;
 
-        /// <summary>Record a new fire ignition at origin (or attach to an existing incident if origin already belongs to one).</summary>
+        /// <summary>Record a new fire ignition at origin (or attach to an active incident if origin already belongs to one).</summary>
         public RM_FireIncident NoteOrigin(Cell2 origin, int tick, string cause, string actor)
         {
             if (_cellToIncident.TryGetValue(origin, out int existingId) && _incidents.TryGetValue(existingId, out RM_FireIncident existing))
             {
-                existing.LastActiveTick = Math.Max(existing.LastActiveTick, tick);
-                return existing;
+                if (tick - existing.LastActiveTick < IncidentQuietTicks)
+                {
+                    existing.LastActiveTick = Math.Max(existing.LastActiveTick, tick);
+                    return existing;
+                }
+                _cellToIncident.Remove(origin);
             }
             var inc = new RM_FireIncident
             {
@@ -72,20 +80,56 @@ namespace RimMandrake.Ignition
             return inc;
         }
 
-        /// <summary>Record fire spread (direct or ember) from source to target, preserving origin lineage and counting cells.</summary>
+        /// <summary>Record fire spread (direct, ember, or multi-cell blast) from source to target, preserving origin
+        /// lineage and counting cells. If target was just registered as an isolated 1-cell origin on the same tick
+        /// (because Light's onIgnited runs before Step's onSpread), re-parent it into source's incident.</summary>
         public RM_FireIncident NoteSpread(Cell2 source, Cell2 target, int tick, string fallbackCause = "unknown", string fallbackActor = "unknown")
         {
-            if (!_cellToIncident.TryGetValue(source, out int id) || !_incidents.TryGetValue(id, out RM_FireIncident inc))
+            if (!_cellToIncident.TryGetValue(source, out int id) || !_incidents.TryGetValue(id, out RM_FireIncident inc)
+                || tick - inc.LastActiveTick >= IncidentQuietTicks)
             {
                 inc = NoteOrigin(source, tick, fallbackCause, fallbackActor);
             }
             inc.LastActiveTick = Math.Max(inc.LastActiveTick, tick);
-            if (!_cellToIncident.ContainsKey(target))
+            if (_cellToIncident.TryGetValue(target, out int prevId))
             {
-                _cellToIncident[target] = inc.Id;
-                inc.BurnedCells++;
+                if (prevId == inc.Id) return inc;
+                if (_incidents.TryGetValue(prevId, out RM_FireIncident prev))
+                {
+                    bool sameTickSolo = prev.StartTick == tick && prev.BurnedCells == 1 && !prev.MarkPlaced;
+                    bool staleOld = tick - prev.LastActiveTick >= IncidentQuietTicks;
+                    if (!sameTickSolo && !staleOld) return inc;
+                    if (sameTickSolo) _incidents.Remove(prevId);
+                }
             }
+            _cellToIncident[target] = inc.Id;
+            inc.BurnedCells++;
             return inc;
+        }
+
+        /// <summary>Expire quiet incidents from _cellToIncident and drop finished old incidents so repeat fires on
+        /// regrown cells start fresh and save files stay bounded.</summary>
+        public void Prune(int nowTick)
+        {
+            var expiredCells = new List<Cell2>();
+            foreach (KeyValuePair<Cell2, int> kv in _cellToIncident)
+            {
+                if (!_incidents.TryGetValue(kv.Value, out RM_FireIncident inc)
+                    || nowTick - inc.LastActiveTick >= IncidentQuietTicks)
+                {
+                    expiredCells.Add(kv.Key);
+                }
+            }
+            for (int i = 0; i < expiredCells.Count; i++) _cellToIncident.Remove(expiredCells[i]);
+
+            var expiredIncidents = new List<int>();
+            foreach (RM_FireIncident inc in _incidents.Values)
+            {
+                bool quietUnmarked = !inc.MarkPlaced && nowTick - inc.LastActiveTick >= IncidentQuietTicks;
+                bool fadedMarked = inc.MarkFaded || (inc.MarkPlaced && nowTick - inc.MarkPlacedTick >= MarkFadeTicks);
+                if (quietUnmarked || fadedMarked) expiredIncidents.Add(inc.Id);
+            }
+            for (int i = 0; i < expiredIncidents.Count; i++) _incidents.Remove(expiredIncidents[i]);
         }
 
         /// <summary>Returns all incidents that now qualify for a fire-start mark (large fire, not yet marked, switch on)

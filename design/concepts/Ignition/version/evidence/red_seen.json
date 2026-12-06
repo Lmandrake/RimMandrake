@@ -26,30 +26,30 @@
   "test_blob": "c7a5a298694654760e47fb46c7c2bc757b8aa373"
  },
  "T_FIRE_SENSE_OFFLINE": {
-  "at": "2026-12-06T11:41:31Z",
+  "at": "2026-12-06T12:04:55Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only fire_sense",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/FireSenseTests.cs",
   "last": "IGNITION_KERNELS (fire_sense): FAIL (4/5 passed, 1 failed)",
-  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_FireSenseKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_FireSenseKernel.cs\n@@ -66,7 +66,7 @@\n             int fx, int fz, int fireRoom,\n             WindSample wind)\n         {\n-            if (fireRoom != pawnRoom) return false;\n+            // PLANTED: wall no longer shields pawn\n             int dx = px - fx;\n             int dz = pz - fz;\n             int cheb = Math.Max(Math.Abs(dx), Math.Abs(dz));\n",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_FireSenseKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_FireSenseKernel.cs\n@@ -68,7 +68,7 @@\n             WindSample wind,\n             bool lineClear = true)\n         {\n-            if (!lineClear || fireRoom != pawnRoom) return false;\n+            // PLANTED: wall and LOS no longer shield pawn\n             int dx = px - fx;\n             int dz = pz - fz;\n             int cheb = Math.Max(Math.Abs(dx), Math.Abs(dz));\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Source/Kernel/RM_FireSenseKernel.cs"
   ],
-  "patch_sha": "1a5e1abd7139eefb",
+  "patch_sha": "60f99c6204cbcbe1",
   "rc": 1,
-  "test_blob": "58311b721b849c016674249988d15efa0e0db5fa"
+  "test_blob": "2097ec8d57921286b10a521df39cbeb72ab49bec"
  },
  "T_FIRE_START_MARK_OFFLINE": {
-  "at": "2026-12-06T11:41:47Z",
+  "at": "2026-12-06T12:05:04Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only fire_start_mark",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/FireStartMarkTests.cs",
-  "last": "IGNITION_KERNELS (fire_start_mark): FAIL (3/4 passed, 1 failed)",
+  "last": "IGNITION_KERNELS (fire_start_mark): FAIL (4/5 passed, 1 failed)",
   "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs\n@@ -32,7 +32,7 @@\n     public sealed class RM_BurnRecordKernel\n     {\n         /// <summary>Minimum distinct burning/burned cells for a fire to count as a large fire that leaves a start mark.</summary>\n-        public const int LargeFireCells = 6;\n+        public const int LargeFireCells = 1;\n \n         /// <summary>How long a fire-start mark lingers before fading with the scar (5 in-game days, matching soot/scar life).</summary>\n         public const int MarkFadeTicks = 300000;\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs"
   ],
   "patch_sha": "a0a845d4ce9e44d3",
   "rc": 1,
-  "test_blob": "f6b1c53485de3183e75f54f178dfb822838e61c6"
+  "test_blob": "202cd6c5f1916df93c5bf34141f6cc3d595f4cd3"
  },
  "T_FOAM_PATH_GATE_OFFLINE": {
   "at": "2026-12-06T11:41:25Z",
@@ -65,7 +65,7 @@
   "test_blob": "b436f41c1493cded175b029cdde892032f60f527"
  },
  "T_INCOMING_FIRE_UPWIND_OFFLINE": {
-  "at": "2026-12-06T11:41:38Z",
+  "at": "2026-12-06T12:04:59Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only incoming_fire",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/IncomingFireTests.cs",
   "last": "IGNITION_KERNELS (incoming_fire): FAIL (4/5 passed, 1 failed)",
@@ -75,7 +75,7 @@
   ],
   "patch_sha": "436023252f4e5136",
   "rc": 1,
-  "test_blob": "d7cb74edf5c62f6cb23e5a771f054f6a9a4eb154"
+  "test_blob": "6b3a66464805313639d30e3cbae8eb4149450c01"
  },
  "T_KERNEL_AND_CENSUS": {
   "at": "2026-12-04T21:28:35Z",

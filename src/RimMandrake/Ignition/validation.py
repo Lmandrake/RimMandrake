@@ -303,6 +303,10 @@ def run_live_scene(scene_id: str, game: str | None = None, plant: str | None = N
 # The scenes.json entry points (validation.py::<scene id>): each runs its scene module live.
 def sc_ash_storm(game=None, plant=None): return run_live_scene("sc_ash_storm", game, plant)
 def sc_each_effect_once(game=None, plant=None): return run_live_scene("sc_each_effect_once", game, plant)
+def sc_foam_path_through_fire(game=None, plant=None): return run_live_scene("sc_foam_path_through_fire", game, plant)
+def sc_fire_sense(game=None, plant=None): return run_live_scene("sc_fire_sense", game, plant)
+def sc_incoming_fire_upwind(game=None, plant=None): return run_live_scene("sc_incoming_fire_upwind", game, plant)
+def sc_fire_start_mark(game=None, plant=None): return run_live_scene("sc_fire_start_mark", game, plant)
 def sc_turning_wind(game=None, plant=None): return run_live_scene("sc_turning_wind", game, plant)
 def sc_fire_edge(game=None, plant=None): return run_live_scene("sc_fire_edge", game, plant)
 def sc_embers(game=None, plant=None): return run_live_scene("sc_embers", game, plant)

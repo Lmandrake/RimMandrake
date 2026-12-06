@@ -51,6 +51,8 @@ namespace RimMandrake.Ignition
             List<BlastCell> reach = RM_BlastAftermathKernel.Reach(n.Center.x, n.Center.z, n.Radius, Width, Height,
                 (x, z) => gameMap.BlocksAir(new Cell2(x, z)), BlastTransmission);
             var counted = new HashSet<Thing>();
+            bool blastOriginRecorded = false;
+            Cell2 blastAnchor = C2(n.Center);
             foreach (BlastCell bc in reach)
             {
                 var c = new IntVec3(bc.X, 0, bc.Y);
@@ -66,7 +68,17 @@ namespace RimMandrake.Ignition
                 }
                 bool fuel = CanIgnite(c) || ThingFuelCanLight(c);
                 if (RM_BlastAftermathKernel.Ignites(bc.Strength, fuel) && TryIgnite(c, "hot_blast"))
+                {
                     blastLitTick[i] = t;
+                    if (!blastOriginRecorded)
+                    {
+                        RecordFireOrigin(blastAnchor, t, "hot_blast", "unknown");
+                        blastOriginRecorded = true;
+                    }
+                    Cell2 cell2 = C2(c);
+                    if (!cell2.Equals(blastAnchor))
+                        RecordFireSpread(blastAnchor, cell2, t, "hot_blast", "unknown");
+                }
             }
             LaySoot(reach);
             LoftBlastSmoke(n, t);
@@ -93,6 +105,8 @@ namespace RimMandrake.Ignition
                 Id = id, Cells = group, Tick = t, Strength = RM_BlastAftermathKernel.FlashStrength, Kind = kind,
                 Cause = cause ?? "flash",
             });
+            bool flashOriginRecorded = false;
+            Cell2 flashAnchor = default(Cell2);
             foreach (IntVec3 c in group)
             {
                 int i = Idx(c);
@@ -101,7 +115,20 @@ namespace RimMandrake.Ignition
                     FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_Ash);
                 bool fuel = CanIgnite(c) || ThingFuelCanLight(c);
                 if (RM_BlastAftermathKernel.Ignites(RM_BlastAftermathKernel.FlashStrength, fuel) && TryIgnite(c, cause ?? "flash"))
+                {
                     blastLitTick[i] = t;
+                    Cell2 cell2 = C2(c);
+                    if (!flashOriginRecorded)
+                    {
+                        flashAnchor = cell2;
+                        RecordFireOrigin(flashAnchor, t, cause ?? "flash", "unknown");
+                        flashOriginRecorded = true;
+                    }
+                    else if (!cell2.Equals(flashAnchor))
+                    {
+                        RecordFireSpread(flashAnchor, cell2, t, cause ?? "flash", "unknown");
+                    }
+                }
             }
             return true;
         }

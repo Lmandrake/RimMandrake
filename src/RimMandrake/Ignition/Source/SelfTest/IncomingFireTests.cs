@@ -176,7 +176,22 @@ namespace RimMandrake.Ignition.SelfTest
                     $"Fire pace must order spread distance: slow={slow} < default={norm} < fast={fast}");
                 TestRunner.AssertEqual(1.0, RM_MovingFireKernel.EffectiveFirePace(RM_IgnitionSettingsData.ShippedDefaults()),
                     "default FirePace equals 1.0 (0.1.0 passed pace)");
-                Console.WriteLine($"  incoming_fire/fire_pace_slider_scales_front_speed: reach slow={slow}, default={norm}, fast={fast}");
+
+                // Verify first-Step replan (link created by Light before first Step is immediately replanned to FirePace)
+                // and SaveState/LoadState preserves Pace.
+                var mapP = new FakeMap(40, FuelKind.Dry, 1.0);
+                var edgeP = new RM_FireEdgeKernel();
+                var fastSettings = RM_IgnitionSettingsData.ShippedDefaults();
+                fastSettings.FirePace = 2.0f;
+                WindSample wP = new WindSample(4.0, 0.0);
+                edgeP.Light(mapP, new Cell2(5, 10), 0, wP);
+                edgeP.Step(mapP, 10, wP, fastSettings);
+                TestRunner.AssertNear(2.0, edgeP.Pace, 1e-6, "Pace updated on first Step");
+                FireEdgeSnapshot snapP = edgeP.SaveState();
+                var loadedP = new RM_FireEdgeKernel();
+                loadedP.LoadState(snapP);
+                TestRunner.AssertNear(2.0, loadedP.Pace, 1e-6, "LoadState preserves Pace");
+                Console.WriteLine($"  incoming_fire/fire_pace_slider_scales_front_speed: reach slow={slow}, default={norm}, fast={fast}, save/load pace={loadedP.Pace:F1}");
             });
         }
     }
