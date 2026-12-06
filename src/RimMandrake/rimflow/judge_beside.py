@@ -338,9 +338,11 @@ def build_room(root, commit, mod, kind, room, scope, test_table=None, bars=None,
             files.append(rel)
         return {"room": room, "commit": commit, "kind": kind, "lane": "lane1", "files": sorted(set(files))}
 
-    # 2. Mod source folder at commit (copies only, links refused); a mod built inside other mods' folders: its own
-    # code there (code_home.json; item RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER)
-    mod_entries = _mod_source_entries(root, commit, mod)
+    # 2. Mod source folder at commit (copies only, links refused)
+    mod_prefix = "src/RimMandrake/%s" % mod
+    mod_entries = git_ls_tree(root, commit, mod_prefix)
+    if _is_blind(mod_entries):
+        raise CouldNotLook(mod_entries.cause)
     for mode, rel in mod_entries:
         if mode == "120000":
             raise Refused("link refused in mod source at %s: %s" % (commit[:12], rel))
@@ -384,25 +386,15 @@ def build_room(root, commit, mod, kind, room, scope, test_table=None, bars=None,
     return {"room": room, "commit": commit, "kind": kind, "lane": lane, "files": sorted(set(files))}
 
 
-def _mod_source_entries(root, commit, mod):
-    """-> [(mode, rel)] of the mod's own source at the commit: src/RimMandrake/<Mod>, or the paths its code_home.json
-    names (rerun_relation.mod_scopes). Raises CouldNotLook when git cannot list one."""
-    import rerun_relation as RR
-    out = []
-    for prefix in RR.mod_scopes(mod, root):
-        ent = git_ls_tree(root, commit, prefix)
-        if _is_blind(ent):
-            raise CouldNotLook(ent.cause)
-        out.extend(e for e in ent if e not in out)
-    return out
-
-
 def expand_after_lane_one(root, commit, mod, room, scope, test_table=None, lane1_committed=False, extra_allowed=()):
     """Copy the rest of the allowed list into a blind_round lane-1 room ONLY after lane 1's own tests are committed."""
     if not lane1_committed:
         raise Refused("cannot copy full allowed list into lane 1 room before lane 1's tests are committed")
     added = []
-    mod_entries = _mod_source_entries(root, commit, mod)
+    mod_prefix = "src/RimMandrake/%s" % mod
+    mod_entries = git_ls_tree(root, commit, mod_prefix)
+    if _is_blind(mod_entries):
+        raise CouldNotLook(mod_entries.cause)
     for mode, rel in mod_entries:
         if mode == "120000":
             raise Refused("link refused in mod source at %s: %s" % (commit[:12], rel))
