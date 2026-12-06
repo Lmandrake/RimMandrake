@@ -117,6 +117,8 @@ def t_tagged_scene_does_not_start():
     assert RP.WORD in control.to_run_text(MOD, root) if hasattr(K.S, "in_game_record") else "RP.said(" in open(
         os.path.join(HERE, "control.py"), encoding="utf-8").read()
     assert any(RP.WORD in w for w in M.paused_lines(root, MOD, 1, tt)), M.paused_lines(root, MOD, 1, tt)
+    drv = M.ingame_brief_text(root, MOD)[0]     # the driver's brief itself names the paused scene, not only the helper
+    assert "## Raid scenes: paused" in drv and any("`c1`" in ln and RP.WORD in ln for ln in drv.splitlines()), drv[-1500:]
     switch(paused=False)
     assert "c1" in [t for t, _ in M.ingame_tests(tt)]
     assert M.read_ingame_exit(root, MOD, 1, tt)["state"] == "not_met"
