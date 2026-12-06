@@ -1,2 +1,4 @@
 Before you call a repeated tick refusal a code fault, check which code the tick ran: the dispatch clone's working files can trail its HEAD (on 2026-12-04, maturation_autonomy.py was written at 14:55:03 PST, though HEAD held the fix from 14:44). The tick's last-verified pointer decides when a fix goes live. Compare the act key with the old and new code (_h of the parts) before you change the code.
+
+The dispatch clone's overlay also held a mod's own files (its selftests) at the pointer's bytes, so the tick's certificate there refused bars that a clean clone at the same HEAD certified (FlowWorks, 43 of 78 bars, 2026-12-06). Compare git hash-object of the dirty path with the pointer's blob before blaming the mod or the rerun. Since 06c12be02adc a mod's own folder is never overlaid.
 item: RIMMANDRAKE_REPAIR_IGNITION_FORM_REFUSAL_AT_THE_RUN_TWO
