@@ -81,6 +81,11 @@ problems_open: 0
 exit_met: true
 
 ## Owed
-- One fresh reader of the mod fix 6609283735 (Building_RM_Fountain.cs, RM_RainCollectMath.cs, RM_MachinerySettings.cs, and
-  the helpers in RM_FountainLoopMath.cs and RM_LiquidPickerMath.cs from 9e4803e877).
+- The steward's fresh read of each mod fix (`lane2/fix_reviews.jsonl`, one row per fault). The beside-run read
+  (`fresh_reader.py read --fix 6609283735`, decision
+  /mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/660928373511a13c18f0a99346aa304fe78521bf/02f1582f7d5446e98abacf96a9bf5b2b.json)
+  passed RM_LiquidPickerMath.cs, named a test gap in RM_FountainLoopMath.cs, and fixed three files at 0a0d3fb8fa with
+  their tests: Building_RM_Fountain.cs (a switch of liquid pours the new liquid as overflow), RM_RainCollectMath.cs (a
+  fractional remainder kept after the take fills the last room), RM_MachinerySettings.cs (the picker-off tip omits that
+  fountains exclude fuel). That read and its repair end the beside-run read; the steward reads 0a0d3fb8fa as a reader's fix.
 - The 4 surviving caller plants name what the Stage-6 scenes must read.
