@@ -2099,6 +2099,23 @@
     "command": "python3 src/RimMandrake/Utils/selftest_graffiti_site_settings.py",
     "margins": []
    }
+  },
+  "T_STATIC_ARGS_BIND": {
+   "id": "T_STATIC_ARGS_BIND",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Graffiti/selftest_graffiti_static_args.py",
+   "observes": "harness: validation._static binds each probe's one string argument under the companion's arity rule",
+   "reads": [
+    "src/RimMandrake/Graffiti/validation.py"
+   ],
+   "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_static_args.py",
+   "new": true,
+   "item": "RIMMANDRAKE_LIFT_GRAFFITI_HOLD_AND_START_ITS_BUNDLE_WHEN_PREP_LANDS",
+   "mod_rows": null,
+   "defs": [],
+   "symbols": [],
+   "mods": []
   }
  },
  "bars": [

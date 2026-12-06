@@ -9,12 +9,6 @@
   },
   "Aftermath": {
    "battle_lifecycle_repelled": "a RaidEnemy incident that the battle record opens on"
-  },
-  "Graffiti": {
-   "scene_breach_bias_raid": "a breaching raid whose first target is read",
-   "scene_raid_retaken": "a raid (RM_GraffitiProof.RaidStart)",
-   "scene_raider_pressure": "a raid exit of each of two factions",
-   "scene_weathered_raid_mark": "a raid (RM_GraffitiProof.RaidStart)"
   }
  }
 }

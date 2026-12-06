@@ -372,8 +372,11 @@ def _near(a, b):
 
 
 def _static(t, typ, method, args=""):
-    """jawa/static_call on one of the mod's probes -> (result text, ticksGame); a refusal or REFUSED answer fails the component."""
-    r = t.bridge_call("jawa/static_call", type=typ, method=method, args=args)
+    """jawa/static_call on one of the mod's probes -> (result text, ticksGame); a refusal or REFUSED answer fails the component.
+    Every probe takes one string (`X(string args)`), and the bridge reads an empty `args` as zero arguments and refuses the
+    call (live pass 1, 2026-12-05: every site_ready read-back). A single space binds one argument; the bridge passes it
+    as " ", and each probe that reads its argument trims it or compares it to a word (selftest_graffiti_static_args.py)."""
+    r = t.bridge_call("jawa/static_call", type=typ, method=method, args=args if args else " ")
     if not t._guard():
         return "", None
     text = str((r or {}).get("result") or "")
