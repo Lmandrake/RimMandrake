@@ -13,8 +13,8 @@ RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE). His words ask for de
 
 ## The mod as it stands
 
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-27 10:12 PM PST).
-- **Stage now:** Stage 1, the Designer, since 2026-11-27 10:12 PM PST (`version/stage_record.json`).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 7:58 PM PST).
+- **Stage now:** Stage 2, preflight, since 2026-12-05 7:58 PM PST (`version/stage_record.json`).
 - **Mod:** no shipping folder of its own. The code is in `src/RimMandrake/CreatureBehaviors` (a member of
   `mandrake.rm.biomes`, namespace `RimMandrake.CreatureBehaviors`); the shade-gear defs in
   `src/RimMandrake/EnvironmentalHazards`; the air-heat defs in TheForge, TerminalBiomes and Greentide.
@@ -42,4 +42,13 @@ RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE). His words ask for de
 - Checks passed: order, by, version, hold, intake_closed.
 - Was, "Stage now": - **Stage now:** Intake, ideas waiting, since 2026-11-27 9:57 PM PST.
 - Was, "Waiting on": - **Waiting on:** the Conductor, who reads `admission_proposal.md` and brings its two questions to the owner; its readiness list (none written yet) and its switch, which is OFF (`./pipe off DirectSun`).
+- Record: `version/stage_record.json`.
+
+### 2026-12-05 7:58 PM PST, stage change: Designer (Stage 1) to Preflight (Stage 2) (by RUNNER)
+
+- Why: the program reads the locked Design Version
+- Checks passed: order, by, version, hold, locked.
+- Program exit: True
+- Was, "Stage now": - **Stage now:** Stage 1, the Designer, since 2026-11-27 10:12 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-27 10:12 PM PST).
 - Record: `version/stage_record.json`.
