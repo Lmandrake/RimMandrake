@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "mod": "GimmeSomeSlack",
+  "version": "0.3.0",
+  "stage": "passed",
+  "stage_label": "Version passed (Passed)",
+  "since": "2026-12-01T21:01:05-08:00",
+  "since_from": "advance by BENCH",
+  "at_door": false,
+  "seeded": {
+    "at": "2026-11-30T22:06:45-08:00",
+    "by": "maturation.py next-version",
+    "from_version": "0.2.0",
+    "previous": "version/stage_record_0.2.0.json"
+  },
+  "cycles": {
+    "visit": 0,
+    "total": 0
+  },
+  "pre_human_arrivals": 0,
+  "spend": [],
+  "moves": [
+    {
+      "from": "0.2.0 at passed",
+      "to": "preflight",
+      "at": "2026-11-30T22:06:45-08:00",
+      "by": "BENCH",
+      "why": "his scope answer OWNER:1796104415515303327 (about 9:53 PM PST 2026-11-30): one small increment with every entry of scope_proposal_0.3.0.md that still has work; 0.3.0 locked at 007a65398a (66 bars)",
+      "version_from": "0.2.0",
+      "version_to": "0.3.0"
+    },
+    {
+      "from": "preflight",
+      "to": "offline_build",
+      "at": "2026-11-30T22:25:35-08:00",
+      "by": "BENCH",
+      "why": "steward run RIMMANDRAKE_STEWARD_GIMMESOMESLACK_PREFLIGHT_STAGE_RUN_THREE: Stage 2 preflight for 0.3.0 ran (verdict refuse, 2 refusals, both unbuilt 0.3.0 deciders = Stage 3 work)",
+      "unit": "rm-detached-bench-rimmandrake-steward-gimmesomeslack-prefl-1796105320",
+      "item": "RIMMANDRAKE_STEWARD_GIMMESOMESLACK_PREFLIGHT_STAGE_RUN_THREE",
+      "confirmed": {
+        "steward_confirms": "read version/preflight.json for 0.3.0 (2026-11-30, 7.1 s, published 324f548c9f): 15 checks pass, 2 notes; refusal built_mod_decider_entries_exist = sc_every_switch_off, sc_fallen_wire_curve_look, sc_launch_warns_snapping_wires: new rows (built_in_stage 3) whose scene entry points are specified at this lock, unbuilt check (Stage 3 builds them red first); refusal built_mod_offline_deciders_run = T_FALLEN_CURVE_OFFLINE, T_LAUNCH_WARNING_OFFLINE, T_SHOCK_SWITCH_OFFLINE (specified, not built) and T_CORD_ENTERS_HOLE_OFFLINE (built, no run recorded), all new rows, unbuilt or unrun check (Stage 3 runs each red first). No spec fault: every named file, def, mod and held statement is real and placed; lock pins current (9). Two harness faults of the preflight program repaired in the sitting (KeyError on a row with no runs_today; inventory_evidence_exists read commit shas and 'path (symbol)' as missing paths: red on GSS_PREFLIGHT_PLANT=1, green on the real record). First run also refused built_offline_tests_green on T_GATE: a stale FAIL of 2026-11-24 (O3_core_selftest) while T_CORE passed that day; class RECORD GAP, rerun for real today (proof_all.py --offline-gate exit 0, red [], 9 O-rows PASS, O3 5944/5944) and recorded in test_table.json; verdict: advance."
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "preflight_record",
+        "steward_confirms"
+      ]
+    },
+    {
+      "from": "offline_build",
+      "to": "passed",
+      "at": "2026-12-01T21:01:05-08:00",
+      "by": "BENCH",
+      "why": "His pass of this version",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "owner_said": "OWNER:1796170138486393509",
+        "pass_note": "design/concepts/GimmeSomeSlack/version/passes/0.3.0.json"
+      },
+      "checks_passed": []
+    }
+  ]
+}

@@ -13,7 +13,7 @@ mods read alike.
 - **Design Version 0.1.0, locked** on his word 2026-11-13 ~3:40 PM PST (`version/VERSION.json`); the lock record pins the text
   at that word, `bf33322d77` (re-pinned 2026-11-14, steward's decision). Code: `src/RimMandrake/GimmeSomeSlack/` (C#, 62
   sources; C# SelfTest 4515 checks; `validation.py`; `northstar/proof_all.py`, the one dense live proof).
-- **Stage now:** Version passed on his word, since 2026-12-01 9:01 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 2, preflight, since 2026-12-06 12:12 AM PST (`version/stage_record.json`).
 - **Bars:** 48 (23 inventory rows of `record.json` + 26 leaves of `tree.json`; `shock_reach_setting` is both, so 49 rows
   name 48 ids; `cords_draw_under_things` added by his card 2026-11-14). The test-and-stage table is
   `version/test_table.json` (read view `version/test_table.md`), made by the throwaway `version/make_test_table.py`. Of 48
@@ -706,4 +706,12 @@ row 2; Stage 3 about $10.3 and 50 minutes (12:15 to 13:05 PST). No helpers, no g
 - Pass note: design/concepts/GimmeSomeSlack/version/passes/0.3.0.json
 - Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-11-30 10:25 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-30 10:25 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-06 12:12 AM PST, version change: 0.3.0 to 0.4.0 (by BENCH)
+
+- Why: Open Gimme Some Slack 0.4.0 (MINOR) on his card answer OWNER:1796542560437770675 (All five in one version) and the Conductor's brief (RIMMANDRAKE_OPEN_SLACK_ZERO_FOUR_ALL_FIVE_WALK_ASKS)
+- The 0.3.0 record (at Version passed (Passed)) is kept as `version/stage_record_0.3.0.json`.
+- Its numbered evidence (1 cycle, visit and arrival paths) is set aside in `version/previous/0.3.0`: `version/in_game/early_rows.jsonl`.
+- Was, "Stage now": - **Stage now:** Version passed on his word, since 2026-12-01 9:01 PM PST (`version/stage_record.json`).
 - Record: `version/stage_record.json`.

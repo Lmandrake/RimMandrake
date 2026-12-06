@@ -1,63 +1,70 @@
 {
  "mod": "GimmeSomeSlack",
- "version": "0.3.0",
+ "version": "0.4.0",
  "kind": "MINOR",
  "state": "locked",
- "locked_on": "2026-11-30",
+ "locked_on": "2026-12-06",
  "locked_by": "owner",
- "scope_answer": "OWNER:1796104415515303327",
- "owner_words": "Seems like GSS doesn't need a full new version, it's more of an incremental improvement. Agree? If so, let's get that started right now. EVERYTHING listed there, let's get it all in a small version increment. Or push back. (about 9:53 PM PST 2026-11-30, after reading version/next_version/scope_proposal_0.3.0.md)",
+ "scope_answer": "OWNER:1796542560437770675",
+ "card_answer": "All five in one version (card of about 11:35 PM PST 2026-12-05, question 3 of 4; also stamped on RIMMANDRAKE_OPEN_SLACK_ZERO_FOUR_ALL_FIVE_WALK_ASKS as OWNER:1796542766556515062). Description: \"Why: 'Cut the power, George!' belongs with the shock design. One version holds everything. Costs: it cannot pass until FlowWorks gives liquids a conductivity, so the wire fix also waits for FlowWorks' third version.\"",
  "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
- "conductor_reading": "The Conductor's brief of 9:58 PM PST 2026-11-30 (told to him; he may correct it): the increment is small and its number is 0.3.0, because the scope adds new bars and so is not a patch; no bar of 0.2.0 moves; one version holds all of the scope, the built cord fix included, and no separate 0.2.1 opens; 'everything listed there' is every entry of the page that still has work; an entry the page dropped because the work is already built stays dropped.",
- "why": "Divergent additions on his scope answer, opened as a MINOR: the launch warning of wires that will snap, the fallen wire's curve, two plain Mod Settings switches and the built cord-entry fix. Read against the code of 2026-11-30, every small finding of the 0.2.0 close-out still holds, so each is work that adds no bar.",
- "opened_by": "Designer run RIMMANDRAKE_OPEN_SLACK_ZERO_THREE_SMALL_INCREMENT_HE_SAID_NOW (the Conductor's brief)",
- "scope": "version/next_version/scope_proposal_0.3.0.md, every entry that still has work; the cord fix of RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE (built at ac9d96bf60, b1c4092b41) inside it",
+ "conductor_reading": "The Conductor's brief of 2026-12-05/06: all five walk asks in 0.4.0; the card's cost does not hold because Gimme Some Slack owns a small TerrainDef conductivity contract with a default (IsWater && extinguishesFire -> Water, else None), so 0.4.0 builds, tests and passes on vanilla water, vanilla sea and spilled fuel without waiting for FlowWorks' next version; Ignition conversion included (spark -> IgnitionLaw with no new bar; sway -> Ignition Wind with bar wires_lean_with_ignition_wind); no shock-floor test stages a raid; polish lines in touched files plus the three 2026-12-04 lines taken in; three zap taste choices wait on his answers.",
+ "why": "Divergent additions on his card answer OWNER:1796542560437770675, opened as a MINOR: safely retract wires, link/unlink/retract as timed colonist jobs, shock floor, body-aware crude zap rules, live wire in conductive liquid (contract + vanilla water/sea/fuel), Ignition wind and spark conversion, and plain Mod Settings switches.",
+ "opened_by": "Designer run RIMMANDRAKE_OPEN_SLACK_ZERO_FOUR_ALL_FIVE_WALK_ASKS (the Conductor's brief)",
+ "scope": "version/next_version/scope_proposal_0.4.0.md: all five 0.3.0 walk asks, Ignition wind and spark conversion, and the polish lines still true at 2026-12-06",
  "bars_new": [
-  "launch_names_wires_that_snap",
-  "launch_warning_forgets_unlinked_wire",
-  "launch_warning_switch_off",
-  "fallen_wire_curves_onto_ground",
-  "shock_switch_plain",
-  "every_switch_off_vanilla_power",
-  "cord_enters_pipe_device_at_corner"
+  "retract_broken_wires_job",
+  "link_is_colonist_job",
+  "unlink_is_colonist_job",
+  "shock_floor_laid_like_floor",
+  "shock_floor_zaps_crossers",
+  "zap_reads_the_body",
+  "zap_tells_the_player",
+  "live_wire_electrifies_liquid",
+  "electrified_liquid_shown_and_cut",
+  "liquid_conducts_by_its_nature",
+  "wires_lean_with_ignition_wind",
+  "new_switches_plain_default_on"
  ],
- "bars_changed": {
-  "shock_reach_setting": "its None value moves to the plain switch shock_switch_plain; the reach is Only downed lines or All under the switch, default All; a save that chose None loads with the switch off (record.json what_0_2_0 keeps the old words)",
-  "gravship_keeps_connections": "its words do not change; its live check flies one ship once (keep wires on) after T_KEEP_WIRES_OFF_OFFLINE proves the other switch value offline"
+ "bars_waiting_his_taste": {
+  "shock_floor_zaps_colonists_too": "decision 1 (recommended yes): shock floor zaps colonists too and they path around a live floor when another way exists",
+  "zapped_wild_animal_may_turn": "decision 2 (recommended yes, sometimes): a zapped wild animal can turn manhunter on recovery (tame panics), behind its own on/off switch",
+  "zapped_machine_stun_only_or_burnt": "decision 3 (recommended stun only): a zapped mechanoid takes EMP stun only vs stun plus a small burn"
  },
+ "bars_changed": {},
  "work_no_bar": [
-  "the single flight for the wiring test: T_KEEP_WIRES_OFF_OFFLINE (offline, red on a planted fault that ignores the switch), then the gravship scene flies once with keep wires on (page entry 'Use a single flight to check the wiring rules')",
-  "poles that wait for their auto-link in one tick link as one chain, not in pairs (RM_MapComponent_Aerial.cs link queue; polish.md, fresh read of 8c13ce0390)",
-  "the ship's stump of a snapped wire lies toward its partner after a ship lands turned (CompAerialAnchor.cs launchSnapped keeps an unturned map offset)",
-  "a battery that touches its run only through another battery takes the run's look (ConduitStyles.cs lamp hook)",
-  "with the cords master switch off, a switch shows no baked glow (SwitchLightDraw.cs)",
-  "at the Connected reach, the look menu of a lamp that wears its own look marks its own look, not the run's (ConduitStylePicker.cs)",
-  "the battery art pass: the painted gauge window of each look lined up with the vanilla charge bar, and the Modern case's north and east depth made level (page entry LATER and the art judge's note; polish.md)"
+  "Ignition spark conversion: with Ignition loaded, live-wire fuel ignition routes through Ignition's IgnitionLaw (SubmitFireAttempt, cause 'live wire') for both vanilla fuel and FlowWorks liquid; falls back to 0.3.0 behaviour when Ignition is absent (T_IGNITION_SPARK_ROUTE_OFFLINE supports live_wire_lights_fuel)",
+  "span ribbon UV cut for RimWorld 1.7 (RM_MapComponent_Aerial.cs Ribbon, AerialMaterials.cs Tiled; polish.md 2026-12-04)",
+  "Modern live cut end per cord colour (CordMaterials.cs ColourSlots FrayLive; polish.md 2026-12-04)",
+  "Industrial pole painted cable stubs erased by art install with a judge, then rerun wire_pole_art.py and its check (Textures/RimMandrake/GimmeSomeSlack/Aerial/Styles/Industrial/AerialMast.png and AerialMastTop.png; polish.md 2026-12-04)",
+  "auto-link queue wires simultaneous poles as one chain instead of pairs (RM_MapComponent_Aerial.cs; polish.md 2026-11-24)",
+  "ship's snapped-wire stump rotates when a gravship lands turned (CompAerialAnchor.cs launchSnapped; polish.md 2026-11-24)",
+  "hand-read exercises.json lists replacing the 24 entries derived by narrow_exercises.py (polish.md)"
  ],
  "art_items": {
-  "battery art pass (work_no_bar)": "the eight battery pictures (four looks, north and east) edited so the painted gauge window sits under the vanilla charge bar, the Modern case's depth levelled; existing regenerated art searched first (artpipe_state.py find, the sheets' .decisions.json); a judge agent that did not make the art compares with the kept pictures (art_judge_brief.md); art install only. The battery pictures are a kept set of the 2026-11-24 close-out: an edit that keeps the design is not a replacement of kept art; a redraw that changes the design is his act."
+  "shock floor (four looks)": "new crude frayed-cable-ends mat art in Scrapper, Modern, Futuristic and Industrial; dead state is the same picture without flecks; existing regenerated art searched first (artpipe_state.py find, .decisions.json); art judge checks against kept pictures of each look; art install only",
+  "safely retract wires icon": "new button icon (coil wound back to pole) for the Safely retract wires gizmo; art install only",
+  "Modern live fray per colour (work_no_bar)": "live frayed end picture per Modern cord colour or tinted variant; art install only",
+  "Industrial pole stub erase (work_no_bar)": "erase the painted outer cable stubs on AerialMast.png and AerialMastTop.png (no keep mark); art judge checks; art install only"
  },
- "mod_settings": "Every 0.2.0 switch stays. New: 'Warn before wires snap at launch' under Overhead lines, on by default; 'Live wires can shock', a plain on/off, on by default, with the reach choice (Only downed lines / All, default All) under it. A saved None loads as shocks off; a saved Only downed lines or All keeps its reach. Both act on the current map; with every switch off the colony loads and uses vanilla power. No switch names a biome. Defaults equal the shipped behaviour.",
- "offline_simulation": "yes: the shipped C# launch rule (AerialMath.PlanRemoval, shared by the dialog and the take-off) and fallen-wire shape against a fake map and game, and the shipped settings against saved values; varied over anchor places, span states, both keep-wires values, both new switches, every old shock reach, open and blocked ground, wire lengths, directions, strand counts and seeds. Left out: the real dialog, the drawn cable at play zoom and the map transfer, read by one cancelled-dialog scene, one look and one flight (plan.md, ## offline simulation).",
- "early_look": "marked in plan.md: the launch dialog and the fallen wire's curve",
- "out_of_scope": {
-  "A wire snaps between the ship and the ground": "built and passed in 0.2.0 (bar ship_to_ground_wire_snaps); the page dropped it as built",
-  "The look menu shows a picture for each look": "built and passed in 0.2.0 (bar look_menu_icons); FlowWorks owns its own menu; the page dropped it as built",
-  "A battery wears the look of its run": "built and passed in 0.2.0 (bar battery_takes_looks); the page dropped it as built",
-  "Remove spare stops from the review map": "dropped by the 0.2.0 close-out (his order of 2026-11-24, all real work in one run): the walk uses a staged save the generator does not rebuild; nothing a player sees",
-  "Repeat the old coverage review": "dropped by the 0.2.0 close-out as paperwork; the 0.3.0 blind round judges the new and changed checks with the brief that reads CALIBRATED then"
+ "mod_settings": "Every 0.3.0 switch stays with its default. New plain on/off switches, default on, acting on the current map with no biome gate: 'Wire work is a colonist job' (under Overhead power lines; off = instant link/unlink/retract), 'Shock floors' (under Live wires can shock; off = leaves build menu, existing floor acts as dead conduit), 'Live wires electrify liquid' (under Live wires can shock; off = no remote zap or crackle). Optional 'Zapped wild animals can turn on you' (default on) if he answers yes to decision 2. 'Live wires can shock' off still disables all zaps. With every switch off, a colony loads and uses vanilla power (every_switch_off_vanilla_power).",
+ "offline_simulation": "yes: shipped C# in SelfTest (selftest_gimmesomeslack.py) against fake maps, fake clock, fake nets, fake bodies and fixture defs, plus selftest_gss_settings_sweep.py; covers retract partner states, wire-order state machine, body/faction zap table, shock-floor net power/contacts, liquid conductivity reach fill and contract defaults/malformed diagnostics, Ignition wind lean and spark-route fixture, and settings sweep. Left out: real jobs, real stun/EMP states, play-zoom art/crackle, real pathing and live Ignition wind, decided by five dense live scenes (no raid) (plan.md, ## offline simulation).",
+ "early_look": "marked in plan.md: a shock floor patch in each look live and dead, a planned wire beside a strung one, a pole with broken wires waiting to be retracted, and a pond with a live wire crackling",
+ "cross_mod_contracts": {
+  "FlowWorks_conductivity": "Gimme Some Slack owns TerrainDef extension RimMandrake.GimmeSomeSlack.RM_ConductivityExtension (None/Weak/Water/Strong; default IsWater && extinguishesFire -> Water, else None). FlowWorks declares each liquid on LiquidDef/FluidDef in generate_liquid_suite.py and emits the MayRequire-guarded TerrainDef extension at FlowWorks' next version after 0.2.0 (design/concepts/FlowWorks/version/next_version/README.md). Census selftest_gss_conductivity_census.py is FlowWorks' exit check, not a GSS 0.4.0 decider.",
+  "Ignition_wind_and_spark": "Soft reflection against Ignition's Wind and IgnitionLaw contracts (design/concepts/Ignition/contracts.md); tested on the joint GimmeSomeSlack+Ignition small list."
  },
- "previous": "version/previous/0.2.0/VERSION.json",
- "bars_total": 67,
+ "previous": "version/previous/0.3.0/VERSION.json",
+ "bars_total": 79,
  "bars_met": "UNMEASURED",
- "locked_from_commit": "285afbd29e3e26147916146f558cc48a38b9fb76",
+ "locked_from_commit": "c1b3e8379d065d2d6f9feed90651a76c60fa5dcc",
  "measured_from": {
-  "bars_total": "the 67 ids of version/locked_bars.json (lock-bars, 2026-12-01T16:44:51Z; was 66)",
+  "bars_total": "required ids at locked_from_commit c1b3e8379d06: record.json inventory (54) + tree.json leaves (26), shock_reach_setting in both = 79; the 67 bars of 0.3.0 (all kept, MINOR) plus the twelve new bars",
   "bars_met": "not measured at the lock: preflight and the stages after it measure it",
-  "locked_from_commit": "the published design commit of the opening run (record.json, scenes.json, test_table.json, vision.md, plan.md), 2026-11-30"
+  "locked_from_commit": "the published design commit of the opening run (scope_proposal_0.4.0.md, record.json, scenes.json, test_table.json, vision.md, plan.md, polish.md, FlowWorks next_version entry), 2026-12-06"
  },
  "caveats": [
-  "cord_enters_pipe_device_at_corner was built and checked for patch 0.2.1; whether its census has a maturation.py red-seen record is unread here, so Stage 3 records it if absent",
-  "every_switch_off_vanilla_power has no offline decider: the whole game with every switch off is the claim, so one live scene decides it; the settings sweep supports it"
+  "Three zap taste choices wait on his answers (decision 1: shock floor zaps colonists too; decision 2: zapped wild animal may turn manhunter; decision 3: mechanoid stun-only vs stun+burn); each answer adds one bar via maturation.py lock-bars --add --source OWNER:<tsn>",
+  "FlowWorks 0.2.0 is under construction and untouched; FlowWorks' per-liquid conductivity declarations wait for FlowWorks' version after 0.2.0, while GSS 0.4.0 tests and passes on vanilla water, vanilla sea and spilled fuel"
  ]
 }

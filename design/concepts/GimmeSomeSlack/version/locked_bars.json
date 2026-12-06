@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "mod": "GimmeSomeSlack",
- "version": "0.3.0",
- "locked_from_commit": "285afbd29e3e26147916146f558cc48a38b9fb76",
+ "version": "0.4.0",
+ "locked_from_commit": "c1b3e8379d065d2d6f9feed90651a76c60fa5dcc",
  "ids": [
   "invisible_conduit",
   "cord_slack_lay",
@@ -45,6 +45,19 @@
   "shock_switch_plain",
   "every_switch_off_vanilla_power",
   "cord_enters_pipe_device_at_corner",
+  "rejoined_cut_wire_leaves_ground",
+  "retract_broken_wires_job",
+  "link_is_colonist_job",
+  "unlink_is_colonist_job",
+  "shock_floor_laid_like_floor",
+  "shock_floor_zaps_crossers",
+  "zap_reads_the_body",
+  "zap_tells_the_player",
+  "live_wire_electrifies_liquid",
+  "electrified_liquid_shown_and_cut",
+  "liquid_conducts_by_its_nature",
+  "wires_lean_with_ignition_wind",
+  "new_switches_plain_default_on",
   "conduit_invisible",
   "cords_lie_slack",
   "no_unforced_sharp_turn",
@@ -69,8 +82,7 @@
   "owner_change_coils_wires",
   "statics_clear_between_games",
   "no_hose_in_gss",
-  "walk_scavenger_base",
-  "rejoined_cut_wire_leaves_ground"
+  "walk_scavenger_base"
  ],
  "history": [
   {
@@ -163,6 +175,16 @@
    ],
    "removed": [],
    "count": 67
+  },
+  {
+   "at": "2026-12-06T08:12:39Z",
+   "by": "BENCH",
+   "why": "0.4.0 locked on his scope answer OWNER:1796542560437770675: 67 bars of 0.3.0 kept plus twelve new, derived from locked_from_commit c1b3e8379d06",
+   "how": "required_ids at locked_from_commit c1b3e8379d065d2d6f9feed90651a76c60fa5dcc (79), less bars_moved_to_next_version (0), plus bars_added_after_lock (0)",
+   "source": null,
+   "added": [],
+   "removed": [],
+   "count": 79
   }
  ]
 }

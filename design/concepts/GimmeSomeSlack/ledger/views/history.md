@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":448121,"DISPATCH":25753,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=3bf38367a3befdeba53e239365ea9812797a963a5353332e0941527c0f27ac09 -->
-# GimmeSomeSlack — mod ledger history (704 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":26250,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=7378487182b13c2191e9ae472e6a09344673e120a2c977a45bb0dbca4cc1dfb8 -->
+# GimmeSomeSlack — mod ledger history (717 events, merged across shards)
 
 - 2026-11-16T07:11:06Z BACKFILL#1 spend spend v0.1.0: 
 - 2026-11-16T07:11:06Z BACKFILL#2 stage.accepted stage v0.1.0: offline_build -> blind_challenge: Stage 3 exit: every bar has a check that runs; the one walk bar proves at Stage 8
@@ -705,3 +705,16 @@
 - 2026-12-01T14:56:41Z DISPATCH#72 session.id session v0.3.0: 
 - 2026-12-01T16:44:51Z BACKFILL#580 bar.locked bar:rejoined_cut_wire_leaves_ground v0.3.0: locked for 0.3.0 in version/locked_bars.json (record 8 of 2026-12-01T16:44:51Z): inventory bar, from record.json, proves at stage 6
 - 2026-12-02T05:01:05Z DISPATCH#73 stage.accepted stage v0.3.0: 
+- 2026-12-06T08:12:38Z DISPATCH#74 version.open version v0.4.0: opened by next-version (BENCH): Open Gimme Some Slack 0.4.0 (MINOR) on his card answer OWNER:1796542560437770675 (All five in one version) and the Conductor's brief (RIMMANDRAKE_OPEN_SLACK_ZERO_FOUR_ALL_FIVE_WALK_ASKS)
+- 2026-12-06T08:12:39Z BACKFILL#581 bar.locked bar:retract_broken_wires_job v0.4.0: locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:12:39Z BACKFILL#582 bar.locked bar:link_is_colonist_job v0.4.0: locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:12:39Z BACKFILL#583 bar.locked bar:unlink_is_colonist_job v0.4.0: locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:12:39Z BACKFILL#584 bar.locked bar:shock_floor_laid_like_floor v0.4.0: locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:12:39Z BACKFILL#585 bar.locked bar:shock_floor_zaps_crossers v0.4.0: locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:12:39Z BACKFILL#586 bar.locked bar:zap_reads_the_body v0.4.0: locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:12:39Z BACKFILL#587 bar.locked bar:zap_tells_the_player v0.4.0: locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:12:39Z BACKFILL#588 bar.locked bar:live_wire_electrifies_liquid v0.4.0: locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:12:39Z BACKFILL#589 bar.locked bar:electrified_liquid_shown_and_cut v0.4.0: locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:12:39Z BACKFILL#590 bar.locked bar:liquid_conducts_by_its_nature v0.4.0: locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:12:39Z BACKFILL#591 bar.locked bar:wires_lean_with_ignition_wind v0.4.0: locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:12:39Z BACKFILL#592 bar.locked bar:new_switches_plain_default_on v0.4.0: locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6

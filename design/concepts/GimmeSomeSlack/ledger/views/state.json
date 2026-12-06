@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "f262437334630f1e95b94b4e8a8712db36247333192f6e6a077aedf691332181",
+  "body_sha256": "4b6048fed95de7549bc2e0aab5abb135540775fd8270d65c132e37ad2c71cb0b",
   "reducer": 1,
   "shards": {
-   "BACKFILL": 448121,
-   "DISPATCH": 25753,
+   "BACKFILL": 454521,
+   "DISPATCH": 26250,
    "HOLDER.run-1794828190": 994,
    "HOLDER.run-1796106785": 5457,
    "HOLDER.run-1796126506": 1164,
@@ -313,6 +313,12 @@
     "ts": "2026-11-16T07:11:06Z",
     "verdict": "UNMEASURED"
    },
+   "bar:electrified_liquid_shown_and_cut": {
+    "status": "locked",
+    "text": "locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:12:39Z",
+    "verdict": null
+   },
    "bar:every_switch_off_vanilla_power": {
     "status": "locked",
     "text": "locked for 0.3.0 in version/locked_bars.json (record 7 of 2026-12-01T06:05:30Z): inventory bar, from record.json, proves at stage 6",
@@ -415,6 +421,24 @@
     "ts": "2026-12-01T06:06:50Z",
     "verdict": null
    },
+   "bar:link_is_colonist_job": {
+    "status": "locked",
+    "text": "locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:12:39Z",
+    "verdict": null
+   },
+   "bar:liquid_conducts_by_its_nature": {
+    "status": "locked",
+    "text": "locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:12:39Z",
+    "verdict": null
+   },
+   "bar:live_wire_electrifies_liquid": {
+    "status": "locked",
+    "text": "locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:12:39Z",
+    "verdict": null
+   },
    "bar:live_wire_lights_fuel": {
     "status": "locked",
     "text": "experience bar from tree.json, proves at stage 6",
@@ -432,6 +456,12 @@
     "text": "inventory bar from record.json, proves at stage 6",
     "ts": "2026-11-16T07:11:06Z",
     "verdict": "PASS"
+   },
+   "bar:new_switches_plain_default_on": {
+    "status": "locked",
+    "text": "locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:12:39Z",
+    "verdict": null
    },
    "bar:no_hose": {
     "status": "locked",
@@ -535,6 +565,12 @@
     "ts": "2026-11-26T02:20:11Z",
     "verdict": null
    },
+   "bar:retract_broken_wires_job": {
+    "status": "locked",
+    "text": "locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:12:39Z",
+    "verdict": null
+   },
    "bar:settings_switch_cleanly": {
     "status": "locked",
     "text": "experience bar from tree.json, proves at stage 6",
@@ -545,6 +581,18 @@
     "status": "locked",
     "text": "locked for 0.2.0 in version/locked_bars.json (record 6 of 2026-11-24T19:53:56Z)",
     "ts": "2026-11-26T02:20:11Z",
+    "verdict": null
+   },
+   "bar:shock_floor_laid_like_floor": {
+    "status": "locked",
+    "text": "locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:12:39Z",
+    "verdict": null
+   },
+   "bar:shock_floor_zaps_crossers": {
+    "status": "locked",
+    "text": "locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:12:39Z",
     "verdict": null
    },
    "bar:shock_reach_setting": {
@@ -601,6 +649,12 @@
     "ts": "2026-11-16T07:11:06Z",
     "verdict": "PASS"
    },
+   "bar:unlink_is_colonist_job": {
+    "status": "locked",
+    "text": "locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:12:39Z",
+    "verdict": null
+   },
    "bar:walk_scavenger_base": {
     "status": "locked",
     "text": "walk bar from tree.json, proves at stage 8",
@@ -618,6 +672,24 @@
     "text": "inventory bar from record.json, proves at stage 6",
     "ts": "2026-11-16T07:11:06Z",
     "verdict": "PASS"
+   },
+   "bar:wires_lean_with_ignition_wind": {
+    "status": "locked",
+    "text": "locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:12:39Z",
+    "verdict": null
+   },
+   "bar:zap_reads_the_body": {
+    "status": "locked",
+    "text": "locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:12:39Z",
+    "verdict": null
+   },
+   "bar:zap_tells_the_player": {
+    "status": "locked",
+    "text": "locked for 0.4.0 in version/locked_bars.json (record 9 of 2026-12-06T08:12:39Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:12:39Z",
+    "verdict": null
    }
   },
   "causes": {
@@ -1138,7 +1210,7 @@
     "ts": "2026-11-19T23:47:37Z"
    }
   },
-  "events": 704,
+  "events": 717,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -4803,6 +4875,6 @@
     "where": "CordBuilder AsyncLay graph job"
    }
   },
-  "version": "0.3.0"
+  "version": "0.4.0"
  }
 }
