@@ -422,9 +422,11 @@ def t_a_stopped_look_is_read_by_its_cause():
          and "UNTESTED" in said(untested) and "calibrate" in said(untested) and not untested[1]),
         # RIMMANDRAKE_REWORD_CHART_PAUSE_NAMES_WHO_ACTS_NOT_HOLDING_FOR_USER: his chart read this pause as a wait for
         # him, and "a paid run" as a wait for spend. The row names the Conductor and the smallest act that clears it.
-        ("an uncalibrated refusal names the Conductor and its smallest act (calibrate, then one more look), not spend",
+        ("an uncalibrated refusal names the Conductor and its smallest act (one more look; the tick calibrates the "
+         "brief itself), not spend",
          "the Conductor" in (untested[0].get("need") or "") and "paid" not in said(untested)
-         and "refusal_contract.py calibrate" in (untested[0].get("act") or "")
+         and "refusal_contract.py calibrate" not in (untested[0].get("act") or "")
+         and "calibrates the look judges' brief itself" in (untested[0].get("act") or "")
          and "./pipe add %s launch_tries -1" % MOD in (untested[0].get("act") or "")),
         ("a look row older than the launch is not this look's", "wrote no record" in said(old_look)),
         ("the loop record wins over the look row it began with", "circle" in said(loop_wins)),
@@ -441,6 +443,132 @@ def t_a_stopped_look_is_read_by_its_cause():
               "spend line: stopped, said); only a look with no record reads 'wrote no record' (failed: %s; rows %s)"
               % (bad, [(n, r[0].get("decision"), (r[0].get("why") or "")[:90]) for n, r in
                        (("none", none), ("real", real), ("spent", spent), ("circle", circle), ("spend", spend))]))
+
+
+def t_no_card_look_starts_under_an_uncalibrated_brief():
+    """ExplosiveKnockback 0.3.0, 2026-12-06: the tick launched a card look (about 1.5 M tokens) under a blind_round
+    brief that read UNTESTED; its REFUSE could start nothing, and the tick paused for a hand calibration. The tick now
+    calibrates the look judges' brief in its own unit first, and starts no card look until the brief reads CALIBRATED."""
+    cal = {f: "CALIBRATED" for f in MD.LOOK_CAL_FAMILIES}
+    unt = dict(cal, blind_round="UNTESTED")
+    key = "blind_round:k1,code_fix:k2"
+
+    def lc(status, **kw):
+        return dict({"status": status, "key": key, "book": None, "result": None, "live": False, "landed": None}, **kw)
+
+    def run(look_cal, execute=False):
+        st = {"mods": {MOD: {}}}
+        rows, launches = MD.decide(cfg(), st, {MOD: blind_facts(live_units=[], look_cal=look_cal)}, NOW)
+        looks, cals = [], []
+        if execute and MOD in launches:
+            fx = {"judge_unit_runner": lambda *a, **k: looks.append(a), "known": lambda: {"X"},
+                  "look_cal": lambda fams, k: (cals.append((list(fams), k)) or (0, "STARTED rm-look-cal-1",
+                                                                                 "rm-look-cal-1"))}
+            with patch.object(MD, "launch_card_look", lambda *a, **k: (looks.append(a) or (0, "STARTED", "rm-card"))):
+                MD.execute(_TMP, cfg(), st, rows, launches, NOW, fx)
+        return rows[0], list(launches), looks, cals
+
+    book_path = os.path.join(MD.look_cal_dir(), "book.json")
+    if os.path.exists(book_path):
+        os.remove(book_path)
+    ready = run(lc(cal))
+    untested, u_launch, u_looks, u_cals = run(lc(unt), execute=True)
+    with open(book_path) as fh:
+        book = json.load(fh)
+    live = run(lc(unt, book={"key": key, "unit": "rm-look-cal-1", "tries": 1}, live=True))
+    failed = run(lc(unt, book={"key": key, "unit": "rm-look-cal-1", "tries": 1},
+                    result={"unit": "rm-look-cal-1", "status": {"blind_round": "FAILED", "code_fix": "CALIBRATED"},
+                            "published": "abc1234"}))
+    syncing = run(lc(unt, book={"key": key, "unit": "rm-look-cal-1", "tries": 1}, landed=False,
+                     result={"unit": "rm-look-cal-1", "status": cal, "published": "abc1234"}))
+    spent = run(lc(unt, book={"key": key, "unit": "rm-look-cal-2", "tries": MD.LOOK_CAL_TRIES},
+                   result={"unit": "rm-look-cal-2", "error": "RuntimeError: calibrate exit 1"}))
+    new_brief = run(lc(unt, book={"key": "blind_round:old,code_fix:old", "unit": "rm-look-cal-2",
+                                  "tries": MD.LOOK_CAL_TRIES}))
+    blind = run({"error": "OSError: the registry"})
+    checks = [
+        ("a CALIBRATED brief launches the card look", ready[0]["decision"] == "launch" and MOD in ready[1]
+         and not ready[0].get("look_cal_key")),
+        ("an UNTESTED brief starts the calibration unit and no card look",
+         MOD in u_launch and untested.get("decision") == "live" and untested.get("waits_on") == "rm-look-cal-1"
+         and u_cals == [(list(MD.LOOK_CAL_FAMILIES), key)] and not u_looks),
+        ("the launch is booked against the brief's key", book.get("key") == key and book.get("unit") == "rm-look-cal-1"
+         and book.get("tries") == 1),
+        ("a live calibration unit holds the card look", live[0]["decision"] == "live" and not live[1]
+         and "rm-look-cal-1" in live[0]["why"]),
+        ("a FAILED calibration stops and names the brief's repair, no look", failed[0]["decision"] == "stopped"
+         and "FAILED" in failed[0]["why"] and "judge_beside.py" in (failed[0].get("need") or "") and not failed[1]),
+        ("a published calibration that this tree has not synced waits", syncing[0]["decision"] == "live"
+         and "not synced" in syncing[0]["why"] and not syncing[1]),
+        ("the tries on one brief spent: stopped, saying why", spent[0]["decision"] == "stopped"
+         and "calibrate exit 1" in spent[0]["why"] and not spent[1]),
+        ("a changed brief is calibrated again", new_brief[0]["decision"] == "launch" and new_brief[0].get("look_cal_key")
+         == key),
+        ("an unreadable registry launches nothing", blind[0]["decision"] == "blind" and not blind[1]),
+    ]
+    bad = [name for name, good in checks if not good]
+    return ok(not bad, "no-card-look-starts-under-an-uncalibrated-brief: the tick calibrates the look judges' brief in "
+              "its own unit before a card look, waits for it, stops on FAILED or spent tries, and launches the look "
+              "only on CALIBRATED (failed: %s; %s)" % (bad, [(r[0].get("decision"), (r[0].get("why") or "")[:100]) for r in
+                                                            (ready, live, failed, syncing, spent, new_brief, blind)]
+                                                          + [(untested.get("decision"), untested.get("why"))]))
+
+
+def t_the_calibration_unit_publishes_its_rows():
+    """The calibration unit's body (look_cal_worker): calibrate --model in its own pool clone, publish the rows it
+    changed by path, and write the result the tick reads; a calibrate that fails publishes nothing and says why."""
+    reg = "infrastructure/state/judge_calibration"
+
+    def clone_with_rows():
+        c = tempfile.mkdtemp(prefix="look_cal_clone_", dir=_TMP)
+        os.makedirs(os.path.join(c, reg))
+        for fam in MD.LOOK_CAL_FAMILIES:
+            with open(os.path.join(c, reg, fam + ".json"), "w") as fh:
+                json.dump({"status": "UNTESTED"}, fh)
+        return c
+
+    def runner_for(clone, calibrate_rc=0, verdict="CALIBRATED"):
+        calls = []
+
+        def run(argv, cwd=None, **kw):
+            calls.append(list(argv))
+            if "calibrate" in argv:
+                if calibrate_rc == 0:
+                    for fam in argv[argv.index("--model") + 1].split(","):
+                        with open(os.path.join(clone, reg, fam + ".json"), "w") as fh:
+                            json.dump({"status": verdict}, fh)
+                return subprocess.CompletedProcess(argv, calibrate_rc, "blind_round %s\n" % verdict, "")
+            if argv[:2] == ["git", "status"]:
+                return subprocess.CompletedProcess(argv, 0, "".join(" M %s/%s.json\n" % (reg, f)
+                                                                    for f in MD.LOOK_CAL_FAMILIES), "")
+            if argv[0] == "./publish":
+                return subprocess.CompletedProcess(argv, 0, "PUBLISHED abcdef1234\n", "")
+            raise AssertionError(argv)
+        return run, calls
+
+    fams = list(MD.LOOK_CAL_FAMILIES)
+    c1 = clone_with_rows()
+    run1, calls1 = runner_for(c1)
+    good = MD.look_cal_worker(fams, "k", "rm-look-cal-9", runner=run1, take=lambda item: (c1, "made"))
+    with open(os.path.join(MD.look_cal_dir(), "result.json")) as fh:
+        written = json.load(fh)
+    pub = [a for a in calls1 if a[0] == "./publish"]
+    c2 = clone_with_rows()
+    run2, calls2 = runner_for(c2, calibrate_rc=1)
+    bad = MD.look_cal_worker(fams, "k", "rm-look-cal-10", runner=run2, take=lambda item: (c2, "made"))
+    c3 = clone_with_rows()
+    run3, _calls3 = runner_for(c3, verdict="FAILED")
+    failed = MD.look_cal_worker(fams, "k", "rm-look-cal-11", runner=run3, take=lambda item: (c3, "made"))
+    return ok(good["published"] == "abcdef1234" and good["status"] == {f: "CALIBRATED" for f in fams}
+              and not good["error"] and written["unit"] == "rm-look-cal-9"
+              and pub and all("%s/%s.json" % (reg, f) in pub[0] for f in fams)
+              and ["--model", ",".join(fams)] == [a for a in calls1 if "calibrate" in a][0][-2:]
+              and bad["error"] and "calibrate exit 1" in bad["error"] and not bad["published"]
+              and not [a for a in calls2 if a[0] == "./publish"]
+              and failed["status"] == {f: "FAILED" for f in fams} and failed["published"] == "abcdef1234",
+              "the-calibration-unit-publishes-its-rows: calibrate --model in a pool clone, the changed rows published "
+              "by path, the result written; a failed calibrate publishes nothing and says why; a FAILED row is "
+              "published as read (%s; %s; %s)" % (good, bad, failed))
 
 
 def t_a_failed_line_item_opens_its_cards():
@@ -1193,11 +1321,35 @@ def t_a_look_is_owed_only_for_the_delta():
         last_passes=last_passes,
         walk_passes=walk_passes,
         touched=touched,
+        kind="code_fix",
     )
     return ok(sc["owed"] == ["B_OLD_TOUCHED", "B_NEW"] and "B_OLD_CLEAN" in sc["skipped"]
               and "B_OLD_REPASSED" in sc["skipped"] and "B_NEW_PASSED" in sc["skipped"],
               "a-look-is-owed-only-for-the-delta: walk-passed untouched bar and repassed bar are in no scope; "
               "new and touched are owed (%s)" % sc)
+
+
+def t_a_blind_round_owes_only_the_round_scope():
+    """ExplosiveKnockback 0.3.0, 2026-12-06: the version's round held 11 bars (2 new, 9 changed), but every other bar
+    read touched since his 0.2.0 walk (the version edited shared source files), so the blind look judged all 72. The
+    round challenges only the checks of the bars that are new or changed (CLAUDE.md §Each mod version gets one blind
+    round); a code change alone is out of the round (design/specs/2026-11-30-one-blind-round-new-tests/boundary.md
+    a-change-in-code-only). Other look kinds keep the touched rule (a-look-is-owed-only-for-the-delta)."""
+    items = ["B_NEW", "B_CHANGED", "B_WALKED_TOUCHED", "B_NEVER_PASSED"]
+    walk = {"B_NEW": {"verdict": "PASS", "commit": "1" * 40}, "B_WALKED_TOUCHED": {"verdict": "PASS", "commit": "1" * 40}}
+    blind = JB.compute_scope(items, round_scope=["B_NEW", "B_CHANGED"], walk_passes=walk,
+                             touched=lambda item, p: True, kind="blind_round")
+    first = JB.compute_scope(items, round_scope=None, walk_passes=walk, touched=lambda item, p: True,
+                             kind="blind_round")
+    other = JB.compute_scope(items, round_scope=["B_NEW", "B_CHANGED"], walk_passes=walk,
+                             touched=lambda item, p: True, kind="code_fix")
+    return ok(blind["owed"] == ["B_NEW", "B_CHANGED"] and sorted(blind["skipped"]) == ["B_NEVER_PASSED",
+                                                                                          "B_WALKED_TOUCHED"]
+              and "not new or changed" in blind["why"]["B_WALKED_TOUCHED"]
+              and first["owed"] == items and "B_WALKED_TOUCHED" in other["owed"],
+              "a-blind-round-owes-only-the-round-scope: a blind_round look owes only the bars of the version's round, "
+              "whatever touched the rest; a first version (no round_scope) owes every bar; another kind keeps the "
+              "touched rule (%s; %s; %s)" % (blind, first["owed"], other["owed"]))
 
 
 def t_a_card_reads_a_look_for_each_owed_line_item():
@@ -3905,6 +4057,9 @@ def main(argv=None):
     SM.stub_built()     # the cards' fixtures stand for a built mod; the mod-built cases: selftest_mod_built.py
     tests = [t_only_rejects_unknown_test_names,
              t_launchers_wait_for_the_report_card_switch,
+             t_a_blind_round_owes_only_the_round_scope,
+             t_no_card_look_starts_under_an_uncalibrated_brief,
+             t_the_calibration_unit_publishes_its_rows,
              t_a_report_card_stop_spends_no_red_trial,
              t_a_bad_seal_does_not_hide_an_earlier_pass,
              t_live_wait_uses_only_actionable_orders,

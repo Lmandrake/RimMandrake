@@ -108,6 +108,7 @@ FAMILIES = {                        # the launch families of the re-measure (02m
     "designer_cleanse": "designer_cleanse.py fleet unit",
     "cert_rerun": "maturation_dispatch.cert_rerun_unit",
     "card_look": "maturation_dispatch.launch_card_look (rm-card-look-*): judge beside a mod version",
+    "look_cal": "maturation_dispatch.look_cal_unit (rm-look-cal-*): the look judges' brief calibrated before a card look",
     "game_deploy": "maturation_dispatch.game_deploy_unit (rm-game-deploy-*): a mod's game copy deployed, zero tokens",
     "preflight": "maturation_dispatch.preflight_unit (rm-preflight-*): a mod version's Stage 2 preflight, zero tokens",
     "stop_resume": "stop_resume.py sweep unit",
@@ -774,9 +775,7 @@ def _build_provider_refusal(c, spec):
     scope = ("mod:" + key(mod)) if mod else "stage:offline_build"
     try:
         raw = S.setting("mod_pipeline.build_provider", conn=c)
-    except S.SettingMissing:
-        raw = None
-    except Exception as e:  # noqa: BLE001 - unreadable setting fails closed, never falls back to Claude
+    except Exception as e:  # noqa: BLE001 - a missing or unreadable setting fails closed, never falls back to Claude
         return {"layer": "rule", "scope": scope,
                 "why": "BUILD PROVIDER UNREADABLE: could not read mod_pipeline.build_provider (%s: %s); refusing "
                        "Claude Stage 3 builder launch" % (type(e).__name__, e)}

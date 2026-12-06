@@ -950,6 +950,7 @@ def add_blind(root, mod, f, runs):
     f["cert_rerun_result"] = rerun_result(mod)     # cert_wait's zero-token rerun reads its last result
     f["cert_rerun_landed"] = rerun_landed(root, f["cert_rerun_result"])
     f["cycle_decision"] = cycle_decision(M.load(root, mod) or {})
+    f["look_cal"] = look_cal_facts(root)       # decide_blind launches no card look under an uncalibrated brief
     try:        # how each card look of the tick ended (decide_blind reads a STOPPED look by its cause: look_end)
         f["look_ends"] = loop_events(root, mod, "blind_round")
         f["look_rows"] = look_rows(root, mod, "blind_round")
@@ -2574,9 +2575,10 @@ def rerun_landed(root, res):
     return {0: True, 1: False}.get(a.returncode)
 
 
-def cert_rerun_unit(mod, key, runner=subprocess.run, now=None):
+def cert_rerun_unit(mod, key, runner=None, now=None):
     """Start `maturation_dispatch.py cert-rerun MOD` as its own transient user unit (bounded by RERUN_MAX_S; the 60 s
-    tick never waits on it). -> (rc, text, unit)."""
+    tick never waits on it). -> (rc, text, unit). runner None: control's own, whose test-process guard refuses a real
+    start from a test (an explicit subprocess.run passes that guard)."""
     unit = "rm-cert-rerun-%s-%d" % (re.sub(r"[^a-z0-9]+", "-", mod.lower()).strip("-"), int(now or time.time()))
     log = os.path.join(rerun_dir(), "%s.log" % mod)
     argv = ["--user", "--quiet", "--collect", "-p", "RuntimeMaxSec=%d" % RERUN_MAX_S,
@@ -2653,9 +2655,9 @@ def route_support_reds(mod, reds, book, known, ended, do_file, now):
                  "make it green or retire it (filed by the certificate rerun)" % (mod, t, red.get("build")))
         why = ("delegated: maturation_dispatch.py cert-rerun; %s ran %s red (rc %s, %s) at %s and no open item owes it, "
                "measured %s" % (mod, t, red.get("rc"), red.get("last"), red.get("at"), pac(now)))
-        ok, text = (do_file(name, title, why, provider=row["provider"])
-                    if name and row.get("whole_job") and _takes(do_file, "provider")
-                    else do_file(name, title, why) if name else (False, "no free item name"))
+        # an advisory item, never a whole build job: no provider (route_support_reds has no tick row; 09f523fa93
+        # named one here and every red supporting test raised NameError)
+        ok, text = do_file(name, title, why) if name else (False, "no free item name")
         if not ok:
             routes[t] = {"item": None, "filed": False, "error": str(text)}
             continue
@@ -2776,6 +2778,197 @@ def launch_card_look(root, mod, model, cycle, cap, now, runner=None):
     if out.returncode:
         return out.returncode, getattr(out, "why", None) or ((out.stdout or "") + (out.stderr or "")).strip(), None
     return 0, "STARTED %s beside %s (log %s)" % (unit, mod, log), unit
+
+
+# ---- the look judges' brief is calibrated before a card look (RIMMANDRAKE_FIX_BLIND_LOOK_REFUSED_EVERY_BAR_ON_PACKET_FAULTS;
+# design/specs/2026-12-01-stages-are-report-cards/boundary.md). ExplosiveKnockback 0.3.0, 2026-12-06: the card look ran
+# about 1.5 M tokens under a blind_round brief that read UNTESTED (an edit of judge_beside.py's look reset it after the
+# 03:31Z calibration). Only a CALIBRATED brief's refusal starts a repair, so the REFUSE had no consequence and the tick
+# paused for a hand calibration; the four look rows had been calibrated by hand four times in four days. Now the tick
+# calibrates the brief in its own unit, before any card look, and launches no card look under a brief that is not
+# CALIBRATED. One book for the machine (the brief is one for every mod): sdir()/look_cal/book.json {key, unit, at,
+# tries, families}; the unit writes result.json.
+
+LOOK_CAL_FAMILIES = ("blind_round", "code_fix")     # the card look and its judge loop's validation looks
+LOOK_CAL_TRIES = 2      # calibration units on one brief that gave no CALIBRATED row before the tick stops and says why
+# budget: danger=a calibration unit that never ends holds every card look behind it; the bound is the sum of the two
+# budget: rows' timeout_s (each the sum of its per-call deadlines: blind_round 68400 s, code_fix 10800 s) and one publish
+# budget: (21600 s); longest=305 s (blind_round paid run, waitalive 2026-12-02)
+LOOK_CAL_MAX_S = 68400 + 10800 + 21600
+
+
+def look_cal_dir():
+    d = os.path.join(sdir(), "look_cal")
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def look_cal_facts(root):
+    """-> what decide_blind reads of the look judges' calibration: {"status": {family: status}, "key": the briefs' hash
+    in root, "book": the last launch, "result": its unit's result, "live": True/False/None (could not look), "landed":
+    rerun_landed of the result's publish}; {"error": why} when the registry could not be read."""
+    try:
+        import refusal_contract as RCON
+        reg = RCON.load_calibration()["families"]
+        status = {fam: RCON.status(fam) for fam in LOOK_CAL_FAMILIES}
+        key = ",".join("%s:%s" % (fam, RCON.brief_hash((reg.get(fam) or {}).get("brief") or [],
+                                                        RCON.calibration_root())) for fam in LOOK_CAL_FAMILIES)
+    except Exception as e:      # noqa: BLE001  could not look: the row says why and no look launches on it
+        return {"error": "%s: %s" % (type(e).__name__, e)}
+    d = look_cal_dir()
+    book, res = _read(os.path.join(d, "book.json"), None), _read(os.path.join(d, "result.json"), None)
+    book = book if isinstance(book, dict) else None
+    res = res if isinstance(res, dict) else None
+    live = False
+    if book and book.get("unit") and not (res and res.get("unit") == book["unit"]):
+        live = unit_active(book["unit"])
+    return {"status": status, "key": key, "book": book, "result": res, "live": live,
+            "landed": rerun_landed(root, res) if res else None}
+
+
+def look_cal_said(lc):
+    """-> None when a card look may launch: each family of LOOK_CAL_FAMILIES reads CALIBRATED, or lc is None (a caller
+    that did not read it). Else (decision, why, need): "look_cal" starts the calibration unit; "live" waits for a live
+    unit or for this tree to take its publish; "stopped" when the brief FAILED (a fault of substance: the brief judges a
+    planted case wrong) or LOOK_CAL_TRIES units on this brief gave no CALIBRATED row; "blind" when it could not look."""
+    if lc is None:
+        return None
+    if lc.get("error"):
+        return ("blind", "the look judges' calibration could not be read (%s); no card look launches on a blind "
+                "reading" % lc["error"], None)
+    todo = [fam for fam in LOOK_CAL_FAMILIES if (lc.get("status") or {}).get(fam) != "CALIBRATED"]
+    if not todo:
+        return None
+    said = ", ".join("%s %s" % (fam, lc["status"].get(fam)) for fam in todo)
+    key, book, res = lc.get("key"), lc.get("book") or {}, lc.get("result") or {}
+    mine = bool(key) and book.get("key") == key
+    if mine and lc.get("live"):
+        return ("live", "the look judges' brief (%s) is being calibrated by %s; the card look waits for it"
+                % (said, book.get("unit")), None)
+    if mine and lc.get("live") is None:
+        return ("blind", "the calibration unit %s could not be read; no card look launches on a blind reading"
+                % book.get("unit"), None)
+    ended = mine and res.get("unit") == book.get("unit")
+    got = res.get("status") if ended and isinstance(res.get("status"), dict) else {}
+    failed = [fam for fam in todo if got.get(fam) == "FAILED"]
+    if failed:
+        why = ("the look judges' brief FAILED its calibration (%s, unit %s: a planted case came out the other way)"
+               % (", ".join(failed), book.get("unit")))
+        return ("stopped", why, "%s; nothing launches on a brief that judges a planted case wrong: a fixer repairs the "
+                "brief in judge_beside.py (JUDGE_INSTRUCTIONS, the look prompts) until the cases of "
+                "look_judge_calibration.py come out as planted, and the tick calibrates it again when it changes" % why)
+    if ended and res.get("published") and all(got.get(fam) == "CALIBRATED" for fam in todo) \
+            and lc.get("landed") is not True:
+        return ("live", "the calibration %s published %s; this tree has not synced it yet" % (
+            book.get("unit"), res["published"]), None)
+    tries = int(book.get("tries") or 0) if mine else 0
+    if tries >= LOOK_CAL_TRIES:
+        why = ("the look judges' brief (%s) was calibrated %d times at this brief and gave no CALIBRATED row (last: %s)"
+               % (said, tries, res.get("error") or res.get("status") or "no result"))
+        return ("stopped", why, "%s; nothing launches: the Conductor reads %s" % (why, os.path.join(look_cal_dir(),
+                                                                                                  "result.json")))
+    return ("look_cal", "the look judges' brief reads %s; the tick calibrates it in its own unit before any card look, "
+            "so no look is spent under a brief whose refusal could start nothing" % said, None)
+
+
+def look_cal_unit(families, key, runner=None, now=None):
+    """Start `maturation_dispatch.py look-cal` as its own transient user unit (bounded by LOOK_CAL_MAX_S; the tick never
+    waits on it). -> (rc, text, unit). runner None: control's own, whose test-process guard refuses a real start from a
+    test (a selftest of 2026-12-06 that passed subprocess.run here started a real unit)."""
+    unit = "rm-look-cal-%d" % int(now or time.time())
+    log = os.path.join(look_cal_dir(), "look_cal.log")
+    argv = ["--user", "--quiet", "--collect", "-p", "RuntimeMaxSec=%d" % LOOK_CAL_MAX_S,
+            "-p", "StandardOutput=append:" + log, "-p", "StandardError=append:" + log, "--working-directory", REPO,
+            "--setenv", "PATH=" + os.environ.get("PATH", "/usr/bin:/bin"), "--setenv", "RM_MATURATION_DISPATCH_DIR=" + sdir(),
+            "--", sys.executable, os.path.abspath(__file__), "look-cal", ",".join(families), "--key", key, "--unit", unit]
+    import control as C     # the one admission point (control.py)
+    try:
+        r = C.launch_unit(argv, {"family": "look_cal", "unit": unit, "stage": "blind_challenge"}, runner=runner,
+                          capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)  # budget: class=call
+    except (OSError, subprocess.SubprocessError) as e:
+        return 1, "systemd-run failed: %s: %s" % (type(e).__name__, e), None
+    if r.returncode:
+        return r.returncode, getattr(r, "why", None) or "systemd-run exit %d: %s" % (
+            r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()), None
+    return 0, "STARTED %s: the look judges' brief calibrated (%s; log %s)" % (unit, ",".join(families), log), unit
+
+
+def look_cal_launch(row, now, fx):
+    """execute's act for a row whose decision is look_cal: start the unit once per brief and tick, book it. -> True when
+    a unit is up (this row's, or one another row of this tick started)."""
+    key = row["look_cal_key"]
+    for k in ("release", "refund"):     # the card look these belong to has not started: its own launch spends them
+        row.pop(k, None)
+    path = os.path.join(look_cal_dir(), "book.json")
+    prior = _read(path, None)
+    prior = prior if isinstance(prior, dict) else {}
+    if prior.get("key") == key and prior.get("at") == now and prior.get("unit"):
+        row.update(decision="live", waits_on=prior["unit"], why="%s calibrates the look judges' brief (started this "
+                   "tick); the card look launches on a later tick" % prior["unit"])
+        return True
+    try:
+        rc, text, unit = (fx.get("look_cal") or look_cal_unit)(row["look_cal_families"], key)
+    except Exception as e:      # noqa: BLE001  a start that raised is a start that failed
+        rc, text, unit = 1, "%s: %s" % (type(e).__name__, e), None
+    unit = unit if rc == 0 else None
+    if not unit and AUT.wait_refusal(text):
+        row.update(decision="launch_wait", why=str(text))
+        return False
+    _write(path, {"key": key, "unit": unit, "at": now, "families": list(row["look_cal_families"]),
+                  "failed": None if unit else str(text),
+                  "tries": int(prior.get("tries") or 0) + 1 if prior.get("key") == key else 1})
+    if unit:
+        row.update(decision="live", waits_on=unit, why="%s; the card look launches on a later tick, once the brief "
+                   "reads CALIBRATED" % text)
+        return True
+    row.update(decision="launch_failed", why=str(text), need="%s: the look judges' calibration did not start (%s)"
+               % (row["mod"], text))
+    return False
+
+
+def look_cal_worker(families, key, unit, runner=subprocess.run, take=None, now=time.time):
+    """The unit's body: in its own pool clone (synced to origin/main), `refusal_contract.py calibrate --model
+    <families>` (a paid run of the planted cases), publish the registry rows it changed by path, and write the result
+    the tick reads: {unit, key, status: {family: status}, published, error}."""
+    res = {"unit": unit, "key": key, "families": list(families), "at": now(), "status": None, "published": None,
+           "error": None}
+    reg = "infrastructure/state/judge_calibration"
+    kw = {"capture_output": True, "text": True, "stdin": subprocess.DEVNULL}
+    try:
+        clone, _said = (take or DH.take_clone)("RIMMANDRAKE_CALIBRATE_LOOK_JUDGE_BRIEFS")
+        res["clone"] = clone
+        r = runner([sys.executable, os.path.join("src", "RimMandrake", "rimflow", "refusal_contract.py"), "calibrate",
+                    "--model", ",".join(families)], cwd=clone, timeout=LOOK_CAL_MAX_S, **kw)
+        res["out"] = ((r.stdout or "") + (r.stderr or ""))[-2000:]
+        if r.returncode:
+            raise RuntimeError("calibrate exit %d: %s" % (r.returncode, res["out"][-400:]))
+        status = {}
+        for fam in families:
+            with open(os.path.join(clone, reg, fam + ".json"), encoding="utf-8") as fh:
+                status[fam] = (json.load(fh) or {}).get("status") or "UNTESTED"
+        res["status"] = status
+        g = runner(["git", "status", "--porcelain", "--", reg], cwd=clone, timeout=120, **kw)  # budget: class=call
+        rels = [ln[3:].strip() for ln in (g.stdout or "").splitlines() if ln[3:].strip().endswith(".json")]
+        if g.returncode:
+            raise RuntimeError("git status exit %d: %s" % (g.returncode, g.stderr))
+        if rels:
+            msg = ("maturation: the look judges' brief calibrated before a card look (%s: %s; dispatch unit %s)"
+                   % (key, ", ".join("%s %s" % kv for kv in sorted(status.items())), unit))
+            p = runner(["./publish", "-m", msg, "-m", "The tick calibrates the look judges' brief in its own unit "
+                        "before it launches a card look (RIMMANDRAKE_FIX_BLIND_LOOK_REFUSED_EVERY_BAR_ON_PACKET_FAULTS)."]
+                       + rels, cwd=clone, timeout=21600, **kw)  # budget: class=publish
+            out = (p.stdout or "") + (p.stderr or "")
+            m = re.search(r"PUBLISHED ([0-9a-f]{7,40})", out)
+            if not m:
+                raise RuntimeError("publish exit %d: %s" % (p.returncode, out[-600:]))
+            res["published"] = m.group(1)
+        else:
+            res["note"] = "the rows did not change"
+    except Exception as e:      # noqa: BLE001  the result says what failed; the tick reads it
+        res["error"] = "%s: %s" % (type(e).__name__, e)
+    res["end"] = now()
+    _write(os.path.join(look_cal_dir(), "result.json"), res)
+    return res
 
 
 # ---- the deploy of a mod's game copy, in its own unit (RIMMANDRAKE_RUN_VISIT_DEPLOY_OUTSIDE_TICK_HELD_IT_FOURTEEN_MIN;
@@ -3646,6 +3839,15 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
                 return False
     elif no_slot(cfg, live_total, put):
         return False
+    cal = look_cal_said(f.get("look_cal"))
+    if cal:     # no card look under a brief whose refusal starts nothing: the tick calibrates it first (look_cal_*)
+        decision, why, need = cal
+        if decision != "look_cal":
+            put(decision, why, need)
+            return False
+        row.update(look_cal_key=f["look_cal"]["key"], look_cal_families=list(LOOK_CAL_FAMILIES))
+        put("launch", why)
+        return True
     row.update(cap=cap, visit_id=vid)
     if retry:
         row["retry_of"] = dict(retry)
@@ -3769,9 +3971,10 @@ def look_stop_said(cfg, n, x, end, mod):
         cause, words, LOOK_RECORD % mod, end.get("at"))
     act = None
     if cause == "uncalibrated_refusal":
-        act = ("the Conductor calibrates the look judge's brief (python3 src/RimMandrake/rimflow/refusal_contract.py "
-               "calibrate --model blind_round,live_game), then gives one more look (./pipe add %s launch_tries -1)"
-               % mod)
+        # rare since the tick calibrates the brief before each card look (look_cal_said): a brief edited while the
+        # look ran. The tick calibrates it again before the next look; only the next look is a hand's
+        act = ("the Conductor reads the refused record and gives one more look (./pipe add %s launch_tries -1); the "
+               "tick calibrates the look judges' brief itself before that look" % mod)
         then = "nothing launches until %s" % act
     elif cause == "real_stop":
         then = ("its %d automatic tries are spent; nothing launches: the Conductor reads the record (one more try: "
@@ -5544,6 +5747,9 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
             if cert_launch(root, cfg, st, row, now, fx, known, do_file):
                 done.append(row)
             continue
+        if row.get("look_cal_key"):     # the look judges' brief first, then the card look (look_cal_said)
+            look_cal_launch(row, now, fx)
+            continue
         blind = row.get("stage") == "blind_challenge"
         cards = any(entry.get("cards") and (entry.get("unit") in (row.get("beside") or [])
                     or entry.get("version") and entry["version"] == row.get("version"))
@@ -7200,6 +7406,11 @@ def main(argv=None):
     jr.add_argument("--run", required=True, help="the judge's ledger run (judge-<epoch>)")
     jr.add_argument("--lines", help="a JSONL file holding the run's own shard lines (a bundle's copy)")
     jr.add_argument("--why", default="")
+    lc = sub.add_parser("look-cal", help="the look calibration unit's body: refusal_contract.py calibrate --model "
+                                         "FAMILIES in a pool clone, publish the rows, write the result the tick reads")
+    lc.add_argument("families")
+    lc.add_argument("--key", required=True)
+    lc.add_argument("--unit", required=True)
     cr = sub.add_parser("cert-rerun", help="the certificate rerun unit's body: certificate MOD --run in a pool clone, "
                                            "publish the table, write the result the tick reads (zero tokens)")
     cr.add_argument("mod")
@@ -7270,6 +7481,10 @@ def main(argv=None):
             return 2
         print(json.dumps(fc, indent=1, default=str) if o.json else "\n".join(forecast_lines(fc)))
         return 0
+    if o.cmd == "look-cal":
+        res = look_cal_worker([f for f in o.families.split(",") if f], o.key, o.unit)
+        print(json.dumps(res, indent=1))
+        return 1 if res.get("error") else 0
     if o.cmd == "cert-rerun":
         res = cert_rerun_worker(o.mod, o.key, o.unit)
         print(json.dumps(res, indent=1))

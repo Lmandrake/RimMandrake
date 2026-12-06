@@ -289,6 +289,45 @@ def t_the_brief_of_a_homed_mod_names_its_code_in_its_homes(root):
           % b_line)
 
 
+REAL_TAG_SHOW = M._tag_show     # the git read; main() serves a fixture in its place
+EK_LOOK_COMMIT = "9f7f74f3d131856c15f943f0f3d424dc8e80d379"     # the commit that look LOOK-ExplosiveKnockback-blind_round-1-f76b0a judged
+
+
+def t_a_bar_reads_its_words_from_an_inventory_node(root):
+    """ExplosiveKnockback 0.3.0, 2026-12-06: its record.json inventory keeps a bar's words under `what`. The word keys
+    missed it, so 43 of the look's 72 bars reached the judge as their bare id, and the round missed two bars whose
+    words changed (blast_show_scales_with_damage, blast_show_switches_off_clean: VERSION.json bars_changed)."""
+    check(M._node_words({"inventory": [{"id": "G", "what": " G the player sees "}]}, "G") == "G the player sees",
+          "an inventory node's `what` is the bar's words")
+    tt = table()
+    tt["bars"] += [{"id": b, "source": "record.json", "proves_at": "6", "decides": ["sc_f"]} for b in "GH"]
+    prev_tt = copy.deepcopy(PREV["version/test_table.json"])
+    prev_tt["bars"] += [{"id": b, "source": "record.json", "proves_at": "6", "decides": ["sc_f"]} for b in "GH"]
+    prev = dict(PREV, **{"version/test_table.json": prev_tt,
+                         "record.json": {"inventory": [{"id": "G", "what": "G as it was"}, {"id": "H", "what": "H"}]}})
+    d = make(root, tt=tt)
+    with open(os.path.join(d, "record.json"), "w") as f:
+        json.dump({"inventory": [{"id": "G", "what": "G in new words"}, {"id": "H", "what": "H"}]}, f)
+    was = M._tag_show
+    M._tag_show = fake_show(prev)
+    try:
+        sc = M.round_scope(root, MOD)
+    finally:
+        M._tag_show = was
+    check("G" in sc["in"] and "words" in sc["why"].get("G", "") and "H" in sc["out"],
+          "a bar whose inventory words changed is in scope, one whose words stayed is not (%s / %s)" % (
+              sc["in"], sc["out"]))
+    try:
+        ek_tt = json.loads(REAL_TAG_SHOW(EK_LOOK_COMMIT, "design/concepts/ExplosiveKnockback/version/test_table.json"))
+        ek_rec = json.loads(REAL_TAG_SHOW(EK_LOOK_COMMIT, "design/concepts/ExplosiveKnockback/record.json"))
+    except (OSError, ValueError) as e:
+        check(False, "could not look: ExplosiveKnockback's table or record at %s: %s" % (EK_LOOK_COMMIT[:10], e))
+        return
+    bare = [b["id"] for b in ek_tt["bars"] if "record.json" in M._sources(b) and not M._node_words(ek_rec, b["id"])]
+    check(not bare, "every record.json bar of ExplosiveKnockback 0.3.0 at the judged commit has words (%d bare: %s)"
+          % (len(bare), bare[:5]))
+
+
 def main():
     root = tempfile.mkdtemp(prefix="blind_one_round_")
     env = {"RM_REFUSAL_DIR": os.path.join(root, "_refusals"), "RM_OPS_WATCH_DIR": os.path.join(root, "_ops"),
@@ -307,7 +346,7 @@ def main():
                   t_an_unreadable_previous_version_narrows_nothing, t_the_brief_names_the_scope,
                   t_no_second_round_opens_on_its_own, t_a_re_entry_after_the_round_opens_no_round,
                   t_a_version_with_nothing_new_opens_no_round, t_the_exit_still_asks_each_repair_validated,
-                  t_the_brief_of_a_homed_mod_names_its_code_in_its_homes):
+                  t_the_brief_of_a_homed_mod_names_its_code_in_its_homes, t_a_bar_reads_its_words_from_an_inventory_node):
             try:
                 t(root)
             except Exception as e:  # noqa: BLE001  a test that raises is red, named

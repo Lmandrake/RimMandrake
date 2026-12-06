@@ -404,8 +404,39 @@ def t_a_refusal_need_not_cite_the_bars_file():
               st == "CALIBRATED", (st, why, lines))
 
 
+def t_a_blind_round_look_judges_its_checks_before_the_live_pass():
+    """ExplosiveKnockback 0.3.0, 2026-12-06 (LOOK-ExplosiveKnockback-blind_round-1-f76b0a): 28 of 72 refusals said the
+    room held "only kernel and static checks, no recorded live run". The blind round (Stages 4 and 5) comes before the
+    live pass, and nothing told the judge so or which checks of a bar this look judges."""
+    text = " ".join(JB.JUDGE_INSTRUCTIONS.split())
+    check("the brief says a blind_round look owes no live run",
+          "A live run is not owed in a blind_round look: its absence is never a refusal" in text, text[-700:])
+    check("the brief names round_checks, the checks this look judges", "round_checks" in text)
+    table = {"bars": [{"id": "thrown", "proves_at": "6", "decides": ["T_KERNEL", "sc_throw"],
+                       "offline_decides": ["T_KERNEL"]},
+                      {"id": "old", "proves_at": "6", "decides": ["T_A", "sc_b"]},
+                      {"id": "out", "proves_at": "4-5", "decides": ["T_C"]}],
+             "tests": {"T_KERNEL": {"stage": "4-5"}, "T_A": {"stage": "4-5"}, "sc_b": {"stage": "6"},
+                       "sc_throw": {"stage": "6"}, "T_C": {"stage": "4-5"}}}
+    got = JB.round_checks(table, ["thrown", "old"])
+    check("round_checks names each scope bar's offline checks and its later live checks",
+          got == {"thrown": {"judged_in_this_look": ["T_KERNEL"], "a_later_card": ["sc_throw"]},
+                  "old": {"judged_in_this_look": ["T_A"], "a_later_card": ["sc_b"]}}, got)
+    st, why, res, fake, lines, _c = run_family("blind_round", lambda bad: "right")
+    looks = [c for c in fake.calls if c.get("role") == "look"]
+    check("each blind_round look's packet carries round_checks for its bar",
+          looks and all(c["packet"].get("round_checks") == {LJ.BLIND_BAR_ID: {"judged_in_this_look": [LJ.DECIDER],
+                                                                               "a_later_card": []}}
+                        for c in looks), [c["packet"].get("round_checks") for c in looks])
+    st, why, res, fake, lines, _c = run_family("live_game", lambda bad: "right")
+    looks = [c for c in fake.calls if c.get("role") == "look"]
+    check("a live_game look's packet carries no round_checks", looks and not any("round_checks" in c["packet"]
+                                                                                  for c in looks))
+
+
 def main():
     tests = (
+        t_a_blind_round_look_judges_its_checks_before_the_live_pass,
         t_a_brief_edit_resets_the_row,
         t_a_case_goes_through_the_production_look,
         t_a_case_the_judge_could_not_run_leaves_it_untested,

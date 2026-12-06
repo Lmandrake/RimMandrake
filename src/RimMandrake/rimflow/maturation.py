@@ -4033,7 +4033,9 @@ def offline_bars(tt):
 # boundary.md). His card of 11:58 PM PST 2026-11-29: "One round, new tests only (Recommended)". Each version gets one
 # round; the round challenges the checks of the bars that are new or changed since the previous version's pass tag
 # (every bar for a first version). A failure to read the previous version narrows nothing.
-WORD_KEYS = ("experience", "text", "statement", "criterion")    # where a bar's words sit on its source node
+WORD_KEYS = ("experience", "text", "statement", "criterion", "what")    # where a bar's words sit on its source node
+# `what`: a record.json inventory node (ExplosiveKnockback 0.3.0, 2026-12-06: without it 43 bars reached the blind judge
+# as their bare id, and the round missed two bars whose words changed)
 TEST_SIG_KEYS = ("kind", "stage", "file", "command", "reads")   # what makes a check the same check
 
 

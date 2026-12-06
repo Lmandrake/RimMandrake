@@ -976,6 +976,12 @@ def blind_main():
             "RM_MATURATION_DISPATCH_DIR", "FAKE_DH_FAIL", "RM_CONDUCTOR_LOG")
     env_was = {k: os.environ.get(k) for k in keys}
     env_was.update(SM.isolate(root))    # advance() submits: never the real refusal store, never a real alarm
+    import refusal_contract as RCON
+    cal = os.path.join(root, "_look_calibration.json")     # the look judges' brief reads CALIBRATED (look_cal_said)
+    with open(cal, "w") as f:
+        json.dump({"families": {fam: {"brief": [], "hash": RCON.brief_hash([]), "status": "CALIBRATED"}
+                                for fam in MD.LOOK_CAL_FAMILIES}}, f)
+    os.environ["RM_JUDGE_CALIBRATION"] = cal
     try:
         for mod in FOUR:
             for rel in COPY:
@@ -1023,6 +1029,7 @@ def blind_main():
               "launch": lambda mod, cap, item, **kw: M.launch_mod(root, mod, RL.weighted_to_list_usd(cap), item, model="opus", seat="BENCH",
                                                                   **kw),
               # the zero-token certificate rerun at the cycle gate, never a real systemd-run from a selftest
+              "look_cal": lambda fams, key: (1, "selftest: no real look calibration", None),
               "cert_rerun": lambda mod, key: (reruns.append((mod, key)) or 0, "STARTED rm-cert-rerun-t%d" % len(reruns),
                                               "rm-cert-rerun-t%d" % len(reruns))}
 

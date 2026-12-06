@@ -189,8 +189,23 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   by its unit. A real stop gets a fresh look on HEAD while launch tries are left. A circle, a loop reading and the
   card's spend line stop for the Conductor, and the stop names the cause and the record. A look that returned before
   the loop (a REFUSE from a brief that is not CALIBRATED) is read by its sealed look row, and its stop names the
-  calibration run. Only a look that left no record reads "wrote no record". A card look's relaunch is never a session
-  resume.
+  Conductor's one more look; the tick calibrates the brief itself before that look. Only a look that left no record
+  reads "wrote no record". A card look's relaunch is never a session resume.
+- **no-card-look-starts-under-an-uncalibrated-brief.**
+  Before the tick launches a card look, it reads the calibration of the look judges' brief (`blind_round` and
+  `code_fix`, `LOOK_CAL_FAMILIES`). When one is not CALIBRATED, the tick starts one calibration unit
+  (`look_cal_unit`, family `look_cal`) instead of the look, booked against the briefs' hash, and launches the look on a
+  later tick, when the brief reads CALIBRATED. A live unit holds the look; a publish that this tree has not synced
+  holds it; a FAILED row stops it and names the brief's repair (a fault of substance); `LOOK_CAL_TRIES` units on one
+  brief with no CALIBRATED row stop it and say why; a changed brief is calibrated again; a registry that cannot be
+  read launches nothing. ExplosiveKnockback 0.3.0, 2026-12-06: the look ran about 1.5 M tokens under an UNTESTED
+  brief, its REFUSE could start nothing, and the tick paused for a hand calibration (the four look rows were
+  calibrated by hand four times from 2026-12-02 to 2026-12-05).
+- **the-calibration-unit-publishes-its-rows.**
+  The calibration unit's body (`look_cal_worker`) runs `refusal_contract.py calibrate --model blind_round,code_fix`
+  in its own pool clone, publishes the registry rows it changed by path, and writes the result that the tick reads
+  (the status of each family, the published commit, the error). A calibrate that fails publishes nothing and says
+  why. A FAILED row is published as read: the registry holds the truth.
 - **a-failed-line-item-opens-its-cards.**
   A line item that goes red after its card completed makes each card whose exit reads it read open again; no stage
   record moves back and no run ends for it.
@@ -289,7 +304,14 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   larger scope is refused with the owed scope printed.
 - **a-look-is-owed-only-for-the-delta.**
   A line item is owed a look only when it is new or changed in the version (`round_scope`) or touched since its last
-  pass; a bar that his walk of the last version passed and that nothing touched is in no scope.
+  pass; a bar that his walk of the last version passed and that nothing touched is in no scope. This is the rule of
+  every look kind but `blind_round` (next promise).
+- **a-blind-round-owes-only-the-round-scope.**
+  A `blind_round` look owes only the bars of the version's round (`round_scope`): the version's one blind round
+  challenges the checks of the bars that are new or changed, and a change in code alone leaves a bar out
+  (`design/specs/2026-11-30-one-blind-round-new-tests/boundary.md`, a-change-in-code-only). A first version owes every
+  bar. ExplosiveKnockback 0.3.0, 2026-12-06: 63 bars outside its round read touched since his 0.2.0 walk, because
+  the version edited shared source files, and the look judged all 72.
 - **a-card-reads-a-look-for-each-owed-line-item.**
   A card whose owed line item has no passed look reads open, whatever other looks passed.
 - **the-packet-holds-no-word-of-the-builder.**
@@ -526,6 +548,13 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 - **Two looks in a row that our own fault spoiled.** Danger: the same input sent again unchanged, with no end.
   Evidence: the launch that was sent again every tick into one refusal on the night of 2026-11-20
   (`REPAIR_LAUNCH_MOST` in `maturation_dispatch.py`). It ends no judgement of the mod: the Conductor reads the line.
+- **The calibration unit's bound, `LOOK_CAL_MAX_S`** (100800 s). Danger: a calibration unit that never ends holds
+  every card look behind it. It is the sum of the two rows' `timeout_s` (each the sum of its per-call deadlines:
+  blind_round 68400 s, code_fix 10800 s) and one publish (21600 s); the longest measured blind_round paid run took
+  305 s (2026-12-02).
+- **`LOOK_CAL_TRIES`, two calibration units on one brief.** Danger: a calibration that cannot run (a pool clone that
+  will not sync, a publish refused) started again every tick, each a paid run. The stop says why and names the
+  result; a changed brief starts the count again.
 - **No count of rounds ends the judge loop.** The stops read a circle (a fix breaks an earlier fix; the same key
   again; two line items take turns), the card's spend line and a real stop (`design.md` §5). The counts of his ruling
   of 2026-11-12 bring a read by the neutral fixer and an alarm, and end no loop.

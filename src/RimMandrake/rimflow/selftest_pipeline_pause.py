@@ -80,7 +80,7 @@ def main():
     saved_aut = AUT.execute
     executed, stops = [], []
 
-    def fake_decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None):
+    def fake_decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, **_kw):
         rows, launches = [], []
         for mod in cfg["advancing"]:
             st.setdefault("mods", {}).setdefault(mod, {})

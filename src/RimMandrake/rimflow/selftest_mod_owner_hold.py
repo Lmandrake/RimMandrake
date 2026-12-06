@@ -297,7 +297,7 @@ def test_dispatch_tick():
     seen = {}
     saved = (MD.decide, AUT.widen, AUT.resolve, MD.pilot_holders)
 
-    def decide(cfg, st, facts, now, account=None, bridge=None, releases=None):
+    def decide(cfg, st, facts, now, account=None, bridge=None, releases=None, **_kw):
         seen["decide"] = list(cfg["advancing"])
         rows = [{"mod": m, "stage": "offline_build", "decision": "launch", "why": "fake: owed", "owed": "build"}
                 for m in cfg["advancing"]]

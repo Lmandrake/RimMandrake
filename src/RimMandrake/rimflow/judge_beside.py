@@ -445,12 +445,19 @@ def compute_scope(line_items, round_scope=None, last_passes=None, walk_passes=No
     - `touched(item, earlier_pass)` is not False (True or unreadable).
     For picture/live looks on an in-scope item (an item not skipped by his walk pass): an earlier look on build A does
     NOT count on build B when current_build != earlier_pass.build (any deployed file or mod list changed).
-    A bar that his walk of the last version passed and that is NOT in round_scope and NOT touched is in NO scope."""
+    A bar that his walk of the last version passed and that is NOT in round_scope and NOT touched is in NO scope.
+    A blind_round look owes only the bars of round_scope: the version's one round challenges the checks of the bars that
+    are new or changed, and a change in code alone leaves a bar out (ExplosiveKnockback 0.3.0, 2026-12-06: 63 bars
+    outside its round read touched and the look judged all 72)."""
     last_passes = last_passes or {}
     walk_passes = walk_passes or {}
     out = {"owed": [], "skipped": [], "why": {}}
     for item in line_items or ():
         in_round = (round_scope is None) or (item in round_scope)
+        if kind == "blind_round" and not in_round:
+            out["skipped"].append(item)
+            out["why"][item] = "not new or changed in this version: the version's one blind round leaves it out"
+            continue
         wpass = walk_passes.get(item)
         lpass = last_passes.get(item)
         walk_why = None
@@ -1891,6 +1898,11 @@ smallest_fix (what, attainable (yes or no), cost), and key (line_item (the claus
 criterion_verdict judges the bar, not the work: sound (the bar is right and the work misses it), flawed or
 unattainable. cost is one of edit, rerun, new instrument or owner.
 Class polish separately and keep it out of the refusals. Give no verdict when the evidence cannot be read.
+A blind_round look comes before the live pass. It judges the checks of each bar, not the finished game. The packet's
+round_checks names, for each bar, the checks judged in this look (they run offline) and the checks of a later card
+(the live scenes). Judge whether the checks of this look would go red on code that breaks the part of the bar that
+they decide. A live run is not owed in a blind_round look: its absence is never a refusal. A bar with no check judged
+in this look has nothing to challenge here: put it in passed, with the test table as its evidence.
 """
 
 
@@ -1916,6 +1928,27 @@ def _commit_json(root, commit, path):
         return json.loads(data)
     except ValueError as exc:
         raise CouldNotLook("%s at %s: %s" % (path, commit[:12], exc)) from exc
+
+
+def round_checks(table, scope):
+    """-> {bar: {"judged_in_this_look": [check ids], "a_later_card": [check ids]}} for each bar of `scope`: the checks
+    that a blind_round look judges (the bar's offline_decides; without that list, its deciders whose test stage proves
+    offline) and the rest of its deciders, which a later card runs. Read from the test table only, never from words of
+    the builder."""
+    import maturation as M
+    tests = (table or {}).get("tests") or {}
+    out = {}
+    for bar in (table or {}).get("bars") or ():
+        if not isinstance(bar, dict) or bar.get("id") not in scope:
+            continue
+        dec = [str(t) for t in bar.get("decides") or ()]
+        off = bar.get("offline_decides")
+        if isinstance(off, list):
+            off = [str(t) for t in off]
+        else:
+            off = [t for t in dec if str((tests.get(t) or {}).get("stage")) in M.OFFLINE_PROVES]
+        out[bar["id"]] = {"judged_in_this_look": off, "a_later_card": [t for t in dec if t not in off]}
+    return out
 
 
 def look_inputs(root, mod, kind, commit):
@@ -2096,6 +2129,8 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
 
     def judge(packet, launch, retry_errors, **_):
         packet["criterion_hashes"] = {item: RCON.criterion_hash(words) for item, words in packet["bars"].items()}
+        if kind == "blind_round":
+            packet["round_checks"] = round_checks(table, packet["scope"])
         if repaired:
             packet["evidence"]["repair_readings"] = repaired
         prompt = "Judge packet\n" + json.dumps(packet, ensure_ascii=False)
