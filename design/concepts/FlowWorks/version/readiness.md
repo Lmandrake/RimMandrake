@@ -7,10 +7,9 @@ mod's own build work is on `bundle_0_2_0.md`.
 
 ## Verdict
 
-**READY** (2026-12-05 4:20 PM PST), with one BLOCKS row at the blind exit that an act inside the first run clears
-(row "Certificate" below). Stage 3 does not read that row. The blind exit reads it after the last build commit, and
-step 4 of `bundle_0_2_0.md` (the named full certificate pass) clears it there. If the ticket is not fixed and that
-step has not run, the blind exit must not pass.
+**READY** (2026-12-05 4:20 PM PST). The one BLOCKS row (row "Certificate" below) was repaired on 2026-12-05: its
+ticket `RIMMANDRAKE_STAMP_CERTIFICATE_WITH_PRODUCTION_CODE_NOT_ONLY_READS` is fixed. The certificate's normal `--run`
+before the blind exit restamps every stale decider (step 4 of `bundle_0_2_0.md`).
 
 The smallest act left is the Conductor's `./pipe on FlowWorks --why "..."`. Its condition holds: Gimme Some Slack
 0.3.0 passed on 2026-12-01 (`stage_record.json` stage `passed`; tag `mod/GimmeSomeSlack/v0.3.0`). The same act closes
@@ -28,7 +27,7 @@ offline build`), auto-exits Preflight to Offline build (a program act), and the 
 | DLL and source | `dll_source_stamp.py check`: MATCH for `RimMandrakeFlowWorks.dll`. The DLL holds `8c74c497b50e` and `c2442e6e596f` (rebuilt at `a7f1586aaa`). | Looked. |
 | Blind round scope | `maturation.round_scope('.', 'FlowWorks')`: previous 0.1.0, tag `mod/FlowWorks/v0.1.0`, 28 of 80 bars in scope, `could_not_look` None. | Looked. |
 | Judge briefs | `refusal_contract.status`: `blind_round`, `live_game`, `code_fix`, `repaired_check` all CALIBRATED (measured now). `selftest_refusal_contract`, `selftest_look_judge_calibration`, `selftest_live_judge_remediation` PASS. | Looked. |
-| Certificate | `judge_certificate.test_build` hashes only a test's `reads` and `file`. 38 C#-suite deciders declare only SelfTest `.cs`; 47 Python deciders declare no production code. A production C# change leaves their stamps green. Acceptance test on the ticket: red today. Today the certificate refuses 49 of 78 bars (the 24 new bars, 25 kept bars with 12 stale stamps, one test with no build, and 4 edited tests with no `red_seen`). | **BLOCKS** at the blind exit: `RIMMANDRAKE_STAMP_CERTIFICATE_WITH_PRODUCTION_CODE_NOT_ONLY_READS`. Cleared in the run by bundle step 4. |
+| Certificate | Before the fix, `judge_certificate.test_build` hashed only a test's `reads` and `file`, so a production C# change left the stamps of 32 C#-suite deciders and 45 Python deciders that declare no production code green. Now a declared SelfTest `.cs` counts every file of its Exe project, and a test that declares only test files counts its whole mod folder but media (`design/specs/2026-12-06-certificate-stamps-production/boundary.md`). The ticket's acceptance test is green. Right after the fix, `certify` refuses `ran_on_this_build` on 189 of 192 decider rows: their stamps were made before production counted. `maturation.py certificate FlowWorks --run` restamps them, the C# rows as one batched suite run. | Repaired: `RIMMANDRAKE_STAMP_CERTIFICATE_WITH_PRODUCTION_CODE_NOT_ONLY_READS`. |
 | Rerun relation | Replay of the 70 commits since 2026-11-24 that changed shipped FlowWorks code, through `rerun_relation.relate` with the present table (`readiness_replay/replay_fixes.py`). | Looked. Cost below. |
 | Live plan and live gate | `version/live_plan.md` absent. `report_cards.py live-gate` refuses (no build, no blind completion, no plan). The plan is written after the offline tests are green (bundle step 3). | Looked. Expected state. |
 | Small list | `small_list.py check` on SteveDesktop: FAIL. `vanillaexpanded.vchemfuele`, `dubwise.dubsbadhygiene.lite` and `toastyman.moreritualseats` are not installed there. ArchBig and ArchSmall: UNMEASURED from this machine. | Looked on SteveDesktop. The live pass goes to a game that holds the list (bundle step 6). |
@@ -60,7 +59,7 @@ FlowWorks code (Source except SelfTest and Replay, Defs, Patches), with the pres
 The build tickets are on `bundle_0_2_0.md`, each read against the code of 2026-12-05. Classes of the other open
 FlowWorks tickets:
 
-- **BLOCKS**: `RIMMANDRAKE_STAMP_CERTIFICATE_WITH_PRODUCTION_CODE_NOT_ONLY_READS` (above).
+- **BLOCKS**: none. `RIMMANDRAKE_STAMP_CERTIFICATE_WITH_PRODUCTION_CODE_NOT_ONLY_READS` (above) is fixed.
 - **RARE**: `TRIAL_SITE_REBUILD_FOR_FOURTEEN_MODS` (built; no 0.2.0 row stages the trial site; its offline proof
   `selftest_trial_site` stays), `RIMMANDRAKE_SETTLE_DISTURBED_LAKES_STILL_SLOSH_FIFTY_MINUTES_ON` (MandrakeModels).
 - **NOT ON PATH**, out of 0.2.0 scope (`VERSION.json` `out_of_scope`): `RIMMANDRAKE_DESIGN_FLOWWORKS_WATER_WAVES_FOR_THE_NEXT_VERSION`,

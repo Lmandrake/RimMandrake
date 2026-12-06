@@ -8,8 +8,10 @@ No blind judge and no in-game driver goes in on a mod while a program can alread
 bar, every offline test that decides it (bar["offline_decides"]) is read on four clauses:
   decided            an offline bar (proves_at 2 or 4-5) names at least one offline decider, each also in its decides
   registered         the decider is in the table, with a file that exists and a command
-  ran_on_this_build  its recorded run carries build_id of the test's `reads` and its own file, and that is the hash now;
-                     a run that recorded its command must have run the table's command as it is now
+  ran_on_this_build  its recorded run carries test_build (the test's `reads` and own file, every file of the C# test
+                     program a declared .cs is in, and the whole mod folder but media for a test that declares only test
+                     files), and that is the hash now; a run that recorded its command must have run the table's
+                     command as it is now (RIMMANDRAKE_STAMP_CERTIFICATE_WITH_PRODUCTION_CODE_NOT_ONLY_READS)
   green              the run's rc is 0 and result PASS, and the test carries no `known_red`
   red_seen           the decider was seen to fail: PASS on a recorded red run (version/evidence/red_seen.json, written
                      only by red_seen(): a planted fault applied, the test run and seen non-zero, the fault reversed)
@@ -35,6 +37,7 @@ import ast
 import atexit
 import copy
 import datetime
+import glob
 import hashlib
 import json
 import os
@@ -156,10 +159,17 @@ def build_id(root, paths):
     the same id. A file is read only when its stat stamp moved since its last hash (_file_hash's store)."""
     h = hashlib.sha256()
     store = _hash_store(root)
+    seen = _scope.setdefault(("file", os.path.normpath(root)), {}) if _scope is not None else None
     for p in sorted(dict.fromkeys(str(x).rstrip("/") for x in paths or [] if x)):
         full = os.path.join(root, p)
+        if seen is not None and p in seen:          # one certify() call: a file is stat'ed once, however many tests
+            h.update(seen[p])
+            continue
         if os.path.isfile(full):
-            h.update(("F %s %s\n" % (p, _file_hash(full, store))).encode())
+            line = ("F %s %s\n" % (p, _file_hash(full, store))).encode()
+            if seen is not None:
+                seen[p] = line
+            h.update(line)
         elif os.path.isdir(full):
             h.update(("D %s\n" % p).encode())
             for d, dirs, files in os.walk(full):
@@ -173,14 +183,139 @@ def build_id(root, paths):
 
 
 APPEND_ONLY = ("infrastructure/state/ledger/",)
+# media: a slim clone holds none, so a stamp that hashed them would differ between a slim and a full clone of one commit
+MEDIA_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tga", ".dds", ".psd", ".wav", ".ogg", ".mp3", ".mp4")
+SKIP_DIRS = ("bin", "obj", "__pycache__", ".git")
+_scope = None           # a memo that lives for one certify() call only (the tree does not change while it reads)
+
+
+def _scoped(key, fn):
+    if _scope is None:
+        return fn()
+    if key not in _scope:
+        _scope[key] = fn()
+    return _scope[key]
+
+
+def _rel(root, p):
+    return os.path.relpath(p, root).replace(os.sep, "/")
+
+
+def _is_test_path(p):
+    """A test's own file: a selftest_/test_ script, or anything in a SelfTest*/tests folder."""
+    parts = str(p).replace("\\", "/").split("/")
+    base = parts[-1]
+    return base.startswith(("selftest_", "test_")) or any(
+        x.startswith("SelfTest") or x.endswith("SelfTest") or x in ("tests", "Tests") for x in parts[:-1])
+
+
+def _csproj_compiles(root, proj, seen=None):
+    """-> the repo-relative files the C# project builds from: the project file, its <Compile Include> items (globs
+    expanded; every .cs under its folder when EnableDefaultCompileItems is not false) and, to a fixed point, those of each
+    <ProjectReference>. A lexical read: a Remove or a condition is ignored, so the list can only be too wide."""
+    seen = set() if seen is None else seen
+    full = os.path.normpath(os.path.join(root, proj))
+    if full in seen or not os.path.isfile(full):
+        return []
+    seen.add(full)
+    try:
+        with open(full, encoding="utf-8-sig", errors="replace") as f:
+            text = re.sub(r"<!--.*?-->", "", f.read(), flags=re.S)
+    except OSError:
+        return [proj]
+    d, out = os.path.dirname(full), [_rel(root, full)]
+    if not re.search(r"<EnableDefaultCompileItems>\s*false\s*</EnableDefaultCompileItems>", text, re.I):
+        for dp, dirs, files in os.walk(d):
+            dirs[:] = sorted(x for x in dirs if x not in SKIP_DIRS)
+            out += [_rel(root, os.path.join(dp, x)) for x in sorted(files) if x.endswith(".cs")]
+    for inc in re.findall(r"<Compile\s+Include\s*=\s*\"([^\"]+)\"", text):
+        for one in inc.split(";"):
+            pat = os.path.normpath(os.path.join(d, one.strip().replace("\\", "/")))
+            hits = glob.glob(pat, recursive=True) if any(c in pat for c in "*?[") else [pat]
+            out += [_rel(root, h) for h in sorted(hits)]
+    for ref in re.findall(r"<ProjectReference\s+Include\s*=\s*\"([^\"]+)\"", text):
+        out += _csproj_compiles(root, _rel(root, os.path.join(d, ref.replace("\\", "/"))), seen)
+    return out
+
+
+def _test_program(root, p):
+    """-> the files of the C# test program that compiles declared file `p`, or [] when `p` is in no test program.
+    A test program is an Exe project: the nearest .csproj above `p` (to the root) that says <OutputType>Exe; it
+    compiles the production C# it tests, so a declared check file reads every file the program builds from (the C#
+    SelfTest is one exe: each check links the runner, which names every check). When no .csproj stands above a file
+    in a SelfTest folder (a copy of part of a tree), every .cs under the nearest Source folder counts."""
+    if not str(p).endswith(".cs"):
+        return []
+    rootn = os.path.normpath(root)
+    d = os.path.dirname(os.path.normpath(os.path.join(root, p)))
+    while True:
+        projs = sorted(x for x in os.listdir(d) if x.endswith(".csproj")) if os.path.isdir(d) else []
+        if projs:
+            proj = os.path.join(d, projs[0])
+            try:
+                with open(proj, encoding="utf-8-sig", errors="replace") as f:
+                    exe = bool(re.search(r"<OutputType>\s*Exe\s*</OutputType>", f.read(), re.I))
+            except OSError:
+                exe = False
+            return _scoped(("program", rootn, proj), lambda: _csproj_compiles(root, _rel(root, proj))) if exe else []
+        if d == rootn or os.path.dirname(d) == d or not d.startswith(rootn):
+            break
+        d = os.path.dirname(d)
+    if not _is_test_path(p):
+        return []
+    parts = str(p).split("/")
+    if "Source" not in parts:
+        return []
+    src = "/".join(parts[:len(parts) - parts[::-1].index("Source")])
+    return _scoped(("source", rootn, src), lambda: _tree_files(root, src, (".cs",)))
+
+
+def _tree_files(root, d, only=None):
+    """-> the repo-relative files under folder `d` (media and build folders left out; `only`: these endings alone)."""
+    out = []
+    for dp, dirs, files in os.walk(os.path.join(root, d)):
+        dirs[:] = sorted(x for x in dirs if x not in SKIP_DIRS)
+        for x in sorted(files):
+            if x.lower().endswith(MEDIA_EXT) or (only and not x.endswith(only)):
+                continue
+            out.append(_rel(root, os.path.join(dp, x)))
+    return out
+
+
+def _mod_dir(root, paths):
+    """-> the folder of the mod (src/<tier>/<Mod>, with an About/About.xml) that a declared path lies in, or None."""
+    for p in paths:
+        m = re.match(r"(src/[^/]+/[^/]+)/", str(p))
+        if m and os.path.isfile(os.path.join(root, m.group(1), "About", "About.xml")):
+            return m.group(1)
+    return None
+
+
+def test_paths(root, t):
+    """-> the repo-relative paths a test's build is the content of:
+    - its declared `reads` and its own `file`; a read of the ledger is left out: it is append-only (an event once
+      written stays), and every seat's ledger write would otherwise stale a record test the moment it was stamped
+      (Pyrelands' RECORD_ART_SHEET names infrastructure/state/ledger/events/ as its file and a read);
+    - for a declared .cs of a C# test program, every file that program compiles: the production C# it tests
+      (RIMMANDRAKE_STAMP_CERTIFICATE_WITH_PRODUCTION_CODE_NOT_ONLY_READS: 38 FlowWorks rows declared only SelfTest .cs);
+    - when nothing above is production (only test files: a Python check that globs the mod's Defs and Source), the
+      mod's whole folder but media: what it reads cannot be read, so any change of the mod stales it (root CLAUDE.md
+      §After a change: a check whose relation cannot be read runs again). Declaring its reads narrows it."""
+    paths = [str(p).rstrip("/") for p in list(t.get("reads") or []) + ([t["file"]] if t.get("file") else []) if p]
+    paths = [p for p in paths if not p.startswith(APPEND_ONLY)]
+    extra = [x for p in paths for x in _test_program(root, p)]
+    if paths and all(_is_test_path(p) for p in paths + extra):
+        mod = _mod_dir(root, paths)
+        if mod:
+            extra += _scoped(("tree", os.path.normpath(root), mod), lambda: _tree_files(root, mod))
+    return list(dict.fromkeys(paths + extra))
 
 
 def test_build(root, t):
-    """-> build_id of the test's reads and its own file. A read of the ledger is left out: it is append-only (an event
-    once written stays), and every seat's ledger write would otherwise stale a record test the moment it was stamped
-    (Pyrelands' RECORD_ART_SHEET names infrastructure/state/ledger/events/ as its file and a read)."""
-    paths = list(t.get("reads") or []) + ([t["file"]] if t.get("file") else [])
-    return build_id(root, [p for p in paths if not str(p).startswith(APPEND_ONLY)])
+    """-> build_id of test_paths: the test's reads and file, and the production code its run builds or reads."""
+    paths = test_paths(root, t)
+    key = ("build", os.path.normpath(root), tuple(paths))
+    return _scoped(key, lambda: build_id(root, paths))
 
 
 def read_table(root, mod):
@@ -242,6 +377,8 @@ def run_offline(root, mod, runner=subprocess.run, now=None, resume=False):
     A test whose command names a script (its first word ending in .py) that does not exist under root is not run and not
     failed (RIMMANDRAKE_FIX_CERTIFICATE_RUN_STAMPS_UNBUILT_TESTS_AS_FAIL: "can't open file" read as FAIL): its stamp is
     {"ran": false, "result": "UNRUN", "why": "command file missing: <path>"} and its id goes in "unrun".
+    Tests whose commands differ only in their --only case list run first as one batch (_batches); a green batch stamps
+    each with its own command and "batch": the command that ran.
     -> {"ran": n, "failed": [ids], "unrun": [ids], "seconds": total, "skipped": kept}; {"ran": 0, "failed": [], "error": why}
     when the table cannot be read. In-game tests are left alone."""
     tt, err = read_table(root, mod)
@@ -250,6 +387,7 @@ def run_offline(root, mod, runner=subprocess.run, now=None, resume=False):
     dec = {d for b in tt["bars"] if isinstance(b, dict) and isinstance(b.get("offline_decides"), list)
            for d in b["offline_decides"]}
     ran, failed, total, skipped, unrun = 0, [], 0.0, 0, []
+    todo = []
     for tid, t in tt["tests"].items():
         if not isinstance(t, dict) or not t.get("command") or not (t.get("kind") == "offline" or tid in dec):
             continue
@@ -268,9 +406,12 @@ def run_offline(root, mod, runner=subprocess.run, now=None, resume=False):
             unrun.append(tid)
             _write_table(root, mod, tt)
             continue
+        todo.append((tid, t, build))
+
+    def run(command):
         t0 = time.time()
         try:
-            r = runner(t["command"], shell=True, cwd=root, capture_output=True, text=True, timeout=RUN_TIMEOUT_S,
+            r = runner(command, shell=True, cwd=root, capture_output=True, text=True, timeout=RUN_TIMEOUT_S,
                        env=_run_env())
             rc, last, cut = r.returncode, _last_line(r.stdout, r.stderr), False
             margins = CM.parse(r.stdout)      # T2: [] when it printed none
@@ -278,19 +419,78 @@ def run_offline(root, mod, runner=subprocess.run, now=None, resume=False):
             rc, last, margins, cut = -1, "timed out after %d s" % RUN_TIMEOUT_S, None, True    # no verdict: never FAIL
         except OSError as e:
             rc, last, margins, cut = -1, "could not start: %s" % e, None, True
-        secs = round(time.time() - t0, 2)
+        return rc, last, margins, cut, round(time.time() - t0, 2)
+
+    def stamp(t, build, rc, last, margins, cut, secs, batch=None):
         at = now if now is not None else datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         t["runs_today"] = {"ran": True, "rc": rc, "seconds": secs, "last": last, "at": at,
                            "result": "PASS" if rc == 0 else "UNMEASURED" if cut else "FAIL", "build": build,
                            "command": t["command"]}
+        if batch:
+            t["runs_today"]["batch"] = batch
         if margins is not None:         # a run that never finished read no margin: no key, never []
             t["runs_today"]["margins"] = margins
+
+    done = set()
+    for command, members in _batches(todo):
+        rc, last, margins, cut, secs = run(command)
+        if rc != 0:             # which member failed is unknown: each runs alone below
+            continue
+        for tid, t, build in members:
+            stamp(t, build, rc, last, margins, cut, secs, batch=command)
+            done.add(tid)
+            ran += 1
+        total += secs
+        _write_table(root, mod, tt)
+    for tid, t, build in todo:
+        if tid in done:
+            continue
+        rc, last, margins, cut, secs = run(t["command"])
+        stamp(t, build, rc, last, margins, cut, secs)
         ran += 1
         total += secs
         if rc != 0:
             failed.append(tid)
         _write_table(root, mod, tt)     # after each test: a run killed part way keeps the stamps it earned
     return {"ran": ran, "failed": failed, "unrun": unrun, "seconds": round(total, 2), "skipped": skipped}
+
+
+def _only_split(command):
+    """-> (the command's words with the value of its one --only left out, the --only value) or None: a command with no
+    --only, two of them, or words shlex cannot read is never batched."""
+    try:
+        words = shlex.split(str(command))
+    except ValueError:
+        return None
+    at = [i for i, w in enumerate(words) if w == "--only" or w.startswith("--only=")]
+    if len(at) != 1:
+        return None
+    i = at[0]
+    if words[i] == "--only":
+        if i + 1 >= len(words):
+            return None
+        return tuple(words[:i + 1] + ["\0"] + words[i + 2:]), words[i + 1]
+    return tuple(words[:i] + ["--only=\0"] + words[i + 1:]), words[i].split("=", 1)[1]
+
+
+def _batches(todo):
+    """-> [(command, members)]: the tests to run whose commands are one command with different --only case lists, two
+    or more, as one command with the union of the lists. One run of the C# SelfTest builds and starts the whole suite;
+    FlowWorks' 32 rows ran 8,430 s one by one, its whole suite runs in 5-7 min. A batch that exits 0 ran every case of
+    every member, green; a batch that does not leaves each member to run alone, so a failure is read per test."""
+    groups = {}
+    for m in todo:
+        sp = _only_split(m[1]["command"])
+        if sp is not None:
+            groups.setdefault(sp[0], []).append((m, sp[1]))
+    out = []
+    for base, got in groups.items():
+        if len(got) < 2:
+            continue
+        union = ",".join(dict.fromkeys(x.strip() for _, v in got for x in v.split(",") if x.strip()))
+        words = [union if w == "\0" else "--only=" + union if w == "--only=\0" else w for w in base]
+        out.append((" ".join(shlex.quote(w) for w in words), [m for m, _ in got]))
+    return out
 
 
 def _command_script(command):
@@ -750,7 +950,17 @@ def _red_seen(root, mod, test_id, patch, runner, now):
 
 def certify(root, mod, to="blind_challenge"):
     """-> {"ok", "rows", "did_not_run", "to"}: one row per (bar, offline decider, clause), status PASS / REFUSED / WARN,
-    each with observed, would_pass and smallest_fix. ok is False when any row is REFUSED. Reads only; under a second."""
+    each with observed, would_pass and smallest_fix. ok is False when any row is REFUSED. Reads only; under a second.
+    A test program's file list and a mod folder's hash are read once for the call (_scope): it runs no test."""
+    global _scope
+    outer, _scope = _scope, ({} if _scope is None else _scope)
+    try:
+        return _certify(root, mod, to)
+    finally:
+        _scope = outer
+
+
+def _certify(root, mod, to):
     tt, err = read_table(root, mod)
     out = {"ok": True, "rows": [], "did_not_run": [], "to": to, "mod": mod}
     # a leftover plant of a red-seen that did not end is reversed before anything is read; one that cannot be, an

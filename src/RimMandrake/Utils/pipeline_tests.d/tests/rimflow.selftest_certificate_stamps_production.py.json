@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_certificate_stamps_production.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/rimflow/judge_certificate.py",
+    "design/specs/2026-12-06-certificate-stamps-production/boundary.md"
+  ],
+  "_why": "RIMMANDRAKE_STAMP_CERTIFICATE_WITH_PRODUCTION_CODE_NOT_ONLY_READS: a certificate stamp covers the C# test program and, for a test-only declaration, its mod folder; run_offline batches --only lists"
+}

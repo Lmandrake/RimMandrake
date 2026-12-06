@@ -53,10 +53,10 @@ each ticket with its build commit and no second run reads it again.
    and the 14 old scenes on `readiness.md`. A live check with no C# declared runs again on every C# change.
 3. Write `version/live_plan.md` after the offline tests are green. Group the 22 single-bar scenes into dense
    scenes. `live_plan.py draft FlowWorks` writes the frame. `live_plan.py check FlowWorks` reads it.
-4. When the last build commit of Stage 3 lands and before the blind exit, run the certificate as one named full
-   pass: `python3 src/RimMandrake/rimflow/maturation.py certificate FlowWorks --run --all "RIMMANDRAKE_STAMP_CERTIFICATE_WITH_PRODUCTION_CODE_NOT_ONLY_READS: a C# SelfTest decider's stamp misses production changes"`.
-   Until that ticket is fixed, the certificate's normal `--run` keeps a stale PASS on 38 C#-suite deciders and on
-   47 Python deciders that declare no production code.
+4. When the last build commit of Stage 3 lands and before the blind exit, run
+   `python3 src/RimMandrake/rimflow/maturation.py certificate FlowWorks --run`. It reruns each stale, red or unstamped
+   decider. A stamp now covers the production code that a C# SelfTest row compiles, and the whole mod folder for a
+   test that declares only test files. The C#-suite rows run as one batched suite run.
 5. Record `red-seen` for each edited decider (four are owed now: `PY_FLOWWORKS_PIT_DRAW_CENSUS`,
    `PY_FLOWWORKS_SHEET_DROWN_MESSAGE`, `PY_HOSE_PORTS`, `PY_SWIM_SHORE_REACH`).
 6. Run the live pass on a game whose Mods folder holds the whole small list. On 2026-12-05, Steve1 and Steve2 lack

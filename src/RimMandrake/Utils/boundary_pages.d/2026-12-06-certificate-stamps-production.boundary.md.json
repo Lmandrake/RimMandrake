@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-06-certificate-stamps-production/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_certificate_stamps_production.py"
+}

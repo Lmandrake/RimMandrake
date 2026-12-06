@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+"""selftest_certificate_stamps_production.py: a certificate stamp covers the production code a test runs, not only the
+files it declares (RIMMANDRAKE_STAMP_CERTIFICATE_WITH_PRODUCTION_CODE_NOT_ONLY_READS).
+
+The instance, FlowWorks 2026-12-05: judge_certificate.test_build hashed a test's `reads` and `file` alone. 32 C# SelfTest
+rows that decide a bar declared only SelfTest .cs and 45 Python bar deciders declared only their own file, so after a production change their
+old PASS still read ran_on_this_build, and the certificate could pass a stale PASS at the blind exit.
+
+Cases (page: design/specs/2026-12-06-certificate-stamps-production/boundary.md), each on a fixture mod in a temp folder:
+  test-build-counts-the-test-program      a row that declares only SelfTest .cs is stale after a change of a production
+                                          file its Exe project compiles (by name or by glob), and after a change of the
+                                          project file; not after a change of a file the project does not compile.
+  test-build-counts-source-without-project  with no .csproj above a declared SelfTest .cs (part of a tree copied), a
+                                          change of any .cs under the nearest Source folder stales it.
+  test-build-keeps-a-production-declaration  a test that declares a production file is not staled by another file of
+                                          the mod; a declared .cs of a shipped (Library) project adds nothing.
+  test-build-stamps-the-mod-for-test-files  a test that declares only test files is stale after any change of its mod
+                                          folder (Defs, Source); a media file (absent in a slim clone) changes nothing.
+  certify-memo-ends-with-the-call         a certify() call reads each file once, and a second call after a change sees
+                                          the change (the memo lives for one call).
+  run-offline-batches-only-lists          tests whose commands differ only in --only run as one command with the union
+                                          of the lists; each is stamped with its own command, its build and "batch".
+  run-offline-batch-red-runs-each-alone   a batch that exits non-zero leaves each member to run alone and be read alone.
+
+    python3 src/RimMandrake/rimflow/selftest_certificate_stamps_production.py
+"""
+import json
+import os
+import shutil
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import judge_certificate as JC     # noqa: E402
+
+FAILS = []
+MOD = "src/RimMandrake/Fix"
+EXE = """<Project Sdk="Microsoft.NET.Sdk">
+  <!-- <Compile Include="..\\RM_Commented.cs" /> -->
+  <PropertyGroup><OutputType>Exe</OutputType><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\\RM_Stock.cs" />
+    <Compile Include="..\\Kernel\\*.cs" />
+    <Compile Include="StockChecks.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+</Project>
+"""
+LIB = """<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+  <ItemGroup><Compile Include="RM_Stock.cs" /><Compile Include="RM_Other.cs" /></ItemGroup>
+</Project>
+"""
+FILES = {
+    "About/About.xml": "<ModMetaData/>",
+    "Source/RM_Fix.csproj": LIB,
+    "Source/RM_Stock.cs": "class Stock {}",
+    "Source/RM_Other.cs": "class Other {}",
+    "Source/RM_Commented.cs": "class Commented {}",
+    "Source/Kernel/RM_Kernel.cs": "class Kernel {}",
+    "Source/SelfTest/Fix.SelfTest.csproj": EXE,
+    "Source/SelfTest/StockChecks.cs": "class StockChecks { Stock s; }",
+    "Source/SelfTest/Program.cs": "class Program {}",
+    "Defs/Things.xml": "<Defs/>",
+    "Textures/a.png": "png",
+    "selftest_fix_defs.py": "print('ok')",
+}
+CS_ROW = {"file": MOD + "/selftest_fix_cs.py", "reads": [MOD + "/Source/SelfTest/StockChecks.cs"]}
+PY_ROW = {"file": MOD + "/selftest_fix_defs.py", "reads": [MOD + "/selftest_fix_defs.py"]}
+NARROW_ROW = {"file": MOD + "/selftest_fix_defs.py", "reads": [MOD + "/Source/RM_Stock.cs", MOD + "/Defs/Things.xml"]}
+
+
+def ok(cond, what):
+    print("  %s %s" % ("PASS" if cond else "FAIL", what))
+    if not cond:
+        FAILS.append(what)
+
+
+def fixture(files=FILES):
+    d = tempfile.mkdtemp(prefix="stamps_production_")
+    for rel, text in files.items():
+        p = os.path.join(d, MOD, rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(text)
+    return d
+
+
+def touch(d, rel, extra="// changed\n"):
+    with open(os.path.join(d, MOD, rel), "a", encoding="utf-8") as f:
+        f.write(extra)
+
+
+def moves(d, row, rel):
+    a = JC.test_build(d, row)
+    touch(d, rel)
+    return a != JC.test_build(d, row)
+
+
+def t_test_build_counts_the_test_program():
+    d = fixture()
+    try:
+        ok(moves(d, CS_ROW, "Source/RM_Stock.cs"), "a compiled production file (by name) stales the C# row")
+        ok(moves(d, CS_ROW, "Source/Kernel/RM_Kernel.cs"), "a compiled production file (by glob) stales the C# row")
+        ok(moves(d, CS_ROW, "Source/SelfTest/Program.cs"), "the runner the exe links stales the C# row")
+        ok(moves(d, CS_ROW, "Source/SelfTest/Fix.SelfTest.csproj"), "the test project file stales the C# row")
+        ok(not moves(d, CS_ROW, "Source/RM_Other.cs"), "a production file the test program does not compile does not")
+        ok(not moves(d, CS_ROW, "Source/RM_Commented.cs"), "a Compile line inside an XML comment compiles nothing")
+    finally:
+        shutil.rmtree(d)
+
+
+def t_test_build_counts_source_without_project():
+    files = {k: v for k, v in FILES.items() if not k.endswith(".csproj")}
+    d = fixture(files)
+    try:
+        ok(moves(d, CS_ROW, "Source/RM_Other.cs"), "with no .csproj above it, any .cs under Source stales a SelfTest row")
+        ok(not moves(d, CS_ROW, "Defs/Things.xml"), "and a file that is not C# does not")
+    finally:
+        shutil.rmtree(d)
+
+
+def t_test_build_keeps_a_production_declaration():
+    d = fixture()
+    try:
+        ok(moves(d, NARROW_ROW, "Source/RM_Stock.cs"), "a declared production file stales its test")
+        ok(not moves(d, NARROW_ROW, "Source/RM_Other.cs"),
+           "a .cs of the shipped project it does not declare does not (no Library expansion)")
+        ok(not moves(d, NARROW_ROW, "Source/SelfTest/Program.cs"), "nor a SelfTest file it does not declare")
+    finally:
+        shutil.rmtree(d)
+
+
+def t_test_build_stamps_the_mod_for_test_files():
+    d = fixture()
+    try:
+        ok(moves(d, PY_ROW, "Defs/Things.xml"), "a test that declares only itself is staled by a def of its mod")
+        ok(moves(d, PY_ROW, "Source/RM_Other.cs"), "and by a C# file of its mod")
+        ok(not moves(d, PY_ROW, "Textures/a.png"), "a media file changes nothing")
+        a = JC.test_build(d, PY_ROW)
+        os.remove(os.path.join(d, MOD, "Textures/a.png"))
+        ok(a == JC.test_build(d, PY_ROW), "a slim clone (media absent) gives the same id as a full one")
+        out = {"file": "src/RimMandrake/Utils/selftest_x.py", "reads": ["src/RimMandrake/Utils/selftest_x.py"]}
+        ok(JC.test_paths(d, out) == ["src/RimMandrake/Utils/selftest_x.py"],
+           "a test in no mod folder (no About.xml above it) declares what it declares")
+    finally:
+        shutil.rmtree(d)
+
+
+def table(d, tests, bars):
+    p = os.path.join(d, "design", "concepts", "Fix", "version", "test_table.json")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump({"tests": tests, "bars": bars}, f)
+    return p
+
+
+def t_certify_memo_ends_with_the_call():
+    d = fixture()
+    try:
+        row = dict(PY_ROW, kind="offline", command="python3 %s/selftest_fix_defs.py" % MOD)
+        row["runs_today"] = {"ran": True, "rc": 0, "result": "PASS", "build": JC.test_build(d, row),
+                             "command": row["command"]}
+        table(d, {"T_A": row, "T_B": dict(row)}, [{"id": "B1", "proves_at": "2", "offline_decides": ["T_A", "T_B"],
+                                                   "decides": ["T_A", "T_B"]}])
+        opened = []
+        real = JC._sha256_file
+        JC._sha256_file = lambda p: (opened.append(p), real(p))[1]
+        try:
+            v1 = JC.certify(d, "Fix")
+        finally:
+            JC._sha256_file = real
+        ran = [r for r in v1["rows"] if r["clause"] == "ran_on_this_build"]
+        ok(ran and all(r["status"] == "PASS" for r in ran), "a fresh stamp reads ran_on_this_build")
+        ok(len(opened) == len(set(opened)), "one certify call opens each file once (%d opens, %d files)"
+           % (len(opened), len(set(opened))))
+        ok(JC._scope is None, "the memo ends with the call")
+        touch(d, "Defs/Things.xml", "<!-- x -->\n")
+        v2 = JC.certify(d, "Fix")
+        ran = [r for r in v2["rows"] if r["clause"] == "ran_on_this_build"]
+        ok(ran and all(r["status"] == "REFUSED" for r in ran), "the next call sees the def change: the stamps are stale")
+    finally:
+        shutil.rmtree(d)
+
+
+class R:
+    def __init__(self, rc, out=""):
+        self.returncode, self.stdout, self.stderr = rc, out, ""
+
+
+def batch_fixture(d):
+    base = "python3 %s/selftest_fix_cs.py" % MOD
+    with open(os.path.join(d, MOD, "selftest_fix_cs.py"), "w") as f:
+        f.write("print('ok')")
+    tests = {
+        "T_ONE": dict(CS_ROW, kind="offline", command=base + " --only Stock*,Lake*"),
+        "T_TWO": dict(CS_ROW, kind="offline", command=base + " --only Lake*,Pond*"),
+        "T_LONE": dict(PY_ROW, kind="offline", command="python3 %s/selftest_fix_defs.py" % MOD),
+    }
+    return table(d, tests, [{"id": "B1", "proves_at": "2", "offline_decides": list(tests), "decides": list(tests)}])
+
+
+def t_run_offline_batches_only_lists():
+    d = fixture()
+    try:
+        p = batch_fixture(d)
+        calls = []
+        s = JC.run_offline(d, "Fix", runner=lambda c, **k: (calls.append(c), R(0, "90 case(s) ran"))[1])
+        tests = json.load(open(p))["tests"]
+        union = [c for c in calls if "--only" in c]
+        ok(len(union) == 1 and "Stock*,Lake*,Pond*" in union[0], "one run of the union of the --only lists: %s" % calls)
+        ok(len(calls) == 2, "the test with no --only runs alone: two runs in all (%d)" % len(calls))
+        one, two = tests["T_ONE"]["runs_today"], tests["T_TWO"]["runs_today"]
+        ok(one["result"] == two["result"] == "PASS" and one["batch"] == two["batch"] == union[0],
+           "each member is stamped PASS with the batch that ran")
+        ok(one["command"] == tests["T_ONE"]["command"] and one["build"] == JC.test_build(d, tests["T_ONE"]),
+           "with its own command and build, so certify reads it ran_on_this_build")
+        ok(s["ran"] == 3 and not s["failed"], "the summary counts each test once: %s" % s)
+        calls.clear()
+        JC.run_offline(d, "Fix", runner=lambda c, **k: (calls.append(c), R(0))[1], resume=True)
+        ok(calls == [], "a resumed run keeps the batched stamps green: nothing runs again (%s)" % calls)
+    finally:
+        shutil.rmtree(d)
+
+
+def t_run_offline_batch_red_runs_each_alone():
+    d = fixture()
+    try:
+        p = batch_fixture(d)
+        calls = []
+
+        def runner(c, **k):
+            calls.append(c)
+            return R(1 if ("Pond" in c) else 0)
+        s = JC.run_offline(d, "Fix", runner=runner)
+        tests = json.load(open(p))["tests"]
+        ok(len(calls) == 4, "a red batch, then each member alone, then the lone test: %d runs" % len(calls))
+        ok(tests["T_ONE"]["runs_today"]["result"] == "PASS" and "batch" not in tests["T_ONE"]["runs_today"],
+           "the member that passes alone is PASS on its own run")
+        ok(tests["T_TWO"]["runs_today"]["result"] == "FAIL" and s["failed"] == ["T_TWO"],
+           "the member that fails alone is the one failed: %s" % s["failed"])
+    finally:
+        shutil.rmtree(d)
+
+
+def main():
+    for t in (t_test_build_counts_the_test_program, t_test_build_counts_source_without_project,
+              t_test_build_keeps_a_production_declaration, t_test_build_stamps_the_mod_for_test_files,
+              t_certify_memo_ends_with_the_call, t_run_offline_batches_only_lists,
+              t_run_offline_batch_red_runs_each_alone):
+        print(t.__name__[2:].replace("_", "-"))
+        try:
+            t()
+        except Exception as e:      # noqa: BLE001  a case that raises is a FAIL with its cause, never a crash
+            ok(False, "%s raised %s: %s" % (t.__name__[2:], type(e).__name__, e))
+    print("%d FAIL" % len(FAILS) if FAILS else "ALL PASS")
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
