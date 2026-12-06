@@ -126,9 +126,9 @@
     "offline_build": {
       "card": "offline_build",
       "by": "program",
-      "commit": "f148e372d734f17b89e42ecce88587b9815733ff",
-      "at": "2026-12-06T06:30:24Z",
-      "why": "every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-wreckedmachines-on-1796536771, which goes on",
+      "commit": "3f1ca20aeb62f9c83947ebf601eed69191248345",
+      "at": "2026-12-06T08:15:44Z",
+      "why": "its exit reads met on the mod now",
       "version": "0.1.0"
     }
   }
