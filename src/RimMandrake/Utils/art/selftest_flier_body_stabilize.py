@@ -203,6 +203,49 @@ def gpt_review_cases(B):
     check("WINGS flapping fixture -> FLAPS", wm["verdict"] == "FLAPS", str(wm))
 
 
+def _wing_src_bake(B, td: Path, edit: bool):
+    """A near wing from its own `wing_src` layer (flyer_cutout recipe 2) lies over the body INSIDE protect at rest and
+    swings +-20 deg; the bake is exported to td. edit: invert 9 body px far from the wing in frame 3."""
+    from PIL import Image
+    master = frames(lambda k: B)[1]
+    src = np.zeros((N, N, 4), np.uint8)
+    src[60:84, 30:100] = (230, 200, 40, 255)                                     # a wing lying across the body
+    Image.fromarray(src, "RGBA").save(td / "wing_src.png")
+    fcs = {"protect": [BODY_POLY], "order": "under", "falloff": 0,
+           "wings": [{"poly": [[24, 54], [104, 54], [104, 90], [24, 90]], "hinge": [96, 72], "order": "over",
+                      "wing_src": {"path": str(td / "wing_src.png"), "rev": None, "pad": 0},
+                      "poses": [[0, 1.0], [-20, 1.0], [0, 1.0], [20, 1.0]]}]}
+    comp, _p, _c = S.FC.compose_facing(master, fcs, 4)
+    paths = [td / f"F_{i + 1}_east.png" for i in range(4)]
+    for p, a in zip(paths, comp):
+        Image.fromarray(a, "RGBA").save(p)
+    if edit:
+        a = np.asarray(Image.open(paths[2]).convert("RGBA")).copy()
+        a[130:133, 79:82, :3] = 255 - a[130:133, 79:82, :3]
+        Image.fromarray(a, "RGBA").save(paths[2])
+    return S.exported_body_equality(paths, fcs, 0)
+
+
+def t_a_near_wing_source_is_excused(B=None):
+    """The envelope of a near wing with `wing_src` is the source layer's wing (protect included), so the body under it
+    is excused and counted. Old: the envelope subtracted protect and the body read CHANGED (BloodropMoth east,
+    2026-12-06: 28439 px changed, 7577 unexcused; this fixture: CHANGED 859 px)."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        eq = _wing_src_bake(body_layer() if B is None else B, Path(td), edit=False)
+    check("EXPORTED body: a wing_src near wing over protect is excused, not CHANGED (old: CHANGED)",
+          eq["verdict"] == "IDENTICAL" and eq["excused_under_near_wing_px"] > 0, str(eq)[:200])
+
+
+def t_a_body_edit_beside_a_near_wing_is_changed(B=None):
+    """The wider envelope hides nothing else: a 9 px body edit outside the near wing's sweep still reads CHANGED 9 px."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        eq = _wing_src_bake(body_layer() if B is None else B, Path(td), edit=True)
+    check("EXPORTED body: with a wing_src near wing a body edit outside its sweep is still CHANGED 9 px",
+          eq["changed_px"] == 9, str(eq)[:200])
+
+
 def near_wing(k):
     """A side view's near wing: a textured blade drawn OVER the body, sweeping across its lower half."""
     a = np.zeros((N, N, 4), np.uint8)
@@ -283,6 +326,8 @@ def main() -> int:
     check("REPOSED verdict APPEARANCE CHANGED (residual evidence)", r["verdict"] == "APPEARANCE CHANGED",
           f"{r['verdict']} {r['why']}")
     gpt_review_cases(B)
+    t_a_near_wing_source_is_excused(B)
+    t_a_body_edit_beside_a_near_wing_is_changed(B)
     near_wing_cases(B)
     # Owner's line test: eye line and shoulder line must stay put on a static body and must SEE a bob and a turn.
     # the body annotation hugs the body here, as the real sets' do (BODY_POLY is loose and takes in wing pixels)

@@ -419,7 +419,8 @@ def measure_facing(frames: list[np.ndarray], mask: np.ndarray, named_parts: dict
 # ---------------------------------------------------------------------------------------------------------------
 # Gates independent of the localiser (GPT review 2026-10-21): exported-PNG body equality and wing motion.
 def _wing_envelopes(fc: dict, shape, n: int) -> list[np.ndarray]:
-    """Per frame, every pixel a NEAR ("over") wing may paint: its whole polygon (minus protect) bent through that
+    """Per frame, every pixel a NEAR ("over") wing may paint: its whole polygon (minus protect; with `wing_src`, the
+    source layer's opaque pixels in the polygon, protect included) bent through that
     frame's configured pose the way flyer_cutout.compose_facing bends the wing, dilated 2 px for resampling. An
     over-approximation, so excusing these pixels can only hide a change, never invent one; the count is reported."""
     prot = FC.poly_mask(shape, fc.get("protect"))
@@ -431,7 +432,11 @@ def _wing_envelopes(fc: dict, shape, n: int) -> list[np.ndarray]:
         if wg.get("order", default) != "over":
             continue
         layer = np.zeros((*shape, 4), np.uint8)
-        layer[FC.poly_mask(shape, [wg["poly"]]) & ~prot] = 255
+        spec = wg.get("wing_src") or fc.get("wing_src")
+        if spec:      # recipe 2: the wing is its own layer and may lie over protect (flyer_cutout.split, wing_src)
+            layer[FC.poly_mask(shape, [wg["poly"]]) & (FC.source_master(spec, shape[0])[..., 3] > 0)] = 255
+        else:
+            layer[FC.poly_mask(shape, [wg["poly"]]) & ~prot] = 255
         for k, pose in enumerate(FC.poses_of(wg, n)):
             pose = list(pose) + [1.0, 1.0][len(pose) - 1:]
             deg, sc, sy = pose[0], pose[1], pose[2] if len(pose) > 2 else 1.0

@@ -262,6 +262,17 @@
     <race>RM_BloodropMoth</race>
     <combatPower>70</combatPower>
     <wildGroupSize>1</wildGroupSize>
+    <!-- 4-frame wing-beat flip-book: his kept static draws no wing, so a generated level wing layer (design
+         design/RimMandrake/flyer_wing_designs.json RM_BloodropMoth) turns under the static by flyer_cutout.py (body
+         pixel-identical in every frame; config src/RimMandrake/Utils/art/flyer_cutout_sets/BloodropMoth.json). Frames are
+         754 px around the 512 px static, so 1.4727 x the life stage drawSize keeps the body at its grounded scale.
+         FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST. -->
+    <flyingAnimationFramePathPrefix>RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/BloodropMoth/BloodropMoth_Flying_</flyingAnimationFramePathPrefix>
+    <flyingAnimationFrameCount>4</flyingAnimationFrameCount>
+    <flyingAnimationTicksPerFrame>5</flyingAnimationTicksPerFrame>
+    <flyingAnimationDrawSize>1.4727</flyingAnimationDrawSize>
+    <flyingAnimationDrawSizeIsMultiplier>true</flyingAnimationDrawSizeIsMultiplier>
+    <flyingAnimationInheritColors>false</flyingAnimationInheritColors>
     <lifeStages>
       <li>
         <bodyGraphicData>

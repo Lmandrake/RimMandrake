@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-06-flier-body-equality/boundary.md",
+  "tests": "src/RimMandrake/Utils/art/selftest_flier_body_stabilize.py"
+}
