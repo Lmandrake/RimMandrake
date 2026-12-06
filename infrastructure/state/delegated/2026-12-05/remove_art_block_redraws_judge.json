@@ -65,6 +65,24 @@
     "polish: the east will be 512 px while the south and north stay at 256 px, so it will look slightly crisper than its sibling facings; the violet is a touch more saturated than on the south.",
     "The rakata canon has no vault Must show. The vault keeps its existing blocky bronze design and does not follow the canon architecture note (pale, few right angles); that note is guidance, not a check."
    ]
+  },
+  {
+   "id": "bacta_medical_droid_v3",
+   "picture": "/mnt/d/ClaudeWork/scratch/rm_artblock/judge/bacta_medical_droid_v3.png",
+   "sha256": "329adbaaf2c9cb97c58d5abb2d08d8addfdec3e82016e88a3fb74eca62181f09",
+   "target_def": "RSW_MedicalDroid",
+   "verdict": "KEEP",
+   "reasons": [
+    "Keeps the def's promise of 'a squat, multi-limbed automaton bristling with surgical waldos and diagnostic sensors': a squat banded drum with four thin jointed arms, two folded flat against the body holding instruments and two projecting past the outline (a clawed grabber and a syringe/scalpel tip), plus a domed sensor turret and a ring of sensor lamps. It reads as a Star Wars FX-series medical droid, not a generic robot: steel blue-grey banded plating, a ring stack capped by a sensor turret, and jointed arms with a clawed instrument cluster, which are the droid_fx7 canon cues (Must show lines 2, 4, 5). It has no cartoon face and no red cross, the two faults that cut v2.",
+    "House style and legibility (B1, B1a, B2, D3, D4): it is painterly and shaded, not flat cel, and it has no drawn keyline (the edge pixels have a mean luminance of 91, against 95 inside the body). The subject sits inside the 1x1 cell (bbox 7-121 x 21-106) with real alpha and no ground shadow. At 32 px/cell it reads on dark, mid and light ground as a blue-grey drum with arms, clearly apart from the ground."
+   ],
+   "notes": [
+    "Not the FX-7 pawn's tall tapered column (Must show line 1). This is not a refusal: the canon folder describes the FX-7 race chassis, while this building def's own text asks for a 'squat' automaton. The amber lamp ring echoes the FX-9's row of lamps, but the body is blue-grey, not near-black, so it does not fall under the FX-9 negative.",
+    "Polish: at play zoom the splayed arms give it a slightly crab-like or spider-drone read; dark, low-alpha fringe pixels (about 700 px with alpha under 128) sit around the edge and cannot be seen on the ground.",
+    "Polish (B3): it is darker and bluer than the silver-white bacta tank sibling, but painted in the same register and at a plausible size class beside a 1x2 tank.",
+    "Single Graphic_Single, so there are no facings to cross-check. The stand-in that it replaces is a script-drawn placeholder (E2) and was never owner-kept, so E3 does not apply. Evidence: /mnt/d/ClaudeWork/scratch/rm_artblock/judge_progress/views/medical_droid_v3_panel.png"
+   ],
+   "judge": "rm-judge fresh, did not make the art"
   }
  ]
 }
