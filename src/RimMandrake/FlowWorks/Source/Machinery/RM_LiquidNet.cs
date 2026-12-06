@@ -127,7 +127,7 @@ namespace RimMandrake.FlowWorks.Machinery
 			{
 				return RM_NetRole.Pipe;
 			}
-			if (t is Building_LiquidPump || t is Building_RM_PoolIntake || t is Building_RM_CentralMonitor)
+			if (t is Building_LiquidPump || t is Building_RM_PoolIntake || t is Building_RM_CentralMonitor || t is Building_RM_Fountain)
 			{
 				return RM_NetRole.Machine;
 			}

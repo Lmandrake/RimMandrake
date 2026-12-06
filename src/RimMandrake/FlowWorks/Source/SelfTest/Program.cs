@@ -2329,6 +2329,8 @@ namespace RimMandrake.FlowWorks.SelfTest
             PitLookChecks.Run(Case);           // FlowWorks 0.2.0 pit_depth_reads_beside_pawn: equal-drop nested walls, depth shade, uniform edge line (PitLookChecks.cs)
             TankGaugeChecks.Run(Case);         // FlowWorks 0.2.0 tank_side_shows_fill_and_liquid: sight glass & inset window fill/colour gauge (TankGaugeChecks.cs)
             LiquidPickerChecks.Run(Case);      // FlowWorks 0.2.0 set_liquid_per_tank_and_outlet + monitor_opens_network_panel: per-end liquid choice & monitor panel (LiquidPickerChecks.cs)
+            FountainLoopChecks.Run(Case);      // FlowWorks 0.2.0 fountain_runs_and_returns: supply/head cap, V-notch spill, ditch return, conservation (FountainLoopChecks.cs)
+            FountainLookChecks.Run(Case);      // FlowWorks 0.2.0 fountain_liquid_reads_by_motion: per-liquid motion profiles, freezing point, painted fallback (FountainLookChecks.cs)
             FloodReleaseChecks.Run(Case);      // CANAL_OVERFLOW step 1: Flood_FlowWorks' four accounting faults fixed (FloodReleaseChecks.cs)
             BlindCycle1Checks.Run(Case);       // FlowWorks 0.1.0 blind challenge cycle 1: cases where a decider stayed green over a broken behaviour (BlindCycle1Checks.cs)
             BlindCycle3Checks.Run(Case);       // FlowWorks 0.1.0 blind challenge cycle 3: cases where a decider stayed green over a planted fault (BlindCycle3Checks.cs)

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  fountain_runs_and_returns + fountain_liquid_reads_by_motion (FlowWorks 0.2.0):
+  Three fountain sculpture designs (Tiered Bowl A, Spout Pillar B, Cairn Spring C).
+  Each draws its chosen liquid from connected pumped tanks, raises its jet with supply up to the player-set maximum head,
+  catches fall in its basin, spills via its V-notch into a surrounding ditch (returned by intake + pump) or ground,
+  and renders liquid-specific motion (water, chemfuel, mucus, tar), still winter ice below the liquid's freezing point,
+  or a painted fallback when motion is switched off in Mod Settings.
+-->
+<Defs>
+
+  <ThingDef Name="RM_FountainBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>RimMandrake.FlowWorks.Machinery.Building_RM_Fountain</thingClass>
+    <category>Building</category>
+    <tickerType>Rare</tickerType>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.55</fillPercent>
+    <pathCost>40</pathCost>
+    <selectable>true</selectable>
+    <designationCategory>VCHE_PipeNetworks</designationCategory>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>2400</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>18</Beauty>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <BlocksGranite>35</BlocksGranite>
+    </costList>
+    <graphicData>
+      <texPath>RimMandrake/FlowWorks/Pipe/Scrapper/UniversalPipe_MenuIcon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RM_FountainBase">
+    <defName>RM_Fountain_TieredBowl</defName>
+    <label>tiered bowl fountain</label>
+    <description>A carved stone tiered-bowl fountain connected to a universal pipe network. Jet height follows pump supply up to your chosen head cap; water spills over the front V-notch into any surrounding ditch for pumped return.</description>
+    <modExtensions>
+      <li Class="RimMandrake.FlowWorks.Machinery.RM_FountainExtension">
+        <design>TieredBowl</design>
+        <basinCapacityDl>2000</basinCapacityDl>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="RM_FountainBase">
+    <defName>RM_Fountain_SpoutPillar</defName>
+    <label>spout pillar fountain</label>
+    <description>A carved stone spout-pillar fountain with twin side arcs and a central jet. Jet height follows pump supply up to your chosen head cap, and every FlowWorks liquid moves by its own viscosity and freezing point.</description>
+    <modExtensions>
+      <li Class="RimMandrake.FlowWorks.Machinery.RM_FountainExtension">
+        <design>SpoutPillar</design>
+        <basinCapacityDl>1800</basinCapacityDl>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="RM_FountainBase">
+    <defName>RM_Fountain_CairnSpring</defName>
+    <label>cairn spring fountain</label>
+    <description>A stacked-stone cairn spring that wells and cascades at normal supply and opens a vertical relief jet at strong pump flow, capped by your chosen maximum head.</description>
+    <modExtensions>
+      <li Class="RimMandrake.FlowWorks.Machinery.RM_FountainExtension">
+        <design>CairnSpring</design>
+        <basinCapacityDl>1600</basinCapacityDl>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

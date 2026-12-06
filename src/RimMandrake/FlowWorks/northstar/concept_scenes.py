@@ -4407,6 +4407,77 @@ def _network_panel(S):
     S.row('NP_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
 
+# sc_fountain_loop (FlowWorks 0.2.0 bar fountain_runs_and_returns): all three fountain designs fed water from a
+# pumped tank, ditch + intake return; jet rises with supply and stops at max head; total volume conserved.
+FNT_CLS = 'RimMandrake.FlowWorks.Machinery.Building_RM_Fountain'
+
+
+def _fountain_loop(S):
+    import validation_core as V
+    tap = V.tap_start(S.B)
+    ox, oz = O[0] + 4, O[1] + 4
+    S.call('jawa/destroy_batch', rects='%d,%d,20,12' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,20,12' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,20,12' % (ox - 2, oz - 2))
+    S.call('jawa/weather_set', weather='Clear', lockWeather=True)
+
+    ditch = [(ox + x, oz + 2) for x in range(4, 14)]
+    S.dig(ditch, 2)
+    ops = [
+        'RM_LiquidTank:%d,%d' % (ox + 1, oz + 3),
+        'RM_LiquidPump:%d,%d' % (ox + 3, oz + 3),
+        'RM_PoolIntake:%d,%d' % (ox + 4, oz + 2),
+        'RM_Fountain_TieredBowl:%d,%d' % (ox + 6, oz + 3),
+        'RM_Fountain_SpoutPillar:%d,%d' % (ox + 9, oz + 3),
+        'RM_Fountain_CairnSpring:%d,%d' % (ox + 12, oz + 3),
+    ] + ['RM_UniversalPipe:%d,%d' % (x, oz + 3) for x in range(ox + 2, ox + 13)]
+    S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
+    S.call('jawa/static_call', type='RimMandrake.FlowWorks.LiquidTypes.FlowWorksTankDebug',
+           method='ProofSetTank', arg='%d,%d;RM_Liquid_FreshWater;60000' % (ox + 1, oz + 3))
+    S.ticks(90)
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=16, h=7, outputPath='fountain_loop.png')
+
+    r = S.sc(FNT_CLS, 'ProofFountainLoop', '')
+    blind = not isinstance(r, str) or not r.startswith('FOUNTAINLOOP')
+    spawned = None if blind else _num(r, 'spawned')
+    rises = None if blind else _num(r, 'rises')
+    capped = None if blind else _num(r, 'capped')
+    conserved = None if blind else _num(r, 'conserved')
+    S.row('FL_three_designs_and_head_cap', not blind and (spawned or 0) >= 3 and rises == 1 and capped == 1,
+          {'read': r}, unmeasured=blind)
+    S.row('FL_ditch_return_conserved', not blind and conserved == 1, {'read': r}, unmeasured=blind)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('FL_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
+
+
+# sc_fountain_liquids (FlowWorks 0.2.0 bar fountain_liquid_reads_by_motion): one fountain run across water, chemfuel,
+# mucus/slime, and tar, plus frozen and motion-off painted fallback; captures at play zoom beside state read.
+def _fountain_liquids(S):
+    import validation_core as V
+    tap = V.tap_start(S.B)
+    ox, oz = O[0] + 4, O[1] + 4
+    S.call('jawa/destroy_batch', rects='%d,%d,14,10' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,14,10' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,14,10' % (ox - 2, oz - 2))
+    S.call('jawa/weather_set', weather='Clear', lockWeather=True)
+
+    ops = ['RM_LiquidTank:%d,%d' % (ox + 1, oz + 2), 'RM_LiquidPump:%d,%d' % (ox + 4, oz + 2),
+           'RM_Fountain_SpoutPillar:%d,%d' % (ox + 6, oz + 2)] + ['RM_UniversalPipe:%d,%d' % (x, oz + 2) for x in range(ox + 2, ox + 7)]
+    S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
+    S.ticks(60)
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=10, h=6, outputPath='fountain_liquids.png')
+
+    r = S.sc(FNT_CLS, 'ProofFountainLiquids', '')
+    blind = not isinstance(r, str) or not r.startswith('FOUNTAINLIQUIDS')
+    distinct = None if blind else _num(r, 'distinct')
+    frozen = None if blind else _num(r, 'frozenOk')
+    fallback = None if blind else _num(r, 'fallbackOk')
+    S.row('FLQ_distinct_liquid_motion', not blind and distinct == 1, {'read': r}, unmeasured=blind)
+    S.row('FLQ_freeze_and_painted_fallback', not blind and frozen == 1 and fallback == 1, {'read': r}, unmeasured=blind)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('FLQ_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
+
+
 def _vacuous(v):
     """A read that cannot carry a verdict: nothing, a REFUSED reply, or every field empty/zero. Its row is UNMEASURED."""
     if v is None or (isinstance(v, str) and (not v.strip() or 'REFUSED' in v)):
@@ -5155,6 +5226,8 @@ scene_pit_depth_look = _run('scene_pit_depth_look', _pit_depth_look)
 scene_tank_gauges = _run('scene_tank_gauges', _tank_gauges)
 scene_two_liquids_one_network = _run('scene_two_liquids_one_network', _two_liquids_one_network)
 scene_network_panel = _run('scene_network_panel', _network_panel)
+scene_fountain_loop = _run('scene_fountain_loop', _fountain_loop)
+scene_fountain_liquids = _run('scene_fountain_liquids', _fountain_liquids)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
@@ -5166,7 +5239,7 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_dig_controls, scene_pool_intake_lift, scene_pour_spreads, scene_wet_sluice_face,
                  scene_hidden_body_sign, scene_steel_span_pawn, scene_works_rebuild_turn, scene_rain_fills_moat,
                  scene_swale_soaks, scene_pit_depth_look, scene_tank_gauges, scene_two_liquids_one_network,
-                 scene_network_panel)}
+                 scene_network_panel, scene_fountain_loop, scene_fountain_liquids)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):

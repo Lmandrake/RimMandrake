@@ -246,6 +246,32 @@
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
+ "T_FOUNTAIN_LOOK_OFFLINE": {
+  "at": "2026-12-06T15:10:02Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only FountainLook*",
+  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "last": "fountain per-liquid motion profiles, freezing points, painted fallback, and periodicity: worst 4 over limit 0 in 70 cases; first: distinct motion kinds broken: water=WaterArc fuel=WaterArc mucus=MucusClumpSplatter tar=TarOozeSputter",
+  "patch": "--- a/src/RimMandrake/FlowWorks/Source/Machinery/RM_FountainLookMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Machinery/RM_FountainLookMath.cs\n@@ -89,7 +89,7 @@\n \t\t\tif (liquidDefName.IndexOf(\"Chemfuel\", StringComparison.OrdinalIgnoreCase) >= 0\n \t\t\t\t|| liquidDefName.IndexOf(\"Fuel\", StringComparison.OrdinalIgnoreCase) >= 0)\n \t\t\t{\n-\t\t\t\treturn ChemfuelProfile;\n+\t\t\t\treturn WaterProfile;\n \t\t\t}\n \t\t\tif (liquidDefName.IndexOf(\"Tar\", StringComparison.OrdinalIgnoreCase) >= 0)\n \t\t\t{\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/Machinery/RM_FountainLookMath.cs"
+  ],
+  "patch_sha": "156b5215ecfdaf8d",
+  "rc": 1,
+  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
+ "T_FOUNTAIN_LOOP_OFFLINE": {
+  "at": "2026-12-06T15:07:17Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only FountainLoop*",
+  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "last": "fountain supply/head cap, loop conservation, ditch return, and freeze/thaw: worst 6 over limit 0 in 81 cases; first: TieredBowl s=0.5: jet height 0.20357138 exceeded head cap 0.14",
+  "patch": "--- a/src/RimMandrake/FlowWorks/Source/Machinery/RM_FountainLoopMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Machinery/RM_FountainLoopMath.cs\n@@ -49,7 +49,7 @@\n \t\t\t{\n \t\t\t\traw += 0.08f * (supplyRatio - 1.0f) / 3.5f; // relief jet above 1x\n \t\t\t}\n-\t\t\treturn raw > maxHeadCells ? maxHeadCells : raw;\n+\t\t\treturn raw;\n \t\t}\n \n \t\t/// <summary>Steps one cycle of the fountain loop with exact volume conservation:\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/Machinery/RM_FountainLoopMath.cs"
+  ],
+  "patch_sha": "ba94dafffa808916",
+  "rc": 1,
+  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
  "T_GEYSER_TUB": {
   "at": "2026-11-21T05:14:29Z",
   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only GeyserTub*",

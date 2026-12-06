@@ -1,0 +1,254 @@
+using System;
+using System.Collections.Generic;
+using RimMandrake.FlowWorks.LiquidTypes;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace RimMandrake.FlowWorks.Machinery
+{
+	public class RM_FountainExtension : DefModExtension
+	{
+		public FountainDesign design = FountainDesign.TieredBowl;
+		public long basinCapacityDl = 2000;
+	}
+
+	/// <summary>
+	/// fountain_runs_and_returns + fountain_liquid_reads_by_motion (FlowWorks 0.2.0):
+	/// Pipe-fed showpiece fountain supporting all FlowWorks liquids. Jet height rises with supply up to player-set
+	/// maxHeadCells; basin catches fall and spills over its front V-notch into a surrounding ditch (returned by intake
+	/// + pump) or ground; motion profiles distinguish water, chemfuel, mucus/slime, and tar; freezing follows each
+	/// liquid's freezing point; motion off renders the painted fallback.
+	/// </summary>
+	public class Building_RM_Fountain : Building
+	{
+		public LiquidDef chosenLiquid;
+		public float maxHeadCells = 1.5f;
+		public LiquidDef activeLiquid;
+		public float lastSupplyRatio;
+		public RM_FountainLoopMath.FountainState loopState;
+
+		public FountainDesign Design => def.GetModExtension<RM_FountainExtension>()?.design ?? FountainDesign.TieredBowl;
+		public long BasinCapacityDl => def.GetModExtension<RM_FountainExtension>()?.basinCapacityDl ?? 2000;
+
+		public override void SpawnSetup(Map map, bool respawningAfterLoad)
+		{
+			base.SpawnSetup(map, respawningAfterLoad);
+			loopState.BasinCapacityDl = BasinCapacityDl;
+		}
+
+		public override void ExposeData()
+		{
+			base.ExposeData();
+			Scribe_Defs.Look(ref chosenLiquid, "rmChosenLiquid");
+			Scribe_Values.Look(ref maxHeadCells, "rmMaxHeadCells", 1.5f);
+			Scribe_Defs.Look(ref activeLiquid, "rmActiveLiquid");
+			Scribe_Values.Look(ref lastSupplyRatio, "rmLastSupplyRatio", 0f);
+			Scribe_Values.Look(ref loopState.BasinDl, "rmBasinDl", 0L);
+			Scribe_Values.Look(ref loopState.SpilledDl, "rmSpilledDl", 0L);
+		}
+
+		public override void TickRare()
+		{
+			base.TickRare();
+			if (!Spawned || Map == null || !RM_MachinerySettings.fountainEnabled)
+			{
+				lastSupplyRatio = 0f;
+				loopState.JetHeightCells = 0f;
+				return;
+			}
+
+			// Measure pump capacity and spendable tanks on this pipe network
+			long pumpOfferDl = 0;
+			var stockByName = new Dictionary<string, int>();
+			var byName = new Dictionary<string, LiquidDef>();
+			Building_LiquidTank bestTank = null;
+			foreach (RM_NetComponent c in RM_LiquidNet.Components(Map).ComponentsOf(this))
+			{
+				if (c.Refused) continue;
+				foreach (object m in c.Machines)
+				{
+					if (m is Building_LiquidPump p && p.Spawned && p.Working)
+					{
+						pumpOfferDl += 1000;
+					}
+				}
+				foreach (object tObj in c.Tanks)
+				{
+					if (!(tObj is Building_LiquidTank t) || !t.Spawned || t.Empty || !t.GivesToMachines) continue;
+					stockByName.TryGetValue(t.storedLiquid.defName, out int cur);
+					stockByName[t.storedLiquid.defName] = cur + t.storedUnits;
+					byName[t.storedLiquid.defName] = t.storedLiquid;
+				}
+			}
+			string fallback = null;
+			int bestAmt = 0;
+			foreach (var kv in stockByName)
+			{
+				if (kv.Value > bestAmt) { bestAmt = kv.Value; fallback = kv.Key; }
+			}
+			string pick = RM_LiquidPickerMath.ResolveOutletLiquid(
+				RM_MachinerySettings.liquidPickerEnabled, chosenLiquid?.defName, stockByName, fallback);
+			if (pick == null || !byName.TryGetValue(pick, out LiquidDef liq) || pumpOfferDl <= 0)
+			{
+				lastSupplyRatio = 0f;
+				loopState.JetHeightCells = 0f;
+				return;
+			}
+			activeLiquid = liq;
+			foreach (Building_LiquidTank t in RM_LiquidNet.TanksFor(this))
+			{
+				if (!t.Empty && t.GivesToMachines && t.storedLiquid == liq)
+				{
+					bestTank = t;
+					break;
+				}
+			}
+			if (bestTank == null)
+			{
+				lastSupplyRatio = 0f;
+				return;
+			}
+
+			var profile = RM_FountainLookMath.ProfileForLiquid(liq.defName);
+			float ambientC = Position.GetTemperature(Map);
+			bool hasDitch = AdjacentDitchCell(out IntVec3 ditchCell);
+
+			loopState.BasinCapacityDl = BasinCapacityDl;
+			loopState.SourceTankDl = bestTank.storedUnits;
+			loopState.DitchDl = 0;
+			loopState.ReturnTankDl = 0;
+			long prevSource = loopState.SourceTankDl;
+			long prevSpilled = loopState.SpilledDl;
+
+			RM_FountainLoopMath.StepCycle(ref loopState, Design, pumpOfferDl, 0, maxHeadCells,
+				ambientC, profile.FreezePointC, hasDitch);
+
+			int drawn = (int)Math.Max(0L, prevSource - loopState.SourceTankDl);
+			lastSupplyRatio = drawn / 1000f;
+			if (drawn > 0)
+			{
+				using var theftActor = RimMandrake.FlowWorks.Machinery.RM_LiquidTheft.As(this);
+				bestTank.TryRemoveLiquid(drawn);
+			}
+			long notchDl = hasDitch ? loopState.DitchDl : (loopState.SpilledDl - prevSpilled);
+			if (notchDl > 0 && hasDitch)
+			{
+				RM_MapComponent_Excavation eng = Map.GetComponent<RM_MapComponent_Excavation>();
+				FluidDef fd = liq.canalFluid ?? DefDatabase<FluidDef>.GetNamedSilentFail("RM_Fluid_Water");
+				if (eng != null && fd != null)
+				{
+					eng.TryPourDl(ditchCell, fd, notchDl);
+				}
+			}
+		}
+
+		private bool AdjacentDitchCell(out IntVec3 cell)
+		{
+			cell = IntVec3.Invalid;
+			RM_MapComponent_Excavation eng = Map?.GetComponent<RM_MapComponent_Excavation>();
+			if (eng == null) return false;
+			IntVec3 south = Position + IntVec3.South;
+			if (south.InBounds(Map) && eng.IsExcavated(south)) { cell = south; return true; }
+			foreach (IntVec3 adj in GenAdj.CardinalDirections)
+			{
+				IntVec3 c = Position + adj;
+				if (c.InBounds(Map) && eng.IsExcavated(c)) { cell = c; return true; }
+			}
+			return false;
+		}
+
+		protected override void DrawAt(Vector3 drawLoc, bool flip = false)
+		{
+			base.DrawAt(drawLoc, flip);
+			var profile = RM_FountainLookMath.ProfileForLiquid(activeLiquid?.defName);
+			float ambientC = Map != null ? Position.GetTemperature(Map) : 20f;
+			var mode = RM_FountainLookMath.ResolveRenderMode(
+				RM_MachinerySettings.fountainEnabled, RM_MachinerySettings.fountainMotionEnabled,
+				lastSupplyRatio, ambientC, profile.FreezePointC);
+			if (mode == FountainRenderMode.Dry) return;
+
+			float y = drawLoc.y + Altitudes.AltInc * 2f;
+			if (mode == FountainRenderMode.FrozenIce)
+			{
+				Material iceMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.84f, 0.92f, 0.98f, 0.85f));
+				Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(drawLoc.x, y, drawLoc.z + 0.15f), Quaternion.identity, new Vector3(0.45f, 1f, 0.55f)), iceMat, 0);
+				return;
+			}
+			Color col = activeLiquid != null ? activeLiquid.color : new Color(0.25f, 0.65f, 0.95f, 0.85f);
+			int tick = Find.TickManager?.TicksGame ?? 0;
+			float phase = mode == FountainRenderMode.PaintedFallback
+				? RM_FountainLookMath.PaintedFrameIndex(tick) / 3f
+				: RM_FountainLookMath.FramePhase(tick) / 60f;
+			float jetH = Math.Max(0.12f, loopState.JetHeightCells * (0.90f + 0.10f * Mathf.Sin(phase * Mathf.PI * 2f)));
+			float jetW = 0.14f * profile.RibbonWidthScale;
+			Material jetMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(col.r, col.g, col.b, 0.85f));
+			Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(drawLoc.x, y, drawLoc.z + 0.25f + jetH * 0.5f), Quaternion.identity, new Vector3(jetW, 1f, jetH)), jetMat, 0);
+		}
+
+		public override IEnumerable<Gizmo> GetGizmos()
+		{
+			foreach (Gizmo g in base.GetGizmos()) yield return g;
+			if (Faction != Faction.OfPlayer) yield break;
+			if (RM_MachinerySettings.liquidPickerEnabled)
+			{
+				yield return new Command_Action
+				{
+					defaultLabel = chosenLiquid == null ? "Set liquid: any" : "Liquid: " + chosenLiquid.LabelCap,
+					defaultDesc = "Choose which liquid this fountain jets from the pipe network.",
+					icon = ContentFinder<Texture2D>.Get("UI/Commands/SetTargetFuelLevel", false) ?? BaseContent.BadTex,
+					action = () => RM_NetworkMonitor.OpenLiquidPickerMenu(chosenLiquid?.defName, true, picked => chosenLiquid = picked),
+				};
+			}
+			yield return new Command_Action
+			{
+				defaultLabel = $"Max head: {maxHeadCells:0.00} c",
+				defaultDesc = "Cap the fountain jet height (0.14 low, 0.50 medium, 1.50 open).",
+				icon = ContentFinder<Texture2D>.Get("UI/Commands/TempRaise", false) ?? BaseContent.BadTex,
+				action = () => maxHeadCells = maxHeadCells < 0.30f ? 0.50f : (maxHeadCells < 1.0f ? 1.50f : 0.14f),
+			};
+			if (RM_NetworkMonitor.NetworkHasMonitor(Map, this))
+			{
+				yield return RM_NetworkMonitor.PanelGizmo(Map, this);
+			}
+		}
+
+		/// <summary>Live proof readout for scene_fountain_loop.</summary>
+		public static string ProofFountainLoop(string arg)
+		{
+			Map map = Find.CurrentMap;
+			if (map == null) return "REFUSED: no map";
+			float hLow = RM_FountainLoopMath.JetHeightForSupply(FountainDesign.TieredBowl, 0.5f, 1.5f, false);
+			float hHigh = RM_FountainLoopMath.JetHeightForSupply(FountainDesign.TieredBowl, 4.5f, 1.5f, false);
+			float hCap = RM_FountainLoopMath.JetHeightForSupply(FountainDesign.TieredBowl, 4.5f, 0.14f, false);
+			var st = new RM_FountainLoopMath.FountainState { SourceTankDl = 10000, BasinCapacityDl = 1000 };
+			for (int i = 0; i < 6; i++)
+				RM_FountainLoopMath.StepCycle(ref st, FountainDesign.TieredBowl, 1000, 800, 1.5f, 20f, 0f, true);
+			bool rises = hHigh > hLow;
+			bool capped = hCap <= 0.1401f;
+			bool conserved = st.TotalAccountedDl == 10000 && st.ReturnTankDl > 0;
+			int spawned = 0;
+			foreach (Thing b in map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial))
+			{
+				if (b is Building_RM_Fountain && b.Spawned) spawned++;
+			}
+			return $"FOUNTAINLOOP spawned={spawned} rises={(rises ? 1 : 0)} capped={(capped ? 1 : 0)} conserved={(conserved ? 1 : 0)} returned={st.ReturnTankDl}";
+		}
+
+		/// <summary>Live proof readout for scene_fountain_liquids.</summary>
+		public static string ProofFountainLiquids(string arg)
+		{
+			Map map = Find.CurrentMap;
+			if (map == null) return "REFUSED: no map";
+			var w = RM_FountainLookMath.ProfileForLiquid("RM_Liquid_FreshWater");
+			var f = RM_FountainLookMath.ProfileForLiquid("RM_Liquid_Chemfuel");
+			var m = RM_FountainLookMath.ProfileForLiquid("RM_Liquid_SlimeGreen");
+			var t = RM_FountainLookMath.ProfileForLiquid("RM_Liquid_Tar");
+			bool distinct = w.Kind != f.Kind && f.Kind != m.Kind && m.Kind != t.Kind && w.Kind != t.Kind;
+			bool frozenOk = RM_FountainLookMath.ResolveRenderMode(true, true, 1f, -2f, w.FreezePointC) == FountainRenderMode.FrozenIce
+				&& RM_FountainLookMath.ResolveRenderMode(true, true, 1f, -20f, f.FreezePointC) == FountainRenderMode.AnimatedMotion;
+			bool fallbackOk = RM_FountainLookMath.ResolveRenderMode(true, false, 1f, 20f, w.FreezePointC) == FountainRenderMode.PaintedFallback;
+			return $"FOUNTAINLIQUIDS distinct={(distinct ? 1 : 0)} frozenOk={(frozenOk ? 1 : 0)} fallbackOk={(fallbackOk ? 1 : 0)}";
+		}
+	}
+}

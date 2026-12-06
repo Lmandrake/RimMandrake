@@ -165,6 +165,8 @@ SETTINGS = {
         "tankGaugeEnabled": True,   # tank_side_shows_fill_and_liquid (FlowWorks 0.2.0): sight glass / inset window fill gauge
         "liquidPickerEnabled": True,   # set_liquid_per_tank_and_outlet (FlowWorks 0.2.0): per-end liquid choice on shared pipe net
         "networkMonitorEnabled": True,   # monitor_opens_network_panel (FlowWorks 0.2.0): central monitor opens pipe network panel
+        "fountainEnabled": True,   # fountain_runs_and_returns (FlowWorks 0.2.0): pipe-fed fountain loop
+        "fountainMotionEnabled": True,   # fountain_liquid_reads_by_motion (FlowWorks 0.2.0): animated fountain motion vs painted fallback
     },
     # the flexible hose's section (moved from Gimme Some Slack at the hose port, 2026-10-11); Scribed with a `hose_` key prefix.
     # String fields (defaultLook) are not in this bool/float table; hoseSettingsImported is an internal flag.

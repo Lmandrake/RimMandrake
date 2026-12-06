@@ -1855,7 +1855,7 @@ TOGGLES_NOT_ON_FLOOR = ["rainPocketApproxEnabled", "blastsBreakPitCovers", "pitS
                         "pitLipMeleeDeniedEnabled", "pitSteppedReliefEnabled",
                         # FlowWorks 0.2.0 bars (table caught up 2026-12-05): their live reads are concept scenes
                         # (scene_reel_deployed, scene_drawbridge_shores, scene_canal_film_crops, scene_pipe_down_pit_wall, scene_dig_controls), not toggle chains
-                        "reelFeedHidesUnderArt", "cleanShores", "canalFilmEnabled", "buriedPipeEnabled", "unifiedDigControlsEnabled", "pipeFollowsPitEnabled", "poolIntakeEnabled", "pourSpreadEnabled", "rainCollectionEnabled", "tankGaugeEnabled", "liquidPickerEnabled", "networkMonitorEnabled"]
+                        "reelFeedHidesUnderArt", "cleanShores", "canalFilmEnabled", "buriedPipeEnabled", "unifiedDigControlsEnabled", "pipeFollowsPitEnabled", "poolIntakeEnabled", "pourSpreadEnabled", "rainCollectionEnabled", "tankGaugeEnabled", "liquidPickerEnabled", "networkMonitorEnabled", "fountainEnabled", "fountainMotionEnabled"]
 # KNOWN_GOOD_BUILD_SKIP_UNCHANGED_PASS (modcheck/gate.py): what these chains read beyond their code and the game. A chain
 # that shells out or reads files and declares nothing is never skipped by the known-good gate; a declaration must name
 # EVERYTHING the chain reads (it replaces the gate's read scan). The C# SelfTest: the sources it compiles and the runner

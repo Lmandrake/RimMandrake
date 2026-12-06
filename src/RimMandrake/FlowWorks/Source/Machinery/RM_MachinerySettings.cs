@@ -124,6 +124,12 @@ namespace RimMandrake.FlowWorks.Machinery
 		/// <summary>monitor_opens_network_panel (0.2.0): central network monitor building opens the pipe network stock/flow/choice panel.</summary>
 		public static bool networkMonitorEnabled = true;
 
+		/// <summary>fountain_runs_and_returns (0.2.0): pipe-fed fountains run, spill over V-notch, and return via ditch + intake.</summary>
+		public static bool fountainEnabled = true;
+
+		/// <summary>fountain_liquid_reads_by_motion (0.2.0): animated liquid-specific fountain motion; off uses painted 3-frame fallback.</summary>
+		public static bool fountainMotionEnabled = true;
+
 		private static List<string> disabledMachines = new List<string>();
 
 		// Shipped value of every public static bool/float/int/string setting above, read from the field initialisers.
@@ -204,6 +210,8 @@ namespace RimMandrake.FlowWorks.Machinery
 			Scribe_Values.Look(ref tankGaugeEnabled, "tankGaugeEnabled", true);
 			Scribe_Values.Look(ref liquidPickerEnabled, "liquidPickerEnabled", true);
 			Scribe_Values.Look(ref networkMonitorEnabled, "networkMonitorEnabled", true);
+			Scribe_Values.Look(ref fountainEnabled, "fountainEnabled", true);
+			Scribe_Values.Look(ref fountainMotionEnabled, "fountainMotionEnabled", true);
 			Scribe_Values.Look(ref pipePoleMaxSpan, "pipePoleMaxSpan", 12f);
 			Scribe_Values.Look(ref pipePoleSag, "pipePoleSag", 0.02f);
 			Scribe_Values.Look(ref litresPerFilth, "litresPerFilth", 400);
@@ -345,6 +353,10 @@ namespace RimMandrake.FlowWorks.Machinery
 				"On: tanks and outlets can choose a liquid so water and fuel stay apart on one network; an outlet waits if its liquid is absent. Off: largest-stock fallback.");
 			list.CheckboxLabeled("Central network monitor opens the pipe network panel", ref networkMonitorEnabled,
 				"On: placing a central monitor on a network unlocks the network stock, flow, and choice panel from the monitor or any connected part. Off: panel disabled.");
+			list.CheckboxLabeled("Pipe-fed fountains run and return liquid", ref fountainEnabled,
+				"On: fountain sculptures draw pumped liquid, rise with supply up to max head, and spill into a ditch or ground. Off: fountains stay dry.");
+			list.CheckboxLabeled("Fountain liquid reads by animated motion", ref fountainMotionEnabled,
+				"On: water, chemfuel, slime and tar each move by their own viscosity profile. Off: uses the painted fallback frames.");
 			bool linksWas = pipeLinksIntoMachines, fitWas = joinFittings, underWas = pipesUnderToCentre, varWas = pipeStraightVariants;
 			list.CheckboxLabeled("Pipes run right up to the tanks and machines they join (art only)", ref pipeLinksIntoMachines,
 				"On: a pipe beside a tank, pump or still draws its run on to the shared edge, so you can see it joins. Off: it ends in a cap short of it. Needs a restart to take effect if it was off at startup.");
