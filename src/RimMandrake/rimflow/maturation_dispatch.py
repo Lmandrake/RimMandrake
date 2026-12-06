@@ -2586,6 +2586,77 @@ def game_deploy_launch(cfg, st, row, kind, key, game, purpose, now, fx):
     return False
 
 
+# RIMMANDRAKE_RUN_PREFLIGHT_PROGRAM_WHEN_RECORD_NAMES_OLD_VERSION (design/specs/2026-12-06-preflight-own-unit/boundary.md):
+# Stage 2 of a newly opened version had no launcher, so its old record paused the mod. The one preflight program
+# (preflight.py) runs its offline tests, measured 43 s (Ignition 0.2.0) to over 12 min (GimmeSomeSlack 0.4.0) on
+# 2026-12-06: too long for the tick, so it runs in its own unit as the game deploy does, and the tick reads its result.
+PREFLIGHT_MAX_S = 6 * 3600  # the unit's hang guard: a hung test would keep the mod live for good; preflight.py guards each test at 3600 s and the longest whole run measured is minutes  # budget: class=call
+
+
+def preflight_dir():
+    d = os.path.join(sdir(), "preflight")
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def preflight_result(mod):
+    """-> the last preflight unit's result for mod (preflight_worker writes it), or None."""
+    r = _read(os.path.join(preflight_dir(), "%s.json" % mod), None)
+    return r if isinstance(r, dict) else None
+
+
+def preflight_unit(mod, seat="BENCH", now=None):
+    """Start `maturation_dispatch.py preflight-unit MOD` as its own transient user unit. -> (rc, text, unit)."""
+    unit = "rm-preflight-%s-%d" % (re.sub(r"[^a-z0-9]+", "-", mod.lower()).strip("-"), int(now or time.time()))
+    log = os.path.join(preflight_dir(), "%s.log" % mod)
+    argv = ["--user", "--quiet", "--collect", "-p", "RuntimeMaxSec=%d" % PREFLIGHT_MAX_S, "-p", "Nice=10",
+            "-p", "StandardOutput=append:" + log, "-p", "StandardError=append:" + log, "--working-directory", REPO,
+            "--setenv", "PATH=" + os.environ.get("PATH", "/usr/bin:/bin"), "--setenv", "RM_MATURATION_DISPATCH_DIR=" + sdir(),
+            "--", sys.executable, os.path.abspath(__file__), "preflight-unit", mod, "--seat", seat, "--unit", unit]
+    import control as C     # the one admission point (control.py)
+    try:
+        r = C.launch_unit(argv, {"family": "preflight", "unit": unit, "mod": mod}, capture_output=True, text=True,
+                          timeout=1800, stdin=subprocess.DEVNULL)  # budget: class=call
+    except (OSError, subprocess.SubprocessError) as e:
+        return 1, "systemd-run failed: %s: %s" % (type(e).__name__, e), None
+    if r.returncode:
+        return r.returncode, "systemd-run exit %d: %s" % (r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()), None
+    return 0, "STARTED %s: preflight.py run %s --write, zero tokens (log %s)" % (unit, mod, log), unit
+
+
+def preflight_worker(mod, unit, seat="BENCH", runner=subprocess.run, take=None, now=time.time):
+    """The unit's body: in a pool clone synced to origin/main, `preflight.py run MOD --write`, then land its
+    preflight.json. Its result is written for the tick (preflight_result). -> the result."""
+    import designer_stage as DS
+    res = {"mod": mod, "unit": unit, "at": now(), "state": "fail", "text": UNM, "sha": None}
+    rel = "design/concepts/%s/version/preflight.json" % mod
+    try:
+        clone, _ = (take or DH.take_clone)("RIMMANDRAKE_RUN_PREFLIGHT_%s" % re.sub(r"[^A-Z0-9]+", "_", mod.upper()))
+        res["clone"] = clone
+        r = runner([sys.executable, os.path.join("src", "RimMandrake", "rimflow", "preflight.py"), "run", mod, "--write"],
+                   cwd=clone, capture_output=True, text=True, stdin=subprocess.DEVNULL)  # bounded by the unit's RuntimeMaxSec
+        lines = [ln for ln in (r.stdout or "").strip().splitlines() if ln.strip()]
+        verdict = next((ln for ln in reversed(lines) if "verdict" in ln), None) or (lines[-1] if lines else "")
+        if r.returncode not in (0, 1):
+            res["text"] = "preflight.py exit %d, it could not look (nothing written): %s" % (
+                r.returncode, (verdict or (r.stderr or "").strip()[-400:]))
+        else:
+            p = runner([DS.LAND, "-m", "maturation: the preflight program reads %s (%s)" % (mod, verdict[:150]), rel],
+                       cwd=clone, capture_output=True, text=True, stdin=subprocess.DEVNULL,
+                       env=dict(os.environ, LAND_REPO=clone))  # bounded by the unit's RuntimeMaxSec
+            last = ((p.stdout or "").strip().splitlines() or [""])[-1]
+            m = re.search(r"PUBLISHED\s+([0-9a-f]{7,40})", p.stdout or "")
+            if p.returncode == 0 and m:
+                res.update(state="ok", sha=m.group(1), text="%s; %s" % (verdict, last))
+            else:
+                res["text"] = "land.sh exit %d: %s" % (p.returncode, ((p.stdout or "") + (p.stderr or "")).strip()[-400:])
+    except Exception as e:      # noqa: BLE001  the result says what failed; the tick reads it
+        res["text"] = "%s: %s" % (type(e).__name__, e)
+    res["end"] = now()
+    _write(os.path.join(preflight_dir(), "%s.json" % mod), res)
+    return res
+
+
 def cert_item_id(mod, test, known, kind="red"):
     """-> a rimflow name for the item owing red decider `test`: RIMMANDRAKE_GREEN_<MOD>_<TEST words>_RED_DECIDER (kind
     red_seen: RIMMANDRAKE_PROVE_<MOD>_<TEST words>_RED_SEEN_OWED; kind support, a red test that decides no bar:
@@ -6517,6 +6588,11 @@ def main(argv=None):
     for k in ("--game", "--kind", "--purpose", "--unit"):
         gu.add_argument(k, required=True)
     gu.add_argument("--seat", default="BENCH")
+    pu = sub.add_parser("preflight-unit", help="the preflight unit's body: preflight.py run MOD --write in a pool clone, "
+                                               "its record landed, the result written for the tick (zero tokens)")
+    pu.add_argument("mod")
+    pu.add_argument("--unit", required=True)
+    pu.add_argument("--seat", default="BENCH")
     pz = sub.add_parser("pause", help="pause the whole pipeline (or MOD): nothing starts until resume or --until; live "
                                       "runs finish unless --stop-live")
     pz.add_argument("mod", nargs="?", help="one mod only (default: every pipeline path)")
@@ -6575,6 +6651,10 @@ def main(argv=None):
         res = cert_rerun_worker(o.mod, o.key, o.unit)
         print(json.dumps(res, indent=1))
         return 1 if res.get("error") else 0
+    if o.cmd == "preflight-unit":
+        res = preflight_worker(o.mod, o.unit, seat=o.seat)
+        print(json.dumps(res, indent=1))
+        return 0 if res["state"] == "ok" else 1
     if o.cmd == "game-deploy":
         res = game_deploy_worker(o.mod, o.game, o.kind, o.purpose, o.unit, seat=o.seat)
         print(json.dumps(res, indent=1))

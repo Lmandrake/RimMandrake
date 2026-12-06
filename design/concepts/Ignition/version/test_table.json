@@ -586,7 +586,8 @@
         "build": "c74e68374b1bc424ff38",
         "command": "python3 -m unittest discover -s design/specs/2026-12-01-ignition-engine-proof/sim -q",
         "margins": []
-      }
+      },
+      "whole_why": "unittest discover runs the four test files of the engine-proof sim folder (test_candidates, test_embers, test_experiments, test_sim) as one proof of continuous physics; a test file added there joins the proof by its presence; preflight runs commands without a shell, so no narrower command can set the folder as the import root (measured 0.71 s)"
     },
     "T_KERNEL_AND_CENSUS": {
       "id": "T_KERNEL_AND_CENSUS",
@@ -612,7 +613,8 @@
         "build": "2de5e26d24ed8192f4db",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py",
         "margins": []
-      }
+      },
+      "whole_why": "selftest_ignition.py builds the C# SelfTest project from every Source/Kernel/*.cs and Source/SelfTest file by glob and runs the shipped rules; any file under Source/ that the build takes can change the result"
     },
     "T_SCENE_DECISIONS": {
       "id": "T_SCENE_DECISIONS",
@@ -638,7 +640,8 @@
         "build": "715e541e27f30776de5f",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py",
         "margins": []
-      }
+      },
+      "whole_why": "selftest_ignition_scenes.py reads every scenes/sc_*.py by glob (one module per scenes.json entry) and the dense dn_*.py modules; a scene added to the folder is in scope by its presence"
     },
     "embers/broad_fire_throws_farther_in_held_gale": {
       "id": "embers/broad_fire_throws_farther_in_held_gale",

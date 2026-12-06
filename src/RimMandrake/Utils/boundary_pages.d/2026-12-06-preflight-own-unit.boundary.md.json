@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-06-preflight-own-unit/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_maturation_autonomy.py"
+}

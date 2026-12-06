@@ -436,7 +436,8 @@ def stop_tickets(dst, s, items):
 
 
 # the pipeline's acts on a concept: one landing each (autodeploy: one deploy), no run, no slot
-ACTS = ("autolock", "autorepin", "autounblock", "autogameonly", "autovisit", "autodeploy", "autocard", "autoexit")
+ACTS = ("autolock", "autorepin", "autounblock", "autogameonly", "autovisit", "autodeploy", "autocard", "autoexit",
+        "autopreflight")
 ITEM_NAME = re.compile(r"\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+){3,}\b")
 
 
@@ -1060,6 +1061,8 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
             # the pipeline's lock (re-pin, lift) is an act, not a run: no slot; tried once (transient faults up to
             # launch_tries)
             x = (s.get("steward") or {}).get(row["steward_key"])
+            if row["aut"] == "autopreflight" and _preflight_unit_holds(row, x, root, fx):
+                continue
             if x and not (x.get("failed") and transient(x.get("failed")) and tries_left(cfg, row["mod"], x.get("tries"))):
                 row.update(decision="launch_failed", aut=None,
                            why=({"autolock": "the pipeline's 0.1.0 lock of %s was tried (%s) and VERSION.json still "
@@ -1075,6 +1078,8 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
                                  "autodeploy": "the pipeline's deploy of %s's walk build was tried (%s) and the walk "
                                                "folder still reads stale; ",
                                  "autoexit": "the program exit of %s was tried (%s) and the stage has not changed; ",
+                                 "autopreflight": "the preflight unit of %s ran (%s) and preflight.json still is not "
+                                                  "this version's; ",
                                  "autocard": "the program's completion of a card of %s was tried (%s) and the record "
                                              "still reads it open; "}[row["aut"]])
                            % (mod, str(x.get("failed") or x.get("landed") or "ended")) +
@@ -1812,6 +1817,12 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
         ok, why = M.read_preflight_exit(root, mod, ver)
         if ok:
             _autoexit(row, ver, "offline_build", why, (f.get("arrived") or {}).get(stage))
+        elif _preflight_owed(root, mod, ver, why):
+            # RIMMANDRAKE_RUN_PREFLIGHT_PROGRAM_WHEN_RECORD_NAMES_OLD_VERSION: no record of this version yet, so the
+            # one preflight program runs in its own unit (zero tokens); its record is read on a later tick
+            row.update(aut="autopreflight", decision="autopreflight", need=None,
+                       steward_key="%s|preflight|autopreflight" % ver,
+                       why="%s: the program runs `preflight.py run %s --write` in its own unit" % (why, mod))
         else:
             row.update(decision="blocked", why=why, need=why)
         return
@@ -1879,6 +1890,47 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
         _steward(row, dec, key, row.get("why"), row.get("need") or row.get("why"))
         if after:
             row["road_back_after"] = after
+
+
+def _preflight_owed(root, mod, ver, why):
+    """-> True when Stage 2 holds no preflight record of this version (absent, unreadable or another version's) and
+    VERSION.json reads this version, locked: then the preflight program is owed, not a hand."""
+    if not str(why).startswith("preflight.json for "):
+        return False
+    v, _ = M.read_json(root, mod, "version/VERSION.json")
+    return isinstance(v, dict) and str(v.get("version")) == str(ver) and bool(M.design_version_locked(root, v))
+
+
+def _preflight_unit_holds(row, x, root, fx):
+    """The preflight act's own wait. -> True (the row says live or settling) while its unit runs, or when the unit
+    landed a commit that this tree does not hold yet; False when the act is to be tried or read as tried."""
+    import maturation_dispatch as MD
+    unit = (x or {}).get("unit")
+    if not unit or (x or {}).get("failed"):
+        return False
+    if (fx.get("unit_active") or MD.unit_active)(unit) is not False:
+        row.update(decision="live", aut=None, waits_on="%s (zero-token preflight)" % unit,
+                   why="the preflight unit %s runs preflight.py for %s" % (unit, row["mod"]))
+        return True
+    res = (fx.get("preflight_result") or MD.preflight_result)(row["mod"]) or {}
+    mine = res.get("unit") == unit
+    x["landed"] = res.get("text") if mine else "the unit ended and left no result"
+    if not (mine and res.get("state") == "ok"):
+        x["failed"] = x["landed"]       # a transient fault (a lock at landing) is tried again within launch_tries
+    sha = res.get("sha") if mine and res.get("state") == "ok" else None
+    if sha and not (fx.get("tree_holds") or _tree_holds)(root, sha):
+        row.update(decision="settling", aut=None, why="the preflight unit landed %s; this tree has not synced it yet"
+                   % sha)
+        return True
+    return False
+
+
+def _tree_holds(root, sha):
+    try:
+        return subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor", sha, "HEAD"], capture_output=True,
+                              timeout=60).returncode == 0       # budget: class=call
+    except (OSError, subprocess.SubprocessError):
+        return True     # could not look: read the record as it is
 
 
 def _autoexit(row, ver, to, why, arrival=None):
@@ -2793,6 +2845,15 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                     "item": None, "unit": None, "at": now, "failed": None, "landed": text,
                     "tries": int((row.get("retry_of") or {}).get("tries") or 0) + 1}
                 row.update(decision="launched", why="the program read %s's exit: %s" % (row["mod"], text))
+                continue
+            if row["aut"] == "autopreflight":    # RIMMANDRAKE_RUN_PREFLIGHT_PROGRAM_WHEN_RECORD_NAMES_OLD_VERSION
+                rc, text, unit = (fx.get("preflight_unit") or MD.preflight_unit)(row["mod"], cfg.get("seat", "BENCH"))
+                unit = unit if rc == 0 else None
+                st["mods"][row["mod"]].setdefault("steward", {})[row["steward_key"]] = {
+                    "item": None, "unit": unit, "at": now, "failed": None if unit else text, "landed": None,
+                    "tries": int((row.get("retry_of") or {}).get("tries") or 0) + 1}
+                row.update(decision="live" if unit else "launch_failed", aut=None, waits_on=unit,
+                           why="the pipeline runs %s's preflight in its own unit: %s" % (row["mod"], text))
                 continue
             if row["aut"] == "autocard":     # RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT: no steward run
                 text = fx.get("autocard", card_and_land)(root, row["mod"], row["card"], row.get("card_to"),

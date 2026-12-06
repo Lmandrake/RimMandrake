@@ -74,6 +74,8 @@ class World:
         self.card_states = {}   # {mod: report_cards states} planted for the walk brief's card check
         self.program_exits = []
         self.carded = []        # the program's card completions (the act autocard: report_cards.py)
+        self.preflights = []    # preflight units started (the act autopreflight)
+        self.pf_active, self.pf_result, self.pf_tree = None, None, True
 
     def fx(self):
         def autolock(root, mod, now=None):
@@ -125,7 +127,11 @@ class World:
                 "discovered": lambda: self.found, "seed": seed, "card": self.cards.append,
                 "page": lambda: type("R", (), {"returncode": 0})(),
                 # the tick's repair launcher: it repairs a form refusal in place (form_fault route 1)
-                "repair_launch": lambda *a, **k: (True, "fixture: repaired in place", None)}
+                "repair_launch": lambda *a, **k: (True, "fixture: repaired in place", None),
+                "preflight_unit": lambda mod, seat: (self.preflights.append(mod), (
+                    0, "STARTED rm-preflight-fake", "rm-preflight-fake-%d" % len(self.preflights)))[1],
+                "unit_active": lambda u: self.pf_active, "preflight_result": lambda m: self.pf_result,
+                "tree_holds": lambda root, sha: self.pf_tree}
 
 
 def run(world, mods, root, now=CLOCK, cfg=None):
@@ -845,6 +851,73 @@ def worked_after_checks(root):
            g("P").get("decision"), len(acts())))
 
 
+def preflight_unit_checks(root):
+    """RIMMANDRAKE_RUN_PREFLIGHT_PROGRAM_WHEN_RECORD_NAMES_OLD_VERSION: a newly opened version at Stage 2 whose
+    preflight.json is the old version's starts the preflight program in its own unit, never a pause. Measured
+    2026-12-06 00:46 PST: GimmeSomeSlack 0.4.0 read PAUSED 'preflight.json for 0.4.0: another version' and Ignition
+    0.2.0 waited on the same record, with `preflight.py` built and nothing to launch it."""
+    vd = os.path.join(root, "design", "concepts", "PF", "version")
+    os.makedirs(vd, exist_ok=True)
+
+    def put(name, obj):
+        with open(os.path.join(vd, name), "w") as f:
+            json.dump(obj, f)
+    put("VERSION.json", {"mod": "PF", "version": "0.2.0", "state": "locked", "locked_by": "owner"})
+    put("preflight.json", {"mod": "PF", "version": "0.1.0", "verdict": "pass"})
+    facts = lambda: {"mod": "PF", "stage": "preflight", "version": "0.2.0", "live_units": [],   # noqa: E731
+                     "owed": "steward", "exit": {"state": "not_met", "why": ["-"]}}
+    fresh_state()
+    w = World({"PF": facts()})
+    _, g = run(w, ["PF"], root)
+    ok(w.preflights == ["PF"] and g("PF").get("klass") != "paused" and not w.launched,
+       "preflight unit 1 (an-old-record-starts-the-preflight-unit): an old version's record starts the preflight unit, no steward, no pause (read %s/%s: %s)" % (
+           g("PF").get("klass"), g("PF").get("decision"), str(g("PF").get("status"))[:120]))
+    w.pf_active = True
+    _, g = run(w, ["PF"], root, now=CLOCK + 600)
+    ok(w.preflights == ["PF"] and g("PF").get("decision") == "live" and g("PF").get("klass") != "paused",
+       "preflight unit 2 (the-mod-reads-live-while-the-unit-runs): while its unit runs the mod is live and no second unit starts (read %s/%s)" % (
+           g("PF").get("klass"), g("PF").get("decision")))
+    w.pf_active, w.pf_tree = False, False
+    w.pf_result = {"unit": "rm-preflight-fake-1", "state": "ok", "sha": "abc1234", "text": "landed"}
+    _, g = run(w, ["PF"], root, now=CLOCK + 1200)
+    ok(w.preflights == ["PF"] and g("PF").get("decision") == "settling",
+       "preflight unit 3 (an-unsynced-landing-reads-settling): a landing this tree has not synced reads settling, never a pause (read %s/%s)" % (
+           g("PF").get("klass"), g("PF").get("decision")))
+    w.pf_tree = True
+    put("preflight.json", {"mod": "PF", "version": "0.2.0", "verdict": "pass"})
+    _, g = run(w, ["PF"], root, now=CLOCK + 1800)
+    ok(w.preflights == ["PF"] and ("PF", "preflight", "offline_build") in w.program_exits,
+       "preflight unit 4 (the-landed-record-is-read-and-moves-the-mod): the landed record of this version is read and the program exit moves it (read %s/%s)" % (
+           g("PF").get("klass"), g("PF").get("decision")))
+    # a unit that ended with a failure and left the old record: read as tried, PAUSED with its text, no third unit
+    put("preflight.json", {"mod": "PF", "version": "0.1.0", "verdict": "pass"})
+    fresh_state()
+    w = World({"PF": facts()})
+    run(w, ["PF"], root)
+    w.pf_active, w.pf_result = False, {"unit": "rm-preflight-fake-1", "state": "fail", "text": "preflight.py exit 2"}
+    _, g = run(w, ["PF"], root, now=CLOCK + 600)
+    ok(w.preflights == ["PF"] and g("PF").get("klass") != "launch" and "preflight.py exit 2" in str(g("PF").get("status")),
+       "preflight unit 5 (a-failed-unit-is-read-as-tried): an ended unit that failed reads as tried (its repair route) with its own text "
+       "and starts no second unit (read "
+       "%s: %s)" % (g("PF").get("klass"), str(g("PF").get("status"))[:160]))
+    # an unlocked VERSION.json is no owed preflight: the record's refusal stands, nothing starts
+    put("VERSION.json", {"mod": "PF", "version": "0.2.0", "state": "draft"})
+    fresh_state()
+    w = World({"PF": facts()})
+    _, g = run(w, ["PF"], root)
+    ok(not w.preflights and g("PF").get("decision") == "blocked",
+       "preflight unit 6 (an-unlocked-version-starts-nothing): an unlocked version starts no preflight unit (read %s)" % g("PF").get("decision"))
+
+
+# the promises of design/specs/2026-12-06-preflight-own-unit/boundary.md: one staged sequence holds all six checks
+t_an_old_record_starts_the_preflight_unit = preflight_unit_checks
+t_the_mod_reads_live_while_the_unit_runs = preflight_unit_checks
+t_an_unsynced_landing_reads_settling = preflight_unit_checks
+t_the_landed_record_is_read_and_moves_the_mod = preflight_unit_checks
+t_a_failed_unit_is_read_as_tried = preflight_unit_checks
+t_an_unlocked_version_starts_nothing = preflight_unit_checks
+
+
 def rearrival_checks(root):
     """A preflight or walk-brief state with no recorded inputs starts no reader."""
     for stage in ("pre_human", "preflight"):
@@ -1107,6 +1180,7 @@ def main():
         exam_gate_checks(root)
         worked_after_checks(root)
         rearrival_checks(root)
+        preflight_unit_checks(root)
         designer_lock_checks(root)
         launch_retry_checks(root)
         live_steward_checks(root)
