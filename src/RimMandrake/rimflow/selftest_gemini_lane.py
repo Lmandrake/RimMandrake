@@ -107,6 +107,7 @@ def t_agy_claude_model_is_admitted_and_booked_to_its_own_pool():
     import run_gemini_job as RGJ
     import whole_jobs as WJ
     import work_router as WR
+    import test_process
 
     # (1) Door 1: gemini_lane.usable_model and gemini_lane.run
     for listed_claude in ("claude-opus-5-5-low", "claude-opus-5-5-medium", "claude-opus-5-5-high",
@@ -130,7 +131,16 @@ def t_agy_claude_model_is_admitted_and_booked_to_its_own_pool():
     )
     parsed = GL.parse_agy_models(sample_models)
     assert {"gemini-4-neon-high", "claude-opus-5-5-high", "claude-opus-5-6-high"} == parsed, parsed
-    assert GL.usable_model("claude-opus-5-6-high", listed=parsed)
+    new_model = "claude-opus-5-6-high"
+    assert new_model not in GL.KNOWN_MODELS
+    assert GL.usable_model(new_model, listed=parsed)
+
+    @contextlib.contextmanager
+    def live_listing(models):
+        with patch.object(test_process, "under_test", return_value=False), \
+                patch.dict(os.environ, {test_process.DOOR_MARK: ""}), \
+                patch.object(GL, "listed_models", return_value=models) as listed:
+            yield listed
     assert not GL.usable_model("gemini-pro-orchestrator-neon", listed=parsed)
     assert not GL.usable_model("claude-opus-5-5-low", listed=parsed)
 
@@ -195,20 +205,29 @@ def t_agy_claude_model_is_admitted_and_booked_to_its_own_pool():
         (job / "prompt.md").write_text("Own {item} in {clone}.".replace("{item}", "TEST_ITEM"), encoding="utf-8")
         (job / "cwd.txt").write_text(str(clone) + "\n", encoding="utf-8")
         (job / "DONE.md").touch()
-        (job / "model.txt").write_text("claude-opus-5-5-high\n", encoding="utf-8")
+        (job / "model.txt").write_text(new_model + "\n", encoding="utf-8")
         seen_argv = []
 
         def fake_job_run(argv, **kwargs):
             seen_argv.append(argv)
             return CompletedProcess(argv, 0)
 
-        with patch.object(RGJ, "AGY", sys.executable), \
+        with live_listing(parsed) as listed, patch.object(RGJ, "AGY", sys.executable), \
                 patch.object(RGJ.subprocess, "run", side_effect=fake_job_run), \
                 contextlib.redirect_stdout(io.StringIO()):
             job_res = RGJ.run(str(job))
-        assert job_res["ok"] and job_res["model"] == "claude-opus-5-5-high", job_res
-        assert job_res["account"] == GL.CLAUDE_POOL, job_res
-        assert seen_argv and seen_argv[0][seen_argv[0].index("--model") + 1] == "claude-opus-5-5-high"
+            assert job_res["ok"] and job_res["model"] == new_model, job_res
+            assert job_res["account"] == GL.CLAUDE_POOL, job_res
+            assert seen_argv and seen_argv[0][seen_argv[0].index("--model") + 1] == new_model
+
+            listed.return_value = parsed - {new_model}
+            seen_argv.clear()
+            try:
+                RGJ.run(str(job))
+            except ValueError:
+                assert not seen_argv, seen_argv
+            else:
+                raise AssertionError(f"model.txt admitted delisted model {new_model!r}")
 
         for bad_model in ("claude-opus", "gemini-pro-orchestrator", "unknown-model"):
             (job / "model.txt").write_text(bad_model + "\n", encoding="utf-8")
@@ -229,11 +248,15 @@ def t_agy_claude_model_is_admitted_and_booked_to_its_own_pool():
                 patch.object(CL, "hand_facts", return_value=facts), \
                 patch.object(WR, "ticket_is_published", return_value=True), \
                 patch.object(WJ, "local_host", return_value=WR.ARCH):
-            buf = io.StringIO()
-            with contextlib.redirect_stdout(buf):
-                rc = WR.main(["send", "BRIDGE_PROOF", "--provider", "gemini",
-                              "--model", "claude-opus-5-5-high", "--host", WR.ARCH, "--dry-run"])
-            assert rc == 0 and json.loads(buf.getvalue())["decision"] == "admissible", (rc, buf.getvalue())
+            argv = ["send", "BRIDGE_PROOF", "--provider", "gemini",
+                    "--model", new_model, "--host", WR.ARCH, "--dry-run"]
+            with live_listing(parsed) as listed:
+                for expected_rc, decision in ((0, "admissible"), (4, "refused")):
+                    buf = io.StringIO()
+                    with contextlib.redirect_stdout(buf):
+                        rc = WR.main(argv)
+                    assert (rc, json.loads(buf.getvalue())["decision"]) == (expected_rc, decision), (rc, buf.getvalue())
+                    listed.return_value = parsed - {new_model}
 
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
