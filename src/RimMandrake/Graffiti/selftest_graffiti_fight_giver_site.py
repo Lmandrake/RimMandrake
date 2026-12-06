@@ -9,10 +9,11 @@ hands out the job, so the giver probe passed while play could never show the con
 The painter was drafted because its own joy painting went over the staged mockery, and a grudge whose mark is gone is dropped
 (GraffitiSocial.GrudgeOf); after 20000 ticks the free subject also painted over the mockery. So painting stays off for the run.
 
-The fake game below models only those three rules of the mod and runs the real chain (dn_social_wall.scene_fight_giver) on it:
+The fake game below models those rules of the mod and runs the real chain (dn_social_wall.scene_fight_giver) on it:
   F1  a confrontation starts only while the painter is undrafted and the mockery stands (JobDriver_ConfrontPainter's FailOn);
   F2  an undrafted pawn with painting on paints over the mockery at its first free moment, and the grudge drops with the mark;
   F3  a drafted subject never answers.
+  F4  the giver and the bounded run can act only once the staged grudge is due.
 A1  the bounded run sees the free subject confront the painter (red on the parent: the painter stays drafted, F1).
 A2  the painter is undrafted for the bounded run, and painting is off while it is free (red for a repair that only undrafts, F2).
 A3  painting is switched back on at the end of the run.
@@ -48,7 +49,7 @@ def load_scene(path):
 
 
 class Game(object):
-    """The three rules of the mod that the bounded run reads (F1..F3), and nothing else."""
+    """The rules of the mod that the bounded run reads (F1..F4)."""
 
     def __init__(self, painter):
         self.painter = painter
@@ -56,11 +57,16 @@ class Game(object):
         self.settings = {"paintingEnabled": True, "socialEnabled": True}
         self.mockery_standing = True
         self.free = None
+        self.grudge_due = {}
         self.story, self.playlog = [], []
         self.area_skip = False
         self.painter_free_ticks = 0
         self.painted_while_painter_free = False
         self.ticks = 0
+
+    def grudge_ready(self, nick):
+        due = self.grudge_due.get(nick)
+        return self.mockery_standing and due is not None and self.ticks >= due
 
     def wait(self, n):
         self.ticks += n
@@ -72,7 +78,7 @@ class Game(object):
             self.mockery_standing = False
             if free_painter:
                 self.painted_while_painter_free = True
-        if (self.free and not self.drafted.get(self.free, False) and free_painter and self.mockery_standing   # F1, F3
+        if (self.free and not self.drafted.get(self.free, False) and free_painter and self.grudge_ready(self.free)   # F1, F3, F4
                 and self.settings["socialEnabled"] and not any(" confronts " in s for s in self.story)):
             self.story.append("[t%d] %s confronts %s: over the mockery" % (self.ticks, self.free, self.painter))
             self.playlog.append("%s confronted %s about what %s painted about %s" % (self.free, self.painter, self.painter, self.free))
@@ -129,6 +135,7 @@ def patch(mod, game, t):
         nick = tag + "0"                              # validation._stage_pick: the subject held drafted, the painter drafted after its order
         game.drafted[nick] = True
         game.drafted[painter_] = True
+        game.grudge_due[nick] = game.ticks + 1200  # longest documented grudge delay
         if tag == "GrfGFr":
             game.free = nick
         return nick, "mark-" + nick, {"x": cells[0][0], "z": cells[0][1]}, [(nick, want)]
@@ -145,7 +152,7 @@ def patch(mod, game, t):
 
     def probe_line(_t, typ, method, args, head):      # RM_GraffitiSocialProof.Give, the giver read with the grudge due
         nick = args
-        if not game.settings["socialEnabled"] or not nick.startswith("GrfG"):
+        if not game.settings["socialEnabled"] or not game.grudge_ready(nick):
             return "GIVE %s job none target - mark - drafted %s area -" % (nick, game.drafted.get(nick, False))
         if game.drafted.get(nick, False):
             return "GIVE %s job none target - mark - drafted True area -" % nick

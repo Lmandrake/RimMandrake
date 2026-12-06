@@ -355,6 +355,9 @@ def scene_answer_wall(t):
             if t._guard() and want in picked:
                 nick, mid, m = picked[want]
                 cell = (m["x"], m["z"])
+                if want == "Reply":
+                    _story(t, acc)
+                    reply_start = len(acc)
                 if want == "Confront":
                     # _stage_pick holds the painter drafted between its orders; a confrontation is a fight between two free pawns
                     t.bridge_call("jawa/set_draft", pawnId=painter, drafted=False)
@@ -371,9 +374,18 @@ def scene_answer_wall(t):
                         line = _mark_line(t, cell)
                         done = line and " DEFACED" in line and [l for l in acc if (" %s crossed out " % nick) in l]
                     elif want == "Reply":
-                        mine = [ln for ln in _marks_by(t, nick)]
-                        near = [ln for ln in mine if abs(int(re.match(r"\((-?\d+)", ln).group(1)) - cell[0]) <= 6]
-                        done = near
+                        done = []
+                        for ln in _marks_by(t, nick):
+                            mark = re.match(r"(\((-?\d+), 0, (-?\d+)\)) (\S+) ", ln)
+                            if not mark or " LASTWORD " not in ln or (" about %s " % painter) not in ln:
+                                continue
+                            pos, mx, mz, kind = mark.groups()
+                            # The staged wall's south face is one row. The reply job searches within seven cells.
+                            if int(mz) != cell[1] or abs(int(mx) - cell[0]) > 7:
+                                continue
+                            painted = " %s painted %s@%s (" % (nick, kind, pos)
+                            if any(painted in event and event.endswith(" about " + painter) for event in acc[reply_start:]):
+                                done.append(ln)
                     else:
                         done = [l for l in acc if (" %s confronts %s:" % (nick, painter)) in l]
                 if t._guard():
