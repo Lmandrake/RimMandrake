@@ -8,7 +8,7 @@ The top part, **the mod as it stands**, is rewritten at every stage change and s
 
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`). Code exists:
   `src/RimMandrake/ExplosiveKnockback/`.
-- **Stage now:** Version passed on his word, since 2026-11-26 9:35 AM PST (`version/stage_record.json`).
+- **Stage now:** Stage 2, preflight, since 2026-12-06 12:55 AM PST (`version/stage_record.json`).
 - **Bars:** 59 (30 inventory rows of `record.json` + 29 leaves of `tree.json`). The test-and-stage table is
   `version/test_table.json` (read view `version/test_table.md`).
 - **Measured 2026-11-14 12:45 PST:** 53 of 59 bars have at least one test that runs today; 47 have every deciding test
@@ -588,4 +588,12 @@ answer the locked bar, his recorded words or the shipped code already gives; no 
 - Owner said: OWNER:1795714498917797906
 - Was, "Stage now": - **Stage now:** Stage 8, his live walk, since 2026-11-26 6:44 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-26 6:44 AM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-06 12:55 AM PST, version change: 0.2.0 to 0.3.0 (by BENCH)
+
+- Why: Explosive Knockback 0.3.0 opened on his scope card OWNER:1796542557322476758 (Handoff now, wave next)
+- The 0.2.0 record (at Version passed (Passed)) is kept as `version/stage_record_0.2.0.json`.
+- Its numbered evidence (7 cycle, visit and arrival paths) is set aside in `version/previous/0.2.0`: `version/blind_challenge/cycle_1`, `version/blind_challenge/cycle_2`, `version/in_game/early_rows.jsonl`, `version/in_game/visit_1`, `version/in_game/visit_2`, `version/in_game/visit_3`, `version/walk_brief/arrival_1.md`.
+- Was, "Stage now": - **Stage now:** Version passed on his word, since 2026-11-26 9:35 AM PST (`version/stage_record.json`).
 - Record: `version/stage_record.json`.

@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "5d7c1563b17bc4ef82bff7e26072e832693795b078018a85a9041b8868744fb3",
+  "body_sha256": "2a1605dbd84f8e8e2084650061c42b49cb23f7e72dad4401986022c510c56914",
   "reducer": 1,
   "shards": {
-   "BACKFILL": 348917,
-   "DISPATCH": 56675,
+   "BACKFILL": 351426,
+   "DISPATCH": 57091,
    "HOLDER.run-1794813483": 1382,
    "HOLDER.run-1794824768": 1788,
    "HOLDER.run-1794830532": 2304,
@@ -257,28 +257,16 @@
     "ts": "2026-11-26T01:26:10Z",
     "verdict": null
    },
-   "bar:blast_show_smoke": {
-    "status": "locked",
-    "text": "locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-11-25T00:32:13Z): inventory bar, from record.json, proves at stage 6",
-    "ts": "2026-11-26T01:26:10Z",
-    "verdict": null
-   },
-   "bar:blast_show_soot_on_pawns": {
-    "status": "locked",
-    "text": "locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-11-25T00:32:13Z): inventory bar, from record.json, proves at stage 6",
-    "ts": "2026-11-26T01:26:10Z",
-    "verdict": null
-   },
-   "bar:blast_show_soot_on_things": {
-    "status": "locked",
-    "text": "locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-11-25T00:32:13Z): inventory bar, from record.json, proves at stage 6",
-    "ts": "2026-11-26T01:26:10Z",
-    "verdict": null
-   },
    "bar:blast_show_switches_off_clean": {
     "status": "locked",
     "text": "locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-11-25T00:32:13Z): inventory bar, from record.json, proves at stage 6",
     "ts": "2026-11-26T01:26:10Z",
+    "verdict": null
+   },
+   "bar:blast_smoke_and_soot_are_ignitions": {
+    "status": "locked",
+    "text": "locked for 0.3.0 in version/locked_bars.json (record 3 of 2026-12-06T08:55:17Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:55:17Z",
     "verdict": null
    },
    "bar:carried_thing_own_arc": {
@@ -539,6 +527,12 @@
     "ts": "2026-11-16T06:51:51Z",
     "verdict": "PASS"
    },
+   "bar:landing_impact_survives_reload": {
+    "status": "locked",
+    "text": "locked for 0.3.0 in version/locked_bars.json (record 3 of 2026-12-06T08:55:17Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:55:17Z",
+    "verdict": null
+   },
    "bar:no_careless_fall": {
     "status": "locked",
     "text": "experience bar from tree.json, proves at stage 6",
@@ -651,6 +645,26 @@
     "status": "locked",
     "text": "experience bar from tree.json, proves at stage 6",
     "ts": "2026-11-16T06:51:51Z",
+    "verdict": null
+   }
+  },
+  "bars_deferred": {
+   "bar:blast_show_smoke": {
+    "status": "deferred",
+    "text": "not among the 72 bars version/locked_bars.json records for 0.3.0 (record 3 of 2026-12-06T08:55:17Z): out of this version",
+    "ts": "2026-12-06T08:55:17Z",
+    "verdict": null
+   },
+   "bar:blast_show_soot_on_pawns": {
+    "status": "deferred",
+    "text": "not among the 72 bars version/locked_bars.json records for 0.3.0 (record 3 of 2026-12-06T08:55:17Z): out of this version",
+    "ts": "2026-12-06T08:55:17Z",
+    "verdict": null
+   },
+   "bar:blast_show_soot_on_things": {
+    "status": "deferred",
+    "text": "not among the 72 bars version/locked_bars.json records for 0.3.0 (record 3 of 2026-12-06T08:55:17Z): out of this version",
+    "ts": "2026-12-06T08:55:17Z",
     "verdict": null
    }
   },
@@ -974,7 +988,7 @@
     "ts": "2026-11-16T06:51:51Z"
    }
   },
-  "events": 808,
+  "events": 814,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -4216,6 +4230,6 @@
     "where": "design/concepts/ExplosiveKnockback/version/in_game/visit_1/screenshots/jolt_*.jpg"
    }
   },
-  "version": "0.2.0"
+  "version": "0.3.0"
  }
 }

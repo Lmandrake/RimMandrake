@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "mod": "ExplosiveKnockback",
- "version": "0.2.0",
- "locked_from_commit": "c276d1b00edd3cab66fde8babf6a02a29a56d113",
+ "version": "0.3.0",
+ "locked_from_commit": "151e1184cb88ffd5529aae7951946a9ae1804f12",
  "ids": [
   "inv_kernel",
   "inv_hook",
@@ -39,15 +39,14 @@
   "blast_show_fire_and_flash",
   "blast_show_screen_shake",
   "blast_show_air_ripple",
-  "blast_show_smoke",
   "blast_show_crater_scar",
-  "blast_show_soot_on_things",
-  "blast_show_soot_on_pawns",
   "blast_show_scales_with_damage",
   "blast_show_switches_off_clean",
   "gas_shoves_pawn_on_pit_cover",
   "no_impact_without_contact",
   "rebound_goes_shorter",
+  "landing_impact_survives_reload",
+  "blast_smoke_and_soot_are_ignitions",
   "people_thrown_three_cells",
   "pawn_flight_arc",
   "the_spared",
@@ -98,6 +97,20 @@
    "added": [],
    "removed": [],
    "count": 73
+  },
+  {
+   "at": "2026-12-06T08:55:17Z",
+   "by": "BENCH",
+   "why": "Explosive Knockback 0.3.0 locked on OWNER:1796542557322476758: 70 kept, 2 new, 3 moved to Ignition 0.2.0 (72 total)",
+   "how": "required_ids at locked_from_commit 151e1184cb88ffd5529aae7951946a9ae1804f12 (75), less bars_moved_to_next_version (0), plus bars_added_after_lock (0)",
+   "source": "OWNER:1796542557322476758",
+   "added": [],
+   "removed": [
+    "blast_show_smoke",
+    "blast_show_soot_on_things",
+    "blast_show_soot_on_pawns"
+   ],
+   "count": 72
   }
  ]
 }
