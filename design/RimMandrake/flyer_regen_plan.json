@@ -127,9 +127,9 @@
    "frames": "8"
   },
   "RM_FireHawk": {
-   "tier": 0,
-   "item": "",
-   "flipbook": "locked",
+   "tier": 2,
+   "item": "FLYER_TIER_TWO_REBUILD_KEPT_NEW_WINGS",
+   "flipbook": "unannotated",
    "sets": [
     "FireHawk"
    ],

@@ -1,0 +1,126 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "item": "FLIER_FRAMES_AUDIT_BODY_NOT_WING_EXTREMES",
+ "brief": "design/RimMandrake/art_judge_brief.md@b3b99b07d3",
+ "test": "I have a simple test for you that you can do yourself. Draw a line through the eyes of each of these pictures, and then another line between their shoulders. Those lines should be level, not moving up and down with wing flaps. (owner 2026-10-20; rule: \"Their bodies should be kept static while the wings flap.\")",
+ "evidence": "/mnt/d/ClaudeWork/rimmandrake/scratch/flier_lines_2026-12-05/final/",
+ "own_measurement": "/mnt/d/ClaudeWork/rimmandrake/scratch/flier_judge_2026-12-05/tools/shift.py, /mnt/d/ClaudeWork/rimmandrake/scratch/flier_judge_2026-12-05/shift.txt, /mnt/d/ClaudeWork/rimmandrake/scratch/flier_judge_2026-12-05/diffmap_all.png",
+ "verdicts": [
+  {
+   "set": "Sketto",
+   "facing": "north",
+   "verdict": "LEVEL",
+   "evidence": "4 frames: eye and shoulder patches bit-identical to master in every frame (best shift 0,0; mean diff 0.00); diff map shows only wing pixels change; overlay lines unchanged. Eye line is a head-reference proxy (eyes hidden from behind)."
+  },
+  {
+   "set": "Sketto",
+   "facing": "east",
+   "verdict": "LEVEL",
+   "evidence": "4 frames: eye and shoulder patches bit-identical to master in every frame (best shift 0,0; mean diff 0.00); diff map shows only wing pixels change; overlay lines unchanged. Both lines are proxies (eye + snout; chest front + underside)."
+  },
+  {
+   "set": "Sketto",
+   "facing": "south",
+   "verdict": "LEVEL",
+   "evidence": "4 frames: eye and shoulder patches bit-identical to master in every frame (best shift 0,0; mean diff 0.00); diff map shows only wing pixels change; overlay lines unchanged."
+  },
+  {
+   "set": "PekoPeko_f",
+   "facing": "north",
+   "verdict": "LEVEL",
+   "evidence": "4 frames: eye and shoulder patches bit-identical to master in every frame (best shift 0,0; mean diff 0.00); diff map shows only wing pixels change; overlay lines unchanged. Eye line is a head-reference proxy (eyes hidden from behind)."
+  },
+  {
+   "set": "PekoPeko_f",
+   "facing": "east",
+   "verdict": "LEVEL",
+   "evidence": "4 frames: eye and shoulder patches bit-identical to master in every frame (best shift 0,0; mean diff 0.00); diff map shows only wing pixels change; overlay lines unchanged. Both lines are proxies (eye + snout; chest front + underside)."
+  },
+  {
+   "set": "PekoPeko_f",
+   "facing": "south",
+   "verdict": "LEVEL",
+   "evidence": "4 frames: eye and shoulder patches bit-identical to master in every frame (best shift 0,0; mean diff 0.00); diff map shows only wing pixels change; overlay lines unchanged. The eye line has a constant drawn tilt of -2.7 deg (1 px), the same in every frame (head drawn slightly turned); it does not move with the flap - polish, not a flaw."
+  },
+  {
+   "set": "FireHawk",
+   "facing": "north",
+   "verdict": "LEVEL",
+   "evidence": "5 frames: eye and shoulder patches bit-identical to master in every frame (best shift 0,0; mean diff 0.00); diff map shows only wing pixels change; overlay lines unchanged. Eye line is a head-reference proxy (eyes hidden from behind)."
+  },
+  {
+   "set": "FireHawk",
+   "facing": "east",
+   "verdict": "MOVING",
+   "evidence": "Frames 1, 3 and 5 are whole redrawn pictures (0 body pixels shared across all 5 frames; frames 2 and 4 are bit-identical). Eye line holds: eye row the same within ~1 px, eye ~1 px left in odd frames, head top/bottom rows within 1-2 px. Shoulder (chest) line moves: chest underside at x=210 is row 164 in frames 2/4 but 156 in f1 and 157 in f5 (~7-8 px up); at x=200 row 166 vs 160; legs/talons ride higher with the up-stroke; f3 chest hidden by the down wing. Tool: shoulder dy -5.5 to -7.9 px, +2.4 to +4.3 deg. Body does not stay static while wings flap. Evidence: /mnt/d/ClaudeWork/rimmandrake/scratch/flier_judge_2026-12-05/firehawk_east_body.png, /mnt/d/ClaudeWork/rimmandrake/scratch/flier_judge_2026-12-05/firehawk_east_head.png"
+  },
+  {
+   "set": "FireHawk",
+   "facing": "south",
+   "verdict": "LEVEL",
+   "evidence": "5 frames: eye and shoulder patches bit-identical to master in every frame (best shift 0,0; mean diff 0.00); diff map shows only wing pixels change; overlay lines unchanged."
+  },
+  {
+   "set": "Uvak",
+   "facing": "north",
+   "verdict": "LEVEL",
+   "evidence": "8 frames: eye and shoulder patches bit-identical to master in every frame (best shift 0,0; mean diff 0.00); diff map shows only wing pixels change; overlay lines unchanged. Eye line is a head-reference proxy (eyes hidden from behind)."
+  },
+  {
+   "set": "Uvak",
+   "facing": "east",
+   "verdict": "LEVEL",
+   "evidence": "8 frames: eye and shoulder patches bit-identical to master in every frame (best shift 0,0; mean diff 0.00); diff map shows only wing pixels change; overlay lines unchanged. Both lines are proxies (eye + snout; chest front + underside)."
+  },
+  {
+   "set": "Uvak",
+   "facing": "south",
+   "verdict": "LEVEL",
+   "evidence": "8 frames: eye and shoulder patches bit-identical to master in every frame (best shift 0,0; mean diff 0.00); diff map shows only wing pixels change; overlay lines unchanged. The eye line has a constant drawn tilt of -4.4 deg (1.3 px over 17 px), the same in every frame (head drawn slightly turned); it does not move with the flap - polish, not a flaw."
+  },
+  {
+   "set": "Hawkbat",
+   "facing": "north",
+   "verdict": "LEVEL",
+   "evidence": "4 frames: eye and shoulder patches bit-identical to master in every frame (best shift 0,0; mean diff 0.00); diff map shows only wing pixels change; overlay lines unchanged. Eye line is a head-reference proxy (eyes hidden from behind)."
+  },
+  {
+   "set": "Hawkbat",
+   "facing": "east",
+   "verdict": "LEVEL",
+   "evidence": "4 frames: eye and shoulder patches bit-identical to master in every frame (best shift 0,0; mean diff 0.00); diff map shows only wing pixels change; overlay lines unchanged. Frame 3 shoulder patch differs only where the down-stroked near wing covers the chest (best shift still 0,0). Both lines are proxies (eye + snout; chest front + underside)."
+  },
+  {
+   "set": "Hawkbat",
+   "facing": "south",
+   "verdict": "LEVEL",
+   "evidence": "4 frames: eye and shoulder patches bit-identical to master in every frame (best shift 0,0; mean diff 0.00); diff map shows only wing pixels change; overlay lines unchanged. The eye line has a constant drawn tilt of -2.0 deg (0.5 px), the same in every frame (head drawn slightly turned); it does not move with the flap - polish, not a flaw."
+  },
+  {
+   "set": "Hawkbat_j",
+   "facing": "north",
+   "verdict": "LEVEL",
+   "evidence": "4 frames: eye and shoulder patches bit-identical to master in every frame (best shift 0,0; mean diff 0.00); diff map shows only wing pixels change; overlay lines unchanged. Eye line is a head-reference proxy (eyes hidden from behind)."
+  },
+  {
+   "set": "Hawkbat_j",
+   "facing": "east",
+   "verdict": "LEVEL",
+   "evidence": "4 frames: eye and shoulder patches bit-identical to master in every frame (best shift 0,0; mean diff 0.00); diff map shows only wing pixels change; overlay lines unchanged. Frames 1 and 3 shoulder patch differ only where the near wing covers the chest (best shift still 0,0). Both lines are proxies (eye + snout; chest front + underside)."
+  },
+  {
+   "set": "Hawkbat_j",
+   "facing": "south",
+   "verdict": "LEVEL",
+   "evidence": "4 frames: eye and shoulder patches bit-identical to master in every frame (best shift 0,0; mean diff 0.00); diff map shows only wing pixels change; overlay lines unchanged. The eye line has a constant drawn tilt of +4.7 deg (0.7 px over 9 px), the same in every frame (head drawn slightly turned); it does not move with the flap - polish, not a flaw."
+  }
+ ],
+ "summary": "17 of 18 facings pass the owner's eye-line/shoulder-line test. In every facing of Sketto, PekoPeko_f, Uvak, Hawkbat and Hawkbat_j, and in FireHawk north and south, the head and shoulder regions are bit-identical in every frame (independent patch match: best shift 0,0, zero difference; a whole-frame diff map shows only wing pixels change), so both lines stay level and fixed while the wings flap; the tool's LEVEL verdicts agree with the pictures. The instrument can see motion: it finds the FireHawk east shift. FireHawk east fails (C4 'A flyer's body stays static across frames while wings move'; C5a): frames 1, 3 and 5 are whole redrawn pictures, not the cut-out body of frames 2/4; the eye line holds within about 1 px, but the chest/shoulder line rises ~6-8 px on the up-stroke frames (chest underside x=210: row 164 vs 156/157) and the legs ride up with it. The tool's UNMEASURED there is resolved by the pictures as MOVING. Constant drawn eye-line tilts of 2-4.7 deg (at most 1.3 px) on four south facings do not move between frames and are polish. Keep status: the numbered flip-book frames are not in the art ledger (art.py status: 'no resource matches', UNMEASURED); subject FireHawk carries owner keep rulings on its body slot (2026-10-11: \"I'm taking this one offline to do focused work on it directly.\"), so any redraw of FireHawk east frames should respect E3; this verdict reports what the test shows and displaces nothing.",
+ "sets_pass": [
+  "Sketto",
+  "PekoPeko_f",
+  "Uvak",
+  "Hawkbat",
+  "Hawkbat_j"
+ ]
+}
