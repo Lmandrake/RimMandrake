@@ -5,8 +5,10 @@ Tabs, in order: CODEBASE_NOW.html, MATURATION_NOW.html, from the conductor
 folder that rmpaths names. A missing page is named and the rest still open. Promises: design/specs/2026-11-19-standing-status-tabs/boundary.md.
 
     ./pages [--dry-run] [--show]
-exit 0 all opened, 2 a page missing (others opened), 3 the launch failed.
---show starts the window normally; the default starts it minimized so it cannot take focus from the game.
+exit 0 all opened, 2 a page missing (others opened), 3 the launch failed, 4 --show opened it but did not see it in front
+(open_front.py's line says NOT IN FRONT or COULD NOT LOOK).
+--show opens the window for him IN FRONT, through open_front.py (owner, 2026-12-05: a page shown to him is never sent
+behind his windows). The default (the logon start) starts it minimized, so a logon never takes the focus from a game.
 A Windows Startup shortcut is made by pages_logon_shortcut.py (owner card, 2026-11-19: at every logon).
 """
 import os
@@ -16,6 +18,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import rmpaths  # noqa: E402
+import open_front  # noqa: E402
 
 PAGES = ["CODEBASE_NOW.html", "MATURATION_NOW.html"]
 
@@ -38,14 +41,33 @@ def plan(show=False):
 
 
 def launch(cmd):
+    """The minimised logon start (cmd.exe start /min); --show goes through launch_front instead."""
     return subprocess.run(cmd, cwd=str(rmpaths.rm_path("conductor")), timeout=60).returncode
 
 
-def main(argv=None, launcher=launch):
+def front_plan(urls):
+    """-> open_front's plan of one new Chrome window with every url as a tab."""
+    p = open_front.plan_win("chrome", urls[0])
+    p["args"] = "--new-window " + " ".join('"%s"' % u for u in urls)
+    return p
+
+
+def launch_front(cmd, urls=None):
+    """--show: one Chrome window brought to the front. -> 0 in front; open_front's exit otherwise (its line printed)."""
+    rc, line = open_front.open_planned(front_plan(urls or [c for c in cmd if c.startswith("file:")]))
+    print(line)
+    return rc
+
+
+def main(argv=None, launcher=None):
     argv = sys.argv[1:] if argv is None else argv
     dry, show = "--dry-run" in argv, "--show" in argv
+    launcher = launcher or (launch_front if show else launch)
     cmd, urls, missing = plan(show)
-    print(" ".join(c or '""' for c in (cmd[:-len(urls)] if urls else cmd)))
+    if show:
+        print("open_front.py: chrome.exe --new-window, brought to the front")
+    else:
+        print(" ".join(c or '""' for c in (cmd[:-len(urls)] if urls else cmd)))
     for u in urls:
         print("  " + u)
     for n in missing:
@@ -60,6 +82,8 @@ def main(argv=None, launcher=launch):
     except (OSError, subprocess.SubprocessError) as e:
         print("launch failed: %s" % e)
         return 3
+    if show and rc in (1, 3):
+        return 4
     if rc:
         print("launch failed: exit %s" % rc)
         return 3

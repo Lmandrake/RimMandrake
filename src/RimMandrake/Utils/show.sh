@@ -14,8 +14,9 @@
 # report cannot be clicked. Reports give plain native paths (never file:/// or %20,
 # global CLAUDE.md "Full paths"), and this is what runs when the owner says "show me".
 #
-# ⚠️ explorer.exe EXITS 1 ON SUCCESS. Never read its status as failure; this
-# script reports on whether it was launched, and exits 0 when it was.
+# The window comes to the FRONT (owner, 2026-12-05: a picture shown to him is never sent behind his windows):
+# open_front.py starts Explorer and raises its window. Exit 0 opened in front; 1 opened, not seen in front;
+# 2 a path refused. (explorer.exe itself exits 1 on success; open_front.py never reads its status.)
 #
 # A path that does not exist is refused by name. It never silently opens the
 # parent — "here is the folder, your file is not in it" is the wrong answer to
@@ -103,15 +104,14 @@ for arg in "$@"; do
     fi
     win=$(to_win "$wsl") || { rc=2; continue; }
 
-    if [ -d "$wsl" ]; then
-        target="$win"
-    else
-        target="/select,$win"                    # folder opens, file highlighted
-    fi
-
-    # Run from a drive-backed cwd: explorer.exe warns and falls back to C:\ when
-    # launched from a \\wsl$ path. Its exit 1 is success, so it is discarded.
-    ( cd "$REPO_ROOT" && explorer.exe "$target" ) >/dev/null 2>&1 || true
-    echo "opened: $win"
+    # open_front.py starts Explorer (a file: its folder with the file selected) and brings the window to the front:
+    # a start from WSL alone opens it behind his windows (measured 2026-12-05). Its line says IN FRONT, NOT IN FRONT
+    # or COULD NOT LOOK; its exit 1 or 3 (opened, not seen in front) is exit 1 here, its exit 2 is exit 2.
+    python3 "$REPO_ROOT/src/RimMandrake/Utils/open_front.py" --with explorer "$wsl"
+    case $? in
+        0) ;;
+        2) rc=2 ;;
+        *) [ "$rc" -eq 2 ] || rc=1 ;;
+    esac
 done
 exit $rc

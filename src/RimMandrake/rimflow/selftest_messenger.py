@@ -167,8 +167,10 @@ def t_messenger_open_shows_it():
     n_door = len(OD.lines()[0])
     unc = lambda p: "\\\\wsl.localhost\\Ubuntu" + p.replace("/", "\\")
 
+    import open_front as OF
+
     def one(target, **kw):
-        r = Runner()
+        r = Runner(out=OF.FAKE_ANSWER)
         rc, text = M.open_target(target, run=r, **kw)
         return rc, text, r.calls
 
@@ -206,11 +208,14 @@ def t_messenger_open_shows_it():
     sc = _ps_script(calls[0]) if len(calls) == 1 else None
     check(rc == 0 and sc is not None and unc(os.path.join(REPO, rel)) in sc,
           "messenger-open-shows-it (a path relative to the clone)", (rc, text, sc))
-    # any other file, and a folder: show.sh with the path as its one argument
-    for q in (os.path.join(d, "notes.txt"), os.path.join(d, "a folder")):
+    # any other file, and a folder: Explorer through open_front (the file selected in its folder)
+    for q, arg in ((os.path.join(d, "notes.txt"), '/select,"%s"' % unc(os.path.join(d, "notes.txt"))),
+                   (os.path.join(d, "a folder"), unc(os.path.join(d, "a folder")))):
         rc, text, calls = one(q)
-        check(rc == 0 and calls == [[M.SHOW, q]] and text.startswith("READ AT"),
-              "messenger-open-shows-it (%s opens with show.sh)" % os.path.basename(q), (rc, text, calls))
+        sc = _ps_script(calls[0]) if len(calls) == 1 else None
+        check(rc == 0 and sc is not None and ("Start-Process -FilePath 'explorer.exe' -ArgumentList %s" % _ps_quoted(arg))
+              in sc and text.startswith("READ AT") and "in Explorer; IN FRONT" in text,
+              "messenger-open-shows-it (%s opens in Explorer, in front)" % os.path.basename(q), (rc, text, sc and sc[-400:]))
     # an .html file and a web address: chrome.exe by name, never Edge
     rc, text, calls = one(os.path.join(d, "view.html"))
     sc = _ps_script(calls[0]) if len(calls) == 1 else None
@@ -219,7 +224,7 @@ def t_messenger_open_shows_it():
           "messenger-open-shows-it (an .html file opens in chrome.exe)", (rc, text, sc))
     rc, text, calls = one("https://github.com/x/y?a=1&b=2")
     sc = _ps_script(calls[0]) if len(calls) == 1 else None
-    check(rc == 0 and sc is not None and "chrome.exe" in sc and _ps_quoted("https://github.com/x/y?a=1&b=2") in sc
+    check(rc == 0 and sc is not None and "chrome.exe" in sc and _ps_quoted('--new-window "https://github.com/x/y?a=1&b=2"') in sc
           and "msedge" not in sc.lower(),
           "messenger-open-shows-it (a web address opens in chrome.exe)", (rc, text, sc))
     # his text reaches the opener as data only
@@ -227,8 +232,9 @@ def t_messenger_open_shows_it():
         q = os.path.join(d, name)
         rc, text, calls = one(q)
         sc = _ps_script(calls[0]) if len(calls) == 1 else None
-        check(rc == 0 and sc is not None and _ps_quoted('"%s"' % unc(q)) in sc
-              and sc.count("'") == M.TYPORA.count("'") + 4 + 2 * unc(q).count("'"),
+        start = [ln for ln in (sc or "").splitlines() if "Start-Process" in ln]
+        check(rc == 0 and sc is not None and _ps_quoted('"%s"' % unc(q)) in sc and len(start) == 1
+              and start[0].count("'") == M.TYPORA.count("'") + 4 + 2 * unc(q).count("'") + 8,
               "messenger-open-shows-it (a quote in a path stays inside its PowerShell string: %r)" % name, sc)
     rc, text, calls = one("-ExecutionPolicy")
     check(rc == M.REFUSED and calls == [], "messenger-open-shows-it (a target that starts with a dash is refused)",

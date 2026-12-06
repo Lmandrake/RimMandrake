@@ -41,8 +41,8 @@ session. That is the first live session, which the Conductor opens after it show
   answer from the window is a role fault for the Conductor to see in the first live session.
 - **a-target-that-starts-with-a-dash.** Refused, so no word of his can reach an opener as an option.
 - **an-opener-that-is-not-there.** `messenger.TYPORA` missing, or no `chrome.exe` that Windows can find: the opener's
-  exit and error are printed under the reading time. Exit 0 of `Start-Process` means Windows took the start; it does
-  not prove that the window shows.
+  exit and error are printed under the reading time. open_front.py then reads whether a window of it came to the front
+  (`design/specs/2026-12-05-open-in-front/boundary.md`).
 - **a-linux-path-with-no-distro-name.** A path outside `/mnt/<drive>` needs `WSL_DISTRO_NAME`, else `wslpath -w`; when
   both fail, the answer is COULD NOT OPEN with the path.
 - **a-phone-on-the-old-session.** After a restart the phone still shows the old session. The last line of the old
@@ -60,11 +60,13 @@ session. That is the first live session, which the Conductor opens after it show
   It refuses every other tool and command, and names the door command in its reason.
 - **messenger-open-shows-it.** `messenger.py open <name or path>` opens one thing on his screen and changes nothing
   (no file written, no door line, no ledger event). A markdown file (`.md`, `.markdown`) opens in Typora
-  (`messenger.TYPORA`) through `powershell.exe Start-Process`; an `.html` file or a web address opens in `chrome.exe`
-  by name, never in Edge; any other file or a folder opens with `src/RimMandrake/Utils/show.sh`. Each opener gets the
+  (`messenger.TYPORA`); an `.html` file or a web address opens in a new `chrome.exe` window, never in Edge; any other
+  file opens in Explorer with the file selected, and a folder in Explorer. Each opener runs through
+  `src/RimMandrake/Utils/open_front.py`, which brings its window to the front (owner, 2026-12-05). Each opener gets the
   path as data only (PowerShell by `-EncodedCommand`, the path inside a single-quoted string). It runs no program but
-  `date`, `wslpath` (only for a path outside `/mnt/<drive>` with no `WSL_DISTRO_NAME`) and that one opener. The answer
-  starts with `READ AT <time>`, as the status verbs do, and names the Windows path that it opened.
+  `date`, `wslpath` (only for a path outside `/mnt/<drive>` with no `WSL_DISTRO_NAME`) and that one PowerShell. The
+  answer starts with `READ AT <time>`, as the status verbs do, names the Windows path that it opened, and says IN FRONT;
+  an opening that is NOT IN FRONT or COULD NOT LOOK exits 1 and says which.
 - **messenger-open-names-from-their-owners.** Each page name reads its path from the code that owns it: `maturation`,
   `fleet` and the other pages of `pages_index.KEPT` from that list; `digest` the newest
   `delegated_digest_<date>.md` in `delegated_digest.OUT_DIR` (the `Transient/` of the Conductor's clone); `log` from

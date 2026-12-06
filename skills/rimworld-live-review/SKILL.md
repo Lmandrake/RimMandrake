@@ -479,8 +479,9 @@ applies to any line-up of species, creatures or kinds:
 `ticksGame` is near 0 AND no subject from the last run is there. Or restart the game, which takes under a minute on a
 small test list. Save the finished line-up as a keeper.
 
-When you refer to an image, **open the image for him** (`powershell.exe Start-Process '<windows path>'`). Never hand him a
-bare link. Read the image yourself first.
+When you refer to an image, **open the image for him, in front of his windows**
+(`python3 src/RimMandrake/Utils/open_front.py <path>`). A bare `powershell.exe Start-Process` from WSL opens it behind
+his windows. Never hand him a bare link. Read the image yourself first.
 
 ## 9. When a shot still comes out wrong — the checklist
 

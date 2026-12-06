@@ -25,7 +25,6 @@ does four things and nothing else, and decides nothing. The Conductor stays the 
 
 Exit 0 done; 1 the program failed or could not look; 3 refused (outside the list).
 """
-import base64
 import glob
 import json
 import os
@@ -78,10 +77,12 @@ BRIDGE_TO = ("conductor", "free")
 WHY = "messenger.py: his urgent stop, relayed with his words whole"
 RULING = "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM"     # the Conductor's order carries his authority
 # The open verb's openers (boundary promise messenger-open-shows-it). Markdown opens in Typora, an .html file or a web
-# address in chrome.exe by name (never Edge), anything else with show.sh (Explorer, the file selected).
-TYPORA = r"C:\Program Files\Typora\Typora.exe"
-POWERSHELL = shutil.which("powershell.exe") or "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
-SHOW = os.path.join(REPO, "src", "RimMandrake", "Utils", "show.sh")
+# address in chrome.exe by name (never Edge), anything else in Explorer (the file selected), each through open_front.py,
+# which brings the window to the front.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils"))
+import open_front as OF  # noqa: E402
+TYPORA = OF.TYPORA
+POWERSHELL = OF.POWERSHELL
 MARKDOWN = (".md", ".markdown")
 HTML = (".html", ".htm")
 URL = r"https?://[^\s'\"`<>]+"
@@ -266,18 +267,6 @@ def to_windows(p, run=None):
     return out.strip() if rc == 0 and out.strip() else None
 
 
-def _ps(script):
-    """-> the argv of one PowerShell script, passed as -EncodedCommand so no text of his is parsed by a shell. The
-    progress stream is off: with output redirected, PowerShell writes it as a CLIXML record into the answer."""
-    script = "$ProgressPreference = [System.Management.Automation.ActionPreference]::SilentlyContinue; " + script
-    return [POWERSHELL, "-NoProfile", "-NonInteractive", "-EncodedCommand",
-            base64.b64encode(script.encode("utf-16-le")).decode("ascii")]
-
-
-def _ps_str(s):
-    return "'" + s.replace("'", "''") + "'"
-
-
 def _names():
     return ", ".join(sorted(PAGES))
 
@@ -297,7 +286,7 @@ def _opener():
                                               "MESSENGER_FAKE_OPENER to record the call (%s)" % argv[0])
         with open(fake, "a", encoding="utf-8") as f:
             f.write(json.dumps(argv) + "\n")
-        return subprocess.CompletedProcess(argv, 0, stdout="", stderr="")
+        return subprocess.CompletedProcess(argv, 0, stdout=OF.FAKE_ANSWER + "\n", stderr="")
     return record
 
 
@@ -316,8 +305,7 @@ def open_target(target, run=None, exists=os.path.exists):
     if re.match(r"https?:", target, re.I):
         if not re.fullmatch(URL, target):
             return REFUSED, "REFUSED at %s: %r is not a plain web address (no space or quote in it)" % (at, target)
-        argv, how, shown = _ps("Start-Process -FilePath chrome.exe -ArgumentList %s" % _ps_str(target)), \
-            "chrome.exe", target
+        plan, how = OF.plan_win("chrome", target), "chrome.exe"
     else:
         name = target.lower()
         wsl = page_path(name) if name in PAGES else to_wsl(target)
@@ -327,23 +315,20 @@ def open_target(target, run=None, exists=os.path.exists):
                 "" if (name in PAGES or wsl == target) else " (from %r)" % target, _names())
         win = to_windows(wsl, run)
         ext = os.path.splitext(wsl)[1].lower()
-        if ext in MARKDOWN + HTML and (not win or '"' in win):
+        if not win or '"' in win:
             return 1, "READ AT %s: COULD NOT OPEN %s: no Windows path for it" % (at, wsl)
         if ext in MARKDOWN:
-            argv, how = _ps("Start-Process -FilePath %s -ArgumentList %s" % (_ps_str(TYPORA), _ps_str('"%s"' % win))), \
-                "Typora"
+            plan, how = OF.plan_win("typora", win), "Typora"
         elif ext in HTML:
-            argv, how = _ps("Start-Process -FilePath chrome.exe -ArgumentList %s" % _ps_str('"%s"' % win)), \
-                "chrome.exe"
+            plan, how = OF.plan_win("chrome", win), "chrome.exe"
         else:
-            argv, how = [SHOW, wsl], "Explorer (show.sh)"
-        shown = win or wsl
-    rc, out = _run(argv, opener)
-    if rc is None:
-        return 1, "READ AT %s: COULD NOT OPEN %s in %s: %s" % (at, shown, how, out)
-    if rc != 0:
-        return 1, "READ AT %s: COULD NOT OPEN %s in %s (exit %d):\n%s" % (at, shown, how, rc, out)
-    return 0, "READ AT %s: OPENED %s in %s%s" % (at, shown, how, ("\n" + out) if out else "")
+            plan, how = OF.plan_win("explorer", win, folder=os.path.isdir(wsl)), "Explorer"
+    # open_front starts the opener and brings its window to the front (owner, 2026-12-05: a thing shown to him is
+    # never sent behind his windows). Its line says IN FRONT, NOT IN FRONT, COULD NOT OPEN or COULD NOT LOOK.
+    rc, line = OF.open_planned(plan, run=opener)
+    if rc == 0:
+        return 0, "READ AT %s: %s" % (at, line.replace(" in %s;" % plan["app"], " in %s;" % how, 1))
+    return 1, "READ AT %s: %s" % (at, line if line.startswith(("COULD NOT", "OPENED")) else "COULD NOT OPEN " + line)
 
 
 # ---------------------------------------------------------------- the window's hooks

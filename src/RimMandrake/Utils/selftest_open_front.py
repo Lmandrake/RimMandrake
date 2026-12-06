@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+"""Selftest for open_front.py: a picture or page opened for the owner comes to the front.
+
+Page: design/specs/2026-12-05-open-in-front/boundary.md. Each promise there has a test of its name here. No test opens a
+window: every PowerShell call is a fake, and the never-opens test proves the real one is refused in a test process.
+"""
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "..", "rimflow"))
+import open_front as O  # noqa: E402
+
+FAILS = []
+
+
+def check(cond, name, detail=""):
+    print(("  PASS  " if cond else "  FAIL  ") + name + ("" if cond else "  (%s)" % (detail,)))
+    if not cond:
+        FAILS.append(name)
+
+
+class Fake:
+    """A fake PowerShell: records each argv and answers `answer` (a dict, printed as one JSON line) or raw text."""
+    def __init__(self, answer=None, rc=0, raw=None, boom=None):
+        self.calls, self.answer, self.rc, self.raw, self.boom = [], answer, rc, raw, boom
+
+    def __call__(self, argv, **kw):
+        self.calls.append(argv)
+        if self.boom:
+            raise self.boom
+        out = self.raw if self.raw is not None else json.dumps(self.answer) + "\n"
+        return subprocess.CompletedProcess(argv, self.rc, stdout=out, stderr="")
+
+
+def answer(how="alt", window=True, started=True, fg_same=True):
+    w = {"h": 7, "pid": 9, "name": "Photos", "title": "RM_Oddu.png"} if window else None
+    if not started:
+        return {"started": False, "error": "This command cannot be run because the file was not found"}
+    return {"started": True, "window": w, "new": True, "raise": how, "waited_ms": 1200,
+            "fg_before": {"h": 3, "title": "CONDUCTOR"},
+            "fg": (w if fg_same and w else {"h": 3, "title": "CONDUCTOR"})}
+
+
+def t_open_front_raises_the_window():
+    # open-front-raises-the-window
+    sc = O.script(r"D:\x\RM_Oddu.png", "", "RM_Oddu.png", [])
+    i_snap, i_start = sc.find("[RmFront]::Snapshot("), sc.find("Start-Process -FilePath 'D:\\x\\RM_Oddu.png'")
+    i_find, i_raise = sc.find("[RmFront]::Find("), sc.find("[RmFront]::Raise($h)")
+    check(-1 < i_snap < i_start < i_find < i_raise, "open-front-raises-the-window (snapshot, start, find, raise, in order)",
+          (i_snap, i_start, i_find, i_raise))
+    body = O.CS[O.CS.index("public static string Raise"):]
+    steps = [body.find("SetForegroundWindow(h) && Front(h)) return \"plain\""), body.find("keybd_event(0x12"),
+             body.find("return \"alt\""), body.find("AttachThreadInput(tidMe, tidFg, true)")]
+    check(all(x > -1 for x in steps) and steps == sorted(steps),
+          "open-front-raises-the-window (the plain call, the Alt tap, the thread attach)", steps)
+    check("ShowWindow(h, 9)" in body, "open-front-raises-the-window (a minimised window is restored first)")
+    nr = O.script(r"D:\x\a.png", "", "a.png", [], raise_=False)
+    check("elseif ($false)" in nr and "elseif ($true)" in sc,
+          "open-front-raises-the-window (--no-raise starts and measures only)")
+    # the verdict reads the measured foreground: a raise that Windows refused is NOT IN FRONT
+    p = O.plan_win("default", r"D:\x\RM_Oddu.png")
+    rc, line = O.open_planned(p, run=Fake(answer("alt")))
+    check(rc == 0 and "IN FRONT (alt" in line and "RM_Oddu.png" in line,
+          "open-front-raises-the-window (raised: exit 0, the route named)", line)
+
+
+def t_open_front_picks_the_opener():
+    # open-front-picks-the-opener
+    d = tempfile.mkdtemp(prefix="open_front_")
+    for n in ("a.md", "b.html", "c.png", "it's.png"):
+        open(os.path.join(d, n), "w").close()
+    os.makedirs(os.path.join(d, "sub"))
+    win = lambda q: O.win_path(q)   # noqa: E731
+    got = {n: O.plan(os.path.join(d, n)) for n in ("a.md", "b.html", "c.png", "sub")}
+    check(got["a.md"]["file"] == O.TYPORA and got["a.md"]["hint"] == "a.md" and got["a.md"]["procs"] == ["Typora"],
+          "open-front-picks-the-opener (markdown in Typora)", got["a.md"])
+    check(got["b.html"]["file"] == "chrome.exe" and got["b.html"]["args"].startswith("--new-window ")
+          and "msedge" not in json.dumps(got["b.html"]).lower(),
+          "open-front-picks-the-opener (html in a new chrome.exe window)", got["b.html"])
+    check(got["c.png"]["app"] == "default" and got["c.png"]["file"] == win(os.path.join(d, "c.png"))
+          and got["c.png"]["hint"] == "c.png", "open-front-picks-the-opener (a picture in its default viewer)",
+          got["c.png"])
+    check(got["sub"]["file"] == "explorer.exe" and got["sub"]["hint"] == "sub" and "/select" not in got["sub"]["args"],
+          "open-front-picks-the-opener (a folder in Explorer)", got["sub"])
+    sel = O.plan(os.path.join(d, "c.png"), "explorer")
+    check(sel["args"] == '/select,"%s"' % win(os.path.join(d, "c.png")) and sel["hint"] == os.path.basename(d),
+          "open-front-picks-the-opener (--with explorer selects the file in its folder)", sel)
+    u = O.plan("https://github.com/x/y?a=1&b=2")
+    check(u["file"] == "chrome.exe" and u["args"] == '--new-window "https://github.com/x/y?a=1&b=2"',
+          "open-front-picks-the-opener (a web address in chrome.exe)", u)
+    check("error" in O.plan("https://x.example/a'b") and "error" in O.plan(os.path.join(d, "none.png"))
+          and "error" in O.plan(os.path.join(d, "sub"), "typora") and "error" in O.plan(u["shown"], "explorer"),
+          "open-front-picks-the-opener (a bad web address, a missing path, a folder in Typora: refused, nothing runs)")
+    root = O.plan_win("explorer", "D:\\", folder=True)
+    check(root["hint"] == "" and root["procs"] == ["explorer"], "open-front-picks-the-opener (a drive root)", root)
+
+
+def t_open_front_four_answers():
+    # open-front-four-answers
+    p = O.plan_win("typora", r"D:\x\a.md")
+    cases = [
+        (Fake(answer("plain")), 0, "IN FRONT"),
+        (Fake(answer("already")), 0, "IN FRONT"),
+        (Fake(answer("failed", fg_same=False)), 1, "NOT IN FRONT"),
+        (Fake(answer("not raised", fg_same=False)), 1, "NOT IN FRONT"),
+        (Fake(answer("not raised", fg_same=True)), 0, "IN FRONT"),
+        (Fake(answer(started=False)), 2, "COULD NOT OPEN"),
+        (Fake(answer("none", window=False)), 3, "COULD NOT LOOK"),
+        (Fake(raw="#< CLIXML garbage", rc=1), 3, "COULD NOT LOOK"),
+        (Fake(boom=OSError("no powershell.exe")), 3, "COULD NOT LOOK"),
+    ]
+    for fake, want, word in cases:
+        rc, line = O.open_planned(p, run=fake)
+        check(rc == want and word in line and (word != "IN FRONT" or "NOT IN FRONT" not in line),
+              "open-front-four-answers (%s -> %d %s)" % ((fake.answer or {}).get("raise", fake.raw or fake.boom), want,
+                                                         word), (rc, line))
+    rc, line = O.open_front("/mnt/z/no/such/picture.png", run=Fake(answer()))
+    check(rc == 2 and "COULD NOT FIND" in line, "open-front-four-answers (a missing path: could not open)", line)
+    r = subprocess.run([sys.executable, os.path.join(HERE, "open_front.py")], capture_output=True, text=True,
+                       timeout=60)
+    check(r.returncode == 2, "open-front-four-answers (no target: usage, exit 2)", r.returncode)
+
+
+def t_open_front_text_stays_data():
+    # open-front-text-stays-data
+    for name in ("it's.png", "x'; Remove-Item C:\\ -Recurse; '.png"):
+        p = O.plan_win("default", "D:\\x\\" + name)
+        sc = O.script(p["file"], p["args"], p["hint"], p["procs"])
+        q = O._ps_str("D:\\x\\" + name)
+        start = [ln for ln in sc.splitlines() if "Start-Process" in ln][0]
+        check(("Start-Process -FilePath %s }" % q) in start and start.count("'") == 10 + 2 * name.count("'"),
+              "open-front-text-stays-data (%r stays inside its PowerShell string)" % name, start)
+    argv = O.ps_argv("x")
+    check(argv[-2] == "-EncodedCommand" and O.script_of(argv) == "x",
+          "open-front-text-stays-data (one -EncodedCommand: no shell parses a path)", argv[:4])
+
+
+def t_open_front_never_opens_under_test():
+    # open-front-never-opens-under-test
+    import test_process
+    fake = os.environ.pop(O.FAKE_ENV, None)
+    real = O.subprocess.run
+    started = []
+    O.subprocess.run = lambda argv, **kw: started.append(argv)
+    try:
+        rc, line = O.open_planned(O.plan_win("default", r"D:\x\a.png"))
+    finally:
+        O.subprocess.run = real
+    check(test_process.under_test() and rc == 3 and "test process" in line and started == [],
+          "open-front-never-opens-under-test (no fake named: refused, nothing starts)", (rc, line, started))
+    rec = os.path.join(tempfile.mkdtemp(prefix="open_front_rec_"), "calls.jsonl")
+    os.environ[O.FAKE_ENV] = rec
+    try:
+        r = subprocess.run([sys.executable, os.path.join(HERE, "open_front.py"), os.path.join(HERE, "open_front.py")],
+                           capture_output=True, text=True, timeout=60, env=dict(os.environ))
+    finally:
+        if fake is None:
+            os.environ.pop(O.FAKE_ENV, None)
+        else:
+            os.environ[O.FAKE_ENV] = fake
+    got = open(rec).read().splitlines() if os.path.exists(rec) else []
+    check(r.returncode == 0 and len(got) == 1 and "Start-Process" in (O.script_of(json.loads(got[0])) or ""),
+          "open-front-never-opens-under-test (the command line in a test records its call, never runs it)",
+          (r.returncode, r.stdout, r.stderr[-300:], got))
+
+
+# The openers of a thing for him, and what each must call. Any other file that starts a viewer is a finding.
+RAW = [
+    (r"Start-Process[^\n]{0,80}(chrome|Typora|\.png|\.html|\.md|\{url\}|'\$f)", "Start-Process of a viewer"),
+    (r"explorer\.exe\s+\"?\$", "explorer.exe started by hand"),
+    (r"\[\s*\"cmd\.exe\"\s*,\s*\"/c\"\s*,\s*\"start\"", "cmd.exe /c start"),
+]
+# Starts that are not a showing for him: the game and its guard, a hidden helper, a test fake, and the minimised logon
+# start of the status pages (pages_open without --show: it must not take the focus from the game).
+NOT_A_SHOWING = {
+    "src/RimMandrake/Utils/open_front.py", "src/RimMandrake/Utils/launch_behind.py",
+    "src/RimMandrake/Utils/game_instance.py", "src/RimMandrake/Utils/fake_two_games.py",
+    "src/RimMandrake/Utils/pages_open.py",
+}
+
+
+def t_every_opener_goes_through_open_front():
+    # every-opener-goes-through-open-front
+    show = open(os.path.join(HERE, "show.sh"), encoding="utf-8").read()
+    check("open_front.py" in show and not re.search(r"^\s*[^#\n]*explorer\.exe \"\$", show, re.M),
+          "every-opener-goes-through-open-front (show.sh)")
+    msg = open(os.path.join(HERE, "..", "rimflow", "messenger.py"), encoding="utf-8").read()
+    check("open_front" in msg and "Start-Process -FilePath chrome.exe" not in msg and "Start-Process -FilePath %s" not in msg,
+          "every-opener-goes-through-open-front (messenger.py open)")
+    import pages_open
+    fp = pages_open.front_plan(["file:///D:/c/A.html", "file:///D:/c/B.html"])
+    picked = []
+    real_front, real_launch = pages_open.launch_front, pages_open.launch
+    pages_open.launch_front = lambda cmd, urls=None: picked.append("front") or 0
+    pages_open.launch = lambda cmd: picked.append("min") or 0
+    try:
+        d = tempfile.mkdtemp(prefix="open_front_pages_")
+        for n in pages_open.PAGES:
+            open(os.path.join(d, n), "w").close()
+        real_path, real_win = pages_open.rmpaths.rm_path, pages_open.rmpaths.rm_win
+        pages_open.rmpaths.rm_path = lambda *a: d
+        pages_open.rmpaths.rm_win = lambda *a: "D:\\c"
+        try:
+            pages_open.main(["--show"])
+            pages_open.main([])
+        finally:
+            pages_open.rmpaths.rm_path, pages_open.rmpaths.rm_win = real_path, real_win
+    finally:
+        pages_open.launch_front, pages_open.launch = real_front, real_launch
+    check(fp["file"] == "chrome.exe" and fp["args"] == '--new-window "file:///D:/c/A.html" "file:///D:/c/B.html"'
+          and fp["procs"] == ["chrome"] and picked == ["front", "min"],
+          "every-opener-goes-through-open-front (pages_open.py --show in front; the logon start stays minimised)",
+          (fp, picked))
+    rq = open(os.path.join(HERE, "art", "review_queue.py"), encoding="utf-8").read()
+    check("open_front" in rq and "Start-Process '{url}'" not in rq,
+          "every-opener-goes-through-open-front (art/review_queue.py)")
+    found = []
+    for f in glob.glob(os.path.join(REPO, "src", "RimMandrake", "**", "*.py"), recursive=True) + \
+            glob.glob(os.path.join(REPO, "src", "RimMandrake", "**", "*.sh"), recursive=True):
+        rel = os.path.relpath(f, REPO)
+        if rel in NOT_A_SHOWING or os.path.basename(f).startswith("selftest"):
+            continue
+        try:
+            text = open(f, encoding="utf-8", errors="replace").read()
+        except OSError:
+            continue
+        for pat, what in RAW:
+            for m in re.finditer(pat, text):
+                ln = text.count("\n", 0, m.start()) + 1
+                line = text.splitlines()[ln - 1]
+                if line.lstrip().startswith("#"):
+                    continue
+                found.append("%s:%d %s" % (rel, ln, what))
+    check(found == [], "every-opener-goes-through-open-front (no other file starts a viewer by hand)", found)
+    live = open(os.path.join(REPO, "skills", "rimworld-live-review", "SKILL.md"), encoding="utf-8").read()
+    check("open_front.py" in live and "powershell.exe Start-Process '<windows path>'" not in live,
+          "every-opener-goes-through-open-front (the live-review skill names the opener)")
+
+
+def main():
+    for t in (t_open_front_raises_the_window, t_open_front_picks_the_opener, t_open_front_four_answers,
+              t_open_front_text_stays_data, t_open_front_never_opens_under_test, t_every_opener_goes_through_open_front):
+        try:
+            t()
+        except Exception as e:      # a crash is a failure of that test, named
+            import traceback
+            traceback.print_exc()
+            check(False, t.__name__, "%s: %s" % (type(e).__name__, e))
+    print("\n%s" % ("ALL OK" if not FAILS else "%d FAILED: %s" % (len(FAILS), ", ".join(FAILS))))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -6,7 +6,8 @@
     "src/RimMandrake/rimflow/owner_door.py",
     "src/RimMandrake/rimflow/roles/messenger.md",
     "src/RimMandrake/Utils/messenger_loop.sh",
-    "src/RimMandrake/Utils/install_wt_seat_profiles.py"
+    "src/RimMandrake/Utils/install_wt_seat_profiles.py",
+    "src/RimMandrake/Utils/open_front.py"
   ],
   "_why": "the owner's messenger window"
 }

@@ -27,7 +27,7 @@ The page is built by art_sheet.subjects_census + generate_biome (the scaled-revi
 fails ONLY on freshness at birth (req 15: the ledger lags the disk for some rows), those rows are dropped, named, and
 the page is built once more without them. Serving: one serve_gated server for this page (stale rows are badged on the
 page, never the sheet refused); a live server already serving this file is reused, since it re-reads the sheet on
-every request. Its URL is printed and opened with `powershell.exe Start-Process`.
+every request. Its URL is printed and opened in chrome.exe in front of his windows (`open_front.py`).
 """
 from __future__ import annotations
 
@@ -426,12 +426,13 @@ def serve(base: str, t0: float) -> str:
 
 
 def open_url(url: str) -> bool:
-    try:
-        subprocess.run(["powershell.exe", "-NoProfile", "-Command", f"Start-Process '{url}'"], timeout=30,
-                       stdin=subprocess.DEVNULL, capture_output=True)
-        return True
-    except (OSError, subprocess.SubprocessError):
-        return False
+    """Open the sheet's URL in a new chrome.exe window IN FRONT (owner, 2026-12-05: a thing shown to him is never sent
+    behind his windows). -> True when it opened; open_front's line is printed either way."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import open_front
+    rc, line = open_front.open_front(url)
+    print(line)
+    return rc in (0, 1, 3)
 
 
 def native(p: Path) -> str:

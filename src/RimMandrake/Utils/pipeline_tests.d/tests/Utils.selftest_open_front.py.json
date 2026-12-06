@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_open_front.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/Utils/open_front.py",
+    "src/RimMandrake/Utils/show.sh",
+    "src/RimMandrake/Utils/pages_open.py",
+    "src/RimMandrake/Utils/art/review_queue.py",
+    "src/RimMandrake/rimflow/messenger.py",
+    "skills/rimworld-live-review/SKILL.md"
+  ],
+  "_why": "openers of a thing for the owner bring it to the front"
+}

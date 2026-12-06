@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Selftest for src/RimMandrake/Utils/show.sh.
 
-Uses a stubbed `explorer.exe` (and optional stubbed `wslpath`) in a temp dir
-on PATH so the script's path resolution, percent-decoding, /select handling,
-and non-existent-path refusal can be verified deterministically without
+show.sh opens through open_front.py (the window comes to the front). Here open_front.py
+records its PowerShell call in the file named by OPEN_FRONT_FAKE (a test process never
+opens a window), and a stubbed `wslpath` sits on PATH, so the script's path resolution,
+percent-decoding, /select handling and non-existent-path refusal are verified without
 launching Windows File Explorer.
 """
 from __future__ import annotations
 
+import json
 import os
+import re
 import stat
 import subprocess
 import sys
@@ -25,15 +28,19 @@ def _make_exec(path: Path, body: str) -> None:
     path.chmod(path.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
 
 
+def _explorer_args(argv: list[str]) -> str | None:
+    """-> the -ArgumentList of the Start-Process of explorer.exe in one recorded open_front call, or None."""
+    sys.path.insert(0, str(HERE))
+    import open_front
+    sc = open_front.script_of(argv) or ""
+    m = re.search(r"Start-Process -FilePath 'explorer\.exe' -ArgumentList '((?:[^']|'')*)'", sc)
+    return m.group(1).replace("''", "'") if m else None
+
+
 def _run_show(args: list[str], stub_dir: Path, include_wslpath: bool = True) -> tuple[int, str, str, list[str]]:
-    log = stub_dir / "explorer.log"
+    log = stub_dir / "open_front.jsonl"
     if log.exists():
         log.unlink()
-    # Explorer.exe returns 1 on success on Windows; mirror that exact quirk.
-    _make_exec(
-        stub_dir / "explorer.exe",
-        f'#!/usr/bin/env bash\nprintf "%s\\n" "$*" >> "{log}"\nexit 1\n',
-    )
     wslpath_bin = stub_dir / "wslpath"
     if include_wslpath:
         _make_exec(
@@ -52,6 +59,7 @@ def _run_show(args: list[str], stub_dir: Path, include_wslpath: bool = True) -> 
 
     env = os.environ.copy()
     env["PATH"] = f"{stub_dir}:{env.get('PATH', '')}"
+    env["OPEN_FRONT_FAKE"] = str(log)
     proc = subprocess.run(
         ["bash", str(SHOW_SH), *args],
         cwd=str(REPO),
@@ -59,7 +67,8 @@ def _run_show(args: list[str], stub_dir: Path, include_wslpath: bool = True) -> 
         capture_output=True,
         text=True,
     )
-    invocations = log.read_text(encoding="utf-8").splitlines() if log.exists() else []
+    calls = [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines()] if log.exists() else []
+    invocations = [_explorer_args(c) for c in calls]
     return proc.returncode, proc.stdout, proc.stderr, invocations
 
 
@@ -83,7 +92,7 @@ def main() -> int:
         want_win = "Z:" + str(REPO / "CLAUDE.md").replace("/", "\\")
         check(
             "repo-relative file resolves against real REPO_ROOT with /select",
-            rc == 0 and calls == [f"/select,{want_win}"] and f"opened: {want_win}" in out,
+            rc == 0 and calls == [f'/select,"{want_win}"'] and f"OPENED {want_win} in explorer; IN FRONT" in out,
             f"rc={rc} out={out!r} err={err!r} calls={calls!r}",
         )
 
@@ -99,7 +108,7 @@ def main() -> int:
         # 3. Missing path is refused by name with exit 2 and never launches explorer.exe
         rc, out, err, calls = _run_show(["does_not_exist_xyz_999.md"], stub)
         check(
-            "missing path exits 2 and does not invoke explorer.exe",
+            "missing path exits 2 and does not open anything",
             rc == 2 and "no such path" in err and calls == [],
             f"rc={rc} err={err!r} calls={calls!r}",
         )
@@ -112,7 +121,7 @@ def main() -> int:
         want_sp = "Z:" + str(spaced).replace("/", "\\")
         check(
             "file:/// URL with %20 decodes and selects the file",
-            rc == 0 and calls == [f"/select,{want_sp}"],
+            rc == 0 and calls == [f'/select,"{want_sp}"'],
             f"rc={rc} err={err!r} calls={calls!r}",
         )
 
@@ -120,7 +129,7 @@ def main() -> int:
         rc_h, _, _, calls_h = _run_show(["--help"], stub)
         rc_e, _, _, calls_e = _run_show([], stub)
         check(
-            "--help exits 0 and empty args exits 2 without invoking explorer.exe",
+            "--help exits 0 and empty args exits 2 without opening anything",
             rc_h == 0 and rc_e == 2 and calls_h == [] and calls_e == [],
             f"rc_h={rc_h} rc_e={rc_e}",
         )

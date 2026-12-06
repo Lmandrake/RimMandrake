@@ -1090,7 +1090,9 @@ python3 src/RimMandrake/Utils/refresh.py            rebuild the offline def dump
 ~/dev/MandrakeWorkflows/skills/measuring-large-artifacts/bin/measure count <DefType>   one line; never a bare number;
                                                     `measure` is not on PATH
 python3 skills/rimworld-modding/scripts/validate_patch.py <path> --defs ...
-./src/RimMandrake/Utils/show.sh <path>              open it in Explorer
+./src/RimMandrake/Utils/show.sh <path>              open it in Explorer, in front
+python3 src/RimMandrake/Utils/open_front.py <path|url>   open a picture or page for him IN FRONT (never a bare
+                                                    Start-Process: from WSL it opens behind his windows)
 ./game --said "<his words>" up|down|loading         the moment he says it; bare ./game measures
 ./game --idle-ok --why "<your reason>" down|loading|up   a reboot is yours to call; do not ask. It takes the bridge;
                                                     release it after (rimflow bridge release --mine).
