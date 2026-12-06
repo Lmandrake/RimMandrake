@@ -1,8 +1,8 @@
 {
  "name": "FULL",
- "captured": "2026-11-20T06:30:08",
+ "captured": "2026-12-05T18:11:00",
  "source": "infrastructure/state/modlists/ModsConfig.FULL.LATEST.xml",
- "count": 315,
+ "count": 312,
  "ids": [
   "zetrith.prepatcher",
   "brrainz.harmony",
@@ -44,7 +44,6 @@
   "fuu.autostriponhaul",
   "io.github.relvl.rimworld.bestapparel",
   "ionfrigate12345.coolandgoodambush",
-  "nephlite.advexplosions",
   "arkymn.bettergrowthmoments",
   "madeline.modmismatchformatter",
   "mlie.betterprojectileorigin",
@@ -80,11 +79,9 @@
   "dubwise.dubsmintmenus",
   "dubwise.dubsmintminimap",
   "dubwise.dubsrimkit",
-  "blues.forge",
   "yourname.effigys.mod",
   "carnysenpai.enableoversizedweapons",
   "mandrake.rm.pyrinth",
-  "keshash.extraexplosioneffects",
   "azravos.factioncustomizer",
   "kosaro.fahrenheitandcelsius",
   "realify.firefoam",
@@ -320,5 +317,5 @@
   "mandrake.rut.pawnflavor",
   "mandrake.rut.pyrelandsmechanics"
  ],
- "modsconfig_sha256": "e2fe289c2810fcfe2e14826223aa68bbb14ba8b80e5d88c53956cd4848a62fde"
+ "modsconfig_sha256": "d4606be8e6ee2fa50a4c318fd697316c35b35952c950e08cd955bc865917cde3"
 }
