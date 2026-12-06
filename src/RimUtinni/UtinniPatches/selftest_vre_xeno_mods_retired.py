@@ -112,14 +112,17 @@ def _ignored_mayrequire(el, root, parent):
     return el is root or parent.get(el) is root
 
 
-def _guarded(chain):
-    """chain = the element and its ancestors (root last). Guarded = an honoured MayRequire attribute (not one on a
-    <Patch> root or its top-level <Operation>), or a FindMod/Conditional op above."""
+def _guarded(chain, package_id):
+    """chain = the element and its ancestors (root last). Guarded = an honoured MayRequire condition
+    that requires package_id, or a FindMod/Conditional op above."""
     root = chain[-1]
     for i, e in enumerate(chain):
         top_level = root.tag == "Patch" and i >= len(chain) - 2
-        if not top_level and any(k.startswith("MayRequire") for k in e.attrib):
-            return True
+        if not top_level:
+            required = {p.strip().lower() for p in e.get("MayRequire", "").split(",") if p.strip()}
+            alternatives = {p.strip().lower() for p in e.get("MayRequireAnyOf", "").split(",") if p.strip()}
+            if package_id in required or alternatives == {package_id}:
+                return True
         if any(w in (e.get("Class") or "") for w in ("FindMod", "Conditional")):
             return True
     return False
@@ -140,7 +143,8 @@ def def_ref_findings(xml_text, theirs, ours):
         while e is not None:
             chain.append(e)
             e = parent.get(e)
-        if not _guarded(chain):
+        hit = [n for n in hit if not _guarded(chain, theirs[n])]
+        if hit:
             out.append("<%s> %s" % (el.tag, ",".join(hit)))
     return out
 
@@ -282,6 +286,18 @@ def main():
     check("mutant: unguarded op reds, FindMod one passes", len(unguarded(mut)) == 1, unguarded(mut))
 
     # 5. every src def reference to one of their defs is absorbed by us or guarded
+    gene = "VRE_LongPregnancy"
+    for attribute, packages, want_red in (
+        ("MayRequire", "ludeon.rimworld", True),
+        ("MayRequire", "ludeon.rimworld," + PIDS[0], False),
+        ("MayRequireAnyOf", "ludeon.rimworld," + PIDS[0], True),
+        ("MayRequireAnyOf", PIDS[0], False),
+    ):
+        xml = ('<Defs><XenotypeDef><genes><li %s="%s">%s</li></genes></XenotypeDef></Defs>'
+               % (attribute, packages, gene))
+        found = def_ref_findings(xml, {gene: PIDS[0]}, set())
+        check("mutant: %s=%s on %s" % (attribute, packages, gene), bool(found) == want_red, found)
+
     theirs = mod_defs()
     if len(theirs) < 100 or "VRE_Archon" not in theirs or "VRE_ShortPregnancy" not in theirs:
         print("UNMEASURED, not a pass or a fail: the three mods' defs are not readable under %s (%d)" % (WORKSHOP, len(theirs)))

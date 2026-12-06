@@ -419,7 +419,8 @@ def cmd_check(a):
         line = "%-20s %-22s %3d tiles  centre %5s (lat %.1f, long %.1f, arc %.0f)  now %s" % (
             r["id"], r["name"], len(ts), r["centre_tile"], la, lo, arc(la, lo), r["stones_now"])
         if planet is not None:
-            bc = collections.Counter(planet["biome"][t] for t in ts).most_common()
+            biome = planet["biome"]
+            bc = collections.Counter(biome[t] for t in ts if 0 <= t < len(biome)).most_common()
             line += "  biomes %s" % ",".join("%s:%d" % kv for kv in bc)
         print(line)
     if fails:
@@ -577,6 +578,7 @@ def cmd_selftest(_a):
             for t in t_good["RM_Geo_Alpha"]:
                 w.writerow({"id": "RM_Geo_Alpha", "tile": t})
         orig_res, orig_nb, orig_geo, orig_live = resolve_stones, read_neighbours, read_geo, ledger_item_exists
+        orig_planet = load_planet
         try:
             globals()["read_neighbours"] = lambda path=NEIGHBOURS: nb
             globals()["read_geo"] = lambda path=TILES_GEO: {i: (0.0, 0.0) for i in range(20)}
@@ -600,11 +602,28 @@ def cmd_selftest(_a):
             print("%s cmd_check passes when def db is unavailable but every stone resolved in src/"
                   % ("ok  " if ok else "FAIL"))
             n_fail += 0 if ok else 1
+            with open(tp, "a", encoding="utf-8", newline="") as fh:
+                csv.writer(fh, lineterminator="\n").writerow([good[0]["id"], PLANET_TILES])
+            globals()["load_planet"] = lambda save, dump: {
+                "tiles": PLANET_TILES, "biome": ["RM_Stillsand"] * PLANET_TILES,
+                "aliases": {}, "unresolved": [], "known_biomes": EXCLUDED_BIOMES,
+                "save_mods": ["a"], "dump_mods": ["a"], "landmark_tiles": set(),
+            }
+            buf_bad = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(buf_bad):
+                    rc_bad = cmd_check(argparse.Namespace(spec=sp, save="toy.rws", dump="toy"))
+            except IndexError:
+                rc_bad = None
+            ok = rc_bad == 1 and "tiles off the planet: [21872]" in buf_bad.getvalue()
+            print("%s cmd_check reports an off-planet tile with --save" % ("ok  " if ok else "FAIL"))
+            n_fail += 0 if ok else 1
         finally:
             globals()["resolve_stones"] = orig_res
             globals()["read_neighbours"] = orig_nb
             globals()["read_geo"] = orig_geo
             globals()["ledger_item_exists"] = orig_live
+            globals()["load_planet"] = orig_planet
     # sanity probes: the real resolvers can see what exists
     src = src_rocks()
     for n in ("RM_LanternstoneWall", "RM_CathedralDeckPlate"):

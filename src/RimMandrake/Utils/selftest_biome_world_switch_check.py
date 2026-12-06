@@ -11,6 +11,8 @@ import contextlib
 import io
 import os
 import sys
+import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -49,6 +51,25 @@ _, cf = C.formula_names(["RM_RustCathedral", "RUT_Cauldron"], src_fake, {3765: "
 ok(3765 not in cf, "a retired name on a hash the dump gives a def is no conflict: %s" % sorted(cf))
 _, cf = C.formula_names(["RM_RustCathedral"], src_fake, {3765: "SomeDumpDef"}, {"SomeDumpDef": 3765})
 ok(3765 in cf, "a src name the dump lacks on a hash the dump gives another def is a conflict: %s" % sorted(cf))
+
+
+# Probe errors must stop the check before it reads or judges the target save.
+donor = "ExtremeDesert"
+donor_hash = C.short_hash(donor)
+with tempfile.TemporaryDirectory() as tmp:
+    missing = os.path.join(tmp, "missing-probe.rws")
+    target = C.canonical_save()
+    with patch.object(C.worldmap, "load_hash_table", return_value=({donor_hash: donor}, {donor: donor_hash})):
+        try:
+            code, out = run(["--save", target, "--probe", missing])
+        except FileNotFoundError:
+            code, out = None, ""
+        ok(code == 2 and "UNMEASURED" in out and missing in out,
+           "missing probe returns UNMEASURED (exit %s)" % code)
+        with patch.object(C, "decode", return_value=(["RM_Stillsand"], set(), [])) as decode:
+            code, out = run(["--save", target, "--probe", target])
+        ok(code == 2 and "UNMEASURED" in out and decode.call_count == 1,
+           "donor-free probe returns UNMEASURED before decoding the target (exit %s)" % code)
 
 try:
     fwd, rev = C.worldmap.load_hash_table("BiomeDef")

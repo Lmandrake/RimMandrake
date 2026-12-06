@@ -149,7 +149,11 @@ def main(argv=None):
 
     # Sanity probe: the instrument must SEE donors where they are known to be.
     if a.probe:
-        pnames, _, _ = decode(a.probe, fwd, by_formula, conflict)
+        try:
+            pnames, _, _ = decode(a.probe, fwd, by_formula, conflict)
+        except OSError as e:
+            print("UNMEASURED: cannot read probe %s (%s)" % (a.probe, e))
+            return 2
         seen = sum(1 for n in pnames if n in DONORS)
         print("probe %s: %d tiles on donor defs" % (os.path.basename(a.probe), seen))
         if seen == 0:
