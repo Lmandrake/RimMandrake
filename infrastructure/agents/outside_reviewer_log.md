@@ -3223,3 +3223,12 @@ Outcome: CLEAN
 - what: Read `selftest_walk_small_list.py` whole against `design/specs/2026-11-24-full-list-walk-not-per-mod/boundary.md` (21 of 21 promises covered) and `small_list.py`. Found a Reason 2 test gap in `t_a_homed_mod_needs_what_its_own_files_need`: unusable `code_home.json` raising `CouldNotLook` was untested. Added unparseable and absent-folder `code_home.json` checks plus `atexit` temp-dir cleanup in `2171a3db0a83`. Verified both checks FAIL on planted faults in `small_list.py` and PASS (55 of 55) on real code. Marked `selftest_walk_small_list.py` clean; census reads `RESULT: 0 left of 2197 matched`, and kinds 1 through 5 have no jobs left.
 - landed: main 2171a3db0a83 (test) + this log and clean record
 - machine: nothing
+
+
+
+## DEF_AUDIT UtilityCreatures   Sun Dec  6 14:35:05 PST 2026
+- files: 6 XML files under src/RimMandrake/UtilityCreatures/ (`About/About.xml`, `Defs/JobDefs/Jobs_UtilityCreatures.xml`, `Defs/StatDefs/Stats_UtilityCreatures.xml`, `Defs/ThingDefs_Races/Races_UtilityCreatures.xml`, `Defs/ThinkTreeDefs/ThinkTreeDefs_UtilityCreatures.xml`, `Defs/TrainableDefs/Trainables_UtilityCreatures.xml`)
+- result: AUDIT 0
+- what: Audited all 6 XML files of `UtilityCreatures` (new in `ac6ee9a94dc`) against `src/` and RimWorld `Data/`. Found 0 faults across `animal-density`, `mayrequire-top-level`, `xpath-matches-nothing`, and `undeclared-defname`, and 0 could not look. Verified all 5 `RM_` def references, 8 C# classes, 26 vanilla/DLC def references, and `Animal_PreWander`. Wrote `infrastructure/agents/outside_review/def_audit/UtilityCreatures.md` on branch `outside-review/DEF_AUDIT_UtilityCreatures` (`c089857620f`). Kinds 1 through 5 now have 0 jobs left (`RESULT: 0 left of 2197 matched`).
+- landed: branch outside-review/DEF_AUDIT_UtilityCreatures (c089857620f); log on main
+- machine: nothing
