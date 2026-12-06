@@ -199,11 +199,11 @@ namespace RimMandrake.Graffiti
                 }
                 subject = orders.SubjectAt(cell);
                 targetFaction = orders.FactionAt(cell);
-                markFit = GraffitiPool.FitFor(ordered, room + RM_GraffitiKernel.OrderSqueeze);
+                markFit = GraffitiPool.FitFor(ordered, room + 0.3f);
                 return ordered;
             }
             ThingDef chosen = GraffitiPool.PickForDesignator(pawn, room, cell);
-            markFit = chosen != null ? GraffitiPool.FitFor(chosen, room + RM_GraffitiKernel.OrderSqueeze) : 1f;
+            markFit = chosen != null ? GraffitiPool.FitFor(chosen, room + 0.3f) : 1f;
             return chosen;
         }
 

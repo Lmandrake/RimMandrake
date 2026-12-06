@@ -108,7 +108,7 @@
    "kind": "offline",
    "stage": "4-5",
    "file": "src/RimMandrake/Utils/selftest_graffiti_fuzz.py",
-   "observes": "kernel rules by fuzz: weighted pick, meme/skill/hostility gates, reaction priority, scrub-protection predicates, wall-cell candidates, breach lure, kernel6: the six rules only blind lane 1 caught (0755474953), orders: two paint orders the designator accepts never paint over each other (named or any mark) (NOT weather)",
+   "observes": "kernel rules by fuzz: weighted pick, meme/skill/hostility gates, reaction priority, scrub-protection predicates, wall-cell candidates, breach lure, kernel6: the six rules only blind lane 1 caught (0755474953) (NOT weather)",
    "reads": [
     "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs",
     "src/RimMandrake/Graffiti/Source/SelfTest/RimMandrakeGraffiti.SelfTest.csproj",
