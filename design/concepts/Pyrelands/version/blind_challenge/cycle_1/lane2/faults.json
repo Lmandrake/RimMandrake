@@ -1,0 +1,97 @@
+{
+ "faults": [
+  {
+   "id": "RIMMANDRAKE_ADD_PYRE_SWITCH_FOR_THREE_WEATHERS",
+   "class": "Problem",
+   "bar": "mechanics_switch_plain_no_biome",
+   "criterion": "record.json mechanics_switch_plain_no_biome: a plain on/off for each kept mechanic '(... the three weathers ...)', each on by default, with no biome in any switch",
+   "evidence": [
+    "lane1 D_SWITCH_LIST FAIL (blind): no setting takes ash fall, cinderfall or black rain off the weather rolls",
+    "PyrelandsAshField.ApplySettings rewrote only the ash-drift split and the smoke weight; the three skies' weights had no switch",
+    "T_CONDITIONS_NOT_BIOME_OFFLINE stayed green: its SWITCHES list held 5 of the bar's mechanics",
+    "the fire clock's label read 'Fire clock (the biome's fire fronts, ...)', a biome in a mechanic's switch (the decider's own BIOME_WORDS rule, unread for that switch)"
+   ],
+   "would_pass": "a default-on switch with no biome in its label that zeroes the three skies' table weights, and a decider that checks the bar's whole list",
+   "smallest_fix": "threeSkiesEnabled (own switch, Ash field group) written in ApplySettings; fire-clock label without 'the biome's'; SWITCHES extended to the bar's list",
+   "verdict_on_criterion": "criterion sound: the bar's words name the three weathers",
+   "status": "FIXED ad3a7ae21a3ef0ffaabaf63c9e4251128a4b3efa",
+   "against": "mod"
+  },
+  {
+   "id": "RIMMANDRAKE_FIX_PYRE_FRONT_LINE_READS_IGNITION_BEARING",
+   "class": "Problem",
+   "bar": "inv_burn_line_fire_clock",
+   "criterion": "record.json inv_burn_line_fire_clock / fire_catches_and_runs: the Burn arrives from upwind on Ignition's fire as a front; the caller's own promise: 'the line lies across the wind, so it walks abreast'",
+   "evidence": [
+    "lane1 K_SCAR_EDGE_WIND NOTE: Ignition's declaration reads 0 deg = +x; the Pyrelands kernel reads 0 deg = +z",
+    "Ignition WindSample: Vx = cos(bearing), Vy = sin(bearing) (RM_IgnitionTypes.cs); RM_BurnKernel.FrontLine(angle): (sin, cos)",
+    "PyrelandsFireFront.IgniteLine passed w.BearingDegrees to AcrossWind: the line lay at cos(2b) to the wind",
+    "T_FRONT_ACROSS_WIND_OFFLINE on the parent: 60 of 72 bearings off-across, |cos| 1.00 at bearing 0, the Pyrelands' prevailing bearing"
+   ],
+   "would_pass": "a 24-cell scheduled front perpendicular to Ignition's wind at every bearing",
+   "smallest_fix": "angle = AcrossWind(compass angle of the wind vector, atan2(Vx, Vy))",
+   "verdict_on_criterion": "criterion sound",
+   "status": "FIXED ad3a7ae21a3ef0ffaabaf63c9e4251128a4b3efa",
+   "against": "mod"
+  },
+  {
+   "id": "RIMMANDRAKE_PIN_PYRE_THREE_SKIES_WRITTEN_WEIGHT",
+   "class": "Problem",
+   "bar": "mechanics_switch_plain_no_biome",
+   "criterion": "a decider of the bar goes red when the switch stops doing what it says",
+   "evidence": [
+    "planted PF_CALLER_SKIES_SWITCH_NO_EFFECT (threeSkiesEnabled ? xml : xml) survived every decider (planted_results.jsonl): the deciders saw only that the switch is read"
+   ],
+   "would_pass": "a decider red on that plant",
+   "smallest_fix": "T_SETTINGS_SWEEP_OFFLINE fact three_skies pins the written expression and the three names",
+   "verdict_on_criterion": "criterion sound",
+   "status": "FIXED e0c169ec9a19faa87a1fd55ba235f93e27065af4",
+   "against": "check"
+  },
+  {
+   "id": "RIMMANDRAKE_NOTE_PYRE_HEAT_IMMUNITY_UNCHECKED_OFFLINE",
+   "class": "Polish",
+   "bar": "furnacebeast_warms",
+   "criterion": "planted behaviour faults go red",
+   "evidence": [
+    "planted PF_ART_HEAT_IMMUNITY_INVERTED (armorCategory == Heat) survived: no offline test reads the prefix's behaviour",
+    "the brief named Patch_FurnaceBeastHeatImmunity.cs a kernel of inv_art_and_text, but no in-scope decider claims heat immunity: it is bar furnacebeast_warms (out of this round's scope), decided by the Stage 6 scene furnace_thermal_bed (heat immunity against an ullai in the same fire)"
+   ],
+   "would_pass": "the Stage 6 scene's reading",
+   "smallest_fix": "none in this round",
+   "verdict_on_criterion": "not this round's bar",
+   "status": "NOTED (Polish, not part of passing)",
+   "against": "check"
+  },
+  {
+   "id": "RIMMANDRAKE_NOTE_PYRE_WARNING_DIRECTION_UNCHECKED_OFFLINE",
+   "class": "Polish",
+   "bar": "burn_comes_from_upwind",
+   "criterion": "planted behaviour faults go red",
+   "evidence": [
+    "planted PF_CALLER_WARNING_UPWIND (Downwind arguments reversed in MapComponent_BurnLine's approach warning) survived: no offline test reads that caller; the bar proves at stage 6 and its live scene decides it",
+    "the shipped code is correct (Downwind reads the wind vector, no convention mix)"
+   ],
+   "would_pass": "the stage 6 scene",
+   "smallest_fix": "none needed now (test 1: no failure, the live scene owns the bar)",
+   "verdict_on_criterion": "sound",
+   "status": "NOTED (Polish, not part of passing)",
+   "against": "check"
+  },
+  {
+   "id": "RIMMANDRAKE_PRUNE_PYRE_DEAD_KERNEL_WIND_AND_SMOKE",
+   "class": "Polish",
+   "bar": "one_ash_one_smoke_harm",
+   "criterion": "0.3.0 removes the wind-driven burn kernel and RM_FE_SmokeChoke (VERSION.json why)",
+   "evidence": [
+    "lane1 K_SMOKE_HARM_IS_IGNITIONS INFO; no shipped caller of SmokeSeverityGain (grep outside Kernel/SelfTest: none), so no Pyrelands lung dose is applied",
+    "RM_BurnKernel still holds WindProbes/CarryPlan/FlankPlan/WindCarryDue/VanillaSpreadRuns/FirePace with no shipped caller; T_FUZZ, T_BURN_LANES and T_FIRE_PACE_MODEL_OFFLINE still exercise them"
+   ],
+   "would_pass": "dead kernel code removed with the tests that exercise only it",
+   "smallest_fix": "a cleanup at the next touch of RM_BurnKernel.cs / RM_FireEcoKernel.cs (polish line)",
+   "verdict_on_criterion": "no behaviour harm: the harm bar holds",
+   "status": "NOTED (Polish, not part of passing; polish.md line)",
+   "against": "mod"
+  }
+ ]
+}

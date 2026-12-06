@@ -65,17 +65,17 @@
   "test_blob": "52e77f359608b952f27ccbba23703ff5a8fa1ab3"
  },
  "T_CONDITIONS_NOT_BIOME_OFFLINE": {
-  "at": "2026-12-06T17:08:17Z",
+  "at": "2026-12-06T23:34:55Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_conditions_not_biome.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_conditions_not_biome.py",
   "last": "FAIL",
-  "patch": "--- a/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n+++ b/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n@@ -132,7 +132,7 @@\n \n         // Plain switch for herd thirst (bar mechanics_switch_plain_no_biome): runs on any map where its condition holds.\n         // Fire sense and meal before fire duty moved to Ignition 0.2.0.\n-        public static bool herdThirstEnabled = true;\n+        public static bool herdThirstEnabled = false;\n \n         public override void ExposeData()\n         {\n",
+  "patch": "diff --git a/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs b/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\nindex d50ab345347..85e62fed979 100644\n--- a/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n+++ b/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n@@ -394,7 +394,7 @@ namespace RimMandrake.Pyrelands\n                 }\n                 }\n                 list.Gap();\n-                list.CheckboxLabeled(\"Ash fall, cinderfall and black rain come as weathers\", ref threeSkiesEnabled,\n+                list.CheckboxLabeled(\"Ash fall, cinderfall and black rain come as weathers on the Pyrelands\", ref threeSkiesEnabled,\n                     \"Shipped default: ON. Ash fall (grey storms that lay ash), cinderfall (glowing cinders and lightning) and black rain \"\n                   + \"(which puts fires out) come in the normal weather rolls of a map whose weather table holds them. Off: none of the \"\n                   + \"three is rolled; an ordinary rain that an event forces still falls black where the rain falls black. Applies to the \"\n",
   "patch_files": [
    "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs"
   ],
-  "patch_sha": "1d95f050ca111465",
+  "patch_sha": "fb067d2947964846",
   "rc": 1,
-  "test_blob": "a0656a4d971bfbf0a6424a771b2515ed5b6db99b"
+  "test_blob": "f0f7249f91d2b1d6268e980912c1d86e5bd2efbd"
  },
  "T_CRESTFEATHER_OWN_ART_OFFLINE": {
   "at": "2026-11-27T03:03:27Z",
@@ -275,17 +275,17 @@
   "test_blob": "0a0314f1e4ce200a82b3f17ec77180c745fb10ed"
  },
  "T_SETTINGS_SWEEP_OFFLINE": {
-  "at": "2026-12-06T17:08:17Z",
+  "at": "2026-12-06T23:35:07Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_settings_sweep.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_settings_sweep.py",
   "last": "FAIL: the unchanged copy is not green",
-  "patch": "--- a/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n+++ b/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n@@ -114,7 +114,7 @@\n         // PYRE_ASH_BUILD_EVERY_SCAR_A_SEEDBED (design/RimMandrake/pyrelands_ash_redesign_2026-10-12.md \u00a75, \u00a75a). Every number\n         // PROVISIONAL. All off: deep ash reads its XML 0.70 and nothing else changes. None affects worldgen.\n         public static bool ashWaterFertilityEnabled = true;\n-        public static float ashDryFertility = 0.70f;\n+        public static float ashDryFertility = 0.55f;\n         public static float ashWateredFertility = 1.40f;\n         public static int ashNaturalWaterRadius = 2;\n         public static bool freshBurnBonusEnabled = true;\n",
+  "patch": "diff --git a/src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs b/src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs\nindex 71238a47d89..7d03cec831a 100644\n--- a/src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs\n+++ b/src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs\n@@ -689,7 +689,7 @@ namespace RimMandrake.Pyrelands\n                         {\n                             if (r.weather != sky) continue;\n                             if (!skyWeightXml.ContainsKey(sky)) skyWeightXml[sky] = r.commonality;\n-                            r.commonality = RM_PyrelandsSettings.threeSkiesEnabled ? skyWeightXml[sky] : 0f;\n+                            r.commonality = RM_PyrelandsSettings.threeSkiesEnabled ? skyWeightXml[sky] : skyWeightXml[sky];\n                         }\n                     }\n                 }\n",
   "patch_files": [
-   "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs"
+   "src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs"
   ],
-  "patch_sha": "0ad5e03dca9205f3",
+  "patch_sha": "85bcfa79e9544f4e",
   "rc": 1,
-  "test_blob": "d5c8430b93dff4f85875d4ff17262fc160f79c64"
+  "test_blob": "eb96e71fecc239ee7d533ce57bbd430f2618cd24"
  },
  "T_SITE": {
   "at": "2026-12-06T17:08:29Z",

@@ -1,0 +1,32 @@
+{
+ "tests_edited": [
+  {
+   "path": "src/RimMandrake/Pyrelands/selftest_pyrelands_conditions_not_biome.py",
+   "test": "T_CONDITIONS_NOT_BIOME_OFFLINE",
+   "why": "SWITCHES extended to the bar's whole list (+10 switches), 3 mutants added; nothing removed or weakened",
+   "before": "f73911ae888e09d4",
+   "after": "ad9a7826666dfaec"
+  },
+  {
+   "path": "src/RimMandrake/Pyrelands/selftest_pyrelands_settings_sweep.py",
+   "test": "T_SETTINGS_SWEEP_OFFLINE",
+   "why": "at ad3a7ae21a3e: MASTER_LEAVES names the new own-switch threeSkiesEnabled (the master_tooltip fact), the fire-clock mutant's anchor follows the new label (still red); at e0c169ec9a19: new fact three_skies and 2 mutants. Nothing removed or weakened",
+   "before": "453c79fabcbea6f6",
+   "after": "354f95dfa19e1724"
+  },
+  {
+   "path": "src/RimMandrake/Pyrelands/selftest_pyrelands_front_across_wind.py",
+   "test": "T_FRONT_ACROSS_WIND_OFFLINE",
+   "why": "new test (supports inv_burn_line_fire_clock, fire_catches_and_runs, burn_comes_from_upwind)",
+   "before": null,
+   "after": "b1efcd99baa03a86"
+  },
+  {
+   "path": "src/RimMandrake/Pyrelands/preflight_pyrelands.py",
+   "test": "T_SITE (reads its DEFAULTS)",
+   "why": "DEFAULTS gains threeSkiesEnabled: True (the shipped default of the new setting)",
+   "before": "a1057f366e3891d4",
+   "after": "4fc962ef247c4988"
+  }
+ ]
+}

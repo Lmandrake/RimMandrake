@@ -2382,7 +2382,7 @@
    "kind": "offline",
    "stage": "4-5",
    "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_front_across_wind.py",
-   "observes": "the shipped `float angle = ...;` of PyrelandsFireFront.IgniteLine, compiled with Kernel/RM_BurnKernel.cs against a WindSample in Ignition's convention (0 = +x, counter-clockwise) at every 5 degrees: the 24-cell FrontLine lies across the wind (|cos| <= 0.2). Red first on the 0.3.0 build (60 of 72 bearings off, the line ALONG the wind at the Pyrelands' prevailing bearing 0): blind cycle 1 of 0.3.0, fault PYRELANDS_FIX_FRONT_LINE_READS_IGNITION_BEARING_AS_COMPASS",
+   "observes": "the shipped `float angle = ...;` of PyrelandsFireFront.IgniteLine, compiled with Kernel/RM_BurnKernel.cs against a WindSample in Ignition's convention (0 = +x, counter-clockwise) at every 5 degrees: the 24-cell FrontLine lies across the wind (|cos| <= 0.2). Red first on the 0.3.0 build (60 of 72 bearings off, the line ALONG the wind at the Pyrelands' prevailing bearing 0): blind cycle 1 of 0.3.0, fault RIMMANDRAKE_FIX_PYRE_FRONT_LINE_READS_IGNITION_BEARING",
    "reads": [
     "src/RimMandrake/Pyrelands/Source/PyrelandsFireFront.cs",
     "src/RimMandrake/Pyrelands/Source/Kernel/RM_BurnKernel.cs"

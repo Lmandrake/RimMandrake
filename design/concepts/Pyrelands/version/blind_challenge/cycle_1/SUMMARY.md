@@ -8,6 +8,11 @@ Recorded blind at 2026-12-06 ~22:20Z (UTC), from the bars (tree.json, sheet.md, 
 inventory words of record.json), the settings as shipped and the Defs/Patches/Textures/Languages, before any builder test or
 code beyond the named kernels. 53 rows [measured]: 36 PASS, 1 FAIL, 14 UNSETTLED (13 not_kernel rows owed to Stage 6, 1 sweep
 row D_ROSTER_ULLAI_OFF), 2 INFO. Run: `python3 lane1/run_lane1.py` (exit 1 while the FAIL stands).
+After the fixes, `lane2/lane1_rows_after_fix.jsonl`: 53 rows, 37 PASS, 0 FAIL, 14 UNSETTLED, 2 INFO [measured]. D_SWITCH_LIST
+now PASS. Its matcher was edited after the blind record (it keyed on field names; it now reads the checkbox whose label names
+ash fall, cinderfall and black rain): shown FAIL on the parent's RM_PyrelandsMod.cs and PASS on the fix. The two INFO rows
+resolved in lane 2: ApplySettings clamps watered >= dry at startup and map load (the load path is covered); the smoke dose
+has no shipped caller (Polish, below).
 - FAIL `D_SWITCH_LIST` (mechanics_switch_plain_no_biome): the bar names "the three weathers" among the kept mechanics with a
   plain on/off; no setting takes ash fall, cinderfall or black rain off the weather rolls (smokeWeatherEnabled is the smoke;
   blackRainDousingEnabled changes dousing only; ambientAsh is ash drift). Lane 2 reads whether the bar means another switch.
@@ -16,30 +21,71 @@ row D_ROSTER_ULLAI_OFF), 2 INFO. Run: `python3 lane1/run_lane1.py` (exit 1 while
 - NOTE in `K_SCAR_EDGE_WIND`: the Ignition declaration reads 0 deg = +x; this kernel reads 0 deg = +z; lane 2 reads callers.
 
 ## Lane 2 reruns
-(pending)
+- `lane2/reruns.jsonl`: 37 of the 38 offline tests plus the record decider RECORD_ART_SHEET, before any change [measured]:
+  37 of 37 match their recorded result and last line. T_ROUND6_GAPS is FAIL, as recorded (it decides no offline bar).
+  Not rerun: T_BURN_LANES (recorded 383 s; its inputs are kernels no fix touched).
+- Every decider of the three offline bars is PASS: T_SETTINGS_SWEEP_OFFLINE, T_SETTINGS_SCREENS, T_SITE (inv_settings_gate);
+  RECORD_ART_SHEET, T_DEFS_OFFLINE (inv_art_and_text); T_CONDITIONS_NOT_BIOME_OFFLINE, T_SETTINGS_SWEEP_OFFLINE,
+  T_SETTINGS_SCREENS (mechanics_switch_plain_no_biome).
+- After the fixes: `rerun_relation.py --old ac223e9024` named 22 touched offline checks; `lane2/reruns_after_fix.jsonl`:
+  21 PASS, T_ROUND6_GAPS FAIL as recorded [measured]. The three "DIFF" lines are more mutants red (49 and 17) and the new test.
 
 ## Planted
-(pending)
+`lane2/planted_faults.json`: 20 faults, `lane2/plant_faults.py` (restores on SIGTERM/SIGINT/SIGHUP). Baseline: every suite
+green, lane 1 no FAIL. 16 of 20 caught on the first pass [measured]; after the check repair, 17 of 20.
+- Survived and repaired: PF_CALLER_SKIES_SWITCH_NO_EFFECT (the new switch read but without effect): caught by
+  T_SETTINGS_SWEEP_OFFLINE's new fact three_skies (Problem against the check, FIXED e0c169ec9a1).
+- Survived, Polish: PF_ART_HEAT_IMMUNITY_INVERTED (bar furnacebeast_warms, out of this round; a Stage 6 scene decides it),
+  PF_CALLER_WARNING_UPWIND (bar burn_comes_from_upwind proves at Stage 6; the shipped code is right),
+  PF_DIG_IGNORES_SWITCH (near-equivalent: the designator's Visible and the job giver still read the switch).
+- Last row `{"tree_clean_after": true}`.
 
 ## Faults
-(pending)
+`lane2/faults.json`: 3 Problems, all FIXED; 3 Polish.
+- RIMMANDRAKE_ADD_PYRE_SWITCH_FOR_THREE_WEATHERS (Problem, mod, mechanics_switch_plain_no_biome): the bar names "the three
+  weathers" among the kept mechanics with a plain on/off; no switch existed. Also the fire-clock label named the biome.
+- RIMMANDRAKE_FIX_PYRE_FRONT_LINE_READS_IGNITION_BEARING (Problem, mod, inv_burn_line_fire_clock / fire_catches_and_runs):
+  PyrelandsFireFront.IgniteLine gave Ignition's bearing (0 = +x, counter-clockwise) to AcrossWind/FrontLine (0 = +z,
+  clockwise). A scheduled front lay at cos(2b) to the wind: ALONG it at the Pyrelands' prevailing bearing 0.
+- RIMMANDRAKE_PIN_PYRE_THREE_SKIES_WRITTEN_WEIGHT (Problem, check): see Planted.
+- Polish: RIMMANDRAKE_NOTE_PYRE_HEAT_IMMUNITY_UNCHECKED_OFFLINE, RIMMANDRAKE_NOTE_PYRE_WARNING_DIRECTION_UNCHECKED_OFFLINE,
+  RIMMANDRAKE_PRUNE_PYRE_DEAD_KERNEL_WIND_AND_SMOKE (one line on version/polish.md).
 
 ## Fixes
-(pending)
+`lane2/fixes.jsonl`, each red then green, each command rerunnable (`lane2/red_green.py` exports the tree at a sha):
+- ad3a7ae21a3 (mod, unit rm-detached-bench-rimmandrake-judge-pyrelands-blind-cycle-1796593109): the two mod Problems.
+  Red on the parent ac223e9024: T_FRONT_ACROSS_WIND_OFFLINE rc 1 (60 of 72 bearings off-across), T_CONDITIONS_NOT_BIOME_OFFLINE
+  rc 1; green on ad3a7ae21a3, rc 0 both. New setting `threeSkiesEnabled` (default on, its own switch like sand shovelling, in
+  the Ash field group beside ash drift): ApplySettings writes the three skies' XML weight, or 0 when off. FireEcologyHook.dll
+  rebuilt (winbuild, not deployed).
+- e0c169ec9a1 (check repair): T_SETTINGS_SWEEP_OFFLINE fact three_skies, rc 1 on the plant, rc 0 on the real build.
+- The mod fix owes its one fresh reader (`fresh_reader.py read --fix ad3a7ae21a3 ...`; `lane2/fix_reviews.jsonl` is the steward's).
 
 ## Steward's decisions enacted
-(pending; sealed until lane 1 is committed)
+None. The sealed file holds six 2026-11-16/17 hold, release, re-pin and bar-added lines of the 0.1.0 era; each is already
+carried out on main and none acts on this cycle.
 
 ## Tests edited
-(pending)
+`tests_edited.json`: T_CONDITIONS_NOT_BIOME_OFFLINE (switch list extended to the bar's own list, 3 mutants added),
+T_SETTINGS_SWEEP_OFFLINE (MASTER_LEAVES names the new own switch; a mutant anchor follows the new label; new fact three_skies
+and 2 mutants), new T_FRONT_ACROSS_WIND_OFFLINE, preflight_pyrelands.py DEFAULTS (the new setting). Nothing removed or weakened.
+Red-seen recorded for T_CONDITIONS_NOT_BIOME_OFFLINE and T_SETTINGS_SWEEP_OFFLINE (version/evidence/red_seen.json).
 
 ## Unsettled
-(pending)
+13 not_kernel rows, each owed to Stage 6 (bars proving at 6 or later): populations, walk season, ruins, weather looks, fire
+catches, smoke chokes, grass under ash, burn from upwind, one ash one lung, hawk letter live, all switches off runs clean,
+ash field live, burn clock declared. D_ROSTER_ULLAI_OFF (populations_are_the_biomes_own, stage 6): with Ullai herds off,
+grazers 0.88 vs big predators 1.10 by spawn share; settles with a fresh-map census with ullaiEnabled off.
 
 ## Exit
-offline_bars: {inv_settings_gate: red, inv_art_and_text: red, mechanics_switch_plain_no_biome: red}
+offline_bars: {inv_settings_gate: green, inv_art_and_text: green, mechanics_switch_plain_no_biome: green}
 problems_open: 0
-exit_met: false
+exit_met: true
 
 ## Owed
-(pending)
+- One fresh reader of the mod fix ad3a7ae21a3 (PyrelandsFireFront.cs, RM_PyrelandsMod.cs, PyrelandsAshField.cs).
+- The live scenes of the touched Stage 6 bars (the relation lists them) on the next in-game visit.
+- Pipeline, not filed again: the publish door tied rimflow/selftest_control.py (red on main: a pipe-verb timing bar under
+  machine load) to Utils/selftest_settings_screens.py through its import closure and refused the first fix publish. The tip
+  check already watches that red (ops_watch tip:red, its own item, closed RIMMANDRAKE_FIX_TIP_CHECK_RED_B55B68BB reopens on
+  it). This run kept its fix off that file.

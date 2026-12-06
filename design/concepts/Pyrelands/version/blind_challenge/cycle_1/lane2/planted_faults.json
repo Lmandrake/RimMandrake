@@ -1,0 +1,192 @@
+{
+ "faults": [
+  {
+   "id": "PF_SET_WATERED_CLAMP_GONE",
+   "file": "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs",
+   "old": "                    ashWateredFertility = Mathf.Max(ashWateredFertility, ashDryFertility);\n                    list.Label(\"Natural water reach",
+   "new": "                    list.Label(\"Natural water reach",
+   "bars": [
+    "inv_settings_gate"
+   ]
+  },
+  {
+   "id": "PF_SET_SLIDER_EXCLUDES_DEFAULT",
+   "file": "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs",
+   "old": "scorchFruitMapCap = (int)list.Slider(scorchFruitMapCap, 10f, 100f);",
+   "new": "scorchFruitMapCap = (int)list.Slider(scorchFruitMapCap, 50f, 100f);",
+   "bars": [
+    "inv_settings_gate"
+   ]
+  },
+  {
+   "id": "PF_SET_SCRIBE_DEFAULT_DRIFTS",
+   "file": "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs",
+   "old": "Scribe_Values.Look(ref freshBurnDays, \"freshBurnDays\", 6f);",
+   "new": "Scribe_Values.Look(ref freshBurnDays, \"freshBurnDays\", 3f);",
+   "bars": [
+    "inv_settings_gate"
+   ]
+  },
+  {
+   "id": "PF_GATE_IGNORES_MASTER",
+   "file": "src/RimMandrake/Pyrelands/Source/PyrelandsMechanicsGate.cs",
+   "old": "public static bool On => RM_PyrelandsSettings.pyrelandsEnabled;",
+   "new": "public static bool On => true;",
+   "bars": [
+    "inv_settings_gate",
+    "mechanics_switch_plain_no_biome"
+   ]
+  },
+  {
+   "id": "PF_PREFLIGHT_SKIES_DEFAULT_OFF",
+   "file": "src/RimMandrake/Pyrelands/preflight_pyrelands.py",
+   "old": "    \"threeSkiesEnabled\": True,",
+   "new": "    \"threeSkiesEnabled\": False,",
+   "bars": [
+    "inv_settings_gate"
+   ]
+  },
+  {
+   "id": "PF_PREFLIGHT_SMOKE_DEFAULT_OFF",
+   "file": "src/RimMandrake/Pyrelands/preflight_pyrelands.py",
+   "old": "\"smokeWeatherEnabled\": True, \"smokeWeatherFrequency\": 1.0,",
+   "new": "\"smokeWeatherEnabled\": False, \"smokeWeatherFrequency\": 1.0,",
+   "bars": [
+    "inv_settings_gate"
+   ]
+  },
+  {
+   "id": "PF_SWITCH_SKIES_DEFAULT_OFF",
+   "file": "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs",
+   "old": "public static bool threeSkiesEnabled = true;",
+   "new": "public static bool threeSkiesEnabled = false;",
+   "bars": [
+    "mechanics_switch_plain_no_biome"
+   ]
+  },
+  {
+   "id": "PF_SWITCH_SKIES_LABEL_NAMES_BIOME",
+   "file": "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs",
+   "old": "list.CheckboxLabeled(\"Ash fall, cinderfall and black rain come as weathers\", ref threeSkiesEnabled,",
+   "new": "list.CheckboxLabeled(\"Ash fall, cinderfall and black rain come as weathers on the Pyrelands\", ref threeSkiesEnabled,",
+   "bars": [
+    "mechanics_switch_plain_no_biome"
+   ]
+  },
+  {
+   "id": "PF_ART_HEAT_IMMUNITY_DEFNAME",
+   "file": "src/RimMandrake/Pyrelands/Source/Patch_FurnaceBeastHeatImmunity.cs",
+   "old": "GetNamedSilentFail(\"RM_FurnaceBeast\")",
+   "new": "GetNamedSilentFail(\"RM_FurnaceBeastX\")",
+   "bars": [
+    "inv_art_and_text"
+   ]
+  },
+  {
+   "id": "PF_ART_HEAT_IMMUNITY_INVERTED",
+   "file": "src/RimMandrake/Pyrelands/Source/Patch_FurnaceBeastHeatImmunity.cs",
+   "old": "dinfo.Def.armorCategory != HeatCategory",
+   "new": "dinfo.Def.armorCategory == HeatCategory",
+   "bars": [
+    "inv_art_and_text"
+   ]
+  },
+  {
+   "id": "PF_TEXT_SHOVEL_KEY_MISSING",
+   "file": "src/RimMandrake/Pyrelands/Source/RM_TerrainDig.cs",
+   "old": "defaultDesc = \"RM_ShovelSandDesc\".Translate();",
+   "new": "defaultDesc = \"RM_ShovelSandDescription\".Translate();",
+   "bars": [
+    "inv_art_and_text"
+   ]
+  },
+  {
+   "id": "PF_DIG_IGNORES_SWITCH",
+   "file": "src/RimMandrake/Pyrelands/Source/RM_TerrainDig.cs",
+   "old": "            if (!RM_PyrelandsSettings.sandShovelEnabled) return false;\n",
+   "new": "",
+   "bars": [
+    "inv_art_and_text",
+    "mechanics_switch_plain_no_biome"
+   ]
+  },
+  {
+   "id": "PF_CALLER_FRONT_READS_BEARING",
+   "file": "src/RimMandrake/Pyrelands/Source/PyrelandsFireFront.cs",
+   "old": "RM_BurnKernel.AcrossWind(Mathf.Repeat(Mathf.Atan2((float)w.Vx, (float)w.Vy) * Mathf.Rad2Deg, 360f))",
+   "new": "RM_BurnKernel.AcrossWind((float)w.BearingDegrees)",
+   "bars": [
+    "inv_burn_line_fire_clock",
+    "fire_catches_and_runs"
+   ]
+  },
+  {
+   "id": "PF_CALLER_SKIES_SWITCH_NO_EFFECT",
+   "file": "src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs",
+   "old": "r.commonality = RM_PyrelandsSettings.threeSkiesEnabled ? skyWeightXml[sky] : 0f;",
+   "new": "r.commonality = RM_PyrelandsSettings.threeSkiesEnabled ? skyWeightXml[sky] : skyWeightXml[sky];",
+   "bars": [
+    "mechanics_switch_plain_no_biome",
+    "inv_weather"
+   ]
+  },
+  {
+   "id": "PF_CALLER_SMOKE_IGNORES_SWITCH",
+   "file": "src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs",
+   "old": "RM_PyrelandsSettings.smokeWeatherEnabled, gateOn,",
+   "new": "true, gateOn,",
+   "bars": [
+    "pyre_smoke_weather_chokes",
+    "inv_settings_gate"
+   ]
+  },
+  {
+   "id": "PF_CALLER_STAMP_IGNORES_BONUS_SWITCH",
+   "file": "src/RimMandrake/Pyrelands/Source/FireEcologyHook.cs",
+   "old": "RM_FireEcoKernel.BurnStampMay(PyrelandsMechanicsGate.On, RM_PyrelandsSettings.freshBurnBonusEnabled,",
+   "new": "RM_FireEcoKernel.BurnStampMay(PyrelandsMechanicsGate.On, true,",
+   "bars": [
+    "inv_ash_field",
+    "mechanics_switch_plain_no_biome"
+   ]
+  },
+  {
+   "id": "PF_CALLER_RAIN_TRAIT_IGNORED",
+   "file": "src/RimMandrake/Pyrelands/Source/PyrelandsNoOrdinaryRain.cs",
+   "old": "bool black = RM_PyrelandsBiomeTraits.OrdinaryRainFallsBlack(___map.Biome);",
+   "new": "bool black = true;",
+   "bars": [
+    "inv_weather",
+    "mechanics_switch_plain_no_biome"
+   ]
+  },
+  {
+   "id": "PF_CALLER_WARNING_UPWIND",
+   "file": "src/RimMandrake/Pyrelands/Source/MapComponent_BurnLine.cs",
+   "old": "RM_BurnKernel.Downwind(h.x - f.x, h.z - f.z, windX, windZ)",
+   "new": "RM_BurnKernel.Downwind(f.x - h.x, f.z - h.z, windX, windZ)",
+   "bars": [
+    "burn_comes_from_upwind",
+    "inv_burn_line_fire_clock"
+   ]
+  },
+  {
+   "id": "PF_KERNEL_ASH_CAP_GONE",
+   "file": "src/RimMandrake/Pyrelands/Source/Kernel/RM_FireEcoKernel.cs",
+   "old": "            if (v > cap)\n",
+   "new": "            if (v > cap + 9f)\n",
+   "bars": [
+    "inv_ash_field"
+   ]
+  },
+  {
+   "id": "PF_KERNEL_LETTER_EVERY_TIME",
+   "file": "src/RimMandrake/Pyrelands/Source/Kernel/RM_FireHawkRewardsKernel.cs",
+   "old": "            announced = true;\n",
+   "new": "",
+   "bars": [
+    "inv_firehawk_hunt_rewards"
+   ]
+  }
+ ]
+}

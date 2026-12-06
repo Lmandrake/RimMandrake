@@ -129,7 +129,11 @@ def main():
     for mech, keys in want.items():
         if keys is None:
             # any bool that takes ash fall / cinderfall / black rain off the weather table
-            three = [k for k in weather_switches if re.search(r"(?i)ashfall|cinder|blackrain(?!dous)|threeweathers|skies", k)]
+            # the switch the player sees: a bool checkbox whose label names ash fall, cinderfall and black rain (edited after the
+            # blind record: the first matcher keyed on field names and could not see a switch named for the skies)
+            three = [k for (l, k) in re.findall(r"CheckboxLabeled\(\"([^\"]+)\", ref (\w+)", src)
+                     if re.search(r"(?i)ash ?fall", l) and re.search(r"(?i)cinder", l) and re.search(r"(?i)black rain", l)
+                     and k in st and st[k][0] == "bool" and lit(st[k][1])]
             if not three:
                 bad.append("%s: no switch (present weather switches: %s; blackRainDousing changes dousing only, smokeWeather is the smoke "
                            "weather, ambientAsh is ash drift)" % (mech, ", ".join(weather_switches) or "none"))

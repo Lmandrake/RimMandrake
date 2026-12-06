@@ -3,7 +3,7 @@
 """T_FRONT_ACROSS_WIND_OFFLINE: a scheduled fire front is lit ACROSS Ignition's wind, so it walks abreast (bars
 inv_burn_line_fire_clock, fire_catches_and_runs, burn_comes_from_upwind).
 
-Why it exists (blind cycle 1 of Pyrelands 0.3.0, fault PYRELANDS_FIX_FRONT_LINE_READS_IGNITION_BEARING_AS_COMPASS): since 0.3.0
+Why it exists (blind cycle 1 of Pyrelands 0.3.0, fault RIMMANDRAKE_FIX_PYRE_FRONT_LINE_READS_IGNITION_BEARING): since 0.3.0
 the wind is Ignition's. Ignition's WindSample.BearingDegrees reads 0 = +x (east) and turns counter-clockwise (Vx = cos, Vy = sin,
 RM_IgnitionTypes.cs); RM_BurnKernel.FrontLine and AcrossWind read 0 = +z (north) and turn clockwise. PyrelandsFireFront.IgniteLine
 handed Ignition's bearing straight to AcrossWind, so the line lay at cos(2b) to the wind: ALONG it at the Pyrelands' prevailing
