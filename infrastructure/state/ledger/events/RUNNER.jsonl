@@ -13963,3 +13963,4 @@
 {"seat":"RUNNER","event":"raise","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-06T22:35:48Z","tsn":1796596548012531259}
 {"seat":"RUNNER","event":"note","id":"OPS_INGAME_VISIT_DRIVE_DPOF","text":"ops_watch: cleared at 2026-12-06T22:35:23Z (maturation.ingame_visit_owed_no_driver_min now 0)","ts":"2026-12-06T22:35:58Z","tsn":1796596558948918586}
 {"seat":"RUNNER","event":"note","id":"OPS_MATURATION_MOD_PAUSED_FYEB_TQUY","text":"ops_watch: cleared at 2026-12-06T22:35:23Z (maturation.paused now 0)","ts":"2026-12-06T22:36:10Z","tsn":1796596570968705589}
+{"seat":"RUNNER","event":"live","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","result":"kept","detail":"sweep: running again","ts":"2026-12-06T22:48:31Z","tsn":1796597311140048081}
