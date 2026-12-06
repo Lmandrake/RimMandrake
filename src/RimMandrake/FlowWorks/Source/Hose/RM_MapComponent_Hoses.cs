@@ -2819,15 +2819,17 @@ namespace RimMandrake.FlowWorks.Hose
             // check reads the same): into the nozzle's coupling when the port faces a stored reel's nozzle, else from the port's
             // centre line in under the reel to its centre. Never a coupling floating on the shared edge (audit D3/D5/D6/D7).
             bool deployedArt = !(r.carry == HoseCarryState.Stored && !r.laid);
-            List<V2> path = HoseJoints.ReelFeed(r.Rect, r.portSide, r.portContact, deployedArt, out bool onNozzle, out V2 face, out V2 axis);
             float vis = (float)HoseMath.VisibleWidth(0, RM_HoseSettings.plumpAmount);
+            // bar deployed_reel_hides_feed: under a deployed reel the link ends where the picture first hides its whole width
+            List<V2> path = HoseJoints.ReelFeed(r.Rect, r.portSide, r.portContact, deployedArt, out bool onNozzle, out V2 face, out V2 axis,
+                RM_HoseSettings.reelFeedHidesUnderArt ? HoseJoints.FeedHalfWidth(r.portKind, vis) : 0);
             HoseLookMats hm = HoseMaterials.For(r);
             // HOSE_NET_DIAGNOSE_HALF_HOSE_HALF_PIPE: a pipe's link is the pipe run on in its own straight tile, never hose cloth
             bool pipe = HoseJoints.FeedIsPipe(r.portKind);
             Material m = pipe ? RimMandrake.FlowWorks.Machinery.SectionLayer_RM_PipeCentreStubs.StraightMat(r.Port(), true) : hm.Flat(1f);
             if (m == null || path.Count < 2) return;
             V2 from = path[0], to = path[path.Count - 1];
-            float width = pipe ? 0f : (float)HoseMath.MeshWidthFlat(vis), fy = y - 0.0008f;
+            float width = pipe ? 0f : (float)HoseMath.MeshWidthFlat(vis), fy = HoseJoints.FeedAltitude(y);
             feeds.TryGetValue(r, out FeedCache fc);
             if (fc == null || fc.mesh == null || fc.width != width || fc.y != fy || fc.from.X != from.X || fc.from.Z != from.Z
                 || fc.to.X != to.X || fc.to.Z != to.Z || fc.n != path.Count || fc.pipe != pipe)

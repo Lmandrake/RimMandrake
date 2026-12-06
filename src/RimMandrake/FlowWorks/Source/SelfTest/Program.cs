@@ -2225,6 +2225,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             LiquidJoinChecks.Run(Case);
             TankDrawnPortChecks.Run(Case);     // the first hose on a tank's drawn port, the rest behind (RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND)        // liquid-join draw hooks + hose thickness (HOSE_JOINTS_REDESIGN_PUMP_TOO_PUNY)
             PumpSouthSocketChecks.Run(Case);   // the pipe end over the pump's south cap
+            ReelPortChecks.Run(Case);   // FlowWorks 0.2.0 bar deployed_reel_hides_feed (T_REEL_PORT_OFFLINE)
             ReelRiserShadowChecks.Run(Case);   // owner cards 2026-10-22: reel turns, pipe riser onto the tank flange, empty-hose shadow
             HoseEndLipChecks.Run(Case);        // HOSE_MOUTH_FIX_FACE_ON_DISC edge-on open end, HOSE_REEL_SHADOW_FIX_FULL_TILE_SQUARE (HoseEndLipChecks.cs)
             ContainerStyleChecks.Run(Case);    // LIQUID_CONTAINERS_REDRAW_NO_MANA_POTIONS: bottle/bucket/barrel in the four looks

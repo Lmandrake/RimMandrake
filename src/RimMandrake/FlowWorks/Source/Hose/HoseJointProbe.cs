@@ -127,7 +127,8 @@ namespace RimMandrake.FlowWorks.Hose
                 if (port != null)
                 {
                     bool deployedArt = !(r.carry == HoseCarryState.Stored && !r.laid);
-                    List<V2> path = HoseJoints.ReelFeed(rect, r.portSide, r.portContact, deployedArt, out bool onNozzle, out V2 face, out _);
+                    double hideHalf = RM_HoseSettings.reelFeedHidesUnderArt ? HoseJoints.FeedHalfWidth(r.portKind, vis) : 0;
+                    List<V2> path = HoseJoints.ReelFeed(rect, r.portSide, r.portContact, deployedArt, out bool onNozzle, out V2 face, out _, hideHalf);
                     CellRect pr = port.OccupiedRect();
                     bool portThere = pr.Contains(new IntVec3(r.portContact.X, 0, r.portContact.Z));
                     HoseJoints.Meets(path[0], r.portContact.Centre, out double g0);
@@ -146,9 +147,12 @@ namespace RimMandrake.FlowWorks.Hose
                     {
                         V2 o = rect.Outward ?? new V2(0, 0);
                         bool front = rect.HasNozzle && Math.Abs(o.X - r.portSide.X) < 1e-9 && Math.Abs(o.Z - r.portSide.Z) < 1e-9;
-                        Row(r, front ? "feed_nozzle_shared" : "feed_under_reel", !front, 0, P(path[path.Count - 1]),
+                        // bar deployed_reel_hides_feed: under the deployed picture the link's end is hidden across its whole width
+                        bool hidden = !deployedArt || hideHalf <= 0 || HoseJoints.FeedEndHidden(rect, path, hideHalf);
+                        Row(r, front ? "feed_nozzle_shared" : "feed_under_reel", !front && hidden, 0, P(path[path.Count - 1]),
                             front ? "laid reel with its port in front of the nozzle: the link and the laid hose share one nozzle (turn the reel)"
-                                  : "link runs in under the reel to its centre");
+                                  : hidden ? "link runs in under the reel until its picture hides it"
+                                           : "link's end shows through the deployed reel's picture (" + rect.Look + ", rot " + rect.Rot + ")");
                     }
                 }
                 if (!r.laid || r.lay == null) continue;

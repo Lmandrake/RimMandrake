@@ -224,6 +224,7 @@
     <Compile Include="..\Hose\TankDrawnPort.cs" />
     <Compile Include="..\Hose\HoseCrossShadows.cs" />
     <Compile Include="..\Hose\ReelIntakeGeometry.cs" />
+    <Compile Include="..\Hose\ReelCoverGrid.cs" />
     <Compile Include="..\Hose\HoseStyles.cs" />
     <Compile Include="..\Machinery\PipeStyles.cs" />
     <Compile Include="..\Machinery\LiquidJoinRule.cs" />
@@ -293,6 +294,7 @@
     <Compile Include="TankDrawnPortChecks.cs" />
     <Compile Include="PumpSouthSocketChecks.cs" />
     <Compile Include="ReelRiserShadowChecks.cs" />
+    <Compile Include="ReelPortChecks.cs" />
     <Compile Include="HoseEndLipChecks.cs" />
     <Compile Include="ContainerStyleChecks.cs" />
     <Compile Include="TankDebugChecks.cs" />

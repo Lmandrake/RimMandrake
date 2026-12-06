@@ -1262,6 +1262,111 @@ def _hose_look(S):
           unmeasured=not states or None in states or C['powered'] is not None)
 
 
+# sc_reel_deployed (FlowWorks 0.2.0 bar deployed_reel_hides_feed, live decider of T_REEL_PORT_OFFLINE): "A deployed hose
+# leaves its reel at the outlet, and the reel's feed pipe is hidden under its base, in every reel look." Walk 5 saw the
+# Modern reel show its feed pipe when deployed. One reel of each look (HoseProbe place:, god mode, the look picked on the
+# Architect designator as validation_style_hose R1 does), facing north, a universal pipe run feeding its south (back) side,
+# its hose laid north to the west port of an empty 2x2 tank. Rows read HoseProbe "joints" (HoseJointProbe, the joint_check
+# measurement): feed_port_end (the pipe is the reel's port), feed_under_reel (the link's end is hidden across its whole
+# width by the deployed picture; Source/Hose/ReelCoverGrid.cs, the same rule the offline cases sweep) and reel_end (the laid
+# hose leaves at the deployed nozzle); the census says the reel is laid and draws its look's deployed picture. A read that
+# cannot carry a verdict (no reel, no row, no drawn pose, a blind log tap) is UNMEASURED, never PASS. A capture per look is
+# the picture a human reads: the reel at its outlet, no feed pipe beside the base.
+REEL_LOOKS = ('Scrapper', 'Industrial', 'Modern', 'Futuristic')   # ReelIntakeGeometry.Looks / validation_style_hose LOOKS
+REEL_HS = 'RimMandrake.FlowWorks.Hose.RM_HoseSettings'
+REEL_DX = 9                      # columns 9 cells apart: a 2x2 reel, its tank 2 east, and a clear cell between plots
+REEL_RUN = 10                    # hose run north: past validation_core.REEL_LEAD_ROOM (6) and inside the default length
+
+
+def _reel_plot(S):
+    import validation_core as V
+    ox, oz = O
+    S.call('jawa/destroy_batch', rects='%d,%d,%d,%d' % (ox - 1, oz, REEL_DX * 4 + 2, REEL_RUN + 8),
+           categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,%d,%d' % (ox - 1, oz, REEL_DX * 4 + 2, REEL_RUN + 8))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,%d,%d' % (ox - 1, oz, REEL_DX * 4 + 2, REEL_RUN + 8))
+    plots = []
+    for i, look in enumerate(REEL_LOOKS):
+        cx = ox + REEL_DX * i
+        c = (cx, oz + 4)                                       # footprint corner: cells cx..cx+1, oz+4..oz+5
+        end = (cx + 1, oz + 4 + REEL_RUN)                     # the tank's west neighbour
+        tank = (cx + 2, oz + 4 + REEL_RUN)                    # 2x2: cx+2..cx+3; its west flange faces `end`
+        rot = V.reel_facing(c, end)
+        plots.append({'look': look, 'c': c, 'rot': rot, 'end': end, 'tank': tank, 'pipe': _line(cx, oz + 1, 3, 0, 1)})
+    ops = ['RM_UniversalPipe:%d,%d' % q for P in plots for q in P['pipe']] + ['RM_LiquidTank:%d,%d' % P['tank'] for P in plots]
+    b = S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
+    require(int(b.get('survived') or 0) >= len(ops), 'build_batch (pipes, tanks) built less than asked: %s' % b)
+    for P in plots:
+        pos = V.reel_pos(P['c'], P['rot'])
+        r = S.hp('place:RM_HoseReel:%s:%d,%d:%d:god' % (P['look'], pos[0], pos[1], P['rot']))
+        made = r.get('made') or {}
+        require(r.get('success') and made.get('kind') == 'building' and made.get('rawStyle') == 'RM_HoseReel_' + P['look'],
+                'the %s reel was not placed as a building of its look: %s' % (P['look'], r))
+    S.ticks(2)
+    for P in plots:
+        lay = S.hp('lay:%d,%d,%d,%d' % (P['c'] + P['end']))
+        P['layOk'] = bool(lay.get('success') and lay.get('layOk'))
+    return plots
+
+
+def _reel_rows_of(rows, P):
+    import validation_core as V
+    return [r for r in rows if r.get('look') == P['look'] and V.reel_at(r.get('at'), P['c'])]
+
+
+def _reel_deployed(S):
+    import validation_core as V
+    tap = V.LogTap(S.B)
+    S.setting('reelFeedHidesUnderArt', True, REEL_HS)          # the shipped default (Mod Settings > Hoses, on)
+    plots = _reel_plot(S)
+    units0 = [_tank_units(S, P['tank']) for P in plots]
+    S.ticks(5)
+    census = V.settle_census(lambda: S.hp('census'), lambda h: True)
+    S.shot('all', (O[0] - 1, O[1]), REEL_DX * 4 + 2, REEL_RUN + 6)
+    for P in plots:
+        S.shot(P['look'].lower(), (P['c'][0] - 2, P['c'][1] - 3), 6, 6)   # the base, its feed side and the nozzle
+    # the reel's nozzle pose and the feed's cut are recorded in a draw frame: every reel on screen a moment before the probe
+    # reads (validation_hose.drawn_joints, the same 2 s)
+    S.call('jawa/clear_ui', all=True)
+    S.call('rimworld/frame_cell_rect', x=O[0] - 1, z=O[1], width=REEL_DX * 4 + 2, height=REEL_RUN + 6, paddingCells=1)
+    time.sleep(2.0)
+    joints = S.hp('joints')
+    rows = joints.get('joints') or []                         # HoseJointProbe lists its rows under "joints" (joint_check.judge)
+    for P in plots:
+        L = P['look']
+        h = next((x for x in census.get('hoses') or [] if V.reel_at(x.get('reel'), P['c'])), {})
+        laid = (bool(h) and h.get('laid') is True and h.get('layOk') is True and not h.get('layUnsettled')
+                and h.get('reelState') == 'deployed' and h.get('look') == L)
+        S.row('RD_%s_deployed_to_outlet' % L, laid,
+              {'layOk': P['layOk'], 'laid': h.get('laid'), 'censusLayOk': h.get('layOk'), 'reelState': h.get('reelState'),
+               'look': h.get('look'), 'unsettled': h.get('layUnsettled'), 'end': P['end']}, unmeasured=not h)
+        mine = _reel_rows_of(rows, P)
+        kinds = {}
+        for r in mine:
+            kinds.setdefault(r.get('kind'), []).append(r)
+        port = kinds.get('feed_port_end') or []
+        S.row('RD_%s_pipe_is_the_port' % L, bool(port) and all(r.get('ok') is True for r in port),
+              port or 'no feed_port_end row: the reel found no port beside its base', unmeasured=not mine)
+        feed = kinds.get('feed_under_reel') or []
+        shared = kinds.get('feed_nozzle_shared') or []
+        S.row('RD_%s_feed_hidden_under_base' % L, bool(feed) and not shared and all(r.get('ok') is True for r in feed),
+              feed + shared or 'no feed row', unmeasured=not port or not (feed or shared))
+        end = kinds.get('reel_end') or []
+        pose = kinds.get('pose') or []
+        S.row('RD_%s_hose_leaves_at_nozzle' % L, bool(end) and all(r.get('ok') is True for r in end),
+              end + pose or 'no reel_end row',
+              unmeasured=not end or (not any(r.get('ok') is False for r in end)
+                                     and (not laid or any(r.get('ok') is None for r in end + pose))))
+    units1 = [_tank_units(S, P['tank']) for P in plots]
+    S.row('RD_no_liquid_made_or_lost', units0 == units1 and all(u == 0 for u in units1),
+          {'tankUnitsBefore': units0, 'tankUnitsAfter': units1, 'want': 'every empty tank stays 0 (no pump, no source)'},
+          unmeasured=None in units0 + units1)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('RD_no_new_error_line', not errs,
+          {'errors': [str(e.get('Message', ''))[:160] for e in errs[:5]], 'count': len(errs), 'lostEntries': tap.lost},
+          unmeasured=tap.lost > 0)
+
+
 # sc_one_network (RIMMANDRAKE_MEASURE_FLOWWORKS_ONE_NETWORK_LITRES_LIVE): the litre ledger of one network, in dL (tank units).
 # The row read only a tank's inspect text before (extensions.py machinery_pipes), so bars one_liquid_network and
 # no_impossible_plumbing had no live decider that measures litres. Three legs on one plot, each read through HoseProbe:
@@ -3676,13 +3781,14 @@ scene_sprinkler_pump = _run('scene_sprinkler_pump', lambda S: _garden(S, nets='W
 scene_faucet_drink = _run('scene_faucet_drink', lambda S: _garden(S, nets='F', chunks=SUPPORT_FAUCET_CHUNKS))
 scene_geyser_tub = _run('scene_geyser_tub', _geyser_tub)
 scene_coating_wash = _run('scene_coating_wash', _coating_wash)
+scene_reel_deployed = _run('scene_reel_deployed', _reel_deployed)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
                  scene_fetch_fallen, scene_islands, scene_walk_moat_season, scene_pit_trap_raid, scene_garden,
                  scene_geyser_tub, scene_coating_wash, scene_walk_reload, scene_walk_switch,
                  scene_walk_second_order, scene_source_draws, scene_source_refills, scene_lake_endless,
-                 scene_sprinkler_pump, scene_faucet_drink, scene_one_network)}
+                 scene_sprinkler_pump, scene_faucet_drink, scene_one_network, scene_reel_deployed)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):

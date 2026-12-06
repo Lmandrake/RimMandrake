@@ -8,6 +8,8 @@ behind; nothing compared the C# to the pixels. This test does:
 
   1. reel: Source/Hose/ReelIntakeGeometry.cs is exactly what reel_intake_geometry.py measures from today's 8 reel
      textures at the defs' one drawSize (its --check), and HoseMath reads the nozzle from that table (no constant).
+  1b. cover (bar deployed_reel_hides_feed, FlowWorks 0.2.0): Source/Hose/ReelCoverGrid.cs is exactly what
+     reel_cover_grid.py measures from the installed deployed reel art (its --check), and a planted blank picture reads stale.
   2. tank: TankPortGeometry.PortDz (HoseMath.cs) matches each look's RM_LiquidTank.png west/east flange row within
      0.03 cell, and the flange really sits at the canvas edge (the footprint edge at drawSize 2).
 
@@ -25,6 +27,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 SRC = os.path.join(HERE, "Source", "Hose")
 GEN = os.path.join(REPO, "src", "RimMandrake", "Utils", "mockups", "messy_conduit", "reel_intake_geometry.py")
+COVER_GEN = os.path.join(REPO, "src", "RimMandrake", "Utils", "mockups", "messy_conduit", "reel_cover_grid.py")
+REEL_TEX = os.path.join(HERE, "Textures", "RimMandrake", "FlowWorks", "Hose")
 TANK_TEX = os.path.join(HERE, "Textures", "RimMandrake", "FlowWorks", "Tank")
 LOOKS = ["Scrapper", "Industrial", "Modern", "Futuristic"]
 TANK_DRAW = 2.0
@@ -93,8 +97,27 @@ def tank():
                 check(abs(dz - table[i]) <= 0.03, "tank: %s %s flange at dz %.3f, table %.3f (<= 0.03)" % (look, side, dz, table[i]))
 
 
+def cover():
+    import shutil
+    import tempfile
+    r = subprocess.run([sys.executable, COVER_GEN, "--check"], capture_output=True, text=True, timeout=300)
+    check(r.returncode == 0, "cover: ReelCoverGrid.cs matches the installed deployed reel art -- " + (r.stdout.strip() or r.stderr.strip())[-200:])
+    # can-fail: the Scrapper look's deployed west picture blanked reads stale
+    with tempfile.TemporaryDirectory() as d:
+        tex = os.path.join(d, "Hose")
+        shutil.copytree(REEL_TEX, tex)
+        pic = os.path.join(tex, "Reel_Deployed.png")
+        im = Image.open(pic).convert("RGBA")
+        a = np.array(im)
+        a[..., 3] = 0
+        Image.fromarray(a).save(pic)
+        r = subprocess.run([sys.executable, COVER_GEN, "--check", "--tex", tex], capture_output=True, text=True, timeout=300)
+        check(r.returncode == 1 and "STALE" in r.stdout, "cover: a blanked deployed picture reads stale (planted) -- rc %d" % r.returncode)
+
+
 def main():
     reel()
+    cover()
     tank()
     print("%s: %d failure(s)" % (os.path.basename(__file__), len(fails)))
     return 1 if fails else 0

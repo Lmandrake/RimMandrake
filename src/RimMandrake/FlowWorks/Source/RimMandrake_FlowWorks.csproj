@@ -111,6 +111,7 @@
     <Compile Include="Hose\TankDrawnPort.cs" />
     <Compile Include="Hose\HoseCrossShadows.cs" />
     <Compile Include="Hose\ReelIntakeGeometry.cs" />
+    <Compile Include="Hose\ReelCoverGrid.cs" />
     <Compile Include="Hose\RM_HoseSettings.cs" />
     <Compile Include="Hose\RM_HoseLegacyMath.cs" />
     <Compile Include="Hose\RM_HoseLegacy.cs" />

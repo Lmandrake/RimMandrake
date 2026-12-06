@@ -94,6 +94,10 @@ namespace RimMandrake.FlowWorks.Hose
         /// <summary>Wet darkening of a charged hose tinted by what it carries.</summary>
         public static bool tintByContents = true;
         public static bool fillWobble = true;
+        /// <summary>Bar deployed_reel_hides_feed (FlowWorks 0.2.0): a deployed reel's feed (the pipe or hose from the port beside
+        /// it) ends where the reel's picture first hides it, so it never shows through the picture's holes (the Modern frame's
+        /// open middle). Off: the feed runs on under the reel to its centre, as in 0.1.0 (HoseJoints.ReelFeed).</summary>
+        public static bool reelFeedHidesUnderArt = true;
         /// <summary>The look a reel built without a picked style draws in (Scrapper / Industrial / Modern / Futuristic).
         /// Seeded once from Gimme Some Slack's global cord style by the settings import, so nothing already built changes.</summary>
         public static string defaultLook = "Scrapper";
@@ -140,6 +144,7 @@ namespace RimMandrake.FlowWorks.Hose
             Scribe_Values.Look(ref slack, "hose_slack", 1f);
             Scribe_Values.Look(ref tintByContents, "hose_tintByContents", true);
             Scribe_Values.Look(ref fillWobble, "hose_fillWobble", true);
+            Scribe_Values.Look(ref reelFeedHidesUnderArt, "hose_reelFeedHidesUnderArt", true);
             Scribe_Values.Look(ref defaultLook, "hose_defaultLook", "Scrapper");
             Scribe_Values.Look(ref hoseSettingsImported, "hoseSettingsImported", false);
         }
@@ -286,12 +291,15 @@ namespace RimMandrake.FlowWorks.Hose
                 list.GapLine();
             }
 
-            if (Group(list, "Look", RimMandrake.Shared.SettingScope.Now, new[] { "tintByContents", "fillWobble", "defaultLook" }))
+            if (Group(list, "Look", RimMandrake.Shared.SettingScope.Now, new[] { "tintByContents", "fillWobble", "reelFeedHidesUnderArt", "defaultLook" }))
             {
-            using (Dependent(list, "tintByContents", "fillWobble"))
+            using (Dependent(list, "tintByContents", "fillWobble", "reelFeedHidesUnderArt"))
             {
                 list.CheckboxLabeled("Charged hoses darken with what they carry", ref tintByContents);
                 list.CheckboxLabeled("Brief wobble when a hose fills or drains", ref fillWobble);
+                list.CheckboxLabeled("A deployed reel hides its feed pipe under its body", ref reelFeedHidesUnderArt,
+                    "On: the pipe or hose feeding a reel from beside it ends where the reel's picture first covers it, so it never " +
+                    "shows through the picture (the Modern reel's open frame). Off: it runs on under the reel to its centre.");
             }
             list.Label("Look of reels built without a picked look: " + defaultLook);
             if (list.ButtonText("Change default reel look"))
@@ -312,7 +320,7 @@ namespace RimMandrake.FlowWorks.Hose
         // the shape numbers (bend, length, joiners, slack, plump, timings) are read by the reel's saved layout and the probe;
         // defaultLook styles a reel at build time. hoseSettingsImported is a migration flag with no control.
         internal static readonly RimMandrake.Shared.SettingDependencies Masters = new RimMandrake.Shared.SettingDependencies()
-            .Declare("enabled", "tintByContents", "fillWobble", "handlingTime", "windCellsPerSecond", "autoResumeDroppedHose")
+            .Declare("enabled", "tintByContents", "fillWobble", "reelFeedHidesUnderArt", "handlingTime", "windCellsPerSecond", "autoResumeDroppedHose")
             .Declare("tankModesEnabled", "tankLitresPerCycle")
             .Declare("hoseHoldsLiquid", "hoseLitresPerCell")
             .Declare("gravityLevellingEnabled", "levellingLitresPerCycle")

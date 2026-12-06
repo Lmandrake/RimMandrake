@@ -419,14 +419,94 @@ namespace RimMandrake.FlowWorks.Hose
             return o;
         }
 
+        /// <summary>The altitude layer the reel's body draws on: vanilla AltitudeLayer.Building (15), the reel def's altitudeLayer.</summary>
+        public const int ReelBodyLayer = 15;
+
+        /// <summary>How far under its hose band the feed draws (cells of altitude): below the band's own fittings, which start
+        /// at the band (DrawOrder.HoseBaseLift, HoseFittingLift).</summary>
+        public const float FeedBelowBand = 0.0008f;
+
+        /// <summary>Bar deployed_reel_hides_feed: the altitude a reel's feed draws at, given its hose band's base altitude
+        /// (RM_MapComponent_Hoses passes the lowest band). It stays under <see cref="ReelBodyLayer"/>, so wherever the reel's
+        /// picture is opaque it hides the feed.</summary>
+        internal static float FeedAltitude(float bandY) => bandY - FeedBelowBand;
+
+        /// <summary>Half the drawn width of a feed: a pipe's bore strip (LiquidJoinRule.BoreHalf) or half the flat hose's
+        /// visible width (HoseMath.VisibleWidth, which follows the hose thickness setting).</summary>
+        internal static double FeedHalfWidth(HosePortKind kind, double visibleWidth) =>
+            FeedIsPipe(kind) ? RimMandrake.FlowWorks.Machinery.LiquidJoinRule.BoreHalf : visibleWidth / 2;
+
+        /// <summary>The step the feed is searched along and across for cover: half a cover-grid cell (ReelCoverGrid.N).</summary>
+        internal static double CoverStep => 1.0 / ReelCoverGrid.N;
+
+        /// <summary>Whether the deployed picture of a 2x2 reel hides the feed's whole width at <paramref name="p"/>, the feed
+        /// running along <paramref name="dir"/> (a unit vector) with half-width <paramref name="half"/>.</summary>
+        internal static bool CrossSectionHidden(HoseReelRect reel, V2 p, V2 dir, double half)
+        {
+            int n = Math.Max(1, (int)Math.Ceiling(2 * half / CoverStep));
+            V2 c = reel.Centre, nrm = new V2(-dir.Z, dir.X);
+            for (int i = 0; i <= n; i++)
+            {
+                V2 q = p + nrm * (-half + 2 * half * i / n);
+                if (!ReelCoverGrid.Covered(reel.Look, reel.Rot, q.X - c.X, q.Z - c.Z)) return false;
+            }
+            return true;
+        }
+
+        /// <summary>Whether a feed path's last point is hidden across its whole width by the deployed picture (the probe's
+        /// feed_under_reel row and the ReelPort checks read this).</summary>
+        internal static bool FeedEndHidden(HoseReelRect reel, List<V2> path, double half)
+        {
+            if (path == null || path.Count < 2) return false;
+            V2 a = path[path.Count - 2], b = path[path.Count - 1];
+            double len = V2.Dist(a, b);
+            return len > 1e-9 && CrossSectionHidden(reel, b, (b - a) * (1 / len), half);
+        }
+
+        /// <summary>
+        /// Bar deployed_reel_hides_feed ("the reel's feed pipe is hidden under its base, in every reel look"; owner 2026-11-30:
+        /// "a Pipe will be installed into the Reel (draws beneath it's central base, so connection is invisible)"). A feed run
+        /// on under a deployed reel to its centre showed through the picture's holes (the Modern frame's open middle, gaps
+        /// between drum flanges). This cuts <paramref name="path"/> (a <see cref="ReelFeed"/> path: port centre, shared edge,
+        /// then in under the reel) at the first point past the shared edge where the deployed picture covers its whole width
+        /// (<see cref="ReelCoverGrid"/>): everything before the cut draws as before; nothing after it was visible except
+        /// through holes. Unchanged when the reel is not a 2x2 or no point of the path is covered (nothing to hide it under).
+        /// </summary>
+        internal static List<V2> HideUnderArt(List<V2> path, HoseReelRect reel, double half)
+        {
+            if (path == null || path.Count < 2 || !reel.HasNozzle || half <= 0) return path;
+            double step = CoverStep / 2;
+            // each point is judged across the segment that arrives at it: that is the strip's end if the feed stops there
+            for (int i = 0; i + 1 < path.Count; i++)
+            {
+                V2 a = path[i], b = path[i + 1];
+                double len = V2.Dist(a, b);
+                if (len < 1e-9) continue;
+                V2 dir = (b - a) * (1 / len);
+                int n = Math.Max(1, (int)Math.Ceiling(len / step));
+                for (int k = i == 0 ? n : 1; k <= n; k++)   // segment 0 runs outside the reel to the shared edge: only its end
+                {
+                    V2 p = k == n ? b : a + (b - a) * (k / (double)n);
+                    if (!CrossSectionHidden(reel, p, dir, half)) continue;
+                    var o = new List<V2>();
+                    for (int j = 0; j <= i; j++) o.Add(path[j]);
+                    o.Add(p);
+                    return o;
+                }
+            }
+            return path;
+        }
+
         /// <summary>
         /// The link from a pipe, tank or pump beside a reel's body to the reel (RM_MapComponent_Hoses.DrawFeed).
         /// <paramref name="side"/> = unit step from the reel to <paramref name="contact"/> (the port's cell beside it). Returns
         /// the polyline (from the port's cell centre: a pipe's centre line, or under the tank/pump body) and, when the link
         /// couples to the nozzle, the coupling's face point and axis; onNozzle false = the link runs in under the reel to its
-        /// centre and no coupling is drawn.
+        /// centre and no coupling is drawn. <paramref name="hideHalf"/> &gt; 0 (the feed's drawn half-width, <see cref="FeedHalfWidth"/>;
+        /// RM_HoseSettings.reelFeedHidesUnderArt on) ends a feed under the deployed picture where it is first hidden
+        /// (<see cref="HideUnderArt"/>); 0 keeps the run to the reel's centre.
         /// </summary>
-        internal static List<V2> ReelFeed(HoseReelRect reel, Cell side, Cell contact, bool laid, out bool onNozzle, out V2 face, out V2 axis)
+        internal static List<V2> ReelFeed(HoseReelRect reel, Cell side, Cell contact, bool laid, out bool onNozzle, out V2 face, out V2 axis, double hideHalf = 0)
         {
             V2 p = contact.Centre, s = new V2(side.X, side.Z);
             onNozzle = false;
@@ -449,7 +529,7 @@ namespace RimMandrake.FlowWorks.Hose
             double[] stub = RimMandrake.FlowWorks.Machinery.LiquidJoinRule.CentreStub(contact.X, contact.Z, -side.X, -side.Z, reel.X0, reel.Z0, reel.W, reel.H);
             if (stub != null) for (int i = 0; i + 1 < stub.Length; i += 2) o.Add(new V2(stub[i], stub[i + 1]));
             else o.Add(reel.Centre);
-            return o;
+            return laid && hideHalf > 0 ? HideUnderArt(o, reel, hideHalf) : o;
         }
 
         /// <summary>The joint check's one test: distance from a drawn point to the point it must meet, and whether it passes.</summary>
