@@ -1,6 +1,6 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":27176,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742} body_sha256=98c43305510b979c1c9a70b2200037af348666f38405c492ecf86cd8f589eea4 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":27503,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742} body_sha256=39f2678ee9be7916f281af67476860e476e40a76018d0019d2f240a78f1a6a20 -->
 # Ignition — mod ledger packet
-version 0.2.0 · stage offline_build · 246 events in 17 shards · reducer 1
+version 0.2.0 · stage offline_build · 247 events in 17 shards · reducer 1
 holder lease run-1796562181, token 19, last active 2026-12-06T13:14:39Z
 holder session 1fd6ca5c-c132-4303-9e83-af19be18be34, context 608468 of ceiling 400000 — ROTATE DUE
 
@@ -109,6 +109,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 246 events (views/history.md; never read whole)
+- the full history: 247 events (views/history.md; never read whole)
 
-cursor: t=2026-12-06T13:14:39Z.1796562879862544770 (modledger.py since --mod Ignition t=2026-12-06T13:14:39Z.1796562879862544770 prints what changed after this packet)
+cursor: t=2026-12-06T13:21:20Z.1796563280491751551 (modledger.py since --mod Ignition t=2026-12-06T13:21:20Z.1796563280491751551 prints what changed after this packet)
