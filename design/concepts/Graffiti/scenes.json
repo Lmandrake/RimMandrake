@@ -524,7 +524,7 @@
     "quicktest map, the small list, Graffiti active",
     "a painter and three subjects of its mockeries, each picking a confrontation (asserted: the grudge read off the ledger); one drafted, one penned in an allowed area that holds no painter, one free; a bystander"
    ],
-   "action": "ask the answer giver (RM_GraffitiSocialProof.Give) for each pawn; then let the free subject act for a bounded run",
+   "action": "ask the answer giver (RM_GraffitiSocialProof.Give) for each pawn; then let the free subject act for a bounded run, the painter undrafted (a confrontation fails at once on a drafted painter) and painting off while it is free (a mockery painted over drops its grudge), painting back on after",
    "expect": "the free subject gets RM_ConfrontPainter against the painter over the mockery; the drafted, the penned and the bystander get nothing; the bounded run's confrontation is subject against painter and the play log names the mark as its reason",
    "control": {
     "case": "the allowed-area read skipped (a test probe), and separately the social layer off",

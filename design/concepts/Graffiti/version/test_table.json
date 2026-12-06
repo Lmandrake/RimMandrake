@@ -2070,6 +2070,23 @@
    "defs": [],
    "symbols": [],
    "mods": []
+  },
+  "T_FIGHT_GIVER_SITE": {
+   "id": "T_FIGHT_GIVER_SITE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Graffiti/selftest_graffiti_fight_giver_site.py",
+   "observes": "harness: sc_fight_giver's bounded run frees the painter (a confrontation fails at once on a drafted painter) with painting off while it is free (a mark painted over drops its grudge), and puts painting back on; run on a fake game that models those rules",
+   "reads": [
+    "src/RimMandrake/Graffiti/scenes/dn_social_wall.py"
+   ],
+   "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_fight_giver_site.py",
+   "new": true,
+   "item": "RIMMANDRAKE_TRACE_GRAFFITI_DUE_CONFRONT_NEVER_STARTED_IN_PLAY",
+   "mod_rows": null,
+   "defs": [],
+   "symbols": [],
+   "mods": []
   }
  },
  "bars": [

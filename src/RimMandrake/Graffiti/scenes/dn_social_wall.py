@@ -696,17 +696,27 @@ def scene_fight_giver(t):
             t._current.detail = g
 
     with t.component("free_subject_confronts_painter_over_the_mark"):
+        # The painter is let go for the run: a confrontation fails at once on a drafted painter (JobDriver_ConfrontPainter's FailOn,
+        # "a painter under the player's orders is not to be had out with"), and _stage_pick and _hold_at had held it drafted, so in visit 1
+        # on ArchBig (2026-12-06) the giver answered and 30000 ticks of play showed nothing. Painting is off while it is free: its own joy
+        # painting went over a staged mockery before, and after 20000 ticks the free subject painted over it too; a grudge whose mark is
+        # gone is dropped (GraffitiSocial.GrudgeOf). Painting off touches no answer the bar claims (selftest_graffiti_fight_giver_site.py).
         waited, lines, why = 0, [], []
-        while waited < 30000 and t._guard() and not why:
-            _fed(t, painter, bystander, *subs.values())
-            t.wait_ticks(1000)
-            waited += 1000
-            _story(t, acc)
-            lines = [l for l in acc if " confronts " in l]
-            if any((" %s confronts %s:" % (subs["free"], painter)) in l for l in lines):
-                log, _ = _static(t, SOCIAL_PROOF, "PlayLog", "200")
-                why = [ln for ln in log.splitlines()
-                       if ("%s confronted %s about what %s painted about %s" % (subs["free"], painter, painter, subs["free"])) in ln]
+        try:
+            t.set_setting(SETTINGS, {"paintingEnabled": False})
+            t.bridge_call("jawa/set_draft", pawnId=painter, drafted=False)
+            while waited < 30000 and t._guard() and not why:
+                _fed(t, painter, bystander, *subs.values())
+                t.wait_ticks(1000)
+                waited += 1000
+                _story(t, acc)
+                lines = [l for l in acc if " confronts " in l]
+                if any((" %s confronts %s:" % (subs["free"], painter)) in l for l in lines):
+                    log, _ = _static(t, SOCIAL_PROOF, "PlayLog", "200")
+                    why = [ln for ln in log.splitlines()
+                           if ("%s confronted %s about what %s painted about %s" % (subs["free"], painter, painter, subs["free"])) in ln]
+        finally:
+            t.set_setting(SETTINGS, {"paintingEnabled": True})
         if t._guard():
             bad = [l for l in lines if not any((" %s confronts %s:" % (s, painter)) in l for s in subs.values()) or bystander in l]
             went = [l for l in lines if (" %s confronts " % subs["drafted"]) in l or (" %s confronts " % subs["penned"]) in l]
