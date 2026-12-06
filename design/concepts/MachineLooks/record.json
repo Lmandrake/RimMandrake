@@ -228,6 +228,34 @@
    "source": [
     "GUIDING_PRINCIPLES.md"
    ]
+  },
+  {
+   "id": "d_flagship_dressed_base",
+   "text": "The flagship, showcase 1, is the_dressed_base: every machine of the set built in one look beside Gimme Some Slack wiring of the same look, turrets aiming, blades turning, a battery bank at empty, part and full, and every warning sign showing (scene sc_dressed_base). Why: his reason for the mod is the clash of basegame cartoons beside our art, and this is the one view where that clash is gone or not. Undo: his word on sheet.md.",
+   "source": [
+    "CONDUCTOR:1796579330137773741"
+   ],
+   "speaker": "conductor",
+   "delegated": "evidence-for-ask",
+   "flagship": "the_dressed_base"
+  },
+  {
+   "id": "d_set_measured_stage3",
+   "text": "The 0.1.0 set, measured at stage 3 from power_census.json with RimSage: 36 buildable defs. Climate: Heater, Cooler, AtmosphericHeater. Production: ElectricStove, ElectricSmithy, ElectricSmelter, ElectricTailoringBench, TableMachining, FabricationBench, BiofuelRefinery, ElectricCrematorium, BioferriteShaper, SerumCentrifuge, SubcoreEncoder, MechGestator, LargeMechGestator. Research: HiTechResearchBench, MultiAnalyzer. Turrets: Turret_MiniTurret, Turret_Autocannon, Turret_Sniper, Turret_RocketswarmLauncher, Turret_FoamTurret. Entertainment: TubeTelevision, FlatscreenTelevision, MegascreenTelevision. Generation: WoodFiredGenerator, ChemfuelPoweredGenerator, SolarGenerator, WindTurbine, WatermillGenerator, GeothermalGenerator, ToxifierGenerator, BioferriteGenerator, Electroharvester, GravcorePowerCell. The census flags the mech gestators not buildable; their merged def carries designationCategory Biotech (RimSage), so they are in (the census misses an inherited designationCategory). GravcorePowerCell is a buildable Power-category generator (RimSage), so it is in by d_set_named_kinds_all_dlc; Ship_Reactor and the grav engine stay out. C_SET_CENSUS re-measures the set in the live game.",
+   "source": "design/specs/2026-11-20-vanilla-electrical-art-home/power_census.json",
+   "speaker": "agent"
+  },
+  {
+   "id": "d_gauges_found_stage3",
+   "text": "Vanilla draws its flat fillable bar on more than the battery: CompPowerPlantSolar and CompPowerPlantWind (output), CompRefuelable (the fuel gauge of the fuelled generators) and Building_MechGestator (progress), each through GenDraw.DrawFillableBar (RimSage search). By d_drawn_parts_vs_effects and the root ('What vanilla draws on a machine as part of it ... wears the look too'), each is a gauge of the same family as the battery's and wears the look through the one gauge contract. Undo: his word keeps vanilla's bar on machines other than the battery.",
+   "source": "OWNER:1796577305993153938",
+   "speaker": "agent"
+  },
+  {
+   "id": "d_parts_found_stage3",
+   "text": "Drawn parts found on the set at stage 3: each turret's gun top; the wind turbine's blades; the watermill's wheel; the mech gestators' glass tank and top graphics (mechGestatorCylinderGraphic, mechGestatorTopGraphic in their defs). Each wears the machine's look (bar drawn_parts). The builder's census adds any further part it finds on a def of the set, under the same bar.",
+   "source": "OWNER:1796577305993153938",
+   "speaker": "agent"
   }
  ],
  "asks": [

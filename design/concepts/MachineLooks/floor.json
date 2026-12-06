@@ -1,0 +1,80 @@
+{
+  "lines": {
+    "tick_cost": {
+      "status": "applicable"
+    },
+    "long_stall": {
+      "status": "applicable"
+    },
+    "latency": {
+      "status": "applicable"
+    },
+    "memory": {
+      "status": "applicable",
+      "evidence_mode": "compressed",
+      "establishes": "Texture memory of the shipped looks counted in MB at load, and heap compared before and after building, restyling and reloading the dressed base. Long-duration stability stays inferred: the mod keeps no state but the style slot."
+    },
+    "load_time": {
+      "status": "applicable"
+    },
+    "save_size": {
+      "status": "applicable",
+      "evidence_mode": "compressed",
+      "establishes": "Save size of the dressed base with and without the mod; the mod adds only the game's own style field per machine. Growth over a long game stays inferred."
+    },
+    "save_compat": {
+      "status": "applicable",
+      "evidence": "Adding to an existing save styles unstyled machines once on load (sc_join_and_leave). Removal: clear this mod's looks first, then remove; removal without clearing leaves style references the save cannot resolve (the game logs them and draws vanilla's picture), documented in the mod's About and Mod Settings text."
+    },
+    "load_order": {
+      "status": "applicable"
+    },
+    "log": {
+      "status": "applicable"
+    },
+    "mod_settings": {
+      "status": "applicable"
+    },
+    "multiplayer": {
+      "status": "applicable"
+    },
+    "art": {
+      "status": "applicable"
+    },
+    "reads_as": {
+      "status": "applicable"
+    },
+    "clickable": {
+      "status": "applicable"
+    },
+    "order_taken": {
+      "status": "applicable"
+    },
+    "motion": {
+      "status": "applicable"
+    },
+    "text": {
+      "status": "applicable"
+    },
+    "dlc": {
+      "status": "applicable"
+    },
+    "worldgen": {
+      "status": "applicable"
+    },
+    "naming": {
+      "status": "applicable"
+    },
+    "test_isolation": {
+      "status": "applicable"
+    },
+    "biome_scope": {
+      "status": "not_applicable",
+      "evidence": "Machine Looks has no mechanic and no biome: it changes only how machines are drawn, on every map alike (record.json d_mod_not_biome)."
+    },
+    "flight": {
+      "status": "not_applicable",
+      "evidence": "Machine Looks adds no creature and no flight; it draws buildings only."
+    }
+  }
+}
