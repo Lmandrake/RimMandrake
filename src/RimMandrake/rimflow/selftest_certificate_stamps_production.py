@@ -8,8 +8,8 @@ old PASS still read ran_on_this_build, and the certificate could pass a stale PA
 
 Cases (page: design/specs/2026-12-06-certificate-stamps-production/boundary.md), each on a fixture mod in a temp folder:
   test-build-counts-the-test-program      a row that declares only SelfTest .cs is stale after a change of a production
-                                          file its Exe project compiles (by name or by glob), and after a change of the
-                                          project file; not after a change of a file the project does not compile.
+                                          file its Exe project compiles directly or through project references, and after a
+                                          change of the project file. Uncompiled files leave its stamp unchanged.
   test-build-counts-source-without-project  with no .csproj above a declared SelfTest .cs (part of a tree copied), a
                                           change of any .cs under the nearest Source folder stales it.
   test-build-keeps-a-production-declaration  a test that declares a production file is not staled by another file of
@@ -18,6 +18,7 @@ Cases (page: design/specs/2026-12-06-certificate-stamps-production/boundary.md),
                                           folder (Defs, Source); a media file (absent in a slim clone) changes nothing.
   certify-memo-ends-with-the-call         a certify() call reads each file once, and a second call after a change sees
                                           the change (the memo lives for one call).
+  run-offline-stamps-the-build-at-start  a change during a successful run leaves its stamp stale.
   run-offline-batches-only-lists          tests whose commands differ only in --only run as one command with the union
                                           of the lists; each is stamped with its own command, its build and "batch".
   run-offline-batch-red-runs-each-alone   a batch that exits non-zero leaves each member to run alone and be read alone.
@@ -44,6 +45,7 @@ EXE = """<Project Sdk="Microsoft.NET.Sdk">
     <Compile Include="..\\Kernel\\*.cs" />
     <Compile Include="StockChecks.cs" />
     <Compile Include="Program.cs" />
+    <ProjectReference Include="Dependencies/ChecksSupport.csproj" />
   </ItemGroup>
 </Project>
 """
@@ -62,6 +64,13 @@ FILES = {
     "Source/SelfTest/Fix.SelfTest.csproj": EXE,
     "Source/SelfTest/StockChecks.cs": "class StockChecks { Stock s; }",
     "Source/SelfTest/Program.cs": "class Program {}",
+    "Source/SelfTest/Dependencies/ChecksSupport.csproj": """<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+  <ItemGroup><ProjectReference Include="Leaf/Leaf.csproj" /></ItemGroup>
+</Project>
+""",
+    "Source/SelfTest/Dependencies/Leaf/Leaf.csproj": '<Project Sdk="Microsoft.NET.Sdk" />',
+    "Source/SelfTest/Dependencies/Leaf/Leaf.cs": "class Leaf {}",
     "Defs/Things.xml": "<Defs/>",
     "Textures/a.png": "png",
     "selftest_fix_defs.py": "print('ok')",
@@ -103,6 +112,8 @@ def t_test_build_counts_the_test_program():
     try:
         ok(moves(d, CS_ROW, "Source/RM_Stock.cs"), "a compiled production file (by name) stales the C# row")
         ok(moves(d, CS_ROW, "Source/Kernel/RM_Kernel.cs"), "a compiled production file (by glob) stales the C# row")
+        ok(moves(d, CS_ROW, "Source/SelfTest/Dependencies/Leaf/Leaf.cs"),
+           "a source file reached through two ProjectReferences stales the C# row")
         ok(moves(d, CS_ROW, "Source/SelfTest/Program.cs"), "the runner the exe links stales the C# row")
         ok(moves(d, CS_ROW, "Source/SelfTest/Fix.SelfTest.csproj"), "the test project file stales the C# row")
         ok(not moves(d, CS_ROW, "Source/RM_Other.cs"), "a production file the test program does not compile does not")
@@ -189,6 +200,32 @@ class R:
         self.returncode, self.stdout, self.stderr = rc, out, ""
 
 
+def t_run_offline_stamps_the_build_at_start():
+    d = fixture()
+    try:
+        row = dict(CS_ROW, kind="offline", command="python3 %s/selftest_fix_cs.py" % MOD)
+        with open(os.path.join(d, row["file"]), "w", encoding="utf-8") as f:
+            f.write("print('ok')")
+        p = table(d, {"T_A": row}, [{"id": "B1", "proves_at": "2", "offline_decides": ["T_A"],
+                                    "decides": ["T_A"]}])
+        before = JC.test_build(d, row)
+
+        def runner(command, **kwargs):
+            touch(d, "Source/RM_Stock.cs")
+            return R(0)
+
+        JC.run_offline(d, "Fix", runner=runner)
+        with open(p, encoding="utf-8") as f:
+            stamp = json.load(f)["tests"]["T_A"]["runs_today"]
+        ok(stamp["result"] == "PASS" and stamp["build"] == before,
+           "a successful run stamps the build from before the runner changed the source")
+        verdict = JC.certify(d, "Fix")
+        ran = [r["status"] for r in verdict["rows"] if r["clause"] == "ran_on_this_build"]
+        ok(ran == ["REFUSED"], "certify refuses the stamp after the source changes during the run")
+    finally:
+        shutil.rmtree(d)
+
+
 def batch_fixture(d):
     base = "python3 %s/selftest_fix_cs.py" % MOD
     with open(os.path.join(d, MOD, "selftest_fix_cs.py"), "w") as f:
@@ -247,7 +284,8 @@ def t_run_offline_batch_red_runs_each_alone():
 def main():
     for t in (t_test_build_counts_the_test_program, t_test_build_counts_source_without_project,
               t_test_build_keeps_a_production_declaration, t_test_build_stamps_the_mod_for_test_files,
-              t_certify_memo_ends_with_the_call, t_run_offline_batches_only_lists,
+              t_certify_memo_ends_with_the_call, t_run_offline_stamps_the_build_at_start,
+              t_run_offline_batches_only_lists,
               t_run_offline_batch_red_runs_each_alone):
         print(t.__name__[2:].replace("_", "-"))
         try:
