@@ -14,6 +14,7 @@ if _GRAFFITI not in sys.path:
 
 from modcheck import Suite  # noqa: E402
 from validation import (  # noqa: E402
+    _hold_free_painters,
     _id_of,
     _order_walk,
     ART_DEF,
@@ -75,6 +76,17 @@ from validation import (  # noqa: E402
 suite = Suite("Graffiti")
 suite.toggles = list(SUITE_TOGGLES)
 
+def _order_held(t, painter, defn, about, x, z, **kw):
+    """_order_mark for a painter held drafted between orders: undrafted for the order, drafted again once its mark stands, so it paints
+    nothing of its own in the reading windows (visit 1 on ArchBig, 2026-12-06: mockery's control read '+4 paints our sign on the walls',
+    RM_Graffiti_Faithful from a sign the painter joy-painted in the window, as a plain tag's effect)."""
+    t.bridge_call("jawa/set_draft", pawnId=painter, drafted=False)
+    try:
+        return _order_mark(t, painter, defn, about, x, z, **kw)
+    finally:
+        t.bridge_call("jawa/set_draft", pawnId=painter, drafted=True)
+
+
 @suite.chain("scene_mockery")
 def scene_mockery(t):
     """sc_mockery (mockery): a feuding colonist paints a mockery of the other; its subject is hurt (Humiliated) and thinks less of the painter
@@ -100,6 +112,7 @@ def scene_mockery(t):
         _static(t, SOCIAL_PROOF, "Befriend", "%s/%s" % (friend, subject))
         for nick, dx in ((subject, 0), (rival, 2), (neutral, -2), (friend, 4)):
             _hold_at(t, nick, x + dx, z - 3, ticks=300)
+        _hold_free_painters(t)          # the painter too: it is let go only to carry out an order (_order_held)
         if t._guard():
             ops = {n: _opinion(t, n, subject) for n in (painter, rival, neutral, friend)}
             if not (ops[painter] <= ENEMY_OPINION and ops[rival] <= ENEMY_OPINION and ENEMY_OPINION < ops[neutral] < FRIEND_OPINION
@@ -112,7 +125,7 @@ def scene_mockery(t):
         if t._guard():
             _story(t, acc)
             before = _opinion(t, subject, painter)
-            _order_mark(t, painter, PLAIN_ORDER_DEF, "", *tag_at)
+            _order_held(t, painter, PLAIN_ORDER_DEF, "", *tag_at)
             for _ in range(6):
                 t.wait_ticks(250)
                 _, per, _ = _story(t, acc)
@@ -126,7 +139,7 @@ def scene_mockery(t):
 
     with t.component("mockery_names_its_subject"):
         if t._guard():
-            _order_mark(t, painter, MOCKERY_DEF, subject, *mock_at)
+            _order_held(t, painter, MOCKERY_DEF, subject, *mock_at)
             line = _mark_line(t, mock_at)
             if not line or not line.split(" ", 3)[3].startswith("Mockery ") or (" by %s about %s " % (painter, subject)) not in line:
                 raise ExpectationFailed("the ordered mockery at %s reads %r (want Mockery by %s about %s)" % (mock_at, line, painter, subject))
@@ -163,6 +176,9 @@ def scene_mockery(t):
             if r in ("Gleeful", "Amused") or fun:
                 raise ExpectationFailed("the neutral viewer read the mockery as %s and holds %s" % (r, fun))
             t._current.detail = "neutral read it as %s" % r
+
+
+CONTROL_PICKS = 3          # forced picks the tribute scene's control gives a hand with no dead friend (a hand's pick, not a share)
 
 
 @suite.chain("scene_tribute_memorial")
@@ -250,21 +266,37 @@ def scene_tribute_memorial(t):
 
     with t.component("control_no_dead_friend_no_memorial"):
         if t._guard():
-            # the window ends when the memorial and the tribute stand; the control painter gets its own, to 30000 ticks of low joy, until it
-            # has painted something (visit 1 on ArchBig, 2026-12-06: both came in 13000 ticks and GrfNoGrief had painted nothing yet)
-            waited = 0
-            while waited < 30000 and t._guard() and not _marks_by(t, plain):
-                t.bridge_call("jawa/pawn_need", pawn=plain, action="need", need="Joy", level=0.2)
-                _fed(t, plain)
-                t.wait_ticks(1000)
-                waited += 1000
+            # The opportunity is given, not waited for: a script-forced RM_PaintGraffitiJob on a wall face asks the same
+            # GraffitiSocial.SocialMark that the joy job's painting asks (JobDriver_PaintGraffiti.cs, MarkFor: 'said'), which is where a
+            # memorial is chosen. 30000 ticks of low joy gave GrfNoGrief no paint job at all (visit 1 on ArchBig, 2026-12-06), so the old
+            # wait ruled nothing out. CONTROL_PICKS forced jobs, each at a free cell of the wall's south face; none may be a memorial.
+            from validation import PAINT_JOB
+            taken = {(m["x"], m["z"]) for m in _all_marks(t, "%d,%d,25,1" % (x - 12, z)).values()}
+            cells = [(cx, z) for cx in range(x + 11, x - 12, -3) if all(abs(cx - tx) > 2 for tx, _ in taken)][:CONTROL_PICKS]
+            if len(cells) < CONTROL_PICKS:
+                raise ExpectationFailed("SITE: %d free cells on the wall for the control's picks (marks at %s)" % (len(cells), sorted(taken)))
+            painted = []
+            for cell in cells:
+                before = _all_marks(t, "%d,%d,1,1" % cell)
+                r = t.bridge_call("jawa/ordered_job", pawnId=plain, jobDef=PAINT_JOB, targetAX=cell[0], targetAZ=cell[1], waitTicks=0, timeoutSeconds=25)
+                if t._guard() and not (r or {}).get("accepted"):
+                    raise ExpectationFailed("SITE: jawa/ordered_job %s for %s at %s was not accepted: %r" % (PAINT_JOB, plain, cell, r))
+                waited = 0
+                while waited < 6000 and t._guard():
+                    _fed(t, plain)
+                    t.wait_ticks(500)
+                    waited += 500
+                    got = [m for k, m in _all_marks(t, "%d,%d,1,1" % cell).items() if k not in before]
+                    if got:
+                        painted.append(got[0]["def"])
+                        break
             mine = _marks_by(t, plain)
-            if not mine:
-                raise ExpectationFailed("SITE: %s painted nothing in the window, so its not painting a memorial rules nothing out" % plain)
-            mem = [ln for ln in mine if " Memorial " in ln]
+            if len(painted) < CONTROL_PICKS:
+                raise ExpectationFailed("SITE: %s painted %d of %d forced jobs (%s): the control's picks were not all given" % (plain, len(painted), CONTROL_PICKS, painted))
+            mem = [ln for ln in mine if " Memorial " in ln] + [d for d in painted if "Memorial" in d]
             if mem:
                 raise ExpectationFailed("%s, who mourns nobody, painted a memorial: %s" % (plain, mem))
-            t._current.detail = "%d mark(s) by %s, none a memorial" % (len(mine), plain)
+            t._current.detail = "%d forced picks by %s: %s; none a memorial" % (len(painted), plain, painted)
 
 
 @suite.chain("scene_answer_wall")
@@ -338,6 +370,11 @@ def scene_answer_wall(t):
 
     with t.component("painted_out_ends_in_confrontation"):
         hit, rounds = None, []
+        # A painter of its own: the mockeries' painter has just been fought by the confront step and did not reach its spot in three orders
+        # (visit 1 on ArchBig, 2026-12-06: GrfAnsP 14 cells short); the spree's painter needs only to be a hand that sprees.
+        sprayer = "GrfAnsSpree"
+        if t._guard():
+            _recruit(t, sprayer, PLAIN, 10)
         for k in range(3):
             if not t._guard() or hit:
                 break
@@ -350,18 +387,18 @@ def scene_answer_wall(t):
             # four 2-wide marks side by side go over each other (visit 1 on ArchBig, 2026-12-06: the order at (105,151) never painted)
             _order_mark(t, owner, PLAIN_ORDER_DEF, "", wx + 1, wz - 1)
             _hold_at(t, owner, wx + 1, wz - 6, ticks=300)
-            _hold_at(t, painter, wx + 1, wz - 2, ticks=300)
-            t.bridge_call("jawa/set_draft", pawnId=painter, drafted=False)
-            r = t.bridge_call("jawa/pawn_force_mental_break", pawn=painter, breakDef=SPREE_BREAK)
+            _hold_at(t, sprayer, wx + 1, wz - 2, ticks=300)
+            t.bridge_call("jawa/set_draft", pawnId=sprayer, drafted=False)
+            r = t.bridge_call("jawa/pawn_force_mental_break", pawn=sprayer, breakDef=SPREE_BREAK)
             if t._guard() and not (r or {}).get("started"):
-                raise ExpectationFailed("jawa/pawn_force_mental_break %s did not start the spree: %r" % (painter, r))
+                raise ExpectationFailed("jawa/pawn_force_mental_break %s did not start the spree: %r" % (sprayer, r))
             grudge = None
-            with _own_spree([_id_of(t, painter)]):
+            with _own_spree([_id_of(t, sprayer)]):
                 waited = 0
                 while waited < 12000 and t._guard():
                     t.wait_ticks(500)
                     waited += 500
-                    _fed(t, owner, painter)
+                    _fed(t, owner, sprayer)
                     _, _, gr = _story(t, acc)
                     grudge = gr.get(owner) or grudge
             rounds.append((owner, grudge))
@@ -373,13 +410,13 @@ def scene_answer_wall(t):
             while waited < 20000 and t._guard() and not hit:
                 t.wait_ticks(500)
                 waited += 500
-                _fed(t, owner, painter)
+                _fed(t, owner, sprayer)
                 _story(t, acc)
-                hit = next((l for l in acc if (" %s confronts %s:" % (owner, painter)) in l), None)
+                hit = next((l for l in acc if (" %s confronts %s:" % (owner, sprayer)) in l), None)
         if t._guard():
             if not hit:
                 raise ExpectationFailed("no painted-out colonist confronted %s: rounds (owner, grudge) %s; went-over lines %s"
-                                        % (painter, rounds, [l for l in acc if "painted over" in l or "GrfAnsOut" in l][-8:]))
+                                        % (sprayer, rounds, [l for l in acc if "painted over" in l or "GrfAnsOut" in l][-8:]))
             t._current.detail = "%s; rounds %s" % (hit, rounds)
 
     with t.component("control_unoffending_mark_no_answer"):

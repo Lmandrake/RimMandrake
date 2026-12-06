@@ -14,6 +14,7 @@ if _GRAFFITI not in sys.path:
 
 from modcheck import Suite  # noqa: E402
 from validation import (  # noqa: E402
+    _hold_free_painters,
     _id_of,
     _order_walk,
     ART_DEF,
@@ -474,7 +475,16 @@ def scene_own_fun(t):
     with t.component("control_painting_off_no_paint", toggle="paintingEnabled"):
         try:
             t.set_setting(SETTINGS, {"paintingEnabled": False})
-            before = {n: len(_marks_by(t, n)) for n in (fun, idle)}
+            # A job begun before the switch may still finish its mark (the switch gates who is GIVEN a paint job): end each painter's
+            # running job by drafting it and letting it go, then count (visit 1 on ArchBig, 2026-12-06: 3 -> 4 marks with no paint job
+            # seen on the 500-tick polls; which mark it was is read below, so a path that ignores the switch still shows)
+            for nick in (fun, idle):
+                t.bridge_call("jawa/set_draft", pawnId=nick, drafted=True)
+            t.wait_ticks(60)
+            for nick in (fun, idle):
+                t.bridge_call("jawa/set_draft", pawnId=nick, drafted=False)
+            lines0 = {n: _marks_by(t, n) for n in (fun, idle)}
+            before = {n: len(v) for n, v in lines0.items()}
             joys(0.2, 0.9)
             jobs, gives, waited = set(), set(), 0
             while waited < 15000 and t._guard():
@@ -488,7 +498,9 @@ def scene_own_fun(t):
                 after = {n: len(_marks_by(t, n)) for n in (fun, idle)}
                 painted = [j for j in jobs if j[1] == PAINT_JOB]
                 if painted or after != before or gives - {"null"}:
-                    raise ExpectationFailed("painting off: on %s %s, marks %s -> %s, joy giver offers %s" % (PAINT_JOB, painted, before, after, gives))
+                    new_marks = {n: [ln for ln in _marks_by(t, n) if ln not in lines0[n]] for n in (fun, idle)}
+                    raise ExpectationFailed("painting off: on %s %s, marks %s -> %s (new %s), joy giver offers %s, jobs seen %s"
+                                            % (PAINT_JOB, painted, before, after, new_marks, gives, sorted(jobs, key=str)))
                 t._current.detail = "15000 ticks off: jobs seen %s" % sorted({j[1] for j in jobs}, key=str)
         finally:
             t.set_setting(SETTINGS, {"paintingEnabled": True})
@@ -557,6 +569,9 @@ def scene_spree_corridor(t):
         _hold_at(t, "GrfRun", x0, zc, ticks=0)
         for nick in ("GrfAce", "GrfWalkC", "GrfWalkK"):
             _hold_at(t, nick, x0 - 4, z, ticks=0)
+        # every other colonist too: the quicktest's own colonists joy-painted the control corridor (visit 1 on ArchBig, 2026-12-06: three
+        # marks there where only the piece was ordered); the spree painter is let go for its spree below
+        _hold_free_painters(t)
         t.wait_ticks(900)
         if t._guard():
             n_des = int(_word(_probe_line(t, SOCIAL_PROOF, "Designations", "", "DESIG"), "paint") or 0)

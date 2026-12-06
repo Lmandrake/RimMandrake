@@ -215,6 +215,34 @@ def _all_colonists(t):
     return [p for p in ((r or {}).get("pawns") or []) if p.get("id")]
 
 
+def _hold_free_painters(t, keep=()):
+    """Draft every spawned colonist (player, humanlike) not named in `keep` (names or thing ids): a drafted pawn takes no joy job and no
+    idle job, so it paints nothing of its own (JoyGiver_PaintGraffiti, JobGiver_IdleTag). The scenes' controls read a wall that only the
+    scene may mark; the quicktest's own colonists and an idle cast member joy-painted there (visit 1 on ArchBig, 2026-12-06: a third mark
+    in spree_corridor's control corridor, a ThrowUp_B taunt read by visit_orders' control trader, mockery's painter's own sign, settings'
+    autoclean control mark painted over). -> the ids drafted."""
+    keep = set(keep or ())
+    r = t.bridge_call("jawa/list_pawns", limit=500) or {}
+    ids = []
+    for p in r.get("pawns") or []:
+        if (p.get("isPlayer") and p.get("intelligence") == "Humanlike" and p.get("spawned") and not p.get("dead")
+                and p.get("id") and p.get("name") not in keep and p.get("id") not in keep):
+            t.bridge_call("jawa/set_draft", pawnId=p["id"], drafted=True)
+            ids.append(p["id"])
+    return ids
+
+
+@contextlib.contextmanager
+def _no_free_painting(t, keep=()):
+    """_hold_free_painters for the length of the block; every pawn it drafted is undrafted after."""
+    ids = _hold_free_painters(t, keep)
+    try:
+        yield ids
+    finally:
+        for pid in ids:
+            t.bridge_call("jawa/set_draft", pawnId=pid, drafted=False)
+
+
 def _settle_painter(t, pid):
     t.bridge_call("jawa/pawn_need", pawn=pid, action="need", need="Food", level=1.0)
     t.bridge_call("jawa/pawn_need", pawn=pid, action="need", need="Rest", level=1.0)
@@ -908,7 +936,8 @@ def _protected(t):
     """autoCleanProtectionEnabled's behaviour: CleanSetup, the 600-tick wait, CleanRead (RM_GraffitiProof.cs:319,340): 1 when the
     colony's own mark is NOT offered to unforced cleaning (RM_GraffitiKernel.ProtectsFromAutoClean)."""
     _static(t, PROOF, "CleanSetup")
-    t.wait_ticks(600)
+    with _no_free_painting(t):          # the wait's free painting went over the control mark (visit 1, the settings chain)
+        t.wait_ticks(600)
     text, _ = _static(t, PROOF, "CleanRead")
     return int(_probe_fields(text).get("unforcedOwn") == "False"), text
 

@@ -14,6 +14,8 @@ if _GRAFFITI not in sys.path:
 
 from modcheck import Suite  # noqa: E402
 from validation import (  # noqa: E402
+    _hold_free_painters,
+    _no_free_painting,
     _CHARGE_LINE,
     _charge_of,
     _moved_of,
@@ -500,7 +502,11 @@ def scene_visit_orders(t):
             _recruit(t, "GrfVisitP", PLAIN, 10)
             _no_cleaning(t)
             insult = free[0]
+            # every colonist but the painter held drafted (saved so, for both orders and the control): no joy-painted taunt of their own
+            # on the trader's wall (visit 1 on ArchBig, 2026-12-06: a ThrowUp_B at (122,125) charged the control -1)
+            _hold_free_painters(t, keep=("GrfVisitP",))
             _order_mark(t, "GrfVisitP", INSULT_DEF, trader["name"], *insult)
+            t.bridge_call("jawa/set_draft", pawnId="GrfVisitP", drafted=True)
             t.bridge_call("rimworld/save_game", saveName=VISIT_SAVE)
             t._current.detail = "insult to %s at %s; checkpoint %s" % (trader["name"], insult, VISIT_SAVE)
 
@@ -532,7 +538,10 @@ def scene_visit_orders(t):
             if _all_marks(t, "%d,%d,1,1" % insult):
                 raise ExpectationFailed("SITE: the insult still stands after the scrub")
             acc = []
-            charged, delta = _visit(t, trader, acc)
+            # no colonist paints during the visit: a colonist's own joy-painted taunt on the trader's wall was read for -1 (visit 1 on
+            # ArchBig, 2026-12-06), the mod working, but not the control's opportunity. A taunt standing at the checkpoint still counts.
+            with _no_free_painting(t):
+                charged, delta = _visit(t, trader, acc)
             if charged or delta != 0:
                 raise ExpectationFailed("no insult on the wall, the visit charged %s and moved goodwill %r" % (charged, delta))
             t._current.detail = "no insult: goodwill %+d" % delta
