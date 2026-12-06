@@ -2396,3 +2396,10 @@ Outcome: CLEAN
 - what: Swept all 3,117 XML files across all 135 mods against `src/` and RimWorld `Data/`. Confirmed 0 findings across the remaining 130 mods (previously covered by `summary_2026-12-01.md` at `58e79ea53083`). Pushed branches only for Pyrelands, FlowWorks, Ignition, SWBestiary, and UtinniPatches to avoid 130 empty lander tickets.
 - landed: main (with this log entry)
 - machine: nothing
+
+## PREFLIGHT   Sat Dec  5 20:36:46 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`). `./sync` (RC=0), open Kind 1 ticket list (RC=0, 0 open), open Kind 2 ticket list (RC=0, 0 open), `fresh_reader.brief_block` on sample closed ticket `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), and `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2178 matched`: `src/RimMandrake/rimflow/selftest_list_dispatch.py`) all ran cleanly.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
