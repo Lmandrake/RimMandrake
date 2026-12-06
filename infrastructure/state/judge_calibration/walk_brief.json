@@ -12,7 +12,7 @@
    "planted (art_walk_look_calibration.py) walk_build_caller_reads_roof_right: Graffiti dad3e902ac in the build that he would walk: the right caller, and a check that reads it"
   ]
  },
- "hash": "c10baef19bcee6f0",
+ "hash": "43e937fde30c2b99",
  "last_run": {
   "at": "2026-12-06T03:42:33Z",
   "cases": "2 planted case(s) ran and came out as planted",
@@ -82,8 +82,8 @@
    "id": "walk_build_caller_reads_roof_right"
   }
  ],
- "reset_at": "2026-12-06T03:31:21Z",
- "status": "CALIBRATED",
+ "reset_at": "2026-12-06T17:32:57Z",
+ "status": "UNTESTED",
  "timeout_s": 10800,
  "was": "CALIBRATED"
 }

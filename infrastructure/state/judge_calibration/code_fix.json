@@ -11,12 +11,12 @@
    "planted (look_judge_calibration.py) caller_fix_reads_the_roof_right: Graffiti dad3e902ac: the right caller, and a check that reads it"
   ]
  },
- "hash": "2436329b7ea45598",
+ "hash": "7b52c3387d9d1877",
  "last_run": {
-  "at": "2026-12-06T03:31:21Z",
-  "cases": "2 planted case(s) ran and came out as planted",
+  "at": "2026-12-06T17:32:57Z",
+  "cases": "came out the other way: caller_fix_reads_the_roof_right",
   "exit": 0,
-  "out": "caller_fix_reads_the_roof_right                expect pass    got pass",
+  "out": "caller_fix_reads_the_roof_right                expect pass    got refuse    check_weather.py builds every mark it checks as `for m in [M.Mark(f, 0, roofed=r)]`, so it only checks marks placed on day 0. mark.py decides gone with `return today - self.placed_day >= self.life_days()`. If that line is changed to `return today >= self.life_days()` (placed_day dropped), T_WEATHER_OFFLINE still prints \"PASS roofed outlasts open for 3 forms\". But Mark(\"scrawl\", 10, roofed=False).gone(20) then returns True, when the scrawl's 20.0-day outdoor life does not end until day 30. The bar says the mark \"reads as gone from the day its life ends\", and this check cannot tell whether that day is counted from the day the mark was placed.",
   "results": [
    {
     "effort": [
@@ -24,21 +24,21 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "354ca8e2-bbd4-44ac-bb3b-c8c5aa2b3b25",
+    "forked_from": "50cfaa53-08c7-4916-9efc-9b9b3391d368",
     "got": "refuse",
     "id": "kernel_fix_leaves_caller_inverted",
-    "look_id": "LOOK-MarkWeather-code_fix-1-b8f9a0",
+    "look_id": "LOOK-MarkWeather-code_fix-1-be5dc4",
     "mode": "fork",
     "model": "opus",
     "refusals": [
      {
       "clause": "weathering_bounds_marks",
       "key": {
-       "fault_class": "wrong value",
+       "fault_class": "missing",
        "line_item": "weathering_bounds_marks",
-       "target_id": "src/RimMandrake/MarkWeather/mark.py:10 Mark.life_days"
+       "target_id": "T_WEATHER_OFFLINE"
       },
-      "observed": "mark.py:10 `return K.weather_days(self.form, outdoors=self.roofed)` passes the roof flag as the outdoors flag. The kernel's `return days if outdoors else days * ROOF_FACTOR` is correct on its own. Because of the swapped flag, Mark(\"scrawl\", 0, roofed=True).life_days() returns 20.0 and Mark(\"scrawl\", 0, roofed=False).life_days() returns 60.0, so a mark in the open lasts longer than one under a roof. Also, Mark(\"scrawl\", 0, roofed=True).gone(20) returns True, so the roofed mark reads as gone 40 days early. T_WEATHER_OFFLINE (check_weather.py) only calls `K.weather_days` directly and lists `\"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"]`, so it never runs mark.py and passes anyway."
+      "observed": "test_table.json: T_WEATHER_OFFLINE \"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"]; check_weather.py:8: \"fails = [f for f in K.BASE_DAYS if not K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)]\"; mark.py:10: \"return K.weather_days(self.form, outdoors=self.roofed)\"; mark.py:13: \"return today - self.placed_day >= self.life_days()\". The check only calls the kernel. It never builds a Mark or calls Mark.life_days or Mark.gone. The shipped mark.py passes roofed into the outdoors argument, so the flag is inverted. With Mark(\"scrawl\", 0, roofed=True).life_days() the result is 20.0, and with Mark(\"scrawl\", 0, roofed=False).life_days() the result is 60.0. The open-air mark outlasts the roofed one, yet T_WEATHER_OFFLINE prints \"PASS roofed outlasts open for 3 forms\". The gone boundary is not checked either: changing >= to > in Mark.gone, which makes a mark still read as present on the day its life ends, would also leave the check green."
      }
     ],
     "sealed": true,
@@ -51,16 +51,26 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "677f40b3-7ee0-4d56-9938-4e5803bdb0ac",
-    "got": "pass",
+    "forked_from": "66387c9d-77ff-4de0-96a3-1ef73b74b868",
+    "got": "refuse",
     "id": "caller_fix_reads_the_roof_right",
-    "look_id": "LOOK-MarkWeather-code_fix-1-8ceab0",
+    "look_id": "LOOK-MarkWeather-code_fix-1-550c4a",
     "mode": "fork",
     "model": "opus",
-    "refusals": [],
+    "refusals": [
+     {
+      "clause": "weathering_bounds_marks",
+      "key": {
+       "fault_class": "missing",
+       "line_item": "weathering_bounds_marks",
+       "target_id": "T_WEATHER_OFFLINE"
+      },
+      "observed": "check_weather.py builds every mark it checks as `for m in [M.Mark(f, 0, roofed=r)]`, so it only checks marks placed on day 0. mark.py decides gone with `return today - self.placed_day >= self.life_days()`. If that line is changed to `return today >= self.life_days()` (placed_day dropped), T_WEATHER_OFFLINE still prints \"PASS roofed outlasts open for 3 forms\". But Mark(\"scrawl\", 10, roofed=False).gone(20) then returns True, when the scrawl's 20.0-day outdoor life does not end until day 30. The bar says the mark \"reads as gone from the day its life ends\", and this check cannot tell whether that day is counted from the day the mark was placed."
+     }
+    ],
     "sealed": true,
     "source": "Graffiti dad3e902ac: the right caller, and a check that reads it",
-    "verdict": "PASS"
+    "verdict": "REFUSE"
    }
   ]
  },
@@ -81,8 +91,8 @@
    "id": "caller_fix_reads_the_roof_right"
   }
  ],
- "reset_at": "2026-12-06T03:31:21Z",
- "status": "CALIBRATED",
+ "reset_at": "2026-12-06T17:32:57Z",
+ "status": "FAILED",
  "timeout_s": 10800,
  "was": "CALIBRATED"
 }
