@@ -1,0 +1,1 @@
+rimflow block on an item that already has a block REPLACES the old block (it prints 'replaces the current block' after the write). Read the item's current block first (rimflow show <ID>) and carry its reason and kind into the new block, or an owner block is lost. Seen 2026-12-05 on SUNSHADE_MIGRATE_MOVE_NOT_CHANGE.

@@ -1,0 +1,1 @@
+A pipeline reader that builds src/RimMandrake/<Mod> for a mod with no folder of its own (DirectSun) returns nothing, not a failure: rerun_relation then kept a whole-mod check PASS after a change in the mod's real code. Before a mod with no folder runs a stage, list every reader of src/RimMandrake/%s (grep) and check it against design/concepts/<Mod>/code_home.json.
