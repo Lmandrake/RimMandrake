@@ -2993,3 +2993,11 @@ Outcome: CLEAN
 - what: Re-audited all 133 FlowWorks XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks. Verified all 12 FlowWorks classes in `RM_LiquidLogistics.xml` compile in `RimMandrake_FlowWorks.csproj`. All 26 patch files resolve against `src/` and Core/DLC defs. Only the two third-party targets (`VFE_Sprinkler`, `VGE_Astrofuel`) remain could not look. Branch `outside-review/DEF_AUDIT_FlowWorks` (`21f3986046a`) already holds the matching audit (`read: 133 XML files; findings: 0; could not look: 2`).
 - landed: main (with this log entry); branch `outside-review/DEF_AUDIT_FlowWorks` (`21f3986046a`) unchanged
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE look-judge calibration (7 updated files)   Sun Dec  6 10:17:16 PST 2026
+- files: design/specs/2026-12-02-look-judge-calibration/boundary.md, infrastructure/state/judge_calibration/art.json, infrastructure/state/judge_calibration/blind_round.json, infrastructure/state/judge_calibration/code_fix.json, infrastructure/state/judge_calibration/live_game.json, infrastructure/state/judge_calibration/repaired_check.json, infrastructure/state/judge_calibration/walk_brief.json
+- result: CLEAN
+- what: Read the updated look-judge boundary page and six `judge_calibration` JSON rows whole. Checked against `look_judge_calibration.py`, `selftest_look_judge_calibration.py`, and `judge-calibration-folder/boundary.md`. `boundary_check.py` read 13 of 13 and 4 of 4 promises covered. `selftest_look_judge_calibration.py`, `selftest_art_walk_look_calibration.py`, `selftest_judge_calibration.py`, `selftest_calibration_rows_current.py`, and `refusal_contract.py calibrate --no-run` all passed. Marked all seven files clean. Census reads `RESULT: 0 left of 2197 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
