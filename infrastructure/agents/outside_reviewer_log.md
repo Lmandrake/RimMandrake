@@ -2651,3 +2651,10 @@ Outcome: CLEAN
 - what: Read updated `src/RimMandrake/rimflow/roles/builder.md` (514 lines, including updated game-side census wording in §The census beside the build naming `report_cards.py show <Mod>` and `design/concepts/<Mod>/version/next_version/README.md`) whole against `design/specs/2026-12-05-game-side-mutation-census/boundary.md`. Verified `selftest_offline_model_rule.py` (`PASS`) and `selftest_fresh_judge_beside_game.py` (`PASS`). Marked clean; census now reads `RESULT: 0 left of 2191 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE game_versions.json (upstream update)   Sun Dec  6 00:13:37 PST 2026
+- files: src/RimMandrake/Utils/game_versions.json
+- result: CLEAN
+- what: Read updated `src/RimMandrake/Utils/game_versions.json` (10 lines; `"games": {}` and `workshop_measured["1.7"]` naming `owlchemist.cherrypicker` and `adaptive.storage.framework` with measured evidence) whole against `design/specs/2026-12-03-game-version-guard/boundary.md` (`boundary_check.py` 23 of 23) and `game_version.py` (`expected_for`, `measured`). Verified `selftest_game_version_guard.py` passes (`0 failed, 0 could not look`). Marked clean; census now reads `RESULT: 0 left of 2191 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
