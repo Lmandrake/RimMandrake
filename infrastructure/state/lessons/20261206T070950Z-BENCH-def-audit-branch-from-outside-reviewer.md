@@ -1,0 +1,2 @@
+A DEF_AUDIT branch from the outside reviewer changes only infrastructure/agents/outside_review/def_audit/<Mod>.md, so outside_review_lander classes it 'waits' and files a reader ticket whose title asks for a changed test on real code and a planted fault. There is no test: the reader's work is to check each finding against src/ at main, land the text with a receipt, and fix or file each finding that holds.
+item: RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_1D7061638E32
