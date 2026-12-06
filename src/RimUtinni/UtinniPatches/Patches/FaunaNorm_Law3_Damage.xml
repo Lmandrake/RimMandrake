@@ -13856,36 +13856,6 @@
     </nomatch>
   </Operation>
 
-  <!-- RUT_FleetFlier: bodySize 0.12, best 2 -> 1.8 (above band -> K=15) -->
-  <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/ThingDef[defName="RUT_FleetFlier"]/tools/li[1]/power</xpath>
-    <match Class="PatchOperationReplace">
-      <xpath>/Defs/ThingDef[defName="RUT_FleetFlier"]/tools/li[1]/power</xpath>
-      <value><power>1.4</power></value>
-    </match>
-    <nomatch Class="PatchOperationConditional">
-      <xpath>/Defs/ThingDef[defName="RUT_FleetFlier"]/tools/li[1]</xpath>
-      <match Class="PatchOperationAdd">
-        <xpath>/Defs/ThingDef[defName="RUT_FleetFlier"]/tools/li[1]</xpath>
-        <value><power>1.4</power></value>
-      </match>
-    </nomatch>
-  </Operation>
-  <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/ThingDef[defName="RUT_FleetFlier"]/tools/li[2]/power</xpath>
-    <match Class="PatchOperationReplace">
-      <xpath>/Defs/ThingDef[defName="RUT_FleetFlier"]/tools/li[2]/power</xpath>
-      <value><power>1.8</power></value>
-    </match>
-    <nomatch Class="PatchOperationConditional">
-      <xpath>/Defs/ThingDef[defName="RUT_FleetFlier"]/tools/li[2]</xpath>
-      <match Class="PatchOperationAdd">
-        <xpath>/Defs/ThingDef[defName="RUT_FleetFlier"]/tools/li[2]</xpath>
-        <value><power>1.8</power></value>
-      </match>
-    </nomatch>
-  </Operation>
-
   <!-- RUT_SealedSleeper: bodySize 0.7, best 5 -> 10.5 (below band -> K=15) -->
   <Operation Class="PatchOperationConditional">
     <xpath>/Defs/ThingDef[defName="RUT_SealedSleeper"]/tools/li[1]/power</xpath>

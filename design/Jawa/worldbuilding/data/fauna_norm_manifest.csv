@@ -1546,10 +1546,6 @@ RUT_EmperorVulture,5,ComfyTemperatureMin,5,-8.7,widen to envelope +/-15C,env 6.4
 RUT_EmperorVulture,3,tools/li[1]/power,6,21,below band -> K=15,bodySize 1.4 band 16.8..21
 RUT_EmperorVulture,3,tools/li[2]/power,5,17.5,below band -> K=15,bodySize 1.4 band 16.8..21
 RUT_EmperorVulture,6,MeatAmount,140,196,"meat base 140 x bodySize (megafauna rule, bs>1)",
-RUT_FleetFlier,5,ComfyTemperatureMax,38,70.9,widen to envelope +/-15C,env 41.9..55.8 () +/-15
-RUT_FleetFlier,3,tools/li[1]/power,1.5,1.4,above band -> K=15,bodySize 0.12 band 1.44..1.8
-RUT_FleetFlier,3,tools/li[2]/power,2,1.8,above band -> K=15,bodySize 0.12 band 1.44..1.8
-RUT_FleetFlier,6x,LeatherAmount,0,0,exempt: hideless creature (0 kept),
 RUT_SealedSleeper,5,ComfyTemperatureMax,68,70.2,widen to envelope +/-15C,env 6.4..55.1 (RM_FloodedCanyon) +/-15
 RUT_SealedSleeper,5,ComfyTemperatureMin,0,-8.7,widen to envelope +/-15C,env 6.4..55.1 (RM_FloodedCanyon) +/-15
 RUT_SealedSleeper,3,tools/li[1]/power,5,10.5,below band -> K=15,bodySize 0.7 band 8.4..10.5

@@ -13420,26 +13420,6 @@ RUT_EmperorVulture,1,RimUtinni Patches (Jawa campaign),Defs/ThingDefs_Races/RUT_
         <linkedBodyPartsGroup>Beak</linkedBodyPartsGroup>
       </li>
     </tools>"
-RUT_FleetFlier,1,RimUtinni Patches (Jawa campaign),Defs/ThingDefs_Races/RUT_FleetFlier.xml,0.12,RUT_TheForge,-20,38,-20,38,,,0,0,,2,"[{""i"":1,""label"":""claws"",""power"":1.5,""cooldown"":1.5},{""i"":2,""label"":""beak"",""power"":2.0,""cooldown"":2.0}]","<tools>
-      <li>
-        <label>claws</label>
-        <capacities>
-          <li>Scratch</li>
-        </capacities>
-        <power>1.5</power>
-        <cooldownTime>1.5</cooldownTime>
-        <linkedBodyPartsGroup>Feet</linkedBodyPartsGroup>
-      </li>
-      <li>
-        <label>beak</label>
-        <capacities>
-          <li>Bite</li>
-        </capacities>
-        <power>2</power>
-        <cooldownTime>2</cooldownTime>
-        <linkedBodyPartsGroup>Beak</linkedBodyPartsGroup>
-      </li>
-    </tools>"
 RUT_SealedSleeper,1,RimUtinni Patches (Jawa campaign),Defs/ThingDefs_Races/RUT_SealedSleeper.xml,0.7,RM_FloodedCanyon;RUT_CrackedLands,0,68,0,68,,,40,,Leather_Heavy,2,"[{""i"":1,""label"":""digging claws"",""power"":5.0,""cooldown"":2.0},{""i"":2,""label"":""digging claws"",""power"":5.0,""cooldown"":2.0}]","<tools>
       <li>
         <label>digging claws</label>

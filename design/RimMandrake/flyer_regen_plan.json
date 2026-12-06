@@ -1065,21 +1065,6 @@
    "static_fails": [],
    "provenance": "no flip-book",
    "frames": ""
-  },
-  "RUT_FleetFlier": {
-   "tier": 4,
-   "item": "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING",
-   "flipbook": "none",
-   "sets": [],
-   "tex": "Things/Pawn/Animal/RUT_FleetFlier/RUT_FleetFlier",
-   "static": {
-    "g1": 0.64,
-    "g2": 1.066,
-    "g4": 0.656
-   },
-   "static_fails": [],
-   "provenance": "no flip-book",
-   "frames": ""
   }
  }
 }

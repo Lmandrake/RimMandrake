@@ -6246,32 +6246,6 @@
     </nomatch>
   </Operation>
 
-  <!-- RUT_FleetFlier: env 41.9..55.8 C (), band -20..38 -> -20..70.9 -->
-  <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/ThingDef[defName="RUT_FleetFlier"]/statBases/ComfyTemperatureMax</xpath>
-    <match Class="PatchOperationConditional">
-      <xpath>/Defs/ThingDef[defName="RUT_FleetFlier"]/statBases/ComfyTemperatureMax[number(.) &lt; 70.9]</xpath>
-      <match Class="PatchOperationReplace">
-        <xpath>/Defs/ThingDef[defName="RUT_FleetFlier"]/statBases/ComfyTemperatureMax[number(.) &lt; 70.9]</xpath>
-        <value><ComfyTemperatureMax>70.9</ComfyTemperatureMax></value>
-      </match>
-    </match>
-    <nomatch Class="PatchOperationConditional">
-      <xpath>/Defs/ThingDef[defName="RUT_FleetFlier"]/statBases</xpath>
-      <match Class="PatchOperationAdd">
-        <xpath>/Defs/ThingDef[defName="RUT_FleetFlier"]/statBases</xpath>
-        <value><ComfyTemperatureMax>70.9</ComfyTemperatureMax></value>
-      </match>
-      <nomatch Class="PatchOperationConditional">
-        <xpath>/Defs/ThingDef[defName="RUT_FleetFlier"]</xpath>
-        <match Class="PatchOperationAdd">
-          <xpath>/Defs/ThingDef[defName="RUT_FleetFlier"]</xpath>
-          <value><statBases><ComfyTemperatureMax>70.9</ComfyTemperatureMax></statBases></value>
-        </match>
-      </nomatch>
-    </nomatch>
-  </Operation>
-
   <!-- RUT_SealedSleeper: env 6.4..55.1 C (RM_FloodedCanyon), band 0..68 -> -8.7..70.2 -->
   <Operation Class="PatchOperationConditional">
     <xpath>/Defs/ThingDef[defName="RUT_SealedSleeper"]/statBases/ComfyTemperatureMax</xpath>
