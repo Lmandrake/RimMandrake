@@ -44,10 +44,45 @@
     "ref": "run rm-role-designer-1796578841",
     "stage": 3,
     "tokens": 1152822
+   },
+   {
+    "at": "2026-12-06T17:59:01Z",
+    "kind": "helper",
+    "ref": "examiner agent:a089b8d66298b85c2",
+    "stage": 4,
+    "tokens": 40769
+   },
+   {
+    "at": "2026-12-06T17:59:01Z",
+    "kind": "helper",
+    "ref": "challenger agent:a73e246f5905750b8",
+    "stage": 4,
+    "tokens": 43449
+   },
+   {
+    "at": "2026-12-06T17:59:47Z",
+    "kind": "helper",
+    "ref": "readerA agent:a704091a2b252aed1",
+    "stage": 4,
+    "tokens": 40876
+   },
+   {
+    "at": "2026-12-06T17:59:47Z",
+    "kind": "helper",
+    "ref": "readerB agent:ab0cacd8ad70643a5",
+    "stage": 4,
+    "tokens": 41002
+   },
+   {
+    "at": "2026-12-06T17:59:47Z",
+    "kind": "helper",
+    "ref": "control agent:adba0912e5d774e90",
+    "stage": 4,
+    "tokens": 40881
    }
   ],
   "reserve": 60000,
-  "spent": 3408338
+  "spent": 3615315
  },
  "history": [
   {
@@ -127,6 +162,12 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designer-1796578841: stage 3 done"
+  },
+  {
+   "at": "2026-12-06T17:56:30Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designer-1796579753, stage 4, budget 531662"
   }
  ],
  "item": "RIMMANDRAKE_DESIGN_MACHINE_LOOKS_FIRST_TOUCH_BATTERY_LEADS",
@@ -315,7 +356,28 @@
   }
  ],
  "runner": "claude",
- "running": null,
+ "running": {
+  "at": "2026-12-06T17:56:30Z",
+  "inputs": {
+   "exam": null,
+   "floor": "04429dbeddf829f905ef34a4588b7d4bbe9927f8d64ceae12f237b637a0c2b57",
+   "owner": "48a7854e1cf18dece67b25d940674d79237cecd66b745be85b7ed7847b054328",
+   "root": "d85c5f77c22a066cef849c7035803db02d551dde00358154c2045ed703e81595",
+   "scenes": "762428d784339fd625adc8c35d99159af38a960e60188de042676ba7e83db154",
+   "sheet": "ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646",
+   "tree": "2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670"
+  },
+  "manifest": {
+   "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+   "designer_exam.md": "6ec8760e9b57a40efe589a6ee69489f9405c25bde9f9dec22493ecf975807ed2"
+  },
+  "owner_uncited": [
+   "1796523970091861724"
+  ],
+  "reserved": 531662,
+  "run": "rm-role-designer-1796579753",
+  "stage": 4
+ },
  "schema": 1,
  "stage": 4,
  "status": "ready",

@@ -1,0 +1,497 @@
+{
+ "schema_version": 1,
+ "subject": "MachineLooks",
+ "kind": "mod",
+ "authored_by": "concept",
+ "root_ref": "design/concepts/MachineLooks/root.md#north-star",
+ "root_state": "VALIDATED",
+ "root_hash": "404304597d1a24150c70bc13d89b2f93980b9cf0908454045658d75279835ddd",
+ "floor": {
+  "ref": "concept_floor.json",
+  "hash": "9f5d9b761d114cdd8ac7505f14c1e5a7209ed812eca9008fd0daad2b204a1d68",
+  "off": []
+ },
+ "exam_waived": null,
+ "waived": [],
+ "advisory": [],
+ "leaves": [
+  {
+   "id": "dressed_base",
+   "says": "A player who builds the heaters, coolers, benches, research benches, televisions, generators, solar panels and turrets of a colony sees each one in the look picked for it, drawn with the detail of our wiring art, and none of them as a basegame cartoon.",
+   "meant": {
+    "intent": "His clash, word for word: basegame cartoons next to our new art. Every buildable machine of the kinds the root names, Core or DLC, draws a real picture of ours in each look, matched in detail and palette to the Gimme Some Slack wiring of the same look, so a base dressed in one look has no vanilla picture among our art.",
+    "source": "OWNER:1796525764716266320",
+    "figurative": [
+     {
+      "word": "cartoon",
+      "stands_for": "vanilla's flat, low-detail drawing of these machines",
+      "accept": "a picture drawn in the look's family at the detail of our wiring art, even where it keeps vanilla's silhouette and footprint"
+     }
+    ]
+   },
+   "accept": [
+    "A corner of the base in the Industrial look: stove, smithy, heater, cooler and a chemfuel generator in riveted plate and hazard paint on an Industrial wire run, with nothing in vanilla's flat style among them.",
+    "A DLC machine that his words never named, such as a toxifier generator or a subcore encoder, wears the same look as the Core bench beside it, though its shape stays its own."
+   ],
+   "reject": [
+    "Vanilla's picture tinted or recoloured toward each look, so the machine is still the basegame cartoon in another colour.",
+    "The Core machines wear the looks while the DLC benches and generators beside them still show vanilla's pictures."
+   ],
+   "lazy": "Vanilla's picture tinted or recoloured toward each look, so the machine is still the basegame cartoon in another colour.",
+   "range": {
+    "varies": "Every buildable Core or DLC def of the named kinds (the set that check C_SET_CENSUS prints; about 36 defs measured at stage 3, plan.md); each of the four looks; every facing a def draws; a machine minified and placed again; play zoom and close zoom; daylight and a lit room at night.",
+    "left_out": "Lamps (Gimme Some Slack's side), the battery's own picture (Gimme Some Slack's), the comms console and the other powered things of the next version, and things a player cannot build (ship parts, ancient pieces, quest power cells, the grav engine)."
+   },
+   "sees": {
+    "instrument": "State read of each built machine's style and drawn texture path, plus captures at play zoom judged by the art judge (a second agent, design/RimMandrake/art_judge_brief.md) beside a vanilla colonist and the Gimme Some Slack wire run of the same look.",
+    "start": "sc_dressed_base: every machine of the set built in one look in a lit room and an open yard, on the Machine Looks small list.",
+    "on": "Machine Looks at its shipped (removed) with every group on; Gimme Some Slack loaded, its default look the same as the machines' look.",
+    "control": "A second copy of a few machines with no look (style cleared) in the same frame draws vanilla's texture paths: the difference in the capture is our art, not lighting or zoom.",
+    "reset": "End on the disposable save copy: load the save taken before the scene (scene-begin records it) and release the game. Restore first on failure.",
+    "live_only_why": "Whether a picture reads as our art or as a cartoon is a look at the rendered game; a texture-path read proves only that a file was swapped."
+   },
+   "touches": [
+    "the look a machine wears"
+   ],
+   "live_only": true,
+   "experience": "A player who builds the heaters, coolers, benches, research benches, televisions, generators, solar panels and turrets of a colony sees each one in the look picked for it, drawn with the detail of our wiring art, and none of them as a basegame cartoon."
+  },
+  {
+   "id": "drawn_parts",
+   "says": "A player sees a styled turret aim and fire with a gun in its look, and sees a styled wind turbine's blades, a watermill's wheel and a mech gestator's tank and lid drawn in the machine's look while they move as vanilla's do.",
+   "meant": {
+    "intent": "What vanilla draws on a machine as part of it, beyond its base picture, is part of its look, and keeps vanilla's motion: the gun turns to its target, the blades and the wheel turn with wind and water, the tank fills.",
+    "source": "OWNER:1796577305993153938",
+    "figurative": []
+   },
+   "accept": [
+    "A Scrapper mini-turret swings a patched, scrap-welded barrel toward a held hostile pawn and fires; its muzzle flash and the bullet stay vanilla's.",
+    "A Futuristic wind turbine's blades are sleek and pale and spin faster in a gust as vanilla's would, though no blade of vanilla's shows anywhere."
+   ],
+   "reject": [
+    "The turret's base wears the look while vanilla's grey gun top still turns on top of it.",
+    "The blades are redrawn in the look but stand still, or spin at one speed whatever the wind."
+   ],
+   "lazy": "The turret's base wears the look while vanilla's grey gun top still turns on top of it.",
+   "range": {
+    "varies": "Each turret of the set (its gun top), the wind turbine's blades, the watermill's wheel, the mech gestators' glass tank and top, in each look and facing; a turret aiming, firing, idle, unpowered and broken; wind from calm to strong; a gestator empty and mid-gestation.",
+    "left_out": "Motes, flecks, fire and glow effects, projectiles, a pawn or mech inside a machine, and the selection and inspect UI stay vanilla."
+   },
+   "sees": {
+    "instrument": "State read of the material each part draws (the turret top's graphic, the comp's blade material, the gestator's top and glass graphics) per thing, plus captures of a turret mid-aim and a turbine mid-spin judged by the art judge.",
+    "start": "sc_dressed_base: a styled turret of each kind with a held hostile pawn in range; a wind turbine with the wind seeded; a watermill on a river; a mech gestator mid-gestation.",
+    "on": "Every Machine Looks group on at shipped (removed).",
+    "control": "The same turret and turbine with no look, in the same frame, draw vanilla's gun top and blades: the part follows the machine's style, not its def.",
+    "reset": "End on the disposable save copy: load the save taken before the scene and release the game. Restore first on failure.",
+    "live_only_why": "Aim and spin are motion in the rendered game; the floor's motion line needs a capture that shows the change."
+   },
+   "touches": [
+    "the look a machine wears"
+   ],
+   "live_only": true,
+   "experience": "A player sees a styled turret aim and fire with a gun in its look, and sees a styled wind turbine's blades, a watermill's wheel and a mech gestator's tank and lid drawn in the machine's look while they move as vanilla's do."
+  },
+  {
+   "id": "gauges",
+   "says": "On a bank of styled batteries, a player at play zoom tells an empty, a part-charged and a full battery apart by a gauge drawn in each battery's look, and sees no vanilla yellow bar on any styled battery, solar panel, wind turbine, fuelled generator or gestator.",
+   "meant": {
+    "intent": "His finding of 2026-12-04: vanilla's flat yellow bar in a grey frame is horrible over our art. Each look draws its own gauge in its picture's gauge window, and the gauge still reads the quantity vanilla's bar reads (stored energy, power output, fuel, gestation).",
+    "source": "OWNER:1796525677039980973",
+    "figurative": [
+     {
+      "word": "gauge",
+      "stands_for": "any drawn reading of the quantity that fits the look",
+      "accept": "a column of lamps, a needle dial, a glowing strip or a liquid level, so long as empty, part and full read apart at play zoom"
+     }
+    ]
+   },
+   "accept": [
+    "A row of Industrial batteries: one dark window, one with half a column of amber lamps lit, one full and glowing; the player reads each without zooming in.",
+    "A Scrapper battery's gauge is a cracked glass tube of green fluid, nothing like a bar, and still reads empty, part and full."
+   ],
+   "reject": [
+    "A painted gauge window that shows the same picture at every charge.",
+    "A gauge that reads only when the camera is zoomed in on one battery."
+   ],
+   "lazy": "A painted gauge window that shows the same picture at every charge.",
+   "range": {
+    "varies": "Charge from empty to full on each look's battery and facing; a bank of several batteries side by side; the solar and wind output bars, the fuel gauge of the wood-fired and chemfuel generators and the mech gestators' progress bar on styled machines; play zoom and close zoom; Machine Looks loaded with Gimme Some Slack's battery looks.",
+    "left_out": "A battery or machine with no look, or with an ideoligion's style, keeps vanilla's bar; with Machine Looks absent, Gimme Some Slack's battery looks show vanilla's bar (the contract's default)."
+   },
+   "sees": {
+    "instrument": "Offline check C_GAUGE_FILL (the fill-to-picture function against the shipped code); live: a state read that no vanilla fillable bar is drawn for a styled thing of the set, and captures of the bank at play zoom judged by a fresh judge who names empty, part or full for each battery.",
+    "start": "sc_dressed_base: a bank of styled batteries in each look, set through the bridge to empty, part and full (stored energy set and asserted), beside a battery with no look at the same charges.",
+    "on": "Every Machine Looks group on; Gimme Some Slack loaded with its battery looks.",
+    "control": "The battery with no look in the same frame shows vanilla's bar at the same charges, and the judge's readings follow the charge, not the battery's place in the row; a planted gauge that never moves is named wrong by the same judge.",
+    "reset": "End on the disposable save copy: load the save taken before the scene and release the game. Restore first on failure.",
+    "live_only_why": "Readable at play zoom is a fact of the rendered frame at the camera height of play; no offline test sees it."
+   },
+   "touches": [
+    "the look a machine wears",
+    "the gauge contract"
+   ],
+   "live_only": true,
+   "experience": "On a bank of styled batteries, a player at play zoom tells an empty, a part-charged and a full battery apart by a gauge drawn in each battery's look, and sees no vanilla yellow bar on any styled battery, solar panel, wind turbine, fuelled generator or gestator."
+  },
+  {
+   "id": "signs",
+   "says": "When a styled machine loses power, is switched off, breaks down or runs out of fuel, a player sees the warning sign above it drawn in its look and still reads at once which warning it is.",
+   "meant": {
+    "intent": "His card: the signs wear the look too. Each look's sign keeps vanilla's silhouette and colour cue, so no power and switched off stay distinct and no new sign has to be learnt. A sign follows the look of the thing it stands over, a Gimme Some Slack piece included.",
+    "source": "OWNER:1796577305993153938",
+    "figurative": []
+   },
+   "accept": [
+    "A Modern heater with its power cut shows a clean, flat red bolt with vanilla's outline, pulsing as vanilla's does.",
+    "A Gimme Some Slack battery in the Scrapper look shows a rusty, hand-painted no-power sign, though the battery is another mod's picture."
+   ],
+   "reject": [
+    "Vanilla's signs tinted per look, still the basegame cartoon.",
+    "A Futuristic broken-down sign that a player takes for a no-power sign."
+   ],
+   "lazy": "Vanilla's signs tinted per look, still the basegame cartoon.",
+   "range": {
+    "varies": "No power, switched off, broken down and out of fuel, in each look, over each machine of the set and over Gimme Some Slack pieces that wear a look; one warning and several warnings on one base; play zoom.",
+    "left_out": "Forbid marks, the question mark, the burning-wick and self-shutdown signs stay vanilla; a building with no look of ours (a vanilla wall, another mod's building, an ideoligion-styled machine) keeps vanilla's signs."
+   },
+   "sees": {
+    "instrument": "State read of the material drawn for each overlay type over each thing, plus captures at play zoom judged by a fresh judge who knows vanilla and names the meaning of each sign from its picture alone.",
+    "start": "sc_dressed_base: a styled machine in each look put into each state through the bridge (power cut, switched off, broken down, fuel emptied), beside a machine with no look in the same states.",
+    "on": "Every Machine Looks group on at shipped (removed).",
+    "control": "The machine with no look draws vanilla's signs in the same states; the judge also gets vanilla's signs mixed in, and a planted swap of two signs of one look is named wrong.",
+    "reset": "End on the disposable save copy: load the save taken before the scene and release the game. Restore first on failure.",
+    "live_only_why": "Reading a sign's meaning at play zoom is a look at the rendered frame."
+   },
+   "touches": [
+    "the look a machine wears",
+    "signs over a thing"
+   ],
+   "live_only": true,
+   "experience": "When a styled machine loses power, is switched off, breaks down or runs out of fuel, a player sees the warning sign above it drawn in its look and still reads at once which warning it is."
+  },
+  {
+   "id": "pick_a_look",
+   "says": "A player selects one machine, opens the look picker with the same look icons as the wiring, picks a look and sees only that machine change, while the wire run and the machines beside it keep their looks.",
+   "meant": {
+    "intent": "Machine Looks is the third consumer of the shared picker core: the same icons and a 'Restyle this machine' button. Gimme Some Slack's 'Restyle, all connected' repaints the wiring and the battery, never a Machine Looks machine.",
+    "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md",
+    "figurative": []
+   },
+   "accept": [
+    "The player picks Futuristic on a hi-tech research bench in an Industrial lab; the bench changes, while the Industrial wire and the multi-analyzer beside it stay Industrial.",
+    "The player uses Gimme Some Slack's 'Restyle, all connected' on the wire that feeds a heater; the wire and the battery change, and the heater keeps its look."
+   ],
+   "reject": [
+    "The picker shows text buttons or icons that differ from the wiring's.",
+    "Picking a look on one machine repaints every machine on the same wire."
+   ],
+   "lazy": "Picking a look on one machine repaints every machine on the same wire.",
+   "range": {
+    "varies": "Each machine of the set; each look; a machine on a wire run and one off any run; a machine minified and placed again; Gimme Some Slack loaded.",
+    "left_out": "A restyle of many selected machines at once, and a colony-wide restyle, are not promised."
+   },
+   "sees": {
+    "instrument": "State read through the bridge's gizmo call of the picked machine's style, its neighbours' and the run's, before and after; a capture of the picker beside Gimme Some Slack's picker for the icons.",
+    "start": "sc_players_hand: an Industrial lab of styled machines on an Industrial wire run with a battery.",
+    "on": "Every Machine Looks group on; Gimme Some Slack loaded.",
+    "control": "The same pick made through Gimme Some Slack's 'Restyle, all connected' on the wire changes the run and the battery and leaves the machines: the change follows the button pressed, not what is connected.",
+    "reset": "End on the disposable save copy: load the save taken before the scene and release the game. Restore first on failure.",
+    "live_only_why": "The picker and its icons exist only in the running game; an offline fake cannot show the buttons."
+   },
+   "touches": [
+    "the look a machine wears",
+    "the style slot",
+    "the picker"
+   ],
+   "live_only": true,
+   "experience": "A player selects one machine, opens the look picker with the same look icons as the wiring, picks a look and sees only that machine change, while the wire run and the machines beside it keep their looks."
+  },
+  {
+   "id": "default_follows",
+   "says": "A player who set the wiring's default look sees each newly built machine, and each unstyled machine of an old base when the mod is added, take that same look without picking it.",
+   "meant": {
+    "intent": "(removed)",
+    "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md",
+    "figurative": []
+   },
+   "accept": [
+    "Gimme Some Slack's default is Scrapper; a new heater, and the solar field of an old save loaded after the mod is added, are all Scrapper.",
+    "The player sets Machine Looks' default apart to Modern; new machines are Modern while new wire stays Scrapper."
+   ],
+   "reject": [
+    "Only machines built after the mod is added take the default; an old base stays cartoon.",
+    "Machine Looks keeps a default of its own that ignores the wiring's, so a player sets the look twice."
+   ],
+   "lazy": "Only machines built after the mod is added take the default; an old base stays cartoon.",
+   "range": {
+    "varies": "Gimme Some Slack loaded or absent (then Machine Looks' own default applies); the default followed or set apart; a machine built, rebuilt after destruction, minified and placed, and loaded from a save made without the mod.",
+    "left_out": "A machine that already carries any style keeps it (bar ideo_style); things a player cannot build."
+   },
+   "sees": {
+    "instrument": "Offline: the default rule against fake (removed) and things; live: a state read of the style of new machines and of machines loaded from an old save.",
+    "start": "sc_players_hand for a build; sc_join_and_leave for a save made without the mod.",
+    "on": "Every Machine Looks group on; Gimme Some Slack loaded with a default look other than Machine Looks' own shipped default, so following it is visible.",
+    "control": "An ideoligion-styled cooler in the old save keeps its style while the heater beside it takes the default: the load styles only what had no style.",
+    "reset": "End on the disposable save copy: load the save taken before the scene and release the game. Restore first on failure.",
+    "live_only_why": "The case is the game's own load of a real save made without the mod; a fake does not reproduce how the game adds a comp to a loaded thing."
+   },
+   "touches": [
+    "the look a machine wears",
+    "the style slot",
+    "a save across loads"
+   ],
+   "live_only": true,
+   "experience": "A player who set the wiring's default look sees each newly built machine, and each unstyled machine of an old base when the mod is added, take that same look without picking it."
+  },
+  {
+   "id": "ideo_style",
+   "says": "A player whose ideoligion styles a cooler or a generator keeps that style when building, loading or restyling around it, and can still pick a look for that machine by hand.",
+   "meant": {
+    "intent": "A picked look never silently overwrites an ideoligion's or another mod's style on a machine, and such a style never silently overwrites a picked look. At build, the ideoligion's style wins over the default; the player's own pick wins over both.",
+    "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md",
+    "figurative": []
+   },
+   "accept": [
+    "A colony whose ideoligion styles coolers builds a cooler in that style, not in the default look; the player then picks Industrial on it and it turns Industrial.",
+    "A generator in an ideoligion's style in an old save keeps that style after the mod is added, while the vanilla heater beside it takes the default look."
+   ],
+   "reject": [
+    "The default look replaces every ideoligion style when a machine is built.",
+    "A change of ideoligion silently repaints machines that the player picked a look for."
+   ],
+   "lazy": "The default look replaces every ideoligion style when a machine is built.",
+   "range": {
+    "varies": "Ideology's styles that cover machines of the set (the cooler, the chemfuel, wood-fired and solar generators); build, load, a pick by hand, an ideoligion changed after a pick.",
+    "left_out": "Other mods' styles (Alpha Memes, Vanilla Memes Expanded) follow the same rule but are not on the small list; the scenes use Ideology's styles only."
+   },
+   "sees": {
+    "instrument": "State read of each machine's style and the style's source (precept or ours) before and after each act.",
+    "start": "sc_players_hand and sc_join_and_leave: a colony whose ideoligion styles coolers and generators.",
+    "on": "Every Machine Looks group on; Ideology active with a style precept that covers the machines.",
+    "control": "The same build by a colony whose ideoligion has no such style takes the default look: the ideoligion's style, not chance, kept the default off.",
+    "reset": "End on the disposable save copy: load the save taken before the scene and release the game. Restore first on failure.",
+    "live_only_why": "An ideoligion's style is chosen by the game's precepts at build; no fake reproduces that choice cheaply."
+   },
+   "touches": [
+    "the style slot",
+    "a save across loads"
+   ],
+   "live_only": true,
+   "experience": "A player whose ideoligion styles a cooler or a generator keeps that style when building, loading or restyling around it, and can still pick a look for that machine by hand."
+  },
+  {
+   "id": "clear_looks",
+   "says": "A player can clear Machine Looks' looks from a save, remove the mod and load the save with every machine back in vanilla's picture, no error in the log, and every ideoligion style and wiring look untouched.",
+   "meant": {
+    "intent": "A removed mod must not break a save. The 'clear this mod's looks' action removes only this mod's styles, on the map and in storage, and leaves every other provider's style alone; the style defNames stay stable across versions.",
+    "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md",
+    "figurative": []
+   },
+   "accept": [
+    "After clearing and removing the mod, the Industrial heater loads as vanilla's heater, the ideoligion-styled cooler keeps its style and the Industrial wire stays Industrial.",
+    "A styled machine packed into a stockpile is cleared too, and builds as vanilla's machine after the mod is gone."
+   ],
+   "reject": [
+    "Clearing resets every style slot, ideoligion styles included, to vanilla.",
+    "The save loads without the mod but the log is red with unresolved style references."
+   ],
+   "lazy": "Clearing resets every style slot, ideoligion styles included, to vanilla.",
+   "range": {
+    "varies": "A base with machines in each look, ideoligion-styled machines, Gimme Some Slack pieces in a look, a minified styled machine in a stockpile; clear, save, then load on the list without Machine Looks.",
+    "left_out": "Removal without clearing first: its consequence is documented on the floor's save_compat line, not promised."
+   },
+   "sees": {
+    "instrument": "State read of every thing's style before and after the clear; a log tap through the load of the save without the mod.",
+    "start": "sc_join_and_leave: the dressed save with ideoligion-styled machines and a minified machine in storage.",
+    "on": "Every Machine Looks group on before the clear; Gimme Some Slack and Ideology loaded throughout.",
+    "control": "The ideoligion-styled cooler and the wire run are read unchanged after the clear: the clear touched only this mod's styles.",
+    "reset": "End on the disposable save copy: load the save taken before the scene and put the scene's mod list back. Restore first on failure.",
+    "live_only_why": "Only a load of the save on a mod list without the mod shows unresolved references."
+   },
+   "touches": [
+    "the style slot",
+    "a save across loads"
+   ],
+   "live_only": true,
+   "experience": "A player can clear Machine Looks' looks from a save, remove the mod and load the save with every machine back in vanilla's picture, no error in the log, and every ideoligion style and wiring look untouched."
+  },
+  {
+   "id": "whole_base",
+   "whole": true,
+   "says": "A player builds and runs a whole base in one look, restyles part of it to a second look, saves and reloads mid-way, and finds every machine, part, gauge and sign in the look it was given, with no basegame cartoon among our art.",
+   "meant": {
+    "intent": "The mod complete: every group on, nothing locked, the base through a cycle of power, fuel, breakdown, gestation and a turret firing, with a reload in the middle and the restyles done in a second order.",
+    "source": "OWNER:1796577305993153938",
+    "figurative": []
+   },
+   "accept": [
+    "A Modern base on Modern wiring runs a day: the power is cut and the signs show in Modern, the batteries drain and their gauges fall; after a reload, the lab is restyled Futuristic and everything else stays Modern.",
+    "The same base restyled in the reverse order ends with every machine in the look it was last given."
+   ],
+   "reject": [
+    "After the reload, the restyled machines show vanilla's pictures until they are picked again.",
+    "The base looks right still, but once the power is cut vanilla's signs and bars show over our art."
+   ],
+   "lazy": "The base looks right still, but once the power is cut vanilla's signs and bars show over our art.",
+   "range": {
+    "varies": "Every group on at shipped (removed), nothing locked; the base built in one look, then part of it restyled to a second look in one order and, on the reloaded copy, in a second order of the restyles (the reverse); a save and reload mid-way; power cut, fuel run out, a breakdown, a gestation and a turret firing during the cycle.",
+    "left_out": "A season of play (play testing, not acceptance)."
+   },
+   "sees": {
+    "instrument": "sc_dressed_base end to end: state reads of every thing's style and drawn materials before and after the reload, and the art judge's captures at play zoom.",
+    "start": "sc_dressed_base: the whole set built in one look with Gimme Some Slack wiring in the same look, then the mid-way reload of the saved copy.",
+    "on": "The mod complete with every mechanic on: every Machine Looks group on, nothing locked, Gimme Some Slack loaded.",
+    "control": "Machines with no look in the same base draw vanilla's pictures, parts, gauges and signs through the whole cycle; after the reload their state reads the same as before it.",
+    "reset": "End on the disposable save copy: load the save taken before the scene and release the game. Restore first on failure.",
+    "live_only_why": "The whole base is a rendered look across a cycle and a reload of the running game."
+   },
+   "touches": [
+    "the look a machine wears",
+    "a save across loads"
+   ],
+   "live_only": true,
+   "experience": "A player builds and runs a whole base in one look, restyles part of it to a second look, saves and reloads mid-way, and finds every machine, part, gauge and sign in the look it was given, with no basegame cartoon among our art."
+  }
+ ],
+ "checks": [
+  {
+   "id": "C_SET_CENSUS",
+   "what": "In the live game (game_defs.in_game), every buildable def of the named kinds (climate, production, research, entertainment, generation, turret; Core and DLC; plan.md lists the 36 measured at stage 3) has a style comp and one RM_ style per look, each with a texture for every facing it draws; the census prints the set and is red on a missing def or style (planted: drop one style def)."
+  },
+  {
+   "id": "C_TEXTURE_SHAPE",
+   "what": "Each look picture is drawSize x 128 px per cell, its sides divisible by 4, with real alpha, for every facing (generating-rimworld-sprites validator)."
+  },
+  {
+   "id": "C_GAUGE_FILL",
+   "what": "Offline: the shipped fill-to-picture function of each look's gauge, against fill 0, 0.01, 0.5, 0.99 and 1 and each rotation; empty and full differ, the step is monotonic, and a thing with no declaration returns the vanilla bar."
+  },
+  {
+   "id": "C_GAUGE_CENSUS",
+   "what": "On a list holding Machine Looks and Gimme Some Slack: every styled thing that vanilla draws a fillable bar on (battery, solar, wind, fuelled generators, gestators) carries a gauge declaration that keeps the contract; red on a missing or malformed declaration."
+  },
+  {
+   "id": "C_SIGN_SET",
+   "what": "Each look has the four sign pictures (NeedsPower, PowerOff, BrokenDown, OutOfFuel), and the overlay patch returns vanilla's material for a thing with no look of ours."
+  },
+  {
+   "id": "C_NO_TICK",
+   "what": "The mod registers no ticking comp and no per-tick patch; the floor's tick_cost line reads the mod's own cost on a base of about a hundred styled machines."
+  }
+ ],
+ "meetings": [
+  {
+   "thing": "the look a machine wears",
+   "members": [
+    "dressed_base",
+    "drawn_parts",
+    "gauges",
+    "signs",
+    "pick_a_look",
+    "default_follows",
+    "whole_base",
+    "R_DRAW_TIME_MATERIAL"
+   ],
+   "holds_together": "argued",
+   "why": "(removed)"
+  },
+  {
+   "thing": "the style slot",
+   "members": [
+    "pick_a_look",
+    "default_follows",
+    "ideo_style",
+    "clear_looks",
+    "R_STYLE_FIELD",
+    "R_NO_RUN_MEMBER"
+   ],
+   "holds_together": "argued",
+   "why": "One order of precedence decides every write: the player's pick beats an ideoligion's style at build, which beats the default; the load step writes only an empty slot; the clear removes only RM_ styles; a (removed) switch never writes the slot, only what is drawn; the run repaint never reaches a machine."
+  },
+  {
+   "thing": "a save across loads",
+   "members": [
+    "default_follows",
+    "ideo_style",
+    "clear_looks",
+    "whole_base"
+   ],
+   "holds_together": "argued",
+   "why": "The slot is saved by the game itself; the mod saves nothing else. A reload restores the slot, the once-on-load default fills only empty slots, and stable defNames keep the slot resolvable until the clear empties it."
+  },
+  {
+   "thing": "the gauge contract",
+   "members": [
+    "gauges",
+    "R_GAUGE_CONTRACT"
+   ],
+   "holds_together": "argued",
+   "why": "The gauges bar reads the contract's two halves: a styled thing with a declaration draws the look's gauge, one without draws vanilla's bar, so the bar's left_out cases are the contract's default."
+  },
+  {
+   "thing": "the picker",
+   "members": [
+    "pick_a_look",
+    "R_PICKER_CORE",
+    "R_NO_RUN_MEMBER"
+   ],
+   "holds_together": "argued",
+   "why": "The shared core gives the same icons; Machine Looks' own button restyles one machine, and the run repaint skips machines, so the two buttons never act on the same thing."
+  },
+  {
+   "thing": "signs over a thing",
+   "members": [
+    "signs",
+    "R_SIGN_FOLLOWS_THING"
+   ],
+   "holds_together": "argued",
+   "why": "The bar's left_out (vanilla signs on things without our look) is the rule's else branch."
+  }
+ ],
+ "rules": [
+  {
+   "id": "R_STYLE_FIELD",
+   "rule": "Each look on each machine is a ThingStyleDef named <Def>_<Look> with the RM_ prefix, in the engine's own style slot (a style comp patched onto each def that lacks one); defNames never change once shipped.",
+   "touches": [
+    "the style slot"
+   ]
+  },
+  {
+   "id": "R_DRAW_TIME_MATERIAL",
+   "rule": "Parts, gauges and signs pick their material at draw time from the thing's style, cached per look; no tick work, no per-thing state beyond the style slot (GUIDING_PRINCIPLES entry 5).",
+   "touches": [
+    "the look a machine wears"
+   ]
+  },
+  {
+   "id": "R_GAUGE_CONTRACT",
+   "rule": "Machine Looks owns a small contract: a mod extension on a style that says where its gauge window sits per rotation and which fill pictures it draws, default none, which draws vanilla's bar. Gimme Some Slack's battery styles declare against it in their own defs inside a guard that is skipped when Machine Looks is absent. Neither mod names the other's defs; C_GAUGE_CENSUS is the census check.",
+   "touches": [
+    "the gauge contract"
+   ]
+  },
+  {
+   "id": "R_PICKER_CORE",
+   "rule": "Machine Looks links the shared StylePickerCore.cs as its third consumer and keeps its own logic in its own files; a change to the shared core reruns Gimme Some Slack's and FlowWorks' picker checks.",
+   "touches": [
+    "the picker"
+   ]
+  },
+  {
+   "id": "R_NO_RUN_MEMBER",
+   "rule": "A Machine Looks machine is never a run member for Gimme Some Slack's 'Restyle, all connected', even where it conducts power; Machine Looks changes no vanilla power behaviour.",
+   "touches": [
+    "the picker",
+    "the style slot"
+   ]
+  },
+  {
+   "id": "R_SIGN_FOLLOWS_THING",
+   "rule": "A sign's material comes from the style of the thing it is drawn over: one of our looks draws that look's sign; anything else draws vanilla's.",
+   "touches": [
+    "signs over a thing"
+   ]
+  }
+ ],
+ "whole": "whole_base"
+}

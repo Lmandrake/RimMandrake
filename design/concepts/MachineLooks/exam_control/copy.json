@@ -1,0 +1,12 @@
+{
+ "leaf": "settings",
+ "base_tree": "2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670",
+ "base_sheet": "ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646",
+ "by": "designer_stage.py exam-control",
+ "strip": [
+  "group switch",
+  "settings switch",
+  "Mod Settings"
+ ],
+ "at": "2026-12-06T17:58:45Z"
+}

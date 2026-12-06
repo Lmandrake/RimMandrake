@@ -26,3 +26,10 @@ No ask went to him: each edge had an obvious answer in his words, the approved r
 - Drawn parts: gun tops, turbine blades, watermill wheel and the gauge wear the look; effects, pawns and UI stay vanilla (d_drawn_parts_vs_effects). The turret top's scope moved from 'later' to opened by his card.
 - Gauge: read at play zoom across a bank; unstyled batteries keep vanilla's bar (d_gauge_reads_at_play_zoom).
 - Mid-save, ideoligion styles, group switches, reinstall (d_mid_save_and_styles); what the promise strictly needs (d_strictly_needed); no tick load (d_forty_colonist_load).
+
+## 2026-12-06, stage 4 exam (run rm-role-designer-1796579753)
+
+- Passed 20/20 (14 Examiner, 6 Challenger), accept_where_reject_core 0; control without `settings` missed x6. Polish
+  for the builder, no rewrite (both Readers decided it): `settings.range.varies` names six groups, and a Gimme Some
+  Slack battery's gauge and signs belong to none; `settings.accept` ("every group switched off, the mod adds nothing a
+  player sees") decides that every-switch-off draws them vanilla. Which single switch governs them is the builder's call.

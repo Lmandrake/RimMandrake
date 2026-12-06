@@ -1,0 +1,419 @@
+{
+ "author": "rm-role-designer-1796578841 (wrote the tree at stage 3)",
+ "examiner": "agent:a089b8d66298b85c2 (rm-judge, fresh Opus; sheet and tree only)",
+ "challenger": "agent:a73e246f5905750b8 (rm-judge, fresh Opus; sheet and tree only)",
+ "inputs": {
+  "tree": "2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670",
+  "sheet": "ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646"
+ },
+ "scenarios": [
+  {
+   "id": "e1",
+   "text": "A colony with Biotech dresses its workshop in the Industrial look. The Core electric smithy and heater show riveted plate and hazard paint, but the toxifier generator and the subcore encoder standing beside them still show the plain pictures from the unmodded game.",
+   "expect": "reject: DLC machines of the named kinds are in the set and must wear the look like the Core ones; vanilla pictures beside our art is the clash the design exists to remove.",
+   "expect_source": "leaf:dressed_base",
+   "by": "examiner"
+  },
+  {
+   "id": "e2",
+   "text": "In a Scrapper-styled room, the player's standing lamp still shows its usual unmodded picture next to a fully restyled Scrapper heater and cooler.",
+   "expect": "accept: lamps are left to the wiring mod and are outside this mod's set, so a vanilla lamp here is not a fault of this mod.",
+   "expect_source": "leaf:dressed_base",
+   "by": "examiner"
+  },
+  {
+   "id": "e3",
+   "text": "A styled Modern turret tracks a raider. Its base is the clean Modern design, but the barrel swinging round on top is the familiar grey gun from the unmodded game.",
+   "expect": "reject: the turret's gun is part of its look; a styled base under vanilla's gun top is exactly the shortcut the design forbids.",
+   "expect_source": "leaf:drawn_parts",
+   "by": "examiner"
+  },
+  {
+   "id": "e4",
+   "text": "A Scrapper mini-turret with a welded scrap barrel turns and fires at a hostile. The muzzle flash and the bullet it fires look exactly as they do in the unmodded game.",
+   "expect": "accept: the gun wears the look and moves as vanilla's; effects and projectiles are explicitly kept vanilla.",
+   "expect_source": "leaf:drawn_parts",
+   "by": "examiner"
+  },
+  {
+   "id": "e5",
+   "text": "The player lines up three Industrial batteries, one drained, one half charged and one full. At normal play zoom all three show the same lit lamp column in their gauge window, and only the numbers in the inspect pane tell them apart.",
+   "expect": "reject: the gauge must read empty, part and full apart at play zoom; a gauge window showing the same picture at every charge is the named lazy build.",
+   "expect_source": "leaf:gauges",
+   "by": "examiner"
+  },
+  {
+   "id": "e6",
+   "text": "Beside a bank of styled batteries, one battery that was never given a look of ours shows the ordinary yellow charge bar in a grey frame.",
+   "expect": "accept: a battery with no look keeps vanilla's bar by the gauge contract's default; only styled machines must lose the yellow bar.",
+   "expect_source": "leaf:gauges",
+   "by": "examiner"
+  },
+  {
+   "id": "e7",
+   "text": "A Futuristic generator breaks down. The sleek sign that appears over it is drawn so like the no-power sign that the player sends a colonist to fix the wiring instead of calling a repair.",
+   "expect": "reject: a styled sign must still read at once as its own warning; a broken-down sign mistaken for no power breaks that.",
+   "expect_source": "leaf:signs",
+   "by": "examiner"
+  },
+  {
+   "id": "e8",
+   "text": "The player forbids a styled Industrial heater. The forbid mark drawn on it is the ordinary one from the unmodded game, while its no-power sign, when its power is cut, is drawn in the Industrial look.",
+   "expect": "accept: forbid marks stay vanilla by design; only the four power, off, breakdown and fuel signs wear the look.",
+   "expect_source": "leaf:signs",
+   "by": "examiner"
+  },
+  {
+   "id": "e9",
+   "text": "On a wire run that feeds a Scrapper heater, the player uses the wiring mod's repaint-everything-connected button to turn the run Modern. The wire and the battery become Modern; the heater stays Scrapper.",
+   "expect": "accept: the wiring's run repaint never reaches a machine of this mod; only the machine's own button restyles it.",
+   "expect_source": "leaf:pick_a_look",
+   "by": "examiner"
+  },
+  {
+   "id": "e10",
+   "text": "The player adds the mod to a long-running save whose wiring default is Scrapper. Heaters built after loading come out Scrapper, but the solar field and the research benches built before the mod was added still show their old unmodded pictures.",
+   "expect": "reject: the default look must also be applied once on load to unstyled machines of an old base; an old base staying cartoon is the named lazy build.",
+   "expect_source": "leaf:default_follows",
+   "by": "examiner"
+  },
+  {
+   "id": "e11",
+   "text": "A colony whose ideoligion has a style for coolers builds a new cooler. It comes out in the wiring's default look instead of the ideoligion's style.",
+   "expect": "reject: at build the ideoligion's style must win over the default look; the default overriding it is the named lazy build.",
+   "expect_source": "leaf:ideo_style",
+   "by": "examiner"
+  },
+  {
+   "id": "e12",
+   "text": "The player uses the mod's clear action, saves, removes the mod and reloads. The Industrial heater is back to its unmodded picture, a cooler in the ideoligion's style keeps that style, the wire stays Industrial, a styled bench that was packed in a stockpile builds as the plain vanilla bench, and the log shows no errors.",
+   "expect": "accept: clearing removes only this mod's looks, on the map and in storage, and the save loads cleanly with other styles untouched.",
+   "expect_source": "leaf:clear_looks",
+   "by": "examiner"
+  },
+  {
+   "id": "e13",
+   "text": "Mid-game the player switches the turret group off in Mod Settings. Turrets built afterwards come out with unmodded pictures, but every turret already standing keeps its Scrapper base and gun.",
+   "expect": "reject: switching a group off must draw all its machines, built ones included, with vanilla pictures, parts and signs; a switch that only affects new machines is the named lazy build.",
+   "expect_source": "leaf:settings",
+   "by": "examiner"
+  },
+  {
+   "id": "e14",
+   "text": "A Modern base runs a full day looking right. When a solar flare cuts the power and the batteries drain, the plain yellow charge bars and the ordinary no-power signs appear over the Modern machines.",
+   "expect": "reject: through the whole cycle every gauge and sign on a styled machine must stay in its look; vanilla signs and bars showing once the power is cut is the named lazy build.",
+   "expect_source": "leaf:whole_base",
+   "by": "examiner"
+  },
+  {
+   "id": "x1",
+   "text": "A colony has a bank of Gimme Some Slack batteries in the Scrapper look beside Scrapper heaters. A raid cuts the power. The heaters show a rusty, hand-painted no-power sign; the batteries show vanilla's plain red no-power sign, because the battery's picture is another mod's and not a machine of this mod's set.",
+   "expect": "reject: signs.meant.intent says 'A sign follows the look of the thing it stands over, a Gimme Some Slack piece included', signs.accept[1] names exactly a Scrapper Gimme Some Slack battery showing the Scrapper no-power sign, and signs.range.varies covers 'Gimme Some Slack pieces that wear a look' (rule R_SIGN_FOLLOWS_THING).",
+   "expect_source": "leaf:signs",
+   "by": "challenger"
+  },
+  {
+   "id": "x2",
+   "text": "The player hand-picks the Industrial look on a cooler and a chemfuel generator. Later the colony converts to a new ideoligion whose style covers coolers and generators. Both machines quietly switch to the new ideoligion's style, with no prompt, while the player's other Industrial machines stay Industrial.",
+   "expect": "reject: ideo_style.reject[1] 'A change of ideoligion silently repaints machines that the player picked a look for'; ideo_style.meant.intent: 'such a style never silently overwrites a picked look ... the player's own pick wins over both'.",
+   "expect_source": "leaf:ideo_style",
+   "by": "challenger"
+  },
+  {
+   "id": "x3",
+   "text": "With Gimme Some Slack's default look set to Modern, the player switches the climate group off in Mod Settings and builds two new heaters, which draw as vanilla as expected. Later the player switches climate back on: the older heaters return to Modern, but the two heaters built while the switch was off stay vanilla cartoons until the player picks a look for each by hand.",
+   "expect": "reject: default_follows.says 'each newly built machine ... take that same look without picking it', and the style-slot meeting says 'a settings switch never writes the slot, only what is drawn', so the heaters got Modern at build and must show it when the switch is on again; settings.says 'sees them return to their looks when switched on again'.",
+   "expect_source": "leaf:default_follows",
+   "by": "challenger"
+  },
+  {
+   "id": "x4",
+   "text": "In an Industrial lab, the player selects the Industrial wire that feeds a heater and a research bench and uses Gimme Some Slack's 'Restyle, all connected' to pick Futuristic. The wire, the battery, the heater and the research bench all turn Futuristic together, which looks tidy, since the button says 'all connected'.",
+   "expect": "reject: pick_a_look.accept[1] says the wire and battery change 'and the heater keeps its look'; pick_a_look.meant.intent 'Gimme Some Slack's Restyle, all connected repaints the wiring and the battery, never a Machine Looks machine'; pick_a_look.sees.control (rule R_NO_RUN_MEMBER).",
+   "expect_source": "leaf:pick_a_look",
+   "by": "challenger"
+  },
+  {
+   "id": "x5",
+   "text": "Before removing the mod, the player uses 'clear this mod's looks'. Every machine on the map goes back to vanilla's picture and the wiring and ideoligion-styled cooler stay as they were. A heater that was packed up and sitting in a stockpile still carries its Industrial look in its info card. The player saves, removes the mod and loads the save, which plays.",
+   "expect": "reject: clear_looks.meant.intent: the clear 'removes only this mod's styles, on the map and in storage'; clear_looks.accept[1] 'A styled machine packed into a stockpile is cleared too'; clear_looks.range.varies names 'a minified styled machine in a stockpile'.",
+   "expect_source": "leaf:clear_looks",
+   "by": "challenger"
+  },
+  {
+   "id": "x6",
+   "text": "The player switches every Machine Looks group off in Mod Settings (climate, production, research, entertainment, generation, turrets). Every heater, bench, generator and turret draws as vanilla, but the Gimme Some Slack batteries in the Industrial look still show this mod's column of amber gauge lamps in place of vanilla's yellow bar, since the battery belongs to no group in the list.",
+   "expect": "reject: settings.meant.intent 'the game vanilla with every switch off' and settings.accept[1] 'With every group switched off, the mod adds nothing a player sees'; the gauge is drawn by this mod (sheet: 'its gauge and its signs are drawn here').",
+   "expect_source": "leaf:settings",
+   "by": "challenger"
+  }
+ ],
+ "scenarios_hash": "991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b",
+ "readers": [
+  "agent:a704091a2b252aed1",
+  "agent:ab0cacd8ad70643a5"
+ ],
+ "reader_verdicts": {
+  "agent:a704091a2b252aed1": {
+   "e1": {
+    "verdict": "reject",
+    "leaf": "dressed_base"
+   },
+   "e2": {
+    "verdict": "accept",
+    "leaf": "dressed_base"
+   },
+   "e3": {
+    "verdict": "reject",
+    "leaf": "drawn_parts"
+   },
+   "e4": {
+    "verdict": "accept",
+    "leaf": "drawn_parts"
+   },
+   "e5": {
+    "verdict": "reject",
+    "leaf": "gauges"
+   },
+   "e6": {
+    "verdict": "accept",
+    "leaf": "gauges"
+   },
+   "e7": {
+    "verdict": "reject",
+    "leaf": "signs"
+   },
+   "e8": {
+    "verdict": "accept",
+    "leaf": "signs"
+   },
+   "e9": {
+    "verdict": "accept",
+    "leaf": "pick_a_look"
+   },
+   "e10": {
+    "verdict": "reject",
+    "leaf": "default_follows"
+   },
+   "e11": {
+    "verdict": "reject",
+    "leaf": "ideo_style"
+   },
+   "e12": {
+    "verdict": "accept",
+    "leaf": "clear_looks"
+   },
+   "e13": {
+    "verdict": "reject",
+    "leaf": "settings"
+   },
+   "e14": {
+    "verdict": "reject",
+    "leaf": "whole_base"
+   },
+   "x1": {
+    "verdict": "reject",
+    "leaf": "signs"
+   },
+   "x2": {
+    "verdict": "reject",
+    "leaf": "ideo_style"
+   },
+   "x3": {
+    "verdict": "reject",
+    "leaf": "default_follows"
+   },
+   "x4": {
+    "verdict": "reject",
+    "leaf": "pick_a_look"
+   },
+   "x5": {
+    "verdict": "reject",
+    "leaf": "clear_looks"
+   },
+   "x6": {
+    "verdict": "reject",
+    "leaf": "settings"
+   }
+  },
+  "agent:ab0cacd8ad70643a5": {
+   "e1": {
+    "verdict": "reject",
+    "leaf": "dressed_base"
+   },
+   "e2": {
+    "verdict": "accept",
+    "leaf": "dressed_base"
+   },
+   "e3": {
+    "verdict": "reject",
+    "leaf": "drawn_parts"
+   },
+   "e4": {
+    "verdict": "accept",
+    "leaf": "drawn_parts"
+   },
+   "e5": {
+    "verdict": "reject",
+    "leaf": "gauges"
+   },
+   "e6": {
+    "verdict": "accept",
+    "leaf": "gauges"
+   },
+   "e7": {
+    "verdict": "reject",
+    "leaf": "signs"
+   },
+   "e8": {
+    "verdict": "accept",
+    "leaf": "signs"
+   },
+   "e9": {
+    "verdict": "accept",
+    "leaf": "pick_a_look"
+   },
+   "e10": {
+    "verdict": "reject",
+    "leaf": "default_follows"
+   },
+   "e11": {
+    "verdict": "reject",
+    "leaf": "ideo_style"
+   },
+   "e12": {
+    "verdict": "accept",
+    "leaf": "clear_looks"
+   },
+   "e13": {
+    "verdict": "reject",
+    "leaf": "settings"
+   },
+   "e14": {
+    "verdict": "reject",
+    "leaf": "whole_base"
+   },
+   "x1": {
+    "verdict": "reject",
+    "leaf": "signs"
+   },
+   "x2": {
+    "verdict": "reject",
+    "leaf": "ideo_style"
+   },
+   "x3": {
+    "verdict": "reject",
+    "leaf": "settings"
+   },
+   "x4": {
+    "verdict": "reject",
+    "leaf": "pick_a_look"
+   },
+   "x5": {
+    "verdict": "reject",
+    "leaf": "clear_looks"
+   },
+   "x6": {
+    "verdict": "reject",
+    "leaf": "settings"
+   }
+  }
+ },
+ "control": {
+  "broken_leaf": "settings",
+  "missed": true,
+  "missed_ids": [
+   "x6"
+  ],
+  "reader": "agent:adba0912e5d774e90",
+  "verdicts": {
+   "e1": {
+    "verdict": "reject",
+    "leaf": "dressed_base"
+   },
+   "e2": {
+    "verdict": "accept",
+    "leaf": "dressed_base"
+   },
+   "e3": {
+    "verdict": "reject",
+    "leaf": "drawn_parts"
+   },
+   "e4": {
+    "verdict": "accept",
+    "leaf": "drawn_parts"
+   },
+   "e5": {
+    "verdict": "reject",
+    "leaf": "gauges"
+   },
+   "e6": {
+    "verdict": "accept",
+    "leaf": "gauges"
+   },
+   "e7": {
+    "verdict": "reject",
+    "leaf": "signs"
+   },
+   "e8": {
+    "verdict": "accept",
+    "leaf": "signs"
+   },
+   "e9": {
+    "verdict": "accept",
+    "leaf": "pick_a_look"
+   },
+   "e10": {
+    "verdict": "reject",
+    "leaf": "default_follows"
+   },
+   "e11": {
+    "verdict": "reject",
+    "leaf": "ideo_style"
+   },
+   "e12": {
+    "verdict": "accept",
+    "leaf": "clear_looks"
+   },
+   "e13": {
+    "verdict": "reject",
+    "leaf": "dressed_base"
+   },
+   "e14": {
+    "verdict": "reject",
+    "leaf": "whole_base"
+   },
+   "x1": {
+    "verdict": "reject",
+    "leaf": "signs"
+   },
+   "x2": {
+    "verdict": "reject",
+    "leaf": "ideo_style"
+   },
+   "x3": {
+    "verdict": "reject",
+    "leaf": "default_follows"
+   },
+   "x4": {
+    "verdict": "reject",
+    "leaf": "pick_a_look"
+   },
+   "x5": {
+    "verdict": "reject",
+    "leaf": "clear_looks"
+   },
+   "x6": {
+    "verdict": "accept",
+    "leaf": "gauges"
+   }
+  }
+ },
+ "score": {
+  "right": 20,
+  "total": 20
+ },
+ "accept_where_reject_core": 0,
+ "challenger_misses": [],
+ "notes": "Run rm-role-designer-1796579753. The Challenger named two thin spots, both decided right by both Readers, so no leaf was rewritten: x3 (a machine built while its group is switched off) is answered by the style-slot meeting ('a settings switch never writes the slot, only what is drawn') with default_follows; x6 (the Gimme Some Slack battery's gauge with every group off) is answered by settings.accept ('With every group switched off, the mod adds nothing a player sees'). The control copy removed settings (strip: group switch, settings switch, Mod Settings); its Reader accepted x6 and still rejected e13 through dressed_base."
+}
