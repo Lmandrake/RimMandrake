@@ -1,0 +1,95 @@
+{
+  "mod": "Graffiti",
+  "version": "0.1.0",
+  "why": "Committed scene contracts for judge_beside.live_look (bars from test_table.json). sc_gallery is judged on the walk save GRAFFITI_0.1.0_WALK_REBUILT_20261206_104002, its Gallery station (walk_stage.json; every mark of the mod on five rows of steel, granite and wood wall, with vanilla filth on the floor in front), captured in two bands at play zoom (the whole station does not fit one 64 px/cell capture). sc_spree_variety is judged on the map that its own chain leaves (dn_spree_corridor.spree_variety on a fresh 250 x 250 quicktest): the scene anchor is the map centre (125, 125) (modcheck runner._default_anchor), so its six lanes are validation._lanes' rects (x0, wall_z - 3, 14, 7) and the recolour control row is one LANE_DZ above the last lane (one def's first texture in six pigments, which the judge must call recolours of one).",
+  "scenes": {
+    "sc_gallery": {
+      "bars": [
+        "inv_mark_art_set",
+        "reads_at_play_zoom",
+        "punk_register",
+        "no_english",
+        "not_dirt"
+      ],
+      "captures": {
+        "gallery_low_rows_and_filth": [
+          111,
+          12,
+          28,
+          11
+        ],
+        "gallery_high_rows": [
+          111,
+          22,
+          28,
+          12
+        ]
+      },
+      "state_reads": [
+        "map",
+        "gallery_low_rows_and_filth",
+        "gallery_high_rows"
+      ]
+    },
+    "sc_spree_variety": {
+      "bars": [
+        "marks_various",
+        "inv_mark_art_set"
+      ],
+      "captures": {
+        "lane_1": [
+          103,
+          106,
+          14,
+          7
+        ],
+        "lane_2": [
+          133,
+          106,
+          14,
+          7
+        ],
+        "lane_3": [
+          103,
+          122,
+          14,
+          7
+        ],
+        "lane_4": [
+          133,
+          122,
+          14,
+          7
+        ],
+        "lane_5": [
+          103,
+          138,
+          14,
+          7
+        ],
+        "lane_6": [
+          133,
+          138,
+          14,
+          7
+        ],
+        "recolour_set": [
+          103,
+          154,
+          14,
+          7
+        ]
+      },
+      "state_reads": [
+        "map",
+        "lane_1",
+        "lane_2",
+        "lane_3",
+        "lane_4",
+        "lane_5",
+        "lane_6",
+        "recolour_set"
+      ]
+    }
+  }
+}
