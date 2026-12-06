@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -31,6 +32,7 @@ import maturation_dispatch as MD    # noqa: E402
 
 FAILS = []
 CLOCK = 1_796_550_000.0
+LAUNCH_TRIES = 3
 REAL_RUN = subprocess.run
 
 
@@ -103,7 +105,7 @@ def _make_next_version_root(mod="PF"):
 def _tick_step(root, mod, st, *, now=CLOCK, pf_unit=None, pf_active=None, pf_result=None, pf_tree=None, autoexit=None):
     """Run one tick's resolve + execute on a single mod standing at preflight."""
     rec = M.load(root, mod)
-    cfg = {"advancing": [mod], "seat": "BENCH", "launch_tries": 3, "max_live": 2, "cap_tokens": 1_000_000}
+    cfg = {"advancing": [mod], "seat": "BENCH", "launch_tries": LAUNCH_TRIES, "max_live": 2, "cap_tokens": 1_000_000}
     facts = {
         mod: {
             "mod": mod, "stage": rec["stage"], "version": rec["version"], "live_units": [],
@@ -246,8 +248,9 @@ def t_the_worker_writes_new_version_preflight_and_names_failure():
 
         # Failure path: preflight cannot run (missing test_table.json -> exit 2)
         os.remove(os.path.join(root, "design", "concepts", "PF", "version", "test_table.json"))
-        _write_json(os.path.join(root, "design", "concepts", "PF", "version", "preflight.json"),
-                    {"mod": "PF", "version": "0.1.0", "verdict": "pass"})
+        record = Path(root, "design", "concepts", "PF", "version", "preflight.json")
+        _write_json(record, {"mod": "PF", "version": "0.1.0", "verdict": "pass"})
+        before_failure = record.read_bytes()
         st_bad = {"mods": {"PF": {}}}
         row_bad1, _ = _with_fake_systemd(lambda _s: _tick_step(root, "PF", st_bad, now=CLOCK + 120))
         bad_unit = row_bad1.get("waits_on") or "rm-preflight-pf-bad"
@@ -258,6 +261,8 @@ def t_the_worker_writes_new_version_preflight_and_names_failure():
               and "test_table.json" in res_bad["text"] and not ok_bad,
               "a preflight that cannot run says so by name and does not read as a pass (%s, %s)"
               % (res_bad.get("state"), res_bad.get("text")[:140]))
+        check(record.is_file() and record.read_bytes() == before_failure,
+              "an exit-2 worker leaves the old preflight.json untouched")
         exits_bad = []
         row_bad2 = _tick_step(root, "PF", st_bad, now=CLOCK + 180,
                               autoexit=lambda r, m, s, to, w: (exits_bad.append((m, s, to)), "ok")[1])
@@ -271,6 +276,7 @@ def t_the_worker_writes_new_version_preflight_and_names_failure():
 
 def _stage_sequence():
     """The six tick-level promises of design/specs/2026-12-06-preflight-own-unit/boundary.md."""
+    _fresh_control_db()
     root = _make_next_version_root("PF")
     try:
         st = {"mods": {"PF": {}}}
@@ -296,8 +302,9 @@ def _stage_sequence():
         r2 = _tick_step(root, "PF", st, now=CLOCK + 60, pf_unit=fake_start,
                         pf_active=lambda u: active[0], pf_result=lambda m: result[0],
                         pf_tree=lambda r, s: tree_ok[0])
-        check(started == ["PF"] and r2.get("decision") == "live",
-              "the-mod-reads-live-while-the-unit-runs (%s)" % r2.get("decision"))
+        check(started == ["PF"] and r2.get("decision") == "live"
+              and "rm-preflight-pf-1" in str(r2.get("waits_on")),
+              "the-mod-reads-live-while-the-unit-runs (%s, %s)" % (r2.get("decision"), r2.get("waits_on")))
 
         # 3. an-unsynced-landing-reads-settling
         active[0] = False
@@ -334,6 +341,38 @@ def _stage_sequence():
         check(started2 == ["PF"] and r5.get("decision") == "launch_failed"
               and "preflight.py exit 2" in str(r5.get("why")),
               "a-failed-unit-is-read-as-tried (%s, %s)" % (r5.get("decision"), str(r5.get("why"))[:120]))
+
+        def start_unit(mod, seat="BENCH"):
+            unit = "rm-preflight-pf-%d" % (len(attempts) + 1)
+            attempts.append(unit)
+            return 0, "STARTED " + unit, unit
+
+        attempts = []
+        no_result_state = {"mods": {"PF": {}}}
+        _tick_step(root, "PF", no_result_state, pf_unit=start_unit)
+        no_result = _tick_step(root, "PF", no_result_state, now=CLOCK + 6 * 3600,
+                               pf_unit=start_unit, pf_result=lambda m: None)
+        check(len(attempts) == 1 and no_result.get("decision") == "launch_failed"
+              and "no result" in str(no_result.get("why")),
+              "a-failed-unit-is-read-as-tried: a unit that ends without a result reads as tried (%s)"
+              % no_result.get("why"))
+
+        attempts = []
+        retry_state = {"mods": {"PF": {}}}
+        _tick_step(root, "PF", retry_state, pf_unit=start_unit)
+        fault = "land.sh exit 1: index.lock already exists"
+        for attempt in range(1, LAUNCH_TRIES + 1):
+            failure = {"unit": attempts[-1], "state": "fail", "text": fault}
+            retry = _tick_step(root, "PF", retry_state, now=CLOCK + 60 * attempt,
+                               pf_unit=start_unit, pf_result=lambda m: failure)
+            if attempt < LAUNCH_TRIES:
+                check(len(attempts) == attempt + 1 and retry.get("decision") == "live",
+                      "a-failed-unit-is-read-as-tried: transient failure retries after try %d (%s)"
+                      % (attempt, retry.get("decision")))
+        why = str(retry.get("why"))
+        check(len(attempts) == LAUNCH_TRIES and retry.get("decision") == "launch_failed"
+              and fault in why and "maturation_dispatch.py clear PF" in why,
+              "a-failed-unit-is-read-as-tried: the retry limit names the fault and repair route (%s)" % why)
 
         # 6. an-unlocked-version-starts-nothing
         _write_json(os.path.join(root, "design", "concepts", "PF", "version", "VERSION.json"),
