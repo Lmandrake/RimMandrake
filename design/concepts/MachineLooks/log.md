@@ -15,3 +15,14 @@ His answer, by card at 9:10 AM PST 2026-12-06 (OWNER:1796577305993153938, on RIM
 
 - Root approved with the signs line reversed: the warning signs over a machine wear its look too. The first Designer line (the gauge and the gun wear the look) stands.
 - Taken as a delegated reading (d_signs_follow_the_look): a sign follows the look of the thing it stands over; a building with no look keeps vanilla's sign; each look's sign keeps vanilla's shape and colour cue.
+
+## 2026-12-06, stage 2 (run rm-role-designer-1796578329): the edges, no ask sent
+
+No ask went to him: each edge had an obvious answer in his words, the approved root or the design of record, and no concrete evidence against it. Each is a delegated decision in record.json with its undo.
+
+- Machine set: every buildable Core or DLC def of the root's named kinds (d_set_named_kinds_all_dlc). His 2026-11-20 catch-all ('Vanilla things that consume electricity') goes to the next-version list as nv_other_powered_things.
+- Lamps: the sun lamp, flood light and light ball stay on Gimme Some Slack's side (d_lamps_with_gss).
+- Signs: NeedsPower, PowerOff, BrokenDown, OutOfFuel wear the look; forbid marks and the rest stay vanilla (d_signs_which). Each look's sign keeps vanilla's silhouette and colour cue, so the four power-off signs his card priced cost no new learning (d_sign_reads_one_meaning).
+- Drawn parts: gun tops, turbine blades, watermill wheel and the gauge wear the look; effects, pawns and UI stay vanilla (d_drawn_parts_vs_effects). The turret top's scope moved from 'later' to opened by his card.
+- Gauge: read at play zoom across a bank; unstyled batteries keep vanilla's bar (d_gauge_reads_at_play_zoom).
+- Mid-save, ideoligion styles, group switches, reinstall (d_mid_save_and_styles); what the promise strictly needs (d_strictly_needed); no tick load (d_forty_colonist_load).

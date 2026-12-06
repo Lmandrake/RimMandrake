@@ -139,6 +139,95 @@
     "OWNER:1796577305993153938",
     "OWNER:1796525764716266320"
    ]
+  },
+  {
+   "id": "d_set_named_kinds_all_dlc",
+   "speaker": "agent",
+   "delegated": "designer: stage 2 edge, obvious answer, nothing concrete argues against it (rm-role-designer-1796578329)",
+   "text": "The machine set of 0.1.0 is every buildable def, Core or any DLC, of the kinds the approved root names. A DLC bench or generator is the same kind (a mech gestator is a production bench, a toxifier generator is a generator), and every player has every DLC, so it stands beside our art as surely as a Core one. A def a player cannot build (quest power cells, ship parts, ancient Odyssey pieces, the grav engine) keeps vanilla: it is not a machine the colony plugs in by choice. The other powered things of the census (comms console, nutrient paste dispenser, hydroponics basin, autodoor, vitals monitor, scanners, deep drill, the Biotech gene and mech machines and the rest of its 'other' row) go on the next-version list. Why: his 2026-11-20 words end in a catch-all ('Vanilla things that consume electricity'), but the root he approved on 2026-12-06 names kinds, and his first-version rule keeps 0.1.0 to the root's promise. The catch-all is not lost: it is the next version's first line. Undo: his word widens 0.1.0 to every powered vanilla thing.",
+   "source": [
+    "OWNER:1796577305993153938",
+    "OWNER:1796525764716266320",
+    "design/specs/2026-11-20-vanilla-electrical-art-home/power_census_table.md",
+    "design/specs/2026-11-20-vanilla-electrical-art-home/power_census.json"
+   ]
+  },
+  {
+   "id": "d_lamps_with_gss",
+   "speaker": "agent",
+   "delegated": "designer: stage 2 edge, obvious answer, nothing concrete argues against it (rm-role-designer-1796578329)",
+   "text": "The sun lamp, flood light and Ideology's light ball are lights, and lights are Gimme Some Slack's side of the home line (design of record, option C: 'later the sun lamp and flood light if he wants them styled'). The root names no lamp. Machine Looks styles none; inv_appliance_looks lost its stage-0 'sun lamp and flood light' words. Undo: his word moves them here; no art exists yet for either side.",
+   "source": [
+    "design/specs/2026-11-20-vanilla-electrical-art-home/design.md",
+    "OWNER:1796577305993153938"
+   ]
+  },
+  {
+   "id": "d_signs_which",
+   "speaker": "agent",
+   "delegated": "designer: stage 2 edge, obvious answer, nothing concrete argues against it (rm-role-designer-1796578329)",
+   "text": "The signs are vanilla's four machine-state signs: NeedsPower (no power), PowerOff (switched off), BrokenDown and OutOfFuel, the three his card names with no power and switched off as the two power-off signs. Forbidden, ForbiddenBig, ForbiddenRefuel, ForbiddenAtomizer, QuestionMark, BurningWick and SelfShutdown stay vanilla: the forbid marks are the player's own claim marks on any thing or item, and the rest are not the warnings the root names. Undo: his word adds a sign.",
+   "source": [
+    "OWNER:1796577305993153938"
+   ],
+   "evidence": "OverlayTypes enum read in RimSage (Assembly-CSharp/RimWorld/OverlayTypes.cs, 1.6)"
+  },
+  {
+   "id": "d_sign_reads_one_meaning",
+   "speaker": "agent",
+   "delegated": "designer: stage 2 edge, obvious answer, nothing concrete argues against it (rm-role-designer-1796578329)",
+   "text": "The cost his card named (four power-off signs to learn) is held to zero new learning: each look's sign keeps vanilla's silhouette and colour cue, and no-power stays distinct from switched-off in every look. Rejected dumb version: vanilla's sign tinted per look (still the cartoon). Rejected counterexample: a Futuristic no-power sign a player takes for a broken-down spark. The check: a judge who knows vanilla names the meaning of each of the sixteen signs from its picture alone, at the zoom of play. Undo: his word lets a look redraw a sign freely.",
+   "source": [
+    "OWNER:1796577305993153938"
+   ]
+  },
+  {
+   "id": "d_drawn_parts_vs_effects",
+   "speaker": "agent",
+   "delegated": "designer: stage 2 edge, obvious answer, nothing concrete argues against it (rm-role-designer-1796578329)",
+   "text": "What vanilla draws on a named machine as part of it wears the look: the turret gun top, wind turbine blades, the watermill wheel, the battery's charge gauge. What is not the machine stays vanilla: motes, flecks, fire and glow effects, a pawn or mech or item inside or on it, and the selection and inspect UI. Why: the root says 'as part of it'; an effect or a pawn is not part of the machine. Undo: his word names another part.",
+   "source": [
+    "OWNER:1796577305993153938"
+   ]
+  },
+  {
+   "id": "d_gauge_reads_at_play_zoom",
+   "speaker": "agent",
+   "delegated": "designer: stage 2 edge, obvious answer, nothing concrete argues against it (rm-role-designer-1796578329)",
+   "text": "The battery's gauge passes when, at the camera height of normal play, a player tells empty, part-charged and full apart on each battery of a bank of several, and no vanilla yellow bar shows on a styled battery. Rejected dumb versions: a painted window that never moves; a gauge readable only zoomed in to one battery. An unstyled battery (no look, or an ideoligion style) keeps vanilla's bar. With Machine Looks absent, Gimme Some Slack's battery looks show vanilla's bar (the contract's default). Undo: his word sets another reading distance.",
+   "source": [
+    "OWNER:1796525677039980973",
+    "design/concepts/MachineLooks/battery_indicator_his_capture_20261204.png"
+   ]
+  },
+  {
+   "id": "d_mid_save_and_styles",
+   "speaker": "agent",
+   "delegated": "designer: stage 2 edge, obvious answer, nothing concrete argues against it (rm-role-designer-1796578329)",
+   "text": "A machine of a named kind that has no style takes the default look when it is built, and on load when the mod joins a running save. A machine with any style (an ideoligion's, another mod's) keeps it; at build, an ideoligion's style wins over the default, and the player may still pick a look by hand. A group switched off in Mod Settings draws vanilla picture, parts and signs for its machines and keeps their stored look for when it is switched on. A machine uninstalled and reinstalled keeps its look. Why: the root's promise fails if an old base stays cartoon after the mod is added; an ideoligion style is the player's own pick, which the design of record forbids us to overwrite silently. Undo: his word makes the default win over an ideoligion style, or leaves old machines unstyled.",
+   "source": [
+    "OWNER:1796577305993153938",
+    "design/specs/2026-11-20-vanilla-electrical-art-home/design.md"
+   ]
+  },
+  {
+   "id": "d_strictly_needed",
+   "speaker": "agent",
+   "delegated": "designer: stage 2 edge, obvious answer, nothing concrete argues against it (rm-role-designer-1796578329)",
+   "text": "These are what the root's promise strictly needs, so 0.1.0 holds them: the picker as the third consumer with 'Restyle this machine' (else no look can be chosen), the four look icons (the picker's buttons), the default that follows Gimme Some Slack (one choice dresses a base), the ideoligion-style rule (else a look silently undoes a player's pick) and stable style defNames with 'clear this mod's looks' (a removed mod must not break a save). No extra is in 0.1.0. Undo: the Conductor's or his word moves one to the next version.",
+   "source": [
+    "design/specs/2026-11-20-vanilla-electrical-art-home/design.md",
+    "src/RimMandrake/rimflow/roles/designer.md"
+   ]
+  },
+  {
+   "id": "d_forty_colonist_load",
+   "speaker": "agent",
+   "delegated": "designer: stage 2 edge, obvious answer, nothing concrete argues against it (rm-role-designer-1796578329)",
+   "text": "At a 40-colonist base (about a hundred machines) the mod adds no tick work: every look, part, gauge and sign is a material chosen at draw time from the thing's style, cached per look. GUIDING_PRINCIPLES entry 5: the load on a map with none of our machines is zero. Undo: none needed; a measured hitch reopens it.",
+   "source": [
+    "GUIDING_PRINCIPLES.md"
+   ]
   }
  ],
  "asks": [
@@ -256,23 +345,26 @@
   },
   {
    "id": "inv_appliance_looks",
-   "text": "Heater, cooler, production benches, research benches, televisions, generators, solar panels, sun lamp and flood light each wear the four looks (the Core set: 28 defs, about 252 pictures).",
+   "text": "Every buildable def, Core or DLC, of the kinds the root names (heaters, wall coolers, production benches, research benches, televisions, generators with solar panels, turrets) wears each of the four looks. The list is measured from power_census.json at stage 3 (about 26 Core defs and 9 DLC defs: atmospheric heater, bioferrite shaper, serum centrifuge, subcore encoder, mech gestator, large mech gestator, toxifier, bioferrite and electroharvester generators).",
    "impl": "absent",
    "search_scope": "git grep -il machinelooks -- src (2026-12-05: only rimflow/control.py and its selftest); no src/RimMandrake/MachineLooks; kept_art.md lists no appliance art beyond the battery",
    "proof": "missing",
    "scope": "opened_by_owner",
    "scope_source": "OWNER:1796525764716266320",
-   "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md"
+   "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md",
+   "scope_note": "d_set_named_kinds_all_dlc; lamps moved out by d_lamps_with_gss"
   },
   {
    "id": "inv_turret_tops",
-   "text": "A styled turret draws its gun top in the look, not only its base (needs C#: the style system swaps only the base).",
+   "text": "A styled turret draws its gun top in the look, not only its base (needs C#: the style system swaps only the base; a prototype comes before any turret art).",
    "impl": "absent",
    "search_scope": "no src/RimMandrake/MachineLooks (2026-12-05)",
    "proof": "missing",
-   "scope": "later",
-   "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md",
-   "note": "Turrets are in his named set; design.md asks for a gun-top prototype before any turret art."
+   "scope": "opened_by_owner",
+   "source": "OWNER:1796577305993153938",
+   "note": "Turrets are in his named set; design.md asks for a gun-top prototype before any turret art.",
+   "scope_source": "OWNER:1796577305993153938",
+   "scope_note": "The approved root names a turret's gun as part of the look (his card of 2026-12-06 approved that line); 'later' predated it."
   },
   {
    "id": "inv_picker_consumer",
@@ -280,8 +372,9 @@
    "impl": "absent",
    "search_scope": "src/RimMandrake/_Shared/StylePicker/StylePickerCore.cs exists (consumers Gimme Some Slack, FlowWorks); no Machine Looks consumer",
    "proof": "missing",
-   "scope": "not_opened",
-   "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md"
+   "scope": "approved",
+   "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md",
+   "scope_note": "needed by the root promise: d_strictly_needed"
   },
   {
    "id": "inv_look_icons",
@@ -289,8 +382,9 @@
    "impl": "absent",
    "search_scope": "art store shas in design/concepts/MachineLooks/kept_art.md (KEEP 4 of 4); no copy under any Machine Looks path",
    "proof": "missing",
-   "scope": "not_opened",
-   "source": "design/concepts/MachineLooks/kept_art.md"
+   "scope": "approved",
+   "source": "design/concepts/MachineLooks/kept_art.md",
+   "scope_note": "needed by the root promise: d_strictly_needed"
   },
   {
    "id": "inv_default_follows_gss",
@@ -298,8 +392,9 @@
    "impl": "absent",
    "search_scope": "no src/RimMandrake/MachineLooks (2026-12-05)",
    "proof": "missing",
-   "scope": "not_opened",
-   "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md"
+   "scope": "approved",
+   "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md",
+   "scope_note": "needed by the root promise: d_strictly_needed"
   },
   {
    "id": "inv_ideo_style_rule",
@@ -307,8 +402,9 @@
    "impl": "absent",
    "search_scope": "StylePickerCore.cs:164 and :186 handle Designator_Build.ThingStyleDefNonPreceptSource and Frame.CompleteConstruction for our own styles; no rule for machines in a mod of ours",
    "proof": "missing",
-   "scope": "not_opened",
-   "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md"
+   "scope": "approved",
+   "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md",
+   "scope_note": "needed by the root promise: d_strictly_needed"
   },
   {
    "id": "inv_clear_looks",
@@ -316,9 +412,10 @@
    "impl": "absent",
    "search_scope": "no src/RimMandrake/MachineLooks (2026-12-05)",
    "proof": "missing",
-   "scope": "not_opened",
+   "scope": "approved",
    "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md",
-   "note": "design.md places it before 1.0.0, not necessarily 0.1.0."
+   "note": "design.md places it before 1.0.0, not necessarily 0.1.0.",
+   "scope_note": "d_strictly_needed: a player who removes the mod keeps a working save; 0.1.0 carries it, not 1.0.0"
   },
   {
    "id": "inv_mod_settings",
@@ -341,14 +438,24 @@
   },
   {
    "id": "inv_sign_looks",
-   "text": "The warning signs that vanilla draws over a machine that wears a look (power off, out of fuel, broken down) are drawn in that machine's look instead of vanilla's cartoon.",
+   "text": "Vanilla's four machine-state signs (OverlayTypes NeedsPower, PowerOff, BrokenDown, OutOfFuel) over a thing that wears a look are drawn in that look instead of vanilla's cartoon; each keeps vanilla's meaning cue.",
    "impl": "absent",
    "search_scope": "no MachineLooks folder under src/ (stage 0 search); git grep 'OverlayDrawer' -- src not run as proof of absence beyond that: the mod has no code at all",
    "proof": "missing",
    "scope": "opened_by_owner",
    "scope_source": "OWNER:1796577305993153938",
    "source": "OWNER:1796577305993153938",
-   "feasibility": "UNREAD: vanilla draws these signs in OverlayDrawer for every building; a look's own sign needs a patch there that reads the thing's look. Stage 3 reads OverlayDrawer in RimSage before it writes the spec."
+   "feasibility": "OverlayTypes read in RimSage: None, NeedsPower, PowerOff, BurningWick, Forbidden, ForbiddenBig, QuestionMark, BrokenDown, OutOfFuel, ForbiddenRefuel, SelfShutdown, ForbiddenAtomizer. Stage 3 reads OverlayDrawer for the patch point."
+  },
+  {
+   "id": "inv_drawn_parts",
+   "text": "The parts that vanilla draws on a named machine apart from its base picture wear the machine's look: the turret gun top, the wind turbine's blades (CompPowerPlantWind.WindTurbineBladesMat) and the watermill's wheel (CompPowerPlantWater.BladesMat), and any other part found on a named def at stage 3.",
+   "impl": "absent",
+   "search_scope": "no src/RimMandrake/MachineLooks (2026-12-05); vanilla blade materials read in RimSage (CompPowerPlantWind.cs:58, CompPowerPlantWater.cs:31), static materials, one for every building",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796577305993153938",
+   "source": "OWNER:1796577305993153938"
   }
  ],
  "contradictions": [
@@ -396,6 +503,25 @@
    ],
    "asked_in": "a_first_version",
    "resolved": "d_first_version_whole_root"
+  },
+  {
+   "id": "c_lamps_in_inventory",
+   "status": "resolved",
+   "text": "Stage 0 put the sun lamp and flood light in Machine Looks' Core set (inv_appliance_looks, from design.md's 28-def count), while the design of record's option C leaves every light with Gimme Some Slack and the approved root names no lamp.",
+   "source": [
+    "design/specs/2026-11-20-vanilla-electrical-art-home/design.md",
+    "OWNER:1796577305993153938"
+   ],
+   "resolved": "d_lamps_with_gss"
+  },
+  {
+   "id": "c_turret_scope_later",
+   "status": "resolved",
+   "text": "inv_turret_tops read scope 'later' while the root he approved on 2026-12-06 names a turret's gun as part of the look.",
+   "source": [
+    "OWNER:1796577305993153938"
+   ],
+   "resolved": "inv_turret_tops scope opened_by_owner"
   }
  ],
  "neighbours": [
@@ -450,8 +576,19 @@
   }
  ],
  "failure_modes": [
-  "The look stops at the base picture: vanilla still draws its own cartoon on top (the battery's yellow bar, a fuel bar, the power-off sign (now in scope by his 2026-12-06 card), a turret's gun), so he sees the same clash he named on 2026-12-04 and the base still reads as basegame cartoons beside our art.",
+  "The look stops at the base picture: vanilla still draws its own cartoon on top (the battery's yellow bar, a fuel bar, the power-off sign, a turret's gun), so he sees the same clash he named on 2026-12-04 and the base still reads as basegame cartoons beside our art.",
   "Two owners for one machine: Gimme Some Slack and Machine Looks (or an ideoligion style and a picked look) both write the one style slot of a machine, so a player picks a look and sees another, or two mods redraw the battery's gauge two different ways.",
   "A first version with nothing new to see: the only finished machine art already ships in Gimme Some Slack, so 0.1.0 either ships no visible change or grows into the whole 250-picture Core set at once, and his walk sees mixed looks across machines that are half dressed."
+ ],
+ "next_version": [
+  {
+   "id": "nv_other_powered_things",
+   "text": "Every other buildable powered vanilla thing (the census row 'other': comms console, nutrient paste dispenser, hydroponics basin, autodoor, vitals monitor, scanners, deep drill, Biotech gene and mech machines, Ideology, Anomaly and Odyssey devices) wears the four looks.",
+   "why_not_now": "His catch-all words of 2026-11-20 name them; the root he approved names kinds, and his first-version rule keeps 0.1.0 to the root.",
+   "source": [
+    "OWNER:1796525764716266320",
+    "design/specs/2026-11-20-vanilla-electrical-art-home/power_census_table.md"
+   ]
+  }
  ]
 }
