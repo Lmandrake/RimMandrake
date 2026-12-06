@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":25846,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802} body_sha256=c7c0e9c9edafee865329ed4a65c0bd45ff89a441b50a300bacb2cb735af6fda5 -->
-# Ignition — mod ledger history (241 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":26527,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802} body_sha256=5c7ca1406fcfcd96c82c823ae42b719ba6cc52d824d098767000b745c227bdeb -->
+# Ignition — mod ledger history (243 events, merged across shards)
 
 - 2026-12-02T20:23:40Z BACKFILL#1 version.open version v0.1.0: Design Version 0.1.0, locked on 2026-12-01 by pipeline; UNMEASURED of 18 bars met at the lock
 - 2026-12-02T20:23:40Z BACKFILL#2 spend spend v0.1.0: 
@@ -242,3 +242,5 @@
 - 2026-12-06T12:39:19Z DISPATCH#77 run.start run v0.2.0: 
 - 2026-12-06T12:45:52Z HOLDER.run-1796560662#1 lease.renew lease v0.2.0: 
 - 2026-12-06T12:48:04Z HOLDER.run-1796560662#2 session.checkpoint session v0.2.0: 
+- 2026-12-06T12:53:08Z DISPATCH#78 run.end run v0.2.0: 
+- 2026-12-06T12:53:08Z DISPATCH#79 session.id session v0.2.0: 
