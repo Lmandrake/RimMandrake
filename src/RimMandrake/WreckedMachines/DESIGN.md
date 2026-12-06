@@ -207,19 +207,14 @@ Built 2026-12-05 (item RIMMANDRAKE_BUILD_WRECKEDMACHINES_PLACEMENT_ROWS_RUIN_AND
 
 ## Not built yet
 
-As of 2026-12-05 (placement and the stop of the hand-outs left this list that day; the list was written 2026-11-27 by the run
+As of 2026-12-05 (placement and the stop of the hand-outs left this list that day, and so did the four rule rows of
+RIMMANDRAKE_BUILD_WRECKEDMACHINES_RULE_ROWS_LIFT_AND_OLD_SAVE and the component's own picture; the list was written 2026-11-27 by the run
 on RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_SEVEN_BARS_LEFT_RUN_TWO). The parts below are not built, and the exit tests pass
 without them because their scenes are written; those scenes fail in the game until the parts exist.
 
 - **`PlantLighterWrecked`**, a proof method that answers "REFUSED not built yet". It is not placement: it plants the control
   row of `sc_three_looks_rows` (a Kludged level that draws the Wrecked picture in a lighter shade), so that scene's control
   cannot pass before it is built.
-- **A Refurbished machine taken apart** (rule `R_destroyable`). The Refurbished defs' cost list holds the Ancient Component,
-  so the game's refund can give one back. Nothing stops that yet.
-- **The autofarmer's Kludged speed.** The autofarmer has no processor comp, so the speed postfix does not reach it.
-- **Who may lift a wreck, as data** (rule `R_lift`).
-- **The scene `sc_old_save`.**
-- **The component's picture.** `RM_WM_AncientComponent` still tints the base game's icon.
 
 Seen in the game on 2026-11-27, on ArchBig, tier `wreckedmachines_solo` (rows in
 `design/concepts/WreckedMachines/version/in_game/early_rows.jsonl`): the 20 lines load with no error; these scenes pass on a

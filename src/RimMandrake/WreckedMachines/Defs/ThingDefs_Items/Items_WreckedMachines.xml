@@ -9,7 +9,8 @@
   stock, no recipe; Patch_NoAncientHandouts drops one from any generator's output. A layer above
   (the campaign's story) may hand one out.
 
-  ⚠️ PLACEHOLDER ART: vanilla's advanced-component texture, tinted.
+  Picture: its own (artpipe job artfeed_RM_WM_AncientComponent_v1, kept by a fresh art judge 2026-12-05:
+  design/concepts/WreckedMachines/version/evidence/art/AncientComponent.json), installed through the art ledger.
 -->
 <Defs>
 
@@ -18,9 +19,8 @@
     <label>ancient component</label>
     <description>A component pulled from an ancient machine. Nobody alive can make one: the tolerances are wrong for any modern fabricator, the materials are not on any known list, and after an age of neglect it still works. Restoring an ancient machine past a bodge needs parts like this, and there are never enough.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/ComponentSpacer</texPath>
-      <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(176,150,112)</color>
+      <texPath>WreckedMachines/Items/AncientComponent</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Standard_Drop</soundDrop>

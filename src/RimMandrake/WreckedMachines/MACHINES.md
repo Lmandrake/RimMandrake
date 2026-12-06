@@ -61,21 +61,19 @@ the game draws west as the mirrored east, east as the mirrored west, south as
 the north and north as the south. Those facings get no picture and no brief;
 `HOLES.txt` in each tier folder lists them.
 
-Every row of the register except the component has its Wrecked and Kludged
-pictures in `Textures/WreckedMachines/`, each kept by an art judge that did not
-make it. The judge's record of each machine is
+Every row of the register has its Wrecked and Kludged pictures in
+`Textures/WreckedMachines/`, each kept by an art judge that did not make it. The
+judge's record of each machine is
 `design/concepts/WreckedMachines/version/evidence/art/<Short>.json`.
 
-Owed: the component icon. The item still draws the base game's
-`ComponentSpacer` picture, tinted.
+The component draws its own icon, `Textures/WreckedMachines/Items/AncientComponent.png`
+(Graphic_Single), kept by an art judge on 2026-12-05
+(`design/concepts/WreckedMachines/version/evidence/art/AncientComponent.json`).
 
 Open questions for the owner:
 - The Autofarmer's texture folder also holds `AutofarmerBase_*` files. They
   are a second layer drawn under the machine. Whether the wreck needs its own
   base layer is not decided.
-- `RM_WM_AncientComponent` names `graphicClass` Graphic_StackCount with texPath
-  `Things/Item/Resource/ComponentSpacer`, but the vanilla dump holds one file,
-  `ComponentSpacer.png`. The grabber treats it as one icon.
 
 ---
 
