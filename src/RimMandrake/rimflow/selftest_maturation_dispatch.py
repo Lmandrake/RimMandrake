@@ -419,6 +419,15 @@ def main():
         pr = MD.progressed({"ids": ["b1", "b2", "b3"], "refused": 3, "fp": fp0}, ["b4"], fp0)
         ok(pr[0] is False and "flag flipped" in pr[1], "resolutions that only flipped flags are no progress beside "
            "a newly refused bar (%s)" % pr[1])
+        # RIMMANDRAKE_SPARE_NON_BAR_REFUSAL_FROM_RENAME_STOP_WRECKED: WreckedMachines' builder took 7 refused
+        # bars to 0; mod_built, an exit clause that names no bar (added 2026-12-03, after the run), was then refused.
+        # A table's `fp` is keyed by bars, so a non-bar refusal is never in it, and the tick read it as a rename.
+        pr = MD.progressed({"ids": ["b1", "b2", "b3"], "refused": 3, "fp": fp0}, ["mod_built"], moved)
+        ok(pr[0] is True and "mod_built" in pr[1], "bars resolved while a non-bar refusal (mod_built) newly appears "
+           "is progress, not a rename (%s)" % pr[1])
+        pr = MD.progressed({"ids": ["b1"], "refused": 1, "fp": fp0}, ["game_side_build", "mod_built"], moved)
+        ok(pr[0] is False and "rename" not in pr[1], "non-bar refusals that do not bring the count down are still no "
+           "progress, never a rename (%s)" % pr[1])
         # then the check is built: the bar's decider gains a command, so its fingerprint moves
         for t in flip.get("decides") or []:
             tt["tests"].setdefault(t, {})
@@ -665,6 +674,28 @@ def main():
            and not nc3(r1) and len(launches()) == 1,
            "a stop already written on a steward run lifts itself, the builder launches (%s, %s)"
            % (d3(r1), r1["mods"]["FlowWorks"].get("stop_lifted")))
+        # RIMMANDRAKE_SPARE_NON_BAR_REFUSAL_FROM_RENAME_STOP_WRECKED: the stop the old reading wrote on
+        # WreckedMachines (7 -> 1, the one new id the non-bar mod_built) lifts itself on the next tick; a real rename
+        # stop on a bar id stays
+        for named, lifts in (("mod_built", True), ("b9", False)):
+            reset()
+            u = "rm-detached-bench-rimmandrake-autobuild-flowworks-se-1"
+            os.makedirs(sd, exist_ok=True)
+            with open(os.path.join(sd, "state.json"), "w") as f:
+                json.dump({"mods": {"FlowWorks": {
+                    "launches": [{"unit": u, "item": "X", "at": CLOCK - 900, "refused": 7, "stage": "offline_build"}],
+                    "last_run": {"unit": u, "refused_before": 7, "refused_after": 1, "ended_seen": CLOCK - 300},
+                    "stopped": {"ids": [named], "at": CLOCK - 300, "why": "run %s ended and refused bar(s) %s "
+                                "appeared that were not refused before (a rename is not progress)" % (u, named)}}}}, f)
+            r1 = t3(fx)
+            if lifts:
+                ok(d3(r1) == "launched" and "names no bar" in str(r1["mods"]["FlowWorks"].get("stop_lifted"))
+                   and len(launches()) == 1,
+                   "a rename stop written on a non-bar refusal lifts itself, the builder launches (%s, %s)"
+                   % (d3(r1), r1["mods"]["FlowWorks"].get("stop_lifted")))
+            else:
+                ok(d3(r1) == "stopped" and not launches(),
+                   "a rename stop on a bar id stays (%s)" % d3(r1))
 
         # ---- the idle reading and its Operations family ---------------------------------------------------------------
         reset()

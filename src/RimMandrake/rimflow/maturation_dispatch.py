@@ -802,6 +802,8 @@ def tick_builder(s, unit):
 
 
 _STOP_RUN = re.compile(r"^run (\S+) ended and ")
+_STOP_RENAME = re.compile(r"^run (\S+) ended and refused bar\(s\) (.+) appeared that were not refused before "
+                          r"\(a rename is not progress\)$")
 
 
 def stage3_title(mod, row):
@@ -833,7 +835,10 @@ def progressed(w, ids, fp_now):
     new = sorted(set(ids) - set(before))
     gone = sorted(set(before) - set(ids))
     fp0 = w.get("fp") or {}
-    renamed = [b for b in new if b not in fp0]
+    # a non-bar refusal (mod_built, game_side_build, table_version) is never in the bar-keyed `fp`: it is newly owed
+    # build work, never a rename (RIMMANDRAKE_SPARE_NON_BAR_REFUSAL_FROM_RENAME_STOP_WRECKED: WreckedMachines' builder
+    # took 7 refused bars to 0, and mod_built, a clause added after its run, stopped the mod as a "rename")
+    renamed = [b for b in new if b not in fp0 and b not in M.NON_BAR_REFUSALS]
     if renamed:
         return False, "refused bar(s) %s appeared that were not refused before (a rename is not progress)" % ", ".join(
             renamed[:6])
@@ -846,8 +851,11 @@ def progressed(w, ids, fp_now):
     if flipped and len(flipped) == len(gone):
         return False, "bar(s) %s turned runnable with their checks unchanged (a flag flipped, not a check built)" % (
             ", ".join(flipped[:6]))
-    return True, "refused bars resolved: %s%s" % (", ".join(gone[:6]), (
-        "; newly refused, already bars of the table: %s" % ", ".join(new[:6])) if new else "")
+    nb = [b for b in new if b in M.NON_BAR_REFUSALS]
+    nbar = [b for b in new if b not in nb]
+    return True, "refused bars resolved: %s%s%s" % (", ".join(gone[:6]), (
+        "; newly refused, already bars of the table: %s" % ", ".join(nbar[:6])) if nbar else "", (
+        "; newly owed, naming no bar: %s" % ", ".join(nb)) if nb else "")
 
 
 def control_env(mod, stage):
@@ -1765,6 +1773,16 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None):
             s.pop("stopped")
             row["stop_lifted"], stop = "it judged run %s, not a builder the tick launched, as a builder" % (
                 sm.group(1)), None
+        rn = _STOP_RENAME.match(str((stop or {}).get("why") or ""))
+        if (stop and rn and not stop.get("ceiling") and tick_builder(s, rn.group(1))
+                and all(x in M.NON_BAR_REFUSALS for x in rn.group(2).split(", "))
+                and isinstance(lr.get("refused_before"), int) and isinstance(lr.get("refused_after"), int)
+                and lr.get("unit") == rn.group(1) and lr["refused_after"] < lr["refused_before"]):
+            # written before progressed() spared a non-bar refusal from the rename reading: the run brought the count
+            # down and the only new id names no bar (RIMMANDRAKE_SPARE_NON_BAR_REFUSAL_FROM_RENAME_STOP_WRECKED)
+            s.pop("stopped")
+            row["stop_lifted"], stop = "its rename reading named %s, a refusal that names no bar, after the run took " \
+                "the refused count %d -> %d" % (rn.group(2), lr["refused_before"], lr["refused_after"]), None
         if (stop and stop.get("ids") == [] and str(stop.get("why")).startswith("run ") and not stop.get("ceiling")
                 and " 0 -> " in str(stop.get("why"))):
             # written before a run seen with no refused bars stopped being judged as a builder: nothing shrinks an
