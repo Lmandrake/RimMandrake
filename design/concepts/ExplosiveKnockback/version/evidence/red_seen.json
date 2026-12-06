@@ -208,17 +208,17 @@
   "test_blob": "b7960c24245af89d6f3d10a6bfc3eff3f15dfa23"
  },
  "T_SETTINGS_SCREEN": {
-  "at": "2026-12-06T12:39:18Z",
+  "at": "2026-12-06T20:44:03Z",
   "command": "python3 src/RimMandrake/Utils/selftest_settings_screens.py --mod ExplosiveKnockback",
   "file": "src/RimMandrake/Utils/selftest_settings_screens.py",
   "last": "settings screens selftest: 6/7 ok (mods: ExplosiveKnockback)",
-  "patch": "--- a/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs\n+++ b/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs\n@@ -388,7 +388,7 @@\n                 list.GapLine();\n             }\n \n-            if (Group(list, \"Blast show\", RimMandrake.Shared.SettingScope.Now, new[] { \"showFireAndFlash\", \"showScreenShake\", \"showShakeStrength\", \"showAirRipple\", \"showCraterScars\", \"showMarksLast\" }))\n+            if (Group(list, \"Blast show effects\", RimMandrake.Shared.SettingScope.Now, new[] { \"showFireAndFlash\", \"showScreenShake\", \"showShakeStrength\", \"showAirRipple\", \"showCraterScars\", \"showMarksLast\" }))\n             {\n                 list.CheckboxLabeled(\"Fire and flash\", ref showFireAndFlash,\n                     \"On (the default): a harmful blast shows a white flash, a fireball that swells and dies, sparks, and dirt or stone thrown from the ground it hit (a fire blast throws no dirt). Off: the game's own flash and puffs.\");\n",
+  "patch": "diff --git a/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs b/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs\nindex 4fe6261eac..8691a8bc88 100644\n--- a/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs\n+++ b/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs\n@@ -378,7 +378,7 @@ namespace RimMandrake.ExplosiveKnockback\n                 list.GapLine();\n             }\n \n-            if (Group(list, \"Shield belts\", RimMandrake.Shared.SettingScope.Now, new[] { \"shieldsAbsorbThrow\", \"shieldDebitPerForce\" }))\n+            if (Group(list, \"Shield belts\", RimMandrake.Shared.SettingScope.Now, new[] { \"shieldsAbsorbThrow\" }))\n             {\n                 list.CheckboxLabeled(\"Shield belts absorb the throw\", ref shieldsAbsorbThrow,\n                     \"On: a pawn whose shield absorbed the blast is not thrown, and the shield pays extra charge for it (a strong throw can pop it). Off: shields stop the wound, never the shove.\");\n",
   "patch_files": [
    "src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs"
   ],
-  "patch_sha": "69c066cf95706c92",
+  "patch_sha": "2ef1e8fb2d7bf78a",
   "rc": 1,
-  "test_blob": "f831827fdd17ca7ac9c744b3f4dade0e70b2b5bd"
+  "test_blob": "0a0314f1e4ce200a82b3f17ec77180c745fb10ed"
  },
  "T_SETTINGS_SWEEP_OFFLINE": {
   "at": "2026-12-06T12:31:41Z",
