@@ -395,7 +395,7 @@ namespace RimMandrake.Pyrelands
                 comp?.BonusAt(c, now) ?? 0f, comp?.BurnTickAt(c) ?? -1, now,
                 (int)(RM_PyrelandsSettings.freshBurnDays * GenDate.TicksPerDay), m.weatherManager?.curWeather?.defName == BlackRainDefName,
                 c.Roofed(m), comp?.blackRainWateredUntil ?? -1, comp != null && comp.active, RM_PyrelandsSettings.ashWaterFertilityEnabled,
-                PyrelandsMechanicsGate.On, FertilityCap);
+                PyrelandsMechanicsGate.On, AshFieldFertilityPatches.EffectiveFertilityCap(m, c));
         }
 
         /// <summary>Bar ash_fertility_probe: ProbeCell over a rectangle "x,z,w,h" (at most 400 cells), "x,z:line|x,z:line|...".
@@ -566,17 +566,19 @@ namespace RimMandrake.Pyrelands
                 if (edifice != null && edifice.def.AffectsFertility) return;
                 var comp = MapComponent_PyrelandsAshField.For(___map);
                 if (comp == null) return;
-                float v = comp.FertilityFor(loc, terrain, ext);
-                if (ModsConfig.BiotechActive && ___map.pollutionGrid.IsPolluted(loc) && v > FertilityGrid.MaxPollutedFertility)
-                {
-                    v = FertilityGrid.MaxPollutedFertility;
-                }
-                __result = v;
+                __result = Math.Min(comp.FertilityFor(loc, terrain, ext), EffectiveFertilityCap(___map, loc));
             }
             catch (Exception e)
             {
                 Log.WarningOnce("[RimMandrake.Pyrelands] ash-field fertility: " + e.Message, 0x46E11);
             }
+        }
+
+        internal static float EffectiveFertilityCap(Map map, IntVec3 cell)
+        {
+            return ModsConfig.BiotechActive && map.pollutionGrid.IsPolluted(cell)
+                ? Math.Min(MapComponent_PyrelandsAshField.FertilityCap, FertilityGrid.MaxPollutedFertility)
+                : MapComponent_PyrelandsAshField.FertilityCap;
         }
 
         // The vanilla readout caches its terrain line per TERRAIN, so two deep-ash cells would show one cell's fertility. On an

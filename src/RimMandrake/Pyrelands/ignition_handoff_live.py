@@ -7,9 +7,7 @@ Registered onto validation.py's suite via register(suite, env) so northstar_driv
     python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains one_ash_one_smoke_harm
 """
 import math
-import re
 
-IGN_COMP = "RimMandrake.Ignition.RM_IgnitionMapComponent"
 PYRE_BRIDGE = "RimMandrake.Pyrelands.PyrelandsIgnitionBridge"
 PYRE_FRONT = "RimMandrake.Pyrelands.PyrelandsFireFront"
 SMOKE_WEATHER = "RM_FE_Weather_Smoke"
@@ -39,62 +37,76 @@ def upwind_dot(cell_x, cell_z, center_x, center_z, bearing_deg):
     return (dx * ux + dz * uz) / mag
 
 
+def front_evidence(origin, letter_target, bearing, fires):
+    """The letter points to the ignition, and another fire sits downwind of it."""
+    return letter_target == origin and any(
+        upwind_dot(x, z, *origin, bearing) < -1e-6 for x, z in fires
+    )
+
+
+def smoke_evidence(outdoor, sheltered):
+    return IGN_SMOKE_HEDIFF in outdoor and IGN_SMOKE_HEDIFF not in sheltered and (
+        RETIRED_SMOKE_HEDIFF not in outdoor | sheltered
+    )
+
+
+def _hediffs(row):
+    health = (row or {}).get("health") or {}
+    rows = health.get("hediffs")
+    if not isinstance(rows, list):
+        return None
+    return {h.get("def") or h.get("defName") for h in rows if isinstance(h, dict)}
+
+
 def register(suite, V):
     @suite.chain("burn_comes_from_upwind")
+    @V._teardown(fire=True, weather=True)
     def burn_comes_from_upwind(t):
-        """Bar burn_comes_from_upwind: force Pyrelands' fire front across three Ignition wind bearings on a fuelled
-        Pyrelands map; verify the fire takes on the upwind fuelled edge, the Burn letter targets the lit cell, and
-        the head advances downwind across the grass."""
+        """Drive the ordinary scheduled beat under three wind bearings."""
         V._independent(t)
         with V._comp(t, "burn_comes_from_upwind"):
             if not V._live(t):
                 return
-            V._extinguish(t)
-            t.bridge_call("jawa/weather_set", weather="Clear", lockWeather=True)
-            V._wait(t, 600)
-            size_r = t.bridge_call("rimworld/get_map_info") or {}
-            mw = int((size_r.get("size") or {}).get("x") or 250)
-            mh = int((size_r.get("size") or {}).get("z") or 250)
-            cx, cz = mw / 2.0, mh / 2.0
+            V._set(t, dict(fireClockEnabled=True, fireHawkSpreadEnabled=False,
+                           furnaceThermalEnabled=False, burnLineEnabled=False))
+            V._sky(t, "Clear")
+            mw, mh = V._map_size(t)
+            cx, cz = mw // 2, mh // 2
 
-            results = []
+            def call(method, **kw):
+                return V._ok(t.bridge_call("jawa/static_call", type=PYRE_FRONT, method=method, **kw), method)
+
             try:
                 for bearing in (0, 120, 240):
                     V._extinguish(t)
-                    # Set Ignition wind bearing via Ignition's test hook if present, else read current wind bearing
-                    t.bridge_call("jawa/static_call", type=IGN_COMP, method="SetWindForTest",
-                                  args="%d|1.0" % bearing)
-                    r_front = t.bridge_call("jawa/static_call", type=PYRE_FRONT, method="ForceFrontForTest") or {}
-                    kv = _parse_kv(r_front.get("result"))
-                    status = kv.get("status", "")
-                    if status != "Lit":
-                        results.append({"bearing": bearing, "status": status, "raw": r_front.get("result")})
-                        continue
-                    lx = int(kv.get("x", "-1"))
-                    lz = int(kv.get("z", "-1"))
-                    used_b = float(kv.get("bearing", bearing))
-                    dot = upwind_dot(lx, lz, cx, cz, used_b)
-                    V._wait(t, 1200)
+                    if str(call("SetFrontWindForTest", args=str(bearing)).get("result")).lower() != "true":
+                        V._unmeasured(t, "could not stage Ignition wind %d" % bearing)
+                    V._wait(t, 30)
+                    if str(call("ForceFrontForTest").get("result")).lower() != "true":
+                        V._unmeasured(t, "could not arm the scheduled front")
+                    V._wait(t, 60)
+                    row = _parse_kv(call("ProbeScheduledFront").get("result"))
+                    V._note(t, "scheduled front at wind %d" % bearing, row)
+                    if row.get("status") != "Lit":
+                        V._fail("scheduled front did not light on the fuelled fixture: %r" % row)
+                    used = float(row["bearing"])
+                    if abs((used - bearing + 180) % 360 - 180) > 1:
+                        V._unmeasured(t, "wind fixture did not take: requested %s, read %s" % (bearing, used))
+                    origin = int(row["x"]), int(row["z"])
+                    target = tuple(map(int, row["letter"].split(","))) if "letter" in row else None
+                    if upwind_dot(*origin, cx, cz, used) < 0.50:
+                        V._fail("scheduled front started outside the upwind edge: %r" % row)
+                    if target != origin:
+                        V._fail("Burn letter pointed at %r, expected the ignition at %r" % (target, origin))
+                    V._wait(t, 2500)
                     fires = V._r6_fires(t)
-                    results.append({
-                        "bearing": used_b, "status": status, "lit": [lx, lz],
-                        "upwindDot": round(dot, 3), "firesAfter1200": len(fires),
-                    })
+                    if not front_evidence(origin, target, used, fires):
+                        V._fail("no new fire downwind of the scheduled ignition at %r" % (origin,))
             finally:
-                t.bridge_call("jawa/weather_set", unlock=True)
-
-            V._note(t, "burn_comes_from_upwind trials", results)
-            lit_rows = [r for r in results if r.get("status") == "Lit"]
-            if not lit_rows:
-                V._unmeasured(t, "no trial reached Lit status (check ForceFrontForTest / upwind fuel): %r" % (results,))
-            bad = [r for r in lit_rows if r["upwindDot"] < 0.50]
-            if bad:
-                V._fail("Burn front did not start on the upwind edge: %r" % (bad,))
-            stalled = [r for r in lit_rows if r["firesAfter1200"] == 0]
-            if stalled:
-                V._fail("Upwind burn died immediately instead of advancing downwind: %r" % (stalled,))
+                V._session_call(t, "jawa/static_call", type=PYRE_FRONT, method="SetFrontWindForTest", args="-1")
 
     @suite.chain("one_ash_one_smoke_harm")
+    @V._teardown(fire=True, weather=True)
     def one_ash_one_smoke_harm(t):
         """Bar one_ash_one_smoke_harm: on the joint list with Ignition, verify one ash store (Ignition ashDepth rises
         during Ash Fall while vanilla SandGrid stays 0) and one lung harm (RM_SmokeInhalation outdoors during Choking
@@ -125,29 +137,47 @@ def register(suite, V):
 
             # 2. One lung harm: verify RM_FE_SmokeChoke def is absent and outdoor colonist in Smoke gets only RM_SmokeInhalation
             defs_r = t.bridge_call("jawa/get_defs", defs="HediffDef/%s;HediffDef/%s" % (IGN_SMOKE_HEDIFF, RETIRED_SMOKE_HEDIFF)) or {}
-            found_defs = {d.get("defName") for d in (defs_r.get("defs") or []) if isinstance(d, dict)}
+            found_defs = {d.get("defName") for d in (defs_r.get("defs") or []) if isinstance(d, dict) and d.get("found") is True}
             if RETIRED_SMOKE_HEDIFF in found_defs:
                 V._fail("retired second lung condition %s is still loaded" % RETIRED_SMOKE_HEDIFF)
             if IGN_SMOKE_HEDIFF not in found_defs:
                 V._unmeasured(t, "Ignition's %s HediffDef not loaded (is Ignition active?)" % IGN_SMOKE_HEDIFF)
 
-            t.bridge_call("jawa/weather_set", weather=SMOKE_WEATHER, lockWeather=True)
+            # Draft both subjects in place so they stay exposed or sheltered throughout the reading.
+            V._isolate(t)
+            V._extinguish(t)
+            mw, mh = V._map_size(t)
+            x, z = mw // 2, mh // 2
+            V._open_ground(t, (x - 4, z - 4, 21, 9))
+            room = V._ok(t.bridge_call("jawa/make_empty_room", rect=V._rs((x - 3, z - 3, 7, 7)),
+                                stuffDef="Steel", doorDef="Door", roofDef="RoofConstructed"), "smoke shelter")
+            if room.get("cellsWalled") != 24 or room.get("cellsFloored") != 49:
+                V._unmeasured(t, "the smoke shelter was not fully built: %r" % room)
+            subjects = []
             try:
-                V._wait(t, 5000)
-                pawns = (t.bridge_call("jawa/list_pawns", limit=500, includeHealth=True) or {}).get("pawns") or []
-            finally:
-                t.bridge_call("jawa/weather_set", unlock=True)
+                for cell in ((x + 12, z), (x, z)):
+                    pawn = V._spawn_colonist(t, *cell)
+                    subjects.append((pawn, cell))
+                    V._ok(t.bridge_call("jawa/set_draft", pawnId=pawn, drafted=True), "draft smoke subject")
 
-            bad_choke = []
-            ign_hits = []
-            for p in pawns:
-                hediffs = [h.get("defName") for h in (p.get("hediffs") or []) if isinstance(h, dict)]
-                if RETIRED_SMOKE_HEDIFF in hediffs:
-                    bad_choke.append(p.get("name") or p.get("id"))
-                if IGN_SMOKE_HEDIFF in hediffs:
-                    ign_hits.append(p.get("name") or p.get("id"))
-            V._note(t, "one_smoke_harm pawn hediffs after 2h Smoke", {"ignSmokeHits": ign_hits, "retiredChokeHits": bad_choke})
-            if bad_choke:
-                V._fail("retired %s appeared on pawns: %r" % (RETIRED_SMOKE_HEDIFF, bad_choke))
-            if not ign_hits:
-                V._unmeasured(t, "no outdoor pawn recorded %s after 2h Smoke (check outdoor staging)" % IGN_SMOKE_HEDIFF)
+                def read_subjects():
+                    readings = []
+                    for pawn, cell in subjects:
+                        row = V._pawn_row(t, pawn, health=True)
+                        hediffs = _hediffs(row)
+                        if hediffs is None or (row.get("x"), row.get("z")) != cell:
+                            V._unmeasured(t, "smoke subject %s missing health or displaced from %r" % (pawn, cell))
+                        readings.append(hediffs)
+                    return readings
+
+                if any({IGN_SMOKE_HEDIFF, RETIRED_SMOKE_HEDIFF} & h for h in read_subjects()):
+                    V._unmeasured(t, "smoke subjects did not start with clean lungs")
+                V._sky(t, SMOKE_WEATHER)
+                V._wait(t, 5000)
+                outdoors, sheltered = read_subjects()
+                V._note(t, "smoke hediffs after exposure", [sorted(outdoors), sorted(sheltered)])
+                if not smoke_evidence(outdoors, sheltered):
+                    V._fail("expected only Ignition smoke harm outdoors and clean lungs in the closed room")
+            finally:
+                for pawn, _ in subjects:
+                    V._session_call(t, "jawa/set_draft", pawnId=pawn, drafted=False)

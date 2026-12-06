@@ -212,18 +212,54 @@ namespace RimMandrake.Pyrelands
             nextFrontTick = Find.TickManager.TicksGame;
         }
 
-        /// <summary>Live scene probe (sc_burn_comes_from_upwind): runs TryStartFront on the current map immediately and
-        /// reports "status=...;x=...;z=...;bearing=..." using Ignition's current weather wind.</summary>
-        public static string ForceFrontForTest()
+        private const string SceneWindId = "PyrelandsIncomingFireScene";
+        private int sceneAttemptAfter = -1;
+        private string sceneReading;
+
+        /// <summary>Sets or clears a short wind fixture for the live scene.</summary>
+        public static bool SetFrontWindForTest(int bearing)
         {
-            Map m = Find.CurrentMap;
-            MapComponent_BurnLine burn = MapComponent_BurnLine.For(m);
-            if (m == null || burn?.FireFront == null) return "status=NoMap;x=-1;z=-1;bearing=0";
-            burn.FireFront.TryStartFront(out IntVec3 litCell, out IncomingFireStatus status);
-            WindSample w = PyrelandsIgnitionBridge.WeatherWind(m);
-            return string.Format(System.Globalization.CultureInfo.InvariantCulture,
-                "status={0};x={1};z={2};bearing={3:0.0}",
-                status, litCell.IsValid ? litCell.x : -1, litCell.IsValid ? litCell.z : -1, w.BearingDegrees);
+            var ignition = RM_IgnitionMapComponent.Of(Find.CurrentMap);
+            if (ignition == null) return false;
+            if (bearing < 0)
+                ignition.UnregisterWeatherForcing(SceneWindId);
+            else
+                ignition.RegisterWeatherForcing(SceneWindId,
+                    new List<WindForcingSegment> { new WindForcingSegment(0, 6000, 4, 4, bearing) },
+                    Find.TickManager.TicksGame);
+            return true;
+        }
+
+        /// <summary>Arms the normal scheduled beat and resets the live scene's reading.</summary>
+        public static bool ForceFrontForTest()
+        {
+            PyrelandsFireFront front = MapComponent_BurnLine.For(Find.CurrentMap)?.FireFront;
+            if (front == null) return false;
+            front.sceneAttemptAfter = Find.TickManager.TicksGame;
+            front.sceneReading = null;
+            front.ForceDueForTest();
+            return true;
+        }
+
+        /// <summary>Reads the scheduled attempt and the target of the actual letter on the stack.</summary>
+        public static string ProbeScheduledFront()
+        {
+            Map current = Find.CurrentMap;
+            PyrelandsFireFront front = MapComponent_BurnLine.For(current)?.FireFront;
+            if (front?.sceneReading == null) return "status=NoAttempt";
+            var letters = Find.LetterStack.LettersListForReading;
+            string label = "RM_FireFrontLetterLabel".Translate().Resolve();
+            for (int i = letters.Count - 1; i >= 0; i--)
+            {
+                Letter letter = letters[i];
+                if (letter.arrivalTick < front.sceneAttemptAfter || letter.Label.RawText != label) continue;
+                if (letter.lookTargets == null) break;
+                var target = letter.lookTargets.PrimaryTarget;
+                if (target.IsValid && target.Map == current)
+                    return front.sceneReading + ";letter=" + target.Cell.x + "," + target.Cell.z;
+                break;
+            }
+            return front.sceneReading;
         }
 
         /// <summary>Called from MapComponent_BurnLine's already-gated tick: this
@@ -252,7 +288,14 @@ namespace RimMandrake.Pyrelands
                 return;
             }
 
-            if (TryStartFront(out IntVec3 litCell, out IncomingFireStatus status))
+            bool lit = TryStartFront(out IntVec3 litCell, out IncomingFireStatus status);
+            if (sceneAttemptAfter >= 0 && sceneReading == null)
+            {
+                var wind = PyrelandsIgnitionBridge.WeatherWind(map);
+                sceneReading = string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                    "status={0};x={1};z={2};bearing={3:0.0}", status, litCell.x, litCell.z, wind.BearingDegrees);
+            }
+            if (lit)
             {
                 WindSample w = PyrelandsIgnitionBridge.WeatherWind(map);
                 bool hasWind = !w.IsCalm && w.Strength > 0.0;
@@ -310,26 +353,21 @@ namespace RimMandrake.Pyrelands
             return false;
         }
 
-        /// <summary>Lawful edge-band candidates around all four borders of the map, preferring standing ember grass so
-        /// Ignition's upwind edge chooser selects a fuelled grass site on the upwind edge.</summary>
+        /// <summary>Lawful edge-band candidates around all four borders of the map. Ignition chooses among all lawful fuel.</summary>
         private List<IntVec3> CollectUpwindEdgeCandidates()
         {
-            var ember = new List<IntVec3>();
-            var other = new List<IntVec3>();
+            var candidates = new List<IntVec3>();
             int w = map.Size.x, h = map.Size.z;
             const int margin = 4;
             const int band = 6;
-            if (w <= margin * 2 + 2 || h <= margin * 2 + 2) return ember;
-
-            ThingDef emberDef = DefDatabase<ThingDef>.GetNamedSilentFail("RM_FE_Plant_EmberGrass");
+            if (w <= margin * 2 + 2 || h <= margin * 2 + 2) return candidates;
 
             void Consider(IntVec3 c)
             {
                 if (!IsLawfulFrontCell(c)) return;
                 Plant p = c.GetPlant(map);
                 if (p == null || !p.FlammableNow) return;
-                if (emberDef != null && p.def == emberDef) ember.Add(c);
-                else other.Add(c);
+                candidates.Add(c);
             }
 
             for (int inset = margin; inset < margin + band; inset += 2)
@@ -346,7 +384,7 @@ namespace RimMandrake.Pyrelands
                 }
             }
 
-            return ember.Count > 0 ? ember : other;
+            return candidates;
         }
 
         /// <summary>

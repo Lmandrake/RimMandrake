@@ -87,6 +87,8 @@ namespace RimMandrake.Pyrelands
         public static int MigrateSavedSandGridAsh(Map map)
         {
             if (map == null || !ModsConfig.OdysseyActive || map.sandGrid == null) return 0;
+            // Legacy saves did not record sand provenance. Only the Pyrelands' own ash grid is safe to migrate.
+            if (map.Biome?.defName != "RM_Pyrelands") return 0;
             if (!BiomeFreeOfForeignSand(map.Biome)) return 0;
             RM_IgnitionMapComponent ign = ReadyComponent(map);
             if (ign == null || ign.ashDepth == null) return 0;

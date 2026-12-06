@@ -339,7 +339,7 @@ namespace RimMandrake.Pyrelands
                 list.CheckboxLabeled("Choking smoke comes as its own weather", ref smokeWeatherEnabled,
                     "Now and then choking smoke rolls over the map as its own weather, sending visible smoke banks through Ignition's air "
                   + "(one lung condition; a closed clean room spares colonists and a gas mask helps). It puts out no fire. "
-                  + "Off: the smoke weather never rolls.");
+                  + "Off: choking smoke is removed from the Pyrelands' normal weather rolls.");
                 using (Dependent(list, "smokeWeatherFrequency"))
                 {
                     list.Label("Smoke frequency: " + (smokeWeatherFrequency * 100f).ToString("0") + "% of the shipped weight (default "
