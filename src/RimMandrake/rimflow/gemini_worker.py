@@ -40,6 +40,8 @@ import uuid
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import importlib
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 UTILS = os.path.join(REPO, "src", "RimMandrake", "Utils")
@@ -47,22 +49,69 @@ for _p in (HERE, UTILS):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-import boundary_check as BC  # noqa: E402
-import code_review_status as CRS  # noqa: E402
-import control_copy as CC  # noqa: E402
-import gemini_lane as GL  # noqa: E402
-import list_effect as LE  # noqa: E402
-import list_shape as LS  # noqa: E402
-import model as rim_model  # noqa: E402
-import start_check as SC  # noqa: E402
-import test_process as TP  # noqa: E402
-import time_budget  # noqa: E402
+
+def _one_line(text):
+    return " ".join(str(text or "").split())
+
+
+class _FallbackTimeBudget:
+    CALL_S = 1800  # budget: class=call
+    PUBLISH_S = 21600  # budget: class=publish
+    JUDGE_S = 5400  # budget: class=judge
+
+
+_REQUIRED_TOP_IMPORTS = (
+    ("BC", "boundary_check"),
+    ("CRS", "code_review_status"),
+    ("CC", "control_copy"),
+    ("GL", "gemini_lane"),
+    ("LE", "list_effect"),
+    ("LS", "list_shape"),
+    ("rim_model", "model"),
+    ("SC", "start_check"),
+    ("TP", "test_process"),
+    ("time_budget", "time_budget"),
+)
+_STARTUP_IMPORT_ERROR = None
+for _alias, _modname in _REQUIRED_TOP_IMPORTS:
+    globals()[_alias] = None
+time_budget = _FallbackTimeBudget
+
+
+def _load_top_imports():
+    """Import required repo modules; return None on success or a one-line error string on failure."""
+    global _STARTUP_IMPORT_ERROR
+    for alias, modname in _REQUIRED_TOP_IMPORTS:
+        cur = globals().get(alias)
+        if cur is not None and not (alias == "time_budget" and cur is _FallbackTimeBudget):
+            continue
+        try:
+            globals()[alias] = importlib.import_module(modname)
+        except (ImportError, SyntaxError, OSError) as exc:
+            _STARTUP_IMPORT_ERROR = "%s importing %s: %s" % (type(exc).__name__, modname, _one_line(str(exc)))
+            return _STARTUP_IMPORT_ERROR
+    _STARTUP_IMPORT_ERROR = None
+    return None
+
+
+def _ensure_pass_imports():
+    """Verify top-level and pass-start runtime modules import cleanly; raise ImportError on failure."""
+    err = _load_top_imports()
+    if err:
+        raise ImportError(err)
+    for modname in ("control_settings", "mod_work", "list_dispatch", "maturation_nonmod"):
+        importlib.import_module(modname)
+
+
+_load_top_imports()
 
 PAC_TZ = ZoneInfo("America/Los_Angeles")
 
 CLAIMS_REL = "infrastructure/state/gemini_worker/claims.jsonl"
 HANDS_OFF_REL = "infrastructure/agents/gemini_worker/hands_off.txt"
 STOP_REL = "infrastructure/agents/gemini_worker/STOP"
+STOP_TICKET_REL = "infrastructure/agents/gemini_worker/STOP_TICKET"
+STOP_WORKER_REL = "infrastructure/agents/gemini_worker/STOP_WORKER"
 STATUS_REL = "infrastructure/agents/gemini_worker/STATUS.md"
 JOBS_REL = "infrastructure/agents/gemini_worker/jobs"
 ROOM_REL = "infrastructure/agents/gemini_worker/whole_job_room.json"
@@ -911,6 +960,397 @@ def wait_between_passes(repo, state_dir, poll_seconds, *, door_cmd=None,
     return {"wake": "poll_timer", "last_ping_ok_ts": ping_ok_ts, "outage_reported": outage_reported}
 
 
+class StopOrderError(ValueError):
+    """Raised when a STOP_WORKER order is malformed or does not say when it ends."""
+
+
+_HEX_SHA_RX = re.compile(r"^[0-9a-fA-F]{7,40}$")
+
+
+def parse_stop_ticket(text, source=""):
+    """Parse a ticket stop order (`STOP_TICKET`) into a normalized dict."""
+    raw = str(text or "")
+    digest = hashlib.sha256(raw.encode("utf-8", "replace")).hexdigest()
+    tickets = []
+    current = False
+    reasons = []
+    stripped = raw.strip()
+    if stripped.startswith("{"):
+        try:
+            obj = json.loads(stripped)
+        except ValueError:
+            obj = None
+        if isinstance(obj, dict):
+            raw_t = obj.get("tickets")
+            if isinstance(raw_t, list):
+                for item in raw_t:
+                    s = str(item).strip()
+                    if s in ("*", "current"):
+                        current = True
+                    elif s:
+                        tickets.append(s)
+            single = obj.get("ticket")
+            if isinstance(single, str) and single.strip():
+                s = single.strip()
+                if s in ("*", "current"):
+                    current = True
+                else:
+                    tickets.append(s)
+            r = obj.get("reason") or obj.get("why") or ""
+            if str(r).strip():
+                reasons.append(str(r).strip())
+            if not tickets:
+                current = True
+            return {
+                "tickets": sorted(set(tickets)),
+                "current": bool(current),
+                "reason": _one_line(" ".join(reasons)) or "stop order",
+                "digest": digest,
+                "source": str(source),
+            }
+    for line in raw.splitlines():
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        if ":" in s:
+            k, v = s.split(":", 1)
+            kl = k.strip().lower()
+            val = v.strip()
+            if kl in ("ticket", "tickets"):
+                for part in re.split(r"[\s,]+", val):
+                    p = part.strip()
+                    if not p:
+                        continue
+                    if p in ("*", "current"):
+                        current = True
+                    else:
+                        tickets.append(p)
+                continue
+            if kl in ("reason", "why"):
+                if val:
+                    reasons.append(val)
+                continue
+        if s in ("*", "current"):
+            current = True
+        elif not tickets and re.fullmatch(r"(?:whole_job:)?[A-Za-z0-9_.-]+", s):
+            tickets.append(s)
+        else:
+            reasons.append(s)
+    if not tickets:
+        current = True
+    return {
+        "tickets": sorted(set(tickets)),
+        "current": bool(current),
+        "reason": _one_line(" ".join(reasons)) or "stop order",
+        "digest": digest,
+        "source": str(source),
+    }
+
+
+def write_stop_ticket(path, ticket=None, reason="stop order"):
+    """Atomically write a ticket-only stop order file (`STOP_TICKET`)."""
+    lines = ["ticket: %s" % (str(ticket).strip() if ticket and str(ticket).strip() else "current")]
+    why = _one_line(reason) or "stop order"
+    lines.append("reason: %s" % why)
+    _atomic_write_text(path, "\n".join(lines) + "\n")
+    return str(path)
+
+
+def _read_honored_stop_tickets(state_dir):
+    if not state_dir:
+        return {}
+    p = Path(state_dir, "honored_stop_tickets.json")
+    if not p.is_file():
+        return {}
+    data = json.loads(p.read_text(encoding="utf-8"))
+    return data if isinstance(data, dict) else {}
+
+
+def mark_stop_ticket_honored(state_dir, order, ticket_id):
+    """Record that an unnamed/local ticket stop order ended `ticket_id` so the next pass takes another ticket."""
+    if not order:
+        return
+    src = order.get("source") or ""
+    if state_dir:
+        local_src = os.path.realpath(os.path.join(state_dir, "STOP_TICKET"))
+        if src and os.path.realpath(src) == local_src and os.path.isfile(src):
+            os.unlink(src)
+        if order.get("current"):
+            honored = _read_honored_stop_tickets(state_dir)
+            honored[order["digest"]] = ticket_id
+            _atomic_write_text(Path(state_dir, "honored_stop_tickets.json"),
+                               json.dumps(honored, sort_keys=True) + "\n")
+
+
+def read_stop_ticket_orders(repo, state_dir=None):
+    """Read active ticket stop orders from repo `STOP_TICKET` and optional `<state_dir>/STOP_TICKET`."""
+    orders = []
+    candidates = [os.path.join(repo, STOP_TICKET_REL)]
+    if state_dir:
+        candidates.append(os.path.join(state_dir, "STOP_TICKET"))
+    for p in candidates:
+        if os.path.isfile(p):
+            with open(p, encoding="utf-8", errors="replace") as f:
+                orders.append(parse_stop_ticket(f.read(), source=p))
+    return orders
+
+
+def ticket_stop_match(ticket_ids, repo, state_dir=None, in_hand=False):
+    """Return `(reason, order)` if any alias in `ticket_ids` is stopped by an active `STOP_TICKET` order."""
+    if isinstance(ticket_ids, str):
+        aliases = {ticket_ids}
+    else:
+        aliases = {str(t) for t in ticket_ids if t}
+    if not aliases:
+        return None, None
+    orders = read_stop_ticket_orders(repo, state_dir=state_dir)
+    if not orders:
+        return None, None
+    honored = _read_honored_stop_tickets(state_dir) if state_dir else {}
+    for order in orders:
+        if any(t in aliases for t in order["tickets"]):
+            return order["reason"], order
+        if order["current"]:
+            stopped_id = honored.get(order["digest"])
+            if stopped_id is not None:
+                if stopped_id in aliases:
+                    return order["reason"], order
+            elif in_hand:
+                return order["reason"], order
+    return None, None
+
+
+def ticket_stop_reason(ticket_id, repo, state_dir=None, in_hand=False):
+    """Return one-line stop reason if `ticket_id` is stopped by `STOP_TICKET`, else None."""
+    reason, _order = ticket_stop_match(ticket_id, repo, state_dir=state_dir, in_hand=in_hand)
+    return reason
+
+
+def stopped_ticket_map(repo, state_dir=None):
+    """Return `{ticket_id: reason}` for tickets excluded from selection by active `STOP_TICKET` orders."""
+    out = {}
+    orders = read_stop_ticket_orders(repo, state_dir=state_dir)
+    if not orders:
+        return out
+    honored = _read_honored_stop_tickets(state_dir) if state_dir else {}
+    for order in orders:
+        for tid in order["tickets"]:
+            out[tid] = order["reason"]
+        if order["current"]:
+            stopped_id = honored.get(order["digest"])
+            if stopped_id:
+                out[stopped_id] = order["reason"]
+    return out
+
+
+def parse_stop_worker(text, source=""):
+    """Parse and validate a whole-worker stop order (`STOP_WORKER`). Raises StopOrderError if it omits when it ends."""
+    raw = str(text or "")
+    stripped = raw.strip()
+    if not stripped:
+        raise StopOrderError("STOP_WORKER is empty; it must say when it ends")
+    fields = {}
+    if stripped.startswith("{"):
+        try:
+            obj = json.loads(stripped)
+        except ValueError as exc:
+            raise StopOrderError("STOP_WORKER invalid JSON: %s" % exc) from exc
+        if not isinstance(obj, dict):
+            raise StopOrderError("STOP_WORKER JSON must be an object")
+        for k, v in obj.items():
+            if v is not None:
+                fields[str(k).strip().lower()] = str(v).strip()
+    else:
+        for line in raw.splitlines():
+            s = line.strip()
+            if not s or s.startswith("#"):
+                continue
+            if ":" not in s:
+                raise StopOrderError("STOP_WORKER line missing 'key: value' (must declare when it ends): %r" % s)
+            k, v = s.split(":", 1)
+            fields[k.strip().lower()] = v.strip()
+
+    reason = _one_line(fields.get("reason") or fields.get("why") or "")
+    until_raw = fields.get("until") or ""
+    until_closed = (fields.get("until_ticket_closed") or fields.get("until_closed") or "").strip()
+    until_commit = (fields.get("until_commit") or "").strip()
+    ends_raw = (fields.get("ends") or "").strip().lower()
+
+    until_epoch = None
+    ends_parts = []
+    if until_raw:
+        if until_raw.lower() in ("removed", "until_removed"):
+            ends_raw = "until_removed"
+            until_raw = ""
+        else:
+            parsed_ts = parse_iso(until_raw)
+            if parsed_ts is None:
+                raise StopOrderError("STOP_WORKER has invalid ISO timestamp for until: %r" % until_raw)
+            until_epoch = parsed_ts
+            ends_parts.append("at %s" % fmt_pacific(until_epoch))
+    if until_closed:
+        ends_parts.append("when ticket %s closes" % until_closed)
+    if until_commit:
+        if not _HEX_SHA_RX.match(until_commit):
+            raise StopOrderError("STOP_WORKER has invalid commit SHA for until_commit: %r" % until_commit)
+        ends_parts.append("when commit %s lands on HEAD" % until_commit[:12])
+    ends_kind = None
+    if ends_raw:
+        if ends_raw in ("removed", "until_removed"):
+            if not reason:
+                raise StopOrderError("STOP_WORKER with ends: until_removed must include a reason")
+            ends_kind = "until_removed"
+            ends_parts.append("when STOP_WORKER is removed")
+        else:
+            raise StopOrderError("STOP_WORKER has unrecognized ends value: %r" % ends_raw)
+
+    if not ends_parts:
+        raise StopOrderError(
+            "STOP_WORKER must say when it ends (set until, until_ticket_closed, until_commit, or ends: until_removed)"
+        )
+    return {
+        "reason": reason or "whole-worker stop order",
+        "until": until_raw or None,
+        "until_epoch": until_epoch,
+        "until_ticket_closed": until_closed or None,
+        "until_commit": until_commit or None,
+        "ends": ends_kind,
+        "ends_text": " or ".join(ends_parts),
+        "source": str(source),
+    }
+
+
+def write_stop_worker(path, *, reason, until=None, until_ticket_closed=None, until_commit=None, ends=None):
+    """Validate and atomically write a named whole-worker stop order (`STOP_WORKER`)."""
+    why = _one_line(reason)
+    if not why:
+        raise ValueError("STOP_WORKER requires a non-empty reason")
+    lines = ["reason: %s" % why]
+    if until:
+        lines.append("until: %s" % str(until).strip())
+    if until_ticket_closed:
+        lines.append("until_ticket_closed: %s" % str(until_ticket_closed).strip())
+    if until_commit:
+        lines.append("until_commit: %s" % str(until_commit).strip())
+    if ends:
+        lines.append("ends: %s" % str(ends).strip())
+    text = "\n".join(lines) + "\n"
+    parse_stop_worker(text, source=str(path))
+    _atomic_write_text(path, text)
+    return str(path)
+
+
+def _stop_worker_ended(order, repo, now, events_loader=None):
+    if order["until_epoch"] is not None and float(now) >= float(order["until_epoch"]):
+        return True
+    if order["until_ticket_closed"]:
+        events = events_loader() if callable(events_loader) else (events_loader or [])
+        if events:
+            world = replay_events(events)
+            it = world.items.get(order["until_ticket_closed"])
+            if it is not None and it.state not in rim_model.OPEN_STATES:
+                return True
+    if order["until_commit"] and os.path.exists(os.path.join(repo, ".git")):
+        r = subprocess.run(
+            ["git", "merge-base", "--is-ancestor", order["until_commit"], "HEAD"],
+            cwd=repo, capture_output=True, text=True,
+            stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S,
+        )
+        if r.returncode == 0:
+            return True
+    return False
+
+
+def check_stop_worker(repo, now, state_dir=None, events_loader=None):
+    """Evaluate repo and local `STOP_WORKER` files. Expired orders auto-resume; malformed orders fail closed."""
+    candidates = [os.path.join(repo, STOP_WORKER_REL)]
+    local_path = os.path.join(state_dir, "STOP_WORKER") if state_dir else None
+    if local_path:
+        candidates.append(local_path)
+    for p in candidates:
+        if not os.path.isfile(p):
+            continue
+        with open(p, encoding="utf-8", errors="replace") as f:
+            text = f.read()
+        try:
+            order = parse_stop_worker(text, source=p)
+        except StopOrderError as exc:
+            return {"active": False, "order": None, "invalid": str(exc)}
+        if _stop_worker_ended(order, repo, now, events_loader=events_loader):
+            if local_path and os.path.realpath(p) == os.path.realpath(local_path) and os.path.isfile(p):
+                os.unlink(p)
+            continue
+        return {"active": True, "order": order, "invalid": None}
+    return {"active": False, "order": None, "invalid": None}
+
+
+def _status_line_already_landed(repo, state_dir, line):
+    bullet = "- " + line
+    if os.path.exists(os.path.join(repo, ".git")):
+        r = subprocess.run(
+            ["git", "show", "HEAD:" + STATUS_REL],
+            cwd=repo, capture_output=True, text=True,
+            stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S,
+        )
+        return r.returncode == 0 and bullet in r.stdout.splitlines()
+    marker = Path(state_dir, "last_landed_start_fault.txt")
+    if marker.is_file() and marker.read_text(encoding="utf-8", errors="replace").strip() == line:
+        status_path = Path(repo, STATUS_REL)
+        if status_path.is_file() and bullet in status_path.read_text(encoding="utf-8", errors="replace").splitlines():
+            return True
+    return False
+
+
+def _clear_start_fault_marker(state_dir):
+    marker = Path(state_dir, "last_landed_start_fault.txt")
+    if marker.is_file():
+        marker.unlink()
+
+
+def report_pass_start_failure(repo, state_dir, now, kind, detail, publisher, printer, slots=None,
+                              commit_subject=None):
+    """Write a one-line pass-start fault or whole-worker stop into STATUS.md and land it."""
+    one_line = _one_line(detail)
+    claims_path = os.path.join(repo, CLAIMS_REL)
+    claims = read_claims(claims_path)
+    already = _status_line_already_landed(repo, state_dir, one_line)
+    status_landed = already
+    status_sha = None
+    pub_err = None
+    if not already:
+        write_status(repo, now, ticket_in_hand=None, claims_records=claims,
+                     waiting_for_conductor=[one_line], slots=slots)
+        subj = commit_subject or ("gemini-worker: cannot start pass (%s)" % kind)
+        ok_p, out_p, sha_p = publisher(subj, [STATUS_REL])
+        status_landed = bool(ok_p)
+        status_sha = sha_p
+        if ok_p:
+            _atomic_write_text(Path(state_dir, "last_landed_start_fault.txt"), one_line + "\n")
+        else:
+            pub_err = publish_tail(out_p)
+            printer("gemini-worker: could not land STATUS.md for %s: %s" % (kind, pub_err))
+    where = {
+        "state": kind,
+        "time": fmt_pacific(now),
+        "ticket_in_hand": None,
+        "why": one_line,
+        "status_landed": status_landed,
+    }
+    _write_where(state_dir, where)
+    printer("gemini-worker: %s" % one_line)
+    out = {
+        "action": kind,
+        "message": detail,
+        "status_line": one_line,
+        "status_landed": status_landed,
+        "status_sha": status_sha,
+        "where": where,
+    }
+    if pub_err:
+        out["status_publish_error"] = pub_err
+    return out
+
+
 # --------------------------------------------------------------------------- Part 2: claims replay & storage
 
 def read_claims(path):
@@ -949,6 +1389,8 @@ def replay_claims(records):
     ended_by_ticket = {}
     last_hb = {}
     last_hb_revision = {}
+    last_stopped = {}
+    last_stopped_revision = {}
     last_landed = {}
     stalled = {}
     landed = []
@@ -989,6 +1431,14 @@ def replay_claims(records):
                     last_hb_revision[tid] = max(last_hb_revision.get(tid, ev_ts), ev_ts)
                 elif ts is not None:
                     last_hb[tid] = max(last_hb.get(tid, ts), ts)
+            elif outcome == "stopped":
+                stalled[tid] = 0
+                ts = parse_iso(rec.get("time"))
+                ev_ts = parse_iso(rec.get("ticket_event_ts"))
+                if ev_ts is not None:
+                    last_stopped_revision[tid] = max(last_stopped_revision.get(tid, ev_ts), ev_ts)
+                elif ts is not None:
+                    last_stopped[tid] = max(last_stopped.get(tid, ts), ts)
             elif outcome == "publish_failed":
                 stalled[tid] = 0
                 publish_failed[tid] = rec
@@ -1003,11 +1453,13 @@ def replay_claims(records):
     active = {tid: takes[0] for tid, takes in open_takes.items() if takes}
     # Ledger revisions share a clock with the selector's input. Worker end times can be ahead of both.
     last_hb.update(last_hb_revision)
+    last_stopped.update(last_stopped_revision)
     return {
         "active": active,
         "open_takes": open_takes,
         "ended_by_ticket": ended_by_ticket,
         "last_hand_back_ts": last_hb,
+        "last_stopped_ts": last_stopped,
         "last_landed_ts": last_landed,
         "stalled_streak": stalled,
         "landed": landed,
@@ -1281,7 +1733,7 @@ def refusal_reason(item, prose="", held_mods=(), hands_off_globs=(), changed_fil
 
 
 def select_marked_tickets(events, claims_records, hands_off_globs=(), held_mods=(), now=None, prose_reader=None,
-                          advancing_mods=None, modset=None):
+                          advancing_mods=None, modset=None, stopped_tickets=None):
     """Pure selector over ledger events and claims records.
 
     Returns dict:
@@ -1302,6 +1754,9 @@ def select_marked_tickets(events, claims_records, hands_off_globs=(), held_mods=
             continue
         if (getattr(it, "provider", None) or "").strip().lower() != "gemini":
             continue
+        if stopped_tickets and it.id in stopped_tickets:
+            skipped.append((it, "stopped by STOP_TICKET: %s" % stopped_tickets[it.id]))
+            continue
         if it.id in cstate["publish_failed"]:
             skipped.append((it, "finished fix is waiting for the Conductor after a publish failure"))
             continue
@@ -1313,6 +1768,12 @@ def select_marked_tickets(events, claims_records, hands_off_globs=(), held_mods=
             holder = cstate["active"][it.id]
             skipped.append((it, "claimed by %s at %s" % (holder.get("machine"), holder.get("time"))))
             continue
+        st_ts = cstate["last_stopped_ts"].get(it.id)
+        if st_ts is not None:
+            ev_ts = latest_ticket_event_ts(events, it.id)
+            if ev_ts is None or ev_ts <= st_ts:
+                skipped.append((it, "stopped by stop order at %s" % iso_utc(st_ts)))
+                continue
         hb_ts = cstate["last_hand_back_ts"].get(it.id)
         if hb_ts is not None:
             ev_ts = latest_ticket_event_ts(events, it.id)
@@ -1423,7 +1884,8 @@ def _open_route_part(item):
 
 
 def select_unmarked_checked_tickets(events, claims_records, hands_off_globs=(), held_mods=(),
-                                    modset=None, now=None, prose_reader=None, advancing_mods=None):
+                                    modset=None, now=None, prose_reader=None, advancing_mods=None,
+                                    stopped_tickets=None):
     """Select offered list tickets with an outcome check and NO provider mark, oldest first.
 
     Excludes tickets owned by their filer (`list_shape.filer_owns`, e.g. `kind == "owed"`),
@@ -1467,6 +1929,9 @@ def select_unmarked_checked_tickets(events, claims_records, hands_off_globs=(), 
         if _item_uses_list_effect_closed(it):
             skipped.append((it, "outcome check uses list_effect.py closed (Work Desktop closes no ledger items)"))
             continue
+        if stopped_tickets and it.id in stopped_tickets:
+            skipped.append((it, "stopped by STOP_TICKET: %s" % stopped_tickets[it.id]))
+            continue
         if it.id in cstate["publish_failed"]:
             skipped.append((it, "publish_failed waiting for Conductor"))
             continue
@@ -1477,6 +1942,12 @@ def select_unmarked_checked_tickets(events, claims_records, hands_off_globs=(), 
         if it.id in cstate["active"]:
             skipped.append((it, "already claimed"))
             continue
+        st_ts = cstate["last_stopped_ts"].get(it.id)
+        if st_ts is not None:
+            ev_ts = latest_ticket_event_ts(events, it.id)
+            if ev_ts is None or ev_ts <= st_ts:
+                skipped.append((it, "stopped by stop order"))
+                continue
         hb_ts = cstate["last_hand_back_ts"].get(it.id)
         if hb_ts is not None:
             ev_ts = latest_ticket_event_ts(events, it.id)
@@ -1629,7 +2100,7 @@ def whole_job_refusal_reason(job_name, item_id, prompt_text, held_mods=(), hands
 
 
 def select_whole_jobs(repo, claims_records, hands_off_globs=(), held_mods=(),
-                      advancing_mods=None, modset=None):
+                      advancing_mods=None, modset=None, stopped_tickets=None):
     """Scan `infrastructure/agents/gemini_worker/jobs/<name>/` for pending whole jobs."""
     jobs_root = os.path.join(repo, JOBS_REL)
     if not os.path.isdir(jobs_root):
@@ -1675,7 +2146,13 @@ def select_whole_jobs(repo, claims_records, hands_off_globs=(), held_mods=(),
         if ckey in cstate["last_hand_back_ts"]:
             skipped.append((name, "already handed back"))
             continue
+        if ckey in cstate["last_stopped_ts"]:
+            skipped.append((name, "stopped by stop order"))
+            continue
         item_id = worker_git(repo, "show", "HEAD:" + item_path).decode("utf-8", "replace").strip() or name
+        if stopped_tickets and (ckey in stopped_tickets or item_id in stopped_tickets or name in stopped_tickets):
+            skipped.append((name, "stopped by STOP_TICKET"))
+            continue
         prompt_text = worker_git(repo, "show", "HEAD:" + prompt_path).decode("utf-8", "replace")
         job_info = {
             "kind": "whole_job",
@@ -1930,34 +2407,84 @@ def check_agy_signin(agy_bin=None):
     return True, "signed in"
 
 
-def invoke_agy_session(prompt, model, cwd, session_dir, agy_bin=None, timeout=WHOLE_SESSION_HANG_S):
-    """Run one fresh `agy --print` session (never `--continue`)."""
+def invoke_agy_session(prompt, model, cwd, session_dir, agy_bin=None, timeout=WHOLE_SESSION_HANG_S,
+                       stop_check=None, stop_poll_s=1.0):  # budget: danger=poll interval checking STOP_TICKET during an active session; ends no work: checks stop order while session runs
+    """Run one fresh `agy --print` session (never `--continue`). Honors `stop_check` mid-session if provided."""
     exe = agy_bin or find_agy_bin()
     os.makedirs(session_dir, exist_ok=True)
     with open(os.path.join(session_dir, "prompt.md"), "w", encoding="utf-8") as f:
         f.write(prompt)
     argv = [exe, "--print", prompt, "--model", model, "--dangerously-skip-permissions"]
     t0 = time.monotonic()
+    stopped = False
+    stop_reason = None
     with open(os.path.join(session_dir, "answer.md"), "w", encoding="utf-8") as out, \
             open(os.path.join(session_dir, "err.log"), "w", encoding="utf-8") as err:
         with subprocess.Popen(argv, cwd=cwd, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
                               start_new_session=True) as proc:
-            try:
-                rc = proc.wait(timeout=timeout)
-            except subprocess.TimeoutExpired:
+            if stop_check is None:
                 try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                proc.wait()
-                rc = 124
+                    rc = proc.wait(timeout=timeout)
+                except subprocess.TimeoutExpired:
+                    try:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    proc.wait()
+                    rc = 124
+            else:
+                poll_iv = max(0.05, float(stop_poll_s))
+                while True:
+                    why_stop = stop_check()
+                    if why_stop:
+                        stopped = True
+                        stop_reason = str(why_stop)
+                        try:
+                            os.killpg(proc.pid, signal.SIGTERM)
+                        except ProcessLookupError:
+                            pass
+                        try:
+                            # budget: danger=a stopped agy process group ignores SIGTERM; ends no work: escalates to SIGKILL after grace wait
+                            proc.wait(timeout=2)
+                        except subprocess.TimeoutExpired:
+                            try:
+                                os.killpg(proc.pid, signal.SIGKILL)
+                            except ProcessLookupError:
+                                pass
+                            proc.wait()
+                        rc = 130
+                        break
+                    remaining = float(timeout) - (time.monotonic() - t0)
+                    if remaining <= 0:
+                        try:
+                            os.killpg(proc.pid, signal.SIGKILL)
+                        except ProcessLookupError:
+                            pass
+                        proc.wait()
+                        rc = 124
+                        break
+                    try:
+                        rc = proc.wait(timeout=min(poll_iv, remaining))
+                        break
+                    except subprocess.TimeoutExpired:
+                        continue
     elapsed = round(time.monotonic() - t0, 1)
     with open(os.path.join(session_dir, "answer.md"), encoding="utf-8", errors="replace") as f:
         answer = f.read()
     meta = {"rc": rc, "model": model, "elapsed_s": elapsed, "ended": iso_utc(time.time())}
+    if stopped:
+        meta["stopped"] = True
+        meta["stop_reason"] = stop_reason
     with open(os.path.join(session_dir, "meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2)
-    return {"rc": rc, "answer": answer, "elapsed_s": elapsed, "session_dir": session_dir}
+    return {
+        "rc": rc,
+        "answer": answer,
+        "elapsed_s": elapsed,
+        "session_dir": session_dir,
+        "stopped": stopped,
+        "stop_reason": stop_reason,
+    }
 
 
 def run_effect_check(effect_text, repo):
@@ -2051,7 +2578,7 @@ def default_reset_unpushed_claim(repo):
 
 def claim_next_ticket(repo, events_reader, machine, now_fn=time.time, publisher=None, syncer=None,
                       hands_off_globs=(), held_mods=(), resetter=None, prose_reader=None,
-                      advancing_mods=None, modset=None):
+                      advancing_mods=None, modset=None, stopped_tickets=None):
     """Claim the first eligible marked ticket by landing `claims.jsonl` BEFORE work starts.
 
     On push race (publish failure or lost order after sync), syncs, rereads claims, and tries the next ticket.
@@ -2068,7 +2595,8 @@ def claim_next_ticket(repo, events_reader, machine, now_fn=time.time, publisher=
         claims = read_claims(claims_path)
         sel = select_marked_tickets(events, claims, hands_off_globs=hands_off_globs,
                                     held_mods=held_mods, now=now_fn(), prose_reader=pr,
-                                    advancing_mods=advancing_mods, modset=modset)
+                                    advancing_mods=advancing_mods, modset=modset,
+                                    stopped_tickets=stopped_tickets)
         candidates = [it for it in sel["eligible"] if it.id not in tried]
         if not candidates:
             return {"status": "none", "hand_backs": sel["hand_backs"]}
@@ -2567,7 +3095,6 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
                  resetter=None, printer=_flush_print, agy_bin=None, model_name=None, door_cmd=None):
     """Execute one pass of the Work Desktop Gemini worker loop."""
     machine = machine or socket.gethostname()
-    model_name = model_name or resolve_model()
     state_dir = validate_state_dir(state_dir or agent_storage_root(repo=repo), repo=repo)
 
     # 1. Check sign-in first
@@ -2588,6 +3115,7 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
     ok_sync, sync_out = syn()
     now = now_fn()
     claims_path = os.path.join(repo, CLAIMS_REL)
+    pub = publisher or (lambda m, p: default_publish(repo, m, p))
     if not ok_sync:
         msg = "sync failed: %s" % (sync_out.splitlines()[0] if sync_out else "unknown error")
         write_status(repo, now, ticket_in_hand=None, claims_records=read_claims(claims_path),
@@ -2596,6 +3124,16 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
         printer("gemini-worker: %s" % msg)
         return {"action": "sync_failed", "message": sync_out}
 
+    # 2b. Verify required imports before starting the pass; land one line in STATUS.md on ImportError.
+    try:
+        _ensure_pass_imports()
+    except ImportError as exc:
+        return report_pass_start_failure(
+            repo, state_dir, now, "import_error",
+            "pass start failed (import error): %s" % exc, pub, printer,
+        )
+    model_name = model_name or resolve_model()
+
     # 3. Read hands_off.txt, hear Conductor door messages, and read fresh control state after sync
     hands_off_globs = read_hands_off(os.path.join(repo, HANDS_OFF_REL))
     conductor_messages, pending_messages = read_pass_door_messages(state_dir, door_cmd)
@@ -2603,14 +3141,16 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
         ctrl = read_control_state(repo=repo, state_dir=state_dir,
                                   held_mods_path=os.path.join(repo, HELD_MODS_REL),
                                   door_cmd=door_cmd, now=now)
+    except ImportError as exc:
+        return report_pass_start_failure(
+            repo, state_dir, now, "import_error",
+            "pass start failed (import error): %s" % exc, pub, printer,
+        )
     except ControlReplicaError as exc:
-        msg = "control replica unreadable: %s" % exc
-        write_status(repo, now, ticket_in_hand=None, claims_records=read_claims(claims_path),
-                     waiting_for_conductor=[msg])
-        _write_where(state_dir, {"state": "control_unreadable", "time": fmt_pacific(now),
-                                 "ticket_in_hand": None, "why": msg})
-        printer("gemini-worker: %s" % msg)
-        return {"action": "control_unreadable", "message": str(exc)}
+        return report_pass_start_failure(
+            repo, state_dir, now, "control_unreadable",
+            "control replica unreadable: %s" % exc, pub, printer,
+        )
     if ctrl.get("warning"):
         write_status(repo, now, ticket_in_hand=None, claims_records=read_claims(claims_path),
                      waiting_for_conductor=[ctrl["warning"]])
@@ -2626,7 +3166,7 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
     advancing_mods = ctrl["advancing_mods"]
     modset = _default_modset(repo) if advancing_mods is not None else None
 
-    # 4. Check STOP file
+    # 4. Check legacy STOP file and named STOP_WORKER order
     stop_path = os.path.join(repo, STOP_REL)
     if os.path.exists(stop_path):
         where = {"state": "stopped", "time": fmt_pacific(now), "stop_file": STOP_REL, "ticket_in_hand": None}
@@ -2634,14 +3174,32 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
         printer("gemini-worker: STOP file present at %s; waiting until removed" % fmt_pacific(now))
         return {"action": "stopped", "where": where}
 
-    pub = publisher or (lambda m, p: default_publish(repo, m, p))
     rst = resetter or (lambda: default_reset_unpushed_claim(repo))
     ev_reader = events_reader or (lambda: _default_events_reader(repo))
     prose_fn = lambda tid: read_item_prose(repo, tid)
     eff_fn = effect_runner or run_effect_check
 
+    sw = check_stop_worker(repo, now, state_dir=state_dir, events_loader=ev_reader)
+    if sw["invalid"]:
+        return report_pass_start_failure(
+            repo, state_dir, now, "stop_worker_invalid",
+            "pass start failed (invalid STOP_WORKER): %s" % sw["invalid"], pub, printer,
+        )
+    if sw["active"]:
+        order = sw["order"]
+        sw_line = "whole-worker stop active (%s): %s; ends %s" % (STOP_WORKER_REL, order["reason"], order["ends_text"])
+        out_sw = report_pass_start_failure(
+            repo, state_dir, now, "worker_stopped", sw_line, pub, printer,
+            commit_subject="gemini-worker: whole-worker stop active",
+        )
+        out_sw["order"] = order
+        return out_sw
+
+    _clear_start_fault_marker(state_dir)
+
     # 5. Select marked tickets
     events = ev_reader()
+    stopped_tickets = stopped_ticket_map(repo, state_dir=state_dir)
     if kept:
         world = replay_events(events)
         for folder, pending in kept:
@@ -2659,7 +3217,8 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
     claims = read_claims(claims_path)
     sel = select_marked_tickets(events, claims, hands_off_globs=hands_off_globs,
                                 held_mods=held_mods, now=now, prose_reader=prose_fn,
-                                advancing_mods=advancing_mods, modset=modset)
+                                advancing_mods=advancing_mods, modset=modset,
+                                stopped_tickets=stopped_tickets)
 
     # 5a. Hand back all unworkable marked tickets in code, then continue if eligible work waits
     handed_back_list = []
@@ -2707,7 +3266,7 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
         repo=repo, events_reader=ev_reader, machine=machine, now_fn=now_fn,
         publisher=pub, syncer=syn, hands_off_globs=hands_off_globs,
         held_mods=held_mods, resetter=rst, prose_reader=prose_fn,
-        advancing_mods=advancing_mods, modset=modset,
+        advancing_mods=advancing_mods, modset=modset, stopped_tickets=stopped_tickets,
     )
     if claimed["status"] != "claimed":
         return {"action": "idle"}
@@ -2738,8 +3297,13 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
     session_dir = os.path.join(state_dir, "sessions", it.id, str(int(now_fn())))
     log_before = count_log_lines(repo)
 
-    # 5d. Run one fresh agy session
-    run_sess = session_runner or (lambda p, m, c, s: invoke_agy_session(p, m, c, s, agy_bin=agy_bin))
+    # 5d. Run one fresh agy session (honoring STOP_TICKET for this ticket in hand only)
+    def _stop_check_one():
+        return ticket_stop_reason(it.id, repo, state_dir=state_dir, in_hand=True)
+
+    run_sess = session_runner or (
+        lambda p, m, c, s: invoke_agy_session(p, m, c, s, agy_bin=agy_bin, stop_check=_stop_check_one)
+    )
     sess_res = run_sess(brief, model_name, repo, session_dir)
     if conductor_messages:
         pending_messages.unlink(missing_ok=True)
@@ -2747,8 +3311,27 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
     # 5e. Re-read hands_off.txt BEFORE landing (including origin/main in git repos)
     ho_preland_fn = preland_hands_off_reader or (lambda: read_preland_hands_off(repo, ticket_id=it.id))
     chg_reader = changed_files_reader or (lambda: default_changed_files(repo))
-    changed = [p for p in chg_reader() if p not in (CLAIMS_REL, STATUS_REL, LOG_REL)]
+    _bookkeeping_rel = (CLAIMS_REL, STATUS_REL, LOG_REL, STOP_REL, STOP_TICKET_REL, STOP_WORKER_REL)
+    changed = [p for p in chg_reader() if p not in _bookkeeping_rel]
     revert_fn = reverter or (lambda ps: default_revert_files(repo, ps))
+
+    stop_why, matched_stop = ticket_stop_match([it.id], repo, state_dir=state_dir, in_hand=True)
+    if sess_res.get("stopped") or stop_why:
+        why_stop = stop_why or sess_res.get("stop_reason") or "stop order"
+        if changed:
+            revert_fn(changed)
+        if matched_stop is not None:
+            mark_stop_ticket_honored(state_dir, matched_stop, it.id)
+        end_now = now_fn()
+        log_delta = max(0, count_log_lines(repo) - log_before)
+        append_claim_end(claims_path, ticket=it.id, machine=machine, claim_id=claim_id,
+                         now=end_now, outcome="stopped", reason="stop order: %s" % why_stop,
+                         sha=None, log_lines_delta=log_delta,
+                         ticket_event_ts=latest_ticket_event_ts(events, it.id))
+        write_status(repo, end_now, ticket_in_hand=None, claims_records=read_claims(claims_path))
+        book = [CLAIMS_REL, STATUS_REL] + ([LOG_REL] if log_delta > 0 else [])
+        pub("gemini-worker: stopped %s (%s)" % (it.id, why_stop), book)
+        return {"action": "ticket_stopped", "ticket": it.id, "reason": why_stop}
 
     try:
         fresh_hands_off = ho_preland_fn()
@@ -2908,8 +3491,10 @@ def run_loop(repo=REPO, poll_minutes=5.0, max_passes=None, sleeper=time.sleep, s
             return 0
         if max_passes is not None and passes >= max_passes:
             return 0
-        if action in ("idle", "stopped", "sync_failed", "publish_failed", "control_unreadable") or (
-                action == "slots_done" and (not out["results"] or out["errors"])):
+        if action in (
+                "idle", "stopped", "worker_stopped", "stop_worker_invalid", "store_stopped",
+                "sync_failed", "publish_failed", "control_unreadable", "import_error",
+        ) or (action == "slots_done" and (not out["results"] or out["errors"])):
             if use_door_follow:
                 w = wait_between_passes(
                     repo, state_dir, sleep_s, door_cmd=door_cmd,
@@ -3071,7 +3656,6 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     if not signed_in:
         printer(sign_msg)
         return {"action": "signed_out", "message": sign_msg}
-    model_name = model_name or resolve_model()
 
     kept = []
     for journal in sorted(Path(state_dir, "kept").glob("*/pending.json")):
@@ -3085,6 +3669,10 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     now = now_fn()
     claims_path = os.path.join(repo, CLAIMS_REL)
     slot_map_idle = {"slot-%d" % i: None for i in range(1, slot_count + 1)}
+    slot_pub = slot_publisher or (
+        (lambda r, m, p: publisher(m, p)) if publisher else default_publish
+    )
+    coord_pub = lambda m, p: slot_pub(repo, m, p)
     if not ok_sync:
         msg = "sync failed: %s" % (sync_out.splitlines()[0] if sync_out else "unknown error")
         write_status(repo, now, ticket_in_hand=None, claims_records=read_claims(claims_path),
@@ -3093,6 +3681,16 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
         printer("gemini-worker: %s" % msg)
         return {"action": "sync_failed", "message": sync_out}
 
+    # 2b. Verify required imports before starting the pass; land one line in STATUS.md on ImportError.
+    try:
+        _ensure_pass_imports()
+    except ImportError as exc:
+        return report_pass_start_failure(
+            repo, state_dir, now, "import_error",
+            "pass start failed (import error): %s" % exc, coord_pub, printer, slots=slot_map_idle,
+        )
+    model_name = model_name or resolve_model()
+
     stop_path = os.path.join(repo, STOP_REL)
     if os.path.exists(stop_path):
         where = {"state": "stopped", "time": fmt_pacific(now), "stop_file": STOP_REL, "ticket_in_hand": None}
@@ -3100,10 +3698,6 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
         printer("gemini-worker: STOP file present at %s; waiting until removed" % fmt_pacific(now))
         return {"action": "stopped", "where": where}
 
-    slot_pub = slot_publisher or (
-        (lambda r, m, p: publisher(m, p)) if publisher else default_publish
-    )
-    coord_pub = lambda m, p: slot_pub(repo, m, p)
     slot_syn = slot_syncer or default_slot_sync
     rst = resetter or (lambda: default_reset_unpushed_claim(repo))
     ev_reader = events_reader or (lambda: _default_events_reader(repo))
@@ -3116,14 +3710,16 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
         ctrl = read_control_state(repo=repo, state_dir=state_dir,
                                   held_mods_path=os.path.join(repo, HELD_MODS_REL),
                                   door_cmd=door_cmd, now=now)
+    except ImportError as exc:
+        return report_pass_start_failure(
+            repo, state_dir, now, "import_error",
+            "pass start failed (import error): %s" % exc, coord_pub, printer, slots=slot_map_idle,
+        )
     except ControlReplicaError as exc:
-        msg = "control replica unreadable: %s" % exc
-        write_status(repo, now, ticket_in_hand=None, claims_records=read_claims(claims_path),
-                     waiting_for_conductor=[msg], slots=slot_map_idle)
-        _write_where(state_dir, {"state": "control_unreadable", "time": fmt_pacific(now),
-                                 "ticket_in_hand": None, "why": msg})
-        printer("gemini-worker: %s" % msg)
-        return {"action": "control_unreadable", "message": str(exc)}
+        return report_pass_start_failure(
+            repo, state_dir, now, "control_unreadable",
+            "control replica unreadable: %s" % exc, coord_pub, printer, slots=slot_map_idle,
+        )
     if ctrl.get("warning"):
         write_status(repo, now, ticket_in_hand=None, claims_records=read_claims(claims_path),
                      waiting_for_conductor=[ctrl["warning"]], slots=slot_map_idle)
@@ -3139,7 +3735,26 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     advancing_mods = ctrl["advancing_mods"]
     modset = ms_reader() if advancing_mods is not None else None
 
+    sw = check_stop_worker(repo, now, state_dir=state_dir, events_loader=ev_reader)
+    if sw["invalid"]:
+        return report_pass_start_failure(
+            repo, state_dir, now, "stop_worker_invalid",
+            "pass start failed (invalid STOP_WORKER): %s" % sw["invalid"], coord_pub, printer, slots=slot_map_idle,
+        )
+    if sw["active"]:
+        order = sw["order"]
+        sw_line = "whole-worker stop active (%s): %s; ends %s" % (STOP_WORKER_REL, order["reason"], order["ends_text"])
+        out_sw = report_pass_start_failure(
+            repo, state_dir, now, "worker_stopped", sw_line, coord_pub, printer, slots=slot_map_idle,
+            commit_subject="gemini-worker: whole-worker stop active",
+        )
+        out_sw["order"] = order
+        return out_sw
+
+    _clear_start_fault_marker(state_dir)
+
     events = ev_reader()
+    stopped_tickets = stopped_ticket_map(repo, state_dir=state_dir)
     if kept:
         world = replay_events(events)
         for folder, pending in kept:
@@ -3174,9 +3789,11 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     claims = read_claims(claims_path)
     sel = select_marked_tickets(events, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
                                 now=now, prose_reader=lambda tid: read_item_prose(repo, tid),
-                                advancing_mods=advancing_mods, modset=modset)
+                                advancing_mods=advancing_mods, modset=modset,
+                                stopped_tickets=stopped_tickets)
     wj_sel = select_whole_jobs(repo, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
-                               advancing_mods=advancing_mods, modset=modset)
+                               advancing_mods=advancing_mods, modset=modset,
+                               stopped_tickets=stopped_tickets)
 
     handed_back_list = []
     if sel["hand_backs"] or wj_sel["hand_backs"]:
@@ -3219,7 +3836,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     if not sel["eligible"] and not wj_sel["eligible"]:
         unmarked_sel = select_unmarked_checked_tickets(
             events, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
-            modset=ms_reader(), now=now, advancing_mods=advancing_mods, prose_reader=lambda tid: read_item_prose(repo, tid),
+            modset=ms_reader(), now=now, advancing_mods=advancing_mods,
+            prose_reader=lambda tid: read_item_prose(repo, tid), stopped_tickets=stopped_tickets,
         )
 
     if not sel["eligible"] and not wj_sel["eligible"] and not unmarked_sel["eligible"]:
@@ -3323,8 +3941,10 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                                                       door_cmd=door_cmd, now=now_fn())
                     except ControlReplicaError as exc:
                         ctrl_err = "control replica unreadable: %s" % exc
-                        write_status(repo, now_fn(), ticket_in_hand=None, claims_records=cur_claims,
-                                     waiting_for_conductor=[ctrl_err], slots=slot_status_snapshot())
+                        report_pass_start_failure(
+                            repo, state_dir, now_fn(), "control_unreadable", ctrl_err,
+                            coord_pub, printer, slots=slot_status_snapshot(),
+                        )
                         errors.append((slot_id, ctrl_err))
                         return None
                     stop_line = store_stop_line(cur_ctrl)
@@ -3332,18 +3952,22 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                         write_status(repo, now_fn(), ticket_in_hand=None, claims_records=cur_claims,
                                      waiting_for_conductor=[stop_line], slots=slot_status_snapshot())
                         return None
+                    cur_now = now_fn()
+                    cur_sw = check_stop_worker(repo, cur_now, state_dir=state_dir, events_loader=lambda: cur_events)
+                    if cur_sw["invalid"] or cur_sw["active"]:
+                        return None
+                    cur_stopped = stopped_ticket_map(repo, state_dir=state_dir)
                     hm = cur_ctrl["held_mods"]
                     adv = cur_ctrl["advancing_mods"]
                     cur_ms = ms_reader() if adv is not None else None
-                    cur_now = now_fn()
 
                     cur_marked = select_marked_tickets(
                         cur_events, cur_claims, hands_off_globs=ho_globs, held_mods=hm,
                         now=cur_now, prose_reader=lambda tid: read_item_prose(repo, tid),
-                        advancing_mods=adv, modset=cur_ms,
+                        advancing_mods=adv, modset=cur_ms, stopped_tickets=cur_stopped,
                     )
                     cur_wj = select_whole_jobs(repo, cur_claims, hands_off_globs=ho_globs, held_mods=hm,
-                                               advancing_mods=adv, modset=cur_ms)
+                                               advancing_mods=adv, modset=cur_ms, stopped_tickets=cur_stopped)
                     avail_marked = [it for it in cur_marked["eligible"]
                                     if it.id not in in_flight_tickets and it.id not in done_in_pass]
                     avail_wj = [j for j in cur_wj["eligible"]
@@ -3352,7 +3976,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                     if not avail_marked and not avail_wj:
                         cur_unmarked = select_unmarked_checked_tickets(
                             cur_events, cur_claims, hands_off_globs=ho_globs, held_mods=hm,
-                            modset=ms_reader(), now=cur_now, advancing_mods=adv, prose_reader=lambda tid: read_item_prose(repo, tid),
+                            modset=ms_reader(), now=cur_now, advancing_mods=adv,
+                            prose_reader=lambda tid: read_item_prose(repo, tid), stopped_tickets=cur_stopped,
                         )
 
                     # Priority: marked gemini tickets -> committed whole jobs -> unmarked checked tickets
@@ -3453,11 +4078,16 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                 if not ok_ss:
                     raise RuntimeError("slot sync failed: %s" % ss_out)
 
-                run_sess = session_runner or (
-                    lambda p, m, c, s, timeout=session_timeout: invoke_agy_session(
-                        p, m, c, s, agy_bin=agy_bin, timeout=timeout
-                    )
-                )
+                _bookkeeping_rel = (CLAIMS_REL, STATUS_REL, LOG_REL, STOP_REL, STOP_TICKET_REL, STOP_WORKER_REL)
+
+                def _slot_stop_match(aliases):
+                    why_s, ord_s = ticket_stop_match(aliases, repo, state_dir=state_dir, in_hand=True)
+                    if why_s:
+                        return why_s, ord_s
+                    if slot_repo != repo:
+                        return ticket_stop_match(aliases, slot_repo, state_dir=state_dir, in_hand=True)
+                    return None, None
+
                 chg_fn = changed_files_reader or (lambda: default_changed_files(slot_repo))
                 rev_fn = reverter or (lambda ps: default_revert_files(slot_repo, ps))
 
@@ -3465,6 +4095,13 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                     job_info = w_obj
                     job_name = job_info["name"]
                     rel_dir = job_info["rel_dir"]
+                    wj_aliases = [w_key, job_info["item_id"], job_name]
+                    run_sess = session_runner or (
+                        lambda p, m, c, s, timeout=session_timeout: invoke_agy_session(
+                            p, m, c, s, agy_bin=agy_bin, timeout=timeout,
+                            stop_check=lambda: _slot_stop_match(wj_aliases)[0],
+                        )
+                    )
                     job_ho = read_hands_off(os.path.join(slot_repo, HANDS_OFF_REL), ticket_id=job_info["item_id"])
                     job_model = whole_job_model(Path(slot_repo, rel_dir), model_name)
                     brief = build_whole_job_prompt(job_info, slot_repo, hands_off_globs=job_ho,
@@ -3486,7 +4123,31 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                         timed_out = True
                         sess_res = {"rc": 124, "answer": ""}
 
-                    changed = [p for p in chg_fn() if p not in (CLAIMS_REL, STATUS_REL, LOG_REL)]
+                    changed = [p for p in chg_fn() if p not in _bookkeeping_rel]
+                    wj_stop_why, wj_stop_order = _slot_stop_match(wj_aliases)
+                    if sess_res.get("stopped") or wj_stop_why:
+                        why_st = wj_stop_why or sess_res.get("stop_reason") or "stop order"
+                        if changed:
+                            rev_fn(changed)
+                        if wj_stop_order is not None:
+                            mark_stop_ticket_honored(state_dir, wj_stop_order, w_key)
+
+                        def _mark_wj_stopped():
+                            end_now = now_fn()
+                            rec_rel = write_whole_job_receipt(repo, job_name, "stopped",
+                                                              started_at=started_at, ended_at=end_now, why=why_st)
+                            append_claim_end(claims_path, ticket=w_key, machine=machine, claim_id=claim_id,
+                                             now=end_now, outcome="stopped", reason="stop order: %s" % why_st,
+                                             sha=None, log_lines_delta=0)
+                            snap = slot_status_snapshot()
+                            snap[slot_id] = None
+                            write_status(repo, end_now, ticket_in_hand=None,
+                                         claims_records=read_claims(claims_path), slots=snap)
+                            return [CLAIMS_REL, STATUS_REL, rec_rel]
+
+                        publish_bookkeeping("gemini-worker: stopped whole job %s (%s)" % (job_name, why_st), _mark_wj_stopped)
+                        outcome = {"slot": slot_id, "ticket": w_key, "action": "ticket_stopped", "reason": why_st}
+                        continue
                     if timed_out:
                         if changed:
                             rev_fn(changed)
@@ -3652,6 +4313,12 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
 
                 # Standard marked or unmarked checked ticket flow
                 it = w_obj
+                run_sess = session_runner or (
+                    lambda p, m, c, s, timeout=session_timeout: invoke_agy_session(
+                        p, m, c, s, agy_bin=agy_bin, timeout=timeout,
+                        stop_check=lambda: _slot_stop_match([it.id])[0],
+                    )
+                )
                 pre_v, _pre_o = eff_fn(it.effect, slot_repo)
                 if pre_v == "holds":
                     def _mark_already():
@@ -3692,7 +4359,31 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                     timed_out = True
                     sess_res = {"rc": 124, "answer": ""}
 
-                changed = [p for p in chg_fn() if p not in (CLAIMS_REL, STATUS_REL, LOG_REL)]
+                changed = [p for p in chg_fn() if p not in _bookkeeping_rel]
+                t_stop_why, t_stop_order = _slot_stop_match([it.id])
+                if sess_res.get("stopped") or t_stop_why:
+                    why_st = t_stop_why or sess_res.get("stop_reason") or "stop order"
+                    if changed:
+                        rev_fn(changed)
+                    if t_stop_order is not None:
+                        mark_stop_ticket_honored(state_dir, t_stop_order, it.id)
+                    log_delta = max(0, count_log_lines(slot_repo) - log_before)
+
+                    def _mark_t_stopped():
+                        end_now = now_fn()
+                        append_claim_end(claims_path, ticket=it.id, machine=machine, claim_id=claim_id,
+                                         now=end_now, outcome="stopped", reason="stop order: %s" % why_st,
+                                         sha=None, log_lines_delta=log_delta,
+                                         ticket_event_ts=latest_ticket_event_ts(events, it.id))
+                        snap = slot_status_snapshot()
+                        snap[slot_id] = None
+                        write_status(repo, end_now, ticket_in_hand=None,
+                                     claims_records=read_claims(claims_path), slots=snap)
+                        return [CLAIMS_REL, STATUS_REL]
+
+                    publish_bookkeeping("gemini-worker: stopped %s (%s)" % (it.id, why_st), _mark_t_stopped)
+                    outcome = {"slot": slot_id, "ticket": it.id, "action": "ticket_stopped", "reason": why_st}
+                    continue
 
                 if timed_out:
                     if changed:
@@ -3889,6 +4580,23 @@ def main(argv=None):
         sp.add_argument("--repo", dest="sub_repo", default=None)
         sp.add_argument("--poll-minutes", dest="sub_poll_minutes", type=float, default=None)
         sp.add_argument("--slots", dest="sub_slots", type=int, default=None)
+    sp_st = sub.add_parser("stop-ticket")
+    sp_st.add_argument("--repo", dest="sub_repo", default=None)
+    sp_st.add_argument("--poll-minutes", dest="sub_poll_minutes", type=float, default=None)
+    sp_st.add_argument("--slots", dest="sub_slots", type=int, default=None)
+    sp_st.add_argument("--ticket", default=None, help="Ticket ID to stop (defaults to ticket currently in hand)")
+    sp_st.add_argument("--reason", default="stop order")
+    sp_st.add_argument("--state-dir", default=None, help="Write to state_dir/STOP_TICKET instead of repo STOP_TICKET")
+    sp_sw = sub.add_parser("stop-worker")
+    sp_sw.add_argument("--repo", dest="sub_repo", default=None)
+    sp_sw.add_argument("--poll-minutes", dest="sub_poll_minutes", type=float, default=None)
+    sp_sw.add_argument("--slots", dest="sub_slots", type=int, default=None)
+    sp_sw.add_argument("--reason", default="")
+    sp_sw.add_argument("--until", default=None, help="ISO-8601 timestamp when the whole-worker stop ends")
+    sp_sw.add_argument("--until-ticket-closed", default=None, help="Ticket ID whose close ends the whole-worker stop")
+    sp_sw.add_argument("--until-commit", default=None, help="Commit SHA on HEAD that ends the whole-worker stop")
+    sp_sw.add_argument("--ends", default=None, help="Explicit manual end condition (until_removed)")
+    sp_sw.add_argument("--state-dir", default=None, help="Write to state_dir/STOP_WORKER instead of repo STOP_WORKER")
     a = ap.parse_args(argv)
 
     repo = os.path.abspath(a.sub_repo or a.repo or REPO)
@@ -3896,6 +4604,25 @@ def main(argv=None):
                     else (a.poll_minutes if a.poll_minutes is not None else IDLE_POLL_S / 60.0))
     slot_arg = a.sub_slots if a.sub_slots is not None else a.slots
     slot_count = resolve_slots(slots=slot_arg)
+    if a.cmd == "stop-ticket":
+        dest = (os.path.join(validate_state_dir(a.state_dir, repo=repo), "STOP_TICKET")
+                if a.state_dir else os.path.join(repo, STOP_TICKET_REL))
+        written = write_stop_ticket(dest, ticket=a.ticket, reason=a.reason)
+        print("STOP_TICKET written: %s (worker stays loaded)" % written, flush=True)
+        return 0
+    if a.cmd == "stop-worker":
+        dest = (os.path.join(validate_state_dir(a.state_dir, repo=repo), "STOP_WORKER")
+                if a.state_dir else os.path.join(repo, STOP_WORKER_REL))
+        try:
+            written = write_stop_worker(
+                dest, reason=a.reason, until=a.until,
+                until_ticket_closed=a.until_ticket_closed, until_commit=a.until_commit, ends=a.ends,
+            )
+        except ValueError as exc:
+            print("REFUSED stop-worker: %s" % exc, file=sys.stderr, flush=True)
+            return 2
+        print("STOP_WORKER written: %s (worker stays loaded until end condition)" % written, flush=True)
+        return 0
     if a.cmd == "door-ping":
         ok_p, out_p = door_ping()
         print(out_p, flush=True)
@@ -3920,8 +4647,16 @@ def main(argv=None):
         if ok_s:
             try:
                 state_dir = validate_state_dir(agent_storage_root(repo=repo), repo=repo)
-                read_control_state(repo, state_dir=state_dir, held_mods_path=os.path.join(repo, HELD_MODS_REL))
-            except (ControlReplicaError, OSError, ValueError, RuntimeError) as exc:
+                sw = check_stop_worker(repo, time.time(), state_dir=state_dir,
+                                       events_loader=lambda: _default_events_reader(repo))
+                if sw["invalid"]:
+                    ok_s, msg_s = False, "invalid STOP_WORKER order: %s" % sw["invalid"]
+                elif sw["active"]:
+                    ok_s, msg_s = False, "whole-worker stop active (%s; ends %s)" % (
+                        sw["order"]["reason"], sw["order"]["ends_text"])
+                if ok_s:
+                    read_control_state(repo, state_dir=state_dir, held_mods_path=os.path.join(repo, HELD_MODS_REL))
+            except (ControlReplicaError, ImportError, OSError, ValueError, RuntimeError) as exc:
                 ok_s, msg_s = False, "could not read owner holds: %s" % exc
         write_whole_job_room(repo, now=time.time(), ready=ok_s, why=(None if ok_s else msg_s))
         ok_p, out_p, sha_p = default_publish(repo, "gemini-worker: publish Work Desktop whole_job_room.json", [ROOM_REL])

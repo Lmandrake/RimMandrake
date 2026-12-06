@@ -1681,6 +1681,21 @@ def t_unmarked_selector_skips_owed_routed_and_list_effect_closed_tickets():
     assert "RIMMANDRAKE_ROUTED_CONDUCTOR" in skipped2 and "conductor" in skipped2["RIMMANDRAKE_ROUTED_CONDUCTOR"].lower(), skipped2
 
 
+def t_ticket_stop_order_ends_only_ticket_in_hand_and_worker_takes_next():
+    import selftest_gemini_worker_resume as RS
+    RS.t_ticket_stop_order_ends_only_ticket_in_hand_and_worker_takes_next()
+
+
+def t_whole_worker_stop_order_is_named_says_when_it_ends_and_resumes():
+    import selftest_gemini_worker_resume as RS
+    RS.t_whole_worker_stop_order_is_named_says_when_it_ends_and_resumes()
+
+
+def t_pass_start_failure_writes_one_line_in_status_and_lands_it():
+    import selftest_gemini_worker_resume as RS
+    RS.t_pass_start_failure_writes_one_line_in_status_and_lands_it()
+
+
 def main():
     tests = (
         t_marked_ticket_selector_picks_only_eligible_gemini_offline_work,
@@ -1726,6 +1741,9 @@ def main():
         t_hand_back_pass_continues_to_unmarked_checked_ticket_from_offer,
         t_hand_back_publish_refusal_clears_unpushed_commit,
         t_unmarked_selector_skips_owed_routed_and_list_effect_closed_tickets,
+        t_ticket_stop_order_ends_only_ticket_in_hand_and_worker_takes_next,
+        t_whole_worker_stop_order_is_named_says_when_it_ends_and_resumes,
+        t_pass_start_failure_writes_one_line_in_status_and_lands_it,
     )
     bad = 0
     for fn in tests:
