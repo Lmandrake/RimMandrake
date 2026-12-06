@@ -13915,3 +13915,4 @@
 {"seat":"RUNNER","event":"note","id":"OPS_MATURATION_MOD_PAUSED_FYEB_TQUY","text":"ops_watch: cleared at 2026-12-06T18:34:38Z (maturation.paused now 0)","ts":"2026-12-06T18:35:00Z","tsn":1796582100553010020}
 {"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"broken","detail":"Ops alarm TIMER_FAILED: timers.failed_units = 1 failed user units (MEASURED), line > 0","ts":"2026-12-06T18:37:51Z","tsn":1796582271645629018}
 {"seat":"RUNNER","event":"raise","id":"OPS_TIMER_REPAIR_PRXC_XKGA","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-06T18:38:04Z","tsn":1796582284878224721}
+{"seat":"RUNNER","event":"note","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_9730018B","text":"ops_watch: cleared at 2026-12-06T18:45:49+00:00: src/RimMandrake/rimflow/selftest_launch_wait_and_deploy.py read green on the tip check at origin/main ae2c72b5607b","ts":"2026-12-06T18:45:54Z","tsn":1796582754867060106}
