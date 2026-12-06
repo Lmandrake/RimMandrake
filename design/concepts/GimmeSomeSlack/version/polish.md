@@ -23,6 +23,10 @@ Lines written after that change:
 - **Battery charge bar, 2026-11-24**: vanilla's yellow charge bar covers each look's gauge window (capture
   st34_battery_four_looks.png in the close-out showings folder); it reads as the battery's meter.
   **Taken into 0.3.0 (2026-11-30) as art work that adds no bar:** the painted gauge window lined up with the charge bar.
+  risk: his words of 2026-12-04 (OWNER:1796525677039980973) call the vanilla bar itself horrible and put its re-think in
+  Machine Looks. A redraw that fits the pictures to the vanilla bar may be thrown away when Machine Looks replaces the bar.
+  Hold the gauge-window half of this pass until the Machine Looks design settles the indicator
+  (`design/concepts/MachineLooks/record.json`, contradiction c_indicator_two_plans). The Modern depth half is not touched.
 - **Art judge, 2026-11-24**: the Modern battery's north end face is a little shallower than its east front face; not visible at play
   zoom (infrastructure/state/delegated/2026-11-24/GSS_Close_Battery_SwitchUnlit.json).
   **Taken into 0.3.0 (2026-11-30) as art work that adds no bar**, with the gauge window above (one art pass on the battery).
