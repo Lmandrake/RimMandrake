@@ -103,7 +103,6 @@
       <nameGenerator>RSW_SWAnimalNamerMale</nameGenerator>
       <nameGeneratorFemale>RSW_SWAnimalNamerFemale</nameGeneratorFemale>
       <nameOnTameChance>1</nameOnTameChance>
-      <nuzzleMtbHours>48</nuzzleMtbHours>
       <lifeExpectancy>100</lifeExpectancy>
       <trainability>Advanced</trainability>
       <leatherDef>RSW_Leather_KraytDragon</leatherDef>
