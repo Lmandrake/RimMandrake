@@ -243,10 +243,24 @@ def t_a_closing_game_is_waited_on_by_pid(fx):
     closed 03:45:42 PST, 2026-11-22), then read the closing game's owner, got an unreadable command line for pid 15352,
     and refused "game a could not be stopped for the deploy: Blind". The wait after our own stop reads the stopped pids."""
     fx.plan(drift("~  Biomes/Pyrelands/Assemblies/FireEcologyHook.dll"), after=SYNC)
-    g = ExitingGame(up=True)
+    class ObservedExit(ExitingGame):
+        calls_at_exit = None
+
+        def alive(self, pids):
+            living = super().alive(pids)
+            if self.stopped and 4242 in pids and not living and self.calls_at_exit is None:
+                self.calls_at_exit = fx.plan_calls()
+            return living
+
+    g = ObservedExit(up=True)
     r = M.launch_mod(fx.root, P, 20, ST.ITEM, seat="BENCH", bridge=lambda p, s, game="a": (True, "free"),
                      companion=lambda game="a": (True, "fresh"), game="a", game_ops=g)
     stops = [x for x in g.log if x[0] == "stop"]
+    calls = fx.plan_calls()
+    apply_at = next((i for i, call in enumerate(calls) if "--apply" in call.split()), None)
+    check(apply_at is not None and g.calls_at_exit is not None and len(g.calls_at_exit) <= apply_at,
+          "a-closing-game-is-waited-on-by-pid: PID 4242 is observed gone before --apply "
+          "(plan calls at exit %s, all calls %s)" % (g.calls_at_exit, calls))
     check(r[0] == 0 and r[2] and len(fx.launched()) == 1 and stops == [("stop", "a", False)] and g.up,
           "a-closing-game-is-waited-on-by-pid: a stopped game whose command line reads empty while it closes is waited "
           "on by its pid, not refused as Blind; one plain stop, the deploy, the game up, the visit launched (stops %s, "
