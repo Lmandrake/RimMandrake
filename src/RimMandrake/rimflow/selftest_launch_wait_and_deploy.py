@@ -622,6 +622,7 @@ def t_the_real_repair_lock_takes_and_frees_this_process(fx):
     os.environ["RIMFLOW_DRIVER_LOCK"] = path
     os.environ.pop("RM_GAME_INSTANCE", None)
     os.environ.pop("RM_HOST_GUARD_GEN", None)
+    os.environ.pop("RM_DRIVER_PID", None)   # a helper's launcher exports its own: "freed" must read this test's release only
     sleeper = None
     try:
         st, txt, release = M._repair_lock("a", "selftest repair", "BENCH")
