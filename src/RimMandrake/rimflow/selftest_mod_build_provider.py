@@ -23,6 +23,8 @@ os.environ["RM_UNDER_SELFTEST"] = "1"
 
 import control as C  # noqa: E402
 import control_settings as S  # noqa: E402
+import detached_helper as DH  # noqa: E402
+import left_open_continue as LOC  # noqa: E402
 import maturation as M  # noqa: E402
 import maturation_dispatch as MD  # noqa: E402
 import maturation_now as MN  # noqa: E402
@@ -566,6 +568,170 @@ def t_map_by_mod_with_default_resolves_per_mod():
         cleanup_env(root, saved)
 
 
+def t_ignition_one_bars_launch_paths_obey_build_provider():
+    """Replay the 2026-12-06 04:38-04:42 AM PST Ignition 1-bar failure path and every Stage 3 builder launch path
+    under mod_pipeline.build_provider = gemini: 0 Claude launches, whole-job sends on tick/cert/pilot paths,
+    control.admit/condition and left_open_continue refusal of Claude Stage 3 builders, and stale-runner warning in
+    ./pipe why Ignition."""
+    root, db, sd, clog, saved = make_env()
+    try:
+        # Clone FlowWorks fixture into isolated Ignition concept dir so Ignition runs offline without live repo reads.
+        shutil.copytree(os.path.join(root, "design", "concepts", "FlowWorks"),
+                        os.path.join(root, "design", "concepts", "Ignition"))
+        os.environ["RM_CONTROL_MODS"] = "FlowWorks,Pyrelands,ExplosiveKnockback,Ignition"
+        S.set_values({"mod_pipeline.advancing": ["Ignition", "FlowWorks", "Pyrelands", "ExplosiveKnockback"]},
+                     "include Ignition for replay", p=db)
+
+        # 1. Replay ct_000697 (Ignition off) -> ct_000707 (build_provider=gemini) -> ct_000708 (Ignition on) -> tick
+        C.switch("mod:Ignition", True, "ct_000697 replay: moving Ignition build to Gemini", p=db, now=CLOCK - 30)
+        S.set_values({"mod_pipeline.build_provider": "gemini"}, "ct_000707 replay: build_provider=gemini", p=db)
+        C.switch("mod:Ignition", False, "ct_000708 replay: Ignition on after build_provider=gemini", p=db, now=CLOCK)
+        base, world, fx, run_tick = make_harness(root, sd, clog, mods=("Ignition",), autonomy=True)
+        world["override_refused"]["Ignition"] = {
+            "stage": "offline_build", "version": "0.2.0", "owed": "build",
+            "refused_bars": ["each_effect_once"], "other_refusals": [], "build_refusals": [],
+        }
+        world["account"] = (False, "Claude account held during Ignition replay")
+        rd = run_tick(apply=True, at=5)
+        row = rd["mods"]["Ignition"]
+        ok(len(world["whole_sends"]) == 1 and len(world["claude_launches"]) == 0
+           and row.get("decision") == "launched"
+           and world["filed"][0]["item"] == "RIMMANDRAKE_AUTOBUILD_IGNITION_ONE_BARS_LEFT"
+           and world["filed"][0]["provider"] == "gemini",
+           "ignition_one_bars tick replay sends 1 gemini whole job and 0 Claude builders (whole=%d claude=%d dec=%r filed=%r)"
+           % (len(world["whole_sends"]), len(world["claude_launches"]), row.get("decision"), world["filed"]))
+
+        # 2. Exact rm-detached-bench-rimmandrake-autobuild-ignition-one-bars-1796560795 spec through control.admit,
+        # control.condition (mid-tick race), and left_open_continue.gate_why
+        ign_rec = {
+            "unit": "rm-detached-bench-rimmandrake-autobuild-ignition-one-bars-1796560795",
+            "item": "RIMMANDRAKE_AUTOBUILD_IGNITION_ONE_BARS_LEFT",
+            "model": "opus", "seat": "BENCH",
+            "env": {
+                "RM_CONTROL_MOD": "Ignition", "RM_CONTROL_STAGE": "offline_build",
+                "RM_MODLEDGER_TOKEN": "18", "RM_MODLEDGER_WRITER": "HOLDER.run-1796560662",
+                "RM_REPORT_CARDS": "1",
+            },
+        }
+        ign_spec = DH.control_spec(ign_rec, ign_rec["unit"], ign_rec["item"], ign_rec["model"], ign_rec["seat"])
+        adm = C.admit(ign_spec, p=db, now=CLOCK + 10)
+        ok(not adm["ok"] and "gemini" in str(adm.get("why") or "").lower(),
+           "control.admit refuses Claude Ignition Stage 3 builder when build_provider=gemini (got %r)" % (adm,))
+
+        gname, gwhy = LOC.gate_why(ign_rec, ign_rec["item"], gates={
+            "voided": lambda u: False, "held": lambda m: None, "paused": lambda m: None,
+            "not_advancing": lambda m: None, "blocked": lambda sp: C.blocked(sp, p=db, now=CLOCK + 11),
+        })
+        ok(gname == "blocked" and "gemini" in str(gwhy or "").lower(),
+           "left_open_continue refuses to continue Claude Stage 3 builder when build_provider=gemini (got %r, %r)"
+           % (gname, gwhy))
+
+        # Mid-tick race: admitted while unset, then build_provider flips to gemini before systemd runs condition()
+        S.set_values({"mod_pipeline.build_provider": None}, "race test: unset before admit", p=db)
+        race_spec = dict(ign_spec, unit="rm-detached-bench-rimmandrake-autobuild-ignition-one-bars-race")
+        adm_pre = C.admit(race_spec, p=db, now=CLOCK + 12)
+        S.set_values({"mod_pipeline.build_provider": "gemini"}, "race test: gemini before start", p=db)
+        cond_rc, cond_line = C.condition(adm_pre["run"], p=db, now=CLOCK + 13)
+        ok(adm_pre["ok"] and cond_rc == 1 and "gemini" in cond_line.lower(),
+           "control.condition refuses Claude Stage 3 builder if build_provider became gemini after admit (rc=%r line=%r)"
+           % (cond_rc, cond_line))
+
+        # Non-builder runs (steward at offline_build, judge at blind_challenge) still pass admission under gemini
+        stew_rec = {"unit": "rm-detached-bench-steward-ign", "item": "RIMMANDRAKE_STEWARD_IGNITION_TEST",
+                    "model": "opus", "seat": "BENCH",
+                    "env": {"RM_CONTROL_MOD": "Ignition", "RM_CONTROL_STAGE": "offline_build",
+                            "RM_CONTROL_ROLE": "steward"}}
+        stew_adm = C.admit(DH.control_spec(stew_rec, stew_rec["unit"], stew_rec["item"], "opus", "BENCH"),
+                           p=db, now=CLOCK + 14)
+        judge_rec = {"unit": "rm-detached-bench-judge-ign", "item": "RIMMANDRAKE_BLIND_IGNITION_CYCLE_ONE",
+                     "model": "opus", "seat": "BENCH",
+                     "env": {"RM_CONTROL_MOD": "Ignition", "RM_CONTROL_STAGE": "blind_challenge"}}
+        judge_adm = C.admit(DH.control_spec(judge_rec, judge_rec["unit"], judge_rec["item"], "opus", "BENCH"),
+                            p=db, now=CLOCK + 15)
+        ok(stew_adm["ok"] and judge_adm["ok"],
+           "stewards and judging stages are still admitted with build_provider=gemini (stew=%r judge=%r)"
+           % (stew_adm.get("ok"), judge_adm.get("ok")))
+
+        # 3. ./pipe why Ignition flags stale runner clone code overlaid before build_provider (98858597575f)
+        stale_clone = os.path.join(root, "stale_dispatch")
+        os.makedirs(os.path.join(stale_clone, "src", "RimMandrake", "rimflow"), exist_ok=True)
+        os.makedirs(os.path.join(stale_clone, ".git"), exist_ok=True)
+        Path(os.path.join(stale_clone, "src", "RimMandrake", "rimflow", "maturation_dispatch.py")).write_text(
+            "# old maturation_dispatch without build provider support\n", encoding="utf-8")
+        Path(os.path.join(stale_clone, ".git", "rm-verified-overlay.json")).write_text(
+            json.dumps({"pointer": "98858597575fa20a7951af5e9697e5f624c5e027"}), encoding="utf-8")
+        with patch.object(C, "DISPATCH_ROOT", stale_clone), patch.object(C, "is_live", lambda p=None: True):
+            why_stale = C.why("Ignition", p=db, now=CLOCK + 16)
+        ok("not active" in why_stale.lower() and "98858597575f" in why_stale,
+           "./pipe why Ignition warns when live dispatch clone runs pre-build_provider code (got %r)" % why_stale)
+
+        fresh_clone = os.path.join(root, "fresh_dispatch")
+        os.makedirs(os.path.join(fresh_clone, "src", "RimMandrake", "rimflow"), exist_ok=True)
+        Path(os.path.join(fresh_clone, "src", "RimMandrake", "rimflow", "maturation_dispatch.py")).write_text(
+            'BUILD_PROVIDER_SETTING = "mod_pipeline.build_provider"\n', encoding="utf-8")
+        with patch.object(C, "DISPATCH_ROOT", fresh_clone), patch.object(C, "is_live", lambda p=None: True):
+            why_fresh = C.why("Ignition", p=db, now=CLOCK + 17)
+        ok("build provider: gemini" in why_fresh.lower() and "not active" not in why_fresh.lower(),
+           "./pipe why Ignition prints clean build provider when dispatch clone holds it (got %r)" % why_fresh)
+
+        # 4. Stage 3 certificate red decider (cert_red_decide + cert_launch) routes to gemini whole job, 0 Claude
+        # (even when Claude's account gate is open, AND also when Claude's account gate is held!)
+        shutil.rmtree(sd, ignore_errors=True)
+        os.makedirs(sd, exist_ok=True)
+        base_c, world_c, fx_c, run_tick_c = make_harness(root, sd, clog, mods=("Ignition",), autonomy=False)
+        brief_claude_calls = []
+        fx_c["launch_brief"] = lambda *a, **k: (brief_claude_calls.append((a, k)) or (0, "DETACHED fake-cert", "fake-cert"))
+        fx_c["pilot"] = lambda r, m: False
+        fx_c["ended"] = lambda ids: set()
+        world_c["override_refused"]["Ignition"] = {
+            "stage": "offline_build", "version": "0.2.0", "owed": "certificate",
+            "refused_bars": [], "other_refusals": [], "built": {"ok": True},
+            "certificate": {"ok": False, "rows": [
+                {"status": "REFUSED", "clause": "green", "test": "T_HANDOFF_CENSUS_OFFLINE",
+                 "bar": "each_effect_once"},
+            ]},
+        }
+        rd_c = run_tick_c(apply=True, at=20)
+        ok(len(world_c["whole_sends"]) == 1 and len(brief_claude_calls) == 0 and len(world_c["claude_launches"]) == 0
+           and rd_c["mods"]["Ignition"].get("decision") == "launched"
+           and "T_HANDOFF_CENSUS_OFFLINE" in world_c["whole_sends"][0]["brief"]
+           and world_c["filed"][0]["provider"] == "gemini",
+           "cert_red_decide/cert_launch sends 1 gemini whole job and 0 Claude builders (whole=%d brief=%d claude=%d dec=%r)"
+           % (len(world_c["whole_sends"]), len(brief_claude_calls), len(world_c["claude_launches"]),
+              rd_c["mods"]["Ignition"].get("decision")))
+
+        # 5. maturation_dispatch.pilot_launch and maturation.launch_mod at Stage 3 obey build_provider=gemini
+        shutil.rmtree(sd, ignore_errors=True)
+        os.makedirs(sd, exist_ok=True)
+        pilot_claude, pilot_whole = [], []
+        pfx = {
+            "ready": lambda r, m: (True, "ready"),
+            "launch": lambda *a, **k: (pilot_claude.append((a, k)) or (0, "DETACHED fake-pilot", "fake-pilot")),
+            "whole_send": lambda item, prov, brief="", **k: (
+                pilot_whole.append({"item": item, "provider": prov, "brief": brief})
+                or {"item": item, "decision": "queued", "unit": "rm-gemini-job-pilot01", "host": "Archmagi",
+                    "attempt": item + "-01", "why": "Archmagi has room"}),
+            "whole_room": lambda host, prov: {"load": 1.0, "cores": 14, "why": None},
+            "host_switch": lambda host: None,
+        }
+        with patch.object(MD.modledger, "config", lambda: {"pilot_mods": ["Ignition"]}):
+            prc, ptext = MD.pilot_launch(root, base_c, "Ignition", "test pilot_launch under gemini",
+                                         item="RIMMANDRAKE_AUTOBUILD_IGNITION_ONE_BARS_LEFT", fx=pfx, now=CLOCK + 30)
+        ok(prc == 0 and len(pilot_whole) == 1 and len(pilot_claude) == 0
+           and pilot_whole[0]["provider"] == "gemini",
+           "pilot_launch at Stage 3 sends 1 gemini whole job and 0 Claude builders (rc=%r whole=%d claude=%d text=%r)"
+           % (prc, len(pilot_whole), len(pilot_claude), ptext))
+
+        lmod_calls = []
+        lrc, ltext, lunit = M.launch_mod(root, "Ignition", 50.0, "RIMMANDRAKE_AUTOBUILD_IGNITION_ONE_BARS_LEFT",
+                                         runner=lambda *a, **k: (lmod_calls.append(a) or subprocess.CompletedProcess(a, 0, "", "")))
+        ok(lrc == 2 and lunit is None and len(lmod_calls) == 0 and "gemini" in ltext.lower(),
+           "maturation.launch_mod refuses Claude Stage 3 builder when build_provider=gemini (rc=%r unit=%r calls=%d text=%r)"
+           % (lrc, lunit, len(lmod_calls), ltext))
+    finally:
+        cleanup_env(root, saved)
+
+
 def main():
     t_setting_gemini_sends_whole_job_no_claude_launch()
     t_setting_unset_or_claude_keeps_claude_launch()
@@ -576,6 +742,7 @@ def main():
     t_judging_stages_unchanged_by_build_provider()
     t_pipe_why_and_maturation_page_name_build_provider()
     t_map_by_mod_with_default_resolves_per_mod()
+    t_ignition_one_bars_launch_paths_obey_build_provider()
     print("\n%s (%d failures)" % ("PASS" if not FAILS else "FAIL", len(FAILS)))
     return 1 if FAILS else 0
 

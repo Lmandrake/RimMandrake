@@ -2,11 +2,16 @@
 
 Code: `src/RimMandrake/rimflow/control_settings.py` (declaration `mod_pipeline.build_provider`, step
 `mod-build-provider`), `src/RimMandrake/rimflow/maturation_dispatch.py` (`build_provider`, `read_build_provider`,
-`overlay_whole_jobs`, `check_provider_hosts`, Stage 3 whole-job decision, send, live/queued tracking, end reading and
-Conductor stops), `src/RimMandrake/rimflow/maturation_autonomy.py` (`whole_job_queued` wait class, no Claude steward on
-whole-job stops), `src/RimMandrake/rimflow/model.py` and `src/RimMandrake/rimflow/cli.py` (`spawn --provider`),
-`src/RimMandrake/rimflow/control.py` (`./pipe why <Mod>`), `src/RimMandrake/Utils/maturation_now.py` (Maturation page
-provider display and whole-job run placement).
+`overlay_whole_jobs`, `check_provider_hosts`, Stage 3 whole-job decision, send, live/queued tracking, end reading,
+Conductor stops, `cert_red_decide`/`cert_launch` whole-job routing, and `pilot_launch` Stage 3 routing),
+`src/RimMandrake/rimflow/maturation.py` (`launch_mod` Stage 3 refusal when `build_provider` is non-Claude),
+`src/RimMandrake/rimflow/maturation_autonomy.py` (`whole_job_queued` wait class, no Claude steward on
+whole-job stops, explicit `RM_CONTROL_ROLE` tagging for stewards/fixers),
+`src/RimMandrake/rimflow/detached_helper.py` (`control_spec` role and report-card forwarding),
+`src/RimMandrake/rimflow/model.py` and `src/RimMandrake/rimflow/cli.py` (`spawn --provider`),
+`src/RimMandrake/rimflow/control.py` (`blocking_run` admission and ExecCondition refusal of Claude Stage 3 builders
+under non-Claude `build_provider`, `./pipe why <Mod>` provider and stale-runner-code gap check),
+`src/RimMandrake/Utils/maturation_now.py` (Maturation page provider display and whole-job run placement).
 
 Tests: each promise below has a test of its name in `src/RimMandrake/rimflow/selftest_mod_build_provider.py`.
 
@@ -60,6 +65,13 @@ Anything else is outside.
   summary and mod card) name the provider that builds Stage 3 and show a live whole-job run on the mod.
 - **map-by-mod-with-default-resolves-per-mod.** `build_provider(cfg, mod)` resolves a `{mod/default: provider}` map per
   mod with fallback to `"default"` then `"claude"`, and an unreadable control store holds every advancing mod.
+- **ignition-one-bars-launch-paths-obey-build-provider.** Every path that can start a Stage 3 offline builder reads
+  `mod_pipeline.build_provider`: `decide`/`execute`, `cert_red_decide`/`cert_launch`, `pilot_launch`, `maturation.launch_mod`,
+  `control.admit`, `control.condition`, and `left_open_continue` (via `control.blocked`). With `"gemini"` (or `"codex"`),
+  replaying the Ignition 1-bar failure path (`RIMMANDRAKE_AUTOBUILD_IGNITION_ONE_BARS_LEFT`, `rm-detached-bench-rimmandrake-autobuild-ignition-one-bars-1796560795`)
+  starts zero Claude builders, sends one whole job on tick/cert/pilot paths, refuses Claude admission/start/continuation
+  while still admitting stewards and judging stages, and `./pipe why <Mod>` explicitly warns when the live dispatch
+  clone's overlaid code predates `mod_pipeline.build_provider`.
 
 ## LIMITS
 

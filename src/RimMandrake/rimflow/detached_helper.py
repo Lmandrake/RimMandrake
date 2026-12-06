@@ -2376,6 +2376,10 @@ def control_spec(rec, unit, item, model, seat):
             "game": run_game(item, cenv)}
     if cenv.get("RM_CONTROL_WORK"):
         spec["work"] = cenv["RM_CONTROL_WORK"]
+    if cenv.get("RM_CONTROL_ROLE"):
+        spec["role"] = cenv["RM_CONTROL_ROLE"]
+    if cenv.get("RM_REPORT_CARDS") == "1":
+        spec["report_cards"] = True
     if rec.get("game_mods"):
         spec["mods"] = list(rec["game_mods"])
     if rec.get("despite_off"):          # the Conductor's pass of `all` off: control admits it by its own act

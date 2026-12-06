@@ -1876,7 +1876,7 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
         if f.get("stage") == "blind_challenge":
             s.pop("owed_since", None)
             s.pop("watch", None)
-            if decide_blind(cfg, s, f, row, put, now, account, live_total, releases):
+            if decide_blind(cfg, s, f, row, put, now, account, live_total, releases, fx=fx):
                 # a zero-token rerun or a look riding beside a live builder run takes no additional run slot
                 live_total += 0 if (row.get("cert_rerun_key") or row.get("beside")) else 1
                 launches.append(mod)
@@ -1884,7 +1884,7 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
         if f.get("stage") == "in_game":
             s.pop("owed_since", None)
             s.pop("watch", None)
-            if decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge, releases, games_of):
+            if decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge, releases, games_of, fx=fx):
                 if row.get("cert_reds"):            # the offline builder on red deciders: a run slot, no game
                     live_total += 1
                 elif not row.get("cert_rerun_key"):     # a zero-token rerun takes no run slot and drives no game
@@ -2065,7 +2065,7 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
             put("held" if "hold" in (f.get("other_refusals") or []) else "blocked", "refused by %s, not build work" % what)
             continue
         if owed == "certificate":
-            got = cert_red_decide(cfg, s, f, row, put, now, account, live_total, cap if cap_ok else 0, releases)
+            got = cert_red_decide(cfg, s, f, row, put, now, account, live_total, cap if cap_ok else 0, releases, fx=fx)
             got = got or cert_rerun_decide(cfg, s, f, row, put, now)
             if got == "launch":
                 live_total += 0 if row.get("cert_rerun_key") else 1     # a zero-token rerun takes no builder slot
@@ -2270,7 +2270,7 @@ def red_seen_paid(f, since):
 
 
 def cert_red_decide(cfg, s, f, row, put, now, account, live_total, cap, releases=None, to="blind_challenge",
-                    what="the move into the blind challenge"):
+                    what="the move into the blind challenge", fx=None):
     """At the offline build waiting on its certificate, with deciders recorded red (FlowWorks, 2026-11-16 1:36 AM PST:
     "owes nothing launchable at offline_build (certificate) and has no open road-back item", reds
     T_FETCH_FALLEN_OFFLINE, T_LIQUID_COATING_OFFLINE, T_TOSS_FLAME_OFFLINE). -> "launch" (row["cert_reds"]: execute
@@ -2325,6 +2325,27 @@ def cert_red_decide(cfg, s, f, row, put, now, account, live_total, cap, releases
             "`maturation_dispatch.py clear %s --why ...` lifts it)" % (
                 why, ", ".join(sorted(set((prior.get("items") or {}).values()))) or "none filed", mod))
         return "decided"
+    prov = build_provider(cfg, mod)
+    if prov != DEFAULT_BUILD_PROVIDER:
+        avail, details = check_provider_hosts(cfg, mod, prov, fx)
+        if not avail:
+            stop_why = ("build provider %s has no room and no sign-in on any permitted host (%s); "
+                        "not falling back to Claude" % (prov, details or "no permitted host signed in"))
+            row["provider_stop"] = {"mod": mod, "provider": prov,
+                                    "key": "nosignin|%s|%s" % (mod, prov), "why": stop_why}
+            put("provider_unavailable", stop_why, stop_why)
+            return "decided"
+        if no_slot(cfg, live_total, put):
+            if row.get("decision") == "slots_full":
+                row["waits_on"] = cert_red_waits(row)
+            return "decided"
+        row["provider"] = prov
+        row["whole_job"] = True
+        put("launch", "its certificate refuses %d %s (%s) and nothing is live on it: sending to %s as a whole job%s" % (
+            len(reds), "red decider(s)" if kind == "red" else
+            "edited decider(s) on red_seen alone (no recorded red run)", ", ".join(reds), prov,
+            ", a retry after a transient fault" if retry else ""))
+        return "launch"
     spent = offline_tokens(f, s)
     row["stage_tokens"] = spent
     over, rid = ceiling_gate(cfg, s, mod, "offline_build", spent, cap, "the offline build", releases)
@@ -2622,7 +2643,9 @@ def route_support_reds(mod, reds, book, known, ended, do_file, now):
                  "make it green or retire it (filed by the certificate rerun)" % (mod, t, red.get("build")))
         why = ("delegated: maturation_dispatch.py cert-rerun; %s ran %s red (rc %s, %s) at %s and no open item owes it, "
                "measured %s" % (mod, t, red.get("rc"), red.get("last"), red.get("at"), pac(now)))
-        ok, text = do_file(name, title, why) if name else (False, "no free item name")
+        ok, text = (do_file(name, title, why, provider=row["provider"])
+                    if name and row.get("whole_job") and _takes(do_file, "provider")
+                    else do_file(name, title, why) if name else (False, "no free item name"))
         if not ok:
             routes[t] = {"item": None, "filed": False, "error": str(text)}
             continue
@@ -3173,7 +3196,9 @@ def cert_launch(root, cfg, st, row, now, fx, known, do_file):
                  "with maturation.py red-seen (filed by the Dispatch step)" % (mod, t))
         why = ("delegated: maturation_dispatch.py; the certificate refuses %s as %s with no open item owing it, "
                "measured %s" % (t, "recorded red" if kind == "red" else "red_seen alone", pac(now)))
-        ok, text = do_file(name, title, why) if name else (False, "no free item name")
+        ok, text = (do_file(name, title, why, provider=row["provider"])
+                    if name and row.get("whole_job") and _takes(do_file, "provider")
+                    else do_file(name, title, why) if name else (False, "no free item name"))
         if not ok:
             failed = text
             break
@@ -3181,6 +3206,66 @@ def cert_launch(root, cfg, st, row, now, fx, known, do_file):
         chosen[t] = name
         known.add(name) if isinstance(known, set) else None
     unit, text = None, failed
+    if not failed and row.get("whole_job"):
+        prov = row.get("provider") or build_provider(cfg, mod)
+        cap = row.get("cap") or cfg.get("cap_tokens") or 0
+        item = sorted(set(chosen.values()))[0]
+        brief = (cert_brief if kind == "red" else red_seen_brief)(mod, chosen, cap, bars, gate)
+        if "whole_send" in fx:
+            do_send = fx["whole_send"]
+        else:
+            import whole_jobs as WJ
+            do_send = WJ.send
+        try:
+            res = do_send(item, prov, brief=brief)
+        except Exception as exc:  # noqa: BLE001 - treat send error as refusal, never fall back to Claude
+            res = {"item": item, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
+        if isinstance(res, dict) and res.get("decision") == "queued":
+            unit = res.get("unit")
+            book_unit = unit or ("whole-job:" + item)
+            s["whole_job"] = {
+                "item": item, "provider": prov, "unit": unit, "attempt": res.get("attempt"),
+                "host": res.get("host"), "state": "sent" if unit else "queued", "at": now,
+                "refused": 0, "ids": [], "fp": row.get("bar_fp"), "fails": 0, "why": res.get("why"),
+            }
+            s.setdefault("launches", []).append({
+                "unit": book_unit, "item": item, "at": now, "cap_tokens": 0,
+                "stage": "offline_build", "cert_reds": reds, "provider": prov, "whole_job": True,
+            })
+            if unit:
+                s["watch"] = {
+                    "unit": unit, "refused": 0, "ids": [], "at": now, "ours": True, "fp": row.get("bar_fp"),
+                    "whole_job": True, "provider": prov, "item": item, "attempt": res.get("attempt"),
+                }
+            s[CERT_BOOK[kind]] = {
+                "tests": reds, "items": chosen, "unit": book_unit, "at": now, "failed": None,
+                "code": cfg.get("_code"), "stage": gate.get("stage", "offline_build"),
+                "tries": int(prior.get("tries") or 0) + 1 if not prior.get("unit") and prior else 1,
+                "provider": prov, "whole_job": True,
+            }
+            row.update(decision="launched", unit=unit, item=item, provider=prov,
+                       why=res.get("why") or "queued", items=sorted(set(chosen.values())))
+            return True
+        rwhy = (res.get("why") if isinstance(res, dict) else None) or "whole-job send refused"
+        s[CERT_BOOK[kind]] = {
+            "tests": reds, "items": chosen, "unit": None, "at": now, "failed": rwhy,
+            "code": cfg.get("_code"), "stage": gate.get("stage", "offline_build"),
+            "tries": int(prior.get("tries") or 0) + 1 if not prior.get("unit") and prior else 1,
+            "provider": prov, "whole_job": True,
+        }
+        if _is_missing_provider(res, rwhy):
+            stop_why = ("build provider %s has no room and no sign-in on any permitted host (%s); "
+                        "not falling back to Claude" % (prov, rwhy))
+            row["provider_stop"] = {"mod": mod, "provider": prov, "item": item,
+                                    "key": "nosignin|%s|%s" % (mod, prov), "why": stop_why}
+            row.update(decision="provider_unavailable", why=stop_why, need="%s: %s" % (mod, stop_why))
+        else:
+            stop_why = "%s whole-job send on red deciders %s refused (%s); not falling back to Claude" % (
+                prov, ", ".join(reds), rwhy)
+            row["provider_stop"] = {"mod": mod, "provider": prov, "item": item,
+                                    "key": "refused|%s|%s" % (mod, item), "why": stop_why}
+            row.update(decision="launch_failed", why=stop_why, need="%s: %s" % (mod, stop_why))
+        return False
     if not failed:
         cap = row.get("cap") or cfg["cap_tokens"]
         item = sorted(set(chosen.values()))[0]
@@ -3379,7 +3464,7 @@ def cert_put(put, mod, to, why, fix, what):
         "exits 0. Smallest fix: %s" % (what, why, mod, to, fix))
 
 
-def cert_wait(f, put, mod, to, what, rerun=None, red=None):
+def cert_wait(f, put, mod, to, what, rerun=None, red=None, fx=None):
     """PRE_JUDGEMENT_CERTIFICATE (RIMMANDRAKE_CERTIFY_BARS_BEFORE_JUDGE_RED_TEST_WENT_IN): True (the row put) when the
     certificate refuses; read before every judge or visit launch, since a mod can go red between cycles. A certificate
     that did not run lets the launch through. RERUN (cfg, s, row, now): a certificate refusing only stale stamps gets
@@ -3398,7 +3483,7 @@ def cert_wait(f, put, mod, to, what, rerun=None, red=None):
             account, live_total, releases = red
             cap = cfg.get("cap_tokens")
             cap = cap if isinstance(cap, (int, float)) and not isinstance(cap, bool) and cap > 0 else 0
-            got = cert_red_decide(cfg, s, f, row, put, now, account, live_total, cap, releases, to, what)
+            got = cert_red_decide(cfg, s, f, row, put, now, account, live_total, cap, releases, to, what, fx=fx)
             if got:
                 return got
         got = cert_rerun_decide(cfg, s, f, row, put, now, to, what, why, JC.first_fix(cv))
@@ -3408,7 +3493,7 @@ def cert_wait(f, put, mod, to, what, rerun=None, red=None):
     return True
 
 
-def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None):
+def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, fx=None):
     """One decision for an advancing mod at the blind challenge -> True to launch its judge. The owner's condition, 2026-11-14
     ~9 PM PST: "As long as we don't have automated loops rejecting/cycling things, we can't get into too much trouble."
     So at most blind_auto_cycles_per_visit automatic cycles per visit (a visit is keyed by the version and the visit's
@@ -3453,7 +3538,7 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None):
         # never an exit_met that the autonomy layer completes as a card advance then refuses
         # (RIMMANDRAKE_REPAIR_GRAFFITI_FORM_REFUSAL_AT_THE_GATE: Graffiti, 2026-12-05 8:40 PM PST)
         cw = cert_wait(f, put, mod, "in_game", "the move into in-game acceptance", (cfg, s, row, now),
-                       (account, live_total, releases))
+                       (account, live_total, releases), fx=fx)
         if cw:
             return cw == "launch"
         put("exit_met", "blind cycle %s: exit met (%s)" % (n, (ex.get("why") or ["-"])[0]),
@@ -3523,7 +3608,7 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None):
     if reap_wait(f, retry, put, n, "blind cycle"):
         return False
     cw = cert_wait(f, put, mod, "blind_challenge", "blind cycle %s" % n, (cfg, s, row, now),
-                   (account, live_total, releases))
+                   (account, live_total, releases), fx=fx)
     if cw:
         return cw == "launch"   # the offline builder on red deciders (row["cert_reds"]), a zero-token rerun
         # (row["cert_rerun_key"]), or the certificate's wait
@@ -3869,7 +3954,7 @@ def decide_share(cfg, s, f, row, put, now, account, live_total, drivers, bridge,
     return True
 
 
-def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge, releases=None, games_of=None):
+def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge, releases=None, games_of=None, fx=None):
     """One decision for an advancing mod at in-game acceptance -> True to launch its live driver. At most
     ingame_auto_runs_per_visit (1) automatic runs per visit (keyed by the version and the visit number), one live-game
     driver per game across all mods (drivers: the live in-game runs; games_of: the game each drives, a when unknown),
@@ -3997,7 +4082,7 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
     if reap_wait(f, retry, put, n, "in-game visit"):
         return False
     cw = cert_wait(f, put, mod, "in_game", "in-game visit %s" % n, (cfg, s, row, now),
-                   (account, live_total, releases))
+                   (account, live_total, releases), fx=fx)
     if cw:
         return cw == "launch"   # the offline builder on red deciders (row["cert_reds"]), a zero-token rerun
         # (row["cert_rerun_key"]), or the certificate's wait
@@ -4962,7 +5047,7 @@ def pilot_launch(root, cfg, mod, why, item=None, tokens=None, fx=None, now=None)
         if live:
             return 2, ("REFUSED: %s already has a ledger run live (%s); one run per mod. Its end is recorded by the "
                        "tick, which launches what is owed next" % (mod, ", ".join(live)))
-        _, f = M.brief_text(root, mod, cap)
+        brief_body, f = M.brief_text(root, mod, cap)
         stage, owed = f.get("stage"), f.get("owed")
         rb = s.get("road_back")
         opened = AUT.road_back_open(s, rb, fx.get("open_items") or (
@@ -4970,6 +5055,52 @@ def pilot_launch(root, cfg, mod, why, item=None, tokens=None, fx=None, now=None)
         if owed == "build" or (stage in ("blind_challenge", "in_game") and owed in ("cycle", "run")):
             if not item:
                 return 2, "REFUSED: %s owes %s at %s; name the filed item it runs under: --item <ID>" % (mod, owed, stage)
+            if stage == "offline_build" and owed == "build":
+                if "build_provider" in fx:
+                    bp_val = fx["build_provider"]() if callable(fx["build_provider"]) else fx["build_provider"]
+                    pcfg = dict(cfg, build_provider=bp_val)
+                elif "build_provider" in cfg:
+                    pcfg = cfg
+                else:
+                    bp_ans = read_build_provider()
+                    if not bp_ans.ok:
+                        return 2, ("REFUSED: mod_pipeline.build_provider could not be read (%s); not falling back to "
+                                   "Claude" % bp_ans.cause)
+                    pcfg = dict(cfg, build_provider=bp_ans.value if bp_ans.kind == "value" else None)
+                prov = build_provider(pcfg, mod)
+                if prov != DEFAULT_BUILD_PROVIDER:
+                    avail, details = check_provider_hosts(pcfg, mod, prov, fx)
+                    if not avail:
+                        return 2, ("REFUSED: build provider %s has no room and no sign-in on any permitted host (%s); "
+                                   "not falling back to Claude" % (prov, details or "no permitted host signed in"))
+                    if "whole_send" in fx:
+                        do_send = fx["whole_send"]
+                    else:
+                        import whole_jobs as WJ
+                        do_send = WJ.send
+                    try:
+                        res = do_send(item, prov, brief=brief_body)
+                    except Exception as exc:  # noqa: BLE001 - never fall back to Claude
+                        res = {"item": item, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
+                    if isinstance(res, dict) and res.get("decision") == "queued":
+                        unit = res.get("unit")
+                        rids = M.refused_ids(f)
+                        rids_list = rids if isinstance(rids, list) else []
+                        s["whole_job"] = {
+                            "item": item, "provider": prov, "unit": unit, "attempt": res.get("attempt"),
+                            "host": res.get("host"), "state": "sent" if unit else "queued", "at": now,
+                            "refused": len(rids_list), "ids": rids_list,
+                            "fp": f.get("bar_fp"), "fails": 0, "why": res.get("why"),
+                        }
+                        s.setdefault("pilot_launches", []).append({
+                            "at": now, "item": item, "unit": unit or ("whole-job:" + item),
+                            "why": why, "stage": stage, "provider": prov, "whole_job": True,
+                        })
+                        _write(p, st)
+                        return 0, "LAUNCHED %s (%s whole job): %s" % (mod, prov, res.get("why") or "queued")
+                    rwhy = (res.get("why") if isinstance(res, dict) else None) or "whole-job send refused"
+                    return 2, "REFUSED: %s whole-job send on %s failed (%s); not falling back to Claude" % (
+                        prov, item, rwhy)
             if stage in ("blind_challenge", "in_game"):
                 # one judge per cycle, one driver per visit: a run the tick launched a moment ago has not written its
                 # cycle_N folder yet, so "owed" still reads open (RIMMANDRAKE_GUARD_PILOT_LAUNCH_TWO_JUDGES_ONE_CYCLE)
@@ -6803,6 +6934,10 @@ def _launch_kind(cfg, r, root=None):
     if r.get("cert_rerun_key"):
         return {"kind": "certificate rerun", "model": "none (zero tokens)", "cap_tokens": 0, "rule": "cert_rerun_decide"}
     if r.get("cert_reds"):
+        if r.get("whole_job"):
+            p = r.get("provider") or "gemini"
+            return {"kind": "builder on red deciders (%s whole job)" % p, "model": p, "cap_tokens": 0,
+                    "rule": "cert_red_decide (mod_pipeline.build_provider)"}
         return {"kind": "builder on red deciders", "model": cfg.get("model", "opus"), "cap_tokens": r.get("cap") or
                 cfg.get("cap_tokens"), "rule": "cert_red_decide"}
     if r.get("whole_job"):

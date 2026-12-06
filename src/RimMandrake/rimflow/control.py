@@ -737,11 +737,67 @@ def run_passes(r, spec):
     return design_passes(r, spec) or despite_off_passes(r, spec) or ordered_fix_passes(r, spec)
 
 
+STAGE3_NON_BUILDER_ROLES = ("steward", "fixer", "repair", "judge")
+
+
+def _is_claude_stage3_builder(spec):
+    """-> True when `spec` is a Claude Stage 3 offline builder launch (tick autobuild, certificate red-decider builder,
+    report-cards builder, `maturation.py launch` at offline_build, or a continuation of one). Stewards, fixers, judges
+    and non-mod work return False. Pure."""
+    spec = spec or {}
+    if spec.get("family") != "detached" or spec.get("stage") != "offline_build":
+        return False
+    if spec.get("work") in ("art", "design", "pipeline"):
+        return False
+    if spec.get("role") in STAGE3_NON_BUILDER_ROLES:
+        return False
+    prov = spec.get("provider")
+    if prov and str(prov).strip().lower() != "claude":
+        return False
+    if spec.get("role") == "builder" or spec.get("report_cards"):
+        return True
+    item = str(spec.get("item") or "").upper()
+    return (item.startswith("RIMMANDRAKE_AUTOBUILD_")
+            or (item.startswith("RIMMANDRAKE_GREEN_") and item.endswith("_RED_DECIDER"))
+            or (item.startswith("RIMMANDRAKE_PROVE_") and item.endswith("_RED_SEEN_OWED")))
+
+
+def _build_provider_refusal(c, spec):
+    """-> a rule row {layer: 'rule', scope, why} when `spec` is a Claude Stage 3 builder and `mod_pipeline.build_provider`
+    in the control store routes Stage 3 builds away from Claude (or cannot be read), else None. Runs inside the
+    admission / start-check transaction so stale runners, mid-tick races, continuations and hand launches cannot start a
+    Claude Stage 3 builder while build_provider is gemini or codex."""
+    if not _is_claude_stage3_builder(spec):
+        return None
+    import control_settings as S
+    mod = spec.get("mod")
+    scope = ("mod:" + key(mod)) if mod else "stage:offline_build"
+    try:
+        raw = S.setting("mod_pipeline.build_provider", conn=c)
+    except S.SettingMissing:
+        raw = None
+    except Exception as e:  # noqa: BLE001 - unreadable setting fails closed, never falls back to Claude
+        return {"layer": "rule", "scope": scope,
+                "why": "BUILD PROVIDER UNREADABLE: could not read mod_pipeline.build_provider (%s: %s); refusing "
+                       "Claude Stage 3 builder launch" % (type(e).__name__, e)}
+    prov = raw.strip().lower() if isinstance(raw, str) and raw.strip() else "claude"
+    if prov == "claude":
+        return None
+    return {"layer": "rule", "scope": scope,
+            "why": "BUILD PROVIDER: mod_pipeline.build_provider is %s; Stage 3 offline builds go to %s as whole jobs, "
+                   "not Claude (item %s). Undo: ./pipe set mod_pipeline.build_provider claude --why \"...\""
+                   % (prov, prov, spec.get("item") or "-")}
+
+
 def blocking_run(c, spec, now=None):
     """-> blocking() over a run's scopes, less the rows whose design-only allowance, despite_off or ordered-fix pass
-    lets this run through, then the one-mod rule's row (one_mod_rule.not_advancing: layer `rule`, its why is its text)
-    when the run is game work of a mod that is not on the advancing list and carries no ordered fix."""
+    lets this run through, then the Stage 3 build-provider rule (_build_provider_refusal) and the one-mod rule's row
+    (one_mod_rule.not_advancing: layer `rule`, its why is its text) when the run is game work of a mod that is not on
+    the advancing list and carries no ordered fix."""
     rows = [r for r in blocking(c, run_scopes(spec), now) if not run_passes(r, spec)]
+    bp = _build_provider_refusal(c, spec)
+    if bp:
+        rows = rows + [bp]
     if valid_order((spec or {}).get("ordered_fix")):
         return rows
     import one_mod_rule     # the one reader of "may game work of this mod start now" (his ruling of 2026-12-02)
@@ -3465,15 +3521,55 @@ def game_lines(short=False):
     return out
 
 
+def _overlay_pointer(dispatch_root):
+    """-> short sha from `<dispatch_root>/.git/rm-verified-overlay.json` when present and readable, else None."""
+    ov = os.path.join(dispatch_root, ".git", "rm-verified-overlay.json")
+    if not os.path.isfile(ov):
+        return None
+    try:
+        with open(ov, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        sha = doc.get("pointer") if isinstance(doc, dict) else None
+        return str(sha)[:12] if isinstance(sha, str) and sha.strip() else None
+    except (OSError, ValueError):
+        return "unreadable-overlay"
+
+
+def dispatch_build_provider_gap(dispatch_root=None):
+    """-> warning string when the live dispatch tree's working-tree `maturation_dispatch.py` predates
+    `mod_pipeline.build_provider` (e.g. a runner clone overlaid by verified_pointer.py with an older commit), else
+    None. Returns None when the dispatch tree does not exist."""
+    root = dispatch_root or DISPATCH_ROOT
+    md_path = os.path.join(root, "src", "RimMandrake", "rimflow", "maturation_dispatch.py")
+    if not os.path.isfile(md_path):
+        return None
+    try:
+        with open(md_path, encoding="utf-8", errors="replace") as fh:
+            text = fh.read()
+    except OSError as e:
+        return "NOT ACTIVE ON LIVE TICK (could not read %s: %s)" % (md_path, e)
+    if "BUILD_PROVIDER_SETTING" in text:
+        return None
+    ptr = _overlay_pointer(root)
+    return ("NOT ACTIVE ON LIVE TICK YET: %s runs code%s without mod_pipeline.build_provider; verified_pointer.py show"
+            % (root, " (%s)" % ptr if ptr else ""))
+
+
 def build_provider_text(mod, p=None):
-    """-> ' | build provider: <provider>' for `./pipe why <Mod>` (mod_pipeline.build_provider)."""
+    """-> ' | build provider: <provider>' for `./pipe why <Mod>` (mod_pipeline.build_provider). When a non-Claude
+    provider is configured on the live store and the live dispatch clone's overlaid code predates build_provider, says
+    so explicitly rather than implying the live tick is using it."""
     sys.path.insert(0, HERE) if HERE not in sys.path else None
     import maturation_dispatch as MD
     ans = MD.read_build_provider(p=p)
     if not ans.ok:
         return " | build provider: UNMEASURED (%s)" % ans.cause
     raw = ans.value if ans.kind == "value" else None
-    return " | build provider: %s" % MD.build_provider({"build_provider": raw}, mod)
+    prov = MD.build_provider({"build_provider": raw}, mod)
+    gap = dispatch_build_provider_gap() if prov != "claude" and is_live(p) else None
+    if gap:
+        return " | build provider: %s (%s)" % (prov, gap)
+    return " | build provider: %s" % prov
 
 
 def why(mod, p=None, now=None):

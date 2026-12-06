@@ -1,9 +1,12 @@
 {
   "test": "src/RimMandrake/rimflow/selftest_mod_build_provider.py",
-  "seconds": 25,
+  "seconds": 40,
   "inputs": [
     "src/RimMandrake/rimflow/maturation_dispatch.py",
     "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/left_open_continue.py",
     "src/RimMandrake/rimflow/control_settings.py",
     "src/RimMandrake/rimflow/control.py",
     "src/RimMandrake/rimflow/model.py",

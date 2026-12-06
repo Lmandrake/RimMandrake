@@ -2950,8 +2950,9 @@ def _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish=
                              **({"remote": True} if hkw.get("host") else {}))
         brief = led["brief"]
     if ok:
-        cenv = dict(led["env"] if led else {}, RM_CONTROL_MOD=mod, **({"RM_CONTROL_STAGE": row["stage"]}
-                                                                     if row.get("stage") else {}))
+        cenv = dict(led["env"] if led else {}, RM_CONTROL_MOD=mod,
+                    RM_CONTROL_ROLE=row["aut"],
+                    **({"RM_CONTROL_STAGE": row["stage"]} if row.get("stage") else {}))
         if row.get("pilot") and row["aut"] == "fixer":
             cenv = pilot_env(cenv)
         rc, text2, unit = MD.booked_host(hkw, do_launch(item, brief, model, row["cap"], cfg.get("seat", "BENCH"),

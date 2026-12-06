@@ -3885,7 +3885,17 @@ def launch_mod(root, mod, budget_usd, item, model="opus", seat="BENCH", runner=s
             return 2, ("REFUSED: %s's %s already has a live run: %s; launch again when it ends (or stop it)" % (
                 mod, f.get("stage"), "; ".join("%s (stage %s, item %s)" % (x["unit"], x["stage"], x["item"])
                                                for x in got))), None
-    if f.get("stage") == "offline_build":     # a Fable builder may start subagents (mod_model.with_fanout)
+    if f.get("stage") == "offline_build":     # Stage 3 obeys mod_pipeline.build_provider; never start Claude under gemini/codex
+        import maturation_dispatch as MD
+        bp_ans = MD.read_build_provider()
+        if not bp_ans.ok:
+            return 2, ("REFUSED: mod_pipeline.build_provider could not be read (%s); not starting a Claude Stage 3 "
+                       "builder" % bp_ans.cause), None
+        bp_val = bp_ans.value if bp_ans.kind == "value" else None
+        prov = MD.build_provider({"build_provider": bp_val}, mod)
+        if prov != MD.DEFAULT_BUILD_PROVIDER:
+            return 2, ("REFUSED: mod_pipeline.build_provider is %s; Stage 3 offline builds for %s go to %s as whole "
+                       "jobs, not Claude" % (prov, mod, prov)), None
         import mod_model as MM
         text = MM.with_fanout(text, model)
     if preface:
@@ -3924,7 +3934,8 @@ def launch_mod(root, mod, budget_usd, item, model="opus", seat="BENCH", runner=s
         # a run stopped by its spend cap gets detached_helper's own continuation, this many times (left_open_continue)
         ["--continue-on-cap", str(int(continue_on_cap))] if continue_on_cap else []) + (["--host", host] if host else [])
     env = dict(env or {}, RM_CONTROL_MOD=os.path.basename(os.path.normpath(mod)),
-               **({"RM_CONTROL_STAGE": f["stage"]} if f.get("stage") else {}))     # admission's scopes (control.py)
+               **({"RM_CONTROL_STAGE": f["stage"]} if f.get("stage") else {}),
+               **({"RM_CONTROL_ROLE": "builder"} if f.get("stage") == "offline_build" else {}))     # admission's scopes (control.py)
     for k, v in sorted((env or {}).items()):
         argv += ["--env", "%s=%s" % (k, v)]
     r = launcher(runner)(argv, capture_output=True, text=True, timeout=10800, stdin=subprocess.DEVNULL)  # budget: class=launch
