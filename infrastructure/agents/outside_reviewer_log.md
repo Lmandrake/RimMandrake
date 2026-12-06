@@ -2972,3 +2972,8 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: asks for a live game
 - machine: MT-515497
+
+## whole_job:RIMMANDRAKE_AUTOBUILD_GIMMESOMESLACK_SEVEN_BARS_LEFT_RUN_TWO-bb94c1cd5c9242939eed35bd9ecba2ac   2026-12-06 09:54 PST
+- result: HANDED BACK
+- why: asks for a live game
+- machine: MT-515497
