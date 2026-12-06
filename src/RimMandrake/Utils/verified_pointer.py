@@ -402,7 +402,7 @@ def sync(repo, root=None, say=print, runner=subprocess.run):
         say(ln)
     last = lines[-1] if lines else "seat_sync said nothing"
     if r.returncode != 0:
-        _record_runner(repo, root, ok=False, synced_at=_now_iso(), rc=r.returncode, why=last[:300])
+        _record_runner(repo, root, ok=False, synced_at=_now_iso(), rc=r.returncode, why=last)
     return r.returncode, last
 
 

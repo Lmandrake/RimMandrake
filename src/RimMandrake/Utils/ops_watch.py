@@ -1137,7 +1137,7 @@ def c_steve_runner_sync(now, rules, ctx, runners=None, runners_err=None):
     if not is_num(since):
         since = now
     atomic_json(p, {"fail_since": since})
-    said = "; ".join(bad)[:260]
+    said = "; ".join(bad)
     return {STEVE_RUNNER_SYNC_KEY: M(round((now - since) / 60.0, 1), unit, said=said)}
 
 
