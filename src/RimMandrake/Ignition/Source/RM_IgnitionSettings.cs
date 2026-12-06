@@ -256,7 +256,7 @@ namespace RimMandrake.Ignition
                 list.CheckboxLabeled("Blast aftermath (lingering smoke, soot and ignition)", ref blastAftermathEnabled,
                     "Hot blasts leave air-path smoke, optional soot and exposed fuel ignition. Off: vanilla blast aftermath.");
                 list.CheckboxLabeled("Soot on walls, floors, furniture and pawns", ref sootEnabled,
-                    "A hot blast blackens the walls, doors, furniture and built floors near it (they take back their paint when it wears off) and the people and animals it catches (it wears off and washes off in rain or water; it does no harm). Off: no new soot.");
+                    "A hot blast blackens the walls, doors, furniture and built floors near it (it stays until a colonist removes the paint, which gives back the paint they had, or repaints them) and the people and animals it catches (it wears off and washes off in rain or water; it does no harm). Off: no new soot.");
                 list.CheckboxLabeled("Ash drift and supply burial", ref ashEnabled,
                     "Declared ash storms deposit ash depth and bury loose exposed items via Moving Dunes. Off: stops new fall while keeping buried payloads recoverable.");
                 list.CheckboxLabeled("Ash storm (ash fall in a hard wind)", ref ashStormEnabled,

@@ -2,10 +2,10 @@
 // from Explosive Knockback 0.2.0's RM_KnockbackSoot.cs). Each hot blast that SubmitBlast handles soots the paintable
 // buildings and built floors its air reaches (and the walls and shut doors beside them, on the side that faced it) through
 // the vanilla paint slot (Building.ChangePaint) and the terrain colour grid (TerrainGrid.SetTerrainColor), at the darkness
-// RM_SootKernel.Level gives; RM_SootBook remembers the paint each had and gives it back when the soot wears off, and a
-// colonist who removes the paint or repaints has cleared it. Living flesh pawns it reaches take the look-only hediff
-// RM_IgnitionSoot, drawn as vanilla firefoam is, tinted soot-black. Off (Soot or Blast aftermath): no new soot; soot
-// already laid keeps wearing off.
+// RM_SootKernel.Level gives; the soot stays until a colonist removes the paint (RM_SootBook gives back the paint the thing
+// had) or repaints it (the new paint stays). Living flesh pawns it reaches take the look-only hediff RM_IgnitionSoot,
+// drawn as vanilla firefoam is, tinted soot-black; it wears off and washes off. Off (Soot or Blast aftermath): no new
+// soot; soot already laid stays until a colonist acts.
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using RimWorld;

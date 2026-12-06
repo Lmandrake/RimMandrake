@@ -1,7 +1,7 @@
 // Blast soot on things and on pawns (Ignition 0.2.0; moved in from Explosive Knockback 0.2.0, RM_KnockbackSoot.cs).
 // Bars blast_show_soot_on_things and blast_show_soot_on_pawns. Which built things and floor cells a blast soots and how
-// dark (strongest at the centre), the book that remembers the paint each sooted thing had and gives it back when the
-// soot wears off (a colonist who removes the paint or repaints has cleared it), and who among the pawns is sooted, for
+// dark (strongest at the centre), the book that keeps the soot on each sooted thing until a colonist removes it (the thing
+// takes back the paint it had) or repaints it (the new paint stays), and who among the pawns is sooted, for
 // how long, and when it washes off. Verse-free: SelfTest/SootTests.cs compiles it; Game/Soot.cs applies it.
 using System;
 using System.Collections.Generic;
@@ -53,11 +53,11 @@ namespace RimMandrake.Ignition
         public const double CharredFrom = 2.0 * RM_BlastAftermathKernel.IgniteStrength;
 
         public const int TicksPerDay = 60000;
-        /// <summary>How long soot on things lasts, dry: five days (Explosive Knockback 0.2.0's ThingSootTicks, the middle of a
-        /// scar's 3 to 6 days, which its owner's walk passed).</summary>
+        /// <summary>The span a sooted thing's record carries in the save (Explosive Knockback 0.2.0's ThingSootTicks). Soot on
+        /// things no longer wears off by itself (RM_SootBook.Weather), so the span is kept only for the saved row.</summary>
         public const int ThingSootTicks = 5 * TicksPerDay;
-        /// <summary>The weathering pass runs at the game's rare tick (GenTicks.TickRareInterval, 250): soot lasts days, so a
-        /// pass every 250 ticks reads it far finer than a player sees it change.</summary>
+        /// <summary>The pass over sooted things runs at the game's rare tick (GenTicks.TickRareInterval, 250): a colonist's
+        /// cleaning or repainting is seen within about four seconds of game time.</summary>
         public const int WeatherPassTicks = 250;
 
         /// <summary>Soot rides the blast aftermath and has its own switch (Soot, default on).</summary>
@@ -105,11 +105,6 @@ namespace RimMandrake.Ignition
         {
             if (!best.TryGetValue((x, y), out double old) || s > old) best[(x, y)] = s;
         }
-
-        /// <summary>The soot a weathering pass wears off: the pass's own ticks, and outdoors in rain up to the same again (a
-        /// full rain doubles the wear; Explosive Knockback 0.2.0's rule).</summary>
-        public static int Wear(int passTicks, double rainRate, bool roofed) =>
-            passTicks + (roofed || !(rainRate > 0) ? 0 : (int)(passTicks * Math.Min(1.0, rainRate)));
     }
 
     /// <summary>The sooted things of a map: for each, the paint it had before the soot, the soot it wears now and the ticks
@@ -155,9 +150,11 @@ namespace RimMandrake.Ignition
             return current == r.Applied ? null : r.Applied;
         }
 
-        /// <summary>One weathering pass. A thing that is gone, or that a colonist cleaned or repainted (it no longer wears
-        /// the soot), drops its record and is left as it is. The rest lose Wear ticks; one that reaches zero takes back the
-        /// paint it had.</summary>
+        /// <summary>One pass over the sooted things (bar blast_show_soot_on_things: "The soot stays until a colonist removes
+        /// it or repaints, and the thing takes back the paint it had"). A thing that still wears its soot keeps it: neither
+        /// time nor rain takes it off (passTicks and rainRate wear nothing). A thing that a colonist cleaned (the vanilla
+        /// remove-paint order: it wears no paint now) takes back the paint it had before the soot. A thing that a colonist
+        /// repainted keeps the new paint. Either way, and for a thing that is gone, the record is dropped.</summary>
         public List<SootRestore> Weather(Func<string, SootLook> look, int passTicks, double rainRate)
         {
             var back = new List<SootRestore>();
@@ -166,14 +163,9 @@ namespace RimMandrake.Ignition
             {
                 SootLook l = look(kv.Key);
                 Record r = kv.Value;
-                if (!l.Exists || l.Current != r.Applied)
-                {
-                    drop.Add(kv.Key);
-                    continue;
-                }
-                r.TicksLeft -= RM_SootKernel.Wear(passTicks, rainRate, l.Roofed);
-                if (r.TicksLeft > 0) continue;
-                back.Add(new SootRestore { Key = kv.Key, Floor = r.Floor, Paint = r.Prev });
+                if (l.Exists && l.Current == r.Applied) continue;
+                if (l.Exists && l.Current == null)
+                    back.Add(new SootRestore { Key = kv.Key, Floor = r.Floor, Paint = r.Prev });
                 drop.Add(kv.Key);
             }
             foreach (string k in drop) records.Remove(k);

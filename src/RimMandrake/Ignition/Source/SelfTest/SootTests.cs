@@ -92,7 +92,10 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(!RM_SootKernel.FloorTakesSoot(true, true, false), "a road takes none");
                 TestRunner.AssertTrue(!RM_SootKernel.FloorTakesSoot(true, false, true), "water takes none");
             });
-            t.RunCase("soot/stays_until_worn_and_gives_back_the_paint", () =>
+            // Bar: "The soot stays until a colonist removes it or repaints, and the thing takes back the paint it had."
+            // Removing the soot is the vanilla remove-paint order (the thing then wears no paint); repainting puts a paint
+            // of the colonist's choice on it. Neither time nor rain takes the soot off a thing.
+            t.RunCase("soot/stays_until_a_colonist_acts_through_days_and_rain", () =>
             {
                 var book = new RM_SootBook();
                 string apply = book.Lay("thing:wall1", false, Prev, SootLevel.Charred, RM_SootKernel.ThingSootTicks);
@@ -100,67 +103,64 @@ namespace RimMandrake.Ignition.SelfTest
                 string current = apply;
                 // a second, weaker blast never lightens it and never forgets the paint it had
                 TestRunner.AssertEqual(null, book.Lay("thing:wall1", false, current, SootLevel.Smudged, 10), "a weaker blast leaves it charred");
-                int passes = 0;
-                List<SootRestore> back = null;
-                while (passes < 10000)
-                {
-                    passes++;
-                    back = book.Weather(k => new SootLook(true, current, true), RM_SootKernel.WeatherPassTicks, 0.0);
-                    if (back.Count > 0) break;
-                }
-                int days = passes * RM_SootKernel.WeatherPassTicks / RM_SootKernel.TicksPerDay;
-                TestRunner.AssertTrue(days >= 2, $"under a roof the soot stays for days ({days} days)");
-                TestRunner.AssertTrue(back.Count == 1 && back[0].Key == "thing:wall1" && back[0].Paint == Prev, "the wall takes back its own paint when the soot wears off");
-                TestRunner.AssertEqual(0, book.Count, "and the record is gone");
-                // an unpainted thing goes back to no paint
-                var b2 = new RM_SootBook();
-                b2.Lay("thing:table", false, null, SootLevel.Smudged, 1);
-                var r2 = b2.Weather(k => new SootLook(true, Smudged, true), RM_SootKernel.WeatherPassTicks, 0.0);
-                TestRunner.AssertTrue(r2.Count == 1 && r2[0].Paint == null, "an unpainted table goes back to no paint");
+                book.Lay("floor:1,1", true, null, SootLevel.Smudged, RM_SootKernel.ThingSootTicks);
+                // sixty days of passes with no colonist acting: under a roof, in the open dry, in the open in full rain
+                int passes = 60 * RM_SootKernel.TicksPerDay / RM_SootKernel.WeatherPassTicks;
+                foreach ((bool roofed, double rain) in new[] { (true, 0.0), (false, 0.0), (false, 1.0) })
+                    for (int i = 0; i < passes; i++)
+                    {
+                        List<SootRestore> back = book.Weather(k => new SootLook(true, k == "thing:wall1" ? Charred : Smudged, roofed),
+                            RM_SootKernel.WeatherPassTicks, rain);
+                        TestRunner.AssertTrue(back.Count == 0, $"roofed={roofed} rain={rain} pass {i}: the soot does not wear off by itself ({back.Count} restored)");
+                    }
+                TestRunner.AssertEqual(2, book.Count, "after sixty days, both records still hold their soot");
             });
-            t.RunCase("soot/a_colonist_who_removes_or_repaints_clears_it", () =>
+            t.RunCase("soot/a_colonist_who_removes_it_gets_back_the_paint_it_had", () =>
             {
                 var book = new RM_SootBook();
                 book.Lay("thing:door", false, Prev, SootLevel.Charred, RM_SootKernel.ThingSootTicks);
-                book.Lay("floor:3,4", true, null, SootLevel.Charred, RM_SootKernel.ThingSootTicks);
-                // the player removed the door's paint, and painted the floor green
-                var back = book.Weather(k => k == "thing:door" ? new SootLook(true, null, true) : new SootLook(true, "Paint_Green", true),
-                    RM_SootKernel.WeatherPassTicks, 0.0);
-                TestRunner.AssertEqual(0, back.Count, "a cleaned or repainted thing keeps what the colonist chose (nothing is painted back)");
+                book.Lay("floor:3,4", true, "Paint_Red", SootLevel.Smudged, RM_SootKernel.ThingSootTicks);
+                book.Lay("thing:table", false, null, SootLevel.Smudged, RM_SootKernel.ThingSootTicks);
+                // a colonist removed the paint (the soot) from all three: each takes back the paint it had
+                List<SootRestore> back = book.Weather(k => new SootLook(true, null, true), RM_SootKernel.WeatherPassTicks, 0.0);
+                var got = new Dictionary<string, string>();
+                foreach (SootRestore r in back) got[r.Key] = r.Paint;
+                TestRunner.AssertTrue(got.TryGetValue("thing:door", out string door) && door == Prev, $"the cleaned door takes back {Prev} (got {door ?? "nothing"})");
+                TestRunner.AssertTrue(got.TryGetValue("floor:3,4", out string floor) && floor == "Paint_Red", $"the cleaned floor takes back Paint_Red (got {floor ?? "nothing"})");
+                TestRunner.AssertTrue(!got.TryGetValue("thing:table", out string table) || table == null, "an unpainted table stays unpainted");
+                foreach (SootRestore r in back)
+                    TestRunner.AssertEqual(r.Key.StartsWith("floor:"), r.Floor, $"{r.Key}: the restore says whether it is a floor");
+                TestRunner.AssertEqual(0, book.Count, "the cleaned records are dropped");
+                TestRunner.AssertEqual(0, book.Weather(k => new SootLook(true, null, true), RM_SootKernel.WeatherPassTicks, 0.0).Count, "nothing is given back twice");
+            });
+            t.RunCase("soot/a_colonist_who_repaints_keeps_the_new_paint", () =>
+            {
+                var book = new RM_SootBook();
+                book.Lay("thing:door", false, Prev, SootLevel.Charred, RM_SootKernel.ThingSootTicks);
+                List<SootRestore> back = book.Weather(k => new SootLook(true, "Paint_Green", true), RM_SootKernel.WeatherPassTicks, 0.0);
+                TestRunner.AssertEqual(0, back.Count, "a repainted door keeps the colonist's paint (nothing is painted over it)");
                 TestRunner.AssertEqual(0, book.Count, "the soot record is dropped");
-                // a thing that is gone drops its record too
-                book.Lay("thing:gone", false, Prev, SootLevel.Charred, 100);
+                // a thing that is gone drops its record and restores nothing
+                book.Lay("thing:gone", false, Prev, SootLevel.Charred, RM_SootKernel.ThingSootTicks);
                 TestRunner.AssertEqual(0, book.Weather(k => new SootLook(false, null, false), RM_SootKernel.WeatherPassTicks, 0.0).Count, "a destroyed thing restores nothing");
                 TestRunner.AssertEqual(0, book.Count, "and its record is dropped");
-                // soot laid after a repaint remembers the new paint
-                book.Lay("thing:door", false, "Paint_Green", SootLevel.Smudged, 1);
-                var r = book.Weather(k => new SootLook(true, Smudged, true), RM_SootKernel.WeatherPassTicks, 0.0);
-                TestRunner.AssertTrue(r.Count == 1 && r[0].Paint == "Paint_Green", "a new blast after a repaint gives back the new paint");
-            });
-            t.RunCase("soot/rain_weathers_outdoor_soot_faster", () =>
-            {
-                int Passes(double rain, bool roofed)
-                {
-                    var book = new RM_SootBook();
-                    book.Lay("floor:1,1", true, null, SootLevel.Charred, RM_SootKernel.ThingSootTicks);
-                    for (int i = 1; i < 100000; i++)
-                        if (book.Weather(k => new SootLook(true, Charred, roofed), RM_SootKernel.WeatherPassTicks, rain).Count > 0) return i;
-                    return -1;
-                }
-                int dry = Passes(0, false), wet = Passes(1, false), roofedWet = Passes(1, true);
-                TestRunner.AssertTrue(wet < dry, $"rain wears outdoor soot off sooner ({wet} vs {dry} passes)");
-                TestRunner.AssertEqual(dry, roofedWet, "rain does not reach roofed soot");
+                // soot laid after the repaint remembers the new paint: cleaning it gives back the green
+                TestRunner.AssertEqual(Smudged, book.Lay("thing:door", false, "Paint_Green", SootLevel.Smudged, RM_SootKernel.ThingSootTicks), "a new blast soots the repainted door");
+                List<SootRestore> r2 = book.Weather(k => new SootLook(true, null, true), RM_SootKernel.WeatherPassTicks, 0.0);
+                TestRunner.AssertTrue(r2.Count == 1 && r2[0].Paint == "Paint_Green", "cleaning the new soot gives back the new paint");
             });
             t.RunCase("soot/book_survives_save_load", () =>
             {
                 var a = new RM_SootBook();
-                a.Lay("thing:wall1", false, Prev, SootLevel.Charred, 5000);
-                a.Lay("floor:7,8", true, null, SootLevel.Smudged, 4000);
+                a.Lay("thing:wall1", false, Prev, SootLevel.Charred, RM_SootKernel.ThingSootTicks);
+                a.Lay("floor:7,8", true, null, SootLevel.Smudged, RM_SootKernel.ThingSootTicks);
                 var b = new RM_SootBook();
                 b.LoadState(a.SaveState());
                 TestRunner.AssertEqual(2, b.Count, "both records come back");
-                var r = b.Weather(k => new SootLook(true, k == "thing:wall1" ? Charred : Smudged, true), 5000, 0.0);
-                TestRunner.AssertEqual(2, r.Count, "both wear off on their own clock after a load");
+                TestRunner.AssertEqual(0, b.Weather(k => new SootLook(true, k == "thing:wall1" ? Charred : Smudged, false),
+                    RM_SootKernel.ThingSootTicks, 1.0).Count, "after a load the soot still stays until a colonist acts");
+                var r = b.Weather(k => new SootLook(true, null, true), RM_SootKernel.WeatherPassTicks, 0.0);
+                TestRunner.AssertEqual(2, r.Count, "both give back their paint when cleaned after a load");
                 foreach (SootRestore x in r)
                     TestRunner.AssertTrue(x.Key == "thing:wall1" ? x.Paint == Prev : x.Paint == null, $"{x.Key} restores the paint it had");
                 var c = new RM_SootBook();
