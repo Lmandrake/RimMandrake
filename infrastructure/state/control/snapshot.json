@@ -10,7 +10,7 @@
   "UtilityCreatures"
  ],
  "all_switches": [],
- "last_act_at": 1796515814.0498307,
+ "last_act_at": 1796518693.348209,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000258",
@@ -28,14 +28,6 @@
    "design_ok": true,
    "mod": "DirectSun",
    "said": "fold the hand act ct_000302 (RIMMANDRAKE_BUILD_DESIGN_ONLY_SWITCH_DESIGNER_STOPS_WITH_BUILDS, built at f7ed85ef64): design text only, as act ct_000301 set it; the Designer runs, every build, test, deploy and in-game run of DirectSun stays off until its readiness list reads READY"
-  },
-  "FlowWorks": {
-   "act": "ct_000395",
-   "at_pacific": "2026-11-30 10:15:23 PM PST",
-   "control": true,
-   "date": "2026-11-30",
-   "mod": "FlowWorks",
-   "said": "his word: FlowWorks 0.2.0 is locked in but does not start until the Gimme Some Slack 0.3.0 increment is done; the Designer run that opens the version is design text and runs by hand; owed item RIMMANDRAKE_START_FLOWWORKS_ZERO_TWO_WHEN_SLACK_ZERO_THREE_IS_DONE"
   },
   "MachineLooks": {
    "act": "ct_000259",
@@ -130,10 +122,10 @@
    "store": true
   }
  },
- "rev": 651,
+ "rev": 657,
  "schema": 1,
- "sent_at": 1796516485.326906,
- "sent_at_utc": "2026-12-06T00:21:25Z",
+ "sent_at": 1796519185.7096105,
+ "sent_at_utc": "2026-12-06T01:06:25Z",
  "settings": {
   "account_plan.accounts": {
    "codex": {
@@ -608,9 +600,9 @@
    "MachineLooks",
    "UtilityCreatures"
   ],
-  "ticket_lane.game_work_pause.on": true,
-  "ticket_lane.game_work_pause.reason": "His ruling of 9:28 AM PST 2026-12-02: only one mod advances at first, Ignition; no other game content; art is exempt and runs on its own schedule; all pipeline work runs on every machine with game access. A mod's game work waits until he or the Conductor adds the mod to the advancing list.",
-  "ticket_lane.game_work_pause.since": "2026-11-27T09:47:00-08:00",
+  "ticket_lane.game_work_pause.on": false,
+  "ticket_lane.game_work_pause.reason": "Conductor: his card of 2026-12-05 'End all three' and his word 'Lift'; the ticket-update worker ended at 3:33 PM PST with every returning game ticket read against today's code (RIMMANDRAKE_UPDATE_HELD_GAME_TICKETS_BEFORE_THE_PAUSE_LIFTS, 5b1d927ea8)",
+  "ticket_lane.game_work_pause.since": "",
   "ticket_lane.load_lag_s": 300,
   "ticket_lane.load_line": 14.0,
   "ticket_lane.load_per_run": 2.0,
@@ -644,7 +636,7 @@
   ],
   "ticket_lane.no_home_shape_per_day": 5,
   "ticket_lane.onboard_classes": {
-   "game": "off",
+   "game": "on",
    "machine": "on",
    "mod": "on",
    "pipeline": "on"
@@ -704,16 +696,6 @@
    "scope": "mod:FeverWood",
    "until": null,
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
-  },
-  {
-   "act": "ct_000395",
-   "at_pacific": "2026-11-30 10:15:23 PM PST",
-   "date": "2026-12-01",
-   "layer": "control",
-   "said": "Lock it in for FlowWorks, but we don't start it until GSS next increment is done.",
-   "scope": "mod:FlowWorks",
-   "until": null,
-   "why": "his word: FlowWorks 0.2.0 is locked in but does not start until the Gimme Some Slack 0.3.0 increment is done; the Designer run that opens the version is design text and runs by hand; owed item RIMMANDRAKE_START_FLOWWORKS_ZERO_TWO_WHEN_SLACK_ZERO_THREE_IS_DONE"
   },
   {
    "act": "ct_000004",
