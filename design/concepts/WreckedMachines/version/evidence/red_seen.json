@@ -13,15 +13,15 @@
   "test_blob": "8fc35ab495221aa2f9f5f6d16e9742fd296ddad0"
  },
  "T_KERNEL_FUZZ": {
-  "at": "2026-12-06T04:31:27Z",
+  "at": "2026-12-06T05:12:47Z",
   "command": "python3 src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py",
   "file": "src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py",
-  "last": "wreckedmachines fuzz: 26000 cases, 419983 steps, 0.89s total -> FAILED",
-  "patch": "--- a/src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesPlacement.cs\n+++ b/src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesPlacement.cs\n@@ -114,7 +114,7 @@\n                 if (rand() < r.componentChancePerRuinMap) plan.components = 1;\n                 return plan;\n             }\n-            if (placeOnOrdinaryMaps && rand() < r.ordinaryMapChance) plan.ordinaryWreck = table[Pick(table, rand())].line;\n+            if (placeOnOrdinaryMaps && r.ordinaryMapChance >= 1 && rand() < r.ordinaryMapChance) plan.ordinaryWreck = table[Pick(table, rand())].line;\n             return plan;\n         }\n \n",
+  "last": "wreckedmachines fuzz: 29500 cases, 14837371 steps, 2.85s total -> FAILED",
+  "patch": "diff --git a/src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs b/src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs\nindex 9e9d63069ae..954c08fc42d 100644\n--- a/src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs\n+++ b/src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs\n@@ -130,7 +130,7 @@ namespace RimMandrake.WreckedMachines\n         public static float AutofarmerOffset(float before, float after, float ratio, bool stillOut)\n         {\n             if (!stillOut || !(ratio > 0f && ratio < 1f) || after == before) return after;\n-            return before + (after - before) * ratio;\n+            return after;\n         }\n \n         /// <summary>Who may lift a machine (rule R_lift): the data on its def. <paramref name=\"anyone\"/> (the shipped value) lets every\n",
   "patch_files": [
-   "src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesPlacement.cs"
+   "src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs"
   ],
-  "patch_sha": "02eb6cc9360c4c06",
+  "patch_sha": "7e3961eab204f98f",
   "rc": 1,
   "test_blob": "1c1eb6085d337ad0a3166420aec08c56fce607a0"
  },
@@ -141,6 +141,19 @@
   "patch_sha": "102aa3e37243d46a",
   "rc": 1,
   "test_blob": "c23e868e14e0aed863bb765e4113897d9b60b60e"
+ },
+ "T_TAKE_APART_NO_COMPONENT": {
+  "at": "2026-12-06T05:12:48Z",
+  "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_take_apart.py",
+  "file": "src/RimMandrake/WreckedMachines/selftest_wm_take_apart.py",
+  "last": "T_TAKE_APART_NO_COMPONENT: FAIL",
+  "patch": "diff --git a/src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedSmelter.xml b/src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedSmelter.xml\nindex 1f40b89d154..7aa789c349f 100644\n--- a/src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedSmelter.xml\n+++ b/src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedSmelter.xml\n@@ -288,9 +288,6 @@\n     <interactionCellOffset>(0,0,-2)</interactionCellOffset>\n     <surfaceType>Item</surfaceType>\n     <building>\n-      <leavingsBlacklist>\n-        <li>RM_WM_AncientComponent</li>\n-      </leavingsBlacklist>\n       <relatedBuildCommands>\n         <li>VFEFactory_FactoryHopper</li>\n       </relatedBuildCommands>\n",
+  "patch_files": [
+   "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedSmelter.xml"
+  ],
+  "patch_sha": "761fad3a0672250c",
+  "rc": 1,
+  "test_blob": "9ee534853e9e18ce0ba568b791e281cfaf89c5bd"
  },
  "sc_text_names_no_setting": {
   "at": "2026-12-06T04:22:43Z",
