@@ -274,14 +274,14 @@ def t_a_copy_wing_leaves_the_plate_whole(t: Path) -> list[str]:
     wing = dict(BELLY_CFG["wings"][0], copy=True)
     later = {"poly": [[0, 20], [60, 20], [60, 110], [0, 110]], "hinge": [58, 40], "sign": 1, "poses": [[0, 1, 1.0]] * N}
     plate, wings = FC.split(m, dict(BELLY_CFG, wings=[wing, later]))
-    plate0, _ = FC.split(m, BELLY_CFG)
+    plate0, control_wings = FC.split(m, BELLY_CFG)
     frames, plate_c, covers = FC.compose_facing(m, dict(BELLY_CFG, wings=[wing], order="over"), N)
     solid = m[..., 3] > 0
     out = []
     if not np.array_equal(plate, m):
         out.append(f"copy wing: plate differs from the master on {int((plate != m).any(-1).sum())} px (want 0)")
-    if not (wings[0][..., 3] > 0).any():
-        out.append("copy wing: the wing layer is empty (want the wing's master pixels)")
+    if not np.array_equal(wings[0], control_wings[0]):
+        out.append("copy wing: the moving layer differs from the non-copy wing layer")
     if (wings[1][..., 3] > 0).any():
         out.append("copy wing: a later wing took pixels the copy wing claimed")
     if not ((plate0[..., 3] == 0) & solid).any():
