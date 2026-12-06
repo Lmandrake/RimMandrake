@@ -3052,6 +3052,8 @@ BOOKKEEPING = {
     "rimflow/role_launch.py:stoppost_handoff": "a finished run's wrap-up step, an ExecStopPost (starts no model)",
     "rimflow/role_clones.py:make_in_background": "makes a missing role clone (`role_clones.py ensure`, a scratch "
                                                  "clone copy; starts no model)",
+    "rimflow/role_launch.py:catch_up_fetch": "a clone too far behind fetches origin outside the beat (a `git fetch` "
+                                             "unit; starts no model)",
 }
 
 
