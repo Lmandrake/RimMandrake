@@ -2658,3 +2658,10 @@ Outcome: CLEAN
 - what: Read updated `src/RimMandrake/Utils/game_versions.json` (10 lines; `"games": {}` and `workshop_measured["1.7"]` naming `owlchemist.cherrypicker` and `adaptive.storage.framework` with measured evidence) whole against `design/specs/2026-12-03-game-version-guard/boundary.md` (`boundary_check.py` 23 of 23) and `game_version.py` (`expected_for`, `measured`). Verified `selftest_game_version_guard.py` passes (`0 failed, 0 could not look`). Marked clean; census now reads `RESULT: 0 left of 2191 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE 2 updated pipeline files (selftest_test_budgets.py, list_dispatch.json)   Sun Dec  6 00:20:20 PST 2026
+- files: src/RimMandrake/Utils/selftest_test_budgets.py, src/RimMandrake/rimflow/list_dispatch.json
+- result: CLEAN
+- what: Read `src/RimMandrake/Utils/selftest_test_budgets.py` (985 lines, including new `t_runner_clone_parks_a_hand_path` covering `runner_clone_parks_a_hand_path`) whole against `design/specs/2026-12-04-test-time-budgets/boundary.md` (`boundary_check.py` 23 of 23) and ran `selftest_test_budgets.py` (`OK: 0 failure(s)`, 32/32). Read `src/RimMandrake/rimflow/list_dispatch.json` (30 lines; valid JSON with `claude_pause` on per owner's 2026-12-06 order) whole and verified `list_dispatch.py status` reads `Claude start pause: on` cleanly. Marked both files clean; census now reads `RESULT: 0 left of 2191 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
