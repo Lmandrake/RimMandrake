@@ -123,6 +123,12 @@ def _check_off():
     return control.blocked({"family": fam})
 
 
+def _failure_detail(result):
+    """Keep both output streams in the stored reason, with stderr last."""
+    output = (result.stdout or "") + "\n" + (result.stderr or "")
+    return " ".join(output.split())
+
+
 def check_agy_signed_in(runner=subprocess.run, exe=None):
     """Read sign-in state first by running `agy models` and verifying exit code 0."""
     cmd = [exe or agy_bin(), "models"]
@@ -131,8 +137,7 @@ def check_agy_signed_in(runner=subprocess.run, exe=None):
     except (OSError, subprocess.SubprocessError) as exc:
         return False, f"agy models could not run: {exc}"
     if res.returncode != 0:
-        detail = ((res.stderr or "") + "\n" + (res.stdout or "")).strip()
-        detail = " ".join(detail.split())[:300]
+        detail = _failure_detail(res)
         suffix = f": {detail}" if detail else ""
         return False, f"agy models exited {res.returncode}{suffix}"
     return True, "agy models exited 0"
@@ -167,7 +172,7 @@ def read_reviewer_units(runner=subprocess.run):
     except (OSError, subprocess.SubprocessError) as exc:
         return False, [], [], f"systemctl list-units failed: {exc}"
     if res.returncode != 0:
-        err = " ".join((res.stderr or res.stdout or "").split())[:300]
+        err = _failure_detail(res)
         return False, [], [], f"systemctl list-units exited {res.returncode}: {err}"
     live, failed = parse_reviewer_units(res.stdout)
     return True, live, failed, "ok"
@@ -431,7 +436,7 @@ def tick(apply=False, state_dir_override=None, state_dir=None, fx=None, now=None
         if getattr(res, "refused", False):
             launch_detail = f"launch refused: {getattr(res, 'why', None) or 'control refused'}"
         elif res.returncode != 0:
-            msg = " ".join(((res.stderr or "") + " " + (res.stdout or "")).split())[:300]
+            msg = _failure_detail(res)
             launch_detail = f"launch exited {res.returncode}: {msg}"
         else:
             launch_ok = True
@@ -496,7 +501,7 @@ def _default_make_clone(unit):
     res = subprocess.run(cmd, cwd=REPO, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True,
                          timeout=time_budget.LAUNCH_S)
     if res.returncode != 0:
-        err = " ".join((res.stderr or res.stdout or "").split())[:300]
+        err = _failure_detail(res)
         raise RuntimeError(f"scratch_clone.py exited {res.returncode}: {err}")
     lines = [ln.strip() for ln in (res.stdout or "").splitlines() if ln.strip()]
     clone = lines[-1] if lines else ""

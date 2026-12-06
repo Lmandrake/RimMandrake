@@ -12,6 +12,7 @@ import sys
 import tempfile
 import types
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 UTILS = HERE.parent / "Utils"
@@ -206,6 +207,42 @@ def t_stopped_or_failed_reviewer_raises_one_alarm():
               (calls["launch"], (Path(tmp) / "healthy.json").exists()))
 
 
+def t_preserves_reviewer_failure_detail():
+    preamble = "initial diagnostics\n" + "checking configuration\n" * 30
+    agy_stdout = "model lookup context\n"
+    agy_stderr = preamble + "Run agy auth login.\n"
+    units_output = preamble + "Failed to connect to user bus.\n"
+    launch_output = preamble + "Check the user unit permissions.\n"
+    cases = (
+        ("signed_out", "agy models exited 1", agy_stdout + agy_stderr,
+         _fx(agy_rc=1, agy_out=agy_stdout, agy_err=agy_stderr)),
+        ("could_not_look", "systemctl list-units exited 1", units_output,
+         _fx(units_rc=1, units_out=units_output)),
+        ("launch_failed", "launch exited 1", launch_output,
+         _fx(launch_rc=1, launch_why=launch_output)),
+    )
+    for status, command_failure, output, (fx, _) in cases:
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, _ = K.tick(apply=True, state_dir=tmp, fx=fx, now=T0)
+            reading = json.loads((Path(tmp) / "reading.json").read_text(encoding="utf-8"))
+            why = reading["why"]
+            check(rc == K.ALARM_RC and reading["status"] == status and command_failure in why,
+                  f"stored reading identifies {status} and its exit code", (rc, reading))
+            check(" ".join(output.split()) in why,
+                  f"stored reading retains all of {command_failure} output", why)
+
+    clone_output = preamble + "No scratch slots are free.\n"
+    with tempfile.TemporaryDirectory() as tmp:
+        with patch.object(K.subprocess, "run", return_value=_cp(1, stderr=clone_output)):
+            rc, _ = K.run_reviewer(unit="test-clone-failure", state_dir=tmp, now_fn=lambda: T0)
+        reading = json.loads((Path(tmp) / "last_run.json").read_text(encoding="utf-8"))
+        error = reading["error"]
+        check(rc == K.ERROR_RC and "scratch_clone.py exited 1" in error,
+              "stored run identifies the scratch clone command failure", reading)
+        check(" ".join(clone_output.split()) in error,
+              "stored run retains all of the scratch clone command output", error)
+
+
 def t_launch_uses_control_and_permissive_agy():
     # 1. No literal 'systemd-run' in outside_reviewer_keeper.py (goes exclusively through control.launch_unit)
     src = (HERE / "outside_reviewer_keeper.py").read_text(encoding="utf-8")
@@ -354,6 +391,7 @@ def main():
     t_plans_none_when_reviewer_live()
     t_sign_in_read_first_and_alarm_on_failure()
     t_stopped_or_failed_reviewer_raises_one_alarm()
+    t_preserves_reviewer_failure_detail()
     t_launch_uses_control_and_permissive_agy()
     t_pause_and_off_stop_it()
     t_healthy_reading_written_only_when_healthy()
