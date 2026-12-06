@@ -59,7 +59,7 @@ step 6), and each built row that runs `selftest_sun_heat.py` and reads red in th
 Those three rows read red only when one case of the suite fails: "tree crowns: a 275x275 raster at Greentide density
 takes at most 15 ms" (`Program.cs` line 1286, a wall-clock bar of the tree-crown spec, T5). `selftest_sun_heat.py
 --require` exits 1 when any case fails, so a row whose own case passes reads red too. On SteveDesktop on 2026-12-05 the
-case read 23.13, 15.12, 21.44, 19.13 and 21.03 ms in 5 of 10 runs, and under 15 ms in the other 5. Step 1 makes the
+case read 23.13, 15.12, 21.44, 19.13, 21.03, 18.74 and 22.20 ms in 7 of 13 runs, and under 15 ms in the other 6. Step 1 makes the
 suite green before any counted row. A looser bar is the Conductor's act; a measure that is not wall clock (an operation
 count) keeps the bar's meaning.
 

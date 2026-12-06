@@ -3,7 +3,7 @@
  "version": "0.1.0",
  "program": "src/RimMandrake/rimflow/preflight.py",
  "page": "design/specs/2026-12-05-preflight-one-program/boundary.md",
- "at": "2026-12-06T04:58:14Z",
+ "at": "2026-12-06T05:11:43Z",
  "verdict": "refuse",
  "exit_passes": true,
  "routes": [
@@ -173,8 +173,15 @@
   },
   {
    "check": "offline_green",
+   "line": "test C_no_biome_input",
+   "evidence": "red today (rc 1): FAIL tree crowns: a 275x275 raster at Greentide density takes at most 15 ms: the raster took 18.74 ms",
+   "smallest_fix": "make it green",
+   "route": "Stage 3"
+  },
+  {
+   "check": "offline_green",
    "line": "test T_SUN_HEAT",
-   "evidence": "red today (rc 1): FAIL tree crowns: a 275x275 raster at Greentide density takes at most 15 ms: the raster took 21.03 ms",
+   "evidence": "red today (rc 1): FAIL tree crowns: a 275x275 raster at Greentide density takes at most 15 ms: the raster took 22.20 ms",
    "smallest_fix": "make it green",
    "route": "Stage 3"
   }
@@ -288,7 +295,7 @@
    "id": "offline_green",
    "what": "every built offline test passes today",
    "verdict": "refuse",
-   "refusals": 1,
+   "refusals": 2,
    "evidence": "7 built offline tests, 7 commands run",
    "notes": null
   }
@@ -297,19 +304,19 @@
   "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"direct sun: a shadow is h / tan E long; none beside a wall at E 85, about 4 h at E 14\"": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 11.7,
+   "seconds": 12.1,
    "last": "65/65 passed"
   },
   "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"direct sun: the model takes no biome input (same E, same offset and shade in every biome)\"": {
-   "result": "PASS",
-   "rc": 0,
-   "seconds": 12.2,
-   "last": "65/65 passed"
+   "result": "FAIL",
+   "rc": 1,
+   "seconds": 14.3,
+   "last": "FAIL tree crowns: a 275x275 raster at Greentide density takes at most 15 ms: the raster took 18.74 ms"
   },
   "python3 src/RimMandrake/Utils/selftest_direct_sun.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 39.7,
+   "seconds": 35.0,
    "last": "ALL PASS"
   },
   "python3 src/RimMandrake/Utils/selftest_planet_fixed_sun.py": {
@@ -327,13 +334,13 @@
   "python3 src/RimMandrake/Utils/selftest_sun_heat.py": {
    "result": "FAIL",
    "rc": 1,
-   "seconds": 12.6,
-   "last": "FAIL tree crowns: a 275x275 raster at Greentide density takes at most 15 ms: the raster took 21.03 ms"
+   "seconds": 12.9,
+   "last": "FAIL tree crowns: a 275x275 raster at Greentide density takes at most 15 ms: the raster took 22.20 ms"
   },
   "python3 src/RimMandrake/Utils/selftest_tree_crowns.py": {
    "result": "PASS",
    "rc": 0,
-   "seconds": 30.2,
+   "seconds": 29.5,
    "last": "ALL PASS"
   }
  }
