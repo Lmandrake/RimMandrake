@@ -166,6 +166,24 @@ def _root():
     return root, cdir
 
 
+def t_resolve_keeps_the_build_after_a_stale_road_back():
+    root, cdir = _root()
+    record = M.load(root, PILOT)
+    record["moves"] = [{"from": "preflight", "to": "offline_build"}]
+    with open(os.path.join(cdir, M.RECORD), "w") as fh:
+        json.dump(record, fh)
+    st = {"mods": {PILOT: {"road_back": {"caused_by": ROUTE, "from": "in_game"}}}}
+    facts = {PILOT: {"version": VER, "live_units": []}}
+    row = {"mod": PILOT, "stage": "offline_build", "decision": "launch"}
+    rows, launches = A.resolve(root, {}, st, facts, [row], [PILOT], 100, {
+        "open_items": lambda ids: ALL_LIVE, "version_bugs": lambda mod, ver: [],
+        "designer_state": lambda mod: None, "ticket_runs": lambda item: [],
+    })
+    row = rows[0]
+    return (launches == [PILOT] and row.get("decision") == "launch" and not row.get("aut")
+            and row.get("game_only_items") == [LIVE_A, LIVE_B]), (row, launches)
+
+
 def _snap(cdir):
     out = {}
     for d, _, fs in os.walk(cdir):
@@ -329,7 +347,7 @@ def t_the_offline_holder_run_drives_its_named_game():
 
 def main():
     tests = [t_game_only_road_back_takes_the_exit, t_a_record_not_sent_from_stage6_takes_no_exit,
-             t_version_bug_goes_before_the_exit,
+             t_resolve_keeps_the_build_after_a_stale_road_back, t_version_bug_goes_before_the_exit,
              t_spent_version_bug_holds_the_exit, t_unreadable_version_bugs_take_no_exit,
              t_version_bugs_read_by_title_kind_and_needs, t_act_advances_and_lands, t_a_file_git_ignores_is_never_landed,
              t_unlanded_act_puts_files_back,
