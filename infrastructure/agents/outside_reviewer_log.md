@@ -2481,3 +2481,10 @@ Outcome: CLEAN
 - what: Audited all 361 XML files across the four mods whose flyer defs changed since the 20:14 PST sweep against `src/` and RimWorld `Data/`. Found 0 new faults across all four checks (`animal-density`: `RM_Abyss` 1.8, `RM_LongShade` 0.4, `RM_WeepingStones` 1.5; `mayrequire-top-level`: 0; `xpath-matches-nothing`: 0 errors from `validate_patch.py` and all `src/`/`Data/` XPaths hit >= 1; `undeclared-defname`: 0). `SWBestiary`'s existing 8 `MayRequire="Ludeon.RimWorld.Odysse"` findings and 1 `could not look` (`Waterline_Lane1.xml`) remain on `origin/outside-review/DEF_AUDIT_SWBestiary`; `Abyss/Patches/Abyss_Rename.xml` guards optional third-party `GR_Nighthrumbo` (`PatchOperationConditional`, no `small_list.json`).
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE ticket-runs-bundle boundary and 2 registration rows   Sat Dec  5 21:49:26 PST 2026
+- files: design/specs/2026-12-06-ticket-runs-bundle/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-06-ticket-runs-bundle.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_ticket_runs_bundle.py.json
+- result: CLEAN
+- what: Read all three files whole alongside `src/RimMandrake/rimflow/selftest_ticket_runs_bundle.py` and `maturation_autonomy.ticket_runs`. Verified `boundary_check.py` covers 5 of 5 promises, `selftest_ticket_runs_bundle.py` passes (`PASS (6 checks, 0 failed)`), and `selftest_shared_lists.py` passes (`ALL PASS`). Marked all three files clean. Census now reads `RESULT: 0 left of 2186 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
