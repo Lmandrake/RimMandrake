@@ -112,11 +112,12 @@ def parse(text):
                 bar = r["bar"].strip("`")
                 if bar in out["matrix"]:
                     out["faults"].append("Matrix: bar %s has two rows" % bar)
-                cell = r["decided by"].strip()
-                if cell.lower().replace(" ", "").startswith(OFFLINE):
-                    out["matrix"][bar] = [OFFLINE + cell.split(":", 1)[1].strip().strip("`")]
-                else:
-                    out["matrix"][bar] = _list(cell)
+                ents = []
+                for e in _list(r["decided by"]):
+                    if e.lower().replace(" ", "").startswith(OFFLINE):
+                        e = OFFLINE + e.split(":", 1)[1].strip().strip("`")
+                    ents.append(e)
+                out["matrix"][bar] = ents
     return out
 
 

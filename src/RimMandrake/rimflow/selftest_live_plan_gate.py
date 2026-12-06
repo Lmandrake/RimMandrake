@@ -131,6 +131,19 @@ def t_a_plan_names_real_scenarios_and_checks():
         "ghost": ghost, "bad_run": bad_run, "disagree": disagree}
 
 
+def t_a_bar_may_name_two_offline_checks():
+    """A bar decided offline by two checks lists both: `offline: A, offline: B` is two entries, not one."""
+    tests = dict(TESTS, T_LOADS={"kind": "offline", "stage": "2"})
+    two = LP.check(LP.parse(page(GOOD_SCEN, GOOD_MATRIX[:-1] + [("settings_switch", "offline: T_KERNEL, offline: T_LOADS")])),
+                   BARS, VER, tests)
+    ghost = LP.check(LP.parse(page(GOOD_SCEN, GOOD_MATRIX[:-1] + [("settings_switch", "offline: T_KERNEL; offline: T_NONE")])),
+                     BARS, VER, tests)
+    entries = LP.parse(page(GOOD_SCEN, GOOD_MATRIX[:-1] + [("settings_switch", "offline: `T_KERNEL`, offline:T_LOADS")]))[
+        "matrix"].get("settings_switch")
+    return (two == [] and any("T_NONE" in w for w in ghost) and not any("T_KERNEL" in w for w in ghost)
+            and entries == ["offline:T_KERNEL", "offline:T_LOADS"]), {"two": two, "ghost": ghost, "entries": entries}
+
+
 def t_each_scenario_has_its_readings_before_the_run():
     out = {}
     for name, scen in (("empty", ("front", "sc_front", "fire_spreads, pawns_flee", "", "no cell burns")),
@@ -289,6 +302,7 @@ def t_live_gate_cli_exits_by_state():
 
 def main():
     tests = (t_a_plan_decides_every_locked_bar, t_a_plan_names_real_scenarios_and_checks,
+             t_a_bar_may_name_two_offline_checks,
              t_each_scenario_has_its_readings_before_the_run, t_a_plan_is_minimal, t_a_plan_is_of_the_locked_version,
              t_a_plan_is_landed_only_on_origin, t_the_live_card_waits_for_the_build_and_offline_cards,
              t_the_live_card_waits_for_a_landed_plan, t_a_fast_add_row_waits_only_for_the_plan,

@@ -50,6 +50,9 @@ COMPONENT = "RM_WM_AncientComponent"
 LEVELS = (("wrecked", "Wrecked"), ("kludged", "Kludged"), ("refurbished", "Refurbished"))
 FACINGS = ("_north", "_south", "_east", "_west")
 ART_RECORDS = os.path.join("design", "concepts", "WreckedMachines", "version", "evidence", "art")
+# onboard.py loads this file by path (load_rows_for), so its own folder is not on sys.path then: put it there
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
 from selftest_wm_onboarding_table import VFEF_DEFAULT  # noqa: E402
 ROWS = ("three_level_defs", "wreck_is_carried", "two_projects_studied", "pictures_of_its_own", "pictures_judged",
         "table_row_whole", "settings_line")
