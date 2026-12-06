@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """He walks a mod on its small list, on the game that holds the walk save (owner, 2026-11-24; page
 design/specs/2026-11-24-full-list-walk-not-per-mod/boundary.md). Offline: every reading is a stand-in."""
+import atexit
 import contextlib
 import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 
@@ -55,7 +57,8 @@ def j(need, tl=BASE, also=None, fold=frozenset()):
 
 
 def tree(files):
-    d = tempfile.mkdtemp()
+    d = tempfile.mkdtemp(prefix="selftest_walk_small_list_")
+    atexit.register(shutil.rmtree, d, ignore_errors=True)
     for rel, txt in files.items():
         p = os.path.join(d, rel)
         os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -296,6 +299,14 @@ def t_a_homed_mod_needs_what_its_own_files_need():
         faults, off = SL.check(root, "Homed", {}, {"dep.mod", "mine.dep", "other.dep"}, set())
     check(len(faults) == 1 and "mine.dep" in faults[0] and "other.dep" not in faults[0] and not off,
           "...the small-list check reports only the homed mod's missing dependency (%s)" % faults)
+    bad_home = tree({
+        "design/concepts/BadJson/code_home.json": "{broken",
+        "design/concepts/MissingFolder/code_home.json": json.dumps({"homes": [{"folder": "src/RimMandrake/Absent"}]}),
+    })
+    check("code_home.json" in (raises(SL.mod_needs, bad_home, "BadJson") or ""),
+          "...an unparseable code_home.json is could not look")
+    check("code_home.json" in (raises(SL.mod_needs, bad_home, "MissingFolder") or ""),
+          "...a code_home.json naming an absent folder is could not look")
 
 
 def t_an_undeployed_repo_mod_resolves_its_small_list():
