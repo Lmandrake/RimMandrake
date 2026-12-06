@@ -230,8 +230,7 @@ def t_setting_gemini_sends_whole_job_no_claude_launch():
         expected_brief, _ = M.brief_text(root, "FlowWorks", bars=row.get("batch"))
         sent = world["whole_sends"][0]
         ok(sent["provider"] == "gemini" and sent["item"] == world["filed"][0]["item"]
-           and "# Offline build (Stage 3): FlowWorks" in sent["brief"]
-           and sent["brief"].splitlines()[:2] == expected_brief.splitlines()[:2],
+           and sent["brief"] == expected_brief,
            "whole-job send uses maturation.py brief <Mod> for gemini")
 
         # Codex works the same way via the same setting
@@ -245,6 +244,10 @@ def t_setting_gemini_sends_whole_job_no_claude_launch():
            and world2["filed"][0]["provider"] == "codex",
            "setting codex sends 1 codex whole job and 0 Claude launches (dec=%s)"
            % rd2["mods"]["FlowWorks"].get("decision"))
+
+        expected_codex_brief, _ = M.brief_text(root, "FlowWorks", bars=rd2["mods"]["FlowWorks"].get("batch"))
+        ok(len(world2["whole_sends"]) == 1 and world2["whole_sends"][0]["brief"] == expected_codex_brief,
+           "whole-job send uses maturation.py brief <Mod> for codex")
 
         # Verify model.py spawn accepts provider field and folds it onto Item.provider
         w = model.replay([
