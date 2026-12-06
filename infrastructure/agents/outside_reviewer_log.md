@@ -3091,3 +3091,9 @@ Outcome: CLEAN
 - what: Read both boundary pages whole against their code and selftests. `boundary_check.py` read 9 of 9 on incident-clerk and 11 of 11 on bridge-v2. `selftest_incident_clerk.py` (9 of 9), `selftest_scene_force.py` (4 of 4, all plants red), and `selftest_scene_tick_wiring.py` (11 of 11, all plants red) all passed. Added one polish nit to `design/specs/2026-11-23-bridge-v2/polish.md` for `JoyGiverDef` in `via` and `It accepts`. Marked both files clean. Census reads `RESULT: 0 left of 2197 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+
+## whole_job:RIMMANDRAKE_PROVE_EXPLOSIVEKNOCKBACK_T_RED_SEEN_OWED_RUN_THREE-61feadaeeece40e9a2422ddcf89d20bd   2026-12-06 11:47 PST
+- result: HANDED BACK
+- why: two sessions in a row left with no landed commit and no new log entry
+- machine: MT-515497
