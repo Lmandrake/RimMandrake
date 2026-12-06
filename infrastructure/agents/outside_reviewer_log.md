@@ -2431,3 +2431,10 @@ Outcome: CLEAN
 - what: Read updated `selftest_test_budgets.py` (892 lines, including the added non-repeat clear assertion in `t_tip_check_clears_its_alarm_on_green`) whole against `design/specs/2026-12-04-test-time-budgets/boundary.md` (21 of 21 promises covered). Verified `selftest_test_budgets.py` passes all 30 tests (`OK: 0 failure(s)`). Marked clean. Census now reads `RESULT: 0 left of 2178 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE preflight.py, selftest, boundary page and 3 registration rows   Sat Dec  5 20:58:43 PST 2026
+- files: src/RimMandrake/rimflow/preflight.py, src/RimMandrake/rimflow/selftest_preflight.py, design/specs/2026-12-05-preflight-one-program/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-05-preflight-one-program.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.preflight.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_preflight.py.json
+- result: CLEAN
+- what: Read all six new preflight files whole against `design/specs/2026-12-05-preflight-one-program/boundary.md` and `maturation.read_preflight_exit`. Verified `code_review_status.py check src/RimMandrake/rimflow/preflight.py` CLEAN (7 of 7 promises covered, `selftest_preflight.py` ALL PASS 0 failed), `selftest_shared_lists.py` ALL PASS, and `tests_name_their_part.py check` 0 refused. Logged one minor nit on `design/specs/2026-12-05-preflight-one-program/polish.md` (`--no-run` with 0 built offline tests). Marked all six files clean. Census now reads `RESULT: 0 left of 2183 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
