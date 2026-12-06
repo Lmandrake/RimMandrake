@@ -66,7 +66,8 @@
  "unlisted_suites": {
   "src/RimMandrake/WreckedMachines/selftest_wm_scenes.py": "proof-harness completeness: each scene of validation.py has its asserted start, its control and no forbidden act after the start, on a fake game; not a mod behaviour",
   "src/RimMandrake/bridgetools/selftest_wreck_reads.py": "the generic bridge reads that the scenes use (thing_set_sample, install_blueprint, study record, processor_fill, reach_edge, caravan reads), with planted faults; a test of the bridge, not of the mod",
-  "src/RimMandrake/WreckedMachines/selftest_salvage_rule_room.py": "T_SALVAGE_RULE runs in a room of only its declared file and reads, as a judge's room is built; a test of the table row, not of the mod"
+  "src/RimMandrake/WreckedMachines/selftest_salvage_rule_room.py": "T_SALVAGE_RULE runs in a room of only its declared file and reads, as a judge's room is built; a test of the table row, not of the mod",
+  "src/RimMandrake/WreckedMachines/selftest_repair_walk_room.py": "T_REPAIR_STATE_WALK runs in a room of only its declared file and reads, as a judge's room is built; a test of the table row, not of the mod"
  },
  "tests": {
   "T_KERNEL_FUZZ": {
@@ -291,7 +292,10 @@
     "src/RimMandrake/Utils/winbuild.py",
     "src/RimMandrake/Utils/rmpaths.py",
     "src/RimMandrake/Utils/close_evidence.py",
-    "src/RimMandrake/contracts/jsonl.py"
+    "src/RimMandrake/contracts/jsonl.py",
+    "src/Directory.Build.targets",
+    "src/Directory.Build.props",
+    "src/RimMandrake/_Shared/SalvageRule/RM_SalvageRuleKernel.cs"
    ],
    "command": "python3 src/RimMandrake/Utils/selftest_wreckedmachines_repair_walk.py",
    "runs_today": {
