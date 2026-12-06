@@ -2333,3 +2333,17 @@ Outcome: CLEAN
 - what: Read and verified the four upstream-updated `.py` files, four updated boundary `.md` pages, 1,271 `.json` files, and 1 `.jsonl` file. Verified all four selftests pass locally (`selftest_maturation_rescue.py`, `selftest_blind_one_round.py`, `selftest_fresh_read_beside.py`, `selftest_work_starters_census.py`). Verified JSON/JSONL validity and references via `boundary_check.py`, `selftest_shared_lists.py`, `tests_name_their_part.py check`, `time_budget_lint.py`, and `scene_size.py check` (all RC=0). Marked all 1,280 files clean. Census now reads `RESULT: 0 left of 2178 matched` (RC=0; scan complete).
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE 2 updated selftests and 6 calibration rows   2026-12-05 19:57 PST
+- files: src/RimMandrake/rimflow/selftest_fresh_read_beside.py, src/RimMandrake/rimflow/selftest_live_kinds.py, infrastructure/state/judge_calibration/art.json, infrastructure/state/judge_calibration/blind_round.json, infrastructure/state/judge_calibration/code_fix.json, infrastructure/state/judge_calibration/live_game.json, infrastructure/state/judge_calibration/repaired_check.json, infrastructure/state/judge_calibration/walk_brief.json
+- result: CLEAN
+- what: Read two updated selftests (`selftest_fresh_read_beside.py`, `selftest_live_kinds.py`) and six recalibrated `judge_calibration/*.json` rows whole. Verified `selftest_fresh_read_beside.py` passed 37/37 and `selftest_live_kinds.py` passed 28/28 with all 26 planted faults caught. Marked all eight files clean. Census now reads `RESULT: 0 left of 2178 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
+
+## RULINGS_DIGEST   2026-12-05 19:57 PST
+- files: design/specs/2026-11-30-old-rulings-census/rulings.csv, infrastructure/agents/outside_review/rulings_digest/*.md
+- result: SKIPPED
+- what: Verified `infrastructure/agents/outside_review/rulings_digest/` on `main` already covers all 336 BARE rows of `design/specs/2026-11-30-old-rulings-census/rulings.csv` (0 missing). No unrecorded BARE rows remain. Moving to Kind 5 (def audit).
+- landed: main (already landed on main; log entry landed here)
+- machine: nothing
