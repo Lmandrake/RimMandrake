@@ -2283,7 +2283,7 @@ def concept_dir(cfg, concept):
 def catch_up_fetch(repo, runner=subprocess.run):
     """LIVE_RESTORE_DISPATCHER_4D3A102C: a clone whose fetch cannot finish inside the beat catches up outside it, in
     a transient user unit of its own (its own cgroup, no step deadline, no 1 GB beat cap). One unit per clone: a second
-    start while one runs is refused by systemd and said. -> one line (never raises)."""
+    start while one runs is refused by systemd and said. Other failures include the command output. -> a note."""
     unit = "rm-catchup-fetch-%s" % hashlib.sha1(os.path.realpath(repo).encode()).hexdigest()[:10]
     argv = ["systemd-run", "--user", "--collect", "--unit", unit, "--property=Nice=5",
             "git", "-C", repo, "fetch", "-q", "origin", "main"]
@@ -2295,9 +2295,11 @@ def catch_up_fetch(repo, runner=subprocess.run):
     if r.returncode == 0:
         return "catch-up fetch started in %s" % unit
     err = (r.stderr or "").strip()
-    if "already" in err:
+    service = "Unit %s.service " % unit
+    if service + "already exists" in err or service + "was already loaded or has a fragment file" in err:
         return "catch-up fetch already running in %s" % unit
-    return "catch-up fetch not started (systemd-run exited %d: %s)" % (r.returncode, err[:200])
+    output = "\n".join(filter(None, ((r.stdout or "").strip(), err)))
+    return "catch-up fetch not started (systemd-run exited %d: %s)" % (r.returncode, output)
 
 
 # budget: danger=a hung fetch holds the designer's judge; longest=3.7s (15 fetches sampled at load 20 to 52, 2026-11-24)

@@ -193,12 +193,14 @@ def t_one_catch_up_unit_per_clone(tmp):
 
     def runner(argv, **kw):
         runs.append(argv)
-        return subprocess.CompletedProcess(argv, 1 if len(runs) > 1 else 0, "",
-                                           "Failed to start transient service unit: Unit x already exists."
-                                           if len(runs) > 1 else "")
+        unit = argv[argv.index("--unit") + 1]
+        duplicate = ("Unit %s.service already exists." % unit, "Unit %s.service was already loaded or has a fragment file." % unit)
+        if len(runs) == 1:
+            return subprocess.CompletedProcess(argv, 0, "", "")
+        return subprocess.CompletedProcess(argv, 1, "", "Failed to start transient service unit: " + duplicate[len(runs) - 2])
     one = RL.catch_up_fetch(repo, runner=runner)
     two = RL.catch_up_fetch(alias, runner=runner)
-    RL.catch_up_fetch(os.path.join(tmp, "other"), runner=runner)
+    three = RL.catch_up_fetch(os.path.join(tmp, "other"), runner=runner)
     check("catch_up_fetch: a transient user unit runs `git fetch origin main` on the clone, outside the beat",
           runs and runs[0][:2] == ["systemd-run", "--user"]
           and runs[0][-7:] == ["git", "-C", repo, "fetch", "-q", "origin", "main"], runs[:1])
@@ -209,12 +211,26 @@ def t_one_catch_up_unit_per_clone(tmp):
           units[0] == units[1] and units[0] != units[2], units)
     check("catch_up_fetch: started, then already running, is said",
           one.startswith("catch-up fetch started in rm-catchup-fetch-")
-          and two.startswith("catch-up fetch already running in"), (one, two))
+          and two.startswith("catch-up fetch already running in")
+          and three.startswith("catch-up fetch already running in"), (one, two, three))
 
     def boom(argv, **kw):
         raise FileNotFoundError("systemd-run")
     check("catch_up_fetch: a machine with no systemd-run says so and does not raise",
           RL.catch_up_fetch(repo, runner=boom).startswith("catch-up fetch not started"), "")
+
+
+def t_catch_up_failure_keeps_command_output(tmp):
+    stdout = "systemd-run invocation details"
+    stderr = "Failed to start transient service unit\n" + "context " * 40 + "Access denied"
+    for error in (stderr, stderr + " (user bus already closed)"):
+        def runner(argv, **kw):
+            return subprocess.CompletedProcess(argv, 7, stdout=stdout + "\n", stderr=error + "\n")
+
+        note = RL.catch_up_fetch(tmp, runner=runner)
+        check("catch-up-failure-keeps-command-output",
+              "catch-up fetch not started" in note and "systemd-run exited 7" in note
+              and stdout in note and error in note, note)
 
 
 def main():
@@ -223,7 +239,7 @@ def main():
         for i, t in enumerate((t_a_cut_judge_fetch_kills_its_group, t_a_cut_judge_fetch_catches_up_outside_the_beat,
                                t_a_cut_seat_sync_git_kills_its_group, t_caller_exception_kills_fetch_group,
                                t_a_timed_out_level_sync_catches_up,
-                               t_one_catch_up_unit_per_clone)):
+                               t_one_catch_up_unit_per_clone, t_catch_up_failure_keeps_command_output)):
             d = os.path.join(tmp, str(i))
             os.makedirs(d)
             t(d)

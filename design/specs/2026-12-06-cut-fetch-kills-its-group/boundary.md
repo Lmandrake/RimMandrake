@@ -41,6 +41,9 @@ cannot finish in the beat: in its own unit, its `index-pack` peaked at 1.8 GB.
 - **one-catch-up-unit-per-clone.** `catch_up_fetch` starts `git -C <clone> fetch -q origin main` in a transient user
   unit (`systemd-run --user --collect`), named from the clone's real path. So a second start while one runs is refused
   by systemd and is said as "already running". It never raises. A machine with no `systemd-run` reads "not started".
+- **catch-up-failure-keeps-command-output.** When `systemd-run` fails to start the fetch for another reason, the
+  note names its exit code and keeps the complete diagnostic text from stdout and stderr. Leading and trailing
+  whitespace may be removed.
 
 ## LIMITS
 

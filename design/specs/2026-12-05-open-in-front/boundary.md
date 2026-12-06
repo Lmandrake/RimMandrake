@@ -55,6 +55,9 @@ by `open_front.py --no-raise` against `open_front.py` (section LIVE).
 - **open-front-four-answers.** Exit 0 opened and in front; 1 opened and measured NOT IN FRONT; 2 COULD NOT OPEN (no
   such path, no Windows path, the start failed); 3 COULD NOT LOOK (no window of it seen, or no answer from PowerShell).
   The line names the case and the window.
+- **open-front-keeps-unparsed-diagnostics.** When PowerShell exits without an answer on stdout, the verdict names
+  its exit code and keeps the complete diagnostic text from stdout and stderr. Leading and trailing whitespace may
+  be removed. An answer on stdout can be read when PowerShell also prints to stderr.
 - **open-front-text-stays-data.** A path reaches PowerShell only inside a single-quoted string, with each quote
   doubled, in one `-EncodedCommand`. No shell parses it.
 - **open-front-never-opens-under-test.** In a test process (`test_process.under_test`), the real PowerShell is never

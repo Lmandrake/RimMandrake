@@ -29,15 +29,16 @@ def check(cond, name, detail=""):
 
 class Fake:
     """A fake PowerShell: records each argv and answers `answer` (a dict, printed as one JSON line) or raw text."""
-    def __init__(self, answer=None, rc=0, raw=None, boom=None):
+    def __init__(self, answer=None, rc=0, raw=None, boom=None, stderr=""):
         self.calls, self.answer, self.rc, self.raw, self.boom = [], answer, rc, raw, boom
+        self.stderr = stderr
 
     def __call__(self, argv, **kw):
         self.calls.append(argv)
         if self.boom:
             raise self.boom
         out = self.raw if self.raw is not None else json.dumps(self.answer) + "\n"
-        return subprocess.CompletedProcess(argv, self.rc, stdout=out, stderr="")
+        return subprocess.CompletedProcess(argv, self.rc, stdout=out, stderr=self.stderr)
 
 
 def answer(how="alt", window=True, started=True, fg_same=True):
@@ -128,6 +129,18 @@ def t_open_front_four_answers():
     r = subprocess.run([sys.executable, os.path.join(HERE, "open_front.py")], capture_output=True, text=True,
                        timeout=60)
     check(r.returncode == 2, "open-front-four-answers (no target: usage, exit 2)", r.returncode)
+
+
+def t_open_front_keeps_unparsed_diagnostics():
+    p = O.plan_win("typora", r"D:\x\a.md")
+    stdout = "Loading the opener\nAdd-Type failed"
+    stderr = "#< CLIXML\n" + "context " * 50 + "Compiler error"
+    rc, line = O.open_planned(p, run=Fake(rc=7, raw=stdout, stderr=stderr))
+    check(rc == 3 and "no answer from PowerShell (exit 7)" in line
+          and stdout + "\n" + stderr in line, "open-front-keeps-unparsed-diagnostics (both streams)", line)
+    rc, line = O.open_planned(p, run=Fake(answer("plain"), stderr="{a diagnostic, not an answer}\n"))
+    check(rc == 0 and "IN FRONT" in line,
+          "open-front-keeps-unparsed-diagnostics (an answer comes from stdout)", line)
 
 
 def t_open_front_text_stays_data():
@@ -262,7 +275,8 @@ def t_every_opener_goes_through_open_front():
 
 def main():
     for t in (t_open_front_raises_the_window, t_open_front_picks_the_opener, t_open_front_four_answers,
-              t_open_front_text_stays_data, t_open_front_never_opens_under_test, t_every_opener_goes_through_open_front):
+              t_open_front_keeps_unparsed_diagnostics, t_open_front_text_stays_data,
+              t_open_front_never_opens_under_test, t_every_opener_goes_through_open_front):
         try:
             t()
         except Exception as e:      # a crash is a failure of that test, named

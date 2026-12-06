@@ -305,17 +305,18 @@ def script_of(argv):
     return base64.b64decode(argv[argv.index("-EncodedCommand") + 1]).decode("utf-16-le")
 
 
-def verdict(p, rc, out):
+def verdict(p, rc, stdout, stderr=""):
     """-> (exit, line) from the PowerShell answer. Four answers: in front, not in front, could not open, could not
     look."""
     what = "%s in %s" % (p["shown"], "its default viewer" if p["app"] == "default" else p["app"])
     if rc is None:
-        return 3, "COULD NOT LOOK: %s: PowerShell did not run (%s)" % (what, out)
-    line = next((ln for ln in reversed((out or "").splitlines()) if ln.strip().startswith("{")), "")
+        return 3, "COULD NOT LOOK: %s: PowerShell did not run (%s)" % (what, stdout)
+    line = next((ln for ln in reversed((stdout or "").splitlines()) if ln.strip().startswith("{")), "")
     try:
         d = json.loads(line)
     except ValueError:
-        return 3, "COULD NOT LOOK: %s: no answer from PowerShell (exit %s): %s" % (what, rc, (out or "").strip()[-300:])
+        output = "\n".join(filter(None, ((stdout or "").strip(), (stderr or "").strip())))
+        return 3, "COULD NOT LOOK: %s: no answer from PowerShell (exit %s): %s" % (what, rc, output)
     if not d.get("started"):
         return 2, "COULD NOT OPEN %s: %s" % (what, d.get("error", "the start failed"))
     w, how, fg = d.get("window"), d.get("raise"), d.get("fg") or {}
@@ -350,7 +351,7 @@ def open_planned(p, raise_=True, run=None, wait_s=WAIT_S):
                    else None)
     except (OSError, subprocess.SubprocessError) as e:
         return verdict(p, None, "%s: %s" % (type(e).__name__, e))
-    return verdict(p, r.returncode, (r.stdout or "") + (r.stderr or ""))
+    return verdict(p, r.returncode, r.stdout, r.stderr)
 
 
 def main(argv=None):
