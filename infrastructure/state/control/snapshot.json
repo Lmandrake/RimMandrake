@@ -10,7 +10,7 @@
   "UtilityCreatures"
  ],
  "all_switches": [],
- "last_act_at": 1796526771.640484,
+ "last_act_at": 1796529558.5829668,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -19,15 +19,6 @@
    "date": "2026-12-05",
    "mod": "ColdStorage",
    "said": "his word of 2026-11-20: Cold Storage is too small to be a mod alone and is something for later; it stays off until he says whether it advances alone, folds into Cuisine, or stays parked. The readiness list of 2026-12-05 (092da40328) reads NOT READY on this one point only"
-  },
-  "DirectSun": {
-   "act": "ct_000303",
-   "at_pacific": "2026-11-28 01:16:56 AM PST",
-   "control": true,
-   "date": "2026-11-28",
-   "design_ok": true,
-   "mod": "DirectSun",
-   "said": "fold the hand act ct_000302 (RIMMANDRAKE_BUILD_DESIGN_ONLY_SWITCH_DESIGNER_STOPS_WITH_BUILDS, built at f7ed85ef64): design text only, as act ct_000301 set it; the Designer runs, every build, test, deploy and in-game run of DirectSun stays off until its readiness list reads READY"
   },
   "MachineLooks": {
    "act": "ct_000665",
@@ -115,10 +106,10 @@
    "store": true
   }
  },
- "rev": 667,
+ "rev": 671,
  "schema": 1,
- "sent_at": 1796527286.5492835,
- "sent_at_utc": "2026-12-06T03:21:26Z",
+ "sent_at": 1796529986.636598,
+ "sent_at_utc": "2026-12-06T04:06:26Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -588,6 +579,7 @@
   "ticket_lane.code_review_pause.since": "",
   "ticket_lane.code_review_pause.until": "until the system account resets, Wed Dec 2 12:00 PM PST",
   "ticket_lane.codex_lane.enabled": true,
+  "ticket_lane.codex_lane.gemini_first": true,
   "ticket_lane.codex_lane.max_live": 6,
   "ticket_lane.codex_lane.max_live_reviews": 6,
   "ticket_lane.codex_lane.max_voids_per_item": 2,
@@ -678,16 +670,6 @@
    "scope": "mod:Contagion",
    "until": null,
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
-  },
-  {
-   "act": "ct_000303",
-   "at_pacific": "2026-11-28 01:16:56 AM PST",
-   "date": "2026-11-28",
-   "layer": "control",
-   "said": null,
-   "scope": "mod:DirectSun",
-   "until": null,
-   "why": "fold the hand act ct_000302 (RIMMANDRAKE_BUILD_DESIGN_ONLY_SWITCH_DESIGNER_STOPS_WITH_BUILDS, built at f7ed85ef64): design text only, as act ct_000301 set it; the Designer runs, every build, test, deploy and in-game run of DirectSun stays off until its readiness list reads READY"
   },
   {
    "act": "ct_000003",
