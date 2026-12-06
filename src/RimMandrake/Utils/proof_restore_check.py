@@ -352,9 +352,46 @@ def check_cs(rel: str, text: str):
                     if not (runs_in_finally and runs_in_catch):
                         add(kind, m, "restore-delegate-not-run-on-throw", target)
                     break
+        # (d) inside a private method whose every call in this file sits in a try whose finally writes the target back
+        # (only this file can call a private method; RM_GraffitiProof_Bundle.cs Pick, 2026-12-05)
+        if not guarded:
+            guarded = _callers_restore(f, encl, kind, target)
         if not guarded:
             add(kind, m, "unrestored-on-throw", target)
     return hits
+
+
+METHOD_HEAD = re.compile(r"(?:^|\s)(?P<mods>(?:(?:private|static|public|internal|protected|unsafe|async)\s+)*)"
+                         r"[\w<>\[\],.?]+\s+(?P<name>\w+)\s*\([^()]*\)$")
+NOT_METHOD = {"if", "for", "foreach", "while", "switch", "catch", "using", "lock", "fixed"}
+
+
+def _callers_restore(f, encl, kind, target) -> bool:
+    """True when the poke's innermost enclosing method is private (no public, internal or protected modifier) and each of
+    its calls in the file lies in a try block whose finally writes the target back. False with no call."""
+    for b in reversed(encl):
+        mh = METHOD_HEAD.search(b[2])
+        if not mh or mh.group("name") in NOT_METHOD:
+            continue
+        if re.search(r"\b(public|internal|protected)\b", mh.group("mods")):
+            return False
+        name = mh.group("name")
+        calls = [c.start() for c in re.finditer(r"(?<![\w.])%s\s*\(" % re.escape(name), f.s)
+                 if not (b[0] - len(b[2]) - 2 <= c.start() < b[0])]
+        if not calls:
+            return False
+        for c in calls:
+            ok = False
+            for cb in reversed(f.enclosing(c)):
+                if cb[2] == "try":
+                    _, fin = f.after_try(cb[1])
+                    if fin and _writes_target(f.s[fin[0]:fin[1]], kind, target):
+                        ok = True
+                        break
+            if not ok:
+                return False
+        return True
+    return False
 
 
 # ------------------------------------------------------------------------------------------------------------ Py

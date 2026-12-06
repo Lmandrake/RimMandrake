@@ -81,6 +81,32 @@ check("C#: poke followed by a call before the try is a leak", kinds(prc.check_cs
       prc.check_cs("x.cs", LEAK_CS))
 check("C#: poke inside the try is clean", prc.check_cs("x.cs", OK_CS) == [], prc.check_cs("x.cs", OK_CS))
 
+# a private helper that pokes, whose every caller in the file holds the call in a try whose finally writes the target
+# back (RM_GraffitiProof_Bundle.cs Pick, 2026-12-05: a false red on origin that refused every publish touching the
+# check's inputs); a caller outside such a try, or a helper other files can call, still leaks
+HELPER_CS = textwrap.dedent("""
+    public static class P {
+        public static string Run() {
+            bool had = FooSettings.enabled;
+            try { Pick(true); Pick(false); return ""; }
+            finally { FooSettings.enabled = had; }
+        }
+        private static int Pick(bool bias) {
+            FooSettings.enabled = bias;
+            return 1;
+        }
+    }""")
+HELPER_BARE_CS = HELPER_CS.replace("return \"\";\n            }\n", "return \"\";\n            }\n") \
+    .replace("public static string Run() {", "public static string Run() {\n            Pick(true);")
+HELPER_PUBLIC_CS = HELPER_CS.replace("private static int Pick", "public static int Pick")
+assert HELPER_BARE_CS != HELPER_CS and HELPER_PUBLIC_CS != HELPER_CS
+check("C#: a private helper whose every caller restores in a finally is clean",
+      prc.check_cs("x.cs", HELPER_CS) == [], prc.check_cs("x.cs", HELPER_CS))
+check("C#: a private helper with one caller outside the guarding try leaks",
+      kinds(prc.check_cs("x.cs", HELPER_BARE_CS)) == ["unrestored-on-throw"], prc.check_cs("x.cs", HELPER_BARE_CS))
+check("C#: a public helper leaks (callers in other files are not read)",
+      kinds(prc.check_cs("x.cs", HELPER_PUBLIC_CS)) == ["unrestored-on-throw"], prc.check_cs("x.cs", HELPER_PUBLIC_CS))
+
 
 # ---------------------------------------------------------------- 2. Python detector
 def py(src, harness=True, tracks=True):
