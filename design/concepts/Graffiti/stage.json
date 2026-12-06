@@ -1,5 +1,6 @@
 {
  "aliases": [],
+ "blocked_on": "RIMMANDRAKE_REPAIR_COVERAGE_JUDGE_TWO_GOOD_CASES_REFUSED_AFTER_DENSE_SCENES: the final look (grant of 2026-11-17, released 2026-12-06T00:32:30Z) ran as rm-coverage-judge-1796517242 and returned covered, 0 gaps, stories_not_tax answered, on tree e6507f3bf7ae; it is unsigned because the coverage brief is not CALIBRATED (recalibrated 2026-12-06T00:37:55Z: FAILED, two planted good cases refused). The tree signs on a look under a CALIBRATED brief; this block lifts when that item closes.",
  "budget": {
   "cap": 4000000,
   "charges": [
@@ -394,10 +395,24 @@
     "ref": "run rm-steward-graffiti-chain-1795024973",
     "stage": 5,
     "tokens": 0
+   },
+   {
+    "at": "2026-12-06T00:34:43Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796517242",
+    "stage": 5,
+    "tokens": 196252
+   },
+   {
+    "at": "2026-12-06T00:44:08Z",
+    "kind": "stage",
+    "ref": "run rm-detached-bench-rimmandrake-retake-graffiti-exam-after-l-1796516420",
+    "stage": 5,
+    "tokens": 0
    }
   ],
   "reserve": 60000,
-  "spent": 12948621
+  "spent": 13144873
  },
  "coverage_releases": [
   {
@@ -511,6 +526,33 @@
    "tokens": 566882,
    "tree": "e6507f3bf7aeb19d5f64db8e3bd7e63511095107231459bbc06921639f779894",
    "verdict": "not_covered"
+  },
+  {
+   "at": "2026-12-06T00:34:02Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 0,
+   "ids": [],
+   "judge": "rm-coverage-judge-1796517242",
+   "judge_fixed": false,
+   "late": [],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 0,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": null,
+   "tags": {},
+   "tokens": 196252,
+   "tree": "e6507f3bf7aeb19d5f64db8e3bd7e63511095107231459bbc06921639f779894",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "covered",
+   "void_system": null
   }
  ],
  "history": [
@@ -963,6 +1005,12 @@
    "stage": 5,
    "what": "open",
    "why": "run rm-detached-bench-rimmandrake-retake-graffiti-exam-after-l-1796516420, stage 5, budget 3940000"
+  },
+  {
+   "at": "2026-12-06T00:44:09Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-detached-bench-rimmandrake-retake-graffiti-exam-after-l-1796516420: stage 5 blocked"
   }
  ],
  "item": "RIMMANDRAKE_SEED_GRAFFITI_INTO_MATURATION_ADVANCED_BUT_UNLISTED",
@@ -1265,32 +1313,35 @@
    "why": [
     "no result.json (a closing message is not a result)"
    ]
+  },
+  {
+   "at": "2026-12-06T00:44:09Z",
+   "inputs": {
+    "exam": "d2eafd2f45adc568544b32b44a3412f07fff492acfe189d46b733994a41e674d",
+    "floor": "872424f74edf3c4684f7afc14f35334feb01fbd9d576f66fcd1aa3db3dcad91f",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "be1799cd93cf45dd434e857d91d64941115eca990c8c9b795378f21b608e4412",
+    "scenes": "720397b399c808dbf26f3cc2ef21c91bccad5ed6b030e5a8d492789e98df5a89",
+    "sheet": "26a157508cd176bbf1786b951d10473c4d5a2edf6d66674cd2738f7f04c98b9d",
+    "tree": "e6507f3bf7aeb19d5f64db8e3bd7e63511095107231459bbc06921639f779894"
+   },
+   "manifest": {
+    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+    "designer_lock.md": "30f6cbb386c39181a89f77ad0b6b060cef558335448758c7c54c9dbaf2197876"
+   },
+   "on": "RIMMANDRAKE_REPAIR_COVERAGE_JUDGE_TWO_GOOD_CASES_REFUSED_AFTER_DENSE_SCENES: the final look (grant of 2026-11-17, released 2026-12-06T00:32:30Z) ran as rm-coverage-judge-1796517242 and returned covered, 0 gaps, stories_not_tax answered, on tree e6507f3bf7ae; it is unsigned because the coverage brief is not CALIBRATED (recalibrated 2026-12-06T00:37:55Z: FAILED, two planted good cases refused). The tree signs on a look under a CALIBRATED brief; this block lifts when that item closes.",
+   "outcome": "blocked",
+   "owner_uncited": [],
+   "run": "rm-detached-bench-rimmandrake-retake-graffiti-exam-after-l-1796516420",
+   "stage": 5,
+   "summary": "one final coverage look given (covered, 0 gaps, advisory: brief not calibrated); blocked on the coverage judge's calibration"
   }
  ],
  "runner": "claude",
- "running": {
-  "at": "2026-12-06T00:32:40Z",
-  "inputs": {
-   "exam": "d2eafd2f45adc568544b32b44a3412f07fff492acfe189d46b733994a41e674d",
-   "floor": "872424f74edf3c4684f7afc14f35334feb01fbd9d576f66fcd1aa3db3dcad91f",
-   "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-   "root": "be1799cd93cf45dd434e857d91d64941115eca990c8c9b795378f21b608e4412",
-   "scenes": "720397b399c808dbf26f3cc2ef21c91bccad5ed6b030e5a8d492789e98df5a89",
-   "sheet": "26a157508cd176bbf1786b951d10473c4d5a2edf6d66674cd2738f7f04c98b9d",
-   "tree": "e6507f3bf7aeb19d5f64db8e3bd7e63511095107231459bbc06921639f779894"
-  },
-  "manifest": {
-   "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
-   "designer_lock.md": "30f6cbb386c39181a89f77ad0b6b060cef558335448758c7c54c9dbaf2197876"
-  },
-  "owner_uncited": [],
-  "reserved": 3940000,
-  "run": "rm-detached-bench-rimmandrake-retake-graffiti-exam-after-l-1796516420",
-  "stage": 5
- },
+ "running": null,
  "schema": 1,
  "stage": 5,
- "status": "ready",
+ "status": "blocked",
  "voided": {
   "moved": [
    {
