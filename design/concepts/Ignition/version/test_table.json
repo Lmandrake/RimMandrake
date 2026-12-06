@@ -1,6 +1,6 @@
 {
   "mod": "Ignition",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "rule": "Each bar requires every test in decides. Supports guide test-first implementation and never decide a live experience.",
   "tests": {
     "sc_turning_wind": {

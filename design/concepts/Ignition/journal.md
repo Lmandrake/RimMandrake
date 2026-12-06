@@ -2,7 +2,7 @@
 
 ## The mod as it stands
 
-- **Stage now:** Version passed on his word, since 2026-12-05 11:10 AM PST (`version/stage_record.json`).
+- **Stage now:** Stage 2, preflight, since 2026-12-06 12:44 AM PST (`version/stage_record.json`).
 - **Version:** 0.1.0, first version under Evidence-for-Ask.
 - **Bars:** See [the player sheet](sheet.md) and [the test table](version/test_table.md).
 - **Open questions for him:** None. The December scope is his ruling. The record names the delegated root,
@@ -143,4 +143,12 @@ gate signed the unchanged tree and sheet, and the launcher accepted Lock.
 - Pass note: design/concepts/Ignition/version/passes/0.1.0.json
 - Was, "Stage now": - **Stage now:** Stage 8, his live walk, since 2026-12-05 8:01 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 8:01 AM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-06 12:44 AM PST, version change: 0.1.0 to 0.2.0 (by BENCH)
+
+- Why: Ignition 0.2.0 opened on his scope card OWNER:1796542554096423798 (Move-in, storm and hot walls; two-part build per CONDUCTOR:1796544563754106035)
+- The 0.1.0 record (at Version passed (Passed)) is kept as `version/stage_record_0.1.0.json`.
+- Its numbered evidence (6 cycle, visit and arrival paths) is set aside in `version/previous/0.1.0`: `version/blind_challenge/cycle_1`, `version/in_game/early_rows.jsonl`, `version/in_game/visit_1`, `version/in_game/visit_2`, `version/in_game/visit_3`, `version/walk_brief/arrival_1.md`.
+- Was, "Stage now": - **Stage now:** Version passed on his word, since 2026-12-05 11:10 AM PST (`version/stage_record.json`).
 - Record: `version/stage_record.json`.

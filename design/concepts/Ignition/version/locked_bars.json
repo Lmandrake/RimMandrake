@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "mod": "Ignition",
- "version": "0.1.0",
- "locked_from_commit": "291b57d69b74310ecf72cc59408518fa0a38ded4",
+ "version": "0.2.0",
+ "locked_from_commit": "7c9518ea91039fc427d073b99538f04ec62174b9",
  "ids": [
   "turning_wind",
   "fire_edge",
@@ -21,7 +21,16 @@
   "red_sun",
   "shimmer",
   "settings",
-  "whole_fire"
+  "whole_fire",
+  "blast_show_smoke",
+  "blast_show_soot_on_things",
+  "blast_show_soot_on_pawns",
+  "each_effect_once",
+  "foam_path_through_fire",
+  "fire_sense",
+  "incoming_fire_from_upwind",
+  "ash_storm",
+  "fire_start_mark"
  ],
  "history": [
   {
@@ -33,6 +42,16 @@
    "added": [],
    "removed": [],
    "count": 18
+  },
+  {
+   "at": "2026-12-06T08:44:04Z",
+   "by": "BENCH",
+   "why": "Ignition 0.2.0 locked on his scope card OWNER:1796542554096423798: 18 bars of 0.1.0 kept plus 9 new bars from locked_from_commit 7c9518ea9103",
+   "how": "required_ids at locked_from_commit 7c9518ea91039fc427d073b99538f04ec62174b9 (27), less bars_moved_to_next_version (0), plus bars_added_after_lock (0)",
+   "source": null,
+   "added": [],
+   "removed": [],
+   "count": 27
   }
  ]
 }

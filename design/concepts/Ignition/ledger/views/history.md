@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":23644,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070} body_sha256=f0e0840e98dcb7df45fe28bbeba6c0118d8d83c093f8b21f106560efd55717f4 -->
-# Ignition — mod ledger history (219 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":24095,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070} body_sha256=6785ef26f129f61c5098470281650c3548cd469d5338cc52dcebaf1d4636570b -->
+# Ignition — mod ledger history (229 events, merged across shards)
 
 - 2026-12-02T20:23:40Z BACKFILL#1 version.open version v0.1.0: Design Version 0.1.0, locked on 2026-12-01 by pipeline; UNMEASURED of 18 bars met at the lock
 - 2026-12-02T20:23:40Z BACKFILL#2 spend spend v0.1.0: 
@@ -220,3 +220,13 @@
 - 2026-12-05T16:00:45Z DISPATCH#69 stage.accepted stage v0.1.0: 
 - 2026-12-05T16:01:58Z DISPATCH#70 stage.accepted stage v0.1.0: 
 - 2026-12-05T19:10:11Z DISPATCH#71 stage.accepted stage v0.1.0: 
+- 2026-12-06T08:44:13Z DISPATCH#72 version.open version v0.2.0: opened by next-version (BENCH): Ignition 0.2.0 opened on his scope card OWNER:1796542554096423798 (Move-in, storm and hot walls; two-part build per CONDUCTOR:1796544563754106035)
+- 2026-12-06T08:44:13Z BACKFILL#73 bar.locked bar:blast_show_smoke v0.2.0: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:44:13Z BACKFILL#74 bar.locked bar:blast_show_soot_on_things v0.2.0: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:44:13Z BACKFILL#75 bar.locked bar:blast_show_soot_on_pawns v0.2.0: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:44:13Z BACKFILL#76 bar.locked bar:each_effect_once v0.2.0: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:44:13Z BACKFILL#77 bar.locked bar:foam_path_through_fire v0.2.0: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:44:13Z BACKFILL#78 bar.locked bar:fire_sense v0.2.0: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:44:13Z BACKFILL#79 bar.locked bar:incoming_fire_from_upwind v0.2.0: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:44:13Z BACKFILL#80 bar.locked bar:ash_storm v0.2.0: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-06T08:44:13Z BACKFILL#81 bar.locked bar:fire_start_mark v0.2.0: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6

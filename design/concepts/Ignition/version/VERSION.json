@@ -1,24 +1,49 @@
 {
-  "mod": "Ignition",
-  "version": "0.1.0",
-  "state": "locked",
-  "locked_on": "2026-12-01",
-  "locked_by": "pipeline",
-  "per_ruling": "RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME",
-  "why": "the concept tree is locked and no recorded evidence says 0.1.0 is wrong: a new mod's first Design Version is 0.1.0 (his Evidence-for-Ask ruling, 2026-11-15)",
-  "bars_total": 18,
-  "bars_met": "UNMEASURED",
-  "judge_rounds": 3,
-  "tokens_spent": "UNMEASURED",
-  "locked_from_commit": "291b57d69b74310ecf72cc59408518fa0a38ded4",
-  "measured_from": {
-    "bars_total": "coverage_judge.required_ids(record.json inventory + tree.json leaves)",
-    "judge_rounds": "coverage_judge.rounds(stage.json)",
-    "tokens_spent": "Codex collaboration and continuous session do not expose weighted usage for each Designer act.",
-    "bars_met": "not measured at the lock: the preflight and judges measure it"
-  },
-  "caveats": [
-    "stage.json `locked` is the concept tree's gate; this file is the Design Version lock",
-    "locked by the pipeline under his Evidence-for-Ask ruling, not on his card: version_evidence() read no recorded evidence against 0.1.0"
-  ]
+ "mod": "Ignition",
+ "version": "0.2.0",
+ "kind": "MINOR",
+ "state": "locked",
+ "locked_on": "2026-12-06",
+ "locked_by": "owner",
+ "scope_answer": "OWNER:1796542554096423798",
+ "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+ "by_card": "OWNER:1796542554096423798 (about 11:35 PM PST 2026-12-05): Ignition 0.2.0 -> Move-in, storm and hot walls",
+ "why": "Divergent additions on his scope card OWNER:1796542554096423798 ('Move-in, storm and hot walls'), opened as a MINOR in two parts per the Conductor's brief (CONDUCTOR:1796544563754106035): part one is the move-in from Explosive Knockback and Pyrelands (soot on things and pawns, blast smoke, firefoam sprayer + 3 fixes, fire sense, incoming fire from upwind, one ash, one lung harm with visible smoke banks, Fire pace slider, and MandrakePatches/EnvironmentalHazards removals); part two is the ash storm weather rule, hot wall shown behind a real Burn, and the fire-start mark.",
+ "opened_by": "Designer run RIMMANDRAKE_OPEN_IGNITION_ZERO_TWO_AND_TWO_TENANT_HANDOFFS",
+ "scope": "version/next_version/scope_proposal_0.2.0.md",
+ "parts": {
+  "part_one": "Move-in: blast_show_smoke, blast_show_soot_on_things, blast_show_soot_on_pawns, each_effect_once, foam_path_through_fire, fire_sense, incoming_fire_from_upwind, Fire pace slider, one ash store, one lung harm with visible smoke banks, and removing Mandrake Patches 'Set fire to' and Environmental Hazards decorative smoke column. Explosive Knockback 0.3.0 and Pyrelands 0.3.0 may start building as soon as part one has green offline tests on main.",
+  "part_two": "Ash storm weather rule (ash_storm), hot wall shown behind a real wind-driven Burn (extends hot_wall), and fire-start map mark (fire_start_mark). Note: 0.1.0 already passed hot_wall and ash (buried supplies, sweeping, small plants hidden) on fixtures."
+ },
+ "bars_new": [
+  "blast_show_smoke",
+  "blast_show_soot_on_things",
+  "blast_show_soot_on_pawns",
+  "each_effect_once",
+  "foam_path_through_fire",
+  "fire_sense",
+  "incoming_fire_from_upwind",
+  "ash_storm",
+  "fire_start_mark"
+ ],
+ "mod_settings": "Every 0.1.0 switch stays. New plain on/off switches (default on, no biome): Soot, Firefoam path, Fire sense, Meal before fire duty, Incoming fires, Ash storm, Fire-start mark. New tuning: Fire pace slider (default 0.1.0 passed pace). Blast smoke keeps Blast aftermath. With all switches off, vanilla fire, gas and explosions play.",
+ "out_of_scope": {
+  "burning a field intentionally for farming": "owner's words on card OWNER:1796542563365057517 (2026-12-05): 'we are NOT going to be burning a field intentionally for farming at this time. That is not part of this build.'",
+  "air wave from large fires": "Explosive Knockback 0.4.0 (OWNER:1796542557322476758)",
+  "FlowWorks liquid fuel, tar smoke, tossed flame": "FlowWorks 0.3.0 (card 2026-12-05: 'In its third version')",
+  "faction work, held biome mods, remaining next-version menu entries": "later"
+ },
+ "previous": "version/previous/0.1.0/VERSION.json",
+ "bars_total": 27,
+ "bars_met": "UNMEASURED",
+ "locked_from_commit": "7c9518ea91039fc427d073b99538f04ec62174b9",
+ "measured_from": {
+  "bars_total": "required_ids at locked_from_commit 7c9518ea9103 (27): 18 bars of 0.1.0 kept plus 9 new bars in record.json",
+  "bars_met": "not measured at the lock: preflight and the stages after it measure it",
+  "locked_from_commit": "published Ignition 0.2.0 design commit on origin/main, 2026-12-06"
+ },
+ "caveats": [
+  "Card correction: Ignition 0.1.0 already passed hot_wall and ash (deep ash, buried supplies, sweeping, small plants hidden) on fixtures; part two adds the ash storm weather rule with its look, the fire-start mark, and the hot wall shown behind a real Burn.",
+  "Early look marked for 0.2.0 in plan.md."
+ ]
 }

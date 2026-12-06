@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "mod": "Ignition",
+ "version": "0.1.0",
+ "locked_from_commit": "291b57d69b74310ecf72cc59408518fa0a38ded4",
+ "ids": [
+  "turning_wind",
+  "fire_edge",
+  "embers",
+  "fire_weather",
+  "fire_orders",
+  "hot_wall",
+  "plumes",
+  "shelter",
+  "breathing",
+  "cover",
+  "fan",
+  "blast",
+  "ash",
+  "black",
+  "red_sun",
+  "shimmer",
+  "settings",
+  "whole_fire"
+ ],
+ "history": [
+  {
+   "at": "2026-12-02T07:56:28Z",
+   "by": "RUNNER",
+   "why": "the program reads the locked Design Version",
+   "how": "required_ids at locked_from_commit 291b57d69b74310ecf72cc59408518fa0a38ded4 (18), less bars_moved_to_next_version (0), plus bars_added_after_lock (0)",
+   "source": null,
+   "added": [],
+   "removed": [],
+   "count": 18
+  }
+ ]
+}

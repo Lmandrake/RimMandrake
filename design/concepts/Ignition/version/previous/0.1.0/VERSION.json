@@ -1,0 +1,24 @@
+{
+  "mod": "Ignition",
+  "version": "0.1.0",
+  "state": "locked",
+  "locked_on": "2026-12-01",
+  "locked_by": "pipeline",
+  "per_ruling": "RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME",
+  "why": "the concept tree is locked and no recorded evidence says 0.1.0 is wrong: a new mod's first Design Version is 0.1.0 (his Evidence-for-Ask ruling, 2026-11-15)",
+  "bars_total": 18,
+  "bars_met": "UNMEASURED",
+  "judge_rounds": 3,
+  "tokens_spent": "UNMEASURED",
+  "locked_from_commit": "291b57d69b74310ecf72cc59408518fa0a38ded4",
+  "measured_from": {
+    "bars_total": "coverage_judge.required_ids(record.json inventory + tree.json leaves)",
+    "judge_rounds": "coverage_judge.rounds(stage.json)",
+    "tokens_spent": "Codex collaboration and continuous session do not expose weighted usage for each Designer act.",
+    "bars_met": "not measured at the lock: the preflight and judges measure it"
+  },
+  "caveats": [
+    "stage.json `locked` is the concept tree's gate; this file is the Design Version lock",
+    "locked by the pipeline under his Evidence-for-Ask ruling, not on his card: version_evidence() read no recorded evidence against 0.1.0"
+  ]
+}

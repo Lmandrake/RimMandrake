@@ -1,6 +1,6 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":52164,"DISPATCH":23644,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070} body_sha256=d22fd490ebd608ece990902d5d7780950df7b78937f174d463c0af9197b35274 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":24095,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070} body_sha256=88de3f12a64f2bce1bec75ac69368c3b6469a201954ddfda003f88e5ca049f06 -->
 # Ignition — mod ledger packet
-version 0.1.0 · stage passed · 219 events in 14 shards · reducer 1
+version 0.2.0 · stage passed · 229 events in 14 shards · reducer 1
 holder lease run-1796485351, token 16, last active 2026-12-05T15:55:29Z
 holder session 1fd6ca5c-c132-4303-9e83-af19be18be34, context 130471 of ceiling 400000
 
@@ -65,18 +65,27 @@ holder session 1fd6ca5c-c132-4303-9e83-af19be18be34, context 130471 of ceiling 4
 
 ## Open questions (0)
 
-## Bars (18)
+## Bars (27)
 - bar:ash [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:ash_storm [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
 - bar:black [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:blast [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:blast_show_smoke [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
+- bar:blast_show_soot_on_pawns [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
+- bar:blast_show_soot_on_things [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
 - bar:breathing [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:cover [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:each_effect_once [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
 - bar:embers [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:fan [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:fire_edge [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:fire_orders [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:fire_sense [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
+- bar:fire_start_mark [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
 - bar:fire_weather [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:foam_path_through_fire [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
 - bar:hot_wall [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:incoming_fire_from_upwind [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
 - bar:plumes [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:red_sun [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:settings [locked] verdict none: experience bar from tree.json, proves at stage 6
@@ -100,6 +109,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 219 events (views/history.md; never read whole)
+- the full history: 229 events (views/history.md; never read whole)
 
-cursor: t=2026-12-05T19:10:11Z.1796497811802659540 (modledger.py since --mod Ignition t=2026-12-05T19:10:11Z.1796497811802659540 prints what changed after this packet)
+cursor: t=2026-12-06T08:44:13Z.1796546653725227319 (modledger.py since --mod Ignition t=2026-12-06T08:44:13Z.1796546653725227319 prints what changed after this packet)

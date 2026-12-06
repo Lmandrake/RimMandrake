@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "mod": "Ignition",
+  "version": "0.1.0",
+  "stage": "passed",
+  "stage_label": "Version passed (Passed)",
+  "since": "2026-12-05T11:10:11-08:00",
+  "since_from": "advance by BENCH",
+  "at_door": false,
+  "seeded": {
+    "at": "2026-12-01T23:56:28-08:00",
+    "by": "maturation.py next-version",
+    "from_version": "UNMEASURED",
+    "previous": "version/stage_record_UNMEASURED.json"
+  },
+  "cycles": {
+    "visit": 1,
+    "total": 1
+  },
+  "pre_human_arrivals": 1,
+  "spend": [],
+  "moves": [
+    {
+      "from": "UNMEASURED at designer",
+      "to": "preflight",
+      "at": "2026-12-01T23:56:28-08:00",
+      "by": "RUNNER",
+      "why": "the program reads the locked Design Version",
+      "version_from": "UNMEASURED",
+      "version_to": "0.1.0",
+      "confirmed": {
+        "program_exit": true
+      }
+    },
+    {
+      "from": "preflight",
+      "to": "offline_build",
+      "at": "2026-12-02T17:41:11-08:00",
+      "by": "RUNNER",
+      "why": "preflight routes all 1 remaining refusals to offline build",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "program_exit": true
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "preflight_record"
+      ]
+    },
+    {
+      "from": "offline_build",
+      "to": "blind_challenge",
+      "at": "2026-12-02T18:37:07-08:00",
+      "by": "RUNNER",
+      "why": "Offline build complete: every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-ignition-eighteen-1796262163, which goes on",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on 88a1be1b8027: every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-ignition-eighteen-1796262163, which goes on",
+        "card": "offline_build",
+        "card_by": "program",
+        "card_commit": "88a1be1b80279d4c09fec2a3a9e5be6a54202ad9"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "every_bar_has_a_check_that_runs",
+        "table_version",
+        "one_round",
+        "judge_certificate"
+      ]
+    },
+    {
+      "from": "blind_challenge",
+      "to": "in_game",
+      "at": "2026-12-03T18:01:31-08:00",
+      "by": "RUNNER",
+      "why": "Blind challenge complete: blind cycle 1: exit met (the block says exit_met true and every file check agrees (0 offline bars, 0 deciders rerun PASS); lane-1 not_kernel UNSETTLED row(s) deferred to Stage 6, owed there: cover)",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on ae5e668ed5b2: blind cycle 1: exit met (the block says exit_met true and every file check agrees (0 offline bars, 0 deciders rerun PASS); lane-1 not_kernel UNSETTLED row(s) deferred to Stage 6, owed there: cover)",
+        "card": "blind_challenge",
+        "card_by": "program",
+        "card_commit": "ae5e668ed5b2713d8d59f50c3b4e7eea5fdc9c23"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "judge_certificate"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "in_game",
+      "at": "2026-12-04T12:54:37-08:00",
+      "by": "BENCH",
+      "why": "steward of visit 1: the fresh read of 0187fe656ed found it broke plan.md §Scope (ash dropped Moving Dunes' sand eligibility) and fixed it at b7f57b81 (mod + sc_ash staging, test first); 5a451250d20 and d762a805314 read sound (9c7a32cc). The build changed, so build_match reads all 17 checks to run again on b7f57b81: game-only work, the next visit. No mod-wrong line is left unfixed; no bar is undecided offline. A new fresh reader validates b7f57b81.",
+      "unit": "rm-detached-bench-rimmandrake-route-ignition-visit-one-fai-1796416726",
+      "item": "RIMMANDRAKE_ROUTE_IGNITION_VISIT_ONE_FAILURES_BACK",
+      "confirmed": {
+        "steward_confirms": "read visit_1/SUMMARY.md, rows.jsonl and the three mod fixes: 17/17 checks PASS on 1894db0e/0cff8e86; fixes 5a451250 and d762a805 sound (red at parent, green at fix); 0187fe65 unsound against the locked plan, fixed by this run at b7f57b81 (selftest_ignition 9/9, scenes 18/18, red-seen T_KERNEL_AND_CENSUS); judge-the-judge: the not-met reasons were RECORD GAP (fix readers owed), now written"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "in_game",
+      "at": "2026-12-05T02:50:55-08:00",
+      "by": "BENCH",
+      "why": "steward of visit 2 (run two): all 17 stage-6 checks read PASS on visit 2 (c3c3acdd) and its last rows; fix_readers_owed is empty (b7f57b81 read sound); no undecided bar, no hunt, no shortfall, strange_open 0. The one reason left is build_match: the smoke six-fault repair (36736be2, 213e8382, ed6db5c3, 416cb7c0; item RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK) changed Air.cs, RM_IgnitionMapComponent.cs, SmokePaint.cs and RM_SmokePaint.cs after the walk build 745c3e1d, so all 17 checks must run again on the new build. Re-runs only, game-only: the next visit (in_game -> in_game). No mod-wrong line, no wrong check: nothing filed. The open set (early look fault 1, RIMMANDRAKE_SHOW_IGNITION_PLUME_GREY_DOWNWIND_NOT_GLOW) holds the next counted pass until his second look (RIMMANDRAKE_STAGE_IGNITION_MIDDAY_SAVE_FOR_HIS_SECOND_LOOK: before any counted pass).",
+      "unit": "rm-detached-bench-rimmandrake-route-ignition-visit-two-fai-1796467631",
+      "item": "RIMMANDRAKE_ROUTE_IGNITION_VISIT_TWO_FAILURES_BACK_RUN_TWO",
+      "confirmed": {
+        "steward_confirms": "read maturation.py next Ignition at 8b2b338d: visit 2 exit not_met for 17 build-match re-runs only (rows all PASS, class none); judge-the-judge: all 17 reasons are REAL MISS of kind rerun-not-done caused by a later build, no RECORD GAP, no CRITERION FLAW; the one removed offline assertion since 745c3e1d (GameRulesTests 'a dense bank paints at full strength') encoded the 'flat pink sheet' fault the repair targets and is replaced by per-material bounded/monotonic, never-solid and thins-downwind asserts: not a weakening. Verdict: re-run visit."
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "pre_human",
+      "at": "2026-12-05T08:00:45-08:00",
+      "by": "RUNNER",
+      "why": "In-game acceptance complete: in-game visit 3: exit met (17 of 17 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_breathing; strange things all explained or filed; savegame C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\IGNITION_0.1.0_WALK_LABELLED.rws)",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on 2676a3a4561d: in-game visit 3: exit met (17 of 17 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_breathing; strange things all explained or filed; savegame C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\IGNITION_0.1.0_WALK_LABELLED.rws)",
+        "card": "in_game",
+        "card_by": "program",
+        "card_commit": "2676a3a4561dadfdf74deb2e4581ca7675b8ccde"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "build_match",
+        "unrun_run"
+      ]
+    },
+    {
+      "from": "pre_human",
+      "to": "his_walk",
+      "at": "2026-12-05T08:01:58-08:00",
+      "by": "RUNNER",
+      "why": "Walk brief complete: the walk configuration and earlier cards can be read",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on 1ab94651cb56: the walk configuration and earlier cards can be read",
+        "card": "pre_human",
+        "card_by": "program",
+        "card_commit": "1ab94651cb563d4e1e410472984b27fcf4076fd8"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "walk_checks_stand",
+        "walk_brief",
+        "walk_stage",
+        "walk_items_closed"
+      ]
+    },
+    {
+      "from": "his_walk",
+      "to": "passed",
+      "at": "2026-12-05T11:10:11-08:00",
+      "by": "BENCH",
+      "why": "His pass of this version",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "owner_said": "Ignition walk. Ok, I've given you a lot of negative feedback, but you really outdid yourself here. 1-3 looks superb, pass. 4: red of the sky light approved. I couldn't figure out what you meant by the water, I didn't see anything useful there, but that might be ok. I like this level of red for now. Moving on to walk 2",
+        "pass_note": "design/concepts/Ignition/version/passes/0.1.0.json"
+      },
+      "checks_passed": []
+    }
+  ],
+  "cards": {
+    "offline_build": {
+      "card": "offline_build",
+      "by": "program",
+      "commit": "10f0f6c5246a4453911079a3aea3b74791cbd9e8",
+      "at": "2026-12-05T15:20:17Z",
+      "why": "its exit reads met on the mod now",
+      "version": "0.1.0"
+    },
+    "blind_challenge": {
+      "card": "blind_challenge",
+      "by": "program",
+      "commit": "439bf95b7ee8190acf063366ee4da18228c95425",
+      "at": "2026-12-05T15:21:23Z",
+      "why": "its exit reads met on the mod now",
+      "version": "0.1.0"
+    },
+    "in_game": {
+      "card": "in_game",
+      "by": "program",
+      "commit": "2676a3a4561dadfdf74deb2e4581ca7675b8ccde",
+      "at": "2026-12-05T15:59:31Z",
+      "why": "in-game visit 3: exit met (17 of 17 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_breathing; strange things all explained or filed; savegame C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\IGNITION_0.1.0_WALK_LABELLED.rws)",
+      "version": "0.1.0"
+    },
+    "pre_human": {
+      "card": "pre_human",
+      "by": "program",
+      "commit": "1ab94651cb563d4e1e410472984b27fcf4076fd8",
+      "at": "2026-12-05T16:00:55Z",
+      "why": "the walk configuration and earlier cards can be read",
+      "version": "0.1.0"
+    }
+  }
+}

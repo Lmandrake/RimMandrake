@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "c554fea4f58a9f5e11b2397a4b9197b771551dbc2ecc1ea3fcaf0a22df771b61",
+  "body_sha256": "b8eb63dfa5bfa446af0c05ba592796b7ae7711b7d171b1a0f0491953b995464d",
   "reducer": 1,
   "shards": {
-   "BACKFILL": 52164,
-   "DISPATCH": 23644,
+   "BACKFILL": 56743,
+   "DISPATCH": 24095,
    "HOLDER.run-1796262080": 2188,
    "HOLDER.run-1796403488": 3713,
    "HOLDER.run-1796416660": 2705,
@@ -117,6 +117,12 @@
     "ts": "2026-12-02T20:23:40Z",
     "verdict": null
    },
+   "bar:ash_storm": {
+    "status": "locked",
+    "text": "locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:44:13Z",
+    "verdict": null
+   },
    "bar:black": {
     "status": "locked",
     "text": "experience bar from tree.json, proves at stage 6",
@@ -129,6 +135,24 @@
     "ts": "2026-12-02T20:23:40Z",
     "verdict": null
    },
+   "bar:blast_show_smoke": {
+    "status": "locked",
+    "text": "locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:44:13Z",
+    "verdict": null
+   },
+   "bar:blast_show_soot_on_pawns": {
+    "status": "locked",
+    "text": "locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:44:13Z",
+    "verdict": null
+   },
+   "bar:blast_show_soot_on_things": {
+    "status": "locked",
+    "text": "locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:44:13Z",
+    "verdict": null
+   },
    "bar:breathing": {
     "status": "locked",
     "text": "experience bar from tree.json, proves at stage 6",
@@ -139,6 +163,12 @@
     "status": "locked",
     "text": "experience bar from tree.json, proves at stage 6",
     "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:each_effect_once": {
+    "status": "locked",
+    "text": "locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:44:13Z",
     "verdict": null
    },
    "bar:embers": {
@@ -165,16 +195,40 @@
     "ts": "2026-12-02T20:23:40Z",
     "verdict": null
    },
+   "bar:fire_sense": {
+    "status": "locked",
+    "text": "locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:44:13Z",
+    "verdict": null
+   },
+   "bar:fire_start_mark": {
+    "status": "locked",
+    "text": "locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:44:13Z",
+    "verdict": null
+   },
    "bar:fire_weather": {
     "status": "locked",
     "text": "experience bar from tree.json, proves at stage 6",
     "ts": "2026-12-02T20:23:40Z",
     "verdict": null
    },
+   "bar:foam_path_through_fire": {
+    "status": "locked",
+    "text": "locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:44:13Z",
+    "verdict": null
+   },
    "bar:hot_wall": {
     "status": "locked",
     "text": "experience bar from tree.json, proves at stage 6",
     "ts": "2026-12-02T20:23:40Z",
+    "verdict": null
+   },
+   "bar:incoming_fire_from_upwind": {
+    "status": "locked",
+    "text": "locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-06T08:44:13Z",
     "verdict": null
    },
    "bar:plumes": {
@@ -318,7 +372,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 219,
+  "events": 229,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -720,6 +774,6 @@
     "where": "scenes/sc_whole_fire.py smoke_follows_P2, plume_carries_P2; scenes/sc_plumes.py station layout (x 21)"
    }
   },
-  "version": "0.1.0"
+  "version": "0.2.0"
  }
 }
