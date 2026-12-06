@@ -11,8 +11,10 @@ DLL bytes and .srchash line moved with it, as a real build commits them), relate
     python3 design/concepts/DirectSun/version/replay/replay_directsun.py [--json OUT]
 
 Offline: no game, no model, no ledger. Prints one line per fix and the median."""
+import hashlib
 import json
 import os
+from pathlib import Path
 import re
 import shutil
 import statistics
@@ -143,8 +145,21 @@ def edit(root, rel, n):
     else:
         text = text.replace("</Defs>", "<!-- replay fix %d -->\n</Defs>" % n, 1)
     open(p, "w", encoding="utf-8").write(text)
-    with open(os.path.join(root, CB + "/Assemblies/RimMandrake.CreatureBehaviors.dll"), "a") as f:
+    dll = Path(root, CB, "Assemblies", "RimMandrake.CreatureBehaviors.dll")
+    with dll.open("a") as f:
         f.write("fix %d\n" % n)
+    stamp = dll.with_suffix(".dll.srchash")
+    with stamp.open(encoding="utf-8") as f:
+        project, _, *sources = f.read().splitlines()
+        newline = f.newlines
+    if rel.startswith(S) and rel.endswith(".cs"):
+        source = rel[len(S):]
+        source_hash = hashlib.sha256(Path(p).read_bytes()).hexdigest()
+        sources = [line for line in sources if line.partition(" ")[2] != source]
+        sources.append(f"{source_hash} {source}")
+    dll_hash = hashlib.sha256(dll.read_bytes()).hexdigest()
+    with stamp.open("w", encoding="utf-8", newline=newline) as f:
+        f.write("\n".join([project, f"# dll: {dll_hash}", *sorted(sources)]) + "\n")
 
 
 def main():
