@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "mod": "UtilityCreatures",
+ "version": "0.1.0",
+ "locked_from_commit": "e3a6041cfdd91c6ed2ddff0c29721749a8dc920b",
+ "ids": [
+  "inv_drag_command_one_area",
+  "inv_refuse_at_click",
+  "inv_interrupted_dropped",
+  "inv_exceptional_at_task",
+  "inv_digger_ordered_pit",
+  "inv_digger_own_digging",
+  "inv_cutter_ordered_cut",
+  "inv_cutter_own_behaviour",
+  "inv_training_directs",
+  "inv_mod_settings",
+  "inv_droid_orders",
+  "inv_shovel_for_animals",
+  "inv_standing_area_or_queue",
+  "inv_feller_replants",
+  "inv_digger_backfills",
+  "inv_pen_contains_habit",
+  "inv_two_new_species",
+  "two_beasts",
+  "trained_command",
+  "clear_trees",
+  "dig_pit",
+  "refused_at_drag",
+  "given_up",
+  "digger_nature",
+  "feller_nature",
+  "pen_holds",
+  "settings",
+  "whole_utility"
+ ],
+ "history": [
+  {
+   "at": "2026-12-06T13:57:02Z",
+   "by": "RUNNER",
+   "why": "the program reads the locked Design Version",
+   "how": "required_ids at locked_from_commit e3a6041cfdd91c6ed2ddff0c29721749a8dc920b (28), less bars_moved_to_next_version (0), plus bars_added_after_lock (0)",
+   "source": null,
+   "added": [],
+   "removed": [],
+   "count": 28
+  }
+ ]
+}

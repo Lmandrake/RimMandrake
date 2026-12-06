@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "UtilityCreatures",
   "version": "0.1.0",
-  "stage": "intake",
-  "stage_label": "ideas waiting (Intake)",
-  "since": "UNMEASURED",
-  "since_from": "no dated journal heading names it",
+  "stage": "preflight",
+  "stage_label": "Preflight (Stage 2)",
+  "since": "2026-12-06T05:57:02-08:00",
+  "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
     "at": "2026-11-28T21:49:50-08:00",
@@ -19,7 +19,46 @@
     "total": 0
   },
   "pre_human_arrivals": 0,
-  "moves": [],
+  "moves": [
+    {
+      "from": "intake",
+      "to": "designer",
+      "at": "2026-12-06T05:57:01-08:00",
+      "by": "RUNNER",
+      "why": "the Designer ran on this mod and its Design Version is locked; the admission move was not recorded: the program reads the locked Design Version",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "program_exit": true
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "intake_closed"
+      ]
+    },
+    {
+      "from": "designer",
+      "to": "preflight",
+      "at": "2026-12-06T05:57:02-08:00",
+      "by": "RUNNER",
+      "why": "the program reads the locked Design Version",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "program_exit": true
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "locked"
+      ]
+    }
+  ],
   "spend": [
     {
       "stage": "designer",

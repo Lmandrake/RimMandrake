@@ -11,12 +11,8 @@ Admission does not move it past intake.
 
 ## The mod as it stands
 
-- **Waiting on:** his answers to the Designer's turn 2 (two asks: approve the redrafted root claim; what one
-  command covers, an area or one target; `turn_02.md`). He answered turn 1 at 5:21 PM PST 2026-12-05: two new species,
-  the digger digs pits outside home and mines rock, each nature runs both ways (the feller replants, the digger fills
-  pits back), control by penning. Stage 1 `waiting_owner` again. Readiness: `version/readiness.md` (NOT READY for a
-  build: the design is not locked; no BLOCKS on the Designer's path).
-- **Stage now:** Intake, ideas waiting, since 2026-11-28 9:48 PM PST.
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:57 AM PST).
+- **Stage now:** Stage 2, preflight, since 2026-12-06 5:57 AM PST (`version/stage_record.json`).
 - **Mod:** `src/RimMandrake/UtilityCreatures` (proposed: mandrake.rm.utilitycreatures, namespace
   RimMandrake.UtilityCreatures, prefix RM_). The folder does not exist yet.
 - **Design Version:** 0.1.0, open (`version/VERSION.json`). No locked design. His answers so far and the open points:
@@ -41,3 +37,21 @@ Admission does not move it past intake.
 - BENCH, item RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS: pressed the Designer (`role_launch.py
   run-now --role Designer`). Stage 0 took three launches: two died at `./sync`'s `git fetch` timeout (void_system), the
   third ended done. Stage 1 sent turn 1 (`turn_01.md`). Readiness list written (`version/readiness.md`).
+
+### 2026-12-06 5:57 AM PST, stage change: ideas waiting (Intake) to Designer (Stage 1) (by RUNNER)
+
+- Why: the Designer ran on this mod and its Design Version is locked; the admission move was not recorded: the program reads the locked Design Version
+- Checks passed: order, by, version, hold, intake_closed.
+- Program exit: True
+- Was, "Stage now": - **Stage now:** Intake, ideas waiting, since 2026-11-28 9:48 PM PST.
+- Was, "Waiting on": - **Waiting on:** his answers to the Designer's turn 2 (two asks: approve the redrafted root claim; what one command covers, an area or one target; `turn_02.md`). He answered turn 1 at 5:21 PM PST 2026-12-05: two new species, the digger digs pits outside home and mines rock, each nature runs both ways (the feller replants, the digger fills pits back), control by penning. Stage 1 `waiting_owner` again. Readiness: `version/readiness.md` (NOT READY for a build: the design is not locked; no BLOCKS on the Designer's path).
+- Record: `version/stage_record.json`.
+
+### 2026-12-06 5:57 AM PST, stage change: Designer (Stage 1) to Preflight (Stage 2) (by RUNNER)
+
+- Why: the program reads the locked Design Version
+- Checks passed: order, by, version, hold, locked.
+- Program exit: True
+- Was, "Stage now": - **Stage now:** Stage 1, the Designer, since 2026-12-06 5:57 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:57 AM PST).
+- Record: `version/stage_record.json`.
