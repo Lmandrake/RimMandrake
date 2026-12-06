@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796578529.2489736,
+ "last_act_at": 1796581241.442036,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -30,14 +30,6 @@
    "date": "2026-12-06",
    "mod": "DirectSun",
    "said": "his order of 12:05 AM PST 2026-12-06: the DirectSun build moves to Gemini, so the tick starts no Claude builder on it. Undo: ./pipe on DirectSun"
-  },
-  "FlowWorks": {
-   "act": "ct_000685",
-   "at_pacific": "2026-12-06 12:19:44 AM PST",
-   "control": true,
-   "date": "2026-12-06",
-   "mod": "FlowWorks",
-   "said": "his order of 12:05 AM PST 2026-12-06: the FlowWorks build moves to Gemini, so the tick starts no Claude builder on it. Undo: ./pipe on FlowWorks"
   },
   "Ignition": {
    "act": "ct_000713",
@@ -133,10 +125,10 @@
    "store": true
   }
  },
- "rev": 727,
+ "rev": 728,
  "schema": 1,
- "sent_at": 1796578595.6944773,
- "sent_at_utc": "2026-12-06T17:36:35Z",
+ "sent_at": 1796581296.2271278,
+ "sent_at_utc": "2026-12-06T18:21:36Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -732,16 +724,6 @@
    "scope": "mod:FeverWood",
    "until": null,
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
-  },
-  {
-   "act": "ct_000685",
-   "at_pacific": "2026-12-06 12:19:44 AM PST",
-   "date": "2026-12-06",
-   "layer": "control",
-   "said": null,
-   "scope": "mod:FlowWorks",
-   "until": null,
-   "why": "his order of 12:05 AM PST 2026-12-06: the FlowWorks build moves to Gemini, so the tick starts no Claude builder on it. Undo: ./pipe on FlowWorks"
   },
   {
    "act": "ct_000004",
