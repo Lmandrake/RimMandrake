@@ -14,9 +14,8 @@
   (RimSage-confirmed against the decompiled/live Locust ThingDef —
   flightStartChanceOnJobStart, flightSpeedFactor, canFlyIntoMap), plus
   canLeaveMapFlying true because it is a bird that lairs nowhere (bible,
-  explicit). Never blocked on animation frames — none are set here
-  (flyingAnimationFramePathPrefix), matching the standing rule that a flyer
-  ships correct-but-plain rather than waiting on a frame sequence.
+  explicit). Its flight frames (flyingAnimationFramePathPrefix, on the
+  PawnKindDef) were added later, by FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST.
 -->
 <Defs>
 
@@ -88,12 +87,27 @@
     <combatPower>10</combatPower>
     <wildGroupSize>1~2</wildGroupSize>
     <ecoSystemWeight>0.4</ecoSystemWeight>
+    <!-- 4-frame wing-beat flip-book (flyer_cutout.py recipe 2, config src/RimMandrake/Utils/art/flyer_cutout_sets/Grimewing.json):
+         a generated wing-free body plate, pixel-identical in every frame, with the static's wings turning from the shoulder.
+         Frames are the static padded 69 px a side (394 px), so 1.5390625 x the life stage drawSize keeps the body at its
+         grounded scale. FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST. -->
+    <flyingAnimationFramePathPrefix>Things/Pawn/Animal/RM_Grimewing/RM_Grimewing_Flying_</flyingAnimationFramePathPrefix>
+    <flyingAnimationFrameCount>4</flyingAnimationFrameCount>
+    <flyingAnimationTicksPerFrame>5</flyingAnimationTicksPerFrame>
+    <flyingAnimationDrawSize>1.5390625</flyingAnimationDrawSize>
+    <flyingAnimationDrawSizeIsMultiplier>true</flyingAnimationDrawSizeIsMultiplier>
+    <!-- flyer_stage_colours.py: InheritColors true and one bodyGraphicData colour per life stage
+         (1/255 apart, not visible) are load-bearing: the engine (AnimationDefGenerator_Flying) sizes every stage's flight
+         frames from the first stage when InheritColors is false, and caches them by colour when it is true. Checked by
+         src/RimMandrake/Utils/art/flyer_size_census.py. -->
+    <flyingAnimationInheritColors>true</flyingAnimationInheritColors>
     <lifeStages>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/RM_Grimewing/RM_Grimewing</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>0.55</drawSize>
+          <color>(255,255,255)</color>
         </bodyGraphicData>
       </li>
       <li>
@@ -101,6 +115,7 @@
           <texPath>Things/Pawn/Animal/RM_Grimewing/RM_Grimewing</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>0.7</drawSize>
+          <color>(254,254,254)</color>
         </bodyGraphicData>
       </li>
       <li>
@@ -108,6 +123,7 @@
           <texPath>Things/Pawn/Animal/RM_Grimewing/RM_Grimewing</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>0.85</drawSize>
+          <color>(253,253,253)</color>
         </bodyGraphicData>
       </li>
     </lifeStages>

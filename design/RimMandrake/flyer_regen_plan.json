@@ -188,10 +188,12 @@
    "frames": ""
   },
   "RM_Grimewing": {
-   "tier": 1,
-   "item": "FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST",
-   "flipbook": "none",
-   "sets": [],
+   "tier": 0,
+   "item": "",
+   "flipbook": "locked",
+   "sets": [
+    "Grimewing"
+   ],
    "tex": "Things/Pawn/Animal/RM_Grimewing/RM_Grimewing",
    "static": {
     "g1": 0.691,
@@ -199,8 +201,8 @@
     "g4": 0.562
    },
    "static_fails": [],
-   "provenance": "no flip-book",
-   "frames": ""
+   "provenance": "generated/ours",
+   "frames": "4"
   },
   "RM_Illoth": {
    "tier": 4,
