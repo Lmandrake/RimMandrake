@@ -1,0 +1,41 @@
+{
+ "T_SETTINGS_SCREENS": {
+  "at": "2026-12-06T00:00:49Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_settings_screens.py",
+  "file": "src/RimMandrake/Utils/selftest_settings_screens.py",
+  "last": "settings screens selftest: 865/866 ok",
+  "patch": "diff --git a/src/RimMandrake/Graffiti/Source/RM_GraffitiMod.cs b/src/RimMandrake/Graffiti/Source/RM_GraffitiMod.cs\nindex b5d09d02c3..09798746a8 100644\n--- a/src/RimMandrake/Graffiti/Source/RM_GraffitiMod.cs\n+++ b/src/RimMandrake/Graffiti/Source/RM_GraffitiMod.cs\n@@ -56,7 +56,7 @@ namespace RimMandrake.Graffiti\n         public override void ExposeData()\n         {\n             base.ExposeData();\n-            Scribe_Values.Look(ref paintingEnabled, \"paintingEnabled\", true);\n+            Scribe_Values.Look(ref paintingEnabled, \"paintingEnabled\", true); Scribe_Values.Look(ref plantedOrphanSetting, \"rmPlantedOrphan\");\n             Scribe_Values.Look(ref paintIntervalTicks, \"paintIntervalTicks\", 250);\n             Scribe_Values.Look(ref viewerReactionEnabled, \"viewerReactionEnabled\", true);\n             Scribe_Values.Look(ref breachBiasEnabled, \"breachBiasEnabled\", true);\n",
+  "patch_files": [
+   "src/RimMandrake/Graffiti/Source/RM_GraffitiMod.cs"
+  ],
+  "patch_sha": "1b9b3673e572479f",
+  "rc": 1,
+  "test_blob": "c3555ce5f8e28a0736be98afb16b2b89c21a7b0a"
+ },
+ "T_UGLINESS_OFFLINE": {
+  "at": "2026-12-06T00:00:33Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_graffiti_ugliness.py",
+  "file": "src/RimMandrake/Utils/selftest_graffiti_ugliness.py",
+  "last": "T_UGLINESS_OFFLINE: FAIL (kernel beauty family green; inspected beauty RED)",
+  "patch": "diff --git a/src/RimMandrake/Graffiti/Source/Filth_Mark.cs b/src/RimMandrake/Graffiti/Source/Filth_Mark.cs\nindex 366fc04535..3141c9de92 100644\n--- a/src/RimMandrake/Graffiti/Source/Filth_Mark.cs\n+++ b/src/RimMandrake/Graffiti/Source/Filth_Mark.cs\n@@ -216,7 +216,7 @@ namespace RimMandrake.Graffiti\n                 float worn = 1f - 0.6f * Fade;\n                 if (!hasCraft) return this.GetStatValue(StatDefOf.Beauty) * worn;\n                 ModExtension_Graffiti ext = def.GetModExtension<ModExtension_Graffiti>();\n-                float net = ext != null ? RM_GraffitiKernel.MarkBeauty(ext.form, craft) : RM_GraffitiKernel.CraftBeauty(craft);\n+                float net = ext != null ? RM_GraffitiKernel.MarkBeauty(ext.form == GraffitiForm.Scrawl ? GraffitiForm.Tag : ext.form, craft) : RM_GraffitiKernel.CraftBeauty(craft);\n                 return (defaced ? System.Math.Min(net, RM_GraffitiKernel.CraftBeauty(RM_GraffitiKernel.Poor)) : net) * worn;\n             }\n         }\n",
+  "patch_files": [
+   "src/RimMandrake/Graffiti/Source/Filth_Mark.cs"
+  ],
+  "patch_sha": "4e66ffb4f66d46a1",
+  "rc": 1,
+  "test_blob": "c916358994374601b9d118eb5633a2bcbd89ece2"
+ },
+ "T_WEATHER_OFFLINE": {
+  "at": "2026-12-06T00:00:39Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_graffiti_weather.py",
+  "file": "src/RimMandrake/Utils/selftest_graffiti_weather.py",
+  "last": "T_WEATHER_OFFLINE: FAIL (kernel weather family green; permanent rule RED)",
+  "patch": "diff --git a/src/RimMandrake/Graffiti/Source/Filth_Mark.cs b/src/RimMandrake/Graffiti/Source/Filth_Mark.cs\nindex 366fc04535..cdbf346d95 100644\n--- a/src/RimMandrake/Graffiti/Source/Filth_Mark.cs\n+++ b/src/RimMandrake/Graffiti/Source/Filth_Mark.cs\n@@ -193,7 +193,7 @@ namespace RimMandrake.Graffiti\n             fade = 0f;\n             if (permanent || placedTick == -1 || !Spawned) return 0;     // -1 is no date; a proof may date a mark back before the game began\n             ModExtension_Graffiti ext = def.GetModExtension<ModExtension_Graffiti>();\n-            float life = RM_GraffitiKernel.WeatherDays(ext?.form ?? GraffitiForm.Scrawl, hasCraft ? craft : RM_GraffitiKernel.Normal, !Map.roofGrid.Roofed(Position), thingIDNumber);\n+            float life = RM_GraffitiKernel.WeatherDays(ext?.form ?? GraffitiForm.Scrawl, hasCraft ? craft : RM_GraffitiKernel.Normal, Map.roofGrid.Roofed(Position), thingIDNumber);\n             fade = RM_GraffitiKernel.WeatherFade((Find.TickManager.TicksGame - placedTick) / (float)GenDate.TicksPerDay, life);\n             return RM_GraffitiKernel.WeatherStep(fade);\n         }\n",
+  "patch_files": [
+   "src/RimMandrake/Graffiti/Source/Filth_Mark.cs"
+  ],
+  "patch_sha": "be6614f2efacdc1a",
+  "rc": 1,
+  "test_blob": "9cc0e3431514647e4c1a1b732f344857218e7231"
+ }
+}

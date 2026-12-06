@@ -316,14 +316,23 @@ static class BlindLane1
                          K.ReactionOf(RM_Meaning.Memorial, stranger) != RM_Reaction.None ? "someone who never knew the dead mourns" : null;
             return (5, bad, "tribute: subject Honored, painter's lover Jealous, subject's enemy (<=-30) Scoffs; memorial: the dead's friend Mourning, a stranger nothing");
         });
+        // Settled 2026-12-05 (RIMMANDRAKE_PREPARE_GRAFFITI_BY_HAND_BEFORE_IT_ADVANCES, the Conductor's delegated call): the
+        // subject's enemy at the mod's own enemy line EnemyOpinion (-15), the line Mockery's Gleeful uses, scoffs at a tribute,
+        // so a vanilla rival (-20) is annoyed; just above that line nobody is moved. Was an UNSETTLED info row in cycle 2.
+        Check("L1_TRIBUTE_RIVAL_BAND", new[] { "tribute_memorial" }, "sweep", () =>
         {
-            var bands = new List<string>();
-            for (int op = -29; op <= -15; op++) { var r = K.ReactionOf(RM_Meaning.Tribute, V(a => { a[0].opinionOfSubject = op; a[0].ownFaction = true; })); if (r == RM_Reaction.None) bands.Add(op.ToString()); }
-            Row("L1_TRIBUTE_RIVAL_BAND", new[] { "tribute_memorial" }, "info", "UNSETTLED", 15,
-                "a viewer whose opinion of the tribute's subject is " + (bands.Count > 0 ? bands.First() + ".." + bands.Last() : "none") + " (a vanilla rival, at or below -20, and the mod's own mockery enemy line -15) takes NO reaction from the tribute; "
-                + "only <= -30 (Scoffs) or the painter's lover (Jealous) do. The bar's 'the rival a jealous or annoyed one' does not say whose rival (the painter's or the subject's) nor where rivalry starts. "
-                + "Settles it: the live tribute_memorial scene's rival (sc for tribute_memorial in scenes.json) read with its opinion of the subject and of the painter, and whether it holds a jealous or annoyed thought");
-        }
+            long n = 0; var miss = new List<string>();
+            for (int op = K.HatedOpinion; op <= K.EnemyOpinion; op++)
+            {
+                n++; var r = K.ReactionOf(RM_Meaning.Tribute, V(a => { a[0].opinionOfSubject = op; a[0].ownFaction = true; }));
+                if (r != RM_Reaction.Scoffs) miss.Add(op + ":" + r);
+            }
+            n++; var above = K.ReactionOf(RM_Meaning.Tribute, V(a => { a[0].opinionOfSubject = K.EnemyOpinion + 1; a[0].ownFaction = true; }));
+            if (above != RM_Reaction.None) miss.Add("control " + (K.EnemyOpinion + 1) + ":" + above);
+            return miss.Count > 0
+                ? (n, "a viewer of the tribute's subject at " + string.Join(", ", miss) + ": the settled rule is Scoffs from the mod's enemy line (" + K.EnemyOpinion + ") down, nothing just above it", null)
+                : (n, null, "the subject's enemy at " + K.HatedOpinion + ".." + K.EnemyOpinion + " (a vanilla rival included) Scoffs; at " + (K.EnemyOpinion + 1) + " nothing");
+        });
         Check("L1_MEMORIAL_EASES_NEVER_GAINS", new[] { "tribute_memorial", "stories_not_tax" }, "random", () =>
         {
             const int seed = 9; var rng = new Random(seed); long n = 0;

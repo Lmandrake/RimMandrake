@@ -48,7 +48,10 @@ def main():
         shutil.copy(os.path.join(a.src, f), stage)
     shutil.copy(os.path.join(a.src, "..", "Defs", "TemperamentDefs_Graffiti.xml"), stage)
     open(os.path.join(stage, "BlindLane1.csproj"), "w").write(CSPROJ)
-    dn = sorted(glob.glob("/mnt/c/Users/*/.dotnet/dotnet.exe"))[0]
+    found = sorted(glob.glob("/mnt/c/Users/*/.dotnet/dotnet.exe")) + [p for p in ("/mnt/c/Program Files/dotnet/dotnet.exe",) if os.path.exists(p)]
+    if not found:
+        sys.exit("COULD NOT LOOK: no Windows dotnet.exe (per-user .dotnet or Program Files)")
+    dn = found[0]
     win = subprocess.run(["wslpath", "-w", stage], capture_output=True, text=True, check=True).stdout.strip()
     b = subprocess.run([dn, "build", win + "\\BlindLane1.csproj", "-c", "Release", "--nologo", "-v", "q"], capture_output=True, text=True, timeout=400)
     if b.returncode:

@@ -42,3 +42,5 @@ points); the soak's per-colonist mood is a read over those.
 3. after_the_raid: exit tags, going-over, retaking the wall, the pressure and its lifting by scrub or weather.
 4. devout_wall: sigils, scrub protection, paint dying with its wall.
 Breach bias, the settings sweep and standing alone are covered by ordinary scripted checks (coverage_rest).
+
+Early look: 0.1.0 (heavy in visuals or UI: half its bars are pictures: punk_register, no_english, not_dirt, reads_at_play_zoom, ugliness_visible; the marks on walls at play zoom, the sigil frames and the gallery grid; marked by CONDUCTOR, 2026-12-06)

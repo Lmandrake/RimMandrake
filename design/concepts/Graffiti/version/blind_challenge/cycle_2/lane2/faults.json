@@ -15,7 +15,9 @@
    "smallest_fix": "tighten the read: MarkBeauty's first argument is a bare <ext>.form with <ext> = def.GetModExtension<ModExtension_Graffiti>(); the StatPart and the two inspect lines take NetBeauty whole (`= NetBeauty;`); both faults added as source mutants so the read is shown able to refuse every run",
    "verdict_on_criterion": "criterion sound; the test was short of it",
    "status": "FIXED dad3e902ac9d2e7c9a85e0a6d088e2047144ad4d",
-   "miss_of": 0
+   "miss_of": 0,
+   "against": "check",
+   "against_why": "classed 2026-12-05 by RIMMANDRAKE_PREPARE_GRAFFITI_BY_HAND_BEFORE_IT_ADVANCES: the fix dad3e902ac changed only the test file in tests_edited.json (the criterion was sound, the test was short of it); fixes.jsonl shows the repaired check red on the plant and green on the real build"
   },
   {
    "id": "RIMMANDRAKE_CHECK_GRAFFITI_WEATHER_CALLER_ROOF_KERNEL_NEVER_SAW",
@@ -30,7 +32,9 @@
    "smallest_fix": "the source half also reads WeatherStepNow's WeatherDays call: 4 arguments, the third exactly `!Map.roofGrid.Roofed(Position)`; a fifth source mutant (the roof read the wrong way round)",
    "verdict_on_criterion": "criterion sound; the test was short of it",
    "status": "FIXED dad3e902ac9d2e7c9a85e0a6d088e2047144ad4d",
-   "miss_of": 1
+   "miss_of": 1,
+   "against": "check",
+   "against_why": "classed 2026-12-05 by RIMMANDRAKE_PREPARE_GRAFFITI_BY_HAND_BEFORE_IT_ADVANCES: the fix dad3e902ac changed only the test file in tests_edited.json (the criterion was sound, the test was short of it); fixes.jsonl shows the repaired check red on the plant and green on the real build"
   },
   {
    "id": "RIMMANDRAKE_KEEP_WEATHERED_SCRAWL_UGLIER_THAN_FRESH_TALLY",

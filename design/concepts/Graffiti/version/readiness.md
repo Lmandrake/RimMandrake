@@ -1,58 +1,71 @@
 # Graffiti 0.1.0 pipeline readiness
 
-Read 2026-12-04 between 11:20 PM and 11:40 PM PST at origin/main `4704ab390b`, by the BENCH helper of item
-`RIMMANDRAKE_PREPARE_GRAFFITI_FOR_REPORT_CARD_PIPELINE_ONE_BUNDLE` (text only: no build, no mod test, no game). This
-list covers the route from where Graffiti stands (Stage 4 and 5, the blind challenge) through the bundle's build, the
-blind exit, the live plan, in-game acceptance, the walk brief and his walk. The form is Ignition's
-(`design/concepts/Ignition/version/readiness.md`). The mod's own work is in `bundle_0_1_0.md`; this page reads the
-pipeline that carries it.
+Read 2026-12-05 between 3:40 PM and 4:30 PM PST at origin/main `450e274dfa`, by the BENCH helper of item
+`RIMMANDRAKE_PREPARE_GRAFFITI_BY_HAND_BEFORE_IT_ADVANCES` (no mod build, no deploy, no game). It replaces the reading of
+2026-12-04 11:40 PM PST (item `RIMMANDRAKE_PREPARE_GRAFFITI_FOR_REPORT_CARD_PIPELINE_ONE_BUNDLE`, git holds it). The
+route is from where Graffiti stands (Stages 4 and 5, blind cycle 2 ended not met) through the bundle's build
+(`bundle_0_1_0.md`), the blind exit, the live plan, in-game acceptance and his walk. The mod's own work is on the bundle
+page; this page reads the pipeline that carries it. The past faults read against it:
+`design/specs/2026-12-05-graffiti-adversary/predictions.md` and `design/specs/2026-12-05-in-game-acceptance-grill/adversary.md`.
 
 ## Verdict
 
-**NOT READY** (2026-12-04 11:40 PM PST; read again 2026-12-05 3:00 AM PST by the adversary run, which changed no
-verdict). Three rows read BLOCKS:
+**READY** (2026-12-05 4:30 PM PST). No row below reads BLOCKS. The three BLOCKS of the Conductor's brief are cleared:
 
-1. `RIMMANDRAKE_REVIEW_PREPARED_GRAFFITI_ADVERSARIALLY_PREDICT_FAILURES`: the probes ran on 2026-12-05. The page is
-   `design/specs/2026-12-05-graffiti-adversary/predictions.md`. This row BLOCKS until the Conductor reads that page.
-2. The judge briefs read UNTESTED, so a refusal of a blind or live judge does not send work back. It BLOCKS at the blind
-   exit and at Stage 6.
-3. The attack on in-game acceptance has not reported. It BLOCKS at Stage 6.
+1. The judge briefs: `blind_round`, `live_game`, `code_fix` and `repaired_check` read **CALIBRATED** (paid run
+   `refusal_contract.py calibrate --model blind_round,live_game,code_fix,repaired_check`, 8 of 8 planted cases as
+   planted, landed `43a3329033`).
+2. The tribute row `L1_TRIBUTE_RIVAL_BAND` is **settled**: `Scoffs` starts at the mod's own enemy line. Its lane-1 check
+   is now a decided sweep that reads FAIL on the shipped kernel and PASS on the one-line fix. The fix is mod work in
+   bundle step 5, and the page names the record that makes the cycle 2 exit read it.
+3. The save guard (`Filth_Mark.ExposeData`) moved **before the counted pass** (bundle steps 4 and 5).
 
-Rows 2 and 3 do not lie on the bundle's build steps 1 to 7. His card of 10:52 PM PST 2026-12-04 (Second mod → "Graffiti,
-one bundled worker"; "Recommended because it uses idle capacity without touching the suspect stage") chose a build
-beside the attack on Stage 6. So once row 1 clears, the reading of this page is: the bundle may build; the blind exit
-waits for row 2 and the live card waits for rows 2 and 3. That reading is the Conductor's to confirm.
+The one command that switches Graffiti on: `./pipe on Graffiti --why "<reason>"` (the Conductor). What happens then:
+the tick launches nothing on Graffiti by itself. Blind cycle 2 ended not met, and the version's one blind round is used
+(2 of 1), so the tick reads `cycle_limit` and waits (`maturation_autonomy.resolve`; checked 2026-12-05). The first run
+is the Conductor's launch of one bundle worker on `bundle_0_1_0.md` (item
+`RIMMANDRAKE_LIFT_GRAFFITI_HOLD_AND_START_ITS_BUNDLE_WHEN_PREP_LANDS`). When the bundle makes the cycle 2 exit read met,
+the tick completes the card itself (`autocard`), and it moves to Stage 6 only with the live plan landed.
 
-The smallest acts that clear the route, in order:
+Do **not** open a third blind cycle (`maturation.py advance Graffiti --to blind_challenge --conductor-decision`): the
+cycle 2 exit can turn met from its own files (step 5's record), and a new cycle repeats the work.
 
-1. The Conductor reads the adversary's probes.
-2. The Conductor makes the hold readers agree (row "Owner hold" below) and puts Graffiti on the advancing list
-   (`RIMMANDRAKE_LIFT_GRAFFITI_HOLD_AND_START_ITS_BUNDLE_WHEN_PREP_LANDS`).
-3. The Conductor releases its own stage 4+5 hold line in `../journal.md`.
-4. The calibration run brings `blind_round` and `live_game` back to CALIBRATED.
-5. `RIMMANDRAKE_READ_FOUR_GRILL_RESULTS_AGAINST_EACH_OTHER_THEN_BRING_HIM_THE_ROOT` reads before the live card opens.
+## What one fix sends back
+
+Measured 2026-12-05 with the real `rerun_relation.py` at `43a3329033`, through the adversary's replay
+(`design/specs/2026-12-05-graffiti-adversary/replay/replay_graffiti.py`, the 31 live checks of `read_keys_plan.md` in
+their planned form, each fix one commit in a throwaway clone): **one typical fix sends back 31 of 31 checks, all 5
+scenarios** (median of 10). 7 of 10 fixes are in a hub file (`Filth_Mark`, `GraffitiSocial`, `RM_GraffitiKernel`) and
+send back 31; the 3 leaf fixes (the answer job giver, the breach pick, the pressure clock) send back 2 or 3 checks in 1
+or 2 scenarios. The figure is the adversary's of 3:00 AM, unchanged. Before bundle step 2 a C# change relates to no live
+check, so every live check reruns. So: every hub fix lands before the counted pass (bundle step 5 says so), and the fixes
+after a pass go as one batch.
 
 ## Readings in path order
 
 | Component | Evidence in this pass | Reading |
 | --- | --- | --- |
-| Adversary read of this preparation | Filed 2026-12-05 06:57 UTC by the Conductor. The hold was to lift only after its probes are read; the Conductor lifted it at 11:15 PM PST on the owner's card, and the brief of this item keeps the adversary as a stop. | `RIMMANDRAKE_REVIEW_PREPARED_GRAFFITI_ADVERSARIALLY_PREDICT_FAILURES`: **BLOCKS** until its probes are read. |
-| Owner hold, control store and one-mod rule | Control act ct_000630 (11:15:11 PM PST 2026-12-04, by the Conductor) lifted his hold of 2026-11-18. Control act ct_000633 (1:13:41 AM PST 2026-12-05) put Graffiti OFF by pipe, design text only, until this page reads READY. At 2:40 AM PST 2026-12-05 `./pipe why Graffiti`, `maturation.py next Graffiti` and `mod_owner_hold.py show` all read that same OFF. Graffiti is not on the advancing list: the Conductor's item adds it. | The readers agree (the disagreement of 11:40 PM is gone). Smallest act: `./pipe on Graffiti` by the Conductor when this page reads READY. `RIMMANDRAKE_LIFT_GRAFFITI_HOLD_AND_START_ITS_BUNDLE_WHEN_PREP_LANDS`: on path, the Conductor's act. `RIMMANDRAKE_FIX_REPORT_CARD_STOP_IGNORES_DESIGN_PASS_ON_HELD_MOD`: NOT ON PATH (the hold is lifted). |
-| Conductor hold on stage 4+5 | `../journal.md` line 112 (2026-11-18 10:22 AM PST, kind hold, "until the Wednesday 2026-11-18 token resets") has no later release. `maturation.py next Graffiti` refuses the stage exit with "a Conductor hold stands on stage 4+5". Lines 111 and 113 hold stages 3 and 6 the same way. | Not a ticket: the Conductor writes the release lines for stages 3, 4+5 and 6. |
-| Bundle build (steps 1 to 7) and the DLL | `mod_built.py check Graffiti` on a probe commit of `build_state.md` reads BUILT: built 43, partial 4, no fault. The DLL's `.srchash` matches its source, and About, Defs and Patches parse. `small_list.py check` reads `ok Graffiti: tier graffiti_solo, 12 mods`. `About/About.xml` names RimWorld 1.6 only. | Looked. The four partial rows are bundle step 5 and step 4. `RIMMANDRAKE_LAUNCH_ONE_SEVEN_PROBES_AFTER_HIS_SITTING` (probe 0, the build's reference assemblies): RARE (a Graffiti call site would have to use an API that changed in 1.7; the first load on 1.7 measures it). |
-| Declarations and delta reruns | No `version/exercises.json`. Each of the 32 live rows declares one file, `validation.py` or `graffiti_v1_live_proof.py`, and no C#. So one edit reruns all of them, and a C# change relates to none. This is the fault that trapped Ignition (`design/plans/2026-12-04-conductor-keeps-the-fleet-loaded.md` section 3). `declaration_check.py --mod Graffiti --recall` reads "0 of 0": there is nothing to recall. | Looked. Bundle step 2 names the C# parts, so a C# change relates at all. It does not make Graffiti's reruns small: the adversary replayed ten typical fixes through the real relation, and the median fix sends back 31 of 31 checks, all 5 scenarios, because `Filth_Mark`, `GraffitiSocial` and the kernel join almost every check (`read_keys_plan.md` section "What the re-key buys"). Plan the fixes in batches before the counted pass. |
-| Offline tests | Of 14 offline rows, 2 read FAIL on 2026-11-18: `T_SHIP_CHECK` (it decides no bar) and `T_MSG_COUNTERS_RESET` (its file `src/RimMandrake/Utils/selftest_graffiti_message_counters.py` does not exist on main). | Looked. `T_SHIP_CHECK` leaves the table (bundle step 2); the counter test is written in step 3. |
-| Blind challenge exit (Stages 4 and 5) | `maturation.py next Graffiti`: `exit_met` is refused, because lane-1 row `L1_TRIBUTE_RIVAL_BAND` is UNSETTLED (bundle step 5). `judge_certificate` is refused: `asks_on_empty_game` has no adapter for `graffiti_v1_live_proof.py`; `red_seen` is missing for five offline deciders; `ran_on_this_build` is stale (bundle step 8). At the Stage 6 certificate (`judge_certificate.certify(..., to="in_game")`, read 2026-12-05) `asks_on_empty_game` also refuses `sc_beauty_pair` and `sc_spree_wall`: their rows `site_ready_beauty_pair` and `site_ready_spree_wall` read PASS on an empty game (and `forced_paint_job`, `mental_break_spree` have the same vacuous row). Bundle step 8 now names them. `maturation.round_scope('.', 'Graffiti')`: first version, every bar in scope. Blind cycles 1 and 2 ran in the pre-card form (2026-11-16 and 2026-11-17). | Looked. Whether the checks that the bundle replaces need a new blind cycle is the Conductor's decision (root CLAUDE.md, "A second round opens only on the Conductor's decision"). |
-| Judge briefs and the fixer loop | `refusal_contract.status` reads UNTESTED for `blind_round`, `live_game`, `code_fix` and `repaired_check` at `4704ab390b`. The rows were CALIBRATED at `5cc9a93ca4` (2026-12-03). `judge_beside.py` changed after that at `a970fd0e01` (6:48 PM PST 2026-12-04) and `843fa07a65` (9:45 PM PST 2026-12-04), and the brief hash moved (`0ee7e8c698` now against the row's `5f59234e0f`). This reading holds for Ignition too. | `RIMMANDRAKE_CALIBRATE_JUDGE_BRIEFS_THEN_BUILD_IGNITION_AT_RESET` (its condition holds again): **BLOCKS** at the blind exit and the live card. It is not on bundle steps 1 to 7. |
-| Live plan and live gate | `report_cards.py live-gate Graffiti` before this pass reads REFUSED on three things: no `build_state.md`, no blind completion, no `live_plan.md`. This pass writes the build state and the plan. `live_plan.py check Graffiti` reads REFUSED until the table holds the new checks: the plan names nine checks that bundle step 3 builds. | Looked. The live card waits for steps 2, 3 and 8. |
-| Raids in tests | `raid_pause.py show`: PAUSED (owner, 2026-11-23: "no raid tests until we have better tools, pause them for now"). Today 5 rows carry `stages_raid`. The Opus reader found that the scripts of 7 checks stage a raid or a lord, `sc_settings` and `sc_walk` among them. | Looked. After bundle step 3 no scenario sends a raid (`live_plan.md`), so the pause stops none of them. |
-| In-game acceptance (Stage 6) | Four runs attack the stage tonight: `RIMMANDRAKE_GRILL_IN_GAME_ACCEPTANCE_BLIND_ADVERSARY_FINDS_ROOT` (doing), `RIMMANDRAKE_SIMULATE_IN_GAME_ACCEPTANCE_POLICIES_REPLAY_IGNITION` (doing), the Codex review and the mutation run. Their reading is owed by `RIMMANDRAKE_READ_FOUR_GRILL_RESULTS_AGAINST_EACH_OTHER_THEN_BRING_HIM_THE_ROOT`. Ignition's other traps were read against Graffiti. Whole-file declarations: bundle step 2. The early-look rule: changed by his card tonight to "Same-day fix, no hold" (`RIMMANDRAKE_START_EARLY_LOOK_FAULT_FIX_THE_SAME_DAY_NO_HOLD`). | `RIMMANDRAKE_READ_FOUR_GRILL_RESULTS_AGAINST_EACH_OTHER_THEN_BRING_HIM_THE_ROOT`: **BLOCKS** at Stage 6. `RIMMANDRAKE_START_EARLY_LOOK_FAULT_FIX_THE_SAME_DAY_NO_HOLD`: NOT ON PATH (`plan.md` has no `Early look:` line; the Designer may add one, since Graffiti is heavy in visuals). |
-| Game version and games | He ruled RimWorld 1.7 for every game; Ignition's passes on 1.6 were void (plan section 3). Graffiti supports 1.6 only and has no record of a load on 1.7. `./pipe why` reads drivers Steve1 HELD by BENCH, Steve2 FREE. ArchSmall stays on 1.6 for Ignition's visit 2 (`design/specs/2026-12-03-rimworld-1-7-move/residual_one_six_census.md`). | Looked. Bundle step 7 adds 1.7. The 7 Harmony targets of the mod (`Lord.GotoToil(LordToil)`, `BreachingGrid.FindBuildingToBreach`, `WorkGiver_CleanFilth.HasJobOnThing`, `ThingWithComps.GetInspectString`, `IncidentWorker_Raid.AdjustedRaidPoints`, `Building.DeSpawn`, `Thought.Description`) exist in the 1.7 source with the names and arguments that the patches bind (read in RimSage 1.7, 2026-12-05); a build against the 1.7 assemblies is not measured. `RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX`: NOT ON PATH (a 1.7 game exists: ArchBig, Steve1, Steve2). |
-| Harness hazards | `GRAFFITI_SUITE_DIAGNOSE_QUIET_KILLS`: two colonists died by a 0-damage Kill in the retired suite (2026-11-05), cause unknown. The bundle keeps it, at the live pass. `RIMMANDRAKE_FIX_HUMANLIKE_LIFESTAGE_READ_RED_ERROR_EVERY_LOAD` (biomes small list): Graffiti's list `graffiti_solo` holds no biomes mod. | `GRAFFITI_SUITE_DIAGNOSE_QUIET_KILLS`: RARE (two sightings in the retired suite, none since). `RIMMANDRAKE_FIX_HUMANLIKE_LIFESTAGE_READ_RED_ERROR_EVERY_LOAD`: NOT ON PATH. |
-| Test lane on SteveDesktop | `STEVE_FILLER_MONITOR_FAIL_FINDINGS` (doing), `OPS_TESTQ_UNSTICK_ECPK_LZZW` (doing), `HARNESS_REPAIR_CAUSE_C4768CF3` (a deploy fault of a Gimme Some Slack job). Graffiti is unwired from the filler (`src/RimMandrake/Utils/testq/wired_mods.json`). | NOT ON PATH: Stage 6 runs Graffiti's scenarios through the bridge on a free game. |
-| Walk brief and his walk | Graffiti has no `version/walk_stage.json`. Bundle step 10 adds the gallery grid as a station after an art judge. `LOOK_STAGE8` is his walk. | Looked. The walk brief card measures it. Only the owner passes the walk. |
+| Holds and switch | `./pipe why Graffiti`: OFF by pipe (act ct_000633), design text only, ends when this page reads READY. The Conductor's journal holds of 2026-11-18 on stages 3, 4+5 and 6 have release lines (2026-12-05 10:05 AM PST, `../journal.md` lines 114 to 116); `maturation.py next Graffiti` reads the `hold` exit test passing. `mod_owner_hold`: not held. The advancing-list rule ended on 2026-12-05 (the Conductor's brief). | Looked. Smallest act: `./pipe on Graffiti`. `RIMMANDRAKE_LIFT_GRAFFITI_HOLD_AND_START_ITS_BUNDLE_WHEN_PREP_LANDS`: on path, the Conductor's launch. `OPS_MATURATION_MOD_PAUSED_FYEB_TQUY`: NOT ON PATH (an alarm row; it may ring while the tick reads `cycle_limit`). |
+| What the tick launches at `pipe on` | The adversary left this UNMEASURED. `maturation_dispatch.py next` cannot forecast past a live run. Code read: `maturation_autonomy.resolve` turns a blind `exit_not_met` with `blind_cycles_total` at its limit (2 used, limit 1) into `cycle_limit`, no launch. `maturation.py next`: "launch: none". | Looked. No second writer beside the bundle worker. |
+| Bundle build (steps 1 to 7) and the DLL | `report_cards.py show`: Offline build complete, `mod_built` BUILT at `b33d035521` (built 43, partial 4). `small_list.py check`: `ok Graffiti: tier graffiti_solo, 12 mods`. The 7 Harmony targets exist in 1.7 (read 2026-12-05 by the adversary). | Looked. The DLL's build against the 1.7 assemblies (step 7) is UNMEASURED. `RIMMANDRAKE_LAUNCH_ONE_SEVEN_PROBES_AFTER_HIS_SITTING`: RARE. `RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX` (doing): NOT ON PATH (1.7 games exist). |
+| Declarations and reruns | Today each live row declares `validation.py` or `graffiti_v1_live_proof.py` and no C#; step 2 re-keys them by `read_keys_plan.md` (types first, `reads`; each scene module keeps a modcheck `suite`). Measured above. | Looked. The cost is the order of the work, not a defect. Batch harness edits as hub fixes (the split of `validation.py` makes shared helpers hubs too: adversary, UNMEASURED). |
+| Offline tests | 14 offline rows. `T_MSG_COUNTERS_RESET` reads a file that does not exist (step 3 writes it). `T_SHIP_CHECK` decides no bar (step 2 removes it). On SteveDesktop 2026-12-05: `T_SETTINGS_SCREENS`, `T_UGLINESS_OFFLINE`, `T_WEATHER_OFFLINE` exit 0; `T_SIGIL_COVERAGE` and `T_RAID_TAG_BUILT_WALL_ONLY` read UNMEASURED (no Ideology Defs, no def dump on this machine). | Looked. Run those two on Archmagi. |
+| Blind cycle 2 exit (Stages 4 and 5) | `maturation.read_exit` today: the judge's `exit_met false` and `L1_TRIBUTE_RIVAL_BAND`. Repaired in this pass: (a) the lane-1 tribute row is a decided sweep in `blind_challenge/cycle_2/lane1/BlindLane1.cs`: FAIL on the shipped kernel (-29 to -15 take no reaction), PASS with `Scoffs` at `<= EnemyOpinion` (only that row moved; `run_lane1.py` now also finds the machine-wide dotnet); (b) the cycle's two FIXED faults were test repairs (`dad3e902ac` changed only the two selftests in `tests_edited.json`), now classed `against: check` with their plants named in `fixes.jsonl`, so they owe no reader. Simulated with the tribute row PASS: the only reason left is the judge's false, which a FIXED mod Problem with one sound fresh review clears (`read_exit`, lines 4440 to 4470). Without (b), the exit would also have asked for a reader of two test edits. | Looked. Bundle step 5 writes the tribute fix's record (faults row, fixes row with its unit, lane-1 rerun, one fresh reader in `lane2/fix_reviews.jsonl`). No ticket. |
+| Blind exit certificate | `maturation.py next Graffiti` after this pass: red_seen is left only for `T_SIGIL_COVERAGE` and `T_RAID_TAG_BUILT_WALL_ONLY` (`T_SETTINGS_SCREENS`, `T_UGLINESS_OFFLINE`, `T_WEATHER_OFFLINE` recorded in `version/evidence/red_seen.json` this pass, each red under a cycle-2 planted fault); ran_on_this_build for 4 offline tests (step 5 changes what they read, so they run after it); `asks_on_empty_game` for `sc_spree_wall`, `sc_beauty_pair` and the 7 checks of `graffiti_v1_live_proof.py` (steps 2 and 8). | Looked. All named in bundle step 8. |
+| Judge briefs and the fixer loop | `refusal_contract.py calibrate --no-run` after the paid run: `blind_round`, `live_game`, `code_fix`, `repaired_check` CALIBRATED. The rows hash the text that `judge_beside.py` `prepare` and `look` reach; edits there reset them three times between 2026-12-03 and 2026-12-05 (`ccc83c00f2`, then `a970fd0e01`, `843fa07a65`, `ba57b1886b`). The Graffiti coverage judge's signature of 2026-11-15 is FLAGGED (signed under an unproven brief), not voided. | Looked. Prediction: an edit of `judge_beside.py` before the tribute fix's reader or Stage 6 resets the four rows, and a refusal then sends nothing back. Read `refusal_contract.py calibrate --no-run` before those steps; recalibrate if they read UNTESTED. The coverage flag is NOT ON PATH (Stage 3 is past). |
+| Live plan and live gate | `live_plan.py check Graffiti` and `report_cards.py live-gate Graffiti` refuse by naming exactly the checks that bundle step 3 builds (`sc_fight_giver`, `sc_reread_clock`, `sc_mood_returns_to_zero`, `sc_exit_tag_held_pawn`, `sc_pressure_points_read`, `sc_visit_orders`, `sc_marks_survive_reload`, `sc_breach_pick_read`, offline `sc_message_counts`). | Looked. As planned. |
+| Raids in tests | `raid_pause.py`: PAUSED. After step 3 no scenario sends a raid (`live_plan.md`). | Looked. Read the table against the pause after the build. |
+| Early look | `plan.md` now carries `Early look: 0.1.0` (marked this pass by `early_look.py mark`): half the bars are pictures. His card of 2026-12-04: a fault he names starts its fix the same day, no hold. | Looked. Closes the adversary's UNMEASURED "a picture fault reaches his walk after every row is green". |
+| In-game acceptance (Stage 6) | The grill's root causes (`adversary.md` Part 3) against Graffiti: the fix reads and every hub fix come before the counted pass (bundle steps 4, 5, 8); the early look is marked; the batch-fix gate holds the pass only on the mod's own visit tickets (adversary, SAFE); Graffiti's game-side code exists and ran live before (first contact is not under certificate rules). `RIMMANDRAKE_GRILL_IN_GAME_ACCEPTANCE_BLIND_ADVERSARY_FINDS_ROOT` and `RIMMANDRAKE_SIMULATE_IN_GAME_ACCEPTANCE_POLICIES_REPLAY_IGNITION` are done. | `RIMMANDRAKE_READ_FOUR_GRILL_RESULTS_AGAINST_EACH_OTHER_THEN_BRING_HIM_THE_ROOT` (proposed): NOT ON PATH as a block. It is the Conductor's reading and a possible redesign of the stage, days ahead of Graffiti's Stage 6; when it lands, read this row again. |
+| Game version and games | Graffiti names 1.6 only; step 7 adds 1.7. Steve1 and Steve2 FREE (`game_lock.py query all`, 4:04 PM PST). | Looked. |
+| Harness hazards | `GRAFFITI_SUITE_DIAGNOSE_QUIET_KILLS` (two 0-damage kills in the retired suite, 2026-11-05). `RIMMANDRAKE_FIX_HUMANLIKE_LIFESTAGE_READ_RED_ERROR_EVERY_LOAD`: done. | `GRAFFITI_SUITE_DIAGNOSE_QUIET_KILLS`: RARE. |
+| Test lane on SteveDesktop | `STEVE_FILLER_MONITOR_FAIL_FINDINGS` (doing). Graffiti is not wired to the filler. | NOT ON PATH. |
+| Walk brief and his walk | No `walk_stage.json`; bundle step 10 adds the gallery grid after an art judge. Only the owner passes the walk. | Looked. |
 
-Other open items read for this pass, all NOT ON PATH: `RIMMANDRAKE_NARROW_SLACK_CHECKS_TO_CSHARP_MEMBERS_TOOLTIP_RERUNS_ALL`
-(another mod), `RIMMANDRAKE_BUILD_VISIT_AND_CYCLE_KITS_SEVENTEEN_COPIES_TODAY` (waits on a pick),
-`RIMMANDRAKE_LIFT_INGAME_STAGE_SWITCH_WHEN_ROWS_CARRY_FIX_LANDS` (Gimme Some Slack's rows),
-`RIMMANDRAKE_RUN_IGNITION_ON_ONE_SEVEN_ACROSS_THREE_GAMES` (it holds games, but a free 1.7 game remains: Steve2).
+## The tickets of Graffiti
+
+Read 2026-12-05 against the ledger: the 21 drops of the night of 2026-12-04 are in the ledger, and no Graffiti ticket was
+filed since (`ledger/events`, every event after 07:30 UTC that names Graffiti). The kept tickets stay on
+`bundle_0_1_0.md` for one worker. Changed in this pass: `RIMMANDRAKE_SETTLE_TRIBUTE_RIVAL_BAND_NEW_IN_CYCLE_TWO` is
+settled (its fix and its test are known: step 5); `RIMMANDRAKE_PROVE_GRAFFITI_MARKS_RELOAD_AFTER_IDEO_LOST` gains the
+guard before the counted pass (steps 4 and 5).
