@@ -2403,3 +2403,10 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`). `./sync` (RC=0), open Kind 1 ticket list (RC=0, 0 open), open Kind 2 ticket list (RC=0, 0 open), `fresh_reader.brief_block` on sample closed ticket `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), and `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2178 matched`: `src/RimMandrake/rimflow/selftest_list_dispatch.py`) all ran cleanly.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+## SCAN_UNREAD_PIPELINE 3 updated pipeline files   Sat Dec  5 20:40:35 PST 2026
+- files: src/RimMandrake/rimflow/selftest_list_dispatch.py, design/specs/2026-11-19-clean-means-promises-tested/boundary.md, design/specs/2026-11-19-codebase-now/boundary.md
+- result: CLEAN
+- what: Read `selftest_list_dispatch.py` (3,354 lines) whole against `design/specs/2026-11-23-list-dispatch/boundary.md` (74 of 74 promises covered, `selftest_list_dispatch: PASS (0 fail)`), and read both updated boundary pages whole against their covering tests (`boundary_check.py` 23 of 23 and 15 of 15; `selftest_code_review_page_state.py` 0 failures; `selftest_codebase_now.py` 15 of 15 pass). Marked all three files clean. Census now reads `RESULT: 0 left of 2178 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
