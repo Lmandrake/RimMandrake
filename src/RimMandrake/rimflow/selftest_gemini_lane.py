@@ -487,14 +487,18 @@ def t_fresh_reads_take_gemini_line_and_slots():
     assert _decision(rd, rid)[0] != "would_gemini", rd["items"].get(rid)
 
 
+def _write_try_result(job, outcome):
+    with open(os.path.join(job, "result.json"), "w", encoding="utf-8") as f:
+        json.dump({"state": "whole_returned", "outcome": outcome, "why": "FAIL t_x still red", "model": GL.DEFAULT_MODEL,
+                   "account": GL.POOL}, f)
+
+
 def _seed_try(iid, failed, outcome, jobs=()):
     """The lane's record of a Gemini try that ended with `outcome`, and its job folder's result."""
     import list_dispatch as LD
     job = os.path.join(_TMP, "jobs", "%s-%d" % (iid, failed))
     os.makedirs(job, exist_ok=True)
-    with open(os.path.join(job, "result.json"), "w", encoding="utf-8") as f:
-        json.dump({"state": "whole_returned", "outcome": outcome, "why": "FAIL t_x still red", "model": GL.DEFAULT_MODEL,
-                   "account": GL.POOL}, f)
+    _write_try_result(job, outcome)
     rec = {"state": "sent", "kind": "gemini", "whole": True, "job": job, "unit": "rm-codex-lane-%s" % iid, "at": NOW,
            "voids": 0}
     if failed:
@@ -505,15 +509,18 @@ def _seed_try(iid, failed, outcome, jobs=()):
 
 
 def t_two_failed_gemini_tries_hand_the_ticket_to_opus():
+    import list_dispatch as LD
+
     # the first try's check fails on its published result: Gemini tries once more
     job1 = _seed_try("A", 0, "fails")
     t = _Tick(gemini={"state": "OK", "why": "yes"})
     rd = _tick({"A": _item()}, t, apply=True, keep=True)
     assert _decision(rd, "A")[0] == "gemini_sent" and t.claude == [], (rd["items"]["A"], t.claude)
     # the second try fails too: an Opus run takes it, and the ticket's note names what Gemini tried
-    job2 = _seed_try("A", 1, "fails", jobs=[job1])
+    lane = LD._read(os.path.join(LD.sdir(), "state.json"), {})["codex_lane"]["items"]["A"]
+    job2 = lane["job"]
+    _write_try_result(job2, "fails")
     t = _Tick()
-    import list_dispatch as LD
     rd = _tick({"A": _item()}, t, apply=True, keep=True)
     assert t.codex == [] and t.claude == [("A", "opus")], (t.codex, t.claude, rd["items"].get("A"))
     assert len(t.notes) == 1 and t.notes[0][0] == "A", t.notes
