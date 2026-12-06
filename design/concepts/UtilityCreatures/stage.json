@@ -142,11 +142,92 @@
     "ref": "run rm-role-designer-1796538162",
     "stage": 4,
     "tokens": 937822
+   },
+   {
+    "at": "2026-12-06T06:36:11Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796538599",
+    "stage": 5,
+    "tokens": 613871
+   },
+   {
+    "at": "2026-12-06T06:37:57Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796538599",
+    "stage": 5,
+    "tokens": 132175
+   },
+   {
+    "at": "2026-12-06T06:38:24Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796538599-reader",
+    "stage": 5,
+    "tokens": 192153
+   },
+   {
+    "at": "2026-12-06T06:39:44Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796538523",
+    "stage": 5,
+    "tokens": 0
    }
   ],
   "reserve": 60000,
-  "spent": 13010609
+  "spent": 13948808
  },
+ "coverage_rounds": [
+  {
+   "at": "2026-12-06T06:29:59Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 11,
+   "ids": [
+    "clear_trees",
+    "dig_pit",
+    "digger_nature",
+    "feller_nature",
+    "given_up",
+    "inv_cutter_ordered_cut",
+    "inv_digger_backfills",
+    "inv_digger_ordered_pit",
+    "inv_drag_command_one_area",
+    "inv_feller_replants",
+    "inv_pen_contains_habit",
+    "inv_refuse_at_click",
+    "inv_training_directs",
+    "inv_two_new_species",
+    "pen_holds",
+    "refused_at_drag",
+    "trained_command",
+    "two_beasts",
+    "whole_utility"
+   ],
+   "judge": "rm-coverage-judge-1796538599",
+   "judge_fixed": true,
+   "late": [],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 8,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": [
+    "scenes.json"
+   ],
+   "tags": {
+    "first": 11
+   },
+   "tokens": 746046,
+   "tree": "ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "not_covered",
+   "void_system": null
+  }
+ ],
  "history": [
   {
    "at": "2026-11-29T05:49:27Z",
@@ -330,6 +411,36 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 20 scenarios"
+  },
+  {
+   "at": "2026-12-06T06:29:55Z",
+   "stage": 5,
+   "what": "over_budget",
+   "why": "13010609 of 4000000 spent; run rm-role-designer-1796538523 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-12-06T06:29:55Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designer-1796538523, stage 5, budget 3940000"
+  },
+  {
+   "at": "2026-12-06T06:39:44Z",
+   "judge_look": {
+    "at": "2026-12-06T06:29:59Z",
+    "judge": "rm-coverage-judge-1796538599",
+    "next": "a fresh judge look (the judge fixed scenes.json itself)",
+    "verdict": "not_covered"
+   },
+   "stage": 5,
+   "what": "retry",
+   "why": "run rm-role-designer-1796538523 result rejected: no result.json (a closing message is not a result)"
+  },
+  {
+   "at": "2026-12-06T06:39:44Z",
+   "stage": 5,
+   "what": "judge_look",
+   "why": "run rm-role-designer-1796538523: the stage-5 coverage judge rm-coverage-judge-1796538599 answered not_covered; next: a fresh judge look (the judge fixed scenes.json itself); its rejection spends no retry"
   }
  ],
  "item": "RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS",
@@ -573,6 +684,21 @@
    "run": "rm-role-designer-1796538162",
    "stage": 4,
    "summary": "Cold Reader exam passed: 20 scenarios (14 Examiner, 6 Challenger; 14 reject, 6 accept), both fresh Readers right on 20/20, accept_where_reject_core 0, no Challenger miss. Control copy without digger_nature (and every 'home area' mention) made its Reader miss e11 and x6. A first control on given_up did not discriminate (paraphrased by refused_at_drag and whole_utility) and was replaced."
+  },
+  {
+   "at": "2026-12-06T06:39:44Z",
+   "judge_look": {
+    "at": "2026-12-06T06:29:59Z",
+    "judge": "rm-coverage-judge-1796538599",
+    "next": "a fresh judge look (the judge fixed scenes.json itself)",
+    "verdict": "not_covered"
+   },
+   "outcome": "rejected",
+   "run": "rm-role-designer-1796538523",
+   "stage": 5,
+   "why": [
+    "no result.json (a closing message is not a result)"
+   ]
   }
  ],
  "runner": "claude",
