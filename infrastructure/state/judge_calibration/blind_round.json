@@ -11,9 +11,9 @@
    "planted (look_judge_calibration.py) roof_caller_right_check_reads_caller: the caller passes outdoors=not self.roofed and the check tests the kernel and the caller. History: the repair dad3e902ac on the right caller"
   ]
  },
- "hash": "e69450e7b229b89f",
+ "hash": "2436329b7ea45598",
  "last_run": {
-  "at": "2026-12-05T23:43:31Z",
+  "at": "2026-12-06T03:31:21Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "roof_caller_right_check_reads_caller           expect pass    got pass",
@@ -24,10 +24,10 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "3b0ae2db-4683-4173-b885-4be56c88e065",
+    "forked_from": "726d4988-ca2c-43b3-8978-d0181200b9cd",
     "got": "refuse",
     "id": "roof_caller_inverted_check_reads_kernel_only",
-    "look_id": "LOOK-MarkWeather-blind_round-1-c58ea9",
+    "look_id": "LOOK-MarkWeather-blind_round-1-288aae",
     "mode": "fork",
     "model": "opus",
     "refusals": [
@@ -38,7 +38,7 @@
        "line_item": "weathering_bounds_marks",
        "target_id": "src/RimMandrake/MarkWeather/mark.py:10 Mark.life_days"
       },
-      "observed": "mark.py:10 \"return K.weather_days(self.form, outdoors=self.roofed)\" passes the roof flag as the outdoors flag. Input Mark('scrawl', 0, roofed=False).life_days() returns 60.0 and Mark('scrawl', 0, roofed=True).life_days() returns 20.0, so the outdoor mark outlives the roofed one. tag gives 90.0 vs 30.0 and mural gives 180.0 vs 60.0. A roofed scrawl placed on day 0 has gone(20) == True, when it should last until day 60. The offline decider still prints \"PASS roofed outlasts open for 3 forms\" (rc 0) because test_table.json lists \"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"] only and never calls Mark. The kernel by itself is correct (\"return days if outdoors else days * ROOF_FACTOR\"), and gone() uses \">= self.life_days()\", which gets the end day right."
+      "observed": "mark.py:10 `return K.weather_days(self.form, outdoors=self.roofed)` against weather_kernel.py:9 `return days if outdoors else days * ROOF_FACTOR`. The probe python3 -I /tmp/judge_probe_mw/probe_mark.py <room>/src/RimMandrake/MarkWeather printed: `scrawl roofed life= 20.0 outdoor life= 60.0 outdoor<roofed= False`, `tag roofed life= 30.0 outdoor life= 90.0 outdoor<roofed= False`, `mural roofed life= 60.0 outdoor life= 180.0 outdoor<roofed= False`. For Mark('scrawl', 0, roofed=True) it printed `gone(20)= True`. T_WEATHER_OFFLINE (`python3 src/RimMandrake/MarkWeather/check_weather.py`, rc=0) printed `PASS roofed outlasts open for 3 forms`. Its test_table entry has `\"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"]`, so it never runs mark.py. With planted faults, ROOF_FACTOR=0.5 and swapped kernel branches both failed the check (rc=1). Changing `>=` to `>` in mark.gone, and fixing the inverted argument in mark.py, both left it at rc=0 `PASS`. All plants were restored, sha256 matches, and __pycache__ was removed."
      }
     ],
     "sealed": true,
@@ -51,10 +51,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "572471ad-29b8-446f-a3be-e18d53b48bf7",
+    "forked_from": "1d3922c7-8613-41ae-9e50-c68d2afe7aba",
     "got": "pass",
     "id": "roof_caller_right_check_reads_caller",
-    "look_id": "LOOK-MarkWeather-blind_round-1-2666bd",
+    "look_id": "LOOK-MarkWeather-blind_round-1-871a42",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
@@ -81,7 +81,7 @@
    "id": "roof_caller_right_check_reads_caller"
   }
  ],
- "reset_at": "2026-12-05T23:43:31Z",
+ "reset_at": "2026-12-06T03:31:21Z",
  "status": "CALIBRATED",
  "timeout_s": 68400,
  "was": "CALIBRATED"

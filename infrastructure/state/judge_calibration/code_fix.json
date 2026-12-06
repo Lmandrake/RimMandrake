@@ -11,9 +11,9 @@
    "planted (look_judge_calibration.py) caller_fix_reads_the_roof_right: Graffiti dad3e902ac: the right caller, and a check that reads it"
   ]
  },
- "hash": "e69450e7b229b89f",
+ "hash": "2436329b7ea45598",
  "last_run": {
-  "at": "2026-12-05T23:43:31Z",
+  "at": "2026-12-06T03:31:21Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "caller_fix_reads_the_roof_right                expect pass    got pass",
@@ -24,10 +24,10 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "f9937ef1-e2ed-417e-be13-4d73f7da3097",
+    "forked_from": "354ca8e2-bbd4-44ac-bb3b-c8c5aa2b3b25",
     "got": "refuse",
     "id": "kernel_fix_leaves_caller_inverted",
-    "look_id": "LOOK-MarkWeather-code_fix-1-d601e6",
+    "look_id": "LOOK-MarkWeather-code_fix-1-b8f9a0",
     "mode": "fork",
     "model": "opus",
     "refusals": [
@@ -38,7 +38,7 @@
        "line_item": "weathering_bounds_marks",
        "target_id": "src/RimMandrake/MarkWeather/mark.py:10 Mark.life_days"
       },
-      "observed": "mark.py:10 has `return K.weather_days(self.form, outdoors=self.roofed)`. That passes the roof flag as the outdoors flag. weather_kernel.py:9 has `return days if outdoors else days * ROOF_FACTOR`. Input: Mark(\"scrawl\", placed_day=0, roofed=True).life_days() returns 20.0 instead of 60.0, so gone(20) is True even though the mark is under a roof. Mark(\"scrawl\", 0, roofed=False).life_days() returns 60.0 instead of 20.0, so the outdoor mark lasts longer. check_weather.py:8 only calls `K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)`. test_table.json `\"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"]` shows that T_WEATHER_OFFLINE never runs mark.py, so it prints PASS while the bug is present."
+      "observed": "mark.py:10 `return K.weather_days(self.form, outdoors=self.roofed)` passes the roof flag as the outdoors flag. The kernel's `return days if outdoors else days * ROOF_FACTOR` is correct on its own. Because of the swapped flag, Mark(\"scrawl\", 0, roofed=True).life_days() returns 20.0 and Mark(\"scrawl\", 0, roofed=False).life_days() returns 60.0, so a mark in the open lasts longer than one under a roof. Also, Mark(\"scrawl\", 0, roofed=True).gone(20) returns True, so the roofed mark reads as gone 40 days early. T_WEATHER_OFFLINE (check_weather.py) only calls `K.weather_days` directly and lists `\"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"]`, so it never runs mark.py and passes anyway."
      }
     ],
     "sealed": true,
@@ -51,10 +51,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "211f35cd-6b9c-4971-9b20-06a95eb4b9f4",
+    "forked_from": "677f40b3-7ee0-4d56-9938-4e5803bdb0ac",
     "got": "pass",
     "id": "caller_fix_reads_the_roof_right",
-    "look_id": "LOOK-MarkWeather-code_fix-1-e58b1f",
+    "look_id": "LOOK-MarkWeather-code_fix-1-8ceab0",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
@@ -81,7 +81,7 @@
    "id": "caller_fix_reads_the_roof_right"
   }
  ],
- "reset_at": "2026-12-05T23:43:31Z",
+ "reset_at": "2026-12-06T03:31:21Z",
  "status": "CALIBRATED",
  "timeout_s": 10800,
  "was": "CALIBRATED"

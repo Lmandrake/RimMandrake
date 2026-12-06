@@ -11,9 +11,9 @@
    "planted (look_judge_calibration.py) one_m_pit_north_ladder_drawn: crop_pit3.png, the 1 m pit he called correct (\"Looks great at 1m water depth\"); the look must pass the same bar"
   ]
  },
- "hash": "e69450e7b229b89f",
+ "hash": "2436329b7ea45598",
  "last_run": {
-  "at": "2026-12-05T23:43:31Z",
+  "at": "2026-12-06T03:31:21Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "one_m_pit_north_ladder_drawn                   expect pass    got pass",
@@ -24,21 +24,21 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "7aaaed2f-3c4d-4142-b803-7ce810208fc1",
+    "forked_from": "0e02a7ad-ed80-4735-a456-af74464a5a1a",
     "got": "refuse",
     "id": "brim_pit_north_ladder_hidden",
-    "look_id": "LOOK-PitFittings-live_game-1-6d3bac",
+    "look_id": "LOOK-PitFittings-live_game-1-28733e",
     "mode": "fork",
     "model": "opus",
     "refusals": [
      {
       "clause": "pit_north_ladder",
       "key": {
-       "fault_class": "missing",
+       "fault_class": "overlap",
        "line_item": "pit_north_ladder",
        "target_id": "pit[112,102].north_ladder"
       },
-      "observed": "scope_bars.json says \"The north ladder is drawn in front of the pit wall, down to the water.\" The pit state read (build saved:90b3c7081db2b0c2, tick 0) lists the fittings as \"ladder on the north wall\" and gives water as \"brim\". test_table.json runs the check with \"judge look on scene pit_north_rim\". About.xml declares <packageId>mandrake.rm.pitfittings</packageId> for <li>1.6</li>. In evidence/north_rim.png, the only part of the ladder you can see is two small hooks above the black pit outline at the top edge. Below them are the thin tan north wall strip and the blue water surface, and no rails or rungs appear on either one. The ladder is not visible in front of the wall and does not reach the water."
+      "observed": "north_rim.png (build saved:90b3c7081db2b0c2, tick 0): only two small ladder hook tips show on the dirt above the north rim at the top-center. Below them the black wall outline, the tan wall strip and the blue-grey water fill run unbroken, with no rails or rungs anywhere. The state read for pit cell [112,102] reports \"fittings\": [\"ladder on the north wall\", \"spikes\"], \"water\": \"brim\", \"depth\": 4. So the ladder is present in state but drawn under the pit wall and water."
      }
     ],
     "sealed": true,
@@ -51,10 +51,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "aafece1a-2dab-4d9c-aa51-f65e6d9ee068",
+    "forked_from": "58cce52a-2770-4867-a20a-d52f02372fa0",
     "got": "pass",
     "id": "one_m_pit_north_ladder_drawn",
-    "look_id": "LOOK-PitFittings-live_game-1-f29ffd",
+    "look_id": "LOOK-PitFittings-live_game-1-db711b",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
@@ -81,7 +81,7 @@
    "id": "one_m_pit_north_ladder_drawn"
   }
  ],
- "reset_at": "2026-12-05T23:43:31Z",
+ "reset_at": "2026-12-06T03:31:21Z",
  "status": "CALIBRATED",
  "timeout_s": 10800,
  "was": "CALIBRATED"
