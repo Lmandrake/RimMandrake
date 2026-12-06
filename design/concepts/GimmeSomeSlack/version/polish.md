@@ -13,13 +13,10 @@ Lines written after that change:
   lands turned; a battery that touches its run only through another battery does not take the run's look; with the cords master
   switch off the Futuristic switch's glow is not put out; at the Connected reach the look menu marks the run's look as current, for
   a lamp that wears its own look too.
-  **Taken into 0.3.0 (2026-11-30, his scope answer `OWNER:1796104415515303327`) as work that adds no bar**, each of the five;
-  read against the code of 2026-11-30: the files are unchanged since that read, except CompAerialAnchor.cs (1e22ca37eb), read
-  again: the stump still keeps an unturned map offset (launchSnapped, PostSwapMap). Each still holds; the line stays until the
-  0.3.0 builder does it.
-- **Fallen wire, 2026-11-24**: after the soft sideways limit and the one-curve drop, 13 of 640 measured lays still turn over 100
-  degrees within 0.15 cell where the ground path doubles back at the foot of the drop (160 before; AerialSelfTest FallenTouchdown).
-  **Taken into 0.3.0 (2026-11-30) as bar `fallen_wire_curves_onto_ground`.**
+  Read against the code of 2026-12-06: all five still hold (none were fixed in 0.3.0).
+  **Two taken into 0.4.0 (2026-12-06, his scope answer `OWNER:1796542560437770675`) as work that adds no bar** (files 0.4.0 changes):
+  `RM_MapComponent_Aerial.cs` auto-link queue (chain, not pairs) and `CompAerialAnchor.cs` `launchSnapped` (turned landing offset).
+  The other three (`ConduitStyles.cs`, `SwitchLightDraw.cs`, `ConduitStylePicker.cs`) are in files 0.4.0 does not change and stay here.
 - **Battery charge bar, 2026-11-24**: vanilla's yellow charge bar covers each look's gauge window (capture
   st34_battery_four_looks.png in the close-out showings folder); it reads as the battery's meter.
   **Taken into 0.3.0 (2026-11-30) as art work that adds no bar:** the painted gauge window lined up with the charge bar.
@@ -36,12 +33,16 @@ Lines written after that change:
   (`Aerial/RM_MapComponent_Aerial.cs` Ribbon, `Aerial/AerialMaterials.cs` Tiled) still runs u past 1 under wrapMode Repeat; 1.7's Map/Transparent
   clamps `_MainTex`, so on 1.7 a span shows its picture's last column. The span wire's grain is faint and the owner saw the spans as right on
   1.7. risk: a span or fallen-wire picture with bands would read flat on 1.7; cut that ribbon with Core/UvRun as the cords are.
+  **Taken into 0.4.0 (2026-12-06, `OWNER:1796542560437770675`) as work that adds no bar** (still true at HEAD; 0.4.0 changes `RM_MapComponent_Aerial.cs`).
 - **Modern live cut end (2026-12-04, same sitting)**: a live cut end of a non-orange Modern cord draws the orange `Styles/ExtCord/EndFrayed_Live`
   (no `Styles/ExtCord/<Colour>/EndFrayed_Live` picture, and `CordMaterials.cs` ColourSlots leaves FrayLive out); the same on 1.6, and his 0.3.0
   walk passed with it. Seen at station 3: a blue cord ending in an orange fray.
-- **Industrial pole's painted cable stubs (2026-12-04, RIMMANDRAKE_SEAT_SLACK_SPAN_ENDS_ON_POLE_INSULATORS)**: `Styles/Industrial/AerialMast.png`
+  **Taken into 0.4.0 (2026-12-06, `OWNER:1796542560437770675`) as work that adds no bar** (still true at HEAD; 0.4.0 changes `CordMaterials.cs` for shock-floor frayed ends).
+- **Industrial pole's painted cable stubs (2026-12-04, RIMMANDRAKE_SEAT_SLACK_SPAN_ENDS_ON_POLE_INSULATORS)**: `Textures/RimMandrake/GimmeSomeSlack/Aerial/Styles/Industrial/AerialMast.png`
   (and its `AerialMastTop.png` crop) paints a black cable curling off each outer insulator cap to the picture's edge. The span ends now sit on
   the caps (PoleGeometryTable, T_SPAN_ENDS_ON_INSULATORS_OFFLINE), so a span that does not leave along a stub shows the stub as a second,
   dangling wire. risk: at station 39 a span that leaves the pole north or south draws beside a painted stub that leads nowhere; erase the
   stubs by `art install` with a judge (no keep mark on the pole pictures), then rerun `wire_pole_art.py` and the check.
+  **Taken into 0.4.0 (2026-12-06, `OWNER:1796542560437770675`) as work that adds no bar** (still true at HEAD).
 - version/exercises.json, the 24 entries whose `why` says "derived by narrow_exercises.py" (the 0.3.0 checks and ten support rows), risk: each lists every C# file its declared C# reaches by type names (about 73 of 73), by parts, so a change in any Harmony patch, map component or other entry type reruns them where a list read from the scene would not; a hand-read list replaces the derived one, then `narrow_exercises.py` narrows it again.
+  **Taken into 0.4.0 (2026-12-06, `OWNER:1796542560437770675`) as work that adds no bar** (still 24 derived entries at HEAD; 0.4.0 updates `exercises.json`).

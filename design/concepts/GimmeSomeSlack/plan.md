@@ -95,4 +95,17 @@ picture can show, and a flight is slow.
 - Left out: the real launch dialog, the drawn cable at play zoom and the map transfer at launch. One dialog scene (cancelled,
   no flight), one look at a fallen wire, and one flight (keep wires on) read those.
 
-Early look: 0.3.0 (the launch dialog that names the wires that will snap, and a fallen wire curving onto open ground beside one a wall turns)
+0.4.0 (2026-12-06): **yes.** Retract eligibility, wire-job states, zap outcomes across body classes, shock-floor power draw,
+liquid reach fill, conductivity contract defaults and Ignition wind lean are state machines and tables of cases that a live
+scene can sample but cannot sweep.
+- Form: the shipped C# in the mod's SelfTest (`selftest_gimmesomeslack.py`) against a fake map, fake clock, fake nets, fake
+  bodies and fixture defs, plus the settings sweep (`selftest_gss_settings_sweep.py`).
+- Varied: retract partner states (standing, out of reach, gone, another map); wire-order states (planned, working, done,
+  cancelled) and power flow; zap outcomes across body class (human, person-sized animal, very large animal, mechanoid),
+  weak/healthy heart, already-downed and every faction; shock-floor live/dead/drained states; liquid reach fill over terrain
+  grids of `None`/`Weak`/`Water`/`Strong` conductivity, mixed pools, source kinds and power cut; contract fixtures (declared,
+  water default, burnable non-water default, malformed diagnostic); Ignition wind vectors and calm; all new switches on/off.
+- Left out: real pawns running jobs, real stun/EMP states, drawn shock floor and liquid crackle at play zoom, real pathing
+  round live floor/water, and live Ignition wind. Five dense live scenes read those (no scene stages a raid).
+
+Early look: 0.4.0 (a shock floor patch in each look live and dead, a planned wire beside a strung one, a pole with broken wires waiting to be retracted, and a pond with a live wire crackling)

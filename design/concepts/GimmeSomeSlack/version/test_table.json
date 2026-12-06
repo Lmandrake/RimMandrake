@@ -9992,6 +9992,387 @@
      "/mnt/d/ClaudeWork/scratch/wire_click_fixture/green.txt"
     ]
    }
+  },
+  "T_RETRACT_JOB_OFFLINE": {
+   "id": "T_RETRACT_JOB_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "section": "AerialSelfTest RetractJob",
+   "observes": "the shipped retract rule against a fake map: broken wires on a pole whose far pole is standing in range, standing out of range, destroyed, or flown to another map; retract takes every broken wire of that pole, leaves none on the ground, keeps live up spans untouched, clears the Wire down alert when no broken spans remain, and exempts only the colonist retracting that pole from those wires while other live wires still shock him. Red first on 0.3.0 (no retract job or exemption). Planted: a retract that skips out-of-range or flown-away partners goes red (bar retract_broken_wires_job)",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RestringJob.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/Alert_WireDown.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.4.0 opening (2026-12-06); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "retract_broken_wires_job"
+  },
+  "T_WIRE_JOBS_OFFLINE": {
+   "id": "T_WIRE_JOBS_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "section": "AerialSelfTest WireJobs",
+   "observes": "the shipped wire-order state machine (planned link, pending unlink, working, done, cancelled, save/load roundtrip): a planned link carries no power until finished, cancelling removes it cleanly; a pending unlink keeps power until finished, cancelling restores normal state; build-time auto-link strings without a second job; with the wire-jobs switch off, link, unlink and retract act at once. Red first on 0.3.0 (instant link and unlink). Planted: a planned link that conducts power before completion goes red (bars link_is_colonist_job, unlink_is_colonist_job)",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialPowerPatch.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.4.0 opening (2026-12-06); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "link_is_colonist_job"
+  },
+  "sc_wire_jobs_live": {
+   "id": "sc_wire_jobs_live",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "gimmesomeslack",
+   "file": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+   "entry": "WJ1_link_unlink_retract_jobs",
+   "entry_exists": false,
+   "new": true,
+   "observes": "on the small list: (1) Link wire between two poles shows a planned wire carrying no power until a colonist finishes stringing it, and a second planned link cancels cleanly; (2) Unlink wire keeps power flowing until a colonist finishes taking it down, and a cancelled unlink stays up; (3) a pole with broken wires whose far pole is out of reach and one whose partner was destroyed each show Safely retract wires, a colonist works and clears every broken wire back to the pole without being shocked by them, while still shocked by an unrelated live wire",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RestringJob.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs"
+   ],
+   "why_game": "real colonist job AI, work ticks, blueprint draw and gizmo interaction run only in the game",
+   "cheaper_why": "offline checks prove the state machine and retract eligibility; only the running game exercises RimWorld JobDriver/WorkGiver execution, pathing and live gizmos",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/validation_aerial.py (game up on the gimmesomeslack tier, bridge held)",
+   "command_note": "small list (design/concepts/GimmeSomeSlack/version/small_list.json); entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "retract_broken_wires_job",
+   "contract": {
+    "claim": "link, unlink and retract run as colonist jobs that take time, planned wires carry no power, pending unlinks keep power, cancel works, and retract clears unreachable/orphaned broken wires safely",
+    "entry_point": "validation_aerial.py WJ1 on the small list with two pairs of poles and one colonist",
+    "valid_opportunity": "all poles spawned, wire-jobs switch on, colonist assigned to construction",
+    "success": "planned wire stays unpowered until job completes, cancel removes order, unlink stays powered until job completes, retract clears all broken wires with zero shocks from retracted wires",
+    "forbidden_effects": "power crossing a planned wire; retracting colonist shocked by the wires being retracted; broken wires left on ground after retract; new error in Player.log",
+    "end": "after all three jobs complete and the controls are read"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.4.0 opening (2026-12-06); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "T_SHOCK_FLOOR_OFFLINE": {
+   "id": "T_SHOCK_FLOOR_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "section": "AerialSelfTest ShockFloor",
+   "observes": "the shipped shock-floor rules on a fake net: cell-by-cell buildable def unlocked by Electricity, carries power like conduit, adopts its run's look across all four looks, emits contacts and sparks only when its grid has power, draws power on each zap and goes dead when the grid drains or a switch opens, exempts the builder/repairer of that cell and already-downed pawns. Red first on 0.3.0 (no shock floor). Planted: a shock floor that zaps with its switch open goes red (bars shock_floor_laid_like_floor, shock_floor_zaps_crossers)",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/ConduitStyles.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/CordMaterials.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.4.0 opening (2026-12-06); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "shock_floor_laid_like_floor"
+  },
+  "sc_shock_floor_live": {
+   "id": "sc_shock_floor_live",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "gimmesomeslack",
+   "file": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+   "entry": "SF1_shock_floor_live_and_dead",
+   "entry_exists": false,
+   "new": true,
+   "observes": "on the small list, NO raid: a shock floor patch laid cell by cell on a powered grid through a power switch, checked across the four looks (capture at play zoom for early look): sparks when powered, dead when switch open; one hostile pawn and one animal walk across the live floor and are zapped, and a second crossing with the switch open causes zero zaps; grid battery charge drops on a zap",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/ConduitStyles.cs"
+   ],
+   "why_game": "floor placement, visual looks/sparks at play zoom, real PowerNet battery drain and live pawn crossings require the running game",
+   "cheaper_why": "offline checks prove net liveness and contact logic; one live scene with a single hostile and single animal (no raid) verifies real PowerNet, visual rendering and pawn movement",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/validation_aerial.py (game up on the gimmesomeslack tier, bridge held)",
+   "command_note": "small list; stages NO raid (one hostile pawn and one animal); entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "shock_floor_zaps_crossers",
+   "contract": {
+    "claim": "a shock floor lays cell by cell in its run's look, sparks and zaps a hostile or animal while powered, and lies dead and harmless when power is cut",
+    "entry_point": "validation_aerial.py SF1 on the small list with a switched battery grid, shock-floor patch, one hostile pawn and one animal",
+    "valid_opportunity": "patch built on switched grid, battery charged, pawns ordered across live then dead floor",
+    "success": "live floor sparks and zaps the crosser with battery drain; open-switch floor draws dead and does not zap",
+    "forbidden_effects": "a raid staged; a zap on a dead floor; a new error in Player.log",
+    "end": "after live and dead crossings and play-zoom captures"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.4.0 opening (2026-12-06); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "T_ZAP_RULE_OFFLINE": {
+   "id": "T_ZAP_RULE_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "section": "AerialSelfTest ZapRule",
+   "observes": "the shipped shared zap outcome table over body class (humanoid, person-sized animal, very large animal, mechanoid/mechanical), body size, weak vs healthy heart, already-knocked-out, corpse, and every faction/map: human and person-sized animal get knockback + knockout + small burn (weak heart dies as heart attack); very large animal gets stagger + small burn without knockout; mechanoid gets EMP stun without knockout or heart attack; faction and map never change the outcome; message formatter names victim, source and outcome for each class. Red first on 0.3.0 (flesh-only knockout, mechanoids ignored). Planted: a rule that ignores mechanoids or varies by faction goes red (bars zap_reads_the_body, zap_tells_the_player)",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.4.0 opening (2026-12-06); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "zap_reads_the_body"
+  },
+  "sc_zap_bodies_live": {
+   "id": "sc_zap_bodies_live",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "gimmesomeslack",
+   "file": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+   "entry": "ZB1_zap_bodies_and_messages",
+   "entry_exists": false,
+   "new": true,
+   "observes": "on the small list: a healthy colonist, a weak-heart colonist, a very large animal (elephant/thrumbo) and a mechanoid each cross a live wire; the healthy colonist is thrown back, knocked out and lightly burned with a player message; the weak-heart colonist dies of a heart attack; the very large animal is staggered and lightly burned without knockout; the mechanoid receives an EMP stun with blue sparks and is not knocked out; every zap throws sparks and plays the crack sound",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs"
+   ],
+   "why_game": "real RimWorld hediffs, burn injuries, EMP StunHandler, flecks, sound and Messages readout run only in the game",
+   "cheaper_why": "offline table sweeps all combinations; one dense live scene confirms real hediffs, EMP stun, burn injury and message dispatch",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/validation_aerial.py (game up on the gimmesomeslack tier, bridge held)",
+   "command_note": "small list; entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "zap_reads_the_body",
+   "contract": {
+    "claim": "live zaps produce the body-appropriate effect (knockback/knockout/burn, weak-heart death, large-animal stagger, mechanoid EMP stun) with sparks, sound and player messages",
+    "entry_point": "validation_aerial.py ZB1 on the small list with a live wire and four test pawns",
+    "valid_opportunity": "live wire active, all four pawns cross one by one",
+    "success": "all four outcomes, sparks/sound and player messages match the claim",
+    "forbidden_effects": "mechanoid knocked out or ignored; very large animal knocked out; healthy pawn killed; new error in Player.log",
+    "end": "after all four crossings are read"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.4.0 opening (2026-12-06); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "T_CONDUCTIVE_LIQUID_OFFLINE": {
+   "id": "T_CONDUCTIVE_LIQUID_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "section": "AerialSelfTest ConductiveLiquid",
+   "observes": "the shipped conductivity contract (RM_ConductivityExtension: None/Weak/Water/Strong; default IsWater && extinguishesFire -> Water, else None; malformed extension logged and skipped) and reach flood fill over fake terrain grids: connected water cells become live out to class reach (Strong > Water > Weak > None = 0); disconnected pools stay safe; burnable non-extinguishing terrain defaults None; every source kind (fallen wire, sparking floor end, dropped cord, submerged shock floor) electrifies; cutting power clears live cells and crackle set at once. Red first on 0.3.0 (no liquid conductivity or reach fill). Planted: a fill that crosses dry cells, ignores conductivity class, or defaults burnable terrain to Water goes red (bars live_wire_electrifies_liquid, electrified_liquid_shown_and_cut, liquid_conducts_by_its_nature)",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_LiveWirePathCost.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.4.0 opening (2026-12-06); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "live_wire_electrifies_liquid"
+  },
+  "sc_electrified_liquid_live": {
+   "id": "sc_electrified_liquid_live",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "gimmesomeslack",
+   "file": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+   "entry": "EL1_live_wire_in_water_and_sea",
+   "entry_exists": false,
+   "new": true,
+   "observes": "on the small list (no FlowWorks needed): a live wire end in vanilla fresh water electrifies connected water cells, crackles visibly across its reach, names the source wire on cell inspect, and zaps a pawn standing several cells from the wire; opening the power switch stops the crackle and zaps; a live wire in vanilla sea water reaches farther than fresh water; a live wire in spilled Filth_Fuel carries no zap at distance (control)",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_LiveWirePathCost.cs"
+   ],
+   "why_game": "vanilla terrain IsWater/patch loading, live crackle flecks, cell inspect readout, pawn pathing and real power-cut clearing run only in the game",
+   "cheaper_why": "offline checks sweep all four conductivity classes and fixture terrains; one dense live scene on vanilla water, sea and fuel decides all three liquid bars without waiting for FlowWorks",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/validation_aerial.py (game up on the gimmesomeslack tier, bridge held)",
+   "command_note": "small list (vanilla fresh water, sea, Filth_Fuel; no FlowWorks required); entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "live_wire_electrifies_liquid",
+   "contract": {
+    "claim": "a live wire in fresh water zaps at distance with visible crackle and inspect readout until power is cut; sea water reaches farther; non-conducting fuel carries no zap at distance",
+    "entry_point": "validation_aerial.py EL1 on the small list with fresh-water pond, sea-water patch, fuel puddle and switched live wires",
+    "valid_opportunity": "live wire tips placed in each liquid on a switched powered grid",
+    "success": "fresh water zaps at distance and shows crackle/inspect, power cut stops both, sea reach > fresh reach, fuel puddle has zero remote zap",
+    "forbidden_effects": "crackle or zap after power cut; dry ground zapping; remote zap in fuel; new error in Player.log",
+    "end": "after power cut and fuel control reads"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.4.0 opening (2026-12-06); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "T_IGNITION_WIND_SWAY_OFFLINE": {
+   "id": "T_IGNITION_WIND_SWAY_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "section": "AerialSelfTest IgnitionWindSway",
+   "observes": "the shipped wire lean against fake Ignition wind vectors: wires lean in the cross-span component of Ignition's wind direction, reverse when bearing rotates 180 degrees, hang still in calm (zero vector), and fall back to existing Gust sway when Ignition is absent. Red first on 0.3.0 (fixed one-sided lean, no Ignition wind lookup). Planted: a sway that ignores Ignition wind bearing goes red (bar wires_lean_with_ignition_wind)",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.4.0 opening (2026-12-06); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "wires_lean_with_ignition_wind"
+  },
+  "sc_ignition_wind_sway_live": {
+   "id": "sc_ignition_wind_sway_live",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "joint__gimmesomeslack_walk__mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
+   "file": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+   "entry": "IW1_wires_lean_with_ignition_wind",
+   "entry_exists": false,
+   "new": true,
+   "observes": "on the joint GimmeSomeSlack+Ignition small list: with Ignition weather forcing set to two opposite bearings and a calm segment, an overhead span leans in the same direction as Ignition's wind/smoke on both bearings and hangs still in calm; also exercises Ignition's live-wire ignition-law lookup on spilled fuel with Ignition loaded",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs"
+   ],
+   "why_game": "soft reflection binding to live RM_IgnitionMapComponent.WindAt and live span mesh lean require both mods loaded in the game",
+   "cheaper_why": "offline checks verify vector projection and fallback; one joint-list scene proves the live Ignition reflection binding and matching direction",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/validation_aerial.py (game up on joint GimmeSomeSlack+Ignition list, bridge held)",
+   "command_note": "joint list (small_list.py check-joint GimmeSomeSlack Ignition); entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "wires_lean_with_ignition_wind",
+   "contract": {
+    "claim": "with Ignition loaded, overhead wires lean with Ignition's wind bearing and hang still in calm",
+    "entry_point": "validation_aerial.py IW1 on joint GimmeSomeSlack+Ignition list with an overhead span and Ignition wind forcing",
+    "valid_opportunity": "Ignition loaded, wind forcing active at bearing A, bearing A+180 and calm",
+    "success": "span lean matches bearing A, reverses at A+180 and reads zero in calm",
+    "forbidden_effects": "fixed lean ignoring bearing; reflection exception; new error in Player.log",
+    "end": "after all three wind segments are read"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.4.0 opening (2026-12-06); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "T_IGNITION_SPARK_ROUTE_OFFLINE": {
+   "id": "T_IGNITION_SPARK_ROUTE_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "section": "AerialSelfTest IgnitionSparkRoute",
+   "observes": "Ignition conversion (work that adds no bar, supports live_wire_lights_fuel): against a fixture of Ignition's SubmitFireAttempt entry point, live-wire ignition routes both vanilla fuel and FlowWorks liquid fire through Ignition with cause 'live wire' when Ignition is present, and falls back to the 0.3.0 route when Ignition is absent. Red first on 0.3.0 (no Ignition SubmitFireAttempt lookup). Planted: bypassing Ignition when present goes red",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.4.0 opening (2026-12-06); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "live_wire_lights_fuel"
+  },
+  "T_SETTINGS_ZERO_FOUR_OFFLINE": {
+   "id": "T_SETTINGS_ZERO_FOUR_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "section": "AerialSelfTest ZeroFourSwitches",
+   "observes": "the three new plain on/off switches in AerialSettings (wire work as colonist job, shock floors, live wires electrify liquid): all default true, save/load roundtrip, each switch off disables only its feature on the current map (wire jobs -> instant, shock floors -> dead conduit / off build menu, liquid -> no reach or crackle), and Live wires can shock off still stops all zaps including shock floors and liquid; no switch names a biome. Red first on 0.3.0 (switches absent). Planted: a switch defaulting false or ignored by its feature goes red (bar new_switches_plain_default_on)",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.4.0 opening (2026-12-06); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "new_switches_plain_default_on"
+  },
+  "sc_zero_four_switches_live": {
+   "id": "sc_zero_four_switches_live",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "gimmesomeslack",
+   "file": "src/RimMandrake/GimmeSomeSlack/validation.py",
+   "entry": "ST6_zero_four_switches_live",
+   "entry_exists": false,
+   "new": true,
+   "observes": "on a loaded colony of the small list: flip each of the three new switches off in turn and back on without reloading: wire-jobs off makes link/unlink/retract instant, shock-floors off hides shock floor from the build menu and makes an existing floor dead conduit, electrified-liquid off clears live water crackle and zaps; Live wires can shock off stops all zaps; switches restored after",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs"
+   ],
+   "why_game": "live build-menu visibility and current-map toggling on a running colony require the game",
+   "cheaper_why": "offline checks prove defaults, save/load and pure gating; one live colony check confirms build-menu hide/show and live map refresh",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/validation.py (game up on the gimmesomeslack tier, bridge held)",
+   "command_note": "small list; entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "new_switches_plain_default_on",
+   "contract": {
+    "claim": "each new 0.4.0 switch acts immediately on the current map without restart and restores cleanly when flipped back on",
+    "entry_point": "validation.py ST6 on a loaded small-list colony with poles, shock floor and live wire in water",
+    "valid_opportunity": "all three switches start on and each feature is active",
+    "success": "each switch off disables its feature on the live map and flipping back on restores it",
+    "forbidden_effects": "feature stays active when its switch is off; switch left off after scene; new error in Player.log",
+    "end": "after all switches are restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.4.0 opening (2026-12-06); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
   }
  },
  "bars": [
@@ -11194,7 +11575,8 @@
    "any_test_runnable_today": true,
    "any_decider_runnable_today": true,
    "new_in": "0.3.0",
-   "covered_by_leaves": []
+   "covered_by_leaves": [],
+   "changed_in_0_4_0": "Stage 3: sc_every_switch_off and T_SETTINGS_SWEEP_OFFLINE take in the three new 0.4.0 switches; bar words unchanged"
   },
   {
    "id": "cord_enters_pipe_device_at_corner",
@@ -11749,14 +12131,16 @@
    ],
    "supports": [
     "P_M20c_fallen_wire_ignites_flip",
-    "P_SC_dead_wire_lights_no_fuel"
+    "P_SC_dead_wire_lights_no_fuel",
+    "T_IGNITION_SPARK_ROUTE_OFFLINE"
    ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
    "any_test_runnable_today": true,
-   "any_decider_runnable_today": true
+   "any_decider_runnable_today": true,
+   "changed_in_0_4_0": "Ignition conversion (work that adds no bar): live-wire fuel ignition routes through Ignition's IgnitionLaw when Ignition is loaded; bar words unchanged"
   },
   {
    "id": "tap_steals_and_costs_goodwill",
@@ -12021,6 +12405,298 @@
    ],
    "new_in": "0.3.0",
    "fast_add": "RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "retract_broken_wires_job",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_RETRACT_JOB_OFFLINE",
+    "sc_wire_jobs_live"
+   ],
+   "supports": [
+    "T_SETTINGS_ZERO_FOUR_OFFLINE"
+   ],
+   "held": [
+    "OWNER.jsonl#OWNER:1796542560437770675"
+   ],
+   "offline_decides": [
+    "T_RETRACT_JOB_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.4.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "link_is_colonist_job",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_WIRE_JOBS_OFFLINE",
+    "sc_wire_jobs_live"
+   ],
+   "supports": [
+    "T_SETTINGS_ZERO_FOUR_OFFLINE"
+   ],
+   "held": [
+    "OWNER.jsonl#OWNER:1796542560437770675"
+   ],
+   "offline_decides": [
+    "T_WIRE_JOBS_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.4.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "unlink_is_colonist_job",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_WIRE_JOBS_OFFLINE",
+    "sc_wire_jobs_live"
+   ],
+   "supports": [
+    "T_SETTINGS_ZERO_FOUR_OFFLINE"
+   ],
+   "held": [
+    "OWNER.jsonl#OWNER:1796542560437770675"
+   ],
+   "offline_decides": [
+    "T_WIRE_JOBS_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.4.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "shock_floor_laid_like_floor",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_SHOCK_FLOOR_OFFLINE",
+    "sc_shock_floor_live"
+   ],
+   "supports": [
+    "T_SETTINGS_ZERO_FOUR_OFFLINE"
+   ],
+   "held": [
+    "OWNER.jsonl#OWNER:1796542560437770675"
+   ],
+   "offline_decides": [
+    "T_SHOCK_FLOOR_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.4.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "shock_floor_zaps_crossers",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_SHOCK_FLOOR_OFFLINE",
+    "sc_shock_floor_live"
+   ],
+   "supports": [
+    "T_ZAP_RULE_OFFLINE"
+   ],
+   "held": [
+    "OWNER.jsonl#OWNER:1796542560437770675"
+   ],
+   "offline_decides": [
+    "T_SHOCK_FLOOR_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.4.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "zap_reads_the_body",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_ZAP_RULE_OFFLINE",
+    "sc_zap_bodies_live"
+   ],
+   "supports": [
+    "T_SHOCK_RULE_OFFLINE"
+   ],
+   "held": [
+    "OWNER.jsonl#OWNER:1796542560437770675"
+   ],
+   "offline_decides": [
+    "T_ZAP_RULE_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.4.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "zap_tells_the_player",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_ZAP_RULE_OFFLINE",
+    "sc_zap_bodies_live"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796542560437770675"
+   ],
+   "offline_decides": [
+    "T_ZAP_RULE_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.4.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "live_wire_electrifies_liquid",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_CONDUCTIVE_LIQUID_OFFLINE",
+    "sc_electrified_liquid_live"
+   ],
+   "supports": [
+    "T_ZAP_RULE_OFFLINE"
+   ],
+   "held": [
+    "OWNER.jsonl#OWNER:1796542560437770675"
+   ],
+   "offline_decides": [
+    "T_CONDUCTIVE_LIQUID_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.4.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "electrified_liquid_shown_and_cut",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_CONDUCTIVE_LIQUID_OFFLINE",
+    "sc_electrified_liquid_live"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796542560437770675"
+   ],
+   "offline_decides": [
+    "T_CONDUCTIVE_LIQUID_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.4.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "liquid_conducts_by_its_nature",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_CONDUCTIVE_LIQUID_OFFLINE",
+    "sc_electrified_liquid_live"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796542560437770675"
+   ],
+   "offline_decides": [
+    "T_CONDUCTIVE_LIQUID_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.4.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "wires_lean_with_ignition_wind",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_IGNITION_WIND_SWAY_OFFLINE",
+    "sc_ignition_wind_sway_live"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796542560437770675"
+   ],
+   "offline_decides": [
+    "T_IGNITION_WIND_SWAY_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.4.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "new_switches_plain_default_on",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_SETTINGS_ZERO_FOUR_OFFLINE",
+    "sc_zero_four_switches_live"
+   ],
+   "supports": [
+    "T_SETTINGS_SWEEP_OFFLINE"
+   ],
+   "held": [
+    "OWNER.jsonl#OWNER:1796542560437770675"
+   ],
+   "offline_decides": [
+    "T_SETTINGS_ZERO_FOUR_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.4.0",
    "covered_by_leaves": []
   }
  ]

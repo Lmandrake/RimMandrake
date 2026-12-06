@@ -803,3 +803,34 @@ His answer, about 10:14 PM PST: *"Yes ship in 0.2.0 (fountain). We're really goi
   walk, right?"
 - A station owed to FlowWorks' next walk, work that adds no bar: one tar pool that he looks at and tunes at the game. The
   item asks for a live look-tuning tool so that tuning costs no restart.
+
+## Conductivity contract: what FlowWorks declares and where (follows "Every liquid carries a conductivity", 2026-12-06)
+
+Appended by the Gimme Some Slack 0.4.0 Designer run (`RIMMANDRAKE_OPEN_SLACK_ZERO_FOUR_ALL_FIVE_WALK_ASKS`, on his card
+answer `OWNER:1796542560437770675`). Changes nothing of FlowWorks 0.2.0, which is under construction. This is work for
+FlowWorks' next version after 0.2.0.
+
+- **Contract owner (acting mod):** Gimme Some Slack owns the conductivity contract (`standing_rulings.md` §A need that
+  crosses two mods): a `DefModExtension` on `TerrainDef`, `RimMandrake.GimmeSomeSlack.RM_ConductivityExtension`, with
+  one field `conductivity` taking four classes: `None`, `Weak`, `Water`, `Strong`.
+- **Default when absent:** a terrain with `IsWater` true and `extinguishesFire` true conducts like `Water`; any other
+  terrain (dry ground, non-water terrain, or a burnable terrain with `extinguishesFire` false such as oil or tar)
+  conducts `None`. Gimme Some Slack 0.4.0 tests and passes against vanilla water, vanilla sea and spilled fuel without
+  blocking on FlowWorks; FlowWorks liquids take the default until FlowWorks declares them.
+- **What FlowWorks declares and where:**
+  1. Add one `conductivity` property (alongside color, viscosity, mass and opacity, per his words of 2026-12-01) to each
+     liquid row in `src/RimMandrake/FlowWorks/Tools/generate_liquid_suite.py` (`LIQUID_DEF_ROWS` and `LIQUID_ROWS`),
+     carried on `LiquidDef` (`Defs/LiquidTypes/LiquidDefs/RM_LiquidDefRegistry.xml`) and `FluidDef`
+     (`Defs/Canals/FluidDefs/FlowWorks_Fluids.xml`, `FlowWorks_PitFluids.xml`).
+  2. Emit `<li Class="RimMandrake.GimmeSomeSlack.RM_ConductivityExtension" MayRequire="mandrake.rm.gimmesomeslack"><conductivity>…</conductivity></li>`
+     into `<modExtensions>` on every FlowWorks liquid `TerrainDef` (`Defs/LiquidTypes/TerrainDefs/*` and
+     `Defs/Canals/TerrainDefs/*`, covering each liquid's shallow/deep `terrainSuite` and `floodTerrain`/`fillTerrain*`
+     pit ladders). The `MayRequire` guard skips the extension cleanly when Gimme Some Slack is absent.
+  3. Initial class table for FlowWorks' Designer pass to review: `Strong` for salt water, brine, acid, reaction liquor;
+     `Water` for fresh water, boiling water, icy water, toxic water, coloured waters, blood, poison; `Weak` for slimes
+     and coolant; `None` for oil, tar, chemfuel, propane, astrofuel and lava.
+- **Acceptance test (FlowWorks' next-version exit check):** `python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_conductivity_census.py`
+  on a joint list holding FlowWorks and Gimme Some Slack (owned by Gimme Some Slack; red if any FlowWorks liquid
+  terrain lacks the extension, names a class outside the four, or disagrees with its owning `LiquidDef`/`FluidDef`),
+  plus a live joint-walk station showing a live wire zapping across a conductive FlowWorks liquid and not zapping across
+  a non-conductive one (e.g. oil or tar).

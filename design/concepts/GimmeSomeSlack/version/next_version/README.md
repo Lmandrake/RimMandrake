@@ -165,3 +165,36 @@ is 0.3.0 work: "These are next version changes."
 - Two mods. Gimme Some Slack is the acting mod: the zap is its code, and it owns the contract (`standing_rulings.md` §A
   need that crosses two mods). FlowWorks declares the conductivity of each liquid in its own defs; its entry is on
   `design/concepts/FlowWorks/version/next_version/README.md`.
+
+## 0.4.0 opened, 2026-12-06: what his answer took from this list
+
+Appended by the Designer run `RIMMANDRAKE_OPEN_SLACK_ZERO_FOUR_ALL_FIVE_WALK_ASKS` on his card answer
+(`OWNER:1796542560437770675`, about 11:35 PM PST 2026-12-05: picked **All five in one version**; also stamped on the
+item as `OWNER:1796542766556515062`). No entry above is removed. The 0.4.0 scope is `../VERSION.json` and
+`scope_proposal_0.4.0.md`; its bars are `../locked_bars.json`.
+
+- **"Safely retract wires":** in 0.4.0, bar `retract_broken_wires_job` (instant unlink of broken wires whose partner is
+  gone landed 2026-12-01 in `6fba205541f` and `5f050785db2`; 0.4.0 adds the dedicated button and makes it a colonist job
+  with its shock exemption).
+- **Link, unlink and retract as colonist jobs that take time:** in 0.4.0, bars `link_is_colonist_job`,
+  `unlink_is_colonist_job`, and the switch in `new_switches_plain_default_on` (build-time auto-link stays part of pole
+  construction, decided by Evidence-for-Ask).
+- **Shocking electrified defenses (shock floor):** in 0.4.0, bars `shock_floor_laid_like_floor` and
+  `shock_floor_zaps_crossers` (tested with one hostile or animal, never a raid); `shock_floor_zaps_colonists_too` waits
+  on his taste decision 1.
+- **What a zap does, and to whom (design pass):** in 0.4.0, bars `zap_reads_the_body` and `zap_tells_the_player`;
+  `zapped_wild_animal_may_turn` and `zapped_machine_stun_only` / `zapped_machine_burnt` wait on his taste decisions 2
+  and 3.
+- **A live wire in a conductive liquid zaps at a distance:** in 0.4.0, bars `live_wire_electrifies_liquid`,
+  `electrified_liquid_shown_and_cut`, and `liquid_conducts_by_its_nature`. Gimme Some Slack owns the conductivity
+  contract with its default (`IsWater && extinguishesFire` -> `Water`, else `None`), so 0.4.0 builds, tests and passes
+  on vanilla water, vanilla sea and non-conducting spilled fuel without waiting for FlowWorks' next version. FlowWorks'
+  matching entry is on `design/concepts/FlowWorks/version/next_version/README.md`.
+- **Ignition conversion (Conductor's scope decision):** live-wire fuel ignition routes through Ignition's `IgnitionLaw`
+  when Ignition is loaded (no new bar; `live_wire_lights_fuel` gains a fixture case); overhead wire sway reads
+  Ignition's `Wind` contract (bar `wires_lean_with_ignition_wind`).
+- **Mod Settings:** plain on/off switches, default on, for wire jobs, shock floors and electrified liquid (bar
+  `new_switches_plain_default_on`).
+- **Work that adds no bar:** span ribbon 1.7 UV cut, Modern live cut end per colour, Industrial pole painted stubs
+  erased, two close-out findings in files 0.4.0 changes (`RM_MapComponent_Aerial.cs` link queue, `CompAerialAnchor.cs`
+  `launchSnapped`), and hand-read `exercises.json` lists replacing the 24 derived rows.

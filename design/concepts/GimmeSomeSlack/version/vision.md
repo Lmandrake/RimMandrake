@@ -1,4 +1,4 @@
-# Gimme Some Slack: the vision (0.1.0, and the 0.2.0 and 0.3.0 deltas below)
+# Gimme Some Slack: the vision (0.1.0, and the 0.2.0, 0.3.0 and 0.4.0 deltas below)
 
 Written only from the root paragraph he approved (`record.json` root, OWNER:1793895896496551063), `sheet.md` and his quoted words there. No sentence is inferred. Convergent and Divergent are measured against this text.
 
@@ -59,3 +59,38 @@ bar is kept; `shock_reach_setting` loses its None value to the new switch (line 
 What 0.3.0 does not change: the cord's lay, the looks and the overhead lines' behaviour in play. The launch warning and the
 shock switch read the conditions where they act (the ship's footprint and its links; the wire's power), never a biome
 (`GUIDING_PRINCIPLES.md` entries 1 and 2). Work that adds no bar is listed in `VERSION.json` `work_no_bar`.
+
+## 0.4.0: the vision delta (MINOR, opened 2026-12-06)
+
+All five asks from his walk of 0.3.0 in one version, on his card answer (`OWNER:1796542560437770675`, about 11:35 PM PST
+2026-12-05: picked **All five in one version**), plus the Ignition wind and spark-law conversion. Lines 1 to 17 stay. Every
+0.3.0 bar is kept.
+
+18. Any pole with broken wire has a **Safely retract wires** order. A colonist walks to the pole, works a while, and reels
+    every broken wire of that pole back to it, even when the far pole is out of reach, gone, or flown away on a gravship.
+    The colonist is not shocked by the wires being retracted.
+19. Linking, unlinking and retracting pole wires are colonist jobs that take time, about as long as laying conduit along
+    the same span. A planned wire draws faintly like a blueprint and carries no power until strung; an unlink keeps power
+    until taken down; either order can be cancelled. Pole construction still strings its own auto-link.
+20. A crude **shock floor** of frayed broken cable ends can be laid cell by cell on a powered grid, in the look of its run.
+    While its grid has power it sparks and zaps what crosses it (drawing power on each zap); when power is cut it lies dead
+    and safe.
+21. One crude **zap rule** governs every live wire, shock floor and live liquid by the body it hits, never by map or
+    faction: people and person-sized animals are thrown back, knocked out and lightly burned (only a weak heart dies, as a
+    heart attack); very large animals are staggered and lightly burned; mechanoids and mechanical bodies are EMP-stunned and
+    never knocked out. Every zap sparks, cracks, and messages for the player's own pawns. Three taste details wait on his
+    decisions (`scope_proposal_0.4.0.md`).
+22. A live wire end lying in conductive liquid makes the connected liquid live out to a reach set by the liquid's
+    conductivity (salt water reaches farther than fresh water; fuel and oil carry none). Live liquid crackles over its
+    whole reach and names its source wire on inspect; cutting the wire's power stops the crackle and the zaps. Gimme Some
+    Slack owns the conductivity contract with its default (`IsWater` and `extinguishesFire`), so 0.4.0 ships and passes on
+    vanilla water, vanilla sea and spilled fuel without waiting for FlowWorks' next version.
+23. With Ignition loaded, live-wire fuel ignition routes through Ignition's ignition law (same player-facing outcome as
+    before) and overhead wires lean the way Ignition's wind blows smoke and fire, hanging still in calm. Without Ignition,
+    both behave as before. Mod Settings gains plain on/off switches, default on, for wire jobs, shock floors and electrified
+    liquid.
+
+What 0.4.0 does not change: floor-cord slack lay, junction strips, theft clamps, gravship launch warnings and the four looks'
+palette. Every new mechanic reads its physical conditions (power, body, liquid conductivity, wind), never a biome
+(`GUIDING_PRINCIPLES.md` entries 1–5; power draw and grid switches are the in-world brakes). Work that adds no bar is listed
+in `VERSION.json` `work_no_bar`.

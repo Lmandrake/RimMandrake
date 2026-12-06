@@ -1122,6 +1122,209 @@
    "speaker": "owner 2026-12-01",
    "quote": "FIX: Power poles: [Image #1] I inserted another pole between the first two (within range of linking now) and linking them added the new lines but left the old broken ones on the ground. That's wrong behavior. Linking should have repaired the old lines.",
    "note": "fast add RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS, his walk of 0.3.0, station 43; walk station 48"
+  },
+  {
+   "id": "retract_broken_wires_job",
+   "what": "The player orders a colonist to safely retract the broken wires of a pole. The colonist walks there, works a while, and reels every broken wire of that pole back to it. This works when the far pole is out of reach, gone, or flown away. The colonist is not shocked by those wires, and none of them is left on the ground.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs and RestringJob.cs: instant unlink of orphan broken wires exists (6fba205541f, 5f050785db2), but no 'Safely retract wires' gizmo, job driver, work order or retract shock exemption exists",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796542560437770675",
+   "source": [
+    "OWNER:1796542560437770675",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.4.0.md"
+   ],
+   "speaker": "owner",
+   "card": "owner by card 2026-12-05 (All five in one version)",
+   "quote": "a power pole with broken wires should have the colonist right-click action to \"safely retract wires\" back to the pole (simply unlink). If you don't have this, and two poles are too far from each other to link, there's no way to fix the dangerous sparking wire.",
+   "note": "0.4.0 MINOR, opened 2026-12-06 on his card answer (All five in one version). Ask 1 from his 0.3.0 walk (2026-12-01)."
+  },
+  {
+   "id": "link_is_colonist_job",
+   "what": "When the player links two poles, a planned wire shows between them. It carries no power until a colonist has worked to string it. The player can cancel it before then.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs: TryLink connects spans immediately from the gizmo with no planned-link state, blueprint draw, job or cancel",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796542560437770675",
+   "source": [
+    "OWNER:1796542560437770675",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.4.0.md"
+   ],
+   "speaker": "owner",
+   "card": "owner by card 2026-12-05 (All five in one version)",
+   "quote": "I also think we need to change the \"link wires\" to a job a colonist must achieve, just like the \"safely retract\" as well as unlink. Laying conduit takes time, so should changing pole wire.",
+   "note": "0.4.0 MINOR, opened 2026-12-06 on his card answer. Ask 2 from his 0.3.0 walk. Build-time auto-link stays part of pole construction (Evidence-for-Ask)."
+  },
+  {
+   "id": "unlink_is_colonist_job",
+   "what": "When the player orders a wire down, the wire stays up and carries power until a colonist has worked to take it down. The player can cancel the order before then.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs: Unlink and Unlink all remove spans immediately from the gizmo with no pending order, job or cancel",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796542560437770675",
+   "source": [
+    "OWNER:1796542560437770675",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.4.0.md"
+   ],
+   "speaker": "owner",
+   "card": "owner by card 2026-12-05 (All five in one version)",
+   "quote": "I also think we need to change the \"link wires\" to a job a colonist must achieve, just like the \"safely retract\" as well as unlink. Laying conduit takes time, so should changing pole wire.",
+   "note": "0.4.0 MINOR, opened 2026-12-06 on his card answer. Ask 2 from his 0.3.0 walk."
+  },
+  {
+   "id": "shock_floor_laid_like_floor",
+   "what": "The player can lay a crude shock floor of broken cable ends cell by cell on a powered grid, in the look of its run. It sparks while its grid has power, and lies dead when the power is cut.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/GimmeSomeSlack/Defs and Source: no shock-floor ThingDef, textures, power-draw hook or live/dead floor spark exists",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796542560437770675",
+   "source": [
+    "OWNER:1796542560437770675",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.4.0.md"
+   ],
+   "speaker": "owner",
+   "card": "owner by card 2026-12-05 (All five in one version)",
+   "quote": "Shocking electrified defenses, essentially a \"grid\" of broken cable ends you can lay out like a floor to zap people passing over it.",
+   "note": "0.4.0 MINOR, opened 2026-12-06 on his card answer. Ask 3 from his 0.3.0 walk. Unlocked by Electricity research, carries power like conduit, draws power on each zap, wears its run's look."
+  },
+  {
+   "id": "shock_floor_zaps_crossers",
+   "what": "A hostile or an animal that walks onto a live shock floor is zapped. One that walks onto a dead floor is not.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs: contacts cover fallen spans, floor ends and dropped cords only; no shock-floor contacts exist",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796542560437770675",
+   "source": [
+    "OWNER:1796542560437770675",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.4.0.md"
+   ],
+   "speaker": "owner",
+   "card": "owner by card 2026-12-05 (All five in one version)",
+   "quote": "Shocking electrified defenses, essentially a \"grid\" of broken cable ends you can lay out like a floor to zap people passing over it.",
+   "note": "0.4.0 MINOR, opened 2026-12-06 on his card answer. Ask 3 from his 0.3.0 walk. Tested with one hostile or one animal, never a raid. Whether colonists are zapped too waits on decision 1."
+  },
+  {
+   "id": "zap_reads_the_body",
+   "what": "A zap knocks out a person or an animal of about a person's size and throws it back. A very large animal is only staggered. A mechanoid is stunned like an EMP hit and is never knocked out. Only a weak heart dies, as a heart attack. The map and the faction never change the result.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs and ShockRule.cs: only RaceProps.IsFlesh pawns are shocked, with no body-size stagger split, no small burn and no mechanoid EMP stun",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796542560437770675",
+   "source": [
+    "OWNER:1796542560437770675",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.4.0.md"
+   ],
+   "speaker": "owner",
+   "card": "owner by card 2026-12-05 (All five in one version)",
+   "quote": "better determination of what \"zapping\" does to you. Who gets stunned? Hurt? Manhunter/psychotic/enraged? Animals, droids, mechanoids, humanoids. None of these should be slick, these are crude inventions as part of GSS. Do a design pass to expand this idea out to add more fun.",
+   "note": "0.4.0 MINOR, opened 2026-12-06 on his card answer. Ask 4 from his 0.3.0 walk. Keeps his 2026-10-08 weak-heart ruling. Wild-animal manhunter and mechanoid burn wait on his taste decisions 2 and 3."
+  },
+  {
+   "id": "zap_tells_the_player",
+   "what": "Every zap shows a spark and plays a crack. A zap of the player's own pawn or animal sends a message that names who was zapped, by what, and what it did.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs: only knockout and weak-heart messages exist; no stagger or EMP-stun outcome messages exist",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796542560437770675",
+   "source": [
+    "OWNER:1796542560437770675",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.4.0.md"
+   ],
+   "speaker": "owner",
+   "card": "owner by card 2026-12-05 (All five in one version)",
+   "quote": "better determination of what \"zapping\" does to you. Who gets stunned? Hurt? Manhunter/psychotic/enraged? Animals, droids, mechanoids, humanoids. None of these should be slick, these are crude inventions as part of GSS. Do a design pass to expand this idea out to add more fun.",
+   "note": "0.4.0 MINOR, opened 2026-12-06 on his card answer. Ask 4 from his 0.3.0 walk."
+  },
+  {
+   "id": "live_wire_electrifies_liquid",
+   "what": "A live wire end lying in water makes the water joined to it live. A pawn that stands in that water some cells from the wire is zapped, though it never touched the wire.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs: contacts cover only cells directly under a fallen wire or floor cord end; no liquid conductivity reach fill exists",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796542560437770675",
+   "source": [
+    "OWNER:1796542560437770675",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.4.0.md"
+   ],
+   "speaker": "owner",
+   "card": "owner by card 2026-12-05 (All five in one version)",
+   "quote": "connection with FlowWorks: make sure all flowworks fluids have Conductivity as a property alongside their color, viscosity, mass, opacity. Then ensure leaving a live wire sitting in conductive liquid can zap at a distance, and that this is displayed. Cut the power, George!",
+   "note": "0.4.0 MINOR, opened 2026-12-06 on his card answer. Ask 5 from his 0.3.0 walk. Decided on vanilla water on the small list without waiting for FlowWorks."
+  },
+  {
+   "id": "electrified_liquid_shown_and_cut",
+   "what": "The player sees live water crackle over its whole reach and can read which wire makes it live. When the wire's power is cut, the crackle stops and nobody in that water is zapped any more.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/: no electrified-liquid crackle emitter, inspect readout or power-cut clear exists",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796542560437770675",
+   "source": [
+    "OWNER:1796542560437770675",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.4.0.md"
+   ],
+   "speaker": "owner",
+   "card": "owner by card 2026-12-05 (All five in one version)",
+   "quote": "Then ensure leaving a live wire sitting in conductive liquid can zap at a distance, and that this is displayed. Cut the power, George!",
+   "note": "0.4.0 MINOR, opened 2026-12-06 on his card answer. Ask 5 from his 0.3.0 walk. Honours GUIDING_PRINCIPLES.md entry 4 (the crackle matches real danger)."
+  },
+  {
+   "id": "liquid_conducts_by_its_nature",
+   "what": "Salt water carries a zap farther than fresh water. A liquid that does not conduct carries none.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/GimmeSomeSlack/Source and Defs: no RM_ConductivityExtension, vanilla sea strong patch or per-class reach table exists",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796542560437770675",
+   "source": [
+    "OWNER:1796542560437770675",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.4.0.md"
+   ],
+   "speaker": "owner",
+   "card": "owner by card 2026-12-05 (All five in one version)",
+   "quote": "make sure all flowworks fluids have Conductivity as a property alongside their color, viscosity, mass, opacity.",
+   "note": "0.4.0 MINOR, opened 2026-12-06 on his card answer. Gimme Some Slack owns the TerrainDef conductivity contract (None/Weak/Water/Strong; default IsWater && extinguishesFire -> Water, else None) and patches vanilla ocean terrains Strong; FlowWorks declares its liquids at its next version."
+  },
+  {
+   "id": "wires_lean_with_ignition_wind",
+   "what": "With Ignition loaded, overhead wires lean the way its wind blows smoke and fire, and hang still in calm. Without Ignition they keep their own sway.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs and RM_MapComponent_Aerial.cs: Gust sway leans each wire to one fixed side from vanilla WindSpeed with no Ignition Wind contract read",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796542560437770675",
+   "source": [
+    "OWNER:1796542560437770675",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.4.0.md",
+    "design/concepts/Ignition/contracts.md"
+   ],
+   "speaker": "owner",
+   "card": "owner by card 2026-12-05 (All five in one version)",
+   "note": "0.4.0 MINOR, opened 2026-12-06 on his card answer and the Conductor's Ignition conversion scope decision. Tested on the joint GimmeSomeSlack+Ignition small list."
+  },
+  {
+   "id": "new_switches_plain_default_on",
+   "what": "Mod Settings has plain on/off switches, on by default, for wire work as colonist jobs, shock floors and electrified liquid. Each switch turned off returns its part to instant wire work, or off, on the current map.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs: none of the three 0.4.0 feature switches exists yet",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796542560437770675",
+   "source": [
+    "OWNER:1796542560437770675",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.4.0.md"
+   ],
+   "speaker": "owner",
+   "card": "owner by card 2026-12-05 (All five in one version)",
+   "note": "0.4.0 MINOR, opened 2026-12-06 on his card answer and CLAUDE.md §Every mod ships superb Mod Settings. All switches act on the current map with no biome gate; every_switch_off_vanilla_power takes them in."
   }
  ],
  "contradictions": [

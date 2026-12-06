@@ -837,6 +837,139 @@
     "sc_cord_entry_pump"
    ],
    "why": "built for patch 0.2.1 and taken into 0.3.0 by his answer; the census and the live probe exist and passed. His look is a Gimme Some Slack station on a joint walk with FlowWorks. New at 0.3.0 (2026-11-30, RIMMANDRAKE_OPEN_SLACK_ZERO_THREE_SMALL_INCREMENT_HE_SAID_NOW): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "retract_broken_wires_job",
+   "by": [
+    "sc_wire_jobs_live"
+   ],
+   "checks": [
+    "T_RETRACT_JOB_OFFLINE",
+    "sc_wire_jobs_live"
+   ],
+   "why": "a colonist job reeling broken wires back to a pole, dense with link/unlink jobs in one scene. New at 0.4.0 (2026-12-06, RIMMANDRAKE_OPEN_SLACK_ZERO_FOUR_ALL_FIVE_WALK_ASKS): deciding rows in version/test_table.json; Stage 3 builds them red first."
+  },
+  {
+   "capability": "link_is_colonist_job",
+   "by": [
+    "sc_wire_jobs_live"
+   ],
+   "checks": [
+    "T_WIRE_JOBS_OFFLINE",
+    "sc_wire_jobs_live"
+   ],
+   "why": "a planned wire, its power gate and cancel, dense with unlink and retract in one scene. New at 0.4.0 (2026-12-06, RIMMANDRAKE_OPEN_SLACK_ZERO_FOUR_ALL_FIVE_WALK_ASKS): deciding rows in version/test_table.json; Stage 3 builds them red first."
+  },
+  {
+   "capability": "unlink_is_colonist_job",
+   "by": [
+    "sc_wire_jobs_live"
+   ],
+   "checks": [
+    "T_WIRE_JOBS_OFFLINE",
+    "sc_wire_jobs_live"
+   ],
+   "why": "an unlink order keeping power until completed, dense with link and retract in one scene. New at 0.4.0 (2026-12-06, RIMMANDRAKE_OPEN_SLACK_ZERO_FOUR_ALL_FIVE_WALK_ASKS): deciding rows in version/test_table.json; Stage 3 builds them red first."
+  },
+  {
+   "capability": "shock_floor_laid_like_floor",
+   "by": [
+    "sc_shock_floor_live"
+   ],
+   "checks": [
+    "T_SHOCK_FLOOR_OFFLINE",
+    "sc_shock_floor_live"
+   ],
+   "why": "building, look, sparks and cut power of the shock floor, dense with crosser zaps in one scene (no raid). New at 0.4.0 (2026-12-06, RIMMANDRAKE_OPEN_SLACK_ZERO_FOUR_ALL_FIVE_WALK_ASKS): deciding rows in version/test_table.json; Stage 3 builds them red first."
+  },
+  {
+   "capability": "shock_floor_zaps_crossers",
+   "by": [
+    "sc_shock_floor_live"
+   ],
+   "checks": [
+    "T_SHOCK_FLOOR_OFFLINE",
+    "sc_shock_floor_live"
+   ],
+   "why": "one hostile or animal crossing a live vs dead shock floor (no raid). New at 0.4.0 (2026-12-06, RIMMANDRAKE_OPEN_SLACK_ZERO_FOUR_ALL_FIVE_WALK_ASKS): deciding rows in version/test_table.json; Stage 3 builds them red first."
+  },
+  {
+   "capability": "zap_reads_the_body",
+   "by": [
+    "sc_zap_bodies_live"
+   ],
+   "checks": [
+    "T_ZAP_RULE_OFFLINE",
+    "sc_zap_bodies_live"
+   ],
+   "why": "shared zap rule swept offline across body classes and factions, confirmed live on human, very large animal and mechanoid. New at 0.4.0 (2026-12-06, RIMMANDRAKE_OPEN_SLACK_ZERO_FOUR_ALL_FIVE_WALK_ASKS): deciding rows in version/test_table.json; Stage 3 builds them red first."
+  },
+  {
+   "capability": "zap_tells_the_player",
+   "by": [
+    "sc_zap_bodies_live"
+   ],
+   "checks": [
+    "T_ZAP_RULE_OFFLINE",
+    "sc_zap_bodies_live"
+   ],
+   "why": "sparks, sound and outcome messages read in the same zap-bodies scene. New at 0.4.0 (2026-12-06, RIMMANDRAKE_OPEN_SLACK_ZERO_FOUR_ALL_FIVE_WALK_ASKS): deciding rows in version/test_table.json; Stage 3 builds them red first."
+  },
+  {
+   "capability": "live_wire_electrifies_liquid",
+   "by": [
+    "sc_electrified_liquid_live"
+   ],
+   "checks": [
+    "T_CONDUCTIVE_LIQUID_OFFLINE",
+    "sc_electrified_liquid_live"
+   ],
+   "why": "reach fill swept offline, confirmed live on vanilla water, sea and spilled fuel on the small list (no FlowWorks needed). New at 0.4.0 (2026-12-06, RIMMANDRAKE_OPEN_SLACK_ZERO_FOUR_ALL_FIVE_WALK_ASKS): deciding rows in version/test_table.json; Stage 3 builds them red first."
+  },
+  {
+   "capability": "electrified_liquid_shown_and_cut",
+   "by": [
+    "sc_electrified_liquid_live"
+   ],
+   "checks": [
+    "T_CONDUCTIVE_LIQUID_OFFLINE",
+    "sc_electrified_liquid_live"
+   ],
+   "why": "live-water crackle, inspect readout and power-cut stop read in the same electrified-liquid scene. New at 0.4.0 (2026-12-06, RIMMANDRAKE_OPEN_SLACK_ZERO_FOUR_ALL_FIVE_WALK_ASKS): deciding rows in version/test_table.json; Stage 3 builds them red first."
+  },
+  {
+   "capability": "liquid_conducts_by_its_nature",
+   "by": [
+    "sc_electrified_liquid_live"
+   ],
+   "checks": [
+    "T_CONDUCTIVE_LIQUID_OFFLINE",
+    "sc_electrified_liquid_live"
+   ],
+   "why": "conductivity contract classes and defaults swept offline with fixtures; fresh water vs sea vs non-conducting fuel read in the same live scene. New at 0.4.0 (2026-12-06, RIMMANDRAKE_OPEN_SLACK_ZERO_FOUR_ALL_FIVE_WALK_ASKS): deciding rows in version/test_table.json; Stage 3 builds them red first."
+  },
+  {
+   "capability": "wires_lean_with_ignition_wind",
+   "by": [
+    "sc_ignition_wind_sway_live"
+   ],
+   "checks": [
+    "T_IGNITION_WIND_SWAY_OFFLINE",
+    "sc_ignition_wind_sway_live"
+   ],
+   "why": "wind lean swept offline against fake Ignition vectors; confirmed live on the joint GimmeSomeSlack+Ignition small list. New at 0.4.0 (2026-12-06, RIMMANDRAKE_OPEN_SLACK_ZERO_FOUR_ALL_FIVE_WALK_ASKS): deciding rows in version/test_table.json; Stage 3 builds them red first."
+  },
+  {
+   "capability": "new_switches_plain_default_on",
+   "by": [
+    "sc_zero_four_switches_live"
+   ],
+   "checks": [
+    "T_SETTINGS_ZERO_FOUR_OFFLINE",
+    "T_SETTINGS_SWEEP_OFFLINE",
+    "sc_zero_four_switches_live"
+   ],
+   "why": "plain on/off defaults and current-map flips swept offline and checked live on one loaded colony. New at 0.4.0 (2026-12-06, RIMMANDRAKE_OPEN_SLACK_ZERO_FOUR_ALL_FIVE_WALK_ASKS): deciding rows in version/test_table.json; Stage 3 builds them red first."
   }
  ]
 }
