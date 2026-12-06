@@ -1025,12 +1025,12 @@
       "for_bar": "each_effect_once",
       "runs_today": {
         "ran": true,
-        "rc": 1,
-        "seconds": 0.08,
-        "last": "HANDOFF_CENSUS: FAIL (5 of 8 rows hold; 7 effects, 1 declarations)",
-        "at": "2026-12-06T12:45:21Z",
-        "result": "FAIL",
-        "build": "5334cf3207f877483b89",
+        "rc": 0,
+        "seconds": 0.13,
+        "last": "HANDOFF_CENSUS: PASS (8 of 8 rows hold; 7 effects, 1 declarations)",
+        "at": "2026-12-06T19:09:45Z",
+        "result": "PASS",
+        "build": "596de1b366e8d2a6e807",
         "command": "python3 src/RimMandrake/Ignition/selftest_handoff_census.py",
         "margins": []
       },
@@ -1826,7 +1826,7 @@
         "T_HANDOFF_CENSUS_OFFLINE"
       ],
       "offline_green_today": false,
-      "every_decider_runnable_today": false,
+      "every_decider_runnable_today": true,
       "any_test_runnable_today": true,
       "any_decider_runnable_today": true,
       "new_in": "0.2.0"
