@@ -1,0 +1,53 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "item": "FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST",
+ "brief": "design/RimMandrake/art_judge_brief.md@b3b99b07d3 (clone HEAD dca31056d5) C4, C5, C5a; standing_rulings.md \u00a7The judge refuses flaws, not polish; flyer_stable_body_study.md \u00a73.1, \u00a73.2",
+ "rule": "\"Their bodies should be kept static while the wings flap.\" (owner, 2026-10-20); design/RimMandrake/flyer_stable_body_study.md \u00a73.2: \"same individual in every frame, judged from stills.\"",
+ "evidence": {
+  "views": [
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge4\\moth_east_strip250.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge4\\moth_f1_full.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge4\\moth_f2_full.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge4\\moth_f4_full.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge4\\moth_back_roots_zoom.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge4\\moth_layers.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge4\\moth_static_vs_plate.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge4\\convf_south_strip250.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge4\\convf_south_strip_x2.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge4\\convf_tips.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge4\\convf_diff.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge4\\convf_roots.png"
+  ],
+  "tools": "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge4\\tools\\",
+  "measures": "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge4\\measures.txt. BloodropMoth east (754 canvas): frame 1 = frame 3 (level), frame 2 = up (near -20 deg, far -18), frame 4 = down (near +16, far +14). Against the cut plate (_plate_BloodropMoth_Flying_east.png) no plate pixel turns transparent in any frame (lost = 0); plate pixels differ only where the near wing is drawn over them. Detached pixels: one 1-px speck (alpha 252) at (164,163) in frames 2 and 4, plus (207,287) in frame 2 and (296,191) in frame 4; frames 1 and 3 are one piece. Convor_f south (312 canvas, static padded 28): frame 1 equals the static in RGB (0 px differ); frame 4 = frame 2. Frame-to-frame changes lie only in the two wing regions (x 98-214, y 130-227; none above y 130, 2 px in the centre column x 140-180). No static pixel turns transparent (lost = 0). Every frame is one connected piece. Wing tips: frame 2 lowest rows 3-4 px wide (left x105-107 y216, right x203-206 y216), frame 3 3 px wide (left x102-104 y226, right x206-208 y226), each narrowing upward: pointed, not cut."
+ },
+ "verdicts": [
+  {
+   "set": "BloodropMoth",
+   "facing": "east",
+   "verdict": "PASS",
+   "evidence": "moth_east_strip250.png, moth_f1_full.png, moth_f2_full.png, moth_f4_full.png, moth_back_roots_zoom.png, moth_layers.png",
+   "quote": "design RM_BloodropMoth, facings.east: \"side view; the near pair is drawn over the body from the shoulder, the far pair as a separate layer behind the body, both roots at the shoulder behind the head\"; owner 2026-10-20 \"Their bodies should be kept static while the wings flap.\"",
+   "observed": "The three earlier faults are fixed. (1) There are now two wing layers: the near pair (forewing and scalloped hindwing) is drawn over the body, and the far pair is under it. (2) The near pair is present in all four frames. (3) Both pairs hinge at the neck behind the hooked head capsule (hinges x471 and x493, behind the head's rear edge), and in no frame does a wing lie ahead of the head or the proboscis. Head, proboscis, legs, blood sacs and carapace are pixel-still, with no hole, cut or fragment. Same individual as the kept static: palette, sacs, head and legs match. The beat (level, up, level, down) is plain at 250 px.",
+   "would_pass": "n/a (passes)",
+   "fix_path": "none owed"
+  },
+  {
+   "set": "Convor_f",
+   "facing": "south",
+   "verdict": "PASS",
+   "evidence": "convf_south_strip250.png, convf_south_strip_x2.png, convf_tips.png, convf_diff.png, convf_roots.png",
+   "quote": "Earlier refusal (r3): wing tips \"end in a straight horizontal cut instead of the static's point\"; art_judge_brief C5a \"Every part of a facing has its art.\"; owner 2026-10-20 \"Their bodies should be kept static while the wings flap.\"",
+   "observed": "The square cut is fixed. In frames 2-4 each opened wing ends in a point like the static's, with its black outline closed around the tip. No straight cut is left, and no old tip fragment is left on the plate (one connected piece, lost = 0). Head, ear tufts, eyes, beak, chest bars and the belly outline are pixel-identical in every frame, and only the wings change. Same individual. The wings open and lengthen about the shoulders, under the ear tufts. The beat is visible at 250 px.",
+   "would_pass": "n/a (passes)",
+   "fix_path": "none owed"
+  }
+ ],
+ "polish": [
+  "BloodropMoth east: 1-px stray specks (alpha 252) float clear of the body in frames 2 and 4: (164,163) in both, (207,287) in frame 2, (296,191) in frame 4 (754 canvas). They are the static's own strays, kept by the 'protect' points. A player cannot see them.",
+  "BloodropMoth east: the near wing is drawn opaque, so the static's dorsal spines stay hidden under it in all four frames (consistently, so no frame flickers). A translucent near wing would let the spines read through.",
+  "BloodropMoth east: the far pair beats almost in step with the near pair (-18/+14 deg vs -20/+16 deg) and sits mostly behind it, so it shows only as a thin edge.",
+  "Convor_f south: the wings open by scale only (up to x1.4), so their black outline thickens about 1.3x against the body's outline in frame 3, and the beat reads as wings lengthening rather than lifting.",
+  "Convor_f south frame 3: a 1-2 px jog in the inner edge of the left wing tip, close to the point (about x111, y218). It shows only at 5x zoom."
+ ]
+}

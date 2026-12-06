@@ -1,1 +1,3 @@
 A gpt_consult.py review started with run_in_background and no timeout is killed at the 10-minute background default before it writes its answer (measured 2026-11-18: a full-file review of coverage_judge.py was killed at 10 min with no answer; its rerun with a long timeout took 7 min). Pass timeout up to 3600000 on the Bash call and --timeout to gpt_consult.
+
+The same cap cut the flyer tier selftests on 2026-12-05 (263 s and 316 s each, run in one background call), and they read like a red run. The cap applies to any long suite, not only gpt_consult: pass timeout up to 7200000 and read the rc line before you call the suite failed.

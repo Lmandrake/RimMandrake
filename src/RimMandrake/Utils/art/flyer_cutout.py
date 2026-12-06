@@ -17,6 +17,10 @@ Config (JSON, one per flip-book set):
                           "wings": [{"poly": [[x, y], ...], "hinge": [x, y], "sign": 1,
                                      "poses": [[deg, scale, sy], ...]}]},   # one pose per frame; sy optional
                "east": {"translate": true}}}                  # frames are one drawing: shift each onto frame 1's body
+  A facing may set "wing_src" ({"path", "rev", "pad", "opaque_from"}, as "source"): then each wing layer is that
+  layer's pixels inside its polygon (the whole wing, also where the body hides it in the master) and the plate is the
+  master inside protect only (recipe 2, a generated wing layer, composed as a cut-out). A wing may carry its own
+  "wing_src" (a side view: the near pair's layer over the body, the far pair's under it).
   A wing layer = master pixels inside its polygon and outside every protect polygon. The plate = master minus the
   wing layers. Pose deg > 0 turns the wing counter-clockwise on screen when sign = 1 (clockwise when sign = -1);
   scale shrinks/grows it about the hinge. order "under" draws the plate over the wings, "over" the wings over it;
@@ -227,6 +231,22 @@ def pale_body(master: np.ndarray, protect: np.ndarray, rule: dict) -> np.ndarray
 def split(master: np.ndarray, fc: dict) -> tuple[np.ndarray, list[np.ndarray]]:
     shape = master.shape[:2]
     protect = poly_mask(shape, fc.get("protect"))
+    if fc.get("wing_src") or any(wg.get("wing_src") for wg in fc["wings"]):
+        # recipe 2 as a cut-out: the wings come whole from their own layer (pixels the body hides in the master turn
+        # with the wing), and the plate is the master inside protect only, the same in every frame. A wing may name its
+        # own layer (a side view: the near pair over the body, the far pair under it)
+        srcs: dict = {}
+        used: dict = {}
+        wings = []
+        for wg in fc["wings"]:
+            spec = wg.get("wing_src") or fc["wing_src"]
+            key = json.dumps(spec, sort_keys=True)
+            if key not in srcs:
+                srcs[key], used[key] = source_master(spec, shape[0]), np.zeros(shape, bool)
+            m = poly_mask(shape, [wg["poly"]]) & ~used[key] & (srcs[key][..., 3] > 0)
+            used[key] |= m
+            wings.append(np.where(m[..., None], srcs[key], 0).astype(np.uint8))
+        return np.where((protect & (master[..., 3] > 0))[..., None], master, 0).astype(np.uint8), wings
     if fc.get("keep_pale"):
         protect = protect | pale_body(master, protect, fc["keep_pale"])
     used = np.zeros(shape, bool)          # wing pixels that leave the plate
@@ -304,9 +324,13 @@ def compose_facing(master: np.ndarray, fc: dict, n: int) -> tuple[list[np.ndarra
                                int(wg.get("falloff", fc.get("falloff", round(FALLOFF * master.shape[1])))),
                                bool(fc.get("area"))))
         default = fc.get("order", "under")
+        rim = (plate[..., 3] > 0) & (plate[..., 3] < 255) \
+            if fc.get("wing_src") or any(wg.get("wing_src") for wg in fc["wings"]) else None
         for wg, L in zip(fc["wings"], layers):          # wings drawn under the plate first (far side)
             if wg.get("order", default) == "under":
-                acc = over(acc, L)
+                # wing_src: the plate's soft rim already holds the level wing's colour; a wing drawn under it again
+                # would darken that edge in the frames where the wing lies there
+                acc = over(acc, L if rim is None else np.where(rim[..., None], 0, L).astype(np.uint8))
         acc = over(acc, plate)
         cover = np.zeros(master.shape[:2], bool)
         for wg, L in zip(fc["wings"], layers):          # then wings over it (near side)

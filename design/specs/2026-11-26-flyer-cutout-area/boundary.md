@@ -1,6 +1,6 @@
 # BOUNDARY: area-sampled squash poses and a kept belly in the flyer cut-out bake, with their checks, Design Version 0.1.0
 
-Code: `src/RimMandrake/Utils/art/flyer_cutout.py` (`area_rows`, `bend`, `source_master`, `pale_body`, `split`, `build`)
+Code: `src/RimMandrake/Utils/art/flyer_cutout.py` (`area_rows`, `bend`, `source_master`, `pale_body`, `split`, `compose_facing`, `build`)
 and `src/RimMandrake/Utils/art/flyer_eye_checks.py` (`alias`, `ref_bend`, `installed_rows`, `belly`, the SQUASH row).
 Items: `RIMMASTER_AUDIT_CUTOUT_EASTS_THIRTEEN_SHARE_SQUASH_NOISE` and
 `RIMMASTER_FIX_PORG_WINGS_RIP_BELLY_ACCEPTED_FROM_STILLS`, written 2026-11-26 by work bundle
@@ -20,7 +20,9 @@ south wings. `keep_pale` keeps body-pale pixels in the plate.
 - **a-cut-out-config.** A `flyer_cutout_sets/<Set>.json` whose facings carry `master` and `wings` with `poses`
   (`[deg, scale, sy]`) or a `cycle`. A facing may set `"area": true` and a `"source"`
   (`{"path": repo path, "rev": git revision or null, "pad": px, "opaque_from": alpha, optional}`), and
-  `"keep_pale": {"min_value": V, "max_sat": S}`. A wing may set `"copy": true` (added 2026-12-06,
+  `"keep_pale": {"min_value": V, "max_sat": S}`, and `"wing_src"` (as `source`): a wing-only layer on the master's
+  canvas, for a static that draws no wing (study 3.1 recipe 2; item `FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST`).
+  A wing may set `"copy": true` (added 2026-12-06,
   `FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING`, for Krizzak, whose static paints no abdomen under its folded wings).
 
 ## DOES NOT SURVIVE (not promised)
@@ -52,6 +54,10 @@ south wings. `keep_pale` keeps body-pale pixels in the plate.
   equal `compose_facing` of `source_master`; `opaque_from` makes pixels at or over that alpha solid, and no others.
 - **the-baked-row-reads-the-shipped-frames.** Frames equal to the bake of a facing's recorded source read BAKED GREEN;
   one changed pixel reads BAKED RED and names the frame.
+- **a-wing-source-turns-the-whole-wing.** With `wing_src`, each wing layer is that layer's pixels inside its polygon,
+  also where the body hides the wing in the master, so a turned wing shows no gap at its root; the plate is the master
+  inside `protect` only and is identical in every frame. A wing's own `wing_src` overrides the facing's (a side
+  view: the near pair's layer over the body, the far pair's under it).
 - **a-facing-it-cannot-read-is-unmeasured.** A facing whose master frame is not in `--src` reads UNMEASURED and exits 2,
   never GREEN.
 

@@ -1,0 +1,59 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "item": "FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST",
+ "brief": "design/RimMandrake/art_judge_brief.md@b3b99b07d3 (clone HEAD dca31056d5); standing_rulings.md §The judge refuses flaws, not polish",
+ "rule": "\"Their bodies should be kept static while the wings flap.\" (owner, 2026-10-20); design/RimMandrake/flyer_stable_body_study.md §3.2: \"same individual in every frame, judged from stills.\"",
+ "evidence": {
+  "views": [
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge3\\Convor_south_strip.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge3\\Convor_north_strip.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge3\\Convor_f_south_strip.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge3\\play_all.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge3\\diff_rgb_all.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge3\\cs_leftwing.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge3\\cs_rightwing.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge3\\cs_rw_root.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge3\\cn_leftwing.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge3\\cn_center.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge3\\cn_right.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge3\\cn_seam.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge3\\cf_left.png",
+   "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge3\\cf_right.png"
+  ],
+  "tools": "D:\\ClaudeWork\\rimmandrake\\flyer_t1\\judge3\\tools\\",
+  "measures": "Static padded by 28 px to the 312 canvas. Frame 1 RGB is identical to the static in all three sets (0 px differ by more than 6 in RGB; only alpha is raised from about 252 to 255, which a player cannot see). Frame 4 equals frame 2. In frames 2 to 4, changed pixels lie only in the two wing regions (diff_rgb_all.png); no static pixel turns transparent in any frame (lost = 0). A flat-bottom detector (runs of 6 or more columns with one bottom row on moved pixels) finds none on Convor south or north. It finds them on Convor_f south: frame 2 at x101-107 y203 and x203-209 y204; frame 3 at x96-108 y205 and x205-214 y207 (frame-canvas px)."
+ },
+ "verdicts": [
+  {
+   "set": "Convor",
+   "facing": "south",
+   "verdict": "PASS",
+   "evidence": "Convor_south_strip.png, cs_leftwing.png, cs_rightwing.png, cs_rw_root.png, play_all.png. In every frame the head, eyes, chest, legs and ringed tail are pixel-identical and stay the same individual. Both wings swing out about the shoulder in frames 2 and 3 (tips move about 16-20 px on the 312 canvas). The beat is visible at play size. The breast that the lifted wings uncover is filled with plumage: no hole, no bare edge, no fragment left behind. The wing tips are pointed and lie inside the canvas."
+  },
+  {
+   "set": "Convor",
+   "facing": "north",
+   "verdict": "PASS",
+   "evidence": "Convor_north_strip.png, cn_leftwing.png, cn_center.png, cn_right.png, cn_seam.png, play_all.png. The head, neck pale patch, legs and tail are identical in every frame. The left wing opens outward and the right wing lifts above and behind the tail; the tail stays in front. No seam, hole, fragment or clipping is visible. The beat is visible at play size."
+  },
+  {
+   "set": "Convor_f",
+   "facing": "south",
+   "verdict": "REFUSED",
+   "evidence": "Convor_f_south_strip.png (panel 4 = frame 3), cf_left.png, cf_right.png (third panel = frame 3). Body, head, ear tufts and outline are identical in every frame. Both wings open in frames 2-4, but their tips end in a straight horizontal cut instead of the static's point. Frame 2 (and frame 4, the same image): left wing tip flat at y203, x101-107; right wing tip flat at y204, x203-209. Frame 3: left flat at y205, x96-108; right flat at y207, x205-214, and the black outline runs square along that cut. In frame 2 the static's own 3 px tip (x108-110, y204) is also left on the plate under the moved wing.",
+   "refusal": {
+    "quote": "REFUSE ... a wing torn, detached or sliced (Conductor brief); \"Their bodies should be kept static while the wings flap.\" (owner 2026-10-20); art_judge_brief C5a \"Every part of a facing has its art.\"",
+    "seen": "In frames 2, 3 and 4 both opened wings have their tips sliced off square. The cut is 7-13 px wide on the 312 canvas. It is plain in the 1x/2x strip and it shows when a player zooms in on a flyer.",
+    "likely_cause": "src/RimMandrake/Utils/art/flyer_cutout_sets/Convor_f.json south wing polys have flat horizontal bottom edges ([104,197]-[113,197] and [199,198]-[207,198]). They cut across each wing above its tip, so the scaled wing carries a straight cut edge and the tip stays behind.",
+    "smallest_fix": "Close each south wing poly around the whole tip, down to the pointed end at about y204. Re-run the cut-out and check that the bottom of each opened wing comes to a point in frames 2-4.",
+    "fix_not_made_because": "Test-2: the Conductor's brief says 'Commit nothing; edit nothing else'. The maker run also holds uncommitted changes to src/RimMandrake/Utils/art/flyer_cutout.py and the set JSONs in this clone (another live run holds the files). The fix is owed to the maker run, and a new judge must then validate it."
+   }
+  }
+ ],
+ "polish": [
+  "Convor south frames 2-3: a faint line of lighter pixels runs where the filled breast meets the lifted right wing's inner edge (about x211, y185-215). It is invisible at play size.",
+  "Convor north frames 2-3: the opened left wing is resampled and reads slightly softer than the crisp back plumage above it.",
+  "Convor south/north: the frames raise the static's alpha of about 252 to about 255 across the body (RGB unchanged). This cannot be seen.",
+  "Wing amplitude on all three facings is modest (an outward sweep, no full up/down stroke). It is visible at play size, so it is not a refusal."
+ ]
+}

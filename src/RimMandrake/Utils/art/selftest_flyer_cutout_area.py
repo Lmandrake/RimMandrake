@@ -216,6 +216,55 @@ def t_a_wing_layer_carrying_belly_is_red(t: Path) -> list[str]:
     return out
 
 
+def t_a_wing_source_turns_the_whole_wing(t: Path) -> list[str]:
+    """A wing drawn partly UNDER the body: cut from the flat master, its hidden part is missing and the turned wing
+    shows a gap; with `wing_src` the layer is the whole wing and the plate stays the master's body in every frame."""
+    wing_col, body_col = (200, 220, 255, 255), (90, 90, 90, 255)
+    src_im = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    ImageDraw.Draw(src_im).rectangle([6, 50, 70, 78], fill=wing_col)        # the wing runs under the body to x 70
+    src_im.save(t / "wing.png")
+    master = src_im.copy()
+    ImageDraw.Draw(master).rectangle([54, 40, 80, 90], fill=body_col)
+    m = np.asarray(master)
+    fc = {"master": 1, "falloff": 0, "order": "under", "protect": [[[54, 40], [80, 40], [80, 90], [54, 90]]],
+          "wings": [{"poly": [[0, 28], [76, 28], [76, 102], [0, 102]], "hinge": [62, 64], "sign": 1,
+                     "poses": [[0, 1.0], [35, 1.0], [0, 1.0], [-35, 1.0], [0, 1.0]]}]}
+    with_src = dict(fc, wing_src={"path": str(t / "wing.png"), "rev": None, "pad": 0})
+    out = []
+    hidden = np.zeros(m.shape[:2], bool)
+    hidden[50:79, 54:71] = True                                              # wing pixels the body covers in the master
+    _, w_flat = FC.split(m, fc)
+    plate, w_src = FC.split(m, with_src)
+    if int(((w_src[0][..., 3] > 0) & hidden).sum()) != int(hidden.sum()):
+        out.append(f"wing layer lacks the hidden wing: {int(((w_src[0][..., 3] > 0) & hidden).sum())} of {int(hidden.sum())}")
+    if int(((w_flat[0][..., 3] > 0) & hidden).sum()) != 0:
+        out.append("control broken: the flat cut already holds hidden pixels")
+    body = np.zeros(m.shape[:2], bool)
+    body[40:91, 54:81] = True
+    if not np.array_equal(np.where(body[..., None], m, 0), np.where(body[..., None], plate, 0)) or (plate[~body, 3] > 0).any():
+        out.append("the plate is not the master's body inside protect")
+    frames, plate2, covers = FC.compose_facing(m, with_src, N)
+    if FC.plate_identical(frames, plate2, covers) != 1.0:
+        out.append(f"body not identical in every frame: {FC.plate_identical(frames, plate2, covers)}")
+    flat, _, _ = FC.compose_facing(m, fc, N)
+    near_root = np.zeros(m.shape[:2], bool)
+    near_root[30:100, 40:54] = True                                          # just outside the body, by the hinge
+    def wing_px(f):
+        return int((np.all(f[..., :3] == wing_col[:3], -1) & (f[..., 3] > 0) & near_root).sum())
+    if not wing_px(frames[1]) > wing_px(flat[1]):
+        out.append(f"turned wing near its root: {wing_px(frames[1])} px with wing_src, {wing_px(flat[1])} without (want more)")
+    other = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    ImageDraw.Draw(other).rectangle([84, 50, 120, 78], fill=(255, 200, 0, 255))   # a second wing on its own layer
+    other.save(t / "wing2.png")
+    two = dict(with_src, wings=with_src["wings"] + [{"poly": [[80, 28], [127, 28], [127, 102], [80, 102]], "hinge": [80, 64],
+               "sign": -1, "order": "over", "wing_src": {"path": str(t / "wing2.png"), "rev": None, "pad": 0},
+               "poses": [[0, 1.0]] * N}])
+    _, w_two = FC.split(m, two)
+    if int((w_two[1][..., 3] > 0).sum()) != 37 * 29 or int(((w_two[0][..., 3] > 0) & hidden).sum()) != int(hidden.sum()):
+        out.append(f"a wing's own wing_src not used: {int((w_two[1][..., 3] > 0).sum())} px (want {37 * 29})")
+    return out
+
+
 def t_a_copy_wing_leaves_the_plate_whole(t: Path) -> list[str]:
     """A folded wing that hides the body (Krizzak, whose static paints no abdomen under it): with `"copy": true` the
     moving wing is a copy and the master's wing stays in the plate, so a lifted wing uncovers nothing. A copy wing still
@@ -249,7 +298,7 @@ def main() -> int:
                  t_the_squash_row_honours_area, t_build_re_bakes_from_the_recorded_source,
                  t_the_baked_row_reads_the_shipped_frames, t_a_facing_it_cannot_read_is_unmeasured,
                  t_keep_pale_keeps_the_belly_in_the_plate, t_a_wing_layer_carrying_belly_is_red,
-                 t_a_copy_wing_leaves_the_plate_whole):
+                 t_a_wing_source_turns_the_whole_wing, t_a_copy_wing_leaves_the_plate_whole):
         with tempfile.TemporaryDirectory() as d:
             errs = test(Path(d))
         print(("FAIL " if errs else "ok   ") + test.__name__ + "".join("\n     " + e for e in errs))
