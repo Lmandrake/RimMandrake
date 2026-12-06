@@ -1,6 +1,6 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":24095,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070} body_sha256=88de3f12a64f2bce1bec75ac69368c3b6469a201954ddfda003f88e5ca049f06 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":24436,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070} body_sha256=8e1125ccab7ca23f2af13e3d8e530f31ca2582cf5c4c94b49ec9f7cbdbf9040e -->
 # Ignition — mod ledger packet
-version 0.2.0 · stage passed · 229 events in 14 shards · reducer 1
+version 0.2.0 · stage offline_build · 230 events in 14 shards · reducer 1
 holder lease run-1796485351, token 16, last active 2026-12-05T15:55:29Z
 holder session 1fd6ca5c-c132-4303-9e83-af19be18be34, context 130471 of ceiling 400000
 
@@ -109,6 +109,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 229 events (views/history.md; never read whole)
+- the full history: 230 events (views/history.md; never read whole)
 
-cursor: t=2026-12-06T08:44:13Z.1796546653725227319 (modledger.py since --mod Ignition t=2026-12-06T08:44:13Z.1796546653725227319 prints what changed after this packet)
+cursor: t=2026-12-06T10:04:45Z.1796551485426747435 (modledger.py since --mod Ignition t=2026-12-06T10:04:45Z.1796551485426747435 prints what changed after this packet)

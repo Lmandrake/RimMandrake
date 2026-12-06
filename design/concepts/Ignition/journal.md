@@ -2,12 +2,12 @@
 
 ## The mod as it stands
 
-- **Stage now:** Stage 2, preflight, since 2026-12-06 12:44 AM PST (`version/stage_record.json`).
+- **Stage now:** Stage 3, offline build, since 2026-12-06 2:04 AM PST (`version/stage_record.json`).
 - **Version:** 0.1.0, first version under Evidence-for-Ask.
 - **Bars:** See [the player sheet](sheet.md) and [the test table](version/test_table.md).
 - **Open questions for him:** None. The December scope is his ruling. The record names the delegated root,
   flagship, ash implementation, local fire weather and the black-ground retreat decision.
-- **Waiting on:** his next scope decision
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 2:04 AM PST).
 
 ## History
 
@@ -151,4 +151,13 @@ gate signed the unchanged tree and sheet, and the launcher accepted Lock.
 - The 0.1.0 record (at Version passed (Passed)) is kept as `version/stage_record_0.1.0.json`.
 - Its numbered evidence (6 cycle, visit and arrival paths) is set aside in `version/previous/0.1.0`: `version/blind_challenge/cycle_1`, `version/in_game/early_rows.jsonl`, `version/in_game/visit_1`, `version/in_game/visit_2`, `version/in_game/visit_3`, `version/walk_brief/arrival_1.md`.
 - Was, "Stage now": - **Stage now:** Version passed on his word, since 2026-12-05 11:10 AM PST (`version/stage_record.json`).
+- Record: `version/stage_record.json`.
+
+### 2026-12-06 2:04 AM PST, stage change: Preflight (Stage 2) to Offline build (Stage 3) (by RUNNER)
+
+- Why: preflight routes all 16 remaining refusals to offline build
+- Checks passed: order, by, version, hold, preflight_record.
+- Program exit: True
+- Was, "Stage now": - **Stage now:** Stage 2, preflight, since 2026-12-06 12:44 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** his next scope decision
 - Record: `version/stage_record.json`.
