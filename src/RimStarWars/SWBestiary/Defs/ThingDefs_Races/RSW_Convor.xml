@@ -182,7 +182,8 @@
     <flyingAnimationFramePathPrefixFemale>swanimals/Convor/Convor_f_Flying_</flyingAnimationFramePathPrefixFemale>
     <flyingAnimationFrameCount>4</flyingAnimationFrameCount>
     <flyingAnimationTicksPerFrame>4</flyingAnimationTicksPerFrame>
-    <flyingAnimationDrawSize>1.0</flyingAnimationDrawSize>
+    <!-- adult drawSize 1.25 x flight canvas 304 / ground canvas 256 -->
+    <flyingAnimationDrawSize>1.48</flyingAnimationDrawSize>
     <flyingAnimationDrawSizeIsMultiplier>false</flyingAnimationDrawSizeIsMultiplier>
     <flyingAnimationInheritColors>false</flyingAnimationInheritColors>
     <labelMale>convor coco</labelMale>

@@ -203,7 +203,8 @@
     <flyingAnimationFramePathPrefixFemale>swanimals/PekoPeko/PekoPeko_f_Flying_</flyingAnimationFramePathPrefixFemale>
     <flyingAnimationFrameCount>4</flyingAnimationFrameCount>
     <flyingAnimationTicksPerFrame>10</flyingAnimationTicksPerFrame>
-    <flyingAnimationDrawSize>3.33</flyingAnimationDrawSize>
+    <!-- adult drawSize 3.5 x flight canvas 536 / ground canvas 512 -->
+    <flyingAnimationDrawSize>3.66</flyingAnimationDrawSize>
     <flyingAnimationDrawSizeIsMultiplier>false</flyingAnimationDrawSizeIsMultiplier>
     <flyingAnimationInheritColors>false</flyingAnimationInheritColors>
     <lifeStages>

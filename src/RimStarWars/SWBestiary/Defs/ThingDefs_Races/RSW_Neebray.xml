@@ -155,7 +155,8 @@
     <flyingAnimationFramePathPrefix>swanimals/Neebray/Neebray_Flying_</flyingAnimationFramePathPrefix>
     <flyingAnimationFrameCount>4</flyingAnimationFrameCount>
     <flyingAnimationTicksPerFrame>4</flyingAnimationTicksPerFrame>
-    <flyingAnimationDrawSize>1.0</flyingAnimationDrawSize>
+    <!-- adult drawSize 0.75 x flight canvas 296 / ground canvas 256 -->
+    <flyingAnimationDrawSize>0.87</flyingAnimationDrawSize>
     <flyingAnimationDrawSizeIsMultiplier>false</flyingAnimationDrawSizeIsMultiplier>
     <flyingAnimationInheritColors>false</flyingAnimationInheritColors>
     <lifeStages>

@@ -216,3 +216,20 @@ ground pictures wait for his pick.
 Open, found while building the pick images: the PekoPeko male side flight frame 1 that ships today is a painted bird,
 and frames 2 to 4 are the cartoon.
 
+
+## His pick of round 2, installed (2026-12-06)
+
+His words, about 1:00 PM PST: "All convor round 2 are superior, accept. PekoPeko round2 superior, accept. Neebray round
+2 accept."
+
+Installed with `art install`: the 48 round 2 flight frames (Convor male and female, Neebray, PekoPeko male) and the
+Neebray and PekoPeko male ground pictures (side, front, rear). Nothing of them has been seen in the game; his look at
+the wingbeat in the game is still owed.
+
+`flyingAnimationDrawSize` is now adult ground drawSize x flight canvas / ground canvas: Neebray 0.87 (was 1.0), Convor
+1.48 (was 1.0), PekoPeko 3.66 (was 3.33; the female flies under the same number).
+
+That rule keeps the body size at take-off for the Neebray only. The Convor and PekoPeko flight pictures draw the body
+smaller than their ground pictures (by eye, about 1/2 for the Convor and 3/5 for the PekoPeko male), so both look
+smaller in the air than on the ground. If he wants the body to keep its size, the numbers are about 3.0 (Convor) and
+about 6 (PekoPeko).
