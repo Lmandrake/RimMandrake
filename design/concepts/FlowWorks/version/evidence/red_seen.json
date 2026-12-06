@@ -390,15 +390,15 @@
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
  "T_PIPE_PIT_ROUTE_OFFLINE": {
-  "at": "2026-12-06T09:02:30Z",
+  "at": "2026-12-06T12:14:15Z",
   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PipeAtPit*",
   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
-  "last": "runs whose pipe view misses a hidden square or outlines a shown one: worst 4206 over limit 0 in 10368 cases; first: B 1, depths [2,0,0,0] on True: view [0,1,2,3]",
-  "patch": "--- a/src/RimMandrake/FlowWorks/Source/Machinery/RM_BuriedPipeMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Machinery/RM_BuriedPipeMath.cs\n@@ -34,7 +34,7 @@\n \t\tpublic const int WorkToBuild = SurfacePipeWork + (int)(TrenchWidthSquares * BuryNotches * RM_DigDepthMath.WorkPerNotch + 0.5);\n \n \t\t/// <summary>p = max(d, B): where the pipe lies, notches below the ground. A cut past it lowers it to the cut's floor.</summary>\n-\t\tpublic static int Height(int dug, int bury) => Math.Max(dug, bury);\n+\t\tpublic static int Height(int dug, int bury) => bury;   // PLANTED: pipe keeps its old bury height after a deeper cut\n \n \t\t/// <summary>Drawn: the cut has reached the pipe (its height is the floor's). With the switch off every built buried pipe draws\n \t\t/// plainly, so the player can see, find and remove it.</summary>\n",
+  "last": "floor, riser, span, dig-deeper and fill-back sweep: worst 408 over limit 0 in 98 cases; first: w=3 d=1 ew=True: expected 2 risers (down & up), got 0",
+  "patch": "--- a/src/RimMandrake/FlowWorks/Source/Machinery/RM_PipeAtPitMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Machinery/RM_PipeAtPitMath.cs\n@@ -71,7 +71,7 @@ namespace RimMandrake.FlowWorks.Machinery\n \t\tpublic const int RedrawRadius = SpanMax + 1;\n \n \t\t/// <summary>One height function p = max(d, B) in notches below ground.</summary>\n-\t\tpublic static int Height(int dugNotches, int buryNotches) => RM_BuriedPipeMath.Height(dugNotches, buryNotches);\n+\t\tpublic static int Height(int dugNotches, int buryNotches) => buryNotches;   // PLANTED: pipe keeps old height instead of following deeper cut\n \n \t\t/// <summary>Whether the pipe is drawn on the map at this square (d >= B, or buried-pipe hiding is off).</summary>\n \t\tpublic static bool Seen(int dugNotches, int buryNotches, bool buriedOn) => RM_BuriedPipeMath.Seen(dugNotches, buryNotches, buriedOn);\n",
   "patch_files": [
-   "src/RimMandrake/FlowWorks/Source/Machinery/RM_BuriedPipeMath.cs"
+   "src/RimMandrake/FlowWorks/Source/Machinery/RM_PipeAtPitMath.cs"
   ],
-  "patch_sha": "bc9bdb37cb9734e5",
+  "patch_sha": "06fb3855e2d8e5ae",
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },

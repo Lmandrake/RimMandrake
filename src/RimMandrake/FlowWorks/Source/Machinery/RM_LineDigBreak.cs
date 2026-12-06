@@ -40,6 +40,10 @@ namespace RimMandrake.FlowWorks.Machinery
 				if (!t.Destroyed)
 				{
 					LineKind? k = KindOfBuilt(t);
+					if (k != null && !RM_PipeAtPitMath.BreaksOnDig(k.Value, RM_MachinerySettings.pipeFollowsPitEnabled))
+					{
+						continue;   // pipe_follows_pit_floor_and_wall (0.2.0): rigid pipe lowers onto the cut floor instead of breaking
+					}
 					if (k != null && RM_LineDigBreakMath.KilledOnDig(k.Value))
 					{
 						t.Destroy(DestroyMode.KillFinalize);   // phase 4: a pipe pole that loses its ground drops its spans

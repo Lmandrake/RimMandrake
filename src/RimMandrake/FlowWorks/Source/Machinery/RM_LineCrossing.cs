@@ -94,7 +94,7 @@ namespace RimMandrake.FlowWorks.Machinery
 				{
 					continue;
 				}
-				string why = RM_LineCrossingMath.RefusalReason(kind.Value, SurfaceAt(map, c));
+				string why = RM_PipeAtPitMath.PlacementRefusal(kind.Value, SurfaceAt(map, c), RM_MachinerySettings.pipeFollowsPitEnabled);
 				if (why != null)
 				{
 					return why;

@@ -108,6 +108,10 @@ namespace RimMandrake.FlowWorks.Machinery
 		/// view draws nothing; they keep carrying liquid either way (the net never reads this switch).</summary>
 		public static bool buriedPipeEnabled = true;
 
+		/// <summary>pipe_follows_pit_floor_and_wall (0.2.0): a rigid pipe laid across a dug pit follows the walls and floor
+		/// and survives later digs and fills while staying connected. Off: falls back to 0.1.0 solid-ground-only refusal.</summary>
+		public static bool pipeFollowsPitEnabled = true;
+
 		private static List<string> disabledMachines = new List<string>();
 
 		// Shipped value of every public static bool/float/int/string setting above, read from the field initialisers.
@@ -183,6 +187,7 @@ namespace RimMandrake.FlowWorks.Machinery
 			Scribe_Values.Look(ref lineCrossingRulesEnabled, "lineCrossingRulesEnabled", true);
 			Scribe_Values.Look(ref pipePolesEnabled, "pipePolesEnabled", true);
 			Scribe_Values.Look(ref buriedPipeEnabled, "buriedPipeEnabled", true);
+			Scribe_Values.Look(ref pipeFollowsPitEnabled, "pipeFollowsPitEnabled", true);
 			Scribe_Values.Look(ref pipePoleMaxSpan, "pipePoleMaxSpan", 12f);
 			Scribe_Values.Look(ref pipePoleSag, "pipePoleSag", 0.02f);
 			Scribe_Values.Look(ref litresPerFilth, "litresPerFilth", 400);
@@ -308,6 +313,13 @@ namespace RimMandrake.FlowWorks.Machinery
 			if (buriedPipeEnabled != buriedWas)
 			{
 				RM_BuriedPipe.RedrawAll();
+			}
+			bool pipeFollowWas = pipeFollowsPitEnabled;
+			list.CheckboxLabeled("Pipes follow dug pit walls and floors", ref pipeFollowsPitEnabled,
+				"On: rigid pipes laid across a dug pit follow the near wall, floor and far wall and stay connected through later digs and fills (decks and covers still refuse rigid pipe). Off: rigid pipes require solid ground.");
+			if (pipeFollowsPitEnabled != pipeFollowWas)
+			{
+				RM_PipeAtPit.RedrawAll();
 			}
 			bool linksWas = pipeLinksIntoMachines, fitWas = joinFittings, underWas = pipesUnderToCentre, varWas = pipeStraightVariants;
 			list.CheckboxLabeled("Pipes run right up to the tanks and machines they join (art only)", ref pipeLinksIntoMachines,

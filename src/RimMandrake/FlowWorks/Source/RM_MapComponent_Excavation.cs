@@ -1769,6 +1769,8 @@ namespace RimMandrake.FlowWorks
 			Machinery.RM_LineDigBreak.OnDigCommitted(map, c, before, d);
 			// buried_pipe_shows_and_exposes: a cut that reaches a buried pipe shows it on the cut's floor (it never breaks)
 			Machinery.RM_BuriedPipe.OnDepthChanged(map, c, before, d);
+			// pipe_follows_pit_floor_and_wall: re-mesh nearby pipes when the cut depth changes
+			Machinery.RM_PipeAtPit.OnDepthChanged(map, c, before, d);
 			return d;
 		}
 
@@ -1856,6 +1858,8 @@ namespace RimMandrake.FlowWorks
 			SectionLayer_RMExcavationWalls.RedrawStep(map, c);
 			// buried_pipe_shows_and_exposes: a fill back above a buried pipe hides it again
 			Machinery.RM_BuriedPipe.OnDepthChanged(map, c, d, newD);
+			// pipe_follows_pit_floor_and_wall: re-mesh nearby pipes when the cut fills back in
+			Machinery.RM_PipeAtPit.OnDepthChanged(map, c, d, newD);
 			// PHASE 5. A cell raised out of SUPERDEEP stops being a trap: the
 			// grid byte drops and the trap rule stops applying on the next read.
 			// Nobody is in a container, so nobody needs dropping out. PIT_DEPTH_WIDEN: only the fill that crosses back above
