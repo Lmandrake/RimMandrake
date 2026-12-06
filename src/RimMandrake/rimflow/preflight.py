@@ -30,6 +30,8 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import rerun_relation as RR            # noqa: E402  (_clean: a declared path as the relation reads it)
 import tests_name_their_part as TN     # noqa: E402  (whole_kind, suite_command: the whole-unit rule)
+sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+import time_budget                     # noqa: E402  (CALL_S: the shared hang guard of one call)
 
 PROGRAM = "src/RimMandrake/rimflow/preflight.py"
 STAGES = {"2": 0, "3": 1, "4-5": 2, "6": 3, "8": 4}
@@ -285,7 +287,8 @@ def preflight(root, mod, run_tests=True, runner=run_command):
             pins = re.findall(r"\|\s*`(%s/[\w./-]+)`\s*\|\s*`([0-9a-f]{40})`" % re.escape(con), fh.read())
         for path, blob in pins:
             p = os.path.join(root, path)
-            now = subprocess.run(["git", "hash-object", p], capture_output=True, text=True, timeout=60).stdout.strip() \
+            now = subprocess.run(["git", "hash-object", p], capture_output=True, text=True,
+                                 timeout=time_budget.CALL_S).stdout.strip() \
                 if os.path.exists(p) else "absent"
             if now != blob:
                 f.append((path, "blob %s, pinned %s" % (now[:12], blob[:12]), "re-pin it in bars.md (an amendment "
