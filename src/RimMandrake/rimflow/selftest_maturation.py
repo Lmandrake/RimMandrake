@@ -548,15 +548,16 @@ def main():
                 raise OSError("journal write failed (selftest)")
             return real_write(r, m, p, text)
         M.write_text = failing_j
+        raised = False
         try:
             M.advance(root, "Pyrelands", "blind_challenge", by="BENCH", why="a journal write that fails", conductor="selftest: one more")
         except OSError:
-            pass
+            raised = True
         finally:
             M.write_text = real_write
-        ok(read(root, "Pyrelands", M.RECORD) == rbefore and read(root, "Pyrelands", "journal.md") == jbefore
+        ok(raised and read(root, "Pyrelands", M.RECORD) == rbefore and read(root, "Pyrelands", "journal.md") == jbefore
            and calls_[:2] == [M.RECORD, "journal.md"],
-           "the record is written first; a failed journal write puts the record back (%s)" % calls_[:3])
+           "a failed journal write raises after restoring the record (%s)" % calls_[:3])
         # RIMMANDRAKE_FINISH_ROLLBACK_WHEN_A_RESTORE_WRITE_FAILS: a put-back that fails does not stop the others, and
         # the error names every file left unrestored
         rec_ = M.load(root, "Pyrelands")
