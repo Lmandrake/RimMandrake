@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796581241.442036,
+ "last_act_at": 1796582815.282875,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -125,10 +125,10 @@
    "store": true
   }
  },
- "rev": 728,
+ "rev": 730,
  "schema": 1,
- "sent_at": 1796581296.2271278,
- "sent_at_utc": "2026-12-06T18:21:36Z",
+ "sent_at": 1796583096.595073,
+ "sent_at_utc": "2026-12-06T18:51:36Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -794,6 +794,16 @@
    "scope": "mod:Stillsand",
    "until": null,
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
+  },
+  {
+   "act": "ct_000730",
+   "at_pacific": "2026-12-06 10:46:55 AM PST",
+   "date": "2026-12-06",
+   "layer": "control",
+   "said": "lukas account about to deplete. You've got to find a way to use less Claude.",
+   "scope": "role:Designer",
+   "until": null,
+   "why": "lukas has 9% of its week left with 76 h to its reset, and the Designer is over its day (4.3 M weighted used, 4 M more for this run, cap 8 M); Machine Looks is not waited on: it is off for builds. Resume after the switch to steven or the reset. Undo: ./pipe on role:Designer"
   }
  ]
 }
