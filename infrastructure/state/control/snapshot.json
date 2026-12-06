@@ -10,7 +10,7 @@
   "UtilityCreatures"
  ],
  "all_switches": [],
- "last_act_at": 1796543698.3458235,
+ "last_act_at": 1796545264.2851334,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -19,6 +19,22 @@
    "date": "2026-12-05",
    "mod": "ColdStorage",
    "said": "his word of 2026-11-20: Cold Storage is too small to be a mod alone and is something for later; it stays off until he says whether it advances alone, folds into Cuisine, or stays parked. The readiness list of 2026-12-05 (092da40328) reads NOT READY on this one point only"
+  },
+  "DirectSun": {
+   "act": "ct_000681",
+   "at_pacific": "2026-12-06 12:12:34 AM PST",
+   "control": true,
+   "date": "2026-12-06",
+   "mod": "DirectSun",
+   "said": "his order of 12:05 AM PST 2026-12-06: the DirectSun build moves to Gemini, so the tick starts no Claude builder on it. Undo: ./pipe on DirectSun"
+  },
+  "FlowWorks": {
+   "act": "ct_000685",
+   "at_pacific": "2026-12-06 12:19:44 AM PST",
+   "control": true,
+   "date": "2026-12-06",
+   "mod": "FlowWorks",
+   "said": "his order of 12:05 AM PST 2026-12-06: the FlowWorks build moves to Gemini, so the tick starts no Claude builder on it. Undo: ./pipe on FlowWorks"
   },
   "MachineLooks": {
    "act": "ct_000665",
@@ -106,10 +122,10 @@
    "store": true
   }
  },
- "rev": 678,
+ "rev": 686,
  "schema": 1,
- "sent_at": 1796544389.2127886,
- "sent_at_utc": "2026-12-06T08:06:29Z",
+ "sent_at": 1796545289.4499235,
+ "sent_at_utc": "2026-12-06T08:21:29Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -673,6 +689,16 @@
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
   },
   {
+   "act": "ct_000681",
+   "at_pacific": "2026-12-06 12:12:34 AM PST",
+   "date": "2026-12-06",
+   "layer": "control",
+   "said": null,
+   "scope": "mod:DirectSun",
+   "until": null,
+   "why": "his order of 12:05 AM PST 2026-12-06: the DirectSun build moves to Gemini, so the tick starts no Claude builder on it. Undo: ./pipe on DirectSun"
+  },
+  {
    "act": "ct_000003",
    "at_pacific": "2026-11-18 11:56:47 AM PST",
    "date": "2026-11-16",
@@ -681,6 +707,16 @@
    "scope": "mod:FeverWood",
    "until": null,
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
+  },
+  {
+   "act": "ct_000685",
+   "at_pacific": "2026-12-06 12:19:44 AM PST",
+   "date": "2026-12-06",
+   "layer": "control",
+   "said": null,
+   "scope": "mod:FlowWorks",
+   "until": null,
+   "why": "his order of 12:05 AM PST 2026-12-06: the FlowWorks build moves to Gemini, so the tick starts no Claude builder on it. Undo: ./pipe on FlowWorks"
   },
   {
    "act": "ct_000004",
