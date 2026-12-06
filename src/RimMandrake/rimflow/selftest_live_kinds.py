@@ -310,9 +310,10 @@ def t_a_spoiled_fail_is_no_refused_bar():
         errs = []
         runs, rr = RES.read_ingame(root, MOD, table(**c1), None, errs)
         return rr[0]["refused"], sorted(r["result"] for r in runs if r["test"] == "c1")
-    return (rounds([row("c1", "FAIL")]) == ({"b_one": ["c1 FAIL"]}, ["FAIL"]) and rounds([env("FAIL")]) == ({}, [])
+    forbidden = rounds([o(LK.APPARATUS, "UNMEASURED", forbidden=["a pawn lost"])])
+    return (forbidden == ({"b_one": ["c1 FAIL"]}, ["FAIL"]) and rounds([row("c1", "FAIL")]) == ({"b_one": ["c1 FAIL"]}, ["FAIL"]) and rounds([env("FAIL")]) == ({}, [])
             and rounds([miss()], **XY) == ({}, []) and rounds([env(forbidden=["a pawn lost"])])[0] != {}), (
-        rounds([row("c1", "FAIL")]), rounds([env("FAIL")]))
+        forbidden, rounds([row("c1", "FAIL")]), rounds([env("FAIL")]))
 
 
 def t_briefs_name_the_fields():

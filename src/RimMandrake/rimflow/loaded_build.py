@@ -81,10 +81,11 @@ def _any_holds(paths, mvid):
     return True if True in got else (None if None in got else False)
 
 
-def judge(reply, pid, deployed, source, expected_ids=None, expected_game=None, part=None):
+def judge(reply, pid, deployed, source, expected_ids=None, expected_game=None, part=None, home_path=None):
     """reply: jawa/running_mods' reply. pid: the packageId that carries the mod. deployed, source: {name: [paths]} or None
     (could not read). expected_ids: the list the run meant, None = could not be read. expected_game: a bridge key, None =
     not asked. part: for a member composed into another mod, only its own DLLs are judged.
+    home_path: the composed home's deployed path relative to the Mods directory.
     -> {verdict, why[], assemblies[], game, tick, fingerprint, count}"""
     res = {"verdict": BLIND, "why": [], "assemblies": [], "game": None, "tick": None, "fingerprint": None, "count": None}
     found = []                                            # (verdict, why)
@@ -132,8 +133,20 @@ def judge(reply, pid, deployed, source, expected_ids=None, expected_game=None, p
     if not names:
         found.append((NO_ASM, "%s ships no DLL: its loaded code cannot be identified" % (part or pid)))
     by_file = {}
+    foreign = row.get("state") == "FOREIGN_COPY"
+    if home_path:
+        carrier, relative = home_path.replace("\\", "/").split("/", 1)
+        receipt_folder = str(row.get("folder") or "").replace("\\", "/").rstrip("/")
+        home_prefix = ((receipt_folder or "/" + carrier) + "/" + relative + "/").lower()
     for a in row.get("assemblies") or []:
-        by_file.setdefault(_file_name(a.get("location")), []).append(a)
+        location = str(a.get("location") or "").replace("\\", "/")
+        named_foreign = foreign and (a.get("name") or "?") in str(row.get("why"))
+        if home_path and not named_foreign:
+            location_key = location.lower()
+            in_home = location_key.startswith(home_prefix) if receipt_folder else home_prefix in location_key
+            if not in_home:
+                continue
+        by_file.setdefault(_file_name(location), []).append(a)
     for n in names:
         rows = by_file.get(n) or []
         if not rows:
@@ -144,7 +157,7 @@ def judge(reply, pid, deployed, source, expected_ids=None, expected_game=None, p
             dep = _any_holds(deployed.get(n, []), a.get("mvid")) if n in deployed else False
             src = _any_holds(source.get(n, []), a.get("mvid")) if n in source else False
             v, why = MATCH, None
-            if row.get("state") == "FOREIGN_COPY" and (a.get("name") or "?") in str(row.get("why")):
+            if foreign and (a.get("name") or "?") in str(row.get("why")):
                 v, why = FOREIGN, row.get("why")
             elif dep is False or src is False:
                 v = WRONG_BUILD
@@ -201,7 +214,7 @@ def loaded(root, mod, reply, mods_dir=None, config=None, scan=None, expected_gam
         ids = here if not bad else None
     homes = B.home_folders(root, mod, mods_dir)
     if homes is not None:
-        out = _judge_homes(reply, root, mod, homes, ids, expected_game)
+        out = _judge_homes(reply, root, mod, homes, ids, expected_game, mods_dir)
     else:
         pid, folder, member = B.member_folder(root, mod, mods_dir)
         out = judge(reply, pid, dlls(folder), dlls(B._mod_src_dir(root, mod)), ids, expected_game, mod if member else None)
@@ -217,27 +230,22 @@ def _has_project(folder):
     return False
 
 
-def _judge_homes(reply, root, mod, homes, ids, expected_game):
+def _judge_homes(reply, root, mod, homes, ids, expected_game, mods_dir):
     """A mod built inside other mods' folders (code_home.json): its DLLs are the DLLs of each home that has a C# project,
     judged in the package that carries that home (a member of Baroque Biomes in its own part of that folder); the first
     fault, else could-not-look, else no-assembly, outranks a match, as in judge(). No home with a project: NO_ASSEMBLY
     (item RIMMANDRAKE_READ_HOMED_MOD_IN_JUDGE_ROOM_DEPLOY)."""
-    groups = {}
-    for h in homes:
-        if not _has_project(os.path.join(root, *h["folder"].split("/"))):
+    reads = []
+    for h in sorted(homes, key=lambda h: str(h["pid"])):
+        src = os.path.join(root, *h["folder"].split("/"))
+        if not _has_project(src):
             continue
-        g = groups.setdefault(h["pid"], {"dep": {}, "src": {}, "member": False})
-        g["member"] |= bool(h["member"])
-        for k, got in (("dep", dlls(h["deployed"])), ("src", dlls(os.path.join(root, *h["folder"].split("/"))))):
-            if got is None or g[k] is None:
-                g[k] = None
-            else:
-                for n, paths in got.items():
-                    g[k].setdefault(n, []).extend(paths)
-    if not groups:
+        dep = h["deployed"]
+        home_path = os.path.relpath(dep, mods_dir) if dep and h["member"] else None
+        reads.append(judge(reply, h["pid"], dlls(dep), dlls(src), ids, expected_game,
+                           mod if h["member"] else None, home_path))
+    if not reads:
         return judge(reply, homes[0]["pid"], {}, {}, ids, expected_game, mod)
-    reads = [judge(reply, pid, g["dep"], g["src"], ids, expected_game, mod if g["member"] else None)
-             for pid, g in sorted(groups.items(), key=lambda kv: str(kv[0]))]
     out = dict(reads[0])
     out["verdict"] = next((v for v in FAULTS + (BLIND, NO_ASM) if any(r["verdict"] == v for r in reads)), MATCH)
     out["why"] = list(dict.fromkeys(w for r in reads for w in r["why"]))

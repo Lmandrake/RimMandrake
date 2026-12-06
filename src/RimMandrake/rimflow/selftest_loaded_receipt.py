@@ -234,10 +234,35 @@ def t_a_homed_mod_is_judged_on_the_dlls_of_each_home():
     try:
         good = LB.loaded(root, "Homed", receipt(b_id), mods_dir=mods, config=cfg)
         bad = LB.loaded(root, "Homed", receipt(BAD), mods_dir=mods, config=cfg)
+        compose = os.path.join(src, "Biomes.compose.json")
+        with open(compose, encoding="utf-8") as f:
+            manifest = json.load(f)
+        manifest["entries"].append({"key": "HomeC", "source": "HomeC", "group": "engine", "wave": 2})
+        write(compose, json.dumps(manifest).encode())
+        write(os.path.join(src, "HomeC", "Source", "HomeC.csproj"), b"<Project/>")
+        c_id = uuid.uuid4()
+        write(os.path.join(src, "HomeC", "Assemblies", "HomeB.dll"), dll_bytes(c_id))
+        write(os.path.join(mods, "RimMandrake.Biomes", "Biomes", "_Kits", "HomeC", "Assemblies", "HomeB.dll"),
+              dll_bytes(c_id))
+        duplicate = receipt(b_id)
+        carrier = duplicate["loaded"]["mods"][1]
+        carrier.update(folder=r"C:\Mods\RimMandrake.Biomes", state="DLL_NOT_LOADED",
+                       why="HomeC's HomeB.dll is not loaded")
+        missing = LB.loaded(root, "Homed", duplicate, mods_dir=mods, config=cfg)
+        first = carrier["assemblies"][0]
+        carrier["assemblies"].append(dict(first, location=first["location"].replace("HomeB\\Assemblies", "HomeC\\Assemblies"),
+                                          mvid=str(c_id)))
+        carrier.update(state="LOADED", why=None)
+        both = LB.loaded(root, "Homed", duplicate, mods_dir=mods, config=cfg)
+        carrier["assemblies"][1]["mvid"] = str(b_id)
+        stale = LB.loaded(root, "Homed", duplicate, mods_dir=mods, config=cfg)
     finally:
         B._installed_only = inst
     dl = sorted(x["dll"] for x in good["assemblies"])
-    return say(good["verdict"] == LB.MATCH and dl == ["homea.dll", "homeb.dll"] and bad["verdict"] == LB.WRONG_BUILD
+    separate = say((missing["verdict"], both["verdict"], stale["verdict"]) == (LB.NOT_LOADED, LB.MATCH, LB.WRONG_BUILD),
+                   "same-named DLLs in two homes each need their own load and MVID: %s, %s, %s"
+                   % (missing["verdict"], both["verdict"], stale["verdict"]))
+    return separate & say(good["verdict"] == LB.MATCH and dl == ["homea.dll", "homeb.dll"] and bad["verdict"] == LB.WRONG_BUILD
                and "homeb.dll" in " ".join(bad["why"]),
                "a homed mod is judged on the DLLs of each home with a C# project, each in its package: %s %s; %s %s"
                % (good["verdict"], dl, bad["verdict"], bad["why"]))
