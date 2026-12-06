@@ -59,7 +59,7 @@
    "east"
   ],
   "rimflow_item_id": "RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM",
-  "target_def": "RSW_RakatanStasis",
+  "target_def": "RSW_RakatanStasisCasket_Wrecked",
   "target_texpath": "Things/Building/Rakatan/RSW_RakatanStasisCasket",
   "install_to": "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisCasket_{facing}.png",
   "canon_reference": "/mnt/d/ClaudeWork/rimmandrake/artstore/98/982092f0aa60e763df741dca04a4daaa79daf723e4683635554f41952a5c1a3b.png",
