@@ -2067,3 +2067,10 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi WSL. `./sync` (RC=0, synced to 5e56c088e), open Kind 1 ticket list (RC=0, 1 open: `RIMMANDRAKE_READ_FIX_EEA60B2D96_WITH_FRESH_EYES`), brief print (RC=0), `fresh_reader.py holds` (RC=1, DIRTY), open Kind 2 list (RC=0, 1 open: `RIMMANDRAKE_REVIEW_FINISH_LANDING_COMMAND_FRESH`), `code_review_status.py check src/RimMandrake/Utils/game_watcher.py` (RC=0, CLEAN 10 of 10), `./publish --help` (RC=0), and `gemini_scan_census.py --list` (`RESULT: 1765 left of 2173 matched`) all ran cleanly.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL Linux; all preflight commands ran cleanly)
+
+## RIMMANDRAKE_READ_FIX_EEA60B2D96_WITH_FRESH_EYES   Sat Dec  5 18:28:32 PST 2026
+- files: src/RimMandrake/FlowWorks/selftest_flowworks_pit_draw_census.py
+- result: CLEAN
+- what: Read `selftest_flowworks_pit_draw_census.py` whole against FlowWorks' locked bars (`inv_pits`, `pit_reads_as_hole`, `no_snared_standing`) and `test_table.json` row `PY_FLOWWORKS_PIT_DRAW_CENSUS`. Verified all 40 C# draw sites classified (0 unclassified, 0 stale), 26 route pins and 3 absent pins passing, all 5 built-in can-fail plants (including ghost bubble `[255]*6 + [64]*94` mean alpha ~0.30 < `BUBBLE_MEAN_ALPHA_FLOOR` 0.37) going red, and verified the real `HEAD` PNG blobs via `git show` (`RM_VentBubble.png` mean_a=0.4532 max_a=255, `RM_SunkVent.png` center_a=242 corners=0 bright=35, `RM_VentFroth.png` present). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: main (with this log entry)
+- machine: sparse checkout excludes `*.png`, so running the script directly failed only on missing `RM_VentBubble.png` on disk; verified all three PNGs directly from git `HEAD`.
