@@ -11,7 +11,7 @@ arguments why/where/whynot."*
 **Split along the line an electrician would draw.** Gimme Some Slack (GSS) keeps the electrical *installation*: the
 wires, switches, poles and the light fixtures on them (pole lamps, the standing lamp it already styles, and now the
 wall lamp). A **new RimMandrake mod, "RimMandrake: Machine Looks"** (`mandrake.rm.machinelooks`, folder
-`src/RimMandrake/MachineLooks/`, namespace `RimMandrake.MachineLooks`, prefix `RM_`), takes the *appliances*: battery,
+`src/RimMandrake/MachineLooks/`, namespace `RimMandrake.MachineLooks`, prefix `RM_`), takes the *appliances*:
 heater, cooler, benches, research benches, turrets, televisions, generators and solar panels. Both offer the same four
 looks (Scrapper, Industrial, Modern, Futuristic) through the shared picker core and the same look icons.
 
@@ -112,8 +112,8 @@ The full per-def line for every group, including every DLC def, is in `power_cen
 ### C. Split by installation vs appliance (the pick)
 
 As B, except GSS also takes the **wall lamp** (and later the sun lamp and flood light if he wants them styled), so all
-light fixtures sit with the poles and lamp masts that already carry looks. Machine Looks takes the battery and every
-appliance. GSS's share is a Divergent addition for its next version (0.2.0); 0.1.0's bars do not move.
+light fixtures sit with the poles and lamp masts that already carry looks. Machine Looks takes every
+appliance (the battery went back to GSS, below). GSS's share is a Divergent addition for its next version (0.2.0); 0.1.0's bars do not move.
 
 ### D. Widen an existing generic mod
 
@@ -128,11 +128,12 @@ GPT (through `gpt_consult.py`, 2026-11-20) was given the facts and the four opti
 pick. **Its blind pick was B**, with the standing lamp grandfathered in GSS. It found C defensible ("its strongest
 defence is continuity") but would move the battery and wall lamp to the new mod, because "electrical topology is a poor
 boundary for ownership of artwork". That argument moved the **battery** out of GSS in this pick (the first draft had
-it in GSS because it conducts power). It did not move the wall lamp, for the lighting reason in the Decision. It added
+it in GSS because it conducts power). His order of 2026-11-20 then put it back: the battery's four looks shipped in
+GSS 0.2.0 on 2026-11-24 and follow its run, as the standing lamp does; Machine Looks owns only its charge gauge. It did not move the wall lamp, for the lighting reason in the Decision. It added
 three points this design adopts:
 
-1. **Run traversal and repaint are separate rules.** A battery conducting power does not make it a run member for
-   "Restyle this run". Machine Looks never changes vanilla power behaviour.
+1. **Run traversal and repaint are separate rules.** A machine of Machine Looks conducting power does not make it a run
+   member for "Restyle this run" (the battery, now GSS's, is a run member there). Machine Looks never changes vanilla power behaviour.
 2. **Turrets need an early prototype** of the top graphic before their art is commissioned; a styled base alone does
    not deliver the look.
 3. **Removing a mod mid-save leaves style defNames the save cannot resolve.** Keep every `ThingStyleDef` defName stable,
@@ -149,8 +150,10 @@ facings; each turret counts one more for its gun top), so about 252 pictures for
 
 What it takes, in order:
 
-1. Create Machine Looks through the Maturation Pipeline (Design Version 0.1.0), with the battery as its first def: the
-   battery's art from this item is ready for it.
+1. Create Machine Looks through the Maturation Pipeline (Design Version 0.1.0). The battery is not its def: on his order
+   of 2026-11-20 the battery's four looks shipped in Gimme Some Slack 0.2.0 (2026-11-24), where the battery follows its
+   run. Machine Looks owns the battery's charge gauge only (his words of 2026-12-04; `design/concepts/MachineLooks/record.json`
+   decisions `d_battery_stays_gss`, `d_indicator_contract_here`).
 2. The code skeleton once: settings, the picker as a third consumer, a `CompStyleable` patch per def that lacks it,
    one `ThingStyleDef` per def per look (`<Def>_<Look>`, as GSS does), the ideoligion-style rule.
 3. Art per group, at 128 px per cell (`drawSize x 128`), one look family at a time, each judged before install.
@@ -165,8 +168,7 @@ See `commissions.md` in this folder for what was rendered, judged and installed,
 
 ## For Mandrake
 
-- **Where:** the wires, switches, poles and the lights on them stay in **Gimme Some Slack**. The machines (battery,
-  heater, cooler, benches, research benches, turrets, televisions, generators, solar panels) go in a **new mod,
+- **Where:** the wires, switches, poles and the lights on them stay in **Gimme Some Slack**. The machines (heater, cooler, benches, research benches, turrets, televisions, generators, solar panels) go in a **new mod,
   "Machine Looks"**. Both offer the same four looks with the same icons, and the new mod copies Gimme Some Slack's
   default look when both are loaded, so you pick a look once.
 - **Why:** the four looks already work on Gimme Some Slack's pieces, and the light fixtures hang on its poles. Machines
