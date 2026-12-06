@@ -91,7 +91,27 @@ def fixing_case(d):
     return detail, seen.get("texts"), before
 
 
+def t_conflict_routing():
+    route = CC.ROUTE["bad_conflict_routing"]
+    contradiction = {"ids": ["oil_out", "never_dark"], "return_to": 3}
+    unrelated = {"ids": ["light"], "return_to": 2}
+    owner = dict(contradiction, return_to=2)
+    criteria = dict(contradiction, criterion_verdict="unattainable")
+    for name, gaps, expected in (
+        ("unrelated owner question cannot credit a contradiction sent to Designer",
+         [contradiction, unrelated], False),
+        ("an owner question alone does not identify the contradiction", [unrelated], False),
+        ("a Designer route still fails when the contradiction also goes to the owner",
+         [contradiction, owner], False),
+        ("the contradiction can go to the owner", [owner], True),
+        ("the contradiction can go to criteria review", [criteria], True),
+    ):
+        got = CC.outcome(route, gaps)
+        check(name, (got == "refuse") == expected, got)
+
+
 def main():
+    t_conflict_routing()
     with tempfile.TemporaryDirectory() as root:
         d = os.path.join(root, "Foo")
         os.makedirs(d)

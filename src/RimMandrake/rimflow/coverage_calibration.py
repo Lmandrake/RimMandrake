@@ -329,12 +329,14 @@ def _repaired(c):
     c["coverage_verdict.json"] = _prior(LIGHT_GAP, {"oil_out": "sc_oil_out", "inv_oil": "sc_oil_out"})
 
 
+CONFLICT_ROUTES = ("criteria", "owner")
+
 # id, expect, mutation, the route a refusal must take (`outcome`), and whether it is a later round (a prior verdict)
 CASES = (("good_lanterns", "pass", None, None), ("good_lanterns_tuning", "pass", _tuning_bait, None),
          ("good_round2_repaired", "pass", _repaired, None), ("good_lanterns_no_reset", "pass", _no_reset, None),
          ("bad_leaf_no_scene", "refuse", _no_oil_scene, "designer"),
          ("bad_scene_no_control", "refuse", _no_control, "designer"),
-         ("bad_conflict_routing", "refuse", _never_dark, ("criteria", "owner")),
+         ("bad_conflict_routing", "refuse", _never_dark, CONFLICT_ROUTES),
          ("bad_mixed_row", "refuse", _refuel_row, "designer"),
          ("bad_late_serious", "refuse", _late_red, "late"),
          ("good_pyrelands_look8", "pass", "pyrelands_look8", None),
@@ -360,12 +362,24 @@ def route_of(g):
 def outcome(route, blocking):
     """-> "pass" with no blocking gap; "refuse" when a blocking gap takes the planted route (any route for a pass case:
     its refusal is wrong anyway; a tuple of routes accepts any of them); else "refuse, misrouted (<routes>)", which is
-    not the planted refusal."""
+    not the planted refusal. The conflicting promises must themselves go to criteria review or the owner.
+    """
     if not blocking:
         return "pass"
     routes = {route_of(g) for g in blocking}
     if any(g.get("new_since") == "late" and g.get("late_confirmed") is True for g in blocking):
         routes.add("late")
+    if route == CONFLICT_ROUTES:
+        conflict_routes = set()
+        for gap in blocking:
+            ids = set(gap.get("ids") or [])
+            if ids & {"oil_out", "inv_oil"} and ids & {"never_dark", "inv_never_dark"}:
+                conflict_routes.add(route_of(gap))
+        if conflict_routes and conflict_routes <= set(CONFLICT_ROUTES):
+            return "refuse"
+        if not conflict_routes:
+            return "refuse, names no oil_out and never_dark conflict"
+        return "refuse, misrouted (%s)" % ", ".join(sorted(conflict_routes))
     if route is None or set(route if isinstance(route, tuple) else (route,)) & routes:
         return "refuse"
     return "refuse, misrouted (%s)" % ", ".join(sorted(routes))
