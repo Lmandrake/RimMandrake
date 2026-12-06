@@ -1989,3 +1989,10 @@ Outcome: CLEAN
 - what: Read `.claude/hooks/bash_hook_trial.py` whole against `design/specs/2026-12-01-hooks-trial/boundary.md` (3 of 3 promises covered) and `.claude/hooks/selftest_bash_gate.py`. Verified SteveDesktop-only enablement, Bash pre-check replacement with summed timeouts, preservation of `*` matchers and other tool matchers/PostToolUse checkpoint, clean/smudge fallback on hook drift, indexed-bytes preservation, and disable rollback (`selftest_bash_gate.py` passed all 4 checks). Marked clean.
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE declaration_names_part.py   2026-12-05 17:38 PST
+- files: .claude/hooks/declaration_names_part.py
+- result: CLEAN
+- what: Read `.claude/hooks/declaration_names_part.py` whole against `design/specs/2026-12-04-tests-name-their-part/boundary.md` (16 of 16 promises covered, specifically `the-edit-hook-returns-the-fault-to-the-run`), `tests_name_their_part.py`, and `selftest_tests_name_their_part.py`. Verified PostToolUse Write|Edit|MultiEdit handling: exits 2 with REFUSED lines on stderr for new whole entries in declaration files, exits 0 silently for non-declaration files and `previous/` versions, and exits 0 with COULD NOT LOOK on stderr for unreadable inputs without wedging edits (`selftest_tests_name_their_part.py` 0 failed, all 3 mutants caught). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
