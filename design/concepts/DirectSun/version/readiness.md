@@ -42,7 +42,7 @@ What happens then (read from the code and `maturation.py next DirectSun`, 2026-1
 
 ## What one fix sends back
 
-Measured 2026-12-05 with the real `rerun_relation.py` (this clone, with the code-home reader of `cd6c3ba6d3`), through
+Measured 2026-12-05 with the real `rerun_relation.py` (this clone, with the code-home reader of `58fcbefbb1`), through
 `replay/replay_directsun.py`. The 21 live scenes of `../scenes.json` and 8 offline checks are each declared in their
 planned form (six hub files plus the files their keywords name), and each fix is one commit in a throwaway repository.
 **One typical fix sends back 29 of 29 checks (21 live, 8 offline): the median of 11 fixes.** The 8 fixes in a hub file
@@ -53,21 +53,21 @@ def 1. The reading is in `replay/reading.json`.
 So every hub fix lands before the counted pass (bundle steps 2 to 4), and the fixes after a pass go as one batch.
 Before this pass, `rerun_relation.py` read DirectSun as `src/RimMandrake/DirectSun` (absent). A change in
 CreatureBehaviors then related to no check of DirectSun, so a whole-mod check stayed PASS after a change (measured on
-the parent of `cd6c3ba6d3`: "a whole-mod check, and nothing under the mod changed").
+the parent of `58fcbefbb1`: "a whole-mod check, and nothing under the mod changed").
 
 ## Readings in path order
 
 | Component | Evidence in this pass | Reading |
 | --- | --- | --- |
 | Holds and switch | `./pipe why DirectSun`: OFF by pipe (act ct_000303, 2026-11-28), design text only, until this page reads READY. The reason still holds: this page reads NOT READY. Not in the owner-hold list (`mod_owner_hold.py show`). Stillsand, Contagion and Fever Wood are held; no step stages their content. The advancing-list rule ended 2026-12-05. | Looked. `RIMMANDRAKE_SWITCH_ON_DIRECTSUN_WHEN_READINESS_READS_READY`: on path, the Conductor's act. |
-| Where the code is | DirectSun has no mod folder. Before this pass `mod_built.py` read "the mod has no source folder", `game_build`, `run_diff`, `rerun_relation.py` and `small_list.py` read nothing. Repaired: `../code_home.json` names the seven homes and their `only` lists, and those five readers read it (`cd6c3ba6d3`, `2be3edefaf`; tests red then green in `selftest_mod_built.py`, `selftest_stage_three_needs_runtime.py`, `selftest_rerun_relation.py`, `selftest_walk_small_list.py`). `mod_built.py check DirectSun` now reads NOT BUILT with 3 faults (`locked_bars.json`, `test_table.json`, `build_state.md` absent), no DLL fault; `game_build`: built, all 7 homes. | Looked. Prediction: a new file outside `only` is outside the mod. The bundle's first rule says so. |
+| Where the code is | DirectSun has no mod folder. Before this pass `mod_built.py` read "the mod has no source folder", `game_build`, `run_diff`, `rerun_relation.py` and `small_list.py` read nothing. Repaired: `../code_home.json` names the seven homes and their `only` lists, and those five readers read it (`58fcbefbb1`, `6dcb9844d2`; tests red then green in `selftest_mod_built.py`, `selftest_stage_three_needs_runtime.py`, `selftest_rerun_relation.py`, `selftest_walk_small_list.py`). `mod_built.py check DirectSun` now reads NOT BUILT with 3 faults (`locked_bars.json`, `test_table.json`, `build_state.md` absent), no DLL fault; `game_build`: built, all 7 homes. | Looked. Prediction: a new file outside `only` is outside the mod. The bundle's first rule says so. |
 | Version lock (Stage 1 exit) | `maturation.py next DirectSun`: `locked` refused only because the switch is off; `VERSION.json` state open. | Looked. The tick does it at `pipe on`. |
 | Preflight (Stage 2) | No `preflight.json`, no `test_table.json`, no `locked_bars.json`. No program writes a preflight for every mod; each mod had a throwaway. | Looked. The Conductor's launch (above). Not a ticket: it is the stage's own hand step today. |
 | Small list | `version/small_list.json` written this pass (tier with biomes, Solar Mirrors, FlowWorks, Luminous Pigment, the camera mod and Character Editor). `small_list.py check --mod DirectSun` on SteveDesktop: FAIL "missing mandrake_rm_solarmirrors" (not installed in this machine's game); 0 faults with Solar Mirrors simulated as installed. | Looked. Install Solar Mirrors in the game that takes the live pass (bundle step 9). |
 | Bundle build (Stage 3) | `report_cards.py show DirectSun`: Offline build open (the 3 faults above). The plan's new work is not built (mountain layer, light share, readouts, rows). 5 KEEP tickets on `bundle_0_1_0.md`. CreatureBehaviors names 1.6 only. Steve1 and Steve2 FREE (`game_lock.py query all`, 6:44 PM PST). | Looked. The builder's work. |
 | Offline tests | No test table yet. The plan's offline harness (real code against a fake game) does not exist; bundle step 1 builds it first. | UNMEASURED: nothing to run. |
 | Declarations and reruns | Measured above: 29 of 29. | Looked. The cost is the order of the work, not a defect. |
-| Judge briefs | `refusal_contract.py calibrate --no-run` (6:44 PM PST): `blind_round`, `live_game`, `code_fix`, `repaired_check`, `coverage_judge` CALIBRATED. This pass first changed `judge_beside.py` and moved the four rows' hash from `e69450e7b229` to `c6a178bf335e` (UNTESTED). It reverted that change (`5a0f0fc001`) so that Graffiti's judges stay calibrated. | Looked. Any edit that `judge_beside.py::prepare,look` reaches resets the four rows: read `calibrate --no-run` before Stage 4 and Stage 6. |
+| Judge briefs | `refusal_contract.py calibrate --no-run` (6:44 PM PST): `blind_round`, `live_game`, `code_fix`, `repaired_check`, `coverage_judge` CALIBRATED. This pass first changed `judge_beside.py` and moved the four rows' hash from `e69450e7b229` to `c6a178bf335e` (UNTESTED). It reverted that change (`2590babe07`) so that Graffiti's judges stay calibrated. | Looked. Any edit that `judge_beside.py::prepare,look` reaches resets the four rows: read `calibrate --no-run` before Stage 4 and Stage 6. |
 | Blind round (Stages 4 and 5) | `judge_beside.build_room` (step 2) and `expand_after_lane_one` copy only `src/RimMandrake/<Mod>`; the blind round builds its room there (`judge_beside.py` about line 2058). For DirectSun the room holds no code. | **BLOCKS**: `RIMMANDRAKE_READ_HOMED_MOD_IN_JUDGE_ROOM_DEPLOY`. |
 | Live plan and live gate | No `live_plan.md`. Bundle step 7 writes it after the scenes (step 6). | Looked. As planned. |
 | Raids in tests | `raid_pause.py`: paused. No DirectSun scene stages a raid (`../scenes.json`). | Looked. |

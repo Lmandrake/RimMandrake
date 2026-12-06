@@ -12,7 +12,7 @@ homes. The readers below still read only `src/RimMandrake/<Mod>`, so for DirectS
   copy only `src/RimMandrake/<Mod>`. The blind round builds its room there (`judge_beside.py` about line 2058,
   kind `blind_round`), so the Stage 4 and 5 judges of DirectSun see none of its code.
 - The deployed build. `judge_beside.deployed_commit` (about line 2493) reads the payload under
-  `src/RimMandrake/<Mod>/`. Measured 2026-12-05 at `5a0f0fc001`:
+  `src/RimMandrake/<Mod>/`. Measured 2026-12-05 at `2590babe07`:
   `deployed_commit('.', 'DirectSun', 'HEAD', '/nonexistent', 0)` raises
   `CouldNotLook: the commit has no deployed payload for DirectSun`. So every Stage 6 look of DirectSun reads COULD NOT
   LOOK.
@@ -24,7 +24,7 @@ homes. The readers below still read only `src/RimMandrake/<Mod>`, so for DirectS
 
 - The judge room fix is written and tested: `design/concepts/DirectSun/version/homed_room.patch` (red then green,
   `selftest_report_cards.py` `t_the_room_holds_the_code_of_a_homed_mod`, asserting on a home's `ModSettings.cs`).
-  It was reverted before landing (`5a0f0fc001`). The calibration rows of `blind_round`, `live_game`, `code_fix` and
+  It was reverted before landing (`2590babe07`). The calibration rows of `blind_round`, `live_game`, `code_fix` and
   `repaired_check` hash the text that `judge_beside.py::prepare,look` reaches. The patch moves their hash from
   `e69450e7b229` to `c6a178bf335e`, so all four read UNTESTED. Graffiti is READY and relies on those four rows.
   The fix must land together with a paid recalibration
