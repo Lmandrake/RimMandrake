@@ -32,6 +32,7 @@ from validation import (  # noqa: E402
     _craft_at,
     _order_in_band,
     _graffiti_errors,
+    _log_mark,
     _graffiti_thoughts,
     _held,
     _hold_at,
@@ -347,14 +348,21 @@ def sc_sigil(t):
     frame halo_0, tinted in the ideoligion's colour; the start holds no Graffiti red error. The meme gate (RM_GraffitiProof.MemeGate): a
     meme-gated glyph is out of the pool for a painter whose ideoligion lacks its meme and in it once the ideoligion holds the meme; the
     'without' read is the control, which rules out a glyph in every pool."""
+    # The game's log outlives a map, and jawa/drain_log drains nothing: an earlier chain's deliberate H1 control errors read as this site's
+    # (visit 1 on ArchBig, 2026-12-06). The red-error read is scoped from a sentinel written here, and read once the sigils stand.
+    mark = None
     with t.component("site_ready_sigil_no_red_error"):
-        errors = _graffiti_errors(t)
+        mark = _log_mark(t)
+        errors = _graffiti_errors(t, since=mark)
         if t._guard() and errors:
             raise ExpectationFailed("SITE: %d Graffiti red error(s) before the sigil: %s" % (len(errors), errors[:3]))
 
     with t.component("sigil_ideo_frame_tint"):
         if t._guard():
             v1_clause(t, "A3")
+            errors = _graffiti_errors(t, since=mark)
+            if errors:
+                raise ExpectationFailed("placing the sigils logged %d Graffiti red error(s): %s" % (len(errors), errors[:3]))
 
     with t.component("meme_gate_decides_the_glyph"):
         line = _probe_line(t, PROOF, "MemeGate", "x", "MEMEGATE")

@@ -250,6 +250,14 @@ def scene_tribute_memorial(t):
 
     with t.component("control_no_dead_friend_no_memorial"):
         if t._guard():
+            # the window ends when the memorial and the tribute stand; the control painter gets its own, to 30000 ticks of low joy, until it
+            # has painted something (visit 1 on ArchBig, 2026-12-06: both came in 13000 ticks and GrfNoGrief had painted nothing yet)
+            waited = 0
+            while waited < 30000 and t._guard() and not _marks_by(t, plain):
+                t.bridge_call("jawa/pawn_need", pawn=plain, action="need", need="Joy", level=0.2)
+                _fed(t, plain)
+                t.wait_ticks(1000)
+                waited += 1000
             mine = _marks_by(t, plain)
             if not mine:
                 raise ExpectationFailed("SITE: %s painted nothing in the window, so its not painting a memorial rules nothing out" % plain)

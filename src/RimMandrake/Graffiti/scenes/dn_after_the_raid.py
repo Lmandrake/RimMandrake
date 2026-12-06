@@ -99,7 +99,7 @@ def scene_raid_retaken(t):
                 left = len(ids & set(_all_marks(t, _whole_map(t))))
                 st = _claim_stage(t)
                 steps.append((left, st))
-                if st != _territory_stage(left):
+                if (-1 if st is None else st) != _territory_stage(left):       # no thought held is the kernel's -1
                     raise ExpectationFailed("EnemyClaim stage %r at %d marks left, kernel says %d (steps %s)" % (st, left, _territory_stage(left), steps))
             if not seen:
                 raise ExpectationFailed("the marks went, but no colonist was seen on %s (WorkGiver_ScrubGraffitiDesignated): steps %s" % (SCRUB_JOB, steps))

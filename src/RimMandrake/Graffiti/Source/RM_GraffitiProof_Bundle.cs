@@ -26,6 +26,13 @@ namespace RimMandrake.Graffiti
             raidFaction = Enemy();
             if (raidFaction == null) return "REFUSED no humanlike enemy faction in this game";
             BuildInterior(map);
+            // A door in the room's west wall: a colonist the walls closed in (BuildInterior moves anyone on the ring inside) could never reach
+            // the exterior tags, and every Scrub order of them waited out its clock (visit 1 on ArchBig, 2026-12-06). A door keeps the room closed.
+            IntVec3 doorAt = Cell(0, 2);
+            foreach (Thing t in doorAt.GetThingList(map).ToList()) if (t.def == ThingDefOf.Wall && !t.Destroyed) t.Destroy(DestroyMode.Vanish);
+            Thing door = ThingMaker.MakeThing(ThingDefOf.Door, ThingDefOf.Steel);
+            door.SetFaction(Faction.OfPlayer);
+            GenSpawn.Spawn(door, doorAt, map);
             // The raiders stand SOUTH of the room, two cells off its south wall, whose front face (row -1) is the exterior face a mark can
             // sit on. North of the room they saw only the main wall's hidden back face and no front face lay within the tagger's reach (6):
             // every leaving tagged nothing (visit 1 on ArchBig, 2026-12-06: eligible 0 on five chains). The band is cleared first: the site

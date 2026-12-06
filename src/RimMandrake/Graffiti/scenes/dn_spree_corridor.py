@@ -572,8 +572,13 @@ def scene_spree_corridor(t):
             r = t.bridge_call("jawa/pawn_force_mental_break", pawn="GrfRun", breakDef=SPREE_BREAK)
             if not (r or {}).get("started"):
                 raise ExpectationFailed("SITE: the spree break did not start: %r" % r)
+            # read as the spree goes, to 12000 ticks: a flat 4000 caught one painter's spree at 2 marks of 2 kinds (visit 1 on ArchBig,
+            # 2026-12-06); a spree that ends short of 3 kinds still fails below
             with _own_spree([_id_of(t, "GrfRun")]):
-                t.wait_ticks(4000)
+                for _ in range(24):
+                    t.wait_ticks(500)
+                    if not t._guard() or len({m["def"] for m in _marks_in(t, rect)}) >= 3:
+                        break
             t.bridge_call("jawa/set_draft", pawnId="GrfRun", drafted=True)
             _order_walk(t, "GrfRun", x0 - 6, z - 14)
             marks = _marks_in(t, rect)

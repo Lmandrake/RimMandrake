@@ -679,12 +679,14 @@ def _hold_at(t, nick, x, z, ticks=900):
 
 def _held_read(t, held, ticks=600):
     """Read back that each held pawn [(nick, x, z)] stands within one cell of its spot. A pawn short of its spot is ordered again and given
-    `ticks` more (at least 300), once; still short, the site was not staged (visit 1, 2026-12-06: GrfSpite 11 cells short after 600)."""
-    for again in (True, False):
+    `ticks` more (at least 300), up to three times; still short, the site was not staged (visit 1, 2026-12-06: GrfSpite 11 cells short after 600)."""
+    for again in (True, True, True, False):
         off = []
         for nick, x, z in held:
             px, pz = _pos_of(t, nick)
-            if t._guard() and not (px is not None and abs(px - x) <= 1 and abs(pz - z) <= 1):
+            # within 2 cells: a spot an earlier try's pawn still holds puts the next one beside it (visit 1, 2026-12-06: answer_wall's 12th
+            # subject); every held viewer reads within the sight radius (7) of its mark
+            if t._guard() and not (px is not None and abs(px - x) <= 2 and abs(pz - z) <= 2):
                 off.append((nick, x, z, px, pz))
         if not off or not t._guard():
             return
