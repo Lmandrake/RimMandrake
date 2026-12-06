@@ -20,7 +20,7 @@ from validation import (  # noqa: E402
     SOCIAL_PROOF,
     SUITE_TOGGLES,
     SWITCHES,
-    VANDAL_DEF,
+    PLAIN_ORDER_DEF,
     _breach_pick,
     _cast,
     _classic,
@@ -74,8 +74,8 @@ def scene_settings_each_switch(t):
         _no_cleaning(t)
 
     with t.component("mark_painted_ideoligions_off"):
-        _order_mark(t, "GrfSetA", VANDAL_DEF, "GrfSetB", *cells[0])     # about a colonist: a subject to carry over
-        _order_mark(t, "GrfSetB", VANDAL_DEF, "", *cells[1])
+        _order_mark(t, "GrfSetA", PLAIN_ORDER_DEF, "GrfSetB", *cells[0])     # about a colonist: a subject to carry over
+        _order_mark(t, "GrfSetB", PLAIN_ORDER_DEF, "", *cells[1])
         if t._guard():
             rows = _mark_rows(t)
             before.update({c: rows.get(c) for c in cells})
@@ -185,7 +185,7 @@ def scene_ideo_removed_save_reload(t):
         _cast(t, "Recruit", "GrfIdeo//10")
         _settle_painter(t, "GrfIdeo")
         _no_cleaning(t)
-        _order_mark(t, "GrfIdeo", VANDAL_DEF, "", *cell)
+        _order_mark(t, "GrfIdeo", PLAIN_ORDER_DEF, "", *cell)
         if t._guard():
             before.update(_mark_rows(t).get(cell) or {})
             if not before:
@@ -271,7 +271,7 @@ def scene_marks_survive_reload(t):
         t.bridge_call("jawa/map_commit")
         _recruit(t, "GrfKeep", PLAIN, 10)
         _no_cleaning(t)
-        _order_mark(t, "GrfKeep", VANDAL_DEF, "", x, z - 21)
+        _order_mark(t, "GrfKeep", PLAIN_ORDER_DEF, "", x, z - 21)
         if t._guard():
             _prefresh(t)
             rec = _pread(t, faction)

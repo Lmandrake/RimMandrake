@@ -50,6 +50,15 @@ SUITE_TOGGLES = ("paintingEnabled", "paintIntervalTicks",
 suite.toggles = list(SUITE_TOGGLES)
 
 VANDAL_DEF = "RM_Graffiti_Vandal"
+# The plain mark a scene ORDERS (RM_GraffitiSocialProof.Order): a Code tag with no subject, no meme, skill or hostility gate, and
+# designatorEligible. Never the Vandal: it is not designatorEligible, so the brush refuses its order (JobDriver_PaintGraffiti.ChooseMark ->
+# GraffitiPool.PainterMayPaint) and the painter paints something else elsewhere -- visit 1 on ArchBig, 2026-12-06: GrfMock's Vandal order at
+# (122,125) left a Mockery at (124,125); six chains waited out 6000 ticks on it (mockery, temperament, reread_clock, mood_returns_to_zero,
+# settings, the reload scenes).
+PLAIN_ORDER_DEF = "RM_Graffiti_Tag_RollCall"
+# The orderable mark that always comes out poor or worse: the one designatorEligible Scrawl (CraftCeiling Poor, RM_GraffitiKernel.CraftCeiling).
+# An art-1 hand rolled normal or good on the tag 8 orders running (visit 1, 2026-12-06, sc_temperament).
+UGLY_ORDER_DEF = "RM_Graffiti_RudeLittleMan"
 
 
 def _remove_pawns_in(call, rect):
@@ -625,11 +634,63 @@ def _joy(who, nick):
         raise ExpectationFailed("RM_GraffitiStage.Who has no joy for %s: %r" % (nick, who.get(nick)))
 
 
+def _id_of(t, nick):
+    """The thing id of the spawned pawn named `nick` (jawa/list_pawns). The newest such pawn when several share the name."""
+    r = t.bridge_call("jawa/list_pawns", limit=500) or {}
+    if not t._guard():
+        return nick
+    ids = [p["id"] for p in (r.get("pawns") or []) if p.get("name") == nick and p.get("id") and not p.get("dead")]
+    if not ids:
+        raise ExpectationFailed("SITE: no spawned pawn named %s" % nick)
+    return max(ids, key=lambda i: int(re.sub(r"\D", "", i) or 0))
+
+
+def _order_walk(t, nick, x, z):
+    """Walk a colonist to (x, z). jawa/order_pawn takes a thing id, never a name (JawaBenchTerrainTools.ResolvePawns), and answers a name
+    with success false: visit 1 on ArchBig, 2026-12-06, every held viewer of every scene stood where it was recruited (GrfMocked at
+    (130,117), 9 cells off its spot, read nothing). A refused order is a site that was not staged."""
+    r = t.bridge_call("jawa/order_pawn", pawnId=_id_of(t, nick), x=x, z=z, waitTicks=0)
+    # waitTicks=0: the reply's own success means "arrived", never true before a tick; the order taken is pawns[].orderAccepted
+    if t._guard() and not any(p.get("orderAccepted") for p in ((r or {}).get("pawns") or [])):
+        raise ExpectationFailed("SITE: %s was not ordered to (%d,%d): %r" % (nick, x, z, str(r)[:300]))
+
+
+def _pos_of(t, nick):
+    r = t.bridge_call("jawa/list_pawns", limit=500) or {}
+    for p in r.get("pawns") or []:
+        if p.get("name") == nick and not p.get("dead"):
+            return p.get("x"), p.get("z")
+    return None, None
+
+
 def _hold_at(t, nick, x, z, ticks=900):
-    """Draft this colonist and walk it to (x, z), where a drafted pawn waits: a viewer that must not wander off its spot."""
+    """Draft this colonist and walk it to (x, z), where a drafted pawn waits: a viewer that must not wander off its spot. Read back: the
+    pawn stands within one cell of the spot after the wait (one more wait of `ticks` for a long walk), else the site was not staged."""
     t.bridge_call("jawa/set_draft", pawnId=nick, drafted=True)
-    t.bridge_call("jawa/order_pawn", pawnId=nick, x=x, z=z, waitTicks=0)
+    _order_walk(t, nick, x, z)
     t.wait_ticks(ticks)
+    if ticks <= 0:
+        return                          # a caller that holds several and waits once: _held_read reads them back when it asks
+    _held_read(t, [(nick, x, z)], ticks)
+
+
+def _held_read(t, held, ticks=600):
+    """Read back that each held pawn [(nick, x, z)] stands within one cell of its spot. A pawn short of its spot is ordered again and given
+    `ticks` more (at least 300), once; still short, the site was not staged (visit 1, 2026-12-06: GrfSpite 11 cells short after 600)."""
+    for again in (True, False):
+        off = []
+        for nick, x, z in held:
+            px, pz = _pos_of(t, nick)
+            if t._guard() and not (px is not None and abs(px - x) <= 1 and abs(pz - z) <= 1):
+                off.append((nick, x, z, px, pz))
+        if not off or not t._guard():
+            return
+        if again:
+            for nick, x, z, _, _ in off:
+                t.bridge_call("jawa/set_draft", pawnId=nick, drafted=True)
+                _order_walk(t, nick, x, z)
+            t.wait_ticks(max(ticks, 300))
+    raise ExpectationFailed("SITE: held pawns not on their spots after an order again: %s" % ["%s for (%d,%d) at (%s,%s)" % o for o in off])
 
 
 def _walls(t, cells, door=None):
@@ -647,7 +708,7 @@ def _order_mark(t, painter, defn, about, x, z, budget=6000, step=500):
     a new mark of the requested def stands there. -> (thing id, mark)."""
     rect = "%d,%d,1,1" % (x, z)
     before = _all_marks(t, rect)
-    _static(t, SOCIAL_PROOF, "Order", "%s/%s/%s/%d,%d" % (painter, defn, about, x, z))
+    ordered, _ = _static(t, SOCIAL_PROOF, "Order", "%s/%s/%s/%d,%d" % (painter, defn, about, x, z))
     waited = 0
     while waited < budget and t._guard():
         t.wait_ticks(step)
@@ -658,7 +719,28 @@ def _order_mark(t, painter, defn, about, x, z, budget=6000, step=500):
             return min(got, key=lambda pair: pair[0])
     if not t._guard():
         return None, None
-    raise ExpectationFailed("%s ordered to paint %s about %r at (%d,%d): no mark there after %d ticks" % (painter, defn, about, x, z, budget))
+    near = _all_marks(t, "%d,%d,7,7" % (x - 3, z - 3))
+    raise ExpectationFailed("%s ordered to paint %s about %r at (%d,%d): no mark there after %d ticks (Order said %r; "
+                            "marks within 3 cells %s)" % (painter, defn, about, x, z, budget, ordered,
+                                                         sorted("%s@%s,%s" % (m["def"], m["x"], m["z"]) for m in near.values())))
+
+
+def _order_in_band(t, painter, defn, about, x, z, ok, tries=8):
+    """_order_mark, then the mark's craft (_craft_at); while `ok(craft)` is false the mark is taken off and ordered again at the same cell,
+    up to `tries` orders. The craft is the mod's own roll (QualityUtility.GenerateQualityCreatedByPawn, Filth_Mark.cs:435): a skill-2 hand
+    paints a normal mark often enough that one roll is no site (visit 1, 2026-12-06: art_skill's skill-2 mark came out normal). The rolls are
+    returned for the row's detail. -> (thing id, craft, Marks line, [craft labels rolled])."""
+    rolls = []
+    for _ in range(tries):
+        mid, _m = _order_mark(t, painter, defn, about, x, z)
+        if not t._guard():
+            return None, None, None, rolls
+        craft, line = _craft_at(t, x, z)
+        rolls.append(CRAFTS[craft])
+        if ok(craft):
+            return mid, craft, line, rolls
+        t.bridge_call("jawa/destroy_batch", rects="%d,%d,1,1" % (x, z), categories="Filth")
+    raise ExpectationFailed("SITE: %d orders of %s by %s at (%d,%d) rolled %s, none in the band the site needs" % (tries, defn, painter, x, z, rolls))
 
 
 def _marks_by(t, nick):
@@ -735,12 +817,17 @@ def _reload(t, name=RELOAD_SAVE):
     t.bridge_call("rimworld/save_game", saveName=name)
     time.sleep(3.0)
     t.bridge_call("rimworld/load_game_ready", saveName=name)
-    for _ in range(40):
-        mi = t.bridge_call("jawa/map_info")
-        if isinstance(mi, dict) and mi.get("success") is not False and mi.get("sizeX"):   # jawa/map_info answers sizeX/sizeZ; it has no "size" key
+    # jawa/map_info answers sizeX/sizeZ, never "size": the old read waited out its clock on a loaded map (visit 1 on ArchBig, 2026-12-06).
+    # 300 s is a hang guard (a load of the 12-mod list takes seconds), never a speed bar.
+    for _ in range(300):
+        try:
+            mi = t.bridge_call("jawa/map_info")
+        except Exception:
+            mi = None
+        if isinstance(mi, dict) and mi.get("success") is not False and mi.get("sizeX"):
             return
         time.sleep(1.0)
-    raise ExpectationFailed("save %r did not load back to a map within 40 s" % name)
+    raise ExpectationFailed("save %r did not load back to a map within 300 s" % name)
 
 
 def _graffiti_errors(t):

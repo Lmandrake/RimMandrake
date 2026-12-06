@@ -255,19 +255,44 @@ namespace RimMandrake.Graffiti
         {
             string r = Setup(out Map map);
             if (r != null) return r;
+            // Two of the three sigils (visit 1 on ArchBig, 2026-12-06, after two passes read iconIsIdeo False, tinted False): every sigil's sign
+            // is a hand-painted COPY of the faith's icon (WallPlane.PaintedIcon, "<icon>_painted<hand><bucket>"), never the icon itself; the halo
+            // sigil sprays the sign in the writer's own can (sigilSignInHand, blind judge pass 18: one colour read as a stamp), and the
+            // drip-frame sigil in the faith's colour on a wall (Filth_Mark.BuildSigilMats: the colour lerped 0.3 toward mud, x0.9) inside its
+            // frame: the bar's "its icon in its colour inside a frame". frame and iconIsIdeo read the halo, tinted reads the drip frame.
+            // "foreign": the same reads against another faith, which must read False (the check shown failing on a known-bad state).
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("RM_Graffiti_IdeoSigil");
-            if (def == null) return "REFUSED RM_Graffiti_IdeoSigil is not loaded";
+            ThingDef drip = DefDatabase<ThingDef>.GetNamedSilentFail("RM_Graffiti_IdeoSigil_DripFrame");
+            if (def == null || drip == null) return "REFUSED RM_Graffiti_IdeoSigil or its DripFrame is not loaded";
             Filth_Mark m = Filth_Mark.MakeMark(Face(3), map, def, colonist);
             if (m == null) return "REFUSED the sigil was not placed at " + Face(3);
+            Filth_Mark d = Filth_Mark.MakeMark(Face(9), map, drip, colonist);
+            if (d == null) return "REFUSED the drip-frame sigil was not placed at " + Face(9);
             Ideo ideo = m.makerIdeo;
-            Material frame = m.ProbeFrameMat, icon = m.ProbeIconMat;
+            if ((args ?? "").Trim() == "foreign")
+            {
+                ideo = Find.IdeoManager.IdeosListForReading.FirstOrDefault(i => i != m.makerIdeo && i.Icon != m.makerIdeo?.Icon);
+                if (ideo == null) return "REFUSED no second ideoligion with its own icon to read against";
+            }
+            Material frame = m.ProbeFrameMat, icon = m.ProbeIconMat, dIcon = d.ProbeIconMat;
             string frameTex = frame?.mainTexture?.name ?? "none";
-            bool iconIsIdeo = icon != null && ideo != null && icon.mainTexture == ideo.Icon;
-            bool tint = icon != null && ideo != null && Mathf.Abs(icon.color.r - ideo.Color.r) < 0.01f
-                && Mathf.Abs(icon.color.g - ideo.Color.g) < 0.01f && Mathf.Abs(icon.color.b - ideo.Color.b) < 0.01f;
+            bool iconIsIdeo = ideo != null && CopyOf(icon, ideo) && CopyOf(dIcon, ideo);
+            Color want = ideo != null ? Color.Lerp(ideo.Color, new Color(0.45f, 0.42f, 0.38f), 0.3f) * 0.9f : Color.clear;
+            bool tint = dIcon != null && ideo != null && d.ProbeFrameMat != null && Mathf.Abs(dIcon.color.r - want.r) < 0.01f
+                && Mathf.Abs(dIcon.color.g - want.g) < 0.01f && Mathf.Abs(dIcon.color.b - want.b) < 0.01f;
             map.mapDrawer.MapMeshDirty(m.Position, MapMeshFlagDefOf.Things, regenAdjacentCells: true, regenAdjacentSections: false);
-            return "SIGIL ideo " + B(ideo != null) + " | frame " + frameTex + " | iconIsIdeo " + B(iconIsIdeo) + " | tinted " + B(tint)
-                + " | wallSide " + m.wallSide + " | cell " + m.Position.x + "," + m.Position.z;
+            map.mapDrawer.MapMeshDirty(d.Position, MapMeshFlagDefOf.Things, regenAdjacentCells: true, regenAdjacentSections: false);
+            return "SIGIL ideo " + B(m.makerIdeo != null) + " | frame " + frameTex + " | iconIsIdeo " + B(iconIsIdeo) + " | tinted " + B(tint)
+                + " | wallSide " + m.wallSide + " | cell " + m.Position.x + "," + m.Position.z + " | dripCell " + d.Position.x + "," + d.Position.z
+                + " | haloSignInHand " + B(def.GetModExtension<ModExtension_Graffiti>()?.sigilSignInHand ?? false);
+        }
+
+        /// <summary>The material's texture is the faith's icon, or a hand-painted copy of it (WallPlane.PaintedIcon names it icon.name + "_painted").</summary>
+        private static bool CopyOf(Material mat, Ideo ideo)
+        {
+            Texture tex = mat?.mainTexture;
+            if (tex == null || ideo?.Icon == null) return false;
+            return tex == ideo.Icon || tex.name.StartsWith(ideo.Icon.name + "_painted");
         }
 
         // ---------- A4: going-over ----------
@@ -332,9 +357,14 @@ namespace RimMandrake.Graffiti
             if (enemy == null) return "REFUSED no humanlike enemy faction in this game";
             Pawn rival = EnemyPawn(enemy);
             ThingDef vandal = RMGraffitiDefOf.RM_Graffiti_Vandal, sigil = DefDatabase<ThingDef>.GetNamed("RM_Graffiti_IdeoSigil");
-            ownMark = Filth_Mark.MakeMark(Face(11), map, vandal, colonist);
-            devotionalMark = Filth_Mark.MakeMark(Face(12), map, sigil, rival);
-            controlMark = Filth_Mark.MakeMark(Face(13), map, vandal, rival);
+            // Six cells apart: a mark made over an overlapping neighbour goes over it (MakeMark), and at 11, 12, 13 the 2-wide control erased
+            // the other two at once (visit 1 on ArchBig, 2026-12-06: own and devotional gone before the wait).
+            // The devotional and control marks have no hand: an enemy's mark on the colony's wall draws a colonist's Scrub answer (the social
+            // layer, which no cleaning priority stops), and the control went that way during the wait (visit 1, 2026-12-06, the settings
+            // chain). The protection rule reads only faction, category and flag (AutoCleanProtection.cs: ProtectsFromAutoClean).
+            ownMark = Filth_Mark.MakeMark(Face(3), map, vandal, colonist);
+            devotionalMark = Filth_Mark.MakeMark(Face(9), map, sigil, null);
+            controlMark = Filth_Mark.MakeMark(Face(15), map, vandal, null);
             Retire(rival);
             Place(colonist, Cell(12, WallRow - 3));
             // no colonist auto-cleans during the 600-tick thickening wait, so the unforced reads see every mark still standing

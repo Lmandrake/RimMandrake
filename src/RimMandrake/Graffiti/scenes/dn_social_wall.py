@@ -14,6 +14,7 @@ if _GRAFFITI not in sys.path:
 
 from modcheck import Suite  # noqa: E402
 from validation import (  # noqa: E402
+    _order_walk,
     ART_DEF,
     BREAK_GATE_ITEM,
     CLEAN_BREAK,
@@ -34,7 +35,9 @@ from validation import (  # noqa: E402
     SUITE_TOGGLES,
     THOUGHT_STAGES,
     TRIBUTE_DEF,
-    VANDAL_DEF,
+    PLAIN_ORDER_DEF,
+    UGLY_ORDER_DEF,
+    _order_in_band,
     re,
     _OPINION_RE,
     _all_marks,
@@ -108,7 +111,7 @@ def scene_mockery(t):
         if t._guard():
             _story(t, acc)
             before = _opinion(t, subject, painter)
-            _order_mark(t, painter, VANDAL_DEF, "", *tag_at)
+            _order_mark(t, painter, PLAIN_ORDER_DEF, "", *tag_at)
             for _ in range(6):
                 t.wait_ticks(250)
                 _, per, _ = _story(t, acc)
@@ -336,7 +339,7 @@ def scene_answer_wall(t):
             t.bridge_call("jawa/map_commit")
             for cx in range(wx, wx + 4):
                 for cz in (wz - 1, wz + 1):
-                    _order_mark(t, owner, VANDAL_DEF, "", cx, cz)
+                    _order_mark(t, owner, PLAIN_ORDER_DEF, "", cx, cz)
             _hold_at(t, owner, wx + 1, wz - 6, ticks=300)
             _hold_at(t, painter, wx + 1, wz - 2, ticks=300)
             t.bridge_call("jawa/set_draft", pawnId=painter, drafted=False)
@@ -373,7 +376,7 @@ def scene_answer_wall(t):
     with t.component("control_unoffending_mark_no_answer"):
         if t._guard():
             cell = (x + 20, rows["Reply"] - 1)
-            mid, _ = _order_mark(t, tagger, VANDAL_DEF, "", *cell)
+            mid, _ = _order_mark(t, tagger, PLAIN_ORDER_DEF, "", *cell)
             t.wait_ticks(6000)
             _story(t, acc)
             line = _mark_line(t, cell)
@@ -417,15 +420,16 @@ def scene_temperament(t):
             _cast(t, "Recruit", "%s//%d" % (nick, art))
             _settle_painter(t, nick)
         _no_cleaning(t)
-        # the good mark is a stencil: a Scrawl (Vandal) is capped at poor craft (CraftCeiling, RM_GraffitiKernel.cs:999), so it never comes out good
-        for key, painter, defn, cell in (("good", "GrfFine", ART_DEF, good), ("bad", "GrfClumsy", VANDAL_DEF, bad)):
-            mid, m = _order_mark(t, painter, defn, "", *cell)
+        # the good mark is a stencil; the bad one the plain ordered tag (the Vandal can't be ordered: PLAIN_ORDER_DEF). Each is ordered again
+        # until its craft is in its band (good or better, poor or worse): the craft is the mod's roll, the band is the site's
+        for key, painter, defn, cell, ok in (("good", "GrfFine", ART_DEF, good, lambda c: c >= 3),
+                                             ("bad", "GrfClumsy", UGLY_ORDER_DEF, bad, lambda c: c <= 1)):
+            mid, craft, line, rolls = _order_in_band(t, painter, defn, "", cell[0], cell[1], ok)
             if t._guard():
-                craft, line = _craft_at(t, *cell)
                 marks[key] = (mid, craft, line)
         for painter in ("GrfFine", "GrfClumsy"):
             t.bridge_call("jawa/set_draft", pawnId=painter, drafted=True)
-            t.bridge_call("jawa/order_pawn", pawnId=painter, x=x + 20, z=z - 12, waitTicks=0)
+            _order_walk(t, painter, x + 20, z - 12)
         if t._guard():
             gc, bc = marks["good"][1], marks["bad"][1]
             if gc < 3 or bc > 1:          # CraftStage (RM_GraffitiKernel.cs:1059): good+ is fine art, poor or worse is ugly
@@ -643,7 +647,9 @@ def scene_reread_clock(t):
     x, z = t.anchor
     walker, painter, subject = "GrfWalk", "GrfBrush", "GrfButt"
     yard, roomed, walled = "GrfYard", "GrfRoom", "GrfWall"
-    m1, m2, m3 = (x - 4, z - 1), (x + 2, z - 1), (x + 13, z + 3)
+    # m3 on the inside of the room's NORTH wall (its front face): at (x + 13, z + 3) it faced the hidden south wall and an edge-on west wall,
+    # the brush spent the order there and painted nothing (visit 1 on ArchBig, 2026-12-06)
+    m1, m2, m3 = (x - 4, z - 1), (x + 2, z - 1), (x + 13, z + 7)
     reads, held, opinions0 = [], set(), {}
 
     def poll():
@@ -675,10 +681,10 @@ def scene_reread_clock(t):
         _hold_at(t, roomed, x + 16, z + 6)
         _hold_at(t, yard, x - 4, z - 7)
         _hold_at(t, walker, x - 24, z - 2)                # out of sight of every mark while they are painted
-        for (cx, cz), defn in ((m1, MOCKERY_DEF), (m2, VANDAL_DEF), (m3, MOCKERY_DEF)):
+        for (cx, cz), defn in ((m1, MOCKERY_DEF), (m2, PLAIN_ORDER_DEF), (m3, MOCKERY_DEF)):
             _order_mark(t, painter, defn, subject if defn == MOCKERY_DEF else "", cx, cz)
         t.bridge_call("jawa/set_draft", pawnId=painter, drafted=True)
-        t.bridge_call("jawa/order_pawn", pawnId=painter, x=x + 25, z=z - 12, waitTicks=0)
+        _order_walk(t, painter, x + 25, z - 12)
         if t._guard():
             poll()
             if at(walker, m1) or at(walker, m2):
@@ -771,7 +777,7 @@ def scene_mood_returns_to_zero(t):
     painter, subject = "GrfMoodP", "GrfMoodS"
     cast = {"GrfMPlain": PLAIN, "GrfMPsycho": "Psychopath", "GrfMSens": "Nerves:-2", "GrfMNeat": "Neurotic:2", "GrfMHot": HOT,
             "GrfMKind": "Kind"}
-    cells = {(x - 4, z): (MOCKERY_DEF, subject), (x, z): (VANDAL_DEF, ""), (x + 4, z): (ART_DEF, "")}
+    cells = {(x - 4, z): (MOCKERY_DEF, subject), (x, z): (PLAIN_ORDER_DEF, ""), (x + 4, z): (ART_DEF, "")}
     spots = [(x - 3 + i, z - 3 - (i % 2)) for i in range(6)]
     before = {}
     with t.component("site_ready_mood_returns_to_zero"):
@@ -790,7 +796,7 @@ def scene_mood_returns_to_zero(t):
         for (cx, cz), (defn, about) in sorted(cells.items()):
             _order_mark(t, painter, defn, about, cx, cz)
         t.bridge_call("jawa/set_draft", pawnId=painter, drafted=True)
-        t.bridge_call("jawa/order_pawn", pawnId=painter, x=x + 25, z=z - 12, waitTicks=0)
+        _order_walk(t, painter, x + 25, z - 12)
         t.wait_ticks(3000)                                 # every viewer reads each mark once
         for nick in cast:
             line = _probe_line(t, SOCIAL_PROOF, "AgeThoughts", nick, "MOOD")
@@ -824,7 +830,7 @@ def scene_mood_returns_to_zero(t):
             for h in range(3):
                 _order_mark(t, painter, MOCKERY_DEF, subject, x - 6 + 4 * h, z)
                 t.bridge_call("jawa/set_draft", pawnId=painter, drafted=True)
-                t.bridge_call("jawa/order_pawn", pawnId=painter, x=x + 25, z=z - 12, waitTicks=0)
+                _order_walk(t, painter, x + 25, z - 12)
                 t.wait_ticks(2500)
                 _probe_line(t, SOCIAL_PROOF, "AgeThoughts", "%s/2500" % nick, "MOOD")
             line = _probe_line(t, SOCIAL_PROOF, "AgeThoughts", nick, "MOOD")

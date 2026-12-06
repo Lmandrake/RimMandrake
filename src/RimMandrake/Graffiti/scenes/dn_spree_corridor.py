@@ -14,6 +14,7 @@ if _GRAFFITI not in sys.path:
 
 from modcheck import Suite  # noqa: E402
 from validation import (  # noqa: E402
+    _order_walk,
     ART_DEF,
     ExpectationFailed,
     FORM_OF,
@@ -299,7 +300,7 @@ def wall_closeup(t):
             if t._guard() and side != 0:
                 raise ExpectationFailed("SITE: the lane mark at %s records wallSide %r, not 0 (its wall north of it): %r" % (cell, side, line))
         t.bridge_call("jawa/set_draft", pawnId=painter, drafted=True)
-        t.bridge_call("jawa/order_pawn", pawnId=painter, x=x, z=z - 14, waitTicks=0)
+        _order_walk(t, painter, x, z - 14)
         t.wait_ticks(600)                                 # the painter out of frame before any shutter
         if t._guard():
             t._current.detail = "lane (cell, side): %s" % rows
@@ -568,7 +569,7 @@ def scene_spree_corridor(t):
             with _own_spree(["GrfRun"]):
                 t.wait_ticks(4000)
             t.bridge_call("jawa/set_draft", pawnId="GrfRun", drafted=True)
-            t.bridge_call("jawa/order_pawn", pawnId="GrfRun", x=x0 - 6, z=z - 14, waitTicks=0)
+            _order_walk(t, "GrfRun", x0 - 6, z - 14)
             marks = _marks_in(t, rect)
             kinds = sorted({m["def"] for m in marks})
             beauty["spree"] = _room_beauty(t, (x0 + 10, zc))
@@ -596,7 +597,7 @@ def scene_spree_corridor(t):
     def walk(nick, zz):
         t.bridge_call("jawa/set_draft", pawnId=nick, drafted=True)
         for ex in (x0, x0 + CORRIDOR_LEN - 1, x0):
-            t.bridge_call("jawa/order_pawn", pawnId=nick, x=ex, z=zz, waitTicks=0)
+            _order_walk(t, nick, ex, zz)
             t.wait_ticks(900)
         return {th["def"]: float(th.get("moodOffset") or 0) for th in _graffiti_thoughts(t, nick)}
 

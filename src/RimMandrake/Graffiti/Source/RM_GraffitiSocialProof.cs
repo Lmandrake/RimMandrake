@@ -48,8 +48,10 @@ namespace RimMandrake.Graffiti
         {
             string[] w = args.Split('/');
             Map map = Find.CurrentMap;
-            Pawn anchor = map?.mapPawns.FreeColonistsSpawned.FirstOrDefault();
-            if (anchor == null) return "error=no colonist to stand beside";
+            if (map == null) return "error=no map";
+            // Beside the first colonist; with none left on the map (an earlier chain's site vanished them), the map's middle.
+            Pawn anchor = map.mapPawns.FreeColonistsSpawned.FirstOrDefault();
+            IntVec3 near = anchor?.Position ?? map.Center;
             var req = new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true,
                 developmentalStages: DevelopmentalStage.Adult, allowDowned: false, canGeneratePawnRelations: false, mustBeCapableOfViolence: true);
             Pawn p = PawnGenerator.GeneratePawn(req);
@@ -60,7 +62,7 @@ namespace RimMandrake.Graffiti
                 p = PawnGenerator.GeneratePawn(req);
             }
             if (p.Name is NameTriple n) p.Name = new NameTriple(n.First, w[0], n.Last);
-            GenSpawn.Spawn(p, CellFinder.RandomClosewalkCellNear(anchor.Position, map, 3), map);
+            GenSpawn.Spawn(p, CellFinder.RandomClosewalkCellNear(near, map, 3), map);
             return Cast(w[0] + "/" + (w.Length > 1 ? w[1] : "") + "/" + (w.Length > 2 ? w[2] : ""));
         }
 

@@ -26,12 +26,29 @@ namespace RimMandrake.Graffiti
             raidFaction = Enemy();
             if (raidFaction == null) return "REFUSED no humanlike enemy faction in this game";
             BuildInterior(map);
+            // The raiders stand SOUTH of the room, two cells off its south wall, whose front face (row -1) is the exterior face a mark can
+            // sit on. North of the room they saw only the main wall's hidden back face and no front face lay within the tagger's reach (6):
+            // every leaving tagged nothing (visit 1 on ArchBig, 2026-12-06: eligible 0 on five chains). The band is cleared first: the site
+            // proper (BuildSite) is the room's own rectangle.
+            foreach (IntVec3 c in new CellRect(origin.x, origin.z - 4, W, 4))
+            {
+                if (!c.InBounds(map)) return "REFUSED the band south of the site is out of bounds at " + c;
+                foreach (Thing t in c.GetThingList(map).ToList())
+                {
+                    if (t is Pawn pp && pp.Faction == Faction.OfPlayer) continue;
+                    if (!t.Destroyed) t.Destroy(DestroyMode.Vanish);
+                }
+                map.terrainGrid.SetTerrain(c, TerrainDefOf.Concrete);
+                map.roofGrid.SetRoof(c, null);
+                map.fogGrid.Unfog(c);
+                map.areaManager.Home[c] = true;
+            }
             raiders = new List<Pawn>();
             raidTick = Find.TickManager.TicksGame;
             for (int i = 0; i < n; i++)
             {
                 Pawn p = EnemyPawn(raidFaction);
-                GenSpawn.Spawn(p, Cell(2 + 3 * i, WallRow + 2), map);
+                GenSpawn.Spawn(p, Cell(2 + 3 * i, -2), map);
                 raiders.Add(p);
             }
             raidLord = LordMaker.MakeNewLord(raidFaction, new LordJob_AssaultColony(raidFaction, canKidnap: false, canTimeoutOrFlee: false,

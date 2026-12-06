@@ -208,16 +208,23 @@ namespace RimMandrake.Graffiti
         }
 
         /// <summary>What this mark does to its cell's beauty, roofs aside: its craft as its form takes it (a scrawl's vandalism costs more:
-        /// RM_GraffitiKernel.MarkBeauty), or a crossed-out ruin of it. This is the number the Beauty stat and both inspect lines show.</summary>
+        /// RM_GraffitiKernel.MarkBeauty), or a crossed-out ruin of it. This is the number the Beauty stat and both inspect lines show, so it
+        /// sits on the stat's own grid: Beauty rounds (StatDef roundValue, a banker's round), and a half step left the stat at -10 while the
+        /// inspect lines and the room said -9.5 (visit 1 on ArchBig, 2026-12-06, sc_beauty_pair: awful -10 vs -9.5, poor -2 vs -2.5).</summary>
         public float NetBeauty
         {
             get
             {
                 float worn = 1f - 0.6f * Fade;
-                if (!hasCraft) return this.GetStatValue(StatDefOf.Beauty) * worn;
-                ModExtension_Graffiti ext = def.GetModExtension<ModExtension_Graffiti>();
-                float net = ext != null ? RM_GraffitiKernel.MarkBeauty(ext.form, craft) : RM_GraffitiKernel.CraftBeauty(craft);
-                return (defaced ? System.Math.Min(net, RM_GraffitiKernel.CraftBeauty(RM_GraffitiKernel.Poor)) : net) * worn;
+                float net;
+                if (!hasCraft) net = this.GetStatValue(StatDefOf.Beauty) * worn;
+                else
+                {
+                    ModExtension_Graffiti ext = def.GetModExtension<ModExtension_Graffiti>();
+                    float made = ext != null ? RM_GraffitiKernel.MarkBeauty(ext.form, craft) : RM_GraffitiKernel.CraftBeauty(craft);
+                    net = (defaced ? System.Math.Min(made, RM_GraffitiKernel.CraftBeauty(RM_GraffitiKernel.Poor)) : made) * worn;
+                }
+                return StatDefOf.Beauty.roundValue ? (float)Mathf.RoundToInt(net) : net;
             }
         }
 

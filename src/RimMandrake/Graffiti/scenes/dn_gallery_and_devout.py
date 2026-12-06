@@ -14,6 +14,7 @@ if _GRAFFITI not in sys.path:
 
 from modcheck import Suite  # noqa: E402
 from validation import (  # noqa: E402
+    _order_walk,
     ART_DEF,
     CRAFTS,
     ExpectationFailed,
@@ -29,6 +30,7 @@ from validation import (  # noqa: E402
     _GAL_PAGES,
     _all_marks,
     _craft_at,
+    _order_in_band,
     _graffiti_errors,
     _graffiti_thoughts,
     _held,
@@ -177,19 +179,20 @@ def scene_art_skill(t):
         for viewer in ("GrfSeeCtlA", "GrfSeeCtlB"):
             _recruit(t, viewer)
         _no_cleaning(t)
+        rolled = {}
         for key, (painter, art, viewer) in sorted(cast.items()):
-            mid, m = _order_mark(t, painter, ART_DEF, "", *cells[key][1])
+            ok = (lambda c: c <= 1) if key == "low" else (lambda c: c >= 3)
+            mid, craft, line, rolled[key] = _order_in_band(t, painter, ART_DEF, "", cells[key][1][0], cells[key][1][1], ok)
             if t._guard():
-                craft, line = _craft_at(t, *cells[key][1])
                 marks[key] = (mid, craft, line)
             t.bridge_call("jawa/set_draft", pawnId=painter, drafted=True)
-            t.bridge_call("jawa/order_pawn", pawnId=painter, x=x + 18, z=z + 16, waitTicks=0)
+            _order_walk(t, painter, x + 18, z + 16)
         if t._guard():
             lo, hi = marks["low"][1], marks["high"][1]
             if lo > 1 or hi < 3:              # CraftStage (RM_GraffitiKernel.cs:1059): poor or worse is ugly, good or better is fine art
                 raise ExpectationFailed("SITE: the crafts came out skill 2 %s, skill 16 %s (want poor or worse, good or better); re-stage: %s"
                                         % (CRAFTS[lo], CRAFTS[hi], [marks[k][2] for k in marks]))
-            t._current.detail = "empty rooms %s; skill 2 %s, skill 16 %s" % (base, CRAFTS[lo], CRAFTS[hi])
+            t._current.detail = "empty rooms %s; skill 2 %s, skill 16 %s (rolls %s)" % (base, CRAFTS[lo], CRAFTS[hi], rolled)
 
     with t.component("room_beauty_follows_skill", shows=["mark_ugliness_is_visible"]):
         if t._guard():
@@ -227,7 +230,7 @@ def scene_art_skill(t):
             if craft < 3:
                 raise ExpectationFailed("SITE: the skilled mockery came out %s (want good: Mockery is a Tag, ceiling good); re-stage: %s" % (CRAFTS[craft], line))
             t.bridge_call("jawa/set_draft", pawnId=mock_painter, drafted=True)
-            t.bridge_call("jawa/order_pawn", pawnId=mock_painter, x=x + 18, z=z + 16, waitTicks=0)
+            _order_walk(t, mock_painter, x + 18, z + 16)
             t.wait_ticks(2000)
             have = {th.get("def"): th for th in _graffiti_thoughts(t, mock_subject)}
             if "RM_Graffiti_Humiliated" not in have or "RM_Graffiti_FineArt" not in have:
