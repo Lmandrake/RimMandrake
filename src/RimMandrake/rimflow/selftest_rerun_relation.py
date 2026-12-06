@@ -22,6 +22,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from copy import deepcopy
 from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1754,12 +1755,15 @@ def t_repeated_relation_reads_nothing_again():
         rows = all_rows(tr.base, tests)
         a1 = RR.relate(tr.root, MOD, tests, rows, runner=counting)
         n1 = len(calls)
-        a1["planted"] = "edited by its caller"
+        expected = deepcopy(a1)
+        a1["rows"]["sc_a"]["state"] = "untouched"
         a2 = RR.relate(tr.root, MOD, tests, rows, runner=counting)
         again = calls[n1:]
         ok("repeated-relation-reads-nothing-again: the same relate() a second time asks git only to resolve HEAD, and "
-           "answers the same", n1 > 5 and len(again) <= 1 and all("rev-parse" in c for c in again)
-           and a2 == {k: v for k, v in a1.items() if k != "planted"}, {"first": n1, "again": again})
+           "a caller's edit to a nested row leaves the answer unchanged",
+           n1 > 5 and len(again) <= 1 and all("rev-parse" in c for c in again)
+           and expected["rows"]["sc_a"]["state"] == "touched" and a2 == expected,
+           {"first": n1, "again": again, "row": a2["rows"]["sc_a"]})
         tr.write("design/concepts/Planted/version/exercises.json", json.dumps({"checks": {}}))
         n2 = len(calls)
         RR.relate(tr.root, MOD, tests, rows, runner=counting)
