@@ -493,6 +493,12 @@ def t_two_failed_gemini_tries_hand_the_ticket_to_opus():
     _tick({"H": _item(verdict="holds")}, t, apply=True, keep=True)
     lane = LD._read(os.path.join(LD.sdir(), "state.json"), {})["codex_lane"]["items"]["H"]
     assert not lane.get("gemini_failed") and t.notes == [], (lane, t.notes)
+    # a check that could not look spends no try: it is no outcome of the work (failure_class: COULD NOT LOOK)
+    _seed_try("C", 1, "could_not_look", jobs=["earlier"])
+    t = _Tick()
+    _tick({"C": _item()}, t, apply=True, keep=True)
+    lane = LD._read(os.path.join(LD.sdir(), "state.json"), {})["codex_lane"]["items"]["C"]
+    assert lane.get("gemini_failed") == 1 and t.notes == [] and t.claude == [], (lane, t.notes, t.claude)
 
 
 def t_gemini_pacing_is_the_account_plans_leave_line():

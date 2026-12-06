@@ -141,6 +141,18 @@
    "n": 1,
    "why": "reads of one file again after a transient drvfs errno; no outcome of the work is counted or spent"
   },
+  "src/RimMandrake/rimflow/codex_lane.py::after_gemini::int(rec.get('gemini_failed') or 0) >= GEMINI_TRIES": {
+   "n": 1,
+   "why": "counts Gemini whole-job tries whose ticket check read fails on the published result: an outcome of the work; a void, a quota refusal or a check that could not look is never counted (codex_lane.plan counts only outcome fails)"
+  },
+  "src/RimMandrake/rimflow/codex_lane.py::gemini_fit::int(rec.get('gemini_failed') or 0) < GEMINI_TRIES": {
+   "n": 1,
+   "why": "counts Gemini whole-job tries whose ticket check read fails on the published result: an outcome of the work; a void, a quota refusal or a check that could not look is never counted (codex_lane.plan counts only outcome fails)"
+  },
+  "src/RimMandrake/rimflow/codex_lane.py::plan::int(r.get('gemini_failed') or 0) >= GEMINI_TRIES": {
+   "n": 1,
+   "why": "counts Gemini whole-job tries whose ticket check read fails on the published result: an outcome of the work; a void, a quota refusal or a check that could not look is never counted (codex_lane.plan counts only outcome fails)"
+  },
   "src/RimMandrake/rimflow/codex_lane.py::plan::int(r.get('voids') or 0) >= max_voids": {
    "n": 1,
    "why": "counts system failures only (a unit gone, no answer from the door, no clone, no diff): none is the work's, so no try of the ticket is spent; at the bound the Claude lane takes the ticket, and a refusal at his leave line is no strike"

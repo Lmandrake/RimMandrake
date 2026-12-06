@@ -394,9 +394,9 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None):
             res = r.get("remote_result") if r.get("host") else result_of(r.get("job") or "")
             if res and res.get("state") in ("built", "failed", "void", "whole_returned"):
                 r.update(state=res["state"], why=res.get("why"), at=now)
-                if r.get("kind") == "gemini" and res["state"] == "whole_returned" and res.get("outcome") != "holds":
-                    # a Gemini try whose check did not hold on the published result: GEMINI_TRIES of them hand the
-                    # ticket to an Opus run (gemini_fit, gemini_handoff)
+                if r.get("kind") == "gemini" and res["state"] == "whole_returned" and res.get("outcome") == "fails":
+                    # a Gemini try whose check read fails on the published result: GEMINI_TRIES of them hand the
+                    # ticket to an Opus run (gemini_fit, gemini_handoff). A check that could not look spends no try
                     r["gemini_failed"] = int(r.get("gemini_failed") or 0) + 1
                     r["gemini_jobs"] = list(r.get("gemini_jobs") or []) + [r.get("job")]
                 if str(r.get("kind") or "").startswith("gemini"):

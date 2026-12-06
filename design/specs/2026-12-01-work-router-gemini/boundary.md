@@ -30,7 +30,7 @@ sign-in, a quota refusal, a closed 5-hour window, the machine's load line and th
 - Opus keeps every other ticket: any other check, a mod's work, live work, a machinery review, a provider order, a
   judge, and every blind boundary as the rules place them.
 - A Gemini result lands only when the ticket's own check holds on the published result (`gemini_lane.run`). After
-  `GEMINI_TRIES` (2) tries whose check did not hold, the lane writes one note on the ticket naming each job folder
+  `GEMINI_TRIES` (2) tries whose check read fails (a check that could not look spends no try), the lane writes one note on the ticket naming each job folder
   (its `answer.md` and `result.json`). The Claude lane then gives the ticket an Opus run, never the Sonnet run that
   its test check would pick (`after_gemini`).
 
