@@ -2144,3 +2144,52 @@ Outcome: CLEAN
 - what: Read `control_snapshot.py` whole against `design/specs/2026-11-29-one-control-store/boundary.md`. Verified single-transaction build, flock push serialization, atomic temp+fsync+replace write, and stale/malformed `SettingUnreadable` guards. `selftest_control_settings.py` passed (30 of 30). Marked clean.
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE coverage_judge.py   Sat Dec  5 18:44:29 PST 2026
+- files: src/RimMandrake/rimflow/coverage_judge.py
+- result: CLEAN
+- what: Read `coverage_judge.py` whole against its six boundary pages and `selftest_coverage_judge.py`. Verified slot closure, changed-passage rules, delta merge, void handling, look reservation, judge fix chain, and bar-rule filtering. `code_review_status.py check` read CLEAN on all 6 pages; `selftest_coverage_judge.py` passed. Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE launch_checks.py   Sat Dec  5 18:44:29 PST 2026
+- files: src/RimMandrake/rimflow/launch_checks.py
+- result: CLEAN
+- what: Read `launch_checks.py` whole against `2026-11-19-judge-gates-and-designer-close/boundary.md` and `selftest_launch_checks.py`. Verified `## launch-checks` parsing, non-refusal on `CANNOT_RUN`/timeouts, refusal repairs, and `block_for` validation. `code_review_status.py check` read CLEAN (10 of 10); `selftest_launch_checks.py` passed. Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE list_home.py   Sat Dec  5 18:44:29 PST 2026
+- files: src/RimMandrake/rimflow/list_home.py
+- result: CLEAN
+- what: Read `list_home.py` whole against its four boundary pages (`old-tickets-by-home`, `one-start-check`, `bundle-options`, `noon-holds-off`). Verified `fields`, `read_rows`, `rule_home` cycle guard, `place_rows`, and `offer` fail-closed game pause checks. `code_review_status.py check` read CLEAN on all 4 pages. Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE modledger_reader.py   Sat Dec  5 18:44:29 PST 2026
+- files: src/RimMandrake/rimflow/modledger_reader.py
+- result: CLEAN
+- what: Read `modledger_reader.py` whole against its docstring contract and `selftest_modledger_backfill.py`. Verified record/prompt formatting, versioned hashing, `claude -p` toolless `/tmp` invocation, budget guard, two-pass currency check, and atomic save. `selftest_modledger_backfill.py` passed (0 failures). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE one_mod_rule.py   Sat Dec  5 18:44:29 PST 2026
+- files: src/RimMandrake/rimflow/one_mod_rule.py
+- result: CLEAN
+- what: Read `one_mod_rule.py` whole against `design/specs/2026-12-02-noon-holds-off/boundary.md`. Verified `game_mods` exemptions, fail-closed `not_advancing` on store errors, and `advancing_why` connection cleanup. `code_review_status.py check` read CLEAN (11 of 11). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE run_alive.py   Sat Dec  5 18:44:29 PST 2026
+- files: src/RimMandrake/rimflow/run_alive.py
+- result: CLEAN
+- what: Read `run_alive.py` whole against `design/specs/2026-11-23-run-alive/boundary.md`. Verified `decide`, `spend_talk` stripping, origin fence check, cgroup/proc walks, remote-host blindness, atomic `.alive.json` writes, and host-end relay. `code_review_status.py check` read CLEAN (16 of 16). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE systemd_units_batch   Sat Dec  5 18:44:29 PST 2026
+- files: src/RimMandrake/Utils/systemd/rm-door-reads-refresh.timer, src/RimMandrake/Utils/systemd/rm-idle-assets.service, src/RimMandrake/Utils/systemd/rm-idle-assets.timer, src/RimMandrake/Utils/systemd/rm-publish-watchdog.service, src/RimMandrake/Utils/systemd/rm-publish-watchdog.timer, src/RimMandrake/Utils/systemd/rm-selftests-weekly.timer, src/RimMandrake/Utils/systemd/rm-tip-check.service, src/RimMandrake/Utils/systemd/rm-tip-check.timer
+- result: CLEAN
+- what: Read all 8 unread systemd units whole and checked their `ExecStart` targets and boundary pages (`idle-assets-wake` 9/9 CLEAN, `publish-watchdog` 9/9 CLEAN). Verified schedules, `TimeoutStartSec` hang guards, `Slice=rm-verifier.slice`, `UnsetEnvironment`, and `WantedBy=timers.target`. Marked all 8 clean.
+- landed: main (with this log entry)
+- machine: nothing
