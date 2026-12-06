@@ -490,7 +490,13 @@ class Graph(object):
         m = self.mod(rel)
         node = m.funcs[q]
         out = set()
+        discarded = set()
         for n in own_nodes(node):
+            # A bare reference is discarded. References passed as callbacks can still be reached.
+            if isinstance(n, ast.Expr) and isinstance(n.value, (ast.Name, ast.Attribute)):
+                discarded.add(n.value)
+            if n in discarded:
+                continue
             if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load):
                 if n.id in m.top:
                     out.add((rel, m.top[n.id]))

@@ -102,6 +102,16 @@ def t_the_filler_bug_planted_again_is_red():
     assert has(bad, "testq_fault_rerun: is blind to game_pause"), bad
 
 
+def t_a_discarded_raid_reader_reference_is_red():
+    rel = "Utils/testq/pipeline_admit.py"
+    source = G.text(rel)
+    call = "    what = [RP.chain_paused(mod, c) for c in names]"
+    assert source.count(call) == 1, rel
+    planted = source.replace(call, "    RP.chain_paused\n    what = [None for c in names]")
+    bad = census(overlay={rel: planted})
+    assert has(bad, "testq_idle_filler: is blind to raid_pause", "raid_pause.chain_paused"), bad
+
+
 def t_each_entry_says_one_thing_of_each_kind():
     st = copy.deepcopy(W.STARTERS)
     st["red_dispatch"]["na"].pop("host_switch")                                  # neither
@@ -146,6 +156,7 @@ def main(argv=None):
              t_a_program_that_starts_work_and_is_not_on_the_list_is_red,
              t_a_list_entry_that_names_a_reader_the_starter_does_not_call_is_red,
              t_the_filler_bug_planted_again_is_red,
+             t_a_discarded_raid_reader_reference_is_red,
              t_each_entry_says_one_thing_of_each_kind,
              t_a_tree_that_cannot_be_read_is_could_not_look]
     for fn in tests:
