@@ -10,7 +10,7 @@
   "UtilityCreatures"
  ],
  "all_switches": [],
- "last_act_at": 1796512432.5820844,
+ "last_act_at": 1796515814.0498307,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000258",
@@ -36,15 +36,6 @@
    "date": "2026-11-30",
    "mod": "FlowWorks",
    "said": "his word: FlowWorks 0.2.0 is locked in but does not start until the Gimme Some Slack 0.3.0 increment is done; the Designer run that opens the version is design text and runs by hand; owed item RIMMANDRAKE_START_FLOWWORKS_ZERO_TWO_WHEN_SLACK_ZERO_THREE_IS_DONE"
-  },
-  "Graffiti": {
-   "act": "ct_000633",
-   "at_pacific": "2026-12-05 01:13:41 AM PST",
-   "control": true,
-   "date": "2026-12-05",
-   "design_ok": true,
-   "mod": "Graffiti",
-   "said": "incident maturation-20261205083833: Graffiti reads PAUSED on a stale Conductor journal hold (stage 4+5, 2026-11-18, his token-reset stop) whose source hold the window lifted 2026-12-04 11:15 PM PST; its readiness.md reads NOT READY (adversary review RIMMANDRAKE_REVIEW_PREPARED_GRAFFITI_ADVERSARIALLY_PREDICT_FAILURES BLOCKS the route), so Graffiti must not run forward; park it on its readiness list like Ignition ct_000498. Design text still runs. lost: nothing runs that could run (readiness NOT READY); undo: ./pipe on Graffiti"
   },
   "MachineLooks": {
    "act": "ct_000259",
@@ -139,10 +130,10 @@
    "store": true
   }
  },
- "rev": 650,
+ "rev": 651,
  "schema": 1,
- "sent_at": 1796512885.1704764,
- "sent_at_utc": "2026-12-05T23:21:25Z",
+ "sent_at": 1796516485.326906,
+ "sent_at_utc": "2026-12-06T00:21:25Z",
  "settings": {
   "account_plan.accounts": {
    "codex": {
@@ -733,16 +724,6 @@
    "scope": "mod:GelatinousSlime",
    "until": null,
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
-  },
-  {
-   "act": "ct_000633",
-   "at_pacific": "2026-12-05 01:13:41 AM PST",
-   "date": "2026-12-05",
-   "layer": "control",
-   "said": null,
-   "scope": "mod:Graffiti",
-   "until": null,
-   "why": "incident maturation-20261205083833: Graffiti reads PAUSED on a stale Conductor journal hold (stage 4+5, 2026-11-18, his token-reset stop) whose source hold the window lifted 2026-12-04 11:15 PM PST; its readiness.md reads NOT READY (adversary review RIMMANDRAKE_REVIEW_PREPARED_GRAFFITI_ADVERSARIALLY_PREDICT_FAILURES BLOCKS the route), so Graffiti must not run forward; park it on its readiness list like Ignition ct_000498. Design text still runs. lost: nothing runs that could run (readiness NOT READY); undo: ./pipe on Graffiti"
   },
   {
    "act": "ct_000006",
