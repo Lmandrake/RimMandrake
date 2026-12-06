@@ -35,6 +35,7 @@ from validation import (  # noqa: E402
     _hold_at,
     _humans,
     _mark_line,
+    _marks_in,
     _need_pressure,
     _no_cleaning,
     _order_mark,
@@ -47,9 +48,11 @@ from validation import (  # noqa: E402
     _room_beauty,
     _side_at,
     _site_start,
+    _staged,
     _static,
     _verify_run,
     _wall_run,
+    _wall_run_count,
     _walls_at,
     _word,
 )
@@ -107,6 +110,8 @@ def beauty_pair(t):
         t.bridge_call("jawa/map_commit")
         t.bridge_call("jawa/spawn_batch", ops="%s:%d,%d;RM_Graffiti_TallyMarks:%d,%d"
                       % (VANDAL_DEF, x - 4, z + 1, x + 4, z + 1))
+        _staged(t, "mark pair or wall run", _wall_run_count(t, x - 8, z, 17) >= 17 and len(
+            _marks_in(t, "%d,%d,9,1" % (x - 4, z + 1), defs="%s,RM_Graffiti_TallyMarks" % VANDAL_DEF)) >= 2)
 
     with t.component("beauty_pair", shows=["mark_ugliness_is_visible"]):
         t.screenshot(rect=(x - 8, z - 1, 17, 4), padding=0, ppc=PLAY_PPC)

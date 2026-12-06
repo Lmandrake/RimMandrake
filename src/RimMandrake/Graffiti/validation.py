@@ -188,6 +188,19 @@ def _wall_run(t, x0, z, length):
     t.bridge_call("jawa/spawn_batch", ops=ops, stuff="Steel")
 
 
+def _wall_run_count(t, x0, z, length):
+    """How many walls stand on the row of `_wall_run(t, x0, z, length)`, read back from the map (0 on an empty answer)."""
+    r = t.bridge_call("jawa/list_things", defName="Wall", rect="%d,%d,%d,1" % (x0, z, length), limit=length + 5) or {}
+    return len(r.get("things") or [])
+
+
+def _staged(t, what, ok):
+    """A site_ready component reads back what it staged: an empty answer is UNMEASURED, never a PASS on nothing
+    (scene_empty_game.py: each bridge call there answers a bare success and the map holds nothing)."""
+    if t._guard() and not ok:
+        raise ExpectationFailed("UNMEASURED: the site staged no %s (read back from the map)" % what)
+
+
 def _all_colonists(t):
     r = t.bridge_call("jawa/list_pawns", limit=200)
     return [p for p in ((r or {}).get("pawns") or []) if p.get("id")]
@@ -727,8 +740,9 @@ def _reload(t, name=RELOAD_SAVE):
 def _graffiti_errors(t):
     """Error lines naming this mod's marks or a dead reference, drained from the game log (jawa/drain_log errorsOnly)."""
     r = t.bridge_call("jawa/drain_log", limit=500, errorsOnly=True) or {}
-    if t._guard() and r.get("success") is False:
-        raise ExpectationFailed("jawa/drain_log unreadable: %r" % r)
+    if t._guard() and (r.get("success") is False or not isinstance(r.get("messages"), list)):
+        # drain_log answers `messages` (a list, maybe empty) on every success: no list is no reading, not a clean log
+        raise ExpectationFailed("UNMEASURED: jawa/drain_log gave no message list: %r" % (r,))
     msgs = [str(m.get("text", "")) for m in r.get("messages") or []]
     return [m for m in msgs if "rmMark" in m or "Graffiti" in m or "Filth_Mark" in m or "Could not resolve reference" in m]
 

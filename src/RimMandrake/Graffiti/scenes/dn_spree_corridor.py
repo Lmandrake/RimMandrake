@@ -57,10 +57,12 @@ from validation import (  # noqa: E402
     _side_at,
     _site_start,
     _spree_lanes,
+    _staged,
     _static,
     _temper,
     _trace_lines,
     _wall_run,
+    _wall_run_count,
     _walls,
     _who,
     _word,
@@ -83,6 +85,7 @@ def forced_paint_job(t):
         _wall_run(t, x - 5, z + 1, 11)
         walker = t.spawn_pawn("Colonist", hostile=False)
         _no_cleaning(t)
+        _staged(t, "colonist or wall run", walker and _wall_run_count(t, x - 5, z + 1, 11) >= 11)
 
     with t.component("paints_mark_at_interval", toggle="paintIntervalTicks"):
         _settle_painter(t, walker)
@@ -118,6 +121,7 @@ def mental_break_spree(t):
         _wall_run(t, x - 5, z + 3, 11)
         walker = t.spawn_pawn("Colonist", hostile=False)
         _no_cleaning(t)
+        _staged(t, "colonist or wall run", walker and _wall_run_count(t, x - 5, z + 3, 11) >= 11)
 
     with t.component("mental_break_assigns_paint_job", toggle="paintingEnabled"):
         _settle_painter(t, walker)
@@ -157,6 +161,8 @@ def spree_wall(t):
             row = ((r or {}).get("pawns") or [{}])[0]
             painters.append(row.get("id"))
         _no_cleaning(t)
+        _staged(t, "painter or lane wall", painters and all(painters)
+                and all(_wall_run_count(t, ln["x0"], ln["wall_z"], LANE_LEN) >= LANE_LEN for ln in lanes))
         for pid in painters:
             if pid:
                 _settle_painter(t, pid)
