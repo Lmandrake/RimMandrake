@@ -305,6 +305,21 @@ global.document = {body: {dataset: {built: '%s'}}, getElementById: id => els[id]
             assert got["hidden"] is True and got["t"] == ["4 files", "7 lines"], got
 
 
+def t_build_creates_output_directory_before_cache():
+    with tempfile.TemporaryDirectory(prefix="cbnow_parent_") as parent:
+        root = repo()
+        try:
+            out = os.path.join(parent, "new-output")
+            rc, _, _ = build(root, out=out, write=False)
+            assert rc == 0 and not os.path.exists(out), "a read-only build created the output directory"
+            rc, _, _ = build(root, out=out)
+            assert rc == 0, rc
+            for name in (CN.CACHE_NAME, CN.FACTS_NAME, CN.PAGE_NAME):
+                assert os.path.isfile(os.path.join(out, name)), name
+        finally:
+            shutil.rmtree(root)
+
+
 def t_whole_page_or_none():
     out = tempfile.mkdtemp(prefix="cbnow_out_")
     target = os.path.join(out, CN.PAGE_NAME)
@@ -427,7 +442,7 @@ def main():
              t_flagged_unmeasured_when_unreadable,
              t_page_state_where_a_page_names_it, t_tests_cache_reused_only_when_unchanged,
              t_could_not_look_says_unmeasured, t_stale_clone_says_unmeasured, t_stale_page_says_so,
-             t_whole_page_or_none, t_no_network_no_model, t_click_a_cell_drills_in, t_a_mod_file_takes_its_mod_bar_state]
+             t_build_creates_output_directory_before_cache, t_whole_page_or_none, t_no_network_no_model, t_click_a_cell_drills_in, t_a_mod_file_takes_its_mod_bar_state]
     failed = 0
     for t in tests:
         try:

@@ -735,10 +735,11 @@ def _atomic(path, text):
 def build(root=REPO, out=None, now=None, pages=None, runner=None, run_tests=True, native_out=None, write=True):
     """-> (exit code, facts). Writes the page and the facts file unless write=False."""
     now = time.time() if now is None else now
+    if write:
+        os.makedirs(out, exist_ok=True)
     facts = gather(root, out, now, pages=pages, runner=runner, run_tests=run_tests and write)
     rc = 3 if facts["causes"] else 0
     if write:
-        os.makedirs(out, exist_ok=True)
         _atomic(os.path.join(out, FACTS_NAME), json.dumps(facts, indent=1))
         _atomic(os.path.join(out, PAGE_NAME), render(facts, native_out or out))
     return rc, facts
