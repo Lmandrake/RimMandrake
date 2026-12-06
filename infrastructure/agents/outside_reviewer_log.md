@@ -2785,3 +2785,10 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-01-stages-are-report-cards/boundary.md` whole against `report_cards.py` and `selftest_report_cards.py`. Verified `a-segment-that-crosses-stages-or-acts-is-not-a-rename` matches `segment_reading` and `observe`. `boundary_check.py` read 117 of 117 promises covered, and `selftest_report_cards.py` passed (`PASS: 0 failed`). Marked clean; census now reads `RESULT: 0 left of 2197 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+## PREFLIGHT   Sun Dec  6 06:18:58 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `3ca5eb36501`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2197 matched`: 2033 read, 164 flagged, 0 left), Kind 4 `rulings.csv` (336 BARE rows, 0 missing from `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (1 mod updated since the 05:54 PST audit: `FlowWorks` has 2 updated XML files in `751273cedad`). Proceeding to Kind 5 def audit for `FlowWorks`.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
