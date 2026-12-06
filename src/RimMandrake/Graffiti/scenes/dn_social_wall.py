@@ -77,6 +77,8 @@ from validation import (  # noqa: E402
 
 suite = Suite("Graffiti")
 suite.toggles = list(SUITE_TOGGLES)
+# GraffitiSocial.Sting's trace line: '<tick> <reader> stung again by <Def>@(x, 0, z) by <maker> -> <reaction>[ (drafted)][ (logged today)]'
+_STUNG = re.compile(r"^\d+ (\S+) stung again by (\w+)@\((-?\d+), 0, (-?\d+)\) by \S+ -> (\w+)( \(drafted\))?")
 
 def _order_held(t, painter, defn, about, x, z, **kw):
     """_order_mark for a painter held drafted between orders: undrafted for the order, drafted again once its mark stands, so it paints
@@ -178,6 +180,47 @@ def scene_mockery(t):
             if r in ("Gleeful", "Amused") or fun:
                 raise ExpectationFailed("the neutral viewer read the mockery as %s and holds %s" % (r, fun))
             t._current.detail = "neutral read it as %s" % r
+
+    with t.component("hurt_shows_again_drafted_and_released"):
+        # His walk, 2026-12-06 (RIMMANDRAKE_FIX_GRAFFITI_INSULT_SHOWS_NO_OFFENSE_AT_HIS_WALK): "I Drafted a colonist next to a mark that
+        # should offend him, and I did not see any offense. I released him, and still did not see any offense." The subject stays held
+        # drafted; the friend is released (undrafted, an ordered Wait at its spot). Within the day of their first reading each stands in
+        # sight of the mockery; each must show the hurt again (a line over them: the trace 'stung again', read with its drafted flag) once
+        # the sting clock (RM_GraffitiKernel.StingTicks, 2500) from the first reading has run, and the Social log holds that reader's line
+        # of the hurt. FAIL: no sting from one of them in 4000 ticks
+        # (the parent build: a look within the day of a reading gave Nothing; live on his walk save, exp2 of the item).
+        if t._guard():
+            if reaction(friend) != "FriendDefends":
+                raise ExpectationFailed("SITE: the friend read the mockery as %r, not FriendDefends: no hurt to show again" % (reaction(friend),))
+            fid = _id_of(t, friend)
+            t.bridge_call("jawa/set_draft", pawnId=fid, drafted=False)
+            fx, fz = _pos_of(t, friend)
+            t.bridge_call("jawa/ordered_job", pawnId=fid, jobDef="Wait", targetAX=fx, targetAZ=fz, waitTicks=0, timeoutSeconds=25)
+            stung, drafted_at = {}, {}
+            for _ in range(16):
+                t.wait_ticks(250)
+                new, _, _ = _story(t, acc)
+                for ln in new:
+                    m = _STUNG.match(ln)
+                    if m and (int(m.group(3)), int(m.group(4))) == tuple(mock_at) and m.group(1) in (subject, friend):
+                        stung.setdefault(m.group(1), m.group(5))
+                        drafted_at.setdefault(m.group(1), m.group(6) is not None)
+                if subject in stung and friend in stung:
+                    break
+            log, _ = _static(t, SOCIAL_PROOF, "PlayLog", "40")
+            fpos = _pos_of(t, friend)
+            # the Social log keeps one line of this hurt a day for each reader: the first reading's ('found what ... painted about them',
+            # 'saw what ... painted about'), or a sting's on a later day or after a load ('... again'); a sting the same day logs nothing more
+            seen_log = {n: [ln for ln in log.splitlines() if ln.split(": ", 1)[-1].startswith(n + " ") and painter in ln.split(": ", 1)[-1]]
+                        for n in (subject, friend)}
+            t._current.detail = "stung %s drafted %s; log %s; friend at %s" % (stung, drafted_at, seen_log, fpos)
+            if fpos[0] is None or abs(fpos[0] - fx) > 2 or abs(fpos[1] - fz) > 2:
+                raise ExpectationFailed("SITE: the released friend left its spot (%s, %s) -> %s: not in sight of the mockery" % (fx, fz, fpos))
+            want = {subject: ("Humiliated", True), friend: ("FriendDefends", False)}
+            bad = [n for n, (react, dr) in want.items() if stung.get(n) != react or drafted_at.get(n) is not dr or not seen_log[n]]
+            if bad:
+                raise ExpectationFailed("no visible hurt again from %s (want the subject drafted Humiliated, the friend released FriendDefends, "
+                                        "each with a Social-log line): stung %s drafted %s log %s" % (bad, stung, drafted_at, seen_log))
 
 
 CONTROL_PICKS = 3          # forced picks the tribute scene's control gives a hand with no dead friend (a hand's pick, not a share)

@@ -13,6 +13,8 @@
 //   kernel6 six lane-1-only rules (RIMMANDRAKE_EXTEND_GRAFFITI_FUZZ_SIX_RULES_LANE_ONE_CAUGHT): mood budget conserved, visit cap never
 //           recharges, a numb temperament zeroes good too, CraftBeauty(Normal) is 0, a scrawl's craft ceiling never passes Poor, no
 //           confront fight chance from a zero vanilla factor or zero temper
+//   sting   a look at a mark: a due reading is read; a hurt seen again within the day shows its sting, at most once per StingTicks; no
+//           pleasant reaction stings (RIMMANDRAKE_FIX_GRAFFITI_INSULT_SHOWS_NO_OFFENSE_AT_HIS_WALK)
 // A failing case is printed as `family seed N: message | detail`; --fuzz-seed N replays it.
 using System;
 using System.Collections.Generic;
@@ -667,6 +669,49 @@ namespace RimMandrake.Graffiti.SelfTest
             Check(ch == (now && !was ? 1 : !now && was ? -1 : 0), $"PressureChange(was={was}, marks={marks}, on={on}) = {ch}");
         }
 
+        // ════════════════════════ sting ════════════════════════
+        // RIMMANDRAKE_FIX_GRAFFITI_INSULT_SHOWS_NO_OFFENSE_AT_HIS_WALK. Owner at his walk, 2026-12-06: "I Drafted a colonist next to a mark that
+        // should offend him, and I did not see any offense. I released him, and still did not see any offense. [...] Drafted pawns should still
+        // be affected by insults." Live on his walk save the colonist had read the mockery 9335 ticks before, and a look within the day of a
+        // reading gave Nothing: the hurt showed only at the first reading. The rule: a look at a mark whose reading is due reads it; any other
+        // look at a mark that hurts this viewer shows the sting, at most once per StingTicks per viewer; a pleasant or empty reaction shows
+        // nothing. The look takes no drafted input at all: a drafted pawn looks like any other.
+        private static readonly RM_Reaction[] Hurts = { RM_Reaction.Humiliated, RM_Reaction.FriendDefends, RM_Reaction.Offended, RM_Reaction.Jealous, RM_Reaction.RivalTag };
+
+        private static List<string> Sting(int n, int seed)
+        {
+            var fails = Loop("sting", 1, 1, _ =>
+            {
+                Steps++;
+                // his look: the subject of a mockery read it earlier in the day, never stung since, now stands at it
+                Check(RM_GraffitiKernel.LookOf(false, RM_Reaction.Humiliated, -1, 10003) == RM_Look.Sting,
+                    "a colonist who read a mockery about them earlier in the day, standing at it again, shows nothing (his walk: 'I did not see any offense')");
+                Check(RM_GraffitiKernel.LookOf(false, RM_Reaction.FriendDefends, -1, 10003) == RM_Look.Sting, "the mocked one's friend, standing at it again, shows nothing");
+                foreach (RM_Reaction h in Hurts) Check(RM_GraffitiKernel.Stings(h), h + " is a hurt that should sting again");
+                foreach (RM_Reaction p in new[] { RM_Reaction.None, RM_Reaction.ShrugsOff, RM_Reaction.Gleeful, RM_Reaction.Honored, RM_Reaction.Warmed, RM_Reaction.Mourning,
+                    RM_Reaction.Amused, RM_Reaction.Moved, RM_Reaction.Uplifted, RM_Reaction.FriendTag })
+                {
+                    Check(!RM_GraffitiKernel.Stings(p), p + " is no hurt: it must not sting");
+                }
+                Check(RM_GraffitiKernel.StingTicks > 0 && RM_GraffitiKernel.StingTicks < RM_GraffitiKernel.ReadAgainTicks, "a sting comes back sooner than a reading, and never every tick");
+            });
+            fails.AddRange(Loop("sting", n, seed, r =>
+            {
+                Steps++;
+                var react = (RM_Reaction)r.Next(Enum.GetValues(typeof(RM_Reaction)).Length);
+                int now = r.Next(0, 5_000_000);
+                int last = r.Next(4) == 0 ? -1 : now - r.Next(-200, 3 * RM_GraffitiKernel.StingTicks);
+                bool due = r.Next(2) == 0;
+                RM_Look look = RM_GraffitiKernel.LookOf(due, react, last, now);
+                bool stingDue = last < 0 || last > now || now - last >= RM_GraffitiKernel.StingTicks;
+                if (due) Check(look == RM_Look.Read, $"a reading that is due is read ({react}, last {last}, now {now})");
+                else if (RM_GraffitiKernel.Stings(react) && stingDue) Check(look == RM_Look.Sting, $"{react} seen again with no sting for {now - last} ticks shows nothing");
+                else Check(look == RM_Look.Nothing, $"{react}: a sting {now - last} ticks after the last one, or of no hurt, shows {look} (never a stream)");
+                if (!due && last >= 0 && last <= now && now - last < RM_GraffitiKernel.StingTicks) Check(look == RM_Look.Nothing, "a second sting inside StingTicks");
+            }));
+            return fails;
+        }
+
         // ════════════════════════ kernel6 ════════════════════════
         // RIMMANDRAKE_EXTEND_GRAFFITI_FUZZ_SIX_RULES_LANE_ONE_CAUGHT: six kernel rules blind lane 1 catches (lane1_rows.jsonl) that no builder
         // offline suite pinned before this item. Each check below mirrors one lane-1 oracle row by name:
@@ -753,6 +798,7 @@ namespace RimMandrake.Graffiti.SelfTest
                 ("beauty", () => Beauty()),
                 ("pressure", () => Pressure(N(4000), S(1))),
                 ("kernel6", () => KernelSix(N(2000), S(1))),
+                ("sting", () => Sting(N(20000), S(1))),
             };
             foreach (var f in fam)
             {

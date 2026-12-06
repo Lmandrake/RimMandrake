@@ -394,9 +394,24 @@ namespace RimMandrake.Graffiti
         {
             if ((mark.Position - viewer.Position).LengthHorizontalSquared > RM_GraffitiKernel.SightRadiusSq) return false;
             if (mark.Position.Fogged(map) || mark.Position.GetRoom(map) != room) return false;
-            if (ours && !mark.ReadyToBeRead(viewer, now)) return false;
             if (visitor && mark.FactionHasRead(viewer.Faction)) return false;
+            bool due = !ours || mark.ReadyToBeRead(viewer, now);
+            RM_Reaction hurt = RM_Reaction.None;
+            if (!due)
+            {
+                // His walk, 2026-12-06: a colonist stood at a mockery they had read earlier in the day, drafted then released, showed nothing.
+                // A mark that hurts its reader stings each time it is seen (RM_GraffitiKernel.LookOf). The sting clock first: it is cheap, and
+                // most looks fall inside it; then what the mark means to this reader now.
+                if (!RM_GraffitiKernel.StingDue(LastSting(viewer), now)) return false;
+                hurt = ReactionNow(viewer, mark);
+                if (RM_GraffitiKernel.LookOf(false, hurt, LastSting(viewer), now) != RM_Look.Sting) return false;
+            }
             if (!GenSight.LineOfSight(viewer.Position, mark.Position, map, skipFirstCell: true)) return false;
+            if (!due)
+            {
+                Sting(viewer, mark, hurt, now);
+                return true;
+            }
             if (visitor) return VisitorReads(viewer, mark, comp);
             bool first = mark.FirstReadBy(viewer);
             mark.NoteRead(viewer, now);
@@ -459,6 +474,14 @@ namespace RimMandrake.Graffiti
                 + standing.opinionOfSubject + ", neat " + temper.neat + ")");
             if (reaction == RM_Reaction.None) return did;
             Apply(v, m, reaction, first, m.Reach * again);
+            if (RM_GraffitiKernel.Stings(reaction))
+            {
+                // The first reading is its own sting (its line, its log): the next comes an hour on at the earliest, and logs on another day.
+                // A reading a day later says nothing in Apply, so it stings here when one is due.
+                int now = Find.TickManager.TicksGame;
+                if (first) NoteStung(v, m, now);
+                else if (RM_GraffitiKernel.StingDue(LastSting(v), now)) Sting(v, m, reaction, now);
+            }
             if (Treasures(reaction)) m.NoteValued(v);
             if (!first) return true;
             m.NoteReaction(reaction);
@@ -470,6 +493,66 @@ namespace RimMandrake.Graffiti
             comp.AddGrudge(v, m, other, answer);
             if (answer != RM_Answer.None) Trace(v.LabelShort + " means to " + answer + (other != null ? " against " + other.LabelShort : ""));
             return true;
+        }
+
+        /// <summary>What this mark means to this reader now, without reading it: the same table as a reading (a numb reader, the painter
+        /// and a crossed-out mark feel nothing).</summary>
+        private static RM_Reaction ReactionNow(Pawn v, Filth_Mark m)
+        {
+            if (m.maker == v || GraffitiTemperament.IsNumb(v) || !RM_GraffitiKernel.StillSpeaks(m.defaced, false)) return RM_Reaction.None;
+            return RM_GraffitiKernel.ReactionOf(m.Meaning, StandingOf(v, m));
+        }
+
+        // Each pawn's last sting, and each (reader, mark) sting's last Social-log line. Display throttles only: not saved; a new game or a
+        // load starts them from nothing (ResetForGame), so the first sight after a load shows.
+        private static readonly Dictionary<int, int> lastSting = new Dictionary<int, int>();
+        private static readonly Dictionary<long, int> stingLogged = new Dictionary<long, int>();
+
+        private static int LastSting(Pawn v)
+        {
+            return lastSting.TryGetValue(v.thingIDNumber, out int at) ? at : -1;
+        }
+
+        private static void NoteStung(Pawn v, Filth_Mark m, int now)
+        {
+            lastSting[v.thingIDNumber] = now;
+            stingLogged[((long)v.thingIDNumber << 32) | (uint)m.thingIDNumber] = now;
+        }
+
+        /// <summary>A mark that hurt this reader, seen again: it says so over their head (what the player sees beside the mark, drafted or
+        /// not), and the Social log keeps one line a day for each reader and mark. Mood and opinion are not touched: they keep their own
+        /// once-a-day and once-ever rules.</summary>
+        private static void Sting(Pawn v, Filth_Mark m, RM_Reaction reaction, int now)
+        {
+            long key = ((long)v.thingIDNumber << 32) | (uint)m.thingIDNumber;
+            bool loggedToday = stingLogged.TryGetValue(key, out int loggedAt) && loggedAt <= now && now - loggedAt < GenDate.TicksPerDay;
+            lastSting[v.thingIDNumber] = now;
+            string maker = m.maker?.LabelShort ?? "someone", subject = m.SubjectName;
+            string line, log;
+            switch (reaction)
+            {
+                case RM_Reaction.Humiliated:
+                    line = "That's still up there?!"; log = "{0} saw what {1} painted about them again. It still stings.";
+                    break;
+                case RM_Reaction.FriendDefends:
+                    line = "That's still up, about " + subject + "."; log = "{0} saw {1}'s mockery of " + subject + " again, and took it badly.";
+                    break;
+                case RM_Reaction.Offended:
+                    line = "That creed again."; log = "{0} bristled at {1}'s creed on the wall again.";
+                    break;
+                case RM_Reaction.Jealous:
+                    line = "Still never painted ME."; log = "{0} saw {1}'s tribute to " + subject + " again, and said nothing, loudly.";
+                    break;
+                default:
+                    line = "Of course. " + maker + " again."; log = "{0} glared at {1}'s tag on the wall again.";
+                    break;
+            }
+            Say(v, line, Tone.Angry);
+            Trace(v.LabelShort + " stung again by " + m.def.defName.Replace("RM_Graffiti_", "") + "@" + m.Position + " by " + maker + " -> " + reaction
+                + (v.Drafted ? " (drafted)" : "") + (loggedToday ? " (logged today)" : ""));
+            if (loggedToday) return;
+            stingLogged[key] = now;
+            Log(v, m.maker, string.Format(log, v.LabelShort, maker));
         }
 
         /// <summary>A reaction that makes a mark dear to its reader.</summary>
@@ -608,6 +691,8 @@ namespace RimMandrake.Graffiti
             lastMournedAloud.Clear();
             spreeOver.Clear();
             lastChoreLog.Clear();
+            lastSting.Clear();
+            stingLogged.Clear();
         }
 
         internal static void Tell(string text, LookTargets at, MessageTypeDef type, bool historical = true)

@@ -51,6 +51,19 @@
   "rc": 1,
   "test_blob": "4f62c396a9cb447df6feed038e6603e3531c9a7a"
  },
+ "T_STING_OFFLINE": {
+  "at": "2026-12-06T22:21:02Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_graffiti_fuzz.py --fuzz-only sting",
+  "file": "src/RimMandrake/Utils/selftest_graffiti_fuzz.py",
+  "last": "graffiti fuzz: 26 cases, 26 steps, 0.01s total -> FAILED",
+  "patch": "--- a/src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs\n+++ b/src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs\n@@ -839,7 +839,7 @@\n         public static RM_Look LookOf(bool readingDue, RM_Reaction reaction, int lastSting, int now)\n         {\n             if (readingDue) return RM_Look.Read;\n-            return Stings(reaction) && StingDue(lastSting, now) ? RM_Look.Sting : RM_Look.Nothing;\n+            return RM_Look.Nothing;\n         }\n \n         /// <summary>A pawn answers one mark at a time, and has cooled off this long before taking on another.</summary>\n",
+  "patch_files": [
+   "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs"
+  ],
+  "patch_sha": "9a419f1aa6bccaa5",
+  "rc": 1,
+  "test_blob": "6db42ebb4b4117c851498176b942a4e856bec899"
+ },
  "T_UGLINESS_OFFLINE": {
   "at": "2026-12-06T00:00:33Z",
   "command": "python3 src/RimMandrake/Utils/selftest_graffiti_ugliness.py",

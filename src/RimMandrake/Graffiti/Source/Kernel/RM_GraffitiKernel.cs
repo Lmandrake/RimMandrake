@@ -18,6 +18,9 @@ namespace RimMandrake.Graffiti
     /// <summary>What reading a mark does to one pawn.</summary>
     public enum RM_Reaction { None, Humiliated, ShrugsOff, FriendDefends, Gleeful, LostFace, Disapproves, Honored, Jealous, Scoffs, Warmed, Mourning, Amused, Moved, Uplifted, Offended, RivalTag, FriendTag, Uneasy, Defiant, WorkDestroyed }
 
+    /// <summary>What one look at a mark in sight gives a colonist: nothing, its reading, or the sting of a hurt already read.</summary>
+    public enum RM_Look { Nothing, Read, Sting }
+
     /// <summary>What a pawn does about a mark: wipe it, cross it out, paint back at the painter, or go and have it out.</summary>
     public enum RM_Answer { None, Scrub, Deface, Reply, Confront }
 
@@ -809,6 +812,36 @@ namespace RimMandrake.Graffiti
         /// still running at full strength is left alone (GraffitiTemperament.Give keeps the stronger), so a standing mockery is a
         /// steady reminder once the shock has worn off, not a permanent first-day blow.</summary>
         public const float RereadFactor = 0.6f;
+
+        /// <summary>Owner at his walk, 2026-12-06: "I Drafted a colonist next to a mark that should offend him, and I did not see any offense.
+        /// I released him, and still did not see any offense. That's a fix. Drafted pawns should still be affected by insults." The hurt of a
+        /// mark showed only at its first reading; a look within the day of a reading showed nothing at all. A mark that hurts its reader stings
+        /// again each time they see it, drafted or not: a line over them, and the Social log once a day. Mood and opinion keep their own once-a-day
+        /// and once-ever rules. This long between two stings of one pawn, so a wall of insults is never a stream (one in-game hour).</summary>
+        public const int StingTicks = 2500;
+
+        /// <summary>A reaction that hurts: what stings again when the mark is seen again. Not the pleasant ones, not a mild judgment of the
+        /// painter, and not an enemy's mark (its own unease is the situational thought, there while they're near it).</summary>
+        public static bool Stings(RM_Reaction r)
+        {
+            return r == RM_Reaction.Humiliated || r == RM_Reaction.FriendDefends || r == RM_Reaction.Offended || r == RM_Reaction.Jealous || r == RM_Reaction.RivalTag;
+        }
+
+        /// <summary>Is a sting due for a pawn whose last sting was at `lastSting` (-1: none since the game loaded)? A clock that ran backwards
+        /// (a time-set tool) counts as due.</summary>
+        public static bool StingDue(int lastSting, int now)
+        {
+            return lastSting < 0 || lastSting > now || now - lastSting >= StingTicks;
+        }
+
+        /// <summary>One look of a colonist at a mark in sight: Read when its reading is due (the first, or a day after the last), else Sting
+        /// when the mark hurts this reader and no sting of theirs is within StingTicks, else Nothing. Being drafted is no input.</summary>
+        public static RM_Look LookOf(bool readingDue, RM_Reaction reaction, int lastSting, int now)
+        {
+            if (readingDue) return RM_Look.Read;
+            return Stings(reaction) && StingDue(lastSting, now) ? RM_Look.Sting : RM_Look.Nothing;
+        }
+
         /// <summary>A pawn answers one mark at a time, and has cooled off this long before taking on another.</summary>
         public const int AnswerCooldownTicks = 60000;
         /// <summary>A grudge not answered in this long is borne.</summary>

@@ -835,7 +835,7 @@
    "stage": "6",
    "file": "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
    "entry": "scene_mockery",
-   "observes": "subject hurt and lower opinion of the painter, a rival of the subject amused; the mark's subject field is the target; a neutral (non-rival) viewer holds no amused thought",
+   "observes": "subject hurt and lower opinion of the painter, a rival of the subject amused; the mark's subject field is the target; a neutral (non-rival) viewer holds no amused thought; the subject (held drafted) and the subject's friend (released) each show the hurt again when they see the mockery within the day (trace 'stung again' with the drafted flag) and the Social log holds each one's line of the hurt (his walk, 2026-12-06, RIMMANDRAKE_FIX_GRAFFITI_INSULT_SHOWS_NO_OFFENSE_AT_HIS_WALK)",
    "reads": [
     "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
     "src/RimMandrake/Graffiti/validation.py",
@@ -858,7 +858,9 @@
     "src/RimMandrake/Graffiti/Defs/SocialDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/DesignationDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
-    "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml"
+    "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,ReactionNow,Sting,LastSting,NoteStung,ResetForGame,Say,Log",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,LookOf,Stings,StingDue,StingTicks"
    ],
    "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_social_wall.py scene_mockery",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
@@ -2087,6 +2089,29 @@
    "defs": [],
    "symbols": [],
    "mods": []
+  },
+  "T_STING_OFFLINE": {
+   "id": "T_STING_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_graffiti_fuzz.py",
+   "observes": "the look rule (RM_GraffitiKernel.LookOf): a due reading is read; a colonist who read a mark that hurts them (Humiliated, FriendDefends, Offended, Jealous, RivalTag) and sees it again within the day shows its sting, drafted or not (no drafted input), at most once per StingTicks; no pleasant reaction stings. Red on the parent rule (a look within the day gives Nothing): his walk of 2026-12-06, 'I did not see any offense'",
+   "reads": [
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,LookOf,Stings,StingDue,StingTicks,ReadAgainTicks,RM_Look,RM_Reaction",
+    "src/RimMandrake/Graffiti/Source/SelfTest/GraffitiFuzz.cs::GraffitiFuzz,Sting,Run",
+    "src/RimMandrake/Graffiti/Source/SelfTest/Program.cs",
+    "src/RimMandrake/Graffiti/Source/SelfTest/RimMandrakeGraffiti.SelfTest.csproj"
+   ],
+   "command": "python3 src/RimMandrake/Utils/selftest_graffiti_fuzz.py --fuzz-only sting",
+   "new": true,
+   "item": "RIMMANDRAKE_FIX_GRAFFITI_INSULT_SHOWS_NO_OFFENSE_AT_HIS_WALK",
+   "mod_rows": null,
+   "defs": [],
+   "symbols": [
+    "RM_GraffitiKernel"
+   ],
+   "mods": [],
+   "red_parent": "build fails on the parent (no LookOf/Stings/StingTicks); planted parent rule (LookOf returns Nothing when no reading is due) reads FAIL 'a colonist who read a mockery about them earlier in the day, standing at it again, shows nothing' (Transient patch recorded with maturation.py red-seen)"
   }
  },
  "bars": [
@@ -2652,7 +2677,8 @@
    ],
    "supports": [
     "T_FUZZ",
-    "sc_mood_returns_to_zero"
+    "sc_mood_returns_to_zero",
+    "T_STING_OFFLINE"
    ],
    "held": [
     3
