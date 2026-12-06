@@ -282,7 +282,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                     && sw.Contains("if (!on || p.Flying || wadeableOff"), "a pit drowning is announced with swimming switched off");
                 // OVERFLOW_DROWNING_FIX_NO_WARNING: sheet water on undug soil is announced with swimming ON too (RM_Swim.Tick skips
                 // that cell: "the common case: dry ground"), so the sheet branch sends the message with no swimming guard
-                int sheetAt = fe.IndexOf("int sdl = Sheet.RM_MapComponent_Sheet.StandingDlAt(map, c);");
+                int sheetAt = fe.IndexOf("float sm = StandingSheetMetresAt(map, c);");
                 int sheetEnd = sheetAt < 0 ? -1 : fe.IndexOf("continue;", sheetAt);
                 string sheetBranch = sheetEnd < 0 ? "" : fe.Substring(sheetAt, sheetEnd - sheetAt);
                 Assert(sheetBranch.Contains("HealthUtility.AdjustSeverity(p, drowning, sadd);") && sheetBranch.Contains("Swimming.RM_Swim.DrownMessage(p);")
@@ -813,7 +813,8 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(sw.Contains("public static bool shallowWaterDrowningEnabled = true;"), "shipped on (behaviour unchanged)");
                 Assert(sw.Contains("Scribe_Values.Look(ref shallowWaterDrowningEnabled, \"shallowWaterDrowningEnabled\", true);"), "scribed, same default");
                 Assert(Screen(sw).Contains("ref shallowWaterDrowningEnabled,"), "shown in Mod Settings");
-                Assert(Regex.IsMatch(sw, @"bool wadeableOff = !dug && !RM_SwimSettings\.shallowWaterDrowningEnabled && t != null && t\.IsWater\s*&& t\.passability != Traversability\.Impassable;"),
+                Assert(Regex.IsMatch(sw, @"internal static bool WadeableNaturalFooting\(TerrainDef t, bool dug\)\s*\{\s*return !dug && !RM_SwimSettings\.shallowWaterDrowningEnabled && t != null && t\.IsWater\s*&& t\.passability != Traversability\.Impassable;")
+                    && sw.Contains("bool wadeableOff = RM_SwimWater.WadeableNaturalFooting(t, dug);"),
                     "can-fail: off = natural, vanilla-passable water only (never a dug cell, never deep water)");
                 Assert(Regex.IsMatch(sw, @"if \(!on \|\| p\.Flying \|\| wadeableOff \|\|"), "off: that square is footing (recover, no drowning check)");
             });
