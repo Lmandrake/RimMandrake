@@ -1,0 +1,1585 @@
+{
+ "mod": "DirectSun",
+ "version": "0.1.0",
+ "made_by": "design/concepts/DirectSun/version/make_test_table.py (no model)",
+ "stages": {
+  "4-5": "offline",
+  "6": "in game",
+  "8": "his walk"
+ },
+ "rule": "a bar passes when every test in decides passes; supports adds evidence and decides nothing; proves_at is the highest stage among the deciders",
+ "reads_rule": "each row reads the six hub files (replay_directsun.CORE) plus the files that its words name (replay_directsun.KEYS) and its own file; no row declares the mod or a folder",
+ "tests": {
+  "T_SUN_HEAT": {
+   "id": "T_SUN_HEAT",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
+   "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py",
+   "observes": "the C# SelfTest of Direct Sun: 55 x sin E, shadows h / tan E long, cover at every E, weather and the strength dial, glare, the patch graph and dash range, the sun path cost (selftest_sun_heat.py header)",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/Utils/selftest_sun_heat.py",
+    "src/RimMandrake/CreatureBehaviors/Source/SelfTest/Program.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/SelfTest/RimMandrakeCreatureBehaviors.SunHeat.SelfTest.csproj",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadePatchGraph.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_AirHeat.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TidalSunGlowMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_GlareBlind.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeGear.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeClothExtension.cs",
+    "src/RimMandrake/EnvironmentalHazards/Defs/ThingDefs_Buildings/RM_ShadeGear.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHop.cs",
+    "src/RimMandrake/CreatureBehaviors/Defs/ThinkTreeDefs/RM_ThinkTree_ShadeHop.xml",
+    "src/RimMandrake/CreatureBehaviors/Defs/JobDefs/RM_JobDefs.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_JobGiver_WanderInShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_JobGiver_SeekShade.cs",
+    "src/RimMandrake/CreatureBehaviors/Defs/HediffDefs/RM_GlareBlind_Hediffs.xml"
+   ],
+   "new": false,
+   "item": null
+  },
+  "T_DIRECT_SUN": {
+   "id": "T_DIRECT_SUN",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_direct_sun.py",
+   "command": "python3 src/RimMandrake/Utils/selftest_direct_sun.py",
+   "observes": "the defs half: every biome carries no sun field, no code names a heat kind, removed fields are stripped at load, hot air is a vanilla condition, the settings rows match the ruling",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/Utils/selftest_direct_sun.py",
+    "src/RimMandrake/CreatureBehaviors/Patches/RM_DirectSun_LegacyFields.xml",
+    "src/RimMandrake/CreatureBehaviors/Patches/RM_DirectSun_WeatherSun.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHaze.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_FalseShade.cs"
+   ],
+   "new": false,
+   "item": null
+  },
+  "T_PLANET_FIXED_SUN": {
+   "id": "T_PLANET_FIXED_SUN",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_planet_fixed_sun.py",
+   "command": "python3 src/RimMandrake/Utils/selftest_planet_fixed_sun.py",
+   "observes": "the shipped geometry on fixed tiles: the sun's elevation and bearing held still, the sky glow a function of E alone",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/Utils/selftest_planet_fixed_sun.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TidalSunGlowMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_PinnedSun.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TidalSunGlowPatch.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_WorldSunPatch.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunFlareOcclusionPatch.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PinnedSunPatches.cs"
+   ],
+   "new": false,
+   "item": null
+  },
+  "T_TREE_CROWNS": {
+   "id": "T_TREE_CROWNS",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_tree_crowns.py",
+   "command": "python3 src/RimMandrake/Utils/selftest_tree_crowns.py",
+   "observes": "tree crowns: the crown disc's size from the drawn tree, slid hc x cot E down-sun; the giants' crown factors",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/Utils/selftest_tree_crowns.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Patches/RM_TreeCrowns_Giants.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs"
+   ],
+   "new": false,
+   "item": null
+  },
+  "T_SHADE_LESSONS": {
+   "id": "T_SHADE_LESSONS",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_shade_lessons.py",
+   "command": "python3 src/RimMandrake/Utils/selftest_shade_lessons.py",
+   "observes": "the shade lessons: research of the parasol, the tent and the shade ideas learned by study",
+   "reads": [
+    "src/RimMandrake/Utils/selftest_shade_lessons.py",
+    "src/RimMandrake/EnvironmentalHazards/Source/RM_ShadeLessons.cs",
+    "src/RimMandrake/EnvironmentalHazards/Defs/ResearchProjectDefs/RM_ShadeLessons_Research.xml",
+    "src/RimMandrake/EnvironmentalHazards/Patches/RM_ShadeLessons_Sources.xml"
+   ],
+   "new": false,
+   "item": null
+  },
+  "C_no_biome_input": {
+   "id": "C_no_biome_input",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
+   "case": "direct sun: the model takes no biome input (same E, same offset and shade in every biome)",
+   "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"direct sun: the model takes no biome input (same E, same offset and shade in every biome)\"",
+   "observes": "selftest_sun_heat.py's case 'the model takes no biome input (same E, same offset and shade in every biome)' and selftest_direct_sun.py's every-biome-carries-no-sun-field stay green.",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/Utils/selftest_sun_heat.py",
+    "src/RimMandrake/CreatureBehaviors/Source/SelfTest/Program.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/SelfTest/RimMandrakeCreatureBehaviors.SunHeat.SelfTest.csproj"
+   ],
+   "new": false,
+   "item": null,
+   "owed_by": null
+  },
+  "C_cast_length": {
+   "id": "C_cast_length",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
+   "case": "direct sun: a shadow is h / tan E long; none beside a wall at E 85, about 4 h at E 14",
+   "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"direct sun: a shadow is h / tan E long; none beside a wall at E 85, about 4 h at E 14\"",
+   "observes": "A cast is h / tan E long: none beside a wall at E 85, about 4 h at E 14 (the C# case of the same name).",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/Utils/selftest_sun_heat.py",
+    "src/RimMandrake/CreatureBehaviors/Source/SelfTest/Program.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/SelfTest/RimMandrakeCreatureBehaviors.SunHeat.SelfTest.csproj"
+   ],
+   "new": false,
+   "item": null,
+   "owed_by": null
+  },
+  "C_mountain_fake_map": {
+   "id": "C_mountain_fake_map",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
+   "case": "C_mountain_fake_map",
+   "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"C_mountain_fake_map\"",
+   "observes": "On a hand-made roof grid the shipped mountain layer gives: a massif's band longer than a ridge's at the same E; each band longer at E 10 than at E 30; an unroofed outcrop's cast equal to a wall's; a massif with its rock mined out under the roof equal to the unmined massif; a cell whose roof is removed no longer counting; no cast cap on the band (a band at E 3 reaches the map edge when the geometry says so).",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/Utils/selftest_sun_heat.py",
+    "src/RimMandrake/CreatureBehaviors/Source/SelfTest/Program.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/SelfTest/RimMandrakeCreatureBehaviors.SunHeat.SelfTest.csproj"
+   ],
+   "new": true,
+   "item": null,
+   "owed_by": "bundle_0_1_0.md step 1"
+  },
+  "C_band_rebuild_equal": {
+   "id": "C_band_rebuild_equal",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
+   "case": "C_band_rebuild_equal",
+   "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"C_band_rebuild_equal\"",
+   "observes": "The band rebuilt after a save and reload equals the band before it, cell by cell (value and cause).",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/Utils/selftest_sun_heat.py",
+    "src/RimMandrake/CreatureBehaviors/Source/SelfTest/Program.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/SelfTest/RimMandrakeCreatureBehaviors.SunHeat.SelfTest.csproj",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeOverlay.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Gizmo_SunLoad.cs"
+   ],
+   "new": true,
+   "item": null,
+   "owed_by": "bundle_0_1_0.md step 1"
+  },
+  "C_light_share": {
+   "id": "C_light_share",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
+   "case": "C_light_share",
+   "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"C_light_share\"",
+   "observes": "The shipped light-share function: the sun's share falls with the cell's shade down to the diffuse floor and never below it; a lamp's glow above the share wins; a tree's own crown is left out; with 'Shade takes light' off the function returns the vanilla light; the glow grid is never written.",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/Utils/selftest_sun_heat.py",
+    "src/RimMandrake/CreatureBehaviors/Source/SelfTest/Program.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/SelfTest/RimMandrakeCreatureBehaviors.SunHeat.SelfTest.csproj",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Patches/RM_TreeCrowns_Giants.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TidalSunGlowPatch.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TidalSunGlowMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_WorldSunPatch.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunFlareOcclusionPatch.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_PinnedSun.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PinnedSunPatches.cs"
+   ],
+   "new": true,
+   "item": null,
+   "owed_by": "bundle_0_1_0.md step 1"
+  },
+  "C_no_condition_lengthens": {
+   "id": "C_no_condition_lengthens",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
+   "case": "C_no_condition_lengthens",
+   "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"C_no_condition_lengthens\"",
+   "observes": "No GameConditionDef, weather or biome extension changes the shadow length per height at the shipped defaults: with smokeHazeEffectsEnabled at its default the haze factor reads 1.",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/Utils/selftest_sun_heat.py",
+    "src/RimMandrake/CreatureBehaviors/Source/SelfTest/Program.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/SelfTest/RimMandrakeCreatureBehaviors.SunHeat.SelfTest.csproj",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHaze.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_FalseShade.cs"
+   ],
+   "new": true,
+   "item": null,
+   "owed_by": "bundle_0_1_0.md step 2"
+  },
+  "C_settings_defaults": {
+   "id": "C_settings_defaults",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
+   "case": "C_settings_defaults",
+   "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"C_settings_defaults\"",
+   "observes": "Each Direct Sun row's field default equals its Scribe default and the shipped behaviour; decoyShadeEnabled and smokeHazeEffectsEnabled default off once their tickets land; the two new rows default on.",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/Utils/selftest_sun_heat.py",
+    "src/RimMandrake/CreatureBehaviors/Source/SelfTest/Program.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/SelfTest/RimMandrakeCreatureBehaviors.SunHeat.SelfTest.csproj",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHaze.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_FalseShade.cs"
+   ],
+   "new": true,
+   "item": null,
+   "owed_by": "bundle_0_1_0.md step 2"
+  },
+  "C_tick_cost": {
+   "id": "C_tick_cost",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "entry": "check_tick_cost",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py check_tick_cost",
+   "observes": "The mountain layer is built at map load and on a roof change only (never per tick), and the light share adds one grid read per plant per long tick and per panel output: read by the tick_cost floor line on the small list.",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/SolarMirrors/Source/RM_InsolationPatch.cs",
+    "src/RimMandrake/SolarMirrors/Source/RM_MapComponent_MirrorLight.cs"
+   ],
+   "new": true,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "why_game": "the tick cost of a map component is read by jawa/map_comp_timing on a loaded map; no offline clock measures the game's own ticks",
+   "cheaper_why": "floor.json tick_cost is evidence_mode measured: an inferred cost is not accepted for this line"
+  },
+  "sc_sun_by_height": {
+   "id": "sc_sun_by_height",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "entry": "scene_sun_by_height",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_sun_by_height",
+   "observes": "the colonist near the substellar point reads the larger offset; each offset follows 55 x sin E at the shipped zenith within the reading's rounding; on every map, the cold map included, the open colonist's felt temperature exceeds the roofed colonist's by that offset; on the hot substellar map the open colonist gains Heatstroke and the roofed colonist does not; overcast reads lower than clear on th",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CompProperties_ShadowCaster.cs",
+    "src/RimMandrake/LongShade/Defs/ThingDefs_Buildings/RM_LongShadeMast.xml",
+    "src/RimMandrake/LongShade/Defs/ThingDefs_Buildings/RM_LureAwning.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs"
+   ],
+   "new": true,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "Heatstroke is a vanilla hediff given to a live pawn by the felt temperature; the offline cases prove the offset, not that a colonist in the open is struck and one under a roof is not.",
+   "cheaper_why": "Heatstroke is a vanilla hediff given to a live pawn by the felt temperature; the offline cases prove the offset, not that a colonist in the open is struck and one under a roof is not."
+  },
+  "sc_sun_stands_still": {
+   "id": "sc_sun_stands_still",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py",
+   "entry": "still_sun_row",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py still_sun_row",
+   "observes": "the elevation and the bearing read the same at every hour; the glow reads the same at every hour; the world-view sun reads the same direction at every hour, pointing at the substellar point; the west-terminator tile's glow equals the east day-rim tile's (light follows the sun's height alone, symmetric west and east, so like E gives like glow: neither rim lopsidedly lit or dark); the sun flare read",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeGear.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeClothExtension.cs",
+    "src/RimMandrake/EnvironmentalHazards/Defs/ThingDefs_Buildings/RM_ShadeGear.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TidalSunGlowPatch.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TidalSunGlowMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_WorldSunPatch.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunFlareOcclusionPatch.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_PinnedSun.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PinnedSunPatches.cs"
+   ],
+   "new": false,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "the sun's height and the sky glow over game hours are read on a loaded map with a running clock; the offline test proves the geometry on fixed tiles only.",
+   "cheaper_why": "the sun's height and the sky glow over game hours are read on a loaded map with a running clock; the offline test proves the geometry on fixed tiles only."
+  },
+  "sc_cover_at_two_heights": {
+   "id": "sc_cover_at_two_heights",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "entry": "scene_cover_at_two_heights",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_cover_at_two_heights",
+   "observes": "on both tiles the roof colonist reads no offset, the tent and parasol colonists read far less than the open colonist, and the colonist who walked out reads the open offset",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeGear.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeClothExtension.cs",
+    "src/RimMandrake/EnvironmentalHazards/Defs/ThingDefs_Buildings/RM_ShadeGear.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeOverlay.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Gizmo_SunLoad.cs"
+   ],
+   "new": true,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "The felt offset reaches vanilla Heatstroke through a patch on a live pawn, and the parasol is worn apparel; only a loaded game holds a pawn wearing it under a real roof grid.",
+   "cheaper_why": "The felt offset reaches vanilla Heatstroke through a patch on a live pawn, and the parasol is worn apparel; only a loaded game holds a pawn wearing it under a real roof grid."
+  },
+  "sc_lee_of_solids": {
+   "id": "sc_lee_of_solids",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "entry": "scene_lee_of_solids",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_lee_of_solids",
+   "observes": "every lee points the same way; each lee is longer on the lower-sun tile; the taller mast's lee is longer than the wall's; the rock's lee equals the wall's; the colonist in the lee reads no offset and the one past it reads the full offset",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CompProperties_ShadowCaster.cs",
+    "src/RimMandrake/LongShade/Defs/ThingDefs_Buildings/RM_LongShadeMast.xml",
+    "src/RimMandrake/LongShade/Defs/ThingDefs_Buildings/RM_LureAwning.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/SolarMirrors/Source/RM_InsolationPatch.cs",
+    "src/RimMandrake/SolarMirrors/Source/RM_MapComponent_MirrorLight.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadePatchGraph.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_JobGiver_WanderInShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_JobGiver_SeekShade.cs"
+   ],
+   "new": true,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "The lee comes from the shade grid of a live map built from real defs (fill, shadow height, the comps of three mods) and a walking pawn; the offline case proves only the length formula.",
+   "cheaper_why": "The lee comes from the shade grid of a live map built from real defs (fill, shadow height, the comps of three mods) and a walking pawn; the offline case proves only the length formula."
+  },
+  "sc_creature_lee_moves": {
+   "id": "sc_creature_lee_moves",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "entry": "scene_creature_lee_moves",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_creature_lee_moves",
+   "observes": "the shaded cells move with the harrok along the shared shadow direction; the cells it has left read open again",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CompProperties_ShadowCaster.cs",
+    "src/RimMandrake/LongShade/Defs/ThingDefs_Buildings/RM_LongShadeMast.xml",
+    "src/RimMandrake/LongShade/Defs/ThingDefs_Buildings/RM_LureAwning.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs"
+   ],
+   "new": true,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "The lee comes from the shade grid of a live map built from real defs (fill, shadow height, the comps of three mods) and a walking pawn; the offline case proves only the length formula.",
+   "cheaper_why": "The lee comes from the shade grid of a live map built from real defs (fill, shadow height, the comps of three mods) and a walking pawn; the offline case proves only the length formula."
+  },
+  "sc_crown_disc_and_felling": {
+   "id": "sc_crown_disc_and_felling",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_tree_crowns.py",
+   "entry": "main",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_tree_crowns.py main",
+   "observes": "on each map the disc lies down-sun by the crown height x cot E and reads the tree's canopy; under the high sun the disc covers the trunk cell, the colonist under the crown is spared and the one past the crown's edge feels the sun; under the low sun the disc lies beside the tree, away from the sun, and the colonist at the trunk feels the sun while a colonist in the disc is spared; after the felling",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_tree_crowns.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeGear.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeClothExtension.cs",
+    "src/RimMandrake/EnvironmentalHazards/Defs/ThingDefs_Buildings/RM_ShadeGear.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Patches/RM_TreeCrowns_Giants.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeOverlay.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Gizmo_SunLoad.cs",
+    "src/RimMandrake/SolarMirrors/Source/RM_InsolationPatch.cs",
+    "src/RimMandrake/SolarMirrors/Source/RM_MapComponent_MirrorLight.cs"
+   ],
+   "new": false,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "A crown's size follows the tree's drawn size at its growth in the loaded game, and the forest share needs a generated forest.",
+   "cheaper_why": "A crown's size follows the tree's drawn size at its growth in the loaded game, and the forest share needs a generated forest."
+  },
+  "sc_forest_floor": {
+   "id": "sc_forest_floor",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "entry": "scene_forest_floor",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_forest_floor",
+   "observes": "most cells of the stand read canopy shade, the clearing's inner cells read sun, and the colonist's walk crosses sun only in the stand's gaps and in the clearing",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CompProperties_ShadowCaster.cs",
+    "src/RimMandrake/LongShade/Defs/ThingDefs_Buildings/RM_LongShadeMast.xml",
+    "src/RimMandrake/LongShade/Defs/ThingDefs_Buildings/RM_LureAwning.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Patches/RM_TreeCrowns_Giants.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs"
+   ],
+   "new": true,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "A crown's size follows the tree's drawn size at its growth in the loaded game, and the forest share needs a generated forest.",
+   "cheaper_why": "A crown's size follows the tree's drawn size at its growth in the loaded game, and the forest share needs a generated forest."
+  },
+  "sc_mountain_bulk_and_height": {
+   "id": "sc_mountain_bulk_and_height",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "entry": "scene_mountain_bulk_and_height",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_mountain_bulk_and_height",
+   "observes": "the massif's band is longer than the ridge's on each tile; both are longer on the lower-sun tile; the outcrop's lee equals a wall's; a band cell's cause names the mountain; the colonist in the band reads no offset and the one past its edge reads the full offset",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeOverlay.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Gizmo_SunLoad.cs"
+   ],
+   "new": true,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "The massifs and ridges that a player meets come from the generated roof grid of a real map; the fake map proves the geometry, not that real terrain gives the bulk he asked for.",
+   "cheaper_why": "The massifs and ridges that a player meets come from the generated roof grid of a real map; the fake map proves the geometry, not that real terrain gives the bulk he asked for."
+  },
+  "sc_mountain_mined_and_unroofed": {
+   "id": "sc_mountain_mined_and_unroofed",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "entry": "scene_mountain_mined_and_unroofed",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_mountain_mined_and_unroofed",
+   "observes": "after the mining the band reads as before, cell by cell; the colonists under thin and under thick mountain roof read no offset, as under a constructed roof; after the roof is removed the band behind that strip is shorter and the rest is unchanged",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeGear.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeClothExtension.cs",
+    "src/RimMandrake/EnvironmentalHazards/Defs/ThingDefs_Buildings/RM_ShadeGear.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeOverlay.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Gizmo_SunLoad.cs"
+   ],
+   "new": true,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "The massifs and ridges that a player meets come from the generated roof grid of a real map; the fake map proves the geometry, not that real terrain gives the bulk he asked for.",
+   "cheaper_why": "The massifs and ridges that a player meets come from the generated roof grid of a real map; the fake map proves the geometry, not that real terrain gives the bulk he asked for."
+  },
+  "sc_mountain_band_drawn": {
+   "id": "sc_mountain_band_drawn",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "entry": "scene_mountain_band_drawn",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_mountain_band_drawn",
+   "observes": "on every map the layer's band cells equal the grid's band cells within the soft edge, so the drawn band is longer on the lower-E tile as the felt band is, and on the pinned-sky map it follows the grid's E, not the clamped sky; the judge reads a soft dark band of the same kind as the greatbole's drawn shadow, the ground readable through it",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Patches/RM_TreeCrowns_Giants.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeOverlay.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Gizmo_SunLoad.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TidalSunGlowPatch.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TidalSunGlowMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_WorldSunPatch.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunFlareOcclusionPatch.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_PinnedSun.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PinnedSunPatches.cs"
+   ],
+   "new": true,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "A drawing on the ground exists only in the rendered game; one layer read and one capture are the cheapest sight of it.",
+   "cheaper_why": "A drawing on the ground exists only in the rendered game; one layer read and one capture are the cheapest sight of it."
+  },
+  "sc_crops_in_shade": {
+   "id": "sc_crops_in_shade",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "entry": "scene_crops_in_shade",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_crops_in_shade",
+   "observes": "on both tiles and for both crops every shaded row grows slower than the sun row of the same crop and none stops (its growth rate reads above zero); each lamp row grows as its sun row; the tree's growth reads no loss from its own crown; the glow grid reads the same in the lee as in the open",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeGear.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeClothExtension.cs",
+    "src/RimMandrake/EnvironmentalHazards/Defs/ThingDefs_Buildings/RM_ShadeGear.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Patches/RM_TreeCrowns_Giants.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/SolarMirrors/Source/RM_InsolationPatch.cs",
+    "src/RimMandrake/SolarMirrors/Source/RM_MapComponent_MirrorLight.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TidalSunGlowPatch.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TidalSunGlowMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_WorldSunPatch.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunFlareOcclusionPatch.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_PinnedSun.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PinnedSunPatches.cs"
+   ],
+   "new": true,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "Plant growth and panel output are computed by vanilla on live things with the real glow grid; only a loaded map runs them.",
+   "cheaper_why": "Plant growth and panel output are computed by vanilla on live things with the real glow grid; only a loaded map runs them."
+  },
+  "sc_panels_in_shade": {
+   "id": "sc_panels_in_shade",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "entry": "scene_panels_in_shade",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_panels_in_shade",
+   "observes": "the panel in the band makes less than the panel in sun, and the partly shaded panel makes an amount between the two",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/SolarMirrors/Source/RM_InsolationPatch.cs",
+    "src/RimMandrake/SolarMirrors/Source/RM_MapComponent_MirrorLight.cs"
+   ],
+   "new": true,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "Plant growth and panel output are computed by vanilla on live things with the real glow grid; only a loaded map runs them.",
+   "cheaper_why": "Plant growth and panel output are computed by vanilla on live things with the real glow grid; only a loaded map runs them."
+  },
+  "sc_readouts_name_cause": {
+   "id": "sc_readouts_name_cause",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "entry": "scene_readouts_name_cause",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_readouts_name_cause",
+   "observes": "the overlay's shaded cells equal shadegrid_read's; each readout names its cause in a plain word; the gizmo's value follows SunOffsetFor; the crop's and the panel's text name the shade and its cause",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CompProperties_ShadowCaster.cs",
+    "src/RimMandrake/LongShade/Defs/ThingDefs_Buildings/RM_LongShadeMast.xml",
+    "src/RimMandrake/LongShade/Defs/ThingDefs_Buildings/RM_LureAwning.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeGear.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeClothExtension.cs",
+    "src/RimMandrake/EnvironmentalHazards/Defs/ThingDefs_Buildings/RM_ShadeGear.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Patches/RM_TreeCrowns_Giants.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeOverlay.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Gizmo_SunLoad.cs",
+    "src/RimMandrake/SolarMirrors/Source/RM_InsolationPatch.cs",
+    "src/RimMandrake/SolarMirrors/Source/RM_MapComponent_MirrorLight.cs"
+   ],
+   "new": true,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "The overlay, the gizmo and the inspect lines are drawn by the game's interface from a live grid.",
+   "cheaper_why": "The overlay, the gizmo and the inspect lines are drawn by the game's interface from a live grid."
+  },
+  "sc_animals_dash": {
+   "id": "sc_animals_dash",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "entry": "scene_animals_dash",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_animals_dash",
+   "observes": "animals rest in shade, pause at its edge and dash to the next patch, on the two hot-sun maps; under the gentle sun of the third fixture no dash job is seen and the herd grazes in the open",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Patches/RM_TreeCrowns_Giants.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHop.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadePatchGraph.cs",
+    "src/RimMandrake/CreatureBehaviors/Defs/ThinkTreeDefs/RM_ThinkTree_ShadeHop.xml",
+    "src/RimMandrake/CreatureBehaviors/Defs/JobDefs/RM_JobDefs.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_JobGiver_WanderInShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_JobGiver_SeekShade.cs"
+   ],
+   "new": true,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "An animal's choice of job over many ticks on a live map, against a live shade grid.",
+   "cheaper_why": "An animal's choice of job over many ticks on a live map, against a live shade grid."
+  },
+  "sc_colonist_shade_path": {
+   "id": "sc_colonist_shade_path",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "entry": "scene_colonist_shade_path",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_colonist_shade_path",
+   "observes": "the undrafted colonist walks the shaded route; the drafted colonist walks straight",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadePatchGraph.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_JobGiver_WanderInShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_JobGiver_SeekShade.cs"
+   ],
+   "new": true,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "Paths come from the live game's path finder reading the grid's path cost.",
+   "cheaper_why": "Paths come from the live game's path finder reading the grid's path cost."
+  },
+  "sc_sand_glare": {
+   "id": "sc_sand_glare",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "entry": "scene_sand_glare",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_sand_glare",
+   "observes": "on both maps the bare colonist on sand gains glare, the colonist with goggles and the colonist on paving gain none, the shaded sand cell reads a little exposure and the shaded paved cell none; the forest map's sand glares as the desert's does",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Patches/RM_TreeCrowns_Giants.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_GlareBlind.cs",
+    "src/RimMandrake/CreatureBehaviors/Defs/HediffDefs/RM_GlareBlind_Hediffs.xml"
+   ],
+   "new": true,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "the glare hediff grows on a live pawn over ticks on a real terrain grid; the offline cases prove the numbers, not that the hediff is given.",
+   "cheaper_why": "the glare hediff grows on a live pawn over ticks on a real terrain grid; the offline cases prove the numbers, not that the hediff is given."
+  },
+  "sc_same_numbers_every_biome": {
+   "id": "sc_same_numbers_every_biome",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py",
+   "entry": "same_numbers_row",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py same_numbers_row",
+   "observes": "every biome reads the same E, the same exposure, the same lee and the same offset",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeGear.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeClothExtension.cs",
+    "src/RimMandrake/EnvironmentalHazards/Defs/ThingDefs_Buildings/RM_ShadeGear.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs"
+   ],
+   "new": false,
+   "item": null,
+   "hold": "immediate",
+   "why_game": "the same tile regenerated with each biome is a live map; the offline tests read the defs, not the grid that a real biome's map builds.",
+   "cheaper_why": "the same tile regenerated with each biome is a live map; the offline tests read the defs, not the grid that a real biome's map builds."
+  },
+  "sc_air_heat_not_cooled": {
+   "id": "sc_air_heat_not_cooled",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py",
+   "entry": "air_heat_row",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py air_heat_row",
+   "observes": "with air heat on the air is hotter; shade lowers the sun's part only, so the colonist in shade still feels the hot air",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_AirHeat.cs",
+    "src/RimMandrake/TheForge/Defs/GameConditionDefs/RM_ForgeAirHeat.xml",
+    "src/RimMandrake/TerminalBiomes/Defs/GameConditionDefs/RM_ScaldAirHeat.xml",
+    "src/RimMandrake/Greentide/Defs/GameConditionDefs/RM_GreentideAirHeat.xml"
+   ],
+   "new": false,
+   "item": null,
+   "hold": "immediate",
+   "why_game": "air heat is a vanilla GameCondition on a live map; only the loaded game sums it with the sun's offset.",
+   "cheaper_why": "air heat is a vanilla GameCondition on a live map; only the loaded game sums it with the sun's offset."
+  },
+  "sc_settings_each_off": {
+   "id": "sc_settings_each_off",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "entry": "scene_settings_each_off",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_settings_each_off",
+   "observes": "each row removes only its own part, at the moment its label names; every row that acts only on a new map or at the next rebuild says so in its label, and no other row's part stays present after it is switched off on the loaded map; every row off plays a day with no sun heat, no shade and no error of this mod; the decoy and the smoke-haze rows read off as shipped and the decoy tarp is not in the bu",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHaze.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_FalseShade.cs"
+   ],
+   "new": true,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "The rows act on live map components and on live pawns; only the game reads their effect.",
+   "cheaper_why": "The rows act on live map components and on live pawns; only the game reads their effect."
+  },
+  "sc_whole_mountain_camp": {
+   "id": "sc_whole_mountain_camp",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "entry": "scene_whole_mountain_camp",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_whole_mountain_camp",
+   "observes": "on every tile colonists in the open feel the sun and those in the band, the lee, the tent and the crown shade are spared; the rice in the band ripens later; the panels in the band make less; the drawn band and the overlay agree with the grid; each readout names its cause and the rice's text names the mountain's shade; on the two hot tiles the herd dashes from the band to the crowns; on the cold ti",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeGear.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeClothExtension.cs",
+    "src/RimMandrake/EnvironmentalHazards/Defs/ThingDefs_Buildings/RM_ShadeGear.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Patches/RM_TreeCrowns_Giants.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeOverlay.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Gizmo_SunLoad.cs",
+    "src/RimMandrake/SolarMirrors/Source/RM_InsolationPatch.cs",
+    "src/RimMandrake/SolarMirrors/Source/RM_MapComponent_MirrorLight.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHop.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadePatchGraph.cs",
+    "src/RimMandrake/CreatureBehaviors/Defs/ThinkTreeDefs/RM_ThinkTree_ShadeHop.xml",
+    "src/RimMandrake/CreatureBehaviors/Defs/JobDefs/RM_JobDefs.xml"
+   ],
+   "new": true,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "The whole mod running together on a generated mountain map over several days.",
+   "cheaper_why": "The whole mod running together on a generated mountain map over several days."
+  },
+  "sc_band_takes_heat_and_light": {
+   "id": "sc_band_takes_heat_and_light",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "entry": "scene_band_takes_heat_and_light",
+   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_band_takes_heat_and_light",
+   "observes": "the drawn band covers the half that reads the loss of light, and a colonist on that half reads no offset: what the player sees is what the colony loses",
+   "reads": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeGear.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeClothExtension.cs",
+    "src/RimMandrake/EnvironmentalHazards/Defs/ThingDefs_Buildings/RM_ShadeGear.xml",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/SolarMirrors/Source/RM_InsolationPatch.cs",
+    "src/RimMandrake/SolarMirrors/Source/RM_MapComponent_MirrorLight.cs"
+   ],
+   "new": true,
+   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "hold": "immediate",
+   "why_game": "The massifs and ridges that a player meets come from the generated roof grid of a real map; the fake map proves the geometry, not that real terrain gives the bulk he asked for.",
+   "cheaper_why": "The massifs and ridges that a player meets come from the generated roof grid of a real map; the fake map proves the geometry, not that real terrain gives the bulk he asked for."
+  },
+  "sc_greatbole_review": {
+   "id": "sc_greatbole_review",
+   "kind": "look",
+   "stage": "8",
+   "file": null,
+   "reads": [],
+   "command": "owner look at his walk",
+   "observes": "the greatbole's crown shadow drawn on the ground, beside the mountain band (review save CROWN_SHADOW_GREATBOLE_REVIEW)",
+   "new": false,
+   "item": "RIMMANDRAKE_TRY_RENDERED_CROWN_SHADOW_ON_ONE_GIANT_TREE"
+  },
+  "LOOK_STAGE8": {
+   "id": "LOOK_STAGE8",
+   "kind": "look",
+   "stage": "8",
+   "file": null,
+   "reads": [],
+   "command": "owner walk",
+   "observes": "the owner walks the mod",
+   "new": false,
+   "item": null
+  }
+ },
+ "bars": [
+  {
+   "id": "inv_direct_sun_heat",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_sun_by_height",
+    "T_SUN_HEAT",
+    "T_DIRECT_SUN"
+   ],
+   "supports": [
+    "sc_whole_mountain_camp"
+   ],
+   "offline_decides": [
+    "T_SUN_HEAT",
+    "T_DIRECT_SUN"
+   ]
+  },
+  {
+   "id": "inv_fixed_sun",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_sun_stands_still",
+    "T_PLANET_FIXED_SUN"
+   ],
+   "supports": [],
+   "offline_decides": [
+    "T_PLANET_FIXED_SUN"
+   ]
+  },
+  {
+   "id": "inv_cover",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_cover_at_two_heights"
+   ],
+   "supports": [
+    "T_SUN_HEAT"
+   ],
+   "offline_decides": []
+  },
+  {
+   "id": "inv_wall_lee",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_lee_of_solids",
+    "C_cast_length"
+   ],
+   "supports": [
+    "T_SUN_HEAT"
+   ],
+   "offline_decides": [
+    "C_cast_length"
+   ]
+  },
+  {
+   "id": "inv_standing_lee_casters",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_lee_of_solids"
+   ],
+   "supports": [],
+   "offline_decides": []
+  },
+  {
+   "id": "inv_tree_crowns",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_crown_disc_and_felling",
+    "sc_forest_floor",
+    "T_TREE_CROWNS"
+   ],
+   "supports": [],
+   "offline_decides": [
+    "T_TREE_CROWNS"
+   ]
+  },
+  {
+   "id": "inv_shade_readable",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_readouts_name_cause"
+   ],
+   "supports": [
+    "LOOK_STAGE8"
+   ],
+   "offline_decides": []
+  },
+  {
+   "id": "inv_drawn_crown_shadow",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "8",
+   "decides": [
+    "sc_mountain_band_drawn",
+    "sc_greatbole_review"
+   ],
+   "supports": [
+    "T_TREE_CROWNS"
+   ],
+   "offline_decides": []
+  },
+  {
+   "id": "inv_mountain_shade",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_mountain_bulk_and_height",
+    "sc_mountain_mined_and_unroofed",
+    "C_mountain_fake_map"
+   ],
+   "supports": [
+    "C_band_rebuild_equal",
+    "C_tick_cost"
+   ],
+   "offline_decides": [
+    "C_mountain_fake_map"
+   ]
+  },
+  {
+   "id": "inv_air_heat",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_air_heat_not_cooled",
+    "T_DIRECT_SUN"
+   ],
+   "supports": [],
+   "offline_decides": [
+    "T_DIRECT_SUN"
+   ]
+  },
+  {
+   "id": "inv_moving_shade",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_creature_lee_moves"
+   ],
+   "supports": [
+    "T_SUN_HEAT"
+   ],
+   "offline_decides": []
+  },
+  {
+   "id": "inv_shade_hop",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_animals_dash"
+   ],
+   "supports": [
+    "T_SUN_HEAT"
+   ],
+   "offline_decides": []
+  },
+  {
+   "id": "inv_sand_glare",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_sand_glare",
+    "T_SUN_HEAT"
+   ],
+   "supports": [],
+   "offline_decides": [
+    "T_SUN_HEAT"
+   ]
+  },
+  {
+   "id": "inv_mirage",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_settings_each_off"
+   ],
+   "supports": [
+    "T_SUN_HEAT"
+   ],
+   "offline_decides": []
+  },
+  {
+   "id": "inv_shade_haze",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_settings_each_off",
+    "C_no_condition_lengthens"
+   ],
+   "supports": [],
+   "offline_decides": [
+    "C_no_condition_lengthens"
+   ]
+  },
+  {
+   "id": "inv_sun_pathing",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_colonist_shade_path"
+   ],
+   "supports": [
+    "T_SUN_HEAT"
+   ],
+   "offline_decides": []
+  },
+  {
+   "id": "inv_decoy_tarp",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_settings_each_off",
+    "C_settings_defaults"
+   ],
+   "supports": [],
+   "offline_decides": [
+    "C_settings_defaults"
+   ]
+  },
+  {
+   "id": "inv_shade_lessons",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "4-5",
+   "decides": [
+    "T_SHADE_LESSONS"
+   ],
+   "supports": [
+    "sc_cover_at_two_heights"
+   ],
+   "offline_decides": [
+    "T_SHADE_LESSONS"
+   ]
+  },
+  {
+   "id": "inv_sky_light",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_sun_stands_still",
+    "T_PLANET_FIXED_SUN"
+   ],
+   "supports": [],
+   "offline_decides": [
+    "T_PLANET_FIXED_SUN"
+   ]
+  },
+  {
+   "id": "inv_settings",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_settings_each_off",
+    "C_settings_defaults"
+   ],
+   "supports": [
+    "T_DIRECT_SUN"
+   ],
+   "offline_decides": [
+    "C_settings_defaults"
+   ]
+  },
+  {
+   "id": "inv_legacy_strip",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "4-5",
+   "decides": [
+    "T_DIRECT_SUN"
+   ],
+   "supports": [],
+   "offline_decides": [
+    "T_DIRECT_SUN"
+   ]
+  },
+  {
+   "id": "inv_shade_takes_light",
+   "source": "record",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_crops_in_shade",
+    "sc_panels_in_shade",
+    "C_light_share"
+   ],
+   "supports": [
+    "C_tick_cost"
+   ],
+   "offline_decides": [
+    "C_light_share"
+   ]
+  },
+  {
+   "id": "sun_felt_by_height",
+   "source": "tree",
+   "kind": "offline_first",
+   "proves_at": "6",
+   "decides": [
+    "sc_sun_by_height",
+    "T_SUN_HEAT"
+   ],
+   "supports": [],
+   "offline_decides": [
+    "T_SUN_HEAT"
+   ]
+  },
+  {
+   "id": "sun_stands_still",
+   "source": "tree",
+   "kind": "offline_first",
+   "proves_at": "6",
+   "decides": [
+    "sc_sun_stands_still",
+    "T_PLANET_FIXED_SUN"
+   ],
+   "supports": [],
+   "offline_decides": [
+    "T_PLANET_FIXED_SUN"
+   ]
+  },
+  {
+   "id": "cover_takes_sun",
+   "source": "tree",
+   "kind": "live",
+   "proves_at": "6",
+   "decides": [
+    "sc_cover_at_two_heights"
+   ],
+   "supports": [
+    "T_SUN_HEAT",
+    "T_SHADE_LESSONS"
+   ],
+   "offline_decides": []
+  },
+  {
+   "id": "solid_things_cast_lee",
+   "source": "tree",
+   "kind": "live",
+   "proves_at": "6",
+   "decides": [
+    "sc_lee_of_solids",
+    "sc_creature_lee_moves",
+    "C_cast_length"
+   ],
+   "supports": [],
+   "offline_decides": [
+    "C_cast_length"
+   ]
+  },
+  {
+   "id": "crowns_shade_ground",
+   "source": "tree",
+   "kind": "live",
+   "proves_at": "6",
+   "decides": [
+    "sc_crown_disc_and_felling",
+    "sc_forest_floor",
+    "T_TREE_CROWNS"
+   ],
+   "supports": [],
+   "offline_decides": [
+    "T_TREE_CROWNS"
+   ]
+  },
+  {
+   "id": "mountain_long_shadow",
+   "source": "tree",
+   "kind": "live",
+   "proves_at": "6",
+   "decides": [
+    "sc_mountain_bulk_and_height",
+    "sc_mountain_mined_and_unroofed",
+    "sc_band_takes_heat_and_light",
+    "C_mountain_fake_map",
+    "C_band_rebuild_equal"
+   ],
+   "supports": [
+    "C_tick_cost"
+   ],
+   "offline_decides": [
+    "C_mountain_fake_map",
+    "C_band_rebuild_equal"
+   ]
+  },
+  {
+   "id": "mountain_band_drawn",
+   "source": "tree",
+   "kind": "live",
+   "proves_at": "6",
+   "decides": [
+    "sc_mountain_band_drawn",
+    "sc_band_takes_heat_and_light"
+   ],
+   "supports": [
+    "LOOK_STAGE8"
+   ],
+   "offline_decides": []
+  },
+  {
+   "id": "shade_takes_light",
+   "source": "tree",
+   "kind": "live",
+   "proves_at": "6",
+   "decides": [
+    "sc_crops_in_shade",
+    "sc_panels_in_shade",
+    "sc_band_takes_heat_and_light",
+    "C_light_share"
+   ],
+   "supports": [
+    "C_tick_cost"
+   ],
+   "offline_decides": [
+    "C_light_share"
+   ]
+  },
+  {
+   "id": "shade_readable",
+   "source": "tree",
+   "kind": "live",
+   "proves_at": "6",
+   "decides": [
+    "sc_readouts_name_cause"
+   ],
+   "supports": [
+    "LOOK_STAGE8"
+   ],
+   "offline_decides": []
+  },
+  {
+   "id": "animals_dash_shade",
+   "source": "tree",
+   "kind": "live",
+   "proves_at": "6",
+   "decides": [
+    "sc_animals_dash"
+   ],
+   "supports": [
+    "T_SUN_HEAT"
+   ],
+   "offline_decides": []
+  },
+  {
+   "id": "colonists_keep_to_shade",
+   "source": "tree",
+   "kind": "live",
+   "proves_at": "6",
+   "decides": [
+    "sc_colonist_shade_path"
+   ],
+   "supports": [
+    "T_SUN_HEAT"
+   ],
+   "offline_decides": []
+  },
+  {
+   "id": "sand_glare",
+   "source": "tree",
+   "kind": "offline_first",
+   "proves_at": "6",
+   "decides": [
+    "sc_sand_glare",
+    "T_SUN_HEAT"
+   ],
+   "supports": [],
+   "offline_decides": [
+    "T_SUN_HEAT"
+   ]
+  },
+  {
+   "id": "one_rule_every_map",
+   "source": "tree",
+   "kind": "offline_first",
+   "proves_at": "6",
+   "decides": [
+    "sc_same_numbers_every_biome",
+    "sc_air_heat_not_cooled",
+    "T_DIRECT_SUN",
+    "C_no_biome_input",
+    "C_no_condition_lengthens"
+   ],
+   "supports": [],
+   "offline_decides": [
+    "T_DIRECT_SUN",
+    "C_no_biome_input",
+    "C_no_condition_lengthens"
+   ]
+  },
+  {
+   "id": "switches_off_cleanly",
+   "source": "tree",
+   "kind": "live",
+   "proves_at": "6",
+   "decides": [
+    "sc_settings_each_off",
+    "C_settings_defaults"
+   ],
+   "supports": [
+    "T_DIRECT_SUN"
+   ],
+   "offline_decides": [
+    "C_settings_defaults"
+   ]
+  },
+  {
+   "id": "whole_camp_under_the_mountain",
+   "source": "tree",
+   "kind": "live",
+   "proves_at": "6",
+   "decides": [
+    "sc_whole_mountain_camp"
+   ],
+   "supports": [
+    "C_tick_cost",
+    "LOOK_STAGE8"
+   ],
+   "offline_decides": []
+  }
+ ]
+}

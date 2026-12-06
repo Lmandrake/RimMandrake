@@ -1,0 +1,347 @@
+{
+ "mod": "DirectSun",
+ "version": "0.1.0",
+ "program": "src/RimMandrake/rimflow/preflight.py",
+ "page": "design/specs/2026-12-05-preflight-one-program/boundary.md",
+ "at": "2026-12-06T04:48:45Z",
+ "verdict": "refuse",
+ "exit_passes": true,
+ "routes": [
+  "Stage 3"
+ ],
+ "refusals": [
+  {
+   "check": "owed_to_the_build",
+   "line": "test C_band_rebuild_equal",
+   "evidence": "marked new: C_band_rebuild_equal is not written yet (bundle_0_1_0.md step 1)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test C_light_share",
+   "evidence": "marked new: C_light_share is not written yet (bundle_0_1_0.md step 1)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test C_mountain_fake_map",
+   "evidence": "marked new: C_mountain_fake_map is not written yet (bundle_0_1_0.md step 1)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test C_no_condition_lengthens",
+   "evidence": "marked new: C_no_condition_lengthens is not written yet (bundle_0_1_0.md step 2)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test C_settings_defaults",
+   "evidence": "marked new: C_settings_defaults is not written yet (bundle_0_1_0.md step 2)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test C_tick_cost",
+   "evidence": "marked new: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py is not written yet (RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_animals_dash",
+   "evidence": "marked new: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py is not written yet (RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_band_takes_heat_and_light",
+   "evidence": "marked new: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py is not written yet (RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_colonist_shade_path",
+   "evidence": "marked new: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py is not written yet (RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_cover_at_two_heights",
+   "evidence": "marked new: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py is not written yet (RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_creature_lee_moves",
+   "evidence": "marked new: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py is not written yet (RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_crops_in_shade",
+   "evidence": "marked new: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py is not written yet (RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_forest_floor",
+   "evidence": "marked new: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py is not written yet (RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_lee_of_solids",
+   "evidence": "marked new: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py is not written yet (RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_mountain_band_drawn",
+   "evidence": "marked new: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py is not written yet (RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_mountain_bulk_and_height",
+   "evidence": "marked new: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py is not written yet (RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_mountain_mined_and_unroofed",
+   "evidence": "marked new: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py is not written yet (RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_panels_in_shade",
+   "evidence": "marked new: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py is not written yet (RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_readouts_name_cause",
+   "evidence": "marked new: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py is not written yet (RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_sand_glare",
+   "evidence": "marked new: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py is not written yet (RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_settings_each_off",
+   "evidence": "marked new: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py is not written yet (RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_sun_by_height",
+   "evidence": "marked new: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py is not written yet (RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_whole_mountain_camp",
+   "evidence": "marked new: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py is not written yet (RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "offline_green",
+   "line": "test C_cast_length",
+   "evidence": "red today (rc 1): FAIL tree crowns: a 275x275 raster at Greentide density takes at most 15 ms: the raster took 21.44 ms",
+   "smallest_fix": "make it green",
+   "route": "Stage 3"
+  },
+  {
+   "check": "offline_green",
+   "line": "test C_no_biome_input",
+   "evidence": "red today (rc 1): FAIL tree crowns: a 275x275 raster at Greentide density takes at most 15 ms: the raster took 19.13 ms",
+   "smallest_fix": "make it green",
+   "route": "Stage 3"
+  }
+ ],
+ "checks": [
+  {
+   "id": "version_locked",
+   "what": "the Design Version is locked and its bars are its own",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "version 0.1.0",
+   "notes": null
+  },
+  {
+   "id": "bars_complete",
+   "what": "the table holds exactly the locked bars",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "37 bars, 37 locked",
+   "notes": null
+  },
+  {
+   "id": "bars_decided",
+   "what": "every bar names a deciding test and every named test is defined",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "37 bars, 36 tests",
+   "notes": null
+  },
+  {
+   "id": "stages_named",
+   "what": "every test names its stage; each bar's proves_at is its highest decider",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "36 tests",
+   "notes": null
+  },
+  {
+   "id": "parts_named",
+   "what": "every test names the files it reads, never a whole unit without whole_why",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "36 tests",
+   "notes": null
+  },
+  {
+   "id": "owed_to_the_build",
+   "what": "every test that is not written yet is owed to the offline build",
+   "verdict": "refuse",
+   "refusals": 23,
+   "evidence": "23 new tests",
+   "notes": null
+  },
+  {
+   "id": "files_real",
+   "what": "every built test's file and reads are real",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "36 tests",
+   "notes": null
+  },
+  {
+   "id": "entries_written",
+   "what": "every built live test's entry is written in its file",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "22 live tests",
+   "notes": null
+  },
+  {
+   "id": "why_game",
+   "what": "every live test says why an offline test cannot decide its bar",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "22 live tests",
+   "notes": null
+  },
+  {
+   "id": "scenes_wired",
+   "what": "every acceptance scene is a test that decides the bars it is required for",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "23 scenes",
+   "notes": null
+  },
+  {
+   "id": "items_real",
+   "what": "every item a test or scene names is in the ledger",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "41 items named",
+   "notes": null
+  },
+  {
+   "id": "pins_current",
+   "what": "each locked file still hashes to its pin in bars.md",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "9 pins read",
+   "notes": null
+  },
+  {
+   "id": "record_evidence",
+   "what": "every record.json impl_evidence path and item is real",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "55 evidence entries",
+   "notes": null
+  },
+  {
+   "id": "offline_green",
+   "what": "every built offline test passes today",
+   "verdict": "refuse",
+   "refusals": 2,
+   "evidence": "7 built offline tests, 7 commands run",
+   "notes": null
+  }
+ ],
+ "runs": {
+  "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"direct sun: a shadow is h / tan E long; none beside a wall at E 85, about 4 h at E 14\"": {
+   "result": "FAIL",
+   "rc": 1,
+   "seconds": 13.0,
+   "last": "FAIL tree crowns: a 275x275 raster at Greentide density takes at most 15 ms: the raster took 21.44 ms"
+  },
+  "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"direct sun: the model takes no biome input (same E, same offset and shade in every biome)\"": {
+   "result": "FAIL",
+   "rc": 1,
+   "seconds": 16.0,
+   "last": "FAIL tree crowns: a 275x275 raster at Greentide density takes at most 15 ms: the raster took 19.13 ms"
+  },
+  "python3 src/RimMandrake/Utils/selftest_direct_sun.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 35.5,
+   "last": "ALL PASS"
+  },
+  "python3 src/RimMandrake/Utils/selftest_planet_fixed_sun.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.3,
+   "last": "PASS selftest_planet_fixed_sun: 72/72"
+  },
+  "python3 src/RimMandrake/Utils/selftest_shade_lessons.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.5,
+   "last": "RESULT PASS (0 fail)"
+  },
+  "python3 src/RimMandrake/Utils/selftest_sun_heat.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 11.9,
+   "last": "65/65 passed"
+  },
+  "python3 src/RimMandrake/Utils/selftest_tree_crowns.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 28.8,
+   "last": "ALL PASS"
+  }
+ }
+}

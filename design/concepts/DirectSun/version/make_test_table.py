@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""DirectSun 0.1.0, Stage 2: write version/test_table.json from the locked design. No model, no game.
+
+Item RIMMANDRAKE_DIRECTSUN_0_1_0_PREFLIGHT_LOCK_BARS_TEST_TABLE. The bar -> test map (BARS below) is this version's design
+call, read from tree.json (each leaf's `sees`), scenes.json (`requirement`, `coverage_rest`) and record.json (each
+inventory item's proof). Every row declares the files it reads in the form of replay/replay_directsun.py `KEYS` (the six
+hub files plus the files its words name), never the mod and never a folder. A row whose code is not written yet is
+`new: true`; the preflight (src/RimMandrake/rimflow/preflight.py) routes it to Stage 3.
+
+    python3 design/concepts/DirectSun/version/make_test_table.py [--dry-run]
+"""
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+sys.path.insert(0, os.path.join(HERE, "replay"))
+import replay_directsun as RP  # noqa: E402  (CORE, KEYS: the one map of words to files)
+
+CON = "design/concepts/DirectSun"
+CB = "src/RimMandrake/CreatureBehaviors"
+S = CB + "/Source/"
+U = "src/RimMandrake/Utils/"
+PROGRAM = S + "SelfTest/Program.cs"
+CSPROJ = S + "SelfTest/RimMandrakeCreatureBehaviors.SunHeat.SelfTest.csproj"
+SCENES_SCRIPT = CB + "/live_direct_sun_scenes.py"
+SCRIPT_ITEM = "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
+
+
+def j(rel):
+    with open(os.path.join(REPO, rel), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def keyed(text, base):
+    """CORE + base + the files KEYS maps the words of text to (the replay's own rule)."""
+    reads = list(RP.CORE) + [b for b in base if b not in RP.CORE]
+    for rx, files in RP.KEYS.items():
+        if re.search(rx, text.lower()):
+            reads += [f for f in files if f not in reads]
+    return reads
+
+
+def exists(rel):
+    return os.path.exists(os.path.join(REPO, rel))
+
+
+def case_written(name):
+    with open(os.path.join(REPO, PROGRAM), encoding="utf-8") as f:
+        return ('"%s"' % name) in f.read()
+
+
+tree, scenes_doc, record = j(CON + "/tree.json"), j(CON + "/scenes.json"), j(CON + "/record.json")
+LEAVES = {l["id"]: l for l in tree["leaves"]}
+CHECKS = {c["id"]: c for c in tree["checks"]}
+LOCKED = j(CON + "/version/locked_bars.json")["ids"]
+T = {}
+
+# ---- offline: the built selftests, each run whole ----
+for tid, f, observes, extra in [
+    ("T_SUN_HEAT", U + "selftest_sun_heat.py",
+     "the C# SelfTest of Direct Sun: 55 x sin E, shadows h / tan E long, cover at every E, weather and the strength dial, "
+     "glare, the patch graph and dash range, the sun path cost (selftest_sun_heat.py header)",
+     [PROGRAM, CSPROJ, S + "RM_ShadePatchGraph.cs", S + "RM_MovingShadeMath.cs", S + "RM_AirHeat.cs",
+      S + "RM_TidalSunGlowMath.cs", S + "RM_GlareBlind.cs", S + "RM_ShadeGear.cs"]),
+    ("T_DIRECT_SUN", U + "selftest_direct_sun.py",
+     "the defs half: every biome carries no sun field, no code names a heat kind, removed fields are stripped at load, "
+     "hot air is a vanilla condition, the settings rows match the ruling",
+     [CB + "/Patches/RM_DirectSun_LegacyFields.xml", CB + "/Patches/RM_DirectSun_WeatherSun.xml"]),
+    ("T_PLANET_FIXED_SUN", U + "selftest_planet_fixed_sun.py",
+     "the shipped geometry on fixed tiles: the sun's elevation and bearing held still, the sky glow a function of E alone",
+     [S + "RM_PlanetSunGeometry.cs", S + "RM_TidalSunGlowMath.cs", S + "RM_MapComponent_PinnedSun.cs"]),
+    ("T_TREE_CROWNS", U + "selftest_tree_crowns.py",
+     "tree crowns: the crown disc's size from the drawn tree, slid hc x cot E down-sun; the giants' crown factors",
+     [S + "RM_TreeCrownExtension.cs", S + "RM_TreeCrownPatches.cs", CB + "/Patches/RM_TreeCrowns_Giants.xml"]),
+    ("T_SHADE_LESSONS", U + "selftest_shade_lessons.py",
+     "the shade lessons: research of the parasol, the tent and the shade ideas learned by study",
+     ["src/RimMandrake/EnvironmentalHazards/Source/RM_ShadeLessons.cs",
+      "src/RimMandrake/EnvironmentalHazards/Defs/ResearchProjectDefs/RM_ShadeLessons_Research.xml",
+      "src/RimMandrake/EnvironmentalHazards/Patches/RM_ShadeLessons_Sources.xml"]),
+]:
+    reads = ([f] + extra) if tid == "T_SHADE_LESSONS" else keyed(observes, [f] + extra)
+    T[tid] = dict(id=tid, kind="offline", stage="4-5", file=f, command="python3 " + f, observes=observes,
+                  reads=reads, new=False, item=None)
+
+# ---- offline: the tree's checks. A C# case runs alone through selftest_sun_heat.py --require "<case>" ----
+CASE = {    # check id -> the Program.cs case that decides it (a new case is named by its check id)
+    "C_no_biome_input": "direct sun: the model takes no biome input (same E, same offset and shade in every biome)",
+    "C_cast_length": "direct sun: a shadow is h / tan E long; none beside a wall at E 85, about 4 h at E 14",
+    "C_mountain_fake_map": "C_mountain_fake_map",
+    "C_band_rebuild_equal": "C_band_rebuild_equal",
+    "C_light_share": "C_light_share",
+    "C_no_condition_lengthens": "C_no_condition_lengthens",
+    "C_settings_defaults": "C_settings_defaults",
+}
+STEP = {"C_mountain_fake_map": "bundle_0_1_0.md step 1", "C_band_rebuild_equal": "bundle_0_1_0.md step 1",
+        "C_light_share": "bundle_0_1_0.md step 1", "C_no_condition_lengthens": "bundle_0_1_0.md step 2",
+        "C_settings_defaults": "bundle_0_1_0.md step 2"}
+for cid, case in CASE.items():
+    c = CHECKS[cid]
+    built = case_written(case)
+    T[cid] = dict(id=cid, kind="offline", stage="4-5", file=U + "selftest_sun_heat.py", case=case,
+                  command='python3 %sselftest_sun_heat.py --require "%s"' % (U, case), observes=c["what"],
+                  reads=keyed(c["what"], [U + "selftest_sun_heat.py", PROGRAM, CSPROJ]), new=not built,
+                  item=None, owed_by=None if built else STEP[cid])
+# C_tick_cost is read in the game (floor.json tick_cost: "on the small list, with every row on and with every row off")
+T["C_tick_cost"] = dict(
+    id="C_tick_cost", kind="live_minimal", stage="6", file=SCENES_SCRIPT, entry="check_tick_cost",
+    command="bridge: %s check_tick_cost" % SCENES_SCRIPT, observes=CHECKS["C_tick_cost"]["what"],
+    reads=keyed("mountain light share panel", [SCENES_SCRIPT]), new=not exists(SCENES_SCRIPT), item=SCRIPT_ITEM,
+    why_game="the tick cost of a map component is read by jawa/map_comp_timing on a loaded map; no offline clock "
+             "measures the game's own ticks",
+    cheaper_why="floor.json tick_cost is evidence_mode measured: an inferred cost is not accepted for this line")
+
+
+def why_game(sc):
+    for leaf in (sc.get("requirement") or []) + (sc.get("features") or []):
+        w = (LEAVES.get(leaf, {}).get("sees") or {}).get("live_only_why")
+        if w:
+            return w
+    return {
+        "sc_sun_by_height": "Heatstroke is a vanilla hediff given to a live pawn by the felt temperature; the offline "
+                            "cases prove the offset, not that a colonist in the open is struck and one under a roof is not.",
+        "sc_sun_stands_still": "the sun's height and the sky glow over game hours are read on a loaded map with a "
+                               "running clock; the offline test proves the geometry on fixed tiles only.",
+        "sc_sand_glare": "the glare hediff grows on a live pawn over ticks on a real terrain grid; the offline cases "
+                         "prove the numbers, not that the hediff is given.",
+        "sc_same_numbers_every_biome": "the same tile regenerated with each biome is a live map; the offline tests "
+                                       "read the defs, not the grid that a real biome's map builds.",
+        "sc_air_heat_not_cooled": "air heat is a vanilla GameCondition on a live map; only the loaded game sums it "
+                                  "with the sun's offset.",
+    }.get(sc["id"], "")
+
+
+# ---- live: one row per scene of scenes.json (an exploration scene is not an acceptance test) ----
+for sc in scenes_doc["scenes"]:
+    if sc.get("kind") == "exploration":
+        continue
+    f, entry = sc["entry_point"].split("::")
+    text = json.dumps(sc)
+    w = why_game(sc)
+    T[sc["id"]] = dict(id=sc["id"], kind="live_minimal", stage="6", file=f, entry=entry,
+                       command="bridge: %s %s" % (f, entry), observes=str(sc.get("expect", ""))[:400],
+                       reads=keyed(text, [f]), new=not exists(f), item=sc.get("entry_point_item"),
+                       hold=sc.get("hold"), why_game=w, cheaper_why=w)
+# his look: the greatbole's drawn crown shadow is his own experiment (inv_drawn_crown_shadow scope opened_by_owner)
+T["sc_greatbole_review"] = dict(
+    id="sc_greatbole_review", kind="look", stage="8", file=None, reads=[], command="owner look at his walk",
+    observes="the greatbole's crown shadow drawn on the ground, beside the mountain band (review save "
+             "CROWN_SHADOW_GREATBOLE_REVIEW)", new=False, item="RIMMANDRAKE_TRY_RENDERED_CROWN_SHADOW_ON_ONE_GIANT_TREE")
+T["LOOK_STAGE8"] = dict(id="LOOK_STAGE8", kind="look", stage="8", file=None, reads=[], command="owner walk",
+                        observes="the owner walks the mod", new=False, item=None)
+
+# ---- bars: (id, decides, supports) ----
+BARS = [
+    ("inv_direct_sun_heat", ["sc_sun_by_height", "T_SUN_HEAT", "T_DIRECT_SUN"], ["sc_whole_mountain_camp"]),
+    ("inv_fixed_sun", ["sc_sun_stands_still", "T_PLANET_FIXED_SUN"], []),
+    ("inv_cover", ["sc_cover_at_two_heights"], ["T_SUN_HEAT"]),
+    ("inv_wall_lee", ["sc_lee_of_solids", "C_cast_length"], ["T_SUN_HEAT"]),
+    ("inv_standing_lee_casters", ["sc_lee_of_solids"], []),
+    ("inv_tree_crowns", ["sc_crown_disc_and_felling", "sc_forest_floor", "T_TREE_CROWNS"], []),
+    ("inv_shade_readable", ["sc_readouts_name_cause"], ["LOOK_STAGE8"]),
+    ("inv_drawn_crown_shadow", ["sc_mountain_band_drawn", "sc_greatbole_review"], ["T_TREE_CROWNS"]),
+    ("inv_mountain_shade", ["sc_mountain_bulk_and_height", "sc_mountain_mined_and_unroofed", "C_mountain_fake_map"],
+     ["C_band_rebuild_equal", "C_tick_cost"]),
+    ("inv_air_heat", ["sc_air_heat_not_cooled", "T_DIRECT_SUN"], []),
+    ("inv_moving_shade", ["sc_creature_lee_moves"], ["T_SUN_HEAT"]),
+    ("inv_shade_hop", ["sc_animals_dash"], ["T_SUN_HEAT"]),
+    ("inv_sand_glare", ["sc_sand_glare", "T_SUN_HEAT"], []),
+    ("inv_mirage", ["sc_settings_each_off"], ["T_SUN_HEAT"]),
+    ("inv_shade_haze", ["sc_settings_each_off", "C_no_condition_lengthens"], []),
+    ("inv_sun_pathing", ["sc_colonist_shade_path"], ["T_SUN_HEAT"]),
+    ("inv_decoy_tarp", ["sc_settings_each_off", "C_settings_defaults"], []),
+    ("inv_shade_lessons", ["T_SHADE_LESSONS"], ["sc_cover_at_two_heights"]),
+    ("inv_sky_light", ["sc_sun_stands_still", "T_PLANET_FIXED_SUN"], []),
+    ("inv_settings", ["sc_settings_each_off", "C_settings_defaults"], ["T_DIRECT_SUN"]),
+    ("inv_legacy_strip", ["T_DIRECT_SUN"], []),
+    ("inv_shade_takes_light", ["sc_crops_in_shade", "sc_panels_in_shade", "C_light_share"], ["C_tick_cost"]),
+    ("sun_felt_by_height", ["sc_sun_by_height", "T_SUN_HEAT"], []),
+    ("sun_stands_still", ["sc_sun_stands_still", "T_PLANET_FIXED_SUN"], []),
+    ("cover_takes_sun", ["sc_cover_at_two_heights"], ["T_SUN_HEAT", "T_SHADE_LESSONS"]),
+    ("solid_things_cast_lee", ["sc_lee_of_solids", "sc_creature_lee_moves", "C_cast_length"], []),
+    ("crowns_shade_ground", ["sc_crown_disc_and_felling", "sc_forest_floor", "T_TREE_CROWNS"], []),
+    ("mountain_long_shadow", ["sc_mountain_bulk_and_height", "sc_mountain_mined_and_unroofed",
+                              "sc_band_takes_heat_and_light", "C_mountain_fake_map", "C_band_rebuild_equal"],
+     ["C_tick_cost"]),
+    ("mountain_band_drawn", ["sc_mountain_band_drawn", "sc_band_takes_heat_and_light"], ["LOOK_STAGE8"]),
+    ("shade_takes_light", ["sc_crops_in_shade", "sc_panels_in_shade", "sc_band_takes_heat_and_light", "C_light_share"],
+     ["C_tick_cost"]),
+    ("shade_readable", ["sc_readouts_name_cause"], ["LOOK_STAGE8"]),
+    ("animals_dash_shade", ["sc_animals_dash"], ["T_SUN_HEAT"]),
+    ("colonists_keep_to_shade", ["sc_colonist_shade_path"], ["T_SUN_HEAT"]),
+    ("sand_glare", ["sc_sand_glare", "T_SUN_HEAT"], []),
+    ("one_rule_every_map", ["sc_same_numbers_every_biome", "sc_air_heat_not_cooled", "T_DIRECT_SUN",
+                            "C_no_biome_input", "C_no_condition_lengthens"], []),
+    ("switches_off_cleanly", ["sc_settings_each_off", "C_settings_defaults"], ["T_DIRECT_SUN"]),
+    ("whole_camp_under_the_mountain", ["sc_whole_mountain_camp"], ["C_tick_cost", "LOOK_STAGE8"]),
+]
+ORDER = {"4-5": 1, "6": 2, "8": 3}
+bars = []
+for bid, dec, sup in BARS:
+    src = "tree" if bid in LEAVES else "record"
+    bars.append(dict(id=bid, source=src, kind=("live" if LEAVES[bid].get("live_only") else "offline_first")
+                     if src == "tree" else "inventory",
+                     proves_at=max((T[d]["stage"] for d in dec), key=lambda s: ORDER[s]), decides=dec, supports=sup,
+                     offline_decides=[d for d in dec if T[d]["kind"] == "offline"]))
+bars.sort(key=lambda b: LOCKED.index(b["id"]) if b["id"] in LOCKED else len(LOCKED))
+
+out = dict(mod="DirectSun", version="0.1.0", made_by=CON + "/version/make_test_table.py (no model)",
+           stages={"4-5": "offline", "6": "in game", "8": "his walk"},
+           rule="a bar passes when every test in decides passes; supports adds evidence and decides nothing; "
+                "proves_at is the highest stage among the deciders",
+           reads_rule="each row reads the six hub files (replay_directsun.CORE) plus the files that its words name "
+                      "(replay_directsun.KEYS) and its own file; no row declares the mod or a folder",
+           tests=T, bars=bars)
+
+if __name__ == "__main__":
+    text = json.dumps(out, indent=1) + "\n"
+    if "--dry-run" in sys.argv:
+        print("%d tests, %d bars (dry run, nothing written)" % (len(T), len(bars)))
+    else:
+        with open(os.path.join(REPO, CON, "version", "test_table.json"), "w", encoding="utf-8") as f:
+            f.write(text)
+        print("wrote %s/version/test_table.json: %d tests, %d bars" % (CON, len(T), len(bars)))
