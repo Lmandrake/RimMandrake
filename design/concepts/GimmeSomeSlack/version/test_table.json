@@ -12409,7 +12409,11 @@
       ],
       "new_in": "0.3.0",
       "fast_add": "RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS",
-      "covered_by_leaves": []
+      "covered_by_leaves": [],
+      "offline_green_today": false,
+      "every_decider_runnable_today": false,
+      "any_test_runnable_today": false,
+      "any_decider_runnable_today": false
     },
     {
       "id": "retract_broken_wires_job",
