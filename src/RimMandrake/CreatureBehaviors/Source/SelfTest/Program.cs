@@ -1349,7 +1349,7 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 Assert(FieldInit(src, "smokeHazeEffectsEnabled") == "false", "the smoke haze ships on (off until it is ruled on)");
                 Assert(FieldInit(src, "mountainShadeEnabled") == "true", "mountain shade ships off (R_new_rows: default on)");
                 Assert(FieldInit(src, "shadeTakesLightEnabled") == "true", "shade taking light ships off (R_new_rows: default on)");
-                Assert(RowText(src, "decoyShadeEnabled").Contains("(next version)"), "the decoy row's label does not say next version");
+                Assert(RowText(src, "decoyShadeEnabled", labelOnly: true).Contains("(next version)"), "the decoy row's label does not say next version");
                 Assert(RowText(src, "smokeHazeEffectsEnabled").Contains("until it is ruled on"),
                        "the smoke-haze row's label does not say it is off until it is ruled on");
                 Assert(RowText(src, "mountainShadeEnabled").Contains("next rebuild"),
@@ -1574,15 +1574,15 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 || System.Text.RegularExpressions.Regex.IsMatch(src, "\\b" + f + " = [^;]*Slider\\(" + f + "\\b");
         }
 
-        /// <summary>The label and tooltip literals of the CheckboxLabeled call that writes `f`, joined.</summary>
-        private static string RowText(string src, string f)
+        /// <summary>The label literals, optionally followed by the tooltip literals, of the checkbox that writes `f`.</summary>
+        private static string RowText(string src, string f, bool labelOnly = false)
         {
             var m = System.Text.RegularExpressions.Regex.Match(src, "CheckboxLabeled\\(([^;]*?)ref " + f + "\\b");
             if (!m.Success) return "";
             // the call ends at the first `;` outside a string literal (a tooltip may hold a `;`)
             int i = m.Index + m.Length;
             bool inStr = false;
-            for (; i < src.Length; i++)
+            for (; !labelOnly && i < src.Length; i++)
             {
                 char c = src[i];
                 if (inStr && c == '\\') { i++; continue; }

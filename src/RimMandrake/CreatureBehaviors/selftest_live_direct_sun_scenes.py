@@ -17,6 +17,7 @@ import json
 import os
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -167,6 +168,21 @@ def run(fake_cls):
     return out
 
 
+def cover_without_walk_out():
+    chain = dict(M.suite.chains)["scene_cover_at_two_heights"]
+    t = TestContext(Fake())
+    with SE._VirtualClock(), patch.object(M, "walk_trace", return_value=[]), patch.object(
+        M, "set_rows", wraps=M.set_rows
+    ) as writes:
+        chain(t)
+    rows = {c.name: c for c in t.components}
+    high = rows["cover_high_sun"]
+    foil = rows["foil_parasol_row_off"]
+    assert high.verdict == "UNMEASURED" and "did not reach" in high.detail, high.detail
+    assert foil.verdict == "UNMEASURED", foil.detail
+    assert not writes.called, "the parasol foil attempted to change a setting without a high-sun fixture"
+
+
 MUT = {
  'roof_leaks': ("if c in s.roof: sh, cause = 1.0, 'roof'", "if c in s.roof: sh, cause = 0.0, None"),
  'parasol_ignored': ("if pid in s.worn and s.on('parasolShadeEnabled'): ex *= 0.1", "pass"),
@@ -186,6 +202,11 @@ MUT = {
 def main():
     bad = []
     base = run(Fake)
+    cover = "scene_cover_at_two_heights"
+    required = {"start_small_list_and_fixed_sun", "cover_high_sun", "foil_parasol_row_off", "cover_low_sun"}
+    missing = required - {c for n, c, _, _ in base if n == cover}
+    if missing:
+        bad.append("toy world: %s skipped %s" % (cover, ", ".join(sorted(missing))))
     for n, c, v, d in base:
         if v != "PASS":
             bad.append("toy world: %s/%s reads %s: %s" % (n, c, v, d))
@@ -209,6 +230,10 @@ def main():
     print("empty game: %d components read PASS" % len(vac))
     if vac:
         bad.append("PASS on an empty game: %s" % vac[:4])
+    try:
+        cover_without_walk_out()
+    except AssertionError as e:
+        bad.append("interrupted cover scene: %s" % e)
     for b in bad:
         print("FAIL " + b)
     print("ALL PASS" if not bad else "FAILED %d" % len(bad))

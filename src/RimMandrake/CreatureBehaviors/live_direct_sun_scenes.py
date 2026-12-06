@@ -383,9 +383,11 @@ if Suite is not None:
         s = bind(t)
         with t.component("start_small_list_and_fixed_sun"):
             t._record("running packages", assert_small_list(s))
+        st = None
         with t.component("cover_high_sun"):
             st = cover_one_tile(t, s, E_HIGH, "high sun")
         with t.component("foil_parasol_row_off"):
+            need(st is not None, "the high-sun cover fixture was not available")
             # the control (scenes.json): the parasol carrier with parasolShadeEnabled off reads as the open colonist
             set_rows(t, parasolShadeEnabled=False)
             looked(A.advance, s, RECOMPUTE)

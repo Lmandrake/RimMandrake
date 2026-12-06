@@ -41,8 +41,26 @@ def main():
         tests = runpy.run_path(str(HERE / "make_test_table.py"))["out"]["tests"]
     for cid in ("C_no_biome_input", "C_cast_length"):
         assert tests[cid]["new"] and tests[cid]["owed_by"], tests[cid]
+    cover_scene_entry_is_detected()
     reader_reads_the_table()
     print("ALL PASS")
+
+
+def cover_scene_entry_is_detected():
+    scene = "scene_cover_at_two_heights"
+    row = "sc_cover_at_two_heights"
+    assert maker()["out"]["tests"][row]["entry_written"] is True, row
+    script = REPO / "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py"
+    renamed = script.read_text(encoding="utf-8").replace(scene, "unregistered_cover_entry")
+    real_open = open
+
+    def open_without_cover_entry(file, *args, **kwargs):
+        if file == str(script):
+            return io.StringIO(renamed)
+        return real_open(file, *args, **kwargs)
+
+    with patch("builtins.open", open_without_cover_entry):
+        assert maker()["out"]["tests"][row]["entry_written"] is False, row
 
 
 def reader_reads_the_table():
