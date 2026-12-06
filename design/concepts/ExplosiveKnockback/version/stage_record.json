@@ -83,9 +83,9 @@
     "offline_build": {
       "card": "offline_build",
       "by": "program",
-      "commit": "b9d2529cdfbbd9614b754d56aa34a31b2ef25922",
-      "at": "2026-12-06T13:55:16Z",
-      "why": "every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-explosiveknockback-1796555708, which goes on",
+      "commit": "2afbdcaccf566bfcb76a1b2f39e9f33feb35d85b",
+      "at": "2026-12-06T17:40:36Z",
+      "why": "its exit reads met on the mod now",
       "version": "0.3.0"
     }
   }
