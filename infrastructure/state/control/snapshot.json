@@ -10,7 +10,7 @@
   "UtilityCreatures"
  ],
  "all_switches": [],
- "last_act_at": 1796542430.164986,
+ "last_act_at": 1796543698.3458235,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -106,10 +106,10 @@
    "store": true
   }
  },
- "rev": 676,
+ "rev": 678,
  "schema": 1,
- "sent_at": 1796542589.046513,
- "sent_at_utc": "2026-12-06T07:36:29Z",
+ "sent_at": 1796544389.2127886,
+ "sent_at_utc": "2026-12-06T08:06:29Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -574,6 +574,7 @@
   "ticket_lane.bundle_full_n": 5,
   "ticket_lane.bundle_hold_h": 4.0,
   "ticket_lane.chain_take": true,
+  "ticket_lane.claude_for_mod_builds_only": true,
   "ticket_lane.code_review_pause.on": false,
   "ticket_lane.code_review_pause.reason": "his ruling of 9:28 AM PST 2026-12-02 (only Ignition advances; all pipeline work runs); RIMMANDRAKE_ENACT_ALL_HOLDS_OFF_AT_RESET_ONLY_IGNITION_ADVANCES: the code review pause ends at the reset (his card of 6:22 AM PST 2026-11-29)",
   "ticket_lane.code_review_pause.since": "",
