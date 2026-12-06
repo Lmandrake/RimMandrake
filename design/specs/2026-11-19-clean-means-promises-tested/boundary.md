@@ -143,4 +143,4 @@ in-game decider has a PASS that no change since touched counts green. The reader
   Archmagi, and `rm-codebase-now.service` was OOM-killed at its 2 GB `MemoryMax`. A last line longer than the limit is
   cut at its start.
 
-Later lists beside this page: `polish.md` (none yet).
+Later lists beside this page: `polish.md`.
