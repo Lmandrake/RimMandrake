@@ -6,7 +6,6 @@ the record it writes, through maturation.read_preflight_exit where the exit is t
 
     python3 src/RimMandrake/rimflow/selftest_preflight.py
 """
-import copy
 import json
 import os
 import shutil
@@ -181,22 +180,23 @@ def t_a_support_only_scene_routes_to_stage_two():
 
 
 def t_a_whole_unit_declaration_is_refused():
-    tt = table()
-    tt["tests"]["T_OK"]["reads"].append("src/Mod/")
-    root = fixture(tt)
-    try:
-        rc, pf = run(root)
-        ok(has(pf, "parts_named", "Stage 2", "src/Mod"), "a folder read: a Stage 2 refusal (%s)" % routes(pf))
-    finally:
-        shutil.rmtree(root, ignore_errors=True)
-    tt = copy.deepcopy(tt)
-    tt["tests"]["T_OK"]["whole_why"] = "a lint of every file of the mod"
-    root = fixture(tt)
-    try:
-        rc, pf = run(root)
-        ok(not any(r["check"] == "parts_named" for r in pf.get("refusals", [])), "the same row with whole_why passes")
-    finally:
-        shutil.rmtree(root, ignore_errors=True)
+    for declaration in ("src/Mod/", "*", "src/*.cs"):
+        tt = table()
+        row = tt["tests"]["T_OK"]
+        row["reads"].append(declaration)
+        root = fixture(tt)
+        try:
+            rc, pf = run(root)
+            ok(rc == 1 and has(pf, "parts_named", "Stage 2", repr(declaration)),
+               "whole read %r: a Stage 2 refusal, exit 1 (%s)" % (declaration, routes(pf)))
+
+            row["whole_why"] = "a lint of every file of the mod"
+            write(root, CON + "/version/test_table.json", tt)
+            rc, pf = run(root)
+            ok(rc == 0 and pf and pf["verdict"] == "pass",
+               "whole read %r with whole_why: verdict pass, exit 0 (%s)" % (declaration, routes(pf)))
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
 
 
 def t_a_design_fault_routes_to_stage_one():

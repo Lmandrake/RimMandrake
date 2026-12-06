@@ -388,10 +388,11 @@ def _stage_sequence():
         shutil.rmtree(root, ignore_errors=True)
 
 
-def _resolve_only(root, mod, st):
-    """resolve() alone (no execute: a steward row would file and launch for real)."""
+def _table_steward_tick(root, mod, st, launched):
+    """Run the resolve and execute steps with filing and the steward launcher stubbed."""
     rec = M.load(root, mod)
-    cfg = {"advancing": [mod], "seat": "BENCH", "launch_tries": LAUNCH_TRIES, "max_live": 2, "cap_tokens": 1_000_000}
+    cfg = {"advancing": [mod], "seat": "BENCH", "launch_tries": LAUNCH_TRIES, "max_live": 2, "cap_tokens": 1_000_000,
+           "steward_cap_tokens": 100_000}
     facts = {mod: {"mod": mod, "stage": rec["stage"], "version": rec["version"], "live_units": [],
                    "owed": "steward", "exit": {"state": "not_met", "why": ["-"]}, "arrived": {}}}
     rows = [{"mod": mod, "stage": rec["stage"], "version": rec["version"], "decision": "not_offline",
@@ -402,7 +403,14 @@ def _resolve_only(root, mod, st):
           "walk_prep": lambda r, m: [], "cards_states": lambda r, m, v: {}, "live_plan": lambda r, m: None,
           "ticket_runs": lambda i: [], "cannot_start": lambda i: None,
           "preflight_unit": lambda m, seat="BENCH": (_ for _ in ()).throw(AssertionError("no unit is owed"))}
-    rows, _ = AUT.resolve(root, cfg, st, facts, rows, [], CLOCK, fx=fx)
+    def launch(item, brief, model, cap, seat, **kwargs):
+        launched.append((item, brief))
+        return 0, "STARTED rm-table-test", "rm-table-test"
+
+    fx.update(file=lambda *a, **k: (True, "filed"), launch_brief=launch,
+              publish=lambda item: (True, "published"))
+    rows, launches = AUT.resolve(root, cfg, st, facts, rows, [], CLOCK, fx=fx)
+    AUT.execute(root, cfg, st, rows, launches, CLOCK, fx=fx)
     return rows[0]
 
 
@@ -420,30 +428,39 @@ def t_a_table_refusal_starts_a_table_steward():
                  "route": "Stage 3"}]
         _write_json(pf, {"mod": "PF", "version": "0.2.0", "verdict": "refuse", "exit_passes": False,
                          "refusals": refs})
-        row = _resolve_only(root, "PF", {"mods": {"PF": {}}})
+        st = {"mods": {"PF": {}}}
+        launched = []
+        row = _table_steward_tick(root, "PF", st, launched)
         key = str(row.get("steward_key"))
-        check(row.get("steward_kind") == "preflight_table" and key.startswith("0.2.0|preflight|preflight_table|"),
+        check(len(launched) == 1 and row.get("decision") == "launched"
+              and row.get("steward_kind") == "preflight_table" and key.startswith("0.2.0|preflight|preflight_table|"),
               "a-table-refusal-starts-a-table-steward: Stage 2 refusals route to a table steward (%s, %s, %s)"
               % (row.get("decision"), row.get("steward_kind"), key))
-        brief = AUT.steward_brief(root, "PF", dict(row, steward_kind="preflight_table"))
+        name, brief = launched[0] if launched else ("", "")
         check("version/test_table.json" in brief and "preflight.py run PF --write" in brief
               and "table_present" in brief,
               "a-table-refusal-starts-a-table-steward: the brief names the table, the refusals and the rerun (%s)"
               % brief[:160])
-        name = AUT.item_name(dict(row, steward_kind="preflight_table"), set())
         check(bool(name) and "TABLE" in name, "a-table-refusal-starts-a-table-steward: its item has a name (%s)" % name)
         # the same refusals after the run ended: the same key, so the gate reads it spent (no second run on it)
-        st = {"mods": {"PF": {"steward": {key: {"item": "X", "unit": "rm-x", "at": CLOCK - 60, "failed": None}}}}}
-        again = _resolve_only(root, "PF", st)
-        check(again.get("steward_key") == key and again.get("decision") == "steward_spent",
+        again = _table_steward_tick(root, "PF", st, launched)
+        check(len(launched) == 1 and again.get("steward_key") == key and again.get("decision") == "steward_spent",
               "a-table-refusal-starts-a-table-steward: the same refusals read again spend the key (%s)"
               % again.get("decision"))
+        changed = [dict(refs[0], evidence="a missing deciding test"), refs[1]]
+        _write_json(pf, {"mod": "PF", "version": "0.2.0", "verdict": "refuse", "exit_passes": False,
+                         "refusals": changed})
+        next_row = _table_steward_tick(root, "PF", st, launched)
+        check(len(launched) == 2 and next_row.get("decision") == "launched"
+              and next_row.get("steward_key") != key,
+              "a-table-refusal-starts-a-table-steward: a changed Stage 2 refusal earns a new run (%s)"
+              % next_row.get("decision"))
         # a Stage 1 refusal: the design is wrong; no table steward
         _write_json(pf, {"mod": "PF", "version": "0.2.0", "verdict": "refuse", "exit_passes": False,
                          "refusals": refs + [{"check": "pins_current", "line": "x", "evidence": "blob",
                                               "smallest_fix": "re-pin", "route": "Stage 1"}]})
-        s1 = _resolve_only(root, "PF", {"mods": {"PF": {}}})
-        check(s1.get("decision") == "blocked" and s1.get("steward_kind") is None,
+        s1 = _table_steward_tick(root, "PF", st, launched)
+        check(len(launched) == 2 and s1.get("decision") == "blocked" and s1.get("steward_kind") is None,
               "a-table-refusal-starts-a-table-steward: a Stage 1 refusal stays blocked (%s)" % s1.get("decision"))
     finally:
         shutil.rmtree(root, ignore_errors=True)
