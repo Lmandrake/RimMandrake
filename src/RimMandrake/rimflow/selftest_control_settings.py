@@ -1121,8 +1121,9 @@ def t_a_windows_reader_reads_the_copy(tmp):
         "print('READ', len(chains))\n"
     ) % str(ROOT / "src/RimMandrake/rimflow")
     env = {k: v for k, v in os.environ.items() if not k.startswith("RM_CONTROL")}
+    import time_budget
     r = subprocess.run([sys.executable, "-c", probe, str(good), str(tmp / "missing.json")], env=env,
-                       capture_output=True, text=True, timeout=600)
+                       capture_output=True, text=True, timeout=time_budget.CALL_S)
     assert r.returncode == 0 and "READ" in r.stdout, (r.returncode, r.stdout[-500:], r.stderr[-1500:])
 
 
