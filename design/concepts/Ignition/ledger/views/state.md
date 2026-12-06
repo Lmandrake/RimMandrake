@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":25141,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070} body_sha256=761df57f2c201f15b8c447563dd23c11cdae57ea13015d1e61c59bdc15110e3a -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":25141,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007} body_sha256=e7b9e1e2b39c03d19fda0444a7e4d3040bf2659e23dab2d9a8377c03c9a543d7 -->
 # Ignition — mod ledger packet
-version 0.2.0 · stage offline_build · 232 events in 14 shards · reducer 1
-holder lease run-1796551533, token 17, last active 2026-12-06T10:06:46Z
+version 0.2.0 · stage offline_build · 237 events in 15 shards · reducer 1
+holder lease run-1796551533, token 17, last active 2026-12-06T11:05:39Z
 holder session 1fd6ca5c-c132-4303-9e83-af19be18be34, context 130471 of ceiling 400000
 
-## Last checkpoint (HOLDER.run-1796485351, 2026-12-05T15:55:29Z)
-- done: batch fix of visit 3 open set: RIMMANDRAKE_FIX_KRANNOCK_GNAW_JOB_NRE_ON_ONE_SEVEN fixed ef4016d9 (EnvironmentalHazards gnaw job guard after own tree fall), fresh read PASS + test-gap repair cbd71cb5, closed 64dc948f; early look already resolved 726c61104f4; build_match check --mod Ignition: 0 scenes to rerun
-- next: Dispatch tick launches in-game visit 3 counted pass on the redeployed small list; its walk_stage first-exception read is the Krannock fix live reading
-- ruled out: none new
+## Last checkpoint (HOLDER.run-1796551533, 2026-12-06T11:05:39Z)
+- done: 4 of 5 batch bars runnable and green (63f12e6a; reader repairs ef5a8da2); each_effect_once census red by design; not-runnable 9 to 5
+- next: Conductor: rule each_effect_once circularity; then the two in-pass removals
+- ruled out: census red-seen before the tenants land
 
 ## Open findings (11)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -109,6 +109,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 232 events (views/history.md; never read whole)
+- the full history: 237 events (views/history.md; never read whole)
 
-cursor: t=2026-12-06T10:06:46Z.1796551606204473763 (modledger.py since --mod Ignition t=2026-12-06T10:06:46Z.1796551606204473763 prints what changed after this packet)
+cursor: t=2026-12-06T11:05:39Z.1796555139032376733 (modledger.py since --mod Ignition t=2026-12-06T11:05:39Z.1796555139032376733 prints what changed after this packet)
