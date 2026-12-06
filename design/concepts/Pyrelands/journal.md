@@ -12,7 +12,7 @@ Pyrelands is not the pilot. It advances beside the pilot (Explosive Knockback), 
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`). Scope: the biome alone; the Deep
   Desert Tribes are a separate mod (`design/concepts/PyrelandsMechanics`), started only after this version passes.
   Code exists: `src/RimMandrake/Pyrelands/` (packageId `mandrake.rm.pyrelands`, ships composed in `mandrake.rm.biomes`).
-- **Stage now:** Stage 3, offline build, since 2026-12-06 5:11 AM PST (`version/stage_record.json`).
+- **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 11:10 AM PST (`version/stage_record.json`).
 - **Bars:** 42 (21 inventory rows of `record.json` + 21 leaves of `tree.json`), as `version/bars.md` counts them; 41 at
   the lock, `inv_firehawk_hunt_rewards` added by his card 2026-11-14.
   Two inventory rows (`inv_firebreak_firefoam`, `inv_lightning_breaker`) are scope `out`: cut, kept only as absence checks.
@@ -29,7 +29,7 @@ Pyrelands is not the pilot. It advances beside the pilot (Explosive Knockback), 
   14 PROBLEM, 3 CORRECTION, 1 POLISH (g3). By his card 2026-11-15 12:22 PM PST the 17 are fixed in one locked change
   (`RIMMANDRAKE_FIX_PYRELANDS_ROUND_SIX_SEVENTEEN_GAPS`); g3 stays in `version/polish.md`, out of passing.
 - **Held look statements for this mod:** 0 (measured).
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:11 AM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 11:10 AM PST).
 
 ### The vision (his root paragraph, approved by card 2026-11-06, OWNER:1793950669508519029)
 
@@ -736,3 +736,16 @@ the tree, record and test-table edits, the re-pin and the lock-bars add are queu
 - Implemented the Pyrelands 0.3.0 handoff to Ignition 0.2.0: retired 14 duplicate fire-spread, loose-ash, smoke-choke, fire-sense, foam-path and sprayer files; declared `mandrake.rm.ignition` in `About.xml`, `RM_IgnitionBiomeWind` on `RM_Pyrelands`, `RM_IgnitionWeatherAsh` (`sandRate=0`) on `AshFall`/`Cinderfall`, `RM_IgnitionWeatherSmoke` on `Smoke`, and HIS-3 grass hide depths (`0.80`/`0.65`) on `EmberGrass`/`Quickgrass`; wired `PyrelandsIgnitionBridge.cs`, `PyrelandsFireFront.cs` (`RM_IgnitionIncomingFire.TryStart`), `PyrelandsAshField.cs` (reads `RM_IgnitionBurnRead` + one-time saved `sandGrid` ash migration), animal/bed igniters (`SubmitFireAttempt`), and kept small fixes (watered-ash fertility clamp `>= ashDryFertility`, furnace-beast restart tooltip, `wash_verdict` UNMEASURED on bare patch, `_things` truncation check, `_burn_line_off_control` pre-read guard).
 - Built the 2 missing offline deciders (`T_BURN_UPWIND_FIXTURE_OFFLINE`, `T_PYRELANDS_ONE_STORE_CENSUS_OFFLINE` in `selftest_pyrelands_ignition_handoff.py`), `T_SCENARIO_BURROWER_FLEES`, and the 2 live scene chains (`burn_comes_from_upwind`, `one_ash_one_smoke_harm` in `ignition_handoff_live.py`); updated affected offline deciders and recorded `red-seen` for every new/edited decider.
 - Verified: `winbuild.py Pyrelands` clean (0 warnings/errors), `Ignition/selftest_handoff_census.py` PASS (8/8), `maturation.py certificate Pyrelands --run` OK (25 of 25 bars' offline deciders certified; 2 -> 0 of 49 bars not runnable). Next: fresh reader review, fresh `build_state.md` census, `mutation_census.py`, and `live_plan.md`.
+
+### 2026-12-06 11:10 AM PST, stage change: Offline build (Stage 3) to Blind challenge, tests first (Stages 4 and 5) (by RUNNER)
+
+- Why: Offline build complete: every exit test passes
+- Checks passed: order, by, version, hold, every_bar_has_a_check_that_runs, game_side_build, mod_built, table_version, one_round, judge_certificate.
+- Steward confirms: the program's reading of the exit on a8dc9d47f83b: every exit test passes
+- Card: offline_build
+- Card by: program
+- Card commit: a8dc9d47f83b9e15fe6ebd325b7ca0beb9181931
+- Blind cycle 1 of this visit (1 in all).
+- Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-12-06 5:11 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:11 AM PST).
+- Record: `version/stage_record.json`.
