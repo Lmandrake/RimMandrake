@@ -302,6 +302,25 @@ def t_the_daily_deep_read_launches_once_a_day_on_opus():
           "the launcher's account reading and its log name the same model (job_model)")
 
 
+def t_a_cleared_nightly_group_reads_zero():
+    p = "a-cleared-nightly-group-reads-zero"
+    now = T0 + 240 * M
+    clauses = IN.parse_trigger("testing.red_abc > 0")
+    for name, night, want in (
+            ("the night was read", {"m": "MEASURED", "v": 0, "x": {"detail_read": True}}, "held"),
+            ("the night's detail was not read", {"m": "MEASURED", "v": 0, "x": {"detail_read": False}}, "blind"),
+            ("the night is UNMEASURED", {"m": "UNMEASURED", "v": None, "x": {"detail_read": True}}, "blind"),
+            ("no night reading", None, "blind")):
+        pts = {} if night is None else {"testing.nightly_unparked_reds": night}
+        got = IN.trigger_state(clauses, {"t": now, "points": pts}, now, True)
+        check(p, got[0] == want, "%s: the absent group is %s" % (name, want), got)
+    read = {"testing.nightly_unparked_reds": {"m": "MEASURED", "v": 0, "x": {"detail_read": True}}}
+    got = IN.trigger_state(IN.parse_trigger("testing.vv_gone > 0"), {"t": now, "points": read}, now, True)
+    check(p, got[0] == "blind", "another absent metric stays blind", got)
+    got = IN.trigger_state(clauses, {"t": now, "points": read}, now, False)
+    check(p, got[0] == "blind", "a stale status stays blind", got)
+
+
 def main():
     t_a_trigger_line_is_parsed_or_refused()
     t_a_held_trigger_writes_the_no_change_row_and_pushes_the_revisit()
@@ -311,7 +330,8 @@ def main():
     t_a_plan_with_no_trigger_keeps_its_model_revisit_and_is_asked_for_one()
     t_the_daily_deep_read_launches_once_a_day_on_opus()
     t_a_reading_made_before_the_ack_crosses_nothing()
-    n = 8
+    t_a_cleared_nightly_group_reads_zero()
+    n = 9
     print("selftest_incident_clerk: %d of %d promises pass%s" % (n - len(FAILED), n,
                                                                  "" if not FAILED else " (FAIL: %s)" % ", ".join(sorted(FAILED))))
     return 1 if FAILED else 0

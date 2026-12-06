@@ -58,6 +58,9 @@ plan with no trigger line). Each promise has a test of its name in `src/RimMandr
 - **a-trigger-that-cannot-be-read-calls-the-agent.** At a due revisit, a metric clause whose point is absent, not
   MEASURED or not a number, a stale status, or a stored line that does not parse, is never "held": the incident is
   revisited with the cause named.
+- **a-cleared-nightly-group-reads-zero.** A `testing.red_<group>` point exists only while its group is red. Absent
+  from a fresh status whose `testing.nightly_unparked_reds` is MEASURED with `detail_read`, a clause on it reads 0, not
+  blind. With the night unread or unmeasured, and for every other absent metric, the clause stays blind.
 - **a-plan-with-no-trigger-keeps-its-model-revisit-and-is-asked-for-one.** An incident whose plan has no trigger line
   is graded by `revisit_news` as before (moved readings buy a run); its `revisited` and `revisit_quiet` rows carry
   `trigger_owed: true`, and the run's ring asks for a `--trigger` line.

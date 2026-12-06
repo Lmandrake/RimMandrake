@@ -434,6 +434,16 @@ def parse_trigger(text):
     return out
 
 
+def cleared_group(points, key):
+    """A nightly red group's point exists only while the group is red (ops_watch.red_groups): absent from a night whose
+    detail was read, it reads 0, stamped as that night reading was. -> that point, or None (absent stays absent)."""
+    night = points.get("testing.nightly_unparked_reds")
+    if (not key.startswith("testing.red_") or key in points or not isinstance(night, dict)
+            or night.get("m") != "MEASURED" or not (night.get("x") or {}).get("detail_read")):
+        return None
+    return {"m": "MEASURED", "v": 0, "x": night["x"]}
+
+
 def trigger_state(clauses, status, now, fresh, since=None):
     """-> ("crossed" | "blind" | "held", [one text per clause that decided it]). Crossed when any clause is true; else
     blind when any metric clause could not be read (a stale status, an absent, unmeasured or non-number point: never
@@ -448,7 +458,7 @@ def trigger_state(clauses, status, now, fresh, since=None):
             (crossed if now >= c[1] else held).append("after %s%s" % (c[2], ": the time came" if now >= c[1] else ""))
             continue
         _, key, op, n = c
-        p = points.get(key)
+        p = points.get(key) or cleared_group(points, key)
         v = p.get("v") if isinstance(p, dict) else None
         if not fresh:
             blind.append("%s: status not fresh" % key)
