@@ -3232,3 +3232,12 @@ Outcome: CLEAN
 - what: Audited all 6 XML files of `UtilityCreatures` (new in `ac6ee9a94dc`) against `src/` and RimWorld `Data/`. Found 0 faults across `animal-density`, `mayrequire-top-level`, `xpath-matches-nothing`, and `undeclared-defname`, and 0 could not look. Verified all 5 `RM_` def references, 8 C# classes, 26 vanilla/DLC def references, and `Animal_PreWander`. Wrote `infrastructure/agents/outside_review/def_audit/UtilityCreatures.md` on branch `outside-review/DEF_AUDIT_UtilityCreatures` (`c089857620f`). Kinds 1 through 5 now have 0 jobs left (`RESULT: 0 left of 2197 matched`).
 - landed: branch outside-review/DEF_AUDIT_UtilityCreatures (c089857620f); log on main
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE stages-are-report-cards boundary.md   Sun Dec  6 14:39:00 PST 2026
+- files: design/specs/2026-12-01-stages-are-report-cards/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-01-stages-are-report-cards/boundary.md` whole against `selftest_report_cards.py` and `maturation_dispatch.py`. Verified `boundary_check.py` covers 121 of 121 promises and `selftest_report_cards.py` reads `PASS: 0 failed`. Confirmed `LOOK_CAL_FAMILIES`, `LOOK_CAL_TRIES` (2), `LOOK_CAL_MAX_S` (100800), `look_cal_unit`, and `look_cal_worker` match the page. Marked clean; `gemini_scan_census.py` reads `RESULT: 0 left of 2197 matched`, and kinds 1 through 5 have no jobs left.
+- landed: main (with this log entry and clean record)
+- machine: nothing
