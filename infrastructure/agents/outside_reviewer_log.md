@@ -2615,3 +2615,10 @@ Outcome: CLEAN
 - what: Read updated `selftest_launch_wait_and_deploy.py` (850 lines, including `StagedInstallGame` DLL-at-stop/launch timing check and failed-fallback staged-verdict check in `t_a_fresh_staged_companion_is_installed_not_built`) whole against `design/specs/2026-11-20-launch-refusal-wait-and-deploy/boundary.md` (`boundary_check.py` 25 of 25). Ran `selftest_launch_wait_and_deploy.py`: `0 failed`. Marked clean; census now reads `RESULT: 0 left of 2188 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+## DEF_AUDIT FlowWorks   Sat Dec  5 23:32:45 PST 2026
+- files: 132 XML files under src/RimMandrake/FlowWorks/ (re-audited at `9b43e4a87e6` after `Defs/Machinery/RM_PumpingStation.xml` and `Languages/English/Keyed/FlowWorks_Keys.xml` updates)
+- result: AUDIT 0
+- what: Re-audited all 132 XML files of `FlowWorks` against `src/` and RimWorld `Data/`. Found 0 faults across all four checks (`animal-density`, `mayrequire-top-level`, `xpath-matches-nothing` with `validate_patch.py` 0 errors across 26 patch files, `undeclared-defname`), leaving the existing report `infrastructure/agents/outside_review/def_audit/FlowWorks.md` on `main` unchanged (`findings: 0; could not look: 2`).
+- landed: main (with this log entry)
+- machine: nothing
