@@ -14,7 +14,6 @@ if _GRAFFITI not in sys.path:
 
 from modcheck import Suite  # noqa: E402
 from validation import (  # noqa: E402
-    v1_clause,
     ART_DEF,
     ExpectationFailed,
     FORM_OF,
@@ -29,16 +28,21 @@ from validation import (  # noqa: E402
     PROOF,
     SETTINGS,
     SOCIAL_PROOF,
+    SPREE_BREAK,
     STAGE,
     SUITE_TOGGLES,
+    re,
+    v1_clause,
     _all_marks,
+    _box,
     _cast,
     _compat_foreign,
     _graffiti_thoughts,
+    _hold_at,
     _joy,
     _lanes,
-    _marks_by,
     _mark_rows,
+    _marks_by,
     _marks_in,
     _no_cleaning,
     _order_mark,
@@ -48,6 +52,7 @@ from validation import (  # noqa: E402
     _probe_line,
     _recruit,
     _remove_pawns_in,
+    _room_beauty,
     _settle_painter,
     _side_at,
     _site_start,
@@ -57,9 +62,8 @@ from validation import (  # noqa: E402
     _trace_lines,
     _wall_run,
     _walls,
-    _word,
     _who,
-    re,
+    _word,
 )
 
 suite = Suite("Graffiti")
@@ -484,3 +488,127 @@ def sc_player_orders(t):
         if t._guard():
             v1_clause(t, "A7")
 
+
+
+CORRIDOR_LEN = 20
+
+
+def _corridor(t, x0, z):
+    """A closed, roofed 1 x CORRIDOR_LEN corridor of fresh steel walls along row z (cells x0 .. x0 + 19), its door at the west end.
+    -> the corridor's rect 'x,z,w,h' (floor row only)."""
+    _walls(t, _box(x0 - 1, z - 1, x0 + CORRIDOR_LEN, z + 1), door=(x0 - 1, z))
+    t.bridge_call("jawa/set_roof_batch", ops="%d,%d,%d,3" % (x0 - 1, z - 1, CORRIDOR_LEN + 2), roofDef="RoofConstructed")
+    return "%d,%d,%d,1" % (x0, z, CORRIDOR_LEN)
+
+
+def _skilled_piece(t, nick, cell):
+    """The skilled colonist's script-forced RM_PaintGraffitiJob at `cell` (no designator, no designation), run to its mark.
+    -> the new mark at that cell, or None."""
+    before = _all_marks(t, "%d,%d,1,1" % cell)
+    r = t.bridge_call("jawa/ordered_job", pawnId=nick, jobDef=PAINT_JOB, targetAX=cell[0], targetAZ=cell[1], waitTicks=0, timeoutSeconds=25)
+    if t._guard() and not (r or {}).get("accepted"):
+        raise ExpectationFailed("SITE: jawa/ordered_job %s for %s at %s was not accepted: %r" % (PAINT_JOB, nick, cell, r))
+    waited = 0
+    while waited < 6000 and t._guard():
+        t.wait_ticks(500)
+        waited += 500
+        got = {k: v for k, v in _all_marks(t, "%d,%d,1,1" % cell).items() if k not in before}
+        if got:
+            return sorted(got.items())[0]
+    return None
+
+
+@suite.chain("scene_spree_corridor")
+def scene_spree_corridor(t):
+    """sc_spree_corridor (mark_appears, marks_various, ugliness_visible, art_skill): his flagship. One colonist (art 3) on a forced painting
+    spree down a fresh, closed 1x20 corridor marks it with several kinds of mark, and the corridor's beauty falls; a skilled colonist (art 16)
+    then paints, on a script-forced RM_PaintGraffitiJob at a free mid-corridor cell (no designator, no designation), the pool's pick for that
+    hand, and the beauty rises; a 64 px capture shows both. A third colonist, no traits that change mark thoughts, walks the corridor end to
+    end and holds a negative viewed-mark thought and a positive one. Control: a second corridor, the spree not forced, the skilled job still
+    run: only the skilled piece, beauty up by that piece alone, and the walker there holds only positive mark thoughts; it rules out marks
+    placed by anything but the spree job. Hold: owner_review (the capture). Restore: the runner destroys the quicktest map."""
+    x, z = t.anchor
+    x0, zc, zk = x - 10, z + 6, z - 6                     # the corridor and the control corridor
+    rect = ctl = ""
+    beauty = {}
+    with t.component("site_ready_spree_corridor"):
+        _site_start(t)
+        _prep_site(t, 40)
+        rect, ctl = _corridor(t, x0, zc), _corridor(t, x0, zk)
+        t.bridge_call("jawa/map_commit")
+        _recruit(t, "GrfRun", PLAIN, 3)
+        _recruit(t, "GrfAce", PLAIN, 16)
+        _recruit(t, "GrfWalkC", PLAIN)
+        _recruit(t, "GrfWalkK", PLAIN)
+        _no_cleaning(t)
+        _hold_at(t, "GrfRun", x0, zc, ticks=0)
+        for nick in ("GrfAce", "GrfWalkC", "GrfWalkK"):
+            _hold_at(t, nick, x0 - 4, z, ticks=0)
+        t.wait_ticks(900)
+        if t._guard():
+            n_des = int(_word(_probe_line(t, SOCIAL_PROOF, "Designations", "", "DESIG"), "paint") or 0)
+            if _marks_in(t, rect) or _marks_in(t, ctl) or n_des:
+                raise ExpectationFailed("SITE: the corridors are not bare or a paint designation stands (%d)" % n_des)
+            beauty["bare"] = _room_beauty(t, (x0 + 10, zc))
+            beauty["ctl_bare"] = _room_beauty(t, (x0 + 10, zk))
+            t._current.detail = "bare beauty %s / control %s" % (beauty["bare"], beauty["ctl_bare"])
+
+    with t.component("spree_marks_the_corridor", shows=["mark_appears"]):
+        if t._guard():
+            t.bridge_call("jawa/set_draft", pawnId="GrfRun", drafted=False)
+            r = t.bridge_call("jawa/pawn_force_mental_break", pawn="GrfRun", breakDef=SPREE_BREAK)
+            if not (r or {}).get("started"):
+                raise ExpectationFailed("SITE: the spree break did not start: %r" % r)
+            with _own_spree(["GrfRun"]):
+                t.wait_ticks(4000)
+            t.bridge_call("jawa/set_draft", pawnId="GrfRun", drafted=True)
+            t.bridge_call("jawa/order_pawn", pawnId="GrfRun", x=x0 - 6, z=z - 14, waitTicks=0)
+            marks = _marks_in(t, rect)
+            kinds = sorted({m["def"] for m in marks})
+            beauty["spree"] = _room_beauty(t, (x0 + 10, zc))
+            if len(kinds) < 3:
+                raise ExpectationFailed("the spree left %d mark(s) of %d kind(s) in the corridor, want at least 3 kinds: %s" % (len(marks), len(kinds), kinds))
+            if not beauty["spree"] < beauty["bare"]:
+                raise ExpectationFailed("the spree's marks did not lower the corridor's beauty: %s -> %s" % (beauty["bare"], beauty["spree"]))
+            t._current.detail = "%d marks, kinds %s; beauty %s -> %s" % (len(marks), kinds, beauty["bare"], beauty["spree"])
+
+    with t.component("skilled_piece_raises_beauty", shows=["art_skill", "ugliness_visible"]):
+        if t._guard():
+            taken = {(m["x"], m["z"]) for m in _marks_in(t, rect)}
+            free = sorted(((cx, zc) for cx in range(x0 + 2, x0 + CORRIDOR_LEN - 2) if (cx, zc) not in taken), key=lambda c: abs(c[0] - (x0 + 10)))
+            if not free:
+                raise ExpectationFailed("SITE: no free mid-corridor cell for the skilled piece")
+            got = _skilled_piece(t, "GrfAce", free[0])
+            beauty["piece"] = _room_beauty(t, (x0 + 10, zc))
+            if not got:
+                raise ExpectationFailed("the skilled colonist's forced job left no mark at %s" % (free[0],))
+            if not beauty["piece"] > beauty["spree"]:
+                raise ExpectationFailed("the skilled piece did not raise the corridor's beauty: %s -> %s" % (beauty["spree"], beauty["piece"]))
+            t._current.detail = "%s at %s; beauty %s -> %s" % (got[1]["def"], free[0], beauty["spree"], beauty["piece"])
+        t.screenshot(rect=(x0 - 1, zc - 2, CORRIDOR_LEN + 2, 5), ppc=PLAY_PPC)
+
+    def walk(nick, zz):
+        t.bridge_call("jawa/set_draft", pawnId=nick, drafted=True)
+        for ex in (x0, x0 + CORRIDOR_LEN - 1, x0):
+            t.bridge_call("jawa/order_pawn", pawnId=nick, x=ex, z=zz, waitTicks=0)
+            t.wait_ticks(900)
+        return {th["def"]: float(th.get("moodOffset") or 0) for th in _graffiti_thoughts(t, nick)}
+
+    with t.component("walker_holds_ugly_and_fine_thoughts"):
+        if t._guard():
+            th = walk("GrfWalkC", zc)
+            if not any(v < 0 for v in th.values()) or not any(v > 0 for v in th.values()):
+                raise ExpectationFailed("the corridor's walker holds %s: want a negative mark thought and a positive one" % th)
+            t._current.detail = "walker thoughts %s" % th
+
+    with t.component("control_no_spree_only_the_piece"):
+        if t._guard():
+            got = _skilled_piece(t, "GrfAce", (x0 + 10, zk))
+            beauty["ctl_piece"] = _room_beauty(t, (x0 + 10, zk))
+            marks = _marks_in(t, ctl)
+            th = walk("GrfWalkK", zk)
+            if not got or len(marks) != 1 or not beauty["ctl_piece"] > beauty["ctl_bare"]:
+                raise ExpectationFailed("control corridor: piece %s, %d mark(s), beauty %s -> %s" % (got, len(marks), beauty["ctl_bare"], beauty["ctl_piece"]))
+            if any(v < 0 for v in th.values()) or not th:
+                raise ExpectationFailed("control corridor's walker holds %s: want only positive mark thoughts" % th)
+            t._current.detail = "1 mark %s; beauty %s -> %s; walker %s" % (marks[0]["def"], beauty["ctl_bare"], beauty["ctl_piece"], th)

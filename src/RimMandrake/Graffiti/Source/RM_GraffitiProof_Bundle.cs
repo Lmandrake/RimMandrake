@@ -99,6 +99,32 @@ namespace RimMandrake.Graffiti
             }
         }
 
+        /// <summary>sc_sigil's meme gate: a meme-gated glyph whose memes the colonist's ideoligion lacks is read out of the pool
+        /// (GraffitiPool's meme gate), its first meme is added to that ideoligion and the gate read again, then the meme is taken off.
+        /// One line: MEMEGATE def D meme M without True|False with True|False ideo NAME.</summary>
+        public static string MemeGate(string args)
+        {
+            string r = Setup(out Map map);
+            if (r != null) return r;
+            Ideo ideo = GraffitiJobUtility.IdeoOf(colonist);
+            if (ideo == null) return "REFUSED the colonist holds no ideoligion";
+            var gate = HarmonyLib.AccessTools.Method(typeof(GraffitiPool), "MemeGateAllows");
+            if (gate == null) return "REFUSED GraffitiPool.MemeGateAllows not found";
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+            {
+                ModExtension_Graffiti ext = d.GetModExtension<ModExtension_Graffiti>();
+                if (ext == null || ext.requiresAnyMeme.NullOrEmpty() || ext.requiresAnyMeme.Any(ideo.HasMeme)) continue;
+                MemeDef meme = ext.requiresAnyMeme[0];
+                bool without = (bool)gate.Invoke(null, new object[] { ext, colonist });
+                ideo.memes.Add(meme);
+                bool with;
+                try { with = (bool)gate.Invoke(null, new object[] { ext, colonist }); }
+                finally { ideo.memes.Remove(meme); }
+                return "MEMEGATE def " + d.defName + " meme " + meme.defName + " without " + B(without) + " with " + B(with) + " ideo " + ideo.name;
+            }
+            return "REFUSED no meme-gated mark whose memes the colonist's ideoligion lacks";
+        }
+
         private static Thing Pick(Map map, Lord lord, bool bias)
         {
             RM_GraffitiSettings.breachBiasEnabled = bias;

@@ -14,20 +14,22 @@ if _GRAFFITI not in sys.path:
 
 from modcheck import Suite  # noqa: E402
 from validation import (  # noqa: E402
-    v1_clause,
     ART_DEF,
     CRAFTS,
     ExpectationFailed,
     MOCKERY_DEF,
     PLAIN,
     PLAY_PPC,
+    PROOF,
     SOCIAL_PROOF,
     STAGE,
     SUITE_TOGGLES,
     VANDAL_DEF,
+    v1_clause,
     _GAL_PAGES,
     _all_marks,
     _craft_at,
+    _graffiti_errors,
     _graffiti_thoughts,
     _held,
     _hold_at,
@@ -39,6 +41,7 @@ from validation import (  # noqa: E402
     _place_run,
     _prep_site,
     _pressure_built,
+    _probe_line,
     _recruit,
     _room,
     _room_beauty,
@@ -48,6 +51,7 @@ from validation import (  # noqa: E402
     _verify_run,
     _wall_run,
     _walls_at,
+    _word,
 )
 
 suite = Suite("Graffiti")
@@ -327,10 +331,25 @@ def scene_wall_loss(t):
 
 @suite.chain("sc_sigil")
 def sc_sigil(t):
-    """sc_sigil (ideo_sigil, inv_ideo_sigils): graffiti_v1_live_proof.py clause A3 through this session's bridge: the sigil reads ideo True, frame halo_0, tinted in the ideoligion's colour."""
+    """sc_sigil (ideo_sigil, inv_ideo_sigils): graffiti_v1_live_proof.py clause A3 through this session's bridge: the sigil reads ideo True,
+    frame halo_0, tinted in the ideoligion's colour; the start holds no Graffiti red error. The meme gate (RM_GraffitiProof.MemeGate): a
+    meme-gated glyph is out of the pool for a painter whose ideoligion lacks its meme and in it once the ideoligion holds the meme; the
+    'without' read is the control, which rules out a glyph in every pool."""
+    with t.component("site_ready_sigil_no_red_error"):
+        errors = _graffiti_errors(t)
+        if t._guard() and errors:
+            raise ExpectationFailed("SITE: %d Graffiti red error(s) before the sigil: %s" % (len(errors), errors[:3]))
+
     with t.component("sigil_ideo_frame_tint"):
         if t._guard():
             v1_clause(t, "A3")
+
+    with t.component("meme_gate_decides_the_glyph"):
+        line = _probe_line(t, PROOF, "MemeGate", "x", "MEMEGATE")
+        if t._guard():
+            if _word(line, "without") != "False" or _word(line, "with") != "True":
+                raise ExpectationFailed("the meme-gated glyph's pool gate: %s (want without False, with True)" % line)
+            t._current.detail = line
 
 
 @suite.chain("sc_scrub_protection")

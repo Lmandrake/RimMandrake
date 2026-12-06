@@ -20,6 +20,7 @@ from validation import (  # noqa: E402
     INSULT_GOODWILL,
     PLAIN,
     PRESSURE_PROOF,
+    PROOF,
     SCRUB_JOB,
     STAGE,
     SUITE_TOGGLES,
@@ -46,6 +47,7 @@ from validation import (  # noqa: E402
     _prefresh,
     _prep_site,
     _probe_fields,
+    _probe_line,
     _pset,
     _recruit,
     _scrub_one,
@@ -269,18 +271,35 @@ def scene_visitors(t):
 
 @suite.chain("sc_hostile_thought")
 def sc_hostile_thought(t):
-    """sc_hostile_thought (raid_mark_troubles): graffiti_v1_live_proof.py clause A5 through this session's bridge: an enemy's tag near a colonist gives the hostile-maker thought."""
+    """sc_hostile_thought (raid_mark_troubles): graffiti_v1_live_proof.py clause A5 through this session's bridge: an enemy's tag near a colonist gives the hostile-maker thought.
+    Control: the colonist's own tag on the same face gives none, which rules out a thought for any mark."""
     with t.component("hostile_tag_thought"):
         if t._guard():
             v1_clause(t, "A5")
 
+    with t.component("control_own_tag_no_hostile_thought"):
+        line = _probe_line(t, PROOF, "HostileThought", "x", "THOUGHT")
+        if t._guard():
+            f = _probe_fields(line)
+            if f.get("ownPlaced") != "True" or f.get("ownWorker") != "False":
+                raise ExpectationFailed("the colonist's own tag on the same face: %s (want ownPlaced True, ownWorker False)" % line)
+            t._current.detail = line
+
 
 @suite.chain("sc_going_over")
 def sc_going_over(t):
-    """sc_going_over (going_over): graffiti_v1_live_proof.py clause A4 through this session's bridge: an enemy's throw-up over a colony tag leaves one mark at the cell, the first gone."""
+    """sc_going_over (going_over): graffiti_v1_live_proof.py clause A4 through this session's bridge: an enemy's throw-up over a colony tag leaves one mark at the cell, the first gone.
+    Control: the same tag on a second cell with no enemy painter at it stays, which rules out the tag fading on its own."""
     with t.component("going_over_one_mark"):
         if t._guard():
             v1_clause(t, "A4")
+
+    with t.component("control_second_cell_tag_stays"):
+        line = _probe_line(t, PROOF, "GoingOver", "x", "OVER")
+        if t._guard():
+            if _probe_fields(line).get("controlStays") != "True":
+                raise ExpectationFailed("the same tag on a second cell, no enemy painter at it, did not stay: %s" % line)
+            t._current.detail = line
 
 
 

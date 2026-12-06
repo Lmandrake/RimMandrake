@@ -84,6 +84,15 @@ namespace RimMandrake.Graffiti
             return "RECOLOUR def " + def.defName + " n " + n + " variant 0 pigments " + string.Join(",", used);
         }
 
+        /// <summary>The paint designations standing on the current map (sc_spree_corridor's start: no paint designation anywhere).</summary>
+        public static string Designations(string args)
+        {
+            Map map = Find.CurrentMap;
+            if (map == null) return "error=no current map";
+            return "DESIG paint " + map.designationManager.SpawnedDesignationsOfDef(RMGraffitiDefOf.RM_PaintGraffitiHere).Count()
+                + " scrub " + map.designationManager.SpawnedDesignationsOfDef(RMGraffitiDefOf.RM_ScrubGraffiti).Count();
+        }
+
         /// <summary>"Nick": what the answer job giver (JobGiver_AnswerMark) gives this pawn now: the job, its target and the mark.</summary>
         public static string Give(string args)
         {

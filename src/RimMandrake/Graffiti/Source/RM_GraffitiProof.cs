@@ -281,12 +281,15 @@ namespace RimMandrake.Graffiti
             Pawn rival = EnemyPawn(enemy);
             IntVec3 c = Face(5);
             Filth_Mark first = Filth_Mark.MakeMark(c, map, DefDatabase<ThingDef>.GetNamed("RM_Graffiti_Tag_A"), colonist);
+            // the control (sc_going_over): the same tag on a second cell, no enemy painter at it for the same ticks, stays
+            Filth_Mark control = Filth_Mark.MakeMark(Face(7), map, DefDatabase<ThingDef>.GetNamed("RM_Graffiti_Tag_A"), colonist);
             Filth_Mark second = Filth_Mark.MakeMark(c, map, DefDatabase<ThingDef>.GetNamed("RM_Graffiti_ThrowUp_A"), rival);
             Retire(rival);
             List<Filth_Mark> at = c.GetThingList(map).OfType<Filth_Mark>().ToList();
             Filth_Mark top = at.FirstOrDefault();
             return "OVER placed " + B(first != null && second != null) + " | firstGone " + B(first != null && first.Destroyed)
-                + " | marksAtCell " + at.Count + " | def " + (top?.def.defName ?? "none") + " | rivalFaction " + B(top != null && top.makerFaction == enemy);
+                + " | marksAtCell " + at.Count + " | def " + (top?.def.defName ?? "none") + " | rivalFaction " + B(top != null && top.makerFaction == enemy)
+                + " | controlStays " + B(control != null && control.Spawned && !control.Destroyed);
         }
 
         // ---------- A5: hostile-maker thought ----------
@@ -310,8 +313,13 @@ namespace RimMandrake.Graffiti
             sit?.Notify_SituationalThoughtsDirty();
             var got = new List<Thought>();
             sit?.AppendMoodThoughts(def, got);
+            // the control (sc_hostile_thought): the colonist's own tag on the same face gives no hostile-maker thought
+            m.Destroy();
+            Filth_Mark own = Filth_Mark.MakeMark(Face(8), map, DefDatabase<ThingDef>.GetNamed("RM_Graffiti_Tag_A"), colonist);
+            bool ownWorker = own != null && def.Worker.CurrentState(colonist).Active;
+            own?.Destroy();
             return "THOUGHT makerHostile " + B(hostile) + " | worker " + B(worker) + " | mood " + B(got.Count > 0)
-                + " | viewerOn " + B(RM_GraffitiSettings.viewerReactionEnabled);
+                + " | viewerOn " + B(RM_GraffitiSettings.viewerReactionEnabled) + " | ownPlaced " + B(own != null) + " | ownWorker " + B(ownWorker);
         }
 
         // ---------- A6: scrub ----------
