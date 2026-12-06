@@ -677,3 +677,5 @@ None open; question 3 (the dig speed) is answered in the history entry of 2026-1
 - Was, "Stage now": - **Stage now:** Stage 2, preflight, since 2026-11-30 10:39 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-29 3:15 PM PST).
 - Record: `version/stage_record.json`.
+
+- 2026-12-06, Stage 3 offline build batch 1 (`RIMMANDRAKE_AUTOBUILD_FLOWWORKS_TWENTYFIVE_BARS_LEFT`, 6 of 24 bars built and marked runnable; bars not runnable 24 -> 18): `deployed_reel_hides_feed` (`4935dd786b`), `drawbridge_clean_shores_and_looks` (`e9965b75a6`), `canal_film_crops_drink` (`51940765f5`, `204d46fcb1`), `bigger_pump_serves_more` (`2669fc5f28`), `buried_pipe_shows_and_exposes` (`f955719497`), `dig_fill_repair_in_one_place` (`0bc2696100` + `"Fill in 0.5 m"` wording fix); offline deciders green + red-seen recorded; 6 live scenes written with offline fake-bridge selftests, UNRUN pending the live pass.

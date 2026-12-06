@@ -63,7 +63,7 @@ namespace RimMandrake.FlowWorks
 				{
 					case RM_DigOrderKind.DigStep: return "Dig +0.5 m";
 					case RM_DigOrderKind.DigToDepth: return "Dig to " + RM_Volume.FormatFloorMetres(ClampedDepth);
-					case RM_DigOrderKind.FillStep: return "Fill 0.5 m";
+					case RM_DigOrderKind.FillStep: return "Fill in 0.5 m";
 					case RM_DigOrderKind.RestoreGround: return "Restore ground";
 					case RM_DigOrderKind.RepairBreach: return "Repair breach";
 					default: return defaultLabel;
@@ -337,7 +337,7 @@ namespace RimMandrake.FlowWorks
 				else if (RM_DigControlsMath.GroupOf(activeOrder) == RM_DigControlGroup.Fill)
 				{
 					float hw = (inner.width - 4f) / 2f;
-					DrawModeBtn(new Rect(inner.x, y, hw, 24f), "Fill 0.5 m", activeOrder == RM_DigOrderKind.FillStep, () => activeOrder = RM_DigOrderKind.FillStep);
+					DrawModeBtn(new Rect(inner.x, y, hw, 24f), "Fill in 0.5 m", activeOrder == RM_DigOrderKind.FillStep, () => activeOrder = RM_DigOrderKind.FillStep);
 					DrawModeBtn(new Rect(inner.x + hw + 4f, y, hw, 24f), "Restore ground", activeOrder == RM_DigOrderKind.RestoreGround, () => activeOrder = RM_DigOrderKind.RestoreGround);
 				}
 				else
