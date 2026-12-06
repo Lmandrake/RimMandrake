@@ -1263,6 +1263,8 @@ def t_expect_carries_a_verdict_word(d, repo, exam):
     got = ex([dict(exam["scenarios"][0], expect=" Reject : wall")] + rest)
     check("expect-carries-a-verdict-word: case and spacing around the word are fine (no error beyond the exam's own)",
           sorted(got) == sorted(base), (got, base))
+    got = ex([dict(exam["scenarios"][0], expect="accept")] + rest)
+    check("expect-carries-a-verdict-word: a bare 'accept' passes", got == [], got)
 
 
 def refusals_exam(tmp, d, repo, exam):
@@ -1849,6 +1851,38 @@ def t_a_refused_start_leaves_no_stage_entry(tmp):
     check("a refused start keeps the block lift its open made (its unblock row), and only that",
           len(la) == 1 and new == ["unblock"] and after.get("status") == "ready" and after.get("running") is None
           and after["budget"] == before["budget"], (new, after.get("status"), after.get("running")))
+    # A reply lifts the park, and a changed root rewinds the stage. Both happen during open, before launch.
+    repo = Repo(tmp)
+    for mod, what in (("WirePark", "park_lifted"), ("WireStale", "invalidated")):
+        dd = os.path.join(tmp, "design/concepts", mod)
+        item = mod.upper() + "_ITEM"
+        DS.init(dd, mod, item, cap=100000, reserve=10000)
+        if what == "park_lifted":
+            parked = DS.park(dd, "certification", "needs his answer", repo.root)
+            repo.tsn = (int(DS.epoch(parked["park"]["at"])) + 1) * 10**9
+            repo.said("Keep the concept as written.", item=item)
+            expected_stage = 0
+        else:
+            s0 = DS.load_state(dd)
+            put(dd, "record.json", {"root": {"text": "the ladder is wooden"}})
+            s0["stage"] = 2
+            s0["results"] = [{"stage": 1, "outcome": "done", "inputs": DS.inputs(dd, s0, repo.root)}]
+            DS.write_json(DS.state_path(dd), s0)
+            put(dd, "record.json", {"root": {"text": "the ladder is steel"}})
+            expected_stage = 1
+        before = DS.load_state(dd)
+        reqd = RL.run_now_request(s2, {"role": row["name"], "by": "BENCH", "why": "w",
+                                      "concept": "design/concepts/" + mod}, 1.0)
+        la = one_launch(dd, reqd, lambda r, unit, msg, root_, claude: (
+            False, "REFUSED by control: OFF", {}))
+        after = DS.load_state(dd)
+        new = [h["what"] for h in after["history"][len(before["history"]):]]
+        settled = (not after.get("park") and bool(after.get("parks"))) if what == "park_lifted" else (
+            [(r["stage"], r["outcome"]) for r in after["results"]] == [(1, "invalidated")])
+        check("a refused start preserves %s and its state transition" % what,
+              len(la) == 1 and new == [what] and settled and after["stage"] == expected_stage
+              and after["status"] == "ready" and after.get("running") is None
+              and after["budget"] == before["budget"], (new, after))
     # a launch systemd-run itself refused still drops the open run uncharged and records an `abort` row
     d3 = os.path.join(tmp, "design/concepts/Wire3")
     DS.init(d3, "Wire3", "WIRE3_ITEM", cap=100000, reserve=10000)
