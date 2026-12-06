@@ -376,7 +376,9 @@ def save_site(call, name, saves_dir, wait_s=180, sleep=time.sleep, expand=True):
     touched = [f for f in before if after.get(f) != before[f]]
     if touched:
         raise RuntimeError("save touched existing file(s) %s" % touched)
-    # Every builder saves here, so no fixture leaves holding the list-bound compressed grid (save_uncompress.py).
+    # Every site this file builds saves here, so none leaves holding the list-bound compressed grid (save_uncompress.py).
+    # A save that another tool wrote and a hand edit registered is not expanded: the pyrelands row (northstar_site.py,
+    # visit5) held 2014 compressed cells on 2026-12-05 (FIXTURES_FIX_REST_STILL_COMPRESSED).
     path = os.path.join(saves_dir, name + ".rws")
     if not expand:
         return {"path": path, "bytes": os.path.getsize(path), "expanded": None}
