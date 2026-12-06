@@ -231,16 +231,18 @@ def t_preserves_reviewer_failure_detail():
             check(" ".join(output.split()) in why,
                   f"stored reading retains all of {command_failure} output", why)
 
-    clone_output = preamble + "No scratch slots are free.\n"
+    clone_stdout = preamble + "Checked the scratch pool.\n"
+    clone_stderr = preamble + "No scratch slots are free.\n"
     with tempfile.TemporaryDirectory() as tmp:
-        with patch.object(K.subprocess, "run", return_value=_cp(1, stderr=clone_output)):
+        with patch.object(K.subprocess, "run", return_value=_cp(1, stdout=clone_stdout, stderr=clone_stderr)):
             rc, _ = K.run_reviewer(unit="test-clone-failure", state_dir=tmp, now_fn=lambda: T0)
         reading = json.loads((Path(tmp) / "last_run.json").read_text(encoding="utf-8"))
         error = reading["error"]
         check(rc == K.ERROR_RC and "scratch_clone.py exited 1" in error,
               "stored run identifies the scratch clone command failure", reading)
-        check(" ".join(clone_output.split()) in error,
-              "stored run retains all of the scratch clone command output", error)
+        for stream, output in (("stdout", clone_stdout), ("stderr", clone_stderr)):
+            check(" ".join(output.split()) in error,
+                  f"stored run retains all of the scratch clone command {stream}", error)
 
 
 def t_launch_uses_control_and_permissive_agy():
