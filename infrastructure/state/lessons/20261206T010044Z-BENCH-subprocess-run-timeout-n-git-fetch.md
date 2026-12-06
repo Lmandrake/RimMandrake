@@ -1,0 +1,3 @@
+subprocess.run(timeout=N) on a git fetch kills only the git process: its fetch-pack and index-pack children live on, in the caller's systemd cgroup, until the unit ends. In the beat (rm-metronome.service, MemoryMax 1G) two such orphans of a 240 MB fetch starved the Dispatcher tick for 34 min (2026-12-06). Run git in its own session (start_new_session=True) and os.killpg on timeout or exception. And a clone too far behind to fetch within a timeout never catches up by retrying it: hand the fetch to its own systemd-run unit.
+item: LIVE_RESTORE_DISPATCHER_4D3A102C
+home: design/specs/2026-12-06-cut-fetch-kills-its-group/boundary.md
