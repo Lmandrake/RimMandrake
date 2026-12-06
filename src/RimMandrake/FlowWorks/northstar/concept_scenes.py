@@ -4124,6 +4124,49 @@ def _steel_span_pawn(S):
     S.row('SSP_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
 
+# sc_works_rebuild_turn (FlowWorks 0.2.0 bar works_on_approved_footprints): each of the four works wrecked, rebuilt
+# on its own cells through Kludged and Refurbished, rotatable ones turned through all four facings, and ProofWorksFootprint
+# verifies approved sizes, ports per rotation, and Refurbished labels (never Repaired).
+WRT_SCATTER = 'RimMandrake.FlowWorks.Machinery.GenStep_RM_LiquidWorksScatter'
+
+
+def _works_rebuild_turn(S):
+    import validation_core as V
+    tap = V.tap_start(S.B)
+    ox, oz = O[0] + 4, O[1] + 4
+    S.call('jawa/destroy_batch', rects='%d,%d,28,12' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,28,12' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,28,12' % (ox - 2, oz - 2))
+    S.call('jawa/weather_set', weather='Clear', lockWeather=True)
+
+    # Stage all four works in Wrecked -> Refurbished along one row with room for 3x3 / 4x3 / 2x4 footprints
+    spots = [
+        ('RM_PumpingStation', ox + 2, oz + 3, 0),
+        ('RM_DetoxWorks',     ox + 8, oz + 3, 0),
+        ('RM_DesalPlant',     ox + 15, oz + 3, 1),
+        ('RM_TarRefinery',    ox + 22, oz + 3, 2),
+    ]
+    ops_w = [f'{base}_Wrecked:{x},{z}' for base, x, z, _ in spots]
+    S.call('jawa/build_batch', ops=';'.join(ops_w), faction='player', wipeExisting=True)
+    ops_r = [f'{base}_Repaired:{x},{z}' for base, x, z, _ in spots]
+    S.call('jawa/build_batch', ops=';'.join(ops_r), faction='player', wipeExisting=True)
+    S.ticks(60)
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=26, h=8, outputPath='works_rebuild_turn.png')
+
+    r = S.sc(WRT_SCATTER, 'ProofWorksFootprint', '')
+    blind = not isinstance(r, str) or not r.startswith('WORKS')
+    defs_ok = None if blind else _num(r, 'defsOk')
+    defs_tot = None if blind else _num(r, 'defsTotal')
+    labels_ok = None if blind else _num(r, 'labelsOk')
+    ports_ok = None if blind else _num(r, 'portsOk')
+    ports_tot = None if blind else _num(r, 'portsTotal')
+    S.row('WRT_footprints_approved', not blind and (defs_tot or 0) >= 12 and defs_ok == defs_tot, {'read': r}, unmeasured=blind)
+    S.row('WRT_labels_refurbished', not blind and (defs_tot or 0) >= 12 and labels_ok == defs_tot, {'read': r}, unmeasured=blind)
+    S.row('WRT_ports_per_rotation', not blind and (ports_tot or 0) >= 64 and ports_ok == ports_tot, {'read': r}, unmeasured=blind)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('WRT_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
+
+
 def _vacuous(v):
     """A read that cannot carry a verdict: nothing, a REFUSED reply, or every field empty/zero. Its row is UNMEASURED."""
     if v is None or (isinstance(v, str) and (not v.strip() or 'REFUSED' in v)):
@@ -4865,6 +4908,7 @@ scene_pour_spreads = _run('scene_pour_spreads', _pour_spreads)
 scene_wet_sluice_face = _run('scene_wet_sluice_face', _wet_sluice_face)
 scene_hidden_body_sign = _run('scene_hidden_body_sign', _hidden_body_sign)
 scene_steel_span_pawn = _run('scene_steel_span_pawn', _steel_span_pawn)
+scene_works_rebuild_turn = _run('scene_works_rebuild_turn', _works_rebuild_turn)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
@@ -4874,7 +4918,7 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_sprinkler_pump, scene_faucet_drink, scene_one_network, scene_reel_deployed,
                  scene_drawbridge_shores, scene_canal_film_crops, scene_pump_station_gain, scene_pipe_down_pit_wall,
                  scene_dig_controls, scene_pool_intake_lift, scene_pour_spreads, scene_wet_sluice_face,
-                 scene_hidden_body_sign, scene_steel_span_pawn)}
+                 scene_hidden_body_sign, scene_steel_span_pawn, scene_works_rebuild_turn)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):

@@ -16,6 +16,8 @@
     <defName>RM_PumpingStation_Wrecked</defName>
     <label>wrecked pumping station</label>
     <description>What is left of a pumping station: a manifold of big-bore pipe and a dead motor the size of a cart. It can be patched back to work where it stands: build a kludged pumping station over it.</description>
+    <size>(3,3)</size>
+    <rotatable>false</rotatable>
     <graphicData>
       <texPath>Things/Building/FlowWorks/Machinery/RM_PumpingStation_Wrecked</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -40,7 +42,7 @@
     <disableImpassableShotOverConfigError>true</disableImpassableShotOverConfigError>
     <thingClass>RimMandrake.FlowWorks.LiquidTypes.Building_LiquidPump</thingClass>
     <tickerType>Normal</tickerType>
-    <size>(3,2)</size>
+    <size>(3,3)</size>
     <rotatable>false</rotatable>
     <altitudeLayer>Building</altitudeLayer>
     <passability>Impassable</passability>
@@ -75,7 +77,7 @@
   <ThingDef ParentName="RM_PumpingStationBase">
     <defName>RM_PumpingStation_Kludged</defName>
     <label>kludged pumping station</label>
-    <description>A pumping station patched back to work with mismatched plate and a borrowed motor. It lifts liquid from up to four cells away into every tank on its pipe or hose line, or pours a tank into a dug channel. Half its old rate.</description>
+    <description>A pumping station patched back to work with mismatched plate and a borrowed motor. It lifts liquid from up to six cells away into every tank on its pipe or hose line, or pours a tank into a dug channel. Half its old rate.</description>
     <graphicData>
       <texPath>Things/Building/FlowWorks/Machinery/RM_PumpingStation_Kludged</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -100,7 +102,7 @@
       <li Class="RimMandrake.FlowWorks.LiquidTypes.RM_PumpExtension">
         <levelsPerCycle>8</levelsPerCycle>
         <liftMetres>20</liftMetres>
-        <reach>4</reach>
+        <reach>6</reach>
       </li>
       <li Class="RimMandrake.FlowWorks.Machinery.RM_MachineToggleExtension">
         <key>RM_PumpingStation</key>
@@ -116,8 +118,8 @@
 
   <ThingDef ParentName="RM_PumpingStationBase">
     <defName>RM_PumpingStation_Repaired</defName>
-    <label>repaired pumping station</label>
-    <description>A pumping station restored properly. It lifts liquid from up to four cells away into every tank on its pipe or hose line, or pours a tank into a dug channel, at its full industrial rate.</description>
+    <label>refurbished pumping station</label>
+    <description>A pumping station refurbished properly. It lifts liquid from up to six cells away into every tank on its pipe or hose line, or pours a tank into a dug channel, at its full industrial rate.</description>
     <graphicData>
       <texPath>Things/Building/FlowWorks/Machinery/RM_PumpingStation_Repaired</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -142,7 +144,7 @@
       <li Class="RimMandrake.FlowWorks.LiquidTypes.RM_PumpExtension">
         <levelsPerCycle>16</levelsPerCycle>
         <liftMetres>20</liftMetres>
-        <reach>4</reach>
+        <reach>6</reach>
       </li>
       <li Class="RimMandrake.FlowWorks.Machinery.RM_MachineToggleExtension">
         <key>RM_PumpingStation</key>

@@ -27,9 +27,11 @@ namespace RimMandrake.FlowWorks.Machinery
 			{
 				return true;
 			}
+			bool rotatable = checkingDef is ThingDef td && td.rotatable;
 			foreach (Thing t in loc.GetThingList(map))
 			{
-				if (ext.over.Contains(t.def) && t.Position == loc)
+				if (ext.over.Contains(t.def) && RM_WorksFootprintMath.CanRestoreOver(
+					t.Position.x, t.Position.z, t.Rotation.AsInt, loc.x, loc.z, rot.AsInt, rotatable))
 				{
 					return true;
 				}
@@ -201,6 +203,86 @@ namespace RimMandrake.FlowWorks.Machinery
 				}
 			}
 			return false;
+		}
+	}
+
+	/// <summary>INDUSTRIAL_RUINS_FIX_HIDDEN_EH_DEPENDENCY + works_on_approved_footprints (FlowWorks 0.2.0):
+	/// FlowWorks-native map-gen scatterer for wrecked liquid works (no Environmental Hazards dependency).</summary>
+	public class GenStep_RM_LiquidWorksScatter : GenStep
+	{
+		public int count = 1;
+		public float minSpacing = 40f;
+		public float minEdgeDistPct = 0.05f;
+		public ThingDef markerDef;
+		public List<ScattererValidator> validators = new List<ScattererValidator>();
+
+		public override int SeedPart => 76012041;
+
+		public override void Generate(Map map, GenStepParams parms)
+		{
+			if (!RM_MachinerySettings.liquidWorksRuinsEnabled || map == null || markerDef == null || count <= 0)
+			{
+				return;
+			}
+			int edgeX = System.Math.Max(6, (int)(map.Size.x * minEdgeDistPct));
+			int edgeZ = System.Math.Max(6, (int)(map.Size.z * minEdgeDistPct));
+			float minSpacingSq = minSpacing * minSpacing;
+			var used = new List<IntVec3>();
+			for (int i = 0; i < count; i++)
+			{
+				if (!CellFinderLoose.TryFindRandomNotEdgeCellWith(System.Math.Max(edgeX, edgeZ), c =>
+				{
+					for (int u = 0; u < used.Count; u++)
+					{
+						if ((used[u] - c).LengthHorizontalSquared < minSpacingSq) return false;
+					}
+					for (int v = 0; v < validators.Count; v++)
+					{
+						if (validators[v] != null && !validators[v].Allows(c, map)) return false;
+					}
+					return true;
+				}, map, out IntVec3 spot))
+				{
+					break;
+				}
+				used.Add(spot);
+				GenSpawn.Spawn(ThingMaker.MakeThing(markerDef), spot, map, Rot4.North);
+			}
+		}
+
+		/// <summary>Live proof readout for scene_works_rebuild_turn: verifies all 4 works have approved footprints across
+		/// Wrecked/Kludged/Refurbished, Refurbished labels (no Repaired), and valid ports across all 4 rotations.</summary>
+		public static string ProofWorksFootprint(string arg)
+		{
+			int defsOk = 0, defsTotal = 0, labelsOk = 0, portsOk = 0, portsTotal = 0;
+			foreach (var spec in RM_WorksFootprintMath.ApprovedSpecs)
+			{
+				foreach (string grade in new[] { "Wrecked", "Kludged", "Repaired" })
+				{
+					defsTotal++;
+					ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(spec.BaseName + "_" + grade);
+					if (td == null) continue;
+					if (td.size.x == spec.Width && td.size.z == spec.Height && td.rotatable == spec.Rotatable)
+					{
+						defsOk++;
+					}
+					bool labelGood = RM_WorksFootprintMath.NoRepairedInPlayerText(td.label)
+						&& RM_WorksFootprintMath.NoRepairedInPlayerText(td.description)
+						&& (grade != "Repaired" || (td.label != null && td.label.IndexOf("refurbished", System.StringComparison.OrdinalIgnoreCase) >= 0));
+					if (labelGood) labelsOk++;
+				}
+				for (int rot = 0; rot < 4; rot++)
+				{
+					RM_WorksFootprintMath.OccupiedMin(20, 20, spec.Width, spec.Height, rot, out int minX, out int minZ, out int w, out int h);
+					for (int side = 0; side < 4; side++)
+					{
+						portsTotal++;
+						RM_PumpPortMath.PortCell(minX, minZ, w, h, 20, 20, side, out int px, out int pz);
+						if (RM_PumpPortMath.SideOfPort(minX, minZ, w, h, 20, 20, px, pz) == side) portsOk++;
+					}
+				}
+			}
+			return $"WORKS defsOk={defsOk} defsTotal={defsTotal} labelsOk={labelsOk} portsOk={portsOk} portsTotal={portsTotal}";
 		}
 	}
 }

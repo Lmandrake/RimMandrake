@@ -400,6 +400,7 @@
     <Compile Include="Machinery\CompLiquidConverter.cs" />
     <Compile Include="Machinery\CompLiquidPipeAdapter.cs" />
     <Compile Include="Machinery\RM_LiquidWorksRuins.cs" />
+    <Compile Include="Machinery\RM_WorksFootprintMath.cs" />
     <Compile Include="RM_PumpMath.cs" />
     <Compile Include="RM_PumpRate.cs" />
     <Compile Include="RM_WallFaceMath.cs" />

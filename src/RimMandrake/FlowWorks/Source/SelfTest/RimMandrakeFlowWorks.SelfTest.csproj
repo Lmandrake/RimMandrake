@@ -346,7 +346,9 @@
     <Compile Include="..\Superdeep\RM_UnderLiquidSignMath.cs" />
     <Compile Include="UnderLiquidSignChecks.cs" />
     <Compile Include="..\Pits\Suspension\RM_RailingLayerMath.cs" />
+    <Compile Include="..\Machinery\RM_WorksFootprintMath.cs" />
     <Compile Include="RailingLayerChecks.cs" />
+    <Compile Include="WorksFootprintChecks.cs" />
     <Compile Include="..\RM_FloodReleaseMath.cs" />
     <Compile Include="FloodReleaseChecks.cs" />
     <Compile Include="..\Rivers\RM_RiverMath.cs" />

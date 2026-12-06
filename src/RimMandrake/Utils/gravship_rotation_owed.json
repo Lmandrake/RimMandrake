@@ -5,14 +5,6 @@
    "group": "FORCED_TURN",
    "item": "GRAVSHIP_LOCKED_FIX_ENGINE_TURNS_THEM_ANYWAY",
    "defs": [
-    "RM_DesalPlant_Kludged",
-    "RM_DesalPlant_Repaired",
-    "RM_DetoxWorks_Kludged",
-    "RM_DetoxWorks_Repaired",
-    "RM_PumpingStation_Kludged",
-    "RM_PumpingStation_Repaired",
-    "RM_TarRefinery_Kludged",
-    "RM_TarRefinery_Repaired",
     "RM_TarVault",
     "RM_HeatedSuitCharger",
     "GS_ImperialLamp",
@@ -24,7 +16,12 @@
   {
    "group": "PICTURE_SPIN (nine judged: four plan view in row_ok, five drawn on Graphic_Multi)",
    "item": "RIMMANDRAKE_JUDGE_NINE_SPUN_PICTURES_OUTSIDE_FLOWWORKS",
-   "defs": []
+   "defs": [
+    "RM_DesalPlant_Kludged",
+    "RM_DesalPlant_Repaired",
+    "RM_TarRefinery_Kludged",
+    "RM_TarRefinery_Repaired"
+   ]
   },
   {
    "group": "MULTI_GAP",

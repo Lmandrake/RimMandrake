@@ -92,10 +92,12 @@
     <defName>RM_DesalPlant_Wrecked</defName>
     <label>wrecked desal plant</label>
     <description>What is left of a desalination plant: banks of membranes and a boiler train that turn sea water and brine into fresh water by the barrel. Split casings, seized valves, nothing running. It can be patched back to work where it stands: build a kludged desal plant over it.</description>
+    <size>(4,3)</size>
+    <rotatable>true</rotatable>
     <graphicData>
       <texPath>Things/Building/FlowWorks/Machinery/RM_DesalPlant_Wrecked</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(3,3)</drawSize>
+      <drawSize>(4,3)</drawSize>
     </graphicData>
     <replaceTags>
       <li>RM_DesalPlant</li>
@@ -116,10 +118,12 @@
     <defName>RM_DesalPlant_Kludged</defName>
     <label>kludged desal plant</label>
     <description>A desalination plant: banks of membranes and a boiler train that turn sea water and brine into fresh water by the barrel. Patched back to work with mismatched plate and hope; it runs at half its old rate. Needs power, a tank of its input on its line, and another tank to take the product.</description>
+    <size>(4,3)</size>
+    <rotatable>true</rotatable>
     <graphicData>
       <texPath>Things/Building/FlowWorks/Machinery/RM_DesalPlant_Kludged</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(3,3)</drawSize>
+      <drawSize>(4,3)</drawSize>
     </graphicData>
     <replaceTags>
       <li>RM_DesalPlant</li>
@@ -164,12 +168,14 @@
 
   <ThingDef ParentName="RM_LiquidWorksBase">
     <defName>RM_DesalPlant_Repaired</defName>
-    <label>repaired desal plant</label>
-    <description>A desalination plant: banks of membranes and a boiler train that turn sea water and brine into fresh water by the barrel. Restored properly; it runs at its full industrial rate. Needs power, a tank of its input on its line, and another tank to take the product.</description>
+    <label>refurbished desal plant</label>
+    <description>A desalination plant: banks of membranes and a boiler train that turn sea water and brine into fresh water by the barrel. Refurbished properly; it runs at its full industrial rate. Needs power, a tank of its input on its line, and another tank to take the product.</description>
+    <size>(4,3)</size>
+    <rotatable>true</rotatable>
     <graphicData>
       <texPath>Things/Building/FlowWorks/Machinery/RM_DesalPlant_Repaired</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(3,3)</drawSize>
+      <drawSize>(4,3)</drawSize>
     </graphicData>
     <replaceTags>
       <li>RM_DesalPlant</li>
@@ -218,6 +224,8 @@
     <defName>RM_DetoxWorks_Wrecked</defName>
     <label>wrecked detox works</label>
     <description>What is left of a detox works: settling tanks, reagent dosers and filter beds that make poisoned and acid water drinkable. Split casings, seized valves, nothing running. It can be patched back to work where it stands: build a kludged detox works over it.</description>
+    <size>(3,3)</size>
+    <rotatable>false</rotatable>
     <graphicData>
       <texPath>Things/Building/FlowWorks/Machinery/RM_DetoxWorks_Wrecked</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -242,6 +250,8 @@
     <defName>RM_DetoxWorks_Kludged</defName>
     <label>kludged detox works</label>
     <description>A detox works: settling tanks, reagent dosers and filter beds that make poisoned and acid water drinkable. Patched back to work with mismatched plate and hope; it runs at half its old rate. Needs power, a tank of its input on its line, and another tank to take the product.</description>
+    <size>(3,3)</size>
+    <rotatable>false</rotatable>
     <graphicData>
       <texPath>Things/Building/FlowWorks/Machinery/RM_DetoxWorks_Kludged</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -289,8 +299,10 @@
 
   <ThingDef ParentName="RM_LiquidWorksBase">
     <defName>RM_DetoxWorks_Repaired</defName>
-    <label>repaired detox works</label>
-    <description>A detox works: settling tanks, reagent dosers and filter beds that make poisoned and acid water drinkable. Restored properly; it runs at its full industrial rate. Needs power, a tank of its input on its line, and another tank to take the product.</description>
+    <label>refurbished detox works</label>
+    <description>A detox works: settling tanks, reagent dosers and filter beds that make poisoned and acid water drinkable. Refurbished properly; it runs at its full industrial rate. Needs power, a tank of its input on its line, and another tank to take the product.</description>
+    <size>(3,3)</size>
+    <rotatable>false</rotatable>
     <graphicData>
       <texPath>Things/Building/FlowWorks/Machinery/RM_DetoxWorks_Repaired</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -342,10 +354,12 @@
     <defName>RM_TarRefinery_Wrecked</defName>
     <label>wrecked tar refinery</label>
     <description>What is left of a tar-cracking refinery: a heated column that cracks tar into chemfuel. Split casings, seized valves, nothing running. It can be patched back to work where it stands: build a kludged tar refinery over it.</description>
+    <size>(2,4)</size>
+    <rotatable>true</rotatable>
     <graphicData>
       <texPath>Things/Building/FlowWorks/Machinery/RM_TarRefinery_Wrecked</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(3,3)</drawSize>
+      <drawSize>(2,4)</drawSize>
     </graphicData>
     <replaceTags>
       <li>RM_TarRefinery</li>
@@ -365,10 +379,12 @@
     <defName>RM_TarRefinery_Kludged</defName>
     <label>kludged tar refinery</label>
     <description>A tar-cracking refinery: a heated column that cracks tar into chemfuel. Patched back to work with mismatched plate and hope; it runs at half its old rate. Needs power, a tank of its input on its line, and another tank to take the product.</description>
+    <size>(2,4)</size>
+    <rotatable>true</rotatable>
     <graphicData>
       <texPath>Things/Building/FlowWorks/Machinery/RM_TarRefinery_Kludged</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(3,3)</drawSize>
+      <drawSize>(2,4)</drawSize>
     </graphicData>
     <replaceTags>
       <li>RM_TarRefinery</li>
@@ -411,12 +427,14 @@
 
   <ThingDef ParentName="RM_LiquidWorksBase">
     <defName>RM_TarRefinery_Repaired</defName>
-    <label>repaired tar refinery</label>
-    <description>A tar-cracking refinery: a heated column that cracks tar into chemfuel. Restored properly; it runs at its full industrial rate. Needs power, a tank of its input on its line, and another tank to take the product.</description>
+    <label>refurbished tar refinery</label>
+    <description>A tar-cracking refinery: a heated column that cracks tar into chemfuel. Refurbished properly; it runs at its full industrial rate. Needs power, a tank of its input on its line, and another tank to take the product.</description>
+    <size>(2,4)</size>
+    <rotatable>true</rotatable>
     <graphicData>
       <texPath>Things/Building/FlowWorks/Machinery/RM_TarRefinery_Repaired</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(3,3)</drawSize>
+      <drawSize>(2,4)</drawSize>
     </graphicData>
     <replaceTags>
       <li>RM_TarRefinery</li>
