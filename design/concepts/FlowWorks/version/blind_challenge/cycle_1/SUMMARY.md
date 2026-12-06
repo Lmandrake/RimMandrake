@@ -80,6 +80,13 @@ offline_bars: {mod_named_earth_and_water: green}
 problems_open: 0
 exit_met: true
 
+
+## Verification of findings claimed fixed
+57 findings from `maturation_dispatch.py judge-verify FlowWorks`, all ruled finding.verified at 2ad111233c on their claim
+tests (`lane2/verify_runs.jsonl`, `lane2/verify_coat_planted.jsonl`); live parts of claims were not rerun. Two checks
+were red at 770a2a872f and were repaired at 2ad111233c, each shown PASS on the build and FAIL on a plant
+(`lane2/verify_check_repairs.jsonl`): the PipePoleGravship_P8 pin now follows GimmeSomeSlack 0.4.0's
+SpanIsPhysicallyUp, and review_map_coverage.py places the 25 items added after the review map froze.
 ## Owed
 - The steward's fresh read of each mod fix (`lane2/fix_reviews.jsonl`, one row per fault). The beside-run read
   (`fresh_reader.py read --fix 6609283735`, decision
