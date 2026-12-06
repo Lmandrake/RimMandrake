@@ -142,6 +142,21 @@ def t_an_unreadable_patch_is_could_not_look():
     check("p.xml" in (raises(SL.needs, d) or ""), "an-unreadable-patch-is-could-not-look")
 
 
+def t_an_unknown_patch_encoding_is_could_not_look():
+    folder = "src/RimMandrake/M/"
+    root = tree({"design/concepts/M/version/small_list.json": json.dumps({"tier": "bridge"}),
+                 folder + "About/About.xml": "<ModMetaData/>",
+                 folder + "Patches/encoding.xml": '<?xml version="1.0" encoding="not-a-codec"?><Patch/>'})
+    with Patch(SL, REPO=root, scan=lambda: INST, full_list=lambda: FULL, folded=lambda: set(),
+               resolve=lambda t, i: (BASE, [])), contextlib.redirect_stdout(io.StringIO()) as out:
+        try:
+            rc = SL.main(["check", "--mod", "M"])
+        except LookupError as e:
+            rc = str(e)
+    check(rc == 2 and "COULD NOT LOOK" in out.getvalue() and "encoding.xml" in out.getvalue(),
+          "an-unknown-patch-encoding-is-could-not-look (exit %s)" % rc)
+
+
 def t_an_about_that_fails_once_is_read_again():
     import modset_builder as MB
     calls, bad = [], [2]
@@ -268,6 +283,7 @@ def t_a_homed_mod_needs_what_its_own_files_need():
                  H + "/Defs/mine.xml": '<Defs><ThingDef MayRequire="Mine.Dep"/></Defs>',
                  H + "/Defs/other.xml": '<Defs><ThingDef MayRequire="Other.Dep"/></Defs>',
                  "design/concepts/Homed/code_home.json": json.dumps({"homes": [{"folder": H, "only": [H + "/Defs/mine.xml"]}]}),
+                 "design/concepts/Homed/version/small_list.json": json.dumps({"tier": "bridge"}),
                  "design/concepts/Host/x.md": "x"})
     try:
         got = set(SL.mod_needs(root, "Homed"))
@@ -276,6 +292,10 @@ def t_a_homed_mod_needs_what_its_own_files_need():
     host = set(SL.mod_needs(root, "Host")) if hasattr(SL, "mod_needs") else None
     check(got == {("id", "dep.mod"), ("id", "mine.dep")} and host == {("id", "dep.mod"), ("id", "mine.dep"), ("id", "other.dep")},
           "a-homed-mod-needs-what-its-own-files-need (%s; host %s)" % (got, host))
+    with Patch(SL, resolve=lambda t, i: (BASE + ["dep.mod"], [])):
+        faults, off = SL.check(root, "Homed", {}, {"dep.mod", "mine.dep", "other.dep"}, set())
+    check(len(faults) == 1 and "mine.dep" in faults[0] and "other.dep" not in faults[0] and not off,
+          "...the small-list check reports only the homed mod's missing dependency (%s)" % faults)
 
 
 def main():
@@ -288,6 +308,7 @@ def main():
               t_every_list_holds_the_zoom_mod, t_every_list_holds_character_editor, t_every_list_holds_cherry_picker,
               t_a_mod_the_code_reaches_is_needed_when_declared,
               t_an_unreadable_patch_is_could_not_look,
+              t_an_unknown_patch_encoding_is_could_not_look,
               t_an_about_that_fails_once_is_read_again,
               t_could_not_look_exits_two,
               t_a_walk_save_on_the_small_list_passes,

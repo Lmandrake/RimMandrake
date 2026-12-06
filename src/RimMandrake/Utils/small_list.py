@@ -140,7 +140,7 @@ def needs(moddir, only=None):
             continue
         try:
             r = ET.parse(f).getroot()
-        except (OSError, ET.ParseError) as e:
+        except (OSError, ET.ParseError, LookupError) as e:
             raise CouldNotLook("%s: %s" % (f, e))
         if rel == "About/About.xml":
             for d in list(r.findall("modDependencies/li")) + list(r.findall("modDependenciesByVersion/v1.6/li")):
