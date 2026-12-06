@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.join(os.path.dirname(HERE), "Utils")
@@ -51,14 +52,20 @@ def slow_clone(tmp):
     return repo, pidf
 
 
+def grandchild_pid(pidf):
+    for _ in range(50):
+        if os.path.exists(pidf):
+            with open(pidf) as f:
+                pid = f.read().strip()
+            if pid:
+                return int(pid)
+        time.sleep(0.1)
+    return None
+
+
 def grandchild_alive(pidf):
     """-> (pid | None, alive). A live grandchild is killed here, so no test leaves one behind."""
-    gc = None
-    for _ in range(50):
-        if os.path.exists(pidf) and open(pidf).read().strip():
-            gc = int(open(pidf).read().strip())
-            break
-        time.sleep(0.1)
+    gc = grandchild_pid(pidf)
     if gc is None:
         return None, False
     time.sleep(0.5)
@@ -98,24 +105,58 @@ def t_a_cut_judge_fetch_catches_up_outside_the_beat(tmp):
 
 def t_a_cut_seat_sync_git_kills_its_group(tmp):
     repo, pidf = slow_clone(tmp)
-    real, S.GIT_TIMEOUT_S = S.GIT_TIMEOUT_S, 2
-    t0, raised = time.time(), None
-    try:
-        S.Git(repo).run("fetch", "-q", "origin")
-    except subprocess.TimeoutExpired as e:
-        raised = e
-    finally:
-        S.GIT_TIMEOUT_S = real
-    took = time.time() - t0
-    gc, alive = grandchild_alive(pidf)
-    check("seat_sync git: the fetch's grandchild is started (the scene is real)", gc is not None, pidf)
-    check("seat_sync git: a git call past its timeout leaves no live process of its tree", gc is not None and not alive,
-          gc)
-    check("seat_sync git: the timeout still raises, near its limit", raised is not None and took < 30, took)
+    with patch.object(S, "GIT_TIMEOUT_S", 2):
+        for call in (S.Git(repo).run, S.Git(repo).ok):
+            label = "seat_sync Git.%s" % call.__name__
+            t0, raised = time.monotonic(), False
+            try:
+                call("fetch", "-q", "origin")
+            except subprocess.TimeoutExpired:
+                raised = True
+            took = time.monotonic() - t0
+            gc, alive = grandchild_alive(pidf)
+            check(label + ": the fetch's grandchild is started", gc is not None, pidf)
+            check(label + ": a fetch past its timeout leaves no live grandchild", gc is not None and not alive, gc)
+            check(label + ": the timeout still raises, near its limit", raised and took < 30, took)
+            if gc is not None:
+                os.unlink(pidf)
     out = S.Git(repo).run("rev-parse", "--git-dir")
     check("seat_sync git: an ordinary call still returns its output", out.strip() == ".git", out)
     check("seat_sync git: Git.ok still reads an exit code", S.Git(repo).ok("rev-parse", "--git-dir")
           and not S.Git(repo).ok("rev-parse", "--verify", "-q", "nosuchref"), "")
+
+
+def t_caller_exception_kills_fetch_group(tmp):
+    for label in ("judge_sync", "Git.run", "Git.ok"):
+        scene = os.path.join(tmp, label)
+        os.makedirs(scene)
+        repo, pidf = slow_clone(scene)
+        interrupted = RuntimeError("caller interrupted the fetch")
+        communicate = subprocess.Popen.communicate
+
+        def interrupt(proc, *args, **kwargs):
+            if kwargs.get("timeout") is not None:
+                if grandchild_pid(pidf) is None:
+                    raise AssertionError("fetch did not start its grandchild")
+                raise interrupted
+            return communicate(proc, *args, **kwargs)
+
+        env = os.environ.copy()
+        env.pop("RM_JUDGE_SYNC", None)
+        with patch.dict(os.environ, env, clear=True), patch.object(subprocess.Popen, "communicate", interrupt):
+            try:
+                if label == "judge_sync":
+                    RL.judge_sync(None, timeout=2, repos=[repo])
+                else:
+                    getattr(S.Git(repo), label.split(".")[1])("fetch", "-q", "origin")
+            except RuntimeError as exc:
+                raised = exc
+            else:
+                raised = None
+            finally:
+                gc, alive = grandchild_alive(pidf)
+        check(label + ": the caller's exception propagates", raised is interrupted, raised)
+        check(label + ": the caller's exception leaves no live grandchild", gc is not None and not alive, gc)
 
 
 def t_a_timed_out_level_sync_catches_up(tmp):
@@ -145,6 +186,9 @@ def t_a_timed_out_level_sync_catches_up(tmp):
 
 def t_one_catch_up_unit_per_clone(tmp):
     repo = os.path.join(tmp, "some clone")
+    os.makedirs(repo)
+    alias = os.path.join(tmp, "alias")
+    os.symlink(repo, alias)
     runs = []
 
     def runner(argv, **kw):
@@ -152,13 +196,17 @@ def t_one_catch_up_unit_per_clone(tmp):
         return subprocess.CompletedProcess(argv, 1 if len(runs) > 1 else 0, "",
                                            "Failed to start transient service unit: Unit x already exists."
                                            if len(runs) > 1 else "")
-    one, two = RL.catch_up_fetch(repo, runner=runner), RL.catch_up_fetch(repo, runner=runner)
-    other = RL.catch_up_fetch(os.path.join(tmp, "other"), runner=runner)
+    one = RL.catch_up_fetch(repo, runner=runner)
+    two = RL.catch_up_fetch(alias, runner=runner)
+    RL.catch_up_fetch(os.path.join(tmp, "other"), runner=runner)
     check("catch_up_fetch: a transient user unit runs `git fetch origin main` on the clone, outside the beat",
           runs and runs[0][:2] == ["systemd-run", "--user"]
           and runs[0][-7:] == ["git", "-C", repo, "fetch", "-q", "origin", "main"], runs[:1])
-    check("catch_up_fetch: the same clone names the same unit, another clone another",
-          runs[0] == runs[1] and runs[2][runs[2].index("--unit") + 1] != runs[0][runs[0].index("--unit") + 1], runs)
+    check("catch_up_fetch: systemd-run collects the transient unit",
+          all("--collect" in argv[:-7] for argv in runs), runs)
+    units = [argv[argv.index("--unit") + 1] for argv in runs]
+    check("catch_up_fetch: a clone and its symlink name the same unit, another clone another",
+          units[0] == units[1] and units[0] != units[2], units)
     check("catch_up_fetch: started, then already running, is said",
           one.startswith("catch-up fetch started in rm-catchup-fetch-")
           and two.startswith("catch-up fetch already running in"), (one, two))
@@ -173,7 +221,8 @@ def main():
     tmp = tempfile.mkdtemp(prefix="cut_fetch_")
     try:
         for i, t in enumerate((t_a_cut_judge_fetch_kills_its_group, t_a_cut_judge_fetch_catches_up_outside_the_beat,
-                               t_a_cut_seat_sync_git_kills_its_group, t_a_timed_out_level_sync_catches_up,
+                               t_a_cut_seat_sync_git_kills_its_group, t_caller_exception_kills_fetch_group,
+                               t_a_timed_out_level_sync_catches_up,
                                t_one_catch_up_unit_per_clone)):
             d = os.path.join(tmp, str(i))
             os.makedirs(d)
