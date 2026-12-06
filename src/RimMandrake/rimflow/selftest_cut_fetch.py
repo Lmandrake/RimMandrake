@@ -84,7 +84,7 @@ def t_a_cut_judge_fetch_kills_its_group(tmp):
     env = os.environ.pop("RM_JUDGE_SYNC", None)
     try:
         t0 = time.time()
-        notes = RL.judge_sync(None, timeout=2, repos=[repo], catch_up=lambda r: asked.append(r) or "fake unit")
+        notes = RL.judge_sync(None, timeout=2, repos=[repo], catch_up=lambda r: asked.append(r) or "fake unit")  # budget: fixture
         took = time.time() - t0
     finally:
         if env is not None:
@@ -146,7 +146,7 @@ def t_caller_exception_kills_fetch_group(tmp):
         with patch.dict(os.environ, env, clear=True), patch.object(subprocess.Popen, "communicate", interrupt):
             try:
                 if label == "judge_sync":
-                    RL.judge_sync(None, timeout=2, repos=[repo])
+                    RL.judge_sync(None, timeout=2, repos=[repo])  # budget: fixture
                 else:
                     getattr(S.Git(repo), label.split(".")[1])("fetch", "-q", "origin")
             except RuntimeError as exc:
