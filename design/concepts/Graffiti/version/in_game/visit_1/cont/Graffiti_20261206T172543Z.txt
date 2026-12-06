@@ -1,0 +1,4 @@
+site_ready_raid_retaken FAIL | ExpectationFailed: EnemyClaim stage 0 at 4 enemy marks, kernel says 1
+enemy_claim_falls_with_scrubs UNMEASURED | upstream failed -- this chain's state is meaningless
+control_one_mark_keeps_claim UNMEASURED | upstream failed -- this chain's state is meaningless
+enemy_claim_ends_with_last_mark UNMEASURED | upstream failed -- this chain's state is meaningless

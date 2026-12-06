@@ -1,0 +1,5 @@
+site_ready_weathered_raid_mark PASS | HELD spawned 1 | faction Fovsoss Runship | marksIn 0 | toil LordToil_AssaultColony; EXIT mid 0 | after 1 | eligible 1 | onWall 1 | exterior 1 | outsideOpen True | interiorClosed True | inside 0 | standing 1 | toil LordToil_AssaultColony->LordToil_ExitMap; 1 exit tag(s); TWIN id RM_Graffiti_ThrowUp_B37846 at (125, 0, 124) def RM_Graffiti_ThrowUp_B roofed True faction Fovsoss Runship sameFaction True tick 1 tagTick 1
+unroofed_mark_weathers_away_first FAIL | ExpectationFailed: unroofed mark RM_Graffiti_ThrowUp_B37845 still stands 25.4 d past placing (its life 24.9 d)
+control_roofed_twin_stands UNMEASURED | upstream failed -- this chain's state is meaningless
+roofed_twin_weathers_and_claim_ends UNMEASURED | upstream failed -- this chain's state is meaningless
+raider_pressure_lifts_with_the_marks UNMEASURED | upstream failed -- this chain's state is meaningless

@@ -1,0 +1,5 @@
+site_ready_visitors PASS | trader Eraera (OutlanderCivil), other Nation of Lavego; ['451 GrfInsult painted FactionInsult@(122, 0, 125) (good) insulting Eraera', '904 GrfInsult painted FactionInsult@(128, 0, 125) (normal) insulting Nation of Lavego']
+caravan_arrives PASS | goodwill before {'Eraera': 0, 'Nation of Lavego': 0}; caravan ['Human13324', 'Dromedary13369', 'Horse13367', 'Horse13368', 'Muffalo13371', 'Muffalo13372', 'Muffalo13373', 'Human13374', 'Human13400', 'Human13405', 'Human13411', 'Human13419', 'Human13422', 'Human13426', 'Human13432']
+caravan_passes_the_wall PASS | visitor lines ['3635 Matvei of Eraera reads FactionInsult@(128, 0, 125): about Nation of Lavego, none of theirs, goodwill 0', '4663 Luki of Eraera reads FactionInsult@(122, 0, 125): goodwill -12 (moved -12)']
+one_goodwill_change_per_visit_within_cap PASS | 4663 Luki of Eraera reads FactionInsult@(122, 0, 125): goodwill -12 (moved -12); goodwill 0 -> -12
+control_other_factions_insult_moves_nothing PASS | 3635 Matvei of Eraera reads FactionInsult@(128, 0, 125): about Nation of Lavego, none of theirs, goodwill 0; Nation of Lavego goodwill 0 unchanged

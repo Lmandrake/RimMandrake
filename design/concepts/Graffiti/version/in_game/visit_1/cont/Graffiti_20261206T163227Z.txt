@@ -1,0 +1,5 @@
+site_ready_art_skill PASS | empty rooms {'ctl_a': -0.93333334, 'ctl_b': -0.93333334, 'high': -0.93333334, 'low': -0.93333334}; skill 2 poor, skill 16 good (rolls {'high': ['good'], 'low': ['poor']})
+room_beauty_follows_skill PASS | skill 2 -0.93 -> -0.99; skill 16 -0.93 -> -0.85
+viewers_take_the_skill_signed_thought PASS | UglyMark -1.0; FineArt +1.0
+skilled_mockery_hurts_and_pleases PASS | (125, 0, 134) Mockery craft good beauty 3 by GrfMockArt about GrfMockSubj variant 3 side 0 room beauty outdoors; Humiliated -8.8, FineArt +1.0
+control_normal_craft_equal_beauty_no_thought PASS | Beauty -0.97 = -0.97; ['(116, 0, 116) Stencil_Gear craft - beauty -5 by - about - variant -1 side 0 room beauty -0.97', '(134, 0, 116) Stencil_Gear craft - beauty -5 by - about - variant -1 side 0 room beauty -0.97']

@@ -1,0 +1,11 @@
+site_ready_answer_wall PASS | None
+pick_scrub_staged PASS | tries (nick, pick): [('GrfAnsSc0', 'Scrub')]
+scrub_job_completes PASS | 4298 GrfAnsSc0 scrubbed away GrfAnsP's mark. @(101, 0, 105) after 1500 ticks; because ('Mockery', (101, 105), 'GrfAnsP', 'GrfAnsSc0', 'Humiliated') -> 2678 GrfAnsSc0 means to Scrub against GrfAnsP
+pick_deface_staged PASS | tries (nick, pick): [('GrfAnsDe0', 'Confront'), ('GrfAnsDe1', 'Confront'), ('GrfAnsDe2', 'Scrub'), ('GrfAnsDe3', 'Scrub'), ('GrfAnsDe4', 'Deface')]
+deface_job_completes PASS | 13696 GrfAnsDe4 crossed out GrfAnsP's mark. @(109, 0, 115) after 1500 ticks; because ('Mockery', (109, 115), 'GrfAnsP', 'GrfAnsDe4', 'Humiliated') -> 12010 GrfAnsDe4 means to Deface against GrfAnsP
+pick_reply_staged PASS | tries (nick, pick): [('GrfAnsRe0', 'Reply')]
+reply_job_completes PASS | (105, 0, 125) Mockery craft poor beauty -2 by GrfAnsRe0 about GrfAnsP LASTWORD variant 3 side 0 room beauty outdoors after 3000 ticks; because ('Mockery', (101, 125), 'GrfAnsP', 'GrfAnsRe0', 'Humiliated') -> 15105 GrfAnsRe0 means to Reply against GrfAnsP
+pick_confront_staged PASS | tries (nick, pick): [('GrfAnsCo0', 'Deface'), ('GrfAnsCo1', 'Scrub'), ('GrfAnsCo2', 'Scrub'), ('GrfAnsCo3', 'Deface'), ('GrfAnsCo4', 'Confront')]
+confront_job_completes PASS | 27501 GrfAnsCo4 confronts GrfAnsP: fight chance 0.00 -> words after 500 ticks; because ('ThrowUp_A', (109, 135), 'Murphy', '-', 'None') -> 27087 GrfAnsCo4 means to Confront against GrfAnsP
+painted_out_ends_in_confrontation PASS | 61397 GrfAnsOut1 confronts GrfAnsSpree1: fight chance 0.00 -> words; rounds [('GrfAnsOut0', None), ('GrfAnsOut1', ('Confront', 'GrfAnsSpree1'))]
+control_unoffending_mark_no_answer PASS | (145, 0, 125) Tag_RollCall craft good beauty 3 by GrfAnsTag about - variant 1 side 0 room beauty outdoors

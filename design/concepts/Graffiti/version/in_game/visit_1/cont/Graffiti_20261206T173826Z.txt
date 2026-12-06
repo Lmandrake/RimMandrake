@@ -1,0 +1,4 @@
+site_ready_exit_tag_held_pawn FAIL | ExpectationFailed: site_ready_exit_tag_held_pawn: the held pawns' leaving left 0 new mark(s), probe says 'EXIT mid 0 | after 0 | eligible 0 | onWall 0 | exterior 0 | outsideOpen True | interiorClosed True | inside 0 | standing 3 | toil LordToil_AssaultColony->LordToil_AssaultColony'
+control_no_tag_before_leaving UNMEASURED | upstream failed -- this chain's state is meaningless
+leaving_tags_exterior_walls_only UNMEASURED | upstream failed -- this chain's state is meaningless
+colonists_hold_enemy_claim UNMEASURED | upstream failed -- this chain's state is meaningless

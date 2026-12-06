@@ -1,0 +1,5 @@
+site_ready_visitors PASS | trader Esmauia (OutlanderCivil), other Vasalo Pact; ['822 GrfInsult painted FactionInsult@(122, 0, 125) (good) insulting Esmauia', '1362 GrfInsult painted FactionInsult@(128, 0, 125) (good) insulting Vasalo Pact']
+caravan_arrives PASS | goodwill before {'Esmauia': 0, 'Vasalo Pact': 0}; caravan ['Human19218', 'Alpaca19254', 'Alpaca19253', 'Dromedary19259', 'Dromedary19260', 'Dromedary19261', 'Human19262', 'Human19268', 'Human19273', 'Human19277', 'Human19282', 'Human19291', 'Human19297', 'Human19307', 'Human19312']
+caravan_passes_the_wall PASS | visitor lines ['3825 Sayuri of Esmauia reads FactionInsult@(128, 0, 125): goodwill -12 (moved -12)']
+one_goodwill_change_per_visit_within_cap FAIL | ExpectationFailed: the insult to Esmauia charged [] over the visit (one charge of -12 wanted)
+control_other_factions_insult_moves_nothing UNMEASURED | upstream failed -- this chain's state is meaningless

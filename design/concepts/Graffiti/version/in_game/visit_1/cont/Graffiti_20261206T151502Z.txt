@@ -1,0 +1,7 @@
+site_ready_spree_wall PASS | None
+spree_runs PASS | None
+spree_paints_marks PASS | None
+spree_variety PASS | None
+wall_closeup PASS | None
+compat_sacredgraffiti_marks UNMEASURED | ExpectationFailed: UNMEASURED: mandrake.rm.sacredgraffiti not on the running list (member absent)
+compat_graffitiimperial_marks UNMEASURED | ExpectationFailed: UNMEASURED: mandrake.rsw.graffitiimperial not on the running list (member absent)

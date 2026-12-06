@@ -1,0 +1,5 @@
+site_ready_wall_closeup PASS | lane (cell, side): [((119, 125), 0), ((123, 125), 0), ((127, 125), 0), ((131, 125), 0)]
+lane_marks_on_their_front_face PASS | marks=4;onWall=4;sides=4,0,0,0;mismatch=0
+control_no_wall_mark_on_floor_flagged PASS | (113, 0, 117) Stencil_Gear craft - beauty -5 by - about - variant -1 side -1 room beauty outdoors; COUNT 5 noWall 1 | Stencil_Gear:5
+control_edge_on_cell_gets_no_mark FAIL | ExpectationFailed: an ordered RM_Graffiti_Stencil_Gear stands at (137, 117), whose only wall (east) is seen edge-on
+control_south_only_cell_holds_no_mark UNMEASURED | upstream failed -- this chain's state is meaningless

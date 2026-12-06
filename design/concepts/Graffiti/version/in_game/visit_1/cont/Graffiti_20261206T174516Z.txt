@@ -1,0 +1,9 @@
+site_ready_reread_clock PASS | None
+first_read_in_sight PASS | first reads [(2897, 'GrfWalk', 'reads', 'Paste_Wanted', 141, 126), (2897, 'GrfWalk', 'reads', 'Tag_A', 137, 126), (6857, 'GrfWalk', 'reads', 'Mockery', 121, 124), (7037, 'GrfWalk', 'reads', 'Tag_RollCall', 127, 124)]
+no_reread_same_day FAIL | ExpectationFailed: the walker reread within the day of its first read: [(7577, 'GrfWalk', 'rereads', 'Mockery', 121, 124), (8297, 'GrfWalk', 'rereads', 'Mockery', 121, 124), (9017, 'GrfWalk', 'rereads', 'Mockery', 121, 124), (9737, 'GrfWalk', 'rereads', 'Mockery', 121, 124), (10457, 'GrfWalk', 'rereads', 'Mockery', 121, 124), (11177, 'GrfWalk', 'rereads', 'Mockery', 121, 124), (11897, 'GrfWalk', 'rereads', 'Mockery', 121, 124), (12617, 'GrfWalk', 'rereads', 'Mockery', 121, 124), (7757, 'GrfWalk', 'rereads', 'Tag_RollCall', 127, 124), (8477, 'GrfWalk', 'rereads', 'Tag_RollCall', 127, 124), (9197, 'GrfWalk', 'rereads', 'Tag_RollCall', 127, 124), (9917, 'GrfWalk', 'rereads', 'Tag_RollCall', 127, 124), (10637, 'GrfWalk', 'rereads', 'Tag_RollCall', 127, 124), (11357, 'GrfWalk', 'rereads', 'Tag_RollCall', 127, 124), (12077, 'GrfWalk', 'rereads', 'Tag_RollCall', 127, 124), (12797, 'GrfWalk', 'r
+reread_once_a_day_on UNMEASURED | upstream failed -- this chain's state is meaningless
+control_unaged_mark_not_reread UNMEASURED | upstream failed -- this chain's state is meaningless
+opinion_changes_once UNMEASURED | upstream failed -- this chain's state is meaningless
+in_sight_viewer_gains_thought UNMEASURED | upstream failed -- this chain's state is meaningless
+same_room_viewer_gains_thought UNMEASURED | upstream failed -- this chain's state is meaningless
+control_walled_viewer_no_thought UNMEASURED | upstream failed -- this chain's state is meaningless

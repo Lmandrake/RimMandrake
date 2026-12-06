@@ -1,0 +1,9 @@
+site_ready_pressure_points_read PASS | None
+pressure_larger_names_A_and_beats_B PASS | A Kik'gathor League {'standing': '3', 'factor': '1.5', 'pressured': 'True', 'returnIn': '-', 'returned': 'False', 'faction': "Kik'gathor League"}; points A 1500.0 (vanilla 1000.0) B 1000.0
+sooner_flip_mid_claim_returns_after_the_delay PASS | returnIn 600000, delay 600000
+pressure_larger_stays_with_one_scrubbed FAIL | ExpectationFailed: one A mark scrubbed, the pressure went: read {'standing': '0', 'factor': '1', 'pressured': 'True', 'returnIn': '-', 'returned': 'False', 'faction': "Kik'gathor League"}, points 1000.0 (want 1500.0); A's marks left [] of [('RM_Graffiti_Paste_Wanted9541', {'def': 'RM_Graffiti_Paste_Wanted', 'x': 116, 'z': 118}), ('RM_Graffiti_ThrowUp_Wide9543', {'def': 'RM_Graffiti_ThrowUp_Wide', 'x': 120, 'z': 118}), ('RM_Graffiti_Glyph_Cannibal9542', {'def': 'RM_Graffiti_Glyph_Cannibal', 'x': 123, 'z': 118})]
+pressure_larger_gone_with_both_scrubbed UNMEASURED | upstream failed -- this chain's state is meaningless
+pressure_sooner_names_A_and_beats_B UNMEASURED | upstream failed -- this chain's state is meaningless
+pressure_sooner_stays_with_one_scrubbed UNMEASURED | upstream failed -- this chain's state is meaningless
+pressure_sooner_gone_with_both_scrubbed UNMEASURED | upstream failed -- this chain's state is meaningless
+control_pressure_off_equal_raids UNMEASURED | upstream failed -- this chain's state is meaningless

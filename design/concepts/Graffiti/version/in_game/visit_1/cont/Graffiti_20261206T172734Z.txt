@@ -1,0 +1,5 @@
+site_ready_tribute_memorial PASS | mourns {'GrfMourn': 'GrfGone', 'GrfNoGrief': '-', 'GrfPartner': '-'}; GrfPartner and GrfLoved lovers=True opinion 65/65; rival opinion -31
+run_until_memorial_and_tribute PASS | after 12000 ticks: memorial 12546 GrfMourn painted Memorial@(77, 0, 115) (good) about GrfGone; tribute 11423 GrfPartner painted Tribute@(129, 0, 125) (poor) about GrfLoved
+memorial_eases_its_painters_grief FAIL | ExpectationFailed: GrfMourn painted '12546 GrfMourn painted Memorial@(77, 0, 115) (good) about GrfGone' but holds no RM_Graffiti_GriefEased: [{'def': 'RM_Graffiti_LeftMyMark', 'label': 'Left my mark', 'moodOffset': 1.0, 'isSocial': False, 'stage': 0}]
+tribute_warms_subject_and_rival_scoffs UNMEASURED | upstream failed -- this chain's state is meaningless
+control_no_dead_friend_no_memorial UNMEASURED | upstream failed -- this chain's state is meaningless

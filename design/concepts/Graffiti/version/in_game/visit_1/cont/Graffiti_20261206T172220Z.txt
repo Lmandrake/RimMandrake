@@ -1,0 +1,18 @@
+site_ready_settings PASS | None
+mark_painted_ideoligions_off PASS | {(121, 124): {'def': 'Tag_RollCall', 'craft': 'good', 'by': 'GrfSetA', 'about': 'GrfSetB', 'variant': '1', 'side': '0'}, (129, 124): {'def': 'Tag_RollCall', 'craft': 'normal', 'by': 'GrfSetB', 'about': '-', 'variant': '1', 'side': '0'}}
+marks_equal_after_reload FAIL | ExpectationFailed: mark fields (before, after) changed across the reload: {(121, 124): ({'def': 'Tag_RollCall', 'craft': 'good', 'by': 'GrfSetA', 'about': 'GrfSetB', 'variant': '1', 'side': '0'}, {'def': 'Tag_RollCall', 'craft': 'good', 'by': 'GrfSetA', 'about': 'GrfSetB', 'variant': '-1', 'side': '0'}), (129, 124): ({'def': 'Tag_RollCall', 'craft': 'normal', 'by': 'GrfSetB', 'about': '-', 'variant': '1', 'side': '0'}, {'def': 'Tag_RollCall', 'craft': 'normal', 'by': 'GrfSetB', 'about': '-', 'variant': '-1', 'side': '0'})}
+switch_socialMessagesEnabled_off_stops_it UNMEASURED | upstream failed -- this chain's state is meaningless
+control_socialMessagesEnabled_on_returns_it UNMEASURED | upstream failed -- this chain's state is meaningless
+switch_paintingEnabled_off_stops_it UNMEASURED | upstream failed -- this chain's state is meaningless
+control_paintingEnabled_on_returns_it UNMEASURED | upstream failed -- this chain's state is meaningless
+switch_viewerReactionEnabled_off_stops_it UNMEASURED | upstream failed -- this chain's state is meaningless
+control_viewerReactionEnabled_on_returns_it UNMEASURED | upstream failed -- this chain's state is meaningless
+switch_raidExitTaggingEnabled_off_stops_it UNMEASURED | upstream failed -- this chain's state is meaningless
+control_raidExitTaggingEnabled_on_returns_it UNMEASURED | upstream failed -- this chain's state is meaningless
+switch_autoCleanProtectionEnabled_off_stops_it UNMEASURED | upstream failed -- this chain's state is meaningless
+control_autoCleanProtectionEnabled_on_returns_it UNMEASURED | upstream failed -- this chain's state is meaningless
+switch_socialEnabled_off_stops_it UNMEASURED | upstream failed -- this chain's state is meaningless
+control_socialEnabled_on_returns_it UNMEASURED | upstream failed -- this chain's state is meaningless
+marks_variant_equal_after_reload UNMEASURED | upstream failed -- this chain's state is meaningless
+switch_breachBiasEnabled_off_stops_it UNMEASURED | upstream failed -- this chain's state is meaningless
+switch_raider_pressure_off_stops_it UNMEASURED | upstream failed -- this chain's state is meaningless

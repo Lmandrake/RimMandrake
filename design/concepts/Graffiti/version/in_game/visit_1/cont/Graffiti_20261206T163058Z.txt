@@ -1,0 +1,5 @@
+site_ready_wall_closeup PASS | lane (cell, side): [((119, 125), 0), ((123, 125), 0), ((127, 125), 0), ((131, 125), 0)]
+lane_marks_on_their_front_face PASS | marks=4;onWall=4;sides=4,0,0,0;mismatch=0
+control_no_wall_mark_on_floor_flagged PASS | (113, 0, 117) Stencil_Gear craft - beauty -5 by - about - variant -1 side -1 room beauty outdoors; COUNT 5 noWall 1 | Stencil_Gear:5
+control_edge_on_cell_gets_no_mark PASS | 3464 GrfEdge found no wall to paint at (137, 0, 117) (side 1, no face in view); POOL (137, 0, 117) pick none onFace False; POOL (119, 0, 125) pick RM_Graffiti_ThrowUp_A onFace True
+control_south_only_cell_holds_no_mark PASS | FARSIDE accepted True | sideBefore 0 | sideAfter 2 | ordered True | cell (120, 0, 124); READ mark none | markSide none | side 2 | pending False | job Wait_MaintainPosture | walls marks=1;onWall=0;sides=0,0,0,0;mismatch=0; 3688 Norris found no wall to paint at (120, 0, 124) (side 2, no face in view); POOL (120, 0, 124) pick none onFace False

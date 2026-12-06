@@ -1,0 +1,4 @@
+site_ready_wall_loss PASS | marks {'deconstruct': 'RM_Graffiti_Stencil_Gear21960', 'destroy': 'RM_Graffiti_Stencil_Gear21961', 'neighbour': 'RM_Graffiti_Stencil_Gear21962'}
+deconstructed_wall_takes_its_mark PASS | wall (121, 126) deconstructed by +540 ticks; its mark went with it
+destroyed_wall_takes_its_mark PASS | wall (125, 126) destroyed; its mark gone the same tick
+control_untouched_neighbour_keeps_its_mark PASS | neighbour mark RM_Graffiti_Stencil_Gear21962 stands under its wall (129, 126)

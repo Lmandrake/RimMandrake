@@ -1,0 +1,6 @@
+site_ready_own_fun PASS | joy GrfFun=0.20 GrfIdle=0.90, urge ['1.32', '1.32']
+own_fun_runs PASS | seen on RM_PaintGraffitiJob (ticks, joy): {} after 30000 ticks
+joy_paint_job_runs_and_joy_rises FAIL | ExpectationFailed: GrfFun (joy < 0.3) never seen on RM_PaintGraffitiJob in 30000 ticks: the joy giver was not chosen
+maker_thought_appears UNMEASURED | upstream failed -- this chain's state is meaningless
+idle_hand_tags_the_wall UNMEASURED | upstream failed -- this chain's state is meaningless
+control_painting_off_no_paint UNMEASURED | upstream failed -- this chain's state is meaningless

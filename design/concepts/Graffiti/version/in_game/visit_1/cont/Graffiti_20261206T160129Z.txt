@@ -1,0 +1,8 @@
+site_ready_temperament PASS | good excellent, bad poor
+viewers_pass_both_marks PASS | GrfNeat {'RM_Graffiti_FineArt': 0.75, 'RM_Graffiti_Mess': -3.0, 'RM_Graffiti_UglyMark': -1.0, 'RM_Graffiti_Amused': 0.85}; GrfPlain {'RM_Graffiti_FineArt': 1.5, 'RM_Graffiti_UglyMark': -1.0}; GrfPsycho {}; GrfSens {'RM_Graffiti_FineArt': 2.25, 'RM_Graffiti_UglyMark': -1.5, 'RM_Graffiti_Amused': 0.75}
+control_ordinary_offsets_equal_defs PASS | [('RM_Graffiti_FineArt', 1.5, 1.5), ('RM_Graffiti_UglyMark', -1.0, -1.0)]
+psychopath_feels_nothing PASS | None
+sensitive_larger_both_ways PASS | [('RM_Graffiti_FineArt', 2.25, 2.25), ('RM_Graffiti_UglyMark', -1.5, -1.5)]
+clean_freak_extra_debuff PASS | Mess -3.0; Ugly {'def': 'RM_Graffiti_UglyMark', 'label': 'Clumsy paint on the wall', 'moodOffset': -1.0, 'isSocial': False, 'stage': 0}
+clean_freak_cleaning_break PASS | mood margin -0.05; scrubbed ['RM_Graffiti_Tag_C18828'] in 500 ticks
+cleaning_break_open_only_to_clean_freaks PASS | BreakCanOccur {'GrfNeat': 'True', 'GrfPlain': 'False', 'GrfSens': 'False'}

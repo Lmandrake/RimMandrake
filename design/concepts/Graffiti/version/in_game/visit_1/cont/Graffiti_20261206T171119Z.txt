@@ -1,0 +1,5 @@
+site_ready_art_skill PASS | empty rooms {'ctl_a': -0.93333334, 'ctl_b': -0.93333334, 'high': -0.93333334, 'low': -0.93333334}; skill 2 awful, skill 16 excellent (rolls {'high': ['normal', 'excellent'], 'low': ['awful']})
+room_beauty_follows_skill PASS | skill 2 -0.93 -> -1.09; skill 16 -0.93 -> -0.72
+viewers_take_the_skill_signed_thought PASS | UglyMark -2.0; FineArt +1.5
+skilled_mockery_hurts_and_pleases FAIL | ExpectationFailed: the mockery's subject holds ['RM_Graffiti_FineArt', 'RM_Graffiti_ShruggedOff']; want RM_Graffiti_Humiliated and RM_Graffiti_FineArt together ((125, 0, 134) Mockery craft good beauty -6 by GrfMockArt about GrfMockSubj variant 1 side 0 room beauty outdoors)
+control_normal_craft_equal_beauty_no_thought UNMEASURED | upstream failed -- this chain's state is meaningless

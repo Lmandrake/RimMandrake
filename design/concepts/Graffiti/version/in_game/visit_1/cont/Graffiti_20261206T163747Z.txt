@@ -1,0 +1,5 @@
+site_ready_tribute_memorial PASS | mourns {'GrfMourn': 'GrfGone', 'GrfNoGrief': '-', 'GrfPartner': '-'}; GrfPartner and GrfLoved lovers=True opinion 35/35; rival opinion -61
+run_until_memorial_and_tribute PASS | after 11000 ticks: memorial 11151 GrfMourn painted Memorial@(147, 0, 123) (normal) about GrfGone; tribute 5882 GrfPartner painted Tribute@(123, 0, 125) (good) about GrfLoved
+memorial_eases_its_painters_grief PASS | 11151 GrfMourn painted Memorial@(147, 0, 123) (normal) about GrfGone; GriefEased +3.4
+tribute_warms_subject_and_rival_scoffs PASS | GrfLoved Honored +4.4; GrfSpite Scoffs   opinion of GrfPartner -6.6 Paints tributes to someone I can't stand (age 8550)
+control_no_dead_friend_no_memorial PASS | 3 forced picks by GrfNoGrief: ['RM_Graffiti_Tag_B', 'RM_Graffiti_ThrowUp_Wide', 'RM_Graffiti_CrossOut']; none a memorial

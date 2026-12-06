@@ -1,0 +1,5 @@
+site_ready_spree_corridor PASS | bare beauty -0.6666667 / control -0.6666667
+spree_marks_the_corridor PASS | 3 marks, kinds ['RM_Graffiti_Glyph_Bloodfeeding', 'RM_Graffiti_RudeLittleMan', 'RM_Graffiti_ThrowUp_B']; beauty -0.6666667 -> -1.0666667
+skilled_piece_raises_beauty PASS | RM_Graffiti_Paste_Gig at (128, 131); beauty -1.0666667 -> -0.95
+walker_holds_ugly_and_fine_thoughts PASS | walker thoughts {'RM_Graffiti_UglyMark': -1.0, 'RM_Graffiti_Amused': 0.85, 'RM_Graffiti_Uplifted': 0.75, 'RM_Graffiti_FineArt': 1.4}
+control_no_spree_only_the_piece FAIL | ExpectationFailed: control corridor: piece ('RM_Graffiti_ThrowUp_Wide17741', {'def': 'RM_Graffiti_ThrowUp_Wide', 'x': 125, 'z': 119}), 2 mark(s), beauty -0.6666667 -> -0.76666665 (after the walk -0.96666664); piece line (125, 0, 119) ThrowUp_Wide craft good beauty 3 by GrfAce about - variant 0 side 0 room beauty -0.97

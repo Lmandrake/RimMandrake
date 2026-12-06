@@ -1,0 +1,6 @@
+site_ready_mockery PASS | GrfMock of GrfMocked=-61; opinions of GrfMocked {'GrfMock': -61, 'GrfRival': -61, 'GrfPasser': 0, 'GrfPal': 70}
+control_plain_tag_no_opinion_change PASS | read ('Tag_RollCall', (122, 125), 'GrfMock', '-', 'None'); game opinion 0 -> 0 (not judged: chitchat moves it)
+mockery_names_its_subject PASS | (128, 0, 125) Mockery craft normal beauty 0 by GrfMock about GrfMocked variant 1 side 0 room beauty outdoors
+subject_hurt_and_thinks_less_of_painter PASS | Humiliated -8.0; opinion of GrfMock -30 Painted me on the wall (age 2250)
+rival_of_subject_enjoys_it PASS | Gleeful, EnjoyedIt +2.0
+control_neutral_viewer_not_amused PASS | neutral read it as LostFace

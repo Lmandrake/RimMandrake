@@ -1,0 +1,2 @@
+hostile_tag_thought PASS | A5 PASS: THOUGHT makerHostile True | worker True | mood True | viewerOn True | ownPlaced True | ownWorker False
+control_own_tag_no_hostile_thought PASS | THOUGHT makerHostile True | worker True | mood True | viewerOn True | ownPlaced True | ownWorker False

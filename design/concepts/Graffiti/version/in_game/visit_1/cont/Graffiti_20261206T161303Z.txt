@@ -1,0 +1,9 @@
+site_ready_reread_clock PASS | None
+first_read_in_sight PASS | first reads [(6968, 'GrfWalk', 'reads', 'Mockery', 121, 124), (7148, 'GrfWalk', 'reads', 'Tag_RollCall', 127, 124)]
+no_reread_same_day PASS | None
+reread_once_a_day_on PASS | AGED GrfWalk/121,124/60000 was 6968 now -53032 at 13601; reread at 13628
+control_unaged_mark_not_reread PASS | None
+opinion_changes_once PASS | opinions (age at first read -> now): {'GrfBrush Mocked a friend of mine on the wall': (150, 13050)}
+in_sight_viewer_gains_thought PASS | None
+same_room_viewer_gains_thought PASS | None
+control_walled_viewer_no_thought PASS | None

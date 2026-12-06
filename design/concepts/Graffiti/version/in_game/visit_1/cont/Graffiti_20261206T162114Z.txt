@@ -1,0 +1,9 @@
+site_ready_pressure_points_read PASS | None
+pressure_larger_names_A_and_beats_B PASS | A Fwobemursh {'standing': '3', 'factor': '1.5', 'pressured': 'True', 'returnIn': '-', 'returned': 'False', 'faction': 'Fwobemursh'}; points A 1500.0 (vanilla 1000.0) B 1000.0
+sooner_flip_mid_claim_returns_after_the_delay PASS | returnIn 600000, delay 600000
+pressure_larger_stays_with_one_scrubbed PASS | read {'standing': '1', 'factor': '1.5', 'pressured': 'True', 'returnIn': '-', 'returned': 'False', 'faction': 'Fwobemursh'} points 1500.0
+pressure_larger_gone_with_both_scrubbed PASS | A 1000.0 = B 1000.0; one lift message
+pressure_sooner_names_A_and_beats_B PASS | A Luku-Pog {'standing': '2', 'factor': '1.5', 'pressured': 'True', 'returnIn': '600000', 'returned': 'False', 'faction': 'Luku-Pog'}; points A 1000.0 (vanilla 1000.0) B 1000.0
+pressure_sooner_stays_with_one_scrubbed PASS | read {'standing': '1', 'factor': '1.5', 'pressured': 'True', 'returnIn': '599000', 'returned': 'False', 'faction': 'Luku-Pog'} points 1000.0
+pressure_sooner_gone_with_both_scrubbed PASS | A 1000.0 = B 1000.0; one lift message
+control_pressure_off_equal_raids PASS | switch off: 2 A marks, no letter, points 1000.0 = vanilla

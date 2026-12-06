@@ -1,0 +1,11 @@
+site_ready_answer_wall PASS | None
+pick_scrub_staged PASS | tries (nick, pick): [('GrfAnsSc0', 'Scrub')]
+scrub_job_completes PASS | 4016 GrfAnsSc0 scrubbed away GrfAnsP's mark. @(101, 0, 105) after 1500 ticks; because ('Mockery', (101, 105), 'GrfAnsP', 'GrfAnsSc0', 'Humiliated') -> 2477 GrfAnsSc0 means to Scrub against GrfAnsP
+pick_deface_staged PASS | tries (nick, pick): [('GrfAnsDe0', 'Scrub'), ('GrfAnsDe1', 'Scrub'), ('GrfAnsDe2', 'Confront'), ('GrfAnsDe3', 'Deface')]
+deface_job_completes FAIL | ExpectationFailed: GrfAnsDe3 picked Deface against GrfAnsP and 9000 ticks on it is not done (mark (107, 115): '(107, 0, 115) Mockery craft good beauty 3 by GrfAnsP about GrfAnsDe3 variant 3 side 0 room beauty outdoors'; its story ['17057 GrfAnsSc0 rereads Mockery@(107, 0, 115) by GrfAnsP about GrfAnsDe3 -> LostFace (maker False, subject False, of subject -8, neat 1)', '17282 Floater reads Mockery@(107, 0, 115) by GrfAnsP about GrfAnsDe3 -> LostFace (maker False, subject False, of subject 1, neat 0)', '17662 GrfAnsP rereads Mockery@(107, 0, 115) by GrfAnsP about GrfAnsDe3 -> None (maker True, subject False, of subject -69, neat 0)', '18382 GrfAnsP rereads Mockery@(107, 0, 115) by GrfAnsP about GrfAnsDe3 -> None (maker True, subject False, of subject -69, neat 0)', '19102 GrfAnsP rereads Mockery@(107, 0, 115) by GrfAnsP about GrfAnsDe3 -> None (maker True, subject False, of subject -69, ne
+pick_reply_staged UNMEASURED | upstream failed -- this chain's state is meaningless
+reply_job_completes UNMEASURED | upstream failed -- this chain's state is meaningless
+pick_confront_staged UNMEASURED | upstream failed -- this chain's state is meaningless
+confront_job_completes UNMEASURED | upstream failed -- this chain's state is meaningless
+painted_out_ends_in_confrontation UNMEASURED | upstream failed -- this chain's state is meaningless
+control_unoffending_mark_no_answer UNMEASURED | upstream failed -- this chain's state is meaningless
