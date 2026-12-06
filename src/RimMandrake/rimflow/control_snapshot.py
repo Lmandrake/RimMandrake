@@ -222,7 +222,7 @@ def push(p=None, *, host=REMOTE_HOST, remote_path=DEFAULT_REMOTE_PATH, runner=No
         cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", host, remote_cmd]
         run_fn = subprocess.run if runner is None else runner
         try:
-            # budget: danger=hung ssh holds snapshot push; ends no work: next minute sends again (SEND_DEADLINE_S = 30s)
+            # budget: danger=hung ssh holds snapshot push; ends no work: next minute sends again (SEND_DEADLINE_S above)
             res = run_fn(cmd, input=raw, capture_output=True, timeout=deadline_s)
         except subprocess.TimeoutExpired:
             rec = {"verdict": "UNMEASURED", "cause": f"ssh push timed out after {deadline_s}s",

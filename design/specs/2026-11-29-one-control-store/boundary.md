@@ -256,7 +256,8 @@ Group 3 (his answer to decision 2: all three groups):
   that a stop on Archmagi forbade (his answer to decision 3). Evidence: the copy is sent each minute, so 180 s is three
   missed sends; one SSH call from Archmagi to SteveDesktop took 0.43 to 2.05 s [MEASURED, `02m-remeasure.md`]. A shorter
   age stops SteveDesktop on one slow send. A delegated choice.
-- **snapshot-send-deadline.** 30 s for one send. A hang guard: at least 10 times the longest measured SSH call (2.05 s).
+- **snapshot-send-deadline.** 300 s for one send (`SEND_DEADLINE_S`). A hang guard: at least 10 times the longest
+  measured SSH call (29.98 s on 2026-12-04, with SteveDesktop at load 20).
   When it stops a send, the send is UNMEASURED and the next minute sends again.
 - **store-lock-wait.** 3 s, as `control.connect` today. A hang guard. When it stops a read, the read is
   `SettingUnreadable` (a stop), never a default.
