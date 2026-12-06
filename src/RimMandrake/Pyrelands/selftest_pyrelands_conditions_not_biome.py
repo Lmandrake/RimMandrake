@@ -36,21 +36,21 @@ TRAITS_PATCH = os.path.join(HERE, "Patches", "RM_Pyrelands_BiomeTraits.xml")
 SETTINGS = "RM_PyrelandsMod.cs"
 TRAITS = "RM_PyrelandsBiomeTraits"
 
-# Each mechanic of rows code 2-12 -> (its file, its own switch). The switch names come from RM_PyrelandsSettings (read, not
-# guessed); the three new ones are the names VERSION.json mod_settings asks for (herd thirst, the step away from fire, the
-# meal before fire duty).
+# Each kept Pyrelands mechanic of rows code 2-12 -> (its file, its own switch).
+# In 0.3.0, wind-carried fire, loose ash dusting/accumulation, fire sense and meal-before-fire-duty moved to Ignition.
 SWITCHES = [
     ("ashwallow dive from fire (code 2)", "RM_JobGiver_BurrowOnFire.cs", "burrowOnFireEnabled"),
     ("the burn line (code 3)", "MapComponent_BurnLine.cs", "burnLineEnabled"),
-    ("wind carries fire (code 3)", "MapComponent_BurnLine.cs", "windCarriesFireEnabled"),
-    ("fire ecology: ash dusting (code 4)", "FireEcologyHook.cs", "ashDustingEnabled"),
     ("fire ecology: scorch-fruit (code 4)", "FireEcologyHook.cs", "scorchFruitEnabled"),
-    ("ash fall buries the ground (code 5)", "PyrelandsAshSand.cs", "ashfallAccumulationEnabled"),
     ("herd thirst (code 7)", "PyrelandsHerdThirst.cs", "herdThirstEnabled"),
-    ("the step away from fire (code 8)", "PyrelandsFireSense.cs", "fireSenseEnabled"),
-    ("the meal before fire duty (code 9)", "ThinkNode_ConditionalPyrelandsColonist.cs", "mealBeforeFireDutyEnabled"),
     ("the mod (code 10)", "PyrelandsMechanicsGate.cs", "pyrelandsEnabled"),
 ]
+# Files listed in the 2026-11-21 conversion list that were retired in Pyrelands 0.3.0 when their mechanics moved to Ignition.
+RETIRED_TO_IGNITION = {
+    "PyrelandsAshSand.cs",
+    "PyrelandsFireSense.cs",
+    "ThinkNode_ConditionalPyrelandsColonist.cs",
+}
 # Biome data rows: the file and the trait it must read off RM_PyrelandsBiomeTraits.
 DATA = [
     ("ordinary rain falls black (code 6, weather data)", "PyrelandsNoOrdinaryRain.cs", "ordinaryRainFallsBlack"),
@@ -123,6 +123,10 @@ def check(d):
         errs.append("conversion list rows code 2-12 name %d Source files, expected the 11 of 2026-11-21" % len(rows))
     for f in rows:
         cases += 1
+        if f in RETIRED_TO_IGNITION:
+            if f in cs:
+                errs.append("gates: retired handoff file %s is still in Source" % f)
+            continue
         if f not in cs:
             errs.append("gates: row file %s is not in Source" % f)
             continue
@@ -212,21 +216,20 @@ def mutate(d, f, old, new, kind="cs"):
 
 
 MUTANTS = [
-    ("ash dusting requires the native plant trait", "FireEcologyHook.cs",
-     "if (RM_PyrelandsSettings.ashDustingEnabled && map.sandGrid != null)",
-     "if (RM_PyrelandsSettings.ashDustingEnabled && map.sandGrid != null && "
-     "RM_PyrelandsBiomeTraits.NativeFirePlants(map.Biome))", "cs"),
+    ("burn stamp requires the native plant trait", "FireEcologyHook.cs",
+     "if (RM_FireEcoKernel.BurnStampMay(PyrelandsMechanicsGate.On, RM_PyrelandsSettings.freshBurnBonusEnabled,",
+     "if (RM_PyrelandsBiomeTraits.NativeFirePlants(map.Biome) && RM_FireEcoKernel.BurnStampMay(PyrelandsMechanicsGate.On, RM_PyrelandsSettings.freshBurnBonusEnabled,", "cs"),
     ("an IsPyrelandsMap gate put back in RM_JobGiver_BurrowOnFire", "RM_JobGiver_BurrowOnFire.cs",
      "return FireIsNear(pawn, map, ext.detectionRadius);",
      "if (!burnLine.IsPyrelandsMap) return false;\n            return FireIsNear(pawn, map, ext.detectionRadius);", "cs"),
-    ("a biome defName compare in the fire sense", "PyrelandsFireSense.cs", "RM_PyrelandsSettings.fireSenseEnabled",
-     "RM_PyrelandsSettings.fireSenseEnabled && map.Biome.defName == \"RM_Pyrelands\"", "cs"),
+    ("a biome defName compare in herd thirst", "PyrelandsHerdThirst.cs", "RM_PyrelandsSettings.herdThirstEnabled",
+     "RM_PyrelandsSettings.herdThirstEnabled && map.Biome.defName == \"RM_Pyrelands\"", "cs"),
     ("a mechanic switch defaulting false (herd thirst)", SETTINGS, "public static bool herdThirstEnabled = true;",
      "public static bool herdThirstEnabled = false;", "cs"),
-    ("a mechanic switch Scribe'd default false (meal before fire duty)", SETTINGS,
-     "Scribe_Values.Look(ref mealBeforeFireDutyEnabled, \"mealBeforeFireDutyEnabled\", true)",
-     "Scribe_Values.Look(ref mealBeforeFireDutyEnabled, \"mealBeforeFireDutyEnabled\", false)", "cs"),
-    ("the step-away switch never read", "PyrelandsFireSense.cs", "RM_PyrelandsSettings.fireSenseEnabled", "true", "cs"),
+    ("a mechanic switch Scribe'd default false (burrow on fire)", SETTINGS,
+     "Scribe_Values.Look(ref burrowOnFireEnabled, \"burrowOnFireEnabled\", true)",
+     "Scribe_Values.Look(ref burrowOnFireEnabled, \"burrowOnFireEnabled\", false)", "cs"),
+    ("the herd-thirst switch never read", "PyrelandsHerdThirst.cs", "RM_PyrelandsSettings.herdThirstEnabled", "true", "cs"),
     ("a crossBiome field put back", SETTINGS, "public static bool herdThirstEnabled = true;",
      "public static bool herdThirstEnabled = true;\n        public static bool crossBiomeEnabled = false;", "cs"),
     ("the shell's per-biome Enabled(key) put back", "PyrelandsMechanicsGate.cs", "On => RM_PyrelandsSettings.pyrelandsEnabled;",
@@ -234,9 +237,9 @@ MUTANTS = [
     ("the no-ordinary-rain postfix back on a biome-name list", "PyrelandsNoOrdinaryRain.cs",
      "RM_PyrelandsBiomeTraits.OrdinaryRainFallsBlack(___map.Biome)",
      "Array.IndexOf(PyrelandsTuning.PyrelandsBiomeDefNames, ___map.Biome.defName) >= 0", "cs"),
-    ("a mechanic switch label names the biome (the step away from fire)", SETTINGS,
-     'list.CheckboxLabeled("People step away from fire", ref fireSenseEnabled,',
-     'list.CheckboxLabeled("People step away from fire in the Pyrelands", ref fireSenseEnabled,', "cs"),
+    ("a mechanic switch label names the biome (herd thirst)", SETTINGS,
+     'list.CheckboxLabeled("Herds reach the water one at a time", ref herdThirstEnabled,',
+     'list.CheckboxLabeled("Pyrelands herds reach the water one at a time", ref herdThirstEnabled,', "cs"),
     ("a mechanic switch's kit name names the biome (herd thirst)", SETTINGS,
      '.Name("herdThirstEnabled", "Herds reach the water one at a time")',
      '.Name("herdThirstEnabled", "Pyrelands herds reach the water one at a time")', "cs"),

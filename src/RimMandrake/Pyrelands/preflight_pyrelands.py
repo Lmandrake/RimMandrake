@@ -71,9 +71,7 @@ DLCS = ("ludeon.rimworld.royalty", "ludeon.rimworld.ideology", "ludeon.rimworld.
 # ashfallRateMultiplier 1, scorchFruitMapCap 40.
 DEFAULTS = {
     "pyrelandsEnabled": True,
-    "ashDustingEnabled": True, "ashDustingChance": 0.004,
     "scorchFruitEnabled": True, "scorchFruitChance": 0.05, "scorchFruitMapCap": 40,
-    "ashfallAccumulationEnabled": True, "ashfallRateMultiplier": 1.0,
     "biomeGenerationEnabled": False, "wildPlantAllowlistEnabled": True,
     "plantGrowthStagesEnabled": True, "scorchedRuinsEnabled": True,
     "burnLineEnabled": True, "fireHawkSpreadEnabled": True, "fireHawkSightingLetterEnabled": True,
@@ -81,12 +79,11 @@ DEFAULTS = {
     "fireClockEnabled": True,
     "burrowOnFireEnabled": True, "burrowDomeOnHeatHit": True,
     "ullaiEnabled": True, "ullaiHerdSizeMultiplier": 1.0, "furnaceBeastGiant": True,
-    "herdThirstEnabled": True, "fireSenseEnabled": True, "mealBeforeFireDutyEnabled": True,
-    "sandShovelEnabled": True, "sandShovelYieldMultiplier": 1.0, "sprayerFoamsPathEnabled": True,
+    "herdThirstEnabled": True,
+    "sandShovelEnabled": True, "sandShovelYieldMultiplier": 1.0,
     "ashWaterFertilityEnabled": True, "ashDryFertility": 0.7, "ashWateredFertility": 1.4, "ashNaturalWaterRadius": 2,
     "freshBurnBonusEnabled": True, "freshBurnBonus": 0.5, "freshBurnDays": 6.0,
-    "blackRainWaterHours": 24, "blackRainDousingEnabled": True, "blackRainDousing": 40.0, "windCarriesFireEnabled": True,
-    "firePacePercent": 200,   # RM_BurnKernel.FirePacePercentDefault (bar fire_catches_and_runs; 100 = 0.1.0)
+    "blackRainWaterHours": 24, "blackRainDousingEnabled": True, "blackRainDousing": 40.0,
     "smokeWeatherEnabled": True, "smokeWeatherFrequency": 1.0,   # bar pyre_smoke_weather_chokes (1 = the shipped table weight)
     "ambientAshEnabled": True, "ambientAshShare": 1.0, "ambientAshHeavy": False, "wildPlantRegrowDaysOverride": 0.0,
 }

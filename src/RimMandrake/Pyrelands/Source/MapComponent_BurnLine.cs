@@ -67,83 +67,7 @@ namespace RimMandrake.Pyrelands
         /// why a clock and a reseed are two different mechanisms.</summary>
         private readonly PyrelandsFireFront fireFront;
 
-        // The wind carries the fire (RM_BurnKernel, "the wind carries the fire"). One prevailing wind per map, the bearing it
-        // blows TOWARD: set by the edge yesterday's fire came from, else from the map's id, and held for good, so every burn
-        // line walks the same way. Saved. carriedFires: the fires already carried on (each lights one
-        // cell, once); saved, so a reload does not carry a fire twice.
-        private float windBearing = -1f;
-        private HashSet<int> carriedFires = new HashSet<int>();
-
-        /// <summary>The bearing the map's wind blows toward, in degrees (0 = north, clockwise).</summary>
-        public float WindBearing
-        {
-            get
-            {
-                if (windBearing < 0f)
-                {
-                    windBearing = Mathf.Abs(Gen.HashCombineInt(map.uniqueID, 7741)) % 360;
-                }
-                return windBearing;
-            }
-        }
-
-        internal void SetWindFromScar(int edge)
-        {
-            windBearing = RM_BurnKernel.WindFromScarEdge(edge);
-        }
-
-        /// <summary>Does the wind carry fire on this map now? Mechanics on, the burn line on, its own switch on: on any map, whatever
-        /// its biome (bar mechanics_switch_plain_no_biome); the condition is a fire for the wind to carry.</summary>
-        public bool WindCarries => PyrelandsMechanicsGate.On && RM_PyrelandsSettings.burnLineEnabled
-            && RM_PyrelandsSettings.windCarriesFireEnabled;
-
-        internal bool WasCarried(Fire fire) => carriedFires.Contains(fire.thingIDNumber);
-
-        internal void MarkCarried(Fire fire)
-        {
-            if (carriedFires.Count > 100000) carriedFires.Clear();   // pruned to the live fires at every save; bound it between saves
-            carriedFires.Add(fire.thingIDNumber);
-            int n = map.cellIndices.NumGridCells;
-            if (carriedAt == null || carriedAt.Length != n)
-            {
-                carriedAt = new int[n];
-                for (int i = 0; i < n; i++) carriedAt[i] = -1;
-            }
-            if (fire.Position.InBounds(map)) carriedAt[map.cellIndices.CellToIndex(fire.Position)] = Find.TickManager.TicksGame;
-        }
-
-        // RIMMANDRAKE_WIDEN_PYRE_FIRE_TRAILS_RUN_AS_RULER_STRAIGHT_LANES: the tick each cell's fire was carried on, so the gap heal
-        // knows where this line burned without the ash field's stamp (which keeps none with freshBurnBonusEnabled off). Unsaved:
-        // after a load the heal reads live fires and stamps only until the line has walked on a row.
-        private int[] carriedAt;
-
-        /// <summary>The tick a fire on this cell was last carried on, -1 when none this session.</summary>
-        internal int CarriedAt(IntVec3 c)
-        {
-            if (carriedAt == null || carriedAt.Length != map.cellIndices.NumGridCells || !c.InBounds(map)) return -1;
-            return carriedAt[map.cellIndices.CellToIndex(c)];
-        }
-
-        /// <summary>Test probe (jawa/static_call): "wind=;carries=;carried=;fires=" for the current map.</summary>
-        public static string ProbeWind()
-        {
-            MapComponent_BurnLine c = For(Find.CurrentMap);
-            if (c == null) return "error=no burn-line component on the current map";
-            return string.Format(System.Globalization.CultureInfo.InvariantCulture, "wind={0:0.0};carries={1};carried={2};fires={3}",
-                c.WindBearing, c.WindCarries, c.carriedFires.Count, c.fireCount);
-        }
-
-        /// <summary>Test drive only (jawa/static_call): point the current map's wind, so a staged scene knows which way its fire
-        /// walks. Returns the bearing set, -1 with no component.</summary>
-        public static int SetWindForTest(int bearingDeg)
-        {
-            MapComponent_BurnLine c = For(Find.CurrentMap);
-            if (c == null) return -1;
-            c.windBearing = ((bearingDeg % 360) + 360) % 360;
-            return (int)c.windBearing;
-        }
-
-                public MapComponent_BurnLine(Map map) : base(map)
+        public MapComponent_BurnLine(Map map) : base(map)
         {
             fireFront = new PyrelandsFireFront(map);
         }
@@ -285,19 +209,6 @@ namespace RimMandrake.Pyrelands
             {
                 burnHistTicks = new List<int>();
                 burnHistCells = new List<IntVec3>();
-            }
-            Scribe_Values.Look(ref windBearing, "windBearing", -1f);
-            List<int> carried = null;
-            if (Scribe.mode == LoadSaveMode.Saving)
-            {
-                var live = new List<int>();
-                foreach (Thing f in map.listerThings.ThingsOfDef(ThingDefOf.Fire)) live.Add(f.thingIDNumber);
-                carried = RM_BurnKernel.CarriedStillBurning(carriedFires, live);
-            }
-            Scribe_Collections.Look(ref carried, "carriedFires", LookMode.Value);
-            if (Scribe.mode == LoadSaveMode.LoadingVars)
-            {
-                carriedFires = carried != null ? new HashSet<int>(carried) : new HashSet<int>();
             }
             fireFront.ExposeData();
         }
@@ -512,8 +423,9 @@ namespace RimMandrake.Pyrelands
                 return;
             }
             List<Thing> fires = map.listerThings.ThingsOfDef(ThingDefOf.Fire);
-            bool windOn = WindCarries;
-            float windX = Mathf.Sin(WindBearing * Mathf.Deg2Rad), windZ = Mathf.Cos(WindBearing * Mathf.Deg2Rad);
+            RimMandrake.Ignition.WindSample w = PyrelandsIgnitionBridge.WeatherWind(map);
+            bool windOn = !w.IsCalm && w.Strength > 0.0;
+            float windX = (float)w.Vx, windZ = (float)w.Vy;
             int nearest = int.MaxValue;
             IntVec3 nearestFire = IntVec3.Invalid;
             IntVec3 nearestHome = IntVec3.Invalid;
@@ -669,13 +581,7 @@ namespace RimMandrake.Pyrelands
                 return false;
             }
 
-            // One way to light the burn: where the wind carries fire, the smoulder is a short line across the wind (a single
-            // cell would walk off as a single strand, not the burn line).
-            if (WindCarries)
-            {
-                return fireFront.IgniteSmoulderLine(cell) > 0;
-            }
-            return FireUtility.TryStartFireIn(cell, map, PyrelandsTuning.SmoulderFireSize, null);
+            return PyrelandsIgnitionBridge.SubmitAnimalFireAttempt(map, cell, PyrelandsTuning.SmoulderFireSize, "pyrelands_standing_burn", null);
         }
 
         /// <summary>Where the BIOME may light — as opposed to where a raider or a

@@ -9,17 +9,15 @@
   </supportedVersions>
   <description>Adds the Pyrelands: a hot savanna that burns on a cycle of its own, with the plants, weather and creatures that live by the fire.
 
-The fire. Ember grass is back on a burn within days and dries to tinder soon after, so the fuel bed is always ready. A grass fire here walks the map with its own burn intelligence instead of flaring up and dying like an ordinary fire, and the burn never fully goes out: if a Pyrelands map goes long enough with no fire at all, a smoulder relights in open grass, far from anything you have built. Ground that burns turns to deep ash, poor while dry and rich once watered (beside water, on a riverbank, or during and after black rain), and a fresh burn feeds the ground with a fertility bonus that fades over a few days.
+The fire. Ember grass is back on a burn within days and dries to tinder soon after, so the fuel bed is always ready. The Burn arrives from upwind on Ignition's fire, and the burn never fully goes out: if a Pyrelands map goes long enough with no fire at all, a smoulder relights in open grass, far from anything you have built. Ground that burns turns to deep ash, poor while dry and rich once watered (beside water, on a riverbank, or during and after black rain), and a fresh burn feeds the ground with a fertility bonus that fades over a few days.
 
-The weather. Fine ash drifts through the air like snow even on clear days. Ash fall and cinderfall bank loose ash across the map, and cinderfall brings lightning with it. The only rain is black rain: a short, filthy downpour that puts fires out, washes the loose ash away and waters the ash beneath, so a burn it falls on grows faster still.
+The weather. Fine ash drifts through the air like snow even on clear days. Ash fall and cinderfall bank Ignition's ash across the map, and cinderfall brings lightning with it. Choking smoke rolls as its own weather with visible smoke banks. The only rain is black rain: a short, filthy downpour that puts fires out, washes ash away and waters the ash beneath, so a burn it falls on grows faster still.
 
-Behind the fire, some solace. A scorch-fruit pod appears only where flame has just cracked one open and rots within a day, so the harvest happens during the burn or not at all. A firefoam sprayer lets you decide where the next burn stops. Pyrelands sand can be shovelled for glass sand, leaving gravel behind, so every sand patch is a finite deposit.
+Behind the fire, some solace. A scorch-fruit pod appears only where flame has just cracked one open and rots within a day, so the harvest happens during the burn or not at all. Pyrelands sand can be shovelled for glass sand, leaving gravel behind, so every sand patch is a finite deposit.
 
 The creatures. The fire-hawk carries a live ember away to start a new burn. The giant furnace-beast warms the ground around it, banks heat in the burn and smoulders the bed it lies in. Ullai herds drift to wherever it burned a couple of days ago. The ashwallow goes to ground ahead of a fire front and curls into its dome when struck by heat. The emberscythe mantis, sytheclaw, barbslinger with its tail spikes, venomous flamefang and fire wasp round out the cast.
 
-Self-contained: the biome, its terrains, plants, weather, creatures and fire mechanics all ship here, with no other mod required. Placing the Pyrelands on newly generated worlds is an unsupported switch in Mod Settings, off by default. Every mechanic has its own switch in Mod Settings, including whether the Pyrelands can appear on new worlds at all.
-
-Requires Harmony and all five RimWorld expansions.
+Requires RimMandrake: Ignition, Harmony and all five RimWorld expansions. Placing the Pyrelands on newly generated worlds is an unsupported switch in Mod Settings, off by default. Every mechanic has its own switch in Mod Settings; fire spread, wind, ash, smoke, fire sense and the firefoam sprayer are controlled in Ignition's Mod Settings.
 </description>
   <modDependencies>
     <li>
@@ -51,10 +49,15 @@ Requires Harmony and all five RimWorld expansions.
       <displayName>Harmony</displayName>
       <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl>
     </li>
+    <li>
+      <packageId>mandrake.rm.ignition</packageId>
+      <displayName>RimMandrake: Ignition</displayName>
+    </li>
   </modDependencies>
   <loadAfter>
     <li>brrainz.harmony</li>
     <li>Ludeon.RimWorld</li>
+    <li>mandrake.rm.ignition</li>
       <!-- Added DIRTY_CODE_REVIEW_STANDING_LOOP_1 wave 81: MayRequire target(s) with no loadAfter declaration -->
     <li>ludeon.rimworld.anomaly</li>
     <li>ludeon.rimworld.odyssey</li>

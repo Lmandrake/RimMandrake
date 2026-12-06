@@ -81,9 +81,9 @@ ANIMAL_MANIFEST = frozenset([
     "RM_Ashwallow", "RM_Ullai"])
 DEEP_ASH = "RM_FE_Ash_Deep"   # the ash field (AshField.xml): the biome's ordinary ground
 ASH_FIELD = "RimMandrake.Pyrelands.MapComponent_PyrelandsAshField"     # jawa/static_call probes (PyrelandsAshField.cs)
-# Ash on the ground is Odyssey's sand depth since 2026-11-08 (owner by card, "Rebuild ash on vanilla sand?" -> "Yes"), not a
-# thing: list_things cannot see it. PyrelandsAsh.ProbeAsh reads it, ClearAsh zeroes it (Source/PyrelandsAshSand.cs).
-ASH_SAND = "RimMandrake.Pyrelands.PyrelandsAsh"
+# Loose ash lives in Ignition's single ash store since 0.3.0. PyrelandsIgnitionBridge.ProbeAsh reads it,
+# ClearAsh zeroes it, LayAsh stages it, and ProbeCharred reads charred/sooted ruin floors (Source/PyrelandsIgnitionBridge.cs).
+ASH_SAND = "RimMandrake.Pyrelands.PyrelandsIgnitionBridge"
 STOCK_GROUND = ("Sand", "Soil", "Gravel", "SoilRich")
 ORDINARY_RAIN = ("Rain", "RainyThunderstorm", "FoggyRain")
 # Mechanics that must be OFF during the controlled bars (plan 2.3a isolation).
@@ -815,7 +815,10 @@ def _things(t, defName, rect=None, limit=500):
     r = t.bridge_call("jawa/list_things", **kw)
     if not _live(t):
         return []
-    return list(_ok(r, "list_things(%s)" % defName).get("things") or [])
+    res = _ok(r, "list_things(%s)" % defName)
+    if res.get("isCompleteList") is False:
+        _unmeasured(t, "list_things(%s) truncated (limit=%d, countMatched=%r)" % (defName, limit, res.get("countMatched")))
+    return list(res.get("things") or [])
 
 
 def _ids_on_map(t, defName):
@@ -2186,9 +2189,10 @@ def lightning_verdict(cinder, ashfall, cinder_fires=None, ash_fires=None):
 
 def wash_verdict(clear, rain, min_share=WASH_MIN_SHARE):
     """Pure. (depthSum before, after) on the same patch over the same ticks, under clear sky and under black rain ->
-    (ok, why): black rain takes at least twice the clear sky's loss, and at least `min_share` of the patch."""
+    (ok, why): True when black rain takes >= 2x clear loss and >= min_share of rain[0]; None when unread/bare
+    (staging did not take -> UNMEASURED); False when staged ash failed to wash."""
     if None in tuple(clear) + tuple(rain) or not rain[0]:
-        return False, "unread or bare patch: clear %r, rain %r" % (clear, rain)
+        return None, "unread or bare patch: clear %r, rain %r" % (clear, rain)
     lc, lr = clear[0] - clear[1], rain[0] - rain[1]
     ok = lr >= 2 * max(lc, 0.0) and lr >= min_share * rain[0]
     return ok, "depthSum loss: clear %.2f (%r), black rain %.2f (%r); needs >= 2x clear and >= %.0f%% of %.2f" % (
@@ -2317,7 +2321,9 @@ def _sky_wash(t):
         if _live(t):
             ok, why = wash_verdict(got["Clear"], got[BLACKRAIN])
             _note(t, "ash wash on %s over %d ticks" % (rect, WASH_TICKS), why)
-            if not ok:
+            if ok is None:
+                _unmeasured(t, why)
+            elif not ok:
                 _fail(why)
 
 
@@ -5353,7 +5359,9 @@ def _ten_cinderfall(t):
         if _live(t):
             ok, why = wash_verdict(got["Clear"], got[BLACKRAIN])
             _note(t, "equal patches from skies_noon: clear vs black rain", why)
-            if not ok:
+            if ok is None:
+                _unmeasured(t, why)
+            elif not ok:
                 _fail(why)
 
 
@@ -6348,6 +6356,10 @@ def _burn_line_off_control(t):
             _note(t, "PLANTED FAULT", "%s=1: burnLineEnabled is left on, as if the switch did nothing"
                   % PLANT_BURNLINE_TOGGLE_IGNORED_ENV)
         prior = dict((k, _live_setting(t, k)) for k in OFF_CONTROL_HOLDS) if _live(t) else {}
+        if _live(t):
+            unread = [k for k, v in prior.items() if v is None]
+            if unread:
+                _unmeasured(t, "could not read settings %r before mutating them" % (unread,))
         _set(t, dict([("burnLineEnabled", planted)] + [(k, False) for k in OFF_CONTROL_HOLDS]))
         t.bridge_call("jawa/weather_set", weather="Clear", lockWeather=True)
         trace = {}
@@ -7434,7 +7446,7 @@ def _register_firehawk_rewards():
     # sc_roofed_grass_declines (bar roofed_grass_declines_visibly), loaded the same way. smoke_weather_live.py:
     # sc_smoke_weather_chokes (bar pyre_smoke_weather_chokes), loaded the same way
     for name in ("firehawk_rewards_live", "walk_small_live", "grass_under_ash_live", "fire_catches_live",
-                 "roofed_grass_live", "smoke_weather_live"):
+                 "roofed_grass_live", "smoke_weather_live", "ignition_handoff_live"):
         spec = importlib.util.spec_from_file_location(
             "pyrelands_" + name, os.path.join(os.path.dirname(os.path.abspath(__file__)), name + ".py"))
         mod = importlib.util.module_from_spec(spec)

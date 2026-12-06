@@ -36,7 +36,7 @@
   <WeatherDef>
     <defName>RM_FE_Weather_Smoke</defName>
     <label>choking smoke</label>
-    <description>Thick brown smoke rolling in from a burn somewhere beyond the map. It dims the sun, hides the far side of the map and catches in the throat: anyone who breathes it in the open for long starts to cough and slow down. A roof keeps it out. It carries no water and puts out no fire.</description>
+    <description>Thick brown smoke rolling in from a burn somewhere beyond the map. It dims the sun, hides the far side of the map and catches in the throat: anyone who breathes it in the open for long starts to cough and slow down. A closed clean room keeps it out, and a gas mask helps. It carries no water and puts out no fire.</description>
     <durationRange>10000~30000</durationRange>
     <favorability>Bad</favorability>
     <isBad>true</isBad>
@@ -46,6 +46,12 @@
     <rainRate>0</rainRate>
     <snowRate>0</snowRate>
     <sandRate>0</sandRate>
+    <modExtensions>
+      <li Class="RimMandrake.Ignition.RM_IgnitionWeatherSmoke" MayRequire="mandrake.rm.ignition">
+        <amount>0.65</amount>
+        <spacing>18</spacing>
+      </li>
+    </modExtensions>
     <windSpeedFactor>0.6</windSpeedFactor>
     <maxGlow>0.75</maxGlow>
     <preventSkygaze>true</preventSkygaze>

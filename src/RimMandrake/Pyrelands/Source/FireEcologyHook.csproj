@@ -48,21 +48,19 @@
     <HarmonyDll>C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\Current\Assemblies\0Harmony.dll</HarmonyDll>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(IgnitionDll)' == ''">
+    <IgnitionDll>$(MSBuildThisFileDirectory)..\..\Ignition\Assemblies\RimMandrakeIgnition.dll</IgnitionDll>
+  </PropertyGroup>
+
   <ItemGroup>
     <Compile Include="FireEcologyHook.cs" />
+    <Compile Include="PyrelandsIgnitionBridge.cs" />
     <Compile Include="JobGiver_RUT_FireHawkSeekBurn.cs" />
     <Compile Include="MapComponent_RM_FireHawkFuel.cs" />
     <Compile Include="CompWithersUnderRoof.cs" />
-    <Compile Include="ThinkNode_ConditionalPyrelandsColonist.cs" />
-    <Compile Include="PyrelandsFireSense.cs" />
-    <Compile Include="PyrelandsFoamPath.cs" />
     <Compile Include="PyrelandsWetRoots.cs" />
     <Compile Include="PyrelandsNoOrdinaryRain.cs" />
     <Compile Include="PyrelandsWeatherOverlays.cs" />
-    <Compile Include="PyrelandsSmokeWeather.cs" />
-    <Compile Include="PyrelandsAshCover.cs" />
-    <Compile Include="PyrelandsAshDust.cs" />
-    <Compile Include="PyrelandsAshSand.cs" />
     <Compile Include="PyrelandsHerdThirst.cs" />
     <Compile Include="PyrelandsForeignArrivals.cs" />
     <Compile Include="GenStep_PyrelandsFireCast.cs" />
@@ -74,7 +72,6 @@
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitMasters.cs" Link="Shared\SettingsKitMasters.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitMastersDrawer.cs" Link="Shared\SettingsKitMastersDrawer.cs" />
     <Compile Include="RM_PyrelandsDensityEnforcer.cs" />
-    <Compile Include="RM_FirefoamAimProof.cs" />
     <Compile Include="WildPlantAllowlist.cs" />
     <!-- PYRELANDS_RM_MOD_BUILD_1 §6 — absorbed from
          mandrake.rut.pyrelandsmechanics; the campaign-specific remainder
@@ -114,7 +111,6 @@
     <Compile Include="Kernel\RM_FireEcoKernel.cs" />
     <Compile Include="Kernel\RM_FireHawkKernel.cs" />
     <Compile Include="Kernel\RM_FireHawkRewardsKernel.cs" />
-    <Compile Include="Kernel\RM_FoamPathKernel.cs" />
     <Compile Include="Kernel\RM_RoofWitherKernel.cs" />
   </ItemGroup>
 
@@ -123,6 +119,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Reference Include="RimMandrakeIgnition">
+      <HintPath>$(IgnitionDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="Assembly-CSharp">
       <HintPath>$(RimWorldManaged)\Assembly-CSharp.dll</HintPath>
       <Private>false</Private>

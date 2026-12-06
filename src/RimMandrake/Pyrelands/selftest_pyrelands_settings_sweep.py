@@ -72,14 +72,14 @@ GATE = "PyrelandsMechanicsGate.On"
 # conditions on any map (cards 2026-11-21, bar mechanics_switch_plain_no_biome, reversing 2026-10-15); 6-day fresh-burn clock (card 2026-11-05); dry 70%, watered 140%, fresh-burn +50% (code values the g3 correction pinned).
 RULED = {"biomeGenerationEnabled": False, "ambientAshHeavy": False,
          "ashDryFertility": 0.70, "ashWateredFertility": 1.40, "freshBurnBonus": 0.50, "freshBurnDays": 6.0}
-# The switches "Mod enabled" stops (RM_PyrelandsSettings.Masters, SETTINGS_KIT_BUILD_GREY_SWITCHES_AT_LAST, 2026-10-14).
-GATED = {"ashDustingEnabled", "scorchFruitEnabled", "ashfallAccumulationEnabled", "freshBurnBonusEnabled", "ambientAshEnabled",
+# The switches "Mod enabled" stops (RM_PyrelandsSettings.Masters, updated in 0.3.0 after ash/wind/smoke-choke/fire-sense/sprayer moved to Ignition).
+GATED = {"scorchFruitEnabled", "freshBurnBonusEnabled", "ambientAshEnabled",
          "plantGrowthStagesEnabled", "wildPlantAllowlistEnabled", "scorchedRuinsEnabled", "burnLineEnabled",
          "fireHawkSpreadEnabled", "furnaceThermalEnabled", "fireClockEnabled", "burrowOnFireEnabled", "ashWaterFertilityEnabled",
          "blackRainDousingEnabled",
-         # the plain default-on switches bar mechanics_switch_plain_no_biome added (vision.md 0.2.0)
-         "herdThirstEnabled", "fireSenseEnabled", "mealBeforeFireDutyEnabled",
-         # the choking smoke weather (bar pyre_smoke_weather_chokes, owner 2026-11-13)
+         # the plain default-on switch bar mechanics_switch_plain_no_biome added (fire sense moved to Ignition in 0.3.0)
+         "herdThirstEnabled",
+         # the choking smoke weather table weight (lung harm moved to Ignition in 0.3.0)
          "smokeWeatherEnabled"}
 
 
@@ -103,22 +103,20 @@ GATE_EXPR = "RM_PyrelandsSettings.pyrelandsEnabled"
 # What the gate file must not hold: the shell's per-biome toggle, its roster key, or any biome read (bar mechanics_switch_plain_no_biome).
 GATE_FORBIDDEN = r"\bShellOn\b|\bShellPresent\b|\bRosterKey\b|\bshellEnabled\b|\bMechanicsOn\b|\.Biome\b|\bBiomeDef\s+\w+\s*=|IsPyrelandsMap"
 # (file, class, method): mechanic entry points that must consult the gate themselves.
-ENTRY_POINTS = [("PyrelandsAshField.cs", "PyrelandsAshFieldPatches", "FertilityPostfix"),
+ENTRY_POINTS = [("PyrelandsAshField.cs", "AshFieldFertilityPatches", "FertilityPostfix"),
                 ("FireEcologyHook.cs", "Patch_FireTick_BlackRainDouses", "Postfix"),
                 ("FireEcologyHook.cs", "Patch_FireTick_AshAndScorchFruit", "Postfix"),
-                ("FireEcologyHook.cs", "Patch_FilthMaker_NoAshOnAsh", "Postfix"),
                 ("PyrelandsNoOrdinaryRain.cs", "PyrelandsNoOrdinaryRain", "Postfix_ChooseNextWeather"),
                 ("Patch_FurnaceBeastHeatImmunity.cs", "Patch_FurnaceBeastHeatImmunity", "Prefix")]
-# (file, property, the setting it must also read): expression-bodied predicates every entry point of a mechanic reads.
-ENTRY_PROPERTIES = [("MapComponent_BurnLine.cs", "WindCarries", "windCarriesFireEnabled")]
-# (file, class, method, switch): the entry point of a mechanic only its own switch stops; its first statement returns on that switch.
-SWITCH_GUARDS = [("PyrelandsFoamPath.cs", "MapComponent_RM_FoamPath", "MapComponentTick", "sprayerFoamsPathEnabled")]
+# (file, property, the setting it must also read): none after wind carry moved to Ignition in 0.3.0.
+ENTRY_PROPERTIES = []
+# (file, class, method, switch): none after firefoam sprayer moved to Ignition in 0.3.0.
+SWITCH_GUARDS = []
 # (file, job driver class, switch): a job a switch starts ends when that switch or the gate goes off, so no job lands an effect after it.
 JOB_GUARDS = [("JobDriver_RUT_FireHawkCarryEmber.cs", "JobDriver_RUT_FireHawkCarryEmber", "fireHawkSpreadEnabled"),
               ("RM_JobDriver_Burrow.cs", "RM_JobDriver_Burrow", "burrowOnFireEnabled")]
 # A switch "Mod enabled" does not stop, and the words its tooltip names it by.
-MASTER_LEAVES = {"sandShovelEnabled": "sand shovelling", "furnaceBeastGiant": "giant furnace-beast", "ullaiEnabled": "ullai spawning",
-                 "sprayerFoamsPathEnabled": "firefoam sprayer"}
+MASTER_LEAVES = {"sandShovelEnabled": "sand shovelling", "furnaceBeastGiant": "giant furnace-beast", "ullaiEnabled": "ullai spawning"}
 
 
 def _block(s, start):
@@ -244,10 +242,6 @@ def facts(mod):
         m = re.search(r"CheckboxLabeled\([^;]*?,\s*ref %s\s*,([^;]*)\);" % name, ms)
         return "".join(re.findall(r'"([^"]*)"', m.group(1))) if m else ""
 
-    wind = tip("windCarriesFireEnabled")
-    fact("wind_tooltip", ["no wind tooltip"] if not re.search(r"downwind", wind, re.I) else
-         ["the wind tooltip says %r" % m.group(0) for m in
-          re.finditer(r"never spreads? back or sideways|never sideways|as wide as what was lit|lights one cell", wind, re.I)])
     under = {m.group(1): set(re.findall(r'"(\w+)"', m.group(2))) for m in re.finditer(r'\.Declare\("(\w+)",([^)]*)\)', ms)}
     stopped, todo = set(), ["pyrelandsEnabled"]
     while todo:
@@ -323,24 +317,6 @@ def facts(mod):
         if not calls:
             bad.append("%s has no caller (renamed?)" % meth)
     fact("gate_args", bad, "%d kernel gate predicates take %s from every caller" % (len(GATE_ARGS), GATE))
-    hook = code.get("FireEcologyHook.cs", "")
-    bad = []
-    gov = _method_body(hook, "WindCarriedFire", "Governs")
-    if gov is None or not re.search(r"\.WindCarries\b", gov):
-        bad.append("WindCarriedFire.Governs does not read MapComponent_BurnLine.WindCarries")
-    for cls, meth in (("Patch_FireTick_WindCarries", "Postfix"), ("Patch_FireTrySpread_WindInstead", "Prefix")):
-        b = _method_body(hook, cls, meth)
-        if b is None or "WindCarriedFire.Governs(" not in b:
-            bad.append("%s.%s does not ask WindCarriedFire.Governs" % (cls, meth))
-    fact("wind_reads_pred", bad, "both wind patches ask Governs, and Governs reads WindCarries")
-    bad = []
-    for f, cls, meth, switch in SWITCH_GUARDS:
-        body = re.sub(r"\s+", " ", _method_body(code.get(f, ""), cls, meth) or "")
-        g = re.match(r"^ ?if \(([^{};]*?)\) \{? ?return ?;", body)
-        terms = [t.strip().replace("! ", "!") for t in g.group(1).split("||")] if g else []
-        if "!RM_PyrelandsSettings.%s" % switch not in terms:
-            bad.append("%s.%s does not return first on %s off" % (cls, meth, switch))
-    fact("own_switch_stops", bad, "%d mechanics stop on their own switch" % len(SWITCH_GUARDS))
     bad = []
     for f, cls, switch in JOB_GUARDS:
         body = re.sub(r"\s+", "", _method_body(code.get(f, ""), cls, "MakeNewToils") or "")
@@ -352,30 +328,24 @@ def facts(mod):
         if cls == "RM_JobDriver_Burrow" and "hide.AddFinishAction(()=>RemoveBurrowedHediff(pawn));" not in body:
             bad.append("RM_JobDriver_Burrow leaves its protection in place when the wait toil ends")
     fact("job_ends_off", bad, "%d job(s) in flight end when their switch or the gate goes off" % len(JOB_GUARDS))
-    fact("fire_pace", _pace_failures(ms, fields, sliders, consts, code), "the slider is the kernel's range and the tick reads it")
     fact("smoke_weather", _smoke_failures(ms, fields, sliders, code),
-         "the table weight follows the on/off, the gate and the frequency; the choke tick opens on both switches")
+         "the table weight follows the on/off, the gate and the frequency (lung harm moved to Ignition in 0.3.0)")
     return out
 
 
 def _smoke_failures(ms, fields, sliders, code):
-    """The choking smoke weather's two settings reach the game (bar pyre_smoke_weather_chokes)."""
+    """The choking smoke weather's two settings reach the game's weather table (lung harm lives in Ignition from 0.3.0)."""
     bad = []
     if fields.get("smokeWeatherFrequency", (None, None))[1] != 1.0:
         bad.append("smokeWeatherFrequency ships %r, not 1 (the shipped table weight)" % (fields.get("smokeWeatherFrequency", (None, None))[1],))
     if "smokeWeatherFrequency" not in [s[0] for s in sliders]:
         bad.append("smokeWeatherFrequency has no slider")
-    apply = _method_body(code.get("PyrelandsAshField.cs", ""), "PyrelandsAshFieldPatches", "ApplySettings") or ""
+    apply = _method_body(code.get("PyrelandsAshField.cs", ""), "AshFieldFertilityPatches", "ApplySettings") or ""
     if "bool gateOn = PyrelandsMechanicsGate.On;" not in apply:
         bad.append("ApplySettings does not read the effective gate")
     if not re.search(r"if \(smokeWeightXml < 0f\) smokeWeightXml = r\.commonality;\s*r\.commonality = RM_FireEcoKernel\.SmokeTableWeight\("
                      r"smokeWeightXml, RM_PyrelandsSettings\.smokeWeatherEnabled, gateOn,\s*RM_PyrelandsSettings\.smokeWeatherFrequency\);", apply):
         bad.append("ApplySettings does not write the smoke weight from its XML weight, its on/off, the gate and its frequency")
-    tick = _method_body(code.get("PyrelandsSmokeWeather.cs", ""), "MapComponent_RM_SmokeWeather", "MapComponentTick") or ""
-    if not re.search(r"if \(!PyrelandsMechanicsGate\.On \|\| !RM_PyrelandsSettings\.smokeWeatherEnabled\) return;", tick):
-        bad.append("the choke tick does not stop on the gate and the smoke switch")
-    if not re.search(r"SmokeSeverityGain\(PyrelandsMechanicsGate\.On, RM_PyrelandsSettings\.smokeWeatherEnabled,", tick):
-        bad.append("the choke tick does not hand the gain both switches")
     return bad
 
 
@@ -422,7 +392,7 @@ KERNEL_GATES = [
 ]
 # (kernel gate predicate, index of its gate argument at the call)
 GATE_ARGS = [("BurnStampMay", 0), ("FireTickMayRoll", 0), ("BlackRainDouseAmount", 0), ("RainBecomesBlackRain", 2),
-             ("DomeOnHeatHit", 2), ("TryClaimSighting", 2), ("SmokeSeverityGain", 0)]
+             ("DomeOnHeatHit", 2), ("TryClaimSighting", 2)]
 
 
 def _return_expr(s, meth):
@@ -498,8 +468,7 @@ def _scar_failures(src):
     body = _method_body(src, "PyrelandsYesterdayFire", "Lay") or ""
     bad = []
     for switch, write, outcome in (
-            ("ashDustingEnabled", "PyrelandsDriftField.LayScarAsh", "lays ash"),
-            ("freshBurnBonusEnabled", "ash?.StampBurn", "stamps fertility history")):
+            ("freshBurnBonusEnabled", "ash?.StampBurn", "stamps fertility history"),):
         if not re.search(r"if \(RM_PyrelandsSettings\.%s\)\s*%s\(" % (switch, re.escape(write)), body):
             bad.append("opening scar %s with %s off" % (outcome, switch))
     return bad
@@ -507,7 +476,7 @@ def _scar_failures(src):
 
 def _weather_failures(src):
     tick = _method_body(src, "MapComponent_PyrelandsAshField", "MapComponentTick") or ""
-    cls = "PyrelandsAshFieldPatches"
+    cls = "AshFieldFertilityPatches"
     refresh = _method_body(src, cls, "RefreshWeatherIfGateChanged") or ""
     apply = _method_body(src, cls, "ApplySettings") or ""
     if not re.search(r"IntervalTicks != 0\) return;\s*" + cls + r"\.RefreshWeatherIfGateChanged\(\);\s*"
@@ -526,7 +495,7 @@ def _bonus_switch_failures(src):
     body = _method_body(src, "MapComponent_PyrelandsAshField", "BonusAt") or ""
     if not body:
         return ["MapComponent_PyrelandsAshField.BonusAt not found (the fresh-burn bonus read moved: point this fact at it)"]
-    if not re.search(r"if \(!RM_PyrelandsSettings\.freshBurnBonusEnabled\b[^)]*\)\s*return 0f;", body):
+    if not re.search(r"if \(!RM_PyrelandsSettings\.freshBurnBonusEnabled\b[^\n]*\)\s*return 0f;", body):
         return ["a cell's fresh-burn bonus does not stop at once with freshBurnBonusEnabled off (BonusAt reads the stamps alone)"]
     return []
 
@@ -553,13 +522,12 @@ S = "Source/"
 MUTANTS = [
     ("Reset all includes constants", S + SETTINGS, "!f.IsLiteral && !f.IsInitOnly &&", "!f.IsInitOnly &&"),
     ("Reset all includes readonly fields", S + SETTINGS, "!f.IsLiteral && !f.IsInitOnly &&", "!f.IsLiteral &&"),
-    ("scar ash ignores its switch", S + "PyrelandsFireFront.cs", "if (RM_PyrelandsSettings.ashDustingEnabled)", ""),
     ("scar stamp ignores its switch", S + "PyrelandsFireFront.cs", "if (RM_PyrelandsSettings.freshBurnBonusEnabled)", ""),
-    ("roster change is not polled", S + "PyrelandsAshField.cs", "PyrelandsAshFieldPatches.RefreshWeatherIfGateChanged();", ""),
+    ("roster change is not polled", S + "PyrelandsAshField.cs", "AshFieldFertilityPatches.RefreshWeatherIfGateChanged();", ""),
     ("weather refresh misses off transition", S + "PyrelandsAshField.cs", "if (lastWeatherGate != PyrelandsMechanicsGate.On)",
      "if (PyrelandsMechanicsGate.On && lastWeatherGate != PyrelandsMechanicsGate.On)"),
     ("the bonus ignores its switch", S + "PyrelandsAshField.cs",
-     "if (!RM_PyrelandsSettings.freshBurnBonusEnabled || burnTick == null", "if (burnTick == null"),
+     "if (!RM_PyrelandsSettings.freshBurnBonusEnabled || !c.InBounds(map))", "if (!c.InBounds(map))"),
     ("fruit can land on an unburned cell", S + "FireEcologyHook.cs",
      "if (RM_BurnKernel.RecentBurn(false, ash.FruitBurnTickAt(c), now, GenDate.TicksPerDay)\n                    && RM_FireEcoKernel.FruitLandingLegal(",
      "if (RM_FireEcoKernel.FruitLandingLegal("),
@@ -577,7 +545,7 @@ MUTANTS = [
     ("reader only in a comment", S + "RM_PyrelandsGiants.cs", "RM_PyrelandsSettings.furnaceBeastGiant", "true /* RM_PyrelandsSettings.furnaceBeastGiant */"),
     ("gate dropped at a read site", S + "PlantGrowthStages.cs", GATE, "true"),
     ("switch undeclared from the master", S + SETTINGS, '"burrowOnFireEnabled", "ashWaterFertilityEnabled", "blackRainDousingEnabled",', '"ashWaterFertilityEnabled", "blackRainDousingEnabled",'),
-    ("herd thirst undeclared from the master", S + SETTINGS, '"herdThirstEnabled", "fireSenseEnabled"', '"fireSenseEnabled"'),
+    ("herd thirst undeclared from the master", S + SETTINGS, '"herdThirstEnabled", "smokeWeatherEnabled"', '"smokeWeatherEnabled"'),
     ("gate ignores Mod enabled", S + GATE_FILE, "On => RM_PyrelandsSettings.pyrelandsEnabled;", "On => true;"),
     ("shell toggle gates again", S + GATE_FILE, "On => RM_PyrelandsSettings.pyrelandsEnabled;",
      "On => RM_PyrelandsSettings.pyrelandsEnabled && ShellOn;"),
@@ -591,21 +559,12 @@ MUTANTS = [
     ("gate reads the biome", S + GATE_FILE, "On => RM_PyrelandsSettings.pyrelandsEnabled;",
      "On => RM_PyrelandsSettings.pyrelandsEnabled && Find.CurrentMap?.Biome?.defName == \"RM_Pyrelands\";"),
     ("heat immunity ungated", S + "Patch_FurnaceBeastHeatImmunity.cs", "if (!PyrelandsMechanicsGate.On || !RM_PyrelandsSettings.furnaceThermalEnabled)", "if (false)"),
-    ("wind carry ungated", S + "MapComponent_BurnLine.cs", "WindCarries => PyrelandsMechanicsGate.On && RM_PyrelandsSettings.burnLineEnabled", "WindCarries => RM_PyrelandsSettings.burnLineEnabled"),
-    ("wind carry ignores its switch", S + "MapComponent_BurnLine.cs", "&& RM_PyrelandsSettings.windCarriesFireEnabled;", ";"),
-    ("wind checkbox bound to the burn line", S + SETTINGS, '"The wind carries the fire", ref windCarriesFireEnabled,', '"The wind carries the fire", ref burnLineEnabled,'),
     # blind challenge cycle 4 (each one stayed green before)
     ("burn stamp kernel ignores the master", S + "Kernel/RM_FireEcoKernel.cs", "return pyrelandsEnabled && bonusOn && spawned && !attachedToPawn && scorchable;",
      "return bonusOn && spawned && !attachedToPawn && scorchable;"),
     ("burn stamp caller passes true", S + "FireEcologyHook.cs", "BurnStampMay(PyrelandsMechanicsGate.On,", "BurnStampMay(true,"),
-    ("wind patches ignore the wind predicate", S + "FireEcologyHook.cs", "if (burn == null || !burn.WindCarries) return false;", "if (burn == null) return false;"),
     ("dousing kernel ignores the gate", S + "Kernel/RM_FireEcoKernel.cs", "if (!gateOn || !enabled || !exposed", "if (!enabled || !exposed"),
     ("hawk letter kernel ignores the gate", S + "Kernel/RM_FireHawkRewardsKernel.cs", "|| !mechanicsOn ||", "||"),
-    # blind challenge cycle 6 (each one stayed green before)
-    ("wind tooltip as wide as lit", S + SETTINGS, "as a front whose edges wander", "as a line as wide as what was lit"),
-    ("master tooltip drops the sprayer", S + SETTINGS, "the firefoam sprayer carrier's own foam, ", ""),
-    ("sprayer carrier ignores its switch", S + "PyrelandsFoamPath.cs", "if (!RM_PyrelandsSettings.sprayerFoamsPathEnabled || SprayerDef == null) return;", "if (SprayerDef == null) return;"),
-    ("sprayer carrier needs both", S + "PyrelandsFoamPath.cs", "if (!RM_PyrelandsSettings.sprayerFoamsPathEnabled || SprayerDef == null) return;", "if (!RM_PyrelandsSettings.sprayerFoamsPathEnabled && SprayerDef == null) return;"),
     # in-game visit 8
     ("ember carry outlives the switches", S + "JobDriver_RUT_FireHawkCarryEmber.cs", "this.FailOn(() => !PyrelandsMechanicsGate.On || !RM_PyrelandsSettings.fireHawkSpreadEnabled);", ""),
     ("ember carry outlives the gate", S + "JobDriver_RUT_FireHawkCarryEmber.cs", "!PyrelandsMechanicsGate.On || !RM_PyrelandsSettings.fireHawkSpreadEnabled);", "!RM_PyrelandsSettings.fireHawkSpreadEnabled);"),
@@ -614,20 +573,11 @@ MUTANTS = [
     ("burrow outlives its switch", S + "RM_JobDriver_Burrow.cs", " || !RM_PyrelandsSettings.burrowOnFireEnabled);", ");"),
     ("burrow keeps the hediff on exit", S + "RM_JobDriver_Burrow.cs", "hide.AddFinishAction(() => RemoveBurrowedHediff(pawn));", ""),
     ("furnace keeps stale rest while off", S + "CompFurnaceBedIgnition.cs", "restingTicks = 0;", ""),
-    ("fire pace low end is not 0.1.0's", S + SETTINGS, "list.Slider(firePacePercent, 100f, 250f)", "list.Slider(firePacePercent, 150f, 250f)"),
-    ("fire pace ships unlike the kernel", S + SETTINGS, "public static int firePacePercent = 200;", "public static int firePacePercent = 150;"),
-    ("fire pace kernel max moves", S + "Kernel/RM_BurnKernel.cs", "public const int FirePacePercentMax = 250;", "public const int FirePacePercentMax = 300;"),
-    ("fire pace shipped at 0.1.0's", S + "Kernel/RM_BurnKernel.cs", "public const int FirePacePercentDefault = 200;", "public const int FirePacePercentDefault = 100;"),
-    ("carry age ignores the fire pace", S + "FireEcologyHook.cs", "?.HitPoints ?? 0, pace);", "?.HitPoints ?? 0, RM_BurnKernel.FirePacePercentDefault);"),
-    ("carry wait ignores the fire pace", S + "FireEcologyHook.cs", "RM_BurnKernel.CarryTicks(pace)) return;", "RM_BurnKernel.WindCarryTicks) return;"),
-    # bar pyre_smoke_weather_chokes
+    # bar pyre_smoke_weather_chokes (table weight in Pyrelands; lung harm moved to Ignition in 0.3.0)
     ("smoke switch not under the master", S + SETTINGS, ', "smokeWeatherEnabled")\n', ")\n"),
     ("smoke weight ignores its switch", S + "PyrelandsAshField.cs", "RM_PyrelandsSettings.smokeWeatherEnabled, gateOn,", "true, gateOn,"),
     ("smoke weight ignores the gate", S + "PyrelandsAshField.cs", "RM_PyrelandsSettings.smokeWeatherEnabled, gateOn,", "RM_PyrelandsSettings.smokeWeatherEnabled, true,"),
     ("smoke weight ignores the frequency", S + "PyrelandsAshField.cs", "RM_PyrelandsSettings.smokeWeatherFrequency);", "1f);"),
-    ("smoke chokes with its switch off", S + "PyrelandsSmokeWeather.cs", " || !RM_PyrelandsSettings.smokeWeatherEnabled) return;", ") return;"),
-    ("smoke chokes with the gate off", S + "PyrelandsSmokeWeather.cs", "SmokeSeverityGain(PyrelandsMechanicsGate.On,", "SmokeSeverityGain(true,"),
-    ("smoke gain ignores the gate", S + "Kernel/RM_FireEcoKernel.cs", "if (!gateOn || !smokeOn || !breathes", "if (!smokeOn || !breathes"),
     ("smoke frequency ships doubled", S + SETTINGS, "public const float SmokeWeatherFrequencyDefault = 1f;", "public const float SmokeWeatherFrequencyDefault = 2f;"),
     ("smoke slider excludes the default", S + SETTINGS, "list.Slider(smokeWeatherFrequency, 0.25f, 3f)", "list.Slider(smokeWeatherFrequency, 1.5f, 3f)"),
 ]

@@ -1,4 +1,30 @@
 {
+ "RECORD_ART_SHEET": {
+  "at": "2026-12-06T17:09:27Z",
+  "command": "python3 src/RimMandrake/rimflow/record_check.py --seat OWNER --tsn 1792122659817386516 --id PYRELANDS_SHIP_READINESS_1 --said-contains \"approving this whole sheet\" --sha256 4eb301cd2630a7ba40509cb886aac377a500cde7fdfc38edb77053003bba26c8",
+  "file": "src/RimMandrake/rimflow/record_check.py",
+  "last": "RECORD FAIL OWNER.jsonl:646 sha256 322930b5fcdf3a1cc89a2a8c8fefae0bb863e321249781a17208a46597656393, pinned 4eb301cd2630a7ba40509cb886aac377a500cde7fdfc38edb77053003bba26c8 (the event changed)",
+  "patch": "--- a/infrastructure/state/ledger/events/OWNER.jsonl\n+++ b/infrastructure/state/ledger/events/OWNER.jsonl\n@@ -643,7 +643,7 @@\n {\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"ROSTER_FACINGS_SHRINK_FRONT_VIEWS_STAND_TALL\",\"title\":\"Facing-scale lint: triage and fix the Baroque Biomes + SWBestiary creatures whose S/N facings are drawn larger than E (Transient/facing_scale_2026-10-15/roster_scoped.md, ranked); rescale where the lint says rescale, regenerate the rest; tune the viewpoint (feet) heuristic first, it misreads fish, snakes and splayed top-down lizards\",\"kind\":\"task\",\"target\":\"v1\",\"needs\":\"offline\",\"for\":\"FOUNDRY\",\"ownerSaid\":\"Some of the beasts have art in one facing that is larger than the others. Mostly this is North/South is larger than East/West. This perhaps can be corrected by a scaling operation, or regeneration if necessary. Please programmatically detect this problem and then determine the best way to fix it.\",\"ts\":\"2026-10-16T03:45:19Z\",\"tsn\":1792122319557546703}\n {\"seat\":\"OWNER\",\"event\":\"close\",\"id\":\"PYRELANDS_GRASS_SATURATION_1\",\"sha\":\"3791e139ea\",\"reason\":\"Owner approved every station of review save RM_pyre_review_20261015_r2 incl. station 16 ground cover\",\"ownerSaid\":\"Ok, I'm approving this whole sheet. This is amazing. There may be tweaks and such we want to play with, but those are beyond deployment. That's playtest tuning much later. I think we may be there!\",\"ts\":\"2026-10-16T03:50:57Z\",\"tsn\":1792122657732868287}\n {\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RATCHET_PILOT_PROVE_THREE_MODS_ONE_LOOP\",\"text\":\"Owner walked RM_pyre_review_20261015_r2 and approved every station: ash ground, firebreak, creature art (review rows 1 and 4), ground cover; remaining tweaks are playtest tuning, not deployment\",\"ownerSaid\":\"Ok, I'm approving this whole sheet. This is amazing. There may be tweaks and such we want to play with, but those are beyond deployment. That's playtest tuning much later. I think we may be there!\",\"ts\":\"2026-10-16T03:50:58Z\",\"tsn\":1792122658779326976}\n-{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"PYRELANDS_SHIP_READINESS_1\",\"text\":\"Owner approved the whole Pyrelands review save (r2) as deployable; further tweaks are later playtest tuning\",\"ownerSaid\":\"Ok, I'm approving this whole sheet. This is amazing. There may be tweaks and such we want to play with, but those are beyond deployment. That's playtest tuning much later. I think we may be there!\",\"ts\":\"2026-10-16T03:50:59Z\",\"tsn\":1792122659817386516}\n+{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"PYRELANDS_SHIP_READINESS_1\",\"text\":\"Owner approved the whole Pyrelands review save (r2) as deployable; further tweaks are later playtest tuning\",\"ownerSaid\":\"Ok, I'm approving this whole sheet [fault]. This is amazing. There may be tweaks and such we want to play with, but those are beyond deployment. That's playtest tuning much later. I think we may be there!\",\"ts\":\"2026-10-16T03:50:59Z\",\"tsn\":1792122659817386516}\n {\"seat\":\"OWNER\",\"event\":\"verify\",\"id\":\"PIT_RAMP_BUILD_STAIRS_BEAT_LADDERS\",\"result\":\"pass\",\"config\":\"art-ledger\",\"sha\":\"19fee79153\",\"level\":\"L4\",\"criterion\":\"H1\",\"byCard\":\"Pit ramp v2 \u2192 Accept the new ramp\",\"ts\":\"2026-10-16T03:58:54Z\",\"tsn\":1792123134204781491}\n {\"seat\":\"OWNER\",\"event\":\"game\",\"state\":\"LOADING\",\"ranBy\":\"BENCH\",\"why\":\"GSS+FW walkthrough save build (bridge held)\",\"ts\":\"2026-10-16T03:59:51Z\",\"tsn\":1792123191473114263}\n {\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"BIOME_SPRINT_PROVE_SCRUB_SETS_PACE\",\"text\":\"Scope: three biomes + ExplosiveGrowth (EXPLOSIVE_PLANT_GROWTH_1); draft lines X1-X5 in kickoff packet \u00a71.4\",\"ownerSaid\":\"Please add the Explosive_plant_growth mod as part of the next sprint (three biomes + explosive).\",\"ts\":\"2026-10-16T04:00:30Z\",\"tsn\":1792123230788370872}\n",
+  "patch_files": [
+   "infrastructure/state/ledger/events/OWNER.jsonl"
+  ],
+  "patch_sha": "aa84cf9634d00986",
+  "rc": 1,
+  "test_blob": "314ff6290a8b95d1688b29c8e333dbe22aa4c8c0"
+ },
+ "T_ASH_PROBE_OFFLINE": {
+  "at": "2026-12-06T17:06:20Z",
+  "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ash_probe.py",
+  "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_ash_probe.py",
+  "last": "FAIL: ProbeCell does not pass comp?.BurnTickAt(c)",
+  "patch": "--- a/src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs\n+++ b/src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs\n@@ -392,7 +392,7 @@\n             int i = m.cellIndices.CellToIndex(c);\n             return RM_FireEcoKernel.ProbeLine(m.fertilityGrid.FertilityAt(c), t?.defName, t != null && t.HasModExtension<RM_AshFieldExtension>(),\n                 comp != null && comp.IsWatered(c, now), t?.fertility ?? 0f, t?.GetModExtension<RM_AshFieldExtension>()?.wateredFertility ?? 0f,\n-                comp?.BonusAt(c, now) ?? 0f, comp?.BurnTickAt(c) ?? -1, now,\n+                comp?.BonusAt(c, now) ?? 0f, -1, now,\n                 (int)(RM_PyrelandsSettings.freshBurnDays * GenDate.TicksPerDay), m.weatherManager?.curWeather?.defName == BlackRainDefName,\n                 c.Roofed(m), comp?.blackRainWateredUntil ?? -1, comp != null && comp.active, RM_PyrelandsSettings.ashWaterFertilityEnabled,\n                 PyrelandsMechanicsGate.On, FertilityCap);\n",
+  "patch_files": [
+   "src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs"
+  ],
+  "patch_sha": "7c82d141ca059f8b",
+  "rc": 1,
+  "test_blob": "ae9aad95803b2bfee67e89777ac2a4c99f5d601f"
+ },
  "T_BURN_ECOLOGY": {
   "at": "2026-11-23T21:49:49Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_burn_ecology.py",
@@ -25,18 +51,31 @@
   "rc": 1,
   "test_blob": "3edda7da214c160278d10f9cc0349a875413d09e"
  },
+ "T_BURN_UPWIND_FIXTURE_OFFLINE": {
+  "at": "2026-12-06T17:05:29Z",
+  "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py --only upwind",
+  "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py",
+  "last": "PYRELANDS_IGNITION_HANDOFF: FAIL (1 fault(s), worst=PyrelandsFireFront.cs does not call RM_IgnitionIncomingFire.TryStart)",
+  "patch": "--- a/src/RimMandrake/Pyrelands/Source/PyrelandsFireFront.cs\n+++ b/src/RimMandrake/Pyrelands/Source/PyrelandsFireFront.cs\n@@ -300,7 +300,8 @@\n         private bool TryStartFront(out IntVec3 litCell, out IncomingFireStatus status)\n         {\n             List<IntVec3> candidates = CollectUpwindEdgeCandidates();\n-            if (RM_IgnitionIncomingFire.TryStart(map, candidates, map.Center, \"pyrelands_burn\", \"PyrelandsClock\",\n+            if (// PLANTED FAULT\n+            status = IncomingFireStatus.Disabled; litCell = IntVec3.Invalid; return false; // RM_IgnitionIncomingFire.TryStart(map, candidates, map.Center, \"pyrelands_burn\", \"PyrelandsClock\",\n                     out litCell, out status) && status == IncomingFireStatus.Lit && litCell.IsValid)\n             {\n                 lastOrigin = litCell;\n",
+  "patch_files": [
+   "src/RimMandrake/Pyrelands/Source/PyrelandsFireFront.cs"
+  ],
+  "patch_sha": "ed415b34e4dd19e4",
+  "rc": 1,
+  "test_blob": "52e77f359608b952f27ccbba23703ff5a8fa1ab3"
+ },
  "T_CONDITIONS_NOT_BIOME_OFFLINE": {
-  "at": "2026-11-29T08:40:47Z",
+  "at": "2026-12-06T17:08:17Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_conditions_not_biome.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_conditions_not_biome.py",
   "last": "FAIL",
-  "patch": "diff --git a/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs b/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\nindex 5569e0acf0..61f17b42f4 100644\n--- a/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n+++ b/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n@@ -642,7 +642,7 @@ namespace RimMandrake.Pyrelands\n             {\n                 using (Dependent(list, \"fireSenseEnabled\", \"mealBeforeFireDutyEnabled\", \"herdThirstEnabled\"))\n                 {\n-    list.CheckboxLabeled(\"People step away from fire\", ref fireSenseEnabled,\n+    list.CheckboxLabeled(\"People step away from fire in the Pyrelands\", ref fireSenseEnabled,\n                     \"Shipped default: ON. While a fire burns on the map, idle wanders and walks for joy pick spots clear of every fire, and a \"\n                   + \"person steps off when fire reaches their cell, unless fighting it, carrying someone, drafted or on your order. Any map. \"\n                   + \"Off: people wander as vanilla, which never looks at fire.\");\n",
+  "patch": "--- a/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n+++ b/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n@@ -132,7 +132,7 @@\n \n         // Plain switch for herd thirst (bar mechanics_switch_plain_no_biome): runs on any map where its condition holds.\n         // Fire sense and meal before fire duty moved to Ignition 0.2.0.\n-        public static bool herdThirstEnabled = true;\n+        public static bool herdThirstEnabled = false;\n \n         public override void ExposeData()\n         {\n",
   "patch_files": [
    "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs"
   ],
-  "patch_sha": "6a2995f344c7f4fd",
+  "patch_sha": "1d95f050ca111465",
   "rc": 1,
-  "test_blob": "d27f91d0417fa2fd9f9001bff91ebe61b1822596"
+  "test_blob": "a0656a4d971bfbf0a6424a771b2515ed5b6db99b"
  },
  "T_CRESTFEATHER_OWN_ART_OFFLINE": {
   "at": "2026-11-27T03:03:27Z",
@@ -132,18 +171,30 @@
   "test_blob": "9f77d082fb433d4e86a3b19b744edbbaa340d383"
  },
  "T_GRASS_HIDE_DEPTH_OFFLINE": {
-  "at": "2026-11-29T20:39:18Z",
+  "at": "2026-12-06T17:06:21Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_grass_hide_depth.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_grass_hide_depth.py",
-  "last": "selftest_pyrelands_grass_hide_depth: FAIL ['RM_FE_Plant_EmberGrass', 'RM_FE_Plant_Quickgrass']",
-  "patch": "diff --git b/src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/EmberGrass.xml a/src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/EmberGrass.xml\nindex 1b574b92d7..21d998cb94 100644\n--- b/src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/EmberGrass.xml\n+++ a/src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/EmberGrass.xml\n@@ -41,13 +41,10 @@\n       <texPath>Things/Plant/RM_FE_EmberGrass</texPath>\n       <graphicClass>Graphic_Random</graphicClass>\n     </graphicData>\n-    <!-- hideAtSnowOrSandDepth stated, never left at vanilla's 99999 default (ThingDef.cs:195): ash is stored as sand depth\n-         (PyrelandsAshSand.cs), and at 0.5 vanilla stopped drawing the grass under deep ash (SectionLayer_Things.cs:66) and\n-         stopped grazing it (Plant.cs:193 IngestibleNow). Bar grass_still_seen_under_ash: standing grass is drawn under the ash,\n-         so it stays drawn and grazeable at every ash and snow depth. It must be STATED: MovingDunes, composed into the same\n-         package, sets every plant still at 99999 to its plantHideDepth 0.55 at startup (MovingDunesMod.ApplyHideDepths), and\n-         live the grass then vanished under 0.75 ash (in-game visit 1, 2026-11-29; selftest_pyrelands_grass_hide_depth.py). -->\n-    <hideAtSnowOrSandDepth>9999</hideAtSnowOrSandDepth>\n+    <!-- No hideAtSnowOrSandDepth (vanilla default 99999, ThingDef.cs:195): ash is stored as sand depth (PyrelandsAshSand.cs), and\n+         at 0.5 vanilla stopped drawing the grass under deep ash (SectionLayer_Things.cs:66) and stopped grazing it (Plant.cs:193\n+         IngestibleNow). Bar grass_still_seen_under_ash: standing grass is drawn under the ash, so it stays drawn and grazeable\n+         at every ash and snow depth. -->\n     <!-- Open-sky grass: under a roof it wilts, then withers, and each plant dies at its own time about a day in (0.6..1.4 of\n          witherTicks 60000, RM_RoofWitherKernel), leaving dead grass that crumbles (DeadGrass.xml). A room built on the grass\n          carpet clears over most of a day, not on one tick. -->\ndiff --git b/src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/Quickgrass.xml a/src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/Quickgrass.xml\nindex d4e1b8f73e..c0bc46de61 100644\n--- b/src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/Quickgrass.xml\n+++ a/src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/Quickgrass.xml\n@@ -57,13 +57,10 @@\n       <texPath>Things/Plant/RM_FE_Quickgrass</texPath>\n       <graphicClass>Graphic_Random</graphicClass>\n     </graphicData>\n-    <!-- hideAtSnowOrSandDepth stated, never left at vanilla's 99999 default (ThingDef.cs:195): ash is stored as sand depth\n-         (PyrelandsAshSand.cs), and at 0.5 vanilla stopped drawing the grass under deep ash (SectionLayer_Things.cs:66) and\n-         stopped grazing it (Plant.cs:193 IngestibleNow). Bar grass_still_seen_under_ash: standing grass is drawn under the ash,\n-         so it stays drawn and grazeable at every ash and snow depth. It must be STATED: MovingDunes, composed into the same\n-         package, sets every plant still at 99999 to its plantHideDepth 0.55 at startup (MovingDunesMod.ApplyHideDepths), and\n-         live the grass then vanished under 0.75 ash (in-game visit 1, 2026-11-29; selftest_pyrelands_grass_hide_depth.py). -->\n-    <hideAtSnowOrSandDepth>9999</hideAtSnowOrSandDepth>\n+    <!-- No hideAtSnowOrSandDepth (vanilla default 99999, ThingDef.cs:195): ash is stored as sand depth (PyrelandsAshSand.cs), and\n+         at 0.5 vanilla stopped drawing the grass under deep ash (SectionLayer_Things.cs:66) and stopped grazing it (Plant.cs:193\n+         IngestibleNow). Bar grass_still_seen_under_ash: standing grass is drawn under the ash, so it stays drawn and grazeable\n+         at every ash and snow depth. -->\n     <ingestible />\n     <plant>\n       <!-- The taproot is the fertility story: it grows on dry deep ash\n",
+  "last": "selftest_pyrelands_grass_hide_depth: FAIL ['RM_FE_Plant_EmberGrass']",
+  "patch": "--- a/src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/EmberGrass.xml\n+++ b/src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/EmberGrass.xml\n@@ -43,7 +43,7 @@\n     </graphicData>\n     <!-- Pyrelands 0.3.0 (bar grass_still_seen_under_ash, HIS-3): ordinary ash (<= 0.50) leaves tall ember grass visible;\n          very deep ash (> 0.80) hides it while it lives underneath. Explicitly stated (< 99999) so MovingDunes keeps it. -->\n-    <hideAtSnowOrSandDepth>0.80</hideAtSnowOrSandDepth>\n+    <hideAtSnowOrSandDepth>0.25</hideAtSnowOrSandDepth>\n     <!-- Open-sky grass: under a roof it wilts, then withers, and each plant dies at its own time about a day in (0.6..1.4 of\n          witherTicks 60000, RM_RoofWitherKernel), leaving dead grass that crumbles (DeadGrass.xml). A room built on the grass\n          carpet clears over most of a day, not on one tick. -->\n",
   "patch_files": [
-   "src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/EmberGrass.xml",
-   "src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/Quickgrass.xml"
+   "src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/EmberGrass.xml"
   ],
-  "patch_sha": "d9ce9351184b5b47",
+  "patch_sha": "6615016413e728b3",
   "rc": 1,
-  "test_blob": "450dbb02b54a1c3d7b054be69ebd1136fd0a1149"
+  "test_blob": "44c951574bc1816fe3f0c942807ed206e7e5b9e6"
+ },
+ "T_LINT": {
+  "at": "2026-12-06T17:08:07Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_pyrelands_lint.py",
+  "file": "src/RimMandrake/Utils/selftest_pyrelands_lint.py",
+  "last": "Pyrelands lint planted-defect selftest: 26/30 ok",
+  "patch": "--- a/src/RimMandrake/Pyrelands/Defs/BiomeDefs/Pyrelands.xml\n+++ b/src/RimMandrake/Pyrelands/Defs/BiomeDefs/Pyrelands.xml\n@@ -92,7 +92,7 @@\n              owner 2026-08-15), so it is left as is. Raise baseScore to\n              make the biome win more tiles, lower it to win fewer \u2014 re-verify\n              this arithmetic after any change, it does not move intuitively. -->\n-        <baseScore>30</baseScore>\n+        <baseScore>1</baseScore>\n         <degreeWeight>2.6</degreeWeight>\n         <rainfallDivisor>120</rainfallDivisor>\n       </li>\n",
+  "patch_files": [
+   "src/RimMandrake/Pyrelands/Defs/BiomeDefs/Pyrelands.xml"
+  ],
+  "patch_sha": "e0df9fc700f8e270",
+  "rc": 1,
+  "test_blob": "18afd3c8926cad52bc42ef9e3b144dc88d68bb08"
  },
  "T_PREINIT_ENDJOB_OFFLINE": {
   "at": "2026-11-29T20:39:19Z",
@@ -157,6 +208,19 @@
   "patch_sha": "e868d1d56aa9b093",
   "rc": 1,
   "test_blob": "c42de89c7d72ef7e68d403f4a08783b11a923da6"
+ },
+ "T_PYRELANDS_ONE_STORE_CENSUS_OFFLINE": {
+  "at": "2026-12-06T17:06:17Z",
+  "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py --only census",
+  "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py",
+  "last": "PYRELANDS_IGNITION_HANDOFF: FAIL (1 fault(s), worst=RM_FE_Weather_AshFall still sets sandRate=0.5 (must be 0: Ignition owns loose ash))",
+  "patch": "--- a/src/RimMandrake/Pyrelands/Defs/WeatherDefs/AshFall.xml\n+++ b/src/RimMandrake/Pyrelands/Defs/WeatherDefs/AshFall.xml\n@@ -52,7 +52,7 @@\n     <moveSpeedMultiplier>0.95</moveSpeedMultiplier>\n     <rainRate>0</rainRate>\n     <snowRate>0</snowRate>\n-    <sandRate>0</sandRate>\n+    <sandRate>0.5</sandRate>\n     <modExtensions>\n       <li Class=\"RimMandrake.Ignition.RM_IgnitionWeatherAsh\" MayRequire=\"mandrake.rm.ignition\">\n         <amount>1.0</amount>\n",
+  "patch_files": [
+   "src/RimMandrake/Pyrelands/Defs/WeatherDefs/AshFall.xml"
+  ],
+  "patch_sha": "6cbb57f09f51a0dc",
+  "rc": 1,
+  "test_blob": "52e77f359608b952f27ccbba23703ff5a8fa1ab3"
  },
  "T_ROOF_WITHER_OFFLINE": {
   "at": "2026-11-27T09:15:13Z",
@@ -198,43 +262,43 @@
   "test_blob": "e6944721861b142773dbe8eaf09cca211a8a14ca"
  },
  "T_SETTINGS_SCREENS": {
-  "at": "2026-11-27T17:05:05Z",
+  "at": "2026-12-06T17:08:08Z",
   "command": "python3 src/RimMandrake/Utils/selftest_settings_screens.py --mod Pyrelands",
   "file": "src/RimMandrake/Utils/selftest_settings_screens.py",
   "last": "settings screens selftest: 13/14 ok (mods: Pyrelands)",
-  "patch": "--- a/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n+++ b/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n@@ -391,7 +391,7 @@\n                 list.GapLine();\n             }\n \n-            if (Group(list, \"Choking smoke weather\", RimMandrake.Shared.SettingScope.Now, new[] { \"smokeWeatherEnabled\", \"smokeWeatherFrequency\" }))\n+            if (Group(list, \"Choking smoke weather\", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { \"smokeWeatherEnabled\", \"smokeWeatherFrequency\" }))\n             {\n                 using (Dependent(list, \"smokeWeatherEnabled\", \"smokeWeatherFrequency\"))\n                 {\n",
+  "patch": "--- a/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n+++ b/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n@@ -503,7 +503,7 @@\n                 list.GapLine();\n             }\n \n-            if (Group(list, \"Burrowers\", RimMandrake.Shared.SettingScope.Now, new[] { \"burrowOnFireEnabled\", \"burrowDomeOnHeatHit\" }))\n+            if (Group(list, \"BrokenGroupName\", RimMandrake.Shared.SettingScope.Now, new[] { \"burrowOnFireEnabled\", \"burrowDomeOnHeatHit\" }))\n             {\n             using (Dependent(list, \"burrowOnFireEnabled\"))\n             {\n",
   "patch_files": [
    "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs"
   ],
-  "patch_sha": "c11f948ae6047c4c",
+  "patch_sha": "227fdc0129dc5e0d",
   "rc": 1,
-  "test_blob": "d484f52faa79097be70bb8cde13a9f755f7f3ad1"
+  "test_blob": "0a0314f1e4ce200a82b3f17ec77180c745fb10ed"
  },
  "T_SETTINGS_SWEEP_OFFLINE": {
-  "at": "2026-11-29T08:41:03Z",
+  "at": "2026-12-06T17:08:17Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_settings_sweep.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_settings_sweep.py",
   "last": "FAIL: the unchanged copy is not green",
-  "patch": "diff --git a/src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs b/src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs\nindex 84e814cdbf..1af510f0a4 100644\n--- a/src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs\n+++ b/src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs\n@@ -345,7 +345,7 @@ namespace RimMandrake.Pyrelands\n \n         public float BonusAt(IntVec3 c, int now)\n         {\n-            if (!RM_PyrelandsSettings.freshBurnBonusEnabled || burnTick == null || burnTick.Length != map.cellIndices.NumGridCells) return 0f;\n+            if (burnTick == null || burnTick.Length != map.cellIndices.NumGridCells) return 0f;\n             int i = map.cellIndices.CellToIndex(c);\n             return RM_FireEcoKernel.BurnBonus(burnTick[i], now, RM_PyrelandsSettings.freshBurnBonus,\n                 (int)(RM_PyrelandsSettings.freshBurnDays * GenDate.TicksPerDay));\n",
+  "patch": "--- a/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n+++ b/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n@@ -114,7 +114,7 @@\n         // PYRE_ASH_BUILD_EVERY_SCAR_A_SEEDBED (design/RimMandrake/pyrelands_ash_redesign_2026-10-12.md \u00a75, \u00a75a). Every number\n         // PROVISIONAL. All off: deep ash reads its XML 0.70 and nothing else changes. None affects worldgen.\n         public static bool ashWaterFertilityEnabled = true;\n-        public static float ashDryFertility = 0.70f;\n+        public static float ashDryFertility = 0.55f;\n         public static float ashWateredFertility = 1.40f;\n         public static int ashNaturalWaterRadius = 2;\n         public static bool freshBurnBonusEnabled = true;\n",
   "patch_files": [
-   "src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs"
+   "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs"
   ],
-  "patch_sha": "97c837c722ae5265",
+  "patch_sha": "0ad5e03dca9205f3",
   "rc": 1,
-  "test_blob": "2aad6b837255b13fe90032b613d291f4ee3efaeb"
+  "test_blob": "d5c8430b93dff4f85875d4ff17262fc160f79c64"
  },
  "T_SITE": {
-  "at": "2026-11-29T20:39:29Z",
+  "at": "2026-12-06T17:08:29Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "last": "FAIL: 1 failure(s)",
-  "patch": "--- a/src/RimMandrake/Pyrelands/preflight_pyrelands.py\n+++ b/src/RimMandrake/Pyrelands/preflight_pyrelands.py\n@@ -81,7 +81,7 @@\n     \"fireClockEnabled\": True,\n     \"burrowOnFireEnabled\": True, \"burrowDomeOnHeatHit\": True,\n     \"ullaiEnabled\": True, \"ullaiHerdSizeMultiplier\": 1.0, \"furnaceBeastGiant\": True,\n-    \"herdThirstEnabled\": True, \"fireSenseEnabled\": True, \"mealBeforeFireDutyEnabled\": True,\n+    \"fireSenseEnabled\": True, \"mealBeforeFireDutyEnabled\": True,\n     \"sandShovelEnabled\": True, \"sandShovelYieldMultiplier\": 1.0, \"sprayerFoamsPathEnabled\": True,\n     \"ashWaterFertilityEnabled\": True, \"ashDryFertility\": 0.7, \"ashWateredFertility\": 1.4, \"ashNaturalWaterRadius\": 2,\n     \"freshBurnBonusEnabled\": True, \"freshBurnBonus\": 0.5, \"freshBurnDays\": 6.0,\n",
+  "patch": "--- a/src/RimMandrake/Pyrelands/preflight_pyrelands.py\n+++ b/src/RimMandrake/Pyrelands/preflight_pyrelands.py\n@@ -70,7 +70,7 @@\n # (bar mechanics_switch_plain_no_biome, his cards of 2026-11-21: every mechanic runs by its conditions, a plain switch each);\n # ashfallRateMultiplier 1, scorchFruitMapCap 40.\n DEFAULTS = {\n-    \"pyrelandsEnabled\": True,\n+    \"pyrelandsEnabled\": False,\n     \"scorchFruitEnabled\": True, \"scorchFruitChance\": 0.05, \"scorchFruitMapCap\": 40,\n     \"biomeGenerationEnabled\": False, \"wildPlantAllowlistEnabled\": True,\n     \"plantGrowthStagesEnabled\": True, \"scorchedRuinsEnabled\": True,\n",
   "patch_files": [
    "src/RimMandrake/Pyrelands/preflight_pyrelands.py"
   ],
-  "patch_sha": "6fb8ba5d6b9a144f",
+  "patch_sha": "0298a3a323af81ef",
   "rc": 1,
-  "test_blob": "8896e79600db39f8d16760e8871b60469cb43a70"
+  "test_blob": "6374ee461f4b344f54ba055ca9c65b6f7f0fb496"
  },
  "T_SMOKE_WEATHER_ACCEPT": {
   "at": "2026-11-27T10:54:15Z",
@@ -248,6 +312,19 @@
   "patch_sha": "6ed45894fc28aea4",
   "rc": 1,
   "test_blob": "e270479f835d3060b681dddbb64fca2b49c22e82"
+ },
+ "T_ULLAI_HERD_MIGRATES": {
+  "at": "2026-12-06T17:08:38Z",
+  "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ullai_herd_migration.py",
+  "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_ullai_herd_migration.py",
+  "last": "FAIL: the unchanged copy is not green",
+  "patch": "--- a/src/RimMandrake/Pyrelands/Defs/ThingDefs_Races/RM_Ullai.xml\n+++ b/src/RimMandrake/Pyrelands/Defs/ThingDefs_Races/RM_Ullai.xml\n@@ -101,7 +101,7 @@\n   <PawnKindDef ParentName=\"AnimalKindBase\">\n     <defName>RM_Ullai</defName>\n     <label>ullai</label>\n-    <race>RM_Ullai</race>\n+    <race>RM_UllaiX</race>\n     <combatPower>55</combatPower>\n     <wildGroupSize>8~20</wildGroupSize>\n     <ecoSystemWeight>0.9</ecoSystemWeight>\n",
+  "patch_files": [
+   "src/RimMandrake/Pyrelands/Defs/ThingDefs_Races/RM_Ullai.xml"
+  ],
+  "patch_sha": "67a7f24cbef64134",
+  "rc": 1,
+  "test_blob": "ce75040e006ace31f1c186878d40a09a52fac745"
  },
  "T_VENOM_STAGING": {
   "at": "2026-11-29T20:39:39Z",

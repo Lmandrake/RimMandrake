@@ -168,7 +168,7 @@ class FakeGame(object):
                 self.settings[fld] = p["value"]
                 return {"success": True, "valueAfter": p["value"]}
             v = self.settings[fld]
-            if "setting_off" in f and fld == "ashDustingEnabled":
+            if "setting_off" in f and fld == "scorchFruitEnabled":
                 v = "False"
             return {"success": True, "field": fld, "value": v}
         if tool == "rimworld/step_game_ticks":
@@ -435,7 +435,7 @@ class FakeEnv(P.Env):
         with open(self.player_log, "w") as fh:
             fh.write("\n".join(log) + "\n")
         with open(os.path.join(self.config_dir, "Mod_123_RM_PyrelandsMod.xml"), "w") as fh:
-            fh.write("<SettingsBlock><ModSettings><ashDustingEnabled>True</ashDustingEnabled></ModSettings></SettingsBlock>")
+            fh.write("<SettingsBlock><ModSettings><scorchFruitEnabled>True</scorchFruitEnabled></ModSettings></SettingsBlock>")
         # The shape Scribe_Collections really writes for a Dictionary: parallel <keys>/<values> lists (measured on a
         # live Config/Mod_*.xml 2026-10-22). The old <li><key>..</key><value>..</value></li> fixture matched the old
         # wrong regex, so the test passed while a real OFF toggle read "absent (ON)".
@@ -1818,10 +1818,10 @@ def test_ruins_count_charred_floors_2026_11_15(v=None):
     body = src[src.index("def ruins(t):"):src.index('@suite.chain("burn_line")')]
     check("ruins chain reads charred floors and scores with ruin_scorched_share",
           "_charred(t, " in body and "ruin_scorched_share(got, charred)" in body)
-    cs = open(os.path.join(HERE, "Source", "PyrelandsAshSand.cs"), encoding="utf-8").read()
+    cs = open(os.path.join(HERE, "Source", "PyrelandsIgnitionBridge.cs"), encoding="utf-8").read()
     hook = open(os.path.join(HERE, "Source", "FireEcologyHook.cs"), encoding="utf-8").read()
-    check("PyrelandsAsh.ProbeCharred exists in C#", "public static string ProbeCharred(string rect)" in cs
-          and "class PyrelandsAsh" in cs and v.ASH_SAND.endswith(".PyrelandsAsh"))
+    check("PyrelandsIgnitionBridge.ProbeCharred exists in C#", "public static string ProbeCharred(string rect)" in cs
+          and "class PyrelandsIgnitionBridge" in cs and v.ASH_SAND.endswith(".PyrelandsIgnitionBridge"))
     check("ProbeCharred reads the ColorDef CharFloor paints", '"RM_FE_Charred"' in cs
           and 'GetNamedSilentFail("RM_FE_Charred")' in hook)
 

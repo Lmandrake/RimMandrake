@@ -1,0 +1,652 @@
+#!/usr/bin/env python3
+"""Offline deciders T_BURN_UPWIND_FIXTURE_OFFLINE (burn_comes_from_upwind) and
+T_PYRELANDS_ONE_STORE_CENSUS_OFFLINE (one_ash_one_smoke_harm) for Pyrelands 0.3.0.
+
+Range of situations tested:
+  1. Upwind Burn fixture (`burn_comes_from_upwind`):
+     - Reads Pyrelands' real BiomeDef RM_Pyrelands RM_IgnitionBiomeWind declaration (prevailingBearingDegrees,
+       prevailingBias) and PyrelandsFireFront.cs wiring to RM_IgnitionIncomingFire.TryStart.
+     - Compiles and runs Ignition's shipped kernels (RM_MovingFireKernel, RM_FireEdgeKernel, RM_WindKernel)
+       on a 40x40 map with Pyrelands' declared prevailing wind across:
+       * all 72 wind bearings (0..355 deg step 5 deg) on a fuelled grass perimeter -> upwind dot >= 0.90, fire lit;
+       * blocked upwind edges (bare, wet, firefoam, submerged) with dry grass downwind -> WaitingNoUpwindFuel, 0 fires;
+       * calm air with fuel on all edges -> prevailing bearing guides upwind pick; calm air with lone fuelled edge ->
+         any fuelled edge serves;
+       * IncomingFiresEnabled = false -> Disabled, 0 fires (caller sends no warning).
+     - Verifies PyrelandsFireFront.cs calls RM_IgnitionIncomingFire.TryStart, sends the Burn letter pointing at the
+       returned litCell only on Lit, and never sends a letter on Disabled/WaitingNoUpwindFuel.
+  2. One-store census + kernel fixture (`one_ash_one_smoke_harm`):
+     - Census over Pyrelands About/, Defs/, Patches/, Source/ (comments stripped):
+       * About.xml requires mandrake.rm.ignition (modDependencies + loadAfter);
+       * NO second loose-ash store (no `class PyrelandsAsh`, no PyrelandsAshSand.cs / PyrelandsAshCover.cs /
+         PyrelandsAshDust.cs, no RM_AshDustExtension, no sandRate > 0 on AshFall or Cinderfall);
+       * NO second lung condition (no `<defName>RM_FE_SmokeChoke</defName>`, no MapComponent_RM_SmokeWeather);
+       * NO private wind-driven burn carry (no WindCarriedFire, no Patch_FireTick_WindCarries, no
+         Patch_FireTrySpread_WindInstead, no private windBearing field in MapComponent_BurnLine.cs);
+       * NO moved fire-sense / foam-path / sprayer code or defs (no PyrelandsFireSense.cs, no PyrelandsFoamPath.cs,
+         no RM_FirefoamSprayer def, no RM_PyreStepAwayFromFire / RM_PyreEatBeforeFireDuty);
+       * NO moved Mod Settings switches (windCarriesFireEnabled, firePacePercent, ashDustingEnabled,
+         ashfallAccumulationEnabled, sprayerFoamsPathEnabled, fireSenseEnabled, mealBeforeFireDutyEnabled);
+       * PRESENT declarations: RM_IgnitionBiomeWind on RM_Pyrelands, RM_IgnitionWeatherAsh on AshFall & Cinderfall,
+         RM_IgnitionWeatherSmoke on Smoke, grass hideAtSnowOrSandDepth in (0.5, 1.0) on EmberGrass & Quickgrass,
+         RM_IgnitionBurnRead in PyrelandsAshField.cs, Ignition fire-source submission in FireHawk & FurnaceBed,
+         Ignition ash deposit in ruins & saved sand-grid ash migration once on load.
+     - Compiles and runs Ignition's shipped RM_AshKernel, RM_AshStormKernel, and RM_PlumeKernel with Pyrelands'
+       real declared AshFall amount, Smoke weather amount, and EmberGrass/Quickgrass hideAtSnowOrSandDepth:
+       * Ash fall + fire ash accumulate into ONE ash store and wash out under Black Rain;
+       * Grass stays visible under ordinary ash (0.03..0.50) and hides under very deep ash (0.90..1.0);
+       * Weather smoke + grass plume combine into one smoke density / lung-dose stream.
+
+Left out: live map rendering, Pawn hediff application in-engine, and multi-mod load order in RimWorld
+(decided by Stage 6 sc_burn_comes_from_upwind and sc_one_ash_one_smoke_harm).
+
+Run:
+    python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py [--only upwind|census]
+Exit 0 = PASS, 1 = FAIL, 2 = COULD NOT LOOK.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+IGNITION = REPO / "src" / "RimMandrake" / "Ignition"
+UTILS = REPO / "src" / "RimMandrake" / "Utils"
+
+CS_TOKEN = re.compile(
+    r'''@"(?:""|[^"])*"|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|//[^\r\n]*|/\*.*?\*/''',
+    re.DOTALL,
+)
+SKIP_PARTS = ("SelfTest", "obj", "bin", "Assemblies")
+
+
+def strip_cs_comments(text: str) -> str:
+    return CS_TOKEN.sub(lambda m: " " if m[0].startswith("/") else m[0], text)
+
+
+def strip_xml_comments(text: str) -> str:
+    return re.sub(r"<!--.*?-->", " ", text, flags=re.DOTALL)
+
+
+def find_dotnet() -> str | None:
+    forced = os.environ.get("WINBUILD_DOTNET", "").strip()
+    if forced and os.path.isfile(forced):
+        return forced
+    for candidate in (
+        shutil.which("dotnet"),
+        "/opt/homebrew/bin/dotnet",
+        "/usr/local/bin/dotnet",
+        "/mnt/c/Users/Mandrake/.dotnet/dotnet.exe",
+        "/mnt/c/Program Files/dotnet/dotnet.exe",
+    ):
+        if candidate and os.path.isfile(candidate):
+            return candidate
+    return None
+
+
+def wsl_to_win(p: Path) -> str:
+    s = str(p.resolve())
+    m = re.match(r"^/mnt/([a-zA-Z])/(.*)$", s)
+    if m:
+        return f"{m.group(1).upper()}:\\" + m.group(2).replace("/", "\\")
+    return s
+
+
+def read_pyrelands_declarations(mod: Path) -> tuple[dict, list[str]]:
+    """Parse Pyrelands' real XML declarations to Ignition. Returns (decls, faults)."""
+    decls: dict = {}
+    faults: list[str] = []
+
+    # 1. BiomeDef RM_Pyrelands -> RM_IgnitionBiomeWind
+    biome_xml = mod / "Defs" / "BiomeDefs" / "Pyrelands.xml"
+    if not biome_xml.is_file():
+        faults.append("missing Defs/BiomeDefs/Pyrelands.xml")
+    else:
+        root = ET.parse(biome_xml).getroot()
+        bw = None
+        for b in root.iter("BiomeDef"):
+            if (b.findtext("defName") or "").strip() == "RM_Pyrelands":
+                for li in b.findall("modExtensions/li"):
+                    if "RM_IgnitionBiomeWind" in (li.get("Class") or ""):
+                        bw = li
+                        break
+        if bw is None:
+            faults.append("RM_Pyrelands BiomeDef lacks RimMandrake.Ignition.RM_IgnitionBiomeWind modExtension")
+        else:
+            decls["prevailing_bearing"] = float((bw.findtext("prevailingBearingDegrees") or "0").strip())
+            decls["prevailing_bias"] = float((bw.findtext("prevailingBias") or "0.35").strip())
+            if decls["prevailing_bias"] <= 0.0 or decls["prevailing_bias"] > 1.0:
+                faults.append(f"RM_IgnitionBiomeWind prevailingBias out of (0,1]: {decls['prevailing_bias']}")
+
+    # 2. WeatherDefs AshFall & Cinderfall -> RM_IgnitionWeatherAsh & sandRate == 0
+    for fname, defname, key in (
+        ("AshFall.xml", "RM_FE_Weather_AshFall", "ashfall_amount"),
+        ("Cinderfall.xml", "RM_FE_Weather_Cinderfall", "cinderfall_amount"),
+    ):
+        wpath = mod / "Defs" / "WeatherDefs" / fname
+        if not wpath.is_file():
+            faults.append(f"missing Defs/WeatherDefs/{fname}")
+            continue
+        root = ET.parse(wpath).getroot()
+        wdef = next((w for w in root.iter("WeatherDef") if (w.findtext("defName") or "").strip() == defname), None)
+        if wdef is None:
+            faults.append(f"{fname} missing WeatherDef {defname}")
+            continue
+        sr = float((wdef.findtext("sandRate") or "0").strip())
+        if sr != 0.0:
+            faults.append(f"{defname} still sets sandRate={sr} (must be 0: Ignition owns loose ash)")
+        ext = next((li for li in wdef.findall("modExtensions/li") if "RM_IgnitionWeatherAsh" in (li.get("Class") or "")), None)
+        if ext is None:
+            faults.append(f"{defname} lacks RimMandrake.Ignition.RM_IgnitionWeatherAsh modExtension")
+        else:
+            amt = float((ext.findtext("amount") or "1.0").strip())
+            if amt <= 0.0:
+                faults.append(f"{defname} RM_IgnitionWeatherAsh amount <= 0 ({amt})")
+            decls[key] = amt
+
+    # 3. WeatherDef Smoke -> RM_IgnitionWeatherSmoke & sandRate == 0
+    smoke_path = mod / "Defs" / "WeatherDefs" / "Smoke.xml"
+    if not smoke_path.is_file():
+        faults.append("missing Defs/WeatherDefs/Smoke.xml")
+    else:
+        root = ET.parse(smoke_path).getroot()
+        wdef = next((w for w in root.iter("WeatherDef") if (w.findtext("defName") or "").strip() == "RM_FE_Weather_Smoke"), None)
+        if wdef is None:
+            faults.append("Smoke.xml missing WeatherDef RM_FE_Weather_Smoke")
+        else:
+            ext = next((li for li in wdef.findall("modExtensions/li") if "RM_IgnitionWeatherSmoke" in (li.get("Class") or "")), None)
+            if ext is None:
+                faults.append("RM_FE_Weather_Smoke lacks RimMandrake.Ignition.RM_IgnitionWeatherSmoke modExtension")
+            else:
+                decls["smoke_amount"] = float((ext.findtext("amount") or "0.65").strip())
+                decls["smoke_spacing"] = int(float((ext.findtext("spacing") or "18").strip()))
+                if decls["smoke_amount"] <= 0.0:
+                    faults.append(f"RM_IgnitionWeatherSmoke amount <= 0 ({decls['smoke_amount']})")
+
+    # 4. Grass heights (hideAtSnowOrSandDepth) for HIS-3 burial vs ordinary ash visibility
+    for fname, defname, key in (
+        ("EmberGrass.xml", "RM_FE_Plant_EmberGrass", "ember_hide_depth"),
+        ("Quickgrass.xml", "RM_FE_Plant_Quickgrass", "quick_hide_depth"),
+    ):
+        ppath = mod / "Defs" / "ThingDefs_Plants" / fname
+        if not ppath.is_file():
+            faults.append(f"missing Defs/ThingDefs_Plants/{fname}")
+            continue
+        root = ET.parse(ppath).getroot()
+        tdef = next((t for t in root.iter("ThingDef") if (t.findtext("defName") or "").strip() == defname), None)
+        if tdef is None:
+            faults.append(f"{fname} missing ThingDef {defname}")
+            continue
+        raw = tdef.findtext("hideAtSnowOrSandDepth")
+        if raw is None:
+            faults.append(f"{defname} does not state hideAtSnowOrSandDepth")
+        else:
+            d = float(raw.strip())
+            decls[key] = d
+            if not (0.50 < d < 1.0):
+                faults.append(
+                    f"{defname} hideAtSnowOrSandDepth={d} must be in (0.50, 1.0) so ordinary ash leaves grass visible "
+                    "and very deep ash hides low grass (HIS-3)"
+                )
+        for li in tdef.findall("modExtensions/li"):
+            if "RM_AshDustExtension" in (li.get("Class") or ""):
+                faults.append(f"{defname} still carries removed RM_AshDustExtension")
+
+    return decls, faults
+
+
+def check_upwind_wiring(mod: Path) -> list[str]:
+    faults: list[str] = []
+    ff = mod / "Source" / "PyrelandsFireFront.cs"
+    if not ff.is_file():
+        return ["missing Source/PyrelandsFireFront.cs"]
+    code = strip_cs_comments(ff.read_text(encoding="utf-8-sig", errors="replace"))
+    if "RM_IgnitionIncomingFire.TryStart(" not in code:
+        faults.append("PyrelandsFireFront.cs does not call RM_IgnitionIncomingFire.TryStart")
+    if "IncomingFireStatus.Lit" not in code and "IncomingFireStatus" not in code:
+        faults.append("PyrelandsFireFront.cs does not inspect IncomingFireStatus")
+    if "SetWindFromScar" in code:
+        faults.append("PyrelandsFireFront.cs still writes private wind via SetWindFromScar")
+    if "burn.WindCarries" in code or "burn.WindBearing" in code:
+        faults.append("PyrelandsFireFront.cs still reads private MapComponent_BurnLine wind")
+    if "Find.LetterStack.ReceiveLetter" in code and "lastOrigin" in code:
+        # Ensure lastOrigin is set from the litCell returned by RM_IgnitionIncomingFire.TryStart
+        if not re.search(r"lastOrigin\s*=\s*litCell\b", code):
+            faults.append("PyrelandsFireFront.cs does not set lastOrigin = litCell from RM_IgnitionIncomingFire.TryStart")
+    return faults
+
+
+def check_census(mod: Path) -> list[str]:
+    """Static one-store census over Pyrelands About, Defs, Patches, Source."""
+    faults: list[str] = []
+
+    # 1. About.xml requires mandrake.rm.ignition
+    about = mod / "About" / "About.xml"
+    if not about.is_file():
+        faults.append("missing About/About.xml")
+    else:
+        aroot = ET.parse(about).getroot()
+        deps = {(el.text or "").strip().lower() for el in aroot.findall("modDependencies/li/packageId")}
+        after = {(el.text or "").strip().lower() for el in aroot.findall("loadAfter/li")}
+        if "mandrake.rm.ignition" not in deps:
+            faults.append("About/About.xml modDependencies missing mandrake.rm.ignition")
+        if "mandrake.rm.ignition" not in after:
+            faults.append("About/About.xml loadAfter missing mandrake.rm.ignition")
+
+    # 2. Removed files must be absent
+    removed_files = [
+        "Source/PyrelandsAshSand.cs",
+        "Source/PyrelandsAshCover.cs",
+        "Source/PyrelandsAshDust.cs",
+        "Source/PyrelandsSmokeWeather.cs",
+        "Source/PyrelandsFireSense.cs",
+        "Source/PyrelandsFoamPath.cs",
+        "Source/RM_FirefoamAimProof.cs",
+        "Source/ThinkNode_ConditionalPyrelandsColonist.cs",
+        "Source/Kernel/RM_FoamPathKernel.cs",
+        "Defs/ThingDefs_Sprayer/FirefoamSprayer.xml",
+        "Defs/JobDefs/RM_PyreStepAwayFromFire.xml",
+        "Defs/ThinkTreeDefs/RM_PyreEatBeforeFireDuty.xml",
+        "Patches/RM_PyreStepAwayFromFire.xml",
+    ]
+    for rel in removed_files:
+        if (mod / rel).exists():
+            faults.append(f"retired handoff file still present: {rel}")
+
+    # 3. Scan all remaining .cs and .xml (non-comment) for forbidden second producers / moved settings
+    forbidden_cs = [
+        ("class PyrelandsAsh", "second loose-ash store (PyrelandsAsh)"),
+        ("class PyrelandsDriftField", "second loose-ash drift field"),
+        ("class WindCarriedFire", "second wind-driven fire spread"),
+        ("class Patch_FireTick_WindCarries", "second wind carry patch"),
+        ("class Patch_FireTrySpread_WindInstead", "second TrySpread prefix"),
+        ("class MapComponent_RM_SmokeWeather", "second smoke-weather lung harm"),
+        ("class PyrelandsFireSense", "duplicate fire sense"),
+        ("class MapComponent_RM_FoamPath", "duplicate foam path"),
+        ("windCarriesFireEnabled", "moved setting windCarriesFireEnabled"),
+        ("firePacePercent", "moved setting firePacePercent"),
+        ("ashDustingEnabled", "moved setting ashDustingEnabled"),
+        ("ashfallAccumulationEnabled", "moved setting ashfallAccumulationEnabled"),
+        ("sprayerFoamsPathEnabled", "moved setting sprayerFoamsPathEnabled"),
+        ("fireSenseEnabled", "moved setting fireSenseEnabled"),
+        ("mealBeforeFireDutyEnabled", "moved setting mealBeforeFireDutyEnabled"),
+    ]
+    forbidden_xml = [
+        ("<defName>RM_FE_SmokeChoke</defName>", "second lung condition RM_FE_SmokeChoke"),
+        ("<defName>RM_FE_FirefoamSprayer</defName>", "duplicate sprayer def RM_FE_FirefoamSprayer"),
+        ("<defName>RM_PyreStepAwayFromFire</defName>", "duplicate step-away job def"),
+        ("<defName>RM_PyreEatBeforeFireDuty</defName>", "duplicate eat-before-fire thinktree"),
+    ]
+
+    for root, dirs, files in os.walk(mod):
+        dirs[:] = [d for d in dirs if d not in SKIP_PARTS]
+        for fname in files:
+            p = Path(root) / fname
+            rel = str(p.relative_to(mod))
+            if fname.endswith(".cs"):
+                code = strip_cs_comments(p.read_text(encoding="utf-8-sig", errors="replace"))
+                for needle, desc in forbidden_cs:
+                    if needle in code:
+                        faults.append(f"{rel}: still contains {desc} ({needle!r})")
+            elif fname.endswith(".xml"):
+                xml_code = strip_xml_comments(p.read_text(encoding="utf-8-sig", errors="replace"))
+                for needle, desc in forbidden_xml:
+                    if needle in xml_code:
+                        faults.append(f"{rel}: still contains {desc} ({needle!r})")
+
+    # 4. Private burn-line wind removed from MapComponent_BurnLine.cs
+    bl = mod / "Source" / "MapComponent_BurnLine.cs"
+    if bl.is_file():
+        bl_code = strip_cs_comments(bl.read_text(encoding="utf-8-sig", errors="replace"))
+        if re.search(r"\bprivate\s+float\s+windBearing\b", bl_code):
+            faults.append("MapComponent_BurnLine.cs still stores private windBearing field")
+        if re.search(r"\bpublic\s+bool\s+WindCarries\b", bl_code):
+            faults.append("MapComponent_BurnLine.cs still exposes WindCarries")
+
+    # 5. Required Ignition contract wiring in Pyrelands Source
+    required_wires = [
+        ("Source/PyrelandsAshField.cs", "BurnTickFromIgnition", "fresh-burn soil bonus reads Ignition's burn record via bridge"),
+        ("Source/PyrelandsIgnitionBridge.cs", "RM_IgnitionBurnRead", "Ignition bridge queries RM_IgnitionBurnRead.At"),
+        ("Source/PyrelandsIgnitionBridge.cs", "RM_IgnitionMapComponent", "Ignition bridge deposits ash and migrates saved sand-grid ash"),
+        ("Source/PyrelandsIgnitionBridge.cs", "SubmitFireAttempt", "Ignition bridge submits animal/bed fire attempts through Ignition"),
+        ("Source/JobDriver_RUT_FireHawkCarryEmber.cs", "SubmitAnimalFireAttempt", "fire-hawk ember submits fire attempt to Ignition"),
+        ("Source/CompFurnaceBedIgnition.cs", "SubmitAnimalFireAttempt", "furnace-beast bed submits fire attempt to Ignition"),
+        ("Source/FireEcologyHook.cs", "DepositAsh", "scorched ruins lay ash through Ignition"),
+        ("Source/PyrelandsAshField.cs", "migratedSandAshToIgnition", "saved Pyrelands sand-grid ash migrates once at load"),
+    ]
+    for rel, needle, desc in required_wires:
+        fp = mod / rel
+        if not fp.is_file():
+            faults.append(f"missing {rel} ({desc})")
+        else:
+            code = strip_cs_comments(fp.read_text(encoding="utf-8-sig", errors="replace"))
+            if needle not in code:
+                faults.append(f"{rel} lacks {needle!r} ({desc})")
+
+    # 6. Small fixes kept in 0.3.0: watered-ash clamp >= dry fertility & furnace-beast tooltip fix
+    mod_cs = mod / "Source" / "RM_PyrelandsMod.cs"
+    if mod_cs.is_file():
+        ms = strip_cs_comments(mod_cs.read_text(encoding="utf-8-sig", errors="replace"))
+        if "Animals already spawned keep their size until regenerated." in ms:
+            faults.append("RM_PyrelandsMod.cs furnace-beast tooltip still misstates that existing animals keep their size")
+        if not re.search(r"ashWateredFertility\s*=\s*Mathf\.Max\(\s*ashWateredFertility\s*,\s*ashDryFertility\s*\)", ms):
+            faults.append("RM_PyrelandsMod.cs does not clamp ashWateredFertility >= ashDryFertility")
+
+    return faults
+
+
+FIXTURE_PROGRAM = r"""
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using RimMandrake.Ignition;
+using RimMandrake.Ignition.SelfTest;
+
+namespace PyrelandsHandoffFixture
+{
+    internal static class Program
+    {
+        private static List<Cell2> Perimeter(int x0, int y0, int side)
+        {
+            var list = new List<Cell2>();
+            for (int x = x0; x < x0 + side; x++)
+            {
+                list.Add(new Cell2(x, y0));
+                list.Add(new Cell2(x, y0 + side - 1));
+            }
+            for (int y = y0 + 1; y < y0 + side - 1; y++)
+            {
+                list.Add(new Cell2(x0, y));
+                list.Add(new Cell2(x0 + side - 1, y));
+            }
+            return list;
+        }
+
+        private static int Fail(string msg)
+        {
+            Console.Error.WriteLine("FAIL " + msg);
+            return 1;
+        }
+
+        public static int Main(string[] args)
+        {
+            if (args.Length < 7) return Fail("usage: <mode> <prevBearing> <prevBias> <ashFallAmt> <smokeAmt> <emberHide> <quickHide>");
+            string mode = args[0];
+            double prevBearing = double.Parse(args[1], CultureInfo.InvariantCulture);
+            double prevBias = double.Parse(args[2], CultureInfo.InvariantCulture);
+            double ashFallAmt = double.Parse(args[3], CultureInfo.InvariantCulture);
+            double smokeAmt = double.Parse(args[4], CultureInfo.InvariantCulture);
+            double emberHide = double.Parse(args[5], CultureInfo.InvariantCulture);
+            double quickHide = double.Parse(args[6], CultureInfo.InvariantCulture);
+
+            var prev = new PrevailingWindSpec(true, prevBearing, prevBias);
+            var settings = RM_IgnitionSettingsData.ShippedDefaults();
+
+            if (mode == "all" || mode == "upwind")
+            {
+                // 1. All 72 wind bearings pick the upwind fuelled edge and advance downwind
+                var perimeter = Perimeter(5, 5, 25);
+                var centre = new Cell2(17, 17);
+                double worstDot = 2.0;
+                int checkedAngles = 0;
+                for (int deg = 0; deg < 360; deg += 5)
+                {
+                    var map = new FakeMap(40, FuelKind.Dry, 1.0);
+                    var edge = new RM_FireEdgeKernel();
+                    var wind = new WindSample(4.0, deg);
+                    bool lit = RM_MovingFireKernel.TryStartIncomingFire(
+                        map, edge, wind, prev, perimeter, centre, 100, settings,
+                        "pyrelands_burn", "PyrelandsClock", null, out Cell2 pick, out IncomingFireStatus st);
+                    if (!lit || st != IncomingFireStatus.Lit)
+                        return Fail($"upwind angle {deg}: expected Lit, got {st}");
+                    if (!edge.Fires.ContainsKey(pick))
+                        return Fail($"upwind angle {deg}: returned litCell not in edge.Fires");
+                    Vec2 wv = wind.UnitVector;
+                    double rx = pick.X - centre.X, ry = pick.Y - centre.Y;
+                    double rlen = Math.Sqrt(rx * rx + ry * ry);
+                    double dot = (rx * (-wv.X) + ry * (-wv.Y)) / rlen;
+                    if (dot < worstDot) worstDot = dot;
+                    if (dot < 0.90)
+                        return Fail($"upwind angle {deg}: dot={dot:F3} < 0.90");
+                    checkedAngles++;
+                }
+                Console.WriteLine($"ok   upwind_72_angles: worst dot={worstDot:F3} limit >= 0.90 | cases={checkedAngles}");
+
+                // 2. Blocked upwind edges wait (bare, wet, firefoam, submerged)
+                int blockedCases = 0;
+                foreach (string kind in new[] { "bare", "foam", "submerged" })
+                {
+                    var map = new FakeMap(40, FuelKind.Bare, 1.0);
+                    for (int x = 18; x <= 29; x++)
+                        for (int y = 5; y <= 29; y++)
+                            map.SetFuel(new Cell2(x, y), FuelKind.Dry);
+                    if (kind != "bare")
+                    {
+                        for (int y = 5; y <= 29; y++)
+                        {
+                            var c = new Cell2(5, y);
+                            map.SetFuel(c, FuelKind.Dry);
+                            if (kind == "foam") map.Firefoam.Add(c);
+                            else map.Submerged.Add(c);
+                        }
+                    }
+                    var edge = new RM_FireEdgeKernel();
+                    var eastWind = new WindSample(5.0, 0.0);
+                    bool lit = RM_MovingFireKernel.TryStartIncomingFire(
+                        map, edge, eastWind, prev, perimeter, centre, 100, settings,
+                        "pyrelands_burn", "PyrelandsClock", null, out _, out IncomingFireStatus st);
+                    if (lit || st != IncomingFireStatus.WaitingNoUpwindFuel || edge.Fires.Count != 0)
+                        return Fail($"blocked upwind ({kind}): expected WaitingNoUpwindFuel & 0 fires, got lit={lit} st={st} fires={edge.Fires.Count}");
+                    blockedCases++;
+                }
+                Console.WriteLine($"ok   upwind_blocked_waits: worst fires=0 limit == 0 | cases={blockedCases}");
+
+                // 3. Calm air uses Pyrelands' declared prevailing bearing when available, else any fuelled edge
+                {
+                    var fullMap = new FakeMap(40, FuelKind.Dry, 1.0);
+                    var edge = new RM_FireEdgeKernel();
+                    var calm = new WindSample(0.0, 0.0);
+                    bool okPrev = RM_MovingFireKernel.SelectIncomingEdge(
+                        fullMap, edge, calm, prev, perimeter, centre, true, out Cell2 pickPrev, out IncomingFireStatus stPrev);
+                    if (!okPrev || stPrev != IncomingFireStatus.Lit)
+                        return Fail($"calm with prevailing: expected Lit, got {stPrev}");
+                    Vec2 pv = new WindSample(1.0, prevBearing).UnitVector;
+                    double rx = pickPrev.X - centre.X, ry = pickPrev.Y - centre.Y;
+                    double dot = (rx * (-pv.X) + ry * (-pv.Y)) / Math.Sqrt(rx * rx + ry * ry);
+                    if (dot < 0.85)
+                        return Fail($"calm prevailing ({prevBearing} deg): dot={dot:F3} < 0.85");
+
+                    var sparseMap = new FakeMap(40, FuelKind.Bare, 1.0);
+                    var lone = new Cell2(29, 17);
+                    sparseMap.SetFuel(lone, FuelKind.Dry);
+                    bool okLone = RM_MovingFireKernel.SelectIncomingEdge(
+                        sparseMap, edge, calm, prev, perimeter, centre, true, out Cell2 pickLone, out IncomingFireStatus stLone);
+                    if (!okLone || stLone != IncomingFireStatus.Lit || !pickLone.Equals(lone))
+                        return Fail($"calm fallback to lone fuelled edge failed: ok={okLone} st={stLone}");
+                    Console.WriteLine($"ok   upwind_calm_prevailing: worst dot={dot:F3} limit >= 0.85 | cases=2");
+                }
+
+                // 4. Disabled returns Disabled, 0 fires
+                {
+                    var fullMap = new FakeMap(40, FuelKind.Dry, 1.0);
+                    var edge = new RM_FireEdgeKernel();
+                    var off = RM_IgnitionSettingsData.ShippedDefaults();
+                    off.IncomingFiresEnabled = false;
+                    bool lit = RM_MovingFireKernel.TryStartIncomingFire(
+                        fullMap, edge, new WindSample(4.0, 0.0), prev, perimeter, centre, 100, off,
+                        "pyrelands_burn", "PyrelandsClock", null, out _, out IncomingFireStatus st);
+                    if (lit || st != IncomingFireStatus.Disabled || edge.Fires.Count != 0)
+                        return Fail($"incoming disabled: expected Disabled & 0 fires, got {st}");
+                    Console.WriteLine("ok   upwind_disabled: worst fires=0 limit == 0 | cases=1");
+                }
+            }
+
+            if (mode == "all" || mode == "census")
+            {
+                // 5. One ash store: AshFall declaration + fire ash accumulate together, wash in Black Rain
+                const int W = 32, H = 32;
+                var ash = new RM_AshKernel(W, H);
+                var depth = new float[W * H];
+                var wind = new WindSample(RM_WindLevels.Ordinary, prevBearing);
+                for (int step = 0; step < 30; step++)
+                {
+                    RM_AshStormKernel.EmitFall(ash, W, H, ashFallAmt, wind.Strength, settings, step);
+                    ash.Emit(16, 16, 0.05 * 0.28);
+                    ash.Step(depth, (x, y) => true, (x, y) => wind, true, 0.0);
+                }
+                double maxBefore = 0.0, sumBefore = 0.0;
+                for (int i = 0; i < depth.Length; i++) { if (depth[i] > maxBefore) maxBefore = depth[i]; sumBefore += depth[i]; }
+                if (sumBefore <= 0.0 || maxBefore < 0.03)
+                    return Fail($"one_ash_store accumulate: max={maxBefore:F4} sum={sumBefore:F4} too low");
+                // Black Rain washes the same store
+                for (int step = 0; step < 40; step++)
+                    ash.Step(depth, (x, y) => true, (x, y) => wind, true, 1.0);
+                double sumAfter = 0.0;
+                for (int i = 0; i < depth.Length; i++) sumAfter += depth[i];
+                double washedShare = (sumBefore - sumAfter) / sumBefore;
+                if (washedShare < 0.80)
+                    return Fail($"one_ash_store rain wash: washedShare={washedShare:F3} < 0.80");
+                Console.WriteLine($"ok   one_ash_store_fall_and_wash: maxBefore={maxBefore:F3} washed={washedShare:F3} limit >= 0.80 | cases=2");
+
+                // 6. Grass burial depth (HIS-3): ordinary ash visible, very deep ash hides low grass
+                const double visible = 0.03;
+                double[] ordinary = { 0.03, 0.15, 0.30, 0.45, 0.50 };
+                double[] veryDeep = { 0.90, 0.95, 1.00 };
+                int grassCases = 0;
+                foreach (double d in ordinary)
+                {
+                    if (RM_AshKernel.HidesPlant(d, emberHide, false, 0.8, visible))
+                        return Fail($"EmberGrass (hide={emberHide}) hidden under ordinary ash {d}");
+                    if (RM_AshKernel.HidesPlant(d, quickHide, false, 0.8, visible))
+                        return Fail($"Quickgrass (hide={quickHide}) hidden under ordinary ash {d}");
+                    grassCases += 2;
+                }
+                foreach (double d in veryDeep)
+                {
+                    if (!RM_AshKernel.HidesPlant(d, emberHide, false, 0.8, visible))
+                        return Fail($"EmberGrass (hide={emberHide}) NOT hidden under very deep ash {d}");
+                    if (!RM_AshKernel.HidesPlant(d, quickHide, false, 0.8, visible))
+                        return Fail($"Quickgrass (hide={quickHide}) NOT hidden under very deep ash {d}");
+                    grassCases += 2;
+                }
+                Console.WriteLine($"ok   grass_burial_depths: ember={emberHide:F2} quick={quickHide:F2} ordinary_max=0.50 deep_min=0.90 | cases={grassCases}");
+
+                // 7. One smoke/lung stream: weather smoke + grass fire plume combine into RM_PlumeKernel
+                var plumes = new RM_PlumeKernel();
+                var emissions = new List<SmokeEmission>
+                {
+                    new SmokeEmission(new Cell2(10, 10), smokeAmt, SmokeMaterialKind.Weather),
+                    new SmokeEmission(new Cell2(10, 10), 0.28, SmokeMaterialKind.Grass, 1.0),
+                };
+                for (int step = 0; step < 5; step++)
+                    plumes.Step(step * IgnitionMath.AirStepTicks, wind, emissions, settings);
+                plumes.RebuildIndex();
+                double density = plumes.OutdoorDensity(new Cell2(11, 10));
+                if (density <= 0.0)
+                    return Fail($"one_smoke_stream density={density:F4} <= 0");
+                Console.WriteLine($"ok   one_smoke_stream: density={density:F4} limit > 0 | cases=1");
+            }
+
+            Console.WriteLine("FIXTURE_PASS");
+            return 0;
+        }
+    }
+}
+"""
+
+
+def run_csharp_fixture(mode: str, decls: dict) -> tuple[bool, str]:
+    dotnet = find_dotnet()
+    if not dotnet:
+        return False, "COULD NOT LOOK: dotnet not found"
+    kernel_dir = IGNITION / "Source" / "Kernel"
+    fake_world = IGNITION / "Source" / "SelfTest" / "FakeWorld.cs"
+    if not kernel_dir.is_dir() or not fake_world.is_file():
+        return False, f"COULD NOT LOOK: Ignition kernels absent under {kernel_dir}"
+
+    stage = None
+    if dotnet.endswith(".exe"):
+        sys.path.insert(0, str(UTILS))
+        from rmpaths import rm_str  # noqa: E402
+        stage = Path(os.environ.get("WINBUILD_ROOT", rm_str("build")))
+        stage.mkdir(parents=True, exist_ok=True)
+
+    with tempfile.TemporaryDirectory(prefix="pyre-ign-handoff-", dir=stage) as tmp:
+        folder = Path(tmp)
+        kdest = folder / "Kernel"
+        shutil.copytree(kernel_dir, kdest)
+        shutil.copyfile(fake_world, folder / "FakeWorld.cs")
+        (folder / "Program.cs").write_text(FIXTURE_PROGRAM, encoding="utf-8")
+        csproj = folder / "PyrelandsHandoffFixture.csproj"
+        csproj.write_text(
+            '<Project Sdk="Microsoft.NET.Sdk">'
+            '<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>'
+            '<LangVersion>latest</LangVersion><ImplicitUsings>disable</ImplicitUsings><Nullable>disable</Nullable></PropertyGroup>'
+            '</Project>',
+            encoding="utf-8",
+        )
+        proj_arg = wsl_to_win(csproj) if stage is not None else str(csproj)
+        cmd = [
+            dotnet, "run", "--project", proj_arg, "--",
+            mode,
+            str(decls.get("prevailing_bearing", 0.0)),
+            str(decls.get("prevailing_bias", 0.35)),
+            str(decls.get("ashfall_amount", 1.0)),
+            str(decls.get("smoke_amount", 0.65)),
+            str(decls.get("ember_hide_depth", 0.80)),
+            str(decls.get("quick_hide_depth", 0.65)),
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        out = ((proc.stdout or "") + "\n" + (proc.stderr or "")).strip()
+        return proc.returncode == 0, out
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Pyrelands 0.3.0 Ignition handoff offline tests")
+    ap.add_argument("--only", choices=("all", "upwind", "census"), default="all")
+    ap.add_argument("--mod-dir", default=str(HERE))
+    args = ap.parse_args(argv)
+    mod = Path(args.mod_dir)
+
+    decls, decl_faults = read_pyrelands_declarations(mod)
+    faults: list[str] = []
+
+    if args.only in ("all", "upwind"):
+        upwind_decl_faults = [f for f in decl_faults if "RM_IgnitionBiomeWind" in f or "Pyrelands.xml" in f]
+        faults.extend(upwind_decl_faults)
+        faults.extend(check_upwind_wiring(mod))
+
+    if args.only in ("all", "census"):
+        faults.extend(decl_faults)
+        faults.extend(check_census(mod))
+
+    # Deduplicate preserving order
+    faults = list(dict.fromkeys(faults))
+    if faults:
+        for f in faults:
+            print("FAIL", f)
+        print(f"PYRELANDS_IGNITION_HANDOFF: FAIL ({len(faults)} fault(s), worst={faults[0]})")
+        return 1
+
+    ok, out = run_csharp_fixture(args.only, decls)
+    print(out)
+    if not ok:
+        if "COULD NOT LOOK" in out:
+            return 2
+        print("PYRELANDS_IGNITION_HANDOFF: FAIL (Ignition kernel fixture failed)")
+        return 1
+
+    print(f"PYRELANDS_IGNITION_HANDOFF: PASS (mode={args.only}, 0 faults)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

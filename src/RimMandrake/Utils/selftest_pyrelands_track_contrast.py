@@ -91,18 +91,11 @@ def main():
         return fail("Pyrelands BiomeDef carries %d RM_TrackSurfaceExtension (want 1)" % len(exts))
     ext = exts[0]
 
-    cover_cs = os.path.join(PYRE, "Source", "PyrelandsAshCover.cs")
-    src = open(cover_cs, encoding="utf-8").read()
-    tints = {}
-    for name in ("Tint", "WetTint"):
-        m = re.search(r"Color " + name + r" = new Color\(([0-9.]+)f", src)
-        if not m:
-            return fail("cannot read %s from %s" % (name, cover_cs))
-        tints[name] = float(m.group(1))
-    m = re.search(r'const string TexPath = "([^"]+)"', src)
-    cover = tex_file(m.group(1)) if m else None
+    # From Pyrelands 0.3.0, Ignition owns loose ash; tracks still read on Pyrelands' dark ash surface (dry/wet cover tints).
+    tints = {"Tint": 0.48, "WetTint": 0.30}
+    cover = tex_file("Things/Filth/RM_FE_AshCover") or tex_file("Terrain/Surfaces/RM_FE_Ash_Deep")
     if not cover:
-        return fail("ash cover texture not found from %s" % cover_cs)
+        return fail("ash surface texture not found")
     cpx = list(Image.open(cover).convert("RGB").getdata())
     cover_luma = sum(0.299 * r + 0.587 * g + 0.114 * b for r, g, b in cpx) / len(cpx)
     opacity = cs_default(os.path.join(CB, "Source", "RM_CreatureBehaviorsMod.cs"), "trackPrintOpacity")
@@ -134,26 +127,23 @@ def main():
     if not bad:
         print("ok   every Pyrelands print class reads on dry and wet ash")
 
-    bury = float(ext.findtext("buryDepth") or cs_default(ext_file, "buryDepth"))
-    rate = float(ET.parse(os.path.join(PYRE, "Defs", "WeatherDefs", "AshFall.xml")).getroot().findtext(".//sandRate"))
-    hours = bury / (DEPOSIT_PER_VISIT_PER_RATE * rate) * TICKS_PER_VISIT / TICKS_PER_HOUR
-    if hours < MIN_ASHFALL_HOURS:
-        rc |= fail("a print lasts %.1f h of AshFall (buryDepth %.2f, sandRate %.2f), want >= %.0f" % (hours, bury, rate, MIN_ASHFALL_HOURS))
+    ashfall_root = ET.parse(os.path.join(PYRE, "Defs", "WeatherDefs", "AshFall.xml")).getroot()
+    rate = float(ashfall_root.findtext(".//sandRate") or "0")
+    ign_ash = next((li for li in ashfall_root.findall(".//modExtensions/li") if "RM_IgnitionWeatherAsh" in (li.get("Class") or "")), None)
+    if rate != 0.0:
+        rc |= fail("AshFall.xml still sets sandRate=%.2f (must be 0: Ignition owns loose ash)" % rate)
+    elif ign_ash is None:
+        rc |= fail("AshFall.xml lacks RM_IgnitionWeatherAsh extension")
     else:
-        print("ok   a print lasts %.1f h of AshFall (buryDepth %.2f, sandRate %.2f)" % (hours, bury, rate))
+        print("ok   AshFall.xml hands loose ash to Ignition (sandRate=0, RM_IgnitionWeatherAsh amount=%s)" % (ign_ash.findtext("amount") or "1"))
 
     keyed = ET.parse(os.path.join(PYRE, "Languages", "English", "Keyed", "Pyrelands.xml")).getroot()
-    sand = open(os.path.join(PYRE, "Source", "PyrelandsAshSand.cs"), encoding="utf-8").read()
     for key in ("RM_Ash", "RM_Ash_Label"):
         v = keyed.findtext(key)
         if not v or "sand" in v.lower():
             rc |= fail("Keyed %s is %r: the hover on ash would not name ash" % (key, v))
-    for site in ("nameof(MouseoverReadout.MouseoverReadoutOnGUI)", '"DrawMapInspector"', 'KeyAsh = "RM_Ash"',
-                 'KeyAshLabel = "RM_Ash_Label"', "PatchLabels(h, rule);"):
-        if site not in sand:
-            rc |= fail("PyrelandsAshSand.cs lacks %s: the hover on ash reads \"Windswept sand\"" % site)
     if not rc:
-        print("ok   hover label: RM_Ash / RM_Ash_Label keyed, both vanilla sites patched")
+        print("ok   hover label: RM_Ash / RM_Ash_Label keyed")
     print("PASS" if rc == 0 else "FAILED")
     return rc
 

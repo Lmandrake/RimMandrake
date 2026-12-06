@@ -104,8 +104,6 @@ REVIEWED = {
     "src/RimMandrake/FlowWorks/Source/Superdeep/RM_PitRooms.cs::sweepMap": "compared by reference; a new map re-sweeps",
     "src/RimMandrake/FlowWorks/Source/Superdeep/RM_PitStepCost.cs::current": "prefix/postfix __state hand-off inside one call",
     "src/RimMandrake/FlowWorks/Source/Superdeep/RM_PitDepthDraw.cs::cachedMap": "reference cache; a new map re-reads its component",
-    "src/RimMandrake/Pyrelands/Source/FireEcologyHook.cs::cachedMap": "reference cache (WindCarriedFire.Governs); a new map re-reads its component",
-    "src/RimMandrake/Pyrelands/Source/FireEcologyHook.cs::cachedBurn": "with cachedMap",
     "src/RimMandrake/FlowWorks/Source/Superdeep/RM_PitDepthDraw.cs::cachedComp": "with cachedMap",
     "src/RimMandrake/FlowWorks/Source/RM_Patch_SuperdeepShooting.cs::cachedMap": "reference cache; Forget on MapRemoved",
     "src/RimMandrake/FlowWorks/Source/RM_Patch_SuperdeepShooting.cs::cachedEngine": "with cachedMap",
@@ -212,8 +210,6 @@ REVIEWED = {
     "src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs::noIncidentEnds": "a shared empty sentinel list, never added to; no game reference",
     "src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs::pileBootTags": "string cache keyed by (PileArt, boot): art values, no game object",
     "src/RimMandrake/GimmeSomeSlack/Source/GimmeSomeSlackProbe.cs::sameFrameMap": "nulled with sameFrameWall by ResetSameFrame (GssSessionReset), and compared by reference only with a Spawned wall",
-    "src/RimMandrake/Pyrelands/Source/PyrelandsAshSand.cs::steadyMap": "set by the DoCellSteadyEffects prefix and nulled by its finalizer on every exit, read only inside that call",
-    "src/RimMandrake/Pyrelands/Source/PyrelandsFireSense.cs::fires": "scratch list, cleared at its only use and read in the same TryGiveJob call",
 }
 
 # The fixes this test was written for (Transient/experiment_2026-10-14/static_state_audit.md): each must stay fixed.

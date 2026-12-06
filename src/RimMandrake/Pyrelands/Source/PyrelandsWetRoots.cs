@@ -56,7 +56,7 @@ namespace RimMandrake.Pyrelands
         static bool AshGround(Map map, IntVec3 c)
         {
             return map != null && RM_PyrelandsSettings.ashWaterFertilityEnabled && PyrelandsMechanicsGate.On && c.InBounds(map)
-                && PyrelandsAshFieldPatches.ExtOf(map.terrainGrid.TerrainAt(c)) != null;
+                && AshFieldFertilityPatches.ExtOf(map.terrainGrid.TerrainAt(c)) != null;
         }
 
         static bool Watered(Map map, IntVec3 c)

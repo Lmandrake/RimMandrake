@@ -209,22 +209,19 @@ MODS = {
     }, ()),
     "Pyrelands": ("RM_PyrelandsMod.cs", "FireEcologyHook.csproj", {
         "Mod enabled": "Now",
-        "Fire's ash and scorch-fruit": "Now",
+        "Scorch-fruit": "Now",
         "Black rain puts fires out": "Now",   # Patch_FireTick_BlackRainDouses reads both on each fire's 150-tick beat
-        "Choking smoke weather": "Now",       # MapComponent_RM_SmokeWeather reads the on/off each 250-tick beat; WriteSettings re-runs ApplySettings, which rewrites the table weight
-        "Ash accumulation (Ash Fall / Cinderfall weather)": "Now",
+        "Choking smoke weather": "Now",       # WriteSettings re-runs ApplySettings, which rewrites the table weight; lung harm lives in Ignition
         "Plant art and wild flora": "Now",
         "Scorched ruins (new maps)": "NewMapsOnly",
         "Biome placement (WORLDGEN-AFFECTING)": "NewMapsOnly",
-        "Absorbed mechanics (mandrake.rut.pyrelandsmechanics)": "Now",   # its Fire pace slider: Patch_FireTick_WindCarries reads it on each fire's tick
+        "Absorbed mechanics (mandrake.rut.pyrelandsmechanics)": "Now",
         "Giants and herds (restart)": "NextGameStart",
         "Burrowers": "Now",
-        "Firefoam sprayer": "Now",        # MapComponent_RM_FoamPath reads sprayerFoamsPathEnabled every tick
         "Sand shovelling": "Now",
         "Ash field": "Now",
-        # bar mechanics_switch_plain_no_biome: herd thirst reads its switch on each 2500-tick pass, the fire sense and the
-        # meal-before-duty node on each call, so all three act at once
-        "People, herds and fire": "Now",
+        # bar mechanics_switch_plain_no_biome: herd thirst reads its switch on each 2500-tick pass; fire sense moved to Ignition in 0.3.0
+        "Herds and water": "Now",
     }, ()),
     "GelatinousSlime": ("SlimeMod.cs", "RM_GelatinousSlime.csproj", {
         "The gene archive": "Now",

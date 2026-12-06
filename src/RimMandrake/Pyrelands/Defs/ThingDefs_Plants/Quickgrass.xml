@@ -57,13 +57,9 @@
       <texPath>Things/Plant/RM_FE_Quickgrass</texPath>
       <graphicClass>Graphic_Random</graphicClass>
     </graphicData>
-    <!-- hideAtSnowOrSandDepth stated, never left at vanilla's 99999 default (ThingDef.cs:195): ash is stored as sand depth
-         (PyrelandsAshSand.cs), and at 0.5 vanilla stopped drawing the grass under deep ash (SectionLayer_Things.cs:66) and
-         stopped grazing it (Plant.cs:193 IngestibleNow). Bar grass_still_seen_under_ash: standing grass is drawn under the ash,
-         so it stays drawn and grazeable at every ash and snow depth. It must be STATED: MovingDunes, composed into the same
-         package, sets every plant still at 99999 to its plantHideDepth 0.55 at startup (MovingDunesMod.ApplyHideDepths), and
-         live the grass then vanished under 0.75 ash (in-game visit 1, 2026-11-29; selftest_pyrelands_grass_hide_depth.py). -->
-    <hideAtSnowOrSandDepth>9999</hideAtSnowOrSandDepth>
+    <!-- Pyrelands 0.3.0 (bar grass_still_seen_under_ash, HIS-3): ordinary ash (<= 0.50) leaves low quickgrass visible;
+         very deep ash (> 0.65) hides it while it lives underneath. Explicitly stated (< 99999) so MovingDunes keeps it. -->
+    <hideAtSnowOrSandDepth>0.65</hideAtSnowOrSandDepth>
     <ingestible />
     <plant>
       <!-- The taproot is the fertility story: it grows on dry deep ash
@@ -114,14 +110,6 @@
         <halfGraphicPath>Things/Plant/RM_FE_QuickgrassStages/Half</halfGraphicPath>
         <sproutMaxGrowth>0.33</sproutMaxGrowth>
         <halfMaxGrowth>0.66</halfMaxGrowth>
-      </li>
-      <!-- Ash fall greys the grass where it drifts (Source/PyrelandsAshDust.cs, overlays from ash_dust_gen.py). -->
-      <li Class="RimMandrake.Pyrelands.RM_AshDustExtension">
-        <overlays>
-          <li><basePath>Things/Plant/RM_FE_Quickgrass</basePath><overlayPath>Things/Plant/RM_FE_AshDust/Quickgrass</overlayPath></li>
-          <li><basePath>Things/Plant/RM_FE_QuickgrassStages/Sprout</basePath><overlayPath>Things/Plant/RM_FE_AshDust/QuickgrassSprout</overlayPath></li>
-          <li><basePath>Things/Plant/RM_FE_QuickgrassStages/Half</basePath><overlayPath>Things/Plant/RM_FE_AshDust/QuickgrassHalf</overlayPath></li>
-        </overlays>
       </li>
     </modExtensions>
   </ThingDef>

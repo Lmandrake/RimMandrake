@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
+using RimMandrake.Ignition;
 using RimWorld;
 using Verse;
 
@@ -48,6 +49,8 @@ namespace RimMandrake.Pyrelands
 
         // Saved (ASH_FIELD_FIX_FORGETS_THE_WATER): a drained source's residual watered day must survive a reload.
         private int[] wateredUntil;
+        // Saved (Pyrelands 0.3.0): one-time migration of pre-handoff Pyrelands sand-grid ash into Ignition's ash layer.
+        private bool migratedSandAshToIgnition;
         // Unsaved.
         private int sweepCursor;
         private bool active;
@@ -141,6 +144,7 @@ namespace RimMandrake.Pyrelands
             // A save without the grids (or from a different map size) reads as "never burned".
             LookBurnGrid(ref burnTick, "ashBurnTick");
             LookBurnGrid(ref fruitBurnTick, "ashFruitBurnTick");
+            Scribe_Values.Look(ref migratedSandAshToIgnition, "migratedSandAshToIgnition", false);
         }
 
         // A removed map despawns nothing, so its furnace-beasts never unregister from the warmth field: drop the map there.
@@ -160,9 +164,14 @@ namespace RimMandrake.Pyrelands
         {
             base.FinalizeInit();
             EnsureGrids();
+            if (!migratedSandAshToIgnition)
+            {
+                PyrelandsIgnitionBridge.MigrateSavedSandGridAsh(map);
+                migratedSandAshToIgnition = true;
+            }
             active = ScanForAshField();
             // Re-write the settings into the defs on every load (a game loaded after a settings change sees them).
-            PyrelandsAshFieldPatches.ApplySettings();
+            AshFieldFertilityPatches.ApplySettings();
         }
 
         /// <summary>The field runs where its conditions are: ground carrying RM_AshFieldExtension, or a cell that has burned (a
@@ -186,7 +195,7 @@ namespace RimMandrake.Pyrelands
             if (!active) return;
             int now = Find.TickManager.TicksGame;
             if ((now + map.uniqueID) % IntervalTicks != 0) return;
-            PyrelandsAshFieldPatches.RefreshWeatherIfGateChanged();
+            AshFieldFertilityPatches.RefreshWeatherIfGateChanged();
             if (!PyrelandsMechanicsGate.On) return;
             try
             {
@@ -288,12 +297,15 @@ namespace RimMandrake.Pyrelands
             active = true;
         }
 
-        /// <summary>The tick this cell last burned, -1 when never or when no stamps are kept (freshBurnBonusEnabled off). The
-        /// wind carry's gap heal reads it (RM_BurnKernel.RecentBurn).</summary>
+        /// <summary>The tick this cell last burned, reading both Pyrelands' stamps and Ignition's burn record
+        /// (RM_IgnitionBurnRead.At), -1 when never.</summary>
         public int BurnTickAt(IntVec3 c)
         {
-            if (burnTick == null || burnTick.Length != map.cellIndices.NumGridCells || !c.InBounds(map)) return -1;
-            return burnTick[map.cellIndices.CellToIndex(c)];
+            int local = (burnTick != null && burnTick.Length == map.cellIndices.NumGridCells && c.InBounds(map))
+                ? burnTick[map.cellIndices.CellToIndex(c)]
+                : -1;
+            int ign = PyrelandsIgnitionBridge.BurnTickFromIgnition(map, c);
+            return Math.Max(local, ign);
         }
 
         internal void StampFruitBurn(IntVec3 c, int now)
@@ -345,16 +357,17 @@ namespace RimMandrake.Pyrelands
 
         public float BonusAt(IntVec3 c, int now)
         {
-            if (!RM_PyrelandsSettings.freshBurnBonusEnabled || burnTick == null || burnTick.Length != map.cellIndices.NumGridCells) return 0f;
-            int i = map.cellIndices.CellToIndex(c);
-            return RM_FireEcoKernel.BurnBonus(burnTick[i], now, RM_PyrelandsSettings.freshBurnBonus,
+            if (!RM_PyrelandsSettings.freshBurnBonusEnabled || !c.InBounds(map)) return 0f;
+            int bt = BurnTickAt(c);
+            return RM_FireEcoKernel.BurnBonus(bt, now, RM_PyrelandsSettings.freshBurnBonus,
                 (int)(RM_PyrelandsSettings.freshBurnDays * GenDate.TicksPerDay));
         }
 
         public float BonusDaysLeft(IntVec3 c, int now)
         {
-            if (burnTick == null || burnTick.Length != map.cellIndices.NumGridCells) return 0f;
-            return RM_FireEcoKernel.BonusDaysLeft(burnTick[map.cellIndices.CellToIndex(c)], now,
+            if (!c.InBounds(map)) return 0f;
+            int bt = BurnTickAt(c);
+            return RM_FireEcoKernel.BonusDaysLeft(bt, now,
                 (int)(RM_PyrelandsSettings.freshBurnDays * GenDate.TicksPerDay));
         }
 
@@ -379,7 +392,7 @@ namespace RimMandrake.Pyrelands
             int i = m.cellIndices.CellToIndex(c);
             return RM_FireEcoKernel.ProbeLine(m.fertilityGrid.FertilityAt(c), t?.defName, t != null && t.HasModExtension<RM_AshFieldExtension>(),
                 comp != null && comp.IsWatered(c, now), t?.fertility ?? 0f, t?.GetModExtension<RM_AshFieldExtension>()?.wateredFertility ?? 0f,
-                comp?.BonusAt(c, now) ?? 0f, comp?.burnTick != null && comp.burnTick.Length > i ? comp.burnTick[i] : -1, now,
+                comp?.BonusAt(c, now) ?? 0f, comp?.BurnTickAt(c) ?? -1, now,
                 (int)(RM_PyrelandsSettings.freshBurnDays * GenDate.TicksPerDay), m.weatherManager?.curWeather?.defName == BlackRainDefName,
                 c.Roofed(m), comp?.blackRainWateredUntil ?? -1, comp != null && comp.active, RM_PyrelandsSettings.ashWaterFertilityEnabled,
                 PyrelandsMechanicsGate.On, FertilityCap);
@@ -488,14 +501,14 @@ namespace RimMandrake.Pyrelands
 
     // ── Harmony: fertility postfix, mouseover sign, startup settings writes ──
     [StaticConstructorOnStartup]
-    public static class PyrelandsAshFieldPatches
+    public static class AshFieldFertilityPatches
     {
         private static readonly Dictionary<TerrainDef, RM_AshFieldExtension> extCache = new Dictionary<TerrainDef, RM_AshFieldExtension>();
         private static AccessTools.FieldRef<MouseoverReadout, TerrainDef> cachedTerrainRef;
         private static AccessTools.FieldRef<MouseoverReadout, string> cachedTerrainStringRef;
         private static AccessTools.FieldRef<MouseoverReadout, bool> cachedPollutedRef;
 
-        static PyrelandsAshFieldPatches()
+        static AshFieldFertilityPatches()
         {
             var h = new Harmony("mandrake.rm.pyrelands.ashfield");
             MethodInfo calc = AccessTools.Method(typeof(FertilityGrid), "CalculateFertilityAt");
@@ -507,7 +520,7 @@ namespace RimMandrake.Pyrelands
             {
                 try
                 {
-                    h.Patch(calc, postfix: new HarmonyMethod(typeof(PyrelandsAshFieldPatches), nameof(FertilityPostfix)));
+                    h.Patch(calc, postfix: new HarmonyMethod(typeof(AshFieldFertilityPatches), nameof(FertilityPostfix)));
                     Log.Message("[RimMandrake.Pyrelands] ash-field fertility: armed; deep ash reads watered / fresh-burn fertility");
                 }
                 catch (Exception e)
@@ -521,7 +534,7 @@ namespace RimMandrake.Pyrelands
                 cachedTerrainStringRef = AccessTools.FieldRefAccess<MouseoverReadout, string>("cachedTerrainString");
                 cachedPollutedRef = AccessTools.FieldRefAccess<MouseoverReadout, bool>("cachedPolluted");
                 h.Patch(AccessTools.Method(typeof(MouseoverReadout), "MouseoverReadoutOnGUI"),
-                    prefix: new HarmonyMethod(typeof(PyrelandsAshFieldPatches), nameof(MouseoverPrefix)));
+                    prefix: new HarmonyMethod(typeof(AshFieldFertilityPatches), nameof(MouseoverPrefix)));
             }
             catch (Exception e)
             {
@@ -615,6 +628,7 @@ namespace RimMandrake.Pyrelands
                 TerrainDef deep = DefDatabase<TerrainDef>.GetNamedSilentFail(RM_FireEcoKernel.DeepAshDefName);
                 if (deep != null)
                 {
+                    RM_PyrelandsSettings.ashWateredFertility = Math.Max(RM_PyrelandsSettings.ashWateredFertility, RM_PyrelandsSettings.ashDryFertility);
                     deep.fertility = RM_PyrelandsSettings.ashDryFertility;
                     RM_AshFieldExtension ext = deep.GetModExtension<RM_AshFieldExtension>();
                     if (ext != null) ext.wateredFertility = RM_PyrelandsSettings.ashWateredFertility;

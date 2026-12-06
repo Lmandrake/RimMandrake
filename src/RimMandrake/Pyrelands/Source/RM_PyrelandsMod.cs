@@ -47,36 +47,19 @@ namespace RimMandrake.Pyrelands
         /// for when this is back on.</summary>
         public static bool pyrelandsEnabled = true;
 
-        public static bool ashDustingEnabled = true;
-        // Per fire tick. At 0.02 every burned cell reached the ash cap (x4) and a scar read as one grey sheet; this leaves a
-        // scatter of drifts with the dark ground between them (owner 2026-11-07, "the ground reads crisp").
-        public const float AshDustingDefault = 0.004f;
-        public static float ashDustingChance = AshDustingDefault;
-
         public static bool scorchFruitEnabled = true;
         // Per-burned-cell probability (one roll per Fire instance), NOT
         // per-tick. Owner 2026-09-16: "perhaps one in twenty squares".
         public static float scorchFruitChance = 0.05f;
         public static int scorchFruitMapCap = 40;
 
-        public static bool ashfallAccumulationEnabled = true;
-        public static float ashfallRateMultiplier = 1f;
-
         // RIMMANDRAKE_TUNE_BLACK_RAIN_DOUSING_VANILLA_RAIN_TOO_WEAK: black rain's own Extinguish per 150 ticks on top of vanilla rain's 10
         // (Patch_FireTick_BlackRainDouses). Vanilla rain alone loses to an ember-grass fire (-0.10 vs +0.132 fireSize per 150 ticks).
-        // RIMMANDRAKE_RESCUE_PYRELANDS_BLACK_RAIN_DOUSES_NEEDED_FIRE: the wind carries the fire (RM_BurnKernel.WindProbes). Off gives
-        // vanilla's even spread back, under which a grass fire is a ring that takes the map.
-        public static bool windCarriesFireEnabled = true;
-        // bar fire_catches_and_runs (Pyrelands 0.2.0, "next version puts more aggressive fire"): how fast the wind carries the fire, in
-        // percent of Pyrelands 0.1.0's carry clock (RM_BurnKernel.CarryTicks). The literal equals RM_BurnKernel.FirePacePercentDefault
-        // and the slider's ends are its Min (0.1.0's pace) and Max; the settings sweep reads all three. Read on each fire's tick.
-        public static int firePacePercent = 200;
         public static bool blackRainDousingEnabled = true;
         public const float BlackRainDousingDefault = 40f; // the literal the settings sweep parses; equals RM_FireEcoKernel.BlackRainDousingDefault (the fuzz model)
         public static float blackRainDousing = BlackRainDousingDefault;
-        // bar pyre_smoke_weather_chokes (owner 2026-11-13: "the choking smoke that sometimes come as its own weather"): the smoke
-        // weather's on/off and its frequency, a multiple of its shipped biome-table weight (RM_FireEcoKernel.SmokeTableWeightDefault).
-        // PyrelandsAshField.ApplySettings writes the weight (0 when off); MapComponent_RM_SmokeWeather reads the on/off for the effect.
+        // bar pyre_smoke_weather_chokes: the smoke weather's on/off and its frequency, a multiple of its shipped biome-table weight.
+        // AshFieldFertilityPatches.ApplySettings writes the weight (0 when off); Ignition owns the visible smoke banks and one lung condition.
         public static bool smokeWeatherEnabled = true;
         public const float SmokeWeatherFrequencyDefault = 1f; // the literal the settings sweep parses: 1 = the shipped weight
         public static float smokeWeatherFrequency = SmokeWeatherFrequencyDefault;
@@ -127,9 +110,6 @@ namespace RimMandrake.Pyrelands
         // PYRELANDS_SAND_TERRAIN_YIELD_1: "Shovel sand" orders on terrain carrying RM_TerrainDigYieldExtension.
         public static bool sandShovelEnabled = true;
         public static float sandShovelYieldMultiplier = 1f;
-        // RIMMANDRAKE_DESIGN_PYRE_SPRAYER_CARRIER_NEVER_FOAMS_ITS_PATH: a colonist holding the firefoam sprayer foams the fire in
-        // its way (MapComponent_RM_FoamPath). Off: the sprayer fires only when the player drafts the colonist and aims it.
-        public static bool sprayerFoamsPathEnabled = true;
 
         // PYRE_ASH_BUILD_EVERY_SCAR_A_SEEDBED (design/RimMandrake/pyrelands_ash_redesign_2026-10-12.md §5, §5a). Every number
         // PROVISIONAL. All off: deep ash reads its XML 0.70 and nothing else changes. None affects worldgen.
@@ -150,20 +130,14 @@ namespace RimMandrake.Pyrelands
         // Applied by the enforcer within 250 ticks, no restart. Not worldgen-affecting.
         public static float wildPlantRegrowDaysOverride = 0f;
 
-        // Plain switches for the mechanics that had a biome gate and no switch (bar mechanics_switch_plain_no_biome): each runs on
-        // any map where its condition holds. Herd thirst: a wild grass-watered herd gets one shared starting thirst
-        // (MapComponent_PyrelandsHerdThirst). Fire sense: people keep their walks clear of fire and step off a cell it reaches
-        // (PyrelandsFireSense). Meal before fire duty: an urgently hungry colonist eats before fighting fire (RM_PyreEatBeforeFireDuty).
+        // Plain switch for herd thirst (bar mechanics_switch_plain_no_biome): runs on any map where its condition holds.
+        // Fire sense and meal before fire duty moved to Ignition 0.2.0.
         public static bool herdThirstEnabled = true;
-        public static bool fireSenseEnabled = true;
-        public static bool mealBeforeFireDutyEnabled = true;
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref pyrelandsEnabled, "pyrelandsEnabled", true);
-            Scribe_Values.Look(ref ashDustingEnabled, "ashDustingEnabled", true);
-            Scribe_Values.Look(ref ashDustingChance, "ashDustingChance", AshDustingDefault);
             Scribe_Values.Look(ref scorchFruitEnabled, "scorchFruitEnabled", true);
             // Key renamed with the semantics change (per-tick -> per-cell,
             // 2026-09-16): a settings file saved under the old key holds a
@@ -171,8 +145,6 @@ namespace RimMandrake.Pyrelands
             // the old key gives everyone the new 0.05 default instead.
             Scribe_Values.Look(ref scorchFruitChance, "scorchFruitChancePerCell", 0.05f);
             Scribe_Values.Look(ref scorchFruitMapCap, "scorchFruitMapCap", 40);
-            Scribe_Values.Look(ref ashfallAccumulationEnabled, "ashfallAccumulationEnabled", true);
-            Scribe_Values.Look(ref ashfallRateMultiplier, "ashfallRateMultiplier", 1f);
             Scribe_Values.Look(ref biomeGenerationEnabled, "biomeGenerationEnabled", false);
             Scribe_Values.Look(ref wildPlantAllowlistEnabled, "wildPlantAllowlistEnabled", true);
             Scribe_Values.Look(ref plantGrowthStagesEnabled, "plantGrowthStagesEnabled", true);
@@ -184,15 +156,12 @@ namespace RimMandrake.Pyrelands
             Scribe_Values.Look(ref furnaceWarmthStrength, "furnaceWarmthStrength", 1f);
             Scribe_Values.Look(ref fireClockEnabled, "fireClockEnabled", true);
             Scribe_Values.Look(ref herdThirstEnabled, "herdThirstEnabled", true);
-            Scribe_Values.Look(ref fireSenseEnabled, "fireSenseEnabled", true);
-            Scribe_Values.Look(ref mealBeforeFireDutyEnabled, "mealBeforeFireDutyEnabled", true);
             Scribe_Values.Look(ref burrowOnFireEnabled, "burrowOnFireEnabled", true);
             Scribe_Values.Look(ref burrowDomeOnHeatHit, "burrowDomeOnHeatHit", true);
             Scribe_Values.Look(ref ullaiEnabled, "ullaiEnabled", true);
             Scribe_Values.Look(ref ullaiHerdSizeMultiplier, "ullaiHerdSizeMultiplier", 1f);
             Scribe_Values.Look(ref furnaceBeastGiant, "furnaceBeastGiant", true);
             Scribe_Values.Look(ref sandShovelEnabled, "sandShovelEnabled", true);
-            Scribe_Values.Look(ref sprayerFoamsPathEnabled, "sprayerFoamsPathEnabled", true);
             Scribe_Values.Look(ref sandShovelYieldMultiplier, "sandShovelYieldMultiplier", 1f);
             Scribe_Values.Look(ref ashWaterFertilityEnabled, "ashWaterFertilityEnabled", true);
             Scribe_Values.Look(ref ashDryFertility, "ashDryFertility", 0.70f);
@@ -203,8 +172,6 @@ namespace RimMandrake.Pyrelands
             Scribe_Values.Look(ref freshBurnDays, "freshBurnDays", 6f);
             Scribe_Values.Look(ref blackRainWaterHours, "blackRainWaterHours", 24);
             Scribe_Values.Look(ref blackRainDousingEnabled, "blackRainDousingEnabled", true);
-            Scribe_Values.Look(ref windCarriesFireEnabled, "windCarriesFireEnabled", true);
-            Scribe_Values.Look(ref firePacePercent, "firePacePercent", 200);
             Scribe_Values.Look(ref blackRainDousing, "blackRainDousing", BlackRainDousingDefault);
             Scribe_Values.Look(ref smokeWeatherEnabled, "smokeWeatherEnabled", true);
             Scribe_Values.Look(ref smokeWeatherFrequency, "smokeWeatherFrequency", SmokeWeatherFrequencyDefault);
@@ -214,48 +181,32 @@ namespace RimMandrake.Pyrelands
             Scribe_Values.Look(ref wildPlantRegrowDaysOverride, "wildPlantRegrowDaysOverride", 0f);
         }
 
-        /// <summary>SETTINGS_KIT_BUILD_GREY_SWITCHES_AT_LAST: master switches, from each setting's READ SITE (2026-10-14).
-        /// "Mod enabled" reaches its mechanics through PyrelandsMechanicsGate.On: ash dusting and scorch-fruit (FireTickMayRoll),
-        /// ashfall, the fresh-burn stamp (BurnStampMay), ambient ash, plant growth stages, the wild-plant allowlist, scorched
-        /// ruins, the burn line, fire-hawks, the furnace-beast thermal circuit, the fire clock,
-        /// burrowers, herd thirst, the step away from fire, the meal before fire duty, and ash-field watering (its only read sites, FertilityPostfix and the ash-field tick, check the gate).
-        /// Independent, as the master's own tooltip says or because the read site does not consult the gate:
-        /// dry deep-ash fertility (written into the terrain def at startup), regrowth pace, biome placement, the restart-time
-        /// giants/ullai, sand shovelling, the sprayer carrier's foam. Sub-switches
-        /// replace the old "hide when off" blocks: the controls now stay visible, greyed, values kept.</summary>
         internal static readonly RimMandrake.Shared.SettingDependencies Masters = new RimMandrake.Shared.SettingDependencies()
-            .Declare("pyrelandsEnabled", "ashDustingEnabled", "scorchFruitEnabled", "ashfallAccumulationEnabled", "freshBurnBonusEnabled",
+            .Declare("pyrelandsEnabled", "scorchFruitEnabled", "freshBurnBonusEnabled",
                      "ambientAshEnabled", "plantGrowthStagesEnabled", "wildPlantAllowlistEnabled", "scorchedRuinsEnabled", "burnLineEnabled",
                      "fireHawkSpreadEnabled", "furnaceThermalEnabled", "fireClockEnabled",
                      "burrowOnFireEnabled", "ashWaterFertilityEnabled", "blackRainDousingEnabled",
-                     "herdThirstEnabled", "fireSenseEnabled", "mealBeforeFireDutyEnabled", "smokeWeatherEnabled")
+                     "herdThirstEnabled", "smokeWeatherEnabled")
             .Declare("blackRainDousingEnabled", "blackRainDousing")
             .Declare("smokeWeatherEnabled", "smokeWeatherFrequency")
-            .Declare("ashDustingEnabled", "ashDustingChance")
             .Declare("scorchFruitEnabled", "scorchFruitChance", "scorchFruitMapCap")
-            .Declare("ashfallAccumulationEnabled", "ashfallRateMultiplier")
             .Declare("ashWaterFertilityEnabled", "ashWateredFertility", "ashNaturalWaterRadius", "blackRainWaterHours")
             .Declare("freshBurnBonusEnabled", "freshBurnBonus", "freshBurnDays")
             .Declare("ambientAshEnabled", "ambientAshShare", "ambientAshHeavy")
             .Declare("fireHawkSpreadEnabled", "fireHawkSightingLetterEnabled")
-            .Declare("burnLineEnabled", "windCarriesFireEnabled")
-            .Declare("windCarriesFireEnabled", "firePacePercent")
             .Declare("furnaceThermalEnabled", "furnaceWarmthStrength")
             .Declare("burrowOnFireEnabled", "burrowDomeOnHeatHit")
             .Declare("ullaiEnabled", "ullaiHerdSizeMultiplier")
             .Declare("sandShovelEnabled", "sandShovelYieldMultiplier")
-            .Independent("ashDryFertility", "wildPlantRegrowDaysOverride", "biomeGenerationEnabled", "furnaceBeastGiant", "sprayerFoamsPathEnabled")
+            .Independent("ashDryFertility", "wildPlantRegrowDaysOverride", "biomeGenerationEnabled", "furnaceBeastGiant")
             .Name("pyrelandsEnabled", "Mod enabled")
-            .Name("ashDustingEnabled", "Fire leaves ash on the ground").Name("scorchFruitEnabled", "Fire seeds scorch-fruit")
-            .Name("ashfallAccumulationEnabled", "Ash fall buries the ground").Name("ashWaterFertilityEnabled", "Water makes deep ash fertile")
+            .Name("scorchFruitEnabled", "Fire seeds scorch-fruit")
+            .Name("ashWaterFertilityEnabled", "Water makes deep ash fertile")
             .Name("freshBurnBonusEnabled", "A fresh burn feeds the ground")
             .Name("ambientAshEnabled", "Ash drifts in the air in clear weather").Name("furnaceThermalEnabled", "Furnace-beast thermal circuit")
             .Name("ullaiEnabled", "Ullai herds")
             .Name("sandShovelEnabled", "Shovel sand")
-            .Name("sprayerFoamsPathEnabled", "Sprayer carriers foam the fire in their way")
             .Name("herdThirstEnabled", "Herds reach the water one at a time")
-            .Name("fireSenseEnabled", "People step away from fire")
-            .Name("mealBeforeFireDutyEnabled", "A hungry colonist eats before fire duty")
             .Name("smokeWeatherEnabled", "Choking smoke comes as its own weather");
 
         private static object GetField(string n) => typeof(RM_PyrelandsSettings).GetField(n, BindingFlags.Public | BindingFlags.Static)?.GetValue(null);
@@ -340,27 +291,17 @@ namespace RimMandrake.Pyrelands
     list.CheckboxLabeled("Mod enabled", ref pyrelandsEnabled,
                     "Off: RM_Pyrelands still loads and can still be assigned to a tile, but every "
                   + "mechanic below stops mattering (their own toggles still apply if this is back "
-                  + "on). Not gated by it, only by their own switches: sand shovelling, the firefoam sprayer carrier's own foam, and the restart-time switches (giant furnace-beast, ullai spawning and herd size). Biome tile placement has its own separate switch, further down. "
+                  + "on). Not gated by it, only by their own switches: sand shovelling and the restart-time switches (giant furnace-beast, ullai spawning and herd size). Biome tile placement has its own separate switch, further down. "
+                  + "Fire spread, wind, loose ash, smoke harm, fire sense and the firefoam sprayer are controlled in Ignition's Mod Settings. "
                   + "Each mechanic runs on any map where its own conditions hold (a fire, natural ground that can burn, an animal of the fire cast), "
                   + "never by the map's biome. What only the Pyrelands brings (its standing burn and fire fronts, its black rain, its own animals alone arriving) comes from the biome itself.");
                 list.GapLine();
             }
 
-            if (Group(list, "Fire's ash and scorch-fruit", RimMandrake.Shared.SettingScope.Now, new[] { "ashDustingEnabled", "ashDustingChance", "scorchFruitEnabled", "scorchFruitChance", "scorchFruitMapCap" }))
+            if (Group(list, "Scorch-fruit", RimMandrake.Shared.SettingScope.Now, new[] { "scorchFruitEnabled", "scorchFruitChance", "scorchFruitMapCap" }))
             {
-                using (Dependent(list, "ashDustingEnabled", "ashDustingChance", "scorchFruitEnabled", "scorchFruitChance", "scorchFruitMapCap"))
+                using (Dependent(list, "scorchFruitEnabled", "scorchFruitChance", "scorchFruitMapCap"))
                 {
-    list.CheckboxLabeled("Fire leaves ash on the ground", ref ashDustingEnabled,
-                    "A burning cell on scorchable ground has a small chance, per tick batch, to lay ash on the ground "
-                  + "(Odyssey's sand buildup, drawn as ash), in clumps up to that cell's drift depth. Off: fire still burns, "
-                  + "and leaves no ash of its own. Where the ground holds this ash, vanilla's ash filth is kept off natural ground, so this is the scar's ash.");
-                using (Dependent(list, "ashDustingChance"))
-                {
-                    list.Label("Rate: " + (ashDustingChance / AshDustingDefault).ToString("0.00") + "x default");
-                    ashDustingChance = list.Slider(ashDustingChance, AshDustingDefault * 0.25f, AshDustingDefault * 5f);
-                }
-                list.Gap();
-
                 list.CheckboxLabeled("Fire seeds scorch-fruit", ref scorchFruitEnabled,
                     "A burning cell on scorchable ground rarely seeds a scorch-fruit pod nearby. "
                   + "Off: no scorch-fruit ever appears this way.");
@@ -396,9 +337,9 @@ namespace RimMandrake.Pyrelands
                 using (Dependent(list, "smokeWeatherEnabled", "smokeWeatherFrequency"))
                 {
                 list.CheckboxLabeled("Choking smoke comes as its own weather", ref smokeWeatherEnabled,
-                    "Now and then a brown smoke rolls over the map as its own weather. Anyone who breathes it under open sky gets smoke in "
-                  + "the lungs (breathing and moving down, worse the longer they stay out); a roof keeps it out, and it wears off. It puts "
-                  + "out no fire. Off: the smoke never comes and a smoke forced by an event does nothing to anyone.");
+                    "Now and then choking smoke rolls over the map as its own weather, sending visible smoke banks through Ignition's air "
+                  + "(one lung condition; a closed clean room spares colonists and a gas mask helps). It puts out no fire. "
+                  + "Off: the smoke weather never rolls.");
                 using (Dependent(list, "smokeWeatherFrequency"))
                 {
                     list.Label("Smoke frequency: " + (smokeWeatherFrequency * 100f).ToString("0") + "% of the shipped weight (default "
@@ -409,31 +350,13 @@ namespace RimMandrake.Pyrelands
                 list.GapLine();
             }
 
-            if (Group(list, "Ash accumulation (Ash Fall / Cinderfall weather)", RimMandrake.Shared.SettingScope.Now, new[] { "ashfallAccumulationEnabled", "ashfallRateMultiplier" }))
-            {
-            using (Dependent(list, "ashfallAccumulationEnabled", "ashfallRateMultiplier"))
-            {
-    list.CheckboxLabeled("Ash fall buries the ground", ref ashfallAccumulationEnabled,
-                    "Ash Fall and Cinderfall lay ash over all open ground the way snow lies (Odyssey's sand buildup, drawn as "
-                  + "ash): at 1x, Ash Fall about 0.05 depth an hour, as heavy snow, Cinderfall under half that. Deep ash slows "
-                  + "walking as sand does, takes footprints, and can be cleared in a snow/sand clear area. Dry it lasts about ten "
-                  + "days; black rain washes it off in hours. Off: the weather still occurs (darkened sky, lightning on "
-                  + "Cinderfall), it just leaves no ash behind.");
-                using (Dependent(list, "ashfallRateMultiplier"))
-                {
-                    list.Label("Accumulation rate: " + ashfallRateMultiplier.ToString("0.00") + "x");
-                    ashfallRateMultiplier = list.Slider(ashfallRateMultiplier, 0.25f, 3f);
-                }
-            }
-                list.GapLine();
-            }
-
             if (Group(list, "Ash field", RimMandrake.Shared.SettingScope.Now, new[] { "ashWaterFertilityEnabled", "ashDryFertility", "ashWateredFertility", "ashNaturalWaterRadius", "blackRainWaterHours", "freshBurnBonusEnabled", "freshBurnBonus", "freshBurnDays", "ambientAshEnabled", "ambientAshShare", "ambientAshHeavy" }))
             {
                 list.Label("Deep ash is the Pyrelands' ordinary ground. Dry it feeds little; watered it grows almost anything; a fresh burn "
-                  + "feeds it for a few days. Hover a deep-ash cell to see \"watered\" and \"fresh burn\". Every number here is provisional.");
+                  + "feeds it for a few days (capped at 200% total fertility). Hover a deep-ash cell to see \"watered\" and \"fresh burn\".");
                 list.Label("Dry deep-ash fertility: " + ashDryFertility.ToStringPercent());
                 ashDryFertility = list.Slider(ashDryFertility, 0f, 1f);
+                ashWateredFertility = Mathf.Max(ashWateredFertility, ashDryFertility);
                 using (Dependent(list, "ashWaterFertilityEnabled", "ashWateredFertility", "ashNaturalWaterRadius", "blackRainWaterHours"))
                 {
                 list.CheckboxLabeled("Water makes deep ash fertile", ref ashWaterFertilityEnabled,
@@ -442,8 +365,9 @@ namespace RimMandrake.Pyrelands
                   + "fertility everywhere.");
                 using (Dependent(list, "ashWateredFertility", "ashNaturalWaterRadius", "blackRainWaterHours"))
                 {
-                    list.Label("Watered deep-ash fertility: " + ashWateredFertility.ToStringPercent());
+                    list.Label("Watered deep-ash fertility: " + ashWateredFertility.ToStringPercent() + " (at least dry fertility; total fertility capped at 200%)");
                     ashWateredFertility = list.Slider(ashWateredFertility, 0.4f, 2f);
+                    ashWateredFertility = Mathf.Max(ashWateredFertility, ashDryFertility);
                     list.Label("Natural water reach: " + ashNaturalWaterRadius + " cells (0 = only irrigation and Black Rain water)");
                     ashNaturalWaterRadius = Mathf.RoundToInt(list.Slider(ashNaturalWaterRadius, 0f, 5f));
                     list.Label("Black Rain waters the field for " + blackRainWaterHours + " hours after it ends (0 = it does not water)");
@@ -528,28 +452,12 @@ namespace RimMandrake.Pyrelands
                 list.GapLine();
             }
 
-            if (Group(list, "Absorbed mechanics (mandrake.rut.pyrelandsmechanics)", RimMandrake.Shared.SettingScope.Now, new[] { "burnLineEnabled", "windCarriesFireEnabled", "firePacePercent", "fireHawkSpreadEnabled", "fireHawkSightingLetterEnabled", "furnaceThermalEnabled", "furnaceWarmthStrength", "fireClockEnabled" }))
+            if (Group(list, "Absorbed mechanics (mandrake.rut.pyrelandsmechanics)", RimMandrake.Shared.SettingScope.Now, new[] { "burnLineEnabled", "fireHawkSpreadEnabled", "fireHawkSightingLetterEnabled", "furnaceThermalEnabled", "furnaceWarmthStrength", "fireClockEnabled" }))
             {
             using (Dependent(list, "burnLineEnabled", "fireHawkSpreadEnabled", "furnaceThermalEnabled", "furnaceWarmthStrength", "fireClockEnabled"))
             {
     list.CheckboxLabeled("Standing burn line", ref burnLineEnabled,
-                    "The grass fire that walks the map with its own burn intelligence, rather than "
-                  + "spreading and dying out like an ordinary vanilla fire. Off: fire behaves vanilla.");
-                using (Dependent(list, "windCarriesFireEnabled"))
-                {
-                    list.CheckboxLabeled("The wind carries the fire", ref windCarriesFireEnabled,
-                        "On natural ground that can burn, on any map, a fire is carried downwind once and never spreads back, so a burn walks one way with the map's "
-                      + "prevailing wind, as a front whose edges wander: a lone fire fans out, and gaps in a line close. Putting out the whole "
-                      + "head of a front stops it. "
-                      + "Off: vanilla's even spread, under which a grass fire grows as a ring and takes the whole map.");
-                using (Dependent(list, "firePacePercent"))
-                {
-                    list.Label("Fire pace: " + firePacePercent + "% (100% = Pyrelands 0.1.0's pace; default " + RM_BurnKernel.FirePacePercentDefault + "%)", -1f,
-                        (TipSignal?)("How soon each fire is carried to the next cell downwind, so how fast the head of a front walks. Higher: the head runs "
-                      + "faster and more of the front burns at once. 100% is Pyrelands 0.1.0, where a spark in grass barely caught."));
-                    firePacePercent = Mathf.RoundToInt(list.Slider(firePacePercent, 100f, 250f));
-                }
-                }
+                    "The standing burn keep-alive, burn history, approach warning and burrower nudges (fire spread and Fire pace live in Ignition's Mod Settings). Off: no standing-burn reseed or burn watch.");
                 list.CheckboxLabeled("Fire-hawk ember carrying", ref fireHawkSpreadEnabled,
                     "A fire-hawk can carry a live ember and drop it to start a new burn elsewhere. "
                   + "Off: fire-hawks never do this job.");
@@ -583,7 +491,7 @@ namespace RimMandrake.Pyrelands
     list.CheckboxLabeled("Giant furnace-beast (restart)", ref furnaceBeastGiant,
                     "Shipped default: ON. The furnace-beast is a giant (body size 9, a few per map, rarer), drawn huge, "
                   + "with a wider warmth and a bigger smouldering bed. Off after a restart: the classic beast (body size "
-                  + "3.2, herds of 3 to 7, its original sprite). Animals already spawned keep their size until regenerated.");
+                  + "3.2, herds of 3 to 7, its original sprite). Changing this on restart also changes existing furnace-beasts, because they share the same race definition.");
     list.CheckboxLabeled("Ullai herds (restart)", ref ullaiEnabled,
                     "Shipped default: ON. Long-legged ash-grazers in herds of 8 to 20 that drift to where it burned about two "
                   + "days ago. Off: none spawn wild (after a restart) and the herds stop following the burn at once.");
@@ -615,15 +523,6 @@ namespace RimMandrake.Pyrelands
                 list.GapLine();
             }
 
-            if (Group(list, "Firefoam sprayer", RimMandrake.Shared.SettingScope.Now, new[] { "sprayerFoamsPathEnabled" }))
-            {
-    list.CheckboxLabeled("Sprayer carriers foam the fire in their way", ref sprayerFoamsPathEnabled,
-                    "Shipped default: ON. A colonist holding the firefoam sprayer, not drafted, foams any fire on its own cell, on "
-                  + "the path ahead or beside it, on any map, then walks on with its job. Off: the sprayer fires only when you "
-                  + "draft the colonist and aim it.");
-                list.GapLine();
-            }
-
             if (Group(list, "Sand shovelling", RimMandrake.Shared.SettingScope.Now, new[] { "sandShovelEnabled", "sandShovelYieldMultiplier" }))
             {
     list.CheckboxLabeled("Shovel sand (Orders)", ref sandShovelEnabled,
@@ -638,17 +537,10 @@ namespace RimMandrake.Pyrelands
                 list.GapLine();
             }
 
-            if (Group(list, "People, herds and fire", RimMandrake.Shared.SettingScope.Now, new[] { "fireSenseEnabled", "mealBeforeFireDutyEnabled", "herdThirstEnabled" }))
+            if (Group(list, "Herds and water", RimMandrake.Shared.SettingScope.Now, new[] { "herdThirstEnabled" }))
             {
-                using (Dependent(list, "fireSenseEnabled", "mealBeforeFireDutyEnabled", "herdThirstEnabled"))
+                using (Dependent(list, "herdThirstEnabled"))
                 {
-    list.CheckboxLabeled("People step away from fire", ref fireSenseEnabled,
-                    "Shipped default: ON. While a fire burns on the map, idle wanders and walks for joy pick spots clear of every fire, and a "
-                  + "person steps off when fire reaches their cell, unless fighting it, carrying someone, drafted or on your order. Any map. "
-                  + "Off: people wander as vanilla, which never looks at fire.");
-    list.CheckboxLabeled("A hungry colonist eats before fire duty", ref mealBeforeFireDutyEnabled,
-                    "Shipped default: ON. While a fire burns on the map, an urgently hungry colonist breaks off firefighting for a meal and goes "
-                  + "back. Any map. Off: vanilla's order, where firefighting comes before eating until a colonist is starving.");
     list.CheckboxLabeled("Herds reach the water one at a time", ref herdThirstEnabled,
                     "Shipped default: ON. Needs FlowWorks' thirst. Each wild herd of grass-watered animals (the fire cast) starts with its own thirst, "
                   + "so herds visit the rare water a few days apart instead of all on one day. Any map. Off: every animal starts as FlowWorks sets it.");
@@ -684,7 +576,7 @@ namespace RimMandrake.Pyrelands
         public override void WriteSettings()
         {
             base.WriteSettings();
-            PyrelandsAshFieldPatches.ApplySettings();
+            AshFieldFertilityPatches.ApplySettings();
         }
     }
 }

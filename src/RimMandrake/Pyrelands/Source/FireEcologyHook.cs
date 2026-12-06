@@ -33,21 +33,11 @@ namespace RimMandrake.Pyrelands
             var h = new Harmony("mandrake.rm.pyrelands");
 
             Apply(h, AccessTools.Method(typeof(Fire), "TickInterval"),
-                  typeof(Patch_FireTick_AshAndScorchFruit), "fire-tick-ash-scorchfruit",
-                  "armed; burning cells on scorchable ground lay ash (sand depth) "
-                  + "and rarely seed a scorch-fruit pod");
+                  typeof(Patch_FireTick_AshAndScorchFruit), "fire-tick-scorchfruit",
+                  "armed; burning cells on scorchable ground stamp fresh burns and rarely seed a scorch-fruit pod (Ignition owns spread and ash)");
             Apply(h, AccessTools.Method(typeof(Fire), "TickInterval"),
                   typeof(Patch_FireTick_BlackRainDouses), "black-rain-douses-fire",
                   "armed; black rain deals its own Extinguish on top of vanilla rain's, so it puts a grass fire out");
-            Apply(h, AccessTools.Method(typeof(Fire), "TickInterval"),
-                  typeof(Patch_FireTick_WindCarries), "wind-carries-fire",
-                  "armed; on Pyrelands ground each fire lights one cell downwind, once, so a burn stays a line");
-            ApplyPrefix(h, AccessTools.Method(typeof(Fire), "TrySpread"),
-                  typeof(Patch_FireTrySpread_WindInstead), "no-even-spread-where-the-wind-carries",
-                  "armed; vanilla's even eight-way spread does not run for a ground fire the wind carries");
-            Apply(h, AccessTools.Method(typeof(FilthMaker), nameof(FilthMaker.CanMakeFilth)),
-                  typeof(Patch_FilthMaker_NoAshOnAsh), "no-vanilla-ash-on-natural-ground",
-                  "armed; flame leaves no Filth_Ash on ground that already carries the biome's own ash");
             Apply(h, AccessTools.Method(AccessTools.TypeByName("RimWorld.WorkGiver_StudyInteract"), "HasJobOnThing"),
                   typeof(Patch_StudyInteract_NotInTheFire), "no-study-in-the-fire",
                   "armed; nobody walks into a live front to study a scorch-fruit unless ordered");
@@ -103,24 +93,6 @@ namespace RimMandrake.Pyrelands
         }
     }
 
-    /// <summary>Vanilla's flame drops Filth_Ash (beauty -12) on all it destroys. Here that is every grass plant, so one burn laid
-    /// 50,000 of them over 62,500 cells beside our 50,000 loose ash (live, 2026-11-07): ash on deep ash, a cell reading "Ash,
-    /// Loose ash, Deep ash", colonists at "Ugly environment" and cleaning for days after every front. Ground that already
-    /// carries the biome's own ash (Pyrelands ground, or a cell under loose ash) takes no vanilla ash; a floor and all other ground
-    /// still get vanilla's (RM_FireEcoKernel.VanillaAshRefused).</summary>
-    public static class Patch_FilthMaker_NoAshOnAsh
-    {
-        public static void Postfix(ref bool __result, IntVec3 cell, Map map, ThingDef filthDef)
-        {
-            if (!__result || filthDef != ThingDefOf.Filth_Ash || map == null || !PyrelandsMechanicsGate.On || !cell.InBounds(map)) return;
-            // Only ground that already carries the biome's own ash refuses vanilla's (RM_FireEcoKernel.VanillaAshRefused).
-            TerrainDef terrain = map.terrainGrid.TerrainAt(cell);
-            bool ashMap = PyrelandsAsh.IsAshMap(map);
-            if (RM_FireEcoKernel.VanillaAshRefused(true, ashMap, terrain.IsFloor, terrain.defName, ashMap ? PyrelandsAsh.Depth(map, cell) : 0f))
-                __result = false;
-        }
-    }
-
     /// <summary>Scorch-fruit only stands in a fresh burn, right behind the front, and its shade-cloth study (EnvironmentalHazards'
     /// found-tech comp) is served automatically by vanilla's study work giver, which knows nothing of fire. On map n
     /// (2026-11-07) two colonists walked 70 cells into the opening front on day 0 and one came back with three burns. A pod
@@ -160,207 +132,8 @@ namespace RimMandrake.Pyrelands
         }
     }
 
-    /// <summary>One static drift field per map: a low-frequency noise giving every cell a target ash level 0..3
-    /// (RM_FireEcoKernel.DriftTarget, AshDepthPerLevel of sand depth each), shared by the fire's scar ash, yesterday's fire and the
-    /// ruins. Ash fall no longer reads it: it lays vanilla's sand fall, snow's even sheet (PyrelandsAsh). Conductor ruling 2026-11-07
-    /// on map s: "make the drifts fewer, of varied size and clustered (pooled against walls and along the burn edge), rather than
-    /// redrawing the grain again." Unsaved: rebuilt from the map's own uniqueID, so a reload puts every drift's ceiling back.</summary>
-    public static class PyrelandsDriftField
-    {
-        private sealed class Field
-        {
-            public int mapId;
-            public Verse.Noise.Perlin noise;
-            public RM_DriftCuts cuts;
-        }
-
-        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Map, Field> fields =
-            new System.Runtime.CompilerServices.ConditionalWeakTable<Map, Field>();
-
-        // ~10-cell features: a clump is a few cells across with a core, and a wide bare stretch lies between clumps. The old
-        // ash-fall field (0.045) banked over 20-cell sweeps, wider than a burn scar's own width.
-        private const double Frequency = 0.1;
-        // A 48x48 lattice of samples sets the cuts: enough for stable quantiles, never a scan of every cell.
-        private const int SampleSide = 48;
-
-        private static Field For(Map map)
-        {
-            if (fields.TryGetValue(map, out Field f) && f.mapId == map.uniqueID) return f;
-            if (f != null) fields.Remove(map);
-            f = new Field { mapId = map.uniqueID };
-            f.noise = new Verse.Noise.Perlin(Frequency, 2.0, 0.5, 3, map.uniqueID * 7919 + 1543, Verse.Noise.QualityMode.Medium);
-            var samples = new float[SampleSide * SampleSide];
-            for (int i = 0; i < SampleSide; i++)
-            {
-                for (int j = 0; j < SampleSide; j++)
-                {
-                    double x = (i + 0.5) * map.Size.x / SampleSide;
-                    double z = (j + 0.5) * map.Size.z / SampleSide;
-                    samples[i * SampleSide + j] = (float)f.noise.GetValue(x, 0.0, z);
-                }
-            }
-            f.cuts = RM_FireEcoKernel.DriftCuts(samples);
-            fields.Add(map, f);
-            return f;
-        }
-
-        /// <summary>True when a cardinal neighbour holds an edifice (rock, a wall, a ruin): the lee ash banks against.</summary>
-        public static bool Lee(Map map, IntVec3 c)
-        {
-            for (int k = 0; k < 4; k++)
-            {
-                IntVec3 n = c + GenAdj.CardinalDirections[k];
-                if (n.InBounds(map) && n.GetEdifice(map) != null) return true;
-            }
-            return false;
-        }
-
-        /// <summary>True when a cardinal neighbour still holds standing grass that is not burning: the scar's rim.</summary>
-        public static bool BurnEdge(Map map, IntVec3 c)
-        {
-            for (int k = 0; k < 4; k++)
-            {
-                IntVec3 n = c + GenAdj.CardinalDirections[k];
-                if (!n.InBounds(map)) continue;
-                Plant p = n.GetPlant(map);
-                if (p != null && !p.def.plant.IsTree && !n.ContainsStaticFire(map)) return true;
-            }
-            return false;
-        }
-
-        /// <summary>The cell's target thickness 0..3: the field's height, plus the lee, plus the burn edge when it may count.</summary>
-        public static int Target(Map map, IntVec3 c, bool countEdge)
-        {
-            Field f = For(map);
-            float n = (float)f.noise.GetValue(c.x, 0.0, c.z);
-            return RM_FireEcoKernel.DriftTarget(n, f.cuts, Lee(map, c), countEdge && BurnEdge(map, c));
-        }
-
-        /// <summary>Lays a burned cell's whole scar ash at once (yesterday's fire, GenStep_PyrelandsYesterdayFire): its drift-field
-        /// target with the lee and the burn edge, never spilling, never thinning a deeper drift already there.</summary>
-        public static void LayScarAsh(Map map, IntVec3 c)
-        {
-            if (map == null || !c.InBounds(map)) return;
-            PyrelandsAsh.RaiseTo(map, c, RM_FireEcoKernel.ScarAshLaid(PyrelandsAsh.Depth(map, c), Target(map, c, true)));
-        }
-    }
-
-    // RIMMANDRAKE_TUNE_BLACK_RAIN_DOUSING_VANILLA_RAIN_TOO_WEAK: vanilla rain loses to an ember-grass fire (Extinguish 10 = -0.10 vs
-    // +0.132 growth per 150 ticks; RM_FireEcoKernel.FireSizeAfterRainBeat), so black rain, "the loop's full stop", put out nothing
-    // sooner than a clear sky (Pyrelands visit 1, rain_fire.py: both pads out at 2,250 ticks). On the fire's own 150-tick beat, after
-    // vanilla's DoComplexCalcs, black rain deals RM_PyrelandsSettings.blackRainDousing more, on the fires vanilla rain reaches.
-    // The wind carries the fire (RM_BurnKernel, same heading). A free-standing fire on natural ground of any map (not a
-    // floor) takes no part in vanilla's even spread; once, RM_BurnKernel.CarryAge after it is lit, it lights the first cell downwind
-    // that can take fire (vanilla's own ChanceToStartFireIn: grass, a crop, a wooden wall). A fire on a floor or a building keeps
-    // vanilla's rule. Both patches read one predicate, so the two can never disagree about a fire.
-    public static class WindCarriedFire
-    {
-        private static Map cachedMap;
-        private static MapComponent_BurnLine cachedBurn;
-
-        internal static bool Governs(Fire fire, out MapComponent_BurnLine burn)
-        {
-            burn = null;
-            if (fire == null || !fire.Spawned || fire.parent != null) return false;
-            Map map = fire.Map;
-            // One component lookup per map, not per fire tick (GetComponent walks the map's component list).
-            if (!ReferenceEquals(map, cachedMap))
-            {
-                cachedMap = map;
-                cachedBurn = MapComponent_BurnLine.For(map);
-            }
-            burn = cachedBurn;
-            if (burn == null || !burn.WindCarries) return false;
-            // Natural ground only (any Pyrelands ground, or the soil and gravel pockets): a fire on a floor keeps vanilla's rule.
-            return FireEcologyHookMod.IsScorchableGround(fire.Position.GetTerrain(map));
-        }
-
-        // RIMMANDRAKE_WIDEN_PYRE_FIRE_TRAILS_RUN_AS_RULER_STRAIGHT_LANES: the carry and the gap heal are RM_BurnKernel.CarryPlan;
-        // this reads the map for it (a fire on the cell, vanilla's ChanceToStartFireIn, the ash field's burn stamp) and lights.
-        internal static void Carry(Fire fire, MapComponent_BurnLine burn)
-        {
-            Map map = fire.Map;
-            burn.MarkCarried(fire);
-            IntVec3 at = fire.Position;
-            int now = Find.TickManager.TicksGame;
-            MapComponent_PyrelandsAshField ash = MapComponent_PyrelandsAshField.For(map);
-            float rollSide = Rand.Value;
-            Func<int, int, RM_BurnKernel.RM_CarryCell> cell = (dx, dz) => CellState(map, new IntVec3(at.x + dx, 0, at.z + dz));
-            Func<int, int, bool> anchor = (dx, dz) => Anchor(map, ash, burn, new IntVec3(at.x + dx, 0, at.z + dz), now);
-            int n = RM_BurnKernel.CarryPlan(burn.WindBearing, Rand.Value, Rand.Value, rollSide, RM_BurnKernel.WindCarryReach,
-                RM_BurnKernel.HealReach, cell, anchor, planX, planZ, out bool healed);
-            n = RM_BurnKernel.FlankPlan(burn.WindBearing, rollSide, at.x, at.z, GroundSeed(map), RM_BurnKernel.HealReach, cell, anchor,
-                planX, planZ, n, healed);
-            for (int i = 0; i < n; i++)
-            {
-                FireUtility.TryStartFireIn(new IntVec3(at.x + planX[i], 0, at.z + planZ[i]), map, Fire.MinFireSize, fire.instigator);
-            }
-        }
-
-        // RIMMANDRAKE_WIDEN_PYRE_LONE_FIRE_INTO_A_FRONT: the ground's noise (RM_BurnKernel.CarryAge, FlankPlan) is one field per map.
-        internal static int GroundSeed(Map map) => map.uniqueID * 7919 + 4177;
-
-        private static readonly int[] planX = new int[2];
-        private static readonly int[] planZ = new int[2];
-
-        private static RM_BurnKernel.RM_CarryCell CellState(Map map, IntVec3 c)
-        {
-            if (!c.InBounds(map)) return RM_BurnKernel.RM_CarryCell.Bare;
-            if (c.ContainsStaticFire(map)) return RM_BurnKernel.RM_CarryCell.Burning;
-            return FireUtility.ChanceToStartFireIn(c, map) > 0f ? RM_BurnKernel.RM_CarryCell.Fuel : RM_BurnKernel.RM_CarryCell.Bare;
-        }
-
-        private static bool Anchor(Map map, MapComponent_PyrelandsAshField ash, MapComponent_BurnLine burn, IntVec3 c, int now)
-        {
-            if (!c.InBounds(map)) return false;
-            int stamp = Math.Max(ash != null ? ash.BurnTickAt(c) : -1, burn.CarriedAt(c));
-            return RM_BurnKernel.RecentBurn(c.ContainsStaticFire(map), stamp, now, RM_BurnKernel.HealRecentTicks);
-        }
-    }
-
-    public static class Patch_FireTick_WindCarries
-    {
-        public static void Postfix(Fire __instance)
-        {
-            try
-            {
-                // bar fire_catches_and_runs: the Fire pace setting, read here so a change takes on the next tick
-                int pace = RM_PyrelandsSettings.firePacePercent;
-                if (__instance == null || __instance.TicksSinceSpawn < RM_BurnKernel.CarryTicks(pace)) return;
-                if (!WindCarriedFire.Governs(__instance, out MapComponent_BurnLine burn)) return;
-                bool carried = burn.WasCarried(__instance);
-                IntVec3 at = __instance.Position;
-                int age = carried ? 0 : RM_BurnKernel.CarryAge(at.x, at.z, WindCarriedFire.GroundSeed(__instance.Map),
-                    at.GetPlant(__instance.Map)?.HitPoints ?? 0, pace);
-                if (RM_BurnKernel.WindCarryDue(true, true, true, carried, __instance.TicksSinceSpawn, age))
-                {
-                    WindCarriedFire.Carry(__instance, burn);
-                }
-            }
-            catch (Exception e)
-            {
-                Log.WarningOnce("[RimMandrake.Pyrelands] wind-carries-fire: " + e.Message, 0x46E23);
-            }
-        }
-    }
-
-    public static class Patch_FireTrySpread_WindInstead
-    {
-        public static bool Prefix(Fire __instance)
-        {
-            try
-            {
-                bool governed = WindCarriedFire.Governs(__instance, out _);
-                return RM_BurnKernel.VanillaSpreadRuns(governed, true, true);
-            }
-            catch (Exception e)
-            {
-                Log.WarningOnce("[RimMandrake.Pyrelands] no-even-spread-where-the-wind-carries: " + e.Message, 0x46E24);
-                return true;
-            }
-        }
-    }
-
+    // Pyrelands 0.3.0 handoff: wind-driven ground fire spread and loose ash moved to RimMandrake: Ignition.
+    // Black rain's extra Extinguish stays here for RM_FE_BlackRain.
     public static class Patch_FireTick_BlackRainDouses
     {
         private static WeatherDef blackRain;
@@ -467,25 +240,10 @@ namespace RimMandrake.Pyrelands
                     ash?.StampBurn(pos, Find.TickManager.TicksGame);
                 }
                 bool fruitNative = RM_FireEcoKernel.NativePlantSpawn(RM_PyrelandsSettings.scorchFruitEnabled, usable && RM_PyrelandsBiomeTraits.NativeFirePlants(map.Biome));
-                if (!RM_FireEcoKernel.FireTickMayRoll(PyrelandsMechanicsGate.On, RM_PyrelandsSettings.ashDustingEnabled,
+                if (!RM_FireEcoKernel.FireTickMayRoll(PyrelandsMechanicsGate.On, false,
                         fruitNative, usable, __instance.parent != null, scorchable)) return;
 
-                // Ash dusting: the scar's ash, as sand depth (PyrelandsAsh; vanilla's Filth_Ash is kept off natural ground here,
-                // Patch_FilthMaker_NoAshOnAsh). A fire heaps its own cell up to that cell's drift-field target and never spills: rolled
-                // per tick with no target, a long burn filled every cell to the cap and the scar read as one pale sheet (map n,
-                // 2026-11-07). Ash fall lays the even sheet over all of it.
-                if (RM_PyrelandsSettings.ashDustingEnabled && map.sandGrid != null)
-                {
-                    // The target is fixed per cell (PyrelandsDriftField), so a long burn cannot re-roll its way in or past it. A
-                    // hashed third of the cells at x1 read as polka dots (map s, 2026-11-07): every drift alone and one size. Now most
-                    // cells take none and the rest lie in clumps with x2-x3 cores, pooled in the lee and along the rim. The rim counts
-                    // only once the fire has burned a while: early on, the grass ahead of the front has not caught yet.
-                    if (Rand.Chance(RM_FireEcoKernel.DustChance(RM_PyrelandsSettings.ashDustingChance, delta)))
-                    {
-                        int target = PyrelandsDriftField.Target(map, pos, __instance.TicksSinceSpawn >= RM_FireEcoKernel.ScarEdgeSettleTicks);
-                        PyrelandsAsh.RaiseTo(map, pos, RM_FireEcoKernel.ScarAshStep(PyrelandsAsh.Depth(map, pos), target));
-                    }
-                }
+                // Loose ash dusting from fire moved to Ignition 0.2.0 (bar one_ash_one_smoke_harm).
 
                 // Scorch-fruit — rare, and only ever appears this way (never
                 // in a biome's ordinary wildPlants list), and only on a map whose
@@ -701,9 +459,8 @@ namespace RimMandrake.Pyrelands
                         }
                         if (Rand.Chance(atRim ? 0.35f : 0.7f))
                         {
-                            // a wall cell (Fillage Full) holds no sand, so it
-                            // simply gets none, and nothing spills past the ruin.
-                            PyrelandsAsh.RaiseTo(map, c, RM_FireEcoKernel.AshDepthPerLevel);
+                            // Pyrelands 0.3.0: ruin ash is laid through Ignition's single ash store.
+                            PyrelandsIgnitionBridge.DepositAsh(map, c, RM_FireEcoKernel.AshDepthPerLevel);
                         }
                     }
                 }
@@ -768,7 +525,7 @@ namespace RimMandrake.Pyrelands
                         else if (RM_FireEcoKernel.RuinScorchLays(false, cur?.defName)) map.terrainGrid.SetTerrain(c, ashDeep);
                         if (Rand.Chance(atRim ? 0.35f : 0.7f))
                         {
-                            PyrelandsAsh.RaiseTo(map, c, RM_FireEcoKernel.AshDepthPerLevel);
+                            PyrelandsIgnitionBridge.DepositAsh(map, c, RM_FireEcoKernel.AshDepthPerLevel);
                         }
                     }
                 }
@@ -801,6 +558,7 @@ namespace RimMandrake.Pyrelands
             ColorDef charred = DefDatabase<ColorDef>.GetNamedSilentFail("RM_FE_Charred");
             if (charred == null) return false;
             if (map.terrainGrid.ColorAt(c) != charred) map.terrainGrid.SetTerrainColor(c, charred);
+            PyrelandsIgnitionBridge.DepositRuinSoot(map, c, 0.25f);
             return true;
         }
     }
@@ -872,12 +630,11 @@ namespace RimMandrake.Pyrelands
             Map map = Find.CurrentMap;
             if (map == null) return "error=no current map";
             if (!int.TryParse((args ?? "").Trim(), out int since)) return "error=args must be sinceTick";
-            MapComponent_BurnLine line = MapComponent_BurnLine.For(map);
             var fires = new List<string>();
             foreach (Thing t in map.listerThings.ThingsOfDef(ThingDefOf.Fire))
             {
                 if (!(t is Fire f) || f.parent != null) continue;
-                fires.Add(f.Position.x + ":" + f.Position.z + ":" + (line != null ? line.CarriedAt(f.Position) : -1));
+                fires.Add(f.Position.x + ":" + f.Position.z + ":" + PyrelandsIgnitionBridge.BurnTickFromIgnition(map, f.Position));
             }
             var burned = new List<string>();
             int open = 0;

@@ -127,7 +127,7 @@ namespace RimMandrake.Pyrelands
                 CompFireHawkSpread comp = pawn.TryGetComp<CompFireHawkSpread>();
                 float size = comp?.Props.startFireSize ?? PyrelandsTuning.SmoulderFireSize;
 
-                bool lit = FireUtility.TryStartFireIn(cell, pawn.Map, size, pawn);
+                bool lit = PyrelandsIgnitionBridge.SubmitAnimalFireAttempt(pawn.Map, cell, size, "pyrelands_firehawk", pawn);
                 if (lit)
                 {
                     FleckMaker.ThrowFireGlow(cell.ToVector3Shifted(), pawn.Map, 1f);

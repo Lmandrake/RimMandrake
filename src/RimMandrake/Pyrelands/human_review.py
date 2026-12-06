@@ -260,9 +260,9 @@ def station_defs():
         "west to east. Weak spot: the furnace hide has no texture of its own (it draws its parent leather).",
         ["Hover each: label and description.", "Equip the sprayer and aim it at BURNING NOW."], "Fruit rots in ~4 days.",
         items=[("RM_FurnaceHide", 20, 1, 6), ("RM_FE_ScorchFruitYield", 10, 4, 6),
-               ("RM_FE_FirefoamSprayer", 1, 7, 6), ("RM_GlassSand", 30, 10, 6)],
+               ("RM_IgnitionFirefoamSprayer", 1, 7, 6), ("RM_GlassSand", 30, 10, 6)],
         marks=[(1, 8, "hide"), (4, 8, "fruit"), (7, 8, "sprayer"), (10, 8, "glass sand")],
-        expect_things=["RM_FurnaceHide", "RM_FE_ScorchFruitYield", "RM_FE_FirefoamSprayer", "RM_GlassSand"])
+        expect_things=["RM_FurnaceHide", "RM_FE_ScorchFruitYield", "RM_IgnitionFirefoamSprayer", "RM_GlassSand"])
 
     # ---- E CREATURES (the fire cast, each alone in a roofed pen)
     add("E", "FIRE-HAWK", "flyer, shown standing only",
@@ -1155,7 +1155,7 @@ class Review(object):
         self.call("jawa/room_heat", x=x + w // 2, z=z + h // 2, mode="set", value=21.0)
         fx, fz, fw, fh = FREE["rect"]
         stock = [("Steel", 75), ("WoodLog", 75), ("BlocksGranite", 75), ("ComponentIndustrial", 20), ("RM_GlassSand", 60),
-                 ("MealSurvivalPack", 20), ("MedicineIndustrial", 10), ("RM_FE_FirefoamSprayer", 1), ("RM_FE_FirefoamSprayer", 1)]
+                 ("MealSurvivalPack", 20), ("MedicineIndustrial", 10), ("RM_IgnitionFirefoamSprayer", 1), ("RM_IgnitionFirefoamSprayer", 1)]
         for i, (d, n_) in enumerate(stock):
             self.call("rimworld/spawn_thing", defName=d, stackCount=n_, x=fx + 2 + 2 * i, z=fz + 1)
 
@@ -1207,8 +1207,8 @@ class Review(object):
                 self.call("jawa/set_roof_batch", ops="%s:%d,%d,%d,%d" % ((d,) + g(x, z) + (w, h)))
             for d, x, z, n_ in u.get("spawn", []):
                 self.call("jawa/spawn_batch", ops="%s:%d,%d,%d" % ((d,) + g(x, z) + (n_,)))
-            for x, z, w, h, depth in u.get("ash", []):   # ash is sand depth, not a thing (PyrelandsAsh.LayAsh)
-                self.call("jawa/static_call", type="RimMandrake.Pyrelands.PyrelandsAsh", method="LayAsh",
+            for x, z, w, h, depth in u.get("ash", []):   # ash is in Ignition's single store (PyrelandsIgnitionBridge.LayAsh)
+                self.call("jawa/static_call", type="RimMandrake.Pyrelands.PyrelandsIgnitionBridge", method="LayAsh",
                           args="%d,%d,%d,%d|%s" % (g(x, z) + (w, h, depth)))
             for d, n_, x, z in u.get("items", []):
                 self.call("rimworld/spawn_thing", defName=d, stackCount=n_, x=ox + x, z=oz + z)

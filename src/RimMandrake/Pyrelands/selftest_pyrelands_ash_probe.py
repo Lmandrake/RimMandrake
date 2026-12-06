@@ -134,10 +134,12 @@ def static_checks():
     # The parts come from the cell too (blind challenge cycle 3: ProbeCell handing ProbeLine 0 for the bonus stayed green,
     # and the probe then read bonus=0 on a fresh scar while the grid's fertility carried it).
     for need in ("RM_PyrelandsSettings.ashWaterFertilityEnabled", "PyrelandsMechanicsGate.On", "c.Roofed(m)", "FertilityCap",
-                 "comp?.BonusAt(c, now)", "comp.IsWatered(c, now)", "comp.burnTick[i]", "comp?.blackRainWateredUntil",
+                 "comp?.BonusAt(c, now)", "comp.IsWatered(c, now)", "comp?.BurnTickAt(c)", "comp?.blackRainWateredUntil",
                  "RM_PyrelandsSettings.freshBurnDays"):
         if need not in call:
             bad.append("ProbeCell does not pass %s" % need)
+    if not re.search(r"public int BurnTickAt\(IntVec3 c\)[\s\S]{0,400}BurnTickFromIgnition", f):
+        bad.append("BurnTickAt does not combine local burnTick with Ignition's burn record (BurnTickFromIgnition)")
     if not re.search(r"public static string ProbeRect\(string rect\)[\s\S]{0,900}ProbeCell\(", f):
         bad.append("no ProbeRect over ProbeCell (the leaf asks for a rectangle)")
     v = open(VALIDATION, encoding="utf-8").read()

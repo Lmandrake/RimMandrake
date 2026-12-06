@@ -52,7 +52,12 @@
     <moveSpeedMultiplier>0.95</moveSpeedMultiplier>
     <rainRate>0</rainRate>
     <snowRate>0</snowRate>
-    <sandRate>1.2</sandRate>
+    <sandRate>0</sandRate>
+    <modExtensions>
+      <li Class="RimMandrake.Ignition.RM_IgnitionWeatherAsh" MayRequire="mandrake.rm.ignition">
+        <amount>1.0</amount>
+      </li>
+    </modExtensions>
     <windSpeedFactor>1.2</windSpeedFactor>
     <windSpeedOffset>0.5</windSpeedOffset>
     <preventSkygaze>true</preventSkygaze>

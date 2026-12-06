@@ -132,7 +132,7 @@ namespace RimMandrake.Pyrelands
             bool active, bool waterOn, bool gateOn, float cap)
         {
             var inv = System.Globalization.CultureInfo.InvariantCulture;
-            string refused = !gateOn ? "Pyrelands mechanics are off (Mod enabled, or the Baroque Biomes roster toggle)"
+            string refused = !gateOn ? "Pyrelands mechanics are off (Mod enabled)"
                 : !waterOn ? "the ash field is off (ashWaterFertilityEnabled)" : null;
             bool wetNow = waterOn && watered;
             float lift = wetNow ? wateredFertility - baseFertility : 0f;
@@ -240,8 +240,7 @@ namespace RimMandrake.Pyrelands
         /// <summary>The choking smoke weather (owner 2026-11-13: "the choking smoke that sometimes come as its own weather"; bar
         /// pyre_smoke_weather_chokes; Defs/WeatherDefs/Smoke.xml) and its sign (Defs/HediffDefs/RM_PyrelandsHediffs.xml).</summary>
         public const string SmokeWeatherDefName = "RM_FE_Weather_Smoke";
-        public const string SmokeChokeHediffDefName = "RM_FE_SmokeChoke";
-        /// <summary>MapComponent_RM_SmokeWeather's beat. 250 = vanilla's rare tick: a pawn's sign moves 10 times a game hour.</summary>
+        /// <summary>MapComponent_RM_SmokeWeather's historical beat (kept for kernel fuzz compatibility).</summary>
         public const int SmokeCheckIntervalTicks = 250;
         /// <summary>Severity a beat in the open under a full smoke sky, before resistance: 0.20 a game hour against the hediff's
         /// -2.4 a day (-0.10 an hour, HediffCompProperties_SeverityPerDay in the def), so +0.10 an hour net: "choking" (0.35)

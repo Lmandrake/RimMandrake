@@ -55,8 +55,13 @@
     <moveSpeedMultiplier>0.85</moveSpeedMultiplier>
     <rainRate>0</rainRate>
     <snowRate>0</snowRate>
-    <!-- 2026-11-08: ash is vanilla sand on an ash map (Source/PyrelandsAshSand.cs); cinderfall lays it at 0.45 of ash fall's 1.2. -->
-    <sandRate>0.54</sandRate>
+    <!-- Pyrelands 0.3.0: ash is Ignition's one ash store (RM_IgnitionWeatherAsh); sandRate stays 0. -->
+    <sandRate>0</sandRate>
+    <modExtensions>
+      <li Class="RimMandrake.Ignition.RM_IgnitionWeatherAsh" MayRequire="mandrake.rm.ignition">
+        <amount>0.45</amount>
+      </li>
+    </modExtensions>
     <temperatureRange>0~999</temperatureRange>
     <windSpeedFactor>1.8</windSpeedFactor>
     <windSpeedOffset>1.5</windSpeedOffset>

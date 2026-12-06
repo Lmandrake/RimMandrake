@@ -105,7 +105,7 @@ namespace RimMandrake.Pyrelands
             {
                 return;
             }
-            if (FireUtility.TryStartFireIn(cell, map, PyrelandsTuning.FurnaceSleepIgnitionFireSize, beast))
+            if (PyrelandsIgnitionBridge.SubmitAnimalFireAttempt(map, cell, PyrelandsTuning.FurnaceSleepIgnitionFireSize, "pyrelands_furnace_bed", beast))
             {
                 map.terrainGrid.Notify_TerrainBurned(cell);
                 sleepLitAfterTicks = restingTicks;
@@ -165,7 +165,7 @@ namespace RimMandrake.Pyrelands
                 // instigator: the beast. A TAMED beast therefore charges the
                 // colony's own arson debt in MapComponent_BurnLine — the ranch's
                 // operating cost, made mechanical (§8d).
-                if (FireUtility.TryStartFireIn(cell, map, PyrelandsTuning.SmoulderFireSize, beast))
+                if (PyrelandsIgnitionBridge.SubmitAnimalFireAttempt(map, cell, PyrelandsTuning.SmoulderFireSize, "pyrelands_furnace_bed", beast))
                 {
                     map.terrainGrid.Notify_TerrainBurned(cell);
                 }

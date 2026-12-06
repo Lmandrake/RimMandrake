@@ -41,13 +41,9 @@
       <texPath>Things/Plant/RM_FE_EmberGrass</texPath>
       <graphicClass>Graphic_Random</graphicClass>
     </graphicData>
-    <!-- hideAtSnowOrSandDepth stated, never left at vanilla's 99999 default (ThingDef.cs:195): ash is stored as sand depth
-         (PyrelandsAshSand.cs), and at 0.5 vanilla stopped drawing the grass under deep ash (SectionLayer_Things.cs:66) and
-         stopped grazing it (Plant.cs:193 IngestibleNow). Bar grass_still_seen_under_ash: standing grass is drawn under the ash,
-         so it stays drawn and grazeable at every ash and snow depth. It must be STATED: MovingDunes, composed into the same
-         package, sets every plant still at 99999 to its plantHideDepth 0.55 at startup (MovingDunesMod.ApplyHideDepths), and
-         live the grass then vanished under 0.75 ash (in-game visit 1, 2026-11-29; selftest_pyrelands_grass_hide_depth.py). -->
-    <hideAtSnowOrSandDepth>9999</hideAtSnowOrSandDepth>
+    <!-- Pyrelands 0.3.0 (bar grass_still_seen_under_ash, HIS-3): ordinary ash (<= 0.50) leaves tall ember grass visible;
+         very deep ash (> 0.80) hides it while it lives underneath. Explicitly stated (< 99999) so MovingDunes keeps it. -->
+    <hideAtSnowOrSandDepth>0.80</hideAtSnowOrSandDepth>
     <!-- Open-sky grass: under a roof it wilts, then withers, and each plant dies at its own time about a day in (0.6..1.4 of
          witherTicks 60000, RM_RoofWitherKernel), leaving dead grass that crumbles (DeadGrass.xml). A room built on the grass
          carpet clears over most of a day, not on one tick. -->
@@ -56,15 +52,6 @@
         <remainsDef>RM_FE_DeadGrass</remainsDef>
       </li>
     </comps>
-    <!-- Ash fall greys the grass where it drifts (Source/PyrelandsAshDust.cs, overlays from ash_dust_gen.py). The charred
-         leafless sprites take none. -->
-    <modExtensions>
-      <li Class="RimMandrake.Pyrelands.RM_AshDustExtension">
-        <overlays>
-          <li><basePath>Things/Plant/RM_FE_EmberGrass</basePath><overlayPath>Things/Plant/RM_FE_AshDust/EmberGrass</overlayPath></li>
-        </overlays>
-      </li>
-    </modExtensions>
     <ingestible />
     <plant>
       <!-- Grows on almost anything, dry deep ash (0.70) included; it

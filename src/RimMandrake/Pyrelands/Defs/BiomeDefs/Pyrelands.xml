@@ -96,6 +96,12 @@
         <degreeWeight>2.6</degreeWeight>
         <rainfallDivisor>120</rainfallDivisor>
       </li>
+      <!-- Wind contract (Ignition 0.2.0, bar burn_comes_from_upwind): Pyrelands' prevailing wind blows toward east (0 deg = +x),
+           biasing Ignition's wandering wind and calm-air incoming-fire edge selection. -->
+      <li Class="RimMandrake.Ignition.RM_IgnitionBiomeWind" MayRequire="mandrake.rm.ignition">
+        <prevailingBearingDegrees>0</prevailingBearingDegrees>
+        <prevailingBias>0.35</prevailingBias>
+      </li>
       <!-- Direct Sun runs here as on every sunlit map, by the sun's height alone (DIRECT_SUN_UNIFY_GEOMETRY_ALONE_DECIDES):
            this biome carries no sun number. -->
       <!-- BIOME_ARRIVAL_LETTERS_ALL_1 (DESIGN_PASS X-6/FV-5): PLACEHOLDER text drafted by an agent from this biome's

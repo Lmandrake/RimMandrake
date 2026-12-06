@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using RimMandrake.Ignition;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -107,8 +108,6 @@ namespace RimMandrake.Pyrelands
                 return false;
             }
             PyrelandsYesterdayFire.Lay(map, scarCentre, scarEdge, scarRadius, Find.TickManager.TicksGame);
-            // Yesterday's fire walked in from that edge: that is the way this map's wind blows.
-            MapComponent_BurnLine.For(map)?.SetWindFromScar(scarEdge);
             scarLaid = true;
             scarArcLit = false;
             return true;
@@ -213,6 +212,20 @@ namespace RimMandrake.Pyrelands
             nextFrontTick = Find.TickManager.TicksGame;
         }
 
+        /// <summary>Live scene probe (sc_burn_comes_from_upwind): runs TryStartFront on the current map immediately and
+        /// reports "status=...;x=...;z=...;bearing=..." using Ignition's current weather wind.</summary>
+        public static string ForceFrontForTest()
+        {
+            Map m = Find.CurrentMap;
+            MapComponent_BurnLine burn = MapComponent_BurnLine.For(m);
+            if (m == null || burn?.FireFront == null) return "status=NoMap;x=-1;z=-1;bearing=0";
+            burn.FireFront.TryStartFront(out IntVec3 litCell, out IncomingFireStatus status);
+            WindSample w = PyrelandsIgnitionBridge.WeatherWind(m);
+            return string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                "status={0};x={1};z={2};bearing={3:0.0}",
+                status, litCell.IsValid ? litCell.x : -1, litCell.IsValid ? litCell.z : -1, w.BearingDegrees);
+        }
+
         /// <summary>Called from MapComponent_BurnLine's already-gated tick: this
         /// only ever runs on a Pyrelands map, on the watch interval.</summary>
         public void Tick()
@@ -239,20 +252,24 @@ namespace RimMandrake.Pyrelands
                 return;
             }
 
-            int lit = TryStartFront();
-            if (lit > 0)
+            if (TryStartFront(out IntVec3 litCell, out IncomingFireStatus status))
             {
-                // Where the wind carries fire the letter says which way the line walks (the compass word of the wind's bearing).
-                MapComponent_BurnLine burn = MapComponent_BurnLine.For(map);
+                WindSample w = PyrelandsIgnitionBridge.WeatherWind(map);
+                bool hasWind = !w.IsCalm && w.Strength > 0.0;
                 Find.LetterStack.ReceiveLetter(
                     "RM_FireFrontLetterLabel".Translate(),
-                    burn != null && burn.WindCarries
+                    hasWind
                         ? "RM_FireFrontLetterTextWind".Translate(("RM_Compass" + RM_BurnKernel.CompassIndex(
-                            Mathf.RoundToInt(100f * Mathf.Sin(burn.WindBearing * Mathf.Deg2Rad)),
-                            Mathf.RoundToInt(100f * Mathf.Cos(burn.WindBearing * Mathf.Deg2Rad)))).Translate())
+                            Mathf.RoundToInt(100f * (float)w.Vx),
+                            Mathf.RoundToInt(100f * (float)w.Vy))).Translate())
                         : "RM_FireFrontLetterText".Translate(),
                     LetterDefOf.NegativeEvent,
-                    new TargetInfo(lastOrigin, map));
+                    new TargetInfo(litCell, map));
+            }
+            else if (status == IncomingFireStatus.WaitingNoUpwindFuel || status == IncomingFireStatus.WaitingNoCandidates)
+            {
+                // No safe upwind edge has fuel yet: wait and check again after 6 game hours, sending no warning.
+                nextFrontTick = Find.TickManager.TicksGame + GenDate.TicksPerHour * 6;
             }
         }
 
@@ -276,18 +293,60 @@ namespace RimMandrake.Pyrelands
         private IntVec3 lastOrigin = IntVec3.Invalid;
 
         /// <summary>
-        /// Light the front. Returns how many cells actually took, which is 0 on a
-        /// map that is soaked, paved or entirely roofed — a legitimate outcome,
-        /// not an error, and the clock has already been re-armed either way.
+        /// Pyrelands 0.3.0 (bar burn_comes_from_upwind): collects lawful edge fuel candidates and asks Ignition's
+        /// incoming-fire contract (RM_IgnitionIncomingFire.TryStart) to pick and light a safe upwind edge cell.
+        /// Returns true only when status == IncomingFireStatus.Lit so the Burn letter points at the exact fire that took.
         /// </summary>
-        private int TryStartFront()
+        private bool TryStartFront(out IntVec3 litCell, out IncomingFireStatus status)
         {
-            if (!TryFindOrigin(out IntVec3 origin))
+            List<IntVec3> candidates = CollectUpwindEdgeCandidates();
+            if (RM_IgnitionIncomingFire.TryStart(map, candidates, map.Center, "pyrelands_burn", "PyrelandsClock",
+                    out litCell, out status) && status == IncomingFireStatus.Lit && litCell.IsValid)
             {
-                return 0;
+                lastOrigin = litCell;
+                return true;
             }
-            lastOrigin = origin;
-            return IgniteAt(origin, null);
+            litCell = IntVec3.Invalid;
+            return false;
+        }
+
+        /// <summary>Lawful edge-band candidates around all four borders of the map, preferring standing ember grass so
+        /// Ignition's upwind edge chooser selects a fuelled grass site on the upwind edge.</summary>
+        private List<IntVec3> CollectUpwindEdgeCandidates()
+        {
+            var ember = new List<IntVec3>();
+            var other = new List<IntVec3>();
+            int w = map.Size.x, h = map.Size.z;
+            const int margin = 4;
+            const int band = 6;
+            if (w <= margin * 2 + 2 || h <= margin * 2 + 2) return ember;
+
+            ThingDef emberDef = DefDatabase<ThingDef>.GetNamedSilentFail("RM_FE_Plant_EmberGrass");
+
+            void Consider(IntVec3 c)
+            {
+                if (!IsLawfulFrontCell(c)) return;
+                Plant p = c.GetPlant(map);
+                if (p == null || !p.FlammableNow) return;
+                if (emberDef != null && p.def == emberDef) ember.Add(c);
+                else other.Add(c);
+            }
+
+            for (int inset = margin; inset < margin + band; inset += 2)
+            {
+                for (int x = margin; x < w - margin; x += 2)
+                {
+                    Consider(new IntVec3(x, 0, inset));
+                    Consider(new IntVec3(x, 0, h - 1 - inset));
+                }
+                for (int z = margin + 2; z < h - margin - 2; z += 2)
+                {
+                    Consider(new IntVec3(inset, 0, z));
+                    Consider(new IntVec3(w - 1 - inset, 0, z));
+                }
+            }
+
+            return ember.Count > 0 ? ember : other;
         }
 
         /// <summary>
@@ -348,15 +407,14 @@ namespace RimMandrake.Pyrelands
 
             // A bearing for the LINE itself. Where the wind carries fire the line lies across the wind, so it walks abreast;
             // with that off, any bearing, and vanilla's own spread takes it wherever it goes.
-            MapComponent_BurnLine burn = MapComponent_BurnLine.For(map);
-            float angle = burn != null && burn.WindCarries ? RM_BurnKernel.AcrossWind(burn.WindBearing) : Rand.Range(0f, 360f);
+            WindSample w = PyrelandsIgnitionBridge.WeatherWind(map);
+            float angle = !w.IsCalm && w.Strength > 0.0
+                ? RM_BurnKernel.AcrossWind((float)w.BearingDegrees)
+                : Rand.Range(0f, 360f);
 
             RM_BurnKernel.FrontLine(angle, width, out int[] offX, out int[] offZ);
             int lit = 0;
 
-            // RM_BurnKernel.FrontLine gives exactly `width` DISTINCT cells at any bearing, for odd and even widths
-            // (an `i <= half` loop lit one cell too many on an even width; a unit Euclidean step truncated to cells
-            // folded a diagonal 9-wide line onto about 5 cells).
             for (int i = 0; i < offX.Length; i++)
             {
                 IntVec3 cell = origin + new IntVec3(offX[i], 0, offZ[i]);
@@ -364,7 +422,7 @@ namespace RimMandrake.Pyrelands
                 {
                     continue;
                 }
-                if (FireUtility.TryStartFireIn(cell, map, fireSize, instigator))
+                if (PyrelandsIgnitionBridge.SubmitAnimalFireAttempt(map, cell, fireSize, "pyrelands_front", instigator))
                 {
                     lit++;
                 }
@@ -594,8 +652,8 @@ namespace RimMandrake.Pyrelands
             MapComponent_PyrelandsAshField ash = MapComponent_PyrelandsAshField.For(map);
             for (int i = 0; i < cells.Count; i++)
             {
-                if (RM_PyrelandsSettings.ashDustingEnabled)
-                    PyrelandsDriftField.LayScarAsh(map, cells[i]);
+                if (Rand.Chance(0.5f))
+                    PyrelandsIgnitionBridge.DepositAsh(map, cells[i], RM_FireEcoKernel.AshDepthPerLevel);
                 if (RM_PyrelandsSettings.freshBurnBonusEnabled)
                     ash?.StampBurn(cells[i], RM_BurnKernel.ScarStampTick(now, depths[i],
                         PyrelandsTuning.YesterdayFireOldestAgeTicks, PyrelandsTuning.YesterdayFireYoungestAgeTicks));
@@ -687,7 +745,7 @@ namespace RimMandrake.Pyrelands
                 if (p == null) bare++;
                 else if (p.def == fruitDef) pods++;
                 else if (!p.def.plant.IsTree) sprouts++;
-                if (PyrelandsAsh.Depth(map, c) >= RM_FireEcoKernel.AshVisibleDepth) ashed++;
+                if (PyrelandsIgnitionBridge.AshDepthAt(map, c) >= RM_FireEcoKernel.AshVisibleDepth) ashed++;
             }
             return string.Format(System.Globalization.CultureInfo.InvariantCulture,
                 "scarCells={0};bare={1};sprouts={2};pods={3};ash={4}", cells, bare, sprouts, pods, ashed);

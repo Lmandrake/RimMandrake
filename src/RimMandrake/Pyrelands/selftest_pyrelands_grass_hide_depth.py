@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Bar grass_still_seen_under_ash: Pyrelands' grasses stay drawn under any ash depth in the composed Baroque Biomes package.
+"""Bar grass_still_seen_under_ash (Pyrelands 0.3.0, HIS-3): Pyrelands' grasses stay drawn under ordinary ash
+(depth <= 0.50) and hide under very deep ash (depth >= 0.85..1.0) in the composed Baroque Biomes package.
 
-The mod stores ash as vanilla sand depth, and vanilla stops drawing a thing whose cell's snow or sand depth passes
-ThingDef.hideAtSnowOrSandDepth. 9df96a1a4f dropped the grasses' 0.5 and left the field at vanilla's 99999 default; but
-MovingDunes, composed into the same package (Biomes.compose.json), sets every plant def still at 99999 to its
-RM_Dunes_Globals plantHideDepth (0.55) at startup (MovingDunesMod.ApplyHideDepths: "any def that states its own opinion
-keeps it"). Live, 2026-11-29 visit 1: jawa/get_defs read 0.55 on both grasses, and grass under 0.75 ash was not drawn.
-So each grass must STATE a hide depth of at least 1 (never hidden: ash depth tops out below 1).
+From 0.3.0, Ignition owns the single ash layer (RM_AshKernel.HidesPlant reads ThingDef.hideAtSnowOrSandDepth).
+MovingDunes, composed into the same package (Biomes.compose.json), sets every plant def still at vanilla's 99999
+default to its RM_Dunes_Globals plantHideDepth (0.55) at startup (MovingDunesMod.ApplyHideDepths: "any def that
+states its own opinion keeps it"). Under owner's HIS-3 ruling (2026-12-01: "Yes, it BEGINS to bury plants like
+water. Only very small plants get covered, or very deep ash"), each Pyrelands grass must STATE its own hide depth
+strictly in (0.50, 1.0) so ordinary ash leaves it visible, very deep ash hides low grass, and MovingDunes keeps it.
 
 python3 src/RimMandrake/Pyrelands/selftest_pyrelands_grass_hide_depth.py     exit 0 PASS, 1 FAIL, 2 could not look."""
 import json
@@ -59,8 +60,8 @@ def main():
             fails.append("effective(%r, %r) != %r" % (stated, on, want))
     for n, stated in rows.items():
         eff = effective(stated, dunes_on, dd[0])
-        ok = eff >= 1.0
-        print("%s %s: states %r, MovingDunes composed %s (plantHideDepth %.2f) -> drawn up to ash depth %r (need >= 1)"
+        ok = (stated is not None and stated < VANILLA_DEFAULT and 0.50 < eff < 1.0)
+        print("%s %s: states %r, MovingDunes composed %s (plantHideDepth %.2f) -> drawn up to ash depth %r (need stated < 99999 and 0.50 < eff < 1.0 for HIS-3)"
               % ("ok  " if ok else "FAIL", n, stated, dunes_on, dd[0], eff))
         if not ok:
             fails.append(n)
