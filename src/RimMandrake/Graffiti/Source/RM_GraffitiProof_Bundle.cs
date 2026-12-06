@@ -1,0 +1,108 @@
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using Verse;
+using Verse.AI;
+using Verse.AI.Group;
+
+namespace RimMandrake.Graffiti
+{
+    // Probes of the Graffiti 0.1.0 bundle (bundle_0_1_0.md steps 3 and 4): the raid's marks and the breach pick read with no raid.
+    public static partial class RM_GraffitiProof
+    {
+        /// <summary>"n[/twin]": n hostile pawns of one enemy faction, held outside the site's closed room (spawned and never ticked), each
+        /// given its lord's leaving toil at once, so the mod's exit tagger (RaidExitTaggerMod) tags as a raid's leaving would; the pawns
+        /// then leave the map unseen. No raid is sent and nobody fights. With "twin" the first pawn also paints its exit tag's def under
+        /// the room's roof at the same tick (sc_weathered_raid_mark's roofed twin, of the same faction). Two lines: HELD (as RaidStart's
+        /// RAID line) and EXIT (as RaidExit's), then TWIN.</summary>
+        public static string HeldExit(string args)
+        {
+            string[] w = (args ?? "").Split('/');
+            int n = 1;
+            if (w.Length > 0 && int.TryParse(w[0], out int parsed)) n = System.Math.Max(1, System.Math.Min(6, parsed));
+            bool twin = w.Contains("twin");
+            string r = Setup(out Map map);
+            if (r != null) return r;
+            raidFaction = Enemy();
+            if (raidFaction == null) return "REFUSED no humanlike enemy faction in this game";
+            BuildInterior(map);
+            raiders = new List<Pawn>();
+            raidTick = Find.TickManager.TicksGame;
+            for (int i = 0; i < n; i++)
+            {
+                Pawn p = EnemyPawn(raidFaction);
+                GenSpawn.Spawn(p, Cell(2 + 3 * i, WallRow + 2), map);
+                raiders.Add(p);
+            }
+            raidLord = LordMaker.MakeNewLord(raidFaction, new LordJob_AssaultColony(raidFaction, canKidnap: false, canTimeoutOrFlee: false,
+                sappers: false, useAvoidGridSmart: false, canSteal: false), map, raiders);
+            string held = "HELD spawned " + raiders.Count + " | faction " + raidFaction.Name + " | marksIn "
+                + Marks(map).Count(m => m.makerFaction == raidFaction && m.placedTick >= raidTick) + " | toil " + raidLord.CurLordToil?.GetType().Name;
+            string exit = RaidExit("x");
+            string twinLine = "";
+            if (twin)
+            {
+                Filth_Mark tag = Marks(map).FirstOrDefault(m => m.placedTick >= raidTick && m.maker != null && raiders.Contains(m.maker));
+                Pawn painter = tag?.maker;
+                IntVec3 cell;
+                if (tag == null || painter == null)
+                {
+                    twinLine = "TWIN REFUSED no exit tag to copy";
+                }
+                else if (!GraffitiJobUtility.TryFindWallMarkCellNear(Cell(W / 2, 2), map, out cell) || !cell.Roofed(map))
+                {
+                    twinLine = "TWIN REFUSED no roofed face in the room";
+                }
+                else
+                {
+                    Filth_Mark copy = Filth_Mark.MakeMark(cell, map, tag.def, painter, fit: tag.fit);
+                    twinLine = copy == null ? "TWIN REFUSED MakeMark placed nothing"
+                        : "TWIN id " + copy.ThingID + " at " + copy.Position + " def " + copy.def.defName + " roofed " + B(copy.Position.Roofed(map))
+                          + " faction " + (copy.makerFaction?.Name ?? "-") + " sameFaction " + B(copy.makerFaction == raidFaction)
+                          + " tick " + copy.placedTick + " tagTick " + tag.placedTick;
+                }
+            }
+            foreach (Pawn p in raiders.ToList()) Retire(p);
+            return held + "\n" + exit + (twinLine.Length > 0 ? "\n" + twinLine : "");
+        }
+
+        /// <summary>The building a breaching raid's grid picks (BreachingGrid.FindBuildingToBreach, which BreachBiasHookMod postfixes), read
+        /// with the bias on and with it off, from the north of the site's closed room toward its inside; a warning glyph is painted on the
+        /// north face of the room's wall at dx 2, away from the straight path. No raid: a lord with no pawns holds the grid, then goes.
+        /// One line: BREACH on (x, 0, z) off (x, 0, z) glyphWall (x, 0, z) setting True|False (the setting is put back).</summary>
+        public static string BreachPick(string args)
+        {
+            string r = Setup(out Map map);
+            if (r != null) return r;
+            BuildInterior(map);
+            ThingDef glyph = DefDatabase<ThingDef>.GetNamedSilentFail("RM_Graffiti_WarningGlyph");
+            if (glyph == null) return "REFUSED no RM_Graffiti_WarningGlyph def";
+            IntVec3 glyphAt = Cell(2, WallRow + 1);
+            Filth_Mark mark = Filth_Mark.MakeMark(glyphAt, map, glyph, colonist, staged: true);
+            if (mark == null) return "REFUSED the glyph was not placed at " + glyphAt;
+            Faction enemy = Enemy();
+            if (enemy == null) return "REFUSED no humanlike enemy faction in this game";
+            Lord lord = LordMaker.MakeNewLord(enemy, new LordJob_DefendPoint(Cell(W / 2, H - 1)), map);
+            bool had = RM_GraffitiSettings.breachBiasEnabled;
+            try
+            {
+                Thing on = Pick(map, lord, true), off = Pick(map, lord, false);
+                return "BREACH on " + (on?.Position.ToString() ?? "none") + " off " + (off?.Position.ToString() ?? "none")
+                    + " glyphWall " + Cell(2, WallRow) + " glyphMark " + glyphAt + " setting " + B(had);
+            }
+            finally
+            {
+                RM_GraffitiSettings.breachBiasEnabled = had;
+                map.lordManager.RemoveLord(lord);
+            }
+        }
+
+        private static Thing Pick(Map map, Lord lord, bool bias)
+        {
+            RM_GraffitiSettings.breachBiasEnabled = bias;
+            var grid = new BreachingGrid(map, lord);
+            grid.CreateBreachPath(Cell(W / 2, H - 1), Cell(W / 2, 2), 1, 2);
+            return grid.FindBuildingToBreach();
+        }
+    }
+}

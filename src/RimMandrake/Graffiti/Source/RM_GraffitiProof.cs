@@ -21,7 +21,7 @@ namespace RimMandrake.Graffiti
     /// A2 alone also closes and roofs the south half into a room (BuildInterior) with one raider inside, so exterior is tested.
     /// The site is cleared of every non-colonist thing first, so a clause never reads another clause's marks.
     /// </summary>
-    public static class RM_GraffitiProof
+    public static partial class RM_GraffitiProof
     {
         private const int W = 20, H = 12, WallRow = 6;
         private static IntVec3 origin = IntVec3.Invalid;

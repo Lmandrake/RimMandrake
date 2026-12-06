@@ -45,6 +45,8 @@
 
   <ItemGroup>
     <Compile Include="Kernel\RM_GraffitiKernel.cs" />
+    <Compile Include="RM_GraffitiProof_Bundle.cs" />
+    <Compile Include="RM_GraffitiSocialProof_Bundle.cs" />
     <Compile Include="GraffitiCategory.cs" />
     <Compile Include="GraffitiForm.cs" />
     <Compile Include="ModExtension_Graffiti.cs" />

@@ -131,7 +131,9 @@ namespace RimMandrake.Graffiti
                 if (e.map == null || !e.map.IsPlayerHome) e.map = kv.Value[0].Map;
                 int ret = RM_GraffitiKernel.PressureReturnTicks(GenDate.TicksPerDay, on, Mode, kv.Value.Count, RM_GraffitiSettings.raiderPressurePush);
                 if (ret < 0) e.returnTick = -1;
-                else if (!e.returned && e.returnTick < 0) e.returnTick = e.since + ret;
+                // scheduled from now: a claim that began in Larger mode and meets Sooner mode later (the player's switch) comes back no
+                // earlier than the switch plus the delay, never at once for the days it stood before (since <= now always)
+                else if (!e.returned && e.returnTick < 0) e.returnTick = now + ret;
                 if (e.returnTick >= 0 && now >= e.returnTick && !e.returned) FireReturn(e);
             }
         }

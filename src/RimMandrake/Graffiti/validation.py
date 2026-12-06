@@ -659,18 +659,17 @@ BREACH_PICK_ITEM = "RIMMANDRAKE_PROBE_GRAFFITI_BREACH_PICK_HOOK_NEVER_READ_LIVE"
 IDEO_REMOVE_ITEM = "RIMMANDRAKE_PROBE_GRAFFITI_IDEO_REMOVAL_NO_TOOL_DELETES_ONE"
 VARIANT_ITEM = "RIMMANDRAKE_PROBE_GRAFFITI_MARK_VARIANT_SAVED_BUT_UNREAD"
 RELOAD_SAVE = "RM_GraffitiSceneReload"           # a disposable save (never a canonical world save)
-_MARK_LINE = re.compile(r"^\((-?\d+), 0, (-?\d+)\) (\S+) craft (\S+) beauty \S+ by (.+?) about (.+?)(?: DEFACED| WEATHER\d+| FIT[\d.]+"
-                        r"| LASTWORD)* side (-?\d+) room ")
+_MARK_LINE = re.compile(r"^\((-?\d+), 0, (-?\d+)\) (\S+) craft (\S+) beauty \S+ by (.+?) about (.+?)(?: DEFACED| WEATHER\d+| FIT[\d.]+| LASTWORD)* variant (-?\d+) side (-?\d+) room ")
 
 
 def _mark_rows(t):
-    """{(x, z): {def, craft, by, about, side}} for every mark standing, off RM_GraffitiSocialProof.Marks (RM_GraffitiSocialProof.cs:177)."""
+    """{(x, z): {def, craft, by, about, variant, side}} for every mark standing, off RM_GraffitiSocialProof.Marks (RM_GraffitiSocialProof.cs:177)."""
     text, _ = _static(t, SOCIAL_PROOF, "Marks")
     out = {}
     for ln in text.splitlines():
         m = _MARK_LINE.match(ln)
         if m:
-            out[(int(m.group(1)), int(m.group(2)))] = dict(zip(("def", "craft", "by", "about", "side"), m.groups()[2:]))
+            out[(int(m.group(1)), int(m.group(2)))] = dict(zip(("def", "craft", "by", "about", "variant", "side"), m.groups()[2:]))
         elif ln.strip() and t._guard():
             raise ExpectationFailed("RM_GraffitiSocialProof.Marks line this scene cannot parse: %r" % ln)
     return out

@@ -8,7 +8,7 @@ using Verse.AI;
 namespace RimMandrake.Graffiti
 {
     /// <summary>Bridge hands for the live social proof (jawa/static_call). They set up relations through the game's own memories and orders; what follows is the mod's doing.</summary>
-    public static class RM_GraffitiSocialProof
+    public static partial class RM_GraffitiSocialProof
     {
         private static Pawn Named(string name)
         {
@@ -183,7 +183,7 @@ namespace RimMandrake.Graffiti
                 Room r = m.Position.GetRoom(map);
                 sb.AppendLine(m.Position + " " + m.def.defName.Replace("RM_Graffiti_", "") + " craft " + (m.CraftLabel ?? "-") + " beauty "
                     + m.GetStatValue(StatDefOf.Beauty).ToString("0.#") + " by " + (m.maker?.LabelShort ?? "-") + " about " + (m.subject?.LabelShort ?? "-")
-                    + (m.defaced ? " DEFACED" : "") + (m.weatherStep > 0 ? " WEATHER" + m.weatherStep : "") + (m.fit < 0.999f ? " FIT" + m.fit.ToString("0.00") : "") + (m.lastWord ? " LASTWORD" : "") + " side " + m.wallSide + " room beauty " + (r != null && !r.PsychologicallyOutdoors ? r.GetStat(RoomStatDefOf.Beauty).ToString("0.00") : "outdoors"));
+                    + (m.defaced ? " DEFACED" : "") + (m.weatherStep > 0 ? " WEATHER" + m.weatherStep : "") + (m.fit < 0.999f ? " FIT" + m.fit.ToString("0.00") : "") + (m.lastWord ? " LASTWORD" : "") + " variant " + m.variant + " side " + m.wallSide + " room beauty " + (r != null && !r.PsychologicallyOutdoors ? r.GetStat(RoomStatDefOf.Beauty).ToString("0.00") : "outdoors"));
             }
             return sb.ToString();
         }
