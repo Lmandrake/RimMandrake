@@ -43,7 +43,10 @@ PATCHER_TYPE = "RimMandrake.WreckedMachines.WreckedMachinesPatcher"
 SETTINGS = ("researchCostFactor", "materialCostFactor", "skipRestorationResearch",
             "wreckedRatio", "kludgedRatio", "refurbishedRatio",
             "requireLowerGradeUnderneath", "enableSalvagedEmanators",
-            "smeltersFollowSalvageRule", "cremateWithoutStripping")
+            "smeltersFollowSalvageRule", "cremateWithoutStripping",
+            "placeInRuins", "placeOnOrdinaryMaps", "ordinaryMapWreckChance")
+# The three placement settings are read when a map is generated (RM_WreckPlacer), not by Apply: the placement scenes drive
+# them (sc_ruin_holds_wrecks, sc_rare_wreck_ordinary_map), and their components carry the toggle.
 # machineLines (one switch for each row of the onboarding table) is a dictionary, driven by the scenes that switch a line.
 GRADE_EXT = "RimMandrake.WreckedMachines.WreckedMachineGrade"
 BUILD_OVER = "RimMandrake.WreckedMachines.PlaceWorker_BuildOverLowerGrade"
@@ -964,7 +967,7 @@ def scene_ruin_holds_wrecks(t):
             if outside or len(kinds) < 2 or bad_level or not comps or flooded:
                 raise ExpectationFailed("outside rooms %d, kinds %d, not Wrecked %d, components %d, flooded maps %s" % (
                     len(outside), len(kinds), len(bad_level), len(comps), flooded))
-    with t.component("control_ruin_placement_off"):
+    with t.component("control_ruin_placement_off", toggle=RUIN_SWITCH):
         if _live(t):
             try:
                 _set_switch(t, RUIN_SWITCH, False)
@@ -988,7 +991,7 @@ def scene_rare_wreck_ordinary_map(t):
         if _live(t):
             st["ms"] = _start(t, "sc_rare_wreck_ordinary_map")
             START_MARK(t, "sc_rare_wreck_ordinary_map")
-    with t.component("one_wreck_now_and_then"):
+    with t.component("one_wreck_now_and_then", toggle="ordinaryMapWreckChance"):
         if _live(t):
             counts, several, comps, ruined = [], 0, 0, 0
             for _ in range(ORDINARY_MAPS):
@@ -1017,7 +1020,7 @@ def scene_rare_wreck_ordinary_map(t):
                 raise ExpectationFailed("maps with several wrecks %d, components on ordinary maps %d" % (several, comps))
             if with_one < ORDINARY_WANT or with_one == len(counts):
                 raise ExpectationFailed("%d of %d maps held one wreck; want at least %d and not all" % (with_one, len(counts), ORDINARY_WANT))
-    with t.component("control_ordinary_placement_off"):
+    with t.component("control_ordinary_placement_off", toggle=ORDINARY_SWITCH):
         if _live(t):
             try:
                 _set_switch(t, ORDINARY_SWITCH, False)

@@ -287,6 +287,7 @@ MODS = {
     }, ()),
     "WreckedMachines": ("WreckedMachinesMod.cs", "RM_WreckedMachines.csproj", {
         "Ancient machines": "Now",
+        "Where wrecks are found": "NewMapsOnly",   # read when a map is generated (RM_WreckPlacer)
         "Research and material costs": "Now",
         "Level ratios": "Now",
         "Salvage": "Now",

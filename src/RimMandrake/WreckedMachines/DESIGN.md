@@ -184,22 +184,36 @@ reads the two process-list rules), `T_REPAIR_STATE_WALK`, `T_SALVAGE_RULE`, `T_D
 `validation.py`, read through the proof type. Each live run a builder makes is a row of
 `design/concepts/WreckedMachines/version/in_game/early_rows.jsonl`.
 
+## Where wrecks are found, and the hand-outs stopped
+
+Built 2026-12-05 (item RIMMANDRAKE_BUILD_WRECKEDMACHINES_PLACEMENT_ROWS_RUIN_AND_RARE; plan.md, order steps 5 and 6).
+
+- **Placement** (`Source/RM_WreckPlacer.cs`, decided by `Source/Kernel/RM_WreckedMachinesPlacement.cs`). Once, when the game
+  has generated a new map. A map with rooms of an ancient ruin (a structure whose layout's defName starts with a prefix of
+  `Defs/Placement/Placement_WreckedMachines.xml`, shipped `Ancient`: Odyssey's ruins and ancient structures, the ancient
+  complexes) gets 1 to 3 wrecks, one a room, and on about half of such maps one Ancient Component in a room. A map with no
+  such room gets, at the chance of the Mod Setting `ordinaryMapWreckChance` (shipped 0.2), one wreck on open ground among
+  rubble, 10 cells from the edge, 12 from each colonist, reachable on foot from the edge. Every wreck is the Wrecked level of
+  a line that is on, picked by its `placementWeight` (Defs/MachineLines; default 1). Space and pocket maps get nothing; an
+  enemy settlement's map gets no ordinary wreck. The switches `placeInRuins` and `placeOnOrdinaryMaps` act on new maps only.
+  A map in a save is never touched.
+- **The hand-outs stopped.** Every reward, loot and trader set ends in `ThingSetMaker.Generate(parms)`; its postfix drops an
+  Ancient Component, any Kludged or Refurbished level, and an Original whose line is on (a minified one by what it holds).
+  While a line is on, its Original also carries no `thingSetMakerTags` and no `tradeTags`, so no quest or trader picks it;
+  a line switched off gets them back as loaded.
+- **Offline**: the families `found` and `handout` of `python3 src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py` read
+  the shipped kernel. Not read offline: whether a wreck fits a room or a cell, and which layouts count as a ruin; the scenes
+  `sc_ruin_holds_wrecks`, `sc_rare_wreck_ordinary_map`, `sc_no_handouts` and `sc_switch_machine_off` read those in the game.
+
 ## Not built yet
 
-As of 2026-11-27 3:00 PM PST (the run on RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_SEVEN_BARS_LEFT_RUN_TWO). The mod stands at
-the exit of the offline build (Stage 3): every exit test passes. The parts below are not built, and the exit tests pass
+As of 2026-12-05 (placement and the stop of the hand-outs left this list that day; the list was written 2026-11-27 by the run
+on RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_SEVEN_BARS_LEFT_RUN_TWO). The parts below are not built, and the exit tests pass
 without them because their scenes are written; those scenes fail in the game until the parts exist.
 
-- **Placement** (plan.md, order, step 5; rule `R_placement`). Wrecks and the Ancient Component in ruin rooms, the rare wreck
-  on ordinary maps, the two placement switches in Mod Settings. The three placement proof methods (`Placement`,
-  `InRuinRoom`, `PlantLighterWrecked`) answer "REFUSED not built yet". Scenes that fail on it: `sc_ruin_holds_wrecks`,
-  `sc_rare_wreck_ordinary_map`, and `sc_switch_machine_off`, whose start reads the placement list back (seen failing in the
-  game on 2026-11-27). `PlantLighterWrecked` is not placement: it plants the control row of `sc_three_looks_rows` (a Kludged
-  level that draws the Wrecked picture in a lighter shade), so that scene's control cannot pass before it is built.
-- **The stop of the base game's hand-outs** (plan.md, order, step 6; bar `only_by_repair`). Nothing yet keeps a working
-  power cell, a working emanator or an Ancient Component out of the reward, loot and trader generators while their lines are
-  on. The scene's generator read exists: the bridge function `jawa/thing_set_sample` runs a ThingSetMakerDef or a
-  TraderKindDef's stock N times and lists the defs (`src/RimMandrake/bridgetools/selftest_wreck_reads.py`).
+- **`PlantLighterWrecked`**, a proof method that answers "REFUSED not built yet". It is not placement: it plants the control
+  row of `sc_three_looks_rows` (a Kludged level that draws the Wrecked picture in a lighter shade), so that scene's control
+  cannot pass before it is built.
 - **A Refurbished machine taken apart** (rule `R_destroyable`). The Refurbished defs' cost list holds the Ancient Component,
   so the game's refund can give one back. Nothing stops that yet.
 - **The autofarmer's Kludged speed.** The autofarmer has no processor comp, so the speed postfix does not reach it.

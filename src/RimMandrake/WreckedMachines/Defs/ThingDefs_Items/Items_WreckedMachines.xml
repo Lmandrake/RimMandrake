@@ -4,10 +4,10 @@
   "refurbishment requires Ancient Components, a truly scarce and valuable
   resource"). Scarcity is the balance lever, not a nerf to the payoff.
 
-  ⚠️ NO SOURCE YET. Where ancient components come from is still open in the
-  item, so nothing generates them: no thingSetMakerTags, no trader stock, no
-  recipe. Until a source is ruled they are dev-spawn only, which makes every
-  Refurbished grade unreachable in ordinary play. Do not guess a source here.
+  SOURCE: ancient ruins only. Map generation places one in a ruin room on about half of the maps that
+  hold an ancient ruin (Source/RM_WreckPlacer.cs; Defs/Placement). No thingSetMakerTags, no trader
+  stock, no recipe; Patch_NoAncientHandouts drops one from any generator's output. A layer above
+  (the campaign's story) may hand one out.
 
   ⚠️ PLACEHOLDER ART: vanilla's advanced-component texture, tinted.
 -->

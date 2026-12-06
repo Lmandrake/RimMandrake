@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Where wrecks are found (plan.md, order step 5; rule R_placement): the data that RM_WreckPlacer reads when the game generates a
+  new map. A layer above may patch these values, and each line's placementWeight (Defs/MachineLines), without this mod knowing.
+  The decision itself is Source/Kernel/RM_WreckedMachinesPlacement.cs (fuzzed offline). How often a map with no ruin holds a
+  wreck is the Mod Setting ordinaryMapWreckChance, not a value here.
+  - ruinLayoutPrefixes: a structure whose layout's defName starts with one of these is an ancient ruin (Odyssey's AncientRuins_*,
+    AncientGarrison, AncientWarehouse, AncientStockpile...; Ideology's AncientComplex; Biotech's AncientComplex_Mechanitor_Loot).
+  - wrecksPerRuinMap: wrecks on one map with ruin rooms, one a room at most; the kernel holds it under 6 whatever a patch says.
+  - componentChancePerRuinMap: the chance that such a map also holds one Ancient Component.
+  Numbers: provisional first values, set 2026-12-05 by the build of RIMMANDRAKE_BUILD_WRECKEDMACHINES_PLACEMENT_ROWS_RUIN_AND_RARE
+  against the bars wreck_is_found ("only some of the maps hold a wreck"; "every ruin room holds wrecks" is a reject) and
+  last_repair_needs_component ("one trip to a ruin gives a colony more components than it has machines" is a reject).
+-->
+<Defs>
+  <RimMandrake.WreckedMachines.RM_WM_PlacementDef>
+    <defName>RM_WM_Placement</defName>
+    <ruinLayoutPrefixes>
+      <li>Ancient</li>
+    </ruinLayoutPrefixes>
+    <wrecksPerRuinMap>1~3</wrecksPerRuinMap>
+    <componentChancePerRuinMap>0.5</componentChancePerRuinMap>
+    <edgeMargin>10</edgeMargin>
+    <clearOfColonists>12</clearOfColonists>
+    <rubbleRadius>2.9</rubbleRadius>
+  </RimMandrake.WreckedMachines.RM_WM_PlacementDef>
+</Defs>

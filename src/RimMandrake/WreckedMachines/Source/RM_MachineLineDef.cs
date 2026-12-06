@@ -23,6 +23,9 @@ namespace RimMandrake.WreckedMachines
         public List<ThingDefCountClass> refurbishCost = new List<ThingDefCountClass>();
         public float kludgeWork = 1000f, refurbishWork = 1000f;
         public bool kludgedMovable = true, refurbishedMovable = true;
+        /// <summary>The line's weight in the list of wrecks that map generation places (RM_WreckPlacer; rule R_placement). 0: its
+        /// wreck is never placed. A layer above may patch it.</summary>
+        public float placementWeight = 1f;
 
         [Unsaved(false)] public List<ProcessDef> kludgedProcessDefs = new List<ProcessDef>();
 

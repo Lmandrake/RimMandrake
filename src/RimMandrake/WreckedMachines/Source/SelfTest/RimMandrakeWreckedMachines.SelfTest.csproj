@@ -23,9 +23,11 @@
   <ItemGroup>
     <Compile Include="..\Kernel\RM_WreckedMachinesKernel.cs" />
     <Compile Include="..\Kernel\RM_WreckedMachinesRepair.cs" />
+    <Compile Include="..\Kernel\RM_WreckedMachinesPlacement.cs" />
     <Compile Include="..\..\..\_Shared\SalvageRule\RM_SalvageRuleKernel.cs" Link="Shared\RM_SalvageRuleKernel.cs" />
     <Compile Include="WreckedFuzz.cs" />
     <Compile Include="RepairWalk.cs" />
+    <Compile Include="PlacementFuzz.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
 

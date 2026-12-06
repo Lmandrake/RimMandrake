@@ -638,6 +638,7 @@
  "line/smelter/refurbishedMovable": "true",
  "setting/kludgedRatio": "0.2",
  "setting/materialCostFactor": "1",
+ "setting/ordinaryMapWreckChance": "0.2",
  "setting/refurbishedRatio": "0.75",
  "setting/researchCostFactor": "1",
  "setting/wreckedRatio": "0.001"

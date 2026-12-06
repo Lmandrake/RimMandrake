@@ -51,6 +51,8 @@
     <Compile Include="RM_ProcessLists.cs" />
     <Compile Include="RM_WreckedMachinesProof.cs" />
     <Compile Include="RM_MachineStudy.cs" />
+    <Compile Include="Kernel\RM_WreckedMachinesPlacement.cs" />
+    <Compile Include="RM_WreckPlacer.cs" />
     <Compile Include="..\..\_Shared\SalvageRule\RM_SalvageRule.cs" Link="Shared\RM_SalvageRule.cs" />
     <Compile Include="..\..\_Shared\SalvageRule\RM_SalvageRuleKernel.cs" Link="Shared\RM_SalvageRuleKernel.cs" />
     <Compile Include="..\..\_Shared\HarmonyResilience\PatchApplier.cs" Link="Shared\PatchApplier.cs" />

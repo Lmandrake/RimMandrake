@@ -30,9 +30,9 @@ namespace RimMandrake.WreckedMachines
     // behaviour byte-for-byte — turning this mod's settings window off
     // changes nothing.
     //
-    // No setting here is read at map generation yet: the two placement switches
-    // (plan.md, order, step 5) come with the placement step, so that no switch
-    // on this screen does nothing.
+    // Three settings are read at map generation (RM_WreckPlacer): the two
+    // placement switches and the chance of the ordinary wreck (plan.md, order,
+    // step 5). They act only on maps generated afterwards.
     // ════════════════════════════════════════════════════════════════════
     public class WreckedMachinesSettings : ModSettings
     {
@@ -74,6 +74,15 @@ namespace RimMandrake.WreckedMachines
         // machines on the map stand unchanged and take no order. ──
         public static Dictionary<string, bool> machineLines = new Dictionary<string, bool>();
 
+        // ── Where wrecks are found (RM_WreckPlacer; plan.md, order step 5). Read once, when a new map is generated. ──
+        // Shipped default: ON. Wrecks, and now and then an Ancient Component, lie in the rooms of ancient ruins.
+        public static bool placeInRuins = true;
+        // Shipped default: ON. Now and then a new map with no ruin holds one wreck among rubble.
+        public static bool placeOnOrdinaryMaps = true;
+        // Shipped default: 0.2. The chance that a new map with no ruin holds that wreck (the bar wreck_is_found: "how often is a Mod
+        // Setting"; "some new maps hold one such wreck and many hold none").
+        public static float ordinaryMapWreckChance = 0.2f;
+
 
         /// <summary>The ratios the ladder uses: ordered and held inside the slider ranges, whatever the saved config says.</summary>
         public static RM_WreckedMachinesKernel.Ladder Ladder => RM_WreckedMachinesKernel.Normalize(wreckedRatio, kludgedRatio, refurbishedRatio);
@@ -91,6 +100,9 @@ namespace RimMandrake.WreckedMachines
             Scribe_Values.Look(ref enableSalvagedEmanators, "enableSalvagedEmanators", true, true);
             Scribe_Values.Look(ref smeltersFollowSalvageRule, "smeltersFollowSalvageRule", true, true);
             Scribe_Values.Look(ref cremateWithoutStripping, "cremateWithoutStripping", true, true);
+            Scribe_Values.Look(ref placeInRuins, "placeInRuins", true, true);
+            Scribe_Values.Look(ref placeOnOrdinaryMaps, "placeOnOrdinaryMaps", true, true);
+            Scribe_Values.Look(ref ordinaryMapWreckChance, "ordinaryMapWreckChance", 0.2f, true);
             Scribe_Collections.Look(ref machineLines, "machineLines", LookMode.Value, LookMode.Value);
             if (machineLines == null) machineLines = new Dictionary<string, bool>();
         }
@@ -159,7 +171,7 @@ namespace RimMandrake.WreckedMachines
         private static readonly HashSet<string> collapsedSections = new HashSet<string>();
 
         /// <summary>Section header (click to collapse), a scope tag line, and a per-section reset. Returns whether the controls
-        /// should draw. Scope AUDITED per setting against its read site (2026-10-10): the mod places no biome, terrain or map-gen worker, so nothing is read at world or map generation. WreckedMachinesPatcher re-derives the def edits when this window closes ([now]); the two placement switches are read only when a map is generated ([new maps only]).</summary>
+        /// should draw. Scope AUDITED per setting against its read site (2026-10-10): the mod places no biome, terrain or map-gen worker, so the placement settings are read at map generation (RM_WreckPlacer), the rest is not. WreckedMachinesPatcher re-derives the def edits when this window closes ([now]); the two placement switches are read only when a map is generated ([new maps only]).</summary>
         private static bool Group(Listing_Standard list, string title, RimMandrake.Shared.SettingScope scope, string[] names, string tagOverride = null)
         {
             bool searching = !string.IsNullOrWhiteSpace(searchQuery);
@@ -207,6 +219,23 @@ namespace RimMandrake.WreckedMachines
                         + "Off: it is built new from the Architect menu, as its own mod has it.");
                     if (on != was) machineLines[line.key] = on;
                 }
+                list.GapLine();
+            }
+
+            if (Group(list, "Where wrecks are found", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "placeInRuins", "placeOnOrdinaryMaps", "ordinaryMapWreckChance" }))
+            {
+                list.CheckboxLabeled(
+                    "Wrecks lie in ancient ruins (new maps only)",
+                    ref placeInRuins,
+                    "On (shipped default): the rooms of an ancient ruin on a new map hold wrecked machines, and now and then "
+                    + "an Ancient Component. Off: ruins hold none of either. Maps already made stay as they are.");
+                list.CheckboxLabeled(
+                    "Now and then a wreck lies on a new map (new maps only)",
+                    ref placeOnOrdinaryMaps,
+                    "On (shipped default): a new map with no ruin sometimes holds one wrecked machine among rubble. "
+                    + "Off: only ruins hold wrecks. Maps already made stay as they are.");
+                list.Label("Chance of that wreck on a new map: " + ordinaryMapWreckChance.ToStringPercent() + " (new maps only)");
+                ordinaryMapWreckChance = list.Slider(ordinaryMapWreckChance, 0f, 1f);
                 list.GapLine();
             }
 
@@ -363,6 +392,7 @@ namespace RimMandrake.WreckedMachines
                 CaptureBaseCost(line.refurbished);
             }
             RM_ProcessLists.Capture();
+            RM_HandoutTags.Capture();
             Apply();
         }
 
@@ -383,6 +413,7 @@ namespace RimMandrake.WreckedMachines
                 RescaleCost(def);
             LadderPatcher.Apply();
             RM_ProcessLists.Apply();
+            RM_HandoutTags.Apply();
         }
 
         /// <summary>The machine-line switches. On: the donor has no Architect category (a wreck repaired is the way in) and its

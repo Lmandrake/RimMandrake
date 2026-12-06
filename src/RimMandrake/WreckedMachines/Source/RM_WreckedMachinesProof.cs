@@ -107,9 +107,23 @@ namespace RimMandrake.WreckedMachines
             return string.Join("\n", RM_LevelLog.Lines);
         }
 
-        public static string Placement() => NotBuilt;
+        /// <summary>What map generation may place now, read from the switches: "PLACE &lt;def&gt; | where &lt;ruin|ordinary&gt;".</summary>
+        public static string Placement()
+        {
+            return string.Join("\n", RM_WreckPlacer.PlacementLines());
+        }
 
-        public static string InRuinRoom(string xz) => NotBuilt;
+        /// <summary>"ROOM true" when the cell x,z of the current map lies in a room of an ancient ruin (the rooms placement reads).</summary>
+        public static string InRuinRoom(string xz)
+        {
+            string[] p = (xz ?? "").Split(',');
+            if (p.Length != 2 || !int.TryParse(p[0].Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int x)
+                || !int.TryParse(p[1].Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int z))
+                return "REFUSED not a cell: " + (xz ?? "");
+            Map map = Find.CurrentMap;
+            if (map == null) return "REFUSED no current map";
+            return "ROOM " + B(RM_WreckPlacer.InRuinRoom(map, new IntVec3(x, 0, z)));
+        }
 
         public static string PlantLighterWrecked(string line) => NotBuilt;
 

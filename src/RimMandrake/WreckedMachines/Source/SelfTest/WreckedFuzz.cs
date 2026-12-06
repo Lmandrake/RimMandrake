@@ -6,6 +6,7 @@
 //   salvage   the one salvage rule's arithmetic: stacks keep every unit inside the limit; a retried process cycle pays nothing until its first
 //             stack lands and then pays each remaining stack once; cremation pays only for a corpse with the toggle on
 //   scale     power output (producers only, never above the original), emanator mood, material counts and research cost under their sliders
+//   found, handout  where wrecks and components are placed, and what the base game's generators may hand out (PlacementFuzz.cs)
 //   process   which processes a Kludged and a Refurbished level run: the row's part, everything on the level's def as loaded (a
 //             neighbour's patch stays, whether or not the donor has that process too), nothing else, the same when applied again
 // A failing case prints `family seed N: message`; --fuzz-seed N replays it. PROVISIONAL: ratios 0.001 / 0.2 / 0.75 are owner-ruled defaults;
@@ -307,6 +308,8 @@ namespace RimMandrake.WreckedMachines.SelfTest
                 ("scale", () => Scale(N(3000), S(1))),
                 ("salvage", () => Salvage(N(3000), S(1))),
                 ("process", () => Process(N(6000), S(1))),
+                ("found", () => PlacementFuzz.Found(N(3000), S(1))),
+                ("handout", () => PlacementFuzz.Handout(N(2000), S(1))),
             };
             foreach (var f in fam)
             {
@@ -325,6 +328,8 @@ namespace RimMandrake.WreckedMachines.SelfTest
                 if (Allowed == 0 || Refused == 0 || Producers == 0 || Inverted == 0) { Console.WriteLine("FAIL wrecked-machines fuzz never reached a path (blind)"); ok = false; }
                 Console.WriteLine($"reached: process lists with a neighbour's process on the donor and on our Kludged def {NeighbourOnBoth}, a donor list made in code {MadeInCode}, a row that names {RowNamed}, a row that counts {RowCounted}");
                 if (NeighbourOnBoth == 0 || MadeInCode == 0 || RowNamed == 0 || RowCounted == 0) { Console.WriteLine("FAIL the process-list fuzz never reached a situation (blind)"); ok = false; }
+                Console.WriteLine($"reached: ruin-map plans {PlacementFuzz.RuinPlans}, ordinary wrecks {PlacementFuzz.OrdinaryWrecks}, components {PlacementFuzz.Components}, tables with a line off or weightless {PlacementFuzz.OffSkipped}, weight checks {PlacementFuzz.WeightChecks}");
+                if (PlacementFuzz.RuinPlans == 0 || PlacementFuzz.OrdinaryWrecks == 0 || PlacementFuzz.Components == 0 || PlacementFuzz.OffSkipped == 0 || PlacementFuzz.WeightChecks == 0) { Console.WriteLine("FAIL the placement fuzz never reached a situation (blind)"); ok = false; }
             }
             Console.WriteLine($"wreckedmachines fuzz: {Cases} cases, {Steps} steps, {sw.Elapsed.TotalSeconds:F2}s total -> {(ok ? "OK" : "FAILED")}");
             return ok;
