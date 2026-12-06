@@ -30,9 +30,9 @@ A round, zero or alarming number is a query bug until a probe shows that the ins
 - **A log line:** the Conductor log `D:\ClaudeWork\rimmandrake\conductor\log.md` is watched automatically by the
   standing Stop hook `run_end_wake.py` (no Monitor arming needed; delivers every `NEEDS CONDUCTOR`,
   `DISPATCHER ESCALATION`, `HUNT OPENED`, `SHORT OF X OF Y`, `LONG ON ONE CHECK`, `CEILING SPENT` and
-  `DETACHED RUN ENDED` line, excluding `restart:BENCH`, within seconds while the window is live, and never holds back a
-  restart). Any line that arrives while no window is awake is printed by the next `seat_restart.py wake`. To read the
-  log by hand at any time, inspect `/mnt/d/ClaudeWork/rimmandrake/conductor/log.md` directly.
+  `DETACHED RUN ENDED` line (excluding its own restart escalations) within seconds while the window is live, and never
+  holds back a restart). Any line that arrives while no window is awake is printed by the next `seat_restart.py wake`.
+  To read the log by hand at any time, inspect `/mnt/d/ClaudeWork/rimmandrake/conductor/log.md` directly.
 
 ## The kinds of log line
 - `NEEDS CONDUCTOR`: an act that is yours: do it in the sitting.

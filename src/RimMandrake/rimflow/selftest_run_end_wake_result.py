@@ -300,24 +300,24 @@ def t_standing_conductor_log_watcher():
                 )
 
     t = iter(range(0, 50)).__next__
-    code, text = RW.wait("S-log", 4242, root=STATE, me=99, clock=lambda: t(), sleep=sleep_and_append, max_wait=10,
-                         alive=lambda pid: True, log_path=log)
+    code, text = RW.wait("S-log", 4242, root=STATE, me=99, clock=lambda: t(), sleep=sleep_and_append,
+                         max_wait=10, alive=lambda pid: True, log_path=log)  # budget: fixture
     check(code == 2 and "MESSAGE_43_WAKE" in text and "Pyrelands stage 3" in text
           and "PRE_ARM_HISTORY" not in text and "SELF_SKIP" not in text,
           "standing-conductor-log-watcher: new matching lines wake the window without arming")
 
     # 2. Second wait with no new lines exits cleanly (never repeats delivered lines)
     t2 = iter(range(0, 10)).__next__
-    code2, _text2 = RW.wait("S-log", 4242, root=STATE, me=99, clock=lambda: t2(), sleep=lambda s: None, max_wait=4,
-                            alive=lambda pid: True, log_path=log)
+    code2, _text2 = RW.wait("S-log", 4242, root=STATE, me=99, clock=lambda: t2(), sleep=lambda s: None,
+                            max_wait=4, alive=lambda pid: True, log_path=log)  # budget: fixture
     check(code2 == 0, "standing-conductor-log-watcher: cursor advances so delivered lines do not repeat")
 
     # 3. Log truncation resets offset and delivers new lines
     with open(log, "w", encoding="utf-8") as f:
         f.write("2026-12-05T23:20:00Z — HUNT OPENED: FlowWorks scene_x\n")
     t3 = iter(range(0, 10)).__next__
-    code3, text3 = RW.wait("S-log", 4242, root=STATE, me=99, clock=lambda: t3(), sleep=lambda s: None, max_wait=4,
-                           alive=lambda pid: True, log_path=log)
+    code3, text3 = RW.wait("S-log", 4242, root=STATE, me=99, clock=lambda: t3(), sleep=lambda s: None,
+                           max_wait=4, alive=lambda pid: True, log_path=log)  # budget: fixture
     check(code3 == 2 and "FlowWorks scene_x" in text3,
           "standing-conductor-log-watcher: truncated log resets cursor and delivers new line")
 
@@ -328,8 +328,8 @@ def t_standing_conductor_log_watcher():
         f.write("2026-12-05T23:22:00Z — NEEDS CONDUCTOR (rot): INODE_ROTATED_LINE " + ("Z" * (old_size + 50)) + "\n")
     os.replace(rot_tmp, log)
     t3b = iter(range(0, 10)).__next__
-    code3b, text3b = RW.wait("S-log", 4242, root=STATE, me=99, clock=lambda: t3b(), sleep=lambda s: None, max_wait=4,
-                             alive=lambda pid: True, log_path=log)
+    code3b, text3b = RW.wait("S-log", 4242, root=STATE, me=99, clock=lambda: t3b(), sleep=lambda s: None,
+                             max_wait=4, alive=lambda pid: True, log_path=log)  # budget: fixture
     check(code3b == 2 and "INODE_ROTATED_LINE" in text3b,
           "standing-conductor-log-watcher: inode rotation to larger file resets cursor and delivers new line")
 
@@ -340,8 +340,8 @@ def t_standing_conductor_log_watcher():
         f.write("2026-12-05T23:25:00Z — DETACHED RUN ENDED: %s ended success\n" % r["unit"])
         f.write("2026-12-05T23:25:01Z — DETACHED RUN ENDED: rm-other-host-unit ended failed\n")
     t4 = iter(range(0, 10)).__next__
-    code4, text4 = RW.wait("S-log", 4242, root=STATE, me=99, clock=lambda: t4(), sleep=lambda s: None, max_wait=4,
-                           alive=lambda pid: True, state=lambda: "== STATE", log_path=log)
+    code4, text4 = RW.wait("S-log", 4242, root=STATE, me=99, clock=lambda: t4(), sleep=lambda s: None,
+                           max_wait=4, alive=lambda pid: True, state=lambda: "== STATE", log_path=log)  # budget: fixture
     log_part = text4.split("[RimFlow]")[0]
     check(code4 == 2 and "rm-other-host-unit" in log_part and r["unit"] not in log_part and r["unit"] in text4,
           "standing-conductor-log-watcher: skips DETACHED RUN ENDED already carried by pending wake")
