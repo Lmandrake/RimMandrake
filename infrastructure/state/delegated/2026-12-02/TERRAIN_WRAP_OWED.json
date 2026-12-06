@@ -3,20 +3,6 @@
  "doc": "Framed repeating grounds that a stop outside the census keeps in place, each with the ledger item that holds the work. Read by src/RimMandrake/Utils/art/terrain_wrap.py census --owed <this file>; a row covers its file only while the live bytes are the recorded bytes. Delete a row when its item installs the repair.",
  "rows": [
   {
-   "path": "src/RimMandrake/Cauldron/Textures/Terrain/Surfaces/RM_CauldronSoil.png",
-   "sha256": "aafaebbcefca9dc7ffbf6d899c3e528c2d180f9953ee8231c1383db6592b6945",
-   "why": "owner-kept (his sheet pick of 2026-10-20): replacing it is one of his five acts",
-   "item": "RIMMANDRAKE_ASK_CAULDRON_SOIL_SEAM_REPAIR_OVER_HIS_KEEP",
-   "repair_store_sha": "bb2774de77157bdf071400755dd6733e21766922c2eb99baba9b7c2894877eaf"
-  },
-  {
-   "path": "src/RimMandrake/Cauldron/Textures/Terrain/Surfaces/RM_CauldronSoilRich.png",
-   "sha256": "8fa5484f3f51989addce2ddfed8ffc9cdb310b719e618bef49c9780660d96d01",
-   "why": "owner-kept (his sheet pick of 2026-10-20): replacing it is one of his five acts",
-   "item": "RIMMANDRAKE_ASK_CAULDRON_SOIL_SEAM_REPAIR_OVER_HIS_KEEP",
-   "repair_store_sha": "3d672f9e5be4d0c22dbdc2934e62c1f42118c0615fa0b6d936641ba88efd3f4a"
-  },
-  {
    "path": "src/RimMandrake/FlowWorks/Textures/Terrain/Surfaces/RM_FordStones.png",
    "sha256": "52856ed1b01dfe51f7714ec6177c63fc782496ddb60a1ad2b28a69b6e9349eb0",
    "why": "FlowWorks is pipe off (act ct_000395), which stops its art; the cross-fade heal was refused by a judge, so the fix is a redraw",

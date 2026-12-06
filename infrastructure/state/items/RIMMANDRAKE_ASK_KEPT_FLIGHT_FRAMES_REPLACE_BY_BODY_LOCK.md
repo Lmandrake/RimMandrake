@@ -56,3 +56,12 @@ PekoPeko_m 1.0625), and run `flyer_stage_colours.py`. Run `flyer_gate.py flipboo
 installed frames (exit 0), then `flyer_gate.py refresh`.
 
 Never live-test or capture flight.
+
+## What the card said
+
+<!-- answered 2026-12-06T17:11:27Z; recorded by `note` (OWNER); written by rimflow, never by hand -->
+
+**Question:** The female Beldon (the gas-bag flyer) has its own three kept flight frames, which you called horrible, while the male Beldon set looks good. You said a gas cloud needs no male and female. Replacing a picture you kept is your act, so I ask. (Hard to read? Type STE, Binding or Both for a rewrite.) What should the female Beldon fly on?
+**Picked:** Use the male set (Recommended)
+**Its description:** Why: one creature, one look. The female flies and stands on the male pictures; no new art, done today. Costs: your kept female pictures leave the game (they stay in the art store). Recommended: the male set is the one you call good.
+**Other options:** Redraw a female set · Leave as it is
