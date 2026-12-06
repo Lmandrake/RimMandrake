@@ -2,9 +2,8 @@
 """selftest_species_heads_provenance.py — species_heads_provenance.py on a fake repo + fake workshop.
 
 Proves: only sha-identical copies are claimed (an edited copy at the donor's own path stays unmatched); a missing
-donor mod makes the manifest blind, never empty-and-clean; check() fails on changed bytes, a missing probe, a probe the
-gate does not call DONOR, and an UNCONFIRMED row; the donor events carry kind=donor and a non-mandrake donor_pkg, which
-is what regen_eligibility's donor rule reads; and the real Gate.judge_bytes calls those bytes DONOR once the events exist.
+donor mod makes the manifest blind, never empty-and-clean; check() fails on changed bytes and a missing probe; the donor
+events carry kind=donor and a non-mandrake donor_pkg, with deterministic ids.
 """
 from __future__ import annotations
 
@@ -81,20 +80,13 @@ def main() -> int:
         shutil.rmtree(swx)
         ok(any("UNMEASURED" in b for b in S.build_manifest(repo, ws)["blind"]), "absent donor is blind, not clean")
 
-        donor = lambda b, w: ("DONOR", "x")                                     # noqa: E731
-        ok(S.check(m, repo, donor) == [], "check passes when the gate says DONOR")
-        ok(S.check(m, repo, lambda b, w: ("REFUSED_UNCONFIRMED", "x")), "check fails on UNCONFIRMED")
-        ok(S.check(m, repo, lambda b, w: ("REFUSED_REGEN", "x")), "a probe must be DONOR, not merely known")
-        nonprobe = lambda b, w: ("REFUSED_REGEN", "x") if w not in S.PROBES else ("DONOR", "x")  # noqa: E731
-        ok(S.check(m, repo, nonprobe), "a donor-identical row the gate refuses (REFUSED_REGEN) fails")
-        ph = lambda b, w: ("PLACEHOLDER", "x") if w not in S.PROBES else ("DONOR", "x")  # noqa: E731
-        ok(S.check(m, repo, ph) == [], "a non-probe PLACEHOLDER row passes")
+        ok(S.check(m, repo) == [], "check passes on the matched, unchanged manifest")
         mm = dict(m, rows=[r for r in m["rows"] if r["ours"] != S.PROBES[3]])
-        ok(any("probe" in f for f in S.check(mm, repo, donor)), "check fails on a missing probe")
+        ok(any("probe" in f for f in S.check(mm, repo)), "check fails on a missing probe")
         put(ours / S.PROBES[2], png(99))
-        ok(any("changed" in f for f in S.check(m, repo, donor)), "check fails on changed bytes")
+        ok(any("changed" in f for f in S.check(m, repo)), "check fails on changed bytes")
         put(ours / S.PROBES[2], probe_bytes[S.PROBES[2]])
-        ok(S.check(dict(m, blind=["x"]), repo, donor), "a blind manifest never passes")
+        ok(S.check(dict(m, blind=["x"]), repo), "a blind manifest never passes")
 
         evs = S.donor_events(m)
         ok(len(evs) == len(m["rows"]) and all(e["kind"] == "donor" and not e["donor_pkg"].startswith("mandrake.")
@@ -103,17 +95,6 @@ def main() -> int:
            "event ids are deterministic: a second build gives the same ids (record is idempotent)")
         ok(len({e["id"] for e in evs}) == len({(e["sha"], e["loc"]) for e in evs}), "one id per sha+loc")
 
-        # the real gate's byte rule, on a fake repo and an in-memory ledger holding those events
-        import artledger as L
-        from regen_eligibility import Gate
-        (repo / "src").mkdir(exist_ok=True)
-        g = Gate(repo=repo, idx=L.Index(events=evs), game_classify=lambda r: {}, game_file=lambda r: [],
-                 placeholder_reason=lambda b: None, allowlist={"entries": []})
-        ok(g.judge_bytes(probe_bytes[S.PROBES[0]], "p")[0] == "DONOR", "real gate: probe bytes are DONOR with the events")
-        g0 = Gate(repo=repo, idx=L.Index(events=[]), game_classify=lambda r: {}, game_file=lambda r: [],
-                  placeholder_reason=lambda b: None, allowlist={"entries": []})
-        ok(g0.judge_bytes(probe_bytes[S.PROBES[0]], "p")[0] == "REFUSED_UNCONFIRMED",
-           "real gate: same bytes UNCONFIRMED without them")
     print("PASS" if not FAILS else f"FAIL ({len(FAILS)})")
     return 0 if not FAILS else 1
 

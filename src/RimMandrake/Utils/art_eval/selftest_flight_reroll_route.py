@@ -15,8 +15,8 @@
            refused by fill_queue.row_to_jobs
   BODY     a static body REGEN of the same def is untouched (one row, no plan, no layer)
   LANE     every wing-layer row has its own lane (fill_queue.wing_layer_slot `_wing:<DEF>/<facing>/<pose>`, nine distinct)
-           and no body target_texpath or install_to, on the row and on every job row_to_jobs files from it; the filing
-           gate passes it as WING_LAYER without asking the eligibility gate; bulk_accept_renders.resolve_job binds no
+           and no body target_texpath or install_to, on the row and on every job row_to_jobs files from it;
+           bulk_accept_renders.resolve_job binds no
            destination for it; a layer row or job naming the body texPath or an install_to is refused
            (ARTEVAL_FIX_WING_LAYERS_SQUAT_BODY_LANE)
 """
@@ -131,11 +131,6 @@ def lane_checks(rows, body_tp):
     check("LANE every job keeps its slot and names no destination (real World resolver)",
           len(jobs) == 9 and all(F.is_wing_layer(j) and not j.get("target_texpath") and not j.get("install_to")
                                  for j in jobs))
-
-    def no_gate():
-        raise AssertionError("the eligibility gate was asked about a wing layer")
-    v = [F.gate_row(r, [j for j in jobs if j["slot"] == r["slot"]], no_gate) for r in rows]
-    check("LANE filing gate passes each as WING_LAYER", all(ok and e["verdict"] == "WING_LAYER" for ok, e in v))
     bound = [BA.resolve_job(None, j) for j in jobs]
     check("LANE bulk_accept_renders binds no destination", all(d is None and "wing layer" in how for d, how, _, _ in bound))
     check("LANE bulk_accept sanity: a body job with target_def still resolves past the layer guard",
@@ -147,8 +142,6 @@ def lane_checks(rows, body_tp):
             check(f"LANE layer row naming a {what} refused", False)
         except ValueError as ex:
             check(f"LANE layer row naming a {what} refused", "installs nowhere" in str(ex))
-    ok, e = F.gate_row(rows[0], [dict(jobs[0], target_texpath=body_tp)], no_gate)
-    check("LANE gate refuses a layer job carrying a texPath", not ok and e["verdict"] == "REFUSED_UNCONFIRMED")
 
 
 def _resolve_or_err(BA, j):

@@ -1,6 +1,5 @@
 # Art queue idle feeder — ARTPIPE_IDLE_FILL_EMPTY_ALL_NIGHT (src/RimMandrake/Utils/artpipe/idle_fill.py).
-# When fewer than 3 job files are in flight, files the next owed art through donor_regen_jobs.py submit (the
-# regen_eligibility gate: confirmed NONE / PLACEHOLDER / DONOR only, never KEPT or already-regenerated), rebuilding
+# When fewer than 3 job files are in flight, files the next owed art through donor_regen_jobs.py submit, rebuilding
 # the owed list (census -> audit -> build, ~11 min) when it is older than 20 h. Status: <state>/status/idle_fill.json.
 # Each tick first requeues last-24 h codex flakes and their master_failed facings (requeue_flakes.py, 3 per job,
 # ARTPIPE_REQUEUE_AUTOMATION_1); its failure never stops the feeder.

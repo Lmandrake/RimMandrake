@@ -1,0 +1,74 @@
+[
+ {
+  "id": "RSW_RakatanStasisVault_v2",
+  "facings": [
+   "south"
+  ],
+  "rimflow_item_id": "RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM",
+  "target_def": "RSW_RakatanStasisVault_Wrecked",
+  "target_texpath": "Things/Building/Rakatan/RSW_RakatanStasisVault",
+  "install_to": "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_{facing}.png",
+  "reference": "/home/mandrake/rm/bench/src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
+  "canvas_w": 384,
+  "canvas_h": 384,
+  "drawsize": 3.0,
+  "priority": 40,
+  "biome_neutral": true,
+  "prompt": "Re-render the attached Rakatan stasis vault at a higher resolution, keeping the same design exactly: a square 3x3 ancient alien cargo vault of dark weathered bronze-grey stone and metal, a raised round dome in the middle ringed by a glowing violet emitter ring, a cross of ribbed metal straps over the dome, deep carved organic-industrial ornament on every side, small violet light slits at the edges, and a darker front band along the bottom edge. Same palette, same ornament, same footprint: the vault fills the canvas to within a few pixels of each edge.",
+  "style_notes": "Matte painterly vanilla-RimWorld house style, realistic and grounded; one centred subject on a fully transparent background; the edges of the subject are crisp and solid against the transparency."
+ },
+ {
+  "id": "RSW_RakatanStasisVault_v2",
+  "facings": [
+   "east"
+  ],
+  "rimflow_item_id": "RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM",
+  "target_def": "RSW_RakatanStasisVault_Wrecked",
+  "target_texpath": "Things/Building/Rakatan/RSW_RakatanStasisVault",
+  "install_to": "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_{facing}.png",
+  "reference": "/home/mandrake/rm/bench/src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
+  "canvas_w": 384,
+  "canvas_h": 384,
+  "drawsize": 3.0,
+  "priority": 40,
+  "biome_neutral": true,
+  "prompt": "Re-render the attached Rakatan stasis vault at a higher resolution, keeping the same design exactly: a square 3x3 ancient alien cargo vault of dark weathered bronze-grey stone and metal, a raised round dome in the middle ringed by a glowing violet emitter ring, a cross of ribbed metal straps over the dome, deep carved organic-industrial ornament on every side, small violet light slits at the edges, and a darker front band along the bottom edge. Same palette, same ornament, same footprint: the vault fills the canvas to within a few pixels of each edge.",
+  "style_notes": "Matte painterly vanilla-RimWorld house style, realistic and grounded; one centred subject on a fully transparent background; the edges of the subject are crisp and solid against the transparency."
+ },
+ {
+  "id": "RSW_RakatanStasisVault_v2",
+  "facings": [
+   "north"
+  ],
+  "rimflow_item_id": "RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM",
+  "target_def": "RSW_RakatanStasisVault_Wrecked",
+  "target_texpath": "Things/Building/Rakatan/RSW_RakatanStasisVault",
+  "install_to": "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_{facing}.png",
+  "reference": "/home/mandrake/rm/bench/src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png",
+  "canvas_w": 384,
+  "canvas_h": 384,
+  "drawsize": 3.0,
+  "priority": 40,
+  "biome_neutral": true,
+  "prompt": "Re-render the attached Rakatan stasis vault at a higher resolution, keeping the same design exactly: a square 3x3 ancient alien cargo vault of dark weathered bronze-grey stone and metal, a raised round dome in the middle ringed by a glowing violet emitter ring, a cross of ribbed metal straps over the dome, deep carved organic-industrial ornament on every side, small violet light slits at the edges, and a darker front band along the bottom edge. Same palette, same ornament, same footprint: the vault fills the canvas to within a few pixels of each edge. Draw it at the same size as the south view: the vault fills the same share of the canvas.",
+  "style_notes": "Matte painterly vanilla-RimWorld house style, realistic and grounded; one centred subject on a fully transparent background; the edges of the subject are crisp and solid against the transparency."
+ },
+ {
+  "id": "RSW_RakatanStasisCasket_v2",
+  "facings": [
+   "east"
+  ],
+  "rimflow_item_id": "RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM",
+  "target_def": "RSW_RakatanStasis",
+  "target_texpath": "Things/Building/Rakatan/RSW_RakatanStasisCasket",
+  "install_to": "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisCasket_{facing}.png",
+  "canon_reference": "/mnt/d/ClaudeWork/rimmandrake/artstore/98/982092f0aa60e763df741dca04a4daaa79daf723e4683635554f41952a5c1a3b.png",
+  "canvas_w": 256,
+  "canvas_h": 128,
+  "drawsize": 2.0,
+  "priority": 40,
+  "biome_neutral": true,
+  "prompt": "RimWorld building sprite, side view seen from slightly above: the attached ancient Rakatan stasis casket turned a quarter turn so that it lies lengthwise from left to right across the image, a long low coffer twice as wide as it is tall. Dark weathered bronze-black alloy frame with ribbed, faintly biomechanical Rakatan ornament, ribbed end caps at the left and right ends, and a long lid of cloudy crystal glowing a cold violet-blue along its whole length. Same palette, ornament and painted style as the attached top view. The casket fills the canvas from the left edge to the right edge, with its base along the bottom.",
+  "style_notes": "Matte painterly vanilla-RimWorld house style, realistic and grounded; one centred subject on a fully transparent background; the edges of the subject are crisp and solid against the transparency."
+ }
+]

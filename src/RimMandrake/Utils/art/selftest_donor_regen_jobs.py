@@ -7,8 +7,7 @@
      .requeue name, invisible to every queue reader).
   3. build: an unparseable pending/active job refuses the build before any scan (was: its def looked untargeted and
      was filed again as a duplicate job).
-  4. requeue --dry-run runs the publish-time recheck, so it lists only what a real run would requeue.
-  5. submit_one: a refusal is logged even when _refs/ does not exist yet (was: FileNotFoundError).
+  4. requeue --dry-run lists the job a real run would requeue and moves nothing.
 Offline: temp dirs only, every subprocess faked.
 """
 from __future__ import annotations
@@ -60,20 +59,6 @@ def swap(obj, **kw):
             setattr(obj, k, v)
 
 
-class Gate:
-    def __init__(self, eligible=True, recheck_ok=True):
-        self.eligible, self.recheck_ok = eligible, recheck_ok
-
-    def classify(self, r):
-        return {"id": r["id"], "eligible": self.eligible, "verdict": "OK" if self.eligible else "REFUSED_KEPT",
-                "reason": "test"}
-
-    def recheck(self, rows):
-        if self.recheck_ok:
-            return list(rows), []
-        return [], [{"id": r["id"], "verdict": "REFUSED_REGEN", "reason": "rendered since"} for r in rows]
-
-
 def failjob(art, jid):
     (art / "failed" / f"{jid}.json").write_text(json.dumps({"id": jid, "target_def": "RM_X", "facings": []}))
     (art / "failed" / f"{jid}.manifest.json").write_text(json.dumps(RL))
@@ -102,7 +87,7 @@ def case_journal():
     failjob(art, "dregen_RM_X_a_v1")
     with swap(DJ.subprocess, run=fake("not-found", "")):
         with contextlib.redirect_stdout(io.StringIO()):
-            DJ.requeue(art, 40, 10, False, Gate())
+            DJ.requeue(art, 40, 10, False)
     check(not list((art / "pending").iterdir()), "1c requeue backs off when the unit is unknown",
           [p.name for p in (art / "pending").iterdir()])
 
@@ -181,34 +166,14 @@ def case_dry_parity():
     art = new_art()
     failjob(art, "dregen_RM_X_c_v1")
     buf = io.StringIO()
-    with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
-        DJ.requeue(art, 40, 10, True, Gate(recheck_ok=False), journal=lambda: 0)
-    check("would requeue" not in buf.getvalue(),
-          "4 requeue --dry-run omits a job the publish-time recheck refuses", buf.getvalue())
-    buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        DJ.requeue(art, 40, 10, True, Gate(), journal=lambda: 0)
+        DJ.requeue(art, 40, 10, True, journal=lambda: 0)
     check("would requeue dregen_RM_X_c_v1" in buf.getvalue() and (art / "failed" / "dregen_RM_X_c_v1.json").is_file(),
-          "4b the dry run lists an eligible job and moves nothing", buf.getvalue())
-
-
-def case_refused_log():
-    art = new_art(refs=False)
-    jobs = art / "jobs.json"
-    jobs.write_text(json.dumps({"rows": [{"id": "dregen_RM_X_d_v1", "facings": [], "target_def": "RM_X"}]}))
-    err = None
-    with swap(DJ, ART=art, in_flight=lambda: 0, queue_view=lambda *a: ({}, set())):
-        with contextlib.redirect_stdout(io.StringIO()):
-            try:
-                rc = DJ.submit_one(jobs, 40, False, Gate(eligible=False))
-            except OSError as e:
-                rc, err = None, e
-    log = art / "_refs" / "jobs.refused.log"
-    check(err is None and rc == 0 and log.is_file(), "5 a refusal is logged even before _refs/ exists", (rc, err))
+          "4 the dry run lists a rate-limited job and moves nothing", buf.getvalue())
 
 
 def main() -> int:
-    for c in (case_journal, case_manifest_rename, case_build_refuses, case_dry_parity, case_refused_log):
+    for c in (case_journal, case_manifest_rename, case_build_refuses, case_dry_parity):
         try:
             c()
         except Exception as e:                             # noqa: BLE001

@@ -359,23 +359,8 @@ def exit_code():
         DRC.REPO, DRC.SRC, BA.ART = keep
 
 
-def gate_patch_defs():
-    """regen_eligibility: a def our XML never defines is no renamed-away def when a patch of ours draws a texture on it
-    (Hutt eyes on [LFS] genes, HUTT_EYES_DECIDE_GENE_IS_NOT_OURS); a def nothing of ours names still is."""
-    import regen_eligibility as RE
-
-    class G:
-        def_tex, patch_defs, bound_subject = {}, {"Eyes_Gold"}, {}
-    check(RE.Gate._def_alias(G(), "Eyes_Gold") is None, "a patch-drawn donor def is judged, not refused as renamed")
-    check("no longer exists" in (RE.Gate._def_alias(G(), "Eyes_Gone") or ""), "an unnamed def is still refused")
-    G.bound_subject = {"eyes_gold": [("x", "binding b1 job j1")]}
-    check("renders are bound" in (RE.Gate._def_alias(G(), "Eyes_Gold") or ""),
-          "a patch-drawn def with renders bound to it is still refused as regenerated")
-
-
 if __name__ == "__main__":
     census()
-    gate_patch_defs()
     exit_code()
     installer_guards()
     gene_icon_rows()

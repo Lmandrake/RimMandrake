@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """selftest_regen_automation.py — one regression case per finding of the GPT review of the dregen_ automation
-(Transient/gpt_review_art_automation_2026-10-19.txt, 18 findings), against regen_eligibility.py, donor_regen_jobs.py and
-donor_regen_install_hourly.py. Every case was first run against the pre-fix code and failed there.
+(Transient/gpt_review_art_automation_2026-10-19.txt), against donor_regen_jobs.py and donor_regen_install_hourly.py.
+Every case was first run against the pre-fix code and failed there. The findings on the eligibility gate (#1-#7, #17)
+left with the gate (owner 2026-12-05: "Remove my block on art from 10-19.").
 
-Gate (#1-#7, #17): any-case StandIn/ on Windows; the eventual destination of an external job; regeneration history
-before any file match; the TARGET def must draw the path; a fresh gate at publish time; every copy/facing judged;
-kind=install history; an XML parse failure fails the gate. Requeue/submit (#12-#16, #18): manifest archived before
+Requeue/submit (#12-#16, #18): manifest archived before
 the job is visible; no-replace publication; per-row cap; the backoff re-read in submit; 429 read from the worker's
 error fields; as_posix. Installer (#8-#11 + timeouts): only the run's own lines/edits are committed, from a private
 index by compare-and-swap; literal paths; publish only its own commits; a hung child times out.
@@ -21,7 +20,6 @@ from __future__ import annotations
 import atexit as _st_atexit, os as _st_os, shutil as _st_shutil, tempfile as _st_tempfile  # noqa: E401
 _st_tempfile.tempdir = _st_os.environ["TMPDIR"] = _st_tempfile.mkdtemp(prefix="st_selftest_regen_automation_")
 _st_atexit.register(_st_shutil.rmtree, _st_tempfile.tempdir, True)
-import hashlib
 import json
 import os
 import shutil
@@ -32,178 +30,15 @@ from pathlib import Path, PureWindowsPath
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import artledger as A  # noqa: E402
-import regen_eligibility as RE  # noqa: E402
 import donor_regen_jobs as DJ  # noqa: E402
-import selftest_regen_eligibility as T  # noqa: E402  (fake repo, synthetic ledger, stub game lookups)
 
 FAILS = []
-M = T.M
 
 
 def check(cond, msg, detail=""):
     print(("PASS " if cond else "FAIL ") + msg + ("" if cond else f"  [{str(detail)[:500]}]"))
     if not cond:
         FAILS.append(msg)
-
-
-def sha(b):
-    return hashlib.sha256(b).hexdigest()
-
-
-def add_def(root, name, texpath, extra=""):
-    (root / M / "Defs" / f"{name}.xml").write_text(
-        f"<Defs><ThingDef><defName>{name}</defName><graphicData><texPath>{texpath}</texPath></graphicData>"
-        f"</ThingDef>{extra}</Defs>")
-
-
-def put(root, rel, b, mod=M):
-    p = root / mod / "Textures" / (rel + ".png")
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_bytes(b)
-    return p
-
-
-def verdict(g, r):
-    try:
-        return g.classify(r)
-    except Exception as e:                                    # noqa: BLE001
-        return {"verdict": f"ERROR {type(e).__name__}: {e}", "eligible": None, "reason": ""}
-
-
-def gate_or_error(root, **kw):
-    try:
-        return T.gate(root, **kw), None
-    except Exception as e:                                    # noqa: BLE001
-        return None, e
-
-
-# ─────────────────────────────────────────────────────────────────── gate ──
-
-def gate_cases():
-    # 1: Textures/standin/Foo (lower case) is the owner-kept Textures/StandIn/Foo on Windows
-    root = T.build_repo()
-    add_def(root, "RM_Ci", "StandIn/Things/RM_Ci")
-    put(root, "StandIn/Things/RM_Ci", T.B["kept"])
-    v = verdict(T.gate(root), T.row("RM_Ci", install_to=f"{M}/Textures/standin/Things/RM_Ci.png"))
-    check(v["verdict"] == "REFUSED_KEPT", "#1 a lower-case standin/ destination finds the owner-kept StandIn/ file", v)
-
-    # 2: an external job whose eventual destination (own_path) already holds kept / unknown art
-    def gc(res):
-        return {"cat": "VANILLA", "by": "ludeon.rimworld"} if res.startswith("Foo/") else T.game_classify(res)
-    root = T.build_repo()
-    add_def(root, "RM_Ext", "Foo/Body")
-    put(root, "Foo/RM_Ext/RM_Ext", T.B["kept"])
-    v = verdict(T.gate(root, game_classify=gc), T.row("RM_Ext", target_texpath="Foo/Body"))
-    check(v["verdict"] == "REFUSED_KEPT", "#2 external job: owner-kept art at its eventual destination refuses it", v)
-    root = T.build_repo()
-    add_def(root, "RM_Ext", "Foo/Body")
-    put(root, "Foo/RM_Ext/RM_Ext", T.B["unknown"])
-    v = verdict(T.gate(root, game_classify=gc), T.row("RM_Ext", target_texpath="Foo/Body"))
-    check(v["verdict"] == "REFUSED_UNCONFIRMED", "#2 external job: unknown bytes at its eventual destination refuse it", v)
-
-    # 3: a donor file at the destination does not hide regeneration history
-    root = T.build_repo()
-    add_def(root, "RM_Db", "Things/RM_Db")
-    put(root, "Things/RM_Db", T.B["donor"])
-    ev = T.events() + [T.var(30, "d" * 64, kind="artpipe", job="dregen_RM_Db_v1"),
-                       {"type": "binding", "id": "b30", "sha": "d" * 64, "subject": "RM_Db", "texpath": "Things/RM_Db",
-                        "job": "dregen_RM_Db_v1"}]
-    v = verdict(T.gate(root, idx=A.Index(ev)), T.row("RM_Db", install_to=T.it("Things/RM_Db")))
-    check(v["verdict"] == "REFUSED_REGEN", "#3 donor file present + a finished render bound to the def+path: refused", v)
-    root = T.build_repo()
-    add_def(root, "RM_Rs", "Things/RM_Rs")
-    put(root, "Things/RM_Rs", T.B["donor"])
-    ev = T.events() + [T.var(31, "c" * 64, kind="artpipe", job="texregen_RM_Rs_v1", res="Things/RM_Rs")]
-    v = verdict(T.gate(root, idx=A.Index(ev)), T.row("RM_Rs", install_to=T.it("Things/RM_Rs")))
-    check(v["verdict"] == "REFUSED_REGEN", "#3 donor bytes restored at a path a render was registered at: refused", v)
-
-    # 4: another def still drawing the old path does not make a stale job for THIS def eligible
-    root = T.build_repo()
-    add_def(root, "RM_New", "New/Body")
-    add_def(root, "RM_OldUser", "Old/Body")
-    put(root, "New/Body", T.B["newregen"])
-    put(root, "Old/Body", T.B["donor"])
-    v = verdict(T.gate(root), T.row("RM_New", install_to=T.it("Old/Body")))
-    check(v["verdict"] == "REFUSED_REGEN", "#4 stale job: target def now draws a render; another def's reference "
-          "does not pass it", v)
-    root = T.build_repo()
-    add_def(root, "RM_Kind", "Things/RM_KindBody",
-            extra="<PawnKindDef><defName>RM_KindKind</defName><race>RM_Kind</race><lifeStages><li><bodyGraphicData>"
-                  "<texPath>Things/RM_KindAdult</texPath></bodyGraphicData></li></lifeStages></PawnKindDef>")
-    v = verdict(T.gate(root), T.row("RM_Kind", install_to=T.it("Things/RM_KindAdult")))
-    check(v["verdict"] == "NONE", "#4 a texture drawn by the def's own PawnKindDef counts as drawn by the def", v)
-
-    # 5: a render installed after the gate was built is caught at publish time
-    root = T.build_repo()
-    EV = T.events()
-    g, err = gate_or_error(root, idx=lambda: A.Index(list(EV)))
-    r = T.row("RM_None", install_to=T.it("Things/RM_None/RM_None"))
-    if g is None:
-        check(False, "#5 a gate takes a ledger factory and rebuilds fresh", err)
-    else:
-        v0 = g.classify(r)
-        put(root, "Things/RM_None/RM_None", b"late-render")
-        EV.append(T.var(50, sha(b"late-render"), kind="artpipe", job="dregen_RM_None_v1"))
-        try:
-            ok, gone = g.recheck([r])
-            check(v0["verdict"] == "NONE" and not ok and gone and gone[0]["verdict"] == "REFUSED_REGEN",
-                  "#5 recheck with a fresh gate refuses a destination that got a render after the run began",
-                  (v0["verdict"], gone))
-        except Exception as e:                                # noqa: BLE001
-            check(False, "#5 recheck with a fresh gate refuses a destination that got a render after the run began", e)
-        art = new_art()
-        jf = art / "jobs.json"
-        jf.write_text(json.dumps({"rows": [r]}))
-        calls = []
-        with patched(ART=art, in_flight=lambda: 0, queue_view=lambda: ({}, set()),
-                     run=lambda *a, **k: calls.append(a) or subprocess.CompletedProcess(a, 0, "", "")):
-            try:
-                DJ.submit_one(jf, 40, False, g)
-            except Exception as e:                            # noqa: BLE001
-                calls.append(("raised", e))
-        check(not calls, "#5 submit_one files nothing that a publish-time fresh gate refuses", calls)
-
-    # 6: every facing / copy is judged, not the first
-    root = T.build_repo()
-    add_def(root, "RM_Gs", "Things/RM_Gs")
-    dep = Path(tempfile.mkdtemp(prefix="dep_"))
-    (dep / "RM_Gs_east.png").write_bytes(T.B["donor"])
-    (dep / "RM_Gs_south.png").write_bytes(T.B["kept"])
-
-    def gc6(res):
-        return {"cat": "OURS", "by": "mandrake.rm.fake"} if res == "Things/RM_Gs" else T.game_classify(res)
-    gf = lambda res: [("mandrake.rm.fake", str(dep / "RM_Gs_east.png")), ("mandrake.rm.fake", str(dep / "RM_Gs_south.png"))]  # noqa: E731
-    g = T.gate(root, game_classify=gc6, game_file=gf)
-    v = verdict(g, T.row("RM_Gs", target_texpath="Things/RM_Gs", facing="south"))
-    check(v["verdict"] == "REFUSED_KEPT", "#6 a south job is judged on the deployed SOUTH copy, not the first (east)", v)
-    root = T.build_repo()
-    add_def(root, "RM_Two", "Things/RM_Two")
-    put(root, "Things/RM_Two_south", T.B["donor"], mod="src/RimMandrake/AAA")
-    put(root, "Things/RM_Two_south", T.B["kept"], mod="src/RimMandrake/ZZZ")
-    v = verdict(T.gate(root), T.row("RM_Two", target_texpath="Things/RM_Two", facing="south"))
-    check(v["verdict"] == "REFUSED_KEPT", "#6 two mods of ours ship the path: the kept copy refuses it", v)
-
-    # 7: installed art (kind=install) is history even after its file moved away
-    root = T.build_repo()
-    add_def(root, "RM_Inst", "Things/RM_Inst")
-    ev = T.events() + [T.var(70, "a" * 64, kind="install", loc=f"{M}/Textures/Things/RM_Inst.png"),
-                       {"type": "binding", "id": "b70", "sha": "a" * 64, "subject": "RM_Inst",
-                        "texpath": "Things/RM_Inst", "job": "dregen_RM_Inst_v1"}]
-    v = verdict(T.gate(root, idx=A.Index(ev)), T.row("RM_Inst", install_to=T.it("Things/RM_Inst")))
-    check(v["verdict"] == "REFUSED_REGEN", "#7 a binding of installed (kind=install) art refuses the moved-away path", v)
-    root = T.build_repo()
-    add_def(root, "RM_Inst2", "Things/RM_Inst2")
-    ev = T.events() + [T.var(71, "b" * 64, kind="install", loc=f"{M}/Textures/Things/RM_Inst2.png")]
-    v = verdict(T.gate(root, idx=A.Index(ev)), T.row("RM_Inst2", install_to=T.it("Things/RM_Inst2")))
-    check(v["verdict"] == "REFUSED_REGEN", "#7 an install registered by loc only (no res) is history too", v)
-
-    # 17: a malformed XML file makes the gate fail closed
-    root = T.build_repo()
-    (root / M / "Defs" / "broken.xml").write_text("<Defs><ThingDef><defName>RM_Broken</defName></Defs>")
-    g, err = gate_or_error(root)
-    check(g is None and isinstance(err, RE.GateError), "#17 an unparseable XML file raises GateError (files nothing)",
-          err or "gate built")
 
 
 # ─────────────────────────────────────────────────────────── submit/requeue ──
@@ -247,16 +82,18 @@ RL = {"status": "failed", "worker_status": "worker_error", "elapsed_s": "12.5",
       "worker_stderr_tail": "ERROR: exceeded retry limit, last status: 429 Too Many Requests"}
 
 
+def row(dn, **kw):
+    return dict({"id": f"dregen_{dn}_v1", "rimflow_item_id": "SELFTEST", "target_def": dn, "facings": []}, **kw)
+
+
 def failjob(art, jid, man=None, dn="RM_Donor"):
-    j = T.row(dn, id=jid, install_to=T.it(f"Things/{dn}"))
+    j = row(dn, id=jid, install_to=f"src/RimMandrake/Fake/Textures/Things/{dn}.png")
     (art / "failed" / f"{jid}.json").write_text(json.dumps(j))
     (art / "failed" / f"{jid}.manifest.json").write_text(json.dumps(man or RL))
     return j
 
 
 def requeue_cases():
-    root = T.build_repo()
-    g = T.gate(root)
 
     # 12: the old failure manifest is archived before the job is visible; a fast worker's new failure survives
     art = new_art()
@@ -275,7 +112,7 @@ def requeue_cases():
             worker(dst)
         return out
     with patched(move=move, _after_publish=worker):
-        DJ.requeue(art, 40, 10, False, g, journal=lambda: 0)
+        DJ.requeue(art, 40, 10, False, journal=lambda: 0)
     parked = [json.loads(p.read_text()).get("marker") for p in (art / "_requeued_manifests").glob("*.json")]
     man = art / "failed" / f"{jid}.manifest.json"
     check(parked == ["FIRST"] and man.is_file() and json.loads(man.read_text()).get("marker") == "SECOND",
@@ -286,14 +123,14 @@ def requeue_cases():
     art = new_art()
     jid = "dregen_RM_Donor_dup_v1"
     failjob(art, jid)
-    real_ef = DJ.eligible_failed
+    real_ef = DJ.rate_limited_failed
 
-    def ef(a, gg):
-        out = real_ef(a, gg)
+    def ef(a):
+        out = real_ef(a)
         (a / "pending" / f"{jid}.json").write_text(json.dumps({"id": jid, "marker": "OTHER"}))
         return out
-    with patched(eligible_failed=ef):
-        DJ.requeue(art, 40, 10, False, g, journal=lambda: 0)
+    with patched(rate_limited_failed=ef):
+        DJ.requeue(art, 40, 10, False, journal=lambda: 0)
     pj = json.loads((art / "pending" / f"{jid}.json").read_text())
     check(pj.get("marker") == "OTHER" and (art / "failed" / f"{jid}.json").is_file()
           and (art / "failed" / f"{jid}.manifest.json").is_file(),
@@ -302,12 +139,12 @@ def requeue_cases():
     # 14: the first row's facings count against the cap too
     art = new_art()
     jf = art / "jobs.json"
-    jf.write_text(json.dumps({"rows": [T.row("RM_None", install_to=T.it("Things/RM_None/RM_None_{facing}"),
-                                             facings=["east", "south", "north"])]}))
+    jf.write_text(json.dumps({"rows": [row("RM_None", install_to="src/RimMandrake/Fake/Textures/Things/RM_None_{facing}.png",
+                                           facings=["east", "south", "north"])]}))
     calls = []
     with patched(ART=art, in_flight=lambda: 39, queue_view=lambda: ({}, set()),
                  run=lambda *a, **k: calls.append(a) or subprocess.CompletedProcess(a, 0, "", "")):
-        DJ.submit_one(jf, 40, False, g)
+        DJ.submit_one(jf, 40, False)
     check(not calls, "#14 with 39 in flight and cap 40, a three-facing row is not filed", calls)
 
     # 15: a 429 that arrives during the submits stops the requeue that follows
@@ -315,7 +152,7 @@ def requeue_cases():
     failjob(art, "dregen_RM_Donor_bk_v1")
     seq = iter([0, 3, 3, 3])
     with patched(ART=art, in_flight=lambda: 0):
-        DJ.submit([], 40, False, gate=g, journal=lambda: next(seq), requeue_pool=True)
+        DJ.submit([], 40, False, journal=lambda: next(seq), requeue_pool=True)
     check(not list((art / "pending").iterdir()), "#15 submit's requeue re-reads the journal and backs off",
           list((art / "pending").iterdir()))
 
@@ -325,7 +162,7 @@ def requeue_cases():
                                             "elapsed_s": "43.64297429705039",
                                             "worker_stderr_tail": "HTTP 403 Forbidden (request id req_84291)"})
     failjob(art, "dregen_RM_Donor_429_v1")
-    pool = {j["id"] for j, _ in DJ.eligible_failed(art, g)}
+    pool = {j["id"] for j in DJ.rate_limited_failed(art)}
     check(pool == {"dregen_RM_Donor_429_v1"}, "#16 only a real 429 (worker error fields) qualifies for requeue", pool)
 
     # 18: repo-relative paths are POSIX on every OS
@@ -548,7 +385,6 @@ def installer_cases():
 
 
 def main() -> int:
-    gate_cases()
     requeue_cases()
     installer_cases()
     print(f"\n{'FAILED' if FAILS else 'OK'}: {len(FAILS)} failure(s)")

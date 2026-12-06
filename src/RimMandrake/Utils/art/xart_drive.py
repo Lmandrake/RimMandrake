@@ -874,7 +874,7 @@ def verdict_rows(kind: str, q: Path | None, out: Path) -> list[dict]:
 
 def redraw_rows(kind: str, q: Path | None, out: Path, fixes: dict, source_run: str | None = None) -> list[dict]:
     """One fill_queue row a facing of the kind's next version, each with its own fix. How a facing is drawn:
-    FACE_REDRAW_FROM. `source_run`: the art-eval run whose REGEN sends the set back (fill_queue's redraw marker)."""
+    FACE_REDRAW_FROM. `source_run`: the art-eval run whose REGEN sends the set back (provenance on the job)."""
     import artledger as L
     view, _ = FACE_KINDS[kind]
     n = face_version(kind, q)
@@ -1204,7 +1204,7 @@ def regen_rows(q: Path, row: dict, fix: str, run: str | None = None) -> list[dic
     rows = []
     r0 = refile_row(q, east, _clean_fix(fix))
     if run:
-        r0["source_run"] = run          # the art-eval REGEN that sends it back (fill_queue's ART_EVAL_REDRAW marker)
+        r0["source_run"] = run          # the art-eval REGEN that sends it back (provenance on the job)
     base = r0["id"]
     tmpl = r0["install_to"].replace("_east.png", "_{facing}.png")
     if row["slot"] in ("variant", "female_pack"):

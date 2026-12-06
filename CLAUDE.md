@@ -1056,6 +1056,8 @@ Transient/              output to LOOK AT, then bin    UNTRACKED (pins only), ~1
   pause of the ticket lane that holds the game work of each mod that does not advance (`list_dispatch.py status`
   shows it). An explicit `./pipe off <Mod>` still stops the art of that mod. Only the owner replaces a picture that he kept. Full text:
   `design/RimMandrake/standing_rulings.md` §Art runs on its own schedule.
+- A redraw may be queued for any texture slot, kept art included. `art install` refuses to write over a picture that
+  he kept. Full text: `design/RimMandrake/standing_rulings.md` §Any slot may be queued for a redraw.
 - Check for existing regenerated art before queuing more. Search `artpipe_state.py find` and the sheets'
   `.decisions.json` files first.
 - Detail: `design/RimMandrake/standing_rulings.md` §Check for existing regenerated art.

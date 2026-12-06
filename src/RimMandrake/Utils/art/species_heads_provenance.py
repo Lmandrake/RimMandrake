@@ -5,17 +5,14 @@
 StarWarsRaces carries copies of two donor mods' art under Textures/RimMandrakeSW/<tag>/:
   OR   Outer Rim - Galactic Diversity   Neronix17.OuterRim.GalacticDiversity   workshop 2980427615
   SWX  Star Wars Xenotypes              guy762.StarWarsXenotypes               workshop 2915192253
-The art ledger never recorded that, so the regen eligibility gate (regen_eligibility.py) refused every species head
-REFUSED_UNCONFIRMED. A copy is DONOR only when its bytes are IDENTICAL (sha256) to a file in that donor mod; an edited
+The art ledger never recorded that. A copy is DONOR only when its bytes are IDENTICAL (sha256) to a file in that donor mod; an edited
 copy matches nothing and stays unconfirmed (listed under "unmatched", never guessed).
 
     record [--apply]   hash every PNG under our OR/SWX trees against the donor trees on disk; write the manifest
                        (species_heads_provenance.json, beside this file) and, with --apply, one kind=donor variant event
                        per matched sha into the art ledger (idempotent: deterministic ids). Needs the Steam workshop.
-    check              offline: every manifest row's repo bytes still hash to its sha, and the eligibility gate itself
-                       (Gate.judge_bytes, game index stubbed out: it judges bytes from the ledger alone) calls each
-                       matched sha DONOR or PLACEHOLDER, never a
-                       REFUSED_* state; the 8 probe textures of 2026-10-26 must be matched and DONOR. Exit 0/1.
+    check              offline: every manifest row's repo bytes still hash to its sha, and the 8 probe textures of
+                       2026-10-26 are matched. Exit 0/1.
 """
 from __future__ import annotations
 
@@ -47,7 +44,6 @@ PROBES = [
     "OR/Things/Pawn/Humanlike/Heads/Dathomirian/Male_Dathomirian0_south.png",
     "OR/OuterRim/Genes/Headbone/Montrals_south.png",
 ]
-OK_STATES = {"DONOR", "PLACEHOLDER"}   # a donor-identical sha the gate refuses for any reason is a failure
 
 
 def sha256(p: Path) -> str:
@@ -126,8 +122,8 @@ def donor_events(m: dict) -> list[dict]:
     return evs
 
 
-def check(m: dict, repo: Path, judge) -> list[str]:
-    """-> failures (empty = proven). judge(bytes, where) -> (verdict, why): the eligibility gate's own rule."""
+def check(m: dict, repo: Path) -> list[str]:
+    """-> failures (empty = proven)."""
     bad = []
     if m.get("blind"):
         bad += [f"manifest was built blind: {b}" for b in m["blind"]]
@@ -140,22 +136,9 @@ def check(m: dict, repo: Path, judge) -> list[str]:
         if not p.is_file():
             bad.append(f"{rel}: missing from the repo")
             continue
-        b = p.read_bytes()
-        if hashlib.sha256(b).hexdigest() != r["sha"]:
+        if hashlib.sha256(p.read_bytes()).hexdigest() != r["sha"]:
             bad.append(f"{rel}: repo bytes changed since the manifest (sha {r['sha'][:12]})")
-            continue
-        v, why = judge(b, rel)
-        if rel in PROBES and v != "DONOR":
-            bad.append(f"probe {rel}: gate says {v} ({why})")
-        elif v not in OK_STATES:
-            bad.append(f"{rel}: gate says {v} ({why})")
     return bad
-
-
-def real_judge():
-    from regen_eligibility import Gate
-    g = Gate(game_classify=lambda res: {}, game_file=lambda res: [])   # bytes are judged from the ledger alone
-    return g.judge_bytes
 
 
 def main(argv=None) -> int:
@@ -183,7 +166,7 @@ def main(argv=None) -> int:
             print(f"art ledger: {n} new donor variant event(s) in {L.shard_path().relative_to(REPO)}")
         return 0
     m = load_manifest()
-    bad = check(m, REPO, real_judge())
+    bad = check(m, REPO)
     for b in bad[:40]:
         print("FAIL", b)
     print(f"{'PASS' if not bad else 'FAIL'}: {len(m['rows'])} donor-identical rows, {len(PROBES)} probes, "

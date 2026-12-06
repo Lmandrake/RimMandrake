@@ -1,4 +1,0 @@
-{
-  "page": "design/specs/gravship-facing-eligibility/boundary.md",
-  "tests": "src/RimMandrake/Utils/art/selftest_regen_eligibility.py"
-}

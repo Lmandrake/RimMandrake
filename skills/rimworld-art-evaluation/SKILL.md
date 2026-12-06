@@ -76,8 +76,7 @@ python3 selftest_art_eval.py                            # pure parts + a mocked 
 - **A production run** does not use `--test`.
   - Add `--record`. The runner then writes `infrastructure/state/delegated/<date>/<subject>.json` (delegation_policy §3).
   - Add `--file-regens` only when the regens should actually be drawn. The runner then files the jobs with artpipe
-    `fill_queue.py`. You may file for NONE/PLACEHOLDER/DONOR art (no art, a stand-in, or borrowed art) and for candidate
-    art. You may file for owner-kept art only with its revert record. Install the redraw of owner-kept art with
+    `fill_queue.py`. You may file for any slot. Install the redraw of owner-kept art only with its revert record, through
     `art.py install --by-card`, and cite the card.
   - The spec must hold `owner_kept`. Without that field, the runner turns a REGEN into `HOLD_INPUT`.
     `fauna_spec.py` writes the field from the art ledger.

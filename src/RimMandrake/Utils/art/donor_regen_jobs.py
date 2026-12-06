@@ -15,8 +15,6 @@ art blockers."  Stand-ins were installed so the donor mods could retire; every o
     python3 src/RimMandrake/Utils/art/donor_regen_jobs.py build --audit <audit.json> --census <dir>/census.json \
         --out design/RimMandrake/donor_regen_jobs_2026-10-18.json
     # 3. feed: file the next rows until pending+active reaches --cap (default 40). Safe to re-run any time.
-    #    Every row passes regen_eligibility.Gate first (owner 2026-10-19: only confirmed NONE / PLACEHOLDER / DONOR
-    #    art is queued; owner-kept, regenerated or renamed destinations are refused and logged; gate error = no filing).
     python3 src/RimMandrake/Utils/art/donor_regen_jobs.py submit --jobs design/RimMandrake/donor_regen_jobs_2026-10-18.json
     # 4. later, install what finished (accept-for-now):  src/RimMandrake/Utils/art/art_accept_finished.py
     # stand-ins the audit cannot see (pollutedTexturePath / leaflessGraphicPath twins, patch-added defs): one row per
@@ -53,7 +51,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import bulk_accept_renders as BA  # noqa: E402
-import regen_eligibility as RE  # noqa: E402
 
 REPO = BA.REPO
 ART = BA.ART
@@ -479,15 +476,8 @@ def in_flight() -> int:
                if f.name.endswith(".json") and not f.name.endswith(".manifest.json"))
 
 
-def submit(jobs_ps, cap: int, dry: bool, gate=None, journal=None, requeue_pool: bool = True):
-    """Feed the job files in order (earlier files claim the room first); one shared cap. Every row passes the
-    eligibility gate (regen_eligibility.py, owner 2026-10-19: only confirmed NONE / PLACEHOLDER / DONOR art is
-    queued). Fail closed: a gate that cannot be built files nothing."""
-    try:
-        gate = gate or RE.Gate()
-    except RE.GateError as e:
-        print(f"ELIGIBILITY GATE FAILED — filing nothing: {e}", file=sys.stderr)
-        return 2
+def submit(jobs_ps, cap: int, dry: bool, journal=None, requeue_pool: bool = True):
+    """Feed the job files in order (earlier files claim the room first); one shared cap."""
     try:
         n429 = (journal or recent_429s)()
     except Exception as e:                                # noqa: BLE001
@@ -501,24 +491,18 @@ def submit(jobs_ps, cap: int, dry: bool, gate=None, journal=None, requeue_pool: 
         if cap - in_flight() <= 0:
             print(f"queue at cap before {jp.name}")
             break
-        rc = submit_one(jp, cap, dry, gate) or rc
+        rc = submit_one(jp, cap, dry) or rc
     if requeue_pool:                       # the journal is read AGAIN: a 429 during the submits stops the retries (#15)
-        rc = requeue(ART, cap, REQUEUE_BATCH, dry, gate, journal=journal) or rc
+        rc = requeue(ART, cap, REQUEUE_BATCH, dry, journal=journal) or rc
     return rc
 
 
-def submit_one(jobs_p: Path, cap: int, dry: bool, gate=None):
-    if gate is None:
-        try:
-            gate = RE.Gate()
-        except RE.GateError as e:
-            print(f"ELIGIBILITY GATE FAILED — filing nothing: {e}", file=sys.stderr)
-            return 2
+def submit_one(jobs_p: Path, cap: int, dry: bool):
     J = json.loads(jobs_p.read_text())
     _, filed = queue_view()
     room = cap - in_flight()
     print(f"in flight {cap - room} / cap {cap}")
-    batch, refused = [], []
+    batch = []
     for r in J["rows"]:
         if room <= 0:
             break
@@ -526,35 +510,12 @@ def submit_one(jobs_p: Path, cap: int, dry: bool, gate=None):
         ids = [r["id"]] if not r["facings"] else [f"{r['id']}_{f}" for f in r["facings"]]
         if any(i in filed for i in ids):
             continue
-        v = gate.classify(r)
-        if not v["eligible"]:
-            refused.append(v)
-            continue
         if n > room:                       # every facing counts against the cap, the first row too (#14)
             break
         batch.append({k: v for k, v in r.items() if not k.startswith("_") and k not in ("kind", "biomes", "why")})
         room -= n
-    if refused:
-        print(f"eligibility gate refused {len(refused)} rows: "
-              + ", ".join(f"{k}={n}" for k, n in Counter(v["verdict"] for v in refused).most_common()))
-        for v in refused[:20]:
-            print(f"  REFUSED {v['id']}: {v['verdict']} — {v['reason'][:160]}")
-        if not dry:
-            (ART / "_refs").mkdir(exist_ok=True)
-            with (ART / "_refs" / (jobs_p.stem + ".refused.log")).open("a") as fh:
-                for v in refused:
-                    fh.write(json.dumps({"ts": BA.A.now(), "id": v["id"], "verdict": v["verdict"],
-                                         "reason": v["reason"]}) + "\n")
-    if batch:                              # re-judge on the disk and ledger as they are NOW, just before filing (#5)
-        try:
-            batch, gone = gate.recheck(batch)
-        except RE.GateError as e:
-            print(f"ELIGIBILITY GATE FAILED at publish time — filing nothing: {e}", file=sys.stderr)
-            return 2
-        for v in gone:
-            print(f"  REFUSED at publish time (changed since the run began) {v['id']}: {v['verdict']} — {v['reason'][:160]}")
     if not batch:
-        print("nothing to file (queue at cap, every row already filed, or every remaining row refused)")
+        print("nothing to file (queue at cap, or every row already filed)")
         return 0
     tmp = ART / "_refs" / f"donor_regen_batch_{BA.A.now().replace(':', '')}.json"
     tmp.parent.mkdir(exist_ok=True)
@@ -576,8 +537,7 @@ def submit_one(jobs_p: Path, cap: int, dry: bool, gate=None):
 
 # ─────────────────────────────────────────────────────────── requeue ──
 # Owner 2026-10-19 ("Requeue them gently"): failed dregen_ jobs whose only fault was an HTTP 429 go back to pending/,
-# but only if the eligibility gate confirms them AGAIN right now (fail closed), in small batches, below the cap,
-# and never while the daemon journal shows a 429 in the last 30 minutes.
+# in small batches, below the cap, and never while the daemon journal shows a 429 in the last 30 minutes.
 
 REQUEUE_BATCH = 10
 BACKOFF_MIN = 30
@@ -615,8 +575,8 @@ def rate_limited(man: dict) -> bool:
     return any(_RATE.search(str(man.get(k) or "")) for k in ("worker_stderr_tail", "worker_stdout_tail", "note"))
 
 
-def eligible_failed(art: Path, gate) -> list:
-    """-> [(job dict, verdict)] for failed dregen_ jobs that failed on a 429 and pass the gate NOW."""
+def rate_limited_failed(art: Path) -> list:
+    """-> [job dict] for failed dregen_ jobs that failed on a 429 and are not back in pending/ or active/."""
     out = []
     for f in sorted((art / "failed").glob("dregen_*.json")):
         if f.name.endswith(".manifest.json"):
@@ -630,14 +590,11 @@ def eligible_failed(art: Path, gate) -> list:
             continue
         if (art / "pending" / f.name).exists() or (art / "active" / f.name).exists():
             continue
-        v = gate.classify(j)
-        if v["eligible"]:
-            out.append((j, v))
+        out.append(j)
     return out
 
 
-def requeue(art: Path = None, cap: int = 40, batch: int = REQUEUE_BATCH, dry: bool = False, gate=None,
-            journal=None) -> int:
+def requeue(art: Path = None, cap: int = 40, batch: int = REQUEUE_BATCH, dry: bool = False, journal=None) -> int:
     art = art or ART
     try:
         n429 = (journal or recent_429s)()
@@ -647,35 +604,18 @@ def requeue(art: Path = None, cap: int = 40, batch: int = REQUEUE_BATCH, dry: bo
     if n429:
         print(f"backing off: {n429} 429 lines in the artpipe journal in the last {BACKOFF_MIN} min; filing nothing")
         return 0
-    try:
-        gate = gate or RE.Gate()
-    except RE.GateError as e:
-        print(f"ELIGIBILITY GATE FAILED — requeuing nothing: {e}", file=sys.stderr)
-        return 2
-    pool = eligible_failed(art, gate)
+    pool = rate_limited_failed(art)
     inflight = sum(1 for st in ("pending", "active") for f in (art / st).iterdir()
                    if f.name.endswith(".json") and not f.name.endswith(".manifest.json"))
     room = min(batch, cap - inflight)
-    print(f"eligible failed pool {len(pool)}; in flight {inflight} / cap {cap}; this run up to {max(room, 0)}")
+    print(f"rate-limited failed pool {len(pool)}; in flight {inflight} / cap {cap}; this run up to {max(room, 0)}")
     if room <= 0 or not pool:
         return 0
-    take = pool[:room]
-    # Re-judge on the disk and ledger as they are NOW (#5). Read-only, so the dry run does it too and lists exactly
-    # what a real run would requeue.
-    try:
-        ok, gone = gate.recheck([j for j, _ in take])
-    except RE.GateError as e:
-        print(f"ELIGIBILITY GATE FAILED at publish time — requeuing nothing: {e}", file=sys.stderr)
-        return 2
-    for g in gone:
-        print(f"  REFUSED at publish time {g['id']}: {g['verdict']} — {g['reason'][:160]}")
-    okid = {j["id"] for j in ok}
-    take = [(j, v) for j, v in take if j["id"] in okid]
     park = art / "_requeued_manifests"
     n = 0
-    for j, v in take:
+    for j in pool[:room]:
         if dry:
-            print(f"would requeue {j['id']} ({v['verdict']})")
+            print(f"would requeue {j['id']}")
             n += 1
             continue
         park.mkdir(parents=True, exist_ok=True)
@@ -868,7 +808,7 @@ def main():
     s.add_argument("--jobs", required=True, type=Path, nargs="+", help="fed in order, one shared cap")
     s.add_argument("--cap", type=int, default=40, help="max job files pending+active after filing")
     s.add_argument("--dry-run", action="store_true")
-    q = sp.add_parser("requeue", help="move gate-confirmed 429-failed dregen_ jobs back to pending/, <=10 per run")
+    q = sp.add_parser("requeue", help="move 429-failed dregen_ jobs back to pending/, <=10 per run")
     q.add_argument("--cap", type=int, default=40)
     q.add_argument("--batch", type=int, default=REQUEUE_BATCH)
     q.add_argument("--dry-run", action="store_true")

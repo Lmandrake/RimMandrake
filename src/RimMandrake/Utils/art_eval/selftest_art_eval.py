@@ -1423,7 +1423,7 @@ def run_checks():
                                       {"id": "arteval_RM_C", "target_def": "RM_C", "facings": []}]))
             f0 = RN.file_regen_jobs(jf, runner=lambda *a, **k: Done(0), queue=tq)
             check("exit 0 with a row missing from the queue is NOT ok", f0["ok"] is False and f0["unfiled"] == ["arteval_RM_B_r2"], f0)
-            f1 = RN.file_regen_jobs(jf, runner=lambda *a, **k: Done(1, "REFUSED ineligible: arteval_RM_B_r2"), queue=tq)
+            f1 = RN.file_regen_jobs(jf, runner=lambda *a, **k: Done(1, "ERROR skipped row: arteval_RM_B_r2"), queue=tq)
             check("exit 1 names the refused row, not the filed ones", f1["unfiled"] == ["arteval_RM_B_r2"]
                   and f1["filed"] == ["arteval_RM_A_r2", "arteval_RM_C"], f1)
             (tq / "active/arteval_RM_B_r2_east.json").write_text("{}")

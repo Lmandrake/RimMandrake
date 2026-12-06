@@ -33,11 +33,8 @@ The table is not a complete list: other calls and other classes are also the age
 | `technical` | harness thresholds, test-site choice, refactors inside a mod, MOD/SITE/HARNESS calls with evidence, tool design |
 | `scope` | splitting, narrowing, ordering, closing and dropping items; which of several valid routes to build |
 | `design` | mechanics detail, numbers (each one already marked PROVISIONAL), roster rows inside the open questions of a biome sheet, prose and labels that a player reads |
-| `art` | keep/redo of a render, which candidate goes live, regen briefs, queueing regens (only for NONE/PLACEHOLDER/DONOR destinations, plus the open exceptions over kept art, §2.2) |
+| `art` | keep/redo of a render, which candidate goes live, regen briefs, queueing regens for any texture slot (the install over a kept picture stays his, §2.2) |
 | `cosmetic` | gene, head, eye, skin, hair, body, texPath and tint changes; face-part art; building looks; water and terrain tints |
-
-A destination is a texture path. `src/RimMandrake/Utils/art/regen_eligibility.py` confirms the state of each
-destination. NONE means no picture. PLACEHOLDER means a placeholder picture. DONOR means a borrowed (donor) picture.
 
 Each taste call (`design`, `art`, `cosmetic`) goes through a judge first (§4). The acting seat takes technical and scope calls
 on its own evidence, as before.

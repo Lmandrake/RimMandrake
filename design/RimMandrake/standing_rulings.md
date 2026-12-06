@@ -410,6 +410,19 @@ He replied: “Nope you got it. Art for arts sake on its own schedule.”
 Ledger: `RIMMANDRAKE_PASS_ART_PAST_GAME_PAUSE_ROUTER_REFUSED_HIS_WORD` and
 `RIMMANDRAKE_PASS_ART_PAST_MOD_HOLD_HE_CONFIRMED_IT`.
 
+## Any slot may be queued for a redraw — owner, 2026-12-05
+
+His words, 2026-12-05: *"Remove my block on art from 10-19."*
+
+- A redraw may be queued for any texture slot: a slot with no picture, a stand-in, a donor picture, a picture of ours,
+  or a picture that he kept. No tool judges the slot's art state before a job is filed.
+- The install is what protects a picture that he kept. `art.py install` refuses to write over a keep. Only he replaces
+  a kept picture (§Only five acts stay his, act 2, and its open exceptions in `delegation_policy.md` §2).
+- Before you queue, search for art that was already made and ruled on (§Check for existing regenerated art before
+  queuing more).
+
+Ledger: `RIMMANDRAKE_REMOVE_ART_QUEUE_BLOCK_OF_OCTOBER_ON_HIS_WORD`.
+
 ## Draw order — owner, 2026-10-16 and 2026-11-08
 
 - More south draws in front, for every large pawn, building and plant, game-wide.

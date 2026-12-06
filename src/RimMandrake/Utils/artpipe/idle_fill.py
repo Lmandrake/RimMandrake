@@ -2,7 +2,7 @@
 """idle_fill.py — keep the art queue fed when it runs dry (ARTPIPE_IDLE_FILL_EMPTY_ALL_NIGHT).
 
 The night of 2026-10-26/27 the daemon (rm-artpiped) sat IDLE with 0 pending, 0 active and Codex at 15% of its week
-while owed art waited. Two causes: nothing ran the gated feeder (`art/donor_regen_jobs.py submit`) on a schedule,
+while owed art waited. Two causes: nothing ran the feeder (`art/donor_regen_jobs.py submit`) on a schedule,
 and its only job list was built once (design/RimMandrake/donor_regen_jobs_2026-10-18.json) and exhausted, so defs
 that became owed later never entered it. Art runs on Codex, not Claude tokens: a fed queue keeps producing when the
 seats cannot.
@@ -16,10 +16,8 @@ One tick:
   2. the owed list = the newest <state>/_idle_fill/<stamp>/jobs.json. None, or older than --max-age-h -> rebuild it:
      biome_census.py -> texture_regen_audit.py -> donor_regen_jobs.py build (~11 min, reads the game folder; only
      ever when the queue is idle). A failed rebuild falls back to the previous list; with none -> BUILD_FAILED.
-  3. `donor_regen_jobs.py submit --jobs <list> --cap <cap>`: unchanged, so every row still passes
-     regen_eligibility.Gate — only confirmed NONE / PLACEHOLDER / DONOR art is queued (owner 2026-10-19); KEPT and
-     already-regenerated (REFUSED_KEPT / REFUSED_REGEN) are refused there and logged in _refs/. Already-filed ids,
-     the 429 back-off and the failed-pool requeue are submit's too.
+  3. `donor_regen_jobs.py submit --jobs <list> --cap <cap>`. Already-filed ids, the 429 back-off and the failed-pool
+     requeue are submit's.
   4. <state>/status/idle_fill.json records depth, action (BUSY / FED / NOTHING_OWED / BUILD_FAILED / LOCKED), the
      count filed and the list used, so a briefing can tell "nothing owed" from "owed but nobody fed it".
      Other actions: BACKOFF_429 (submit saw 429s), SUBMIT_FAILED, and a failed rebuild is not retried for

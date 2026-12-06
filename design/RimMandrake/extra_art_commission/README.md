@@ -34,8 +34,7 @@ priority is 50 + the biome's order, so the artpipe daemon draws the art one biom
 
 `src/RimMandrake/Utils/art/selftest_extra_art_commission.py` proves the table matches the defs and the walk, and that
 every filed job has its registry `queued` line in the receipt; where the live registry is reachable, every receipt line
-must stand on it byte for byte (unreachable, that cross-check reads UNMEASURED and the receipt alone is checked). The eligibility gate (`regen_eligibility.py`) reads `commission.csv`: a
-commissioned new slot counts as drawn by its def, and must still be confirmed NONE.
+must stand on it byte for byte (unreachable, that cross-check reads UNMEASURED and the receipt alone is checked).
 
 ## Known limits
 

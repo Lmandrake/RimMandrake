@@ -510,8 +510,7 @@ beside the result.
 - **`placeholder_lint` is blind to some texture tags and masks.** Two blind spots:
   - `texpaths()` keeps only tags whose name contains 'texpath'. So it misses `texturePath` (terrain),
     `pollutedTexturePath` and `leaflessGraphicPath`. (`donor_retire_census` srctex saw 21 of 55 StandIn texts; use
-    `donor_retire_census.py standin`, any tag.) The TEXTAGS of `regen_eligibility`/`bulk_accept_renders` lacked those
-    tags too, so the gate refused those twins as 'renamed'.
+    `donor_retire_census.py standin`, any tag.) The TEXTAGS of `bulk_accept_renders` lacked those tags too.
   - Its MASK regex `m(_(south|east|north|west))?$` matches any stem that ends in lowercase m (AB_MangrovePalm). So the
     regex silently drops real pictures as masks. RimWorld masks are `<path>_m` and `<path>_<facing>m`
     (`donor_retire_census.MASK_STEM`).

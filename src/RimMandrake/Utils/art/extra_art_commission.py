@@ -28,8 +28,7 @@ Commission order: smallest biome first (fewest owed jobs, then name), so the pip
 biome's art lands quickly. Every biome's walk is settled (BIOME_GROUP_SIZE_WALK_1 done 2026-11-03), so every biome may be
 filed; job priority is 50 + the biome's order, so the daemon still draws the art one biome at a time. delegated: design.
 
-New texture slots (no def draws them until the art lands; the regen_eligibility gate reads commission.csv so they count
-as drawn by their def and must still be confirmed NONE):
+New texture slots (no def draws them until the art lands):
   female <adult texPath>Female   female pack <adult texPath>FemalePack   variant <adult texPath>Variant
   young  <adult texPath>Young
 Wiring each slot into its def once all three facings exist is the follow-on item EXTRA_ART_WIRE_LANDED_LOOKS.

@@ -2168,7 +2168,7 @@ def job_rows(P: dict) -> list[dict]:
     idx = L.cached_index()
     dec = str(Path(P["decisions"]).resolve())
 
-    def ruling(row):        # fill_queue's eligibility gate exempts a row only on this verified marker (gate_row)
+    def ruling(row):        # provenance on the job: the sheet and decisions file he ruled the redraw on
         return {"owner_ruling": {"by": "art.py enact", "decisions": dec, "sheet": P["sheet"], "row": row}}
     for q in P["queue"]:
         srow, v, row = q["srow"], q["v"], q["row"]

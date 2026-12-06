@@ -3903,256 +3903,54 @@ def test_queue_order_is_priority_then_ruled_then_age():
            order == want, f"got {order}")
 
 
-class _FakeEligibilityGate:
-    """regen_eligibility.Gate stand-in: VERDICTS maps (target_def, facing) or target_def -> verdict."""
-
-    def __init__(self, verdicts: dict, broken: bool = False):
-        self.verdicts, self.broken, self.calls = verdicts, broken, 0
-
-    def classify(self, job: dict) -> dict:
-        self.calls += 1
-        if self.broken:
-            raise RuntimeError("selftest: gate could not be built")
-        dn = job.get("target_def")
-        v = self.verdicts.get((dn, job.get("facing")), self.verdicts.get(dn, "REFUSED_UNCONFIRMED"))
-        return {"id": job.get("id"), "target_def": dn, "verdict": v, "eligible": v in ("NONE", "PLACEHOLDER", "DONOR"),
-                "slots": [], "reason": f"selftest verdict {v}"}
-
-
-def test_fill_queue_eligibility_gate_refuses_kept_regen_unconfirmed_and_verifies_exemptions():
-    """FILLQUEUE_ENFORCE_ELIGIBILITY_GATE (owner 2026-10-19: queue art ONLY for NONE / PLACEHOLDER / DONOR; fail
-    closed). Every row is judged at enqueue; the art-eval redraw (card 2026-10-23) and the owner's enact ruling pass
-    only on a marker fill_queue verifies against its record. Before the gate every one of these rows was filed."""
+def test_fill_queue_files_any_slot_kept_art_included_and_carries_provenance():
+    """RIMMANDRAKE_REMOVE_ART_QUEUE_BLOCK_OF_OCTOBER_ON_HIS_WORD (owner 2026-12-05: "Remove my block on art from
+    10-19."): fill_queue judges no art state. A row for a slot of owner-kept art, a slot already redrawn and a slot
+    nobody can classify are all filed, exit 0, and no job carries an `eligibility` verdict. The provenance fields
+    (source_run, owner_ruling, replaces_kept, install_by_card) ride on the job unchanged. Red on the gated parent:
+    its real gate refuses every one of these synthetic defs (REFUSED_UNCONFIRMED) and exits 1."""
     import contextlib
     import io
-    saved = (fill_queue._WORLD, fill_queue.ART_EVAL_RUNS)
+    saved = fill_queue._WORLD
     fill_queue._WORLD = False                      # resolve nothing: the rows say everything
     try:
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
             q = Queue(td / "q")
-            runs = td / "runs"
-            fill_queue.ART_EVAL_RUNS = runs
-
-            def run_dir(name, test, recs):
-                d = runs / name
-                d.mkdir(parents=True)
-                (d / "run.json").write_text(json.dumps({"run_id": name, "test": test}))
-                (d / "decisions.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
-            run_dir("prod_r1", False, [{"subject": "ST_Regen", "decision": "REGEN"},
-                                       {"subject": "ST_KeptOk", "decision": "REGEN", "replaces_kept": True,
-                                        "install_by_card": "card X"},
-                                       {"subject": "ST_KeptBare", "decision": "REGEN"},
-                                       {"subject": "ST_Unconf", "decision": "REGEN"},
-                                       {"subject": "ST_Accepted", "decision": "ACCEPT"},
-                                       {"subject": "ST_MixU", "decision": "REGEN"},
-                                       {"subject": "ST_MixK", "decision": "REGEN"},
-                                       # FILLQUEUE_GATE_FIX_STALE_REGEN_AFTER_ESCALATE: round 3 escalated it to the
-                                       # owner; the older REGEN records must not still file a redraw
-                                       {"subject": "ST_Esc", "decision": "REGEN"},
-                                       {"subject": "ST_Esc", "decision": "ESCALATE"},
-                                       # a commissioned look is judged as <def>__<look> (xart_drive): its REGEN
-                                       # exempts that def's row at the record's own texPath only
-                                       {"subject": "ST_Look__young", "decision": "REGEN",
-                                        "target_texpath": "Things/ST_LookYoung"}])
-            run_dir("test_r1", True, [{"subject": "ST_RegenT", "decision": "REGEN"}])
-            dec = td / "sheet.decisions.json"
-            dec.write_text(json.dumps({"sheetId": "st_sheet", "decisions": {
-                "ST_Ruled": {"decision": "redo", "prefill": "A", "decidedAt": "2026-10-26T01:00:00"},
-                "ST_SlotOk": {"slots": {"g/body": {"state": "redraw"}}, "at": "2026-10-26T01:00:00"},
-                # OWNER_RULING_ONLY_HIS_REDRAW: none of these is the owner's redraw ruling for that subject+slot
-                "ST_Prefill": {"decision": "redo", "prefill": "redo"},          # agent seeded, never changed
-                "ST_Delegated": {"decision": "A", "prefill": "A", "note": "delegated: keep"},
-                "ST_Keep": {"decision": "A", "prefill": "B", "decidedAt": "2026-10-26T01:00:00"},   # his, but a pick
-                "ST_SlotPick": {"slots": {"g/body": {"state": "pick"}}, "at": "2026-10-26T01:00:00"},
-                "ST_SlotPrefill": {"slots": {"g/body": {"state": "redraw"}}, "prefill": "A"}}}))
 
             def row(i, dn, **kw):
                 return dict({"id": i, "rimflow_item_id": "SELFTEST_ARTPIPE", "target_def": dn,
                              "target_texpath": f"Things/{dn}", "prompt": "a creature", "canvas_w": 256,
                              "canvas_h": 256, "biome_neutral": True}, **kw)
-            ruling = {"by": "art.py enact", "decisions": str(dec), "sheet": "st_sheet"}
-            rows = [row("none_ok", "ST_None"),
-                    row("kept_no", "ST_Kept"),
-                    row("regen_no", "ST_RegenPlain"),
-                    row("unconf_no", "ST_UnconfPlain"),
-                    row("multi_no", "ST_Multi", facings=["east", "south", "north"]),
-                    row("ae_regen_ok", "ST_Regen", source_run="prod_r1"),
-                    row("ae_test_no", "ST_RegenT", source_run="test_r1"),
-                    row("ae_norec_no", "ST_Accepted", source_run="prod_r1"),
-                    row("ae_kept_ok", "ST_KeptOk", source_run="prod_r1", replaces_kept=True, install_by_card="card X"),
-                    row("ae_kept_no", "ST_KeptBare", source_run="prod_r1"),
-                    row("ae_unconf_no", "ST_Unconf", source_run="prod_r1"),
-                    row("ae_bad_id_no", "ST_Regen_b", source_run="../prod_r1"),
-                    row("ae_escalated_no", "ST_Esc", source_run="prod_r1"),
-                    row("ae_look_ok", "ST_Look", target_texpath="Things/ST_LookYoung", source_run="prod_r1"),
-                    row("ae_look_adult_no", "ST_Look", target_texpath="Things/ST_Look", source_run="prod_r1"),
-                    # FILLQUEUE_GATE_FIX_MIXED_FACING_EXEMPT: the exemption read only the WORST facing, so a REGEN
-                    # facing hid an UNCONFIRMED or KEPT sibling and the art-eval marker filed the whole row
-                    row("ae_mix_unconf_no", "ST_MixU", source_run="prod_r1", facings=["east", "south"]),
-                    row("ae_mix_kept_no", "ST_MixK", source_run="prod_r1", facings=["east", "south"]),
-                    row("ruled_ok", "ST_Ruled", owner_ruling=dict(ruling, row="ST_Ruled")),
-                    row("ruled_no", "ST_NotRuled", owner_ruling=dict(ruling, row="ST_NotRuled")),
-                    row("ruled_slot_ok", "ST_SlotOk", slot="g/body", owner_ruling=dict(ruling, row="ST_SlotOk")),
-                    row("ruled_slot_other_no", "ST_SlotOk", slot="g/tail", owner_ruling=dict(ruling, row="ST_SlotOk")),
-                    row("ruled_prefill_no", "ST_Prefill", owner_ruling=dict(ruling, row="ST_Prefill")),
-                    row("ruled_deleg_no", "ST_Delegated", owner_ruling=dict(ruling, row="ST_Delegated")),
-                    row("ruled_keep_no", "ST_Keep", owner_ruling=dict(ruling, row="ST_Keep")),
-                    row("ruled_slotpick_no", "ST_SlotPick", slot="g/body", owner_ruling=dict(ruling, row="ST_SlotPick")),
-                    row("ruled_slotpre_no", "ST_SlotPrefill", slot="g/body", owner_ruling=dict(ruling, row="ST_SlotPrefill")),
-                    row("ruled_wrongrow_no", "ST_Other", owner_ruling=dict(ruling, row="ST_Ruled")),
-                    {"id": "nosubj_install_no", "rimflow_item_id": "SELFTEST_ARTPIPE", "prompt": "a glyph",
-                     "canvas_w": 256, "canvas_h": 256, "no_subject": "glyph", "biome_neutral": True,
-                     "install_to": "src/X/Textures/UI/glyph.png"}]
-            verdicts = {"ST_None": "NONE", "ST_Kept": "REFUSED_KEPT", "ST_RegenPlain": "REFUSED_REGEN",
-                        "ST_UnconfPlain": "REFUSED_UNCONFIRMED", ("ST_Multi", "east"): "DONOR",
-                        ("ST_Multi", "south"): "DONOR", ("ST_Multi", "north"): "REFUSED_KEPT",
-                        "ST_Regen": "REFUSED_REGEN", "ST_RegenT": "REFUSED_REGEN", "ST_Accepted": "REFUSED_REGEN",
-                        "ST_KeptOk": "REFUSED_KEPT", "ST_KeptBare": "REFUSED_KEPT", "ST_Unconf": "REFUSED_UNCONFIRMED",
-                        "ST_Regen_b": "REFUSED_REGEN", "ST_Esc": "REFUSED_REGEN", "ST_Look": "REFUSED_REGEN", "ST_Ruled": "REFUSED_KEPT", "ST_NotRuled": "REFUSED_KEPT",
-                        "ST_SlotOk": "REFUSED_KEPT", "ST_Prefill": "REFUSED_KEPT", "ST_Delegated": "REFUSED_KEPT",
-                        "ST_Keep": "REFUSED_KEPT", "ST_SlotPick": "REFUSED_KEPT", "ST_SlotPrefill": "REFUSED_KEPT",
-                        "ST_Other": "REFUSED_KEPT",
-                        ("ST_MixU", "east"): "REFUSED_REGEN", ("ST_MixU", "south"): "REFUSED_UNCONFIRMED",
-                        ("ST_MixK", "east"): "REFUSED_REGEN", ("ST_MixK", "south"): "REFUSED_KEPT"}
+            rows = [row("kept_slot", "ST_Kept"),
+                    row("redrawn_slot", "ST_Redrawn", facings=["east", "south", "north"]),
+                    row("unknown_slot", "ST_Unknown"),
+                    row("ae_kept", "ST_KeptAE", source_run="prod_r1", replaces_kept=True, install_by_card="card X"),
+                    row("ruled", "ST_Ruled", owner_ruling={"by": "art.py enact", "decisions": "/nowhere.json",
+                                                           "sheet": "s", "row": "ST_Ruled"})]
             art = td / "rows.json"
             art.write_text(json.dumps(rows))
             dirs = ["--pending-dir", str(q.pending), "--active-dir", str(q.active), "--done-dir", str(q.done),
                     "--failed-dir", str(q.failed)]
             err = io.StringIO()
             with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-                rc = fill_queue.main(["--input", str(art)] + dirs, gate=_FakeEligibilityGate(verdicts))
+                rc = fill_queue.main(["--input", str(art)] + dirs)
             filed = {p.stem for p in q.pending.glob("*.json")}
-            want = {"none_ok", "ae_regen_ok", "ae_kept_ok", "ruled_ok", "ruled_slot_ok", "ae_look_ok"}
-            ok("gate: exactly the eligible and verified-exempt rows are filed", filed == want,
+            want = {"kept_slot", "redrawn_slot_east", "redrawn_slot_south", "redrawn_slot_north", "unknown_slot",
+                    "ae_kept", "ruled"}
+            ok("any slot: every row is filed, kept and redrawn slots included", filed == want,
                f"filed={sorted(filed)} stderr={err.getvalue()[-1500:]}")
-            ok("gate: a refusal exits 1", rc == 1, rc)
-            e = err.getvalue()
-            for rid, verdict in (("kept_no", "REFUSED_KEPT"), ("regen_no", "REFUSED_REGEN"),
-                                 ("unconf_no", "REFUSED_UNCONFIRMED"), ("multi_no", "REFUSED_KEPT"),
-                                 ("ae_test_no", "--test run"), ("ae_norec_no", "no REGEN decision"),
-                                 ("ae_kept_no", "replaces_kept"), ("ae_unconf_no", "fail closed"),
-                                 ("ae_bad_id_no", "not a run id"), ("ae_escalated_no", "latest decision"), ("ruled_no", "no ruling on ST_NotRuled"),
-                                 ("ae_mix_unconf_no", "REFUSED_UNCONFIRMED"), ("ae_mix_kept_no", "replaces_kept"),
-                                 ("ruled_wrongrow_no", "is not target_def"),
-                                 ("ruled_prefill_no", "agent prefill"), ("ruled_deleg_no", "agent prefill"),
-                                 ("ruled_keep_no", "no owner redraw"), ("ruled_slotpick_no", "not a redraw"),
-                                 ("ruled_slot_other_no", "no owner redraw"), ("ruled_slotpre_no", "agent prefill"),
-                                 ("nosubj_install_no", "no_subject row may not install_to")):
-                line = next((ln for ln in e.splitlines() if f"REFUSED ineligible: {rid}:" in ln), "")
-                ok(f"gate: {rid} refused naming {verdict!r}", verdict in line, line or e[-800:])
-            ok("gate: one refused facing refuses the whole row (no orphaned derives)",
-               not any(f.startswith("multi_no") for f in filed), sorted(filed))
-            if "none_ok" in filed:
-                j = json.loads((q.pending / "none_ok.json").read_text())
-                ok("gate: the verdict rides on the job", (j.get("eligibility") or {}).get("verdict") == "NONE", j)
-            if "ae_kept_ok" in filed:
-                j = json.loads((q.pending / "ae_kept_ok.json").read_text())
-                el = j.get("eligibility") or {}
-                ok("gate: an art-eval kept redraw carries its exemption and markers",
-                   el.get("exemption") == "ART_EVAL_REDRAW" and el.get("source_run") == "prod_r1"
-                   and j.get("source_run") == "prod_r1" and j.get("replaces_kept") is True
-                   and j.get("install_by_card") == "card X", j)
-            if "ruled_ok" in filed:
-                j = json.loads((q.pending / "ruled_ok.json").read_text())
-                ok("gate: an owner-ruled redraw carries OWNER_RULING and its marker",
-                   (j.get("eligibility") or {}).get("exemption") == "OWNER_RULING"
-                   and (j.get("owner_ruling") or {}).get("sheet") == "st_sheet", j)
-
-            # a gate that cannot be built refuses every subject row; a no-subject row that installs nowhere still files
-            q2 = Queue(td / "q2")
-            art2 = td / "rows2.json"
-            art2.write_text(json.dumps([row("broken_none", "ST_None"),
-                                        {"id": "glyph_ok", "rimflow_item_id": "SELFTEST_ARTPIPE", "prompt": "a glyph",
-                                         "canvas_w": 256, "canvas_h": 256, "no_subject": "glyph",
-                                         "biome_neutral": True}]))
-            err2 = io.StringIO()
-            with contextlib.redirect_stderr(err2), contextlib.redirect_stdout(io.StringIO()):
-                rc2 = fill_queue.main(["--input", str(art2), "--pending-dir", str(q2.pending), "--active-dir",
-                                       str(q2.active), "--done-dir", str(q2.done), "--failed-dir", str(q2.failed)],
-                                      gate=_FakeEligibilityGate({}, broken=True))
-            filed2 = {p.stem for p in q2.pending.glob("*.json")}
-            ok("gate: an unbuildable gate refuses the row (GATE_UNAVAILABLE), fail closed",
-               "broken_none" not in filed2 and "GATE_UNAVAILABLE" in err2.getvalue() and rc2 == 1,
-               err2.getvalue()[-600:])
-            ok("gate: a no-subject row that installs nowhere is filed as NO_SUBJECT",
-               "glyph_ok" in filed2 and json.loads((q2.pending / "glyph_ok.json").read_text())
-               .get("eligibility", {}).get("verdict") == "NO_SUBJECT", sorted(filed2))
+            ok("any slot: exit 0", rc == 0, f"rc={rc} stderr={err.getvalue()[-800:]}")
+            jobs = {p.stem: json.loads(p.read_text()) for p in q.pending.glob("*.json")}
+            ok("any slot: no job carries an eligibility verdict",
+               not any("eligibility" in j for j in jobs.values()), sorted(jobs))
+            j = jobs.get("ae_kept", {})
+            ok("any slot: the kept-art install card and the art-eval run ride on the job",
+               j.get("replaces_kept") is True and j.get("install_by_card") == "card X" and j.get("source_run") == "prod_r1", j)
+            ok("any slot: the owner ruling rides on the job as provenance",
+               (jobs.get("ruled", {}).get("owner_ruling") or {}).get("row") == "ST_Ruled", jobs.get("ruled"))
     finally:
-        fill_queue._WORLD, fill_queue.ART_EVAL_RUNS = saved
-
-
-def test_fill_queue_card_ruling_route_covers_named_subjects_and_slots_only():
-    """FACING_SETS_REDRAW_WHOLE_SET_ESCALATED (owner card 2026-10-26 "7 art sets → Redraw all 7 whole sets"): one
-    question card rules on several subjects. The owner_ruling marker {by: 'question card', item, card, row} files a row
-    only when the ledger holds an OWNER event on that item with exactly that byCard whose `covers:` list names the row's
-    def (and slot, for a DEF@slot entry). Before this route the gate had no form for such a card at all."""
-    import contextlib
-    import io
-    card = "7 sets → Redraw all (Recommended)"
-    item = "ST_CARD_ITEM"
-    saved = (fill_queue._WORLD, fill_queue.LEDGER_EVENTS)
-    fill_queue._WORLD = False
-    fill_queue.LEDGER_EVENTS = [
-        {"seat": "OWNER", "event": "note", "id": item, "byCard": card,
-         "text": "covers: ST_A ST_B, ST_W@g/dess"},
-        {"seat": "BENCH", "event": "note", "id": item, "byCard": card, "text": "covers: ST_AgentOnly"},
-        {"seat": "OWNER", "event": "note", "id": "ST_OTHER_ITEM", "byCard": card, "text": "covers: ST_ElseWhere"},
-        {"seat": "OWNER", "event": "note", "id": item, "byCard": "another card", "text": "covers: ST_OtherCard"},
-    ]
-    try:
-        with tempfile.TemporaryDirectory() as td:
-            td = Path(td)
-            q = Queue(td / "q")
-
-            def row(i, dn, mk=None, **kw):
-                m = dict({"by": "question card", "item": item, "card": card, "row": dn}, **(mk or {}))
-                return dict({"id": i, "rimflow_item_id": "SELFTEST_ARTPIPE", "target_def": dn,
-                             "target_texpath": f"Things/{dn}", "prompt": "a creature", "canvas_w": 256,
-                             "canvas_h": 256, "biome_neutral": True, "owner_ruling": m}, **kw)
-            rows = [row("card_ok", "ST_A", facings=["east", "south", "north"]),
-                    row("card_slot_any_ok", "ST_B", slot="g/body"),
-                    row("card_atslot_ok", "ST_W", slot="g/dess"),
-                    row("card_atslot_other_no", "ST_W", slot="g/body"),
-                    row("card_atslot_noslot_no", "ST_W"),
-                    row("card_uncovered_no", "ST_C"),
-                    row("card_prefix_no", "ST_"),
-                    row("card_agent_seat_no", "ST_AgentOnly"),
-                    row("card_other_item_no", "ST_ElseWhere"),
-                    row("card_other_card_no", "ST_OtherCard"),
-                    row("card_wrong_row_no", "ST_C", mk={"row": "ST_A"}),
-                    row("card_no_item_no", "ST_A", mk={"item": ""}),
-                    row("card_unknown_no", "ST_A", mk={"card": "a card he never answered"})]
-            art = td / "rows.json"
-            art.write_text(json.dumps(rows))
-            err = io.StringIO()
-            with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-                rc = fill_queue.main(["--input", str(art), "--pending-dir", str(q.pending), "--active-dir",
-                                      str(q.active), "--done-dir", str(q.done), "--failed-dir", str(q.failed)],
-                                     gate=_FakeEligibilityGate({}))
-            filed = {p.stem for p in q.pending.glob("*.json")}
-            want = {"card_ok_east", "card_ok_south", "card_ok_north", "card_slot_any_ok", "card_atslot_ok"}
-            ok("card gate: exactly the covered subject+slot rows are filed", filed == want,
-               f"filed={sorted(filed)} stderr={err.getvalue()[-1500:]}")
-            ok("card gate: a refusal exits 1", rc == 1, rc)
-            e = err.getvalue()
-            for rid, why in (("card_atslot_other_no", "does not cover ST_W slot g/body"),
-                             ("card_atslot_noslot_no", "does not cover ST_W"),
-                             ("card_uncovered_no", "does not cover ST_C"), ("card_prefix_no", "does not cover ST_"),
-                             ("card_agent_seat_no", "does not cover ST_AgentOnly"),
-                             ("card_other_item_no", "does not cover ST_ElseWhere"),
-                             ("card_other_card_no", "does not cover ST_OtherCard"), ("card_unknown_no", "records card"),
-                             ("card_wrong_row_no", "is not target_def"), ("card_no_item_no", "must be {by: 'question card'")):
-                line = next((ln for ln in e.splitlines() if f"REFUSED ineligible: {rid}:" in ln), "")
-                ok(f"card gate: {rid} refused naming {why!r}", why in line, line or e[-800:])
-            if "card_ok_east" in filed:
-                j = json.loads((q.pending / "card_ok_east.json").read_text())
-                el = j.get("eligibility") or {}
-                ok("card gate: the job carries OWNER_RULING and the card marker",
-                   el.get("exemption") == "OWNER_RULING" and card in el.get("reason", "")
-                   and (j.get("owner_ruling") or {}).get("item") == item, j)
-    finally:
-        fill_queue._WORLD, fill_queue.LEDGER_EVENTS = saved
+        fill_queue._WORLD = saved
 
 
 def main() -> int:
@@ -4286,8 +4084,7 @@ def main() -> int:
         test_queue_order_is_priority_then_ruled_then_age,
         test_no_image_failure_is_classified_retryable,
         test_no_image_gets_two_firm_retries_end_to_end,
-        test_fill_queue_eligibility_gate_refuses_kept_regen_unconfirmed_and_verifies_exemptions,
-        test_fill_queue_card_ruling_route_covers_named_subjects_and_slots_only,
+        test_fill_queue_files_any_slot_kept_art_included_and_carries_provenance,
     ):
         print(f"--- {fn.__name__} ---")
         try:
