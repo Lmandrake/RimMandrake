@@ -33,7 +33,8 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 SRC = REPO / "src"
 sys.path.insert(0, str(HERE))
-BUNDLES = Path("/mnt/d/Luke/dev/RimMandrake/observed/inventory/bundle_textures")
+import vanilla_art  # noqa: E402
+BUNDLES = vanilla_art.bundle_root()
 SKIP = ("src/RimMandrake/FlowWorks/",)
 PREFIX = "StandIn/"
 SUFFIX = re.compile(r"^(_(north|south|east|west))?(_?m|_?Mask)?(_(north|south|east|west))?$", re.I)

@@ -5,6 +5,8 @@ WHY: Biotech ships zero loose PNGs -- every vanilla gene icon lives inside
 `Data/Biotech/AssetBundles/resources_biotech`, so a `find -name '*.png'` sweep
 reports 1169 of 1422 genes as art-less. Same trap that made the mech and anomaly
 registers go to the wiki for pictures. Bundles are readable; go to the source.
+On RimWorld 1.7 the base game and DLC have no AssetBundles: their icons come from
+the Assets.zip packs through art/vanilla_art.py; mods' bundles still need UnityPy.
 
 Writes a flat cache of PNGs named after the RimWorld texture path, so
 genome_matrix_build.py can resolve `UI/Icons/Genes/Gene_Darkvision` whether the
@@ -107,6 +109,22 @@ def main() -> int:
 
     written = 0
     scanned = 0
+    # RimWorld 1.7 keeps the base game's and the DLC's art in Assets.zip packs, not AssetBundles (art/vanilla_art.py).
+    sys.path.append(str(Path(__file__).resolve().parent / "art"))
+    import vanilla_art
+    for label, rw in vanilla_art.ls(""):
+        low = rw.lower()
+        if not args.all_paths and not any(w in low for w in WANTED):
+            continue
+        dest = out_dir / (low.replace("/", "%") + ".png")
+        if dest.exists():
+            continue
+        try:
+            vanilla_art.png(rw, dest)
+            written += 1
+        except vanilla_art.VanillaArtError as exc:
+            log(f"  ! {rw}: {exc}")
+    log(f"wrote {written} vanilla PNGs from the 1.7 packs ({', '.join(p[0] for p in vanilla_art.packs()) or 'none here'})")
     for pid in active:
         d = mod_dirs.get(pid)
         if not d:

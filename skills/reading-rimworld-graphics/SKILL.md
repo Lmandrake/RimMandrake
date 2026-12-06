@@ -1,6 +1,6 @@
 ---
 name: reading-rimworld-graphics
-description: Finding and reading RimWorld texture assets from disk — loose PNGs, Unity AssetBundles, and the base game's resources.assets — so sprites can be rendered, compared or reviewed outside the game. Use whenever a def's art needs to be located, extracted or displayed offline; whenever a texture "does not exist" but the thing renders fine in game; when building contact sheets, art audits or texture diffs; when a texPath will not resolve; or before concluding that any RimWorld asset is missing.
+description: Finding and reading RimWorld texture assets from disk — loose PNGs, Unity AssetBundles, and the base game's resources.assets (1.6) or Assets.zip (1.7) — so sprites can be rendered, compared or reviewed outside the game. Use whenever a def's art needs to be located, extracted or displayed offline; whenever a texture "does not exist" but the thing renders fine in game; when building contact sheets, art audits or texture diffs; when a texPath will not resolve; or before concluding that any RimWorld asset is missing.
 ---
 
 # Reading RimWorld graphics from disk
@@ -27,21 +27,27 @@ The evidence behind these lines, and the old lines that are no longer true, are 
 | **Loose PNGs**: `<mod>/<contentDir>/Textures/…` | most mod art | walk the filesystem |
 | **AssetBundles**: `<mod>/<version>/AssetBundles/<name>` (a DLC has no version folder) | some mods, all DLC | UnityPy |
 | **`RimWorldWin64_Data/resources.assets`** | 🔴 **all base-game art, RimWorld 1.6 and earlier** | UnityPy |
-| **`Assets.zip`** at the install root (Core) and `Data/<DLC>/Assets.zip` | 🔴 **all base-game and DLC art, RimWorld 1.7** | see below |
+| **`Assets.zip`** at the install root (Core) and `Data/<DLC>/Assets.zip` | 🔴 **all base-game and DLC art, RimWorld 1.7** | `src/RimMandrake/Utils/art/vanilla_art.py` |
 
 - 🔴 **Core ships no `Textures/` folder AND no `AssetBundles/`.** On 1.6, vanilla art is in `resources.assets` under the
   game install.
 - 🔴 **RimWorld 1.7 (the Waylith engine, `RimWorld.exe`) has no `resources.assets` and no DLC AssetBundles.** Its art is
-  `Resources/Textures/<texPath>.png.dds.split` (Core) and `Textures/<texPath>.png.dds.split` (DLC) entries in zstd-compressed
-  `Assets.zip` files. WSL `python3` opens the zip; Windows `python.exe` 3.13 refuses the compression method. The entry
-  has a BC7 DDS header but a custom data layout: Pillow decodes it to noise. No tool here decodes it yet. The entry
-  NAMES still list every texture and every Graphic_Random variant. Measured 2026-12-05 on 1.7.5028 (item
-  RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM). For pictures, use the 1.6 extraction cache
-  (`observed/inventory/bundle_textures` on the D: mirror) or a 1.6 install's leftover `Data/<DLC>/AssetBundles`, and
-  say that the picture is the 1.6 one.
+  `Resources/Textures/<texPath>.<png|psd|jpg>.dds[.split]` (Core) and `Textures/<texPath>.<ext>.dds[.split]` (DLC)
+  entries in zstd-compressed `Assets.zip` files (zip method 93; Python 3.14's `zipfile` reads it, older Pythons refuse).
+  Each entry is a DX10 DDS with its full mip chain, a channel swizzle at header offset 32 (a grey BC4 texture reads
+  R,R,R,1) and an alpha mode at offset 144 (2 = premultiplied). A `.split` entry stores the BC7/BC1/BC4/BC5 blocks with
+  the endpoint and index bytes apart (the game's AssetBake `--split-blocks`); a raw decode of it is noise.
+  `src/RimMandrake/Utils/art/vanilla_art.py` rebuilds the blocks with a port of the game's own code
+  (`Waylith.dll`: `DdsFile.TryJoin`, `Bc7StreamSplit.TryJoin`) and writes a PNG by texPath (`png`, `which`, `ls`).
+- **Tools read one picture cache.** `vanilla_art.py extract` writes every 1.7 picture in the `bundle_textures` layout
+  (`index.csv` + `ludeon.rimworld.<pack>/textures/<texPath>.png`), carrying the 1.6 extract's mod AssetBundle rows when
+  that folder exists. `vanilla_art.bundle_root()` names the cache that gametex, the contact sheets, the scale panel and
+  the donor tools read. Rebuild it after a game update (a stale cache warns on stderr). Measured 2026-12-05 on
+  1.7.5028: 8722 pictures, 0 failures; Core pictures match the 1.6 ones within BC7 noise.
 - An extractor that reads only bundles still leaves every vanilla item blank. The blank looks like a bug in your
   resolver (the code that turns a texPath into a file). The actual cause is a missing source.
-- ⛔ **`resources.assets` exists only where the game is installed: the Windows machines, Archmagi and SteveDesktop.**
+- ⛔ **The game's art (`Assets.zip`, `resources.assets` on 1.6) exists only where the game is installed: the Windows
+  machines, Archmagi and SteveDesktop.**
   The Laptop has no RimWorld install. So **any question of the form "what does vanilla do?" cannot be answered from
   there**. Do not answer such a question from a mod instead.
 - **Say which you measured.** Donor art (the art of the mods that our content came from) is a legitimate corpus. Donor

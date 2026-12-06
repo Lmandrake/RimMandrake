@@ -32,7 +32,9 @@ import artledger as L
 
 ARTPIPE = Path(os.environ.get("ARTPIPE_STATE_DIR") or rm_str("artpipe"))
 LEGACY_ARTPIPE = Path(os.environ.get("ARTPIPE_LEGACY_DIR") or "/mnt/d/Luke/dev/RimMandrake/infrastructure/artpipe")
-BUNDLES = Path("/mnt/d/Luke/dev/RimMandrake/observed/inventory/bundle_textures")
+_rm_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import vanilla_art  # noqa: E402
+BUNDLES = vanilla_art.bundle_root()
 CENSUS_CSV = L.REPO_ROOT / "Transient" / "art_census_desert_2026-10-04.csv"
 CANON = L.REPO_ROOT / "design" / "RimStarWars" / "canon_references"
 RULINGS = L.REPO_ROOT / "infrastructure" / "state" / "art_rulings"

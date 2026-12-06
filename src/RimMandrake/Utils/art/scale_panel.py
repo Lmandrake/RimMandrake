@@ -64,8 +64,8 @@ def set_terrain(rgb):
     TERRAIN = tuple(int(c) for c in rgb)
 
 DB = Path(GP.DUMP_ROOT) / "defs.sqlite"
-# The vanilla human and rat art (extract_bundle_textures.py cache). Archmagi reads its mirror; another machine (SteveDesktop
-# has no D:\Luke) names its own copy of the five files in RM_VANILLA_TEX.
+# The vanilla human and rat art: the picture cache vanilla_art.bundle_root() names (the RimWorld 1.7 Assets.zip
+# extract when built). RM_VANILLA_TEX, when set, is a flat folder of <name>.png files that wins.
 VANILLA_TEX = Path(os.environ.get("RM_VANILLA_TEX", "").strip()
                    or "/mnt/d/Luke/dev/RimMandrake/observed/inventory/bundle_textures/ludeon.rimworld.core")
 TIERS = [(32, "normal play"), (18, "zoomed out")]   # secondary tiers (full strip only)
@@ -569,10 +569,27 @@ def _tint(im, rgb):
     return Image.merge("RGBA", (r, g, b, a))
 
 
+def vanilla_png(name: str) -> Path | None:
+    """The file of a vanilla picture by bare name (`Mop_south`) or texPath: RM_VANILLA_TEX's flat file when that is
+    set, else the picture cache (vanilla_art.cached), else the 1.6 flat extract; None when none has it."""
+    if os.environ.get("RM_VANILLA_TEX", "").strip():
+        f = VANILLA_TEX / (name.rsplit("/", 1)[-1] + ".png")
+        return f if f.is_file() else None
+    import vanilla_art
+    hit = vanilla_art.cached(name)
+    if hit:
+        return hit
+    f = VANILLA_TEX / (name.rsplit("/", 1)[-1] + ".png")
+    return f if f.is_file() else None
+
+
 @lru_cache(maxsize=None)
 def _vanilla(name):
     from PIL import Image
-    return Image.open(VANILLA_TEX / f"{name}.png").convert("RGBA")
+    f = vanilla_png(name)
+    if f is None:
+        raise FileNotFoundError(f"vanilla picture {name}: not in RM_VANILLA_TEX, the picture cache or {VANILLA_TEX}")
+    return Image.open(f).convert("RGBA")
 
 
 CLOTH = (0.635294139, 0.6156863, 0.596078455)   # ThingDef Cloth stuffProps.color, live dump — the shirt's stuff

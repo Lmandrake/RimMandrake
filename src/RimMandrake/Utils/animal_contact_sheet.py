@@ -207,11 +207,11 @@ BUNDLE_VARIANT_SUFFIXES = tuple("_" + c for c in "abcdefgh")
 VARIANT_LETTERS = tuple("ABCDEFGH")
 BUNDLE_CAPITAL_SUFFIXES = VARIANT_LETTERS
 
-# Where extract_bundle_textures.py writes its cache. Same repo-relative
-# derivation as DEFAULT_CSV so the tools work from any cwd.
-DEFAULT_BUNDLE_DIR = os.path.normpath(os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
-    "observed", "inventory", "bundle_textures"))
+# The vanilla picture cache: art/vanilla_art.py bundle_root() names it (the RimWorld 1.7 Assets.zip extract with
+# the mod AssetBundle extracts beside it, else the 1.6 extract_bundle_textures.py cache).
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "art"))
+import vanilla_art  # noqa: E402
+DEFAULT_BUNDLE_DIR = str(vanilla_art.bundle_root())
 
 # ------------------------------------------------------------------ palette
 BG_PAGE = (26, 27, 31)          # page paper: darker than any cell, so the gaps

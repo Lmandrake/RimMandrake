@@ -1091,8 +1091,7 @@ def render_art(rows, force=False):
 
         src = None
         if r.get("prefabTexture"):
-            cand = os.path.join(REPO, "observed", "inventory", "bundle_textures",
-                                r["prefabTexture"])
+            cand = os.path.join(ACS.DEFAULT_BUNDLE_DIR, r["prefabTexture"])
             if os.path.isfile(cand):
                 src, rung = cand, "<prefab baseColor>"
             else:

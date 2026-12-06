@@ -12,8 +12,8 @@ are big and live on /mnt/c:
   texture index   every loose PNG under <mod>/<load folder>/Textures/ in BOTH game roots —
                   steamapps/common/RimWorld/Mods/* and steamapps/workshop/content/294100/* — keyed by texPath.
                   Load folders follow LoadFolders.xml (<v1.6>) when present, else root + Common + the newest
-                  version folder <= 1.6. Plus the AssetBundle / resources.assets extract cache
-                  (observed/inventory/bundle_textures/index.csv) for art that is not loose.
+                  version folder <= 1.6. Plus the vanilla picture cache that vanilla_art.bundle_root() names (the
+                  RimWorld 1.7 Assets.zip extract, plus mod AssetBundle extracts) for art that is not loose.
   def texPaths    defName -> body texPaths, from the newest DefDump capture (the LIVE, post-patch, post-inheritance
                   defs): a pawn ThingDef draws its PawnKindDefs' lifeStages[].bodyGraphicData (+female); anything
                   else its own graphicData.
@@ -44,7 +44,8 @@ sys.path.insert(0, str(HERE.parent))
 STEAM = Path(os.environ.get("RM_STEAMAPPS") or "/mnt/c/Program Files (x86)/Steam/steamapps")
 ROOTS = {"mods": STEAM / "common" / "RimWorld" / "Mods", "workshop": STEAM / "workshop" / "content" / "294100"}
 DATA = STEAM / "common" / "RimWorld" / "Data"
-BUNDLES = Path("/mnt/d/Luke/dev/RimMandrake/observed/inventory/bundle_textures")
+import vanilla_art  # noqa: E402  (the one answer to "which vanilla picture cache": the 1.7 one when built)
+BUNDLES = vanilla_art.bundle_root()
 CACHE = Path(os.environ.get("RM_GAMETEX_CACHE") or "/tmp/rm_gametex")
 GAME_VERSION = (1, 6)
 FACE_RE = re.compile(r"^(?P<stem>.+?)_(?P<facing>north|east|south|west)(?P<mask>m?)$", re.I)
@@ -200,9 +201,10 @@ def index(rebuild: bool = False) -> dict:
     if not rebuild and p.is_file():
         _IDX = json.loads(p.read_text())
         _, fp = load_order()
-        if _IDX.get("load_order") == fp:
+        if _IDX.get("load_order") == fp and _IDX.get("bundles_dir") == str(BUNDLES):
             return _IDX
-        print(f"gametex: load order changed ({_IDX.get('load_order')} -> {fp}); rebuilding", file=sys.stderr)
+        print(f"gametex: load order or picture cache changed ({_IDX.get('load_order')} -> {fp}, "
+              f"{_IDX.get('bundles_dir')} -> {BUNDLES}); rebuilding", file=sys.stderr)
     _IDX = build_index()
     return _IDX
 
