@@ -1,6 +1,6 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":27259,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=151cfaa7d4bbed87873a34b21503a8ac4486f90492bc4876b1927ce521925cee -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":27592,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=66188c71a55ebf896c3a4e301aa1da095e485391381d7dac631387ee3e5522f2 -->
 # GimmeSomeSlack — mod ledger packet
-version 0.4.0 · stage offline_build · 721 events in 9 shards · reducer 1
+version 0.4.0 · stage offline_build · 722 events in 9 shards · reducer 1
 holder lease run-1796569030, token 11, last active 2026-12-06T15:21:09Z
 holder session 69e2d3c1-dc7a-4288-9ef0-14a206149f0b, context 471340 of ceiling 400000 — ROTATE DUE
 
@@ -319,6 +319,6 @@ spend recorded: USD 147.58, 73397505 tokens
 - open findings in brief: the oldest 39 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars); traps on closed findings counted, not listed
-- the full history: 721 events (views/history.md; never read whole)
+- the full history: 722 events (views/history.md; never read whole)
 
-cursor: t=2026-12-06T15:21:09Z.1796570469424647517 (modledger.py since --mod GimmeSomeSlack t=2026-12-06T15:21:09Z.1796570469424647517 prints what changed after this packet)
+cursor: t=2026-12-06T15:26:52Z.1796570812026493957 (modledger.py since --mod GimmeSomeSlack t=2026-12-06T15:26:52Z.1796570812026493957 prints what changed after this packet)
