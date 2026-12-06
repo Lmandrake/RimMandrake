@@ -56,6 +56,9 @@ Anything else is outside.
 - **two-whole-job-failures-stop-and-post-conductor.** A whole-job failure (`error`, `hang guard`, `stalled`, `killed`,
   `void`) retries the same AUTOBUILD ticket once; a second failure on the same ticket stops the mod, posts for the
   Conductor, says so by name on `./pipe why <Mod>`, and starts no Claude builder or steward.
+- **work-desktop-hand-back-spends-no-try-and-sends-the-build-again.** Every whole-job send of a mod build names its mod
+  (`build_mod`), so the route never places it on the Work Desktop. A whole job that a machine handed back before pickup
+  (`never_started` on the lane record) is read as ended and the same AUTOBUILD ticket is sent again with no try spent.
 - **no-room-and-no-signin-stops-and-posts-conductor.** When the configured provider has no room and no sign-in on any
   permitted host, the tick files and starts nothing, posts for the Conductor, says so by name on `./pipe why <Mod>`, and
   starts no Claude builder.

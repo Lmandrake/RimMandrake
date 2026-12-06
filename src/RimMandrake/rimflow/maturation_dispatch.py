@@ -354,6 +354,7 @@ def overlay_whole_jobs(cfg, st, facts, fx=None):
                 "attempt": rec.get("attempt"), "outcome": rec.get("outcome"),
                 "ended": rec.get("ended") or rec.get("remote_finished_at"),
                 "why": rec.get("why"), "queued_at": rec.get("queued_at") or rec.get("at"),
+                "never_started": bool(rec.get("never_started")),
             }
             by_item[iid] = entry
             if rec.get("state") == "sent":
@@ -660,6 +661,14 @@ def gather(root, cfg, live=True):
         M.BM.RR.forget()
     # the visit goes first (visit_first.py, line 5): what else changes a mod at in_game, and what is read-only
     return add_visit_writers(root, out) if live else out
+
+
+def send_mod_build(do_send, item, prov, brief, mod):
+    """Send a whole-job build of `mod`. It names the mod (build_mod), so the route never places it on the Work Desktop,
+    which takes offline pipeline work only (whole_jobs.place; RIMMANDRAKE_FIX_HANDED_BACK_GEMINI_BUILD_STILL_READS_LIVE)."""
+    if _takes(do_send, "build_mod"):
+        return do_send(item, prov, brief=brief, build_mod=mod)
+    return do_send(item, prov, brief=brief)
 
 
 def _takes(fn, name):
@@ -2006,6 +2015,16 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
                     s.pop("whole_job_retry", None)
                 elif vwhy:
                     s["last_run"]["not_judged"] = "VOID: %s" % vwhy
+                elif wj_rec.get("never_started"):
+                    # a machine handed it back before pickup: it never started, so it spends no try (CLAUDE.md §Stops
+                    # that the work did not cause); the same build is sent again, and the route places it elsewhere
+                    wj_why = wj_rec.get("why") or outcome
+                    s["last_run"]["not_judged"] = "NEVER STARTED: %s" % wj_why
+                    s["whole_job_retry"] = {
+                        "item": wj_item, "provider": wj_prov, "fails": prior_fails, "at": now, "refused": n,
+                        "ids": ids, "last_unit": w.get("unit"), "last_outcome": outcome, "last_why": wj_why,
+                        "never_started": True,
+                    }
                 elif outcome in WHOLE_JOB_FAIL_OUTCOMES:
                     fails = prior_fails + 1
                     wj_why = wj_rec.get("why") or outcome
@@ -3426,7 +3445,7 @@ def cert_launch(root, cfg, st, row, now, fx, known, do_file):
             import whole_jobs as WJ
             do_send = WJ.send
         try:
-            res = do_send(item, prov, brief=brief)
+            res = send_mod_build(do_send, item, prov, brief, mod)
         except Exception as exc:  # noqa: BLE001 - treat send error as refusal, never fall back to Claude
             res = {"item": item, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
         if isinstance(res, dict) and res.get("decision") == "queued":
@@ -5298,7 +5317,7 @@ def pilot_launch(root, cfg, mod, why, item=None, tokens=None, fx=None, now=None)
                         import whole_jobs as WJ
                         do_send = WJ.send
                     try:
-                        res = do_send(item, prov, brief=brief_body)
+                        res = send_mod_build(do_send, item, prov, brief_body, mod)
                     except Exception as exc:  # noqa: BLE001 - never fall back to Claude
                         res = {"item": item, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
                     if isinstance(res, dict) and res.get("decision") == "queued":
@@ -5911,7 +5930,7 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                     import whole_jobs as WJ
                     do_send = WJ.send
                 try:
-                    res = do_send(item, prov, brief=brief)
+                    res = send_mod_build(do_send, item, prov, brief, mod)
                 except Exception as exc:  # noqa: BLE001 - treat send error as refusal, never fall back to Claude
                     res = {"item": item, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
             if ok and isinstance(res, dict) and res.get("decision") == "queued":

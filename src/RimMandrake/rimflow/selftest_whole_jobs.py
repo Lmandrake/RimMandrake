@@ -739,6 +739,65 @@ def t_agy_claude_whole_job_takes_bridge_on_archmagi_only():
             assert WJ.pickup(claim) == {"why": None}, WJ.pickup(claim)
 
 
+def t_a_mod_build_never_goes_to_the_work_desktop():
+    """RIMMANDRAKE_FIX_HANDED_BACK_GEMINI_BUILD_STILL_READS_LIVE: a Stage 3 build that the Maturation tick sends names
+    its mod (build_mod). The route never places it on the Work Desktop, even when that machine has the most room:
+    measured 2026-12-06, the UtilityCreatures and GimmeSomeSlack builds went to the Work Desktop (their tickets have
+    no home, so mod_work read no mod), and the worker handed both back unworked ("asks for a live game")."""
+    import whole_jobs as WJ
+
+    room_of = {WR.ARCH: dict(load=8, cores=14), WR.STEVE: dict(load=16, cores=18),
+               WJ.WORK_DESKTOP: dict(load=1, cores=12)}
+    room = lambda host, provider: dict(room_of[host])
+    cfg = {"machine_load_per_core": 1}
+    with patch.object(LD, "switch_refuses", return_value=None):
+        assert WJ.place(cfg, {}, "gemini", room=room)[0] == WJ.WORK_DESKTOP, "the fixture must favour the Work Desktop"
+        host, why = WJ.place(cfg, {}, "gemini", room=room, build_mod="UtilityCreatures")
+        assert host == WR.ARCH, (host, why)
+        host, why = WJ.place(cfg, {}, "gemini", WJ.WORK_DESKTOP, room, build_mod="UtilityCreatures")
+        assert host is None and "offline pipeline work" in why, (host, why)
+
+    with tempfile.TemporaryDirectory() as directory, patch.object(LD, "sdir", return_value=directory), \
+            patch.object(LD, "switch_refuses", return_value=None):
+        item, fx, calls = send_fixture(directory, iter([(0, "", "rm-gemini-job-proof")]))
+        item["provider"] = "gemini"
+        fx["whole_room"] = room
+        local = []
+        fx["codex_launch"] = lambda iid, job_dir: local.append(iid) or (0, "", "rm-gemini-job-local")
+        reply = CL.send(ITEM, provider="gemini", cfg=cfg, fx=fx, now=NOW, routed=True, build_mod="UtilityCreatures")
+        assert reply["decision"] == "queued" and reply["host"] == WR.ARCH and local == [ITEM], (reply, local)
+        assert LD.saved_status("state.json")["codex_lane"]["items"][ITEM]["request"]["build_mod"] == "UtilityCreatures"
+        assert not calls, "the build went to a remote machine: %r" % (calls,)
+
+
+def t_a_work_desktop_hand_back_reads_never_started():
+    """A void Work Desktop receipt with no start time is a hand-back before pickup: the lane record says never_started,
+    so the Maturation tick spends no try on it (CLAUDE.md, no trial is spent by a run that never started)."""
+    import gemini_lane as GL
+
+    for receipt, never in (({"state": "void", "ended_at": NOW, "why": "asks for a live game"}, True),
+                           ({"state": "void", "started_at": NOW - 60, "ended_at": NOW, "why": "agy died"}, False)):
+        attempt = ITEM + "-0123456789abcdef0123456789abcdef"
+        body = json.dumps(dict(receipt, attempt=attempt))
+
+        def git(argv, **_kw):
+            return subprocess.CompletedProcess(argv, 0, body if "show" in argv else "", "")
+
+        with tempfile.TemporaryDirectory() as directory, patch.object(LD, "sdir", return_value=directory), \
+                patch.object(GL.subprocess, "run", side_effect=git), \
+                patch.dict(os.environ, RM_CONDUCTOR_LOG=str(Path(directory, "conductor.log"))):
+            record = dict(state="sent", direct=True, whole=True, request={"provider": "gemini"},
+                          at=NOW - 29, queued_at=NOW - 30, unit=None, attempt=attempt,
+                          host=GL.WORK_DESKTOP, job=directory)
+            st = {"codex_lane": {"items": {ITEM: record}}}
+            fx = {"gemini_available": lambda: False, "codex_notice": lambda: None,
+                  "codex_advice": lambda: {"state": "OK"}}
+            CL.step({}, st, {"items": {}, "runs": {}}, NOW + 10, fx, True, (True, "open"))
+            rec = st["codex_lane"]["items"][ITEM]
+            assert rec["state"] == "whole_returned" and rec["outcome"] == "void", rec
+            assert bool(rec.get("never_started")) is never, (receipt, rec)
+
+
 def main():
     for test in (t_whole_send_uses_measured_room_and_ticket_order, t_whole_job_disk_floor_reads_each_hosts_pool,
                  t_an_uncertain_send_keeps_one_claim,
@@ -753,7 +812,8 @@ def main():
                  t_ended_route_retries_a_showing_after_transport_recovers, t_codex_deadline_is_a_hang_guard_result,
                  t_a_clone_error_returns_a_job_location, t_work_desktop_transport_keeps_its_cause,
                  t_blind_lane_reading_names_the_cause_and_keeps_claims,
-                 t_agy_claude_whole_job_takes_bridge_on_archmagi_only):
+                 t_agy_claude_whole_job_takes_bridge_on_archmagi_only,
+                 t_a_mod_build_never_goes_to_the_work_desktop, t_a_work_desktop_hand_back_reads_never_started):
         test()
         print("PASS", test.__name__)
 

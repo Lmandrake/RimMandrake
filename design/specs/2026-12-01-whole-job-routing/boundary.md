@@ -59,6 +59,8 @@ a receipt nor a current unit, its exact span may be unreadable. The page reports
 - **work_desktop_transport_keeps_its_cause.** An unreadable Work Desktop receipt keeps the claim and shows the cause.
 - **blind_lane_reading_names_the_cause_and_keeps_claims.** A failed Workshop Codex read names its exception in the published decision. Queued and sent routed claims stay out of the alternate lane.
 - **agy_claude_whole_job_takes_bridge_on_archmagi_only.** A whole job sent through the `agy` lane with a listed `claude-` model is admitted for `needs=bridge` work on Archmagi only, books to the `agy claude+gpt` pool, and stays refused for `bridge` work on other hosts, `gemini-` models, or Codex.
+- **a_mod_build_never_goes_to_the_work_desktop.** A Stage 3 build that the Maturation tick sends names its mod (`build_mod`). The route never places it on the Work Desktop, even when that machine has the most room, and a send pinned to the Work Desktop stays queued with the reason.
+- **a_work_desktop_hand_back_reads_never_started.** A void Work Desktop receipt with no start time (the worker handed the job back before pickup) settles the route with `never_started`. A void receipt with a start time does not.
 
 ## LIMITS
 

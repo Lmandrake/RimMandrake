@@ -175,6 +175,10 @@ SCOPE_REFUSALS = (
      re.compile(r"\b(?:art\s+install|install\s+art|sync_art|art_install)\b", re.I)),
 )
 
+# A Stage 3 build ticket of the Maturation Pipeline (maturation_dispatch.item_id). It is filed with provider=gemini and
+# no outcome check, and the tick sends it as a whole job; the marked-ticket pass leaves it (no claim, no hand-back).
+MATURATION_BUILD_PREFIX = "RIMMANDRAKE_AUTOBUILD_"
+
 FACTION_RX = re.compile(r"\b(?:faction\s+work|RimUtinni|UtinniPatches|tribes\s+sleep|faction\s+def|factions?\s+mod)\b", re.I)
 
 RULES_OF_WORK = """\
@@ -1756,6 +1760,9 @@ def select_marked_tickets(events, claims_records, hands_off_globs=(), held_mods=
             continue
         if stopped_tickets and it.id in stopped_tickets:
             skipped.append((it, "stopped by STOP_TICKET: %s" % stopped_tickets[it.id]))
+            continue
+        if it.id.startswith(MATURATION_BUILD_PREFIX):
+            skipped.append((it, "a Maturation Pipeline build ticket: the tick sends it as a whole job"))
             continue
         if it.id in cstate["publish_failed"]:
             skipped.append((it, "finished fix is waiting for the Conductor after a publish failure"))

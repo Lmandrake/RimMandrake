@@ -291,10 +291,11 @@ def desktop_read(_host, attempt):
             raise ValueError("the worker receipt does not identify this attempt and its state")
         if row["state"] == "running":
             return {"alive": True, "started_at": row.get("started_at")}
-        return {"alive": False, "result": {"state": "whole_returned" if row["state"] == "done" else "void",
-                                           "outcome": row["state"], "why": row.get("why"),
-                                           "result_path": str(folder / "DONE.md")},
-                "finished_at": row.get("ended_at")}
+        result = {"state": "whole_returned" if row["state"] == "done" else "void",
+                  "outcome": row["state"], "why": row.get("why"), "result_path": str(folder / "DONE.md")}
+        if row["state"] == "void" and row.get("started_at") is None:
+            result["never_started"] = True      # the worker handed it back before pickup (its scope refusals)
+        return {"alive": False, "result": result, "finished_at": row.get("ended_at")}
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         return {"alive": None, "why": f"COULD NOT LOOK: {WORK_DESKTOP} receipt: {exc}"}
 

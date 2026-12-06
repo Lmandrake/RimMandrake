@@ -1150,7 +1150,8 @@ def dispatch_queued(cfg, cst, iid, facts, now, fx):
         pools = (fx.get("agy_pools") or GL.read_augur_pools)(now)
         why = GL.pool_room_refusal(GL.pool_of(model), pools, now)
     if not why:
-        host, why = place(cfg, item, provider, preferred, fx.get("whole_room") or read_room, model=model)
+        host, why = place(cfg, item, provider, preferred, fx.get("whole_room") or read_room, model=model,
+                          build_mod=request.get("build_mod"))
         if host:
             from fresh_reader import is_reader
 
@@ -1568,7 +1569,7 @@ def hand_facts(iid, now):
 
 
 def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None, fx=None, now=None,
-         routed=False, host=None):
+         routed=False, host=None, build_mod=None):
     """Share the applied tick's lock and persist the same lane record."""
     import list_dispatch as LD
 
@@ -1655,6 +1656,8 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
             pool = GL.pool_of(model) if provider == "gemini" else "codex"
             request = dict(brief=brief, sandbox=sandbox, provider=provider, model=model, account=pool,
                            preferred=host, paths=paths)
+            if build_mod:       # a Stage 3 build of this mod: never placed on the Work Desktop (whole_jobs.place)
+                request["build_mod"] = build_mod
             recs[iid] = dict(state="queued", why="waiting for pickup", at=now, queued_at=now, direct=True,
                              whole=True, request=request)
             persist = lambda: LD._write(path, st)

@@ -1696,6 +1696,28 @@ def t_pass_start_failure_writes_one_line_in_status_and_lands_it():
     RS.t_pass_start_failure_writes_one_line_in_status_and_lands_it()
 
 
+def t_maturation_build_ticket_is_left_to_its_whole_job():
+    """RIMMANDRAKE_FIX_HANDED_BACK_GEMINI_BUILD_STILL_READS_LIVE: the Maturation Pipeline files each Stage 3 build
+    ticket with provider=gemini and no outcome check, and sends it as a whole job. The marked-ticket pass leaves it
+    (no hand-back, no claim): measured 2026-12-06, the Work Desktop handed back three such tickets for "no outcome
+    check on marked ticket"."""
+    GW = _gw()
+    import maturation_dispatch as MD
+    build_id = MD.item_id("UtilityCreatures", 30, set())
+    prefix = getattr(GW, "MATURATION_BUILD_PREFIX", "RIMMANDRAKE_AUTOBUILD_")
+    assert build_id.startswith(prefix), (build_id, prefix)
+    events = [
+        _ev_file(build_id, title="UtilityCreatures Stage 3: build the mod (code, defs, DLL)", effect=None),
+        _ev_file("RM_NO_EFFECT", title="No check yet", effect=None),
+    ]
+    res = GW.select_marked_tickets(events, [], hands_off_globs=[], held_mods=[], now=NOW)
+    hb_ids = [it.id for it, _why in res["hand_backs"]]
+    assert build_id not in hb_ids, "the Stage 3 build ticket was handed back: %r" % (res["hand_backs"],)
+    assert build_id not in [it.id for it in res["eligible"]], res["eligible"]
+    assert any(it.id == build_id and "whole job" in why for it, why in res["skipped"]), res["skipped"]
+    assert "RM_NO_EFFECT" in hb_ids, "an ordinary marked ticket with no check is still handed back: %r" % (hb_ids,)
+
+
 def main():
     tests = (
         t_marked_ticket_selector_picks_only_eligible_gemini_offline_work,
@@ -1744,6 +1766,7 @@ def main():
         t_ticket_stop_order_ends_only_ticket_in_hand_and_worker_takes_next,
         t_whole_worker_stop_order_is_named_says_when_it_ends_and_resumes,
         t_pass_start_failure_writes_one_line_in_status_and_lands_it,
+        t_maturation_build_ticket_is_left_to_its_whole_job,
     )
     bad = 0
     for fn in tests:

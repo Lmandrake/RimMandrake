@@ -59,11 +59,16 @@ def request(host, command, packet=None):
     return result
 
 
-def send(item, provider, brief="", host=None, sandbox=None, model=None):
+def send(item, provider, brief="", host=None, sandbox=None, model=None, build_mod=None):
+    """build_mod: the mod of a Stage 3 build that the Maturation tick sends; the route never places it on the Work
+    Desktop (place)."""
     if local_host() == ARCH:
-        return CL.send(item, brief, sandbox, provider=provider, model=model, routed=True, host=host)
-    return request(ARCH, "send", dict(item=item, provider=provider, brief=brief, host=host,
-                                      sandbox=sandbox, model=model))
+        return CL.send(item, brief, sandbox, provider=provider, model=model, routed=True, host=host,
+                       build_mod=build_mod)
+    packet = dict(item=item, provider=provider, brief=brief, host=host, sandbox=sandbox, model=model)
+    if build_mod:
+        packet["build_mod"] = build_mod
+    return request(ARCH, "send", packet)
 
 
 def withdraw(item, why="", *, dry_run=False):
@@ -151,7 +156,9 @@ def allows_bridge(provider, model, host=None):
     return provider == "gemini" and is_claude_model(model) and usable_model(model) and host in (None, ARCH)
 
 
-def place(cfg, item, provider, preferred=None, room=read_room, *, model=None):
+def place(cfg, item, provider, preferred=None, room=read_room, *, model=None, build_mod=None):
+    """-> (host, why). The Work Desktop takes offline pipeline work only: never a ticket that mod_work reads as a
+    mod's, and never a Stage 3 build that names its mod (build_mod; its ticket has no home, so mod_work reads none)."""
     candidates, reasons = [], []
     needs = item.get("needs") or "offline"
     if needs == "bridge":
@@ -166,7 +173,7 @@ def place(cfg, item, provider, preferred=None, room=read_room, *, model=None):
     for host in (preferred,) if preferred else hosts:
         why = ("the ticket's home needs Archmagi" if host != ARCH and
                item.get("home") in (cfg.get("archmagi_only_homes") or {}) else None)
-        if host == WORK_DESKTOP and ((item.get("mod_work") or {}).get("mod") or
+        if host == WORK_DESKTOP and (build_mod or (item.get("mod_work") or {}).get("mod") or
                                      (item.get("mod_work") or {}).get("names")):
             why = "the Work Desktop worker takes offline pipeline work"
         if host == STEVE:
@@ -445,7 +452,10 @@ def record_end(iid, rec, result, end, now, path=None):
                 run_end_class.note_end({"kind": "slender", "unit": unit, "item": iid, "status": status}, True)
             except Exception:  # noqa: BLE001 - classing changes no delivery
                 pass
-    return dict(outcome=status, why=why, ended=when, result_path=location, outside_paths=artifacts)
+    ended = dict(outcome=status, why=why, ended=when, result_path=location, outside_paths=artifacts)
+    if (result or {}).get("never_started"):
+        ended["never_started"] = True       # handed back before pickup: the Maturation tick spends no try on it
+    return ended
 
 
 def admitted_alive(unit):

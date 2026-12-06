@@ -148,9 +148,10 @@ def make_harness(root, sd, clog, *, mods=("FlowWorks",), autonomy=False):
         world["claude_launches"].append({"mod": mod, "cap": cap, "item": item, "kw": kw, "unit": unit})
         return 0, "DETACHED " + unit, unit
 
-    def do_whole_send(item, provider, brief="", host=None, sandbox=None, model=None):
+    def do_whole_send(item, provider, brief="", host=None, sandbox=None, model=None, build_mod=None):
         n = len(world["whole_sends"]) + 1
-        world["whole_sends"].append({"item": item, "provider": provider, "brief": brief, "host": host})
+        world["whole_sends"].append({"item": item, "provider": provider, "brief": brief, "host": host,
+                                     "build_mod": build_mod})
         mode = world["send_mode"]
         if mode == "refused":
             return {"item": item, "decision": "refused", "why": world["send_why"]}
@@ -421,6 +422,33 @@ def t_two_whole_job_failures_stop_and_post_conductor():
         why_line = C.why("FlowWorks", p=db, now=CLOCK + 660)
         ok("gemini" in why_line.lower() and item in why_line and "failed 2" in why_line.lower(),
            "./pipe why FlowWorks names the 2x whole-job failure (got %r)" % why_line)
+    finally:
+        cleanup_env(root, saved)
+
+
+def t_work_desktop_hand_back_spends_no_try_and_sends_the_build_again():
+    """RIMMANDRAKE_FIX_HANDED_BACK_GEMINI_BUILD_STILL_READS_LIVE: the send names the mod (so the route never offers the
+    build to the Work Desktop), and a whole job that a machine handed back before pickup (never_started) is read as
+    ended and sent again with no try spent: measured 2026-12-06, the Work Desktop hand-back of the UtilityCreatures
+    build counted as 1 of WHOLE_JOB_MAX_FAILS, so one more hand-back would have stopped the mod."""
+    root, db, sd, clog, saved = make_env()
+    try:
+        S.set_values({"mod_pipeline.build_provider": "gemini"}, "test hand-back retry", p=db)
+        base, world, fx, run_tick = make_harness(root, sd, clog, autonomy=False)
+        run_tick(apply=True, at=0)
+        ok(len(world["whole_sends"]) == 1 and world["whole_sends"][0]["build_mod"] == "FlowWorks",
+           "the Stage 3 whole-job send names its mod (got %r)" % ([x["build_mod"] for x in world["whole_sends"]],))
+        item = world["whole_sends"][0]["item"]
+        at = 0
+        for n in (2, 3):
+            world["whole_lane"][item].update(state="whole_returned", outcome="void", never_started=True,
+                                             ended=CLOCK + at + 30, host="Work Desktop", why="asks for a live game")
+            at += 350
+            row = run_tick(apply=True, at=at)["mods"]["FlowWorks"]
+            ok(row.get("decision") == "launched" and len(world["whole_sends"]) == n
+               and world["whole_sends"][-1]["item"] == item and len(world["claude_launches"]) == 0,
+               "hand-back %d is read as ended and the same build is sent again, no try spent (dec=%r why=%r sends=%d)"
+               % (n - 1, row.get("decision"), row.get("why"), len(world["whole_sends"])))
     finally:
         cleanup_env(root, saved)
 
@@ -746,6 +774,7 @@ def main():
     t_whole_job_live_and_queued_wait_without_fallback()
     t_whole_job_end_is_read_like_claude_builder()
     t_two_whole_job_failures_stop_and_post_conductor()
+    t_work_desktop_hand_back_spends_no_try_and_sends_the_build_again()
     t_no_room_and_no_signin_stops_and_posts_conductor()
     t_judging_stages_unchanged_by_build_provider()
     t_pipe_why_and_maturation_page_name_build_provider()
