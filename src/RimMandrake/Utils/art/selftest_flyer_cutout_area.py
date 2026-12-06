@@ -216,12 +216,39 @@ def t_a_wing_layer_carrying_belly_is_red(t: Path) -> list[str]:
     return out
 
 
+def t_a_copy_wing_leaves_the_plate_whole(t: Path) -> list[str]:
+    """A folded wing that hides the body (Krizzak, whose static paints no abdomen under it): with `"copy": true` the
+    moving wing is a copy and the master's wing stays in the plate, so a lifted wing uncovers nothing. A copy wing still
+    claims its pixels from a later wing; without `copy` the wing leaves the plate as before (the planted contrast)."""
+    m = np.asarray(bellied())
+    wing = dict(BELLY_CFG["wings"][0], copy=True)
+    later = {"poly": [[0, 20], [60, 20], [60, 110], [0, 110]], "hinge": [58, 40], "sign": 1, "poses": [[0, 1, 1.0]] * N}
+    plate, wings = FC.split(m, dict(BELLY_CFG, wings=[wing, later]))
+    plate0, _ = FC.split(m, BELLY_CFG)
+    frames, plate_c, covers = FC.compose_facing(m, dict(BELLY_CFG, wings=[wing], order="over"), N)
+    solid = m[..., 3] > 0
+    out = []
+    if not np.array_equal(plate, m):
+        out.append(f"copy wing: plate differs from the master on {int((plate != m).any(-1).sum())} px (want 0)")
+    if not (wings[0][..., 3] > 0).any():
+        out.append("copy wing: the wing layer is empty (want the wing's master pixels)")
+    if (wings[1][..., 3] > 0).any():
+        out.append("copy wing: a later wing took pixels the copy wing claimed")
+    if not ((plate0[..., 3] == 0) & solid).any():
+        out.append("without copy the wing did not leave the plate (the contrast case is broken)")
+    holes = int(((frames[0][..., 3] == 0) & solid).sum())
+    if holes:
+        out.append(f"copy wing lifted 30 deg: {holes} master px see-through in frame 1 (want 0)")
+    return out
+
+
 def main() -> int:
     fails = 0
     for test in (t_a_facing_without_area_bakes_as_before, t_a_squashed_pose_with_area_reads_every_row,
                  t_the_squash_row_honours_area, t_build_re_bakes_from_the_recorded_source,
                  t_the_baked_row_reads_the_shipped_frames, t_a_facing_it_cannot_read_is_unmeasured,
-                 t_keep_pale_keeps_the_belly_in_the_plate, t_a_wing_layer_carrying_belly_is_red):
+                 t_keep_pale_keeps_the_belly_in_the_plate, t_a_wing_layer_carrying_belly_is_red,
+                 t_a_copy_wing_leaves_the_plate_whole):
         with tempfile.TemporaryDirectory() as d:
             errs = test(Path(d))
         print(("FAIL " if errs else "ok   ") + test.__name__ + "".join("\n     " + e for e in errs))

@@ -37,9 +37,9 @@
 
   Flight law (CLAUDE.md "if it flies in the fiction, it flies in the
   game"): RM_Mirrik and RM_Kirruk both carry real MaxFlightTime/
-  FlightCooldown + race flight fields. RM_Kirruk additionally reuses the
-  vanilla Chicken flying flip-book (`Chicken_Flying_1..8`, a real shipped
-  asset) so it has genuine flight animation from wave 2, not just the stat;
+  FlightCooldown + race flight fields. RM_Kirruk flies on a cut-out
+  flip-book of its own static (`RM_Kirruk_Flying_1..4`; until 2026-12-06 it
+  borrowed the vanilla Chicken frames and showed a chicken in the air);
   RM_Mirrik ships with no flip-book frames, which the flight law explicitly
   says blocks nothing (flight ships plainer without them).
 
@@ -1018,16 +1018,13 @@
     <race>RM_Kirruk</race>
     <combatPower>35</combatPower>
     <ecoSystemWeight>0.35</ecoSystemWeight>
-    <!-- Real flight animation reuse (CLAUDE.md "if it flies in the fiction, it
-         flies in the game"): Chicken_Flying_1..8 is a genuine shipped vanilla
-         flip-book (Core, RIMWORLD_1_6_NATIVE_ANIMAL_FLIGHT_IMPLEMENTATION.md
-         precedent), so kirruk gets real flight animation from wave 2 rather
-         than a wingless stat. Body art is still the placeholder Chicken
-         retint pending real art. -->
-    <flyingAnimationFramePathPrefix>Things/Pawn/Animal/Chicken/Chicken_Flying_</flyingAnimationFramePathPrefix>
-    <flyingAnimationFrameCount>8</flyingAnimationFrameCount>
-    <flyingAnimationTicksPerFrame>2</flyingAnimationTicksPerFrame>
-    <flyingAnimationDrawSize>1.6</flyingAnimationDrawSize>
+    <!-- Flight frames: a body-locked cut-out of the static RM_Kirruk (the wings beat down from its raised pose),
+         on a 384 px canvas (the static is 256): 1.5 x the stage drawSize keeps the body at its grounded scale.
+         Config: src/RimMandrake/Utils/art/flyer_cutout_sets/Kirruk.json. FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING. -->
+    <flyingAnimationFramePathPrefix>Things/Pawn/Animal/RM_Kirruk/RM_Kirruk_Flying_</flyingAnimationFramePathPrefix>
+    <flyingAnimationFrameCount>4</flyingAnimationFrameCount>
+    <flyingAnimationTicksPerFrame>4</flyingAnimationTicksPerFrame>
+    <flyingAnimationDrawSize>1.5</flyingAnimationDrawSize>
     <flyingAnimationDrawSizeIsMultiplier>true</flyingAnimationDrawSizeIsMultiplier>
     <!-- RIMMANDRAKE_RESIZE_FLYERS_ADULTS_FLY_AT_BABY_SIZE_TWENTY_OF_THEM: InheritColors true and one bodyGraphicData colour per life stage
          (1/255 apart, not visible) are load-bearing: the engine (AnimationDefGenerator_Flying) sizes every stage's flight

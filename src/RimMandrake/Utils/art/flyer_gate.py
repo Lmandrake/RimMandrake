@@ -58,7 +58,8 @@ DEF_SETS = {"RSW_Sketto": ["Sketto"], "RSW_PekoPeko": ["PekoPeko_f", "PekoPeko_m
             "RM_Vrisk": ["Vrisk"], "RM_Zellik": ["Zellik"],
             "RM_Skiralim": ["Skiralim"], "RSW_Porg": ["Porg"], "RM_Skellick": ["Skellick"], "RM_Dwommo": ["Dwommo"],
             "RM_FeverSwarm": ["FeverSwarm"], "RM_Dustflutter": ["Dustflutter"], "RM_Soorrak": ["Soorrak"],
-            "RSW_Strill": ["Strill"], "RM_Pirrik": ["Pirrik"], "RSW_CanCell": ["CanCell"]}
+            "RSW_Strill": ["Strill"], "RM_Pirrik": ["Pirrik"], "RSW_CanCell": ["CanCell"],
+            "RM_Kirruk": ["Kirruk"]}
 # def -> (the owner's ruling that takes it out of the body lock, the check that decides its flip-book instead). Its
 # frames move the whole body on purpose (flyer_flutter.py), so flipbook_rc would refuse them for doing what he asked.
 WHOLE_BODY = {"RM_Skinflap": ("RIMMANDRAKE_REDRAW_SKINFLAP_FLUTTER_BUTTERFLY_NOT_SAME_PICTURE",

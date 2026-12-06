@@ -1,0 +1,502 @@
+{
+ "set": "Kirruk",
+ "folder": "src/RimMandrake/WeepingStones/Textures/Things/Pawn/Animal/RM_Kirruk",
+ "prefix": "RM_Kirruk_Flying_",
+ "note": "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING, def RM_Kirruk (it flew on the vanilla Chicken_Flying_ frames: a chicken in the air). Masters are the static RM_Kirruk_<facing>.png padded 64 px to 384 (each facing's recorded source; build --src <seed> with frames 1..4 = the padded static). The static is drawn wings raised: the wings beat DOWN from it about the shoulder (the Whisperbird pattern). 4 frames, ping-pong. East: the raised near wing squashes down toward the back (to 0.25, no flip: a flip left a bare wedge on the back, judge 2026-12-06); the far wing under the body squashes toward it (to 0.6); area sampling on. The pale wing root above the back (x 214-245, y 198-218) belongs to the wing layer: kept in the plate it stood up as a fin when the wing squashed (judge, 2026-12-06).",
+ "facings": {
+  "north": {
+   "master": 1,
+   "order": "under",
+   "source": {
+    "path": "src/RimMandrake/WeepingStones/Textures/Things/Pawn/Animal/RM_Kirruk/RM_Kirruk_north.png",
+    "rev": null,
+    "pad": 64
+   },
+   "protect": [
+    [
+     [
+      180,
+      128
+     ],
+     [
+      206,
+      128
+     ],
+     [
+      212,
+      170
+     ],
+     [
+      214,
+      240
+     ],
+     [
+      222,
+      312
+     ],
+     [
+      166,
+      312
+     ],
+     [
+      172,
+      240
+     ],
+     [
+      174,
+      170
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "poly": [
+      [
+       48,
+       56
+      ],
+      [
+       180,
+       56
+      ],
+      [
+       178,
+       150
+      ],
+      [
+       176,
+       172
+      ],
+      [
+       178,
+       222
+      ],
+      [
+       150,
+       230
+      ],
+      [
+       48,
+       230
+      ]
+     ],
+     "hinge": [
+      180,
+      186
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       22,
+       0.96
+      ],
+      [
+       44,
+       0.9
+      ],
+      [
+       22,
+       0.96
+      ]
+     ]
+    },
+    {
+     "poly": [
+      [
+       206,
+       56
+      ],
+      [
+       340,
+       56
+      ],
+      [
+       340,
+       230
+      ],
+      [
+       236,
+       230
+      ],
+      [
+       210,
+       222
+      ],
+      [
+       212,
+       172
+      ],
+      [
+       208,
+       150
+      ]
+     ],
+     "hinge": [
+      208,
+      186
+     ],
+     "sign": -1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       22,
+       0.96
+      ],
+      [
+       44,
+       0.9
+      ],
+      [
+       22,
+       0.96
+      ]
+     ]
+    }
+   ]
+  },
+  "south": {
+   "master": 1,
+   "order": "under",
+   "source": {
+    "path": "src/RimMandrake/WeepingStones/Textures/Things/Pawn/Animal/RM_Kirruk/RM_Kirruk_south.png",
+    "rev": null,
+    "pad": 64
+   },
+   "protect": [
+    [
+     [
+      182,
+      156
+     ],
+     [
+      212,
+      156
+     ],
+     [
+      220,
+      200
+     ],
+     [
+      232,
+      236
+     ],
+     [
+      242,
+      304
+     ],
+     [
+      148,
+      304
+     ],
+     [
+      160,
+      236
+     ],
+     [
+      172,
+      200
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "poly": [
+      [
+       48,
+       64
+      ],
+      [
+       178,
+       64
+      ],
+      [
+       180,
+       150
+      ],
+      [
+       172,
+       198
+      ],
+      [
+       176,
+       226
+      ],
+      [
+       150,
+       234
+      ],
+      [
+       48,
+       234
+      ]
+     ],
+     "hinge": [
+      172,
+      208
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       22,
+       0.96
+      ],
+      [
+       44,
+       0.9
+      ],
+      [
+       22,
+       0.96
+      ]
+     ]
+    },
+    {
+     "poly": [
+      [
+       214,
+       150
+      ],
+      [
+       214,
+       64
+      ],
+      [
+       344,
+       64
+      ],
+      [
+       344,
+       234
+      ],
+      [
+       240,
+       234
+      ],
+      [
+       218,
+       226
+      ],
+      [
+       222,
+       198
+      ]
+     ],
+     "hinge": [
+      220,
+      208
+     ],
+     "sign": -1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       22,
+       0.96
+      ],
+      [
+       44,
+       0.9
+      ],
+      [
+       22,
+       0.96
+      ]
+     ]
+    }
+   ]
+  },
+  "east": {
+   "master": 1,
+   "order": "over",
+   "falloff": 0,
+   "source": {
+    "path": "src/RimMandrake/WeepingStones/Textures/Things/Pawn/Animal/RM_Kirruk/RM_Kirruk_east.png",
+    "rev": null,
+    "pad": 64
+   },
+   "protect": [
+    [
+     [
+      80,
+      224
+     ],
+     [
+      180,
+      222
+     ],
+     [
+      216,
+      220
+     ],
+     [
+      238,
+      220
+     ],
+     [
+      252,
+      216
+     ],
+     [
+      262,
+      200
+     ],
+     [
+      300,
+      200
+     ],
+     [
+      326,
+      236
+     ],
+     [
+      290,
+      250
+     ],
+     [
+      240,
+      258
+     ],
+     [
+      200,
+      254
+     ],
+     [
+      150,
+      250
+     ],
+     [
+      80,
+      252
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "poly": [
+      [
+       56,
+       56
+      ],
+      [
+       252,
+       56
+      ],
+      [
+       252,
+       212
+      ],
+      [
+       238,
+       218
+      ],
+      [
+       190,
+       218
+      ],
+      [
+       150,
+       216
+      ],
+      [
+       56,
+       206
+      ]
+     ],
+     "hinge": [
+      214,
+      218
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       0,
+       1.0,
+       1.0
+      ],
+      [
+       0,
+       1.0,
+       0.6
+      ],
+      [
+       0,
+       1.0,
+       0.25
+      ],
+      [
+       0,
+       1.0,
+       0.6
+      ]
+     ]
+    },
+    {
+     "poly": [
+      [
+       132,
+       252
+      ],
+      [
+       234,
+       252
+      ],
+      [
+       228,
+       272
+      ],
+      [
+       184,
+       330
+      ],
+      [
+       132,
+       330
+      ]
+     ],
+     "hinge": [
+      216,
+      252
+     ],
+     "sign": 1,
+     "order": "under",
+     "poses": [
+      [
+       0,
+       1.0,
+       1.0
+      ],
+      [
+       0,
+       1.0,
+       0.8
+      ],
+      [
+       0,
+       1.0,
+       0.6
+      ],
+      [
+       0,
+       1.0,
+       0.8
+      ]
+     ]
+    }
+   ],
+   "area": true
+  }
+ }
+}

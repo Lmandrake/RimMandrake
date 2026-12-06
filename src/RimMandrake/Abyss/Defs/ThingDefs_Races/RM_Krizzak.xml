@@ -88,7 +88,9 @@
     <flyingAnimationFramePathPrefix>RM_Abyss/Things/Pawn/Animal/RM_Krizzak/RM_Krizzak_Flying_</flyingAnimationFramePathPrefix>
     <flyingAnimationFrameCount>5</flyingAnimationFrameCount>
     <flyingAnimationTicksPerFrame>2</flyingAnimationTicksPerFrame>
-    <flyingAnimationDrawSize>1.02</flyingAnimationDrawSize>
+    <!-- The frames are cut-outs of the static on a 384 px canvas (the static is 256): 1.5 x the stage drawSize keeps the
+         body at its grounded scale (flyer_cutout_sets/Krizzak.json). FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING. -->
+    <flyingAnimationDrawSize>1.5</flyingAnimationDrawSize>
     <flyingAnimationDrawSizeIsMultiplier>true</flyingAnimationDrawSizeIsMultiplier>
     <!-- RIMMANDRAKE_RESIZE_FLYERS_ADULTS_FLY_AT_BABY_SIZE_TWENTY_OF_THEM: InheritColors true and one bodyGraphicData colour per life stage
          (1/255 apart, not visible) are load-bearing: the engine (AnimationDefGenerator_Flying) sizes every stage's flight

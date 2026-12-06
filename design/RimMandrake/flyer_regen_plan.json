@@ -231,10 +231,12 @@
    "frames": ""
   },
   "RM_Kirruk": {
-   "tier": 4,
-   "item": "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING",
-   "flipbook": "unannotated",
-   "sets": [],
+   "tier": 0,
+   "item": "",
+   "flipbook": "locked",
+   "sets": [
+    "Kirruk"
+   ],
    "tex": "Things/Pawn/Animal/RM_Kirruk/RM_Kirruk",
    "static": {
     "g1": 0.51,
@@ -242,8 +244,8 @@
     "g4": 0.672
    },
    "static_fails": [],
-   "provenance": "vanilla Core frames (borrowed)",
-   "frames": "8"
+   "provenance": "generated/ours",
+   "frames": "4"
   },
   "RM_Krannock": {
    "tier": 4,
@@ -261,9 +263,9 @@
    "frames": ""
   },
   "RM_Krizzak": {
-   "tier": 4,
-   "item": "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING",
-   "flipbook": "unannotated",
+   "tier": 0,
+   "item": "",
+   "flipbook": "locked",
    "sets": [
     "Krizzak"
    ],

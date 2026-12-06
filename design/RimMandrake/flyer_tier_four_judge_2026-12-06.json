@@ -1,0 +1,110 @@
+{
+ "item": "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING",
+ "sets": [
+  "Krizzak",
+  "Kirruk"
+ ],
+ "what": "Fresh Opus judges (rm-judge, each a new context that made no art) judged the cut-out flip-books of RM_Krizzak and RM_Kirruk against design/RimMandrake/art_judge_brief.md and flyer_stable_body_study.md 3.1-3.2, from the annotation previews, the frame sheets and the full-size frames. Round 3 is the verdict the install rests on.",
+ "after_round_3": "Kirruk east wing polygon bottom moved from y 219-222 to y 218 (the hinge row) to remove the round-3 polish line 'faint see-through line, 1 px, y=219, x=183-197, frame 3'; measured: row 219 transparent px in x 180-200 went 18 -> 4 (the master has 4).",
+ "rounds": [
+  {
+   "Krizzak": {
+    "east": {
+     "verdict": "FAIL",
+     "why": "Frames 3 and 4 (mild in 2): the forewing's leading edge breaks at the shoulder. The root of the costa stays in the body plate at full height while the rest of the wing squashes down, so a stub spikes up above a stepped notch at about x 160-175, y 100-130 of the 256 px frame. The wing reads as snapped at the shoulder. Frames 1 and 5 are clean. Evidence: judgeview/kz_east_shoulder.png."
+    },
+    "north": {
+     "verdict": "FAIL",
+     "why": "Frames 1 and 5 (wings at the upstroke): each forewing's inner edge is the straight vertical cut line of the wing polygon, with a step notch (left wing at about x 95, y 65-75; right wing at about x 170, y 30). The wing looks torn. Stray dark specks float detached above the antennae (about x 145, y 78) and beside the abdomen (frame 1 about x 160, y 162; frame 5 about x 160, y 160). These are pixels carried off with the wing layer. Frames 2-4 are acceptable."
+    },
+    "south": {
+     "verdict": "FAIL",
+     "why": "Frames 1 and 5: the same straight vertical cut seam with a notch on the inner edge of both forewings. In frame 1 the right forewing's inner edge is jagged at about x 145-160, y 75-95. A detached squiggle of antenna pixels floats at about x 145, y 90 (frame 5: about x 150, y 90). Frame 3 (downstroke): the antenna tips were cut into the wing layers (the annotation shows them red and blue at about x 96-100 and x 155-160, y 86-100), so they rotate away with the wings. The left antenna is chopped blunt and the right one has a jagged fragment, so the antennae break apart from frame to frame. Body pixels leave with the wing."
+    }
+   },
+   "Kirruk": {
+    "east": {
+     "verdict": "FAIL",
+     "why": "Frame 3 (downstroke, near wing flipped below): the near wing's base stays in the body plate. The cut is a horizontal line at about y 218 of the 384 px master (about y 145 of the 256 px frame), so the base is left as a pale wedge on the back with a hard flat top edge (frame 3, about x 125-145, y 140-150), attached to no wing. The flipped near wing lies as a flat band diagonally across the body, tail and feet. The far (lower) wing that frames 1, 2 and 4 show below the body is gone or covered. The frame reads as broken anatomy: a wing stub on the back and a wing pasted along the body (C5a: no wing lies baked along the body; every part of a facing has its art). Frames 1, 2 and 4 are clean. Evidence: judgeview/kr_east_3zoom.png."
+    },
+    "north": {
+     "verdict": "PASS",
+     "why": "Four frames, the same bird: the body, head and tail are locked. The wings beat down from raised to level, and the shoulder joins blend with no seam, notch or detached pixels (checked at 4x on frames 1-3). The orange filament fringe moves with the wings."
+    },
+    "south": {
+     "verdict": "PASS",
+     "why": "Four frames, the same bird: the face is level and still, the body and tail fan are locked, and the wings beat down cleanly from the raised pose with no seam at the shoulder (4x on frames 1-3). Nothing is detached and nothing is carried off."
+    }
+   },
+   "notes": "Faults of the cut, not of the art: the Krizzak N/S wing polygons are plain rectangles split at x 128. They take in the antenna tips and stray pixels, and at large rotations their straight inner edges show as seams. The fix is wing polygons that follow the forewing's real inner edge and leave out the antennae. In Krizzak east the protected plate keeps the costa root. Either let the whole wing squash, or taper the squash toward the hinge. In Kirruk east frame 3 the cut leaves the near-wing root in the plate. Either move the cut line down to the shoulder or do not flip past horizontal, and keep the far wing visible. Static art, not the cut: Kirruk's orange filament streaks off the wings and tail are in the grounded art too. Krizzak's flight master (master 3: dark purple with orange veins, a small pale beak-like head, thin antennae) differs a good deal from its grounded static (maroon wings with eye-spot panels, a large glowing domed head, broad feathered antennae). All 5 frames agree with one another, but the flyer may read as a different creature when it takes off. The art is not refused on this ground; it is flagged for the owner's sheet. Limit: these are judged from stills at 2-4x. Animated playback was not seen."
+  },
+  {
+   "Krizzak": {
+    "east": {
+     "verdict": "FAIL",
+     "why": "Lifting the forewing opens transparent holes where the static had painted the abdomen only as wing. Frames 2-5, worst in 3 and 4: (a) a transparent slit about 5-15 px wide between the wing's leading edge and the thorax/front leg, canvas x~238-256, y~215-262; (b) a transparent wedge under the wing's lower edge, canvas x~120-220, y~259-289, so the abdomen disappears and the hind legs hang from empty space (the wing reads as torn off the body). Pinholes in the dark back fur at ~(219,170) f3 and ~(211,205) f4. 1-px specks at x146-168, y275-291 are trivial. Fix: underfill the abdomen under the whole wing polygon (or keep a lower body strip in the plate). Evidence: judge2view/kz_e_z.png, kz_e_z2.png."
+    },
+    "north": {
+     "verdict": "FAIL",
+     "why": "Frames 2-5, worst in 3 and 4. The protect and underfill polygons show as hard rectilinear cuts. Straight-edged strips of wing maroon are left on the body beside the outer legs, canvas x~146-160 (left) and ~224-238 (right), y~185-262 (wing pixels left on the body). The outer-leg blocks have a right-angle top corner near y~220 and a straight vertical side edge. Transparent stair-step notches lie between the wing root and the leg block, x~147-153 / ~231-237, y~196-222. A dark straight-edged fragment hangs at the wing's inner lower corner, x~130-143, y~205-212. It reads as cut paper, not a moth. Evidence: kz_n_z.png, kz_n_z2.png."
+    },
+    "south": {
+     "verdict": "FAIL",
+     "why": "Same cut as north. Frames 2-5, worst in 3 and 4. The outer-leg blocks are cut with a right-angle corner at canvas ~(148,220) and ~(236,220) and straight vertical edges at x~148/236, y~220-262. The wing root ends in a straight-edged dark fragment at x~140-148, y~185-212, with a transparent notch at y~200-220 between the wing and the leg block. The head, eyes and body are otherwise steady and the same creature. Evidence: kz_s_z.png, kz_s_z2.png."
+    }
+   },
+   "Kirruk": {
+    "east": {
+     "verdict": "FAIL",
+     "why": "The near wing squashes and keeps its shoulder attached. But the wing root left in the body plate sticks up as an angular fin at the shoulder, canvas x~225-241, y~203-216: small in frames 2/4, clear in frame 3. The squashed wing's leading edge then steps against it (a notched edge from the cut). At half size it reads as a stray second crest on the back. Fix: put the stub in the squashed wing layer, or lower the plate cut to the back line. The far wing under the body is clean. The legs, head and tail are locked. Evidence: kr_e_z.png, kr_e_game.png."
+    },
+    "north": {
+     "verdict": "PASS",
+     "why": "Frames 1-3 (4 = 2). Both wings rotate down about clean shoulder joins with no notch, gap, leftover or speck. The body, crest and tail are locked. The orange plume strokes rotate rigidly with the wing and hang as trailing plumes in frame 3. It is the same bird beating its wings. Evidence: kr_n.png, kr_n_z.png."
+    },
+    "south": {
+     "verdict": "PASS",
+     "why": "Frames 1-3 (4 = 2). Clean shoulder joins, the face and eyes are level and still, and the tail fan and feet are locked. There are no holes or leftovers. The pale fold at the wing root in frame 3 reads as the shoulder. Evidence: kr_s.png, kr_s_z.png."
+    }
+   },
+   "notes": "Evidence crops are in /mnt/d/ClaudeWork/scratch/fltier4/judge2view/. A connected-component check (alpha>16) found no detached parts in any frame. Krizzak east has 1-2 px specks, trivial. Flaws already in the static art (not faults of the cut): Kirruk's orange plume strokes float as separate curved lines beside the wings in all three statics. This is a design quirk and not refused here. Krizzak's static draws no abdomen under the east forewing, which is the root of the east hole. The flaws were judged at full size and at half size. Live game motion was not seen (stills only, C5a)."
+  },
+  {
+   "judge": "fresh art judge (claude-opus-5-5), did not make the art; brief design/RimMandrake/art_judge_brief.md (C4, C5, C5a) + flyer_stable_body_study.md 3.1/3.2",
+   "Krizzak": {
+    "east": {
+     "verdict": "PASS",
+     "why": "Same moth in all 5 frames; plate (head, antennae, thorax fur, shoulder tuft, legs) unchanged. The forewing copy rotates up about the shoulder (~10-15 deg at frame 4) over the static wing, which reads as the hindwing; one beat 1-2-3-4-5 back to rest. Shoulder joint clean at 3x (canvas ~215-240, 160-215): the copy tucks under the dark thorax fur, no notch shows. No holes on magenta. Stray components are alpha 1-2 only (invisible). Partial-alpha pixels in the antennae are in the static art (present in frame 1)."
+    },
+    "north": {
+     "verdict": "PASS",
+     "why": "Copy wings swing out and up behind the static folded wings (order under), widening the silhouette to a spread pose at frame 4 and back; body, tufts and legs identical. At 2x on magenta: no holes, no torn edges, no leftover wing pixels on the back; the copy's root hides under the fur and static wing. Stray pixels are alpha 1-2 (invisible)."
+    },
+    "south": {
+     "verdict": "PASS",
+     "why": "Same as north: face, eyes and glowing head stay still and level; copy wings rise outward behind the static wings, clean edges at 2x, no see-through, no specks above alpha 2. Reads as the same moth beating its wings."
+    }
+   },
+   "Kirruk": {
+    "east": {
+     "verdict": "PASS",
+     "why": "Raised near wing squashes down to near-horizontal at frame 3 (ping-pong 1-2-3-2); the far wing under the body squashes toward it; body, neck, crest, tail and tucked foot identical in all frames. No fin or stub on the back where the wing root left (frame 3 zoom at 3.5x, canvas 170-290 x 180-250); the vacated sky over the back is clean. Two tiny marks in frame 3 only, below game-zoom visibility: listed as polish."
+    },
+    "north": {
+     "verdict": "PASS",
+     "why": "Wings beat down from raised (f1) through diagonal (f2) to level (f3) about the shoulders, behind the body; the shoulder arch at f3 reads as anatomy, not a cut. No raised-wing pixels left above the shoulders, no holes, no clipping (bbox x 41-345 at f3, inside 384). Back view, no face."
+    },
+    "south": {
+     "verdict": "PASS",
+     "why": "Same beat as north; head, eyes, beak, crest, feet and tail fan identical and level in every frame; wing roots meet the body behind the neck cleanly at 3.5x; no holes or specks (stray pixels alpha 1); bbox x 27-360 at f3, inside the canvas."
+    }
+   },
+   "polish": [
+    "Kirruk east frame 3: 1-px half-transparent seam (alpha ~95 of 252) at canvas y=219, x=183-197, from the area-sampled squash of the near wing; about 5 screen px long and 1/3 px thick at game zoom, on one frame of four.",
+    "Kirruk east frame 3: 1-2 px dark tick on the back line at canvas ~(242,216), where the squashed wing root meets the back; invisible at game zoom.",
+    "Krizzak east: the forewing lift is small (~10-15 deg), so in side view the beat reads as a flutter more than a full flap."
+   ],
+   "notes": "Each set has one master per facing, and no pixel was generated, so identity holds by construction; I confirmed it by eye. Instruments: magenta-background zooms (holes), a connected-component pass (all off-body components have alpha <=2 except a single alpha-29 pixel on Kirruk east f2/f4 at (252,206), which is invisible), and a seam detector (only the Kirruk east f3 seam is made by the cut; the other hits are in the static art: Krizzak antennae, Kirruk fringe gaps). Not seen: the frames in motion at game zoom (judged from stills only, per C5). Judgment call: in Krizzak the static folded wing stays in the plate while the copy flaps. Read literally, C5a says 'No wing lies baked along the body while another wing flaps'. I passed it because a moth has fore- and hindwings, so the still wing reads as the hindwing and not as an extra wing on a bird-like body. The owner may read C5a more strictly; if so, this is the one place to look. Kirruk east: the far wing under the body rises toward the body while the near wing comes down (the two converge on the body plane). At game zoom this reads as a beat, not broken anatomy. Crops: /mnt/d/ClaudeWork/scratch/fltier4/judge3view/."
+  }
+ ]
+}

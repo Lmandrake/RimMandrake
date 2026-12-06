@@ -20,7 +20,8 @@ Config (JSON, one per flip-book set):
   A wing layer = master pixels inside its polygon and outside every protect polygon. The plate = master minus the
   wing layers. Pose deg > 0 turns the wing counter-clockwise on screen when sign = 1 (clockwise when sign = -1);
   scale shrinks/grows it about the hinge. order "under" draws the plate over the wings, "over" the wings over it;
-  a wing may carry its own "order" (side views: far wing under, near wing over).
+  a wing may carry its own "order" (side views: far wing under, near wing over). A wing with "copy": true moves a
+  copy of its pixels and leaves the master's wing in the plate (a folded wing hiding a body the static never painted).
   `poses` may instead be `"cycle": {"amp": A, "bias": B, "scale_amp": S}`: deg_k = B + A*cos(2*pi*k/N + phase), with
   phase 0 for even N (ping-pong: frame N copies frame 2) and pi/(2N) for odd N (every frame distinct).
 
@@ -228,11 +229,14 @@ def split(master: np.ndarray, fc: dict) -> tuple[np.ndarray, list[np.ndarray]]:
     protect = poly_mask(shape, fc.get("protect"))
     if fc.get("keep_pale"):
         protect = protect | pale_body(master, protect, fc["keep_pale"])
-    used = np.zeros(shape, bool)
+    used = np.zeros(shape, bool)          # wing pixels that leave the plate
+    claimed = np.zeros(shape, bool)       # wing pixels some wing took (a later wing never takes them again)
     wings = []
     for wg in fc["wings"]:
-        m = poly_mask(shape, [wg["poly"]]) & ~protect & ~used & (master[..., 3] > 0)
-        used |= m
+        m = poly_mask(shape, [wg["poly"]]) & ~protect & ~claimed & (master[..., 3] > 0)
+        claimed |= m
+        if not wg.get("copy"):            # `"copy": true`: the master's wing stays in the plate, a copy moves (a folded
+            used |= m                     # wing hiding a body the static never painted: nothing is uncovered)
         wings.append(np.where(m[..., None], master, 0).astype(np.uint8))
     # SEAM: the plate keeps the master's pixels for SEAM px into each wing cut, so a turned wing's resampled edge
     # never shows a see-through line along the cut (the overlap is master pixels, drawn under or over the wing)

@@ -20,7 +20,8 @@ south wings. `keep_pale` keeps body-pale pixels in the plate.
 - **a-cut-out-config.** A `flyer_cutout_sets/<Set>.json` whose facings carry `master` and `wings` with `poses`
   (`[deg, scale, sy]`) or a `cycle`. A facing may set `"area": true` and a `"source"`
   (`{"path": repo path, "rev": git revision or null, "pad": px, "opaque_from": alpha, optional}`), and
-  `"keep_pale": {"min_value": V, "max_sat": S}`.
+  `"keep_pale": {"min_value": V, "max_sat": S}`. A wing may set `"copy": true` (added 2026-12-06,
+  `FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING`, for Krizzak, whose static paints no abdomen under its folded wings).
 
 ## DOES NOT SURVIVE (not promised)
 
@@ -35,6 +36,9 @@ south wings. `keep_pale` keeps body-pale pixels in the plate.
 
 - **keep-pale-keeps-the-belly-in-the-plate.** With `keep_pale`, the pale pixels joined to the protected body leave the
   wing layer and stay in the plate; no brown wing pixel moves.
+- **a-copy-wing-leaves-the-plate-whole.** A wing with `"copy": true` moves a copy of its master pixels and leaves them
+  in the plate, so the plate equals the master and a lifted copy opens no see-through hole; a later wing still cannot
+  take the pixels it claimed. Without `copy` the wing leaves the plate as before.
 - **a-wing-layer-carrying-belly-is-red.** `belly` reads RED (exit 1) for a wing layer holding over `BELLY_MAX` body-pale
   pixels, GREEN with `keep_pale`, and UNMEASURED (exit 2) with no frames to read.
 
