@@ -1,0 +1,25 @@
+# The Archmagi outside reviewer keeper (rimflow/outside_reviewer_keeper.py; item
+# RIMMANDRAKE_RUN_GEMINI_REVIEWER_ON_ARCHMAGI_BY_TIMER_NOT_BY_HAND): checks control switches, reads `agy models` first,
+# checks live `rm-gemini-outside-reviewer*` units, starts a fresh reviewer unit in its own scratch clone via
+# control.launch_unit (--dangerously-skip-permissions) when idle and signed in, and raises one `outside_reviewer:down`
+# alarm when signed out, failed, or unable to start. Runs from the dispatch clone.
+# Page: design/specs/2026-12-05-outside-reviewer-keeper/boundary.md
+# Reading: D:\ClaudeWork\rimmandrake\dispatcher\outside_reviewer_keep\healthy.json (WSL /mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/healthy.json)
+# Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-outside-reviewer-keep --apply --enable
+# Off:      ./pipe off family:outside_reviewer_keep --why "..."
+[Unit]
+Description=RimMandrake: keep the Archmagi Gemini outside reviewer running, every 15 min
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/mandrake/rm/dispatch
+Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+Environment=RM_ROLE_UNIT=rm-outside-reviewer-keep.service
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/outside_reviewer_keeper.py tick --apply
+# Exit 2 = unhealthy beat whose alarm was recorded cleanly (one alarm, not a duplicate timer incident); exit 3 = paused.
+SuccessExitStatus=2 3
+Nice=10
+MemoryMax=1G
+# budget: class=call
+TimeoutStartSec=1800

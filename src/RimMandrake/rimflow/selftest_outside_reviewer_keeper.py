@@ -1,0 +1,351 @@
+#!/usr/bin/env python3
+"""selftest_outside_reviewer_keeper.py — promises of design/specs/2026-12-05-outside-reviewer-keeper/boundary.md.
+
+Runs entirely on fake runners and temp directories; never calls real systemctl, agy, or live state paths.
+
+    python3 src/RimMandrake/rimflow/selftest_outside_reviewer_keeper.py
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import types
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+UTILS = HERE.parent / "Utils"
+REPO = HERE.parents[2]
+for _p in (str(HERE), str(UTILS)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import outside_reviewer_keeper as K  # noqa: E402
+
+FAILS = []
+T0 = 1796523000.0
+
+
+def check(cond, msg, detail=""):
+    print(("ok    " if cond else "FAIL  ") + msg + ("" if cond else f"  [{detail}]"))
+    if not cond:
+        FAILS.append(msg)
+
+
+def _cp(rc=0, stdout="", stderr=""):
+    return types.SimpleNamespace(returncode=rc, stdout=stdout, stderr=stderr)
+
+
+def _fx(agy_rc=0, agy_out="gemini-4-neon-high   Gemini 4 Neon (High)\n", agy_err="", agy_exc=None,
+        units_rc=0, units_out="", units_err="", units_exc=None,
+        off_reason=None, off_exc=None,
+        launch_rc=0, launch_refused=False, launch_why=None, launch_exc=None,
+        alarm_err=None):
+    calls = {"order": [], "launch": [], "alarms": [], "reset_failed": []}
+
+    def runner(argv, **kw):
+        if len(argv) >= 2 and argv[1] == "models":
+            calls["order"].append("agy_models")
+            if agy_exc is not None:
+                raise agy_exc
+            return _cp(agy_rc, agy_out, agy_err)
+        if argv[:2] == ["systemctl", "--user"] and "list-units" in argv:
+            calls["order"].append("systemctl_list")
+            if units_exc is not None:
+                raise units_exc
+            return _cp(units_rc, units_out, units_err)
+        if argv[:2] == ["systemctl", "--user"] and "reset-failed" in argv:
+            calls["order"].append("systemctl_reset_failed")
+            calls["reset_failed"].append(list(argv))
+            return _cp(0, "", "")
+        raise AssertionError(f"unexpected runner argv: {argv!r}")
+
+    def off():
+        calls["order"].append("off")
+        if off_exc is not None:
+            raise off_exc
+        return off_reason
+
+    def launch(args, spec):
+        calls["order"].append("launch")
+        calls["launch"].append((list(args), dict(spec)))
+        if launch_exc is not None:
+            raise launch_exc
+        return types.SimpleNamespace(
+            returncode=75 if launch_refused else launch_rc,
+            refused=launch_refused,
+            why=launch_why,
+            stdout="",
+            stderr="" if launch_rc == 0 else (launch_why or "systemd-run failed"),
+        )
+
+    def alarm_fn(why, now):
+        calls["order"].append("alarm")
+        calls["alarms"].append((why, now))
+        if alarm_err is not None:
+            raise alarm_err
+        return True
+
+    return {"runner": runner, "off": off, "launch": launch, "alarm": alarm_fn}, calls
+
+
+def t_plans_start_when_idle_and_signed_in():
+    fx, calls = _fx(agy_rc=0, units_out="")
+    p = K.plan(fx=fx, now=T0)
+    check(p["action"] == "start", "plans a start when no reviewer unit is live and agy is signed in", p)
+    check(p["unit"] == f"rm-gemini-outside-reviewer-{int(T0)}", "names a unique transient reviewer unit", p)
+    check(p["alarm"] is False and p["signed_in"] is True, "no alarm when idle and signed in", p)
+    check(calls["order"][:3] == ["off", "agy_models", "systemctl_list"], "reads switches, agy models, then units", calls["order"])
+
+    # Also verifies an inactive/dead old unit does not block planning a fresh start
+    dead_line = "rm-gemini-outside-reviewer-1796520000.service loaded inactive dead Outside reviewer\n"
+    fx2, _ = _fx(agy_rc=0, units_out=dead_line)
+    p2 = K.plan(fx=fx2, now=T0 + 60)
+    check(p2["action"] == "start" and not p2["live_units"], "inactive/dead unit does not count as live", p2)
+
+
+def t_plans_none_when_reviewer_live():
+    for state in ("active", "activating", "reloading"):
+        line = f"rm-gemini-outside-reviewer-1796520000.service loaded {state} running Archmagi outside reviewer\n"
+        fx, calls = _fx(agy_rc=0, units_out=line)
+        p = K.plan(fx=fx, now=T0)
+        check(p["action"] == "none" and p["status"] == "live" and p["alarm"] is False,
+              f"plans none when a reviewer unit is {state}", p)
+        check(p["live_units"] == ["rm-gemini-outside-reviewer-1796520000.service"],
+              f"reports live unit for {state}", p)
+
+    # Also matches the legacy exact unit name rm-gemini-outside-reviewer.service
+    with tempfile.TemporaryDirectory() as tmp:
+        line = "rm-gemini-outside-reviewer.service loaded active running Hand-started reviewer\n"
+        fx, calls = _fx(agy_rc=0, units_out=line)
+        rc, rec = K.tick(apply=True, state_dir=tmp, fx=fx, now=T0)
+        check(rc == 0 and rec["action"] == "none" and not calls["launch"] and not calls["alarms"],
+              "tick(apply=True) with a live reviewer launches nothing and raises no alarm", (rc, rec, calls))
+        healthy = Path(tmp) / "healthy.json"
+        check(healthy.is_file() and json.loads(healthy.read_text(encoding="utf-8"))["status"] == "live",
+              "live reviewer beat writes healthy.json", healthy.exists())
+
+
+def t_sign_in_read_first_and_alarm_on_failure():
+    # Non-zero exit from agy models: must NOT even start a unit, must check sign-in before systemctl
+    with tempfile.TemporaryDirectory() as tmp:
+        fx, calls = _fx(agy_rc=1, agy_out="", agy_err="not signed in; run agy auth login")
+        p = K.plan(fx=fx, now=T0)
+        check(p["action"] == "alarm" and p["cause"] == "signed_out" and p["signed_in"] is False,
+              "plans alarm (signed_out) when agy models exits non-zero", p)
+        check("systemctl_list" not in calls["order"],
+              "reads agy models first and short-circuits before querying units or starting", calls["order"])
+
+        rc, rec = K.tick(apply=True, state_dir=tmp, fx=fx, now=T0)
+        check(rc == K.ALARM_RC and rec["status"] == "signed_out", "tick returns alarm rc when agy models fails", (rc, rec))
+        check(len(calls["alarms"]) == 1 and not calls["launch"], "raises one alarm and launches nothing", calls)
+        check(not (Path(tmp) / "healthy.json").exists(), "signed-out beat does not write healthy.json")
+        check((Path(tmp) / "reading.json").is_file(), "signed-out beat still writes reading.json")
+
+    # Timeout and missing binary also read as signed_out alarm
+    for label, exc in (("timeout", subprocess.TimeoutExpired(["agy", "models"], 30)),
+                       ("missing", FileNotFoundError("no such file: agy"))):
+        fx, _ = _fx(agy_exc=exc)
+        p = K.plan(fx=fx, now=T0)
+        check(p["action"] == "alarm" and p["cause"] == "signed_out", f"agy models {label} raises signed_out alarm", p)
+
+
+def t_stopped_or_failed_reviewer_raises_one_alarm():
+    # 1. Launch failure raises one alarm; repeated failure deduplicates; healthy beat clears so a later outage alarms again
+    with tempfile.TemporaryDirectory() as tmp:
+        fx1, c1 = _fx(agy_rc=0, units_out="", launch_rc=1, launch_why="unit start failed")
+        rc1, r1 = K.tick(apply=True, state_dir=tmp, fx=fx1, now=T0)
+        check(rc1 == K.ALARM_RC and r1["status"] == "launch_failed" and len(c1["alarms"]) == 1,
+              "launch failure raises one alarm", (rc1, r1, c1))
+        check(not (Path(tmp) / "healthy.json").exists(), "launch failure writes no healthy.json")
+
+        # Second unhealthy beat while alarm is already open -> no duplicate signal
+        fx2, c2 = _fx(agy_rc=0, units_out="", launch_refused=True, launch_why="control refused")
+        rc2, r2 = K.tick(apply=True, state_dir=tmp, fx=fx2, now=T0 + 900)
+        check(rc2 == K.ALARM_RC and len(c2["alarms"]) == 0 and r2["alarm_open"] is True and r2["alarm_trips"] == 2,
+              "repeat unhealthy beat keeps the single open alarm without spamming", (rc2, r2, c2))
+
+        # Healthy beat clears the open alarm
+        live_line = "rm-gemini-outside-reviewer-1796523900.service loaded active running Reviewer\n"
+        fx3, c3 = _fx(agy_rc=0, units_out=live_line)
+        rc3, r3 = K.tick(apply=True, state_dir=tmp, fx=fx3, now=T0 + 1800)
+        check(rc3 == 0 and r3["alarm_open"] is False and (Path(tmp) / "healthy.json").is_file(),
+              "healthy beat clears the open alarm", (rc3, r3))
+
+        # After clearing, a new failure (systemctl could-not-look) signals again once
+        fx4, c4 = _fx(agy_rc=0, units_rc=1, units_err="Failed to connect to bus")
+        rc4, r4 = K.tick(apply=True, state_dir=tmp, fx=fx4, now=T0 + 2700)
+        check(rc4 == K.ALARM_RC and r4["status"] == "could_not_look" and len(c4["alarms"]) == 1,
+              "systemctl failure after recovery raises one new alarm", (rc4, r4, c4))
+
+    # 2. A failed reviewer unit raises the one alarm, resets the failed unit, and attempts restart
+    with tempfile.TemporaryDirectory() as tmp:
+        failed_line = "rm-gemini-outside-reviewer-1796520000.service loaded failed failed Archmagi outside reviewer\n"
+        fx, calls = _fx(agy_rc=0, units_out=failed_line, launch_rc=0)
+        rc, rec = K.tick(apply=True, state_dir=tmp, fx=fx, now=T0)
+        check(len(calls["alarms"]) == 1 and rec["alarm_open"] is True,
+              "failed reviewer unit raises the one alarm", (rc, rec, calls))
+        check(len(calls["reset_failed"]) == 1 and "rm-gemini-outside-reviewer-1796520000.service" in calls["reset_failed"][0],
+              "failed reviewer unit is reset-failed before restart", calls["reset_failed"])
+        check(len(calls["launch"]) == 1 and not (Path(tmp) / "healthy.json").exists(),
+              "failed unit beat restarts the reviewer but withholds healthy.json until a healthy run is seen",
+              (calls["launch"], (Path(tmp) / "healthy.json").exists()))
+
+
+def t_launch_uses_control_and_permissive_agy():
+    # 1. No literal 'systemd-run' in outside_reviewer_keeper.py (goes exclusively through control.launch_unit)
+    src = (HERE / "outside_reviewer_keeper.py").read_text(encoding="utf-8")
+    check("systemd-run" not in src, "outside_reviewer_keeper.py has no literal systemd-run (uses control.launch_unit)")
+    check("launch_unit(" in src, "outside_reviewer_keeper.py calls control.launch_unit")
+
+    # 2. Launch family picks outside_reviewer_keep when present, falls back to outside_review_land on older overlay
+    import control as C
+    check(K.launch_family(C) == "outside_reviewer_keep", "uses outside_reviewer_keep family when in control.FAMILIES")
+    old_ctrl = types.SimpleNamespace(FAMILIES={"outside_review_land": "old"})
+    check(K.launch_family(old_ctrl) == "outside_review_land",
+          "falls back to outside_review_land if overlaid control.FAMILIES lacks outside_reviewer_keep")
+
+    # 3. tick(apply=True) passes valid control spec and launch args to control.launch_unit
+    with tempfile.TemporaryDirectory() as tmp:
+        fx, calls = _fx(agy_rc=0, units_out="")
+        rc, rec = K.tick(apply=True, state_dir=tmp, fx=fx, now=T0)
+        check(rc == 0 and rec["status"] == "started" and len(calls["launch"]) == 1,
+              "tick(apply=True) launches one reviewer unit when idle and signed in", (rc, rec))
+        args, spec = calls["launch"][0]
+        check(spec["family"] == K.FAMILY and spec["unit"] == rec["unit"],
+              "control spec names family and unit", spec)
+        check("--" in args and "--user" in args and "--collect" in args,
+              "launch args carry --user, --collect, and -- separator", args)
+        payload = args[args.index("--") + 1:]
+        check("outside_reviewer_keeper.py" in " ".join(payload) and "run" in payload,
+              "payload runs outside_reviewer_keeper.py run", payload)
+
+    # 4. run_reviewer creates a scratch clone, invokes agy with --dangerously-skip-permissions + --model + RIMFLOW_SEAT,
+    #    and returns the clone in finally even if agy exits non-zero
+    with tempfile.TemporaryDirectory() as tmp:
+        clone_dir = Path(tmp) / "fake_clone"
+        clone_dir.mkdir()
+        seen = {"clone_called": 0, "agy_argv": None, "agy_cwd": None, "agy_env": None, "returned": []}
+
+        def fake_make_clone(unit_name):
+            seen["clone_called"] += 1
+            return str(clone_dir)
+
+        def fake_return_clone(clone_path, unit_name):
+            seen["returned"].append((clone_path, unit_name))
+            return {"status": "freed"}
+
+        def fake_agy_run(argv, **kw):
+            seen["agy_argv"] = list(argv)
+            seen["agy_cwd"] = kw.get("cwd")
+            seen["agy_env"] = dict(kw.get("env") or {})
+            return _cp(0, "reviewed cleanly\n", "")
+
+        rc, run_rec = K.run_reviewer(
+            unit="rm-gemini-outside-reviewer-1796523000",
+            state_dir=tmp,
+            model="gemini-4-neon-high",
+            make_clone=fake_make_clone,
+            return_clone=fake_return_clone,
+            runner=fake_agy_run,
+            now_fn=lambda: T0,
+        )
+        check(rc == 0 and seen["clone_called"] == 1 and len(seen["returned"]) == 1,
+              "run_reviewer makes one clone and returns it after exit", (rc, seen))
+        check(seen["agy_cwd"] == str(clone_dir), "agy runs inside its own scratch clone", seen["agy_cwd"])
+        check("--dangerously-skip-permissions" in seen["agy_argv"] and "--print" in seen["agy_argv"],
+              "agy receives --dangerously-skip-permissions and --print", seen["agy_argv"])
+        check("--model" in seen["agy_argv"] and "gemini-4-neon-high" in seen["agy_argv"],
+              "agy receives --model", seen["agy_argv"])
+        check(seen["agy_env"].get("RIMFLOW_SEAT") == "OUTSIDE_REVIEWER",
+              "agy runs with RIMFLOW_SEAT=OUTSIDE_REVIEWER", seen["agy_env"].get("RIMFLOW_SEAT"))
+        last_run = Path(tmp) / "last_run.json"
+        check(last_run.is_file() and json.loads(last_run.read_text(encoding="utf-8"))["rc"] == 0,
+              "run_reviewer writes last_run.json", run_rec)
+
+
+def t_pause_and_off_stop_it():
+    with tempfile.TemporaryDirectory() as tmp:
+        fx, calls = _fx(off_reason="family:outside_reviewer_keep is off")
+        rc, rec = K.tick(apply=True, state_dir=tmp, fx=fx, now=T0)
+        check(rc == K.PAUSED_RC and rec["status"] == "paused" and not calls["launch"] and not calls["alarms"],
+              "pipe off stops launch and raises no alarm", (rc, rec, calls))
+        check("agy_models" not in calls["order"], "paused beat skips agy models and systemd", calls["order"])
+
+        # Unreadable control store also stops without launching or raising a broken-reviewer alarm
+        fx2, calls2 = _fx(off_exc=RuntimeError("db locked"))
+        rc2, rec2 = K.tick(apply=True, state_dir=tmp, fx=fx2, now=T0 + 60)
+        check(rc2 == K.PAUSED_RC and rec2["status"] == "paused" and not calls2["launch"] and not calls2["alarms"],
+              "unreadable control store pauses without launching", (rc2, rec2, calls2))
+
+
+def t_healthy_reading_written_only_when_healthy():
+    with tempfile.TemporaryDirectory() as tmp:
+        healthy = Path(tmp) / "healthy.json"
+        reading = Path(tmp) / "reading.json"
+
+        # Signed out -> no healthy.json
+        fx1, _ = _fx(agy_rc=1, agy_err="logged out")
+        K.tick(apply=True, state_dir=tmp, fx=fx1, now=T0)
+        check(not healthy.exists() and reading.is_file(), "signed-out leaves healthy.json absent", healthy.exists())
+
+        # Healthy start -> writes healthy.json
+        fx2, _ = _fx(agy_rc=0, units_out="", launch_rc=0)
+        K.tick(apply=True, state_dir=tmp, fx=fx2, now=T0 + 60)
+        check(healthy.is_file(), "clean start writes healthy.json")
+        first_at = json.loads(healthy.read_text(encoding="utf-8"))["at"]
+
+        # Subsequent launch failure -> leaves previous healthy.json untouched (does not refresh timestamp)
+        fx3, _ = _fx(agy_rc=0, units_out="", launch_rc=1, launch_why="failed")
+        K.tick(apply=True, state_dir=tmp, fx=fx3, now=T0 + 120)
+        check(json.loads(healthy.read_text(encoding="utf-8"))["at"] == first_at,
+              "launch failure does not refresh healthy.json")
+        check(json.loads(reading.read_text(encoding="utf-8"))["at"] == T0 + 120,
+              "launch failure still updates reading.json")
+
+        # Subsequent live beat -> refreshes healthy.json
+        live = "rm-gemini-outside-reviewer-1796523060.service loaded active running Reviewer\n"
+        fx4, _ = _fx(agy_rc=0, units_out=live)
+        K.tick(apply=True, state_dir=tmp, fx=fx4, now=T0 + 180)
+        check(json.loads(healthy.read_text(encoding="utf-8"))["at"] == T0 + 180,
+              "live beat refreshes healthy.json")
+
+
+def t_shipped_unit_and_alarm_route_registered():
+    import control as C
+    import incident as IN
+    import ops_clocks as OC
+
+    svc = UTILS / "systemd" / "rm-outside-reviewer-keep.service"
+    tmr = UTILS / "systemd" / "rm-outside-reviewer-keep.timer"
+    check(svc.is_file() and tmr.is_file(), "unit files exist in src/RimMandrake/Utils/systemd/")
+    if svc.is_file():
+        text = svc.read_text(encoding="utf-8")
+        check(OC.judge(text, OC.load_conf()["deploy"]) == [],
+              "rm-outside-reviewer-keep.service runs from the deploy", OC.judge(text, OC.load_conf()["deploy"]))
+        check("outside_reviewer_keeper.py tick --apply" in text,
+              "service ExecStart invokes outside_reviewer_keeper.py tick --apply")
+    conf = OC.load_conf()
+    check(conf["clocks"].get("rm-outside-reviewer-keep") == "rm-outside-reviewer-keep.timer",
+          "rm-outside-reviewer-keep is registered in ops_clocks.json", conf["clocks"].get("rm-outside-reviewer-keep"))
+    check("outside_reviewer_keep" in C.FAMILIES, "outside_reviewer_keep is in control.FAMILIES")
+    rt = IN.route_of(IN.load_table(), K.SIGNAL)
+    check(rt is not None and rt.get("route") == "role" and rt.get("cause") == "outside_reviewer",
+          "outside_reviewer:down resolves to a role route in alarm_routes.json", rt)
+
+
+def main():
+    t_plans_start_when_idle_and_signed_in()
+    t_plans_none_when_reviewer_live()
+    t_sign_in_read_first_and_alarm_on_failure()
+    t_stopped_or_failed_reviewer_raises_one_alarm()
+    t_launch_uses_control_and_permissive_agy()
+    t_pause_and_off_stop_it()
+    t_healthy_reading_written_only_when_healthy()
+    t_shipped_unit_and_alarm_route_registered()
+    print("%d failure(s)" % len(FAILS))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

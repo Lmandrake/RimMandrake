@@ -119,6 +119,7 @@ FAMILIES = {                        # the launch families of the re-measure (02m
     "codex_lane": "codex_lane.py work unit (rm-codex-lane-*): one Codex try of one test-proven list ticket, in its own scratch clone",
     "quiet_scan": "quiet_scan.py tick (rm-quiet-scan): one Sonnet run that reads quiet files while no mod step is live",
     "outside_review_land": "outside_review_lander.py tick (rm-outside-review-land): lands the outside reviewer's records-only branches; launches nothing",
+    "outside_reviewer_keep": "outside_reviewer_keeper.py tick (rm-outside-reviewer-keep): keeps the Archmagi Gemini outside reviewer running in a scratch clone",
     "follow_through": "follow_through.py tick (rm-follow-through): files and launches the week's fresh follow-through audit reader",
     "game_watch": "game_watch_tick.py tick (rm-game-watch): stops a local game whose broken episode is old enough; launches nothing",
     "art_judge": "art_eval/auto_judge.py run (rm-arteval-autojudge): judges finished art-eval renders",

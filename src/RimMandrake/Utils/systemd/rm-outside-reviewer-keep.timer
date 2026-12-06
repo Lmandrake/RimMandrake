@@ -1,0 +1,11 @@
+# Every 15 min - see rm-outside-reviewer-keep.service.
+[Unit]
+Description=RimMandrake: keep the Archmagi Gemini outside reviewer running, every 15 min
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=15min
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

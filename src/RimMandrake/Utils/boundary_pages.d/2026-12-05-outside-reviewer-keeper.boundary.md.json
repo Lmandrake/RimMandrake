@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-05-outside-reviewer-keeper/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_outside_reviewer_keeper.py"
+}

@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_outside_reviewer_keeper.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/rimflow/outside_reviewer_keeper.py",
+    "src/RimMandrake/rimflow/selftest_outside_reviewer_keeper.py",
+    "src/RimMandrake/Utils/systemd/rm-outside-reviewer-keep.service",
+    "src/RimMandrake/Utils/systemd/rm-outside-reviewer-keep.timer",
+    "src/RimMandrake/Utils/systemd/ops_clocks.json",
+    "src/RimMandrake/rimflow/alarm_routes.json"
+  ],
+  "_why": "Archmagi Gemini outside reviewer keeper (RIMMANDRAKE_RUN_GEMINI_REVIEWER_ON_ARCHMAGI_BY_TIMER_NOT_BY_HAND)"
+}

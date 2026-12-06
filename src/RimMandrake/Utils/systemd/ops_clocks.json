@@ -30,6 +30,7 @@
     "rm-work-router-page": "rm-work-router-page.timer",
     "rm-control-snapshot": "rm-control-snapshot.timer",
     "rm-outside-review-land": "rm-outside-review-land.timer",
+    "rm-outside-reviewer-keep": "rm-outside-reviewer-keep.timer",
     "rm-follow-through": "rm-follow-through.timer",
     "rm-guiding-prose": "rm-guiding-prose.timer",
     "rm-close-check": "rm-close-check.timer",
