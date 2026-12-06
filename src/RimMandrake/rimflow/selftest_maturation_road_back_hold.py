@@ -9,6 +9,7 @@ import os
 import shutil
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -80,7 +81,8 @@ def t_an_open_repair_item_holds_the_stage_exit():
     check(r is not None and "road_back_items" not in passed, "an open item of the road back refuses the forward exit",
           passed)
     obs = (r or {}).get("observed") or ""
-    check("RIMMANDRAKE_RENAME_RMOD_DEFS_OPEN_ONE" in obs, "the refusal names the item filed by the move's item", obs)
+    check("RIMMANDRAKE_RENAME_RMOD_DEFS_OPEN_ONE (needs deploy)" in obs,
+          "the refusal names the item filed by the move's item with its needs", obs)
     check("RIMMANDRAKE_FIX_RMOD_NAMED_ELSEWHERE_ONE" in obs, "the refusal names the item the move's why names", obs)
     root = make("unit", BASE, move={"from": "in_game", "to": "offline_build", "at": "2026-11-25T09:58:04-08:00",
                                     "unit": "rm-detached-bench-test-unit-1", "why": "road back"})
@@ -100,6 +102,10 @@ def t_closed_or_dropped_items_do_not_hold():
                    ev(6, "drop", "RIMMANDRAKE_FIX_RMOD_NAMED_ELSEWHERE_ONE")]
     r, passed = hold_of(make("closed", done))
     check(r is None and "road_back_items" in passed, "with each offline item closed or dropped the clause passes", r)
+    superseded = BASE + [ev(5, "supersede", "RIMMANDRAKE_RENAME_RMOD_DEFS_OPEN_ONE"),
+                         ev(6, "drop", "RIMMANDRAKE_FIX_RMOD_NAMED_ELSEWHERE_ONE")]
+    r, passed = hold_of(make("superseded", superseded))
+    check(r is None and "road_back_items" in passed, "a superseded repair does not hold", r)
     reopened = done + [ev(7, "live", "RIMMANDRAKE_RENAME_RMOD_DEFS_OPEN_ONE", result="broken")]
     r, _ = hold_of(make("reopened", reopened))
     check(r is not None and "RIMMANDRAKE_RENAME_RMOD_DEFS_OPEN_ONE" in (r.get("observed") or ""),
@@ -134,14 +140,21 @@ def t_the_fold_runs_only_when_an_item_could_end_by_it():
         check(ended == set() and not calls, "open items with no verify, implemented or live line need no fold",
               {"ended": ended, "folds": len(calls)})
         v = "RIMMANDRAKE_FIX_RMOD_VERIFIED_DONE_ONE"
-        root = make("fold_needed", BASE + [
+        verified = BASE + [
             ev(8, "file", v, caused_by=DRIVER, title="verified", kind="task", **{"for": "BENCH"}),
             ev(9, "implemented", v, sha="b" * 40, needs="offline",
                criteria=[{"id": "c1", "text": "it works", "level": "L0"}]),
-            ev(10, "verify", v, sha="b" * 40, result="pass", level="L0", config="x", evidence="e")])
+            ev(10, "verify", v, sha="b" * 40, result="pass", level="L0", config="x", evidence="e")]
+        root = make("fold_needed", verified)
         M._FOLDS.clear()
         ended = M.ledger_ended(root, [v, "RIMMANDRAKE_RENAME_RMOD_DEFS_OPEN_ONE"])
         check(ended == {v} and len(calls) == 1, "an item with a verify line still gets the fold, and ends by it",
+              {"ended": ended, "folds": len(calls)})
+        calls.clear()
+        root = make("fold_explicit_close", verified + [ev(11, "close", v)])
+        M._FOLDS.clear()
+        ended = M.ledger_ended(root, [v])
+        check(ended == {v} and not calls, "an explicitly closed item needs no fold even with verification events",
               {"ended": ended, "folds": len(calls)})
         # an item closed in the legacy head file (ledger/events.jsonl, read by the fold, not by the shard scan) is
         # ended: five such items read open on the live ledger when the gate looked at the shards alone
@@ -158,19 +171,21 @@ def t_the_fold_runs_only_when_an_item_could_end_by_it():
 
 
 def t_a_live_only_item_does_not_hold_an_offline_stage():
-    only_live = BASE + [ev(5, "close", "RIMMANDRAKE_RENAME_RMOD_DEFS_OPEN_ONE"),
-                        ev(6, "close", "RIMMANDRAKE_FIX_RMOD_NAMED_ELSEWHERE_ONE")]
-    r, passed = hold_of(make("live_only", only_live))
-    check(r is None and "road_back_items" in passed, "an item that needs the game does not hold an offline stage", r)
-    r, _ = hold_of(make("open_names_live", BASE))
-    check("RIMMANDRAKE_FIND_RMOD_SCAR_LIVE_ONLY_ONE" in (r or {}).get("observed", "") and "Stage 6" in r["observed"],
-          "the refusal names a live-only item as Stage 6 work", r)
-    mv = {"from": "pre_human", "to": "in_game", "at": "2026-11-25T09:58:04-08:00", "item": DRIVER, "why": "back"}
-    r, _ = hold_of(make("at_six", BASE + [ev(5, "close", "RIMMANDRAKE_RENAME_RMOD_DEFS_OPEN_ONE"),
-                                          ev(6, "close", "RIMMANDRAKE_FIX_RMOD_NAMED_ELSEWHERE_ONE")],
-                        move=mv, stage="in_game"), to="pre_human")
-    check(r is not None and "RIMMANDRAKE_FIND_RMOD_SCAR_LIVE_ONLY_ONE" in (r.get("observed") or ""),
-          "at Stage 6 a live-only item holds", r)
+    live_id = "RIMMANDRAKE_FIND_RMOD_SCAR_LIVE_ONLY_ONE"
+    closes = [ev(5, "close", "RIMMANDRAKE_RENAME_RMOD_DEFS_OPEN_ONE"),
+              ev(6, "close", "RIMMANDRAKE_FIX_RMOD_NAMED_ELSEWHERE_ONE")]
+    for needs in ("game-up", "bridge"):
+        events = BASE[:-1] + [dict(BASE[-1], needs=needs)]
+        r, passed = hold_of(make("live_only", events + closes))
+        check(r is None and "road_back_items" in passed, f"an item that needs {needs} does not hold offline", r)
+        r, _ = hold_of(make("open_names_live", events))
+        obs = (r or {}).get("observed", "")
+        check(live_id in obs.partition("Stage 6 work")[2],
+              f"the refusal names the item that needs {needs} as Stage 6 work", r)
+    for later, stage, exit_to in (("pre_human", "in_game", "pre_human"), ("his_walk", "pre_human", "his_walk")):
+        mv = {"from": later, "to": stage, "at": "2026-11-25T09:58:04-08:00", "item": DRIVER, "why": "back"}
+        r, _ = hold_of(make(stage, BASE + closes, move=mv, stage=stage), to=exit_to)
+        check(r is not None and live_id in (r.get("observed") or ""), f"a live-only item holds at {stage}", r)
 
 
 def t_an_item_that_cannot_be_read_holds_and_says_could_not_look():
@@ -197,7 +212,8 @@ def t_a_forward_move_or_another_stage_holds_nothing():
     r, passed = hold_of(make("forward", BASE, move=mv))
     check(r is None and "road_back_items" not in passed, "a record that came forward has no road-back clause", passed)
     r, passed = hold_of(make("moved_on", BASE, stage="blind_challenge"), to="in_game")
-    check(r is None, "a record no longer at the road back's stage is not held by it", r)
+    check(r is None and "road_back_items" not in passed, "a record at another stage has no road-back clause",
+          (r, passed))
     mv = {"from": "in_game", "to": "offline_build", "at": "2026-11-25T09:58:04-08:00", "why": "a Problem he saw"}
     root = make("hand", BASE, move=mv)
     shutil.rmtree(os.path.join(root, "infrastructure/state/ledger/events"))
@@ -208,19 +224,22 @@ def t_a_forward_move_or_another_stage_holds_nothing():
 
 def t_advance_writes_the_item_of_the_run_that_moves():
     import detached_helper as DH
-    old, oldenv = DH.read_record, os.environ.get("RM_ROLE_UNIT")
-    DH.read_record = lambda u: {"item": "RIMMANDRAKE_MOVE_RMOD_TEST_ITEM_ONE"} if u == "rm-unit-x" else None
-    os.environ["RM_ROLE_UNIT"] = "rm-unit-x"
-    try:
-        check(M.move_item() == "RIMMANDRAKE_MOVE_RMOD_TEST_ITEM_ONE", "move_item reads the run's item", M.move_item())
-        os.environ.pop("RM_ROLE_UNIT")
-        check(M.move_item() is None, "a hand move has no item", M.move_item())
-    finally:
-        DH.read_record = old
-        if oldenv is not None:
-            os.environ["RM_ROLE_UNIT"] = oldenv
-    src = open(os.path.join(HERE, "maturation.py"), encoding="utf-8").read()
-    check('"item": move_item()' in src, "advance writes the item on each move")
+    item = "RIMMANDRAKE_MOVE_RMOD_TEST_ITEM_ONE"
+    for env, expected in (({"RM_ROLE_UNIT": "rm-unit-x"}, item), ({}, None)):
+        root = make("advance", [])
+        # Isolate move persistence from exit checks and refusal accounting.
+        allowed = {"ok": True, "revision": ("offline_build", "0.2.0", 2), "verdict": {"passed": []}}
+        with (patch.dict(os.environ, env),
+              patch.object(DH, "read_record", side_effect=lambda unit: {"item": item} if unit == "rm-unit-x" else None),
+              patch.object(M, "evaluate", return_value=allowed),
+              patch.object(M, "tag_new_since"),
+              patch.object(M.RC, "submit", return_value={"errors": []})):
+            res = M.advance(root, MOD, "preflight", "BENCH", "fixture move")
+        path = os.path.join(root, f"design/concepts/{MOD}/version/stage_record.json")
+        with open(path, encoding="utf-8") as f:
+            moves = json.load(f)["moves"]
+        check(res["ok"] and len(moves) == 3 and "item" in moves[-1] and moves[-1]["item"] == expected,
+              f"advance persists item {expected!r} on the new move", moves[-1])
 
 
 def main():
