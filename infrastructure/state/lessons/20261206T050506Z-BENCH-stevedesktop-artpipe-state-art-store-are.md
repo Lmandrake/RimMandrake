@@ -1,0 +1,2 @@
+On SteveDesktop the artpipe state and art store are absent (/mnt/d/ClaudeWork/rimmandrake/artpipe does not exist): a finished artfeed job's PNG lives on Archmagi under D:\ClaudeWork\rimmandrake\artstore, reached by ssh mandrake@archmagi-wsl. To decompile a mod DLL here, ilspycmd 8.2.0.7535 is the version the installed SDK takes, and it runs only with DOTNET_ROLL_FORWARD=Major passed through WSLENV (it wants the .NET 6 runtime).
+item: RIMMANDRAKE_INSTALL_WRECKEDMACHINES_COMPONENT_PICTURE_JOB_DONE
