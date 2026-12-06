@@ -148,10 +148,10 @@ public static class RmFront {
         if (Shown(h) && HintIn(h, hint) && (anyProc || ProcIn(h, procs))) return h;
     return IntPtr.Zero;
   }
-  static bool Front(IntPtr h) {
-    IntPtr fg = GetForegroundWindow();
-    return fg == h || GetAncestor(fg, 3) == h;
+  static bool IsTargetForeground(IntPtr h, IntPtr fg) {
+    return h != IntPtr.Zero && (fg == h || GetAncestor(fg, 3) == h);
   }
+  static bool Front(IntPtr h) { return IsTargetForeground(h, GetForegroundWindow()); }
   // Brings h to the front: the plain call, the Alt tap, the thread attach (launch_behind.py's measured three steps).
   public static string Raise(IntPtr h) {
     if (IsIconic(h)) ShowWindow(h, 9);
@@ -167,6 +167,10 @@ public static class RmFront {
     return Front(h) ? "attach" : "failed";
   }
   public static string Fg() { return Win(GetForegroundWindow()); }
+  public static string Measure(IntPtr h) {
+    IntPtr fg = GetForegroundWindow();
+    return ",\"fg\":" + Win(fg) + ",\"front\":" + (IsTargetForeground(h, fg) ? "true" : "false");
+  }
 }
 '''
 
@@ -192,7 +196,7 @@ def script(file, args, hint, procs, raise_=True, wait_s=WAIT_S):
         % ("$true" if raise_ else "$false"),
         "Start-Sleep -Milliseconds 300",
         "'{\"started\":true,\"window\":' + [RmFront]::Win($h) + ',\"new\":' + $isNew.ToString().ToLower() + "
-        "',\"raise\":\"' + $how + '\",\"waited_ms\":' + $waited + ',\"fg_before\":' + $fg0 + ',\"fg\":' + [RmFront]::Fg() + '}'",
+        "',\"raise\":\"' + $how + '\",\"waited_ms\":' + $waited + ',\"fg_before\":' + $fg0 + [RmFront]::Measure($h) + '}'",
     ])
 
 
@@ -319,13 +323,14 @@ def verdict(p, rc, out):
         return 3, "OPENED %s; COULD NOT LOOK: no window of it seen in %d s, so it was not raised" % (
             what, d.get("waited_ms", 0) // 1000)
     title = w.get("title", "")
-    if how in IN_FRONT:
-        return 0, "OPENED %s; IN FRONT (%s, window %r)" % (what, how, title)
+    front = d.get("front", fg.get("h") == w.get("h"))
     if how == "not raised":
-        front = fg.get("h") == w.get("h")
         return (0 if front else 1), "OPENED %s; not raised (--no-raise): its window %r is %s; in front: %r" % (
             what, title, "IN FRONT" if front else "NOT IN FRONT", fg.get("title", ""))
-    return 1, "OPENED %s; NOT IN FRONT: Windows refused the raise of %r; in front: %r" % (what, title, fg.get("title", ""))
+    if front:
+        route = how if how in IN_FRONT else "measured"
+        return 0, "OPENED %s; IN FRONT (%s, window %r)" % (what, route, title)
+    return 1, "OPENED %s; NOT IN FRONT: window %r; in front: %r" % (what, title, fg.get("title", ""))
 
 
 def open_front(target, app=None, raise_=True, run=None, wait_s=WAIT_S):

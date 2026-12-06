@@ -37,6 +37,14 @@ def _explorer_args(argv: list[str]) -> str | None:
     return m.group(1).replace("''", "'") if m else None
 
 
+def _expected_windows_path(path: Path) -> str:
+    """Mounted drive paths use their drive letter, other paths use the wslpath stub."""
+    m = re.fullmatch(r"/mnt/([a-zA-Z])(/.*)?", str(path))
+    if m:
+        return m[1].upper() + ":" + (m[2] or "/").replace("/", "\\")
+    return "Z:" + str(path).replace("/", "\\")
+
+
 def _run_show(args: list[str], stub_dir: Path, include_wslpath: bool = True) -> tuple[int, str, str, list[str]]:
     log = stub_dir / "open_front.jsonl"
     if log.exists():
@@ -89,7 +97,7 @@ def main() -> int:
 
         # 1. Repo-relative file resolves from the real REPO_ROOT and passes /select,<win>
         rc, out, err, calls = _run_show(["CLAUDE.md"], stub)
-        want_win = "Z:" + str(REPO / "CLAUDE.md").replace("/", "\\")
+        want_win = _expected_windows_path(REPO / "CLAUDE.md")
         check(
             "repo-relative file resolves against real REPO_ROOT with /select",
             rc == 0 and calls == [f'/select,"{want_win}"'] and f"OPENED {want_win} in explorer; IN FRONT" in out,
@@ -98,7 +106,7 @@ def main() -> int:
 
         # 2. Repo-relative directory opens directly (no /select,)
         rc, out, err, calls = _run_show(["design/Jawa"], stub)
-        want_dir = "Z:" + str(REPO / "design/Jawa").replace("/", "\\")
+        want_dir = _expected_windows_path(REPO / "design/Jawa")
         check(
             "repo-relative directory opens without /select",
             rc == 0 and calls == [want_dir],
@@ -118,7 +126,7 @@ def main() -> int:
         spaced.write_text("hi\n", encoding="utf-8")
         url = "file://" + str(spaced).replace(" ", "%20")
         rc, out, err, calls = _run_show([url], stub)
-        want_sp = "Z:" + str(spaced).replace("/", "\\")
+        want_sp = _expected_windows_path(spaced)
         check(
             "file:/// URL with %20 decodes and selects the file",
             rc == 0 and calls == [f'/select,"{want_sp}"'],
@@ -159,6 +167,14 @@ def main() -> int:
             p_fb.returncode == 0 and p_fb.stdout == "/mnt/d/Luke/dev/foo.md|D:\\Luke\\dev\\foo.md",
             f"rc={p_fb.returncode} out={p_fb.stdout!r} err={p_fb.stderr!r}",
         )
+
+        # The shared opener's exit 1 or 3 must reach the caller as exit 1.
+        opener = stub / "python3"
+        for status in (1, 3):
+            _make_exec(opener, f"#!/bin/sh\nexit {status}\n")
+            rc, out, err, calls = _run_show(["CLAUDE.md"], stub)
+            check(f"shared opener exit {status} makes show.sh exit 1", rc == 1,
+                  f"rc={rc} out={out!r} err={err!r} calls={calls!r}")
 
     print(f"\n  {ok}/{ok + fail} passed")
     return 1 if fail else 0

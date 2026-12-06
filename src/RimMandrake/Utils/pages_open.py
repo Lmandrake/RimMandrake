@@ -14,6 +14,7 @@ A Windows Startup shortcut is made by pages_logon_shortcut.py (owner card, 2026-
 import os
 import subprocess
 import sys
+from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -24,7 +25,7 @@ PAGES = ["CODEBASE_NOW.html", "MATURATION_NOW.html"]
 
 
 def url_of(win_path):
-    p = win_path.replace("\\", "/")
+    p = quote(win_path.replace("\\", "/"), safe="/:")
     return "file://" + p if p.startswith("/") else "file:///" + p
 
 

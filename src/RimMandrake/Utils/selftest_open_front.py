@@ -109,6 +109,7 @@ def t_open_front_four_answers():
     cases = [
         (Fake(answer("plain")), 0, "IN FRONT"),
         (Fake(answer("already")), 0, "IN FRONT"),
+        (Fake(answer("alt", fg_same=False)), 1, "NOT IN FRONT"),
         (Fake(answer("failed", fg_same=False)), 1, "NOT IN FRONT"),
         (Fake(answer("not raised", fg_same=False)), 1, "NOT IN FRONT"),
         (Fake(answer("not raised", fg_same=True)), 0, "IN FRONT"),
@@ -197,6 +198,9 @@ def t_every_opener_goes_through_open_front():
           "every-opener-goes-through-open-front (messenger.py open)")
     import pages_open
     fp = pages_open.front_plan(["file:///D:/c/A.html", "file:///D:/c/B.html"])
+    check(pages_open.url_of(r"D:\Status#Today\conductor\CODEBASE_NOW.html")
+          == "file:///D:/Status%23Today/conductor/CODEBASE_NOW.html",
+          "folder-from-rmpaths (a hash in the conductor path stays in the file URL path)")
     picked = []
     real_front, real_launch = pages_open.launch_front, pages_open.launch
     pages_open.launch_front = lambda cmd, urls=None: picked.append("front") or 0
@@ -222,6 +226,17 @@ def t_every_opener_goes_through_open_front():
     rq = open(os.path.join(HERE, "art", "review_queue.py"), encoding="utf-8").read()
     check("open_front" in rq and "Start-Process '{url}'" not in rq,
           "every-opener-goes-through-open-front (art/review_queue.py)")
+    from unittest.mock import patch
+    sys.path.insert(0, os.path.join(HERE, "art"))
+    try:
+        import review_queue
+    finally:
+        sys.path.pop(0)
+    url = "http://localhost:8765/?t=review_token"
+    with patch.object(O, "open_front", return_value=(0, "IN FRONT")) as opener:
+        opened = review_queue.open_url(url)
+    check(opened and opener.call_count == 1 and opener.call_args.args == (url,),
+          "every-opener-goes-through-open-front (the queue sends the served URL to the shared opener)")
     found = []
     for f in glob.glob(os.path.join(REPO, "src", "RimMandrake", "**", "*.py"), recursive=True) + \
             glob.glob(os.path.join(REPO, "src", "RimMandrake", "**", "*.sh"), recursive=True):

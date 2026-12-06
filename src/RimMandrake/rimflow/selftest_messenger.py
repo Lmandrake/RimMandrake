@@ -244,6 +244,15 @@ def t_messenger_open_shows_it():
     # it changes nothing
     check(sorted(os.listdir(d)) == before and len(OD.lines()[0]) == n_door,
           "messenger-open-shows-it (it changes nothing: no file, no door line)", sorted(os.listdir(d)))
+    # A started opener can still fail to put a measured window in front.
+    behind = json.loads(OF.FAKE_ANSWER)
+    behind.update({"raise": "failed", "fg": {"h": 2, "title": "Conductor"}})
+    unseen = dict(behind, window=None)
+    unseen["raise"] = "none"
+    for result, message in ((behind, "NOT IN FRONT"), (unseen, "COULD NOT LOOK")):
+        rc, text = M.open_target(p, run=Runner(out=json.dumps(result)))
+        check(rc == 1 and text.startswith("READ AT 2026-12-03 10:15:00 PST") and message in text,
+              "messenger-open-shows-it (%s exits 1 under the reading time)" % message, (rc, text))
     # the opener's own failure is shown, not hidden
     r = Runner(out="Start-Process : This command cannot be run", rc=1)
     rc, text = M.open_target(p, run=r)
