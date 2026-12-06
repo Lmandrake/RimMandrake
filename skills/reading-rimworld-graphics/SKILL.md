@@ -34,9 +34,9 @@ The evidence behind these lines, and the old lines that are no longer true, are 
 - 🔴 **RimWorld 1.7 (the Waylith engine, `RimWorld.exe`) has no `resources.assets` and no DLC AssetBundles.** Its art is
   `Resources/Textures/<texPath>.<png|psd|jpg>.dds[.split]` (Core) and `Textures/<texPath>.<ext>.dds[.split]` (DLC)
   entries in zstd-compressed `Assets.zip` files (zip method 93; Python 3.14's `zipfile` reads it, older Pythons refuse).
-  Each entry is a DDS texture file with the extended DX10 header (148 bytes) and its full mip chain, a channel swizzle at
-  header offset 32 (a grey single-channel BC4 block-compressed texture reads R,R,R,1) and an alpha mode at offset 144
-  (2 = premultiplied). A `.split` entry stores the BC7/BC1/BC4/BC5 blocks with
+  Each entry is one DDS texture file with its full mip chain. Its header is the DX10 (extended, 148-byte) DDS header.
+  Header offset 32 holds a channel swizzle. A grey BC4 (one-channel block-compressed) texture reads R,R,R,1. Header
+  offset 144 holds the alpha mode (2 = premultiplied). A `.split` entry stores the BC7/BC1/BC4/BC5 blocks with
   the endpoint and index bytes apart (the game's AssetBake `--split-blocks`); a raw decode of it is noise.
   `src/RimMandrake/Utils/art/vanilla_art.py` rebuilds the blocks with a port of the game's own code
   (`Waylith.dll`: `DdsFile.TryJoin`, `Bc7StreamSplit.TryJoin`) and writes a PNG by texPath (`png`, `which`, `ls`).
