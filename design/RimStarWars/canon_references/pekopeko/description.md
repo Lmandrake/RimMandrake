@@ -31,26 +31,36 @@ Two separate Wookieepedia entries exist and they read differently:
   Used as a mount in *Star Wars Galaxies* — a mutated "Toxic peko-peko"
   variant bred by Cornelius Evazan was sold as a loot-card mount.
 
-**Both canon tiers agree on the core fact that matters for art: this is a
-blue, peacock/macaw-derived bird, not a drab or reptilian-brown one.**
+**Both canon tiers agree on the colour: blue, from a peacock and a macaw, not drab or reptilian brown. The colour is
+what the peacock gives; the anatomy in the pictures is membrane, not bird feathers (owner, 2026-12-06).**
 
 ## Visual brief
 **Owner ruling 2026-10-08 (verbatim): "That's realistic, not these cartoon versions you keep using. Replace the canon with something more realistic. The web is full of them."** Removed: `swg_toxic_pekopeko_mount.jpg` (a low-detail *Star Wars Galaxies* UI screenshot of the red mutant "Toxic peko-peko" mount). No live-action peko-peko exists on Wookieepedia (searched: "Images of peko-pekos"; its realistic-labelled files are Padmé film scenes with no bird in frame; the rest are Gungan Frontier game frames). The three remaining images are realistic painted/rendered art and agree on the look.
 
-- `wookieepedia_fieldguide.jpg` — **the owner-ruled target ("Follow #3 closely").** Terryl Whitlatch's realistic naturalist plate from *The Wildlife of Star Wars: A Field Guide*: the bird perched on a branch, wings spread, **peacock/slate-blue wing and tail plumage** with pale edging, very long trailing tail feathers fringed in gold/olive, a yellow throat patch, a long curved neck and a long hooked, crested beak/skull with a dark crest at the back of the head.
-- `wookieepedia_battlefront2_painting.jpg` — the in-universe Theed palace painting (*Battlefront II*, canon), realistic oil-painting style: the same bird on Padmé's arm, peacock-blue wings, long trailing tail with pale gold edging, a small yellow/gold head, raptor-like curved beak. Confirms the colour.
-- `wookieepedia_infobox.jpg` — the Legends infobox `Peko-peko.jpg` (Databank original): an untextured grey 3D model, side view. Body plan only — long S-curved neck, elongated beak/skull with a knob crest, long wings, long tail. Carries **no colour**; do not read "grey" as canon.
+- `wookieepedia_fieldguide.jpg` — **the owner-ruled target ("Follow #3 closely").** Terryl Whitlatch's naturalist plate from *The Wildlife of Star Wars: A Field Guide*, zoomed on 2026-12-06 (features below).
+- `wookieepedia_battlefront2_painting.jpg` — the in-universe Theed palace painting (*Battlefront II*, canon): the same animal on Padmé's arm, with the same ribbed membrane wings, claws on the leading edge, bulb-tipped beak and yellow throat.
+- `wookieepedia_infobox.jpg` — the Legends infobox `Peko-peko.jpg` (Databank original): an untextured grey 3D model, side view. Anatomy only (head, arm, legs tucked under the belly). Carries **no colour**; do not read "grey" as canon.
 
-**Net read: render blue**, as a real bird with real feather structure: peacock/macaw-style plumage, very long trailing tail feathers, clawed wings, a strong hooked nut-cracking beak. The red-orange Toxic mutant is not part of the target.
+**What each feature looks like (zoomed 2026-12-06). It is NOT a feathered bird: the Wookieepedia word "feathering" names membrane sheets, not bird feathers.**
+- **Head and beak:** a long head with long grooved, pale-and-dark striped jaws. The beak ENDS in a big swollen dark-brown bulb, wider than the beak behind it, that hooks down and finishes in a small upturned point (a ladle or club shape). This bulb is the front of the face. It is not a crest on the back of the head.
+- **Eye:** small, pale blue-green with a yellow rim, standing up on a raised bump on top of the back of the skull.
+- **Throat:** a big rounded yellow-orange pouch under the back of the jaw.
+- **Arms:** the wings are thick muscular arms, with a bulging shoulder, upper arm and forearm of wrinkled skin along the whole leading edge.
+- **Wings:** bat-like smooth blue membrane hanging from the arm, with faint long creases and a broad cream-white rim round the trailing edge; four or five separate hooked grey-brown claws stand along the leading edge.
+- **Tail:** one very long broad flat sheet of blue membrane, stiffened by ONE hard pale spine down the middle of its whole length. It ends in a deep V-shaped notch; the two points draw out into long thin ends, each finishing in a small gold-rimmed diamond.
+- **The "feathers":** only a few thin gold stalks (tentacles) along the sides of the tail, each ending in a flat diamond-shaped sheet of membrane: pale blue, dark blue centre line, gold rim.
 
 ## Must show
-*Rewritten 2026-10-09 to the canon_check leniency lesson (`Transient/canon_check_leniency_2026-10-09.md`): body plan, colour layout and a negative, each checkable on a 256px sprite. Grounded in the field-guide plate per the `## ruling` below (owner ruling 2026-09-14: "Follow #3 closely."), the Battlefront II painting, and the owner ruling 2026-10-08 in the visual brief.*
-- [ ] BODY PLAN: a real bird with real feather structure: a long S-curved neck, an elongated hooked beak/skull with a crest at the back of the head, long wings with claws, foldable close to the body, and very long trailing tail feathers — as in the field-guide plate (owner ruling 2026-09-14: "Follow #3 closely.")
-- [ ] COLOUR LAYOUT: peacock/slate-blue wing and tail plumage with pale edging — not drab, tan, grey or reddish-orange; a yellow/gold patch at the head or throat; tail feathers edged pale gold/olive; dark crest at the back of the head
-- [ ] Very long trailing tail feathers with pale gold edging
-- [ ] Strong hooked, nut-cracking beak
-- [ ] Realistic rendering: natural layered feather texture and lighting, no outlines, no cartoon shading (owner ruling 2026-10-08: "That's realistic, not these cartoon versions you keep using.")
-- [ ] NEGATIVE: not the red-orange "Toxic peko-peko" mutant, not the untextured grey 3D model colour, not a drab or reptilian-brown creature
+*Rewritten 2026-12-06 to the owner's words at the round 1 redraw (below), against a zoom of the field-guide plate.*
+- [ ] BEAK: long grooved jaws ending in a big swollen dark-brown bulb that hooks down with a small upturned point; no crest on the back of the head
+- [ ] ARMS: the wings are carried by thick muscular arms along the leading edge
+- [ ] WINGS: bat-like smooth membrane (no feathers) with several separate hooked claws along the leading edge and a cream-white rim
+- [ ] TAIL: a long broad sheet of membrane with one hard spine down its whole length, ending in a V-shaped notch
+- [ ] "FEATHERS": only a few protrusions along the tail, each a flat diamond-shaped membrane sheet on the end of a thin gold-rimmed tentacle stalk
+- [ ] Small eye raised on a bump on top of the head; yellow-orange throat pouch
+- [ ] COLOUR LAYOUT: peacock/slate-blue skin and membrane, cream wing rim, gold stalks and diamond rims, dark-brown beak bulb
+- [ ] Realistic painted rendering: natural leathery membrane texture and lighting, no outlines, no cartoon shading (owner ruling 2026-10-08: "That's realistic, not these cartoon versions you keep using.")
+- [ ] NEGATIVE: not a feathered bird (no layered feathers, no peacock feathers, no hair-like crest, no bird beak); not the red-orange "Toxic peko-peko" mutant; not the grey 3D model colour
 
 ## Engine limits
 none known
@@ -83,3 +93,6 @@ none known
 **RULED** (owner, 2026-09-14, review sheet): `wookieepedia_fieldguide.jpg`
 
 > "Follow #3 closely."
+
+**RULED** (owner, 2026-12-06, at the round 1 redraw pick images):
+> "The PekoPeko lost all of its distinctive features. The strangely shaped beak. The plumed tail with a V shaped notch. The bat-like wings with multiple claws along its length. It was forced to become a feathered bird, but it only has a few "feather" like protrusions along the length of an otherwise membranous "tail"-like sheet with a hard spine down the whole length. Try again. Really zoom in on the head, muscular arms, in the canon and write acceptance passes based on these alien features. And look at the "feathers" as they really aren't... they're more like membranous sheets on the ends of tentacles."

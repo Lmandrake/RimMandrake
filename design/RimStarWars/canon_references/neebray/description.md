@@ -54,7 +54,9 @@ Neebray are a species of large winged creatures seen across the galaxy in variou
 *Rewritten 2026-10-09 to the canon_check leniency lesson (`Transient/canon_check_leniency_2026-10-09.md`): body plan, colour layout and a negative, each checkable on a 256px sprite. Grounded in the two adult images and the sourced text (the baby render `canon_1` was deleted 2026-10-17, so the baby items rest on text), as described in the visual brief, and the owner ruling in the brief. The ground/Tatooine creature is the BABY form.*
 - [ ] BODY PLAN (baby): a bird-sized, limbless body that is proportionally much bigger relative to its wings than an adult's; two large partially translucent wings on the sides plus two significantly smaller tail-fin wings at the rear; no legs or arms at all
 - [ ] COLOUR LAYOUT: a solid body colour (e.g. red, light-orange, light-blue or pink/purple) with a slightly to much lighter belly; wings translucent in a contrasting or matching tint (e.g. light-blue, beige, pink)
-- [ ] Head: a large mouth with a red tongue and sharp teeth, and a cluster of large eyes (canon text: six)
+- [ ] Head: a large mouth with sharp teeth and a cluster of large YELLOW eyes (canon text: six; owner 2026-12-06: more yellow)
+- [ ] MOUTH INSIDE: an inverted red tongue that hangs from the ROOF of the mouth, runs forward from the throat and ends in a flat blunt notched tip; the floor of the mouth has no tongue
+- [ ] TENTACLE: one thin tapering tentacle that slopes backwards from the jaw (the `canon_2` picture; owner 2026-12-06, shown on the game creature although canon text gives infants only a stub)
 - [ ] Adult form (if used): a huge flattened manta shape with very wide wings, a deep head with a gaping toothed mouth and red inner mouth, a small cluster of eyes on the brow, and one long tendril under the jaw (canon page; a stub on infants)
 - [ ] Realistic rendering: natural wet amphibian skin and translucent fin-membrane texture and lighting, no outlines, no cartoon shading (owner ruling 2026-10-08: "That's realistic, not these cartoon versions you keep using.")
 - [ ] NEGATIVE: not a bird or bat (no legs, no feathers, no furred body), not a mynock (no clinging limbs), not a flat ray for the baby form, not opaque solid wings
@@ -76,3 +78,11 @@ not yet assessed
 > "remove canon_1.webp"
 
 Deleted `neebray/wookieepedia_canon_1.webp`; baby form re-grounded on sourced text.
+
+**RULED** (owner, 2026-12-06, at the round 1 redraw pick images):
+> "Neebray: much better, wish the eyes were more yellow though. [...] The mouth on the inside should have the strange inverted tongue feature shown in the canon and the backwards-sloping tentacle."
+
+Zoom of `wookieepedia_canon_2.webp` (2026-12-06): the tongue is rooted high at the back, under the upper jaw; it runs
+forward between the jaws and ends in a flat, squared tip split into short prongs with dark gaps. The floor of the lower
+jaw holds only teeth and a dark ribbed throat. A thin curved tapering whip hangs inside the open mouth and sweeps down
+and back; under the chin a flat tendril with a small membrane also sweeps backwards.
