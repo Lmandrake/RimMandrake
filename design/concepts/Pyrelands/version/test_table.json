@@ -2376,6 +2376,20 @@
     ],
     "by": "testq_blocks.py"
    }
+  },
+  "T_FRONT_ACROSS_WIND_OFFLINE": {
+   "id": "T_FRONT_ACROSS_WIND_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_front_across_wind.py",
+   "observes": "the shipped `float angle = ...;` of PyrelandsFireFront.IgniteLine, compiled with Kernel/RM_BurnKernel.cs against a WindSample in Ignition's convention (0 = +x, counter-clockwise) at every 5 degrees: the 24-cell FrontLine lies across the wind (|cos| <= 0.2). Red first on the 0.3.0 build (60 of 72 bearings off, the line ALONG the wind at the Pyrelands' prevailing bearing 0): blind cycle 1 of 0.3.0, fault PYRELANDS_FIX_FRONT_LINE_READS_IGNITION_BEARING_AS_COMPASS",
+   "reads": [
+    "src/RimMandrake/Pyrelands/Source/PyrelandsFireFront.cs",
+    "src/RimMandrake/Pyrelands/Source/Kernel/RM_BurnKernel.cs"
+   ],
+   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_front_across_wind.py",
+   "built_in_stage": "4-5",
+   "for_bar": "inv_burn_line_fire_clock"
   }
  },
  "bars": [
@@ -2927,7 +2941,8 @@
    "supports": [
     "T_BURN_ECOLOGY",
     "sc_fire_dusts_ash",
-    "T_BURN_COST"
+    "T_BURN_COST",
+    "T_FRONT_ACROSS_WIND_OFFLINE"
    ],
    "held": [],
    "offline_decides": [
@@ -3280,7 +3295,8 @@
     "T_BURN_LANES",
     "T_BURN_ECOLOGY",
     "sc_burn_line_walks",
-    "sc_fire_walks_with_wind"
+    "sc_fire_walks_with_wind",
+    "T_FRONT_ACROSS_WIND_OFFLINE"
    ],
    "held": [
     "OWNER.jsonl#OWNER:1795722774284846701",
@@ -3437,7 +3453,9 @@
     "T_BURN_UPWIND_FIXTURE_OFFLINE",
     "sc_burn_comes_from_upwind"
    ],
-   "supports": [],
+   "supports": [
+    "T_FRONT_ACROSS_WIND_OFFLINE"
+   ],
    "held": [
     "OWNER.jsonl#OWNER:1796542563365057517"
    ],

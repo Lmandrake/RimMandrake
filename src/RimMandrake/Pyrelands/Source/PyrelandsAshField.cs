@@ -611,6 +611,8 @@ namespace RimMandrake.Pyrelands
 
         private static float clearWeightXml = -1f;
         private static float smokeWeightXml = -1f;
+        private static readonly Dictionary<WeatherDef, float> skyWeightXml = new Dictionary<WeatherDef, float>();
+        private static readonly string[] ThreeSkyDefNames = { "RM_FE_Weather_AshFall", "RM_FE_Weather_Cinderfall", RM_FireEcoKernel.BlackRainDefName };
         private static bool? lastWeatherGate;
 
         internal static void RefreshWeatherIfGateChanged()
@@ -673,6 +675,22 @@ namespace RimMandrake.Pyrelands
                         r.commonality = RM_FireEcoKernel.SmokeTableWeight(smokeWeightXml, RM_PyrelandsSettings.smokeWeatherEnabled, gateOn,
                             RM_PyrelandsSettings.smokeWeatherFrequency);
                         lastWeatherGate = gateOn;
+                    }
+                }
+                // bar mechanics_switch_plain_no_biome ("the three weathers"): ash fall, cinderfall and black rain keep their XML weight,
+                // 0 with their switch off. Their own switch only: "Mod enabled" off leaves the biome's skies as they were.
+                if (biome != null)
+                {
+                    foreach (string skyName in ThreeSkyDefNames)
+                    {
+                        WeatherDef sky = DefDatabase<WeatherDef>.GetNamedSilentFail(skyName);
+                        if (sky == null) continue;
+                        foreach (WeatherCommonalityRecord r in biome.baseWeatherCommonalities)
+                        {
+                            if (r.weather != sky) continue;
+                            if (!skyWeightXml.ContainsKey(sky)) skyWeightXml[sky] = r.commonality;
+                            r.commonality = RM_PyrelandsSettings.threeSkiesEnabled ? skyWeightXml[sky] : 0f;
+                        }
                     }
                 }
                 if (drift != null)

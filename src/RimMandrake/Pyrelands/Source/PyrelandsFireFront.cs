@@ -445,9 +445,11 @@ namespace RimMandrake.Pyrelands
 
             // A bearing for the LINE itself. Where the wind carries fire the line lies across the wind, so it walks abreast;
             // with that off, any bearing, and vanilla's own spread takes it wherever it goes.
+            // FrontLine and AcrossWind read a compass angle (0 = +z, clockwise); Ignition's BearingDegrees reads 0 = +x,
+            // counter-clockwise. The wind's vector carries no convention: its compass angle is atan2(x, z).
             WindSample w = PyrelandsIgnitionBridge.WeatherWind(map);
             float angle = !w.IsCalm && w.Strength > 0.0
-                ? RM_BurnKernel.AcrossWind((float)w.BearingDegrees)
+                ? RM_BurnKernel.AcrossWind(Mathf.Repeat(Mathf.Atan2((float)w.Vx, (float)w.Vy) * Mathf.Rad2Deg, 360f))
                 : Rand.Range(0f, 360f);
 
             RM_BurnKernel.FrontLine(angle, width, out int[] offX, out int[] offZ);

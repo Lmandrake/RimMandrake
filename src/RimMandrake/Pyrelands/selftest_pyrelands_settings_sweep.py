@@ -116,7 +116,8 @@ SWITCH_GUARDS = []
 JOB_GUARDS = [("JobDriver_RUT_FireHawkCarryEmber.cs", "JobDriver_RUT_FireHawkCarryEmber", "fireHawkSpreadEnabled"),
               ("RM_JobDriver_Burrow.cs", "RM_JobDriver_Burrow", "burrowOnFireEnabled")]
 # A switch "Mod enabled" does not stop, and the words its tooltip names it by.
-MASTER_LEAVES = {"sandShovelEnabled": "sand shovelling", "furnaceBeastGiant": "giant furnace-beast", "ullaiEnabled": "ullai spawning"}
+# threeSkiesEnabled: blind cycle 1 of 0.3.0 added the three weathers' plain switch; its own switch only, "Mod enabled" leaves the skies.
+MASTER_LEAVES = {"threeSkiesEnabled": "ash fall, cinderfall and black rain", "sandShovelEnabled": "sand shovelling", "furnaceBeastGiant": "giant furnace-beast", "ullaiEnabled": "ullai spawning"}
 
 
 def _block(s, start):
@@ -533,7 +534,7 @@ MUTANTS = [
      "if (RM_FireEcoKernel.FruitLandingLegal("),
     ("fruit scan drops burned neighbours", S + "FireEcologyHook.cs", "i < RM_FireEcoKernel.FruitSpotDx.Length", "i < 1"),
     ("fruit loses history with bonus off", S + "FireEcologyHook.cs", "ash?.StampFruitBurn(pos, Find.TickManager.TicksGame);", "{ }"),
-    ("fire clock reads as Tribes-only", "Source/RM_PyrelandsMod.cs", "Fire clock (the biome's fire fronts, flame",
+    ("fire clock reads as Tribes-only", "Source/RM_PyrelandsMod.cs", "Fire clock (fire fronts, flame",
      "Fire clock (flame"),
     ("Scribe default flipped", S + SETTINGS, 'Look(ref burnLineEnabled, "burnLineEnabled", true)', 'Look(ref burnLineEnabled, "burnLineEnabled", false)'),
     ("initializer flipped", S + SETTINGS, "public static bool burnLineEnabled = true;", "public static bool burnLineEnabled = false;"),

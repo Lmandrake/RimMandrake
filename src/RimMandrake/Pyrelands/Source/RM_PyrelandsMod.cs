@@ -63,6 +63,9 @@ namespace RimMandrake.Pyrelands
         public static bool smokeWeatherEnabled = true;
         public const float SmokeWeatherFrequencyDefault = 1f; // the literal the settings sweep parses: 1 = the shipped weight
         public static float smokeWeatherFrequency = SmokeWeatherFrequencyDefault;
+        // bar mechanics_switch_plain_no_biome ("the three weathers"): ash fall, cinderfall and black rain on the weather rolls. Off:
+        // AshFieldFertilityPatches.ApplySettings writes their biome-table weight 0. Its own switch only, like sand shovelling.
+        public static bool threeSkiesEnabled = true;
 
         // Ships OFF, labelled unsupported (owner card 2026-11-13: "ship biomeGenerationEnabled OFF, labelled
         // unsupported"): players receive the frozen world and never generate one, so this switch is untested.
@@ -174,6 +177,7 @@ namespace RimMandrake.Pyrelands
             Scribe_Values.Look(ref blackRainDousingEnabled, "blackRainDousingEnabled", true);
             Scribe_Values.Look(ref blackRainDousing, "blackRainDousing", BlackRainDousingDefault);
             Scribe_Values.Look(ref smokeWeatherEnabled, "smokeWeatherEnabled", true);
+            Scribe_Values.Look(ref threeSkiesEnabled, "threeSkiesEnabled", true);
             Scribe_Values.Look(ref smokeWeatherFrequency, "smokeWeatherFrequency", SmokeWeatherFrequencyDefault);
             Scribe_Values.Look(ref ambientAshEnabled, "ambientAshEnabled", true);
             Scribe_Values.Look(ref ambientAshShare, "ambientAshShare", 1f);
@@ -198,7 +202,7 @@ namespace RimMandrake.Pyrelands
             .Declare("burrowOnFireEnabled", "burrowDomeOnHeatHit")
             .Declare("ullaiEnabled", "ullaiHerdSizeMultiplier")
             .Declare("sandShovelEnabled", "sandShovelYieldMultiplier")
-            .Independent("ashDryFertility", "wildPlantRegrowDaysOverride", "biomeGenerationEnabled", "furnaceBeastGiant")
+            .Independent("ashDryFertility", "wildPlantRegrowDaysOverride", "biomeGenerationEnabled", "furnaceBeastGiant", "threeSkiesEnabled")
             .Name("pyrelandsEnabled", "Mod enabled")
             .Name("scorchFruitEnabled", "Fire seeds scorch-fruit")
             .Name("ashWaterFertilityEnabled", "Water makes deep ash fertile")
@@ -207,7 +211,8 @@ namespace RimMandrake.Pyrelands
             .Name("ullaiEnabled", "Ullai herds")
             .Name("sandShovelEnabled", "Shovel sand")
             .Name("herdThirstEnabled", "Herds reach the water one at a time")
-            .Name("smokeWeatherEnabled", "Choking smoke comes as its own weather");
+            .Name("smokeWeatherEnabled", "Choking smoke comes as its own weather")
+            .Name("threeSkiesEnabled", "Ash fall, cinderfall and black rain come as weathers");
 
         private static object GetField(string n) => typeof(RM_PyrelandsSettings).GetField(n, BindingFlags.Public | BindingFlags.Static)?.GetValue(null);
         private static void SetField(string n, object v) => typeof(RM_PyrelandsSettings).GetField(n, BindingFlags.Public | BindingFlags.Static)?.SetValue(null, v);
@@ -291,7 +296,7 @@ namespace RimMandrake.Pyrelands
     list.CheckboxLabeled("Mod enabled", ref pyrelandsEnabled,
                     "Off: RM_Pyrelands still loads and can still be assigned to a tile, but every "
                   + "mechanic below stops mattering (their own toggles still apply if this is back "
-                  + "on). Not gated by it, only by their own switches: sand shovelling and the restart-time switches (giant furnace-beast, ullai spawning and herd size). Biome tile placement has its own separate switch, further down. "
+                  + "on). Not gated by it, only by their own switches: sand shovelling, ash fall, cinderfall and black rain, and the restart-time switches (giant furnace-beast, ullai spawning and herd size). Biome tile placement has its own separate switch, further down. "
                   + "Fire spread, wind, loose ash, smoke harm, fire sense and the firefoam sprayer are controlled in Ignition's Mod Settings. "
                   + "Each mechanic runs on any map where its own conditions hold (a fire, natural ground that can burn, an animal of the fire cast), "
                   + "never by the map's biome. What only the Pyrelands brings (its standing burn and fire fronts, its black rain, its own animals alone arriving) comes from the biome itself.");
@@ -350,7 +355,7 @@ namespace RimMandrake.Pyrelands
                 list.GapLine();
             }
 
-            if (Group(list, "Ash field", RimMandrake.Shared.SettingScope.Now, new[] { "ashWaterFertilityEnabled", "ashDryFertility", "ashWateredFertility", "ashNaturalWaterRadius", "blackRainWaterHours", "freshBurnBonusEnabled", "freshBurnBonus", "freshBurnDays", "ambientAshEnabled", "ambientAshShare", "ambientAshHeavy" }))
+            if (Group(list, "Ash field", RimMandrake.Shared.SettingScope.Now, new[] { "ashWaterFertilityEnabled", "ashDryFertility", "ashWateredFertility", "ashNaturalWaterRadius", "blackRainWaterHours", "freshBurnBonusEnabled", "freshBurnBonus", "freshBurnDays", "ambientAshEnabled", "ambientAshShare", "ambientAshHeavy", "threeSkiesEnabled" }))
             {
                 list.Label("Deep ash is the Pyrelands' ordinary ground. Dry it feeds little; watered it grows almost anything; a fresh burn "
                   + "feeds it for a few days (capped at 200% total fertility). Hover a deep-ash cell to see \"watered\" and \"fresh burn\".");
@@ -388,6 +393,12 @@ namespace RimMandrake.Pyrelands
                     freshBurnDays = list.Slider(freshBurnDays, 1f, 20f);
                 }
                 }
+                list.Gap();
+                list.CheckboxLabeled("Ash fall, cinderfall and black rain come as weathers", ref threeSkiesEnabled,
+                    "Shipped default: ON. Ash fall (grey storms that lay ash), cinderfall (glowing cinders and lightning) and black rain "
+                  + "(which puts fires out) come in the normal weather rolls of a map whose weather table holds them. Off: none of the "
+                  + "three is rolled; an ordinary rain that an event forces still falls black where the rain falls black. Applies to the "
+                  + "next weather change.");
                 list.Gap();
                 using (Dependent(list, "ambientAshEnabled", "ambientAshShare", "ambientAshHeavy"))
                 {
@@ -477,7 +488,7 @@ namespace RimMandrake.Pyrelands
                            + (PyrelandsTuning.FurnaceWarmthMaxC * furnaceWarmthStrength).ToString("0") + " C at the beast)");
                 furnaceWarmthStrength = list.Slider(furnaceWarmthStrength, 0f, 2f);
                 }
-                list.CheckboxLabeled("Fire clock (the biome's fire fronts, flame harvest, fire raid, fire rite)",
+                list.CheckboxLabeled("Fire clock (fire fronts, flame harvest, fire raid, fire rite)",
                     ref fireClockEnabled,
                     "The Pyrelands' own fire fronts: the burn a new map opens with and the fronts that start on a "
                   + "schedule after it, and the Deep Desert Tribes' incidents that answer the burn. Off: no fire front "

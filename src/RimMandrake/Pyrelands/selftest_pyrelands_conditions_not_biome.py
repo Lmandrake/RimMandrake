@@ -44,6 +44,19 @@ SWITCHES = [
     ("fire ecology: scorch-fruit (code 4)", "FireEcologyHook.cs", "scorchFruitEnabled"),
     ("herd thirst (code 7)", "PyrelandsHerdThirst.cs", "herdThirstEnabled"),
     ("the mod (code 10)", "PyrelandsMechanicsGate.cs", "pyrelandsEnabled"),
+    # The rest of the bar's own list (record.json mechanics_switch_plain_no_biome, 0.3.0): "fire clock and Burn, standing burn,
+    # scorch-fruit, the three weathers, ambient ash, watered fertility, fresh-burn bonus, animal behaviours, sand shovel, scorched
+    # ruins". Blind cycle 1 of 0.3.0: the list above held five of them, so a missing switch for the three weathers stayed green.
+    ("fire clock and Burn (bar list)", "PyrelandsFireFront.cs", "fireClockEnabled"),
+    ("the three weathers: ash fall, cinderfall, black rain (bar list)", "PyrelandsAshField.cs", "threeSkiesEnabled"),
+    ("ambient ash (bar list)", "PyrelandsAshField.cs", "ambientAshEnabled"),
+    ("watered fertility (bar list)", "PyrelandsAshField.cs", "ashWaterFertilityEnabled"),
+    ("fresh-burn bonus (bar list)", "FireEcologyHook.cs", "freshBurnBonusEnabled"),
+    ("fire-hawk ember carrying (animal behaviours)", "JobGiver_RUT_FireHawkCarryEmber.cs", "fireHawkSpreadEnabled"),
+    ("furnace-beast thermal circuit (animal behaviours)", "CompFurnaceWarmthAura.cs", "furnaceThermalEnabled"),
+    ("ullai herds (animal behaviours)", "RM_PyrelandsGiants.cs", "ullaiEnabled"),
+    ("sand shovel (bar list)", "RM_TerrainDig.cs", "sandShovelEnabled"),
+    ("scorched ruins (bar list)", "FireEcologyHook.cs", "scorchedRuinsEnabled"),
 ]
 # Files listed in the 2026-11-21 conversion list that were retired in Pyrelands 0.3.0 when their mechanics moved to Ignition.
 RETIRED_TO_IGNITION = {
@@ -246,6 +259,11 @@ MUTANTS = [
     ("the traits patch drops the standing burn", None, "<standingBurn>true</standingBurn>",
      "<standingBurn>false</standingBurn>", "patch"),
     ("the traits patch drops the native fire plants", None, "<nativeFirePlants>true</nativeFirePlants>", "", "patch"),
+    ("no switch for the three weathers (blind cycle 1 of 0.3.0)", SETTINGS, "public static bool threeSkiesEnabled = true;",
+     "", "cs"),
+    ("the three weathers' switch never read", "PyrelandsAshField.cs", "RM_PyrelandsSettings.threeSkiesEnabled", "true", "cs"),
+    ("the fire clock's label names the biome", SETTINGS, 'list.CheckboxLabeled("Fire clock (fire fronts,',
+     'list.CheckboxLabeled("Fire clock (the biome\'s fire fronts,', "cs"),
     ("the fire's fruit roll no longer reads the biome's plant data", "FireEcologyHook.cs",
      "usable && RM_PyrelandsBiomeTraits.NativeFirePlants(map.Biome)", "usable", "cs"),
 ]
