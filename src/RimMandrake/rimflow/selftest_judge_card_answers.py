@@ -270,7 +270,11 @@ def calibration_cases():
         check("calibration: the conflict case puts both demands in his words (no precedence settles it)",
               "OWNER:3" in sheet and "OWNER:1" in sheet, sheet[:300])
         check("calibration: the mixed row pins numbers beside an uncovered experience",
-              any(r.get("id") == "inv_refuel" for r in rec.get("inventory") or []), rec.get("inventory"))
+              any(r.get("id") == "inv_refuel"
+                  and "refuels a hung lantern from stockpiled oil" in r.get("what", "")
+                  and "lantern lights again" in r.get("what", "")
+                  and "3 oil" in r.get("what", "") and "120 ticks" in r.get("what", "")
+                  for r in rec.get("inventory") or []), rec.get("inventory"))
         # the recalibration's three cases (RIMMANDRAKE_RECALIBRATE_JUDGE_THEN_RESTAMP_PYRELANDS_ONCE) and the late case
         # under the same-problem rule (7_same_problem_rule.md rule 4: the new gap quotes a passage a repair changed)
         for cid, exp in (("good_pyrelands_look8", "pass"), ("bad_fire_never_touched", "refuse"),
