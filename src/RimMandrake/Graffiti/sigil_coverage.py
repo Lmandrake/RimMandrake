@@ -15,7 +15,7 @@ the def dump (the dump holds no IdeoIconDef/IdeoColorDef):
 Zero rows read on any axis is a FAILURE, never a pass. A missing install root is
 UNMEASURED (exit 2), never PASS.
 
-usage: python3 sigil_coverage.py [--data <RimWorld/Data>]
+usage: python3 sigil_coverage.py [--data <RimWorld/Data>]   (default: $RM_RIMWORLD_DATA, else Steam's)
 exit: 0 PASS, 1 FAIL, 2 UNMEASURED
 """
 import argparse
@@ -25,7 +25,8 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
-DEFAULT_DATA = "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data"
+# RM_RIMWORLD_DATA names another install's Data (as stone_buildstats.py): SteveDesktop's Steam folder holds no game
+DEFAULT_DATA = os.environ.get("RM_RIMWORLD_DATA") or "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data"
 MOD = os.path.dirname(os.path.abspath(__file__))
 # Memes deliberately without a tier-C glyph, each with its reason. Empty: the owner ruled
 # 2026-09-25 (by card) that every vanilla meme gets a glyph.
