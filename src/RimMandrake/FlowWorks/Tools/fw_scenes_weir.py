@@ -164,7 +164,7 @@ def scene(look, d, kind="ew", P=128, foam=True, frame=0):
         """The white water at one wet cell, with RM_RiverMath.WeirFoamSuffix's end variant: _a where no foam lies on
         the image-left side (falling south: west; falling east: south), _b on the right, as DrawWhiteWater picks it."""
         end = "" if (lo and hi) else "_b" if lo else "_a" if hi else "_ab"
-        return Image.open(str(FOAM).replace(".png", end + ".png") % frame).convert("RGBA")
+        return Image.open(str(FOAM).replace(".png", end + ".png") % (frame % SPILL_FRAMES)).convert("RGBA")
     fs = FOAM_START.get(look, FOAM_START_DEFAULT)
     if kind == "ew":
         z0 = 2
