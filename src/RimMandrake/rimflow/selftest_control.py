@@ -3320,10 +3320,19 @@ def t_show_on_stevedesktop_reads_archmagis_copy():
         doc["sent_at"] = now - 86400
         with open(copy, "w") as f:
             json.dump(doc, f)
-        out = "\n".join(C.show())
-        line = next((x for x in out.splitlines() if x.startswith("Cauldron ")), "")
-        check("ON" not in line.split("tick:")[0] and "UNMEASURED" in line,
-              "a stale copy: the mod's switch reads UNMEASURED, never ON", out)
+        def check_unmeasured(state):
+            out = "\n".join(C.show())
+            line = next((x for x in out.splitlines() if x.startswith("Cauldron ")), "")
+            switch = line.split("tick:")[0]
+            check("UNMEASURED" in switch and "ON" not in switch,
+                  "a %s copy: the mod's switch reads UNMEASURED, never ON" % state, out)
+
+        check_unmeasured("stale")
+        os.unlink(copy)
+        check_unmeasured("missing")
+        with open(copy, "w", encoding="utf-8") as f:
+            f.write("{not json")
+        check_unmeasured("malformed")
     finally:
         if old is None:
             os.environ.pop("RM_CONTROL_SNAPSHOT", None)
