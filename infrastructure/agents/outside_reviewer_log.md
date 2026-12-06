@@ -2424,3 +2424,10 @@ Outcome: CLEAN
 - what: Read `selftest_test_budgets.py` (888 lines) whole against `design/specs/2026-12-04-test-time-budgets/boundary.md` (21 of 21 promises covered by `boundary_check.py`). Ran `selftest_test_budgets.py`: all 30 tests passed (`OK: 0 failure(s)`, temp dir cleaned up in `finally`, no live state touched). Marked clean. Census now reads `RESULT: 0 left of 2178 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE selftest_test_budgets.py (upstream update)   Sat Dec  5 20:50:57 PST 2026
+- files: src/RimMandrake/Utils/selftest_test_budgets.py
+- result: CLEAN
+- what: Read updated `selftest_test_budgets.py` (892 lines, including the added non-repeat clear assertion in `t_tip_check_clears_its_alarm_on_green`) whole against `design/specs/2026-12-04-test-time-budgets/boundary.md` (21 of 21 promises covered). Verified `selftest_test_budgets.py` passes all 30 tests (`OK: 0 failure(s)`). Marked clean. Census now reads `RESULT: 0 left of 2178 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
