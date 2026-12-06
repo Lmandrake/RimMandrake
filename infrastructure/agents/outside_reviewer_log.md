@@ -2594,3 +2594,24 @@ Outcome: CLEAN
 - what: Read all five unread pipeline files whole against their boundary pages, code (`flier_body_stabilize.py` `_wing_envelopes`/`exported_body_equality`), and tests. Verified `boundary_check.py` covers 25 of 25 (`2026-11-20-launch-refusal-wait-and-deploy`) and 2 of 2 (`2026-12-06-flier-body-equality`); ran `selftest_launch_wait_and_deploy.py` (`0 failed`, including `t_a_fresh_staged_companion_is_installed_not_built`), `selftest_flier_body_stabilize.py` (`PASS`, including `t_a_near_wing_source_is_excused` and `t_a_body_edit_beside_a_near_wing_is_changed`), `selftest_shared_lists.py` (`ALL PASS`), and `control_settings.py census --step holds-and-pauses` (exit 0, valid `raid_pause.json`). Added one minor nit to `design/specs/2026-11-20-launch-refusal-wait-and-deploy/polish.md` for uncleaned `mkdtemp` folders. Marked all five files clean; census now reads `RESULT: 0 left of 2188 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+## DEF_AUDIT SWBestiary   Sat Dec  5 23:25:17 PST 2026
+- files: 244 XML files under src/RimStarWars/SWBestiary/ (re-audited at `82278d76b13a` after `6b5bdd759bf` fixed all 8 `MayRequire="Ludeon.RimWorld.Odysse"` typos)
+- result: AUDIT 0
+- what: Audited all 244 XML files of `SWBestiary` against `src/` and RimWorld `Data/`. Confirmed all 8 prior `MayRequire="Ludeon.RimWorld.Odysse"` typos are fixed; found 0 faults across all four checks (`animal-density`, `mayrequire-top-level`, `xpath-matches-nothing`, `undeclared-defname`), `validate_patch.py` 0 errors across 9 patch files, and 1 `could not look` (`Waterline_Lane1.xml` third-party `DA_LeviathanCrab` inside `PatchOperationConditional`, no `small_list.json`).
+- landed: branch outside-review/DEF_AUDIT_SWBestiary (3fe408456c4)
+- machine: nothing
+
+## DEF_AUDIT LanternDeeps   Sat Dec  5 23:27:22 PST 2026
+- files: 47 XML files under src/RimMandrake/LanternDeeps/ (re-audited at `82278d76b13a` after `Defs/Fauna/RM_LanternDeeps_Fauna_ThingDefs_Races.xml` update)
+- result: AUDIT 0
+- what: Audited all 47 XML files of `LanternDeeps` against `src/` and RimWorld `Data/`. Found 0 faults across all four checks (`animal-density`: `RM_LanternDeeps` sets `animalDensity` = `2.5`; `mayrequire-top-level`: 0; `xpath-matches-nothing`: `validate_patch.py` 0 errors across 7 patch files; `undeclared-defname`: 0), and 2 `could not look` (`RM_LanternDeepEvictCrystalFauna.xml` and `RM_LanternstoneFictionRename.xml` targeting third-party `Biomes! Caverns` inside `PatchOperationFindMod`, no `small_list.json`).
+- landed: branch outside-review/DEF_AUDIT_LanternDeeps (91e46f182e8)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE selftest_launch_wait_and_deploy.py (upstream update)   Sat Dec  5 23:28:13 PST 2026
+- files: src/RimMandrake/rimflow/selftest_launch_wait_and_deploy.py
+- result: CLEAN
+- what: Read updated `selftest_launch_wait_and_deploy.py` (850 lines, including `StagedInstallGame` DLL-at-stop/launch timing check and failed-fallback staged-verdict check in `t_a_fresh_staged_companion_is_installed_not_built`) whole against `design/specs/2026-11-20-launch-refusal-wait-and-deploy/boundary.md` (`boundary_check.py` 25 of 25). Ran `selftest_launch_wait_and_deploy.py`: `0 failed`. Marked clean; census now reads `RESULT: 0 left of 2188 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
