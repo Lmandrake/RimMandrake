@@ -47,6 +47,10 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_blind_o
 - **the-brief-names-the-scope.** The blind brief lists each bar in scope with its reason, names the bars out of scope
   as not challenged in this round, and asks lane 1, the reruns, the planted faults and the Exit block for the bars in
   scope only.
+- **the-brief-of-a-homed-mod-names-its-code-in-its-homes.** For a mod built inside other mods' folders
+  (`design/concepts/<Mod>/code_home.json`), the blind brief names the mod's kernels, settings and defs in its homes
+  (each home's `only`, or its whole folder) and no other file of those folders (item
+  `RIMMANDRAKE_READ_HOMED_MOD_IN_JUDGE_ROOM_DEPLOY`).
 - **no-second-round-opens-on-its-own.** After the round of a version has a record, a move into the blind challenge that
   would open a second round is refused (clause `one_round`) unless `--conductor-decision` names the Conductor's call.
   The Dispatch step launches at most one automatic round per visit (`blind_auto_cycles_per_visit` 1).

@@ -345,6 +345,10 @@ def _src_dir(root, name):
 
 
 def _mod_src_dir(root, mod):
+    """The mod's source folder: a composed entry's source, the first home that code_home.json names (a mod built inside
+    other mods' folders; _mod_src_rels names all of its code), else src/<tier>/<Mod>."""
+    if RR.code_homes(mod, root):
+        return os.path.join(root, *RR.mod_root(mod, root).split("/"))
     state, e, _ = _composed_entry(root, mod)
     name = (e.get("source") or e.get("key") or mod) if state == "entry" else mod
     return _src_dir(root, name)
@@ -414,9 +418,49 @@ def _mod_folder(root, mod, mods_dir):
     return pid, deployed_folder(mods_dir, pid, mod)
 
 
+def member_folder(root, name, mods_dir):
+    """-> (packageId that carries source folder `name`, the game's folder of it, member): a member composed into Baroque
+    Biomes is read at <Biomes folder>/<its dest_rel> (Biomes/<key>, or Biomes/_Kits/<key> for an engine), member True;
+    any other mod at its own folder (_mod_folder), member False. (None, None, None) when Biomes.compose.json cannot be
+    read: composed or not is unknown."""
+    state, e, man = _composed_entry(root, name)
+    if state == "unreadable":
+        return None, None, None
+    if state != "entry":
+        pid, folder = _mod_folder(root, name, mods_dir)
+        return pid, folder, False
+    sys.path.insert(0, UTILS) if UTILS not in sys.path else None
+    import biomes_compose
+    try:
+        pid, target, dest = norm_pid(man["about"]["packageId"]), man.get("target") or "", biomes_compose.dest_rel(e)
+    except (KeyError, TypeError, AttributeError):
+        return None, None, None
+    top = deployed_folder(mods_dir, pid, target)
+    return pid, (os.path.join(top, *dest.split("/")) if top else None), True
+
+
+def home_folders(root, mod, mods_dir):
+    """-> for a mod built inside other mods' folders (design/concepts/<Mod>/code_home.json), one row per home:
+    {"folder", "only", "pid", "deployed", "member"} (member_folder of the home's folder name); None for a mod that names
+    no homes (item RIMMANDRAKE_READ_HOMED_MOD_IN_JUDGE_ROOM_DEPLOY)."""
+    homes = RR.code_homes(mod, root)
+    if not homes:
+        return None
+    out = []
+    for h in homes:
+        pid, dep, member = member_folder(root, h["folder"].rstrip("/").rsplit("/", 1)[-1], mods_dir)
+        out.append(dict(h, pid=pid, deployed=dep, member=member))
+    return out
+
+
+def _mod_src_rels(root, mod):
+    """The repo paths that are the mod's source: each home's `only` or folder (code_home.json), else its one folder."""
+    return RR.mod_scopes(mod, root) if RR.code_homes(mod, root) else [_mod_src_rel(root, mod)]
+
+
 def source_sha(root, mod):
     try:
-        r = own_cgroup.run(["git", "-C", root, "log", "-1", "--format=%h", "--", _mod_src_rel(root, mod)],
+        r = own_cgroup.run(["git", "-C", root, "log", "-1", "--format=%h", "--"] + _mod_src_rels(root, mod),
                            capture_output=True, text=True, timeout=60)
         return r.stdout.strip() or None
     except (OSError, subprocess.SubprocessError):

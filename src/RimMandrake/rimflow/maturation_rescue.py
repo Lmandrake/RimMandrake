@@ -273,15 +273,17 @@ def _template(line):
 
 def read_nudges(root, mod, since, until=None, runner=subprocess.run):
     """C2's reading -> [{file, line, slot, old, new, sha, at}] oldest first: one row per numeric literal that a commit
-    changed on a line whose text is otherwise the same, in the mod's source (.cs .py .xml) since `since`."""
-    src = "src/RimMandrake/%s" % mod
-    if not os.path.isdir(os.path.join(root, src)):
+    changed on a line whose text is otherwise the same, in the mod's source (.cs .py .xml) since `since`: its folder, or
+    for a mod built inside other mods' folders its own paths there (code_home.json, rerun_relation.mod_scopes)."""
+    import rerun_relation as RR
+    src = RR.mod_scopes(mod, root)        # a home's `only` path keeps its history after the file is gone
+    if not RR.code_homes(mod, root) and not os.path.isdir(os.path.join(root, src[0])):
         return []
     args = ["log", "--reverse", "-p", "--unified=0", "--no-renames", "--format=@@C %H %ct",
             "--since=%d" % int(since)]
     if until is not None:
         args.append("--until=%d" % int(until))
-    out = _git(root, args + ["--", src], runner)
+    out = _git(root, args + ["--"] + src, runner)
     rows, sha, at, path, minus, plus = [], None, None, None, [], []
 
     def flush():

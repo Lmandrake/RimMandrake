@@ -4664,30 +4664,44 @@ def void_judge_run(mod, vid, n):
     return RV.voided_cycle_run((st.get("mods") or {}).get(mod), vid, n)
 
 
-def _src_dir(root, mod):
-    d = os.path.join(root, "src", "RimMandrake", mod)
-    return "src/RimMandrake/%s" % mod if os.path.isdir(d) else None
+def _src_dirs(root, mod):
+    """-> the repo paths of the mod's own source that exist: src/RimMandrake/<Mod>, or for a mod built inside other mods'
+    folders each home's `only` paths or whole folder (design/concepts/<Mod>/code_home.json, rerun_relation.mod_scopes;
+    item RIMMANDRAKE_READ_HOMED_MOD_IN_JUDGE_ROOM_DEPLOY). [] when there is none."""
+    import rerun_relation as RR
+    return [p for p in RR.mod_scopes(mod, root) if os.path.exists(os.path.join(root, p))]
 
 
-def _globbed(root, sdir, rx, limit=None):
-    """Files under sdir whose name matches rx, SelfTest folders left out, as repo paths."""
+def _in_scopes(rel, sdirs):
+    return any(rel == s or rel.startswith(s + "/") for s in sdirs)
+
+
+def _globbed(root, sdirs, rx, limit=None):
+    """Files under sdirs (folders or files) whose name matches rx, SelfTest folders left out, as repo paths."""
     out = []
-    base = os.path.join(root, sdir)
-    for dp, dn, fn in os.walk(base):
-        dn[:] = [x for x in dn if not x.startswith("SelfTest") and x not in ("obj", "bin")]
-        for f in fn:
-            if re.search(rx, f):
-                out.append(os.path.relpath(os.path.join(dp, f), root).replace(os.sep, "/"))
-    out.sort()
+    for sdir in sdirs:
+        base = os.path.join(root, sdir)
+        if os.path.isfile(base):
+            if re.search(rx, os.path.basename(sdir)) and "/SelfTest" not in "/" + sdir:
+                out.append(sdir)
+            continue
+        if os.path.basename(sdir).startswith("SelfTest"):
+            continue
+        for dp, dn, fn in os.walk(base):
+            dn[:] = [x for x in dn if not x.startswith("SelfTest") and x not in ("obj", "bin")]
+            for f in fn:
+                if re.search(rx, f):
+                    out.append(os.path.relpath(os.path.join(dp, f), root).replace(os.sep, "/"))
+    out = sorted(set(out))
     return out if limit is None else out[:limit], len(out)
 
 
-def _kernel_files(tt, deciders, sdir):
+def _kernel_files(tt, deciders, sdirs):
     files = []
     for t in deciders:
         for r in ((tt.get("tests") or {}).get(t) or {}).get("reads") or []:
             b = os.path.basename(r)
-            if (sdir and r.startswith(sdir + "/") and "/SelfTest" not in r and not b.startswith("selftest_")
+            if (_in_scopes(r, sdirs) and "/SelfTest" not in r and not b.startswith("selftest_")
                     and b != "validation.py" and b.endswith((".cs", ".py")) and r not in files):
                 files.append(r)
     return files
@@ -4702,7 +4716,7 @@ def blind_brief_text(root, mod, cap_usd=None):
     tests = tt.get("tests") or {}
     n, ver = f.get("cycle", 1), f.get("version", UNM)
     cdir = "design/concepts/%s/%s/cycle_%d" % (mod, BLIND_DIR, n)
-    sdir = _src_dir(root, mod)
+    sdirs = _src_dirs(root, mod)
     scope = f.get("scope") or round_scope(root, mod, tt, rec)
     bars = scoped_offline_bars(tt, scope)
     when = pac_heading(now_ts())
@@ -4764,13 +4778,14 @@ def blind_brief_text(root, mod, cap_usd=None):
     # ---- blind list
     closed = ["`design/concepts/%s/journal.md`" % mod, "`exam.json`", "`version/evidence/`",
               "`version/gaps_sorted.md` and `version/polish.md`", "`version/test_table.*`"]
-    if sdir:
-        st, _ = [], 0
+    for sdir in sdirs:
+        if os.path.basename(sdir).startswith("SelfTest") and os.path.isdir(os.path.join(root, sdir)):
+            closed.append("`%s/`" % sdir)
+            continue
         base = os.path.join(root, sdir, "Source")
         for x in sorted(os.listdir(base)) if os.path.isdir(base) else []:
             if x.startswith("SelfTest") and os.path.isdir(os.path.join(base, x)):
-                st.append("`%s/Source/%s/`" % (sdir, x))
-        closed += st
+                closed.append("`%s/Source/%s/`" % (sdir, x))
         if os.path.exists(os.path.join(root, sdir, "validation.py")):
             closed.append("`%s/validation.py`" % sdir)
     closed += ["any `selftest_*.py`", "any builder report", "the ledger notes on this mod"]
@@ -4788,10 +4803,10 @@ def blind_brief_text(root, mod, cap_usd=None):
     # ---- what changed (cycle >= 2)
     outside = sorted({t.get("file") for t in tests.values() if isinstance(t, dict) and t.get("file")
                       and os.path.isfile(os.path.join(root, str(t["file"])))
-                      and not (sdir and t["file"].startswith(sdir + "/"))
+                      and not _in_scopes(t["file"], sdirs)
                       and not t["file"].startswith("design/concepts/%s/" % mod)})
     if n >= 2:
-        paths = ["design/concepts/%s" % mod] + ([sdir] if sdir else []) + outside
+        paths = ["design/concepts/%s" % mod] + sdirs + outside
         L += ["", "## What changed (find it mechanically, without reading why)", ""]
         if base_sha:
             L += ["```", "git diff --name-only %s origin/main -- %s | grep -v '/blind_challenge/'" % (
@@ -4817,23 +4832,24 @@ def blind_brief_text(root, mod, cap_usd=None):
               if os.path.exists(os.path.join(mod_dir(root, mod), x))]
     L.append("- Bars, under `design/concepts/%s/`: %s. Grep `scenes.json` for a bar id only when an oracle needs its "
              "numbers." % (mod, ", ".join("`%s`" % x for x in locked)))
-    if sdir:
-        sett, ns = _globbed(root, sdir, r"(Mod|Settings|Tuning|Gate)\.cs$", 8)
+    if sdirs:
+        sett, ns = _globbed(root, sdirs, r"(Mod|Settings|Tuning|Gate)\.cs$", 8)
         L.append("- Settings as shipped (defaults and slider ranges): %s%s." % (
             ", ".join("`%s`" % x for x in sett) or "none found by name (find the ModSettings class)",
             " and %d more" % (ns - 8) if ns > 8 else ""))
-        per = [x for x in ("Defs", "Patches") if os.path.isdir(os.path.join(root, sdir, x))]
+        per = ["%s/%s/" % (sd, x) for sd in sdirs for x in ("Defs", "Patches") if os.path.isdir(os.path.join(root, sd, x))]
+        per += [sd for sd in sdirs if "/Defs/" in sd or "/Patches/" in sd or sd.endswith(("/Defs", "/Patches"))]
         if per:
-            L.append("- Per-type values: %s." % ", ".join("`%s/%s/`" % (sdir, x) for x in per))
+            L.append("- Per-type values: %s." % ", ".join("`%s`" % x for x in per))
     L += ["", "**Where lane 1 starts.** Start with the %d offline bars (`proves_at` %s); they are the main work. The "
           "kernels below are the files their deciders read:" % (len(bars), " or ".join(OFFLINE_PROVES))]
     for b, deciders in bars:
-        k = _kernel_files(tt, deciders, sdir)
+        k = _kernel_files(tt, deciders, sdirs)
         L.append("- `%s`: %s" % (b, ", ".join("`%s`" % x for x in k) if k else
                                  "no kernel named by the table: find it from the bar's words, or write one "
                                  "`not_kernel` row"))
-    if sdir:
-        ks, nk = _globbed(root, sdir, r"(Math|Kernel)\.cs$", 15)
+    if sdirs:
+        ks, nk = _globbed(root, sdirs, r"(Math|Kernel)\.cs$", 15)
         L.append("")
         L.append("After those, take the stage-6 bars in scope whose logic plainly lives in a kernel (%d `*Math.cs` / "
                  "`*Kernel.cs` file(s) outside SelfTest%s). Write a bar whose logic is game-side as one `not_kernel` "
@@ -4909,7 +4925,8 @@ def blind_brief_text(root, mod, cap_usd=None):
           "restore on SIGTERM, SIGINT and SIGHUP, and end with `git diff --quiet -- %s`. Write "
           "`lane2/planted_results.jsonl`, baseline first and `{\"tree_clean_after\": true}` last. A fault is caught only "
           "when it makes a new failing row, never by a non-zero rc alone." % (
-              ", and two per changed file" if n >= 2 else "", mod.lower(), n, sdir or "design/concepts/%s" % mod), "",
+              ", and two per changed file" if n >= 2 else "", mod.lower(), n,
+              " ".join(sdirs) or "design/concepts/%s" % mod), "",
           "**Watch for this.** An offline test that reads source text, not behaviour, can stay green while the "
           "behaviour breaks. A planted behaviour fault that survives a green decider is a Problem against the test.", "",
           "**Faults.** Write each one to `lane2/faults.json` (`{\"faults\": [...]}`) as a refusal record: `id` (a "

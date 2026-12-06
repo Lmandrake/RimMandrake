@@ -260,6 +260,35 @@ def t_the_exit_still_asks_each_repair_validated(root):
               ex["checks"].get("fix_reader_owed"),))
 
 
+def t_the_brief_of_a_homed_mod_names_its_code_in_its_homes(root):
+    """A mod built inside other mods' folders (design/concepts/<Mod>/code_home.json) has no src/RimMandrake/<Mod>: its
+    blind brief names its kernels, settings and defs in its homes, and no other file of those folders (item
+    RIMMANDRAKE_READ_HOMED_MOD_IN_JUDGE_ROOM_DEPLOY). Red before: maturation._src_dir read one folder and found none."""
+    import rerun_relation as RR
+    home = "src/RimMandrake/HomeX"
+    mine = [home + "/Source/RM_SunMath.cs", home + "/Source/RM_SunSettings.cs", home + "/Defs/Mine.xml"]
+    tt = table()
+    tt["tests"]["T_B"]["reads"] = [mine[0]]
+    make(root, cycles={"visit": 1, "total": 1}, tt=tt)
+    for rel in mine + [home + "/Source/RM_OtherMath.cs", home + "/Defs/Theirs.xml"]:
+        os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True)
+        with open(os.path.join(root, rel), "w") as f:
+            f.write("x\n")
+    with open(os.path.join(root, "design", "concepts", MOD, "code_home.json"), "w") as f:
+        json.dump({"homes": [{"folder": home, "only": mine}]}, f)
+    RR._HOMES.pop((os.path.abspath(root), MOD), None)
+    try:
+        text, _ = M.blind_brief_text(root, MOD)
+    finally:
+        os.remove(os.path.join(root, "design", "concepts", MOD, "code_home.json"))
+        RR._HOMES.pop((os.path.abspath(root), MOD), None)
+    b_line = next((ln for ln in text.splitlines() if ln.startswith("- `B`: `")), "")
+    check(b_line == "- `B`: `%s`" % mine[0] and "`%s`" % mine[1] in text and "`%s`" % mine[2] in text and "RM_OtherMath" not in text
+          and "Theirs.xml" not in text,
+          "the brief of a homed mod names its kernel (%s), settings and defs in its home and no other file there"
+          % b_line)
+
+
 def main():
     root = tempfile.mkdtemp(prefix="blind_one_round_")
     env = {"RM_REFUSAL_DIR": os.path.join(root, "_refusals"), "RM_OPS_WATCH_DIR": os.path.join(root, "_ops"),
@@ -277,7 +306,8 @@ def main():
         for t in (t_a_first_version_challenges_every_bar, t_a_next_version_challenges_only_new_or_changed_bars,
                   t_an_unreadable_previous_version_narrows_nothing, t_the_brief_names_the_scope,
                   t_no_second_round_opens_on_its_own, t_a_re_entry_after_the_round_opens_no_round,
-                  t_a_version_with_nothing_new_opens_no_round, t_the_exit_still_asks_each_repair_validated):
+                  t_a_version_with_nothing_new_opens_no_round, t_the_exit_still_asks_each_repair_validated,
+                  t_the_brief_of_a_homed_mod_names_its_code_in_its_homes):
             try:
                 t(root)
             except Exception as e:  # noqa: BLE001  a test that raises is red, named

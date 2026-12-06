@@ -188,12 +188,67 @@ def t_could_not_look_is_never_match():
     return good
 
 
+def t_a_homed_mod_is_judged_on_the_dlls_of_each_home():
+    """A mod built inside other mods' folders (design/concepts/<Mod>/code_home.json) is judged on the DLLs of each home
+    that has a C# project, each in the package that carries it: a standalone home in its own folder, an engine composed
+    into Baroque Biomes at Biomes/_Kits/<key> (item RIMMANDRAKE_READ_HOMED_MOD_IN_JUDGE_ROOM_DEPLOY). Red before: the
+    reading compared the loaded DLLs with src/RimMandrake/<Mod>, which a homed mod does not have."""
+    d = tempfile.mkdtemp(prefix="loaded_receipt_homed_")
+    root, mods = os.path.join(d, "root"), os.path.join(d, "Mods")
+    src = os.path.join(root, "src", "RimMandrake")
+    a_id, b_id = uuid.uuid4(), uuid.uuid4()
+    about = "<ModMetaData><packageId>%s</packageId></ModMetaData>"
+    for name, pid, mvid in (("HomeA", "mandrake.rm.homea", a_id), ("HomeB", "mandrake.rm.homeb", b_id)):
+        raw = dll_bytes(mvid)
+        write(os.path.join(src, name, "About", "About.xml"), (about % pid).encode())
+        write(os.path.join(src, name, "Source", name + ".csproj"), b"<Project/>")
+        write(os.path.join(src, name, "Assemblies", name + ".dll"), raw)
+        dep = os.path.join(mods, name) if name == "HomeA" else os.path.join(mods, "RimMandrake.Biomes", "Biomes", "_Kits", name)
+        write(os.path.join(dep, "Assemblies", name + ".dll"), raw)
+        if name == "HomeA":
+            write(os.path.join(dep, "About", "About.xml"), (about % pid).encode())
+    write(os.path.join(src, "HomeC", "Defs", "C.xml"), b"<Defs/>")                 # no C# project: no DLL owed
+    write(os.path.join(mods, "RimMandrake.Biomes", "About", "About.xml"), (about % "mandrake.rm.biomes").encode())
+    write(os.path.join(src, "Biomes.compose.json"), json.dumps({
+        "compose_wave": 2, "target": "RimMandrake.Biomes", "about": {"packageId": "mandrake.rm.biomes"},
+        "shell": {"source": "BiomesShell"}, "entries": [{"key": "HomeB", "source": "HomeB", "group": "engine", "wave": 2}]
+    }).encode())
+    write(os.path.join(root, "design", "concepts", "Homed", "code_home.json"), json.dumps({"homes": [
+        {"folder": "src/RimMandrake/HomeA", "only": ["src/RimMandrake/HomeA/Source"]},
+        {"folder": "src/RimMandrake/HomeB"}, {"folder": "src/RimMandrake/HomeC"}]}).encode())
+    ids = ["Ludeon.RimWorld", "brrainz.harmony_steam", "mandrake.rm.homea", "mandrake.rm.biomes"]
+    cfg = write(os.path.join(d, "ModsConfig.xml"),
+                ("<c><activeMods>%s</activeMods></c>" % "".join("<li>%s</li>" % i for i in ids)).encode())
+
+    def receipt(b_loaded):
+        def row(pid, name, mvid, where):
+            return {"packageId": pid, "state": "LOADED", "why": None, "assemblies": [
+                {"name": name, "location": "C:\\Mods\\%s\\Assemblies\\%s.dll" % (where, name), "mvid": str(mvid),
+                 "fileHoldsLoadedCode": True}]}
+        return {"success": True, "packageIds": ids, "ticksGame": 1, "loaded": {
+            "gameKey": "archmagi.b", "listFingerprint": LB.fingerprint(ids), "mods": [
+                row("mandrake.rm.homea", "HomeA", a_id, "HomeA"),
+                row("mandrake.rm.biomes", "HomeB", b_loaded, "RimMandrake.Biomes\\Biomes\\_Kits\\HomeB")]}}
+    inst = B._installed_only
+    B._installed_only = lambda am, m, scan=None: (am, [], [])
+    try:
+        good = LB.loaded(root, "Homed", receipt(b_id), mods_dir=mods, config=cfg)
+        bad = LB.loaded(root, "Homed", receipt(BAD), mods_dir=mods, config=cfg)
+    finally:
+        B._installed_only = inst
+    dl = sorted(x["dll"] for x in good["assemblies"])
+    return say(good["verdict"] == LB.MATCH and dl == ["homea.dll", "homeb.dll"] and bad["verdict"] == LB.WRONG_BUILD
+               and "homeb.dll" in " ".join(bad["why"]),
+               "a homed mod is judged on the DLLs of each home with a C# project, each in its package: %s %s; %s %s"
+               % (good["verdict"], dl, bad["verdict"], bad["why"]))
+
+
 def main():
     try:
         res = [t_the_fingerprint_is_the_same_in_game_and_in_python(), t_the_game_key_is_read_from_the_games_own_folders(),
                t_a_dll_holds_its_own_mvid_and_no_other(), t_a_mod_state_names_the_first_fault(),
                t_a_wrong_build_is_red_and_the_right_one_is_green(), t_a_wrong_list_is_red(), t_a_wrong_game_is_red(),
-               t_could_not_look_is_never_match()]
+               t_could_not_look_is_never_match(), t_a_homed_mod_is_judged_on_the_dlls_of_each_home()]
     except L.Unmeasured as e:
         print("FAIL loaded receipt UNMEASURED: %s" % e)
         return 1

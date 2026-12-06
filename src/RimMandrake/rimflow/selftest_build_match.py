@@ -277,6 +277,11 @@ def io_checks(tmp):
           "a RimStarWars mod with a stale deployed .srchash owes a deploy (never 'ships no DLL'): %r" % (sw_owed,))
     check(bool(B.source_sha(B.REPO, "Cuisine")) and bool(B.source_sha(B.REPO, "Warscar")),
           "source_sha resolves non-RimMandrake tiers (Cuisine) and composed key!=source (Warscar -> Scarlands)")
+    homed = B._mod_src_rels(B.REPO, "DirectSun")
+    check(bool(B.source_sha(B.REPO, "DirectSun")) and len(homed) > 1 and all(p.startswith("src/") for p in homed)
+          and os.path.isdir(B._mod_src_dir(B.REPO, "DirectSun")),
+          "source_sha of a mod built inside other mods' folders (DirectSun, code_home.json) reads its code in its "
+          "homes, and its source folder is its first home (%d paths)" % len(homed))
     # fourth GPT review (D:\ClaudeWork\rimmandrake\conductor\bm_gpt_review4.log, the job's own probes): a composition
     # file that is there but cannot be read must not send a composed mod to its stale standalone copy
     for bad_json in ("{not json", json.dumps({"compose_wave": 1, "entries": ["Comp"]})):

@@ -93,6 +93,9 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   the bar's check does not read, does not make a look owed for a bar that his walk passed. Play may reveal the change.
 - **the-bridge-cannot-say-which-build-is-loaded.** Then the look at a live game reads the load time against the
   deploy time; if neither can be read, the look reads COULD NOT LOOK and is not taken.
+- **a-member-file-that-the-compose-rewrote.** The Baroque Biomes compose rewrites a MayRequire or FindMod guard that
+  names a folded mod in the deployed copy only. A homed mod's file with such a guard reads as differing from the
+  commit, and the look is refused. DirectSun's files hold no such guard (measured 2026-12-05).
 
 ## PROMISES
 
@@ -141,6 +144,11 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   at the fork's first turn.
 - **live-look-refuses-stale-xml-and-accepts-the-loaded-commit.** The live look reads the committed deployed bytes,
   the game process and the running mods receipt before taking evidence. XML shipped before game start can count.
+- **the-deployed-payload-of-a-homed-mod-is-read-home-by-home.** For a mod built inside other mods' folders
+  (`design/concepts/<Mod>/code_home.json`), the live look reads each home's payload in that home's deployed folder: a
+  whole home whole, and a home with an `only` list on the files that `only` names, never on the other files of that
+  folder. A home that ships no file of the mod is not read; a home that ships one and has no deployed folder reads
+  COULD NOT LOOK (item `RIMMANDRAKE_READ_HOMED_MOD_IN_JUDGE_ROOM_DEPLOY`).
 - **live-look-reads-every-thing-of-a-crowded-station.** The live look reads every thing in the station rect, however
   many the station holds. A list that the tool cut stops the look as COULD NOT LOOK.
 - **live-look-fingerprint-ignores-the-call-envelope.** A state read of the live look carries the game's answer
@@ -259,6 +267,11 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   as it is at the judged commit.
 - **the-room-has-no-history.**
   A room holds no git history and no commit message of the work.
+- **the-room-holds-the-code-of-a-homed-mod.**
+  For a mod built inside other mods' folders, whose `design/concepts/<Mod>/code_home.json` names them (form:
+  `design/specs/2026-12-03-mod-built-check/boundary.md`, a-mod-folder), the room holds the mod's own code from there
+  (each home's `only`, or its whole folder) and no other file of those folders; the room of lane 1 gains the same code
+  after its tests are committed (item `RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER`).
 - **the-room-of-lane-one-holds-no-file-outside-its-list.**
   In the blind round, before the judge's own tests are committed, the room holds the locked bars, the logic kernels
   and the settings as shipped, and no other file of the judged tree; the rest of the allowed list is copied in only

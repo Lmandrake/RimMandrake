@@ -1014,6 +1014,29 @@ def t_the_room_has_no_history():
               "the-room-has-no-history: no .git folder and no git history in room")
 
 
+def t_the_room_holds_the_code_of_a_homed_mod():
+    """A mod built inside another mod's folder (DirectSun in Creature Behaviors) names it in code_home.json; its room
+    holds its own code from there (each home's `only`), and none of the rest of that folder (item
+    RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER). Red before: the room copied src/RimMandrake/<Mod>, which
+    does not exist, so the judge got no code of the mod."""
+    root, _sha, tt = _make_mod_repo()
+    homed = "Homed"
+    sha = commit_file(root, "design/concepts/%s/code_home.json" % homed, json.dumps({"homes": [
+        {"folder": "src/RimMandrake/%s" % MOD, "only": ["src/RimMandrake/%s/Kernel.cs" % MOD,
+                                                         "src/RimMandrake/%s/ModSettings.cs" % MOD]}]}))
+    room = tempfile.mkdtemp(prefix="room_homed_", dir=_TMP)
+    JB.build_room(root, sha, homed, "blind_round", room, ["B1"], test_table=tt)
+    walked = sorted(os.path.relpath(os.path.join(dp, f), room).replace("\\", "/")
+                    for dp, _ds, fs in os.walk(room) for f in fs)
+    room2 = tempfile.mkdtemp(prefix="room_homed_l1_", dir=_TMP)
+    JB.build_room(root, sha, homed, "blind_round", room2, ["B1"], test_table=tt, lane="lane1", kernels=[], settings=[])
+    added = JB.expand_after_lane_one(root, sha, homed, room2, ["B1"], test_table=tt, lane1_committed=True)
+    k, ui = "src/RimMandrake/%s/ModSettings.cs" % MOD, "src/RimMandrake/%s/Ui.cs" % MOD     # Kernel.cs: the test's file
+    return ok(k in walked and ui not in walked and k in added and ui not in added,
+              "the-room-holds-the-code-of-a-homed-mod: the room of a mod with code_home.json holds its own code from "
+              "the named folder and no other file of that folder (walked=%s; added=%s)" % (walked, added))
+
+
 def t_the_room_of_lane_one_holds_no_file_outside_its_list():
     root, sha, tt = _make_mod_repo()
     room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
@@ -1905,6 +1928,61 @@ def t_live_look_fingerprint_ignores_the_call_envelope():
     return ok(first == second and moved != first and "operation" not in state and state.get("things") == bridge.things,
               "the live look's fingerprint ignores the reply envelope and still sees a moved thing: same %s, moved %s"
               % (first == second, moved != first))
+
+
+def t_the_deployed_payload_of_a_homed_mod_is_read_home_by_home():
+    """A mod built inside other mods' folders (code_home.json) has no folder of its own in the game: deployed_commit reads
+    each home's deployed folder, the whole payload of a whole home and, of a home with an `only` list, only the files that
+    `only` names, beside the files of that folder that are not the mod's (item
+    RIMMANDRAKE_READ_HOMED_MOD_IN_JUDGE_ROOM_DEPLOY). Red before: 'the commit has no deployed payload'."""
+    root = temp_repo()
+    a, b, homed = "src/RimMandrake/HomeA", "src/RimMandrake/HomeB", "HomedTwo"
+    commit_file(root, a + "/Defs/A.xml", "a def")
+    commit_file(root, a + "/Source/A.cs", "class A {}")                       # Source never ships
+    commit_file(root, b + "/Defs/Mine.xml", "mine")
+    commit_file(root, b + "/Defs/Theirs.xml", "theirs")
+    commit_file(root, b + "/Patches/MinePatch.xml", "patch")
+    homes = [{"folder": a, "only": None}, {"folder": b, "only": [b + "/Defs/Mine.xml", b + "/Patches"]}]
+    commit = commit_file(root, "design/concepts/%s/code_home.json" % homed, json.dumps({"homes": homes}))
+    dep = tempfile.mkdtemp(prefix="homed_deploy_", dir=_TMP)
+    da, db = os.path.join(dep, "HomeA"), os.path.join(dep, "Biomes", "_Kits", "HomeB")
+    shipped = {(da, "Defs/A.xml"): "a def", (db, "Defs/Mine.xml"): "mine", (db, "Patches/MinePatch.xml"): "patch",
+               (db, "Defs/Theirs.xml"): "theirs, as another mod deployed it", (db, "Defs/Other.xml"): "not the mod's"}
+
+    def put(folder, rel, text):
+        p = os.path.join(folder, *rel.split("/"))
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as fh:
+            fh.write(text)
+    for (folder, rel), text in shipped.items():
+        put(folder, rel, text)
+    found = [dict(homes[0], deployed=da, member=False), dict(homes[1], deployed=db, member=True)]
+    start = time.time() + 600                                                 # the game started after every write
+
+    def read(folders):
+        try:
+            return JB.deployed_commit(root, homed, commit, folders, start)
+        except JB.Refused as e:
+            return "refused: %s" % e
+        except JB.CouldNotLook as e:
+            return "unreadable: %s" % e
+    good = read(found)
+    put(db, "Defs/Mine.xml", "stale")
+    stale = read(found)
+    put(db, "Defs/Mine.xml", "mine")
+    os.remove(os.path.join(db, "Patches", "MinePatch.xml"))
+    missing = read(found)
+    put(db, "Patches/MinePatch.xml", "patch")
+    put(da, "Defs/Extra.xml", "left from an older build")
+    extra = read(found)
+    os.remove(os.path.join(da, "Defs", "Extra.xml"))
+    blind = read([found[0], dict(found[1], deployed=None)])
+    again = read(found)
+    return ok(str(good).startswith("sha256:") and good == again and stale.startswith("refused")
+              and missing.startswith("refused") and extra.startswith("refused") and blind.startswith("unreadable"),
+              "the-deployed-payload-of-a-homed-mod-is-read-home-by-home: each home's deployed folder, a whole home whole "
+              "and an only-home's named files only (good=%s; stale=%s; missing=%s; extra=%s; blind=%s)"
+              % (good, stale, missing, extra, blind))
 
 
 def t_live_look_refuses_stale_xml_and_accepts_the_loaded_commit():
@@ -3652,6 +3730,7 @@ def main(argv=None):
              t_live_look_reads_every_thing_of_a_crowded_station,
              t_live_look_fingerprint_ignores_the_call_envelope,
              t_live_look_refuses_stale_xml_and_accepts_the_loaded_commit,
+             t_the_deployed_payload_of_a_homed_mod_is_read_home_by_home,
              t_live_builder_reloads_under_one_unit,
              t_publish_reads_the_judges_room_and_file_hold,
              t_live_stops_and_entry_holds,
@@ -3684,7 +3763,7 @@ def main(argv=None):
              t_the_room_holds_only_its_allowed_list,
              t_the_room_holds_the_shared_files_of_the_judged_commit,
              t_the_room_has_no_history,
-             t_the_room_of_lane_one_holds_no_file_outside_its_list,
+             t_the_room_of_lane_one_holds_no_file_outside_its_list, t_the_room_holds_the_code_of_a_homed_mod,
              t_the_program_computes_the_scope,
              t_a_look_is_owed_only_for_the_delta,
              t_a_card_reads_a_look_for_each_owed_line_item,

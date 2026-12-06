@@ -338,11 +338,9 @@ def build_room(root, commit, mod, kind, room, scope, test_table=None, bars=None,
             files.append(rel)
         return {"room": room, "commit": commit, "kind": kind, "lane": "lane1", "files": sorted(set(files))}
 
-    # 2. Mod source folder at commit (copies only, links refused)
-    mod_prefix = "src/RimMandrake/%s" % mod
-    mod_entries = git_ls_tree(root, commit, mod_prefix)
-    if _is_blind(mod_entries):
-        raise CouldNotLook(mod_entries.cause)
+    # 2. Mod source folder at commit (copies only, links refused); a mod built inside other mods' folders: its own
+    # code there (code_home.json; item RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER)
+    mod_entries = _mod_source_entries(root, commit, mod)
     for mode, rel in mod_entries:
         if mode == "120000":
             raise Refused("link refused in mod source at %s: %s" % (commit[:12], rel))
@@ -386,15 +384,25 @@ def build_room(root, commit, mod, kind, room, scope, test_table=None, bars=None,
     return {"room": room, "commit": commit, "kind": kind, "lane": lane, "files": sorted(set(files))}
 
 
+def _mod_source_entries(root, commit, mod):
+    """-> [(mode, rel)] of the mod's own source at the commit: src/RimMandrake/<Mod>, or the paths its code_home.json
+    names (rerun_relation.mod_scopes). Raises CouldNotLook when git cannot list one."""
+    import rerun_relation as RR
+    out = []
+    for prefix in RR.mod_scopes(mod, root):
+        ent = git_ls_tree(root, commit, prefix)
+        if _is_blind(ent):
+            raise CouldNotLook(ent.cause)
+        out.extend(e for e in ent if e not in out)
+    return out
+
+
 def expand_after_lane_one(root, commit, mod, room, scope, test_table=None, lane1_committed=False, extra_allowed=()):
     """Copy the rest of the allowed list into a blind_round lane-1 room ONLY after lane 1's own tests are committed."""
     if not lane1_committed:
         raise Refused("cannot copy full allowed list into lane 1 room before lane 1's tests are committed")
     added = []
-    mod_prefix = "src/RimMandrake/%s" % mod
-    mod_entries = git_ls_tree(root, commit, mod_prefix)
-    if _is_blind(mod_entries):
-        raise CouldNotLook(mod_entries.cause)
+    mod_entries = _mod_source_entries(root, commit, mod)
     for mode, rel in mod_entries:
         if mode == "120000":
             raise Refused("link refused in mod source at %s: %s" % (commit[:12], rel))
@@ -2046,13 +2054,11 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
 def read_lane_one(root, mod, commit, table, scope, bars, model, runner, store):
     import maturation as M
 
-    src = M._src_dir(root, mod)
-    entries = git_ls_tree(root, commit, src)
-    if _is_blind(entries):
-        raise CouldNotLook(entries.cause)
+    import rerun_relation as RR
+    entries = _mod_source_entries(root, commit, mod)
     kernels = {p for _, p in entries if p.endswith(("Math.cs", "Kernel.cs")) and "/SelfTest" not in p}
     for _, tests in M.scoped_offline_bars(table, {"in": scope}):
-        kernels.update(M._kernel_files(table, tests, src))
+        kernels.update(M._kernel_files(table, tests, RR.mod_scopes(mod, root)))
     settings = [p for _, p in entries if p.endswith("Settings.cs")]
     with tempfile.TemporaryDirectory(prefix="lane-one-", dir=store) as room:
         manifest = build_room(root, commit, mod, "blind_round", room, scope, bars=bars, lane="lane1",
@@ -2129,7 +2135,7 @@ def cycle_inputs_current(root, mod, cycle, head):
         if rec.get("commit") == commit and rec.get("cycle") == cycle and rec.get("kind") == "blind_round" \
                 and rec.get("verdict") == "PASS" and not rec.get("void") and valid_seal(rec):
             paths = [path for path in rec.get("files", []) if path != "scope_bars.json"]
-            paths += [M._src_dir(root, mod)]
+            paths += M._src_dirs(root, mod)
             return RC.git_touched(root, paths)(commit, head) is False
     return False
 
@@ -2483,15 +2489,10 @@ def run_cycle(root, mod, commit, model, cycle, cap, runner, *, take=None, publis
                 print(why, file=sys.stderr)
 
 
-def deployed_commit(root, mod, commit, folder, started):
-    """Read the deploy payload against Git's blob IDs and show it was in place before the game started."""
-    import build_match as BM
-    import deploy_custom_mods as D
-
-    if not folder:
-        raise CouldNotLook("the deployed folder could not be found")
-    prefix = "src/RimMandrake/%s/" % mod
-    tree = _git(root, "ls-tree", "-r", "-z", commit, "--", prefix)
+def _payload_blobs(root, commit, base, scopes, shippable, about=True):
+    """-> {path under base: Git blob id} of the shippable files that scopes hold at commit (no About/ when about is
+    False: a member of Baroque Biomes deploys without its About folder)."""
+    tree = _git(root, "ls-tree", "-r", "-z", commit, "--", *scopes)
     if _is_blind(tree):
         raise CouldNotLook(tree.cause)
     expected = {}
@@ -2500,45 +2501,88 @@ def deployed_commit(root, mod, commit, folder, started):
             continue
         metadata, path = entry.split(b"\t", 1)
         mode, _, blob = metadata.split()
-        rel = os.fsdecode(path)[len(prefix):]
-        if D.shippable(rel):
+        rel = os.fsdecode(path)[len(base):]
+        if shippable(rel) and (about or not rel.startswith("About/")):
             if mode not in (b"100644", b"100755"):
                 raise CouldNotLook("the commit has no plain payload file for %s" % rel)
             expected[rel] = blob
-    if not expected:
+    return expected
+
+
+def _homed_parts(root, mod, commit, homes, shippable):
+    """-> [(label prefix, deployed folder, {rel: blob}, the deployed files' filter)] of a mod built inside other mods'
+    folders: one part per home that ships a file of the mod. homes: build_match.home_folders."""
+    if not isinstance(homes, list) or not homes:
+        raise CouldNotLook("the deployed folders of the homes of %s could not be found" % mod)
+    parts = []
+    for h in homes:
+        base = h["folder"].rstrip("/") + "/"
+        only = [x[len(base):] for x in h.get("only") or ()]
+        expected = _payload_blobs(root, commit, base, list(h.get("only") or [h["folder"]]), shippable,
+                                  about=not h.get("member"))
+        if not expected:
+            continue                    # this home ships no file of the mod (its part is C# only, in the home's DLL)
+        if not h.get("deployed"):
+            raise CouldNotLook("the deployed folder of %s could not be found" % h["folder"])
+        keep = ((lambda rel, only=only: any(rel == o or rel.startswith(o + "/") for o in only)) if only else
+                (lambda rel, member=bool(h.get("member")): not (member and rel.startswith("About/"))))
+        parts.append((base, h["deployed"], expected, keep))
+    return parts
+
+
+def deployed_commit(root, mod, commit, folder, started):
+    """Read the deploy payload against Git's blob IDs and show it was in place before the game started. folder: the
+    mod's deployed folder; for a mod built inside other mods' folders (design/concepts/<Mod>/code_home.json), the list
+    of its homes that build_match.home_folders reads, each with its own deployed folder: a whole home is read whole, a
+    home with an `only` list on the files that `only` names and on no other file of that folder (item
+    RIMMANDRAKE_READ_HOMED_MOD_IN_JUDGE_ROOM_DEPLOY)."""
+    import build_match as BM
+    import deploy_custom_mods as D
+    import rerun_relation as RR
+
+    if RR.code_homes(mod, root):
+        parts = _homed_parts(root, mod, commit, folder, D.shippable)
+    else:
+        if not folder:
+            raise CouldNotLook("the deployed folder could not be found")
+        prefix = "src/RimMandrake/%s/" % mod
+        parts = [("", folder, _payload_blobs(root, commit, prefix, [prefix], D.shippable), lambda rel: True)]
+    if not any(expected for _l, _f, expected, _k in parts):
         raise CouldNotLook("the commit has no deployed payload for %s" % mod)
+    digest = hashlib.sha256()
     try:
-        files = [(rel, path) for rel, path in BM._files(folder) if D.shippable(rel)]
-        if set(expected) != {rel for rel, _ in files}:
-            raise Refused("the deployed payload has a different file list from %s; deploy and load that commit" % commit)
-        digest = hashlib.sha256()
-        dirs = {folder}
-        for rel, path in files:
-            parent = os.path.dirname(path)
-            while parent not in dirs:
-                dirs.add(parent)
-                parent = os.path.dirname(parent)
-            with open(path, "rb") as fh:
-                before = os.fstat(fh.fileno())
-                header = b"%d\0" % before.st_size
-                blob = hashlib.sha256() if len(expected[rel]) == 64 else hashlib.sha1()
-                blob.update(b"blob %d\0" % before.st_size)
-                digest.update(os.fsencode(rel) + b"\0" + header)
-                for chunk in iter(lambda: fh.read(65536), b""):
-                    blob.update(chunk)
-                    digest.update(chunk)
-                after = os.stat(path)
-            if (before.st_ino, before.st_size, before.st_ctime_ns, before.st_mtime_ns) != (
-                    after.st_ino, after.st_size, after.st_ctime_ns, after.st_mtime_ns):
-                raise CouldNotLook("the deployed file changed during the reading: %s" % rel)
-            if blob.hexdigest().encode("ascii") != expected[rel]:
-                raise Refused("the deployed %s differs from %s; deploy and load that commit" % (rel, commit))
-            if max(after.st_mtime, after.st_ctime) >= started:
-                raise Refused("the deployed %s changed at or after the game start; reload that build" % rel)
-        for path in dirs:
-            st = os.stat(path)
-            if max(st.st_mtime, st.st_ctime) >= started:
-                raise Refused("a deployed directory changed at or after the game start; reload that build")
+        for label, top, expected, keep in parts:
+            files = [(rel, path) for rel, path in BM._files(top) if D.shippable(rel) and keep(rel)]
+            if set(expected) != {rel for rel, _ in files}:
+                raise Refused("the deployed payload%s has a different file list from %s; deploy and load that commit"
+                              % (" of " + label.rstrip("/") if label else "", commit))
+            dirs = {top}
+            for rel, path in files:
+                parent = os.path.dirname(path)
+                while parent not in dirs:
+                    dirs.add(parent)
+                    parent = os.path.dirname(parent)
+                with open(path, "rb") as fh:
+                    before = os.fstat(fh.fileno())
+                    header = b"%d\0" % before.st_size
+                    blob = hashlib.sha256() if len(expected[rel]) == 64 else hashlib.sha1()
+                    blob.update(b"blob %d\0" % before.st_size)
+                    digest.update(os.fsencode(label + rel) + b"\0" + header)
+                    for chunk in iter(lambda: fh.read(65536), b""):
+                        blob.update(chunk)
+                        digest.update(chunk)
+                    after = os.stat(path)
+                if (before.st_ino, before.st_size, before.st_ctime_ns, before.st_mtime_ns) != (
+                        after.st_ino, after.st_size, after.st_ctime_ns, after.st_mtime_ns):
+                    raise CouldNotLook("the deployed file changed during the reading: %s" % (label + rel))
+                if blob.hexdigest().encode("ascii") != expected[rel]:
+                    raise Refused("the deployed %s differs from %s; deploy and load that commit" % (label + rel, commit))
+                if max(after.st_mtime, after.st_ctime) >= started:
+                    raise Refused("the deployed %s changed at or after the game start; reload that build" % (label + rel))
+            for path in dirs:
+                st = os.stat(path)
+                if max(st.st_mtime, st.st_ctime) >= started:
+                    raise Refused("a deployed directory changed at or after the game start; reload that build")
     except OSError as exc:
         raise CouldNotLook("the deployed payload could not be read: %s" % exc) from exc
     return "sha256:" + digest.hexdigest()
@@ -2574,7 +2618,8 @@ class LiveEvidence:
 
         mods = os.path.join(GI.game_dir(self.game), "Mods")
         config = GP.MODS_CONFIG if self.game == GI.DEFAULT else os.path.join(GI.data_dir(self.game), "Config", "ModsConfig.xml")
-        _, folder = BM._mod_folder(self.root, self.mod, mods)
+        homes = BM.home_folders(self.root, self.mod, mods)       # a mod built inside other mods' folders
+        folder = homes if homes is not None else BM._mod_folder(self.root, self.mod, mods)[1]
         receipt = self.call("jawa/running_mods", **LB.CALL)
         try:
             procs = GI.procs(self.game)

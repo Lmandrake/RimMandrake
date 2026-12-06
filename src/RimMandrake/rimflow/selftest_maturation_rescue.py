@@ -270,6 +270,17 @@ def readers_main(tmp):
        "line and the png ignored", nud)
     ok(crits(R.detect([rec({"nudges": nud}, "Fake")], now=NOW)[0], "Fake") == ["C2"],
        "reader C2: 0.30 -> 0.40 -> 0.35 is a reversal", "")
+    # C2 of a mod built inside another mod's folder (code_home.json): the log reads its own code there, and no other
+    # path of that folder (item RIMMANDRAKE_READ_HOMED_MOD_IN_JUDGE_ROOM_DEPLOY)
+    import rerun_relation as RR
+    w(root, "design/concepts/HomedFake/code_home.json",
+      {"homes": [{"folder": "src/RimMandrake/Fake", "only": ["src/RimMandrake/Fake/Source/A.cs"]}]})
+    RR._HOMES.pop((os.path.abspath(root), "HomedFake"), None)
+    seen = []
+    homed = R.read_nudges(root, "HomedFake", NOW - DAY, runner=lambda a, **k: seen.append(a) or Fake(log))
+    spec = seen[0][seen[0].index("--") + 1:] if seen and "--" in seen[0] else None
+    ok([x["new"] for x in homed] == [0.4, 0.35] and spec == ["src/RimMandrake/Fake/Source/A.cs"],
+       "reader C2: a homed mod's nudges are read in its own code in its home", (spec, homed))
 
 
 class Fake:

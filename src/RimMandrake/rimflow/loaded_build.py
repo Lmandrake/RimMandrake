@@ -195,17 +195,51 @@ def loaded(root, mod, reply, mods_dir=None, config=None, scan=None, expected_gam
     if None in (mods_dir, config):
         m, c, _v = B._paths()
         mods_dir, config = mods_dir or m, config or c
-    pid, folder = B._mod_folder(root, mod, mods_dir)
-    comp = B.composed_into(root, mod)
-    part = None
-    if comp == B.COMPOSE_UNREADABLE:
-        folder = None
-    elif comp:
-        pid, part, folder = comp[0], mod, os.path.join(folder, "Biomes", mod) if folder else None
     am, ids = B.active_mods(config), None
     if am:
         here, _absent, bad = B._installed_only(am, mods_dir, scan)
         ids = here if not bad else None
-    out = judge(reply, pid, dlls(folder), dlls(os.path.join(root, "src", "RimMandrake", mod)), ids, expected_game, part)
+    homes = B.home_folders(root, mod, mods_dir)
+    if homes is not None:
+        out = _judge_homes(reply, root, mod, homes, ids, expected_game)
+    else:
+        pid, folder, member = B.member_folder(root, mod, mods_dir)
+        out = judge(reply, pid, dlls(folder), dlls(B._mod_src_dir(root, mod)), ids, expected_game, mod if member else None)
     out["mod"] = mod
+    return out
+
+
+def _has_project(folder):
+    for dp, dirs, names in os.walk(folder):
+        dirs[:] = [d for d in dirs if d.lower() not in ("bin", "obj", ".git")]
+        if any(n.lower().endswith(".csproj") for n in names):
+            return True
+    return False
+
+
+def _judge_homes(reply, root, mod, homes, ids, expected_game):
+    """A mod built inside other mods' folders (code_home.json): its DLLs are the DLLs of each home that has a C# project,
+    judged in the package that carries that home (a member of Baroque Biomes in its own part of that folder); the first
+    fault, else could-not-look, else no-assembly, outranks a match, as in judge(). No home with a project: NO_ASSEMBLY
+    (item RIMMANDRAKE_READ_HOMED_MOD_IN_JUDGE_ROOM_DEPLOY)."""
+    groups = {}
+    for h in homes:
+        if not _has_project(os.path.join(root, *h["folder"].split("/"))):
+            continue
+        g = groups.setdefault(h["pid"], {"dep": {}, "src": {}, "member": False})
+        g["member"] |= bool(h["member"])
+        for k, got in (("dep", dlls(h["deployed"])), ("src", dlls(os.path.join(root, *h["folder"].split("/"))))):
+            if got is None or g[k] is None:
+                g[k] = None
+            else:
+                for n, paths in got.items():
+                    g[k].setdefault(n, []).extend(paths)
+    if not groups:
+        return judge(reply, homes[0]["pid"], {}, {}, ids, expected_game, mod)
+    reads = [judge(reply, pid, g["dep"], g["src"], ids, expected_game, mod if g["member"] else None)
+             for pid, g in sorted(groups.items(), key=lambda kv: str(kv[0]))]
+    out = dict(reads[0])
+    out["verdict"] = next((v for v in FAULTS + (BLIND, NO_ASM) if any(r["verdict"] == v for r in reads)), MATCH)
+    out["why"] = list(dict.fromkeys(w for r in reads for w in r["why"]))
+    out["assemblies"] = [a for r in reads for a in r["assemblies"]]
     return out
