@@ -95,7 +95,10 @@ namespace RimMandrake.FlowWorks.SelfTest
                 string expectedLiteral = "return \"" + ExpectedName + "\";";
                 // blind cycle 1 (judge-1796584913): the title is what the method RETURNS, so its one return must be the literal; an
                 // earlier return of another name (planted PF_NAME_SETTINGS_EARLY_RETURN) left the literal in place and passed.
-                string code = System.Text.RegularExpressions.Regex.Replace(body, "//[^\n]*", "");
+                // Src() flattens whitespace, so the comments are stripped from the raw file before it is flattened
+                string raw = File.ReadAllText(RiverSwitchFlipChecks.SrcPath("RimMandrakeFlowWorksMod.cs"));
+                string code = RiverSwitchFlipChecks.Flat(System.Text.RegularExpressions.Regex.Replace(
+                    Body(raw, "public override string SettingsCategory()"), "//[^\n]*", ""));
                 int returns = System.Text.RegularExpressions.Regex.Matches(code, "\\breturn\\b").Count;
                 if (!code.Contains(expectedLiteral) || returns != 1)
                 {
