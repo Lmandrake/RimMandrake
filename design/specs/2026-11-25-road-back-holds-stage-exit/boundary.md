@@ -40,5 +40,10 @@ None.
   a run record that cannot be read for the move's item, hold the exit, and the refusal says "could not look".
 - **a-forward-move-or-another-stage-holds-nothing.** A record whose newest move went forward, or that no longer stands
   at the road back's stage, gets no `road_back_items` clause.
+- **the-fold-runs-only-when-an-item-could-end-by-it.** `ledger_ended` asks the ledger's own fold (a replay of the
+  whole ledger, seconds per process) only about an id that no close, drop or supersede line ends and that has a
+  verify, implemented or live line on a shard, or any line in the legacy head file `ledger/events.jsonl` (only the fold
+  reads it). Only those three verbs end an item in the fold with no such line. An item done by a verify pass, and an
+  item closed in the head file, still read ended.
 - **advance-writes-the-item-of-the-run-that-moves.** `advance` writes `item` on each move: the item of the run named by
   `RM_ROLE_UNIT`, or None for a hand move.

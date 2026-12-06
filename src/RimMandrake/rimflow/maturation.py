@@ -6932,25 +6932,37 @@ def ledger_fold_ended(root, ids):
         return set()
 
 
+_END_KIND_RE = re.compile(r'"event"\s*:\s*"(?:close|drop|supersede|live|verify|implemented)"')
+_ANY_ID_RE = re.compile(r'"id"\s*:\s*"([^"\\]*)"')
+_CAUSED_BY_RE = re.compile(r'"caused_by"\s*:\s*"([^"\\]*)"')
+
+
 def ledger_ended(root, ids):
     """-> the subset of ids whose newest close, drop, supersede or reopen (a `live` event with result broken) on any
     shard under infrastructure/state/ledger/events/ is not a reopen (ordered by tsn, file order where it is missing),
-    and the ids that the ledger's own fold holds done, dropped or superseded (ledger_fold_ended)."""
+    and the ids that the ledger's own fold holds done, dropped or superseded (ledger_fold_ended). The fold is asked only
+    about an id that has a verify, implemented or live line on a shard, or any line in the legacy head file
+    (ledger/events.jsonl, which only the fold reads): in model's fold only those verbs end an item with no close, drop or
+    supersede line, and the whole-ledger fold costs seconds per process (tip_red-20261205212252)."""
     d = os.path.join(root, "infrastructure", "state", "ledger", "events")
-    want, last, n = set(ids), {}, 0
+    want, last, n, foldable = set(ids), {}, 0, set()
     for f in sorted(os.listdir(d)) if os.path.isdir(d) and want else []:
         if not f.endswith(".jsonl"):
             continue
         with open(os.path.join(d, f), encoding="utf-8") as fh:
-            for ln in fh:
-                if not any(k in ln for k in ('"close"', '"drop"', '"supersede"', '"live"')):
+            for ln in fh:   # two regex gates before the parse: of ~24k end-kind lines, only the wanted ids' are parsed
+                if not _END_KIND_RE.search(ln) or want.isdisjoint(_ANY_ID_RE.findall(ln)):
                     continue
                 try:
                     e = json.loads(ln)
                 except ValueError:
                     continue
                 kind, i = e.get("event"), e.get("id")
-                if i not in want or kind not in ("close", "drop", "supersede", "live"):
+                if i not in want or kind not in ("close", "drop", "supersede", "live", "verify", "implemented"):
+                    continue
+                if kind in ("verify", "implemented", "live"):
+                    foldable.add(i)
+                if kind in ("verify", "implemented"):
                     continue
                 if kind == "live" and e.get("result") != "broken":
                     continue
@@ -6958,8 +6970,13 @@ def ledger_ended(root, ids):
                 key = (int(e["tsn"]) if str(e.get("tsn") or "").isdigit() else 0, n)
                 if i not in last or key > last[i][0]:
                     last[i] = (key, kind != "live")
+    head = os.path.join(root, "infrastructure", "state", "ledger", "events.jsonl")
+    if want - foldable and os.path.isfile(head):    # the legacy head file: the fold reads it, the scan above does not
+        with open(head, encoding="utf-8") as fh:
+            for ln in fh:
+                foldable.update(want.intersection(_ANY_ID_RE.findall(ln)))
     scanned = {i for i, (_, done) in last.items() if done}
-    return scanned | ledger_fold_ended(root, want - scanned)
+    return scanned | ledger_fold_ended(root, (want - scanned) & foldable)
 
 
 def ledger_items_caused_by(root, ids, ended_too=False, named=()):
@@ -6976,8 +6993,8 @@ def ledger_items_caused_by(root, ids, ended_too=False, named=()):
             continue
         with open(os.path.join(d, f), encoding="utf-8") as fh:
             for ln in fh:
-                if '"caused_by"' not in ln and not (named and any(n in ln for n in named)):
-                    continue
+                if want.isdisjoint(_CAUSED_BY_RE.findall(ln)) and not (named and any(n in ln for n in named)):
+                    continue    # parse only a line caused by a wanted id or naming a named one
                 try:
                     e = json.loads(ln)
                 except ValueError:

@@ -115,6 +115,48 @@ def t_closed_or_dropped_items_do_not_hold():
     check(r is None and "road_back_items" in passed, "an item done by a verify pass, with no close, does not hold", r)
 
 
+def t_the_fold_runs_only_when_an_item_could_end_by_it():
+    """The ledger's own fold (model.replay over the whole ledger, seconds on the live one) runs only for an item that
+    is not ended by a close, drop or supersede line and has a verify, implemented or live line: only those three verbs
+    end an item in the fold with no close line. `./pipe show <mod at in_game>` read 3.5 s on every call while it ran
+    for every open item (tip_red-20261205212252, 2026-12-06)."""
+    import model as MO
+    real, calls = MO.replay, []
+
+    def counted(*a, **kw):
+        calls.append(1)
+        return real(*a, **kw)
+    MO.replay = counted
+    try:
+        root = make("fold_skip", BASE)
+        M._FOLDS.clear()
+        ended = M.ledger_ended(root, ["RIMMANDRAKE_RENAME_RMOD_DEFS_OPEN_ONE", "RIMMANDRAKE_FIND_RMOD_SCAR_LIVE_ONLY_ONE"])
+        check(ended == set() and not calls, "open items with no verify, implemented or live line need no fold",
+              {"ended": ended, "folds": len(calls)})
+        v = "RIMMANDRAKE_FIX_RMOD_VERIFIED_DONE_ONE"
+        root = make("fold_needed", BASE + [
+            ev(8, "file", v, caused_by=DRIVER, title="verified", kind="task", **{"for": "BENCH"}),
+            ev(9, "implemented", v, sha="b" * 40, needs="offline",
+               criteria=[{"id": "c1", "text": "it works", "level": "L0"}]),
+            ev(10, "verify", v, sha="b" * 40, result="pass", level="L0", config="x", evidence="e")])
+        M._FOLDS.clear()
+        ended = M.ledger_ended(root, [v, "RIMMANDRAKE_RENAME_RMOD_DEFS_OPEN_ONE"])
+        check(ended == {v} and len(calls) == 1, "an item with a verify line still gets the fold, and ends by it",
+              {"ended": ended, "folds": len(calls)})
+        # an item closed in the legacy head file (ledger/events.jsonl, read by the fold, not by the shard scan) is
+        # ended: five such items read open on the live ledger when the gate looked at the shards alone
+        h = "RIMMANDRAKE_FIX_RMOD_CLOSED_IN_HEAD_ONE"
+        root = make("fold_head", BASE)
+        put(root, "infrastructure/state/ledger/events.jsonl", lines([
+            ev(11, "file", h, caused_by=DRIVER, title="old", kind="task", ts="2026-09-20T10:00:00Z", **{"for": "BENCH"}),
+            ev(12, "close", h, sha="c" * 12, ts="2026-09-20T11:00:00Z")]))   # the head file's era: before the close gate
+        M._FOLDS.clear()
+        ended = M.ledger_ended(root, [h])
+        check(ended == {h}, "an item closed in the legacy head file reads ended", {"ended": ended})
+    finally:
+        MO.replay = real
+
+
 def t_a_live_only_item_does_not_hold_an_offline_stage():
     only_live = BASE + [ev(5, "close", "RIMMANDRAKE_RENAME_RMOD_DEFS_OPEN_ONE"),
                         ev(6, "close", "RIMMANDRAKE_FIX_RMOD_NAMED_ELSEWHERE_ONE")]
@@ -186,7 +228,8 @@ def main():
         for t in (t_an_open_repair_item_holds_the_stage_exit, t_closed_or_dropped_items_do_not_hold,
                   t_a_live_only_item_does_not_hold_an_offline_stage,
                   t_an_item_that_cannot_be_read_holds_and_says_could_not_look,
-                  t_a_forward_move_or_another_stage_holds_nothing, t_advance_writes_the_item_of_the_run_that_moves):
+                  t_a_forward_move_or_another_stage_holds_nothing, t_advance_writes_the_item_of_the_run_that_moves,
+                  t_the_fold_runs_only_when_an_item_could_end_by_it):
             try:
                 t()
             except Exception as e:  # noqa: BLE001  a crash is a FAIL of that test, the others still run
