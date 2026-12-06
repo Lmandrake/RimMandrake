@@ -963,6 +963,12 @@ def apply(g: Git, p: dict, seat: str) -> str:
     return "; ".join(notes)
 
 
+def sync_lock_path(g: Git) -> str:
+    """The clone's one sync lock, in its git dir: every sync of the clone (./sync, ./publish, the runner units) holds it
+    from the overlay's give-back to its lay again."""
+    return os.path.join(g.run("rev-parse", "--absolute-git-dir").strip(), "rm-seat-sync.lock")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--repo")
@@ -977,6 +983,18 @@ def main(argv=None) -> int:
         print(f"REFUSED: {start} is not inside a git clone")
         return 1
     g = Git(r.stdout.strip())
+    if a.dry_run:
+        return _main_locked(g, a)
+    # one sync of a clone at a time (one_sync_at_a_time_scenario): two at once met on index.lock, and the loser's undo put
+    # old bytes back over the winner's sync (SteveDesktop ~/rm/dispatch, 2026-12-05). No timeout: the danger is a hung
+    # sync holding the lock, and each caller's own deadline (a unit's TimeoutStartSec, publish's) ends that process,
+    # which frees the lock.
+    with open(sync_lock_path(g), "a") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        return _main_locked(g, a)
+
+
+def _main_locked(g, a) -> int:
     seat = os.path.basename(g.repo)
     # runner_sync_is_one_command (design/specs/2026-12-04-test-time-budgets/boundary.md): a runner clone gives its
     # overlay of the last-verified pointer's code back before the sync and lays it again after, so the sync sees a clean

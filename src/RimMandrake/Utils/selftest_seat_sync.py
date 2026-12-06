@@ -86,6 +86,29 @@ def landed_twin_scenario(td):
           and Path(seat, "r.json").read_text() == "r3\n", "HEAD equals origin/main and r.json holds upstream's edit")
 
 
+def one_sync_at_a_time_scenario(repo):
+    """2026-12-05 1:26 PM on SteveDesktop: rm-verified-pointer and rm-door-reads-refresh synced ~/rm/dispatch at once;
+    one met the other's index.lock after its carry, put the file's old bytes back over the other's sync, and every sync
+    after refused on that file for six hours. A sync of a clone waits while another sync of it holds the clone's lock."""
+    import threading
+    lock = S.sync_lock_path(S.Git(repo))
+    holder = subprocess.Popen([sys.executable, "-c", "import fcntl,sys,time; f=open(sys.argv[1],'a'); "
+                               "fcntl.flock(f, fcntl.LOCK_EX); print('held', flush=True); time.sleep(60)", lock],
+                              stdout=subprocess.PIPE, text=True)
+    try:
+        check(holder.stdout.readline().strip() == "held", "a peer sync holds the clone's sync lock")
+        out = []
+        t = threading.Thread(target=lambda: out.append(run(repo)), daemon=True)
+        t.start()
+        t.join(1.5)
+        check(t.is_alive() and not out, "a second sync of the same clone waits while the first holds the lock")
+    finally:
+        holder.kill()
+        holder.wait()
+    t.join(30)
+    check(not t.is_alive() and out and out[0][0] == 0, "it syncs once the first ends: %r" % (out,))
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         os.environ["HOME"] = td
@@ -374,6 +397,8 @@ def main() -> int:
                   "its undo keeps the completed line whole: %r" % f.read_bytes())
         finally:
             S._blob = real_blob
+        git(seat, "checkout", "-q", "--", ".")
+        one_sync_at_a_time_scenario(seat)
         landed_twin_scenario(td)
     print(f"{'ALL PASS' if not FAILS else f'{len(FAILS)} FAIL'}")
     return 1 if FAILS else 0
