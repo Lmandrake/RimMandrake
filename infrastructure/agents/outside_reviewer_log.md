@@ -2524,3 +2524,10 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `7f5655f71`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2186 matched`: 2025 read, 161 flagged, 0 left), Kind 4 `rulings.csv` (336 BARE rows, 0 missing from `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since the 21:46 PST re-audits at `40b63f92560`, and all XML changes since the 20:14 PST 135-mod sweep at `4787492e557` belong to the five re-audited mods). No review job remains across job kinds 1 through 5.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+## SCAN_UNREAD_PIPELINE selftest_repair_at_refusal.py (upstream update)   Sat Dec  5 22:40:48 PST 2026
+- files: src/RimMandrake/rimflow/selftest_repair_at_refusal.py
+- result: CLEAN
+- what: Read `selftest_repair_at_refusal.py` whole against `design/specs/2026-11-21-repair-at-the-refusal/boundary.md`. `boundary_check.py` covers 21 of 21 promises, and the selftest passes (`0 failed`). Added one polish nit on `design/specs/2026-11-21-repair-at-the-refusal/polish.md` for two uncleaned `mkdtemp` folders. Marked clean; census reads `RESULT: 0 left of 2186 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing

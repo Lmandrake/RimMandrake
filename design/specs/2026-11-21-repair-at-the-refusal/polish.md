@@ -5,3 +5,4 @@
 - Two NOTE conventions now exist for the same idea: `form_fault.repaired` ("NOTE (form, repaired)") and `principal.form` ("NOTE (form, waived for the …)"); one helper would do.
 - `form_fault.owe_repair` keeps every done repair in state.json for its fingerprint; no pruning.
 - `fault_repair_step` files a new item on each refused repair launch; `form_repair_step` reuses its filed item (a-refused-repair-launch-reuses-its-filed-item), the fault-loop one does not yet.
+- `selftest_repair_at_refusal.py` leaves two `mkdtemp` folders on exit (`rerunrace_`, `rerunblocks_`); clean them in `finally`.
