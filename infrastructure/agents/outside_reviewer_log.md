@@ -2945,6 +2945,14 @@ Outcome: CLEAN
 - machine: nothing
 
 
+## DEF_AUDIT Pyrelands   Sun Dec  6 09:50:28 PST 2026
+- files: 40 XML files under src/RimMandrake/Pyrelands/ (updated in `74758fafc05`: edited 8 XML files, removed 4 obsolete XML files)
+- result: AUDIT 0
+- what: Audited all 40 Pyrelands XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks. Verified `RM_Pyrelands` sets `animalDensity` to `2.1`, and `WildAnimals_Pyrelands.xml` uses `PatchOperationFindMod`. Verified `RM_IgnitionBiomeWind`, `RM_IgnitionWeatherAsh`, and `RM_IgnitionWeatherSmoke` exist in `Ignition` C# and guard with standalone `MayRequire="mandrake.rm.ignition"`. All 6 patch files resolve against `src/` and Core/DLC defs, and 0 undeclared def references remain. Updated `infrastructure/agents/outside_review/def_audit/Pyrelands.md` (`read: 40 XML files; findings: 0; could not look: 0`).
+- landed: branch outside-review/DEF_AUDIT_Pyrelands (`64f56e23b9b`); log on main
+- machine: nothing
+
+
 ## RIMMANDRAKE_AUTOBUILD_PYRELANDS_THREE_BARS_LEFT   2026-12-06 09:30 PST
 - result: HANDED BACK
 - why: no outcome check on marked ticket
