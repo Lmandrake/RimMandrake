@@ -1,0 +1,2 @@
+A tests file run whose output is captured whole (subprocess capture_output) holds every byte in the reader: on 2026-12-05 one boundary tests file wrote about 2.9 GB on Archmagi and rm-codebase-now.service was OOM-killed, so CODEBASE_NOW went 83 min stale. Keep a bounded tail of a child's output when only its last line is read (code_review_status.TESTS_TAIL_BYTES). The OOM journal line plus the stuck process's rchar named the cause; py-spy cannot attach without sudo on Archmagi (ptrace_scope 1).
+item: RIMMANDRAKE_REVIVE_CLEAN_DIRTY_TREEMAP_ON_STANDING_TABS
