@@ -2937,6 +2937,14 @@ Outcome: CLEAN
 - machine: nothing
 
 
+## SCAN_UNREAD_PIPELINE judge_calibration (6 updated JSON files)   Sun Dec  6 09:43:40 PST 2026
+- files: infrastructure/state/judge_calibration/art.json, infrastructure/state/judge_calibration/blind_round.json, infrastructure/state/judge_calibration/code_fix.json, infrastructure/state/judge_calibration/live_game.json, infrastructure/state/judge_calibration/repaired_check.json, infrastructure/state/judge_calibration/walk_brief.json
+- result: CLEAN
+- what: Read all six model_check calibration rows whole against `design/specs/2026-11-30-judge-calibration-folder/boundary.md`. Verified valid JSON schema, brief lists, hashes, seed cases, and status fields. `selftest_judge_calibration.py`, `selftest_calibration_rows_current.py`, and `refusal_contract.py calibrate --no-run` all passed. Marked all six files clean. Census reads `RESULT: 0 left of 2197 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
+
+
 ## RIMMANDRAKE_AUTOBUILD_PYRELANDS_THREE_BARS_LEFT   2026-12-06 09:30 PST
 - result: HANDED BACK
 - why: no outcome check on marked ticket
