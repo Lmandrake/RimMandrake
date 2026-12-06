@@ -200,6 +200,8 @@
     <Compile Include="RM_ShadeClothExtension.cs" />
     <!-- SOLAR_HEAT_EXPOSURE_1 tranche 1: heat kinds, directional grid, sun heat, sun pathing, sun-load bar -->
     <Compile Include="RM_SunHeatMath.cs" />
+    <Compile Include="RM_MountainShadeMath.cs" />
+    <Compile Include="RM_LightSharePatches.cs" />
     <Compile Include="RM_TreeCrownExtension.cs" />
     <Compile Include="RM_TreeCrownPatches.cs" />
     <Compile Include="RM_ShadeOverlay.cs" />

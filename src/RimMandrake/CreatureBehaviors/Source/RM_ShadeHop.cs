@@ -100,8 +100,42 @@ namespace RimMandrake.CreatureBehaviors
             {
                 return false;
             }
+            // DirectSun 0.1.0 (RIMMANDRAKE_FIX_SUNDASH_READ_WEATHER_COVER_HEAT_ALREADY_DOES, bar animals_dash_shade):
+            // dash only when weather-scaled open sun actually exceeds this animal's safe temperature max; under a gentle
+            // sun, on a cold map, or under dim weather (e.g. Contagion Bloom) animals graze in the open.
+            if (!OpenSunIsHot(pawn, grid))
+            {
+                return false;
+            }
             graph = grid.PatchGraph;
             return graph != null;
+        }
+
+        /// <summary>Exposure in open sun with any worn cover and the same weather factor that sun heat applies
+        /// (RM_MapComponent_ShadeGrid.ExposureFor x RM_WeatherSenseExtension.SunFactor).</summary>
+        public static float OpenSunExposure(Pawn pawn, float cover = 0f)
+        {
+            float ex = RM_SunHeatMath.WithCover(1f, cover);
+            if (pawn?.Map != null && RM_CreatureBehaviorsSettings.directSunWeatherDims)
+            {
+                ex *= RM_WeatherSenseExtension.SunFactor(pawn.Map);
+            }
+            return ex;
+        }
+
+        /// <summary>Felt temperature in open sun (weather-scaled) for this pawn.</summary>
+        public static float OpenSunFeltC(Pawn pawn, RM_MapComponent_ShadeGrid grid, float cover = 0f)
+        {
+            float baseOffset = grid?.EffectiveHeatOffsetC ?? 0f;
+            float offset = RM_DirectSun.FeltOffsetC(OpenSunExposure(pawn, cover), baseOffset,
+                RM_CreatureBehaviorsSettings.sunHeatStrength, pawn.BodySize);
+            return pawn.Map.mapTemperature.OutdoorTemp + offset;
+        }
+
+        /// <summary>True when open sun (weather-scaled) pushes this pawn past its safe temperature max.</summary>
+        public static bool OpenSunIsHot(Pawn pawn, RM_MapComponent_ShadeGrid grid)
+        {
+            return RM_DashMath.NeedsShadeInSun(OpenSunFeltC(pawn, grid, 0f), pawn.SafeTemperatureRange().max);
         }
 
         /// <summary>How far (cost units, 10 per cell) this pawn can cross
@@ -127,16 +161,16 @@ namespace RimMandrake.CreatureBehaviors
         public static int AnimalDashCost(Pawn pawn, RM_SunHeatExtension ext)
         {
             float race = pawn.def.GetModExtension<RM_SunDashExtension>()?.rangeFactor ?? 1f;
-            return RangeCost(pawn, ext, 1f, ext.dashHeatstrokeBudget, SprintFactor,
+            return RangeCost(pawn, ext, OpenSunExposure(pawn, 0f), ext.dashHeatstrokeBudget, SprintFactor,
                 RM_CreatureBehaviorsSettings.shadeHopRangeMultiplier * race, ext.minDashCells, ext.maxDashCells);
         }
 
         /// <summary>§6: a colonist's go-and-return budget in open sun, net
-        /// of the shade it carries (a parasol).</summary>
+        /// of the shade it carries (a parasol) and weather cover.</summary>
         public static int ColonistRingCost(Pawn pawn, RM_MapComponent_ShadeGrid grid)
         {
             RM_SunHeatExtension ext = grid.HeatExtension;
-            float exposure = RM_SunHeatMath.WithCover(1f, RM_ShadeGear.WornCover(pawn, out _));
+            float exposure = OpenSunExposure(pawn, RM_ShadeGear.WornCover(pawn, out _));
             return RangeCost(pawn, ext, exposure, ext.ringHeatstrokeBudget, JogFactor, 1f, 0f, ext.ringMaxCells);
         }
 

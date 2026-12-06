@@ -1394,6 +1394,320 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 Console.WriteLine("  C_no_condition_lengthens READ: " + writes + " writes of the length per height, each the geometry or the haze factor (off as shipped)");
             });
 
+
+            // ── DirectSun 0.1.0, bundle step 1: the mountain layer and the light share, run on the SHIPPED kernels
+            // (RM_MountainShadeMath.cs) against a hand-made roof grid. The range of situations: E 1..89 degrees, the
+            // shadow's bearing at the 8 octants and 8 off-axis bearings, a ridge (3 cells wide) and a massif (40 wide),
+            // an edge of one cell (a wall's height), a roof strip removed mid-edge, a mass running off the map. Left out:
+            // real generated terrain and the drawing (sc_mountain_bulk_and_height, mountain_band_drawn: live), the
+            // live roof grid's write path (RoofGrid.SetRoof patch: live, sc_mountain_mined_and_unroofed).
+            Case("C_mountain_fake_map", () =>
+            {
+                const int W = 200, H = 140;
+                float tip = 0.6f; // the shade grid's ShadowTipShade
+                Func<bool[]> fresh = () => new bool[W * H];
+                Action<bool[], int, int, int, int> roof = (m, x0, x1, z0, z1) =>
+                {
+                    for (int z = z0; z <= z1; z++) for (int x = x0; x <= x1; x++) m[z * W + x] = true;
+                };
+                // ridge x 20..22, z 10..40; massif x 20..59, z 60..110; an unroofed outcrop is not in the mask at all.
+                bool[] mass = fresh();
+                roof(mass, 20, 22, 10, 40);
+                roof(mass, 20, 59, 60, 110);
+                Func<bool[], float, float, float, float[]> band = (m, e, dx, dz) =>
+                {
+                    var hts = new float[W * H];
+                    RM_MountainShade.Heights(m, W, H, RM_MountainShade.DefaultSlope, RM_MountainShade.DefaultPeak, hts);
+                    var b = new float[W * H];
+                    RM_MountainShade.CastBand(hts, m, W, H, dx, dz, RM_SunHeatMath.ShadowLengthPerHeight(e), tip, b);
+                    return b;
+                };
+                int worstRatio = int.MaxValue; string worstAt = "";
+                foreach (float e in new[] { 3f, 10f, 20f, 30f, 45f, 60f, 70f, 75f, 85f })
+                {
+                    float[] b = band(mass, e, 1f, 0f);
+                    int ridge = RM_MountainShade.RunLength(b, W, H, 22, 25, 1, 0);
+                    int massif = RM_MountainShade.RunLength(b, W, H, 59, 85, 1, 0);
+                    // Below the flank's own angle atan(slope) a massif throws farther than a ridge; above it a cone of that
+                    // flank throws only its edge's lee, as a ridge does (a fact of the geometry, not a fault).
+                    double flank = Math.Atan(RM_MountainShade.DefaultSlope) * 180.0 / Math.PI;
+                    if (e < flank - 1.0)
+                        Assert(massif > ridge, "at E " + e + " (under the flank's " + flank.ToString("0") + " deg) the massif's band (" + massif + ") is not longer than the ridge's (" + ridge + ")");
+                    else
+                        Assert(massif >= ridge, "at E " + e + " the massif's band (" + massif + ") is shorter than the ridge's (" + ridge + ")");
+                    if (ridge > 0 && massif - ridge < worstRatio) { worstRatio = massif - ridge; worstAt = "E " + e; }
+                    // the up-sun side reads no band
+                    Assert(!(b[85 * W + 19] > 0f), "at E " + e + " the up-sun side of the massif reads band shade");
+                    Console.WriteLine("  C_mountain_fake_map READ: E " + e + " ridge band " + ridge + " cells, massif band " + massif + " cells");
+                }
+                Console.WriteLine("  C_mountain_fake_map WORST: massif band less ridge band " + worstRatio + " cells at " + worstAt + " (limit: > 0 under the flank's angle)");
+                // each band longer at E 10 than at E 30
+                float[] b10 = band(mass, 10f, 1f, 0f), b30 = band(mass, 30f, 1f, 0f);
+                Assert(RM_MountainShade.RunLength(b10, W, H, 22, 25, 1, 0) > RM_MountainShade.RunLength(b30, W, H, 22, 25, 1, 0), "the ridge's band is not longer at E 10 than at E 30");
+                Assert(RM_MountainShade.RunLength(b10, W, H, 59, 85, 1, 0) > RM_MountainShade.RunLength(b30, W, H, 59, 85, 1, 0), "the massif's band is not longer at E 10 than at E 30");
+                // the same over every bearing: a massif and a ridge as discs, so each bearing sees the same shape
+                int bearings = 0;
+                foreach (float deg in new[] { 0f, 45f, 90f, 135f, 180f, 225f, 270f, 315f, 20f, 70f, 110f, 160f, 200f, 250f, 290f, 340f })
+                {
+                    float r = (float)(deg * Math.PI / 180.0);
+                    float dx = (float)Math.Cos(r), dz = (float)Math.Sin(r);
+                    bool[] discs = fresh();
+                    for (int z = 0; z < H; z++) for (int x = 0; x < W; x++)
+                    {
+                        float a = (x - 50) * (x - 50) + (z - 70) * (z - 70), c = (x - 150) * (x - 150) + (z - 70) * (z - 70);
+                        if (a <= 18 * 18 || c <= 2.2f * 2.2f) discs[z * W + x] = true;
+                    }
+                    foreach (float e in new[] { 10f, 30f })
+                    {
+                        float[] b = band(discs, e, dx, dz);
+                        int big = RayRun(b, discs, W, H, 50, 70, dx, dz), small = RayRun(b, discs, W, H, 150, 70, dx, dz);
+                        Assert(big > small, "bearing " + deg + " E " + e + ": the massif's band (" + big + ") is not longer than the ridge's (" + small + ")");
+                        Assert(small > 0, "bearing " + deg + " E " + e + ": the small mass throws no band");
+                    }
+                    bearings++;
+                }
+                Console.WriteLine("  C_mountain_fake_map READ: " + bearings + " bearings x 2 E, the massif longer than the ridge at each");
+                // an edge one cell deep stands a wall's height: it throws the cells a wall's lee throws (RM_SunHeatMath.CastInto),
+                // and an unroofed outcrop is not in the mask: the layer writes nothing near it (its lee is the thing path's,
+                // a wall's height, R_outcrop_is_rock).
+                int edgeWorst = 0;
+                foreach (float e in new[] { 10f, 20f, 30f, 45f, 60f, 80f })
+                {
+                    bool[] edge = fresh();
+                    roof(edge, 100, 100, 30, 30);
+                    float[] b = band(edge, e, 1f, 0f);
+                    var wall = new float[W * H];
+                    RM_SunHeatMath.CastInto(wall, W, H, 100, 30, 1f, 0f,
+                        RM_SunHeatMath.ShadowLength(1f, RM_SunHeatMath.ShadowLengthPerHeight(e), 16f), tip);
+                    int bl = RM_MountainShade.RunLength(b, W, H, 100, 30, 1, 0), wl = RM_MountainShade.RunLength(wall, W, H, 100, 30, 1, 0);
+                    // The wall's cast fades its tip to nothing past 0.75 of its length (CastInto), the band's ends at the
+                    // shadow's near edge: the two agree within that one tip cell.
+                    Assert(Math.Abs(bl - wl) <= 1, "at E " + e + " a one-cell mass throws " + bl + " cells, a wall's lee " + wl + " (more than the one tip cell apart)");
+                    edgeWorst = Math.Max(edgeWorst, Math.Abs(bl - wl));
+                }
+                Console.WriteLine("  C_mountain_fake_map WORST: a one-cell mass against a wall's lee, " + edgeWorst + " cell(s) apart over 6 E (limit: 1, the tip cell)");
+                {
+                    float[] none = band(fresh(), 10f, 1f, 0f);
+                    int any = 0; foreach (float v in none) if (v > 0f) any++;
+                    Assert(any == 0, "with no mountain roof (an unroofed outcrop) the layer wrote " + any + " cells");
+                }
+                // a massif mined out under its roof: the roof is the only input, so the band is the unmined band. Model the mine
+                // as the roof grid read again after the rock is gone: the same roof, the same band, cell by cell.
+                {
+                    float[] before = band(mass, 20f, 1f, 0f);
+                    bool[] mined = (bool[])mass.Clone(); // the rock is not an input; the roof stays
+                    float[] after = band(mined, 20f, 1f, 0f);
+                    for (int i = 0; i < W * H; i++) Assert(before[i] == after[i], "the mined massif's band differs at cell " + i);
+                }
+                // a strip of edge cells with its roof removed stops counting: the band behind the strip is shorter, the rest unchanged
+                {
+                    float[] before = band(mass, 20f, 1f, 0f);
+                    bool[] cut = (bool[])mass.Clone();
+                    for (int z = 80; z <= 90; z++) for (int x = 50; x <= 59; x++) cut[z * W + x] = false;
+                    float[] after = band(cut, 20f, 1f, 0f);
+                    int behindBefore = 0; for (int x = 60; x < W; x++) if (before[85 * W + x] > 0f) behindBefore++;
+                    int beyondStrip = 0; for (int x = 60; x < W; x++) if (after[85 * W + x] > 0f) beyondStrip++;
+                    Assert(beyondStrip < behindBefore, "the band behind the unroofed strip is not shorter (" + beyondStrip + " vs " + behindBefore + ")");
+                    // rows far from the strip are unchanged
+                    for (int z = 60; z <= 70; z++) for (int x = 60; x < W; x++)
+                        Assert(before[z * W + x] == after[z * W + x], "a band cell far from the strip changed at (" + x + "," + z + ")");
+                    Console.WriteLine("  C_mountain_fake_map READ: roof strip removed, the band behind it " + behindBefore + " -> " + beyondStrip + " cells, rows 60-70 unchanged");
+                }
+                // no cast cap: at E 3 the massif's band reaches the map edge (12 x cot 3 = 229 cells > the 140 left)
+                {
+                    float[] b3 = band(mass, 3f, 1f, 0f);
+                    int run = RM_MountainShade.RunLength(b3, W, H, 59, 85, 1, 0);
+                    Assert(run == W - 1 - 59, "at E 3 the massif's band stops at " + run + " cells, not the map edge (" + (W - 1 - 59) + ")");
+                    Console.WriteLine("  C_mountain_fake_map READ: E 3 band " + run + " cells, to the map edge (no cap; the thing path caps at 16)");
+                }
+                // R_drawn_band_one_layer: StampBandShadow stamps band cells at cell centres and max-joins with crowns
+                {
+                    const int sw = 30, sh = 20, tpc = 3;
+                    bool[] sm = new bool[sw * sh];
+                    for (int z = 5; z <= 14; z++) for (int x = 2; x <= 7; x++) sm[z * sw + x] = true;
+                    var shh = new float[sw * sh];
+                    var sb = new float[sw * sh];
+                    RM_MountainShade.Heights(sm, sw, sh, RM_MountainShade.DefaultSlope, RM_MountainShade.DefaultPeak, shh);
+                    int bCells = RM_MountainShade.CastBand(shh, sm, sw, sh, 1f, 0f, RM_SunHeatMath.ShadowLengthPerHeight(30f), tip, sb);
+                    Assert(bCells > 0, "small massif cast no band");
+                    var alpha = new float[sw * tpc * sh * tpc];
+                    // Stamp a crown overlapping the band first; max-join must never exceed 1.
+                    RM_SunHeatMath.StampCrownShadow(alpha, sw * tpc, sh * tpc, tpc, 10.5f, 10.5f, 3f, RM_SunHeatMath.CrownShadowCore, 0.9f);
+                    int stamped = RM_MountainShade.StampBandShadow(alpha, sw * tpc, sh * tpc, tpc, sb, sw, sh);
+                    Assert(stamped == bCells, "StampBandShadow counted " + stamped + " cells, band had " + bCells);
+                    int bandHit = 0, openZero = 0;
+                    for (int z = 0; z < sh; z++) for (int x = 0; x < sw; x++)
+                    {
+                        float a = alpha[(z * tpc + tpc / 2) * (sw * tpc) + (x * tpc + tpc / 2)];
+                        Assert(a >= 0f && a <= 1f + 1e-6f, "drawn shadow alpha out of [0,1]: " + a);
+                        if (sb[z * sw + x] > 0f) { Assert(a >= sb[z * sw + x] - 1e-5f, "band cell (" + x + "," + z + ") not drawn"); bandHit++; }
+                        else if (Math.Abs(x - 10) > 4 || Math.Abs(z - 10) > 4) { Assert(a == 0f, "open cell (" + x + "," + z + ") drew " + a); openZero++; }
+                    }
+                    Assert(bandHit == bCells && openZero > 0, "drawn band coverage mismatch");
+                    // Empty band stamps 0 cells and leaves alpha untouched.
+                    var emptyAlpha = new float[sw * tpc * sh * tpc];
+                    Assert(RM_MountainShade.StampBandShadow(emptyAlpha, sw * tpc, sh * tpc, tpc, new float[sw * sh], sw, sh) == 0, "empty band stamped cells");
+                    Console.WriteLine("  C_mountain_fake_map READ: StampBandShadow matched " + bandHit + "/" + bCells + " band cells, max-joined with crown <= 1");
+                }
+            });
+
+            Case("C_band_rebuild_equal", () =>
+            {
+                // A band rebuilt from the same roof grid, after a save and a reload (the roof grid round-tripped through its
+                // def names), in any order of other work, equals the first band cell by cell. The layer saves nothing.
+                const int W = 160, H = 120;
+                var rnd = new Random(20261205);
+                int cases = 0;
+                for (int trial = 0; trial < 12; trial++)
+                {
+                    bool[] mass = new bool[W * H];
+                    int blobs = 3 + rnd.Next(5);
+                    for (int k = 0; k < blobs; k++)
+                    {
+                        int cx = rnd.Next(W), cz = rnd.Next(H), r = 2 + rnd.Next(25);
+                        for (int z = 0; z < H; z++) for (int x = 0; x < W; x++)
+                            if ((x - cx) * (x - cx) + (z - cz) * (z - cz) <= r * r) mass[z * W + x] = true;
+                    }
+                    string[] saved = new string[W * H];
+                    for (int i = 0; i < W * H; i++) saved[i] = mass[i] ? (rnd.Next(2) == 0 ? "RoofRockThick" : "RoofRockThin") : (rnd.Next(4) == 0 ? "RoofConstructed" : "");
+                    bool[] loaded = new bool[W * H];
+                    for (int i = 0; i < W * H; i++) loaded[i] = saved[i] == "RoofRockThick" || saved[i] == "RoofRockThin";
+                    float e = 2f + (float)rnd.NextDouble() * 80f;
+                    float deg = (float)rnd.NextDouble() * 360f;
+                    float dx = (float)Math.Cos(deg * Math.PI / 180.0), dz = (float)Math.Sin(deg * Math.PI / 180.0);
+                    float lph = RM_SunHeatMath.ShadowLengthPerHeight(e);
+                    var h1 = new float[W * H]; var b1 = new float[W * H];
+                    RM_MountainShade.Heights(mass, W, H, RM_MountainShade.DefaultSlope, RM_MountainShade.DefaultPeak, h1);
+                    RM_MountainShade.CastBand(h1, mass, W, H, dx, dz, lph, 0.6f, b1);
+                    // other work between: a band at another sun into the same buffers, then the rebuild
+                    var h2 = new float[W * H]; var b2 = new float[W * H];
+                    RM_MountainShade.Heights(loaded, W, H, RM_MountainShade.DefaultSlope, RM_MountainShade.DefaultPeak, h2);
+                    RM_MountainShade.CastBand(h2, loaded, W, H, -dz, dx, RM_SunHeatMath.ShadowLengthPerHeight(45f), 0.6f, b2);
+                    RM_MountainShade.Heights(loaded, W, H, RM_MountainShade.DefaultSlope, RM_MountainShade.DefaultPeak, h2);
+                    RM_MountainShade.CastBand(h2, loaded, W, H, dx, dz, lph, 0.6f, b2);
+                    for (int i = 0; i < W * H; i++)
+                        Assert(b1[i] == b2[i], "trial " + trial + ": the rebuilt band differs at cell " + i + " (" + b1[i] + " vs " + b2[i] + ")");
+                    cases++;
+                }
+                // Spread recompute slicing (RIMMANDRAKE_SPREAD_SHADE_GRID_RECOMPUTE_OVER_ITS_INTERVAL): every cell
+                // visited exactly once across DefaultSlices, and a sliced cast produces the exact same grid.
+                foreach (int total in new[] { 1, 63, 64, 65, 14400, 62500, 75625 })
+                {
+                    var seen = new int[total];
+                    for (int s = 0; s < RM_ShadeSweepKernel.DefaultSlices; s++)
+                    {
+                        RM_ShadeSweepKernel.SliceRange(total, s, RM_ShadeSweepKernel.DefaultSlices, out int a, out int b);
+                        Assert(a >= 0 && b >= a && b <= total, "invalid slice range [" + a + "," + b + ") for " + total);
+                        for (int i = a; i < b; i++) seen[i]++;
+                    }
+                    for (int i = 0; i < total; i++) Assert(seen[i] == 1, "cell " + i + " of " + total + " visited " + seen[i] + " times");
+                }
+                Console.WriteLine("  C_band_rebuild_equal READ: " + cases + " random roof grids, E 2..82, any bearing: rebuild equals the first, cell by cell; 7 map sizes sliced cleanly across " + RM_ShadeSweepKernel.DefaultSlices + " slices");
+            });
+
+            Case("C_light_share", () =>
+            {
+                // R_light_share on the shipped RM_LightShare, with vanilla's own light curve (PlantUtility.GrowthRateFactorFor_Light
+                // is GenMath.InverseLerp(growMinGlow, growOptimalGlow, glow), read via RimSage 2026-12-05).
+                Func<float, float, float, float> F = (min, opt, glow) => GenMath.InverseLerp(min, opt, glow);
+                float floor = RM_LightShare.DefaultDiffuseFloor;
+                // the sun's share: 1 in the open, falls with shade, never under the floor
+                foreach (float fl in new[] { 0f, 0.2f, floor, 0.8f, 1f })
+                {
+                    float prev = 2f;
+                    for (int k = 0; k <= 20; k++)
+                    {
+                        float s = k / 20f, sh = RM_LightShare.SunShare(s, fl);
+                        Assert(sh <= prev + 1e-6f, "the share rises with shade at floor " + fl + " shade " + s);
+                        Assert(sh >= fl - 1e-6f, "the share " + sh + " falls under the floor " + fl);
+                        prev = sh;
+                    }
+                    Assert(Math.Abs(RM_LightShare.SunShare(0f, fl) - 1f) < 1e-6f, "open ground does not keep the whole sun");
+                    Assert(Math.Abs(RM_LightShare.SunShare(1f, fl) - fl) < 1e-6f, "full shade does not read the floor");
+                }
+                // a crop that grows in the sun grows slower in shade and never stops, at every sky glow it grows by
+                int read = 0; float worst = 1f; string worstAt = "";
+                foreach (var crop in new[] { new[] { 0.51f, 1f }, new[] { 0.3f, 1f }, new[] { 0.7f, 1f } })
+                {
+                    for (float sky = 0.3f; sky <= 1.0001f; sky += 0.05f)
+                    {
+                        float sun = F(crop[0], crop[1], sky);
+                        if (!(sun > 0f)) continue;
+                        for (int k = 1; k <= 10; k++)
+                        {
+                            float s = k / 10f;
+                            float lamp = 0f;
+                            float v = RM_LightShare.PlantLightFactor(sun, sun, F(crop[0], crop[1], lamp), s, floor, true);
+                            Assert(v < sun, "a shaded crop (min " + crop[0] + ", sky " + sky + ", shade " + s + ") grows as fast as in the sun");
+                            Assert(v > 0f, "a shaded crop stops (min " + crop[0] + ", sky " + sky + ", shade " + s + ")");
+                            if (v / sun < worst) { worst = v / sun; worstAt = "min " + crop[0] + " sky " + sky.ToString("0.00") + " shade " + s; }
+                            read++;
+                        }
+                    }
+                }
+                Console.WriteLine("  C_light_share READ: " + read + " crop x sky x shade cases; worst shaded/sun factor " + worst.ToString("0.000") + " at " + worstAt + " (limit: > 0 and < 1; the floor " + floor + ")");
+                // a lamp's light above the share wins: a sun lamp (glow 1) feeds a shaded crop as the sun does
+                {
+                    float sun = F(0.51f, 1f, 1f), lamp = F(0.51f, 1f, 1f);
+                    float v = RM_LightShare.PlantLightFactor(Math.Max(sun, lamp), sun, lamp, 1f, floor, true);
+                    Assert(Math.Abs(v - sun) < 1e-6f, "a sun-lamp crop in full shade reads " + v + ", the sun row " + sun);
+                    float dim = F(0.51f, 1f, 0.5f); // a plain lamp (vanilla caps lamp glow at 0.5) gives a 0.51 crop nothing
+                    float v2 = RM_LightShare.PlantLightFactor(sun, sun, dim, 0.5f, floor, true);
+                    Assert(Math.Abs(v2 - sun * RM_LightShare.SunShare(0.5f, floor)) < 1e-6f, "a dim lamp under the share changed the shaded light");
+                }
+                // off: vanilla's light exactly, whatever the shade; no shade: vanilla's light exactly
+                foreach (float s in new[] { 0f, 0.3f, 1f })
+                {
+                    Assert(RM_LightShare.PlantLightFactor(0.77f, 0.77f, 0f, s, floor, false) == 0.77f, "off, the light is not vanilla's at shade " + s);
+                }
+                Assert(RM_LightShare.PlantLightFactor(0.77f, 0.77f, 0f, 0f, floor, true) == 0.77f, "with no shade the light is not vanilla's");
+                // a tree's own crown is left out: where its own crown tops the cell it reads the shade without crowns
+                Assert(RM_LightShare.ShadeForSelf(0.9f, 0.2f, true) == 0.2f, "a tree reads its own crown");
+                Assert(RM_LightShare.ShadeForSelf(0.9f, 0.2f, false) == 0.9f, "a tree under another tree's crown does not read it");
+                // a panel: in sun 1, wholly in the band the floor, partly shaded between
+                Assert(RM_LightShare.PanelFactor(new[] { 0f, 0f, 0f, 0f }, 4, floor, true) == 1f, "a panel in sun loses output");
+                float band = RM_LightShare.PanelFactor(new[] { 1f, 1f, 1f, 1f }, 4, floor, true);
+                float part = RM_LightShare.PanelFactor(new[] { 1f, 1f, 0f, 0f }, 4, floor, true);
+                Assert(Math.Abs(band - floor) < 1e-6f && part > band && part < 1f, "panel factors: band " + band + ", part " + part);
+                Assert(RM_LightShare.PanelFactor(new[] { 1f, 1f, 1f, 1f }, 4, floor, false) == 1f, "off, a shaded panel loses output");
+                // the glow grid is never written, and the switch is read: the shipped patch file
+                string patch = ReadShipped("CreatureBehaviors", "Source", "RM_LightSharePatches.cs");
+                foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(patch, @"glowGrid\s*\.\s*(\w+)"))
+                {
+                    Assert(m.Groups[1].Value == "GroundGlowAt", "the light share calls glowGrid." + m.Groups[1].Value + " (R_glow_untouched: the glow grid is only read)");
+                }
+                Assert(!System.Text.RegularExpressions.Regex.IsMatch(patch, @"glowGrid\s*="), "the light share assigns the glow grid");
+                Assert(patch.Contains("RM_CreatureBehaviorsSettings.shadeTakesLightEnabled"), "the light share does not read its row");
+                string grid = ReadShipped("CreatureBehaviors", "Source", "RM_MapComponent_ShadeGrid.cs");
+                Assert(System.Text.RegularExpressions.Regex.IsMatch(grid, @"RM_LightShare\.ShadeForSelf\(castShade\[i\], castNoCrowns\[i\], own\)"),
+                       "the shade grid's light shade does not leave a plant's own crown out (RM_LightShare.ShadeForSelf)");
+                Assert(System.Text.RegularExpressions.Regex.IsMatch(patch, @"LightShadeAt\(__instance\.Position, __instance|LightShadeAt\(plant\.Position, plant"),
+                       "the plant's light does not pass the plant itself to the shade grid (its own crown cannot be left out)");
+                Console.WriteLine("  C_light_share READ: share floor " + floor + ", lamp wins, off = vanilla, own crown out, panel band/part/sun " + band.ToString("0.00") + "/" + part.ToString("0.00") + "/1, glow grid only read");
+            });
+
+            Case("sun dash: reads weather sun factor and skips gentle or cold sun", () =>
+            {
+                // RIMMANDRAKE_FIX_SUNDASH_READ_WEATHER_COVER_HEAT_ALREADY_DOES + bar animals_dash_shade:
+                // open sun under heavy weather (sunExposureFactor 0.2) or gentle E or cold air does not exceed safeMax.
+                float clearFelt = 30f + RM_DirectSun.FeltOffsetC(1f, RM_SunHeatMath.DirectSunOffsetC(55f, 75f), 1f, 1f);
+                float bloomFelt = 30f + RM_DirectSun.FeltOffsetC(0.2f, RM_SunHeatMath.DirectSunOffsetC(55f, 75f), 1f, 1f);
+                float gentleFelt = 30f + RM_DirectSun.FeltOffsetC(1f, RM_SunHeatMath.DirectSunOffsetC(55f, 5f), 1f, 1f);
+                float coldFelt = -10f + RM_DirectSun.FeltOffsetC(1f, RM_SunHeatMath.DirectSunOffsetC(55f, 20f), 1f, 1f);
+                Assert(RM_DashMath.NeedsShadeInSun(clearFelt, 45f), "hot high sun did not trigger dash");
+                Assert(!RM_DashMath.NeedsShadeInSun(bloomFelt, 45f), "Contagion Bloom (0.2 weather factor) still triggered dash (" + bloomFelt + " C)");
+                Assert(!RM_DashMath.NeedsShadeInSun(gentleFelt, 45f), "gentle terminator sun triggered dash (" + gentleFelt + " C)");
+                Assert(!RM_DashMath.NeedsShadeInSun(coldFelt, 45f), "cold map triggered dash (" + coldFelt + " C)");
+                string hop = ReadShipped("CreatureBehaviors", "Source", "RM_ShadeHop.cs");
+                Assert(hop.Contains("RM_WeatherSenseExtension.SunFactor"), "RM_ShadeHop.cs does not read RM_WeatherSenseExtension.SunFactor");
+                Assert(hop.Contains("RM_DashMath.NeedsShadeInSun"), "RM_ShadeHop.cs does not gate Eligible on RM_DashMath.NeedsShadeInSun");
+                string glare = ReadShipped("CreatureBehaviors", "Source", "RM_GlareBlind.cs");
+                Assert(glare.Contains("RM_CreatureBehaviorsSettings.sandGlareEnabled"), "RM_GlareBlind.cs does not check sandGlareEnabled");
+                Assert(glare.Contains("grid.GlareFloorAt("), "RM_GlareBlind.cs does not gate glare on natural sand (GlareFloorAt)");
+                Assert(glare.Contains("DefaultGlareHediff()"), "RM_GlareBlind.cs does not fall back to RM_GlareBlind on sunlit maps without a biome extension");
+                Console.WriteLine("  sun dash READ: clear " + clearFelt.ToString("0.0") + " C (dash), bloom " + bloomFelt.ToString("0.0") + " C / gentle " + gentleFelt.ToString("0.0") + " C / cold " + coldFelt.ToString("0.0") + " C (graze)");
+            });
+
             foreach (string p in Pass) Console.WriteLine("PASS " + p);
             foreach (string f in Fail) Console.WriteLine("FAIL " + f);
             Console.WriteLine(Pass.Count + "/" + (Pass.Count + Fail.Count) + " passed");
@@ -1531,6 +1845,27 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
         }
 
         // ── C_settings_defaults / C_no_condition_lengthens: reads of the shipped settings source ──
+
+        /// <summary>The band run along a ray from a disc's centre: the count of band cells met after the ray leaves the
+        /// mass, until the first open cell past the band (half-cell steps, the nearest cell).</summary>
+        private static int RayRun(float[] band, bool[] mass, int w, int h, int cx, int cz, float dx, float dz)
+        {
+            int run = 0, last = -1;
+            bool left = false;
+            for (int s = 1; s < 4 * (w + h); s++)
+            {
+                int x = (int)Math.Round(cx + dx * s * 0.5f), z = (int)Math.Round(cz + dz * s * 0.5f);
+                if (x < 0 || z < 0 || x >= w || z >= h) break;
+                int i = z * w + x;
+                if (i == last) continue;
+                last = i;
+                if (mass[i]) { if (left) break; continue; }
+                left = true;
+                if (!(band[i] > 0f)) break;
+                run++;
+            }
+            return run;
+        }
 
         private static string ReadShipped(params string[] parts)
         {

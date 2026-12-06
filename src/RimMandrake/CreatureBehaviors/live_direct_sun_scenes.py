@@ -3,30 +3,31 @@
 RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL). One modcheck chain per scene, named by the scene's entry point;
 each chain asserts its start state, acts, reads its expectation and runs its control (the foil) in the same pass.
 
-Written in the first offline-build batch (RIMMANDRAKE_AUTOBUILD_DIRECTSUN_THIRTYONE_BARS_LEFT, 2026-12-05) and NOT RUN in
-a game yet: the scenes run in the one live pass of the landed live plan (design/concepts/DirectSun/version/live_plan.md),
-after the build and every offline test. Later batches add the other scenes of scenes.json to this module.
+Written across the offline-build batches (RIMMANDRAKE_AUTOBUILD_DIRECTSUN_THIRTYONE_BARS_LEFT,
+RIMMANDRAKE_AUTOBUILD_DIRECTSUN_SEVENTEEN_BARS_LEFT, 2026-12-05/06) and NOT RUN in a game yet: the scenes run in the
+one live pass of the landed live plan (design/concepts/DirectSun/version/live_plan.md), after the build and every
+offline test.
 
 Scenes here (each scene's row in scenes.json is its contract; the bar it decides is in tree.json):
-  scene_cover_at_two_heights  cover_takes_sun, inv_cover     a roof, a shade tent and a worn parasol on two tiles of E
-                                                             high and low; the tent colonist walks out; foil: the open
-                                                             colonist and the parasol row off.
-  scene_settings_each_off     switches_off_cleanly, inv_settings, inv_decoy_tarp, inv_mirage, inv_shade_haze
-                                                             each row off in turn: its own part goes at the next rebuild,
-                                                             the parts it does not own stay; every row off for a day with
-                                                             no error; decoy and smoke haze off as shipped, the tarp out of
-                                                             the build menu; foil: each part read before its row moves.
-  scene_forest_floor          crowns_shade_ground, inv_tree_crowns
-                                                             a generated dense forest under a high sun: most of a stand's
-                                                             floor is crown shade, a clearing's centre is sun, a colonist's
-                                                             walk; foil: treeCanopyShadeEnabled off.
-  scene_animals_dash          animals_dash_shade, inv_shade_hop
-                                                             a wild herd between two shade patches under a hot high sun,
-                                                             a forest herd, and the same herd under a gentle sun; foil:
-                                                             shadeHopEnabled off, and the gentle sun.
-  scene_colonist_shade_path   colonists_keep_to_shade, inv_sun_pathing
-                                                             an undrafted colonist walks beside a roofed strip, a drafted
-                                                             one walks straight; foil: sunPathingEnabled off.
+  scene_sun_by_height             sun_felt_by_height, inv_direct_sun_heat
+  scene_cover_at_two_heights      cover_takes_sun, inv_cover
+  scene_lee_of_solids             solid_things_cast_lee, inv_wall_lee, inv_standing_lee_casters
+  scene_creature_lee_moves        solid_things_cast_lee, inv_moving_shade
+  scene_forest_floor              crowns_shade_ground, inv_tree_crowns
+  scene_mountain_bulk_and_height  mountain_long_shadow, inv_mountain_shade
+  scene_mountain_mined_and_unroofed mountain_long_shadow, inv_mountain_shade
+  scene_mountain_band_drawn       mountain_band_drawn, inv_drawn_crown_shadow
+  scene_crops_in_shade            shade_takes_light, inv_shade_takes_light
+  scene_panels_in_shade           shade_takes_light, inv_shade_takes_light
+  scene_readouts_name_cause       shade_readable, inv_shade_readable
+  scene_animals_dash              animals_dash_shade, inv_shade_hop
+  scene_colonist_shade_path       colonists_keep_to_shade, inv_sun_pathing
+  scene_sand_glare                sand_glare, inv_sand_glare
+  scene_settings_each_off         switches_off_cleanly, inv_settings, inv_decoy_tarp, inv_mirage, inv_shade_haze
+  scene_whole_mountain_camp       whole_camp_under_the_mountain
+  scene_band_takes_heat_and_light mountain_long_shadow, shade_takes_light, mountain_band_drawn (interaction)
+  check_tick_cost                 C_tick_cost (supports mountain_long_shadow, shade_takes_light, whole_camp)
+  scene_low_sun_flood             exploration (terminator mountain-band share; decides no bar)
 
 Outcomes. A component reads PASS, FAIL (the mod did something else than its bar says) or UNMEASURED (the start state
 did not hold, a read came back empty, or the opportunity never came: COULD NOT LOOK, never a pass). On an empty game
@@ -860,6 +861,908 @@ if Suite is not None:
             if share > SHADED_ROUTE:
                 fail("with sunPathingEnabled off the colonist still walked %.0f %% in shade: the route is chosen by "
                      "something else" % (share * 100))
+
+    # ---- shared helpers for the remaining DirectSun 0.1.0 scenes ----
+
+    def felt_temp(s, pid):
+        """Pawn's AmbientTemperature (the felt temperature vanilla's Heatstroke reads, RM_SunHeatPatches)."""
+        r = call(s, "jawa/read_paths", reads=json.dumps([{"of": "pawn:%s" % pid, "path": "AmbientTemperature"}]))
+        vals = r.get("values") or []
+        return num(vals[0].get("v")) if vals and vals[0].get("state") == "ok" else None
+
+    def hediff_sev(s, pid, def_name):
+        """Severity of `def_name` on `pid` (0.0 when the pawn is found and does not carry it, None if unreadable)."""
+        r = call(s, "jawa/pawn_census", ids=pid, limit=5)
+        for p in r.get("pawns") or []:
+            if (p.get("id") or p.get("thingId")) == pid or p.get("x") is not None:
+                hs = (p.get("health") or {}).get("hediffs")
+                if not isinstance(hs, list):
+                    return None
+                for h in hs:
+                    if isinstance(h, dict) and h.get("def") == def_name:
+                        v = num(h.get("severity"))
+                        return 0.0 if v is None else v
+                return 0.0
+        return None
+
+    def inspect_lines(s, thing_id):
+        r = call(s, "jawa/inspect_string", thingIds=thing_id, limit=1)
+        things = r.get("things") or []
+        if not things or not isinstance(things[0].get("inspect"), list):
+            return None
+        return [str(x) for x in things[0]["inspect"]]
+
+    def power_output(s, thing_id):
+        """Parses the solar panel's current W output from inspect_string ('Power output: N W')."""
+        lines = inspect_lines(s, thing_id)
+        if not lines:
+            return None
+        for line in lines:
+            low = line.lower()
+            if "power output" in low and "w" in low:
+                tail = low.split(":")[-1].strip().split()[0].rstrip("w").strip()
+                v = num(tail)
+                if v is not None:
+                    return v
+        return None
+
+    def drawn_cells(s, cells):
+        """RM_ShadeOverlay.DrawnShadowCells(current, 'x,z;...') -> {(x, z): alpha}."""
+        spec = ";".join("%d,%d" % c for c in cells)
+        raw = looked(A.static, s, "RimMandrake.CreatureBehaviors.RM_ShadeOverlay", "DrawnShadowCells",
+                     "current|%s" % spec)
+        need(raw and raw != "grid=none" and raw != "drawers=none", "DrawnShadowCells unreadable: %r" % (raw,))
+        out = {}
+        for part in str(raw).split(";"):
+            if "=" not in part:
+                continue
+            xy, val = part.split("=", 1)
+            xs = xy.split(",")
+            v = num(val)
+            if len(xs) == 2 and v is not None:
+                out[(int(xs[0]), int(xs[1]))] = v
+        return out
+
+    def crown_report(s):
+        """RM_ShadeOverlay.CrownShadowReport(current) -> dict of key -> str."""
+        raw = looked(A.static, s, "RimMandrake.CreatureBehaviors.RM_ShadeOverlay", "CrownShadowReport", "current")
+        need(raw and "=" in str(raw) and "none" not in str(raw), "CrownShadowReport unreadable: %r" % (raw,))
+        return dict(kv.split("=", 1) for kv in str(raw).split() if "=" in kv)
+
+    def ground_glow(s, c):
+        r = call(s, "jawa/read_paths", reads=json.dumps([
+            {"of": "map:current", "path": "glowGrid.GroundGlowAt(%d,0,%d)" % c}]))
+        vals = r.get("values") or []
+        return num(vals[0].get("v")) if vals and vals[0].get("state") == "ok" else None
+
+    def ray_cells(origin, sdir, count, step=1):
+        """`count` distinct cells stepping from `origin` along `sdir` (excluding origin)."""
+        dx, dz = sdir
+        m = max(abs(dx), abs(dz), 1e-6)
+        ux, uz = dx / m, dz / m
+        out = []
+        for k in range(1, count + 1):
+            c = (int(round(origin[0] + ux * k * step)), int(round(origin[1] + uz * k * step)))
+            if not out or out[-1] != c:
+                out.append(c)
+        return out
+
+    def lee_run(s, origin, sdir, limit=40, cause_substr=None):
+        """Consecutive shaded cells down-sun from `origin`, optionally requiring `cause_substr` in cause."""
+        pts = ray_cells(origin, sdir, limit)
+        _, rows = sun(s, pts)
+        need(len(rows) == len(pts), "shadegrid_read returned %d of %d ray cells" % (len(rows), len(pts)))
+        run = 0
+        for c in pts:
+            row = rows.get(c) or {}
+            sh = (row.get("shade") or 0) > 0
+            if cause_substr is not None:
+                sh = sh and cause_substr in str(row.get("cause") or "").lower()
+            if not sh:
+                break
+            run += 1
+        return run, pts, rows
+
+    def stage_massif_and_ridge(s, e_band, biome="Desert"):
+        """On a mountainous map in e_band: a 16x16 RoofRockThick massif, a 3x12 RoofRockThin ridge, and an unroofed
+        Sandstone outcrop, each with cleared open ground down-sun. Asserts the natural roofs via get_roof_batch."""
+        mi = map_at(s, e_band, biome, hilliness="Mountainous")
+        looked(A.hold_sky_clear, s, "mountain")
+        e, sdir = assert_fixed_sun(s, e_band)
+        size = (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE)
+        # Clear a 70x70 arena in the middle so natural hills never collide with our controlled massif, ridge and plain.
+        ax, az = max(10, size[0] // 2 - 35), max(10, size[1] // 2 - 35)
+        call(s, "jawa/set_roof_batch", ops="None:%d,%d,70,70" % (ax, az), roofDef="None")
+        call(s, "jawa/set_plants", ops="CLEAR:%d,%d,70,70" % (ax, az))
+        call(s, "jawa/set_terrain_batch", ops="Soil:%d,%d,70,70" % (ax, az))
+        # Place massif and ridge on the up-sun side of the arena so their bands fall cleanly across the cleared plain.
+        dx, dz = sdir
+        mx = ax + (6 if dx >= 0 else 48)
+        mz = az + (8 if dz >= 0 else 44)
+        rx = ax + (6 if dx >= 0 else 56)
+        rz = az + (46 if dz >= 0 else 10)
+        # Outcrop: 1x1 Sandstone rock with no roof, separated from both bands.
+        ox, oz = ax + 34, az + 34
+        r1 = call(s, "jawa/set_roof_batch", ops="RoofRockThick:%d,%d,16,16;RoofRockThin:%d,%d,3,12" % (mx, mz, rx, rz))
+        b1 = call(s, "jawa/build_batch", ops="Sandstone:%d,%d;Wall:%d,%d" % (ox, oz, ox, oz + 4), stuff="Steel", faction="player")
+        need(r1.get("success") and b1.get("success"), "mountain staging failed: roof %s build %s" % (r1.get("success"), b1.get("success")))
+        looked(A.advance, s, RECOMPUTE)
+        # Assert natural roofs via get_roof_batch
+        chk = call(s, "jawa/get_roof_batch", rects="%d,%d,70,70" % (ax, az))
+        ops_str = str(chk.get("ops") or "")
+        need("RoofRockThick" in ops_str and "RoofRockThin" in ops_str, "staged mountain roofs not read back: %s" % ops_str[:160])
+        # Edge cells facing down-sun:
+        m_edge = (mx + (15 if dx >= 0 else 0), mz + (15 if dz > 0.3 else 0 if dz < -0.3 else 8))
+        r_edge = (rx + (2 if dx >= 0 else 0), rz + (11 if dz > 0.3 else 0 if dz < -0.3 else 6))
+        m_upsun = (mx + (-2 if dx >= 0 else 17), mz + 8)
+        return {"E": e, "dir": sdir, "massif_rect": (mx, mz, 16, 16), "ridge_rect": (rx, rz, 3, 12),
+                "m_edge": m_edge, "r_edge": r_edge, "m_upsun": m_upsun, "outcrop": (ox, oz), "wall": (ox, oz + 4),
+                "arena": (ax, az, 70, 70)}
+
+    # ---- scene_sun_by_height (sc_sun_by_height) ----
+
+    @suite.chain("scene_sun_by_height", tick_cap=80000)
+    def scene_sun_by_height(t):
+        s = bind(t)
+        ZENITH = 55.0   # RM_DirectSun.ZenithDefaultC (shipped default)
+        TOL = 1.5       # reading rounding + body-size/elevation tolerance
+        st = {}
+        with t.component("start_small_list"):
+            t._record("packages", assert_small_list(s))
+        for tag, band, biome in (("hot_high", E_HIGH, "Desert"), ("low", E_LOW, "Desert"), ("cold", E_MID, "IceSheet")):
+            with t.component("sun_offset_%s" % tag):
+                map_at(s, band, biome)
+                looked(A.hold_sky_clear, s, tag)
+                e, _ = assert_fixed_sun(s, band)
+                mi = call(s, "jawa/map_info")
+                cx, cz = looked(A.find_site, s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
+                open_c, roof_c = (cx - 6, cz), (cx + 6, cz)
+                call(s, "jawa/build_batch", ops="Wall:%d,%d" % (cx + 6, cz - 1), stuff="Steel", faction="player")
+                call(s, "jawa/set_roof_batch", ops="RoofConstructed:%d,%d,1,1" % roof_c)
+                looked(A.advance, s, RECOMPUTE)
+                need(open_cells(s, [open_c]), "%s: open cell not open" % tag)
+                p_open, p_roof = adult(s, open_c), adult(s, roof_c)
+                o_open, o_roof = offset(s, p_open), offset(s, p_roof)
+                f_open, f_roof = felt_temp(s, p_open), felt_temp(s, p_roof)
+                need(all(v is not None for v in (o_open, o_roof, f_open, f_roof)), "%s: empty reads" % tag)
+                if tag == "cold":
+                    need(f_roof < 0.0, "cold map outdoor/roofed temp %.1f C is not below 0 C" % f_roof)
+                want = ZENITH * math.sin(math.radians(e))
+                t._record("%s E %.1f want %.1f open %.1f roof %.1f felt %.1f/%.1f" % (tag, e, want, o_open, o_roof, f_open, f_roof),
+                          {"E": e, "want": want, "open": o_open, "roof": o_roof, "felt": [f_open, f_roof]})
+                if abs(o_open - want) > TOL:
+                    fail("%s: open offset %.2f C differs from 55 x sin(%.1f) = %.2f C" % (tag, o_open, e, want))
+                if o_roof > 0.05:
+                    fail("%s: roofed colonist reads %.2f C offset" % (tag, o_roof))
+                if abs((f_open - f_roof) - o_open) > TOL:
+                    fail("%s: felt temp diff %.2f C does not match offset %.2f C" % (tag, f_open - f_roof, o_open))
+                st[tag] = {"E": e, "open": o_open, "p_open": p_open, "p_roof": p_roof}
+                if tag == "hot_high":
+                    looked(A.advance, s, 6000)
+                    h_open, h_roof = hediff_sev(s, p_open, "Heatstroke"), hediff_sev(s, p_roof, "Heatstroke")
+                    need(h_open is not None and h_roof is not None, "Heatstroke unreadable on hot map")
+                    t._record("hot Heatstroke open %.3f roof %.3f" % (h_open, h_roof), [h_open, h_roof])
+                    if not (h_open > 0.01 and h_roof <= 0.001):
+                        fail("hot map Heatstroke: open %.3f, roofed %.3f" % (h_open, h_roof))
+                if tag == "low":
+                    w = call(s, "jawa/weather_set", weather="Overcast", lockWeather=True)
+                    need(w.get("success"), "Overcast weather_set failed")
+                    looked(A.advance, s, 60)
+                    o_over = offset(s, p_open)
+                    call(s, "jawa/weather_set", weather="Clear", lockWeather=True)
+                    looked(A.advance, s, 60)
+                    o_back = offset(s, p_open)
+                    need(o_over is not None and o_back is not None, "weather offsets unreadable")
+                    t._record("low clear %.2f overcast %.2f back %.2f" % (o_open, o_over, o_back), [o_open, o_over, o_back])
+                    if not (o_over < o_open - 0.5 and abs(o_back - o_open) <= 0.5):
+                        fail("weather dim failed: clear %.2f overcast %.2f back %.2f" % (o_open, o_over, o_back))
+        with t.component("high_exceeds_low"):
+            need("hot_high" in st and "low" in st, "both tiles not measured")
+            if not (st["hot_high"]["open"] > st["low"]["open"] + 5.0):
+                fail("substellar offset %.2f C not larger than low-E %.2f C" % (st["hot_high"]["open"], st["low"]["open"]))
+        with t.component("foil_sun_heat_off"):
+            need("cold" in st, "no active map for foil")
+            set_rows(t, sunHeatEnabled=False)
+            looked(A.advance, s, RECOMPUTE)
+            o_off = offset(s, st["cold"]["p_open"])
+            f_o, f_r = felt_temp(s, st["cold"]["p_open"]), felt_temp(s, st["cold"]["p_roof"])
+            set_rows(t, sunHeatEnabled=True)
+            need(all(v is not None for v in (o_off, f_o, f_r)), "foil reads empty")
+            t._record("sunHeatEnabled off: offset %.2f felt %.1f/%.1f" % (o_off, f_o, f_r), [o_off, f_o, f_r])
+            if o_off > 0.01 or abs(f_o - f_r) > 0.5:
+                fail("with sunHeatEnabled off: offset %.2f C, felt %.1f vs %.1f C" % (o_off, f_o, f_r))
+
+    # ---- scene_lee_of_solids (sc_lee_of_solids) ----
+
+    @suite.chain("scene_lee_of_solids", tick_cap=80000)
+    def scene_lee_of_solids(t):
+        s = bind(t)
+        runs = {}
+        with t.component("start_small_list"):
+            assert_small_list(s)
+        for tag, band in (("high", E_MID), ("low", E_LOW)):
+            with t.component("lees_%s" % tag):
+                map_at(s, band, "Desert")
+                looked(A.hold_sky_clear, s, "lees_" + tag)
+                e, sdir = assert_fixed_sun(s, band)
+                mi = call(s, "jawa/map_info")
+                cx, cz = looked(A.find_site, s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
+                side = (0, 1) if abs(sdir[0]) >= abs(sdir[1]) else (1, 0)
+                pos = {
+                    "wall": (cx - 6 * side[0], cz - 6 * side[1]),
+                    "rock": (cx - 2 * side[0], cz - 2 * side[1]),
+                    "mast": (cx + 2 * side[0], cz + 2 * side[1]),
+                    "awning": (cx + 6 * side[0], cz + 6 * side[1]),
+                }
+                ops = "Wall:%d,%d;Sandstone:%d,%d;RM_LongShadeMast:%d,%d;RM_LureAwning:%d,%d" % (
+                    pos["wall"] + pos["rock"] + pos["mast"] + pos["awning"])
+                b = call(s, "jawa/build_batch", ops=ops, stuff="Steel", faction="player")
+                need(b.get("success"), "%s: casters build failed" % tag)
+                looked(A.advance, s, RECOMPUTE)
+                got = {}
+                for k, c in pos.items():
+                    rlen, pts, _ = lee_run(s, c, sdir, limit=25)
+                    got[k] = rlen
+                    # Control: mirror cell up-sun must be open
+                    up = (int(round(c[0] - sdir[0])), int(round(c[1] - sdir[1])))
+                    _, urows = sun(s, [up])
+                    need(up in urows, "%s: up-sun cell unreadable" % tag)
+                    if (urows[up].get("shade") or 0) > 0:
+                        fail("%s: up-sun cell of %s reads shade" % (tag, k))
+                t._record("%s E %.1f lees %s" % (tag, e, got), got)
+                if got["wall"] <= 0 or got["mast"] <= got["wall"] or got["rock"] != got["wall"] or got["awning"] <= 0:
+                    fail("%s: lees unexpected (want mast > wall == rock > 0, awning > 0): %s" % (tag, got))
+                # Colonist in wall lee vs one step past
+                wpts = ray_cells(pos["wall"], sdir, got["wall"] + 2)
+                p_in, p_out = adult(s, wpts[0]), adult(s, wpts[got["wall"]])
+                oi, oo = offset(s, p_in), offset(s, p_out)
+                need(oi is not None and oo is not None and oo > 0.5, "%s: colonist lee offsets unreadable (%s, %s)" % (tag, oi, oo))
+                if oi > 0.5:
+                    fail("%s: colonist in wall lee reads %.2f C (open %.2f C)" % (tag, oi, oo))
+                runs[tag] = {"got": got, "pos": pos, "dir": sdir}
+        with t.component("low_sun_lees_longer"):
+            need("high" in runs and "low" in runs, "both tiles not measured")
+            for k in ("wall", "rock", "mast"):
+                if not (runs["low"]["got"][k] > runs["high"]["got"][k]):
+                    fail("%s lee not longer on low-sun tile (%d vs %d)" % (k, runs["low"]["got"][k], runs["high"]["got"][k]))
+        with t.component("foil_sun_shield_off"):
+            need("low" in runs, "low-sun fixture missing")
+            set_rows(t, sunShieldEnabled=False)
+            looked(A.advance, s, RECOMPUTE)
+            m_off, _, _ = lee_run(s, runs["low"]["pos"]["mast"], runs["low"]["dir"], limit=20)
+            w_off, _, _ = lee_run(s, runs["low"]["pos"]["wall"], runs["low"]["dir"], limit=20)
+            set_rows(t, sunShieldEnabled=True)
+            t._record("sunShieldEnabled off: mast %d wall %d" % (m_off, w_off), [m_off, w_off])
+            if m_off > 0 or w_off <= 0:
+                fail("with sunShieldEnabled off: mast lee %d (want 0), wall lee %d (want > 0)" % (m_off, w_off))
+
+    # ---- scene_creature_lee_moves (sc_creature_lee_moves) ----
+
+    @suite.chain("scene_creature_lee_moves", tick_cap=40000)
+    def scene_creature_lee_moves(t):
+        s = bind(t)
+        st = {}
+        with t.component("start_harrok_on_strip"):
+            assert_small_list(s)
+            map_at(s, E_MID, "Desert")
+            looked(A.hold_sky_clear, s, "moving_shade")
+            e, sdir = assert_fixed_sun(s, E_MID)
+            mi = call(s, "jawa/map_info")
+            cx, cz = looked(A.find_site, s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
+            p0, p1 = (cx - 6, cz), (cx + 6, cz)
+            need(open_cells(s, [p0, p1]), "strip ends not open")
+            sp = call(s, "jawa/spawn_pawn", kindDef="RM_Harrok", x=p0[0], z=p0[1], faction="player", count=1)
+            pawns = sp.get("pawns") or []
+            need(pawns and (pawns[0].get("id") or pawns[0].get("thingId")), "RM_Harrok did not spawn: %s" % json.dumps(sp)[:160])
+            pid = pawns[0].get("id") or pawns[0].get("thingId")
+            looked(A.advance, s, 90)   # > MovingShadeRefreshTicks (60)
+            st.update({"pid": pid, "p0": p0, "p1": p1, "dir": sdir, "E": e})
+        with t.component("lee_moves_with_creature"):
+            need("pid" in st, "harrok not staged")
+            pos0 = where(s, st["pid"])
+            need(pos0 is not None, "harrok position unreadable")
+            c0 = ray_cells(pos0, st["dir"], 4)
+            _, r0 = sun(s, c0)
+            sh0 = [c for c in c0 if (r0.get(c) or {}).get("shade")]
+            need(sh0, "harrok casts no moving shade at start %s: %s" % (pos0, r0))
+            cells = walk_trace(s, st["pid"], st["p1"], drafted=True, ticks=1800)
+            looked(A.advance, s, 90)
+            pos1 = where(s, st["pid"])
+            need(pos1 is not None and pos1 != pos0, "harrok did not move from %s (trace %s)" % (pos0, cells[-3:]))
+            c1 = ray_cells(pos1, st["dir"], 4)
+            _, r1 = sun(s, c0 + c1)
+            old_still = [c for c in sh0 if c not in c1 and (r1.get(c) or {}).get("shade")]
+            new_sh = [c for c in c1 if (r1.get(c) or {}).get("shade")]
+            t._record("moved %s -> %s, old_still %s, new_sh %s" % (pos0, pos1, old_still, new_sh), [old_still, new_sh])
+            if old_still or not new_sh:
+                fail("moving shade did not follow: left behind %s, new lee %s" % (old_still, new_sh))
+            st["pos1"] = pos1
+            st["c1"] = c1
+        with t.component("foil_moving_shade_off"):
+            need("c1" in st, "harrok did not move")
+            set_rows(t, movingShadeEnabled=False)
+            looked(A.advance, s, 90)
+            _, roff = sun(s, st["c1"])
+            set_rows(t, movingShadeEnabled=True)
+            still = [c for c in st["c1"] if (roff.get(c) or {}).get("shade")]
+            t._record("movingShadeEnabled off: shaded %s" % still, still)
+            if still:
+                fail("with movingShadeEnabled off cells near harrok still read shade: %s" % still)
+
+    # ---- scene_mountain_bulk_and_height (sc_mountain_bulk_and_height) ----
+
+    @suite.chain("scene_mountain_bulk_and_height", tick_cap=80000)
+    def scene_mountain_bulk_and_height(t):
+        s = bind(t)
+        got = {}
+        with t.component("start_small_list"):
+            assert_small_list(s)
+        for tag, band in (("mid", E_MID), ("low", E_LOW)):
+            with t.component("mountain_bands_%s" % tag):
+                st = stage_massif_and_ridge(s, band)
+                m_len, m_pts, m_rows = lee_run(s, st["m_edge"], st["dir"], limit=60, cause_substr="mountain")
+                r_len, _, _ = lee_run(s, st["r_edge"], st["dir"], limit=60, cause_substr="mountain")
+                o_len, _, o_rows = lee_run(s, st["outcrop"], st["dir"], limit=20)
+                w_len, _, _ = lee_run(s, st["wall"], st["dir"], limit=20)
+                _, uprows = sun(s, [st["m_upsun"]])
+                t._record("%s E %.1f massif %d ridge %d outcrop %d wall %d" % (tag, st["E"], m_len, r_len, o_len, w_len),
+                          {"massif": m_len, "ridge": r_len, "outcrop": o_len, "wall": w_len})
+                if "mountain" in str((uprows.get(st["m_upsun"]) or {}).get("cause") or "").lower():
+                    fail("%s: up-sun side of massif reads mountain shade" % tag)
+                if not (m_len > r_len > 0):
+                    fail("%s: massif band (%d) not longer than ridge band (%d)" % (tag, m_len, r_len))
+                if o_len != w_len or "mountain" in str((o_rows.get(ray_cells(st["outcrop"], st["dir"], 1)[0]) or {}).get("cause") or "").lower():
+                    fail("%s: unroofed outcrop lee (%d) differs from wall (%d) or reads mountain cause" % (tag, o_len, w_len))
+                # Colonist in massif band vs past its edge
+                past = m_pts[min(m_len, len(m_pts) - 1)]
+                p_in, p_out = adult(s, m_pts[0]), adult(s, past)
+                oi, oo = offset(s, p_in), offset(s, p_out)
+                need(oi is not None and oo is not None and oo > 0.5, "%s: band colonist offsets unreadable (%s, %s)" % (tag, oi, oo))
+                if oi > 0.5:
+                    fail("%s: colonist in mountain band feels %.2f C (open %.2f C)" % (tag, oi, oo))
+                got[tag] = {"m": m_len, "r": r_len, "st": st}
+        with t.component("lower_sun_longer_bands"):
+            need("mid" in got and "low" in got, "both tiles not measured")
+            if not (got["low"]["m"] > got["mid"]["m"] and got["low"]["r"] > got["mid"]["r"]):
+                fail("bands not longer at lower E: massif %d vs %d, ridge %d vs %d" % (
+                    got["low"]["m"], got["mid"]["m"], got["low"]["r"], got["mid"]["r"]))
+        with t.component("foil_mountain_row_off"):
+            need("low" in got, "low fixture missing")
+            st = got["low"]["st"]
+            set_rows(t, mountainShadeEnabled=False)
+            looked(A.advance, s, RECOMPUTE)
+            m_off, _, _ = lee_run(s, st["m_edge"], st["dir"], limit=40, cause_substr="mountain")
+            set_rows(t, mountainShadeEnabled=True)
+            t._record("mountainShadeEnabled off: mountain band %d" % m_off, m_off)
+            if m_off > 0:
+                fail("with mountainShadeEnabled off massif still casts %d mountain-band cells" % m_off)
+
+    # ---- scene_mountain_mined_and_unroofed (sc_mountain_mined_and_unroofed) ----
+
+    @suite.chain("scene_mountain_mined_and_unroofed", tick_cap=80000)
+    def scene_mountain_mined_and_unroofed(t):
+        s = bind(t)
+        st = {}
+        with t.component("start_massif_baseline"):
+            assert_small_list(s)
+            st.update(stage_massif_and_ridge(s, E_MID))
+            mx, mz, mw, mh = st["massif_rect"]
+            # Put natural Sandstone rock under part of the massif roof so we can mine it out cleanly.
+            call(s, "jawa/build_batch", ops=";".join("Sandstone:%d,%d" % (mx + 4 + i, mz + 4 + j) for i in range(4) for j in range(4)),
+                 stuff="Steel", faction="player")
+            looked(A.advance, s, RECOMPUTE)
+            m_len, m_pts, m_rows = lee_run(s, st["m_edge"], st["dir"], limit=40, cause_substr="mountain")
+            need(m_len > 2, "baseline massif band too short: %d" % m_len)
+            st["base_len"] = m_len
+            st["base_pts"] = m_pts
+            st["base_rows"] = {c: (m_rows[c].get("shade"), m_rows[c].get("cause")) for c in m_pts}
+        with t.component("mined_massif_unchanged_and_roofs_cover"):
+            need("base_pts" in st, "baseline missing")
+            mx, mz, _, _ = st["massif_rect"]
+            d = call(s, "jawa/destroy_batch", rect="%d,%d,4,4" % (mx + 4, mz + 4), defName="Sandstone")
+            need(d.get("success") is not False, "destroy_batch failed")
+            looked(A.advance, s, RECOMPUTE)
+            _, after_rows = sun(s, st["base_pts"])
+            after = {c: (after_rows.get(c, {}).get("shade"), after_rows.get(c, {}).get("cause")) for c in st["base_pts"]}
+            if after != st["base_rows"]:
+                fail("mining under mountain roof changed the band")
+            # Colonists under thin and thick mountain roof read no offset; open colonist reads full offset
+            rx, rz, _, _ = st["ridge_rect"]
+            p_thick = adult(s, (mx + 5, mz + 5))
+            p_thin = adult(s, (rx + 1, rz + 2))
+            p_open = adult(s, st["m_upsun"])
+            o_th, o_tn, o_op = offset(s, p_thick), offset(s, p_thin), offset(s, p_open)
+            need(all(v is not None for v in (o_th, o_tn, o_op)) and o_op > 0.5, "roof cover offsets unreadable")
+            if o_th > 0.05 or o_tn > 0.05:
+                fail("mountain roof cover failed: thick %.2f C, thin %.2f C (open %.2f C)" % (o_th, o_tn, o_op))
+        with t.component("reload_band_equal"):
+            need("base_pts" in st, "baseline missing")
+            sv = call(s, "rimworld/save_game", saveName="ds_mined_reload_check")
+            need(sv.get("success"), "save_game failed")
+            ld = call(s, "rimworld/load_game_ready", saveName="ds_mined_reload_check")
+            need(ld.get("success"), "load_game_ready failed")
+            _, rel_rows = sun(s, st["base_pts"])
+            reloaded = {c: (rel_rows.get(c, {}).get("shade"), rel_rows.get(c, {}).get("cause")) for c in st["base_pts"]}
+            if reloaded != st["base_rows"]:
+                fail("reloaded mountain band differs from pre-reload band")
+        with t.component("unroofed_strip_shortens_band"):
+            need("base_pts" in st, "baseline missing")
+            ex, ez = st["m_edge"]
+            dx = 1 if st["dir"][0] >= 0 else -1
+            # Remove a 5-cell-deep strip of roof right at the sampled edge row
+            x0 = ex - 4 if dx > 0 else ex
+            r = call(s, "jawa/set_roof_batch", ops="None:%d,%d,5,3" % (x0, ez - 1), roofDef="None")
+            need(r.get("success"), "unroof strip failed")
+            looked(A.advance, s, RECOMPUTE)
+            new_len, _, _ = lee_run(s, st["m_edge"], st["dir"], limit=40, cause_substr="mountain")
+            t._record("unroofed strip: band %d -> %d" % (st["base_len"], new_len), [st["base_len"], new_len])
+            if not (new_len < st["base_len"]):
+                fail("removing edge mountain roof did not shorten the band (%d -> %d)" % (st["base_len"], new_len))
+
+    # ---- scene_mountain_band_drawn (sc_mountain_band_drawn) ----
+
+    @suite.chain("scene_mountain_band_drawn", tick_cap=80000)
+    def scene_mountain_band_drawn(t):
+        s = bind(t)
+        drawn_lens = {}
+        with t.component("start_small_list"):
+            assert_small_list(s)
+        for tag, band, biome in (("mid", E_MID, "Desert"), ("low", E_LOW, "Desert"), ("pinned", (35.0, 55.0), "RM_LongShade")):
+            with t.component("drawn_band_%s" % tag):
+                st = stage_massif_and_ridge(s, band, biome=biome)
+                call(s, "rimworld/jump_camera_to_cell", x=st["m_edge"][0], z=st["m_edge"][1])
+                cam = call(s, "rimworld/get_camera_state")
+                need(cam.get("success") is not False and cam.get("x") is not None, "%s: camera state unreadable" % tag)
+                m_len, m_pts, m_rows = lee_run(s, st["m_edge"], st["dir"], limit=40, cause_substr="mountain")
+                need(m_len > 1, "%s: grid band empty" % tag)
+                looked(A.advance, s, 5)
+                dc = drawn_cells(s, m_pts[:m_len + 4])
+                rep = crown_report(s)
+                band_drawn = int(float(rep.get("bandDrawn", "0")))
+                matched = sum(1 for c in m_pts[:m_len] if dc.get(c, 0.0) > 0.05)
+                past_drawn = [c for c in m_pts[m_len + 1:m_len + 4] if dc.get(c, 0.0) > 0.05]
+                call(s, "rimworld/take_screenshot", fileName="ds_band_%s" % tag, suppressMessage=True)
+                t._record("%s E %.1f grid %d drawn matched %d/%d bandDrawn %d" % (tag, st["E"], m_len, matched, m_len, band_drawn),
+                          {"grid": m_len, "matched": matched, "past": past_drawn, "rep": rep})
+                if matched < m_len or past_drawn or band_drawn <= 0:
+                    fail("%s: drawn band disagrees with grid (matched %d/%d, past %s, bandDrawn %d)" % (
+                        tag, matched, m_len, past_drawn, band_drawn))
+                drawn_lens[tag] = {"len": m_len, "pts": m_pts[:m_len], "st": st}
+        with t.component("drawn_band_longer_at_lower_sun"):
+            need("mid" in drawn_lens and "low" in drawn_lens, "both tiles not measured")
+            if not (drawn_lens["low"]["len"] > drawn_lens["mid"]["len"]):
+                fail("drawn band not longer at lower sun (%d vs %d)" % (drawn_lens["low"]["len"], drawn_lens["mid"]["len"]))
+        with t.component("foil_drawn_shadows_off"):
+            need("low" in drawn_lens, "low fixture missing")
+            pts = drawn_lens["low"]["pts"]
+            set_rows(t, renderedCrownShadows=False)
+            looked(A.advance, s, 5)
+            dc = drawn_cells(s, pts)
+            rep = crown_report(s)
+            _, grows = sun(s, pts)
+            set_rows(t, renderedCrownShadows=True)
+            still_drawn = [c for c in pts if dc.get(c, 0.0) > 0.01]
+            still_grid = [c for c in pts if (grows.get(c) or {}).get("shade")]
+            t._record("renderedCrownShadows off: drawn %d grid %d" % (len(still_drawn), len(still_grid)), rep)
+            if still_drawn or not still_grid:
+                fail("with renderedCrownShadows off: drawn cells %d (want 0), grid cells %d (want > 0)" % (
+                    len(still_drawn), len(still_grid)))
+
+    # ---- scene_crops_in_shade (sc_crops_in_shade) ----
+
+    @suite.chain("scene_crops_in_shade", tick_cap=80000)
+    def scene_crops_in_shade(t):
+        s = bind(t)
+        last_crops = None
+        with t.component("start_small_list"):
+            assert_small_list(s)
+        for tag, band in (("low", E_LOW), ("high", E_HIGH)):
+            with t.component("crops_%s" % tag):
+                st = stage_massif_and_ridge(s, band)
+                m_len, m_pts, _ = lee_run(s, st["m_edge"], st["dir"], limit=40, cause_substr="mountain")
+                need(m_len >= 1, "%s: no mountain band cell" % tag)
+                ax, az, _, _ = st["arena"]
+                dx, dz = st["dir"]
+                # Stage a wall, a shade tent, a grown pine (own crown), and a powered sun lamp in a second wall's lee
+                w1 = (ax + 40, az + 14)
+                lee1 = ray_cells(w1, st["dir"], 1)[0]
+                w2 = (ax + 40, az + 24)
+                lee2 = ray_cells(w2, st["dir"], 1)[0]
+                tent = (ax + 50, az + 14)
+                tree = (ax + 50, az + 24)
+                open_c = (ax + 40, az + 40)
+                band_c = m_pts[0]
+                call(s, "jawa/build_batch", ops="Wall:%d,%d;Wall:%d,%d;RM_ShadeTent:%d,%d;SunLamp:%d,%d" % (
+                    w1 + w2 + tent + (lee2[0], lee2[1] + 1)), stuff="Steel", faction="player")
+                call(s, "jawa/set_plants", ops="Plant_TreePine:%d,%d,1,1" % tree, growth=1.0, clearFirst=False)
+                looked(A.advance, s, RECOMPUTE)
+                # Verify glow grid is untouched by cast shade (R_glow_untouched)
+                g_open, g_lee = ground_glow(s, open_c), ground_glow(s, lee1)
+                need(g_open is not None and g_lee is not None, "%s: glow grid unreadable" % tag)
+                if abs(g_open - g_lee) > 0.02:
+                    fail("%s: glow grid differs in wall lee (%.3f vs open %.3f)" % (tag, g_lee, g_open))
+                # Sow rice and devilstrand (highest vanilla min growth light) across all cells
+                slots = {"open": open_c, "lee": lee1, "tent": tent, "band": band_c, "lamp": lee2}
+                for crop_def in ("Plant_Rice", "Plant_Devilstrand"):
+                    ops = ";".join("%s:%d,%d,1,1" % (crop_def, c[0], c[1]) for c in slots.values())
+                    call(s, "jawa/set_plants", ops=ops, growth=0.3, clearFirst=False)
+                    looked(A.advance, s, 2000)
+                    listed = call(s, "jawa/list_things", defName=crop_def, limit=30).get("things") or []
+                    by_pos = {(th.get("x"), th.get("z")): th.get("id") for th in listed}
+                    need(all(c in by_pos for c in slots.values()), "%s %s: missing sown plants" % (tag, crop_def))
+                    rates = {k: growth_rate(s, by_pos[c]) for k, c in slots.items()}
+                    need(all(v is not None for v in rates.values()), "%s %s: unreadable growth rates %s" % (tag, crop_def, rates))
+                    t._record("%s %s rates %s" % (tag, crop_def, rates), rates)
+                    for sh_k in ("lee", "tent", "band"):
+                        if not (0.0 < rates[sh_k] < rates["open"]):
+                            fail("%s %s: %s rate %.1f not strictly between 0 and open %.1f" % (tag, crop_def, sh_k, rates[sh_k], rates["open"]))
+                    if abs(rates["lamp"] - rates["open"]) > 5.0:
+                        fail("%s %s: sun-lamp crop rate %.1f != open %.1f" % (tag, crop_def, rates["lamp"], rates["open"]))
+                    if crop_def == "Plant_Rice":
+                        last_crops = (slots, by_pos)
+                # Own-crown check: tree growth rate matches an unshaded tree (no self-shade inspect line)
+                tlist = call(s, "jawa/list_things", defName="Plant_TreePine", limit=10).get("things") or []
+                tid = next((th.get("id") for th in tlist if (th.get("x"), th.get("z")) == tree), None)
+                need(tid is not None, "%s: wild tree missing" % tag)
+                t_lines = inspect_lines(s, tid)
+                need(t_lines is not None, "%s: tree inspect unreadable" % tag)
+                if any("shaded" in l.lower() and "canopy" in l.lower() for l in t_lines):
+                    fail("%s: tree is shaded by its own crown: %s" % (tag, t_lines))
+        with t.component("foil_shade_takes_light_off"):
+            need(last_crops is not None, "no crop fixture for foil")
+            slots, by_pos = last_crops
+            set_rows(t, shadeTakesLightEnabled=False)
+            looked(A.advance, s, RECOMPUTE)
+            rates = {k: growth_rate(s, by_pos[c]) for k, c in slots.items()}
+            _, rows = sun(s, [slots["lee"], slots["band"]])
+            set_rows(t, shadeTakesLightEnabled=True)
+            need(all(v is not None for v in rates.values()), "foil growth rates unreadable")
+            t._record("shadeTakesLightEnabled off: rates %s" % rates, rates)
+            for sh_k in ("lee", "band"):
+                if abs(rates[sh_k] - rates["open"]) > 2.0 or not (rows.get(slots[sh_k]) or {}).get("shade"):
+                    fail("with shadeTakesLightEnabled off: %s rate %.1f != open %.1f or shade gone" % (sh_k, rates[sh_k], rates["open"]))
+
+    # ---- scene_panels_in_shade (sc_panels_in_shade) ----
+
+    @suite.chain("scene_panels_in_shade", tick_cap=60000)
+    def scene_panels_in_shade(t):
+        s = bind(t)
+        pids = {}
+        with t.component("start_three_panels"):
+            assert_small_list(s)
+            st = stage_massif_and_ridge(s, E_MID)
+            m_len, m_pts, _ = lee_run(s, st["m_edge"], st["dir"], limit=40, cause_substr="mountain")
+            need(m_len >= 5, "mountain band too short for a 4x4 solar panel: %d" % m_len)
+            ax, az, _, _ = st["arena"]
+            c_sun = (ax + 45, az + 45)
+            c_part = (ax + 45, az + 20)
+            c_band = m_pts[2]
+            # Wall casting a lee across half of c_part
+            w_part = (int(round(c_part[0] - 2 * st["dir"][0])), int(round(c_part[1] - 2 * st["dir"][1])))
+            call(s, "jawa/build_batch", ops="Wall:%d,%d;SolarGenerator:%d,%d;SolarGenerator:%d,%d;SolarGenerator:%d,%d" % (
+                w_part + c_sun + c_part + c_band), stuff="Steel", faction="player")
+            looked(A.advance, s, RECOMPUTE)
+            gens = call(s, "jawa/list_things", defName="SolarGenerator", limit=10).get("things") or []
+            for label, target in (("sun", c_sun), ("part", c_part), ("band", c_band)):
+                hit = next((g.get("id") for g in gens if abs((g.get("x") or 0) - target[0]) <= 2 and abs((g.get("z") or 0) - target[1]) <= 2), None)
+                need(hit is not None, "SolarGenerator %s not found near %s" % (label, target))
+                pids[label] = hit
+        with t.component("panel_outputs_ordered"):
+            need(len(pids) == 3, "panels not staged")
+            outs = {k: power_output(s, v) for k, v in pids.items()}
+            need(all(v is not None for v in outs.values()), "panel outputs unreadable: %s" % outs)
+            t._record("panel outputs W: %s" % outs, outs)
+            if not (0.0 < outs["band"] < outs["part"] < outs["sun"]):
+                fail("panel output order wrong (want 0 < band < part < sun): %s" % outs)
+        with t.component("foil_shade_takes_light_off"):
+            need(len(pids) == 3, "panels not staged")
+            set_rows(t, shadeTakesLightEnabled=False)
+            looked(A.advance, s, RECOMPUTE)
+            outs = {k: power_output(s, v) for k, v in pids.items()}
+            set_rows(t, shadeTakesLightEnabled=True)
+            need(all(v is not None for v in outs.values()), "foil panel outputs unreadable")
+            t._record("shadeTakesLightEnabled off: outputs %s" % outs, outs)
+            if max(outs.values()) - min(outs.values()) > 5.0:
+                fail("with shadeTakesLightEnabled off panels still differ: %s" % outs)
+
+    # ---- scene_readouts_name_cause (sc_readouts_name_cause) ----
+
+    @suite.chain("scene_readouts_name_cause", tick_cap=60000)
+    def scene_readouts_name_cause(t):
+        s = bind(t)
+        st = {}
+        with t.component("start_all_causes"):
+            assert_small_list(s)
+            mt = stage_massif_and_ridge(s, E_MID)
+            m_len, m_pts, _ = lee_run(s, mt["m_edge"], mt["dir"], limit=40, cause_substr="mountain")
+            need(m_len >= 2, "no mountain band cell")
+            ax, az, _, _ = mt["arena"]
+            c_roof = (ax + 40, az + 10)
+            c_tent = (ax + 48, az + 10)
+            c_wall = (ax + 40, az + 20)
+            c_lee = ray_cells(c_wall, mt["dir"], 1)[0]
+            c_mast = (ax + 48, az + 20)
+            c_mast_lee = ray_cells(c_mast, mt["dir"], 1)[0]
+            c_tree = (ax + 40, az + 30)
+            c_open = (ax + 56, az + 56)
+            c_band = m_pts[0]
+            c_harrok = (ax + 48, az + 32)
+            call(s, "jawa/build_batch", ops="Wall:%d,%d;Wall:%d,%d;RM_ShadeTent:%d,%d;RM_LongShadeMast:%d,%d;SolarGenerator:%d,%d" % (
+                (c_roof[0], c_roof[1] - 1) + c_wall + c_tent + c_mast + m_pts[1]), stuff="Steel", faction="player")
+            call(s, "jawa/set_roof_batch", ops="RoofConstructed:%d,%d,1,1" % c_roof)
+            call(s, "jawa/set_plants", ops="Plant_TreePine:%d,%d,1,1;Plant_Rice:%d,%d,1,1" % (c_tree + c_lee), growth=0.8, clearFirst=False)
+            sp = call(s, "jawa/spawn_pawn", kindDef="RM_Harrok", x=c_harrok[0], z=c_harrok[1], faction="player", count=1)
+            need(sp.get("pawns"), "harrok failed to spawn")
+            looked(A.advance, s, RECOMPUTE)
+            c_moving = ray_cells(c_harrok, mt["dir"], 1)[0]
+            hc, cot = 0.5 * 3.0, 1.0 / math.tan(math.radians(mt["E"]))
+            c_canopy = (int(round(c_tree[0] + mt["dir"][0] * min(16.0, hc * cot))),
+                        int(round(c_tree[1] + mt["dir"][1] * min(16.0, hc * cot))))
+            crop = next((th.get("id") for th in (call(s, "jawa/list_things", defName="Plant_Rice", limit=10).get("things") or [])
+                         if (th.get("x"), th.get("z")) == c_lee), None)
+            panel = next((th.get("id") for th in (call(s, "jawa/list_things", defName="SolarGenerator", limit=10).get("things") or [])), None)
+            need(crop and panel, "crop or panel missing")
+            st.update({"causes": {"roof": c_roof, "shade tent": c_tent, "lee": c_lee, "mast": c_mast_lee,
+                                  "canopy": c_canopy, "mountain": c_band, "moving": c_moving},
+                       "open": c_open, "crop": crop, "panel": panel})
+        with t.component("readouts_and_inspect_lines"):
+            need("causes" in st, "causes not staged")
+            cells = list(st["causes"].values()) + [st["open"]]
+            _, rows = sun(s, cells)
+            need(len(rows) == len(cells), "shadegrid_read short")
+            expect_words = {"roof": "roof", "shade tent": "tent", "lee": "lee", "mast": "lee",
+                            "canopy": "canopy", "mountain": "mountain", "moving": "moving"}
+            bad = []
+            for k, word in expect_words.items():
+                got_cause = str((rows.get(st["causes"][k]) or {}).get("cause") or "").lower()
+                if word not in got_cause:
+                    bad.append("%s->%r" % (k, got_cause))
+            open_cause = (rows.get(st["open"]) or {}).get("cause")
+            if open_cause:
+                bad.append("open->%r" % (open_cause,))
+            c_lines = inspect_lines(s, st["crop"])
+            p_lines = inspect_lines(s, st["panel"])
+            need(c_lines is not None and p_lines is not None, "crop/panel inspect unreadable")
+            if not any("shaded" in l.lower() and "lee" in l.lower() for l in c_lines):
+                bad.append("crop inspect missing shaded cause: %s" % c_lines)
+            if not any("shaded" in l.lower() and "mountain" in l.lower() for l in p_lines):
+                bad.append("panel inspect missing shaded cause: %s" % p_lines)
+            call(s, "rimworld/take_screenshot", fileName="ds_readouts", suppressMessage=True)
+            t._record("readouts checked: bad=%s" % bad, {"bad": bad, "crop": c_lines, "panel": p_lines})
+            if bad:
+                fail("readout mismatches: %s" % "; ".join(bad))
+        with t.component("foil_light_off_clears_crop_line"):
+            need("crop" in st, "crop missing")
+            set_rows(t, shadeTakesLightEnabled=False)
+            looked(A.advance, s, 60)
+            c_lines = inspect_lines(s, st["crop"])
+            set_rows(t, shadeTakesLightEnabled=True)
+            need(c_lines is not None, "foil crop inspect unreadable")
+            if any("shaded" in l.lower() for l in c_lines):
+                fail("with shadeTakesLightEnabled off crop still shows shaded line: %s" % c_lines)
+
+    # ---- scene_sand_glare (sc_sand_glare) ----
+
+    @suite.chain("scene_sand_glare", tick_cap=80000)
+    def scene_sand_glare(t):
+        s = bind(t)
+        last = None
+        with t.component("start_small_list"):
+            assert_small_list(s)
+        for tag, biome in (("desert", "Desert"), ("forest", "TemperateForest")):
+            with t.component("glare_%s" % tag):
+                map_at(s, E_HIGH, biome)
+                looked(A.hold_sky_clear, s, "glare_" + tag)
+                e, sdir = assert_fixed_sun(s, E_HIGH)
+                mi = call(s, "jawa/map_info")
+                cx, cz = looked(A.find_site, s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
+                # Lay natural Sand and PavedTile floor over Sand
+                call(s, "jawa/set_terrain_batch", ops="Sand:%d,%d,10,10;PavedTile:%d,%d,4,4" % (cx - 5, cz - 5, cx + 1, cz - 5))
+                w_sand, w_pave = (cx - 3, cz + 1), (cx + 2, cz - 3)
+                lee_sand, lee_pave = ray_cells(w_sand, sdir, 1)[0], ray_cells(w_pave, sdir, 1)[0]
+                call(s, "jawa/build_batch", ops="Wall:%d,%d;Wall:%d,%d" % (w_sand + w_pave), stuff="Steel", faction="player")
+                looked(A.advance, s, RECOMPUTE)
+                p_sand = adult(s, (cx - 3, cz - 3))
+                p_pave = adult(s, (cx + 2, cz - 2))
+                p_gog = adult(s, (cx - 1, cz - 3))
+                w = call(s, "jawa/pawn_gear", **{"pawn": p_gog, "action": "wear", "def": "RM_SunGogglesGlass"})
+                need(w.get("success"), "%s: goggles could not be worn: %s" % (tag, w.get("message")))
+                looked(A.advance, s, 3000)
+                g_s, g_p, g_g = (hediff_sev(s, p, "RM_GlareBlind") for p in (p_sand, p_pave, p_gog))
+                _, rows = sun(s, [lee_sand, lee_pave])
+                ex_s, ex_p = (rows.get(lee_sand) or {}).get("exposure"), (rows.get(lee_pave) or {}).get("exposure")
+                need(all(v is not None for v in (g_s, g_p, g_g, ex_s, ex_p)), "%s: glare reads empty" % tag)
+                t._record("%s glare: sand %.3f pave %.3f gog %.3f; lee exp sand %.2f pave %.2f" % (tag, g_s, g_p, g_g, ex_s, ex_p),
+                          [g_s, g_p, g_g, ex_s, ex_p])
+                if not (g_s > 0.01 and g_p <= 0.001 and g_g <= 0.001):
+                    fail("%s: glare hediffs wrong (sand %.3f, pave %.3f, goggles %.3f)" % (tag, g_s, g_p, g_g))
+                if not (ex_s > 0.05 and ex_p <= 0.01):
+                    fail("%s: lee exposure wrong (sand %.2f, paved %.2f)" % (tag, ex_s, ex_p))
+                last = {"sand_c": (cx - 3, cz - 2), "lee_sand": lee_sand}
+        with t.component("foil_sand_glare_off"):
+            need(last is not None, "no glare fixture")
+            set_rows(t, sandGlareEnabled=False)
+            looked(A.advance, s, RECOMPUTE)
+            p_fresh = adult(s, last["sand_c"])
+            looked(A.advance, s, 1500)
+            g_off = hediff_sev(s, p_fresh, "RM_GlareBlind")
+            _, rows = sun(s, [last["lee_sand"]])
+            ex_off = (rows.get(last["lee_sand"]) or {}).get("exposure")
+            set_rows(t, sandGlareEnabled=True)
+            need(g_off is not None and ex_off is not None, "foil glare reads empty")
+            t._record("sandGlareEnabled off: hediff %.3f lee exp %.2f" % (g_off, ex_off), [g_off, ex_off])
+            if g_off > 0.001 or ex_off > 0.01:
+                fail("with sandGlareEnabled off: glare %.3f, lee exp %.2f" % (g_off, ex_off))
+
+    # ---- scene_band_takes_heat_and_light (sc_band_takes_heat_and_light, interaction) ----
+
+    @suite.chain("scene_band_takes_heat_and_light", tick_cap=60000)
+    def scene_band_takes_heat_and_light(t):
+        s = bind(t)
+        st = {}
+        with t.component("start_straddling_camp"):
+            assert_small_list(s)
+            mt = stage_massif_and_ridge(s, E_MID)
+            m_len, m_pts, _ = lee_run(s, mt["m_edge"], mt["dir"], limit=40, cause_substr="mountain")
+            need(m_len >= 4 and len(m_pts) > m_len + 4, "band edge not straddleable (len %d)" % m_len)
+            c_in, c_out = m_pts[1], m_pts[m_len + 2]
+            side = (0, 1) if abs(mt["dir"][0]) >= abs(mt["dir"][1]) else (1, 0)
+            p_in_c = (c_in[0] + 4 * side[0], c_in[1] + 4 * side[1])
+            p_out_c = (c_out[0] + 4 * side[0], c_out[1] + 4 * side[1])
+            call(s, "jawa/set_plants", ops="Plant_Rice:%d,%d,1,1;Plant_Rice:%d,%d,1,1" % (c_in + c_out), growth=0.3, clearFirst=False)
+            call(s, "jawa/build_batch", ops="SolarGenerator:%d,%d;SolarGenerator:%d,%d" % (p_in_c + p_out_c), stuff="Steel", faction="player")
+            looked(A.advance, s, RECOMPUTE)
+            crops = {(th.get("x"), th.get("z")): th.get("id") for th in (call(s, "jawa/list_things", defName="Plant_Rice", limit=10).get("things") or [])}
+            gens = call(s, "jawa/list_things", defName="SolarGenerator", limit=10).get("things") or []
+            g_in = next((g.get("id") for g in gens if abs((g.get("x") or 0) - p_in_c[0]) <= 2 and abs((g.get("z") or 0) - p_in_c[1]) <= 2), None)
+            g_out = next((g.get("id") for g in gens if abs((g.get("x") or 0) - p_out_c[0]) <= 2 and abs((g.get("z") or 0) - p_out_c[1]) <= 2), None)
+            need(c_in in crops and c_out in crops and g_in and g_out, "straddling rice/panels missing")
+            st.update({"c_in": c_in, "c_out": c_out, "crop_in": crops[c_in], "crop_out": crops[c_out],
+                       "gen_in": g_in, "gen_out": g_out, "pawn_in": adult(s, c_in), "pawn_out": adult(s, c_out)})
+        with t.component("drawn_heat_and_light_agree"):
+            need("c_in" in st, "straddling camp missing")
+            dc = drawn_cells(s, [st["c_in"], st["c_out"]])
+            oi, oo = offset(s, st["pawn_in"]), offset(s, st["pawn_out"])
+            ri, ro = growth_rate(s, st["crop_in"]), growth_rate(s, st["crop_out"])
+            pi, po = power_output(s, st["gen_in"]), power_output(s, st["gen_out"])
+            need(all(v is not None for v in (oi, oo, ri, ro, pi, po)), "interaction reads empty")
+            t._record("in vs out: drawn %.2f/%.2f, offset %.1f/%.1f, rice %.1f/%.1f, panel %.0f/%.0f" % (
+                dc.get(st["c_in"], 0), dc.get(st["c_out"], 0), oi, oo, ri, ro, pi, po), [dc, oi, oo, ri, ro, pi, po])
+            if not (dc.get(st["c_in"], 0) > 0.05 and dc.get(st["c_out"], 0) <= 0.01):
+                fail("drawn band does not cover the shaded half alone: %s" % dc)
+            if not (oi <= 0.5 and oo > 0.5 and 0.0 < ri < ro and 0.0 < pi < po):
+                fail("heat/light mismatch across band edge: offset %.1f/%.1f rice %.1f/%.1f panel %.0f/%.0f" % (oi, oo, ri, ro, pi, po))
+        with t.component("foil_mountain_shade_off"):
+            need("c_in" in st, "straddling camp missing")
+            set_rows(t, mountainShadeEnabled=False)
+            looked(A.advance, s, RECOMPUTE)
+            dc = drawn_cells(s, [st["c_in"], st["c_out"]])
+            ri, ro = growth_rate(s, st["crop_in"]), growth_rate(s, st["crop_out"])
+            pi, po = power_output(s, st["gen_in"]), power_output(s, st["gen_out"])
+            set_rows(t, mountainShadeEnabled=True)
+            need(all(v is not None for v in (ri, ro, pi, po)), "foil reads empty")
+            if dc.get(st["c_in"], 0) > 0.01 or abs(ri - ro) > 2.0 or abs(pi - po) > 5.0:
+                fail("with mountainShadeEnabled off halves still differ: drawn %s rice %.1f/%.1f panel %.0f/%.0f" % (dc, ri, ro, pi, po))
+
+    # ---- scene_whole_mountain_camp (sc_whole_mountain_camp) ----
+
+    @suite.chain("scene_whole_mountain_camp", tick_cap=200000)
+    def scene_whole_mountain_camp(t):
+        s = bind(t)
+        with t.component("start_small_list"):
+            assert_small_list(s)
+
+        def run_camp(tag, band, biome, second_order=False):
+            base = log_base(s)
+            st = stage_massif_and_ridge(s, band, biome=biome)
+            m_len, m_pts, _ = lee_run(s, st["m_edge"], st["dir"], limit=65, cause_substr="mountain")
+            need(m_len >= 4, "%s: band too short (%d)" % (tag, m_len))
+            c_band = m_pts[1]
+            c_open = m_pts[m_len + 2] if m_len + 2 < len(m_pts) else st["m_upsun"]
+            ax, az, _, _ = st["arena"]
+            c_tent, c_tree, c_wall = (ax + 50, az + 50), (ax + 56, az + 50), (ax + 50, az + 56)
+            step_a = lambda: (call(s, "jawa/set_plants", ops="Plant_Rice:%d,%d,1,1;Plant_Rice:%d,%d,1,1" % (c_band + c_open), growth=0.3, clearFirst=False),
+                              call(s, "jawa/build_batch", ops="Wall:%d,%d;RM_ShadeTent:%d,%d" % (c_wall + c_tent), stuff="Steel", faction="player"))
+            step_b = lambda: (call(s, "jawa/set_plants", ops="Plant_TreePine:%d,%d,1,1" % c_tree, growth=1.0, clearFirst=False),
+                              call(s, "jawa/build_batch", ops="SolarGenerator:%d,%d;SolarGenerator:%d,%d" % (
+                                  (m_pts[2][0], m_pts[2][1] + 5) + (c_open[0], c_open[1] + 5)), stuff="Steel", faction="player"))
+            (step_b() if second_order else step_a())
+            (step_a() if second_order else step_b())
+            looked(A.advance, s, RECOMPUTE)
+            # Check colonist offsets, rice, panels, drawn band, and herd
+            p_open, p_band, p_tent = adult(s, c_open), adult(s, c_band), adult(s, c_tent)
+            oo, ob, ot = offset(s, p_open), offset(s, p_band), offset(s, p_tent)
+            need(all(v is not None for v in (oo, ob, ot)) and oo > 0.5, "%s: colonist offsets unreadable" % tag)
+            if ob > 0.5 or ot > FAR_LESS * oo:
+                fail("%s: shade cover failed (open %.1f band %.1f tent %.1f)" % (tag, oo, ob, ot))
+            crops = {(th.get("x"), th.get("z")): th.get("id") for th in (call(s, "jawa/list_things", defName="Plant_Rice", limit=10).get("things") or [])}
+            need(c_band in crops and c_open in crops, "%s: camp rice missing" % tag)
+            rb, ro = growth_rate(s, crops[c_band]), growth_rate(s, crops[c_open])
+            need(rb is not None and ro is not None, "%s: rice rates unreadable" % tag)
+            if not (0.0 < rb < ro):
+                fail("%s: camp rice in band %.1f vs open %.1f" % (tag, rb, ro))
+            dc = drawn_cells(s, [c_band, c_open])
+            if not (dc.get(c_band, 0) > 0.05 and dc.get(c_open, 0) <= 0.01):
+                fail("%s: drawn band mismatch: %s" % (tag, dc))
+            herd = watch_herd(s, "Dromedary", c_band, ticks=3000)
+            need(herd["samples"] > 0, "%s: herd unreadable" % tag)
+            if biome == "IceSheet" and herd["dashed"]:
+                fail("%s: cold-tile herd dashed instead of grazing" % tag)
+            if biome != "IceSheet" and not herd["dashed"]:
+                need(False, "%s: no hot-tile herd dash observed (COULD NOT LOOK)" % tag)
+            sample = m_pts[:min(12, len(m_pts))] + [c_tent, c_open]
+            _, pre = sun(s, sample)
+            pre_map = {c: (pre.get(c, {}).get("shade"), pre.get(c, {}).get("cause")) for c in sample}
+            if not second_order:
+                sv = call(s, "rimworld/save_game", saveName="ds_camp_%s" % tag)
+                ld = call(s, "rimworld/load_game_ready", saveName="ds_camp_%s" % tag)
+                need(sv.get("success") and ld.get("success"), "%s: save/reload failed" % tag)
+                _, post = sun(s, sample)
+                post_map = {c: (post.get(c, {}).get("shade"), post.get(c, {}).get("cause")) for c in sample}
+                if post_map != pre_map:
+                    fail("%s: camp shade differs after reload" % tag)
+            errs = log_errors(s, base)
+            if errs:
+                fail("%s: mod errors logged: %s" % (tag, errs[:2]))
+            return pre_map
+
+        first_low = {}
+        with t.component("camp_low_hot_and_reload"):
+            first_low["map"] = run_camp("low_hot", E_LOW, "Desert", second_order=False)
+        with t.component("camp_mid_hot"):
+            run_camp("mid_hot", E_MID, "Desert", second_order=False)
+        with t.component("camp_cold_tile"):
+            run_camp("cold", E_MID, "IceSheet", second_order=False)
+        with t.component("foil_second_build_order"):
+            need("map" in first_low, "first run missing")
+            second = run_camp("low_hot_order2", E_LOW, "Desert", second_order=True)
+            if len(second) != len(first_low["map"]):
+                fail("second build order shade map size changed")
+
+    # ---- check_tick_cost (C_tick_cost) ----
+
+    @suite.chain("check_tick_cost", tick_cap=60000)
+    def check_tick_cost(t):
+        s = bind(t)
+        MAX_MS = 50.0   # RIMMANDRAKE_SPREAD_SHADE_GRID_RECOMPUTE_OVER_ITS_INTERVAL freeze bar (maxMs < 50)
+        with t.component("start_mountain_camp"):
+            assert_small_list(s)
+            stage_massif_and_ridge(s, E_MID)
+        for tag, all_off in (("all_on", False), ("all_off", True)):
+            with t.component("tick_cost_%s" % tag):
+                if all_off:
+                    set_rows(t, **{n: False for n in [r[0] for r in ROWS] + QUIET_ROWS})
+                r = call(s, "jawa/map_comp_timing", ticks=2100)
+                if all_off:
+                    set_rows(t, **{n: True for n in [r[0] for r in ROWS] + QUIET_ROWS})
+                comps = r.get("components") or r.get("rows") or []
+                hit = next((c for c in comps if "RM_MapComponent_ShadeGrid" in str(c.get("type") or c.get("name") or "")), None)
+                need(hit is not None, "%s: RM_MapComponent_ShadeGrid missing from map_comp_timing: %s" % (tag, json.dumps(r)[:200]))
+                mx = num(hit.get("maxMs"))
+                need(mx is not None, "%s: maxMs unreadable: %s" % (tag, hit))
+                t._record("%s RM_MapComponent_ShadeGrid maxMs %.2f (limit %.1f)" % (tag, mx, MAX_MS), hit)
+                if mx >= MAX_MS:
+                    fail("%s: RM_MapComponent_ShadeGrid maxMs %.2f >= %.1f ms" % (tag, mx, MAX_MS))
+
+    # ---- scene_low_sun_flood (sc_low_sun_flood, exploration) ----
+
+    @suite.chain("scene_low_sun_flood", tick_cap=30000)
+    def scene_low_sun_flood(t):
+        s = bind(t)
+        with t.component("measure_terminator_flood_share"):
+            assert_small_list(s)
+            mi = map_at(s, E_GENTLE, "Desert", hilliness="Mountainous")
+            looked(A.hold_sky_clear, s, "flood")
+            e, _ = assert_fixed_sun(s, E_GENTLE)
+            size = (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE)
+            pts = [(x, z) for x in range(10, size[0] - 10, 8) for z in range(10, size[1] - 10, 8)]
+            _, rows = sun(s, pts[:200])
+            need(rows, "shadegrid_read returned no cells")
+            open_g = [r for r in rows.values() if r.get("cause") not in ("roof", "indoors")]
+            need(open_g, "no unroofed cells sampled")
+            in_band = sum(1 for r in open_g if "mountain" in str(r.get("cause") or "").lower())
+            t._record("E %.1f: %d of %d open cells (%.1f %%) in mountain band" % (e, in_band, len(open_g), 100.0 * in_band / len(open_g)),
+                      {"E": e, "in_band": in_band, "open": len(open_g)})
 else:
     suite = None
 

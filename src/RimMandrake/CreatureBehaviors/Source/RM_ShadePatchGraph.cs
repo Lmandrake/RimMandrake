@@ -408,6 +408,14 @@ namespace RimMandrake.CreatureBehaviors
             return Math.Max(curvedOverage * 6.45E-05f, 0.000375f);
         }
 
+        /// <summary>True when open sun (after weather and cover) pushes this creature past its comfortable max, so
+        /// shade-seeking dashes apply. Under a gentle terminator sun, on a cold tile, or under heavy weather cover
+        /// (RIMMANDRAKE_FIX_SUNDASH_READ_WEATHER_COVER_HEAT_ALREADY_DOES) the creature grazes in the open.</summary>
+        public static bool NeedsShadeInSun(float feltInSunC, float safeMaxC)
+        {
+            return feltInSunC > safeMaxC;
+        }
+
         /// <summary>Ticks a creature can spend in full sun before it gains
         /// `budget` Heatstroke. int.MaxValue when full sun does not push it
         /// past its safe max at all, or when it has no budget left

@@ -468,6 +468,11 @@ namespace RimMandrake.CreatureBehaviors
         // shadeTakesLightEnabled.
         public static bool mountainShadeEnabled = true;
         public static bool shadeTakesLightEnabled = true;
+        // R_new_rows' three tuning rows: the mountain's slope and peak (RM_MountainShade) and the diffuse floor of the
+        // light share (RM_LightShare). Each default is the kernel's own constant and says where it comes from there.
+        public static float mountainShadeSlope = RM_MountainShade.DefaultSlope;
+        public static float mountainShadePeak = RM_MountainShade.DefaultPeak;
+        public static float lightShareDiffuseFloor = RM_LightShare.DefaultDiffuseFloor;
         // TREE_SHADE_BUILD_CROWNS_ON_STILTS: tree crowns cast shade by the sun's geometry, and the shade is shown.
         public static bool treeCanopyShadeEnabled = true;
         public static float canopyShadeStrength = 1f;
@@ -716,6 +721,9 @@ namespace RimMandrake.CreatureBehaviors
             Scribe_Values.Look(ref directionalShadeEnabled, "directionalShadeEnabled", true);
             Scribe_Values.Look(ref mountainShadeEnabled, "mountainShadeEnabled", true);
             Scribe_Values.Look(ref shadeTakesLightEnabled, "shadeTakesLightEnabled", true);
+            Scribe_Values.Look(ref mountainShadeSlope, "mountainShadeSlope", RM_MountainShade.DefaultSlope);
+            Scribe_Values.Look(ref mountainShadePeak, "mountainShadePeak", RM_MountainShade.DefaultPeak);
+            Scribe_Values.Look(ref lightShareDiffuseFloor, "lightShareDiffuseFloor", RM_LightShare.DefaultDiffuseFloor);
             Scribe_Values.Look(ref treeCanopyShadeEnabled, "treeCanopyShadeEnabled", true);
             Scribe_Values.Look(ref canopyShadeStrength, "canopyShadeStrength", 1f);
             Scribe_Values.Look(ref shadeOverlayButton, "shadeOverlayButton", true);
@@ -1147,7 +1155,7 @@ namespace RimMandrake.CreatureBehaviors
                   + "creatures hostile to them, so wild prey is ignored.");
                 list.GapLine();
             }
-            if (Group(list, "Direct Sun", new[] { "sunHeatEnabled", "sunHeatStrength", "directSunZenithC", "directSunWeatherDims", "directionalShadeEnabled", "mountainShadeEnabled", "shadeTakesLightEnabled", "treeCanopyShadeEnabled", "canopyShadeStrength", "shadeOverlayButton", "canopyGroundTint", "renderedCrownShadows", "sunPathingEnabled", "sunPathCostMultiplier", "sunLoadBarEnabled", "shadeHopEnabled", "shadeHopRangeMultiplier", "dashRingEnabled", "heatSoundscapeEnabled", "heatSoundscapeVolume", "creatureHeatSoundsEnabled", "sandGlareEnabled", "sandGlareStrength", "glareBlindEnabled", "glareBlindRateMultiplier", "mirageEnabled", "mirageBreakChanceMultiplier" }, new[] { "SunHeat", "DirectSun", "SunDash", "HeatSoundscape", "GlareProtection", "Footfalls" }, RimMandrake.Shared.SettingScope.NextPulse))
+            if (Group(list, "Direct Sun", new[] { "sunHeatEnabled", "sunHeatStrength", "directSunZenithC", "directSunWeatherDims", "directionalShadeEnabled", "mountainShadeEnabled", "mountainShadeSlope", "mountainShadePeak", "shadeTakesLightEnabled", "lightShareDiffuseFloor", "treeCanopyShadeEnabled", "canopyShadeStrength", "shadeOverlayButton", "canopyGroundTint", "renderedCrownShadows", "sunPathingEnabled", "sunPathCostMultiplier", "sunLoadBarEnabled", "shadeHopEnabled", "shadeHopRangeMultiplier", "dashRingEnabled", "heatSoundscapeEnabled", "heatSoundscapeVolume", "creatureHeatSoundsEnabled", "sandGlareEnabled", "sandGlareStrength", "glareBlindEnabled", "glareBlindRateMultiplier", "mirageEnabled", "mirageBreakChanceMultiplier" }, new[] { "SunHeat", "DirectSun", "SunDash", "HeatSoundscape", "GlareProtection", "Footfalls" }, RimMandrake.Shared.SettingScope.NextPulse))
             {
                 list.Label("Direct Sun — the same on every sunlit map: the higher the sun stands, the hotter it is, "
                          + "and the shorter the shadows. A roof or a parasol always protects.");
@@ -1200,9 +1208,24 @@ namespace RimMandrake.CreatureBehaviors
                       + "across the open ground beside it. On a loaded map this acts at the shade's next rebuild "
                       + "(within about half a minute of play). Off: a mountain shades only under its own roof; the walls' "
                       + "and trees' shadows are as before.");
+                    if (mountainShadeEnabled)
+                    {
+                        list.Label("    How steep a mountain rises: " + mountainShadeSlope.ToString("0.00")
+                                 + " wall heights per square of depth (acts at the shade's next rebuild)");
+                        mountainShadeSlope = list.Slider(mountainShadeSlope, 0.25f, 5f);
+                        list.Label("    How tall a great massif stands: " + mountainShadePeak.ToString("0")
+                                 + " wall heights (acts at the shade's next rebuild)");
+                        mountainShadePeak = Mathf.Round(list.Slider(mountainShadePeak, 1f, 40f));
+                    }
                     list.CheckboxLabeled("  Shade takes light from plants and solar panels", ref shadeTakesLightEnabled,
                         "On: a plant or a solar panel in shade gets less of the sun's light, by the same shade that cools "
                       + "a colonist, so crops in a wall's lee grow slower. Off: shade takes no light; it still cools.");
+                    if (shadeTakesLightEnabled)
+                    {
+                        list.Label("    Sky light kept in full shade: " + lightShareDiffuseFloor.ToStringPercent()
+                                 + " of the sun's (a shaded crop always keeps growing)");
+                        lightShareDiffuseFloor = list.Slider(lightShareDiffuseFloor, 0.05f, 1f);
+                    }
                     list.CheckboxLabeled("  Walk shade to shade", ref sunPathingEnabled,
                         "On: creatures and colonists (unless drafted) prefer routes through shade, even if longer.");
                     list.Label("  How much they avoid the sun: " + sunPathCostMultiplier.ToStringPercent());

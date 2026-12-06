@@ -22,8 +22,8 @@ namespace RimMandrake.CreatureBehaviors
         /// <summary>The overlay toggle; not saved, like a fresh game's vanilla overlays.</summary>
         public static bool showShadeOverlay;
 
-        /// <summary>The live script's reading (live_crown_shadow_experiment.py, by jawa/static_call): what the drawer of this
-        /// map did, one line of key=value pairs. Read only.</summary>
+        /// <summary>The live script's reading (live_crown_shadow_experiment.py, live_direct_sun_scenes.py, by
+        /// jawa/static_call): what the drawer of this map did, one line of key=value pairs. Read only.</summary>
         public static string CrownShadowReport(Map map)
         {
             RM_MapComponent_ShadeGrid g = map?.GetComponent<RM_MapComponent_ShadeGrid>();
@@ -32,6 +32,19 @@ namespace RimMandrake.CreatureBehaviors
                 return "grid=none";
             }
             return g.CrownShadowReport();
+        }
+
+        /// <summary>DirectSun 0.1.0 (sc_mountain_band_drawn, sc_band_takes_heat_and_light): the rendered shadow layer's
+        /// alpha (0..1) at the centre of each requested cell ("x,z;x,z"), or 0 when rendered shadows are off. Format:
+        /// "x,z=0.000;..." so one jawa/static_call compares the drawn band with shadegrid_read.</summary>
+        public static string DrawnShadowCells(Map map, string cellsSpec)
+        {
+            RM_MapComponent_ShadeGrid g = map?.GetComponent<RM_MapComponent_ShadeGrid>();
+            if (g == null)
+            {
+                return "grid=none";
+            }
+            return g.DrawnShadowCells(cellsSpec);
         }
 
         /// <summary>A procedural icon (a sun with a dark half): no texture file.</summary>
@@ -122,6 +135,8 @@ namespace RimMandrake.CreatureBehaviors
         private int shadowVersion = -1;
         private int shadowsBuilt;
         private int shadowsDrawnLastFrame;
+        private int bandCellsBuilt;
+        private int bandCellsDrawnLastFrame;
         private int shadowMeshCount;
         private double shadowRebuildMs;
         private readonly System.Diagnostics.Stopwatch drawWatch = new System.Diagnostics.Stopwatch();
@@ -136,16 +151,37 @@ namespace RimMandrake.CreatureBehaviors
             this.map = map;
         }
 
+        /// <summary>The rendered shadow layer's alpha (0..1) at the centre texel of (x, z), or 0 when rendered shadows
+        /// are off or no layer is built. DirectSun 0.1.0: lets live_direct_sun_scenes.py read the drawn band.</summary>
+        public float DrawnShadowAt(int x, int z)
+        {
+            if (!RM_CreatureBehaviorsSettings.renderedCrownShadows || !RM_CreatureBehaviorsSettings.shadeGridEnabled
+                || shadowAlpha == null || x < 0 || z < 0 || x >= map.Size.x || z >= map.Size.z)
+            {
+                return 0f;
+            }
+            if (!RM_CreatureBehaviorsSettings.treeCanopyShadeEnabled && !RM_CreatureBehaviorsSettings.mountainShadeEnabled)
+            {
+                return 0f;
+            }
+            int tw = map.Size.x * TexelsPerCell;
+            int tx = x * TexelsPerCell + TexelsPerCell / 2;
+            int tz = z * TexelsPerCell + TexelsPerCell / 2;
+            int idx = tz * tw + tx;
+            return idx >= 0 && idx < shadowAlpha.Length ? shadowAlpha[idx] : 0f;
+        }
+
         /// <summary>The live script's one-line reading (RM_ShadeOverlay.CrownShadowReport): shadows built and drawn last
-        /// frame, meshes, last rebuild ms, mean drawer µs per frame and mean frame ms since the last reset. reset=true
-        /// starts a new sample.</summary>
+        /// frame, meshes, last rebuild ms, mean drawer µs per frame and mean frame ms since the last reset, plus mountain
+        /// band cells built and drawn. reset=true starts a new sample.</summary>
         public string Report(bool reset)
         {
             string r = string.Format(System.Globalization.CultureInfo.InvariantCulture,
-                "enabled={0} built={1} drawn={2} meshes={3} rebuildMs={4:0.###} drawUsMean={5:0.###} frameMsMean={6:0.###} frames={7}",
+                "enabled={0} built={1} drawn={2} meshes={3} rebuildMs={4:0.###} drawUsMean={5:0.###} frameMsMean={6:0.###} frames={7} bandBuilt={8} bandDrawn={9}",
                 RM_CreatureBehaviorsSettings.renderedCrownShadows, shadowsBuilt, shadowsDrawnLastFrame, shadowMeshCount,
                 shadowRebuildMs, drawFrames > 0 ? drawUsSum / drawFrames : 0.0,
-                frameCount > 0 ? frameSecSum * 1000f / frameCount : 0f, frameCount);
+                frameCount > 0 ? frameSecSum * 1000f / frameCount : 0f, frameCount,
+                bandCellsBuilt, bandCellsDrawnLastFrame);
             if (reset)
             {
                 drawUsSum = 0;
@@ -204,17 +240,22 @@ namespace RimMandrake.CreatureBehaviors
         private void DrawCrownShadows()
         {
             shadowsDrawnLastFrame = 0;
-            if (!RM_CreatureBehaviorsSettings.treeCanopyShadeEnabled || !RM_CreatureBehaviorsSettings.renderedCrownShadows)
+            bandCellsDrawnLastFrame = 0;
+            bool crownsOn = RM_CreatureBehaviorsSettings.treeCanopyShadeEnabled;
+            bool mountainOn = RM_CreatureBehaviorsSettings.mountainShadeEnabled;
+            if (!RM_CreatureBehaviorsSettings.renderedCrownShadows || (!crownsOn && !mountainOn))
             {
                 return;
             }
             drawWatch.Restart();
-            if (shadowVersion != grid.GridVersion)
+            // Rebuild when the grid changes or either source layer switches on/off (R_drawn_band_one_layer).
+            int key = grid.GridVersion * 4 + (crownsOn ? 2 : 0) + (mountainOn ? 1 : 0);
+            if (shadowVersion != key)
             {
                 RebuildShadows();
-                shadowVersion = grid.GridVersion;
+                shadowVersion = key;
             }
-            if (shadowsBuilt > 0)
+            if (shadowsBuilt > 0 || bandCellsBuilt > 0)
             {
                 if (shadowMat == null)
                 {
@@ -223,6 +264,7 @@ namespace RimMandrake.CreatureBehaviors
                 }
                 Graphics.DrawMesh(shadowQuad, Vector3.zero, Quaternion.identity, shadowMat, 0);
                 shadowsDrawnLastFrame = shadowsBuilt;
+                bandCellsDrawnLastFrame = bandCellsBuilt;
             }
             drawWatch.Stop();
             drawUsSum += drawWatch.Elapsed.TotalMilliseconds * 1000.0;
@@ -260,18 +302,29 @@ namespace RimMandrake.CreatureBehaviors
                 shadowQuad.RecalculateBounds();
             }
             System.Array.Clear(shadowAlpha, 0, shadowAlpha.Length);
-            List<RM_RenderedCrown> crowns = grid.RenderedCrowns;
             int built = 0;
-            for (int c = 0; c < crowns.Count; c++)
+            if (RM_CreatureBehaviorsSettings.treeCanopyShadeEnabled)
             {
-                RM_RenderedCrown rc = crowns[c];
-                if (RM_SunHeatMath.StampCrownShadow(shadowAlpha, tw, th, TexelsPerCell, rc.x, rc.z, rc.half,
-                    RM_SunHeatMath.CrownShadowCore, rc.opacity) > 0)
+                List<RM_RenderedCrown> crowns = grid.RenderedCrowns;
+                for (int c = 0; c < crowns.Count; c++)
                 {
-                    built++;
+                    RM_RenderedCrown rc = crowns[c];
+                    if (RM_SunHeatMath.StampCrownShadow(shadowAlpha, tw, th, TexelsPerCell, rc.x, rc.z, rc.half,
+                        RM_SunHeatMath.CrownShadowCore, rc.opacity) > 0)
+                    {
+                        built++;
+                    }
                 }
             }
-            // An empty layer is uploaded too, so a forest that is gone leaves no stale shadow.
+            // DirectSun 0.1.0 (R_drawn_band_one_layer, R_drawn_reads_grid_sun): the mountain band joins the same layer
+            // by max, directly from the shade grid's band array (never a pinned sky's clamped height).
+            int bandCells = 0;
+            if (RM_CreatureBehaviorsSettings.mountainShadeEnabled && grid.MountainBand != null)
+            {
+                bandCells = RM_MountainShade.StampBandShadow(shadowAlpha, tw, th, TexelsPerCell,
+                    grid.MountainBand, map.Size.x, map.Size.z);
+            }
+            // An empty layer is uploaded too, so a forest or mountain band that is gone leaves no stale shadow.
             for (int i = 0; i < shadowAlpha.Length; i++)
             {
                 shadowPixels[i] = new Color32(255, 255, 255, (byte)(shadowAlpha[i] * 255f + 0.5f));
@@ -279,7 +332,8 @@ namespace RimMandrake.CreatureBehaviors
             shadowLayer.SetPixels32(shadowPixels);
             shadowLayer.Apply(false);
             shadowsBuilt = built;
-            shadowMeshCount = built > 0 ? 1 : 0;
+            bandCellsBuilt = bandCells;
+            shadowMeshCount = (built > 0 || bandCells > 0) ? 1 : 0;
             shadowRebuildMs = w.Elapsed.TotalMilliseconds;
         }
 

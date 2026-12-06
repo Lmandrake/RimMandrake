@@ -74,3 +74,23 @@ RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE). His words ask for de
   (cover at two heights, settings each off, forest floor, animals dash, colonist shade path), not run in a game yet;
   its smoke selftest `selftest_live_direct_sun_scenes.py` (a toy world, 12 planted faults caught, no PASS on an empty game).
 - Bars not runnable: 30 before, 16 after (`maturation.py next DirectSun`).
+
+### 2026-12-06 1:15 AM PST, offline build batch 2 (RIMMANDRAKE_AUTOBUILD_DIRECTSUN_SEVENTEEN_BARS_LEFT, Gemini)
+
+- Landed the stopped run's offline mountain-shade and light-share work (`RM_MountainShadeMath.cs`, `RM_LightSharePatches.cs`,
+  `RM_MapComponent_ShadeGrid.cs`, `RM_CreatureBehaviorsMod.cs` tuning rows, `C_mountain_fake_map`, `C_band_rebuild_equal`,
+  `C_light_share`) and completed the remaining DirectSun 0.1.0 C# work:
+  - mountain band drawing in the shared rendered-shadow layer (`RM_MountainShade.StampBandShadow` + `RM_ShadeOverlay.cs`,
+    `DrawnShadowCells` / `CrownShadowReport` `bandBuilt`/`bandDrawn`, max-joined under `renderedCrownShadows`);
+  - spread shade-grid periodic recompute (`RM_ShadeSweepKernel` 64-slice double-buffered sweep, settings-change trigger);
+  - weather-scaled sun-dash gating (`RM_ShadeHop.cs` `OpenSunExposure`/`OpenSunIsHot` + `RM_DashMath.NeedsShadeInSun`);
+  - natural-sand glare gating across sunlit maps (`RM_GlareBlind.cs` checks `sandGlareEnabled`, `GlareFloorAt`, default `RM_GlareBlind`).
+- Registered `RM_MountainShadeMath.cs` and `RM_LightSharePatches.cs` in `code_home.json` and `replay/replay_directsun.py`.
+- Rebuilt `RimMandrake.CreatureBehaviors.dll` and `.srchash` (0 warnings, 0 errors); `selftest_sun_heat.py` 71/71 passed;
+  all 12 offline deciders certified and seen red (`version/evidence/red_seen.json`, `maturation.py certificate DirectSun --run` OK).
+- Completed all 14 remaining live scene chains in `live_direct_sun_scenes.py` (19 chains total) and extended
+  `selftest_live_direct_sun_scenes.py` (85/85 PASS, 18/18 planted faults caught, 0 PASS on an empty game).
+- Drafted and filled `version/live_plan.md` (5 dense scenarios covering all 37 locked bars and 22 stage-6 checks).
+- Bars not runnable: 16 before, 0 non-walk bars after (36/37 runnable; only `inv_drawn_crown_shadow` has stage-8 owner look `sc_greatbole_review`).
+- Owed next (independent acts): fresh census for `version/build_state.md` (`mod_built.py`), fresh code read (`fresh_reader.py`),
+  Conductor confirmation of stage-8 walk bar `inv_drawn_crown_shadow`, and the Stage 6 live pass on a free game.

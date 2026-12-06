@@ -37,15 +37,31 @@ namespace RimMandrake.CreatureBehaviors
         public const string ProtectionApparelTag = "RM_GlareProtection";
 
         private static readonly List<Pawn> scratch = new List<Pawn>();
+        private static HediffDef defaultGlareHediff;
+        private static bool defaultGlareLooked;
+
+        private static HediffDef DefaultGlareHediff()
+        {
+            if (!defaultGlareLooked)
+            {
+                defaultGlareLooked = true;
+                defaultGlareHediff = DefDatabase<HediffDef>.GetNamedSilentFail("RM_GlareBlind");
+            }
+            return defaultGlareHediff;
+        }
 
         public static void Tick(Map map, RM_MapComponent_ShadeGrid grid)
         {
-            if (!RM_CreatureBehaviorsSettings.glareBlindEnabled || grid == null || !grid.SunHeatActive)
+            // DirectSun 0.1.0 (bar sand_glare, GUIDING_PRINCIPLES entry 1): natural sand glares under Direct Sun on
+            // every sunlit map (desert, forest river bank, beach), never on paved floors and never with sandGlareEnabled off.
+            if (!RM_CreatureBehaviorsSettings.glareBlindEnabled || !RM_CreatureBehaviorsSettings.sandGlareEnabled
+                || grid == null || !grid.SunHeatActive)
             {
                 return;
             }
             RM_SunHeatExtension ext = grid.HeatExtension;
-            if (ext?.glareBlindHediff == null)
+            HediffDef hediff = ext?.glareBlindHediff ?? DefaultGlareHediff();
+            if (hediff == null)
             {
                 return;
             }
@@ -58,12 +74,16 @@ namespace RimMandrake.CreatureBehaviors
                 {
                     continue;
                 }
+                if (!(grid.GlareFloorAt(p.Position) > 0f))
+                {
+                    continue;
+                }
                 float gain = RM_SunHeatMath.GlareBlindGain(grid.ExposureFor(p), ext.glareBlindExposureMin,
                     ext.glareBlindSeverityPerDay, RM_CreatureBehaviorsSettings.glareBlindRateMultiplier,
                     CheckIntervalTicks, EyesProtected(p));
                 if (gain > 0f)
                 {
-                    HealthUtility.AdjustSeverity(p, ext.glareBlindHediff, gain);
+                    HealthUtility.AdjustSeverity(p, hediff, gain);
                 }
             }
             scratch.Clear();

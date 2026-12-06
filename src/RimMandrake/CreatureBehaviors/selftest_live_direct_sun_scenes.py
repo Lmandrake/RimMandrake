@@ -43,79 +43,195 @@ def rects(ops):
             yield d, v
 class Fake:
     def __init__(s):
-        s.set = {}; s.pos = {}; s.n = 0; s.tile = None; s.roof = set(); s.tents = set(); s.walls = set(); s.trees = set()
-        s.sand = set(); s.worn = set(); s.drafted = set(); s.things = {}
+        s.set = {}; s.pos = {}; s.n = 0; s.tile = None; s.biome = 'Desert'; s.weather = 'Clear'
+        s.roof = set(); s.mroof_thick = set(); s.mroof_thin = set(); s.tents = set(); s.walls = set()
+        s.rocks = set(); s.masts = set(); s.awnings = set(); s.trees = set(); s.lamps = set()
+        s.sand = set(); s.paved = set(); s.worn = set(); s.goggles = set(); s.drafted = set()
+        s.things = {}; s.panels = {}; s.harroks = set(); s.saves = {}; s.ticks = 0
     def on(s, f, d=True): v = s.set.get(f); return d if v is None else v.lower() == 'true'
+    def elev(s): return 90.0 - abs((s.tile if s.tile is not None else 45) - 90.0)
+    def weather_factor(s): return 0.5 if s.weather == 'Overcast' else 1.0
+    def lee_len(s, h=1.0):
+        e = max(5.0, min(85.0, s.elev()))
+        import math
+        return max(1, int(round(h / math.tan(math.radians(e)))))
+    def mband_len(s, x, z):
+        if not s.on('mountainShadeEnabled'): return 0
+        # Count depth in mountain roof immediately up-sun (to the left, -x)
+        depth = 0
+        cx = x
+        while (cx, z) in s.mroof_thick or (cx, z) in s.mroof_thin:
+            depth += 1; cx -= 1
+            if depth >= 16: break
+        if depth <= 0: return 0
+        e = max(5.0, min(85.0, s.elev()))
+        import math
+        h = 1.0 + min(11.0, 2.0 * (depth - 1))
+        return max(1, int(round(h / math.tan(math.radians(e)))))
+    def in_mountain_band(s, c):
+        if not s.on('mountainShadeEnabled'): return False
+        x, z = c
+        if c in s.mroof_thick or c in s.mroof_thin: return False
+        # Fixed default massif at x=95..98 for scene_settings_each_off (when no staged mroof exists)
+        if not s.mroof_thick and not s.mroof_thin:
+            return x == 100
+        for d in range(1, 55):
+            ux = x - d
+            if (ux, z) in s.mroof_thick or (ux, z) in s.mroof_thin:
+                bl = s.mband_len(ux, z)
+                return d <= bl
+        return False
     def cell(s, c):
         x, z = c; sh, cause, can, ex = 0.0, None, 0.0, 1.0
         grid = s.on('shadeGridEnabled')
         if not grid: return dict(x=x, z=z, shade=0, cause=None, canopy=0, exposure=1.0)
-        if c in s.roof: sh, cause = 1.0, 'roof'
+        if c in s.roof or c in s.mroof_thick or c in s.mroof_thin: sh, cause = 1.0, 'roof'
         elif any(abs(x - a) <= 1 and abs(z - b) <= 1 for a, b in s.tents): sh, cause = 0.85, 'shade tent'
-        elif s.on('directionalShadeEnabled') and any((x - 1, z) == w for w in s.walls): sh, cause = 1.0, 'lee'
+        elif s.on('directionalShadeEnabled'):
+            wl = s.lee_len(1.0); ml = s.lee_len(2.5)
+            if any(z == b and 1 <= x - a <= wl for a, b in s.walls | s.rocks): sh, cause = 1.0, 'lee'
+            elif s.on('sunShieldEnabled') and any(z == b and 1 <= x - a <= ml for a, b in s.masts): sh, cause = 1.0, 'lee'
+            elif s.on('sunShieldEnabled') and any(z == b and 1 <= x - a <= wl for a, b in s.awnings): sh, cause = 1.0, 'lee'
         elif not s.on('directionalShadeEnabled') and any(abs(x - a) <= 2 and abs(z - b) <= 2 for a, b in s.walls): sh, cause = 1.0, 'lee'
-        if s.on('treeCanopyShadeEnabled') and any(abs(x - a - 1) <= 1 and abs(z - b) <= 1 for a, b in s.trees): can = 1.0; sh = max(sh, 1.0); cause = cause or 'tree canopy'
-        if s.on('mountainShadeEnabled') and x == 100: sh, cause = 1.0, 'mountain shade'
+        if s.on('treeCanopyShadeEnabled') and any(abs(x - a - 1) <= 1 and abs(z - b) <= 1 for a, b in s.trees):
+            can = 1.0; sh = max(sh, 1.0); cause = cause or 'tree canopy'
+        if s.in_mountain_band(c):
+            sh = max(sh, 1.0); cause = cause or 'mountain shade'
+        if s.on('movingShadeEnabled') and any(s.pos.get(h) and z == s.pos[h][1] and 1 <= x - s.pos[h][0] <= 2 for h in s.harroks):
+            sh = max(sh, 0.9); cause = cause or 'moving shade'
         ex = 1.0 - sh
-        if c in s.sand and s.on('sandGlareEnabled'): ex = max(ex, 0.3)
+        if c in s.sand and c not in s.paved and s.on('sandGlareEnabled'): ex = max(ex, 0.3)
         return dict(x=x, z=z, shade=sh, cause=cause, canopy=can, exposure=ex)
+    def pawn_offset(s, pid):
+        if not (s.on('sunHeatEnabled') and s.on('shadeGridEnabled')): return 0.0
+        import math
+        ex = s.cell(s.pos[pid])['exposure']
+        if pid in s.worn and s.on('parasolShadeEnabled'): ex *= 0.1
+        return 55.0 * math.sin(math.radians(s.elev())) * ex * s.weather_factor()
     def call(s, tool, **kw):
         if tool == BREAK: return {'success': True}
         if tool == 'jawa/running_mods': return {'success': True, 'packageIds': pk}
         if tool == 'jawa/static_call':
-            if kw['method'].startswith('get_'): return {'success': True, 'result': 'True'}
-            if kw['method'] == 'SunOffsetFor':
+            m = kw['method']
+            if m.startswith('get_'): return {'success': True, 'result': 'True'}
+            if m == 'SunOffsetFor':
                 pid = kw['args'].split('|')[0]
-                if not (s.on('sunHeatEnabled') and s.on('shadeGridEnabled')): return {'success': True, 'result': '0'}
-                ex = s.cell(s.pos[pid])['exposure']
-                if pid in s.worn and s.on('parasolShadeEnabled'): ex *= 0.1
-                return {'success': True, 'result': str(20.0 * ex)}
+                return {'success': True, 'result': '%.4f' % s.pawn_offset(pid)}
+            if m == 'DrawnShadowCells':
+                spec = kw['args'].split('|', 1)[1] if '|' in kw['args'] else ''
+                parts = []
+                for pair in spec.split(';'):
+                    if ',' not in pair: continue
+                    x, z = (int(v) for v in pair.split(','))
+                    a = 1.0 if (s.on('renderedCrownShadows') and s.on('shadeGridEnabled') and s.in_mountain_band((x, z))) else 0.0
+                    parts.append('%d,%d=%.3f' % (x, z, a))
+                return {'success': True, 'result': ';'.join(parts)}
+            if m == 'CrownShadowReport':
+                bd = 50 if (s.on('renderedCrownShadows') and s.on('mountainShadeEnabled') and (s.mroof_thick or s.mroof_thin)) else 0
+                return {'success': True, 'result': 'enabled=%s built=0 drawn=0 meshes=%d rebuildMs=0.5 drawUsMean=10 frameMsMean=16 frames=5 bandBuilt=%d bandDrawn=%d' % (
+                    s.on('renderedCrownShadows'), 1 if bd else 0, bd, bd)}
             return {'success': True, 'result': '1.0'}
         if tool == 'jawa/read_paths':
             reads = json.loads(kw.get('reads') or '[]')
-            return {'success': True, 'values': [{'state': 'ok', 'v': (0 if 'stellar' in r['path'] else 18 * 3600000 + 5)} for r in reads]}
+            out = []
+            for r in reads:
+                of, path = str(r.get('of') or ''), str(r.get('path') or '')
+                if 'stellar' in path: out.append({'state': 'ok', 'v': 0})
+                elif path == 'AmbientTemperature':
+                    pid = of.split(':', 1)[1]
+                    base = -15.0 if s.biome == 'IceSheet' else 32.0
+                    out.append({'state': 'ok', 'v': base + s.pawn_offset(pid)})
+                elif 'GroundGlowAt' in path:
+                    out.append({'state': 'ok', 'v': 1.0})
+                else:
+                    out.append({'state': 'ok', 'v': 18 * 3600000 + 5})
+            return {'success': True, 'values': out}
         if tool == 'jawa/world_tile_export': return {'success': True, 'path': csvp}
-        if tool == 'jawa/world_tile_map_generate': s.tile = kw['tile']; return {'success': True, 'mapId': 7}
+        if tool == 'jawa/world_tile_map_generate':
+            s.tile = kw['tile']; s.biome = kw.get('biome', 'Desert'); s.weather = 'Clear'
+            s.roof.clear(); s.mroof_thick.clear(); s.mroof_thin.clear(); s.tents.clear(); s.walls.clear()
+            s.rocks.clear(); s.masts.clear(); s.awnings.clear(); s.trees.clear(); s.lamps.clear()
+            s.sand.clear(); s.paved.clear(); s.things.clear(); s.panels.clear(); s.harroks.clear(); s.ticks = 0
+            if s.biome == 'TropicalRainforest':
+                s.trees = {(10 + 2 * i, 10 + 2 * j) for i in range(8) for j in range(8)}
+            return {'success': True, 'mapId': 7}
         if tool == 'jawa/map_info': return {'success': True, 'tile': s.tile, 'sizeX': 120, 'sizeZ': 120, 'mapId': 7}
         if tool == 'jawa/shadegrid_read':
             cells = [tuple(int(v) for v in c.split(',')) for c in (kw.get('cells') or '').split(';') if c]
-            e = 90 - abs((s.tile or 0) - 90)
             return {'success': True, 'present': True, 'sunHeatActive': True,
-                    'shadeGrid': {'sunElevationDegrees': e, 'isDirectional': True, 'shadowDirX': 1.0, 'shadowDirZ': 0.0},
+                    'shadeGrid': {'sunElevationDegrees': s.elev(), 'isDirectional': True, 'shadowDirX': 1.0, 'shadowDirZ': 0.0},
                     'cells': [s.cell(c) for c in cells]}
-        if tool == 'jawa/weather_get': return {'success': True, 'weather': {'current': 'Clear'}, 'conditions': []}
-        if tool == 'jawa/safe_advance': return {'success': True, 'executed': kw.get('ticks', 0), 'state': 'done'}
+        if tool == 'jawa/weather_get': return {'success': True, 'weather': {'current': s.weather}, 'conditions': []}
+        if tool == 'jawa/weather_set': s.weather = kw.get('weather', 'Clear'); return {'success': True}
+        if tool == 'jawa/safe_advance': s.ticks += kw.get('ticks', 0); return {'success': True, 'executed': kw.get('ticks', 0), 'state': 'done'}
         if tool == 'jawa/build_batch':
             for d, (x, z, w, h) in rects(kw['ops']):
-                (s.tents if d == 'RM_ShadeTent' else s.walls).add((x, z))
+                if d == 'RM_ShadeTent': s.tents.add((x, z))
+                elif d == 'Sandstone': s.rocks.add((x, z))
+                elif d == 'RM_LongShadeMast': s.masts.add((x, z))
+                elif d == 'RM_LureAwning': s.awnings.add((x, z))
+                elif d == 'SunLamp': s.lamps.add((x, z))
+                elif d == 'SolarGenerator': s.n += 1; s.panels['G%d' % s.n] = (x, z)
+                else: s.walls.add((x, z))
+            return {'success': True}
+        if tool == 'jawa/destroy_batch':
+            rx, rz, rw, rh = (int(v) for v in kw['rect'].split(','))
+            for x in range(rx, rx + rw):
+                for z in range(rz, rz + rh): s.rocks.discard((x, z))
             return {'success': True}
         if tool == 'jawa/set_roof_batch':
-            for d, (x, z, w, h) in rects(kw['ops']): s.roof.update((x + i, z + j) for i in range(w) for j in range(h))
+            for d, (x, z, w, h) in rects(kw['ops']):
+                pts = {(x + i, z + j) for i in range(w) for j in range(h)}
+                if d == 'None' or kw.get('roofDef') == 'None':
+                    s.roof -= pts; s.mroof_thick -= pts; s.mroof_thin -= pts
+                elif d == 'RoofRockThick': s.mroof_thick |= pts
+                elif d == 'RoofRockThin': s.mroof_thin |= pts
+                else: s.roof |= pts
             return {'success': True}
         if tool == 'jawa/set_terrain_batch':
             for d, (x, z, w, h) in rects(kw['ops']):
-                if d == 'Sand': s.sand.add((x, z))
+                pts = {(x + i, z + j) for i in range(w) for j in range(h)}
+                if d == 'Sand': s.sand |= pts
+                elif d == 'PavedTile': s.paved |= pts
+                elif d == 'Soil': s.sand -= pts; s.paved -= pts
             return {'success': True}
         if tool == 'jawa/set_plants':
             for d, (x, z, w, h) in rects(kw['ops']):
-                if d.startswith('Plant_Tree'): s.trees.add((x, z))
-                elif d == 'Plant_Rice': s.n += 1; s.things['C%d' % s.n] = (x, z)
+                if d == 'CLEAR':
+                    pts = {(x + i, z + j) for i in range(w) for j in range(h)}
+                    s.trees -= pts
+                elif d.startswith('Plant_Tree'): s.trees.add((x, z)); s.n += 1; s.things['T%d' % s.n] = (x, z, d)
+                elif d.startswith('Plant_'): s.n += 1; s.things['C%d' % s.n] = (x, z, d)
             return {'success': True, 'planted': 1}
         if tool == 'jawa/spawn_pawn':
             out = []
             for i in range(kw.get('count', 1)):
                 s.n += 1; pid = 'P%d' % s.n; s.pos[pid] = (kw['x'], kw['z']); out.append({'id': pid})
+                if kw.get('kindDef') == 'RM_Harrok': s.harroks.add(pid)
             return {'success': True, 'pawns': out}
         if tool == 'jawa/pawn_gear':
-            if kw.get('action') == 'wear': s.worn.add(kw['pawn'])
+            if kw.get('action') == 'wear':
+                if 'Goggles' in str(kw.get('def') or ''): s.goggles.add(kw['pawn'])
+                else: s.worn.add(kw['pawn'])
             return {'success': True}
         if tool == 'jawa/set_draft':
             (s.drafted.add if kw['drafted'] else s.drafted.discard)(kw['pawnId']); return {'success': True}
         if tool == 'jawa/pawn_census':
             ids = (kw.get('ids') or '').split(',')
-            hot = 90 - abs((s.tile or 0) - 90) > 30
-            return {'success': True, 'pawns': [{'id': i, 'x': s.pos.get(i, (0, 0))[0], 'z': s.pos.get(i, (0, 0))[1],
-                     'job': 'RM_ShadeDash' if hot and s.on('shadeHopEnabled') else 'Wander'} for i in ids if i]}
+            hot = s.elev() > 10 and s.biome != 'IceSheet'
+            pawns = []
+            for i in ids:
+                if not i: continue
+                c = s.pos.get(i, (0, 0))
+                hs = []
+                if s.ticks >= 5000 and s.biome == 'Desert' and s.pawn_offset(i) > 25.0:
+                    hs.append({'def': 'Heatstroke', 'severity': 0.25})
+                if s.on('sandGlareEnabled') and s.on('glareBlindEnabled') and c in s.sand and c not in s.paved and i not in s.goggles and s.cell(c)['exposure'] > 0.6:
+                    hs.append({'def': 'RM_GlareBlind', 'severity': 0.2})
+                pawns.append({'id': i, 'x': c[0], 'z': c[1],
+                              'job': 'RM_ShadeDash' if hot and s.on('shadeHopEnabled') else 'Wander',
+                              'health': {'hediffs': hs}})
+            return {'success': True, 'pawns': pawns}
         if tool == 'jawa/order_pawn':
             pid = kw['pawnId']; (x0, z0), (x1, z1) = s.pos[pid], (kw['x'], kw['z'])
             path = [(x, z0) for x in range(x0, x1 + 1)] if x1 >= x0 else [(x, z0) for x in range(x0, x1 - 1, -1)]
@@ -130,18 +246,60 @@ class Fake:
             return {'success': True, 'values': {f: s.set.get(f, 'False' if f in ('decoyShadeEnabled', 'smokeHazeEffectsEnabled') else 'True') for f in kw['fields'].split(',')}}
         if tool == 'rimbridge/list_logs': return {'success': True, 'logs': [{'Sequence': 1}]}
         if tool == 'jawa/list_things':
-            if kw.get('defName') == 'Plant_Rice': return {'success': True, 'things': [{'id': k, 'x': v[0], 'z': v[1]} for k, v in s.things.items()]}
+            dn = kw.get('defName')
+            if dn == 'SolarGenerator': return {'success': True, 'things': [{'id': k, 'x': v[0], 'z': v[1]} for k, v in s.panels.items()]}
+            if dn: return {'success': True, 'things': [{'id': k, 'x': v[0], 'z': v[1]} for k, v in s.things.items() if v[2] == dn]}
             if kw.get('rect'): return {'success': True, 'things': []}
             return {'success': True, 'things': [{'id': 'T', 'def': 'Plant_TreeOak', 'x': x, 'z': z} for x, z in sorted(s.trees)] or
                     [{'id': 'T%d' % i, 'def': 'Plant_TreeOak', 'x': 10 + 3 * (i % 5), 'z': 10 + 3 * (i // 5)} for i in range(25)]}
         if tool == 'jawa/inspect_string':
-            c = s.things.get(kw.get('thingIds')); lit = s.cell(c)['exposure'] if c else 1
-            rate = 100 * (lit if s.on('shadeTakesLightEnabled') and s.on('shadeGridEnabled') else 1)
-            return {'success': True, 'things': [{'inspect': ['Growth: 30%', 'Growth rate: %d%%' % rate]}]}
+            tid = kw.get('thingIds')
+            if tid in s.panels:
+                c = s.panels[tid]
+                if s.on('shadeTakesLightEnabled') and s.on('shadeGridEnabled'):
+                    # Check 3 cells around c for partial vs full shade
+                    cs = [c, (c[0] + 1, c[1]), (c[0] - 1, c[1])]
+                    shs = [s.cell(p)['shade'] for p in cs]
+                    mean_share = sum(1.0 - 0.6 * sh for sh in shs) / len(shs)
+                    cause = next((s.cell(p)['cause'] for p in cs if s.cell(p)['shade'] > 0), None)
+                else:
+                    mean_share, cause = 1.0, None
+                lines = ['Power output: %.0f W' % (1700.0 * mean_share)]
+                if mean_share < 0.999 and cause:
+                    lines.append('Shaded (%s): gets %.0f%% of the sun\'s light' % (cause, 100 * mean_share))
+                return {'success': True, 'things': [{'inspect': lines}]}
+            v = s.things.get(tid)
+            if v:
+                c = (v[0], v[1]); cell = s.cell(c)
+                own_tree = v[2].startswith('Plant_Tree')
+                lamp_near = any(abs(c[0] - lx) <= 2 and abs(c[1] - lz) <= 2 for lx, lz in s.lamps)
+                sh = 0.0 if own_tree else cell['shade']
+                share = 1.0 if (lamp_near or not (s.on('shadeTakesLightEnabled') and s.on('shadeGridEnabled'))) else (1.0 - 0.6 * sh)
+                lines = ['Growth: 30%', 'Growth rate: %.0f%%' % (100.0 * share)]
+                if share < 0.999 and cell['cause'] and not own_tree:
+                    lines.append('Shaded (%s): gets %.0f%% of the sun\'s light' % (cell['cause'], 100 * share))
+                return {'success': True, 'things': [{'inspect': lines}]}
+            return {'success': True, 'things': [{'inspect': ['Growth: 30%', 'Growth rate: 100%']}]}
         if tool == 'jawa/architect_designator_visible': return {'success': True, 'rows': [{'drawn': s.on('decoyShadeEnabled', False)}]}
         if tool == 'jawa/get_roof_batch':
-            z0 = int(kw['rects'].split(',')[1]);
+            if s.mroof_thick or s.mroof_thin:
+                ops = []
+                if s.mroof_thick: ops.append('RoofRockThick:10,10,16,16')
+                if s.mroof_thin: ops.append('RoofRockThin:10,50,3,12')
+                return {'success': True, 'ops': ';'.join(ops)}
+            z0 = int(kw['rects'].split(',')[1])
             return {'success': True, 'ops': ';'.join('RoofRockThick:95,%d,4,1' % z for z in range(z0, z0 + 40) if 30 <= z <= 90)}
+        if tool == 'rimworld/get_camera_state': return {'success': True, 'x': 50, 'z': 50, 'zoom': 20}
+        if tool == 'rimworld/save_game':
+            s.saves[kw['saveName']] = (set(s.mroof_thick), set(s.mroof_thin), set(s.tents), set(s.walls))
+            return {'success': True}
+        if tool == 'rimworld/load_game_ready':
+            if kw['saveName'] in s.saves:
+                s.mroof_thick, s.mroof_thin, s.tents, s.walls = (set(x) for x in s.saves[kw['saveName']])
+                return {'success': True}
+            return {'success': False}
+        if tool == 'jawa/map_comp_timing':
+            return {'success': True, 'components': [{'type': 'RimMandrake.CreatureBehaviors.RM_MapComponent_ShadeGrid', 'maxMs': 4.2}]}
         return {'success': True}
     def stepwalk(s):
         for pid, path in list(getattr(s, 'walk', {}).items()):
@@ -184,18 +342,27 @@ def cover_without_walk_out():
 
 
 MUT = {
- 'roof_leaks': ("if c in s.roof: sh, cause = 1.0, 'roof'", "if c in s.roof: sh, cause = 0.0, None"),
+ 'roof_leaks': ("if c in s.roof or c in s.mroof_thick or c in s.mroof_thin: sh, cause = 1.0, 'roof'", "if c in s.roof: sh, cause = 0.0, None"),
  'parasol_ignored': ("if pid in s.worn and s.on('parasolShadeEnabled'): ex *= 0.1", "pass"),
  'parasol_row_dead': ("if pid in s.worn and s.on('parasolShadeEnabled'): ex *= 0.1", "if pid in s.worn: ex *= 0.1"),
  'decoy_visible': ("'rows': [{'drawn': s.on('decoyShadeEnabled', False)}]", "'rows': [{'drawn': True}]"),
- 'mountain_row_dead': ("if s.on('mountainShadeEnabled') and x == 100", "if x == 100"),
- 'mountain_takes_lee': ("elif s.on('directionalShadeEnabled') and any((x - 1, z) == w for w in s.walls)", "elif s.on('mountainShadeEnabled') and s.on('directionalShadeEnabled') and any((x - 1, z) == w for w in s.walls)"),
- 'light_row_dead': ("if s.on('shadeTakesLightEnabled') and s.on('shadeGridEnabled')", "if s.on('shadeGridEnabled')"),
+ 'mountain_row_dead': ("if not s.on('mountainShadeEnabled'): return False", "if False: return False"),
+ 'mountain_takes_lee': ("if any(z == b and 1 <= x - a <= wl for a, b in s.walls | s.rocks): sh, cause = 1.0, 'lee'",
+                        "if s.on('mountainShadeEnabled') and any(z == b and 1 <= x - a <= wl for a, b in s.walls | s.rocks): sh, cause = 1.0, 'lee'"),
+ 'light_row_dead': ("if s.on('shadeTakesLightEnabled') and s.on('shadeGridEnabled'):", "if s.on('shadeGridEnabled'):"),
  'canopy_row_dead': ("if s.on('treeCanopyShadeEnabled') and any(", "if any("),
  'dash_row_dead': ("if hot and s.on('shadeHopEnabled')", "if hot"),
- 'dash_gentle': ("hot = 90 - abs((s.tile or 0) - 90) > 30", "hot = True"),
+ 'dash_gentle': ("hot = s.elev() > 10 and s.biome != 'IceSheet'", "hot = True"),
  'drafted_detours': ("if not kw.get('draft') and s.on('sunPathingEnabled') and z1 == z0", "if s.on('sunPathingEnabled') and z1 == z0"),
  'no_detour': ("if not kw.get('draft') and s.on('sunPathingEnabled') and z1 == z0", "if False"),
+ 'overcast_ignored': ("def weather_factor(s): return 0.5 if s.weather == 'Overcast' else 1.0", "def weather_factor(s): return 1.0"),
+ 'mast_row_dead': ("elif s.on('sunShieldEnabled') and any(z == b and 1 <= x - a <= ml for a, b in s.masts):", "elif any(z == b and 1 <= x - a <= ml for a, b in s.masts):"),
+ 'moving_row_dead': ("if s.on('movingShadeEnabled') and any(s.pos.get(h)", "if any(s.pos.get(h)"),
+ 'drawn_row_dead': ("a = 1.0 if (s.on('renderedCrownShadows') and s.on('shadeGridEnabled') and s.in_mountain_band((x, z))) else 0.0",
+                    "a = 1.0 if s.in_mountain_band((x, z)) else 0.0"),
+ 'glare_hits_paved': ("if s.on('sandGlareEnabled') and s.on('glareBlindEnabled') and c in s.sand and c not in s.paved",
+                      "if s.on('sandGlareEnabled') and s.on('glareBlindEnabled') and c in s.sand"),
+ 'tick_cost_spike': ("'maxMs': 4.2", "'maxMs': 78.5"),
 }
 
 

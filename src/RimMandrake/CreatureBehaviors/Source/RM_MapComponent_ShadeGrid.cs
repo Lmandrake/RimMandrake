@@ -101,8 +101,31 @@ namespace RimMandrake.CreatureBehaviors
 		// rebuilt with every recompute whatever the drawn-shadow setting (the drawer and the tint read the setting each
 		// frame, so a switch takes effect at once), so the drawer reads the same footprints the grid shades.
 		private readonly List<RM_RenderedCrown> renderedCrowns = new List<RM_RenderedCrown>();
-		private readonly List<ThingDef> canopyDefs = new List<ThingDef>();
-		private readonly Dictionary<ThingDef, int> canopyDefIndex = new Dictionary<ThingDef, int>();
+		// canopyOwner indexes this list: the tree whose crown raised the cell most (its species is its def). DirectSun
+		// 0.1.0 R_tree_never_shades_itself: a plant's light reads whether the crown over its cell is its own.
+		private readonly List<Plant> canopyTrees = new List<Plant>();
+		// DirectSun 0.1.0, the mountain layer (RM_MountainShadeMath.cs, rule R_mountain_layer): the band, built at load
+		// and when a mountain roof changes, from the saved roof grid; joined into castShade by max. castNoCrowns: the
+		// cast shade before the crowns join, read by a tree's own light. Nothing here is saved.
+		private float[] mountainBand;
+		private float[] mountainHeights;
+		private bool[] mountainMass;
+		private float[] castNoCrowns;
+		private bool mountainRoofChanged = true;
+		private int mountainBandCells;
+		private string mountainKey;
+
+		// RIMMANDRAKE_SPREAD_SHADE_GRID_RECOMPUTE_OVER_ITS_INTERVAL: staging buffers for the periodic spread recompute
+		// (RM_ShadeSweepKernel.DefaultSlices ticks, swapped atomically into the live arrays on the final slice).
+		private float[] workRoofShade;
+		private float[] workCastShade;
+		private float[] workCanopyShade;
+		private int[] workCanopyOwner;
+		private readonly List<Plant> workCanopyTrees = new List<Plant>();
+		private readonly List<RM_RenderedCrown> workRenderedCrowns = new List<RM_RenderedCrown>();
+		private bool spreadActive;
+		private int spreadSlice;
+		private int lastSettingsKey;
 
 		// A felled, burned, eaten or crushed tree asks for a recompute (RM_TreeCrownPatches). A forest fire kills trees
 		// every few ticks and each recompute is a full-map pass, so such requests run at most once per this many ticks.
@@ -328,9 +351,18 @@ namespace RimMandrake.CreatureBehaviors
 			retiredCustomizers.DisposeDue(Find.TickManager.TicksGame);
 			if (!RM_CreatureBehaviorsSettings.shadeGridEnabled)
 			{
+				spreadActive = false;
 				return; // mod option: shade grid disabled — ShadeAt reports full sun everywhere
 			}
 			int now = Find.TickManager.TicksGame;
+			if (now % 30 == 11)
+			{
+				int sk = SettingsKey();
+				if (sk != lastSettingsKey)
+				{
+					recomputeRequested = true; // a Direct Sun setting moved
+				}
+			}
 			if (now % 250 == 7 && RM_ShadeHaze.ShadowLengthFactor(map) != lastHazeFactor)
 			{
 				recomputeRequested = true; // a haze front arrived or cleared
@@ -339,9 +371,14 @@ namespace RimMandrake.CreatureBehaviors
 			{
 				recomputeRequested = true;
 			}
-			if (recomputeRequested || now % RecomputeIntervalTicks == 0)
+			if (spreadActive)
 			{
-				Recompute();
+				StepSpreadRecompute();
+			}
+			else if (recomputeRequested || now % RecomputeIntervalTicks == 0)
+			{
+				BeginSpreadRecompute();
+				StepSpreadRecompute();
 			}
 			else if (now % ParasolRefreshTicks == 0)
 			{
@@ -423,7 +460,7 @@ namespace RimMandrake.CreatureBehaviors
 				return false;
 			}
 			int k = canopyOwner[i];
-			return k >= 0 && k < canopyDefs.Count && RM_TreeCrownExtension.RenderedShadowOf(canopyDefs[k]);
+			return k >= 0 && k < canopyTrees.Count && RM_TreeCrownExtension.RenderedShadowOf(canopyTrees[k].def);
 		}
 
 		/// <summary>Crown shade 0..1 at a cell index (the ground tint reads it).</summary>
@@ -440,6 +477,37 @@ namespace RimMandrake.CreatureBehaviors
 		{
 			return drawers == null ? "drawers=none" : drawers.Report(true);
 		}
+
+		/// <summary>The rendered-shadow layer's band alpha at each requested cell ("x,z;x,z"), read by
+		/// live_direct_sun_scenes.py (sc_mountain_band_drawn, sc_band_takes_heat_and_light).</summary>
+		public string DrawnShadowCells(string cellsSpec)
+		{
+			if (drawers == null)
+			{
+				return "drawers=none";
+			}
+			if (string.IsNullOrEmpty(cellsSpec))
+			{
+				return "";
+			}
+			string[] parts = cellsSpec.Split(';');
+			System.Text.StringBuilder sb = new System.Text.StringBuilder();
+			for (int k = 0; k < parts.Length; k++)
+			{
+				string p = parts[k].Trim();
+				if (p.Length == 0) continue;
+				string[] xy = p.Split(',');
+				if (xy.Length != 2 || !int.TryParse(xy[0], out int x) || !int.TryParse(xy[1], out int z)) continue;
+				if (sb.Length > 0) sb.Append(';');
+				sb.Append(x).Append(',').Append(z).Append('=').Append(
+					drawers.DrawnShadowAt(x, z).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture));
+			}
+			return sb.ToString();
+		}
+
+		/// <summary>The mountain band's raw cell array (0..1 per cell, or null when off), read by RM_ShadeOverlayDrawers
+		/// to stamp into the shared rendered-shadow layer (R_drawn_band_one_layer).</summary>
+		public float[] MountainBand => mountainBand;
 
 		/// <summary>Every frame: the shade overlay and the canopy ground tint (RM_ShadeOverlay.cs), current map only.
 		/// Each rebuilds its mesh only when GridVersion moved.</summary>
@@ -467,11 +535,12 @@ namespace RimMandrake.CreatureBehaviors
 				return null;
 			}
 			int k = canopyOwner[map.cellIndices.CellToIndex(cell)];
-			return k >= 0 && k < canopyDefs.Count ? canopyDefs[k] : null;
+			return k >= 0 && k < canopyTrees.Count ? canopyTrees[k].def : null;
 		}
 
 		/// <summary>What shades this cell most, in a few words for the readout and the sun-load line: "indoors",
-		/// "roof", "veluthar canopy", "lee", "parasol", "shade tent", "moving shade"; null in open sun.</summary>
+		/// "roof", "veluthar canopy", "mountain shade", "lee", "parasol", "shade tent", "moving shade"; null in open
+		/// sun.</summary>
 		public string ShadeCauseAt(IntVec3 cell)
 		{
 			if (!Ready(cell))
@@ -502,6 +571,10 @@ namespace RimMandrake.CreatureBehaviors
 			{
 				ThingDef sp = CanopySpeciesAt(cell);
 				return sp != null ? sp.label + " canopy" : "canopy";
+			}
+			if (mountainBand != null && mountainBand[i] >= best)
+			{
+				return "mountain shade";
 			}
 			if (cast >= best)
 			{
@@ -737,13 +810,228 @@ namespace RimMandrake.CreatureBehaviors
 			}
 		}
 
+		/// <summary>The mountain band's shade 0..1 at this cell from the last rebuild (0 off the band).</summary>
+		public float MountainShadeAt(IntVec3 cell)
+		{
+			return Ready(cell) && mountainBand != null ? mountainBand[map.cellIndices.CellToIndex(cell)] : 0f;
+		}
+
+		/// <summary>The cells of the mountain's band at the last rebuild (the live script's count).</summary>
+		public int MountainBandCells => mountainBandCells;
+
+		/// <summary>RoofGrid.SetRoof changed a mountain roof (RM_MountainRoofPatch): the band rebuilds at the next
+		/// recompute, asked for now.</summary>
+		public void NotifyMountainRoofChanged()
+		{
+			mountainRoofChanged = true;
+			recomputeRequested = true;
+		}
+
+		/// <summary>True for a natural overhead mountain roof, thin or thick (R_height_by_depth). A constructed roof and
+		/// Anomaly's voidmetal roof are not mountain.</summary>
+		public static bool IsMountainRoof(RoofDef roof)
+		{
+			return roof != null && roof.isNatural && (roof == RoofDefOf.RoofRockThin || roof == RoofDefOf.RoofRockThick);
+		}
+
+		/// <summary>DirectSun 0.1.0 (R_light_share, R_tree_never_shades_itself, R_mirror_light): the cast shade that a
+		/// sun-fed thing at this cell reads for its light, 0..1: the static cast shade (walls, rock, the mountain band,
+		/// crowns, standing casters, tents), a Solar Mirror's light cutting it first, the thing's own crown left out. 0
+		/// under a roof (vanilla already gives a roofed cell no sky light), off a directional sun, and before the first
+		/// recompute. Moving shade and worn parasols pass in a moment and are left out. `cause`: the cell's cause word.</summary>
+		public float LightShadeAt(IntVec3 cell, Thing self, out string cause)
+		{
+			cause = null;
+			if (!Ready(cell) || !directional || !SunHeatActive || castNoCrowns == null)
+			{
+				return 0f;
+			}
+			int i = map.cellIndices.CellToIndex(cell);
+			if (roofShade[i] > 0f)
+			{
+				return 0f;
+			}
+			int k = canopyOwner != null ? canopyOwner[i] : -1;
+			bool own = self is Plant p && k >= 0 && k < canopyTrees.Count && canopyTrees[k] == p;
+			float s = RM_LightShare.ShadeForSelf(castShade[i], castNoCrowns[i], own);
+			if (anyLight)
+			{
+				s = RM_SunHeatMath.ShadeWithLight(s, lightLayer[i]);
+			}
+			if (gearShade != null && gearShade[i] > s)
+			{
+				s = gearShade[i];
+			}
+			if (s > 0f)
+			{
+				cause = own ? (mountainBand != null && mountainBand[i] >= s ? "mountain shade" : "lee") : ShadeCauseAt(cell);
+			}
+			return s;
+		}
+
+		/// <summary>The mountain layer (R_mountain_layer): rebuilt only when a mountain roof changed, the sun moved, or
+		/// its rows changed; never per tick. Off, or no directional sun: no band.</summary>
+		private void RebuildMountainBand(int width, int height)
+		{
+			int n = width * height;
+			if (!RM_CreatureBehaviorsSettings.mountainShadeEnabled || !directional)
+			{
+				mountainBand = null;
+				mountainBandCells = 0;
+				mountainKey = null;
+				return;
+			}
+			float slope = RM_CreatureBehaviorsSettings.mountainShadeSlope;
+			float peak = RM_CreatureBehaviorsSettings.mountainShadePeak;
+			string key = sunShadowDir.x.ToString("R") + "|" + sunShadowDir.y.ToString("R") + "|" + sunLengthPerHeight.ToString("R")
+				+ "|" + slope.ToString("R") + "|" + peak.ToString("R") + "|" + n;
+			if (!mountainRoofChanged && mountainBand != null && key == mountainKey)
+			{
+				return;
+			}
+			if (mountainBand == null || mountainBand.Length != n)
+			{
+				mountainBand = new float[n];
+				mountainHeights = new float[n];
+				mountainMass = new bool[n];
+			}
+			RoofGrid rg = map.roofGrid;
+			for (int i = 0; i < n; i++)
+			{
+				mountainMass[i] = IsMountainRoof(rg.RoofAt(i));
+			}
+			RM_MountainShade.Heights(mountainMass, width, height, slope, peak, mountainHeights);
+			mountainBandCells = RM_MountainShade.CastBand(mountainHeights, mountainMass, width, height,
+				sunShadowDir.x, sunShadowDir.y, sunLengthPerHeight, ShadowTipShade, mountainBand);
+			mountainRoofChanged = false;
+			mountainKey = key;
+		}
+
 		private bool Ready(IntVec3 cell)
 		{
 			return RM_CreatureBehaviorsSettings.shadeGridEnabled && roofShade != null && cell.InBounds(map);
 		}
 
+		private static int SettingsKey()
+		{
+			unchecked
+			{
+				int h = 17;
+				h = h * 31 + (RM_CreatureBehaviorsSettings.sunHeatEnabled ? 1 : 0);
+				h = h * 31 + (RM_CreatureBehaviorsSettings.directionalShadeEnabled ? 1 : 0);
+				h = h * 31 + (RM_CreatureBehaviorsSettings.mountainShadeEnabled ? 1 : 0);
+				h = h * 31 + (RM_CreatureBehaviorsSettings.shadeTakesLightEnabled ? 1 : 0);
+				h = h * 31 + (RM_CreatureBehaviorsSettings.treeCanopyShadeEnabled ? 1 : 0);
+				h = h * 31 + (RM_CreatureBehaviorsSettings.sandGlareEnabled ? 1 : 0);
+				h = h * 31 + (RM_CreatureBehaviorsSettings.sunPathingEnabled ? 1 : 0);
+				h = h * 31 + (RM_CreatureBehaviorsSettings.parasolShadeEnabled ? 1 : 0);
+				h = h * 31 + (RM_CreatureBehaviorsSettings.shadeTentEnabled ? 1 : 0);
+				h = h * 31 + (RM_CreatureBehaviorsSettings.sunShieldEnabled ? 1 : 0);
+				h = h * 31 + (RM_CreatureBehaviorsSettings.smokeHazeEffectsEnabled ? 1 : 0);
+				h = h * 31 + RM_CreatureBehaviorsSettings.mountainShadeSlope.GetHashCode();
+				h = h * 31 + RM_CreatureBehaviorsSettings.mountainShadePeak.GetHashCode();
+				h = h * 31 + RM_CreatureBehaviorsSettings.canopyShadeStrength.GetHashCode();
+				h = h * 31 + RM_CreatureBehaviorsSettings.sandGlareStrength.GetHashCode();
+				h = h * 31 + RM_CreatureBehaviorsSettings.sunPathCostMultiplier.GetHashCode();
+				return h;
+			}
+		}
+
+		private void BeginSpreadRecompute()
+		{
+			int n = map.cellIndices.NumGridCells;
+			if (workRoofShade == null || workRoofShade.Length != n)
+			{
+				workRoofShade = new float[n];
+				workCastShade = new float[n];
+				workCanopyShade = new float[n];
+				workCanopyOwner = new int[n];
+			}
+			recomputeRequested = false;
+			plantRecomputeRequested = false;
+			lastSettingsKey = SettingsKey();
+			System.Array.Clear(workCastShade, 0, n);
+			System.Array.Clear(workCanopyShade, 0, n);
+			for (int k = 0; k < n; k++)
+			{
+				workCanopyOwner[k] = -1;
+			}
+			workCanopyTrees.Clear();
+			workRenderedCrowns.Clear();
+			ResolveSun();
+			lastHazeFactor = RM_ShadeHaze.ShadowLengthFactor(map);
+			if (directional)
+			{
+				sunLengthPerHeight *= lastHazeFactor;
+			}
+			spreadSlice = 0;
+			spreadActive = true;
+		}
+
+		private void StepSpreadRecompute()
+		{
+			int n = map.cellIndices.NumGridCells;
+			int width = map.Size.x;
+			int height = map.Size.z;
+			RM_ShadeSweepKernel.SliceRange(n, spreadSlice, RM_ShadeSweepKernel.DefaultSlices, out int start, out int end);
+			for (int i = start; i < end; i++)
+			{
+				IntVec3 cell = map.cellIndices.IndexToCell(i);
+				RoofDef roof = map.roofGrid.RoofAt(cell);
+				workRoofShade[i] = roof != null ? 1f : 0f;
+				float h = CasterHeight(cell, out Plant tree);
+				if (directional)
+				{
+					if (h > 0f)
+					{
+						float len = RM_SunHeatMath.ShadowLength(h, sunLengthPerHeight, MaxCastCells);
+						RM_SunHeatMath.CastInto(workCastShade, width, height, cell.x, cell.z,
+							sunShadowDir.x, sunShadowDir.y, len, ShadowTipShade);
+					}
+				}
+				else if (roof == null)
+				{
+					workCastShade[i] = Mathf.Max(workCastShade[i], RingShadeAt(cell));
+				}
+				if (tree != null)
+				{
+					CastCrownInto(tree, width, height, workCanopyShade, workCanopyOwner, workCanopyTrees, workRenderedCrowns);
+				}
+			}
+			spreadSlice++;
+			if (spreadSlice < RM_ShadeSweepKernel.DefaultSlices)
+			{
+				return;
+			}
+			spreadActive = false;
+			if (roofShade == null || roofShade.Length != n)
+			{
+				roofShade = new float[n];
+				castShade = new float[n];
+				canopyShade = new float[n];
+				canopyOwner = new int[n];
+				gearShade = new float[n];
+				parasolShade = new float[n];
+				parasolTouched.Clear();
+			}
+			// Swap the completed staging buffers into the live arrays atomically before merging layers.
+			float[] tr = roofShade; roofShade = workRoofShade; workRoofShade = tr;
+			float[] tc = castShade; castShade = workCastShade; workCastShade = tc;
+			float[] tcan = canopyShade; canopyShade = workCanopyShade; workCanopyShade = tcan;
+			int[] tow = canopyOwner; canopyOwner = workCanopyOwner; workCanopyOwner = tow;
+			canopyTrees.Clear();
+			canopyTrees.AddRange(workCanopyTrees);
+			workCanopyTrees.Clear();
+			renderedCrowns.Clear();
+			renderedCrowns.AddRange(workRenderedCrowns);
+			workRenderedCrowns.Clear();
+			lastRecomputeTick = Find.TickManager?.TicksGame ?? 0;
+			FinishRecompute(width, height, n);
+		}
+
 		public void Recompute()
 		{
+			spreadActive = false;
 			int n = map.cellIndices.NumGridCells;
 			if (roofShade == null || roofShade.Length != n)
 			{
@@ -757,6 +1045,7 @@ namespace RimMandrake.CreatureBehaviors
 			}
 			recomputeRequested = false;
 			plantRecomputeRequested = false;
+			lastSettingsKey = SettingsKey();
 			lastRecomputeTick = Find.TickManager?.TicksGame ?? 0;
 			System.Array.Clear(castShade, 0, n);
 			System.Array.Clear(canopyShade, 0, n);
@@ -764,8 +1053,7 @@ namespace RimMandrake.CreatureBehaviors
 			{
 				canopyOwner[k] = -1;
 			}
-			canopyDefs.Clear();
-			canopyDefIndex.Clear();
+			canopyTrees.Clear();
 			renderedCrowns.Clear();
 			ResolveSun();
 			lastHazeFactor = RM_ShadeHaze.ShadowLengthFactor(map);
@@ -798,6 +1086,26 @@ namespace RimMandrake.CreatureBehaviors
 				{
 					CastCrownOf(tree, width, height);
 				}
+			}
+			FinishRecompute(width, height, n);
+		}
+
+		private void FinishRecompute(int width, int height, int n)
+		{
+			// The mountain's band joins the cast layer by max (R_mountain_layer), before the crowns, so castNoCrowns holds
+			// every cast shade but the crowns'.
+			RebuildMountainBand(width, height);
+			if (castNoCrowns == null || castNoCrowns.Length != n)
+			{
+				castNoCrowns = new float[n];
+			}
+			for (int k = 0; k < n; k++)
+			{
+				if (mountainBand != null && mountainBand[k] > castShade[k])
+				{
+					castShade[k] = mountainBand[k];
+				}
+				castNoCrowns[k] = castShade[k];
 			}
 			// The crowns join the cast layer by max: every shade consumer, the exposure and the overlay read them.
 			for (int k = 0; k < n; k++)
@@ -835,12 +1143,8 @@ namespace RimMandrake.CreatureBehaviors
 			{
 				return;
 			}
-			if (!canopyDefIndex.TryGetValue(tree.def, out int id))
-			{
-				id = canopyDefs.Count;
-				canopyDefs.Add(tree.def);
-				canopyDefIndex[tree.def] = id;
-			}
+			int id = canopyTrees.Count;
+			canopyTrees.Add(tree);
 			float cot = directional ? sunLengthPerHeight : 0f;
 			RM_SunHeatMath.CastCrown(canopyShade, width, height, tree.Position.x, tree.Position.z, r, hc,
 				sunShadowDir.x, sunShadowDir.y, cot, MaxCastCells, o, canopyOwner, id);
@@ -850,6 +1154,36 @@ namespace RimMandrake.CreatureBehaviors
 				RM_SunHeatMath.CrownShadowQuad(tree.Position.x, tree.Position.z, r, hc, sunShadowDir.x, sunShadowDir.y,
 					cot, MaxCastCells, out float sx, out float sz, out float half);
 				renderedCrowns.Add(new RM_RenderedCrown(sx, sz, half, o));
+			}
+		}
+
+		private void CastCrownInto(Plant tree, int width, int height, float[] dstCanopy, int[] dstOwner,
+			List<Plant> dstTrees, List<RM_RenderedCrown> dstRendered)
+		{
+			if (!RM_CreatureBehaviorsSettings.treeCanopyShadeEnabled)
+			{
+				return;
+			}
+			float s = DrawnSizeNow(tree);
+			float r = RM_TreeCrown.Radius(s, RM_TreeCrownExtension.RadiusFactorOf(tree.def));
+			float hc = RM_TreeCrown.Height(s, RM_TreeCrownExtension.HeightFactorOf(tree.def));
+			float o = RM_SunHeatMath.CrownOpacity(RM_TreeCrownExtension.OpacityOf(tree.def), tree.LeaflessNow,
+				RM_TreeCrown.LeaflessFactor, RM_CreatureBehaviorsSettings.canopyShadeStrength);
+			if (o <= 0f)
+			{
+				return;
+			}
+			int id = dstTrees.Count;
+			dstTrees.Add(tree);
+			float cot = directional ? sunLengthPerHeight : 0f;
+			RM_SunHeatMath.CastCrown(dstCanopy, width, height, tree.Position.x, tree.Position.z, r, hc,
+				sunShadowDir.x, sunShadowDir.y, cot, MaxCastCells, o, dstOwner, id);
+			if (RM_SunHeatMath.DrawsCrownShadow(RM_CreatureBehaviorsSettings.treeCanopyShadeEnabled, directional,
+				RM_TreeCrownExtension.RenderedShadowOf(tree.def), o))
+			{
+				RM_SunHeatMath.CrownShadowQuad(tree.Position.x, tree.Position.z, r, hc, sunShadowDir.x, sunShadowDir.y,
+					cot, MaxCastCells, out float sx, out float sz, out float half);
+				dstRendered.Add(new RM_RenderedCrown(sx, sz, half, o));
 			}
 		}
 
