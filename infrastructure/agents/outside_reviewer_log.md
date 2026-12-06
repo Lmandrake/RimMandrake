@@ -2074,3 +2074,10 @@ Outcome: CLEAN
 - what: Read `selftest_flowworks_pit_draw_census.py` whole against FlowWorks' locked bars (`inv_pits`, `pit_reads_as_hole`, `no_snared_standing`) and `test_table.json` row `PY_FLOWWORKS_PIT_DRAW_CENSUS`. Verified all 40 C# draw sites classified (0 unclassified, 0 stale), 26 route pins and 3 absent pins passing, all 5 built-in can-fail plants (including ghost bubble `[255]*6 + [64]*94` mean alpha ~0.30 < `BUBBLE_MEAN_ALPHA_FLOOR` 0.37) going red, and verified the real `HEAD` PNG blobs via `git show` (`RM_VentBubble.png` mean_a=0.4532 max_a=255, `RM_SunkVent.png` center_a=242 corners=0 bright=35, `RM_VentFroth.png` present). Marked clean; `fresh_reader.py holds` exited 0.
 - landed: main (with this log entry)
 - machine: sparse checkout excludes `*.png`, so running the script directly failed only on missing `RM_VentBubble.png` on disk; verified all three PNGs directly from git `HEAD`.
+
+## RIMMANDRAKE_REVIEW_FINISH_LANDING_COMMAND_FRESH   Sat Dec  5 18:31:19 PST 2026
+- files: src/RimMandrake/rimflow/selftest_close_repaired_in_run.py (other 3 ticket files already had records: finish.py CLEAN, selftest_finish.py CLEAN, list_dispatch.py FLAGGED)
+- result: CLEAN
+- what: Read `selftest_close_repaired_in_run.py` whole against `design/specs/2026-12-01-close-repaired-in-run/boundary.md` (7 of 7 promises). Verified all 7 promise tests cover `same_run_refusal` (all 7 repairable causes, `NOTHING_TO_PUBLISH` stripping, `refusal_line` round-trips, real `_close_gate` boilerplate disambiguation), active closing run holds (`live`, `in_bundle`, `run_hold`, `claimed`, `run_hold` on `built`/`validated`), `blind`/`unseen` blocking, one cold `close_fix` fallback + owner hold/chain depth gates + `stopped` after retry, all four brief texts including `finish.py` and full `REPAIR:` preservation, isolated temp-dir `list_effect.tick` checks (no live state written), and 3 planted faults. `selftest_close_repaired_in_run.py` passed (`PASS`) and `code_review_status.py check` read `CLEAN` (7 of 7). Marked clean; `new_machinery_review.py holds` exited 0 on all 4 ticket files.
+- landed: main (with this log entry)
+- machine: nothing
