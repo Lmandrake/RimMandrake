@@ -11,8 +11,10 @@ Admission does not move it past intake.
 
 ## The mod as it stands
 
-- **Waiting on:** the Designer's first touch (item RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS), and
-  its readiness list (none written yet). The Dispatch step launches nothing at intake.
+- **Waiting on:** his answers to the Designer's turn 1 (three asks: the root claim, which two animals, the digger's
+  own habit; `turn_01.md`), served by the Conductor as cards. The Designer pressed 2026-12-05 3:48 PM PST; stage 0
+  done, stage 1 `waiting_owner` since 4:56 PM PST. Readiness: `version/readiness.md` (NOT READY for a build: the
+  design is not locked; no BLOCKS on the Designer's path).
 - **Stage now:** Intake, ideas waiting, since 2026-11-28 9:48 PM PST.
 - **Mod:** `src/RimMandrake/UtilityCreatures` (proposed: mandrake.rm.utilitycreatures, namespace
   RimMandrake.UtilityCreatures, prefix RM_). The folder does not exist yet.
@@ -21,8 +23,8 @@ Admission does not move it past intake.
 - **Design input:** `design/pre_design_concepts/utility_creatures.md` (his words, both design-talk passes, word for
   word); the dry walk `design/concepts/_dry_walk/UtilityCreatures/` (a stand-in's answers, input only).
 - **First-touch Designer item:** RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS.
-- **Next:** the Designer's first touch: with him, pick the two animals (one digs, one cuts trees) and each one's own
-  behaviour.
+- **Next:** on his recorded answer to turn 1, a new Designer press runs stage 2 (the edge: which meta-rule the digger
+  follows, the feller's own behaviour, the ordered dig's result, the form of training).
 
 ## History
 
@@ -32,3 +34,9 @@ Admission does not move it past intake.
   day: no mod folder (`src/RimMandrake/UtilityCreatures` absent). Settled by his cards: animals only (droids go to the
   droid mod), no shovel, the animal digs by itself and training directs it, one click one job, three meta-rules for its
   own digging, each species specified with him, first version two animals (dig and cut).
+
+### 2026-12-05 4:56 PM PST, Designer stage 1 waits on him (by BENCH)
+
+- BENCH, item RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS: pressed the Designer (`role_launch.py
+  run-now --role Designer`). Stage 0 took three launches: two died at `./sync`'s `git fetch` timeout (void_system), the
+  third ended done. Stage 1 sent turn 1 (`turn_01.md`). Readiness list written (`version/readiness.md`).
