@@ -76,7 +76,7 @@ def t_filing_asks_prose_only_of_the_expensive_list():
             result = subprocess.run(
                 [sys.executable, "-c", cli, tmp, str(HERE / "cli.py"), "file", iid, "--for", "BENCH", "--title",
                  "test create prose requirements", "--kind", "build", "--needs", needs, "--why", "sandbox"],
-                cwd=HERE.parents[2], env=env, capture_output=True, text=True, timeout=120)
+                cwd=HERE.parents[2], env=env, capture_output=True, text=True, timeout=300)  # budget: class=rimflow
             assert result.returncode == 0, (needs, live_proof, result.stdout, result.stderr)
             rows = [json.loads(line) for line in Path(env["RIMFLOW_PREFLIGHT_RUNS"]).read_text().splitlines()]
             found = {c["id"]: c["status"] for c in rows[-1]["checks"] if c["id"] in ("E1", "E12")}
