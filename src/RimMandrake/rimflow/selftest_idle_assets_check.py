@@ -119,6 +119,27 @@ def t_replay_of_four_forty_five_finds_all_three():
     assert lines[-1].startswith("FOUND 3"), lines
 
 
+def t_idle_room_idle_owed_and_owed_fired_are_findings():
+    IA = _ia()
+    ticket = "READY_WORKSHOP_TICKET"
+    owed = "CONDUCTOR_DATED_ACT"
+    lane = dict(replay_445()["lane"], idle_room={
+        "n": 1, "minutes": 31, "free": ["Archmagi"], "at": NOW - 300,
+        "tickets": [{"item": ticket, "gate": "slots_full", "waited_min": 31}],
+    })
+    src = replay_445(
+        lane=lane,
+        maturation={"at": NOW - 120, "needs_conductor": [], "idle_owed_mods": ["Ignition"],
+                    "idle_alarm_min": 60, "mods": {"Ignition": {"stage": "offline_build", "idle_min": 61}}},
+        switches=[],
+        pauses={"game": {"on": False}, "review": {"on": False}},
+        world=_world(_item(owed, "Perform the owed act", wait_until="2026-12-06T00:30:00Z")),
+    )
+    got = _kinds(IA.findings(src, NOW))
+    want = ["idle_owed Ignition", "idle_room Workshop lane", "owed_fired " + owed]
+    assert got == want, (got, want)
+
+
 def t_owner_holds_are_not_findings():
     IA = _ia()
     w = _world(_item("RIMMANDRAKE_START_FLOWWORKS_ZERO_TWO_WHEN_SLACK_ZERO_THREE_IS_DONE", "Owed: start FlowWorks"))
@@ -372,7 +393,8 @@ def t_restart_wake_shows_the_findings():
 
 def main():
     failed = 0
-    tests = [t_replay_of_four_forty_five_finds_all_three, t_owner_holds_are_not_findings,
+    tests = [t_replay_of_four_forty_five_finds_all_three, t_idle_room_idle_owed_and_owed_fired_are_findings,
+             t_owner_holds_are_not_findings,
              t_owner_hold_suppresses_a_true_control_end,
              t_an_account_at_its_leave_line_is_quiet, t_one_reading_alone_delivers_nothing,
              t_a_blind_source_reads_could_not_look, t_condition_reader_exception_preserves_other_findings_and_the_streak,
