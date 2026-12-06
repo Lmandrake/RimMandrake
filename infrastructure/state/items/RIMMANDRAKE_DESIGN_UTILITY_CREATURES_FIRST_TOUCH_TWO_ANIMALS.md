@@ -19,3 +19,12 @@
 **Picked:** After FlowWorks passes (Recommended)
 **Its description:** Why: it keeps your one-advancing-mod order as it stands. Gets: all account room stays on FlowWorks and pipeline repair. Costs: no design text for Utility creatures until your FlowWorks walk passes. Recommended: your order names one mod, and the account is nearly empty tonight.
 **Other options:** After the account reset · Tonight, after your reset
+
+## What the card said
+
+<!-- answered 2026-12-06T01:21:15Z; recorded by `note` (OWNER); written by rimflow, never by hand -->
+
+**Question:** The first version needs one digging animal and one tree-felling animal. A 'trainable' is a skill on the game's Animals tab that a tamed animal learns, like Haul or Rescue. One existing animal already has a digging skill: the megavole, from the Odyssey expansion, mines rock that you mark once it is trained. No animal in the base game or its expansions has a skill that fells trees, so the feller needs a new skill whichever way you choose. Which animals are the first two?
+**Picked:** Two new species of ours (Recommended)
+**Its description:** Why: you said we will spec out many kinds of utility animals and their odd behaviour together. You get two creatures designed for their jobs, each with its own look and home biome. You pay: two sets of art, a home biome each, and one design sitting with you per species.
+**Other options:** Two animals the player has · One new, one existing
