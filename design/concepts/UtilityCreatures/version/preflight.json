@@ -3,7 +3,7 @@
  "version": "0.1.0",
  "program": "src/RimMandrake/rimflow/preflight.py",
  "page": "design/specs/2026-12-05-preflight-one-program/boundary.md",
- "at": "2026-12-06T15:16:09Z",
+ "at": "2026-12-06T15:29:06Z",
  "verdict": "refuse",
  "exit_passes": true,
  "routes": [

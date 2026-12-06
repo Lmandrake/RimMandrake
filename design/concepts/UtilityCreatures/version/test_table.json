@@ -1,7 +1,7 @@
 {
  "mod": "UtilityCreatures",
  "version": "0.1.0",
- "made": "2026-12-06T15:16:08Z",
+ "made": "2026-12-06T15:29:06Z",
  "made_by": "steward run RIMMANDRAKE_WRITE_UTILITYCREATURES_TEST_TABLE_AT_PREFLIGHT (BENCH), from the locked design",
  "stages": {
   "4-5": "blind offline challenge and game-logic testing",
@@ -157,7 +157,9 @@
     "dig_pit",
     "refused_at_drag",
     "given_up"
-   ]
+   ],
+   "cheaper_why": "plan.md 'three dense acceptance scenes' and the live-test rule 'A scenario is dense: it stages one place where many bars act at the same time' (root CLAUDE.md, The test is built with the item). The parts that a cheaper test can decide are offline already: T_ORDER_KERNEL decides every refusal reason, each give-up cause and the save round trip; T_GIZMO_RULE decides the button rule. What this scene still reads needs the live map and shares one staging (the trained animals, the matched colonist jobs, the stands and the pit plot): pathing out of a pen, the real job duration against a colonist (C_SPEED), FlowWorks' pit state and spoil, the wood on the ground, the on-screen message, a real hunger interruption and a real save and load (tree.json live_only_why of clear_trees, dig_pit, given_up). One scene per claim would stage the same yard five times.",
+   "cheaper_why_by": "steward, from the locked text it quotes"
   },
   "sc_left_to_nature": {
    "id": "sc_left_to_nature",
@@ -179,7 +181,9 @@
     "digger_nature",
     "feller_nature",
     "pen_holds"
-   ]
+   ],
+   "cheaper_why": "plan.md 'three dense acceptance scenes' and the live-test rule 'A scenario is dense: it stages one place where many bars act at the same time' (root CLAUDE.md, The test is built with the item). The parts that a cheaper test can decide are offline already: T_NATURE_KERNEL decides the target picker's bounds (home area, pen reach, spoil in reach, sapling only where the kind grows, nothing with a switch off). What this scene still reads is the natures acting over one clock advance on a live map, loose and penned side by side, so that the loose animals are the control of the penned ones on the same clock (tree.json pen_holds control); split scenes would lose that control and pay the clock advance once per claim (tree.json live_only_why of digger_nature, feller_nature, pen_holds).",
+   "cheaper_why_by": "steward, from the locked text it quotes"
   },
   "sc_whole_season": {
    "id": "sc_whole_season",
@@ -199,7 +203,9 @@
    "hold": "immediate",
    "requirement": [
     "whole_utility"
-   ]
+   ],
+   "cheaper_why": "whole_utility is the whole cycle with a reload in the middle and a second order of the commands (tree.json whole_utility); a smaller scene cannot decide a bar that is the whole by definition.",
+   "cheaper_why_by": "steward, from the locked text it quotes"
   },
   "LIVE_SETTINGS_PAGE": {
    "id": "LIVE_SETTINGS_PAGE",
