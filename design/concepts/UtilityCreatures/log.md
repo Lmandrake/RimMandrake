@@ -28,3 +28,35 @@ passed on the third read; the other two on the first.
 ### Held for stage 2
 
 `ask_cutter_own_behaviour`, `ask_ordered_dig_result`, `ask_training_form` (drafts).
+
+## 2026-12-05 his answers to turn 1 (cards of 5:15 PM PST, recorded 5:21-5:22 PM PST)
+
+- **a_root** (OWNER:1796520107795814366): "3+4. These are powerful beasts, otherwise why bother? One command could be to
+  "clear an area of trees" or "dig a big pit." It is not intended to be refined work, that is for colonists. Left
+  unpenned and neglected, they mostly are peaceful and benign but occasionally go "work" something unintended because it
+  is nearby, wanted or no. So the digger should be penned on non-diggable ground, and the feller away from fellable
+  trees, or else give it a penned area of the map to surrender to its nature. They should also each be given a natural
+  "consequence" of their behavior: the tree-feller occasionally poops out a baby tree of the kind it felled recently, to
+  slowly replant them. And the digger occasionally fills in a pit given the raw materials that dump out of a pit when
+  dug. That's their nature: both up and down, plus and minus. The colonists command them in a way to achieve meaningful
+  change, with control, training, forethought in access control."
+- **a_which_animals** (OWNER:1796520119857652043), by card: "Two new species of ours (Recommended)".
+- **a_digger_habit** (OWNER:1796520133053919133): "Both 2 + 3".
+
+He changed the Claim rather than saying "yes", so the root is redrafted and asked again.
+
+## 2026-12-05 turn 2 (run rm-role-designer-1796520466), sent about 5:45 PM PST
+
+Text: `design/concepts/UtilityCreatures/turn_02.md`. Claim redrafted from his answers (`record.json` `root_draft`).
+
+### Asks sent (two)
+
+1. **a_root_2:** Is the paragraph under Claim the mod now? Yes, or change any word. A "yes" does not decide
+   a_command_size.
+2. **a_command_size:** One command is (a) one drag over an area (one stand of trees, one pit's footprint) or (b) one
+   click, one tree or one square, as his card of 2026-11-27 picked. Recommended (a), from his newer words; it removes
+   the "individual clicking" cost of his balance answer.
+
+### Review
+
+One fresh read (rm-judge acd476790ab008c28): both pass; three fixes taken (see the page's Review section).

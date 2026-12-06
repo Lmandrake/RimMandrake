@@ -11,10 +11,11 @@ Admission does not move it past intake.
 
 ## The mod as it stands
 
-- **Waiting on:** his answers to the Designer's turn 1 (three asks: the root claim, which two animals, the digger's
-  own habit; `turn_01.md`), served by the Conductor as cards. The Designer pressed 2026-12-05 3:48 PM PST; stage 0
-  done, stage 1 `waiting_owner` since 4:56 PM PST. Readiness: `version/readiness.md` (NOT READY for a build: the
-  design is not locked; no BLOCKS on the Designer's path).
+- **Waiting on:** his answers to the Designer's turn 2 (two asks: approve the redrafted root claim; what one
+  command covers, an area or one target; `turn_02.md`). He answered turn 1 at 5:21 PM PST 2026-12-05: two new species,
+  the digger digs pits outside home and mines rock, each nature runs both ways (the feller replants, the digger fills
+  pits back), control by penning. Stage 1 `waiting_owner` again. Readiness: `version/readiness.md` (NOT READY for a
+  build: the design is not locked; no BLOCKS on the Designer's path).
 - **Stage now:** Intake, ideas waiting, since 2026-11-28 9:48 PM PST.
 - **Mod:** `src/RimMandrake/UtilityCreatures` (proposed: mandrake.rm.utilitycreatures, namespace
   RimMandrake.UtilityCreatures, prefix RM_). The folder does not exist yet.
@@ -23,7 +24,7 @@ Admission does not move it past intake.
 - **Design input:** `design/pre_design_concepts/utility_creatures.md` (his words, both design-talk passes, word for
   word); the dry walk `design/concepts/_dry_walk/UtilityCreatures/` (a stand-in's answers, input only).
 - **First-touch Designer item:** RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS.
-- **Next:** on his recorded answer to turn 1, a new Designer press runs stage 2 (the edge: which meta-rule the digger
+- **Next:** on his recorded answer to turn 2, a new Designer press runs stage 2 (the edge: which meta-rule the digger
   follows, the feller's own behaviour, the ordered dig's result, the form of training).
 
 ## History

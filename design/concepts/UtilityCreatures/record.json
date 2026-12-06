@@ -102,6 +102,43 @@
    "text": "Standing rulings the mod keeps regardless: superb Mod Settings (on/off per major feature, default on, a game that works with every switch off); every DLC assumed (so Odyssey's Dig and AttackTarget trainables are always present); no animal vanishes without a readable sign; a mechanic works by its physical conditions, not by biome; naming tier RM_ (proposal in admission_proposal.md).",
    "speaker": "agent",
    "source": "design/RimMandrake/standing_rulings.md"
+  },
+  {
+   "id": "d_habit_risk_and_use",
+   "text": "What an animal's habit must give the player: use and risk together. Left unpenned and neglected, the animal is mostly peaceful and benign, but now and then it works something unintended that is near it, wanted or not.",
+   "speaker": "owner",
+   "source": "OWNER:1796520107795814366"
+  },
+  {
+   "id": "d_powerful_rough_work",
+   "text": "These are powerful beasts. A command is for a big, rough job (his examples: 'clear an area of trees', 'dig a big pit'). It is not refined work; refined work is for colonists.",
+   "speaker": "owner",
+   "source": "OWNER:1796520107795814366",
+   "note": "Narrows d_one_click_one_job; see contradiction c_command_size."
+  },
+  {
+   "id": "d_pen_is_control",
+   "text": "The player controls a habit by where the animal is kept: the digger penned on ground that it cannot dig, the feller penned away from trees that it can fell, or each given a penned part of the map to surrender to its nature. Control is training, the command, and forethought in access control.",
+   "speaker": "owner",
+   "source": "OWNER:1796520107795814366"
+  },
+  {
+   "id": "d_nature_both_ways",
+   "text": "Each animal's nature runs both ways, plus and minus. The feller now and then poops out a baby tree of a kind that it felled recently, so it slowly replants. The digger now and then fills a pit back in with the raw material that a dug pit dumps out.",
+   "speaker": "owner",
+   "source": "OWNER:1796520107795814366"
+  },
+  {
+   "id": "d_two_new_species",
+   "text": "The first two animals are two new species of ours, each with its own look and home biome, each specified with him in one design sitting per species. Cost accepted on the card: two sets of art and a home biome each.",
+   "speaker": "owner",
+   "source": "OWNER:1796520119857652043"
+  },
+  {
+   "id": "d_digger_habit_pits_and_rock",
+   "text": "With no order, the first digger digs real pits outside the home area (meta-rule b) and also mines rock (meta-rule c). The card named the cost of (c): tunnels where he did not choose, and a digger close to Odyssey's trained megavole that must be told apart from it.",
+   "speaker": "owner",
+   "source": "OWNER:1796520133053919133"
   }
  ],
  "asks": [
@@ -124,7 +161,7 @@
    "evidence_against": "The obvious answer is 'yes' to the Claim as written, and the laziest build passes it: a 'Dig here' button that makes a pit at once, and a habit that is one dust mark a day. Your words make each habit a must (digger: 'They should naturally dig by themselves as they desire', 2026-11-27; feller: your pick 'Two animals, dig and cut', cost 'its own unordered behaviour to design'), but no word of yours says what a habit must give the player: a use, a readable change to the map, or a risk. The answer sets the bar that each species' habit is judged by, now and for the 'many, many kinds' to come.",
    "offers_removal": false,
    "author": "rm-role-designer-1796517945",
-   "status": "sent",
+   "status": "answered",
    "source": [
     "design/concepts/UtilityCreatures/turn_01.md",
     "design/pre_design_concepts/utility_creatures.md"
@@ -138,6 +175,11 @@
     "at": "2026-12-06T00:53:29Z",
     "run": "rm-role-designer-1796517945",
     "turn": "design/concepts/UtilityCreatures/turn_01.md"
+   },
+   "answer": {
+    "source": "OWNER:1796520107795814366",
+    "read": "He answered '3+4' (options 3 'A risk I must manage' and 4 'Use and risk together') and changed the Claim with his own lines: area commands ('clear an area of trees', 'dig a big pit'), rough work, an unpenned animal that now and then works what is near, penning as control, and a consequence each way (the feller replants, the digger fills pits back). He did not say 'yes' to the Claim text, so the root is redrafted from his words and asked again (a_root_2).",
+    "by_run": "rm-role-designer-1796520466"
    }
   },
   {
@@ -156,7 +198,7 @@
    "evidence_against": "Your words lean to new species (the picked option's cost was 'a second animal with its art'; 'spec out many, many kinds of utility animals'), but no word names a species, and the smallest version is (b): no art, no roster home, no new name. Vanilla Odyssey's megavole already carries the trained Dig job (it mines designated rock, not a FlowWorks pit), so an existing digger is one patch away from a trained job; no vanilla animal has a tree-felling trainable, so (b) needs a new trainable for the feller in any case. New species also need a home biome each under the one-biome-per-animal rule, and the feller must live where trees grow. The answer decides whether art and roster work enter the first version.",
    "offers_removal": false,
    "author": "rm-role-designer-1796517945",
-   "status": "sent",
+   "status": "answered",
    "source": [
     "design/concepts/UtilityCreatures/turn_01.md",
     "design/RimMandrake/biome_rulings.md"
@@ -170,6 +212,11 @@
     "at": "2026-12-06T00:53:29Z",
     "run": "rm-role-designer-1796517945",
     "turn": "design/concepts/UtilityCreatures/turn_01.md"
+   },
+   "answer": {
+    "source": "OWNER:1796520119857652043",
+    "read": "Two new species of ours (Recommended), by card.",
+    "by_run": "rm-role-designer-1796520466"
    }
   },
   {
@@ -187,7 +234,7 @@
    "evidence_against": "Your typed answer '3+1 and also standard mountain-type mining' names three rules and picks none for any species ('this will be different for specific species'). The Conductor's recommended option on that card was real holes away from home, not marks only, so my recommendation (a) goes against the card's recommendation. Rule (c) is close to vanilla Odyssey's trained Dig, by which the megavole mines only rock you designate. Only you know which digger you pictured; the rule decides whether its own digging can flood or undermine a base.",
    "offers_removal": false,
    "author": "rm-role-designer-1796517945",
-   "status": "sent",
+   "status": "answered",
    "source": [
     "design/concepts/UtilityCreatures/turn_01.md",
     "OWNER:1795854059200685877"
@@ -201,6 +248,11 @@
     "at": "2026-12-06T00:53:29Z",
     "run": "rm-role-designer-1796517945",
     "turn": "design/concepts/UtilityCreatures/turn_01.md"
+   },
+   "answer": {
+    "source": "OWNER:1796520133053919133",
+    "read": "'Both 2 + 3': with no order the digger digs real pits outside the home area and also mines rock.",
+    "by_run": "rm-role-designer-1796520466"
    }
   },
   {
@@ -221,10 +273,11 @@
   },
   {
    "id": "ask_cutter_own_behaviour",
-   "status": "draft",
+   "status": "struck",
    "source": "design/concepts/UtilityCreatures/admission_proposal.md",
    "text": "What does the tree-cutting animal do on its own, with no order? (Fells dead trees, strips bark, gnaws saplings near its den, nothing at all?) Picture a colony that keeps it for a year: what has it changed on the map?",
-   "evidence_against": ""
+   "evidence_against": "",
+   "struck_why": "answered by his turn-1 words (OWNER:1796520107795814366): the feller now and then fells trees near it, wanted or not, and poops out a baby tree of a kind it felled"
   },
   {
    "id": "ask_ordered_dig_result",
@@ -239,6 +292,98 @@
    "source": "OWNER:1795845538111727449",
    "text": "How does the player see that an animal can take orders: a new trainable on the Animals tab (as vanilla Dig and Attack-target are), or does any adult of the species take orders once tamed?",
    "evidence_against": ""
+  },
+  {
+   "id": "a_root_2",
+   "text": "Is the paragraph under Claim the mod now? Say \"yes\", or change any word. I wrote it from your three answers to turn 1. It drops turn 1's \"one job that you click\" for one command on a big job (your \"clear an area of trees\", \"dig a big pit\"), and adds the pen, the unwanted work and the two consequences. The Claim's command line follows your answer to a_command_size: a \"yes\" here does not decide it.",
+   "decision": "the root sentence of the mod (stage 1's exit)",
+   "about": [
+    "inv_click_order_one_job",
+    "inv_digger_own_digging",
+    "inv_cutter_own_behaviour",
+    "inv_feller_replants",
+    "inv_digger_backfills",
+    "inv_pen_contains_habit",
+    "inv_two_new_species"
+   ],
+   "owner_cites": [
+    "OWNER:1796520107795814366",
+    "OWNER:1796520119857652043",
+    "OWNER:1796520133053919133",
+    "OWNER:1795936242449803640"
+   ],
+   "evidence_against": "The obvious answer is 'yes'. Against it: he did not say yes to turn 1's Claim; he answered by changing it, and this paragraph is my composition from his three answers, which he has not seen. It also keeps two of his older lines (refused at once with the reason; an interrupted command is given up) beside his newer area commands ('clear an area of trees', 'dig a big pit'), which he has not seen together. The root is his to approve (or the Conductor's recorded act).",
+   "offers_removal": false,
+   "author": "rm-role-designer-1796520466",
+   "status": "sent",
+   "source": [
+    "design/concepts/UtilityCreatures/turn_02.md",
+    "OWNER:1796520107795814366"
+   ],
+   "review": {
+    "by": "rm-judge acd476790ab008c28 (fresh Opus, not the author)",
+    "verdict": "pass",
+    "why": "He has not seen this composed root and must approve it (stage 1's exit). Fixes required and taken: 'big, rough job' was quoted as his words but is the Designer's; the ask now says the Claim's command line follows a_command_size, so a 'yes' does not quietly decide it."
+   },
+   "sent": {
+    "at": "2026-12-06",
+    "run": "rm-role-designer-1796520466",
+    "turn": "design/concepts/UtilityCreatures/turn_02.md"
+   }
+  },
+  {
+   "id": "a_command_size",
+   "text": "You command the feller to clear the trees by a new field. What is one command? (a) One drag over an area: it fells every tree in the area, one after another, and is then free. A drag is not a standing work area; it ends when the trees are down. The digger's command is one drag over the footprint of one pit. (b) One click, one tree or one square, as your card of 2026-11-27 picked; a big clearing is many clicks. I recommend (a), from your words \"One command could be to 'clear an area of trees' or 'dig a big pit'\". What (a) costs: by your rule an interrupted command is given up, so a meal break leaves part of the area undone, and you drag again over the rest. It also removes one of the two costs that you named for the balance: \"both the individual clicking and the possibility it isn't carried out\".",
+   "decision": "what one command covers: an area (one drag, one pit or one stand of trees) or one tree or square (contradiction c_command_size)",
+   "about": [
+    "inv_click_order_one_job",
+    "inv_cutter_ordered_cut",
+    "inv_digger_ordered_pit",
+    "inv_order_queue_or_area",
+    "inv_interrupted_dropped"
+   ],
+   "owner_cites": [
+    "OWNER:1795845540958282276",
+    "OWNER:1796520107795814366",
+    "OWNER:1795936242449803640"
+   ],
+   "evidence_against": "The obvious answer is (a), his newer words. Against it: his card of 2026-11-27 picked one click for one job (one pit square or one tree) and did not pick a work area (OWNER:1795845540958282276), and the Conductor's note on his new event asks that the change be raised, not made silently. An area command also changes what his 'interrupted command is given up' rule costs: a meal drops the rest of a whole area, not one tree. His own typed balance answer names the click as a cost he wants: 'this makes using the animals more expensive than typical colonists: both the individual clicking and the possibility it isn't carried out' (OWNER:1795936242449803640); an area command removes one of those two costs.",
+   "offers_removal": false,
+   "author": "rm-role-designer-1796520466",
+   "status": "sent",
+   "source": [
+    "design/concepts/UtilityCreatures/turn_02.md",
+    "OWNER:1795845540958282276",
+    "OWNER:1796520107795814366"
+   ],
+   "review": {
+    "by": "rm-judge acd476790ab008c28 (fresh Opus, not the author)",
+    "verdict": "pass",
+    "why": "A real open contradiction (c_command_size): 'could be' in his newest answer stands against his typed 'individual clicking'. The answer changes the order designator and how much work an interruption throws away. Fix required and taken: evidence_against now quotes his balance answer."
+   },
+   "sent": {
+    "at": "2026-12-06",
+    "run": "rm-role-designer-1796520466",
+    "turn": "design/concepts/UtilityCreatures/turn_02.md"
+   }
+  },
+  {
+   "id": "ask_home_area_rock",
+   "text": "Does the home-area rule bound the digger's own rock mining as well as its pits? A loose digger in a mountain base could tunnel through a wall.",
+   "decision": "whether the digger's unordered rock mining may happen inside the home area",
+   "about": [
+    "inv_digger_own_digging",
+    "inv_pen_contains_habit"
+   ],
+   "owner_cites": [
+    "OWNER:1796520133053919133",
+    "OWNER:1796520107795814366"
+   ],
+   "evidence_against": "",
+   "offers_removal": false,
+   "author": "rm-role-designer-1796520466",
+   "status": "draft",
+   "source": "OWNER:1796520133053919133"
   }
  ],
  "inventory": [
@@ -249,7 +394,8 @@
    "search_scope": "git grep -il 'utilitycreature|utility_creature' -- src (no hits, 2026-12-05); no src/RimMandrake/UtilityCreatures folder; the concept file's Code line (measured 2026-11-26)",
    "proof": "missing",
    "scope": "approved",
-   "source": "OWNER:1795845540958282276"
+   "source": "OWNER:1795845540958282276",
+   "note": "Job size reopened by OWNER:1796520107795814366 (c_command_size)."
   },
   {
    "id": "inv_refuse_at_click",
@@ -289,12 +435,16 @@
   },
   {
    "id": "inv_digger_own_digging",
-   "text": "The digging animal digs by itself, with no order, by one of his meta-rules; the player can read what it left.",
+   "text": "The digger's own, unordered digging: now and then it digs a real pit outside the home area, or mines rock, near it, wanted or not; the player can read what it did.",
    "impl": "absent",
    "search_scope": "src/ (no UtilityCreatures code); VEF AnimalBehaviours DigWhenHungry/DigPeriodically exist on modded animals (design/Jawa/worldbuilding/creature_abilities_inventory.md) but spawn items, not holes",
    "proof": "missing",
    "scope": "approved",
-   "source": "OWNER:1795845538111727449"
+   "source": [
+    "OWNER:1795845538111727449",
+    "OWNER:1796520133053919133",
+    "OWNER:1796520107795814366"
+   ]
   },
   {
    "id": "inv_cutter_ordered_cut",
@@ -303,16 +453,17 @@
    "search_scope": "src/ (no UtilityCreatures code)",
    "proof": "missing",
    "scope": "approved",
-   "source": "OWNER:1795854063779182180"
+   "source": "OWNER:1795854063779182180",
+   "note": "Area command reopened by OWNER:1796520107795814366 (c_command_size)."
   },
   {
    "id": "inv_cutter_own_behaviour",
-   "text": "The tree-cutting animal's own, unordered behaviour.",
+   "text": "The feller's own, unordered behaviour: now and then it fells a tree that is near it, wanted or not; and now and then it poops out a baby tree of a kind that it felled recently.",
    "impl": "absent",
    "search_scope": "src/ (no UtilityCreatures code)",
    "proof": "missing",
-   "scope": "open_question",
-   "source": "OWNER:1795854063779182180"
+   "scope": "approved",
+   "source": "OWNER:1796520107795814366"
   },
   {
    "id": "inv_training_directs",
@@ -356,8 +507,45 @@
    "impl": "absent",
    "search_scope": "src/ (no UtilityCreatures code)",
    "proof": "missing",
-   "scope": "later",
-   "source": "OWNER:1795845540958282276"
+   "scope": "open_question",
+   "source": "OWNER:1795845540958282276",
+   "note": "His newer words ('clear an area of trees', 'dig a big pit', OWNER:1796520107795814366) reopen the one-shot area command; a standing work area or a queue stays not picked. Contradiction c_command_size."
+  },
+  {
+   "id": "inv_feller_replants",
+   "text": "The feller now and then poops out a baby tree of a kind that it felled recently, so it slowly replants.",
+   "impl": "absent",
+   "search_scope": "src/ (no UtilityCreatures code)",
+   "proof": "missing",
+   "scope": "approved",
+   "source": "OWNER:1796520107795814366"
+  },
+  {
+   "id": "inv_digger_backfills",
+   "text": "The digger now and then fills a pit back in, using the raw material that a dug pit dumps out (FlowWorks: RM_Gravel is the spoil of a pit cut through stone or rubble, and fills a pit back in a level; src/RimMandrake/FlowWorks/Defs/Pits/ThingDefs/RM_Gravel.xml).",
+   "impl": "absent",
+   "search_scope": "src/ (no UtilityCreatures code); FlowWorks has the colonist fill-in (Designator_FillIn) but no animal path",
+   "proof": "missing",
+   "scope": "approved",
+   "source": "OWNER:1796520107795814366"
+  },
+  {
+   "id": "inv_pen_contains_habit",
+   "text": "A pen controls the habit: a digger penned on ground that it cannot dig, or a feller penned away from trees, works nothing; a penned area of the map can be given over to its nature.",
+   "impl": "absent",
+   "search_scope": "src/ (no UtilityCreatures code)",
+   "proof": "missing",
+   "scope": "approved",
+   "source": "OWNER:1796520107795814366"
+  },
+  {
+   "id": "inv_two_new_species",
+   "text": "Two new species of ours, the digger and the feller, each with its own art and home biome.",
+   "impl": "absent",
+   "search_scope": "src/ (no UtilityCreatures code); no RM_ animal def for either",
+   "proof": "missing",
+   "scope": "approved",
+   "source": "OWNER:1796520119857652043"
   }
  ],
  "contradictions": [
@@ -366,7 +554,8 @@
    "status": "open",
    "text": "Vanilla Odyssey (every DLC is assumed) already has TrainableDef Dig: 'The animal will mine rock designated for mining. Animals are generally slow and inefficient at mining.' Only the megavole carries it (specialTrainables). His meta-rule (c), 'standard mountain-type mining', is therefore a vanilla capability. The design must say whether our digger opts into vanilla Dig (and is exceptional at it, per his balance) or has its own route, and must not ship two dig systems a player cannot tell apart.",
    "source": "design/concepts/UtilityCreatures/admission_proposal.md",
-   "asked_in": "a_digger_habit, a_which_animals"
+   "asked_in": "a_digger_habit, a_which_animals",
+   "note": "He chose rock mining for our digger knowing the megavole cost (OWNER:1796520133053919133). Open for stage 2: how the player tells our digger's mining from vanilla Dig (and whether ours rides vanilla Dig)."
   },
   {
    "id": "c_vanilla_attack_target",
@@ -376,9 +565,21 @@
   },
   {
    "id": "c_own_digging_vs_colony",
-   "status": "open",
+   "status": "resolved",
    "text": "An animal that digs real holes by itself can flood or undermine a base. His meta-rule (b) keeps holes out of the home area; meta-rule (a) makes only marks. Which rule the first digger takes decides the danger; pits are FlowWorks' (a pit is a SUPERDEEP cell, standing_rulings.md).",
-   "source": "design/RimMandrake/standing_rulings.md"
+   "source": "design/RimMandrake/standing_rulings.md",
+   "resolved": true,
+   "resolution": "He picked real pits outside the home area plus rock mining (OWNER:1796520133053919133), and named the brake: pen the digger on ground it cannot dig, or give it a penned area (OWNER:1796520107795814366). Whether the home-area rule also bounds its rock mining is a stage-2 edge (ask_home_area_rock)."
+  },
+  {
+   "id": "c_command_size",
+   "status": "open",
+   "core": true,
+   "text": "His card of 2026-11-27 picked one click for one job (one pit square or one tree) and did not pick a queue or a work area (OWNER:1795845540958282276). His newer words say one command could be 'clear an area of trees' or 'dig a big pit' (OWNER:1796520107795814366). The Conductor's note on that event asks that this be raised, not changed silently. Asked in turn 2 as a_command_size.",
+   "source": [
+    "OWNER:1795845540958282276",
+    "OWNER:1796520107795814366"
+   ]
   }
  ],
  "neighbours": [
@@ -426,10 +627,16 @@
   "It duplicates or fights its neighbours: a second dig system beside vanilla Odyssey's Dig trainable and FlowWorks' pit dig, or own digging that floods or undermines the colony, so the player cannot tell which system did what and switches it off."
  ],
  "root_draft": {
-  "text": "Utility creatures adds working animals. Each one lives by its own working habit on the map: a digger digs, a feller fells. Once trained, it also does one job that you click, such as dig this square or fell this tree. It does that job much faster than a colonist, at a very high level from the start, and then it is free again. An order that it cannot carry out now is refused at the click, with the reason. An order that is interrupted is given up, and you click again.",
-  "source": "design/concepts/UtilityCreatures/turn_01.md",
+  "text": "Utility creatures adds powerful working animals, new species of ours, each with a nature. Left alone, each is mostly peaceful, but now and then it works whatever is near it, wanted or not: the digger digs pits outside the home area and mines rock; the feller fells trees. Each nature also runs the other way: the feller now and then leaves a sapling of a kind it felled, and the digger now and then fills a pit back in with the dug material. Once trained, it takes a command for a big, rough job, such as clear these trees or dig this pit, and does it much faster than a colonist. A command that it cannot carry out now is refused at once, with the reason; an interrupted command is given up. Refined work stays with colonists. The player gets meaningful change from these animals by control: training, the command, and where each is penned, on ground it cannot work or in an area given over to its nature.",
+  "source": "design/concepts/UtilityCreatures/turn_02.md",
   "speaker": "agent",
-  "author": "rm-role-designer-1796517945",
-  "note": "Not the root. Stage 1 ends only on his approval of this text (a_root) or a Conductor act."
+  "author": "rm-role-designer-1796520466",
+  "built_from": [
+   "OWNER:1796520107795814366",
+   "OWNER:1796520119857652043",
+   "OWNER:1796520133053919133",
+   "OWNER:1795936242449803640"
+  ],
+  "note": "Not the root. Turn 1's Claim redrafted from his answers to turn 1. Stage 1 ends only on his approval of this text (a_root_2) or a Conductor act."
  }
 }
