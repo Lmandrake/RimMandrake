@@ -209,6 +209,131 @@ def t_a_repair_that_did_not_hold_counts_once():
           "a-repair-that-did-not-hold-counts-once: faults %d, cause %s" % (RV.faults(s), (causes or ["-"])[-1][:80]))
 
 
+def t_a_repair_acts_again_on_its_fixed_code():
+    """RIMMANDRAKE_REPAIR_GRAFFITI_FORM_REFUSAL_AT_THE_RUN_TWO (2026-12-05 9:01 PM PST): Graffiti's first repair run
+    published its fix (dca31056d5) and ended; the tick marked it done and sent the same autocard again at once, but the
+    dispatch clone runs the verified pointer's code (9d0e46b533, before the fix), so the same refusal came back, was
+    booked "did not hold" and cost a second repair run. Promise: after a repair run ends, the mod's own work waits,
+    `repairing:` and named, until the code the tick runs holds the tip of main as the repair ended; then it acts again.
+    A landing that cannot be read is the same named wait, never a launch."""
+    st, s = state_with("steward", never_started("steward", LOCK_FILE))
+    sync(st)
+    calls = []
+    _tick_repair(st, [{"mod": "FakeFlow", "decision": "launch"}], ["FakeFlow"], launched=calls)
+    seen = []
+
+    def step(landed, record):
+        rows = [{"mod": "FakeFlow", "decision": "launch", "why": "steward owed"}]
+        fx = {"repair_launch": lambda *a, **k: calls.append(a) or (True, "x", "rm-detached-repair-x"),
+              "record": record, "live": lambda rec: "running"}
+        MD.repair_sync(st, NOW, fx)
+
+        def landing(rec):
+            seen.append(dict(rec))
+            return landed
+        try:
+            la = MD.form_repair_step("/nonexistent", {}, st, rows, ["FakeFlow"], NOW, True, fx, landing=landing)
+        except TypeError as e:      # the parent has no landing reader: it launches the mod at once
+            la = MD.form_repair_step("/nonexistent", {}, st, rows, ["FakeFlow"], NOW, True, fx)
+            rows[0]["_no_landing"] = str(e)
+        return la, rows[0]
+    fin = lambda u: {"status": "finished"}      # noqa: E731
+    la1, r1 = step((False, "the verified pointer 9d0e46b533 does not hold tip dca31056d5"), fin)
+    la2, r2 = step((None, "could not look: git merge-base: boom"), fin)
+    la3, r3 = step((True, "the code holds it"), fin)
+    la4, r4 = step((False, "must not be read again"), fin)
+    check(la1 == [] and r1.get("decision") == "repairing" and "9d0e46b533" in str(r1.get("why")) and len(calls) == 1,
+          "a-repair-acts-again-on-its-fixed-code: the repair ended, its fix not in the running code: no launch, "
+          "`repairing:` naming the code, no second repair run (%s, %s: %s; repair runs %d)" % (
+              la1, r1.get("decision"), str(r1.get("why"))[:160], len(calls)))
+    check(la2 == [] and r2.get("decision") == "repairing" and "could not look" in str(r2.get("why")),
+          "a-repair-acts-again-on-its-fixed-code: a landing that cannot be read is the same named wait (%s, %s: %s)" % (
+              la2, r2.get("decision"), str(r2.get("why"))[:160]))
+    check(la3 == ["FakeFlow"] and r3.get("decision") == "launch" and la4 == ["FakeFlow"] and len(seen) == 3,
+          "a-repair-acts-again-on-its-fixed-code: once the code holds the fix the mod acts, and the landing is not "
+          "read again (%s, %s, %s; reads %d)" % (la3, r3.get("decision"), la4, len(seen)))
+    rec = (s.get("form_repairs") or [{}])[-1]
+    check(rec.get("state") == "done" and rec.get("landed_at") == NOW and FF.open_repair(s) is None,
+          "a-repair-acts-again-on-its-fixed-code: the record stays done (never an open repair) and says when it landed "
+          "(%s, landed_at %s)" % (rec.get("state"), rec.get("landed_at")))
+    # a record written before this promise (done, no landing mark) waits for nothing
+    st2, s2 = state_with("steward", never_started("steward", LOCK_FILE))
+    s2["form_repairs"] = [{"fp": FF.fingerprint(LOCK_FILE), "what": "x", "text": LOCK_FILE, "state": "done",
+                           "unit": "u", "ended_at": NOW - 9}]
+    rows = [{"mod": "FakeFlow", "decision": "launch"}]
+    try:
+        la5 = MD.form_repair_step("/nonexistent", {}, st2, rows, ["FakeFlow"], NOW, True, {},
+                                  landing=lambda rec: (False, "x"))
+    except TypeError:
+        la5 = MD.form_repair_step("/nonexistent", {}, st2, rows, ["FakeFlow"], NOW, True, {})
+    check(la5 == ["FakeFlow"], "a-repair-acts-again-on-its-fixed-code: an old done record with no landing mark waits "
+          "for nothing (%s)" % la5)
+
+
+def _git(repo, *a):
+    import subprocess
+    who = {"GIT_AUTHOR_NAME": "selftest", "GIT_AUTHOR_EMAIL": "selftest@example.invalid",
+           "GIT_COMMITTER_NAME": "selftest", "GIT_COMMITTER_EMAIL": "selftest@example.invalid"}
+    r = subprocess.run(["git", "-C", repo, *a], capture_output=True, text=True, timeout=60, env=dict(os.environ, **who))
+    if r.returncode:
+        raise RuntimeError("git %s: %s" % (a[0], r.stderr.strip()))
+    return r.stdout.strip()
+
+
+def t_the_tick_reads_the_code_it_runs():
+    """The commit whose code the tick runs: HEAD in a plain clone; in a runner clone (verified_pointer.py) whose overlay
+    is laid, the pointer. The repair's landing reads the tip against it (True / False), and the tick's code stamp is the
+    rimflow tree of that commit, never HEAD's while the overlay runs older code."""
+    if not hasattr(MD, "running_code") or not hasattr(MD, "repair_landing"):
+        check(False, "the-tick-reads-the-code-it-runs: maturation_dispatch has no running_code / repair_landing")
+        return
+    import shutil
+    import verified_pointer as VP
+    d = tempfile.mkdtemp(prefix="rm-selftest-running-code-")
+    try:
+        _git(d, "init", "-q")
+        p = os.path.join(d, "src", "RimMandrake", "rimflow", "x.py")
+        os.makedirs(os.path.dirname(p))
+        with open(p, "w") as f:
+            f.write("old = 1\n")
+        _git(d, "add", "-A")
+        _git(d, "commit", "-q", "-m", "a")
+        a = _git(d, "rev-parse", "HEAD")
+        with open(p, "w") as f:
+            f.write("fixed = 2\n")
+        _git(d, "commit", "-q", "-am", "b")
+        b = _git(d, "rev-parse", "HEAD")
+        plain = MD.running_code(d).value
+        # a runner clone with the pointer's bytes laid over HEAD
+        _git(d, "config", VP.MARK_KEY, "true")
+        with open(p, "w") as f:
+            f.write("old = 1\n")
+        pblob = _git(d, "hash-object", p)
+        hblob = _git(d, "rev-parse", "HEAD:src/RimMandrake/rimflow/x.py")
+        with open(os.path.join(d, ".git", VP.OVERLAY_FILE), "w") as f:
+            json.dump({"pointer": a, "head": b, "paths": {"src/RimMandrake/rimflow/x.py": {
+                "p": pblob, "h": hblob, "mode": "100644"}}}, f)
+        laid = MD.running_code(d).value
+        behind = MD.repair_landing(d, laid)({"tip": b})
+        ahead = MD.repair_landing(d, b)({"tip": b})
+        rec = {}
+        fresh = MD.repair_landing(d, b)(rec)
+        blind = MD.repair_landing(d, None)({"tip": b})
+        stamp = MD.pipeline_code(d, laid)
+        gone = MD.running_code(os.path.join(d, "no-such-clone"))
+        check(plain == b and laid == a and not gone.ok and MD.code_commit(gone)[0] is None,
+              "the-tick-reads-the-code-it-runs: HEAD in a plain clone (%s), the pointer under a laid overlay (%s), "
+              "could not look where no clone is (%r)" % (plain == b, laid == a, gone))
+        check(behind[0] is False and ahead[0] is True and fresh[0] is True and rec.get("tip") == b
+              and blind[0] is None and "could not look" in blind[1],
+              "the-tick-reads-the-code-it-runs: the landing reads False behind, True at the tip, takes the tip from HEAD "
+              "once, could not look without the code (%s %s %s %s %s)" % (behind, ahead, fresh, rec.get("tip"), blind))
+        check(stamp == _git(d, "rev-parse", a + ":src/RimMandrake/rimflow") != _git(d, "rev-parse", "HEAD:src/RimMandrake/rimflow"),
+              "the-tick-reads-the-code-it-runs: the code stamp is the running commit's rimflow tree (%s)" % stamp)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def t_a_killed_repair_run_is_no_repair():
     """failure_class: a repair run killed from outside repaired nothing. Its refusal coming back is no fault of substance,
     it is none of the FAULT_REPAIRS_MOST runs, and it resets no count."""
@@ -496,6 +621,7 @@ def main():
               t_a_launch_that_never_started_is_form, t_a_repair_launch_refused_names_the_conductor,
               t_the_launch_refusals_count_no_fault, t_a_dead_run_still_counts_one,
               t_form_refusal_is_repaired_not_resent, t_a_repair_that_did_not_hold_counts_once,
+              t_a_repair_acts_again_on_its_fixed_code, t_the_tick_reads_the_code_it_runs,
               t_a_killed_repair_run_is_no_repair, t_the_trip_starts_a_repair, t_a_tick_with_stand_ins_launches_nothing_real,
               t_a_refused_repair_launch_reuses_its_filed_item, t_repairing_is_a_named_wait_never_paused,
               t_a_pool_refusal_is_a_wait, t_a_pool_refused_repair_launch_spends_no_try,

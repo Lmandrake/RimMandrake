@@ -29,6 +29,9 @@ for the Conductor's hand. The refusal texts of that night are in the dispatch st
   gate's refusal: both are "never started", both owe a repair. The repair run's own launch then meets the same fault,
   and `a-repair-launch-refused-names-the-conductor` hands it on. One principle, no table. A refused pool clone is the
   one exception (`a-pool-refusal-is-a-wait`).
+- **a-pointer-that-never-passes.** A verified pointer that stops before the repair's tip (a tip check that stays
+  red) keeps the mod on its `repairing:` wait for as long as it stops; the line names the pointer and the tip, and the
+  tip check's own alarm is the remedy. Re-sending the refused act on the old code would cost a repair run each time.
 - **a-repair-run-that-lies.** A repair run that ends success and fixed nothing: the next same refusal counts once as
   substance (`a-repair-that-did-not-hold-counts-once`), so at most the loop's limit is spent.
 
@@ -58,6 +61,19 @@ for the Conductor's hand. The refusal texts of that night are in the dispatch st
   mod's own work again.
 - **a-repair-that-did-not-hold-counts-once.** The same refusal (same fingerprint) after a finished repair run adds
   1 system fault, with the cause "the repair of <what> did not hold".
+- **a-repair-acts-again-on-its-fixed-code.** A form repair run that ended done is marked `landing`. The mod's own work
+  then waits, its row `repairing:` with the reason, until the code the tick runs holds `tip`: the head of main the
+  first time the tick read it after the run ended (every commit the repair published is in it). Then `landed_at` is
+  written and the mod acts. A landing that cannot be read is the same named wait. The record stays `done`, never an
+  open repair: no second repair run starts. A done record with no `landing` mark waits for nothing. Evidence:
+  RIMMANDRAKE_REPAIR_GRAFFITI_FORM_REFUSAL_AT_THE_RUN_TWO (2026-12-05 9:01 PM PST): the dispatch clone ran the
+  verified pointer 9d0e46b533 while its HEAD held the repair's fix dca31056d5; the tick resent the same autocard at
+  the repair's end, it came back refused, was booked "did not hold" and cost a second repair run. Red on the parent.
+- **the-tick-reads-the-code-it-runs.** `maturation_dispatch.running_code(root)` is the commit whose code the tick
+  loaded, read before the tick's sync: in a runner clone (`verified_pointer.py`) with its overlay laid, the pointer;
+  else HEAD; could_not_look where HEAD cannot be read. `repair_landing` reads a tip against it (True, False, or None
+  for could not look), and the tick's code stamp (`cfg["_code"]`, which the books' "retry once the code changed"
+  reads) is that commit's rimflow tree, never HEAD's while the overlay runs older code.
 - **the-trip-starts-a-repair.** At the fault limit the row reads `system_fault` and the tick starts one repair run
   with the faults' causes as its brief and says so in the row; when that run ends, the next tick clears the count by
   itself (a `cleared` entry naming the run). A second trip after a repair run of its own names the Conductor

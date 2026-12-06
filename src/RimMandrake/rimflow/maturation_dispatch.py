@@ -2819,14 +2819,80 @@ def code_changed(cfg, x):
     return bool(x.get("code") and cfg.get("_code") and x["code"] != cfg["_code"])
 
 
-def pipeline_code(root):
-    """-> the git tree id of src/RimMandrake/rimflow at this clone's HEAD (the code the tick is running), or None."""
+def pipeline_code(root, rev="HEAD"):
+    """-> the git tree id of src/RimMandrake/rimflow at rev of this clone, or None. The tick passes running_code's
+    commit: in a runner clone HEAD's tree is not the code that runs."""
     try:
-        r = subprocess.run(["git", "-C", root, "rev-parse", "HEAD:src/RimMandrake/rimflow"], capture_output=True,
+        r = subprocess.run(["git", "-C", root, "rev-parse", "%s:src/RimMandrake/rimflow" % rev], capture_output=True,
                            text=True, timeout=30)
     except (OSError, subprocess.SubprocessError):
         return None
     return r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else None
+
+
+def running_code(root):
+    """-> probe_result: value(the commit whose code this clone runs) or could_not_look(why). A runner clone
+    (verified_pointer.py) whose overlay is laid runs the last-verified pointer's code under a newer HEAD; any other
+    clone runs HEAD. Read at the start of a tick, before its sync moves the clone: the code this process loaded.
+    RIMMANDRAKE_REPAIR_GRAFFITI_FORM_REFUSAL_AT_THE_RUN_TWO (2026-12-05 9:01 PM PST): the dispatch clone's HEAD held
+    Graffiti's fix (dca31056d5) while its overlay ran the pointer 9d0e46b533, and the tick resent the refused act.
+    """
+    import probe_result as PR
+    try:
+        r = subprocess.run(["git", "-C", root, "rev-parse", "--verify", "-q", "HEAD"], capture_output=True, text=True,
+                           timeout=60, stdin=subprocess.DEVNULL)    # budget: danger=a hung git call holds the tick
+        head = r.stdout.strip() if r.returncode == 0 else ""
+        if not head:
+            return PR.could_not_look("the HEAD of %s cannot be read (git rev-parse exited %d)" % (root, r.returncode))
+        import verified_pointer as VP
+        if VP.is_runner(root):
+            doc, _why = VP._read_json(VP._overlay_path(root))
+            if isinstance(doc.get("pointer"), str) and doc["pointer"] and VP.laid_paths(root):
+                return PR.value(doc["pointer"])
+        return PR.value(head)
+    except (OSError, subprocess.SubprocessError, RuntimeError, ValueError) as e:
+        return PR.could_not_look("%s: %s" % (type(e).__name__, e))
+
+
+def code_commit(answer):
+    """-> (commit or None, why it is None): running_code's answer (or a bare commit a caller stands in) as the tick
+    reads it."""
+    if answer is None or isinstance(answer, str):
+        return answer or None, None if answer else "the code's commit was not read"
+    return (answer.value, None) if answer.ok else (None, str(answer))
+
+
+def repair_landing(root, code_at, cause=None):
+    """-> landed(rec) -> (True | False | None, why): does the code this tick runs (code_at, running_code's commit) hold
+    rec's tip, the head of main the first time it was read after the repair run ended (written on rec, once)? Every
+    commit the repair published is in that tip. None is could not look (no tip, no code, git failed): the mod waits."""
+    def landed(rec):
+        if not rec.get("tip"):
+            try:
+                r = subprocess.run(["git", "-C", root, "rev-parse", "--verify", "-q", "HEAD"], capture_output=True,
+                                   text=True, timeout=60, stdin=subprocess.DEVNULL)   # budget: danger=a hung git call
+                rec["tip"] = r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else None
+            except (OSError, subprocess.SubprocessError):
+                rec["tip"] = None
+        tip = rec.get("tip")
+        if not tip:
+            return None, "could not look: the head of %s cannot be read" % root
+        if not code_at:
+            return None, "could not look: the commit of the code this tick runs cannot be read (%s)" % (
+                cause or "no commit given")
+        try:
+            a = subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor", tip, code_at], capture_output=True,
+                               text=True, timeout=60, stdin=subprocess.DEVNULL)  # budget: danger=a hung git call
+        except (OSError, subprocess.SubprocessError) as e:
+            return None, "could not look: git merge-base: %s: %s" % (type(e).__name__, e)
+        if a.returncode == 0:
+            return True, "the code this tick runs (%s) holds %s" % (code_at[:12], tip[:12])
+        if a.returncode == 1:
+            return False, ("the code this tick runs (%s) does not hold %s, the head of main as the repair ended; it "
+                           "does once the verified pointer passes it (verified_pointer.py show)" % (
+                               code_at[:12], tip[:12]))
+        return None, "could not look: git merge-base exited %d: %s" % (a.returncode, a.stderr.strip()[:200])
+    return landed
 
 
 def reap_wait(f, retry, put, n, what):
@@ -5580,10 +5646,11 @@ def repair_sync(st, now, fx=None):
     return FF.sync_repairs(st, fx.get("record") or DH.read_record, now, live=fx.get("live", DH.live_status))
 
 
-def form_repair_step(root, cfg, st, rows, launches, now, apply, fx=None):
+def form_repair_step(root, cfg, st, rows, launches, now, apply, fx=None, landing=None):
     """A mod that owes a form repair (form_fault.owe_repair) launches nothing of its own: the tick never re-sends a
     refused input unchanged. It starts ONE repair run with the refusals as its brief (apply only), and the mod's row
-    reads `repairing: <what>`. A running repair whose run ended is marked done first; the mod then launches again.
+    reads `repairing: <what>`. A running repair whose run ended is marked done first; the mod then launches again once
+    the code the tick runs holds the repair's fix (landing, repair_landing; None: no wait, a caller with stand-ins).
     -> the launches left."""
     fx = fx or {}
     do = repair_launcher(fx)
@@ -5598,6 +5665,7 @@ def form_repair_step(root, cfg, st, rows, launches, now, apply, fx=None):
                 x.update(state="wait", ended_at=now, how="a cause that ends by itself, no repair owed")
         rep = FF.open_repair(s) if isinstance(s, dict) else None
         if not rep:
+            launches = landing_wait(r, s, launches, landing, now)
             continue
         owed = [x for x in s.get("form_repairs") or [] if isinstance(x, dict) and x.get("state") == "owed"]
         if apply and do and owed and not any(x.get("state") == "running" for x in s.get("form_repairs") or []):
@@ -5688,6 +5756,33 @@ def fault_repair_step(root, cfg, st, rows, now, apply, fx=None):
         else:
             r["why"] += "; the repair run did not start (%s): the next tick tries again" % FF.what_of(text)
     return rows
+
+
+def landing_wait(row, s, launches, landing, now):
+    """A repair run that ended done (form_fault.landing) whose fix the code this tick runs does not hold yet: the mod
+    launches nothing and its row reads `repairing:` with the reason, a wait that ends by itself when the clone's code
+    moves (RIMMANDRAKE_REPAIR_GRAFFITI_FORM_REFUSAL_AT_THE_RUN_TWO: the act resent on the pointer's older code came
+    back refused, was booked as a repair that did not hold, and cost a second repair run). True from landing ends the
+    wait for good (landed_at). -> the launches left."""
+    w = FF.landing(s) if isinstance(s, dict) and landing else None
+    if not w:
+        return launches
+    try:
+        got, why = landing(w)
+    except Exception as e:      # noqa: BLE001  could not look: the mod waits, said
+        got, why = None, "could not look: %s: %s" % (type(e).__name__, e)
+    if got is True:
+        w["landed_at"] = now
+        return launches
+    line = "repairing: %s (repair run %s ended; its fix acts once the code this tick runs holds it: %s)" % (
+        w.get("what"), w.get("unit") or "?", why)
+    row["repairing"] = line
+    if row["mod"] in launches:
+        launches = [m for m in launches if m != row["mod"]]
+        row.update(decision="repairing", why="%s; it would have launched: %s" % (line, row.get("why") or "-"))
+    elif row.get("decision") not in REPAIR_KEEP:
+        row.update(decision="repairing", why=line)
+    return launches
 
 
 def form_repair_rows(st, rows, now):
@@ -5873,13 +5968,19 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
     RV.sync_system(st, record, keep_failed=lambda b, x: still_retried(cfg, b, x, mod_of.get(id(x))),
                    kills_left=lambda b, x, why: kill_resumed(cfg, b, x, why, mod_of.get(id(x))), now=now)
     repair_sync(st, now, fx)
+    # the commit whose code this process loaded, read before the sync below moves the clone (running_code)
+    code_at, code_why = code_commit(fx["running_code"]() if "running_code" in fx else
+                                    (None if fx else running_code(root)))
+    landing = fx["repair_landed"] if "repair_landed" in fx else (
+        repair_landing(root, code_at, code_why) if not fx or "running_code" in fx else None)
     # the clone every timer runs from, moved level first, its unlanded DISPATCH lines landed (sync_clone); a caller
     # with fixtures (a selftest) syncs nothing unless it stands one in
     clone_sync = sync_clone(root, fx) if apply and (not fx or "sync_clone" in fx) else None
     aut = fx.get("autonomy", True)      # False: the per-stage decision alone (selftest_maturation_dispatch's layer)
     shipped = cfg                       # the file's own values, before widen adds discovered mods (maturation_hands)
     cfg = AUT.widen(root, cfg, st, apply, fx) if aut else cfg   # Designer concepts seen and seeded; the game queue
-    cfg = dict(cfg, _code=(fx["code"]() if "code" in fx else pipeline_code(REPO)))   # the code this tick runs
+    # the code this tick runs: the rimflow tree of the commit it loaded (a runner clone's pointer, not HEAD)
+    cfg = dict(cfg, _code=(fx["code"]() if "code" in fx else pipeline_code(REPO, code_at or "HEAD")))
     # a caller that stands in for the launch stands in for its deploy too, unless it gives a stand-in unit
     cfg["_deploy_unit"] = "game_deploy" in fx or "launch" not in fx
     facts = own_live(st, fx["facts"]() if "facts" in fx else gather(root, cfg), record)
@@ -5977,7 +6078,7 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
                           None if "account" in fx else DH.drain_refusal(now))
     # the fault loop's own repair, and the form repairs owed: the tick never re-sends a refused input unchanged
     fault_repair_step(root, cfg, st, rows, now, apply, fx)
-    launches = form_repair_step(root, cfg, st, rows, launches, now, apply, fx)
+    launches = form_repair_step(root, cfg, st, rows, launches, now, apply, fx, landing=landing)
     if not cfg.get("enabled"):
         for r in rows:
             if r["mod"] in launches:
@@ -6220,8 +6321,11 @@ def forecast(root, cfg, within_s=1800, step_s=None, fx=None, now=None):
     if "releases" not in fx:
         r0 = read_releases()
         fx["releases"] = lambda: r0
+    if "running_code" not in fx:
+        rc0 = running_code(REPO)
+        fx["running_code"] = lambda: rc0
     if "code" not in fx:
-        c0 = pipeline_code(REPO)
+        c0 = pipeline_code(REPO, code_commit(fx["running_code"]())[0] or "HEAD")
         fx["code"] = lambda: c0
     if "walk_owed" not in fx:       # the in-game checks owed before his walk: git and walk-folder reads that do not move
         seen = {}                   # with the forecast's clock, read once per mod like the facts (about 50 s a tick on

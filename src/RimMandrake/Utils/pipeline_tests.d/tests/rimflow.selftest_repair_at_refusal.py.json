@@ -1,7 +1,8 @@
 {
   "test": "src/RimMandrake/rimflow/selftest_repair_at_refusal.py",
   "inputs": [
-    "design/specs/2026-11-21-repair-at-the-refusal/boundary.md"
+    "design/specs/2026-11-21-repair-at-the-refusal/boundary.md",
+    "src/RimMandrake/Utils/verified_pointer.py"
   ],
   "seconds": 1.0
 }

@@ -93,6 +93,14 @@ def open_repair(s):
     return next((r for r in (s or {}).get("form_repairs") or [] if isinstance(r, dict) and r.get("state") in OPEN), None)
 
 
+def landing(s):
+    """-> the mod's newest form repair that ended done and whose fix the tick's code may not hold yet (sync_repairs marks
+    it `landing`; `landed_at` ends it), or None. Not an open repair: it owes no run, its mod only waits."""
+    reps = [r for r in (s or {}).get("form_repairs") or [] if isinstance(r, dict)]
+    last = reps[-1] if reps else None
+    return last if last and last.get("state") == "done" and last.get("landing") and not last.get("landed_at") else None
+
+
 def owe_repair(s, text, where, now, book=None, key=None):
     """Record a form refusal on the mod's state s: one repair is owed for it (one open record per fingerprint).
     -> None, or the cause of ONE fault of substance when the same refusal came back after a finished repair run
@@ -156,6 +164,8 @@ def sync_repairs(st, record, now, live=None):
                         out.append((mod, kind, r["unit"]))
                         continue
                     r.update(state="done", ended_at=now)
+                    if kind == "form_repairs":      # its fix acts once the tick's code holds it (landing)
+                        r["landing"] = True
                     out.append((mod, kind, r["unit"]))
                     if kind == "fault_repairs":
                         s.setdefault("auto_cleared", []).append(
