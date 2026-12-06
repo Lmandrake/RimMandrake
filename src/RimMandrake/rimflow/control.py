@@ -3466,7 +3466,14 @@ def game_lines(short=False):
 
 def why(mod, p=None, now=None):
     """-> one line: may the pipeline run this mod now, and why (mod_next.next_for, the one home, without the stage
-    record's exit tests), then the tick's row, the game holds and drivers, and the checks owed at Stage 6."""
+    record's exit tests), then the tick's row, the game holds and drivers, and the checks owed at Stage 6. A list
+    ticket's id with a row in the ticket lane's newest reading gets that row instead (list_dispatch.ticket_line, the
+    lane's one reader of its reading)."""
+    sys.path.insert(0, HERE) if HERE not in sys.path else None
+    import list_dispatch as LD
+    line = LD.ticket_line(mod)
+    if line:
+        return "%s: %s" % (mod, line)
     m = key(mod)
     sys.path.insert(0, HERE) if HERE not in sys.path else None
     import mod_next as MN

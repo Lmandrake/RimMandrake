@@ -34,6 +34,7 @@ import sys
 import tempfile
 import threading
 import time
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -2277,6 +2278,30 @@ def t_same_command_twice():
     check(acc["charged"] == 0 and acc["available"] == 1, "a void sent twice gives back once", acc)
 
 
+def t_why_names_a_list_tickets_row():
+    """`pipe why <ticket>` says the ticket lane's newest row for a list ticket (item
+    RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS: a ticket held for Gemini room says so there); a name
+    with no row is read as a mod, as before; a reading that cannot be read leaves the mod reading."""
+    d = os.path.join(TMP, "ld-why")
+    os.makedirs(d, exist_ok=True)
+    iid = "RIMMANDRAKE_FIX_SOME_TOOL_LANE_HOLDS"
+    held = "Claude for mod builds: waits for Gemini room (load average 25.6 on 14 cores is at or over the line)"
+    with patch.dict(os.environ, {"RM_LIST_DISPATCH_DIR": d}):
+        with open(os.path.join(d, "reading.json"), "w") as f:
+            json.dump({"at": 1796544317.0, "at_pac": "2026-12-06 12:05 AM PST",
+                       "items": {iid: {"decision": "gemini_waits", "why": held}}}, f)
+        out = C.why(iid)
+        check(out.startswith(iid + ": ticket lane") and "gemini_waits" in out and held in out
+              and "12:05 AM PST" in out, "why <ticket> says the ticket lane's row, its why and its time", out)
+        check("ticket lane" not in C.why("Graffiti"), "a name with no row in the reading is read as a mod",
+              C.why("Graffiti"))
+        with open(os.path.join(d, "reading.json"), "w") as f:
+            f.write("{not json")
+        out = C.why("Graffiti")
+        check(out.startswith("Graffiti:") and "ticket lane" not in out, "an unreadable ticket reading leaves a mod's why",
+              out)
+
+
 def t_every_change_is_an_act():
     """Each change is one record: who, when (Pacific), why, before, after. A write prints at most 3 lines; `pipe undo`
     reverses an act or refuses naming the later acts in its way. `before` is the state the change replaced: the OFF
@@ -3446,6 +3471,7 @@ def main():
               t_reused_name_runs_again, t_end_receipt_outlives_its_clone, t_start_check_runs_the_admitting_code,
               t_stop_reaches_the_agent, t_kill_verified_dead, t_killed_run_needs_no_hand_step,
               t_stopped_run_spends_no_trial, t_probe_never_lies, t_same_command_twice, t_every_change_is_an_act,
+              t_why_names_a_list_tickets_row,
               t_permit_never_ghosts, t_before_is_read, t_hold_file_mirrors_the_store,
               t_his_hold_lifts_by_him_or_the_conductor, t_conductor_lift_only_from_its_window,
               t_conductors_lift_is_its_own_act, t_mirror_failure_is_an_alarm, t_held_stays_held_across_the_mirror,

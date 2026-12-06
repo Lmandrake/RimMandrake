@@ -191,6 +191,20 @@ def saved_status(name="reading.json"):
     return row
 
 
+def ticket_line(item):
+    """-> this lane's newest row for list ticket `item` ("ticket lane at <time>: <decision>: <why>"), or None when the
+    newest reading has no row for that id or cannot be read (control.why, `pipe why`, then reads the name as a mod, as
+    before)."""
+    try:
+        rd = saved_status("reading.json")
+        row = (rd.get("items") or {}).get(str(item))
+    except (OSError, ValueError, AttributeError):
+        return None
+    if not isinstance(row, dict):
+        return None
+    return "ticket lane at %s: %s: %s" % (rd.get("at_pac") or "an unknown time", row.get("decision"), row.get("why") or "")
+
+
 def _write(p, obj):
     with open(p + ".tmp", "w", encoding="utf-8") as f:
         json.dump(obj, f, indent=1, ensure_ascii=False)

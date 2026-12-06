@@ -215,6 +215,10 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   `t_review_round_four_p1`.
 - **same-command-twice.** A void, a settlement, an import or a keyed command sent twice has the effect of once.
   Tested by `t_same_command_twice`, `t_look`, `t_scope`, `t_owner_import`.
+- **why-names-a-list-tickets-row.** `pipe why <ticket>` gives a list ticket the ticket lane's newest row for it: when the
+  tick wrote it, its decision and its why (a ticket that the switch `ticket_lane.claude_for_mod_builds_only` holds for
+  Gemini room says so; item RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS). A name with no row, or a
+  reading that cannot be read, is read as a mod, as before (`list_dispatch.ticket_line`, the lane's one reader of its reading).
 - **every-change-is-an-act.** Each change is one record: who, when (Pacific), why, before, after. A write prints at
   most 3 lines. `pipe undo` reverses an act or refuses with the later acts in its way. Tested by
   `t_every_change_is_an_act`, `t_verbs`, `t_accounts`.
