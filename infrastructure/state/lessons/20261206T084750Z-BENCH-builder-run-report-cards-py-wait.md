@@ -1,0 +1,2 @@
+A builder run in report_cards.py wait while its mod's certificate is red waits forever: the Dispatch tick reads a red certificate with the builder live as the builder's to repair (decide_blind) and launches no blind look. A decider that reads another mod's files (T_DISTILLATION_LOADS reads FlowWorks) goes stale whenever that mod lands. Use wait --mod <Mod>: exit 5 names what the tick waits on.
+item: RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_ONE_BARS_LEFT
