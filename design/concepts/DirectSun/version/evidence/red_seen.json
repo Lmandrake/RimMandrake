@@ -1,6 +1,6 @@
 {
  "C_cast_length": {
-  "at": "2026-12-06T06:10:49Z",
+  "at": "2026-12-06T06:33:03Z",
   "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"direct sun: a shadow is h / tan E long; none beside a wall at E 85, about 4 h at E 14\"",
   "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
   "last": "62/67 passed",
@@ -13,7 +13,7 @@
   "test_blob": "d6876b95d92e034b16caa2f1c52bf4c129ef7af4"
  },
  "C_no_biome_input": {
-  "at": "2026-12-06T06:11:30Z",
+  "at": "2026-12-06T06:33:47Z",
   "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"direct sun: the model takes no biome input (same E, same offset and shade in every biome)\"",
   "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
   "last": "66/67 passed",
@@ -26,7 +26,7 @@
   "test_blob": "d6876b95d92e034b16caa2f1c52bf4c129ef7af4"
  },
  "C_no_condition_lengthens": {
-  "at": "2026-12-06T06:10:11Z",
+  "at": "2026-12-06T06:32:43Z",
   "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"C_no_condition_lengthens\"",
   "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
   "last": "65/67 passed",
@@ -39,7 +39,7 @@
   "test_blob": "d6876b95d92e034b16caa2f1c52bf4c129ef7af4"
  },
  "C_settings_defaults": {
-  "at": "2026-12-06T06:09:50Z",
+  "at": "2026-12-06T06:32:25Z",
   "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"C_settings_defaults\"",
   "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
   "last": "66/67 passed",
@@ -52,7 +52,7 @@
   "test_blob": "d6876b95d92e034b16caa2f1c52bf4c129ef7af4"
  },
  "T_SUN_HEAT": {
-  "at": "2026-12-06T06:11:10Z",
+  "at": "2026-12-06T06:33:26Z",
   "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py",
   "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
   "last": "62/67 passed",
