@@ -2921,6 +2921,14 @@ Outcome: CLEAN
 - machine: nothing
 
 
+## PREFLIGHT   Sun Dec  6 09:35:51 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `a615e2c3686`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 4 left of 2197 matched`: `src/RimMandrake/rimflow/selftest_run_end_wake_result.py`, `src/RimMandrake/rimflow/selftest_wake_reads_once.py`, `design/specs/2026-11-23-wake-carries-result/boundary.md`, `design/specs/2026-11-26-wake-reads-once/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows, 0 missing from `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since the 09:13 PST `GimmeSomeSlack` audit; all 135 mods under `src/` current). Proceeding to Kind 3 scan of the 4 unread pipeline files.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
 ## RIMMANDRAKE_AUTOBUILD_PYRELANDS_THREE_BARS_LEFT   2026-12-06 09:30 PST
 - result: HANDED BACK
 - why: no outcome check on marked ticket
