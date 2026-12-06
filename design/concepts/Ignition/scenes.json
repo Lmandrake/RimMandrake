@@ -419,6 +419,52 @@
       },
       "restore": "End on the disposable save copy. Restore scenario settings, seed, time and registered inputs, and release the fixture. Restore first on failure.",
       "hold": "owner_review"
+    },
+    {
+      "id": "sc_ash_storm",
+      "kind": "acceptance",
+      "requirement": [
+        "ash_storm"
+      ],
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/Ignition/validation.py::sc_ash_storm",
+      "entry_point_item": "RIMMANDRAKE_AUTOBUILD_IGNITION_TEN_BARS_LEFT",
+      "start": [
+        "Stage an open soil yard with a four-cell path, loose marked stacks on it and a roofed lane with a marked stack under it, outside the home area so the stacks keep Moving Dunes' sand eligibility.",
+        "Start a map-wide ash fall (the AshAndBurn public entry a declaring weather uses) under a held hard wind; hold a colonist sweeper off the path."
+      ],
+      "action": "Watch the storm's sheets cross the view; after about two game hours read the ash on the path and under the roof, the mounds and the loose stacks; order the sweeper to sweep each buried stack's cell and read the stacks again.",
+      "expect": "The map reads an ash storm while the hard wind holds. Every open path cell holds burial-depth ash and each loose stack on it lies under one mound that names it. Sweeping each cell gives back exactly that stack once, with its count, and leaves the cell clear.",
+      "control": {
+        "case": "A matched roofed lane with its own marked stack under the same storm.",
+        "expect": "No ash under the roof and the roofed stack still lies loose with no mound.",
+        "rules_out": "Ash on roofed ground, stripes of unburied path between loft points, a storm rule that never fires, and sweeping that loses or duplicates supplies."
+      },
+      "restore": "The scene library's teardown removes the staged things; the stage save is reloaded for the next scene.",
+      "hold": []
+    },
+    {
+      "id": "sc_each_effect_once",
+      "kind": "acceptance",
+      "requirement": [
+        "each_effect_once"
+      ],
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/Ignition/validation.py::sc_each_effect_once",
+      "entry_point_item": "RIMMANDRAKE_AUTOBUILD_IGNITION_TEN_BARS_LEFT",
+      "start": [
+        "On the joint list (Ignition, Explosive Knockback, Baroque Biomes with Pyrelands) stage a concrete pad on soil, a granite wall beside the blast cell and a colonist held between them.",
+        "Point the camera at the blast cell (Explosive Knockback draws its smoke only in view)."
+      ],
+      "action": "Set off one vanilla Bomb explosion of radius 3.9 and damage 12 at the blast cell; read Explosive Knockback's smoke window and Ignition's blast smoke 2 ticks after, then the wall's paint, the pad's soot and colour and the colonist's conditions 60 ticks after.",
+      "expect": "Explosive Knockback draws no smoke puffs while Ignition's blast smoke stands at the blast; the wall wears Ignition's soot colour; the pad wears Ignition's soot and no other charring; the colonist carries Ignition's soot and not Explosive Knockback's.",
+      "control": {
+        "case": "The offline census T_HANDOFF_CENSUS_OFFLINE reads the same producers in the shipped source, and the ash, lung condition, light order and smoke column that no single blast shows.",
+        "expect": "Each effect has one producer, Ignition.",
+        "rules_out": "A blast drawn twice, two soots on one wall, floor or pawn, and Ignition standing down instead of the tenant."
+      },
+      "restore": "The scene library's teardown removes the staged things; the stage save is reloaded for the next scene.",
+      "hold": []
     }
   ],
   "showcases": [

@@ -17,6 +17,13 @@ MAP_FIELDS = {
     # blast aftermath (bar blast)
     "flashEvents": "int: flammable liquid and combustible gas flash events handled since load (cumulative, one per event "
                    "identity)",
+    # blast soot (bars blast_show_soot_on_things, blast_show_soot_on_pawns; Ignition 0.2.0)
+    "sootLevel": "int[] map-sized: the blast soot the building or built floor in the cell wears now (0 none, 1 smudged, "
+                 "2 charred; RM_SootKernel.Level)",
+    "pawnSoot": "int[] map-sized: ticks of blast soot left on the living pawn standing in the cell, 0 none (refreshed at "
+                "each soot weathering pass, every 250 ticks, and at each blast)",
+    # ash storm (bar ash_storm; Ignition 0.2.0)
+    "ashStormNow": "bool: a map-wide ash fall blows in a hard wind now (RM_AshStormKernel.IsStorm)",
 }
 
 COMPS = {
@@ -37,6 +44,9 @@ FIXTURES = {
                                      "with a fresh event identity, sent twice with that identity (deduplication)",
     "RM_IgnitionFixture_HarmlessBlast": "on placement broadcasts ONE harmless (not hot) blast notice (AirWave) of radius 6 "
                                         "at its cell with a fresh event identity",
+    "RM_IgnitionFixture_VanillaBomb": "on placement sets off one vanilla Bomb explosion (GenExplosion.DoExplosion) of radius "
+                                      "3.9 and damage 12 at its cell: every mod that hears Explosion.StartExplosion hears it",
+    "RM_IgnitionFixture_CameraHere": "on placement jumps the camera to its cell (a look aid for a mod that draws only in view)",
     "RM_IgnitionFixture_BlastReplay": "on placement re-broadcasts the last hot blast notice the map handled, with that "
                                       "notice's own event identity (the load-replay stand-in)",
     "RM_IgnitionFixture_LiquidFlash": "on placement declares a flammable liquid pool on its cell and flashes it once "

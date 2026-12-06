@@ -181,6 +181,27 @@ namespace RimMandrake.Ignition
                     }
                     applied = true;
                     break;
+                case "VanillaBomb":
+                    // a vanilla Bomb explosion (GenExplosion.DoExplosion) of `radius` and damage `amount` at its cell, once:
+                    // every mod that hears Explosion.StartExplosion hears it (sc_each_effect_once)
+                    if (!afterLoad && !done)
+                    {
+                        GenExplosion.DoExplosion(parent.Position, parent.Map, Props.radius, DamageDefOf.Bomb, null,
+                                                 (int)Math.Round(Props.amount));
+                        done = true;
+                    }
+                    applied = true;
+                    break;
+                case "CameraHere":
+                    // the camera jumps to its cell (a mod that draws only in view, such as Explosive Knockback's show,
+                    // sees what is staged there); a look aid, never a reading
+                    if (!afterLoad && !done)
+                    {
+                        if (Find.CurrentMap == parent.Map) Find.CameraDriver.JumpToCurrentMapLoc(parent.Position);
+                        done = true;
+                    }
+                    applied = true;
+                    break;
                 case "LiquidFlash":
                     // a declared flammable liquid pool on its cell, flashed once with a fresh event identity
                     if (!afterLoad && !done)

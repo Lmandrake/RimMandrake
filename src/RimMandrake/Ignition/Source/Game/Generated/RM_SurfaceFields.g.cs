@@ -148,6 +148,12 @@ namespace RimMandrake.Ignition
         public float[] waterTint;
         /// <summary>flammable liquid and combustible gas flash events handled since load (cumulative, one per event identity)</summary>
         public int flashEvents;
+        /// <summary>the blast soot the building or built floor in the cell wears now (0 none, 1 smudged, 2 charred; RM_SootKernel.Level)</summary>
+        public int[] sootLevel;
+        /// <summary>ticks of blast soot left on the living pawn standing in the cell, 0 none (refreshed at each soot weathering pass, every 250 ticks, and at each blast)</summary>
+        public int[] pawnSoot;
+        /// <summary>a map-wide ash fall blows in a hard wind now (RM_AshStormKernel.IsStorm)</summary>
+        public bool ashStormNow;
         /// <summary>the path cost the cell's ash adds now, as added to the native path grid (0 none)</summary>
         public int[] ashPathCost;
         /// <summary>the plant in the cell is drawn hidden under ash now (the ash is deeper than that plant shows through)</summary>
@@ -203,6 +209,8 @@ namespace RimMandrake.Ignition
             if (directSun == null || directSun.Length != n) directSun = new float[n];
             if (sourceHeat == null || sourceHeat.Length != n) sourceHeat = new float[n];
             if (waterTint == null || waterTint.Length != n) waterTint = new float[n];
+            if (sootLevel == null || sootLevel.Length != n) sootLevel = new int[n];
+            if (pawnSoot == null || pawnSoot.Length != n) pawnSoot = new int[n];
             if (ashPathCost == null || ashPathCost.Length != n) ashPathCost = new int[n];
             if (ashHidesPlant == null || ashHidesPlant.Length != n) ashHidesPlant = new bool[n];
             for (int i = 0; i < n; i++) burnedTick[i] = -1;
@@ -272,6 +280,8 @@ namespace RimMandrake.Ignition
             System.Array.Clear(directSun, 0, directSun.Length);
             System.Array.Clear(sourceHeat, 0, sourceHeat.Length);
             System.Array.Clear(waterTint, 0, waterTint.Length);
+            System.Array.Clear(sootLevel, 0, sootLevel.Length);
+            System.Array.Clear(pawnSoot, 0, pawnSoot.Length);
             System.Array.Clear(ashPathCost, 0, ashPathCost.Length);
             System.Array.Clear(ashHidesPlant, 0, ashHidesPlant.Length);
             for (int i = 0; i < burnedTick.Length; i++) burnedTick[i] = -1;

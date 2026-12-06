@@ -75,6 +75,10 @@ F = {
     "RM_IgnitionFixture_HotBlastRadiusSix": {"kind": "Blast", "heat": 1.0, "radius": 6},
     "RM_IgnitionFixture_HarmlessBlast": {"kind": "Blast", "heat": 0.0, "radius": 6},
     "RM_IgnitionFixture_BlastReplay": {"kind": "BlastReplay"},
+    # sc_each_effect_once (Ignition 0.2.0): a vanilla Bomb explosion (measure_knockback.py's W: radius 3.9, damage 12 so a
+    # colonist beside it lives to be read) and the camera on a cell (Explosive Knockback draws its show only in view)
+    "RM_IgnitionFixture_VanillaBomb": {"kind": "VanillaBomb", "radius": 3.9, "amount": 12},
+    "RM_IgnitionFixture_CameraHere": {"kind": "CameraHere"},
     "RM_IgnitionFixture_LiquidFlash": {"kind": "LiquidFlash"},
     "RM_IgnitionFixture_GasFlash": {"kind": "GasFlash", "radius": 2},
     "RM_IgnitionFixture_InertGasSpark": {"kind": "InertGasSpark", "radius": 2, "delay": 60},

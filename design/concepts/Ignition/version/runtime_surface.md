@@ -90,6 +90,9 @@ Conventions:
 | `sourceHeat` | float[] map-sized: the heat Ignition reads at the cell from a hot surface or a hot source standing in it (fire, powered stove or smelter, a declared HeatSource), 0 cold |
 | `waterTint` | float[] map-sized: the warm tint (0 clear .. 1 full red) the water surface in the cell is drawn with now |
 | `flashEvents` | int: flammable liquid and combustible gas flash events handled since load (cumulative, one per event identity) |
+| `sootLevel` | int[] map-sized: the blast soot the building or built floor in the cell wears now (0 none, 1 smudged, 2 charred; RM_SootKernel.Level) |
+| `pawnSoot` | int[] map-sized: ticks of blast soot left on the living pawn standing in the cell, 0 none (refreshed at each soot weathering pass, every 250 ticks, and at each blast) |
+| `ashStormNow` | bool: a map-wide ash fall blows in a hard wind now (RM_AshStormKernel.IsStorm) |
 | `ashPathCost` | int[] map-sized: the path cost the cell's ash adds now, as added to the native path grid (0 none) |
 | `ashHidesPlant` | bool[] map-sized: the plant in the cell is drawn hidden under ash now (the ash is deeper than that plant shows through) |
 
@@ -233,6 +236,8 @@ so a scene drives the mod with a placed thing and never with a live write (a tun
 | `RM_IgnitionFixture_UndeclaredIgniter` | submits the same attempt as RM_IgnitionFixture_DeclaredIgniter at +300 with no source declaration (an absent declaration) |
 | `RM_IgnitionFixture_HotBlastRadiusSix` | on placement broadcasts ONE hot blast notice (AirWave, hot) of radius 6 at its cell with a fresh event identity, sent twice with that identity (deduplication) |
 | `RM_IgnitionFixture_HarmlessBlast` | on placement broadcasts ONE harmless (not hot) blast notice (AirWave) of radius 6 at its cell with a fresh event identity |
+| `RM_IgnitionFixture_VanillaBomb` | on placement sets off one vanilla Bomb explosion (GenExplosion.DoExplosion) of radius 3.9 and damage 12 at its cell: every mod that hears Explosion.StartExplosion hears it |
+| `RM_IgnitionFixture_CameraHere` | on placement jumps the camera to its cell (a look aid for a mod that draws only in view) |
 | `RM_IgnitionFixture_BlastReplay` | on placement re-broadcasts the last hot blast notice the map handled, with that notice's own event identity (the load-replay stand-in) |
 | `RM_IgnitionFixture_LiquidFlash` | on placement declares a flammable liquid pool on its cell and flashes it once (one flash notice with a fresh event identity) |
 | `RM_IgnitionFixture_GasFlash` | on placement declares a combustible gas cloud of radius 2 at its cell and flashes it once (one flash notice with a fresh event identity) |

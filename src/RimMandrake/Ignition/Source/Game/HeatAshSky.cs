@@ -299,9 +299,6 @@ namespace RimMandrake.Ignition
             if (ashStormNow) ShowAshStormSheets(step);
         }
 
-        /// <summary>True while a map-wide ash fall blows in a hard wind (the sc_ash_storm reads).</summary>
-        public bool AshStormNow => ashStormNow;
-        private bool ashStormNow;
         private double ashStormAmount;
 
         /// <summary>The ash the map's weather declares now: the current weather's RM_IgnitionWeatherAsh amount, scaled by how

@@ -26,8 +26,16 @@ Rows (each a clause of the scene's expect or control):
                      stack did not move (Ignition throws nothing itself)
   flash_once         two valid flashes make exactly two flash events;  inert_gas_inert  the undeclared gas with a spark
                      lights nothing and lays no soot
-Not a row: "soot absent -> no new soot" (no settings field switches soot alone; RM_IgnitionSettings has none) and the
-real reload (the act verbs have no reload; the replay fixture is its stand-in). Left to the fresh judge's look (shots):
+Ignition 0.2.0 (bars blast_show_soot_on_things, blast_show_soot_on_pawns, blast_show_smoke): a concrete floor patch at
+FLOOR beside B, a colonist SOOTED held (forced Wait) two cells from B, a muffalo ANIMAL loose near B, and a colonist FAR held
+out of every blast's reach (the control). Rows read the surface fields sootLevel and pawnSoot at the first sample:
+  soot_wall_facing   the shed wall cell that faces B wears soot;  soot_wall_far_clean  the shed's far wall, behind it, none
+  soot_floor         the built floor beside B wears soot
+  soot_on_pawns      the colonist and the muffalo in reach are sooted;  soot_far_clean  the far colonist is not
+The soot's wear-off, the paint it gives back, rain washing and zero harm are decided offline (T_SOOT_ON_THINGS_OFFLINE,
+T_SOOT_ON_PAWNS_OFFLINE: days of game time); the blast smoke's look (dark root, upward roll, no spin, downwind lean) is
+decided offline (T_BLAST_SHOW_SMOKE_OFFLINE) and shown in shot.smoke_show for the judge.
+Not a row: the real reload (the act verbs have no reload; the replay fixture is its stand-in). Left to the fresh judge's look (shots):
 the plume's shape and the soot pattern.
 
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_blast.py
@@ -44,7 +52,8 @@ BAR, SCENE, FEATURE = "blast", "sc_blast", "blastAftermathEnabled"
 STATION = dict(size=(36, 26), margin=4)
 # vanilla defs this scene stages, each read in the game's own Data/*/Defs XML on 2026-12-02 (RimSage was not available):
 # Hay (item), Wall, Door (stuffCategories include Stony), BlocksGranite (stuff and item)
-VANILLA_VERIFIED = {"Hay", "Wall", "Door", "BlocksGranite"}
+VANILLA_VERIFIED = {"Hay", "Wall", "Door", "BlocksGranite",
+                    "Concrete", "Muffalo", "Colonist", "Wait"}   # TerrainDef, PawnKindDef, PawnKindDef, JobDef: RimSage 1.7, 2026-12-06
 B = (12, 13)
 OPEN_FUEL, INERT, PUSH = (15, 13), (15, 11), (12, 15)
 SHED = [(x, z) for x in range(5, 10) for z in range(11, 16) if (x in (5, 9) or z in (11, 15)) and (x, z) != (9, 13)]
@@ -55,6 +64,11 @@ DOWN, UP, FAR_DOWN = (18, 13), (3, 13), (24, 13)
 H, H_FUEL = (28, 4), (30, 4)
 FRESH = (30, 12)
 LIQUID, GAS, INERT_GAS, GAS_FUEL = (28, 20), (32, 20), (4, 22), (5, 22)
+# soot (Ignition 0.2.0): the shed's east wall cell facing B, its west wall (behind the shed, beyond B's reach), a concrete
+# floor patch beside B, a held colonist two cells from B, a loose muffalo beside B, and a held colonist far from every blast
+WALL_FACING, WALL_FAR = (9, 12), (5, 13)
+FLOOR, FLOOR_RECT = (11, 15), (10, 15, 2, 2)
+SOOTED, ANIMAL, FAR = (13, 14), (13, 11), (34, 8)
 
 
 def contract():
@@ -74,12 +88,18 @@ def collect(s, rd):
         "push": dict(thing="RM_IgnitionFixture_PushConsumer", at=PUSH),
         "h_fuel": dict(thing="Hay", at=H_FUEL),
         "gas_fuel": dict(thing="Hay", at=GAS_FUEL),
-    })
+    }, cast={"sooted": dict(kind="Colonist", at=SOOTED), "far": dict(kind="Colonist", at=FAR),
+             "animal": dict(kind="Muffalo", at=ANIMAL)},
+       terrain={"floor": dict(rect=FLOOR_RECT, terrain="Concrete")})
+    s.act.job("sooted", "Wait", cell=rd.at(SOOTED))
+    s.act.job("far", "Wait", cell=rd.at(FAR))
     K.play(s, 60)
     rd.map_field("pre.notices", "blastNotices")
     rd.map_field("pre.flashes", "flashEvents")
     rd.cells("pre.soot", "sootDepth", [OPEN_EAST, OPEN_NORTH, INERT, SHED_FUEL, DOORWAY_IN])
     rd.pos("pre.inert.pos", "inert")
+    rd.cells("pre.sootlevel", "sootLevel", [WALL_FACING, WALL_FAR, FLOOR])
+    rd.cells("pre.pawnsoot", "pawnSoot", [SOOTED, FAR])
     s.act.place("RM_IgnitionFixture_HotBlastRadiusSix", rd.at(B))
     K.play(s, 30)
     rd.read("first.door_open", "door", "openInt")
@@ -91,7 +111,17 @@ def collect(s, rd):
     rd.map_field("first.smoke.far_down", "smokeHead", FAR_DOWN)
     rd.map_field("first.material", "smokeMaterial", (B[0] + 2, B[1]))
     rd.read("first.push", "push", S.comp("RM_CompPushConsumer", "received"))
+    for name, cell in (("wall_facing", WALL_FACING), ("wall_far", WALL_FAR), ("floor", FLOOR)):
+        rd.map_field("first.sootlevel." + name, "sootLevel", cell)
+    rd.pos("first.sooted.pos", "sooted")
+    rd.pos("first.far.pos", "far")
+    rd.pos("first.animal.pos", "animal")
+    for name in ("sooted", "far", "animal"):
+        got = rd.r.get("first.%s.pos" % name)
+        if got and got.get("state") == K.OK:
+            rd.map_field("first.pawnsoot." + name, "pawnSoot", tuple(got["v"]))
     rd.shot("shot.first", (0, 2, 26, 20), "blast_first")
+    rd.shot("shot.smoke_show", (6, 7, 14, 12), "blast_smoke_show")
     K.play(s, 600)
     for name, cell in (("open", OPEN_FUEL), ("shed", SHED_FUEL), ("inert", INERT)):
         rd.map_field("linger.lit." + name, "blastLitTick", cell)
@@ -158,6 +188,15 @@ def decide(readings):
     R.check("push_owned", "the push consumer receives the blast's push once, and the replay adds none",
             lambda a, b: a == 1 and b == 1, "first.push", "replay.push")
     R.check("no_throw", "the loose granite stack did not move", lambda a, b: a == b, "pre.inert.pos", "linger.inert.pos")
+    R.staged("staged_soot_clean", "before the blast no wall, floor or pawn wears soot",
+             lambda lv, ps: all(x == 0 for x in lv) and all(x == 0 for x in ps), "pre.sootlevel", "pre.pawnsoot")
+    R.check("soot_wall_facing", "the shed wall that faces the blast wears soot", lambda v: v >= 1, "first.sootlevel.wall_facing")
+    R.check("soot_wall_far_clean", "the shed's far wall, behind the shed and out of the blast's air, wears none",
+            lambda v: v == 0, "first.sootlevel.wall_far")
+    R.check("soot_floor", "the built floor beside the blast wears soot", lambda v: v >= 1, "first.sootlevel.floor")
+    R.check("soot_on_pawns", "the colonist and the muffalo caught near the blast are sooted",
+            lambda a, b: a > 0 and b > 0, "first.pawnsoot.sooted", "first.pawnsoot.animal")
+    R.check("soot_far_clean", "the colonist far from every blast is not sooted", lambda v: v == 0, "first.pawnsoot.far")
     R.check("flash_once", "two valid flashes make exactly two flash events", lambda a, b: b == a + 2,
             "pre.flashes", "end.flashes")
     R.check("inert_gas_inert", "the undeclared gas with a spark lights nothing and lays no soot",
@@ -176,6 +215,10 @@ GOOD = {
     "harmless.notices": 1, "harmless.soot": 0.0, "harmless.smoke": 0.0, "harmless.lit": -1,
     "replay.notices": 1, "replay.push": 1, "fresh.notices": 2,
     "end.flashes": 2, "end.gas_fuel.lit": -1, "end.gas_fuel.soot": 0.0,
+    "pre.sootlevel": [0, 0, 0], "pre.pawnsoot": [0, 0],
+    "first.sootlevel.wall_facing": 2, "first.sootlevel.wall_far": 0, "first.sootlevel.floor": 2,
+    "first.sooted.pos": (13, 14), "first.far.pos": (34, 8), "first.animal.pos": (13, 11),
+    "first.pawnsoot.sooted": 89000, "first.pawnsoot.far": 0, "first.pawnsoot.animal": 88000,
 }
 PLANTS = {
     # no deduplication: the twice-sent notice and the replay are each handled again
@@ -194,6 +237,14 @@ PLANTS = {
     "inert_gas_flashes": {"end.flashes": 3, "end.gas_fuel.lit": 5100},
     # inert matter catches: the granite stack lit
     "inert_lit": {"linger.lit.inert": 4100},
+    # no soot on things: the facing wall and the floor stay clean (Explosive Knockback 0.2.0's COULD NOT LOOK case)
+    "no_thing_soot": {"first.sootlevel.wall_facing": 0, "first.sootlevel.floor": 0},
+    # soot passes a wall: the far wall behind the shed is sooted
+    "soot_through_wall": {"first.sootlevel.wall_far": 1},
+    # no pawn soot store: nobody is sooted
+    "no_pawn_soot": {"first.pawnsoot.sooted": 0, "first.pawnsoot.animal": 0},
+    # soot laid map-wide: the far colonist is sooted too
+    "soot_everywhere": {"first.pawnsoot.far": 60000},
 }
 
 if __name__ == "__main__":

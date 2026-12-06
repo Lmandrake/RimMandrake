@@ -88,6 +88,17 @@
   </ThingDef>
 
   <ThingDef ParentName="RM_IgnitionFixtureBase">
+    <defName>RM_IgnitionFixture_CameraHere</defName>
+    <label>Ignition fixture: CameraHere</label>
+    <description>Dev-only test fixture. on placement jumps the camera to its cell (a look aid for a mod that draws only in view)</description>
+    <comps>
+      <li Class="RimMandrake.Ignition.CompProperties_IgnitionFixture">
+        <kind>CameraHere</kind>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RM_IgnitionFixtureBase">
     <defName>RM_IgnitionFixture_CoolSmoke</defName>
     <label>Ignition fixture: CoolSmoke</label>
     <description>Dev-only test fixture. a declared SmokeSource of material OrdinaryFire at heat 0 that emits over the 8 x 12 cells (x by z) centred on itself from placement while it stands: a broad smoke source that is not hot</description>
@@ -822,6 +833,19 @@
         <material>OrdinaryFire</material>
         <layer>UnderDeck</layer>
         <heat>1.0</heat>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RM_IgnitionFixtureBase">
+    <defName>RM_IgnitionFixture_VanillaBomb</defName>
+    <label>Ignition fixture: VanillaBomb</label>
+    <description>Dev-only test fixture. on placement sets off one vanilla Bomb explosion (GenExplosion.DoExplosion) of radius 3.9 and damage 12 at its cell: every mod that hears Explosion.StartExplosion hears it</description>
+    <comps>
+      <li Class="RimMandrake.Ignition.CompProperties_IgnitionFixture">
+        <kind>VanillaBomb</kind>
+        <radius>3.9</radius>
+        <amount>12</amount>
       </li>
     </comps>
   </ThingDef>

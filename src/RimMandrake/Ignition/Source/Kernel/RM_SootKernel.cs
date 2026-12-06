@@ -129,6 +129,9 @@ namespace RimMandrake.Ignition
 
         public int Count => records.Count;
 
+        /// <summary>The keys of the sooted things (for the game's state reads).</summary>
+        public IEnumerable<string> Keys => records.Keys;
+
         /// <summary>Soot the thing `key`, which wears `current` now. Returns the paint to put on it, or null when it already
         /// wears it. A second blast never lightens soot and never forgets the paint the thing had before the first; if the
         /// paint changed since the soot went on (a colonist cleaned or repainted it), the new paint is the one remembered.</summary>

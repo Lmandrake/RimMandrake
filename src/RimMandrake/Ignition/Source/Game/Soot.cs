@@ -71,6 +71,7 @@ namespace RimMandrake.Ignition
                     if (cd != null) map.terrainGrid.SetTerrainColor(c, cd);
                 }
             }
+            RefreshSootReads();
         }
 
         private static void SootPawn(Pawn pawn, HediffDef def, double strength)
@@ -90,6 +91,38 @@ namespace RimMandrake.Ignition
                 }
             }
             if (fresh) RM_PawnSoot.DrawerFor(pawn).ClearCache();
+        }
+
+        /// <summary>The state reads of soot (surface fields sootLevel and pawnSoot): rebuilt from the book and the pawns after
+        /// each blast and at each weathering pass.</summary>
+        private void RefreshSootReads()
+        {
+            if (sootLevel == null || pawnSoot == null) return;
+            System.Array.Clear(sootLevel, 0, sootLevel.Length);
+            System.Array.Clear(pawnSoot, 0, pawnSoot.Length);
+            foreach (string key in sootBook.Keys)
+            {
+                SootLook l = LookSooted(key);
+                int level = l.Current == RM_SootKernel.CharredColor ? 2 : l.Current == RM_SootKernel.SmudgedColor ? 1 : 0;
+                if (level == 0) continue;
+                IntVec3 c = key.StartsWith("thing:") ? (SootedBuilding(key)?.Position ?? IntVec3.Invalid) : FloorCell(key);
+                if (c.IsValid && c.InBounds(map)) sootLevel[Idx(c)] = System.Math.Max(sootLevel[Idx(c)], level);
+            }
+            HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail(RM_PawnSootKernel.HediffDefName);
+            if (def == null) return;
+            IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn p = pawns[i];
+                HediffComp_Disappears wear = (p.health?.hediffSet?.GetFirstHediffOfDef(def) as HediffWithComps)?.TryGetComp<HediffComp_Disappears>();
+                if (wear != null && p.Position.InBounds(map)) pawnSoot[Idx(p.Position)] = System.Math.Max(1, wear.ticksToDisappear);
+            }
+        }
+
+        private static IntVec3 FloorCell(string key)
+        {
+            string[] xz = key.Substring(6).Split(',');
+            return xz.Length == 2 && int.TryParse(xz[0], out int x) && int.TryParse(xz[1], out int z) ? new IntVec3(x, 0, z) : IntVec3.Invalid;
         }
 
         /// <summary>The thing behind a book key, or null when it is gone.</summary>
@@ -122,7 +155,7 @@ namespace RimMandrake.Ignition
 
         private void TickSoot(int t)
         {
-            if (sootBook.Count == 0 || t % RM_SootKernel.WeatherPassTicks != 0) return;
+            if (t % RM_SootKernel.WeatherPassTicks != 0) return;
             foreach (SootRestore r in sootBook.Weather(LookSooted, RM_SootKernel.WeatherPassTicks, map.weatherManager.RainRate))
             {
                 ColorDef prev = SootColor(r.Paint);
@@ -141,6 +174,7 @@ namespace RimMandrake.Ignition
                     }
                 }
             }
+            RefreshSootReads();
         }
 
         private void ExposeSoot()
