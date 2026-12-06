@@ -2838,9 +2838,10 @@ def running_code(root):
     Graffiti's fix (dca31056d5) while its overlay ran the pointer 9d0e46b533, and the tick resent the refused act.
     """
     import probe_result as PR
+    import time_budget as TB
     try:
         r = subprocess.run(["git", "-C", root, "rev-parse", "--verify", "-q", "HEAD"], capture_output=True, text=True,
-                           timeout=60, stdin=subprocess.DEVNULL)    # budget: danger=a hung git call holds the tick
+                           timeout=TB.CALL_S, stdin=subprocess.DEVNULL)   # hang guard (class call)
         head = r.stdout.strip() if r.returncode == 0 else ""
         if not head:
             return PR.could_not_look("the HEAD of %s cannot be read (git rev-parse exited %d)" % (root, r.returncode))
@@ -2866,11 +2867,13 @@ def repair_landing(root, code_at, cause=None):
     """-> landed(rec) -> (True | False | None, why): does the code this tick runs (code_at, running_code's commit) hold
     rec's tip, the head of main the first time it was read after the repair run ended (written on rec, once)? Every
     commit the repair published is in that tip. None is could not look (no tip, no code, git failed): the mod waits."""
+    import time_budget as TB
+
     def landed(rec):
         if not rec.get("tip"):
             try:
                 r = subprocess.run(["git", "-C", root, "rev-parse", "--verify", "-q", "HEAD"], capture_output=True,
-                                   text=True, timeout=60, stdin=subprocess.DEVNULL)   # budget: danger=a hung git call
+                                   text=True, timeout=TB.CALL_S, stdin=subprocess.DEVNULL)   # hang guard (class call)
                 rec["tip"] = r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else None
             except (OSError, subprocess.SubprocessError):
                 rec["tip"] = None
@@ -2882,7 +2885,7 @@ def repair_landing(root, code_at, cause=None):
                 cause or "no commit given")
         try:
             a = subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor", tip, code_at], capture_output=True,
-                               text=True, timeout=60, stdin=subprocess.DEVNULL)  # budget: danger=a hung git call
+                               text=True, timeout=TB.CALL_S, stdin=subprocess.DEVNULL)   # hang guard (class call)
         except (OSError, subprocess.SubprocessError) as e:
             return None, "could not look: git merge-base: %s: %s" % (type(e).__name__, e)
         if a.returncode == 0:

@@ -292,7 +292,9 @@ def _git(repo, *a):
     import subprocess
     who = {"GIT_AUTHOR_NAME": "selftest", "GIT_AUTHOR_EMAIL": "selftest@example.invalid",
            "GIT_COMMITTER_NAME": "selftest", "GIT_COMMITTER_EMAIL": "selftest@example.invalid"}
-    r = subprocess.run(["git", "-C", repo, *a], capture_output=True, text=True, timeout=60, env=dict(os.environ, **who))
+    import time_budget as TB
+    r = subprocess.run(["git", "-C", repo, *a], capture_output=True, text=True, timeout=TB.CALL_S,  # hang guard (class call)
+                       env=dict(os.environ, **who))
     if r.returncode:
         raise RuntimeError("git %s: %s" % (a[0], r.stderr.strip()))
     return r.stdout.strip()
