@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_preflight_unit.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "src/RimMandrake/rimflow/preflight.py",
+    "src/RimMandrake/rimflow/selftest_preflight_unit.py",
+    "design/specs/2026-12-06-preflight-own-unit/boundary.md"
+  ],
+  "_why": "RIMMANDRAKE_FIX_NEW_VERSION_RUNS_ITS_PREFLIGHT_NOT_WAIT_FOR_HAND: proves control admits preflight_unit and preflight_worker writes the new version preflight.json"
+}

@@ -109,6 +109,7 @@ FAMILIES = {                        # the launch families of the re-measure (02m
     "cert_rerun": "maturation_dispatch.cert_rerun_unit",
     "card_look": "maturation_dispatch.launch_card_look (rm-card-look-*): judge beside a mod version",
     "game_deploy": "maturation_dispatch.game_deploy_unit (rm-game-deploy-*): a mod's game copy deployed, zero tokens",
+    "preflight": "maturation_dispatch.preflight_unit (rm-preflight-*): a mod version's Stage 2 preflight, zero tokens",
     "stop_resume": "stop_resume.py sweep unit",
     "left_open_continue": "left_open_continue.py run unit (<run>-continue): a run that ended with work left",
     "testq": "testq/steward.py wake unit",

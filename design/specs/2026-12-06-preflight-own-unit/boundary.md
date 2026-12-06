@@ -1,11 +1,13 @@
 # BOUNDARY: the tick runs the preflight of a newly opened version in its own unit, Design Version 0.1.0
 
 Code: `src/RimMandrake/rimflow/maturation_autonomy.py` (the `autopreflight` act: `_preflight_owed`,
-`_preflight_unit_holds`, its branch in `execute`) and `src/RimMandrake/rimflow/maturation_dispatch.py`
-(`preflight_unit`, `preflight_worker`, `preflight_result`, the `preflight-unit` command).
-Item: `RIMMANDRAKE_RUN_PREFLIGHT_PROGRAM_WHEN_RECORD_NAMES_OLD_VERSION`, written 2026-12-06.
-Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_maturation_autonomy.py`
-(`preflight_unit_checks`).
+`_preflight_unit_holds`, its branch in `execute`), `src/RimMandrake/rimflow/maturation_dispatch.py`
+(`preflight_unit`, `preflight_worker`, `preflight_result`, the `preflight-unit` command), and
+`src/RimMandrake/rimflow/control.py` (`FAMILIES["preflight"]`).
+Items: `RIMMANDRAKE_RUN_PREFLIGHT_PROGRAM_WHEN_RECORD_NAMES_OLD_VERSION` and
+`RIMMANDRAKE_FIX_NEW_VERSION_RUNS_ITS_PREFLIGHT_NOT_WAIT_FOR_HAND`, written 2026-12-06.
+Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_preflight_unit.py`
+(the six tick-level checks also live in `src/RimMandrake/rimflow/selftest_maturation_autonomy.py`, `preflight_unit_checks`).
 
 Why: on 2026-12-06 GimmeSomeSlack 0.4.0 (opened 00:12 PST) read PAUSED "preflight.json for 0.4.0: another version",
 and Ignition 0.2.0 (opened 00:44 PST) waited on the same old record. The one preflight program
@@ -44,6 +46,14 @@ That is too long for the tick, so it runs in its own unit, as the game deploy do
   act's repair route. No second unit starts on its own.
 - **an-unlocked-version-starts-nothing.** A `VERSION.json` without an authorized lock starts no unit. The record's
   refusal stands.
+- **the-unit-is-admitted-by-control.** `preflight_unit` goes through `control.launch_unit` under the registered
+  `preflight` family in `control.FAMILIES`, with `RuntimeMaxSec=PREFLIGHT_MAX_S`, and `pipe off family:preflight`
+  refuses the launch before `systemd-run`.
+- **the-worker-writes-new-version-preflight-and-names-failure.** After `maturation.next_version` opens a next version
+  at `preflight` with an older `preflight.json`, the tick starts the preflight unit through control and
+  `preflight_worker` runs `preflight.py run <Mod> --write` so `preflight.json` carries the new version and a verdict
+  and the next tick advances; when `preflight.py` cannot run (exit 2), the worker records `state="fail"` naming the
+  error, leaves `preflight.json` untouched (never a pass), and the tick reads it as tried without advancing.
 
 ## LIMITS
 
