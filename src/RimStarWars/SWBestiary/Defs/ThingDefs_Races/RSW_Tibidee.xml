@@ -114,7 +114,7 @@
         <li MayRequire="Ludeon.RimWorld.Ideology">Plant_TreeGauranlen</li>
         <li MayRequire="Ludeon.RimWorld.Biotech">Plant_TreePolux</li>
         <li MayRequire="Ludeon.RimWorld.Anomaly">Plant_TreeHarbinger</li>
-        <li MayRequire="Ludeon.RimWorld.Odysse">Plant_TreeArchean</li>
+        <li MayRequire="Ludeon.RimWorld.Odyssey">Plant_TreeArchean</li>
       </willNeverEat>
       <leatherDef>Leather_Light</leatherDef>
       <specificMeatDef>RSW_Silica_Meat</specificMeatDef>
