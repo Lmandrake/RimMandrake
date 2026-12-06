@@ -3,10 +3,10 @@
 // by the fuzz family "lift"). As shipped every pawn may lift every machine, and these patches change nothing.
 // A pawn that the data excludes takes the machine up by no order: the base game's three ways to take a building or its carried form up
 // are refused at the work giver, so the pawn is never sent and the player reads why (JobFailReason), and the carry itself is refused at
-// Pawn_CarryTracker.TryStartCarry, the one door every hauling, install, caravan and other mod's carry passes through (read through
+// Pawn_CarryTracker.TryStartCarry. Inventory pickup also has a separate transfer toil (Toils_Haul.TakeToInventory). Read through
 // RimSage, 2026-12-05: WorkGiver_Uninstall.HasJobOnThing; WorkGiver_ConstructDeliverResourcesToBlueprints.HasJobOnThing, which gives the
 // install job of a Blueprint_Install, the reinstall of a standing machine included (Toils_Construct.UninstallIfMinifiable);
-// HaulAIUtility.PawnCanAutomaticallyHaulFast; Pawn_CarryTracker.TryStartCarry, both overloads). A pawn that the data allows is never
+// HaulAIUtility.PawnCanAutomaticallyHaulFast; Pawn_CarryTracker.TryStartCarry, both overloads. A pawn that the data allows is never
 // refused here, whatever its order.
 using RimWorld;
 using Verse;
@@ -109,6 +109,37 @@ namespace RimMandrake.WreckedMachines
             if (RM_Lift.Allows(__instance.pawn, item)) return true;
             __result = false;
             return false;
+        }
+    }
+
+    [HarmonyLib.HarmonyPatch(typeof(Toils_Haul), nameof(Toils_Haul.TakeToInventory),
+        new[] { typeof(TargetIndex), typeof(int?), typeof(System.Func<int>), typeof(System.Func<Thing, int>) })]
+    [RimMandrake.Shared.PatchFeature("Inventory pickup obeys the machine's lift data")]
+    public static class Patch_LiftTakeToInventory
+    {
+        public static void Postfix(TargetIndex ind, Toil __result)
+        {
+            __result.AddFailCondition(() => !RM_Lift.Allows(__result.actor, __result.actor.CurJob.GetTarget(ind).Thing));
+        }
+    }
+
+    [HarmonyLib.HarmonyPatch]
+    [RimMandrake.Shared.PatchFeature("A pawn excluded by lift data sees why an inventory pickup order is unavailable")]
+    public static class Patch_LiftPickupOrder
+    {
+        public static System.Collections.Generic.IEnumerable<System.Reflection.MethodBase> TargetMethods()
+        {
+            yield return HarmonyLib.AccessTools.DeclaredMethod(typeof(FloatMenuOptionProvider_PickUpItem),
+                nameof(FloatMenuOptionProvider_PickUpItem.GetOptionsFor));
+            yield return HarmonyLib.AccessTools.DeclaredMethod(typeof(FloatMenuOptionProvider_LoadCaravan),
+                nameof(FloatMenuOptionProvider_LoadCaravan.GetOptionsFor));
+        }
+
+        public static void Postfix(Thing clickedThing, FloatMenuContext context,
+            ref System.Collections.Generic.IEnumerable<FloatMenuOption> __result)
+        {
+            if (!RM_Lift.Allows(context.FirstSelectedPawn, clickedThing) && System.Linq.Enumerable.Any(__result))
+                __result = new[] { new FloatMenuOption(RM_Lift.Refusal, null) };
         }
     }
 }

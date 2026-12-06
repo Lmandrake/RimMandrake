@@ -28,7 +28,7 @@ namespace RimMandrake.WreckedMachines
             float r = Clamp(float.IsNaN(refurbished) ? 0.75f : refurbished, RepairRatioGap, RefurbishedMax);
             float k = Clamp(float.IsNaN(kludged) ? 0.2f : kludged, 0f, KludgedMax);
             if (k >= r) k = r - RepairRatioGap;
-            float w = Math.Min(Clamp(wrecked, 0f, WreckedMax), k);
+            float w = Math.Min(Clamp(float.IsNaN(wrecked) ? 0.001f : wrecked, 0f, WreckedMax), k);
             return new Ladder { wrecked = w, kludged = k, refurbished = r };
         }
 
@@ -120,17 +120,11 @@ namespace RimMandrake.WreckedMachines
             }
         }
 
-        /// <summary>The autofarmer's head position after one tick at a level's ratio (row plan_autofarmer_kludged_speed). The factory
-        /// mod's autofarmer has no processor comp: its work is the travel of its head, <c>currentOffset</c>, moved by its own Tick from
-        /// <paramref name="before"/> to <paramref name="after"/>. On a tick after which the head is still out (going out, turning at
-        /// the zone's end, or coming back) the move is scaled by <paramref name="ratio"/>. The tick that brings it home and ends the
-        /// run is left as the donor made it (scaled, it would leave the head parked off its base), and so is a tick that did not move
-        /// it and a ratio that is not strictly between 0 and 1 (the Original, and the zero or broken ratio that the process postfix also
-        /// leaves alone). Read by the fuzz family "autofarmer".</summary>
-        public static float AutofarmerOffset(float before, float after, float ratio, bool stillOut)
+        /// <summary>Scale the donor's autofarmer step before it checks row crossings or the ends of travel.
+        /// The Original and invalid ratios use the donor's step.</summary>
+        public static float AutofarmerStep(float step, float ratio)
         {
-            if (!stillOut || !(ratio > 0f && ratio < 1f) || after == before) return after;
-            return before + (after - before) * ratio;
+            return ratio > 0f && ratio < 1f ? step * ratio : step;
         }
 
         /// <summary>Who may lift a machine (rule R_lift): the data on its def. <paramref name="anyone"/> (the shipped value) lets every

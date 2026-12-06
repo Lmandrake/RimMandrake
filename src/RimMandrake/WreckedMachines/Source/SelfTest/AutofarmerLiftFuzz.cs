@@ -1,6 +1,6 @@
 // Two families of the WreckedMachines fuzz (WreckedFuzz.Run):
 //   autofarmer  row plan_autofarmer_kludged_speed: the factory mod's autofarmer has no processor comp, so its level's ratio is applied to
-//               the travel of its harvester head (RM_WreckedMachinesKernel.AutofarmerOffset, called from Patch_AutofarmerSpeed). The fake
+//               the travel of its harvester head (RM_WreckedMachinesKernel.AutofarmerStep, called from Patch_AutofarmerSpeed). The fake
 //               game below is the donor's own movement, restated from VanillaFurnitureExpandedFactory.Building_Autofarmer.Tick (1.6
 //               assembly, ilspycmd, D:\ClaudeWork\rimmandrake\decomp\VFEFactory_live, read 2026-12-05): per tick the head moves 1/n of
 //               a row (n = 60, 180, 240 or 420 by the harvest and sow toggles going forward; 60 going back), a row is worked when the head
@@ -34,17 +34,20 @@ namespace RimMandrake.WreckedMachines.SelfTest
         /// <summary>One run of the head out and back, with our step applied as Patch_AutofarmerSpeed applies it. -> ticks, rows worked.</summary>
         private static (int ticks, int[] worked, float maxOff, float minOff) Cycle(int zone, float n, float ratio)
         {
+            return Cycle(zone, n, ratio, 0f, 0);
+        }
+
+        private static (int ticks, int[] worked, float maxOff, float minOff) Cycle(int zone, float n, float ratio, float off, int last)
+        {
             St st = St.Fwd;
-            float off = 0f;
-            int last = 0, ticks = 0;
+            int ticks = 0;
             var worked = new int[zone + 1];
             float maxOff = 0f, minOff = 0f;
             while (st != St.Idle)
             {
                 Check(++ticks < 10_000_000, $"the head never came home (zone {zone}, n {n}, ratio {ratio})");
-                float before = off;
                 // the donor's tick (Building_Autofarmer.Tick, moving part)
-                float step = 1f / (st == St.Fwd ? n : 60f);
+                float step = RM_WreckedMachinesKernel.AutofarmerStep(1f / (st == St.Fwd ? n : 60f), ratio);
                 if (st == St.Fwd)
                 {
                     off += step;
@@ -57,8 +60,7 @@ namespace RimMandrake.WreckedMachines.SelfTest
                     off -= step;
                     if (off <= 0f) { off = 0f; last = 0; st = St.Idle; }
                 }
-                // ours
-                off = RM_WreckedMachinesKernel.AutofarmerOffset(before, off, ratio, st != St.Idle);
+
                 maxOff = Math.Max(maxOff, off);
                 minOff = Math.Min(minOff, off);
             }
@@ -68,6 +70,15 @@ namespace RimMandrake.WreckedMachines.SelfTest
         public static List<string> Autofarmer(int cases, int seed0)
         {
             var fails = new List<string>();
+            try
+            {
+                var crossing = Cycle(3, 60f, 0.2f, 3f - 0.5f / 60f, 2);
+                Check(crossing.maxOff >= 3f && crossing.worked[3] == 1,
+                    "the head turned before reaching and working the final row");
+                Check(crossing.ticks > Cycle(3, 60f, 1f, 3f - 0.5f / 60f, 2).ticks,
+                    "the head did not slow down at the final row");
+            }
+            catch (Exception e) { fails.Add("final-row crossing: " + e.Message); }
             float[] ns = { 60f, 180f, 240f, 420f };
             for (int c = 0; c < cases; c++)
             {
@@ -111,16 +122,10 @@ namespace RimMandrake.WreckedMachines.SelfTest
                     Check(ours.minOff >= 0f, $"the head went behind the machine ({ours.minOff})");
                     Check(ours.maxOff <= zone + 1f / 60f + 1e-4f, $"the head went past the zone's end ({ours.maxOff} of {zone})");
 
-                    // the step function alone: no movement, a state change, and an unscaled ratio leave the donor's value
-                    float b = (float)r.NextDouble() * zone, a = b + (float)(r.NextDouble() - 0.5) / 30f;
-                    Check(RM_WreckedMachinesKernel.AutofarmerOffset(b, a, ratio, false) == a, "the step that ended the run was scaled");
-                    Check(RM_WreckedMachinesKernel.AutofarmerOffset(b, b, ratio, true) == b, "a head that did not move was moved");
-                    if (!scales) Check(RM_WreckedMachinesKernel.AutofarmerOffset(b, a, ratio, true) == a, $"ratio {ratio} scaled a step");
-                    else
-                    {
-                        float got = RM_WreckedMachinesKernel.AutofarmerOffset(b, a, ratio, true);
-                        Check(Math.Abs((got - b) - (a - b) * ratio) <= 1e-5f, $"a step of {a - b} at ratio {ratio} became {got - b}");
-                    }
+                    float step = 1f / n;
+                    float wantStep = scales ? step * ratio : step;
+                    Check(RM_WreckedMachinesKernel.AutofarmerStep(step, ratio) == wantStep,
+                        $"a step of {step} at ratio {ratio} did not become {wantStep}");
                 }
                 catch (Exception e) { fails.Add($"autofarmer seed {seed}: {e.Message}"); }
             }

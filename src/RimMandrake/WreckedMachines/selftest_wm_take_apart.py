@@ -24,24 +24,75 @@ import copy
 import importlib.util
 import os
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 COMPONENT = "RM_WM_AncientComponent"
 
 
+def inherited_fields(d, parents, seen):
+    """Resolve the component cost and the two building lists from local XML parents."""
+    if d in seen:
+        raise ValueError("cyclic ThingDef inheritance at " + (d.get("Name") or d.findtext("defName")))
+    parent = parents.get(d.get("ParentName"))
+    if parent is None or d.get("Inherit", "").lower() == "false":
+        cost, black, forced = None, [], []
+    else:
+        cost, black, forced = inherited_fields(parent, parents, seen | {d})
+
+    costs = d.find("costList")
+    if costs is not None:
+        entry = costs.find(COMPONENT)
+        if entry is not None or costs.get("Inherit", "").lower() == "false":
+            cost = entry
+
+    building = d.find("building")
+    if building is not None:
+        if building.get("Inherit", "").lower() == "false":
+            black, forced = [], []
+        for tag, inherited in (("leavingsBlacklist", black), ("forcedCostLeavings", forced)):
+            field = building.find(tag)
+            if field is None:
+                continue
+            values = [] if field.get("Inherit", "").lower() == "false" else inherited
+            values = values + field.findall("li")
+            if tag == "leavingsBlacklist":
+                black = values
+            else:
+                forced = values
+    return cost, black, forced
+
+
 def defs_with_component(root):
-    """-> [(file, ThingDef element)] for each ThingDef of the mod whose costList holds the component."""
-    out = []
-    for dp, dn, fs in os.walk(os.path.join(root, "Defs")):
+    """Return concrete defs with the effective cost and leavings fields that the check needs."""
+    entries, parents = [], {}
+    def_dir = os.path.join(root, "Defs")
+    if not os.path.isdir(def_dir):
+        raise FileNotFoundError(def_dir)
+    for dp, dn, fs in os.walk(def_dir):
         for f in sorted(fs):
             if not f.endswith(".xml"):
                 continue
             p = os.path.join(dp, f)
             for d in ET.parse(p).getroot().iter("ThingDef"):
-                cl = d.find("costList")
-                if cl is not None and cl.find(COMPONENT) is not None:
-                    out.append((os.path.relpath(p, root), d))
+                if d.get("Name"):
+                    parents[d.get("Name")] = d
+                if d.findtext("defName") and d.get("Abstract", "").lower() != "true":
+                    entries.append((os.path.relpath(p, root), d))
+
+    out = []
+    for path, d in entries:
+        cost, black, forced = inherited_fields(d, parents, set())
+        if cost is None:
+            continue
+        resolved = ET.Element("ThingDef")
+        ET.SubElement(resolved, "defName").text = d.findtext("defName")
+        ET.SubElement(resolved, "costList").append(cost)
+        building = ET.SubElement(resolved, "building")
+        ET.SubElement(building, "leavingsBlacklist").extend(black)
+        ET.SubElement(building, "forcedCostLeavings").extend(forced)
+        out.append((path, resolved))
     return out
 
 
@@ -101,6 +152,24 @@ def stamp_faults(ob):
     return bad
 
 
+def inherited_cost_plant():
+    """Only the concrete child with an inherited, unprotected cost should fail."""
+    with tempfile.TemporaryDirectory() as root:
+        defs = os.path.join(root, "Defs")
+        os.mkdir(defs)
+        with open(os.path.join(defs, "Parent.xml"), "w", encoding="utf-8") as f:
+            f.write(f'<Defs><ThingDef Name="CostBase" Abstract="True"><costList><{COMPONENT}>1</{COMPONENT}>'
+                    "</costList></ThingDef></Defs>")
+        with open(os.path.join(defs, "Children.xml"), "w", encoding="utf-8") as f:
+            f.write('<Defs><ThingDef ParentName="CostBase"><defName>Inherited_Refurbished</defName></ThingDef>'
+                    '<ThingDef ParentName="CostBase"><defName>Protected</defName><building><leavingsBlacklist>'
+                    f"<li>{COMPONENT}</li></leavingsBlacklist></building></ThingDef>"
+                    '<ThingDef ParentName="CostBase"><defName>Overridden</defName><costList Inherit="False">'
+                    "<Steel>1</Steel></costList></ThingDef></Defs>")
+        faults = defs_faults(defs_with_component(root))
+    return len(faults) == 1 and "Inherited_Refurbished" in faults[0]
+
+
 def main():
     try:
         found = defs_with_component(HERE)
@@ -134,6 +203,10 @@ def main():
     print("plants: %d of 2 read red" % plants)
     if plants != 2:
         fails.append("a planted def without the blacklist or with the component forced was not read red (%d of 2)" % plants)
+    inherited_red = inherited_cost_plant()
+    print("inherited cost plant: %s" % ("read red" if inherited_red else "missed"))
+    if not inherited_red:
+        fails.append("the inherited cost plant did not flag exactly the unprotected child")
     for m in fails:
         print("  - " + m)
     print("T_TAKE_APART_NO_COMPONENT: %s" % ("PASS" if not fails else "FAIL"))

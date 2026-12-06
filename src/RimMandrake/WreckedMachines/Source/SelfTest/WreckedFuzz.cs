@@ -88,6 +88,12 @@ namespace RimMandrake.WreckedMachines.SelfTest
                         if (inRange) Check(l.wrecked == w && l.kludged == k && l.refurbished == rf, "an in-range, ordered config was altered");
                         else if (k > rf && k <= 0.6f && rf >= 0.3f && rf <= 0.95f) Inverted++;
                     }
+                    foreach (var input in new[] { (float.NaN, 0.2f, 0.75f), (0.001f, float.NaN, 0.75f), (0.001f, 0.2f, float.NaN) })
+                    {
+                        var normalized = RM_WreckedMachinesKernel.Normalize(input.Item1, input.Item2, input.Item3);
+                        Check(normalized.wrecked == 0.001f && normalized.kludged == 0.2f && normalized.refurbished == 0.75f,
+                            $"NaN input {input} did not restore the shipped default");
+                    }
                     var overlap = RM_WreckedMachinesKernel.Normalize(0.001f, 0.6f, 0.3f);
                     Check(overlap.kludged < overlap.refurbished, "overlapping sliders made Kludged as capable as Refurbished");
                     var d = RM_WreckedMachinesKernel.Normalize(0.001f, 0.2f, 0.75f);
