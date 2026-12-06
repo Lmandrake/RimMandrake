@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796591715.4518194,
+ "last_act_at": 1796592843.4888866,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -117,10 +117,10 @@
    "store": true
   }
  },
- "rev": 738,
+ "rev": 739,
  "schema": 1,
- "sent_at": 1796592099.7080626,
- "sent_at_utc": "2026-12-06T21:21:39Z",
+ "sent_at": 1796592999.8939645,
+ "sent_at_utc": "2026-12-06T21:36:39Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -211,9 +211,16 @@
     "now": true,
     "to": "system",
     "why": "Once the system account restores (it does this first), we can switch to it and then all holds are off."
+   },
+   {
+    "at": "2026-12-06T13:34:03-08:00",
+    "ends": "2026-12-06T14:34:03-08:00",
+    "now": true,
+    "to": "steven",
+    "why": "It's time to do the account transfer, you're about to perish!"
    }
   ],
-  "account_plan.rev": 24,
+  "account_plan.rev": 25,
   "account_plan.steps": [
    {
     "ends": "2026-12-01T23:59:00-08:00",
