@@ -64,15 +64,20 @@ def reader_reads_the_table():
     t = good["tests"]
     runs = {d for d, x in t.items() if not x["new"] and (x["kind"] == "offline" or x.get("entry_written"))}
     assert t["T_DIRECT_SUN"]["new"] is False and "T_DIRECT_SUN" in runs
-    assert "C_settings_defaults" not in runs and "sc_greatbole_review" not in runs
+    # an unwritten C# case, an unwritten scene entry and a look never run today (read from the rows, not named: each
+    # batch of the build writes more of them, RIMMANDRAKE_AUTOBUILD_DIRECTSUN_THIRTYONE_BARS_LEFT)
+    assert "sc_greatbole_review" not in runs
+    assert all(d not in runs for d, x in t.items() if x["kind"] == "offline" and x["new"])
+    assert all(d not in runs for d, x in t.items() if x["kind"].startswith("live") and not x.get("entry_written"))
     for b in good["bars"]:
         assert b["every_decider_runnable_today"] is all(d in runs for d in b["decides"]), b["id"]
         assert b["any_test_runnable_today"] is any(d in runs for d in b["decides"] + b["supports"]), b["id"]
         offd = b["offline_decides"]
         assert b["offline_green_today"] is (bool(offd) and all(d in runs for d in offd)), b["id"]
     assert by["inv_legacy_strip"]["every_decider_runnable_today"] is True       # T_DIRECT_SUN alone, built
-    assert by["inv_settings"]["every_decider_runnable_today"] is False          # C_settings_defaults is not written
-    assert by["shade_readable"]["every_decider_runnable_today"] is False        # a scene whose file is absent, a look
+    for b in good["bars"]:      # a bar with an unwritten decider does not run today
+        if any(d not in runs for d in b["decides"]):
+            assert by[b["id"]]["every_decider_runnable_today"] is False, b["id"]
     # a failing offline test is not runnable today
     bad = {b["id"]: b for b in ns["finish"](failed)["bars"]}
     assert bad["inv_legacy_strip"]["every_decider_runnable_today"] is False

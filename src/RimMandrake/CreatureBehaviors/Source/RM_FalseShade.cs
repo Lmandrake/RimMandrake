@@ -1,4 +1,8 @@
+using System;
 using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -180,6 +184,57 @@ namespace RimMandrake.CreatureBehaviors
         {
             base.PostDeSpawn(map, mode);
             map.GetComponent<RM_MapComponent_FalseShade>()?.UnregisterDecoy(parent);
+        }
+    }
+
+    /// <summary>DirectSun 0.1.0 (RIMMANDRAKE_SWITCH_OFF_DECOY_TARP_UNTIL_NEXT_VERSION): while decoyShadeEnabled is off (as
+    /// shipped) a building that carries RM_CompDecoyShade is not in the build menu. Designator_Build.Visible is read each
+    /// time the menu is drawn, so the row acts at once on a loaded game.</summary>
+    [StaticConstructorOnStartup]
+    public static class RM_DecoyTarpBuildMenu
+    {
+        static RM_DecoyTarpBuildMenu()
+        {
+            try
+            {
+                MethodInfo target = AccessTools.PropertyGetter(typeof(Designator_Build), nameof(Designator_Build.Visible));
+                if (target == null)
+                {
+                    Log.Warning("[RM CreatureBehaviors] decoy tarp: Designator_Build.Visible not found; the tarp stays in the build menu.");
+                    return;
+                }
+                new Harmony("mandrake.rm.creaturebehaviors.decoytarp").Patch(target,
+                    postfix: new HarmonyMethod(typeof(RM_DecoyTarpBuildMenu), nameof(Postfix_Visible)));
+            }
+            catch (Exception e)
+            {
+                Log.Error("[RM CreatureBehaviors] decoy tarp: the build-menu patch failed; the tarp stays in the build menu: " + e);
+            }
+        }
+
+        public static void Postfix_Visible(Designator_Build __instance, ref bool __result)
+        {
+            if (__result && !RM_CreatureBehaviorsSettings.decoyShadeEnabled && IsDecoy(__instance?.PlacingDef as ThingDef))
+            {
+                __result = false;
+            }
+        }
+
+        /// <summary>True for a def whose comps hold RM_CompDecoyShade (the decoy tarp, and any later decoy).</summary>
+        public static bool IsDecoy(ThingDef def)
+        {
+            if (def?.comps == null)
+            {
+                return false;
+            }
+            for (int i = 0; i < def.comps.Count; i++)
+            {
+                if (def.comps[i]?.compClass == typeof(RM_CompDecoyShade))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
     }
 }

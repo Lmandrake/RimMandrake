@@ -1,0 +1,67 @@
+{
+ "C_cast_length": {
+  "at": "2026-12-06T06:10:49Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"direct sun: a shadow is h / tan E long; none beside a wall at E 85, about 4 h at E 14\"",
+  "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
+  "last": "62/67 passed",
+  "patch": "--- a/src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs\n+++ b/src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs\n@@ -298,7 +298,7 @@\n                 return 0f;\n             }\n             double e = Math.Max(0.5, Math.Min(90.0, elevationDeg)) * Math.PI / 180.0;\n-            return (float)(Math.Cos(e) / Math.Sin(e));\n+            return (float)(2.0 * Math.Cos(e) / Math.Sin(e));\n         }\n \n         /// <summary>Sand glare: exposure on open natural sand never drops\n",
+  "patch_files": [
+   "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs"
+  ],
+  "patch_sha": "5a393eaa48695460",
+  "rc": 1,
+  "test_blob": "d6876b95d92e034b16caa2f1c52bf4c129ef7af4"
+ },
+ "C_no_biome_input": {
+  "at": "2026-12-06T06:11:30Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"direct sun: the model takes no biome input (same E, same offset and shade in every biome)\"",
+  "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
+  "last": "66/67 passed",
+  "patch": "--- a/src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs\n+++ b/src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs\n@@ -60,6 +60,7 @@\n \n     public static class RM_SunHeatMath\n     {\n+        public static float biomeSunScale = 1f;\n         /// <summary>A PathGridJob custom cost at or above this makes the cell\n         /// impassable (decompiled 1.6 PathGridJob: custom[index] >= 10000).\n         /// Sun cost is always kept well under it.</summary>\n",
+  "patch_files": [
+   "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs"
+  ],
+  "patch_sha": "2e4d8b8259134174",
+  "rc": 1,
+  "test_blob": "d6876b95d92e034b16caa2f1c52bf4c129ef7af4"
+ },
+ "C_no_condition_lengthens": {
+  "at": "2026-12-06T06:10:11Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"C_no_condition_lengthens\"",
+  "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
+  "last": "65/67 passed",
+  "patch": "--- a/src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs\n+++ b/src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs\n@@ -398,7 +398,7 @@\n         public static bool shadeGridEnabled = true;\n         // DirectSun 0.1.0 (RIMMANDRAKE_SWITCH_OFF_SMOKE_HAZE_SHADOWS_STAY_GEOMETRY): off as shipped until it is ruled on; the\n         // haze lengthened every cast shadow by a condition, against 'shade is a pure function of geometry'.\n-        public static bool smokeHazeEffectsEnabled = false;\n+        public static bool smokeHazeEffectsEnabled = true;\n         public static bool shadeSeekingWanderEnabled = true;\n         public static bool heatDrivenBurstEnabled = true;\n         public static float heatDrivenBurstDecayMultiplier = 1f;\n",
+  "patch_files": [
+   "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs"
+  ],
+  "patch_sha": "c89876ad7bcbbdea",
+  "rc": 1,
+  "test_blob": "d6876b95d92e034b16caa2f1c52bf4c129ef7af4"
+ },
+ "C_settings_defaults": {
+  "at": "2026-12-06T06:09:50Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"C_settings_defaults\"",
+  "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
+  "last": "66/67 passed",
+  "patch": "--- a/src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs\n+++ b/src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs\n@@ -482,7 +482,7 @@\n         public static bool shadeTentEnabled = true;\n         // DirectSun 0.1.0 (RIMMANDRAKE_SWITCH_OFF_DECOY_TARP_UNTIL_NEXT_VERSION): next version, off as shipped; off, the\n         // tarp is out of the build menu (RM_DecoyTarpBuildMenu) and no shade-seeker reads a decoy.\n-        public static bool decoyShadeEnabled = false;\n+        public static bool decoyShadeEnabled = true;\n         // SHIP_TOW_LINE_1: the salvage winch (RM_CompSalvageWinch). PROVISIONAL numbers.\n         // VERMIN_EAT_BREEDING_FOOD_1: a food-gated breeder eats the pile it breeds on, and food it cannot walk to does not count. PROVISIONAL.\n         public static bool verminBreedingEatsFood = true;\n",
+  "patch_files": [
+   "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs"
+  ],
+  "patch_sha": "21335c86c6652cb7",
+  "rc": 1,
+  "test_blob": "d6876b95d92e034b16caa2f1c52bf4c129ef7af4"
+ },
+ "T_SUN_HEAT": {
+  "at": "2026-12-06T06:11:10Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py",
+  "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
+  "last": "62/67 passed",
+  "patch": "--- a/src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs\n+++ b/src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs\n@@ -298,7 +298,7 @@\n                 return 0f;\n             }\n             double e = Math.Max(0.5, Math.Min(90.0, elevationDeg)) * Math.PI / 180.0;\n-            return (float)(Math.Cos(e) / Math.Sin(e));\n+            return (float)(2.0 * Math.Cos(e) / Math.Sin(e));\n         }\n \n         /// <summary>Sand glare: exposure on open natural sand never drops\n",
+  "patch_files": [
+   "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs"
+  ],
+  "patch_sha": "5a393eaa48695460",
+  "rc": 1,
+  "test_blob": "d6876b95d92e034b16caa2f1c52bf4c129ef7af4"
+ }
+}

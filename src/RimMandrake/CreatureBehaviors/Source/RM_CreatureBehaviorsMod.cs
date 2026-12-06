@@ -278,13 +278,17 @@ namespace RimMandrake.CreatureBehaviors
     //      overlay toggle in the play-settings row, and the readout line.
     //      sunPathingEnabled / sunPathCostMultiplier — undrafted pawns
     //      route shade-to-shade. sunLoadBarEnabled — the inspect bar.
+    //      mountainShadeEnabled — DirectSun 0.1.0: a mountain casts its band
+    //      down-sun (acts at the grid's next rebuild). shadeTakesLightEnabled —
+    //      a shaded plant or panel gets less light. Both plain on/off, default on.
     //  40. Shade gear (SHADE_GEAR_FAMILY_1, RM_ShadeGear.cs) — one toggle
     //      per piece: parasolShadeEnabled / shadeTentEnabled /
     //      sunShieldEnabled (the standing lee casters: the Long Shade mast, a
     //      giant's skeleton). Off: that piece casts no shade into the grid
     //      and is ordinary gear (still craftable, still wearable/buildable).
     //      decoyShadeEnabled — RM_DecoyShadeTarp (DECOY_SHADE_TARP_1,
-    //      RM_CompDecoyShade): reads as shade to seekers, cools no one.
+    //      RM_CompDecoyShade): reads as shade to seekers, cools no one. Off
+    //      as shipped (next version); off, the tarp is out of the build menu.
     //  41. Shade hopping (SOLAR_HEAT_EXPOSURE_1 §5/§6, RM_ShadeHop.cs) —
     //      maps under Direct Sun only. shadeHopEnabled — wild animals rest in shade, pause at
     //      its edge and sprint to the next patch instead of ambling in the
@@ -392,7 +396,9 @@ namespace RimMandrake.CreatureBehaviors
         public static float soulchimeShardArmorRateMultiplier = 1f;
         public static bool soulchimeTameSootheEnabled = true;
         public static bool shadeGridEnabled = true;
-        public static bool smokeHazeEffectsEnabled = true;
+        // DirectSun 0.1.0 (RIMMANDRAKE_SWITCH_OFF_SMOKE_HAZE_SHADOWS_STAY_GEOMETRY): off as shipped until it is ruled on; the
+        // haze lengthened every cast shadow by a condition, against 'shade is a pure function of geometry'.
+        public static bool smokeHazeEffectsEnabled = false;
         public static bool shadeSeekingWanderEnabled = true;
         public static bool heatDrivenBurstEnabled = true;
         public static float heatDrivenBurstDecayMultiplier = 1f;
@@ -457,6 +463,11 @@ namespace RimMandrake.CreatureBehaviors
         public static float directSunZenithC = RM_DirectSun.ZenithDefaultC;
         public static bool directSunWeatherDims = true;
         public static bool directionalShadeEnabled = true;
+        // DirectSun 0.1.0 rule R_new_rows: two plain on/off rows, default on, no biome in them. The mountain layer
+        // (bundle_0_1_0.md step 4) reads mountainShadeEnabled at its next rebuild; the light share (step 5) reads
+        // shadeTakesLightEnabled.
+        public static bool mountainShadeEnabled = true;
+        public static bool shadeTakesLightEnabled = true;
         // TREE_SHADE_BUILD_CROWNS_ON_STILTS: tree crowns cast shade by the sun's geometry, and the shade is shown.
         public static bool treeCanopyShadeEnabled = true;
         public static float canopyShadeStrength = 1f;
@@ -469,7 +480,9 @@ namespace RimMandrake.CreatureBehaviors
         public static bool sunLoadBarEnabled = true;
         public static bool parasolShadeEnabled = true;
         public static bool shadeTentEnabled = true;
-        public static bool decoyShadeEnabled = true;
+        // DirectSun 0.1.0 (RIMMANDRAKE_SWITCH_OFF_DECOY_TARP_UNTIL_NEXT_VERSION): next version, off as shipped; off, the
+        // tarp is out of the build menu (RM_DecoyTarpBuildMenu) and no shade-seeker reads a decoy.
+        public static bool decoyShadeEnabled = false;
         // SHIP_TOW_LINE_1: the salvage winch (RM_CompSalvageWinch). PROVISIONAL numbers.
         // VERMIN_EAT_BREEDING_FOOD_1: a food-gated breeder eats the pile it breeds on, and food it cannot walk to does not count. PROVISIONAL.
         public static bool verminBreedingEatsFood = true;
@@ -643,7 +656,7 @@ namespace RimMandrake.CreatureBehaviors
             Scribe_Values.Look(ref soulchimeShardArmorRateMultiplier, "soulchimeShardArmorRateMultiplier", 1f);
             Scribe_Values.Look(ref soulchimeTameSootheEnabled, "soulchimeTameSootheEnabled", true);
             Scribe_Values.Look(ref shadeGridEnabled, "shadeGridEnabled", true);
-            Scribe_Values.Look(ref smokeHazeEffectsEnabled, "smokeHazeEffectsEnabled", true);
+            Scribe_Values.Look(ref smokeHazeEffectsEnabled, "smokeHazeEffectsEnabled", false);
             Scribe_Values.Look(ref shadeSeekingWanderEnabled, "shadeSeekingWanderEnabled", true);
             Scribe_Values.Look(ref heatDrivenBurstEnabled, "heatDrivenBurstEnabled", true);
             Scribe_Values.Look(ref heatDrivenBurstDecayMultiplier, "heatDrivenBurstDecayMultiplier", 1f);
@@ -701,6 +714,8 @@ namespace RimMandrake.CreatureBehaviors
             Scribe_Values.Look(ref directSunZenithC, "directSunZenithC", RM_DirectSun.ZenithDefaultC);
             Scribe_Values.Look(ref directSunWeatherDims, "directSunWeatherDims", true);
             Scribe_Values.Look(ref directionalShadeEnabled, "directionalShadeEnabled", true);
+            Scribe_Values.Look(ref mountainShadeEnabled, "mountainShadeEnabled", true);
+            Scribe_Values.Look(ref shadeTakesLightEnabled, "shadeTakesLightEnabled", true);
             Scribe_Values.Look(ref treeCanopyShadeEnabled, "treeCanopyShadeEnabled", true);
             Scribe_Values.Look(ref canopyShadeStrength, "canopyShadeStrength", 1f);
             Scribe_Values.Look(ref shadeOverlayButton, "shadeOverlayButton", true);
@@ -711,7 +726,7 @@ namespace RimMandrake.CreatureBehaviors
             Scribe_Values.Look(ref sunLoadBarEnabled, "sunLoadBarEnabled", true);
             Scribe_Values.Look(ref parasolShadeEnabled, "parasolShadeEnabled", true);
             Scribe_Values.Look(ref shadeTentEnabled, "shadeTentEnabled", true);
-            Scribe_Values.Look(ref decoyShadeEnabled, "decoyShadeEnabled", true);
+            Scribe_Values.Look(ref decoyShadeEnabled, "decoyShadeEnabled", false);
             Scribe_Values.Look(ref verminBreedingEatsFood, "verminBreedingEatsFood", true);
             Scribe_Values.Look(ref verminLitterFoodUnits, "verminLitterFoodUnits", 3);
             Scribe_Values.Look(ref salvageWinchEnabled, "salvageWinchEnabled", true);
@@ -883,9 +898,10 @@ namespace RimMandrake.CreatureBehaviors
                 list.CheckboxLabeled("Shade grid", ref shadeGridEnabled,
                     "The per-cell shade grid stops computing entirely; every shade-reading behavior "
                   + "below acts as if the whole map were in full sun.");
-                list.CheckboxLabeled("Smoke-haze shade effects", ref smokeHazeEffectsEnabled,
-                    "A smoke-haze weather condition (Long Shade) stops lengthening cast shadows and muffling "
-                  + "the heat bed; the condition itself still runs.");
+                list.CheckboxLabeled("Smoke-haze shade effects (off until it is ruled on)", ref smokeHazeEffectsEnabled,
+                    "Off as shipped, until it is ruled on: shade is the sun's geometry alone. On: a smoke-haze weather "
+                  + "condition (Long Shade) lengthens cast shadows and muffles the heat bed. Off: neither; the condition "
+                  + "itself still runs.");
                 list.CheckboxLabeled("Shade-seeking wander", ref shadeSeekingWanderEnabled,
                     "A shade-wander-tagged animal stops steering its idle wandering toward shaded cells.");
                 list.CheckboxLabeled("Heat-driven burst/retreat hediff", ref heatDrivenBurstEnabled,
@@ -1131,7 +1147,7 @@ namespace RimMandrake.CreatureBehaviors
                   + "creatures hostile to them, so wild prey is ignored.");
                 list.GapLine();
             }
-            if (Group(list, "Direct Sun", new[] { "sunHeatEnabled", "sunHeatStrength", "directSunZenithC", "directSunWeatherDims", "directionalShadeEnabled", "treeCanopyShadeEnabled", "canopyShadeStrength", "shadeOverlayButton", "canopyGroundTint", "renderedCrownShadows", "sunPathingEnabled", "sunPathCostMultiplier", "sunLoadBarEnabled", "shadeHopEnabled", "shadeHopRangeMultiplier", "dashRingEnabled", "heatSoundscapeEnabled", "heatSoundscapeVolume", "creatureHeatSoundsEnabled", "sandGlareEnabled", "sandGlareStrength", "glareBlindEnabled", "glareBlindRateMultiplier", "mirageEnabled", "mirageBreakChanceMultiplier" }, new[] { "SunHeat", "DirectSun", "SunDash", "HeatSoundscape", "GlareProtection", "Footfalls" }, RimMandrake.Shared.SettingScope.NextPulse))
+            if (Group(list, "Direct Sun", new[] { "sunHeatEnabled", "sunHeatStrength", "directSunZenithC", "directSunWeatherDims", "directionalShadeEnabled", "mountainShadeEnabled", "shadeTakesLightEnabled", "treeCanopyShadeEnabled", "canopyShadeStrength", "shadeOverlayButton", "canopyGroundTint", "renderedCrownShadows", "sunPathingEnabled", "sunPathCostMultiplier", "sunLoadBarEnabled", "shadeHopEnabled", "shadeHopRangeMultiplier", "dashRingEnabled", "heatSoundscapeEnabled", "heatSoundscapeVolume", "creatureHeatSoundsEnabled", "sandGlareEnabled", "sandGlareStrength", "glareBlindEnabled", "glareBlindRateMultiplier", "mirageEnabled", "mirageBreakChanceMultiplier" }, new[] { "SunHeat", "DirectSun", "SunDash", "HeatSoundscape", "GlareProtection", "Footfalls" }, RimMandrake.Shared.SettingScope.NextPulse))
             {
                 list.Label("Direct Sun — the same on every sunlit map: the higher the sun stands, the hotter it is, "
                          + "and the shorter the shadows. A roof or a parasol always protects.");
@@ -1179,6 +1195,14 @@ namespace RimMandrake.CreatureBehaviors
                         "On: every rock, wall and big tree throws its shadow along the sun, longer the lower "
                       + "the sun is — the shade you see is the shade that counts. Off: shade is a small ring "
                       + "around each object instead.");
+                    list.CheckboxLabeled("  Mountains cast long shadows", ref mountainShadeEnabled,
+                        "On: a mountain throws its shadow down-sun as tall as it is deep, so a great massif shades far "
+                      + "across the open ground beside it. On a loaded map this acts at the shade's next rebuild "
+                      + "(within about half a minute of play). Off: a mountain shades only under its own roof; the walls' "
+                      + "and trees' shadows are as before.");
+                    list.CheckboxLabeled("  Shade takes light from plants and solar panels", ref shadeTakesLightEnabled,
+                        "On: a plant or a solar panel in shade gets less of the sun's light, by the same shade that cools "
+                      + "a colonist, so crops in a wall's lee grow slower. Off: shade takes no light; it still cools.");
                     list.CheckboxLabeled("  Walk shade to shade", ref sunPathingEnabled,
                         "On: creatures and colonists (unless drafted) prefer routes through shade, even if longer.");
                     list.Label("  How much they avoid the sun: " + sunPathCostMultiplier.ToStringPercent());
@@ -1254,9 +1278,10 @@ namespace RimMandrake.CreatureBehaviors
                 list.CheckboxLabeled("Shade tents cast shade", ref shadeTentEnabled,
                     "On: a pitched shade tent is a quick roof: the ground under it is shaded at any height of the "
                     + "sun. Off: it casts no shade.");
-                list.CheckboxLabeled("Decoy shade tarps fool shade-seekers", ref decoyShadeEnabled,
-                    "On: a decoy shade tarp reads as shade to animals looking for shade (mirrak hide is the most "
-                    + "convincing) though it cools no one. Off: it is an ordinary awning and fools nothing.");
+                list.CheckboxLabeled("Decoy shade tarps fool shade-seekers (next version)", ref decoyShadeEnabled,
+                    "Off as shipped: the decoy tarp belongs to the next version. On: the tarp is in the build menu and "
+                    + "reads as shade to animals looking for shade (mirrak hide is the most convincing) though it cools "
+                    + "no one. Off: it is not in the build menu, and a tarp already built fools nothing.");
                 list.CheckboxLabeled("Breeding vermin eat what they breed on", ref verminBreedingEatsFood,
                     "On: a breeder that needs a food pile (the greatbole grubs and their fruit) uses some of it up with every litter, and "
                   + "food it cannot walk to (behind a wall or a shut-off door) does not count. Clear the food and the infestation starves. "

@@ -48,7 +48,9 @@
     "src/RimMandrake/CreatureBehaviors/Defs/JobDefs/RM_JobDefs.xml",
     "src/RimMandrake/CreatureBehaviors/Patches/RM_TreeCrowns_Giants.xml",
     "src/RimMandrake/CreatureBehaviors/Patches/RM_DirectSun_WeatherSun.xml",
-    "src/RimMandrake/CreatureBehaviors/Patches/RM_DirectSun_LegacyFields.xml"
+    "src/RimMandrake/CreatureBehaviors/Patches/RM_DirectSun_LegacyFields.xml",
+    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+    "src/RimMandrake/CreatureBehaviors/selftest_live_direct_sun_scenes.py"
    ]
   },
   {

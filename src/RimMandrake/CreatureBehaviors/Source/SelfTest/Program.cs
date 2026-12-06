@@ -1316,6 +1316,84 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 Assert(SameGrid(a, c), "a rebuild in another order differs (a loaded save iterates its things in its own order)");
             });
 
+            // DirectSun 0.1.0 (design/concepts/DirectSun/version/bundle_0_1_0.md step 2; tree.json checks
+            // C_settings_defaults and C_no_condition_lengthens). Read from the shipped settings file: its field
+            // initialisers ARE the shipped behaviour (RM_CreatureBehaviorsSettings.SnapshotDefaults reads them for every
+            // Reset), so each row's Scribe default must say the same, or a player who never touched the row loads
+            // another value than a fresh install runs.
+            Case("C_settings_defaults", () =>
+            {
+                string src = ReadShipped("CreatureBehaviors", "Source", "RM_CreatureBehaviorsMod.cs");
+                List<string> rows = GroupNames(src, "Direct Sun");
+                Assert(rows.Count > 0, "no settings group titled \"Direct Sun\"");
+                // rule R_new_rows: two plain on/off rows, default on, in the Direct Sun group
+                foreach (string nw in new[] { "mountainShadeEnabled", "shadeTakesLightEnabled" })
+                {
+                    Assert(rows.Contains(nw), "the Direct Sun group lists no row " + nw + " (rule R_new_rows)");
+                }
+                // Direct Sun's rows outside its group: the shade gear (plan.md structure) and the shade grid's switches
+                foreach (string other in new[] { "parasolShadeEnabled", "shadeTentEnabled", "decoyShadeEnabled", "sunShieldEnabled",
+                                                 "shadeGridEnabled", "smokeHazeEffectsEnabled", "movingShadeEnabled" })
+                {
+                    if (!rows.Contains(other)) rows.Add(other);
+                }
+                foreach (string f in rows)
+                {
+                    string init = FieldInit(src, f), scribe = ScribeDefault(src, f);
+                    Assert(init != null, f + ": no public static field with an initialiser");
+                    Assert(scribe != null, f + ": not saved under its own key (no Scribe_Values.Look(ref " + f + ", \"" + f + "\", ...))");
+                    Assert(init == scribe, f + ": the field ships " + init + " but a save without the row loads " + scribe);
+                    Assert(HasWidget(src, f), f + ": no row on the settings screen (no checkbox or slider writes it)");
+                }
+                Assert(FieldInit(src, "decoyShadeEnabled") == "false", "the decoy tarp ships on (next version: off as shipped)");
+                Assert(FieldInit(src, "smokeHazeEffectsEnabled") == "false", "the smoke haze ships on (off until it is ruled on)");
+                Assert(FieldInit(src, "mountainShadeEnabled") == "true", "mountain shade ships off (R_new_rows: default on)");
+                Assert(FieldInit(src, "shadeTakesLightEnabled") == "true", "shade taking light ships off (R_new_rows: default on)");
+                Assert(RowText(src, "decoyShadeEnabled").Contains("(next version)"), "the decoy row's label does not say next version");
+                Assert(RowText(src, "smokeHazeEffectsEnabled").Contains("until it is ruled on"),
+                       "the smoke-haze row's label does not say it is off until it is ruled on");
+                Assert(RowText(src, "mountainShadeEnabled").Contains("next rebuild"),
+                       "the mountain row does not say it acts on a loaded map at its next rebuild (R_new_rows)");
+                Console.WriteLine("  C_settings_defaults READ: " + rows.Count + " Direct Sun rows, field = Scribe default and a screen row each");
+            });
+
+            Case("C_no_condition_lengthens", () =>
+            {
+                string mod = ReadShipped("CreatureBehaviors", "Source", "RM_CreatureBehaviorsMod.cs");
+                string haze = ReadShipped("CreatureBehaviors", "Source", "RM_ShadeHaze.cs");
+                string grid = ReadShipped("CreatureBehaviors", "Source", "RM_MapComponent_ShadeGrid.cs");
+                Assert(FieldInit(mod, "smokeHazeEffectsEnabled") == "false" && ScribeDefault(mod, "smokeHazeEffectsEnabled") == "false",
+                       "smokeHazeEffectsEnabled is not off as shipped (field and Scribe default)");
+                Assert(System.Text.RegularExpressions.Regex.IsMatch(haze,
+                       @"if \(map == null \|\| !RM_CreatureBehaviorsSettings\.smokeHazeEffectsEnabled\)\s*\{\s*return 1f;"),
+                       "RM_ShadeHaze does not read 1 when smokeHazeEffectsEnabled is off");
+                // every write of the length per height: the geometry, or the haze factor (1 at the shipped default)
+                int writes = 0;
+                foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(grid,
+                         @"\bsunLengthPerHeight\s*([*/+-]?=)(?!=)\s*([^;]+);"))
+                {
+                    string w = m.Groups[1].Value + " " + m.Groups[2].Value.Trim();
+                    Assert(w == "= RM_SunHeatMath.ShadowLengthPerHeight(sunElevationDeg)" || w == "*= lastHazeFactor",
+                           "the shadow length per height is written by something other than the sun's height: sunLengthPerHeight " + w);
+                    writes++;
+                }
+                Assert(writes > 0, "no write of sunLengthPerHeight found in RM_MapComponent_ShadeGrid.cs (renamed? read the file)");
+                foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(grid,
+                         @"\blastHazeFactor\s*=(?!=)\s*([^;]+);"))
+                {
+                    string v = m.Groups[1].Value.Trim();
+                    Assert(v == "RM_ShadeHaze.ShadowLengthFactor(map)" || v == "1f", "lastHazeFactor is set from " + v);
+                }
+                // the geometry itself: cot E, from the shipped function
+                foreach (float e in new[] { 1f, 5f, 14f, 30f, 45f, 60f, 85f, 89f })
+                {
+                    double cot = 1.0 / Math.Tan(e * Math.PI / 180.0);
+                    Assert(Math.Abs(RM_SunHeatMath.ShadowLengthPerHeight(e) - cot) < 1e-3 * Math.Max(1.0, cot),
+                           "ShadowLengthPerHeight(" + e + ") = " + RM_SunHeatMath.ShadowLengthPerHeight(e) + ", cot E = " + cot);
+                }
+                Console.WriteLine("  C_no_condition_lengthens READ: " + writes + " writes of the length per height, each the geometry or the haze factor (off as shipped)");
+            });
+
             foreach (string p in Pass) Console.WriteLine("PASS " + p);
             foreach (string f in Fail) Console.WriteLine("FAIL " + f);
             Console.WriteLine(Pass.Count + "/" + (Pass.Count + Fail.Count) + " passed");
@@ -1450,6 +1528,72 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
         {
             float ex = withGear ? ExposureUnderGear(g, stuffBonus) : RM_SunHeatMath.Exposure(true, 0f, 0f);
             return OutdoorC + RM_DirectSun.FeltOffsetC(ex, RM_SunHeatMath.DirectSunOffsetC(55f, e), 1f, 1f);
+        }
+
+        // ── C_settings_defaults / C_no_condition_lengthens: reads of the shipped settings source ──
+
+        private static string ReadShipped(params string[] parts)
+        {
+            string p = FindModsRoot();
+            foreach (string s in parts) p = System.IO.Path.Combine(p, s);
+            return System.IO.File.ReadAllText(p);
+        }
+
+        /// <summary>The field names a `Group(list, "title", new[] { ... }` call lists.</summary>
+        private static List<string> GroupNames(string src, string title)
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(src,
+                "Group\\(list, \"" + System.Text.RegularExpressions.Regex.Escape(title) + "\", new\\[\\] \\{([^}]*)\\}");
+            var o = new List<string>();
+            if (!m.Success) return o;
+            foreach (System.Text.RegularExpressions.Match n in System.Text.RegularExpressions.Regex.Matches(m.Groups[1].Value, "\"(\\w+)\""))
+                o.Add(n.Groups[1].Value);
+            return o;
+        }
+
+        private static string Norm(string v)
+        {
+            return v == null ? null : System.Text.RegularExpressions.Regex.Replace(v.Trim(), "\\s+", " ");
+        }
+
+        private static string FieldInit(string src, string f)
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(src, "public static (?:bool|float|int) " + f + "\\s*=\\s*([^;]+);");
+            return m.Success ? Norm(m.Groups[1].Value) : null;
+        }
+
+        private static string ScribeDefault(string src, string f)
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(src, "Scribe_Values\\.Look\\(ref " + f + ", \"" + f + "\", ([^;]+)\\);");
+            return m.Success ? Norm(m.Groups[1].Value) : null;
+        }
+
+        private static bool HasWidget(string src, string f)
+        {
+            return System.Text.RegularExpressions.Regex.IsMatch(src, "CheckboxLabeled\\([^;]*ref " + f + "\\b")
+                || System.Text.RegularExpressions.Regex.IsMatch(src, "\\b" + f + " = [^;]*Slider\\(" + f + "\\b");
+        }
+
+        /// <summary>The label and tooltip literals of the CheckboxLabeled call that writes `f`, joined.</summary>
+        private static string RowText(string src, string f)
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(src, "CheckboxLabeled\\(([^;]*?)ref " + f + "\\b");
+            if (!m.Success) return "";
+            // the call ends at the first `;` outside a string literal (a tooltip may hold a `;`)
+            int i = m.Index + m.Length;
+            bool inStr = false;
+            for (; i < src.Length; i++)
+            {
+                char c = src[i];
+                if (inStr && c == '\\') { i++; continue; }
+                if (c == '"') inStr = !inStr;
+                else if (!inStr && c == ';') break;
+            }
+            string call = m.Groups[1].Value + src.Substring(m.Index + m.Length, i - m.Index - m.Length);
+            var sb = new System.Text.StringBuilder();
+            foreach (System.Text.RegularExpressions.Match l in System.Text.RegularExpressions.Regex.Matches(call, "\"((?:[^\"\\\\]|\\\\.)*)\""))
+                sb.Append(l.Groups[1].Value);
+            return sb.ToString();
         }
 
         private static string FindModsRoot()

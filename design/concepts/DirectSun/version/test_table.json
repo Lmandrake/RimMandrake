@@ -1,7 +1,7 @@
 {
  "mod": "DirectSun",
  "version": "0.1.0",
- "made": "2026-12-06T05:40:22Z",
+ "made": "2026-12-06T06:21:58Z",
  "made_by": "design/concepts/DirectSun/version/make_test_table.py (no model)",
  "stages": {
   "4-5": "offline",
@@ -49,9 +49,9 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 9.9,
-    "last": "65/65 passed",
-    "at": "2026-12-06T05:39:43Z",
+    "seconds": 7.8,
+    "last": "67/67 passed",
+    "at": "2026-12-06T06:21:30Z",
     "result": "PASS"
    }
   },
@@ -80,9 +80,9 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 22.2,
+    "seconds": 16.8,
     "last": "ALL PASS",
-    "at": "2026-12-06T05:40:05Z",
+    "at": "2026-12-06T06:21:47Z",
     "result": "PASS"
    }
   },
@@ -113,9 +113,9 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.2,
+    "seconds": 0.1,
     "last": "PASS selftest_planet_fixed_sun: 72/72",
-    "at": "2026-12-06T05:40:06Z",
+    "at": "2026-12-06T06:21:47Z",
     "result": "PASS"
    }
   },
@@ -146,9 +146,9 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 15.3,
+    "seconds": 10.6,
     "last": "ALL PASS",
-    "at": "2026-12-06T05:40:21Z",
+    "at": "2026-12-06T06:21:58Z",
     "result": "PASS"
    }
   },
@@ -170,9 +170,9 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.6,
+    "seconds": 0.3,
     "last": "RESULT PASS (0 fail)",
-    "at": "2026-12-06T05:40:22Z",
+    "at": "2026-12-06T06:21:58Z",
     "result": "PASS"
    }
   },
@@ -201,9 +201,9 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 9.9,
-    "last": "65/65 passed",
-    "at": "2026-12-06T05:40:22Z",
+    "seconds": 7.8,
+    "last": "67/67 passed",
+    "at": "2026-12-06T06:21:58Z",
     "result": "PASS"
    }
   },
@@ -232,9 +232,9 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 9.9,
-    "last": "65/65 passed",
-    "at": "2026-12-06T05:40:22Z",
+    "seconds": 7.8,
+    "last": "67/67 passed",
+    "at": "2026-12-06T06:21:58Z",
     "result": "PASS"
    }
   },
@@ -354,13 +354,16 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHaze.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_FalseShade.cs"
    ],
-   "new": true,
+   "new": false,
    "item": null,
-   "owed_by": "bundle_0_1_0.md step 2",
+   "owed_by": null,
    "runs_today": {
-    "ran": false,
-    "result": "NOT WRITTEN",
-    "why": "not written yet: owed to the offline build (bundle_0_1_0.md step 2)"
+    "ran": true,
+    "rc": 0,
+    "seconds": 7.8,
+    "last": "67/67 passed",
+    "at": "2026-12-06T06:21:58Z",
+    "result": "PASS"
    }
   },
   "C_settings_defaults": {
@@ -384,13 +387,16 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHaze.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_FalseShade.cs"
    ],
-   "new": true,
+   "new": false,
    "item": null,
-   "owed_by": "bundle_0_1_0.md step 2",
+   "owed_by": null,
    "runs_today": {
-    "ran": false,
-    "result": "NOT WRITTEN",
-    "why": "not written yet: owed to the offline build (bundle_0_1_0.md step 2)"
+    "ran": true,
+    "rc": 0,
+    "seconds": 7.8,
+    "last": "67/67 passed",
+    "at": "2026-12-06T06:21:58Z",
+    "result": "PASS"
    }
   },
   "C_tick_cost": {
@@ -412,7 +418,7 @@
     "src/RimMandrake/SolarMirrors/Source/RM_InsolationPatch.cs",
     "src/RimMandrake/SolarMirrors/Source/RM_MapComponent_MirrorLight.cs"
    ],
-   "new": true,
+   "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
    "entry_written": false,
    "why_game": "the tick cost of a map component is read by jawa/map_comp_timing on a loaded map; no offline clock measures the game's own ticks",
@@ -446,7 +452,7 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs"
    ],
-   "new": true,
+   "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
    "entry_written": false,
    "hold": "immediate",
@@ -524,15 +530,15 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeOverlay.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_Gizmo_SunLoad.cs"
    ],
-   "new": true,
+   "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
-   "entry_written": false,
+   "entry_written": true,
    "hold": "immediate",
    "why_game": "The felt offset reaches vanilla Heatstroke through a patch on a live pawn, and the parasol is worn apparel; only a loaded game holds a pawn wearing it under a real roof grid.",
    "cheaper_why": "The felt offset reaches vanilla Heatstroke through a patch on a live pawn, and the parasol is worn apparel; only a loaded game holds a pawn wearing it under a real roof grid.",
    "runs_today": {
     "ran": false,
-    "entry_written": false,
+    "entry_written": true,
     "why": "Stage 6 game test; today only its file and entry are looked for"
    }
   },
@@ -564,7 +570,7 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_JobGiver_WanderInShadeGrid.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_JobGiver_SeekShade.cs"
    ],
-   "new": true,
+   "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
    "entry_written": false,
    "hold": "immediate",
@@ -599,7 +605,7 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs"
    ],
-   "new": true,
+   "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
    "entry_written": false,
    "hold": "immediate",
@@ -679,15 +685,15 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs"
    ],
-   "new": true,
+   "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
-   "entry_written": false,
+   "entry_written": true,
    "hold": "immediate",
    "why_game": "A crown's size follows the tree's drawn size at its growth in the loaded game, and the forest share needs a generated forest.",
    "cheaper_why": "A crown's size follows the tree's drawn size at its growth in the loaded game, and the forest share needs a generated forest.",
    "runs_today": {
     "ran": false,
-    "entry_written": false,
+    "entry_written": true,
     "why": "Stage 6 game test; today only its file and entry are looked for"
    }
   },
@@ -713,7 +719,7 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeOverlay.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_Gizmo_SunLoad.cs"
    ],
-   "new": true,
+   "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
    "entry_written": false,
    "hold": "immediate",
@@ -750,7 +756,7 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeOverlay.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_Gizmo_SunLoad.cs"
    ],
-   "new": true,
+   "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
    "entry_written": false,
    "hold": "immediate",
@@ -793,7 +799,7 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_PinnedSun.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_PinnedSunPatches.cs"
    ],
-   "new": true,
+   "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
    "entry_written": false,
    "hold": "immediate",
@@ -839,7 +845,7 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_PinnedSun.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_PinnedSunPatches.cs"
    ],
-   "new": true,
+   "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
    "entry_written": false,
    "hold": "immediate",
@@ -873,7 +879,7 @@
     "src/RimMandrake/SolarMirrors/Source/RM_InsolationPatch.cs",
     "src/RimMandrake/SolarMirrors/Source/RM_MapComponent_MirrorLight.cs"
    ],
-   "new": true,
+   "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
    "entry_written": false,
    "hold": "immediate",
@@ -918,7 +924,7 @@
     "src/RimMandrake/SolarMirrors/Source/RM_InsolationPatch.cs",
     "src/RimMandrake/SolarMirrors/Source/RM_MapComponent_MirrorLight.cs"
    ],
-   "new": true,
+   "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
    "entry_written": false,
    "hold": "immediate",
@@ -959,15 +965,15 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_JobGiver_WanderInShadeGrid.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_JobGiver_SeekShade.cs"
    ],
-   "new": true,
+   "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
-   "entry_written": false,
+   "entry_written": true,
    "hold": "immediate",
    "why_game": "An animal's choice of job over many ticks on a live map, against a live shade grid.",
    "cheaper_why": "An animal's choice of job over many ticks on a live map, against a live shade grid.",
    "runs_today": {
     "ran": false,
-    "entry_written": false,
+    "entry_written": true,
     "why": "Stage 6 game test; today only its file and entry are looked for"
    }
   },
@@ -994,15 +1000,15 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_JobGiver_WanderInShadeGrid.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_JobGiver_SeekShade.cs"
    ],
-   "new": true,
+   "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
-   "entry_written": false,
+   "entry_written": true,
    "hold": "immediate",
    "why_game": "Paths come from the live game's path finder reading the grid's path cost.",
    "cheaper_why": "Paths come from the live game's path finder reading the grid's path cost.",
    "runs_today": {
     "ran": false,
-    "entry_written": false,
+    "entry_written": true,
     "why": "Stage 6 game test; today only its file and entry are looked for"
    }
   },
@@ -1031,7 +1037,7 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_GlareBlind.cs",
     "src/RimMandrake/CreatureBehaviors/Defs/HediffDefs/RM_GlareBlind_Hediffs.xml"
    ],
-   "new": true,
+   "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
    "entry_written": false,
    "hold": "immediate",
@@ -1136,15 +1142,15 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHaze.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_FalseShade.cs"
    ],
-   "new": true,
+   "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
-   "entry_written": false,
+   "entry_written": true,
    "hold": "immediate",
    "why_game": "The rows act on live map components and on live pawns; only the game reads their effect.",
    "cheaper_why": "The rows act on live map components and on live pawns; only the game reads their effect.",
    "runs_today": {
     "ran": false,
-    "entry_written": false,
+    "entry_written": true,
     "why": "Stage 6 game test; today only its file and entry are looked for"
    }
   },
@@ -1182,7 +1188,7 @@
     "src/RimMandrake/CreatureBehaviors/Defs/ThinkTreeDefs/RM_ThinkTree_ShadeHop.xml",
     "src/RimMandrake/CreatureBehaviors/Defs/JobDefs/RM_JobDefs.xml"
    ],
-   "new": true,
+   "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
    "entry_written": false,
    "hold": "immediate",
@@ -1219,7 +1225,7 @@
     "src/RimMandrake/SolarMirrors/Source/RM_InsolationPatch.cs",
     "src/RimMandrake/SolarMirrors/Source/RM_MapComponent_MirrorLight.cs"
    ],
-   "new": true,
+   "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
    "entry_written": false,
    "hold": "immediate",
@@ -1309,7 +1315,7 @@
    "offline_decides": [],
    "held": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -1363,7 +1369,7 @@
    ],
    "held": [],
    "offline_green_today": true,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -1472,7 +1478,7 @@
    "offline_decides": [],
    "held": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -1507,7 +1513,7 @@
    "offline_decides": [],
    "held": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -1524,9 +1530,9 @@
     "C_no_condition_lengthens"
    ],
    "held": [],
-   "offline_green_today": false,
-   "every_decider_runnable_today": false,
-   "any_test_runnable_today": false
+   "offline_green_today": true,
+   "every_decider_runnable_today": true,
+   "any_test_runnable_today": true
   },
   {
    "id": "inv_sun_pathing",
@@ -1542,7 +1548,7 @@
    "offline_decides": [],
    "held": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -1559,9 +1565,9 @@
     "C_settings_defaults"
    ],
    "held": [],
-   "offline_green_today": false,
-   "every_decider_runnable_today": false,
-   "any_test_runnable_today": false
+   "offline_green_today": true,
+   "every_decider_runnable_today": true,
+   "any_test_runnable_today": true
   },
   {
    "id": "inv_shade_lessons",
@@ -1616,8 +1622,8 @@
     "C_settings_defaults"
    ],
    "held": [],
-   "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "offline_green_today": true,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -1709,7 +1715,7 @@
    "offline_decides": [],
    "held": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -1747,7 +1753,7 @@
    ],
    "held": [],
    "offline_green_today": true,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -1845,7 +1851,7 @@
    "offline_decides": [],
    "held": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -1862,7 +1868,7 @@
    "offline_decides": [],
    "held": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -1902,8 +1908,8 @@
     "C_no_condition_lengthens"
    ],
    "held": [],
-   "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "offline_green_today": true,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -1922,8 +1928,8 @@
     "C_settings_defaults"
    ],
    "held": [],
-   "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "offline_green_today": true,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {

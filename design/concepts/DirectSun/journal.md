@@ -61,3 +61,16 @@ RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE). His words ask for de
 - Was, "Stage now": - **Stage now:** Stage 2, preflight, since 2026-12-05 7:58 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 7:58 PM PST).
 - Record: `version/stage_record.json`.
+
+### 2026-12-05 10:25 PM PST, offline build batch 1 (RIMMANDRAKE_AUTOBUILD_DIRECTSUN_THIRTYONE_BARS_LEFT, BENCH helper)
+
+- Built bundle step 2 (the settings hub, one change): `decoyShadeEnabled` and `smokeHazeEffectsEnabled` off as shipped
+  with labels that say so; the decoy tarp leaves the build menu while its row is off (`RM_DecoyTarpBuildMenu` in
+  `RM_FalseShade.cs`); rows `mountainShadeEnabled` and `shadeTakesLightEnabled` (rule `R_new_rows`, default on; the
+  mountain layer and the light share of steps 4 and 5 read them). The three tuning rows wait for steps 4 and 5. DLL rebuilt.
+- New C# cases `C_settings_defaults` and `C_no_condition_lengthens`, each red on the parent and on a planted fault
+  (`version/evidence/red_seen.json`, with `T_SUN_HEAT`, `C_cast_length` and `C_no_biome_input` of the edited Program.cs).
+- New `src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py`: a modcheck suite with five scenes
+  (cover at two heights, settings each off, forest floor, animals dash, colonist shade path), not run in a game yet;
+  its smoke selftest `selftest_live_direct_sun_scenes.py` (a toy world, 12 planted faults caught, no PASS on an empty game).
+- Bars not runnable: 30 before, 16 after (`maturation.py next DirectSun`).
