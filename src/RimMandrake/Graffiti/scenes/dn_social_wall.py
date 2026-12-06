@@ -389,13 +389,15 @@ def scene_answer_wall(t):
         hit, rounds = None, []
         # A painter of its own: the mockeries' painter has just been fought by the confront step and did not reach its spot in three orders
         # (visit 1 on ArchBig, 2026-12-06: GrfAnsP 14 cells short); the spree's painter needs only to be a hand that sprees.
-        sprayer = "GrfAnsSpree"
-        if t._guard():
-            _recruit(t, sprayer, PLAIN, 10)
+        sprayer = None
         for k in range(3):
             if not t._guard() or hit:
                 break
             owner, wx, wz = "GrfAnsOut%d" % k, x - 20 + 15 * k, z + 25
+            # a sprayer per round: the last round's spree can outlast its 12000 ticks, and a pawn in a mental state takes no order
+            # (visit 1 on ArchBig, 2026-12-06: the sprayer 14 cells short of its spot after three orders, at the last round's stub)
+            sprayer = "GrfAnsSpree%d" % k
+            _recruit(t, sprayer, PLAIN, 10)
             _recruit(t, owner, HOT, 3)                       # art 3: under CanReplyInPaint's 5, so a WorkDestroyed grudge is Confront or nothing
             _hot(t, owner)
             _wall_run(t, wx, wz, 4)
@@ -421,6 +423,7 @@ def scene_answer_wall(t):
             rounds.append((owner, grudge))
             if not grudge or grudge[0] != "Confront":
                 t.bridge_call("jawa/pawn_force_incapacitate", pawn=owner, action="vanish")
+                t.bridge_call("jawa/pawn_force_incapacitate", pawn=sprayer, action="vanish")   # its spree may run on: out of the next round
                 continue
             t.bridge_call("jawa/set_draft", pawnId=owner, drafted=False)
             waited = 0

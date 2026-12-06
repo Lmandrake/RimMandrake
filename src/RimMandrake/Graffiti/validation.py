@@ -223,9 +223,8 @@ def _keep_holds(t):
     (AutoUndrafter.ShouldAutoUndraft), so every 'held' pawn of a long scene went free: held viewers walked off their spots, a walled viewer
     left its room and read marks all over the map, held colonists painted again (visit 1 on ArchBig, 2026-12-06; Cauldron met the same
     trap, its validation.py: 'auto-undrafted by vanilla AutoUndrafter after 10000 ticks'). This wraps the scene context's bridge_call (to
-    note each jawa/set_draft) and wait_ticks (to wait in chunks and re-draft every pawn the scene holds before HOLD_REFRESH_TICKS of waiting
-    pile up: a re-draft calls Notify_Drafted, which restarts the clock). Installed once per context by _site_start; _refresh_holds after a
-    clock jump."""
+    note each jawa/set_draft) and wait_ticks (to wait in chunks and, before HOLD_REFRESH_TICKS of waiting pile up, give each idle held pawn
+    a plain Wait job, _refresh_holds). Installed once per context by _site_start; _refresh_holds after a clock jump.""" 
     if getattr(t, "_grf_holds", None) is not None:
         return
     t._grf_holds, t._grf_since = {}, 0
@@ -255,14 +254,25 @@ def _keep_holds(t):
 
 
 def _refresh_holds(t):
-    """Re-draft every pawn the scene holds drafted (undraft, draft again at once: no tick passes), restarting AutoUndrafter's clock."""
+    """Give every pawn the scene holds drafted that stands idle on Wait_Combat an ordered plain Wait at its own cell (jawa/ordered_job,
+    JobDefOf.Wait): AutoUndrafter restarts its clock on every check while a drafted pawn's job is anything but Wait_Combat, and the pawn
+    keeps its spot. Never an undraft: an undraft runs the pawn's think tree at once, and a held subject took its confrontation in that
+    instant (visit 1 on ArchBig, 2026-12-06: 'GrfGDr1 confronts GrfFightP', the drafted control). A held pawn on any other job is left
+    alone (an order would end that job)."""
     raw = getattr(t, "_grf_raw_call", None)
     if raw is None:
         return
-    for pid, drafted in list(t._grf_holds.items()):
-        if drafted:
-            raw("jawa/set_draft", pawnId=pid, drafted=False)
-            raw("jawa/set_draft", pawnId=pid, drafted=True)
+    held = [pid for pid, drafted in t._grf_holds.items() if drafted]
+    if held:
+        pawns = {p.get("id"): p for p in ((raw("jawa/list_pawns", limit=500) or {}).get("pawns") or [])}
+        by_name = {p.get("name"): p for p in pawns.values()}
+        who = _who(t)
+        for pid in held:
+            p = pawns.get(pid) or by_name.get(pid)
+            if p is None or p.get("dead"):
+                continue
+            if (who.get(p.get("name")) or {}).get("job") == "Wait_Combat":
+                raw("jawa/ordered_job", pawnId=p["id"], jobDef="Wait", targetAX=p.get("x"), targetAZ=p.get("z"), waitTicks=0, timeoutSeconds=25)
     t._grf_since = 0
 
 
@@ -575,7 +585,11 @@ def _site_start(t, clean=True):
 
     class _S(object):
         call = staticmethod(lambda tool, **q: t.bridge_call(tool, **q))
-    bad = northstar_site.preflight(_S()) if t._guard() else []
+    # the preflight reads the chain's START (settings at shipped defaults): a later staging in the same chain (the pressure scene's sooner
+    # stage) runs with the chain's own settings, and the preflight refused them (visit 1 on ArchBig, 2026-12-06)
+    first = not getattr(t, "_grf_preflown", False)
+    t._grf_preflown = True
+    bad = northstar_site.preflight(_S()) if (t._guard() and first) else []
     if bad:
         raise ExpectationFailed("site preflight: %s" % "; ".join(bad))
     r = t.bridge_call("jawa/mod_settings_field", typeName=SETTINGS, action="get", field="socialEnabled")

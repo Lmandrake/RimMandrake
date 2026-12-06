@@ -122,7 +122,8 @@ def scene_raid_retaken(t):
             # a while with one mark left, under any exit mark's open life (from 0.3 d, RM_GraffitiKernel WeatherDays): a day let the last
             # unroofed mark weather away and the claim end for that reason (visit 1 on ArchBig, 2026-12-06). EnemyClaim is situational
             # (ThoughtWorker_EnemyClaim), so a thought that timed out on its own would be gone after the recompute cadence already.
-            t.wait_ticks(ONE_MARK_WAIT_TICKS)
+            with _no_free_painting(t):          # nobody answers the last mark (a colonist's own Scrub answer took it: visit 1, 2026-12-06)
+                t.wait_ticks(ONE_MARK_WAIT_TICKS)
             last = [k for k in ids if k in _all_marks(t, _whole_map(t))]
             if not last:
                 raise ExpectationFailed("SITE: the last enemy mark is gone %d ticks on: nothing left to keep the claim" % ONE_MARK_WAIT_TICKS)
