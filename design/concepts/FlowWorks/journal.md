@@ -12,7 +12,7 @@ now, offline only"). Its table matches the pilot's columns (`design/concepts/Exp
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`: "Yes, lock the other four mods").
   Code exists and is large: `src/RimMandrake/FlowWorks/` (C# mod, a 325+ case C# SelfTest, about 168 Python selftests,
   a northstar proof harness).
-- **Stage now:** Stage 3, offline build, since 2026-12-05 4:58 PM PST (`version/stage_record.json`).
+- **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 10:20 AM PST (`version/stage_record.json`).
 - **Bars:** 55 = 28 inventory rows of `record.json` + 27 leaves of `tree.json` (`coverage_judge.required_ids()`); 59 at the
   lock, his card of 2026-11-14 added `inv_geyser_tub` and `inv_liquid_coating` (61), and his card of 2026-11-14 ~9:43 PM
   PST moved the four wetting bars to 0.2.0 (57), and his word of 2026-11-23 ~11:05 PM PST moved the raid proof to 0.2.0
@@ -23,7 +23,7 @@ now, offline only"). Its table matches the pilot's columns (`design/concepts/Exp
 - **Held look statements for this mod:** 103 rows in five files of `design/RimMandrake/validation_holding/` (2026-11-12:
   56 rows; 2026-11-13 morning: 18; 2026-11-13 dig interface: 2; 2026-11-13 evening: 5; 2026-11-14: 22); 83 are placed
   in `version/test_table.json`, all 103 placed. [measured, preflight C8, 2:40 PM PST]
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 4:58 PM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 10:20 AM PST).
 
 ### The vision (his root paragraph, approved 2026-11-04, OWNER:1793794915205594887; eight lines in `version/vision.md`)
 
@@ -681,3 +681,12 @@ None open; question 3 (the dig speed) is answered in the history entry of 2026-1
 - 2026-12-06, Stage 3 offline build batch 1 (`RIMMANDRAKE_AUTOBUILD_FLOWWORKS_TWENTYFIVE_BARS_LEFT`, 6 of 24 bars built and marked runnable; bars not runnable 24 -> 18): `deployed_reel_hides_feed` (`4935dd786b`), `drawbridge_clean_shores_and_looks` (`e9965b75a6`), `canal_film_crops_drink` (`51940765f5`, `204d46fcb1`), `bigger_pump_serves_more` (`2669fc5f28`), `buried_pipe_shows_and_exposes` (`f955719497`), `dig_fill_repair_in_one_place` (`0bc2696100` + `"Fill in 0.5 m"` wording fix); offline deciders green + red-seen recorded; 6 live scenes written with offline fake-bridge selftests, UNRUN pending the live pass.
 
 - 2026-12-06, Stage 3 offline build batch 2 (`RIMMANDRAKE_AUTOBUILD_FLOWWORKS_TWENTYFIVE_BARS_LEFT`, remaining 18 of 24 bars built, certified, and marked runnable; bars not runnable 18 -> 0; `CERTIFICATE FlowWorks (to blind_challenge): OK`): `mod_named_earth_and_water` (`a85c4a742ba`), `pipe_follows_pit_floor_and_wall` (`9629239df73`), `pool_intake_feeds_pump` (`d712febec11c`), `pour_spreads_inspect_tells` (`92fa9dbbaa2c`), `water_reaches_shut_sluice_face` (`ae372b367d13`), `hidden_body_shows_still_sign` (`5b904f36fced`), `steel_bridge_pawn_planted` (`b76bd851ce4a`), `works_on_approved_footprints` (`03a98a447490`), `rain_fills_open_moat_and_tank` (`fc0e979a3064`), `swale_soaks_and_enriches` (`751273cedad2`), `pit_depth_reads_beside_pawn` (`3e2c58586f5e`), `tank_side_shows_fill_and_liquid` (`f0bb581ee683`), `set_liquid_per_tank_and_outlet` + `monitor_opens_network_panel` (`9f98c0ac5fc7`), `fountain_runs_and_returns` + `fountain_liquid_reads_by_motion` (`9924b4fb4991`), `feature_switches_plain_by_conditions` (`3b8a546a82a5`), `raiders_find_their_own_way` (`8a9fe3f2881a`); all 145 offline deciders certified green on this build with `red-seen` recorded; all 17 new live scenes written with offline fake-bridge selftests and recorded UNRUN pending the Stage 6 live pass (`sc_raid_finds_its_way` also waits for `raid_pause.py show` to lift).
+
+### 2026-12-06 10:20 AM PST, stage change: Offline build (Stage 3) to Blind challenge, tests first (Stages 4 and 5) (by CONDUCTOR)
+
+- Why: Stage 3 complete: the Gemini build closed at 622530b98fdb, mod_built reads 80 rows built, all nine Stage 3 exit tests pass
+- Checks passed: order, by, version, hold, every_bar_has_a_check_that_runs, game_side_build, mod_built, table_version, one_round, judge_certificate.
+- Blind cycle 1 of this visit (1 in all).
+- Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-12-05 4:58 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 4:58 PM PST).
+- Record: `version/stage_record.json`.
