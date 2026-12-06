@@ -32,6 +32,11 @@ the parent code and 33,761 on this code `[measured 2026-11-26]`.
   7,520-character block of his words twice.
 - **full-context-is-available-after-the-short-wake.** The explicit full view prints the
   last reply, the owed list, the log tail and the handoff after either short wake.
+- **wake-prints-conductor-log-lines-since-goodbye.** Both short and full Conductor wakes print every Conductor log line
+  since the old window's goodbye matching the watched tags (`NEEDS CONDUCTOR`, `DISPATCHER ESCALATION`, `HUNT OPENED`,
+  `SHORT OF X OF Y`, `LONG ON ONE CHECK`, `CEILING SPENT`, `DETACHED RUN ENDED`, excluding `restart:BENCH`), clipped via
+  `fulltext.clip` to 600 chars with a count (0 when none), or `COULD NOT LOOK` when the log cannot be read (never a zero
+  count). The restart prompts order acting on those lines before ending the turn.
 
 The current budget and overflow behavior are in the
 [Gates boundary](../2026-12-01-slender-pipeline/gates/boundary.md).

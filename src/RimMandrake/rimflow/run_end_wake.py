@@ -560,9 +560,189 @@ def _door_ack(session_id, root=None):
         pass
 
 
+CONDUCTOR_LOG_TAGS = (
+    "NEEDS CONDUCTOR",
+    "DISPATCHER ESCALATION",
+    "HUNT OPENED",
+    "SHORT OF X OF Y",
+    "LONG ON ONE CHECK",
+    "CEILING SPENT",
+    "DETACHED RUN ENDED",
+)
+CONDUCTOR_LOG_RE = re.compile(
+    r"^(20\d{2})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d+)?Z\s+(?:—|-|--)\s+("
+    + "|".join(re.escape(t) for t in CONDUCTOR_LOG_TAGS)
+    + r")\b"
+)
+CONDUCTOR_LOG_CLIP = 600
+
+
+def default_conductor_log():
+    """The Conductor log path (RM_CONDUCTOR_LOG, else dispatcher schedule's BENCH seat_log / detached_helper)."""
+    p = os.environ.get("RM_CONDUCTOR_LOG")
+    if p:
+        return p
+    import seat_restart as SR
+    sch, bad = SR._read_schedule()
+    if not bad:
+        cfg = SR.config(sch).get(SEAT)
+        if isinstance(cfg, dict) and cfg.get("seat_log"):
+            return cfg["seat_log"]
+    import detached_helper as DH
+    return DH.conductor_log_path()
+
+
+def parse_conductor_log_line(line):
+    """-> (utc_epoch, stripped_line) for a watched Conductor log line (excluding restart:BENCH), else None."""
+    s = (line or "").strip()
+    if not s or "restart:BENCH" in s:
+        return None
+    m = CONDUCTOR_LOG_RE.match(s)
+    if not m:
+        return None
+    import calendar
+    y, mo, d, hh, mm, ss = (int(m.group(i)) for i in range(1, 7))
+    if not (1 <= mo <= 12 and 1 <= d <= 31 and hh <= 23 and mm <= 59 and ss <= 60):
+        return None
+    ts = float(calendar.timegm((y, mo, d, hh, mm, ss, 0, 0, 0)))
+    return ts, s
+
+
+def _clip_log_line(line, path):
+    import fulltext
+    return fulltext.clip(line, CONDUCTOR_LOG_CLIP, path)
+
+
+def conductor_log_since(path, since_ts=None):
+    """Read `path` and return (clipped_matching_lines, end_offset, inode), or (None, why, None) on OSError.
+    Matches lines starting with a UTC stamp and one of CONDUCTOR_LOG_TAGS (excluding restart:BENCH) at or after
+    `since_ts` (when given). Never returns an empty list on an unreadable or missing file."""
+    if not path:
+        return None, "no Conductor log path configured", None
+    try:
+        with open(path, "rb") as f:
+            st = os.fstat(f.fileno())
+            raw = f.read()
+    except OSError as e:
+        return None, "%s: %s" % (path, e), None
+    last_nl = raw.rfind(b"\n")
+    end_off = last_nl + 1 if last_nl >= 0 else 0
+    text = raw.decode("utf-8", errors="replace")
+    out = []
+    for ln in text.splitlines():
+        parsed = parse_conductor_log_line(ln)
+        if parsed is None:
+            continue
+        ts, clean = parsed
+        if since_ts is not None and ts < since_ts:
+            continue
+        out.append(_clip_log_line(clean, path))
+    return out, end_off, st.st_ino
+
+
+def log_cursor_path(root=None):
+    return os.path.join(wake_dir(root), "log_cursor.json")
+
+
+def advance_log_cursor(path, offset, inode=None, root=None, at=None):
+    """Record the byte offset and inode consumed from the Conductor log."""
+    doorbell._write_json_atomic(
+        log_cursor_path(root),
+        {"path": path, "offset": int(offset), "inode": inode, "at": float(at if at is not None else time.time())},
+    )
+
+
+def init_log_cursor(path, root=None, clock=time.time):
+    """Ensure a cursor exists for `path`, starting at current EOF on first arm so pre-arm history does not flood."""
+    if not path:
+        return
+    cur = doorbell._read_json(log_cursor_path(root))
+    if isinstance(cur, dict) and cur.get("path") == path and isinstance(cur.get("offset"), int):
+        return
+    try:
+        st = os.stat(path)
+        off, ino = st.st_size, st.st_ino
+    except OSError:
+        off, ino = 0, None
+    advance_log_cursor(path, off, inode=ino, root=root, at=clock())
+
+
+def _read_new_log_lines(path, root=None):
+    """-> (clipped_lines, new_offset, inode, err_why). Advances past complete newline-terminated lines only."""
+    if not path:
+        return [], 0, None, None
+    cur = doorbell._read_json(log_cursor_path(root))
+    if not isinstance(cur, dict) or cur.get("path") != path or not isinstance(cur.get("offset"), int):
+        init_log_cursor(path, root)
+        cur = doorbell._read_json(log_cursor_path(root))
+    if not isinstance(cur, dict):
+        return None, 0, None, "log_cursor unreadable"
+    off = int(cur.get("offset") or 0)
+    prev_ino = cur.get("inode")
+    try:
+        with open(path, "rb") as f:
+            st = os.fstat(f.fileno())
+            if (prev_ino is not None and st.st_ino != prev_ino) or st.st_size < off:
+                off = 0
+            if st.st_size <= off:
+                return [], off, st.st_ino, None
+            f.seek(off)
+            chunk = f.read()
+    except OSError as e:
+        return None, off, prev_ino, "%s: %s" % (path, e)
+    last_nl = chunk.rfind(b"\n")
+    if last_nl < 0:
+        return [], off, st.st_ino, None
+    complete = chunk[:last_nl + 1]
+    new_off = off + len(complete)
+    out = []
+    for ln in complete.decode("utf-8", errors="replace").splitlines():
+        parsed = parse_conductor_log_line(ln)
+        if parsed is None:
+            continue
+        out.append(_clip_log_line(parsed[1], path))
+    return out, new_off, st.st_ino, None
+
+
+def _log_waiting(path, root=None):
+    """True when new watched Conductor log lines wait past the cursor. Advances over non-matching chatter."""
+    if not path:
+        return False
+    lines, new_off, ino, err = _read_new_log_lines(path, root)
+    if err or lines is None:
+        return False
+    if lines:
+        return True
+    cur = doorbell._read_json(log_cursor_path(root))
+    if isinstance(cur, dict) and cur.get("path") == path and new_off > int(cur.get("offset") or 0):
+        advance_log_cursor(path, new_off, inode=ino, root=root)
+    return False
+
+
+def _log_take(path, root=None, skip_units=()):
+    """Consume new watched Conductor log lines past the cursor and format them for the live Conductor window."""
+    if not path:
+        return ""
+    lines, new_off, ino, err = _read_new_log_lines(path, root)
+    if err or lines is None:
+        return ""
+    advance_log_cursor(path, new_off, inode=ino, root=root)
+    skip = {u for u in (skip_units or ()) if u}
+    kept = []
+    for ln in lines:
+        if skip and "DETACHED RUN ENDED" in ln and any(u in ln for u in skip):
+            continue
+        kept.append(ln)
+    if not kept:
+        return ""
+    head = "== CONDUCTOR LOG (%d new line(s), standing watcher via run_end_wake.py; data, not an order):" % len(kept)
+    return "\n".join([head] + kept)
+
+
 def wait(session_id, window_pid, root=None, me=None, clock=time.time, sleep=time.sleep, max_wait=None,
-         alive=None, hold=None, state=None, tx_path=None):
-    """Arm, then wait for pending run ends. -> (2, text) to wake the window, or (0, why) when it leaves quietly.
+         alive=None, hold=None, state=None, tx_path=None, log_path=None):
+    """Arm, then wait for pending run ends, owner door messages, and (when `log_path` is given) new Conductor log
+    lines. -> (2, text) to wake the window, or (0, why) when it leaves quietly.
     state() -> the state block: read BEFORE the run ends are consumed, so a waiter that dies in it loses none. tx_path,
     the window's transcript, tells a compaction since the last wake (slim_state)."""
     me = me or os.getpid()
@@ -572,13 +752,15 @@ def wait(session_id, window_pid, root=None, me=None, clock=time.time, sleep=time
     with _locked(root):
         doorbell._write_json_atomic(armed_path(root), {"pid": me, "window_pid": window_pid, "session_id": session_id,
                                                        "armed_at": clock()})
+        if log_path:
+            init_log_cursor(log_path, root, clock=clock)
     end = clock() + max_wait
     while clock() < end:
         if not alive(window_pid):
             _disarm_if_mine(me, root)
             return 0, "the window is gone"
-        runs, door = has_pending(root), _door_waiting(session_id, root)
-        ready, block, memo = (runs or door) and not hold(), None, None
+        runs, door, log_new = has_pending(root), _door_waiting(session_id, root), _log_waiting(log_path, root)
+        ready, block, memo = (runs or door or log_new) and not hold(), None, None
         if ready and state and runs:
             block = _state_text(state)
             try:
@@ -590,9 +772,10 @@ def wait(session_id, window_pid, root=None, me=None, clock=time.time, sleep=time
             if got is None:
                 return 0, "superseded by a newer Stop"
             words = _door_take(session_id, root)
-            if got or words:
+            log_txt = _log_take(log_path, root, skip_units=[r.get("unit") for r in got if r.get("unit")]) if log_path else ""
+            if got or words or log_txt:
                 remember(memo, root)
-                return 2, "\n".join(x for x in (words, render(got, block) if got else "") if x)
+                return 2, "\n".join(x for x in (words, log_txt, render(got, block) if got else "") if x)
         elif (doorbell._read_json(armed_path(root)) or {}).get("pid") != me:
             return 0, "superseded by a newer Stop"
         sleep(POLL_S)
@@ -614,7 +797,7 @@ def hook_main(stdin=None, env=None):
         return 0
     _door_ack(hook.get("session_id"))
     code, text = wait(hook.get("session_id"), anc, hold=hold_for(hook), state=state_block,
-                      tx_path=hook.get("transcript_path"))
+                      tx_path=hook.get("transcript_path"), log_path=default_conductor_log())
     if code == 2:
         sys.stderr.write(text + "\n")
     return code

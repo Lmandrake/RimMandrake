@@ -73,6 +73,10 @@ wake writes no side file and cuts nothing.
 - **a-wake-is-never-lost.** The state block is read before the run ends are consumed, and the hold, the window
   and the owner of the wait are read again after it. A run whose result or record breaks the renderer is still named, with its path and the
   cause.
+- **standing-conductor-log-watcher.** `run_end_wake.wait` (wired by `hook_main` with `default_conductor_log()`) watches
+  the Conductor log automatically on every Stop without window arming, waking the live Conductor window within one poll
+  when new lines matching the watched tags arrive, advancing its byte cursor so none repeat, resetting on truncation or
+  rotation, and deduplicating `DETACHED RUN ENDED` lines already carried by a simultaneous pending run-end wake.
 
 The changes-only view of the state block has its own page: `design/specs/2026-11-26-wake-state-changes-only/boundary.md`.
 

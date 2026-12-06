@@ -159,6 +159,78 @@ def t_full_context_uses_the_requested_seat():
           "the full BENCH wake reads BENCH's handoff from another seat's shell", text)
 
 
+def t_wake_prints_conductor_log_lines_since_goodbye():
+    """RIMMANDRAKE_SEAT_RESTART_PY_WAKE_PRINT_EVERY_CONDUCTOR_LOG: wake prints every Conductor log line since the old
+    window's goodbye matching the watched tags (excluding restart:BENCH), clipped via fulltext.clip with a count; none
+    prints a zero count; unreadable prints COULD NOT LOOK; restart prompt orders acting on them before ending."""
+    import datetime
+    import install_wt_seat_profiles as W
+    goodbye_ts = datetime.datetime(2026, 12, 5, 22, 30, 0, tzinfo=datetime.timezone.utc).timestamp()
+    rec = {"gen": "g-log", "session_id": "old-sess", "input_ts": goodbye_ts, "killed_at": goodbye_ts + 5,
+           "aborted": "test"}
+    long_msg = "X" * 700
+    flog = os.path.join(TMP, "wake_conductor_log.md")
+    with open(flog, "w", encoding="utf-8") as f:
+        f.write(
+            "2026-12-05T20:00:00Z — NEEDS CONDUCTOR (old): BEFORE_GOODBYE_LINE\n"
+            "2026-12-05T23:05:00Z — NEEDS CONDUCTOR (door): AFTER_GOODBYE_LINE " + long_msg + "\n"
+            "2026-12-05T23:06:00Z — DETACHED RUN ENDED: rm-detached-x ended success\n"
+            "2026-12-05T23:07:00Z — DISPATCHER ESCALATION (restart:BENCH): IGNORE_SELF_RESTART\n"
+        )
+    saved_log = os.environ.get("RM_CONDUCTOR_LOG")
+    os.environ["RM_CONDUCTOR_LOG"] = flog
+    try:
+        with window("W-log-with-lines"), patch.object(SR, "_read_json", return_value=rec):
+            out = restart_wake()
+        check("CONDUCTOR LOG (2 line(s)" in out and "AFTER_GOODBYE_LINE" in out and "rm-detached-x" in out
+              and "BEFORE_GOODBYE_LINE" not in out and "IGNORE_SELF_RESTART" not in out
+              and "(+" in out and flog in out,
+              "wake prints 2 matching lines after goodbye (clipped, excluding pre-goodbye and restart:BENCH)", out)
+
+        # Full wake also prints the matching Conductor log lines since goodbye
+        with window("W-log-full"), patch.object(SR, "_read_json", return_value=rec):
+            out_full = restart_wake(full=True)
+        check("CONDUCTOR LOG (2 line(s)" in out_full and "AFTER_GOODBYE_LINE" in out_full
+              and "rm-detached-x" in out_full and "BEFORE_GOODBYE_LINE" not in out_full,
+              "full wake prints matching Conductor log lines since goodbye", out_full)
+
+        # When WAKE_BYTES drops a log line, log_cursor.json is NOT advanced past EOF so the standing watcher delivers it
+        import run_end_wake as RW
+        cpath = RW.log_cursor_path()
+        if os.path.exists(cpath):
+            os.remove(cpath)
+        with window("W-log-overflow"), patch.object(SR, "_read_json", return_value=rec), \
+                patch.object(SR, "WAKE_BYTES", 450):
+            restart_wake()
+        check(not os.path.exists(cpath),
+              "compact wake does not advance log_cursor.json when WAKE_BYTES drops log lines",
+              os.path.exists(cpath))
+
+        # Fixture with no matching lines after goodbye -> prints 0 line(s)
+        with open(flog, "w", encoding="utf-8") as f:
+            f.write("2026-12-05T20:00:00Z — NEEDS CONDUCTOR (old): ONLY_BEFORE\nplain chatter\n")
+        with window("W-log-empty"), patch.object(SR, "_read_json", return_value=rec):
+            out0 = restart_wake()
+        check("CONDUCTOR LOG (0 line(s)" in out0 and "ONLY_BEFORE" not in out0,
+              "wake prints a zero count when no Conductor log lines arrived after goodbye", out0)
+
+        # Unreadable / missing log -> COULD NOT LOOK, never 0 line(s)
+        os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "missing_dir", "no_log.md")
+        with window("W-log-missing"), patch.object(SR, "_read_json", return_value=rec):
+            out_err = restart_wake()
+        check("CONDUCTOR LOG: COULD NOT LOOK" in out_err and "0 line(s)" not in out_err,
+              "unreadable Conductor log prints COULD NOT LOOK, never a zero count", out_err)
+    finally:
+        if saved_log is None:
+            os.environ.pop("RM_CONDUCTOR_LOG", None)
+        else:
+            os.environ["RM_CONDUCTOR_LOG"] = saved_log
+
+    for label, text in (("CONDUCTOR_PROMPT", SR.CONDUCTOR_PROMPT), ("WAKE_PROMPT[BENCH]", W.WAKE_PROMPT["BENCH"])):
+        check("Conductor log" in text and "act on" in text,
+              f"{label} tells the fresh window to act on Conductor log lines before ending", text)
+
+
 def guarded(t):
     try:
         t()
@@ -173,6 +245,7 @@ def main():
     guarded(t_full_context_is_available_after_the_short_wake)
     guarded(t_full_wake_prints_the_handoff_after_either_short_wake)
     guarded(t_full_context_uses_the_requested_seat)
+    guarded(t_wake_prints_conductor_log_lines_since_goodbye)
     for ok, what, got in RESULTS:
         print(("PASS " if ok else "FAIL ") + what)
         if not ok and got is not None:

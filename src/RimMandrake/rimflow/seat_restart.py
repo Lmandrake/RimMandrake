@@ -135,8 +135,9 @@ PROMPT = ("[RimFlow seat restart] You are a FRESH {seat} window: the last one wa
 CONDUCTOR_PROMPT = ("[RimFlow seat restart] You are a FRESH Conductor window, seat {seat}: the last one closed out "
                     "({why}) and the Dispatcher restarted it; nobody typed this. Run `python3 "
                     "src/RimMandrake/rimflow/seat_restart.py wake --seat CONDUCTOR{gen}` once and read what it prints. "
-                    "If it shows a message of the owner with no answer, answer that message first. If it shows none, "
-                    "write one line and end the turn. Write no status report.")
+                    "If it shows a message of the owner with no answer, answer that message first. Next, act on any "
+                    "Conductor log lines it prints. If it shows none of either, write one line and end the turn. "
+                    "Write no status report.")
 CONDUCTOR_STOP_PROMPT = CONDUCTOR_PROMPT.replace(
     "the last one closed out ({why}) and the Dispatcher restarted it", "the prior window was stopped ({why})")
 PROMPTS = {"doorbell": PROMPT, "conductor": CONDUCTOR_PROMPT, "conductor_stop": CONDUCTOR_STOP_PROMPT}
@@ -4046,6 +4047,32 @@ def _live_jobs():
     return lines
 
 
+def _wake_conductor_log_lines(seat, cfg, rec):
+    """RIMMANDRAKE_SEAT_RESTART_PY_WAKE_PRINT_EVERY_CONDUCTOR_LOG: return (header_line, detail_lines, cursor_meta) for
+    every watched Conductor log line since the old window's goodbye (or COULD NOT LOOK on unreadable/missing log, never
+    an empty list). Caller advances run_end_wake's log cursor only after every line in detail_lines has been printed."""
+    import run_end_wake as RW
+    path = os.environ.get("RM_CONDUCTOR_LOG") or seat_log_path(seat, cfg)
+    since = (rec or {}).get("input_ts") or (rec or {}).get("req_ts") or (rec or {}).get("killed_at")
+    matches, end_off, ino = RW.conductor_log_since(path, since_ts=since)
+    if matches is None:
+        return "== CONDUCTOR LOG: COULD NOT LOOK (%s)" % end_off, [], None
+    since_txt = _iso(since) if since else "start"
+    header = "== CONDUCTOR LOG (%d line(s) since %s; standing watcher via run_end_wake.py):" % (len(matches), since_txt)
+    return header, matches, (path, end_off, ino)
+
+
+def _advance_wake_log_cursor(cursor_meta, root=None):
+    if not cursor_meta:
+        return
+    import run_end_wake as RW
+    path, end_off, ino = cursor_meta
+    try:
+        RW.advance_log_cursor(path, end_off, inode=ino, root=root)
+    except OSError:
+        pass
+
+
 def _compact_conductor_wake(seat, cfg, rec, args):
     full = "Full wake: python3 src/RimMandrake/rimflow/seat_restart.py wake --seat %s --full" % seat
     overflow = "More entries in the full wake."
@@ -4078,11 +4105,13 @@ def _compact_conductor_wake(seat, cfg, rec, args):
             print("Its words were cut at %s. All his words: python3 src/RimMandrake/rimflow/seat_restart.py words "
                   "--seat %s" % (cut_at, seat))
         return 0
+    log_head, log_lines, log_cursor_meta = _wake_conductor_log_lines(seat, cfg, rec)
+    log_head_bytes = len((log_head + "\n").encode("utf-8"))
     summary = _compact_owed(seat) + ["== LIVE JOBS"]
     reason = hard_stop_reason()
     account = "Account status: " + reason if reason else ""
     account_bytes = len((account + "\n").encode("utf-8")) if account else 0
-    reserve = sum(len((line + "\n").encode("utf-8")) for line in summary) + account_bytes
+    reserve = sum(len((line + "\n").encode("utf-8")) for line in summary) + account_bytes + log_head_bytes
     if rec:
         _wake_conductor(seat, cfg, rec, gen=args.gen, me=me,
                         emit=lambda block: add(block, reserve))
@@ -4096,8 +4125,15 @@ def _compact_conductor_wake(seat, cfg, rec, args):
             for block in blocks:
                 add(block, reserve)
     words_complete = not omitted
+    rest_reserve = sum(len((line + "\n").encode("utf-8")) for line in summary) + account_bytes
+    log_all_printed = add(log_head, rest_reserve)
+    for row in log_lines:
+        if not add(row, rest_reserve):
+            log_all_printed = False
+    if log_all_printed:
+        _advance_wake_log_cursor(log_cursor_meta)
     for row in _wake_records():                  # the judgment the old window wrote during its work (step 5)
-        add(row, reserve)
+        add(row, rest_reserve)
     for line in summary:
         add(line, account_bytes)
     for row in _live_jobs():
@@ -4233,6 +4269,11 @@ def cmd_wake(args):
         _wake_owed()
         _wake_idle()
         _wake_conductor(seat, cfg, rec, gen=args.gen, me=session_file(pid) if pid else None)
+        log_head, log_lines, log_cursor_meta = _wake_conductor_log_lines(seat, cfg, rec)
+        print("\n" + log_head)
+        for row in log_lines:
+            print(row)
+        _advance_wake_log_cursor(log_cursor_meta)
         _stamp_words(ww)
         print("\n== LIVE JOBS\n" + "\n".join(_live_jobs()))
         print("\n== handoff pointers")

@@ -279,6 +279,98 @@ def t_a_wake_is_never_lost():
           "a-wake-is-never-lost: a record that breaks the renderer is named with its path and cause")
 
 
+def t_standing_conductor_log_watcher():
+    """RIMMANDRAKE_SEAT_RESTART_PY_WAKE_PRINT_EVERY_CONDUCTOR_LOG addition: run_end_wake watches the Conductor log
+    automatically (no window arming), delivers new matching lines within one poll, advances cursor so none repeat,
+    recovers on truncation, and skips DETACHED RUN ENDED lines already carried by pending run-end records."""
+    log = os.path.join(TMP, "standing_conductor_log.md")
+    with open(log, "w", encoding="utf-8") as f:
+        f.write("2026-12-05T20:00:00Z — NEEDS CONDUCTOR (old): PRE_ARM_HISTORY\n")
+    # 1. Arming starts at EOF (does not wake on pre-arming history); appending lines wakes the window
+    appended = []
+
+    def sleep_and_append(_s):
+        if not appended:
+            appended.append(1)
+            with open(log, "a", encoding="utf-8") as f:
+                f.write(
+                    "2026-12-05T23:10:00Z — NEEDS CONDUCTOR (door): MESSAGE_43_WAKE\n"
+                    "2026-12-05T23:11:00Z — CEILING SPENT: Pyrelands stage 3\n"
+                    "2026-12-05T23:12:00Z — DISPATCHER ESCALATION (restart:BENCH): SELF_SKIP\n"
+                )
+
+    t = iter(range(0, 50)).__next__
+    code, text = RW.wait("S-log", 4242, root=STATE, me=99, clock=lambda: t(), sleep=sleep_and_append, max_wait=10,
+                         alive=lambda pid: True, log_path=log)
+    check(code == 2 and "MESSAGE_43_WAKE" in text and "Pyrelands stage 3" in text
+          and "PRE_ARM_HISTORY" not in text and "SELF_SKIP" not in text,
+          "standing-conductor-log-watcher: new matching lines wake the window without arming")
+
+    # 2. Second wait with no new lines exits cleanly (never repeats delivered lines)
+    t2 = iter(range(0, 10)).__next__
+    code2, _text2 = RW.wait("S-log", 4242, root=STATE, me=99, clock=lambda: t2(), sleep=lambda s: None, max_wait=4,
+                            alive=lambda pid: True, log_path=log)
+    check(code2 == 0, "standing-conductor-log-watcher: cursor advances so delivered lines do not repeat")
+
+    # 3. Log truncation resets offset and delivers new lines
+    with open(log, "w", encoding="utf-8") as f:
+        f.write("2026-12-05T23:20:00Z — HUNT OPENED: FlowWorks scene_x\n")
+    t3 = iter(range(0, 10)).__next__
+    code3, text3 = RW.wait("S-log", 4242, root=STATE, me=99, clock=lambda: t3(), sleep=lambda s: None, max_wait=4,
+                           alive=lambda pid: True, log_path=log)
+    check(code3 == 2 and "FlowWorks scene_x" in text3,
+          "standing-conductor-log-watcher: truncated log resets cursor and delivers new line")
+
+    # 3b. Inode rotation to a LARGER file (>= old offset) resets offset and delivers the new file's line
+    old_size = os.path.getsize(log)
+    rot_tmp = log + ".rot"
+    with open(rot_tmp, "w", encoding="utf-8") as f:
+        f.write("2026-12-05T23:22:00Z — NEEDS CONDUCTOR (rot): INODE_ROTATED_LINE " + ("Z" * (old_size + 50)) + "\n")
+    os.replace(rot_tmp, log)
+    t3b = iter(range(0, 10)).__next__
+    code3b, text3b = RW.wait("S-log", 4242, root=STATE, me=99, clock=lambda: t3b(), sleep=lambda s: None, max_wait=4,
+                             alive=lambda pid: True, log_path=log)
+    check(code3b == 2 and "INODE_ROTATED_LINE" in text3b,
+          "standing-conductor-log-watcher: inode rotation to larger file resets cursor and delivers new line")
+
+    # 4. Dedup against simultaneous pending run-end wake for the same unit
+    r = rec("dedup-unit-1")
+    arm_and_post(r)
+    with open(log, "a", encoding="utf-8") as f:
+        f.write("2026-12-05T23:25:00Z — DETACHED RUN ENDED: %s ended success\n" % r["unit"])
+        f.write("2026-12-05T23:25:01Z — DETACHED RUN ENDED: rm-other-host-unit ended failed\n")
+    t4 = iter(range(0, 10)).__next__
+    code4, text4 = RW.wait("S-log", 4242, root=STATE, me=99, clock=lambda: t4(), sleep=lambda s: None, max_wait=4,
+                           alive=lambda pid: True, state=lambda: "== STATE", log_path=log)
+    log_part = text4.split("[RimFlow]")[0]
+    check(code4 == 2 and "rm-other-host-unit" in log_part and r["unit"] not in log_part and r["unit"] in text4,
+          "standing-conductor-log-watcher: skips DETACHED RUN ENDED already carried by pending wake")
+
+    # 5. hook_main wires default_conductor_log() automatically with zero window arming
+    import seat_restart as SR
+    hook_log = os.path.join(TMP, "hook_conductor_log.md")
+    with open(hook_log, "w", encoding="utf-8") as f:
+        f.write("2026-12-05T23:29:00Z — NEEDS CONDUCTOR (hook): HOOK_PRE_ARM\n")
+    RW.advance_log_cursor(hook_log, 0, inode=os.stat(hook_log).st_ino, root=STATE)
+    saved_env = os.environ.get("RM_CONDUCTOR_LOG")
+    os.environ["RM_CONDUCTOR_LOG"] = hook_log
+    real = (RW.doorbell.claude_ancestor, SR.session_file, RW.MAX_WAIT_S, RW.POLL_S, sys.stderr)
+    RW.doorbell.claude_ancestor = lambda: os.getpid()
+    SR.session_file = lambda pid: {"name": "CONDUCTOR", "entrypoint": "cli"}
+    RW.MAX_WAIT_S, RW.POLL_S, sys.stderr = 1.0, 0.01, io.StringIO()
+    try:
+        code5 = RW.hook_main(stdin=io.StringIO(json.dumps({"session_id": "S-hook"})), env={"AGENT_SEAT": "BENCH"})
+        err5 = sys.stderr.getvalue()
+    finally:
+        (RW.doorbell.claude_ancestor, SR.session_file, RW.MAX_WAIT_S, RW.POLL_S, sys.stderr) = real
+        if saved_env is None:
+            os.environ.pop("RM_CONDUCTOR_LOG", None)
+        else:
+            os.environ["RM_CONDUCTOR_LOG"] = saved_env
+    check(code5 == 2 and "HOOK_PRE_ARM" in err5,
+          "standing-conductor-log-watcher: hook_main wires default_conductor_log() automatically")
+
+
 def main():
     t_the_whole_last_message()
     t_could_not_look_is_said()
@@ -289,6 +381,7 @@ def main():
     t_the_pipe_answer_stays_short()
     t_the_window_reads_it_whole()
     t_a_wake_is_never_lost()
+    t_standing_conductor_log_watcher()
     passed = sum(ok for ok, _ in RESULTS)
     for ok, what in RESULTS:
         print("%s  %s" % ("ok  " if ok else "FAIL", what))

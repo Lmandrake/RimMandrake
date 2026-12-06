@@ -170,8 +170,8 @@ WAKE_PROMPT = {
     # text as a machine prompt, never as his words.
     "BENCH": ("wake. Fresh CONDUCTOR window from a fleet launch, boot or account switch: nobody typed this. Run python3 "
               "src/RimMandrake/rimflow/seat_restart.py wake --seat CONDUCTOR once and read what it prints. If it shows "
-              "a message of the owner with no answer, answer that message first. If it shows none, write one line and "
-              "end the turn. Write no status report."),
+              "a message of the owner with no answer, answer that message first. Next, act on any Conductor log lines "
+              "it prints. If it shows none of either, write one line and end the turn. Write no status report."),
 }
 # With seat_restart on, seat_loop.sh's FIRST launch follows the fresh-window ritual (FOUNDRY.md, "A fresh window per
 # ticket"): the wake read, then end the turn so the Stop hook arms the doorbell and the Dispatcher hands the ticket.

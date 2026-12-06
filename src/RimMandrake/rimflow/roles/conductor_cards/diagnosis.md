@@ -27,14 +27,12 @@ A round, zero or alarming number is a query bug until a probe shows that the ins
   detached runs.
 - **An incident:** `rimflow incidents`. Take it with `rimflow ack <id> --plan "<next>"`; a read is not an ack. Without
   an ack it goes to Operations, then to him.
-- **A log line:** the Conductor log `D:\ClaudeWork\rimmandrake\conductor\log.md`. No unit watches it yet: arm a
-  watcher (a Monitor). Never use `tail -F ... | cut`: `cut` holds its output.
-  ```
-  f=/mnt/d/ClaudeWork/rimmandrake/conductor/log.md; n=$(wc -c <"$f"); while true; do m=$(wc -c <"$f" 2>/dev/null || echo "$n"); if [ "$m" -gt "$n" ]; then tail -c +$((n+1)) "$f" | grep -E '^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z — (DISPATCHER ESCALATION|NEEDS CONDUCTOR|HUNT OPENED|SHORT OF X OF Y|LONG ON ONE CHECK|PRE-DESIGN CONCEPTS|CEILING SPENT)' | grep -v 'restart:BENCH' | cut -c1-600; n=$m; fi; sleep 20; done
-  ```
-  Exclude a repeated line only by its full item id, while you work that item. A Monitor ends after 30 minutes: arm
-  it again, and read that half hour of the log once by hand. A live watcher holds every restart: over
-  250k tokens, read the log by hand instead.
+- **A log line:** the Conductor log `D:\ClaudeWork\rimmandrake\conductor\log.md` is watched automatically by the
+  standing Stop hook `run_end_wake.py` (no Monitor arming needed; delivers every `NEEDS CONDUCTOR`,
+  `DISPATCHER ESCALATION`, `HUNT OPENED`, `SHORT OF X OF Y`, `LONG ON ONE CHECK`, `CEILING SPENT` and
+  `DETACHED RUN ENDED` line, excluding `restart:BENCH`, within seconds while the window is live, and never holds back a
+  restart). Any line that arrives while no window is awake is printed by the next `seat_restart.py wake`. To read the
+  log by hand at any time, inspect `/mnt/d/ClaudeWork/rimmandrake/conductor/log.md` directly.
 
 ## The kinds of log line
 - `NEEDS CONDUCTOR`: an act that is yours: do it in the sitting.
@@ -46,7 +44,7 @@ A round, zero or alarming number is a query bug until a probe shows that the ins
 - `CEILING SPENT`: read the stage's real spend (the mod's `run_spend.jsonl`), then release it or say why not.
 
 ## Peek and measure
-- At each expiry of the watcher: read the last `PROGRESS:` note of each live run, and ask if its work
+- Periodically during long work: read the last `PROGRESS:` note of each live run, and ask if its work
   still makes sense (`python3 src/RimMandrake/rimflow/run_peek.py show`; for a hand launch, the notes on its item).
 - Read your live runs (`python3 src/RimMandrake/rimflow/detached_helper.py status --all`) and the nightly result
   (`python3 src/RimMandrake/Utils/nightly_scope.py show`).
