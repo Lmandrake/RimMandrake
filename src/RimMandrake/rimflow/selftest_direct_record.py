@@ -482,10 +482,21 @@ def t_unreadable_run_records_are_could_not_look(root, c):
 
 
 def t_the_count_subcommand_is_wired(root, c):
+    from unittest.mock import patch
+
     import direct_record as DR
-    src = open(DR.__file__).read()
-    chk(lambda: 'add_parser("count"' in src and "workshop_table(" in src.split("def main")[1],
-        "direct_record.py count prints the direct count and the Workshop table")
+
+    count_line = "2 direct commits"
+    table_line = "pipeline tickets 1"
+    buf = io.StringIO()
+    with patch.object(DR, "count", return_value=(0, [count_line])), \
+         patch.object(DR, "workshop_table", return_value=(0, [table_line])), \
+         contextlib.redirect_stdout(buf):
+        rc = DR.main(["count", "--root", root, "--since", "2026-11-21", "--until", "2026-12-05"])
+    out = buf.getvalue()
+    chk(lambda: rc == 0 and count_line in out.splitlines() and table_line in out.splitlines(),
+        "direct_record.py count prints the direct count and the Workshop table: rc %s, %r" % (rc, out))
+
 
 
 def main():
