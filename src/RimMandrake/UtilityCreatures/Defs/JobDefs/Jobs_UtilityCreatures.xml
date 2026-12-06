@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <JobDef>
+    <defName>RM_FellTreeAnimal</defName>
+    <driverClass>RimMandrake.UtilityCreatures.JobDriver_RM_FellTreeAnimal</driverClass>
+    <reportString>felling TargetA.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>RM_DigPitAnimal</defName>
+    <driverClass>RimMandrake.UtilityCreatures.JobDriver_RM_DigPitAnimal</driverClass>
+    <reportString>digging pit.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>RM_MineRockAnimal</defName>
+    <driverClass>RimMandrake.UtilityCreatures.JobDriver_RM_MineRockAnimal</driverClass>
+    <reportString>mining TargetA.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>RM_RefillPitAnimal</defName>
+    <driverClass>RimMandrake.UtilityCreatures.JobDriver_RM_RefillPitAnimal</driverClass>
+    <reportString>filling in pit.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>RM_PlantSaplingAnimal</defName>
+    <driverClass>RimMandrake.UtilityCreatures.JobDriver_RM_PlantSaplingAnimal</driverClass>
+    <reportString>leaving a sapling.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+</Defs>

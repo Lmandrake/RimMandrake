@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    One new specialTrainable per utility species (d_training_trainable, trained_command):
+    - prerequisite: Obedience (listPriority 1000)
+    - sits after Obedience on the Animals tab (listPriority 750 / 749)
+    - offered ONLY to species listing it in <specialTrainables> (neither Megavole nor Muffalo)
+    - R_NO_VANILLA_DIG: neither species carries Odyssey's Dig trainable.
+  -->
+  <TrainableDef>
+    <defName>RM_Train_DigPit</defName>
+    <label>dig pit</label>
+    <description>Command this digging beast to excavate a dragged pit footprint down to colonist dig depth using its own body, with no shovel.</description>
+    <listPriority>750</listPriority>
+    <difficulty>200</difficulty>
+    <requiredTrainability>Intermediate</requiredTrainability>
+    <steps>3</steps>
+    <icon>UI/Icons/Trainables/Haul</icon>
+    <prerequisites>
+      <li>Obedience</li>
+    </prerequisites>
+    <specialTrainable>true</specialTrainable>
+    <tags>
+      <li>Work</li>
+    </tags>
+  </TrainableDef>
+
+  <TrainableDef>
+    <defName>RM_Train_ClearTrees</defName>
+    <label>clear trees</label>
+    <description>Command this felling beast to fell every tree in a dragged area, leaving wood as a colonist's cut leaves.</description>
+    <listPriority>749</listPriority>
+    <difficulty>200</difficulty>
+    <requiredTrainability>Intermediate</requiredTrainability>
+    <steps>3</steps>
+    <icon>UI/Icons/Trainables/Haul</icon>
+    <prerequisites>
+      <li>Obedience</li>
+    </prerequisites>
+    <specialTrainable>true</specialTrainable>
+    <tags>
+      <li>Work</li>
+    </tags>
+  </TrainableDef>
+
+</Defs>

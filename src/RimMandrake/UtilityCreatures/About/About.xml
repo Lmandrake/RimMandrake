@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Utility Creatures</name>
+  <author>Mandrake</author>
+  <packageId>mandrake.rm.utilitycreatures</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <description>Two working beasts, the digger and the feller.
+
+Each takes one drag command for a big, rough job once trained (dig a pit over a dragged footprint using FlowWorks' own pit steps and spoil, with no shovel; or clear every tree in a dragged area), and works far faster than a colonist. An invalid drag is refused at release with the reason on screen, and an interrupted command is dropped with a readable sign (a save and load does not interrupt it).
+
+Left to themselves, both animals carry an active nature that runs both ways within their pen reach:
+- The digger now and then digs a real pit step outside the home area, mines natural rock, or refills a pit a level using nearby spoil.
+- The feller now and then fells a nearby tree (home area included) and leaves a sapling of a kind it recently felled where that tree can grow.
+
+Each unordered act leaves a readable sign over the animal, on the changed cell/thing, and on the animal's inspect line. Full Mod Settings allow toggling commands and each nature independently and tuning frequency and command work speed.</description>
+
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>mandrake.rm.flowworks</packageId>
+      <displayName>RimMandrake FlowWorks</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/0</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld.Odyssey</li>
+    <li>mandrake.rm.flowworks</li>
+  </loadAfter>
+</ModMetaData>

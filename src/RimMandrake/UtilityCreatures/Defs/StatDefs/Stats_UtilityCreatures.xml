@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Derived from C_SPEED: ordered jobs must finish in at most half the time of a skill-20 colonist.
+    Core skill-20 MiningSpeed = 2.44 and PlantWorkSpeed = 2.38; RM_UtilityDigger and RM_UtilityFeller
+    set RM_UtilityWorkSpeed = 8.0 (> 3.2x skill-20 colonist rate).
+  -->
+  <StatDef>
+    <defName>RM_UtilityWorkSpeed</defName>
+    <label>utility work speed</label>
+    <description>How quickly a utility beast performs its specialized rough labour (digging pits or felling trees).</description>
+    <category>BasicsPawn</category>
+    <defaultBaseValue>1.0</defaultBaseValue>
+    <minValue>0.1</minValue>
+    <toStringStyle>FloatOne</toStringStyle>
+    <showIfUndefined>false</showIfUndefined>
+    <displayPriorityInCategory>4500</displayPriorityInCategory>
+  </StatDef>
+
+</Defs>

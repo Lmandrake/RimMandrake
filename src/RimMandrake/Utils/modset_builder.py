@@ -854,6 +854,15 @@ TIERS["flowworks_list"] = {
     "dlc": True,
 }
 
+TIERS["utilitycreatures_list"] = {
+    "why": "UtilityCreatures' small list (0.1.0): mandrake.rm.utilitycreatures with its hard dependency mandrake.rm.flowworks "
+           "(FlowWorks pit steps, depth math, and spoil), Harmony, all five DLCs, Cherry Picker, Character Editor, and Simple Camera Setting.",
+    "want": [BRIDGE, CHARACTER_EDITOR, "mandrake.rm.utilitycreatures", "mandrake.rm.flowworks"],
+    "forbid": ["mandrake.rm.pits", "sarg.alphabiomes"],
+    "forbid_substr": ["manywaters"],
+    "dlc": True,
+}
+
 TIERS["flowworks_vepipe"] = {
     "why": "FLOWWORKS_TABS_RECONCILE_PIPES_WITH_PIPES A2: the `flowworks` tier plus one Vanilla Expanded PipeSystem mod "
            "(Vanilla Chemfuel Expanded, which brings VEF and the shared VCHE_PipeNetworks designation category), so the "

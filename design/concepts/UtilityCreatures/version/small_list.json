@@ -1,0 +1,9 @@
+{
+ "mod": "UtilityCreatures",
+ "tier": "utilitycreatures_list",
+ "why": "UtilityCreatures' small list: mandrake.rm.utilitycreatures with its hard dependency mandrake.rm.flowworks (FlowWorks pit steps, depth math, and spoil), Harmony, all five DLCs, Cherry Picker, Character Editor, and Simple Camera Setting. Rule: design/RimMandrake/standing_rulings.md §Mod development runs on small lists.",
+ "also": {
+  "mandrake.rm.flowworks": "Hard dependency for FlowWorks pit digging, depth cap, and spoil (RM_DigDepthMath, RM_DigSpoil, RM_MapComponent_Excavation)"
+ },
+ "character_editor": "void.charactereditor"
+}

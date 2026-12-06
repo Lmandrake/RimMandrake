@@ -64,3 +64,7 @@ Admission does not move it past intake.
 - Was, "Stage now": - **Stage now:** Stage 2, preflight, since 2026-12-06 5:57 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:57 AM PST).
 - Record: `version/stage_record.json`.
+
+### 2026-12-06 2:15 PM PST, Offline build (Stage 3) mod, DLL, offline kernels and checks built (by BENCH)
+
+- BENCH, item RIMMANDRAKE_AUTOBUILD_UTILITYCREATURES_THIRTY_BARS_LEFT_RUN_TWO: built `src/RimMandrake/UtilityCreatures` (`About/About.xml`, working species `RM_UtilityDigger` and `RM_UtilityFeller` with placeholder art awaiting species sittings, `RM_Train_DigPit` and `RM_Train_ClearTrees`, `RM_UtilityWorkSpeed`, JobDefs, `Animal_PreWander` ThinkTreeDef, Verse-free offline kernels in `Source/Kernel/`, game-side comp/designator/job drivers/signs/Mod Settings/proof surface, `Assemblies/RimMandrakeUtilityCreatures.dll` + `.srchash`), all 6 offline selftests with `red-seen` proofs, `validation.py` (`sc_command_yard`, `sc_left_to_nature`, `sc_whole_season`, `st_settings_page`), `small_list.json` (`utilitycreatures_list`), updated `version/test_table.json` (not-runnable bars 28 -> 0), fresh build census, mutation census, and live plan.

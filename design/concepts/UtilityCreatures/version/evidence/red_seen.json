@@ -1,0 +1,80 @@
+{
+ "T_GIZMO_RULE": {
+  "at": "2026-12-06T22:14:00Z",
+  "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_gizmo_rule.py",
+  "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_gizmo_rule.py",
+  "last": "SUMMARY suite=gizmo checks=10 failures=9",
+  "patch": "--- a/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_GizmoRuleKernel.cs\n+++ b/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_GizmoRuleKernel.cs\n@@ -69,7 +69,7 @@\n \t\t\t\t};\n \t\t\t}\n \t\t\t// Training gates the command: Obedience alone or Odyssey's Dig never grants the button.\n-\t\t\tif (!input.HasLearnedSpeciesTrainable)\n+\t\t\tif (false && !input.HasLearnedSpeciesTrainable)\n \t\t\t{\n \t\t\t\treturn new RM_GizmoDecision\n \t\t\t\t{\n",
+  "patch_files": [
+   "src/RimMandrake/UtilityCreatures/Source/Kernel/RM_GizmoRuleKernel.cs"
+  ],
+  "patch_sha": "6e8a4d1bffef6f8b",
+  "rc": 1,
+  "test_blob": "0330113115282ea4d49f4a1982ee13304bf30266"
+ },
+ "T_NATURE_KERNEL": {
+  "at": "2026-12-06T22:14:09Z",
+  "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_nature_kernel.py",
+  "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_nature_kernel.py",
+  "last": "SUMMARY suite=nature checks=506 failures=473",
+  "patch": "--- a/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_NatureKernel.cs\n+++ b/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_NatureKernel.cs\n@@ -203,7 +203,7 @@\n \t\t\t\t{\n \t\t\t\t\trockCells.Add(c);\n \t\t\t\t}\n-\t\t\t\tif (!c.InHomeArea && c.CanDigSoil && c.CurrentDepth >= 0 && c.CurrentDepth < cap)\n+\t\t\t\tif (c.CanDigSoil && c.CurrentDepth >= 0 && c.CurrentDepth < cap)\n \t\t\t\t{\n \t\t\t\t\tpitCells.Add(c);\n \t\t\t\t}\n",
+  "patch_files": [
+   "src/RimMandrake/UtilityCreatures/Source/Kernel/RM_NatureKernel.cs"
+  ],
+  "patch_sha": "9682243b59ba0b86",
+  "rc": 1,
+  "test_blob": "fe4dee640c2d5a0b689f5806edb334228ca33fc7"
+ },
+ "T_ORDER_KERNEL": {
+  "at": "2026-12-06T22:13:51Z",
+  "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_order_kernel.py",
+  "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_order_kernel.py",
+  "last": "SUMMARY suite=order checks=476 failures=225",
+  "patch": "--- a/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs\n+++ b/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs\n@@ -187,7 +187,7 @@\n \t\t\t\t\treturn Refuse(RM_RefusalReason.CellCannotBeDug, \"Cannot dig pit: footprint includes out-of-bounds or fogged ground.\", c.Pos);\n \t\t\t\t}\n \t\t\t\tint cap = c.ColonistCap > 0 ? c.ColonistCap : 4;\n-\t\t\t\tif (!c.CanDigGround)\n+\t\t\t\tif (false && !c.CanDigGround)\n \t\t\t\t{\n \t\t\t\t\tstring why = string.IsNullOrWhiteSpace(c.DigGroundRefusal)\n \t\t\t\t\t\t? \"ground cannot be dug\"\n",
+  "patch_files": [
+   "src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs"
+  ],
+  "patch_sha": "dfc660d28063d037",
+  "rc": 1,
+  "test_blob": "6e5e66d753d7f426167668b51f6a7f169c158345"
+ },
+ "T_OUT_STAYS_OUT": {
+  "at": "2026-12-06T22:14:18Z",
+  "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_out_stays_out.py",
+  "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_out_stays_out.py",
+  "last": "METRICS[out_stays_out]: cases_read=17 worst_faults=1 limit=0",
+  "patch": "--- a/src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs\n+++ b/src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs\n@@ -164,6 +164,7 @@\n \n \t\tpublic override bool TryMakePreToilReservations(bool errorOnFailed)\n \t\t{\n+\t\t\tif (!RM_Shovels.Ready(pawn)) return false;\n \t\t\treturn pawn.Reserve(job.targetA, job, 1, -1, ReservationLayerDefOf.Floor, errorOnFailed);\n \t\t}\n \n",
+  "patch_files": [
+   "src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs"
+  ],
+  "patch_sha": "df2a5c610ebe5f73",
+  "rc": 1,
+  "test_blob": "805f507d99aebe27fac1230380d4f82607587855"
+ },
+ "T_SETTINGS_SWITCHES": {
+  "at": "2026-12-06T22:14:17Z",
+  "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_settings.py",
+  "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_settings.py",
+  "last": "SUMMARY suite=settings checks=27 failures=1",
+  "patch": "--- a/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_UtilityTypes.cs\n+++ b/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_UtilityTypes.cs\n@@ -136,7 +136,7 @@\n \t\t{\n \t\t\treturn new RM_UtilitySettingsSnapshot\n \t\t\t{\n-\t\t\t\tCommandsEnabled = true,\n+\t\t\t\tCommandsEnabled = false,\n \t\t\t\tDiggerNatureEnabled = true,\n \t\t\t\tFellerNatureEnabled = true,\n \t\t\t\tDiggerNatureFrequency = DefaultDiggerNatureFrequency,\n",
+  "patch_files": [
+   "src/RimMandrake/UtilityCreatures/Source/Kernel/RM_UtilityTypes.cs"
+  ],
+  "patch_sha": "835eddef89c39205",
+  "rc": 1,
+  "test_blob": "fdde4595f38d5b1d314d52a3c83d8172d0ad60de"
+ },
+ "T_SPECIES_DEFS": {
+  "at": "2026-12-06T22:14:18Z",
+  "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_species_defs.py",
+  "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_species_defs.py",
+  "last": "METRICS[species_defs]: cases_read=13 worst_faults=1 limit=0",
+  "patch": "--- a/src/RimMandrake/UtilityCreatures/Defs/ThingDefs_Races/Races_UtilityCreatures.xml\n+++ b/src/RimMandrake/UtilityCreatures/Defs/ThingDefs_Races/Races_UtilityCreatures.xml\n@@ -75,6 +75,7 @@\n       <lifeExpectancy>18</lifeExpectancy>\n       <specialTrainables>\n         <li>RM_Train_DigPit</li>\n+        <li>Dig</li>\n       </specialTrainables>\n       <lifeStageAges>\n         <li>\n",
+  "patch_files": [
+   "src/RimMandrake/UtilityCreatures/Defs/ThingDefs_Races/Races_UtilityCreatures.xml"
+  ],
+  "patch_sha": "262732ac794ca92c",
+  "rc": 1,
+  "test_blob": "7da360397531b67c9a53823c6b9eee3ced818fe4"
+ }
+}

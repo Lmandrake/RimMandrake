@@ -1,0 +1,502 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
+
+namespace RimMandrake.UtilityCreatures
+{
+	/// <summary>
+	/// Pawn eligibility snapshot read at drag release.
+	/// </summary>
+	public struct RM_OrderPawnState
+	{
+		public RM_UtilitySpeciesRole Role;
+		public bool IsPlayerFaction;
+		public bool IsSpawned;
+		public bool IsDead;
+		public bool IsDowned;
+		public bool IsAsleep;
+		public bool InMentalState;
+		public bool HasLearnedSpeciesTrainable;
+	}
+
+	/// <summary>
+	/// Single dragged cell snapshot evaluated by the drag validator.
+	/// Note: InHomeArea and InAnimalPen are carried explicitly so tests verify that ordered commands
+	/// IGNORE home area (dig_pit) and IGNORE pen containment (R_COMMAND_LEAVES_PEN).
+	/// </summary>
+	public struct RM_OrderCellInfo
+	{
+		public RM_CellPos Pos;
+		public bool InBounds;
+		public bool Fogged;
+		public bool HasTree;
+		public bool CanDigGround;
+		public string DigGroundRefusal;
+		public int CurrentDepth;
+		public int ColonistCap;
+		public bool ReachableByAnimal;
+		public bool InHomeArea;
+		public bool InAnimalPen;
+	}
+
+	/// <summary>
+	/// Result of validating one drag release. On refusal, Accepted is false, Message is non-empty,
+	/// and AcceptedCells is empty (nothing is stored).
+	/// </summary>
+	public sealed class RM_OrderValidationResult
+	{
+		public bool Accepted;
+		public RM_CommandKind Kind;
+		public RM_RefusalReason Reason;
+		public string Message;
+		public RM_CellPos FailedCell;
+		public int TargetDepth;
+		public List<RM_CellPos> AcceptedCells = new List<RM_CellPos>();
+	}
+
+	/// <summary>
+	/// Shipped drag validator (bars refused_at_drag, clear_trees, dig_pit, inv_refuse_at_click, R_FOOTPRINT_REFUSED_WHOLE).
+	/// Verse-free: compiled directly into both RimMandrakeUtilityCreatures.dll and the net8.0 SelfTest.
+	/// </summary>
+	public static class RM_OrderValidator
+	{
+		private static RM_OrderValidationResult Refuse(RM_RefusalReason reason, string message, RM_CellPos failedCell = default)
+		{
+			return new RM_OrderValidationResult
+			{
+				Accepted = false,
+				Kind = RM_CommandKind.None,
+				Reason = reason,
+				Message = message,
+				FailedCell = failedCell,
+			};
+		}
+
+		public static RM_OrderValidationResult ValidateDrag(
+			RM_OrderPawnState pawn,
+			RM_UtilitySettingsSnapshot settings,
+			IReadOnlyList<RM_OrderCellInfo> draggedCells)
+		{
+			if (!settings.CommandsEnabled)
+			{
+				return Refuse(RM_RefusalReason.CommandsDisabled, "Utility creature commands are switched off in Mod Settings.");
+			}
+			if (pawn.Role == RM_UtilitySpeciesRole.None)
+			{
+				return Refuse(RM_RefusalReason.NotUtilitySpecies, "This creature cannot take utility work commands.");
+			}
+			if (!pawn.IsPlayerFaction)
+			{
+				return Refuse(RM_RefusalReason.NotPlayerFaction, "Only colony animals can be commanded.");
+			}
+			if (!pawn.IsSpawned || pawn.IsDead)
+			{
+				return Refuse(RM_RefusalReason.AnimalDeadOrUnspawned, "Cannot command: animal is unavailable.");
+			}
+			if (!pawn.HasLearnedSpeciesTrainable)
+			{
+				return Refuse(RM_RefusalReason.NotTrained, "Cannot command: animal has not learned its work training.");
+			}
+			if (pawn.IsDowned)
+			{
+				return Refuse(RM_RefusalReason.AnimalDowned, "Cannot command: animal is downed.");
+			}
+			if (pawn.IsAsleep)
+			{
+				return Refuse(RM_RefusalReason.AnimalAsleep, "Cannot command: animal is asleep.");
+			}
+			if (pawn.InMentalState)
+			{
+				return Refuse(RM_RefusalReason.AnimalMentalState, "Cannot command: animal is in a mental state.");
+			}
+			if (draggedCells == null || draggedCells.Count == 0)
+			{
+				return Refuse(RM_RefusalReason.EmptyArea, "No cells selected.");
+			}
+
+			if (pawn.Role == RM_UtilitySpeciesRole.Feller)
+			{
+				return ValidateClearTrees(draggedCells);
+			}
+			return ValidateDigPit(draggedCells);
+		}
+
+		private static RM_OrderValidationResult ValidateClearTrees(IReadOnlyList<RM_OrderCellInfo> draggedCells)
+		{
+			// R_FOOTPRINT_REFUSED_WHOLE: felling area ignores cells without trees (bushes, crops, rock, walls, bare ground).
+			var seen = new HashSet<RM_CellPos>();
+			var treeCells = new List<RM_CellPos>();
+			var reachableTrees = new List<RM_CellPos>();
+
+			for (int i = 0; i < draggedCells.Count; i++)
+			{
+				RM_OrderCellInfo c = draggedCells[i];
+				if (!c.InBounds || c.Fogged || !c.HasTree)
+				{
+					continue;
+				}
+				if (!seen.Add(c.Pos))
+				{
+					continue;
+				}
+				treeCells.Add(c.Pos);
+				if (c.ReachableByAnimal)
+				{
+					reachableTrees.Add(c.Pos);
+				}
+			}
+
+			if (treeCells.Count == 0)
+			{
+				return Refuse(RM_RefusalReason.NoTreesInArea, "Cannot clear trees: no trees in the selected area.");
+			}
+			if (reachableTrees.Count == 0)
+			{
+				return Refuse(RM_RefusalReason.AreaUnreachable, "Cannot clear trees: animal cannot reach the selected area.", treeCells[0]);
+			}
+
+			return new RM_OrderValidationResult
+			{
+				Accepted = true,
+				Kind = RM_CommandKind.ClearTrees,
+				Reason = RM_RefusalReason.None,
+				Message = null,
+				TargetDepth = 0,
+				AcceptedCells = reachableTrees,
+			};
+		}
+
+		private static RM_OrderValidationResult ValidateDigPit(IReadOnlyList<RM_OrderCellInfo> draggedCells)
+		{
+			// R_FOOTPRINT_REFUSED_WHOLE: a pit footprint with ANY cell that cannot be dug is refused whole.
+			// Home area is NOT a barrier for an ordered pit (dig_pit).
+			var seen = new HashSet<RM_CellPos>();
+			var cells = new List<RM_CellPos>();
+			int targetDepth = 0;
+
+			for (int i = 0; i < draggedCells.Count; i++)
+			{
+				RM_OrderCellInfo c = draggedCells[i];
+				if (!seen.Add(c.Pos))
+				{
+					continue;
+				}
+				if (!c.InBounds || c.Fogged)
+				{
+					return Refuse(RM_RefusalReason.CellCannotBeDug, "Cannot dig pit: footprint includes out-of-bounds or fogged ground.", c.Pos);
+				}
+				int cap = c.ColonistCap > 0 ? c.ColonistCap : 4;
+				if (!c.CanDigGround)
+				{
+					string why = string.IsNullOrWhiteSpace(c.DigGroundRefusal)
+						? "ground cannot be dug"
+						: c.DigGroundRefusal.Trim();
+					return Refuse(RM_RefusalReason.CellCannotBeDug, "Cannot dig pit: " + why, c.Pos);
+				}
+				if (c.CurrentDepth >= cap)
+				{
+					return Refuse(RM_RefusalReason.CellCannotBeDug, "Cannot dig pit: cell is already at colonist dig depth.", c.Pos);
+				}
+				if (!c.ReachableByAnimal)
+				{
+					return Refuse(RM_RefusalReason.AreaUnreachable, "Cannot dig pit: animal cannot reach the selected footprint.", c.Pos);
+				}
+				if (targetDepth == 0 || cap < targetDepth)
+				{
+					targetDepth = cap;
+				}
+				cells.Add(c.Pos);
+			}
+
+			if (cells.Count == 0)
+			{
+				return Refuse(RM_RefusalReason.EmptyArea, "No cells selected.");
+			}
+
+			return new RM_OrderValidationResult
+			{
+				Accepted = true,
+				Kind = RM_CommandKind.DigPit,
+				Reason = RM_RefusalReason.None,
+				Message = null,
+				TargetDepth = targetDepth > 0 ? targetDepth : 4,
+				AcceptedCells = cells,
+			};
+		}
+	}
+
+	/// <summary>
+	/// Single active command record state machine per animal (bars given_up, inv_interrupted_dropped, inv_standing_area_or_queue).
+	/// Holds AT MOST ONE command (never a queue, never a standing area). A new drag replaces any active command.
+	/// An interruption drops the record completely and leaves a readable give-up message; a save/load preserves it intact.
+	/// </summary>
+	public sealed class RM_CommandRecord
+	{
+		private RM_CommandKind kind = RM_CommandKind.None;
+		private int targetDepth;
+		private int issuedTick;
+		private readonly List<RM_CellPos> remainingCells = new List<RM_CellPos>();
+
+		private RM_GiveUpReason lastGiveUpReason = RM_GiveUpReason.None;
+		private int lastGiveUpTick = -1;
+		private string lastGiveUpText = "";
+
+		public RM_CommandKind Kind => kind;
+		public int TargetDepth => targetDepth;
+		public int IssuedTick => issuedTick;
+		public IReadOnlyList<RM_CellPos> RemainingCells => remainingCells;
+		public bool Active => kind != RM_CommandKind.None && remainingCells.Count > 0;
+
+		public RM_GiveUpReason LastGiveUpReason => lastGiveUpReason;
+		public int LastGiveUpTick => lastGiveUpTick;
+		public string LastGiveUpText => lastGiveUpText;
+
+		/// <summary>
+		/// Accept a validated command. Replaces any active command (no queue).
+		/// </summary>
+		public void Accept(RM_CommandKind newKind, IReadOnlyList<RM_CellPos> cells, int newTargetDepth, int nowTick)
+		{
+			if (newKind == RM_CommandKind.None || cells == null || cells.Count == 0)
+			{
+				ClearActive();
+				return;
+			}
+			if (Active)
+			{
+				lastGiveUpReason = RM_GiveUpReason.ReplacedByNewCommand;
+				lastGiveUpTick = nowTick;
+				lastGiveUpText = FormatGiveUpText(kind, RM_GiveUpReason.ReplacedByNewCommand);
+			}
+			kind = newKind;
+			targetDepth = newKind == RM_CommandKind.DigPit ? (newTargetDepth > 0 ? newTargetDepth : 4) : 0;
+			issuedTick = nowTick;
+			remainingCells.Clear();
+			var seen = new HashSet<RM_CellPos>();
+			for (int i = 0; i < cells.Count; i++)
+			{
+				if (seen.Add(cells[i]))
+				{
+					remainingCells.Add(cells[i]);
+				}
+			}
+		}
+
+		/// <summary>
+		/// Picks the nearest remaining cell to the animal (deterministic tie-break by Z then X).
+		/// </summary>
+		public bool TryPickNextCell(RM_CellPos animalPos, out RM_CellPos nextCell)
+		{
+			if (!Active)
+			{
+				nextCell = default;
+				return false;
+			}
+			int bestIdx = 0;
+			int bestDist = remainingCells[0].DistanceSquaredTo(animalPos);
+			for (int i = 1; i < remainingCells.Count; i++)
+			{
+				RM_CellPos c = remainingCells[i];
+				int d = c.DistanceSquaredTo(animalPos);
+				if (d < bestDist
+					|| (d == bestDist && (c.Z < remainingCells[bestIdx].Z
+						|| (c.Z == remainingCells[bestIdx].Z && c.X < remainingCells[bestIdx].X))))
+				{
+					bestDist = d;
+					bestIdx = i;
+				}
+			}
+			nextCell = remainingCells[bestIdx];
+			return true;
+		}
+
+		/// <summary>
+		/// Marks one cell finished. When the last cell finishes, the command ends cleanly and the animal is free.
+		/// </summary>
+		public bool MarkCellDone(RM_CellPos cell)
+		{
+			bool removed = false;
+			for (int i = remainingCells.Count - 1; i >= 0; i--)
+			{
+				if (remainingCells[i] == cell)
+				{
+					remainingCells.RemoveAt(i);
+					removed = true;
+				}
+			}
+			if (remainingCells.Count == 0 && kind != RM_CommandKind.None)
+			{
+				kind = RM_CommandKind.None;
+				targetDepth = 0;
+			}
+			return removed;
+		}
+
+		/// <summary>
+		/// Interrupt and drop the active command. Returns true if an active command was dropped.
+		/// Nothing of the command remains to resume.
+		/// </summary>
+		public bool Interrupt(RM_GiveUpReason reason, int nowTick, out string floatingText, out string inspectLine)
+		{
+			if (!Active || reason == RM_GiveUpReason.None || reason == RM_GiveUpReason.Completed)
+			{
+				floatingText = null;
+				inspectLine = null;
+				return false;
+			}
+			RM_CommandKind droppedKind = kind;
+			ClearActive();
+			lastGiveUpReason = reason;
+			lastGiveUpTick = nowTick;
+			lastGiveUpText = FormatGiveUpText(droppedKind, reason);
+			floatingText = lastGiveUpText;
+			inspectLine = "Last command: " + lastGiveUpText;
+			return true;
+		}
+
+		public void ClearActive()
+		{
+			kind = RM_CommandKind.None;
+			targetDepth = 0;
+			remainingCells.Clear();
+		}
+
+		public static string FormatGiveUpText(RM_CommandKind droppedKind, RM_GiveUpReason reason)
+		{
+			string task = droppedKind == RM_CommandKind.DigPit ? "digging" : "clearing trees";
+			switch (reason)
+			{
+				case RM_GiveUpReason.Hunger: return "Gave up " + task + ": hungry";
+				case RM_GiveUpReason.Sleep: return "Gave up " + task + ": sleepy";
+				case RM_GiveUpReason.FleeingDanger: return "Gave up " + task + ": fleeing danger";
+				case RM_GiveUpReason.Downed: return "Gave up " + task + ": downed";
+				case RM_GiveUpReason.MentalState: return "Gave up " + task + ": mental state";
+				case RM_GiveUpReason.ReplacedByNewCommand: return "Gave up " + task + ": new command";
+				default: return "Gave up " + task + ": interrupted";
+			}
+		}
+
+		/// <summary>
+		/// Classifies a newly starting job or pawn condition into a give-up cause.
+		/// Returns None if the job is one of our own command jobs (continuing the active command).
+		/// </summary>
+		public static RM_GiveUpReason ClassifyInterruption(string newJobDefName, bool isDowned, bool inMentalState, bool isOurCommandJob)
+		{
+			if (isOurCommandJob)
+			{
+				return RM_GiveUpReason.None;
+			}
+			if (isDowned)
+			{
+				return RM_GiveUpReason.Downed;
+			}
+			if (inMentalState)
+			{
+				return RM_GiveUpReason.MentalState;
+			}
+			if (!string.IsNullOrEmpty(newJobDefName))
+			{
+				if (newJobDefName == "Ingest" || newJobDefName == "PredatorHunt")
+				{
+					return RM_GiveUpReason.Hunger;
+				}
+				if (newJobDefName == "LayDown" || newJobDefName == "LayDownAwake" || newJobDefName == "LayDownResting")
+				{
+					return RM_GiveUpReason.Sleep;
+				}
+				if (newJobDefName == "Flee" || newJobDefName == "FleeAndCower" || newJobDefName == "ExtinguishSelf")
+				{
+					return RM_GiveUpReason.FleeingDanger;
+				}
+				if (newJobDefName == "Wait_Downed")
+				{
+					return RM_GiveUpReason.Downed;
+				}
+			}
+			return RM_GiveUpReason.OtherJob;
+		}
+
+		public string InspectSummary(int nowTick, int giveUpShowTicks = 60000)
+		{
+			if (Active)
+			{
+				string task = kind == RM_CommandKind.DigPit ? "Digging pit" : "Clearing trees";
+				return "Command: " + task + " (" + remainingCells.Count + " cell" + (remainingCells.Count == 1 ? "" : "s") + " left)";
+			}
+			if (!string.IsNullOrEmpty(lastGiveUpText) && lastGiveUpTick >= 0 && (nowTick - lastGiveUpTick) <= giveUpShowTicks)
+			{
+				return "Last command: " + lastGiveUpText;
+			}
+			return null;
+		}
+
+		/// <summary>
+		/// Compact lossless serialization for offline save/load round-trip testing (d_reload_not_interruption)
+		/// and for Scribe persistence backing.
+		/// </summary>
+		public string SerializeState()
+		{
+			var sb = new StringBuilder();
+			sb.Append((int)kind).Append('|')
+				.Append(targetDepth).Append('|')
+				.Append(issuedTick).Append('|')
+				.Append((int)lastGiveUpReason).Append('|')
+				.Append(lastGiveUpTick).Append('|')
+				.Append((lastGiveUpText ?? "").Replace("|", "/").Replace("\n", " ")).Append('|');
+			for (int i = 0; i < remainingCells.Count; i++)
+			{
+				if (i > 0) sb.Append(';');
+				sb.Append(remainingCells[i].X).Append(',').Append(remainingCells[i].Z);
+			}
+			return sb.ToString();
+		}
+
+		public static RM_CommandRecord DeserializeState(string raw)
+		{
+			var rec = new RM_CommandRecord();
+			if (string.IsNullOrEmpty(raw))
+			{
+				return rec;
+			}
+			string[] parts = raw.Split('|');
+			if (parts.Length < 7)
+			{
+				return rec;
+			}
+			if (int.TryParse(parts[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out int k)
+				&& Enum.IsDefined(typeof(RM_CommandKind), k))
+			{
+				rec.kind = (RM_CommandKind)k;
+			}
+			int.TryParse(parts[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out rec.targetDepth);
+			int.TryParse(parts[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out rec.issuedTick);
+			if (int.TryParse(parts[3], NumberStyles.Integer, CultureInfo.InvariantCulture, out int g)
+				&& Enum.IsDefined(typeof(RM_GiveUpReason), g))
+			{
+				rec.lastGiveUpReason = (RM_GiveUpReason)g;
+			}
+			int.TryParse(parts[4], NumberStyles.Integer, CultureInfo.InvariantCulture, out rec.lastGiveUpTick);
+			rec.lastGiveUpText = parts[5] ?? "";
+
+			if (!string.IsNullOrEmpty(parts[6]))
+			{
+				string[] coords = parts[6].Split(';');
+				for (int i = 0; i < coords.Length; i++)
+				{
+					string[] xz = coords[i].Split(',');
+					if (xz.Length == 2
+						&& int.TryParse(xz[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out int x)
+						&& int.TryParse(xz[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out int z))
+					{
+						rec.remainingCells.Add(new RM_CellPos(x, z));
+					}
+				}
+			}
+			if (rec.remainingCells.Count == 0)
+			{
+				rec.kind = RM_CommandKind.None;
+			}
+			return rec;
+		}
+	}
+}

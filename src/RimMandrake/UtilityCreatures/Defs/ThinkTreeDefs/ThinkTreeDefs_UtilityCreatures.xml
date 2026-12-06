@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Inserted at Animal_PreWander (after SatisfyBasicNeeds so hunger/sleep cleanly preempt and trigger
+    give-up on bar given_up, and before idle wander). Active player command runs before unordered nature.
+  -->
+  <ThinkTreeDef>
+    <defName>RM_UtilityCreatures_Behavior</defName>
+    <insertTag>Animal_PreWander</insertTag>
+    <insertPriority>90</insertPriority>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="RimMandrake.UtilityCreatures.JobGiver_RM_UtilityCommand" />
+        <li Class="RimMandrake.UtilityCreatures.JobGiver_RM_UtilityNature" />
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+</Defs>
