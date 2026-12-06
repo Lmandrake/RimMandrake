@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "3d60e9df6e4c79a21d225dcafd315a26c750671465fed92735338f161ac2a5fa",
+  "body_sha256": "c87829868871f44b0b8ec86f80e9e866c894c640007f85e4460cb275f27ea05f",
   "reducer": 1,
   "shards": {
    "BACKFILL": 56743,
@@ -17,7 +17,8 @@
    "HOLDER.run-1796468305": 1395,
    "HOLDER.run-1796472016": 5013,
    "HOLDER.run-1796485351": 1070,
-   "HOLDER.run-1796551533": 2007
+   "HOLDER.run-1796551533": 2007,
+   "HOLDER.run-1796560662": 802
   }
  },
  "state": {
@@ -277,11 +278,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1796551533",
-   "done": "4 of 5 batch bars runnable and green (63f12e6a; reader repairs ef5a8da2); each_effect_once census red by design; not-runnable 9 to 5",
-   "next": "Conductor: rule each_effect_once circularity; then the two in-pass removals",
-   "ruled_out": "census red-seen before the tenants land",
-   "ts": "2026-12-06T11:05:39Z"
+   "by": "HOLDER.run-1796560662",
+   "done": "census stamp refreshed b1141982: 5 of 8 rows hold; only Pyrelands 0.3.0 rows open",
+   "next": "rerun the census when Pyrelands 0.3.0 lands its handoff, then record red-seen",
+   "ruled_out": "census red-seen while red without a fault",
+   "ts": "2026-12-06T12:48:04Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -373,7 +374,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 239,
+  "events": 241,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -714,7 +715,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-06T12:39:19Z",
+   "last": "2026-12-06T12:48:04Z",
    "lease": "run-1796560662",
    "released": false,
    "token": 18
@@ -751,7 +752,8 @@
    "HOLDER.run-1796468305",
    "HOLDER.run-1796472016",
    "HOLDER.run-1796485351",
-   "HOLDER.run-1796551533"
+   "HOLDER.run-1796551533",
+   "HOLDER.run-1796560662"
   ],
   "spend_tokens": 0,
   "spend_usd": 0.0,

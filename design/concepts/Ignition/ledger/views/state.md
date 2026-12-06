@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":25846,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007} body_sha256=8c77c8abf36d27250571c4a3f00d5ee17d780c5e648290431ebf3ff1ea714fa4 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":25846,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802} body_sha256=79f561945ab52ec6c65b0316886d3cfea1cb121353dfaafe6a1769bbc073946d -->
 # Ignition — mod ledger packet
-version 0.2.0 · stage offline_build · 239 events in 15 shards · reducer 1
-holder lease run-1796560662, token 18, last active 2026-12-06T12:39:19Z
+version 0.2.0 · stage offline_build · 241 events in 16 shards · reducer 1
+holder lease run-1796560662, token 18, last active 2026-12-06T12:48:04Z
 holder session 1fd6ca5c-c132-4303-9e83-af19be18be34, context 130471 of ceiling 400000
 
-## Last checkpoint (HOLDER.run-1796551533, 2026-12-06T11:05:39Z)
-- done: 4 of 5 batch bars runnable and green (63f12e6a; reader repairs ef5a8da2); each_effect_once census red by design; not-runnable 9 to 5
-- next: Conductor: rule each_effect_once circularity; then the two in-pass removals
-- ruled out: census red-seen before the tenants land
+## Last checkpoint (HOLDER.run-1796560662, 2026-12-06T12:48:04Z)
+- done: census stamp refreshed b1141982: 5 of 8 rows hold; only Pyrelands 0.3.0 rows open
+- next: rerun the census when Pyrelands 0.3.0 lands its handoff, then record red-seen
+- ruled out: census red-seen while red without a fault
 
 ## Open findings (11)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -109,6 +109,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 239 events (views/history.md; never read whole)
+- the full history: 241 events (views/history.md; never read whole)
 
-cursor: t=2026-12-06T12:39:19Z.1796560759377248381 (modledger.py since --mod Ignition t=2026-12-06T12:39:19Z.1796560759377248381 prints what changed after this packet)
+cursor: t=2026-12-06T12:48:04Z.1796561284616050894 (modledger.py since --mod Ignition t=2026-12-06T12:48:04Z.1796561284616050894 prints what changed after this packet)
