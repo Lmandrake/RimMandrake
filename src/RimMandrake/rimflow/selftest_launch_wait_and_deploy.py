@@ -12,6 +12,7 @@ dispatch state; the real game, bridge, ledger and state.json are never touched.
 """
 import json
 import os
+import subprocess
 import sys
 import tempfile
 
@@ -314,10 +315,21 @@ def t_a_game_only_def_refuses(fx):
           and not any("--apply" in c for c in fx.plan_calls()) and not fx.launched(),
           "a-game-only-def-refuses: a kept game-only def refuses, naming the file and --pull/--prune, no deploy (%s)"
           % (r[1] or "")[:220])
-    # a game-only texture a repo file names (PyrelandsAshCover.cs names Things/Filth/RM_FE_AshCover) is drift too
-    fx.plan(drift("-  Biomes/Pyrelands/Textures/Things/Filth/RM_FE_AshCover.png" + KEPT))
-    st = M.deploy_state(fx.root, P)
-    check(st.get("state") == "stuck" and any("RM_FE_AshCover.png" in x for x in st.get("loaded") or []),
+    # a game-only texture a repo file names is drift too. The names are searched in a fixture repo, so no change to a
+    # real mod's source decides this case.
+    repo = os.path.join(fx.root, "named_repo")
+    os.makedirs(os.path.join(repo, "src"), exist_ok=True)
+    with open(os.path.join(repo, "src", "Cover.cs"), "w") as f:
+        f.write('const string TexPath = "Things/Filth/RM_FX_Cover";\n')
+    for a in (["init", "-q"], ["add", "src/Cover.cs"]):
+        subprocess.run(["git", "-C", repo] + a, check=True, capture_output=True, timeout=120)  # budget: class=call
+    fx.plan(drift("-  Biomes/Pyrelands/Textures/Things/Filth/RM_FX_Cover.png" + KEPT))
+    was, M.REPO = M.REPO, repo
+    try:
+        st = M.deploy_state(fx.root, P)
+    finally:
+        M.REPO = was
+    check(st.get("state") == "stuck" and any("RM_FX_Cover.png" in x for x in st.get("loaded") or []),
           "a-game-only-def-refuses: a game-only texture a repo file names is loaded drift (read %s, %s)" % (
               st.get("state"), st.get("loaded")))
 
