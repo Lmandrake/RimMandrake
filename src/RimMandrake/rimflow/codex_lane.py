@@ -89,6 +89,31 @@ You are Gemini, the blind reader of this new machinery. You are not the writing 
 Publish the changed review record shard under `infrastructure/state/code_review/`; the lane closes this item when its
 check holds on main.
 """
+# Claude for mod builds (item RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS; the owner's answer of
+# 2026-12-05 about 10:30 PM PST, relayed by the Conductor: "First three items, NOT \"let it stop Sunday\""). While this
+# control-store switch is on, the ticket lane starts a Claude run on a list ticket only when claude_keeps() names why;
+# every other list ticket goes to Gemini first (also one with no test: Gemini writes the check first) or waits. The mod
+# pipeline is not this lane and is not touched.
+MOD_BUILDS_ONLY = "ticket_lane.claude_for_mod_builds_only"
+LEAN_HEAD = "Claude for mod builds:"
+LEAN_WAIT = LEAN_HEAD + " waits for Gemini room"
+GEMINI_LIST_BRIEF = """
+The ticket lane keeps Claude for mod builds (the switch ticket_lane.claude_for_mod_builds_only), so this list ticket
+came to you, Gemini, first. Its check may be no test, or it may have no check at all. Work it in this order:
+1. Read the ticket whole (`python3 src/RimMandrake/rimflow/cli.py show {item}`) and read it against today's code on
+   main (CLAUDE.md, "Old work is filtered before any process takes it").
+2. If its outcome already holds on main: close it with that evidence (`python3 src/RimMandrake/rimflow/cli.py close
+   {item} --no-code "<what holds>" --evidence "<what you ran and its result>" --seat BENCH --why "<why>" --publish`).
+3. If it is stale or wrong: drop it with the reason (`python3 src/RimMandrake/rimflow/cli.py drop {item} --reason
+   "<why>" --seat BENCH --why "<why>" --publish`). Do not do the work.
+4. Else write the check first: a selftest or an acceptance script that is red now for the ticket's reason. Attach it
+   (`python3 src/RimMandrake/rimflow/cli.py effect {item} --check "cmd:python3 <path>" --seat BENCH --why "<why>"
+   --publish`). Do the work, see the check green, publish with ./publish and explicit paths, and close the ticket with
+   the sha that ./publish printed.
+{test1}
+{test2}
+A fix of code gets one fresh read by a run that did not make it: {reader} That reader is not you.
+"""
 RECEIPT_RX = re.compile(r"\[consult\] receipt job (\S+)")
 # Hang guard (the class of call_deadline_lint.py) for one `systemctl --user is-active` read.
 SYSTEMCTL_TIMEOUT_S = 60  # budget: class=call
@@ -371,13 +396,15 @@ def claim_refusal(iid, state=None):
     return None
 
 
-def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None):
+def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lean=False):
     """Plan sends, landings, and provider returns. Edits only the lane state passed in. gemini: gemini_room()'s reading
     when the Gemini-first switch is on (None: today's routes); an easy ticket goes to Gemini before Codex while it
-    reads ok and its slots have room."""
+    reads ok and its slots have room. lean: the switch MOD_BUILDS_ONLY is on: every other list ticket that Gemini can
+    take (gemini_list_fit) goes to Gemini with the check-first brief while it has room, else out["lean_waits"] says
+    why it waits (list_dispatch._decide holds its Claude run)."""
     c = lane_cfg(cfg)
     out = {"take": [], "send": [], "land": [], "free": [], "rows": [], "check_first": set(), "return_to_claude": [],
-           "gemini_handoff": [], "gemini_passed": {}}
+           "gemini_handoff": [], "gemini_passed": {}, "list_first": set(), "lean_waits": {}}
     if not c.get("enabled") and not cst.get("items"):
         return out
     recs = cst.setdefault("items", {})
@@ -420,9 +447,12 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None):
             res = r.get("remote_result") if r.get("host") else result_of(r.get("job") or "")
             if res and res.get("state") in ("built", "failed", "void", "whole_returned"):
                 r.update(state=res["state"], why=res.get("why"), at=now)
-                if r.get("kind") in GEMINI_KINDS and res["state"] == "whole_returned" and res.get("outcome") == "fails":
+                if r.get("kind") in GEMINI_KINDS and res["state"] == "whole_returned" and (
+                        res.get("outcome") == "fails" or (r.get("list_first") and "outcome" not in res)):
                     # a Gemini try whose check read fails on the published result: GEMINI_TRIES of them hand the
-                    # ticket to an Opus run (gemini_fit, gemini_handoff). A check that could not look spends no try
+                    # ticket to an Opus run (gemini_fit, gemini_handoff). A check that could not look spends no try.
+                    # A list ticket's try with no check to read (MOD_BUILDS_ONLY: Gemini was to write it) counts too:
+                    # a ticket that its try closed or gave a holding check leaves the lane by its own check
                     r["gemini_failed"] = int(r.get("gemini_failed") or 0) + 1
                     r["gemini_jobs"] = list(r.get("gemini_jobs") or []) + [r.get("job")]
                 if str(r.get("kind") or "").startswith("gemini"):
@@ -570,8 +600,25 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None):
                 continue
             out["gemini_passed"][iid] = (_one(gemini.get("why"), 200) if not gemini.get("ok") else
                                          "its %d slots are full" % gemini["max_live"])
+        elif lean and not repair and gemini_list_fit(iid, it, r, now):
+            # MOD_BUILDS_ONLY: a list ticket with no test goes to Gemini as a whole job that writes its check first;
+            # with no Gemini room it waits (lean_waits), and the Claude lane says why on its row
+            if gemini is not None and gemini.get("ok") and gemini["live"] < gemini["max_live"]:
+                gemini["live"] += 1
+                out["take"].append(iid)
+                out["send"].append(iid)
+                out["kinds"][iid] = "gemini"
+                out["list_first"].add(iid)
+                row(iid, "gemini_send", "%s Gemini first, also with no test: Gemini reads it against today's code and "
+                    "closes, drops, or writes its check first (%s; %d of %d Gemini slots live before it)"
+                    % (LEAN_HEAD, _one(gemini.get("why"), 160), gemini["live"] - 1, gemini["max_live"]))
+                continue
+            out["lean_waits"][iid] = ("the Gemini-first rule is off (%s)" % _one(cst.get("gemini_first", {}).get(
+                "why") or "the lane has no Gemini", 200) if gemini is None else _one(gemini.get("why"), 200)
+                if not gemini.get("ok") else "its %d slots are full" % gemini["max_live"])
         if (gemini is not None and int(r.get("gemini_failed") or 0) >= GEMINI_TRIES and not r.get("handoff_noted")
-                and not ordered_here(it) and it.get("verdict") == "fails" and kind == "build"):
+                and not ordered_here(it) and kind == "build" and (
+                    it.get("verdict") == "fails" or (r.get("list_first") and it.get("verdict") != "holds"))):
             out["gemini_handoff"].append(iid)
         if not share_r[0]:
             if ordered_here(it):
@@ -695,6 +742,17 @@ def sent_alive(rec, alive=unit_alive):
         rec.pop("admission_why", None)
         return reading.value
     return alive(rec.get("unit"))
+
+
+def lean_marks(facts, waits):
+    """-> facts where each ticket that waits for Gemini room under MOD_BUILDS_ONLY carries `gemini_wait`: why Gemini
+    did not take it this tick (list_dispatch._decide says it on the ticket's row)."""
+    items = facts.get("items")
+    if not waits or items is None:
+        return facts
+    f = dict(facts)
+    f["items"] = {i: (dict(v, gemini_wait=waits[i]) if i in waits else v) for i, v in items.items()}
+    return f
 
 
 def take_out(facts, ids):
@@ -929,11 +987,16 @@ def execute(cfg, cst, out, facts, now, fx=None):
             import new_machinery_review as NMR
 
             hand = dict(hand, brief=NMR.brief_text(iid, it) + GEMINI_REVIEW_BRIEF + (hand.get("brief") or ""))
+        list_first = iid in (out.get("list_first") or ())
+        if list_first:      # MOD_BUILDS_ONLY: read it against today's code; close, drop, or write the check first
+            hand = dict(hand, brief=list_brief(iid) + (hand.get("brief") or ""))
         packet = dict(item=iid, effect=it.get("effect"), title=it.get("title"), out=_one(it.get("out"), 2000),
                       kind=kind, at=now, attempt=attempt, brief="", **{k: v for k, v in hand.items() if k != "brief"})
         packet.update(whole=whole, brief=hand.get("brief", ""))
         if check_first:
             packet["check_first"] = True
+        if list_first:
+            packet["list_first"] = True
         if packet.get("direct"):
             packet["route_reason"] = rows[iid]["why"]
             rows[iid]["attempt"] = attempt
@@ -959,6 +1022,8 @@ def execute(cfg, cst, out, facts, now, fx=None):
                 attempt_record[key] = previous[key]
         if check_first:
             attempt_record["check_first"] = True
+        if list_first:
+            attempt_record["list_first"] = True
         if packet.get("direct"):
             attempt_record.update(request=previous["request"], queued_at=previous["queued_at"],
                                   why=rows[iid]["why"])
@@ -1218,7 +1283,8 @@ def step(cfg, st, facts, now, fx, apply, account):
         from work_router import gemini_account
         available = fx.get("gemini_available") or (lambda: gemini_account().kind == "value")
         gemini = gemini_room(cfg, cst, facts, now, fx, available)
-        out = plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=gemini)
+        lean = bool(facts.get("claude_lean"))
+        out = plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=gemini, lean=lean)
         offer_gemini(cfg, cst, out, facts, now, available, gemini=gemini)
         if apply:
             import list_dispatch as LD
@@ -1227,7 +1293,7 @@ def step(cfg, st, facts, now, fx, apply, account):
         else:
             for r in out["rows"]:
                 r["decision"] = DRY.get(r["decision"], r["decision"])
-        return after_gemini(take_out(facts, out["take"]), cst), out["rows"]
+        return lean_marks(after_gemini(take_out(facts, out["take"]), cst), out.get("lean_waits")), out["rows"]
     except Exception as e:  # noqa: BLE001
         claimed = [iid for iid, rec in (st.get("codex_lane", {}).get("items") or {}).items()
                    if rec.get("direct") and rec.get("state") in ("queued", "sent")]
@@ -1326,6 +1392,85 @@ def gemini_fit(it, rec, kind, rx, now):
         return True
     return (state == "whole_returned" and rec.get("kind") == ("gemini-review" if kind == "review" else "gemini")
             and int(rec.get("gemini_failed") or 0) < GEMINI_TRIES)
+
+
+def mod_builds_only_on(fx=None):
+    """-> (on, why): the control store's switch MOD_BUILDS_ONLY (`./pipe settings`; its first row ships on). A switch
+    that cannot be read is off, with its cause: the lane keeps today's routes, as gemini_first_on does."""
+    fx = fx or {}
+    try:
+        if "claude_for_mod_builds" in fx:
+            value = fx["claude_for_mod_builds"]()
+        else:
+            import control_settings as S
+            value = S.setting(MOD_BUILDS_ONLY)
+    except Exception as e:  # noqa: BLE001 - an unread switch keeps today's routes, by name
+        return False, "COULD NOT LOOK at the switch %s (%s: %s): today's routes" % (
+            MOD_BUILDS_ONLY, type(e).__name__, _one(e, 200))
+    if value is True:
+        return True, "on"
+    return False, "the switch %s is off: today's routes" % MOD_BUILDS_ONLY
+
+
+def claude_keeps(iid, it):
+    """-> why a Claude run may start on this list ticket while MOD_BUILDS_ONLY is on, else None. Pure. The cases of the
+    order: the readiness list of an advancing mod marks it BLOCKS; an operations alarm; a broken live promise; a
+    provider order; Gemini's tries failed (after_gemini); live work (it needs more than offline work); graphics. A live
+    game that a judge or a live check takes is the caller's (list_dispatch._decide: game)."""
+    import work_bundle as WB
+
+    it = it or {}
+    if it.get("blocks"):
+        return "the readiness list of the advancing mod %s marks it BLOCKS" % it["blocks"]
+    if WB.URGENT_OPS_RX.match(str(iid or "")):
+        return "an operations alarm"
+    if it.get("live_broken"):
+        return "its live promise is broken (%s)" % _one(it["live_broken"], 120)
+    provider = str(it.get("provider") or "").strip().lower()
+    if provider:
+        return "it is ordered to %s" % provider
+    if it.get("after_gemini"):
+        return it["after_gemini"]
+    needs = it.get("needs") or "offline"
+    if needs != "offline":
+        return "it needs %s; Gemini takes offline work only" % needs
+    if graphics(it):
+        return "graphics keep their route"
+    return None
+
+
+def gemini_list_fit(iid, it, rec, now):
+    """-> True for a list ticket that Gemini takes first while MOD_BUILDS_ONLY is on and gemini_fit() does not: no case
+    of claude_keeps(), not a mod's work, not a fresh-reader ticket (offer_gemini) or a machinery review (its own
+    routes), its check fails or cannot look or it has no check, no route, judge or lane cause as its next step, not
+    parked, held, off, claimed or its filer's own; and no try yet, a void try, or fewer than GEMINI_TRIES Gemini
+    tries that left the ticket open."""
+    import fresh_reader as FR
+    import list_shape as LS
+
+    it = it or {}
+    if claude_keeps(iid, it) or mod_item(it) or (it.get("mod_work") or {}).get("unreadable") or FR.is_reader(it):
+        return False
+    if kind_of(it) == "review" or it.get("verdict") == "holds":
+        return False
+    if it.get("claimed") or it.get("route") or it.get("judge") or it.get("lane_cause") is not None:
+        return False
+    if gemini_park(it, now) or LS.filer_owns(it):
+        return False
+    state = (rec or {}).get("state")
+    if state in (None, "void_seen"):
+        return True
+    return (state == "whole_returned" and rec.get("kind") == "gemini"
+            and int(rec.get("gemini_failed") or 0) < GEMINI_TRIES)
+
+
+def list_brief(iid):
+    """-> the brief of a Gemini job on a list ticket under MOD_BUILDS_ONLY: GEMINI_LIST_BRIEF with the two tests of
+    CLAUDE.md, Touching code has a cost (brief_new.LINES test1, fixer_rule.text) and the fresh-reader line."""
+    import brief_new as BN
+    import fixer_rule as FRULE
+
+    return GEMINI_LIST_BRIEF.format(item=iid, test1=BN.LINES["test1"], test2=FRULE.text(), reader=FRULE.READER_LINE)
 
 
 def after_gemini(facts, cst):

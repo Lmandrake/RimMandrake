@@ -45,6 +45,50 @@ sign-in, a quota refusal, a closed 5-hour window, the machine's load line and th
   (its `answer.md` and `result.json`). The Claude lane then gives the ticket an Opus run, never the Sonnet run that
   its test check would pick (`after_gemini`).
 
+### Claude for mod builds (the owner's answer of 2026-12-05; item RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS)
+
+The owner's answer of 2026-12-05, about 10:30 PM PST, to the Conductor's four options for the Claude account until
+its reset: "First three items, NOT \"let it stop Sunday\"". Two of the three are this rule: Claude for mod builds only,
+and list tickets with no test go to Gemini too. The switch is the control store's row
+`ticket_lane.claude_for_mod_builds_only` (step `claude-for-mod-builds`; its first row ships on;
+`./pipe set ticket_lane.claude_for_mod_builds_only false --why "..."` turns it off). Code: `codex_lane.MOD_BUILDS_ONLY`,
+`mod_builds_only_on`, `claude_keeps`, `gemini_list_fit`, `list_brief`, `plan(lean=...)`; `list_dispatch.lean_hold`
+and the gate in `_decide`.
+
+While the switch is on, the ticket lane starts a Claude run on a list ticket only when `claude_keeps` names why:
+
+- the readiness list of an advancing mod marks it BLOCKS (the tick's `blocks` fact; a ticket that is only on the mod's
+  path by heading, parent or cause is not this case);
+- an operations alarm (`OPS_*`, `work_bundle.URGENT_OPS_RX`) or a broken live promise (`live_broken`);
+- live work: it needs more than offline work, or a judge or a live check takes a live game this tick;
+- graphics (`codex_lane.graphics`);
+- Gemini's `GEMINI_TRIES` tries left it open (`after_gemini`, with the note that names each job folder);
+- a provider order.
+
+Every other list ticket goes to Gemini first, or waits:
+
+- A ticket that the lane gives Codex keeps Gemini first and then Codex (above). Codex is no Claude run.
+- Any other offline list ticket (a check that is no test, a check that cannot look, or no check), not parked, held, off,
+  claimed, its filer's own, routed or a lane cause, goes to Gemini as a whole job (`gemini_list_fit`). Its brief
+  (`list_brief`) tells Gemini to read it against today's code; to close it with the evidence when its outcome already
+  holds; to drop it with the reason when it is stale; else to write a check that is red now, attach it, do the work,
+  see it green, publish and close. The brief carries the two tests of CLAUDE.md, Touching code has a cost, and the
+  fresh-reader line: a fix of code is read by a run that did not make it.
+- A Gemini list try that leaves the ticket open counts one try, also when there was no check to read. After
+  `GEMINI_TRIES`, Claude keeps it (an Opus run).
+- When Gemini has no room (its leave line, the sign-in, a quota refusal, a closed 5-hour window, the load line, its
+  slots, or the Gemini-first switch off), the ticket waits. Its row is `gemini_waits`: "Claude for mod builds: waits
+  for Gemini room (<why>)". A run that Gemini does not take (a judge of a routed part, a lane-cause diagnosis, a kind
+  bundle, a close-fix run) waits too, and its row names the run. Each row names the two ways out: `rimflow provider
+  <id> --to claude`, or the switch off.
+- A ticket whose wait has lasted `LEAN_TELL_S` (a day) goes on the Conductor's list once for that wait.
+- Old tickets by home start no Opus Work bundle (the `-onboard` row reads `gemini_waits`).
+- The Conductor's run-now (`list_dispatch.py tick --only`) is his act and is not held. The mod pipeline (builders,
+  judges, fixers, the Designer) is not this lane and is not touched.
+
+A switch that cannot be read is off (today's routes), with its cause in the lane state (`claude_for_mod_builds`), as
+the Gemini-first switch is.
+
 Pacing reuses Codex's door. Gemini's pool is the meter account `agy` of the account plan (`./acct account add agy`).
 Its reading is Augur's Antigravity row of the Gemini pool. Its leave line is a step of the plan, normally a line
 schedule that ramps down over Gemini's week (`./acct line agy --schedule "..."`), so that the pool lasts to its
@@ -64,6 +108,9 @@ without `--apply`: `would_gemini` rows). `work_router.py replay` replays the pro
 cannot decide this rule.
 
 ## LIMITS
+
+- `LEAN_TELL_S` (1 day, in `list_dispatch.py`): not a limit that ends work. The order: "A ticket that waits this way
+  for more than a day is listed for the Conductor, once."
 
 - `GEMINI_MAX_LIVE` (4, in `codex_lane.py`; a `codex_lane.gemini_max_live` key in `list_dispatch.json` would override it, and none is set): the Gemini units at once on Archmagi.
   Danger: memory failure (Archmagi, 27.4 GiB, returned ENOMEM on 2026-11-29 at load 37 to 50). Evidence:
@@ -114,4 +161,10 @@ Conductor types the schedule again (`./acct status` prints each point that is ou
 - **the switch off restores todays routes.** The switch off, or a switch that cannot be read, gives today's routes: the easy ticket to Codex and a fresh read to Gemini without the leave line; the switch is the control store's row.
 - **fresh reads take gemini line and slots.** With the switch on, a fresh read goes to Gemini only while Gemini's leave line reads yes and a Gemini slot is free; otherwise the Claude lane keeps it.
 - **two failed gemini tries hand the ticket to opus.** A Gemini try whose check does not hold on the published result is counted; after one, Gemini tries again; after two, the lane writes one note naming the job folders, and the Claude lane launches Opus for the ticket. A try whose check holds counts nothing.
+- **claude for mod builds sends a list ticket to gemini first with the check first brief.** With the switch on and Gemini room, a list ticket whose check is no test, or that has no check, goes to Gemini as a whole job whose brief reads the ticket against today's code, closes or drops it, or writes its check first, and carries the two tests and the fresh-reader line; with the switch off the same tickets take Claude runs.
+- **claude for mod builds holds a list ticket that gemini cannot take now.** At Gemini's leave line, with the Gemini-first switch off, or with its slots full, such a ticket starts no Claude run: its row reads `gemini_waits` and says why; a run that Gemini does not take waits and says which; a ticket that the lane gives Codex still goes to Codex; old tickets start no Work bundle.
+- **claude for mod builds keeps blocks alarms live graphics failed and ordered tickets.** A BLOCKS ticket of an advancing mod, an operations alarm, a broken live promise, live work, a judge that takes a live game, graphics, a ticket that Gemini failed twice and a provider order still start a Claude run; the same ticket without its case waits; a mod's work stays the mod pipeline's.
+- **claude for mod builds tells the conductor once after a day of waiting.** A ticket whose `gemini_waits` decision has lasted a day is listed for the Conductor once for that wait; a shorter wait is not listed.
+- **claude for mod builds counts a gemini try that leaves the ticket open.** A Gemini list try with no check to read counts one try; the second hands the ticket to an Opus run with the note of each job.
+- **claude for mod builds is on by default and off restores todays routes.** The switch's first row ships on and list_dispatch.json does not override it; off, or a switch that cannot be read, gives today's Claude routes; the Conductor's run-now is not held.
 - **gemini pacing is the account plans leave line.** `./acct account add agy` adds Gemini's pool as a meter account, and `can_use` answers for it from its reading against its step's line: a line schedule that ramps over the week refuses a pool spent faster than the week and allows the rest near the reset; no reading is COULD NOT LOOK.

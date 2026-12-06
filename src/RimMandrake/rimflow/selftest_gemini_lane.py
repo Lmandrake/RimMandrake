@@ -327,9 +327,12 @@ def _cfg(**lane):
 
 class _Tick(object):
     """One tick's fakes: Gemini's line, the switch and the sign-in; what each lane launched; the notes written."""
-    def __init__(self, gemini=G_OK, first=True, available=True, load=1.0, pools=None):
+    def __init__(self, gemini=G_OK, first=True, available=True, load=1.0, pools=None, lean=None, onboard=None,
+                 games=None):
         self.gemini, self.first, self.available, self.load, self.pools = gemini, first, available, load, pools or {}
-        self.claude, self.codex, self.notes, self.packets = [], [], [], []
+        self.lean, self.onboard = lean, onboard     # lean None: the switch is read from the (seeded test) store
+        self.games = games
+        self.claude, self.codex, self.notes, self.packets, self.needs = [], [], [], [], []
 
     def fx(self, items):
         def first():
@@ -343,16 +346,25 @@ class _Tick(object):
             self.codex.append(iid)
             return 0, "ok", "rm-codex-lane-%s" % iid
 
-        return {"facts": lambda st: {"items": items, "runs": {}, "other_live": 0, "systems": None, "onboard": None,
-                                     "load": self.load, "cores": 14, "recent": None, "hosts": {}, "pool": None},
-                "account": lambda: (True, ""),
-                "launch": lambda *a, **k: (self.claude.append((a[0], a[1])) or (0, "DETACHED u-%s" % a[0], "u-" + a[0])),
-                "codex_notice": lambda: {}, "codex_advice": lambda: C_OK,
-                "codex_launch": lane_launch, "codex_alive": lambda unit: True,
-                "patch_check": lambda path: (True, ""), "need": lambda *a, **k: None,
-                "gemini_first": first, "gemini_advice": lambda: self.gemini,
-                "gemini_available": lambda: self.available, "agy_pools": lambda now: self.pools,
-                "note": lambda iid, text: self.notes.append((iid, text)) or 0}
+        def lean():
+            if isinstance(self.lean, Exception):
+                raise self.lean
+            return self.lean
+
+        fx = {"facts": lambda st: {"items": items, "runs": {}, "other_live": 0, "systems": None,
+                                   "onboard": self.onboard, "load": self.load, "cores": 14, "recent": None,
+                                   "hosts": {}, "pool": None, "games": self.games},
+              "account": lambda: (True, ""),
+              "launch": lambda *a, **k: (self.claude.append((a[0], a[1])) or (0, "DETACHED u-%s" % a[0], "u-" + a[0])),
+              "codex_notice": lambda: {}, "codex_advice": lambda: C_OK,
+              "codex_launch": lane_launch, "codex_alive": lambda unit: True,
+              "patch_check": lambda path: (True, ""), "need": lambda text, now: self.needs.append(text),
+              "gemini_first": first, "gemini_advice": lambda: self.gemini,
+              "gemini_available": lambda: self.available, "agy_pools": lambda now: self.pools,
+              "note": lambda iid, text: self.notes.append((iid, text)) or 0}
+        if self.lean is not None:
+            fx["claude_for_mod_builds"] = lean
+        return fx
 
 
 def _fresh():
@@ -633,6 +645,177 @@ def t_gemini_pacing_is_the_account_plans_leave_line():
     assert GL.advice()["state"] == "UNMEASURED"       # a test child never reads the live plan
 
 
+# ---- Claude for mod builds (codex_lane.MOD_BUILDS_ONLY; item RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS)
+
+NOTEST = "path-has:design/x.md::y"      # a check that is no test: before the switch, an Opus or Sonnet Claude run
+
+
+def _waits(rd, iid):
+    import codex_lane as CL
+    d, why = _decision(rd, iid)
+    return d == "gemini_waits" and why.startswith(CL.LEAN_HEAD), (iid, d, why)
+
+
+def t_claude_for_mod_builds_sends_a_list_ticket_to_gemini_first_with_the_check_first_brief():
+    import codex_lane as CL
+    import fixer_rule
+    items = {"P": _item(effect=NOTEST),                                          # a check that is no test
+             "Q": _item(effect=None, verdict=None, shape_due=True, shape_why="no outcome check")}   # no check at all
+    rd = _tick(items, _Tick(lean=True))
+    for iid in items:
+        d, why = _decision(rd, iid)
+        assert d == "would_gemini" and why.startswith(CL.LEAN_HEAD), (iid, d, why)
+    t = _Tick(lean=True)
+    rd = _tick(items, t, apply=True)
+    assert t.claude == [] and sorted(p["item"] for p in t.packets) == ["P", "Q"], (t.claude, t.packets)
+    for pk in t.packets:        # a whole Gemini job whose brief reads the ticket first and writes its check first
+        assert pk["provider"] == "gemini" and pk["whole"] is True and pk.get("list_first") is True, pk
+        b = pk["brief"]
+        for part in ("cli.py show %s" % pk["item"], "already holds", "drop %s" % pk["item"], "write the check first",
+                     "red now", "Test 1", fixer_rule.STATEMENT, fixer_rule.EVIDENCE[2], "fresh_reader.py read --fix"):
+            assert part in b, (part, b)
+    # the switch off: today's routes, the same tickets take Claude runs
+    t = _Tick(lean=False)
+    rd = _tick(items, t)
+    assert _decision(rd, "P")[0] == "would_launch", rd["items"].get("P")
+    assert _decision(rd, "Q")[0] == "would_launch", rd["items"].get("Q")
+
+
+def t_claude_for_mod_builds_holds_a_list_ticket_that_gemini_cannot_take_now():
+    import codex_lane as CL
+    for t, said in ((_Tick(lean=True, gemini=G_LINE), "leave line"), (_Tick(lean=True, first=False), "off")):
+        rd = _tick({"P": _item(effect=NOTEST)}, t, apply=True)
+        ok, got = _waits(rd, "P")
+        assert ok and CL.LEAN_WAIT in got[2] and said in got[2], got
+        assert t.claude == [] and t.packets == [], (t.claude, t.packets)
+    t = _Tick(lean=True)        # Gemini's slots are full: the third waits
+    items = {"A": _item(effect=NOTEST), "B": _item(effect=NOTEST), "C": _item(effect=NOTEST)}
+    rd = _tick(items, t, gemini_max_live=2)
+    got = sorted(_decision(rd, i)[0] for i in items)
+    assert got == ["gemini_waits", "would_gemini", "would_gemini"], got
+    # a run that Gemini does not take (a judge of a routed part) waits too, and says so
+    judged = _item(effect=None, verdict=None, route={"who": "judge", "ask": "judge it", "resumes": "x"},
+                   judge={"live": False})
+    rd = _tick({"J": judged}, _Tick(lean=True))
+    ok, got = _waits(rd, "J")
+    assert ok and "judge" in got[2], got
+    # an easy ticket (a test) that Gemini cannot take keeps today's route: Codex, which is no Claude run
+    rd = _tick({"E": _item()}, _Tick(lean=True, gemini=G_LINE))
+    assert _decision(rd, "E")[0] == "would_codex", rd["items"].get("E")
+    # old tickets by home start no Opus Work bundle
+    rd = _tick({}, _Tick(lean=True, onboard={"homes": {}}))
+    assert _decision(rd, "-onboard")[0] == "gemini_waits", rd["items"].get("-onboard")
+    rd = _tick({}, _Tick(lean=False, onboard={"homes": {}}))
+    assert _decision(rd, "-onboard")[0] == "onboard", rd["items"].get("-onboard")
+
+
+def _kept(iid, it, seed=None, **tick):
+    """-> the ticket's decision under the switch on, with Gemini at its line, so a kept ticket shows as a Claude run."""
+    if seed:
+        seed()
+    rd = _tick({iid: it}, _Tick(lean=True, gemini=G_LINE, **tick), keep=bool(seed))
+    return _decision(rd, iid)
+
+
+def t_claude_for_mod_builds_keeps_blocks_alarms_live_graphics_failed_and_ordered_tickets():
+    cases = {"blocks": ("B", _item(effect=NOTEST, blocks="Pyrelands")),
+             "an operations alarm": ("RIMMANDRAKE_OPS_DISK_ALARM", _item(effect=NOTEST)),
+             "a broken live promise": ("L", _item(effect=NOTEST, live_broken="rm-foo.timer is dead")),
+             "live work": ("N", _item(effect=NOTEST, needs="bridge")),
+             "graphics": ("G", _item(effect=NOTEST, title="art_eval verdicts drop a row")),
+             "an order": ("K", _item(effect=NOTEST, provider="claude"))}
+    for case, (iid, it) in cases.items():
+        d, why = _kept(iid, it)
+        assert d == "would_launch", (case, d, why)
+    # Gemini's two tries failed: an Opus run takes it, past the switch
+    job1 = os.path.join(_TMP, "jobs", "F-first")
+    d, why = _kept("F", _item(effect=NOTEST), seed=lambda: _seed_try("F", 1, "fails", jobs=[job1]))
+    assert d == "would_launch" and "Gemini tries" in why, (d, why)
+    # the plain ticket of each case, without its case, waits: each case is what keeps it
+    plain = {"B": _item(effect=NOTEST), "X_ALARM": _item(effect=NOTEST), "N": _item(effect=NOTEST)}
+    rd = _tick(plain, _Tick(lean=True, gemini=G_LINE))
+    for iid in plain:
+        ok, got = _waits(rd, iid)
+        assert ok, got
+    # a judge whose ask needs in-game captures takes a free game: Claude keeps it; with no game it waits for one
+    judged = _item(effect=None, verdict=None, route={"who": "judge", "ask": "judge the captures", "resumes": "x"},
+                   judge={"live": True})
+    d, why = _kept("J", judged, games=[{"game": "ArchSmall", "state": "FREE"}])
+    assert d == "would_judge", (d, why)
+    # a mod's work is the mod pipeline's: the switch does not touch it
+    d, why = _kept("M", _item(effect=NOTEST, mod_work={"mod": "Pyrelands"}, home="mod:Pyrelands"))
+    assert d == "mod_work", (d, why)
+
+
+def t_claude_for_mod_builds_tells_the_conductor_once_after_a_day_of_waiting():
+    import list_dispatch as LD
+    _fresh()
+    LD._write(os.path.join(LD.sdir(), "state.json"), {"kind_since": {"P": ["gemini_waits", NOW - 2 * 86400]}})
+    t = _Tick(lean=True, gemini=G_LINE)
+    _tick({"P": _item(effect=NOTEST)}, t, apply=True, keep=True)
+    assert len(t.needs) == 1 and "P:" in t.needs[0] and "waited since" in t.needs[0], t.needs
+    t = _Tick(lean=True, gemini=G_LINE)      # the same wait is listed once
+    _tick({"P": _item(effect=NOTEST)}, t, apply=True, keep=True)
+    assert t.needs == [], t.needs
+    _fresh()        # a wait under a day is not listed
+    LD._write(os.path.join(LD.sdir(), "state.json"), {"kind_since": {"P": ["gemini_waits", NOW - 3600]}})
+    t = _Tick(lean=True, gemini=G_LINE)
+    _tick({"P": _item(effect=NOTEST)}, t, apply=True, keep=True)
+    assert t.needs == [], t.needs
+
+
+def t_claude_for_mod_builds_counts_a_gemini_try_that_leaves_the_ticket_open():
+    import list_dispatch as LD
+    # a list try with no check to read (Gemini was to write it) that left the ticket open counts a try: the next
+    # tick sends it again; the second hands it to an Opus run with the note of what Gemini tried
+    job = os.path.join(_TMP, "jobs", "Q-0")
+    os.makedirs(job, exist_ok=True)
+    with open(os.path.join(job, "result.json"), "w", encoding="utf-8") as f:
+        json.dump({"state": "whole_returned", "why": "Gemini returned; this item names no outcome check",
+                   "model": GL.DEFAULT_MODEL, "account": GL.POOL}, f)
+    q = _item(effect=None, verdict=None, shape_due=True, shape_why="no outcome check")
+    for tries, want in ((0, "gemini_sent"), (1, "launched")):
+        _fresh()
+        rec = {"state": "sent", "kind": "gemini", "whole": True, "job": job, "unit": "rm-codex-lane-Q", "at": NOW,
+               "voids": 0, "list_first": True}
+        if tries:
+            rec.update(gemini_failed=tries, gemini_jobs=["earlier"])
+        LD._write(os.path.join(LD.sdir(), "state.json"), {"codex_lane": {"items": {"Q": rec}}})
+        t = _Tick(lean=True)
+        rd = _tick({"Q": q}, t, apply=True, keep=True)
+        lane = LD._read(os.path.join(LD.sdir(), "state.json"), {})["codex_lane"]["items"]["Q"]
+        assert lane["gemini_failed"] == tries + 1, lane
+        assert _decision(rd, "Q")[0] == want, (tries, rd["items"].get("Q"))
+        if tries:
+            assert t.claude == [("Q", "opus")] and len(t.notes) == 1 and "GEMINI LANE" in t.notes[0][1], (t.claude,
+                                                                                                        t.notes)
+
+
+def t_claude_for_mod_builds_is_on_by_default_and_off_restores_todays_routes():
+    import codex_lane as CL
+    import control_settings as S
+    d = S.DECLARATIONS[CL.MOD_BUILDS_ONLY]
+    assert d.step == "claude-for-mod-builds" and d.step in S.STEPS, d
+    assert S._OPTIONAL_SOURCE_DEFAULTS[(d.source, d.key)] is True       # the live first row ships on
+    assert CL.mod_builds_only_on({"claude_for_mod_builds": lambda: True}) == (True, "on")
+    for value in (False, RuntimeError("no row: ticket_lane.claude_for_mod_builds_only")):
+        def read(v=value):
+            if isinstance(v, Exception):
+                raise v
+            return v
+        on, why = CL.mod_builds_only_on({"claude_for_mod_builds": read})
+        assert on is False and CL.MOD_BUILDS_ONLY in why, (on, why)
+        t = _Tick(lean=value)
+        rd = _tick({"P": _item(effect=NOTEST)}, t)
+        assert _decision(rd, "P")[0] == "would_launch", (value, rd["items"].get("P"))
+    # a run-now (--only) is the Conductor's act: the switch does not hold it
+    import list_dispatch as LD
+    _fresh()
+    t = _Tick(lean=True)
+    rd = LD.tick(_cfg(), False, fx=t.fx({"P": _item(effect=NOTEST)}), now=NOW, only=["P"])
+    assert _decision(rd, "P")[0] == "would_launch", rd["items"].get("P")
+
+
 def _point(t):
     import account_plan as AP
     from datetime import datetime
@@ -651,7 +834,13 @@ def main():
              t_the_switch_off_restores_todays_routes, t_fresh_reads_take_gemini_line_and_slots,
              t_two_failed_gemini_tries_hand_the_ticket_to_opus, t_a_machinery_review_goes_to_gemini_first,
              t_failed_gemini_reviews_go_to_codex_not_opus, t_graphics_keep_their_route,
-             t_the_gemini_cap_is_set_from_the_measurement, t_gemini_pacing_is_the_account_plans_leave_line)
+             t_the_gemini_cap_is_set_from_the_measurement, t_gemini_pacing_is_the_account_plans_leave_line,
+             t_claude_for_mod_builds_sends_a_list_ticket_to_gemini_first_with_the_check_first_brief,
+             t_claude_for_mod_builds_holds_a_list_ticket_that_gemini_cannot_take_now,
+             t_claude_for_mod_builds_keeps_blocks_alarms_live_graphics_failed_and_ordered_tickets,
+             t_claude_for_mod_builds_tells_the_conductor_once_after_a_day_of_waiting,
+             t_claude_for_mod_builds_counts_a_gemini_try_that_leaves_the_ticket_open,
+             t_claude_for_mod_builds_is_on_by_default_and_off_restores_todays_routes)
     try:
         for test in tests:
             test()

@@ -36,6 +36,7 @@ STEPS = {
     "role-schedule": 3,
     "account-plan": 3,
     "gemini-first": 2,
+    "claude-for-mod-builds": 2,
 }
 SCOPE = "settings"
 # budget: danger=a locked store holds a launch decision or a settings read; its reach leaves no record; no record of its run
@@ -516,6 +517,12 @@ DECLARATIONS = registry((
                 "Easy tickets and fresh reads keep going to Gemini when an operator needs today's routes back.",
                 "The owner's order of 2026-12-05: easy code work and reads drain Gemini first; one switch turns it off.",
                 "gemini-first", _LANE, ("codex_lane", "gemini_first")),
+    # Its own step, for the same reason as gemini-first.
+    Declaration("ticket_lane.claude_for_mod_builds_only", ValueType("bool"), 2,
+                "The Claude account runs out before its reset when list tickets that Gemini could take start Claude runs.",
+                "The owner's answer of 2026-12-05 about 10:30 PM PST: Claude for mod builds; list tickets go to Gemini "
+                "first, also with no test, or wait (codex_lane.claude_keeps names the cases Claude keeps).",
+                "claude-for-mod-builds", _LANE, ("claude_for_mod_builds_only",)),
     Declaration("mod_pipeline.cap_tokens", ValueType("int", bounds=(1_000_000, 250_000_000)), 2,
                 "Runaway unattended builder burn spends an entire account in one run.",
                 "Owner 2026-11-12: do not let any burn reach 90M; 37.5M weighted_v2 tokens bounds Opus builds.",
@@ -1619,6 +1626,9 @@ _OPTIONAL_SOURCE_DEFAULTS = {
     # The first row of a switch declared after its file's keys moved: the rule ships on (the owner's order of
     # 2026-12-05); `./pipe set ticket_lane.codex_lane.gemini_first false` turns it off.
     (_LANE, ("codex_lane", "gemini_first")): True,
+    # The same for Claude for mod builds (item RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS): on
+    # from its landing; `./pipe set ticket_lane.claude_for_mod_builds_only false --why "..."` turns it off.
+    (_LANE, ("claude_for_mod_builds_only",)): True,
 }
 
 

@@ -735,6 +735,45 @@ def decide(cfg, st, facts, now, account=(True, "")):
     return rows, launches
 
 
+# Not a limit that ends work: a ticket that waits for Gemini room under codex_lane.MOD_BUILDS_ONLY this long is listed
+# for the Conductor once (the order: "A ticket that waits this way for more than a day is listed for the Conductor").
+LEAN_TELL_S = 86400
+
+
+def lean_hold(row, put, iid, it, s, st, now):
+    """Hold a list ticket's Claude run under codex_lane.MOD_BUILDS_ONLY: its row says why it waits (Gemini's room, or
+    that Gemini does not take this run), and a wait of LEAN_TELL_S or more is listed for the Conductor once per wait."""
+    import codex_lane as CL
+    gw, kind = it.get("gemini_wait"), gw_kind(it)
+    why = ("%s (%s)" % (CL.LEAN_WAIT, gw) if gw else
+           "%s waits: Gemini does not take %s" % (CL.LEAN_HEAD, kind) if kind else
+           "%s (Gemini did not take it this tick)" % CL.LEAN_WAIT)
+    put("gemini_waits", "%s; `rimflow provider %s --to claude` gives it a Claude run, or `./pipe set %s false --why "
+        "...` restores today's routes" % (why, iid, CL.MOD_BUILDS_ONLY))
+    since = ((st or {}).get("kind_since") or {}).get(iid)
+    if (isinstance(since, list) and len(since) == 2 and since[0] == "gemini_waits"
+            and isinstance(since[1], (int, float)) and now - since[1] >= LEAN_TELL_S):
+        fp = ["gemini_waits", since[1]]
+        if s.get("told_lean") != fp:
+            row["need"] = _need(iid, it, "it has waited since %s: %s" % (pac(since[1]), why),
+                                "order it to Claude (`rimflow provider %s --to claude`), turn %s off, or let it wait"
+                                % (iid, CL.MOD_BUILDS_ONLY))
+            row["told_key"], row["told_fp"] = "told_lean", fp
+
+
+def gw_kind(it):
+    """-> what run the lane would start on a ticket that Gemini does not take first (codex_lane.gemini_list_fit)."""
+    if (it.get("route") or {}).get("who") == "judge" or it.get("judge"):
+        return "a judge of a routed part"
+    if it.get("lane_cause") is not None:
+        return "a lane-cause diagnosis"
+    if it.get("kind_bundle"):
+        return "a kind bundle"
+    if it.get("verdict") == "holds":
+        return "a close-fix run"
+    return None
+
+
 def own_path_systems(facts):
     """-> facts, where each ticket on an advancing mod's path (mod_path) whose system is a cause (cause:<parent>, a
     grouping by parent, not by files) with a live bundle reads its own system item:<id>: it leads its own bundle
@@ -786,6 +825,7 @@ def yield_to_room(cfg, st, facts, now, account, hold, until):
 
 def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
     """-> (rows, launches): one pass of decide. hold: {system: why} of the systems whose rows wait for a larger bundle."""
+    import codex_lane as CL
     items = (facts or {}).get("items")
     if items is None:
         why = "the ledger could not be read; nothing launches"
@@ -1177,6 +1217,13 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             only = "its %s takes %s, a game of Archmagi" % ("judge" if judge else "live check", game)
         if ctake:   # its clear writes this lane's state.json, which lives on Archmagi
             only = "a chain take run clears the lane's state on Archmagi"
+        if facts.get("claude_lean"):
+            keep = ("its %s takes %s, a live game" % ("judge" if judge else "live check", game) if game
+                    else CL.claude_keeps(iid, it))
+            if not keep:
+                lean_hold(row, put, iid, it, s, st, now)
+                continue
+            row["claude_keeps"] = keep
         if claude_hold:
             put("off", claude_hold)
             continue
@@ -1402,7 +1449,12 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             return "", None
         if kind_ready:
             launch_kinds(cfg, sti, now, items, kind_ready, launches, room)
-        if facts.get("onboard") is not None:
+        if facts.get("onboard") is not None and facts.get("claude_lean"):
+            # codex_lane.MOD_BUILDS_ONLY: an onboarding Work bundle is an Opus run on old list tickets
+            rows.append({"item": "-onboard", "decision": "gemini_waits",
+                         "why": "%s old tickets by home start no Opus Work bundle and join none while the switch %s "
+                                "is on" % (CL.LEAN_HEAD, CL.MOD_BUILDS_ONLY)})
+        elif facts.get("onboard") is not None:
             rows, launches = onboard_step(cfg, rows, launches, facts["onboard"],
                                           facts.get("bundles_live") or {}, room)
     return rows, launches
@@ -2768,6 +2820,10 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         return parent_mw[pid]
     for iid, d in ordered.items():
         d["urgent"] = WB.urgent_why(iid, getattr(open_[iid], "live_broken", None), blocks)
+        if blocks.get(iid):      # codex_lane.claude_keeps reads the two apart from urgent, which also holds mod_path
+            d["blocks"] = blocks[iid]
+        if getattr(open_[iid], "live_broken", None):
+            d["live_broken"] = open_[iid].live_broken
         mwd = d.get("mod_work") or {}
         if advancing and not mwd.get("mod") and not mwd.get("unreadable"):
             pid = open_[iid].caused_by
@@ -3589,6 +3645,12 @@ def tick(cfg, apply, fx=None, now=None, only=None):
         # The Codex lane takes test-proven tickets and repairs Codex orders with unfinished checks.
         # A run-now (--only) is the Conductor's and goes to Claude.
         import codex_lane as CL
+        if not only and facts.get("items") is not None:
+            # the switch codex_lane.MOD_BUILDS_ONLY: a Claude run on a list ticket only for claude_keeps(); read once
+            # per tick. A run-now (--only) is the Conductor's act and is not held by it
+            lean_on, lean_why = CL.mod_builds_only_on(fx)
+            st["claude_for_mod_builds"] = {"at": now, "on": lean_on, "why": lean_why}
+            facts = dict(facts, claude_lean=lean_on)
         lane_facts, cx_rows = (facts, []) if only else CL.step(cfg, st, facts, now, fx, apply, account)
         if only and lane_facts.get("items") is not None:
             claims = {iid: CL.claim_refusal(iid, st.get("codex_lane") or {}) for iid in lane_facts["items"]}

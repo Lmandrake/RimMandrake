@@ -20,7 +20,7 @@ import control as C  # noqa: E402
 import control_settings as S  # noqa: E402
 
 STEPS = ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses", "caps-and-limits", "slot-allocator",
-         "role-schedule", "account-plan", "gemini-first")
+         "role-schedule", "account-plan", "gemini-first", "claude-for-mod-builds")
 
 
 def step_readers(step, root, tracked):
