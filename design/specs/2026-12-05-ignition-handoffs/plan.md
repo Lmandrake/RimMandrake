@@ -41,9 +41,10 @@ answers and their event ids are on the ledger under `RIMMANDRAKE_RECORD_ON_THE_L
 ## Before any handoff: the measurement of doubled effects
 
 Pyrelands and Ignition each change how a vanilla fire spreads. Explosive Knockback draws its own blast smoke, and
-Ignition hears every explosion. Nobody has measured a game with both of a pair loaded. The item
-`RIMMANDRAKE_MEASURE_IGNITION_BESIDE_PYRELANDS_AND_KNOCKBACK_DOUBLED_EFFECTS` measures that. Its result decides how urgent
-each handoff is, and whether Ignition must stand down for an effect until the handoff.
+Ignition hears every explosion. The item `RIMMANDRAKE_MEASURE_IGNITION_BESIDE_PYRELANDS_AND_KNOCKBACK_DOUBLED_EFFECTS`
+measured each pair in a game. The result is [doubled_effects.md](doubled_effects.md): blast smoke, blast soot and ash
+are doubled; fire spread has one producer (Ignition); Pyrelands' private wind conflicts with Ignition's wind; no effect
+needs Ignition to stand down before its handoff.
 
 ## What waits
 
