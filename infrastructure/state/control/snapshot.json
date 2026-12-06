@@ -10,7 +10,7 @@
   "UtilityCreatures"
  ],
  "all_switches": [],
- "last_act_at": 1796547970.6971967,
+ "last_act_at": 1796555139.6931152,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -35,6 +35,14 @@
    "date": "2026-12-06",
    "mod": "FlowWorks",
    "said": "his order of 12:05 AM PST 2026-12-06: the FlowWorks build moves to Gemini, so the tick starts no Claude builder on it. Undo: ./pipe on FlowWorks"
+  },
+  "Ignition": {
+   "act": "ct_000697",
+   "at_pacific": "2026-12-06 03:05:08 AM PST",
+   "control": true,
+   "date": "2026-12-06",
+   "mod": "Ignition",
+   "said": "stopped (at_easy_spot): his order of 12:05 AM PST 2026-12-06: this build moves to Gemini; land what is built, write the STOPPED note that says what is built and what is left, and end"
   },
   "MachineLooks": {
    "act": "ct_000665",
@@ -122,10 +130,10 @@
    "store": true
   }
  },
- "rev": 695,
+ "rev": 698,
  "schema": 1,
- "sent_at": 1796548890.514503,
- "sent_at_utc": "2026-12-06T09:21:30Z",
+ "sent_at": 1796555192.1849284,
+ "sent_at_utc": "2026-12-06T11:06:32Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -727,6 +735,16 @@
    "scope": "mod:GelatinousSlime",
    "until": null,
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
+  },
+  {
+   "act": "ct_000697",
+   "at_pacific": "2026-12-06 03:05:08 AM PST",
+   "date": "2026-12-06",
+   "layer": "control",
+   "said": null,
+   "scope": "mod:Ignition",
+   "until": null,
+   "why": "stopped (at_easy_spot): his order of 12:05 AM PST 2026-12-06: this build moves to Gemini; land what is built, write the STOPPED note that says what is built and what is left, and end"
   },
   {
    "act": "ct_000006",
