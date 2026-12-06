@@ -410,7 +410,6 @@ def t_an_easy_ticket_takes_todays_route_when_gemini_has_no_room():
     rd = _tick(items, t, gemini_max_live=2)
     got = sorted(_decision(rd, i)[0] for i in items)
     assert got == ["would_codex", "would_gemini", "would_gemini"], got
-    assert CL.GEMINI_MAX_LIVE == 2
 
 
 def t_a_hard_ticket_never_goes_to_gemini():
@@ -524,6 +523,82 @@ def t_two_failed_gemini_tries_hand_the_ticket_to_opus():
     assert lane.get("gemini_failed") == 1 and t.notes == [] and t.claude == [], (lane, t.notes, t.claude)
 
 
+def _review(path="src/RimMandrake/rimflow/codex_lane.py"):
+    import new_machinery_review as NMR
+    return _item(title="%s%s (written by rm-detached-bench-x-1)" % (NMR.PREFIX, path),
+                 effect="cmd:python3 src/RimMandrake/rimflow/new_machinery_review.py holds %s" % path)
+
+
+def t_a_machinery_review_goes_to_gemini_first():
+    # the owner's order of 2026-12-05: Codex's lane work goes to Gemini, graphics excepted. A blind review of new
+    # machinery was Codex's (gpt_consult and a Sonnet judge); Gemini now reads it first as a whole job
+    t = _Tick()
+    rd = _tick({"R": _review()}, t, apply=True)
+    assert _decision(rd, "R")[0] == "gemini_sent", rd["items"].get("R")
+    assert t.claude == [] and len(t.packets) == 1, (t.claude, t.packets)
+    pk = t.packets[0]
+    assert pk["kind"] == "gemini-review" and pk["provider"] == "gemini" and pk["whole"] is True, pk
+    assert pk["model"] == GL.DEFAULT_MODEL and pk["account"] == GL.POOL, pk
+    b = pk["brief"]     # the review brief names the file and its page; Gemini flags a repair and starts no Claude
+    assert "src/RimMandrake/rimflow/codex_lane.py" in b and "roles/code_review.md" in b, b
+    assert "code_review_status.py flag" in b and "Gemini" in b and "fresh_reader.py read" in b, b
+    # Gemini cannot take it: the review takes its route of before (Codex), in the same tick, and says why
+    rd = _tick({"R": _review()}, _Tick(gemini=G_LINE))
+    d, why = _decision(rd, "R")
+    assert d == "would_codex" and "Gemini cannot take it now" in why and "code_review.md" in why, (d, why)
+    # a review whose title names no file cannot be briefed: it keeps Codex's route
+    import new_machinery_review as NMR
+    rd = _tick({"R": _item(title=NMR.PREFIX + "nothing parsable", effect=_review()["effect"])}, _Tick())
+    assert _decision(rd, "R")[0] == "would_codex", rd["items"].get("R")
+
+
+def t_failed_gemini_reviews_go_to_codex_not_opus():
+    import list_dispatch as LD
+    job1 = _seed_try("R", 0, "fails")
+    st = LD._read(os.path.join(LD.sdir(), "state.json"), {})
+    st["codex_lane"]["items"]["R"]["kind"] = "gemini-review"
+    LD._write(os.path.join(LD.sdir(), "state.json"), st)
+    t = _Tick()
+    rd = _tick({"R": _review()}, t, apply=True, keep=True)      # one failed try: Gemini reads it once more
+    assert _decision(rd, "R")[0] == "gemini_sent" and t.packets[-1]["kind"] == "gemini-review", rd["items"].get("R")
+    _seed_try("R", 1, "fails", jobs=[job1])
+    st = LD._read(os.path.join(LD.sdir(), "state.json"), {})
+    st["codex_lane"]["items"]["R"]["kind"] = "gemini-review"
+    LD._write(os.path.join(LD.sdir(), "state.json"), st)
+    t = _Tick()
+    rd = _tick({"R": _review()}, t, apply=True, keep=True)      # two: Codex's review route, no Opus and no Opus note
+    assert _decision(rd, "R")[0] == "codex_sent" and t.packets[-1]["kind"] == "review", rd["items"].get("R")
+    assert t.claude == [] and t.notes == [], (t.claude, t.notes)
+
+
+def t_graphics_keep_their_route():
+    import codex_lane as CL
+    art = {"G1": _item(group="art", home="game:art-canon"),
+           "G2": _item(home="game:art-canon"),
+           "G3": _item(effect="cmd:python3 src/RimMandrake/Utils/selftest_art_checks.py"),
+           "G4": _item(effect="cmd:python3 src/RimMandrake/Utils/artpipe/selftest_art_install_dryrun.py"),
+           "G5": _item(title="Redraw the sprites of the tank"),
+           "G6": _item(product="sprite")}
+    rd = _tick(art, _Tick())
+    for iid in art:
+        assert CL.graphics(art[iid]), iid
+        assert _decision(rd, iid)[0] == "would_codex", (iid, rd["items"].get(iid))
+    for plain in (_item(), _item(effect="cmd:python3 src/RimMandrake/rimflow/selftest_start_check.py"),
+                  _item(effect="cmd:python3 src/RimMandrake/rimflow/selftest_artifact.py"),
+                  _item(title="Restart the partial startup tool")):
+        assert not CL.graphics(plain), plain
+
+
+def t_the_gemini_cap_is_set_from_the_measurement():
+    import codex_lane as CL
+    import list_dispatch as LD
+    lane = CL.lane_cfg(LD.load_cfg())       # the one copy is the code's; no settings row narrows it
+    assert CL.GEMINI_MAX_LIVE == 4 and "gemini_max_live" not in lane, (CL.GEMINI_MAX_LIVE, lane)
+    # the danger: free memory after the peak of the cap's jobs stays over the machine's reserve
+    import treecheck_slots as TS
+    assert CL.GEMINI_LOW_AVAILABLE_GIB - CL.GEMINI_MAX_LIVE * CL.GEMINI_JOB_GIB > TS.MEM_RESERVE_GIB
+
+
 def t_gemini_pacing_is_the_account_plans_leave_line():
     import account_plan as AP
     plan = json.loads(Path(REPO, "src/RimMandrake/Utils/account_plan.seed.json").read_text(encoding="utf-8"))["plan"]
@@ -574,7 +649,9 @@ def main():
              t_an_easy_ticket_takes_todays_route_when_gemini_has_no_room,
              t_a_hard_ticket_never_goes_to_gemini, t_an_ordered_ticket_keeps_its_order,
              t_the_switch_off_restores_todays_routes, t_fresh_reads_take_gemini_line_and_slots,
-             t_two_failed_gemini_tries_hand_the_ticket_to_opus, t_gemini_pacing_is_the_account_plans_leave_line)
+             t_two_failed_gemini_tries_hand_the_ticket_to_opus, t_a_machinery_review_goes_to_gemini_first,
+             t_failed_gemini_reviews_go_to_codex_not_opus, t_graphics_keep_their_route,
+             t_the_gemini_cap_is_set_from_the_measurement, t_gemini_pacing_is_the_account_plans_leave_line)
     try:
         for test in tests:
             test()

@@ -2707,7 +2707,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         d.update(kf, state=x.state)
         d.update({"effect": x.effect, "events": len(x.history), "title": x.title, "kind": x.kind,
              "filed": LM.epoch(x.created_at) if x.created_at else None, "blocks_others": iid in waited_on,
-             "caused_by": x.caused_by, "needs": getattr(x, "needs", None), "home": (getattr(x, "home", None) or {}).get("home"), "mod_work": mw, "lane_cause": lane_cause, "shape_due": sdue, "shape_why": swhy, "route": sf["route"],
+             "caused_by": x.caused_by, "needs": getattr(x, "needs", None), "home": (getattr(x, "home", None) or {}).get("home"), "group": (getattr(x, "home", None) or {}).get("group"), "mod_work": mw, "lane_cause": lane_cause, "shape_due": sdue, "shape_why": swhy, "route": sf["route"],
              "shape_size": sf["size"], "shape_at": sf["shape_at"], "shape_unit": sf["shape_unit"],
              "raised": LM.raise_key(x) if x.raised is not None else None, "block_stale": stale,
              "live_promise": bool(getattr(x, "live", None) or getattr(x, "live_broken", None)),

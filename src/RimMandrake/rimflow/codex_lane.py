@@ -59,10 +59,36 @@ GEMINI_FIRST = "ticket_lane.codex_lane.gemini_first"
 # Not a limit that ends work: after this many Gemini tries whose check did not hold, the ticket goes to an Opus run
 # (the order: "a Gemini run that fails its check twice hands the ticket to Opus with what it tried").
 GEMINI_TRIES = 2
-# budget: danger=memory failure on Archmagi (27 GB): a Gemini whole job's clone and checks peaked at 6 to 12.5 GB in
-# budget: the units of 2026-12-02 to 2026-12-05 (journal "Consumed": 10 rm-gemini-job units), and Archmagi failed at
-# budget: memory on 2026-11-29; evidence=those journal lines. Ends no work: an easy ticket over it takes today's route.
-GEMINI_MAX_LIVE = 2
+# budget: danger=memory failure on Archmagi (27.4 GiB; ENOMEM on 2026-11-29 at load 37-50). The 6 to 12.5 GB "memory
+# budget: peak" of the rm-gemini-* journal lines (2026-12-02 to 12-05) is mostly page cache, which MemAvailable counts as
+# budget: free: a live Gemini unit sampled each second for 221 s on 2026-12-05 about 9:48 PM PST, across its ./publish,
+# budget: held at most 0.70 GiB anon and 0.34 GiB kernel while its file cache reached 6.99 GiB (journal: "9.2G memory
+# budget: peak"); a pool clone is 75-93 % page cache (infrastructure/state/facts/clone_memory_peak.md). The clone is already
+# budget: slim (make_clone --slim) and the door paces every ./publish check by MemAvailable (treecheck_slots.load_cap),
+# budget: so no cheap change was left to make. GEMINI_JOB_GIB is that 1.04 GiB rounded up to 2 for the unsampled part of a
+# budget: run; GEMINI_LOW_AVAILABLE_GIB is the lowest MemAvailable measured under load (2026-12-02 5:48 PM PST, about 12
+# budget: publishes). 16.3 - 4 x 2 = 8.3 GiB stays over the reserve of 4 GiB (treecheck_slots.MEM_RESERVE_GIB);
+# budget: evidence=those readings. Ends no work: a ticket over it takes today's route.
+GEMINI_MAX_LIVE = 4
+GEMINI_JOB_GIB = 2.0
+GEMINI_LOW_AVAILABLE_GIB = 16.3
+GEMINI_KINDS = ("gemini", "gemini-review")
+# graphics keep their route (the owner's order of 2026-12-05: "Shift our codex work to Gemini work, except for graphics
+# of course"): art generation, image work, the art pipeline and its judges. A path or a word of the art pipeline in the
+# ticket's check or title.
+GRAPHICS_RX = re.compile(r"(?:^|[\s/_.:-])(?:art(?:pipe|_eval|board|_[a-z]+)?|sprites?|textures?|images?|imagegen|"
+                         r"pictures?|graphics?|canon_check|prereview)(?=[\s/_.:-]|$)", re.I)
+GEMINI_REVIEW_BRIEF = """
+You are Gemini, the blind reader of this new machinery. You are not the writing run named above, so do not run its
+`independent` command. Read src/RimMandrake/rimflow/roles/code_review.md whole first; it is your brief for each file.
+- Nothing significant: `python3 src/RimMandrake/Utils/code_review_status.py mark-clean <path>` for each file.
+- A significant finding (measured, or a concrete case: this input, this wrong result): write a test and see it fail, fix,
+  see it pass, publish the fix, then `python3 src/RimMandrake/Utils/code_review_status.py flag <path> --why "..."`. Do
+  not start `fresh_reader.py read --fix` and start no Claude: the flag ends the review of that file.
+- A nit goes on the page's polish.md, never a ticket.
+Publish the changed review record shard under `infrastructure/state/code_review/`; the lane closes this item when its
+check holds on main.
+"""
 RECEIPT_RX = re.compile(r"\[consult\] receipt job (\S+)")
 # Hang guard (the class of call_deadline_lint.py) for one `systemctl --user is-active` read.
 SYSTEMCTL_TIMEOUT_S = 60  # budget: class=call
@@ -394,7 +420,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None):
             res = r.get("remote_result") if r.get("host") else result_of(r.get("job") or "")
             if res and res.get("state") in ("built", "failed", "void", "whole_returned"):
                 r.update(state=res["state"], why=res.get("why"), at=now)
-                if r.get("kind") == "gemini" and res["state"] == "whole_returned" and res.get("outcome") == "fails":
+                if r.get("kind") in GEMINI_KINDS and res["state"] == "whole_returned" and res.get("outcome") == "fails":
                     # a Gemini try whose check read fails on the published result: GEMINI_TRIES of them hand the
                     # ticket to an Opus run (gemini_fit, gemini_handoff). A check that could not look spends no try
                     r["gemini_failed"] = int(r.get("gemini_failed") or 0) + 1
@@ -535,15 +561,17 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None):
                 gemini["live"] += 1
                 out["take"].append(iid)
                 out["send"].append(iid)
-                out["kinds"][iid] = "gemini"
-                row(iid, "gemini_send", "Gemini first: its check runs a test, so Gemini builds it (%s; %d of %d "
-                    "Gemini slots live before it); the lane lands it only when its check holds on the published result"
-                    % (_one(gemini.get("why"), 160), gemini["live"] - 1, gemini["max_live"]))
+                out["kinds"][iid] = "gemini-review" if kind == "review" else "gemini"
+                row(iid, "gemini_send", "Gemini first: %s (%s; %d of %d Gemini slots live before it); the lane lands "
+                    "it only when its check holds on the published result"
+                    % ("Gemini reads the new machinery by roles/code_review.md" if kind == "review" else
+                       "its check runs a test, so Gemini builds it",
+                       _one(gemini.get("why"), 160), gemini["live"] - 1, gemini["max_live"]))
                 continue
             out["gemini_passed"][iid] = (_one(gemini.get("why"), 200) if not gemini.get("ok") else
                                          "its %d slots are full" % gemini["max_live"])
         if (gemini is not None and int(r.get("gemini_failed") or 0) >= GEMINI_TRIES and not r.get("handoff_noted")
-                and not ordered_here(it) and it.get("verdict") == "fails"):
+                and not ordered_here(it) and it.get("verdict") == "fails" and kind == "build"):
             out["gemini_handoff"].append(iid)
         if not share_r[0]:
             if ordered_here(it):
@@ -552,8 +580,10 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None):
             continue
         # one try: failed, stopped and landing are final here; the Claude lane or the lander carries it. A review
         # ticket whose one try went by the build route (failed: no build writes review records) gets its review try.
+        # A review whose Gemini tries returned with its check unheld takes its route of before: Codex's review.
         if not repair and r.get("state") not in (None, "void_seen") and not (
-                kind == "review" and r.get("state") == "failed" and r.get("kind") != "review"):
+                kind == "review" and r.get("state") == "failed" and r.get("kind") != "review") and not (
+                kind == "review" and r.get("state") == "whole_returned" and r.get("kind") == "gemini-review"):
             if r.get("state") == "failed" and ordered_here(it):
                 out["take"].append(iid)
                 row(iid, "codex_order_waits", "the Codex try failed: %s. The ticket is still ordered to Codex"
@@ -602,6 +632,16 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None):
         if r_["item"] in out["gemini_passed"]:
             r_["why"] = "Gemini cannot take it now (%s); %s" % (out["gemini_passed"][r_["item"]], r_["why"])
     return out
+
+
+def graphics(item):
+    """-> True for graphics work, which keeps its route and never goes to Gemini first: a picture product, the art group
+    (list_home.is_art_work) or an art home (game:art-*), or an art-pipeline path or word in its check or title."""
+    from list_home import is_art_work
+
+    it = item or {}
+    return bool(picture_product(it) or is_art_work(it) or str(it.get("home") or "").startswith("game:art")
+                or GRAPHICS_RX.search(str(it.get("effect") or "")) or GRAPHICS_RX.search(str(it.get("title") or "")))
 
 
 def picture_product(item):
@@ -885,6 +925,10 @@ def execute(cfg, cst, out, facts, now, fx=None):
             from fresh_reader import brief_block
 
             hand = dict(hand, brief=brief_block(it) + "\n" + (hand.get("brief") or ""))
+        if kind == "gemini-review":
+            import new_machinery_review as NMR
+
+            hand = dict(hand, brief=NMR.brief_text(iid, it) + GEMINI_REVIEW_BRIEF + (hand.get("brief") or ""))
         packet = dict(item=iid, effect=it.get("effect"), title=it.get("title"), out=_one(it.get("out"), 2000),
                       kind=kind, at=now, attempt=attempt, brief="", **{k: v for k, v in hand.items() if k != "brief"})
         packet.update(whole=whole, brief=hand.get("brief", ""))
@@ -1264,17 +1308,24 @@ def gemini_room(cfg, cst, facts, now, fx, available):
 
 
 def gemini_fit(it, rec, kind, rx, now):
-    """-> True for a ticket that Gemini first takes: no provider order, a build (not a machinery review, not a picture),
-    eligible() for the lane (its check runs a selftest or an acceptance script and fails now, offline work, not parked),
-    and no try yet, a void try, or fewer than GEMINI_TRIES Gemini tries that did not make its check hold."""
-    if str((it or {}).get("provider") or "").strip() or kind != "build" or picture_product(it):
+    """-> True for a ticket that Gemini first takes: every ticket that the lane gives Codex (eligible(): a build whose
+    check runs a selftest or an acceptance script, or a blind review of new machinery whose title names its files; its
+    check fails now, offline work, not parked), with no provider order and no graphics, and no try yet, a void try, or
+    fewer than GEMINI_TRIES Gemini tries that did not make its check hold. The owner's order of 2026-12-05: "Shift our
+    codex work to Gemini work, except for graphics of course." """
+    if str((it or {}).get("provider") or "").strip() or kind not in ("build", "review") or graphics(it):
         return False
+    if kind == "review":
+        import new_machinery_review as NMR
+        if not NMR.parse_title(str((it or {}).get("title") or ""))[0]:
+            return False
     if not eligible(it, rx, now)[0]:
         return False
     state = rec.get("state")
     if state in (None, "void_seen"):
         return True
-    return state == "whole_returned" and rec.get("kind") == "gemini" and int(rec.get("gemini_failed") or 0) < GEMINI_TRIES
+    return (state == "whole_returned" and rec.get("kind") == ("gemini-review" if kind == "review" else "gemini")
+            and int(rec.get("gemini_failed") or 0) < GEMINI_TRIES)
 
 
 def after_gemini(facts, cst):
@@ -1282,8 +1333,9 @@ def after_gemini(facts, cst):
     it an Opus run (list_dispatch.decide), never the Sonnet run that its test check would pick."""
     items = facts.get("items")
     recs = (cst or {}).get("items") or {}
-    marked = {iid: rec for iid, rec in recs.items()
-              if int(rec.get("gemini_failed") or 0) >= GEMINI_TRIES and items and iid in items}
+    marked = {iid: rec for iid, rec in recs.items()       # a review's tries go to Codex's review route instead
+              if int(rec.get("gemini_failed") or 0) >= GEMINI_TRIES and items and iid in items
+              and kind_of(items[iid]) != "review"}
     if not marked:
         return facts
     f = dict(facts)

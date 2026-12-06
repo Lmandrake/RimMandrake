@@ -21,14 +21,25 @@ is absent, the owner's budget assumption is one Claude Max account.
 Each ticket-lane tick on Archmagi reads one Gemini room (`codex_lane.gemini_room`): the switch, Gemini's leave line, the
 sign-in, a quota refusal, a closed 5-hour window, the machine's load line and the run records. Then:
 
-- An easy ticket goes to Gemini before Codex. An easy ticket has no provider order, is a build (not a machinery review,
-  not a picture), and is one that the lane takes today (`eligible`: its check runs a selftest or an acceptance script
-  and fails now, offline work, not parked). The unit is a whole Gemini job with the default Gemini model.
+- Every ticket that the lane gives Codex goes to Gemini before Codex, graphics excepted (the owner's order of
+  2026-12-05, about 9:42 PM PST: "Shift our codex work to Gemini work, except for graphics of course. Gemini has lots
+  of space left."; item RIMMANDRAKE_ROUTE_CODEX_LANE_WORK_TO_GEMINI_GRAPHICS_STAY). Such a ticket has no provider order
+  and is one that the lane takes today (`eligible`: offline work, not parked, its check fails now), of two kinds:
+  - a build whose check runs a selftest or an acceptance script: a whole Gemini job with the default Gemini model;
+  - a blind review of new machinery whose title names its files: a whole Gemini job (`gemini-review`) whose brief is
+    the review brief (`new_machinery_review.brief_text`) and `GEMINI_REVIEW_BRIEF`. Gemini marks each file clean, or
+    fixes test first and flags it; it starts no Claude. Its check is the review's own (`new_machinery_review.py
+    holds`). After `GEMINI_TRIES` failed review tries, the review takes its route of before: Codex reads it through
+    `gpt_consult.py` and one Sonnet judge lands the read. No Opus run and no note.
+- Graphics keep their route (`codex_lane.graphics`): a picture product, the art group of the ticket's home, an art home
+  (`game:art-*`), or an art-pipeline path or word in its check or title (`GRAPHICS_RX`).
+- What a run asks of Codex by name keeps Codex: a `gpt_consult.py` consult (a run's own question, the code review
+  calibration, the art judges), a ticket ordered to Codex, and the check-first route of such a ticket.
 - A fresh read goes to Gemini as before, and now also needs Gemini's leave line and a Gemini slot.
 - When Gemini cannot take the ticket, it takes today's route at once (Codex, else the Claude lane). Nothing waits for
   Gemini. The row of that route says why Gemini could not take it.
-- Opus keeps every other ticket: any other check, a mod's work, live work, a machinery review, a provider order, a
-  judge, and every blind boundary as the rules place them.
+- Opus keeps every other ticket: any other check, a mod's work, live work, a provider order, a judge, and every blind
+  boundary as the rules place them.
 - A Gemini result lands only when the ticket's own check holds on the published result (`gemini_lane.run`). After
   `GEMINI_TRIES` (2) tries whose check read fails (a check that could not look spends no try), the lane writes one note on the ticket naming each job folder
   (its `answer.md` and `result.json`). The Claude lane then gives the ticket an Opus run, never the Sonnet run that
@@ -54,10 +65,21 @@ cannot decide this rule.
 
 ## LIMITS
 
-- `GEMINI_MAX_LIVE` (2; `codex_lane.gemini_max_live` in `list_dispatch.json`): the Gemini units at once on Archmagi.
-  Danger: memory failure. In 10 `rm-gemini-job` units of 2026-12-02 to 2026-12-05 (journal "Consumed" lines), the
-  clone and checks of a Gemini whole job peaked at 6 to 12.5 GB on a 27 GB machine. Archmagi failed at memory on
-  2026-11-29. Ends no work: an easy ticket over the limit takes today's route.
+- `GEMINI_MAX_LIVE` (4, in `codex_lane.py`; a `codex_lane.gemini_max_live` key in `list_dispatch.json` would override it, and none is set): the Gemini units at once on Archmagi.
+  Danger: memory failure (Archmagi, 27.4 GiB, returned ENOMEM on 2026-11-29 at load 37 to 50). Evidence:
+  - The 6 to 12.5 GB "memory peak" of the `rm-gemini-*` journal lines (2026-12-02 to 2026-12-05) is the cgroup's
+    high-water mark, page cache included. MemAvailable counts clean page cache as free.
+  - A live Gemini unit (`rm-gemini-outside-reviewer-1796534203`), sampled each second for 221 s on 2026-12-05 about
+    9:48 PM PST across its `./publish`, held at most 0.70 GiB anon and 0.34 GiB kernel memory while its file cache
+    reached 6.99 GiB. Its journal line read "9.2G memory peak". Its largest processes: a test child 369 MiB, agy 200
+    MiB, git 154 MiB. A pool clone is 75 to 93 % page cache (`infrastructure/state/facts/clone_memory_peak.md`).
+  - No cheap change was left: the clone is already slim (`make_clone --slim`), and the door paces every `./publish`
+    check by MemAvailable (`treecheck_slots.load_cap`).
+  - `GEMINI_JOB_GIB` (2) is the measured 1.04 GiB rounded up for the unsampled part of a run. `GEMINI_LOW_AVAILABLE_GIB`
+    (16.3) is the lowest MemAvailable measured under load (2026-12-02 5:48 PM PST, about 12 publishes). 16.3 - 4 x 2 =
+    8.3 GiB stays over the 4 GiB reserve (`treecheck_slots.MEM_RESERVE_GIB`).
+  Ends no work: a ticket over the limit takes today's route. The Work Desktop's outside reviewer, when it runs on
+  Archmagi (`rm-gemini-outside-reviewer-*`), holds no slot of this limit.
 - `GEMINI_TRIES` (2): the owner's order ("a Gemini run that fails its check twice hands the ticket to Opus"). Ends no
   work: the ticket goes to an Opus run.
 - The machine load line (`ticket_lane.machine_load_per_core`) still holds every Gemini start. In those units, a
@@ -83,7 +105,11 @@ Conductor types the schedule again (`./acct status` prints each point that is ou
 - **agy_claude_model_is_admitted_and_booked_to_its_own_pool.** The three doors (`gemini_lane.usable_model`, `run_gemini_job.py` `model.txt`, and `work_router.py send --model`) accept a `claude-` model listed by `agy models` and still refuse orchestrator and unknown names. A `claude-` run books to the `agy claude+gpt` pool rather than the `agy` gemini pool in the lane record and router room readings; a whole job with a `claude-` model on Archmagi may take bridge work; and `work_router.py send --help` states these rules.
 - **an easy ticket goes to gemini first while its line has room.** With the switch on, Gemini's leave line reading yes and a free slot, an easy ticket (a selftest or acceptance check, no order) is sent to Gemini before Codex as a whole job whose packet names the provider `gemini` and the default Gemini model.
 - **an easy ticket takes todays route when gemini has no room.** Gemini at or under its leave line, a line that cannot be read, no sign-in, a closed 5-hour window or full Gemini slots send the easy ticket to Codex in the same tick; its row says why Gemini could not take it. Over the machine's load line neither provider sends it.
-- **a hard ticket never goes to gemini.** A check that is no test, a mod's work, live work and a machinery review never reach Gemini first.
+- **a hard ticket never goes to gemini.** A check that is no test, a mod's work and live work never reach Gemini first.
+- **a machinery review goes to gemini first.** A blind review of new machinery whose title names its files goes to Gemini as a whole job of kind `gemini-review`, with the default Gemini model, whose brief names the files and tells Gemini to mark clean or to fix and flag, starting no Claude; when Gemini has no room the review goes to Codex in the same tick and its row says why; a review whose title names no file keeps Codex's route.
+- **failed gemini reviews go to codex not opus.** After one failed Gemini review try Gemini reads it again; after `GEMINI_TRIES`, Codex's review route takes it, with no Opus run and no note.
+- **graphics keep their route.** A ticket of the art group, an art home, an art-pipeline path in its check, a picture word in its title or a picture product never goes to Gemini first; it takes Codex's route as before.
+- **the gemini cap is set from the measurement.** The cap is 4 in the code, and no settings key overrides it, and the lowest measured MemAvailable less the cap's jobs at their measured budget stays over the machine's memory reserve.
 - **an ordered ticket keeps its order.** A ticket ordered to Codex goes to Codex; a ticket ordered to Claude or Gemini is not sent by Gemini first.
 - **the switch off restores todays routes.** The switch off, or a switch that cannot be read, gives today's routes: the easy ticket to Codex and a fresh read to Gemini without the leave line; the switch is the control store's row.
 - **fresh reads take gemini line and slots.** With the switch on, a fresh read goes to Gemini only while Gemini's leave line reads yes and a Gemini slot is free; otherwise the Claude lane keeps it.
