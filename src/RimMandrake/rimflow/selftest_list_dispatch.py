@@ -1239,6 +1239,7 @@ def t_an_open_direct_line_is_launched_once_by_one_worker():
     owner's card 2026-12-05, "I mark each line"): an open line with no check gets one run with the short brief; once a
     run of it launched, never a second."""
     import contextlib
+    from copy import deepcopy
     import list_effect as LE
     import model as LM
 
@@ -1259,6 +1260,24 @@ def t_an_open_direct_line_is_launched_once_by_one_worker():
         shipped = dict(ld._shipped(), shape_from="2026-12-06T00:00:00Z")
         stack.enter_context(patch.object(ld, "_shipped", return_value=shipped))
         facts = ld.gather({}, NOW)
+        stack.enter_context(patch.dict(os.environ, RM_LIST_DISPATCH_DIR=directory))
+        briefs = []
+
+        def launch(item, model, cap, brief, seat, mod, **kwargs):
+            briefs.append(brief)
+            return 0, "DETACHED rm-detached-direct-fixture", "rm-detached-direct-fixture"
+
+        fx = {"facts": lambda st: deepcopy(facts), "account": lambda: (True, ""),
+              "launch": launch, "need": lambda *a: None, "reap_chore": lambda *a: [],
+              "bundle_waits": lambda *a: None}
+        first = ld.tick(dict(CFG), apply=True, fx=fx, now=NOW)
+        second = ld.tick(dict(CFG), apply=True, fx=fx, now=NOW + 900)
+        chk(lambda: first["items"][iid]["decision"] == "launched" and briefs
+            and briefs[0].startswith("# Direct line " + iid + "\n")
+            and filing["title"] in briefs[0] and "one worker" in briefs[0],
+            "the applied tick sends the open line with its short direct brief")
+        chk(lambda: len(briefs) == 1 and second["items"][iid]["decision"] == "owed",
+            "the next applied tick remembers the launch while the mark is still open (%d launches)" % len(briefs))
     rows, launches = ld.decide(dict(CFG), {"items": {}}, facts, NOW, account=(True, ""))
     chk(lambda: launches == [iid] and any(r["item"] == iid and r.get("kind") == "direct" for r in rows),
         "a ledger filing marked open with no check reaches the direct launch through gather (%s)" % launches)
