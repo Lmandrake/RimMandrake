@@ -84,3 +84,4 @@
 {"claim_id": null, "event": "end", "machine": "MT-515497", "outcome": "handed_back", "reason": "asks for a live game", "sha": null, "ticket": "whole_job:RIMMANDRAKE_AUTOBUILD_UTILITYCREATURES_THIRTY_BARS_LEFT-7cbdff70415b45be96c541e7a3293b36", "time": "2026-12-06T17:50:52Z"}
 {"claim_id": null, "event": "end", "machine": "MT-515497", "outcome": "handed_back", "reason": "asks for a live game", "sha": null, "ticket": "whole_job:RIMMANDRAKE_AUTOBUILD_GIMMESOMESLACK_SEVEN_BARS_LEFT_RUN_TWO-bb94c1cd5c9242939eed35bd9ecba2ac", "time": "2026-12-06T17:54:07Z"}
 {"claim_id": "gw-1191bdf46c20", "event": "take", "machine": "MT-515497", "ticket": "OPS_TIMER_REPAIR_PRXC_XKGA", "time": "2026-12-06T17:58:08Z"}
+{"claim_id": "gw-47976c0fdaa5", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_FIX_PREFLIGHT_PASSED_TEST_TABLE_TICK_CANNOT_READ", "time": "2026-12-06T18:10:18Z"}
