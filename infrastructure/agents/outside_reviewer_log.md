@@ -2799,3 +2799,10 @@ Outcome: CLEAN
 - what: Re-audited all 132 XML files of `FlowWorks` against `src/` and RimWorld `Data/`. Found 0 faults across all four checks. `validate_patch.py` reported 0 errors on 26 patches and 101 defs. `RM_Swale` moved cleanly to `TerrainDef` (`FloorBase`) with 0 stale XML references. `infrastructure/agents/outside_review/def_audit/FlowWorks.md` on `main` stays unchanged (`read: 132 XML files; findings: 0; could not look: 2`).
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE preflight boundary pages (2 updated files)   Sun Dec  6 06:29:08 PST 2026
+- files: design/specs/2026-12-05-preflight-one-program/boundary.md, design/specs/2026-12-06-preflight-own-unit/boundary.md
+- result: CLEAN
+- what: Read both updated boundary pages whole against `preflight.py`, `maturation_autonomy.py`, `maturation_dispatch.py`, and their selftests. Verified `an-absent-table-routes-to-stage-two` and `a-table-refusal-starts-a-table-steward`. `boundary_check.py` read 11/11 and 9/9 promises covered. Both `selftest_preflight.py` and `selftest_preflight_unit.py` passed (`0 failed`). Marked both files clean. Census reads `RESULT: 0 left of 2197 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
