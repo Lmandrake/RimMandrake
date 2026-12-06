@@ -1,5 +1,6 @@
 {
  "aliases": [],
+ "blocked_on": "REFUSAL_NOTHING_COULD_EVER_PASS: the fix chain ends: judge rm-coverage-judge-1796580461 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1796582703 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`); judging stopped on MachineLooks (coverage_judge.py release <dir> --why ... grants one more look)",
  "budget": {
   "cap": 4000000,
   "charges": [
@@ -149,10 +150,38 @@
     "ref": "run rm-role-designer-1796582087",
     "stage": 4,
     "tokens": 624229
+   },
+   {
+    "at": "2026-12-06T18:47:18Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796582703",
+    "stage": 5,
+    "tokens": 344503
+   },
+   {
+    "at": "2026-12-06T18:48:07Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796582703",
+    "stage": 5,
+    "tokens": 55065
+   },
+   {
+    "at": "2026-12-06T18:48:30Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796582703-reader",
+    "stage": 5,
+    "tokens": 143871
+   },
+   {
+    "at": "2026-12-06T18:49:51Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796582610",
+    "stage": 5,
+    "tokens": 0
    }
   ],
   "reserve": 60000,
-  "spent": 6642213
+  "spent": 7185652
  },
  "coverage_rounds": [
   {
@@ -205,8 +234,66 @@
    "unplaced": 0,
    "verdict": "not_covered",
    "void_system": null
+  },
+  {
+   "at": "2026-12-06T18:45:03Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": "the fix chain ends: judge rm-coverage-judge-1796580461 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1796582703 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`)",
+   "gaps": 6,
+   "ids": [
+    "default_follows",
+    "inv_default_follows_gss",
+    "inv_mod_settings",
+    "settings"
+   ],
+   "judge": "rm-coverage-judge-1796582703",
+   "judge_fixed": true,
+   "late": [
+    "default_follows",
+    "settings",
+    "inv_mod_settings"
+   ],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 2,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [
+    {
+     "entry": "scene:sc_players_hand",
+     "gid": "g1",
+     "passage": "The turret built while its group was off draws vanilla's picture until the group is on, then draws the default look (Scrapper) without a pick.",
+     "promise": "settings.accept[2]: \"A turret built while turrets are switched off draws vanilla's picture, and when turrets are switched on again it wears the default look with no pick, like any machine built with no style.\""
+    },
+    {
+     "entry": "scene:sc_players_hand",
+     "gid": "g2",
+     "passage": "With the generation group off, the solar panel and generator draw vanilla's bar; switched on, the look's gauge returns.",
+     "promise": "settings.says: \"A player who switches a group of machines off in Mod Settings sees those machines, their parts, gauges and signs in vanilla's pictures\""
+    }
+   ],
+   "stale_inputs": [
+    "scenes.json"
+   ],
+   "tags": {
+    "late": 2,
+    "unfixed": 4
+   },
+   "tokens": 399568,
+   "tree": "ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "not_covered",
+   "void_system": null
   }
  ],
+ "coverage_stop": {
+  "at": "2026-12-06T18:48:32Z",
+  "why": "the fix chain ends: judge rm-coverage-judge-1796580461 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1796582703 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`)"
+ },
  "history": [
   {
    "at": "2026-11-23T12:04:57Z",
@@ -381,6 +468,18 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 20 scenarios"
+  },
+  {
+   "at": "2026-12-06T18:48:32Z",
+   "stage": 5,
+   "what": "coverage_stop",
+   "why": "REFUSAL_NOTHING_COULD_EVER_PASS: the fix chain ends: judge rm-coverage-judge-1796580461 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1796582703 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`); judging stopped on MachineLooks (coverage_judge.py release <dir> --why ... grants one more look)"
+  },
+  {
+   "at": "2026-12-06T18:49:51Z",
+   "stage": 5,
+   "what": "retry",
+   "why": "run rm-role-designer-1796582610 result rejected: no result.json (a closing message is not a result)"
   }
  ],
  "item": "RIMMANDRAKE_DESIGN_MACHINE_LOOKS_FIRST_TOUCH_BATTERY_LEADS",
@@ -622,12 +721,73 @@
    "run": "rm-role-designer-1796582087",
    "stage": 4,
    "summary": "Stage 4, Machine Looks: the Cold Reader exam passes again on the stage-3 repair (tree ed233c0d, sheet ac5e7178) by a PARTIAL retake (exam_retake.py plan: changed leaves settings and signs). Two fresh Readers (rm-judge Opus, sheet and tree only) retook e7 e8 e13 x1 x3 x6 and both matched every expect; 14 answers carried forward. Score 20/20, accept_where_reject_core 0, no Challenger miss. Control: a fresh exam-control copy without the settings leaf (strip: group switch, settings switch, Mod Settings); its Reader read all 20 and accepted x6 (the Gimme Some Slack battery gauge still drawn with every group off), sourced on settings, so the scenarios discriminate. exam_reads.json re-recorded."
+  },
+  {
+   "at": "2026-12-06T18:49:51Z",
+   "outcome": "rejected",
+   "run": "rm-role-designer-1796582610",
+   "stage": 5,
+   "why": [
+    "no result.json (a closing message is not a result)"
+   ]
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
  "stage": 5,
- "status": "ready",
+ "status": "blocked",
+ "voided": {
+  "moved": [
+   {
+    "after": {
+     "at": "2026-12-06T18:43:33Z",
+     "stage": 5,
+     "what": "exam_map",
+     "why": "read map recorded for 20 scenarios"
+    },
+    "before": {
+     "at": "2026-12-06T18:44:54Z",
+     "stage": 5,
+     "what": "open",
+     "why": "run rm-role-designer-1796582610, stage 5, budget 3940000"
+    },
+    "entry": {
+     "at": "2026-12-06T18:44:53Z",
+     "stage": 5,
+     "what": "over_budget",
+     "why": "6642213 of 4000000 spent; run rm-role-designer-1796582610 goes on with 3940000 (advisory)"
+    },
+    "field": "history",
+    "first": false,
+    "index": 28,
+    "unit": "rm-role-designer-1796582610",
+    "void": "void-490b45459daf",
+    "why": "stopped (at_easy_spot): lukas has 9% of its week left with 76 h to its reset, and the Designer is over its day (4.3 M weighted used, 4 M more for this run, cap 8 M); Machine Looks is not waited on: it is off for builds. Resume after the switch to steven or the reset. Undo: ./pipe on role:Designer"
+   },
+   {
+    "after": {
+     "at": "2026-12-06T18:44:53Z",
+     "stage": 5,
+     "what": "over_budget",
+     "why": "6642213 of 4000000 spent; run rm-role-designer-1796582610 goes on with 3940000 (advisory)"
+    },
+    "before": null,
+    "entry": {
+     "at": "2026-12-06T18:44:54Z",
+     "stage": 5,
+     "what": "open",
+     "why": "run rm-role-designer-1796582610, stage 5, budget 3940000"
+    },
+    "field": "history",
+    "first": false,
+    "index": 29,
+    "unit": "rm-role-designer-1796582610",
+    "void": "void-490b45459daf",
+    "why": "stopped (at_easy_spot): lukas has 9% of its week left with 76 h to its reset, and the Designer is over its day (4.3 M weighted used, 4 M more for this run, cap 8 M); Machine Looks is not waited on: it is off for builds. Resume after the switch to steven or the reset. Undo: ./pipe on role:Designer"
+   }
+  ],
+  "spend_refs": []
+ },
  "waiting_owner_feed": "48a7854e1cf18dece67b25d940674d79237cecd66b745be85b7ed7847b054328"
 }
