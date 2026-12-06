@@ -1,0 +1,2 @@
+A mod setting that a scene flips is a static of the running game, not of the map or the config file: a fresh quicktest map does not reset it. On 2026-12-06 Graffiti's raiderPressureMode stood at 1 from an earlier chain and the next chain's site preflight refused. Read the settings at shipped defaults (the preflight does) and set them back through the mod's own Set before a re-run.
+item: RIMMANDRAKE_DRIVE_GRAFFITI_IN_GAME_ACCEPTANCE_VISIT_ONE
