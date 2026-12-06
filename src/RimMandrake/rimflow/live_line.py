@@ -216,6 +216,8 @@ def _systemctl_show(unit, prop, runner):
     try:
         r = runner(["systemctl", "--user", "show", "--timestamp=unix", "-P", prop, unit], capture_output=True,
                    text=True, timeout=30, stdin=subprocess.DEVNULL)
+        if r.returncode != 0:
+            return ""
         return (r.stdout or "").strip().lstrip("@")
     except Exception as e:  # noqa: BLE001
         return "error %s" % type(e).__name__

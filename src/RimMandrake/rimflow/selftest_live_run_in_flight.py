@@ -31,8 +31,8 @@ def check(ok, msg):
         FAILS.append(msg)
 
 
-def sysd(svc=None, timer="rm-metronome.timer", fired=FIRED, err=None):
-    """A fake systemctl. `svc` = the props of the service the timer triggers ({} = dead). `err` = props that fail."""
+def sysd(svc=None, timer="rm-metronome.timer", fired=FIRED, err=None, failed_prop=None):
+    """A fake systemctl. `svc` = the props of the service the timer triggers ({} = dead). `err` raises, `failed_prop` exits nonzero."""
     svc = dict({"SubState": "dead", "ActiveState": "inactive"}, **(svc or {}))
     seen = []
 
@@ -50,7 +50,7 @@ def sysd(svc=None, timer="rm-metronome.timer", fired=FIRED, err=None):
             out = {"LastTriggerUSec": "@%d" % fired, "Triggers": unit[:-6] + ".service"}.get(prop, "")
         else:
             out = str(svc.get(prop, ""))
-        return SP.CompletedProcess(argv, 0, out, "")
+        return SP.CompletedProcess(argv, int(prop == failed_prop), out, "")
     run.seen = seen
     return run
 
@@ -101,9 +101,16 @@ def t_a_simple_service_that_runs_counts(tmp):
 
 
 def t_an_unreadable_service_is_judged_as_before(tmp):
-    got = L.check(LINE, now=NOW, runner=sysd(running(), err={"Triggers", "SubState"}))
+    got = L.check(LINE, now=NOW, runner=sysd(running(), err={"SubState"}))
     check(bool(got) and "812 s old" in got, "an-unreadable-service-is-judged-as-before: a systemctl that fails "
                                             "excuses nothing (got %r)" % got)
+
+
+def t_a_failed_service_query_cannot_prove_a_run(tmp):
+    run = sysd(running(), failed_prop="TimeoutStartUSec")
+    got = L.check(LINE, now=NOW, runner=run)
+    check(bool(got) and "812 s old (max 600)" in got,
+          "a failed TimeoutStartUSec query with plausible stdout excuses nothing (got %r)" % got)
 
 
 def t_a_reading_is_never_excused(tmp):
@@ -149,6 +156,7 @@ def main():
         t_only_the_run_this_firing_started_counts(tmp)
         t_a_simple_service_that_runs_counts(tmp)
         t_an_unreadable_service_is_judged_as_before(tmp)
+        t_a_failed_service_query_cannot_prove_a_run(tmp)
         t_a_reading_is_never_excused(tmp)
         t_an_owned_timer_reads_the_metronome_run(tmp)
         t_systemd_spans_read(tmp)
