@@ -126,6 +126,20 @@ def t_plans_none_when_reviewer_live():
               "live reviewer beat writes healthy.json", healthy.exists())
 
 
+    with tempfile.TemporaryDirectory() as tmp:
+        failed = "rm-gemini-outside-reviewer-1796520000.service loaded failed failed Outside reviewer\n"
+        fx, _ = _fx(units_out=failed)
+        K.tick(apply=True, state_dir=tmp, fx=fx, now=T0)
+        live = "rm-gemini-outside-reviewer.service loaded active running Outside reviewer\n"
+        fx, calls = _fx(units_out=live + failed)
+        rc, rec = K.tick(apply=True, state_dir=tmp, fx=fx, now=T0 + 60)
+        check(rc == 0 and rec["action"] == "none" and rec["alarm_open"] is False
+              and not calls["launch"] and not calls["alarms"],
+              "live reviewer clears an open alarm even with an older failed unit", (rc, rec, calls))
+        check((Path(tmp) / "healthy.json").is_file(),
+              "live reviewer with an older failed unit writes healthy.json")
+
+
 def t_sign_in_read_first_and_alarm_on_failure():
     # Non-zero exit from agy models: must NOT even start a unit, must check sign-in before systemctl
     with tempfile.TemporaryDirectory() as tmp:

@@ -14,9 +14,9 @@ Offline simulation: no. Each beat reads the control store, `agy models`, and sys
 1. Check the control switches (`control.blocked`) for `family:outside_reviewer_keep` (or `all`). If off or unreadable, pause without launching or alarming.
 2. Read the `agy` sign-in state first (`agy models` exits 0). If `agy models` fails, times out, or `agy` is absent, plan no start, raise one alarm (`outside_reviewer:down`), and leave `healthy.json` untouched.
 3. Read live and failed `rm-gemini-outside-reviewer*` user units from `systemctl --user list-units`. If systemd cannot be read, plan no start, raise one alarm (`outside_reviewer:down`), and leave `healthy.json` untouched.
-4. If a reviewer unit is live (`active`, `activating`, or `reloading`), plan no start, clear any open alarm, and write `healthy.json`.
+4. If a reviewer unit is live (`active`, `activating`, or `reloading`), plan no start, clear any open alarm, and write `healthy.json`, even if an older reviewer unit is failed.
 5. If no reviewer unit is live, plan a start of `rm-gemini-outside-reviewer-<ts>` through `control.launch_unit`. The transient unit runs `outside_reviewer_keeper.py run`, creates its own `--slim --fetch` scratch clone via `scratch_clone.py`, runs `agy --print <prompt> --model <model> --dangerously-skip-permissions --output-format text` with `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, and returns the clone on exit.
-6. If any previous reviewer unit is in `failed` state or the launch fails/is refused, raise one alarm (`outside_reviewer:down`) and do not mark healthy on a failed launch.
+6. If no reviewer is live and a previous reviewer unit is failed, attempt to reset the failed units before launching the replacement. Raise one alarm (`outside_reviewer:down`) even if the launch succeeds. A failed or refused launch also raises that alarm. In both cases leave `healthy.json` untouched.
 
 ## ACCEPTS (the only inputs this is built for)
 
@@ -37,13 +37,13 @@ Offline simulation: no. Each beat reads the control store, `agy models`, and sys
 
 ## PROMISES (each one is owed a test of the same name)
 
-- **plans-start-when-idle-and-signed-in.** When no `rm-gemini-outside-reviewer*` unit is live and `agy models` exits 0, `plan()` returns `action="start"` with a `rm-gemini-outside-reviewer-<ts>` unit name and `alarm=False`.
-- **plans-none-when-reviewer-live.** When a `rm-gemini-outside-reviewer*` unit is live (`active`, `activating`, or `reloading`) and `agy models` exits 0, `plan()` returns `action="none"` and `tick(apply=True)` starts no second unit and writes `healthy.json`.
+- **plans-start-when-idle-and-signed-in.** When no `rm-gemini-outside-reviewer*` unit is live and no reviewer unit is failed, and `agy models` exits 0, `plan()` returns `action="start"` with a `rm-gemini-outside-reviewer-<ts>` unit name and `alarm=False`.
+- **plans-none-when-reviewer-live.** When a `rm-gemini-outside-reviewer*` unit is live (`active`, `activating`, or `reloading`) and `agy models` exits 0, `plan()` returns `action="none"` and `tick(apply=True)` starts no second unit, clears any open alarm, and writes `healthy.json` even if an older reviewer unit is failed.
 - **sign-in-read-first-and-alarm-on-failure.** `agy models` is checked before deciding to start; when `agy models` exits non-zero, times out, or `agy` is missing, `plan()` returns `action="alarm"` (`cause="signed_out"`), starts nothing, raises one `outside_reviewer:down` alarm, and does not write `healthy.json`.
-- **stopped-or-failed-reviewer-raises-one-alarm.** When launching the reviewer unit fails or is refused, systemd cannot be read, or a reviewer unit is in `failed` state, `tick(apply=True)` raises one `outside_reviewer:down` alarm; repeated unhealthy beats keep the same single open alarm without signalling again until a healthy beat clears it.
+- **stopped-or-failed-reviewer-raises-one-alarm.** When launching the reviewer unit fails or is refused, systemd cannot be read, or a reviewer unit is in `failed` state while no reviewer unit is live, `tick(apply=True)` raises one `outside_reviewer:down` alarm; repeated unhealthy beats keep the same single open alarm without signalling again until a healthy beat clears it.
 - **launch-uses-control-and-permissive-agy.** Starting a reviewer unit goes exclusively through `control.launch_unit`, uses `family="outside_reviewer_keep"` (falling back to `"outside_review_land"` only if an older overlaid `control.FAMILIES` lacks it), passes `--dangerously-skip-permissions` and `--model` to `agy`, sets `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, and creates and returns a scratch clone of its own.
 - **pause-and-off-stop-it.** When `control.blocked` reports the family or pipeline off (or the control store is unreadable), `tick(apply=True)` starts no reviewer unit and raises no alarm.
-- **healthy-reading-written-only-when-healthy.** `healthy.json` is written atomically only when a beat is healthy (live, started cleanly with no failed unit, or paused); signed-out, could-not-look, and launch-failed beats write `reading.json` only and leave `healthy.json` untouched.
+- **healthy-reading-written-only-when-healthy.** `healthy.json` is written atomically only when a beat is healthy (live, started cleanly with no failed unit, or paused); signed-out, could-not-look, launch-failed, and failed-unit restart beats write `reading.json` only and leave `healthy.json` untouched.
 - **shipped-unit-and-alarm-route-registered.** `rm-outside-reviewer-keep.{service,timer}` exist in `src/RimMandrake/Utils/systemd/` pointing at `/home/mandrake/rm/dispatch`, `rm-outside-reviewer-keep` is registered in `ops_clocks.json`, `outside_reviewer_keep` is in `control.FAMILIES`, and `outside_reviewer:down` resolves to a route in `alarm_routes.json`.
 
 Later lists beside this page: `polish.md` (none yet); `next_version.md` (none yet).
