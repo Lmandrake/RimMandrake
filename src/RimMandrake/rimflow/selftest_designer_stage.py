@@ -494,6 +494,7 @@ def main():
         evidence_for_ask(repo, root_src, good, flood, tree)
         evidence_for_ask_intake(tmp, repo)
         citing_frozen_words_is_not_new(tmp, repo)
+        ticket_bookkeeping_is_not_new(tmp, repo)
         show = [{"id": "ladder_show", "scenes": ["climb"], "exercises": ["ladder"], "source": [root_src],
                  "decision": "d_flag"}]
         flag = {"id": "d_flag", "text": "judged first on the ladder climb", "source": [root_src], "speaker": "owner",
@@ -859,6 +860,49 @@ def citing_frozen_words_is_not_new(tmp, repo):
     fresh = repo.said("FrozenCite a new reply", item=item).split(":")[1]
     check("frozen cite: a genuinely new uncited word still reopens stage 2",
           DS.stale_stage(d, DS.load_state(d), repo.root) == (2, ["owner"]), (fresh, DS.stale_stage(d, DS.load_state(d), repo.root)))
+
+
+def ticket_bookkeeping_is_not_new(tmp, repo):
+    """RIMMANDRAKE_SKIP_TICKET_BOOKKEEPING_IN_CONCEPT_OWNER_FEED: a supersede, needs or drop event on the concept's
+    anchor item, in the OWNER shard under a standing ruling, carries no design input; it must not reopen an accepted
+    stage 2 (Graffiti 2026-12-05: a ticket triage supersede, a held-mod `needs offline` act and a bundle-sort `drop`
+    made stale_stage read (2, ['owner']), so the steward's next open would have thrown the examined concept back to
+    stage 2). His words on such an event (ownerSaid, byCard) still count."""
+    item = "BOOKKEEP_ANCHOR_ITEM"
+    d = os.path.join(tmp, "design/concepts/Bookkeep")
+    DS.init(d, "Bookkeep", item)
+    root_src = repo.said("Bookkeep paints a wall", item=item)
+    put(d, "record.json", {"root": {"text": "paints a wall", "source": root_src, "speaker": "owner"}})
+    st = DS.load_state(d)
+    st["stage"], st["status"] = 5, "ready"
+    st["results"] = [{"stage": 2, "outcome": "done", "owner_uncited": [],
+                      "inputs": {"root": DS.input_hash(d, "root"), "owner": DS._feed_of([])}}]
+    DS.write_json(DS.state_path(d), st)
+    check("bookkeeping: control, stage 2 current", DS.stale_stage(d, DS.load_state(d), repo.root) == (None, []))
+
+    def ev(**kw):
+        repo.tsn += 1
+        row = {"tsn": repo.tsn, "seat": "OWNER", "ranBy": "BENCH"}
+        row.update(kw)
+        with open(repo.owner, "a") as f:
+            f.write(json.dumps(row) + "\n")
+        return str(repo.tsn)
+    ev(event="supersede", id="OLD_TRIAL_1", by=item, reason="now runs in the pipeline",
+       perRuling="CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM", why="pipeline ticket triage")
+    ev(event="needs", id=item, to="offline", reason="held mod: no build while held",
+       perRuling="RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS",
+       why="delegated: conductor act: on a held mod the Designer's asks are the Conductor's")
+    ev(event="drop", id=item, reason="done: the concept has its version",
+       perRuling="CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM", why="delegated: ticket sort")
+    check("bookkeeping: supersede, needs and drop with no words of his are not in owner_uncited",
+          DS.owner_uncited(repo.root, item, d) == [], DS.owner_uncited(repo.root, item, d))
+    check("bookkeeping: they leave stage 2 current",
+          DS.stale_stage(d, DS.load_state(d), repo.root) == (None, []), DS.stale_stage(d, DS.load_state(d), repo.root))
+    said_drop = ev(event="drop", id=item, reason="wrong idea", ownerSaid="drop it, the wall idea is wrong")
+    check("bookkeeping: a drop that carries his words is still new input",
+          DS.owner_uncited(repo.root, item, d) == [said_drop], DS.owner_uncited(repo.root, item, d))
+    check("bookkeeping: and it reopens stage 2",
+          DS.stale_stage(d, DS.load_state(d), repo.root) == (2, ["owner"]), DS.stale_stage(d, DS.load_state(d), repo.root))
 
 
 def evidence_for_ask(repo, root_src, good, flood, tree):

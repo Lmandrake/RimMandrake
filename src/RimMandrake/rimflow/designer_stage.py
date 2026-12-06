@@ -168,12 +168,22 @@ def manifest_hashes(stage, path=MANIFEST):
 
 # ---------------------------------------------------------------- inputs and staleness
 
+# ledger events that move a ticket's state and carry no design text of their own (the OWNER shard holds many under a
+# standing ruling: triage supersedes, ticket-sort drops, `needs` routing). note, file and raise carry text and stay input.
+BOOKKEEPING_EVENTS = frozenset({
+    "claim", "lease", "reclaim", "start", "close", "drop", "supersede", "needs", "block", "unblock", "wait", "unwait",
+    "verify", "implemented", "reassign", "retarget", "home", "shape", "provider", "live", "effect", "bridge", "game",
+    "guard", "spawn", "reconcile"})
+
+
 def owner_uncited(repo, item, d=None):
     """tsns of the OWNER.jsonl events naming this concept's item that neither record.json nor tree.json cites yet:
     his words not yet taken in. A reply he gives adds one; the Designer citing it (OWNER:<tsn>) takes it out again.
     A caused_by link alone records a dependency, without adding design input on its parent item.
     Evidence-for-Ask calls share that shard but are cited as CONDUCTOR:<tsn>, never as his words. Recognize those
     citations only for recorded delegated calls, so recording a call inside a run does not invalidate that run.
+    A ticket-state event (BOOKKEEPING_EVENTS: a supersede, needs, drop, close ...) that carries none of his words
+    (ownerSaid, byCard) is no design input (RIMMANDRAKE_SKIP_TICKET_BOOKKEEPING_IN_CONCEPT_OWNER_FEED).
     None = the shard is unreadable."""
     if not item:
         return None
@@ -194,6 +204,8 @@ def owner_uncited(repo, item, d=None):
             input_fields.pop("caused_by", None)
             if not named.search(json.dumps(input_fields)):     # X is not named by an event on X_EXTRA
                 continue
+            if ev.get("event") in BOOKKEEPING_EVENTS and not (ev.get("ownerSaid") or ev.get("byCard")):
+                continue                                       # a ticket's state moved; no words for the design
             tsn = str(ev["tsn"])
             tsns.append(tsn)
             if ev.get("perRuling") == EVIDENCE_FOR_ASK and str(ev.get("why") or "").startswith(EFA_WHY):
