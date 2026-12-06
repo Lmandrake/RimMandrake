@@ -1,0 +1,3 @@
+A run that stages the look a pipe game hold was set for must pass --despite-hold "<why>" to game_lock.py claim, deploy_custom_mods.py --apply and game_instance.py launch: each refuses the hold on its own (exit 3/1). And walk_stage.py cannot load an old review save once today's build adds a hard dependency the save's header lacks (Baroque Biomes -> Ignition, 2026-12-06): it asks for a rebuild, so stage by hand (modset_builder --tier joint__<tier>__mods__<tokens> --apply, launch, live_site.py --save).
+item: RIMMANDRAKE_STAGE_CROWN_SHADOW_LOOK_ON_ARCHSMALL
+home: skills/rimworld-live-review/SKILL.md
