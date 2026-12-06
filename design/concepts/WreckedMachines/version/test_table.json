@@ -352,12 +352,12 @@
    "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py",
    "runs_today": {
     "ran": true,
-    "rc": 0,
-    "seconds": 0.7,
-    "last": "T_DISTILLATION_LOADS: PASS (7 rows, 0 not PASS)",
-    "at": "2026-12-06T12:02:56Z",
-    "result": "PASS",
-    "build": "4136f55ef1def4af788a",
+    "rc": 1,
+    "seconds": 1.29,
+    "last": "T_DISTILLATION_LOADS: FAIL (7 rows, 5 not PASS)",
+    "at": "2026-12-06T12:13:00Z",
+    "result": "FAIL",
+    "build": "e028281e50e6b48482ce",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py",
     "margins": []
    }
