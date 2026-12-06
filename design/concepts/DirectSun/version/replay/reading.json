@@ -1,0 +1,105 @@
+{
+ "fixes": [
+  {
+   "fix": "decoy tarp off (settings row)",
+   "file": "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+   "touched": 29,
+   "live": 21,
+   "offline": 8,
+   "unreadable": 0,
+   "of": 29
+  },
+  {
+   "fix": "smoke haze off (settings row)",
+   "file": "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+   "touched": 29,
+   "live": 21,
+   "offline": 8,
+   "unreadable": 0,
+   "of": 29
+  },
+  {
+   "fix": "recompute spread over its interval",
+   "file": "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+   "touched": 29,
+   "live": 21,
+   "offline": 8,
+   "unreadable": 0,
+   "of": 29
+  },
+  {
+   "fix": "mountain layer joins the grid",
+   "file": "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+   "touched": 29,
+   "live": 21,
+   "offline": 8,
+   "unreadable": 0,
+   "of": 29
+  },
+  {
+   "fix": "light share math",
+   "file": "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+   "touched": 29,
+   "live": 21,
+   "offline": 8,
+   "unreadable": 0,
+   "of": 29
+  },
+  {
+   "fix": "sun dash reads the weather",
+   "file": "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHop.cs",
+   "touched": 29,
+   "live": 21,
+   "offline": 8,
+   "unreadable": 0,
+   "of": 29
+  },
+  {
+   "fix": "readout names mountain shade",
+   "file": "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeOverlay.cs",
+   "touched": 29,
+   "live": 21,
+   "offline": 8,
+   "unreadable": 0,
+   "of": 29
+  },
+  {
+   "fix": "crown disc fix",
+   "file": "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownPatches.cs",
+   "touched": 9,
+   "live": 8,
+   "offline": 1,
+   "unreadable": 0,
+   "of": 29
+  },
+  {
+   "fix": "glare fix",
+   "file": "src/RimMandrake/CreatureBehaviors/Source/RM_GlareBlind.cs",
+   "touched": 29,
+   "live": 21,
+   "offline": 8,
+   "unreadable": 0,
+   "of": 29
+  },
+  {
+   "fix": "panel light share",
+   "file": "src/RimMandrake/SolarMirrors/Source/RM_InsolationPatch.cs",
+   "touched": 8,
+   "live": 7,
+   "offline": 1,
+   "unreadable": 0,
+   "of": 29
+  },
+  {
+   "fix": "Forge air heat def",
+   "file": "src/RimMandrake/TheForge/Defs/GameConditionDefs/RM_ForgeAirHeat.xml",
+   "touched": 1,
+   "live": 1,
+   "offline": 0,
+   "unreadable": 0,
+   "of": 29
+  }
+ ],
+ "median": 29,
+ "checks": 29
+}

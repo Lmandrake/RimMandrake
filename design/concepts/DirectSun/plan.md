@@ -158,3 +158,5 @@ built in the bridge's C#, test first, with no scene of this mod in C#.
 No third candidate adds three new capabilities. The rest is covered by ordinary scenes and bars (`coverage_rest` in
 `scenes.json`): air heat, settings, the strip of old fields, the sky's light, the greatbole trial, the mirage, the
 smoke haze, the decoy and the shade lessons.
+
+Early look: 0.1.0 (heavy in visuals or UI: the drawn shadow band, the sun overlay and the readouts are things he sees; a picture fault found at his walk costs a whole pass; marked by CONDUCTOR, 2026-12-06)

@@ -15,7 +15,7 @@
   "tokens_spent": "not yet written here: the Designer's spend is stage.json budget.spent, which the 0.1.0 lock copies; the pre-pipeline build spend (2026-10-19 to 2026-11-27) is not charged here"
  },
  "caveats": [
-  "no shipping folder of its own: the code is in src/RimMandrake/CreatureBehaviors, the shade-gear defs in src/RimMandrake/EnvironmentalHazards, the air-heat defs in TheForge, TerminalBiomes and Greentide (admission_proposal.md section 'What exists')",
+  "no shipping folder of its own: design/concepts/DirectSun/code_home.json names the seven folders that hold its code and defs (CreatureBehaviors, EnvironmentalHazards, TheForge, TerminalBiomes, Greentide, SolarMirrors, LongShade), each with the files that are DirectSun's; the pipeline reads the mod there",
   "where it ships is open (owner 2026-11-26): merged into Baroque Biomes, or stand-alone",
   "admitted by item RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE, which is also its Designer item"
  ]
