@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "Pyrelands",
   "version": "0.3.0",
-  "stage": "preflight",
-  "stage_label": "Preflight (Stage 2)",
-  "since": "2026-12-06T01:03:19-08:00",
-  "since_from": "next-version by BENCH",
+  "stage": "offline_build",
+  "stage_label": "Offline build (Stage 3)",
+  "since": "2026-12-06T05:11:52-08:00",
+  "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
     "at": "2026-12-06T01:03:19-08:00",
@@ -31,6 +31,25 @@
       "confirmed": {
         "scope_answer": "OWNER:1796542563365057517"
       }
+    },
+    {
+      "from": "preflight",
+      "to": "offline_build",
+      "at": "2026-12-06T05:11:52-08:00",
+      "by": "RUNNER",
+      "why": "preflight routes all 12 remaining refusals to offline build",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "program_exit": true
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "preflight_record"
+      ]
     }
   ]
 }

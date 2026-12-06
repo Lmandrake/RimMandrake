@@ -12,7 +12,7 @@ Pyrelands is not the pilot. It advances beside the pilot (Explosive Knockback), 
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`). Scope: the biome alone; the Deep
   Desert Tribes are a separate mod (`design/concepts/PyrelandsMechanics`), started only after this version passes.
   Code exists: `src/RimMandrake/Pyrelands/` (packageId `mandrake.rm.pyrelands`, ships composed in `mandrake.rm.biomes`).
-- **Stage now:** Stage 2, preflight, since 2026-12-06 1:03 AM PST (`version/stage_record.json`).
+- **Stage now:** Stage 3, offline build, since 2026-12-06 5:11 AM PST (`version/stage_record.json`).
 - **Bars:** 42 (21 inventory rows of `record.json` + 21 leaves of `tree.json`), as `version/bars.md` counts them; 41 at
   the lock, `inv_firehawk_hunt_rewards` added by his card 2026-11-14.
   Two inventory rows (`inv_firebreak_firefoam`, `inv_lightning_breaker`) are scope `out`: cut, kept only as absence checks.
@@ -29,7 +29,7 @@ Pyrelands is not the pilot. It advances beside the pilot (Explosive Knockback), 
   14 PROBLEM, 3 CORRECTION, 1 POLISH (g3). By his card 2026-11-15 12:22 PM PST the 17 are fixed in one locked change
   (`RIMMANDRAKE_FIX_PYRELANDS_ROUND_SIX_SEVENTEEN_GAPS`); g3 stays in `version/polish.md`, out of passing.
 - **Held look statements for this mod:** 0 (measured).
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-29 6:05 PM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:11 AM PST).
 
 ### The vision (his root paragraph, approved by card 2026-11-06, OWNER:1793950669508519029)
 
@@ -721,3 +721,12 @@ the tree, record and test-table edits, the re-pin and the lock-bars add are queu
 ### 2026-12-06 04:25 AM PST, re-pin of record.json (RIMMANDRAKE_REPAIR_RECORD_EVIDENCE_ROWS_THAT_HOLD_TWO_PREFLIGHTS, Conductor authority)
 
 - Re-pinned `design/concepts/Pyrelands/record.json` under the re-pin rule (2026-11-14, bookkeeping fields only, no bar changed; per ruling `CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`): removed deleted path `src/RimMandrake/Pyrelands/Languages/English/Keyed/RM_Pyrelands_CrossBiome.xml` (deleted in commit `474c9d68072` when cross-biome settings were retired) from `inv_settings_gate.impl_evidence` and noted it in `inv_settings_gate.note`. The other 23 Stage 1 `record_evidence` refusals were real legacy items in `infrastructure/state/ledger/events.jsonl` missed by `preflight.py`, repaired via `model.ledger_files`. `version/bars.md` updated from `6ff90ada40` to `dc6231a863`.
+
+### 2026-12-06 5:11 AM PST, stage change: Preflight (Stage 2) to Offline build (Stage 3) (by RUNNER)
+
+- Why: preflight routes all 12 remaining refusals to offline build
+- Checks passed: order, by, version, hold, preflight_record.
+- Program exit: True
+- Was, "Stage now": - **Stage now:** Stage 2, preflight, since 2026-12-06 1:03 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-29 6:05 PM PST).
+- Record: `version/stage_record.json`.
