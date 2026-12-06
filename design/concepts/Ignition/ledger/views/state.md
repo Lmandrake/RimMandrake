@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":27176,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802} body_sha256=e1f865f617ef8f26d2ca2422cfc4b63633c2f369ce8eae7fc35ce5c3332d8752 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":27176,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742} body_sha256=98c43305510b979c1c9a70b2200037af348666f38405c492ecf86cd8f589eea4 -->
 # Ignition — mod ledger packet
-version 0.2.0 · stage offline_build · 245 events in 16 shards · reducer 1
-holder lease run-1796562181, token 19, last active 2026-12-06T13:05:17Z
+version 0.2.0 · stage offline_build · 246 events in 17 shards · reducer 1
+holder lease run-1796562181, token 19, last active 2026-12-06T13:14:39Z
 holder session 1fd6ca5c-c132-4303-9e83-af19be18be34, context 608468 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1796560662, 2026-12-06T12:48:04Z)
-- done: census stamp refreshed b1141982: 5 of 8 rows hold; only Pyrelands 0.3.0 rows open
-- next: rerun the census when Pyrelands 0.3.0 lands its handoff, then record red-seen
-- ruled out: census red-seen while red without a fault
+## Last checkpoint (HOLDER.run-1796562181, 2026-12-06T13:14:39Z)
+- done: steward triage: WRONG KIND OF WORK. Census rerun at cc14bd1649: FAIL 5 of 8; the 3 open rows are Pyrelands 0.3.0 handoff rows in its own test table. The tick dry forecast moves Pyrelands from preflight to offline build now
+- next: when Pyrelands 0.3.0 lands its handoff, rerun T_HANDOFF_CENSUS_OFFLINE and record its red-seen
+- ruled out: STOPPED EARLY, PIPELINE DEFECT, TOO BIG: the census is a correct red that no Ignition builder can clear
 
 ## Open findings (11)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -109,6 +109,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 245 events (views/history.md; never read whole)
+- the full history: 246 events (views/history.md; never read whole)
 
-cursor: t=2026-12-06T13:05:17Z.1796562317977646490 (modledger.py since --mod Ignition t=2026-12-06T13:05:17Z.1796562317977646490 prints what changed after this packet)
+cursor: t=2026-12-06T13:14:39Z.1796562879862544770 (modledger.py since --mod Ignition t=2026-12-06T13:14:39Z.1796562879862544770 prints what changed after this packet)

@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "f8bac392682044e6e63b59e96b377af33ea6f6cb401af7c5a65b03a2cda59c1b",
+  "body_sha256": "cd7f373ad8707a7b875cfe64b91257713fd7d72a77ea28bc75b8eb301befda45",
   "reducer": 1,
   "shards": {
    "BACKFILL": 56743,
@@ -18,7 +18,8 @@
    "HOLDER.run-1796472016": 5013,
    "HOLDER.run-1796485351": 1070,
    "HOLDER.run-1796551533": 2007,
-   "HOLDER.run-1796560662": 802
+   "HOLDER.run-1796560662": 802,
+   "HOLDER.run-1796562181": 742
   }
  },
  "state": {
@@ -278,11 +279,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1796560662",
-   "done": "census stamp refreshed b1141982: 5 of 8 rows hold; only Pyrelands 0.3.0 rows open",
-   "next": "rerun the census when Pyrelands 0.3.0 lands its handoff, then record red-seen",
-   "ruled_out": "census red-seen while red without a fault",
-   "ts": "2026-12-06T12:48:04Z"
+   "by": "HOLDER.run-1796562181",
+   "done": "steward triage: WRONG KIND OF WORK. Census rerun at cc14bd1649: FAIL 5 of 8; the 3 open rows are Pyrelands 0.3.0 handoff rows in its own test table. The tick dry forecast moves Pyrelands from preflight to offline build now",
+   "next": "when Pyrelands 0.3.0 lands its handoff, rerun T_HANDOFF_CENSUS_OFFLINE and record its red-seen",
+   "ruled_out": "STOPPED EARLY, PIPELINE DEFECT, TOO BIG: the census is a correct red that no Ignition builder can clear",
+   "ts": "2026-12-06T13:14:39Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -374,7 +375,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 245,
+  "events": 246,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -715,7 +716,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-06T13:05:17Z",
+   "last": "2026-12-06T13:14:39Z",
    "lease": "run-1796562181",
    "released": false,
    "token": 19
@@ -753,7 +754,8 @@
    "HOLDER.run-1796472016",
    "HOLDER.run-1796485351",
    "HOLDER.run-1796551533",
-   "HOLDER.run-1796560662"
+   "HOLDER.run-1796560662",
+   "HOLDER.run-1796562181"
   ],
   "spend_tokens": 0,
   "spend_usd": 0.0,
