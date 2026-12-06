@@ -4,8 +4,8 @@
   "version": "0.1.0",
   "stage": "in_game",
   "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-12-05T23:51:33-08:00",
-  "since_from": "advance by RUNNER",
+  "since": "2026-12-06T12:46:42-08:00",
+  "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
     "at": "2026-11-15T11:39:31-08:00",
@@ -109,6 +109,24 @@
         "steward_confirms",
         "exit_met",
         "judge_certificate"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "in_game",
+      "at": "2026-12-06T12:46:42-08:00",
+      "by": "BENCH",
+      "why": "steward of visit 1: every line left is game-only. sc_gallery and sc_spree_variety were refused only on inv_mark_art_set's variant clause, which the Conductor removed at 4be09b1ed67: one new fresh look each, against the bar as it now reads. sc_gallery's reads_at_play_zoom waits on RIMMANDRAKE_REPAIR_ARTBOARD_CAPTURE_DRAWS_ONE_GRAFFITI_ROW (game-up). sc_fight_giver stays UNRESOLVED and waits on RIMMANDRAKE_TRACE_GRAFFITI_DUE_CONFRONT_NEVER_STARTED_IN_PLAY (game-up, Test Pilot). Fix readers: 774e9fa7e0, f5ac4d914c and 32c1425ef5 read sound (d5d9e31c8c). No mod-wrong line is left, so no road to offline_build.",
+      "unit": "rm-detached-bench-rimmandrake-route-graffiti-visit-one-fai-1796588527",
+      "item": "RIMMANDRAKE_ROUTE_GRAFFITI_VISIT_ONE_FAILURES_BACK",
+      "confirmed": {
+        "steward_confirms": "read visit_1 SUMMARY.md, rows.jsonl and the judge verdicts; three fix reviews sound; the remaining lines are a re-look after a bar change, an instrument item and an UNRESOLVED hunt: verdict exit not met, game-only, next visit"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
       ]
     }
   ],

@@ -11,14 +11,14 @@ it among the advancing mods; the Dispatch step never launches the Designer.
 
 ## The mod as it stands
 
-- **Stage now:** Stage 6, in-game acceptance, since 2026-12-05 11:51 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 6, in-game acceptance, since 2026-12-06 12:46 PM PST (`version/stage_record.json`).
 - **Design Version:** none yet; it is cut at the Designer's Lock step, which Graffiti has not passed.
 - **Designer:** `stage.json` reads its Lock step, status waiting_owner, parked (second_refusal, 2026-11-15T09:32Z) on
   `park_summary.md`. Accepted: Read, Argue the idea, Argue the edge, Write, Exam (64 frozen scenarios, both Readers
   matched). The coverage judge (rm-coverage-judge-1794734941) holds 22 of 24 fixes; gaps g1 (after_the_raid shares
   inv_player_orders with the spree corridor) and g18 (a wall's far side takes paint, no live control) stay open. The
   Designer can fix both at its Write step without him.
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 11:51 PM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 12:46 PM PST).
 - **Budget:** 6.94M weighted tokens of the 4M task cap spent (advisory outside a judge loop); the judge-and-rework loop
   since 2026-11-15T08:27Z has spent about 3.4M of its 8M ceiling (twice the cap).
 - **Next:** on his word, the Designer (`role_launch.py`) reopens; rework sends it to the Write step for g1 and g18.
@@ -127,4 +127,13 @@ item RIMMANDRAKE_REWORD_DESIGNER_BARS_PINNING_NUMBERS_NOT_HIS.
 - Card commit: 400285fe7c303b4810e3260124e62341fd8ba13e
 - Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-11-16 2:37 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** the fixer on RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_BLIND_FOUND_ZERO_HITS; then blind cycle 2 (his card on ugliness_visible's wording is answered and carried out, 2026-11-16 8:23 PM PST)
+- Record: `version/stage_record.json`.
+
+### 2026-12-06 12:46 PM PST, stage change: In-game acceptance (Stage 6) to In-game acceptance (Stage 6) (by BENCH)
+
+- Why: steward of visit 1: every line left is game-only. sc_gallery and sc_spree_variety were refused only on inv_mark_art_set's variant clause, which the Conductor removed at 4be09b1ed67: one new fresh look each, against the bar as it now reads. sc_gallery's reads_at_play_zoom waits on RIMMANDRAKE_REPAIR_ARTBOARD_CAPTURE_DRAWS_ONE_GRAFFITI_ROW (game-up). sc_fight_giver stays UNRESOLVED and waits on RIMMANDRAKE_TRACE_GRAFFITI_DUE_CONFRONT_NEVER_STARTED_IN_PLAY (game-up, Test Pilot). Fix readers: 774e9fa7e0, f5ac4d914c and 32c1425ef5 read sound (d5d9e31c8c). No mod-wrong line is left, so no road to offline_build.
+- Checks passed: order, by, version, hold.
+- Steward confirms: read visit_1 SUMMARY.md, rows.jsonl and the judge verdicts; three fix reviews sound; the remaining lines are a re-look after a bar change, an instrument item and an UNRESOLVED hunt: verdict exit not met, game-only, next visit
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-05 11:51 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 11:51 PM PST).
 - Record: `version/stage_record.json`.
