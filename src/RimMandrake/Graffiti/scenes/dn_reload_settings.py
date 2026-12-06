@@ -15,7 +15,9 @@ if _GRAFFITI not in sys.path:
 from modcheck import Suite  # noqa: E402
 from validation import (  # noqa: E402
     ExpectationFailed,
+    PLAIN,
     SETTINGS,
+    SOCIAL_PROOF,
     SUITE_TOGGLES,
     SWITCHES,
     VANDAL_DEF,
@@ -24,24 +26,26 @@ from validation import (  # noqa: E402
     _classic,
     _flip,
     _graffiti_errors,
+    _held_exit,
+    _load,
     _mark_rows,
     _near,
     _need_pressure,
     _no_cleaning,
     _order_mark,
     _ppoints,
+    _pread,
+    _prefresh,
     _prep_site,
+    _probe_line,
     _pset,
-    _held_exit,
+    _recruit,
     _reload,
     _settle_painter,
     _site_start,
+    _static,
     _wall_run,
     _word,
-    _static,
-    _probe_line,
-    _load,
-    SOCIAL_PROOF,
 )
 
 suite = Suite("Graffiti")
@@ -243,3 +247,89 @@ def raid_exit_tag_toggle_flips(t):
 def auto_clean_protection_toggle_flips(t):
     """Closes the floor gap (see raid_exit_tag_toggle_flips)."""
     _flip(t, "auto_clean_protection_setting_flips", "autoCleanProtectionEnabled")
+
+
+MARKS_RELOAD_SAVE = "RM_GraffitiMarksReload"        # disposable scene saves (never a canonical world save)
+MARKS_STRIPPED_SAVE = "RM_GraffitiMarksStripped"
+
+
+@suite.chain("scene_marks_survive_reload")
+def scene_marks_survive_reload(t):
+    """sc_marks_survive_reload (walk_lived_in; split from sc_walk): a colony mark and an enemy faction's exit tags (a held exit, no raid)
+    stand, and the raider pressure record holds that faction (written by the mod's own refresh); after a save and reload every mark's def,
+    craft, maker, subject, variant and wall side are equal and the record still holds the faction with the same standing count. Control:
+    the same save with every mark stripped (jawa/destroy_batch Filth on each mark's cell) and reloaded reads every mark missing and the
+    record lifted, so the reload check fails a save without Graffiti's data. Restore: the runner destroys the quicktest map; the scene saves
+    are disposable files."""
+    x, z = t.anchor
+    rows, faction, rec = {}, None, {}
+    with t.component("site_ready_marks_survive_reload"):
+        _need_pressure("the pressure record across a reload")
+        faction, tags, _ = _held_exit(t, "site_ready_marks_survive_reload", n=3)
+        _prep_site(t, 40)
+        _wall_run(t, x - 8, z - 20, 17)
+        t.bridge_call("jawa/map_commit")
+        _recruit(t, "GrfKeep", PLAIN, 10)
+        _no_cleaning(t)
+        _order_mark(t, "GrfKeep", VANDAL_DEF, "", x, z - 21)
+        if t._guard():
+            _prefresh(t)
+            rec = _pread(t, faction)
+            rows = _mark_rows(t)
+            if rec.get("pressured") != "True" or len(rows) < 2:
+                raise ExpectationFailed("SITE: the record %r, %d mark(s) standing: nothing to carry across a reload" % (rec, len(rows)))
+            t._current.detail = "%d marks; %s %r" % (len(rows), faction, rec)
+
+    with t.component("marks_and_record_equal_after_reload"):
+        _reload(t, MARKS_RELOAD_SAVE)
+        if t._guard():
+            after = _mark_rows(t)
+            _prefresh(t)
+            rec2 = _pread(t, faction)
+            changed = {c: (rows[c], after.get(c)) for c in rows if after.get(c) != rows[c]}
+            if changed or len(after) != len(rows):
+                raise ExpectationFailed("after the reload %d of %d marks; changed (before, after) %s" % (len(after), len(rows), changed))
+            if rec2.get("pressured") != "True" or rec2.get("standing") != rec.get("standing"):
+                raise ExpectationFailed("the pressure record across the reload: before %r, after %r" % (rec, rec2))
+            t._current.detail = "%d marks equal; record %r" % (len(after), rec2)
+
+    with t.component("control_stripped_save_fails_reload_check"):
+        if t._guard():
+            t.bridge_call("jawa/destroy_batch", rects=";".join("%d,%d,1,1" % c for c in rows), categories="Filth")
+            t.bridge_call("rimworld/save_game", saveName=MARKS_STRIPPED_SAVE)
+            _load(t, MARKS_STRIPPED_SAVE)
+            after = _mark_rows(t)
+            _prefresh(t)
+            rec3 = _pread(t, faction)
+            lost = sorted(set(rows) - set(after))
+            if len(lost) != len(rows) or rec3.get("pressured") != "False":
+                raise ExpectationFailed("the stripped save reloads %d of %d marks and record %r: the reload check would not fail it" % (len(after), len(rows), rec3))
+            t._current.detail = "stripped: %d of %d marks missing, record %r" % (len(lost), len(rows), rec3)
+
+
+@suite.chain("scene_breach_pick_read")
+def scene_breach_pick_read(t):
+    """sc_breach_pick_read (inv_breach_bias, stands_alone_settings; split from sc_breach_bias_raid): BreachingGrid.FindBuildingToBreach, which
+    BreachBiasHookMod postfixes, is read toward the site's closed room with a warning glyph on its wall away from the straight path
+    (RM_GraffitiProof.BreachPick): with the bias on it picks the glyph's wall, with it off the plain pick. Control: the same wall with the
+    glyph removed, bias on, gives the plain pick, which rules out the wall chosen for a reason other than the lure. No raid is sent.
+    Restore: the runner destroys the quicktest map; the probe puts the setting back."""
+    with t.component("site_ready_breach_pick_read"):
+        _site_start(t)
+
+    bp = {}
+    with t.component("bias_on_picks_glyph_wall_off_plain"):
+        bp = _breach_pick(t)
+        if t._guard() and bp:
+            if bp["on"] != bp["glyphWall"]:
+                raise ExpectationFailed("breach bias on, the pick is not the glyph's wall: %s" % bp["line"])
+            if bp["off"] == bp["glyphWall"] or bp["off"] == "none":
+                raise ExpectationFailed("breach bias off, the pick is the glyph's wall or nothing: %s" % bp["line"])
+            t._current.detail = bp["line"]
+
+    with t.component("control_no_glyph_plain_pick"):
+        nb = _breach_pick(t, "noglyph")
+        if t._guard() and nb:
+            if nb["on"] != nb["off"] or nb["on"] == nb["glyphWall"]:
+                raise ExpectationFailed("no glyph on the wall, bias on still moves the pick: %s" % nb["line"])
+            t._current.detail = nb["line"]

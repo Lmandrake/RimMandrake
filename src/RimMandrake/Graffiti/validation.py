@@ -471,8 +471,8 @@ def _site_start(t):
 def _held_exit(t, comp, n=3, twin=False):
     """The no-raid start of the after-the-raid scenes: _site_start, then RM_GraffitiProof.HeldExit: n hostile pawns of one enemy faction
     held outside the site's closed room are given their lord's leaving toil at once (no raid is sent, nobody fights), so the mod's exit
-    tagger tags as a raid's leaving would. -> (faction name, {id: mark} of the exit tags, {twin fields} or {}). With twin, the first
-    pawn also paints its tag's def under the room's roof at the same tick."""
+    tagger tags as a raid's leaving would. -> (faction name, {id: mark} of the exit tags, {"lines": {verb: probe line}} plus the twin's
+    fields: line, x, z). With twin, the first pawn also paints its tag's def under the room's roof at the same tick."""
     _site_start(t)
     rect = _whole_map(t)
     before = _all_marks(t, rect)
@@ -484,13 +484,13 @@ def _held_exit(t, comp, n=3, twin=False):
         raise ExpectationFailed("UNMEASURED: %s: HeldExit gave no HELD and EXIT lines: %r" % (comp, text[:300]))
     tags = {k: v for k, v in _all_marks(t, rect).items() if k not in before}
     f = _probe_fields(lines["EXIT"])
-    tw = {}
+    tw = {"lines": lines}
     if twin:
         tl = lines.get("TWIN", "TWIN REFUSED no line")
         if "REFUSED" in tl:
             raise ExpectationFailed("%s: the roofed twin was not painted: %s" % (comp, tl))
         m = re.search(r"at \((-?\d+), 0, (-?\d+)\)", tl)
-        tw = {"line": tl, "x": int(m.group(1)), "z": int(m.group(2))} if m else {"line": tl}
+        tw.update({"line": tl, "x": int(m.group(1)), "z": int(m.group(2))} if m else {"line": tl})
         tags = {k: v for k, v in tags.items() if (v.get("x"), v.get("z")) != (tw.get("x"), tw.get("z"))}
     if str(f.get("after")) != str(len(tags)) or not tags:
         raise ExpectationFailed("%s: the held pawns' leaving left %d new mark(s), probe says %r" % (comp, len(tags), lines["EXIT"]))
@@ -733,11 +733,12 @@ def _graffiti_errors(t):
     return [m for m in msgs if "rmMark" in m or "Graffiti" in m or "Filth_Mark" in m or "Could not resolve reference" in m]
 
 
-def _breach_pick(t):
+def _breach_pick(t, args="x"):
     """RM_GraffitiProof.BreachPick: the building BreachingGrid.FindBuildingToBreach picks (BreachBiasHookMod postfixes it) with the bias
     on and off, toward the site's closed room, a warning glyph on the room's wall away from the straight path. No raid is sent.
-    -> {"on", "off", "glyphWall"} as "(x, 0, z)" strings, or {} on an empty answer (UNMEASURED raised)."""
-    line = _probe_line(t, PROOF, "BreachPick", "x", "BREACH")
+    args "noglyph" reads the same wall with no glyph on it. -> {"on", "off", "glyphWall"} as "(x, 0, z)" strings, or {} on an empty
+    answer (UNMEASURED raised)."""
+    line = _probe_line(t, PROOF, "BreachPick", args, "BREACH")
     m = re.match(r"BREACH on (\(.*?\)|none) off (\(.*?\)|none) glyphWall (\(.*?\))", line)
     if not m:
         if t._guard():

@@ -14,12 +14,11 @@ if _GRAFFITI not in sys.path:
 
 from modcheck import Suite  # noqa: E402
 from validation import (  # noqa: E402
-    _probe_line,
-    _word,
     ART_DEF,
     BREAK_GATE_ITEM,
     CLEAN_BREAK,
     CLEAN_STATE,
+    CONFRONT_JOB,
     CRAFTS,
     ENEMY_OPINION,
     ExpectationFailed,
@@ -28,19 +27,25 @@ from validation import (  # noqa: E402
     HOT,
     MOCKERY_DEF,
     PLAIN,
+    READ_AGAIN_TICKS,
+    SETTINGS,
     SOCIAL_PROOF,
     SPREE_BREAK,
     SUITE_TOGGLES,
     THOUGHT_STAGES,
     TRIBUTE_DEF,
     VANDAL_DEF,
+    re,
+    _OPINION_RE,
     _all_marks,
+    _box,
     _cast,
     _craft_at,
     _fed,
     _graffiti_thoughts,
     _hold_at,
     _hot,
+    _ledger,
     _mark_line,
     _marks_by,
     _no_cleaning,
@@ -48,6 +53,7 @@ from validation import (  # noqa: E402
     _order_mark,
     _own_spree,
     _prep_site,
+    _probe_line,
     _reads,
     _recruit,
     _settle_painter,
@@ -57,8 +63,9 @@ from validation import (  # noqa: E402
     _story,
     _temper,
     _wall_run,
+    _walls,
     _whole_map,
-    re,
+    _word,
 )
 
 suite = Suite("Graffiti")
@@ -506,3 +513,321 @@ def scene_temperament(t):
                 raise ExpectationFailed("the cleaning break's own gate (BreakCanOccur, %s): %s; want only the clean freak (neat 2) open"
                                         % (BREAK_GATE_ITEM, can))
             t._current.detail = "BreakCanOccur %s" % can
+
+
+@suite.chain("scene_fight_giver")
+def scene_fight_giver(t):
+    """sc_fight_giver (fights_reasons, inv_social_layer; split from sc_fights): three subjects of one painter's mockeries, each staged to pick
+    a confrontation (_stage_pick), and a bystander. The answer giver (JobGiver_AnswerMark, read by RM_GraffitiSocialProof.Give) is asked for
+    each: the free subject gets RM_ConfrontPainter against the painter over the mockery; the drafted subject, the subject penned in an allowed
+    area that holds no painter, and the bystander get nothing. A bounded run then shows the free subject confront the painter, the play log
+    naming the mark as the reason, and every confrontation subject against painter. Controls: with the giver's allowed-area read skipped
+    (RM_GraffitiSocialProof.AreaRead skip, a test probe) the penned subject gets the confrontation, so the pen is what stops it; with the
+    social layer off the free subject gets nothing. No days of play: the giver's answer is read, not waited for. Restore: the runner
+    destroys the quicktest map; socialEnabled and the area read are put back here."""
+    x, z = t.anchor
+    painter, bystander = "GrfFightP", "GrfFightBy"
+    acc, subs, marks = [], {}, {}
+    spot = (x + 24, z - 6)                                   # the painter's spot: east of the wall run, outside the pen
+    with t.component("site_ready_fight_giver"):
+        _site_start(t)
+        _prep_site(t, 60)
+        _wall_run(t, x - 20, z + 1, 41)
+        t.bridge_call("jawa/map_commit")
+        _recruit(t, painter, PLAIN, 10)
+        _recruit(t, bystander)
+        _no_cleaning(t)
+        for i, role in enumerate(("drafted", "penned", "free")):
+            if t._guard():
+                cells = [(x - 20 + 14 * i + 2 * k, z) for k in range(7)]
+                nick, _mid, m, _tries = _stage_pick(t, acc, "Confront", painter, HOT, 0, cells, "GrfG%s" % role[:2].capitalize())
+                subs[role], marks[role] = nick, m
+        if t._guard():
+            _hold_at(t, painter, spot[0], spot[1], ticks=600)
+            px, pz = marks["penned"]["x"], marks["penned"]["z"] - 3
+            pen = (px - 2, pz - 2, 5, 5)
+            a = t.bridge_call("jawa/new_allowed_area", label="GrfPen") or {}
+            p = t.bridge_call("jawa/paint_area", area="GrfPen", ops="%d,%d,%d,%d" % pen) or {}
+            q = t.bridge_call("jawa/set_player_settings", pawnId=subs["penned"], area="GrfPen") or {}
+            if not (a.get("success") and p.get("success", True) and q.get("success")):
+                raise ExpectationFailed("SITE: the pen did not take: new_allowed_area %r; paint_area %r; set_player_settings %r" % (a, p, q))
+            for role in ("penned", "free"):
+                t.bridge_call("jawa/set_draft", pawnId=subs[role], drafted=False)
+            _hold_at(t, bystander, x + 3, z - 5, ticks=0)
+            t.bridge_call("jawa/set_draft", pawnId=bystander, drafted=False)
+            _fed(t, painter, bystander, *subs.values())
+            t._current.detail = "subjects %s, pen %s, painter at %s" % (subs, pen, spot)
+
+    def give(nick):
+        return _probe_line(t, SOCIAL_PROOF, "Give", nick, "GIVE")
+
+    with t.component("giver_free_subject_confronts_painter"):
+        g = give(subs.get("free", ""))
+        if t._guard():
+            if _word(g, "job") != CONFRONT_JOB or _word(g, "target") != painter or _word(g, "mark") != MOCKERY_DEF:
+                raise ExpectationFailed("the free subject's answer: %s (want %s against %s over %s)" % (g, CONFRONT_JOB, painter, MOCKERY_DEF))
+            t._current.detail = g
+
+    with t.component("giver_drafted_subject_gets_nothing"):
+        g = give(subs.get("drafted", ""))
+        if t._guard():
+            if _word(g, "job") != "none" or _word(g, "drafted") != "True":
+                raise ExpectationFailed("the drafted subject's answer: %s (want none, drafted True)" % g)
+            t._current.detail = g
+
+    with t.component("control_area_read_skipped_penned_confronts"):
+        try:
+            _static(t, SOCIAL_PROOF, "AreaRead", "skip")
+            g = give(subs.get("penned", ""))
+        finally:
+            _static(t, SOCIAL_PROOF, "AreaRead", "on")
+        if t._guard():
+            if _word(g, "job") != CONFRONT_JOB:
+                raise ExpectationFailed("with the area read skipped the penned subject still gets %s: the pen is not what stops it" % g)
+            t._current.detail = g
+
+    with t.component("giver_penned_subject_stays"):
+        g = give(subs.get("penned", ""))
+        if t._guard():
+            if _word(g, "job") != "none" or _word(g, "area") != "GrfPen":
+                raise ExpectationFailed("the penned subject's answer: %s (want none, area GrfPen)" % g)
+            t._current.detail = g
+
+    with t.component("giver_bystander_gets_nothing"):
+        g = give(bystander)
+        if t._guard():
+            if _word(g, "job") != "none":
+                raise ExpectationFailed("the bystander, no mark about it, gets %s" % g)
+            t._current.detail = g
+
+    with t.component("control_social_off_free_gets_nothing"):
+        try:
+            t.set_setting(SETTINGS, {"socialEnabled": False})
+            g = give(subs.get("free", ""))
+        finally:
+            t.set_setting(SETTINGS, {"socialEnabled": True})
+        if t._guard():
+            if _word(g, "job") != "none":
+                raise ExpectationFailed("social layer off, the free subject still gets %s" % g)
+            t._current.detail = g
+
+    with t.component("free_subject_confronts_painter_over_the_mark"):
+        waited, lines, why = 0, [], []
+        while waited < 30000 and t._guard() and not why:
+            _fed(t, painter, bystander, *subs.values())
+            t.wait_ticks(1000)
+            waited += 1000
+            _story(t, acc)
+            lines = [l for l in acc if " confronts " in l]
+            if any((" %s confronts %s:" % (subs["free"], painter)) in l for l in lines):
+                log, _ = _static(t, SOCIAL_PROOF, "PlayLog", "200")
+                why = [ln for ln in log.splitlines()
+                       if ("%s confronted %s about what %s painted about %s" % (subs["free"], painter, painter, subs["free"])) in ln]
+        if t._guard():
+            bad = [l for l in lines if not any((" %s confronts %s:" % (s, painter)) in l for s in subs.values()) or bystander in l]
+            went = [l for l in lines if (" %s confronts " % subs["drafted"]) in l or (" %s confronts " % subs["penned"]) in l]
+            if not why or bad or went:
+                raise ExpectationFailed("in %d ticks: play log reason %s; confrontations not subject against painter %s; by the drafted or penned "
+                                        "subject %s" % (waited, why, bad, went))
+            t._current.detail = "%d ticks: %s" % (waited, why[0])
+
+
+@suite.chain("scene_reread_clock")
+def scene_reread_clock(t):
+    """sc_reread_clock (rereads_daily, inv_viewer_mood; split from sc_rereads): a walker held in sight of a mockery and a plain mark reads each
+    once; the same day it rereads neither; the mockery's memory of its read is then set a day back (RM_GraffitiSocialProof.AgeRead, the
+    clock of the memory) and the walker rereads it exactly once, and its opinion off the mark is made once and never renewed. Controls: the
+    plain mark, its memory not aged, is not reread (the day is the mark's own clock); a viewer who sees the mockery across the open yard and
+    one shut in a room with its own mark each read theirs; a viewer behind the route wall, within sight radius, reads nothing. No days of
+    play. Restore: the runner destroys the quicktest map."""
+    x, z = t.anchor
+    walker, painter, subject = "GrfWalk", "GrfBrush", "GrfButt"
+    yard, roomed, walled = "GrfYard", "GrfRoom", "GrfWall"
+    m1, m2, m3 = (x - 4, z - 1), (x + 2, z - 1), (x + 13, z + 3)
+    reads, held, opinions0 = [], set(), {}
+
+    def poll():
+        got, per = _ledger(t)
+        reads.extend(got)
+        held.update(n for n, lines in per.items() if lines)
+        return got, per
+
+    def at(nick, cell, kind=None):
+        return [r for r in reads if r[1] == nick and (r[4], r[5]) == cell and (kind is None or r[2] == kind)]
+
+    def opinions(per):
+        return {o.group(1) + " " + o.group(3): int(o.group(4)) for o in (_OPINION_RE.match(ln) for ln in per.get(walker, [])) if o}
+
+    with t.component("site_ready_reread_clock"):
+        _site_start(t)
+        _prep_site(t, 60)
+        _walls(t, [(i, z) for i in range(x - 10, x + 11)])
+        _walls(t, [c for c in _box(x - 7, z, x - 1, z + 6) if c[1] != z], door=(x - 4, z + 6))
+        _walls(t, _box(x + 12, z + 2, x + 18, z + 8), door=(x + 15, z + 8))
+        t.bridge_call("jawa/map_commit")
+        for nick in (walker, painter, subject, yard, roomed, walled):
+            _cast(t, "Recruit", "%s//%s" % (nick, 12 if nick == painter else ""))
+            _settle_painter(t, nick)
+        _no_cleaning(t)
+        for v in (walker, yard, roomed, walled):
+            _static(t, SOCIAL_PROOF, "Befriend", "%s/%s" % (v, subject))
+        _hold_at(t, walled, x - 4, z + 2)
+        _hold_at(t, roomed, x + 16, z + 6)
+        _hold_at(t, yard, x - 4, z - 7)
+        _hold_at(t, walker, x - 24, z - 2)                # out of sight of every mark while they are painted
+        for (cx, cz), defn in ((m1, MOCKERY_DEF), (m2, VANDAL_DEF), (m3, MOCKERY_DEF)):
+            _order_mark(t, painter, defn, subject if defn == MOCKERY_DEF else "", cx, cz)
+        t.bridge_call("jawa/set_draft", pawnId=painter, drafted=True)
+        t.bridge_call("jawa/order_pawn", pawnId=painter, x=x + 25, z=z - 12, waitTicks=0)
+        if t._guard():
+            poll()
+            if at(walker, m1) or at(walker, m2):
+                raise ExpectationFailed("SITE: the walker read a mark before it was brought in sight: %s" % [r for r in reads if r[1] == walker])
+
+    with t.component("first_read_in_sight"):
+        if t._guard():
+            _hold_at(t, walker, x - 1, z - 3, ticks=0)
+            waited = 0
+            while waited < 6000 and t._guard() and not (at(walker, m1) and at(walker, m2)):
+                t.wait_ticks(500)
+                waited += 500
+                _, per = poll()
+                if not opinions0 and at(walker, m1):
+                    opinions0 = opinions(per)
+            if not at(walker, m1, "reads") or not at(walker, m2, "reads"):
+                raise ExpectationFailed("the walker in sight of both marks for %d ticks: reads %s" % (waited, [r for r in reads if r[1] == walker]))
+            t._current.detail = "first reads %s" % [r for r in reads if r[1] == walker]
+
+    with t.component("no_reread_same_day"):
+        if t._guard():
+            t.wait_ticks(6000)
+            poll()
+            again = at(walker, m1, "rereads") + at(walker, m2, "rereads")
+            if again:
+                raise ExpectationFailed("the walker reread within the day of its first read: %s" % again)
+
+    with t.component("reread_once_a_day_on"):
+        aged = _probe_line(t, SOCIAL_PROOF, "AgeRead", "%s/%d,%d/%d" % (walker, m1[0], m1[1], READ_AGAIN_TICKS), "AGED")
+        if t._guard():
+            if " now " not in aged:
+                raise ExpectationFailed("SITE: the mockery's memory of the walker's read was not aged: %s" % aged)
+            waited = 0
+            while waited < 6000 and t._guard() and not at(walker, m1, "rereads"):
+                t.wait_ticks(500)
+                waited += 500
+                poll()
+            t.wait_ticks(6000)
+            poll()
+            r1 = at(walker, m1, "rereads")
+            if len(r1) != 1:
+                raise ExpectationFailed("a day on by the mark's clock, the walker reread the mockery %d time(s), want exactly 1: %s (%s)" % (len(r1), r1, aged))
+            t._current.detail = "%s; reread at %s" % (aged, r1[0][0])
+
+    with t.component("control_unaged_mark_not_reread"):
+        if t._guard():
+            r2 = at(walker, m2, "rereads")
+            if r2:
+                raise ExpectationFailed("the plain mark, its memory not aged, was reread: %s (a reread not on the mark's own clock)" % r2)
+
+    with t.component("opinion_changes_once"):
+        if t._guard():
+            _, per = poll()
+            now = opinions(per)
+            if not opinions0:
+                raise ExpectationFailed("the walker's first read of the mockery left no opinion off the walls")
+            renewed = {k: (opinions0[k], now[k]) for k in opinions0 if k in now and now[k] <= opinions0[k]}
+            new = sorted(set(now) - set(opinions0))
+            if renewed or new:
+                raise ExpectationFailed("the walker's opinions changed after the first read: renewed (age then, now) %s, new %s" % (renewed, new))
+            t._current.detail = "opinions (age at first read -> now): %s" % {k: (opinions0[k], now.get(k)) for k in opinions0}
+
+    with t.component("in_sight_viewer_gains_thought"):
+        if t._guard():
+            if not at(yard, m1) or yard not in held:
+                raise ExpectationFailed("the yard viewer, 6 cells from the mockery in the open: reads %s, thought %s"
+                                        % ([r for r in reads if r[1] == yard], yard in held))
+
+    with t.component("same_room_viewer_gains_thought"):
+        if t._guard():
+            if not at(roomed, m3) or roomed not in held:
+                raise ExpectationFailed("the viewer shut in the room with its mark: reads %s, thought %s"
+                                        % ([r for r in reads if r[1] == roomed], roomed in held))
+
+    with t.component("control_walled_viewer_no_thought"):
+        if t._guard():
+            mine = [r for r in reads if r[1] == walled]
+            if mine or walled in held:
+                raise ExpectationFailed("the viewer behind the route wall read %s (thought %s): a thought without sight" % (mine, walled in held))
+
+
+@suite.chain("scene_mood_returns_to_zero")
+def scene_mood_returns_to_zero(t):
+    """sc_mood_returns_to_zero (stories_not_tax; split from sc_lived_in_soak): six viewers, one of each temperament the mod reads, each read
+    a mockery, a plain mark and an art mark once; the marks are scrubbed and every Graffiti thought is aged past its end
+    (RM_GraffitiSocialProof.AgeThoughts); each viewer's summed Graffiti mood then reads 0 with no Graffiti thought left. Control: a viewer
+    shown a new mark every hour for three hours (its thoughts aged the same hour by hour) does not read 0, so the reader is not blind to
+    thoughts. No weeks of play: the thought's own clock is aged. Restore: the runner destroys the quicktest map."""
+    x, z = t.anchor
+    painter, subject = "GrfMoodP", "GrfMoodS"
+    cast = {"GrfMPlain": PLAIN, "GrfMPsycho": "Psychopath", "GrfMSens": "Nerves:-2", "GrfMNeat": "Neurotic:2", "GrfMHot": HOT,
+            "GrfMKind": "Kind"}
+    cells = {(x - 4, z): (MOCKERY_DEF, subject), (x, z): (VANDAL_DEF, ""), (x + 4, z): (ART_DEF, "")}
+    spots = [(x - 3 + i, z - 3 - (i % 2)) for i in range(6)]
+    before = {}
+    with t.component("site_ready_mood_returns_to_zero"):
+        _site_start(t)
+        _prep_site(t, 40)
+        _wall_run(t, x - 8, z + 1, 17)
+        t.bridge_call("jawa/map_commit")
+        _recruit(t, painter, PLAIN, 10)
+        _recruit(t, subject)
+        _no_cleaning(t)
+        for (nick, traits), (sx, sz) in zip(sorted(cast.items()), spots):
+            _cast(t, "Recruit", "%s/%s/" % (nick, traits))
+            _settle_painter(t, nick)
+            _static(t, SOCIAL_PROOF, "Befriend", "%s/%s" % (nick, subject))
+            _hold_at(t, nick, sx, sz, ticks=0)
+        for (cx, cz), (defn, about) in sorted(cells.items()):
+            _order_mark(t, painter, defn, about, cx, cz)
+        t.bridge_call("jawa/set_draft", pawnId=painter, drafted=True)
+        t.bridge_call("jawa/order_pawn", pawnId=painter, x=x + 25, z=z - 12, waitTicks=0)
+        t.wait_ticks(3000)                                 # every viewer reads each mark once
+        for nick in cast:
+            line = _probe_line(t, SOCIAL_PROOF, "AgeThoughts", nick, "MOOD")
+            before[nick] = line
+        if t._guard():
+            with_thoughts = [n for n, ln in before.items() if int(_word(ln, "thoughts") or 0) > 0]
+            if len(with_thoughts) < 2:
+                raise ExpectationFailed("SITE: only %s hold a Graffiti thought after the marks: nothing to return to zero (%s)" % (with_thoughts, before))
+            t._current.detail = "; ".join(before.values())
+
+    with t.component("mood_sum_zero_after_thoughts_end"):
+        after = {}
+        if t._guard():
+            t.bridge_call("jawa/destroy_batch", rects="%d,%d,17,3" % (x - 8, z - 1), categories="Filth")
+            if _all_marks(t, "%d,%d,17,3" % (x - 8, z - 1)):
+                raise ExpectationFailed("SITE: the marks still stand after the scrub")
+            for nick in cast:
+                after[nick] = _probe_line(t, SOCIAL_PROOF, "AgeThoughts", "%s/%d" % (nick, 20 * 60000), "MOOD")
+            t.wait_ticks(500)
+            for nick in cast:
+                after[nick] = _probe_line(t, SOCIAL_PROOF, "AgeThoughts", nick, "MOOD")
+            off = {n: ln for n, ln in after.items() if float(_word(ln, "sum") or 0) != 0 or int(_word(ln, "thoughts") or 0) != 0}
+            if off:
+                raise ExpectationFailed("thoughts aged past their ends with the marks gone, Graffiti mood not 0: %s" % off)
+            t._current.detail = "; ".join(after.values())
+
+    with t.component("control_hourly_marks_not_zero"):
+        if t._guard():
+            nick = "GrfMPlain"
+            sx, sz = spots[sorted(cast).index(nick)]
+            for h in range(3):
+                _order_mark(t, painter, MOCKERY_DEF, subject, x - 6 + 4 * h, z)
+                t.bridge_call("jawa/set_draft", pawnId=painter, drafted=True)
+                t.bridge_call("jawa/order_pawn", pawnId=painter, x=x + 25, z=z - 12, waitTicks=0)
+                t.wait_ticks(2500)
+                _probe_line(t, SOCIAL_PROOF, "AgeThoughts", "%s/2500" % nick, "MOOD")
+            line = _probe_line(t, SOCIAL_PROOF, "AgeThoughts", nick, "MOOD")
+            if float(_word(line, "sum") or 0) == 0:
+                raise ExpectationFailed("a new mockery every hour for three hours, %s reads Graffiti mood 0: the reader is blind (%s)" % (nick, line))
+            t._current.detail = line

@@ -14,37 +14,50 @@ if _GRAFFITI not in sys.path:
 
 from modcheck import Suite  # noqa: E402
 from validation import (  # noqa: E402
-    v1_clause,
     ExpectationFailed,
     FORM_OF,
     INSULT_DEF,
     INSULT_GOODWILL,
     PLAIN,
+    PRESSURE_PROOF,
     SCRUB_JOB,
+    STAGE,
     SUITE_TOGGLES,
     VISIT_LOSS_CAP,
+    re,
+    v1_clause,
     _age_by,
     _all_marks,
     _claim_stage,
+    _colony_rects,
     _craft_at,
     _factions,
+    _held_exit,
+    _kernel_const,
+    _load,
+    _mark_rows,
+    _near,
     _need_pressure,
     _no_cleaning,
     _order_mark,
+    _order_run,
+    _ppoints,
     _pread,
     _prefresh,
     _prep_site,
-    _held_exit,
+    _probe_fields,
+    _pset,
     _recruit,
     _scrub_one,
     _site_start,
+    _static,
     _story,
     _territory_stage,
+    _visit,
     _wall_run,
     _weather_days,
     _whole_map,
     _word,
-    re,
 )
 
 suite = Suite("Graffiti")
@@ -269,3 +282,226 @@ def sc_going_over(t):
         if t._guard():
             v1_clause(t, "A4")
 
+
+
+@suite.chain("scene_exit_tag_held_pawn")
+def scene_exit_tag_held_pawn(t):
+    """sc_exit_tag_held_pawn (inv_raid_marks, raid_mark_troubles; split from sc_raid_exit): three hostile pawns of one enemy faction, held
+    outside the site's closed, roofed room, are given their lord's leaving toil (RM_GraffitiProof.HeldExit; no raid is sent, nobody fights);
+    the mod's exit tagger leaves raid-eligible tags on the room's exterior wall faces, none inside, each made by a pawn of that faction, and
+    the colonists then hold RM_Graffiti_EnemyClaim. Control: before the leaving toil the held pawns have painted nothing (marksIn 0), which
+    rules out tags painted on the way in or by colonists. Restore: the runner destroys the quicktest map."""
+    lines = {}
+    with t.component("site_ready_exit_tag_held_pawn"):
+        faction, tags, tw = _held_exit(t, "site_ready_exit_tag_held_pawn", n=3)
+        lines = tw.get("lines") or {}
+        if t._guard():
+            held = _probe_fields(lines.get("HELD", ""))
+            if held.get("spawned") != "3":
+                raise ExpectationFailed("SITE: HeldExit held %r pawn(s), want 3: %s" % (held.get("spawned"), lines.get("HELD")))
+
+    with t.component("control_no_tag_before_leaving"):
+        if t._guard():
+            held = _probe_fields(lines.get("HELD", ""))
+            if held.get("marksIn") != "0":
+                raise ExpectationFailed("the held pawns had painted %r mark(s) before their leaving toil: %s" % (held.get("marksIn"), lines.get("HELD")))
+            t._current.detail = lines.get("HELD")
+
+    with t.component("leaving_tags_exterior_walls_only"):
+        if t._guard():
+            f = _probe_fields(lines.get("EXIT", ""))
+            after = f.get("after")
+            if (after in (None, "0") or f.get("exterior") != after or f.get("eligible") != after or f.get("onWall") != after
+                    or f.get("interiorClosed") != "True" or f.get("outsideOpen") != "True"):
+                raise ExpectationFailed("the leaving pawns' tags are not all raid-eligible tags on exterior walls of a closed room: %s" % lines.get("EXIT"))
+            t._current.detail = lines.get("EXIT")
+
+    with t.component("colonists_hold_enemy_claim"):
+        if t._guard():
+            st = _claim_stage(t)
+            if st is None:
+                raise ExpectationFailed("%s's exit tags stand, but no colonist holds %s" % (faction, "RM_Graffiti_EnemyClaim"))
+            t._current.detail = "EnemyClaim stage %r over %d tag(s)" % (st, len(tags))
+
+
+@suite.chain("scene_pressure_points_read")
+def scene_pressure_points_read(t):
+    """sc_pressure_points_read (raider_pressure, inv_raider_future_marks; split from sc_raider_pressure): faction A's exit tags (a held exit,
+    no raid) start the pressure, and one letter names A; in larger mode A's raid points through IncidentWorker_Raid.AdjustedRaidPoints
+    (RM_GraffitiPressureProof.Points) are vanilla x push while B's at the same budget are vanilla; one A mark scrubbed keeps it, both scrubbed
+    lift it with one message and A matches B. A claim begun in larger mode and switched to sooner mode mid-claim returns no earlier than the
+    switch plus the delay (SoonerBaseDays / factor, the kernel's PressureReturnTicks). In sooner mode A's size stays vanilla and its return
+    comes within the delay. Control: the pressure switch off, A's tags give no letter and vanilla points, which rules out raid size varying
+    from storyteller noise. No raid is sent. Restore: the runner destroys the quicktest map; the three settings are put back."""
+    seen, start = set(), {}
+
+    def letters():
+        return int(_prefresh(t).get("letters", 0) or 0)
+
+    def lifts():
+        return int(_prefresh(t).get("lifts", 0) or 0)
+
+    with t.component("site_ready_pressure_points_read"):
+        _need_pressure("the scene's start")
+        start = _pset(t, "")
+        if t._guard() and (start.get("on") != "True" or start.get("mode") != "Larger"):
+            raise ExpectationFailed("pressure settings not at shipped defaults (on, Larger): %r" % start)
+    push = float(start.get("push") or 0)
+
+    def stage(mode):
+        _pset(t, "true;%s;%s" % (mode, start.get("push", "")))
+        l0 = letters()
+        a, tg, _ = _held_exit(t, "pressure_%s" % mode, n=3)
+        if not t._guard():
+            return None, None, {}, 0
+        if len(tg) < 2:
+            raise ExpectationFailed("faction A (%s) left %d exit mark(s); the scene needs two" % (a, len(tg)))
+        b = _probe_fields(_static(t, PRESSURE_PROOF, "Other", a)[0]).get("faction")
+        return a, b, tg, letters() - l0
+
+    for mode in ("larger", "sooner"):
+        order, faction, other = [], None, None
+        with t.component("pressure_%s_names_A_and_beats_B" % mode):
+            faction, other, tags, sent = stage(mode)
+            if t._guard():
+                order = sorted(tags.items(), key=lambda kv: (kv[1]["x"], kv[1]["z"]))
+                letter = _prefresh(t).get("letter", "")
+                if sent != 1 or faction not in letter:
+                    raise ExpectationFailed("%d letter(s) on A's marks, last %r: want one naming %s" % (sent, letter, faction))
+                ra, rb = _pread(t, faction), _pread(t, other)
+                (ao, av), (bo, bv) = _ppoints(t, faction), _ppoints(t, other)
+                if not _near(bo, bv) or rb.get("pressured") != "False":
+                    raise ExpectationFailed("B is not vanilla at the same budget: B %s/%s, B read %r" % (bo, bv, rb))
+                if mode == "larger":
+                    if not _near(ao, av * push):
+                        raise ExpectationFailed("larger: A's raid %s points, want %s x %s = %s (B %s)" % (ao, av, push, av * push, bo))
+                else:
+                    delay = round(_kernel_const("SoonerBaseDays") * 60000 / float(ra.get("factor") or 1))
+                    ret = ra.get("returnIn", "-")
+                    if not _near(ao, av):
+                        raise ExpectationFailed("sooner: A's raid size moved (%s vs vanilla %s); sooner keeps the size" % (ao, av))
+                    if ret == "-" or not (0 < int(ret) <= delay) or rb.get("returnIn") != "-":
+                        raise ExpectationFailed("sooner: A returns in %r ticks (want 0 < t <= %d), B %r" % (ret, delay, rb.get("returnIn")))
+                t._current.detail = "A %s %r; points A %s (vanilla %s) B %s" % (faction, ra, ao, av, bo)
+
+        if mode == "larger":
+            with t.component("sooner_flip_mid_claim_returns_after_the_delay"):
+                if t._guard():
+                    t.wait_ticks(20000)                       # the claim stands a third of a day in larger mode
+                    _pset(t, "true;sooner;%s" % start.get("push", ""))
+                    _prefresh(t)
+                    ra = _pread(t, faction)
+                    _pset(t, "true;larger;%s" % start.get("push", ""))
+                    _prefresh(t)
+                    delay = round(_kernel_const("SoonerBaseDays") * 60000 / float(ra.get("factor") or 1))
+                    ret = ra.get("returnIn", "-")
+                    # Refresh also runs every 250 ticks on its own, so the return may have been set up to 250 ticks before this read
+                    if ret == "-" or not (delay - 300 <= int(ret) <= delay):
+                        raise ExpectationFailed("switched to sooner after 20000 ticks of claim: A returns in %r ticks, want the switch plus the "
+                                                "delay (%d, within 300)" % (ret, delay))
+                    t._current.detail = "returnIn %s, delay %d" % (ret, delay)
+
+        with t.component("pressure_%s_stays_with_one_scrubbed" % mode):
+            if t._guard():
+                _scrub_one(t, order[0][0], order[0][1], seen)
+                ra = _pread(t, faction)
+                ao, av = _ppoints(t, faction)
+                want = av * push if mode == "larger" else av
+                if ra.get("pressured") != "True" or int(ra.get("standing", 0)) < 1 or not _near(ao, want):
+                    raise ExpectationFailed("one A mark scrubbed, the pressure went: read %r, points %s (want %s)" % (ra, ao, want))
+                t._current.detail = "read %r points %s" % (ra, ao)
+
+        with t.component("pressure_%s_gone_with_both_scrubbed" % mode):
+            if t._guard():
+                m0 = lifts()
+                for mid, m in order[1:]:
+                    _scrub_one(t, mid, m, seen)
+                ra = _pread(t, faction)
+                (ao, av), (bo, bv) = _ppoints(t, faction), _ppoints(t, other)
+                lifted = lifts() - m0
+                if ra.get("pressured") != "False" or ra.get("returnIn") != "-" or not _near(ao, av) or not _near(ao, bo) or lifted != 1:
+                    raise ExpectationFailed("every A mark scrubbed: read %r, points A %s B %s (vanilla %s), lift messages %d (want 1)"
+                                            % (ra, ao, bo, av, lifted))
+                t._current.detail = "A %s = B %s; one lift message" % (ao, bo)
+
+    with t.component("control_pressure_off_equal_raids"):
+        if t._guard():
+            try:
+                _pset(t, "false;larger;%s" % start.get("push", ""))
+                l0 = letters()
+                a, tg, _ = _held_exit(t, "control_pressure_off", n=3)
+                sent = letters() - l0
+                ra = _pread(t, a)
+                ao, av = _ppoints(t, a)
+            finally:
+                _pset(t, "%s;%s;%s" % (start.get("on", "true"), start.get("mode", "larger"), start.get("push", "")))
+            if sent or ra.get("pressured") != "False" or not _near(ao, av) or not tg:
+                raise ExpectationFailed("switch off with %d A mark(s): %d letter(s), read %r, points %s vs vanilla %s" % (len(tg), sent, ra, ao, av))
+            t._current.detail = "switch off: %d A marks, no letter, points %s = vanilla" % (len(tg), ao)
+
+
+VISIT_SAVE = "RM_GraffitiVisitOrders"            # a disposable scene save (never a canonical world save)
+
+
+@suite.chain("scene_visit_orders")
+def scene_visit_orders(t):
+    """sc_visit_orders (walk_lived_in, visitors; split from sc_walk): from one checkpoint save holding an insult to a trader faction on the
+    colony corridor, the two visit hooks run in both orders: a held exit (no raid) then the trader's visit, and, the checkpoint reloaded,
+    the visit then the held exit. Each order charges the insult once and both move the trader's goodwill by the same amount. Control: from
+    the same checkpoint with the insult scrubbed, a visit moves the trader's goodwill by 0, which rules out goodwill moving for another reason
+    during the visit. Restore: the runner destroys the quicktest map; the scene save is a disposable file."""
+    trader, runs, insult = None, {}, None
+    with t.component("site_ready_visit_orders"):
+        _site_start(t)
+        _static(t, STAGE, "Colony")
+        if t._guard():
+            fs = _factions(t)
+            calm = [f for f in fs.values() if not f.get("isPlayer") and not f.get("hostile") and not f.get("hidden") and f.get("goodwill") is not None]
+            defs = [f.get("defName") for f in fs.values()]
+            alone = [f for f in calm if defs.count(f.get("defName")) == 1]
+            trader = alone[0] if alone else None
+            if not trader:
+                raise ExpectationFailed("SITE: no non-hostile faction alone of its def among %s" % sorted((f.get("name"), f.get("defName")) for f in calm))
+            _rect, cells = _colony_rects(t)
+            free = [c for c in cells if c not in _mark_rows(t)]
+            if not free:
+                raise ExpectationFailed("SITE: no free corridor cell (%s) for the insult" % cells)
+            _recruit(t, "GrfVisitP", PLAIN, 10)
+            _no_cleaning(t)
+            insult = free[0]
+            _order_mark(t, "GrfVisitP", INSULT_DEF, trader["name"], *insult)
+            t.bridge_call("rimworld/save_game", saveName=VISIT_SAVE)
+            t._current.detail = "insult to %s at %s; checkpoint %s" % (trader["name"], insult, VISIT_SAVE)
+
+    for first in ("raid", "trader"):
+        with t.component("order_%s_first" % first):
+            if t._guard():
+                if first == "trader":
+                    _load(t, VISIT_SAVE)
+                charged, delta, raid = _order_run(t, trader, first)
+                runs[first] = (charged, delta)
+                on_ours = [l for l in charged if ("FactionInsult@(%d, 0, %d)" % insult) in l]
+                if len(on_ours) != 1 or delta is None:
+                    raise ExpectationFailed("%s first: the insult to %s charged %s; goodwill change %r; exit %s" % (first, trader["name"], on_ours, delta, raid))
+                t._current.detail = "%s first: %s; goodwill %+d; %s" % (first, on_ours[0], delta, raid)
+
+    with t.component("both_orders_same_insult_goodwill_once"):
+        if t._guard():
+            if not ("raid" in runs and "trader" in runs):
+                raise ExpectationFailed("an order did not run to its end: ran %s" % sorted(runs))
+            (ca, da), (cb, db) = runs["raid"], runs["trader"]
+            if da != db or da == 0:
+                raise ExpectationFailed("exit then visit moved %s's goodwill %+d, visit then exit %+d: %s / %s" % (trader["name"], da, db, ca, cb))
+            t._current.detail = "both orders %+d" % da
+
+    with t.component("control_no_insult_no_charge"):
+        if t._guard():
+            _load(t, VISIT_SAVE)
+            t.bridge_call("jawa/destroy_batch", rects="%d,%d,1,1" % insult, categories="Filth")
+            if _all_marks(t, "%d,%d,1,1" % insult):
+                raise ExpectationFailed("SITE: the insult still stands after the scrub")
+            acc = []
+            charged, delta = _visit(t, trader, acc)
+            if charged or delta != 0:
+                raise ExpectationFailed("no insult on the wall, the visit charged %s and moved goodwill %r" % (charged, delta))
+            t._current.detail = "no insult: goodwill %+d" % delta

@@ -69,7 +69,8 @@ namespace RimMandrake.Graffiti
         /// <summary>The building a breaching raid's grid picks (BreachingGrid.FindBuildingToBreach, which BreachBiasHookMod postfixes), read
         /// with the bias on and with it off, from the north of the site's closed room toward its inside; a warning glyph is painted on the
         /// north face of the room's wall at dx 2, away from the straight path. No raid: a lord with no pawns holds the grid, then goes.
-        /// One line: BREACH on (x, 0, z) off (x, 0, z) glyphWall (x, 0, z) setting True|False (the setting is put back).</summary>
+        /// One line: BREACH on (x, 0, z) off (x, 0, z) glyphWall (x, 0, z) glyphMark (x, 0, z)|none setting True|False (the setting is put
+        /// back). "noglyph" reads the same wall with no glyph on it.</summary>
         public static string BreachPick(string args)
         {
             string r = Setup(out Map map);
@@ -78,8 +79,9 @@ namespace RimMandrake.Graffiti
             ThingDef glyph = DefDatabase<ThingDef>.GetNamedSilentFail("RM_Graffiti_WarningGlyph");
             if (glyph == null) return "REFUSED no RM_Graffiti_WarningGlyph def";
             IntVec3 glyphAt = Cell(2, WallRow + 1);
-            Filth_Mark mark = Filth_Mark.MakeMark(glyphAt, map, glyph, colonist, staged: true);
-            if (mark == null) return "REFUSED the glyph was not placed at " + glyphAt;
+            bool lure = args != "noglyph";       // "noglyph": sc_breach_pick_read's control, the same wall with no glyph on it
+            foreach (Filth_Mark old in glyphAt.GetThingList(map).OfType<Filth_Mark>().ToList()) old.Destroy();
+            if (lure && Filth_Mark.MakeMark(glyphAt, map, glyph, colonist, staged: true) == null) return "REFUSED the glyph was not placed at " + glyphAt;
             Faction enemy = Enemy();
             if (enemy == null) return "REFUSED no humanlike enemy faction in this game";
             Lord lord = LordMaker.MakeNewLord(enemy, new LordJob_DefendPoint(Cell(W / 2, H - 1)), map);
@@ -88,7 +90,7 @@ namespace RimMandrake.Graffiti
             {
                 Thing on = Pick(map, lord, true), off = Pick(map, lord, false);
                 return "BREACH on " + (on?.Position.ToString() ?? "none") + " off " + (off?.Position.ToString() ?? "none")
-                    + " glyphWall " + Cell(2, WallRow) + " glyphMark " + glyphAt + " setting " + B(had);
+                    + " glyphWall " + Cell(2, WallRow) + " glyphMark " + (lure ? glyphAt.ToString() : "none") + " setting " + B(had);
             }
             finally
             {
