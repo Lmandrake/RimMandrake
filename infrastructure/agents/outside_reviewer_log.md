@@ -2846,3 +2846,11 @@ Outcome: CLEAN
 - what: Re-audited all 132 XML files of `FlowWorks` against `src/` and RimWorld `Data/`. Found 0 faults across all four checks. Verified `RM_CentralMonitor` (`Building_RM_CentralMonitor`) and all 26 patch files (`validate_patch.py`: 0 errors on 101 defs; every `src/` and Core/DLC patch xpath resolves). `infrastructure/agents/outside_review/def_audit/FlowWorks.md` on `main` stays unchanged (`read: 132 XML files; findings: 0; could not look: 2`).
 - landed: main (with this log entry)
 - machine: nothing
+
+
+## PREFLIGHT   Sun Dec  6 07:24:24 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `c1e94aa16ec`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2197 matched`: 2033 read, 164 flagged, 0 left), Kind 4 `rulings.csv` (336 BARE rows, 0 missing from `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (1 mod updated since the 07:04 PST audit: `FlowWorks` added `src/RimMandrake/FlowWorks/Defs/Machinery/RM_Fountains.xml` in `9924b4fb499`, now 133 XML files). Proceeding to Kind 5 def audit for `FlowWorks`.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
