@@ -56,8 +56,11 @@ def to_menu():
     return s == "Entry"
 
 
-def newest_sheet():
-    files = sorted(glob.glob(os.path.join(ROOT, "Transient", "modcheck", "Graffiti_*.json")), key=os.path.getmtime)
+def newest_sheet(since=0.0):
+    """The newest Graffiti sheet written after `since` (a time.time()), or '-' when the run wrote none: a run that crashed before its
+    sheet once printed the last chain's sheet, and every later chain read as that chain's result (visit 1, 2026-12-06)."""
+    files = sorted((f for f in glob.glob(os.path.join(ROOT, "Transient", "modcheck", "Graffiti_*.json")) if os.path.getmtime(f) >= since),
+                   key=os.path.getmtime)
     return os.path.relpath(files[-1], ROOT) if files else "-"
 
 
@@ -66,9 +69,10 @@ def main(chains):
         if not to_menu():
             print("%s rc=MENU sheet=-" % c, flush=True)
             continue
+        began = time.time()
         rc = subprocess.call([sys.executable, os.path.join(ROOT, "src", "RimMandrake", "Utils", "modcheck", "cli.py"), "run", "Graffiti",
                               "--chains", c, "--seat", os.environ.get("RM_SEAT", "BENCH")], cwd=ROOT)
-        print("%s rc=%d sheet=%s" % (c, rc, newest_sheet()), flush=True)
+        print("%s rc=%d sheet=%s" % (c, rc, newest_sheet(began)), flush=True)
     return 0
 
 

@@ -385,7 +385,11 @@ def scene_pressure_points_read(t):
     try:
         _pressure_points_read(t)
     finally:
-        t.set_setting(SETTINGS, {"raiderPressureEnabled": True, "raiderPressureMode": 0})
+        # through the session itself: t.set_setting and t.bridge_call do nothing once a component has failed (Suite._guard), and the
+        # scene sets the mode through its own probe (_pset), which the runner's remembered-settings restore never saw
+        if getattr(t, "session", None) is not None:          # None in modcheck's declaration pass (components_declared)
+            for field, value in (("raiderPressureEnabled", "True"), ("raiderPressureMode", "0")):
+                t.session.call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=field, value=value)
 
 
 def _pressure_points_read(t):
