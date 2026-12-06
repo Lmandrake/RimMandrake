@@ -41,9 +41,13 @@ def not_advancing(c, spec):
     import control as C
     import control_settings as S
     try:
-        base = [C.key(m) for m in S.setting("mod_pipeline.advancing", conn=c)]
-        rows = C._queue_rows(c)
-        listed = C._queue_order(rows, base) if rows else base
+        if C.on_copy(c):        # SteveDesktop: Archmagi's copy, never the local store's old list
+            import control_snapshot as SNAP
+            listed = SNAP.snapshot_advancing()
+        else:
+            base = [C.key(m) for m in S.setting("mod_pipeline.advancing", conn=c)]
+            rows = C._queue_rows(c)
+            listed = C._queue_order(rows, base) if rows else base
     except Exception as e:  # noqa: BLE001 - could not look: the game work waits, and says why
         why = ("could not look at the advancing list (%s: %s), so no game work of %s starts; repair the store's "
                "mod_pipeline.advancing" % (type(e).__name__, e, ", ".join(mods)))

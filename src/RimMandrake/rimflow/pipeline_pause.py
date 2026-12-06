@@ -110,11 +110,23 @@ def live(e, now):
 
 def store_entries(now=None):
     """-> (the `all` entry or None, {mod: entry}) of the control store's control-layer switches (control.py: `pipe off
-    all|<Mod>`, `maturation_dispatch.py pause`), shaped as this file's entries. Raises control.Unreadable."""
+    all|<Mod>`, `maturation_dispatch.py pause`), shaped as this file's entries. On SteveDesktop they are Archmagi's
+    copy's (control_snapshot.use_snapshot), never the local store's. Raises control.Unreadable."""
     import control as C
     now = time.time() if now is None else now
-    rows = C._q("SELECT s.scope, s.why, s.until, s.who, s.act, s.extra, a.ts FROM switches s LEFT JOIN acts a "
-                "ON a.id = s.act WHERE s.layer = 'control' AND (s.scope = 'all' OR s.scope LIKE 'mod:%')")
+    try:
+        import control_snapshot as SNAP
+    except ImportError:     # a checkout without the ssh-bearing module (the Work Desktop's) reads its own store
+        SNAP = None
+    if SNAP is not None and SNAP.use_snapshot():
+        sw, _, why = C._switches_of_copy(now)
+        if sw is None:
+            raise C.Unreadable("Archmagi's copy of the switches: %s" % why)
+        rows = [dict(r, who="Archmagi's copy", ts=None) for r in sw
+                if r["layer"] == "control" and (r["scope"] == "all" or str(r["scope"]).startswith("mod:"))]
+    else:
+        rows = C._q("SELECT s.scope, s.why, s.until, s.who, s.act, s.extra, a.ts FROM switches s LEFT JOIN acts a "
+                    "ON a.id = s.act WHERE s.layer = 'control' AND (s.scope = 'all' OR s.scope LIKE 'mod:%')")
     al, mods = None, {}
     for r in rows:
         if r["until"] is not None and now >= float(r["until"]):

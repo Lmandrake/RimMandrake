@@ -199,6 +199,15 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   SteveDesktop's own store, and a design-only off still reads design-only. A copy that is missing, unreadable or stale
   makes each mod's switch read UNMEASURED, never ON. Before the fix, `pipe show` printed MachineLooks ON from the local
   store at rev 39 while `pipe why` read OFF (2026-12-05). Tested by `t_show_on_stevedesktop_reads_archmagis_copy`.
+- **gates-on-stevedesktop-read-archmagis-copy.** On SteveDesktop (`control_snapshot.use_snapshot`), the switch read
+  of every door (`control.blocking`: `blocked`, `pipe why`, admission, the start check, the fresh reader, `./tweak`), the
+  one-mod rule (`one_mod_rule.not_advancing`) and the pause reader (`pipeline_pause.store_entries`) read Archmagi's
+  copy: its switches and its advancing list. A hold, an off or an advancing list that only SteveDesktop's own store keeps
+  refuses nothing. The local store's stops of its own runs (`item:`, `unit:` scopes) still bind beside the copy. A copy
+  that is missing, unreadable or stale raises Unreadable, never falls back to the local store. On Archmagi the store's
+  own rows bind as before. Before the fix, SteveDesktop's store kept his Graffiti hold (ct_000030) after the Conductor
+  lifted it on Archmagi (ct_000630), and the launcher and the fresh reader there refused Graffiti work (2026-12-05).
+  Tested by `t_gates_on_stevedesktop_read_archmagis_copy`.
 - **probe-never-lies.** A failed `systemctl` call, an unreadable store or an unreadable `cgroup.procs` file is
   reported as "could not look". A failed `systemctl` call keeps its whole cause. It never reads as "nothing there".
   `pipe doctor` on a store whose write lock is held says locked and exits 3,

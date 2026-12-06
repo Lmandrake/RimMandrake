@@ -595,11 +595,39 @@ def _live(row, now):
     return row["until"] is None or now < float(row["until"])
 
 
+# The scopes that SteveDesktop's own store keeps for its own runs (a stop at an easy spot, `pipe off unit:`): they bind
+# there beside Archmagi's copy. Every other switch there (his holds; mod, all, family, game, stage and role offs) is the
+# copy's. 2026-12-05: SteveDesktop's store kept his Graffiti hold (ct_000030) after the Conductor lifted it on Archmagi
+# (ct_000630), and the launcher and the fresh reader there refused Graffiti work for it.
+LOCAL_SCOPES = ("item:", "unit:")
+
+
+def on_copy(c):
+    """-> True when `c` is this machine's own store and the switches and settings here are Archmagi's copy's
+    (SteveDesktop: control_snapshot.use_snapshot). A checkout without control_snapshot reads its own store."""
+    try:
+        import control_snapshot as SNAP
+    except ImportError:
+        return False
+    if not SNAP.use_snapshot():
+        return False
+    f = next((r[2] for r in c.execute("PRAGMA database_list").fetchall() if r[1] == "main"), None)
+    return bool(f) and os.path.realpath(f) == os.path.realpath(db_path())
+
+
 def blocking(c, scopes, now=None):
-    """-> the live switch rows on any of `scopes` (owner first, then control; the narrowest scope last)."""
+    """-> the live switch rows on any of `scopes` (owner first, then control; the narrowest scope last). On SteveDesktop
+    the rows are those of Archmagi's copy, and the local store's own run stops (LOCAL_SCOPES); a copy that cannot be
+    read raises Unreadable, never falls back to the local store."""
     now = time.time() if now is None else now
     q = "SELECT * FROM switches WHERE scope IN (%s)" % ",".join("?" * len(scopes))
     rows = [r for r in c.execute(q, scopes).fetchall() if _live(r, now)]
+    if on_copy(c):
+        sw, _, why = _switches_of_copy(now)
+        if sw is None:
+            raise Unreadable("Archmagi's copy of the switches: %s" % why)
+        rows = [r for r in sw if r["scope"] in scopes] + [
+            r for r in rows if r["layer"] != "owner" and str(r["scope"]).startswith(LOCAL_SCOPES)]
     return sorted(rows, key=lambda r: (0 if r["layer"] == "owner" else 1, scopes.index(r["scope"])))
 
 

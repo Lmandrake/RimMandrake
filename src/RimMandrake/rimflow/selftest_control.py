@@ -3340,6 +3340,78 @@ def t_show_on_stevedesktop_reads_archmagis_copy():
             os.environ["RM_CONTROL_SNAPSHOT"] = old
 
 
+def t_gates_on_stevedesktop_read_archmagis_copy():
+    """The switch read of every door (blocked, `pipe why`, admission) and the one-mod rule read Archmagi's copy on
+    SteveDesktop, never the local store's stale holds or advancing list; the local store's own run stops (item:, unit:)
+    still bind. 2026-12-05: SteveDesktop's store kept his Graffiti hold (ct_000030, a 2026-12-02 mirror) after the
+    Conductor lifted it on Archmagi (ct_000630), so the fresh reader and a launch were refused there."""
+    fresh()
+    import control_settings as CS
+    C.hold_owner("Graffiti", "Stop that Graffiti work.", date="2026-11-18", p=DB)
+    C.switch("mod:Graffiti", True, "stopped (kill): force kill test", p=DB)
+    C.switch("item:LOCAL_STOPPED_ITEM", True, "stopped (at_easy_spot): local run", p=DB)
+    CS.seed_fixture_store(DB, steps=("mod-pipeline-steering",))
+    CS.set_values({"mod_pipeline.advancing": ["Graffiti"]}, "the local store's old list", p=DB)
+    copy = os.path.join(TMP, "snapshot.json")
+    now = time.time()
+    doc = {"schema": 1, "rev": 671, "sent_at": now, "sent_at_utc": "x", "source_host": "Archmagi",
+           "settings": {"mod_pipeline.advancing": ["Graffiti", "Ignition"]}, "owner_holds": {},
+           "advancing": ["Graffiti", "Ignition"], "all_switches": [], "last_act_at": now, "mod_switches": {},
+           "switches": [{"scope": "mod:Cauldron", "layer": "owner", "why": "his hold", "said": "stop Cauldron",
+                         "date": "2026-11-16", "until": None, "act": "ct_000001", "at_pacific": "x"}]}
+
+    def write(d):
+        with open(copy, "w") as f:
+            json.dump(d, f)
+    write(doc)
+    old = os.environ.get("RM_CONTROL_SNAPSHOT")
+    os.environ["RM_CONTROL_SNAPSHOT"] = copy
+    try:
+        b = C.blocked(spec("g1", family="detached", mod="Graffiti"))
+        check(b is None, "a hold and an off that only the local store keeps refuse nothing on SteveDesktop", b)
+        b = C.blocked(spec("g2", family="detached", mod="Cauldron")) or ""
+        check("HELD BY OWNER" in b and "stop Cauldron" in b, "his hold in Archmagi's copy refuses the launch", b)
+        b = C.blocked(spec("g3", family="detached", item="LOCAL_STOPPED_ITEM")) or ""
+        check("at_easy_spot" in b, "the local store's stop of its own run still binds", b)
+        b = C.blocked(spec("g4", family="detached", mod="Ignition"))
+        check(b is None, "the one-mod rule reads the copy's advancing list (Ignition is on it, not on the local one)",
+              b)
+        b = C.blocked(spec("g5", family="detached", mod="FlowWorks")) or ""
+        check("NOT ADVANCING" in b, "a mod on neither list waits", b)
+        import pipeline_pause as PP
+        pz = os.path.join(TMP, "no_pause.json")
+        oldpz = os.environ.get("RM_PIPELINE_PAUSE_FILE")
+        os.environ["RM_PIPELINE_PAUSE_FILE"] = pz
+        try:
+            b = PP.blocks("Graffiti")
+            check(b is None, "the pause reader on SteveDesktop ignores an off that only the local store keeps", b)
+            doc["switches"].append({"scope": "mod:ColdStorage", "layer": "control", "why": "waits for its list",
+                                    "said": None, "date": "2026-12-05", "until": None, "act": "ct_000664",
+                                    "at_pacific": "x"})
+            write(doc)
+            b = PP.blocks("ColdStorage") or ""
+            check("waits for its list" in b, "the pause reader on SteveDesktop reads an off in Archmagi's copy", b)
+        finally:
+            if oldpz is None:
+                os.environ.pop("RM_PIPELINE_PAUSE_FILE", None)
+            else:
+                os.environ["RM_PIPELINE_PAUSE_FILE"] = oldpz
+        doc["sent_at"] = now - 86400
+        write(doc)
+        try:
+            b = C.blocked(spec("g6", family="detached", mod="Graffiti"))
+            check(False, "a stale copy refuses, never reads the local store", b)
+        except C.Unreadable as e:
+            check("stale" in str(e), "a stale copy: the read says UNMEASURED with its cause", str(e))
+    finally:
+        if old is None:
+            os.environ.pop("RM_CONTROL_SNAPSHOT", None)
+        else:
+            os.environ["RM_CONTROL_SNAPSHOT"] = old
+    b = C.blocked(spec("g7", family="detached", mod="Graffiti")) or ""
+    check("HELD BY OWNER" in b, "on Archmagi (no copy) the store's own hold binds", b)
+
+
 def main():
     # its probe units have fixed names in the one user systemd: runs on one machine (sibling clones' ./publish) take
     # turns, or one run's unit is "already loaded" for the other (RIMMANDRAKE_SERIALIZE_CONTROL_SELFTEST_SIBLINGS_SHARE_UNIT_NAMES)
@@ -3369,7 +3441,8 @@ def main():
               t_a_write_now_order_says_write_then_end,
               t_a_conductor_launch_passes_all_off_by_its_own_act,
               t_an_ordered_fix_passes_its_mod_off_by_its_own_act,
-              t_a_refusal_names_the_ordered_fix_path, t_show_on_stevedesktop_reads_archmagis_copy):
+              t_a_refusal_names_the_ordered_fix_path, t_show_on_stevedesktop_reads_archmagis_copy,
+              t_gates_on_stevedesktop_read_archmagis_copy):
         if only and t.__name__ not in only:
             continue
         print("== %s" % t.__name__)
