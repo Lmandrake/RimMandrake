@@ -59,6 +59,14 @@ def reduce(path):
 
 def texpaths(mod):
     """{defName: texPath} from the mod's Defs, and the texPath that the mod's Patches set on a def (the later wins)."""
+    from lxml import etree
+
+    # Minimal external def for the offline check. The patch must select its texPath.
+    pristine = etree.fromstring(
+        ("<Defs><ThingDef><defName>%s</defName><graphicData><texPath>Factory/Smelter</texPath>"
+         "</graphicData></ThingDef></Defs>") % DEFS["Pristine"]
+    )
+    pristine_slot = pristine.find("ThingDef/graphicData/texPath")
     out = {}
     for sub in ("Defs", "Patches"):
         for dp, _dn, fn in os.walk(os.path.join(mod, sub)):
@@ -71,13 +79,27 @@ def texpaths(mod):
                     raise CouldNotLook("%s: %s" % (f, e))
                 for d in root.iter("ThingDef"):
                     name, tex = (d.findtext("defName") or "").strip(), (d.findtext("graphicData/texPath") or "").strip()
-                    if name and tex:
+                    if name and tex and name != DEFS["Pristine"]:
                         out[name] = tex
+                for op in root.findall("Operation") if sub == "Patches" and root.tag == "Patch" else ():
+                    if op.get("Class") != "PatchOperationReplace":
+                        continue
+                    xp = (op.findtext("xpath") or "").strip()
+                    tex = (op.findtext("value/texPath") or "").strip()
+                    if not xp or not tex:
+                        continue
+                    try:
+                        matches = pristine.xpath(xp if xp.startswith("/") else "/" + xp)
+                    except etree.XPathError:
+                        continue
+                    if matches == [pristine_slot]:
+                        out[DEFS["Pristine"]] = tex
+                        pristine_slot.text = tex
                 for op in root.iter("Operation"):
                     xp = (op.findtext("xpath") or "").replace(" ", "")
                     tex = (op.findtext("value/texPath") or "").strip()
                     for name in DEFS.values():
-                        if tex and 'defName="%s"' % name in xp and xp.endswith("graphicData/texPath"):
+                        if name != DEFS["Pristine"] and tex and 'defName="%s"' % name in xp and xp.endswith("graphicData/texPath"):
                             out[name] = tex
     return out
 

@@ -17,7 +17,8 @@ temp root:
             taller): the box differs by a part, not by proportion, so the overlap gain gate (STRETCH_MIN_GAIN) must
             refuse the stretch and say so (the Wrecked refinery east, its top pipe torn off, 2026-11-27);
   nostretch `plain` again with --no-stretch: its bytes must equal `plain`'s (a picture with no skew is not changed),
-            and with --before PATH (an older fit_sprite.py) the older fitter's bytes too.
+            and with --before PATH (an older fit_sprite.py) the older fitter's bytes too;
+  wide6off  the 6% skew with --no-stretch: must use one factor.
 --fitter PATH tests another copy of fit_sprite.py (an older one must FAIL wide6).
 """
 import argparse
@@ -142,7 +143,7 @@ def main():
         for name, opaque in (("wide6", False), ("wide6blk", True)):
             r = fit(F, root, name, 1.06, opaque)
             ok = r["fill"] >= plain["fill"] - FILL_TOLERANCE_PT and r["outside"] <= r["limit_out"]
-            line(ok, name, "fill %.2f%% vs plain %.2f%% (must be within %.1f pt: worst allowed %.2f%%), outside "
+            line(ok and r["aspect"] != 1.0, name, "fill %.2f%% vs plain %.2f%% (must be within %.1f pt: worst allowed %.2f%%), outside "
                  "%.2f%% (limit %.2f%%), stretch ratio %.4f"
                  % (r["fill"], plain["fill"], FILL_TOLERANCE_PT, plain["fill"] - FILL_TOLERANCE_PT,
                     r["outside"], r["limit_out"], r["aspect"]))
@@ -166,6 +167,9 @@ def main():
             line(r["sha"] == plain["sha"], "nostretch",
                  "bytes with --no-stretch %s plain's (%s vs %s)"
                  % ("equal" if r["sha"] == plain["sha"] else "DIFFER from", r["sha"][:12], plain["sha"][:12]))
+            r = fit(F, root, "wide6off", 1.06, False, no_stretch=True)
+            line(r["aspect"] == 1.0, "wide6off",
+                 "stretch ratio %.4f with --no-stretch (must be 1)" % r["aspect"])
         else:
             line(False, "nostretch", "this fitter has no --no-stretch")
         if a.before:
@@ -177,7 +181,7 @@ def main():
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("%s: %d failed check(s); read 1 donor, %d fitted cases"
-          % ("FAIL" if fails else "PASS", fails, 6 + (1 if a.before else 0)))
+          % ("FAIL" if fails else "PASS", fails, 6 + int(hasattr(F, "STRETCH_ON")) + int(bool(a.before))))
     return 1 if fails else 0
 
 

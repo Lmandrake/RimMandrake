@@ -22,6 +22,7 @@ the rule (so the check must find the body in the file, not trust the MANIFEST's 
   side      `side`: the same stripe stood upright at the LEFT canvas edge (it widens the donor's box, which sets
             the fitter's one-factor scale; the bottom stripe lies inside the body's width and does not): the plain
             picture checked against it has no FAIL;
+  fit-plain the plain fit changes the model picture and writes it on the donor canvas;
   fit       a fitted copy (the picture scaled up 2.2 times on a larger canvas, fitted --inside) has the same bytes
             and the same fitter output (reference box, stretch decision, registration) against `specks` and against
             `side` as against the plain donor;
@@ -123,11 +124,14 @@ def model_copy(dst):
 def fit_bytes(F, root, tier):
     cand = os.path.join(root, SHORT, tier, FILE)
     model_copy(cand)
+    before = hashlib.sha256(open(cand, "rb").read()).hexdigest()
     F.ART_SOURCE = root
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         F.fit_one(SHORT, tier, FILE, True, inside=True)
-    return hashlib.sha256(open(cand, "rb").read()).hexdigest(), buf.getvalue()
+    after = hashlib.sha256(open(cand, "rb").read()).hexdigest()
+    width, height, _ = read_png(cand)
+    return after, buf.getvalue(), before != after, (width, height)
 
 
 def main():
@@ -226,10 +230,12 @@ def main():
         # fit
         if not a.skip_fit:
             F = load(a.fitter, "fit", tmp)
-            sha_p, out_p = fit_bytes(F, root_p, "fitted")
+            sha_p, out_p, changed, canvas = fit_bytes(F, root_p, "fitted")
+            line(changed and canvas == (w, h), "fit-plain",
+                 "fitted bytes changed: %s, canvas %s (want %s)" % (changed, canvas, (w, h)))
             ref_p = [x.strip() for x in out_p.splitlines() if "vs reference" in x]
             for name, root_x in (("fit", root_s), ("fit-side", root_d)):
-                sha_x, out_x = fit_bytes(F, root_x, "fitted")
+                sha_x, out_x, _, _ = fit_bytes(F, root_x, "fitted")
                 ref_x = [x.strip() for x in out_x.splitlines() if "vs reference" in x]
                 diff = [x for x in out_x.splitlines() if x not in out_p.splitlines()]
                 line(sha_x == sha_p and out_x == out_p, name,
@@ -240,7 +246,7 @@ def main():
                         "equal" if ref_x == ref_p else "%r vs %r" % (ref_x[:1], ref_p[:1])))
             if a.before_fit:
                 Bf = load(a.before_fit, "before_fit", tmp)
-                sha_b, _ = fit_bytes(Bf, root_p, "fitted_before")
+                sha_b, _, _, _ = fit_bytes(Bf, root_p, "fitted_before")
                 line(sha_b == sha_p, "fit", "plain donor: this fitter's bytes %s the older fitter's (%s vs %s)"
                      % ("equal" if sha_b == sha_p else "DIFFER from", sha_p[:12], sha_b[:12]))
     finally:
