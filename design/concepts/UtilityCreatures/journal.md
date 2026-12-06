@@ -11,8 +11,8 @@ Admission does not move it past intake.
 
 ## The mod as it stands
 
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 7:37 AM PST).
-- **Stage now:** Stage 3, offline build, since 2026-12-06 7:37 AM PST (`version/stage_record.json`).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 2:49 PM PST).
+- **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 2:49 PM PST (`version/stage_record.json`).
 - **Mod:** `src/RimMandrake/UtilityCreatures` (proposed: mandrake.rm.utilitycreatures, namespace
   RimMandrake.UtilityCreatures, prefix RM_). The folder does not exist yet.
 - **Design Version:** 0.1.0, open (`version/VERSION.json`). No locked design. His answers so far and the open points:
@@ -68,3 +68,16 @@ Admission does not move it past intake.
 ### 2026-12-06 2:15 PM PST, Offline build (Stage 3) mod, DLL, offline kernels and checks built (by BENCH)
 
 - BENCH, item RIMMANDRAKE_AUTOBUILD_UTILITYCREATURES_THIRTY_BARS_LEFT_RUN_TWO: built `src/RimMandrake/UtilityCreatures` (`About/About.xml`, working species `RM_UtilityDigger` and `RM_UtilityFeller` with placeholder art awaiting species sittings, `RM_Train_DigPit` and `RM_Train_ClearTrees`, `RM_UtilityWorkSpeed`, JobDefs, `Animal_PreWander` ThinkTreeDef, Verse-free offline kernels in `Source/Kernel/`, game-side comp/designator/job drivers/signs/Mod Settings/proof surface, `Assemblies/RimMandrakeUtilityCreatures.dll` + `.srchash`), all 6 offline selftests with `red-seen` proofs, `validation.py` (`sc_command_yard`, `sc_left_to_nature`, `sc_whole_season`, `st_settings_page`), `small_list.json` (`utilitycreatures_list`), updated `version/test_table.json` (not-runnable bars 28 -> 0), fresh build census, mutation census, and live plan.
+
+### 2026-12-06 2:49 PM PST, stage change: Offline build (Stage 3) to Blind challenge, tests first (Stages 4 and 5) (by RUNNER)
+
+- Why: Offline build complete: every exit test passes
+- Checks passed: order, by, version, hold, every_bar_has_a_check_that_runs, game_side_build, mod_built, table_version, one_round, judge_certificate.
+- Steward confirms: the program's reading of the exit on 3db2a4bbf4c9: every exit test passes
+- Card: offline_build
+- Card by: program
+- Card commit: 3db2a4bbf4c9adb6347f669de5404216ec35cca6
+- Blind cycle 1 of this visit (1 in all).
+- Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-12-06 7:37 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 7:37 AM PST).
+- Record: `version/stage_record.json`.

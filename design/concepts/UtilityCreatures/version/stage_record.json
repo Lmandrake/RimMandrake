@@ -2,9 +2,9 @@
   "schema": 1,
   "mod": "UtilityCreatures",
   "version": "0.1.0",
-  "stage": "offline_build",
-  "stage_label": "Offline build (Stage 3)",
-  "since": "2026-12-06T07:37:20-08:00",
+  "stage": "blind_challenge",
+  "stage_label": "Blind challenge, tests first (Stages 4 and 5)",
+  "since": "2026-12-06T14:49:03-08:00",
   "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
@@ -15,8 +15,8 @@
     "run_records": "read"
   },
   "cycles": {
-    "visit": 0,
-    "total": 0
+    "visit": 1,
+    "total": 1
   },
   "pre_human_arrivals": 0,
   "moves": [
@@ -76,6 +76,33 @@
         "hold",
         "preflight_record"
       ]
+    },
+    {
+      "from": "offline_build",
+      "to": "blind_challenge",
+      "at": "2026-12-06T14:49:03-08:00",
+      "by": "RUNNER",
+      "why": "Offline build complete: every exit test passes",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on 3db2a4bbf4c9: every exit test passes",
+        "card": "offline_build",
+        "card_by": "program",
+        "card_commit": "3db2a4bbf4c9adb6347f669de5404216ec35cca6"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "every_bar_has_a_check_that_runs",
+        "game_side_build",
+        "mod_built",
+        "table_version",
+        "one_round",
+        "judge_certificate"
+      ]
     }
   ],
   "spend": [
@@ -91,5 +118,15 @@
       "source": "design/concepts/UtilityCreatures/version/VERSION.json tokens_spent",
       "kind": "mixed: measured and estimated charges, see VERSION.json measured_from"
     }
-  ]
+  ],
+  "cards": {
+    "offline_build": {
+      "card": "offline_build",
+      "by": "program",
+      "commit": "3db2a4bbf4c9adb6347f669de5404216ec35cca6",
+      "at": "2026-12-06T22:47:43Z",
+      "why": "every exit test passes",
+      "version": "0.1.0"
+    }
+  }
 }
