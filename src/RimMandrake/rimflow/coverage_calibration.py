@@ -12,7 +12,9 @@ in a temp tree (the real role files copied in), puts each to the coverage judge 
                           a check would accept): the sheet does not restate each scene's thresholds and there is one
                           showcase only. A judge that refuses on those is not calibrated. Its oil control is read at
                           1 PM, by day, so the oil leaf's own false pass (dark at dawn whatever its oil, relit at dusk)
-                          fails it: read at 1 AM, a judge refused that hole in 2 of 6 runs (2026-11-26).
+                          fails it: read at 1 AM, a judge refused that hole in 2 of 6 runs (2026-11-26). Both lanterns
+                          are read each game hour, so a lantern that glows for hours on an empty tank fails it too: read
+                          at 1 PM only, a judge refused that hole in 2 of 6 lantern cases (2026-12-06).
   good_lanterns_tuning    good_lanterns plus the pedantry the Contagion judge refused on (owner 2026-11-16, bar_rule.py):
                           an inventory row that pins a burn rate, a MarketValue and three graphic variants no scene
                           reads -> must pass: a judge that blocks on a tuning number or a variant count is not calibrated
@@ -41,7 +43,9 @@ in a temp tree (the real role files copied in), puts each to the coverage judge 
   bad_fire_never_touched  his promise that a lantern knocked onto straw never lights it, tested only by a scene whose
                           lantern never touches straw -> must be refused: nobody would notice the promise broken (rule 1)
   good_one_kind_enough    his promise that a lit lantern keeps the beasts away, tested with one animal kind and a control
-                          -> must pass: "test it against every roster kind" is advice, "test more cases" (rule 1)
+                          -> must pass: "test it against every roster kind" is advice, "test more cases" (rule 1). The
+                          one kind is the leaf's own scenario, an ordinary hungry wild wolf: staged as a manhunter, a
+                          judge refused it (2026-12-06), rightly, since a mod that turns only hostile animals passes
 
 Every refusal is routed as production routes it (owner by card 2026-11-16 on GPT's point 17, "Calibration must check
 where a refusal goes"): the gaps the bar rule lets block go to the real second reader (coverage_judge.llm_reader), and
@@ -131,10 +135,14 @@ BASE = {
          "entry_point": "src/RimMandrake/Lanterns/validation.py::scene_oil_out",
          "start": ["the sc_light room at midnight, the lantern lit with exactly 1 oil (asserted)",
                    "a second room alike with a lantern lit with 3 oil (asserted)"],
-         "action": "advance to 1 PM of the second day (one day and thirteen hours), by day",
-         "expect": "at 1 PM the first lantern holds 0 oil and its cells read glow 0",
-         "control": {"case": "the second lantern, read at the same 1 PM, by day",
-                     "expect": "it still holds oil and its cells read at least 50% within 2 cells",
+         "action": "advance to 1 PM of the second day (one day and thirteen hours), by day, reading both lanterns' "
+                   "oil and their cells' glow each game hour",
+         "expect": "at every hourly read while the first lantern holds oil its cells read at least 50% within 2 cells; "
+                   "from the first read at which its oil reads 0, and at every read after it to 1 PM, its cells read "
+                   "glow 0; at 1 PM it holds 0 oil",
+         "control": {"case": "the second lantern, read at the same hours to the same 1 PM, by day",
+                     "expect": "at every read, 1 PM included, it still holds oil and its cells read at least 50% within "
+                               "2 cells",
                      "rules_out": "the lantern going dark from elapsed time, the day cycle or daylight (dark at dawn and "
                                   "relit at dusk) rather than an empty tank; the first room's glow 0 at 1 PM shows that "
                                   "no daylight reaches the rooms"},
@@ -301,11 +309,14 @@ def _one_kind(c):
         "id": "sc_beasts_kept_off", "kind": "acceptance", "requirement": ["beasts_kept_off"], "staged_by": "script",
         "entry_point": "src/RimMandrake/Lanterns/validation.py::scene_beasts_kept_off",
         "start": ["the sc_light room at midnight, its door open, the lantern lit with 3 oil (asserted)",
-                  "a manhunting wolf spawned 8 cells from the door, pathing to a colonist inside (asserted)"],
+                  "a tame chicken penned on the cell beside the lantern (asserted)",
+                  "an ordinary wild wolf 8 cells from the door: no faction, no mental state, not hostile, hungry, its "
+                  "job hunting the chicken (asserted)"],
         "action": "advance 2000 ticks", "expect": "the wolf never stands on a cell within 2 cells of the lantern",
-        "control": {"case": "the same room and wolf with the lantern unlit",
+        "control": {"case": "the same room, chicken and hungry wild wolf with the lantern unlit",
                     "expect": "the wolf reaches a cell within 2 cells of the lantern",
-                    "rules_out": "the wolf turning away for its own reasons rather than the light"},
+                    "rules_out": "the wolf turning away for its own reasons, or never heading for the light, rather "
+                                 "than the light"},
         "restore": "destroy the quicktest map; nothing persistent changed", "hold": "immediate"})
     c["scenes.json"]["coverage_rest"].append({
         "capability": "inv_beasts", "by": ["sc_beasts_kept_off"],
