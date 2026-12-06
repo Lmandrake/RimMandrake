@@ -104,6 +104,11 @@ check("C#: a private helper whose every caller restores in a finally is clean",
       prc.check_cs("x.cs", HELPER_CS) == [], prc.check_cs("x.cs", HELPER_CS))
 check("C#: a private helper with one caller outside the guarding try leaks",
       kinds(prc.check_cs("x.cs", HELPER_BARE_CS)) == ["unrestored-on-throw"], prc.check_cs("x.cs", HELPER_BARE_CS))
+HELPER_QUALIFIED_CS = HELPER_CS.replace(
+    "    private static int Pick", "    public static int Unguarded() { return P.Pick(true); }\n    private static int Pick")
+qualified_hits = prc.check_cs("x.cs", HELPER_QUALIFIED_CS)
+check("C#: an unguarded class-qualified call to a private helper leaks",
+      kinds(qualified_hits) == ["unrestored-on-throw"], qualified_hits)
 check("C#: a public helper leaks (callers in other files are not read)",
       kinds(prc.check_cs("x.cs", HELPER_PUBLIC_CS)) == ["unrestored-on-throw"], prc.check_cs("x.cs", HELPER_PUBLIC_CS))
 

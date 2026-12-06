@@ -377,7 +377,7 @@ def _callers_restore(f, encl, kind, target) -> bool:
         if re.search(r"\b(public|internal|protected)\b", mh.group("mods")):
             return False
         name = mh.group("name")
-        calls = [c.start() for c in re.finditer(r"(?<![\w.])%s\s*\(" % re.escape(name), f.s)
+        calls = [c.start() for c in re.finditer(r"(?<!\w)%s\s*\(" % re.escape(name), f.s)
                  if not (b[0] - len(b[2]) - 2 <= c.start() < b[0])]
         if not calls:
             return False
