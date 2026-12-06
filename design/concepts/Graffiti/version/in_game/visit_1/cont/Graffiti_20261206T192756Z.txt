@@ -1,0 +1,6 @@
+site_ready_own_fun PASS | joy GrfFun=0.20 GrfIdle=0.90, urge ['1.32', '1.32']
+own_fun_runs PASS | seen on RM_PaintGraffitiJob (ticks, joy): {'GrfIdle': (2000, 0.91), 'GrfFun': (5500, 0.17)} after 6000 ticks
+joy_paint_job_runs_and_joy_rises PASS | joy 0.17 -> 0.42; (130, 0, 125) Paste_Wanted craft normal beauty 0 by GrfFun about - variant 1 side 0 room beauty outdoors
+maker_thought_appears PASS | RM_Graffiti_LeftMyMark +1.0
+idle_hand_tags_the_wall PASS | GrfIdle at joy 0.91: (131, 0, 125) Tag_B craft normal beauty 0 by GrfIdle about - FIT0.80 variant 1 side 0 room beauty outdoors
+control_painting_off_no_paint PASS | 15000 ticks off: jobs seen ['GoForWalk', 'GotoWander', 'Wait_MaintainPosture', 'Wait_Wander']

@@ -647,6 +647,11 @@ its name in `src/RimMandrake/bridgetools/selftest_scene_force.py` (harness `brid
   option's label is the giver's reason), and its job starts by the option's own action (`TryTakeOrderedJobPrioritizedWork`). A
   `ThinkNode_JobGiver` type is found in the pawn's duty node, main tree or constant tree (a fresh node when none holds it, said in
   `node`), is asked through `TryIssueJobPackage`, and its job starts as the think tree starts one (`StartJob`, the node as giver).
+  A `JoyGiverDef` is asked as `JobGiver_GetJoy` asks each candidate: its worker's `CanBeGivenTo`, then its `TryGiveJob`; its job
+  starts as a think-tree job (no source node, tag `SatisfyingNeeds`, `node` reads `joy giver`). Only the weighted pick among the
+  pawn's recreation is skipped, so a scene can hold the game's choice of recreation still and leave the giver's own gates to it
+  (live proof 2026-12-06 on ArchBig, Graffiti visit 1: `RM_PaintGraffitiJoy` refused with painting off, gave and started
+  `RM_PaintGraffitiJob` with it on; vanilla `Meditate` gave `MeditatePray`; an unknown name `NO_SUCH_GIVER`).
   Python never copies a giver's rules, and neither does this tool.
 - `level=raw` (level 4) builds the job (`JobMaker.MakeJob`) and starts it through `TryTakeOrderedJob`: no giver ran.
 - `fallback=raw` on a level-3 order: when the giver refuses, the raw order is given instead, and the record says so.

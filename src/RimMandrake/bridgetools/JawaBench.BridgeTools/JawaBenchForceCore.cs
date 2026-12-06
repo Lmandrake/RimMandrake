@@ -182,7 +182,7 @@ namespace JawaBench.BridgeTools
             if (lv == Giver)
             {
                 var g = h.AskGiver(r);
-                if (!g.Found) return Refusal("NO_SUCH_GIVER", "no WorkGiverDef and no ThinkNode_JobGiver type is named '" + r.Giver + "'", "name a WorkGiverDef defName or a JobGiver type");
+                if (!g.Found) return Refusal("NO_SUCH_GIVER", "no WorkGiverDef, JoyGiverDef or ThinkNode_JobGiver type is named '" + r.Giver + "'", "name a WorkGiverDef or JoyGiverDef defName, or a JobGiver type");
                 if (g.Bad != null) return Refusal("BAD_ARGS", g.Bad, "correct the order");
                 if (g.Given)
                 {

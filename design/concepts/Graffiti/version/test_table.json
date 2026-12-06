@@ -873,10 +873,7 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_spree_corridor",
-   "test_kind": "B",
-   "budget": 4,
-   "tag_evidence": "What spoils a run: (1) the low-joy colonist's recreation is vanilla's weighted pick among every joy giver it can use (JobGiver_GetJoy), so the paint joy job is one candidate among many; (2) the idle colonist's tag is JobGiver_IdleTag's chance by design (RM_GraffitiKernel.IdleTagChance). Tried, to control each: joy set to 0.2 and 0.9 and the idle hand's joy held at 0.9 every 500 ticks; a recruit with no paint urge is recast (URGE_TRIES); every other free colonist is held off the wall; cleaning is off; a 30000-tick window. Why that is not enough: no bridge tool sets a pawn's joy tolerances, so the other recreation kinds stay candidates, and the idle chance is the mod's own design. Readings on the real build (mod hash ec2d44493f2e): run 20261206T164035Z reached the joy job and missed the idle tag; run 20261206T180230Z never took the joy job in 30000 ticks (other recreation). Budget written 2026-12-06 before the next run."
+   "scenario": "dn_spree_corridor"
   },
   "sc_mockery": {
    "id": "sc_mockery",

@@ -6,6 +6,8 @@
 //   a WorkGiverDef  -> FloatMenuOptionProvider_WorkGivers.GetWorkGiverOption, the option the player's float menu would show for
 //                      that giver and that target (a disabled option's label is the giver's reason); the job starts by that
 //                      option's own action (TryTakeOrderedJobPrioritizedWork, job.workGiverDef set by the float menu code);
+//   a JoyGiverDef   -> its Worker.CanBeGivenTo then Worker.TryGiveJob, as JobGiver_GetJoy asks a candidate; the job starts as a
+//                      think-tree job (no source node, tag SatisfyingNeeds). The weighted pick among candidates is not run.
 //   a JobGiver type -> the node of that type in the pawn's duty node, main tree or constant tree, TryIssueJobPackage; its job
 //                      starts as Pawn_JobTracker.DetermineNextJob starts one: StartJob(job, InterruptForced, node, ...).
 //
@@ -66,7 +68,7 @@ namespace JawaBench.BridgeTools
             string actor = null,
             [ToolParameter(Description = "giver (level 3) or raw (level 4).")]
             string level = "giver",
-            [ToolParameter(Description = "For level=giver: a WorkGiverDef defName (e.g. Rescue, HaulGeneral) or a ThinkNode_JobGiver type (e.g. JobGiver_RM_FetchFallen).")]
+            [ToolParameter(Description = "For level=giver: a WorkGiverDef defName (e.g. Rescue, HaulGeneral), a JoyGiverDef defName (its CanBeGivenTo and TryGiveJob; the weighted pick among recreation is skipped) or a ThinkNode_JobGiver type (e.g. JobGiver_RM_FetchFallen).")]
             string giver = null,
             [ToolParameter(Description = "For level=raw, or fallback=raw: the JobDef to build.")]
             string jobDef = null,
@@ -163,9 +165,41 @@ namespace JawaBench.BridgeTools
                 string name = r.Giver.Trim();
                 var wgd = DefDatabase<WorkGiverDef>.GetNamedSilentFail(name);
                 if (wgd != null) return AskWork(p, wgd, r);
+                var jgd = DefDatabase<JoyGiverDef>.GetNamedSilentFail(name);
+                if (jgd != null) return AskJoyGiver(p, jgd);
                 var ty = GenTypes.GetTypeInAnyAssembly(name);
                 if (ty != null && typeof(ThinkNode_JobGiver).IsAssignableFrom(ty) && !ty.IsAbstract) return AskJobGiver(p, ty, r);
                 return new GiverAnswer { Found = false };
+            }
+
+            // A JoyGiverDef: the giver's own CanBeGivenTo, then its own TryGiveJob, as JobGiver_GetJoy asks each candidate. Only the
+            // weighted pick among candidates is skipped (the game's choice of recreation, not a giver's decision): a scene that tests
+            // one giver's recreation holds that pick still (sc_own_fun, Graffiti visit 1, 2026-12-06: 30000 ticks with no pick).
+            private static GiverAnswer AskJoyGiver(Pawn p, JoyGiverDef jgd)
+            {
+                string via = "JoyGiverDef:" + jgd.defName;
+                if (p.needs == null || p.needs.joy == null) return No(via, "joy giver", "the pawn has no joy need");
+                JobFailReason.Clear();
+                bool can;
+                try { can = jgd.Worker.CanBeGivenTo(p); }
+                catch (Exception e) { JobFailReason.Clear(); return No(via, "joy giver", "CanBeGivenTo threw " + e.GetType().Name + ": " + e.Message); }
+                if (!can)
+                {
+                    bool bored = p.needs.joy.tolerances != null && p.needs.joy.tolerances.BoredOf(jgd.joyKind);
+                    JobFailReason.Clear();
+                    return No(via, "joy giver", "CanBeGivenTo is false" + (bored ? " (the pawn is bored of " + jgd.joyKind.defName + ")" : ""));
+                }
+                Job job;
+                try { job = jgd.Worker.TryGiveJob(p); }
+                catch (Exception e) { JobFailReason.Clear(); return No(via, "joy giver", "TryGiveJob threw " + e.GetType().Name + ": " + e.Message); }
+                if (job == null)
+                {
+                    string why = "the joy giver gave no job" + (JobFailReason.HaveReason ? ": " + JobFailReason.Reason : "");
+                    JobFailReason.Clear();
+                    return No(via, "joy giver", why);
+                }
+                JobFailReason.Clear();
+                return new GiverAnswer { Given = true, Via = via, Node = "joy giver", Job = new ThinkResult(job, null, JobTag.SatisfyingNeeds), Reason = JobText(job) };
             }
 
             private static GiverAnswer No(string via, string node, string reason) { return new GiverAnswer { Given = false, Via = via, Node = node, Reason = reason }; }
