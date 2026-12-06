@@ -678,6 +678,46 @@ namespace RimMandrake.ExplosiveKnockback
     /// wave straddles a rotation still has its pairs and its launch count: an entry lives at least `window` and at most 2 x `window` ticks.
     /// (The first version cleared everything every 600 ticks, which wiped a live explosion's cap and dedupe about 1% of the time.)
     /// </summary>
+    /// <summary>bar collision_bruise_by_size and landing_impact_survives_reload: the impact factor of the blast that threw
+    /// each pawn, by thingIDNumber, read once at its landing on a pawn that walked onto the cell mid-flight (a palm
+    /// thumper's 0 bruises nobody there either). The map component saves byPawn with the flight, so a reload in
+    /// mid-flight lands with the same impact as uninterrupted play.</summary>
+    public sealed class KbLandingImpacts
+    {
+        public Dictionary<int, float> byPawn = new Dictionary<int, float>();
+
+        public void Remember(int pawnId, float factor)
+        {
+            byPawn[pawnId] = factor < 0f ? 0f : factor;
+        }
+
+        /// <summary>The factor remembered for the pawn, forgotten once read; 1 when none is remembered.</summary>
+        public float Take(int pawnId)
+        {
+            if (byPawn == null || !byPawn.TryGetValue(pawnId, out float f))
+            {
+                return 1f;
+            }
+            byPawn.Remove(pawnId);
+            return f;
+        }
+
+        /// <summary>The factor remembered for the pawn without forgetting it; 1 when none is remembered.</summary>
+        public float Peek(int pawnId)
+        {
+            return byPawn != null && byPawn.TryGetValue(pawnId, out float f) ? f : 1f;
+        }
+
+        /// <summary>After a load: a save written before 0.3.0 holds no store.</summary>
+        public void Repair()
+        {
+            if (byPawn == null)
+            {
+                byPawn = new Dictionary<int, float>();
+            }
+        }
+    }
+
     public sealed class KbExplosionLedger
     {
         public const int DefaultWindow = 600;

@@ -8,7 +8,10 @@ Grown from proof/absorb_blast_show_check.py. Two halves:
    own art, the hook on Explosion.StartExplosion, one saved on/off per part (default on, saved, drawn, reset), the shake
    slider, the prefix writing nothing but the three visual fields (the show changes no damage, radius, cell or throw), the
    scar defs at the kernel's sizes with rain and time and cleaning, and no donor mod named.
-2. THE KERNEL: Source/SelfTestShow compiles the shipped RM_KnockbackShowPlan.cs and reads a generated range of blasts with
+2. GONE (bar blast_smoke_and_soot_are_ignitions, T_NO_SMOKE_OR_SOOT_IN_SHOW_OFFLINE): Ignition owns blast smoke and soot on
+   things and pawns; the mod keeps no smoke or soot file, switch, code, def or picture of its own (G_* lines), and the
+   compiled plan holds none (K_S_NO_SMOKE_OR_SOOT, K_S_ONLY_KEPT_PARTS, K_S_KEPT_PARTS_SHOW).
+3. THE KERNEL: Source/SelfTestShow compiles the shipped RM_KnockbackShowPlan.cs and reads a generated range of blasts with
    the bars' own checks (its range and what it leaves out are declared at the top of its Program.cs).
 
 Every line prints PASS or FAIL with its worst value, its limit and its case count. A part that is not built yet fails by
@@ -58,10 +61,16 @@ PARTS = {
                     [("ThingDef", n) for n in SCAR_NAMES],
                     [("vanilla mark dropped", r"preExplosionSpawnSingleThingDef\s*=\s*null"),
                      ("scar laid", r"FilthMaker\.TryMakeFilth\(")]),
-    "smoke": ("showSmoke", [("FleckDef", "RM_KnockbackBlastSmoke")], [("smoke drawn", r"RM_KnockbackBlastSmoke")]),
-    "soot_on_things": ("showSootOnThings", [], [("charred paint", r"RM_FE_Charred"), ("paint laid", r"ChangePaint\(")]),
-    "soot_on_pawns": ("showSootOnPawns", [("HediffDef", "RM_KnockbackSoot")], [("soot hediff", r"RM_KnockbackSoot")]),
 }
+# bar blast_smoke_and_soot_are_ignitions (owner card 2026-12-05; test T_NO_SMOKE_OR_SOOT_IN_SHOW_OFFLINE; scope 0.3.0 "The
+# handoff: smoke and soot leave"): Ignition owns blast smoke, soot on things and soot on pawns, so Explosive Knockback makes
+# none and needs no Ignition. What must be gone, each named so a leftover fails by name:
+GONE_FILES = ("Source/RM_KnockbackSoot.cs", "Defs/HediffDefs/RM_KnockbackSoot.xml", "Patches/RM_KnockbackSoot_Charred.xml")
+GONE_SWITCHES = ("showSmoke", "showSootOnThings", "showSootOnPawns")       # RM_KnockbackMod.cs, 0.2.0's three switches
+GONE_CODE = (("smoke drawn", r"\bDrawSmoke\b"), ("smoke fleck", r"RM_KnockbackBlastSmoke"), ("soot laid", r"\bLaySoot\b"),
+             ("soot class or hediff", r"\bRM_KnockbackSoot"), ("charred paint", r"RM_FE_Charred"), ("paint laid", r"ChangePaint\("),
+             ("floor colour laid", r"SetTerrainColor\("), ("soot drawer", r"\bRM_PawnSootDrawer\b|OverlaySoot"))
+SMOKE_OR_SOOT = re.compile(r"smoke|soot|charred", re.I)
 OUT = []
 
 
@@ -159,8 +168,15 @@ def structure():
     line(ok and bool(slider), "B_SHAKE_SLIDER", "a screen shake strength slider from none (0) to double (2), default 1",
          "; ".join(why) + ("" if slider else " no Slider(showShakeStrength, 0f, 2f)") or "present", "saved, drawn 0..2, reset", 1)
     ok, why = setting_ok(src, "showMarksLast", "int", "1")
-    line(ok, "B_MARKS_LAST", "how long scars and soot last: a choice short (0) / normal (1) / long (2), default normal",
-         "; ".join(why) or "present", "saved, drawn, reset", 1)
+    # the choice covers scars alone now (soot left with Ignition): its label names no soot, and only the show's scar code reads it
+    label = re.search(r'list\.Label\("([^"]*)"\s*\+\s*\(showMarksLast', mod)
+    readers = sorted(n for n, t in src.items() if n != "RM_KnockbackMod.cs" and re.search(r"\bshowMarksLast\b", t))
+    scars_only = bool(label) and "scar" in label.group(1).lower() and not SMOKE_OR_SOOT.search(label.group(1)) \
+        and readers == ["RM_KnockbackShow.cs"]
+    lbl = label.group(1) if label else None
+    line(ok and scars_only, "B_MARKS_LAST", "how long scars last (scars alone): a choice short (0) / normal (1) / long (2), default normal",
+         "; ".join(why + ([] if scars_only else ["label %r, read by %s" % (lbl, readers)])) or "label %r, read by %s" % (lbl, readers),
+         "saved, drawn, reset; label names scars and no soot; read only by RM_KnockbackShow.cs", 1)
 
     hook = [n for n, t in src.items() if re.search(r'HarmonyPatch\(\s*typeof\(Explosion\)\s*,\s*(nameof\(Explosion\.StartExplosion\)|"StartExplosion")', t)]
     pre = post = False
@@ -228,6 +244,43 @@ def structure():
     line(not donors, "B_NO_DONOR", "nothing in the mod names a donor explosion mod or its defs", ", ".join(donors) or "none", "none", 1)
 
 
+def gone():
+    """bar blast_smoke_and_soot_are_ignitions: no smoke and no soot of Explosive Knockback's own, anywhere it ships."""
+    D, src = defs(), show_source()
+    code = "\n".join(src.values())
+    files = [f for f in GONE_FILES if os.path.exists(os.path.join(EK, f))]
+    proj = read(os.path.join(SRC, "RimMandrake_ExplosiveKnockback.csproj"))
+    files += ["csproj compiles %s" % m for m in re.findall(r'Compile Include="([^"]*Soot[^"]*)"', proj)]
+    line(not files, "G_FILES_GONE", "RM_KnockbackSoot.cs, the soot HediffDef file and the charred-colour patch are gone",
+         ", ".join(files) or "none left", "none", len(GONE_FILES) + 1)
+    mod = src.get("RM_KnockbackMod.cs", "")
+    left = [f for f in GONE_SWITCHES if re.search(r"\b%s\b" % f, mod)]
+    window = mod.split("public void DoWindowContents", 1)[-1].split("public static void ResetFields", 1)[0]
+    shown = sorted(set(m for m in re.findall(r'"([^"]*)"', window) if SMOKE_OR_SOOT.search(m)))
+    line(not left and not shown, "G_SWITCHES_GONE",
+         "the Mod Settings hold no Smoke, Soot on things or Soot on pawns switch (declared, saved, drawn, reset or named on screen)",
+         "; ".join(["switch %s" % f for f in left] + ["on screen %r" % m[:60] for m in shown]) or "none left", "none",
+         len(GONE_SWITCHES) + 1)
+    sym = ["%s (%s)" % (label, ", ".join(sorted(n for n, t in src.items() if re.search(rx, t))))
+           for label, rx in GONE_CODE if re.search(rx, code)]
+    line(not sym, "G_CODE_GONE", "the shipped C# draws no smoke and lays no soot (DrawSmoke, LaySoot, the soot hediff, charred paint)",
+         "; ".join(sym) or "none left", "none", len(GONE_CODE))
+    bad_defs = sorted("%s %s" % k for k in D if SMOKE_OR_SOOT.search(k[1]))
+    for p in sorted(glob.glob(os.path.join(EK, "Patches", "**", "*.xml"), recursive=True)):
+        for v in ET.parse(p).getroot().iter("value"):
+            for el in v:
+                n = el.findtext("defName") or ""
+                if SMOKE_OR_SOOT.search(n) or n == "RM_FE_Charred":
+                    bad_defs.append("patch %s adds %s %s" % (os.path.basename(p), el.tag, n))
+    line(not bad_defs, "G_DEFS_GONE", "no def of the mod (Defs/ or a patch's added def) is a smoke or a soot",
+         ", ".join(bad_defs) or "none", "none", len(D))
+    tex = sorted(os.path.relpath(p, EK) for p in glob.glob(os.path.join(EK, "Textures", "**", "*.png"), recursive=True)
+                 if SMOKE_OR_SOOT.search(os.path.relpath(p, os.path.join(EK, "Textures"))))
+    ntex = len(glob.glob(os.path.join(EK, "Textures", "**", "*.png"), recursive=True))
+    line(not tex, "G_ART_GONE", "no smoke or soot picture is left under Textures/",
+         ", ".join(tex[:4]) + (" (+%d)" % (len(tex) - 4) if len(tex) > 4 else "") or "none", "none", ntex)
+
+
 def win(p):
     p = os.path.abspath(p)
     return "%s:\\%s" % (p[5].upper(), p[7:].replace("/", "\\"))
@@ -270,6 +323,7 @@ def kernel():
 
 def main():
     structure()
+    gone()
     looked = kernel()
     failed = OUT.count(False)
     if not looked:

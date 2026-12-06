@@ -1,9 +1,9 @@
 """scene_blast_show.py - Explosive Knockback 0.2.0, sc_blast_show: the blast show in the game (scene library 0.3.0).
 
 Bars (design/concepts/ExplosiveKnockback/record.json): blast_show_fire_and_flash, blast_show_screen_shake,
-blast_show_air_ripple, blast_show_crater_scar, blast_show_smoke, blast_show_soot_on_things, blast_show_soot_on_pawns and
-blast_show_scales_with_damage. The kernel's sizes are decided offline (T_BLAST_SHOW_OFFLINE). This scene reads what only the game can
-show: a real blast lays OUR scar and never vanilla's mark, of the kind its ground calls for and of the width its power
+blast_show_air_ripple, blast_show_crater_scar, blast_show_scales_with_damage and (0.3.0)
+blast_smoke_and_soot_are_ignitions: smoke and soot are Ignition's, so EK lays neither. The kernel's sizes are decided
+offline (T_BLAST_SHOW_OFFLINE). This scene reads what only the game can show: a real blast lays OUR scar and never vanilla's mark, of the kind its ground calls for and of the width its power
 calls for; the show kicked the camera; and a picture of each blast right after it goes off (fire, flash, sparks, thrown
 bits, ripple) and once it has settled (the scar), for the art judge (design/RimMandrake/art_judge_brief.md), whose keep
 is part of this verdict.
@@ -24,20 +24,21 @@ The checks (each prints PASS or FAIL with what it read):
   V_SCAR_SIZE   drawn widths on soil rise: he_soil < ied_soil < anti_soil (RM_KnockbackShowPlan: 7, 10, 20)
   V_SHAKE       RM_KnockbackShow.lastShakeTick moves to the blast's tick for each harmful blast in view, and its kick rises
                 he_soil < anti_soil
-  V_SOOT_THING  the granite wall two cells from he_tile's centre wears the charred paint RM_FE_Charred after its blast
-  V_SOOT_PAWN   the muffalo three cells from ied_soil's centre carries hediff RM_KnockbackSoot after its blast (it is
-                thrown, as any pawn in a blast is; the muffalo's size keeps it alive at that distance [guess ~80%])
-  SHOTS         <pad>_fire right after each blast (fire, flash, sparks, bits, ripple, the smoke column rising), <pad>_scar
-                after 300 ticks (the scar; the smoke has thinned)
+  V_NO_SOOT_THING  the granite wall two cells from he_tile's centre wears no charred paint RM_FE_Charred after its blast
+                (0.3.0: soot is Ignition's, and this scene loads EK alone)
+  V_NO_SOOT_PAWN   the muffalo three cells from ied_soil's centre carries no hediff RM_KnockbackSoot after its blast
+  SHOTS         <pad>_fire right after each blast (fire, flash, sparks, bits, ripple; no smoke of ours), <pad>_scar
+                after 300 ticks (the scar)
 
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\ExplosiveKnockback\\proof\\scene_blast_show.py
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\ExplosiveKnockback\\proof\\scene_blast_show.py --plant show_off
 
 UNRUN until Stage 6: written 2026-11-24 by RIMMANDRAKE_AUTOBUILD_EXPLOSIVEKNOCKBACK_FOURTEEN_BARS_LEFT and never run live.
-The plant `show_off` turns the seven show switches off: V_SCAR_KIND, V_NO_VANILLA, V_SHAKE, V_SOOT_THING and V_SOOT_PAWN
-must then FAIL (vanilla's mark returns, no kick of ours, no soot), which shows that the checks can see. Smoke and soot
-checks were added 2026-11-24 by RIMMANDRAKE_GREEN_EXPLOSIVEKNOCKBACK_T_BLAST_SHOW_RED_DECIDER, also unrun; open point: the
-read paths PaintColorDef.defName (a Building property) and health.hediffSet.hediffs[i].def.defName. Open points for the first run: whether
+The plant `show_off` turns the four show switches off: V_SCAR_KIND, V_NO_VANILLA and V_SHAKE must then FAIL (vanilla's
+mark returns, no kick of ours), which shows that the checks can see. V_NO_SOOT_THING and V_NO_SOOT_PAWN stay PASS under
+the plant (nothing lays soot); their instrument is proved able to see by its "read" state: an unread path is a FAIL,
+never an absence. Open point: the read paths PaintColorDef (a Building property, null when unpainted) and
+health.hediffSet.hediffs[i].def.defName. Open points for the first run: whether
 jawa/mod_settings_field get stamps the run EXPLORED (if so, V_SHAKE supports and the shots decide the shake), and whether
 the off-screen capture draws flecks (if not, the _fire shots are taken on screen with rimworld/jump_camera_to_cell).
 """
@@ -50,8 +51,7 @@ from scene import cond as c
 GAME = "ArchSmall"
 SETTINGS = "RimMandrake.ExplosiveKnockback.RimMandrakeExplosiveKnockbackSettings"
 SHOW = "RimMandrake.ExplosiveKnockback.RM_KnockbackShow"
-SWITCHES = ("showFireAndFlash", "showScreenShake", "showAirRipple", "showCraterScars", "showSmoke", "showSootOnThings",
-            "showSootOnPawns")
+SWITCHES = ("showFireAndFlash", "showScreenShake", "showAirRipple", "showCraterScars")
 STATION = (20, 20, 100, 40)
 # pad -> (explosive, terrain, centre relative to the station's corner); a pad is 9 x 9 cells around its centre
 PADS = {
@@ -65,14 +65,14 @@ PADS = {
     "anti_soil": ("Shell_AntigrainWarhead", "Soil", (80, 20)),      # last: its 14.9-cell blast reaches no other pad
 }
 # ied_soil goes first: its muffalo is staged at the start and, after four earlier pads' settles (1,200+ ticks), had walked
-# out of the soot reach in the first live run (visit 1 of 0.2.0: V_SOOT_PAWN read no soot, no muffalo in ied_soil's frame)
+# out of the blast's reach in the first live run (visit 1 of 0.2.0: V_SOOT_PAWN read no soot, no muffalo in ied_soil's frame)
 ORDER = ["ied_soil", "he_soil", "he_rough", "he_tile", "he_water", "fire_soil", "emp_soil", "anti_soil"]
 WANT = {"he_soil": "Crater", "ied_soil": "Crater", "anti_soil": "Crater", "he_rough": "Scorch", "he_tile": "Scorch",
         "fire_soil": "Scorch", "he_water": None, "emp_soil": None}
 HARMFUL = [p for p in ORDER if p != "emp_soil"]
 SETTLE = 300            # ticks after each blast: every fleck of the show is gone in under 2 s (120 ticks)
-# the soot watchers: a granite wall on he_tile (a built floor pad) and a muffalo on ied_soil, inside each blast's soot
-# reach (0.8 x the effective radius: about 2.3 cells for the 2.9-cell shell, 3.1 for the 3.9-cell IED)
+# the no-soot watchers: a granite wall on he_tile (a built floor pad) and a muffalo on ied_soil, inside where 0.2.0 laid
+# soot (0.8 x the effective radius: about 2.3 cells for the 2.9-cell shell, 3.1 for the 3.9-cell IED); 0.3.0 lays none
 WALL_AT = (32, 6)
 BEAST_AT = (57, 6)
 JOURNAL = "RimMandrake.ExplosiveKnockback.RM_KnockbackJournal"
@@ -166,8 +166,10 @@ def blasts(s, rows):
         ours, vanilla = scars_on(s, pad)
         rows[pad] = dict(scars=ours, vanilla=vanilla, shook=shook, kick=kick, log=scar_log(j0, journal_lines(s)))
         if pad == "he_tile":
-            paint = s.read("soot_wall", "PaintColorDef.defName")
-            rows[pad]["paint"] = str(paint.v) if paint.state == "ok" else "unread (%s)" % paint.state
+            # the def itself, not .defName: an unpainted wall has a null PaintColorDef, and a step through null is state error
+            # (scene_contracts/read.md), which would read as "unread" exactly when the wall is clean; a Def prints its defName
+            paint = s.read("soot_wall", "PaintColorDef")
+            rows[pad]["paint"] = (str(paint.v) if paint.v is not None else "none") if paint.state == "ok" else "unread (%s)" % paint.state
         if pad == "ied_soil":
             rows[pad]["sooted"] = sooted(s, "soot_beast")
 
@@ -235,8 +237,9 @@ row(ws[0] < ws[1] < ws[2], "V_SCAR_SIZE", "drawn widths he_soil, ied_soil, anti_
 ka, kb = rows["he_soil"]["kick"], rows["anti_soil"]["kick"]
 row(ka is not None and kb is not None and kb > ka, "V_SHAKE_SIZE", "kick he_soil %s < anti_soil %s" % (ka, kb))
 paint = rows["he_tile"].get("paint")
-row(paint == "RM_FE_Charred", "V_SOOT_THING", "the wall by he_tile wears %s, want RM_FE_Charred" % paint)
+row(paint is not None and not paint.startswith("unread") and "RM_FE_Charred" not in paint, "V_NO_SOOT_THING",
+    "the wall by he_tile wears %s, want anything read but RM_FE_Charred" % paint)
 soot = rows["ied_soil"].get("sooted")
-row(soot is True, "V_SOOT_PAWN", "the muffalo by ied_soil carries RM_KnockbackSoot: %s" % soot)
+row(soot is False, "V_NO_SOOT_PAWN", "the muffalo by ied_soil carries RM_KnockbackSoot: %s, want False (read, absent)" % soot)
 print("%s sc_blast_show: %d failing row(s); the pictures in %s go to the art judge" % ("PASS" if fails == 0 else "FAIL", fails, folder))
 print(scene.judge(folder, checks=CHECKS))

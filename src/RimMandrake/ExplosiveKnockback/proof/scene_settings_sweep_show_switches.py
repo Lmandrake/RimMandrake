@@ -9,8 +9,8 @@ only the game can show:
      present; with all off, vanilla's own mark comes back and nothing of ours is drawn;
   2. one colonist thrown twice on a like pad, show on against show off: the same landing offset, the same cells and the
      same mass (the throw reads no show switch).
-Smoke, soot on things and soot on pawns are not built and have no switch (RM_KnockbackShow.Switches() hands them
-`false`); their rows join when they are built. Kind A, a fresh quicktest map on ArchSmall, one clean station; no raid,
+Smoke and soot are Ignition's since 0.3.0 (bar blast_smoke_and_soot_are_ignitions): EK has no smoke or soot part and
+no switch for one, so no row reads them. Kind A, a fresh quicktest map on ArchSmall, one clean station; no raid,
 no hostile pawn.
 
 PLANTS that must go red:
@@ -74,9 +74,7 @@ NS = "RimMandrake.ExplosiveKnockback."
 SETTINGS = NS + "RimMandrakeExplosiveKnockbackSettings"
 SHOW = NS + "RM_KnockbackShow"
 JOURNAL = NS + "RM_KnockbackJournal"
-SWITCHES = ("showFireAndFlash", "showScreenShake", "showAirRipple", "showCraterScars", "showSmoke", "showSootOnThings",
-            "showSootOnPawns")   # RM_KnockbackMod.cs fields; the last three were built after this scene was written and have
-                                 # no single-off pad yet: they are switched with "all off" and the show-off throw
+SWITCHES = ("showFireAndFlash", "showScreenShake", "showAirRipple", "showCraterScars")   # RM_KnockbackMod.cs fields
 SHELL = "Shell_HighExplosive"
 STATION = (20, 20, 100, 40)
 HALF = 4                 # a pad is its centre +-4 cells: the 2.9-cell blast and our widest HE scar (7 cells) fit inside

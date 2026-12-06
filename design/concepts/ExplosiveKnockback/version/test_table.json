@@ -3162,8 +3162,8 @@
       "built_in_stage": "3",
       "for_bar": "landing_impact_survives_reload",
       "runs_today": {
-        "ran": false,
-        "why": "named at 0.3.0 opening (2026-12-06); Stage 3 builds it and records it red first"
+        "ran": true,
+        "why": "built in Stage 3 of 0.3.0 (2026-12-06), red first on 0.2.0 and on a planted fault (red_seen.json); green: kernel 283/283, landing impact save wiring PASS"
       }
     },
     "T_NO_SMOKE_OR_SOOT_IN_SHOW_OFFLINE": {
@@ -3183,8 +3183,8 @@
       "built_in_stage": "3",
       "for_bar": "blast_smoke_and_soot_are_ignitions",
       "runs_today": {
-        "ran": false,
-        "why": "named at 0.3.0 opening (2026-12-06); Stage 3 builds it and records it red first"
+        "ran": true,
+        "why": "built in Stage 3 of 0.3.0 (2026-12-06), red first on 0.2.0 and on a planted fault (red_seen.json); green: blast show 0 of 33 failing"
       }
     }
   },
@@ -4653,10 +4653,10 @@
       "offline_decides": [
         "T_LANDING_IMPACT_RELOAD_OFFLINE"
       ],
-      "offline_green_today": false,
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
-      "any_decider_runnable_today": false,
+      "offline_green_today": true,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
+      "any_decider_runnable_today": true,
       "new_in": "0.3.0"
     },
     {
@@ -4673,10 +4673,10 @@
       "offline_decides": [
         "T_NO_SMOKE_OR_SOOT_IN_SHOW_OFFLINE"
       ],
-      "offline_green_today": false,
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
-      "any_decider_runnable_today": false,
+      "offline_green_today": true,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
+      "any_decider_runnable_today": true,
       "new_in": "0.3.0"
     }
   ],

@@ -7,10 +7,10 @@ namespace RimMandrake.ExplosiveKnockback
     // the show is, and whether it shows at all, is tested as shipped. RM_KnockbackShow.cs only reads the game, calls
     // Plan() and draws what it returns. A `using Verse;` here breaks the selftest build.
 
-    /// <summary>What kind of blast this is for the show (design §2). Bomb-like types get every part; Flame gets fire,
-    /// smoke, scorch and soot with no thrown dirt and no crater; another mod's harmful type keeps its own cell flecks and
-    /// gains shake, ripple, smoke, scar and soot; a type that harms nobody (Stun, EMP, Smoke, Extinguish) keeps its
-    /// vanilla look in 0.2.0.</summary>
+    /// <summary>What kind of blast this is for the show (design §2). Bomb-like types get every part; Flame gets fire
+    /// and a scorch with no thrown dirt and no crater; another mod's harmful type keeps its own cell flecks and gains
+    /// shake, ripple and scar; a type that harms nobody (Stun, EMP, Smoke, Extinguish) keeps its vanilla look. Blast
+    /// smoke and soot are Ignition's since 0.3.0 (Ignition hears every explosion itself): the show draws neither.</summary>
     public enum KbShowKind : byte { NoShow = 0, Bomb = 1, Flame = 2, OtherHarmful = 3 }
 
     /// <summary>The ground under the blast's centre (design §3.4 and §3.11).</summary>
@@ -24,7 +24,7 @@ namespace RimMandrake.ExplosiveKnockback
     /// shake strength slider (0 = none, 1 = as shipped, 2 = double).</summary>
     public struct KbShowSwitches
     {
-        public bool fireAndFlash, screenShake, airRipple, craterScars, smoke, sootOnThings, sootOnPawns;
+        public bool fireAndFlash, screenShake, airRipple, craterScars;
         public float shakeStrength;
         public bool powerFromDamage;     // the throw's own "Bigger blasts throw harder" switch: one measure for throw and show
         public float powerRefPercent;    // the throw's "Normal damage for a full push" percent
@@ -33,15 +33,15 @@ namespace RimMandrake.ExplosiveKnockback
         {
             return new KbShowSwitches
             {
-                fireAndFlash = true, screenShake = true, airRipple = true, craterScars = true, smoke = true,
-                sootOnThings = true, sootOnPawns = true, shakeStrength = 1f, powerFromDamage = true, powerRefPercent = 100f,
+                fireAndFlash = true, screenShake = true, airRipple = true, craterScars = true,
+                shakeStrength = 1f, powerFromDamage = true, powerRefPercent = 100f,
             };
         }
 
         public static KbShowSwitches AllOff()
         {
             KbShowSwitches s = AllOn();
-            s.fireAndFlash = s.screenShake = s.airRipple = s.craterScars = s.smoke = s.sootOnThings = s.sootOnPawns = false;
+            s.fireAndFlash = s.screenShake = s.airRipple = s.craterScars = false;
             return s;
         }
     }
@@ -94,13 +94,6 @@ namespace RimMandrake.ExplosiveKnockback
         public KbScarKind scarKind;
         public float scarSize;           // drawn width, cells
         public int scarSizeClass;        // index into ScarDrawSizes: which of the six scar defs of its kind
-
-        // smoke and soot
-        public int smokePuffs;
-        public float smokeSeconds;
-        public float sootThingsReach;    // cells from the centre that soot reaches on walls, doors, furniture and floors
-        public float sootPawnsReach;     // cells from the centre that soot reaches on pawns (each soot part has its own field,
-                                         // so one soot switch off leaves the other's look whole: S_OFF_OWN, S_SWITCH)
     }
 
     public static class RM_KnockbackShowPlan
@@ -304,22 +297,6 @@ namespace RimMandrake.ExplosiveKnockback
                     ? KbScarKind.Scorch : KbScarKind.Crater;
                 p.scarSize = ScarPerRadius * er;
                 p.scarSizeClass = ScarClass(p.scarSize);
-            }
-
-            // smoke: drawn only in view on the current map (a fleck nobody sees costs frames)
-            if (s.smoke && b.inView && b.onCurrentMap)
-            {
-                p.smokePuffs = Clamp((int)Math.Round(6f * root), 3, 30);
-                p.smokeSeconds = 12f * root;
-            }
-            // soot: laid on or off screen (it endures, as a scar does)
-            if (s.sootOnThings)
-            {
-                p.sootThingsReach = 0.8f * er;
-            }
-            if (s.sootOnPawns)
-            {
-                p.sootPawnsReach = 0.8f * er;
             }
             return p;
         }

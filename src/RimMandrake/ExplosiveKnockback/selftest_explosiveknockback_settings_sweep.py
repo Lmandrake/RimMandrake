@@ -14,8 +14,8 @@ Game-side settings stay in the live scene (sc_settings_sweep's wiring lines, or 
    (Source/SelfTestShow `--sweep-dump`) over the declared range of blasts, at default, once per show switch off, all off
    and the shake slider at 0 and 2, each through RM_KnockbackShow.Switches() as read from source: each switch off gives its
    own part the unmodded look and leaves every other part as at default; all off is the unmodded look with nothing of
-   vanilla's stopped or replayed; every design part without a switch of its own fails by name (smoke and the two soots
-   are unbuilt in 0.2.0); the throw reads no show setting, carries no show field and reads none of the show's writes.
+   vanilla's stopped or replayed; every design part without a switch of its own fails by name (smoke and soot are
+   Ignition's since 0.3.0 and no part of EK's); the throw reads no show setting, carries no show field and reads none of the show's writes.
    Planted switch-map and throw faults must be caught. The drawn look stays in sc_settings_sweep_show_switches.
 
     python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_settings_sweep.py [--half offline|show]
@@ -47,7 +47,6 @@ GAME_SIDE = {
     # the throws stay the same with the show off is sc_settings_sweep's showOff lane
     "showFireAndFlash": "sc_settings_sweep", "showScreenShake": "sc_settings_sweep", "showAirRipple": "sc_settings_sweep",
     "showCraterScars": "sc_settings_sweep", "showShakeStrength": "sc_settings_sweep", "showMarksLast": "sc_settings_sweep",
-    "showSmoke": "sc_settings_sweep", "showSootOnThings": "sc_settings_sweep", "showSootOnPawns": "sc_settings_sweep",
 }
 # the sheet's switches (settings_scale_and_switch, sheet.md "closed guard off, container goods thrown loose ... fire at half off,
 # fire throws nothing"): each is a saved setting, default on, reset to on, and READ by the code path it switches (blind cycle 2,
@@ -237,16 +236,14 @@ SHOW_STAGE = os.environ.get("WINBUILD_ROOT", blast_show.rm_str("build")) + "/Exp
 SETTINGS = "RimMandrakeExplosiveKnockbackSettings"
 # design §4's ranked parts (keys and switch names are blast_show.PARTS') -> the KbShowSwitches field Switches() sets for it
 PART_FIELD = {"fire_and_flash": "fireAndFlash", "screen_shake": "screenShake", "air_ripple": "airRipple",
-              "crater_scar": "craterScars", "smoke": "smoke", "soot_on_things": "sootOnThings", "soot_on_pawns": "sootOnPawns"}
+              "crater_scar": "craterScars"}
 # what each part shows, from KbShowPlan's fields (their comments in RM_KnockbackShowPlan.cs). Each vanilla flag is the
 # part's vanilla look KEPT: doVisualEffects stops vanilla's flash, cell flecks, shake and splash at once (§3.15), so a
 # part's vanilla look is kept when nothing stops it or when the plan replays it.
 OWN = {"fire_and_flash": ["flashScale", "fireballLobes", "fireballScale", "sparks", "debris", "debrisIsStone"],
        "screen_shake": ["shakeMag", "shakeHoldTicks"],
        "air_ripple": ["rippleDiameter", "rippleSeconds", "rippleAlpha"],
-       "crater_scar": ["scarKind", "scarSize", "scarSizeClass"],
-       "smoke": ["smokePuffs", "smokeSeconds"],
-       "soot_on_things": ["sootThingsReach"], "soot_on_pawns": ["sootPawnsReach"]}
+       "crater_scar": ["scarKind", "scarSize", "scarSizeClass"]}
 VANILLA = {"fire_and_flash": [("vanilla flash and cell flecks", lambda r: r["suppressVanillaVisuals"] == "0"),
                               ("vanilla water splash", lambda r: r["suppressVanillaVisuals"] == "0" or r["replayWaterSplash"] == "1")],
            "screen_shake": [("vanilla shake", lambda r: (r["suppressVanillaVisuals"] == "0" and r["zeroVanillaShake"] == "0")
@@ -258,7 +255,7 @@ NOT_PARTS = {"power": "the blast's measure, shared with the throw (S_ONE_MEASURE
 # the Explosion fields the show's prefix may write; the throw must read none of them
 EXPLOSION_WRITES = ("doVisualEffects", "screenShakeFactor", "preExplosionSpawnSingleThingDef")
 TEST_SOURCE = re.compile(r"^RM_Knockback(Proof\w*|Scenes|Verdicts)\.cs$|^RM_PatchApplierProbe\.cs$")
-SHOW_FILES = ("RM_KnockbackShow.cs", "RM_KnockbackShowPlan.cs", "RM_KnockbackSoot.cs")   # the soot parts' own file
+SHOW_FILES = ("RM_KnockbackShow.cs", "RM_KnockbackShowPlan.cs")
 THROW_API = re.compile(r"\b(KbPlanner|KbSettings|KbRules|KbPlan|RM_MapComponent_Knockback|RM_ThingFlyer_Knockback|PawnFlyer\w*|"
                        r"%s\.(Kernel|Rules)\()" % SETTINGS)
 
@@ -436,7 +433,7 @@ def show_half():
         print("FAIL S_SWITCHES cannot read RM_KnockbackShow.Switches()")
         return False, "explosive knockback settings sweep show: FAIL (Switches() unreadable)"
     # C6: every part of the design's set has its own switch: a real setting (declared on, saved, drawn, reset) that
-    # Switches() hands its part. A part with none fails by name; smoke and soot are unbuilt (no switch is faked here).
+    # Switches() hands its part. A part with none fails by name; smoke and soot are Ignition's (0.3.0), not parts.
     built, unbuilt = [], []
     for part, (switch, _, _) in blast_show.PARTS.items():
         field = PART_FIELD.get(part)

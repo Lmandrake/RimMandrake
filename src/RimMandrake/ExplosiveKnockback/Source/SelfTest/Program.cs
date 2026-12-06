@@ -986,6 +986,28 @@ internal static class Program
             Console.WriteLine("K_NO_CONTACT sweep: " + cases + " cases read, " + bad + " failing, worst: " + worst + " (limit: 0 failing)");
         }
 
+        // bar landing_impact_survives_reload (0.3.0): the throwing blast's impact factor rides the save. A reload rebuilds the
+        // store from its saved pairs (Scribe_Collections, LookMode.Value); the landing then reads the same factor as in
+        // uninterrupted play. The scribe line itself is read by selftest_explosiveknockback_kernel.py (no game here).
+        {
+            var mem = new KbLandingImpacts();
+            mem.Remember(7, 0f);
+            mem.Remember(8, 0.4f);
+            mem.Remember(9, 1.5f);
+            var loaded = new KbLandingImpacts { byPawn = new Dictionary<int, float>(mem.byPawn) };
+            loaded.Repair();
+            Check("LI-1 factor 0 stays 0 after a reload", loaded.Take(7) == 0f, loaded.Peek(7).ToString());
+            Check("LI-2 custom factor stays after a reload", loaded.Take(8) == 0.4f && loaded.Take(9) == 1.5f);
+            Check("LI-3 read once, then 1", loaded.Take(7) == 1f);
+            Check("LI-4 a pawn with no throw reads 1", loaded.Take(42) == 1f);
+            var empty = new KbLandingImpacts { byPawn = null };
+            empty.Repair();
+            Check("LI-5 an old save with no store loads empty", empty.byPawn != null && empty.Take(7) == 1f);
+            var neg = new KbLandingImpacts();
+            neg.Remember(3, -2f);
+            Check("LI-6 a negative factor is read as 0", neg.Take(3) == 0f);
+        }
+
         Console.WriteLine("explosive knockback kernel: " + pass + "/" + (pass + fail) + " passed");
         return fail == 0 ? 0 : 1;
     }

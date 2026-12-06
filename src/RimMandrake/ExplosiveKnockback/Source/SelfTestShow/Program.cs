@@ -35,7 +35,7 @@ internal static class Program
     private static readonly float[] Factors = { 0f, 1f, 2f };
     private static readonly KbShowKind[] Kinds = { KbShowKind.Bomb, KbShowKind.Flame, KbShowKind.OtherHarmful, KbShowKind.NoShow };
     private static readonly KbShowGround[] Grounds = { KbShowGround.Soil, KbShowGround.Stone, KbShowGround.Floor, KbShowGround.Water };
-    private static readonly string[] Parts = { "fireAndFlash", "screenShake", "airRipple", "craterScars", "smoke", "sootOnThings", "sootOnPawns" };
+    private static readonly string[] Parts = { "fireAndFlash", "screenShake", "airRipple", "craterScars" };
 
     private static KbShowSwitches With(KbShowSwitches s, string part, bool on)
     {
@@ -45,9 +45,6 @@ internal static class Program
             case "screenShake": s.screenShake = on; break;
             case "airRipple": s.airRipple = on; break;
             case "craterScars": s.craterScars = on; break;
-            case "smoke": s.smoke = on; break;
-            case "sootOnThings": s.sootOnThings = on; break;
-            case "sootOnPawns": s.sootOnPawns = on; break;
         }
         return s;
     }
@@ -66,7 +63,6 @@ internal static class Program
     private static float[] ShakePart(KbShowPlan p) => new[] { p.shakeMag, p.shakeHoldTicks };
     private static float[] RipplePart(KbShowPlan p) => new[] { p.rippleDiameter, p.rippleSeconds, p.rippleAlpha };
     private static float[] ScarPart(KbShowPlan p) => new[] { (float)p.scarKind, p.scarSize };
-    private static float[] SmokePart(KbShowPlan p) => new[] { p.smokePuffs, p.smokeSeconds };
 
     private static bool AllZero(float[] a) { foreach (float x in a) if (x != 0f) return false; return true; }
     private static bool Same(float[] a, float[] b) { for (int i = 0; i < a.Length; i++) if (a[i] != b[i]) return false; return true; }
@@ -135,8 +131,7 @@ internal static class Program
         int n;
 
         // ---- S_SCALE (bar blast_show_scales_with_damage): a blast with at least twice the power is plainly the bigger
-        // show in every part with a size: each width, the fireball, the flash, the ripple, the scar, the smoke's time, the
-        // soot's reach and the shake (below the floor and beyond the reach a blast adds no shake by its own bar) ----
+        // show in every part with a size: each width, the fireball, the flash, the ripple, the scar and the shake (below the floor and beyond the reach a blast adds no shake by its own bar) ----
         n = 0;
         double worstRatio = double.MaxValue; string worstAt = "-";
         int countDrops = 0; string countAt = "-";
@@ -157,9 +152,6 @@ internal static class Program
                 var sizes = new List<(string name, float lo, float hi)>
                 {
                     ("ripple width", a.plan.rippleDiameter, b.plan.rippleDiameter),
-                    ("smoke time", a.plan.smokeSeconds, b.plan.smokeSeconds),
-                    ("soot reach on things", a.plan.sootThingsReach, b.plan.sootThingsReach),
-                    ("soot reach on pawns", a.plan.sootPawnsReach, b.plan.sootPawnsReach),
                 };
                 if (k != KbShowKind.OtherHarmful)
                 {
@@ -174,15 +166,15 @@ internal static class Program
                     if (ratio < worstRatio) { worstRatio = ratio; worstAt = s.name + " " + a.at + " vs " + b.at; }
                 }
                 // counts never fall for a bigger blast (they cap per blast: §3.3 "capped per blast")
-                var ca = new[] { a.plan.fireballLobes, a.plan.sparks, a.plan.debris, a.plan.smokePuffs, a.plan.scarSizeClass };
-                var cb = new[] { b.plan.fireballLobes, b.plan.sparks, b.plan.debris, b.plan.smokePuffs, b.plan.scarSizeClass };
+                var ca = new[] { a.plan.fireballLobes, a.plan.sparks, a.plan.debris, a.plan.scarSizeClass };
+                var cb = new[] { b.plan.fireballLobes, b.plan.sparks, b.plan.debris, b.plan.scarSizeClass };
                 for (int i = 0; i < ca.Length; i++) if (cb[i] < ca[i]) { countDrops++; countAt = a.at + " vs " + b.at; }
             }
         }
         // 1.2: at twice the power every width grows by sqrt(2) = 1.41 (the square-root law), so 1.2 leaves room for the
         // shake's distance falloff, which also grows with power; a part that grew less than a fifth is not "plainly bigger"
         Check("S_SCALE", worstRatio >= 1.2, "every sized part at least 1.2x for twice the power", worstRatio.ToString("0.000") + " at " + worstAt, ">= 1.2", n);
-        Check("S_SCALE_COUNTS", countDrops == 0, "no count (lobes, sparks, bits, puffs, scar class) falls for a bigger blast", countDrops + (countDrops > 0 ? " at " + countAt : ""), "0", n);
+        Check("S_SCALE_COUNTS", countDrops == 0, "no count (lobes, sparks, bits, scar class) falls for a bigger blast", countDrops + (countDrops > 0 ? " at " + countAt : ""), "0", n);
 
         // the scar as DRAWN (six widths): twice the power never draws a smaller scar; four times the power draws a larger
         // one, between the smallest and the largest width (a scar smaller than 3 cells draws at 3, one larger than 20 at 20:
@@ -209,8 +201,7 @@ internal static class Program
         var anti = RM_KnockbackShowPlan.Plan(Blast(KbShowKind.Bomb, KbShowGround.Soil, 14.9f, 11f, 10f, 1f, 0), all);
         bool pairOk = anti.flashScale > gren.flashScale && anti.fireballScale > gren.fireballScale && anti.fireballLobes > gren.fireballLobes
             && anti.shakeMag > gren.shakeMag && anti.shakeHoldTicks > gren.shakeHoldTicks && anti.rippleDiameter > gren.rippleDiameter && anti.rippleAlpha > gren.rippleAlpha
-            && anti.scarSize > gren.scarSize && anti.scarSizeClass > gren.scarSizeClass && anti.smokeSeconds > gren.smokeSeconds
-            && anti.sootThingsReach > gren.sootThingsReach && anti.sootPawnsReach > gren.sootPawnsReach;
+            && anti.scarSize > gren.scarSize && anti.scarSizeClass > gren.scarSizeClass;
         Check("S_PAIR", pairOk, "grenade vs antigrain: the antigrain is bigger in every part",
             string.Format("flash {0:0.0}/{1:0.0} lobes {2}/{3} shake {4:0.000}/{5:0.000} ring {6:0.0}/{7:0.0} scar {8:0.0}/{9:0.0} class {10}/{11}",
                 gren.flashScale, anti.flashScale, gren.fireballLobes, anti.fireballLobes, gren.shakeMag, anti.shakeMag,
@@ -282,25 +273,21 @@ internal static class Program
             var off = RM_KnockbackShowPlan.Plan(b, KbShowSwitches.AllOff());
             n++;
             if (off.suppressVanillaVisuals || off.zeroVanillaShake || off.suppressVanillaBlastMark || off.replayVanillaShake || off.replayWaterSplash
-                || !AllZero(FirePart(off)) || !AllZero(ShakePart(off)) || !AllZero(RipplePart(off)) || !AllZero(ScarPart(off)) || !AllZero(SmokePart(off)) || off.sootThingsReach != 0f || off.sootPawnsReach != 0f)
+                || !AllZero(FirePart(off)) || !AllZero(ShakePart(off)) || !AllZero(RipplePart(off)) || !AllZero(ScarPart(off)))
             { bad++; badAt = "all off still changes the blast at " + k + "/" + g + "/" + r; }
             foreach (string part in Parts)
             {
                 var p = RM_KnockbackShowPlan.Plan(b, With(all, part, false));
                 n++;
                 bool fireSame = Same(FirePart(p), FirePart(on)), shakeSame = Same(ShakePart(p), ShakePart(on)),
-                     ripSame = Same(RipplePart(p), RipplePart(on)), scarSame = Same(ScarPart(p), ScarPart(on)), smokeSame = Same(SmokePart(p), SmokePart(on)),
-                     thingsSame = p.sootThingsReach == on.sootThingsReach, pawnsSame = p.sootPawnsReach == on.sootPawnsReach;
+                     ripSame = Same(RipplePart(p), RipplePart(on)), scarSame = Same(ScarPart(p), ScarPart(on));
                 bool ok = part switch
                 {
-                    "fireAndFlash" => AllZero(FirePart(p)) && !p.suppressVanillaVisuals && !p.replayWaterSplash && shakeSame && ripSame && scarSame && smokeSame && thingsSame && pawnsSame,
-                    "screenShake" => AllZero(ShakePart(p)) && !p.zeroVanillaShake && fireSame && ripSame && scarSame && smokeSame
-                                     && p.replayVanillaShake == on.suppressVanillaVisuals && thingsSame && pawnsSame,
-                    "airRipple" => AllZero(RipplePart(p)) && fireSame && shakeSame && scarSame && smokeSame && thingsSame && pawnsSame,
-                    "craterScars" => AllZero(ScarPart(p)) && !p.suppressVanillaBlastMark && fireSame && shakeSame && ripSame && smokeSame && thingsSame && pawnsSame,
-                    "smoke" => AllZero(SmokePart(p)) && fireSame && shakeSame && ripSame && scarSame && thingsSame && pawnsSame,
-                    "sootOnThings" => p.sootThingsReach == 0f && fireSame && shakeSame && ripSame && scarSame && smokeSame && pawnsSame,
-                    "sootOnPawns" => p.sootPawnsReach == 0f && fireSame && shakeSame && ripSame && scarSame && smokeSame && thingsSame,
+                    "fireAndFlash" => AllZero(FirePart(p)) && !p.suppressVanillaVisuals && !p.replayWaterSplash && shakeSame && ripSame && scarSame,
+                    "screenShake" => AllZero(ShakePart(p)) && !p.zeroVanillaShake && fireSame && ripSame && scarSame
+                                     && p.replayVanillaShake == on.suppressVanillaVisuals,
+                    "airRipple" => AllZero(RipplePart(p)) && fireSame && shakeSame && scarSame,
+                    "craterScars" => AllZero(ScarPart(p)) && !p.suppressVanillaBlastMark && fireSame && shakeSame && ripSame,
                     _ => false,
                 };
                 if (!ok) { bad++; badAt = part + " off at " + k + "/" + g + "/r" + r + "/x" + q + "/view" + view; }
@@ -355,6 +342,46 @@ internal static class Program
         float rOn = RM_KnockbackMath.DamageRatio(100f, 50f, 100f, true);
         Check("S_ONE_MEASURE", Math.Abs(pOn - rOn) < 1e-5f && Math.Abs(pOff - 1f) < 1e-5f, "power is the throw's own damage ratio times area",
             string.Format("power(on) {0:0.000} ratio {1:0.000} power(off) {2:0.000}", pOn, rOn, pOff), "equal; 1", 2);
+
+        // ---- S_NO_SMOKE_OR_SOOT (bar blast_smoke_and_soot_are_ignitions, test T_NO_SMOKE_OR_SOOT_IN_SHOW_OFFLINE): Ignition
+        // owns blast smoke and soot on things and pawns (scope 0.3.0, "The handoff: smoke and soot leave"). The shipped plan
+        // and its switches hold no smoke or soot part, and every field of the plan belongs to a part that stays (a smoke
+        // part under another name fails here by name) ----
+        var flags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance;
+        var planFields = typeof(KbShowPlan).GetFields(flags);
+        var switchFields = typeof(KbShowSwitches).GetFields(flags);
+        var sootish = new List<string>();
+        foreach (var f in planFields) if (System.Text.RegularExpressions.Regex.IsMatch(f.Name, "smoke|soot|puff|charr", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) sootish.Add("KbShowPlan." + f.Name);
+        foreach (var f in switchFields) if (System.Text.RegularExpressions.Regex.IsMatch(f.Name, "smoke|soot|puff|charr", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) sootish.Add("KbShowSwitches." + f.Name);
+        Check("S_NO_SMOKE_OR_SOOT", sootish.Count == 0, "the compiled show plan and its switches hold no smoke part and no soot part (Ignition owns them)",
+            sootish.Count == 0 ? "none" : string.Join(", ", sootish), "none", planFields.Length + switchFields.Length);
+        // the parts that stay, field by field (fire and flash, shake, ripple, crater scar, and the hook's flags)
+        var kept = new HashSet<string> {
+            "power", "show", "suppressVanillaVisuals", "zeroVanillaShake", "suppressVanillaBlastMark", "replayVanillaShake", "replayWaterSplash",
+            "flashScale", "fireballLobes", "fireballScale", "sparks", "debris", "debrisIsStone",
+            "shakeMag", "shakeHoldTicks", "rippleDiameter", "rippleSeconds", "rippleAlpha", "scarKind", "scarSize", "scarSizeClass" };
+        var keptSwitches = new HashSet<string> { "fireAndFlash", "screenShake", "airRipple", "craterScars", "shakeStrength", "powerFromDamage", "powerRefPercent" };
+        var unknown = new List<string>();
+        foreach (var f in planFields) if (!kept.Contains(f.Name)) unknown.Add("KbShowPlan." + f.Name);
+        foreach (var f in switchFields) if (!keptSwitches.Contains(f.Name)) unknown.Add("KbShowSwitches." + f.Name);
+        var missing = new List<string>();
+        foreach (string k in kept) if (Array.Find(planFields, f => f.Name == k) == null) missing.Add("KbShowPlan." + k);
+        foreach (string k in keptSwitches) if (Array.Find(switchFields, f => f.Name == k) == null) missing.Add("KbShowSwitches." + k);
+        Check("S_ONLY_KEPT_PARTS", unknown.Count == 0 && missing.Count == 0,
+            "the plan's fields and switches are exactly the kept parts' (flash, fireball, shake, ripple, crater scar): none added, none lost",
+            (unknown.Count == 0 ? "no unknown" : "unknown " + string.Join(", ", unknown)) + "; " + (missing.Count == 0 ? "none lost" : "lost " + string.Join(", ", missing)),
+            "exactly " + kept.Count + " plan + " + keptSwitches.Count + " switch fields", planFields.Length + switchFields.Length);
+        // the kept parts still show: a frag grenade on soil, in view and under the camera, all switches on
+        var frag = RM_KnockbackShowPlan.Plan(Blast(KbShowKind.Bomb, KbShowGround.Soil, 1.9f, 1f, 0f, 1f, 0), all);
+        var fragMissing = new List<string>();
+        if (!(frag.flashScale > 0f)) fragMissing.Add("flash");
+        if (!(frag.fireballLobes >= 3 && frag.fireballScale > 0f)) fragMissing.Add("fireball");
+        if (!(frag.shakeMag > 0f)) fragMissing.Add("shake");
+        if (!(frag.rippleDiameter > 0f && frag.rippleAlpha > 0f)) fragMissing.Add("ripple");
+        if (!(frag.scarKind == KbScarKind.Crater && frag.scarSize > 0f)) fragMissing.Add("crater scar");
+        Check("S_KEPT_PARTS_SHOW", fragMissing.Count == 0, "a frag grenade on soil in view still shows flash, fireball, shake, ripple and a crater scar",
+            fragMissing.Count == 0 ? string.Format("flash {0:0.0} lobes {1} shake {2:0.000} ring {3:0.0} scar {4:0.0}", frag.flashScale, frag.fireballLobes, frag.shakeMag, frag.rippleDiameter, frag.scarSize)
+                                   : "missing " + string.Join(", ", fragMissing), "all five > 0", 5);
 
         Console.WriteLine(fails == 0 ? "ALL PASS show kernel (" + lines.Count + " checks)" : "FAIL show kernel: " + fails + " of " + lines.Count + " checks");
         return fails == 0 ? 0 : 1;

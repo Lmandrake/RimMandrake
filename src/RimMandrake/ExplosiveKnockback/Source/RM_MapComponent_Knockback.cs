@@ -210,24 +210,19 @@ namespace RimMandrake.ExplosiveKnockback
             thrownBy[p.thingIDNumber] = explosionId;
         }
 
-        // bar collision_bruise_by_size: the throwing blast's impact factor, for a landing on a pawn that walked onto the cell
-        // mid-flight (a palm thumper's 0 bruises nobody there either). Not saved: after a load the landing reads 1.
-        private readonly Dictionary<int, float> landingImpactFactor = new Dictionary<int, float>();
+        // bars collision_bruise_by_size and landing_impact_survives_reload: the throwing blast's impact factor, for a landing
+        // on a pawn that walked onto the cell mid-flight. Saved with the flight (ExposeData), so a reload lands the same.
+        private KbLandingImpacts landingImpacts = new KbLandingImpacts();
 
         public void RememberImpactFactor(Pawn p, float factor)
         {
-            landingImpactFactor[p.thingIDNumber] = factor;
+            landingImpacts.Remember(p.thingIDNumber, factor);
         }
 
         /// <summary>The impact factor of the blast that threw this pawn, forgotten once read; 1 when none is remembered.</summary>
         public float TakeImpactFactor(Pawn p)
         {
-            if (!landingImpactFactor.TryGetValue(p.thingIDNumber, out float f))
-            {
-                return 1f;
-            }
-            landingImpactFactor.Remove(p.thingIDNumber);
-            return f;
+            return landingImpacts.Take(p.thingIDNumber);
         }
 
         /// <summary>The mass a pawn is thrown and bruised by: the game's Mass stat less carried inventory, at least 1 kg.</summary>
@@ -305,6 +300,8 @@ namespace RimMandrake.ExplosiveKnockback
             Scribe_Collections.Look(ref landedAt, "rmKbLandedAt", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref stunEnd, "rmKbStunEnd", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref thrownBy, "rmKbThrownBy", LookMode.Value, LookMode.Value);
+            Scribe_Collections.Look(ref landingImpacts.byPawn, "rmKbLandingImpact", LookMode.Value, LookMode.Value);
+            landingImpacts.Repair();
             if (thrownBy == null)
             {
                 thrownBy = new Dictionary<int, int>();

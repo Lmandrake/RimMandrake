@@ -606,3 +606,9 @@ answer the locked bar, his recorded words or the shipped code already gives; no 
 - Was, "Stage now": - **Stage now:** Stage 2, preflight, since 2026-12-06 12:55 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-26 9:35 AM PST).
 - Record: `version/stage_record.json`.
+
+### 2026-12-06 4:30 AM PST, built: the two 0.3.0 bars, offline (by BENCH, RIMMANDRAKE_AUTOBUILD_EXPLOSIVEKNOCKBACK_THREE_BARS_LEFT)
+
+- landing_impact_survives_reload: the impact factor of a throw is saved with the flight (KbLandingImpacts in RM_KnockbackMath.cs, scribed by RM_MapComponent_Knockback.ExposeData as rmKbLandingImpact); decider T_LANDING_IMPACT_RELOAD_OFFLINE red on 0.2.0, green now.
+- blast_smoke_and_soot_are_ignitions: Explosive Knockback lays no smoke and no soot of its own (RM_KnockbackSoot.cs, its hediff, patch, smoke flecks, art and three switches removed); decider T_NO_SMOKE_OR_SOOT_IN_SHOW_OFFLINE red on 0.2.0, green now. Built before all of Ignition 0.2.0 part one was green: its three handed-over bars pass offline (delegated call).
+- Bars not runnable: 2 before, 0 after. Twelve deciders in the edited test files had their red runs recorded again.

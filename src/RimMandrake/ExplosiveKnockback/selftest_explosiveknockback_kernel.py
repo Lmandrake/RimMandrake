@@ -14,6 +14,7 @@ from winbuild import run_interop_captured  # noqa: E402  (WSL lost-launch retry)
 import fcntl
 import os
 import shutil
+import re
 import subprocess
 import sys
 
@@ -62,5 +63,35 @@ def main(extra=()):
     return r.returncode
 
 
+SCRIBE = re.compile(r'Scribe_Collections\.Look\(\s*ref\s+landingImpacts\.byPawn\s*,\s*"[A-Za-z]+"\s*,\s*'
+                    r'LookMode\.Value\s*,\s*LookMode\.Value\s*\)')
+
+
+def landing_impact_saved():
+    """bar landing_impact_survives_reload: ExposeData saves the store that the landing reads, and repairs it after a
+    load. -> list of the faults found (empty: the wiring holds)."""
+    mc = open(os.path.join(HERE, "Source", "RM_MapComponent_Knockback.cs"), encoding="utf-8").read()
+    fl = open(os.path.join(HERE, "Source", "RM_PawnFlyerPatches.cs"), encoding="utf-8").read()
+    bad = []
+    i = mc.find("public override void ExposeData()")
+    body = mc[i:mc.find("\n        }\n", i)] if i >= 0 else ""
+    if not body:
+        bad.append("RM_MapComponent_Knockback.ExposeData not found")
+    if not SCRIBE.search(body):
+        bad.append("ExposeData does not save landingImpacts.byPawn (a reload in mid-flight loses the impact factor)")
+    if "landingImpacts.Repair()" not in body:
+        bad.append("ExposeData does not repair landingImpacts after a load (an old save leaves the store null)")
+    if not re.search(r"KbLandingImpacts\s+landingImpacts\s*=\s*new\s+KbLandingImpacts\(\)", mc):
+        bad.append("RM_MapComponent_Knockback holds no KbLandingImpacts landingImpacts")
+    if "landingImpacts.Take(" not in mc or "comp.TakeImpactFactor(__state)" not in fl:
+        bad.append("the landing does not read the saved store (TakeImpactFactor -> landingImpacts.Take)")
+    return bad
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    faults = landing_impact_saved()
+    for f in faults:
+        print("FAIL LI-SAVE " + f)
+    print("landing impact save wiring: %s" % ("PASS" if not faults else "%d fault(s)" % len(faults)))
+    rc = main()
+    sys.exit(rc or (1 if faults else 0))

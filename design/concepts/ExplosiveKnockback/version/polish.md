@@ -10,8 +10,6 @@ This section is a record, not the Polish list above: nothing here was moved by h
 
 - RIMMANDRAKE_CLEAR_KNOCKBACK_HAUL_MEMORY_STATIC_OUTLIVES_GAME: `RM_PawnFlyerPatches.Hauling` is a static Dictionary<Pawn,Job>. An entry outlives a pawn that dies mid-flight, and a save taken mid-flight loses the haul resume. A landing removes the entry (ResumeHaul), so ordinary play leaves none. No failure is on record.
 - RIMMANDRAKE_SHOVE_PAWNS_STANDING_ON_COVERS_IN_BURNING_GAS: a person standing on a covered superdeep cell is skipped `in_pit` by a burning-gas shove (KbPlanner.PawnSkipReason). It needs gas over a pit cover with a person on it. A blast still breaks the cover. No failure is on record.
-- RIMMANDRAKE_STOP_KNOCKBACK_HIT_ACROSS_SANDBAG_NO_CONTACT: `RM_KnockbackMath.Resolve` backs a pawn off a sandbag (lane 4 | sandbag 5 | pawn 6) and still reports the hit, a small impact on a pawn it never touched. The blind cycle 4 judge sorted it Polish (a design call). No failure in play is on record.
-- RIMMANDRAKE_TEST_JOLT_DECAY_DOC_PROMISES_UNTESTED: the doc of `RM_KnockbackMath.JoltOffset` promises a decaying shake, and only the bound is tested. No bar requires decay.
 - RIMMANDRAKE_RETAKE_KNOCKBACK_EXAM_NO_SCENARIO_READS_LEAF: the Designer's stage 4 Cold Reader exam is frozen against the tree from before the barrage p99 rewording. No exam scenario reads that leaf, and nothing refuses on it (`maturation.py next`, 2026-11-22). Retake it when the next version's Designer pass opens.
 - RIMMANDRAKE_FIND_DARK_HAZE_EAST_OF_GAS_CHAIN: the dark blotches are explosion smoke that clears (visit 3: gone 1500 ticks later, measured), plus Extra Explosion Effects' Fleck_EEE_Soot and crater flecks (about 20 s, measured on his Gimme Some Slack walk of 2026-11-20). This mod does not draw them. His art bar on them sits on RIMMANDRAKE_ABSORB_EXTRA_EXPLOSION_EFFECTS_OWN_FLECKS (next version).
 - RIMMANDRAKE_NOTE_KNOCKBACK_FIRE_SWITCH_MISSES_UNPATCHED_FIRE: "Fire throws at half strength" off zeroes only a fire type our patch tunes (Flame and its children). Another mod's fire type with no extension and no Flame parent throws at the other-mods percent and ignores the switch. No such type is known, so nothing failed (blind cycle 6, lane 1 row L1_FIRE_SWITCH_ON_UNPATCHED_FIRE_TYPE).
@@ -33,7 +31,6 @@ His words, 2026-11-24 (OWNER:1795565769863524396): *"Include all polish items to
 ## Blind challenge 0.2.0, cycle 1 (2026-11-25)
 
 - RIMMANDRAKE_CROSSCHECK_KNOCKBACK_REBOUND_LEFT_FLYER_GRADES_ITSELF: `V_SHORTER` of `sc_storeroom_mortar_rebound_legs` compares each rebound with the flyer's own journal `left`; a flyer that counted the whole throw as left would pass it (planted, blind cycle 1). The shipped flyer logs the true cells left.
-- RIMMANDRAKE_SAVE_KNOCKBACK_LANDING_IMPACT_FACTOR_ACROSS_RELOAD: `landingImpactFactor` is not saved, so a factor-0 throw saved in mid-flight bruises a walked-in pawn at factor 1 after a reload.
 
 ## Scene runner live proof (2026-11-26)
 
