@@ -2800,9 +2800,13 @@ def test_pilot_main():
             rows = [{"mod": "M", "stage": stage, "decision": "launch", "visit": 2, "why": "visit owed"}]
             fx = {"open_items": lambda ids: list(items) if "ROUTE_X" in ids else [], "designer_state": lambda m: {},
                   "version_locked": lambda m: True, "live_endings": lambda ids: endings,
-                  "version_bugs": lambda m, v: []}
+                  "version_bugs": lambda m, v: [],
+                  # the record came to its offline stage from Stage 6 (M.came_from_stage6): the fixture has no record
+                  "from_game": lambda m: from_game}
             rows, launches = A.resolve(tmp, cfg, st, facts, rows, ["M"], CLOCK, fx)
             return rows[0], launches
+
+        from_game = True
 
         def state(fixers=None):
             return {"mods": {"M": {"road_back": {"caused_by": "ROUTE_X", "from": "in_game"},
@@ -2831,6 +2835,14 @@ def test_pilot_main():
         ok(r2.get("decision") == "autogameonly" and r2.get("aut") == "autogameonly" and not r2.get("pilot")
            and not r2.get("fix_item"),
            "at an offline stage a live item gets no run, never a sitting: the game-only exit (read %s)" % r2.get("decision"))
+        from_game = False
+        r2b, _ = res(state(spent), {"FIX_ME": {"sat": 0, "ends": ends(n)}}, stage="offline_build")
+        from_game = True
+        # RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_TEN: a road back that outlived its version (the record came
+        # to the offline stage from preflight) takes no game-only exit the move would refuse; the item holds nothing
+        ok(r2b.get("aut") != "autogameonly" and r2b.get("decision") != "autogameonly" and not r2b.get("pilot")
+           and r2b.get("game_only_items") == ["FIX_ME"],
+           "a record that never came from Stage 6: no game-only exit, the item holds nothing (read %s)" % r2b.get("decision"))
         r3, _ = res(state(spent), {"FIX_ME": {"sat": 0, "ends": ends(n)}}, items=({"id": "FIX_ME", "needs": "offline"},))
         ok(r3.get("decision") == "fixer_spent" and not r3.get("pilot"),
            "an item that needs no live game never goes to a sitting (read %s)" % r3.get("decision"))

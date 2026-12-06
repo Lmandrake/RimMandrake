@@ -57,6 +57,34 @@ def t_game_only_road_back_takes_the_exit():
             and "autogameonly" in A.ACTS and "autogameonly" in MD.NO_SLOT_AUT), row
 
 
+def t_a_record_not_sent_from_stage6_takes_no_exit():
+    """RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_TEN: Pyrelands' road back of 0.2.0 visit 1 (opened 3:29 PM
+    PST 2026-11-29, its game-only item still open) outlived the version; 0.3.0 came to offline_build from preflight, and
+    the tick took the game-only exit that the move's `game_only` clause refuses on a record with no move from in_game
+    (RuntimeError ... refused: ["game_only"], 2026-12-06). Such game-only items hold nothing: no exit, the stage runs."""
+    s = {"road_back": {"caused_by": ROUTE}}
+    row = {"mod": PILOT, "stage": "offline_build"}
+    seen = []
+    ret = A._road_back(s, row, lambda ids: ALL_LIVE, 100, ver=VER, version_bugs=lambda m, v: [],
+                       from_game=lambda m: seen.append(m) or False)
+    s2, row2 = {"road_back": {"caused_by": ROUTE}}, {"mod": PILOT, "stage": "offline_build"}
+    A._road_back(s2, row2, lambda ids: ALL_LIVE, 100, ver=VER, version_bugs=lambda m, v: [],
+                 from_game=lambda m: None)      # the record cannot be read: no exit on a guess
+    s3, row3 = {"road_back": {"caused_by": ROUTE}}, {"mod": PILOT, "stage": "offline_build"}
+    A._road_back(s3, row3, lambda ids: ALL_LIVE, 100, ver=VER, version_bugs=lambda m, v: [],
+                 from_game=lambda m: True)
+    # the reader and the move's clause read one rule: a move from in_game on the current record
+    six = {"moves": [{"from": "in_game", "to": "offline_build"}]}
+    pre = {"moves": [{"from": "0.2.0 at passed", "to": "preflight"}, {"from": "preflight", "to": "offline_build"}]}
+    good = (ret is False and seen == [PILOT] and row.get("aut") != "autogameonly"
+            and row.get("decision") != "autogameonly" and row.get("game_only_items") == [LIVE_A, LIVE_B]
+            and row2.get("aut") != "autogameonly" and row2.get("game_only_items") == [LIVE_A, LIVE_B]
+            and row3.get("aut") == "autogameonly"
+            and M.came_from_stage6(six) is True and M.came_from_stage6(pre) is False
+            and M.came_from_stage6(None) is None)
+    return good, {"row": row, "row2": row2, "row3": row3, "seen": seen}
+
+
 def t_version_bug_goes_before_the_exit():
     row, _ = road_back(ALL_LIVE, bugs=[{"id": BUG_V, "needs": "offline"}])
     brief = A.fixer_brief(BUG_V, PILOT, 15, row.get("fix_for"))
@@ -300,7 +328,8 @@ def t_the_offline_holder_run_drives_its_named_game():
 
 
 def main():
-    tests = [t_game_only_road_back_takes_the_exit, t_version_bug_goes_before_the_exit,
+    tests = [t_game_only_road_back_takes_the_exit, t_a_record_not_sent_from_stage6_takes_no_exit,
+             t_version_bug_goes_before_the_exit,
              t_spent_version_bug_holds_the_exit, t_unreadable_version_bugs_take_no_exit,
              t_version_bugs_read_by_title_kind_and_needs, t_act_advances_and_lands, t_a_file_git_ignores_is_never_landed,
              t_unlanded_act_puts_files_back,

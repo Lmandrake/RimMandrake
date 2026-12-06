@@ -1038,7 +1038,8 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
                 _road_back(s, row, open_items, now, moved=True, endings=endings, cfg=cfg, ver=ver,
                            version_bugs=vbugs, paused_items=lambda ids: M.paused_scene_items(root, row["mod"], ids),
                            runs_of=fx.get("ticket_runs", ticket_runs),
-                           cannot_start=fx.get("cannot_start") or cannot_start_reader(now)):
+                           cannot_start=fx.get("cannot_start") or cannot_start_reader(now),
+                           from_game=fx.get("from_game") or (lambda m: M.came_from_stage6(M.load(root, m)))):
             # RIMMANDRAKE_RUN_ROAD_BACK_FIXERS_SAME_STAGE_SKIPPED_THEM: the road back's items get their fixers before
             # the next cycle or visit launches (a blind_challenge -> blind_challenge road back launched at once)
             launches = [m for m in launches if m != mod]
@@ -1053,6 +1054,7 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
                    fx_walk_owed=fx.get("walk_owed"), fx_walk_game=fx.get("walk_game"),
                    fx_signed=fx.get("coverage_signed"), fx_ticket_runs=fx.get("ticket_runs", ticket_runs),
                    fx_cannot_start=fx.get("cannot_start") or cannot_start_reader(now), fx_walk_prep=fx.get("walk_prep"),
+                   fx_from_game=fx.get("from_game"),
                    fx_cards=fx.get("cards_states"), fx_plan=fx.get("live_plan"))
             if row.get("decision") == "designer_blocked":
                 # a Designer blocked on a filed fix item (a pipeline defect) gets that item's one fixer run; the mod
@@ -1488,7 +1490,7 @@ def _walk_prep(s, row, cfg, reader):
 
 
 def _road_back(s, row, open_items, now=None, moved=False, endings=None, cfg=None, ver=None, version_bugs=None,
-               paused_items=None, runs_of=None, cannot_start=None):
+               paused_items=None, runs_of=None, cannot_start=None, from_game=None):
     """-> True when the mod's open road back decides the row: a fixer on its next open item, fixers spent, or an
     unreadable ledger. Keyed on the road back being open, never on a stage change: blind_challenge -> blind_challenge
     is the road back ROADS_BACK draws for a blind cycle, so the stage never changes.
@@ -1507,7 +1509,12 @@ def _road_back(s, row, open_items, now=None, moved=False, endings=None, cfg=None
     an item gets no fixer and holds nothing: with no other item left to work the row keeps the stage's own decision
     (the owed visit) and names them in cannot_start_items; the road back stays open (RIMMANDRAKE_REPAIR_VISIT_FIRST_
     FIXER_RAN_BEFORE_OWED_VISIT: at 2:05 PM PST 2026-11-28 the tick ran a holder on an owed reading of visit 14 in
-    place of visit 14)."""
+    place of visit 14).
+    from_game: fn(mod) -> M.came_from_stage6 of its record (True, False, or None when it cannot be read); None reads
+    True (the readers the selftests fake). The game-only exit goes back to Stage 6 only on a record that came here from
+    Stage 6, as the move's `game_only` clause requires; on any other answer the game-only items hold nothing and the
+    stage runs (RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_TEN: a road back of Pyrelands 0.2.0 outlived the
+    version, and the exit was refused `game_only` on 0.3.0, which came to offline_build from preflight)."""
     rb = s.get("road_back")
     if not rb:
         return False
@@ -1529,6 +1536,12 @@ def _road_back(s, row, open_items, now=None, moved=False, endings=None, cfg=None
             # the certificate): a DISPATCH game-only exit there is refused every time, so the game-only items hold
             # nothing here; the blind cycle runs and its steward advances (Pyrelands' cycle 5 was replaced by that
             # refused act, RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_FIVE)
+            row["game_only_items"] = [x["id"] for x in game]
+            return False
+        if not work and from_game is not None and from_game(row.get("mod")) is not True:
+            # no move from in_game on this record (a road back that outlived its version, or a record that cannot be
+            # read): the move's `game_only` clause refuses the exit every time, so the game-only items hold nothing
+            # here and the stage's own decision runs; they are Stage 6 work when the version gets there
             row["game_only_items"] = [x["id"] for x in game]
             return False
         if not work:
@@ -1733,7 +1746,8 @@ def _fix_chain_ended(f):
 
 def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=designer_unit, fx_dchain=None, now=None,
            fx_evidence=None, fx_exam=None, endings=None, fx_version_bugs=None, fx_walk_owed=None, fx_walk_game=None,
-           fx_signed=None, fx_ticket_runs=None, fx_cannot_start=None, fx_walk_prep=None, fx_cards=None, fx_plan=None):
+           fx_signed=None, fx_ticket_runs=None, fx_cannot_start=None, fx_walk_prep=None, fx_cards=None, fx_plan=None,
+           fx_from_game=None):
     mod, dec, stage = row["mod"], row.get("decision"), row.get("stage")
     if stage == "passed":
         row.update(decision="rested", why=RESTED)
@@ -1794,7 +1808,9 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
     if stage in ROAD_BACK_STAGES and _road_back(s, row, open_items, now, endings=endings, cfg=cfg, ver=ver,
                                                 version_bugs=fx_version_bugs,
                                                 paused_items=lambda ids: M.paused_scene_items(root, mod, ids),
-                                                runs_of=fx_ticket_runs, cannot_start=fx_cannot_start):
+                                                runs_of=fx_ticket_runs, cannot_start=fx_cannot_start,
+                                                from_game=fx_from_game or (
+                                                    lambda m: M.came_from_stage6(M.load(root, m)))):
         return
     if row.get("road_back_closed") and dec == "stopped":
         s.pop("stopped", None)

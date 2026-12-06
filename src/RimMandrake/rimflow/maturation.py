@@ -135,6 +135,16 @@ OFFLINE_STAGES = ("intake", "designer", "preflight", "offline_build", "blind_cha
 LIVE_NEEDS = ("game-up", "bridge")      # the model.NEEDS windows only a live game opens
 
 
+def came_from_stage6(rec):
+    """-> True when the stage record holds a move from in_game (this version's record: a road back from Stage 6 brought
+    it to an offline stage), False when it holds none, None when there is no record to read. The `game_only` clause of
+    a move and the tick's game-only exit read this one rule (RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_TEN:
+    a road back of Pyrelands 0.2.0 outlived the version, and the tick took the exit on 0.3.0, refused every tick)."""
+    if not isinstance(rec, dict):
+        return None
+    return any(isinstance(m, dict) and m.get("from") == "in_game" for m in rec.get("moves") or [])
+
+
 def game_takeable(stage):
     """True only at in-game acceptance (Stage 6): the one stage whose runs get the live holder brief for game-only items.
     The Stage 3 builder takes a free game only for the live pass of a landed live plan (LIVE_IN_RUN_RULE); a fixer runs
@@ -1095,7 +1105,7 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
         need, ended = ledger_needs(root, ids), ledger_ended(root, ids)
         offline = [i for i in ids if need.get(i) not in LIVE_NEEDS]
         shut = [i for i in ids if i in ended]
-        was6 = any(m.get("from") == "in_game" for m in rec.get("moves") or [])
+        was6 = came_from_stage6(rec) is True
         # every open sibling (same caused_by) is named: an offline item of the same road back keeps the record here
         unnamed = [x["id"] for x in ledger_items_caused_by(root, sorted(set(ledger_caused_by(root, ids).values())))
                    if x["id"] not in ids]

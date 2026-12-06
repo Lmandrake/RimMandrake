@@ -33,6 +33,10 @@ is a separate page. Each promise has a test of its name in `src/RimMandrake/rimf
 - **game-only-road-back-takes-the-exit.** With no open version Problem, the row is the act `autogameonly` (`aut` and
   `decision`), with `game_only_items` the open ids, a steward key `<ver>|<stage>|game_only|...`, no `fix_item` and no
   Needs Conductor line. The act is in `ACTS` and in `NO_SLOT_AUT`, so it takes no run slot.
+- **a-record-not-sent-from-stage6-takes-no-exit.** The exit is taken only when the record holds a move from `in_game`
+  (`M.came_from_stage6`, the rule the move's `game_only` clause reads too). On a record that holds none (a road back that
+  outlived its version: Pyrelands 0.3.0 came to `offline_build` from preflight under a 0.2.0 road back) or that cannot be
+  read, the game-only items hold nothing: the row names them in `game_only_items`, takes no act, and the stage runs.
 - **version-bug-goes-before-the-exit.** With an open version Problem, the row is a `fixer` on it with `fix_for` set to
   `version`, and no exit is taken. Its brief is the version-Problem brief: it is never told to drop the item, and it never
   takes the bridge.
