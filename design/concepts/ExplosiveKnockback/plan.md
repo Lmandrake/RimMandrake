@@ -3,7 +3,7 @@
 Tree `design/concepts/ExplosiveKnockback/tree.json`, sheet `sheet.md`, scenes `scenes.json`, floor `floor.json`,
 record `record.json`. The throw of people, the pit side and the proof scenes are built; this plan is what his card
 answers of 2026-11-11 (record `d_c_*`, OWNER:1794468835221748501 .. 1794468874358971350) change, and the proofs owed.
-Each step is one rimflow item, built by Relentless from the tree; none needs worldgen and none live-tests a flyer.
+Each step is one rimflow item, built by the Maturation Pipeline from the tree; none needs worldgen and none live-tests a flyer.
 
 ## Owed builds
 
@@ -102,3 +102,8 @@ Each step is one rimflow item, built by Relentless from the tree; none needs wor
   - The look of the show (flecks, camera, paint, soot), which the art judge reads.
   - Frame time.
   - The live scenes in `scenes.json` decide each of these.
+
+0.3.0 (2026-12-06): **no new simulation.** 0.3.0 removes blast smoke and soot (moving both to Ignition 0.2.0) and saves
+`landingImpactFactor` across mid-flight reloads. The save round trip of `landingImpactFactor` and the show-plan check
+(no smoke or soot parts) join the existing offline suites (`T_KERNEL`, `T_BLAST_SHOW_OFFLINE`). One live blast with
+Ignition, one without, and one mid-flight reload decide the handoff and landing impact live.

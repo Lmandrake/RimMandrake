@@ -1,41 +1,58 @@
-# Explosive Knockback 0.3.0 scope proposal
+# Explosive Knockback 0.3.0 scope
 
-**His answer (about 9:53 PM PST 2026-11-30, ledger `OWNER:1796104415515303327`):** after his words on Pyrelands (*"most
-of what the next wave was going to be was about fire and wind, and that all seems like it belongs in Ignition now"*) he
-said: *"Similar for Explosive Knockback needs Ignition too."* Explosive Knockback 0.3.0 is not opened. **His 2026-12-01
-rulings (`HIS-2` and `HIS-4`) settled the split:** Explosive Knockback keeps what it has (its blast show, its throws,
-and its planned air wave `RM_KnockbackWhoosh`) and tells Ignition when a blast happens; Ignition owns soot (*"2)
-Ignition owns soot, explosive knockback uses it if it's loaded or ignores it (doesn't have it) if not"*), blast smoke,
-lingering effects in the air, and lighting what can burn after a hot explosion washes past (*"4) Explosive Knockback
-keeps what it has, but anything about smoke or lingering effects in the air go to Ignition (as well as lighting things
-on fire after a hot explosion washes past, unlike now)"*). The non-Ignition entries of this page stay on the next-version
-list of Explosive Knockback (`design/pre_design_concepts/ignition.md`).
+**Your answer (card, about 11:35 PM PST 2026-12-05, ledger `OWNER:1796542557322476758`).** Question: "When should the
+air wave be built?" You picked **Handoff now, wave next**. Its description, word for word:
+
+> Why: Knockback is the smallest handoff and the first real mod on Ignition. 0.3.0: soot and smoke move out, a reload no
+> longer loses a landing bruise, test hooks go in. The wave is 0.4.0, built once on Ignition's signal. Costs: the wave
+> waits, likely weeks. Recommended: the wave is not built twice.
+
+Your earlier rulings that this version carries out (2026-12-01, `HIS-2` and `HIS-4`): *"2) Ignition owns soot, explosive
+knockback uses it if it's loaded or ignores it (doesn't have it) if not"* and *"4) Explosive Knockback keeps what it
+has, but anything about smoke or lingering effects in the air go to Ignition (as well as lighting things on fire after a
+hot explosion washes past, unlike now)"*.
+
+Explosive Knockback 0.3.0 is open and its bars are locked on this answer ([VERSION.json](../VERSION.json)). The air wave
+is not in it: its blocks, your words on it, its proposed bars and its pictures are on the
+[next-version list](README.md) as input for 0.4.0.
 
 ## Your decisions
 
-- **Should the wave from a large fire be the reason to open this version?**
+Nothing on this page waits for you.
 
-  **Recommend yes.** Players can see the push reach past the fire. The cost is a new throw system and a live look.
-- **Should a large gas cloud throw people as far as a liquid fire can?**
+## What I decided for you (each is logged; say so if one is wrong)
 
-  **Recommend yes, with reach set by the fuel.** Gas clouds gain the same visible wave. The cost is a stronger push than today's clump shove.
-- **Should the wave bend through an open doorway?**
+- **Explosive Knockback 0.3.0 builds when part one of Ignition 0.2.0 has green offline tests on main.** It does not wait
+  for the rest of Ignition 0.2.0 or for your walk of Ignition. The three versions (Ignition 0.2.0, this one, Pyrelands
+  0.3.0) go to one joint walk. (The Conductor's design decision.)
+- **The reach into the Cauldron's gas by name stays in 0.3.0.** The handoff plan said to remove it now. The Cauldron is
+  held, and it cannot yet tell Ignition that its gas flashed. If Explosive Knockback stopped reading the Cauldron
+  today, a burning gas cloud would throw nobody, and passed bars need that throw. The reach goes in 0.4.0, with
+  the wave, when the gas flash comes through Ignition's signal.
+- **Explosive Knockback does not require Ignition.** By your ruling it has no soot and no smoke without it. The flash,
+  the fireball, the shake, the air ripple, the scars and every throw stay its own on any mod list.
 
-  **Recommend yes.** Players can shelter behind closed doors and walls. The cost is checking where air can pass.
-- **Should the wave have its own strength setting?**
+## The version
 
-  **Recommend yes.** Players can tune the air push independently of flame blasts. The cost is another setting to explain.
-- **Should the version wait until FlowWorks can report the cells that catch?**
+- With Ignition loaded, a blast shows one smoke and one soot, Ignition's. Today it shows two of each (measured
+  2026-12-05).
+- With Ignition absent, a blast still flashes, shakes, scars and throws. It leaves no smoke and no soot, and logs no
+  error.
+- A pawn saved in mid-flight lands with the same impact after a reload as in uninterrupted play.
+- The mod gains the shared test hooks, so a blast scene can be reset and read between runs.
 
-  **Recommend yes.** Players get the moat and gas wave together. The cost is coordinating the two mods.
+## The handoff: smoke and soot leave
 
-## Recommended version
+Explosive Knockback's own blast smoke and its soot on walls, floors and pawns are removed. Three passed bars go to
+Ignition 0.2.0 with their tests: `blast_show_smoke`, `blast_show_soot_on_things` and `blast_show_soot_on_pawns`
+([Ignition 0.2.0 scope](../../../Ignition/version/next_version/scope_proposal_0.2.0.md)). Explosive Knockback needs no
+call into Ignition for them: Ignition hears every explosion itself and lays the smoke and the soot. The three Mod
+Settings switches for smoke and for soot (`Smoke`, `Soot on things`, `Soot on pawns`) leave Explosive Knockback's
+screen, and its duration slider covers scars alone; Ignition has its own switches.
 
-- A broad fire sends a visible wave past its burning edge. The wave pushes people and goods away from the nearby fire.
-- Open doors let the wave through with less force. Closed rooms give shelter.
-- Mod Settings lets players turn off the wave. Reloading a pawn in flight preserves the landing's impact.
-
-Proposal for owner review. The pass record confirms the baseline. [Current version](../VERSION.json) · [Pass](../passes/0.2.0.json) · [Vision](../vision.md) · [Review rule](../../../../RimMandrake/standing_rulings.md#mod-design-versions-use-semantic-versioning--owner-2026-11-13)
+**Size.** Small. Code and defs are removed, and the settings screen loses three switches. **Needs.** Part one of Ignition
+0.2.0 (soot on built things and on pawns is new there). **Check.** The same blast on the joint list with Ignition, and
+on Explosive Knockback's own list without it.
 
 ## Problems
 
@@ -45,34 +62,74 @@ A pawn lands without bruising anyone when its throw has impact damage set to non
 
 **Size.** Small. Save the value with the flight and check the landing. **Needs.** Explosive Knockback and RimWorld save and load. The existing impact test supplies a projectile set to do no impact damage. [Test table](../test_table.md)
 
-- **IN** Preserve landing impact through save and load (`RIMMANDRAKE_SAVE_KNOCKBACK_LANDING_IMPACT_FACTOR_ACROSS_RELOAD`). The current save code still loses it. [Polish](../polish.md#L38) · [Map state](../../../../../src/RimMandrake/ExplosiveKnockback/Source/RM_MapComponent_Knockback.cs#L215) · [Landing](../../../../../src/RimMandrake/ExplosiveKnockback/Source/RM_PawnFlyerPatches.cs#L274)
+- **IN** Preserve landing impact through save and load (`RIMMANDRAKE_SAVE_KNOCKBACK_LANDING_IMPACT_FACTOR_ACROSS_RELOAD`). The current save code still loses it. [Polish](../polish.md#L36) · [Map state](../../../../../src/RimMandrake/ExplosiveKnockback/Source/RM_MapComponent_Knockback.cs#L215) · [Landing](../../../../../src/RimMandrake/ExplosiveKnockback/Source/RM_PawnFlyerPatches.cs#L274)
 
-## Divergent changes
+## Work that adds no bar
 
-### A wave of air from a large fire
+### Polish for craters and scars (smoke and soot move to Ignition)
 
-A moat or gas cloud that catches together sends out a wave. The wave is the **whoosh**, a push of moving air. It follows the shape of the fire. A pawn inside a ring flies away from the near bank, toward the middle. Where equal pushes meet, the pawn jolts in place.
+A crater could lose the bright specks baked into its picture. Scorches could read as burns on stone. Under his 2026-12-01 rulings (`HIS-2` and `HIS-4`), blast smoke and soot (on buildings, floors and pawns) belong to Ignition and move there at Explosive Knockback's next version, so smoke and soot art polish belong to Ignition rather than Explosive Knockback.
 
-A wider fire of the same fuel reaches farther. The wave bends through open doors and gaps and weakens along the way. Closed doors, walls and tight diagonal corners stop it. The wave pushes without dealing damage. Usual landing impacts still apply. A shield belt can stop a damaging blast. The air push spends none of its charge.
+**Size.** Medium. Several pictures would need paint and a new in-game look. **Needs.** Existing Explosive Knockback art. The art judge kept the shipped look.
 
-Gas still bursts clump by clump. A lone clump keeps its gentle shove. Liquid fuel keeps its own fire and blast damage. Standard blasts keep their existing throws. The wave and its own bursts share a throw decision for each pawn or good. The stronger eligible throw wins. A save during a wave keeps pending throws. Fuel running out ends the source of the wave. Explosive Knockback tells Ignition when a blast or wave happens; Ignition owns smoke, lingering air effects, and lighting what can burn after a hot explosion washes past (owner 2026-12-01, `HIS-4`). A map with no active wave gains no extra cell scans or chores.
+- **LATER** Touch up the old blast art. Keep this version's art time for the wave that shows reach. [Polish](../polish.md#L31) · [Art verdict](../art/blast_show_art_verdict_2026-11-24.json)
 
-**Size.** Large. This adds a timed push through open air, links it to existing throws, and gives it a visible edge.
+### Repeatable blast scenes
 
-**Needs.** FlowWorks reports where and when chemfuel or astrofuel catches, with the fuel at each cell. The current FlowWorks notices report a location and a count. Explosive Knockback owns the shared rules. FlowWorks declares its fuel sources and reports the cells when both mods are present. The Cauldron supplies vent gas through the existing ignition hook. Gas works with FlowWorks absent. FlowWorks keeps its own fire when Explosive Knockback is absent. [Fuel notices](../../../../../src/RimMandrake/FlowWorks/Source/RM_LiquidFire.cs#L1671) · [Whoosh study](../../../../specs/2026-11-27-knockback-big-blast-whoosh/design.md) · [Cross-mod rule](../../../../RimMandrake/standing_rulings.md#a-need-that-crosses-two-mods-the-acting-mod-owns-the-contract-the-items-mod-declares--owner-2026-11-29)
+Players see the same storeroom and blast. Tests gain a way to clear scene state, check that it cleared, and read which throw path ran.
 
-His words on the wave:
+**Size.** Medium. The release build needs the shared hooks, a list of state to reset, and proof that reset works. **Needs.** The shared Bridge scene library and its test hooks. The storeroom scene uses FlowWorks pits. The scene already uses the library. The mod's project still lacks the shared test hooks.
 
-> "The "blowback" range of setting a whole moat of chemfuel on fire should be bigger than the squares of the moat itself (expanding air) similar to igniting gas vapors in the air. So that's a new ticket for Explosive Knockback: what happens when something bigger than 1 square blows up? Let's make sure it has a REALLY big range of "whoosh" knocking things back (needs some design work to well define this)."
+- **IN** Add reset, state check and trace hooks to the release build (`RIMMANDRAKE_BUILD_MOD_TRACE_AND_RESET_HOOKS_BY_REFLECTION`). Prove a dirty scene resets cleanly, starting at the storeroom pit. [Backlog](README.md#L29) · [Shared hooks](../../../../specs/2026-11-23-bridge-v2-mod-hooks/boundary.md)
+- **IN** Remove the scene runner's stale comment when its source changes. The scene runner already ran live. [Polish](../polish.md#L40)
+- **LATER** Add SteveDesktop routes for save-in-air and frame checks (`RIMMANDRAKE_DECIDE_KNOCKBACK_FRAME_ROW_HIS_CARD_SET_IT`). Both checks already passed through local live routes. [Polish](../polish.md#L31) · [Visit results](../in_game/visit_3/SUMMARY.md)
 
-- **IN** Build the wave (`RIMMANDRAKE_DESIGN_KNOCKBACK_WHOOSH_FOR_BLASTS_OVER_ONE_CELL`). It gives a large fire reach beyond the fire's edge. [Backlog](README.md#L42)
-- **IN** Use the whoosh draft for the wave's shape, shelter, throw and timing. The draft gives the owner choices above and a cheap test plan. [Backlog](README.md#L48)
+The ledger also has a proposed item for pit tests that leave settings changed (`RIMMANDRAKE_RESTORE_FLOWWORKS_PIT_PROOF_SETTINGS_FOUR_NEW_LEAKS`). Its code and test scripts belong to FlowWorks. The shared check lists those leaks as known. **Recommendation.** DROPPED from this scope. [Shared check](../../../../../src/RimMandrake/Utils/proof_restore_check.py#L61)
 
-### The look and sound of the wave
+### Throw settings and the rebound check
 
-Bent air and dust show where the push is now. The wave ends where the push ends. The player hears a shared blast cue as the wave starts. The existing flash and fire still show where the fuel catches.
+Players gain the settings below. The supporting tests check the settings that reach the throw planner and tell poor staging from a bad rebound.
 
-**Size.** Medium, within the wave block. The front must match the push on screen and share its sound and shake across the burning area. **Needs.** Explosive Knockback's blast art and an existing RimWorld blast sound for the first look. **Recommendation.** IN with the wave. Its visible edge helps players read the push. [Whoosh study](../../../../specs/2026-11-27-knockback-big-blast-whoosh/design.md#6-the-look-and-the-sound-of-the-shockwave)
+**Size.** Small. Extend the settings check and correct the label on an existing scene outcome. **Needs.** Explosive Knockback tests.
+
+- **IN** Check `Rules()` against the settings it carries (`RIMMANDRAKE_CHECK_KNOCKBACK_RULES_MAPPING_OFFLINE_LIKE_KERNEL`). The current sweep can miss a hard-coded rebound setting.
+- **IN** Class a rebound scene with an unlaid test as invalid. The rebound ruling is settled and the script still calls missing staging a failure (`RIMMANDRAKE_RULE_REBOUND_NEAR_WALL_OUTFLIES_FIRST_LEG`). [Polish](../polish.md#L44)
+- **DROPPED** Calculate the distance left without trusting the flyer (`RIMMANDRAKE_CROSSCHECK_KNOCKBACK_REBOUND_LEFT_FLYER_GRADES_ITSELF`). The scene now derives it from the planned and flown distances. [Polish](../polish.md#L35)
+- **DROPPED** Restore the old blind test path (`RIMMANDRAKE_AUTOBUILD_EXPLOSIVEKNOCKBACK_FOURTEEN_BARS_LEFT`). The test already points to the archive and the table records a pass. [Polish](../polish.md#L30) · [Test table](../test_table.json)
+- **DROPPED** Retake the old Cold Reader exam (`RIMMANDRAKE_RETAKE_KNOCKBACK_EXAM_NO_SCENARIO_READS_LEAF`). The exam already passed after the wording change. [Polish](../polish.md#L15) · [Bar history](../bars.md)
+- **DROPPED** Prove shake decay (`RIMMANDRAKE_TEST_JOLT_DECAY_DOC_PROMISES_UNTESTED`). The old note names a comment and gives no player defect or bar. [Polish](../polish.md#L14)
+- **DROPPED** Expand the fire switch to unknown damage types (`RIMMANDRAKE_NOTE_KNOCKBACK_FIRE_SWITCH_MISSES_UNPATCHED_FIRE`). The code still has that limit and the entry names no affected source. [Polish](../polish.md#L17)
+
+### Walk signs and retired checks
+
+Players reading the walk sign see what the scene shows. The retired raid checks and the haul verdict add no work here.
+
+**Size.** Small. Edit the sign when copying the walk script. **Needs.** The next local walk save.
+
+- **IN** Say that the blast kills and throws pawns. The old sign gives a fixed count that the walk did not match. [Polish](../polish.md#L48)
+- **DROPPED** Count throws when a vanilla shelf breaks in the raid scene. Save-in-air and frame checks replaced that run. [Polish](../polish.md#L19)
+- **DROPPED** Check the spread order in the raid scene. The clump check belongs in the dedicated gas scene. [Polish](../polish.md#L20)
+- **DROPPED** Reopen the old polish bundle (`RIMMANDRAKE_REWORD_KNOCKBACK_REBOUND_LEAF_THEN_RETAKE_WHOLE_EXAM`). This line records work judged for the passed version. [Polish](../polish.md#L27)
+- **DROPPED** Reopen the prior out-of-scope check bundle. The notes already set aside the shake, fire type and raid checks. [Polish](../polish.md#L28)
+- **DROPPED** Restore the Outer Rim weapon check. Your ruling cut the check. [Polish](../polish.md#L29)
+- **DROPPED** Keep testing for the same haul (`RIMMANDRAKE_REVERT_KNOCKBACK_HAUL_WALKBACK_HE_LIKES_THE_SCATTER`). The verdict already checks for work after landing and stun. [Polish](../polish.md#L50)
+- **DROPPED** Rework haul memory (`RIMMANDRAKE_CLEAR_KNOCKBACK_HAUL_MEMORY_STATIC_OUTLIVES_GAME`). The static remains, and ordinary landing clears its entry. The note gives no play failure. [Polish](../polish.md#L11) · [Haul code](../../../../../src/RimMandrake/ExplosiveKnockback/Source/RM_PawnFlyerPatches.cs#L162)
+
+Your words on the polish list and the retired checks:
+
+> "Include all polish items too, but judge each of them first as relevant or not (or card me if you don't want the responsibility)"
+
+> "Drop one gas check."
+
+> "Drop No check throws thing... we will own all our own weapons."
+
+### The open hunt for goods that seem to disappear
+
+The home list returned no open tickets under `mod:ExplosiveKnockback`. The separate hunt remains open (`RIMMANDRAKE_HUNT_KNOCKBACK_GOOD_UNMOVED_LONG_BATCH_THREE_SIGHTINGS`). Proof logs showed a colonist from the test save hauling the staged goods. The staging fix forbids those goods and leaves haul targets available. The fixed batches saw no repeat haul. A stack merge on the fixed build still needs a staging check. The hunt ruled out settings leaking between scenes.
+
+**Size.** Small to carry the logging into a visit. **Needs.** A live proof build and a long batch from a regular visit. **IN.** Follow the existing hunt. Read the goods' holder, stack count and landing when a new sighting occurs. The hunt adds no bar. The current evidence supports opening the scope without a separate hunt run. Check the passed visit against the ledger's closure condition. [Hunt ledger](../../../../../infrastructure/state/ledger/events/BENCH.jsonl) · [Hunt result](../in_game/road_back_2026-11-25/evidence/hunt_batches_2026-11-26/HUNT_STEP.md) · [Pass](../passes/0.2.0.json)
+
+## Entries already built or dropped
 
 ### Throws and blast effects already in play
 
@@ -110,104 +167,47 @@ His words on hauling:
 
 > "I don't read this as a fault. A colonist hauling something loses the haul... it flies out of their hand and lands awhile later. Sounds great! what's the problem?"
 
-## Work that adds no bar
-
-### Polish for craters and scars (smoke and soot move to Ignition)
-
-A crater could lose the bright specks baked into its picture. Scorches could read as burns on stone. Under his 2026-12-01 rulings (`HIS-2` and `HIS-4`), blast smoke and soot (on buildings, floors and pawns) belong to Ignition and move there at Explosive Knockback's next version, so smoke and soot art polish belong to Ignition rather than Explosive Knockback.
-
-**Size.** Medium. Several pictures would need paint and a new in-game look. **Needs.** Existing Explosive Knockback art. The art judge kept the shipped look.
-
-- **LATER** Touch up the old blast art. Keep this version's art time for the wave that shows reach. [Polish](../polish.md#L31) · [Art verdict](../art/blast_show_art_verdict_2026-11-24.json)
-
-### Repeatable blast scenes
-
-Players see the same storeroom and blast. Tests gain a way to clear scene state, check that it cleared, and read which throw path ran.
-
-**Size.** Medium. The release build needs the shared hooks, a list of state to reset, and proof that reset works. **Needs.** The shared Bridge scene library and its test hooks. The storeroom scene uses FlowWorks pits. The scene already uses the library. The mod's project still lacks the shared test hooks.
-
-- **IN** Add reset, state check and trace hooks to the release build (`RIMMANDRAKE_BUILD_MOD_TRACE_AND_RESET_HOOKS_BY_REFLECTION`). Prove a dirty scene resets cleanly, starting at the storeroom pit. [Backlog](README.md#L29) · [Shared hooks](../../../../specs/2026-11-23-bridge-v2-mod-hooks/boundary.md)
-- **IN** Remove the scene runner's stale comment when its source changes. The scene runner already ran live. [Polish](../polish.md#L42)
-- **LATER** Add SteveDesktop routes for save-in-air and frame checks (`RIMMANDRAKE_DECIDE_KNOCKBACK_FRAME_ROW_HIS_CARD_SET_IT`). Both checks already passed through local live routes. [Polish](../polish.md#L32) · [Visit results](../in_game/visit_3/SUMMARY.md)
-
-The ledger also has a proposed item for pit tests that leave settings changed (`RIMMANDRAKE_RESTORE_FLOWWORKS_PIT_PROOF_SETTINGS_FOUR_NEW_LEAKS`). Its code and test scripts belong to FlowWorks. The shared check lists those leaks as known. **Recommendation.** DROPPED from this scope. [Shared check](../../../../../src/RimMandrake/Utils/proof_restore_check.py#L61)
-
-### Throw settings and the rebound check
-
-Players gain the settings below. The supporting tests check the settings that reach the throw planner and tell poor staging from a bad rebound.
-
-**Size.** Small. Extend the settings check and correct the label on an existing scene outcome. **Needs.** Explosive Knockback tests.
-
-- **IN** Check `Rules()` against the settings it carries (`RIMMANDRAKE_CHECK_KNOCKBACK_RULES_MAPPING_OFFLINE_LIKE_KERNEL`). The current sweep can miss a hard-coded rebound setting. [Polish](../polish.md#L36)
-- **IN** Class a rebound scene with an unlaid test as invalid. The rebound ruling is settled and the script still calls missing staging a failure (`RIMMANDRAKE_RULE_REBOUND_NEAR_WALL_OUTFLIES_FIRST_LEG`). [Polish](../polish.md#L46)
-- **DROPPED** Calculate the distance left without trusting the flyer (`RIMMANDRAKE_CROSSCHECK_KNOCKBACK_REBOUND_LEFT_FLYER_GRADES_ITSELF`). The scene now derives it from the planned and flown distances. [Polish](../polish.md#L37)
-- **DROPPED** Restore the old blind test path (`RIMMANDRAKE_AUTOBUILD_EXPLOSIVEKNOCKBACK_FOURTEEN_BARS_LEFT`). The test already points to the archive and the table records a pass. [Polish](../polish.md#L30) · [Test table](../test_table.json)
-- **DROPPED** Retake the old Cold Reader exam (`RIMMANDRAKE_RETAKE_KNOCKBACK_EXAM_NO_SCENARIO_READS_LEAF`). The exam already passed after the wording change. [Polish](../polish.md#L15) · [Bar history](../bars.md)
-- **DROPPED** Prove shake decay (`RIMMANDRAKE_TEST_JOLT_DECAY_DOC_PROMISES_UNTESTED`). The old note names a comment and gives no player defect or bar. [Polish](../polish.md#L14)
-- **DROPPED** Expand the fire switch to unknown damage types (`RIMMANDRAKE_NOTE_KNOCKBACK_FIRE_SWITCH_MISSES_UNPATCHED_FIRE`). The code still has that limit and the entry names no affected source. [Polish](../polish.md#L17)
-
-### Walk signs and retired checks
-
-Players reading the walk sign see what the scene shows. The retired raid checks and the haul verdict add no work here.
-
-**Size.** Small. Edit the sign when copying the walk script. **Needs.** The next local walk save.
-
-- **IN** Say that the blast kills and throws pawns. The old sign gives a fixed count that the walk did not match. [Polish](../polish.md#L50)
-- **DROPPED** Count throws when a vanilla shelf breaks in the raid scene. Save-in-air and frame checks replaced that run. [Polish](../polish.md#L19)
-- **DROPPED** Check the spread order in the raid scene. The clump check belongs in the dedicated gas scene. [Polish](../polish.md#L20)
-- **DROPPED** Reopen the old polish bundle (`RIMMANDRAKE_REWORD_KNOCKBACK_REBOUND_LEAF_THEN_RETAKE_WHOLE_EXAM`). This line records work judged for the passed version. [Polish](../polish.md#L27)
-- **DROPPED** Reopen the prior out-of-scope check bundle. The notes already set aside the shake, fire type and raid checks. [Polish](../polish.md#L28)
-- **DROPPED** Restore the Outer Rim weapon check. Your ruling cut the check. [Polish](../polish.md#L29)
-- **DROPPED** Keep testing for the same haul (`RIMMANDRAKE_REVERT_KNOCKBACK_HAUL_WALKBACK_HE_LIKES_THE_SCATTER`). The verdict already checks for work after landing and stun. [Polish](../polish.md#L52)
-- **DROPPED** Rework haul memory (`RIMMANDRAKE_CLEAR_KNOCKBACK_HAUL_MEMORY_STATIC_OUTLIVES_GAME`). The static remains, and ordinary landing clears its entry. The note gives no play failure. [Polish](../polish.md#L11) · [Haul code](../../../../../src/RimMandrake/ExplosiveKnockback/Source/RM_PawnFlyerPatches.cs#L162)
-
-Your words on the polish list and the retired checks:
-
-> "Include all polish items too, but judge each of them first as relevant or not (or card me if you don't want the responsibility)"
-
-> "Drop one gas check."
-
-> "Drop No check throws thing... we will own all our own weapons."
-
-### The open hunt for goods that seem to disappear
-
-The home list returned no open tickets under `mod:ExplosiveKnockback`. The separate hunt remains open (`RIMMANDRAKE_HUNT_KNOCKBACK_GOOD_UNMOVED_LONG_BATCH_THREE_SIGHTINGS`). Proof logs showed a colonist from the test save hauling the staged goods. The staging fix forbids those goods and leaves haul targets available. The fixed batches saw no repeat haul. A stack merge on the fixed build still needs a staging check. The hunt ruled out settings leaking between scenes.
-
-**Size.** Small to carry the logging into a visit. **Needs.** A live proof build and a long batch from a regular visit. **Recommendation.** Follow the existing hunt. Read the goods' holder, stack count and landing when a new sighting occurs. The hunt adds no bar. The current evidence supports opening the scope without a separate hunt run. Check the passed visit against the ledger's closure condition. [Hunt ledger](../../../../../infrastructure/state/ledger/events/BENCH.jsonl) · [Hunt result](../in_game/road_back_2026-11-25/evidence/hunt_batches_2026-11-26/HUNT_STEP.md) · [Pass](../passes/0.2.0.json)
-
 ## Conversion and Mod Settings
 
-The conversion list has no Explosive Knockback row. The current planner already reads force, mass, obstacles, storage, shields and cell depth. The gas hook reads ignition. FlowWorks provides pits and hoses when present. The blast art reads damage, ground and weather. The wave adds burning fuel and a path through open air. Test each interaction where those conditions occur. [Conversion list](../../../../specs/2026-11-21-guiding-principles/conversion_list.md) · [Guiding principles](../../../../../GUIDING_PRINCIPLES.md) · [Bar history](../bars.md)
+The conversion list has no Explosive Knockback row: the mod already works by physical conditions (force, mass,
+obstacles, storage, shields, cell depth). Every switch of 0.2.0 stays except the three for smoke and for soot
+(`Smoke`, `Soot on things`, `Soot on pawns`), which go to Ignition with the effects; the duration slider covers scars
+alone. No new switch: this version adds no player-facing feature. The master switch and the
+plain switch for each major feature keep their defaults. With every switch off, vanilla fire and explosions play
+normally. [Current settings](../../../../../src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs#L260)
 
-Players get a default-on **Large fires push with a wave** switch. Keep the existing master switch and plain switches for the major features. These cover throws, flying goods, rebounds, storage, impact damage, gas, pits, shields and blast effects. The master switch stops the wave. The gas switch stops gas waves. The wave switch leaves ordinary throws on. Keep tuning under the switch it serves. Explain that the fire switch controls the default flame throw. Weapon overrides retain their own tuning. With every switch off, vanilla fire and explosions still play normally.
+## The bars
 
-**Size.** Small. The mod already uses physical conditions and already has a settings screen. **Needs.** The wave switch and a pass over the existing labels and defaults. **Recommendation.** IN. The conversion applies when the mod advances. [Current settings](../../../../../src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs#L260) · [Settings rule](../../../../RimMandrake/standing_rulings.md#every-mod-ships-superb-mod-settings--owner-2026-09-12)
+Two new bars. Three bars leave to Ignition. The other seventy bars of 0.2.0 stay.
 
-## The bars proposed
+- **Landing impact survives a reload** (`landing_impact_survives_reload`). A pawn thrown by a blast lands with the same
+  impact after a save and reload in mid-flight as it does in uninterrupted play.
+- **Smoke and soot are Ignition's** (`blast_smoke_and_soot_are_ignitions`). With Ignition loaded, a blast shows one
+  smoke and one soot. With Ignition absent, the blast still flashes, shakes, scars and throws, and leaves no smoke and
+  no soot.
 
-- When a large patch of fuel catches together, the wave throws pawns and loose goods beyond the burning edge.
-- A wider fire of the same fuel sends the wave farther.
-- Pawns fly away from the nearby fire. They jolt in place where balanced pushes meet.
-- The wave weakens through an open door. A sealed room shelters the pawns and goods inside.
-- Bent air and dust reach a pawn as it moves. The visible wave ends where the push ends.
-- The wave reads as a shared sound and shake. Pawns and goods move without repeated launches from its own bursts.
-- A large wave passes while the game keeps moving smoothly.
-- A wave continues after a reload and throws the pawns and goods it was about to reach.
-- Pawns land with the same impact after a mid-flight reload as they do in uninterrupted play.
-- The player can turn the wave off in Mod Settings and still see ordinary blasts and gas clumps.
-- The player can turn each major feature off. The game still plays normally with all features off.
+Changed words, same experience: `blast_show_scales_with_damage` no longer lists smoke and the reach of soot among the
+parts of the show, and `blast_show_switches_off_clean` no longer counts the smoke and soot switches.
 
-## Offline simulation
+| Bar | Its red-first check (named here, built by the builder) |
+| --- | --- |
+| `landing_impact_survives_reload` | Offline: a save round trip of the flight's impact value (red today: `landingImpactFactor` is not saved). Live: the save-in-air scene, a throw set to do no impact damage, reloaded in flight, with a pawn walked into the landing cell (red today: it bruises). |
+| `blast_smoke_and_soot_are_ignitions` | Offline: the show's plan holds no smoke and no soot part (red today). Live: `sc_blast_show` on the joint list with Ignition, and on the mod's own list; the readings of `doubled_effects.md` are the red (two smokes, two soots). |
 
-**Yes.** The wave has many shapes and timing cases. A live game is slow for the full range. Run the shipped planner against a fake map grid and clock. Cover ignition, joins, travel, launch, expiry and reload. Vary isolated cells, trenches, rings, pools, gas clouds and separate fires. Vary fuel from a weak flash to a large burning area. Place targets near, far, inside, behind walls and where waves meet. Vary open doors, diagonal gaps, easy-to-move goods, heavy pawns and switch states.
+## Offline simulation: yes or no, and why
 
-Check reach, direction, shelter, arrival, repeated launches and switch-off offline. Reuse the existing throw tests for mass, storage, pits and ordinary blasts. Check live that the real map reads the same air paths. Use a small staged moat for the visible push. Use a separate large-moat frame check with the wave off as the control. Use a small Cauldron gas scene with FlowWorks absent for that combination. Reload once during wave travel to see the pending throws. Save a pawn in flight and compare its actual landing before and after a reload. Those checks need RimWorld for fuel events, flight, save data, sound, pictures and frame time. Stage each claim with the smallest mod list it needs. A raid adds no evidence for these bars. [Whoosh study](../../../../specs/2026-11-27-knockback-big-blast-whoosh/design.md#9-each-bars-cheapest-test) · [Test table](../test_table.md)
+**No new simulation.** This version removes two effects and saves one more value. The shipped planner already runs
+offline against a fake map; the save round trip of the impact value joins those cases. One live blast with Ignition and
+one without decide the handoff, and one save in flight decides the landing: each is a cheap live look.
 
 ## Pictures to draw
 
-- Draw a curved strip of bent air with soft ends. Use the existing air ripple for the first in-game draft.
-- Draw low dust streaks that lift along the wave on bare soil and sand.
-- Draw loose snow and leaf wisps for the wave on snow and grass.
-- Draw a small ground puff for a pawn jolted where pushes meet.
+None. The smoke and soot pictures go to Ignition with the effects.
 
-Use transparent edges and RimWorld's painted look. Draw the pieces so they can follow a trench, a ring or an open doorway. These shapes give art a starting point before the bars lock. Use the same boundary for the art and the push. Bring the moat scene to the owner's early look for the wave and sound. [Whoosh art study](../../../../specs/2026-11-27-knockback-big-blast-whoosh/design.md#6-the-look-and-the-sound-of-the-shockwave)
+Early look: none. This version shows the player nothing new.
+
+## Not in this version
+
+- The air wave from a large fire, its look and sound, and its switch: 0.4.0 ([next-version list](README.md)).
+- The read of Ignition's flash signal, and the removal of the reach into the Cauldron's gas by name: 0.4.0, with the wave.
+- A burning thing thrown by a blast that lights what it lands on: on Ignition's next-version list.

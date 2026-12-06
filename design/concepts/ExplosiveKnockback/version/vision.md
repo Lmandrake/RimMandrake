@@ -39,3 +39,27 @@ mod."* (OWNER:1795565863812726726).
 
 The bars of the delta are the fourteen new rows of `../record.json` (`carried_thing_own_arc`, `collision_bruise_by_size`,
 the nine `blast_show_*` rows, `gas_shoves_pawn_on_pit_cover`, `no_impact_without_contact`, `rebound_goes_shorter`).
+
+
+## 0.3.0: the vision delta (MINOR, opened 2026-12-06 on his scope card OWNER:1796542557322476758)
+
+Opened on his card of about 11:35 PM PST 2026-12-05 ("Handoff now, wave next", `OWNER:1796542557322476758`), carrying
+out his 2026-12-01 rulings `HIS-2` and `HIS-4`. Builds as soon as part one of Ignition 0.2.0 has green offline tests on
+main, and goes with Ignition 0.2.0 and Pyrelands 0.3.0 to one joint walk.
+
+14. **Smoke and soot move to Ignition** (bars `blast_show_smoke`, `blast_show_soot_on_things` and
+    `blast_show_soot_on_pawns` leave to Ignition 0.2.0 with their tests; new bar `blast_smoke_and_soot_are_ignitions`).
+    Explosive Knockback keeps its flash, fireball, sparks, debris, ripple, craters, screen shake and every throw, and
+    does **not** require Ignition: with Ignition loaded a blast shows Ignition's smoke and soot once; with Ignition
+    absent it leaves no smoke and no soot and logs no error. Its three smoke/soot settings switches leave to Ignition
+    and its duration slider covers scars alone.
+15. **Landing impact survives a reload** (bar `landing_impact_survives_reload`): saving and reloading while a thrown
+    pawn is in mid-flight preserves `landingImpactFactor`, so a no-impact throw still lands without bruising anyone.
+16. **Work that adds no bar:** shared test hooks (`RMTestHooks.cs`, reset/digest/trace in RELEASE), `Rules()` settings
+    mapping check, rebound scene UNLAID classification, walk sign wording fix, removing the stale comment in
+    `RM_KnockbackScenes.cs`, and carrying the disappearing-goods hunt logging into a regular visit.
+17. **Kept until 0.4.0:** the reach into the Cauldron's gas by name (`RM_KnockbackCompat.cs`) stays in 0.3.0 because
+    the Cauldron is held and cannot yet publish gas flashes through Ignition. The expanding air wave (`RM_KnockbackWhoosh`)
+    and reading Ignition's flash signal wait for Explosive Knockback 0.4.0 (`next_version/README.md`).
+
+The bar count moves from 73 to 72 (70 kept from 0.2.0, 3 moved to Ignition 0.2.0, 2 new).
