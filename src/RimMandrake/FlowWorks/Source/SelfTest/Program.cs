@@ -2324,6 +2324,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             UnderLiquidSignChecks.Run(Case);   // FlowWorks 0.2.0 hidden_body_shows_still_sign: corpse still sign vs living sign under opaque liquid (UnderLiquidSignChecks.cs)
             RailingLayerChecks.Run(Case);      // FlowWorks 0.2.0 steel_bridge_pawn_planted: near/far railing layers, deck-edge foot, pawn offset, per-look cables (RailingLayerChecks.cs)
             WorksFootprintChecks.Run(Case);    // FlowWorks 0.2.0 works_on_approved_footprints: 4 works footprints, ports per rotation, Refurbished naming, EH-free scatter (WorksFootprintChecks.cs)
+            RainCollectChecks.Run(Case);       // FlowWorks 0.2.0 rain_fills_open_moat_and_tank: heavy/black rain fills open moats, cuts and tanks, roof blocks, fuel excluded (RainCollectChecks.cs)
             FloodReleaseChecks.Run(Case);      // CANAL_OVERFLOW step 1: Flood_FlowWorks' four accounting faults fixed (FloodReleaseChecks.cs)
             BlindCycle1Checks.Run(Case);       // FlowWorks 0.1.0 blind challenge cycle 1: cases where a decider stayed green over a broken behaviour (BlindCycle1Checks.cs)
             BlindCycle3Checks.Run(Case);       // FlowWorks 0.1.0 blind challenge cycle 3: cases where a decider stayed green over a planted fault (BlindCycle3Checks.cs)

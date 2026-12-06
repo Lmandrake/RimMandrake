@@ -36,6 +36,7 @@ namespace RimMandrake.FlowWorks.Sheet
 		// canal pays. Not behind sheetOverflowEnabled: wetting is not overflow. Off: no film, no drink, as in 0.1.0.
 		public static bool canalFilmEnabled = true;
 		public static bool pourSpreadEnabled = true;       // 0.2.0 pour_spreads_inspect_tells: paced pour bulge & per-liquid viscosity spread
+		public static bool rainCollectionEnabled = true;   // 0.2.0 rain_fills_open_moat_and_tank: heavy/black rain fills open moats, cuts, and tanks
 		public static float cropDrinkCmPerDay = 0.5f;      // a growing plant at full growth rate (FAO-56: reference ET0 is about 5 mm/day)
 
 		// all liquids (owner 2026-10-22: "Build for all flowworks liquids.")
@@ -94,6 +95,7 @@ namespace RimMandrake.FlowWorks.Sheet
 			Scribe_Values.Look(ref putsOutFireEnabled, "sheetPutsOutFire", true);
 			Scribe_Values.Look(ref canalFilmEnabled, "sheetCanalFilm", true);
 			Scribe_Values.Look(ref pourSpreadEnabled, "sheetPourSpread", true);
+			Scribe_Values.Look(ref rainCollectionEnabled, "rainCollectionEnabled", true);
 			Scribe_Values.Look(ref cropDrinkCmPerDay, "sheetCropDrinkCmPerDay", 0.5f);
 			Scribe_Values.Look(ref otherLiquidsSpillEnabled, "sheetOtherLiquidsSpill", true);
 			Scribe_Values.Look(ref fuelSpillsBurnEnabled, "sheetFuelSpillsBurn", true);
@@ -161,6 +163,8 @@ namespace RimMandrake.FlowWorks.Sheet
 				+ "Damp ground is not flooded: no wading, no drowning. Off: canals wet nothing.");
 			list.CheckboxLabeled("  Poured liquids bulge and spread over time at each liquid's own pace", ref pourSpreadEnabled,
 				"On: pouring a liquid starts as a bulge and spreads outward across pulses at that liquid's viscosity (water quick, tar slow). Off: pours flatten at once.");
+			list.CheckboxLabeled("  Heavy rain and black rain fill open moats, cuts and tanks", ref rainCollectionEnabled,
+				"On: heavy rain and black rain raise unroofed moats, cuts and open water/unset tanks up to capacity. Roofs block collection; tanks holding or set to other liquids take no rain. Off: rain does not fill tanks.");
 			cropDrinkCmPerDay = Mathf.Round(list.SliderLabeled("A growing plant drinks: " + cropDrinkCmPerDay.ToString("0.0") + " cm a day",
 				cropDrinkCmPerDay, 0f, 2f, 0.5f, "At full growth; a resting plant drinks nothing. Taken from damp ground or standing water.") * 10f) / 10f;
 			list.Label("Tuning (the defaults are the shipped game; loss rates are first guesses, to be tuned):");

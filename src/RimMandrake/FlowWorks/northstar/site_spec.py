@@ -258,7 +258,7 @@ SETTINGS = {
         "cropDrownPulses": 1680, "soakCmPerDaySand": 4.0, "soakCmPerDaySoil": 2.0, "soakCmPerDayGravel": 1.0,
         "dryCmPerDayAt20C": 0.5, "roofedDryPercent": 30.0, "sheetPathCost": 30,
         # canal_film_crops_drink (FlowWorks 0.2.0, 51940765f56); table caught up by bigger_pump_serves_more
-        "canalFilmEnabled": True, "pourSpreadEnabled": True, "cropDrinkCmPerDay": 0.5,
+        "canalFilmEnabled": True, "pourSpreadEnabled": True, "rainCollectionEnabled": True, "cropDrinkCmPerDay": 0.5,
     },
     # LADDER_PARITY (Superdeep/RM_LadderParity.cs, scribed from the main ExposeData). Review 5.1: missing likewise
     "RimMandrake.FlowWorks.RM_LadderParitySettings": {

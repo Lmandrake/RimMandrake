@@ -892,6 +892,70 @@ namespace RimMandrake.FlowWorks.Sheet
 					RM_PourSpreadMath.StepPourSpread(state, world, prm, (byte)(fi + 1), fd.ticksPerTile, pt, filmCause);
 				}
 			}
+			// rain_fills_open_moat_and_tank (0.2.0): heavy rain and black rain fill open unroofed tanks (and cuts to last space)
+			StepRainCollection(RimMandrakeFlowWorksSettings.PulseIntervalTicks);
+		}
+
+		private readonly Dictionary<int, double> tankRainRemainder = new Dictionary<int, double>();
+
+		/// <summary>rain_fills_open_moat_and_tank (FlowWorks 0.2.0): accumulate heavy rain and black rain into open unroofed
+		/// water/unset tanks over elapsedTicks (rounding only at the drawing/unit boundary) and return total tank units added.</summary>
+		public int StepRainCollection(int elapsedTicks, float? rainRateOverride = null, string weatherOverride = null)
+		{
+			if (!RM_SheetSettings.rainCollectionEnabled || map == null || elapsedTicks <= 0)
+			{
+				return 0;
+			}
+			float rate = rainRateOverride ?? (map.weatherManager != null ? map.weatherManager.RainRate : 0f);
+			string weather = weatherOverride ?? map.weatherManager?.curWeather?.defName;
+			if (!RM_RainCollectMath.IsHeavyOrBlackRain(rate, weather))
+			{
+				return 0;
+			}
+			LiquidTypes.LiquidDef freshWater = DefDatabase<LiquidTypes.LiquidDef>.GetNamedSilentFail(RM_RainCollectMath.FreshWaterLiquidDefName);
+			if (freshWater == null)
+			{
+				return 0;
+			}
+			int totalAdded = 0;
+			List<Thing> buildings = map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial);
+			for (int i = 0; i < buildings.Count; i++)
+			{
+				if (!(buildings[i] is LiquidTypes.Building_LiquidTank tank) || !tank.Spawned || tank.Destroyed)
+				{
+					continue;
+				}
+				bool roofed = false;
+				int cells = 0;
+				foreach (IntVec3 c in tank.OccupiedRect())
+				{
+					cells++;
+					if (c.InBounds(map) && map.roofGrid.Roofed(c))
+					{
+						roofed = true;
+						break;
+					}
+				}
+				tankRainRemainder.TryGetValue(tank.thingIDNumber, out double rem);
+				int add = RM_RainCollectMath.FillTankUnits(
+					RM_SheetSettings.rainCollectionEnabled,
+					roofed,
+					tank.storedLiquid?.defName,
+					null,
+					tank.storedUnits,
+					tank.Capacity,
+					ref rem,
+					rate,
+					weather,
+					elapsedTicks,
+					cells);
+				tankRainRemainder[tank.thingIDNumber] = rem;
+				if (add > 0 && tank.TryAddLiquid(freshWater, add))
+				{
+					totalAdded += add;
+				}
+			}
+			return totalAdded;
 		}
 
 		/// <summary>The drawer's read: the held moisture and whether the ground soaks (damp shows only on soaking ground).</summary>

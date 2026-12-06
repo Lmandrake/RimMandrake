@@ -301,5 +301,43 @@ namespace RimMandrake.FlowWorks.Sheet
 			string text = RM_MapComponent_Sheet.ReadoutAt(map, c) ?? "";
 			return "SHEETINSPECT dl=" + sheet.DlAt(c) + " text=" + text;
 		}
+
+		/// <summary>elapsedTicks;weatherDef → rain_fills_open_moat_and_tank: step rain collection and report open moat,
+		/// open tank, roofed tank, and fuel tank totals.</summary>
+		public static string ProofRainCollect(string arg)
+		{
+			if (!Ctx(out Map map, out RM_MapComponent_Sheet sheet, out string refused)) return refused;
+			string[] p = (arg ?? "").Split(';');
+			int ticks = p.Length >= 1 && int.TryParse(p[0], out int t) && t > 0 ? t : 6000;
+			string weather = p.Length >= 2 && !string.IsNullOrEmpty(p[1]) ? p[1].Trim() : (map.weatherManager?.curWeather?.defName ?? "Rain");
+			float rate = weather.IndexOf("BlackRain", StringComparison.OrdinalIgnoreCase) >= 0 ? 0.85f : 1.0f;
+			int added = sheet.StepRainCollection(ticks, rate, weather);
+			int openWater = 0, roofedTotal = 0, fuelTotal = 0;
+			foreach (Thing b in map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial))
+			{
+				if (!(b is LiquidTypes.Building_LiquidTank tk) || !tk.Spawned) continue;
+				bool roofed = false;
+				foreach (IntVec3 c in tk.OccupiedRect())
+				{
+					if (c.InBounds(map) && map.roofGrid.Roofed(c)) { roofed = true; break; }
+				}
+				if (roofed) roofedTotal += tk.storedUnits;
+				else if (tk.storedLiquid != null && tk.storedLiquid.defName != RM_RainCollectMath.FreshWaterLiquidDefName) fuelTotal += tk.storedUnits;
+				else openWater += tk.storedUnits;
+			}
+			RM_MapComponent_Excavation ex = map.GetComponent<RM_MapComponent_Excavation>();
+			long moatDl = 0;
+			if (ex != null)
+			{
+				foreach (IntVec3 c in map.AllCells)
+				{
+					if (ex.IsExcavated(c) && !map.roofGrid.Roofed(c))
+					{
+						moatDl += ex.WaterDlAt(c);
+					}
+				}
+			}
+			return $"RAINCOLLECT added={added} openTank={openWater} roofedTank={roofedTotal} fuelTank={fuelTotal} moatDl={moatDl}";
+		}
 	}
 }
