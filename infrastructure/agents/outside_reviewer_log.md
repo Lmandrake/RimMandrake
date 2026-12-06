@@ -2453,3 +2453,10 @@ Outcome: CLEAN
 - what: Read all four files whole against `design/specs/2026-11-18-pipeline-control-surface/boundary.md` (`boundary_check.py` 45 of 45) and `design/specs/2026-11-20-launch-refusal-wait-and-deploy/boundary.md` (`boundary_check.py` 24 of 24; `selftest_launch_wait_and_deploy.py` 0 failed; `selftest_pipeline_pause.py` ALL PASS). Found a Reason 2 test gap in `selftest_control.py` (`t_gates_on_stevedesktop_read_archmagis_copy`): promise `gates-on-stevedesktop-read-archmagis-copy` promises `pipeline_pause.store_entries` raises `Unreadable` on a stale copy, which was untested; added the assertion (`ab30765b263`), saw it FAIL on a planted `return None, {}` in `pipeline_pause.py`, and PASS on the real code (`PASS selftest_control`). Marked all four files clean; census now reads `RESULT: 7 left of 2183 matched` after upstream moved.
 - landed: main ab30765b263 (test) + this log and clean records
 - machine: Archmagi (WSL shell; nothing failed)
+
+## SCAN_UNREAD_PIPELINE 7 updated pipeline files   Sat Dec  5 21:32:41 PST 2026
+- files: src/RimMandrake/rimflow/selftest_cut_fetch.py, src/RimMandrake/rimflow/selftest_repair_at_refusal.py, design/specs/2026-11-21-repair-at-the-refusal/boundary.md, design/specs/2026-11-26-flyer-cutout-area/boundary.md, design/specs/2026-12-05-open-in-front/boundary.md, design/specs/2026-12-06-cut-fetch-kills-its-group/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_repair_at_refusal.py.json
+- result: CLEAN
+- what: Read all seven files whole against their boundary pages and covering selftests. Verified `boundary_check.py` covers 21 of 21 (`2026-11-21-repair-at-the-refusal`), 9 of 9 (`2026-11-26-flyer-cutout-area`), 7 of 7 (`2026-12-05-open-in-front`), and 6 of 6 (`2026-12-06-cut-fetch-kills-its-group`); ran `selftest_repair_at_refusal.py` (0 failed), `selftest_flyer_cutout_area.py` (PASS, 0 failed), `selftest_open_front.py` (ALL OK), `selftest_cut_fetch.py` (all passed), and `selftest_shared_lists.py` (ALL PASS). Marked all seven files clean. Census now reads `RESULT: 0 left of 2183 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
