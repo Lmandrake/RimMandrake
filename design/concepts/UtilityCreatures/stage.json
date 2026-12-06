@@ -219,10 +219,17 @@
     "ref": "run rm-role-designer-1796545497",
     "stage": 3,
     "tokens": 246956
+   },
+   {
+    "at": "2026-12-06T08:31:21Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796545657",
+    "stage": 4,
+    "tokens": 228613
    }
   ],
   "reserve": 60000,
-  "spent": 15395691
+  "spent": 15624304
  },
  "coverage_releases": [
   {
@@ -642,6 +649,30 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designer-1796545497: stage 3 done"
+  },
+  {
+   "at": "2026-12-06T08:28:48Z",
+   "stage": 4,
+   "what": "over_budget",
+   "why": "15395691 of 4000000 spent; run rm-role-designer-1796545657 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-12-06T08:28:49Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designer-1796545657, stage 4, budget 3940000"
+  },
+  {
+   "at": "2026-12-06T08:31:22Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designer-1796545657: stage 4 done"
+  },
+  {
+   "at": "2026-12-06T08:31:22Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 20 scenarios"
   }
  ],
  "item": "RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS",
@@ -888,12 +919,45 @@
    "run": "rm-role-designer-1796545497",
    "stage": 3,
    "summary": "Stage 3 re-accepted after the stage-5 coverage fix 2 (landed 1c65ba3999, released by the Conductor role in stage.json coverage_release) edited scenes.json. The edit is confined to sc_left_to_nature: the spoiled pit's heap now holds more spoil than one level's refill and the read is 'the heap holds less spoil after the raise' (not 'used up'); the spoil-less pit lies beyond the refill's spoil search from the first heap; and a walled ring of a fourth tree kind near the loose feller, out of its reach, with the control that no sapling of that kind appears. I read the edit against record.json: it agrees with d_nature_both_ways and d_sapling_where_it_grows (a sapling only of a kind that feller felled), inv_digger_backfills (refill takes spoil, makes none from nothing) and d_digger_reach_pen_only; no decision conflicts. Per designer_lock.md the run does not redo or claim a judge_fixed gap, so it writes no coverage_fixes.json; the next fresh judge checks fix 2. Tree, sheet, plan and floor are unchanged. concept_tree.py lint: Gate A PASS. designer_stage.py showcases: set accepted (the_big_jobs 8 new, left_to_its_nature 5 new, overlap 0.00). The previous run of this stage was rejected only for a missing result.json; this file is that result."
+  },
+  {
+   "at": "2026-12-06T08:31:21Z",
+   "inputs": {
+    "exam": "460baae0282ae9645a3ae10dd7b425971494c72ed5ca66bd6e08f5e740953b91",
+    "floor": "e9ffb919491f46704d3cf0ddd579f1ea6f0a34f77c6e1aca185a210ecd77d961",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "5b3d4b9fd462d1f5890d45be2229ae83426a4f716fb0feae6f3b2b631fd42ae8",
+    "scenes": "226fd6740536b1906b6f3bf112a78235a8b87430b13b8341a65b031e6ccd68ef",
+    "sheet": "5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b",
+    "tree": "ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1"
+   },
+   "manifest": {
+    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+    "designer_exam.md": "6ec8760e9b57a40efe589a6ee69489f9405c25bde9f9dec22493ecf975807ed2"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "e92c04d7e418e034ff9d3b0feb053b01968fb501",
+    "floor": "e92c04d7e418e034ff9d3b0feb053b01968fb501",
+    "root": "e92c04d7e418e034ff9d3b0feb053b01968fb501",
+    "scenes": "e92c04d7e418e034ff9d3b0feb053b01968fb501",
+    "sheet": "e92c04d7e418e034ff9d3b0feb053b01968fb501",
+    "tree": "e92c04d7e418e034ff9d3b0feb053b01968fb501"
+   },
+   "quick_look": {
+    "offer": false,
+    "why": "nothing of the mod is built; there is no code to look at"
+   },
+   "run": "rm-role-designer-1796545657",
+   "stage": 4,
+   "summary": "Exam carried, no retake. The passed exam (20 scenarios, 20/20 right, accept_where_reject_core 0, no challenger misses, control on digger_nature missed e11 and x6) was taken on tree ca963d52 and sheet 5e812cb9, which are still the current inputs: the stage-5 coverage fix 2 and the stage-3 re-acceptance (run rm-role-designer-1796545497) changed only scenes.json (sc_left_to_nature). exam_retake.py plan read NONE_TOUCHED (20 answers stand); exam_retake.py carry with an empty fresh file restamped the inputs, and exam_retake.py record rewrote exam_reads.json (20 scenarios over 11 leaves). No helper was spawned."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 5,
  "status": "ready",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
