@@ -13,15 +13,15 @@
   "test_blob": "8fc35ab495221aa2f9f5f6d16e9742fd296ddad0"
  },
  "T_KERNEL_FUZZ": {
-  "at": "2026-12-06T05:12:47Z",
+  "at": "2026-12-06T05:24:20Z",
   "command": "python3 src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py",
   "file": "src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py",
-  "last": "wreckedmachines fuzz: 29500 cases, 14837371 steps, 2.85s total -> FAILED",
-  "patch": "diff --git a/src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs b/src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs\nindex 9e9d63069ae..954c08fc42d 100644\n--- a/src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs\n+++ b/src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs\n@@ -130,7 +130,7 @@ namespace RimMandrake.WreckedMachines\n         public static float AutofarmerOffset(float before, float after, float ratio, bool stillOut)\n         {\n             if (!stillOut || !(ratio > 0f && ratio < 1f) || after == before) return after;\n-            return before + (after - before) * ratio;\n+            return after;\n         }\n \n         /// <summary>Who may lift a machine (rule R_lift): the data on its def. <paramref name=\"anyone\"/> (the shipped value) lets every\n",
+  "last": "wreckedmachines fuzz: 29500 cases, 14837371 steps, 2.90s total -> FAILED",
+  "patch": "diff --git a/src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs b/src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs\nindex d9bdbcb6478..a2bb240a53a 100644\n--- a/src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs\n+++ b/src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs\n@@ -124,7 +124,7 @@ namespace RimMandrake.WreckedMachines\n         /// The Original and invalid ratios use the donor's step.</summary>\n         public static float AutofarmerStep(float step, float ratio)\n         {\n-            return ratio > 0f && ratio < 1f ? step * ratio : step;\n+            return step;\n         }\n \n         /// <summary>Who may lift a machine (rule R_lift): the data on its def. <paramref name=\"anyone\"/> (the shipped value) lets every\n",
   "patch_files": [
    "src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs"
   ],
-  "patch_sha": "7e3961eab204f98f",
+  "patch_sha": "f4f0f4619faad9f2",
   "rc": 1,
   "test_blob": "1c1eb6085d337ad0a3166420aec08c56fce607a0"
  },
@@ -143,7 +143,7 @@
   "test_blob": "c23e868e14e0aed863bb765e4113897d9b60b60e"
  },
  "T_TAKE_APART_NO_COMPONENT": {
-  "at": "2026-12-06T05:12:48Z",
+  "at": "2026-12-06T05:24:22Z",
   "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_take_apart.py",
   "file": "src/RimMandrake/WreckedMachines/selftest_wm_take_apart.py",
   "last": "T_TAKE_APART_NO_COMPONENT: FAIL",
@@ -153,7 +153,7 @@
   ],
   "patch_sha": "761fad3a0672250c",
   "rc": 1,
-  "test_blob": "9ee534853e9e18ce0ba568b791e281cfaf89c5bd"
+  "test_blob": "016e5f3869e1442c6c7743b5aff128a21e2d47e2"
  },
  "sc_text_names_no_setting": {
   "at": "2026-12-06T04:22:43Z",
