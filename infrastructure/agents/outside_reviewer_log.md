@@ -2644,3 +2644,10 @@ Outcome: CLEAN
 - what: Read all four newly unread pipeline files whole along with `mutation_census.py` and `selftest_mutation_census.py` (whole) and `report_cards.py`'s `show` hook. Verified `boundary_check.py` covers 10 of 10 promises on `design/specs/2026-12-05-game-side-mutation-census/boundary.md`; ran `selftest_mutation_census.py` (`0 of 10 failed`), `selftest_shared_lists.py` (`ALL PASS`), and `mutation_census.py show Ignition` (reads `design/concepts/Ignition/version/mutation_census.json`, 20 of 25 unguarded). Marked all six files clean; census now reads `RESULT: 0 left of 2191 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE builder.md (upstream update)   Sun Dec  6 00:09:12 PST 2026
+- files: src/RimMandrake/rimflow/roles/builder.md
+- result: CLEAN
+- what: Read updated `src/RimMandrake/rimflow/roles/builder.md` (514 lines, including updated game-side census wording in §The census beside the build naming `report_cards.py show <Mod>` and `design/concepts/<Mod>/version/next_version/README.md`) whole against `design/specs/2026-12-05-game-side-mutation-census/boundary.md`. Verified `selftest_offline_model_rule.py` (`PASS`) and `selftest_fresh_judge_beside_game.py` (`PASS`). Marked clean; census now reads `RESULT: 0 left of 2191 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
