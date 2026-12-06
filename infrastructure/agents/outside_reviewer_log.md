@@ -2838,3 +2838,11 @@ Outcome: CLEAN
 - what: Read `selftest_tick_game_only_exit.py` whole against `design/specs/2026-11-20-tick-game-only-exit/boundary.md` and `maturation_autonomy.py`. Verified `t_resolve_keeps_the_build_after_a_stale_road_back` exercises real `resolve` and `came_from_stage6` on temp files with no live writes. `boundary_check.py` read 15 of 15 promises covered, and all 16 tests passed. Marked clean. Census reads `RESULT: 0 left of 2197 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+
+## DEF_AUDIT FlowWorks   Sun Dec  6 07:04:52 PST 2026
+- files: 132 XML files under src/RimMandrake/FlowWorks/ (re-audited after `9f98c0ac5fc`: `RM_LiquidLogistics.xml`)
+- result: AUDIT 0
+- what: Re-audited all 132 XML files of `FlowWorks` against `src/` and RimWorld `Data/`. Found 0 faults across all four checks. Verified `RM_CentralMonitor` (`Building_RM_CentralMonitor`) and all 26 patch files (`validate_patch.py`: 0 errors on 101 defs; every `src/` and Core/DLC patch xpath resolves). `infrastructure/agents/outside_review/def_audit/FlowWorks.md` on `main` stays unchanged (`read: 132 XML files; findings: 0; could not look: 2`).
+- landed: main (with this log entry)
+- machine: nothing
