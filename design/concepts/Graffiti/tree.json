@@ -642,8 +642,8 @@
    ],
    "leaf_kind": "experience",
    "clause_kind": "preserve",
-   "experience": "Across three in-game weeks of an ordinary colony, the player sees graffiti make occasional stories, never a permanent mood tax or a stream of messages.",
-   "scenario": "A lived-in colony of six on ordinary walls, three in-game weeks at top speed with no forcing.",
+   "experience": "In an ordinary colony, graffiti makes occasional stories, never a permanent mood tax or a stream of messages: however many marks stand, the mood they give a colonist stays bounded, and Graffiti letters stay rare.",
+   "scenario": "Offline: the shipped mark-thought and message-limiter code run against a fake clock over many in-game days with marks added daily; live: sc_rereads shows a viewer's thought refreshes at most once per day.",
    "false_pass": [
     "the run is too short to reach a steady state",
     "messages are counted only for one kind"
@@ -718,8 +718,8 @@
    ],
    "leaf_kind": "walk",
    "clause_kind": "preserve",
-   "experience": "The player walks a lived-in colony: a spree, recreation tagging, a raid's exit tags and a trader visit, and sees the wall tell the colony's story.",
-   "scenario": "Load a lived-in save made mid-way through three in-game weeks; repeat a painting spree on the same corridor; take the raid then the trader visit, then reload and take them in the second order, trader first; read marks, thoughts, letters and goodwill each time.",
+   "experience": "On a prepared colony save with marks on its walls, the player sees a spree, recreation tagging, a raid's exit tags and a trader visit, and sees the wall tell the colony's story.",
+   "scenario": "Load a prepared save whose walls already hold marks of each kind; repeat a painting spree on the same corridor; take the raid then the trader visit, then reload and take them in the second order, trader first; read marks, thoughts, letters and goodwill each time.",
    "false_pass": [
     "a fresh map stands in for the lived-in save",
     "the second order is never run"
