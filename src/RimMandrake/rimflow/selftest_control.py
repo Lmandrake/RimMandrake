@@ -3288,6 +3288,49 @@ def t_start_check_runs_the_admitting_code():
           C.run_state(q["run"], DB))
 
 
+def t_show_on_stevedesktop_reads_archmagis_copy():
+    """`pipe show` on SteveDesktop prints the switches of Archmagi's copy, never its own local store's (2026-12-05: it
+    printed MachineLooks ON from the local store at rev 39 while `pipe why` read OFF act ct_000259 from the copy)."""
+    fresh()
+    copy = os.path.join(TMP, "snapshot.json")
+    now = time.time()
+    doc = {"schema": 1, "rev": 658, "sent_at": now, "sent_at_utc": "x", "source_host": "Archmagi", "settings": {},
+           "owner_holds": {}, "advancing": [], "all_switches": [], "last_act_at": now,
+           "mod_switches": {"Cauldron": {"mod": "Cauldron", "said": "waits for its readiness list", "control": True,
+                                         "act": "ct_000259", "at_pacific": "2026-11-26 10:45:18 PM PST",
+                                         "design_ok": True}},
+           "switches": [{"scope": "mod:Cauldron", "layer": "control", "why": "waits for its readiness list",
+                         "said": None, "date": "2026-11-27", "until": None, "act": "ct_000259",
+                         "at_pacific": "2026-11-26 10:45:18 PM PST"}]}
+    with open(copy, "w") as f:
+        json.dump(doc, f)
+    old = os.environ.get("RM_CONTROL_SNAPSHOT")
+    os.environ["RM_CONTROL_SNAPSHOT"] = copy
+    try:
+        out = "\n".join(C.show())
+        line = next((x for x in out.splitlines() if x.startswith("Cauldron ")), "")
+        check("OFF: waits for its readiness list" in line, "show on SteveDesktop prints a mod off in Archmagi's copy",
+              out)
+        check("rev 658" in out and "Archmagi's copy" in out, "show names the copy and its revision", out)
+        js = json.loads(C.show(as_json=True)[0])
+        check([s["scope"] for s in js["switches"]] == ["mod:Cauldron"] and js["rev"] == 658,
+              "show --json gives the copy's switches and revision", js)
+        check("design text only" in C.show("Cauldron")[-2] or "design text only" in "\n".join(C.show("Cauldron")),
+              "a design-only off in the copy still reads design-only", C.show("Cauldron"))
+        doc["sent_at"] = now - 86400
+        with open(copy, "w") as f:
+            json.dump(doc, f)
+        out = "\n".join(C.show())
+        line = next((x for x in out.splitlines() if x.startswith("Cauldron ")), "")
+        check("ON" not in line.split("tick:")[0] and "UNMEASURED" in line,
+              "a stale copy: the mod's switch reads UNMEASURED, never ON", out)
+    finally:
+        if old is None:
+            os.environ.pop("RM_CONTROL_SNAPSHOT", None)
+        else:
+            os.environ["RM_CONTROL_SNAPSHOT"] = old
+
+
 def main():
     # its probe units have fixed names in the one user systemd: runs on one machine (sibling clones' ./publish) take
     # turns, or one run's unit is "already loaded" for the other (RIMMANDRAKE_SERIALIZE_CONTROL_SELFTEST_SIBLINGS_SHARE_UNIT_NAMES)
@@ -3317,7 +3360,7 @@ def main():
               t_a_write_now_order_says_write_then_end,
               t_a_conductor_launch_passes_all_off_by_its_own_act,
               t_an_ordered_fix_passes_its_mod_off_by_its_own_act,
-              t_a_refusal_names_the_ordered_fix_path):
+              t_a_refusal_names_the_ordered_fix_path, t_show_on_stevedesktop_reads_archmagis_copy):
         if only and t.__name__ not in only:
             continue
         print("== %s" % t.__name__)

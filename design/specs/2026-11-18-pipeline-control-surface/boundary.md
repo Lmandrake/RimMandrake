@@ -194,6 +194,11 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   flags no other run. Tested by `t_void_stage`.
 - **unreadable-store-launches-nothing.** With the store missing, corrupt or locked, nothing launches. `pipe show`
   says `CONTROL UNREADABLE` with the cause, or `STORE LOCKED` before the last saved state. Tested by `t_unreadable`.
+- **show-on-stevedesktop-reads-archmagis-copy.** On SteveDesktop (`control_snapshot.use_snapshot`), `pipe show` prints
+  the switches and the revision of Archmagi's pushed copy, as `pipe why` and the hold readers do, never the switches of
+  SteveDesktop's own store, and a design-only off still reads design-only. A copy that is missing, unreadable or stale
+  makes each mod's switch read UNMEASURED, never ON. Before the fix, `pipe show` printed MachineLooks ON from the local
+  store at rev 39 while `pipe why` read OFF (2026-12-05). Tested by `t_show_on_stevedesktop_reads_archmagis_copy`.
 - **probe-never-lies.** A failed `systemctl` call, an unreadable store or an unreadable `cgroup.procs` file is
   reported as "could not look". A failed `systemctl` call keeps its whole cause. It never reads as "nothing there".
   `pipe doctor` on a store whose write lock is held says locked and exits 3,

@@ -3251,6 +3251,29 @@ def label(s):
     return "OFF: %s" % s["why"]
 
 
+def _switches_of_copy(now):
+    """-> (switch rows, rev, None) from Archmagi's pushed copy, or (None, None, cause) when the copy cannot be read or is
+    stale. On SteveDesktop the copy binds (control_snapshot.use_snapshot: `pipe why`, the holds and the settings read
+    it); the local store there holds its own runs, not the live switches. Item
+    RIMMANDRAKE_PREPARE_MACHINELOOKS_BY_HAND_SO_THAT_IT_CAN: `pipe show` printed MachineLooks ON from the local store
+    (rev 39) while `pipe why` read OFF act ct_000259 from the copy (2026-12-05)."""
+    import control_snapshot as SNAP
+    try:
+        doc = SNAP.read_copy(now=now)
+    except Exception as e:      # noqa: BLE001  SettingUnreadable or SettingMissing: the switches are UNMEASURED
+        return None, None, str(e)
+    design = {m for m, r in (doc.get("mod_switches") or {}).items() if isinstance(r, dict) and r.get("design_ok")}
+    rows = []
+    for s in doc.get("switches") or []:
+        if not isinstance(s, dict) or not _live({"until": s.get("until")}, now):
+            continue
+        r = {k: s.get(k) for k in ("scope", "layer", "why", "said", "date", "until", "act", "at_pacific")}
+        sc = str(r["scope"] or "")
+        r["extra"] = json.dumps({"design_ok": True}) if sc.startswith("mod:") and sc[4:] in design else None
+        rows.append(r)
+    return rows, doc["rev"], None
+
+
 def show(mod=None, p=None, now=None, as_json=False):
     """-> lines (one screen): every live switch, the live runs, the look accounts and the tick's last decision."""
     now = time.time() if now is None else now
@@ -3300,6 +3323,16 @@ def show(mod=None, p=None, now=None, as_json=False):
         for order in unbound.values():
             if order["unit"] in ends:
                 order.update(state="done", ended_at=ends[order["unit"]])
+    copy_why, on_copy = None, False     # on SteveDesktop the switches are Archmagi's copy's, never the local store's
+    if p is None:
+        try:        # a checkout without the ssh-bearing module (the Work Desktop's) reads its own store as before
+            import control_snapshot as SNAP
+        except ImportError:
+            SNAP = None
+        on_copy = bool(SNAP and SNAP.use_snapshot())
+        if on_copy:
+            sw, r0, copy_why = _switches_of_copy(now)
+            sw = [] if sw is None else sw
     import mod_next as MN       # the one reader of the tick's reading
     rd, _, rd_why = MN.tick_reading()
     tickmods = MN.tick_rows(rd)
@@ -3312,19 +3345,26 @@ def show(mod=None, p=None, now=None, as_json=False):
     if as_json:
         return [json.dumps({"rev": r0, "switches": sw, "live": live, "stops": stops,
                             "looks": {"%s@%s" % k: v for k, v in accts.items()}, "flags": flags,
-                            "faults": {r["mod"]: r["n"] for r in nf}, "tick": rd.get("at_pac") if rd else None},
+                            "faults": {r["mod"]: r["n"] for r in nf}, "tick": rd.get("at_pac") if rd else None,
+                            "switches_from": "archmagi_copy" if on_copy else "store",
+                            "switches_unmeasured": copy_why},
                            sort_keys=True, default=str)]
     out = ["STORE LOCKED: %s; this is the last committed state, and every launch and act waits up to 3 s then "
            "refuses (pipe doctor)" % lock] if lock else []
     glob = [s for s in sw if s["scope"] == "all"]
-    out.append("control rev %d: ALL %s" % (r0, "; ".join(describe(s) for s in glob) if glob else "ON"))
+    if copy_why:
+        out.append("control switches UNMEASURED: Archmagi's copy cannot be read (%s); this machine's own store is not "
+                   "the live one" % copy_why)
+    else:
+        out.append("control rev %d%s: ALL %s" % (r0, " (Archmagi's copy)" if on_copy else "",
+                                                 "; ".join(describe(s) for s in glob) if glob else "ON"))
     out += game_lines()
     for s in sw:
         if not s["scope"].startswith("mod:") and s["scope"] != "all":
             out.append("%s %s" % (s["scope"], label(s)[:150]))  # cut-ok: terminal display
     for m in mods:
         ms = [s for s in sw if s["scope"] == "mod:" + m]
-        state = "; ".join(label(s) for s in ms) or "ON"
+        state = "UNMEASURED (no readable copy)" if copy_why else "; ".join(label(s) for s in ms) or "ON"
         tr = tickmods.get(m) or {}
         look = [a for (am, _w), a in accts.items() if am == m]
         line = "%-18s %-15s %-40s tick: %s" % (m, str(tr.get("stage") or "-")[:15], state[:40],
