@@ -62,6 +62,8 @@ LIVE_LOCAL = [{"unit": "rm-detached-a", "item": ITEM, "status": "running"}]
 def t_local_record():
     got = with_stores(LIVE_LOCAL, {})
     say(("rm-detached-a", "running") in got, "local_record", got)
+    got = with_stores([{"unit": "rm-detached-b", "item": ITEM, "status": "launching"}], {})
+    say(("rm-detached-b", "launching") in got, "local_record", "(launching) %s" % got)
 
 
 def t_live_bundle():
@@ -69,6 +71,9 @@ def t_live_bundle():
     say(("rm-detached-steve", "running") in got, "live_bundle", got)
     got = with_stores([], bundle("WB-2", "launching", [ITEM], []))
     say(("bundle:WB-2", "running") in got, "live_bundle", "(starting) %s" % got)
+    units = ["rm-detached-steve-a", "rm-detached-steve-b"]
+    got = with_stores([], bundle("WB-6", "restarting", [ITEM], units))
+    say(all((unit, "running") in got for unit in units), "live_bundle", "(restarting) %s" % got)
 
 
 def t_ended_bundle():
