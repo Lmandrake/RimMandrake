@@ -270,7 +270,7 @@ namespace RimMandrake.FlowWorks.Machinery
 			list.CheckboxLabeled("Ruins come with a damaged pump and a part-filled tank", ref liquidWorksRuinStockEnabled,
 				"On, a ruined works comes with a damaged pump and a tank part full of liquid, so there is something to salvage. Off: empty ruins. Applies to maps made from now on (map generation).");
 			list.CheckboxLabeled("Industrial works may be built anywhere (not only over a ruin)", ref industrialWorksBuildAnywhere,
-				"Off (campaign default): industrial scale is found, never built — a kludged or repaired works can only be raised over its ruin.");
+				"Off (campaign default): industrial scale is found, never built — a kludged or refurbished works can only be raised over its ruin.");
 			list.CheckboxLabeled("Pipe-net adapters run (Vanilla Expanded pipe nets)", ref pipeAdaptersEnabled,
 				"On, our pipes can join Vanilla Expanded pipe nets through adapters. Off: the two kinds of pipe never connect.");
 			list.Label("Spills: one patch of mess per " + RM_Volume.FormatLitres(litresPerFilth) + " of liquid run out onto the ground", -1f,

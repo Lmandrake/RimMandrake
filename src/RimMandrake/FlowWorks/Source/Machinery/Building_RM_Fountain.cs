@@ -81,12 +81,10 @@ namespace RimMandrake.FlowWorks.Machinery
 					byName[t.storedLiquid.defName] = t.storedLiquid;
 				}
 			}
-			string fallback = null;
-			int bestAmt = 0;
-			foreach (var kv in stockByName)
-			{
-				if (kv.Value > bestAmt) { bestAmt = kv.Value; fallback = kv.Key; }
-			}
+			// "A fountain is never fed a fuel that the player did not choose": unset or with the picker off, it falls back to the
+			// largest stock that is not a fuel (a flammable liquid, or one whose canal fluid burns), or to its own chosen liquid.
+			string fallback = RM_LiquidPickerMath.FountainFallback(stockByName, chosenLiquid?.defName,
+				n => byName.TryGetValue(n, out LiquidDef ld) && (ld.flammable || (ld.canalFluid != null && ld.canalFluid.fireKind != RM_FluidFireKind.None)));
 			string pick = RM_LiquidPickerMath.ResolveOutletLiquid(
 				RM_MachinerySettings.liquidPickerEnabled, chosenLiquid?.defName, stockByName, fallback);
 			if (pick == null || !byName.TryGetValue(pick, out LiquidDef liq) || pumpOfferDl <= 0)
@@ -125,7 +123,8 @@ namespace RimMandrake.FlowWorks.Machinery
 				ambientC, profile.FreezePointC, hasDitch);
 
 			int drawn = (int)Math.Max(0L, prevSource - loopState.SourceTankDl);
-			lastSupplyRatio = drawn / 1000f;
+			// a frozen cycle draws nothing, but the fountain is fed: its look reads the feed and shows ice, not a dry bowl
+			lastSupplyRatio = RM_FountainLoopMath.LookSupplyRatio(loopState.Frozen, drawn, Math.Min(pumpOfferDl, prevSource));
 			if (drawn > 0)
 			{
 				using var theftActor = RimMandrake.FlowWorks.Machinery.RM_LiquidTheft.As(this);

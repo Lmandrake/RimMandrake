@@ -130,7 +130,9 @@ namespace RimMandrake.FlowWorks.Sheet
 				return 0;
 			}
 			int take = (int)Math.Min(room, whole);
-			remainderDl = Math.Max(0.0, remainderDl - take);
+			// The whole decilitres leave the remainder even when the room caps the take: what the tank could not hold spilled
+			// (blind cycle 1: banking it poured a storm's overflow into the tank the next time it was emptied).
+			remainderDl = Math.Max(0.0, remainderDl - whole);
 			return take;
 		}
 	}
