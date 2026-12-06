@@ -41,7 +41,7 @@ PATH = [(14, 12), (15, 12), (16, 12), (17, 12)]
 PAY = {"A": ("Steel", (15, 12)), "B": ("WoodLog", (17, 12)), "R": ("Steel", (10, 10))}
 ROOF = (10, 10)                                     # RoofLaneWhole: x 8..12, z 9..11; wall stubs on z 8
 WALLS = [(x, 8) for x in range(8, 13)]
-LANE_ROOF = [(9, 10), (10, 11), (11, 10)]
+LANE_ROOF = [(9, 10), (10, 11), (11, 10), PAY["R"][1]]
 HOME_CLEAR = (13, 11)
 SWEEPER = (20, 3)
 BURY = 0.35          # RM_AshKernel.BuryDepth
@@ -132,7 +132,7 @@ def decide(readings):
     R.check("storm_on", "the map reads an ash storm while the gale holds (S1)", lambda v: v is True, "S1.storm")
     R.check("path_buried", "every open path cell holds burial-depth ash (S2)",
             lambda d: len(d) == len(PATH) and all(x >= BURY for x in d), "S2.path")
-    R.check("roof_clear", "every roofed lane cell holds no ash (S2)", lambda d: all(x == 0 for x in d), "S2.roof")
+    R.check("roof_clear", "every roofed lane cell holds no ash (S2)", lambda d: len(d) == len(LANE_ROOF) and all(x == 0 for x in d), "S2.roof")
     for k in ("A", "B"):
         R.check("mound_" + k, "one mound marks %s, its contentIds hold %s's ThingID, %s is off the map (S2)" % (k, k, k),
                 _buried, "S2.%s.mounds" % k, "S2.%s.payload" % k, "S2.%s.loose" % k, _tid(k))
@@ -148,7 +148,7 @@ def decide(readings):
 # ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)
 def _good():
     g = {"t0.A.id": 101, "t0.B.id": 102, "t0.R.id": 103, "t0.A.count": 75, "t0.B.count": 75, "t0.R.count": 75,
-         "S1.storm": True, "S2.path": [0.9, 1.1, 0.8, 0.7], "S2.roof": [0.0, 0.0, 0.0],
+         "S1.storm": True, "S2.path": [0.9, 1.1, 0.8, 0.7], "S2.roof": [0.0, 0.0, 0.0, 0.0],
          "K1.job_started": "RM_SweepAsh", "K2.job_started": "RM_SweepAsh", "K1.A.depth": 0.0, "K2.B.depth": 0.0}
     for k, tid in (("A", 101), ("B", 102)):
         g.update({"S2.%s.mounds" % k: ["Thing_BuriedCache%d" % (900 + tid)], "S2.%s.payload" % k: ["Steel%d" % tid],
@@ -165,7 +165,8 @@ PLANTS = {
     # no storm rule: a gale's ash fall reads no storm and lays only ordinary ash, short of burial depth
     "no_storm": {"S1.storm": False, "S2.path": [0.12, 0.15, 0.11, 0.10]},
     # ash falls under the roof
-    "roof_leaks": {"S2.roof": [0.4, 0.5, 0.3], "S2.R.mounds": ["Thing_BuriedCache999"], "S2.R.loose": []},
+    "roof_leaks": {"S2.roof": [0.4, 0.5, 0.3, 0.4], "S2.R.mounds": ["Thing_BuriedCache999"], "S2.R.loose": []},
+    "roofed_stack_cell_leaks": {"S2.roof": [0.0, 0.0, 0.0, 0.20]},
     # supplies are not buried (no mound, the stack still loose)
     "no_burial": {"S2.A.mounds": [], "S2.A.loose": ["Steel101"]},
     # stripes: half the path stays shallow (the fixed loft point the offline test found)

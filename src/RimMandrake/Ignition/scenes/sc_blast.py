@@ -64,9 +64,9 @@ DOWN, UP, FAR_DOWN = (18, 13), (3, 13), (24, 13)
 H, H_FUEL = (28, 4), (30, 4)
 FRESH = (30, 12)
 LIQUID, GAS, INERT_GAS, GAS_FUEL = (28, 20), (32, 20), (4, 22), (5, 22)
-# soot (Ignition 0.2.0): the shed's east wall cell facing B, its west wall (behind the shed, beyond B's reach), a concrete
+# soot (Ignition 0.2.0): the shed's east wall cell facing B, a wall shielded inside the shed within the blast radius, a concrete
 # floor patch beside B, a held colonist two cells from B, a loose muffalo beside B, and a held colonist far from every blast
-WALL_FACING, WALL_FAR = (9, 12), (5, 13)
+WALL_FACING, WALL_FAR = (9, 12), (7, 12)
 FLOOR, FLOOR_RECT = (11, 15), (10, 15, 2, 2)
 SOOTED, ANIMAL, FAR = (13, 14), (13, 11), (34, 8)
 
@@ -83,6 +83,7 @@ def collect(s, rd):
         "inert": dict(thing="BlocksGranite", at=INERT),
         "shed": dict(thing="Wall", stuff="BlocksGranite", at=SHED),
         "door": dict(thing="Door", stuff="BlocksGranite", at=DOOR),
+        "shielded_wall": dict(thing="Wall", stuff="BlocksGranite", at=WALL_FAR),
         "shed_fuel": dict(thing="Hay", at=SHED_FUEL),
         "room": dict(thing="Wall", stuff="BlocksGranite", at=ROOM),
         "push": dict(thing="RM_IgnitionFixture_PushConsumer", at=PUSH),
@@ -191,7 +192,7 @@ def decide(readings):
     R.staged("staged_soot_clean", "before the blast no wall, floor or pawn wears soot",
              lambda lv, ps: all(x == 0 for x in lv) and all(x == 0 for x in ps), "pre.sootlevel", "pre.pawnsoot")
     R.check("soot_wall_facing", "the shed wall that faces the blast wears soot", lambda v: v >= 1, "first.sootlevel.wall_facing")
-    R.check("soot_wall_far_clean", "the shed's far wall, behind the shed and out of the blast's air, wears none",
+    R.check("soot_wall_far_clean", "the wall shielded inside the shed wears no soot",
             lambda v: v == 0, "first.sootlevel.wall_far")
     R.check("soot_floor", "the built floor beside the blast wears soot", lambda v: v >= 1, "first.sootlevel.floor")
     R.check("soot_on_pawns", "the colonist and the muffalo caught near the blast are sooted",
@@ -239,7 +240,7 @@ PLANTS = {
     "inert_lit": {"linger.lit.inert": 4100},
     # no soot on things: the facing wall and the floor stay clean (Explosive Knockback 0.2.0's COULD NOT LOOK case)
     "no_thing_soot": {"first.sootlevel.wall_facing": 0, "first.sootlevel.floor": 0},
-    # soot passes a wall: the far wall behind the shed is sooted
+    # soot passes a wall: the wall shielded inside the shed is sooted
     "soot_through_wall": {"first.sootlevel.wall_far": 1},
     # no pawn soot store: nobody is sooted
     "no_pawn_soot": {"first.pawnsoot.sooted": 0, "first.pawnsoot.animal": 0},

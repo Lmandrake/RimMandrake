@@ -235,9 +235,12 @@ namespace RimMandrake.Ignition
                     {
                         foreach (IntVec3 c in Rect()) parent.Map.sandGrid?.SetDepth(c, 1f);
                         IntVec3 north = parent.Position + IntVec3.North;
-                        var loose = new List<Thing>();
-                        foreach (Thing th in north.GetThingList(parent.Map)) if (th.def.category == ThingCategory.Item) loose.Add(th);
-                        RM_DunesAdapter.Bury(north, parent.Map, loose, 1f);
+                        if (north.InBounds(parent.Map))
+                        {
+                            var loose = new List<Thing>();
+                            foreach (Thing th in north.GetThingList(parent.Map)) if (th.def.category == ThingCategory.Item) loose.Add(th);
+                            RM_DunesAdapter.Bury(north, parent.Map, loose, 1f);
+                        }
                         done = true;
                     }
                     applied = true;

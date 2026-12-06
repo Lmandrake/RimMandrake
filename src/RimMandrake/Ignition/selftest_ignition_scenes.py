@@ -270,6 +270,15 @@ class FixtureKindTests(unittest.TestCase):
         self.assertEqual(missing, [], "fixture kinds with no Fixtures.cs case (the fixture does nothing): %s" % missing)
 
 
+    def test_sand_cache_skips_off_map_north_cell(self):
+        from pathlib import Path
+
+        cs = (Path(HERE) / "Source" / "Game" / "Fixtures.cs").read_text(encoding="utf-8")
+        body = cs.split('case "SandCache":', 1)[1].split('case "BlastReplay":', 1)[0]
+        self.assertRegex(body, r"(?s)if \(north\.InBounds\(parent\.Map\)\)\s*\{[^}]*"
+                               r"north\.GetThingList\(parent\.Map\)[^}]*RM_DunesAdapter\.Bury\(north")
+
+
 class AshPayloadOutsideHomeTests(unittest.TestCase):
     """Ash keeps Moving Dunes' sand eligibility (plan.md §Scope): no item in the home area is buried. A scene whose
     payload (PAY) stands outside every RM_IgnitionFixture_OutsideHome rect stages a stack that the mod rightly leaves
@@ -564,6 +573,58 @@ class ReadingRegressions(unittest.TestCase):
                 rd.read("payload", "fan", S.comp(S.FAN, "pushing"))
                 row = K.Rows(rd.r).check("payload", "payload read", bool, "payload")
                 self.assertEqual(row["verdict"], "UNMEASURED")
+
+    def test_each_effect_once_smoke_timeout_cannot_pass(self):
+        import sc_each_effect_once as effects
+
+        class SmokeRead(FakeSession):
+            detail = "bridge timed out"
+
+            def _answer(self, target, path):
+                value = super()._answer(target, path)
+                if (target, path) == ("static:" + effects.SHOW, "smokeInWindow"):
+                    value.state, value.detail = "error", self.detail
+                return value
+
+        for detail, expected in (("bridge timed out", "UNMEASURED"),
+                                 ("no type '%s' is loaded" % effects.SHOW, "PASS")):
+            with self.subTest(detail=detail):
+                session = SmokeRead()
+                session.detail = detail
+                rd = K.Reader(session)
+                effects.collect(session, rd)
+                readings = dict(effects.GOOD, **{"t2.ek_smoke": rd.r["t2.ek_smoke"]})
+                row = next(r for r in effects.decide(readings) if r["id"] == "one_blast_smoke")
+                self.assertEqual(row["verdict"], expected)
+
+    def test_blast_detects_wall_soot_leaking_within_radius(self):
+        import sc_blast as blast
+
+        session = FakeSession()
+        rd = K.Reader(session)
+        blast.collect(session, rd)
+        # The planted fault paints every shielded wall in the blast radius.
+        dx, dz = blast.WALL_FAR[0] - blast.B[0], blast.WALL_FAR[1] - blast.B[1]
+        soot = 1 if dx * dx + dz * dz <= 36 else 0
+        self.assertIn(("map", S.mp("sootLevel", rd.at(blast.WALL_FAR))), session.reads)
+        readings = dict(blast.GOOD, **{"first.sootlevel.wall_far": soot})
+        self.assertEqual(K.verdict_of(blast.decide(readings)), "FAIL")
+
+    def test_ash_storm_detects_shallow_ash_under_roofed_stack(self):
+        import sc_ash_storm as storm
+
+        class RoofLeak(FakeSession):
+            def _answer(self, target, path):
+                value = super()._answer(target, path)
+                if path == S.mp("ashDepth", tuple(a + b for a, b in zip(ORIGIN, storm.PAY["R"][1]))):
+                    value.v = 0.20
+                return value
+
+        session = RoofLeak()
+        rd = K.Reader(session)
+        storm.collect(session, rd)
+        readings = dict(storm.GOOD, **{"S2.roof": rd.r["S2.roof"]})
+        self.assertEqual(K.verdict_of(storm.decide(readings)), "FAIL")
 
     def test_missing_surface_name_is_absent(self):
         for detail in (

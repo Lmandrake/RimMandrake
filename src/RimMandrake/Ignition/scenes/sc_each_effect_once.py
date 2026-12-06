@@ -22,6 +22,7 @@ Red today on every row (doubled_effects.md); green when Explosive Knockback 0.3.
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_each_effect_once.py --game <free game>
 """
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -56,25 +57,27 @@ def collect(s, rd):
     K.play(s, 60)
     s.act.place("RM_IgnitionFixture_VanillaBomb", rd.at(B))
     K.play(s, 2)
-    _none_if_unread(rd, rd.read("t2.ek_smoke", "static:" + SHOW, "smokeInWindow"), "t2.ek_smoke")
+    smoke = rd.read("t2.ek_smoke", "static:" + SHOW, "smokeInWindow")
+    if smoke["detail"] == "error: no type '%s' is loaded" % SHOW:
+        _record_absent(rd, "t2.ek_smoke", smoke)
     rd.map_field("t2.material", "smokeMaterial", B)
     K.play(s, 58)
     rd.read("t60.wall_paint", "wall[3]", "paintColorDef.defName")
     rd.map_field("t60.floor_soot", "sootLevel", FLOOR)
-    _none_if_unread(rd, rd.read("t60.floor_color", "map", "terrainGrid.colorGrid[%d,%d]" % rd.at(FLOOR)), "t60.floor_color")
+    rd.read("t60.floor_color", "map", "terrainGrid.colorGrid[%d,%d]" % rd.at(FLOOR))
     for i in range(HEDIFF_SLOTS):
         k = "t60.pw.hediff%d" % i
-        _none_if_unread(rd, rd.read(k, "pw", "health.hediffSet.hediffs[%d].def.defName" % i), k)
+        hediff = rd.read(k, "pw", "health.hediffSet.hediffs[%d].def.defName" % i)
+        if re.fullmatch(r"error: step '\[%d\]': index %d of \d+" % (i, i), hediff["detail"]):
+            _record_absent(rd, k, hediff)
     rd.shot("shot.t60", (0, 0, 24, 16), "each_effect_once_blast")
     K.final_run(s, contract())
 
 
-def _none_if_unread(rd, got, key):
-    """A read of a type or a list slot that is not there (Explosive Knockback's show removed at 0.3.0; a hediff index past
-    the list's end) is the reading 'none', with the read's own detail kept beside it (diag.*), never a missing number."""
-    if got.get("state") != K.OK:
-        rd.put("diag." + key, got)
-        rd.put(key, K.ok(None))
+def _record_absent(rd, key, got):
+    """Record confirmed absence and keep the bridge detail alongside it."""
+    rd.put("diag." + key, got)
+    rd.put(key, K.ok(None))
 
 
 def _hediffs(*vals):
