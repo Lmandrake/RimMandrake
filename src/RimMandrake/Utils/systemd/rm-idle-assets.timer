@@ -1,0 +1,12 @@
+# Every 30 min - see rm-idle-assets.service. Danger of a longer period: an asset idle beside eligible work, or work that
+# waits on a Conductor act, for hours (2026-12-05 4:10 PM PST until the owner's look); a finding waits two readings.
+[Unit]
+Description=RimMandrake idle assets check, every 30 min
+
+[Timer]
+OnBootSec=7min
+OnUnitActiveSec=30min
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

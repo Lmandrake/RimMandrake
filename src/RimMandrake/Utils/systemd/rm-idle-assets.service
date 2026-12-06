@@ -1,0 +1,21 @@
+# The idle assets check (rimflow/idle_assets_check.py tick; page design/specs/2026-12-05-idle-assets-wake/boundary.md;
+# item RIMMANDRAKE_BUILD_THE_HALF_HOUR_IDLE_ASSETS_CHECK_THAT_WAKES): reads the lane, the Maturation tick, the control
+# store, the ledger, the pauses, the account gate and the assets; a finding that stands two readings in a row is posted
+# once to the live Conductor window through the run-end wake. No model. Archmagi only (its Conductor window). Runs from
+# the dispatch clone.
+# Reading: /mnt/d/ClaudeWork/rimmandrake/dispatcher/idle_assets/state.json (its "last" block)
+# Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-idle-assets --apply --enable
+[Unit]
+Description=RimMandrake idle assets check: wake the Conductor window on idle assets beside work, or work on its act
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/mandrake/rm/dispatch
+Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+Environment=RM_ROLE_UNIT=rm-idle-assets.service
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/idle_assets_check.py tick
+Nice=10
+# budget: danger=a hung reader (a stuck disk under the ledger, a condition command of pipe_off_end) holds this unit, and
+# budget: systemd starts no second firing, so nothing is read; longest=5.4s (one read on SteveDesktop, 2026-12-05 5:19 PM PST)
+TimeoutStartSec=600

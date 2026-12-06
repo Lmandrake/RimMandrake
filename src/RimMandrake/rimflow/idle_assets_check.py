@@ -1,0 +1,543 @@
+#!/usr/bin/env python3
+"""idle_assets_check.py: find an asset idle beside eligible work, or work that waits on a Conductor act, and wake the
+Conductor window with it (RIMMANDRAKE_BUILD_THE_HALF_HOUR_IDLE_ASSETS_CHECK_THAT_WAKES). No model, no tokens.
+
+WHY. On 2026-12-05 three workers ended between 4:10 PM and 4:43 PM PST with acts for the Conductor (switch FlowWorks
+on, lift the game-work pause, decide Graffiti's blind round). The Conductor window had restarted at 4:30 PM, nothing
+woke it, Archmagi's load sat under its line, and the owner saw it first.
+
+Page: design/specs/2026-12-05-idle-assets-wake/boundary.md (the finding kinds, the sources, the limits).
+
+    python3 src/RimMandrake/rimflow/idle_assets_check.py read    the findings now; writes nothing. Exit 0 nothing found,
+                                                                 1 found, 2 could not look, 3 failed
+    python3 src/RimMandrake/rimflow/idle_assets_check.py tick    rm-idle-assets.timer's call: read, keep the streaks,
+                                                                 post each finding that stood two readings to the window
+    python3 src/RimMandrake/rimflow/idle_assets_check.py show    the restart wake's line and the last reading's lines
+"""
+import datetime as dt
+import json
+import os
+import re
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils"), os.path.join(REPO, "src", "RimMandrake")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+# budget: danger=a stopped tick's old reading shown as now; ends no work: a view's freshness (conductor_stops.READING_STALE_S)
+STALE_S = 3 * 3600
+# budget: danger=a dead timer's last reading shown to a fresh window as now; ends no work: two firings of the 30 min timer
+WAKE_STALE_S = 3600
+DUE_READINGS = 2           # a finding is posted at its second reading in a row: one reading alone is often a tick in flight
+CMD = "python3 src/RimMandrake/rimflow/idle_assets_check.py"
+RULING = "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS"
+PAUSES = (("game", "game-work", r"game[- ]work",
+           'python3 src/RimMandrake/rimflow/list_dispatch.py pause game off --why "<the item it waited on closed>"'),
+          ("review", "code review", r"code[- ]review",
+           'python3 src/RimMandrake/rimflow/list_dispatch.py pause off --why "<the item it waited on closed>"'))
+CITED = re.compile(r"(?<![A-Za-z0-9_])[A-Z][A-Z0-9_]{7,}(?![A-Za-z0-9_])")
+ADVANCE = re.compile(r"maturation\.py advance \S+ --to \S+ --conductor-decision \"[^\"]*\"")
+
+
+class Blind(object):
+    """A source that could not be read, with its cause. Never read as "nothing idle"."""
+
+    def __init__(self, cause):
+        self.cause = str(cause)
+
+    def __repr__(self):
+        return "Blind(%r)" % self.cause
+
+
+def _one(x, n=300):
+    s = " ".join(str(x or "").split())
+    return s if len(s) <= n else s[:n - 1] + "…"  # cut-ok: a line names its source; the whole text is in the source
+
+
+def _epoch(v):
+    """ISO time or epoch -> epoch, or None when it cannot be read."""
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return float(v)
+    try:
+        t = dt.datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return (t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)).timestamp()
+
+
+def _pac(t):
+    try:
+        import zoneinfo
+        return dt.datetime.fromtimestamp(t, zoneinfo.ZoneInfo("America/Los_Angeles")).strftime("%-I:%M %p %Z")
+    except Exception:  # noqa: BLE001
+        return "UNMEASURED time"
+
+
+# ---- the finding kinds: pure over the sources -----------------------------------------------------------------------
+
+class _Src(object):
+    """The sources of one reading: each blind source is named once in `blind`."""
+
+    def __init__(self, src, now):
+        self.src, self.now, self.blind, self._seen = src, now, [], set()
+
+    def blind_one(self, name, cause):
+        if name not in self._seen:
+            self._seen.add(name)
+            self.blind.append((name, _one(cause, 400)))
+
+    def get(self, name):
+        v = self.src.get(name)
+        if v is None:
+            self.blind_one(name, "it returned no reading")
+            return None
+        if isinstance(v, Blind):
+            self.blind_one(name, v.cause)
+            return None
+        return v
+
+    def reading(self, name):
+        """A tick's reading: None (blind) when it carries no time or is older than STALE_S."""
+        rd = self.get(name)
+        if rd is None:
+            return None
+        at = rd.get("at") if isinstance(rd, dict) else None
+        if not isinstance(at, (int, float)):
+            self.blind_one(name, "the reading carries no time")
+            return None
+        if self.now - at > STALE_S:
+            self.blind_one(name, "the reading is %d min old" % ((self.now - at) // 60))
+            return None
+        return rd
+
+
+def _finding(kind, subject, sources, idle, waits, act):
+    return {"key": None, "kind": kind, "subject": subject, "sources": list(sources), "idle": idle, "waits": waits,
+            "act": act, "line": "%s %s: waits: %s | idle: %s | smallest act: %s" % (kind, subject, waits, idle, act)}
+
+
+def _end_of(row):
+    import pipe_off_end as POE
+    return POE._end_of(row)
+
+
+def findings(src, now):
+    """-> {"findings": [finding], "blind": [(source, cause)], "quiet": why or None}. Pure over `src` (the readers'
+    answers; see read_sources). A finding: key, kind, subject, sources, idle, waits, act, line."""
+    S = _Src(src, now)
+    out = []
+    account = S.get("account")
+    if isinstance(account, (list, tuple)) and len(account) == 2 and not account[0]:
+        return {"findings": [], "blind": S.blind, "quiet": "the account gate refuses, so no work could start "
+                "(every account at its leave line, or the switching plan drains): %s" % _one(account[1])}
+    assets = S.get("assets")
+    idle = "; ".join(assets) if isinstance(assets, (list, tuple)) and assets else (
+        "none read as idle" if isinstance(assets, (list, tuple)) else "the assets could not be read")
+
+    switches = S.get("switches")
+    owner_mods = None if switches is None else {
+        s["scope"][4:] for s in switches if s.get("layer") == "owner" and str(s.get("scope")).startswith("mod:")}
+
+    # idle_room: the Workshop lane's own reading of startable tickets beside a free lane slot
+    lane = S.reading("lane")
+    if lane is not None:
+        ir = lane.get("idle_room")
+        if isinstance(ir, dict) and (ir.get("n") or 0) > 0:
+            f = _finding("idle_room", "Workshop lane", ["lane"],
+                         "free lane slot(s) on %s; %s" % (", ".join(ir.get("free") or []) or "UNMEASURED", idle),
+                         "%d startable ticket(s) for over %d min: %s" % (ir["n"], ir.get("minutes") or 0, ", ".join(
+                             "%s (%s)" % (t.get("item"), t.get("gate")) for t in (ir.get("tickets") or [])[:5])),
+                         "read `python3 src/RimMandrake/rimflow/list_dispatch.py status`, repair the gate that it names, "
+                         "or start one now: `list_dispatch.py tick --apply --only <ID>`")
+            f["key"] = "idle_room:%s" % (ir.get("key") or "+".join(ir.get("free") or []))
+            out.append(f)
+
+    mat = S.reading("maturation")
+    if mat is not None and owner_mods is not None:
+        mods = mat.get("mods") if isinstance(mat.get("mods"), dict) else {}
+        # idle_owed: a mod's owed offline build idle past the Maturation tick's alarm line
+        for m in mat.get("idle_owed_mods") or []:
+            if m in owner_mods:
+                continue
+            r = mods.get(m) or {}
+            f = _finding("idle_owed", m, ["maturation", "switches"], idle,
+                         "%s's owed offline build has sat idle %s min (alarm line %s min): %s" % (
+                             m, r.get("idle_min", "UNMEASURED"), mat.get("idle_alarm_min"), _one(r.get("why"), 200)),
+                         "`./pipe why %s`, then repair the gate that it names (a pipeline defect)" % m)
+            f["key"] = "idle_owed:%s" % m
+            out.append(f)
+        # needs_conductor: a stage that brings the Conductor in
+        for text in mat.get("needs_conductor") or []:
+            m = str(text).split(":", 1)[0].strip()
+            if m in owner_mods:
+                continue
+            dec = (mods.get(m) or {}).get("decision") or "need"
+            cmd = ADVANCE.search(str(text))
+            f = _finding("needs_conductor", m, ["maturation", "switches"], "%s waits at stage %s; %s" % (
+                m, (mods.get(m) or {}).get("stage") or "UNMEASURED", idle), _one(text, 600),
+                "decide, then `python3 src/RimMandrake/rimflow/%s`" % cmd.group(0) if cmd else
+                "read `./pipe why %s` and make the call that it names" % m)
+            f["key"] = "needs_conductor:%s:%s" % (m, dec)
+            out.append(f)
+
+    if switches is not None:
+        end_check = S.get("end_check")
+        readiness = S.get("readiness")
+        for s in switches:
+            if s.get("layer") != "control":
+                continue
+            scope = str(s.get("scope"))
+            end = _end_of(s)
+            his = (" The off carries his words: “%s”; the Conductor reads them against the state now."
+                   % _one(s.get("said"), 300)) if s.get("said") else ""
+            short = scope[4:] if scope.startswith("mod:") else scope
+            if isinstance(end, dict) and end.get("kind") in ("closed", "ready", "cmd"):
+                if end_check is None:
+                    continue
+                ok, reading = end_check(end)
+                if ok is None:
+                    S.blind_one("end_check", "%s: %s" % (scope, reading))
+                elif ok:
+                    import pipe_off_end as POE
+                    f = _finding("off_end_holds", scope, ["switches", "end_check"], idle,
+                                 "%s is off (%s) and its end condition %s reads %s; the Maturation tick's sweep lifts such "
+                                 "an off, and this one stands.%s" % (scope, _one(s.get("why"), 200), POE.text_of(end),
+                                                                     reading, his),
+                                 "`./pipe on %s --per-ruling %s --why \"its end condition %s reads true\"`, and see why "
+                                 "the tick's sweep did not lift it" % (short, RULING, POE.text_of(end)))
+                    f["key"] = "off_end:%s:%s" % (scope, s.get("act"))
+                    out.append(f)
+                continue
+            if end is not None or not scope.startswith("mod:") or owner_mods is None or short in owner_mods:
+                continue
+            if readiness is None:
+                continue
+            ok, reading = readiness(short)
+            if ok is None:
+                S.blind_one("readiness", "%s: %s" % (short, reading))
+            elif ok:
+                f = _finding("off_ready", scope, ["switches", "readiness"], idle,
+                             "%s is off (act %s: %s) and its newest readiness list reads READY (%s).%s" % (
+                                 short, s.get("act"), _one(s.get("why"), 240), reading, his),
+                             "`./pipe on %s --per-ruling %s --why \"<its readiness list reads READY; the off's words "
+                             "hold no more>\"`" % (short, RULING))
+                f["key"] = "off_ready:%s:%s" % (scope, s.get("act"))
+                out.append(f)
+
+    pauses = S.get("pauses")
+    world = S.get("world")
+    if pauses is not None and world is not None:
+        items = getattr(world, "items", None) or {}
+        for name, label, rx, act in PAUSES:
+            p = pauses.get(name)
+            if isinstance(p, Blind) or not isinstance(p, dict):
+                S.blind_one("pauses", "the %s pause: %s" % (label, p.cause if isinstance(p, Blind) else "no reading"))
+                continue
+            if not p.get("on"):
+                continue
+            since = _epoch(p.get("since"))
+            pre = re.compile(r"before the %s pause lifts" % rx, re.I)
+            linked = {i for i in CITED.findall(str(p.get("reason") or "")) if i in items}
+            for it in items.values():
+                made = _epoch(getattr(it, "created_at", None))
+                if pre.search(getattr(it, "title", None) or "") and (since is None or (made is not None and made >= since)):
+                    linked.add(it.id)
+            if not linked or any(getattr(items[i], "open", True) for i in linked):
+                continue
+            f = _finding("pause_work_ended", name, ["pauses", "world"], idle,
+                         "the %s pause is on (since %s; its reason: %s) and every item it waits on has closed: %s" % (
+                             label, p.get("since") or "UNMEASURED", _one(p.get("reason"), 200),
+                             ", ".join("%s (%s)" % (i, getattr(items[i], "state", "?")) for i in sorted(linked))),
+                         "lift it, or name what it still waits on: `%s`" % act)
+            f["key"] = "pause_work_ended:%s:%s" % (name, "+".join(sorted(linked)))
+            out.append(f)
+    if world is not None:
+        for it in sorted((getattr(world, "items", None) or {}).values(), key=lambda i: i.id):
+            if getattr(it, "kind", None) != "owed" or getattr(it, "owner", None) != "BENCH" or not getattr(it, "open", 0):
+                continue
+            wu = getattr(it, "wait_until", None)
+            e = _epoch(wu) if wu else None
+            if e is None or e > now:
+                continue
+            f = _finding("owed_fired", it.id, ["world"], idle,
+                         "the Conductor's owed act %s waited until %s, and that time has passed: %s" % (
+                             it.id, wu, _one(getattr(it, "title", ""), 200)),
+                         "`rimflow show %s`, then do the act or name its new wait" % it.id)
+            f["key"] = "owed_fired:%s:%s" % (it.id, wu)
+            out.append(f)
+    return {"findings": out, "blind": S.blind, "quiet": None}
+
+
+def verdict_lines(res):
+    """-> the lines of one reading; the last is FOUND n, NOTHING FOUND, COULD NOT LOOK or FAILED."""
+    if res.get("failed"):
+        return ["FAILED: the check itself broke (%s)" % res["failed"]]
+    lines = [f["line"] for f in res["findings"]]
+    lines += ["could not look: %s (%s)" % b for b in res["blind"]]
+    if res["findings"]:
+        lines.append("FOUND %d%s" % (len(res["findings"]), " (and %d source(s) could not look)" % len(res["blind"])
+                                     if res["blind"] else ""))
+    elif res.get("quiet"):
+        lines.append("NOTHING FOUND: %s" % res["quiet"])
+    elif res["blind"]:
+        lines.append("COULD NOT LOOK: %s; nothing found in the rest" % ", ".join(b[0] for b in res["blind"]))
+    else:
+        lines.append("NOTHING FOUND")
+    return lines
+
+
+def answer_rc(res):
+    if res.get("failed"):
+        return 3
+    if res["findings"]:
+        return 1
+    if res["blind"] and not res.get("quiet"):
+        return 2
+    return 0
+
+
+# ---- the readers ----------------------------------------------------------------------------------------------------
+
+def _read_json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _lane():
+    import conductor_stops as CS
+    return _read_json(CS.reading_path())
+
+
+def _maturation():
+    import maturation_dispatch as MD
+    return _read_json(os.path.join(MD.sdir(), "reading.json"))
+
+
+def _switches():
+    import control as C
+    return [dict(r) for r in C.switches()]
+
+
+def _world():
+    import fleet_mods
+    return fleet_mods.ledger()[1]
+
+
+def _pauses():
+    import list_dispatch as LD
+    out = {}
+    for name, fn in (("game", LD._game_pause_setting), ("review", LD._pause_setting)):
+        try:
+            out[name] = fn()
+        except Exception as e:  # noqa: BLE001 - a pause that cannot be read is never off
+            out[name] = Blind("%s: %s" % (type(e).__name__, e))
+    return out
+
+
+def _account():
+    import list_dispatch as LD
+    return LD.account_gate()
+
+
+def _assets():
+    """-> lines: this machine's load against its line (machine_line), SteveDesktop's lane room (the lane reading), and
+    each free game of this machine (game_lock)."""
+    import machine_line as ML
+    import game_lock as GL
+    import game_names
+    out = []
+    r = ML.read_local()
+    if "could_not_look" in r:
+        out.append("this machine's load: COULD NOT LOOK (%s)" % r["could_not_look"])
+    else:
+        line, _per, why = ML.line_of(r["cores"])
+        import socket
+        out.append("%s: load %.1f %s its line %s" % (socket.gethostname(), max(r["load1"], r["load5"]), "under" if line and max(
+            r["load1"], r["load5"]) < line else "at or over" if line else "against", "%g" % line if line else why))
+    try:
+        m = (_lane().get("machines") or {}).get("SteveDesktop") or {}
+        if m:
+            out.append("SteveDesktop lane room: %s of %s lane slots live" % (m.get("live"), m.get("max_live")))
+    except Exception as e:  # noqa: BLE001
+        out.append("SteveDesktop lane room: COULD NOT LOOK (the lane reading: %s)" % type(e).__name__)
+    for q in GL.query_all():
+        if q.get("state") == "FREE":
+            out.append("%s: FREE" % game_names.show(q.get("game")))
+    return out
+
+
+READERS = {"lane": _lane, "maturation": _maturation, "switches": _switches, "world": _world, "pauses": _pauses,
+           "account": _account, "assets": _assets}
+
+
+def read_sources(readers=None):
+    """-> the sources of one reading: each reader's answer, or Blind(cause). readiness and end_check are the readers of
+    pipe_off_end, bound to this reading's ledger."""
+    import pipe_off_end as POE
+    src = {}
+    for name, fn in (readers or READERS).items():
+        try:
+            v = fn()
+            src[name] = Blind("it returned no reading") if v is None else v
+        except BaseException as e:  # noqa: BLE001 - SystemExit too: a reader that ends did not answer
+            src[name] = Blind("%s: %s" % (type(e).__name__, _one(e, 300)))
+    items = None if isinstance(src.get("world"), Blind) else getattr(src.get("world"), "items", None)
+    src["readiness"] = lambda mod: POE.check({"kind": "ready", "mod": mod})
+    src["end_check"] = lambda end: POE.check(end, items=items)
+    return src
+
+
+# ---- the streaks, the delivery, the state file ----------------------------------------------------------------------
+
+def state_root():
+    d = os.environ.get("RM_IDLE_ASSETS_DIR")
+    if d:
+        return d
+    import doorbell
+    return os.path.join(doorbell.state_dir(), "idle_assets")
+
+
+def _state_path(root):
+    return os.path.join(root, "state.json")
+
+
+def load_state(root):
+    try:
+        st = _read_json(_state_path(root))
+    except (OSError, ValueError):
+        return {}
+    return st if isinstance(st, dict) else {}
+
+
+def save_state(root, st):
+    os.makedirs(root, exist_ok=True)
+    p = _state_path(root)
+    tmp = "%s.tmp.%d" % (p, os.getpid())
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(st, f, indent=1, sort_keys=True)
+    os.replace(tmp, p)
+
+
+def step(state, res, now):
+    """-> (new findings block, due keys). A finding counts one more reading; one absent from a reading whose sources
+    were all read is cleared; one whose source could not be read keeps its streak. Due: at its DUE_READINGS-th reading
+    in a row and not yet delivered since it last appeared. Pure."""
+    old = state.get("findings") if isinstance(state.get("findings"), dict) else {}
+    blind = {b[0] for b in res.get("blind") or []}
+    cur = {f["key"]: f for f in res.get("findings") or []}
+    new = {}
+    for k, f in cur.items():
+        o = old.get(k) if isinstance(old.get(k), dict) else {}
+        new[k] = {"n": int(o.get("n") or 0) + 1, "first": o.get("first", now), "last": now,
+                  "delivered": o.get("delivered"), "kind": f["kind"], "subject": f["subject"], "sources": f["sources"],
+                  "line": f["line"]}
+    if not res.get("quiet"):
+        for k, o in old.items():
+            if k not in cur and isinstance(o, dict) and blind & set(o.get("sources") or []):
+                new[k] = o
+    due = [k for k in cur if new[k]["n"] >= DUE_READINGS and not new[k].get("delivered")]
+    return new, due
+
+
+def due_text(state_findings, due, now):
+    return "\n".join(["%d finding(s) stood for %d readings in a row (read at %s); each names the idle thing, the work "
+                      "that waits and the smallest act. Read them all again with `%s read`." % (
+                          len(due), DUE_READINGS, _pac(now), CMD)] + ["- " + state_findings[k]["line"] for k in due])
+
+
+def post_to_window(text, keys, now=None, root=None, alive=None):
+    """Post through the run-end wake (run_end_wake.post): -> the pending path, or None when no live Conductor window
+    is armed (then nothing is marked delivered, and the next reading tries again)."""
+    import run_end_wake as W
+    now = time.time() if now is None else now
+    return W.post("idle-assets-%d" % int(now), "found", None, owed="", root=root, alive=alive, now=now,
+                  report={"status": "value", "text": text, "why": ""}, kind=W.FINDINGS_KIND)
+
+
+def tick(sources=None, now=None, root=None, post=None):
+    """One firing: read, keep the streaks, post the due findings. -> (rc, lines): rc 3 when the check failed, else 0."""
+    now = time.time() if now is None else now
+    root = root or state_root()
+    try:
+        src = read_sources() if sources is None else sources
+        res = findings(src, now)
+    except Exception as e:  # noqa: BLE001 - FAILED is its own answer, never "nothing found"
+        res = {"failed": "%s: %s" % (type(e).__name__, _one(e, 400)), "findings": [], "blind": []}
+    lines = verdict_lines(res)
+    verdict = lines[-1]
+    st = load_state(root)
+    if res.get("failed"):
+        st["last"] = {"at": now, "verdict": lines[-1], "answer": "failed", "subjects": [], "lines": lines}
+        save_state(root, st)
+        return 3, lines
+    new, due = step(st, res, now)
+    told = None
+    if due:
+        try:
+            told = (post or post_to_window)(due_text(new, due, now), due, now=now)
+        except Exception as e:  # noqa: BLE001 - a post that fails is tried again at the next reading
+            lines.append("the post to the window failed (%s: %s); the next reading tries again" % (type(e).__name__, e))
+        if told:
+            for k in due:
+                new[k]["delivered"] = now
+        lines.append("posted %d due finding(s) to the Conductor window: %s" % (len(due), told) if told else
+                     "%d finding(s) due, no live Conductor window took them; the next reading tries again" % len(due))
+    answer = {3: "failed", 1: "found", 2: "could_not_look", 0: "nothing_found"}[answer_rc(res)]
+    st.update(findings=new, last={"at": now, "verdict": verdict, "answer": answer,
+                                  "subjects": ["%s %s" % (f["kind"], f["subject"]) for f in res["findings"]],
+                                  "blind": [b[0] for b in res["blind"]], "lines": lines})
+    save_state(root, st)
+    return 0, lines
+
+
+def wake_line(root=None, now=None):
+    """-> one line for a fresh window's wake (seat_restart.py wake): the last reading's findings, nothing found, or
+    could not look, with the time of that reading; STALE when it is older than WAKE_STALE_S."""
+    now = time.time() if now is None else now
+    root = root or state_root()
+    last = load_state(root).get("last")
+    if not isinstance(last, dict) or not isinstance(last.get("at"), (int, float)):
+        return ("== IDLE ASSETS: could not look (no reading in %s; is rm-idle-assets.timer firing?): run `%s read`"
+                % (_state_path(root), CMD))
+    head = "== IDLE ASSETS at %s%s: " % (_pac(last["at"]), " STALE (%d min old; is rm-idle-assets.timer firing?)" % (
+        (now - last["at"]) // 60) if now - last["at"] > WAKE_STALE_S else "")
+    subj = last.get("subjects") or []
+    if subj:
+        body = "%d finding(s): %s; read them whole with `%s read`" % (len(subj), "; ".join(subj), CMD)
+    elif last.get("answer") == "nothing_found":
+        body = "nothing found"
+    elif last.get("answer") == "could_not_look":
+        body = "could not look (%s); nothing found in the rest: `%s read`" % (", ".join(last.get("blind") or []), CMD)
+    else:
+        body = "the last reading FAILED (%s): `%s read`" % (_one(last.get("verdict"), 200), CMD)
+    return head + body
+
+
+def main(argv=None, sources=None, now=None):
+    argv = sys.argv[1:] if argv is None else argv
+    cmd = argv[0] if argv else ""
+    if cmd == "read":
+        try:
+            res = findings(read_sources() if sources is None else sources, time.time() if now is None else now)
+        except Exception as e:  # noqa: BLE001
+            res = {"failed": "%s: %s" % (type(e).__name__, _one(e, 400)), "findings": [], "blind": []}
+        print("\n".join(verdict_lines(res)))
+        return answer_rc(res)
+    if cmd == "tick":
+        rc, lines = tick(sources=sources, now=now)
+        print("\n".join(lines))
+        return rc
+    if cmd == "show":
+        print(wake_line(now=now))
+        for ln in (load_state(state_root()).get("last") or {}).get("lines") or []:
+            print("  " + ln)
+        return 0
+    print(__doc__.strip(), file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

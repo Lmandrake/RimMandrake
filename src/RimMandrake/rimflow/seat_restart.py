@@ -3631,6 +3631,18 @@ def _wake_owed():
         print("\n== OWED view did not run (%s: %s): run `rimflow queue CONDUCTOR --owed` yourself" % (type(e).__name__, e))
 
 
+def _wake_idle():
+    """One line: the idle assets check's last reading (idle_assets_check.wake_line), so a fresh window starts with what
+    waits beside idle assets or on its act (design/specs/2026-12-05-idle-assets-wake/boundary.md). It never stops the
+    wake."""
+    try:
+        import idle_assets_check as IA
+        print(IA.wake_line())
+    except Exception as e:                                     # noqa: BLE001 - the wake must reach its last line
+        print("== IDLE ASSETS: the line did not run (%s: %s): run `python3 src/RimMandrake/rimflow/idle_assets_check.py "
+              "read`" % (type(e).__name__, e))
+
+
 def _wake_log_tail(seat, cfg, lines=40):
     p = seat_log_path(seat, cfg)
     print("== seat log tail: %s" % p)
@@ -3665,6 +3677,7 @@ def cmd_last_reply(args):
         _wake_last_reply(rec, cfg, (session_file(pid) or {}).get("sessionId") if pid else None)
         _print_words(ww)
         _wake_owed()
+        _wake_idle()
         print()
         _wake_log_tail(seat, cfg, getattr(args, "lines", None) or 40)
         _stamp_words(ww)
@@ -4216,6 +4229,7 @@ def cmd_wake(args):
         _wake_last_reply(rec, cfg, (session_file(pid) or {}).get("sessionId") if pid else None)
         _print_words(ww)
         _wake_owed()
+        _wake_idle()
         _wake_conductor(seat, cfg, rec, gen=args.gen, me=session_file(pid) if pid else None)
         _stamp_words(ww)
         print("\n== LIVE JOBS\n" + "\n".join(_live_jobs()))
