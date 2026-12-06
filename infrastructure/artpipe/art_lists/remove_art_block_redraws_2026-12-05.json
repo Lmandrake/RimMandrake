@@ -1,6 +1,6 @@
 [
  {
-  "id": "RSW_RakatanStasisVault_v2",
+  "id": "RSW_RakatanStasisVault_v4",
   "facings": [
    "south"
   ],
@@ -9,16 +9,16 @@
   "target_texpath": "Things/Building/Rakatan/RSW_RakatanStasisVault",
   "install_to": "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_{facing}.png",
   "reference": "/home/mandrake/rm/bench/src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_south.png",
-  "canvas_w": 384,
-  "canvas_h": 384,
+  "canvas_w": 512,
+  "canvas_h": 512,
   "drawsize": 3.0,
   "priority": 40,
   "biome_neutral": true,
-  "prompt": "Re-render the attached Rakatan stasis vault at a higher resolution, keeping the same design exactly: a square 3x3 ancient alien cargo vault of dark weathered bronze-grey stone and metal, a raised round dome in the middle ringed by a glowing violet emitter ring, a cross of ribbed metal straps over the dome, deep carved organic-industrial ornament on every side, small violet light slits at the edges, and a darker front band along the bottom edge. Same palette, same ornament, same footprint: the vault fills the canvas to within a few pixels of each edge.",
+  "prompt": "Re-render the attached Rakatan stasis vault at twice its resolution, keeping the same design exactly: a square 3x3 ancient alien cargo vault of dark weathered bronze-grey stone and metal, a raised round dome in the middle ringed by a glowing violet emitter ring, a cross of ribbed metal straps over the dome, deep carved organic-industrial ornament on every side, small violet light slits at the edges, and a darker front band along the bottom edge. Same palette, same ornament, same footprint: the vault's outline sits exactly where the attached picture's outline sits, scaled to the larger canvas, and never reaches further toward any edge.",
   "style_notes": "Matte painterly vanilla-RimWorld house style, realistic and grounded; one centred subject on a fully transparent background; the edges of the subject are crisp and solid against the transparency."
  },
  {
-  "id": "RSW_RakatanStasisVault_v2",
+  "id": "RSW_RakatanStasisVault_v3",
   "facings": [
    "east"
   ],
@@ -27,16 +27,16 @@
   "target_texpath": "Things/Building/Rakatan/RSW_RakatanStasisVault",
   "install_to": "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_{facing}.png",
   "reference": "/home/mandrake/rm/bench/src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_east.png",
-  "canvas_w": 384,
-  "canvas_h": 384,
+  "canvas_w": 512,
+  "canvas_h": 512,
   "drawsize": 3.0,
   "priority": 40,
   "biome_neutral": true,
-  "prompt": "Re-render the attached Rakatan stasis vault at a higher resolution, keeping the same design exactly: a square 3x3 ancient alien cargo vault of dark weathered bronze-grey stone and metal, a raised round dome in the middle ringed by a glowing violet emitter ring, a cross of ribbed metal straps over the dome, deep carved organic-industrial ornament on every side, small violet light slits at the edges, and a darker front band along the bottom edge. Same palette, same ornament, same footprint: the vault fills the canvas to within a few pixels of each edge.",
+  "prompt": "Re-render the attached Rakatan stasis vault at twice its resolution, keeping the same design exactly: a square 3x3 ancient alien cargo vault of dark weathered bronze-grey stone and metal, a raised round dome in the middle ringed by a glowing violet emitter ring, a cross of ribbed metal straps over the dome, deep carved organic-industrial ornament on every side, small violet light slits at the edges, and a darker front band along the bottom edge. Same palette, same ornament, same footprint: the vault fills the canvas to within a few pixels of each edge.",
   "style_notes": "Matte painterly vanilla-RimWorld house style, realistic and grounded; one centred subject on a fully transparent background; the edges of the subject are crisp and solid against the transparency."
  },
  {
-  "id": "RSW_RakatanStasisVault_v2",
+  "id": "RSW_RakatanStasisVault_v4",
   "facings": [
    "north"
   ],
@@ -45,12 +45,12 @@
   "target_texpath": "Things/Building/Rakatan/RSW_RakatanStasisVault",
   "install_to": "src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_{facing}.png",
   "reference": "/home/mandrake/rm/bench/src/RimStarWars/Cuisine/Textures/Things/Building/Rakatan/RSW_RakatanStasisVault_north.png",
-  "canvas_w": 384,
-  "canvas_h": 384,
+  "canvas_w": 512,
+  "canvas_h": 512,
   "drawsize": 3.0,
   "priority": 40,
   "biome_neutral": true,
-  "prompt": "Re-render the attached Rakatan stasis vault at a higher resolution, keeping the same design exactly: a square 3x3 ancient alien cargo vault of dark weathered bronze-grey stone and metal, a raised round dome in the middle ringed by a glowing violet emitter ring, a cross of ribbed metal straps over the dome, deep carved organic-industrial ornament on every side, small violet light slits at the edges, and a darker front band along the bottom edge. Same palette, same ornament, same footprint: the vault fills the canvas to within a few pixels of each edge. Draw it at the same size as the south view: the vault fills the same share of the canvas.",
+  "prompt": "Re-render the attached Rakatan stasis vault at twice its resolution, keeping the same design exactly: a square 3x3 ancient alien cargo vault of dark weathered bronze-grey stone and metal, a raised round dome in the middle ringed by a glowing violet emitter ring, a cross of ribbed metal straps over the dome, deep carved organic-industrial ornament on every side, small violet light slits at the edges, and a darker front band along the bottom edge. Same palette, same ornament, same footprint: the vault's outline sits exactly where the attached picture's outline sits, scaled to the larger canvas, and never reaches further toward any edge.",
   "style_notes": "Matte painterly vanilla-RimWorld house style, realistic and grounded; one centred subject on a fully transparent background; the edges of the subject are crisp and solid against the transparency."
  },
  {

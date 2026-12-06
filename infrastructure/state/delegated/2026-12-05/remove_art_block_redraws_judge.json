@@ -1,0 +1,70 @@
+{
+ "judge": "rm-judge fresh, did not make the art",
+ "brief": "design/RimMandrake/art_judge_brief.md",
+ "date": "2026-12-05",
+ "evidence_views": "/mnt/d/ClaudeWork/scratch/rm_artblock/judge_progress/views/",
+ "verdicts": [
+  {
+   "id": "bacta_medical_droid_v2",
+   "picture": "/mnt/d/ClaudeWork/scratch/rm_artblock/judge/bacta_medical_droid_v2.png",
+   "sha256": "aa4e1e2cfee7cdf5997a77c9a021ceb1dce33ae0831139537d0f3749a637cee4",
+   "target_def": "RSW_MedicalDroid",
+   "verdict": "CUT",
+   "reasons": [
+    "Does not read as a Star Wars medical droid: a chubby white plastic robot with a cartoon two-lens face and a real-world red-cross emblem (Baymax/toy read). Neither canon line in droid_fx7 looks like this (FX-7: tall steel blue-grey banded column sheathed in thin jointed arms; FX-9: squat near-black body with a red lamp row), and Star Wars medical droids carry no red cross.",
+    "Breaks the def's own promise and B1. The RSW_MedicalDroid description says 'a squat, multi-limbed automaton bristling with surgical waldos and diagnostic sensors'; the picture shows two stubby arms with one blade each and no sensor array. B1 says 'Not toy-figurine flat cel', and the rounded chibi figurine look is that."
+   ],
+   "notes": [
+    "Passes D: a 1x1 Graphic_Single, solid subject inside the canvas (bbox 11-116 x 12-118), real alpha, no outline, white body clearly apart from the ground at 32 px/cell; the white/silver palette suits the bacta tank siblings.",
+    "Redo brief: keep it squat and floor-standing, but make it FX-series in look: a banded drum with a sensor ring or turret, several thin jointed surgical arms (at least one projecting past the body), blue-grey or dark plating, sensor lamps instead of cartoon eyes, no red cross.",
+    "The current RSW_MedicalDroid.png is a flat script-drawn stand-in (E2, no art), so the slot still owes art; it is not owner-kept, so E3 does not apply."
+   ]
+  },
+  {
+   "id": "bacta_spray_v2",
+   "picture": "/mnt/d/ClaudeWork/scratch/rm_artblock/judge/bacta_spray_v2.png",
+   "sha256": "c8e2489af362d17084040d9fb3bed346929f42f3ce482a5bbbf4ce86246189ce",
+   "target_def": "RSW_BactaSpray",
+   "verdict": "KEEP",
+   "reasons": [
+    "Keeps the def's promise of 'a pressurized canister of atomized bacta': a brushed-metal pressure can with an actuator cap and side nozzle, a cyan bacta window and a ribbed grip, painted in the grounded painterly register with no outline (B1, B1a).",
+    "Matches its bacta siblings (B3): the same silver-white metal and cyan bacta as RSW_Bacta and the bacta tank. The subject sits inside the 128 px canvas with real alpha (D3, D4) and reads at play zoom as a bright canister on dark ground (B2)."
+   ],
+   "notes": [
+    "polish: at 24 px (drawSize 0.75 at 32 px/cell) its silhouette is close to the RSW_Bacta canister's; the ribbed grip band is what tells them apart.",
+    "No canon entry for this item. The current texture is a flat script stand-in (E2), not owner-kept."
+   ]
+  },
+  {
+   "id": "RSW_RakatanStasisCasket_v2_east",
+   "picture": "/mnt/d/ClaudeWork/scratch/rm_artblock/judge/RSW_RakatanStasisCasket_v2_east.png",
+   "sha256": "5035de96b72ed0bc42e7a3001c497a308493fcbc2337cdae55d72d3781915ab1",
+   "target_def": "RSW_RakatanStasisCasket_Wrecked (east/west)",
+   "verdict": "KEEP",
+   "reasons": [
+    "It reads as the same casket as the south view (sha 982092f0..., judged from /mnt/d/ClaudeWork/scratch/rm_artblock/casket_v1_south.png because the artstore path given in the brief no longer exists): the same dark bronze-black ribbed frame, angular corner blocks, ribbed end caps and cloudy violet crystal lid, in the same painted register, turned to lie lengthwise (C2, B3).",
+    "Nothing runs off the canvas. The (1,0,256,123) alpha bbox comes only from near-invisible fringe pixels at alpha<=31. The solid subject (alpha>=32) spans x 3-252 and y 25-102, so it fills the two-cell length with a few px margin and sits vertically centred (D3, D4)."
+   ],
+   "notes": [
+    "polish: next to the south view the east is a little longer and slimmer (about 248x76 px against the south view's 93x217 px, so about 14% longer and 18% thinner). It reads as the same object and is not a size-class change.",
+    "polish: the alpha 1-31 speckle at the canvas edges is invisible in game; trimming it is optional.",
+    "The rakata canon folder's Must show lines cover the species, not furniture. Its architecture note (pale, smooth, organic) is guidance only. The casket follows its existing south view, as briefed."
+   ]
+  },
+  {
+   "id": "RSW_RakatanStasisVault_v3_east",
+   "picture": "/mnt/d/ClaudeWork/scratch/rm_artblock/judge/RSW_RakatanStasisVault_v3_east.png",
+   "sha256": "be33288ed110923ea4057cf5335d1218309d98d42726c81dbc68c1b0dd338117",
+   "target_def": "RSW_RakatanStasisVault (east)",
+   "verdict": "KEEP",
+   "reasons": [
+    "It reads as the same vault as the current east, south and north views: weathered bronze-grey stone and metal, a central dome ringed by the violet emitter ring, a ribbed cross strap, carved organic-industrial ornament, violet edge slits and the darker bottom band. Proportion and fill match too: the solid subject covers 88% of the canvas, the same as the south view (C2, B3).",
+    "It doubles the resolution (512 px for a 3x3, i.e. ~170 px/cell; D2 'never down-resolve'). It has real alpha, no outline, and at 32 px/cell (96 px) the violet ring and bronze body still read clearly apart from the ground (B1a, B2, D4)."
+   ],
+   "notes": [
+    "polish: the east will be 512 px while the south and north stay at 256 px, so it will look slightly crisper than its sibling facings; the violet is a touch more saturated than on the south.",
+    "The rakata canon has no vault Must show. The vault keeps its existing blocky bronze design and does not follow the canon architecture note (pale, few right angles); that note is guidance, not a check."
+   ]
+  }
+ ]
+}
