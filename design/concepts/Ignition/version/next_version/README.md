@@ -216,3 +216,17 @@ one new fluid type through the current transport, then stop the trial if it need
 - The hover word for smoke went into 0.1.0 (Game/SmokeReadout.cs, Kernel/RM_SmokePaint.HoverWord; item
   RIMMANDRAKE_FIX_IGNITION_OPEN_SET_BEFORE_VISIT_THREE), because the batch fix before in-game visit 3 takes every point of
   his early look. Nothing of it is left for the next version.
+
+## The game-side step runs offline
+
+- What you see: nothing new. A fault in the per-tick wiring (which emission is flame-born, which wind a puff or ash
+  parcel reads, the lee and wall arguments, when an inflow source ends, the hot-wall hold counter, the switch gates)
+  goes red offline before it can reach a live pass or his look.
+- The work: move that step logic out of `Source/Game/*.cs` into one kernel-side step over `IIgnitionMap`, so
+  `Game/*.cs` only reads and writes Verse, and a fake-grid test runs the step the game runs
+  (`design/specs/2026-12-05-in-game-acceptance-grill/root.md` Part B1). ESTIMATE medium. Acceptance: each grill fault
+  P2, P5, P6, W3, W4, W6, F3, F5, H1, H3 (`design/specs/2026-12-05-in-game-acceptance-grill/mutation_faults/`) reads red
+  in `python3 src/RimMandrake/rimflow/mutation_census.py run Ignition --faults <its diff>`.
+- Evidence: the game-side census of 0.1.0 (`version/mutation_census.json`) named 20 of 25 game-side files that no
+  offline test turns red, among them `Air.cs`, `Wind.cs`, `Fire.cs`, `FireWeather.cs` and `HeatAshSky.cs`; all 10
+  grill faults survived. Recommendation: **NEXT VERSION**, first in its build order.

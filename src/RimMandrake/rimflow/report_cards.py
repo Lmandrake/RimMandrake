@@ -1526,6 +1526,9 @@ def main(argv=None):
         for c in CARDS:
             s, w = states[c]
             print("%-20s %-15s %s" % (CARD_NAME[c], s, w))
+            if c == "offline_build":     # it lists; it moves no state (design/specs/2026-12-05-game-side-mutation-census)
+                import mutation_census as MC
+                print("%-20s %-15s %s" % ("", "", MC.card_line(REPO, a.mod)))
     return 0 if all(s != CNL for s, _w in states.values()) else 2
 
 

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-05-game-side-mutation-census/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_mutation_census.py"
+}

@@ -1,0 +1,821 @@
+{
+ "baseline": {
+  "python3 -m unittest discover -s design/specs/2026-12-01-ignition-engine-proof/sim -q": {
+   "labels": [],
+   "rc": 0,
+   "seconds": 2.4,
+   "tail": "OK",
+   "timed_out": false
+  },
+  "python3 src/RimMandrake/Ignition/selftest_ignition.py": {
+   "labels": [
+    "FAIL [csharp_kernels] (rc=1)",
+    "FAIL [tar_mask/the_corner_byte_is_exact_and_cheap]"
+   ],
+   "rc": 1,
+   "seconds": 99.5,
+   "tail": "IGNITION_SELFTEST: FAIL (10/11 checks passed)",
+   "timed_out": false
+  },
+  "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py": {
+   "labels": [
+    "ERROR: test_uncollected_decision_key_is_a_wiring_failure (__main__.ReadingRegressions.test_uncollected_decision_key_is_a_wiring_failure)"
+   ],
+   "rc": 1,
+   "seconds": 11.9,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/d/RimTest/data/scratch/mutation_census/Ignition-528001-1796541069/infrastructure/state/cherrypicker/CherryPicker.SHIP.xml'",
+   "timed_out": false
+  }
+ },
+ "commands": [
+  "python3 -m unittest discover -s design/specs/2026-12-01-ignition-engine-proof/sim -q",
+  "python3 src/RimMandrake/Ignition/selftest_ignition.py",
+  "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py"
+ ],
+ "counts": {
+  "COULD NOT LOOK": 1,
+  "GUARDED": 4,
+  "INVALID": 0,
+  "UNGUARDED": 20
+ },
+ "dirty": false,
+ "files": {
+  "src/RimMandrake/Ignition/Source/Game/Air.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/Black.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/Blast.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/Breathing.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/BurnRead.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/Comps.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/Cover.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/DunesAdapter.cs": "GUARDED",
+  "src/RimMandrake/Ignition/Source/Game/Fan.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/Fire.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/FireOrders.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/FireWeather.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/Fixtures.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/GasAndHazard.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/HeatAshSky.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/Jobs.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/Patches.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/RM_GameIgnitionMap.cs": "GUARDED",
+  "src/RimMandrake/Ignition/Source/Game/RM_IgnitionMapComponent.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/RM_IgnitionSave.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/SmokePaint.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/Game/SmokeReadout.cs": "GUARDED",
+  "src/RimMandrake/Ignition/Source/Game/Wind.cs": "UNGUARDED",
+  "src/RimMandrake/Ignition/Source/RM_IgnitionMod.cs": "COULD NOT LOOK",
+  "src/RimMandrake/Ignition/Source/RM_IgnitionSettings.cs": "GUARDED"
+ },
+ "folder": "src/RimMandrake/Ignition",
+ "game_side_files": [
+  "src/RimMandrake/Ignition/Source/Game/Air.cs",
+  "src/RimMandrake/Ignition/Source/Game/Black.cs",
+  "src/RimMandrake/Ignition/Source/Game/Blast.cs",
+  "src/RimMandrake/Ignition/Source/Game/Breathing.cs",
+  "src/RimMandrake/Ignition/Source/Game/BurnRead.cs",
+  "src/RimMandrake/Ignition/Source/Game/Comps.cs",
+  "src/RimMandrake/Ignition/Source/Game/Cover.cs",
+  "src/RimMandrake/Ignition/Source/Game/DunesAdapter.cs",
+  "src/RimMandrake/Ignition/Source/Game/Fan.cs",
+  "src/RimMandrake/Ignition/Source/Game/Fire.cs",
+  "src/RimMandrake/Ignition/Source/Game/FireOrders.cs",
+  "src/RimMandrake/Ignition/Source/Game/FireWeather.cs",
+  "src/RimMandrake/Ignition/Source/Game/Fixtures.cs",
+  "src/RimMandrake/Ignition/Source/Game/GasAndHazard.cs",
+  "src/RimMandrake/Ignition/Source/Game/HeatAshSky.cs",
+  "src/RimMandrake/Ignition/Source/Game/Jobs.cs",
+  "src/RimMandrake/Ignition/Source/Game/Patches.cs",
+  "src/RimMandrake/Ignition/Source/Game/RM_GameIgnitionMap.cs",
+  "src/RimMandrake/Ignition/Source/Game/RM_IgnitionMapComponent.cs",
+  "src/RimMandrake/Ignition/Source/Game/RM_IgnitionSave.cs",
+  "src/RimMandrake/Ignition/Source/Game/SmokePaint.cs",
+  "src/RimMandrake/Ignition/Source/Game/SmokeReadout.cs",
+  "src/RimMandrake/Ignition/Source/Game/Wind.cs",
+  "src/RimMandrake/Ignition/Source/RM_IgnitionMod.cs",
+  "src/RimMandrake/Ignition/Source/RM_IgnitionSettings.cs"
+ ],
+ "made_at": "2026-12-05T23:11:09-0800",
+ "mod": "Ignition",
+ "mode": "sites",
+ "plants": [
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/Air.cs"
+   ],
+   "id": "Air.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 134.0,
+   "sites": [
+    {
+     "line": 88,
+     "op": "==",
+     "to": "!="
+    },
+    {
+     "line": 244,
+     "op": "||",
+     "to": "&&"
+    },
+    {
+     "line": 417,
+     "op": "<=",
+     "to": ">"
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/Black.cs"
+   ],
+   "id": "Black.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 127.5,
+   "sites": [
+    {
+     "line": 52,
+     "op": "!=",
+     "to": "=="
+    },
+    {
+     "line": 100,
+     "op": "&&",
+     "to": "||"
+    },
+    {
+     "line": 160,
+     "op": "&&",
+     "to": "||"
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/Blast.cs"
+   ],
+   "id": "Blast.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 110.5,
+   "sites": [
+    {
+     "line": 64,
+     "op": "!=",
+     "to": "=="
+    },
+    {
+     "line": 117,
+     "op": "&&",
+     "to": "||"
+    },
+    {
+     "line": 188,
+     "op": "==",
+     "to": "!="
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/Breathing.cs"
+   ],
+   "id": "Breathing.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 111.1,
+   "sites": [
+    {
+     "line": 59,
+     "op": "&&",
+     "to": "||"
+    },
+    {
+     "line": 125,
+     "op": "||",
+     "to": "&&"
+    },
+    {
+     "line": 179,
+     "op": "&&",
+     "to": "||"
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/BurnRead.cs"
+   ],
+   "id": "BurnRead.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 103.5,
+   "sites": [
+    {
+     "line": 25,
+     "op": "false",
+     "to": "true"
+    },
+    {
+     "line": 56,
+     "op": "==",
+     "to": "!="
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/Comps.cs"
+   ],
+   "id": "Comps.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 110.8,
+   "sites": [
+    {
+     "line": 42,
+     "op": "||",
+     "to": "&&"
+    },
+    {
+     "line": 182,
+     "op": "==",
+     "to": "!="
+    },
+    {
+     "line": 229,
+     "op": "==",
+     "to": "!="
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/Cover.cs"
+   ],
+   "id": "Cover.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 97.7,
+   "sites": [
+    {
+     "line": 28,
+     "op": ">=",
+     "to": "<"
+    },
+    {
+     "line": 58,
+     "op": "false",
+     "to": "true"
+    },
+    {
+     "line": 72,
+     "op": "false",
+     "to": "true"
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": "python3 src/RimMandrake/Ignition/selftest_ignition.py",
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/DunesAdapter.cs"
+   ],
+   "id": "DunesAdapter.cs",
+   "labels": [
+    "FAIL [ash_depth_provider]"
+   ],
+   "reading": "RED",
+   "seconds": 111.0,
+   "sites": [
+    {
+     "line": 43,
+     "op": "||",
+     "to": "&&"
+    },
+    {
+     "line": 50,
+     "op": "!=",
+     "to": "=="
+    },
+    {
+     "line": 77,
+     "op": "||",
+     "to": "&&"
+    }
+   ],
+   "why": "new FAIL labels; last line: IGNITION_SELFTEST: FAIL (9/11 checks passed)"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/Fan.cs"
+   ],
+   "id": "Fan.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 105.4,
+   "sites": [
+    {
+     "line": 17,
+     "op": "||",
+     "to": "&&"
+    },
+    {
+     "line": 47,
+     "op": "==",
+     "to": "!="
+    },
+    {
+     "line": 56,
+     "op": "||",
+     "to": "&&"
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/Fire.cs"
+   ],
+   "id": "Fire.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 120.8,
+   "sites": [
+    {
+     "line": 69,
+     "op": "false",
+     "to": "true"
+    },
+    {
+     "line": 171,
+     "op": "false",
+     "to": "true"
+    },
+    {
+     "line": 357,
+     "op": "!=",
+     "to": "=="
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/FireOrders.cs"
+   ],
+   "id": "FireOrders.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 104.3,
+   "sites": [
+    {
+     "line": 49,
+     "op": "false",
+     "to": "true"
+    },
+    {
+     "line": 65,
+     "op": "==",
+     "to": "!="
+    },
+    {
+     "line": 85,
+     "op": "!=",
+     "to": "=="
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/FireWeather.cs"
+   ],
+   "id": "FireWeather.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 99.7,
+   "sites": [
+    {
+     "line": 34,
+     "op": "!=",
+     "to": "=="
+    },
+    {
+     "line": 83,
+     "op": "==",
+     "to": "!="
+    },
+    {
+     "line": 88,
+     "op": "==",
+     "to": "!="
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/Fixtures.cs"
+   ],
+   "id": "Fixtures.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 94.9,
+   "sites": [
+    {
+     "line": 168,
+     "op": "==",
+     "to": "!="
+    },
+    {
+     "line": 289,
+     "op": "false",
+     "to": "true"
+    },
+    {
+     "line": 400,
+     "op": "!=",
+     "to": "=="
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/GasAndHazard.cs"
+   ],
+   "id": "GasAndHazard.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 96.2,
+   "sites": [
+    {
+     "line": 55,
+     "op": "!=",
+     "to": "=="
+    },
+    {
+     "line": 74,
+     "op": "==",
+     "to": "!="
+    },
+    {
+     "line": 83,
+     "op": "&&",
+     "to": "||"
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/HeatAshSky.cs"
+   ],
+   "id": "HeatAshSky.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 99.7,
+   "sites": [
+    {
+     "line": 117,
+     "op": "true",
+     "to": "false"
+    },
+    {
+     "line": 353,
+     "op": "||",
+     "to": "&&"
+    },
+    {
+     "line": 572,
+     "op": "&&",
+     "to": "||"
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/Jobs.cs"
+   ],
+   "id": "Jobs.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 90.1,
+   "sites": [
+    {
+     "line": 79,
+     "op": "==",
+     "to": "!="
+    },
+    {
+     "line": 142,
+     "op": "==",
+     "to": "!="
+    },
+    {
+     "line": 197,
+     "op": "false",
+     "to": "true"
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/Patches.cs"
+   ],
+   "id": "Patches.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 90.8,
+   "sites": [
+    {
+     "line": 47,
+     "op": "||",
+     "to": "&&"
+    },
+    {
+     "line": 66,
+     "op": "&&",
+     "to": "||"
+    },
+    {
+     "line": 96,
+     "op": "||",
+     "to": "&&"
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": "python3 src/RimMandrake/Ignition/selftest_ignition.py",
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/RM_GameIgnitionMap.cs"
+   ],
+   "id": "RM_GameIgnitionMap.cs",
+   "labels": [
+    "FAIL [edifice_fuel] (rc=82)"
+   ],
+   "reading": "RED",
+   "seconds": 90.2,
+   "sites": [
+    {
+     "line": 40,
+     "op": ">=",
+     "to": "<"
+    },
+    {
+     "line": 58,
+     "op": "&&",
+     "to": "||"
+    },
+    {
+     "line": 95,
+     "op": "!=",
+     "to": "=="
+    }
+   ],
+   "why": "new FAIL labels; last line: IGNITION_SELFTEST: FAIL (9/11 checks passed)"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/RM_IgnitionMapComponent.cs"
+   ],
+   "id": "RM_IgnitionMapComponent.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 88.2,
+   "sites": [
+    {
+     "line": 36,
+     "op": "==",
+     "to": "!="
+    },
+    {
+     "line": 139,
+     "op": "&&",
+     "to": "||"
+    },
+    {
+     "line": 162,
+     "op": "==",
+     "to": "!="
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/RM_IgnitionSave.cs"
+   ],
+   "id": "RM_IgnitionSave.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 89.7,
+   "sites": [
+    {
+     "line": 38,
+     "op": "==",
+     "to": "!="
+    },
+    {
+     "line": 83,
+     "op": "==",
+     "to": "!="
+    },
+    {
+     "line": 104,
+     "op": "==",
+     "to": "!="
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/SmokePaint.cs"
+   ],
+   "id": "SmokePaint.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 89.4,
+   "sites": [
+    {
+     "line": 132,
+     "op": "||",
+     "to": "&&"
+    },
+    {
+     "line": 222,
+     "op": "<=",
+     "to": ">"
+    },
+    {
+     "line": 357,
+     "op": "!=",
+     "to": "=="
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": "python3 src/RimMandrake/Ignition/selftest_ignition.py",
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/SmokeReadout.cs"
+   ],
+   "id": "SmokeReadout.cs",
+   "labels": [
+    "FAIL [game_smoke"
+   ],
+   "reading": "RED",
+   "seconds": 90.4,
+   "sites": [
+    {
+     "line": 58,
+     "op": "&&",
+     "to": "||"
+    },
+    {
+     "line": 63,
+     "op": "||",
+     "to": "&&"
+    },
+    {
+     "line": 70,
+     "op": "||",
+     "to": "&&"
+    }
+   ],
+   "why": "new FAIL labels; last line: IGNITION_SELFTEST: FAIL (9/11 checks passed)"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/Game/Wind.cs"
+   ],
+   "id": "Wind.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 87.2,
+   "sites": [
+    {
+     "line": 71,
+     "op": "&&",
+     "to": "||"
+    },
+    {
+     "line": 118,
+     "op": "false",
+     "to": "true"
+    },
+    {
+     "line": 200,
+     "op": "||",
+     "to": "&&"
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/Ignition/Source/RM_IgnitionMod.cs"
+   ],
+   "id": "RM_IgnitionMod.cs",
+   "labels": [],
+   "reading": "COULD NOT LOOK",
+   "seconds": 0,
+   "sites": [],
+   "why": "the file has no site to flip"
+  },
+  {
+   "by": "python3 src/RimMandrake/Ignition/selftest_ignition.py",
+   "files": [
+    "src/RimMandrake/Ignition/Source/RM_IgnitionSettings.cs"
+   ],
+   "id": "RM_IgnitionSettings.cs",
+   "labels": [
+    "FAIL [validation_static] (rc=1)"
+   ],
+   "reading": "RED",
+   "seconds": 90.8,
+   "sites": [
+    {
+     "line": 23,
+     "op": "true",
+     "to": "false"
+    },
+    {
+     "line": 76,
+     "op": "true",
+     "to": "false"
+    },
+    {
+     "line": 121,
+     "op": "!=",
+     "to": "=="
+    }
+   ],
+   "why": "new FAIL labels; last line: IGNITION_SELFTEST: FAIL (9/11 checks passed)"
+  }
+ ],
+ "rev": "548d10e84aaf260793d3fd0ef34be08a6c6ace7b",
+ "roots": [
+  "design/concepts/Ignition",
+  "design/specs/2026-12-01-ignition-absorb-census",
+  "design/specs/2026-12-01-ignition-engine-proof/sim",
+  "src/RimMandrake/Ignition",
+  "src/RimMandrake/Utils"
+ ],
+ "sites_per_file": 3,
+ "state": "READ",
+ "unguarded": [
+  "src/RimMandrake/Ignition/Source/Game/Air.cs",
+  "src/RimMandrake/Ignition/Source/Game/Black.cs",
+  "src/RimMandrake/Ignition/Source/Game/Blast.cs",
+  "src/RimMandrake/Ignition/Source/Game/Breathing.cs",
+  "src/RimMandrake/Ignition/Source/Game/BurnRead.cs",
+  "src/RimMandrake/Ignition/Source/Game/Comps.cs",
+  "src/RimMandrake/Ignition/Source/Game/Cover.cs",
+  "src/RimMandrake/Ignition/Source/Game/Fan.cs",
+  "src/RimMandrake/Ignition/Source/Game/Fire.cs",
+  "src/RimMandrake/Ignition/Source/Game/FireOrders.cs",
+  "src/RimMandrake/Ignition/Source/Game/FireWeather.cs",
+  "src/RimMandrake/Ignition/Source/Game/Fixtures.cs",
+  "src/RimMandrake/Ignition/Source/Game/GasAndHazard.cs",
+  "src/RimMandrake/Ignition/Source/Game/HeatAshSky.cs",
+  "src/RimMandrake/Ignition/Source/Game/Jobs.cs",
+  "src/RimMandrake/Ignition/Source/Game/Patches.cs",
+  "src/RimMandrake/Ignition/Source/Game/RM_IgnitionMapComponent.cs",
+  "src/RimMandrake/Ignition/Source/Game/RM_IgnitionSave.cs",
+  "src/RimMandrake/Ignition/Source/Game/SmokePaint.cs",
+  "src/RimMandrake/Ignition/Source/Game/Wind.cs"
+ ]
+}

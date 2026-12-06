@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_mutation_census.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/mutation_census.py",
+    "src/RimMandrake/rimflow/report_cards.py",
+    "design/specs/2026-12-05-game-side-mutation-census/boundary.md"
+  ],
+  "_why": "the game-side mutation census on the Offline build card (RIMMANDRAKE_NAME_GAME_SIDE_FILES_NO_OFFLINE_TEST_CATCHES_TEN_FAULTS_GREEN)"
+}
