@@ -67,9 +67,11 @@ namespace RimMandrake.Graffiti
                 {
                     twinLine = "TWIN REFUSED no exit tag to copy";
                 }
-                else if (!GraffitiJobUtility.TryFindWallMarkCellNear(Cell(W / 2, 2), map, out cell) || !cell.Roofed(map))
+                // The room's own front face, under its roof: the main wall's inside row (Face). TryFindWallMarkCellNear is the exit tagger's
+                // finder and takes exterior cells only, so it never found one in here (visit 1 on ArchBig, 2026-12-06: TWIN REFUSED every run).
+                else if (!(cell = Face(W / 2)).Roofed(map) || !GraffitiJobUtility.OnFace(cell, map))
                 {
-                    twinLine = "TWIN REFUSED no roofed face in the room";
+                    twinLine = "TWIN REFUSED no roofed face in the room at " + cell;
                 }
                 else
                 {

@@ -49,7 +49,7 @@ WANT = {
     "A6": {"unforcedOwn": "False", "unforcedDevotional": "False", "unforcedControl": "True",
            "forcedOwn": "True", "forcedDevotional": "True", "ordered": "True"},
     "A6done": {"ownGone": "True", "devotionalGone": "True"},
-    "A7": {"painted": "3", "matched": "3", "pending": "0"},
+    "A7": {"painted": "3", "matched": "3", "pending": "0", "adjacentRefused": "True"},
 }
 # a Graffiti-owned load error: an error-kind line that names anything Graffiti (namespace, def prefix, package, or one of
 # its XML file names such as ThingDefs_Graffiti.xml) on itself or on its own continuation lines (indented, or a stack frame

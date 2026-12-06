@@ -418,16 +418,20 @@ namespace RimMandrake.Graffiti
             designated = new List<IntVec3>();
             designatedDefs = new List<ThingDef>();
             int accepted = 0;
+            // Six cells apart, so no two of the marks overlap; then a fourth order on the cell beside the first must be refused (the bar's
+            // "exactly the marks ordered": side by side, the second would go over the first; visit 1, 2026-12-06, painted 1 of 3 at 15,16,17).
             for (int i = 0; i < chosen.Count; i++)
             {
-                IntVec3 c = Face(15 + i);
+                IntVec3 c = Face(3 + 6 * i);
+                field.SetValue(designator, chosen[i]);
                 if (!designator.CanDesignateCell(c).Accepted) continue;
                 accepted++;
-                field.SetValue(designator, chosen[i]);
                 designator.DesignateSingleCell(c);
                 designated.Add(c);
                 designatedDefs.Add(chosen[i]);
             }
+            field.SetValue(designator, chosen[0]);
+            adjacentRefused = designated.Count > 0 && !designator.CanDesignateCell(designated[0] + IntVec3.East).Accepted;
             WorkGiverDef wgDef = DefDatabase<WorkGiverDef>.GetNamed("RM_PaintGraffitiDesignated");
             var wg = (WorkGiver_Scanner)wgDef.Worker;
             int ordered = 0;
@@ -441,6 +445,8 @@ namespace RimMandrake.Graffiti
             return "DESIGNATED " + designated.Count + " | accepted " + accepted + " | ordered " + ordered
                 + " | marks " + string.Join(",", chosen.Select(d => d.defName));
         }
+
+        private static bool adjacentRefused;
 
         public static string DesignateRead(string args)
         {
@@ -458,7 +464,7 @@ namespace RimMandrake.Graffiti
             }
             int pending = designated.Count(c => map.designationManager.DesignationAt(c, RMGraffitiDefOf.RM_PaintGraffitiHere) != null);
             return "READ painted " + painted + " | matched " + matched + " | of " + designated.Count + " | pending " + pending
-                + " | got " + string.Join(",", got) + " | job " + (colonist?.CurJobDef?.defName ?? "none");
+                + " | adjacentRefused " + B(adjacentRefused) + " | got " + string.Join(",", got) + " | job " + (colonist?.CurJobDef?.defName ?? "none");
         }
 
         // ---------- A9: an order that outlived its wall (RIMMANDRAKE_REFUSE_HIDDEN_FACE_PAINT_ORDER_OUTLIVED_ITS_WALL) ----------

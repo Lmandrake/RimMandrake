@@ -26,6 +26,7 @@ from validation import (  # noqa: E402
     _classic,
     _flip,
     _graffiti_errors,
+    _log_mark,
     _held_exit,
     _load,
     _mark_rows,
@@ -206,19 +207,19 @@ def scene_ideo_removed_save_reload(t):
         finally:
             _static(t, SOCIAL_PROOF, "IdeoGuard", "on")
         _save(t, IDEO_REAL_SAVE)
-        _graffiti_errors(t)                                  # drain what the staging logged: only the load's lines count
+        mark = _log_mark(t)                                  # only the load's lines count: drain_log reads the recent log, it drains nothing
         _load(t, IDEO_CONTROL_SAVE)
         if t._guard():
-            errors = _graffiti_errors(t)
+            errors = _graffiti_errors(t, since=mark)
             if not errors:
                 raise ExpectationFailed("SITE: the save with the guard skipped loaded with no reference error, so a zero below "
                                         "would read nothing: the mark held no dead ideoligion")
             t._current.detail = "%d error(s), e.g. %s" % (len(errors), errors[0][:200])
 
     with t.component("save_reloads_zero_graffiti_reference_errors"):
-        _graffiti_errors(t)
+        mark = _log_mark(t)
         _load(t, IDEO_REAL_SAVE)
-        errors = _graffiti_errors(t) if t._guard() else []
+        errors = _graffiti_errors(t, since=mark) if t._guard() else []
         if errors:
             raise ExpectationFailed("%d Graffiti reference error(s) on reload: %s" % (len(errors), errors[:5]))
 

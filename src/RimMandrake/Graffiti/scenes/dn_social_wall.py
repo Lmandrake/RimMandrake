@@ -14,6 +14,7 @@ if _GRAFFITI not in sys.path:
 
 from modcheck import Suite  # noqa: E402
 from validation import (  # noqa: E402
+    _id_of,
     _order_walk,
     ART_DEF,
     BREAK_GATE_ITEM,
@@ -337,9 +338,9 @@ def scene_answer_wall(t):
             _hot(t, owner)
             _wall_run(t, wx, wz, 4)
             t.bridge_call("jawa/map_commit")
-            for cx in range(wx, wx + 4):
-                for cz in (wz - 1, wz + 1):
-                    _order_mark(t, owner, PLAIN_ORDER_DEF, "", cx, cz)
+            # One mark on the stub's front face (row wz - 1): the north row is the hidden back face (the brush spends an order there) and
+            # four 2-wide marks side by side go over each other (visit 1 on ArchBig, 2026-12-06: the order at (105,151) never painted)
+            _order_mark(t, owner, PLAIN_ORDER_DEF, "", wx + 1, wz - 1)
             _hold_at(t, owner, wx + 1, wz - 6, ticks=300)
             _hold_at(t, painter, wx + 1, wz - 2, ticks=300)
             t.bridge_call("jawa/set_draft", pawnId=painter, drafted=False)
@@ -347,7 +348,7 @@ def scene_answer_wall(t):
             if t._guard() and not (r or {}).get("started"):
                 raise ExpectationFailed("jawa/pawn_force_mental_break %s did not start the spree: %r" % (painter, r))
             grudge = None
-            with _own_spree([painter]):
+            with _own_spree([_id_of(t, painter)]):
                 waited = 0
                 while waited < 12000 and t._guard():
                     t.wait_ticks(500)
@@ -500,10 +501,11 @@ def scene_temperament(t):
             if not ((r or {}).get("started") and (r or {}).get("mentalStateAfter") == CLEAN_STATE):
                 raise ExpectationFailed("the cleaning break did not start %s: %r" % (CLEAN_STATE, r))
             waited, gone = 0, []
-            while waited < 6000 and not gone and t._guard():
-                t.wait_ticks(500)
-                waited += 500
-                gone = sorted(set(before) - set(_all_marks(t, _whole_map(t))))
+            with _own_spree([_id_of(t, "GrfNeat")], state=CLEAN_STATE):
+                while waited < 6000 and not gone and t._guard():
+                    t.wait_ticks(500)
+                    waited += 500
+                    gone = sorted(set(before) - set(_all_marks(t, _whole_map(t))))
             if not gone:
                 raise ExpectationFailed("the clean freak in %s scrubbed no mark in %d ticks" % (CLEAN_STATE, waited))
             t._current.detail = "mood margin %.2f; scrubbed %s in %d ticks" % (float(th["marginToMinor"]), gone, waited)
@@ -681,6 +683,9 @@ def scene_reread_clock(t):
         _hold_at(t, roomed, x + 16, z + 6)
         _hold_at(t, yard, x - 4, z - 7)
         _hold_at(t, walker, x - 24, z - 2)                # out of sight of every mark while they are painted
+        # the mockery's subject, free, read the mark about itself and answered it (a Scrub): m1 was gone before its read could be aged
+        # (visit 1 on ArchBig, 2026-12-06: 'error=no mark at (121, 0, 124)'). It waits drafted beside the painter's far spot, out of sight.
+        _hold_at(t, subject, x + 24, z - 14, ticks=0)
         for (cx, cz), defn in ((m1, MOCKERY_DEF), (m2, PLAIN_ORDER_DEF), (m3, MOCKERY_DEF)):
             _order_mark(t, painter, defn, subject if defn == MOCKERY_DEF else "", cx, cz)
         t.bridge_call("jawa/set_draft", pawnId=painter, drafted=True)

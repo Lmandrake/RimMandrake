@@ -178,6 +178,10 @@ def scene_art_skill(t):
             _recruit(t, viewer)
         for viewer in ("GrfSeeCtlA", "GrfSeeCtlB"):
             _recruit(t, viewer)
+        # the control's viewers wait shut in their own rooms from now on: free, they read the skilled and clumsy marks as they were painted
+        # and held both thoughts at the control (visit 1 on ArchBig, 2026-12-06); a mark is read only from its own room
+        for key, viewer in (("ctl_a", "GrfSeeCtlA"), ("ctl_b", "GrfSeeCtlB")):
+            _hold_at(t, viewer, *cells[key][0], ticks=0)
         _no_cleaning(t)
         rolled = {}
         for key, (painter, art, viewer) in sorted(cast.items()):

@@ -658,9 +658,11 @@ namespace RimMandrake.Graffiti
             }
             delta = comp.ChargeVisit(v.Faction, delta);
             if (delta == 0) return false;
-            Trace(v.LabelShort + " of " + v.Faction.Name + " reads " + m.def.defName.Replace("RM_Graffiti_", "") + "@" + m.Position + ": goodwill " + delta);
             HistoryEventDef reason = delta > 0 ? RMGraffitiDefOf.RM_Graffiti_SharedSign : RMGraffitiDefOf.RM_Graffiti_WallInsult;
+            int was = v.Faction.GoodwillWith(Faction.OfPlayer);     // the game scales a charge before it lands: the line says both (visit 1)
             v.Faction.TryAffectGoodwillWith(Faction.OfPlayer, delta, canSendMessage: true, canSendHostilityLetter: true, reason, new GlobalTargetInfo(v));
+            Trace(v.LabelShort + " of " + v.Faction.Name + " reads " + m.def.defName.Replace("RM_Graffiti_", "") + "@" + m.Position + ": goodwill " + delta
+                + " (moved " + (v.Faction.GoodwillWith(Faction.OfPlayer) - was) + ")");
             Say(v, delta > 0 ? "A good sign, that." : "So that's what they think of us.", delta > 0 ? Tone.Warm : Tone.Angry);
             if (delta <= -5 && RM_GraffitiSettings.socialMessagesEnabled)
             {

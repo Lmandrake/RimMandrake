@@ -14,6 +14,7 @@ if _GRAFFITI not in sys.path:
 
 from modcheck import Suite  # noqa: E402
 from validation import (  # noqa: E402
+    _id_of,
     _order_walk,
     ART_DEF,
     ExpectationFailed,
@@ -307,7 +308,12 @@ def wall_closeup(t):
 
     with t.component("lane_marks_on_their_front_face", shows=["mark_sits_on_the_wall"]):
         if t._guard():
-            faces, _ = _static(t, "RimMandrake.Graffiti.Filth_Mark", "ProbeWallFaces")
+            # ProbeWallFaces() takes no argument: _static's one-space argument binds a one-string probe and finds no such overload here
+            # (visit 1, 2026-12-06: 'No public static ProbeWallFaces with 1 params'); the bridge reads '' as zero arguments
+            r = t.bridge_call("jawa/static_call", type="RimMandrake.Graffiti.Filth_Mark", method="ProbeWallFaces", args="")
+            faces = str((r or {}).get("result") or "")
+            if t._guard() and not (r or {}).get("success"):
+                raise ExpectationFailed("Filth_Mark.ProbeWallFaces() answered %r" % (r,))
             mm = re.search(r"mismatch=(\d+)", faces)
             if not mm or int(mm.group(1)) != 0:
                 raise ExpectationFailed("Filth_Mark.ProbeWallFaces: %r (a mark records a side with no wall behind it)" % faces)
@@ -566,7 +572,7 @@ def scene_spree_corridor(t):
             r = t.bridge_call("jawa/pawn_force_mental_break", pawn="GrfRun", breakDef=SPREE_BREAK)
             if not (r or {}).get("started"):
                 raise ExpectationFailed("SITE: the spree break did not start: %r" % r)
-            with _own_spree(["GrfRun"]):
+            with _own_spree([_id_of(t, "GrfRun")]):
                 t.wait_ticks(4000)
             t.bridge_call("jawa/set_draft", pawnId="GrfRun", drafted=True)
             _order_walk(t, "GrfRun", x0 - 6, z - 14)

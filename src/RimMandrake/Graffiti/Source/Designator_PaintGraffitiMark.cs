@@ -63,6 +63,21 @@ namespace RimMandrake.Graffiti
             {
                 return "Paint goes on a wall's face: stand south of the wall, where its face is in view.";
             }
+            // Bar player_orders: the player gets exactly the marks ordered. Two orders whose marks would overlap on the wall cannot both be
+            // painted: the second goes over the first (Filth_Mark.MakeMark), so three orders side by side left one mark (visit 1 on ArchBig,
+            // 2026-12-06, sc_player_orders: painted 1 of 3). The second order is refused at the click instead, in words.
+            float mine = chosenMark != null ? GraffitiPool.WidthOf(chosenMark) : 1f;
+            MapComponent_GraffitiOrders orders = MapComponent_GraffitiOrders.For(Map);
+            foreach (Designation d in Map.designationManager.SpawnedDesignationsOfDef(RMGraffitiDefOf.RM_PaintGraffitiHere))
+            {
+                IntVec3 o = d.target.Cell;
+                if (o.z != loc.z || o == loc) continue;
+                float theirs = GraffitiPool.WidthOf(orders?.OrderAt(o)) ;
+                if (System.Math.Abs(o.x - loc.x) < (mine + theirs) / 2f)
+                {
+                    return "Too close to another paint order: the two marks would cover each other.";
+                }
+            }
             return true;
         }
 

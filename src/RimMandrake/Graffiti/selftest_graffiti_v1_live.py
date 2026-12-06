@@ -171,10 +171,11 @@ check(code("A6", CLEAN, extra=DONE.replace("devotionalGone True", "devotionalGon
 check(code("A6", CLEAN, extra="") == 2, "A6 without DONE not UNMEASURED")
 
 # A7 designator
-A7 = "READ painted 3 | matched 3 | of 3 | pending 0 | got RM_Graffiti_CrossOut,RM_Graffiti_Glyph_Collectivist,RM_Graffiti_Paste_Flyer | job none"
+A7 = "READ painted 3 | matched 3 | of 3 | pending 0 | adjacentRefused True | got RM_Graffiti_CrossOut,RM_Graffiti_Glyph_Collectivist,RM_Graffiti_Paste_Flyer | job none"
 check(code("A7", wrap(A7)) == 0, "A7 pass shape not passed")
 check(code("A7", A7.replace("matched 3", "matched 2")) == 1, "A7 a pool pick in place of the chosen mark passed")
 check(code("A7", A7.replace("painted 3", "painted 1").replace("pending 0", "pending 2")) == 1, "A7 unpainted passed")
+check(code("A7", A7.replace("adjacentRefused True", "adjacentRefused False")) == 1, "A7 an order beside another accepted passed")
 
 # A8 log
 LOADED = wrap("LOADED graffiti True | ideology True | thought True | raidHook True")

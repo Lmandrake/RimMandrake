@@ -226,20 +226,23 @@ SPREE_STATE = "RM_GraffitiPaintingSpreeState"
 
 
 @contextlib.contextmanager
-def _own_spree(painters):
+def _own_spree(painters, state=None):
     """clockgate.expected_disturbance for the row's OWN forced spree (GRAFFITI_NORTHSTAR_GREEN_FULL_1, pilot gen 11):
     the companion latches a colonist's new mental state as kind 'mental', severity 'threat', so without this the
     painter's own RM_GraffitiPaintingSpreeState stops safe_advance and the row reads UNMEASURED on every run. Matches
     only kind 'mental' on one of `painters` whose detail ends in the spree state: another pawn's break, any death or
     hostile still stops the clock (guard: selftest_graffiti_spree_surprise.py)."""
     import clockgate
+    # Pass thing ids (Human123): a nickname has no thing number, matched nothing, and the scene's own forced state stopped the clock
+    # (visit 1 on ArchBig, 2026-12-06: scene_spree_corridor's GrfRun, scene_temperament's cleaning break). `state`: another forced state.
+    want = state or SPREE_STATE
     ids = set(n for n in (clockgate._thing_number(p) for p in painters if p) if n is not None)
 
     def pred(tr):
         return (isinstance(tr, dict) and tr.get("kind") == "mental"
                 and clockgate._thing_number(tr.get("subjectId")) in ids
-                and str(tr.get("detail") or "").endswith(SPREE_STATE))
-    with clockgate.expected_disturbance("painter's own forced %s" % SPREE_STATE, pred):
+                and str(tr.get("detail") or "").endswith(want))
+    with clockgate.expected_disturbance("painter's own forced %s" % want, pred):
         yield
 
 
@@ -830,13 +833,29 @@ def _reload(t, name=RELOAD_SAVE):
     raise ExpectationFailed("save %r did not load back to a map within 300 s" % name)
 
 
-def _graffiti_errors(t):
-    """Error lines naming this mod's marks or a dead reference, drained from the game log (jawa/drain_log errorsOnly)."""
+def _log_mark(t):
+    """Write one unique warning into the game log (Verse.Log.Warning) and return its text: the start line of a _graffiti_errors(t, since=...)
+    reading. jawa/drain_log is NOT a drain: it returns the game's recent messages, newest last, every call (JawaBenchTerrainTools.DrainLog),
+    so a call made to "drain" first cleared nothing and the control load's two lines were read again as the real load's (visit 1 on ArchBig,
+    2026-12-06, H1_IDEO_RELOAD: the guard-on save held rmMarkMakerIdeo null, the guard-skipped save Ideo_8)."""
+    import uuid
+    text = "RM_GRAFFITI_LOG_MARK " + uuid.uuid4().hex[:12]
+    t.bridge_call("jawa/static_call", type="Verse.Log", method="Warning", args=text)
+    return text
+
+
+def _graffiti_errors(t, since=None):
+    """Error lines naming this mod's marks or a dead reference in the game log (jawa/drain_log errorsOnly, newest last). With `since` (a
+    _log_mark text), only the lines after that mark; a mark not found among the messages leaves every line in (a load may clear the log)."""
     r = t.bridge_call("jawa/drain_log", limit=500, errorsOnly=True) or {}
     if t._guard() and (r.get("success") is False or not isinstance(r.get("messages"), list)):
         # drain_log answers `messages` (a list, maybe empty) on every success: no list is no reading, not a clean log
         raise ExpectationFailed("UNMEASURED: jawa/drain_log gave no message list: %r" % (r,))
     msgs = [str(m.get("text", "")) for m in r.get("messages") or []]
+    if since:
+        at = [i for i, m in enumerate(msgs) if since in m]
+        if at:
+            msgs = msgs[at[-1] + 1:]
     return [m for m in msgs if "rmMark" in m or "Graffiti" in m or "Filth_Mark" in m or "Could not resolve reference" in m]
 
 
@@ -1251,9 +1270,25 @@ def _visit(t, trader, acc):
         t.bridge_call("jawa/order_pawn", pawnId=",".join(caravan), x=cx + (cw - 2 if leg % 2 else 1), z=cz + 1, waitTicks=0)
         t.wait_ticks(1500)
         _story(t, acc)
-    charged = [l for l in acc if (" of %s reads " % trader["name"]) in l and re.search(r": goodwill -?\d+$", l) and "none of theirs" not in l]
+    charged = [l for l in acc if (" of %s reads " % trader["name"]) in l and re.search(_CHARGE_LINE, l) and "none of theirs" not in l]
     g1 = (_factions(t).get(trader["name"]) or {}).get("goodwill")
     return charged, (g1 - g0 if g0 is not None and g1 is not None else None)
+
+
+# A visitor's charge line (GraffitiSocial.VisitorReads): ": goodwill <charged>", and since visit 1 (2026-12-06) " (moved <applied>)": the game
+# scales a charge before it lands (Faction.CalculateAdjustedGoodwillChange; -12 landed as -14 and -15 on two traders).
+_CHARGE_LINE = r": goodwill -?\d+(?: \(moved -?\d+\))?$"
+
+
+def _charge_of(line):
+    """The wall's charge on a visitor's charge line."""
+    return int(re.search(r": goodwill (-?\d+)", line).group(1))
+
+
+def _moved_of(line):
+    """What the faction's goodwill moved on a charge line: its '(moved N)', or the charge itself on a line from before visit 1."""
+    m = re.search(r"\(moved (-?\d+)\)$", line)
+    return int(m.group(1)) if m else _charge_of(line)
 
 
 def _order_run(t, trader, first):

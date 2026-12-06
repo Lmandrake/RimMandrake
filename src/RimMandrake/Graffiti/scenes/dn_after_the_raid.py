@@ -14,6 +14,9 @@ if _GRAFFITI not in sys.path:
 
 from modcheck import Suite  # noqa: E402
 from validation import (  # noqa: E402
+    _CHARGE_LINE,
+    _charge_of,
+    _moved_of,
     ExpectationFailed,
     FORM_OF,
     INSULT_DEF,
@@ -85,9 +88,15 @@ def scene_raid_retaken(t):
 
     with t.component("enemy_claim_falls_with_scrubs"):
         if t._guard():
+            ids = set(mid for mid, _ in order)
             for i, (mid, m) in enumerate(order[:-1]):
+                standing = set(_all_marks(t, _whole_map(t)))
+                if mid not in standing or len(ids & standing) <= 1:
+                    continue                 # gone with a neighbour's scrub, or the last one: enemy_claim_ends_with_last_mark takes it
                 _scrub_one(t, mid, m, seen)
-                left = len(order) - i - 1
+                # the marks left are read off the map: a scrub can take an overlapping neighbour too (visit 1 on ArchBig, 2026-12-06: the
+                # stage read 0 "at 3 marks left" when one scrub had taken two of four side-by-side tags)
+                left = len(ids & set(_all_marks(t, _whole_map(t))))
                 st = _claim_stage(t)
                 steps.append((left, st))
                 if st != _territory_stage(left):
@@ -107,8 +116,9 @@ def scene_raid_retaken(t):
 
     with t.component("enemy_claim_ends_with_last_mark"):
         if t._guard():
-            mid, m = order[-1]
-            _scrub_one(t, mid, m, seen)
+            standing = set(_all_marks(t, _whole_map(t)))
+            for mid, m in [(mid, m) for mid, m in order if mid in standing]:
+                _scrub_one(t, mid, m, seen)
             st = _claim_stage(t)
             if st is not None:
                 raise ExpectationFailed("every enemy mark scrubbed, EnemyClaim still held at stage %r" % st)
@@ -246,16 +256,18 @@ def scene_visitors(t):
                 _story(t, acc)
             t._current.detail = "visitor lines %s" % [l for l in acc if (" of %s reads " % trader["name"]) in l]
 
-    charged = [l for l in acc if (" of %s reads " % trader["name"]) in l and re.search(r": goodwill -?\d+$", l) and "none of theirs" not in l]
+    charged = [l for l in acc if (" of %s reads " % trader["name"]) in l and re.search(_CHARGE_LINE, l) and "none of theirs" not in l]
     with t.component("one_goodwill_change_per_visit_within_cap"):
         if t._guard():
             on_ours = [l for l in charged if ("FactionInsult@(%d, 0, %d)" % ours_at) in l]
-            total = sum(int(re.search(r"goodwill (-?\d+)$", l).group(1)) for l in charged)
+            total = sum(_charge_of(l) for l in charged)
+            moved = sum(_moved_of(l) for l in charged)       # what the game applied: it scales a charge (_CHARGE_LINE)
             g1 = (_factions(t).get(trader["name"]) or {}).get("goodwill")
-            if len(on_ours) != 1 or int(re.search(r"goodwill (-?\d+)$", on_ours[0]).group(1)) != INSULT_GOODWILL:
+            if len(on_ours) != 1 or _charge_of(on_ours[0]) != INSULT_GOODWILL:
                 raise ExpectationFailed("the insult to %s charged %s over the visit (one charge of %d wanted)" % (trader["name"], on_ours, INSULT_GOODWILL))
-            if -total > VISIT_LOSS_CAP or g0.get(trader["name"]) is None or g1 is None or g1 - g0[trader["name"]] != total:
-                raise ExpectationFailed("the visit charged %d (cap %d); goodwill %s -> %s; lines %s" % (total, VISIT_LOSS_CAP, g0.get(trader["name"]), g1, charged))
+            if -total > VISIT_LOSS_CAP or g0.get(trader["name"]) is None or g1 is None or g1 - g0[trader["name"]] != moved:
+                raise ExpectationFailed("the visit charged %d (cap %d), the game applied %d; goodwill %s -> %s; lines %s"
+                                        % (total, VISIT_LOSS_CAP, moved, g0.get(trader["name"]), g1, charged))
             t._current.detail = "%s; goodwill %s -> %s" % (on_ours[0], g0[trader["name"]], g1)
 
     with t.component("control_other_factions_insult_moves_nothing"):
