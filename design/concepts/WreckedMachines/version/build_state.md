@@ -34,6 +34,10 @@ NaN Wrecked ratio to its default in `Normalize`; no row's state moves for it.
 Rows changed 2026-12-05 by a census reader that did not write the code, against eeadfc5f0e (PlantLighterWrecked):
 levels_told_apart (from partial to built; the emitter fault stays open in its text). early_look_faults does not move.
 
+Rows changed 2026-12-06 by a census reader that did not write the code, against a497093f07 (the distillation patch finds
+FlowWorks by its new name): no row changed. inv_distillation_module stays built: T_DISTILLATION_LOADS reads the name from
+FlowWorks' own About.xml ("FlowWorks: Earth &amp; Water") and reads PASS on this build (7 rows, 8 of 8 planted faults caught).
+
 | row id | source | effect | state | where |
 |---|---|---|---|---|
 | only_by_repair | bar only by repair | No ancient machine is researched or built, and nothing in the world gives a working one | built (the take-apart keeps no component: row plan_refurbished_take_apart; the stop of the hand-outs: row plan_no_handouts; sc_no_handouts has not run on this build) | WreckedMachinesMod.cs:WreckedMachinesPatcher,ApplyLines; RM_WreckPlacer.cs:Patch_NoAncientHandouts,RM_HandoutTags; Kernel/RM_WreckedMachinesPlacement.cs:StripsHandout |
