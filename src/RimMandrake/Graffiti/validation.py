@@ -737,7 +737,7 @@ def _reload(t, name=RELOAD_SAVE):
     t.bridge_call("rimworld/load_game_ready", saveName=name)
     for _ in range(40):
         mi = t.bridge_call("jawa/map_info")
-        if isinstance(mi, dict) and mi.get("success") is not False and mi.get("size"):
+        if isinstance(mi, dict) and mi.get("success") is not False and mi.get("sizeX"):   # jawa/map_info answers sizeX/sizeZ; it has no "size" key
             return
         time.sleep(1.0)
     raise ExpectationFailed("save %r did not load back to a map within 40 s" % name)
@@ -1059,7 +1059,7 @@ def _load(t, name):
     t.bridge_call("rimworld/load_game_ready", saveName=name)
     for _ in range(60):
         mi = t.bridge_call("jawa/map_info")
-        if isinstance(mi, dict) and mi.get("success") is not False and mi.get("size"):
+        if isinstance(mi, dict) and mi.get("success") is not False and mi.get("sizeX"):   # jawa/map_info answers sizeX/sizeZ; it has no "size" key
             return
         time.sleep(1.0)
     raise ExpectationFailed("save %r did not load to a map within 60 s" % name)
@@ -1130,10 +1130,13 @@ def _mean(xs):
 
 def _colony_rects(t):
     """RM_GraffitiStage.Colony's corridor and its two steel wall rows (RM_GraffitiStage.cs:72,82,86), from the map size it centres on.
-    -> (corridor 'x,z,w,h', [corridor floor cells beside the south steel wall])"""
+    -> (corridor 'x,z,w,h', [corridor floor cells under the north steel wall (row 16), whose south face is the front face a mark needs])
+    Row 13 lies above the south steel wall (row 12): that wall shows the corridor only its hidden back face, and the brush rightly refuses
+    it (JobDriver_PaintGraffiti.ChooseMark: "found no wall to paint ... (side 2, no face in view)", visit 1 share run on ArchSmall).
+    The north wall's doors (x 14, 31) and their neighbours are skipped, so each cell has a whole face run beside it."""
     mi = t.bridge_call("jawa/map_info") or {}
     ox, oz = int(mi.get("sizeX") or 250) // 2 - COLONY_W // 2, int(mi.get("sizeZ") or 250) // 2 - COLONY_H // 2
-    return "%d,%d,36,3" % (ox + 4, oz + 13), [(ox + dx, oz + 13) for dx in range(6, 38, 4)]
+    return "%d,%d,36,3" % (ox + 4, oz + 13), [(ox + dx, oz + 15) for dx in (6, 10, 18, 22, 26, 34)]
 
 
 def _visit(t, trader, acc):
