@@ -827,6 +827,39 @@ class ReaderTests(unittest.TestCase):
                 with self.assertRaisesRegex(self.module.CouldNotLook, "HELD BY OWNER"):
                     self.module.check_stops(path)    # his owner hold is never passed
 
+    def test_an_ordered_fix_passes_broad_stops_and_none_does_not(self):
+        import control as C
+
+        holds = Path(self.temp.name, "holds.json")
+        holds.write_text('{"holds": []}')
+        path = ["src/RimMandrake/FlowWorks/Source/Swimming/RM_Swim.cs"]
+        unit = "rm-role-steward-ordered-reader-1"
+        order = {"why": "Conductor: land the FlowWorks fix now", "by": "conductor"}
+        for index, scope in enumerate(("all", "family:role")):
+            with self.subTest(scope=scope):
+                db = str(Path(self.temp.name, f"control-{index}.db"))
+                env = {"RM_CONTROL_DB": db, "RM_CONTROL_UNSEEDED": "1", "RM_CONTROL_MODS": "FlowWorks",
+                       "RM_OWNER_HOLD_FILE": str(holds), "RM_CONTROL_ITEM": "", "RM_DETACHED_UNIT": "",
+                       "RM_ROLE_UNIT": "", "RIMFLOW_SEAT": "", "AGENT_SEAT": ""}
+                with patch.dict(os.environ, env):
+                    C.init(db)
+                    self.assertTrue(C.admit({"family": "role", "role": "Steward", "unit": unit,
+                                             "mod": "FlowWorks", "ordered_fix": order}, p=db)["ok"])
+                    C.switch(scope, True, "pause other work", p=db)
+                    with self.assertRaisesRegex(self.module.CouldNotLook, "fresh_reader.py read --ordered") as blocked:
+                        self.module.check_stops(path)
+                    self.assertIn(scope, str(blocked.exception))
+                    with patch.dict(os.environ, {"RM_ROLE_UNIT": unit}):
+                        passed = self.module.check_stops(path)
+                    self.assertEqual(passed["passed"], [scope])
+                    acts = [a for a in C._q("SELECT * FROM acts WHERE kind='ordered_fix'", p=db)
+                            if json.loads(a["after"]).get("gate") == "fresh_reader"]
+                    act, = acts
+                    self.assertEqual(act["id"], passed["act"])
+                    self.assertEqual(act["why"], order["why"])
+                    self.assertEqual(json.loads(act["after"])["by"], order["by"])
+                    self.assertEqual(json.loads(act["before"])["passed"], [scope])
+
     def test_an_ordered_read_carries_its_order_into_the_repair_session(self):
         # 2026-12-05 12:17 PM PST: `fresh_reader.py read --ordered "<why>" --fix 8c74c497b50e` passed the stop on
         # FlowWorks (acts ct_000642, ct_000643) and the reader sealed two findings; then the Codex repair session read
@@ -1095,6 +1128,7 @@ def main():
         t_every_codex_call_carries_a_name_in_words_for_the_fleet_page(),
         ReaderTests("test_check_stops_and_completed_normalize_dot_slash_and_abs_paths"),
         t_an_ordered_fix_passes_the_mod_off_and_none_does_not(),
+        ReaderTests("test_an_ordered_fix_passes_broad_stops_and_none_does_not"),
         t_an_ordered_read_carries_its_order_into_the_repair_session(),
         ReaderTests("test_mod_concept_checks_receive_version_inputs_in_packet"),
         ReaderTests("test_flag_kind_respects_supplied_root"),
