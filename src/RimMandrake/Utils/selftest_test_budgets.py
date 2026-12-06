@@ -635,6 +635,44 @@ def t_runner_sync_reports_overlay_write_failure():
        f"retry finishes the interrupted overlay update: {out}")
 
 
+def t_runner_sync_refusal_records_not_ok():
+    fresh_root()
+    _, _, runner, v1 = runner_fixture()
+    VP.write(v1, ROOT)
+    VP._write_json(os.path.join(ROOT, VP.READING_REL), {"at": VP._now_iso(), "tip": v1})
+    git(runner, "config", VP.MARK_KEY, "true")
+    # Seed a passing sync first so runners.json starts ok: True and guarding() is True
+    import seat_sync
+    rc0, _ = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc0 == 0, "initial sync passes")
+    rec0, _ = VP._read_json(os.path.join(ROOT, VP.RUNNERS_REL))
+    key = os.path.realpath(runner)
+    ok(rec0.get(key, {}).get("ok") is True, "initial sync recorded ok=True: %s" % rec0)
+    ok(VP.guarding(ROOT)[0] is True, "guarding is True when runner ok=True: %s" % (VP.guarding(ROOT),))
+    # Clear runners.json synced_at to prove refusal writes a fresh synced_at itself
+    rec0[key].pop("synced_at", None)
+    VP._write_json(os.path.join(ROOT, VP.RUNNERS_REL), rec0)
+    # Now seat_sync refuses (rc=2): verified_pointer.sync must record ok=False, rc, synced_at, and refusal line
+    refusal = "REFUSED: 1 dirty file(s) really overlap upstream's change: src/tool.py"
+    fake = lambda argv, **kw: subprocess.CompletedProcess(argv, 2, refusal + "\n", "")
+    said = []
+    rc1, last1 = VP.sync(runner, root=ROOT, say=said.append, runner=fake)
+    ok(rc1 == 2 and last1 == refusal, "sync returns rc=2 and the refusal line: %s %r" % (rc1, last1))
+    rec1, _ = VP._read_json(os.path.join(ROOT, VP.RUNNERS_REL))
+    entry = rec1.get(key) or {}
+    ok(entry.get("ok") is False and entry.get("rc") == 2 and bool(entry.get("synced_at"))
+       and refusal in (entry.get("why") or ""),
+       "refused seat_sync leaves runners.json ok=False with rc, synced_at and refusal line: %s" % entry)
+    ok(VP.guarding(ROOT)[0] is False, "guarding turns False when runner ok=False: %s" % (VP.guarding(ROOT),))
+    # A subsequent passing sync restores ok=True, guarding=True, and clears the prior refusal
+    rc2, _ = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc2 == 0, "retry sync passes")
+    rec2, _ = VP._read_json(os.path.join(ROOT, VP.RUNNERS_REL))
+    entry2 = rec2.get(key) or {}
+    ok(entry2.get("ok") is True and not entry2.get("why"), "passing sync clears prior refusal: %s" % entry2)
+    ok(VP.guarding(ROOT)[0] is True, "guarding returns to True after passing retry: %s" % (VP.guarding(ROOT),))
+
+
 def t_nightly_ends_a_running_mod_test_at_the_deadline():
     from pathlib import Path
 
@@ -865,6 +903,7 @@ def main():
              t_tip_check_accepts_green_solo_rerun,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code,
              t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,
+             t_runner_sync_refusal_records_not_ok,
              t_a_runner_read_never_sees_head_bytes_during_sync,
              t_runner_sync_reports_overlay_write_failure, t_nightly_ends_a_running_mod_test_at_the_deadline,
              t_nightly_fits_one_hour, t_left_out_goes_to_the_weekly_pass, t_weekly_service_reports_failure,

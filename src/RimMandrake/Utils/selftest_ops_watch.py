@@ -1991,6 +1991,55 @@ _st = OW.run_alarms({"steve.seats_absent_min": OW.M(20.0, "min", said="seat-serv
 _a = _st.get("STEVE_SEATS:steve.seats_absent_min") or {}
 check("seats: over the line a ledger item is filed, naming the seat", _a.get("state") == "OPEN" and "seat-server absent" in (_a.get("title") or ""), _a)
 check("seats: and the Conductor log has the line", _clog.exists() and _a.get("item", "?") in _clog.read_text() and "seat-server absent" in _clog.read_text())
+# RIMMANDRAKE_ALARM_STEVEDESKTOP_RUNNER_SYNC_REFUSED_SIX_HOURS_UNSEEN: SteveDesktop's runners.json ok=False alarms
+_rb = {}
+# Exercise the exact SEAT_PROBE shell framing against a runners.json written WITHOUT a trailing newline
+_rf = TMP / "runners_no_nl.json"
+_rf.write_text('{"/home/mandrake/rm/dispatch": {"ok": false, "rc": 2, "why": "REFUSED: dirty"}}', encoding="utf-8")
+_probe_snippet = OW.SEAT_PROBE.replace("/home/mandrake/rm/tip-check/runners.json", str(_rf))
+_probe_tail = "\n".join(["echo 120", "echo up seat-runner"] + _probe_snippet.splitlines()[2:])
+_sh_out = subprocess.run(["sh", "-c", _probe_tail], capture_output=True, text=True, check=True).stdout
+OW.subprocess.run = lambda *a, **k: subprocess.CompletedProcess(a, 0, _sh_out, "")
+try:
+    _rp = _probe_real(_cfg, runners_out=_rb)
+finally:
+    OW.subprocess.run = _run_real
+check("runner sync: probe parses no-trailing-newline runners.json via SEAT_PROBE framing without changing the 3-tuple",
+      _rp == (True, 120, {"seat-runner"}) and isinstance(_rb.get("runners"), dict)
+      and _rb["runners"]["/home/mandrake/rm/dispatch"]["ok"] is False, (_rp, _rb))
+_rb_cut = {}
+OW.subprocess.run = lambda *a, **k: subprocess.CompletedProcess(
+    a, 0, "120\nup seat-runner\nrunners-start\n{}runners-end\nprobe-done\n", ""
+)
+try:
+    _probe_real(_cfg, runners_out=_rb_cut)
+finally:
+    OW.subprocess.run = _run_real
+check("runner sync: cut/fused runners framing sets runners_err (UNMEASURED, never silent empty)",
+      _rb_cut.get("runners") is None and bool(_rb_cut.get("runners_err")), _rb_cut)
+_ok_runners = {"/home/mandrake/rm/dispatch": {"ok": True}}
+_bad_runners = {"/home/mandrake/rm/dispatch": {"ok": False, "rc": 2, "why": "REFUSED: dirty"}}
+_r0 = OW.c_steve_runner_sync(NOW, RULES, {}, runners=_ok_runners).get("steve.runner_sync_fail_min")
+check("runner sync: ok=True reads 0.0", _r0 and _r0["m"] == "MEASURED" and _r0["v"] == 0.0, _r0)
+_r1 = OW.c_steve_runner_sync(NOW, RULES, {}, runners=_bad_runners).get("steve.runner_sync_fail_min")
+check("runner sync: first refusal starts fail_since at 0.0 with refusal line",
+      _r1 and _r1["m"] == "MEASURED" and _r1["v"] == 0.0 and "REFUSED: dirty" in (_r1["x"].get("said") or ""), _r1)
+_r2 = OW.c_steve_runner_sync(NOW + 1200, RULES, {}, runners=_bad_runners).get("steve.runner_sync_fail_min")
+check("runner sync: refusal persisting 20 min reads 20.0", _r2 and _r2["m"] == "MEASURED" and _r2["v"] == 20.0, _r2)
+_r3 = OW.c_steve_runner_sync(NOW + 1500, RULES, {}, runners=_ok_runners).get("steve.runner_sync_fail_min")
+check("runner sync: recovery clears fail_since back to 0.0",
+      _r3 and _r3["v"] == 0.0 and not (OW.ops_dir() / "steve_runner_sync.json").exists(), _r3)
+_ru = OW.c_steve_runner_sync(NOW, RULES, {}, runners=None, runners_err="runners.json absent").get("steve.runner_sync_fail_min")
+check("runner sync: unreadable/absent runners.json reads UNMEASURED, never 0", _ru and _ru["m"] == "UNMEASURED", _ru)
+_rs_rows = [t for v in _r.values() if isinstance(v, list) for t in v if isinstance(t, dict) and t.get("key") == "steve.runner_sync_fail_min"]
+for _t in _rs_rows:
+    _t["conductor_log"] = str(_clog)
+check("runner sync: the rule alarms and owes the Conductor", _rs_rows and _rs_rows[0]["alarm"] and _rs_rows[0]["value"] == 15)
+(OW.ops_dir() / "alarms.json").unlink(missing_ok=True)
+_rst = OW.run_alarms({"steve.runner_sync_fail_min": OW.M(20.0, "min", said="/home/mandrake/rm/dispatch (rc 2): REFUSED: dirty")}, _r, NOW, known, filer_ok)
+_ra = _rst.get("STEVE_RUNNER_SYNC:steve.runner_sync_fail_min") or {}
+check("runner sync: over the line a ledger item is filed naming the refusal",
+      _ra.get("state") == "OPEN" and "REFUSED: dirty" in (_ra.get("title") or ""), _ra)
 # rerun_at_main: HEAD == origin/main is not enough, a dirty working tree is not the code main holds
 _rg = TMP / "rerun_git"
 _signing_config = TMP / "signing.gitconfig"

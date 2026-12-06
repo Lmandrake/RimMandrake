@@ -98,6 +98,10 @@ A check holds a place inside a budget by its record: real catches per second of 
 - **runner_sync_is_one_command.** `verified_pointer.py sync <clone>` runs `seat_sync.py` on a marked clone, so
   `land.sh` and the tick keep the overlay. The
   units that pulled the runner clone with `git pull --ff-only` run this command instead.
+- **runner_sync_refusal_records_not_ok.** When `seat_sync.py` exits non-zero inside `verified_pointer.sync`,
+  `runners.json` records `ok: false` with the exit code (`rc`), timestamp (`synced_at`) and refusal line (`why`), so
+  `guarding` and `ops_watch` see the failure instead of stale `ok: true`; a subsequent passing sync restores `ok: true`
+  and clears `why`.
 - **a_runner_read_never_sees_head_bytes_during_sync.** With the pointer fixed, a reader sees the pointer's files
   throughout sync, including when origin changes, deletes or re-adds a held file. Data and the branch still advance.
   A pointer change applies verified file changes after the Git update, using atomic replacement for each file.

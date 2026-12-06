@@ -1057,16 +1057,22 @@ def c_steve(now, rules, ctx):
 # not the test: on 2026-10-31 the Server sat alive at a trust prompt, never connected.
 SEAT_PROBE = """cut -d. -f1 /proc/uptime
 for s in %s; do p=$(tmux capture-pane -p -t "$s" 2>/dev/null); echo "$p" | grep -qE '%s' && echo "up $s"; done
+echo runners-start
+cat /home/mandrake/rm/tip-check/runners.json 2>/dev/null || true
+echo
+echo runners-end
 echo probe-done"""
 SEAT_PROBE_RESERVE_S = 2.0   # inside a beat: room left after the ssh for c_steve_seats to write its reading
 SEAT_PROBE_MIN_S = 2.0       # a probe given less than this would read a slow ssh as an unreachable machine
+STEVE_RUNNER_SYNC_KEY = "steve.runner_sync_fail_min"
 
 
-def steve_seat_probe(cfg):
+def steve_seat_probe(cfg, runners_out=None):
     """(reachable, uptime_s, {seats up}). Reachable is False unless the whole probe ran to its last line. Inside a
     metronome beat (15 s) the ssh ends SEAT_PROBE_RESERVE_S before the beat's kill: a 30 s wait on a hung host was
     killed with the pass every beat, so absent_since was never written and STEVE_SEATS never fired. A beat with no
-    room left for a probe -> (None, None, set()): no reading, not an unreachable machine."""
+    room left for a probe -> (None, None, set()): no reading, not an unreachable machine. When `runners_out` (dict) is
+    passed and the probe output carries a runners-start..runners-end block, stores `runners` or `runners_err` there."""
     cmd = SEAT_PROBE % (" ".join(cfg["seats"]), cfg["ready"])
     budget = 30.0
     dl = beat_deadline()
@@ -1082,7 +1088,57 @@ def steve_seat_probe(cfg):
     lines = r.stdout.split("\n")
     if "probe-done" not in lines or not lines[0].isdigit():
         return False, None, set()
+    if runners_out is not None and "runners-start" in lines:
+        i0 = lines.index("runners-start") + 1
+        if "runners-end" not in lines[i0:]:
+            runners_out["runners_err"] = "runners.json framing cut short on SteveDesktop"
+        else:
+            i1 = lines.index("runners-end", i0)
+            raw = "\n".join(lines[i0:i1]).strip()
+            if not raw:
+                runners_out["runners_err"] = "runners.json absent on SteveDesktop"
+            else:
+                try:
+                    doc = json.loads(raw)
+                    if isinstance(doc, dict):
+                        runners_out["runners"] = doc
+                    else:
+                        runners_out["runners_err"] = "runners.json on SteveDesktop is not an object"
+                except ValueError as e:
+                    runners_out["runners_err"] = "runners.json on SteveDesktop unreadable: %s" % e
     return True, int(lines[0]), {x[3:] for x in lines if x.startswith("up ")}
+
+
+def c_steve_runner_sync(now, rules, ctx, runners=None, runners_err=None):
+    """steve.runner_sync_fail_min: how long any runner entry in SteveDesktop's runners.json has reported ok=False
+    (RIMMANDRAKE_ALARM_STEVEDESKTOP_RUNNER_SYNC_REFUSED_SIX_HOURS_UNSEEN). Absent/unreadable runners.json reads
+    UNMEASURED, never 0."""
+    unit = "min Steve runner sync refused"
+    if runners is None:
+        if runners_err:
+            return {STEVE_RUNNER_SYNC_KEY: U(runners_err, unit)}
+        return {}
+    if not isinstance(runners, dict) or not runners:
+        return {STEVE_RUNNER_SYNC_KEY: U("runners.json on SteveDesktop has no runner entries", unit)}
+    bad = []
+    for clone, rec in sorted(runners.items()):
+        if isinstance(rec, dict) and rec.get("ok") is False:
+            rc = rec.get("rc")
+            why = (rec.get("why") or "ok is false").strip()
+            rc_txt = (" (rc %s)" % rc) if rc is not None else ""
+            bad.append("%s%s: %s" % (clone, rc_txt, why))
+    p = ops_dir() / "steve_runner_sync.json"
+    st = read_json(p) if p.exists() else None
+    since = st.get("fail_since") if isinstance(st, dict) else None
+    if not bad:
+        if since is not None:
+            p.unlink(missing_ok=True)
+        return {STEVE_RUNNER_SYNC_KEY: M(0.0, unit, runners=len(runners))}
+    if not is_num(since):
+        since = now
+    atomic_json(p, {"fail_since": since})
+    said = "; ".join(bad)[:260]
+    return {STEVE_RUNNER_SYNC_KEY: M(round((now - since) / 60.0, 1), unit, said=said)}
 
 
 def c_steve_seats(now, rules, ctx, probed=None):
@@ -1269,7 +1325,7 @@ def c_steve_all(now, rules, ctx):
     if cfg:
         def run():
             try:
-                box["r"] = steve_seat_probe(cfg)
+                box["r"] = steve_seat_probe(cfg, runners_out=box)
             except BaseException as e:  # noqa: BLE001  raised again on the pass's own thread below
                 box["e"] = e
         t = threading.Thread(target=run, name="steve_seat_probe", daemon=True)
@@ -1287,6 +1343,9 @@ def c_steve_all(now, rules, ctx):
         if "e" in box:
             raise box["e"]
         out.update(c_steve_seats(now, rules, ctx, probed=box["r"]))
+        if box["r"][0] is True:
+            out.update(c_steve_runner_sync(now, rules, ctx, runners=box.get("runners"),
+                                           runners_err=box.get("runners_err")))
     return out
 
 

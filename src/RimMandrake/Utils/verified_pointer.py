@@ -78,6 +78,7 @@ def _write_json(path, doc):
     fd, tmp = tempfile.mkstemp(prefix=".tmp-", dir=os.path.dirname(path))
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1, sort_keys=True)
+        f.write("\n")
     os.replace(tmp, path)
 
 
@@ -313,7 +314,7 @@ class Overlay:
 
     def apply(self, say=print):
         if self.why:
-            _record_runner(self.repo, self.root, synced_at=_now_iso(), ok=False, why=self.why)
+            _record_runner(self.repo, self.root, synced_at=_now_iso(), ok=False, rc=None, why=self.why)
             say(f"verified_pointer: {self.why}: the clone runs HEAD's code")
             return 0, self.why
         if _git(self.repo, "rev-parse", "HEAD").stdout.strip() != self.head:
@@ -345,7 +346,7 @@ class Overlay:
                 _set_file(self.repo, rel, desired, snapshot)
         _write_json(path, dict(record, paths=laid))
         _record_runner(self.repo, self.root, synced_at=_now_iso(), ok=True, pointer=self.pointer, head=self.head,
-                       overlaid=len(laid), hand=self.hand[:20])
+                       overlaid=len(laid), hand=self.hand[:20], rc=0, why=None)
         if self.hand:
             say("verified_pointer: %d code path(s) changed by a hand are not overlaid: %s"
                 % (len(self.hand), ", ".join(self.hand[:5])))
@@ -393,13 +394,16 @@ def lay(repo, root=None, say=print):
 
 
 def sync(repo, root=None, say=print, runner=subprocess.run):
-    """Run seat_sync.py. Return its exit code and last line."""
+    """Run seat_sync.py. Return its exit code and last line. A non-zero exit records ok=False with rc and why in runners.json."""
     r = runner([sys.executable, os.path.join(HERE, "seat_sync.py"), "--repo", repo], capture_output=True, text=True,
                timeout=GIT_S * 2, stdin=subprocess.DEVNULL)
     lines = ((r.stdout or "") + (r.stderr or "")).strip().splitlines()
     for ln in lines:
         say(ln)
-    return r.returncode, (lines[-1] if lines else "seat_sync said nothing")
+    last = lines[-1] if lines else "seat_sync said nothing"
+    if r.returncode != 0:
+        _record_runner(repo, root, ok=False, synced_at=_now_iso(), rc=r.returncode, why=last[:300])
+    return r.returncode, last
 
 
 def main(argv=None):
