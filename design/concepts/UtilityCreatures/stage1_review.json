@@ -1,0 +1,70 @@
+{
+ "reviewer": "rm-judge fresh Opus (claude-opus-5-5), 2026-12-05",
+ "round": 2,
+ "asks": {
+  "a_root": {
+   "verdict": "struck",
+   "why": "The round-1 fixes are in, but my own round-1 fix carried a false premise, and I own it. The new text says his words 'say nothing of a feller's own habit', and evidence_against says 'your habit answers speak of digging animals only'. Both are contradicted by his card of 11:59 PM PST 2026-11-27. He picked 'Two animals, dig and cut', whose stated cost was word for word 'a second animal with its art, its own unordered behaviour to design'. His typed answer on that card speaks of 'many, many kinds of utility animals and their idiosyncratic behavior', not of digging animals only. So 'Does \"a feller fells\" stand' is largely answered by his pick: the feller has its own unordered behaviour. What that behaviour is was already held for stage 2 (ask_cutter_own_behaviour). Strike reasons 1 and 4. The second half of the ask, 'what must a habit give you that one dust mark a day does not?', is truly open and changes the build.",
+   "fix": "Ask text: 'Is the paragraph under Claim the mod? Say yes, or change any word. You picked \"Two animals, dig and cut\", whose cost named the feller's \"own unordered behaviour to design\", so both animals have a habit. What must a habit give you that one dust mark a day does not?' In evidence_against, drop 'no word of yours names a habit for the tree-feller' and 'your habit answers speak of digging animals only'. Keep the laziest-build line. In turn_01.md, Attack becomes the laziest-build point alone. Drop the Attack bullet 'For the feller, no word of yours names a habit' and the Picture 'Only the digger has a habit'. This is a third change of my own wording, so a new fresh judge checks it, not me."
+  },
+  "a_which_animals": {
+   "verdict": "pass",
+   "why": "The fixes are in and accurate. The megavole's Dig mines designated rock, not a FlowWorks pit. No vanilla trainable fells trees: the full TrainableDef list in Data was checked. 'A mostly desert world' is gone. It is still open in admission_proposal.md and still decides art and roster work.",
+   "fix": ""
+  },
+  "a_digger_habit": {
+   "verdict": "pass",
+   "why": "The fix is in: 'close to vanilla Odyssey's trained Dig, by which the megavole mines only rock that you mark' is accurate (Odyssey Trainables.xml:40). The ask text now also says that a (c) digger mines rock that nobody marked, which is correct. It is still open, and it still decides the risk to a base.",
+   "fix": ""
+  }
+ },
+ "page_facts": [
+  "FIXED: Claim reads 'much faster than a colonist, at a very high level from the start', which matches his 'Much faster and start at essentially a very high level'.",
+  "FIXED: Claim reads 'An order that is interrupted is given up, and you click again', which matches his pick '(2)' ('The order is dropped').",
+  "FIXED: Attack drops 'at 40 colonists'.",
+  "FALSE (new): Attack bullet 'For the feller, no word of yours names a habit' and the Picture 'Only the digger has a habit' rest on a premise that his pick of 'Two animals, dig and cut' contradicts, because its cost was 'a second animal with its art, its own unordered behaviour to design' (utility_creatures.md, second pass).",
+  "VERIFIED (unchanged): all quotes of his words on the page are word for word; Odyssey Dig 'slow and inefficient', megavole-only."
+ ],
+ "round1": {
+  "asks": {
+   "a_root": {
+    "verdict": "struck",
+    "why": "Confirming a root sentence is a fair ask: nothing is built, and the root sets the build. The struck part is the stated doubt. It offers him 'the habit is only colour', and his words already answer that for the digger: 'They should naturally dig by themselves as they desire' is a 'should'. He gave a whole answer to what the unordered digging leaves ('3+1 and also standard mountain-type mining ... their idiosyncratic behavior'). record.json itself marks inv_digger_own_digging scope 'approved' (decision d_no_shovel_body_digs). So the evidence_against line 'No word of yours says which is the heart' overreaches (strike reasons 1 and 4). What is truly open: the feller's habit (his habit words name only 'digging animals'; inv_cutter_own_behaviour is open_question) and what a habit must give the player (the page's own 'laziest build' point).",
+    "fix": "Keep 'Is the paragraph under Claim the mod? Say yes, or change any word.' Replace the doubt with: 'Your words make the digger's own digging a must. They say nothing of a feller's own habit. Does \"a feller fells\" stand, and what must a habit give you that one dust mark a day does not?' Drop 'only colour' from the text and from evidence_against."
+   },
+   "a_which_animals": {
+    "verdict": "pass",
+    "why": "Open in admission_proposal.md ('Which two animals come first. A new or an existing animal.'). Nothing is built. The answer decides whether art, a home biome and roster work enter v1. Evidence_against is concrete: the card cost quote and the 'many, many kinds' quote are word for word, and the claim that only the megavole carries Dig was checked against the game files. 'one patch away' is loose: vanilla Dig mines designated rock, not a FlowWorks pit.",
+    "fix": "Optional: in evidence_against, drop 'on a mostly desert world' unless it is sourced (not found in biome_rulings.md), and say 'one patch away from a trained job' rather than implying the pit dig exists. Optional: say that no vanilla animal has a tree-cutting trainable, so (b) needs a new trainable for the feller in any case."
+   },
+   "a_digger_habit": {
+    "verdict": "pass",
+    "why": "His answer named three meta-rules and assigned none to any species ('different for specific species'). He asked to specify species 'together'. It is listed open in admission_proposal.md. It changes the build (whether the digger can flood or undermine a base). Evidence: the card's Recommended option was 'Real holes, away from home'; this was checked and is true. The megavole Dig fact was checked and is true.",
+    "fix": "Small: in evidence_against, 'Rule (c) is already vanilla Odyssey's trained Dig' blurs ordered and unordered. Vanilla Dig mines only rock that is designated. Rule (c) as an unordered habit would mine rock that nobody marked. Write: 'Rule (c) is close to vanilla Odyssey's trained Dig, which mines only rock you designate.'"
+   }
+  },
+  "page_facts": [
+   "VERIFIED: Odyssey TrainableDef Dig, description word for word 'The animal will mine rock designated for mining. Animals are generally slow and inefficient at mining.' (Data/Odyssey/Defs/Misc/Trainables.xml:40). The only specialTrainables <li>Dig</li> in all Data is the Megavole (Odyssey Races_Animal.xml:2514/2582). 'slow and inefficient' is an exact substring.",
+   "VERIFIED word for word: 'Creatures with commands like \"dig this pit\" or \"cut that tree.\"'; 'They should naturally dig by themselves as they desire. The training allows players to induce them to work where desired.'; 'a second animal with its art'; 'Two animals, dig and cut'; 'We will need to spec out many, many kinds of utility animals and their idiosyncratic behavior together'.",
+   "VERIFIED: the Recommended option on the 11:59 PM card was 'Real holes, away from home'.",
+   "NOT HIS WORDS: Claim 'An order that is interrupted is given up, with a sign that you can read.' His answer is only '(2)', which is 'The order is dropped'. The 'sign' is the agent's addition (the nearest ruling is 'no animal vanishes without a sign', which is about vanishing, not dropped orders). It is acceptable in a Claim he may edit, but inventory inv_interrupted_dropped cites his event for it.",
+   "NOT HIS WORDS: Claim 'much faster and better than a colonist'. His words are 'Much faster and start at essentially a very high level compared to colonists'.",
+   "UNSOURCED: Attack 'at 40 colonists, a 3 by 3 pit is nine clicks'. 'At 40 colonists' has no source and does not bear on the count. Nine clicks follows from one click one job. Suggest dropping 'at 40 colonists'.",
+   "UNVERIFIED: a_which_animals evidence_against 'a mostly desert world'. No match in design/RimMandrake/biome_rulings.md. The one-biome-per-animal rule is confirmed (biome_rulings.md:140)."
+  ]
+ },
+ "round3_a_root": {
+  "reviewer": "rm-judge fresh Opus (claude-opus-5-5), 2026-12-05, round 3",
+  "verdict": "pass",
+  "why": "The round-2 fix is in. The ask passes all four tests. (1) Not answered: his words make the digger's habit a 'should' and the feller's 'own unordered behaviour' a picked cost, but no word of his says what a habit must give the player. (2) Nothing is built (record.json inventory: every row impl absent). (3) The answer sets the bar for each species' habit, the two first ones and the 'many, many kinds' to come. (4) evidence_against is true and concrete: the laziest build (instant pit button, one dust mark a day) passes the Claim as written. Every quote on Claim, Attack, Picture and ask 1 matches the sources word for word.",
+  "fix": "Not a strike, but fix the page before it is sent. His typed '3+1' adopted option 3, 'Marks only, real holes on order', as one of his meta-rules, and ask 3 recommends (a) marks only for the first digger. Yet the Attack says of a mark-only habit 'you would reject it', and the Picture's losing side is titled 'A habit that is only a mark'. That speaks for him against his own meta-rule and makes ask 3's recommendation look like the losing picture. Smallest fix: in Attack, replace 'Your words make the habit a must, so you would reject it' with 'Your words make the habit a must, and your meta-rule 3 allows marks only, so the Claim cannot tell scrapes you can read from one dust mark a day'. Rename the losing Picture to 'A habit that is only a token' (a rare mark nobody reads). No change to the ask text or evidence_against.",
+  "page_facts": [
+   "Attack quote 'They should naturally dig by themselves as they desire. The training allows players to induce them to work where desired.' matches his typed answer, card of 9:51 PM PST 2026-11-27 (utility_creatures.md line 82-83).",
+   "'Two animals, dig and cut' and 'a second animal with its art, its own unordered behaviour to design' match the card of 11:59 PM PST 2026-11-27 (line 126-128). The page correctly calls the second one the option's stated cost, not his words.",
+   "Ask 1 'own unordered behaviour to design' is a substring of the same cost text: accurate.",
+   "Claim 'much faster than a colonist, at a very high level from the start' paraphrases his 'Much faster and start at essentially a very high level compared to colonists' (admission_proposal.md line 78-79). It is not in quotes: fair.",
+   "Claim 'refused at the click, with the reason' and 'interrupted is given up, and you click again' match his picks on the card of 11:01 PM PST 2026-11-28.",
+   "Conflict: his '3+1' adopted meta-rule 3 'Marks only, real holes on order' (line 115-117). The Attack's 'so you would reject it' (a mark-only habit) and the Picture title 'A habit that is only a mark' go against that, and against ask 3's recommended (a) Marks only."
+  ]
+ }
+}

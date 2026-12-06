@@ -1,117 +1,435 @@
 {
  "root": null,
  "scope": [
-  {"id": "sc_animals_only", "text": "Animals only. Droid work orders belong to the droid mod.", "speaker": "owner",
-   "source": "OWNER:1795854061455867739"},
-  {"id": "sc_two_animals_dig_and_cut", "text": "The first version holds two animals: one that digs and one that cuts trees.",
-   "speaker": "owner", "source": "OWNER:1795854063779182180"},
-  {"id": "sc_species_spec_with_him", "text": "Each species is specified with him, one kind at a time; the three digging rules are meta-rules that species pick from ('many, many kinds of utility animals and their idiosyncratic behavior together').",
-   "speaker": "owner", "source": "OWNER:1795854059200685877"},
-  {"id": "sc_picked_to_flesh_out", "text": "He picked Utility creatures to flesh out now (card of 9:25 PM PST 2026-11-27).",
-   "speaker": "owner", "source": "OWNER:1795844069039574736"}
+  {
+   "id": "sc_animals_only",
+   "text": "Animals only. Droid work orders belong to the droid mod.",
+   "speaker": "owner",
+   "source": "OWNER:1795854061455867739"
+  },
+  {
+   "id": "sc_two_animals_dig_and_cut",
+   "text": "The first version holds two animals: one that digs and one that cuts trees.",
+   "speaker": "owner",
+   "source": "OWNER:1795854063779182180"
+  },
+  {
+   "id": "sc_species_spec_with_him",
+   "text": "Each species is specified with him, one kind at a time; the three digging rules are meta-rules that species pick from ('many, many kinds of utility animals and their idiosyncratic behavior together').",
+   "speaker": "owner",
+   "source": "OWNER:1795854059200685877"
+  },
+  {
+   "id": "sc_picked_to_flesh_out",
+   "text": "He picked Utility creatures to flesh out now (card of 9:25 PM PST 2026-11-27).",
+   "speaker": "owner",
+   "source": "OWNER:1795844069039574736"
+  }
  ],
  "decisions": [
-  {"id": "d_no_shovel_body_digs", "text": "A digging animal digs with its own body and never needs a shovel. It digs by itself where and when it desires; training lets the player direct that work to a chosen place. The Shovels rule does not bind a digging animal.",
-   "speaker": "owner", "source": "OWNER:1795845538111727449"},
-  {"id": "d_one_click_one_job", "text": "One order is one click for one job: the player clicks one pit square or one tree, that animal does it and is free again. A queue and a work area were not picked.",
-   "speaker": "owner", "source": "OWNER:1795845540958282276"},
-  {"id": "d_dig_meta_rules", "text": "Meta-rules for an animal's own digging (his answer '3+1 and also standard mountain-type mining'): (a) marks only on its own, a real hole where the player orders one; (b) real holes, never inside the home area; (c) mining of rock as a colonist mines rock. A real hole is a true pit cell of the FlowWorks kind.",
-   "speaker": "owner", "source": "OWNER:1795854059200685877"},
-  {"id": "d_refuse_at_click", "text": "An order that the animal cannot carry out at the moment of the click is refused at the click, with the reason on screen. No order sits forgotten.",
-   "speaker": "owner", "source": ["OWNER:1795936242449803640", "OWNER:1795936245540518568", "OWNER:1795936248436915148", "OWNER:1795936263479862602", "OWNER:1795936266298478518", "OWNER:1795936269334566177"]},
-  {"id": "d_interrupted_dropped", "text": "An interrupted ordered job is dropped; the animal does not return to it. The player clicks again.",
-   "speaker": "owner", "source": ["OWNER:1795936242449803640", "OWNER:1795936245540518568", "OWNER:1795936248436915148", "OWNER:1795936263479862602", "OWNER:1795936266298478518", "OWNER:1795936269334566177"]},
-  {"id": "d_balance_exceptional", "text": "The balance, his typed answer on the same card: a utility animal costs more to use than a colonist (a click per job, an order that may not be carried out, training and upkeep). In return the animal is exceptional at its task: much faster than a colonist and at a very high level from the start.",
-   "speaker": "owner", "source": ["OWNER:1795936242449803640", "OWNER:1795936245540518568", "OWNER:1795936248436915148", "OWNER:1795936263479862602", "OWNER:1795936266298478518", "OWNER:1795936269334566177"]},
-  {"id": "d_start_after_flowworks", "text": "The Designer starts after FlowWorks passes his walk. FlowWorks 0.1.0 passed and is tagged mod/FlowWorks/v0.1.0 (the Conductor's unblock event OWNER:1796512228874120039 records it).",
-   "speaker": "owner", "source": ["OWNER:1795936242449803640", "OWNER:1795936245540518568", "OWNER:1795936248436915148", "OWNER:1795936263479862602", "OWNER:1795936266298478518", "OWNER:1795936269334566177"]},
-  {"id": "d_standing_rulings_kept", "text": "Standing rulings the mod keeps regardless: superb Mod Settings (on/off per major feature, default on, a game that works with every switch off); every DLC assumed (so Odyssey's Dig and AttackTarget trainables are always present); no animal vanishes without a readable sign; a mechanic works by its physical conditions, not by biome; naming tier RM_ (proposal in admission_proposal.md).",
-   "speaker": "agent", "source": "design/RimMandrake/standing_rulings.md"}
+  {
+   "id": "d_no_shovel_body_digs",
+   "text": "A digging animal digs with its own body and never needs a shovel. It digs by itself where and when it desires; training lets the player direct that work to a chosen place. The Shovels rule does not bind a digging animal.",
+   "speaker": "owner",
+   "source": "OWNER:1795845538111727449"
+  },
+  {
+   "id": "d_one_click_one_job",
+   "text": "One order is one click for one job: the player clicks one pit square or one tree, that animal does it and is free again. A queue and a work area were not picked.",
+   "speaker": "owner",
+   "source": "OWNER:1795845540958282276"
+  },
+  {
+   "id": "d_dig_meta_rules",
+   "text": "Meta-rules for an animal's own digging (his answer '3+1 and also standard mountain-type mining'): (a) marks only on its own, a real hole where the player orders one; (b) real holes, never inside the home area; (c) mining of rock as a colonist mines rock. A real hole is a true pit cell of the FlowWorks kind.",
+   "speaker": "owner",
+   "source": "OWNER:1795854059200685877"
+  },
+  {
+   "id": "d_refuse_at_click",
+   "text": "An order that the animal cannot carry out at the moment of the click is refused at the click, with the reason on screen. No order sits forgotten.",
+   "speaker": "owner",
+   "source": [
+    "OWNER:1795936242449803640",
+    "OWNER:1795936245540518568",
+    "OWNER:1795936248436915148",
+    "OWNER:1795936263479862602",
+    "OWNER:1795936266298478518",
+    "OWNER:1795936269334566177"
+   ]
+  },
+  {
+   "id": "d_interrupted_dropped",
+   "text": "An interrupted ordered job is dropped; the animal does not return to it. The player clicks again.",
+   "speaker": "owner",
+   "source": [
+    "OWNER:1795936242449803640",
+    "OWNER:1795936245540518568",
+    "OWNER:1795936248436915148",
+    "OWNER:1795936263479862602",
+    "OWNER:1795936266298478518",
+    "OWNER:1795936269334566177"
+   ]
+  },
+  {
+   "id": "d_balance_exceptional",
+   "text": "The balance, his typed answer on the same card: a utility animal costs more to use than a colonist (a click per job, an order that may not be carried out, training and upkeep). In return the animal is exceptional at its task: much faster than a colonist and at a very high level from the start.",
+   "speaker": "owner",
+   "source": [
+    "OWNER:1795936242449803640",
+    "OWNER:1795936245540518568",
+    "OWNER:1795936248436915148",
+    "OWNER:1795936263479862602",
+    "OWNER:1795936266298478518",
+    "OWNER:1795936269334566177"
+   ]
+  },
+  {
+   "id": "d_start_after_flowworks",
+   "text": "The Designer starts after FlowWorks passes his walk. FlowWorks 0.1.0 passed and is tagged mod/FlowWorks/v0.1.0 (the Conductor's unblock event OWNER:1796512228874120039 records it).",
+   "speaker": "owner",
+   "source": [
+    "OWNER:1795936242449803640",
+    "OWNER:1795936245540518568",
+    "OWNER:1795936248436915148",
+    "OWNER:1795936263479862602",
+    "OWNER:1795936266298478518",
+    "OWNER:1795936269334566177"
+   ]
+  },
+  {
+   "id": "d_standing_rulings_kept",
+   "text": "Standing rulings the mod keeps regardless: superb Mod Settings (on/off per major feature, default on, a game that works with every switch off); every DLC assumed (so Odyssey's Dig and AttackTarget trainables are always present); no animal vanishes without a readable sign; a mechanic works by its physical conditions, not by biome; naming tier RM_ (proposal in admission_proposal.md).",
+   "speaker": "agent",
+   "source": "design/RimMandrake/standing_rulings.md"
+  }
  ],
  "asks": [
-  {"id": "ask_which_two_animals", "status": "draft", "source": "design/concepts/UtilityCreatures/admission_proposal.md",
+  {
+   "id": "a_root",
+   "text": "Is the paragraph under Claim the mod? Say \"yes\", or change any word. You picked \"Two animals, dig and cut\", whose cost named the feller's \"own unordered behaviour to design\", so both animals have a habit. What must a habit give you that one dust mark a day does not? A phrase is enough, such as \"something I can use\", \"a change I can read on the map\" or \"a risk I must manage\".",
+   "decision": "the root sentence, and what a utility animal's own habit must give the player (the line the Claim lacks)",
+   "about": [
+    "inv_click_order_one_job",
+    "inv_digger_own_digging",
+    "inv_cutter_own_behaviour",
+    "inv_exceptional_at_task"
+   ],
+   "owner_cites": [
+    "OWNER:1795845538111727449",
+    "OWNER:1795854063779182180",
+    "OWNER:1795854059200685877",
+    "OWNER:1795936242449803640"
+   ],
+   "evidence_against": "The obvious answer is 'yes' to the Claim as written, and the laziest build passes it: a 'Dig here' button that makes a pit at once, and a habit that is one dust mark a day. Your words make each habit a must (digger: 'They should naturally dig by themselves as they desire', 2026-11-27; feller: your pick 'Two animals, dig and cut', cost 'its own unordered behaviour to design'), but no word of yours says what a habit must give the player: a use, a readable change to the map, or a risk. The answer sets the bar that each species' habit is judged by, now and for the 'many, many kinds' to come.",
+   "offers_removal": false,
+   "author": "rm-role-designer-1796517945",
+   "status": "sent",
+   "source": [
+    "design/concepts/UtilityCreatures/turn_01.md",
+    "design/pre_design_concepts/utility_creatures.md"
+   ],
+   "review": {
+    "by": "rm-judge ab46f4ccf8adff223 (fresh Opus, not the author)",
+    "verdict": "pass",
+    "why": "The round-2 fix is in. The ask passes all four tests. (1) Not answered: his words make the digger's habit a 'should' and the feller's 'own unordered behaviour' a picked cost, but no word of his says what a habit must give the player. (2) Nothing is built (record.json inventory: every row impl absent). (3) The answer sets the bar for each species' habit, the two first ones and the 'many, many kinds' to come. (4) evidence_against is true and concrete: the laziest build (instant pit button, one dust mark a day) passes the Claim as written. Every quote on Claim, Attack, Picture and ask 1 matches the sources word for word."
+   },
+   "sent": {
+    "at": "2026-12-06T00:53:29Z",
+    "run": "rm-role-designer-1796517945",
+    "turn": "design/concepts/UtilityCreatures/turn_01.md"
+   }
+  },
+  {
+   "id": "a_which_animals",
+   "text": "Picture the first time a player meets each of the first two animals. Which are they? (a) Two new species of ours, each with its own art, home biome and habit, specified with you one at a time. (b) Two animals that the player already has (vanilla, or a mod on our list) that gain the trained job. For example, vanilla Odyssey's megavole already mines rock that you mark for mining, once it is trained. No vanilla animal has a trainable that fells trees, so (b) needs a new trainable for the feller in any case. (c) One of each. In a phrase, what are they? I recommend (a), from your card's pick \"Two animals, dig and cut\", whose stated cost was \"a second animal with its art\", and your words \"We will need to spec out many, many kinds of utility animals and their idiosyncratic behavior together\". What (a) costs: two sets of art, a home biome for each, and a feller that must live where trees grow.",
+   "decision": "whether the first two animals are new species of ours (art, home biome, habit) or existing animals that gain the trained job",
+   "about": [
+    "inv_digger_ordered_pit",
+    "inv_cutter_ordered_cut",
+    "inv_training_directs"
+   ],
+   "owner_cites": [
+    "OWNER:1795854063779182180",
+    "OWNER:1795854059200685877"
+   ],
+   "evidence_against": "Your words lean to new species (the picked option's cost was 'a second animal with its art'; 'spec out many, many kinds of utility animals'), but no word names a species, and the smallest version is (b): no art, no roster home, no new name. Vanilla Odyssey's megavole already carries the trained Dig job (it mines designated rock, not a FlowWorks pit), so an existing digger is one patch away from a trained job; no vanilla animal has a tree-felling trainable, so (b) needs a new trainable for the feller in any case. New species also need a home biome each under the one-biome-per-animal rule, and the feller must live where trees grow. The answer decides whether art and roster work enter the first version.",
+   "offers_removal": false,
+   "author": "rm-role-designer-1796517945",
+   "status": "sent",
+   "source": [
+    "design/concepts/UtilityCreatures/turn_01.md",
+    "design/RimMandrake/biome_rulings.md"
+   ],
+   "review": {
+    "by": "rm-judge a8d4d290d6b142af8 (fresh Opus, not the author)",
+    "verdict": "pass",
+    "why": "The fixes are in and accurate. The megavole's Dig mines designated rock, not a FlowWorks pit. No vanilla trainable fells trees: the full TrainableDef list in Data was checked. 'A mostly desert world' is gone. It is still open in admission_proposal.md and still decides art and roster work."
+   },
+   "sent": {
+    "at": "2026-12-06T00:53:29Z",
+    "run": "rm-role-designer-1796517945",
+    "turn": "design/concepts/UtilityCreatures/turn_01.md"
+   }
+  },
+  {
+   "id": "a_digger_habit",
+   "text": "With no order, what does the first digger dig by itself, by your meta-rules? (a) Marks only: scrapes and burrow-starts that you can see, and a real pit only where you click. (b) Real pits on its own, never inside the home area. (c) Rock, as a colonist mines rock. I recommend (a) for the first digger: it is the only rule that can never flood or undermine a base, and the pit that you order still shows the real FlowWorks hole. On (c): it is close to vanilla Odyssey's trained Dig, by which the megavole mines only rock that you mark (\"slow and inefficient\"). A digger on (c) mines rock that nobody marked, beside the megavole, and must be told apart from it.",
+   "decision": "which meta-rule the first digger's own unordered digging follows, and so whether it can harm a base and whether it duplicates vanilla Dig",
+   "about": [
+    "inv_digger_own_digging",
+    "inv_digger_ordered_pit"
+   ],
+   "owner_cites": [
+    "OWNER:1795854059200685877",
+    "OWNER:1795845538111727449"
+   ],
+   "evidence_against": "Your typed answer '3+1 and also standard mountain-type mining' names three rules and picks none for any species ('this will be different for specific species'). The Conductor's recommended option on that card was real holes away from home, not marks only, so my recommendation (a) goes against the card's recommendation. Rule (c) is close to vanilla Odyssey's trained Dig, by which the megavole mines only rock you designate. Only you know which digger you pictured; the rule decides whether its own digging can flood or undermine a base.",
+   "offers_removal": false,
+   "author": "rm-role-designer-1796517945",
+   "status": "sent",
+   "source": [
+    "design/concepts/UtilityCreatures/turn_01.md",
+    "OWNER:1795854059200685877"
+   ],
+   "review": {
+    "by": "rm-judge a8d4d290d6b142af8 (fresh Opus, not the author)",
+    "verdict": "pass",
+    "why": "The fix is in: 'close to vanilla Odyssey's trained Dig, by which the megavole mines only rock that you mark' is accurate (Odyssey Trainables.xml:40). The ask text now also says that a (c) digger mines rock that nobody marked, which is correct. It is still open, and it still decides the risk to a base."
+   },
+   "sent": {
+    "at": "2026-12-06T00:53:29Z",
+    "run": "rm-role-designer-1796517945",
+    "turn": "design/concepts/UtilityCreatures/turn_01.md"
+   }
+  },
+  {
+   "id": "ask_which_two_animals",
+   "status": "struck",
+   "source": "design/concepts/UtilityCreatures/admission_proposal.md",
    "text": "Which two animals come first, the digger and the tree-cutter: new species of ours, or existing animals that gain the job? Picture the first time a player meets each one on the map: what is it, where does it live?",
-   "evidence_against": ""},
-  {"id": "ask_digger_meta_rule", "status": "draft", "source": "OWNER:1795854059200685877",
+   "evidence_against": "",
+   "struck_why": "superseded by a_which_animals in turn 1 (run rm-role-designer-1796517945)"
+  },
+  {
+   "id": "ask_digger_meta_rule",
+   "status": "struck",
+   "source": "OWNER:1795854059200685877",
    "text": "For the first digging animal, which of your three meta-rules does its own unordered digging follow: marks only (holes only on order), real holes away from home, or rock mining? Note: vanilla Odyssey already ships rock mining by a trained animal (the megavole, trainable Dig, 'slow and inefficient'), so meta-rule (c) for our digger would be a faster, better version of a thing vanilla has.",
-   "evidence_against": ""},
-  {"id": "ask_cutter_own_behaviour", "status": "draft", "source": "design/concepts/UtilityCreatures/admission_proposal.md",
+   "evidence_against": "",
+   "struck_why": "superseded by a_digger_habit in turn 1 (run rm-role-designer-1796517945)"
+  },
+  {
+   "id": "ask_cutter_own_behaviour",
+   "status": "draft",
+   "source": "design/concepts/UtilityCreatures/admission_proposal.md",
    "text": "What does the tree-cutting animal do on its own, with no order? (Fells dead trees, strips bark, gnaws saplings near its den, nothing at all?) Picture a colony that keeps it for a year: what has it changed on the map?",
-   "evidence_against": ""},
-  {"id": "ask_ordered_dig_result", "status": "draft", "source": "OWNER:1795854059200685877",
+   "evidence_against": ""
+  },
+  {
+   "id": "ask_ordered_dig_result",
+   "status": "draft",
+   "source": "OWNER:1795854059200685877",
    "text": "When you click 'dig here' on soil, the result is a FlowWorks pit cell (depth, fills with rain). One click = one cell to what depth: one dig step, or the full depth a colonist would dig?",
-   "evidence_against": ""},
-  {"id": "ask_training_form", "status": "draft", "source": "OWNER:1795845538111727449",
+   "evidence_against": ""
+  },
+  {
+   "id": "ask_training_form",
+   "status": "draft",
+   "source": "OWNER:1795845538111727449",
    "text": "How does the player see that an animal can take orders: a new trainable on the Animals tab (as vanilla Dig and Attack-target are), or does any adult of the species take orders once tamed?",
-   "evidence_against": ""}
+   "evidence_against": ""
+  }
  ],
  "inventory": [
-  {"id": "inv_click_order_one_job", "text": "A trained utility animal takes one click order for one job (dig this cell / cut this tree), does it, and is free again.",
-   "impl": "absent", "search_scope": "git grep -il 'utilitycreature|utility_creature' -- src (no hits, 2026-12-05); no src/RimMandrake/UtilityCreatures folder; the concept file's Code line (measured 2026-11-26)",
-   "proof": "missing", "scope": "approved", "source": "OWNER:1795845540958282276"},
-  {"id": "inv_refuse_at_click", "text": "An order that cannot be carried out now is refused at the click, with the reason on screen.",
-   "impl": "absent", "search_scope": "src/ (no UtilityCreatures code)", "proof": "missing", "scope": "approved",
-   "source": "OWNER:1795936242449803640"},
-  {"id": "inv_interrupted_dropped", "text": "An interrupted ordered job is dropped, and the player can read that it was dropped.",
-   "impl": "absent", "search_scope": "src/ (no UtilityCreatures code)", "proof": "missing", "scope": "approved",
-   "source": "OWNER:1795936242449803640"},
-  {"id": "inv_exceptional_at_task", "text": "The utility animal works its task much faster than a colonist and at a very high level from the start.",
-   "impl": "absent", "search_scope": "src/ (no UtilityCreatures code)", "proof": "missing", "scope": "approved",
-   "source": "OWNER:1795936242449803640"},
-  {"id": "inv_digger_ordered_pit", "text": "The digging animal, on order, digs a real hole: a FlowWorks pit cell (depth, rain fill, changed ground).",
-   "impl": "absent", "search_scope": "src/ (no UtilityCreatures code); FlowWorks has the colonist pit dig (src/RimMandrake/FlowWorks/Source/JobDriver_DigCanal.cs, RM_DigProgress.cs, RM_DigLabor.cs) but no animal path",
-   "proof": "missing", "scope": "approved", "source": "OWNER:1795854059200685877"},
-  {"id": "inv_digger_own_digging", "text": "The digging animal digs by itself, with no order, by one of his meta-rules; the player can read what it left.",
-   "impl": "absent", "search_scope": "src/ (no UtilityCreatures code); VEF AnimalBehaviours DigWhenHungry/DigPeriodically exist on modded animals (design/Jawa/worldbuilding/creature_abilities_inventory.md) but spawn items, not holes",
-   "proof": "missing", "scope": "approved", "source": "OWNER:1795845538111727449"},
-  {"id": "inv_cutter_ordered_cut", "text": "The tree-cutting animal, on order, fells the one tree clicked.",
-   "impl": "absent", "search_scope": "src/ (no UtilityCreatures code)", "proof": "missing", "scope": "approved",
-   "source": "OWNER:1795854063779182180"},
-  {"id": "inv_cutter_own_behaviour", "text": "The tree-cutting animal's own, unordered behaviour.",
-   "impl": "absent", "search_scope": "src/ (no UtilityCreatures code)", "proof": "missing", "scope": "open_question",
-   "source": "OWNER:1795854063779182180"},
-  {"id": "inv_training_directs", "text": "Training lets the player direct the animal's work to a chosen place (the form of training is open).",
-   "impl": "absent", "search_scope": "src/ (no UtilityCreatures code); vanilla Odyssey has TrainableDef Dig and AttackTarget (RimSage, Defs/Odyssey/ThingDefs_Races/Races_Animal.xml:2582)",
-   "proof": "missing", "scope": "approved", "source": "OWNER:1795845538111727449"},
-  {"id": "inv_mod_settings", "text": "Mod Settings: an on/off per major feature (orders, each species' own behaviour), default on, defaults equal shipped behaviour.",
-   "impl": "absent", "search_scope": "src/ (no UtilityCreatures code)", "proof": "missing", "scope": "approved",
-   "source": "design/RimMandrake/standing_rulings.md"},
-  {"id": "inv_droid_orders", "text": "Work orders to droids.", "impl": "absent", "search_scope": "src/ (no UtilityCreatures code)",
-   "proof": "missing", "scope": "out", "source": "OWNER:1795854061455867739"},
-  {"id": "inv_shovel_for_animals", "text": "A shovel requirement for a digging animal.", "impl": "absent",
-   "search_scope": "src/ (no UtilityCreatures code)", "proof": "missing", "scope": "out", "source": "OWNER:1795845538111727449"},
-  {"id": "inv_order_queue_or_area", "text": "A queue of jobs or a work area for an animal.", "impl": "absent",
-   "search_scope": "src/ (no UtilityCreatures code)", "proof": "missing", "scope": "later", "source": "OWNER:1795845540958282276"}
+  {
+   "id": "inv_click_order_one_job",
+   "text": "A trained utility animal takes one click order for one job (dig this cell / cut this tree), does it, and is free again.",
+   "impl": "absent",
+   "search_scope": "git grep -il 'utilitycreature|utility_creature' -- src (no hits, 2026-12-05); no src/RimMandrake/UtilityCreatures folder; the concept file's Code line (measured 2026-11-26)",
+   "proof": "missing",
+   "scope": "approved",
+   "source": "OWNER:1795845540958282276"
+  },
+  {
+   "id": "inv_refuse_at_click",
+   "text": "An order that cannot be carried out now is refused at the click, with the reason on screen.",
+   "impl": "absent",
+   "search_scope": "src/ (no UtilityCreatures code)",
+   "proof": "missing",
+   "scope": "approved",
+   "source": "OWNER:1795936242449803640"
+  },
+  {
+   "id": "inv_interrupted_dropped",
+   "text": "An interrupted ordered job is dropped, and the player can read that it was dropped.",
+   "impl": "absent",
+   "search_scope": "src/ (no UtilityCreatures code)",
+   "proof": "missing",
+   "scope": "approved",
+   "source": "OWNER:1795936242449803640"
+  },
+  {
+   "id": "inv_exceptional_at_task",
+   "text": "The utility animal works its task much faster than a colonist and at a very high level from the start.",
+   "impl": "absent",
+   "search_scope": "src/ (no UtilityCreatures code)",
+   "proof": "missing",
+   "scope": "approved",
+   "source": "OWNER:1795936242449803640"
+  },
+  {
+   "id": "inv_digger_ordered_pit",
+   "text": "The digging animal, on order, digs a real hole: a FlowWorks pit cell (depth, rain fill, changed ground).",
+   "impl": "absent",
+   "search_scope": "src/ (no UtilityCreatures code); FlowWorks has the colonist pit dig (src/RimMandrake/FlowWorks/Source/JobDriver_DigCanal.cs, RM_DigProgress.cs, RM_DigLabor.cs) but no animal path",
+   "proof": "missing",
+   "scope": "approved",
+   "source": "OWNER:1795854059200685877"
+  },
+  {
+   "id": "inv_digger_own_digging",
+   "text": "The digging animal digs by itself, with no order, by one of his meta-rules; the player can read what it left.",
+   "impl": "absent",
+   "search_scope": "src/ (no UtilityCreatures code); VEF AnimalBehaviours DigWhenHungry/DigPeriodically exist on modded animals (design/Jawa/worldbuilding/creature_abilities_inventory.md) but spawn items, not holes",
+   "proof": "missing",
+   "scope": "approved",
+   "source": "OWNER:1795845538111727449"
+  },
+  {
+   "id": "inv_cutter_ordered_cut",
+   "text": "The tree-cutting animal, on order, fells the one tree clicked.",
+   "impl": "absent",
+   "search_scope": "src/ (no UtilityCreatures code)",
+   "proof": "missing",
+   "scope": "approved",
+   "source": "OWNER:1795854063779182180"
+  },
+  {
+   "id": "inv_cutter_own_behaviour",
+   "text": "The tree-cutting animal's own, unordered behaviour.",
+   "impl": "absent",
+   "search_scope": "src/ (no UtilityCreatures code)",
+   "proof": "missing",
+   "scope": "open_question",
+   "source": "OWNER:1795854063779182180"
+  },
+  {
+   "id": "inv_training_directs",
+   "text": "Training lets the player direct the animal's work to a chosen place (the form of training is open).",
+   "impl": "absent",
+   "search_scope": "src/ (no UtilityCreatures code); vanilla Odyssey has TrainableDef Dig and AttackTarget (RimSage, Defs/Odyssey/ThingDefs_Races/Races_Animal.xml:2582)",
+   "proof": "missing",
+   "scope": "approved",
+   "source": "OWNER:1795845538111727449"
+  },
+  {
+   "id": "inv_mod_settings",
+   "text": "Mod Settings: an on/off per major feature (orders, each species' own behaviour), default on, defaults equal shipped behaviour.",
+   "impl": "absent",
+   "search_scope": "src/ (no UtilityCreatures code)",
+   "proof": "missing",
+   "scope": "approved",
+   "source": "design/RimMandrake/standing_rulings.md"
+  },
+  {
+   "id": "inv_droid_orders",
+   "text": "Work orders to droids.",
+   "impl": "absent",
+   "search_scope": "src/ (no UtilityCreatures code)",
+   "proof": "missing",
+   "scope": "out",
+   "source": "OWNER:1795854061455867739"
+  },
+  {
+   "id": "inv_shovel_for_animals",
+   "text": "A shovel requirement for a digging animal.",
+   "impl": "absent",
+   "search_scope": "src/ (no UtilityCreatures code)",
+   "proof": "missing",
+   "scope": "out",
+   "source": "OWNER:1795845538111727449"
+  },
+  {
+   "id": "inv_order_queue_or_area",
+   "text": "A queue of jobs or a work area for an animal.",
+   "impl": "absent",
+   "search_scope": "src/ (no UtilityCreatures code)",
+   "proof": "missing",
+   "scope": "later",
+   "source": "OWNER:1795845540958282276"
+  }
  ],
  "contradictions": [
-  {"id": "c_vanilla_dig_trainable", "status": "open",
+  {
+   "id": "c_vanilla_dig_trainable",
+   "status": "open",
    "text": "Vanilla Odyssey (every DLC is assumed) already has TrainableDef Dig: 'The animal will mine rock designated for mining. Animals are generally slow and inefficient at mining.' Only the megavole carries it (specialTrainables). His meta-rule (c), 'standard mountain-type mining', is therefore a vanilla capability. The design must say whether our digger opts into vanilla Dig (and is exceptional at it, per his balance) or has its own route, and must not ship two dig systems a player cannot tell apart.",
-   "source": "design/concepts/UtilityCreatures/admission_proposal.md"},
-  {"id": "c_vanilla_attack_target", "status": "open",
+   "source": "design/concepts/UtilityCreatures/admission_proposal.md",
+   "asked_in": "a_digger_habit, a_which_animals"
+  },
+  {
+   "id": "c_vanilla_attack_target",
+   "status": "open",
    "text": "Vanilla Odyssey has TrainableDef AttackTarget: a trained animal ordered at one target (Pawn_PlayerSettings, Pawn_TrainingTracker). It is the vanilla precedent for a click order to an animal; the order UI should read like it.",
-   "source": "design/concepts/UtilityCreatures/admission_proposal.md"},
-  {"id": "c_own_digging_vs_colony", "status": "open",
+   "source": "design/concepts/UtilityCreatures/admission_proposal.md"
+  },
+  {
+   "id": "c_own_digging_vs_colony",
+   "status": "open",
    "text": "An animal that digs real holes by itself can flood or undermine a base. His meta-rule (b) keeps holes out of the home area; meta-rule (a) makes only marks. Which rule the first digger takes decides the danger; pits are FlowWorks' (a pit is a SUPERDEEP cell, standing_rulings.md).",
-   "source": "design/RimMandrake/standing_rulings.md"}
+   "source": "design/RimMandrake/standing_rulings.md"
+  }
  ],
  "neighbours": [
-  {"name": "FlowWorks", "role": "owns the job of digging: the pit cell, its depth, rain fill, spoil (src/RimMandrake/FlowWorks/Source/RM_DigProgress.cs, RM_DigLabor.cs). An ordered real hole must be a FlowWorks pit; this mod opts into FlowWorks' dig, it does not redesign it."},
-  {"name": "vanilla Odyssey trainables Dig and AttackTarget", "role": "own rock mining by an animal and the click-target order; candidate base to extend (Defs/Odyssey/ThingDefs_Races/Races_Animal.xml)."},
-  {"name": "CreatureBehaviors", "role": "the shared creature-behaviour engine (src/RimMandrake/CreatureBehaviors); a species' own unordered behaviour may live there as a comp. Dependency, not redesigned."},
-  {"name": "vanilla Biotech mechanoids (cutting, mining work types)", "role": "do plant cutting and mining as work, like colonists; the precedent his balance is set against."}
+  {
+   "name": "FlowWorks",
+   "role": "owns the job of digging: the pit cell, its depth, rain fill, spoil (src/RimMandrake/FlowWorks/Source/RM_DigProgress.cs, RM_DigLabor.cs). An ordered real hole must be a FlowWorks pit; this mod opts into FlowWorks' dig, it does not redesign it."
+  },
+  {
+   "name": "vanilla Odyssey trainables Dig and AttackTarget",
+   "role": "own rock mining by an animal and the click-target order; candidate base to extend (Defs/Odyssey/ThingDefs_Races/Races_Animal.xml)."
+  },
+  {
+   "name": "CreatureBehaviors",
+   "role": "the shared creature-behaviour engine (src/RimMandrake/CreatureBehaviors); a species' own unordered behaviour may live there as a comp. Dependency, not redesigned."
+  },
+  {
+   "name": "vanilla Biotech mechanoids (cutting, mining work types)",
+   "role": "do plant cutting and mining as work, like colonists; the precedent his balance is set against."
+  }
  ],
  "script_audit": "No proof script exists: the mod has no src folder and no validation.py. Every scene needs all four contract parts (asserted start, discriminating control, restoration, hold); stage 3 files the entry points as build items.",
  "built_reviewed": [
-  {"ref": "RIMMANDRAKE_BUILD_IDEAS_LIST_AT_INTAKE_TWO_IDEAS_SAT_UNPLACED", "not_a_capability": "an intake list of ideas in the pipeline; no game code of this mod"},
-  {"ref": "RIMMANDRAKE_FLESH_OUT_UTILITY_CREATURES_AND_SHARED_SPOTS_HIS_PICK", "not_a_capability": "the design talk with him; its answers are in scope and decisions"},
-  {"ref": "UTILITY_CREATURES_DESIGN_DIG_THIS_PIT_BOY", "not_a_capability": "the source idea ticket; his 2026-10-25 words are input, no code"}
+  {
+   "ref": "RIMMANDRAKE_BUILD_IDEAS_LIST_AT_INTAKE_TWO_IDEAS_SAT_UNPLACED",
+   "not_a_capability": "an intake list of ideas in the pipeline; no game code of this mod"
+  },
+  {
+   "ref": "RIMMANDRAKE_FLESH_OUT_UTILITY_CREATURES_AND_SHARED_SPOTS_HIS_PICK",
+   "not_a_capability": "the design talk with him; its answers are in scope and decisions"
+  },
+  {
+   "ref": "UTILITY_CREATURES_DESIGN_DIG_THIS_PIT_BOY",
+   "not_a_capability": "the source idea ticket; his 2026-10-25 words are input, no code"
+  }
  ],
  "owner_elsewhere_reviewed": [
-  {"source": "OWNER:1796512228874120039", "not_design_input": "a Conductor unblock event per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM, none of his words; it records that FlowWorks 0.1.0 passed, so the start condition of his card holds (cited in d_start_after_flowworks)"}
+  {
+   "source": "OWNER:1796512228874120039",
+   "not_design_input": "a Conductor unblock event per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM, none of his words; it records that FlowWorks 0.1.0 passed, so the start condition of his card holds (cited in d_start_after_flowworks)"
+  }
  ],
  "failure_modes": [
   "The balance he named fails: the ordered animal is not clearly much faster and better than a colonist, so a click per job and dropped orders make it a worse colonist, and no player bothers to train or use one.",
   "An order or the animal's own work reads as nothing: a click that silently does not happen, a dropped job with no sign, or a hole or mark the player cannot trace to the animal. That breaks his 'refuse at the click with a reason' and the rule that nothing happens without a readable sign.",
   "It duplicates or fights its neighbours: a second dig system beside vanilla Odyssey's Dig trainable and FlowWorks' pit dig, or own digging that floods or undermines the colony, so the player cannot tell which system did what and switches it off."
- ]
+ ],
+ "root_draft": {
+  "text": "Utility creatures adds working animals. Each one lives by its own working habit on the map: a digger digs, a feller fells. Once trained, it also does one job that you click, such as dig this square or fell this tree. It does that job much faster than a colonist, at a very high level from the start, and then it is free again. An order that it cannot carry out now is refused at the click, with the reason. An order that is interrupted is given up, and you click again.",
+  "source": "design/concepts/UtilityCreatures/turn_01.md",
+  "speaker": "agent",
+  "author": "rm-role-designer-1796517945",
+  "note": "Not the root. Stage 1 ends only on his approval of this text (a_root) or a Conductor act."
+ }
 }
