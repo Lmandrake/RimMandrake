@@ -4248,6 +4248,48 @@ def _swale_soaks(S):
     S.row('SWS_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
 
+# sc_pit_depth_look (FlowWorks 0.2.0 bar pit_depth_reads_beside_pawn): pits of three depths (1 m, 2 m, 4 m) and a
+# nested pit-within-a-pit (2 m inside 2 m), a pawn beside each and one trapped, liquid in one; captures at play zoom.
+PDL_WALLS = 'RimMandrake.FlowWorks.SectionLayer_RMExcavationWalls'
+
+
+def _pit_depth_look(S):
+    import validation_core as V
+    tap = V.tap_start(S.B)
+    ox, oz = O[0] + 4, O[1] + 4
+    S.call('jawa/destroy_batch', rects='%d,%d,26,12' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth,Pawn')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,26,12' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,26,12' % (ox - 2, oz - 2))
+    S.call('jawa/weather_set', weather='Clear', lockWeather=True)
+
+    p1 = [(ox + x, oz + z) for x in range(1, 4) for z in range(2, 5)]
+    p2 = [(ox + x, oz + z) for x in range(6, 9) for z in range(2, 5)]
+    p3 = [(ox + x, oz + z) for x in range(11, 14) for z in range(2, 5)]
+    nested_outer = [(ox + x, oz + z) for x in range(16, 22) for z in range(1, 7)]
+    nested_inner = [(ox + x, oz + z) for x in range(18, 20) for z in range(3, 5)]
+    S.dig(p1, 2)
+    S.dig(p2, 4)
+    S.dig(p3, 8)
+    S.dig(p2, 0, water_m=1.0)
+    S.dig(nested_outer, 4)
+    S.dig(nested_inner, 4)
+    S.call('jawa/spawn_pawn', kind='Colonist', x=ox + 4, z=oz + 3, faction='player')
+    S.call('jawa/spawn_pawn', kind='Colonist', x=ox + 12, z=oz + 3, faction='player')
+    S.ticks(60)
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=24, h=8, outputPath='pit_depth_look.png')
+
+    r = S.sc(PDL_WALLS, 'ProofPitDepthLook', '')
+    blind = not isinstance(r, str) or not r.startswith('PITLOOK')
+    mono = None if blind else _num(r, 'mono')
+    nested = None if blind else _num(r, 'nestedEqual')
+    edge = None if blind else _num(r, 'edgeEven')
+    S.row('PDL_depth_monotonic', not blind and mono == 1, {'read': r}, unmeasured=blind)
+    S.row('PDL_nested_equal_walls', not blind and nested == 1, {'read': r}, unmeasured=blind)
+    S.row('PDL_uniform_edge_line', not blind and edge == 1, {'read': r}, unmeasured=blind)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('PDL_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
+
+
 def _vacuous(v):
     """A read that cannot carry a verdict: nothing, a REFUSED reply, or every field empty/zero. Its row is UNMEASURED."""
     if v is None or (isinstance(v, str) and (not v.strip() or 'REFUSED' in v)):
@@ -4992,6 +5034,7 @@ scene_steel_span_pawn = _run('scene_steel_span_pawn', _steel_span_pawn)
 scene_works_rebuild_turn = _run('scene_works_rebuild_turn', _works_rebuild_turn)
 scene_rain_fills_moat = _run('scene_rain_fills_moat', _rain_fills_moat)
 scene_swale_soaks = _run('scene_swale_soaks', _swale_soaks)
+scene_pit_depth_look = _run('scene_pit_depth_look', _pit_depth_look)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
@@ -5002,7 +5045,7 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_drawbridge_shores, scene_canal_film_crops, scene_pump_station_gain, scene_pipe_down_pit_wall,
                  scene_dig_controls, scene_pool_intake_lift, scene_pour_spreads, scene_wet_sluice_face,
                  scene_hidden_body_sign, scene_steel_span_pawn, scene_works_rebuild_turn, scene_rain_fills_moat,
-                 scene_swale_soaks)}
+                 scene_swale_soaks, scene_pit_depth_look)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):

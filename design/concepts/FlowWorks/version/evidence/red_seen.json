@@ -441,6 +441,19 @@
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
+ "T_PIT_LOOK_OFFLINE": {
+  "at": "2026-12-06T14:21:54Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PitLook*",
+  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "last": "pit depth wall/shade/floor monotonicity, nested equal-drop walls, and uniform edge line: worst 144 over limit 0 in 220 cases; first: outer=1 drop=1: nested walls (0.06818967,0.06440136,0.06440136) != ground walls (0.13637935,0.06440136,0.06440136)",
+  "patch": "--- a/src/RimMandrake/FlowWorks/Source/RM_PitLookMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/RM_PitLookMath.cs\n@@ -69,7 +69,7 @@\n \t\t{\n \t\t\tif (d <= 0) return;\n \t\t\tfloat eff = Math.Max(0f, d - Math.Max(0f, lv));\n-\t\t\tsp.T = n < eff ? WallHeightForDrop(eff - n) : 0f;\n+\t\t\tsp.T = n < eff ? WallHeightForDrop(eff - n) * (n > 0 ? 0.5f : 1f) : 0f;\n \t\t\tsp.L = w < eff ? SideWidthForDrop(eff - w) : 0f;\n \t\t\tsp.R = e < eff ? SideWidthForDrop(eff - e) : 0f;\n \t\t\tsp.Sl = EdgeLineWidth(d, s);\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/RM_PitLookMath.cs"
+  ],
+  "patch_sha": "2dbb4ae3c7d50166",
+  "rc": 1,
+  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
  "T_PRISON": {
   "at": "2026-11-28T14:57:22Z",
   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PitCapture*,PitRoom*,PitRooms*,SWEEP*,TAKEN*,PitPrison*",

@@ -349,10 +349,12 @@
     <Compile Include="..\Machinery\RM_WorksFootprintMath.cs" />
     <Compile Include="..\Sheet\RM_RainCollectMath.cs" />
     <Compile Include="..\Swale\RM_SwaleFloorMath.cs" />
+    <Compile Include="..\RM_PitLookMath.cs" />
     <Compile Include="RailingLayerChecks.cs" />
     <Compile Include="WorksFootprintChecks.cs" />
     <Compile Include="RainCollectChecks.cs" />
     <Compile Include="SwaleFloorChecks.cs" />
+    <Compile Include="PitLookChecks.cs" />
     <Compile Include="..\RM_FloodReleaseMath.cs" />
     <Compile Include="FloodReleaseChecks.cs" />
     <Compile Include="..\Rivers\RM_RiverMath.cs" />

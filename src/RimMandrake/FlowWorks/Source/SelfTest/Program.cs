@@ -2326,6 +2326,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             WorksFootprintChecks.Run(Case);    // FlowWorks 0.2.0 works_on_approved_footprints: 4 works footprints, ports per rotation, Refurbished naming, EH-free scatter (WorksFootprintChecks.cs)
             RainCollectChecks.Run(Case);       // FlowWorks 0.2.0 rain_fills_open_moat_and_tank: heavy/black rain fills open moats, cuts and tanks, roof blocks, fuel excluded (RainCollectChecks.cs)
             SwaleFloorChecks.Run(Case);        // FlowWorks 0.2.0 swale_soaks_and_enriches: RM_Swale as TerrainDef floor, faster soak, neighbour enrichment (SwaleFloorChecks.cs)
+            PitLookChecks.Run(Case);           // FlowWorks 0.2.0 pit_depth_reads_beside_pawn: equal-drop nested walls, depth shade, uniform edge line (PitLookChecks.cs)
             FloodReleaseChecks.Run(Case);      // CANAL_OVERFLOW step 1: Flood_FlowWorks' four accounting faults fixed (FloodReleaseChecks.cs)
             BlindCycle1Checks.Run(Case);       // FlowWorks 0.1.0 blind challenge cycle 1: cases where a decider stayed green over a broken behaviour (BlindCycle1Checks.cs)
             BlindCycle3Checks.Run(Case);       // FlowWorks 0.1.0 blind challenge cycle 3: cases where a decider stayed green over a planted fault (BlindCycle3Checks.cs)

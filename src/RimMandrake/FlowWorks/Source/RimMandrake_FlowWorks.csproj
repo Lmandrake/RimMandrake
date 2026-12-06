@@ -407,6 +407,7 @@
     <Compile Include="RM_PumpRate.cs" />
     <Compile Include="RM_WallFaceMath.cs" />
     <Compile Include="RM_PitReliefMath.cs" />
+    <Compile Include="RM_PitLookMath.cs" />
     <Compile Include="RM_LiquidSurface.cs" />
     <Compile Include="RM_LiquidLooks.cs" />
     <Compile Include="Superdeep\RM_FaceMaterial.cs" />

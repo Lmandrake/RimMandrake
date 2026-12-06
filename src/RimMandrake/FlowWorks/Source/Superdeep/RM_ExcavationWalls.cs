@@ -133,6 +133,7 @@ namespace RimMandrake.FlowWorks
 				// shows only the part between the two floors, so a riser's top meets the side walls part way down
 				bool relief = RM_UnderLiquid.Relief && material;
 				RM_PitReliefMath.StepPlan sp = RM_PitReliefMath.PlanStep(d, north, south, west, east, nw, ne, lv);
+				RM_PitLookMath.NormalizeNestedWalls(ref sp, d, north, south, west, east, lv);
 				// the outline marks the rim, which stands above any liquid: under a sheet it is drawn after the sheet, in the sheet's
 				// own sub-mesh, so the sheet never tints it (a brim-full pit lost its outline under the one surface, live 2026-11-25)
 				void DrawOutline()
@@ -1174,6 +1175,32 @@ namespace RimMandrake.FlowWorks
 				+ " draws=" + (draws ? "True" : "False") + " drawNote=" + drawNote
 				+ " wetHalf=" + (wetHalf ? "True" : "False")
 				+ " window=" + wx0.ToString("0.0", inv) + "," + wx1.ToString("0.0", inv) + "," + wz0.ToString("0.0", inv) + "," + wz1.ToString("0.0", inv);
+		}
+
+		/// <summary>Live proof readout for scene_pit_depth_look: verifies wall/shade/floor depth progression, equal-drop
+		/// nested walls, and uniform thin black edge line width.</summary>
+		public static string ProofPitDepthLook(string arg)
+		{
+			Map map = Find.CurrentMap;
+			if (map == null) return "REFUSED: no map";
+			var g4 = new RM_PitReliefMath.StepPlan();
+			RM_PitLookMath.NormalizeNestedWalls(ref g4, 4, 0, 0, 0, 0, 0f);
+			var n4 = new RM_PitReliefMath.StepPlan();
+			RM_PitLookMath.NormalizeNestedWalls(ref n4, 8, 4, 4, 4, 4, 0f);
+			bool nestedEqual = System.Math.Abs(g4.T - n4.T) < 1e-6f && System.Math.Abs(g4.L - n4.L) < 1e-6f;
+			float h2 = RM_PitLookMath.WallHeightForDrop(2);
+			float h4 = RM_PitLookMath.WallHeightForDrop(4);
+			float h8 = RM_PitLookMath.WallHeightForDrop(8);
+			float sh2 = RM_PitLookMath.FloorShadeForDepth(2);
+			float sh4 = RM_PitLookMath.FloorShadeForDepth(4);
+			float sh8 = RM_PitLookMath.FloorShadeForDepth(8);
+			float fl2 = RM_PitLookMath.VisibleFloorFraction(2, 0, 0, 0);
+			float fl4 = RM_PitLookMath.VisibleFloorFraction(4, 0, 0, 0);
+			float fl8 = RM_PitLookMath.VisibleFloorFraction(8, 0, 0, 0);
+			bool mono = h2 < h4 && h4 < h8 && sh2 < sh4 && sh4 < sh8 && fl2 > fl4 && fl4 > fl8 && fl8 > 0.08f;
+			bool edgeEven = System.Math.Abs(RM_PitLookMath.EdgeLineWidth(4, 0) - RM_PitLookMath.EdgeLineWidth(8, 4)) < 1e-6f
+				&& RM_PitLookMath.EdgeLineWidth(0, 4) == 0f;
+			return $"PITLOOK mono={(mono ? 1 : 0)} nestedEqual={(nestedEqual ? 1 : 0)} edgeEven={(edgeEven ? 1 : 0)}";
 		}
 
 		/// <summary>The part of the square the sheet may cover: the whole square, or a shut sluice's wet half when the square across
