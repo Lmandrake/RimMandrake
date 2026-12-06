@@ -2,12 +2,12 @@
 
 ## The mod as it stands
 
-- **Stage now:** Stage 3, offline build, since 2026-12-06 2:04 AM PST (`version/stage_record.json`).
+- **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 11:14 AM PST (`version/stage_record.json`).
 - **Version:** 0.1.0, first version under Evidence-for-Ask.
 - **Bars:** See [the player sheet](sheet.md) and [the test table](version/test_table.md).
 - **Open questions for him:** None. The December scope is his ruling. The record names the delegated root,
   flagship, ash implementation, local fire weather and the black-ground retreat decision.
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 2:04 AM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 11:14 AM PST).
 
 ## History
 
@@ -193,3 +193,16 @@ gate signed the unchanged tree and sheet, and the launcher accepted Lock.
 - incoming_fire_from_upwind: built `RM_MovingFireKernel` (upwind edge chooser, blocked waits, calm + declared prevailing bearing, `FirePace` slider), `RM_IgnitionBiomeWind` & `RM_IgnitionWeatherSmoke` DefModExtensions, `RM_IgnitionIncomingFire` public API, plain switch `incomingFiresEnabled` + `firePace` slider, offline decider `T_INCOMING_FIRE_UPWIND_OFFLINE` (`IncomingFireTests.cs`, 5/5 over 72 wind angles), and live scene `sc_incoming_fire_upwind` (folded into `dn_turn_north`).
 - fire_start_mark: built `RM_BurnRecordKernel`, `Game/FireStartMark.cs`, `Defs/ThingDefs/RM_Ignition_FireStartMark.xml` (selectable scorched mark at large fire origin, all 5 cause categories, reload survival, scar fade), plain switch `fireStartMarkEnabled`, offline decider `T_FIRE_START_MARK_OFFLINE` (`FireStartMarkTests.cs`, 4/4), and live scene `sc_fire_start_mark` (`dn_fire_rules`).
 - Recorded `red-seen` proofs for all 4 new offline deciders and 6 stale/edited deciders; updated `live_plan.md` to 0.2.0 (27 bars across 13 dense scenarios), `exercises.json`, `scenes.json`, `runtime_surface.md`, and `test_table.json` (not-runnable bars 5 -> 1: only `each_effect_once`).
+
+### 2026-12-06 11:14 AM PST, stage change: Offline build (Stage 3) to Blind challenge, tests first (Stages 4 and 5) (by RUNNER)
+
+- Why: Offline build complete: every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-triage-ignition-builder-reso-1796583788, which goes on
+- Checks passed: order, by, version, hold, every_bar_has_a_check_that_runs, game_side_build, mod_built, table_version, one_round, judge_certificate.
+- Steward confirms: the program's reading of the exit on 4c197119aed1: every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-triage-ignition-builder-reso-1796583788, which goes on
+- Card: offline_build
+- Card by: program
+- Card commit: 4c197119aed10b76068d0522218986be5dc87ad3
+- Blind cycle 1 of this visit (1 in all).
+- Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-12-06 2:04 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 2:04 AM PST).
+- Record: `version/stage_record.json`.
