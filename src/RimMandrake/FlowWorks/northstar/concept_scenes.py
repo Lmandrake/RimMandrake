@@ -4499,6 +4499,34 @@ def _every_switch_off(S):
     S.row('SWO_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
 
+RAID_CLS = 'RimMandrake.FlowWorks.RM_RaiderTrench'
+
+
+def _raid_finds_its_way(S):
+    """sc_raid_finds_its_way (FlowWorks 0.2.0 raiders_find_their_own_way, Kind B, budget 2400 ticks, x_of_y 2/3):
+    traces storyteller raiders' own jobs against a moat, a pit with a fallen raider, a covered trench, and
+    an island with a drawbridge winch — zero scripted orders. Waits for raid_pause.py show to lift before live runs."""
+    import validation_core as V
+    tap = V.tap_start(S.B)
+    S.ticks(600)
+    r = S.sc(RAID_CLS, 'ProofRaidChoices', '')
+    blind = not isinstance(r, str) or not r.startswith('RAIDCHOICES')
+    raiders = None if blind else _num(r, 'raiders')
+    swim = None if blind else _num(r, 'swim')
+    ladder = None if blind else _num(r, 'ladder')
+    chop = None if blind else _num(r, 'chop')
+    jump = None if blind else _num(r, 'jump')
+    winch = None if blind else _num(r, 'winch')
+    cover_safe = None if blind else _num(r, 'coverSafe')
+    cover_cage = None if blind else _num(r, 'coverCage')
+    no_raid = blind or (raiders or 0) <= 0
+    traced = sum(1 for v in (swim, ladder, chop, jump, winch, cover_safe) if (v or 0) > 0)
+    S.row('RAID_own_jobs_traced', not no_raid and traced >= 1, {'read': r, 'traced': traced}, unmeasured=no_raid)
+    S.row('RAID_no_cage_cover', not no_raid and (cover_cage or 0) == 0, {'read': r}, unmeasured=no_raid)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('RAID_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
+
+
 def _vacuous(v):
     """A read that cannot carry a verdict: nothing, a REFUSED reply, or every field empty/zero. Its row is UNMEASURED."""
     if v is None or (isinstance(v, str) and (not v.strip() or 'REFUSED' in v)):
@@ -5250,6 +5278,7 @@ scene_network_panel = _run('scene_network_panel', _network_panel)
 scene_fountain_loop = _run('scene_fountain_loop', _fountain_loop)
 scene_fountain_liquids = _run('scene_fountain_liquids', _fountain_liquids)
 scene_every_switch_off = _run('scene_every_switch_off', _every_switch_off)
+scene_raid_finds_its_way = _run('scene_raid_finds_its_way', _raid_finds_its_way)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
@@ -5261,7 +5290,8 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_dig_controls, scene_pool_intake_lift, scene_pour_spreads, scene_wet_sluice_face,
                  scene_hidden_body_sign, scene_steel_span_pawn, scene_works_rebuild_turn, scene_rain_fills_moat,
                  scene_swale_soaks, scene_pit_depth_look, scene_tank_gauges, scene_two_liquids_one_network,
-                 scene_network_panel, scene_fountain_loop, scene_fountain_liquids, scene_every_switch_off)}
+                 scene_network_panel, scene_fountain_loop, scene_fountain_liquids, scene_every_switch_off,
+                 scene_raid_finds_its_way)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):

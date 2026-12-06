@@ -17,6 +17,8 @@ namespace RimMandrake.FlowWorks
 	/// it plans the ladder line from its lip to him (RM_RaiderTrench.TryPlan) and sets it the way a trench crossing does
 	/// (RM_RaiderTrench.LadderJob: a carried ladder, one it takes, wood it has, or a tree it fells for wood). A way down: it
 	/// climbs down, picks up a downed comrade and carries him to the lip; a standing one walks out by the ladder on his own.
+	/// A pit deeper than the portable ladder reaches (4 m against 3 m): they still set one (his card 2026-11-21, "Try, and
+	/// fall short"); it lies flat, too short, nobody climbs it, and they fight on (RM_RaiderTrenchMath.FetchFallsShort).
 	///
 	/// Under fire it leaves them: a raider harmed in the last UnderFireTicks starts no fetch and drops the one it is on, so the
 	/// duty's next giver (FightEnemies) takes over; when the raid's lord breaks and flees, the flee duty holds no fetch giver at
@@ -150,14 +152,29 @@ namespace RimMandrake.FlowWorks
 			{
 				return null;
 			}
-			// the plan ends on the pit's edge square (his level): the ladder stands there, the line's last square
-			Job ladder = RM_RaiderTrench.LadderJob(p, plan, k, out bool waiting, true);
+			Job ladder = LadderFor(p, plan, k, out _, out _);
 			if (ladder == null)
 			{
-				return null;   // waiting on another rescuer's ladder, or ladders cannot reach him: fight instead
+				return null;   // waiting on another rescuer's ladder, or the (short) ladder already stands: fight instead
 			}
 			fetchLips[fallen.thingIDNumber] = (Find.TickManager.TicksGame, plan.cells[0]);
 			RM_RaiderTrench.Warn(p, "RMFlow_RaidersFetchFallen");
+			return ladder;
+		}
+
+		/// <summary>The ladder job for this fetch line. The plan ends on the pit's edge square (his level): the ladder stands
+		/// there, the line's last square. A line the portable ladder cannot reach (a 4 m pit, a 3 m ladder) still gets one
+		/// (his card 2026-11-21, "Try, and fall short"): it lies flat against the lip, visibly too short, and frees nobody
+		/// (RM_LadderRules.LadderLetsOut); once it stands, the slot reads blocked and the raiders fight.</summary>
+		internal static Job LadderFor(Pawn p, RM_RaiderTrench.Plan plan, int k, out bool waiting, out bool fallsShort)
+		{
+			Job ladder = RM_RaiderTrench.LadderJob(p, plan, k, out waiting, true);
+			int reach = RM_LadderUtility.MaxLevelsOf(RimMandrakeFlowWorks_DefOf.RM_LadderPortable);
+			fallsShort = ladder == null && !waiting && RM_RaiderTrenchMath.FetchFallsShort(plan.depths, k, reach);
+			if (fallsShort)
+			{
+				ladder = RM_RaiderTrench.LadderJob(p, plan, k, out waiting, true, true);
+			}
 			return ladder;
 		}
 
@@ -231,7 +248,7 @@ namespace RimMandrake.FlowWorks
 
 	/// <summary>Bridge/debug read (jawa/static_call), kept apart from the decision: WHY one raider gets a ladder job for its
 	/// fallen or not, step by step (the plan line, its depths, the ladder's reach, the slots, the supply).
-	/// "PLAN k=K fallen=id cs=A ct=B plan=memo|here|none cells=x,z..x,z depths=0/6 reach=6 slots=N carried=b wood=N job=def|none waiting=b"</summary>
+	/// "PLAN k=K fallen=id cs=A ct=B plan=memo|here|none cells=x,z..x,z depths=0/6 reach=6 slots=N carried=b wood=N job=def|none waiting=b short=b"</summary>
 	public static class RM_RaiderFetchFallenProof
 	{
 		public static string ProofFetchPlan(string pawnId)
@@ -269,12 +286,12 @@ namespace RimMandrake.FlowWorks
 			}
 			int reach = RM_LadderUtility.MaxLevelsOf(RimMandrakeFlowWorks_DefOf.RM_LadderPortable);
 			List<RM_RaiderTrenchMath.LadderSlot> slots = RM_RaiderTrenchMath.LadderSlots(plan.depths, k, reach, true);
-			Job job = RM_RaiderTrench.LadderJob(p, plan, k, out bool waiting, true);
+			Job job = RM_RaiderFetchFallen.LadderFor(p, plan, k, out bool waiting, out bool fallsShort);
 			IntVec3 a = plan.cells[0], b = plan.cells[plan.cells.Count - 1];
 			return head + " plan=here cells=" + a.x + "," + a.z + ".." + b.x + "," + b.z + " depths=" + string.Join("/", plan.depths)
 				+ " reach=" + reach + " slots=" + (slots == null ? "null" : slots.Count.ToString())
 				+ " carried=" + (RM_LadderParity.CarriedLadder(p) != null) + " wood=" + RM_LadderParity.WoodCarried(p)
-				+ " job=" + (job?.def?.defName ?? "none") + " waiting=" + waiting;
+				+ " job=" + (job?.def?.defName ?? "none") + " waiting=" + waiting + " short=" + fallsShort;
 		}
 	}
 

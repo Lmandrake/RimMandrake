@@ -2332,6 +2332,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             FountainLoopChecks.Run(Case);      // FlowWorks 0.2.0 fountain_runs_and_returns: supply/head cap, V-notch spill, ditch return, conservation (FountainLoopChecks.cs)
             FountainLookChecks.Run(Case);      // FlowWorks 0.2.0 fountain_liquid_reads_by_motion: per-liquid motion profiles, freezing point, painted fallback (FountainLookChecks.cs)
             ConversionChecks.Run(Case);        // FlowWorks 0.2.0 feature_switches_plain_by_conditions: plain switches, VFE water rule without biome gate, new-map labels, all-off safety (ConversionChecks.cs)
+            RaidChoicesChecks.Run(Case);       // FlowWorks 0.2.0 raiders_find_their_own_way: moat swim, cover cage guard, short ladder try, chop stump, jump gear/gene dressing, island winch break (RaidChoicesChecks.cs)
             FloodReleaseChecks.Run(Case);      // CANAL_OVERFLOW step 1: Flood_FlowWorks' four accounting faults fixed (FloodReleaseChecks.cs)
             BlindCycle1Checks.Run(Case);       // FlowWorks 0.1.0 blind challenge cycle 1: cases where a decider stayed green over a broken behaviour (BlindCycle1Checks.cs)
             BlindCycle3Checks.Run(Case);       // FlowWorks 0.1.0 blind challenge cycle 3: cases where a decider stayed green over a planted fault (BlindCycle3Checks.cs)

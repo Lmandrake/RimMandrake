@@ -558,6 +558,19 @@
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
+ "T_RAID_CHOICES_OFFLINE": {
+  "at": "2026-12-06T15:40:48Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only RaidChoices*",
+  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "last": "can-fail: cover must NEVER be chosen in a pit with no way out (cage)",
+  "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaidChoicesMath.cs b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaidChoicesMath.cs\n--- a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaidChoicesMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaidChoicesMath.cs\n@@ -31,7 +31,7 @@\n \t\t/// <summary>2. Cover choice: accepts a dug cover square ONLY when it gives cover AND is not a cage with no way out.</summary>\n \t\tpublic static bool ChooseCoverCell(bool cellGivesCover, bool cellIsCageNoWayOut)\n \t\t{\n-\t\t\treturn cellGivesCover && !cellIsCageNoWayOut;\n+\t\t\treturn cellGivesCover;\n \t\t}\n \n \t\t/// <summary>3. Short-ladder rescue verdict: a ladder shorter than the drop tries, leaves nobody harmed, and lets nobody out.</summary>\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaidChoicesMath.cs"
+  ],
+  "patch_sha": "ef7eab09a88dd787",
+  "rc": 1,
+  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
  "T_RAILING_LAYER_OFFLINE": {
   "at": "2026-12-06T13:28:10Z",
   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only RailingLayer*",

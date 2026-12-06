@@ -365,6 +365,8 @@
     <Compile Include="FountainLookChecks.cs" />
     <Compile Include="..\RM_SwitchConversionMath.cs" />
     <Compile Include="ConversionChecks.cs" />
+    <Compile Include="..\Superdeep\RM_RaidChoicesMath.cs" />
+    <Compile Include="RaidChoicesChecks.cs" />
     <Compile Include="..\RM_FloodReleaseMath.cs" />
     <Compile Include="FloodReleaseChecks.cs" />
     <Compile Include="..\Rivers\RM_RiverMath.cs" />

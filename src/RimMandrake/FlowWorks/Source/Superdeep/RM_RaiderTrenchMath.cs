@@ -200,6 +200,17 @@ namespace RimMandrake.FlowWorks
 			return slots;
 		}
 
+		/// <summary>RIMMANDRAKE_BUILD_RAIDERS_TRY_SHORT_LADDER_AT_FOUR_METRE_PIT (his card 2026-11-21, "Try, and fall short"): is
+		/// this fetch line one that ladders could do at any depth but the portable ladder's reach cannot (a 4 m pit, a 3 m
+		/// ladder)? Then the raiders still set one, and it lies flat against a wall it does not reach
+		/// (RM_PitAccessMath.LadderReaches): the try is seen, nobody climbs it. False for a line the ladder does reach (the
+		/// working rescue), for reach 0 (any depth: no shortfall) or -1 (portable ladders off), and for a line no ladder
+		/// could do at any depth (two ladders in one square, a ladder on the raider's own end).</summary>
+		public static bool FetchFallsShort(int[] d, int k, int reach)
+		{
+			return d != null && reach > 0 && LadderSlots(d, k, reach, true) == null && LadderSlots(d, k, 0, true) != null;
+		}
+
 		/// <summary>Card Q7's scaling ladder: about 10 s + 1 s a metre (PROVISIONAL), divided by the speed setting. Ticks.</summary>
 		public static int LadderTicks(double metres, float speed)
 		{

@@ -146,6 +146,31 @@ namespace RimMandrake.FlowWorks
 			return p.GetLord()?.LordJob is LordJob_Siege;
 		}
 
+		/// <summary>FlowWorks 0.2.0 raiders_find_their_own_way (sc_raid_finds_its_way): traces active hostile raiders'
+		/// own jobs (swim, ladder, chop, jump, winch break, cover choice) with zero scripted orders.</summary>
+		public static string ProofRaidChoices(string arg)
+		{
+			Map map = Find.CurrentMap;
+			if (map == null) return "REFUSED: no map";
+			int swim = 0, ladder = 0, chop = 0, jump = 0, winch = 0, coverSafe = 0, coverCage = 0, raiders = 0;
+			foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+			{
+				if (p == null || p.Dead || p.Faction == null || Faction.OfPlayer == null || !p.Faction.HostileTo(Faction.OfPlayer))
+					continue;
+				raiders++;
+				string jdef = p.CurJob?.def?.defName ?? "";
+				if (jdef == "RM_RaiderSetLadder" || jdef == "RM_RaiderTakeLadder") ladder++;
+				if (jdef == "RM_RaiderChopForLadder") chop++;
+				if (jdef == "CastJump" || TryGetJump(p, out _, out _, out _)) jump++;
+				if (p.CurJob?.targetA.Thing is Pits.Building_DrawbridgeWinch) winch++;
+				RM_MapComponent_Excavation eng = RM_SuperdeepTrap.EngineOf(map);
+				if (eng != null && eng.IsDugSwimCell(p.Position)) swim++;
+				if (RM_TrenchCover.IsCageFor(p, p.Position)) coverCage++;
+				else if (eng != null && eng.HollowDepthAt(p.Position) > 0) coverSafe++;
+			}
+			return $"RAIDCHOICES raiders={raiders} swim={swim} ladder={ladder} chop={chop} jump={jump} winch={winch} coverSafe={coverSafe} coverCage={coverCage}";
+		}
+
 		/// <summary>A hostile raider of a lord that the trench is this pawn's problem for: spawned, standing, not a flyer, not
 		/// trapped (a pit trap stays a trap), not climbing every wall already (climbing gear: band 0).</summary>
 		public static bool Eligible(Pawn p, out int k)
@@ -447,8 +472,11 @@ namespace RimMandrake.FlowWorks
 
 		/// <summary>Null when ladders cannot do this crossing (<paramref name="waiting"/> false: breach instead) or cannot do it
 		/// YET (<paramref name="waiting"/> true: the next slot is out of reach or another raider is setting it; think again later);
-		/// else the next ladder job, or the step down into the trench once every ladder stands.</summary>
-		internal static Job LadderJob(Pawn p, Plan plan, int k, out bool waiting, bool endsInPit = false)
+		/// else the next ladder job, or the step down into the trench once every ladder stands.
+		/// <paramref name="fallShort"/> (a fetch only; RIMMANDRAKE_BUILD_RAIDERS_TRY_SHORT_LADDER_AT_FOUR_METRE_PIT): plan the
+		/// slots at any depth, so a slot past the portable ladder's reach still gets its ladder; it lies flat (it reaches
+		/// nothing), and once it stands the slot reads blocked, so the try is made once and the raider fights.</summary>
+		internal static Job LadderJob(Pawn p, Plan plan, int k, out bool waiting, bool endsInPit = false, bool fallShort = false)
 		{
 			waiting = false;
 			ThingDef def = RimMandrakeFlowWorks_DefOf.RM_LadderPortable;
@@ -461,7 +489,7 @@ namespace RimMandrake.FlowWorks
 			{
 				return null;   // portable ladders switched off
 			}
-			List<RM_RaiderTrenchMath.LadderSlot> slots = RM_RaiderTrenchMath.LadderSlots(plan.depths, k, reach, endsInPit);
+			List<RM_RaiderTrenchMath.LadderSlot> slots = RM_RaiderTrenchMath.LadderSlots(plan.depths, k, fallShort ? 0 : reach, endsInPit);
 			if (slots == null || slots.Count == 0)
 			{
 				return null;
@@ -1078,9 +1106,15 @@ namespace RimMandrake.FlowWorks
 			for (int i = 0; i < pawns.Count; i++)
 			{
 				Pawn p = pawns[i];
-				if (p?.apparel == null || !p.RaceProps.Humanlike
-					|| !RM_RaiderTrenchMath.GetsJumpPack(p.thingIDNumber, RM_RaiderTrenchSettings.raiderJumpPackShare)
-					|| !p.apparel.CanWearWithoutDroppingAnything(jumpPack))
+				if (p?.apparel == null) continue;
+				bool alreadyJump = RM_RaiderTrench.TryGetJump(p, out _, out _, out _);
+				if (!RM_RaidChoicesMath.MayDressJumpPack(
+					p.RaceProps.Humanlike,
+					alreadyJump,
+					p.apparel.CanWearWithoutDroppingAnything(jumpPack),
+					parms.faction.def.techLevel >= TechLevel.Industrial,
+					p.thingIDNumber,
+					RM_RaiderTrenchSettings.raiderJumpPackShare))
 				{
 					continue;
 				}

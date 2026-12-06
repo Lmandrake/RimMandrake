@@ -115,6 +115,35 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(RM_RaiderTrenchMath.LadderSlots(new[] { 6, 0 }, 2, 6, true) == null, "can-fail: never a ladder on the raider's own end");
                 Assert(RM_RaiderTrenchMath.LadderSlots(new[] { 0, 2 }, 2, 6, true).Count == 0, "a step he climbs needs no ladder");
             });
+            // RIMMANDRAKE_BUILD_RAIDERS_TRY_SHORT_LADDER_AT_FOUR_METRE_PIT (his card 2026-11-21, "Try, and fall short"): at a
+            // 4 m (8 level) prison pit the raiders still set a portable ladder (3 m, 6 levels) for their fallen; it reaches
+            // nothing, so nobody leaves the pit by it. A 3 m pit keeps the working rescue.
+            Case("RaiderFetch_short_ladder_attempt_at_8_levels_no_exit", () =>
+            {
+                Assert(RM_RaiderTrenchMath.FetchFallsShort(new[] { 0, 8 }, 2, 6), "a 4 m pit, a 3 m ladder: they try");
+                Assert(RM_RaiderTrenchMath.FetchFallsShort(new[] { 0, 0, 8 }, 2, 6), "past a walk to the lip, the same");
+                Assert(!RM_RaiderTrenchMath.FetchFallsShort(new[] { 0, 6 }, 2, 6), "can-fail: a 3 m pit is the working rescue, no short try");
+                Assert(!RM_RaiderTrenchMath.FetchFallsShort(new[] { 0, 8 }, 2, 0), "can-fail: a ladder of any depth falls short of nothing");
+                Assert(!RM_RaiderTrenchMath.FetchFallsShort(new[] { 0, 8 }, 2, -1), "can-fail: portable ladders off: no ladder to try");
+                Assert(!RM_RaiderTrenchMath.FetchFallsShort(new[] { 8, 0 }, 2, 6), "can-fail: never a ladder on the raider's own end");
+                Assert(!RM_RaiderTrenchMath.FetchFallsShort(new[] { 0, 2 }, 2, 6), "can-fail: a step he climbs needs no ladder");
+                var s = RM_RaiderTrenchMath.LadderSlots(new[] { 0, 8 }, 2, 0, true);
+                Assert(s != null && s.Count == 1 && s[0].cell == 1 && s[0].toward == 0 && s[0].drop == 8,
+                    "the try stands where a long enough ladder would: the pit's edge square, hung on the lip");
+                // no exit: the ladder they set spans 8 levels with a 6-level reach, so it frees nobody (LadderLetsOut reads this)
+                Assert(!RM_PitAccessMath.LadderReaches(8, 0, 6), "the 3 m ladder at 4 m reaches nothing: no held raider leaves");
+                Assert(RM_PitAccessMath.LadderReaches(6, 0, 6), "can-fail: the same ladder at 3 m reaches the lip");
+                string f = Src("Superdeep", "RM_RaiderFetchFallen.cs");
+                RiverSwitchFlipChecks.Has(f, @"RM_RaiderTrenchMath\.FetchFallsShort\(plan\.depths, k, reach\)",
+                    "the fetch asks the short-ladder rule when the ladders cannot reach");
+                RiverSwitchFlipChecks.Has(f, @"RM_RaiderTrench\.LadderJob\(p, plan, k, out waiting, true, true\)",
+                    "the short try sets its ladder through the crossing's own ladder job (supply, set, and stop once it stands)");
+                string r = Src("Superdeep", "RM_RaiderTrench.cs");
+                RiverSwitchFlipChecks.Has(r, @"LadderSlots\(plan\.depths, k, fallShort \? 0 : reach, endsInPit\)",
+                    "the try plans its slots at any depth");
+                RiverSwitchFlipChecks.Has(r, @"if \(blocked\)\s*\{\s*return null;",
+                    "a short ladder already standing on the slot blocks it: one try, then they fight");
+            });
             Case("RaiderTrench_times_and_jump_share", () =>
             {
                 Assert(RM_RaiderTrenchMath.LadderTicks(0, 1f) == 600, "10 s");

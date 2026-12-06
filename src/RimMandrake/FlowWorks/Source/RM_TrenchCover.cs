@@ -373,7 +373,7 @@ namespace RimMandrake.FlowWorks
 			Pawn caster = RM_TrenchCover.castCandidateOccupant;
 			RM_TrenchCover.castCandidateOccupant = __state;
 			if (__result > 0f && RM_TrenchCover.On && RimMandrakeFlowWorksSettings.trenchAiAvoidsCages
-				&& RM_TrenchCover.IsCageFor(caster, c))
+				&& !RM_RaidChoicesMath.ChooseCoverCell(true, RM_TrenchCover.IsCageFor(caster, c)))
 			{
 				__result = 0f;
 			}
