@@ -5,6 +5,12 @@
       "speaker": "owner",
       "source": "OWNER:1796194902478540565",
       "text": "The dependency floor and the December picks form this first version."
+    },
+    {
+      "id": "scope_0_2_0",
+      "speaker": "owner",
+      "source": "OWNER:1796542554096423798",
+      "text": "0.2.0 MINOR: Move-in, storm and hot walls (part one move-in from Explosive Knockback and Pyrelands plus MandrakePatches/EnvironmentalHazards removals; part two ash storm weather rule, hot wall behind real Burn, fire-start mark)."
     }
   ],
   "inventory": [
@@ -169,6 +175,173 @@
       "impl": "absent",
       "search_scope": "Tracked src/RimMandrake/Ignition and Designer built-evidence packet. Neighbour-owned predecessors and Python design evidence are listed in the plan.",
       "proof": "missing"
+    },
+    {
+      "id": "blast_show_smoke",
+      "name": "Blast smoke",
+      "what": "After a hot blast the player sees smoke that reads as smoke: dark at the root, rolling upward, thinning to grey, leaning with the wind outdoors and gone in a while. It does not spin, and it does not hide the pawns and goods in flight.",
+      "source": [
+        "OWNER:1796542554096423798",
+        "design/concepts/Ignition/version/next_version/scope_proposal_0.2.0.md",
+        "design/specs/2026-12-01-ignition-absorb-census/one_page.md"
+      ],
+      "scope": "opened_by_owner",
+      "scope_source": "OWNER:1796542554096423798",
+      "part": "part_one",
+      "moved_from": "ExplosiveKnockback",
+      "impl": "absent",
+      "search_scope": "src/RimMandrake/Ignition/Source/Game/: Ignition lays blast smoke in 0.1.0, but the passed Explosive Knockback blast-smoke look bar and its offline/live look checks have not moved in yet.",
+      "proof": "missing",
+      "note": "0.2.0 MINOR part one (HIS-4, card OWNER:1796542554096423798). Moved from Explosive Knockback 0.2.0 with its tests.",
+      "proof_note": "Offline: T_BLAST_SHOW_SMOKE_OFFLINE (blast-smoke cases of Explosive Knockback T_BLAST_SHOW_OFFLINE moved onto Ignition kernel suite, red today). Live: sc_blast_show smoke captures in still air and wind inside Ignition sc_blast, read by art judge."
+    },
+    {
+      "id": "blast_show_soot_on_things",
+      "name": "Soot on things",
+      "what": "A blast leaves black soot on what stands near it: walls, doors, furniture and built floors turn charred black, strongest at the centre. The soot stays until a colonist removes it or repaints, and the thing takes back the paint it had.",
+      "source": [
+        "OWNER:1796542554096423798",
+        "design/concepts/Ignition/version/next_version/scope_proposal_0.2.0.md",
+        "design/specs/2026-12-01-ignition-absorb-census/one_page.md"
+      ],
+      "scope": "opened_by_owner",
+      "scope_source": "OWNER:1796542554096423798",
+      "part": "part_one",
+      "moved_from": "ExplosiveKnockback",
+      "impl": "absent",
+      "search_scope": "src/RimMandrake/Ignition/Source/Game/: Ignition 0.1.0 lays ground sootDepth only and has no soot paint/restore on walls, doors, furniture or built floors.",
+      "proof": "missing",
+      "note": "0.2.0 MINOR part one (HIS-2, card OWNER:1796542554096423798). Moved from Explosive Knockback 0.2.0 with its tests; wall soot must be read live (was COULD NOT LOOK on 2026-12-05).",
+      "proof_note": "Offline: T_SOOT_ON_THINGS_OFFLINE (wall, door, table, floor soot + paint restore, red today). Live: sc_blast paint reads including wall soot verified red on planted no-soot fault."
+    },
+    {
+      "id": "blast_show_soot_on_pawns",
+      "name": "Soot on pawns",
+      "what": "A person or animal caught near a blast is visibly blackened with soot. The soot wears off in time and washes off sooner in rain or water. It harms nobody.",
+      "source": [
+        "OWNER:1796542554096423798",
+        "design/concepts/Ignition/version/next_version/scope_proposal_0.2.0.md",
+        "design/specs/2026-12-01-ignition-absorb-census/one_page.md"
+      ],
+      "scope": "opened_by_owner",
+      "scope_source": "OWNER:1796542554096423798",
+      "part": "part_one",
+      "moved_from": "ExplosiveKnockback",
+      "impl": "absent",
+      "search_scope": "src/RimMandrake/Ignition/Source/Game/: Ignition 0.1.0 has no store or overlay for soot on pawns (doubled_effects.md 2026-12-05).",
+      "proof": "missing",
+      "note": "0.2.0 MINOR part one (HIS-2, card OWNER:1796542554096423798). Moved from Explosive Knockback 0.2.0 with its tests.",
+      "proof_note": "Offline: T_SOOT_ON_PAWNS_OFFLINE (laid, worn off, washed by rain, zero harm, red today). Live: sc_blast colonist and animal reads inside/outside blast and after rain."
+    },
+    {
+      "id": "each_effect_once",
+      "name": "Each effect once",
+      "what": "With Ignition beside Explosive Knockback and Pyrelands, the player sees each blast's smoke and soot once, one ash on burned ground, one lung condition on a colonist in smoke, one order to light a fire and one smoke column over a large fire.",
+      "source": [
+        "OWNER:1796542554096423798",
+        "CONDUCTOR:1796544563754106035",
+        "design/concepts/Ignition/version/next_version/scope_proposal_0.2.0.md",
+        "design/specs/2026-12-05-ignition-handoffs/doubled_effects.md"
+      ],
+      "scope": "opened_by_owner",
+      "scope_source": "OWNER:1796542554096423798",
+      "part": "part_one",
+      "impl": "absent",
+      "search_scope": "design/specs/2026-12-05-ignition-handoffs/doubled_effects.md: blast smoke, floor soot, ash and lung conditions are currently doubled; MandrakePatches LightOrder and EnvironmentalHazards ThresholdSmokeColumn are still active.",
+      "proof": "missing",
+      "note": "0.2.0 MINOR part one (card OWNER:1796542554096423798). Covers removing Mandrake Patches 'Set fire to' and Environmental Hazards decorative smoke column, and eliminating the doubled effects measured 2026-12-05.",
+      "proof_note": "Offline: T_HANDOFF_CENSUS_OFFLINE (each tenant declares and no second producer is registered, red today). Live: sc_each_effect_once combining both 2026-12-05 measurement scripts on the joint list (red today on all four doubled effects)."
+    },
+    {
+      "id": "foam_path_through_fire",
+      "name": "Foam path",
+      "what": "A colonist who carries the firefoam sprayer into a live fire on an ordered job foams a way through, does the job and comes back unburned. The player can switch the automatic foam off and still aim the sprayer by hand.",
+      "source": [
+        "OWNER:1796542554096423798",
+        "design/concepts/Ignition/version/next_version/scope_proposal_0.2.0.md",
+        "design/specs/2026-12-01-ignition-absorb-census/one_page.md"
+      ],
+      "scope": "opened_by_owner",
+      "scope_source": "OWNER:1796542554096423798",
+      "part": "part_one",
+      "moved_from": "Pyrelands",
+      "impl": "absent",
+      "search_scope": "src/RimMandrake/Ignition/: Ignition 0.1.0 has no firefoam sprayer def or auto-foam path component; both currently live in src/RimMandrake/Pyrelands/.",
+      "proof": "missing",
+      "note": "0.2.0 MINOR part one (card 2026-12-05 'Foam to Ignition, soil stays', OWNER:1796542554096423798). Moves Pyrelands' firefoam_sprayer_reaches_the_fruit and inv_firefoam_sprayer (naming an ordered job, not scorch-fruit) plus the three sprayer fixes: cancel automatic shot in aim when auto foam switches off; sleeping pawn never auto-fires; description notes shield belt blocks it.",
+      "proof_note": "Offline: T_FOAM_PATH_GATE_OFFLINE (switch off in mid-aim cancels shot; sleeping carrier skipped; description mentions shield belt; red today). Live: sc_foam_path_through_fire (moved Pyrelands sc_firefoam_sprayer on a test order with no Pyrelands item, red today)."
+    },
+    {
+      "id": "fire_sense",
+      "name": "Fire sense",
+      "what": "A person steps off ground that the fire has reached or is about to reach instead of standing in it, and a starving colonist eats before taking fire duty.",
+      "source": [
+        "OWNER:1796542554096423798",
+        "design/concepts/Ignition/version/next_version/scope_proposal_0.2.0.md",
+        "design/specs/2026-12-01-ignition-absorb-census/one_page.md"
+      ],
+      "scope": "opened_by_owner",
+      "scope_source": "OWNER:1796542554096423798",
+      "part": "part_one",
+      "moved_from": "Pyrelands",
+      "impl": "absent",
+      "search_scope": "src/RimMandrake/Ignition/: Ignition 0.1.0 has smoke avoidance but does not yet own PyrelandsFireSense (step off fire / eat before fire duty).",
+      "proof": "missing",
+      "note": "0.2.0 MINOR part one (card OWNER:1796542554096423798). Moved from Pyrelands (part of inv_burn_line_fire_clock); works on any map by physical conditions, with its two plain Mod Settings switches.",
+      "proof_note": "Offline: T_FIRE_SENSE_OFFLINE (Pyrelands T_SCENARIO_FIRE_NO_FLEE and T_SCENARIO_FIRE_DUTY moved to Ignition, red today). Live: sc_fire_sense on ordinary soil grass with a fire-capable colonist (red today)."
+    },
+    {
+      "id": "incoming_fire_from_upwind",
+      "name": "Incoming fire",
+      "what": "When a mod announces an incoming fire, the player sees it come in from the upwind edge, and the warning points at the fire that took. With no safe upwind edge the fire waits.",
+      "source": [
+        "OWNER:1796542554096423798",
+        "design/concepts/Ignition/version/next_version/scope_proposal_0.2.0.md",
+        "design/concepts/Pyrelands/version/next_version/README.md"
+      ],
+      "scope": "opened_by_owner",
+      "scope_source": "OWNER:1796542554096423798",
+      "part": "part_one",
+      "impl": "absent",
+      "search_scope": "src/RimMandrake/Ignition/Source/Game/: Ignition 0.1.0 has the safe-ignition query on a fixture, not yet wired for a real biome caller declaring prevailing bearing and incoming-fire clock.",
+      "proof": "missing",
+      "note": "0.2.0 MINOR part one (card OWNER:1796542554096423798). Also brings the Fire pace slider to Ignition Mod Settings and real weather-smoke bank rendering for declared smoke weather.",
+      "proof_note": "Offline: T_INCOMING_FIRE_UPWIND_OFFLINE (edge chooser across every wind angle, blocked upwind edge, calm, and declared prevailing bearing, red today for prevailing bearing + real caller). Live: sc_incoming_fire_upwind (0.1.0 BurnQuery scene with turned wind and declared caller)."
+    },
+    {
+      "id": "ash_storm",
+      "name": "Ash storm",
+      "what": "During an ash storm the player watches wind-driven ash cross the map and bury open paths and loose supplies while roofed ground stays clear, and sweeps the paths and the supplies clear after it.",
+      "source": [
+        "OWNER:1796542554096423798",
+        "CONDUCTOR:1796544649018083242",
+        "design/concepts/Ignition/version/next_version/scope_proposal_0.2.0.md"
+      ],
+      "scope": "opened_by_owner",
+      "scope_source": "OWNER:1796542554096423798",
+      "part": "part_two",
+      "impl": "absent",
+      "search_scope": "src/RimMandrake/Ignition/Source/Game/: Ignition 0.1.0 passed ash depth, burial, sweeping and small-plant hiding on RM_IgnitionFixture_AshFall, but has no ash-storm weather rule (ash fall in hard wind) or storm-sheet look.",
+      "proof": "missing",
+      "note": "0.2.0 MINOR part two (card OWNER:1796542554096423798). Ash storm is an Ignition rule (ash fall in a hard wind) fed by Pyrelands' existing Ash fall weather; adds windblown ash sheets and flecks.",
+      "proof_note": "Offline: T_ASH_STORM_OFFLINE (storm rule in ash kernel: calm vs hard wind, roofed control, reload with buried supplies, red today). Live: sc_ash_storm on open pad with supplies and roofed control started by real weather, with captures for art judge."
+    },
+    {
+      "id": "fire_start_mark",
+      "name": "Fire-start mark",
+      "what": "After a large fire the player finds a mark on the map where the fire started and reads what lit it.",
+      "source": [
+        "OWNER:1796542554096423798",
+        "design/concepts/Ignition/version/next_version/scope_proposal_0.2.0.md"
+      ],
+      "scope": "opened_by_owner",
+      "scope_source": "OWNER:1796542554096423798",
+      "part": "part_two",
+      "impl": "absent",
+      "search_scope": "src/RimMandrake/Ignition/Source/Game/: Ignition 0.1.0 saves cause, actor and origin cell in the burn record but creates no map mark or selectable readout (deferred in 0.1.0).",
+      "proof": "missing",
+      "note": "0.2.0 MINOR part two (card OWNER:1796542554096423798). Mark fades with the scar and names lightning, blast, order, named creature/device, or unknown.",
+      "proof_note": "Offline: T_FIRE_START_MARK_OFFLINE (mark placement and cause from burn record through spread, reload and extinction, red today). Live: sc_fire_start_mark with three causes, capture of mark and read of its text."
     }
   ],
   "asks": [
@@ -237,6 +410,25 @@
       "speaker": "owner",
       "source": "OWNER:1796192304273674742",
       "text": "Show the ember risk through the fire itself."
+    },
+    {
+      "id": "ignition_0_2_0_card",
+      "speaker": "owner",
+      "source": "OWNER:1796542554096423798",
+      "text": "Ignition 0.2.0 holds Move-in, storm and hot walls (part one move-in; part two ash storm weather rule, hot wall behind real Burn, fire-start mark)."
+    },
+    {
+      "id": "ignition_0_2_0_two_parts",
+      "speaker": "conductor",
+      "source": "CONDUCTOR:1796544563754106035",
+      "text": "Ignition 0.2.0 builds in two parts: tenant mods Explosive Knockback 0.3.0 and Pyrelands 0.3.0 start building as soon as part one has green offline tests on main, and all three go to one joint walk."
+    },
+    {
+      "id": "ignition_0_2_0_efa",
+      "speaker": "conductor",
+      "delegated": "evidence-for-ask",
+      "source": "CONDUCTOR:1796544649018083242",
+      "text": "Ash storm is an Ignition rule (ash fall in hard wind) fed by Pyrelands Ash fall weather; ash lies on Ignition's own saved ash layer (Pyrelands ash migrated once at load); Fire pace slider moves to Ignition."
     }
   ],
   "contradictions": [
@@ -259,7 +451,7 @@
       "source": "OWNER:1796194902478540565",
       "core": true,
       "resolved": true,
-      "text": "Cause and actor stay in the shared record. Skip the player mark and report. Fire history overlay is out."
+      "text": "Cause and actor stay in the shared record. In 0.1.0 the player mark was outside the lock; in 0.2.0 (OWNER:1796542554096423798) the fire-start map mark opens as bar fire_start_mark. Fire history overlay stays out."
     }
   ],
   "failure_modes": [

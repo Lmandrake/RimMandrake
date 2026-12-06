@@ -230,3 +230,17 @@ one new fluid type through the current transport, then stop the trial if it need
 - Evidence: the game-side census of 0.1.0 (`version/mutation_census.json`) named 20 of 25 game-side files that no
   offline test turns red, among them `Air.cs`, `Wind.cs`, `Fire.cs`, `FireWeather.cs` and `HeatAshSky.cs`; all 10
   grill faults survived. Recommendation: **NEXT VERSION**, first in its build order.
+
+
+## 0.2.0 opened, 2026-12-06: what it took from this list
+
+Appended on his scope card of about 11:35 PM PST 2026-12-05 (`OWNER:1796542554096423798`, "Move-in, storm and hot walls";
+see `scope_proposal_0.2.0.md` and `../VERSION.json`). No entry above is removed.
+
+- **Opened into 0.2.0:** the move-in from Explosive Knockback and Pyrelands (`blast_show_smoke`,
+  `blast_show_soot_on_things`, `blast_show_soot_on_pawns`, `each_effect_once`, `foam_path_through_fire`, `fire_sense`,
+  `incoming_fire_from_upwind`, one ash, one lung harm with visible smoke banks, Fire pace slider, and removing Mandrake
+  Patches' "Set fire to" and Environmental Hazards' decorative smoke column), plus part two (`ash_storm`,
+  `fire_start_mark` from "Who lit it" above, and the hot-wall scenario behind a real Burn).
+- **Left here:** every other menu entry above (including the fire history overlay, FlowWorks' third-version handoff,
+  held biome mods, faction work, and burning a field intentionally for farming).

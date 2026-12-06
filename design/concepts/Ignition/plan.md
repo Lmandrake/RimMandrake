@@ -10,6 +10,7 @@ far bank and when to take a crosswind route to clean air. The colony can shelter
 sweep paths and find its supplies under the ash.
 
 Early look: 0.1.0 (turning grass fire and its real embers, shelter and the red sky, drift and burial, and the heat shimmer court at play zoom)
+Early look: 0.2.0 (the ash storm burying a yard, smoke banks during a smoke weather, soot on walls and on a colonist, the fire-start mark, and the Burn against a stone wall)
 
 The first in-game visit stages one keeper with a grid key for these stations. Put a view of the shimmer court in
 clear sun and at the same zoom indoors beside the fire lane. The look can be skipped and the bars keep their
@@ -199,6 +200,14 @@ room exchange, merge nearby puffs with conserved mass, and index fire, hot thing
 Measure idle, one large fire, many simultaneous fires and a reload/clear on the same small list, including
 render time, path queries and inactive maps. Report inferred long duration properties as inferred. Size
 numbers from the Python proof do not establish live cost.
+
+0.2.0 (2026-12-06): **yes**, in the same form (the shipped kernels against a fake map and clock) for the new rules with
+many cases and slow live tests: the edge chooser for an incoming fire (wind angle, fuel, blocked edges, calm, declared
+prevailing bearing), the ash-storm rule (wind strength, roof, depth, reload), soot (laid on things and pawns, worn,
+washed, restored paint), and the foam-path gate (switch off in mid-aim, sleeping carrier). Tenant mod declarations run
+as fixtures against the same shipped kernels. **No**, for looks (storm sheets, smoke banks, soot, the fire-start mark),
+for the doubled-effects census (two loaded mods on one vanilla method), and for the hot wall behind a real front: live
+scenes and captures decide those.
 
 ## Builder entry
 
