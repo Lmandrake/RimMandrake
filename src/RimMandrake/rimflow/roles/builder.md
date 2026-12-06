@@ -156,11 +156,13 @@ existence facts of the mod (About.xml, the DLL and its `.srchash`, Defs that par
 - Each FAULT line of the check names its path to pass. A wrong `where` (a file or symbol that does not exist) goes back
   to the census subagent with the line.
 - When every offline test is green, run the game-side census once: `python3 src/RimMandrake/rimflow/mutation_census.py
-  run <Mod> --write` (a long command: run it under `waitalive.py run`). It plants a fault in each game-side C# file of
-  the mod in a scratch copy, runs the mod's offline commands, and names on the Offline build card each file whose fault
-  no offline test turns red. Commit `version/mutation_census.json`. A named file is a seam that only the live game
-  would read: give its per-tick logic an offline test now when that is cheap, else put the step test on the mod's
-  next-version list. The census refuses nothing (`design/specs/2026-12-05-game-side-mutation-census/boundary.md`).
+  run <Mod> --write` (a long command: run it under `waitalive.py run`). The census plants a fault in each game-side C#
+  file of the mod in a scratch copy, runs the mod's offline commands, and names each file whose fault no offline test
+  turns red on the `game-side census` line under the Offline build stage of `report_cards.py show <Mod>`. Commit
+  `version/mutation_census.json`. A named file is a seam that only the live game would read: give its per-tick logic an
+  offline test now when that is cheap, else write that offline per-tick test, as owed work, into
+  `design/concepts/<Mod>/version/next_version/README.md`. The census refuses nothing
+  (`design/specs/2026-12-05-game-side-mutation-census/boundary.md`).
 
 ## The live plan
 
