@@ -82,6 +82,10 @@ def main():
         res = seat_dirt.tidy(c, settle_min=0)
         got = subprocess.run(["git", "-C", o, "show", "main:" + I + "A_ONE.md"], capture_output=True, text=True).stdout
         check("What the card said" in got and "PUBLISHED" in res, "tidy lands the appended item: %r (%s)" % (got, res))
+        got_two = subprocess.run(
+            ["git", "-C", o, "show", "main:" + I + "A_TWO.md"], check=True, capture_output=True, text=True
+        ).stdout
+        check(got_two == "# A_TWO\n\nfirst line\n", "tidy leaves origin's A_TWO.md intact: %r" % got_two)
         got2 = subprocess.run(["git", "-C", o, "show", "main:" + I + "A_THREE.md"], capture_output=True, text=True).stdout
         check("origin's own edit" in got2 and "What the card said" not in got2, "tidy keeps origin's newer item text: %r" % got2)
     print("%d FAIL" % len(FAILS))
