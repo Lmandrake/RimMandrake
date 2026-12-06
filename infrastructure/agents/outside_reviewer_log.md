@@ -2822,3 +2822,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `33a40300001`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 2 left of 2197 matched`: `src/RimMandrake/rimflow/selftest_tick_game_only_exit.py`, `design/specs/2026-11-20-tick-game-only-exit/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows, 0 missing from `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed since the 06:24 PST audit; all 135 mods under `src/` current). Proceeding to Kind 3 scan of the 2 unread pipeline files.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE tick-game-only-exit (2 updated files)   Sun Dec  6 06:56:16 PST 2026
+- files: src/RimMandrake/rimflow/selftest_tick_game_only_exit.py, design/specs/2026-11-20-tick-game-only-exit/boundary.md
+- result: CLEAN
+- what: Read both files whole against `maturation.py`, `maturation_autonomy.py`, and `maturation_dispatch.py`. Verified `a-record-not-sent-from-stage6-takes-no-exit` across `_road_back`, `resolve`, `_route`, and `came_from_stage6`. `boundary_check.py` read 15 of 15 promises covered, and `selftest_tick_game_only_exit.py` passed all 15 tests. Marked both files clean. Census reads `RESULT: 0 left of 2197 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
