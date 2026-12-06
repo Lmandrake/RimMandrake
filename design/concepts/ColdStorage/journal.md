@@ -11,8 +11,9 @@ RIMMANDRAKE_ADMIT_COLD_STORAGE_AS_PIPELINE_MOD_RIMFRIDGE_GONE). His words admit 
 
 ## The mod as it stands
 
-- **Waiting on:** its readiness list (none written yet) and its switch, which is OFF (`./pipe off ColdStorage`); then a
-  word that moves it from intake to the Designer (spec §4 "Intake", exit row).
+- **Waiting on:** his answer on the mod's home. His word of 2026-11-20 parks ColdStorage as "too small to be a mod
+  alone". Its readiness list (`version/readiness.md`, 2026-12-05) reads NOT READY for that reason alone; no pipeline
+  row blocks the Designer's stages. The switch stays OFF (`./pipe off ColdStorage`) until his answer.
 - **Stage now:** Intake, ideas waiting, since 2026-11-20 11:58 AM PST.
 - **Mod:** `src/RimMandrake/ColdStorage` (mandrake.rm.coldstorage, namespace RimMandrake.ColdStorage), the generic
   engine and generic devices. The Star Wars cooling ladder a player builds lives in `src/RimStarWars/Cuisine`
@@ -21,7 +22,8 @@ RIMMANDRAKE_ADMIT_COLD_STORAGE_AS_PIPELINE_MOD_RIMFRIDGE_GONE). His words admit 
   later version: `admission_proposal.md` (a proposal for the Designer and the owner, not a lock).
 - **Design input:** `design/RimStarWars/cold_storage_line_2026-10-26.md` (written before the pipeline; input, not settled).
 - **First-touch Designer item:** COLDSTORAGE_DESIGN_FIRST_TOUCH.
-- **Next:** write the readiness list for ColdStorage (`admission_proposal.md` §What must happen before it runs).
+- **Next:** the Conductor's card to him: ColdStorage advances alone, folds into Cuisine, or stays parked
+  (`version/readiness.md` §Verdict). The kept tickets: `version/bundle_0_1_0.md`.
 
 ## History
 
@@ -31,3 +33,10 @@ RIMMANDRAKE_ADMIT_COLD_STORAGE_AS_PIPELINE_MOD_RIMFRIDGE_GONE). His words admit 
   (`selftest_coldstorage.py`), every cold-storage building and item still drawn with a borrowed vanilla texture, the
   live proof `coldstorage_live_proof.py` A1-A6 never run, ColdStorage and Cuisine both in the live 315-mod list and in
   `infrastructure/state/modlists/manifest.FULL.json`. Detail: `admission_proposal.md` §What exists.
+
+### 2026-12-05 6:40 PM PST, readiness list written (by BENCH, item RIMMANDRAKE_PREPARE_COLDSTORAGE_BY_HAND_SO_THAT_IT_CAN)
+
+- `version/readiness.md` reads NOT READY. Its one block is his word of 2026-11-20, which no hold record carried. One typical
+  fix sends back 7 of 7 of today's checks (the real relation, median of 24 commits). The live proof is a test in C#
+  (`Source/RM_ColdStorageProof.cs`), to be restaged in Python at the live plan. The build stage reads one source folder,
+  but the fridges ship in Cuisine. 15 tickets were read; none was dropped, and one home was corrected.

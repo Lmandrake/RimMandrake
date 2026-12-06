@@ -1,0 +1,343 @@
+[
+ {
+  "sha": "6a5ce0ad37",
+  "subject": "ColdStorage/Sump: seven sealed foods use Graphic_Single (inherited StackCount looked for K",
+  "touched": [
+   "A3_sealed",
+   "A4_aging",
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 2
+ },
+ {
+  "sha": "b8fbf6361f",
+  "subject": "COLD_STORAGE_PROOF_VERIFY_ROT_RATES_LIVE: probe spares crops and zones, fixture pawns are ",
+  "touched": [
+   "A1_chill",
+   "A2_stasis",
+   "A3_sealed",
+   "A4_aging",
+   "A5_wall",
+   "A6_gravship"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 6
+ },
+ {
+  "sha": "c156e794c9",
+  "subject": "COLD_STORAGE_PROOF_VERIFY_ROT_RATES_LIVE: synchronous live probe A1-A6 (rot per mode, agin",
+  "touched": [
+   "A1_chill",
+   "A2_stasis",
+   "A3_sealed",
+   "A4_aging",
+   "A5_wall",
+   "A6_gravship"
+  ],
+  "unreadable": [
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "of": 7,
+  "live_back": 6
+ },
+ {
+  "sha": "de8ad06e48",
+  "subject": "ColdStorage/Sump/Cuisine: drop thingCategories children repeated from parents (COLD_STORAG",
+  "touched": [
+   "A2_stasis",
+   "A3_sealed",
+   "A4_aging",
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 3
+ },
+ {
+  "sha": "ed029a74a6",
+  "subject": "ColdStorage: ancient stasis lockers found in vanilla ancient rooms (STASIS_LOCKER_BUILD_AN",
+  "touched": [
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 0
+ },
+ {
+  "sha": "82601c3c80",
+  "subject": "coldstorage: drinks chiller keeps the shelf parents' comps (Styleable)",
+  "touched": [
+   "A1_chill",
+   "A2_stasis",
+   "A5_wall",
+   "A6_gravship",
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 4
+ },
+ {
+  "sha": "b7e5a76822",
+  "subject": "Cuisine: drinks chiller, the cooling chamber stocked for drinks (COLD_STORAGE_CHAMBER_BUIL",
+  "touched": [
+   "A1_chill",
+   "A2_stasis",
+   "A5_wall",
+   "A6_gravship",
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 4
+ },
+ {
+  "sha": "7417d810fa",
+  "subject": "ColdStorage + Cuisine: frost-aged delicacies, preserved Star Wars dishes, VCE ration-seale",
+  "touched": [
+   "A1_chill",
+   "A2_stasis",
+   "A3_sealed",
+   "A4_aging",
+   "A5_wall",
+   "A6_gravship",
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 6
+ },
+ {
+  "sha": "debd44c9c3",
+  "subject": "review fixes: hose lay snapshot folds climb generation + settings salt; Encase budget in i",
+  "touched": [
+   "A1_chill",
+   "A2_stasis",
+   "A3_sealed",
+   "A4_aging",
+   "A5_wall",
+   "A6_gravship",
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 6
+ },
+ {
+  "sha": "b40eca1316",
+  "subject": "coldstorage: a carbon-shocked release never makes a burnt stack past its stackLimit (meals",
+  "touched": [],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 0
+ },
+ {
+  "sha": "aa958c1990",
+  "subject": "coldstorage: a carried stack the press pack takes none of stays on the bench instead of be",
+  "touched": [],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 0
+ },
+ {
+  "sha": "d7e94226b4",
+  "subject": "coldstorage: carbon press pack takes exactly the recipe count, surplus of carried whole st",
+  "touched": [
+   "A1_chill",
+   "A2_stasis",
+   "A3_sealed",
+   "A4_aging",
+   "A5_wall",
+   "A6_gravship",
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 6
+ },
+ {
+  "sha": "36d19ef572",
+  "subject": "coldstorage: carbon press gets a WorkGiver_DoBill (CARBON_PRESS_FIX_NO_WORKGIVER_RUNS_BILL",
+  "touched": [
+   "A1_chill",
+   "A2_stasis",
+   "A5_wall",
+   "A6_gravship",
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 4
+ },
+ {
+  "sha": "385e3c79b1",
+  "subject": "COLD_STORAGE_CARBONFREEZE_BUILD_FOOD_PRESS: carbon-freezing press, encasing engine, Cuisin",
+  "touched": [
+   "A1_chill",
+   "A2_stasis",
+   "A3_sealed",
+   "A4_aging",
+   "A5_wall",
+   "A6_gravship",
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 6
+ },
+ {
+  "sha": "a78e059f6b",
+  "subject": "cold storage seals: noIngredientsFoodKind Plant is no FoodKind (red parse error on 9 defs)",
+  "touched": [
+   "A3_sealed",
+   "A4_aging",
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 2
+ },
+ {
+  "sha": "1c2bc86a65",
+  "subject": "Rakatan stasis chambers + ancient stasis locker (COLD_STORAGE_STASIS_BUILD_RAKATAN_CHAMBER",
+  "touched": [
+   "A1_chill",
+   "A2_stasis",
+   "A3_sealed",
+   "A4_aging",
+   "A5_wall",
+   "A6_gravship",
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 6
+ },
+ {
+  "sha": "e9434282c0",
+  "subject": "cold storage seals review: one CompIngredients per sealed/preserved/aged food, method swit",
+  "touched": [
+   "A1_chill",
+   "A2_stasis",
+   "A3_sealed",
+   "A4_aging",
+   "A5_wall",
+   "A6_gravship"
+  ],
+  "unreadable": [
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "of": 7,
+  "live_back": 6
+ },
+ {
+  "sha": "2389a0b645",
+  "subject": "Cold Storage seals: resin tap + jar shelf, sand-drying box, brine crock, salt crust; Sump ",
+  "touched": [
+   "A1_chill",
+   "A2_stasis",
+   "A3_sealed",
+   "A4_aging",
+   "A5_wall",
+   "A6_gravship",
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 6
+ },
+ {
+  "sha": "dc511af382",
+  "subject": "cold ladder review: wall-unit light switch resyncs the glow grid of built units; wall-held",
+  "touched": [
+   "A1_chill",
+   "A2_stasis",
+   "A3_sealed",
+   "A4_aging",
+   "A5_wall",
+   "A6_gravship",
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 6
+ },
+ {
+  "sha": "ff36342cd1",
+  "subject": "COLD_STORAGE_COOLERS_BUILD_RSW_LADDER: evaporative crock + Star Wars cooling-unit ladder o",
+  "touched": [
+   "A1_chill",
+   "A2_stasis",
+   "A3_sealed",
+   "A4_aging",
+   "A5_wall",
+   "A6_gravship",
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 6
+ },
+ {
+  "sha": "01aa98c116",
+  "subject": "ColdStorage review fixes: sealed readout gate, stasis strength by grade, deterioration rea",
+  "touched": [
+   "A1_chill",
+   "A2_stasis",
+   "A3_sealed",
+   "A4_aging",
+   "A5_wall",
+   "A6_gravship",
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 6
+ },
+ {
+  "sha": "754418f8e8",
+  "subject": "COLD_STORAGE engine review: 3 bugs fixed (registry after load, texture cctor, LWM comps)",
+  "touched": [
+   "A1_chill",
+   "A2_stasis",
+   "A3_sealed",
+   "A4_aging",
+   "A5_wall",
+   "A6_gravship",
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 6
+ },
+ {
+  "sha": "9bb005301a",
+  "subject": "review wave 81: Wastes settings drop the leftovers of the deleted brine toggle (6d4b86be69",
+  "touched": [
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [],
+  "of": 7,
+  "live_back": 0
+ },
+ {
+  "sha": "0225cc8c60",
+  "subject": "COLD_STORAGE_ENGINE_BUILD_CLIMATE_COMP: mandrake.rm.coldstorage, the shared cold storage e",
+  "touched": [
+   "A1_chill",
+   "A2_stasis",
+   "A5_wall",
+   "A6_gravship",
+   "T_SELFTEST_COLDSTORAGE"
+  ],
+  "unreadable": [
+   "A3_sealed",
+   "A4_aging"
+  ],
+  "of": 7,
+  "live_back": 6
+ }
+]
