@@ -3001,3 +3001,19 @@ Outcome: CLEAN
 - what: Read the updated look-judge boundary page and six `judge_calibration` JSON rows whole. Checked against `look_judge_calibration.py`, `selftest_look_judge_calibration.py`, and `judge-calibration-folder/boundary.md`. `boundary_check.py` read 13 of 13 and 4 of 4 promises covered. `selftest_look_judge_calibration.py`, `selftest_art_walk_look_calibration.py`, `selftest_judge_calibration.py`, `selftest_calibration_rows_current.py`, and `refusal_contract.py calibrate --no-run` all passed. Marked all seven files clean. Census reads `RESULT: 0 left of 2197 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+
+## RIMMANDRAKE_FIX_HOLD_STOPS_RUN_FOR_MOD_WORD_IN_ITEM_ID   2026-12-06 10:32 PST
+- result: HANDED BACK
+- why: asks for a live game
+- machine: MT-515497
+
+## whole_job:RIMMANDRAKE_AUTOBUILD_GIMMESOMESLACK_SEVEN_BARS_LEFT_RUN_TWO-91d907b3229b44dca6bd166f80059441   2026-12-06 10:32 PST
+- result: HANDED BACK
+- why: asks for a live game
+- machine: MT-515497
+
+## whole_job:RIMMANDRAKE_AUTOBUILD_UTILITYCREATURES_THIRTY_BARS_LEFT-905ed20debd2404bbe6fb3f895d7573b   2026-12-06 10:32 PST
+- result: HANDED BACK
+- why: asks for a live game
+- machine: MT-515497
