@@ -174,3 +174,21 @@ sources at the handoff.
 
 Source and consumer census rows and the new test plan are in
 [Ignition contracts](../../../Ignition/contracts.md) and [the test table](../../../Ignition/version/test_table.md).
+
+
+## 0.3.0 opened, 2026-12-06: what it took from this list
+
+Appended on his scope card of about 11:35 PM PST 2026-12-05 (`OWNER:1796542563365057517`, "Nothing, handoff only";
+typed words: *"(1) and we are NOT going to be burning a field intentionally for farming at this time. That is not part
+of this build."*). No entry above is removed.
+
+- **Took, as the handoff and new bars:** the Ignition handoff (`burn_comes_from_upwind`, `one_ash_one_smoke_harm`;
+  moving `fire_walks_with_wind`, `firefoam_sprayer_reaches_the_fruit` and `inv_firefoam_sprayer` to Ignition 0.2.0;
+  restating nine bars; retiring Pyrelands' burn kernel, private wind, sand-grid ash, `RM_FE_SmokeChoke`, Fire pace
+  slider and never-a-flood clause; requiring Ignition from 0.3.0).
+- **Took, as work that adds no bar:** furnace-beast size tooltip fix, watered-ash slider clamp, flamefang venom scene
+  repair, pond shore-ring check, burrow-priority caller check, handoff-scene check repairs, and running `P_mapgen_log`,
+  `sc_grass_seen_under_ash` and `sc_smoke_weather_chokes` in the first visit.
+- **Left here / not in 0.3.0:** burning a field intentionally for farming, new animal fire-reading content, black rain
+  filling moats/tanks (FlowWorks), Deep Desert Tribes (faction work), Struck Glass rite, caravan warmth, and untouched
+  caller scenario tests (`pyre_wetroots_season`, `pyre_furnace_heat_cap`).

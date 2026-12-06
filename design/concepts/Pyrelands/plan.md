@@ -3,7 +3,7 @@
 Tree `design/concepts/Pyrelands/tree.json`, sheet `sheet.md`, scenes `scenes.json`, floor `floor.json`. The biome is
 built; this plan is the proof work and two owed changes, nothing new.
 
-## Owed changes (Relentless builds them from the tree)
+## Owed changes (Maturation Pipeline builds them from the tree)
 
 1. **Black rain stops wiping the fresh-burn bonus** (d_blackrain_stop_wipe, OWNER:1793898829233582581). In
    `src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs` drop the rain accumulator's fade of the burn bonus
@@ -50,7 +50,7 @@ built; this plan is the proof work and two owed changes, nothing new.
    `sc_fire_sense` and `sc_full_list_smoke` (short scenes).
 5. Close or re-bucket the stale items: `PYRE_OPENING_FRONT_BUILD_SMOKE_ON_ARRIVAL` (resolved by `sc_burn_line_walks`
    reading the opening front), `PYRELANDS_GREEN_MINIMAL_1`, `PYRELANDS_GREEN_FULL_1`, `PYRELANDS_NORTHSTAR_TRIAL_1`
-   (FOUNDRY-era; Relentless's game_prove lane).
+   (FOUNDRY-era; retired pipeline's game_prove lane).
 
 ## Reuse
 
@@ -73,3 +73,13 @@ so the snapshot restore for terrain and things is part of step 3.
    blackened ruin. The rest (sand shovel, firefoam sprayer, rite hook, settings, art, the excised firebreak) is in
    `coverage_rest`. The vanilla new-world placement switch is outside the promise (d_worldgen_outside_promise): no
    scene, no check; its default is `PYRE_WORLDSWITCH_DECIDE_ON_BY_DEFAULT`.
+
+## offline simulation
+
+0.3.0 (2026-12-06): **yes, on Ignition's kernels.** The Pyrelands wind-driven burn kernel and its offline rows leave
+with the handoff. Pyrelands' declarations (prevailing bearing, fire clock, ash sources, weather smoke, grass heights,
+animal fire sources) run as fixtures against Ignition's shipped kernel code on a fake map and clock: the Burn's upwind
+edge at every wind angle and in calm, ash from a fall and from a fire into one store, burial depth against grass height,
+and one lung dose under a bank and a plume. The fertility and fresh-burn soil models that stay in Pyrelands keep their
+offline tests and read a fake burn record. **No**, for the looks and for the doubled-effect census: the running game
+shows them.

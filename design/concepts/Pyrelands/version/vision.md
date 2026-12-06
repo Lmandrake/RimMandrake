@@ -151,3 +151,41 @@ mechanic's own plain on/off takes their place. Most mechanics have one already (
 fire, and the meal before fire duty (today they ride only the master and the per-biome gate). Also new: a "Fire pace" slider
 (default the shipped faster pace, its low end 0.1.0's pace), and the smoke weather's on/off and how often it comes.
 Defaults equal the shipped behaviour.
+
+
+## 0.3.0: the vision delta (MINOR, opened 2026-12-06 on his scope card OWNER:1796542563365057517)
+
+Opened on his card of about 11:35 PM PST 2026-12-05 ("Nothing, handoff only", `OWNER:1796542563365057517`). His typed
+words on the card: *"(1) and we are NOT going to be burning a field intentionally for farming at this time. That is not
+part of this build."* Builds as soon as part one of Ignition 0.2.0 has green offline tests on main, and goes with
+Ignition 0.2.0 and Explosive Knockback 0.3.0 to one joint walk.
+
+17. **Pyrelands requires Ignition from 0.3.0** (`CONDUCTOR:1796544649018083242`): Pyrelands removes its wind-driven burn
+    kernel, private burn-line wind (in 0.3.0 directly, no separate patch before it), loose sand-grid ash, smoke choke
+    condition (`RM_FE_SmokeChoke`), fire sense, firefoam sprayer and Fire pace slider. Pyrelands keeps its grass,
+    scorch-fruit, animals, terrain, weather defs and odds, no ordinary rain, ruins, deep-ash watered fertility, wet
+    roots, the fresh-burn soil bonus (card 2026-12-05: "Foam to Ignition, soil stays"), fire clock schedule/letter, and
+    standing-burn odds, and declares its prevailing bearing, fire clock, ash/smoke weathers, grass heights and animal
+    fire sources to Ignition. Saved Pyrelands ash moves into Ignition's ash layer once at load.
+18. **The Burn comes from upwind** (bar `burn_comes_from_upwind`): a player who gets "The Burn is coming" looks upwind
+    and sees the front come in through Pyrelands grass on Ignition's fire, and the letter points at the fire that took
+    (with no safe upwind edge it waits; in calm air any fuelled edge may serve).
+19. **One ash, one smoke harm** (bar `one_ash_one_smoke_harm`): on a Pyrelands map, falling ash, fire ash and burying
+    ash are one ash (Ignition's), drawn once, and a colonist in smoke weather and in a fire's smoke carries one lung
+    condition (Ignition's); Choking smoke shows visible smoke banks and a closed room (not a roof alone) shelters.
+20. **Bars moved, restated and retired:** three bars move to Ignition 0.2.0 (`fire_walks_with_wind`,
+    `firefoam_sprayer_reaches_the_fruit`, `inv_firefoam_sprayer`); nine bars are restated in `record.json`
+    (`fire_catches_and_runs` drops the 0.1.0 comparison and the retired never-a-flood clause; `inv_burn_line_fire_clock`,
+    `pyre_smoke_weather_chokes`, `inv_ash_field`, `inv_weather`, `inv_ruins_scorched`, `grass_still_seen_under_ash`
+    gains HIS-3 deep-ash hiding while keeping ordinary ash readable, `mechanics_switch_plain_no_biome`,
+    `inv_settings_gate`); Pyrelands' Fire pace slider retires to Ignition.
+21. **Kept small fixes (work that adds no bar):** furnace-beast size tooltip text; watered-ash slider clamped at or
+    above dry fertility; flamefang venom scene repair (`RIMMANDRAKE_REPAIR_PYRE_VENOM_SCENE_MISREADS_DEATH_AND_TEND` +
+    wait-out death finding); pond shore-ring check (`RIMMANDRAKE_STAGE_PYRE_POND_SO_SHORE_RING_CLAUSE_GETS_A_READING`);
+    burrow-priority caller check; check repairs on handoff scenes (`wash_verdict`, Burn off control restore, complete
+    thing list, boot line and probe gate-off text); first-visit runs of `P_mapgen_log`, `sc_grass_seen_under_ash` and
+    `sc_smoke_weather_chokes`.
+22. **Not in 0.3.0:** burning a field intentionally for farming (owner's typed words above), new animal fire-reading
+    content, Deep Desert Tribes (faction work sleeps), Struck Glass rite, caravan warmth, and rain filling moats/tanks.
+
+The bar count moves from 50 to 49 (47 kept from 0.2.0 including 9 restated, 3 moved to Ignition 0.2.0, 2 new).

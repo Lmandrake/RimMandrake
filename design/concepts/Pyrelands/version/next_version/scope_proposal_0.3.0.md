@@ -1,37 +1,170 @@
-# Pyrelands 0.3.0 scope proposal
+# Pyrelands 0.3.0 scope
 
-**His answer (about 9:53 PM PST 2026-11-30, ledger `OWNER:1796104415515303327`):** *"For Pyrelands, most of what the next
-wave was going to be was about fire and wind, and that all seems like it belongs in Ignition now."* Pyrelands 0.3.0 is
-not opened. The blocks of this page about fire, wind, smoke and ash (the upwind Burn, fire that grows in the wind, smoke
-that the player can see and avoid, the ash storm) are input to the design of Ignition
-(`design/pre_design_concepts/ignition.md`). The entries of this page that are not about fire and wind stay on the
-next-version list of Pyrelands. His earlier ruling still binds: nothing leaves Pyrelands until Ignition is a sound home.
+**Your answer (card, about 11:35 PM PST 2026-12-05, ledger `OWNER:1796542563365057517`).** Question: "What should
+Pyrelands 0.3.0 add beyond the handoff?" You picked **Nothing, handoff only**. Its description, word for word:
+
+> Why: you said its core mechanics all pass and polish should not hold it up. The handoff and the small fixes. Buys the
+> fastest end to the doubled ash and lungs. Costs: the walk shows no new Pyrelands content, only Ignition's fire on
+> Pyrelands grass. Recommended: the handoff alone is a large change to check.
+
+Your typed words on the card: *"(1) and we are NOT going to be burning a field intentionally for farming at this time.
+That is not part of this build."*
+
+Your earlier rulings that this version carries out: *"For Pyrelands, most of what the next wave was going to be was
+about fire and wind, and that all seems like it belongs in Ignition now."* (2026-11-30); *"Agreed, nothing leaves
+Pyrelands until there's a sound home to leave TO with its own infrastructure (and to inherit its testing bars, etc.)."*;
+foam goes to Ignition and the soil bonus on burned ground stays in Pyrelands (card, 2026-12-05).
+
+Pyrelands 0.3.0 is open and its bars are locked on this answer ([VERSION.json](../VERSION.json)).
 
 ## Your decisions
 
-- **Should this version make the burn a danger the player can see and act on?** Yes. Take the upwind Burn fix, fire tuning, visible smoke, and the ash storm together.\
-  You gain a fire worth watching and preparing for. This costs a fire tuning pass and a live walk.
-- **Should Pyrelands add local smoke while Ignition builds the shared air?** Yes. Show smoke weather and harmful grass-fire plumes on the conditions Pyrelands already serves.\
-  You gain smoke you can see and avoid now. This costs drawing work and a small exposure rule that Ignition can inherit.
-- **How much should the ash storm bury?** Take deep cover over open paths and loose supplies. Sweeping the ash should uncover supplies.\
-  You gain a storm that changes the yard and gives you a way to clear it. This costs cover art and a check that supplies survive a reload.
+Nothing on this page waits for you.
 
-## The version I recommend
+## What I decided for you (each is logged; say so if one is wrong)
 
-- A small grass fire grows downwind into a front through standing grass.
-- The Burn starts upwind and walks in from the edge.
-- Smoke banks cross the screen during Choking smoke. Grass fires send up plumes that colonists can avoid.
-- An ash storm covers paths and buries exposed supplies. Colonists can sweep the supplies clear.
+- **Pyrelands requires Ignition from 0.3.0**, as Baroque Biomes requires Direct Sun. After the handoff Pyrelands has
+  no fire spread, no ash and no smoke harm of its own. A Pyrelands without Ignition would be a grassland where the Burn
+  never walks.
+- **Pyrelands 0.3.0 builds when part one of Ignition 0.2.0 has green offline tests on main.** It does not wait for the
+  ash storm, the fire-start mark or your walk of Ignition. The three versions go to one joint walk. (The Conductor's
+  design decision.)
+- **The "Fire pace" slider leaves Pyrelands.** Beside Ignition it does nothing (measured 2026-12-05). Ignition 0.2.0
+  gains a Fire pace control, so the player keeps one.
+- **The words "it never floods the map" leave the fire bar.** They described the brakes of the Pyrelands fire code,
+  and those brakes do nothing beside Ignition. At your walk of 0.2.0 you said the fire "burns out rather than growing"
+  and "should expand rather than contract on its own in the direction of the wind". Ignition's fire has its own brakes
+  that the player can use: wet ground, spent fuel, a break, foam and rain.
+- **"A colonist under a roof is spared" becomes "a colonist in a closed room is spared".** Ignition's air is real: smoke
+  comes in through an open door. A roof alone no longer stops it. A gas mask helps.
+- **The Pyrelands wind fix is in this version, not a patch before it.** The measurement page recommended a patch first.
+  The handoff removes the private wind entirely, so a patch would be work done twice.
 
-The owner passed the current version. [Pass record](../passes/0.2.0.json) [VERSION.json](../VERSION.json)
+## The version
 
-The proposed version number follows the scope brief and the next-version ticket list. It awaits your recorded answer before it opens and its bars lock. [Next-version ticket list](tickets.md)
+- The Burn walks in from upwind, on Ignition's fire, through Pyrelands grass. The player who gets "The Burn is coming"
+  looks upwind and sees it.
+- One ash lies on a burned Pyrelands map, drawn once. Today there are two.
+- During Choking smoke the player sees smoke banks cross the map, and a colonist in the smoke carries one lung
+  condition. Today the smoke weather shows no smoke and gives a second lung condition.
+- The small fixes below.
+- No new plant, animal, weather, building or order.
 
-## Problems
+## The handoff, bar by bar
+
+Each Pyrelands bar that touches fire, wind, smoke or ash was read against Ignition's fire as measured on 2026-12-05
+([doubled_effects.md](../../../../specs/2026-12-05-ignition-handoffs/doubled_effects.md)).
+
+**Three bars move to Ignition 0.2.0, with their tests.**
+
+| Bar | Why it moves |
+| --- | --- |
+| `fire_walks_with_wind` | "The fire walks with the wind" is true of every fire on every map. Ignition's bars Fire edge and Turning wind hold it. Its scene runs on the joint list on Pyrelands grass. Its offline rows test the Pyrelands burn kernel, which is removed; they retire with that code. |
+| `firefoam_sprayer_reaches_the_fruit` | The sprayer and the foam path go to Ignition (your card: "Foam to Ignition, soil stays"). In Ignition the bar speaks of an ordered job, not of scorch-fruit: Ignition names no Pyrelands item. The scene with the fruit runs on the joint list. |
+| `inv_firefoam_sprayer` | The sprayer itself. |
+
+**Nine bars are restated: the experience stays a promise of the Pyrelands, and Ignition now produces the mechanic.**
+
+| Bar | What changes in its words |
+| --- | --- |
+| `fire_catches_and_runs` | Stays: a spark in standing grass takes hold, and the same day it is a front that the player must answer, running downwind. Goes: "faster than the fire of 0.1.0" (Ignition's fire is the measure now) and "it never floods the map" (above). The Fire pace slider goes to Ignition. |
+| `inv_burn_line_fire_clock` | Stays: the Burn, the fire clock, the standing burn that relights, the opening front. Goes: "its own front logic (burn kernel)" and the Pyrelands wind carry; fire sense and the meal before fire duty go to Ignition. Pyrelands declares the clock, the standing burn and its prevailing bearing. |
+| `pyre_smoke_weather_chokes` | Stays: Choking smoke rolls as its own weather and hampers a colonist out in it, with a readable sign. New: the player sees smoke banks. Changed: one lung condition (Ignition's), and a closed room spares, not a roof alone. |
+| `inv_ash_field` | Stays: deep ash ground, fertile when watered; the fresh-burn soil bonus (it stays in Pyrelands and reads Ignition's burn record). Changed: loose ash that blows and banks is Ignition's ash, not ash on the sand grid. |
+| `inv_weather` | Stays: Ash fall, Cinderfall and black rain, and no ordinary rain. Changed: Ash fall banks Ignition's ash; black rain washes it and puts fires out as rain does in Ignition. |
+| `inv_ruins_scorched` | Stays: ruins generate blackened, with ash in them. Changed: the loose ash and the charred paint are laid through Ignition's ash and soot. |
+| `grass_still_seen_under_ash` | Stays true for ordinary ash. New, by your HIS-3 answer: very deep ash hides low grass, and the grass lives under it. |
+| `mechanics_switch_plain_no_biome` and `inv_settings_gate` | The switches of the mechanics that moved (wind carries fire, fire sense, meal before fire duty, the foam path, ash dusting from fire, the smoke harm) go to Ignition's screen. Pyrelands keeps a plain switch for each thing it keeps. |
+
+**These bars keep their words and are proved again on Ignition's fire**, because the handoff touches what they read:
+`burn_line_walks`, `ash_ground_and_blowing_ash`, `fresh_burn_compounds_with_black_rain`, `scorchfruit_born_of_fire`,
+`ruins_stand_blackened`, `firehawk_lights_ahead`, `ashwallow_dives_unharmed`, `ullai_graze_old_burns`, `three_skies`,
+`fire_rite_hook_silent_alone` and `walk_season_on_the_pyre`. The fire-hawk's ember and the furnace-beast's bed declare
+to Ignition as things that can light a fire. The ullai read Ignition's burn record.
+
+**Retired, with the reason:** the "Fire pace" slider and the "wind carries fire" switch of Pyrelands (they do nothing
+beside Ignition; Ignition has the controls); the "never a flood" clause (above); the Pyrelands lung condition
+`RM_FE_SmokeChoke` (one lung harm); the Pyrelands burn-line wind (one wind).
+
+## What leaves the Pyrelands code, and what Pyrelands declares
+
+| Leaves (Ignition has it) | Pyrelands declares to Ignition | Stays in Pyrelands |
+| --- | --- | --- |
+| The wind-driven burn kernel, the wind carry and the private burn-line wind | Its prevailing bearing (Wind) | The fire clock, the Burn's schedule and letter, the standing burn and its odds |
+| Loose ash on the sand grid, its cover and its dust on plants | Ash fall and ambient ash as ash sources; the ash laid in ruins at map generation; grass heights for burial (AshAndBurn) | Deep ash terrain, watered fertility, wet roots, the fresh-burn soil bonus |
+| The smoke weather's own lung condition | Choking smoke as weather smoke (SmokeSource) | The weather defs, their odds, their sky and overlays, no ordinary rain |
+| Fire sense, the meal before fire duty, the sprayer and its foam path | The fire-hawk's ember and the furnace-beast's bed as fire sources (IgnitionLaw) | Grass, scorch-fruit, animals and their behaviour, ruins, map generation, the rite hook |
+
+A Pyrelands map saved before the handoff loads with its ash moved into Ignition's layer once.
+
+## Small fixes kept (marked IN on the earlier page, and not fire, wind, smoke or ash work)
+
+- Correct the Mod Settings text of the furnace-beast size switch.
+- Keep the watered-ash slider at or above the dry setting.
+- Repair the flamefang venom scene before it next decides a bar, with the old wait-out death finding folded in.
+- Check the richer shore ring on a site with a pond.
+- The burrow-priority caller check.
+- Check repairs on scenes that the handoff runs again: a failed ash placement leaves the rain check unmeasured; the
+  Burn's off control reads every setting before it changes one; the short fire and ash scenes refuse a cut-short thing
+  list; the boot line and the probe's gate-off text say what the code now does.
+- In the first game visit, read the map generation log and run the grass-under-ash and smoke-weather scenes. These
+  three ran on no machine at the 0.2.0 walk build.
+
+## Mod Settings
+
+Pyrelands keeps a plain on/off, default on, for each thing it keeps: the fire clock and the Burn, the standing burn,
+scorch-fruit, the three weathers and their frequency, ambient ash, watered fertility and the fresh-burn bonus with
+their sliders, each animal behaviour, the sand shovel, scorched ruins. No switch names a biome. The switches and the
+slider of what moved are on Ignition's screen from 0.3.0. With every Pyrelands switch off, the map still generates and
+plays; Ignition's fire is governed by Ignition's switches.
+
+## The bars
+
+Two new bars. Three bars leave to Ignition. Nine are restated (above). The count goes from 50 to 49.
+
+- **The Burn comes from upwind** (`burn_comes_from_upwind`). A player who gets "The Burn is coming" can look upwind and
+  see the front come in through the grass. Your words: "the Burn event needs to read the wind and have it approach from
+  upwind or else it's a non-event".
+- **One ash, one smoke harm** (`one_ash_one_smoke_harm`). On a Pyrelands map the ash that falls, the ash that a fire
+  leaves and the ash that buries are one ash, drawn once, and a colonist in smoke weather and in a fire's smoke carries
+  one lung condition.
+
+| Bar | Its red-first check (named here, built by the builder) |
+| --- | --- |
+| `burn_comes_from_upwind` | Live: force the fire clock on a prepared grass map at three wind bearings and in calm; read the start cell against the wind, the letter's target and the advancing head (red today: the walk of 0.2.0 saw the front die against the wind). Offline: Pyrelands' declaration as a fixture against Ignition's edge chooser. |
+| `one_ash_one_smoke_harm` | Live: the Pyrelands half of the measurement of 2026-12-05 as a scene on the joint list (red today: two ash stores on 122 and 380 of 380 strip cells, two lung conditions on one colonist). Offline: the census check that Pyrelands registers no second ash store and no lung condition. |
+| restated bars | Each keeps its scene, run on the joint list: `sc_fire_catches_and_runs`, `sc_burn_line_walks`, `sc_smoke_weather_chokes` (with a closed room, an open door and a gas mask), `sc_fire_dusts_ash`, `sc_burn_compounds`, `sc_grass_seen_under_ash` (ordinary and very deep ash), `sc_three_skies`, `sc_ruins`. Each row made on Pyrelands' own fire is void for the code that left. |
+
+## Offline simulation: yes or no, and why
+
+**Yes, on Ignition's kernels.** The Pyrelands burn kernel and its offline rows leave with the handoff. Pyrelands'
+declarations (prevailing bearing, fire clock, ash sources, weather smoke, grass heights, fire sources) run as fixtures
+against Ignition's shipped kernel code on a fake map and clock: the Burn's edge at every wind angle and in calm, ash
+from a fall and from a fire into one store, burial depth against grass height, one lung dose under a bank and a plume.
+The fertility and fresh-burn models that stay in Pyrelands keep their offline tests and read a fake burn record.
+
+**No**, for the looks and for the doubled-effect census: the game shows them.
+
+## Pictures to draw
+
+None in Pyrelands. The smoke banks and the storm sheets are Ignition's pictures. The approved ash texture goes to
+Ignition as the starting point for its ash.
+
+Early look: none of Pyrelands' own. Ignition 0.2.0's early look is staged on Pyrelands grass.
+
+## Not in this version
+
+- A field burned on purpose (your words, above).
+- Animals that read the fire in new ways.
+- The Deep Desert Tribes, the Struck Glass rite, caravan warmth, rain that fills moats and tanks: as before.
+
+## Entries of the earlier page, with what became of each
+
+### Problems
 
 ### The Burn starts upwind
 
-- **IN** A player who gets “The Burn is coming” can look upwind and see the front come in. It uses the wind at ignition and starts in burnable grass near the upwind edge. If that edge lacks a safe ignition site, the event waits. In calm air, it can use any edge with fuel. The letter points to the fire that actually took. Medium. The starting edge, fuel, and warning must agree at every wind angle. Needs only Pyrelands' current wind read. Take it because the owner watched the front go out on arrival. [Walk finding](README.md#L130)
+- **IN (bar `burn_comes_from_upwind`; Ignition chooses the edge, Pyrelands declares its fire clock and sends the letter)** A player who gets “The Burn is coming” can look upwind and see the front come in. It uses Ignition's wind at ignition and starts in burnable grass near the upwind edge. If that edge lacks a safe ignition site, the event waits. In calm air, it can use any edge with fuel. The letter points to the fire that actually took. Medium. The starting edge, fuel, and warning must agree at every wind angle. Needs Ignition's Wind and MovingFire contracts. Take it because the owner watched the front go out on arrival. [Walk finding](README.md#L130)
 
   > It appeared at the edge of the map correctly. But it immediately was extinguished because the wind was blowing against it. So the Burn event needs to read the wind and have it approach from upwind or else it's a non-event, as a next version issue.
 
@@ -39,9 +172,9 @@ The proposed version number follows the scope brief and the next-version ticket 
 
 ### Firefoam sprayer
 
-- **IN** An automatic foam shot stops during aim when the player turns automatic foam off. Manual use still works. Small. Cancel the pending automatic shot through the sprayer's aim rule. Needs no other mod. The setting currently stops new casts and can leave a cast in progress. [Polish](../polish.md#L84)
-- **IN** Keep a sleeping pawn from firing the automatic sprayer. Address the nearby code and settings nits when changing the automatic shot. Small. The current gate checks downed pawns and misses sleep. Needs no other mod. [Polish](../polish.md#L59)
-- **IN** Tell the player that a shield belt blocks the sprayer. Its description omits the rule. Small. This needs text and the existing game rule. [Polish](../polish.md#L58)
+- **TO IGNITION 0.2.0, with the sprayer** An automatic foam shot stops during aim when the player turns automatic foam off. Manual use still works. Small. Cancel the pending automatic shot through the sprayer's aim rule. Needs no other mod. The setting currently stops new casts and can leave a cast in progress. [Polish](../polish.md#L84)
+- **TO IGNITION 0.2.0, with the sprayer** Keep a sleeping pawn from firing the automatic sprayer. Address the nearby code and settings nits when changing the automatic shot. Small. The current gate checks downed pawns and misses sleep. Needs no other mod. [Polish](../polish.md#L59)
+- **TO IGNITION 0.2.0, with the sprayer** Tell the player that a shield belt blocks the sprayer. Its description omits the rule. Small. This needs text and the existing game rule. [Polish](../polish.md#L58)
 - **DROPPED** A pawn can still step off a burning cell during a cooldown. This is the intended fire safety rule. [Polish](../polish.md#L57)
 
 ### The furnace-beast size setting
@@ -57,41 +190,41 @@ The proposed version number follows the scope brief and the next-version ticket 
 
 > But for this version, that's a pass.
 
-## Divergent changes
+### Divergent changes (earlier page)
 
 ### Smoke you can see and avoid
 
-- **IN** Smoke banks move across the screen during Choking smoke. Roofs still shelter colonists from that weather. Outdoor grass fires show plumes that lean with the wind. The ground under thick smoke shows where a colonist can gain smoke in the lungs. A colonist can step clear, shelter under a roof, or wear a gas mask. Large. The plume needs a visible footprint that matches its harm. Needs no new mod. Use the existing exposure rule and wind read. Take this because the walked build applied smoke in the lungs without a visible warning. [Walk finding and RIMMANDRAKE_CENSUS_SMOKE_EVERY_PLACE_BEFORE_ENTITY_DESIGN](README.md#L133)
+- **IN as a handoff (Pyrelands' weather declares, Ignition draws the banks and gives the one lung condition; bar `pyre_smoke_weather_chokes` restated)** Smoke banks move across the screen during Choking smoke. A closed clean room shelters colonists from that smoke, and a gas mask helps. Outdoor grass fires show Ignition's plumes leaning with the wind. The ground under thick smoke shows where a colonist can gain smoke in the lungs. Take this because the walked build applied smoke in the lungs without a visible warning. [Walk finding and RIMMANDRAKE_CENSUS_SMOKE_EVERY_PLACE_BEFORE_ENTITY_DESIGN](README.md#L133)
 
   > the next version must richly engage smoke. We need it all over. Tar in FlowWorks needs to produce smoke when it burns. Terrain fires should as well, with smoke plumes you don't want to breathe. Ambient smoke enters the screen during events like Choking smoke. So smoke as an entity needs to enter the game. I suspect it's all part of FlowWorks myself
 
-  Use the existing front to supply plume sources. Smoke rises in place in calm air. Wind moves it over open ground. Let exposure fall when smoke thins or the fire goes out. Group plumes from adjacent fires and update only near active sources. The same footprint drives the picture and the dose. Keep weather and plume exposure under the same lung condition. Use the stronger exposure where they overlap. This keeps a roof useful until the shared indoor air rules arrive. The current weather rides a tinted fog layer and already applies a lung condition outdoors. [Smoke census](../../../../specs/2026-11-29-smoke-entity/census.md)
+  Ignition's shared air draws the banks and drives the one lung condition; Pyrelands declares Choking smoke as weather smoke and removes its own `RM_FE_SmokeChoke` condition. [Smoke census](../../../../specs/2026-11-29-smoke-entity/census.md)
 - **DROPPED** Building the original Choking smoke weather is complete. The weather rolls and applies its dose in the passed version. The visible smoke block above gives it a new look. [Old block](README.md#L21) [RIMMANDRAKE_BUILD_PYRE_SMOKE_WEATHER_ONLY_LONGSHADE_HAS_ONE](README.md#L23) [Deferral](README.md#L24) [Earlier sort](README.md#L26) [Weather definition](../../../../../src/RimMandrake/Pyrelands/Defs/WeatherDefs/Smoke.xml)
 
 > the choking smoke that sometimes comes as its own weather
 
 ### An ash storm that buries the yard
 
-- **IN** Wind drives thick ash across the map. Ash builds deep enough to cover paths and bury loose supplies outdoors. A mound marks buried supplies, and sweeping uncovers them. Roofed ground stays clear of falling ash. Medium. Extend existing ash depth, cover, and clearing with a storm weather and a readable buried state. It needs Odyssey's sand depth and Moving Dunes' buried cache, already in Baroque Biomes. Take it because the owner asked to see the land disappear under ash. [Walk finding](README.md#L140)
+- **TO IGNITION 0.2.0, part two (Pyrelands' Ash fall weather declares its ash)** Wind drives thick ash across the map. Ash builds deep enough to cover paths and bury loose supplies outdoors. A mound marks buried supplies, and sweeping uncovers them. Roofed ground stays clear of falling ash. Medium. Built on Ignition's ash layer and Moving Dunes' buried cache. Take it because the owner asked to see the land disappear under ash. [Walk finding](README.md#L140)
 
   > Next version I'd also like to watch an ash storm bury everything like snow.
 
-  The storm adds ash to open ground that can hold it. Deep ash slows travel. Sweeping and black rain remove it. Use the ash depth already saved on the map to recover cover after a load. Let the buried cache hold supplies until the ash clears. Ordinary ash fall leaves standing grass readable (`grass_still_seen_under_ash` stays true for ordinary ash); under his 2026-12-01 ruling (`HIS-3`: *"3) Yes, it BEGINS to bury plants like water. Only very small plants get covered, or very deep ash."*), ash rises like water and covers only very small plants or low plants under very deep ash. Tall structures and pawns stay visible. Which grid and cover layer ash uses (shared `SandGrid` with a sand/ash ledger vs. Ignition's own ash grid) remains open between the two census readings, leaning toward one rising level that covers things like water; leave maps without ash idle. [Smoke and ash study](../../../../specs/2026-11-29-smoke-entity/census.md#7-the-ash-storm) [Ash code](../../../../../src/RimMandrake/Pyrelands/Source/PyrelandsAshSand.cs) [Buried cache](../../../../../src/RimMandrake/MovingDunes/Source/Thing_BuriedCache.cs) [Baroque Biomes package](../../../../../src/RimMandrake/Biomes.compose.json)
+  Ignition's ash layer holds the depth, sweeping, black-rain washout and plant burial (`grass_still_seen_under_ash` stays true for ordinary ash; under his 2026-12-01 ruling `HIS-3`, *"3) Yes, it BEGINS to bury plants like water. Only very small plants get covered, or very deep ash."*). Moving Dunes' buried cache holds loose supplies under Ignition's ash layer. [Smoke and ash study](../../../../specs/2026-11-29-smoke-entity/census.md#7-the-ash-storm) [Buried cache](../../../../../src/RimMandrake/MovingDunes/Source/Thing_BuriedCache.cs)
 
 ### Shared fire, smoke, and ash
 
-- **LATER** Ignition gives the player the same wind, fire, smoke, and ash rules wherever their sources exist. Every vanilla fire will respond to wind and produce smoke. Large. It needs a working mod with its own build, saves, bars, and tests. Its move needs a Pyrelands scope decision after that proof. [Ignition ruling and boundary](../../../../pre_design_concepts/ignition.md)
+- **IN: this is the handoff of 0.3.0** Ignition gives the player the same wind, fire, smoke, and ash rules wherever their sources exist. Every vanilla fire responds to wind and produces smoke. Ignition 0.1.0 passed, and Ignition 0.2.0 part one receives what leaves here. [Ignition ruling and boundary](../../../../pre_design_concepts/ignition.md)
 
   > Agreed, nothing leaves Pyrelands until there's a sound home to leave TO with its own infrastructure (and to inherit its testing bars, etc.).
 
-  | Mechanic kept in Pyrelands for the passed version and this proposal | Later home |
+  | Mechanic that moved in this handoff | Home from 0.3.0 |
   | --- | --- |
   | Wind-driven ground fire, fuel, ignition, carry and flank spread, and ember handling | Ignition owns the common fire and wind rules. |
   | Front tracking, burn history, and fire attribution | Ignition owns the common reads. Pyrelands declares its fire clock and the odds of a standing burn. |
-  | Fire sense, the automatic firefoam path, and the firefoam sprayer | Ignition owns the common fire responses and the sprayer. FlowWorks keeps liquid delivery. |
+  | Fire sense, the automatic firefoam path, and the firefoam sprayer | Ignition owns the common fire responses and the sprayer (card, 2026-12-05: "Foam to Ignition, soil stays"). FlowWorks keeps liquid delivery. |
   | Choking smoke dose, smoke in the lungs, plumes, and smoke drawing | Ignition owns the shared air, exposure, and drawing. Pyrelands declares the smoke weather and its source. |
   | Loose ash from fire and weather, ash buildup, drift, cover, dust, clearing, and rain wash | Ignition owns the ash rules and drawing. Pyrelands declares its ash weather and black rain. |
-  | Fresh-burn soil bonus | Ignition owns the common burn history and bonus. Pyrelands keeps deep ash terrain and its watered fertility. |
+  | Fresh-burn soil bonus | Stays in Pyrelands (card, 2026-12-05: "Foam to Ignition, soil stays"); reads Ignition's burn record. Pyrelands keeps deep ash terrain and its watered fertility. |
 
   Pyrelands keeps its grass, scorch-fruit, animals, terrain, weather definitions and odds, and map generation. Its animals and scorch-fruit later read Ignition's fire signals. Moving Dunes keeps its burial engine. Creature Behaviors keeps tracks. Move the approved pictures with their code. Preserve saved names and state. Carry each moved bar and test into Ignition. Run a joint walk for the experiences the move touches. [Ownership by mechanic](../../../../specs/2026-11-29-ignition-exploration/ignition_boundary_table.md)
 
@@ -117,7 +250,7 @@ The proposed version number follows the scope brief and the next-version ticket 
 
   > Struck Glass. Make a ~ring of the lightning glass, and then during any lightning storm step on them violently to break them.
 
-- **LATER** A colonist can burn a field for the fresh-burn soil bonus. Medium. It needs a burn order and a way to hold the edge. Wait for that design. [Previous scope](scope_proposal_0.2.0.md)
+- **LATER** A colonist can burn a field for the fresh-burn soil bonus. Medium. It needs a burn order and a way to hold the edge. Wait for that design. His words on the card of 2026-12-05: "we are NOT going to be burning a field intentionally for farming at this time. That is not part of this build." [Previous scope](scope_proposal_0.2.0.md)
 - **LATER** A furnace-beast keeps a caravan warm. Large. It needs a world-map warmth rule. Keep the owner's deferral. [Previous scope](scope_proposal_0.2.0.md)
 
 > Keep all three later
@@ -126,11 +259,11 @@ The proposed version number follows the scope brief and the next-version ticket 
 
 > Drop both
 
-## Work that adds no bar
+### Work that adds no bar (earlier page)
 
 ### Fire that grows in the wind
 
-- **IN** A player sees a small fire gain ground downwind through dry standing grass. Medium. Tune the existing pace, then keep the front narrow and its brakes useful. Needs no other mod. Take this as polish, as the owner asked. [Walk finding](README.md#L126)
+- **DROPPED as Pyrelands tuning** A player sees a small fire gain ground downwind through dry standing grass. The fire on Pyrelands grass is Ignition's now, and it was measured about four times faster than the Pyrelands fire that he called lethargic (2026-12-05). The Pyrelands pace code leaves with the handoff, so there is nothing of Pyrelands to tune. The joint walk judges the fire. [Walk finding](README.md#L126)
 
   > the fire is still lethargic and unimpressive. It burns out rather than growing, as though the grass is not very flammable. That's a polish adjustment and does not fail this run, it is a polish item. The note would be that fire should expand rather than contract on its own in the direction of the wind.
 
@@ -160,8 +293,8 @@ These small checks use the existing ash and fire scenes. They add no feature or 
 - **DROPPED** The old wind caller ticket duplicates the live checks. Test changed code through the new Burn scene. [Polish](../polish.md#L63)
 - **DROPPED** A stray attached fire in the old probe can only spoil its off control. The fire journal now identifies stray igniters. [Polish](../polish.md#L49)
 - **DROPPED** The old smoulder-size mismatch had no observed effect on the burn. Check the changed fire against the shipped code. [Polish](../polish.md#L50)
-- **IN** Include diagonal flanks, reloads, and the warning cone when tuning fire. Compare rain calls after tuning. The old note names live and model edges. [Polish](../polish.md#L72)
-- **IN** Fix the stale fire carry comment and duplicate kernel summaries in the fire files touched by the tuning. [Polish](../polish.md#L73)
+- **DROPPED** (the tuned Pyrelands fire code leaves with the handoff) Include diagonal flanks, reloads, and the warning cone when tuning fire. Compare rain calls after tuning. The old note names live and model edges. [Polish](../polish.md#L72)
+- **DROPPED** (the burn kernel and the carry leave with the handoff) Fix the stale fire carry comment and duplicate kernel summaries in the fire files touched by the tuning. [Polish](../polish.md#L73)
 - **IN** Update the boot line to describe the current fire carry. It still says a fire lights one cell. [Polish](../polish.md#L74)
 - **IN** Fix the gate-off probe text when touching the fire kernel. The roster toggle no longer controls mechanics. [Polish](../polish.md#L107)
 - **DROPPED** The probe's missing `stamps` comment does not affect readers. They read keys by name. [Polish](../polish.md#L106)
@@ -224,9 +357,9 @@ These animal checks are small. Each can use the existing scene for that animal.
 
 These small changes keep the current short scenes useful. Any game check uses the existing Pyrelands mod list.
 
-- **IN** Eat-before-fire-duty still needs a fire-capable test colonist. Check the work priority read. Prove the assertion in the short fire-sense scene. [Polish](../polish.md#L97)
+- **TO IGNITION 0.2.0, with fire sense** Eat-before-fire-duty still needs a fire-capable test colonist. Check the work priority read. Prove the assertion in the short fire-sense scene. [Polish](../polish.md#L97)
 - **LATER** Give the active fire-sense scene its own clean log read when that scene changes. The startup log is a separate check. [Polish](../polish.md#L76)
-- **IN** Finish the specified caller checks for hunger, stepping away from fire, and burrow priority. Their scripts are absent. Small. Use the existing real-types pilot and run the changed caller paths. The wet-roots and furnace heat-cap checks can wait with those mechanics. [Caller checks](README.md#L63) [Pilot decision](README.md#L71) [Earlier sort](README.md#L73)
+- **IN for burrow priority; the hunger and step-away checks go TO IGNITION 0.2.0 with fire sense** Finish the specified caller checks for hunger, stepping away from fire, and burrow priority. Their scripts are absent. Small. Use the existing real-types pilot and run the changed caller paths. The wet-roots and furnace heat-cap checks can wait with those mechanics. [Caller checks](README.md#L63) [Pilot decision](README.md#L71) [Earlier sort](README.md#L73)
 - **LATER** Retire the old season walk chain and its bed test when cleaning the test file. They no longer decide a bar. [Polish](../polish.md#L75)
 - **DROPPED** The season walk now names the small list. Its old duration hint decides no bar. Keep the short scenes. [Polish](../polish.md#L77) [Recorded cut](../bars.md)
 - **DROPPED** An unread bed-fire list is a flaw in the retired walk row. No current bar uses that row. [Polish](../polish.md#L102)
@@ -279,52 +412,3 @@ The open home report shows no `mod:Pyrelands` rows. The folded ledger also holds
 - **DROPPED** The owner hold on the road back belongs to the pipeline. The ullai art has his approval. `RIMMANDRAKE_PASS_OWNER_ITEMS_ON_ROAD_BACK_ULLAI_HELD`
 - **DROPPED** The deploy launch's memory limit belongs to the pipeline. It adds no Pyrelands feature. `RIMMANDRAKE_SHRINK_TICK_DEPLOY_PLAN_PEAK_HIT_ONE_GIG`
 - **DROPPED** The watered tree burst belongs to Explosive Growth. It reads water and growth there. `TREE_BURST_BUILD_LITRES_BUY_YEARS`
-
-## The conversion and Mod Settings
-
-The passed version already did the main conversion. The current mechanics gate reads Mod enabled. Each feature reads its own switch and conditions. Keep that conversion while adding the new features. [Conversion list](../../../../specs/2026-11-21-guiding-principles/conversion_list.md#pyrelands) [Current vision](../vision.md) [Current gate](../../../../../src/RimMandrake/Pyrelands/Source/PyrelandsMechanicsGate.cs)
-
-| What the player sees | What makes it happen |
-| --- | --- |
-| Fire carries, leaves ash and scorch-fruit, and gives a fresh-burn bonus | Fire, burnable grass or ash ground, and local wind. The soil bonus fades. |
-| The Burn arrives | The biome declares that it has a fire clock. Wind, fuel, and open ground place each front. |
-| Ash falls and builds up | Ash falls onto exposed ground that accepts ash. A roof blocks deposition. |
-| Grass wilts or grows in watered ash | A roof causes wilt. Water and ash allow the fertility gain. |
-| Smoke hangs in the air | Choking smoke weather or a burning source supplies it. Wind and exposure set the plume. |
-| Animals react to fire or seek water | Fire near the ashwallow triggers the dive. Thirst and reachable water guide the herd. |
-| Colonists act near fire | Fire triggers stepping away. Urgent hunger sends the colonist to eat before fire duty. |
-
-The biome keeps its roster, arrivals, terrain, map generation, weather odds, and standing-burn odds as data. The ordinary-rain rule reads that data. Its fires still need fuel. A different biome name supplies no mechanic gate. The old other-biome options and shell gate stay retired. [Guiding principles](../../../../../GUIDING_PRINCIPLES.md) [Mod Settings ruling](../../../../RimMandrake/standing_rulings.md)
-
-Give each major feature a plain switch in Mod Settings. Keep the existing switches for the fire clock, wind carry, and Choking smoke. Give Grass-fire smoke and Ash storm their own switches. Keep ordinary ash fall under its existing switch. Switches default on for each shipped feature. Keep the existing Fire pace and smoke frequency controls. Set tuning defaults to the tested shipping behaviour. Label any setting that applies only to new maps. Label restart settings. With all features off, the game still works. Sweeping can clear ash already on the map when the storm switch is off. Check these settings on the Pyrelands small list. [Current settings](../../../../../src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs)
-
-## The bars proposed
-
-- A player can follow the Burn warning to a front that comes in from the upwind edge through burnable grass.
-- During Choking smoke, a player sees smoke move across the screen. A colonist under a roof can take shelter.
-- A grass fire sends a visible plume downwind. A colonist can leave the thick smoke and stop gaining exposure.
-- An ash storm coats open paths and buries loose supplies under visible ash. Colonists can sweep the supplies clear.
-
-Use the existing fire bar to judge fire growth. Keep the existing roofed grass, ordinary ash fall, smoke harm, and settings bars. Use separate short scenes on the Pyrelands small list for the proposed bars.
-
-| Bar | Cheapest test that decides it |
-| --- | --- |
-| Upwind Burn | Check edge choice offline. Force the clock in clear weather on a prepared grass map. Read the actual start, warning target, and advancing head. The live clock must use the edge the rule chooses. |
-| Choking smoke | Force the weather. Watch the smoke and read exposure on an outdoor colonist and a sheltered colonist. An exposure read alone cannot decide the picture. |
-| Grass-fire plume | Light a grass patch. Watch the plume and move a colonist across its visible edge. Check the exposure change. Use a gas mask as a control. |
-| Ash storm | Force the storm on an open pad with supplies and a roofed control. Reload the save. Sweep the marked mound and check the supplies. A depth read cannot decide cover or recovery. |
-
-## Offline simulation
-
-**Yes.** Run the shipped burn code with a fake map and clock. Extend the tests behind `T_FIRE_PACE_MODEL_OFFLINE` and `T_WIND_BURN_ROWS_OFFLINE`. Vary wind from calm through cardinal and diagonal angles. Vary fuel from a lone patch through unbroken grass. Vary gaps, rain, and suppression. Read edge choice, head advance, flank width, and burn-out. Include a blocked upwind edge and reload state. Use the shipped edge selector in the test.
-
-Run the plume and ash rules against small fake maps. Vary wind, fire size, overlapping sources, roof, exposure, and the off switches. Check that dose stops when the smoke thins. Vary ash depth from clear ground to burial. Check that a sweep and rain expose the ground again. These tests catch interactions that would need many live runs. Use the game for the look, the actual exposure and recovery, and the saved items. If tuning uses `pyre_burn_sim.py`, compare its model with the same staged fire in the game. [Existing tests](../test_table.md)
-
-## What art needs to draw
-
-- Soft banks of Choking smoke that read at play zoom. Draw their thin edges and dense centres.
-- Grass-fire plume shapes that rise from the flame and bend with the wind. Draw the exposed edge where the smoke thins.
-- Windblown ash sheets and falling ash flecks for the storm. Give them a clear look beside cinderfall and smoke.
-- Deep ash cover for open paths and small burial mounds for loose supplies. Draw a cleared edge for swept ground.
-
-Use the approved ash texture as the starting point. Art can start from these pictures before the bars lock. Use the first game visit for an early look with a saved map and a grid key.
