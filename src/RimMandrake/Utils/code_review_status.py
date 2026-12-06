@@ -698,18 +698,52 @@ def code_files_from_lines(lines, page, isfile):
 TESTS_TIMEOUT_S = 600
 
 
+# Danger: a tests file that writes without end exhausts the memory of its reader. Measured 2026-12-05: a tests file
+# wrote about 2.9 GB on Archmagi, and rm-codebase-now.service was OOM-killed at its 2 GB MemoryMax. Only the last line
+# is read, so each stream keeps its last 64 KiB; a longer last line is cut at its start.
+TESTS_TAIL_BYTES = 64 * 1024
+
+
+def _drain(stream, box):
+    """Read `stream` to its end; keep its last TESTS_TAIL_BYTES in box[0] and its byte count in box[1]."""
+    buf, n = b"", 0
+    for chunk in iter(lambda: stream.read(65536), b""):
+        n += len(chunk)
+        buf = (buf + chunk)[-TESTS_TAIL_BYTES:]
+    box[:] = [buf, n]
+
+
 def _run_tests(tests):
     """-> (exit code, last output line) of one tests file run from the root, or
-    the cause string when it could not start or did not end in time."""
+    the cause string when it could not start or did not end in time. Its output is
+    held only as a bounded tail (TESTS_TAIL_BYTES per stream)."""
+    import threading
     try:
-        r = subprocess.run([sys.executable, os.path.join(ROOT, tests)], cwd=ROOT, capture_output=True,
-                           text=True, errors="replace", timeout=TESTS_TIMEOUT_S)
-    except subprocess.TimeoutExpired:
-        return "did not end within %d s (TESTS_TIMEOUT_S)" % TESTS_TIMEOUT_S
+        p = subprocess.Popen([sys.executable, os.path.join(ROOT, tests)], cwd=ROOT, stdin=subprocess.DEVNULL,
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     except OSError as e:
         return "could not start: %s" % e
-    tail = [ln for ln in (r.stdout + r.stderr).splitlines() if ln.strip()]
-    return r.returncode, (tail[-1].strip() if tail else "no output")
+    out, err = [b"", 0], [b"", 0]
+    readers = [threading.Thread(target=_drain, args=(s, box), daemon=True) for s, box in ((p.stdout, out), (p.stderr, err))]
+    for t in readers:
+        t.start()
+    try:
+        rc = p.wait(timeout=TESTS_TIMEOUT_S)
+    except subprocess.TimeoutExpired:
+        p.kill()
+        p.wait()
+        return "did not end within %d s (TESTS_TIMEOUT_S)" % TESTS_TIMEOUT_S
+    finally:
+        for t in readers:
+            t.join(timeout=60)   # Danger: a grandchild that keeps the pipe open; the tail read so far is used
+        p.stdout.close()
+        p.stderr.close()
+    if out[1] + err[1] > 2 * TESTS_TAIL_BYTES:
+        print("note: tests file %s wrote %d bytes; only its last %d bytes per stream were read"
+              % (tests, out[1] + err[1], TESTS_TAIL_BYTES), file=sys.stderr)
+    text = (out[0] + err[0]).decode("utf-8", "replace")
+    tail = [ln for ln in text.splitlines() if ln.strip()]
+    return rc, (tail[-1].strip() if tail else "no output")
 
 
 # A mod's locked bars are the page of every file inside the mod (owner, by card

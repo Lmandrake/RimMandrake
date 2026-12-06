@@ -1,4 +1,4 @@
-# BOUNDARY: CODEBASE_NOW, the standing clean/dirty treemap page, Design Version 0.2.0
+# BOUNDARY: CODEBASE_NOW, the standing clean/dirty treemap page, Design Version 0.3.0
 
 Code: `src/RimMandrake/Utils/codebase_now.py`, run by `rm-codebase-now.timer` (units in `src/RimMandrake/Utils/systemd/`).
 Item: `RIMMANDRAKE_REVIVE_CLEAN_DIRTY_TREEMAP_ON_STANDING_TABS`. Why it exists: his card of 2026-11-19 5:54 PM PST,
@@ -46,9 +46,11 @@ answers one question only: which code files a cold read found clean, and which c
 - **evidence-trees-excluded-and-said.** Files under an excluded tree (the retired `whittle/` and `infrastructure/whittle_claude/`,
   and the trees `codebase_health.EXCLUDE_PREFIXES` names) are not in the denominator. The page names each excluded
   tree and the count of listed files that it dropped. Tested by `t_evidence_trees_excluded_and_said`.
-- **flagged-unmeasured-without-source.** While `code_review_status` has no list of flagged files, the FLAGGED
-  legend reads UNMEASURED with its cause, and no file is painted flagged. Tested by
-  `t_flagged_unmeasured_without_source`.
+- **flagged-from-the-flag-list.** A file that `code_review_status.flags()` names (its last flag record is a flag, not
+  an unflag) is painted FLAGGED over its review state, and its review state does not change. The legend gives the
+  count of flagged files and their lines. Tested by `t_flagged_from_the_flag_list`.
+- **flagged-unmeasured-when-unreadable.** When a flag shard cannot be read or parsed, the FLAGGED legend reads
+  UNMEASURED with its cause, and no file is painted flagged. Tested by `t_flagged_unmeasured_when_unreadable`.
 - **page-state-where-a-page-names-it.** A file that a boundary page names shows that page state (CLEAN, DIRTY or
   UNREADABLE, from `page_states()`) with a ring of that state's colour. A file that no page names and no mod holds
   shows no ring.

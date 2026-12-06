@@ -1,4 +1,4 @@
-# BOUNDARY: `code_review_status.py check`, what CLEAN means, FLAGGED, and a mod's locked bars, Design Version 0.4.0
+# BOUNDARY: `code_review_status.py check`, what CLEAN means, FLAGGED, and a mod's locked bars, Design Version 0.5.0
 
 Code: `src/RimMandrake/Utils/code_review_status.py` (`page_states`, `code_files`, `cmd_check`, `flags`, `cmd_flag`,
 `cmd_unflag`, `cmd_list`, `cmd_mark_clean`, `mod_of`, `mod_page_state`, `ingame_standing`). Item:
@@ -70,6 +70,9 @@ in-game decider has a PASS that no change since touched counts green. The reader
   file reads DIRTY (exit 1) and the detail names the promise and the test name it is owed.
 - **a-red-tests-file-is-dirty.** When a naming page's tests file exits non-zero, the file reads DIRTY (exit 1) and the
   detail names the tests file and its exit code.
+- **tests-output-held-bounded.** A tests file run reads by its exit code and its last non-empty output line, however
+  much it writes. The reader keeps only the last `TESTS_TAIL_BYTES` of each stream, so its memory does not grow with
+  the output. Tested by `t_tests_output_held_bounded`.
 - **no-page-is-its-own-answer.** A file that no page names reads `NO PAGE` (exit 4), never DIRTY and never CLEAN.
 - **could-not-look-is-its-own-answer.** When a page that names the file is not registered in `PAGES` (or `boundary_pages.d` cannot be read), its page or
   tests file cannot be read or parsed, its tests file cannot be started or does not end within `TESTS_TIMEOUT_S`, or a page has no readable `Code:` or
@@ -135,5 +138,9 @@ in-game decider has a PASS that no change since touched counts green. The reader
   and each caller (`ship_check.py`, `run_mutation.py`, a publish). Evidence: open-ended calls hung runs before, and
   `call_deadline_lint.py` (`CALL_DEADLINES_ENFORCE_130_OPEN_ENDED`) refuses a subprocess call with no deadline. Past
   the limit the file reads UNREADABLE, never DIRTY.
+- **tests-tail-bytes.** `TESTS_TAIL_BYTES` = 64 KiB kept of each stream of a tests file run. Danger: a tests file that
+  writes without end exhausts the memory of its reader. Evidence: on 2026-12-05 a tests file wrote about 2.9 GB on
+  Archmagi, and `rm-codebase-now.service` was OOM-killed at its 2 GB `MemoryMax`. A last line longer than the limit is
+  cut at its start.
 
 Later lists beside this page: `polish.md` (none yet).

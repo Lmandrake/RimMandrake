@@ -138,6 +138,33 @@ def t_a_red_tests_file_is_dirty():
     eq("tests/t_p.py" in line and "exit 1" in line, True, "red tests: detail names the file and exit")
 
 
+SPEW = """import sys
+chunk = "x" * 1023 + "\\n"
+for _ in range(%d):
+    sys.stdout.write(chunk * 1024)
+sys.stdout.flush()
+sys.stderr.write("the last line\\n\\n")
+"""
+
+
+def t_tests_output_held_bounded():
+    """A tests file that writes 300 MiB still reads by its last line, and the reader's memory stays far below that
+    (measured 2026-12-05: a tests file wrote about 2.9 GB on Archmagi and the CODEBASE_NOW run was OOM-killed)."""
+    r = os.path.join(TMP, "spew")
+    write(r, "tests/t_spew.py", SPEW % 300)
+    probe = ("import json, os, resource, sys; sys.path.insert(0, %r); import code_review_status as C; C.ROOT = %r; "
+             "res = C._run_tests('tests/t_spew.py'); "
+             "print(json.dumps([res, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024]))" % (HERE, r))
+    p = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, timeout=600)
+    try:
+        res, peak_mb = __import__("json").loads(p.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        FAILS.append("bounded output: the probe gave no reading (exit %s): %s" % (p.returncode, p.stderr[-400:]))
+        return
+    eq(res, [0, "the last line"], "bounded output: the result is the exit code and the last line")
+    eq(peak_mb < 150, True, "bounded output: reader peak %d MiB for 300 MiB of output (want under 150)" % peak_mb)
+
+
 def t_no_page_is_its_own_answer():
     root("nopage", {"design/specs/p/boundary.md": "tests/t_p.py"})
     rc, rows = check("src/pkg/four.py")
@@ -640,6 +667,7 @@ def main():
     t_clean_needs_a_page_and_passing_tests()
     t_a_promise_without_a_test_is_dirty()
     t_a_red_tests_file_is_dirty()
+    t_tests_output_held_bounded()
     t_no_page_is_its_own_answer()
     t_could_not_look_is_its_own_answer()
     t_code_line_root_files()

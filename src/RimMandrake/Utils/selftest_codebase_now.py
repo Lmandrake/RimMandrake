@@ -141,12 +141,62 @@ def t_evidence_trees_excluded_and_said():
     assert "whittle/" in html and "infrastructure/whittle_claude/" in html, "excluded trees not named on the page"
 
 
-def t_flagged_unmeasured_without_source():
-    rc, facts, out = build(repo())
+def _flag(root, line):
+    d = os.path.join(root, "infrastructure", "state", "code_review", "flags")
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "BENCH.jsonl"), "a", encoding="utf-8") as f:
+        f.write(line + "\n")
+
+
+def _cell_class(html, rel):
+    svg = html.split("<svg", 1)[1].split("</svg>", 1)[0]
+    m = re.search(r'class="([^"]+)" data-p="%s"' % re.escape(rel), svg)
+    return m.group(1) if m else None
+
+
+def t_flagged_from_the_flag_list():
+    root = repo()
+    _flag(root, json.dumps({"event": "flag", "path": "src/d.py", "why": "the reread fixed a second thing",
+                            "ts": "2026-11-20T00:00:00Z", "seat": "BENCH", "sha256": None}))
+    _flag(root, json.dumps({"event": "flag", "path": "src/a.py", "why": "w", "ts": "2026-11-20T00:00:01Z",
+                            "seat": "BENCH", "sha256": None}))
+    _flag(root, json.dumps({"event": "unflag", "path": "src/a.py", "why": "examined", "ts": "2026-11-21T00:00:00Z",
+                            "seat": "BENCH"}))
+    rc, facts, out = build(root)
+    assert rc == 0, rc
+    fl = facts["flagged"]
+    assert fl["state"] == "MEASURED" and fl["files"] == 1 and fl["lines"] == 3, fl
+    files = by_path(facts)
+    assert files["src/d.py"]["flagged"] is True and files["src/a.py"]["flagged"] is False, files
+    assert files["src/d.py"]["state"] == "never-read", "a flag changed the review state"
+    html = page(out)
+    assert _cell_class(html, "src/d.py") == "s-flagged", _cell_class(html, "src/d.py")
+    assert _cell_class(html, "src/a.py") == "s-read-clean", _cell_class(html, "src/a.py")
+    assert re.search(r"FLAGGED</b>\s*1 file", html), "the FLAGGED legend does not give the count"
+    tree = json.loads(html_unescape(re.search(r'<script type="application/json" id="tree">(.*?)</script>', html,
+                                              re.S).group(1)).replace("\\u003c", "<"))
+    leaves = []
+
+    def walk(n):
+        if isinstance(n, list):
+            leaves.append(n)
+        else:
+            for k in n["k"]:
+                walk(k)
+    walk(tree)
+    assert any(lf[0] == "d.py" and lf[2] == "flagged" for lf in leaves), leaves
+
+
+def t_flagged_unmeasured_when_unreadable():
+    root = repo()
+    _flag(root, json.dumps({"event": "flag", "path": "src/d.py", "why": "w", "ts": "t", "seat": "BENCH"}))
+    _flag(root, "{not json")
+    rc, facts, out = build(root)
     assert facts["flagged"]["state"] == "UNMEASURED" and facts["flagged"]["cause"], facts["flagged"]
-    assert not any(f.get("flagged") for f in facts["files"])
+    assert not any(f.get("flagged") for f in facts["files"]), "a file was painted flagged from an unreadable list"
     html = page(out)
     assert re.search(r"FLAGGED[^<]*</b>[^<]*UNMEASURED", html), "the FLAGGED legend does not read UNMEASURED"
+    assert "s-flagged\" data-p" not in html
 
 
 def _with_page(root, test_exit=0):
@@ -373,7 +423,8 @@ def t_a_mod_file_takes_its_mod_bar_state():
 
 def main():
     tests = [t_every_file_has_one_state, t_read_clean_is_hash_equal, t_unreadable_file_is_unmeasured,
-             t_evidence_trees_excluded_and_said, t_flagged_unmeasured_without_source,
+             t_evidence_trees_excluded_and_said, t_flagged_from_the_flag_list,
+             t_flagged_unmeasured_when_unreadable,
              t_page_state_where_a_page_names_it, t_tests_cache_reused_only_when_unchanged,
              t_could_not_look_says_unmeasured, t_stale_clone_says_unmeasured, t_stale_page_says_so,
              t_whole_page_or_none, t_no_network_no_model, t_click_a_cell_drills_in, t_a_mod_file_takes_its_mod_bar_state]

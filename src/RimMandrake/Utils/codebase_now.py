@@ -17,8 +17,8 @@ One leaf per code file (the extensions of codebase_health.CODE_EXT), sized by li
   never-read   no review record names the file
   unmeasured   the file is listed and could not be read
 A ring marks a file that a boundary page names or a mod holds (its locked bars), in that page's state (CLEAN / DIRTY / UNREADABLE, page_states()).
-FLAGGED (his card: a file whose one blind reread also found and fixed a significant finding) has no source yet in
-code_review_status; the legend says UNMEASURED and names the item that builds it.
+FLAGGED (his card: a file whose one blind reread also found and fixed a significant finding) paints over that colour,
+read from code_review_status.flags(); when the flag list cannot be read, the legend says UNMEASURED with its cause.
 
 Exit 0: the page holds measured totals. Exit 3: the page was written, and it says UNMEASURED with the cause (git or the
 review record could not be read, or the clone's last fetch is over 1 hour old).
@@ -61,9 +61,14 @@ STALE_S = 3600
 TESTS_CACHE_S = 24 * 3600
 GIT_TIMEOUT_S = 120  # Danger: a hung git hangs the timer run for good; `git ls-files` here takes well under 1 s.
 
-FLAGGED = {"state": "UNMEASURED",
-           "cause": "code_review_status.py has no list of flagged files yet; "
-                    "RIMMANDRAKE_ENACT_REVIEWER_FIXES_ONE_REREAD_THEN_FLAG builds the flag"}
+
+
+def flagged_now():
+    """-> ({path: flag record}, None), or (None, cause) when the flag list cannot be read."""
+    try:
+        return CRS.flags(), None
+    except CRS.FlagsUnreadable as e:
+        return None, "the flag list could not be read: %s" % e
 
 REAL_RUN_TESTS = CRS._run_tests
 
@@ -206,7 +211,7 @@ def page_states(rels, pages, runner, cache_path, now, run_tests=True):
 
 def gather(root, out, now, pages=None, runner=None, run_tests=True):
     facts = {"built": int(now), "built_local": local(now), "root": root, "causes": [], "files": [], "totals": None,
-             "excluded": [], "flagged": dict(FLAGGED), "head": None, "fetch_age_s": None, "newest_record": None,
+             "excluded": [], "flagged": {"state": "UNMEASURED", "cause": "not read yet"}, "head": None, "fetch_age_s": None, "newest_record": None,
              "pages": None, "blind_pages": [], "tests_ages_s": {}}
     point_at(root)
     try:
@@ -232,6 +237,9 @@ def gather(root, out, now, pages=None, runner=None, run_tests=True):
         return facts
     if facts["causes"]:
         return facts
+    flags, flag_cause = flagged_now()
+    facts["flagged"] = ({"state": "UNMEASURED", "cause": flag_cause} if flags is None
+                        else {"state": "MEASURED", "files": 0, "lines": 0})
     dropped = {}
     files = []
     for rel in listed:
@@ -242,7 +250,14 @@ def gather(root, out, now, pages=None, runner=None, run_tests=True):
         if not is_code(rel):
             continue
         loc, state, why = file_state(rel, entries.get(rel))
-        files.append({"path": rel, "loc": loc, "state": state, "why": why, "page_state": None, "page_detail": None})
+        flag = flags.get(rel) if flags is not None else None
+        files.append({"path": rel, "loc": loc, "state": state, "why": why, "page_state": None, "page_detail": None,
+                      "flagged": None if flags is None else flag is not None,
+                      "flag_why": ("%s %s: %s" % (flag.get("ts", "?"), flag.get("seat", "?"), flag.get("why", "")))
+                      if flag else None})
+        if flag:
+            facts["flagged"]["files"] += 1
+            facts["flagged"]["lines"] += loc
     facts["excluded"] = [{"tree": t, "files": dropped.get(t, 0)} for t in EXCLUDED_TREES + EXCLUDED_PARTS]
     pages = CRS.PAGES if pages is None else pages
     ps, blind, ages = page_states([f["path"] for f in files], pages, runner or REAL_RUN_TESTS,
@@ -363,6 +378,14 @@ W, H = 1600.0, 1000.0
 HEAD_PX = 13.0
 
 
+def shown(f):
+    """-> (cell class word, reason) of one file: a flagged file shows as flagged over its review state."""
+    if f.get("flagged"):
+        return "flagged", "FLAGGED %s; nobody reviews it again (review state %s: %s)" % (
+            f.get("flag_why") or "", f["state"], f["why"])
+    return f["state"], f["why"]
+
+
 def svg_of(files):
     out = ['<svg viewBox="0 0 %d %d" class="map" data-path="" role="img" aria-label="treemap of code files by review state">'
            % (W, H),
@@ -374,11 +397,12 @@ def svg_of(files):
     def put(node, x, y, w, h, depth):
         if "file" in node:
             f = node["file"]
-            tip = "%s\n%s lines · %s: %s" % (f["path"], f"{f['loc']:,}", f["state"], f["why"])
+            cls, why = shown(f)
+            tip = "%s\n%s lines · %s: %s" % (f["path"], f"{f['loc']:,}", cls, why)
             if f["page_state"]:
                 tip += "\npage: %s (%s)" % (f["page_state"], f["page_detail"] or "")
             out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" class="s-%s" data-p="%s"><title>%s</title></rect>'
-                       % (x, y, w, h, f["state"], html.escape(f["path"], quote=True), html.escape(tip)))
+                       % (x, y, w, h, cls, html.escape(f["path"], quote=True), html.escape(tip)))
             if f["page_state"]:
                 out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" class="ring-%s"/>'
                            % (x + 0.75, y + 0.75, max(w - 1.5, 0), max(h - 1.5, 0), f["page_state"].lower()))
@@ -413,7 +437,8 @@ def tree_json(files):
     def conv(node):
         if "file" in node:
             f = node["file"]
-            return [node["name"], f["loc"], f["state"], f["page_state"], f["why"], f["page_detail"]]
+            cls, why = shown(f)
+            return [node["name"], f["loc"], cls, f["page_state"], why, f["page_detail"]]
         kids = sorted(node["kids"].values(), key=lambda k: -k["size"])
         return {"n": node["name"], "s": node["size"], "k": [conv(k) for k in kids]}
     return json.dumps(conv(tree_of(files)), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
@@ -549,7 +574,7 @@ td:first-child,th:first-child{text-align:left}
 .sw.s-never-read,.map .s-never-read{background:var(--never);fill:var(--never)}
 .sw.s-unmeasured{background:repeating-linear-gradient(45deg,#2a221a 0 2px,#c49a5d 2px 4px)}
 .map .s-unmeasured{fill:url(#hatch)}
-.sw.s-flagged{background:var(--red)}
+.sw.s-flagged,.map .s-flagged{background:var(--red);fill:var(--red)}
 .sw.ring-clean,.sw.ring-dirty,.sw.ring-unreadable{background:transparent;border:2px solid}
 .sw.ring-clean{border-color:#f6efe0}.sw.ring-dirty{border-color:var(--red)}
 .sw.ring-unreadable{border-color:var(--yellow);border-style:dashed}
@@ -639,8 +664,15 @@ def render(facts, native_out):
     b.append('<div class="panel legend">')
     for cls, word, what in legend:
         b.append('<span class="it" title="%s"><span class="sw %s"></span><b>%s</b></span>' % (e(what), cls, word))
-    b.append('<span class="it" title="%s"><span class="sw s-flagged"></span><b>FLAGGED</b> UNMEASURED: %s</span>'
-             % (e(facts["flagged"]["cause"]), e(facts["flagged"]["cause"])))
+    fl = facts["flagged"]
+    if fl["state"] == "MEASURED":
+        what = ("a fresh reread also fixed a significant finding, so nobody reviews the file again; the weekly "
+                "examination reads code_review_status.py list --flagged")
+        b.append('<span class="it" title="%s"><span class="sw s-flagged"></span><b>FLAGGED</b> %s file%s, %s lines'
+                 '</span>' % (e(what), n(fl["files"]), "" if fl["files"] == 1 else "s", n(fl["lines"])))
+    else:
+        b.append('<span class="it" title="%s"><span class="sw s-flagged"></span><b>FLAGGED</b> UNMEASURED: %s</span>'
+                 % (e(fl["cause"]), e(fl["cause"])))
     b.append('<br><span class="it"><span class="sw ring-clean"></span>ring: page CLEAN</span>'
              '<span class="it"><span class="sw ring-dirty"></span>ring: page DIRTY</span>'
              '<span class="it"><span class="sw ring-unreadable"></span>ring: page UNREADABLE</span>'
