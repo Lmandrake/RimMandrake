@@ -64,6 +64,7 @@ from validation import (  # noqa: E402
     _wall_run,
     _weather_days,
     _whole_map,
+    _trace_lines,
     SETTINGS,
     _mark_line,
     _word,
@@ -177,6 +178,11 @@ def scene_weathered_raid_mark(t):
             left = _all_marks(t, _whole_map(t))
             if oid in left:
                 raise ExpectationFailed("unroofed mark %s still stands %.1f d past placing (its life %.1f d)" % (oid, open_life * 1.02, open_life))
+            if tid not in left:
+                cell = "(%d, 0, %d)" % (tm["x"], tm["z"])
+                raise ExpectationFailed("the roofed twin %s is gone at %.1f d of its %.1f d life (with the unroofed mark): weathering "
+                                        "ignores the roof, or something else took it; trace about its cell %s"
+                                        % (tid, open_life * 1.02, roof_life, [l for l in _trace_lines(t) if cell in l][-6:]))
             st = _claim_stage(t)
             if st is None:
                 raise ExpectationFailed("the roofed twin stands but EnemyClaim ended with the unroofed mark: twin %s"
@@ -222,6 +228,9 @@ def scene_visitors(t):
     acc, trader, other = [], None, None
     with t.component("site_ready_visitors"):
         _site_start(t)
+        # the quicktest's colonists held: a mark of their own on the caravan's wall took part of the visit's cap first, and the insult
+        # was charged -11 (visit 1 on ArchBig, 2026-12-06)
+        _hold_free_painters(t)
         _prep_site(t, 40)
         _wall_run(t, x - 10, z + 1, 21)
         t.bridge_call("jawa/map_commit")

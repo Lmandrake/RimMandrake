@@ -267,12 +267,19 @@ def _refresh_holds(t):
         pawns = {p.get("id"): p for p in ((raw("jawa/list_pawns", limit=500) or {}).get("pawns") or [])}
         by_name = {p.get("name"): p for p in pawns.values()}
         who = _who(t)
+        done = []
         for pid in held:
             p = pawns.get(pid) or by_name.get(pid)
             if p is None or p.get("dead"):
                 continue
-            if (who.get(p.get("name")) or {}).get("job") == "Wait_Combat":
-                raw("jawa/ordered_job", pawnId=p["id"], jobDef="Wait", targetAX=p.get("x"), targetAZ=p.get("z"), waitTicks=0, timeoutSeconds=25)
+            job = (who.get(p.get("name")) or {}).get("job")
+            # 'none' too: right after jawa/time_set_ticks a held pawn has no job at all, takes Wait_Combat on its first tick with the
+            # jump as its waiting time, and goes free at once (visit 1 on ArchBig, 2026-12-06: the [holds] line read 'none' x3 after the jump)
+            if job in ("Wait_Combat", "none", None):
+                r = raw("jawa/ordered_job", pawnId=p["id"], jobDef="Wait", targetAX=p.get("x"), targetAZ=p.get("z"), waitTicks=0, timeoutSeconds=25)
+                job = "Wait" if (r or {}).get("accepted") else "Wait_Combat (order refused)"
+            done.append("%s:%s" % (p.get("name"), job))
+        print("[holds] %d held: %s" % (len(done), ", ".join(done)), flush=True)    # the run's own record of each refresh
     t._grf_since = 0
 
 

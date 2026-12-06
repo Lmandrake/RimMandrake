@@ -38,6 +38,7 @@ from validation import (  # noqa: E402
     _pread,
     _prefresh,
     _prep_site,
+    _hold_free_painters,
     _probe_line,
     _pset,
     _recruit,
@@ -269,6 +270,7 @@ def scene_marks_survive_reload(t):
         # the colony's own wall and mark first, the held exit last: _prep_site clears a 40-cell square, and run after the exit it took
         # the room's tagged walls and their marks with it (visit 1 on ArchBig, 2026-12-06: the record read standing 0 with 1 mark left)
         _site_start(t)
+        _hold_free_painters(t)          # a free colonist's Tag_C beside the order's cell; the order then painted nothing (visit 1, 2026-12-06)
         _prep_site(t, 40)
         _wall_run(t, x - 8, z - 20, 17)
         t.bridge_call("jawa/map_commit")

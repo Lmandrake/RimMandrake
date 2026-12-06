@@ -879,6 +879,9 @@ def scene_mood_returns_to_zero(t):
     before = {}
     with t.component("site_ready_mood_returns_to_zero"):
         _site_start(t)
+        # the quicktest's colonists held: marks they painted in the 500-tick settle gave the viewers fresh FineArt and Amused thoughts
+        # after the aging (visit 1 on ArchBig, 2026-12-06: 'aged 0', sum 2.1)
+        _hold_free_painters(t)
         _prep_site(t, 40)
         _wall_run(t, x - 8, z + 1, 17)
         t.bridge_call("jawa/map_commit")
