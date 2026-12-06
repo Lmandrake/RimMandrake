@@ -1,0 +1,2 @@
+When a mod leaves the Maturation Pipeline's advancing rows (his hold, a pause), its per-mod tick state is frozen, not cleared: a clock or counter kept there (owed_since) resumes after the lift with the held hours inside it. Stop such a clock where the mod leaves the rows (maturation_dispatch.bench), or an idle alarm rings on a mod that waited 4 minutes.
+item: OPS_MATURATION_IDLE_ADVANCING_MOD_CBFQ_PJIH
