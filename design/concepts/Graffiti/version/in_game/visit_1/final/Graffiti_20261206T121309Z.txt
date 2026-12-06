@@ -1,0 +1,9 @@
+== scene_fight_giver hold bland=True problems=[]
+  site_ready_fight_giver                        PASS       subjects {'drafted': 'GrfGDr0', 'penned': 'GrfGPe1', 'free': 'GrfGFr0'}, pen (119, 120, 5, 5), painter at (149, 119)
+  giver_free_subject_confronts_painter          FAIL       ExpectationFailed: the free subject's answer: GIVE GrfGFr0 job none target - mark - drafted False area - (want RM_ConfrontPainter against GrfFightP over RM_Graffiti_Mockery)
+  giver_drafted_subject_gets_nothing            UNMEASURED upstream failed -- this chain's state is meaningless
+  control_area_read_skipped_penned_confronts    UNMEASURED upstream failed -- this chain's state is meaningless
+  giver_penned_subject_stays                    UNMEASURED upstream failed -- this chain's state is meaningless
+  giver_bystander_gets_nothing                  UNMEASURED upstream failed -- this chain's state is meaningless
+  control_social_off_free_gets_nothing          UNMEASURED upstream failed -- this chain's state is meaningless
+  free_subject_confronts_painter_over_the_mark  UNMEASURED upstream failed -- this chain's state is meaningless

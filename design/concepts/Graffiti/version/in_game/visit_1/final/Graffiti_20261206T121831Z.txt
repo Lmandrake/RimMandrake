@@ -1,0 +1,19 @@
+== scene_settings_each_switch hold bland=True problems=[]
+  site_ready_settings                           PASS       
+  mark_painted_ideoligions_off                  PASS       {(121, 124): {'def': 'Tag_RollCall', 'craft': 'good', 'by': 'GrfSetA', 'about': 'GrfSetB', 'variant': '1', 'side': '0'}, (129, 124): {'def': 'Tag_RollCall', 'craft': 'normal', 'by': 'GrfSetB', 'about': '-', 'variant': '0', 'side': '0'}}
+  marks_equal_after_reload                      PASS       def, craft, by, about and side equal at [(121, 124), (129, 124)]
+  switch_socialMessagesEnabled_off_stops_it     PASS       messages 0 -> 0 after HELD spawned 3 | faction Lawel-Oink | marksIn 0 | toil LordToil_AssaultColony; EXIT mid 0 | after 3 | eligible 3 | onWall 3 | exterior 3 | outsideOpen True | interiorClosed True | inside 0 | standing 3 | toil LordToil_AssaultColony->LordToil_ExitMap
+  control_socialMessagesEnabled_on_returns_it   PASS       messages 1 -> 2 after HELD spawned 3 | faction Thaamoor People | marksIn 0 | toil LordToil_AssaultColony; EXIT mid 0 | after 3 | eligible 3 | onWall 3 | exterior 3 | outsideOpen True | interiorClosed True | inside 0 | standing 3 | toil LordToil_AssaultColony->LordToil_ExitMap
+  switch_paintingEnabled_off_stops_it           PASS       SPREE started True | pawn Human195 | state RM_GraffitiPaintingSpreeState; READ marks 0 | factionOk 0 | ideoOk 0 | defs  | state RM_GraffitiPaintingSpreeState
+  control_paintingEnabled_on_returns_it         PASS       SPREE started True | pawn Human198 | state RM_GraffitiPaintingSpreeState; READ marks 3 | factionOk 3 | ideoOk 0 | defs RM_Graffiti_Vandal,RM_Graffiti_Tag_A,RM_Graffiti_ThrowUp_Wide | state RM_GraffitiPaintingSpreeState
+  switch_viewerReactionEnabled_off_stops_it     PASS       THOUGHT makerHostile True | worker False | mood False | viewerOn False | ownPlaced True | ownWorker False
+  control_viewerReactionEnabled_on_returns_it   PASS       THOUGHT makerHostile True | worker True | mood True | viewerOn True | ownPlaced True | ownWorker False
+  switch_raidExitTaggingEnabled_off_stops_it    PASS       HELD spawned 3 | faction Thacozoz | marksIn 0 | toil LordToil_AssaultColony; EXIT mid 0 | after 0 | eligible 0 | onWall 0 | exterior 0 | outsideOpen True | interiorClosed True | inside 0 | standing 3 | toil LordToil_AssaultColony->LordToil_ExitMap
+  control_raidExitTaggingEnabled_on_returns_it  PASS       HELD spawned 3 | faction Filth Crew | marksIn 0 | toil LordToil_AssaultColony; EXIT mid 0 | after 3 | eligible 3 | onWall 3 | exterior 3 | outsideOpen True | interiorClosed True | inside 0 | standing 3 | toil LordToil_AssaultColony->LordToil_ExitMap
+  switch_autoCleanProtectionEnabled_off_stops_it PASS       CLEAN unforcedOwn True | unforcedDevotional True | unforcedControl True | forcedOwn True | forcedDevotional True | ordered True
+  control_autoCleanProtectionEnabled_on_returns_it FAIL       ExpectationFailed: RM_GraffitiProof.CleanRead('') answered {'success': True, 'method': 'System.String CleanRead(System.String)', 'result': 'REFUSED a mark vanished during the wait: own False devotional False control True', 'thingArgs': [], 'ticksGame': 19402, 'operation': {'OperationId': 'op_72af004bc96040f49a5ab60853fa6a5e', 'Status': 'Completed', 'Success': True, 'DurationMs': 11}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 19402}}
+  switch_socialEnabled_off_stops_it             UNMEASURED upstream failed -- this chain's state is meaningless
+  control_socialEnabled_on_returns_it           UNMEASURED upstream failed -- this chain's state is meaningless
+  marks_variant_equal_after_reload              UNMEASURED upstream failed -- this chain's state is meaningless
+  switch_breachBiasEnabled_off_stops_it         UNMEASURED upstream failed -- this chain's state is meaningless
+  switch_raider_pressure_off_stops_it           UNMEASURED upstream failed -- this chain's state is meaningless

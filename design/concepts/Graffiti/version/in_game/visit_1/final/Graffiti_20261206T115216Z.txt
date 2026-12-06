@@ -1,0 +1,7 @@
+== scene_mockery hold bland=True problems=[]
+  site_ready_mockery                            PASS       GrfMock of GrfMocked=-66; opinions of GrfMocked {'GrfMock': -66, 'GrfRival': -66, 'GrfPasser': -5, 'GrfPal': 65}
+  control_plain_tag_no_opinion_change           FAIL       ExpectationFailed: a plain tag moved GrfMocked's opinion of its painter off the walls: ['  opinion of GrfMock +4 Paints our sign on the walls (age 600)'] (read [('Tag_RollCall', (122, 125), 'GrfMock', '-', 'None')])
+  mockery_names_its_subject                     UNMEASURED upstream failed -- this chain's state is meaningless
+  subject_hurt_and_thinks_less_of_painter       UNMEASURED upstream failed -- this chain's state is meaningless
+  rival_of_subject_enjoys_it                    UNMEASURED upstream failed -- this chain's state is meaningless
+  control_neutral_viewer_not_amused             UNMEASURED upstream failed -- this chain's state is meaningless

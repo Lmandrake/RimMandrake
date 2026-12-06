@@ -1,0 +1,4 @@
+== scene_marks_survive_reload hold bland=True problems=[]
+  site_ready_marks_survive_reload               FAIL       ExpectationFailed: SITE: the record {'standing': '0', 'factor': '1', 'pressured': 'False', 'returnIn': '-', 'returned': 'False', 'faction': 'Clade of Cuvhooz'}, 1 mark(s) standing: nothing to carry across a reload
+  marks_and_record_equal_after_reload           UNMEASURED upstream failed -- this chain's state is meaningless
+  control_stripped_save_fails_reload_check      UNMEASURED upstream failed -- this chain's state is meaningless

@@ -1,0 +1,6 @@
+== scene_spree_corridor hold bland=True problems=[]
+  site_ready_spree_corridor                     PASS       bare beauty -0.6666667 / control -0.6666667
+  spree_marks_the_corridor                      PASS       3 marks, kinds ['RM_Graffiti_RudeLittleMan', 'RM_Graffiti_Tag_A', 'RM_Graffiti_Tag_B']; beauty -0.6666667 -> -0.8333333
+  skilled_piece_raises_beauty                   PASS       RM_Graffiti_Tag_A at (125, 131); beauty -0.8333333 -> -0.73333335
+  walker_holds_ugly_and_fine_thoughts           PASS       walker thoughts {'RM_Graffiti_UglyMark': -1.0, 'RM_Graffiti_FineArt': 1.0, 'RM_Graffiti_Amused': 0.85}
+  control_no_spree_only_the_piece               FAIL       ExpectationFailed: control corridor: piece ('RM_Graffiti_ThrowUp_B14669', {'def': 'RM_Graffiti_ThrowUp_B', 'x': 125, 'z': 119}), 3 mark(s), beauty -0.6666667 -> -0.13333334

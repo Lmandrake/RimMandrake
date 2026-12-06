@@ -1,0 +1,6 @@
+== scene_ideo_removed_save_reload hold bland=True problems=[]
+  site_ready_ideo_reload                        PASS       {'def': 'Tag_RollCall', 'craft': 'normal', 'by': 'GrfIdeo', 'about': '-', 'variant': '2', 'side': '0'}
+  colony_ideo_removed                           PASS       IDEOLOST Creed of Power removed True marksHolding 1 listed False
+  control_guard_skipped_save_errors             PASS       1 error(s), e.g. Could not resolve reference to object with loadID Ideo_12 of type RimWorld.Ideo. Was it compressed away, destroyed, had no ID number, or not saved/loaded right? curParent=RM_Graffiti_Tag_RollCall9908 
+  save_reloads_zero_graffiti_reference_errors   PASS       
+  control_mark_survives_reload                  PASS       {'def': 'Tag_RollCall', 'craft': 'normal', 'by': 'GrfIdeo', 'about': '-', 'variant': '2', 'side': '0'}

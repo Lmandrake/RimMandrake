@@ -57,8 +57,8 @@ def scene_settings_each_switch(t):
     """sc_settings (stands_alone_settings, inv_settings, inv_standalone): marks painted with ideoligions off keep def, craft, wall side and
     subject across a save and reload; then each switch off stops only its own behaviour and, back on (the control), it returns.
     paintIntervalTicks is a number, not a switch: preflight holds it at its shipped value. breachBiasEnabled's behaviour is
-    read by _breach_pick (RM_GraffitiProof.BreachPick, no raid); the raider-pressure switch is PRESSURE_ITEM's. Restore: the runner destroys the quicktest
-    map; the classic flag is set back."""
+    read by _breach_pick (RM_GraffitiProof.BreachPick, no raid); the raider-pressure switch is PRESSURE_ITEM's. Restore: the runner reuses a Playing map
+    (run each chain fresh: scenes/run_fresh_each.py); the classic flag is set back only when the chain ends cleanly."""
     x, z = t.anchor
     cells = [(x - 4, z - 1), (x + 4, z - 1)]
     before = {}
@@ -172,7 +172,7 @@ def scene_ideo_removed_save_reload(t):
     Find.IdeoManager.Remove), a save reloads with 0 Graffiti reference errors (held walk defect #1) and the mark stands with its def and
     maker. Control, in the same game with no change to the mod: the same world saved with the save guard skipped
     (RM_GraffitiSocialProof.IdeoGuard skip, a test probe) loads WITH a reference error, so the zero of the real save reads a world where
-    the dead reference was there to drop. Restore: the runner destroys the quicktest map; the guard is set back on."""
+    the dead reference was there to drop. Restore: the runner reuses a Playing map (run each chain fresh: scenes/run_fresh_each.py); the guard is set back on."""
     x, z = t.anchor
     cell = (x, z - 1)
     before = {}
@@ -260,7 +260,7 @@ def scene_marks_survive_reload(t):
     stand, and the raider pressure record holds that faction (written by the mod's own refresh); after a save and reload every mark's def,
     craft, maker, subject, variant and wall side are equal and the record still holds the faction with the same standing count. Control:
     the same save with every mark stripped (jawa/destroy_batch Filth on each mark's cell) and reloaded reads every mark missing and the
-    record lifted, so the reload check fails a save without Graffiti's data. Restore: the runner destroys the quicktest map; the scene saves
+    record lifted, so the reload check fails a save without Graffiti's data. Restore: the runner reuses a Playing map (run each chain fresh: scenes/run_fresh_each.py); the scene saves
     are disposable files."""
     x, z = t.anchor
     rows, faction, rec = {}, None, {}
@@ -314,7 +314,7 @@ def scene_breach_pick_read(t):
     BreachBiasHookMod postfixes, is read toward the site's closed room with a warning glyph on its wall away from the straight path
     (RM_GraffitiProof.BreachPick): with the bias on it picks the glyph's wall, with it off the plain pick. Control: the same wall with the
     glyph removed, bias on, gives the plain pick, which rules out the wall chosen for a reason other than the lure. No raid is sent.
-    Restore: the runner destroys the quicktest map; the probe puts the setting back."""
+    Restore: the runner reuses a Playing map (run each chain fresh: scenes/run_fresh_each.py); the probe puts the setting back."""
     with t.component("site_ready_breach_pick_read"):
         _site_start(t)
 

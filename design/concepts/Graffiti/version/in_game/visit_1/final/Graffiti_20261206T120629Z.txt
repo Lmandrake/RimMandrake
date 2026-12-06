@@ -1,0 +1,5 @@
+== scene_exit_tag_held_pawn hold bland=True problems=[]
+  site_ready_exit_tag_held_pawn                 PASS       HELD spawned 3 | faction Alliance of Balgwu | marksIn 0 | toil LordToil_AssaultColony; EXIT mid 0 | after 3 | eligible 3 | onWall 3 | exterior 3 | outsideOpen True | interiorClosed True | inside 0 | standing 3 | toil LordToil_AssaultColony->LordToil_ExitMap; 3 exit tag(s)
+  control_no_tag_before_leaving                 PASS       HELD spawned 3 | faction Alliance of Balgwu | marksIn 0 | toil LordToil_AssaultColony
+  leaving_tags_exterior_walls_only              PASS       EXIT mid 0 | after 3 | eligible 3 | onWall 3 | exterior 3 | outsideOpen True | interiorClosed True | inside 0 | standing 3 | toil LordToil_AssaultColony->LordToil_ExitMap
+  colonists_hold_enemy_claim                    PASS       EnemyClaim stage 1 over 3 tag(s)

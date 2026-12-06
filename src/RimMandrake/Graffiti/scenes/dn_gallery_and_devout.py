@@ -154,7 +154,7 @@ def scene_art_skill(t):
     room's RM_Graffiti_FineArt (positive) (GraffitiSocial.cs:436). A third pair: a skilled feuding painter's mockery of a named colonist; its
     subject holds anger (RM_Graffiti_Humiliated, as in scene_mockery) and beauty (RM_Graffiti_FineArt) together. Control: the same def with
     craft at Normal (spawned with no maker: hasCraft false, Filth_Mark.cs:422) in a second identical pair gives equal Beauty and no
-    skill-signed thought. The raider-pressure settings join the start once PRESSURE_ITEM lands. Restore: the runner destroys the quicktest map."""
+    skill-signed thought. The raider-pressure settings join the start once PRESSURE_ITEM lands. Restore: none here; the runner reuses a Playing map, so run each chain on its own fresh map (scenes/run_fresh_each.py)."""
     x, z = t.anchor
     rooms = {"low": (x - 13, z - 3), "high": (x + 5, z - 3), "ctl_a": (x - 13, z - 14), "ctl_b": (x + 5, z - 14)}
     cells, base, marks = {}, {}, {}
@@ -270,7 +270,7 @@ def scene_wall_loss(t):
     one wall is deconstructed by a colonist (a Deconstruct designation and its ordered job), another destroyed by damage (jawa/damage Bomb),
     and each mark is gone the tick its wall goes (WallLossPatch prefixes Building.DeSpawn: WallLossPatch.cs:14). Every read pairs the wall
     and its mark between two ticks, so a read with the wall gone and the mark standing, or the mark gone under a standing wall, fails.
-    Control: the untouched neighbour's mark stays (rules out a sweep removing every mark). Restore: the runner destroys the quicktest map."""
+    Control: the untouched neighbour's mark stays (rules out a sweep removing every mark). Restore: none here; the runner reuses a Playing map, so run each chain on its own fresh map (scenes/run_fresh_each.py)."""
     x, z = t.anchor
     painter = "GrfWallLoss"
     cells = {"deconstruct": (x - 4, z), "destroy": (x, z), "neighbour": (x + 4, z)}   # floor cells; each one's wall is the cell north

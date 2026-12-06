@@ -1,0 +1,4 @@
+== scene_breach_pick_read hold bland=True problems=[]
+  site_ready_breach_pick_read                   PASS       
+  bias_on_picks_glyph_wall_off_plain            FAIL       ExpectationFailed: breach bias on, the pick is not the glyph's wall: BREACH on (123, 0, 125) off (125, 0, 125) glyphWall (117, 0, 125) glyphMark (117, 0, 126) setting True
+  control_no_glyph_plain_pick                   UNMEASURED upstream failed -- this chain's state is meaningless

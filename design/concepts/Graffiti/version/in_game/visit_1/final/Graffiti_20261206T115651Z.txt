@@ -1,0 +1,12 @@
+== scene_answer_wall hold bland=True problems=[]
+  site_ready_answer_wall                        PASS       
+  pick_scrub_staged                             PASS       tries (nick, pick): [('GrfAnsSc0', 'Scrub')]
+  scrub_job_completes                           PASS       4003 GrfAnsSc0 scrubbed away GrfAnsP's mark. @(101, 0, 105) after 500 ticks; because ('Mockery', (101, 105), 'GrfAnsP', 'GrfAnsSc0', 'Humiliated') -> 3223 GrfAnsSc0 means to Scrub against GrfAnsP
+  pick_deface_staged                            PASS       tries (nick, pick): [('GrfAnsDe0', 'Scrub'), ('GrfAnsDe1', 'Confront'), ('GrfAnsDe2', 'Scrub'), ('GrfAnsDe3', 'Confront'), ('GrfAnsDe4', 'Scrub'), ('GrfAnsDe5', 'Deface')]
+  deface_job_completes                          PASS       15998 GrfAnsDe5 crossed out GrfAnsP's mark. @(111, 0, 115) after 2500 ticks; because ('Mockery', (111, 115), 'GrfAnsP', 'GrfAnsDe5', 'Humiliated') -> 13604 GrfAnsDe5 means to Deface against GrfAnsP
+  pick_reply_staged                             PASS       tries (nick, pick): [('GrfAnsRe0', 'Reply')]
+  reply_job_completes                           PASS       (102, 0, 125) Mockery craft good beauty 3 by GrfAnsRe0 about GrfAnsP LASTWORD variant 0 side 0 room beauty outdoors after 1500 ticks; because ('Mockery', (101, 125), 'GrfAnsP', 'GrfAnsRe0', 'Humiliated') -> 17566 GrfAnsRe0 means to Reply against GrfAnsP
+  pick_confront_staged                          PASS       tries (nick, pick): [('GrfAnsCo0', 'Scrub'), ('GrfAnsCo1', 'Confront')]
+  confront_job_completes                        PASS       22601 GrfAnsCo1 confronts GrfAnsP: fight chance 0.00 -> words after 500 ticks; because ('Mockery', (103, 135), 'GrfAnsP', 'GrfAnsCo1', 'Humiliated') -> 22085 GrfAnsCo1 means to Confront against GrfAnsP
+  painted_out_ends_in_confrontation             FAIL       ExpectationFailed: SITE: held pawns not on their spots after an order again: ['GrfAnsP for (121,148) at (107,149)']
+  control_unoffending_mark_no_answer            UNMEASURED upstream failed -- this chain's state is meaningless

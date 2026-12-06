@@ -1,0 +1,5 @@
+== scene_raid_retaken hold bland=True problems=[]
+  site_ready_raid_retaken                       PASS       HELD spawned 4 | faction Kisbeddus | marksIn 0 | toil LordToil_AssaultColony; EXIT mid 0 | after 4 | eligible 4 | onWall 4 | exterior 4 | outsideOpen True | interiorClosed True | inside 0 | standing 4 | toil LordToil_AssaultColony->LordToil_ExitMap; 4 exit tag(s)
+  enemy_claim_falls_with_scrubs                 FAIL       ExpectationFailed: mark RM_Graffiti_Stencil_Crown18570 (RM_Graffiti_Stencil_Crown at 120,118) still stands 6000 ticks after its Scrub designation
+  control_one_mark_keeps_claim                  UNMEASURED upstream failed -- this chain's state is meaningless
+  enemy_claim_ends_with_last_mark               UNMEASURED upstream failed -- this chain's state is meaningless

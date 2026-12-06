@@ -1,0 +1,10 @@
+== scene_reread_clock hold bland=True problems=[]
+  site_ready_reread_clock                       PASS       
+  first_read_in_sight                           FAIL       ExpectationFailed: the walker in sight of both marks for 6000 ticks: reads []
+  no_reread_same_day                            UNMEASURED upstream failed -- this chain's state is meaningless
+  reread_once_a_day_on                          UNMEASURED upstream failed -- this chain's state is meaningless
+  control_unaged_mark_not_reread                UNMEASURED upstream failed -- this chain's state is meaningless
+  opinion_changes_once                          UNMEASURED upstream failed -- this chain's state is meaningless
+  in_sight_viewer_gains_thought                 UNMEASURED upstream failed -- this chain's state is meaningless
+  same_room_viewer_gains_thought                UNMEASURED upstream failed -- this chain's state is meaningless
+  control_walled_viewer_no_thought              UNMEASURED upstream failed -- this chain's state is meaningless

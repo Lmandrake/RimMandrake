@@ -1,0 +1,6 @@
+== scene_tribute_memorial hold bland=True problems=[]
+  site_ready_tribute_memorial                   PASS       mourns {'GrfMourn': 'GrfGone', 'GrfNoGrief': '-', 'GrfPartner': '-'}; GrfPartner and GrfLoved lovers=True opinion 30/30; rival opinion -66
+  run_until_memorial_and_tribute                PASS       after 9000 ticks: memorial 9780 GrfMourn painted Memorial@(114, 0, 125) (poor) about GrfGone; tribute 9824 GrfPartner painted Tribute@(134, 0, 125) (normal) about GrfLoved
+  memorial_eases_its_painters_grief             PASS       9780 GrfMourn painted Memorial@(114, 0, 125) (poor) about GrfGone; GriefEased +3.1
+  tribute_warms_subject_and_rival_scoffs        PASS       GrfLoved Honored +3.0; GrfSpite Scoffs   opinion of GrfPartner -6 Paints tributes to someone I can't stand (age 2100)
+  control_no_dead_friend_no_memorial            FAIL       ExpectationFailed: SITE: GrfNoGrief painted nothing in the window, so its not painting a memorial rules nothing out

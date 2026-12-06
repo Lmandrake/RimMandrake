@@ -72,7 +72,7 @@ suite.toggles = list(SUITE_TOGGLES)
 def scene_raid_retaken(t):
     """sc_raid_retaken (raid_mark_troubles): scrubbing a raid's exit tags one by one walks RM_Graffiti_EnemyClaim's stage down with the
     count, WorkGiver_ScrubGraffitiDesignated does each scrub, and the thought ends with the last mark. Control: one mark left standing for a
-    day keeps the thought (it does not time out). Restore: the runner destroys the quicktest map; nothing persistent changed.
+    day keeps the thought (it does not time out). Restore: the runner reuses a Playing map (run each chain fresh: scenes/run_fresh_each.py); nothing persistent changed.
     The raider-pressure settings of the start are PRESSURE_ITEM's; until it lands they are not part of this site."""
     order, steps, seen = [], [], set()
     with t.component("site_ready_raid_retaken"):
@@ -128,8 +128,8 @@ def scene_raid_retaken(t):
 def scene_weathered_raid_mark(t):
     """sc_weathered_raid_mark (weathering_bounds_marks, raid_mark_troubles): a raid's unroofed exit mark weathers away while its same-age
     roofed twin stands, so EnemyClaim stays; aged past its own life the roofed one goes too and EnemyClaim ends (and A's raider pressure
-    lifts, once PRESSURE_ITEM lands). Control: the roofed twin at the first age still stands. Restore: the runner destroys the quicktest
-    map. The scene asks the twin to read faded at the first age; the kernel does not promise it (open/roofed life is 0.3..0.83 for one form
+    lifts, once PRESSURE_ITEM lands). Control: the roofed twin at the first age still stands. Restore: the runner reuses a Playing map
+    (run each chain fresh: scenes/run_fresh_each.py). The scene asks the twin to read faded at the first age; the kernel does not promise it (open/roofed life is 0.3..0.83 for one form
     and craft, RM_GraffitiKernel.cs:1208, and fading starts at 0.6), so its weather step is recorded, not judged."""
     tags, twin = {}, None
     with t.component("site_ready_weathered_raid_mark"):
@@ -195,7 +195,7 @@ def scene_visitors(t):
     """sc_visitors (visitors): an insult to the trader faction on a wall its caravan passes: the caravan walks past it many times and the
     faction's goodwill moves once for the visit, by the insult's -12, never past VisitLossCap. Control: an insult to another faction on the
     same wall moves that faction nothing and the trader's read of it is 'none of theirs, goodwill 0' (GraffitiSocial.cs:639). Restore: the
-    runner destroys the quicktest map. The caravan's pawns are declared to the stranger detector (they are the scene's visitors)."""
+    runner reuses a Playing map (run each chain fresh: scenes/run_fresh_each.py). The caravan's pawns are declared to the stranger detector (they are the scene's visitors)."""
     x, z = t.anchor
     painter = "GrfInsult"
     ours_at, other_at = (x - 3, z), (x + 3, z)
@@ -321,7 +321,7 @@ def scene_exit_tag_held_pawn(t):
     outside the site's closed, roofed room, are given their lord's leaving toil (RM_GraffitiProof.HeldExit; no raid is sent, nobody fights);
     the mod's exit tagger leaves raid-eligible tags on the room's exterior wall faces, none inside, each made by a pawn of that faction, and
     the colonists then hold RM_Graffiti_EnemyClaim. Control: before the leaving toil the held pawns have painted nothing (marksIn 0), which
-    rules out tags painted on the way in or by colonists. Restore: the runner destroys the quicktest map."""
+    rules out tags painted on the way in or by colonists. Restore: none here; the runner reuses a Playing map, so run each chain on its own fresh map (scenes/run_fresh_each.py)."""
     lines = {}
     with t.component("site_ready_exit_tag_held_pawn"):
         faction, tags, tw = _held_exit(t, "site_ready_exit_tag_held_pawn", n=3)
@@ -363,7 +363,7 @@ def scene_pressure_points_read(t):
     lift it with one message and A matches B. A claim begun in larger mode and switched to sooner mode mid-claim returns no earlier than the
     switch plus the delay (SoonerBaseDays / factor, the kernel's PressureReturnTicks). In sooner mode A's size stays vanilla and its return
     comes within the delay. Control: the pressure switch off, A's tags give no letter and vanilla points, which rules out raid size varying
-    from storyteller noise. No raid is sent. Restore: the runner destroys the quicktest map; the three settings are put back."""
+    from storyteller noise. No raid is sent. Restore: the runner reuses a Playing map (run each chain fresh: scenes/run_fresh_each.py); the three settings are put back."""
     seen, start = set(), {}
 
     def letters():
@@ -480,7 +480,7 @@ def scene_visit_orders(t):
     colony corridor, the two visit hooks run in both orders: a held exit (no raid) then the trader's visit, and, the checkpoint reloaded,
     the visit then the held exit. Each order charges the insult once and both move the trader's goodwill by the same amount. Control: from
     the same checkpoint with the insult scrubbed, a visit moves the trader's goodwill by 0, which rules out goodwill moving for another reason
-    during the visit. Restore: the runner destroys the quicktest map; the scene save is a disposable file."""
+    during the visit. Restore: the runner reuses a Playing map (run each chain fresh: scenes/run_fresh_each.py); the scene save is a disposable file."""
     trader, runs, insult = None, {}, None
     with t.component("site_ready_visit_orders"):
         _site_start(t)

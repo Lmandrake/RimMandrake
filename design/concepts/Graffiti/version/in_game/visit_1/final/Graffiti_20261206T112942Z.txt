@@ -1,0 +1,4 @@
+== spree_variety hold bland=True problems=[]
+  site_ready_spree_variety                      PASS       
+  variety_judge_names_kinds                     PASS       15 marks; def/variant read by the script (no bar reads a count): {'RM_Graffiti_ThrowUp_B/1': 2, 'RM_Graffiti_Mockery/2': 1, 'RM_Graffiti_Tag_B/1': 1, 'RM_Graffiti_RudeLittleMan/3': 1, 'RM_Graffiti_WarningGlyph/2': 1, 'RM_Graffiti_ThrowUp_B/0': 3, 'RM_Graffiti_Tag_C/0': 1, 'RM_Graffiti_RudeLittleMan/0': 1, 'RM_Graffiti_Tag_C/1': 2, 'RM_Graffiti_Glyph_Loyalist/0': 1, 'RM_Graffiti_ThrowUp_Wide/1': 1}
+  control_recolour_set_judged_one               PASS       RECOLOUR def RM_Graffiti_Stencil_Gear n 6 variant 0 pigments 0,1,2,4,7,0

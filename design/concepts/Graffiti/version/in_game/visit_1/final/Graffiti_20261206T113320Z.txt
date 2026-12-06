@@ -1,0 +1,7 @@
+== scene_own_fun hold bland=True problems=[]
+  site_ready_own_fun                            PASS       joy GrfFun=0.20 GrfIdle=0.90, urge ['1.32', '1.32']
+  own_fun_runs                                  PASS       seen on RM_PaintGraffitiJob (ticks, joy): {'GrfFun': (2000, 0.19), 'GrfIdle': (2000, 0.92)} after 6000 ticks
+  joy_paint_job_runs_and_joy_rises              PASS       joy 0.19 -> 0.78; (125, 0, 125) Piece craft normal beauty 0 by GrfFun about - variant 3 side 0 room beauty outdoors
+  maker_thought_appears                         PASS       RM_Graffiti_LeftMyMark +1.0
+  idle_hand_tags_the_wall                       PASS       GrfIdle at joy 0.92: (127, 0, 125) Mockery craft poor beauty -2 by GrfIdle about Huai variant 2 side 0 room beauty outdoors
+  control_painting_off_no_paint                 FAIL       ExpectationFailed: painting off: on RM_PaintGraffitiJob [], marks {'GrfFun': 3, 'GrfIdle': 1} -> {'GrfFun': 4, 'GrfIdle': 1}, joy giver offers {'null'}

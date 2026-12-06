@@ -79,7 +79,7 @@ suite.toggles = list(SUITE_TOGGLES)
 def scene_mockery(t):
     """sc_mockery (mockery): a feuding colonist paints a mockery of the other; its subject is hurt (Humiliated) and thinks less of the painter
     (PaintedMe), a rival of the subject enjoys it, the mark's subject is the target, and a neutral viewer holds no amused thought. Control: a
-    plain tag by the same painter, read by the same subject first, moves no opinion off the walls. Restore: the runner destroys the quicktest map.
+    plain tag by the same painter, read by the same subject first, moves no opinion off the walls. Restore: none here; the runner reuses a Playing map, so run each chain on its own fresh map (scenes/run_fresh_each.py).
     The scene's 'amused' for a mockery is the kernel's Gleeful (RM_Graffiti_EnjoyedIt): ReactionOf gives a mockery's reader with opinion of the
     subject <= -15 Gleeful (RM_GraffitiKernel.cs:801); RM_Graffiti_Amused is a Jest's. The rest 'walk past' as viewers held in sight."""
     x, z = t.anchor
@@ -171,7 +171,7 @@ def scene_tribute_memorial(t):
     (RM_Graffiti_GriefEased, GraffitiSocial.cs:803); a colonist's partner paints it a tribute, which warms it (Honored) while its rival scoffs
     (HonoredMyEnemy: ReactionOf gives a tribute's reader with opinion of the subject <= -30 Scoffs, RM_GraffitiKernel.cs:801; Jealous is the
     maker's own lover's, and here that lover is the subject). Control: a colonist with no dead friend, painting through the same days, never
-    paints a memorial. Restore: the runner destroys the quicktest map. The memorial is the hand's own choice (SocialMark, GraffitiSocial.cs:658);
+    paints a memorial. Restore: none here; the runner reuses a Playing map, so run each chain on its own fresh map (scenes/run_fresh_each.py). The memorial is the hand's own choice (SocialMark, GraffitiSocial.cs:658);
     a tribute not chosen in the window is ordered, and that is recorded: what is judged of it is how it is read."""
     x, z = t.anchor
     mourner, dead, partner, beloved, rival, plain = "GrfMourn", "GrfGone", "GrfPartner", "GrfLoved", "GrfSpite", "GrfNoGrief"
@@ -275,7 +275,7 @@ def scene_answer_wall(t):
     leaves the mark gone, the deface leaves it crossed out, the reply leaves the subject's mark beside it, the confront ends in a confrontation
     subject against painter. The painted-out case: the painter's spree goes over a hot colonist's tags (unordered, so Notify_WentOver gives a
     grudge, GraffitiSocial.cs:860) and that ends in a confrontation too. Control: a plain tag nobody minds gets no answer job and stands.
-    Restore: the runner destroys the quicktest map."""
+    Restore: none here; the runner reuses a Playing map, so run each chain on its own fresh map (scenes/run_fresh_each.py)."""
     x, z = t.anchor
     painter, friend, tagger = "GrfAnsP", "GrfAnsPal", "GrfAnsTag"
     rows = {"Scrub": z - 19, "Deface": z - 9, "Reply": z + 1, "Confront": z + 11}
@@ -400,7 +400,7 @@ def scene_temperament(t):
     """sc_temperament (temperament, inv_temperament): four viewers before a good and a bad mark. The psychopath feels nothing; the sensitive
     (Nerves -2, volatile: GraffitiTemperament rows bad/good/craft 1.5) takes both larger; the clean freak (Neurotic 2: neat 2) gets the Mess
     debuff and, its mood lowered past the minor threshold, the compulsive cleaning break scrubs a mark. Control: the ordinary viewer's
-    offsets equal the def values. Restore: the runner destroys the quicktest map. "Sensitive" and "clean freak" are the personality pass's
+    offsets equal the def values. Restore: none here; the runner reuses a Playing map, so run each chain on its own fresh map (scenes/run_fresh_each.py). "Sensitive" and "clean freak" are the personality pass's
     vanilla anchors (design/RimMandrake/graffiti_personality_pass_2026-11-07.md:13)."""
     x, z = t.anchor
     cast = {"GrfPlain": "Industriousness:1", "GrfPsycho": "Psychopath", "GrfSens": "Nerves:-2", "GrfNeat": "Neurotic:2"}
@@ -538,7 +538,7 @@ def scene_fight_giver(t):
     naming the mark as the reason, and every confrontation subject against painter. Controls: with the giver's allowed-area read skipped
     (RM_GraffitiSocialProof.AreaRead skip, a test probe) the penned subject gets the confrontation, so the pen is what stops it; with the
     social layer off the free subject gets nothing. No days of play: the giver's answer is read, not waited for. Restore: the runner
-    destroys the quicktest map; socialEnabled and the area read are put back here."""
+    reuses a Playing map (run each chain fresh: scenes/run_fresh_each.py); socialEnabled and the area read are put back here."""
     x, z = t.anchor
     painter, bystander = "GrfFightP", "GrfFightBy"
     acc, subs, marks = [], {}, {}
@@ -653,7 +653,7 @@ def scene_reread_clock(t):
     clock of the memory) and the walker rereads it exactly once, and its opinion off the mark is made once and never renewed. Controls: the
     plain mark, its memory not aged, is not reread (the day is the mark's own clock); a viewer who sees the mockery across the open yard and
     one shut in a room with its own mark each read theirs; a viewer behind the route wall, within sight radius, reads nothing. No days of
-    play. Restore: the runner destroys the quicktest map."""
+    play. Restore: none here; the runner reuses a Playing map, so run each chain on its own fresh map (scenes/run_fresh_each.py)."""
     x, z = t.anchor
     walker, painter, subject = "GrfWalk", "GrfBrush", "GrfButt"
     yard, roomed, walled = "GrfYard", "GrfRoom", "GrfWall"
@@ -785,7 +785,7 @@ def scene_mood_returns_to_zero(t):
     a mockery, a plain mark and an art mark once; the marks are scrubbed and every Graffiti thought is aged past its end
     (RM_GraffitiSocialProof.AgeThoughts); each viewer's summed Graffiti mood then reads 0 with no Graffiti thought left. Control: a viewer
     shown a new mark every hour for three hours (its thoughts aged the same hour by hour) does not read 0, so the reader is not blind to
-    thoughts. No weeks of play: the thought's own clock is aged. Restore: the runner destroys the quicktest map."""
+    thoughts. No weeks of play: the thought's own clock is aged. Restore: none here; the runner reuses a Playing map, so run each chain on its own fresh map (scenes/run_fresh_each.py)."""
     x, z = t.anchor
     painter, subject = "GrfMoodP", "GrfMoodS"
     cast = {"GrfMPlain": PLAIN, "GrfMPsycho": "Psychopath", "GrfMSens": "Nerves:-2", "GrfMNeat": "Neurotic:2", "GrfMHot": HOT,

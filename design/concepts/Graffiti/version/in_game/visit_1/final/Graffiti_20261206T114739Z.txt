@@ -1,0 +1,5 @@
+== scene_wall_loss hold bland=True problems=[]
+  site_ready_wall_loss                          PASS       marks {'deconstruct': 'RM_Graffiti_Stencil_Gear20912', 'destroy': 'RM_Graffiti_Stencil_Gear20913', 'neighbour': 'RM_Graffiti_Stencil_Gear20914'}
+  deconstructed_wall_takes_its_mark             PASS       wall (121, 126) deconstructed by +600 ticks; its mark went with it
+  destroyed_wall_takes_its_mark                 PASS       wall (125, 126) destroyed; its mark gone the same tick
+  control_untouched_neighbour_keeps_its_mark    PASS       neighbour mark RM_Graffiti_Stencil_Gear20914 stands under its wall (129, 126)
