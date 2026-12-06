@@ -550,6 +550,17 @@ def scene_temperament(t):
         t.bridge_call("jawa/paint_area", area="home", ops="%d,%d,17,8" % (x - 8, z - 6), value=True)   # the cleaning break's reach
         for nick, traits in sorted(cast.items()):
             got, tr = _cast(t, "Recruit", "%s/%s/" % (nick, traits))
+            # Visit 2 on ArchBig, 2026-12-06: two casts running drew GrfNeat a backstory that rules Cleaning out ('BREAK GrfNeat can False
+            # neat 2 cleaning False'); the break's own gate is rightly closed to a pawn who cannot clean, and the scene read FAIL. The clean
+            # freak is cast again (the incapable one vanished, no death) until it can clean; a cast that never can is no valid opportunity.
+            for _ in range(6 if nick == "GrfNeat" else 0):
+                if not t._guard() or _word(_probe_line(t, SOCIAL_PROOF, "BreakCanOccur", nick, "BREAK"), "cleaning") == "True":
+                    break
+                t.bridge_call("jawa/pawn_force_incapacitate", pawn=_id_of(t, nick), action="vanish")
+                got, tr = _cast(t, "Recruit", "%s/%s/" % (nick, traits))
+            if t._guard() and nick == "GrfNeat" and _word(_probe_line(t, SOCIAL_PROOF, "BreakCanOccur", nick, "BREAK"), "cleaning") != "True":
+                raise ExpectationFailed("SITE: seven casts of the clean freak GrfNeat could not clean (their backstories rule Cleaning out): "
+                                        "the cleaning break's gate is rightly closed, so this site gives no valid opportunity")
             if t._guard() and tr != [traits.replace(":0", "")]:
                 raise ExpectationFailed("%s cast as %s, the game reads its traits %s" % (nick, traits, tr))
             tm = _temper(t, nick)

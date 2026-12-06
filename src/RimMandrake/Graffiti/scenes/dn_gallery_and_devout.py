@@ -14,6 +14,7 @@ if _GRAFFITI not in sys.path:
 
 from modcheck import Suite  # noqa: E402
 from validation import (  # noqa: E402
+    _hold_free_painters,
     _order_walk,
     ART_DEF,
     CRAFTS,
@@ -246,6 +247,10 @@ def scene_art_skill(t):
 
     with t.component("control_normal_craft_equal_beauty_no_thought"):
         if t._guard():
+            # Visit 2 on ArchBig, 2026-12-06: during the 2500-tick wait a free quicktest colonist (Papanov) joy-painted a Paste_Wanted inside
+            # control room B, and the 'identical rooms' read Beauty -0.97 vs -0.89. Every free colonist is held (drafted: no joy or idle
+            # paint); a drafted viewer still reads marks, so the no-thought clause keeps its meaning.
+            _hold_free_painters(t)
             for key in ("ctl_a", "ctl_b"):
                 fx, fz = cells[key][1]
                 t.bridge_call("jawa/spawn_batch", ops="%s:%d,%d" % (ART_DEF, fx, fz))
