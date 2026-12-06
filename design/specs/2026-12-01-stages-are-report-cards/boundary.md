@@ -247,6 +247,14 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   A segment of a live run that ends (a reload, or the end and restart of the run) with the same open set of line
   items as it started gets the stop order and one NEEDS CONDUCTOR line, by the test that judges an ended run today
   (`progressed`); a segment that closed a line item gets neither.
+- **a-segment-that-crosses-stages-or-acts-is-not-a-rename.**
+  `progressed` compares `offline_build` refused-bar lists only; `open_set`'s synthetic `<stage>:<decision>:<exit>`
+  fallback outside `offline_build` is never judged as a renamed bar. A segment that moves to another stage (including
+  crossing from `offline_build` into `blind_challenge`, even from an older watch record without `seg_stage`) gets no
+  stop order. A segment that stays in a stage with no bar list gets no stop order when it recorded an act since the
+  segment started or its exit word changed, and gets the stop order when it recorded no act and its exit word stayed
+  the same. An unreadable stage or unreadable `offline_build` refused-bar list never stops. (Replay: WreckedMachines
+  builder `rm-detached-bench-rimmandrake-autobuild-wreckedmachines-on-1796536771`, act `ct_000710`, 2026-12-06.)
 - **a-look-rides-on-its-run's-slot.**
   With every run slot held by a builder run that waits for a look, each look still starts while the machine's load
   is under its line; over the line the look waits and says so.

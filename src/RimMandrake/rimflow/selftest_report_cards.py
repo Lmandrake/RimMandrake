@@ -753,6 +753,99 @@ def t_a_segment_is_judged_as_a_run_is_today():
               "(%s; %s; scopes=%s)" % (fx.orders, fx2.orders, scopes_seen))
 
 
+def t_a_segment_that_crosses_stages_or_acts_is_not_a_rename():
+    """Replay of WreckedMachines builder rm-detached-bench-rimmandrake-autobuild-wreckedmachines-on-1796536771
+    (ct_000710, 2026-12-06 5:21 AM PST): segment 1 started in offline_build with refused_ids=['mod_built'], landed
+    commits and acts, completed the Offline build card, advanced to blind_challenge, and reloaded into segment 2 while
+    blind look 4 was live (refused_ids=None, so open_set fell back to ['blind_challenge:live:absent']). That synthetic
+    stage key is not a renamed bar."""
+    u = "rm-b1"
+    s1, s2, s3 = "de658a69-c2b3-4b99-bf14-041288cb9c16", "9fed51f0-bbff-400f-9377-1f36519f6f5c", "s3-seg"
+    fp = {"levels_of_function": "aaa", "study_opens_research": "bbb"}
+    row_s1 = [{"mod": MOD, "stage": "offline_build", "decision": "live", "refused_ids": ["mod_built"], "bar_fp": fp}]
+    row_bc_live = [{"mod": MOD, "stage": "blind_challenge", "decision": "live", "exit": "absent",
+                    "refused_ids": None, "bar_fp": None}]
+    row_bc_load = [{"mod": MOD, "stage": "blind_challenge", "decision": "load_wait", "exit": "absent",
+                    "refused_ids": None, "bar_fp": None}]
+    row_bc_refused = [{"mod": MOD, "stage": "blind_challenge", "decision": "exit_not_met", "exit": "not_met",
+                       "refused_ids": None, "bar_fp": None}]
+    # 1. Exact two-segment replay: offline_build (mod_built) -> blind_challenge (live:absent) with recorded acts.
+    st = {"mods": {MOD: {}}}
+    fx = Fx(acts_of={u: [NOW - 10]}, session_of={u: s1})
+    observe(st, live_facts(), row_s1, fx, NOW)
+    fx.acts_of[u] = [NOW - 10, NOW + 600, NOW + 1800, NOW + 3600]
+    fx.session_of[u] = s2
+    _l, rd_cross = observe(st, live_facts(stage="blind_challenge"), row_bc_live, fx, NOW + 4000)
+    cross_ok = not fx.orders and not rd_cross["needs_conductor"]
+
+    # 2. Legacy watch record on disk (no seg_stage / seg_at) crossing offline_build -> blind_challenge: no stop.
+    st_leg = {"mods": {MOD: {}}, "cards": {"watch": {u: {
+        "seg_open": ["mod_built"], "seg_fp": fp, "session": s1, "hour": {"at": NOW, "open": ["mod_built"]}}}}}
+    fx_leg = Fx(acts_of={u: [NOW + 600]}, session_of={u: s2})
+    _l, rd_leg = observe(st_leg, live_facts(stage="blind_challenge"), row_bc_live, fx_leg, NOW + 4000)
+    legacy_ok = not fx_leg.orders and not rd_leg["needs_conductor"]
+
+    # 3a. Reload within blind_challenge with a recorded act (same synthetic key): no stop.
+    fx.acts_of[u].append(NOW + 4500)
+    fx.session_of[u] = s3
+    _l, rd_acted = observe(st, live_facts(stage="blind_challenge"), row_bc_live, fx, NOW + 5000)
+    acted_ok = not fx.orders and not rd_acted["needs_conductor"]
+
+    # 3b. Reload within blind_challenge with NO act, but exit state changed (absent -> not_met): no stop.
+    fx.session_of[u] = "s4-seg"
+    _l, rd_exit = observe(st, live_facts(stage="blind_challenge"), row_bc_refused, fx, NOW + 5500)
+    exit_ok = not fx.orders and not rd_exit["needs_conductor"]
+
+    # 3c. Reload within blind_challenge with NO act and unchanged exit (live:absent -> load_wait:absent): STOP.
+    st_idle = {"mods": {MOD: {}}}
+    fx_idle = Fx(acts_of={u: [NOW - 10]}, session_of={u: s1})
+    observe(st_idle, live_facts(stage="blind_challenge"), row_bc_live, fx_idle, NOW)
+    fx_idle.session_of[u] = s2
+    _l, rd_idle = observe(st_idle, live_facts(stage="blind_challenge"), row_bc_load, fx_idle, NOW + 60)
+    idle_stop_ok = (len(fx_idle.orders) == 1 and len(rd_idle["needs_conductor"]) == 1
+                    and "no act recorded" in fx_idle.orders[0][1])
+
+    # 4a. Control: a real bar rename inside offline_build still stops as a rename.
+    st_ren = {"mods": {MOD: {}}}
+    fx_ren = Fx(acts_of={u: [NOW - 10]}, session_of={u: s1})
+    observe(st_ren, live_facts(), [{"mod": MOD, "stage": "offline_build", "refused_ids": ["B1", "B2"],
+                                    "bar_fp": {"B1": "x", "B2": "y"}}], fx_ren, NOW)
+    fx_ren.session_of[u] = s2
+    observe(st_ren, live_facts(), [{"mod": MOD, "stage": "offline_build", "refused_ids": ["B_RENAMED", "B2"],
+                                    "bar_fp": {"B_RENAMED": "x", "B2": "y"}}], fx_ren, NOW + 60)
+    rename_still_stops = len(fx_ren.orders) == 1 and "rename is not progress" in fx_ren.orders[0][1]
+
+    # 4b. Unreadable stage or unreadable offline_build refused_ids never stops; road back in_game -> offline_build never stops.
+    st_unr = {"mods": {MOD: {}}}
+    fx_unr = Fx(acts_of={u: [NOW - 10]}, session_of={u: s1})
+    observe(st_unr, live_facts(), row_s1, fx_unr, NOW)
+    fx_unr.session_of[u] = s2
+    observe(st_unr, live_facts(), [{"mod": MOD, "stage": "offline_build", "decision": "blind",
+                                    "refused_ids": None}], fx_unr, NOW + 60)
+    st_unm = {"mods": {MOD: {}}}
+    fx_unm = Fx(acts_of={u: [NOW - 10]}, session_of={u: s1})
+    observe(st_unm, live_facts(), row_s1, fx_unm, NOW)
+    fx_unm.session_of[u] = s2
+    observe(st_unm, live_facts(), [{"mod": MOD, "stage": "UNMEASURED", "decision": "blind",
+                                    "refused_ids": None}], fx_unm, NOW + 60)
+    st_back = {"mods": {MOD: {}}}
+    fx_back = Fx(acts_of={u: [NOW - 10]}, session_of={u: s1})
+    observe(st_back, live_facts(stage="in_game"), [{"mod": MOD, "stage": "in_game", "decision": "live",
+                                                    "exit": "not_met", "refused_ids": None}], fx_back, NOW)
+    fx_back.session_of[u] = s2
+    observe(st_back, live_facts(), row_s1, fx_back, NOW + 60)
+    safe_ok = not fx_unr.orders and not fx_unm.orders and not fx_back.orders
+
+    return ok(cross_ok and legacy_ok and acted_ok and exit_ok and idle_stop_ok and rename_still_stops and safe_ok,
+              "a-segment-that-crosses-stages-or-acts-is-not-a-rename: crossing offline_build -> blind_challenge "
+              "(WreckedMachines ct_000710 replay), legacy watch upgrade, acting or exit change in a later stage, "
+              "unreadable readings and road-back transitions do not stop; an idle reload in a later stage and a "
+              "real bar rename in offline_build still stop (cross=%s orders=%s; legacy=%s; acted=%s; exit=%s; "
+              "idle=%s %s; rename=%s %s; safe=%s)" % (
+                  cross_ok, fx.orders, legacy_ok, acted_ok, exit_ok, idle_stop_ok, fx_idle.orders,
+                  rename_still_stops, fx_ren.orders, safe_ok))
+
+
 def _placed_live_facts(**kw):
     """The facts of the real chain: maturation_now.runs_for_mods places a hand-launched repair run (no RM_CONTROL_MOD;
     its item id names the mod) and a pipeline builder run (RM_CONTROL_MOD), and maturation_dispatch.live_unit_facts
@@ -3856,6 +3949,7 @@ def main(argv=None):
              t_the_rows_of_a_killed_run_stand,
              t_a_live_run_is_read_each_hour_and_not_ended,
              t_a_segment_is_judged_as_a_run_is_today,
+             t_a_segment_that_crosses_stages_or_acts_is_not_a_rename,
              t_a_mod_stop_reaches_only_a_run_that_works_the_mod,
              t_a_design_pass_on_his_hold_leaves_a_text_run_alone,
              t_the_room_holds_only_its_allowed_list,

@@ -61,6 +61,8 @@ COMPLETE, OPEN, CNL = "complete", "open", "COULD NOT LOOK"
 PROGRAM = "program"
 CARDS_KEY = "cards"         # the stage record's field: {card: completion}
 CARDS = ("offline_build", "blind_challenge", "in_game", "pre_human")      # every card before his walk, in order
+STAGE_ORDER = ("intake", "designer", "preflight") + CARDS + ("his_walk", "passed")
+_STAGE_RANK = {s: i for i, s in enumerate(STAGE_ORDER)}
 CARD_NAME = {"offline_build": "Offline build", "blind_challenge": "Blind challenge",
              "in_game": "In-game acceptance", "pre_human": "Walk brief"}
 NEXT = {"offline_build": "blind_challenge", "blind_challenge": "in_game", "in_game": "pre_human",
@@ -582,13 +584,61 @@ def hour_reading(w, open_now, acts, now):
     return line, {"at": now, "open": list(open_now)}
 
 
+def _fallback_parts(items):
+    """-> (stage, decision, exit_word) if `items` is open_set()'s synthetic '<stage>:<decision>:<exit>' fallback,
+    else None."""
+    if isinstance(items, (list, tuple)) and len(items) == 1 and isinstance(items[0], str):
+        parts = items[0].split(":", 2)
+        if len(parts) == 3 and (parts[0] in _STAGE_RANK or parts[0] in (UNM, "None", "")):
+            return parts[0], parts[1], parts[2]
+    return None
+
+
+def _seg_stage(stage, items, fb):
+    """-> stage word for a segment reading: explicit `stage` if known, else the fallback's stage, else 'offline_build'
+    for an older watch record whose `seg_open` is a bar-refusal list without `seg_stage`."""
+    if stage in _STAGE_RANK:
+        return stage
+    if fb is not None:
+        return fb[0]
+    if stage is None and isinstance(items, (list, tuple)):
+        return "offline_build"
+    return stage
+
+
 def segment_reading(seg, open_now, progressed):
-    """A segment ended (a reload, or the end and restart of the run) -> (stop?, why). seg: {"open": the open set when
-    it started, "fp": the bars' fingerprints then}; progressed(w, ids, fp) is maturation_dispatch.progressed, the test
-    that judges an ended run today."""
-    w = {"refused": len(seg.get("open") or []), "ids": list(seg.get("open") or []), "fp": seg.get("fp")}
-    ok, why = progressed(w, list(open_now), seg.get("fp_now"))
-    return (not ok), why
+    """A segment ended (a reload, or the end and restart of the run) -> (stop?, why).
+    seg: {"open": the open set when it started, "fp": the bars' fingerprints then, "fp_now": now,
+          "stage": stage when it started, "stage_now": stage now, "at": segment start epoch, "acts": run acts}.
+    progressed(w, ids, fp) is maturation_dispatch.progressed, which compares offline_build refused-bar lists only;
+    open_set()'s synthetic '<stage>:<decision>:<exit>' fallback is never passed to progressed() as bar ids
+    (RIMMANDRAKE_PROBE_WRECKEDMACHINES_BUILDER_STOPPED_AS_NO_PROGRESS: ct_000710 stopped WreckedMachines' builder as a
+    bar rename after segment 1 finished Offline build and moved into Blind challenge)."""
+    before = list(seg.get("open") or [])
+    now_open = list(open_now or [])
+    fb0, fb1 = _fallback_parts(before), _fallback_parts(now_open)
+    st0, st1 = _seg_stage(seg.get("stage"), before, fb0), _seg_stage(seg.get("stage_now"), now_open, fb1)
+    if st0 not in _STAGE_RANK or st1 not in _STAGE_RANK:
+        return False, "stage unreadable (%s -> %s): no segment stop on a blind reading" % (st0, st1)
+    if st0 != st1:
+        verb = "advanced" if _STAGE_RANK[st1] > _STAGE_RANK[st0] else "changed"
+        return False, "stage %s: %s -> %s" % (verb, st0, st1)
+    if fb0 is None and fb1 is None:
+        w = {"refused": len(before), "ids": before, "fp": seg.get("fp")}
+        ok, why = progressed(w, now_open, seg.get("fp_now"))
+        return (not ok), why
+    if st1 == "offline_build":
+        return False, "offline_build refused bars unreadable at reload: no segment stop on a blind reading"
+    if fb0 is not None and fb1 is not None and fb0[2] != fb1[2]:
+        return False, "exit changed in %s: %s -> %s" % (st1, fb0[2], fb1[2])
+    seg_at, acts = seg.get("at"), seg.get("acts")
+    if seg_at is None or not isinstance(acts, (list, tuple)):
+        return False, "segment start or acts unmeasured in %s: no segment stop on a blind reading" % st1
+    n = acts_after(acts, seg_at)
+    if n > 0:
+        return False, "recorded %d act(s) in %s" % (n, st1)
+    exit_word = fb1[2] if fb1 is not None else (", ".join(now_open[:6]) or "none")
+    return True, "no act recorded and exit unchanged (%s) in %s" % (exit_word, st1)
 
 
 # ------------------------------------------------------------------ the tick's observer (impure through fx)
@@ -676,7 +726,9 @@ def observe(cfg, st, facts, rows, holds, now, rd, fx):
             sid = fx["session"](u)
             if w.get("session") and sid and sid != w["session"] and not o and u not in by_id:
                 stop, why = segment_reading({"open": w.get("seg_open") or [], "fp": w.get("seg_fp"),
-                                             "fp_now": row.get("bar_fp")}, op, fx["progressed"])
+                                             "fp_now": row.get("bar_fp"), "stage": w.get("seg_stage"),
+                                             "stage_now": row.get("stage"), "at": w.get("seg_at"),
+                                             "acts": acts}, op, fx["progressed"])
                 if stop:
                     seg_scope = "segment:%s" % mod
                     try:
@@ -691,8 +743,10 @@ def observe(cfg, st, facts, rows, holds, now, rd, fx):
                     lines.append("NEEDS CONDUCTOR %s: a segment of %s ended with the open line items it started with "
                                  "(%s): it has its stop order" % (mod, u, why))
                 w["seg_open"], w["seg_fp"] = list(op), row.get("bar_fp")
+                w["seg_stage"], w["seg_at"] = row.get("stage"), now
             if not w.get("session"):
                 w["seg_open"], w["seg_fp"] = list(op), row.get("bar_fp")
+                w["seg_stage"], w["seg_at"] = row.get("stage"), now
             w["session"] = sid or w.get("session")
             line, hw = hour_reading(w.get("hour"), op, acts, now)
             w["hour"] = hw
