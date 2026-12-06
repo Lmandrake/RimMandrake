@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-06-cut-fetch-kills-its-group/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_cut_fetch.py"
+}

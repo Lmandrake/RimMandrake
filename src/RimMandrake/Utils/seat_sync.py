@@ -40,6 +40,7 @@ import fcntl
 import hashlib
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -61,6 +62,25 @@ def _git_env() -> dict:
 
 GIT_TIMEOUT_S = float(os.environ.get("SEAT_SYNC_GIT_TIMEOUT", "300"))   # one git call (fetch/push included); bounded, never a stall
 
+
+def _run_group(argv, inp=None, **kw):
+    """subprocess.run(argv, capture_output=True, timeout=GIT_TIMEOUT_S) in a session of its own, whose timeout or
+    interrupt kills git's whole process group, then re-raises. Killing `git fetch` alone left its index-pack running in
+    the Dispatcher beat's 1 GB cgroup, and the tick starved (LIVE_RESTORE_DISPATCHER_4D3A102C, Archmagi 2026-12-06)."""
+    p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                         stdin=subprocess.PIPE if inp is not None else None, start_new_session=True, **kw)
+    try:
+        out, err = p.communicate(input=inp, timeout=GIT_TIMEOUT_S)
+    except BaseException:
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except OSError:
+            pass
+        p.communicate()     # reaps git; its pipes close once the group is dead
+        raise
+    return subprocess.CompletedProcess(argv, p.returncode, out, err)
+
+
 class Git:
     def __init__(self, repo: str):
         self.repo = repo
@@ -68,15 +88,13 @@ class Git:
     def run(self, *a, check=True, inp: str | None = None) -> str:
         # surrogateescape: a patch is bytes, and a text file may hold a stray non-UTF-8 byte; it must round-trip into
         # patch-id, never crash the landing (RIMMANDRAKE_DECODE_LANDING_PATCHES_AS_BYTES_STRAY_BYTE_CRASHED).
-        r = subprocess.run(["git", "-C", self.repo, *a], capture_output=True, text=True, errors="surrogateescape",
-                           input=inp, env=_git_env(), timeout=GIT_TIMEOUT_S)
+        r = _run_group(["git", "-C", self.repo, *a], inp=inp, text=True, errors="surrogateescape", env=_git_env())
         if check and r.returncode:
             raise Refused(f"git {' '.join(a[:3])} failed: {(r.stderr or r.stdout).strip()}")
         return r.stdout
 
     def ok(self, *a) -> bool:
-        return subprocess.run(["git", "-C", self.repo, *a], capture_output=True, env=_git_env(),
-                              timeout=GIT_TIMEOUT_S).returncode == 0
+        return _run_group(["git", "-C", self.repo, *a], env=_git_env()).returncode == 0
 
     def lines(self, *a) -> list[str]:
         return [x for x in self.run(*a).split("\0" if "-z" in a else "\n") if x]

@@ -2280,26 +2280,61 @@ def concept_dir(cfg, concept):
     return concept if os.path.isabs(concept) else os.path.join(cfg.get("clone") or os.path.dirname(os.path.dirname(_SRC)), concept)
 
 
+# budget: danger=a hung systemd-run holds the beat; longest=0.023s (3 starts on Archmagi, 2026-12-06)
+def catch_up_fetch(repo, runner=subprocess.run):
+    """LIVE_RESTORE_DISPATCHER_4D3A102C: a clone whose fetch cannot finish inside the beat catches up outside it, in
+    a transient user unit of its own (its own cgroup, no step deadline, no 1 GB beat cap). One unit per clone: a second
+    start while one runs is refused by systemd and said. -> one line (never raises)."""
+    unit = "rm-catchup-fetch-%s" % hashlib.sha1(os.path.realpath(repo).encode()).hexdigest()[:10]
+    argv = ["systemd-run", "--user", "--collect", "--unit", unit, "--property=Nice=5",
+            "git", "-C", repo, "fetch", "-q", "origin", "main"]
+    try:
+        r = runner(argv, capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError) as e:
+        return "catch-up fetch not started (%s)" % e
+    if r.returncode == 0:
+        return "catch-up fetch started in %s" % unit
+    err = (r.stderr or "").strip()
+    if "already" in err:
+        return "catch-up fetch already running in %s" % unit
+    return "catch-up fetch not started (systemd-run exited %d: %s)" % (r.returncode, err[:200])
+
+
 # budget: danger=a hung fetch holds the designer's judge; longest=3.7s (15 fetches sampled at load 20 to 52, 2026-11-24)
-def judge_sync(concept, timeout=45, repos=None):
+def judge_sync(concept, timeout=45, repos=None, catch_up=catch_up_fetch):
     """Fetch origin into every clone the judge reads before judging a concept: the Dispatcher's own (designer_stage's
     REPO, ~/rm/dispatch) and the concept's (the Designer's clone). designer_stage reads OWNER.jsonl from each working
     tree AND its origin/main (concept_tree.owner_lines), so a fetched ref is enough: no working tree is moved under a
     running Designer. DESIGNER_TURNS_FIX_LEFT_ON_THE_DOORSTEP: ~/rm/dispatch was behind origin and refused
     "WAITING_OWNER: no new owner event" with his answer already published. -> [notes] (a failed fetch is said, and the
-    judge goes on with what is on disk: refusing every run because the network blinked is not better)."""
+    judge goes on with what is on disk: refusing every run because the network blinked is not better).
+    LIVE_RESTORE_DISPATCHER_4D3A102C: the fetch runs in its own session, and a fetch past its timeout (or cut with
+    the beat's step) is killed as a whole process group: killing `git fetch` alone left its index-pack running in the
+    beat's 1 GB cgroup, and the Dispatcher tick starved. A clone too far behind to fetch in the timeout catches up
+    outside the beat (catch_up)."""
     import designer_stage as DS
+    import progress_guard
     notes = []
     if os.environ.get("RM_JUDGE_SYNC") == "0":     # a selftest's fixture concept: no network fetch of a real clone
         return notes
     for repo in dict.fromkeys(r for r in (repos or (DS.REPO, DS.clone_of(concept))) if r):
         try:
-            r = subprocess.run(["git", "-C", repo, "fetch", "-q", "origin", "main"], capture_output=True, text=True,
-                               timeout=timeout)
-            if r.returncode != 0:
-                notes.append("fetch %s exited %d: %s" % (repo, r.returncode, (r.stderr or "").strip()))
-        except (OSError, subprocess.SubprocessError) as e:
+            p = subprocess.Popen(["git", "-C", repo, "fetch", "-q", "origin", "main"], stdout=subprocess.PIPE,
+                                 stderr=subprocess.PIPE, stdin=subprocess.DEVNULL, text=True, start_new_session=True)
+        except OSError as e:
             notes.append("fetch %s: %s" % (repo, e))
+            continue
+        try:
+            _, err = p.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            progress_guard.kill_session(p)
+            notes.append("fetch %s: past its %d s, its process group killed; %s" % (repo, timeout, catch_up(repo)))
+            continue
+        except BaseException:
+            progress_guard.kill_session(p)
+            raise
+        if p.returncode != 0:
+            notes.append("fetch %s exited %d: %s" % (repo, p.returncode, (err or "").strip()))
     return notes
 
 
@@ -3248,7 +3283,7 @@ def concepts_behind(clone, repo=None):
     return out
 
 
-def level_idle_clone(name, rs, cfg, act, sync=None, behind=None):
+def level_idle_clone(name, rs, cfg, act, sync=None, behind=None, catch_up=None):
     """Level a stage-machine role's own clone when no run of the role is live in it and its concept states differ from
     the tick clone's (found under RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE; page
     design/specs/2026-11-29-level-idle-designer-clone/boundary.md). The role clone moves only at its own units' ./sync,
@@ -3256,7 +3291,9 @@ def level_idle_clone(name, rs, cfg, act, sync=None, behind=None):
     `coverage_judge.py release`, an `unblock`) never reached the sweep: DirectSun read 'blocked' 14 h after its
     release (2026-11-28 18:14Z to 2026-11-29 08:10Z) and nothing ran. One sync per distinct difference: a difference
     the sync did not remove (newer unlanded state in the role clone, or a tick clone behind it) is not synced again
-    each tick. -> True levelled, False the sync failed (alarmed), None nothing done."""
+    each tick. A sync whose fetch timed out (a clone too far behind to fetch in the beat: the Designer's, 4 days, 2026-12-06,
+    LIVE_RESTORE_DISPATCHER_4D3A102C) starts catch_up_fetch, so the next sync is small.
+    -> True levelled, False the sync failed (alarmed), None nothing done."""
     clone = cfg.get("clone")
     if cfg.get("stage_machine") != "designer_stage" or not role_clones.is_role_clone(clone):
         return None
@@ -3283,6 +3320,8 @@ def level_idle_clone(name, rs, cfg, act, sync=None, behind=None):
     rs["level_sig"] = sig
     ok, words = (sync or role_clones.sync)(clone)
     if not ok:
+        if "TimeoutExpired" in str(words) or "timed out" in str(words):
+            words = "%s; %s" % (words, (catch_up or catch_up_fetch)(clone))
         act(do="alarm", kind="role:%s:clone_level" % name, note=True, conductor_log=True, ticket=cfg.get("ledger_item"),
             why="%s: the idle role clone %s differs from origin/main on %s and ./sync failed, so the orphan sweep reads "
             "stale concept states: %s" % (name, clone, ", ".join(sorted(diff)), words))

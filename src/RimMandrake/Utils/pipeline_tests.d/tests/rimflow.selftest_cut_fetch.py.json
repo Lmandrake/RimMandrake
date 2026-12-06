@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_cut_fetch.py",
+  "seconds": 12,
+  "inputs": [
+    "src/RimMandrake/rimflow/role_launch.py",
+    "src/RimMandrake/Utils/seat_sync.py"
+  ],
+  "_why": "LIVE_RESTORE_DISPATCHER_4D3A102C: a cut fetch kills its whole process group; a clone too far behind catches up outside the beat"
+}
