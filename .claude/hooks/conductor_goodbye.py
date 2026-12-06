@@ -22,10 +22,10 @@ CONDUCTOR_RESET_FIX_KILLED_MID_READ): the same identity gate, then the switch is
 On an ordinary prompt it prints this window's own refused or held restart, if any (restart_notice), so a window
 whose HANDOFF READY was refused or held stops saying it into the void, and the owed view's first line, `OWED n …`
 (owed_line; rimflow/owed.py, RIMMANDRAKE_LIST_CONDUCTOR_OWES_FIRST_AT_EVERY_WAKE), so the oldest debt is in front of every
-turn. Prints nothing else on an ordinary prompt and on any unreadable input (exit 0 always: a hook must never block his message).
-The last reply's promises (untracked_lines; rimflow/promise_scan.py) are listed at the goodbye only, never on an
-ordinary prompt: the owner's principle of 2026-12-05 ("Known work is done directly") makes work finished in the same
-sitting need no item, so the mark is asked for only for what is unfinished when the sitting ends.
+turn. On an ordinary prompt, the last reply's uncovered promises are advisory only (untracked_lines;
+rimflow/promise_scan.py). The owner's principle of 2026-12-05 ("Known work is done directly") makes work finished in the
+same sitting need no item, so only the goodbye asks for a mark for unfinished work.
+Unreadable input must never block his message (exit 0 always).
 It only prints: the restart itself is requested by the window and acted on by the Dispatcher, which holds it while
 helpers are alive, he is typing, or the window is mid-reply.
 """
@@ -186,7 +186,7 @@ def owed_reading():
 UNTRACKED_MAX = 5
 
 
-def untracked_lines(transcript, owed_ids):
+def untracked_lines(transcript, owed_ids, *, close_out=False):
     """The last reply's untracked promises (rimflow/promise_scan.py; RIMMANDRAKE_SHOW_UNTRACKED_PROMISES_NEXT_PROMPT_FILE_
     AT_KILL), advisory: nothing blocks. [] when there are none; one UNMEASURED line when it could not look."""
     try:
@@ -203,9 +203,12 @@ def untracked_lines(transcript, owed_ids):
         return ["UNTRACKED promises: UNMEASURED (%s)" % type(e).__name__]
     if not hits:
         return []
-    out = ["NOTE, nothing blocked: %d sentence(s) in your last reply read as an act no open owed item covers. If one "
-           "is a real act still unfinished, it gets its one direct line (step 0); if it is done or not an act, "
-           "ignore this note:" % len(hits)]
+    summary = ("NOTE, nothing blocked: %d sentence(s) in your last reply read as an act no open owed item covers."
+               % len(hits))
+    if close_out:
+        summary += (" If one is a real act still unfinished, it gets its one direct line (step 0); "
+                    "if it is done or not an act, ignore this note.")
+    out = [summary]
     out += ["  - %s" % (" ".join(h.split())[:220]) for h in hits[:UNTRACKED_MAX]]
     if len(hits) > UNTRACKED_MAX:
         out.append("  … %d more" % (len(hits) - UNTRACKED_MAX))
@@ -259,7 +262,10 @@ def main():
         notice = restart_notice(data.get("session_id"))
         if notice:
             print(notice)
-        print(owed_reading()[0])
+        banner, owed_ids = owed_reading()
+        print(banner)
+        for line in untracked_lines(data.get("transcript_path"), owed_ids):
+            print(line)
         return 0
     sf = _session_file()
     ok, why = is_conductor(os.environ, sf, sch)
@@ -274,7 +280,8 @@ def main():
                   "cannot be read): do NOT close out or restart. Tell him in one line that this window could not "
                   "confirm it is the Conductor, so it stays open.")
         return 0
-    print(message(sch, ok_why=why, promises=untracked_lines(data.get("transcript_path"), owed_reading()[1])))
+    promises = untracked_lines(data.get("transcript_path"), owed_reading()[1], close_out=True)
+    print(message(sch, ok_why=why, promises=promises))
     return 0
 
 

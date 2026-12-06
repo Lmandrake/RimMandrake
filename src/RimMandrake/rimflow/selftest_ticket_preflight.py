@@ -116,6 +116,10 @@ check(_e12(r_off) == [] and r_off.get("on_expensive_list") is False,
       "create: an offline build ticket off the expensive list owes no refs (%s)" % _e12(r_off))
 r_br = TP.run_text("## spec\nx\n", kind="build", needs="bridge", trigger="create", **KW)
 check(_e12(r_br) == ["FAIL"] and r_br.get("on_expensive_list") is True, "create: a needs: bridge ticket still owes refs")
+for needs in ("deploy", "harvest"):
+    r_live = TP.run_text("## spec\nx\n", kind="build", needs=needs, trigger="create", **KW)
+    check(_e12(r_live) == ["FAIL"] and r_live.get("on_expensive_list") is True,
+          "create: a needs: %s ticket still owes refs" % needs)
 r_pr = TP.run_text("## spec\nx\n", "run the proof", kind="task", trigger="create", **KW)
 check(_e12(r_pr) == ["FAIL"], "create: a ticket with a live-proof file still owes refs")
 check(_e12(TP.run_text("## spec\nx\n", kind="build", **KW)) == ["FAIL"],
