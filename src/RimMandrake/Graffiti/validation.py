@@ -644,15 +644,18 @@ def _box(x0, z0, x1, z1):
 
 def _order_mark(t, painter, defn, about, x, z, budget=6000, step=500):
     """The player orders `painter` to paint `defn` about `about` at floor cell (x, z) (RM_GraffitiSocialProof.Order); the clock runs until
-    a mark stands there. -> (thing id, mark)."""
+    a new mark of the requested def stands there. -> (thing id, mark)."""
+    rect = "%d,%d,1,1" % (x, z)
+    before = _all_marks(t, rect)
     _static(t, SOCIAL_PROOF, "Order", "%s/%s/%s/%d,%d" % (painter, defn, about, x, z))
     waited = 0
     while waited < budget and t._guard():
         t.wait_ticks(step)
         waited += step
-        got = _all_marks(t, "%d,%d,1,1" % (x, z))
+        got = [(mid, mark) for mid, mark in _all_marks(t, rect).items()
+               if mid not in before and mark["def"] == defn]
         if got:
-            return sorted(got.items())[0]
+            return min(got, key=lambda pair: pair[0])
     if not t._guard():
         return None, None
     raise ExpectationFailed("%s ordered to paint %s about %r at (%d,%d): no mark there after %d ticks" % (painter, defn, about, x, z, budget))

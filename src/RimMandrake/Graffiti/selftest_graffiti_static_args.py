@@ -9,6 +9,7 @@ is `X(string args)`. The same live game answered `args=" "` with the probe's res
 A1  a fake bridge with the companion's arity rule: `_static(t, PROOF, "Loaded")` is not refused (red on the parent, which
     sent args="").
 A2  a caller's own argument reaches the probe unchanged.
+A3  an ordered mockery completes only when a new mockery appears at its cell.
 """
 import os
 import sys
@@ -47,17 +48,58 @@ class CompanionArity(object):
         return {"success": True, "result": "LOADED graffiti True", "ticksGame": 7}
 
 
+class PaintOrder:
+    def __init__(self, before, after):
+        self.before = before
+        self.after = after
+        self.ordered = False
+
+    def _guard(self):
+        return True
+
+    def bridge_call(self, tool, **params):
+        if tool == "jawa/list_things":
+            return {"success": True, "things": self.after if self.ordered else self.before}
+        if tool == "jawa/static_call" and params["method"] == "Order":
+            self.ordered = True
+            return {"success": True, "result": "ordered at (10, 0, 12)"}
+        raise AssertionError(tool)
+
+    def wait_ticks(self, ticks):
+        pass
+
+
+def order_cases():
+    old_tag = {"id": "existing-tag", "def": V.VANDAL_DEF}
+    old_mockery = {"id": "existing-mockery", "def": V.MOCKERY_DEF}
+    new_tag = {"id": "new-tag", "def": V.VANDAL_DEF}
+    new_mockery = {"id": "new-mockery", "def": V.MOCKERY_DEF}
+    for name, before, after, expected in (
+        ("existing plain tag", [old_tag], [old_tag], None),
+        ("existing mockery", [old_mockery], [old_mockery], None),
+        ("new plain tag", [old_tag], [new_tag], None),
+        ("new mockery beside the existing tag", [old_tag], [old_tag, new_mockery], "new-mockery"),
+    ):
+        try:
+            mid, _ = V._order_mark(PaintOrder(before, after), "GrfMock", V.MOCKERY_DEF, "GrfMocked", 10, 12,
+                                   budget=500)
+        except V.ExpectationFailed:
+            mid = None
+        check("A3 order completion with " + name, mid == expected, (mid, expected))
+
+
 def main():
     t = CompanionArity()
     try:
         text, tick = V._static(t, V.PROOF, "Loaded")
-        check("A1 a probe called with no argument still binds its one string", text.startswith("LOADED") and tick == 7,
-              (text, tick))
+        check("A1 a probe called with no argument still binds its one string", text.startswith("LOADED") and tick == 7 and t.sent == [" "],
+              (text, tick, t.sent))
     except Exception as ex:          # noqa: BLE001 - the refusal raises ExpectationFailed: a red row
         check("A1 a probe called with no argument still binds its one string", False, "%s: %s" % (type(ex).__name__, ex))
     t2 = CompanionArity()
     V._static(t2, V.PROOF, "Set", "true;sooner;2")
     check("A2 a caller's argument reaches the probe unchanged", t2.sent == ["true;sooner;2"], t2.sent)
+    order_cases()
     print("selftest graffiti static args: %s (%d failure(s))" % ("PASS" if not FAILS else "FAIL", len(FAILS)))
     return 1 if FAILS else 0
 
