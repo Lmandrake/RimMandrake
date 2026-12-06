@@ -129,11 +129,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 6.05,
-    "last": "graffiti fuzz: 143010 cases, 143284 steps, 2.84s total -> OK",
-    "at": "2026-12-06T02:29:10Z",
+    "seconds": 4.68,
+    "last": "graffiti fuzz: 143010 cases, 143284 steps, 2.57s total -> OK",
+    "at": "2026-12-06T04:18:38Z",
     "result": "PASS",
-    "build": "bd34e7b89aec984bdc08",
+    "build": "0cf37db3bfb9c68d222d",
     "command": "python3 src/RimMandrake/Utils/selftest_graffiti_fuzz.py",
     "margins": []
    }
@@ -310,11 +310,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.45,
+    "seconds": 0.47,
     "last": "selftest graffiti play zoom: PASS (0 failure(s))",
-    "at": "2026-12-06T02:30:03Z",
+    "at": "2026-12-06T04:18:38Z",
     "result": "PASS",
-    "build": "37d02efd25e6530a2328",
+    "build": "a888b6976de9d4a720ed",
     "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_play_zoom.py",
     "margins": []
    }
@@ -343,11 +343,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.05,
+    "seconds": 0.09,
     "last": "selftest graffiti spree surprise: PASS",
-    "at": "2026-12-06T02:30:03Z",
+    "at": "2026-12-06T04:18:38Z",
     "result": "PASS",
-    "build": "fb55602d4090348f8f99",
+    "build": "5157210be680682f2f7e",
     "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_spree_surprise.py",
     "margins": []
    }
@@ -403,11 +403,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 3.56,
+    "seconds": 2.73,
     "last": "T_WEATHER_OFFLINE: PASS (kernel weather family green; permanent rule green)",
-    "at": "2026-12-06T02:30:08Z",
+    "at": "2026-12-06T04:18:41Z",
     "result": "PASS",
-    "build": "7bfc4e90822e8fc47b93",
+    "build": "3362322fecbc342ce4bc",
     "command": "python3 src/RimMandrake/Utils/selftest_graffiti_weather.py",
     "margins": []
    }
@@ -435,9 +435,9 @@
    "runs_today": {
     "ran": true,
     "rc": 2,
-    "seconds": 0.23,
+    "seconds": 0.26,
     "last": "T_RAID_TAG_BUILT_WALL_ONLY: UNMEASURED - def dump missing: C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios/DefDump/defs/ThingDef.json (python3 src/RimMandrake/Utils/refresh.py)",
-    "at": "2026-12-06T02:30:08Z",
+    "at": "2026-12-06T04:18:41Z",
     "result": "FAIL",
     "build": "fcea9843f7d8a59ad2ec",
     "command": "python3 src/RimMandrake/Utils/selftest_graffiti_raid_tag_wall.py",
@@ -468,9 +468,9 @@
     "rc": 0,
     "seconds": 0.03,
     "last": "T_MSG_COUNTERS_RESET: PASS (the message counters are reset at a new game and at a load)",
-    "at": "2026-12-06T02:30:08Z",
+    "at": "2026-12-06T04:18:41Z",
     "result": "PASS",
-    "build": "c50466b54d0dedd59507",
+    "build": "d7bb2d193aa0cc4f04d0",
     "command": "python3 src/RimMandrake/Utils/selftest_graffiti_message_counters.py",
     "margins": []
    }
@@ -500,11 +500,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 3.57,
+    "seconds": 3.37,
     "last": "T_UGLINESS_OFFLINE: PASS (kernel beauty family green; inspected beauty green)",
-    "at": "2026-12-06T02:30:12Z",
+    "at": "2026-12-06T04:18:45Z",
     "result": "PASS",
-    "build": "2ae552cdb8a1ac84b7fa",
+    "build": "0281212954070fd1cbfd",
     "command": "python3 src/RimMandrake/Utils/selftest_graffiti_ugliness.py",
     "margins": []
    }
@@ -2091,11 +2091,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.04,
+    "seconds": 0.03,
     "last": "PASS",
-    "at": "2026-12-06T02:30:12Z",
+    "at": "2026-12-06T04:18:45Z",
     "result": "PASS",
-    "build": "f9abe490ac04d7d4b66b",
+    "build": "3bcbdca0a338c2cdc40e",
     "command": "python3 src/RimMandrake/Utils/selftest_graffiti_site_settings.py",
     "margins": []
    }
