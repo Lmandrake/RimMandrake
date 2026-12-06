@@ -79,6 +79,7 @@ namespace RimMandrake.FlowWorks.SelfTest.PumpHarness
     internal static class RimMandrakeFlowWorksSettings
     {
         public static bool liquidPumpEnabled = true;
+        public static bool pumpRateEnabled = true;   // bigger_pump_serves_more (PumpLiftChecks)
     }
     internal static class Hose
     {
@@ -94,14 +95,18 @@ namespace RimMandrake.FlowWorks.SelfTest.PumpHarness
         public Properties Props = new();
         public float PowerOutput;
     }
-    internal class Extension { public int levelsPerCycle = 1; }
-    internal class RM_LiquidBody { public FluidDef fluid; }
+    internal class Extension { public int levelsPerCycle = 1; public float liftMetres = RM_PumpRate.SmallPumpLiftMetres; }
+    // PumpLiftChecks: a pond of `squares` squares whose stock is `brimDl` when brim-full; its one surface (dL per square,
+    // 0 = brim, negative below) is what the stock lacks of the brim spread over its squares (RM_LiquidStock.SurfaceHeightOf)
+    internal class RM_LiquidBody { public FluidDef fluid; public int cell, squares = 1; public long brimDl; }
     internal class Stock
     {
         public Dictionary<int, long> body = new();
         public FluidDef fluid;
         public long SupplyDl(Map map, IntVec3 cell, int units, RM_MapComponent_Excavation ex) => Math.Min(units, body.GetValueOrDefault(cell.x));
-        public RM_LiquidBody BodyAt(Map map, IntVec3 cell, RM_MapComponent_Excavation ex) => null;
+        public Dictionary<int, RM_LiquidBody> bodies = new();
+        public RM_LiquidBody BodyAt(Map map, IntVec3 cell, RM_MapComponent_Excavation ex) => bodies.GetValueOrDefault(cell.x);
+        public double SurfaceHeightOf(Map map, RM_LiquidBody b, RM_MapComponent_Excavation owner) => b == null ? 0.0 : (body.GetValueOrDefault(b.cell) - b.brimDl) / (double)b.squares;
         public bool TryDebitDl(Map map, IntVec3 cell, int amount, RM_MapComponent_Excavation ex)
         {
             if (body.GetValueOrDefault(cell.x) < amount) return false;
@@ -128,6 +133,10 @@ namespace RimMandrake.FlowWorks.SelfTest.PumpHarness
         public bool IsExcavated(IntVec3 cell) => water.ContainsKey(cell.x);
         public bool IsSourceCell(IntVec3 cell) => Stock.body.ContainsKey(cell.x);
         public long WaterDlAt(IntVec3 cell) => water.GetValueOrDefault(cell.x);
+        // PumpLiftChecks: a dug square's floor in notches; its surface as the engine reads it (0 = brim, negative below, NaN dry)
+        public Dictionary<int, int> depth = new();
+        public float WaterSurfaceMetresAt(IntVec3 cell) => WaterDlAt(cell) <= 0 ? float.NaN
+            : (float)RM_LevelSolve.Metres(WaterDlAt(cell) - depth.GetValueOrDefault(cell.x) * (long)RM_LevelSolve.U);
         public FluidDef FluidAt(IntVec3 cell) => fluids.GetValueOrDefault(cell.x, ActiveFluid);
         public long TryTakeDl(IntVec3 cell, int amount, out FluidDef fluid)
         {
@@ -265,6 +274,13 @@ namespace RimMandrake.FlowWorks.SelfTest.PumpHarness
         public readonly List<Building_LiquidTank> connectedTanks = new();
         public int Moved, lastMovedUnits, hoseNeed, hoseStored;
         public bool pourMode, on = true;
+        // bigger_pump_serves_more: the rate ledger and the too-deep flag are production fields; DueReserveDl reads the
+        // sprinkler heads on the net (Verse), so the fixture sets the due reservation directly
+        public readonly RM_PumpLedger ledger = new();
+        public bool tooDeep;
+        public int dueReserve;
+        private int DueReserveDl() => dueReserve;
+        public void Lift(float metres) => Ext.liftMetres = metres;
         private bool Running => on && RimMandrakeFlowWorksSettings.liquidPumpEnabled;
         private Power power = new();
         private Extension Ext = new();

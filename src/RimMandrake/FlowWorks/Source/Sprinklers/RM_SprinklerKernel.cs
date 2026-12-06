@@ -18,6 +18,7 @@ namespace RimMandrake.FlowWorks.Sprinklers
         NoCells,     // nothing to water (walls all round, or the valve found nothing worth watering)
         Budget,      // VFE thirst valve: daily budget or reserve floor reached
         Spraying,
+        PumpBusy,    // bigger_pump_serves_more: the pumps' rate left this cycle cannot pay the whole pulse (Mod Setting pumpRateEnabled)
     }
 
     /// <summary>One cell the thirst valve weighs (§3 bold #1). Index is the caller's, Dist the distance from the head.</summary>

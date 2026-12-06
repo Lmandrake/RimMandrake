@@ -52,7 +52,7 @@ def main():
           all(not r["scribe"] and r["internal"] for r in R.ROWS if r["unsaved"]),
           [(r["key"], r["scribe"]) for r in R.ROWS if r["unsaved"]])
     hose = [r for r in R.ROWS if r["cls"].endswith(".RM_HoseSettings")]
-    check("hose section Scribes under hose_ (25 fields: L4 tankModesEnabled + tankLitresPerCycle, L5 freeEndRolesEnabled, L7 dumpLitresPerCycle, L8 hoseHoldsLiquid + hoseLitresPerCell, PIPE_LEVELLING gravityLevellingEnabled + levellingLitresPerCycle)", len(hose) == 25 and all(r["scribe"] == "hose_" + r["field"] for r in hose if not r["internal"]),
+    check("hose section Scribes under hose_ (26 fields: 0.2.0 reelFeedHidesUnderArt, L4 tankModesEnabled + tankLitresPerCycle, L5 freeEndRolesEnabled, L7 dumpLitresPerCycle, L8 hoseHoldsLiquid + hoseLitresPerCell, PIPE_LEVELLING gravityLevellingEnabled + levellingLitresPerCycle)", len(hose) == 26 and all(r["scribe"] == "hose_" + r["field"] for r in hose if not r["internal"]),
           [(r["field"], r["scribe"]) for r in hose][:6])
     check("registry.toggles() == site_spec.toggles()", R.toggles() == S.toggles(), sorted(set(R.toggles()) ^ set(S.toggles())))
     import extensions as E

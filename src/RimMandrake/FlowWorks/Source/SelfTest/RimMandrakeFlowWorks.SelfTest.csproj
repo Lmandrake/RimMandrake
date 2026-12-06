@@ -183,6 +183,7 @@
     <Compile Include="..\RM_GroundClassMath.cs" />
     <Compile Include="..\Quarry\RM_PlacerMath.cs" />
     <Compile Include="..\RM_PumpMath.cs" />
+    <Compile Include="..\RM_PumpRate.cs" />
     <Compile Include="..\Machinery\RM_ConversionMath.cs" />
     <Compile Include="..\Machinery\Kits\RM_LiquidBathMath.cs" />
     <Compile Include="..\RM_WallFaceMath.cs" />
@@ -398,6 +399,7 @@
   <Import Project="SpanLiquidContactChecks.targets"/>
   <ItemGroup>
     <Compile Include="PumpOutflowHarness.cs"/>
+    <Compile Include="PumpLiftChecks.cs"/>
   </ItemGroup>
   <Import Project="PumpOutflowHarness.targets"/>
   <ItemGroup>

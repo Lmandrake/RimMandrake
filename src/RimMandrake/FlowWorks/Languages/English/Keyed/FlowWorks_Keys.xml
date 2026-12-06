@@ -85,6 +85,7 @@
   <RMFlow_PumpModeDesc>Switch between lifting liquid from the water the pump reaches into a tank on its line (touching it, or joined to it by pipe or hose), and running that tank's liquid into a dug channel beside it.</RMFlow_PumpModeDesc>
   <RMFlow_PumpNoTank>no liquid tank touching it or joined to it by pipe or hose</RMFlow_PumpNoTank>
   <RMFlow_PumpNothingToDraw>nothing beside it the tank can take</RMFlow_PumpNothingToDraw>
+  <RMFlow_PumpTooDeep>the water is deeper than this pump can lift</RMFlow_PumpTooDeep>
   <RMFlow_PumpDrew>drew {0}</RMFlow_PumpDrew>
   <RMFlow_PumpTankEmpty>the tank on its line is empty</RMFlow_PumpTankEmpty>
   <RMFlow_PumpNoChannelForm>{0} has no channel form</RMFlow_PumpNoChannelForm>

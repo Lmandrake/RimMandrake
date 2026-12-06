@@ -1713,7 +1713,9 @@ EXTENSION_TOGGLES_OWED = ["liquidDrillingEnabled", "liquidWorksRuinStockEnabled"
                           # review 7.10 (2026-10-26): THIRST_LIVE T3 runs with heat scaling OFF, so no row claims ON
                           "thirstHeatScaling",
                           # RM_TossFlame (30cc533cf3): sc_toss_flame is a concept scene, not an extension component; unrun live
-                          "tossFlameOrderEnabled"]
+                          "tossFlameOrderEnabled",
+                          # bigger_pump_serves_more (FlowWorks 0.2.0): sc_pump_station_gain is a concept scene; unrun live
+                          "pumpRateEnabled"]
 # Every bool switch the C# settings sections expose (northstar/settings_registry.py) is either on the toggle floor above
 # or named here. These were never on it (a gap older than the hose port, listed so it cannot grow unseen).
 TOGGLES_NOT_ON_FLOOR = ["rainPocketApproxEnabled", "blastsBreakPitCovers", "pitStuckAlertEnabled", "pitRainFillAlertEnabled", "fallDeathEnabled", "pitGuardrailEnabled", "excavationLoadRepairEnabled", "excavationWallMaterialEnabled",
@@ -1850,7 +1852,10 @@ TOGGLES_NOT_ON_FLOOR = ["rainPocketApproxEnabled", "blastsBreakPitCovers", "pitS
                         "ladderWeightLimitOn", "ladderWeightCountsCarried", "ladderHeavyCreaturesTry",
                         # melee across a pit edge needs reach: live northstar/pit_melee_reach_live.py and
                         # concept_scenes.py's melee scene; stepped pit relief (52182cca96): a look; neither a toggle chain yet
-                        "pitLipMeleeDeniedEnabled", "pitSteppedReliefEnabled"]
+                        "pitLipMeleeDeniedEnabled", "pitSteppedReliefEnabled",
+                        # FlowWorks 0.2.0 bars (table caught up 2026-12-05): their live reads are concept scenes
+                        # (scene_reel_deployed, scene_drawbridge_shores, scene_canal_film_crops), not toggle chains
+                        "reelFeedHidesUnderArt", "cleanShores", "canalFilmEnabled"]
 # KNOWN_GOOD_BUILD_SKIP_UNCHANGED_PASS (modcheck/gate.py): what these chains read beyond their code and the game. A chain
 # that shells out or reads files and declares nothing is never skipped by the known-good gate; a declaration must name
 # EVERYTHING the chain reads (it replaces the gate's read scan). The C# SelfTest: the sources it compiles and the runner

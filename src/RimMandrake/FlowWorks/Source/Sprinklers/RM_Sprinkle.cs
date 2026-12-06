@@ -45,6 +45,24 @@ namespace RimMandrake.FlowWorks.Sprinklers
 			return false;
 		}
 
+		/// <summary>bigger_pump_serves_more: the working pumps on the head's (non-refused) network components, lowest thing id
+		/// first; the first is the head's home pump (it holds the head's due pulse, Building_LiquidPump.DueReserveDl).</summary>
+		public static List<Building_LiquidPump> PumpsFor(Thing head)
+		{
+			var list = new List<Building_LiquidPump>();
+			if (head?.Map == null) return list;
+			foreach (RM_NetComponent c in RM_LiquidNet.Components(head.Map).ComponentsOf(head))
+			{
+				if (c.Refused) continue;
+				foreach (object m in c.Machines)
+				{
+					if (m is Building_LiquidPump p && p.Spawned && p.Working && !list.Contains(p)) list.Add(p);
+				}
+			}
+			list.Sort((a, b) => a.thingIDNumber.CompareTo(b.thingIDNumber));
+			return list;
+		}
+
 		/// <summary>§2: the liquid the net holds most of (RM_SprinklerKernel.PickLiquid, ties by defName).</summary>
 		public static LiquidDef MostHeld(Thing head, out int held)
 		{
@@ -95,6 +113,14 @@ namespace RimMandrake.FlowWorks.Sprinklers
 			r.need = RM_SprinklerKernel.UnitsFor(r.cells, lpc, RM_Volume.UnitsPerLitre);
 			r.state = RM_SprinklerKernel.Decide(enabled, switchOn, pressure, liquid != null, ThickOrHeavy(liquid), r.cells, r.need, r.available);
 			if (r.state != RM_SprinklerState.Spraying) return r;
+			// bigger_pump_serves_more: the pulse is paid whole from its pumps' rate this cycle (its home pump held it for it
+			// before the ends took the rest; RM_PumpRate, PumpLiftChecks), or it waits
+			List<RM_PumpLedger> pumps = RimMandrakeFlowWorksSettings.pumpRateEnabled ? PumpsFor(head).ConvertAll(p => p.LedgerNow()) : null;
+			if (RimMandrakeFlowWorksSettings.pumpRateEnabled && !RM_PumpRate.CanPay(pumps, r.need))
+			{
+				r.state = RM_SprinklerState.PumpBusy;
+				return r;
+			}
 
 			List<(Building_LiquidTank tank, int units)> plan = RM_LiquidNet.DrawPlan(head, liquid, r.need);
 			if (plan == null)
@@ -113,6 +139,7 @@ namespace RimMandrake.FlowWorks.Sprinklers
 			if (RM_LiquidTransfer.Move(r.need, source, sink, out RM_MoveOutcome _) == r.need)
 			{
 				foreach ((Building_LiquidTank tank, int units) p in plan) RM_LiquidNet.Credit(head, p.tank, liquid, p.units, RM_SprinklerKernel.PulseTicks);   // credit site: sprinkler draw
+				if (pumps != null) RM_PumpRate.PayPulse(pumps, r.need);
 			}
 			else
 			{

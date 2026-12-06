@@ -124,6 +124,7 @@ namespace RimMandrake.FlowWorks.Sprinklers
 				case RM_SprinklerState.Dry: return "Dry: net has " + L(lastAvailable) + " of " + liq + ", needs " + L(lastNeed);
 				case RM_SprinklerState.Clogged: return "Clogged: " + liq + " too thick to spray";
 				case RM_SprinklerState.NoPressure: return "No pressure: no pump on this network";
+				case RM_SprinklerState.PumpBusy: return "Pump busy: its pumps' rate this cycle is spent, needs " + L(lastNeed);
 				case RM_SprinklerState.NoLiquid: return "Dry: nothing in the tanks on this network";
 				case RM_SprinklerState.NoCells: return "Nothing to water";
 				case RM_SprinklerState.Budget: return "Valve shut: daily budget or reserve floor reached";

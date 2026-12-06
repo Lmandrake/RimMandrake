@@ -73,6 +73,7 @@ FW_TOGGLES = [
     "explosionIgnitesLiquidEnabled", "foamSmothersLiquidFireEnabled", "rainDousesLiquidFireEnabled",
     "superdeepRoomsEnabled", "captureDownEnabled", "wardenFromLipEnabled",
     "liquidPumpEnabled", "bottleRevertEnabled", "excavationWallFacesEnabled",
+    "pumpRateEnabled",           # bigger_pump_serves_more (FlowWorks 0.2.0): pump rate shared among ends + lift depth
     "digFindsEnabled", "digFindsLocalOnly", "digFindLetterEnabled",
     "liquidHeatPushEnabled",     # LIQUID_HEAT_PUSH_1 (2026-10-08): chain liquid_heat (DRAFT)
     "chemfuelInfernoEnabled", "astrofuelDetonationEnabled",   # CHEMFUEL_MOAT_WIRE_MISSING_CHANNEL: chain fuel_moat

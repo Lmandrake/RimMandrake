@@ -110,6 +110,7 @@ SETTINGS = {
         "pitSteppedReliefEnabled": True,                        # stepped pit relief (52182cca96): shadows and depth shading
         "bottleRevertEnabled": True,                            # LIQUID_BOTTLE_LOOP_1 revert timer
         "liquidPumpEnabled": True,                              # Phase 8 slice 1 (universal pump)
+        "pumpRateEnabled": True,                                # bigger_pump_serves_more (FlowWorks 0.2.0): pump rate + lift
         "digFindsEnabled": True, "digFindsLocalOnly": True, "digFindChanceMultiplier": 1.0,
         "digFindBudgetPercent": 5.0, "digFindLetterEnabled": True,
         "digRockGroundEnabled": True, "digRockWorkMultiplier": 4.0, "digRockChunksEnabled": True,
@@ -165,6 +166,7 @@ SETTINGS = {
         "minPlumpDwell": 600.0, "thickness": 1.0, "maxLength": 40.0, "maxLengthDefaults": 1.0, "couplingSpacing": 8.0, "handlingTime": 1.0,
         "windCellsPerSecond": 3.0, "autoResumeDroppedHose": True, "slack": 1.0, "tintByContents": True, "fillWobble": True,
         "hoseSettingsImported": False,
+        "reelFeedHidesUnderArt": True,   # deployed_reel_hides_feed (FlowWorks 0.2.0, 4935dd786be); table caught up by bigger_pump_serves_more
     },
     # FLOWWORKS_QUARRY_DIGGING_1 river half: sluice box + panning
     "RimMandrake.FlowWorks.Quarry.RM_QuarrySettings": {
@@ -235,6 +237,7 @@ SETTINGS = {
     "RimMandrake.FlowWorks.Pits.RM_DrawbridgeSettings": {
         "drawbridgesEnabled": True, "raiseSpeed": 1.0, "maxLeafTimber": 4, "maxLeafSteel": 8, "raidsBringPlanks": True,
         "raidPlankChance": 0.35, "gatesWithDrag": True,
+        "cleanShores": True,   # drawbridge_clean_shores_and_looks (FlowWorks 0.2.0, e9965b75a66); table caught up by bigger_pump_serves_more
     },
     # FISH_ROLL_MEND_PONDS_BORN_BARREN
     "RimMandrake.FlowWorks.RM_WaterMendSettings": {
@@ -250,6 +253,8 @@ SETTINGS = {
         "sheetCapCm": 50, "maxWetSquares": 4000, "retentionCm": 1.0, "sweepsPerPulse": 3, "doorLeakPercent": 5,
         "cropDrownPulses": 1680, "soakCmPerDaySand": 4.0, "soakCmPerDaySoil": 2.0, "soakCmPerDayGravel": 1.0,
         "dryCmPerDayAt20C": 0.5, "roofedDryPercent": 30.0, "sheetPathCost": 30,
+        # canal_film_crops_drink (FlowWorks 0.2.0, 51940765f56); table caught up by bigger_pump_serves_more
+        "canalFilmEnabled": True, "cropDrinkCmPerDay": 0.5,
     },
     # LADDER_PARITY (Superdeep/RM_LadderParity.cs, scribed from the main ExposeData). Review 5.1: missing likewise
     "RimMandrake.FlowWorks.RM_LadderParitySettings": {

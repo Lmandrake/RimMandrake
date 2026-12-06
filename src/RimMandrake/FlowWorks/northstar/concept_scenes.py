@@ -3304,6 +3304,273 @@ def _canal_film_crops(S):
           unmeasured=tap.lost > 0)
 
 
+# 0.2.0 bar bigger_pump_serves_more (live decider sc_pump_station_gain; owner ruling OWNER:1796105717630665211 "Agreed, no
+# hydraulics pressure": the gain is a rate shared among the ends plus a lift depth). Three rigs, each with the SAME set of
+# outlets: two hose reels coupled to the pump's ports whose free ends are Outflow ends pouring into dug catches, and a
+# sprinkler head on a pipe run to a full tank.  R: a small pump (RM_LiquidPump) on a shallow pool.  L: a small pump on a
+# deep pool.  S: the repaired pumping station (RM_PumpingStation_Repaired, the bar's "Refurbished pumping station", 3x2)
+# on the same deep pool.  Two pumpless control pools (one shallow, one deep) measure what the map takes from standing
+# water meanwhile.  Every pump cycle (one window) reads each rig's catches, pool, tank, pump and head.  Rows:
+#   PSG_station_keeps_every_end_fed      PASS: S, in every window after the warm-up, raised both catches and its pool fell.
+#   PSG_small_pump_cannot_keep_them      PASS: R raised both catches in no window, while it did feed an end (an R that fed
+#                                        nothing is UNMEASURED: a dead pump also "cannot keep them").
+#   PSG_station_draws_deep               PASS: S's deep pool fell by more than one level past the deep control's fall.
+#   PSG_small_pump_refuses_deep          PASS: L read powered and draw mode, moved nothing, raised no catch, its pool fell no
+#                                        more than the deep control's plus one level, and its inspect names the lift
+#                                        (RMFlow_PumpTooDeep, read from the shipped Keys file).
+#   PSG_due_sprinkler_sprays_under_load  PASS: every R pulse whose need was known before it (the head's lastNeed > 0) sprayed
+#                                        whole (Spraying, lastUnits == lastNeed) in a window where R's ends were also fed;
+#                                        fewer than two such pulses is UNMEASURED.
+#   PSG_no_liquid_made                   PASS: per rig, what its catches, tank and head gained is no more than its pool's
+#                                        fall, the rest is within ambient loss (the controls' worst per-square fall times
+#                                        the rig's pool and catch squares) plus what its hoses hold, and its net's
+#                                        lostUnits did not grow.
+#   PSG_no_new_error_line                PASS: no error or exception line since the scene began (UNMEASURED if the tap lost
+#                                        entries).
+# Every coordinate stays under 150 for a quicktest map (O = (60, 60): x <= 103, z <= 133).
+PSG_LEVEL_DL = 10000          # RM_PumpMath.TankUnitsPerLevel: one notch-volume, the smallest whole move of a pump
+PSG_CYCLE = 250               # RM_PumpMath.CycleTicks: one pump cycle = one reading window
+PSG_PULSE = 2500              # RM_SprinklerKernel.PulseTicks
+PSG_NOTCH_M = 0.5             # one dig notch in metres (flowworks_excavation_rect waterM = dl x 0.5 / 10000)
+PSG_SMALL_LIFT_M = 8.0        # RM_PumpRate.SmallPumpLiftMetres (model/pipes_at_pits/pumps.py BASIC pump)
+PSG_STATION_LIFT_M = 20.0     # RM_PumpingStation.xml liftMetres (the deepest machine dig)
+PSG_SHALLOW_LEVELS, PSG_SHALLOW_WATER_M = 4, 2.0   # a brim-full 2 m pool: its surface at the brim, within any pump's lift
+PSG_DEEP_LEVELS = 40          # RM_DigDepthMath.MaxDigCeiling = DefaultMachineDigDepth (maxMachineDigDepth): 20 m
+PSG_DEEP_WATER_M = 8.0        # surface 20 - 8 = 12 m below the brim: past the small pump's 8 m, within the station's 20 m
+PSG_CATCH_LEVELS = 8          # a 3x3 catch 8 notches deep holds 9 x 8 x 10000 dL > PSG_WINDOWS x one level an end a cycle
+PSG_WARM = 4                  # windows before any is judged: each hose fills first (hoseHoldsLiquid) and the rotation starts
+PSG_PULSES = 3                # head pulses the judged run spans
+PSG_WINDOWS = PSG_WARM + PSG_PULSES * PSG_PULSE // PSG_CYCLE + 1     # 35 windows = 8750 ticks
+PSG_END_RUN = 13              # reel corner to free end: 10 squares of straight run past the 2-wide reel > V.REEL_LEAD_ROOM 6
+PSG_POWER_BOUND = 400         # ticks to read powered beside a charged battery (_hose_plot's bound)
+
+
+def _psg_too_deep_text():
+    """The shipped English text of RMFlow_PumpTooDeep, read from the Keys file the DLL ships with (never retyped)."""
+    import xml.etree.ElementTree as ET
+    keys = Path(__file__).resolve().parents[1] / 'Languages' / 'English' / 'Keyed' / 'FlowWorks_Keys.xml'
+    node = ET.parse(str(keys)).getroot().find('RMFlow_PumpTooDeep')
+    return (node.text or '').strip() if node is not None else ''
+
+
+def _pump_station_gain(S):
+    import math
+    import validation_core as V
+    tap = V.LogTap(S.B)
+    ox, oz = O
+    for name, value in (('pumpRateEnabled', True), ('liquidPumpEnabled', True), ('machineDigEnabled', True),
+                        ('maxMachineDigDepth', PSG_DEEP_LEVELS)):
+        S.setting(name, value)
+    S.setting('enabled', True, typ=REEL_HS)
+    S.setting('freeEndRolesEnabled', True, typ=REEL_HS)
+    S.setting('sprinklersEnabled', True, typ='RimMandrake.FlowWorks.Sprinklers.RM_SprinklerSettings')
+    engine = S.B.call('jawa/mod_settings_field', typeName=SETTINGS, field='depthEngineEnabled', action='get').get('value')
+    require(str(engine).lower() == 'true', 'the depth engine is off (it snaps at load): %s' % engine)
+    per_cell_l = S.B.call('jawa/mod_settings_field', typeName=REEL_HS, field='hoseLitresPerCell', action='get').get('value')
+    hold = S.B.call('jawa/mod_settings_field', typeName=REEL_HS, field='hoseHoldsLiquid', action='get').get('value')
+    S.call('jawa/destroy_batch', rects='%d,%d,46,74' % (ox - 2, oz), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,46,74' % (ox - 2, oz))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,46,74' % (ox - 2, oz))
+    S.call('jawa/weather_set', weather='Clear', lockWeather=True)    # no rain into the pools; the reload drops the lock
+
+    def box(x0, z0, w, h):
+        return [(x, z) for x in range(x0, x0 + w) for z in range(z0, z0 + h)]
+
+    def rig(key, ax, az, pump_def, hw, top, deep):
+        """One rig at pump Position (ax, az): hw = half width past Position, top = the footprint's top row past az."""
+        R = {'key': key, 'pump': (ax, az), 'def': pump_def, 'deep': deep, 'pool': box(ax - 1, az - 4, 3, 4)}
+        R['reelN'], R['endN'] = (ax - 1, az + top + 1), (ax - 1, az + top + PSG_END_RUN)
+        R['reelE'], R['endE'] = (ax + hw + 1, az), (ax + hw + PSG_END_RUN, az)
+        R['catchN'] = box(R['endN'][0] - 1, R['endN'][1] + 1, 3, 3)    # beyond each free end: the outlet pours into a D8
+        R['catchE'] = box(R['endE'][0] + 1, R['endE'][1] - 1, 3, 3)    # neighbour that is a channel (pump_outflow_live)
+        R['tank'], R['head'], R['battery'] = (ax - hw - 9, az), (ax - hw - 6, az), (ax + hw + 3, az - 3)
+        R['pipes'] = [(ax + hw - k, az) for k in range(0, 2 * hw + 8)]  # under the pump (garden precedent) to the tank
+        levels, water = (PSG_DEEP_LEVELS, PSG_DEEP_WATER_M) if deep else (PSG_SHALLOW_LEVELS, PSG_SHALLOW_WATER_M)
+        S.dig(R['pool'], levels)
+        S.dig(R['pool'], 0, water_m=water)
+        S.dig(R['catchN'] + R['catchE'], PSG_CATCH_LEVELS)
+        return R
+
+    rigs = [rig('R', ox + 12, oz + 6, 'RM_LiquidPump', 0, 0, False), rig('L', ox + 12, oz + 30, 'RM_LiquidPump', 0, 0, True),
+            rig('S', ox + 12, oz + 54, 'RM_PumpingStation_Repaired', 1, 1, True)]
+    ctrl = {'shallow': box(ox + 32, oz + 2, 3, 4), 'deep': box(ox + 37, oz + 2, 3, 4)}
+    S.dig(ctrl['shallow'], PSG_SHALLOW_LEVELS)
+    S.dig(ctrl['shallow'], 0, water_m=PSG_SHALLOW_WATER_M)
+    S.dig(ctrl['deep'], PSG_DEEP_LEVELS)
+    S.dig(ctrl['deep'], 0, water_m=PSG_DEEP_WATER_M)
+
+    def build(ops):
+        b = S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
+        require(int(b.get('survived') or 0) >= len(ops), 'build_batch built less than asked: %s' % str(b)[:300])
+
+    build(['RM_UniversalPipe:%d,%d' % c for R in rigs for c in R['pipes']] + ['RM_LiquidTank:%d,%d' % R['tank'] for R in rigs])
+    build([op for R in rigs for op in ('%s:%d,%d' % ((R['def'],) + R['pump']), 'RM_SprinklerHead:%d,%d' % R['head'],
+                                        V.reel_toward(R['reelN'], R['endN']), V.reel_toward(R['reelE'], R['endE']),
+                                        'Battery:%d,%d,0' % R['battery'])])
+    S.ticks(2)
+
+    def thing(defn, at):
+        th = S.call('jawa/list_things', defName=defn, rect='%d,%d,1,1' % at, limit=2).get('things') or []
+        return th[0].get('id') if th else None
+
+    for R in rigs:
+        bat = thing('Battery', R['battery'])
+        require(bat is not None, 'no Battery at %s to charge' % (R['battery'],))
+        got = S.call('jawa/battery_set', thing=bat, mode='setPct', value=1.0)
+        require((got.get('storedEnergyPctAfter') or 0) >= 0.99, 'battery at %s not charged: %s' % (R['battery'], str(got)[:160]))
+        cap = S.hp('tank:%d,%d' % R['tank']).get('capacity')
+        require(cap, 'no tank capacity at %s' % (R['tank'],))
+        txt = S.sc(NSP, 'ProofTank', '%d,%d;Store;%s;%d' % (R['tank'] + (FRESH, int(cap))))
+        require(txt.startswith('TANK') and _num(txt, 'units') == int(cap), 'tank at %s not filled: %s' % (R['tank'], txt))
+        mode = S.sc(NSP, 'ProofPump', '%d,%d;draw' % R['pump'])
+        require(mode.startswith('PUMP') and 'pour=False' in mode, 'pump at %s not in draw mode: %s' % (R['pump'], mode))
+    for R in rigs:
+        powered = _poll_ticks(S, lambda R=R: S.hp('pump:%d,%d' % R['pump']).get('powered'), PSG_POWER_BOUND)
+        require(powered is not None, '%s pump never read powered beside a charged battery' % R['key'])
+        for side in 'NE':
+            lay = S.hp('lay:%d,%d,%d,%d' % (R['reel' + side] + R['end' + side]))   # the reel's footprint corner (_hose_plot)
+            require(lay.get('success') and lay.get('layOk'), '%s: hose %s would not lay: %s' % (R['key'], side, lay))
+            role = S.sc('RimMandrake.FlowWorks.Machinery.RM_LineProofs', 'ProofHoseRole', '%d,%d;Outflow' % R['reel' + side])
+            require(role == 'ROLE role=Outflow', '%s: hose %s not Outflow: %s' % (R['key'], side, role))
+
+    # valid opportunity: the pools stand where the lift test needs them (dEff notches deep, waterM of water)
+    def surface_below_brim(cells):
+        rows = S.cells(cells)
+        return max((q.get('dEff') or 0) * PSG_NOTCH_M - (q.get('waterM') or 0) for q in rows) if rows else None
+
+    for R in rigs:
+        below = surface_below_brim(R['pool'])
+        R['belowBrimM'] = below
+        if R['deep']:
+            require(below is not None and PSG_SMALL_LIFT_M < below <= PSG_STATION_LIFT_M,
+                    '%s pool surface %s m below the brim, not in (%g, %g]' % (R['key'], below, PSG_SMALL_LIFT_M, PSG_STATION_LIFT_M))
+        else:
+            require(below is not None and below <= PSG_SMALL_LIFT_M, '%s pool surface %s m below the brim' % (R['key'], below))
+        R['hoseHoldBoundDl'] = 0
+        for h in S.hp('census').get('hoses') or []:
+            if any(V.reel_at(h.get('reel'), R['reel' + side]) for side in 'NE'):
+                if str(hold).lower() == 'true':     # ceil(cells x litres a cell x RM_Volume.UnitsPerLitre 10)
+                    R['hoseHoldBoundDl'] += math.ceil(int(h.get('pathLen') or 0) * float(per_cell_l or 0) * 10)
+        R['ids'] = {'pump': thing(R['def'], R['pump'])}
+    S.shot('staged', (ox - 2, oz), 46, 74)
+
+    def read(R):
+        want = R['pool'] + R['catchN'] + R['catchE']
+        rows = S.cells(want) or []
+        m = {(q.get('x'), q.get('z')): q.get('dl') for q in rows}
+        dl = lambda cells: sum(int(m.get(c) or 0) for c in cells)   # noqa: E731
+        pump, head = S.hp('pump:%d,%d' % R['pump']), S.hp('sprinkler:%d,%d' % R['head'])
+        net = S.hp('net:%d,%d' % R['pump'])
+        return {'blind': len(m) < len(want), 'pool': dl(R['pool']), 'N': dl(R['catchN']), 'E': dl(R['catchE']), 'tank': _tank_units(S, R['tank']),
+                'powered': pump.get('powered'), 'pour': pump.get('pourMode'), 'moved': pump.get('moved'),
+                'state': head.get('state'), 'lastUnits': head.get('lastUnits'), 'lastNeed': head.get('lastNeed'),
+                'total': head.get('totalUnits'), 'next': head.get('nextPulseTick'), 'lost': net.get('lostUnits'),
+                'spilled': net.get('spilledUnits')}
+
+    def ctrl_dl():
+        return {k: sum(int(q.get('dl') or 0) for q in S.cells(c)) for k, c in ctrl.items()}
+
+    c0 = ctrl_dl()
+    series = {R['key']: [read(R)] for R in rigs}
+    for w in range(PSG_WINDOWS):
+        S.ticks(PSG_CYCLE)
+        for R in rigs:
+            series[R['key']].append(read(R))
+    c1 = ctrl_dl()
+    S.r['psg'] = {'series': series, 'controls': [c0, c1], 'belowBrimM': {R['key']: R['belowBrimM'] for R in rigs}}
+    for R in rigs:
+        S.shot('end_' + R['key'], (R['pump'][0] - 12, R['pump'][1] - 5), 32, 24)
+
+    def fed(a, b):
+        """Which ends a window fed (its catch rose), its pool's fall."""
+        return [s for s in 'NE' if b[s] > a[s]], a['pool'] - b['pool']
+
+    def windows(key):
+        sr = series[key]
+        return [(i, fed(sr[i - 1], sr[i])) for i in range(1, len(sr))]
+
+    blind = [k for k, sr in series.items() if any(r['blind'] for r in sr)]   # a square the cell read did not return
+    judged = lambda key: [x for x in windows(key) if x[0] > PSG_WARM]   # noqa: E731
+    sS, sR, sL = series['S'], series['R'], series['L']
+
+    # 1) the station keeps every end fed
+    miss = [(i, f, d) for i, (f, d) in judged('S') if len(f) < 2 or d <= 0]
+    unpow = [i for i, r in enumerate(sS) if not r['powered'] or r['pour']]
+    S.row('PSG_station_keeps_every_end_fed', not miss and not unpow,
+          {'windowsMissingAnEnd': miss[:6], 'missCount': len(miss), 'judged': len(judged('S')), 'limit': 0,
+           'unpoweredOrPour': unpow[:6]}, unmeasured=bool(blind))
+
+    # 2) the small pump cannot keep them
+    most = max((len(f) for i, (f, d) in judged('R')), default=0)
+    fed_any = sum(1 for i, (f, d) in judged('R') if f)
+    S.row('PSG_small_pump_cannot_keep_them', most < 2 and fed_any > 0,
+          {'mostEndsFedInAWindow': most, 'limit': '< 2', 'windowsFeedingAnEnd': fed_any, 'judged': len(judged('R')),
+           'perWindow': [len(f) for i, (f, d) in judged('R')][:40], 'stationPerWindow': [len(f) for i, (f, d) in judged('S')][:40]},
+          unmeasured=fed_any == 0 or bool(blind))
+
+    # 3) the station draws from the deep pool
+    ctrl_deep = c0['deep'] - c1['deep']
+    drop_S = sS[0]['pool'] - sS[-1]['pool']
+    S.row('PSG_station_draws_deep', drop_S - ctrl_deep > PSG_LEVEL_DL,
+          {'stationPoolFallDl': drop_S, 'deepControlFallDl': ctrl_deep, 'limit': '> control + %d' % PSG_LEVEL_DL,
+           'belowBrimM': rigs[2]['belowBrimM'], 'windows': len(sS) - 1}, unmeasured=bool(blind))
+
+    # 4) the small pump refuses the deep pool
+    drop_L = sL[0]['pool'] - sL[-1]['pool']
+    rose_L = [i for i, (f, d) in windows('L') if f]
+    inspect = None
+    if rigs[1]['ids']['pump'] is not None:
+        for t in S.call('jawa/inspect_string', thingIds=rigs[1]['ids']['pump']).get('things') or []:
+            inspect = ' | '.join(t.get('inspect') or [])
+    want = _psg_too_deep_text()
+    L_powered = all(r['powered'] and not r['pour'] for r in sL)
+    S.row('PSG_small_pump_refuses_deep', L_powered and sL[-1]['moved'] == sL[0]['moved'] and not rose_L
+          and drop_L <= ctrl_deep + PSG_LEVEL_DL and bool(want) and want in (inspect or ''),
+          {'moved': [sL[0]['moved'], sL[-1]['moved']], 'catchRoseInWindows': rose_L[:6], 'poolFallDl': drop_L,
+           'limit': '<= control %d + %d' % (ctrl_deep, PSG_LEVEL_DL), 'belowBrimM': rigs[1]['belowBrimM'],
+           'inspectHasLift': bool(want) and want in (inspect or ''), 'inspect': (inspect or '')[:120], 'windows': len(sL) - 1},
+          unmeasured=not L_powered or inspect is None or not want or bool(blind))
+
+    # 5) a due sprinkler sprays under load (R: the small pump's whole rate is wanted by its ends every cycle)
+    pulses = []
+    for i in range(1, len(sR)):
+        a, b = sR[i - 1], sR[i]
+        if a['next'] != b['next'] and (a['lastNeed'] or 0) > 0:
+            f, d = fed(a, b)
+            pulses.append({'w': i, 'state': b['state'], 'units': b['lastUnits'], 'need': b['lastNeed'], 'endsFed': len(f)})
+    bad = [p for p in pulses if not (p['state'] == 'Spraying' and (p['need'] or 0) > 0 and p['units'] == p['need'] and p['endsFed'] >= 1)]
+    S.row('PSG_due_sprinkler_sprays_under_load', len(pulses) >= 2 and not bad,
+          {'pulsesJudged': len(pulses), 'failed': bad[:4], 'limit': 'Spraying, units == need, an end fed', 'pulses': pulses[:4]},
+          unmeasured=len(pulses) < 2 or bool(blind))
+
+    # 6) no liquid made or lost outside the claim
+    per_sq = max((c0[k] - c1[k]) / float(len(ctrl[k])) for k in ctrl)
+    ledger, worst_made, worst_lost = {}, None, None
+    ok = True
+    for R in rigs:
+        sr = series[R['key']]
+        a, b = sr[0], sr[-1]
+        if None in (a['tank'], b['tank'], a['total'], b['total'], a['lost'], b['lost']):
+            ok = None
+            continue
+        gains = (b['N'] - a['N']) + (b['E'] - a['E']) + (b['tank'] - a['tank']) + (b['total'] - a['total'])
+        drop = a['pool'] - b['pool']
+        bound = max(per_sq, 0) * (len(R['pool']) + len(R['catchN']) + len(R['catchE'])) + R['hoseHoldBoundDl']
+        made, lost = gains - drop, drop - gains
+        ledger[R['key']] = {'gains': gains, 'poolFall': drop, 'lostDl': lost, 'bound': int(bound), 'netLost': [a['lost'], b['lost']]}
+        worst_made = made if worst_made is None else max(worst_made, made)
+        worst_lost = lost - bound if worst_lost is None else max(worst_lost, lost - bound)
+        if ok and (made > 0 or lost > bound or b['lost'] != a['lost']):
+            ok = False
+    S.row('PSG_no_liquid_made', bool(ok),
+          {'worstMadeDl': worst_made, 'worstLostPastBoundDl': worst_lost, 'limit': '<= 0 both', 'rigs': ledger,
+           'controlPerSquareFallDl': per_sq, 'blindRigs': blind}, unmeasured=ok is None or bool(blind))
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('PSG_no_new_error_line', not errs,
+          {'errors': [str(e.get('Message', ''))[:160] for e in errs[:5]], 'count': len(errs), 'lostEntries': tap.lost},
+          unmeasured=tap.lost > 0)
+
+
 def _vacuous(v):
     """A read that cannot carry a verdict: nothing, a REFUSED reply, or every field empty/zero. Its row is UNMEASURED."""
     if v is None or (isinstance(v, str) and (not v.strip() or 'REFUSED' in v)):
@@ -4037,6 +4304,7 @@ scene_coating_wash = _run('scene_coating_wash', _coating_wash)
 scene_reel_deployed = _run('scene_reel_deployed', _reel_deployed)
 scene_drawbridge_shores = _run('scene_drawbridge_shores', _drawbridge_shores)
 scene_canal_film_crops = _run('scene_canal_film_crops', _canal_film_crops)
+scene_pump_station_gain = _run('scene_pump_station_gain', _pump_station_gain)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
@@ -4044,7 +4312,7 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_geyser_tub, scene_coating_wash, scene_walk_reload, scene_walk_switch,
                  scene_walk_second_order, scene_source_draws, scene_source_refills, scene_lake_endless,
                  scene_sprinkler_pump, scene_faucet_drink, scene_one_network, scene_reel_deployed,
-                 scene_drawbridge_shores, scene_canal_film_crops)}
+                 scene_drawbridge_shores, scene_canal_film_crops, scene_pump_station_gain)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):

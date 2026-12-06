@@ -448,6 +448,9 @@ namespace RimMandrake.FlowWorks
         public static float tankCapacityMultiplier = 1f;
         // FLOWWORKS_BUILD_PROGRAM_1 Phase 8: the universal pump (first slice, no hoses).
         public static bool liquidPumpEnabled = true;
+        // bigger_pump_serves_more (0.2.0): a pump's rate is shared among its ends, a due sprinkler first, and it lifts only
+        // from a pool within its lift (RM_PumpRate). Off: 0.1.0 (each level a notch, any depth, no hold for sprinklers).
+        public static bool pumpRateEnabled = true;
 
         // ══════════════════════════════════════════════════════════════════
         // MANY_WATERS_DRILL_BUILDINGS_1 — THE DRILL/TAP FAMILY.
@@ -745,6 +748,7 @@ namespace RimMandrake.FlowWorks
             Scribe_Values.Look(ref tankLoopEnabled, "tankLoopEnabled", true);
             Scribe_Values.Look(ref tankCapacityMultiplier, "tankCapacityMultiplier", 1f);
             Scribe_Values.Look(ref liquidPumpEnabled, "liquidPumpEnabled", true);
+            Scribe_Values.Look(ref pumpRateEnabled, "pumpRateEnabled", true);
             // ── MANY_WATERS_DRILL_BUILDINGS_1 (see the block above; contiguous) ─
             Scribe_Values.Look(ref liquidDrillingEnabled, "liquidDrillingEnabled", true);
             Scribe_Values.Look(ref drillYieldChanceMultiplier, "drillYieldChanceMultiplier", 1f);
@@ -2039,7 +2043,7 @@ namespace RimMandrake.FlowWorks
 
             }
 
-            if (Section(list, "Tanks, pumps, pipes and hoses", new[] { "tankLoopEnabled", "tankCapacityMultiplier", "liquidPumpEnabled" }))
+            if (Section(list, "Tanks, pumps, pipes and hoses", new[] { "tankLoopEnabled", "tankCapacityMultiplier", "liquidPumpEnabled", "pumpRateEnabled" }))
             {
             list.Label("A patched-together scavenger tank: a big fixed store of ONE liquid at a "
                      + "time, filled by pouring a container in and drained by filling a container "
@@ -2065,6 +2069,12 @@ namespace RimMandrake.FlowWorks
               + "line (touching it or on a hose run to it), or pours that tank into a dug channel it reaches — one channel level (1,000 litres, "
               + "a cubic metre) every few seconds. A pond it draws from runs down like any other use. Off: pumps sit idle "
               + "and draw no power.");
+
+            list.CheckboxLabeled("Pump rate and lift", ref pumpRateEnabled,
+                "A pump moves a set amount each cycle, shared among the outlets it feeds: the small pump one channel level, "
+              + "a Kludged pumping station 8, a Refurbished one 16. A sprinkler due to spray is served first; the outlets share "
+              + "the rest. A pump lifts only from water within its reach below ground: the small pump 8 m, a pumping station "
+              + "20 m (the deepest dig). Off: every pump draws from any depth and sprinklers need only a working pump.");
 
             }
 

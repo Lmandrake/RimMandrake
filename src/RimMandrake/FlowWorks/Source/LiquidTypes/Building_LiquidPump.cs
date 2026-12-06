@@ -13,6 +13,9 @@ namespace RimMandrake.FlowWorks.LiquidTypes
 	{
 		public int levelsPerCycle = 1;
 		public float reach = 1.5f;
+		/// <summary>bigger_pump_serves_more: how far below the brim the intake still draws, in metres (RM_PumpRate.CanLift).
+		/// Absent = the small pump's (RM_PumpRate.SmallPumpLiftMetres).</summary>
+		public float liftMetres = RM_PumpRate.SmallPumpLiftMetres;
 	}
 
 	/// <summary>
@@ -121,20 +124,40 @@ namespace RimMandrake.FlowWorks.LiquidTypes
 			deadSources.Clear();
 			filledPastOutflow = circle = false;
 			cycle = Find.TickManager.TicksGame / RM_PumpMath.CycleTicks;
-			for (int i = 0; i < levels; i++)
+			bool rated = RimMandrakeFlowWorksSettings.pumpRateEnabled && !pourMode;
+			if (rated)
 			{
-				int before = Moved;
-				string status = pourMode ? TryPour() : TryDraw();
-				if (Moved == before)
+				// bigger_pump_serves_more: this cycle's rate (levels x a notch), less what a due sprinkler head will spray
+				// later in this cycle (it is served before the ends take the rest; pours are not charged)
+				LedgerNow();
+				ledger.Reserve(DueReserveDl());
+			}
+			// a rated pump whose whole rate is spent or held for due heads moves nothing more this cycle (its status stands)
+			if (!rated || ledger.FlowRoom > 0)
+			{
+				for (int i = 0; i < levels; i++)
 				{
-					// a later level that found nothing to move keeps the earlier level's status (it did move)
-					if (i == 0)
+					int before = Moved;
+					string status = pourMode ? TryPour() : TryDraw();
+					if (Moved == before)
 					{
-						lastStatus = status;
+						// a later level that found nothing to move keeps the earlier level's status (it did move)
+						if (i == 0)
+						{
+							lastStatus = status;
+						}
+						break;
 					}
-					break;
+					lastStatus = status;
+					if (rated)
+					{
+						ledger.TakeFlow(lastMovedUnits);   // bigger_pump_serves_more: the ends share the rate
+						if (ledger.FlowRoom <= 0)
+						{
+							break;
+						}
+					}
 				}
-				lastStatus = status;
 			}
 			NoteNeighbours();
 		}
@@ -143,6 +166,67 @@ namespace RimMandrake.FlowWorks.LiquidTypes
 		private readonly HashSet<int> usedOutflows = new HashSet<int>();
 		private readonly HashSet<int> deadSources = new HashSet<int>();
 		private int cycle;
+
+		// ---------------------------------------------------------------- bigger_pump_serves_more (RM_PumpRate, PumpLiftChecks)
+		/// <summary>This cycle's rate, shared by the ends this pump feeds and the sprinkler heads it serves. Not saved: a load
+		/// opens a fresh cycle.</summary>
+		public readonly RM_PumpLedger ledger = new RM_PumpLedger();
+
+		/// <summary>Set by Sources when a wet source was found past the lift (status RMFlow_PumpTooDeep instead of nothing to draw).</summary>
+		private bool tooDeep;
+
+		/// <summary>The ledger opened for the current cycle at this pump's rate (RM_Sprinkle charges a head's pulse to it).</summary>
+		public RM_PumpLedger LedgerNow()
+		{
+			ledger.Open(Find.TickManager.TicksGame / RM_PumpMath.CycleTicks, RM_PumpRate.RateDl(Ext?.levelsPerCycle ?? 1));
+			return ledger;
+		}
+
+		/// <summary>The lift test for a pool whose surface stands <paramref name="surfaceMetres"/> from the brim; always true with
+		/// the Mod Setting off (0.1.0). A refusal marks tooDeep, so the status names the lift, not an empty intake.</summary>
+		private bool Lifts(double surfaceMetres)
+		{
+			bool lifts = !RimMandrakeFlowWorksSettings.pumpRateEnabled || RM_PumpRate.CanLift(Ext?.liftMetres ?? RM_PumpRate.SmallPumpLiftMetres, surfaceMetres);
+			tooDeep |= !lifts;
+			return lifts;
+		}
+
+		/// <summary>The most one draw may move: a notch, cut to what the rate has left this cycle (switch on, ledger open).</summary>
+		private int DrawCap()
+		{
+			int units = RM_PumpMath.TankUnitsPerLevel;
+			return RimMandrakeFlowWorksSettings.pumpRateEnabled && ledger.Cycle == cycle ? System.Math.Min(units, ledger.FlowRoom) : units;
+		}
+
+		/// <summary>The dL the due sprinkler heads homed to this pump will spray later in this cycle (RM_PumpRate.DueIn): each
+		/// head's last need (0 before its first pulse: that pulse is paid from what the ends left, and records its need). A head is homed to the lowest-id working pump on its net; a head
+		/// whose pumps together cannot pay its pulse is not held for (RM_PumpRate.Reservable).</summary>
+		private int DueReserveDl()
+		{
+			var comp = Sprinklers.RM_MapComponent_Sprinklers.Of(Map);
+			if (comp == null)
+			{
+				return 0;
+			}
+			int now = Find.TickManager.TicksGame;
+			long sum = 0;
+			foreach (Sprinklers.CompRM_SprinklerBase h in comp.Heads)
+			{
+				if (h?.parent?.Map != Map || !h.FeatureEnabled || !h.SwitchOn || !RM_PumpRate.DueIn(now, h.parent.thingIDNumber, h.nextPulseTick))
+				{
+					continue;
+				}
+				List<Building_LiquidPump> pumps = Sprinklers.RM_Sprinkle.PumpsFor(h.parent);
+				if (pumps.Count == 0 || pumps[0] != this)
+				{
+					continue;
+				}
+				long rates = 0;
+				foreach (Building_LiquidPump p in pumps) rates += RM_PumpRate.RateDl(p.Ext?.levelsPerCycle ?? 1);
+				sum += RM_PumpRate.Reservable(h.lastNeed, rates);
+			}
+			return (int)System.Math.Min(int.MaxValue, sum);
+		}
 		private string warning;
 
 		/// <summary>A drawable source cell: a channel cell with fill, or a natural body's source cell (never a dry nozzle cell,
@@ -166,12 +250,13 @@ namespace RimMandrake.FlowWorks.LiquidTypes
 			{
 				s.channel = true;
 				s.fluid = ex.FluidAt(c) ?? ex.ActiveFluid;
-				return s.fluid != null;
+				return s.fluid != null && Lifts(ex.WaterSurfaceMetresAt(c));   // bigger_pump_serves_more: wet, but not past this pump's lift
 			}
 			if (ex.IsSourceCell(c) && SourceTake(ex, c) > 0)   // POND_PUMP_FIX_LAST_DROP_COUNTS: any decilitre (exact-level on), a whole notch (off)
 			{
 				s.fluid = ex.Stock.BodyAt(Map, c, ex)?.fluid ?? ex.ActiveFluid;
-				return s.fluid != null;
+				// a limited pond drawn down past the lift is refused (a limitless body stands at its brim)
+				return s.fluid != null && Lifts(ex.Stock.SurfaceHeightOf(Map, ex.Stock.BodyAt(Map, c, ex), ex) * RM_LevelSolve.MetresPerUnit);
 			}
 			return false;
 		}
@@ -197,6 +282,7 @@ namespace RimMandrake.FlowWorks.LiquidTypes
 			}
 			int units = RM_PumpMath.TankUnitsPerLevel;
 			int give = s.channel ? RM_PumpMath.ChannelTakeUnits(units, ex.WaterDlAt(s.cell)) : SourceTake(ex, s.cell);
+			give = System.Math.Min(give, DrawCap());   // bigger_pump_serves_more: cut to the rate the ends have left this cycle
 			return RM_PumpMath.TankTakeUnits(give, Machinery.RM_LiquidNet.Room(this, l), true);
 		}
 
@@ -204,6 +290,7 @@ namespace RimMandrake.FlowWorks.LiquidTypes
 		/// networks, in reel-id order.</summary>
 		private List<Source> Sources(RM_MapComponent_Excavation ex)
 		{
+			tooDeep = false;
 			var list = new List<Source>();
 			foreach (IntVec3 c in ReachCells())
 			{
@@ -306,14 +393,14 @@ namespace RimMandrake.FlowWorks.LiquidTypes
 			{
 				return "RMFlow_PumpNoTank".Translate();
 			}
-			int units = RM_PumpMath.TankUnitsPerLevel;
+			int units = DrawCap();
 			List<Source> sources = Sources(ex);
 			List<RM_NetPort> outflows = RM_LiquidNet.PortsOf(this, RM_FreeEndRole.Outflow);
 			if (sources.Count == 0)
 			{
 				return outflows.Count == 0 && NetTanks().Count == 0
 					? (RM_LiquidNet.TooLarge(this) ? "RMFlow_NetTooLarge".Translate() : "RMFlow_PumpNoTank".Translate())
-					: "RMFlow_PumpNothingToDraw".Translate();
+					: tooDeep ? "RMFlow_PumpTooDeep".Translate() : "RMFlow_PumpNothingToDraw".Translate();
 			}
 			// rev 2 §3.3 (RM_LiquidNetKernel.PumpNext, selftested): Outflow ends first (rotated, one level each per cycle), then
 			// the tanks in fill order; a refused move marks that source dead for this cycle and the next pair is tried

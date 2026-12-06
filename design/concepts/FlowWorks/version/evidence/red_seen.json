@@ -428,6 +428,19 @@
   "rc": 1,
   "test_blob": "b2225384005543e872cf9c0caee3be6c1b6dfa81"
  },
+ "T_PUMP_LIFT_OFFLINE": {
+  "at": "2026-12-06T06:33:03Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PumpLift*",
+  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "last": "24 of 48 wrong; first: DugReach levels 1 unpowered: moved 10000 delivered 10000 expected 0",
+  "patch": "--- a/src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidPump.cs\t2026-12-05 22:30:24.403896800 -0800\n+++ b/src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidPump.cs\t2026-12-05 22:30:24.413997300 -0800\n@@ -106,7 +106,7 @@\n \t\t\t{\n \t\t\t\treturn;\n \t\t\t}\n-\t\t\tif (!Running)\n+\t\t\tif (false && !Running)   // PLANT: an intake that draws with no pump\n \t\t\t{\n \t\t\t\tlastStatus = \"\";\n \t\t\t\twarning = null;\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidPump.cs"
+  ],
+  "patch_sha": "9756ae05b7c96f35",
+  "rc": 1,
+  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
  "T_QUARRY": {
   "at": "2026-11-23T04:31:22Z",
   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only DigFind*",

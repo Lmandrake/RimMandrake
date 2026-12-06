@@ -389,6 +389,7 @@
     <Compile Include="Machinery\CompLiquidPipeAdapter.cs" />
     <Compile Include="Machinery\RM_LiquidWorksRuins.cs" />
     <Compile Include="RM_PumpMath.cs" />
+    <Compile Include="RM_PumpRate.cs" />
     <Compile Include="RM_WallFaceMath.cs" />
     <Compile Include="RM_PitReliefMath.cs" />
     <Compile Include="RM_LiquidSurface.cs" />

@@ -4,7 +4,10 @@
   RM_PumpExtension: several levels a cycle, reaching water up to 4 cells off, into every tank on its hose
   line. Same Wrecked -> Kludged -> Repaired grammar as RM_IndustrialLiquidWorks.xml (ruin scattered beside
   any registered liquid). Draw/pour gizmo as the small pump.
-  PROVISIONAL: levels per cycle (kludged 2, repaired 4), reach 4, power, costs.
+  bigger_pump_serves_more (FlowWorks 0.2.0): levels per cycle Kludged 8, Repaired 16 = 8x and 16x the small pump's 1
+  (scope_proposal_0.2.0.md "Industrial works that fit their jobs", owner-approved); lift 20 m = the deepest dig
+  (RM_DigDepthMath.MaxDigCeiling 40 notches x 0.5 m); the small pump lifts 8 m (RM_PumpRate.SmallPumpLiftMetres).
+  PROVISIONAL: reach 4 (bar works_on_approved_footprints), power, costs.
   Art: one painted sprite per tier (artpipe fwart_RM_PumpingStation_*), drawn 3x3 over the 3x2 footprint.
 -->
 <Defs>
@@ -95,7 +98,8 @@
     </comps>
     <modExtensions>
       <li Class="RimMandrake.FlowWorks.LiquidTypes.RM_PumpExtension">
-        <levelsPerCycle>2</levelsPerCycle>
+        <levelsPerCycle>8</levelsPerCycle>
+        <liftMetres>20</liftMetres>
         <reach>4</reach>
       </li>
       <li Class="RimMandrake.FlowWorks.Machinery.RM_MachineToggleExtension">
@@ -136,7 +140,8 @@
     </comps>
     <modExtensions>
       <li Class="RimMandrake.FlowWorks.LiquidTypes.RM_PumpExtension">
-        <levelsPerCycle>4</levelsPerCycle>
+        <levelsPerCycle>16</levelsPerCycle>
+        <liftMetres>20</liftMetres>
         <reach>4</reach>
       </li>
       <li Class="RimMandrake.FlowWorks.Machinery.RM_MachineToggleExtension">
