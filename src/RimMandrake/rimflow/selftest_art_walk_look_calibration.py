@@ -105,7 +105,8 @@ def t_the_art_and_walk_rows_are_model_rows_on_the_launch_brief():
 def t_an_art_or_walk_case_goes_through_the_production_look():
     check("art fixture: the three pictures read on their pins", all(AW.picture_bytes(f) for f in AW.FACINGS))
     check("art fixture: the bad north picture is the south picture's bytes, the good one is the real north",
-          [AW.art_files(c)[NORTH_IN_ROOM] == AW.picture_bytes("south") for c in AW.CASES["art"]] == [True, False])
+          [AW.art_files(c)[NORTH_IN_ROOM] for c in AW.CASES["art"]] ==
+          [AW.picture_bytes("south"), AW.picture_bytes("north")])
     bad, good = AW.CASES["walk_brief"]
     check("walk_brief fixture: the bad case's check is green on its own code", S._check_rc(bad, bad["check"]) == 0)
     check("walk_brief fixture: the bad case's code breaks the bar (the caller-reading check is red on it)",
