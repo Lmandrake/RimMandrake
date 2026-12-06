@@ -1,6 +1,5 @@
 {
  "aliases": [],
- "blocked_on": "REFUSAL_NOTHING_COULD_EVER_PASS: the fix chain ends: judge rm-coverage-judge-1796580461 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1796582703 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`); judging stopped on MachineLooks (coverage_judge.py release <dir> --why ... grants one more look)",
  "budget": {
   "cap": 4000000,
   "charges": [
@@ -183,6 +182,17 @@
   "reserve": 60000,
   "spent": 7185652
  },
+ "coverage_releases": [
+  {
+   "at": "2026-12-06T18:54:17Z",
+   "judges_at": [
+    "rm-coverage-judge-1796580461",
+    "rm-coverage-judge-1796582703"
+   ],
+   "rounds_at": 2,
+   "why": "Conductor role read both judge fixes: round 1 (rm-coverage-judge-1796580461) closed 13 of 15 holes; round 2 (rm-coverage-judge-1796582703) corrected two of round 1's own expects, both sound: the turret built while its group was off takes Modern, the default set earlier in the same scene; vanilla ChemfuelPoweredGenerator's CompProperties_Refuelable sets no drawFuelGaugeInMap, so no vanilla bar is drawn there (RimSage). One look to check round 2's fix."
+  }
+ ],
  "coverage_rounds": [
   {
    "at": "2026-12-06T18:07:41Z",
@@ -290,10 +300,6 @@
    "void_system": null
   }
  ],
- "coverage_stop": {
-  "at": "2026-12-06T18:48:32Z",
-  "why": "the fix chain ends: judge rm-coverage-judge-1796580461 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1796582703 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`)"
- },
  "history": [
   {
    "at": "2026-11-23T12:04:57Z",
@@ -476,10 +482,10 @@
    "why": "REFUSAL_NOTHING_COULD_EVER_PASS: the fix chain ends: judge rm-coverage-judge-1796580461 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1796582703 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`); judging stopped on MachineLooks (coverage_judge.py release <dir> --why ... grants one more look)"
   },
   {
-   "at": "2026-12-06T18:49:51Z",
+   "at": "2026-12-06T18:54:17Z",
    "stage": 5,
-   "what": "retry",
-   "why": "run rm-role-designer-1796582610 result rejected: no result.json (a closing message is not a result)"
+   "what": "coverage_release",
+   "why": "Conductor role read both judge fixes: round 1 (rm-coverage-judge-1796580461) closed 13 of 15 holes; round 2 (rm-coverage-judge-1796582703) corrected two of round 1's own expects, both sound: the turret built while its group was off takes Modern, the default set earlier in the same scene; vanilla ChemfuelPoweredGenerator's CompProperties_Refuelable sets no drawFuelGaugeInMap, so no vanilla bar is drawn there (RimSage). One look to check round 2's fix."
   }
  ],
  "item": "RIMMANDRAKE_DESIGN_MACHINE_LOOKS_FIRST_TOUCH_BATTERY_LEADS",
@@ -721,22 +727,13 @@
    "run": "rm-role-designer-1796582087",
    "stage": 4,
    "summary": "Stage 4, Machine Looks: the Cold Reader exam passes again on the stage-3 repair (tree ed233c0d, sheet ac5e7178) by a PARTIAL retake (exam_retake.py plan: changed leaves settings and signs). Two fresh Readers (rm-judge Opus, sheet and tree only) retook e7 e8 e13 x1 x3 x6 and both matched every expect; 14 answers carried forward. Score 20/20, accept_where_reject_core 0, no Challenger miss. Control: a fresh exam-control copy without the settings leaf (strip: group switch, settings switch, Mod Settings); its Reader read all 20 and accepted x6 (the Gimme Some Slack battery gauge still drawn with every group off), sourced on settings, so the scenarios discriminate. exam_reads.json re-recorded."
-  },
-  {
-   "at": "2026-12-06T18:49:51Z",
-   "outcome": "rejected",
-   "run": "rm-role-designer-1796582610",
-   "stage": 5,
-   "why": [
-    "no result.json (a closing message is not a result)"
-   ]
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
  "stage": 5,
- "status": "blocked",
+ "status": "ready",
  "voided": {
   "moved": [
    {
@@ -785,9 +782,85 @@
     "unit": "rm-role-designer-1796582610",
     "void": "void-490b45459daf",
     "why": "stopped (at_easy_spot): lukas has 9% of its week left with 76 h to its reset, and the Designer is over its day (4.3 M weighted used, 4 M more for this run, cap 8 M); Machine Looks is not waited on: it is off for builds. Resume after the switch to steven or the reset. Undo: ./pipe on role:Designer"
+   },
+   {
+    "after": {
+     "at": "2026-12-06T18:43:33Z",
+     "inputs": {
+      "exam": "d7a081bf0dbd835a886337b8ab06341f38f3dfb72e037003db7346db99e0eebe",
+      "floor": "04429dbeddf829f905ef34a4588b7d4bbe9927f8d64ceae12f237b637a0c2b57",
+      "owner": "48a7854e1cf18dece67b25d940674d79237cecd66b745be85b7ed7847b054328",
+      "root": "d85c5f77c22a066cef849c7035803db02d551dde00358154c2045ed703e81595",
+      "scenes": "71b05c98cb4d9a5858fc9db3b8d6c5cb576b3d4c8f9f4eb423b146297f0082d5",
+      "sheet": "ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646",
+      "tree": "ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf"
+     },
+     "manifest": {
+      "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+      "designer_exam.md": "6ec8760e9b57a40efe589a6ee69489f9405c25bde9f9dec22493ecf975807ed2"
+     },
+     "outcome": "done",
+     "owner_uncited": [
+      "1796523970091861724"
+     ],
+     "pinned_at": {
+      "exam": "24e028c822b90aace79707404d4eb86437eac25e",
+      "floor": "24e028c822b90aace79707404d4eb86437eac25e",
+      "root": "24e028c822b90aace79707404d4eb86437eac25e",
+      "scenes": "24e028c822b90aace79707404d4eb86437eac25e",
+      "sheet": "24e028c822b90aace79707404d4eb86437eac25e",
+      "tree": "24e028c822b90aace79707404d4eb86437eac25e"
+     },
+     "quick_look": {
+      "offer": false,
+      "why": "No Machine Looks code exists (every in-scope inventory entry is impl absent); the battery's looks that are built ship in Gimme Some Slack and are out of scope here."
+     },
+     "run": "rm-role-designer-1796582087",
+     "stage": 4,
+     "summary": "Stage 4, Machine Looks: the Cold Reader exam passes again on the stage-3 repair (tree ed233c0d, sheet ac5e7178) by a PARTIAL retake (exam_retake.py plan: changed leaves settings and signs). Two fresh Readers (rm-judge Opus, sheet and tree only) retook e7 e8 e13 x1 x3 x6 and both matched every expect; 14 answers carried forward. Score 20/20, accept_where_reject_core 0, no Challenger miss. Control: a fresh exam-control copy without the settings leaf (strip: group switch, settings switch, Mod Settings); its Reader read all 20 and accepted x6 (the Gimme Some Slack battery gauge still drawn with every group off), sourced on settings, so the scenarios discriminate. exam_reads.json re-recorded."
+    },
+    "before": null,
+    "entry": {
+     "at": "2026-12-06T18:49:51Z",
+     "outcome": "rejected",
+     "run": "rm-role-designer-1796582610",
+     "stage": 5,
+     "why": [
+      "no result.json (a closing message is not a result)"
+     ]
+    },
+    "field": "results",
+    "first": false,
+    "index": 8,
+    "unit": "rm-role-designer-1796582610",
+    "void": "void-490b45459daf",
+    "why": "stopped (at_easy_spot): lukas has 9% of its week left with 76 h to its reset, and the Designer is over its day (4.3 M weighted used, 4 M more for this run, cap 8 M); Machine Looks is not waited on: it is off for builds. Resume after the switch to steven or the reset. Undo: ./pipe on role:Designer"
+   },
+   {
+    "after": {
+     "at": "2026-12-06T18:48:32Z",
+     "stage": 5,
+     "what": "coverage_stop",
+     "why": "REFUSAL_NOTHING_COULD_EVER_PASS: the fix chain ends: judge rm-coverage-judge-1796580461 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1796582703 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`); judging stopped on MachineLooks (coverage_judge.py release <dir> --why ... grants one more look)"
+    },
+    "before": null,
+    "entry": {
+     "at": "2026-12-06T18:49:51Z",
+     "stage": 5,
+     "what": "retry",
+     "why": "run rm-role-designer-1796582610 result rejected: no result.json (a closing message is not a result)"
+    },
+    "field": "history",
+    "first": false,
+    "index": 29,
+    "unit": "rm-role-designer-1796582610",
+    "void": "void-490b45459daf",
+    "why": "stopped (at_easy_spot): lukas has 9% of its week left with 76 h to its reset, and the Designer is over its day (4.3 M weighted used, 4 M more for this run, cap 8 M); Machine Looks is not waited on: it is off for builds. Resume after the switch to steven or the reset. Undo: ./pipe on role:Designer"
    }
   ],
-  "spend_refs": []
+  "spend_refs": [
+   "run rm-role-designer-1796582610"
+  ]
  },
  "waiting_owner_feed": "48a7854e1cf18dece67b25d940674d79237cecd66b745be85b7ed7847b054328"
 }
