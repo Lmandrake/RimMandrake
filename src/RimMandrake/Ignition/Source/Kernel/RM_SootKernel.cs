@@ -129,7 +129,8 @@ namespace RimMandrake.Ignition
 
         /// <summary>Soot the thing `key`, which wears `current` now. Returns the paint to put on it, or null when it already
         /// wears it. A second blast never lightens soot and never forgets the paint the thing had before the first; if the
-        /// paint changed since the soot went on (a colonist cleaned or repainted it), the new paint is the one remembered.</summary>
+        /// colonist cleaned the soot before the weather pass, keep the paint that cleaning would restore. If the colonist
+        /// repainted it, remember the new paint.</summary>
         public string Lay(string key, bool floor, string current, SootLevel level, int ticks)
         {
             if (level == SootLevel.None || string.IsNullOrEmpty(key)) return null;
@@ -140,7 +141,7 @@ namespace RimMandrake.Ignition
             }
             else if (current != r.Applied)
             {
-                r.Prev = current;
+                if (current != null) r.Prev = current;
                 r.Level = SootLevel.None;
                 r.TicksLeft = 0;
             }
