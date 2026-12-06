@@ -2081,3 +2081,31 @@ Outcome: CLEAN
 - what: Read `selftest_close_repaired_in_run.py` whole against `design/specs/2026-12-01-close-repaired-in-run/boundary.md` (7 of 7 promises). Verified all 7 promise tests cover `same_run_refusal` (all 7 repairable causes, `NOTHING_TO_PUBLISH` stripping, `refusal_line` round-trips, real `_close_gate` boilerplate disambiguation), active closing run holds (`live`, `in_bundle`, `run_hold`, `claimed`, `run_hold` on `built`/`validated`), `blind`/`unseen` blocking, one cold `close_fix` fallback + owner hold/chain depth gates + `stopped` after retry, all four brief texts including `finish.py` and full `REPAIR:` preservation, isolated temp-dir `list_effect.tick` checks (no live state written), and 3 planted faults. `selftest_close_repaired_in_run.py` passed (`PASS`) and `code_review_status.py check` read `CLEAN` (7 of 7). Marked clean; `new_machinery_review.py holds` exited 0 on all 4 ticket files.
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE claude_bounded.sh   Sat Dec  5 18:35:41 PST 2026
+- files: src/RimMandrake/Utils/claude_bounded.sh
+- result: CLEAN
+- what: Read `claude_bounded.sh` whole against `design/specs/2026-11-23-launch-permissions/boundary.md` and `selftest_launch_permissions.py`. Verified `skip_args`, `effort_wanted`, seat tmp flock, systemd scope probe, delegated tool cgroup, and terminal reset. `selftest_launch_permissions.py` passed (`GREEN: 0 failed`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE scene_core.py   Sat Dec  5 18:35:41 PST 2026
+- files: src/RimMandrake/Utils/scene_core.py
+- result: CLEAN
+- what: Read `scene_core.py` whole against `design/specs/2026-11-23-scene-library/boundary.md`. Verified `Refused`, `NotBuilt`, `Fault`, `Receipt` marks, `Value` guards, and `RunResult.hit` unknown handling. `code_review_status.py check` read CLEAN (26 of 26). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE scene_repeats.py   Sat Dec  5 18:35:41 PST 2026
+- files: src/RimMandrake/Utils/scene_repeats.py, src/RimMandrake/Utils/selftest_scene_repeats.py
+- result: CLEAN
+- what: Read `scene_repeats.py` and `selftest_scene_repeats.py` whole against `design/specs/2026-11-23-bridge-v2/boundary.md` §STAMP AGAIN. Verified relative station digests, mod digests, cluster spacing, reset stops, fresh-process checks, counts, and breach overrides. `selftest_scene_repeats.py` passed (8 checks passed). Marked both clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE scene_library_mutants.py   Sat Dec  5 18:35:41 PST 2026
+- files: src/RimMandrake/Utils/scene_library_mutants.py
+- result: CLEAN
+- what: Read `scene_library_mutants.py` whole against `design/specs/2026-11-23-scene-library/boundary.md`. Verified isolated temp copies, exact single-match replacement, and expected-test failure matching across all 48 mutants. Ran cleanly: 48 of 48 plants seen red. Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
