@@ -540,10 +540,14 @@ def t_builder_repaired_row_keeps_its_judge_look():
     old = dict(look, commit=tr.c0)
     tr.put(tr.c(JB.SEALED_REL), json.dumps(dict(old, seal_sha256=JB._seal_digest(old))) + "\n")
     stale = read()
+    incomplete = dict(look, both_readings_shown=False)
+    tr.put(tr.c(JB.SEALED_REL), json.dumps(dict(incomplete, seal_sha256=JB._seal_digest(incomplete))) + "\n")
+    one_reading = read()
     tr.put(tr.c(JB.SEALED_REL), json.dumps(dict(look, seal_sha256=JB._seal_digest(look))) + "\n")
     valid = read()
-    return (all(x["state"] != "met" for x in (absent, invalid, stale)) and "repaired_check" in " ".join(absent["why"])
-            and valid["state"] == "met"), (absent["why"], invalid["why"], stale["why"], valid["why"])
+    return (all(x["state"] != "met" for x in (absent, invalid, stale, one_reading))
+            and "repaired_check" in " ".join(absent["why"]) and valid["state"] == "met"), (
+                absent["why"], invalid["why"], stale["why"], one_reading["why"], valid["why"])
 
 
 def t_recorded_walk_brief():
