@@ -1,261 +1,1072 @@
 {
  "mod": "GimmeSomeSlack",
- "version": "0.3.0",
- "ran_at": "2026-11-30T22:24:22-0800",
- "seconds": 7.1,
- "dump_read_seconds": 5.7,
- "dump": "/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/DefDump/captures/2026-11-27T16-32-44Z",
- "by": "design/concepts/GimmeSomeSlack/version/preflight_throwaway.py (throwaway, no model)",
+ "version": "0.4.0",
+ "program": "src/RimMandrake/rimflow/preflight.py",
+ "page": "design/specs/2026-12-05-preflight-one-program/boundary.md",
+ "at": "2026-12-06T10:42:45Z",
  "verdict": "refuse",
- "checks": [
-  {
-   "check": "bars_match_required_ids",
-   "result": "pass",
-   "n": 66
-  },
-  {
-   "check": "every_bar_has_a_test",
-   "result": "pass",
-   "n": 66
-  },
-  {
-   "check": "every_test_names_its_stage",
-   "result": "pass",
-   "n": 268
-  },
-  {
-   "check": "every_cited_test_is_listed",
-   "result": "pass",
-   "n": 792
-  },
-  {
-   "check": "game_tests_say_why",
-   "result": "pass",
-   "n": 215
-  },
-  {
-   "check": "full_list_tests_say_why",
-   "result": "pass",
-   "n": 0
-  },
-  {
-   "check": "named_files_exist",
-   "result": "pass",
-   "n": 1779
-  },
-  {
-   "check": "inventory_evidence_exists",
-   "result": "pass",
-   "n": 99
-  },
-  {
-   "check": "built_mod_decider_entries_exist",
-   "result": "refuse",
-   "n": 41
-  },
-  {
-   "check": "built_mod_offline_deciders_run",
-   "result": "refuse",
-   "n": 22
-  },
-  {
-   "check": "built_offline_tests_green",
-   "result": "pass",
-   "n": 48
-  },
-  {
-   "check": "named_defs_and_symbols_real",
-   "result": "pass",
-   "n": 90
-  },
-  {
-   "check": "our_defs_in_dump",
-   "result": "note",
-   "n": 57,
-   "note": "0 of our 57 defNames are absent from the dump (dump predates them, or they failed to load): "
-  },
-  {
-   "check": "named_mods_on_the_tier",
-   "result": "pass",
-   "n": 3
-  },
-  {
-   "check": "tier_loads_all_dlc",
-   "result": "pass",
-   "n": 1
-  },
-  {
-   "check": "mod_packageid_on_tier",
-   "result": "pass",
-   "n": 1
-  },
-  {
-   "check": "held_statements_placed",
-   "result": "pass",
-   "n": 18
-  },
-  {
-   "check": "held_statements_without_a_bar",
-   "result": "note",
-   "n": 21,
-   "note": "5 of 21 placed statements sit on no bar of this version (requests, other mods' art, next version)"
-  },
-  {
-   "check": "lock_pins_current",
-   "result": "pass",
-   "n": 9
-  }
+ "exit_passes": false,
+ "routes": [
+  "Stage 1",
+  "Stage 3"
  ],
  "refusals": [
   {
-   "check": "built_mod_decider_entries_exist",
-   "line": "sc_every_switch_off, sc_fallen_wire_curve_look, sc_launch_warns_snapping_wires",
-   "evidence": "scenes.json names entry points that are not defined: 'def <entry>(' occurs 0 times in the named file",
-   "smallest_fix": "Stage 3 builds the entry points, each red first",
-   "return_to": "3"
+   "check": "owed_to_the_build",
+   "line": "test T_CONDUCTIVE_LIQUID_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Utils/selftest_gimmesomeslack.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
   },
   {
-   "check": "built_mod_offline_deciders_run",
-   "line": "T_CORD_ENTERS_HOLE_OFFLINE, T_FALLEN_CURVE_OFFLINE, T_LAUNCH_WARNING_OFFLINE, T_SHOCK_SWITCH_OFFLINE",
-   "evidence": "specified at this lock, not built",
-   "smallest_fix": "Stage 3 builds them, red first",
-   "return_to": "3"
+   "check": "owed_to_the_build",
+   "line": "test T_CORD_ENTERS_HOLE_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/Source/SelfTest/HoleEntryChecks.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_CORD_ENTRY_CENSUS",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/selftest_gss_cord_entry_census.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_CORD_GEOMETRY_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/Source/SelfTest/CordGeometryChecks.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_FALLEN_CURVE_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Utils/selftest_gimmesomeslack.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_IGNITION_SPARK_ROUTE_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Utils/selftest_gimmesomeslack.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_IGNITION_WIND_SWAY_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Utils/selftest_gimmesomeslack.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_KEEP_WIRES_OFF_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Utils/selftest_gimmesomeslack.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_LAUNCH_WARNING_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Utils/selftest_gimmesomeslack.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_LINE_RESTYLE_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/Source/SelfTest/LineRestyleChecks.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_LOOK_ICONS_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/Source/SelfTest/LookIconChecks.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_MAIN_THREAD_TEXTURES_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/selftest_gss_main_thread_textures.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_MAST_BEHIND_TALL_SOUTH_PICTURE_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/selftest_gss_mast_behind_tall_south_picture.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_NO_KINK_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/Source/SelfTest/KinkChecks.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_POLE_SOUTH_DRAWS_FRONT_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/selftest_gss_pole_south_draws_front.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_REJOIN_CLEARS_CUT_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Utils/selftest_gimmesomeslack.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_RETRACT_JOB_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Utils/selftest_gimmesomeslack.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_SETTINGS_SWEEP_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/selftest_gss_settings_sweep.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_SETTINGS_ZERO_FOUR_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Utils/selftest_gimmesomeslack.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_SHOCK_FLOOR_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Utils/selftest_gimmesomeslack.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_SHOCK_RULE_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/Source/SelfTest/ShockRuleChecks.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_SHOCK_SWITCH_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/Source/SelfTest/ShockSwitchChecks.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_SPAN_ENDS_ON_INSULATORS_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/selftest_gss_span_ends_on_insulators.py is not written yet (RIMMANDRAKE_SEAT_SLACK_SPAN_ENDS_ON_POLE_INSULATORS)",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_STATICS_CENSUS",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/selftest_gss_statics_census.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_SWITCH_EXIT_STRAIGHT_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/Source/SelfTest/SwitchExitChecks.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_SWITCH_LIGHT_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/Source/SelfTest/SwitchLightChecks.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_SWITCH_OFF_NODE_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/Source/SelfTest/SwitchOffChecks.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_WALL_LAMP_LOOKS_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/Source/SelfTest/WallLampLookChecks.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_WALL_PLUG_STRAIGHT_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/Source/SelfTest/WallPlugChecks.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_WIRE_JOBS_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Utils/selftest_gimmesomeslack.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_ZAP_RULE_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Utils/selftest_gimmesomeslack.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_battery_takes_looks",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/review/close_020_stations.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_cord_entry_pump",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/live_probes/cord_entry_pump_live.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_cords_under_items",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_electrified_liquid_live",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation_aerial.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_every_switch_off",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_fallen_wire_curve_look",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation_aerial.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_ignition_wind_sway_live",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation_aerial.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_launch_warns_snapping_wires",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_lone_pole_broken_wires",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation_aerial.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_look_menu_icons",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_no_roof_over_pole",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_pole_icons_loaded",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_pole_south_of_tree",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_rejoin_clears_cut_wire",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/review/station_048_rejoin.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_restyle_whole_line",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_severed_pole_clicks",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation_aerial.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_ship_ground_wire_snaps",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_shock_floor_live",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation_aerial.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_stub_joins",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/northstar/live_stub_joins.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_switch_light",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_switch_off_ends",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_wall_lamp_looks",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_wire_jobs_live",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation_aerial.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_zap_bodies_live",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation_aerial.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_zero_four_switches_live",
+   "evidence": "marked new: src/RimMandrake/GimmeSomeSlack/validation.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_D00_n1_S0",
+   "evidence": "entry MX_D00_n1_S0 is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_D05_n10_S1",
+   "evidence": "entry MX_D05_n10_S1 is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_D10_n100_S2",
+   "evidence": "entry MX_D10_n100_S2 is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_C00_empty",
+   "evidence": "entry MX_C00_empty is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_F04_T1_S0",
+   "evidence": "entry MX_F04_T1_S0 is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_F11_T2_S3",
+   "evidence": "entry MX_F11_T2_S3 is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_F13_T3_S1",
+   "evidence": "entry MX_F13_T3_S1 is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_F18_T4_S2",
+   "evidence": "entry MX_F18_T4_S2 is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_F25_T6_S1",
+   "evidence": "entry MX_F25_T6_S1 is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_F30_T7_S2",
+   "evidence": "entry MX_F30_T7_S2 is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_F33_T8_S1",
+   "evidence": "entry MX_F33_T8_S1 is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_F39_T9_S3",
+   "evidence": "entry MX_F39_T9_S3 is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_F42_T10_S2",
+   "evidence": "entry MX_F42_T10_S2 is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_F47_T11_S3",
+   "evidence": "entry MX_F47_T11_S3 is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_F51_T12_S3",
+   "evidence": "entry MX_F51_T12_S3 is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_F54_T13_S2",
+   "evidence": "entry MX_F54_T13_S2 is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_F56_T14_S0",
+   "evidence": "entry MX_F56_T14_S0 is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_F60_T15_S0",
+   "evidence": "entry MX_F60_T15_S0 is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_A05_N3_R19_up",
+   "evidence": "entry MX_A05_N3_R19_up is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_A06_N5_R6_fallen",
+   "evidence": "entry MX_A06_N5_R6_fallen is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_A07_N5_R12_up",
+   "evidence": "entry MX_A07_N5_R12_up is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_A08_N5_R19_cut",
+   "evidence": "entry MX_A08_N5_R19_cut is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_A09_N2_R6_cut",
+   "evidence": "entry MX_A09_N2_R6_cut is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_A10_N2_R12_fallen",
+   "evidence": "entry MX_A10_N2_R12_fallen is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_A11_N2_R19_up",
+   "evidence": "entry MX_A11_N2_R19_up is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_MX_A12_N3_R6_fallen",
+   "evidence": "entry MX_A12_N3_R6_fallen is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_SC_doorway_run_is_one_cord",
+   "evidence": "entry SC_doorway_run_is_one_cord is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_SC_cut_never_powered_both_dead",
+   "evidence": "entry SC_cut_never_powered_both_dead is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_SC_cut_battery_each_side_both_live",
+   "evidence": "entry SC_cut_battery_each_side_both_live is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_SC_bend_draws_no_joint_tee_draws_one",
+   "evidence": "entry SC_bend_draws_no_joint_tee_draws_one is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_SC_sparse_room_no_tangle",
+   "evidence": "entry SC_sparse_room_no_tangle is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_SC_cords_all_slack",
+   "evidence": "entry SC_cords_all_slack is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_SC_restring_drafted_no_job",
+   "evidence": "entry SC_restring_drafted_no_job is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_SC_restring_work_scheduler_takes_it",
+   "evidence": "entry SC_restring_work_scheduler_takes_it is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_SC_dead_wire_shocks_nobody",
+   "evidence": "entry SC_dead_wire_shocks_nobody is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_SC_dead_wire_lights_no_fuel",
+   "evidence": "entry SC_dead_wire_lights_no_fuel is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_D1_zero_tick_rereads_same",
+   "evidence": "entry D1_zero_tick_rereads_same is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_SL1_save_landed_new_file_only",
+   "evidence": "entry SL1_save_landed_new_file_only is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_SL2_save_names_no_class_of_ours",
+   "evidence": "entry SL2_save_names_no_class_of_ours is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_SL3_after_load_census_equal",
+   "evidence": "entry SL3_after_load_census_equal is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_Z_log_budget",
+   "evidence": "entry Z_log_budget is not in src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test P_SC_statics_clear_between_games",
+   "evidence": "entry SC_statics_clear_between_games is not in src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "record_evidence",
+   "line": "record.json cord_enters_pipe_device_at_corner",
+   "evidence": "commits ac9d96bf60, b1c4092b41 is not real",
+   "smallest_fix": "correct the evidence path",
+   "route": "Stage 1"
+  },
+  {
+   "check": "offline_green",
+   "line": "test T_FW_PIT_DRAW_CENSUS",
+   "evidence": "red today (rc 1): FAIL vent bubble art missing: /home/mandrake/rm/scratch/BENCH/cx-rimmandrake-fix-new-version-ru-1796549811/src/RimMandrake/FlowWorks/Textures/Things/Mote/RM_VentBubble.png",
+   "smallest_fix": "make it green",
+   "route": "Stage 3"
+  },
+  {
+   "check": "offline_green",
+   "line": "test T_NO_HOSE",
+   "evidence": "red today (rc 2): UNMEASURED: no hose, reel or pipe picture under /home/mandrake/rm/scratch/BENCH/cx-rimmandrake-fix-new-version-ru-1796549811/src/RimMandrake/FlowWorks/Textures, so a copied one could not be seen",
+   "smallest_fix": "make it green",
+   "route": "Stage 3"
   }
  ],
- "name_classes": {
-  "csharp": [
-   "ArchBig",
-   "ArchSmall",
-   "BuildingOnTop",
-   "ClaudeWork",
-   "DecalKind",
-   "ExternalContacts",
-   "FallenTouchdown",
-   "IsBlob",
-   "JunctionPiece",
-   "JunctionTape",
-   "JunctionTin",
-   "LampDefs",
-   "NodeType",
-   "NotifyGroundedAtLaunch",
-   "OwnerMismatchSweep",
-   "PlanRemoval",
-   "PoseJunction",
-   "PostDeSpawn",
-   "PowerNet",
-   "PowerNets",
-   "PrintedStatic",
-   "RebuildContacts",
-   "RimWorld",
-   "StaticConstructorOnStartup",
-   "StubArt",
-   "ThingDef",
-   "TryReconnect"
-  ],
-  "def": [
-   "GravshipLaunch",
-   "HiddenConduit",
-   "PowerConduit",
-   "RM_FallenWireShock",
-   "RM_HoseReel",
-   "RM_RestringSpan",
-   "StandingLamp",
-   "WallLamp",
-   "WaterproofConduit"
-  ],
-  "file": [
-   "AerialLineProfiles",
-   "AerialMath",
-   "AerialProbe",
-   "AerialSelfTest",
-   "AerialSettings",
-   "CompAerialAnchor",
-   "CompPowerTap",
-   "ConduitStylePicker",
-   "ConduitStyles",
-   "ConduitVisuals",
-   "CordAudit",
-   "CordBuilder",
-   "CordEntry",
-   "CordEntryExtension",
-   "CordGraph",
-   "CordShapeAudit",
-   "CordSlideUnderChecks",
-   "CordUnderLiquid",
-   "GimmeSomeSlackMod",
-   "GssSessionReset",
-   "PowerStrip",
-   "PowerTheftConsequences",
-   "RM_AerialAnchors",
-   "RM_AerialRestring",
-   "RM_AerialStyles",
-   "RM_ConduitStyles",
-   "RM_LiveWirePathCost",
-   "RM_MapComponent_Aerial",
-   "RM_MapComponent_ConduitRuns",
-   "RM_MapComponent_CordGraph",
-   "RM_PowerTheft",
-   "RebuildGate",
-   "RestringJob",
-   "SliceWindow",
-   "SnapshotBlock",
-   "SnapshotPool",
-   "SouthDrawsFront",
-   "StubJoinAudit",
-   "StubJoinChecks",
-   "StylePicker",
-   "SwitchFlipChecks",
-   "SwitchLampArt",
-   "SwitchLight",
-   "SwitchLightChecks",
-   "SwitchLightDraw",
-   "TapLedger",
-   "WallMount"
-  ],
-  "name": [
-   "FlowWorks",
-   "GimmeSomeSlack",
-   "MessyConduit",
-   "RimMandrake",
-   "SelfTest",
-   "StarWarsJawa"
-  ],
-  "save_or_id": [
-   "RM_gss_walk_20261015b"
-  ]
- },
- "repairs": [
+ "checks": [
   {
-   "check": "named_defs_and_symbols_real",
-   "sitting": "RIMMANDRAKE_STEWARD_GIMMESOMESLACK_PREFLIGHT_STAGE",
-   "flaw": "the scan read GSS and FlowWorks only, so MandrakePatches' real SouthDrawsFront rule (Source/SouthDrawsFront/) read UNKNOWN",
-   "repair": "MandrakePatches C# and source file and folder names count",
-   "red": "GSS_PREFLIGHT_PLANT=1: refuse (RM_PlantedDefThatIsNotReal, RM_PlantedStaleDef)",
-   "green": "real 0.1.1 spec: pass"
+   "id": "version_locked",
+   "what": "the Design Version is locked and its bars are its own",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "version 0.4.0",
+   "notes": null
   },
   {
-   "check": "held_statements_placed",
-   "sitting": "RIMMANDRAKE_STEWARD_GIMMESOMESLACK_PREFLIGHT_STAGE",
-   "flaw": "it globbed owner_look_defects_*.md only and never saw his walk record gss_walk_20261120.md: a blind pass",
-   "repair": "every numbered row of a gss_walk_*.md 'His points' table counts",
-   "red": "the committed 0.1.0 table: refuse (16 walk rows unplaced); GSS_PREFLIGHT_PLANT=1: refuse",
-   "green": "0.1.1 table: pass (18 placed)"
+   "id": "bars_complete",
+   "what": "the table holds exactly the locked bars",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "79 bars, 79 locked",
+   "notes": null
   },
   {
-   "check": "inventory_evidence_exists",
-   "sitting": "RIMMANDRAKE_STEWARD_GIMMESOMESLACK_PREFLIGHT_STAGE_RUN_THREE",
-   "flaw": "it read every reference but ITEM: as a bare path, so the real 0.3.0 references 'commits ac9d96bf60, b1c4092b41' and 'AerialSelfTest.cs (FallenTouchdown)' read missing",
-   "repair": "'commit(s) <sha>[, <sha>]' is real when each is a commit here; '<path> (<symbol>)' when the file holds the symbol",
-   "red": "GSS_PREFLIGHT_PLANT=1: refuse, naming 'commits ac9d96bf60, 0000000badc0' and 'AerialSelfTest.cs (PlantedNoSuchSymbol)'",
-   "green": "real 0.3.0 record: pass (n=99)"
+   "id": "bars_decided",
+   "what": "every bar names a deciding test and every named test is defined",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "79 bars, 306 tests",
+   "notes": null
   },
   {
-   "check": "built_mod_offline_deciders_run",
-   "sitting": "RIMMANDRAKE_STEWARD_GIMMESOMESLACK_PREFLIGHT_STAGE_RUN_THREE",
-   "flaw": "a test row with no runs_today (T_CORD_ENTERS_HOLE_OFFLINE) crashed the run with KeyError",
-   "repair": "a row with no runs_today reads as not run",
-   "red": "0.3.0 table before the repair: KeyError, no record",
-   "green": "0.3.0 table: T_CORD_ENTERS_HOLE_OFFLINE listed as not run"
+   "id": "stages_named",
+   "what": "every test names its stage; each bar's proves_at is its highest decider",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "306 tests",
+   "notes": null
+  },
+  {
+   "id": "parts_named",
+   "what": "every test names the files it reads, never a whole unit without whole_why",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "306 tests",
+   "notes": null
+  },
+  {
+   "id": "owed_to_the_build",
+   "what": "every test that is not written yet is owed to the offline build",
+   "verdict": "refuse",
+   "refusals": 56,
+   "evidence": "56 new tests",
+   "notes": null
+  },
+  {
+   "id": "files_real",
+   "what": "every built test's file and reads are real",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "306 tests",
+   "notes": null
+  },
+  {
+   "id": "entries_written",
+   "what": "every built live test's entry is written in its file",
+   "verdict": "refuse",
+   "refusals": 42,
+   "evidence": "234 live tests",
+   "notes": null
+  },
+  {
+   "id": "why_game",
+   "what": "every live test says why an offline test cannot decide its bar",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "234 live tests",
+   "notes": null
+  },
+  {
+   "id": "scenes_wired",
+   "what": "every acceptance scene is a test that decides the bars it is required for",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "27 scenes",
+   "notes": null
+  },
+  {
+   "id": "items_real",
+   "what": "every item a test or scene names is in the ledger",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "58 items named",
+   "notes": null
+  },
+  {
+   "id": "pins_current",
+   "what": "each locked file still hashes to its pin in bars.md",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "9 pins read",
+   "notes": null
+  },
+  {
+   "id": "record_evidence",
+   "what": "every record.json impl_evidence path and item is real",
+   "verdict": "refuse",
+   "refusals": 1,
+   "evidence": "103 evidence entries",
+   "notes": null
+  },
+  {
+   "id": "offline_green",
+   "what": "every built offline test passes today",
+   "verdict": "refuse",
+   "refusals": 2,
+   "evidence": "40 built offline tests, 39 commands run",
+   "notes": null
   }
- ]
+ ],
+ "runs": {
+  "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_cords_under_items.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.4,
+   "last": "PASS"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_cords_draw_on_one_seven.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.0,
+   "last": "T_CORD_DRAW_WIRING_OFFLINE: PASS (0 faults)"
+  },
+  "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 474.2,
+   "last": "6087/6087 checks passed"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_dropped_cords_ignore_aerial_master.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.0,
+   "last": "PASS  M2_old_checkpawns_gate reads red"
+  },
+  "python3 src/RimMandrake/Utils/selftest_gss_end_heap_budget.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.0,
+   "last": "gss end-heap budget: ok"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_flip_fresh.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.0,
+   "last": "PASS"
+  },
+  "python3 src/RimMandrake/FlowWorks/selftest_flowworks_pit_draw_census.py": {
+   "result": "FAIL",
+   "rc": 1,
+   "seconds": 1.3,
+   "last": "FAIL vent bubble art missing: /home/mandrake/rm/scratch/BENCH/cx-rimmandrake-fix-new-version-ru-1796549811/src/RimMandrake/FlowWorks/Textures/Things/Mote/RM_VentBubble.png"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --offline-gate": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 510.3,
+   "last": "GATE_JSON {\"red\": [], \"steps\": {\"validation_offline\": {\"rows\": 9, \"not_pass\": [], \"statuses\": {\"O8_lamp_mast_vanilla_register\": \"PASS\", \"O7_gpt_read_fixes\": \"PASS\", \"O1_mod_files\": \"PASS\", \"O2_settings_defaults\": \"PASS\", \"O5_style_art_sane\": \"PASS\", \"O6_review_round1\": \"PASS\", \"O3_core_selftest\": \"PASS\", \"O3n_selftest_can_fail\": \"PASS\", \"O4_python_oracle\": \"PASS\"}, \"wall_s\": 466.6}, \"matrix_selftest\": {\"exit\": 0, \"fail\": [], \"summary\": [\"63/63 checks passed (19 negative controls among them)\"], \"wall_s\": 10.6}, \"human_review_plan\": {\"exit\": 0, \"tail\": [\"layout ok: 31 stations (1-11 style gallery) + art board M + free area; key sheet -> /home/mandrake/rm/scratch/BENCH/cx-rimmandrake-fix-new-version-ru-1796549811/Transient/mc_human_review\"], \"wall_s\": 0.2}, \"selftest_human_review\": {\"exit\": 0, \"tail\": [\"41/41 checks passed\"], \"wall_s\": 0.2}, \"selftest_proof_all\": {\"exit\": 0, \"tail\": [\"settings files found: {'Mod_GimmeSomeSlack_AerialLinesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_FireHosesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_GimmeSomeSlackMod.xml': '(no <style>: the shipped default)'}\"], \"wall_s\": 30.6}, \"selftest_gss_stub_art_census\": {\"exit\": 0, \"tail\": [\"PASS\"], \"wall_s\": 0.6}, \"selftest_gss_statics_census\": {\"exit\": 0, \"tail\": [\"PASS\"], \"wall_s\": 0.2}, \"design_spec\": {\"exit\": 0, \"tail\": [\"wrote /mnt/d/ClaudeWork/rimmandrake/scratch/gss_proof/scenes_design.json\"], \"wall_s\": 0.4}}, \"spec_posix\": \"/mnt/d/ClaudeWork/rimmandrake/scratch/gss_proof/scenes_design.json\", \"spec_win\": \"D:\\\\ClaudeWork\\\\rimmandrake\\\\scratch\\\\gss_proof\\\\scenes_design.json\"}"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_aerial_probe_batch.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 1.0,
+   "last": "PASS: 0 failed"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_explode_parse.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 1.5,
+   "last": "failures=0"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/selftest_human_review.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.2,
+   "last": "41/41 checks passed"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_kinetic_sway.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.8,
+   "last": "OK"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_no_two_alike_short.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.0,
+   "last": "GREEN: 5 cases"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_playtest_runner.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.1,
+   "last": "43/43 passed"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_proof_all.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 24.2,
+   "last": "settings files found: {'Mod_GimmeSomeSlack_AerialLinesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_FireHosesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_GimmeSomeSlackMod.xml': '(no <style>: the shipped default)'}"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_proof_drivers.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.4,
+   "last": "gss proof drivers: all ok"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_restring_proof.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.5,
+   "last": "OK"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_review_leftovers.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.6,
+   "last": "OK"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_small_scenes.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.4,
+   "last": "gss small scenes: 86/86 passed"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_weakclose_guards.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.0,
+   "last": "selftest_gss_weakclose_guards: PASS"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_wire_click_fixture.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.4,
+   "last": "PASS  wire-click fixture: 0 problem(s)"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_junction_necks.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.2,
+   "last": "12/12 junction PNGs pass"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_live_end_sweep.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 98.6,
+   "last": "8/8 live end sweep checks pass"
+  },
+  "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 6.0,
+   "last": "295/295 checks passed (aerial only)"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_look_scenes.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.1,
+   "last": "PASS"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/northstar_matrix/selftest.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 10.8,
+   "last": "63/63 checks passed (19 negative controls among them)"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_no_ground_wind.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.1,
+   "last": "OK"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_no_hose.py": {
+   "result": "FAIL",
+   "rc": 2,
+   "seconds": 0.0,
+   "last": "UNMEASURED: no hose, reel or pipe picture under /home/mandrake/rm/scratch/BENCH/cx-rimmandrake-fix-new-version-ru-1796549811/src/RimMandrake/FlowWorks/Textures, so a copied one could not be seen"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.1,
+   "last": "GREEN: every row cites a leaf, every leaf has a row or a live item owing it (0 owed)"
+  },
+  "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --slideunder-only": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 4.6,
+   "last": "15/15 checks passed (slideunder only)"
+  },
+  "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --uvrun-only": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 3.6,
+   "last": "5/5 checks passed (ribbon never wraps only)"
+  },
+  "python3 src/RimMandrake/Utils/selftest_gss_shock_still_bites_binding.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.5,
+   "last": "ALL PASS"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_shock_outlives_wire.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.6,
+   "last": "ALL PASS"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_shock_outlives_wire_binding.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 10.0,
+   "last": "ALL PASS"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_strip_art.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.1,
+   "last": "PASS"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_stub_art_census.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.6,
+   "last": "PASS"
+  },
+  "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --joins-only": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 37.3,
+   "last": "12/12 checks passed (stub joins only)"
+  },
+  "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_texpath.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.0,
+   "last": "PASS"
+  },
+  "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --faceheight-only": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 2.8,
+   "last": "6/6 checks passed (wall face over lifted wall only)"
+  }
+ }
 }
