@@ -174,6 +174,53 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             }
         }
 
+        /// <summary>GSS 0.4.0 (bar new_switches_plain_default_on): true when shock floors are active on the current map.</summary>
+        public static bool ShockFloorActiveNow(bool gridPowered = true) =>
+            ShockRule.ShockFloorLive(AerialSettings.shockOn, AerialSettings.shockFloorsEnabled, gridPowered);
+
+        /// <summary>GSS 0.4.0 (bars live_wire_electrifies_liquid, electrified_liquid_shown_and_cut, liquid_conducts_by_its_nature):
+        /// flood-fill connected conductive liquid cells from all live wire sources on <paramref name="map"/>.</summary>
+        public static void RebuildLiquidContacts(Map map, IEnumerable<LiquidSource> sources, Dictionary<int, ElectrifiedCell> liquidCells)
+        {
+            liquidCells.Clear();
+            if (map == null || !ShockRule.LiquidElectrifies(AerialSettings.shockOn, AerialSettings.electrifiedLiquidEnabled, true)) return;
+            var filled = ConductiveLiquid.FloodFill(
+                map.Size.x, map.Size.z,
+                (x, z) => ConductivityRegistry.Of(map.terrainGrid.TerrainAt(map.cellIndices.CellToIndex(x, z))),
+                sources,
+                AerialSettings.shockOn, AerialSettings.electrifiedLiquidEnabled);
+            foreach (var kv in filled)
+                liquidCells[map.cellIndices.CellToIndex(kv.Key.x, kv.Key.z)] = kv.Value;
+        }
+
+        /// <summary>Shock pawns standing in electrified conductive liquid cells, even at distance from the source wire.</summary>
+        public static void CheckLiquidPawns(Map map, Dictionary<int, ElectrifiedCell> liquidCells)
+        {
+            if (liquidCells == null || liquidCells.Count == 0 || !ShockRule.LiquidElectrifies(AerialSettings.shockOn, AerialSettings.electrifiedLiquidEnabled, true)) return;
+            if (ShockRule.Now(AerialSettings.shockOn, AerialSettings.shockReach) == ShockReach.None) return;
+            ResolveDefs();
+            if (shockDef == null) return;
+            List<(Pawn p, IntVec3 src)> hit = null;
+            foreach (var kv in liquidCells)
+            {
+                IntVec3 c = map.cellIndices.IndexToCell(kv.Key);
+                List<Thing> things = map.thingGrid.ThingsListAtFast(c);
+                for (int i = 0; i < things.Count; i++)
+                {
+                    if (things[i] is Pawn p && ShockRule.Takes(ShockRule.Now(AerialSettings.shockOn, AerialSettings.shockReach), LineKind.DownedSpan, true, p.RaceProps.IsFlesh, p.Dead, AlreadyOut(p), false))
+                        (hit ??= new List<(Pawn, IntVec3)>()).Add((p, new IntVec3(kv.Value.SourceX, 0, kv.Value.SourceZ)));
+                }
+            }
+            if (hit == null) return;
+            var srcMap = new Dictionary<int, IntVec3>(hit.Count);
+            foreach (var (p, src) in hit)
+            {
+                if (!p.Spawned || p.Dead) continue;
+                srcMap[map.cellIndices.CellToIndex(p.Position)] = src;
+                Shock(p, srcMap, "electrified water");
+            }
+        }
+
         /// <summary>The re-string worker's exemption, scoped (review 2026-10-15): he is on RM_RestringSpan AND <paramref name="c"/>
         /// lies on a wire of the cut that job splices: either fallen half of any cut span of the anchor he was sent to
         /// (RestringAll splices every one of them). Walking across any other live wire, he is shocked like anyone else.</summary>

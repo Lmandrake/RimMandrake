@@ -544,4 +544,17 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             a.parent.Map.GetComponent<RM_MapComponent_ConduitRuns>()?.QueueLink(a.parent, b.parent);
         }
     }
+
+    /// <summary>GSS 0.4.0: completing a planned link brings the span Up and can join two runs: queue the same bridge check.</summary>
+    [RimMandrake.Shared.PatchFeature("Messy cords: conduit run looks", typeof(GimmeSomeSlackSettings), "enabled")]
+    [HarmonyPatch(typeof(CompAerialAnchor), nameof(CompAerialAnchor.CompletePlannedLink))]
+    internal static class Patch_CompletePlannedLink_Bridge
+    {
+        private static void Postfix(CompAerialAnchor a, CompAerialAnchor b, bool __result)
+        {
+            if (!__result || a?.parent?.Map == null || b?.parent == null) return;
+            if (a.Kind != AerialLineKind.Power) return;
+            a.parent.Map.GetComponent<RM_MapComponent_ConduitRuns>()?.QueueLink(a.parent, b.parent);
+        }
+    }
 }

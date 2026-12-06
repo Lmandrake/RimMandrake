@@ -623,7 +623,7 @@ for rid, leaves in proof_leaves.ROW_LEAVES.items():
 def runnable(tid):
     t = tests[tid]
     if t["kind"] == "offline":
-        return t["runs_today"].get("ran", False)
+        return (t.get("runs_today") or {}).get("ran", False)
     return bool(t.get("entry_exists"))
 
 
@@ -668,7 +668,7 @@ for bid in ids:
     bars.append(dict(
         id=bid, source=src, kind=kind, proves_at=proves_at, decides=decides, supports=sup, held=held_for(bid),
         offline_decides=off_dec,
-        offline_green_today=bool(off_dec) and all(tests[t]["runs_today"].get("result") == "PASS" for t in off_dec),
+        offline_green_today=bool(off_dec) and all((tests[t].get("runs_today") or {}).get("result") == "PASS" for t in off_dec),
         every_decider_runnable_today=bool(decides) and all(runnable(t) for t in decides),
         any_test_runnable_today=any(runnable(t) for t in decides + sup),
         any_decider_runnable_today=any(runnable(t) for t in decides)))
@@ -684,7 +684,7 @@ for b in bars:
     dec = [t for t in b["decides"] if t in tests]
     off_dec = [t for t in dec if tests[t]["kind"] == "offline"]
     b["offline_decides"] = off_dec
-    b["offline_green_today"] = bool(off_dec) and all(tests[t]["runs_today"].get("result") == "PASS" for t in off_dec)
+    b["offline_green_today"] = bool(off_dec) and all((tests[t].get("runs_today") or {}).get("result") == "PASS" for t in off_dec)
     b["every_decider_runnable_today"] = bool(b["decides"]) and len(dec) == len(b["decides"]) and all(runnable(t) for t in dec)
     b["any_test_runnable_today"] = any(runnable(t) for t in dec + [t for t in b["supports"] if t in tests])
     b["any_decider_runnable_today"] = any(runnable(t) for t in dec)
@@ -723,7 +723,7 @@ json.dump(out, open(C + "version/test_table.json", "w"), indent=1)
 
 # ---- read view ----
 def rt(t):
-    r = t["runs_today"]
+    r = t.get("runs_today") or {}
     if r.get("ran"):
         return "%s rc=%s %ss" % (r["result"], r.get("rc", "?"), r.get("seconds", "?"))   # a row recorded by hand may lack rc/seconds
     if t["kind"] == "offline":
@@ -749,9 +749,9 @@ cnt = [
     "run %s; mapped rows and run rows not reconciled one to one" % (len(prows), sum(t["id"].startswith("P_GS1") for t in prows),
                                                                     sum(t["entry_exists"] for t in prows), LAST),
     "offline tests: %d built before Stage 3 (ran today: %d PASS, %d FAIL); %d specified at the lock, built in Stage 3: %s" % (
-        len(off_built), sum(t["runs_today"]["result"] == "PASS" for t in off_built),
-        sum(t["runs_today"]["result"] != "PASS" for t in off_built), len(NEW),
-        ", ".join("%s %s%s" % (k, tests[k]["runs_today"].get("result") or "NOT BUILT",
+        len(off_built), sum((t.get("runs_today") or {}).get("result") == "PASS" for t in off_built),
+        sum((t.get("runs_today") or {}).get("result") not in ("PASS", None) for t in off_built), len(NEW),
+        ", ".join("%s %s%s" % (k, (tests[k].get("runs_today") or {}).get("result") or "NOT BUILT",
                                " (known red, %s)" % tests[k]["known_red"] if tests[k].get("known_red") else "") for k in NEW)),
 ]
 L = ["# Gimme Some Slack %s: test-and-stage table" % out["version"], "",

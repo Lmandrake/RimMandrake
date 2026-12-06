@@ -28,6 +28,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public const string AerialDir = "RimMandrake/GimmeSomeSlack/Aerial/";
         public const string AerialStyleDir = AerialDir + "Styles/";
         public static Material Span;
+        public static Material PlannedSpan;
         public static Material Shadow;
         public static Material Fallen;
         public static Material Glow;
@@ -92,6 +93,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             SpanPath = def.SpanPath;
             Span = def.Span;
             Fallen = Span;
+            PlannedSpan = Tiled(def.SpanPath, new Color(0.55f, 0.85f, 1f, 0.42f)) ?? Span;
             Shadow = Tiled(AerialDir + "SpanShadow", new Color(1f, 1f, 1f, 0.32f)) ?? Tiled(Dir + "StrandShadow", new Color(1f, 1f, 1f, 0.45f));
             Texture2D glow = RimMandrake.GimmeSomeSlack.SafeTex.Get(Dir + "SparkGlow", false);
             Glow = glow != null ? MaterialPool.MatFrom(new MaterialRequest(glow, ShaderDatabase.MoteGlow)) : null;

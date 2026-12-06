@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GSS 0.4.0 (bars link_is_colonist_job, unlink_is_colonist_job): linking and unlinking overhead wires are timed
+     colonist construction jobs (Source/Aerial/WireOrderJob.cs). -->
+<Defs>
+
+  <DesignationDef>
+    <defName>RM_WireOrder</defName>
+    <texturePath>Designations/Flick</texturePath>
+    <targetType>Thing</targetType>
+    <removeIfBuildingDespawned>true</removeIfBuildingDespawned>
+  </DesignationDef>
+
+  <JobDef>
+    <defName>RM_WireOrder</defName>
+    <driverClass>RimMandrake.GimmeSomeSlack.Aerial.JobDriver_WireOrder</driverClass>
+    <reportString>working on overhead wire at TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>RM_WireOrder</defName>
+    <label>string or unlink overhead wires</label>
+    <giverClass>RimMandrake.GimmeSomeSlack.Aerial.WorkGiver_WireOrder</giverClass>
+    <workType>Construction</workType>
+    <priorityInType>110</priorityInType>
+    <verb>work wire</verb>
+    <gerund>working wire</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>

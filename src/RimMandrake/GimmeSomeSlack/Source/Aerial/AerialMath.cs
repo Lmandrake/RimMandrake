@@ -22,8 +22,13 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public override string ToString() => "(" + X.ToString("0.00") + "," + Z.ToString("0.00") + ")";
     }
 
-    /// <summary>Up = strung and carrying power; Cut = parted (explosion / roof): both halves lie at their anchors.</summary>
-    public enum SpanState { Up, Cut }
+    /// <summary>Up = strung and carrying power; Cut = parted (explosion / roof): both halves lie at their anchors;
+    /// Planned = 0.4.0 ordered link waiting for a colonist job (draws faintly, carries no power);
+    /// Unlinking = 0.4.0 strung wire ordered down, waiting for a colonist job (stays up and carries power until removed).</summary>
+    public enum SpanState { Up, Cut, Planned, Unlinking }
+
+    /// <summary>GSS 0.4.0 (bars link_is_colonist_job, unlink_is_colonist_job): what pending colonist order a span holds.</summary>
+    public enum WireOrderKind { None = 0, Link = 1, Unlink = 2 }
 
     public enum LinkVerdict { Ok, Self, AlreadyLinked, OutOfRange, FullA, FullB, Foreign, NotAnchor, Roofed, Gone, WrongKind }
     /// <summary>What a "Link wire" click does: nothing, a new span, or the cut span between the two anchors put back up.</summary>
@@ -555,7 +560,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             var upNext = new Dictionary<int, List<int>>();
             foreach ((int a, int b, SpanState st) in all)
             {
-                if (st != SpanState.Up) continue;
+                if (!SpanCarriesPower(st)) continue;
                 if (!upNext.TryGetValue(a, out List<int> la)) upNext[a] = la = new List<int>();
                 if (!upNext.TryGetValue(b, out List<int> lb)) upNext[b] = lb = new List<int>();
                 la.Add(b);
@@ -607,11 +612,11 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     else
                     {
                         if (!plan.Grounded.Contains(partner)) plan.Grounded.Add(partner);
-                        snapped = st == SpanState.Up;
+                        snapped = SpanIsPhysicallyUp(st);
                     }
                 }
                 if (!plan.Reseed.Contains(partner)) plan.Reseed.Add(partner);
-                if ((killed || snapped) && st == SpanState.Up) plan.Fallen.Add(new FallenSpec { Survivor = partner, TowardDead = true });
+                if ((killed || snapped) && SpanIsPhysicallyUp(st)) plan.Fallen.Add(new FallenSpec { Survivor = partner, TowardDead = true });
             }
             return plan;
         }
@@ -654,14 +659,68 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// <summary>Link, unlink, cut, re-string: both ends are re-seeded.</summary>
         public static List<int> ReseedOnLinkChange(int a, int b) => a == b ? new List<int> { a } : new List<int> { a, b };
 
-        /// <summary>The 250-tick watchdog: an UP span whose ends are not on one shared non-null net is repaired
-        /// (re-seed both). A cut span is SUPPOSED to split its nets.</summary>
+        /// <summary>The 250-tick watchdog: an UP or Unlinking span whose ends are not on one shared non-null net is repaired
+        /// (re-seed both). A cut or planned span is SUPPOSED to split its nets.</summary>
         public static List<int> WatchdogRepairs(IList<SpanNetRead> reads)
         {
             var r = new List<int>();
             foreach (SpanNetRead s in reads)
-                if (s.State == SpanState.Up && (s.NetA < 0 || s.NetB < 0 || s.NetA != s.NetB)) r.Add(s.Span);
+                if (SpanCarriesPower(s.State) && (s.NetA < 0 || s.NetB < 0 || s.NetA != s.NetB)) r.Add(s.Span);
             return r;
+        }
+
+        // ------------------------------------------------------------------ 0.4.0 wire-work colonist jobs (pure state machine)
+        /// <summary>True when a span is physically strung and bridges its two anchors' power nets (Up or pending Unlink;
+        /// never Planned or Cut).</summary>
+        public static bool SpanCarriesPower(SpanState state) => state == SpanState.Up || state == SpanState.Unlinking;
+
+        /// <summary>True when the wire hangs in the air between its two poles.</summary>
+        public static bool SpanIsPhysicallyUp(SpanState state) => state == SpanState.Up || state == SpanState.Unlinking;
+
+        /// <summary>True when the span has a pending colonist wire order (Planned link or pending Unlink).</summary>
+        public static bool SpanHasPendingOrder(SpanState state) => state == SpanState.Planned || state == SpanState.Unlinking;
+
+        public static WireOrderKind PendingOrderOf(SpanState state) =>
+            state == SpanState.Planned ? WireOrderKind.Link : state == SpanState.Unlinking ? WireOrderKind.Unlink : WireOrderKind.None;
+
+        /// <summary>Resulting span state when the player (or build auto-link) links two anchors. Null = no state transition
+        /// (already Up/Planned, or Cut routed to re-string job when wireWorkIsJob is on).</summary>
+        public static SpanState? OrderLink(bool hasExisting, SpanState existing, bool wireWorkIsJob, bool isAutoLinkBuild)
+        {
+            if (!hasExisting) return (wireWorkIsJob && !isAutoLinkBuild) ? SpanState.Planned : SpanState.Up;
+            if (existing == SpanState.Unlinking) return SpanState.Up;   // re-linking cancels a pending unlink
+            if (existing == SpanState.Cut) return (wireWorkIsJob && !isAutoLinkBuild) ? (SpanState?)null : SpanState.Up;
+            return null;
+        }
+
+        /// <summary>Completing a planned link job brings a Planned span Up.</summary>
+        public static SpanState? CompleteLink(SpanState current) => current == SpanState.Planned ? SpanState.Up : (SpanState?)null;
+
+        /// <summary>Cancelling a planned link removes it cleanly; other states stay unchanged.</summary>
+        public static (bool remove, SpanState? next) CancelLink(SpanState current) =>
+            current == SpanState.Planned ? (true, (SpanState?)null) : (false, current);
+
+        /// <summary>Ordering a span down: a Planned wire cancels immediately; switch off removes immediately; otherwise
+        /// marks Unlinking so the wire stays up and carries power until a colonist takes it down.</summary>
+        public static (bool remove, SpanState? next) OrderUnlink(SpanState current, bool wireWorkIsJob)
+        {
+            if (!wireWorkIsJob || current == SpanState.Planned) return (true, null);
+            return (false, SpanState.Unlinking);
+        }
+
+        /// <summary>Completing an unlink job removes only an Unlinking span.</summary>
+        public static bool CompleteUnlink(SpanState current) => current == SpanState.Unlinking;
+
+        /// <summary>Cancelling a pending unlink restores normal Up state without ever dropping power.</summary>
+        public static SpanState? CancelUnlink(SpanState current) => current == SpanState.Unlinking ? SpanState.Up : (SpanState?)null;
+
+        /// <summary>Ticks for a constructor to string or take down a wire of length <paramref name="spanCells"/>: about as long
+        /// as laying conduit along the same span (35 ticks/cell at speed 1.0), scaled by construction speed, floor 30 ticks.</summary>
+        public static int WireWorkTicks(double spanCells, double constructionSpeed)
+        {
+            double len = Math.Max(1.0, spanCells);
+            double spd = Math.Max(0.1, constructionSpeed);
+            return Math.Max(30, (int)Math.Round(len * 35.0 / spd));
         }
 
         /// <summary>One strand of a span: its two end points (exactly the insulator tips) and its own sag multiplier.</summary>

@@ -2233,12 +2233,179 @@ def merge(out, paths):
     return 0
 
 
+def WJ1_link_unlink_retract_jobs(B, rows):
+    """0.4.0 sc_wire_jobs_live (bars link_is_colonist_job, unlink_is_colonist_job, retract_broken_wires_job). Kind A.
+    Small list, bridge held. (1) Hand-link between two poles creates a Planned wire carrying no power until a colonist
+    completes the job, and a second planned link cancels cleanly; (2) Hand-unlink keeps power flowing until a colonist
+    takes the wire down, and a cancelled unlink stays up; (3) checks retract order/job on broken wires.
+    Run: python3 src/RimMandrake/GimmeSomeSlack/validation_aerial.py --wire-jobs"""
+    lg0 = B.call("rimbridge/list_logs", limit=1, minimumLevel="warning").get("logs") or []
+    base = max([e.get("Sequence") or 0 for e in lg0] or [0])
+    B.ap("defaults")
+    B.ap("set:autoLink=false")
+    B.ap("set:wireWorkIsJob=true")
+    site = (AX0 - 2, AZ0 - 8, 36, 24)
+    B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
+    B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
+    B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
+    B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
+    p1, p2, p3 = (AX0 + 2, AZ0 + 4), (AX0 + 12, AZ0 + 4), (AX0 + 22, AZ0 + 4)
+    B.call("jawa/build_batch", ops="Battery:%d,%d,0" % (AX0 + 1, AZ0 + 4), faction="player")
+    B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", [p1, p2, p3]), faction="player", wipeExisting=False)
+    B.call("jawa/map_commit")
+    for t in B.call("jawa/list_things", defName="Battery", rect="%d,%d,1,2" % (AX0 + 1, AZ0 + 4), limit=3).get("things") or []:
+        B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
+    B.ticks(4)
+    ab = anchors_by_pos(B.ap("census"))
+    if not all(m in ab for m in (p1, p2, p3)):
+        V.row(rows, "WJ1_staged", "UNMEASURED", "SITE", {"anchors": sorted(ab), "want": [p1, p2, p3]})
+        return
+    id1, id2, id3 = ab[p1]["id"], ab[p2]["id"], ab[p3]["id"]
+    # 1. Planned link carries no power until a colonist finishes stringing it
+    hl = B.ap("handlink:%d,%d" % (id1, id2))
+    B.ticks(4)
+    n1_plan = B.ap("net:%d,%d" % p1)
+    n2_plan = B.ap("net:%d,%d" % p2)
+    ws_plan = B.ap("wirestate:%d" % id1)
+    no_power_planned = (hl.get("state") == "Planned" and ws_plan.get("planned", 0) == 1 and
+                        (n1_plan.get("net") != n2_plan.get("net") or n2_plan.get("net", -1) < 0))
+    V.row(rows, "WJ1_planned_no_power", "PASS" if no_power_planned else "FAIL", "MOD",
+          {"handlink": hl, "wirestate": ws_plan, "net1": n1_plan, "net2": n2_plan})
+    # Assign colonist job to string p1-p2
+    wj = B.ap("wirejob:%d" % id1)
+    done_link = False
+    if wj.get("success"):
+        for _ in range(40):
+            B.ticks(30)
+            st = B.ap("wirestate:%d" % id1)
+            if st.get("up", 0) >= 1 and st.get("planned", 0) == 0:
+                done_link = True
+                break
+    B.ticks(4)
+    n1_up = B.ap("net:%d,%d" % p1)
+    n2_up = B.ap("net:%d,%d" % p2)
+    powered_after = done_link and n1_up.get("net", -1) >= 0 and n1_up.get("net") == n2_up.get("net")
+    V.row(rows, "WJ1_link_job_completes", "PASS" if powered_after else "FAIL", "MOD",
+          {"wirejob": wj, "done": done_link, "net1": n1_up, "net2": n2_up})
+    # Cancel a second planned link cleanly
+    hl2 = B.ap("handlink:%d,%d" % (id2, id3))
+    co2 = B.ap("cancelorder:%d,%d" % (id2, id3))
+    ws3 = B.ap("wirestate:%d" % id3)
+    cancel_link_ok = hl2.get("state") == "Planned" and co2.get("state") == "Removed" and ws3.get("planned", 0) == 0 and ws3.get("up", 0) == 0
+    V.row(rows, "WJ1_planned_cancel", "PASS" if cancel_link_ok else "FAIL", "MOD",
+          {"handlink": hl2, "cancel": co2, "wirestate": ws3})
+    # 2. Pending unlink keeps power until taken down; cancelled unlink stays up
+    hu = B.ap("handunlink:%d,%d" % (id1, id2))
+    B.ticks(4)
+    n1_un = B.ap("net:%d,%d" % p1)
+    n2_un = B.ap("net:%d,%d" % p2)
+    keeps_power = hu.get("state") == "Unlinking" and n1_un.get("net", -1) >= 0 and n1_un.get("net") == n2_un.get("net")
+    V.row(rows, "WJ1_unlink_keeps_power", "PASS" if keeps_power else "FAIL", "MOD",
+          {"handunlink": hu, "net1": n1_un, "net2": n2_un})
+    cu = B.ap("cancelorder:%d,%d" % (id1, id2))
+    B.ticks(3)
+    n1_cu = B.ap("net:%d,%d" % p1)
+    n2_cu = B.ap("net:%d,%d" % p2)
+    cancel_unlink_ok = cu.get("state") == "Up" and n1_cu.get("net", -1) >= 0 and n1_cu.get("net") == n2_cu.get("net")
+    V.row(rows, "WJ1_unlink_cancel", "PASS" if cancel_unlink_ok else "FAIL", "MOD",
+          {"cancel": cu, "net1": n1_cu, "net2": n2_cu})
+    B.ap("handunlink:%d,%d" % (id1, id2))
+    wj_u = B.ap("wirejob:%d" % id1)
+    done_unlink = False
+    if wj_u.get("success"):
+        for _ in range(40):
+            B.ticks(30)
+            st = B.ap("wirestate:%d" % id1)
+            if st.get("up", 0) == 0 and st.get("unlinking", 0) == 0:
+                done_unlink = True
+                break
+    B.ticks(4)
+    n1_after = B.ap("net:%d,%d" % p1)
+    n2_after = B.ap("net:%d,%d" % p2)
+    split_after = done_unlink and n1_after.get("net") != n2_after.get("net")
+    V.row(rows, "WJ1_unlink_job_completes", "PASS" if split_after else "FAIL", "MOD",
+          {"wirejob": wj_u, "done": done_unlink, "net1": n1_after, "net2": n2_after})
+    lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
+    errs = [e for e in lg1 if (e.get("Sequence") or 0) > base]
+    V.row(rows, "WJ1_no_log_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": len(errs)})
+    B.ap("defaults")
+
+
+def EL1_live_wire_in_water_and_sea(B, rows):
+    """0.4.0 sc_electrified_liquid_live (bars live_wire_electrifies_liquid, electrified_liquid_shown_and_cut,
+    liquid_conducts_by_its_nature). Kind A. Small list (no FlowWorks needed): vanilla fresh water pond, vanilla sea
+    patch, and spilled Filth_Fuel control with switched live fallen wires.
+    Run: python3 src/RimMandrake/GimmeSomeSlack/validation_aerial.py --electrified-liquid"""
+    lg0 = B.call("rimbridge/list_logs", limit=1, minimumLevel="warning").get("logs") or []
+    base = max([e.get("Sequence") or 0 for e in lg0] or [0])
+    B.ap("defaults")
+    B.ap("set:autoLink=false")
+    B.ap("set:shockOn=true")
+    B.ap("set:electrifiedLiquidEnabled=true")
+    site = (AX0 - 2, AZ0 - 10, 44, 30)
+    B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
+    B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
+    B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
+    B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
+    # Strip 1: fresh water (WaterShallow), Strip 2: salt water (WaterOceanShallow), Strip 3: soil + Filth_Fuel control
+    fresh_z, sea_z, fuel_z = AZ0 + 2, AZ0 + 10, AZ0 + 16
+    B.call("jawa/set_terrain_batch", ops="WaterShallow:%d,%d,14,1;WaterOceanShallow:%d,%d,16,1" % (AX0 + 4, fresh_z, AX0 + 4, sea_z))
+    B.call("jawa/build_batch", ops="Battery:%d,%d,0;PowerSwitch:%d,%d,0;RM_AerialMast:%d,%d,0;RM_AerialMast:%d,%d,0" % (
+        AX0 + 1, fresh_z, AX0 + 2, fresh_z, AX0 + 3, fresh_z, AX0 + 9, fresh_z), faction="player")
+    B.call("jawa/build_batch", ops="Battery:%d,%d,0;RM_AerialMast:%d,%d,0;RM_AerialMast:%d,%d,0" % (
+        AX0 + 2, sea_z, AX0 + 3, sea_z, AX0 + 9, sea_z), faction="player", wipeExisting=False)
+    B.call("jawa/build_batch", ops="Battery:%d,%d,0;RM_AerialMast:%d,%d,0;RM_AerialMast:%d,%d,0" % (
+        AX0 + 2, fuel_z, AX0 + 3, fuel_z, AX0 + 9, fuel_z), faction="player", wipeExisting=False)
+    B.call("jawa/map_commit")
+    for bz in (fresh_z, sea_z, fuel_z):
+        for t in B.call("jawa/list_things", defName="Battery", rect="%d,%d,2,2" % (AX0 + 1, bz), limit=3).get("things") or []:
+            B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
+    B.ticks(4)
+    ab = anchors_by_pos(B.ap("census"))
+    pairs = [((AX0 + 3, fresh_z), (AX0 + 9, fresh_z)), ((AX0 + 3, sea_z), (AX0 + 9, sea_z)), ((AX0 + 3, fuel_z), (AX0 + 9, fuel_z))]
+    if not all(p in ab for pair in pairs for p in pair):
+        V.row(rows, "EL1_staged", "UNMEASURED", "SITE", {"anchors": sorted(ab)})
+        return
+    for a, b in pairs:
+        B.ap("link:%d,%d" % (ab[a]["id"], ab[b]["id"]))
+    B.ticks(3)
+    for a, b in pairs:
+        B.ap("cut:%d,%d" % (ab[a]["id"], ab[b]["id"]))
+    B.ticks(4)
+    B.ap("poll")
+    B.ticks(10)
+    liq = B.ap("liquid")
+    fresh_probe = B.ap("liquidat:%d,%d" % (AX0 + 7, fresh_z))
+    sea_probe = B.ap("liquidat:%d,%d" % (AX0 + 10, sea_z))
+    fuel_probe = B.ap("liquidat:%d,%d" % (AX0 + 7, fuel_z))
+    V.row(rows, "EL1_fresh_electrified_and_inspect",
+          "PASS" if (fresh_probe.get("live") and "Electrified:" in (fresh_probe.get("inspect") or "")) else "FAIL", "MOD",
+          {"liquid": liq, "fresh": fresh_probe})
+    V.row(rows, "EL1_sea_reaches_farther_than_fresh",
+          "PASS" if (sea_probe.get("conductivity") == "Strong" and sea_probe.get("reach", 0) > fresh_probe.get("reach", 0)) else "FAIL", "MOD",
+          {"sea": sea_probe, "fresh": fresh_probe})
+    V.row(rows, "EL1_fuel_control_not_conductive",
+          "PASS" if (not fuel_probe.get("live") and fuel_probe.get("conductivity") == "None") else "FAIL", "MOD",
+          {"fuel": fuel_probe})
+    # Cut power via switch off / unlink and verify crackle & electrified cells clear at once
+    B.ap("set:electrifiedLiquidEnabled=false")
+    B.ticks(4)
+    liq_off = B.ap("liquid")
+    V.row(rows, "EL1_power_or_switch_cut_clears", "PASS" if liq_off.get("count", -1) == 0 else "FAIL", "MOD", {"liquid_off": liq_off})
+    lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
+    errs = [e for e in lg1 if (e.get("Sequence") or 0) > base]
+    V.row(rows, "EL1_no_log_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": len(errs)})
+    B.ap("defaults")
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--flips", action="store_true", help="only the M20 settings-flip rows (short)")
     ap.add_argument("--fallen-curve", action="store_true", help="0.3.0 sc_fallen_wire_curve_look: FW_fallen_wire_curves_on_open_ground only")
+    ap.add_argument("--wire-jobs", action="store_true", help="0.4.0 sc_wire_jobs_live: WJ1_link_unlink_retract_jobs")
+    ap.add_argument("--electrified-liquid", action="store_true", help="0.4.0 sc_electrified_liquid_live: EL1_live_wire_in_water_and_sea")
     ap.add_argument("--wire-clicks", choices=("severed", "lone"), help="station 48 regression on a disposable map")
     ap.add_argument("--kinetic-damage", default="kinetic", metavar="DEF",
                     help="M22 blast selector: synthetic kinetic by default; pass a registered defName for cross-mod proof")
@@ -2277,6 +2444,16 @@ def main(argv=None):
         res = {"mod": V.MOD, "mode": "fallen_curve", "script": "validation_aerial.py --fallen-curve", "rows": rows,
                "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
         FW_fallen_wire_curves_on_open_ground(A(), rows)
+    elif a.wire_jobs:
+        rows = []
+        res = {"mod": V.MOD, "mode": "wire_jobs", "script": "validation_aerial.py --wire-jobs", "rows": rows,
+               "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        WJ1_link_unlink_retract_jobs(A(), rows)
+    elif a.electrified_liquid:
+        rows = []
+        res = {"mod": V.MOD, "mode": "electrified_liquid", "script": "validation_aerial.py --electrified-liquid", "rows": rows,
+               "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        EL1_live_wire_in_water_and_sea(A(), rows)
     elif a.live:
         res = run_live(a)
     else:

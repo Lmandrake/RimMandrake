@@ -40,7 +40,19 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         private readonly List<IntVec3> liveTips = new List<IntVec3>();
         /// <summary>The shock cells another mod's dropped cords gave (LineKind.DroppedCord), rebuilt with shockCells.</summary>
         private readonly HashSet<int> droppedCells = new HashSet<int>();
+        /// <summary>GSS 0.4.0 (bars live_wire_electrifies_liquid, electrified_liquid_shown_and_cut, liquid_conducts_by_its_nature):
+        /// connected conductive liquid cells made live by a live wire end. Rebuilt with shockCells and cleared immediately on power cut or switch off.</summary>
+        private readonly Dictionary<int, ElectrifiedCell> liquidCells = new Dictionary<int, ElectrifiedCell>();
+        private bool liquidNotified;
+        public int liquidCrackles;
         public int ShockCellCount => shockCells.Count;
+        public int LiquidCellCount => liquidCells.Count;
+        public bool TryGetElectrifiedLiquid(IntVec3 c, out ElectrifiedCell info)
+        {
+            info = default;
+            if (map == null || !c.InBounds(map) || liquidCells.Count == 0) return false;
+            return liquidCells.TryGetValue(map.cellIndices.CellToIndex(c), out info);
+        }
         /// <summary>State read (census, GSS_FALLEN_WIRE_FIX_SHOCK_OUTLIVES_WIRE): the cached shock cells, and how many of them a
         /// rebuild from the map as it stands NOW would not produce (an orphan = a shock cell that outlived its wire). Read-only for
         /// the live contacts: the fresh rebuild goes into scratch collections. Only a probe calls this.</summary>
@@ -159,6 +171,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
 
         public void Notify_SettingsChanged()
         {
+            contactsDirty = true;
             ClearSpanMeshes();
             foreach (CompAerialAnchor a in Anchors) DirtyGround(a);
         }
@@ -200,7 +213,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 PollFallen();
                 contactsDirty = false;
                 RM_FallenWireShock.RebuildContacts(this, map, shockCells, liveTips, droppedCells);
-                RM_LiveWirePathCost.Sync(map, shockCells);
+                RebuildLiquid();
+                RM_LiveWirePathCost.Sync(map, shockCells, liquidCells);
             }
             if (sweep)
             {
@@ -211,14 +225,82 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 PollFallen();
                 FallenGroundCheck();
                 RM_FallenWireShock.RebuildContacts(this, map, shockCells, liveTips, droppedCells);
-                RM_LiveWirePathCost.Sync(map, shockCells);
+                RebuildLiquid();
+                RM_LiveWirePathCost.Sync(map, shockCells, liquidCells);
                 RM_FallenWireShock.TryIgnite(map, liveTips);
                 TapRegistry.Prune();
             }
-            if (shockCells.Count > 0 && now % RM_FallenWireShock.CheckInterval == 0)
-                RM_FallenWireShock.CheckPawns(map, shockCells, droppedCells);
+            if (now % RM_FallenWireShock.CheckInterval == 0)
+            {
+                if (shockCells.Count > 0) RM_FallenWireShock.CheckPawns(map, shockCells, droppedCells);
+                if (liquidCells.Count > 0) RM_FallenWireShock.CheckLiquidPawns(map, liquidCells);
+            }
             Sparks(now);
+            LiquidCrackle(now);
             TapSparks(now);
+        }
+
+        public void RebuildLiquid()
+        {
+            int prevCount = liquidCells.Count;
+            if (!ShockRule.LiquidElectrifies(AerialSettings.shockOn, AerialSettings.electrifiedLiquidEnabled, true))
+            {
+                liquidCells.Clear();
+                liquidNotified = false;
+                return;
+            }
+            var sources = new List<LiquidSource>();
+            foreach (IntVec3 tip in liveTips)
+                sources.Add(new LiquidSource(tip.x, tip.z, LiquidSourceKind.FallenWire, true));
+            foreach (int idx in droppedCells)
+            {
+                IntVec3 c = map.cellIndices.IndexToCell(idx);
+                sources.Add(new LiquidSource(c.x, c.z, LiquidSourceKind.DroppedCord, true));
+            }
+            RM_MapComponent_CordGraph cg = map.GetComponent<RM_MapComponent_CordGraph>();
+            if (cg != null && ShockRule.KindBites(ShockRule.Now(AerialSettings.shockOn, AerialSettings.shockReach), LineKind.FloorEnd))
+            {
+                foreach (CordEnd e in cg.AllEnds())
+                {
+                    if (cg.EndLive(e.NetCell) != true) continue;
+                    (int ex, int ez) = ShockRule.EndCell(e.Tip.X, e.Tip.Z);
+                    sources.Add(new LiquidSource(ex, ez, LiquidSourceKind.FloorEnd, true));
+                }
+            }
+            RM_FallenWireShock.RebuildLiquidContacts(map, sources, liquidCells);
+            if (liquidCells.Count == 0)
+            {
+                liquidNotified = false;
+                return;
+            }
+            if (prevCount == 0 && !liquidNotified && Current.ProgramState == ProgramState.Playing)
+            {
+                liquidNotified = true;
+                foreach (ElectrifiedCell first in liquidCells.Values)
+                {
+                    var src = new IntVec3(first.SourceX, 0, first.SourceZ);
+                    Messages.Message($"Live wire at ({src.x}, {src.z}) is electrifying connected water. Cut the power!",
+                        new TargetInfo(src, map), MessageTypeDefOf.NegativeEvent, false);
+                    break;
+                }
+            }
+        }
+
+        private void LiquidCrackle(int tick)
+        {
+            if (liquidCells.Count == 0 || !ShockRule.LiquidElectrifies(AerialSettings.shockOn, AerialSettings.electrifiedLiquidEnabled, true)) return;
+            if (Find.CurrentMap != map || !SparksAllowed) return;
+            CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(2);
+            foreach (var kv in liquidCells)
+            {
+                if (((tick + kv.Key * 17) & 31) != 0) continue;
+                IntVec3 c = map.cellIndices.IndexToCell(kv.Key);
+                if (!view.Contains(c)) continue;
+                Vector3 v = c.ToVector3Shifted();
+                FleckMaker.ThrowMicroSparks(v, map);
+                if (((tick + kv.Key) & 63) == 0) FleckMaker.ThrowLightningGlow(v, map, 0.45f);
+                liquidCrackles++;
+            }
         }
 
         // ------------------------------------------------------------------ the power-tap clamp: a NODE both grids cable into (round 3)
@@ -423,7 +505,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             foreach (CompAerialAnchor a in Anchors.ToList())
             {
                 if (!map.roofGrid.Roofed(a.Position)) continue;
-                var up = a.links.Where(l => l.state == SpanState.Up && l.other != null).Select(l => l.other).ToList();
+                var up = a.links.Where(l => AerialMath.SpanIsPhysicallyUp(l.state) && l.other != null).Select(l => l.other).ToList();
                 if (up.Count == 0) continue;
                 foreach (CompAerialAnchor o in up)
                     if (CompAerialAnchor.Cut(a, o, 0.5f, false)) roofCuts++;
@@ -445,7 +527,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             {
                 if (!AerialLineProfiles.KindBehaviour(a.Kind, AerialSettings.cutWiresOnOwnerChange)) continue;
                 foreach (CompAerialAnchor o in a.links.Select(l => l.other).Where(o => o != null && CompAerialAnchor.FactionKey(o.parent) != CompAerialAnchor.FactionKey(a.parent)).ToList())
-                    if (CompAerialAnchor.Unlink(a, o)) cut++;
+                    if (CompAerialAnchor.Unlink(a, o, instant: true)) cut++;
             }
             if (cut > 0) Messages.Message("Wires between poles of different owners were taken down and coiled.", MessageTypeDefOf.NeutralEvent, false);
             return cut;
@@ -606,7 +688,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             foreach (CompAerialAnchor a in Anchors.ToList())
                 foreach (SpanLink l in a.links.ToList())
                 {
-                    if (l.state != SpanState.Up || l.other == null || !AerialMath.Owns(a.thingIDNumber, l.other.thingIDNumber)) continue;
+                    if (!AerialMath.SpanIsPhysicallyUp(l.state) || l.other == null || !AerialMath.Owns(a.thingIDNumber, l.other.thingIDNumber)) continue;
                     var pa = new P2(a.BasePoint.x, a.BasePoint.z);
                     var pb = new P2(l.other.BasePoint.x, l.other.BasePoint.z);
                     AerialMath.SpanBlast r = AerialMath.BlastSpan(pa, pb, c, radius, l.hp, damage, kind);
@@ -649,7 +731,17 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 }
                 foreach (SpanLink l in a.links)
                 {
-                    if (l.state != SpanState.Up || l.other == null || !l.other.Spawned || !AerialMath.Owns(a.thingIDNumber, l.other.thingIDNumber)) continue;
+                    if (l.other == null || !l.other.Spawned || !AerialMath.Owns(a.thingIDNumber, l.other.thingIDNumber)) continue;
+                    if (l.state == SpanState.Planned)
+                    {
+                        SpanMesh pm = MeshFor(a, l.other, spanY);
+                        if (pm == null || !pm.rect.Overlaps(view)) continue;
+                        pm.Rest();
+                        Graphics.DrawMesh(pm.mesh, Matrix4x4.identity, AerialMaterials.PlannedSpan ?? pm.mat, 0);
+                        lastSpanDraws++;
+                        continue;
+                    }
+                    if (!AerialMath.SpanIsPhysicallyUp(l.state)) continue;
                     SpanMesh m = MeshFor(a, l.other, spanY);
                     if (m == null || !m.rect.Overlaps(view)) continue;
                     bool swung = SwingOf(a, l.other, out BlastSwing bs, out int age);

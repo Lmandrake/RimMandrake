@@ -55,6 +55,9 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             RejoinClearsCut();
             SeveredPoleClicks();
             LonePoleBrokenWires();
+            ZeroFourSwitches();
+            WireJobs();
+            ConductiveLiquid();
             Console.WriteLine($"aerial: {mine - mineFails}/{mine} checks passed");
         }
 
@@ -1247,6 +1250,383 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             double L = 0;
             for (int i = from + 1; i < p.Count; i++) L += P2.Dist(p[i - 1], p[i]);
             return L;
+        }
+
+        // ------------------------------------------------------------------ 0.4.0: plain switches default on (T_SETTINGS_ZERO_FOUR_OFFLINE)
+        /// <summary>T_SETTINGS_ZERO_FOUR_OFFLINE (bar new_switches_plain_default_on): sweeps all combinations of
+        /// (shockOn x wireWorkIsJob x shockFloorsEnabled x electrifiedLiquidEnabled x live) on ShockRule's pure 0.4.0
+        /// gating, then verifies AerialSettings.cs defaults, save/load, reset, window labels (no biome), Masters
+        /// declarations, and production read sites.</summary>
+        private static void ZeroFourSwitches()
+        {
+            int cases = 0, wrong = 0;
+            // 1. pure gating table: every combination of the four switches x source/grid live
+            foreach (bool shockOn in new[] { false, true })
+                foreach (bool wireJob in new[] { false, true })
+                    foreach (bool floorsOn in new[] { false, true })
+                        foreach (bool liquidOn in new[] { false, true })
+                            foreach (bool live in new[] { false, true })
+                            {
+                                cases++;
+                                bool gotJob = ShockRule.WireWorkUsesJob(wireJob);
+                                bool gotMenu = ShockRule.ShockFloorInBuildMenu(floorsOn);
+                                bool gotFloor = ShockRule.ShockFloorLive(shockOn, floorsOn, live);
+                                bool gotLiq = ShockRule.LiquidElectrifies(shockOn, liquidOn, live);
+                                if (gotJob != wireJob || gotMenu != floorsOn ||
+                                    gotFloor != (shockOn && floorsOn && live) ||
+                                    gotLiq != (shockOn && liquidOn && live))
+                                    wrong++;
+                            }
+            C(wrong == 0 && cases == 32, $"0.4.0 switches pure gating: {cases} cases read, {wrong} wrong (limit 0)");
+            C(ShockRule.WireWorkIsJobDefault && ShockRule.ShockFloorsDefault && ShockRule.ElectrifiedLiquidDefault,
+              "0.4.0 switches: shipped pure defaults are all true");
+            // Live wires can shock off stops all zaps (shock floor and liquid) while wire-jobs remains independent
+            C(!ShockRule.ShockFloorLive(false, true, true) && !ShockRule.LiquidElectrifies(false, true, true) && ShockRule.WireWorkUsesJob(true),
+              "0.4.0 switches: shockOn off stops shock floor and liquid zaps while wire jobs stay independent");
+            // Each switch off disables only its own feature
+            C(!ShockRule.WireWorkUsesJob(false) && ShockRule.ShockFloorLive(true, true, true) && ShockRule.LiquidElectrifies(true, true, true),
+              "0.4.0 switches: wireWorkIsJob off disables only wire jobs");
+            C(!ShockRule.ShockFloorInBuildMenu(false) && !ShockRule.ShockFloorLive(true, false, true) && ShockRule.LiquidElectrifies(true, true, true) && ShockRule.WireWorkUsesJob(true),
+              "0.4.0 switches: shockFloorsEnabled off hides build menu and makes floor dead conduit only");
+            C(!ShockRule.LiquidElectrifies(true, false, true) && ShockRule.ShockFloorLive(true, true, true) && ShockRule.WireWorkUsesJob(true),
+              "0.4.0 switches: electrifiedLiquidEnabled off disables only liquid electrification");
+
+            // 2. source binding on AerialSettings.cs and production callers
+            string dir = SwitchFlipChecks.AerialSourceDir();
+            C(dir != null, "0.4.0 switches: Aerial source folder found");
+            if (dir == null) return;
+            string settings = File.ReadAllText(Path.Combine(dir, "AerialSettings.cs"));
+            var faults = ZeroFourSettingsFaults(settings);
+            C(faults.Count == 0, $"0.4.0 switches AerialSettings binding: {faults.Count} fault(s) (limit 0)" +
+              (faults.Count > 0 ? ": " + string.Join("; ", faults) : ""));
+            string anchor = File.ReadAllText(Path.Combine(dir, "CompAerialAnchor.cs"));
+            string shock = File.ReadAllText(Path.Combine(dir, "RM_FallenWireShock.cs"));
+            string comp = File.ReadAllText(Path.Combine(dir, "RM_MapComponent_Aerial.cs"));
+            C(anchor.Contains("AerialSettings.wireWorkIsJob"), "0.4.0 switches: CompAerialAnchor reads AerialSettings.wireWorkIsJob");
+            C(shock.Contains("AerialSettings.shockFloorsEnabled"), "0.4.0 switches: RM_FallenWireShock reads AerialSettings.shockFloorsEnabled");
+            C(shock.Contains("AerialSettings.electrifiedLiquidEnabled") && comp.Contains("AerialSettings.electrifiedLiquidEnabled"),
+              "0.4.0 switches: RM_FallenWireShock and RM_MapComponent_Aerial read AerialSettings.electrifiedLiquidEnabled");
+            C(Regex.IsMatch(comp, @"public void Notify_SettingsChanged\(\)[\s\S]{0,200}contactsDirty = true;"),
+              "0.4.0 switches: Notify_SettingsChanged marks contacts dirty so current-map toggles act at once");
+
+            // planted: defaulting false or naming a biome is caught
+            string plantFalse = settings.Replace("public static bool wireWorkIsJob = true;", "public static bool wireWorkIsJob = false;");
+            string plantBiome = settings.Replace("\"Wire work is a colonist job\"", "\"Wire work is a colonist job outside this biome\"");
+            C(ZeroFourSettingsFaults(plantFalse).Count > 0 && ZeroFourSettingsFaults(plantBiome).Count > 0,
+              "0.4.0 switches: planted default-false and biome-gated label are both refused");
+        }
+
+        private static List<string> ZeroFourSettingsFaults(string s)
+        {
+            var f = new List<string>();
+            foreach (var (field, label) in new[] {
+                ("wireWorkIsJob", "Wire work is a colonist job"),
+                ("shockFloorsEnabled", "Shock floors"),
+                ("electrifiedLiquidEnabled", "Live wires electrify liquid") })
+            {
+                if (!s.Contains($"public static bool {field} = true;")) f.Add($"missing default-true field {field}");
+                if (!s.Contains($"Scribe_Values.Look(ref {field}, \"{field}\", true);")) f.Add($"missing save/load default-true for {field}");
+                if (!Regex.IsMatch(s, $@"ResetToDefaults\(\)[\s\S]*?{field} = true;")) f.Add($"ResetToDefaults does not reset {field}");
+                Match cb = Regex.Match(s, $@"CheckboxLabeled\(\""([^\""]*)\"",\s*ref\s+{field}\b([^\n;]*)");
+                if (!cb.Success) f.Add($"missing CheckboxLabeled for {field}");
+                else
+                {
+                    if (cb.Groups[1].Value != label) f.Add($"label for {field} is '{cb.Groups[1].Value}', expected '{label}'");
+                    if (Regex.IsMatch(cb.Value, @"\bbiome\b", RegexOptions.IgnoreCase)) f.Add($"{field} checkbox names a biome");
+                }
+            }
+            if (!Regex.IsMatch(s, @"\.Declare\(""enabled""[^;]*""wireWorkIsJob""")) f.Add("wireWorkIsJob not declared under enabled");
+            if (!Regex.IsMatch(s, @"\.Declare\(""shockOn""[^;]*""shockFloorsEnabled""")) f.Add("shockFloorsEnabled not declared under shockOn");
+            if (!Regex.IsMatch(s, @"\.Declare\(""shockOn""[^;]*""electrifiedLiquidEnabled""")) f.Add("electrifiedLiquidEnabled not declared under shockOn");
+            return f;
+        }
+
+        // ------------------------------------------------------------------ 0.4.0: link & unlink colonist jobs (T_WIRE_JOBS_OFFLINE)
+        /// <summary>T_WIRE_JOBS_OFFLINE (bars link_is_colonist_job, unlink_is_colonist_job): sweeps the shipped wire-order
+        /// state machine (planned link, pending unlink, working, done, cancelled, switch off, build auto-link, save/load
+        /// roundtrip, watchdog/removal/launch/rejoin interaction, work ticks) and checks production call-site bindings.</summary>
+        private static void WireJobs()
+        {
+            int cases = 0, wrong = 0;
+            // 1. power & physical invariants across all four SpanStates
+            var allStates = new[] { SpanState.Up, SpanState.Cut, SpanState.Planned, SpanState.Unlinking };
+            foreach (SpanState st in allStates)
+            {
+                cases++;
+                bool wantPower = st == SpanState.Up || st == SpanState.Unlinking;
+                bool wantOrder = st == SpanState.Planned || st == SpanState.Unlinking;
+                if (AerialMath.SpanCarriesPower(st) != wantPower || AerialMath.SpanIsPhysicallyUp(st) != wantPower ||
+                    AerialMath.SpanHasPendingOrder(st) != wantOrder)
+                    wrong++;
+                // save/load enum string roundtrip (Scribe_Values.Look writes enum name)
+                if (!Enum.TryParse(st.ToString(), false, out SpanState loaded) || loaded != st) wrong++;
+            }
+            C(wrong == 0, $"wire jobs states & save/load roundtrip: {cases} states read, {wrong} wrong (limit 0)");
+            C(!AerialMath.SpanCarriesPower(SpanState.Planned), "wire jobs: a planned link carries NO power before completion");
+            C(AerialMath.SpanCarriesPower(SpanState.Unlinking), "wire jobs: a pending unlink keeps carrying power until taken down");
+
+            // 2. OrderLink matrix: hasExisting x existing x wireWorkIsJob x isAutoLinkBuild
+            int linkCases = 0, linkWrong = 0;
+            foreach (bool hasEx in new[] { false, true })
+                foreach (SpanState ex in allStates)
+                    foreach (bool jobOn in new[] { false, true })
+                        foreach (bool autoBuild in new[] { false, true })
+                        {
+                            linkCases++;
+                            SpanState? next = AerialMath.OrderLink(hasEx, ex, jobOn, autoBuild);
+                            SpanState? want;
+                            if (!hasEx)
+                                want = (jobOn && !autoBuild) ? SpanState.Planned : SpanState.Up;
+                            else if (ex == SpanState.Unlinking)
+                                want = SpanState.Up;
+                            else if (ex == SpanState.Cut)
+                                want = (jobOn && !autoBuild) ? (SpanState?)null : SpanState.Up;
+                            else
+                                want = null;
+                            if (next != want) linkWrong++;
+                        }
+            C(linkWrong == 0 && linkCases == 32, $"wire jobs OrderLink matrix: {linkCases} cases read, {linkWrong} wrong (limit 0)");
+
+            // 3. OrderUnlink matrix: existing x wireWorkIsJob
+            int unlinkCases = 0, unlinkWrong = 0;
+            foreach (SpanState ex in allStates)
+                foreach (bool jobOn in new[] { false, true })
+                {
+                    unlinkCases++;
+                    (bool remove, SpanState? next) = AerialMath.OrderUnlink(ex, jobOn);
+                    bool wantRemove = !jobOn || ex == SpanState.Planned;
+                    SpanState? wantNext = wantRemove ? (SpanState?)null : SpanState.Unlinking;
+                    if (remove != wantRemove || next != wantNext) unlinkWrong++;
+                }
+            C(unlinkWrong == 0 && unlinkCases == 8, $"wire jobs OrderUnlink matrix: {unlinkCases} cases read, {unlinkWrong} wrong (limit 0)");
+
+            // 4. full lifecycle transitions (planned->done, planned->cancel, up->unlink->done, up->unlink->cancel)
+            SpanState? sPlan = AerialMath.OrderLink(false, SpanState.Up, wireWorkIsJob: true, isAutoLinkBuild: false);
+            C(sPlan == SpanState.Planned && !AerialMath.SpanCarriesPower(sPlan.Value), "lifecycle: hand link creates Planned with no power");
+            SpanState? sDone = AerialMath.CompleteLink(sPlan.Value);
+            C(sDone == SpanState.Up && AerialMath.SpanCarriesPower(sDone.Value), "lifecycle: completing Planned link brings it Up with power");
+            var sCancel = AerialMath.CancelLink(SpanState.Planned);
+            C(sCancel.remove && sCancel.next == null, "lifecycle: cancelling Planned link removes it cleanly");
+            var sCancelUp = AerialMath.CancelLink(SpanState.Up);
+            C(!sCancelUp.remove && sCancelUp.next == SpanState.Up, "lifecycle: CancelLink leaves an Up span untouched");
+
+            var uOrder = AerialMath.OrderUnlink(SpanState.Up, wireWorkIsJob: true);
+            C(!uOrder.remove && uOrder.next == SpanState.Unlinking && AerialMath.SpanCarriesPower(uOrder.next.Value),
+              "lifecycle: hand unlink marks Unlinking while keeping power");
+            C(AerialMath.CompleteUnlink(SpanState.Unlinking) && !AerialMath.CompleteUnlink(SpanState.Up) && !AerialMath.CompleteUnlink(SpanState.Planned),
+              "lifecycle: CompleteUnlink removes only Unlinking spans");
+            C(AerialMath.CancelUnlink(SpanState.Unlinking) == SpanState.Up && AerialMath.CancelUnlink(SpanState.Up) == null,
+              "lifecycle: cancelling pending unlink restores Up without dropping power");
+
+            // build-time auto-link & switch-off instant path
+            C(AerialMath.OrderLink(false, SpanState.Up, wireWorkIsJob: true, isAutoLinkBuild: true) == SpanState.Up,
+              "wire jobs: build-time auto-link strings immediately without a second job");
+            C(AerialMath.OrderLink(false, SpanState.Up, wireWorkIsJob: false, isAutoLinkBuild: false) == SpanState.Up &&
+              AerialMath.OrderUnlink(SpanState.Up, wireWorkIsJob: false).remove,
+              "wire jobs: wireWorkIsJob off makes link and unlink act at once");
+
+            // 5. Watchdog, PlanRemoval, LaunchWarning, CutSpansRejoined respect Planned vs Unlinking
+            var wd = AerialMath.WatchdogRepairs(new[] {
+                new SpanNetRead { Span = 1, State = SpanState.Planned, NetA = 1, NetB = 2 },
+                new SpanNetRead { Span = 2, State = SpanState.Unlinking, NetA = 1, NetB = 2 },
+                new SpanNetRead { Span = 3, State = SpanState.Unlinking, NetA = 1, NetB = 1 },
+            });
+            C(wd.SequenceEqual(new[] { 2 }), "wire jobs: watchdog ignores Planned split nets and still checks Unlinking spans");
+
+            var remPlan = AerialMath.PlanRemoval(1, killed: true, new List<(int, SpanState)> { (2, SpanState.Planned), (3, SpanState.Unlinking) });
+            C(remPlan.Fallen.Count == 1 && remPlan.Fallen[0].Survivor == 3,
+              "wire jobs: killed pole drops Unlinking wire but never drops an unstrung Planned wire");
+
+            var lw = AerialMath.LaunchWarning(new[] {
+                new LaunchAnchor { Id = 1, X = 5, Z = 5, Aboard = true, Spans = new List<(int, SpanState)> { (2, SpanState.Planned), (3, SpanState.Unlinking) } },
+                new LaunchAnchor { Id = 2, X = 12, Z = 5, Aboard = false },
+                new LaunchAnchor { Id = 3, X = 15, Z = 5, Aboard = false },
+            }, keepAboard: true, warn: true);
+            C(lw.Count == 1 && lw[0].Ground == 3, "wire jobs: launch warning names Unlinking ground wire and omits unstrung Planned wire");
+
+            var rej = AerialMath.CutSpansRejoined(new[] { (1, 3, SpanState.Cut), (1, 2, SpanState.Planned), (2, 3, SpanState.Up) }, 2, on: true);
+            C(rej.Count == 0, "wire jobs: an unstrung Planned span never clears a cut span until strung");
+
+            // 6. work duration scales with span length and construction speed
+            int tickCases = 0, tickWrong = 0;
+            foreach (double len in new[] { 1.0, 5.0, 10.0, 20.0, 40.0 })
+            {
+                int slow = AerialMath.WireWorkTicks(len, 0.5);
+                int norm = AerialMath.WireWorkTicks(len, 1.0);
+                int fast = AerialMath.WireWorkTicks(len, 2.0);
+                tickCases += 3;
+                if (!(slow >= norm && norm >= fast && fast >= 30)) tickWrong++;
+            }
+            C(tickWrong == 0 && AerialMath.WireWorkTicks(20.0, 1.0) > AerialMath.WireWorkTicks(5.0, 1.0),
+              $"wire jobs work ticks: {tickCases} cases read, {tickWrong} wrong (limit 0); 5c={AerialMath.WireWorkTicks(5, 1)}t, 20c={AerialMath.WireWorkTicks(20, 1)}t");
+
+            // 7. source binding checks on production game files
+            string dir = SwitchFlipChecks.AerialSourceDir();
+            if (dir == null) return;
+            string anchor = File.ReadAllText(Path.Combine(dir, "CompAerialAnchor.cs"));
+            string comp = File.ReadAllText(Path.Combine(dir, "RM_MapComponent_Aerial.cs"));
+            string jobPath = Path.Combine(dir, "WireOrderJob.cs");
+            C(anchor.Contains("AerialMath.SpanCarriesPower(l.state)"), "wire jobs binding: LivePartners uses AerialMath.SpanCarriesPower (Planned never conducts)");
+            C(anchor.Contains("SpanState.Planned") && anchor.Contains("SpanState.Unlinking") && anchor.Contains("CancelWireOrder") && anchor.Contains("CompletePlannedLink"),
+              "wire jobs binding: CompAerialAnchor implements Planned, Unlinking, CompletePlannedLink and CancelWireOrder");
+            C(comp.Contains("SpanState.Planned"), "wire jobs binding: RM_MapComponent_Aerial draws Planned spans faintly");
+            C(File.Exists(jobPath) && File.ReadAllText(jobPath).Contains("JobDriver_WireOrder") && File.ReadAllText(jobPath).Contains("WorkGiver_WireOrder"),
+              "wire jobs binding: WireOrderJob.cs defines WorkGiver_WireOrder and JobDriver_WireOrder");
+        }
+
+        // ------------------------------------------------------------------ 0.4.0: conductive liquid (T_CONDUCTIVE_LIQUID_OFFLINE)
+        /// <summary>T_CONDUCTIVE_LIQUID_OFFLINE (bars live_wire_electrifies_liquid, electrified_liquid_shown_and_cut,
+        /// liquid_conducts_by_its_nature): sweeps the conductivity contract (RM_ConductivityExtension defaults, four
+        /// classes, malformed diagnostic), reach flood fill over fake terrain grids (all four classes, disconnected
+        /// pools, burnable non-extinguishing terrain, mixed pools, all four source kinds, power cut, switch off,
+        /// inspect readout) and production source + vanilla sea patch bindings.</summary>
+        private static void ConductiveLiquid()
+        {
+            // 1. contract defaults & parsing
+            int contractCases = 0, contractWrong = 0;
+            foreach (bool isWater in new[] { false, true })
+                foreach (bool extFire in new[] { false, true })
+                {
+                    contractCases++;
+                    LiquidConductivity want = (isWater && extFire) ? LiquidConductivity.Water : LiquidConductivity.None;
+                    if (RimMandrake.GimmeSomeSlack.Aerial.ConductiveLiquid.DefaultFor(isWater, extFire) != want) contractWrong++;
+                    if (RimMandrake.GimmeSomeSlack.Aerial.ConductiveLiquid.Resolve(null, false, isWater, extFire) != want) contractWrong++;
+                }
+            foreach (var (raw, want) in new[] {
+                ("None", LiquidConductivity.None), ("Weak", LiquidConductivity.Weak),
+                ("Water", LiquidConductivity.Water), ("Strong", LiquidConductivity.Strong) })
+            {
+                contractCases++;
+                if (RimMandrake.GimmeSomeSlack.Aerial.ConductiveLiquid.Resolve(raw, true, false, false) != want) contractWrong++;
+            }
+            int malformedLogged = 0;
+            foreach (string bad in new[] { "Bogus", "", "3", "water", null })
+            {
+                contractCases++;
+                int before = malformedLogged;
+                LiquidConductivity fallback = RimMandrake.GimmeSomeSlack.Aerial.ConductiveLiquid.Resolve(bad, true, true, true, _ => malformedLogged++);
+                if (malformedLogged != before + 1 || fallback != LiquidConductivity.Water) contractWrong++;
+            }
+            C(contractWrong == 0 && malformedLogged == 5,
+              $"conductive liquid contract: {contractCases} cases read, {contractWrong} wrong (limit 0), {malformedLogged}/5 malformed logged & skipped");
+            // burnable non-extinguishing water-tagged terrain (oil/tar) defaults None
+            C(RimMandrake.GimmeSomeSlack.Aerial.ConductiveLiquid.DefaultFor(isWater: true, extinguishesFire: false) == LiquidConductivity.None,
+              "conductive liquid: burnable non-extinguishing liquid defaults None");
+
+            // 2. reach ordering: Strong > Water > Weak > None == 0
+            int rNone = RimMandrake.GimmeSomeSlack.Aerial.ConductiveLiquid.ReachOf(LiquidConductivity.None);
+            int rWeak = RimMandrake.GimmeSomeSlack.Aerial.ConductiveLiquid.ReachOf(LiquidConductivity.Weak);
+            int rWater = RimMandrake.GimmeSomeSlack.Aerial.ConductiveLiquid.ReachOf(LiquidConductivity.Water);
+            int rStrong = RimMandrake.GimmeSomeSlack.Aerial.ConductiveLiquid.ReachOf(LiquidConductivity.Strong);
+            C(rNone == 0 && rWeak > rNone && rWater > rWeak && rStrong > rWater,
+              $"conductive liquid reach ordering: Strong({rStrong}) > Water({rWater}) > Weak({rWeak}) > None({rNone})");
+
+            // 3. single-class flood fills over 25x25 grids (source at 12,12)
+            var reachChecks = new[] {
+                (LiquidConductivity.None, rNone),
+                (LiquidConductivity.Weak, rWeak),
+                (LiquidConductivity.Water, rWater),
+                (LiquidConductivity.Strong, rStrong),
+            };
+            int fillWrong = 0, fillCellsRead = 0;
+            foreach (var (cls, reach) in reachChecks)
+            {
+                var live = RimMandrake.GimmeSomeSlack.Aerial.ConductiveLiquid.FloodFill(
+                    25, 25, (x, z) => cls,
+                    new[] { new LiquidSource(12, 12, LiquidSourceKind.FallenWire, true) },
+                    shockOn: true, electrifiedLiquidEnabled: true);
+                if (cls == LiquidConductivity.None)
+                {
+                    fillCellsRead++;
+                    if (live.Count != 0) fillWrong++;
+                }
+                else
+                {
+                    int maxDist = 0;
+                    foreach (var kv in live)
+                    {
+                        fillCellsRead++;
+                        int d = Math.Abs(kv.Key.x - 12) + Math.Abs(kv.Key.z - 12);
+                        if (d > maxDist) maxDist = d;
+                        if (d > reach) fillWrong++;
+                    }
+                    if (maxDist != reach) fillWrong++;
+                    if (!live.ContainsKey((12 + reach, 12)) || live.ContainsKey((12 + reach + 1, 12))) fillWrong++;
+                }
+            }
+            C(fillWrong == 0, $"conductive liquid class fills: {fillCellsRead} live cells read across 4 classes, {fillWrong} wrong (limit 0)");
+
+            // 4. dry barrier splits disconnected pools (never crosses dry cells)
+            var split = RimMandrake.GimmeSomeSlack.Aerial.ConductiveLiquid.FloodFill(
+                20, 10, (x, z) => x == 8 ? LiquidConductivity.None : LiquidConductivity.Strong,
+                new[] { new LiquidSource(6, 5, LiquidSourceKind.FallenWire, true) },
+                shockOn: true, electrifiedLiquidEnabled: true);
+            bool crossedDry = split.Keys.Any(k => k.x >= 8);
+            C(!crossedDry && split.ContainsKey((7, 5)) && !split.ContainsKey((9, 5)),
+              $"conductive liquid dry barrier: crossedDry={crossedDry} (limit false), pool A live={split.ContainsKey((7, 5))}, pool B safe={!split.ContainsKey((9, 5))}");
+
+            // 5. mixed pool: fresh water strip vs salt water strip
+            var mixed = RimMandrake.GimmeSomeSlack.Aerial.ConductiveLiquid.FloodFill(
+                30, 5, (x, z) => z == 1 ? LiquidConductivity.Water : z == 3 ? LiquidConductivity.Strong : LiquidConductivity.None,
+                new[] {
+                    new LiquidSource(2, 1, LiquidSourceKind.FallenWire, true),
+                    new LiquidSource(2, 3, LiquidSourceKind.FallenWire, true),
+                },
+                shockOn: true, electrifiedLiquidEnabled: true);
+            int freshMax = mixed.Keys.Where(k => k.z == 1).Max(k => k.x - 2);
+            int saltMax = mixed.Keys.Where(k => k.z == 3).Max(k => k.x - 2);
+            C(saltMax > freshMax && freshMax == rWater && saltMax == rStrong,
+              $"conductive liquid salt vs fresh reach: salt={saltMax} > fresh={freshMax}");
+
+            // 6. every source kind (FallenWire, FloorEnd, DroppedCord, ShockFloor) electrifies connected liquid
+            int kindOk = 0;
+            foreach (LiquidSourceKind kind in Enum.GetValues(typeof(LiquidSourceKind)))
+            {
+                var r = RimMandrake.GimmeSomeSlack.Aerial.ConductiveLiquid.FloodFill(
+                    15, 15, (x, z) => LiquidConductivity.Water,
+                    new[] { new LiquidSource(7, 7, kind, true) },
+                    shockOn: true, electrifiedLiquidEnabled: true);
+                if (r.TryGetValue((10, 7), out ElectrifiedCell ec) && ec.SourceX == 7 && ec.SourceZ == 7 && ec.SourceKind == kind) kindOk++;
+            }
+            C(kindOk == 4, $"conductive liquid all 4 source kinds electrify at distance: {kindOk}/4");
+
+            // 7. cutting power or flipping switch clears live cells & crackle set immediately; inspect names source wire
+            var cut = RimMandrake.GimmeSomeSlack.Aerial.ConductiveLiquid.FloodFill(
+                15, 15, (x, z) => LiquidConductivity.Strong,
+                new[] { new LiquidSource(7, 7, LiquidSourceKind.FallenWire, false) },
+                shockOn: true, electrifiedLiquidEnabled: true);
+            var swOff = RimMandrake.GimmeSomeSlack.Aerial.ConductiveLiquid.FloodFill(
+                15, 15, (x, z) => LiquidConductivity.Strong,
+                new[] { new LiquidSource(7, 7, LiquidSourceKind.FallenWire, true) },
+                shockOn: true, electrifiedLiquidEnabled: false);
+            var masterOff = RimMandrake.GimmeSomeSlack.Aerial.ConductiveLiquid.FloodFill(
+                15, 15, (x, z) => LiquidConductivity.Strong,
+                new[] { new LiquidSource(7, 7, LiquidSourceKind.FallenWire, true) },
+                shockOn: false, electrifiedLiquidEnabled: true);
+            string readout = RimMandrake.GimmeSomeSlack.Aerial.ConductiveLiquid.InspectReadout(7, 7, LiquidSourceKind.FallenWire);
+            C(cut.Count == 0 && swOff.Count == 0 && masterOff.Count == 0,
+              $"conductive liquid power cut / switch off clears at once: cut={cut.Count}, liquidOff={swOff.Count}, shockOff={masterOff.Count} (limit 0)");
+            C(readout.Contains("Electrified:") && readout.Contains("(7, 7)"),
+              $"conductive liquid inspect readout names source wire: '{readout}'");
+
+            // 8. production bindings + vanilla sea Strong XML patch
+            string dir = SwitchFlipChecks.AerialSourceDir();
+            if (dir == null) return;
+            string modRoot = Path.GetDirectoryName(Path.GetDirectoryName(dir));
+            string seaPatch = Path.Combine(modRoot, "Patches", "RM_VanillaSeaConductivity.xml");
+            string extFile = Path.Combine(Path.GetDirectoryName(dir), "ConductivityExtension.cs");
+            string shockSrc = File.ReadAllText(Path.Combine(dir, "RM_FallenWireShock.cs"));
+            string compSrc = File.ReadAllText(Path.Combine(dir, "RM_MapComponent_Aerial.cs"));
+            string pathSrc = File.ReadAllText(Path.Combine(dir, "RM_LiveWirePathCost.cs"));
+            C(File.Exists(seaPatch) && File.ReadAllText(seaPatch).Contains("WaterOceanShallow") && File.ReadAllText(seaPatch).Contains("WaterOceanDeep") &&
+              File.ReadAllText(seaPatch).Contains("RM_ConductivityExtension") && File.ReadAllText(seaPatch).Contains("<conductivity>Strong</conductivity>"),
+              "conductive liquid binding: Patches/RM_VanillaSeaConductivity.xml declares WaterOceanShallow and WaterOceanDeep Strong");
+            C(File.Exists(extFile) && File.ReadAllText(extFile).Contains("class RM_ConductivityExtension") &&
+              File.ReadAllText(extFile).Contains("IsWater") && File.ReadAllText(extFile).Contains("extinguishesFire"),
+              "conductive liquid binding: ConductivityExtension.cs defines RM_ConductivityExtension reading IsWater and extinguishesFire");
+            C(shockSrc.Contains("ConductiveLiquid.FloodFill") && shockSrc.Contains("ShockRule.LiquidElectrifies") &&
+              compSrc.Contains("liquidCells") && compSrc.Contains("LiquidCrackle") && pathSrc.Contains("liquidCells"),
+              "conductive liquid binding: RM_FallenWireShock, RM_MapComponent_Aerial and RM_LiveWirePathCost wire flood fill, crackle and path cost");
         }
     }
 }

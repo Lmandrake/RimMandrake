@@ -130,7 +130,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// <summary>This anchor's longest span, cells (per kind: AerialLineProfiles.RangeFor).</summary>
         public float Range => AerialLineProfiles.RangeFor(Kind);
 
-        /// <summary>Partners whose span is UP and who stand on this map: what the power postfix appends.</summary>
+        /// <summary>Partners whose span is UP (or pending unlink, still strung) and who stand on this map: what the power postfix appends.
+        /// Planned spans carry NO power until a colonist finishes stringing them (bar link_is_colonist_job).</summary>
         public IEnumerable<CompAerialAnchor> LivePartners
         {
             get
@@ -138,7 +139,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 for (int i = 0; i < links.Count; i++)
                 {
                     SpanLink l = links[i];
-                    if (l.state == SpanState.Up && l.other != null && l.other.Spawned && l.other.Map == Map) yield return l.other;
+                    if (AerialMath.SpanCarriesPower(l.state) && l.other != null && l.other.Spawned && l.other.Map == Map) yield return l.other;
                 }
             }
         }
@@ -218,13 +219,16 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             if (aboard != null)
                 foreach (SpanLink l in links)
                     if (l.other != null && l.state == SpanState.Up && snapped.Contains(l.other.thingIDNumber))
-                        launchSnapped.Add(new FallenCord
-                        {
-                            wires = WiresBetween(this, l.other),
-                            toward = l.other.Position - Position,
-                            length = Mathf.Min(Vector3.Distance(l.other.BasePoint, BasePoint) * 0.5f, SnappedStumpCells),
-                            seed = (int)AerialMath.Hash(thingIDNumber, l.other.thingIDNumber, 11),
-                        });
+                        AddLaunchSnapped(l);
+                    else if (l.other != null && l.state == SpanState.Unlinking && snapped.Contains(l.other.thingIDNumber))
+                        AddLaunchSnapped(l);
+            void AddLaunchSnapped(SpanLink l) => launchSnapped.Add(new FallenCord
+            {
+                wires = WiresBetween(this, l.other),
+                toward = l.other.Position - Position,
+                length = Mathf.Min(Vector3.Distance(l.other.BasePoint, BasePoint) * 0.5f, SnappedStumpCells),
+                seed = (int)AerialMath.Hash(thingIDNumber, l.other.thingIDNumber, 11),
+            });
             var partners = links.Where(l => l.other != null && !plan.Kept.Contains(l.other.thingIDNumber)).Select(l => l.other).ToList();
             foreach (CompAerialAnchor p in partners)
             {
@@ -375,17 +379,29 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             return v;
         }
 
-        /// <param name="byHand">The Link wire button (the player's own act): each end also coils every broken wire it holds whose
-        /// partner is gone (AerialMath.CordsTakenByLink; owner, walk of 0.3.0 station 48, 2026-12-01: "Wires on ground remain
-        /// despite new linking"). Auto-link passes false and keeps its one-for-one replacement rule, so Wire down still lists
-        /// the losses a replacement did not take back.</param>
+        /// <param name="byHand">The Link wire button (the player's own act): when AerialSettings.wireWorkIsJob is on, places a
+        /// Planned wire (carries no power until a colonist finishes stringing it); when off, acts at once. Each end also coils
+        /// every broken wire it holds whose partner is gone (AerialMath.CordsTakenByLink; owner, walk of 0.3.0 station 48, 2026-12-01).
+        /// Auto-link passes false and strings immediately as part of pole construction.</param>
         public static LinkVerdict TryLink(CompAerialAnchor a, Thing target, bool byHand = false)
         {
+            CompAerialAnchor existingB = Of(target);
+            if (a != null && existingB != null && a.LinkTo(existingB)?.state == SpanState.Unlinking)
+            {
+                CancelWireOrder(a, existingB);
+                return LinkVerdict.Ok;
+            }
             LinkVerdict v = Verdict(a, target, out LinkAct act);
             if (v != LinkVerdict.Ok) return v;
             CompAerialAnchor b = Of(target);
+            bool useJob = byHand && ShockRule.WireWorkUsesJob(AerialSettings.wireWorkIsJob);
             if (act == LinkAct.Restore)
             {
+                if (useJob)
+                {
+                    Restringing.SetDesignated(a.parent, true);
+                    return v;
+                }
                 // the old severed pole: the cut span goes back up as one good span and its fallen halves go (Restring), then the
                 // rejoin rule takes down any other cut span whose ends this joins again
                 if (!Restring(a, b)) return LinkVerdict.AlreadyLinked;
@@ -395,17 +411,73 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 return v;
             }
             int now = Find.TickManager.TicksGame;
-            // a link by hand clears each end's broken wires of dead partners; any link takes the cable that fell toward this very
-            // anchor (the one being strung again)
-            a.CoilCords(AerialMath.CordsTakenByLink(byHand, a.Info(), a.Cords()));
-            b.CoilCords(AerialMath.CordsTakenByLink(byHand, b.Info(), b.Cords()));
-            a.fallen.RemoveAll(f => f.cutPartner == -1 && f.toward == b.Position);
-            b.fallen.RemoveAll(f => f.cutPartner == -1 && f.toward == a.Position);
-            a.links.Add(new SpanLink { other = b, changedTick = now });
-            b.links.Add(new SpanLink { other = a, changedTick = now });
+            SpanState initialState = AerialMath.OrderLink(false, SpanState.Up, useJob, !byHand) ?? SpanState.Up;
+            if (initialState == SpanState.Up)
+            {
+                // a link by hand clears each end's broken wires of dead partners; any link takes the cable that fell toward this very
+                // anchor (the one being strung again)
+                a.CoilCords(AerialMath.CordsTakenByLink(byHand, a.Info(), a.Cords()));
+                b.CoilCords(AerialMath.CordsTakenByLink(byHand, b.Info(), b.Cords()));
+                a.fallen.RemoveAll(f => f.cutPartner == -1 && f.toward == b.Position);
+                b.fallen.RemoveAll(f => f.cutPartner == -1 && f.toward == a.Position);
+            }
+            a.links.Add(new SpanLink { other = b, state = initialState, changedTick = now });
+            b.links.Add(new SpanLink { other = a, state = initialState, changedTick = now });
             Changed(a, b);
             ClearRejoinedCuts(a);
             return v;
+        }
+
+        /// <summary>GSS 0.4.0 (bar link_is_colonist_job): finish a planned wire link job; brings the span Up so power flows.</summary>
+        public static bool CompletePlannedLink(CompAerialAnchor a, CompAerialAnchor b)
+        {
+            if (a == null || b == null) return false;
+            SpanLink la = a.LinkTo(b), lb = b.LinkTo(a);
+            if (la == null || lb == null) return false;
+            SpanState? next = AerialMath.CompleteLink(la.state);
+            if (next == null) return false;
+            if (a.Spawned && a.Map.roofGrid.Roofed(a.Position) || b.Spawned && b.Map.roofGrid.Roofed(b.Position)) return false;
+            int now = Find.TickManager.TicksGame;
+            la.state = lb.state = SpanState.Up;
+            la.hp = lb.hp = SpanLink.SpanMaxHp;
+            la.changedTick = lb.changedTick = now;
+            a.CoilCords(AerialMath.CordsTakenByLink(true, a.Info(), a.Cords()));
+            b.CoilCords(AerialMath.CordsTakenByLink(true, b.Info(), b.Cords()));
+            a.fallen.RemoveAll(f => f.cutPartner == -1 && f.toward == b.Position);
+            b.fallen.RemoveAll(f => f.cutPartner == -1 && f.toward == a.Position);
+            Changed(a, b);
+            ClearRejoinedCuts(a);
+            return true;
+        }
+
+        /// <summary>GSS 0.4.0 (bar unlink_is_colonist_job): player unlink order. Delegates to <see cref="Unlink(CompAerialAnchor, CompAerialAnchor, bool)"/>
+        /// with instant=false so wireWorkIsJob governs whether an Up span waits for a colonist or comes down at once.</summary>
+        public static bool OrderUnlink(CompAerialAnchor a, CompAerialAnchor b) => Unlink(a, b, instant: false);
+
+        /// <summary>GSS 0.4.0 (bars link_is_colonist_job, unlink_is_colonist_job): cancel a pending link or unlink order
+        /// between <paramref name="a"/> and <paramref name="b"/>. A Planned link is removed cleanly; a pending Unlink reverts
+        /// to Up without dropping power.</summary>
+        public static bool CancelWireOrder(CompAerialAnchor a, CompAerialAnchor b)
+        {
+            if (a == null || b == null) return false;
+            SpanLink la = a.LinkTo(b), lb = b.LinkTo(a);
+            if (la == null || lb == null) return false;
+            if (la.state == SpanState.Planned)
+            {
+                var (remove, _) = AerialMath.CancelLink(la.state);
+                return remove && Unlink(a, b, instant: true);
+            }
+            SpanState? reverted = AerialMath.CancelUnlink(la.state);
+            if (reverted != null)
+            {
+                la.state = lb.state = reverted.Value;
+                la.changedTick = lb.changedTick = Find.TickManager.TicksGame;
+                WireOrders.SyncDesignation(a);
+                WireOrders.SyncDesignation(b);
+                a.Map?.GetComponent<RM_MapComponent_Aerial>()?.Notify_SpansChanged();
+                return true;
+            }
+            return false;
         }
 
         /// <summary>RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS (owner, walk of 0.3.0, 2026-12-01: "Linking should
@@ -459,8 +531,25 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             return n;
         }
 
-        public static bool Unlink(CompAerialAnchor a, CompAerialAnchor b)
+        public static bool Unlink(CompAerialAnchor a, CompAerialAnchor b, bool instant = false)
         {
+            if (!instant && ShockRule.WireWorkUsesJob(AerialSettings.wireWorkIsJob))
+            {
+                SpanLink la = a.LinkTo(b), lb = b.LinkTo(a);
+                if (la != null && lb != null && la.state == SpanState.Up)
+                {
+                    (bool remove, SpanState? next) = AerialMath.OrderUnlink(la.state, true);
+                    if (!remove && next != null)
+                    {
+                        la.state = lb.state = next.Value;
+                        la.changedTick = lb.changedTick = Find.TickManager.TicksGame;
+                        WireOrders.SyncDesignation(a);
+                        WireOrders.SyncDesignation(b);
+                        a.Map?.GetComponent<RM_MapComponent_Aerial>()?.Notify_SpansChanged();
+                        return true;
+                    }
+                }
+            }
             int n = a.links.RemoveAll(l => l.other == b) + b.links.RemoveAll(l => l.other == a);
             a.fallen.RemoveAll(f => f.cutPartner == b.thingIDNumber);
             b.fallen.RemoveAll(f => f.cutPartner == a.thingIDNumber);
@@ -504,9 +593,12 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
 
         private static void Changed(CompAerialAnchor a, CompAerialAnchor b)
         {
-            // a re-string order outlives no cut: spliced by the job, by Unlink, or by any other route
+            // a re-string or wire order outlives no span change
             foreach (CompAerialAnchor x in new[] { a, b })
+            {
                 if (x?.parent != null && x.Spawned && !Restringing.HasCut(x)) Restringing.SetDesignated(x.parent, false);
+                if (x != null) WireOrders.SyncDesignation(x);
+            }
             foreach (int id in AerialMath.ReseedOnLinkChange(a.thingIDNumber, b.thingIDNumber))
                 Reseed(id == a.thingIDNumber ? a : b);
             RM_MapComponent_Aerial comp = a.Map?.GetComponent<RM_MapComponent_Aerial>();
@@ -584,6 +676,20 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     action = () => { foreach (CompAerialAnchor o in links.Select(l => l.other).Where(o => o != null).ToList()) Unlink(this, o); CoilCords(AerialMath.OrphanCords(Info(), Cords())); },
                 };
             }
+            if (links.Any(l => AerialMath.SpanHasPendingOrder(l.state) && l.other != null))
+            {
+                yield return new Command_Action
+                {
+                    defaultLabel = "Cancel wire order",
+                    defaultDesc = "Cancel every pending wire link or unlink order on this anchor. Planned wires vanish; pending unlinks stay up and keep carrying power.",
+                    icon = IconUnlink,
+                    action = () =>
+                    {
+                        foreach (CompAerialAnchor o in links.Where(l => AerialMath.SpanHasPendingOrder(l.state) && l.other != null).Select(l => l.other).ToList())
+                            CancelWireOrder(this, o);
+                    },
+                };
+            }
             if (links.Any(l => l.state == SpanState.Cut && l.other != null))
             {
                 // owner by card 2026-10-15 ("Make it a colonist job"): the gizmo marks the anchor; a constructor does the work
@@ -623,7 +729,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             var byId = sel.ToDictionary(b => b.thingIDNumber);
             // phase 4: one spanning forest per kind, each at its own range (a pipe pole never links to a power mast)
             foreach ((int a, int b) in AutoLinkPairs(sel))
-                TryLink(byId[a], byId[b].parent);
+                TryLink(byId[a], byId[b].parent, byHand: true);
         }
 
         /// <summary>The pairs "Auto-link selected" strings: one spanning forest per kind, each at its own range.</summary>
@@ -659,8 +765,13 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public override string CompInspectStringExtra()
         {
             string s = base.CompInspectStringExtra();
-            int up = links.Count(l => l.state == SpanState.Up), cut = links.Count(l => l.state == SpanState.Cut);
-            string mine = (Kind == AerialLineKind.Pipe ? "Pipe spans: " : "Wires: ") + up + "/" + MaxLinks + (cut > 0 ? ", " + cut + " cut" : "") + (fallen.Count > 0 ? ", " + fallen.Count + " lying on the ground" : "");
+            int up = links.Count(l => AerialMath.SpanIsPhysicallyUp(l.state)), cut = links.Count(l => l.state == SpanState.Cut);
+            int planned = links.Count(l => l.state == SpanState.Planned), unlinking = links.Count(l => l.state == SpanState.Unlinking);
+            string mine = (Kind == AerialLineKind.Pipe ? "Pipe spans: " : "Wires: ") + up + "/" + MaxLinks +
+                (planned > 0 ? ", " + planned + " planned" : "") +
+                (unlinking > 0 ? ", " + unlinking + " unlinking" : "") +
+                (cut > 0 ? ", " + cut + " cut" : "") +
+                (fallen.Count > 0 ? ", " + fallen.Count + " lying on the ground" : "");
             return s.NullOrEmpty() ? mine : s + "\n" + mine;
         }
 

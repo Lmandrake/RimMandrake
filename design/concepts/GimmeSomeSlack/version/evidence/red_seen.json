@@ -1,4 +1,17 @@
 {
+ "T_CONDUCTIVE_LIQUID_OFFLINE": {
+  "at": "2026-12-06T17:02:08Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+  "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+  "last": "6133/6135 checks passed",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/ConductiveLiquid.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/ConductiveLiquid.cs\n@@ -55,7 +55,7 @@\n         /// water-tagged terrains that extinguish fire conduct like Water; dry ground and burnable liquids\n         /// (extinguishesFire == false, e.g. oil, tar, fuel) conduct None.</summary>\n         public static LiquidConductivity DefaultFor(bool isWater, bool extinguishesFire) =>\n-            (isWater && extinguishesFire) ? LiquidConductivity.Water : LiquidConductivity.None;\n+            isWater ? LiquidConductivity.Water : LiquidConductivity.None;\n \n         /// <summary>Strict parser for RM_ConductivityExtension.conductivity (\"None\", \"Weak\", \"Water\", \"Strong\").</summary>\n         public static bool TryParseConductivity(string raw, out LiquidConductivity value)\n",
+  "patch_files": [
+   "src/RimMandrake/GimmeSomeSlack/Source/Aerial/ConductiveLiquid.cs"
+  ],
+  "patch_sha": "b5f3b8149cfdf1a9",
+  "rc": 1,
+  "test_blob": "5717047a6032af5935e789f33254d9a945c6ee2c"
+ },
  "T_CORD_ENTERS_HOLE_OFFLINE": {
   "at": "2026-11-24T18:54:46Z",
   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --holes-only",
@@ -220,6 +233,19 @@
   "rc": 1,
   "test_blob": "f0e13fe274ab8a46c67c0a6ba6cc2425730070f3"
  },
+ "T_SETTINGS_ZERO_FOUR_OFFLINE": {
+  "at": "2026-12-06T16:45:41Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+  "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+  "last": "6133/6135 checks passed",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs\n@@ -62,7 +62,7 @@\n         public const bool ElectrifiedLiquidDefault = true;\n \n         /// <summary>True when link, unlink and retract place timed colonist jobs; false acts immediately as in 0.3.0.</summary>\n-        public static bool WireWorkUsesJob(bool wireWorkIsJob) => wireWorkIsJob;\n+        public static bool WireWorkUsesJob(bool wireWorkIsJob) => true;\n \n         /// <summary>True when shock floors appear in the architect build menu.</summary>\n         public static bool ShockFloorInBuildMenu(bool shockFloorsEnabled) => shockFloorsEnabled;\n",
+  "patch_files": [
+   "src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs"
+  ],
+  "patch_sha": "32f65ecc91ad634c",
+  "rc": 1,
+  "test_blob": "5717047a6032af5935e789f33254d9a945c6ee2c"
+ },
  "T_SHOCK_RULE_OFFLINE": {
   "at": "2026-12-01T13:03:03Z",
   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
@@ -362,5 +388,18 @@
   "patch_sha": "752d5b4ce1d5de49",
   "rc": 1,
   "test_blob": "7376279e40ced6bf0f669525214dc89f81d3c2eb"
+ },
+ "T_WIRE_JOBS_OFFLINE": {
+  "at": "2026-12-06T16:53:46Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+  "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+  "last": "6128/6133 checks passed",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n@@ -672,7 +672,7 @@\n         // ------------------------------------------------------------------ 0.4.0 wire-work colonist jobs (pure state machine)\n         /// <summary>True when a span is physically strung and bridges its two anchors' power nets (Up or pending Unlink;\n         /// never Planned or Cut).</summary>\n-        public static bool SpanCarriesPower(SpanState state) => state == SpanState.Up || state == SpanState.Unlinking;\n+        public static bool SpanCarriesPower(SpanState state) => state == SpanState.Up || state == SpanState.Unlinking || state == SpanState.Planned;\n \n         /// <summary>True when the wire hangs in the air between its two poles.</summary>\n         public static bool SpanIsPhysicallyUp(SpanState state) => state == SpanState.Up || state == SpanState.Unlinking;\n",
+  "patch_files": [
+   "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs"
+  ],
+  "patch_sha": "74da8eb3d4305dc8",
+  "rc": 1,
+  "test_blob": "5717047a6032af5935e789f33254d9a945c6ee2c"
  }
 }

@@ -55,5 +55,24 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// <summary>The setting by its saved or probe-set name ("None", "OnlyDownedLines", "All"); anything else is null.</summary>
         public static ShockReach? Parse(string s) =>
             Enum.TryParse(s, false, out ShockReach r) && Enum.IsDefined(typeof(ShockReach), r) && !int.TryParse(s, out _) ? r : (ShockReach?)null;
+
+        /// <summary>GSS 0.4.0 (bar new_switches_plain_default_on): shipped defaults for the three plain feature switches.</summary>
+        public const bool WireWorkIsJobDefault = true;
+        public const bool ShockFloorsDefault = true;
+        public const bool ElectrifiedLiquidDefault = true;
+
+        /// <summary>True when link, unlink and retract place timed colonist jobs; false acts immediately as in 0.3.0.</summary>
+        public static bool WireWorkUsesJob(bool wireWorkIsJob) => wireWorkIsJob;
+
+        /// <summary>True when shock floors appear in the architect build menu.</summary>
+        public static bool ShockFloorInBuildMenu(bool shockFloorsEnabled) => shockFloorsEnabled;
+
+        /// <summary>True when a powered shock floor sparks and zaps crossers: requires both Live wires can shock and Shock floors.</summary>
+        public static bool ShockFloorLive(bool shockOn, bool shockFloorsEnabled, bool gridPowered) =>
+            shockOn && shockFloorsEnabled && gridPowered;
+
+        /// <summary>True when a live wire end in conductive liquid electrifies connected liquid cells: requires both Live wires can shock and Live wires electrify liquid.</summary>
+        public static bool LiquidElectrifies(bool shockOn, bool electrifiedLiquidEnabled, bool sourceLive) =>
+            shockOn && electrifiedLiquidEnabled && sourceLive;
     }
 }

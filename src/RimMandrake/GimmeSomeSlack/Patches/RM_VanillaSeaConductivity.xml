@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GSS 0.4.0 (bar liquid_conducts_by_its_nature): vanilla sea terrains conduct Strong (farther than fresh water). -->
+<Patch>
+
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/TerrainDef[defName="WaterOceanShallow" or defName="WaterOceanDeep"]</xpath>
+    <value>
+      <li Class="RimMandrake.GimmeSomeSlack.RM_ConductivityExtension">
+        <conductivity>Strong</conductivity>
+      </li>
+    </value>
+  </Operation>
+
+</Patch>

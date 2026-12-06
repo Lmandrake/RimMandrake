@@ -27,6 +27,9 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public static float sag = 0.06f;
         /// <summary>A newly built anchor links to the nearest anchor in range with a free slot.</summary>
         public static bool autoLink = true;
+        /// <summary>GSS 0.4.0 (bars link_is_colonist_job, unlink_is_colonist_job, retract_broken_wires_job, new_switches_plain_default_on):
+        /// linking, unlinking and retracting pole wires are timed colonist jobs. Off: they act at once on the current map.</summary>
+        public static bool wireWorkIsJob = true;
         /// <summary>Strands per span: 1 to this, seeded per span.</summary>
         public static int maxStrands = 3;
         public static WireSwayMode sway = WireSwayMode.Auto;
@@ -71,6 +74,12 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// or sparking cord end shocks anyone, and the reach above is kept, so on again it holds. The reach in force is
         /// ShockRule.Now(shockOn, shockReach). A 0.2.0 file that chose None loads as this switch off, reach All (ShockRule.Loaded).</summary>
         public static bool shockOn = true;
+        /// <summary>GSS 0.4.0 (bars shock_floor_laid_like_floor, shock_floor_zaps_crossers, new_switches_plain_default_on):
+        /// plain on/off switch for shock floors. Off: leaves the build menu and existing shock floor acts as dead conduit.</summary>
+        public static bool shockFloorsEnabled = true;
+        /// <summary>GSS 0.4.0 (bars live_wire_electrifies_liquid, electrified_liquid_shown_and_cut, new_switches_plain_default_on):
+        /// plain on/off switch for electrified liquid. Off: no remote zap and no liquid crackle on the current map.</summary>
+        public static bool electrifiedLiquidEnabled = true;
         /// <summary>DERIVED, not a setting: ShockRule.Now(shockOn, shockReach) != None, refreshed by <see cref="SyncDerived"/> (load, reset, the window,
         /// every contact rebuild). Kept so readers of the old on/off name (FlowWorks lines_proof.py) read the truth; a write to
         /// it is overwritten at the next sync. Not saved, not drawn, not in the shipped-defaults table.</summary>
@@ -99,6 +108,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             Scribe_Values.Look(ref maxSpan, "maxSpan", 20f);
             Scribe_Values.Look(ref sag, "sag", 0.06f);
             Scribe_Values.Look(ref autoLink, "autoLink", true);
+            Scribe_Values.Look(ref wireWorkIsJob, "wireWorkIsJob", true);
             Scribe_Values.Look(ref maxStrands, "maxStrands", 3);
             Scribe_Values.Look(ref sway, "sway", WireSwayMode.Auto);
             Scribe_Values.Look(ref swayStrength, "swayStrength", 1f);
@@ -116,6 +126,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             Scribe_Values.Look(ref rejoinClearsCut, "rejoinClearsCut", true);
             Scribe_Values.Look(ref shockReach, "shockReach", ShockReach.All);
             Scribe_Values.Look(ref shockOn, "shockOn", true);
+            Scribe_Values.Look(ref shockFloorsEnabled, "shockFloorsEnabled", true);
+            Scribe_Values.Look(ref electrifiedLiquidEnabled, "electrifiedLiquidEnabled", true);
             if (Scribe.mode == LoadSaveMode.LoadingVars) (shockOn, shockReach) = ShockRule.Loaded(shockOn, shockReach);
             Scribe_Values.Look(ref fallenWireIgnites, "fallenWireIgnites", true);
             Scribe_Values.Look(ref fallenWireKnockback, "fallenWireKnockback", 2);
@@ -134,6 +146,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             autoLink = true;
             rejoinClearsCut = true;
             maxStrands = 3;
+            wireWorkIsJob = true;
             sway = WireSwayMode.Auto;
             swayStrength = 1f;
             swayLook = WireSwayLook.Gust;
@@ -150,6 +163,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             shockReach = ShockReach.All;
             shockOn = true;
             SyncDerived();
+            shockFloorsEnabled = true;
+            electrifiedLiquidEnabled = true;
             fallenWireIgnites = true;
             fallenWireKnockback = 2;
             wireDownAlert = true;
@@ -181,7 +196,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             searchQuery = RimMandrake.Shared.SettingsKitDrawer.SearchBox(list, searchQuery);
             RimMandrake.Shared.SettingsKitMastersDrawer.ResetAllButton(list, "Gimme Some Slack (both tabs)", GimmeSomeSlackSettings.ResetEverything);
 
-            if (Group(list, "Overhead power lines", RimMandrake.Shared.SettingScope.Now, new[] { "enabled", "maxSpan", "sag", "autoLink", "rejoinClearsCut", "maxStrands", "dripLoops", "keepWiresOnGravship", "warnSnapAtLaunch" }))
+            if (Group(list, "Overhead power lines", RimMandrake.Shared.SettingScope.Now, new[] { "enabled", "maxSpan", "sag", "wireWorkIsJob", "autoLink", "rejoinClearsCut", "maxStrands", "dripLoops", "keepWiresOnGravship", "warnSnapAtLaunch" }))
             {
             list.CheckboxLabeled("Aerial power lines (master switch)", ref enabled,
                 "Masts, lamp masts and wall brackets carry power over open ground on sagging overhead wires. Off: they leave the " +
@@ -189,11 +204,14 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 "This switch covers power lines only: pipe poles have their own switch in the Mod Settings of the mod that adds them.");
             list.Label("Longest span: " + maxSpan.ToString("0") + " cells");
             maxSpan = Mathf.Round(list.Slider(maxSpan, 8f, 40f));
-            using (Dependent(list, "sag", "autoLink"))
+            using (Dependent(list, "sag", "autoLink", "wireWorkIsJob"))
             {
             list.Label("Sag: " + (sag * 100f).ToString("0") + "% of the span length");
             sag = list.Slider(sag, 0f, 0.15f);
             list.CheckboxLabeled("Link new anchors automatically to the nearest one in range", ref autoLink);
+            list.CheckboxLabeled("Wire work is a colonist job", ref wireWorkIsJob,
+                "Linking, unlinking and retracting pole wires take a constructor and time. A planned wire draws faintly and carries no " +
+                "power until strung; an unlink keeps power until taken down. Off: link, unlink and retract act at once. Applies now.");
             }
             list.CheckboxLabeled("Linking around a cut wire clears its fallen halves", ref rejoinClearsCut,
                 "When new links join both ends of a cut wire again by wires that are up (a pole built between them and linked to " +
@@ -236,7 +254,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 list.GapLine();
             }
 
-            if (Group(list, "Damage, shock and alerts", RimMandrake.Shared.SettingScope.Now, new[] { "explosionsCut", "kineticSway", "shockOn", "shockReach", "fallenWireKnockback", "fallenWireIgnites", "wireDownAlert", "cutWiresOnOwnerChange" }))
+            if (Group(list, "Damage, shock and alerts", RimMandrake.Shared.SettingScope.Now, new[] { "explosionsCut", "kineticSway", "shockOn", "shockReach", "fallenWireKnockback", "shockFloorsEnabled", "electrifiedLiquidEnabled", "fallenWireIgnites", "wireDownAlert", "cutWiresOnOwnerChange" }))
             {
             list.CheckboxLabeled("Explosions cut wires (the halves hang and spark)", ref explosionsCut);
             list.CheckboxLabeled("Kinetic blasts (Kinetic Arms push waves) swing wires instead of cutting them", ref kineticSway,
@@ -248,7 +266,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 "weak heart (artery blockage, a heart attack, or a damaged heart) is killed. A dead line is harmless, and so is the " +
                 "colonist rebuilding that very conduit or re-stringing that very wire. Off: no live wire or sparking cord end shocks " +
                 "anyone, and the reach below is kept for when you switch it on again. Applies now.");
-            using (Dependent(list, "shockReach", "fallenWireKnockback"))
+            using (Dependent(list, "shockReach", "fallenWireKnockback", "shockFloorsEnabled", "electrifiedLiquidEnabled"))
             {
             list.Label("   How far shock reaches:");
             foreach (ShockReach r in ShockRule.Choices)
@@ -257,6 +275,12 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     shockReach = r;
             list.Label("Shock throws the victim back: " + fallenWireKnockback + " cell(s)");
             fallenWireKnockback = Mathf.RoundToInt(list.Slider(fallenWireKnockback, 0f, 3f));
+            list.CheckboxLabeled("Shock floors", ref shockFloorsEnabled,
+                "Allows laying crude mats of frayed cable ends that carry power and zap crossers while live. Off: shock floors leave " +
+                "the build menu and existing shock floors act as dead conduit. Applies now.");
+            list.CheckboxLabeled("Live wires electrify liquid", ref electrifiedLiquidEnabled,
+                "A live wire end lying in conductive liquid makes connected liquid cells live out to its conductivity reach, crackling " +
+                "until power is cut. Off: no remote zap and no crackle. Applies now.");
             }
             SyncDerived();
             using (Dependent(list, "fallenWireIgnites", "wireDownAlert", "cutWiresOnOwnerChange"))
@@ -320,12 +344,12 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// under the sway mode: a kinetic swing reads it with sway off. Clamp chain: tapsEnabled -> tapRate, tapEvents;
         /// tapEvents -> theftGoodwill (TapEvents.Raise -> PowerTheftConsequences.OnDrained) -> per-day loss, sight range.</summary>
         internal static readonly RimMandrake.Shared.SettingDependencies Masters = new RimMandrake.Shared.SettingDependencies()
-            .Declare("enabled", "sag", "autoLink", "dripLoops", "sway", "swayStrength", "swayLook", "fallenWireIgnites",
+            .Declare("enabled", "sag", "autoLink", "wireWorkIsJob", "dripLoops", "sway", "swayStrength", "swayLook", "fallenWireIgnites",
                      "wireDownAlert", "cutWiresOnOwnerChange", "tapsEnabled")
             .Declare("tapsEnabled", "tapRate", "tapEvents")
             .Declare("tapEvents", "theftGoodwill")
             .Declare("theftGoodwill", "theftGoodwillPerDay", "theftSightRange")
-            .Declare("shockOn", "shockReach", "fallenWireKnockback")
+            .Declare("shockOn", "shockReach", "fallenWireKnockback", "shockFloorsEnabled", "electrifiedLiquidEnabled")
             .Independent("maxSpan", "maxStrands", "rejoinClearsCut", "keepWiresOnGravship", "warnSnapAtLaunch", "explosionsCut", "kineticSway", "shockOn")
             .Name("enabled", "Aerial power lines (master switch)").Name("shockOn", "Live wires can shock")
             .Name("tapsEnabled", "Allow power-tap clamps").Name("tapEvents", "Taps have consequences").Name("theftGoodwill", "Caught theft drains goodwill");

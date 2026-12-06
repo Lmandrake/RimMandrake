@@ -86,6 +86,26 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                                ",\"buildRoof\":" + B(map.areaManager.BuildRoof[c]) + ",\"roofed\":" + B(map.roofGrid.Roofed(c)));
             }
             if (cmd == "census") return Census(map, comp);
+            if (cmd == "liquid")
+            {
+                comp.RebuildLiquid();
+                return Ok(cmd, "\"count\":" + comp.LiquidCellCount + ",\"crackles\":" + comp.liquidCrackles +
+                               ",\"enabled\":" + B(ShockRule.LiquidElectrifies(AerialSettings.shockOn, AerialSettings.electrifiedLiquidEnabled, true)));
+            }
+            if (cmd.StartsWith("liquidat:"))
+            {
+                int[] lp = cmd.Substring(9).Split(',').Select(s => int.Parse(s.Trim(), CultureInfo.InvariantCulture)).ToArray();
+                var lc = new IntVec3(lp[0], 0, lp[1]);
+                if (!lc.InBounds(map)) return Fail(cmd, "out of bounds");
+                TerrainDef td = map.terrainGrid.TerrainAt(lc);
+                LiquidConductivity cond = ConductivityRegistry.Of(td);
+                bool live = comp.TryGetElectrifiedLiquid(lc, out ElectrifiedCell info);
+                string inspect = live ? ConductiveLiquid.InspectReadout(info.SourceX, info.SourceZ, info.SourceKind) : "";
+                return Ok(cmd, "\"live\":" + B(live) + ",\"terrain\":" + S(td?.defName ?? "") + ",\"conductivity\":" + S(cond.ToString()) +
+                               ",\"reach\":" + ConductiveLiquid.ReachOf(cond) + ",\"sourceX\":" + (live ? info.SourceX : -1) +
+                               ",\"sourceZ\":" + (live ? info.SourceZ : -1) + ",\"distance\":" + (live ? info.Distance : -1) +
+                               ",\"inspect\":" + S(inspect));
+            }
             if (cmd == "fallenpts") return FallenPts(map, comp);   // 0.3.0 sc_fallen_wire_curve_look: the drawn points of every fallen wire
             if (cmd.StartsWith("c") && ConduitStyleProbe.Run(map, cmd) is string cres) return cres;   // stage 2: conduit runs
             if (cmd == "styles") return StyleProbeAerial.Styles(map, comp);
@@ -121,7 +141,56 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 LinkVerdict v = CompAerialAnchor.TryLink(a, bt);
                 return Ok(cmd, "\"verdict\":" + S(v.ToString()));
             }
-            if (cmd.StartsWith("unlink:")) { var (a, b) = Pair(map, cmd.Substring(7)); return Ok(cmd, "\"done\":" + B(a != null && b != null && CompAerialAnchor.Unlink(a, b))); }
+            if (cmd.StartsWith("handlink:"))
+            {
+                var (a, b) = Pair(map, cmd.Substring(9));
+                if (a == null) return Fail(cmd, "first id is not an anchor");
+                Thing bt = b?.parent ?? ById(map, int.Parse(cmd.Substring(9).Split(',')[1], CultureInfo.InvariantCulture));
+                if (bt == null) return Fail(cmd, "no such target");
+                LinkVerdict v = CompAerialAnchor.TryLink(a, bt, byHand: true);
+                SpanLink lnk = b != null ? a.LinkTo(b) : null;
+                return Ok(cmd, "\"verdict\":" + S(v.ToString()) + ",\"state\":" + S(lnk != null ? lnk.state.ToString() : "None"));
+            }
+            if (cmd.StartsWith("handunlink:"))
+            {
+                var (a, b) = Pair(map, cmd.Substring(11));
+                if (a == null || b == null) return Fail(cmd, "need two anchors");
+                bool done = CompAerialAnchor.OrderUnlink(a, b);
+                SpanLink lnk = a.LinkTo(b);
+                return Ok(cmd, "\"done\":" + B(done) + ",\"state\":" + S(lnk != null ? lnk.state.ToString() : "Removed"));
+            }
+            if (cmd.StartsWith("cancelorder:"))
+            {
+                var (a, b) = Pair(map, cmd.Substring(12));
+                if (a == null || b == null) return Fail(cmd, "need two anchors");
+                bool done = CompAerialAnchor.CancelWireOrder(a, b);
+                SpanLink lnk = a.LinkTo(b);
+                return Ok(cmd, "\"done\":" + B(done) + ",\"state\":" + S(lnk != null ? lnk.state.ToString() : "Removed"));
+            }
+            if (cmd.StartsWith("wirejob:") || cmd.StartsWith("wirestate:"))
+            {
+                string verb = cmd.Substring(0, cmd.IndexOf(':'));
+                CompAerialAnchor wa = CompAerialAnchor.Of(ById(map, int.Parse(cmd.Substring(verb.Length + 1), CultureInfo.InvariantCulture)));
+                if (wa == null) return Fail(cmd, "not an anchor");
+                string by = null;
+                if (verb == "wirejob")
+                {
+                    var wg = new WorkGiver_WireOrder();
+                    Pawn p = map.mapPawns.FreeColonistsSpawned.Where(c => !c.Downed && wg.HasJobOnThing(c, wa.parent, true))
+                        .OrderBy(c => c.Position.DistanceToSquared(wa.Position)).FirstOrDefault();
+                    if (p == null) return Fail(cmd, "no free colonist can take the wire order job");
+                    p.jobs.TryTakeOrderedJob(wg.JobOnThing(p, wa.parent, true));
+                    by = p.ThingID;
+                }
+                return Ok(cmd, "\"designated\":" + B(WireOrders.Designated(wa.parent)) +
+                               ",\"up\":" + wa.links.Count(l => l.state == SpanState.Up) +
+                               ",\"planned\":" + wa.links.Count(l => l.state == SpanState.Planned) +
+                               ",\"unlinking\":" + wa.links.Count(l => l.state == SpanState.Unlinking) +
+                               ",\"cut\":" + wa.links.Count(l => l.state == SpanState.Cut) +
+                               ",\"jobsDone\":" + WireOrders.jobsDone + ",\"linksCompleted\":" + WireOrders.linksCompleted +
+                               ",\"unlinksCompleted\":" + WireOrders.unlinksCompleted + (by != null ? ",\"by\":" + S(by) : ""));
+            }
+            if (cmd.StartsWith("unlink:")) { var (a, b) = Pair(map, cmd.Substring(7)); return Ok(cmd, "\"done\":" + B(a != null && b != null && CompAerialAnchor.Unlink(a, b, instant: true))); }
             if (cmd.StartsWith("cut:")) { var (a, b) = Pair(map, cmd.Substring(4)); return Ok(cmd, "\"done\":" + B(a != null && b != null && CompAerialAnchor.Cut(a, b, 0.5f, true))); }
             // owner by card 2026-10-15: re-string is a colonist job. restringorder:id marks the anchor (the gizmo's call);
             // restringjob:id also hands the job to the nearest free colonist (the work giver's own job), so a script does not

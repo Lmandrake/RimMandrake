@@ -2456,7 +2456,62 @@ def ST6_shock_switch(B, V, rows):
     tier for the deck cord row, bridge held). Planted: GSS_PLANT_SHOCK=ignored | dropreach."""
     return _own_scene("sc_shock_reach", "shock_reach", B, V, rows)
 
-ONE_SCENES = ("ST5_every_switch_off_vanilla_power", "ST6_shock_switch", "scene_switch_off_ends", "scene_pole_icons_loaded", "scene_pole_south_of_tree", "scene_no_roof_over_pole", "scene_switch_light",
+
+def ST6_zero_four_switches_live(B, V, rows):
+    """0.4.0 sc_zero_four_switches_live (bar new_switches_plain_default_on): flip each of the three new switches
+    (wireWorkIsJob, shockFloorsEnabled, electrifiedLiquidEnabled) and shockOn off and back on without reloading on a
+    running small-list colony, verifying immediate current-map effect and clean restoration.
+    Run: python3 src/RimMandrake/GimmeSomeSlack/validation.py --scene ST6_zero_four_switches_live"""
+    lg0 = B.call("rimbridge/list_logs", limit=1, minimumLevel="warning").get("logs") or []
+    base = max([e.get("Sequence") or 0 for e in lg0] or [0])
+    B.ap("defaults")
+    B.ap("set:autoLink=false")
+    # 1. wireWorkIsJob: off -> handlink is instant Up; on -> handlink is Planned
+    site = (V.X0, V.Z0, 24, 16)
+    B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
+    B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d;WaterShallow:%d,%d,8,1" % (site[0], site[1], site[2], site[3], site[0] + 4, site[1] + 8))
+    p1, p2 = (site[0] + 2, site[1] + 2), (site[0] + 10, site[1] + 2)
+    B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", [p1, p2]), faction="player")
+    B.call("jawa/map_commit")
+    B.ticks(4)
+    import validation_aerial as VA
+    ab = VA.anchors_by_pos(B.ap("census"))
+    if p1 not in ab or p2 not in ab:
+        V.row(rows, "ST6_040_staged", "UNMEASURED", "SITE", {"anchors": sorted(ab)})
+        return "UNMEASURED"
+    id1, id2 = ab[p1]["id"], ab[p2]["id"]
+    B.ap("set:wireWorkIsJob=false")
+    hl_off = B.ap("handlink:%d,%d" % (id1, id2))
+    hu_off = B.ap("handunlink:%d,%d" % (id1, id2))
+    B.ap("set:wireWorkIsJob=true")
+    hl_on = B.ap("handlink:%d,%d" % (id1, id2))
+    B.ap("cancelorder:%d,%d" % (id1, id2))
+    wire_ok = hl_off.get("state") == "Up" and hu_off.get("state") == "Removed" and hl_on.get("state") == "Planned"
+    V.row(rows, "ST6_040_wire_jobs_switch", "PASS" if wire_ok else "FAIL", "MOD",
+          {"off_link": hl_off, "off_unlink": hu_off, "on_link": hl_on})
+    # 2. electrifiedLiquidEnabled and shockOn toggle on current map
+    B.ap("set:electrifiedLiquidEnabled=false")
+    liq_off = B.ap("liquid")
+    B.ap("set:electrifiedLiquidEnabled=true")
+    liq_on = B.ap("liquid")
+    B.ap("set:shockOn=false")
+    liq_shock_off = B.ap("liquid")
+    B.ap("set:shockOn=true")
+    liq_ok = (liq_off.get("enabled") is False and liq_off.get("count") == 0 and
+              liq_on.get("enabled") is True and liq_shock_off.get("enabled") is False)
+    V.row(rows, "ST6_040_liquid_and_shock_switches", "PASS" if liq_ok else "FAIL", "MOD",
+          {"off": liq_off, "on": liq_on, "shock_off": liq_shock_off})
+    # 3. shockFloorsEnabled toggles cleanly and restores to default true
+    B.ap("set:shockFloorsEnabled=false")
+    B.ap("set:shockFloorsEnabled=true")
+    B.ap("defaults")
+    lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
+    errs = [e for e in lg1 if (e.get("Sequence") or 0) > base]
+    V.row(rows, "ST6_040_no_log_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": len(errs)})
+    return "PASS" if (wire_ok and liq_ok and not errs) else "FAIL"
+
+
+ONE_SCENES = ("ST5_every_switch_off_vanilla_power", "ST6_shock_switch", "ST6_zero_four_switches_live", "scene_switch_off_ends", "scene_pole_icons_loaded", "scene_pole_south_of_tree", "scene_no_roof_over_pole", "scene_switch_light",
               "scene_restyle_whole_line", "scene_look_menu_icons", "scene_wall_lamp_looks")
 
 

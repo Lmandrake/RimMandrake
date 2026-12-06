@@ -92,6 +92,7 @@
     <Compile Include="..\Aerial\AerialMath.cs" />
     <Compile Include="..\Aerial\FallenUnkink.cs" />
     <Compile Include="..\Aerial\ShockRule.cs" />
+    <Compile Include="..\Aerial\ConductiveLiquid.cs" />
     <Compile Include="ShockRuleChecks.cs" />
     <Compile Include="ShockSwitchChecks.cs" />
     <Compile Include="CordGeometryChecks.cs" />
