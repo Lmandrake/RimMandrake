@@ -2,9 +2,24 @@
  "aliases": [],
  "budget": {
   "cap": 4000000,
-  "charges": [],
+  "charges": [
+   {
+    "at": "2026-12-06T00:01:41Z",
+    "kind": "unmeasured",
+    "ref": "run rm-role-designer-1796514606",
+    "stage": 0,
+    "tokens": 3940000
+   },
+   {
+    "at": "2026-12-06T00:39:12Z",
+    "kind": "unmeasured",
+    "ref": "run rm-role-designer-1796516375",
+    "stage": 0,
+    "tokens": 3940000
+   }
+  ],
   "reserve": 60000,
-  "spent": 0
+  "spent": 7880000
  },
  "history": [
   {
@@ -12,12 +27,80 @@
    "stage": 0,
    "what": "init",
    "why": "stage 0, budget 4000000 (reserve 60000)"
+  },
+  {
+   "at": "2026-12-05T23:51:36Z",
+   "parent": "rm-detached-bench-rimmandrake-design-utility-creatures-fir-1796514374",
+   "stage": 0,
+   "what": "open",
+   "why": "run rm-role-designer-1796514606, stage 0, budget 3940000"
+  },
+  {
+   "at": "2026-12-06T00:01:41Z",
+   "stage": 0,
+   "void_system": "the unit ended with no claude result of its own",
+   "what": "retry",
+   "why": "run rm-role-designer-1796514606 result rejected: no result.json (a closing message is not a result)"
+  },
+  {
+   "at": "2026-12-06T00:01:41Z",
+   "stage": 0,
+   "what": "void_system",
+   "why": "run rm-role-designer-1796514606: the unit ended with no claude result of its own; its rejection spends no retry"
+  },
+  {
+   "at": "2026-12-06T00:31:52Z",
+   "stage": 0,
+   "what": "over_budget",
+   "why": "3940000 of 4000000 spent; run rm-role-designer-1796516375 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-12-06T00:31:52Z",
+   "stage": 0,
+   "what": "open",
+   "why": "run rm-role-designer-1796516375, stage 0, budget 3940000"
+  },
+  {
+   "at": "2026-12-06T00:39:12Z",
+   "stage": 0,
+   "void_system": "the unit ended with no claude result of its own",
+   "what": "retry",
+   "why": "run rm-role-designer-1796516375 result rejected: no result.json (a closing message is not a result)"
+  },
+  {
+   "at": "2026-12-06T00:39:12Z",
+   "stage": 0,
+   "what": "void_system",
+   "why": "run rm-role-designer-1796516375: the unit ended with no claude result of its own; its rejection spends no retry"
   }
  ],
  "item": "RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS",
  "mod": "UtilityCreatures",
  "recovery": [],
- "results": [],
+ "results": [
+  {
+   "at": "2026-12-06T00:01:41Z",
+   "outcome": "rejected",
+   "parent": "rm-detached-bench-rimmandrake-design-utility-creatures-fir-1796514374",
+   "run": "rm-role-designer-1796514606",
+   "stage": 0,
+   "void_system": "the unit ended with no claude result of its own",
+   "why": [
+    "no result.json (a closing message is not a result)"
+   ]
+  },
+  {
+   "at": "2026-12-06T00:39:12Z",
+   "outcome": "rejected",
+   "run": "rm-role-designer-1796516375",
+   "stage": 0,
+   "void_system": "the unit ended with no claude result of its own",
+   "why": [
+    "no result.json (a closing message is not a result)"
+   ]
+  }
+ ],
+ "runner": "claude",
  "running": null,
  "schema": 1,
  "stage": 0,
