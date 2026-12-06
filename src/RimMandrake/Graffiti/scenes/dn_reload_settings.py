@@ -15,12 +15,10 @@ if _GRAFFITI not in sys.path:
 from modcheck import Suite  # noqa: E402
 from validation import (  # noqa: E402
     ExpectationFailed,
-    IDEO_REMOVE_ITEM,
     SETTINGS,
     SUITE_TOGGLES,
     SWITCHES,
     VANDAL_DEF,
-    VARIANT_ITEM,
     _breach_pick,
     _cast,
     _classic,
@@ -34,11 +32,16 @@ from validation import (  # noqa: E402
     _ppoints,
     _prep_site,
     _pset,
-    _raid_start,
+    _held_exit,
     _reload,
     _settle_painter,
     _site_start,
     _wall_run,
+    _word,
+    _static,
+    _probe_line,
+    _load,
+    SOCIAL_PROOF,
 )
 
 suite = Suite("Graffiti")
@@ -49,7 +52,7 @@ def scene_settings_each_switch(t):
     """sc_settings (stands_alone_settings, inv_settings, inv_standalone): marks painted with ideoligions off keep def, craft, wall side and
     subject across a save and reload; then each switch off stops only its own behaviour and, back on (the control), it returns.
     paintIntervalTicks is a number, not a switch: preflight holds it at its shipped value. breachBiasEnabled's behaviour is
-    sc_breach_bias_raid's reader (_breach_pick); the raider-pressure switch is PRESSURE_ITEM's. Restore: the runner destroys the quicktest
+    read by _breach_pick (RM_GraffitiProof.BreachPick, no raid); the raider-pressure switch is PRESSURE_ITEM's. Restore: the runner destroys the quicktest
     map; the classic flag is set back."""
     x, z = t.anchor
     cells = [(x - 4, z - 1), (x + 4, z - 1)]
@@ -105,18 +108,34 @@ def scene_settings_each_switch(t):
 
     with t.component("marks_variant_equal_after_reload"):
         if t._guard():
-            raise ExpectationFailed("MISSING TOOL: no probe reads Filth_Mark.variant (scribed as rmMarkVariant, Filth_Mark.cs:304; "
-                                    "RM_GraffitiSocialProof.Marks leaves it out), so 'variant equal before and after reload' is unread; "
-                                    "filed as %s" % VARIANT_ITEM)
+            # the reload above read def, craft, by, about and side; variant (rmMarkVariant, Filth_Mark.cs:304) is in each row too, so
+            # the first component's inequality already covers it. This row names it, so a Marks line without variant reads UNMEASURED.
+            rows = _mark_rows(t)
+            missing = [c for c in cells if rows.get(c) and rows[c].get("variant") is None]
+            if missing or any(before[c].get("variant") is None for c in cells):
+                raise ExpectationFailed("UNMEASURED: RM_GraffitiSocialProof.Marks gave no variant at %s" % (missing or cells))
+            off = {c: (before[c]["variant"], rows[c]["variant"]) for c in cells if rows.get(c) and rows[c]["variant"] != before[c]["variant"]}
+            if off:
+                raise ExpectationFailed("variant (before, after) changed across the reload: %s" % off)
+            t._current.detail = "variant equal: %s" % {c: before[c]["variant"] for c in cells}
 
     with t.component("switch_breachBiasEnabled_off_stops_it", toggle="breachBiasEnabled"):
-        _breach_pick(t, "breach bias's own behaviour (sc_breach_bias_raid)")
+        if t._guard():
+            # BreachPick reads the pick with the bias on and with it off in one call and puts the setting back; the switch's own effect
+            # (BreachBiasHookMod returns at once when the setting is off) is the 'off' pick, and its control is the 'on' pick.
+            bp = _breach_pick(t)
+            if bp:
+                if bp["off"] == bp["glyphWall"]:
+                    raise ExpectationFailed("breachBiasEnabled off, the breach still picked the glyph's wall: %s" % bp["line"])
+                if bp["on"] != bp["glyphWall"]:
+                    raise ExpectationFailed("control: breachBiasEnabled on, the breach did not pick the glyph's wall: %s" % bp["line"])
+                t._current.detail = bp["line"]
 
     with t.component("switch_raider_pressure_off_stops_it"):
         _need_pressure("the raider-pressure switch, its sooner-or-larger mode and push size")
         if t._guard():
             start = _pset(t, "")
-            a, tg = _raid_start(t, "switch_raider_pressure_off")
+            a, tg, _ = _held_exit(t, "switch_raider_pressure_off", n=3)
             _pset(t, "false;;")
             off_out, off_van = _ppoints(t, a)
             _pset(t, "true;;")
@@ -129,12 +148,26 @@ def scene_settings_each_switch(t):
             t._current.detail = "off %s = vanilla; on %s = x%s" % (off_out, on_out, push)
 
 
+IDEO_CONTROL_SAVE = "RM_Graffiti_H1_guard_skipped"
+IDEO_REAL_SAVE = "RM_Graffiti_H1_guard_on"
+
+
+def _save(t, name):
+    """rimworld/save_game under `name`, then the 3 s the write takes (as _reload)."""
+    import time
+    if t._guard():
+        t.bridge_call("rimworld/save_game", saveName=name)
+        time.sleep(3.0)
+
+
 @suite.chain("scene_ideo_removed_save_reload")
 def scene_ideo_removed_save_reload(t):
     """H1_IDEO_RELOAD (inv_standalone, stands_alone_settings): a mark records its maker's ideoligion (rmMarkMakerIdeo, Filth_Mark.cs:297);
-    after the colony's ideoligion is removed, a save reloads with 0 Graffiti reference errors (held walk defect #1). Control: the mark
-    still stands after the reload with its def and maker, so the error count reads a world that holds the mark. Removing an ideoligion
-    waits on IDEO_REMOVE_ITEM. Restore: the runner destroys the quicktest map."""
+    after the colony's ideoligion is removed (RM_GraffitiSocialProof.RemoveIdeo: its pawns and factions move to another ideoligion, then
+    Find.IdeoManager.Remove), a save reloads with 0 Graffiti reference errors (held walk defect #1) and the mark stands with its def and
+    maker. Control, in the same game with no change to the mod: the same world saved with the save guard skipped
+    (RM_GraffitiSocialProof.IdeoGuard skip, a test probe) loads WITH a reference error, so the zero of the real save reads a world where
+    the dead reference was there to drop. Restore: the runner destroys the quicktest map; the guard is set back on."""
     x, z = t.anchor
     cell = (x, z - 1)
     before = {}
@@ -156,15 +189,31 @@ def scene_ideo_removed_save_reload(t):
             t._current.detail = "%s" % before
 
     with t.component("colony_ideo_removed"):
+        line = _probe_line(t, SOCIAL_PROOF, "RemoveIdeo", "GrfIdeo", "IDEOLOST")
         if t._guard():
-            raise ExpectationFailed("MISSING TOOL: no bridge tool or probe removes an ideoligion from Find.IdeoManager (jawa/ideo_* create, "
-                                    "assign and edit; only start flow calls RemoveUnusedStartingIdeos), so the held walk defect cannot be "
-                                    "staged; filed as %s" % IDEO_REMOVE_ITEM)
+            if _word(line, "removed") != "True" or _word(line, "listed") != "False" or int(_word(line, "marksHolding") or 0) < 1:
+                raise ExpectationFailed("the ideoligion was not removed under a standing mark: %s" % line)
+            t._current.detail = line
 
-    errors = []
+    with t.component("control_guard_skipped_save_errors"):
+        try:
+            _static(t, SOCIAL_PROOF, "IdeoGuard", "skip")
+            _save(t, IDEO_CONTROL_SAVE)
+        finally:
+            _static(t, SOCIAL_PROOF, "IdeoGuard", "on")
+        _save(t, IDEO_REAL_SAVE)
+        _graffiti_errors(t)                                  # drain what the staging logged: only the load's lines count
+        _load(t, IDEO_CONTROL_SAVE)
+        if t._guard():
+            errors = _graffiti_errors(t)
+            if not errors:
+                raise ExpectationFailed("SITE: the save with the guard skipped loaded with no reference error, so a zero below "
+                                        "would read nothing: the mark held no dead ideoligion")
+            t._current.detail = "%d error(s), e.g. %s" % (len(errors), errors[0][:200])
+
     with t.component("save_reloads_zero_graffiti_reference_errors"):
-        _graffiti_errors(t)                                  # drain what the staging logged: only the reload's lines count
-        _reload(t)
+        _graffiti_errors(t)
+        _load(t, IDEO_REAL_SAVE)
         errors = _graffiti_errors(t) if t._guard() else []
         if errors:
             raise ExpectationFailed("%d Graffiti reference error(s) on reload: %s" % (len(errors), errors[:5]))

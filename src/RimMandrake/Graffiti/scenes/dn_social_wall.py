@@ -14,6 +14,8 @@ if _GRAFFITI not in sys.path:
 
 from modcheck import Suite  # noqa: E402
 from validation import (  # noqa: E402
+    _probe_line,
+    _word,
     ART_DEF,
     BREAK_GATE_ITEM,
     CLEAN_BREAK,
@@ -497,6 +499,10 @@ def scene_temperament(t):
 
     with t.component("cleaning_break_open_only_to_clean_freaks"):
         if t._guard():
-            raise ExpectationFailed("MISSING TOOL: no probe reads MentalBreakWorker_GraffitiCleaning.BreakCanOccur for a pawn "
-                                    "(jawa/pawn_force_mental_break calls TryDoMentalBreak, which skips it), so 'only neat 2 can break this way' "
-                                    "is unread; filed as %s" % BREAK_GATE_ITEM)
+            can = {}
+            for nick in ("GrfNeat", "GrfPlain", "GrfSens"):
+                can[nick] = _word(_probe_line(t, SOCIAL_PROOF, "BreakCanOccur", nick, "BREAK"), "can")
+            if t._guard() and (can["GrfNeat"] != "True" or can["GrfPlain"] != "False" or can["GrfSens"] != "False"):
+                raise ExpectationFailed("the cleaning break's own gate (BreakCanOccur, %s): %s; want only the clean freak (neat 2) open"
+                                        % (BREAK_GATE_ITEM, can))
+            t._current.detail = "BreakCanOccur %s" % can

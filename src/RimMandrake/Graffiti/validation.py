@@ -293,7 +293,6 @@ ENEMY_CLAIM = "RM_Graffiti_EnemyClaim"
 SCRUB_JOB = "RM_ScrubMark"                  # WorkGiver_ScrubGraffitiDesignated's job (WorkGiver_ScrubGraffitiDesignated.cs:42)
 SITE_SETTINGS_ITEM = "RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT"
 PRESSURE_ITEM = "RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL"
-ROOFED_TWIN_ITEM = "RIMMANDRAKE_PAINT_GRAFFITI_ROOFED_TWIN_RANDOM_ENEMY_WONT_DO"
 CRAFTS = ["awful", "poor", "normal", "good", "excellent", "masterwork", "legendary"]   # RM_GraffitiKernel.cs:992, QualityCategory labels
 
 
@@ -380,6 +379,22 @@ def _probe_fields(text):
     return out
 
 
+def _probe_line(t, typ, method, args, head):
+    """The line of a bundle probe that starts with `head` (RM_GraffitiProof_Bundle.cs, RM_GraffitiSocialProof_Bundle.cs); a call with no
+    such line (an empty game, an older DLL) is UNMEASURED, never a reading."""
+    text, _ = _static(t, typ, method, args)
+    line = next((ln for ln in text.splitlines() if ln.startswith(head + " ")), None)
+    if line is None and t._guard():
+        raise ExpectationFailed("UNMEASURED: %s.%s(%r) gave no %s line: %r" % (typ.rsplit(".", 1)[-1], method, args, head, text[:300]))
+    return line or ""
+
+
+def _word(line, key):
+    """The token after ` key ` in a probe line ('BREAK GrfNeat can True neat 2' -> can: 'True'), or None."""
+    m = re.search(r"(?:^| )%s (\S+)" % re.escape(key), line or "")
+    return m.group(1) if m else None
+
+
 def _territory_stage(n):
     """RM_GraffitiKernel.TerritoryStage (RM_GraffitiKernel.cs:1257): -1 none, 0 for 1-2 marks, 1 for 3-5, 2 for 6+."""
     return -1 if n <= 0 else (0 if n <= 2 else (1 if n <= 5 else 2))
@@ -453,21 +468,34 @@ def _site_start(t):
                                 "(the site's social pair is %s's to check)" % ((r or {}).get("value"), SITE_SETTINGS_ITEM))
 
 
-def _raid_start(t, comp):
-    """The raid scenes' start: _site_start, then one A2 raid exit. -> (raid faction name, {id: mark} of the exit tags it left)."""
+def _held_exit(t, comp, n=3, twin=False):
+    """The no-raid start of the after-the-raid scenes: _site_start, then RM_GraffitiProof.HeldExit: n hostile pawns of one enemy faction
+    held outside the site's closed room are given their lord's leaving toil at once (no raid is sent, nobody fights), so the mod's exit
+    tagger tags as a raid's leaving would. -> (faction name, {id: mark} of the exit tags, {twin fields} or {}). With twin, the first
+    pawn also paints its tag's def under the room's roof at the same tick."""
     _site_start(t)
     rect = _whole_map(t)
     before = _all_marks(t, rect)
-    started, _ = _static(t, PROOF, "RaidStart")
-    exit_, _ = _static(t, PROOF, "RaidExit")       # no tick between: the exit tags are the only new marks
+    text, _ = _static(t, PROOF, "HeldExit", "%d%s" % (n, "/twin" if twin else ""))
     if not t._guard():
-        return None, {}
+        return None, {}, {}
+    lines = {ln.split(" ", 1)[0]: ln for ln in text.splitlines() if ln.strip()}
+    if "HELD" not in lines or "EXIT" not in lines:
+        raise ExpectationFailed("UNMEASURED: %s: HeldExit gave no HELD and EXIT lines: %r" % (comp, text[:300]))
     tags = {k: v for k, v in _all_marks(t, rect).items() if k not in before}
-    f = _probe_fields(exit_)
-    if str(f.get("exterior")) != str(len(tags)) or not tags:
-        raise ExpectationFailed("%s: the raid exit left %d new mark(s), probe says %r" % (comp, len(tags), exit_))
-    t._current.detail = "%s; %s; %d exit tag(s)" % (started, exit_, len(tags))
-    return _probe_fields(started).get("faction"), tags
+    f = _probe_fields(lines["EXIT"])
+    tw = {}
+    if twin:
+        tl = lines.get("TWIN", "TWIN REFUSED no line")
+        if "REFUSED" in tl:
+            raise ExpectationFailed("%s: the roofed twin was not painted: %s" % (comp, tl))
+        m = re.search(r"at \((-?\d+), 0, (-?\d+)\)", tl)
+        tw = {"line": tl, "x": int(m.group(1)), "z": int(m.group(2))} if m else {"line": tl}
+        tags = {k: v for k, v in tags.items() if (v.get("x"), v.get("z")) != (tw.get("x"), tw.get("z"))}
+    if str(f.get("after")) != str(len(tags)) or not tags:
+        raise ExpectationFailed("%s: the held pawns' leaving left %d new mark(s), probe says %r" % (comp, len(tags), lines["EXIT"]))
+    t._current.detail = "%s; %s; %d exit tag(s)" % (lines["HELD"], lines["EXIT"], len(tags))
+    return _probe_fields(lines["HELD"]).get("faction"), tags, tw
 
 
 def _scrub_one(t, mid, m, seen_jobs, budget=6000, step=500):
@@ -653,11 +681,6 @@ def _ledger(t):
 
 # ------------------------------------- settings, breach bias, ideoligion reload (scenes.json sc_settings, sc_breach_bias_raid; H1_IDEO_RELOAD)
 
-GLYPH_DEF = "RM_Graffiti_WarningGlyph"           # breachLure true (Defs/ThingDefs_Graffiti.xml:160,184): BreachBiasHook's lure
-BREACH_STRATEGY = "ImmediateAttackBreaching"     # vanilla RaidStrategyDef (named as a def by RUT_EmpireRungs.xml:93)
-BREACH_PICK_ITEM = "RIMMANDRAKE_PROBE_GRAFFITI_BREACH_PICK_HOOK_NEVER_READ_LIVE"
-IDEO_REMOVE_ITEM = "RIMMANDRAKE_PROBE_GRAFFITI_IDEO_REMOVAL_NO_TOOL_DELETES_ONE"
-VARIANT_ITEM = "RIMMANDRAKE_PROBE_GRAFFITI_MARK_VARIANT_SAVED_BUT_UNREAD"
 RELOAD_SAVE = "RM_GraffitiSceneReload"           # a disposable save (never a canonical world save)
 _MARK_LINE = re.compile(r"^\((-?\d+), 0, (-?\d+)\) (\S+) craft (\S+) beauty \S+ by (.+?) about (.+?)(?: DEFACED| WEATHER\d+| FIT[\d.]+| LASTWORD)* variant (-?\d+) side (-?\d+) room ")
 
@@ -710,13 +733,17 @@ def _graffiti_errors(t):
     return [m for m in msgs if "rmMark" in m or "Graffiti" in m or "Filth_Mark" in m or "Could not resolve reference" in m]
 
 
-def _breach_pick(t, why):
-    """The building BreachingGrid.FindBuildingToBreach returns now (BreachBiasHook.cs:31 postfixes it), and a breaching lord's current
-    target. -> (x, z, line). No probe reads either: until BREACH_PICK_ITEM lands this is the scene's MISSING TOOL."""
-    if not t._guard():
-        return None, None, ""
-    raise ExpectationFailed("MISSING TOOL: no probe reads BreachingGrid.FindBuildingToBreach or a breaching lord's current target (no "
-                            "Graffiti probe, no jawa/lord_* reader), so %s is unread; filed as %s" % (why, BREACH_PICK_ITEM))
+def _breach_pick(t):
+    """RM_GraffitiProof.BreachPick: the building BreachingGrid.FindBuildingToBreach picks (BreachBiasHookMod postfixes it) with the bias
+    on and off, toward the site's closed room, a warning glyph on the room's wall away from the straight path. No raid is sent.
+    -> {"on", "off", "glyphWall"} as "(x, 0, z)" strings, or {} on an empty answer (UNMEASURED raised)."""
+    line = _probe_line(t, PROOF, "BreachPick", "x", "BREACH")
+    m = re.match(r"BREACH on (\(.*?\)|none) off (\(.*?\)|none) glyphWall (\(.*?\))", line)
+    if not m:
+        if t._guard():
+            raise ExpectationFailed("UNMEASURED: BreachPick line unreadable: %r" % line)
+        return {}
+    return {"on": m.group(1), "off": m.group(2), "glyphWall": m.group(3), "line": line}
 
 
 def _spree_marks(t):
@@ -736,10 +763,13 @@ def _viewer_thought(t):
 
 
 def _exit_tags(t):
-    """raidExitTaggingEnabled's behaviour: one A2 raid exit (RM_GraffitiProof.cs:172,219), its raiders' marks."""
-    started, _ = _static(t, PROOF, "RaidStart")
-    text, _ = _static(t, PROOF, "RaidExit")
-    return int(_probe_fields(text).get("after") or 0), "%s; %s" % (started, text)
+    """raidExitTaggingEnabled's behaviour: one held exit (RM_GraffitiProof.HeldExit: three enemy pawns held outside the room are given
+    their lord's leaving toil at once; no raid is sent), its pawns' marks."""
+    text, _ = _static(t, PROOF, "HeldExit", "3")
+    exit_line = next((ln for ln in text.splitlines() if ln.startswith("EXIT ")), "")
+    if not exit_line and t._guard():
+        raise ExpectationFailed("UNMEASURED: HeldExit gave no EXIT line: %r" % text[:300])
+    return int(_probe_fields(exit_line).get("after") or 0), text.replace("\n", "; ")
 
 
 def _protected(t):
@@ -898,7 +928,6 @@ def _factions(t):
 # ------------------------------- wall close-up, spree variety, art skill (scenes.json: sc_wall_closeup, sc_spree_variety, sc_art_skill)
 
 ART_DEF = "RM_Graffiti_Stencil_Crown"   # Stencil, no minArtistic, designatorEligible (Defs/ThingDefs_Graffiti.xml): CraftCeiling Legendary
-POOL_PICK_ITEM = "RIMMANDRAKE_PROBE_GRAFFITI_POOL_PICK_UNREADABLE_AT_A_CELL"
 _SIDE_LINE = re.compile(r" side (-?\d+) room ")
 
 

@@ -26,13 +26,11 @@ from validation import (  # noqa: E402
     PAINT_JOB,
     PLAIN,
     PLAY_PPC,
-    POOL_PICK_ITEM,
     PROOF,
     SETTINGS,
     SOCIAL_PROOF,
     STAGE,
     SUITE_TOGGLES,
-    VARIANT_ITEM,
     _all_marks,
     _cast,
     _compat_foreign,
@@ -40,12 +38,14 @@ from validation import (  # noqa: E402
     _joy,
     _lanes,
     _marks_by,
+    _mark_rows,
     _marks_in,
     _no_cleaning,
     _order_mark,
     _own_spree,
     _prep_site,
     _probe_fields,
+    _probe_line,
     _recruit,
     _remove_pawns_in,
     _settle_painter,
@@ -57,6 +57,7 @@ from validation import (  # noqa: E402
     _trace_lines,
     _wall_run,
     _walls,
+    _word,
     _who,
     re,
 )
@@ -205,12 +206,18 @@ def spree_wall(t):
     _compat_foreign(t, lanes)        # LAST in the chain, and chain state restored: compat never gates a Graffiti row
 
 
+RECOLOUR_DEF = "RM_Graffiti_Stencil_Gear"     # pigmented, not a Tag (a Tag's texture follows its maker: Filth_Mark.cs:478)
+
+
 @suite.chain("spree_variety")
 def spree_variety(t):
-    """sc_spree_variety (marks_various, inv_mark_art_set): after sc_spree_wall's six lanes, read the def and variant of every mark; at least 3
-    defs and 5 def-variant pairs. The variant (Filth_Mark.variant, Filth_Mark.cs:44) is saved but no probe prints it (VARIANT_ITEM). Control:
-    the pool gated to one def gives one def only (rules out variety from tint alone); no setting or probe gates the pool (RM_GraffitiMod.cs:41-48
-    are the eight settings), so it waits on POOL_PICK_ITEM. Restore: the runner destroys the quicktest map."""
+    """sc_spree_variety (marks_various, inv_mark_art_set): after sc_spree_wall's six lanes, every lane's marks are captured at play zoom,
+    unlabelled, for a judge that did not make the art (judge_beside.py), who names the kinds of mark it sees; the script reads def and variant
+    of every mark into the row's detail and pins no count (a bar never pins a count of asset variants). Control, for the same judge shown
+    the same way: a recolour set, one def's first texture painted in six pigments (RM_GraffitiSocialProof.RecolourSet), which the judge must
+    call recolours of one: it rules out variety from tint alone and a judge who calls any tinted set varied. The scene's second recolour set
+    (six defs sharing one texture) and the pool gated to one def are not staged: no two Graffiti defs share a texture and the pool has no
+    gate, so neither exists to show (design/concepts/Graffiti/version/polish.md record line). Restore: the runner destroys the quicktest map."""
     lanes, per, started = [], [], []
     with t.component("site_ready_spree_variety"):
         _site_start(t)
@@ -222,27 +229,33 @@ def spree_variety(t):
             if empty:
                 raise ExpectationFailed("SITE: lane(s) %s hold no mark after 3000 ticks (counts %s)" % (empty, [len(m) for m in per]))
 
-    with t.component("variety_three_defs", shows=["marks_visibly_various"]):
+    with t.component("variety_judge_names_kinds", shows=["marks_visibly_various"]):
         if t._guard():
-            allm = [m for lane in per for m in lane]
-            hist = {}
-            for m in allm:
-                hist[m["def"]] = hist.get(m["def"], 0) + 1
-            if len(hist) < 3:
-                raise ExpectationFailed("%d mark(s) of %d def(s) over six lanes, want >= 3 defs: %s" % (len(allm), len(hist), hist))
-            t._current.detail = "%d marks, %d defs: %s" % (len(allm), len(hist), hist)
+            rows = _mark_rows(t)
+            pairs = {}
+            for lane in per:
+                for m in lane:
+                    r = rows.get((m["x"], m["z"])) or {}
+                    k = "%s/%s" % (m["def"], r.get("variant"))
+                    pairs[k] = pairs.get(k, 0) + 1
+            t._current.detail = "%d marks; def/variant read by the script (no bar reads a count): %s" % (sum(pairs.values()), pairs)
         for ln in lanes:                                  # lane by lane at play zoom: one lane fits a 64 px/cell screen, all six do not
             t.screenshot(rect=(ln["x0"], ln["wall_z"] - 3, LANE_LEN, 7), ppc=PLAY_PPC)
 
-    with t.component("variety_five_def_variant_pairs"):
+    with t.component("control_recolour_set_judged_one", shows=["marks_visibly_various"]):
+        x0 = lanes[0]["x0"] if lanes else t.anchor[0]
+        wz = (lanes[-1]["wall_z"] + LANE_DZ) if lanes else t.anchor[1]
+        _wall_run(t, x0, wz, LANE_LEN)
+        t.bridge_call("jawa/map_commit")
+        _recruit(t, "GrfTint", PLAIN, 10)
+        line = _probe_line(t, SOCIAL_PROOF, "RecolourSet", "GrfTint/%s/%d,%d/6" % (RECOLOUR_DEF, x0 + 1, wz - 1), "RECOLOUR")
         if t._guard():
-            raise ExpectationFailed("MISSING TOOL: no probe prints a mark's variant (RM_GraffitiSocialProof.Marks prints def, craft, side; "
-                                    "Filth_Mark.variant is unread), so def-variant pairs cannot be counted; filed as %s" % VARIANT_ITEM)
-
-    with t.component("control_pool_gated_to_one_def"):
-        if t._guard():
-            raise ExpectationFailed("MISSING TOOL: nothing gates GraffitiPool to one def (no setting, no probe), so 'one def only' cannot be "
-                                    "staged; filed as %s" % POOL_PICK_ITEM)
+            pig = (_word(line, "pigments") or "").split(",")
+            if len(set(pig)) < 2:
+                raise ExpectationFailed("SITE: the recolour set holds one pigment, so it shows no tint to calibrate on: %s" % line)
+            t._current.detail = line
+        _remove_pawns_in(t.bridge_call, "%d,%d,%d,%d" % (x0 - 1, wz - 3, LANE_LEN + 2, 7))
+        t.screenshot(rect=(x0, wz - 3, LANE_LEN, 7), ppc=PLAY_PPC)
 
 
 @suite.chain("wall_closeup")
@@ -253,7 +266,7 @@ def wall_closeup(t):
     by RM_GraffitiStage.Count's noWall; an ordered paint on a cell whose only wall is east of it (seen edge-on, a stub) leaves no mark and the
     brush traces "found no wall to paint" (Filth_Mark.cs:349); the south-only cell is RM_GraffitiProof.FarSideSetup/FarSideRead (A9 of
     graffiti_v1_live_proof.py, RM_GraffitiProof.cs:433): a painter's-pick order whose north wall came down leaves no Filth_Mark and
-    ProbeWallFaces reads s=0. The pool's own answer at a cell has no reader (POOL_PICK_ITEM). FarSideSetup clears its own site at the map's
+    ProbeWallFaces reads s=0. The pool's own answer at the edge-on and south-only cells is RM_GraffitiSocialProof.PoolPick (none), with a lane cell's pick as its control. FarSideSetup clears its own site at the map's
     centre, so it runs last. Restore: the runner destroys the quicktest map."""
     x, z = t.anchor
     painter = "GrfFace"
@@ -323,9 +336,15 @@ def wall_closeup(t):
             if not said:
                 raise ExpectationFailed("no mark at %s, but the brush never traced refusing it in %d ticks: the order may simply not have run"
                                         % (edge, waited))
-            t._current.detail = said[0]
-            raise ExpectationFailed("MISSING TOOL: no probe asks GraffitiPool.WeightedPick (private) for a pick at %s, so 'the pool returns none' "
-                                    "is unread; filed as %s" % (edge, POOL_PICK_ITEM))
+            # the pool's own answer: none at the edge-on cell; its control, a real pick at a lane cell with its wall north of it
+            none_at = _probe_line(t, SOCIAL_PROOF, "PoolPick", "GrfEdge/%d,%d" % edge, "POOL")
+            some_at = _probe_line(t, SOCIAL_PROOF, "PoolPick", "GrfEdge/%d,%d" % lane[0], "POOL")
+            if t._guard():
+                if _word(none_at, "pick") != "none":
+                    raise ExpectationFailed("GraffitiPool.WeightedPick at the edge-on cell %s picked a mark: %s" % (edge, none_at))
+                if _word(some_at, "pick") in (None, "none"):
+                    raise ExpectationFailed("control: the pool picked nothing at the lane cell %s, so its 'none' tells nothing: %s" % (lane[0], some_at))
+            t._current.detail = "%s; %s; %s" % (said[0], none_at, some_at)
 
     with t.component("control_south_only_cell_holds_no_mark"):
         if t._guard():
@@ -348,8 +367,14 @@ def wall_closeup(t):
                 raise ExpectationFailed("the south-only cell after its order: %r (want mark none and s=0; a build without the fix reads a mark, s=1)" % read)
             if r.get("pending") != "False" or not said:
                 raise ExpectationFailed("the south-only order was not spent with the brush's trace line in %d ticks: %r; trace %s" % (waited, read, said))
-            t._current.detail = "%s; %s; %s" % (setup, read, said[0])
-            raise ExpectationFailed("MISSING TOOL: the pool pick at the south-only cell (GraffitiPool.WeightedPick) has no reader; filed as %s" % POOL_PICK_ITEM)
+            fc = re.search(r"cell \((-?\d+), 0, (-?\d+)\)", setup)
+            pick = _probe_line(t, SOCIAL_PROOF, "PoolPick", "GrfEdge/%s,%s" % (fc.group(1), fc.group(2)), "POOL") if fc else ""
+            if t._guard():
+                if not fc:
+                    raise ExpectationFailed("UNMEASURED: FarSideSetup named no cell: %r" % setup)
+                if _word(pick, "pick") != "none":
+                    raise ExpectationFailed("GraffitiPool.WeightedPick at the south-only cell picked a mark: %s" % pick)
+            t._current.detail = "%s; %s; %s; %s" % (setup, read, said[0], pick)
 
 
 @suite.chain("scene_own_fun")

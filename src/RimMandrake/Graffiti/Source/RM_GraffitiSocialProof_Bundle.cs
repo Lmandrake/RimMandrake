@@ -51,6 +51,39 @@ namespace RimMandrake.Graffiti
             return "POOL " + c + " pick " + (got?.defName ?? "none") + " onFace " + GraffitiJobUtility.OnFace(c, p.Map ?? Find.CurrentMap);
         }
 
+        /// <summary>"Nick/def/x,z/n": sc_spree_variety's recolour set, a calibration for the judge of the lanes: n marks of one def by Nick
+        /// on the wall run north of cells (x + 2i, z), all of its first texture (variant 0), each in its own pigment that reads on its wall.
+        /// A test probe only: the pool never paints this set.</summary>
+        public static string RecolourSet(string args)
+        {
+            string[] w = (args ?? "").Split('/');
+            Map map = Find.CurrentMap;
+            Pawn p = w.Length > 0 ? Named(w[0]) : null;
+            ThingDef def = w.Length > 1 ? DefDatabase<ThingDef>.GetNamedSilentFail(w[1]) : null;
+            if (map == null || p == null || def == null || w.Length < 4) return "error=no map, no such pawn or def, or no cell and count";
+            string[] xz = w[2].Split(',');
+            int x = int.Parse(xz[0]), z = int.Parse(xz[1]), n = int.Parse(w[3]);
+            var used = new List<int>();
+            for (int i = 0; i < n; i++)
+            {
+                var c = new IntVec3(x + 2 * i, 0, z);
+                Filth_Mark m = Filth_Mark.MakeMark(c, map, def, p);
+                if (m == null) return "error=MakeMark placed nothing at " + c;
+                UnityEngine.Color wc = WallPlane.FaceColor(c + new Rot4(m.wallSide).FacingCell, map);
+                int pick = -1;
+                for (int k = 0; k < RM_GraffitiKernel.PigmentCount && pick < 0; k++)
+                {
+                    int q = (i + k) % RM_GraffitiKernel.PigmentCount;
+                    if (!used.Contains(q) && RM_GraffitiKernel.PigmentReads(q, wc.r, wc.g, wc.b)) pick = q;
+                }
+                m.variant = 0;
+                if (pick >= 0) m.pigment = pick;
+                used.Add(m.pigment);
+                map.mapDrawer.MapMeshDirty(c, MapMeshFlagDefOf.Things);
+            }
+            return "RECOLOUR def " + def.defName + " n " + n + " variant 0 pigments " + string.Join(",", used);
+        }
+
         /// <summary>"Nick": what the answer job giver (JobGiver_AnswerMark) gives this pawn now: the job, its target and the mark.</summary>
         public static string Give(string args)
         {

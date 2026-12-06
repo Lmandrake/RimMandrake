@@ -38,11 +38,12 @@ namespace RimMandrake.Graffiti
                 sappers: false, useAvoidGridSmart: false, canSteal: false), map, raiders);
             string held = "HELD spawned " + raiders.Count + " | faction " + raidFaction.Name + " | marksIn "
                 + Marks(map).Count(m => m.makerFaction == raidFaction && m.placedTick >= raidTick) + " | toil " + raidLord.CurLordToil?.GetType().Name;
+            List<Pawn> heldPawns = raiders.ToList();      // RaidExit retires and clears raiders: the twin reads its tag's maker from this copy
             string exit = RaidExit("x");
             string twinLine = "";
             if (twin)
             {
-                Filth_Mark tag = Marks(map).FirstOrDefault(m => m.placedTick >= raidTick && m.maker != null && raiders.Contains(m.maker));
+                Filth_Mark tag = Marks(map).FirstOrDefault(m => m.placedTick >= raidTick && m.maker != null && heldPawns.Contains(m.maker));
                 Pawn painter = tag?.maker;
                 IntVec3 cell;
                 if (tag == null || painter == null)
@@ -62,7 +63,6 @@ namespace RimMandrake.Graffiti
                           + " tick " + copy.placedTick + " tagTick " + tag.placedTick;
                 }
             }
-            foreach (Pawn p in raiders.ToList()) Retire(p);
             return held + "\n" + exit + (twinLine.Length > 0 ? "\n" + twinLine : "");
         }
 

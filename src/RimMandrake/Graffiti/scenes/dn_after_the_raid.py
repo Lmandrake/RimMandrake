@@ -20,7 +20,6 @@ from validation import (  # noqa: E402
     INSULT_DEF,
     INSULT_GOODWILL,
     PLAIN,
-    ROOFED_TWIN_ITEM,
     SCRUB_JOB,
     SUITE_TOGGLES,
     VISIT_LOSS_CAP,
@@ -35,7 +34,7 @@ from validation import (  # noqa: E402
     _pread,
     _prefresh,
     _prep_site,
-    _raid_start,
+    _held_exit,
     _recruit,
     _scrub_one,
     _site_start,
@@ -44,6 +43,7 @@ from validation import (  # noqa: E402
     _wall_run,
     _weather_days,
     _whole_map,
+    _word,
     re,
 )
 
@@ -58,7 +58,7 @@ def scene_raid_retaken(t):
     The raider-pressure settings of the start are PRESSURE_ITEM's; until it lands they are not part of this site."""
     order, steps, seen = [], [], set()
     with t.component("site_ready_raid_retaken"):
-        faction, tags = _raid_start(t, "site_ready_raid_retaken")
+        faction, tags, _ = _held_exit(t, "site_ready_raid_retaken", n=4)
         if t._guard():
             if len(tags) < 3:
                 raise ExpectationFailed("only %d exit tag(s): a stage fall needs >= 3 (TerritoryStage, RM_GraffitiKernel.cs:1257)" % len(tags))
@@ -108,11 +108,15 @@ def scene_weathered_raid_mark(t):
     and craft, RM_GraffitiKernel.cs:1208, and fading starts at 0.6), so its weather step is recorded, not judged."""
     tags, twin = {}, None
     with t.component("site_ready_weathered_raid_mark"):
-        faction, tags = _raid_start(t, "site_ready_weathered_raid_mark")
+        faction, tags, tw = _held_exit(t, "site_ready_weathered_raid_mark", n=1, twin=True)
         if t._guard():
-            raise ExpectationFailed("MISSING TOOL: no probe paints a mark by the raid's faction (%s) under a roof at the raid's tick: "
-                                    "RM_GraffitiProof.RaidExit tags exterior walls only (RM_GraffitiProof.cs:219) and HostileThought "
-                                    "picks a random enemy (RM_GraffitiProof.cs:294); filed as %s" % (faction, ROOFED_TWIN_ITEM))
+            if not tags:
+                raise ExpectationFailed("the held exit left no unroofed exit mark to weather")
+            twin = next(((k, v) for k, v in _all_marks(t, _whole_map(t)).items() if (v["x"], v["z"]) == (tw.get("x"), tw.get("z"))), None)
+            if twin is None or _word(tw.get("line"), "roofed") != "True" or _word(tw.get("line"), "sameFaction") != "True":
+                raise ExpectationFailed("the roofed twin is not a standing, roofed mark of the raid's faction: %s" % tw.get("line"))
+            tags = dict(sorted(tags.items())[:1])
+            t._current.detail += "; %s" % tw["line"]
 
     open_life = roof_life = None
     with t.component("unroofed_mark_weathers_away_first"):
