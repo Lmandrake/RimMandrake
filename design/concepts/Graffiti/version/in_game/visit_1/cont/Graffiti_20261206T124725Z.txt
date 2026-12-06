@@ -1,0 +1,3 @@
+site_ready_breach_pick_read PASS | None
+bias_on_picks_glyph_wall_off_plain FAIL | ExpectationFailed: breach bias on, the pick is not beside the glyph in 9 of 10 reads: BREACH on (125, 0, 125) off (125, 0, 125) glyphWall (117, 0, 125) glyphMark (117, 0, 126) onBeside False offBeside False setting True
+control_no_glyph_plain_pick UNMEASURED | upstream failed -- this chain's state is meaningless

@@ -864,15 +864,18 @@ def _graffiti_errors(t, since=None):
 def _breach_pick(t, args="x"):
     """RM_GraffitiProof.BreachPick: the building BreachingGrid.FindBuildingToBreach picks (BreachBiasHookMod postfixes it) with the bias
     on and off, toward the site's closed room, a warning glyph on the room's wall away from the straight path. No raid is sent.
-    args "noglyph" reads the same wall with no glyph on it. -> {"on", "off", "glyphWall"} as "(x, 0, z)" strings, or {} on an empty
-    answer (UNMEASURED raised)."""
+    args "noglyph" reads the same wall with no glyph on it. Both picks come from one BreachingGrid (vanilla's pick is random between
+    grids), so on == off is a fair reading. -> {"on", "off", "glyphWall"} as "(x, 0, z)" strings, "onBeside"/"offBeside" as bools (the
+    pick lies in the 3x3 around the glyph's cell, where the hook looks), or {} on an empty answer (UNMEASURED raised)."""
     line = _probe_line(t, PROOF, "BreachPick", args, "BREACH")
-    m = re.match(r"BREACH on (\(.*?\)|none) off (\(.*?\)|none) glyphWall (\(.*?\))", line)
+    m = re.match(r"BREACH on (\(.*?\)|none) off (\(.*?\)|none) glyphWall (\(.*?\)) glyphMark (\(.*?\)|none)"
+                 r" onBeside (True|False) offBeside (True|False)", line)
     if not m:
         if t._guard():
             raise ExpectationFailed("UNMEASURED: BreachPick line unreadable: %r" % line)
         return {}
-    return {"on": m.group(1), "off": m.group(2), "glyphWall": m.group(3), "line": line}
+    return {"on": m.group(1), "off": m.group(2), "glyphWall": m.group(3), "glyphMark": m.group(4),
+            "onBeside": m.group(5) == "True", "offBeside": m.group(6) == "True", "line": line}
 
 
 def _spree_marks(t):

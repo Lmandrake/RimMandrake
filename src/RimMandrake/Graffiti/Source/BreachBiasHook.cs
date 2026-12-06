@@ -30,6 +30,88 @@ namespace RimMandrake.Graffiti
             harmony.Patch(
                 AccessTools.Method(typeof(BreachingGrid), nameof(BreachingGrid.FindBuildingToBreach)),
                 postfix: new HarmonyMethod(typeof(BreachBiasHookMod), nameof(Postfix)));
+            harmony.Patch(
+                AccessTools.Method(typeof(BreachingGrid), nameof(BreachingGrid.CreateBreachPath)),
+                postfix: new HarmonyMethod(typeof(BreachBiasHookMod), nameof(PathPostfix)));
+        }
+
+        private static bool addingLurePath;
+
+        // The lure must lie ON the breach path. Vanilla's breach path is one
+        // A* path from the raid's start to its destination, widened by the
+        // breach radius; FindBuildingToBreach only considers buildings on it
+        // (IsWorthBreachingBuilding is path-relative) and breachers only fire
+        // from cells of its walk corridor (SafeUseableFiringPosition reads
+        // ReachableGrid). So a glyph on a wall away from that one path was
+        // never picked (visit 1, 2026-12-06: 1 of 13 reads), and widening
+        // the pick alone would send raiders at a wall with no firing cell.
+        // CreateBreachPath only ADDS cells to its grids, so a second call
+        // from the same start to the lured wall adds a branch the raid can
+        // walk and fire from; the pick postfix below then takes the lured
+        // wall through vanilla's own three gates.
+        public static void PathPostfix(BreachingGrid __instance, IntVec3 start, int breachRadius, int walkMargin, bool useAvoidGrid, IntVec3 end)
+        {
+            if (addingLurePath || !RM_GraffitiSettings.breachBiasEnabled)
+            {
+                return;
+            }
+            Map map = __instance.Map;
+            if (map == null || !start.IsValid || !end.IsValid)
+            {
+                return;
+            }
+            Building lured = NearestLureWall(map, end);
+            if (lured == null)
+            {
+                return;
+            }
+            addingLurePath = true;
+            try
+            {
+                __instance.CreateBreachPath(start, lured.Position, breachRadius, walkMargin, useAvoidGrid);
+                __instance.Notify_BuildingStateChanged(lured);
+            }
+            finally
+            {
+                addingLurePath = false;
+            }
+        }
+
+        // The breachable building beside a lure mark nearest the raid's
+        // destination (ties by thing id), with no path gate: the path is
+        // what PathPostfix is about to add.
+        private static Building NearestLureWall(Map map, IntVec3 dest)
+        {
+            var buildings = new List<Building>();
+            var distSq = new List<long>();
+            var ties = new List<int>();
+            foreach (Thing markThing in map.listerThings.AllThings)
+            {
+                ModExtension_Graffiti ext = markThing.def.GetModExtension<ModExtension_Graffiti>();
+                if (ext == null || !ext.breachLure)
+                {
+                    continue;
+                }
+                for (int i = 0; i < 9; i++)
+                {
+                    IntVec3 c = markThing.Position + GenAdj.AdjacentCellsAndInside[i];
+                    if (!c.InBounds(map))
+                    {
+                        continue;
+                    }
+                    Building b = c.GetEdifice(map);
+                    if (b != null && BreachingUtility.ShouldBreachBuilding(b))
+                    {
+                        IntVec3 d = b.Position - dest;
+                        buildings.Add(b);
+                        distSq.Add((long)d.x * d.x + (long)d.z * d.z);
+                        ties.Add(b.thingIDNumber);
+                        break;
+                    }
+                }
+            }
+            int best = RM_GraffitiKernel.ChooseLure(distSq, ties);
+            return best < 0 ? null : buildings[best];
         }
 
         public static void Postfix(BreachingGrid __instance, ref Thing __result)

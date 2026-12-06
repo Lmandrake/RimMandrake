@@ -130,10 +130,10 @@ def scene_settings_each_switch(t):
             # (BreachBiasHookMod returns at once when the setting is off) is the 'off' pick, and its control is the 'on' pick.
             bp = _breach_pick(t)
             if bp:
-                if bp["off"] == bp["glyphWall"]:
-                    raise ExpectationFailed("breachBiasEnabled off, the breach still picked the glyph's wall: %s" % bp["line"])
-                if bp["on"] != bp["glyphWall"]:
-                    raise ExpectationFailed("control: breachBiasEnabled on, the breach did not pick the glyph's wall: %s" % bp["line"])
+                if bp["offBeside"]:
+                    raise ExpectationFailed("breachBiasEnabled off, the breach still picked beside the glyph: %s" % bp["line"])
+                if not bp["onBeside"]:
+                    raise ExpectationFailed("control: breachBiasEnabled on, the breach did not pick beside the glyph: %s" % bp["line"])
                 t._current.detail = bp["line"]
 
     with t.component("switch_raider_pressure_off_stops_it"):
@@ -308,29 +308,44 @@ def scene_marks_survive_reload(t):
             t._current.detail = "stripped: %d of %d marks missing, record %r" % (len(lost), len(rows), rec3)
 
 
+BREACH_READS = 10         # the acceptance count of RIMMANDRAKE_WIDEN_GRAFFITI_BREACH_LURE_OFF_PATH_WALL_NEVER_PICKED: every read, not a share
+
+
 @suite.chain("scene_breach_pick_read")
 def scene_breach_pick_read(t):
     """sc_breach_pick_read (inv_breach_bias, stands_alone_settings; split from sc_breach_bias_raid): BreachingGrid.FindBuildingToBreach, which
     BreachBiasHookMod postfixes, is read toward the site's closed room with a warning glyph on its wall away from the straight path
-    (RM_GraffitiProof.BreachPick): with the bias on it picks the glyph's wall, with it off the plain pick. Control: the same wall with the
+    (RM_GraffitiProof.BreachPick): with the bias on it picks beside the glyph, with it off the plain pick. Control: the same wall with the
     glyph removed, bias on, gives the plain pick, which rules out the wall chosen for a reason other than the lure. No raid is sent.
     Restore: the runner reuses a Playing map (run each chain fresh: scenes/run_fresh_each.py); the probe puts the setting back."""
     with t.component("site_ready_breach_pick_read"):
         _site_start(t)
 
-    bp = {}
     with t.component("bias_on_picks_glyph_wall_off_plain"):
-        bp = _breach_pick(t)
-        if t._guard() and bp:
-            if bp["on"] != bp["glyphWall"]:
-                raise ExpectationFailed("breach bias on, the pick is not the glyph's wall: %s" % bp["line"])
-            if bp["off"] == bp["glyphWall"] or bp["off"] == "none":
-                raise ExpectationFailed("breach bias off, the pick is the glyph's wall or nothing: %s" % bp["line"])
-            t._current.detail = bp["line"]
+        # BREACH_READS reads on one map, each from a new grid (vanilla's path is random per grid): the bias-on pick lies beside the glyph
+        # (the 3x3 where the hook looks) in every read; the bias-off pick from the same grid is the plain pick, never 'none', and lies
+        # away from the glyph in at least one read (else the reads cannot tell the lure from the path).
+        reads = []
+        for _ in range(BREACH_READS):
+            bp = _breach_pick(t)
+            if not bp:
+                break
+            reads.append(bp)
+        if t._guard() and reads:
+            missed = [r["line"] for r in reads if not r["onBeside"]]
+            if missed:
+                raise ExpectationFailed("breach bias on, the pick is not beside the glyph in %d of %d reads: %s"
+                                        % (len(missed), len(reads), missed[0]))
+            if any(r["off"] == "none" for r in reads):
+                raise ExpectationFailed("breach bias off, no pick at all: %s" % [r["line"] for r in reads if r["off"] == "none"][0])
+            if all(r["offBeside"] for r in reads):
+                raise ExpectationFailed("breach bias off picks beside the glyph in every read: the reads cannot tell the lure: %s"
+                                        % reads[0]["line"])
+            t._current.detail = "%d of %d reads beside the glyph with the bias on; e.g. %s" % (len(reads), len(reads), reads[0]["line"])
 
     with t.component("control_no_glyph_plain_pick"):
         nb = _breach_pick(t, "noglyph")
         if t._guard() and nb:
-            if nb["on"] != nb["off"] or nb["on"] == nb["glyphWall"]:
-                raise ExpectationFailed("no glyph on the wall, bias on still moves the pick: %s" % nb["line"])
+            if nb["on"] != nb["off"] or nb["on"] == "none":
+                raise ExpectationFailed("no glyph on the wall, bias on moves the pick from the same grid's plain pick: %s" % nb["line"])
             t._current.detail = nb["line"]

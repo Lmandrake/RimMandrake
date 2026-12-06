@@ -95,8 +95,10 @@ namespace RimMandrake.Graffiti
         /// <summary>The building a breaching raid's grid picks (BreachingGrid.FindBuildingToBreach, which BreachBiasHookMod postfixes), read
         /// with the bias on and with it off, from the north of the site's closed room toward its inside; a warning glyph is painted on the
         /// north face of the room's wall at dx 2, away from the straight path. No raid: a lord with no pawns holds the grid, then goes.
-        /// One line: BREACH on (x, 0, z) off (x, 0, z) glyphWall (x, 0, z) glyphMark (x, 0, z)|none setting True|False (the setting is put
-        /// back). "noglyph" reads the same wall with no glyph on it.</summary>
+        /// One line: BREACH on (x, 0, z) off (x, 0, z) glyphWall (x, 0, z) glyphMark (x, 0, z)|none onBeside True|False offBeside True|False
+        /// setting True|False (the setting is put back). The two grids share one Perlin seed, so vanilla's path is the same in both
+        /// (vanilla's pick is random between grids only through that seed); the bias-on grid also holds the lure's added path. "Beside" = within the 3x3 around the glyph's cell, where BreachBiasHookMod
+        /// looks. "noglyph" reads the same wall with no glyph on it.</summary>
         public static string BreachPick(string args)
         {
             string r = Setup(out Map map);
@@ -114,9 +116,11 @@ namespace RimMandrake.Graffiti
             bool had = RM_GraffitiSettings.breachBiasEnabled;
             try
             {
-                Thing on = Pick(map, lord, true), off = Pick(map, lord, false);
+                int seed = Rand.Int;
+                Thing on = Pick(NewBreachGrid(map, lord, seed, true)), off = Pick(NewBreachGrid(map, lord, seed, false));
                 return "BREACH on " + (on?.Position.ToString() ?? "none") + " off " + (off?.Position.ToString() ?? "none")
-                    + " glyphWall " + Cell(2, WallRow) + " glyphMark " + (lure ? glyphAt.ToString() : "none") + " setting " + B(had);
+                    + " glyphWall " + Cell(2, WallRow) + " glyphMark " + (lure ? glyphAt.ToString() : "none")
+                    + " onBeside " + B(Beside(on, glyphAt)) + " offBeside " + B(Beside(off, glyphAt)) + " setting " + B(had);
             }
             finally
             {
@@ -151,12 +155,31 @@ namespace RimMandrake.Graffiti
             return "REFUSED no meme-gated mark whose memes the colonist's ideoligion lacks";
         }
 
-        private static Thing Pick(Map map, Lord lord, bool bias)
+        /// <summary>A breach grid made with the bias on or off (the lure adds its path in CreateBreachPath), its Perlin seed fixed so
+        /// that the on and off grids share vanilla's path.</summary>
+        private static BreachingGrid NewBreachGrid(Map map, Lord lord, int seed, bool bias)
         {
             RM_GraffitiSettings.breachBiasEnabled = bias;
-            var grid = new BreachingGrid(map, lord);
+            // Rooms are rebuilt first: vanilla's CustomTuning.SetupOffsetGrid enumerates regionGrid.AllRooms, and a room read inside
+            // that loop rebuilds dirty rooms and modifies the list ("Collection was modified", visit 1 on ArchSmall, after the glyph
+            // was destroyed). A ticking map has rebuilt them before any lord makes its grid.
+            map.regionAndRoomUpdater.TryRebuildDirtyRegionsAndRooms();
+            Rand.PushState(seed);
+            BreachingGrid grid;
+            try { grid = new BreachingGrid(map, lord); }
+            finally { Rand.PopState(); }
             grid.CreateBreachPath(Cell(W / 2, H - 1), Cell(W / 2, 2), 1, 2);
-            return grid.FindBuildingToBreach();
+            return grid;
+        }
+
+        /// <summary>The grid's pick, with the bias setting it was made under.</summary>
+        private static Thing Pick(BreachingGrid grid) => grid.FindBuildingToBreach();
+
+        private static bool Beside(Thing t, IntVec3 cell)
+        {
+            if (t == null) return false;
+            IntVec3 d = t.Position - cell;
+            return System.Math.Abs(d.x) <= 1 && System.Math.Abs(d.z) <= 1;
         }
     }
 }
