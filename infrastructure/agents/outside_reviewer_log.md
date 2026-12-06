@@ -2347,3 +2347,52 @@ Outcome: CLEAN
 - what: Verified `infrastructure/agents/outside_review/rulings_digest/` on `main` already covers all 336 BARE rows of `design/specs/2026-11-30-old-rulings-census/rulings.csv` (0 missing). No unrecorded BARE rows remain. Moving to Kind 5 (def audit).
 - landed: main (already landed on main; log entry landed here)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE 2 upstream updates   Sat Dec  5 20:14 PST 2026
+- files: design/specs/2026-12-01-work-router-gemini/boundary.md, src/RimMandrake/Utils/failure_counter_list.json
+- result: CLEAN
+- what: Read both updated files whole. Ran `boundary_check.py`, `failure_counter_lint.py`, and `selftest_failure_counter_lint.py`, all exiting 0. Marked both files clean. Census reads `RESULT: 0 left of 2178 matched`.
+- landed: main (with this log entry)
+- machine: nothing
+
+## DEF_AUDIT Pyrelands   Sat Dec  5 20:14 PST 2026
+- files: 44 XML files under src/RimMandrake/Pyrelands/
+- result: AUDIT 0
+- what: Audited all 44 XML files of Pyrelands against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 unresolved sites.
+- landed: branch outside-review/DEF_AUDIT_Pyrelands (1d7061638e3)
+- machine: nothing
+
+## DEF_AUDIT FlowWorks   Sat Dec  5 20:14 PST 2026
+- files: 132 XML files under src/RimMandrake/FlowWorks/
+- result: AUDIT 0
+- what: Audited all 132 XML files of FlowWorks against `src/` and RimWorld `Data/`. Found 0 faults; 2 third-party patches (VFE Farming, VGE Astrofuel) remain could not look.
+- landed: branch outside-review/DEF_AUDIT_FlowWorks (087f519509a)
+- machine: nothing
+
+## DEF_AUDIT Ignition   Sat Dec  5 20:14 PST 2026
+- files: 9 XML files under src/RimMandrake/Ignition/
+- result: AUDIT 0
+- what: Audited all 9 XML files of new mod Ignition against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 unresolved sites.
+- landed: branch outside-review/DEF_AUDIT_Ignition (51e2f8a9279)
+- machine: nothing
+
+## DEF_AUDIT SWBestiary   Sat Dec  5 20:14 PST 2026
+- files: 244 XML files under src/RimStarWars/SWBestiary/
+- result: AUDIT 8
+- what: Audited all 244 XML files of SWBestiary against `src/` and RimWorld `Data/`. Found 8 `MayRequire="Ludeon.RimWorld.Odysse"` typos dropping `Plant_TreeArchean` from `willNeverEat` on eight creatures. One third-party patch (`Waterline_Lane1.xml`) remains could not look.
+- landed: branch outside-review/DEF_AUDIT_SWBestiary (ae2a6ba1a8a)
+- machine: nothing
+
+## DEF_AUDIT UtinniPatches   Sat Dec  5 20:14 PST 2026
+- files: 310 XML files under src/RimUtinni/UtinniPatches/
+- result: AUDIT 2
+- what: Audited all 310 XML files of UtinniPatches against `src/` and RimWorld `Data/`. Found 2 silent dead patches: `RotDecayHarvest_LivingProduce.xml` names retired `RotSporeKit` and `RUT_*` crops. `ClimbingGear_JawaFactions.xml:19` passes packageId `mandrake.rm.flowworks` to `PatchOperationFindMod` instead of display name `RimMandrake: FlowWorks`. 35 third-party patches remain could not look.
+- landed: branch outside-review/DEF_AUDIT_UtinniPatches (ff44bf1baea)
+- machine: nothing
+
+## DEF_AUDIT remaining 130 mods (full 135-mod sweep)   Sat Dec  5 20:14 PST 2026
+- files: 2,378 XML files across the remaining 130 mods under src/ (3,117 total across 135 mods)
+- result: AUDIT 0
+- what: Swept all 3,117 XML files across all 135 mods against `src/` and RimWorld `Data/`. Confirmed 0 findings across the remaining 130 mods (previously covered by `summary_2026-12-01.md` at `58e79ea53083`). Pushed branches only for Pyrelands, FlowWorks, Ignition, SWBestiary, and UtinniPatches to avoid 130 empty lander tickets.
+- landed: main (with this log entry)
+- machine: nothing
