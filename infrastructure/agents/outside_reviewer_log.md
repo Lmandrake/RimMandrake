@@ -2929,6 +2929,14 @@ Outcome: CLEAN
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
 
 
+## SCAN_UNREAD_PIPELINE wake conductor log watcher (4 updated files)   Sun Dec  6 09:39:55 PST 2026
+- files: src/RimMandrake/rimflow/selftest_run_end_wake_result.py, src/RimMandrake/rimflow/selftest_wake_reads_once.py, design/specs/2026-11-23-wake-carries-result/boundary.md, design/specs/2026-11-26-wake-reads-once/boundary.md
+- result: CLEAN
+- what: Read all four files whole against `run_end_wake.py`, `seat_restart.py`, `handoff.py`, and `install_wt_seat_profiles.py`. Verified `standing-conductor-log-watcher` and `wake-prints-conductor-log-lines-since-goodbye` across all clauses. `boundary_check.py` read 10 of 10 and 4 of 4 promises covered. `selftest_run_end_wake_result.py` passed 67 of 67 checks, and `selftest_wake_reads_once.py` passed 19 of 19. Marked all four files clean. Census reads `RESULT: 0 left of 2197 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
+
+
 ## RIMMANDRAKE_AUTOBUILD_PYRELANDS_THREE_BARS_LEFT   2026-12-06 09:30 PST
 - result: HANDED BACK
 - why: no outcome check on marked ticket
