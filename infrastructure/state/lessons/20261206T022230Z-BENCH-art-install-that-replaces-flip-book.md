@@ -1,0 +1,2 @@
+An art install that replaces flip-book frames leaves the set's flyer_cutout_sets/<Set>.json annotation (eyes, protect, hinge) describing the old frames; flier_body_stabilize --lines then tracks the wrong point (FireHawk east eye mark sat on the lower beak after flip-book S, 2026-11-23) and reads UNMEASURED or a false LEVEL. After any flip-book install, re-place the annotation on the new master before trusting the line test.
+item: FLIER_FRAMES_AUDIT_BODY_NOT_WING_EXTREMES
