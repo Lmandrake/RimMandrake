@@ -409,10 +409,13 @@ def t_tip_check_clears_its_alarm_on_green():
     with mock.patch.object(TC, "clear", side_effect=lambda top, t, why, say=print: cleared.append((t, why))):
         run_tip(clone, [])
         ok(cleared == [], "no clear while the check is red: %s" % cleared)
-        tip = land(clone, "good", "the fix")
+        # Revert the checked input to its verified bytes, leaving only an unrelated path in the range diff.
+        write(os.path.join(clone, "unrelated.txt"), "unrelated change\n")
+        git(clone, "add", "unrelated.txt")
+        tip = land(clone, "good", "restore the verified input and change an unrelated file")
         reading, out = run_tip(clone, [])
-        ok(reading["moved"] and [t for t, _ in cleared] == ["check_a.py"],
-           "a green after a red clears that check's alarm once: %s %s" % (cleared, out[-200:]))
+        ok(reading["moved"] and "check_a.py" in reading["green"] and [t for t, _ in cleared] == ["check_a.py"],
+           "an alarmed check outside the range runs green and clears its alarm once: %s %s" % (cleared, out[-200:]))
         ok(cleared and tip[:12] in cleared[0][1], "the clear names the tip that read green: %s" % cleared)
         land(clone, "still good", "another green change")
         later, _ = run_tip(clone, [])
