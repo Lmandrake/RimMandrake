@@ -72,10 +72,24 @@
     "ref": "run rm-role-designer-1796536398",
     "stage": 1,
     "tokens": 304634
+   },
+   {
+    "at": "2026-12-06T06:03:57Z",
+    "kind": "review",
+    "ref": "review a3e716d97bc0a2b6d a_digger_reach",
+    "stage": 2,
+    "tokens": 31462
+   },
+   {
+    "at": "2026-12-06T06:07:56Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796536723",
+    "stage": 2,
+    "tokens": 573988
    }
   ],
   "reserve": 60000,
-  "spent": 10266977
+  "spent": 10872427
  },
  "history": [
   {
@@ -200,6 +214,24 @@
    "stage": 2,
    "what": "close",
    "why": "run rm-role-designer-1796536398: stage 1 done"
+  },
+  {
+   "at": "2026-12-06T05:59:14Z",
+   "stage": 2,
+   "what": "over_budget",
+   "why": "10266977 of 4000000 spent; run rm-role-designer-1796536723 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-12-06T05:59:15Z",
+   "stage": 2,
+   "what": "open",
+   "why": "run rm-role-designer-1796536723, stage 2, budget 3940000"
+  },
+  {
+   "at": "2026-12-06T06:07:57Z",
+   "stage": 3,
+   "what": "close",
+   "why": "run rm-role-designer-1796536723: stage 2 done"
   }
  ],
  "item": "RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS",
@@ -343,12 +375,45 @@
    "run": "rm-role-designer-1796536398",
    "stage": 1,
    "summary": "He approved the root by card (OWNER:1796536251217112774): the Claim as the card showed it, shortened from turn_02.md, is record.json root, speaker owner. He picked one drag over an area (OWNER:1796536263089556438): new decision d_command_one_drag replaces d_one_click_one_job; c_command_size resolved; the order inventory lines now read as area commands (inv_click_order_one_job renamed inv_drag_command_one_area); a standing work area, a queue or a command that survives a break is out; the balance note records that the per-click cost is gone. Both owner events cited. Held for stage 2 (drafts): home-area bound on the digger's rock mining, telling our digger from the megavole's Dig, ordered dig depth, training form."
+  },
+  {
+   "at": "2026-12-06T06:07:57Z",
+   "inputs": {
+    "exam": null,
+    "floor": null,
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "5b3d4b9fd462d1f5890d45be2229ae83426a4f716fb0feae6f3b2b631fd42ae8",
+    "scenes": null,
+    "sheet": null,
+    "tree": null
+   },
+   "manifest": {
+    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+    "designer_dialogue.md": "83bf743a11d9c04907ac4b1124a66121599d41c2e873011d6b978ea146111758"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "95893035256a6cda323c6c6d00dca5fb895f1f55",
+    "floor": "95893035256a6cda323c6c6d00dca5fb895f1f55",
+    "root": "95893035256a6cda323c6c6d00dca5fb895f1f55",
+    "scenes": "95893035256a6cda323c6c6d00dca5fb895f1f55",
+    "sheet": "95893035256a6cda323c6c6d00dca5fb895f1f55",
+    "tree": "95893035256a6cda323c6c6d00dca5fb895f1f55"
+   },
+   "quick_look": {
+    "offer": false,
+    "why": "nothing of the mod is built; there is no code to look at"
+   },
+   "run": "rm-role-designer-1796536723",
+   "stage": 2,
+   "summary": "Stage 2 edge for UtilityCreatures: no ask sent. Eleven edge calls taken delegated under Evidence-for-Ask (two ledger notes, CONDUCTOR:1796536916576167845 and CONDUCTOR:1796537016162123963): one new trainable per species after Obedience; the ordered pit is dug to the colonist FlowWorks dig depth (deeper stays with machines); our digger does not carry vanilla Dig (ordered = pit, rock mining = habit only), resolving c_vanilla_dig_trainable; the command reads like AttackTarget (button, then drag), resolving c_vanilla_attack_target; every unordered act leaves a traceable sign, no letter; a command takes a penned animal out and vanilla handlers take it back; a reload is not an interruption; yields as a colonist's; a sapling only where the tree can grow; the feller and the digger's rock mining and filling-back are bounded by the pen only (the one ask drafted for him, a_digger_reach, was struck by a fresh Opus read as already answered by his card that named the tunnel cost). No core contradiction is open."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 2,
+ "stage": 3,
  "status": "ready",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
