@@ -147,6 +147,35 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Report("works footprints, ports, Refurbished labels and EH-free scatter", bad, 0, n, first);
             });
 
+            Case("WorksFootprint_settings_text_says_refurbished", () =>
+            {
+                // blind cycle 1 (judge-1796584913): "The restored grade reads Refurbished wherever the player sees its name."
+                // The Mod Settings screens are player text: no string literal in a settings source names the grade Repaired.
+                string root = Path.GetDirectoryName(Path.GetDirectoryName(RiverSwitchFlipChecks.SrcPath(Path.Combine("Rivers", "RM_RiverMath.cs"))));
+                int worst = 0, count = 0;
+                string first = null;
+                var lit = new System.Text.RegularExpressions.Regex("\"((?:[^\"\\\\]|\\\\.)*)\"");
+                foreach (string f in Directory.GetFiles(root, "*Settings*.cs", SearchOption.AllDirectories))
+                {
+                    if (f.Contains(Path.DirectorySeparatorChar + "SelfTest")) continue;
+                    foreach (string line in File.ReadAllLines(f))
+                    {
+                        string t = line.TrimStart();
+                        if (t.StartsWith("//")) continue;
+                        foreach (System.Text.RegularExpressions.Match m in lit.Matches(line))
+                        {
+                            count++;
+                            if (System.Text.RegularExpressions.Regex.IsMatch(m.Groups[1].Value, "\\brepaired\\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+                            {
+                                worst++;
+                                first ??= Path.GetFileName(f) + ": \"" + m.Groups[1].Value + "\"";
+                            }
+                        }
+                    }
+                }
+                Report("settings text naming the grade Repaired", worst, 0, count, first);
+            });
+
             Case("WorksFootprint_runtime_wiring", () =>
             {
                 int bad = 0, n = 0;

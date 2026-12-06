@@ -82,6 +82,38 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Report("fountain per-liquid motion profiles, freezing points, painted fallback, and periodicity", bad, 0, n, first);
             });
 
+            Case("FountainLook_frozen_fed_fountain_reads_frozen", () =>
+            {
+                // blind cycle 1 (judge-1796584913): "When its liquid freezes, the fountain shows snow, icicles on its lip and glazed
+                // water." A frozen cycle draws nothing, so the look must read the supply the fountain is fed, not the frozen draw.
+                int bad = 0, n = 0;
+                string first = null;
+                void Need(bool ok, string why) { n++; if (!ok) { bad++; first ??= why; } }
+                foreach (FountainDesign d in Enum.GetValues(typeof(FountainDesign)))
+                {
+                    foreach (long offer in new long[] { 150, 1000, 4500 })
+                    {
+                        var st = new RM_FountainLoopMath.FountainState { SourceTankDl = 50000, BasinCapacityDl = 5000 };
+                        long before = st.SourceTankDl;
+                        RM_FountainLoopMath.StepCycle(ref st, d, offer, 0, 1.5f, -10f, 0f, false);
+                        long drawn = before - st.SourceTankDl;
+                        float ratio = RM_FountainLoopMath.LookSupplyRatio(st.Frozen, drawn, Math.Min(offer, before));
+                        var mode = RM_FountainLookMath.ResolveRenderMode(true, true, ratio, -10f, 0f);
+                        Need(drawn == 0 && mode == FountainRenderMode.FrozenIce, $"{d} offer {offer} at -10 C: drew {drawn}, look {mode}");
+                        // thawed, the look reads the real draw
+                        var warm = new RM_FountainLoopMath.FountainState { SourceTankDl = 50000, BasinCapacityDl = 5000 };
+                        RM_FountainLoopMath.StepCycle(ref warm, d, offer, 0, 1.5f, 20f, 0f, false);
+                        long dw = 50000 - warm.SourceTankDl;
+                        Need(Math.Abs(RM_FountainLoopMath.LookSupplyRatio(warm.Frozen, dw, offer) - dw / 1000f) < 1e-6, $"{d} warm ratio not the draw");
+                    }
+                    // frozen with nothing on hand: dry, not ice
+                    Need(RM_FountainLookMath.ResolveRenderMode(true, true, RM_FountainLoopMath.LookSupplyRatio(true, 0, 0), -10f, 0f) == FountainRenderMode.Dry, $"{d} frozen and unfed not dry");
+                }
+                string bld = RiverSwitchFlipChecks.Src(Path.Combine("Machinery", "Building_RM_Fountain.cs"));
+                Need(bld.Contains("RM_FountainLoopMath.LookSupplyRatio(loopState.Frozen"), "Building_RM_Fountain does not feed its look through LookSupplyRatio");
+                Report("a frozen fed fountain reads frozen", bad, 0, n, first);
+            });
+
             Case("FountainLook_runtime_wiring", () =>
             {
                 int bad = 0, n = 0;

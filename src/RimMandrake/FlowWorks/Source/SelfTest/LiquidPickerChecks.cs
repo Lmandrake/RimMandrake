@@ -117,6 +117,34 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Report("liquid picker routing, drinking reserve, split/join, and monitor panel model", bad, 0, n, first);
             });
 
+            Case("LiquidPicker_fountain_never_fed_unchosen_fuel", () =>
+            {
+                // blind cycle 1 (judge-1796584913): "A fountain is never fed a fuel that the player did not choose." A fountain with
+                // no choice (or with the picker off) falls back to the largest stock that is not a fuel, or to its own chosen fuel.
+                int bad = 0, n = 0;
+                string first = null;
+                void Need(bool ok, string why) { n++; if (!ok) { bad++; first ??= why; } }
+                const string W = "RM_Liquid_FreshWater", F = "RM_Liquid_Chemfuel", A = "RM_Liquid_Astrofuel", T = "RM_Liquid_Tar";
+                Func<string, bool> fuel = s => s == F || s == A || s == T;
+                var rng = new Random(1796584913);
+                string[] all = { W, F, A, T, "RM_Liquid_Brine" };
+                for (int i = 0; i < 4000; i++)
+                {
+                    var stock = new Dictionary<string, int>();
+                    foreach (string x in all) if (rng.Next(3) > 0) stock[x] = 1 + rng.Next(5000);
+                    string chosen = rng.Next(3) == 0 ? null : all[rng.Next(all.Length)];
+                    bool pickerOn = rng.Next(4) > 0;
+                    string fb = RM_LiquidPickerMath.FountainFallback(stock, chosen, fuel);
+                    string got = RM_LiquidPickerMath.ResolveOutletLiquid(pickerOn, chosen, stock, fb);
+                    Need(got == null || !fuel(got) || got == chosen, $"seed 1796584913 case {i}: chose {chosen ?? "nothing"}, picker {pickerOn}, fed {got}");
+                    string bestSafe = stock.Where(kv => !fuel(kv.Key) || kv.Key == chosen).OrderByDescending(kv => kv.Value).Select(kv => kv.Key).FirstOrDefault();
+                    Need(fb == null ? bestSafe == null : stock[fb] == stock[bestSafe], $"case {i}: fallback {fb} not the largest allowed stock {bestSafe}");
+                }
+                string bld = RiverSwitchFlipChecks.Src(Path.Combine("Machinery", "Building_RM_Fountain.cs"));
+                Need(bld.Contains("RM_LiquidPickerMath.FountainFallback("), "Building_RM_Fountain does not take its fallback from FountainFallback");
+                Report("a fountain is never fed a fuel the player did not choose", bad, 0, n, first);
+            });
+
             Case("LiquidPicker_runtime_wiring", () =>
             {
                 int bad = 0, n = 0;

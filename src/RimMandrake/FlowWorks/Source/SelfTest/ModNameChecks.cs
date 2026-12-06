@@ -93,10 +93,14 @@ namespace RimMandrake.FlowWorks.SelfTest
                 int worst = 0;
                 string first = null;
                 string expectedLiteral = "return \"" + ExpectedName + "\";";
-                if (!body.Contains(expectedLiteral))
+                // blind cycle 1 (judge-1796584913): the title is what the method RETURNS, so its one return must be the literal; an
+                // earlier return of another name (planted PF_NAME_SETTINGS_EARLY_RETURN) left the literal in place and passed.
+                string code = System.Text.RegularExpressions.Regex.Replace(body, "//[^\n]*", "");
+                int returns = System.Text.RegularExpressions.Regex.Matches(code, "\\breturn\\b").Count;
+                if (!code.Contains(expectedLiteral) || returns != 1)
                 {
                     worst++;
-                    first = "RimMandrakeFlowWorksMod.SettingsCategory() does not return \"" + ExpectedName + "\": " + body.Replace("\r", "").Replace("\n", " ");
+                    first = "RimMandrakeFlowWorksMod.SettingsCategory() does not return only \"" + ExpectedName + "\" (" + returns + " returns): " + body.Replace("\r", "").Replace("\n", " ");
                 }
                 Report("Mod Settings category title", worst, 0, 1, first);
             });

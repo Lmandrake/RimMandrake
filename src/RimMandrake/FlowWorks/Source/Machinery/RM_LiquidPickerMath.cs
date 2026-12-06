@@ -64,6 +64,33 @@ namespace RimMandrake.FlowWorks.Machinery
 			return avail > 0 ? chosenLiquid : null;
 		}
 
+		/// <summary>set_liquid_per_tank_and_outlet: "A fountain is never fed a fuel that the player did not choose." The liquid a
+		/// fountain falls back to when its choice is unset or the picker is switched off: the largest stock on the network that
+		/// is not a fuel (<paramref name="isFuel"/>), or that is the fountain's own chosen liquid. Null: nothing it may take.</summary>
+		public static string FountainFallback(IReadOnlyDictionary<string, int> networkStockByLiquid, string chosenLiquid, Func<string, bool> isFuel)
+		{
+			if (networkStockByLiquid == null)
+			{
+				return null;
+			}
+			string best = null;
+			int bestAmt = 0;
+			foreach (KeyValuePair<string, int> kv in networkStockByLiquid)
+			{
+				if (kv.Value <= bestAmt)
+				{
+					continue;
+				}
+				if (isFuel != null && isFuel(kv.Key) && !string.Equals(kv.Key, chosenLiquid, StringComparison.Ordinal))
+				{
+					continue;
+				}
+				best = kv.Key;
+				bestAmt = kv.Value;
+			}
+			return best;
+		}
+
 		public struct PanelEndpoint
 		{
 			public int Id;

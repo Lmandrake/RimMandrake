@@ -52,6 +52,20 @@ namespace RimMandrake.FlowWorks.Machinery
 			return raw > maxHeadCells ? maxHeadCells : raw;
 		}
 
+		/// <summary>fountain_liquid_reads_by_motion: the supply ratio the fountain's look reads after a cycle. A frozen cycle draws
+		/// nothing, yet the fountain is still fed (a working pump and its liquid on hand), so its look reads what it is fed
+		/// (<paramref name="fedDl"/>: the pump's offer, capped by the stock) and shows ice; a thawed cycle reads its draw. Nothing
+		/// fed: 0 (dry).</summary>
+		public static float LookSupplyRatio(bool frozen, long drawnDl, long fedDl, float nominalCycleDl = 1000f)
+		{
+			if (nominalCycleDl <= 0f)
+			{
+				return 0f;
+			}
+			long dl = frozen ? Math.Max(0L, fedDl) : Math.Max(0L, drawnDl);
+			return dl / nominalCycleDl;
+		}
+
 		/// <summary>Steps one cycle of the fountain loop with exact volume conservation:
 		/// source tank -> fountain jet -> basin (up to BasinCapacityDl) -> V-notch spill -> ditch (if present) ->
 		/// return tank (up to intakeReturnCapDl), or ground spill if no ditch return.</summary>

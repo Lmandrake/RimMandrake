@@ -90,6 +90,34 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Report("rain collection over moats, cuts, tanks, roofs and elapsed slices", bad, 0, n, first);
             });
 
+            Case("RainCollect_full_tank_spills_not_banked", () =>
+            {
+                // blind cycle 1 (judge-1796584913): "up to the last space before it spills": rain that falls on a full tank spills.
+                // It is never banked in the remainder and poured in when the tank is next emptied.
+                int bad = 0, n = 0;
+                string first = null;
+                void Need(bool ok, string why) { n++; if (!ok) { bad++; first ??= why; } }
+                foreach (int cells in new[] { 1, 4, 12 })
+                {
+                    foreach (int cap in new[] { 100, 160000 })
+                    {
+                        double rem = 0;
+                        int day = RM_RainCollectMath.FillTankUnits(true, false, null, null, cap - 1, cap, ref rem, 1f, "Rain", 60000, cells);
+                        Need(day == 1, $"cap {cap} cells {cells}: a day of heavy rain on 1 dL of room added {day} dL");
+                        Need(rem < 1.0, $"cap {cap} cells {cells}: {rem:0} dL of spilled rain kept in the remainder");
+                        double oneTick = RM_RainCollectMath.CollectLitresExact(true, false, 1f, "Rain", 1, cells) * RM_RainCollectMath.DlPerLitre;
+                        int after = RM_RainCollectMath.FillTankUnits(true, false, null, null, 0, cap, ref rem, 1f, "Rain", 1, cells);
+                        Need(after <= Math.Ceiling(oneTick), $"cap {cap} cells {cells}: emptied, one tick of rain ({oneTick:0.00} dL) added {after} dL");
+                    }
+                }
+                // a storm in slices into a tank with room: everything that fell is added (the fraction below 1 dL waits)
+                double r2 = 0; long added = 0;
+                for (int i = 0; i < 240; i++) added += RM_RainCollectMath.FillTankUnits(true, false, null, null, (int)added, 1000000, ref r2, 1f, "Rain", 250, 1);
+                double fell = RM_RainCollectMath.CollectLitresExact(true, false, 1f, "Rain", 60000, 1) * RM_RainCollectMath.DlPerLitre;
+                Need(Math.Abs(added + r2 - fell) < 1e-6, $"storm with room: fell {fell} dL, added {added} + held {r2}");
+                Report("a full tank spills the rain it cannot hold", bad, 0, n, first);
+            });
+
             Case("RainCollect_runtime_wiring", () =>
             {
                 int bad = 0, n = 0;
