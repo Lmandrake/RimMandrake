@@ -117,30 +117,30 @@
   "test_blob": "5e8c81725aa5536d7e919a2b2c5b0fbf214649a5"
  },
  "T_SOOT_ON_PAWNS_OFFLINE": {
-  "at": "2026-12-06T11:41:00Z",
+  "at": "2026-12-06T21:57:57Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only soot",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/SootTests.cs",
-  "last": "IGNITION_KERNELS (soot): FAIL (10/11 passed, 1 failed)",
-  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n@@ -232,6 +232,6 @@\n         }\n \n         /// <summary>Standing in water, or out in rain under no roof, washes the soot off.</summary>\n-        public static bool Washes(bool inWater, double rainRate, bool roofed) => inWater || (!roofed && rainRate > WashingRain);\n+        public static bool Washes(bool inWater, double rainRate, bool roofed) => !roofed && rainRate > WashingRain;\n     }\n }\n",
+  "last": "IGNITION_KERNELS (soot): FAIL (11/12 passed, 1 failed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n@@ -225,6 +225,6 @@ namespace RimMandrake.Ignition\n         }\n \n         /// <summary>Standing in water, or out in rain under no roof, washes the soot off.</summary>\n-        public static bool Washes(bool inWater, double rainRate, bool roofed) => inWater || (!roofed && rainRate > WashingRain);\n+        public static bool Washes(bool inWater, double rainRate, bool roofed) => !roofed && rainRate > WashingRain;\n     }\n }\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs"
   ],
-  "patch_sha": "7e5675081c8bf29e",
+  "patch_sha": "82b0e61c42a468c0",
   "rc": 1,
-  "test_blob": "b3b91b250981db7e28a0e7b8b9da6422ae51788b"
+  "test_blob": "391aff4a1e7c6c23c479355ae41e1d0258347c24"
  },
  "T_SOOT_ON_THINGS_OFFLINE": {
-  "at": "2026-12-06T11:40:52Z",
+  "at": "2026-12-06T21:57:52Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only soot",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/SootTests.cs",
-  "last": "IGNITION_KERNELS (soot): FAIL (10/11 passed, 1 failed)",
-  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n@@ -50,7 +50,7 @@\n         /// <summary>Blast strength at which the soot is charred black: where the air is at least twice as strong as it needs\n         /// to light exposed fuel (RM_BlastAftermathKernel.IgniteStrength 0.3). Inside about 3.8 cells of a radius-6 blast\n         /// in the open; the ring outside it to the soot's edge takes the lighter smudge.</summary>\n-        public const double CharredFrom = 2.0 * RM_BlastAftermathKernel.IgniteStrength;\n+        public const double CharredFrom = RM_SootKernel.SootFrom;\n \n         public const int TicksPerDay = 60000;\n         /// <summary>How long soot on things lasts, dry: five days (Explosive Knockback 0.2.0's ThingSootTicks, the middle of a\n",
+  "last": "IGNITION_KERNELS (soot): FAIL (8/12 passed, 4 failed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n@@ -166,7 +166,7 @@ namespace RimMandrake.Ignition\n                 Record r = kv.Value;\n                 if (l.Exists && l.Current == r.Applied) continue;\n                 if (l.Exists && l.Current == null)\n-                    back.Add(new SootRestore { Key = kv.Key, Floor = r.Floor, Paint = r.Prev });\n+                    back.Add(new SootRestore { Key = kv.Key, Floor = r.Floor, Paint = null });\n                 drop.Add(kv.Key);\n             }\n             foreach (string k in drop) records.Remove(k);\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs"
   ],
-  "patch_sha": "aa92b2aab771d1e3",
+  "patch_sha": "dd5a4bc654034d44",
   "rc": 1,
-  "test_blob": "b3b91b250981db7e28a0e7b8b9da6422ae51788b"
+  "test_blob": "391aff4a1e7c6c23c479355ae41e1d0258347c24"
  },
  "black/smoke_retreat_never_ends_on_unsafe_black": {
   "at": "2026-12-04T12:21:39Z",
