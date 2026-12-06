@@ -2629,3 +2629,18 @@ Outcome: CLEAN
 - what: Read all four newly updated pipeline files whole against their boundary pages and covering tests. Verified `boundary_check.py` covers 31 of 31 (`2026-11-29-one-control-store`) and 22 of 22 (`2026-12-01-work-router-gemini`); ran `selftest_control_settings.py` (`31 settings promises passed`, migrating `claude-for-mod-builds`), `selftest_gemini_lane.py` (23 of 23 PASS, including all 6 `claude_for_mod_builds_*` promises), and `failure_counter_lint.py` (`80 listed counter(s), OK`); verified `fixtures/settings/rimflow/list_dispatch.json` parses cleanly with `claude_for_mod_builds_only: false` for test fixtures. Marked all four files clean; census now reads `RESULT: 0 left of 2188 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+
+## PREFLIGHT   Sun Dec  6 00:04:56 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `d643d760a5f`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), and Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 4 left of 2191 matched`: 2 `.md`, 2 `.json`) all ran cleanly. Kind 4 `rulings.csv` has 336 BARE rows with 0 missing from `rulings_digest/*.md`; Kind 5 has 1 updated XML file in `Wastes` (`RM_Grimewing.xml`) since the 2026-12-05 sweep.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+## SCAN_UNREAD_PIPELINE 4 newly landed pipeline files (game-side mutation census)   Sun Dec  6 00:04:56 PST 2026
+- files: design/specs/2026-12-05-game-side-mutation-census/boundary.md, src/RimMandrake/rimflow/roles/builder.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-05-game-side-mutation-census.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_mutation_census.py.json, src/RimMandrake/rimflow/mutation_census.py, src/RimMandrake/rimflow/selftest_mutation_census.py
+- result: CLEAN
+- what: Read all four newly unread pipeline files whole along with `mutation_census.py` and `selftest_mutation_census.py` (whole) and `report_cards.py`'s `show` hook. Verified `boundary_check.py` covers 10 of 10 promises on `design/specs/2026-12-05-game-side-mutation-census/boundary.md`; ran `selftest_mutation_census.py` (`0 of 10 failed`), `selftest_shared_lists.py` (`ALL PASS`), and `mutation_census.py show Ignition` (reads `design/concepts/Ignition/version/mutation_census.json`, 20 of 25 unguarded). Marked all six files clean; census now reads `RESULT: 0 left of 2191 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
