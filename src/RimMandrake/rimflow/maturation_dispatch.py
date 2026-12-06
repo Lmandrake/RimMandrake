@@ -2914,9 +2914,13 @@ def look_cal_launch(row, now, fx):
     if not unit and AUT.wait_refusal(text):
         row.update(decision="launch_wait", why=str(text))
         return False
+    # a try is a unit that did not start or that ended with its result; a unit killed before its result (a system
+    # failure) spends none (CLAUDE.md §Stops that the work did not cause)
+    res = _read(os.path.join(look_cal_dir(), "result.json"), None)
+    ended = not prior.get("unit") or (isinstance(res, dict) and res.get("unit") == prior.get("unit"))
+    tries = (int(prior.get("tries") or 0) + (1 if ended else 0)) if prior.get("key") == key else 1
     _write(path, {"key": key, "unit": unit, "at": now, "families": list(row["look_cal_families"]),
-                  "failed": None if unit else str(text),
-                  "tries": int(prior.get("tries") or 0) + 1 if prior.get("key") == key else 1})
+                  "failed": None if unit else str(text), "tries": max(tries, 1)})
     if unit:
         row.update(decision="live", waits_on=unit, why="%s; the card look launches on a later tick, once the brief "
                    "reads CALIBRATED" % text)
@@ -2939,9 +2943,9 @@ def look_cal_worker(families, key, unit, runner=subprocess.run, take=None, now=t
         res["clone"] = clone
         r = runner([sys.executable, os.path.join("src", "RimMandrake", "rimflow", "refusal_contract.py"), "calibrate",
                     "--model", ",".join(families)], cwd=clone, timeout=LOOK_CAL_MAX_S, **kw)
-        res["out"] = ((r.stdout or "") + (r.stderr or ""))[-2000:]
+        res["out"] = (r.stdout or "") + (r.stderr or "")     # whole: a status table of one line per family
         if r.returncode:
-            raise RuntimeError("calibrate exit %d: %s" % (r.returncode, res["out"][-400:]))
+            raise RuntimeError("calibrate exit %d: %s" % (r.returncode, res["out"]))
         status = {}
         for fam in families:
             with open(os.path.join(clone, reg, fam + ".json"), encoding="utf-8") as fh:
@@ -2960,7 +2964,7 @@ def look_cal_worker(families, key, unit, runner=subprocess.run, take=None, now=t
             out = (p.stdout or "") + (p.stderr or "")
             m = re.search(r"PUBLISHED ([0-9a-f]{7,40})", out)
             if not m:
-                raise RuntimeError("publish exit %d: %s" % (p.returncode, out[-600:]))
+                raise RuntimeError("publish exit %d: %s" % (p.returncode, out))
             res["published"] = m.group(1)
         else:
             res["note"] = "the rows did not change"
@@ -3228,9 +3232,9 @@ def preflight_worker(mod, unit, seat="BENCH", runner=subprocess.run, take=None, 
         verdict = next((ln for ln in reversed(lines) if "verdict" in ln), None) or (lines[-1] if lines else "")
         if r.returncode not in (0, 1):
             res["text"] = "preflight.py exit %d, it could not look (nothing written): %s" % (
-                r.returncode, (verdict or (r.stderr or "").strip()[-400:]))
+                r.returncode, (verdict or (r.stderr or "").strip()))
         else:
-            p = runner([DS.LAND, "-m", "maturation: the preflight program reads %s (%s)" % (mod, verdict[:150]), rel],
+            p = runner([DS.LAND, "-m", "maturation: the preflight program reads %s (%s)" % (mod, verdict), rel],
                        cwd=clone, capture_output=True, text=True, stdin=subprocess.DEVNULL,
                        env=dict(os.environ, LAND_REPO=clone))  # bounded by the unit's RuntimeMaxSec
             last = ((p.stdout or "").strip().splitlines() or [""])[-1]
@@ -3238,7 +3242,7 @@ def preflight_worker(mod, unit, seat="BENCH", runner=subprocess.run, take=None, 
             if p.returncode == 0 and m:
                 res.update(state="ok", sha=m.group(1), text="%s; %s" % (verdict, last))
             else:
-                res["text"] = "land.sh exit %d: %s" % (p.returncode, ((p.stdout or "") + (p.stderr or "")).strip()[-400:])
+                res["text"] = "land.sh exit %d: %s" % (p.returncode, ((p.stdout or "") + (p.stderr or "")).strip())
     except Exception as e:      # noqa: BLE001  the result says what failed; the tick reads it
         res["text"] = "%s: %s" % (type(e).__name__, e)
     res["end"] = now()

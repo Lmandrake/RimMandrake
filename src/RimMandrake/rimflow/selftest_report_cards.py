@@ -486,6 +486,11 @@ def t_no_card_look_starts_under_an_uncalibrated_brief():
     new_brief = run(lc(unt, book={"key": "blind_round:old,code_fix:old", "unit": "rm-look-cal-2",
                                   "tries": MD.LOOK_CAL_TRIES}))
     blind = run({"error": "OSError: the registry"})
+    with open(book_path, "w") as fh:      # the booked unit was killed before its result: it spends no try
+        json.dump({"key": key, "unit": "rm-look-cal-killed", "at": NOW - 600, "tries": 1}, fh)
+    run(lc(unt, book={"key": key, "unit": "rm-look-cal-killed", "tries": 1}), execute=True)
+    with open(book_path) as fh:
+        after_kill = json.load(fh)
     checks = [
         ("a CALIBRATED brief launches the card look", ready[0]["decision"] == "launch" and MOD in ready[1]
          and not ready[0].get("look_cal_key")),
@@ -505,6 +510,8 @@ def t_no_card_look_starts_under_an_uncalibrated_brief():
         ("a changed brief is calibrated again", new_brief[0]["decision"] == "launch" and new_brief[0].get("look_cal_key")
          == key),
         ("an unreadable registry launches nothing", blind[0]["decision"] == "blind" and not blind[1]),
+        ("a unit killed before its result spends no try", after_kill.get("tries") == 1
+         and after_kill.get("unit") == "rm-look-cal-1"),
     ]
     bad = [name for name, good in checks if not good]
     return ok(not bad, "no-card-look-starts-under-an-uncalibrated-brief: the tick calibrates the look judges' brief in "

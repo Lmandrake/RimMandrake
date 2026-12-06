@@ -308,6 +308,10 @@
   "src/RimMandrake/rimflow/stop_resume.py::classify::n >= MAX_TRIES": {
    "n": 1,
    "why": "counts launch refusals of a resume, which spend nothing: past MAX_TRIES the refusal is said once and the resume is tried again every REFUSED_WAIT_S; nothing gives up"
+  },
+  "src/RimMandrake/rimflow/maturation_dispatch.py::look_cal_said::tries >= LOOK_CAL_TRIES": {
+   "n": 1,
+   "why": "counts calibration units on one brief that did not start or ended with a result and no CALIBRATED row; a unit killed before its result spends no try (look_cal_launch), and a FAILED row is read apart as the brief's fault"
   }
  }
 }
