@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-05-art-walk-look-calibration/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_art_walk_look_calibration.py"
+}

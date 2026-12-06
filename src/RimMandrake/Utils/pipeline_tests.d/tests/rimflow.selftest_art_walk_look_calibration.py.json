@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_art_walk_look_calibration.py",
+  "seconds": 4,
+  "inputs": [
+    "infrastructure/state/judge_calibration/art.json",
+    "infrastructure/state/judge_calibration/walk_brief.json",
+    "src/RimMandrake/rimflow/art_walk_look_calibration.py"
+  ],
+  "_why": "the art and walk_brief look judges' rows and their calibration program on the production look"
+}

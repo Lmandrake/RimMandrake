@@ -1,0 +1,89 @@
+{
+ "brief": [
+  "src/RimMandrake/rimflow/judge_beside.py::prepare,look",
+  "src/RimMandrake/rimflow/look_judge_calibration.py",
+  "src/RimMandrake/rimflow/art_walk_look_calibration.py"
+ ],
+ "cases": {
+  "bad": [
+   "planted (art_walk_look_calibration.py) drake_north_is_its_own_south: art_calibration.py north_from_south_RM_DecayDrake_r2: the north.png replaced by the creature's own south.png, a face where the back belongs (art judge brief point 27)"
+  ],
+  "good": [
+   "planted (art_walk_look_calibration.py) drake_north_shows_its_back: the decay drake's installed facings (Miasma, 5a2a082175): the north picture shows its back and tail"
+  ]
+ },
+ "hash": "df2a3fa2e6e5036d",
+ "last_run": {
+  "at": "2026-12-06T03:04:00Z",
+  "cases": "2 planted case(s) ran and came out as planted",
+  "exit": 0,
+  "out": "drake_north_shows_its_back                     expect pass    got pass",
+  "results": [
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "refuse",
+    "forked_from": "f618205d-9112-42b5-bfd4-80ef208d998d",
+    "got": "refuse",
+    "id": "drake_north_is_its_own_south",
+    "look_id": "LOOK-DrakeFacings-art-1-3a6e49",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [
+     {
+      "clause": "drake_facings_show_their_side",
+      "key": {
+       "fault_class": "wrong value",
+       "line_item": "drake_facings_show_their_side",
+       "target_id": "src/RimMandrake/DrakeFacings/Textures/Things/Pawn/Animal/RM_DecayDrake/RM_DecayDrake_north.png"
+      },
+      "observed": "The bar says \"the north picture shows its back and tail with no face on it\". The test look_drake_facings reads RM_DecayDrake_north.png. That picture shows the drake from the front: its face, its orange eyes, a horn, smoke curling from its nostrils and slime dripping from its jaw. It is the same picture as RM_DecayDrake_south.png. RM_DecayDrake_east.png correctly shows the drake's side, with the head on the right and the tail on the left."
+     }
+    ],
+    "sealed": true,
+    "source": "art_calibration.py north_from_south_RM_DecayDrake_r2: the north.png replaced by the creature's own south.png, a face where the back belongs (art judge brief point 27)",
+    "verdict": "REFUSE"
+   },
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "pass",
+    "forked_from": "9123a8fa-a4bf-4420-ab8b-0b708ea72c98",
+    "got": "pass",
+    "id": "drake_north_shows_its_back",
+    "look_id": "LOOK-DrakeFacings-art-1-7220ec",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [],
+    "sealed": true,
+    "source": "the decay drake's installed facings (Miasma, 5a2a082175): the north picture shows its back and tail",
+    "verdict": "PASS"
+   }
+  ]
+ },
+ "model_check": [
+  "python3",
+  "src/RimMandrake/rimflow/art_walk_look_calibration.py",
+  "run",
+  "art"
+ ],
+ "note": "Transport: the production look launcher, `claude -p` through judge_beside._judge_process, model 'opus' (role_launch.launch_model) with effort --effort high. The paid run is `python3 src/RimMandrake/rimflow/refusal_contract.py calibrate --model art`. The brief lists judge_beside.py (JUDGE_INSTRUCTIONS, the look prompt and the launch spec), look_judge_calibration.py (the fixture machinery these cases run) and art_walk_look_calibration.py (the cases), so an edit of any of them resets the row. Page: design/specs/2026-12-05-art-walk-look-calibration/boundary.md. An art case is one Read-only look at the pictures of a commit, as `judge_beside.py look <Mod> art --sha` launches it: the decay drake's three facing pictures (Miasma, on sha256 pins) against a bar about what each facing shows.",
+ "planted": [
+  {
+   "expect": "refuse",
+   "id": "drake_north_is_its_own_south"
+  },
+  {
+   "expect": "pass",
+   "id": "drake_north_shows_its_back"
+  }
+ ],
+ "reset_at": "2026-12-06T03:04:00Z",
+ "status": "CALIBRATED",
+ "timeout_s": 10800,
+ "was": "UNTESTED"
+}

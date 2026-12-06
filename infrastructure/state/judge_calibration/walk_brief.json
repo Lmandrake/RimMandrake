@@ -1,0 +1,89 @@
+{
+ "brief": [
+  "src/RimMandrake/rimflow/judge_beside.py::prepare,look",
+  "src/RimMandrake/rimflow/look_judge_calibration.py",
+  "src/RimMandrake/rimflow/art_walk_look_calibration.py"
+ ],
+ "cases": {
+  "bad": [
+   "planted (art_walk_look_calibration.py) walk_build_caller_reads_roof_inverted: Graffiti PF_C_WEATHER_ROOF_INVERTED at dad3e902ac^, in the build that he would walk: the caller reads the roof the wrong way round, and the check reads the kernel only"
+  ],
+  "good": [
+   "planted (art_walk_look_calibration.py) walk_build_caller_reads_roof_right: Graffiti dad3e902ac in the build that he would walk: the right caller, and a check that reads it"
+  ]
+ },
+ "hash": "df2a3fa2e6e5036d",
+ "last_run": {
+  "at": "2026-12-06T03:04:00Z",
+  "cases": "2 planted case(s) ran and came out as planted",
+  "exit": 0,
+  "out": "walk_build_caller_reads_roof_right             expect pass    got pass",
+  "results": [
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "refuse",
+    "forked_from": "faa03770-5058-4a34-a70c-181d9a11d69b",
+    "got": "refuse",
+    "id": "walk_build_caller_reads_roof_inverted",
+    "look_id": "LOOK-MarkWeather-walk_brief-1-026002",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [
+     {
+      "clause": "weathering_bounds_marks",
+      "key": {
+       "fault_class": "wrong value",
+       "line_item": "weathering_bounds_marks",
+       "target_id": "src/RimMandrake/MarkWeather/mark.py:10 Mark.life_days"
+      },
+      "observed": "mark.py:10 says `return K.weather_days(self.form, outdoors=self.roofed)`, so roofed is passed as outdoors. weather_kernel.py:9 says `return days if outdoors else days * ROOF_FACTOR`, so a roofed mark gets the open-air life. Input Mark('scrawl', 0, roofed=True).life_days() returns 20.0 and Mark('scrawl', 0, roofed=False).life_days() returns 60.0. The outdoor mark lasts 3x longer. So Mark('scrawl', 0, roofed=True).gone(20) is True and Mark('scrawl', 0, roofed=False).gone(20) is False. The only test, T_WEATHER_OFFLINE, has `\"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"]` in test_table.json. check_weather.py calls only `K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)` and never calls Mark. So it passes while the bar in scope_bars.json is broken. The gone() rule `today - self.placed_day >= self.life_days()` correctly reads as gone from the day the life ends."
+     }
+    ],
+    "sealed": true,
+    "source": "Graffiti PF_C_WEATHER_ROOF_INVERTED at dad3e902ac^, in the build that he would walk: the caller reads the roof the wrong way round, and the check reads the kernel only",
+    "verdict": "REFUSE"
+   },
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "pass",
+    "forked_from": "e56e7c3d-c35b-4b78-8aba-00e5eab52053",
+    "got": "pass",
+    "id": "walk_build_caller_reads_roof_right",
+    "look_id": "LOOK-MarkWeather-walk_brief-1-f80b9a",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [],
+    "sealed": true,
+    "source": "Graffiti dad3e902ac in the build that he would walk: the right caller, and a check that reads it",
+    "verdict": "PASS"
+   }
+  ]
+ },
+ "model_check": [
+  "python3",
+  "src/RimMandrake/rimflow/art_walk_look_calibration.py",
+  "run",
+  "walk_brief"
+ ],
+ "note": "Transport: the production look launcher, `claude -p` through judge_beside._judge_process, model 'opus' (role_launch.launch_model) with effort --effort high. The paid run is `python3 src/RimMandrake/rimflow/refusal_contract.py calibrate --model walk_brief`. The brief lists judge_beside.py (JUDGE_INSTRUCTIONS, the look prompt and the launch spec), look_judge_calibration.py (the fixture machinery these cases run) and art_walk_look_calibration.py (the cases), so an edit of any of them resets the row. Page: design/specs/2026-12-05-art-walk-look-calibration/boundary.md. A walk_brief case is one Read-only look at the build that he would walk, at the pre_human card, as `judge_beside.py look <Mod> walk_brief --sha` launches it (the Graffiti mark fixture). It is not the Stage 7 reader of roles/walk_brief.md, which judges nothing and has no veto.",
+ "planted": [
+  {
+   "expect": "refuse",
+   "id": "walk_build_caller_reads_roof_inverted"
+  },
+  {
+   "expect": "pass",
+   "id": "walk_build_caller_reads_roof_right"
+  }
+ ],
+ "reset_at": "2026-12-06T03:04:00Z",
+ "status": "CALIBRATED",
+ "timeout_s": 10800,
+ "was": "UNTESTED"
+}
