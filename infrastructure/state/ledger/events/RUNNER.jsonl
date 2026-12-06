@@ -13973,3 +13973,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL","result":"broken","detail":"Ops alarm MACHINE_LOAD: machine load over its line: Archmagi 1 min 40.8, 5 min 37.9, 15 min 31.9 on 14 cores: the 5 and 15 minute loads are at or over the alarm","ts":"2026-12-06T23:36:39Z","tsn":1796600199408231557}
 {"seat":"RUNNER","event":"raise","id":"OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-06T23:36:54Z","tsn":1796600214926033222}
 {"seat":"RUNNER","event":"note","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","text":"ops_watch: cleared at 2026-12-06T23:45:41Z (maturation.hand_acts_overdue now 0)","ts":"2026-12-06T23:46:04Z","tsn":1796600764827575162}
+{"seat":"RUNNER","event":"live","id":"OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL","result":"kept","detail":"sweep: running again","ts":"2026-12-06T23:48:52Z","tsn":1796600932386617332}
