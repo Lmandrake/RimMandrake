@@ -1,0 +1,2 @@
+judge_certificate.test_build stamps a decider by its declared reads and its own file only. A C# SelfTest row that declares only SelfTest .cs keeps a green ran_on_this_build after a production C# change, so a normal certificate --run keeps a stale PASS. Until RIMMANDRAKE_STAMP_CERTIFICATE_WITH_PRODUCTION_CODE_NOT_ONLY_READS is fixed, run certificate --run --all <why> once after the last build of a version, before the blind exit.
+item: RIMMANDRAKE_PREPARE_FLOWWORKS_BY_HAND_BEFORE_IT_ADVANCES

@@ -1,0 +1,2 @@
+A mod whose new version opens at Preflight keeps the previous version's preflight.json, and no program launches a preflight at that stage, so the tick reads the mod blocked forever. Before a switch-on, write a zero-model preflight program for the version (models: design/concepts/Ignition/version/preflight_ignition.py, design/concepts/FlowWorks/version/preflight_flowworks.py) and commit its record; when every refusal routes to Stage 3 the tick auto-exits to the build.
+item: RIMMANDRAKE_PREPARE_FLOWWORKS_BY_HAND_BEFORE_IT_ADVANCES
