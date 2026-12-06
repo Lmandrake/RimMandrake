@@ -468,15 +468,15 @@
   "test_blob": "b2225384005543e872cf9c0caee3be6c1b6dfa81"
  },
  "T_PUMP_LIFT_OFFLINE": {
-  "at": "2026-12-06T06:33:03Z",
+  "at": "2026-12-06T12:26:31Z",
   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PumpLift*",
   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
-  "last": "24 of 48 wrong; first: DugReach levels 1 unpowered: moved 10000 delivered 10000 expected 0",
-  "patch": "--- a/src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidPump.cs\t2026-12-05 22:30:24.403896800 -0800\n+++ b/src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidPump.cs\t2026-12-05 22:30:24.413997300 -0800\n@@ -106,7 +106,7 @@\n \t\t\t{\n \t\t\t\treturn;\n \t\t\t}\n-\t\t\tif (!Running)\n+\t\t\tif (false && !Running)   // PLANT: an intake that draws with no pump\n \t\t\t{\n \t\t\t\tlastStatus = \"\";\n \t\t\t\twarning = null;\n",
+  "last": "pool intake placement and status sweep: worst 116 over limit 0 in 992 cases; first: intake drew with no working pump at surf=0",
+  "patch": "--- a/src/RimMandrake/FlowWorks/Source/Machinery/RM_PoolIntakeMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Machinery/RM_PoolIntakeMath.cs\n@@ -26,7 +26,7 @@ namespace RimMandrake.FlowWorks.Machinery\n \t\t/// liquid present at the intake, and pool surface within the best working pump's lift depth.</summary>\n \t\tpublic static bool CanDraw(bool poolIntakeOn, bool hasWorkingPump, bool hasLiquid, float bestPumpLiftMetres, double surfaceMetres)\n \t\t{\n-\t\t\tif (!poolIntakeOn || !hasWorkingPump || !hasLiquid) return false;\n+\t\t\tif (!poolIntakeOn || !hasLiquid) return false;   // PLANTED: intake draws with no pump on its network\n \t\t\tif (bestPumpLiftMetres <= 0f) return false;\n \t\t\treturn RM_PumpRate.CanLift(bestPumpLiftMetres, surfaceMetres);\n \t\t}\n",
   "patch_files": [
-   "src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidPump.cs"
+   "src/RimMandrake/FlowWorks/Source/Machinery/RM_PoolIntakeMath.cs"
   ],
-  "patch_sha": "9756ae05b7c96f35",
+  "patch_sha": "3c9e9cde9b170c63",
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },

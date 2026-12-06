@@ -3850,6 +3850,92 @@ def _dig_controls(S):
           unmeasured=tap.lost > 0)
 
 
+# pool_intake_feeds_pump (FlowWorks 0.2.0): an intake in a deep pool with a pump and tank fills the tank while the pool drops,
+# stops past lift or when exposed with its reason on inspect; control intake with no pump draws nothing.
+PIL_INTAKE_T = 'RimMandrake.FlowWorks.Machinery.RM_PoolIntake'
+PIL_MACH_SET = 'RimMandrake.FlowWorks.Machinery.RM_MachinerySettings'
+PIL_POOL_LEVELS = 20          # 10 m deep pool (deeper than small pump's 8 m lift)
+PIL_WATER_M = 3.0             # starts at 7 m below brim -> within 8 m lift, then drops past 8 m lift
+
+
+def _pool_intake_lift(S):
+    import validation_core as V
+    tap = V.tap_start(S.B)
+    ox, oz = O[0] + 4, O[1] + 4
+    S.setting('poolIntakeEnabled', True, PIL_MACH_SET)
+    S.setting('pumpRateEnabled', True)
+    S.setting('liquidPumpEnabled', True)
+    S.call('jawa/destroy_batch', rects='%d,%d,28,22' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,28,22' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,28,22' % (ox - 2, oz - 2))
+    S.call('jawa/weather_set', weather='Clear', lockWeather=True)
+
+    # Active rig (A): deep pool + RM_PoolIntake + pipes + RM_LiquidPump + Battery + RM_LiquidTank
+    poolA = [(ox + x, oz + z) for x in range(2, 5) for z in range(2, 5)]
+    intakeA = (ox + 4, oz + 3)
+    pumpA = (ox + 7, oz + 3)
+    tankA = (ox + 9, oz + 3)
+    batA = (ox + 7, oz + 5)
+    pipesA = [(ox + 5, oz + 3), (ox + 6, oz + 3), (ox + 8, oz + 3)]
+
+    # Control rig (B): identical pool + RM_PoolIntake + pipes + RM_LiquidTank, NO pump
+    poolB = [(ox + x, oz + z) for x in range(2, 5) for z in range(12, 15)]
+    intakeB = (ox + 4, oz + 13)
+    tankB = (ox + 9, oz + 13)
+    pipesB = [(ox + 5, oz + 13), (ox + 6, oz + 13), (ox + 7, oz + 13), (ox + 8, oz + 13)]
+
+    S.dig(poolA + poolB, PIL_POOL_LEVELS)
+    S.dig(poolA + poolB, 0, water_m=PIL_WATER_M)
+
+    ops = ['RM_PoolIntake:%d,%d' % intakeA, 'RM_PoolIntake:%d,%d' % intakeB,
+           'RM_LiquidTank:%d,%d' % tankA, 'RM_LiquidTank:%d,%d' % tankB,
+           'RM_LiquidPump:%d,%d' % pumpA, 'Battery:%d,%d,0' % batA]
+    ops += ['RM_UniversalPipe:%d,%d' % c for c in pipesA + pipesB]
+    b = S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
+    require(int(b.get('survived') or 0) >= len(ops), 'build_batch built less than asked: %s' % str(b)[:260])
+    S.ticks(2)
+
+    th = S.call('jawa/list_things', defName='Battery', rect='%d,%d,1,2' % batA, limit=2).get('things') or []
+    require(th, 'no Battery at %s' % (batA,))
+    S.call('jawa/battery_set', thing=th[0]['id'], mode='setPct', value=1.0)
+    S.sc(NSP, 'ProofTank', '%d,%d;Fill;%s;0' % (tankA + (FRESH,)))
+    S.sc(NSP, 'ProofTank', '%d,%d;Fill;%s;0' % (tankB + (FRESH,)))
+
+    def pool_sum(cells):
+        rows = S.cells(cells) or []
+        if len(rows) < len(cells) or any(r.get('dl') is None for r in rows):
+            return None
+        return sum(int(r['dl']) for r in rows)
+
+    def tank_u(cell):
+        t = S.sc(NSP, 'ProofTank', '%d,%d;Read' % cell)
+        return None if not isinstance(t, str) or not t.startswith('TANK') else _num(t, 'units')
+
+    pA0, pB0 = pool_sum(poolA), pool_sum(poolB)
+    tA0, tB0 = tank_u(tankA), tank_u(tankB)
+    for _ in range(8):
+        S.ticks(500)
+    pA1, pB1 = pool_sum(poolA), pool_sum(poolB)
+    tA1, tB1 = tank_u(tankA), tank_u(tankB)
+    stA = S.sc(PIL_INTAKE_T, 'ProofPoolIntake', '%d,%d' % intakeA)
+    stB = S.sc(PIL_INTAKE_T, 'ProofPoolIntake', '%d,%d' % intakeB)
+
+    blind_a = None in (pA0, pA1, tA0, tA1)
+    S.row('PIL_pool_falls_and_tank_fills', not blind_a and pA1 < pA0 and tA1 > tA0,
+          {'poolBefore': pA0, 'poolAfter': pA1, 'tankBefore': tA0, 'tankAfter': tA1}, unmeasured=blind_a)
+    blind_b = None in (pB0, pB1, tB0, tB1)
+    S.row('PIL_control_without_pump_draws_nothing', not blind_b and pB1 == pB0 and tB1 == tB0,
+          {'poolBefore': pB0, 'poolAfter': pB1, 'tankBefore': tB0, 'tankAfter': tB1}, unmeasured=blind_b)
+    blind_stA = not isinstance(stA, str) or not stA.startswith('INTAKE')
+    stopped_ok = (not blind_stA) and ('drawing=False' in stA) and ('lift' in stA.lower() or 'exposed' in stA.lower())
+    S.row('PIL_stops_past_lift_or_exposed_with_reason', stopped_ok, {'intakeA': stA}, unmeasured=blind_stA)
+    blind_stB = not isinstance(stB, str) or not stB.startswith('INTAKE')
+    ctrl_ok = (not blind_stB) and ('pump=False' in stB) and ('drawing=False' in stB)
+    S.row('PIL_control_inspect_says_no_pump', ctrl_ok, {'intakeB': stB}, unmeasured=blind_stB)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('PIL_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
+
+
 def _vacuous(v):
     """A read that cannot carry a verdict: nothing, a REFUSED reply, or every field empty/zero. Its row is UNMEASURED."""
     if v is None or (isinstance(v, str) and (not v.strip() or 'REFUSED' in v)):
@@ -4586,6 +4672,7 @@ scene_canal_film_crops = _run('scene_canal_film_crops', _canal_film_crops)
 scene_pump_station_gain = _run('scene_pump_station_gain', _pump_station_gain)
 scene_pipe_down_pit_wall = _run('scene_pipe_down_pit_wall', _pipe_down_pit_wall)
 scene_dig_controls = _run('scene_dig_controls', _dig_controls)
+scene_pool_intake_lift = _run('scene_pool_intake_lift', _pool_intake_lift)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
@@ -4594,7 +4681,7 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_walk_second_order, scene_source_draws, scene_source_refills, scene_lake_endless,
                  scene_sprinkler_pump, scene_faucet_drink, scene_one_network, scene_reel_deployed,
                  scene_drawbridge_shores, scene_canal_film_crops, scene_pump_station_gain, scene_pipe_down_pit_wall,
-                 scene_dig_controls)}
+                 scene_dig_controls, scene_pool_intake_lift)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):

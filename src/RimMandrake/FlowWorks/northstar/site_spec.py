@@ -161,6 +161,7 @@ SETTINGS = {
         "pipePolesEnabled": True, "pipePoleMaxSpan": 12.0, "pipePoleSag": 0.02,   # PIPE_POLES phase 4 (RM_PipePoles; sag: owner's widths card)
         "buriedPipeEnabled": True,   # buried_pipe_shows_and_exposes (FlowWorks 0.2.0): buried pipe build/hide/view
         "pipeFollowsPitEnabled": True,   # pipe_follows_pit_floor_and_wall (FlowWorks 0.2.0): pipe follows pit walls and floor
+        "poolIntakeEnabled": True,   # pool_intake_feeds_pump (FlowWorks 0.2.0): deep-pool intake feeds pump on network
     },
     # the flexible hose's section (moved from Gimme Some Slack at the hose port, 2026-10-11); Scribed with a `hose_` key prefix.
     # String fields (defaultLook) are not in this bool/float table; hoseSettingsImported is an internal flag.

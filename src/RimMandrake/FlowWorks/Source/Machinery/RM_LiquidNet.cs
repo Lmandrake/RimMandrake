@@ -127,7 +127,7 @@ namespace RimMandrake.FlowWorks.Machinery
 			{
 				return RM_NetRole.Pipe;
 			}
-			if (t is Building_LiquidPump)
+			if (t is Building_LiquidPump || t is Building_RM_PoolIntake)
 			{
 				return RM_NetRole.Machine;
 			}
@@ -654,6 +654,25 @@ namespace RimMandrake.FlowWorks.Machinery
 				}
 			}
 			ports.Sort((a, b) => ((CompHoseReel)a.Reel).parent.thingIDNumber.CompareTo(((CompHoseReel)b.Reel).parent.thingIDNumber));
+			// pool_intake_feeds_pump (0.2.0): fixed pool intake buildings on the network act as Intake ports
+			if (role == RM_FreeEndRole.Intake && RM_MachinerySettings.poolIntakeEnabled)
+			{
+				var fixedIntakes = new List<Building_RM_PoolIntake>();
+				foreach (RM_NetComponent c in Components(origin.Map).ComponentsOf(origin))
+				{
+					if (c.Refused) continue;
+					foreach (object m in c.Machines)
+					{
+						if (m is Building_RM_PoolIntake intake && intake.Spawned && !fixedIntakes.Contains(intake))
+							fixedIntakes.Add(intake);
+					}
+				}
+				fixedIntakes.Sort((a, b) => a.thingIDNumber.CompareTo(b.thingIDNumber));
+				foreach (Building_RM_PoolIntake intake in fixedIntakes)
+				{
+					ports.Add(new RM_NetPort { Reel = null, Cell = intake.Position, Role = RM_FreeEndRole.Intake });
+				}
+			}
 			return ports;
 		}
 

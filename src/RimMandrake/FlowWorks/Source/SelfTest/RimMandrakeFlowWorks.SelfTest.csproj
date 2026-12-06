@@ -407,6 +407,8 @@
   <ItemGroup>
     <Compile Include="PumpOutflowHarness.cs"/>
     <Compile Include="PumpLiftChecks.cs"/>
+    <Compile Include="..\Machinery\RM_PoolIntakeMath.cs" />
+    <Compile Include="PoolIntakeChecks.cs" />
   </ItemGroup>
   <Import Project="PumpOutflowHarness.targets"/>
   <ItemGroup>

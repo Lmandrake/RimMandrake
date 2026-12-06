@@ -2190,6 +2190,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             PumpChecks.Run(Case);              // liquid networks L6: the pump as world mover (PumpChecks.cs)
             PumpHarness.PumpOutflowChecks.Run(Case); // complete production draw/cycle methods against explicit engine doubles
             PumpHarness.PumpLiftChecks.Run(Case);    // bigger_pump_serves_more: rate shared among ends, lift depth, due head first (PumpLiftChecks.cs)
+            PoolIntakeChecks.Run(Case);              // pool_intake_feeds_pump (0.2.0): deep-pool intake placement, pump-required draw, lift/exposed inspect (PoolIntakeChecks.cs)
             DeepDigChecks.Run(Case);           // PIT_DEPTH_WIDEN_TWO_METRES_TO_EIGHT + DIG_COST_TUNE_DEEP_IS_A_MEGAPROJECT (DeepDigChecks.cs)
             DigProgressChecks.Run(Case);       // RIMMANDRAKE_KEEP_DIG_PROGRESS_ACROSS_MEALS_AND_NAPS: dig/fill work kept per square (DigProgressChecks.cs)
             RelativeRulesChecks.Run(Case);     // PIT_RULES_REWIRE_RELATIVE_NOT_ABSOLUTE: R7 relative rules V2-V6 (RelativeRulesChecks.cs)

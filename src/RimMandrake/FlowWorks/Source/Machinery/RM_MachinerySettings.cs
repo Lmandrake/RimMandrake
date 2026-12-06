@@ -112,6 +112,9 @@ namespace RimMandrake.FlowWorks.Machinery
 		/// and survives later digs and fills while staying connected. Off: falls back to 0.1.0 solid-ground-only refusal.</summary>
 		public static bool pipeFollowsPitEnabled = true;
 
+		/// <summary>pool_intake_feeds_pump (0.2.0): fixed pool intakes buildable in deep liquid beside standable shore feed pumps on their network.</summary>
+		public static bool poolIntakeEnabled = true;
+
 		private static List<string> disabledMachines = new List<string>();
 
 		// Shipped value of every public static bool/float/int/string setting above, read from the field initialisers.
@@ -188,6 +191,7 @@ namespace RimMandrake.FlowWorks.Machinery
 			Scribe_Values.Look(ref pipePolesEnabled, "pipePolesEnabled", true);
 			Scribe_Values.Look(ref buriedPipeEnabled, "buriedPipeEnabled", true);
 			Scribe_Values.Look(ref pipeFollowsPitEnabled, "pipeFollowsPitEnabled", true);
+			Scribe_Values.Look(ref poolIntakeEnabled, "poolIntakeEnabled", true);
 			Scribe_Values.Look(ref pipePoleMaxSpan, "pipePoleMaxSpan", 12f);
 			Scribe_Values.Look(ref pipePoleSag, "pipePoleSag", 0.02f);
 			Scribe_Values.Look(ref litresPerFilth, "litresPerFilth", 400);
@@ -321,6 +325,8 @@ namespace RimMandrake.FlowWorks.Machinery
 			{
 				RM_PipeAtPit.RedrawAll();
 			}
+			list.CheckboxLabeled("Pool intakes draw from deep pools for pumps", ref poolIntakeEnabled,
+				"On: pool intakes can be built in deep liquid beside a standable shore and feed pumps on their network. Off: hidden from build menu and inactive.");
 			bool linksWas = pipeLinksIntoMachines, fitWas = joinFittings, underWas = pipesUnderToCentre, varWas = pipeStraightVariants;
 			list.CheckboxLabeled("Pipes run right up to the tanks and machines they join (art only)", ref pipeLinksIntoMachines,
 				"On: a pipe beside a tank, pump or still draws its run on to the shared edge, so you can see it joins. Off: it ends in a cap short of it. Needs a restart to take effect if it was off at startup.");
