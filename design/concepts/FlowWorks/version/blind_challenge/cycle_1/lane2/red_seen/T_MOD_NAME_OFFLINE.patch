@@ -1,0 +1,12 @@
+diff --git a/src/RimMandrake/FlowWorks/Source/RimMandrakeFlowWorksMod.cs b/src/RimMandrake/FlowWorks/Source/RimMandrakeFlowWorksMod.cs
+index 47d54d4398..b4f03c048b 100644
+--- a/src/RimMandrake/FlowWorks/Source/RimMandrakeFlowWorksMod.cs
++++ b/src/RimMandrake/FlowWorks/Source/RimMandrakeFlowWorksMod.cs
+@@ -2326,6 +2326,7 @@ namespace RimMandrake.FlowWorks
+         public override string SettingsCategory()
+         {
+             // mod_named_earth_and_water (FlowWorks 0.2.0, owner 2026-11-30): player-facing title matches About.xml.
++            if (settings != null) return "RimMandrake: FlowWorks";
+             return "FlowWorks: Earth & Water";
+         }
+ 

@@ -1,0 +1,191 @@
+[
+ {
+  "id": "PF_NAME_ABOUT_OLD",
+  "file": "src/RimMandrake/FlowWorks/About/About.xml",
+  "old": "<name>FlowWorks: Earth &amp; Water</name>",
+  "new": "<name>RimMandrake: FlowWorks</name>",
+  "bars": [
+   "mod_named_earth_and_water"
+  ],
+  "deciders": [
+   "T_MOD_NAME_OFFLINE"
+  ],
+  "lane1": true
+ },
+ {
+  "id": "PF_NAME_SETTINGS_OLD",
+  "file": "src/RimMandrake/FlowWorks/Source/RimMandrakeFlowWorksMod.cs",
+  "old": "return \"FlowWorks: Earth & Water\";",
+  "new": "return \"RimMandrake: FlowWorks\";",
+  "bars": [
+   "mod_named_earth_and_water"
+  ],
+  "deciders": [
+   "T_MOD_NAME_OFFLINE"
+  ],
+  "lane1": true
+ },
+ {
+  "id": "PF_NAME_SETTINGS_EARLY_RETURN",
+  "file": "src/RimMandrake/FlowWorks/Source/RimMandrakeFlowWorksMod.cs",
+  "old": "return \"FlowWorks: Earth & Water\";",
+  "new": "if (settings != null) return \"RimMandrake: FlowWorks\";\n            return \"FlowWorks: Earth & Water\";",
+  "bars": [
+   "mod_named_earth_and_water"
+  ],
+  "deciders": [
+   "T_MOD_NAME_OFFLINE"
+  ],
+  "lane1": true
+ },
+ {
+  "id": "PF_RAIN_ORDINARY_FILLS",
+  "file": "src/RimMandrake/FlowWorks/Source/Sheet/RM_RainCollectMath.cs",
+  "old": "rainRate >= HeavyRainMinRate",
+  "new": "rainRate > 0f",
+  "bars": [
+   "rain_fills_open_moat_and_tank"
+  ],
+  "deciders": [
+   "T_RAIN_COLLECT_OFFLINE"
+  ],
+  "lane1": true
+ },
+ {
+  "id": "PF_RAIN_ROOF_IGNORED",
+  "file": "src/RimMandrake/FlowWorks/Source/Sheet/RM_RainCollectMath.cs",
+  "old": "if (!enabled || anyCellRoofed)",
+  "new": "if (!enabled)",
+  "bars": [
+   "rain_fills_open_moat_and_tank"
+  ],
+  "deciders": [
+   "T_RAIN_COLLECT_OFFLINE"
+  ],
+  "lane1": true
+ },
+ {
+  "id": "PF_PICKER_FALLS_BACK",
+  "file": "src/RimMandrake/FlowWorks/Source/Machinery/RM_LiquidPickerMath.cs",
+  "old": "return avail > 0 ? chosenLiquid : null;",
+  "new": "return avail > 0 ? chosenLiquid : fallbackLargestStock;",
+  "bars": [
+   "set_liquid_per_tank_and_outlet"
+  ],
+  "deciders": [
+   "T_LIQUID_PICKER_OFFLINE"
+  ],
+  "lane1": true
+ },
+ {
+  "id": "PF_FOUNTAIN_NO_HEAD_CAP",
+  "file": "src/RimMandrake/FlowWorks/Source/Machinery/RM_FountainLoopMath.cs",
+  "old": "return raw > maxHeadCells ? maxHeadCells : raw;",
+  "new": "return raw;",
+  "bars": [
+   "fountain_runs_and_returns"
+  ],
+  "deciders": [
+   "T_FOUNTAIN_LOOP_OFFLINE"
+  ],
+  "lane1": true
+ },
+ {
+  "id": "PF_FOUNTAIN_NEVER_FREEZES",
+  "file": "src/RimMandrake/FlowWorks/Source/Machinery/RM_FountainLookMath.cs",
+  "old": "if (ambientC <= freezePointC) return FountainRenderMode.FrozenIce;",
+  "new": "if (ambientC <= freezePointC - 50f) return FountainRenderMode.FrozenIce;",
+  "bars": [
+   "fountain_liquid_reads_by_motion"
+  ],
+  "deciders": [
+   "T_FOUNTAIN_LOOK_OFFLINE"
+  ],
+  "lane1": true
+ },
+ {
+  "id": "PF_PUMP_LIFT_FOURFOLD",
+  "file": "src/RimMandrake/FlowWorks/Source/RM_PumpRate.cs",
+  "old": "!double.IsNaN(surfaceMetres) && -surfaceMetres <= liftMetres + 1e-6",
+  "new": "!double.IsNaN(surfaceMetres) && -surfaceMetres <= liftMetres * 4f",
+  "bars": [
+   "pool_intake_feeds_pump",
+   "bigger_pump_serves_more"
+  ],
+  "deciders": [
+   "T_PUMP_LIFT_OFFLINE"
+  ],
+  "lane1": true
+ },
+ {
+  "id": "PG_FOUNTAIN_NEVER_SPRAYS",
+  "file": "src/RimMandrake/FlowWorks/Source/Machinery/Building_RM_Fountain.cs",
+  "old": "lastSupplyRatio = drawn / 1000f;",
+  "new": "lastSupplyRatio = 0f;",
+  "bars": [
+   "fountain_runs_and_returns",
+   "fountain_liquid_reads_by_motion"
+  ],
+  "deciders": [
+   "T_FOUNTAIN_LOOP_OFFLINE",
+   "T_FOUNTAIN_LOOK_OFFLINE"
+  ],
+  "lane1": false
+ },
+ {
+  "id": "PG_FOUNTAIN_IGNORES_CHOICE",
+  "file": "src/RimMandrake/FlowWorks/Source/Machinery/Building_RM_Fountain.cs",
+  "old": "RM_MachinerySettings.liquidPickerEnabled, chosenLiquid?.defName, stockByName, fallback);",
+  "new": "RM_MachinerySettings.liquidPickerEnabled, null, stockByName, fallback);",
+  "bars": [
+   "set_liquid_per_tank_and_outlet",
+   "fountain_runs_and_returns"
+  ],
+  "deciders": [
+   "T_LIQUID_PICKER_OFFLINE",
+   "T_FOUNTAIN_LOOP_OFFLINE"
+  ],
+  "lane1": false
+ },
+ {
+  "id": "PG_RAIN_TANK_UNDER_ROOF",
+  "file": "src/RimMandrake/FlowWorks/Source/Sheet/RM_MapComponent_Sheet.cs",
+  "old": "\t\t\t\t\t\troofed = true;\n\t\t\t\t\t\tbreak;",
+  "new": "\t\t\t\t\t\troofed = false;\n\t\t\t\t\t\tbreak;",
+  "bars": [
+   "rain_fills_open_moat_and_tank"
+  ],
+  "deciders": [
+   "T_RAIN_COLLECT_OFFLINE"
+  ],
+  "lane1": false
+ },
+ {
+  "id": "PG_INTAKE_LIFT_TRIPLED",
+  "file": "src/RimMandrake/FlowWorks/Source/Machinery/RM_PoolIntake.cs",
+  "old": "if (lift > bestLift) bestLift = lift;",
+  "new": "if (lift > bestLift) bestLift = lift * 3f;",
+  "bars": [
+   "pool_intake_feeds_pump"
+  ],
+  "deciders": [
+   "T_PUMP_LIFT_OFFLINE"
+  ],
+  "lane1": false
+ },
+ {
+  "id": "PG_FOUNTAIN_SWITCH_DEFAULT_OFF",
+  "file": "src/RimMandrake/FlowWorks/Source/Machinery/RM_MachinerySettings.cs",
+  "old": "public static bool fountainEnabled = true;",
+  "new": "public static bool fountainEnabled = false;",
+  "bars": [
+   "feature_switches_plain_by_conditions",
+   "fountain_runs_and_returns"
+  ],
+  "deciders": [
+   "T_CONVERSION_OFFLINE",
+   "T_FOUNTAIN_LOOP_OFFLINE"
+  ],
+  "lane1": false
+ }
+]

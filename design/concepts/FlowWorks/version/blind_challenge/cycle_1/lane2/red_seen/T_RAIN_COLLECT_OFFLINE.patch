@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/FlowWorks/Source/Sheet/RM_RainCollectMath.cs b/src/RimMandrake/FlowWorks/Source/Sheet/RM_RainCollectMath.cs
+index 891235ab38..ce33f2bf73 100644
+--- a/src/RimMandrake/FlowWorks/Source/Sheet/RM_RainCollectMath.cs
++++ b/src/RimMandrake/FlowWorks/Source/Sheet/RM_RainCollectMath.cs
+@@ -132,7 +132,7 @@ namespace RimMandrake.FlowWorks.Sheet
+ 			int take = (int)Math.Min(room, whole);
+ 			// The whole decilitres leave the remainder even when the room caps the take: what the tank could not hold spilled
+ 			// (blind cycle 1: banking it poured a storm's overflow into the tank the next time it was emptied).
+-			remainderDl = Math.Max(0.0, remainderDl - whole);
++			remainderDl = Math.Max(0.0, remainderDl - take);
+ 			return take;
+ 		}
+ 	}

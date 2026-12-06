@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/FlowWorks/Source/Machinery/Building_RM_Fountain.cs b/src/RimMandrake/FlowWorks/Source/Machinery/Building_RM_Fountain.cs
+index 14dc0089d6..580ea97ab3 100644
+--- a/src/RimMandrake/FlowWorks/Source/Machinery/Building_RM_Fountain.cs
++++ b/src/RimMandrake/FlowWorks/Source/Machinery/Building_RM_Fountain.cs
+@@ -124,7 +124,7 @@ namespace RimMandrake.FlowWorks.Machinery
+ 
+ 			int drawn = (int)Math.Max(0L, prevSource - loopState.SourceTankDl);
+ 			// a frozen cycle draws nothing, but the fountain is fed: its look reads the feed and shows ice, not a dry bowl
+-			lastSupplyRatio = RM_FountainLoopMath.LookSupplyRatio(loopState.Frozen, drawn, Math.Min(pumpOfferDl, prevSource));
++			lastSupplyRatio = drawn / 1000f;
+ 			if (drawn > 0)
+ 			{
+ 				using var theftActor = RimMandrake.FlowWorks.Machinery.RM_LiquidTheft.As(this);

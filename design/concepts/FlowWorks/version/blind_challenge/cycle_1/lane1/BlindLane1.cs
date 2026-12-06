@@ -149,11 +149,18 @@ static class BlindLane1
             // choice is unset, on a network whose largest stock is fuel? The kernel's answer is the largest stock.
             string[] B = { "set_liquid_per_tank_and_outlet", "fountain_runs_and_returns" };
             var stock = new Dictionary<string, int> { { W, 100 }, { F, 900 } };
-            string unset = RM_LiquidPickerMath.ResolveOutletLiquid(true, null, stock, F);
-            string off = RM_LiquidPickerMath.ResolveOutletLiquid(false, W, stock, F);
-            Row("L1_PICKER_UNSET_FOUNTAIN", B, "info", true, 2,
-                "kernel: an end with no choice gets the largest stock (" + (unset ?? "null") + "), and with the picker switch off every end gets the largest stock (" + (off ?? "null") + "). Whether a fountain can reach this (built unset, or picker off) is decided by Building_RM_Fountain's call: settle in lane 2 by reading that caller; FAIL if a new fountain with no choice on a fuel-heavy network draws fuel.",
-                "UNSETTLED");
+            // lane 2 (after the fixes): settled by reading Building_RM_Fountain: it takes its fallback from FountainFallback.
+            // The caller's composite, as it calls it: unset or picker off, a fountain never gets an unchosen fuel.
+            Func<string, bool> fuel = x => x == F || x == T;
+            var bad = new List<string>(); int n = 0;
+            foreach (bool pickerOn in new[] { true, false })
+                foreach (string chosen in new[] { null, W, F })
+                {
+                    string got = RM_LiquidPickerMath.ResolveOutletLiquid(pickerOn, chosen, stock, RM_LiquidPickerMath.FountainFallback(stock, chosen, fuel));
+                    n++; if (got != null && fuel(got) && got != chosen) bad.Add("picker " + pickerOn + ", chose " + (chosen ?? "nothing") + ": fed " + got);
+                }
+            n++; if (!Lane1Data.FountainUsesFountainFallback) bad.Add("Building_RM_Fountain does not take its fallback from FountainFallback");
+            Row("L1_PICKER_UNSET_FOUNTAIN", B, "fixed", bad.Count == 0, n, Bad(bad, "unset or picker off, a fountain on a fuel-heavy network gets water or waits, never an unchosen fuel; a fountain set to fuel gets fuel; the caller takes its fallback from FountainFallback"));
         }
 
         // ------------------------------------------------------------ monitor_opens_network_panel
@@ -282,10 +289,13 @@ static class BlindLane1
             long before = st.SourceTankDl;
             RM_FountainLoopMath.StepCycle(ref st, FountainDesign.TieredBowl, 1000, 1000, 1f, -10f, 0f, true);
             float supplyAfterFrozenCycle = (before - st.SourceTankDl) / 1000f;
-            var mode = RM_FountainLookMath.ResolveRenderMode(true, true, supplyAfterFrozenCycle, -10f, 0f);
-            Row("L1_FOUNTAIN_FROZEN_COMPOSITE", B, "info", true, 1,
-                "a frozen cycle draws " + (before - st.SourceTankDl) + " dL; fed that cycle's supply the look reads " + mode + " (FrozenIce only if the caller passes the supply it would have, not the frozen draw). Settle in lane 2 by reading Building_RM_Fountain's call of ResolveRenderMode; FAIL if a frozen fed fountain draws Dry.",
-                "UNSETTLED");
+            // lane 2 (after the fixes): settled by reading Building_RM_Fountain: the look reads LookSupplyRatio of the cycle.
+            float lookRatio = RM_FountainLoopMath.LookSupplyRatio(st.Frozen, before - st.SourceTankDl, Math.Min(1000L, before));
+            var mode = RM_FountainLookMath.ResolveRenderMode(true, true, lookRatio, -10f, 0f);
+            bool ok = mode == FountainRenderMode.FrozenIce && Lane1Data.FountainLookUsesLookSupplyRatio;
+            Row("L1_FOUNTAIN_FROZEN_COMPOSITE", B, "fixed", ok, 2,
+                "a frozen cycle draws " + (before - st.SourceTankDl) + " dL; the look as the caller feeds it reads " + mode + "; caller uses LookSupplyRatio: " + Lane1Data.FountainLookUsesLookSupplyRatio
+                + (ok ? "" : ". Would pass: a fed fountain at freezing reads FrozenIce"));
         }
 
         // ------------------------------------------------------------ rain_fills_open_moat_and_tank

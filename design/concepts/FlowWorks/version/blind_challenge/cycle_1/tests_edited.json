@@ -1,0 +1,54 @@
+{
+ "tests_edited": [
+  {
+   "path": "src/RimMandrake/FlowWorks/Source/SelfTest/RainCollectChecks.cs",
+   "why": "added RainCollect_full_tank_spills_not_banked: rain on a full tank spills, never banked",
+   "deciders": [
+    "T_RAIN_COLLECT_OFFLINE"
+   ],
+   "before": "b41f511a366b",
+   "after": "a1d121c4ca63",
+   "weakened": false
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/Source/SelfTest/WorksFootprintChecks.cs",
+   "why": "added WorksFootprint_settings_text_says_refurbished: no settings literal names the grade Repaired",
+   "deciders": [
+    "T_WORKS_FOOTPRINT_OFFLINE"
+   ],
+   "before": "08a7796c9cb0",
+   "after": "057de68c5ebc",
+   "weakened": false
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/Source/SelfTest/FountainLookChecks.cs",
+   "why": "added FountainLook_frozen_fed_fountain_reads_frozen: a frozen fed fountain reads FrozenIce through LookSupplyRatio",
+   "deciders": [
+    "T_FOUNTAIN_LOOK_OFFLINE"
+   ],
+   "before": "389d1fbeb364",
+   "after": "ce31a555e95d",
+   "weakened": false
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/Source/SelfTest/LiquidPickerChecks.cs",
+   "why": "added LiquidPicker_fountain_never_fed_unchosen_fuel (seed 1796584913, 4000 cases)",
+   "deciders": [
+    "T_LIQUID_PICKER_OFFLINE"
+   ],
+   "before": "c8c8a80eb4b1",
+   "after": "6bf0a45d4005",
+   "weakened": false
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/Source/SelfTest/ModNameChecks.cs",
+   "why": "stricter: SettingsCategory must hold exactly one return, the literal (comments stripped); no assertion weakened",
+   "deciders": [
+    "T_MOD_NAME_OFFLINE"
+   ],
+   "before": "e6f70aa694a8",
+   "after": "aa320e8d98ae",
+   "weakened": false
+  }
+ ]
+}

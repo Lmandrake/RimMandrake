@@ -124,6 +124,9 @@ def main():
             f.write(" public const int BuriedPipeWork = %d; public const int SurfacePipeWork = %d;\n" % (bp_work, up_work))
             f.write(" public const bool SwaleIsTerrain = %s; public const bool SwaleIsThing = %s; public const bool StillSignTextureExists = %s;\n" % (
                 str("RM_Swale" in terrains).lower(), str("RM_Swale" in things).lower(), str(tex).lower()))
+            fsrc = open(os.path.join(mod, "Source/Machinery/Building_RM_Fountain.cs"), encoding="utf-8").read()
+            f.write(" public const bool FountainUsesFountainFallback = %s; public const bool FountainLookUsesLookSupplyRatio = %s;\n" % (
+                str("RM_LiquidPickerMath.FountainFallback(" in fsrc).lower(), str("RM_FountainLoopMath.LookSupplyRatio(loopState.Frozen" in fsrc).lower()))
             f.write(" public static readonly string[] LiquidDefs = { %s };\n}\n" % ", ".join('"%s"' % x for x in liquids))
 
     B = ["works_on_approved_footprints"]
@@ -176,7 +179,11 @@ def main():
     row("L1_WORKS_REFURBISHED_NAME", B, "sweep", "PASS" if not hits else "FAIL", len(alld),
         ("no def label/description or Keyed string calls a grade Repaired" if not hits else "player text still says Repaired: " + " | ".join(hits[:8]))
         + ("; would pass: each reads Refurbished" if hits else ""))
-    row("L1_WORKS_REFURBISHED_CODE_STRINGS", B, "info", "INFO" if not cs_hits else "UNSETTLED", len(cs_hits),
+    # lane 2 (after the fixes): read each remaining literal. Proof readouts (Proof*/…Proof.cs), the kernel's own check word, and
+    # defName suffixes ("Repaired" in RM_LiquidWorksRuins' lookup of RM_<Works>_Repaired) are not player text.
+    NOT_PLAYER = re.compile(r"Proof\.cs:|WorksFootprintMath\.cs:|RM_LiquidWorksRuins\.cs:\d+ 'Repaired'|RM_LadderParity\.cs:")
+    cs_hits = [h for h in cs_hits if not NOT_PLAYER.search(h)]
+    row("L1_WORKS_REFURBISHED_CODE_STRINGS", B, "info", "PASS" if not cs_hits else "UNSETTLED", len(cs_hits),
         ("no C# string literal says repaired" if not cs_hits else
          "C# string literals that say 'repaired' (player-facing or not is undecided offline; settle by reading each in lane 2): " + " | ".join(cs_hits[:10])))
 

@@ -1,0 +1,80 @@
+{
+ "faults": [
+  {
+   "id": "RIMMANDRAKE_FIX_FLOWWORKS_RAIN_TANK_BANKS_SPILLED_RAIN",
+   "class": "Problem",
+   "bar": "rain_fills_open_moat_and_tank",
+   "criterion": "Heavy rain raises an open tank up to the last space before it spills",
+   "evidence": [
+    "lane1 L1_RAIN_TANK_NO_BANK FAIL: 19999 dL banked on 1 dL of room; one tick of rain into the emptied tank added 100 dL",
+    "Sheet/RM_MapComponent_Sheet.cs StepRainCollection keeps tankRainRemainder per tank across pulses",
+    "T_RAIN_COLLECT_OFFLINE green on the fault (no case filled a full tank twice)"
+   ],
+   "would_pass": "the remainder keeps only the fraction below 1 dL after a capped take",
+   "smallest_fix": "RM_RainCollectMath.FillTankUnits: remainderDl -= whole, not take",
+   "verdict_on_criterion": "fails",
+   "status": "FIXED 6609283735",
+   "against": "mod"
+  },
+  {
+   "id": "RIMMANDRAKE_RENAME_FLOWWORKS_SETTINGS_TIP_REPAIRED_REFURBISHED",
+   "class": "Problem",
+   "bar": "works_on_approved_footprints",
+   "criterion": "The restored grade reads Refurbished wherever the player sees its name",
+   "evidence": [
+    "lane1 L1_WORKS_REFURBISHED_NAME FAIL: RM_MachinerySettings.cs tooltip \"a kludged or repaired works can only be raised over its ruin\"",
+    "T_WORKS_FOOTPRINT_OFFLINE read def labels only"
+   ],
+   "would_pass": "the tooltip says refurbished",
+   "smallest_fix": "RM_MachinerySettings.cs: repaired -> refurbished",
+   "verdict_on_criterion": "fails",
+   "status": "FIXED 6609283735",
+   "against": "mod"
+  },
+  {
+   "id": "RIMMANDRAKE_FIX_FLOWWORKS_FROZEN_FED_FOUNTAIN_DRAWS_DRY",
+   "class": "Problem",
+   "bar": "fountain_liquid_reads_by_motion",
+   "criterion": "When its liquid freezes, the fountain shows snow, icicles on its lip and glazed water",
+   "evidence": [
+    "lane1 L1_FOUNTAIN_FROZEN_COMPOSITE UNSETTLED: a frozen cycle draws 0 and the look fed 0 reads Dry",
+    "Machinery/Building_RM_Fountain.cs TickRare stored lastSupplyRatio = drawn/1000 (0 when frozen); DrawAt returns on Dry before FrozenIce"
+   ],
+   "would_pass": "a fed fountain at freezing reads FrozenIce",
+   "smallest_fix": "lastSupplyRatio from RM_FountainLoopMath.LookSupplyRatio(frozen, drawn, fed)",
+   "verdict_on_criterion": "fails",
+   "status": "FIXED 6609283735",
+   "against": "mod"
+  },
+  {
+   "id": "RIMMANDRAKE_FIX_FLOWWORKS_UNSET_FOUNTAIN_DRAWS_FUEL",
+   "class": "Problem",
+   "bar": "set_liquid_per_tank_and_outlet",
+   "criterion": "A fountain is never fed a fuel that the player did not choose",
+   "evidence": [
+    "lane1 L1_PICKER_UNSET_FOUNTAIN UNSETTLED: an unset end gets the largest stock (chemfuel)",
+    "Machinery/Building_RM_Fountain.cs passed the largest stock of any liquid as the fallback; a new fountain is unset (\"Set liquid: any\")"
+   ],
+   "would_pass": "unset or picker off, a fountain falls back to the largest non-fuel stock or its own choice",
+   "smallest_fix": "RM_LiquidPickerMath.FountainFallback, called by Building_RM_Fountain",
+   "verdict_on_criterion": "fails",
+   "status": "FIXED 6609283735",
+   "against": "mod"
+  },
+  {
+   "id": "RIMMANDRAKE_REPAIR_FLOWWORKS_MODNAME_CHECK_EARLY_RETURN",
+   "class": "Problem",
+   "bar": "mod_named_earth_and_water",
+   "criterion": "The player finds the mod named \"FlowWorks: Earth & Water\" at the head of its Mod Settings",
+   "evidence": [
+    "planted PF_NAME_SETTINGS_EARLY_RETURN survived T_MOD_NAME_OFFLINE (lane2/planted_results.jsonl); lane 1 caught it",
+    "the check tested that the literal is present, not that it is returned"
+   ],
+   "would_pass": "the check requires the one return to be the literal",
+   "smallest_fix": "ModNameChecks.cs: one return, comments stripped from the raw body",
+   "verdict_on_criterion": "holds on the real build",
+   "status": "FIXED 4c5cbc825f",
+   "against": "check"
+  }
+ ]
+}

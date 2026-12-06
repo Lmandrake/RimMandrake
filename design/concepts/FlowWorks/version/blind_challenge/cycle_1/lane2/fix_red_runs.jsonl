@@ -1,0 +1,5 @@
+{"label": "red", "on": "9e4803e877", "cmd": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only RainCollect_full_tank*", "rc": 1, "line": "FAIL  RainCollect_full_tank_spills_not_banked"}
+{"label": "red", "on": "9e4803e877", "cmd": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only WorksFootprint_settings*", "rc": 1, "line": "FAIL  WorksFootprint_settings_text_says_refurbished"}
+{"label": "red", "on": "9e4803e877", "cmd": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only FountainLook_frozen*", "rc": 1, "line": "FAIL  FountainLook_frozen_fed_fountain_reads_frozen"}
+{"label": "red", "on": "9e4803e877", "cmd": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only LiquidPicker_fountain*", "rc": 1, "line": "FAIL  LiquidPicker_fountain_never_fed_unchosen_fuel"}
+{"label": "red", "on": "9e4803e877", "cmd": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only ModName*", "rc": 1, "line": "FAIL  ModName_settings_category_reads_earth_and_water"}

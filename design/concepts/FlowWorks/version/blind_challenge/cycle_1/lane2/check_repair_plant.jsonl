@@ -1,0 +1,3 @@
+{"baseline": {"T_MOD_NAME_OFFLINE": {"fails": []}, "lane1": {"fails": []}}}
+{"fault": "PF_NAME_SETTINGS_EARLY_RETURN", "file": "src/RimMandrake/FlowWorks/Source/RimMandrakeFlowWorksMod.cs", "bars": ["mod_named_earth_and_water"], "suites": {"T_MOD_NAME_OFFLINE": {"rc": 1, "new_fails": ["FAIL  ModName_settings_category_reads_earth_and_water"], "caught": true}, "lane1": {"rc": 1, "new_fails": ["L1_NAME_DLL_FROM_SOURCE", "L1_NAME_SETTINGS_TITLE"], "caught": true}}, "caught": true, "caught_by_decider": true}
+{"tree_clean_after": true}

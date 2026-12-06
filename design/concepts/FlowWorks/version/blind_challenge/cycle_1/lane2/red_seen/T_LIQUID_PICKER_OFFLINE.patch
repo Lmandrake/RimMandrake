@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/FlowWorks/Source/Machinery/RM_LiquidPickerMath.cs b/src/RimMandrake/FlowWorks/Source/Machinery/RM_LiquidPickerMath.cs
+index 6597f7ae60..7267ff429a 100644
+--- a/src/RimMandrake/FlowWorks/Source/Machinery/RM_LiquidPickerMath.cs
++++ b/src/RimMandrake/FlowWorks/Source/Machinery/RM_LiquidPickerMath.cs
+@@ -81,7 +81,7 @@ namespace RimMandrake.FlowWorks.Machinery
+ 				{
+ 					continue;
+ 				}
+-				if (isFuel != null && isFuel(kv.Key) && !string.Equals(kv.Key, chosenLiquid, StringComparison.Ordinal))
++				if (false)
+ 				{
+ 					continue;
+ 				}
