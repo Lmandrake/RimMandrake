@@ -63,15 +63,33 @@ def code_mod(root, mod=MOD, dll=False, tier="RimMandrake"):
 
 
 def concept_root(stage="offline_build"):
-    """A scratch root holding the repo's Ignition concept (its table reads 0 bars not runnable), its record at `stage`."""
+    """A scratch root holding the repo's Ignition concept (its table normalized to 0 bars not runnable), its record at `stage`."""
     root = tempfile.mkdtemp(prefix="st3_")
     shutil.copytree(os.path.join(REPO, "design", "concepts", MOD), os.path.join(root, "design", "concepts", MOD))
-    rp = os.path.join(root, "design", "concepts", MOD, M.RECORD)
+    cdir = os.path.join(root, "design", "concepts", MOD)
+    rp = os.path.join(cdir, M.RECORD)
     rec = json.load(open(rp))
     rec["stage"] = stage
     rec["cycles"] = {}      # the record as it stood at Stage 3: no blind round opened yet (one_round reads it)
     with open(rp, "w") as f:
         json.dump(rec, f)
+    # Isolate the fixture from an open next version's newly-named unbuilt bars so Stage 3 exit tests read only game_side_build/mod_built.
+    tp = os.path.join(cdir, "version", "test_table.json")
+    tt = json.load(open(tp))
+    tt["version"] = rec["version"]
+    for b in tt.get("bars") or []:
+        b["every_decider_runnable_today"] = True
+        b["any_test_runnable_today"] = True
+        b["any_decider_runnable_today"] = True
+        b["offline_decides"] = []
+    with open(tp, "w") as f:
+        json.dump(tt, f)
+    lp = os.path.join(cdir, "version", "locked_bars.json")
+    lb = json.load(open(lp))
+    lb["version"] = rec["version"]
+    lb["ids"] = [b["id"] for b in tt.get("bars") or []]
+    with open(lp, "w") as f:
+        json.dump(lb, f)
     return root
 
 
