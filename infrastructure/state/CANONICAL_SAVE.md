@@ -70,9 +70,17 @@ in `Saves/_cleanup_archive_2026-09-14/` (measured 2026-10-15), never loaded as c
 
 ## Which save is current — the repaint, 2026-11-26
 
-**Current world save: `Saves\ASHKARR_DEV_START_2026-10-21_REPAINT.rws`** (13,496,611 bytes, sha256 `bf6040b7382a52f4…`,
-written 2026-11-26 22:25 PST on ArchBig; repo copy `world/ASHKARR_DEV_START_2026-10-21_REPAINT.rws`, byte-identical).
-It is R3 (sha256 `0a4f2eee6338ad34…`, unchanged, still guarded) with its biome layer re-stamped by
+**Current world save: `Saves\ASHKARR_DEV_START_2026-10-21_REPAINT.rws`** (13,496,280 bytes, sha256 `b0c4267321fc42c3…`,
+written 2026-12-05 22:45 PST on ArchBig; repo copy `world/ASHKARR_DEV_START_2026-10-21_REPAINT.rws`, byte-identical).
+On 2026-12-05 the one empty `<li Class="VREArchon.GameComponent_TranscendentPawns">` game component (9 lines, 331 bytes;
+empty `innerList` and `listOfPawnsThatDied`) was stripped offline, on the Conductor's decision on
+`RIMMANDRAKE_REPAIR_THREE_CONTENT_REDS_WITHOUT_WRECKED_MACHINES`. Nothing else changed: the new file is the old file less
+those bytes. `selftest_vre_xeno_mods_retired.py` reads PASS on ArchBig's Saves (red before). One load of a copy under a test
+name on ArchBig's 17-mod RimWorld 1.7 list reached Playing with 0 lines that name VREArchon; the unstripped backup, loaded
+the same way, logged `Could not find class VREArchon.GameComponent_TranscendentPawns`. Logs:
+`D:\ClaudeWork\scratch\strip_vrearchon_load_2026-12-05\Player.load3.log` and `Player.control.log`. The file before it,
+13,496,611 bytes, sha256 `bf6040b7382a52f4…`, written 2026-11-26 22:25 PST, is `…REPAINT.rws.bak-pre-drop-VREArchon-component-2026-12-05`
+beside it and in `D:\ClaudeWork\backups\saves_pre_drop_vrearchon_2026-12-05\`. That one is R3 (sha256 `0a4f2eee6338ad34…`, unchanged, still guarded) with its biome layer re-stamped by
 `src/RimMandrake/Utils/remake/repaint_stamp.py --apply` from `world/repaint_2026-10-21/tiles_biome.csv`: the 1,853 tiles of
 `RM_Wasteland` now read `RM_Wastes` and the 1,506 tiles of `RM_NightsideIce` read `RM_SleepingIce` (in R3 those 3,359 tiles
 held two hashes that no current def has). The Scald's 312 tiles took the ruled temperature
@@ -86,7 +94,8 @@ reference" lines (R3: 7) and 0 abstract-class errors (R3: 11). The first excepti
 `Could not do PostLoadInit on RimWorld.RitualOutcomeEffectWorker_FromQuality` (R3 has the same 2 lines).
 The save took what any save on today's mods takes: renamed components (`RimMandrake.Wasteland.*` -> `RimMandrake.Wastes.*`,
 `NightsideIce` -> `SleepingIce`), `RM_Thirst` on 20 pawns, aliased defs (`RSW_Ikee` -> `RM_Ikee`), filter rows of defs that no
-longer load dropped, and the empty `VREArchon.GameComponent_TranscendentPawns` back (VRE Archon is on R3's 325 list).
+longer load dropped, and the empty `VREArchon.GameComponent_TranscendentPawns` back (VRE Archon is on R3's 325 list;
+stripped again 2026-12-05, above).
 The VEE world layers (14,413 mutators, 805 landmarks) are unchanged: `VEE_WORLD_RENAME_ONE_STAMP_AT_END` owns them.
 
 ## Which save was current — measured 2026-10-24, R3

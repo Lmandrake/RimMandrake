@@ -50798,15 +50798,6 @@ AAAAAA==
 					<values />
 				</rmLastMocked>
 			</li>
-			<li Class="VREArchon.GameComponent_TranscendentPawns">
-				<innerContainer Class="Verse.ThingOwner`1[Verse.Thing]">
-					<innerList />
-				</innerContainer>
-				<tickInterval>1800000</tickInterval>
-				<tickCounter>1</tickCounter>
-				<deadPawnsTickCounter>1</deadPawnsTickCounter>
-				<listOfPawnsThatDied />
-			</li>
 			<li Class="ItemControl.RimControlMaintenance">
 				<rimControlTrapRestores />
 			</li>
