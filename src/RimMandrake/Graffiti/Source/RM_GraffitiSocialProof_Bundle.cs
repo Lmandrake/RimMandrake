@@ -98,9 +98,49 @@ namespace RimMandrake.Graffiti
         {
             Pawn p = Named(args);
             if (p == null) return "error=no such pawn";
-            Job j = new JobGiver_AnswerMark().TryIssueJobPackage(p, default(JobIssueParams)).Job;
+            // Each gate the giver reads, read BEFORE it runs (the giver postpones the grudge it looked at): sc_fight_giver's free subject got
+            // 'job none' with its grudge alive and its mark standing (visit 1 on ArchBig, 2026-12-06), and no reading named the gate.
+            // and the pawn's running job: undrafting a pawn runs its think tree at once, so the giver may already have handed out its job
+            // (and postponed the grudge) before this read (visit 1 on ArchBig, 2026-12-06: gNotBeforeIn 2500 at the read)
+            string gates = GiverGates(p) + " cur " + (p.CurJobDef?.defName ?? "none") + " curTarget " + (p.CurJob?.targetA.Thing?.LabelShort ?? "-")
+                + " curMark " + (p.CurJob?.targetB.Thing?.def.defName ?? "-");
+            // The giver is asked with the pawn's grudge DUE: undrafting a pawn runs its think tree at once, and that run postponed the grudge
+            // by AnswerRetryTicks (always, job or none), so a second ask read the retry wait, not the giver's rule. The grudge's notBefore is
+            // put back after the call: the probe leaves the game as it found it.
+            RM_Grudge due = GrudgeFor(p);
+            int oldNotBefore = due?.notBefore ?? 0;
+            if (due != null && due.notBefore > Find.TickManager.TicksGame) due.notBefore = Find.TickManager.TicksGame;
+            Job j;
+            try { j = new JobGiver_AnswerMark().TryIssueJobPackage(p, default(JobIssueParams)).Job; }
+            finally { if (due != null) due.notBefore = oldNotBefore; }
             return "GIVE " + args + " job " + (j?.def.defName ?? "none") + " target " + (j == null ? "-" : j.targetA.Thing?.LabelShort ?? j.targetA.Cell.ToString())
-                + " mark " + (j?.targetB.Thing?.def.defName ?? "-") + " drafted " + p.Drafted + " area " + (p.playerSettings?.AreaRestrictionInPawnCurrentMap?.Label ?? "-");
+                + " mark " + (j?.targetB.Thing?.def.defName ?? "-") + " drafted " + p.Drafted + " area " + (p.playerSettings?.AreaRestrictionInPawnCurrentMap?.Label ?? "-")
+                + " | " + gates;
+        }
+
+        /// <summary>The answer giver's gates for this pawn's newest grudge, read without acting: "gGrudge none" or its answer, against,
+        /// ticks to notBefore and to until, the mark and the painter spawned; gHungry, gTired, gEnemies, gDist, gReach.</summary>
+        private static List<RM_Grudge> Grudges(Pawn p)
+        {
+            var comp = MapComponent_GraffitiSocial.For(p.Map);
+            return comp == null ? null : HarmonyLib.AccessTools.Field(typeof(MapComponent_GraffitiSocial), "grudges").GetValue(comp) as List<RM_Grudge>;
+        }
+
+        private static RM_Grudge GrudgeFor(Pawn p) => Grudges(p)?.LastOrDefault(x => x.pawn == p);
+
+        private static string GiverGates(Pawn p)
+        {
+            var list = Grudges(p);
+            RM_Grudge g = GrudgeFor(p);
+            int now = Find.TickManager.TicksGame;
+            bool hungry = p.needs?.food != null && p.needs.food.CurCategory >= HungerCategory.Hungry;
+            bool tired = p.needs?.rest != null && p.needs.rest.CurCategory >= RestCategory.Tired;
+            bool enemies = PawnUtility.EnemiesAreNearby(p, 9, passDoors: true);
+            if (g == null) return "gGrudge none gHungry " + hungry + " gTired " + tired + " gEnemies " + enemies + " gCount " + (list?.Count ?? -1);
+            IntVec3 target = g.answer == RM_Answer.Confront && g.against != null ? g.against.Position : (g.mark != null && g.mark.Spawned ? g.mark.Position : p.Position);
+            return "gGrudge " + g.answer + " gAgainst " + (g.against?.LabelShort ?? "-") + " gNotBeforeIn " + (g.notBefore - now) + " gUntilIn " + (g.until - now)
+                + " gMarkSpawned " + (g.mark?.Spawned ?? false) + " gAgainstSpawned " + (g.against?.Spawned ?? false) + " gHungry " + hungry + " gTired " + tired
+                + " gEnemies " + enemies + " gDist " + target.DistanceTo(p.Position).ToString("0") + " gReach " + (g.against != null && p.CanReach(g.against, PathEndMode.Touch, Danger.Some));
         }
 
         /// <summary>"skip" or "on": the answer giver's allowed-area read off (sc_fight_giver's control) or on, a test probe only.</summary>

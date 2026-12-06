@@ -266,13 +266,16 @@ def scene_marks_survive_reload(t):
     rows, faction, rec = {}, None, {}
     with t.component("site_ready_marks_survive_reload"):
         _need_pressure("the pressure record across a reload")
-        faction, tags, _ = _held_exit(t, "site_ready_marks_survive_reload", n=3)
+        # the colony's own wall and mark first, the held exit last: _prep_site clears a 40-cell square, and run after the exit it took
+        # the room's tagged walls and their marks with it (visit 1 on ArchBig, 2026-12-06: the record read standing 0 with 1 mark left)
+        _site_start(t)
         _prep_site(t, 40)
         _wall_run(t, x - 8, z - 20, 17)
         t.bridge_call("jawa/map_commit")
         _recruit(t, "GrfKeep", PLAIN, 10)
         _no_cleaning(t)
         _order_mark(t, "GrfKeep", PLAIN_ORDER_DEF, "", x, z - 21)
+        faction, tags, _ = _held_exit(t, "site_ready_marks_survive_reload", n=3, clean_site=False)   # GrfKeep's mark stays
         if t._guard():
             _prefresh(t)
             rec = _pread(t, faction)

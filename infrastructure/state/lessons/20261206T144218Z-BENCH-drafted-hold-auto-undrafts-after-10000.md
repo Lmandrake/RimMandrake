@@ -1,0 +1,3 @@
+A drafted pawn that only waits is undrafted by vanilla AutoUndrafter after 10000 ticks with no threat (AutoUndrafter.UndraftDelay). A live scene that holds viewers or bystanders drafted through a longer wait, or through a clock jump, loses every hold: they walk off, read and act. Graffiti visit 1 lost hours to it (held pawns off their spots, a walled viewer reading marks across the map, held colonists painting). Re-draft held pawns at least every 5000 ticks and right after a time jump (Graffiti validation.py _keep_holds); Cauldron met the same trap.
+item: RIMMANDRAKE_DRIVE_GRAFFITI_IN_GAME_ACCEPTANCE_VISIT_ONE
+home: skills/live-debugging-proof-harness

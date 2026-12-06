@@ -215,6 +215,57 @@ def _all_colonists(t):
     return [p for p in ((r or {}).get("pawns") or []) if p.get("id")]
 
 
+HOLD_REFRESH_TICKS = 5000      # under vanilla AutoUndrafter's UndraftDelay (10000): a drafted pawn waiting that long undrafts itself
+
+
+def _keep_holds(t):
+    """Keep every pawn the scene drafted drafted. Vanilla's AutoUndrafter undrafts a drafted pawn after 10000 ticks of waiting with no threat
+    (AutoUndrafter.ShouldAutoUndraft), so every 'held' pawn of a long scene went free: held viewers walked off their spots, a walled viewer
+    left its room and read marks all over the map, held colonists painted again (visit 1 on ArchBig, 2026-12-06; Cauldron met the same
+    trap, its validation.py: 'auto-undrafted by vanilla AutoUndrafter after 10000 ticks'). This wraps the scene context's bridge_call (to
+    note each jawa/set_draft) and wait_ticks (to wait in chunks and re-draft every pawn the scene holds before HOLD_REFRESH_TICKS of waiting
+    pile up: a re-draft calls Notify_Drafted, which restarts the clock). Installed once per context by _site_start; _refresh_holds after a
+    clock jump."""
+    if getattr(t, "_grf_holds", None) is not None:
+        return
+    t._grf_holds, t._grf_since = {}, 0
+    raw_call, raw_wait = t.bridge_call, t.wait_ticks
+
+    def bridge_call(tool, **q):
+        r = raw_call(tool, **q)
+        if tool == "jawa/set_draft" and q.get("pawnId"):
+            t._grf_holds[q["pawnId"]] = bool(q.get("drafted"))
+        elif tool == "jawa/pawn_force_incapacitate" and q.get("pawn"):
+            t._grf_holds.pop(q["pawn"], None)
+        return r
+
+    def wait_ticks(n, *a, **k):
+        left, out = int(n or 0), None
+        while left > 0 and t._guard():
+            if t._grf_since + min(left, HOLD_REFRESH_TICKS) >= HOLD_REFRESH_TICKS:
+                _refresh_holds(t)
+            step = min(left, HOLD_REFRESH_TICKS)
+            out = raw_wait(step, *a, **k)
+            left -= step
+            t._grf_since += step
+        return out
+
+    t._grf_raw_call = raw_call
+    t.bridge_call, t.wait_ticks = bridge_call, wait_ticks
+
+
+def _refresh_holds(t):
+    """Re-draft every pawn the scene holds drafted (undraft, draft again at once: no tick passes), restarting AutoUndrafter's clock."""
+    raw = getattr(t, "_grf_raw_call", None)
+    if raw is None:
+        return
+    for pid, drafted in list(t._grf_holds.items()):
+        if drafted:
+            raw("jawa/set_draft", pawnId=pid, drafted=False)
+            raw("jawa/set_draft", pawnId=pid, drafted=True)
+    t._grf_since = 0
+
+
 def _hold_free_painters(t, keep=()):
     """Draft every spawned colonist (player, humanlike) not named in `keep` (names or thing ids): a drafted pawn takes no joy job and no
     idle job, so it paints nothing of its own (JoyGiver_PaintGraffiti, JobGiver_IdleTag). The scenes' controls read a wall that only the
@@ -502,9 +553,18 @@ def _claim_stage(t, settle=300):
     return stages[0] if stages else None
 
 
-def _site_start(t):
+def _site_start(t, clean=True):
     """Every scene's shared start: Graffiti loaded (RM_GraffitiProof.Loaded), the site preflight clean (northstar_site.preflight), and
-    socialEnabled at its shipped true."""
+    socialEnabled at its shipped true. clean: every mark on the map taken off first, so a scene reads only the marks it made or let be made:
+    the quicktest's colonists joy-paint from the map's first tick, and their marks were read by later scenes' viewers (visit 1 on ArchBig,
+    2026-12-06: a control walker's UglyMark, a reread walker's opinions of people the scene never named)."""
+    _keep_holds(t)
+    if clean and t._guard():
+        whole = _whole_map(t)
+        t.bridge_call("jawa/destroy_batch", rects=whole, categories="Filth")
+        left = _all_marks(t, whole)
+        if left:
+            raise ExpectationFailed("SITE: %d mark(s) still stand after the clean slate: %s" % (len(left), sorted(left)[:5]))
     import importlib.util          # Graffiti's own northstar_site.py, by path: a bare import can find Pyrelands' (modcheck/biome_site.py:66)
     spec = importlib.util.spec_from_file_location("graffiti_northstar_site", os.path.join(_HERE, "northstar_site.py"))
     northstar_site = importlib.util.module_from_spec(spec)
@@ -524,13 +584,31 @@ def _site_start(t):
                                 "(the site's social pair is %s's to check)" % ((r or {}).get("value"), SITE_SETTINGS_ITEM))
 
 
-def _held_exit(t, comp, n=3, twin=False):
+HOME_MARGIN = 30          # cells of Home painted each way from the map centre, where the proof site and its walls stand
+
+
+def _home_around_site(t):
+    """Paint the Home area over the map centre's square, HOME_MARGIN cells each way: the proof site (RM_GraffitiProof's 20x12 room at the
+    map centre) paints Home only on its own rectangle and the band south of it, so an exit tag on the outer face of a side wall stood
+    outside Home and the mod rightly did not count it (EnemyMarks counts marks inside Home: visit 1 on ArchBig, 2026-12-06, the claim and
+    the pressure read 0 with a raid mark standing, three chains). A real colony's walls stand in Home: vanilla paints Home around what the
+    player builds (AutoHomeAreaMaker), which the probe's spawned walls never call."""
+    r = t.bridge_call("jawa/map_info") or {}
+    sx, sz = int(r.get("sizeX") or 250), int(r.get("sizeZ") or 250)
+    x0, z0 = max(0, sx // 2 - HOME_MARGIN), max(0, sz // 2 - HOME_MARGIN)
+    w = t.bridge_call("jawa/paint_area", area="home", ops="%d,%d,%d,%d" % (x0, z0, 2 * HOME_MARGIN, 2 * HOME_MARGIN), value=True) or {}
+    if t._guard() and not w.get("success", False):
+        raise ExpectationFailed("SITE: jawa/paint_area home refused: %r" % (w,))
+
+
+def _held_exit(t, comp, n=3, twin=False, clean_site=True):
     """The no-raid start of the after-the-raid scenes: _site_start, then RM_GraffitiProof.HeldExit: n hostile pawns of one enemy faction
     held outside the site's closed room are given their lord's leaving toil at once (no raid is sent, nobody fights), so the mod's exit
     tagger tags as a raid's leaving would. -> (faction name, {id: mark} of the exit tags, {"lines": {verb: probe line}} plus the twin's
     fields: line, x, z). With twin, the first pawn also paints its tag's def under the room's roof at the same tick."""
-    _site_start(t)
+    _site_start(t, clean=clean_site)
     rect = _whole_map(t)
+    _home_around_site(t)
     before = _all_marks(t, rect)
     text, _ = _static(t, PROOF, "HeldExit", "%d%s" % (n, "/twin" if twin else ""))
     if not t._guard():
@@ -563,10 +641,11 @@ def _scrub_one(t, mid, m, seen_jobs, budget=6000, step=500):
     while waited < budget and t._guard():
         t.wait_ticks(step)
         waited += step
-        for p in _all_colonists(t):
-            g = t.bridge_call("jawa/pawn_get", pawn=p["id"])
-            if SCRUB_JOB in str(g):
-                seen_jobs.add(p["id"])
+        # each free colonist's running job off RM_GraffitiStage.Who: jawa/pawn_get reports no job at all, so its text never held the
+        # scrub job and the scene read 'no colonist was seen' while the marks went (visit 1 on ArchBig, 2026-12-06, three runs)
+        for nick, row in _who(t).items():
+            if row.get("job") == SCRUB_JOB:
+                seen_jobs.add(nick)
         if mid not in _all_marks(t, rect):
             return waited
     raise ExpectationFailed("mark %s (%s at %d,%d) still stands %d ticks after its Scrub designation" % (mid, m["def"], m["x"], m["z"], budget))
@@ -583,6 +662,7 @@ def _age_by(t, days, why):
     r = t.bridge_call("jawa/time_set_ticks", ticks=int(now) + int(days * 60000), timeException=True, why=why)
     if not (r or {}).get("success", False):
         raise ExpectationFailed("jawa/time_set_ticks refused: %r" % (r,))
+    _refresh_holds(t)                        # the jump is days of 'waiting' to AutoUndrafter: every held pawn would go free at once
     t.wait_ticks(2500)
 
 
@@ -1062,7 +1142,13 @@ def _stage_pick(t, acc, want, painter, traits, art, cells, tag, friend=None, bud
         if friend:
             _static(t, SOCIAL_PROOF, "Befriend", "%s/%s" % (friend, nick))
         _hold_at(t, nick, cx, cz - 3, ticks=300)
-        mid, m = _order_mark(t, painter, MOCKERY_DEF, nick, cx, cz)
+        # the painter is let go only for the order and held after it: its own joy painting went over a staged mockery, and a grudge about
+        # a mark that is gone is dropped (GraffitiSocial.GrudgeOf; visit 1 on ArchBig, 2026-12-06: fight_giver's free subject got nothing)
+        t.bridge_call("jawa/set_draft", pawnId=painter, drafted=False)
+        try:
+            mid, m = _order_mark(t, painter, MOCKERY_DEF, nick, cx, cz)
+        finally:
+            t.bridge_call("jawa/set_draft", pawnId=painter, drafted=True)
         pick, waited = None, 0
         while waited < budget and t._guard():
             t.wait_ticks(250)

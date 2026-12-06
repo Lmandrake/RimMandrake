@@ -16,6 +16,7 @@ from modcheck import Suite  # noqa: E402
 from validation import (  # noqa: E402
     _hold_free_painters,
     _id_of,
+    _mark_line,
     _order_walk,
     ART_DEF,
     ExpectationFailed,
@@ -395,6 +396,9 @@ def wall_closeup(t):
             t._current.detail = "%s; %s; %s; %s" % (setup, read, said[0], pick)
 
 
+URGE_TRIES = 5            # casts of a hand with a paint urge (a rolled temperament; one with none is no opportunity)
+
+
 @suite.chain("scene_own_fun")
 def scene_own_fun(t):
     """sc_own_fun (own_fun, inv_joy_and_idle_tag): a colonist low on joy picks the paint joy job, its joy rises and it gets the maker's
@@ -417,8 +421,14 @@ def scene_own_fun(t):
         _wall_run(t, x - 6, z + 1, 13)
         t.bridge_call("jawa/map_commit")                 # fixture write (walls/terrain), never marks
         for nick in (fun, idle):
-            _cast(t, "Recruit", "%s//8" % nick)
-            _settle_painter(t, nick)
+            # a recruit's temperament is rolled, and one with no paint urge can never paint (visit 1 on ArchBig, 2026-12-06: urge 0.00):
+            # that hand is no opportunity, so it is cast again, up to URGE_TRIES times
+            for _ in range(URGE_TRIES):
+                _cast(t, "Recruit", "%s//8" % nick)
+                _settle_painter(t, nick)
+                if not t._guard() or _temper(t, nick).get("urge") not in (None, "0.00"):
+                    break
+                t.bridge_call("jawa/pawn_force_incapacitate", pawn=_id_of(t, nick), action="vanish")
         _no_cleaning(t)
         who = joys(0.2, 0.9)
         if t._guard():
@@ -558,6 +568,7 @@ def scene_spree_corridor(t):
     beauty = {}
     with t.component("site_ready_spree_corridor"):
         _site_start(t)
+        _hold_free_painters(t)
         _prep_site(t, 40)
         rect, ctl = _corridor(t, x0, zc), _corridor(t, x0, zk)
         t.bridge_call("jawa/map_commit")
@@ -569,8 +580,8 @@ def scene_spree_corridor(t):
         _hold_at(t, "GrfRun", x0, zc, ticks=0)
         for nick in ("GrfAce", "GrfWalkC", "GrfWalkK"):
             _hold_at(t, nick, x0 - 4, z, ticks=0)
-        # every other colonist too: the quicktest's own colonists joy-painted the control corridor (visit 1 on ArchBig, 2026-12-06: three
-        # marks there where only the piece was ordered); the spree painter is let go for its spree below
+        # every other colonist too (again: the cast is recruited free): the quicktest's own colonists joy-painted the control corridor
+        # (visit 1 on ArchBig, 2026-12-06: three marks there where only the piece was ordered); the spree painter is let go for its spree
         _hold_free_painters(t)
         t.wait_ticks(900)
         if t._guard():
@@ -608,7 +619,10 @@ def scene_spree_corridor(t):
     with t.component("skilled_piece_raises_beauty", shows=["art_skill_goes_into_the_art", "mark_ugliness_is_visible"]):
         if t._guard():
             taken = {(m["x"], m["z"]) for m in _marks_in(t, rect)}
-            free = sorted(((cx, zc) for cx in range(x0 + 2, x0 + CORRIDOR_LEN - 2) if (cx, zc) not in taken), key=lambda c: abs(c[0] - (x0 + 10)))
+            # clear of every spree mark by more than 2 cells: the job measures its bare room first (JobDriver_PaintGraffiti, BareRoom) and
+            # paints nothing where a neighbour leaves no room (visit 1 on ArchBig, 2026-12-06: no mark at a cell beside a spree mark)
+            free = sorted(((cx, zc) for cx in range(x0 + 2, x0 + CORRIDOR_LEN - 2) if all(abs(cx - tx) > 2 for tx, _ in taken)),
+                          key=lambda c: abs(c[0] - (x0 + 10)))
             if not free:
                 raise ExpectationFailed("SITE: no free mid-corridor cell for the skilled piece")
             got = _skilled_piece(t, "GrfAce", free[0])
@@ -641,7 +655,12 @@ def scene_spree_corridor(t):
             marks = _marks_in(t, ctl)
             th = walk("GrfWalkK", zk)
             if not got or len(marks) != 1 or not beauty["ctl_piece"] > beauty["ctl_bare"]:
-                raise ExpectationFailed("control corridor: piece %s, %d mark(s), beauty %s -> %s" % (got, len(marks), beauty["ctl_bare"], beauty["ctl_piece"]))
+                # read once more after the walk (the room's stats are recomputed when marked dirty, not on the piece's tick), with the
+                # piece's own line, before the control fails (visit 1 on ArchBig, 2026-12-06: beauty -0.67 -> -0.67 with the piece standing)
+                again = _room_beauty(t, (x0 + 10, zk))
+                raise ExpectationFailed("control corridor: piece %s, %d mark(s), beauty %s -> %s (after the walk %s); piece line %s"
+                                        % (got, len(marks), beauty["ctl_bare"], beauty["ctl_piece"], again,
+                                           _mark_line(t, (got[1]["x"], got[1]["z"])) if got else None))
             if any(v < 0 for v in th.values()) or not th:
                 raise ExpectationFailed("control corridor's walker holds %s: want only positive mark thoughts" % th)
             t._current.detail = "1 mark %s; beauty %s -> %s; walker %s" % (marks[0]["def"], beauty["ctl_bare"], beauty["ctl_piece"], th)

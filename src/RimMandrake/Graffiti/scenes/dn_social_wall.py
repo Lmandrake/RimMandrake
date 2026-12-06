@@ -67,6 +67,8 @@ from validation import (  # noqa: E402
     _static,
     _story,
     _temper,
+    _trace_lines,
+    _pos_of,
     _wall_run,
     _walls,
     _whole_map,
@@ -229,7 +231,11 @@ def scene_tribute_memorial(t):
         ordered = False
         if t._guard() and tribute is None:
             ordered = True
-            _order_mark(t, partner, TRIBUTE_DEF, beloved, x, z)
+            # at a cell with no mark within 2: an order goes over what stands, and the beloved's first read at (x, z) was then the
+            # mourner's ThrowUp_Wide under the tribute (visit 1 on ArchBig, 2026-12-06)
+            taken = [(m["x"], m["z"]) for m in _all_marks(t, "%d,%d,25,1" % (x - 12, z)).values()]
+            cell = next(((cx, z) for cx in sorted(range(x - 10, x + 11), key=lambda c: abs(c - x)) if all(abs(cx - tx) > 2 for tx, _ in taken)), (x, z))
+            _order_mark(t, partner, TRIBUTE_DEF, beloved, *cell)
             _story(t, acc)
             tribute = next((l for l in acc if (" %s painted Tribute@" % partner) in l), None)
         if t._guard():
@@ -254,14 +260,17 @@ def scene_tribute_memorial(t):
             for _ in range(8):
                 t.wait_ticks(250)
                 _, per, _ = _story(t, acc)
-            rb, rr = _reads(acc, beloved, cell), _reads(acc, rival, cell)
+            # the reads of the tribute itself: another mark may have stood at that cell before it (an order goes over it)
+            rb = [r for r in _reads(acc, beloved, cell) if r[0] == "Tribute"]
+            rr = [r for r in _reads(acc, rival, cell) if r[0] == "Tribute"]
             warm = [x for x in _graffiti_thoughts(t, beloved) if x.get("def") == "RM_Graffiti_Honored"]
             sour = [ln for ln in per.get(rival, []) if ln.startswith("  opinion of %s -" % partner)]
             jealous = [x for x in _graffiti_thoughts(t, rival) if x.get("def") == "RM_Graffiti_JealousOfWall"]
             if not rb or rb[0][4] != "Honored" or not warm:
                 raise ExpectationFailed("%s read the tribute as %s, Honored %s" % (beloved, rb, warm))
             if not rr or rr[0][4] not in ("Scoffs", "Jealous") or not (sour or jealous):
-                raise ExpectationFailed("%s (hates %s) read the tribute as %s; opinion lines %s, jealous %s" % (rival, beloved, rr, per.get(rival), jealous))
+                raise ExpectationFailed("%s (hates %s) read the tribute as %s; opinion lines %s, jealous %s; %s at %s, tribute at %s, temper %s"
+                                        % (rival, beloved, rr, per.get(rival), jealous, rival, _pos_of(t, rival), cell, _temper(t, rival)))
             t._current.detail = "%s Honored %+.1f; %s %s %s" % (beloved, float(warm[0].get("moodOffset") or 0), rival, rr[0][4], (sour or jealous)[0])
 
     with t.component("control_no_dead_friend_no_memorial"):
@@ -271,10 +280,15 @@ def scene_tribute_memorial(t):
             # memorial is chosen. 30000 ticks of low joy gave GrfNoGrief no paint job at all (visit 1 on ArchBig, 2026-12-06), so the old
             # wait ruled nothing out. CONTROL_PICKS forced jobs, each at a free cell of the wall's south face; none may be a memorial.
             from validation import PAINT_JOB
-            taken = {(m["x"], m["z"]) for m in _all_marks(t, "%d,%d,25,1" % (x - 12, z)).values()}
-            cells = [(cx, z) for cx in range(x + 11, x - 12, -3) if all(abs(cx - tx) > 2 for tx, _ in taken)][:CONTROL_PICKS]
+            # a wall of the control's own, bare: the scene's wall is full of the cast's marks by now (visit 1 on ArchBig, 2026-12-06: no
+            # cell on it clear by 3 of every mark); its south face's floor row, the picks 5 cells apart
+            cz = z - 10
+            _wall_run(t, x - 10, cz, 21)
+            t.bridge_call("jawa/map_commit")
+            taken = {(m["x"], m["z"]) for m in _all_marks(t, "%d,%d,21,1" % (x - 10, cz - 1)).values()}
+            cells = [(cx, cz - 1) for cx in range(x - 8, x + 9, 5) if all(abs(cx - tx) > 2 for tx, _ in taken)][:CONTROL_PICKS]
             if len(cells) < CONTROL_PICKS:
-                raise ExpectationFailed("SITE: %d free cells on the wall for the control's picks (marks at %s)" % (len(cells), sorted(taken)))
+                raise ExpectationFailed("SITE: %d free cells on the control's wall for its picks (marks at %s)" % (len(cells), sorted(taken)))
             painted = []
             for cell in cells:
                 before = _all_marks(t, "%d,%d,1,1" % cell)
@@ -341,6 +355,9 @@ def scene_answer_wall(t):
             if t._guard() and want in picked:
                 nick, mid, m = picked[want]
                 cell = (m["x"], m["z"])
+                if want == "Confront":
+                    # _stage_pick holds the painter drafted between its orders; a confrontation is a fight between two free pawns
+                    t.bridge_call("jawa/set_draft", pawnId=painter, drafted=False)
                 t.bridge_call("jawa/set_draft", pawnId=nick, drafted=False)
                 done, waited, line = None, 0, None
                 while waited < 9000 and t._guard() and not done:
@@ -566,6 +583,9 @@ def scene_temperament(t):
             t._current.detail = "BreakCanOccur %s" % can
 
 
+GRUDGE_NOT_BEFORE_MAX = 1300   # past AddGrudge's longest notBefore delay (Rand.Range(240, 1200)), so the giver's read is not early
+
+
 @suite.chain("scene_fight_giver")
 def scene_fight_giver(t):
     """sc_fight_giver (fights_reasons, inv_social_layer; split from sc_fights): three subjects of one painter's mockeries, each staged to pick
@@ -582,6 +602,7 @@ def scene_fight_giver(t):
     spot = (x + 24, z - 6)                                   # the painter's spot: east of the wall run, outside the pen
     with t.component("site_ready_fight_giver"):
         _site_start(t)
+        _hold_free_painters(t)          # the quicktest's colonists paint and answer nothing here (see _stage_pick for the painter)
         _prep_site(t, 60)
         _wall_run(t, x - 20, z + 1, 41)
         t.bridge_call("jawa/map_commit")
@@ -602,6 +623,10 @@ def scene_fight_giver(t):
             q = t.bridge_call("jawa/set_player_settings", pawnId=subs["penned"], area="GrfPen") or {}
             if not (a.get("success") and p.get("success", True) and q.get("success")):
                 raise ExpectationFailed("SITE: the pen did not take: new_allowed_area %r; paint_area %r; set_player_settings %r" % (a, p, q))
+            # A grudge is acted on only from its notBefore, 240..1200 ticks after the read (GraffitiSocial.AddGrudge; GrudgeOf returns
+            # nothing before it), and the giver was asked about 600 ticks after the free subject's read: 'job none' three times (visit 1 on
+            # ArchBig, 2026-12-06). The subjects wait it out still drafted (a drafted pawn never answers), so no grudge is spent early.
+            t.wait_ticks(GRUDGE_NOT_BEFORE_MAX)
             for role in ("penned", "free"):
                 t.bridge_call("jawa/set_draft", pawnId=subs[role], drafted=False)
             _hold_at(t, bystander, x + 3, z - 5, ticks=0)
@@ -615,8 +640,13 @@ def scene_fight_giver(t):
     with t.component("giver_free_subject_confronts_painter"):
         g = give(subs.get("free", ""))
         if t._guard():
-            if _word(g, "job") != CONFRONT_JOB or _word(g, "target") != painter or _word(g, "mark") != MOCKERY_DEF:
-                raise ExpectationFailed("the free subject's answer: %s (want %s against %s over %s)" % (g, CONFRONT_JOB, painter, MOCKERY_DEF))
+            # Give asks the giver with the grudge due (RM_GraffitiSocialProof.Give): the undraft's own think-tree run postponed it
+            if (_word(g, "job"), _word(g, "target"), _word(g, "mark")) != (CONFRONT_JOB, painter, MOCKERY_DEF):
+                _, _, gr = _story(t, acc)
+                fm = marks.get("free") or {}
+                raise ExpectationFailed("the free subject's answer: %s (want %s against %s over %s); grudges %s; its mockery %s"
+                                        % (g, CONFRONT_JOB, painter, MOCKERY_DEF, {k: v for k, v in gr.items() if k in subs.values()},
+                                           _mark_line(t, (fm.get("x"), fm.get("z"))) if fm else None))
             t._current.detail = g
 
     with t.component("giver_drafted_subject_gets_nothing"):
@@ -713,6 +743,9 @@ def scene_reread_clock(t):
 
     with t.component("site_ready_reread_clock"):
         _site_start(t)
+        # the quicktest's own colonists drafted: their joy-painted sign and piece moved the walker's opinions in opinion_changes_once's
+        # window (visit 1 on ArchBig, 2026-12-06: 'Coyote Paints our sign on the walls', 'Paulo Made that piece on the wall')
+        _hold_free_painters(t)
         _prep_site(t, 60)
         _walls(t, [(i, z) for i in range(x - 10, x + 11)])
         _walls(t, [c for c in _box(x - 7, z, x - 1, z + 6) if c[1] != z], door=(x - 4, z + 6))
@@ -763,6 +796,13 @@ def scene_reread_clock(t):
                 raise ExpectationFailed("the walker reread within the day of its first read: %s" % again)
 
     with t.component("reread_once_a_day_on"):
+        if t._guard() and _mark_line(t, m1) is None:
+            # m1 gone before its read could be aged (visit 1 on ArchBig, 2026-12-06, twice): name what stands near it and every trace line
+            # about its cell, so the next reading says who took it (an answer, a free painter going over it, or weathering)
+            text, _ = _static(t, SOCIAL_PROOF, "Marks")
+            near = [ln for ln in (text or "").splitlines() if any(("(%d, 0, %d)" % (m1[0] + d, m1[1])) in ln for d in range(-3, 4))]
+            raise ExpectationFailed("SITE: the mockery at %s is gone before its read was aged; marks near it %s; trace about it %s"
+                                    % (m1, near, [l for l in _trace_lines(t) if ("(%d, 0, %d)" % m1) in l][-6:]))
         aged = _probe_line(t, SOCIAL_PROOF, "AgeRead", "%s/%d,%d/%d" % (walker, m1[0], m1[1], READ_AGAIN_TICKS), "AGED")
         if t._guard():
             if " now " not in aged:
@@ -794,7 +834,11 @@ def scene_reread_clock(t):
             renewed = {k: (opinions0[k], now[k]) for k in opinions0 if k in now and now[k] <= opinions0[k]}
             new = sorted(set(now) - set(opinions0))
             if renewed or new:
-                raise ExpectationFailed("the walker's opinions changed after the first read: renewed (age then, now) %s, new %s" % (renewed, new))
+                names = {k.split(" ", 1)[0] for k in list(renewed) + new}
+                text, _ = _static(t, SOCIAL_PROOF, "Marks")
+                about = [ln for ln in (text or "").splitlines() if any((" about %s " % n) in ln or (" by %s " % n) in ln for n in names)]
+                raise ExpectationFailed("the walker's opinions changed after the first read: renewed (age then, now) %s, new %s; marks by or about them %s; walker reads %s"
+                                        % (renewed, new, about, [r for r in reads if r[1] == walker]))
             t._current.detail = "opinions (age at first read -> now): %s" % {k: (opinions0[k], now.get(k)) for k in opinions0}
 
     with t.component("in_sight_viewer_gains_thought"):

@@ -64,11 +64,16 @@ from validation import (  # noqa: E402
     _wall_run,
     _weather_days,
     _whole_map,
+    SETTINGS,
+    _mark_line,
     _word,
 )
 
 suite = Suite("Graffiti")
 suite.toggles = list(SUITE_TOGGLES)
+
+ONE_MARK_WAIT_TICKS = 15000   # the one-mark control's wait: past the claim's recompute cadence, under any open mark's life
+
 
 @suite.chain("scene_raid_retaken")
 def scene_raid_retaken(t):
@@ -95,14 +100,17 @@ def scene_raid_retaken(t):
                 standing = set(_all_marks(t, _whole_map(t)))
                 if mid not in standing or len(ids & standing) <= 1:
                     continue                 # gone with a neighbour's scrub, or the last one: enemy_claim_ends_with_last_mark takes it
-                _scrub_one(t, mid, m, seen)
+                _scrub_one(t, mid, m, seen, step=100)     # a scrub job is short: 500-tick polls saw nobody on it (visit 1, 2026-12-06)
                 # the marks left are read off the map: a scrub can take an overlapping neighbour too (visit 1 on ArchBig, 2026-12-06: the
                 # stage read 0 "at 3 marks left" when one scrub had taken two of four side-by-side tags)
                 left = len(ids & set(_all_marks(t, _whole_map(t))))
                 st = _claim_stage(t)
                 steps.append((left, st))
                 if (-1 if st is None else st) != _territory_stage(left):       # no thought held is the kernel's -1
-                    raise ExpectationFailed("EnemyClaim stage %r at %d marks left, kernel says %d (steps %s)" % (st, left, _territory_stage(left), steps))
+                    now = _all_marks(t, _whole_map(t))
+                    lines = [_mark_line(t, (now[k]["x"], now[k]["z"])) for k in sorted(ids & set(now))]
+                    raise ExpectationFailed("EnemyClaim stage %r at %d marks left, kernel says %d (steps %s); left: %s"
+                                            % (st, left, _territory_stage(left), steps, lines))
             if not seen:
                 raise ExpectationFailed("the marks went, but no colonist was seen on %s (WorkGiver_ScrubGraffitiDesignated): steps %s" % (SCRUB_JOB, steps))
             if not any(b[1] < a[1] for a, b in zip(steps, steps[1:])):
@@ -111,7 +119,13 @@ def scene_raid_retaken(t):
 
     with t.component("control_one_mark_keeps_claim"):
         if t._guard():
-            t.wait_ticks(60000)              # a day with one mark left: a thought that timed out on its own would be gone
+            # a while with one mark left, under any exit mark's open life (from 0.3 d, RM_GraffitiKernel WeatherDays): a day let the last
+            # unroofed mark weather away and the claim end for that reason (visit 1 on ArchBig, 2026-12-06). EnemyClaim is situational
+            # (ThoughtWorker_EnemyClaim), so a thought that timed out on its own would be gone after the recompute cadence already.
+            t.wait_ticks(ONE_MARK_WAIT_TICKS)
+            last = [k for k in ids if k in _all_marks(t, _whole_map(t))]
+            if not last:
+                raise ExpectationFailed("SITE: the last enemy mark is gone %d ticks on: nothing left to keep the claim" % ONE_MARK_WAIT_TICKS)
             st = _claim_stage(t)
             if st != 0:
                 raise ExpectationFailed("one enemy mark standing a day on: EnemyClaim stage %r, expected 0 (it must stay)" % st)
@@ -144,6 +158,8 @@ def scene_weathered_raid_mark(t):
                 raise ExpectationFailed("the roofed twin is not a standing, roofed mark of the raid's faction: %s" % tw.get("line"))
             tags = dict(sorted(tags.items())[:1])
             t._current.detail += "; %s" % tw["line"]
+            # nobody answers the marks while they age: a colonist's Deface or Scrub of the twin would end the claim for its own reason
+            _hold_free_painters(t)
 
     open_life = roof_life = None
     with t.component("unroofed_mark_weathers_away_first"):
@@ -162,7 +178,8 @@ def scene_weathered_raid_mark(t):
                 raise ExpectationFailed("unroofed mark %s still stands %.1f d past placing (its life %.1f d)" % (oid, open_life * 1.02, open_life))
             st = _claim_stage(t)
             if st is None:
-                raise ExpectationFailed("the roofed twin stands but EnemyClaim ended with the unroofed mark")
+                raise ExpectationFailed("the roofed twin stands but EnemyClaim ended with the unroofed mark: twin %s"
+                                        % _mark_line(t, (twin[1]["x"], twin[1]["z"])))
 
     with t.component("control_roofed_twin_stands"):
         if t._guard():
@@ -357,8 +374,20 @@ def scene_exit_tag_held_pawn(t):
             t._current.detail = "EnemyClaim stage %r over %d tag(s)" % (st, len(tags))
 
 
+CLAIM_STANDS_TICKS = 3000     # how long the claim stands in larger mode before the switch: under any exit mark's open life
+
+
 @suite.chain("scene_pressure_points_read")
 def scene_pressure_points_read(t):
+    """The scene below, with the pressure settings put back at their shipped values (on, larger) whatever happens: a run that failed in
+    sooner mode left raiderPressureMode 1, and every later chain's site preflight refused (visit 1 on ArchBig, 2026-12-06)."""
+    try:
+        _pressure_points_read(t)
+    finally:
+        t.set_setting(SETTINGS, {"raiderPressureEnabled": True, "raiderPressureMode": 0})
+
+
+def _pressure_points_read(t):
     """sc_pressure_points_read (raider_pressure, inv_raider_future_marks; split from sc_raider_pressure): faction A's exit tags (a held exit,
     no raid) start the pressure, and one letter names A; in larger mode A's raid points through IncidentWorker_Raid.AdjustedRaidPoints
     (RM_GraffitiPressureProof.Points) are vanilla x push while B's at the same budget are vanilla; one A mark scrubbed keeps it, both scrubbed
@@ -420,7 +449,11 @@ def scene_pressure_points_read(t):
         if mode == "larger":
             with t.component("sooner_flip_mid_claim_returns_after_the_delay"):
                 if t._guard():
-                    t.wait_ticks(20000)                       # the claim stands a third of a day in larger mode
+                    # the claim stands a while in larger mode, nobody answering A's marks meanwhile. Not a third of a day: A's unroofed exit
+                    # marks can weather away inside 20000 ticks (open life from 0.3 d, RM_GraffitiKernel WeatherDays), and the record then
+                    # read standing 0, pressured False before the switch (visit 1 on ArchBig, 2026-12-06)
+                    with _no_free_painting(t):
+                        t.wait_ticks(CLAIM_STANDS_TICKS)
                     _pset(t, "true;sooner;%s" % start.get("push", ""))
                     _prefresh(t)
                     ra = _pread(t, faction)
@@ -430,8 +463,8 @@ def scene_pressure_points_read(t):
                     ret = ra.get("returnIn", "-")
                     # Refresh also runs every 250 ticks on its own, so the return may have been set up to 250 ticks before this read
                     if ret == "-" or not (delay - 300 <= int(ret) <= delay):
-                        raise ExpectationFailed("switched to sooner after 20000 ticks of claim: A returns in %r ticks, want the switch plus the "
-                                                "delay (%d, within 300)" % (ret, delay))
+                        raise ExpectationFailed("switched to sooner after CLAIM_STANDS_TICKS of claim: A returns in %r ticks, want the switch plus the "
+                                                "delay (%d, within 300); A's record %r" % (ret, delay, ra))
                     t._current.detail = "returnIn %s, delay %d" % (ret, delay)
 
         with t.component("pressure_%s_stays_with_one_scrubbed" % mode):
@@ -441,7 +474,9 @@ def scene_pressure_points_read(t):
                 ao, av = _ppoints(t, faction)
                 want = av * push if mode == "larger" else av
                 if ra.get("pressured") != "True" or int(ra.get("standing", 0)) < 1 or not _near(ao, want):
-                    raise ExpectationFailed("one A mark scrubbed, the pressure went: read %r, points %s (want %s)" % (ra, ao, want))
+                    left_a = [(k, v) for k, v in order if k in _all_marks(t, _whole_map(t))]
+                    raise ExpectationFailed("one A mark scrubbed, the pressure went: read %r, points %s (want %s); A's marks left %s of %s"
+                                            % (ra, ao, want, left_a, order))
                 t._current.detail = "read %r points %s" % (ra, ao)
 
         with t.component("pressure_%s_gone_with_both_scrubbed" % mode):
@@ -534,9 +569,11 @@ def scene_visit_orders(t):
     with t.component("control_no_insult_no_charge"):
         if t._guard():
             _load(t, VISIT_SAVE)
-            t.bridge_call("jawa/destroy_batch", rects="%d,%d,1,1" % insult, categories="Filth")
-            if _all_marks(t, "%d,%d,1,1" % insult):
-                raise ExpectationFailed("SITE: the insult still stands after the scrub")
+            # every mark taken off, not the insult's cell alone: a mark the scene did not order (a colonist's Paste_Wanted at (112,125),
+            # painted before the hold) was read by the control's trader for the taunt rule's -1 (visit 1 on ArchBig, 2026-12-06)
+            t.bridge_call("jawa/destroy_batch", rects=_whole_map(t), categories="Filth")
+            if _all_marks(t, _whole_map(t)):
+                raise ExpectationFailed("SITE: marks still stand after the scrub: %s" % _all_marks(t, _whole_map(t)))
             acc = []
             # no colonist paints during the visit: a colonist's own joy-painted taunt on the trader's wall was read for -1 (visit 1 on
             # ArchBig, 2026-12-06), the mod working, but not the control's opportunity. A taunt standing at the checkpoint still counts.
