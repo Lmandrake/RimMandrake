@@ -2545,3 +2545,31 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `baa22e94684`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2186 matched`: 2025 read, 161 flagged, 0 left), Kind 4 `rulings.csv` (336 BARE rows, 0 missing from `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since the 21:46 PST re-audits at `40b63f92560`, and the six audit reports landed on `main` at `99edfd8014f`). No review job remains across job kinds 1 through 5.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+## RIMMANDRAKE_PROBE_AUGUR_LUKAS_READS_FULL_FROM_STATUSLINE_ESTIMATE   Sat Dec  5 22:37:15 PST 2026
+- files: ~/dev/MandrakeWorkflows/augur/augur/collectors/context.py, ~/dev/MandrakeWorkflows/augur/augur/collectors/fleet.py, ~/dev/MandrakeWorkflows/augur/augur/dashboard/history.py, ~/dev/MandrakeWorkflows/augur/bin/accounts.py, ~/dev/MandrakeWorkflows/augur/tests/test_claude_status_tap.py, ~/dev/MandrakeWorkflows/augur/tests/test_dashboard_account_history.py
+- result: PROBLEM
+- what: Fixed four causes of false 100% statusline readings replacing MEASURED weekly account readings and poisoning the Augur graph (drop seven_day used_percentage=0 when five_hour absent; never replace MEASURED weekly row with statusline and ignore cross-account resets_at mismatch >600s; restrict history.extract_snapshot_points to source=='MEASURED' with backfill(..., rebuild=True) / --rebuild; prefer MEASURED over non-MEASURED in bin/accounts.py). Test-first (3 red before fix, 844 passed / 2 skipped after); live graph on Archmagi NOT MEASURED THERE.
+- landed: MandrakeWorkflows-dev main a46607179a9375b84c661ef602c1ab631f979041
+- machine: nothing
+
+## ORDER_24_ITEM_3_FORM_REDS   Sat Dec  5 22:45:29 PST 2026
+- files: src/RimMandrake/Utils/selftest_biome_twins_retired.py
+- result: PROBLEM
+- what: Form red 3(a) (time_budget_lint.py / selftest_time_budget_lint.py) was already green on origin/main after 620b2d3df6. Form red 3(b) (selftest_biome_twins_retired.py FAIL on unlisted RimMandrake/Utils/selftest_biome_world_switch_check.py) fixed by adding its TOOLS allowlist entry; selftest_biome_twins_retired.py now reads PASS (18/18 ok) and fresh blind reader returned CLEAN.
+- landed: main 8b68f2d07ad3fc09104f3c704d8a134411c3adf3
+- machine: nothing
+
+## RIMMANDRAKE_DEFINE_THE_STANDING_IN_STANDING_RULIN_NOT_FOUND   Sat Dec  5 22:46:35 PST 2026
+- files: design/RimMandrake/standing_rulings.md
+- result: PROBLEM
+- what: Replaced unfindable term 'The standing reading checks and briefs' at design/RimMandrake/standing_rulings.md:644 (from b5e445cb23) with exact paths src/RimMandrake/rimflow/fresh_reader.py and src/RimMandrake/rimflow/new_machinery_review.py under src/RimMandrake/rimflow/roles/code_review.md.
+- landed: main fa6415ece4be4cbbecbcd2d96bf32fc041f3755a
+- machine: nothing
+
+## RIMMANDRAKE_ALARM_STEVEDESKTOP_RUNNER_SYNC_REFUSED_SIX_HOURS_UNSEEN   Sat Dec  5 23:03:53 PST 2026
+- files: src/RimMandrake/Utils/verified_pointer.py, src/RimMandrake/Utils/ops_watch.py, src/RimMandrake/Utils/ops_watch_rules.json, src/RimMandrake/rimflow/fixtures/settings/Utils/ops_watch_rules.json, src/RimMandrake/Utils/selftest_test_budgets.py, src/RimMandrake/Utils/selftest_ops_watch.py, design/specs/2026-12-04-test-time-budgets/boundary.md
+- result: PROBLEM
+- what: Made verified_pointer.sync record ok=False, synced_at, rc, and full refusal line in runners.json on non-zero seat_sync exit (cleared on passing sync) and added steve.runner_sync_fail_min + STEVE_RUNNER_SYNC (OPS_STEVE_RUNNER_SYNC_RESTORE, >15 min) piggybacked on SEAT_PROBE. Fresh blind reader caught no-trailing-newline SEAT_PROBE framing bug and VP.guarding/synced_at test gaps; all repaired and bare cuts removed (boundary_check 22/22, selftest_test_budgets PASS, selftest_ops_watch GREEN, selftest_ops_watch_alarm_names PASS, selftest_no_bare_cuts 0 fail).
+- landed: main 080950f5e6c3dc11487c2658ee6cf9d8b8b58c94 + dc7a7bc319c32623c000974d3241ba1bb05cd798
+- machine: nothing
