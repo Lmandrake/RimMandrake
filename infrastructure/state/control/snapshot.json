@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796574809.417241,
+ "last_act_at": 1796576740.1317296,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -133,10 +133,10 @@
    "store": true
   }
  },
- "rev": 720,
+ "rev": 724,
  "schema": 1,
- "sent_at": 1796574995.5074008,
- "sent_at_utc": "2026-12-06T16:36:35Z",
+ "sent_at": 1796576795.5165856,
+ "sent_at_utc": "2026-12-06T17:06:35Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -673,6 +673,16 @@
  },
  "source_host": "Archmagi",
  "switches": [
+  {
+   "act": "ct_000721",
+   "at_pacific": "2026-12-06 08:54:23 AM PST",
+   "date": "2026-12-06",
+   "layer": "control",
+   "said": null,
+   "scope": "game:b",
+   "until": null,
+   "why": "his look: crown shadow and Cauldron soils, he is at the keyboard (9 AM PST 2026-12-06)"
+  },
   {
    "act": "ct_000001",
    "at_pacific": "2026-11-18 11:56:47 AM PST",
