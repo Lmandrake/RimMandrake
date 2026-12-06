@@ -802,7 +802,8 @@ def run_view(rec, now, spend=read_spend):
     wall = (end - at) if (num_at and isinstance(end, (int, float))) else ((now - at) if (live and num_at) else UNM)
     usd, said, over = spend(rec) if not live else (UNM, None, UNM)
     tok = rec.get("tokens")
-    return {"unit": str(rec.get("unit") or UNM), "item": str(rec.get("item") or UNM), "model": rec.get("model") or UNM,
+    return {"unit": str(rec.get("unit") or UNM), "item": str(rec.get("item") or UNM),
+            "model": rec.get("model") or rec.get("provider") or UNM,
             "at": at if num_at else None, "end": end if isinstance(end, (int, float)) else None,
             "start": pac_time(at, now) if num_at else UNM, "stop": pac_time(end, now) if isinstance(end, (int, float)) else "",
             "live": live, "state": st or UNM, "outcome": outcome, "ok": ok, "wall_s": wall, "wall": minutes(wall),
@@ -1398,6 +1399,23 @@ def gather(root, live=True):
     return _gather(root, live)
 
 
+def _page_build_provider():
+    """-> (raw_value_or_UNM, display_word): Stage 3 build provider from the control store (mod_pipeline.build_provider)."""
+    try:
+        sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
+        import maturation_dispatch as MD  # noqa: E402
+        ans = MD.read_build_provider()
+        if not ans.ok:
+            return UNM, "UNMEASURED (%s)" % ans.cause
+        raw = ans.value if ans.kind == "value" else None
+        if isinstance(raw, dict):
+            summary = ", ".join("%s=%s" % kv for kv in sorted(raw.items()))
+            return raw, summary or MD.build_provider({"build_provider": raw})
+        return raw, MD.build_provider({"build_provider": raw})
+    except Exception as exc:  # noqa: BLE001 - unreadable provider is named, never crashes the page
+        return UNM, "UNMEASURED (%s: %s)" % (type(exc).__name__, exc)
+
+
 def _gather(root, live):
     names = designer_names()
     croot = os.path.join(root, "design", "concepts")
@@ -1415,9 +1433,19 @@ def _gather(root, live):
     lf = live_facts(versioned) if live else {"intake": UNM, "questions": None, "records": None, "notes": None,
                                              "errors": ["live reads off (--no-live)"]}
     now = time_now()
+    bp_raw, bp_word = _page_build_provider()
+    whole_all, whole_errs = [], {}
+    if live:
+        try:
+            sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
+            import whole_jobs  # noqa: E402
+            whole_all, whole_errs = whole_jobs.fleet_runs(since=now - (MT.HOURS + 1) * 3600)
+        except (OSError, ValueError) as exc:
+            whole_errs = {"fleet": str(exc)}
     journals = {m["name"]: m.pop("_journal") for m in mods}
-    runs = None if lf["records"] is None else runs_for_mods(versioned, lf["records"], lf["notes"], journals, now,
-                                                               titles=lf.get("titles"))
+    mod_records = None if lf["records"] is None else (list(lf["records"]) + list(whole_all))
+    runs = None if mod_records is None else runs_for_mods(versioned, mod_records, lf["notes"], journals, now,
+                                                          titles=lf.get("titles"))
     endings = ending_notes(lf["notes"])
     interventions = {}
     for e in lf["notes"] or []:    # the journal line form is also used in ledger notes
@@ -1445,6 +1473,11 @@ def _gather(root, live):
             else:
                 last_words(m["runs"], endings)
         m["status"], m["status_what"] = badge_of(m)
+        if bp_raw == UNM:
+            m["build_provider"] = UNM
+        else:
+            import maturation_dispatch as MD  # noqa: E402
+            m["build_provider"] = MD.build_provider({"build_provider": bp_raw}, m["name"])
     order = {c: i for i, c in enumerate(COLUMNS)}
     mods.sort(key=lambda m: (m["held"], -order.get(m["column"], -1), m["label"].lower()))
     other = []
@@ -1465,7 +1498,8 @@ def _gather(root, live):
     nm_stores = (MNM.read_stores(lf, versioned) if live else MNM.off_stores("live reads off (--no-live)"))
     import list_pipeline as LP  # noqa: E402  the Workshop Pipeline's one stage rule, the one list_dispatch's tick calls
     _lane = (nm_stores or {}).get("lane") if isinstance(nm_stores, dict) else None
-    tr = trend(lf, versioned, now, live, lane_rows=(_lane.get("items") or {}) if isinstance(_lane, dict) else None)
+    tr = trend(lf, versioned, now, live, lane_rows=(_lane.get("items") or {}) if isinstance(_lane, dict) else None,
+               whole_reading=(whole_all, whole_errs) if live else None)
     nm_stores["whole_live"] = tr["whole_live"]
     nm_stores["whole_errors"] = tr["whole_errors"]
     if nm_stores.get("records") is not None:
@@ -1478,6 +1512,7 @@ def _gather(root, live):
                   else MR.off_section("live reads off (--no-live)"))
     return {"mods": mods, "others": other, "held": held, "needs": needs, "now": now, "nonmod": nonmod,
             "restricted": restricted,
+            "build_provider": bp_word,
             "door_time": door_time(root),
             "bundles": bundle_page(now), "monitor": monitor_page(),
             "offs": offs_page(lf.get("_items")) if live else None,
@@ -1514,17 +1549,20 @@ def concepts_line(d):
     return "Pre-design concepts: %d \u00b7 %s (`%s`)" % (i["count"], ", ".join(i["names"]), CONCEPTS_NATIVE)
 
 
-def trend(lf, mods, now, live, lane_rows=None):
+def trend(lf, mods, now, live, lane_rows=None, whole_reading=None):
     """maturation_trend's reading of tickets by hour (design/specs/2026-11-23-ticket-trend-graph/boundary.md). lane_rows:
     the lane tick's rows that the non-mod block reads (its `lane` store), or None when not read."""
     recs = lf.get("records")
     whole, errors = [], {}
     if live:
-        import whole_jobs
-        try:
-            whole, errors = whole_jobs.fleet_runs(since=now - (MT.HOURS + 1) * 3600)
-        except (OSError, ValueError) as exc:
-            errors = {"fleet": str(exc)}
+        if whole_reading is not None:
+            whole, errors = whole_reading
+        else:
+            import whole_jobs
+            try:
+                whole, errors = whole_jobs.fleet_runs(since=now - (MT.HOURS + 1) * 3600)
+            except (OSError, ValueError) as exc:
+                errors = {"fleet": str(exc)}
         lf["errors"].extend(f"whole jobs on {host}: COULD NOT LOOK ({why})" for host, why in errors.items())
     run_mods, lane = MNM.run_mods_of(recs), MNM.lane_items_of(recs, mods)
     cause = "live reads off (--no-live)" if not live else next(
@@ -1866,6 +1904,8 @@ def card(m):
     else:
         runs = "no helper run is going"
     rows.append(row("Helper now", runs))
+    if m.get("build_provider"):
+        rows.append(row("Build provider", val(m["build_provider"])))
     lm = val(m["last_move"]) if m["last_move"] == UNM else "%s <span style='color:%s'>%s</span>" % (
         esc(m["last_move"]), DIM, esc(clip(m["last_move_what"], 160)))
     rows.append(row("Last movement", lm))
@@ -2153,6 +2193,8 @@ def pipeline_line(d):
         out.append("the timers run code %s commits old" % k.group(1))
     off = [m for m in d["mods"] if folded(m)]
     out.append("%d of %d mods advance; %d held or off" % (len(d["mods"]) - len(off), len(d["mods"]), len(off)))
+    if d.get("build_provider"):
+        out.append("Stage 3 build provider: %s" % d["build_provider"])
     return " · ".join(out)
 
 

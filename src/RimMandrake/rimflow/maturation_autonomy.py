@@ -61,6 +61,7 @@ from enomem_read import read_file  # noqa: E402
 UNM = "UNMEASURED"
 EXCLUDE_MARKER = ".maturation-exclude"      # a concept folder holding it is never discovered (test fixtures)
 WAIT = {"live", "settling", "driver_busy", "bridge_held", "slots_full", "slots_unknown", "account_hold", "designer_wait",
+        "whole_job_queued",
         "queued", "launch_retry", "upstream_wait", "certificate", "launch_wait", "no_game_free",
         "repairing",     # the tick's own repair run on a fault of form (form_fault): a named wait, never a pause
         "road_back_wait"}   # every open item of the stage record's road back is on a dated wait (road_back_decide)
@@ -1837,7 +1838,7 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
         return
     stop = s.get("stopped") or {}
     if (dec == "stopped" and stage == "offline_build" and str(stop.get("why")).startswith("run ")
-            and not stop.get("ceiling") and not stop.get("launch_failed")):
+            and not stop.get("ceiling") and not stop.get("launch_failed") and not stop.get("whole_job_failed")):
         # a builder ended and resolved none of its refused bars: the cause is unknown until someone reads the run, so
         # one steward reads it and files what it finds (RIMMANDRAKE_TRIAGE_STALLED_BUILDER_GRAFFITI_WAITED_ON_HELPERS).
         # Never a second builder at the same refusals: the stop lifts only when a refused bar is resolved.

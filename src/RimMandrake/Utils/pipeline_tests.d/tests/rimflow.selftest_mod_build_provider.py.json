@@ -1,0 +1,16 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_mod_build_provider.py",
+  "seconds": 25,
+  "inputs": [
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "src/RimMandrake/rimflow/control_settings.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/model.py",
+    "src/RimMandrake/rimflow/cli.py",
+    "src/RimMandrake/Utils/maturation_now.py",
+    "src/RimMandrake/rimflow/selftest_mod_build_provider.py",
+    "design/specs/2026-12-06-mod-build-provider/boundary.md"
+  ],
+  "_why": "Stage 3 mod_pipeline.build_provider whole-job routing, stops and visibility"
+}

@@ -229,6 +229,236 @@ def load_cfg(path=None):
     return out
 
 
+BUILD_PROVIDER_SETTING = "mod_pipeline.build_provider"
+BUILD_PROVIDERS = ("claude", "gemini", "codex")
+DEFAULT_BUILD_PROVIDER = "claude"
+WHOLE_JOB_FAIL_OUTCOMES = ("error", "hang guard", "stalled", "killed", "void")
+# danger=a broken whole-job Stage 3 build fails on every tick in an unattended loop; evidence=ticket
+# RIMMANDRAKE_BUILD_TICK_SENDS_MOD_BUILDS_TO_GEMINI_BY_ONE_SETTING and codex_lane.GEMINI_TRIES=2; ends no work
+# permanently (`maturation_dispatch.py clear <Mod> --why ...` lifts the stop)
+WHOLE_JOB_MAX_FAILS = 2
+PROVIDER_STOP_HEAD = "NEEDS CONDUCTOR (build provider)"
+
+
+def read_build_provider(p=None):
+    """-> probe_result.Answer of mod_pipeline.build_provider from the control store.
+    SettingMissing (before migration) is PR.empty(); an unreadable store is PR.could_not_look(cause)."""
+    import control_settings as S
+    import probe_result as PR
+    try:
+        return PR.value(S.setting(BUILD_PROVIDER_SETTING, p=p))
+    except Exception as exc:  # noqa: BLE001 - SettingMissing is unset; unreadable is COULD NOT LOOK
+        if type(exc).__name__ == "SettingMissing":
+            return PR.empty()
+        return PR.could_not_look("%s: %s" % (type(exc).__name__, exc))
+
+
+def build_provider(cfg, mod=None):
+    """-> 'claude', 'gemini', or 'codex': the Stage 3 offline-build provider for `mod` from `cfg`
+    (key 'build_provider', populated from control store setting mod_pipeline.build_provider). Unset or None is
+    'claude'. Accepts either a single provider word or a {mod/default: provider} map."""
+    raw = (cfg or {}).get("build_provider")
+    if isinstance(raw, dict):
+        mod_key = os.path.basename(os.path.normpath(str(mod))) if mod else None
+        if mod and mod in raw:
+            raw = raw[mod]
+        elif mod_key and mod_key in raw:
+            raw = raw[mod_key]
+        else:
+            raw = raw.get("default")
+    if raw is None or (isinstance(raw, str) and not raw.strip()):
+        return DEFAULT_BUILD_PROVIDER
+    if isinstance(raw, str) and raw.strip().lower() in BUILD_PROVIDERS:
+        return raw.strip().lower()
+    raise ValueError("unknown build_provider %r (expected one of %s or null)" % (raw, ", ".join(BUILD_PROVIDERS)))
+
+
+def _is_missing_provider(reading, why_text=None):
+    """-> True when a host room reading or send refusal says the provider's CLI or sign-in is missing."""
+    import whole_jobs as WJ
+    if isinstance(reading, dict) and reading.get("missing_provider"):
+        return True
+    text = str(why_text if why_text is not None else ((reading or {}).get("why") if isinstance(reading, dict) else ""))
+    return any(phrase in text for phrase in WJ.MISSING_PROVIDER_REASONS)
+
+
+def _whole_job_state(fx=None):
+    """-> {'items': {iid: rec}, 'fleet': [row], 'unread': str|None}: read routed whole-job state."""
+    fx = fx or {}
+    if "whole_state" in fx:
+        got = fx["whole_state"]() if callable(fx["whole_state"]) else fx["whole_state"]
+        if isinstance(got, dict):
+            return {"items": dict(got.get("items") or {}), "fleet": list(got.get("fleet") or []),
+                    "unread": got.get("unread")}
+        return {"items": {}, "fleet": [], "unread": "invalid whole_state fixture"}
+    import codex_lane as CL
+    import whole_jobs as WJ
+    unread = None
+    items = {}
+    try:
+        items = dict(CL.saved_status().get("items") or {})
+    except FileNotFoundError:
+        items = {}
+    except (OSError, ValueError) as exc:
+        unread = "codex_lane state: %s: %s" % (type(exc).__name__, exc)
+    fleet, errors = WJ.fleet_runs()
+    if errors and not fleet and not items and "test did not supply" not in str(errors):
+        unread = unread or ("whole_jobs fleet: " + "; ".join("%s: %s" % kv for kv in sorted(errors.items())))
+    return {"items": items, "fleet": list(fleet or []), "unread": unread}
+
+
+def _whole_item_mod(iid, rec, mods):
+    """-> the mod in `mods` that whole-job item `iid` belongs to, or None."""
+    import item_identity as II
+    if isinstance(rec, dict) and rec.get("mod") in mods:
+        return rec["mod"]
+    return II.item_mod(str(iid or ""), mods)
+
+
+def overlay_whole_jobs(cfg, st, facts, fx=None):
+    """-> facts (copied) enriched with whole-job live/queued/ended runs for advancing mods."""
+    fx = fx or {}
+    adv = list(cfg.get("advancing") or [])
+    needs_read = ("whole_state" in fx or not fx
+                  or any(build_provider(cfg, m) != DEFAULT_BUILD_PROVIDER
+                         or ((st.get("mods") or {}).get(m) or {}).get("whole_job")
+                         for m in adv))
+    if not needs_read:
+        return facts
+    ws = _whole_job_state(fx)
+    lane_items = ws["items"]
+    fleet_rows = ws["fleet"]
+    out = dict(facts)
+    for mod, f in facts.items():
+        if not isinstance(f, dict) or not isinstance(f.get("live_units"), list):
+            continue
+        s = (st.get("mods") or {}).get(mod) or {}
+        tracked_items = {x.get("item") for x in (s.get("whole_job"), s.get("whole_job_retry"))
+                         if isinstance(x, dict) and x.get("item")}
+        live = list(f["live_units"])
+        last_end = f.get("last_end")
+        whole_live, whole_queued, by_item = [], [], {}
+        for iid, rec in lane_items.items():
+            if not isinstance(rec, dict):
+                continue
+            if iid not in tracked_items:
+                if not (rec.get("direct") or rec.get("whole")):
+                    continue
+                if _whole_item_mod(iid, rec, adv) != mod:
+                    continue
+            req = rec.get("request") if isinstance(rec.get("request"), dict) else {}
+            prov = str(req.get("provider") or rec.get("provider") or "").strip().lower()
+            entry = {
+                "item": iid, "state": rec.get("state"), "unit": rec.get("unit"),
+                "provider": prov or build_provider(cfg, mod), "host": rec.get("host") or "Archmagi",
+                "attempt": rec.get("attempt"), "outcome": rec.get("outcome"),
+                "ended": rec.get("ended") or rec.get("remote_finished_at"),
+                "why": rec.get("why"), "queued_at": rec.get("queued_at") or rec.get("at"),
+            }
+            by_item[iid] = entry
+            if rec.get("state") == "sent":
+                unit = rec.get("unit") or ("whole-job:" + iid)
+                entry["unit"] = unit
+                if unit not in live:
+                    live.append(unit)
+                whole_live.append(entry)
+            elif rec.get("state") == "queued":
+                whole_queued.append(entry)
+            elif rec.get("state") == "whole_returned":
+                ended = entry.get("ended")
+                if isinstance(ended, (int, float)) and (last_end is None or ended > last_end):
+                    last_end = ended
+        for row in fleet_rows:
+            if not isinstance(row, dict):
+                continue
+            iid = row.get("item")
+            if iid not in tracked_items and _whole_item_mod(iid, row, adv) != mod:
+                continue
+            prov = str(row.get("provider") or "").strip().lower() or build_provider(cfg, mod)
+            unit = row.get("unit")
+            if row.get("status") == "running" and unit:
+                if unit not in live:
+                    live.append(unit)
+                if not any(x.get("unit") == unit for x in whole_live):
+                    entry = {"item": iid, "state": "sent", "unit": unit, "provider": prov,
+                             "host": row.get("host") or "Archmagi", "at": row.get("at")}
+                    whole_live.append(entry)
+                    by_item.setdefault(iid, entry)
+            elif row.get("status") == "finished":
+                ended = row.get("ended")
+                if isinstance(ended, (int, float)) and (last_end is None or ended > last_end):
+                    last_end = ended
+                by_item.setdefault(iid, {"item": iid, "state": "whole_returned", "unit": unit,
+                                         "provider": prov, "host": row.get("host") or "Archmagi", "ended": ended})
+        extra = {"live_units": live, "last_end": last_end, "whole_live": whole_live,
+                 "whole_queued": whole_queued, "whole_by_item": by_item}
+        if ws["unread"]:
+            extra["whole_job_unread"] = ws["unread"]
+        out[mod] = dict(f, **extra)
+    return out
+
+
+def check_provider_hosts(cfg, mod, provider, fx=None):
+    """-> (has_permitted_signin, details): check permitted hosts (Archmagi, SteveDesktop) for a Stage 3 whole-job
+    provider. Work Desktop takes offline pipeline work only and is never permitted for mod builds. Returns
+    (False, details) when every permitted host is excluded or lacks the provider's CLI/sign-in (no room and no
+    sign-in on any permitted host)."""
+    import whole_jobs as WJ
+    fx = fx or {}
+    room_fn = fx.get("whole_room") or WJ.read_room
+    if "host_switch" in fx:
+        sw_fn = fx["host_switch"]
+    else:
+        import host_work_switch as HWS
+        sw_fn = HWS.switched
+    not_for = (cfg.get("stage_hosts_not_for") or {}).get(mod) or {}
+    reasons = []
+    any_signin = False
+    for host in (WJ.ARCH, WJ.STEVE):
+        if host == WJ.STEVE:
+            sw = sw_fn(host)
+            if sw:
+                reasons.append("%s: %s" % (host, sw))
+                continue
+            if isinstance(not_for, dict) and not_for.get(host):
+                reasons.append("%s: %s" % (host, not_for[host]))
+                continue
+        try:
+            reading = room_fn(host, provider)
+        except Exception as exc:  # noqa: BLE001 - unreadable host is not confirmed missing sign-in
+            any_signin = True
+            reasons.append("%s: COULD NOT LOOK (%s)" % (host, exc))
+            continue
+        if _is_missing_provider(reading):
+            reasons.append("%s: %s" % (host, reading.get("why") or "missing sign-in"))
+            continue
+        any_signin = True
+        why = reading.get("why") if isinstance(reading, dict) else None
+        if why:
+            reasons.append("%s: %s" % (host, why))
+    return any_signin, "; ".join(reasons)
+
+
+def post_provider_stops(st, rows, now, rd, fx=None):
+    """An applied tick's step: each row's provider_stop (missing sign-in on all permitted hosts, or 2x whole-job
+    failure on the same ticket) posts ONCE per key to the Conductor log."""
+    posted = st.setdefault("provider_posted", {})
+    out = []
+    for r in rows:
+        ps = r.get("provider_stop")
+        if not isinstance(ps, dict) or not ps.get("key"):
+            continue
+        out.append(ps)
+        if ps["key"] in posted:
+            continue
+        text = "%s: %s" % (ps["mod"], ps.get("why") or r.get("why") or "build provider stopped")
+        DH.conductor_line(text, now, path=(fx or {}).get("conductor_log"), head=PROVIDER_STOP_HEAD)
+        posted[ps["key"]] = {"at": now, "provider": ps.get("provider")}
+    if out:
+        rd["provider_stops"] = out
+    return out
+
+
 def sdir():
     d = os.environ.get("RM_MATURATION_DISPATCH_DIR")
     if not d:
@@ -1595,7 +1825,7 @@ def reserve_refused(cfg, f, row, put, cap, stage, ours, s=None, releases=None, k
     return False
 
 
-def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None):
+def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, fx=None):
     """-> (rows, launches). Pure over (cfg, st, facts): it mutates st (watch, stop, owed_since) and returns one row per
     advancing mod and the mods to launch, in list order. Never launches on a mod twice in one tick, and at most one
     in-game run in all. bridge(purpose) -> (takeable, why) is asked only for an in-game launch otherwise decided."""
@@ -1627,6 +1857,12 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None):
                 row["need"] = "%s: %s" % (mod, _GN.name_text(need))
         put.row = row
 
+        try:
+            prov = build_provider(base, mod)
+        except ValueError as e:
+            put("provider_unknown", str(e), str(e))
+            continue
+        row["build_provider"] = prov
         try:    # the mod's own settings: a pinned mod's builders on its model, their caps scaled (mod_model.for_mod)
             cfg = MM.for_mod(base, mod)
         except KeyError as e:       # role_launch.UnknownModel: a pin it cannot price launches nothing, said by name
@@ -1669,11 +1905,32 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None):
             put("blind", "the detached-run records could not be read; nothing launches on a blind reading",
                 "the run records are unreadable, so the Dispatch step launches nothing on it")
             continue
+        if f.get("whole_job_unread") and (prov != DEFAULT_BUILD_PROVIDER or s.get("whole_job")):
+            put("blind", "the whole-job records could not be read (%s); nothing launches on a blind reading"
+                % f["whole_job_unread"],
+                "the whole-job records are unreadable (%s), so the Dispatch step launches nothing on it"
+                % f["whole_job_unread"])
+            continue
+        whole_live = f.get("whole_live") or []
+        whole_live_by_unit = {x["unit"]: x for x in whole_live if isinstance(x, dict) and x.get("unit")}
         if live:
             w = s.get("watch")
+            wl = whole_live_by_unit.get(live[0])
             if not w or w.get("unit") not in live:
-                s["watch"] = {"unit": live[0], "refused": n, "ids": ids, "at": now, "fp": f.get("bar_fp"),
-                              "ours": any(x.get("unit") == live[0] for x in s.get("launches") or [])}
+                if wl:
+                    s["watch"] = {"unit": live[0], "refused": n, "ids": ids, "at": now, "fp": f.get("bar_fp"),
+                                  "ours": True, "whole_job": True, "provider": wl.get("provider") or prov,
+                                  "item": wl.get("item"), "attempt": wl.get("attempt")}
+                else:
+                    s["watch"] = {"unit": live[0], "refused": n, "ids": ids, "at": now, "fp": f.get("bar_fp"),
+                                  "ours": any(x.get("unit") == live[0] for x in s.get("launches") or [])}
+            if wl:
+                prev_wj = s.get("whole_job") if isinstance(s.get("whole_job"), dict) else {}
+                fails_prev = prev_wj.get("fails", 0) if prev_wj.get("item") == wl.get("item") else 0
+                s["whole_job"] = {"item": wl.get("item"), "provider": wl.get("provider") or prov,
+                                  "unit": live[0], "attempt": wl.get("attempt"), "host": wl.get("host"),
+                                  "state": "sent", "at": prev_wj.get("at") or now, "refused": s["watch"]["refused"],
+                                  "ids": s["watch"]["ids"], "fp": s["watch"].get("fp"), "fails": fails_prev}
             s.pop("owed_since", None)
             if f.get("owed") == "ready to advance" and set(live) <= builder_units(s):
                 # a stage is a report card: the Offline build card's exit is met while its builder run lives; the
@@ -1683,8 +1940,38 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None):
                 put("ready", "every exit test passes, read beside the live builder run %s, which goes on" % ", ".join(
                     live))
                 continue
-            put("live", "%s is live on it (refused bars %s when first seen)" % (", ".join(live), s["watch"]["refused"]))
+            if wl:
+                put("live", "%s (%s whole job on %s) is live on it (refused bars %s when first seen)" % (
+                    live[0], wl.get("provider") or prov, wl.get("host") or "Archmagi", s["watch"]["refused"]))
+            else:
+                put("live", "%s is live on it (refused bars %s when first seen)" % (", ".join(live), s["watch"]["refused"]))
             continue
+        whole_queued = f.get("whole_queued") or []
+        if whole_queued:
+            q = whole_queued[0]
+            qprov = q.get("provider") or prov
+            qwhy = q.get("why") or "waiting for pickup"
+            avail_q, details_q = check_provider_hosts(cfg, mod, qprov, fx)
+            if not avail_q:
+                stop_why = ("build provider %s has no room and no sign-in on any permitted host (%s); "
+                            "not falling back to Claude" % (qprov, details_q or qwhy))
+                row["provider_stop"] = {"mod": mod, "provider": qprov, "item": q.get("item"),
+                                        "key": "nosignin|%s|%s" % (mod, qprov), "why": stop_why}
+                put("provider_unavailable", stop_why, stop_why)
+                continue
+            put("whole_job_queued", "%s whole job for %s is queued for room (%s); not falling back to Claude" % (
+                qprov, q.get("item"), qwhy))
+            continue
+        # If a queued whole job started and finished between ticks (never seen live), synthesize its watch so settle_s
+        # and end-reading treat it identically to one observed live.
+        if not s.get("watch") and isinstance(s.get("whole_job"), dict):
+            wj = s["whole_job"]
+            wj_rec = (f.get("whole_by_item") or {}).get(wj.get("item"))
+            if isinstance(wj_rec, dict) and wj_rec.get("state") == "whole_returned":
+                s["watch"] = {"unit": wj_rec.get("unit") or wj.get("unit") or ("whole-job:" + str(wj.get("item"))),
+                              "refused": wj.get("refused"), "ids": wj.get("ids"), "at": wj.get("at"),
+                              "fp": wj.get("fp"), "ours": True, "whole_job": True,
+                              "provider": wj.get("provider") or prov, "item": wj.get("item")}
         le = f.get("last_end")
         settle = float(cfg.get("settle_s", 180))
         if (f.get("owed") != "ready to advance" and s.get("watch") and isinstance(le, (int, float))
@@ -1697,26 +1984,69 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None):
         w = s.pop("watch", None)
         if w:       # a run ended since the last tick: did the refused count fall?
             was = w.get("refused")
-            s["last_run"] = {"unit": w.get("unit"), "refused_before": was, "refused_after": n, "ended_seen": now}
-            book = autonomy_book(s, w.get("unit"))
-            if book:    # the steward, fixer and road-back holder books govern their own retries
-                s["last_run"]["autonomy"] = book
-            prog, pwhy = progressed(w, ids, f.get("bar_fp"))
-            # a run first seen with no refused bars had no build work to resolve: it was no builder (a hand-launched
-            # fix on a mod standing here read "0 -> 0, none resolved", and a stop on an empty set could never lift)
-            idle = was == 0 and not w.get("ids")
-            if idle:
-                s["last_run"]["not_judged"] = "no build work was owed when it started (0 refused bars)"
-            hand = not book and not idle and not tick_builder(s, w.get("unit"))
-            if hand:
-                s["last_run"]["not_judged"] = "not a builder the tick launched (no launches or pilot_launches entry)"
-            # a VOID run (hand, or killed / timed out / no result of its own: run_void.py) is never judged: it spends
-            # no try at these refusals (RIMMANDRAKE_VOID_SYSTEM_KILLED_RUNS_NO_TRIAL_SPENT)
-            vwhy = void_why(w.get("unit")) or stop_ended_why(s, w.get("unit"))
-            if vwhy:
-                s["last_run"]["not_judged"] = "VOID: %s" % vwhy
-            elif not prog and not book and not idle and not hand:
-                s["stopped"] = {"ids": ids, "at": now, "why": "run %s ended and %s" % (w.get("unit"), pwhy)}
+            if w.get("whole_job"):
+                wj_item = w.get("item")
+                wj_prov = w.get("provider") or prov
+                wj_rec = (f.get("whole_by_item") or {}).get(wj_item) or {}
+                outcome = str(wj_rec.get("outcome") or "").strip().lower()
+                s["last_run"] = {"unit": w.get("unit"), "refused_before": was, "refused_after": n, "ended_seen": now,
+                                 "provider": wj_prov, "whole_job": True, "item": wj_item, "outcome": outcome or None}
+                prog, pwhy = progressed(w, ids, f.get("bar_fp"))
+                idle = was == 0 and not w.get("ids")
+                if idle:
+                    s["last_run"]["not_judged"] = "no build work was owed when it started (0 refused bars)"
+                vwhy = void_why(w.get("unit")) or stop_ended_why(s, w.get("unit"))
+                prev_wj = s.get("whole_job_retry") or s.get("whole_job") or {}
+                prior_fails = int(prev_wj.get("fails") or 0) if prev_wj.get("item") == wj_item else 0
+                s.pop("whole_job", None)
+                if f.get("owed") == "ready to advance" or prog:
+                    s.pop("whole_job_retry", None)
+                elif vwhy:
+                    s["last_run"]["not_judged"] = "VOID: %s" % vwhy
+                elif outcome in WHOLE_JOB_FAIL_OUTCOMES:
+                    fails = prior_fails + 1
+                    wj_why = wj_rec.get("why") or outcome
+                    if fails >= WHOLE_JOB_MAX_FAILS:
+                        s.pop("whole_job_retry", None)
+                        s["stopped"] = {
+                            "ids": ids, "at": now, "whole_job_failed": True, "item": wj_item,
+                            "provider": wj_prov, "fails": fails,
+                            "why": "%s whole job on %s failed %d times (last: %s: %s); not falling back to Claude"
+                                   % (wj_prov, wj_item, fails, outcome, wj_why),
+                        }
+                    else:
+                        s["whole_job_retry"] = {
+                            "item": wj_item, "provider": wj_prov, "fails": fails, "at": now, "refused": n,
+                            "ids": ids, "last_unit": w.get("unit"), "last_outcome": outcome, "last_why": wj_why,
+                        }
+                elif not idle:
+                    s.pop("whole_job_retry", None)
+                    s["stopped"] = {
+                        "ids": ids, "at": now, "whole_job_failed": True, "item": wj_item, "provider": wj_prov,
+                        "why": "run %s (%s whole job) ended and %s; not falling back to Claude"
+                               % (w.get("unit"), wj_prov, pwhy),
+                    }
+            else:
+                s["last_run"] = {"unit": w.get("unit"), "refused_before": was, "refused_after": n, "ended_seen": now}
+                book = autonomy_book(s, w.get("unit"))
+                if book:    # the steward, fixer and road-back holder books govern their own retries
+                    s["last_run"]["autonomy"] = book
+                prog, pwhy = progressed(w, ids, f.get("bar_fp"))
+                # a run first seen with no refused bars had no build work to resolve: it was no builder (a hand-launched
+                # fix on a mod standing here read "0 -> 0, none resolved", and a stop on an empty set could never lift)
+                idle = was == 0 and not w.get("ids")
+                if idle:
+                    s["last_run"]["not_judged"] = "no build work was owed when it started (0 refused bars)"
+                hand = not book and not idle and not tick_builder(s, w.get("unit"))
+                if hand:
+                    s["last_run"]["not_judged"] = "not a builder the tick launched (no launches or pilot_launches entry)"
+                # a VOID run (hand, or killed / timed out / no result of its own: run_void.py) is never judged: it spends
+                # no try at these refusals (RIMMANDRAKE_VOID_SYSTEM_KILLED_RUNS_NO_TRIAL_SPENT)
+                vwhy = void_why(w.get("unit")) or stop_ended_why(s, w.get("unit"))
+                if vwhy:
+                    s["last_run"]["not_judged"] = "VOID: %s" % vwhy
+                elif not prog and not book and not idle and not hand:
+                    s["stopped"] = {"ids": ids, "at": now, "why": "run %s ended and %s" % (w.get("unit"), pwhy)}
         owed = f.get("owed")
         if owed in OWED:
             if not s.get("owed_since"):
@@ -1810,12 +2140,45 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None):
         # a stop lifts only when refused bars were resolved (the set shrank); a renamed id is not a resolution
         if stop and not (isinstance(ids, list) and isinstance(stop.get("ids"), list)
                          and set(ids) < set(stop["ids"])):
+            if stop.get("whole_job_failed"):
+                row["provider_stop"] = {
+                    "mod": mod, "provider": stop.get("provider") or prov, "item": stop.get("item"),
+                    "key": "fail|%s|%s|%s" % (mod, stop.get("item"), stop.get("fails") or 0),
+                    "why": stop.get("why"),
+                }
             put("stopped", stop.get("why"), "stopped, %s; never a second automatic try at the same refusals "
                 "(`maturation_dispatch.py clear %s --why ...` lifts it)" % (stop.get("why"), mod))
             continue
         if stop:
             s.pop("stopped")
             row["stop_lifted"] = "the refused set changed since the stop (%s)" % stop.get("why")
+        if prov != DEFAULT_BUILD_PROVIDER:
+            avail, details = check_provider_hosts(cfg, mod, prov, fx)
+            if not avail:
+                stop_why = ("build provider %s has no room and no sign-in on any permitted host (%s); "
+                            "not falling back to Claude" % (prov, details or "no permitted host signed in"))
+                row["provider_stop"] = {"mod": mod, "provider": prov,
+                                        "key": "nosignin|%s|%s" % (mod, prov), "why": stop_why}
+                put("provider_unavailable", stop_why, stop_why)
+                continue
+            if no_slot(cfg, live_total, put):
+                continue
+            live_total += 1
+            bars = [i for i in ids if i not in M.NON_BAR_REFUSALS]
+            whole = mod == "Ignition" and f.get("version") == "0.1.0"
+            batch = bars if whole else batch_of(bars, cfg.get("build_batch_bars"))
+            if len(batch) < len(bars):
+                row["batch"] = batch
+            row["provider"] = prov
+            row["whole_job"] = True
+            wj_retry = s.get("whole_job_retry")
+            if (isinstance(wj_retry, dict) and wj_retry.get("provider") == prov
+                    and wj_retry.get("ids") == ids and wj_retry.get("item")):
+                row["whole_job_retry"] = dict(wj_retry)
+            put("launch", "%d bars refused as build work%s, sending to %s as a whole job" % (
+                n, ", this run takes a batch of %d" % len(batch) if row.get("batch") else "", prov))
+            launches.append(mod)
+            continue
         if over:
             s["stopped"] = {"ids": ids, "at": now, "why": over, "ceiling": True}
             put("stopped", s["stopped"]["why"], "stopped, %s" % s["stopped"]["why"])
@@ -3839,7 +4202,7 @@ def write_game_item_prose(item, title, why, needs, items_dir=None):
     return path
 
 
-def file_and_publish(item, title, why, needs="offline", spec=None):
+def file_and_publish(item, title, why, needs="offline", spec=None, provider=None):
     """Spawn the build item as RUNNER under this item (the way ops_watch files its alarms: DISPATCHER only notes) and
     publish the RUNNER shard, under the dispatch clone's ingest lock; detached_helper refuses an item not filed on
     origin/main. A game-up item gets its items/<ID>.md (write_game_item_prose), published in the shard's commit
@@ -3851,7 +4214,8 @@ def file_and_publish(item, title, why, needs="offline", spec=None):
     try:
         ing = _ingest()
         rc, out = ing.rimflow("spawn", "--from", ITEM, "--for", "BENCH", "--needs", needs, "--name", item,
-                              "--title", title, *(["--spec", spec] if spec else []), "--why", why)
+                              "--title", title, *(["--spec", spec] if spec else []),
+                              *(["--provider", provider] if provider else []), "--why", why)
         if rc:
             return False, "spawn refused: %s" % out
         write_game_item_prose(item, title, why, needs)
@@ -5159,6 +5523,92 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                            need="%s: the blind launch failed%s (%s); the step will not retry it on its own" % (
                                mod, spent_tries(entry), text))
             continue
+        # Stage 3 whole-job send (mod_pipeline.build_provider = gemini | codex): file the AUTOBUILD ticket with that
+        # provider, send it as a whole job with `maturation.py brief <Mod>`, and start no Claude builder.
+        if row.get("whole_job"):
+            prov = row.get("provider") or build_provider(base, mod)
+            wj_retry = row.get("whole_job_retry") if isinstance(row.get("whole_job_retry"), dict) else None
+            retry = s.get("launch_retry") if isinstance(s.get("launch_retry"), dict) else {}
+            if retry.get("refused") != row["refused"]:
+                retry = {}
+            tries = int(retry.get("tries") or 0) + 1
+            if wj_retry and wj_retry.get("item"):
+                item, filed = wj_retry["item"], True
+                ok, text = True, "retrying %s on %s (attempt %d)" % (item, prov, int(wj_retry.get("fails") or 0) + 1)
+            elif retry.get("item") and retry.get("filed"):
+                item, filed = retry["item"], True
+                ok, text = do_publish(item)
+                text = "retry %d of %s, filed earlier; %s" % (tries, item, text)
+            else:
+                if item:
+                    if _takes(do_file, "provider"):
+                        ok, text = do_file(item, title, why, provider=prov)
+                    else:
+                        ok, text = do_file(item, title, why)
+                else:
+                    ok, text = False, "no free item name"
+                filed = ok
+            res = None
+            if ok:
+                brief = (fx["brief"](root, mod, row.get("batch")) if "brief" in fx
+                         else M.brief_text(root, mod, bars=row.get("batch"))[0])
+                if "whole_send" in fx:
+                    do_send = fx["whole_send"]
+                else:
+                    import whole_jobs as WJ
+                    do_send = WJ.send
+                try:
+                    res = do_send(item, prov, brief=brief)
+                except Exception as exc:  # noqa: BLE001 - treat send error as refusal, never fall back to Claude
+                    res = {"item": item, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
+            if ok and isinstance(res, dict) and res.get("decision") == "queued":
+                unit = res.get("unit")
+                fails_so_far = int((wj_retry or {}).get("fails") or 0)
+                s["whole_job"] = {
+                    "item": item, "provider": prov, "unit": unit, "attempt": res.get("attempt"),
+                    "host": res.get("host"), "state": "sent" if unit else "queued", "at": now,
+                    "refused": row["refused"], "ids": row["refused_ids"], "fp": row.get("bar_fp"),
+                    "fails": fails_so_far, "why": res.get("why"),
+                }
+                s.setdefault("launches", []).append({
+                    "unit": unit or ("whole-job:" + item), "item": item, "at": now, "refused": row["refused"],
+                    "ids": row["refused_ids"], "cap_tokens": 0, "stage": "offline_build", "provider": prov,
+                    "whole_job": True, "version": row.get("version"),
+                })
+                if unit:
+                    s["watch"] = {
+                        "unit": unit, "refused": row["refused"], "ids": row["refused_ids"], "at": now,
+                        "ours": True, "fp": row.get("bar_fp"), "whole_job": True, "provider": prov,
+                        "item": item, "attempt": res.get("attempt"),
+                    }
+                s.pop("owed_since", None)
+                s.pop("launch_retry", None)
+                row.update(decision="launched", unit=unit, item=item, provider=prov,
+                           why="%s; %s" % (text, res.get("why") or "queued"))
+                known.add(item) if isinstance(known, set) else None
+                done.append(row)
+            else:
+                rwhy = (res.get("why") if isinstance(res, dict) else None) or text or "whole-job send refused"
+                if _is_missing_provider(res, rwhy):
+                    stop_why = ("build provider %s has no room and no sign-in on any permitted host (%s); "
+                                "not falling back to Claude" % (prov, rwhy))
+                    s.pop("launch_retry", None)
+                    row["provider_stop"] = {"mod": mod, "provider": prov, "item": item,
+                                            "key": "nosignin|%s|%s" % (mod, prov), "why": stop_why}
+                    row.update(decision="provider_unavailable", why=stop_why, need="%s: %s" % (mod, stop_why))
+                elif AUT.transient(rwhy) and AUT.tries_left(cfg, mod, tries):
+                    s["launch_retry"] = {"item": item, "filed": filed, "tries": tries, "at": now,
+                                         "refused": row["refused"], "failed": rwhy}
+                    row.update(decision="launch_retry",
+                               why="the Stage 3 %s whole-job send hit a transient fault (try %d of %d), the next "
+                                   "tick tries it again: %s" % (prov, tries, AUT.tries_most(cfg, mod), rwhy))
+                else:
+                    s.pop("launch_retry", None)
+                    stop_why = "%s whole-job send on %s refused (%s); not falling back to Claude" % (prov, item, rwhy)
+                    row["provider_stop"] = {"mod": mod, "provider": prov, "item": item,
+                                            "key": "refused|%s|%s" % (mod, item), "why": stop_why}
+                    row.update(decision="launch_failed", why=stop_why, need="%s: %s" % (mod, stop_why))
+            continue
         # a Stage 3 launch that never started on a transient fault (a git lock, its item not yet on origin/main) retries
         # the same item on the next tick, up to launch_tries, like the blind and in-game launches
         # (RIMMANDRAKE_RETRY_STAGE_THREE_LAUNCH_TRANSIENT_FAULT_NOT_STOPPED)
@@ -5464,13 +5914,15 @@ def reading(cfg, rows, now):
     mx = max([r.get("idle_min") or 0 for r in owed] or [0])
     over = [r["mod"] for r in owed if (r.get("idle_min") or 0) > cfg.get("idle_alarm_min", 60)]
     return {"schema": 1, "at": now, "at_pac": pac(now), "enabled": bool(cfg.get("enabled")),
+            "build_provider": cfg.get("build_provider"),
             "idle_owed_max_min": mx, "idle_owed_mods": over, "idle_alarm_min": cfg.get("idle_alarm_min", 60),
-            "launched": [{"mod": r["mod"], "unit": r.get("unit"), "item": r.get("item")} for r in rows
+            "launched": [{"mod": r["mod"], "unit": r.get("unit"), "item": r.get("item"),
+                          **({"provider": r["provider"]} if r.get("provider") else {})} for r in rows
                          if r.get("decision") == "launched"],
             "needs_conductor": [r["need"] for r in rows if r.get("need")],
             "mods": {r["mod"]: {k: r.get(k) for k in ("decision", "why", "stage", "owed", "refused", "live",
                                                        "idle_min", "stage_tokens", "stage_live", "cycle", "visit", "exit", "klass",
-                                                       "stop_lifted", "batch", "launch", "pipeline_paused")}
+                                                       "stop_lifted", "batch", "launch", "pipeline_paused", "build_provider")}
                      for r in rows}}
 
 
@@ -5883,14 +6335,18 @@ def drain_gate(rows, launches, drain):
     """While the account drains before a planned switch (detached_helper.drain_refusal's text, or None), nothing
     launches: each row that would have launched reads account_hold, "waiting: account switch", a wait that counts no
     fault (RIMMANDRAKE_STOP_COUNTING_DRAIN_REFUSALS_AS_SYSTEM_FAULTS: three drain refusals paused FlowWorks). -> the
-    launches left."""
+    launches left. Stage 3 whole-job builds (gemini/codex) use no Claude account and pass through."""
     if not drain:
         return launches
+    kept = []
     for r in rows:
         if r["mod"] in launches:
+            if r.get("whole_job"):
+                kept.append(r["mod"])
+                continue
             r.update(decision="account_hold", why="waiting: account switch: %s; it would have launched: %s" % (
                 drain, r.get("why") or "-"))
-    return []
+    return kept
 
 
 def _aut(rows, mod):
@@ -6102,6 +6558,20 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
     except C.Unreadable as e:
         for m in cfg.get("advancing") or []:
             holds.setdefault(OH.key(m), {"mod": OH.key(m), "date": "", "said": "model pins: %s" % e, "unreadable": True})
+    # `mod_pipeline.build_provider`: read fresh from the control store unless cfg or fx supplies it; an unreadable
+    # store holds every advancing mod rather than falling back to Claude.
+    if "build_provider" in fx:
+        bp_val = fx["build_provider"]() if callable(fx["build_provider"]) else fx["build_provider"]
+        cfg = dict(cfg, build_provider=bp_val)
+    elif "build_provider" not in cfg:
+        bp_ans = read_build_provider()
+        if bp_ans.ok:
+            cfg = dict(cfg, build_provider=bp_ans.value if bp_ans.kind == "value" else None)
+        else:
+            for m in cfg.get("advancing") or []:
+                holds.setdefault(OH.key(m), {"mod": OH.key(m), "date": "", "said": "build_provider: %s" % bp_ans.cause,
+                                             "unreadable": True})
+    facts = overlay_whole_jobs(cfg, st, facts, fx)
     held_out = [m for m in cfg.get("advancing") or [] if OH.key(m) in holds]
     cfg = dict(cfg, advancing=[m for m in cfg.get("advancing") or [] if OH.key(m) not in holds])
     # The pipeline's pause (pipeline_pause.py; RIMMANDRAKE_ADD_PAUSE_ALL_AND_UP_NEXT_HOLD_LEAKED), read at the moment of
@@ -6122,7 +6592,7 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
             print("report_cards: kill splits not read: %s: %s" % (type(e).__name__, e), flush=True)
     lines_said = size_spend_lines(root, cfg, st, now, fx) if apply and aut and (not fx or "spend_lines" in fx) \
         else None
-    rows, launches = decide(cfg, st, facts, now, account, bridge=fx.get("bridge"), releases=releases)
+    rows, launches = decide(cfg, st, facts, now, account, bridge=fx.get("bridge"), releases=releases, fx=fx)
     if aut:
         rows, launches = AUT.resolve(root, cfg, st, facts, rows, launches, now, fx)
         rows, launches = pilot_holders(root, cfg, st, facts, rows, launches, now, dict(fx, account=lambda: account))
@@ -6258,6 +6728,10 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
             raise_ceilings(st, rows, now, rd, fx)
         except Exception as e:      # noqa: BLE001  this reading failing never costs the tick
             rd["ceiling_raise_error"] = "%s: %s" % (e.__class__.__name__, e)
+        try:        # a build-provider stop (no sign-in on any permitted host, or 2x failure on same ticket): posted once
+            post_provider_stops(st, rows, now, rd, fx)
+        except Exception as e:      # noqa: BLE001  this reading failing never costs the tick
+            rd["provider_stop_error"] = "%s: %s" % (e.__class__.__name__, e)
         try:        # a scene short of its X of Y: the Conductor is asked, once (shortfall.py; owner, 2026-11-23)
             import shortfall as SF      # noqa: E402
             SF.observe(facts, st, now, rd, dict({"holds": {OH.key(m) for m in holds}}, **(fx.get("shortfall") or {})))
@@ -6331,6 +6805,10 @@ def _launch_kind(cfg, r, root=None):
     if r.get("cert_reds"):
         return {"kind": "builder on red deciders", "model": cfg.get("model", "opus"), "cap_tokens": r.get("cap") or
                 cfg.get("cap_tokens"), "rule": "cert_red_decide"}
+    if r.get("whole_job"):
+        p = r.get("provider") or "gemini"
+        return {"kind": "builder (%s whole job)" % p, "model": p, "cap_tokens": 0,
+                "rule": "decide (offline build, mod_pipeline.build_provider)"}
     stage = r.get("stage")
     cap = r.get("cap") or cfg.get({"blind_challenge": "blind_cap_tokens", "in_game": "ingame_cap_tokens"}.get(stage, "cap_tokens"))
     if root is not None and isinstance(cap, (int, float)) and pilot_ledger(root, r["mod"]):

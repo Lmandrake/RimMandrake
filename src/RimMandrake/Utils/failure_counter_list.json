@@ -277,6 +277,10 @@
    "n": 1,
    "why": "re-plans once when origin/main moves while leveling the review plan; on a second move tick returns COULD_NOT_LOOK without charging any review branch or trial, and the next tick runs again"
   },
+  "src/RimMandrake/rimflow/maturation_dispatch.py::decide::fails >= WHOLE_JOB_MAX_FAILS": {
+   "n": 1,
+   "why": "counts Stage 3 whole-job build failures on the same AUTOBUILD ticket (explicitly voided runs are spared via void_why); two failures stop the mod and post for the Conductor without falling back to Claude (RIMMANDRAKE_BUILD_TICK_SENDS_MOD_BUILDS_TO_GEMINI_BY_ONE_SETTING)"
+  },
   "src/RimMandrake/rimflow/refusal_contract.py::submit::n_refused >= most": {
    "n": 1,
    "why": "well-formed refusal verdicts of a judge; a dead or malformed round is not submitted (ad019a7e19)"

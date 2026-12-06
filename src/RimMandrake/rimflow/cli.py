@@ -3961,6 +3961,8 @@ def cmd_spawn(args, seat):
           "this_deployment": args.this_deployment}
     if getattr(args, "title", None):
         ev["title"] = args.title
+    if getattr(args, "provider", None):
+        ev["provider"] = args.provider
     ev["for"] = args.for_
     ev["from"] = args.from_
     if name_note:
@@ -5786,6 +5788,8 @@ def build_parser():
                    help="the new item: SUBJECT_INTENT_TWIST (rimflow namecheck)")
     s.add_argument("--kind", default="task")
     s.add_argument("--needs", choices=model.NEEDS)
+    s.add_argument("--provider", choices=model.PROVIDERS,
+                   help="the order 'this runs on <provider>': every other starter leaves the ticket (start_check.py)")
     s.add_argument("--spec")
     s.add_argument("--title", help="one line for the board (default: the name)")
     _filing_flags(s)

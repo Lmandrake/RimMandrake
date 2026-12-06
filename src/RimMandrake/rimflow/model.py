@@ -558,7 +558,8 @@ VERBS = {
     # (`spawn --from BLACKSTAR_SPAWNS_VESSELLESS_1 --for BUILD --name …`) and made the
     # documented command impossible. Found 2026-08-20 by the renderer, which tried it.
     "spawn":     {"who": "any",   "req": ("from", "for", "name"),
-                  "opt": ("kind", "needs", "this_deployment", "spec", "title", "name_note", "not_now", "test_scope")},   # name_note: cli._mint_or_die; not_now: filing_gate; test_scope: as on file
+                  "opt": ("kind", "needs", "this_deployment", "spec", "title", "name_note", "not_now", "test_scope",
+                          "provider")},   # name_note: cli._mint_or_die; not_now: filing_gate; test_scope/provider: as on file
     # ⚠️ `reason` moved from `req` to `opt` on these three — owner's ruling, 2026-08-22.
     # Nothing reads them: no renderer, no `priority.rank()` branch, no `derive_matrix`
     # case. They were a required justification that only a human ever reads, which is
@@ -1191,8 +1192,8 @@ def _check_needs(ev):
 def _check_provider(ev):
     """A provider order names one of PROVIDERS (`provider --to none` lifts it): a typo would park the ticket for every
     starter, the ordered one included, with no error."""
-    if ev.get("event") == "file" and ev.get("provider") is not None and ev["provider"] not in PROVIDERS:
-        raise SchemaError("file --provider must be one of %s (got %r)" % (", ".join(PROVIDERS), ev["provider"]))
+    if ev.get("event") in ("file", "spawn") and ev.get("provider") is not None and ev["provider"] not in PROVIDERS:
+        raise SchemaError("%s --provider must be one of %s (got %r)" % (ev["event"], ", ".join(PROVIDERS), ev["provider"]))
     if ev.get("event") == "provider" and ev.get("to") not in PROVIDERS + ("none",):
         raise SchemaError("provider --to must be one of %s (got %r)" % (", ".join(PROVIDERS + ("none",)), ev.get("to")))
 
@@ -2389,6 +2390,7 @@ def _apply_spawn(ev, index, world):
     new.this_deployment = bool(ev.get("this_deployment"))
     new.created_at, new.caused_by = ev["ts"], ev["from"]
     new.spawned_by = ev.get("seat")
+    new.provider = ev.get("provider") or None
     # The spawn IS the new item's first history entry. Without this the item
     # renders with "history (0 events)" while plainly existing, which reads as a
     # gap in the record rather than as its beginning.

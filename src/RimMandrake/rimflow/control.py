@@ -3465,11 +3465,22 @@ def game_lines(short=False):
     return out
 
 
+def build_provider_text(mod, p=None):
+    """-> ' | build provider: <provider>' for `./pipe why <Mod>` (mod_pipeline.build_provider)."""
+    sys.path.insert(0, HERE) if HERE not in sys.path else None
+    import maturation_dispatch as MD
+    ans = MD.read_build_provider(p=p)
+    if not ans.ok:
+        return " | build provider: UNMEASURED (%s)" % ans.cause
+    raw = ans.value if ans.kind == "value" else None
+    return " | build provider: %s" % MD.build_provider({"build_provider": raw}, mod)
+
+
 def why(mod, p=None, now=None):
     """-> one line: may the pipeline run this mod now, and why (mod_next.next_for, the one home, without the stage
-    record's exit tests), then the tick's row, the game holds and drivers, and the checks owed at Stage 6. A list
-    ticket's id with a row in the ticket lane's newest reading gets that row instead (list_dispatch.ticket_line, the
-    lane's one reader of its reading)."""
+    record's exit tests), then the tick's row, the Stage 3 build provider, the game holds and drivers, and the checks
+    owed at Stage 6. A list ticket's id with a row in the ticket lane's newest reading gets that row instead
+    (list_dispatch.ticket_line, the lane's one reader of its reading)."""
     sys.path.insert(0, HERE) if HERE not in sys.path else None
     import list_dispatch as LD
     line = LD.ticket_line(mod)
@@ -3490,7 +3501,7 @@ def why(mod, p=None, now=None):
     drivers = game_lines(short=True)
     games += " | drivers now: %s" % "; ".join(drivers) if drivers else ""
     # the whole why, never cut: a cut hid which game a wait was for (RIMMANDRAKE_DEFINE_BOTH_GAMES_EVERYWHERE_WAITING_SAID_AGAIN)
-    return "%s: %s | %s%s%s" % (m, head, r["tick"]["line"], games, to_run_text(mod))
+    return "%s: %s | %s%s%s%s" % (m, head, r["tick"]["line"], build_provider_text(m, p=p), games, to_run_text(mod))
 
 
 def to_run_text(mod, root=None):

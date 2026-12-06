@@ -37,6 +37,7 @@ STEPS = {
     "account-plan": 3,
     "gemini-first": 2,
     "claude-for-mod-builds": 2,
+    "mod-build-provider": 2,
 }
 SCOPE = "settings"
 # budget: danger=a locked store holds a launch decision or a settings read; its reach leaves no record; no record of its run
@@ -267,6 +268,7 @@ _NARROWED_ROW = ValueType(
 )
 _MOD_PIPE = "src/RimMandrake/rimflow/maturation_dispatch.json"
 _MOD_STEP = "mod-pipeline-steering"
+_BUILD_PROVIDERS = ("claude", "gemini", "codex")
 def _reset_day_line_ok(vals):
     floor = max(1.0, float(vals["account_plan.numbers.floor_pct"]))
     for kind, target in vals["account_plan.numbers.reset_day.line"].items():
@@ -595,6 +597,13 @@ DECLARATIONS = registry((
                 "Offline mod stages cannot offload to SteveDesktop when Archmagi is over its load line.",
                 "Owner 2026-11-29 released SteveDesktop to take offline mod stages when Archmagi is busy.",
                 "caps-and-limits", _MOD_PIPE, ("stage_hosts",)),
+    # Its own step: a declaration added to a migrated step has no row and stops every overlay_step reader of that step.
+    Declaration("mod_pipeline.build_provider", ValueType("enum", choices=_BUILD_PROVIDERS, nullable=True), 2,
+                "Stage 3 offline mod builds keep launching Claude builders and draining Claude accounts unless switched "
+                "by one setting.",
+                "Owner order 12:05 AM PST 2026-12-06 moved the majority of work to Gemini after four hand Stage 3 sends "
+                "(DirectSun, FlowWorks, Ignition, Explosive Knockback).",
+                "mod-build-provider", _MOD_PIPE, ("build_provider",)),
     Declaration("red_dispatch.max_live", ValueType("int", bounds=(0, 12)), 2,
                 "Too many concurrent nightly red-fix runs crowd out primary pipeline slots and load.",
                 "Capped at 2 live detached runs on red-fix items at once.",
@@ -1629,6 +1638,9 @@ _OPTIONAL_SOURCE_DEFAULTS = {
     # The same for Claude for mod builds (item RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS): on
     # from its landing; `./pipe set ticket_lane.claude_for_mod_builds_only false --why "..."` turns it off.
     (_LANE, ("claude_for_mod_builds_only",)): True,
+    # Stage 3 build provider (RIMMANDRAKE_BUILD_TICK_SENDS_MOD_BUILDS_TO_GEMINI_BY_ONE_SETTING): ships unset (null =
+    # today's Claude launch); the Conductor sets it with `./pipe set mod_pipeline.build_provider gemini --why "..."`.
+    (_MOD_PIPE, ("build_provider",)): None,
 }
 
 
